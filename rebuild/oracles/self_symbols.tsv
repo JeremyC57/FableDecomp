@@ -4814,7 +4814,7 @@ address	symbol	status	leaf_given
 005565c0	?ResetKeysToDefaults@CRedefinerList@NUISystem@@SIX_N@Z	RELOCATION_MATCH	?ResetKeysToDefaults@CRedefinerList@NUISystem@@SIX_N@Z
 005566a0	?Initialise@CRedefinerList@NUISystem@@UAEXXZ	RELOCATION_MATCH	?Initialise@CRedefinerList@NUISystem@@UAEXXZ
 00556810	?UpdateUndefinedWarning@CRedefinerList@NUISystem@@IAEXM@Z	RELOCATION_MATCH	UpdateUndefinedWarning
-00556930	?FindScriptThingByUid_00556930@@YGPAUCThing_00556930@@JPAUCThingList_00556930@@J@Z	MATCH	FindScriptThingByUid_00556930
+00556930	?FindRedefinerForAlias@CRedefinerList@NUISystem@@IBEPAVCKeyRedefiner@2@W4EGameAction@@AAV?$list@PAVCKeyRedefiner@NUISystem@@V?$allocator@PAVCKeyRedefiner@NUISystem@@@std@@@std@@W4EGameActionSubType@32@@Z	MATCH	?FindRedefinerForAlias@CRedefinerList@NUISystem@@IBEPAVCKeyRedefiner@2@W4EGameAction@@AAV?$list@PAVCKeyRedefiner@NUISystem@@V?$allocator@PAVCKeyRedefiner@NUISystem@@@std@@@std@@W4EGameActionSubType@32@@Z
 00556980	?NotifyOfRedefinition@CRedefinerList@NUISystem@@QAEXABVCActionInputControl@@PBVCKeyRedefiner@2@@Z	RELOCATION_MATCH	NotifyOfRedefinition
 00557080	?Update@CRedefinerList@NUISystem@@UAEXM@Z	RELOCATION_MATCH	Update
 005570f0	?OnActivate@CRedefinerList@NUISystem@@UAEXXZ	RELOCATION_MATCH	?OnActivate@CRedefinerList@NUISystem@@UAEXXZ

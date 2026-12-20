@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 15 landed candidate objects
+orphan check: symbol cache 15 hits, 0 compiled ($S/orphan_cache)
+  ?FindRedefinerForAlias@CRedefinerList@NUISystem@@IBEPAVCKeyRedefiner@2@W4EGameAction@@AAV?$list@PAVCKeyRedefiner@NUISystem@@V?$allocator@PAVCKeyRedefiner@NUISystem@@@std@@@std@@W4EGameActionSubType@32@@Z: 0 landed objects define or reference it, 0 not cleared

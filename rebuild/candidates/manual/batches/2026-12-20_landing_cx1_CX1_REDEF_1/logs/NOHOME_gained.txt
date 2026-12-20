@@ -1,0 +1,11 @@
+00556930	??0?$_List_iterator@PAVCKeyRedefiner@NUISystem@@U?$_Nonconst_traits@PAVCKeyRedefiner@NUISystem@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	listed: unbooked, unreached
+00556930	??0?$_List_iterator@W4EGameAction@@U?$_Const_traits@W4EGameAction@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	listed: unbooked, unreached
+00556930	??D?$_List_iterator@PAVCKeyRedefiner@NUISystem@@U?$_Nonconst_traits@PAVCKeyRedefiner@NUISystem@@@std@@@std@@QBEAAPAVCKeyRedefiner@NUISystem@@XZ	listed: unbooked, unreached
+00556930	??D?$_List_iterator@W4EGameAction@@U?$_Const_traits@W4EGameAction@@@std@@@std@@QBEABW4EGameAction@@XZ	listed: unbooked, unreached
+00556930	??E?$_List_iterator@PAVCKeyRedefiner@NUISystem@@U?$_Nonconst_traits@PAVCKeyRedefiner@NUISystem@@@std@@@std@@QAEAAU01@XZ	listed: unbooked, unreached
+00556930	?GetAction@CKeyRedefiner@NUISystem@@QBE?AW4EGameAction@@XZ	listed: unbooked, unreached
+00556930	?GetSubType@CKeyRedefiner@NUISystem@@QBE?AW4EGameActionSubType@12@XZ	listed: unbooked, unreached
+00556930	?begin@?$list@PAVCKeyRedefiner@NUISystem@@V?$allocator@PAVCKeyRedefiner@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCKeyRedefiner@NUISystem@@U?$_Nonconst_traits@PAVCKeyRedefiner@NUISystem@@@std@@@2@XZ	listed: unbooked, unreached
+00556930	?begin@?$list@W4EGameAction@@V?$allocator@W4EGameAction@@@std@@@std@@QBE?AU?$_List_iterator@W4EGameAction@@U?$_Const_traits@W4EGameAction@@@std@@@2@XZ	listed: unbooked, unreached
+00556930	?end@?$list@PAVCKeyRedefiner@NUISystem@@V?$allocator@PAVCKeyRedefiner@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCKeyRedefiner@NUISystem@@U?$_Nonconst_traits@PAVCKeyRedefiner@NUISystem@@@std@@@2@XZ	listed: unbooked, unreached
+00556930	?front@?$list@W4EGameAction@@V?$allocator@W4EGameAction@@@std@@@std@@QBEABW4EGameAction@@XZ	listed: unbooked, unreached

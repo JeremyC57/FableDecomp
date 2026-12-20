@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/55/global_FindScriptThingByUid00556930_00556930.cpp: new local class CFindRedefinerForAliasAddress (no shared header)

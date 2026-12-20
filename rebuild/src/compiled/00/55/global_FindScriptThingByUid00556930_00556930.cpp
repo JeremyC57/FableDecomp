@@ -1,35 +1,39 @@
-// FindScriptThingByUid_00556930(long uid, CThingList* list, long map) -- walk the list's nodes and return the first thing whose identity record (+0x19c -> +0 -> +8) carries `uid` and whose map word (+0x1a0) is `map`; null otherwise
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00556930, length 80 bytes.
-// Callees: none. Shape: static `__stdcall` (no `this`, `ret 0Ch`), the empty-list test before the registers are saved, the two keys kept in esi/edi, the found thing
-// re-read from the node at the exit. The chunk label "CGameScriptThingManager::HasScriptThing" is propagated; named by address.
-struct SIdentity_00556930 {
-    unsigned char _pad[8];
-    long          m_uid;                           // +0x08
-};
-struct SIdentityHolder_00556930 {
-    SIdentity_00556930* m_pIdentity;               // +0x00
-};
-struct CThing_00556930 {
-    unsigned char           _pad[0x19c];
-    SIdentityHolder_00556930* m_pHolder;           // +0x19c
-    long                    m_map;                 // +0x1a0
-};
-struct SNode_00556930 {
-    SNode_00556930*  m_pNext;
-    SNode_00556930*  m_pPrev;
-    CThing_00556930* m_pThing;                     // +0x08
-};
-struct CThingList_00556930 {
-    SNode_00556930* m_pHead;                       // the sentinel node
-};
-
-CThing_00556930* __stdcall FindScriptThingByUid_00556930(long uid, CThingList_00556930* list, long map)
+// NUISystem::CRedefinerList::FindRedefinerForAlias(EGameAction, std::list<CKeyRedefiner*>&, CKeyRedefiner::EGameActionSubType) const -- walk the
+//   redefiner list and return the first key redefiner whose first action (Actions.front(), +0x19C) is `action` and whose SubType (+0x1A0) is
+//   `subType`; null otherwise
+// Leaf: ?FindRedefinerForAlias@CRedefinerList@NUISystem@@IBEPAVCKeyRedefiner@2@W4EGameAction@@AAV?$list@PAVCKeyRedefiner@NUISystem@@V?$allocator@PAVCKeyRedefiner@NUISystem@@@std@@@std@@W4EGameActionSubType@32@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00556930, 79 bytes (+1 int3 padding).
+// Callees: none (the list walk and both accessors are expanded). Shape: `this` unused (thiscall, `ret 0Ch`); the empty-list test before the
+//   registers are saved; action and subType kept in esi / edi; the found redefiner re-read from the node at the exit.
+// Names (CX1 CX1_REDEF_1, link-first group 1): Ego_r.pdb + FableWin.pdb ?FindRedefinerForAlias@CRedefinerList@NUISystem@@IBEPAVCKeyRedefiner@2@W4EGameAction@@AAV?$list@PAVCKeyRedefiner@NUISystem@@V?$allocator@PAVCKeyRedefiner@NUISystem@@@std@@@std@@W4EGameActionSubType@32@@Z
+//   (protected const member, declared by engine/NUISystem_CRedefinerList.h under FABLE_RETAIL_REDEFINER_LIST_GENERATE_PASS29); its retail
+//   caller NUISystem::CRedefinerList::GenerateListItems 0x00556A40 calls 0x00556930 (through the expanded AddAlias). Was the stand-in
+//   FindScriptThingByUid_00556930 (static __stdcall on local identity / node / thing views; the chunk label CGameScriptThingManager::HasScriptThing
+//   was a propagated label). Layout: engine/NUISystem_CKeyRedefiner.h (retail Actions +0x19C, STLport's 4-byte list; SubType +0x1A0).
+// Home form (rule 3 approved shape, the inline + address-of scaffolding pick-any home, r16 / ET_1 form): retail compiled this member in the
+//   GenerateListItems TU, which expands it at its AddAlias sites, so that row keeps the body visible; both rows define it `inline` and this
+//   home emits its pick-any COMDAT through the scaffolding helper below. GenerateListItems 0x00556A40's copy is comdat_cmp IDENTICAL.
+#define FABLE_RETAIL_REDEFINER_LIST_GENERATE_PASS29
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CONST_FRONT
+#define FABLE_RETAIL_STLP_MAP
+#include "stlport/fable_map.h"
+#include "engine/NUISystem_CKeyRedefiner.h"
+#include "engine/NUISystem_CRedefinerList.h"
+namespace NUISystem {
+inline CKeyRedefiner* CRedefinerList::FindRedefinerForAlias(EGameAction action, std::list<CKeyRedefiner*>& rList, CKeyRedefiner::EGameActionSubType subType) const
 {
-    SNode_00556930* head = list->m_pHead;
-    for (SNode_00556930* node = head->m_pNext; node != head; node = node->m_pNext) {
-        CThing_00556930* thing = node->m_pThing;
-        if (thing->m_pHolder->m_pIdentity->m_uid == uid && thing->m_map == map)
-            return node->m_pThing;
-    }
+    for(std::list<CKeyRedefiner*>::iterator it=rList.begin(); it!=rList.end(); ++it)
+        if((*it)->GetAction()==action && (*it)->GetSubType()==subType)
+            return *it;
     return 0;
+}
+}
+namespace {   // Fidelity: scaffolding, not retail (emits the inline member's pick-any COMDAT, as its caller's copy; never called; r16's form;
+              // the member is protected, so the address is taken inside a derived helper class that is never instantiated)
+typedef NUISystem::CKeyRedefiner* (NUISystem::CRedefinerList::*FindRedefinerForAliasPtr)(EGameAction, std::list<NUISystem::CKeyRedefiner*>&, NUISystem::CKeyRedefiner::EGameActionSubType) const;
+struct CFindRedefinerForAliasAddress : NUISystem::CRedefinerList {
+    static FindRedefinerForAliasPtr Get();
+};
+FindRedefinerForAliasPtr CFindRedefinerForAliasAddress::Get() { return &CFindRedefinerForAliasAddress::FindRedefinerForAlias; }
 }

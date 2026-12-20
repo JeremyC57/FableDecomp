@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00556930	split_fixable	->	agree_pdb	1	?FindRedefinerForAlias@CRedefinerList@NUISystem@@IBEPAVCKeyRedefiner@2@W4EGameAction@@AAV?$list@PAVCKeyRedefiner@NUISystem@@V?$allocator@PAVCKeyRedefiner@NUISystem@@@std@@@std@@W4EGameActionSubType@32@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

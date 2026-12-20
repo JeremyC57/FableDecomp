@@ -64,7 +64,9 @@ template<> inline void list<NUISystem::CKeyRedefiner*>::remove(NUISystem::CKeyRe
 }
 }
 namespace NUISystem {
-CKeyRedefiner* CRedefinerList::FindRedefinerForAlias(EGameAction action, std::list<CKeyRedefiner*>& rList, CKeyRedefiner::EGameActionSubType subType) const
+// CX1 (CX1_REDEF_1, rule 3 home 0x00556930): `inline`, so this row's out-of-line copy (it still calls it once) is the pick-any COMDAT
+//   (comdat_cmp IDENTICAL to the home) instead of a second strong definition; the body stays visible for the expanded AddAlias sites.
+inline CKeyRedefiner* CRedefinerList::FindRedefinerForAlias(EGameAction action, std::list<CKeyRedefiner*>& rList, CKeyRedefiner::EGameActionSubType subType) const
 {
     for(std::list<CKeyRedefiner*>::iterator it=rList.begin(); it!=rList.end(); ++it)
         if((*it)->GetAction()==action && (*it)->GetSubType()==subType)
