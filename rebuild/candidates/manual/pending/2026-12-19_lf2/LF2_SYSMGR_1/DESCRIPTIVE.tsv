@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+add	00a5fa70	?AddChar@CInkeyBuffer@@QAEXG_N@Z	best-evidence:pdb-name-wchar-mangling	PDB name (Ego_r + FableWin ?AddChar@CInkeyBuffer@@QAEX_W_N@Z) in VC7.1 default wchar_t mangling: the PDB spells the wchar_t parameter `_W` (native wchar_t, /Zc:wchar_t), the lane builds `unsigned short` `G`; the name is proven, the exact PDB spelling waits on the wchar_t flag family ruling (as 0x00540320)

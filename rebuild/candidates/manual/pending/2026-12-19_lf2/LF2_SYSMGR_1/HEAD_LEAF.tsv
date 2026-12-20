@@ -1,0 +1,3 @@
+009a5a30	?CSystemManager_SetHasInputFocus@@YIXPAVCSystemManager@@H_N@Z
+009f4e20	?SetHasInputFocus@CInputManager@@QAEXJ@Z
+00a5fa70	?AddChar@CInkeyBuffer@@QAEXGE@Z

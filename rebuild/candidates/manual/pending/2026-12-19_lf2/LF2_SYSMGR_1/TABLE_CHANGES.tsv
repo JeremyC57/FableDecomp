@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?NotifyFocus@FocusSink@@QAEX_N@Z	009f4e20	009a5a30	LF2_SYSMGR_1: invented focus-sink member of the old 0x009A5A30 model; the ported row calls the PDB ?SetHasInputFocus@CInputManager@@QAEX_N@Z, the respelt self of 0x009F4E20
