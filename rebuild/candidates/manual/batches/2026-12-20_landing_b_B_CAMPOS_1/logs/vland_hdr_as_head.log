@@ -1,0 +1,14 @@
+addr       parity           behav  name
+00988320   WARN STANDIN_LEAF ?SetCameraPos@CShaderRenderManager@@QAEXABVC3DVector@@@Z (catalog CShaderRenderManager::SetFogColour; names another function)
+00988320   MATCH            PASS   SetFogColour
+00b2fc50   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+00b2fc50   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00b2fc50   WARN SHARED_HEADER_AVAILABLE CMatrix4x4 (engine/CMatrix4x4.h)
+00b2fc50   WARN SHARED_HEADER_AVAILABLE CEngineCameraDesc (engine/CEngineCameraDesc.h)
+00b2fc50   WARN SHARED_HEADER_AVAILABLE CShaderRenderManager (engine/CShaderRenderManager.h)
+00b2fc50   WARN RELOC_NAME: ?SetCameraPos@CShaderRenderManager@@QAEXABVC3DVector@@@Z -> 00988320 labelled 'CShaderRenderManager::SetFogColour'
+00b2fc50   RELOCATION_MATCH PASS   RefreshD3DTransforms
+
+WINS: 2
+  00988320 MATCH CShaderRenderManager::?SetCameraPos@CShaderRenderManager@@QAEXABVC3DVector@@@Z
+  00b2fc50 RELOCATION_MATCH CEngineCamera::?RefreshD3DTransforms@CEngineCamera_Methods@@QAEXXZ
