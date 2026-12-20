@@ -1,0 +1,2 @@
+old	new	address	note
+?CountedDestroy@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCCreatureActionBase@@@@SIXPAX@Z	0097df60	the call / reference to 0x00668610 (respell_batch)

@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/97/CAIStateGroupBase_AIActionPerformActionTargetFace_0097df60.cpp b/rebuild/src/compiled/00/97/CAIStateGroupBase_AIActionPerformActionTargetFace_0097df60.cpp
+index aae721e0a3..d14ee6eb44 100644
+--- a/rebuild/src/compiled/00/97/CAIStateGroupBase_AIActionPerformActionTargetFace_0097df60.cpp
++++ b/rebuild/src/compiled/00/97/CAIStateGroupBase_AIActionPerformActionTargetFace_0097df60.cpp
+@@ -37,12 +37,16 @@ class CCreatureActionBase { public:
+     virtual void v10();
+     virtual CCreatureActionBase* Clone() const; // slot 11 (+0x2c)
+ };
+-void __fastcall CountedDestroy(void* object);   // 0x00668610
++// Binder respell (LF6 link-first): the block stores the counted pointer's deleter 0x00668610 under its PDB spelling
++// ?DeleteData@?$CCountedPointer@VCCreatureActionBase@@@@SIXPAX@Z (FableWin.pdb; the landed row 0x00668610 defines it), declared by
++// engine/CCountedPointer.h with FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY (was the made-up, unresolved ?CountedDestroy@@YIXPAX@Z).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
++#include "engine/CCountedPointer.h"
+ struct SCountBlock {
+     long m_references;
+     void (__fastcall* m_pfnDestroy)(void*);
+     void* m_pObject;
+-    SCountBlock(void* object) : m_references(1), m_pfnDestroy(CountedDestroy), m_pObject(object) { }
++    SCountBlock(void* object) : m_references(1), m_pfnDestroy(CCountedPointer<CCreatureActionBase>::DeleteData), m_pObject(object) { }
+ };
+ struct CCountedPointer_CCreatureActionBase {
+     CCreatureActionBase* m_pObject;
