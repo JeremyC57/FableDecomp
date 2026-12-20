@@ -1,20 +1,16 @@
-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
-#include "engine/C3DVector.h"
-class CTCCreatureNavigation;
-struct ISubNav {
-    virtual bool v0();
-    virtual bool v1();
-    virtual bool v2();
-    virtual bool v3();
-    virtual bool v4();
-    virtual bool v5();
-    virtual bool Check(CTCCreatureNavigation* nav, C3DVector* dest);
-};
-class CTCCreatureNavigation { public:
-    void* f0;
-    ISubNav* sub;
-    bool IsNewDestinationGoingToResetNavigation(C3DVector* dest);
-};
-bool CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation(C3DVector* dest) {
-    return sub->Check(this, dest);
+// PKCTRList<SSampleIndexNode>::Remove -- the list forwards to its container implementation (+4): container slot 6 (+0x18), the list itself first
+// Leaf: ?Remove@?$PKCTRList@USSampleIndexNode@@@@UAEXPAUSSampleIndexNode@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3B2C0.
+// Identity (descriptive; libpk has no PDB or RTTI): slot 8 of PKCTRList<SSampleIndexNode>'s abstract vtable 0x012B55C0 (stored by its
+//   constructor 0x00C3B260; slot 4 its deleting destructor 0x00C3B350, slot 11 the landed GetFirst 0x00C3B300). The member is the libpk/PKCTRList.h slot-8 forwarder (slot map
+//   there); body as the landed PKCTRList<CListItem> instance of the same member. Was a shared stand-in.
+#include "libpk/PKCTRList.h"
+
+struct SSampleIndexNode;         // the item type of this list instance (as the landed PKCTRList<SSampleIndexNode>::GetFirst 0x00C3B300)
+
+template<class T> void PKCTRList<T>::Remove(T* item)
+{
+    m_pImpl->Remove(this, item);
 }
+
+template void PKCTRList<SSampleIndexNode>::Remove(SSampleIndexNode* item);

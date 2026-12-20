@@ -416889,6 +416889,20 @@ $catalog = @(
         TestSource = '00/c0/PKCTRListCListItem_PKCTRList_00c09de0_test.cpp'
         PassPattern = '00c09de0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00c3acd0'
+        Module = 'PKCTRList<SDriverIndexNode>'
+        Source = '00/c3/PKCTRListSDriverIndexNode_PKCTRList_00c3acd0.cpp'
+        TestSource = '00/c3/PKCTRListSDriverIndexNode_PKCTRList_00c3acd0_test.cpp'
+        PassPattern = '00c3acd0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c3b260'
+        Module = 'PKCTRList<SSampleIndexNode>'
+        Source = '00/c3/PKCTRListSSampleIndexNode_PKCTRList_00c3b260.cpp'
+        TestSource = '00/c3/PKCTRListSSampleIndexNode_PKCTRList_00c3b260_test.cpp'
+        PassPattern = '00c3b260_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

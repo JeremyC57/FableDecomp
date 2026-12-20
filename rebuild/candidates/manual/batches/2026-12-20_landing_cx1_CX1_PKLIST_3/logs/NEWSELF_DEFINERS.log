@@ -1,0 +1,19 @@
+orphan check: 16 symbols to census (--symbols)
+orphan check: 677 landed candidate objects
+orphan check: symbol cache 669 hits, 8 compiled ($S/orphan_cache)
+  ??0?$PKCTRList@USDriverIndexNode@@@@QAE@PAVPKCContainer_00c17b70@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$PKCTRList@USSampleIndexNode@@@@QAE@PAVPKCContainer_00c17b70@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCTRList@USDriverIndexNode@@@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCTRList@USSampleIndexNode@@@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$PKCTRList@USDriverIndexNode@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$PKCTRList@USSampleIndexNode@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add@?$PKCTRList@USDriverIndexNode@@@@UAEXPAUSDriverIndexNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add@?$PKCTRList@USSampleIndexNode@@@@UAEXPAUSSampleIndexNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find@?$PKCTRList@USDriverIndexNode@@@@UAEPAUSDriverIndexNode@@PBU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find@?$PKCTRList@USSampleIndexNode@@@@UAEPAUSSampleIndexNode@@PBU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToArray@?$PKCTRList@USDriverIndexNode@@@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToArray@?$PKCTRList@USSampleIndexNode@@@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToTree@?$PKCTRList@USDriverIndexNode@@@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToTree@?$PKCTRList@USSampleIndexNode@@@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Remove@?$PKCTRList@USDriverIndexNode@@@@UAEXPAUSDriverIndexNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Remove@?$PKCTRList@USSampleIndexNode@@@@UAEXPAUSSampleIndexNode@@@Z: 0 landed objects define or reference it, 0 not cleared

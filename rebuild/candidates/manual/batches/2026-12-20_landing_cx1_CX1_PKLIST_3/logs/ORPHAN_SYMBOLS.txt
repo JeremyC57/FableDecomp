@@ -1,0 +1,2 @@
+?CLandscapeBackgroundPatch_dtor_00c3acc0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c3acc0
+?CLandscapeBackgroundPatch_dtor_00c3b250@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c3b250

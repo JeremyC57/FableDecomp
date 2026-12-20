@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00c3ad10   MATCH            PASS   Find
+00c3ad30   MATCH            PASS   Remove
+00c3adc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c3b2a0   MATCH            PASS   Find
+00c3b2c0   MATCH            PASS   Remove
+00c3b350   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 6
+  00c3ad10 MATCH CVtable_012b54e8::?Find@?$PKCTRList@USDriverIndexNode@@@@UAEPAUSDriverIndexNode@@PBU2@@Z
+  00c3ad30 MATCH CTCCreatureNavigation::?Remove@?$PKCTRList@USDriverIndexNode@@@@UAEXPAUSDriverIndexNode@@@Z
+  00c3adc0 RELOCATION_MATCH CVtable_012b54e8::??_G?$PKCTRList@USDriverIndexNode@@@@UAEPAXI@Z
+  00c3b2a0 MATCH CVtable_012b55c0::?Find@?$PKCTRList@USSampleIndexNode@@@@UAEPAUSSampleIndexNode@@PBU2@@Z
+  00c3b2c0 MATCH CTCCreatureNavigation::?Remove@?$PKCTRList@USSampleIndexNode@@@@UAEXPAUSSampleIndexNode@@@Z
+  00c3b350 RELOCATION_MATCH CVtable_012b55c0::??_G?$PKCTRList@USSampleIndexNode@@@@UAEPAXI@Z

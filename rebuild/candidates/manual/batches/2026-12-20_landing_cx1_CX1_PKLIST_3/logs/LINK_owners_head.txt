@@ -1,0 +1,10 @@
+rc=145 LNK2005/LNK1169 lines=9
+00c3ad00.obj : error LNK2005: "public: void __thiscall T::Run(void)" (?Run@T@@QAEXXZ) already defined in 00c3acf0.obj
+00c3b250.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c3acc0.obj
+00c3b280.obj : error LNK2005: "public: void __thiscall T::Run(void)" (?Run@T@@QAEXXZ) already defined in 00c3acf0.obj
+00c3b290.obj : error LNK2005: "public: void __thiscall T::Run(void)" (?Run@T@@QAEXXZ) already defined in 00c3acf0.obj
+00c3b2a0.obj : error LNK2005: "bool __fastcall IsNewDestinationGoingToResetNavigation(class CTCCreatureNavigation *,int,class C3DVector *)" (?IsNewDestinationGoingToResetNavigation@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z) already defined in 00c3ad10.obj
+00c3b2c0.obj : error LNK2005: "public: bool __thiscall CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation(class C3DVector *)" (?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z) already defined in 00c3ad30.obj
+00c3b2e0.obj : error LNK2005: "public: void __thiscall T::Run(int)" (?Run@T@@QAEXH@Z) already defined in 00c3ad50.obj
+00c3b350.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c3adc0.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_cx1_CX1_PKLIST_3\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

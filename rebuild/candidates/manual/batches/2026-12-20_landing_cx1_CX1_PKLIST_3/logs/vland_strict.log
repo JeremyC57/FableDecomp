@@ -1,0 +1,23 @@
+addr       parity           behav  name
+00c3acd0   RELOCATION_MATCH PASS   PKCTRList
+00c3b260   RELOCATION_MATCH PASS   PKCTRList
+00c3acc0   RELOCATION_MATCH PASS   ~PKCTRList
+00c3acf0   MATCH            PASS   MorphToArray
+00c3ad00   MATCH            PASS   MorphToTree
+00c3ad50   MATCH            PASS   Add
+00c3b250   RELOCATION_MATCH PASS   ~PKCTRList
+00c3b280   MATCH            PASS   MorphToArray
+00c3b290   MATCH            PASS   MorphToTree
+00c3b2e0   MATCH            PASS   Add
+
+WINS: 10
+  00c3acd0 RELOCATION_MATCH PKCTRList<SDriverIndexNode>::??0?$PKCTRList@USDriverIndexNode@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+  00c3b260 RELOCATION_MATCH PKCTRList<SSampleIndexNode>::??0?$PKCTRList@USSampleIndexNode@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+  00c3acc0 RELOCATION_MATCH _global::??1?$PKCTRList@USDriverIndexNode@@@@UAE@XZ
+  00c3acf0 MATCH _gapscan::?MorphToArray@?$PKCTRList@USDriverIndexNode@@@@UAEXXZ
+  00c3ad00 MATCH _gapscan::?MorphToTree@?$PKCTRList@USDriverIndexNode@@@@UAEXXZ
+  00c3ad50 MATCH CVtable_012b54e8::?Add@?$PKCTRList@USDriverIndexNode@@@@UAEXPAUSDriverIndexNode@@@Z
+  00c3b250 RELOCATION_MATCH _global::??1?$PKCTRList@USSampleIndexNode@@@@UAE@XZ
+  00c3b280 MATCH _gapscan::?MorphToArray@?$PKCTRList@USSampleIndexNode@@@@UAEXXZ
+  00c3b290 MATCH _gapscan::?MorphToTree@?$PKCTRList@USSampleIndexNode@@@@UAEXXZ
+  00c3b2e0 MATCH CVtable_012b55c0::?Add@?$PKCTRList@USSampleIndexNode@@@@UAEXPAUSSampleIndexNode@@@Z
