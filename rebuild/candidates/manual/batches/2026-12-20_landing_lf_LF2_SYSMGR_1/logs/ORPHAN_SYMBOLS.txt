@@ -1,0 +1,4 @@
+?AddChar@CInkeyBuffer@@QAEXGE@Z	00a5fa70
+?CSystemManager_SetHasInputFocus@@YIXPAVCSystemManager@@H_N@Z	009a5a30
+?NotifyFocus@FocusSink@@QAEX_N@Z	009f4e20
+?SetHasInputFocus@CInputManager@@QAEXJ@Z	009f4e20

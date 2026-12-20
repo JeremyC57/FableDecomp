@@ -1,0 +1,8 @@
+??A?$vector@V?$CCountedPointer@VCJoystick@@@@V?$allocator@V?$CCountedPointer@VCJoystick@@@@@std@@@std@@QAEAAV?$CCountedPointer@VCJoystick@@@@I@Z
+??C?$CCountedPointer@VCJoystick@@@@QBEPAVCJoystick@@XZ
+??C?$scoped_ptr@VCKeyboard@@@boost@@QBEPAVCKeyboard@@XZ
+??C?$scoped_ptr@VCMouse@@@boost@@QBEPAVCMouse@@XZ
+?begin@?$vector@V?$CCountedPointer@VCJoystick@@@@V?$allocator@V?$CCountedPointer@VCJoystick@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCJoystick@@@@XZ
+?get@?$scoped_ptr@VCKeyboard@@@boost@@QBEPAVCKeyboard@@XZ
+?get@?$scoped_ptr@VCMouse@@@boost@@QBEPAVCMouse@@XZ
+?size@?$vector@V?$CCountedPointer@VCJoystick@@@@V?$allocator@V?$CCountedPointer@VCJoystick@@@@@std@@@std@@QBEIXZ

@@ -1,0 +1,9 @@
+addr       parity           behav  name
+009a5a30   RELOCATION_MATCH PASS   SetHasInputFocus
+009f4e20   MATCH            PASS   SetHasInputFocus
+00a5fa70   MATCH            PASS   AddChar
+
+WINS: 3
+  009a5a30 RELOCATION_MATCH CSystemManager::?SetHasInputFocus@CSystemManager@@AAEX_N@Z
+  009f4e20 MATCH CInputManager::?SetHasInputFocus@CInputManager@@QAEX_N@Z
+  00a5fa70 MATCH CInkeyBuffer::?AddChar@CInkeyBuffer@@QAEXG_N@Z

@@ -1,0 +1,3 @@
+?AddChar@CInkeyBuffer@@QAEXG_N@Z
+?SetHasInputFocus@CInputManager@@QAEX_N@Z
+?SetHasInputFocus@CSystemManager@@AAEX_N@Z

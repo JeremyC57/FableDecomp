@@ -1,20 +1,19 @@
-// CInkeyBuffer::AddChar(unsigned short character, unsigned char flags) -- append a key to the 100-entry ring at +8 (write index +0x19c, read index +0x198): dropped when the ring is full (the next write index would meet the read index), else the character and flags stored and the write index advanced modulo 100
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5FA70, length 80 bytes.
-// Shape: unsigned `div` by 100 (edi) twice, the write index re-read for each store, `ret 8`.
-struct SInkeyEntry_Retail { unsigned short m_char; unsigned char m_flags; unsigned char _pad; };   // 4 bytes
-struct CInkeyBuffer {
-    unsigned char      _pad[8];
-    SInkeyEntry_Retail m_entries[100];             // +0x08 (a ring of 100)
-    unsigned long      m_read;                     // +0x198
-    unsigned long      m_write;                    // +0x19c
-    void AddChar(unsigned short character, unsigned char flags);
-};
+// CInkeyBuffer::AddChar(wchar_t character, bool pressed) -- append one character event to the 100-entry ring unless it is full
+// Leaf: ?AddChar@CInkeyBuffer@@QAEXG_N@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5FA70.
+// Respell + port (kit LF2_SYSMGR_1): Ego_r.pdb + FableWin.pdb ?AddChar@CInkeyBuffer@@QAEX_W_N@Z (wchar_t, bool), in the lane's VC7.1 wchar_t mangling `G`
+//   (descriptive line, basis best-evidence:pdb-name-wchar-mangling, as 0x00540320). Was ?AddChar@CInkeyBuffer@@QAEXGE@Z (unsigned char
+//   flags) on a local model, which left the landed caller WinProcedure 0x009A5B60's ?AddChar@CInkeyBuffer@@QAEXG_N@Z unresolved.
+//   Now on engine/CInkeyBuffer.h (ADDCHAR opt-in): Buffer +0x08 (CCharEvent {Char, Pressed}, 4 bytes), FirstChar +0x198, LastChar +0x19C.
+#define FABLE_RETAIL_CINKEYBUFFER_ADDCHAR
+#include <stddef.h>                  // wchar_t (VC7.1 default: a typedef of unsigned short)
+#include "engine/CInkeyBuffer.h"
 
-void CInkeyBuffer::AddChar(unsigned short character, unsigned char flags)
+void CInkeyBuffer::AddChar(wchar_t character, bool pressed)
 {
-    if ((m_write + 1) % 100 != m_read) {
-        m_entries[m_write].m_char = character;
-        m_entries[m_write].m_flags = flags;
-        m_write = (m_write + 1) % 100;
+    if ((LastChar + 1) % 100 != FirstChar) {
+        Buffer[LastChar].Char = character;
+        Buffer[LastChar].Pressed = pressed;
+        LastChar = (LastChar + 1) % 100;
     }
 }

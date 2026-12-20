@@ -131,6 +131,12 @@ private:
 private:
     unsigned char _pad_0x04[0x80 - 0x04];                                // +0x04 data members (opaque, see above)
 #endif
+#ifdef FABLE_RETAIL_CINPUTMANAGER_SETHASINPUTFOCUS
+public:
+ // Opt-in (row 0x009A5A30 CSystemManager::SetHasInputFocus, kit LF2_SYSMGR_1): Ego_r.pdb / FableWin.pdb
+ // ?SetHasInputFocus@CInputManager@@QAEX_N@Z, out of line at 0x009F4E20 (landed). Declaration only; no layout change.
+ void SetHasInputFocus(bool hasFocus);                                                                 // 0x009F4E20
+#endif
 };
 FABLE_STATIC_ASSERT_AT(60, sizeof(CInputManager) == 0x80);
 #ifdef FABLE_RETAIL_CINPUTMANAGER_JOYSTICKQUEUE

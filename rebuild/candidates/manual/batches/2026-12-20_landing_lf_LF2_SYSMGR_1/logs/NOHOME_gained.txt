@@ -1,0 +1,9 @@
+009a5a30	?Get@?$CCountedPointer@VCInputManager@@@@QBEPAVCInputManager@@XZ	listed: unbooked, unreached
+009f4e20	??A?$vector@V?$CCountedPointer@VCJoystick@@@@V?$allocator@V?$CCountedPointer@VCJoystick@@@@@std@@@std@@QAEAAV?$CCountedPointer@VCJoystick@@@@I@Z	listed: unbooked, unreached
+009f4e20	??C?$CCountedPointer@VCJoystick@@@@QBEPAVCJoystick@@XZ	listed: unbooked, unreached
+009f4e20	??C?$scoped_ptr@VCKeyboard@@@boost@@QBEPAVCKeyboard@@XZ	listed: unbooked, unreached
+009f4e20	??C?$scoped_ptr@VCMouse@@@boost@@QBEPAVCMouse@@XZ	listed: unbooked, unreached
+009f4e20	?begin@?$vector@V?$CCountedPointer@VCJoystick@@@@V?$allocator@V?$CCountedPointer@VCJoystick@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCJoystick@@@@XZ	listed: unbooked, unreached
+009f4e20	?get@?$scoped_ptr@VCKeyboard@@@boost@@QBEPAVCKeyboard@@XZ	listed: unbooked, unreached
+009f4e20	?get@?$scoped_ptr@VCMouse@@@boost@@QBEPAVCMouse@@XZ	listed: unbooked, unreached
+009f4e20	?size@?$vector@V?$CCountedPointer@VCJoystick@@@@V?$allocator@V?$CCountedPointer@VCJoystick@@@@@std@@@std@@QBEIXZ	listed: unbooked, unreached

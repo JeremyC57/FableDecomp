@@ -3371,7 +3371,6 @@ __vsnprintf	00bfedac	0099f1f0
 ??_7CFontBank@@6B@	0129ab38	009a0b30
 __imp__MessageBoxW@16	014402c8	009a4ed0
 __imp__GetForegroundWindow@0	01440378	009a57b0
-?NotifyFocus@FocusSink@@QAEX_N@Z	009f4e20	009a5a30
 ?UpdateActive@CSystemManager@@QAEXXZ	009a6370	009a6460
 ?Destroy_009a6b90@@YIXPAX@Z	009a6b90	009a6ee0
 ??_7CSystemManager@@6B@	0129affc	009a7440

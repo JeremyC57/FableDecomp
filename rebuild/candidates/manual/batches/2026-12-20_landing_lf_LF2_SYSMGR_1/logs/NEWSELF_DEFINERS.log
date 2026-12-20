@@ -1,0 +1,6 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 192 landed candidate objects
+orphan check: symbol cache 192 hits, 0 compiled ($S/orphan_cache)
+  ?AddChar@CInkeyBuffer@@QAEXG_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetHasInputFocus@CInputManager@@QAEX_N@Z: 2 landed objects define or reference it, 2 not cleared
+  ?SetHasInputFocus@CSystemManager@@AAEX_N@Z: 1 landed objects define or reference it, 1 not cleared

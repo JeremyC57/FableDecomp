@@ -1,0 +1,8 @@
+orphan check: 4 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15584 live self addresses added)
+orphan check: 4 symbols lose their last address
+orphan check: 185 landed candidate objects
+orphan check: symbol cache 185 hits, 0 compiled ($S/orphan_cache)
+  ?AddChar@CInkeyBuffer@@QAEXGE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSystemManager_SetHasInputFocus@@YIXPAVCSystemManager@@H_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?NotifyFocus@FocusSink@@QAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetHasInputFocus@CInputManager@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared

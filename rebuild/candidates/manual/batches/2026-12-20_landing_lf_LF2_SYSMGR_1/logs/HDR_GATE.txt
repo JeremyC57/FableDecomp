@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/9a/CSystemManager_SetHasInputFocus_009a5a30_test.cpp: new local class InputManagerModel (no shared header)
+NOTE	rebuild/tests/00/9a/CSystemManager_SetHasInputFocus_009a5a30_test.cpp: new local class SystemManagerModel (no shared header)

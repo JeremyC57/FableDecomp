@@ -1,0 +1,9 @@
+# leaf ?SetHasInputFocus@CInputManager@@QAEX_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$scoped_ptr@VCMouse@@@boost@@QBEPAVCMouse@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?get@?$scoped_ptr@VCMouse@@@boost@@QBEPAVCMouse@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$scoped_ptr@VCKeyboard@@@boost@@QBEPAVCKeyboard@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?get@?$scoped_ptr@VCKeyboard@@@boost@@QBEPAVCKeyboard@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@V?$CCountedPointer@VCJoystick@@@@V?$allocator@V?$CCountedPointer@VCJoystick@@@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCJoystick@@@@QBEPAVCJoystick@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CCountedPointer@VCJoystick@@@@V?$allocator@V?$CCountedPointer@VCJoystick@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCJoystick@@@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@V?$CCountedPointer@VCJoystick@@@@V?$allocator@V?$CCountedPointer@VCJoystick@@@@@std@@@std@@QAEAAV?$CCountedPointer@VCJoystick@@@@I@Z

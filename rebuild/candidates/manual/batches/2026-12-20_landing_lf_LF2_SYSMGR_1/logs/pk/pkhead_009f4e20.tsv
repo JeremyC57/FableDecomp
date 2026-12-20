@@ -1,0 +1,5 @@
+# leaf ?SetHasInputFocus@CInputManager@@QAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?get@?$scoped_ptr@VCMouse@@@@QBEPAVCMouse@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$scoped_ptr@VCMouse@@@@QBEPAVCMouse@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?get@?$scoped_ptr@VCKeyboard@@@@QBEPAVCKeyboard@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$scoped_ptr@VCKeyboard@@@@QBEPAVCKeyboard@@XZ

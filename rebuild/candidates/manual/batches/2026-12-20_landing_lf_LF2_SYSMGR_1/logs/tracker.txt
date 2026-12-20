@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	009a5a30	agree_unverified	->	agree_pdb	1	?SetHasInputFocus@CSystemManager@@AAEX_N@Z
+MOVE	009f4e20	split_fixable	->	agree_pdb	1	?SetHasInputFocus@CInputManager@@QAEX_N@Z
+MOVE	00a5fa70	agree_unverified	->	agree_descriptive	1	?AddChar@CInkeyBuffer@@QAEXG_N@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

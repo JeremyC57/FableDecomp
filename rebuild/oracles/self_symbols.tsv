@@ -17234,7 +17234,7 @@ address	symbol	status	leaf_given
 009a57b0	?IsApplicationActive@CSystemManager@@QAE_NXZ	RELOCATION_MATCH	IsApplicationActive
 009a5800	??1CSystemManager@@UAE@XZ	RELOCATION_MATCH	??1CSystemManager
 009a59a0	?SetExclusiveMode@CSystemManager@@QAE_N_N@Z	RELOCATION_MATCH	SetExclusiveMode
-009a5a30	?CSystemManager_SetHasInputFocus@@YIXPAVCSystemManager@@H_N@Z	RELOCATION_MATCH	SetHasInputFocus
+009a5a30	?SetHasInputFocus@CSystemManager@@AAEX_N@Z	RELOCATION_MATCH	?SetHasInputFocus@CSystemManager@@AAEX_N@Z
 009a5a50	?ActivateWindow@CSystemManager@@CIXPAV1@_N@Z	RELOCATION_MATCH	ActivateWindow
 009a60d0	?Uninitialise@CSystemManager@@QAEXXZ	RELOCATION_MATCH	?Uninitialise@CSystemManager@@QAEXXZ
 009a6370	?UpdateActive@CSystemManager@@QAEXXZ	RELOCATION_MATCH	UpdateActive
@@ -17984,7 +17984,7 @@ address	symbol	status	leaf_given
 009f4c60	?IsJoystickEventInQueue@CInputManager@@QAE_NJJPAVCInputEvent@@J@Z	RELOCATION_MATCH	IsJoystickEventInQueue
 009f4cf0	?StreamInputsToFile@CInputManager@@QAEXABVCVersion@@ABVCWideString@@@Z	MATCH	StreamInputsToFile
 009f4d40	?IsEventInQueue@CInputManager@@QAE_NABVCInputEvent@@@Z	RELOCATION_MATCH	IsEventInQueue
-009f4e20	?SetHasInputFocus@CInputManager@@QAEXJ@Z	MATCH	SetHasInputFocus
+009f4e20	?SetHasInputFocus@CInputManager@@QAEX_N@Z	RELOCATION_MATCH	?SetHasInputFocus@CInputManager@@QAEX_N@Z
 009f4e70	?SetExclusiveMode@CInputManager@@UAE_N_N@Z	MATCH	?SetExclusiveMode@CInputManager@@UAE_N_N@Z
 009f4ed0	?EventScanStart@CInputManager@@QBE_NAAVCInputEventScanInfo@@AAVCInputEvent@@@Z	MATCH	EventScanStart
 009f4f10	?EventScanNext@CInputManager@@QBE_NAAVCInputEventScanInfo@@AAVCInputEvent@@@Z	RELOCATION_MATCH	EventScanNext
@@ -19069,7 +19069,7 @@ address	symbol	status	leaf_given
 00a5f420	?Close@CStreamingFontDataBank@@UAEXXZ	RELOCATION_MATCH	?Close@CStreamingFontDataBank@@UAEXXZ
 00a5f6a0	?CreateCRC@CStreamingFontBankStateBlock@@UAEKXZ	RELOCATION_MATCH	?CreateCRC@CStreamingFontBankStateBlock@@UAEKXZ
 00a5f9d0	?GetLastModifiedTime@CStreamingFontDataBank_Methods@@QAE?AVCDateAndTime@@ABVCCharString@@@Z	RELOCATION_MATCH	GetLastModifiedTime
-00a5fa70	?AddChar@CInkeyBuffer@@QAEXGE@Z	MATCH	AddChar
+00a5fa70	?AddChar@CInkeyBuffer@@QAEXG_N@Z	RELOCATION_MATCH	?AddChar@CInkeyBuffer@@QAEXG_N@Z
 00a5fac0	?GetChar@CInkeyBuffer@@QAE_NPAGPA_N@Z	MATCH	GetChar
 00a5fc30	??0?$CCountedPointer@VCJoystick@@@@QAE@PAVCJoystick@@@Z	RELOCATION_MATCH	??0?$CCountedPointer@VCJoystick@@@@QAE@PAVCJoystick@@@Z
 00a5fca0	??$__uninitialized_copy@PAV?$CCountedPointer@VCJoystick@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCJoystick@@@@PAV1@00ABU__false_type@0@@Z	MATCH	??$__uninitialized_copy@PAV?$CCountedPointer@VCJoystick@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCJoystick@@@@PAV1@00ABU__false_type@0@@Z
