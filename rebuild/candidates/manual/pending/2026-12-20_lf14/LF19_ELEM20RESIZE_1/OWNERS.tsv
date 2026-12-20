@@ -1,0 +1,4 @@
+address	leaf
+0046acce	?resize@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@QAEXIABVCSoundBankEntry@@@Z
+005c2a13	?resize@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXIABVCItem@NInventory@@@Z
+005c2a5c	?Resize@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXJ@Z

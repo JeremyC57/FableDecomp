@@ -1,0 +1,9 @@
+old	new	address	note
+?resize@CRetailVector_elem20@@QAEXKABUSElement20@@@Z	?resize@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@QAEXIABVCSoundBankEntry@@@Z	0046acce	the self (respell_batch)
+?Erase@CRetailVector_elem20@@QAEPAUSElement20@@PAU2@0@Z	?erase@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@QAEPAVCSoundBankEntry@@PAV3@0@Z	0046acce	the call / reference to 0x0046AD17 (respell_batch)
+?Insert@CRetailVector_elem20@@QAEXPAUSElement20@@KABU2@@Z	?_M_fill_insert@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@QAEXPAVCSoundBankEntry@@IABV3@@Z	0046acce	the call / reference to 0x0046AD59 (respell_batch)
+?resize@CRetailVector_elem20@@QAEXKABUSElement20@@@Z	?resize@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXIABVCItem@NInventory@@@Z	005c2a13	the self (respell_batch)
+?Erase_005c1ecc@CRetailVector_elem20@@QAEPAUSElement20@@PAU2@0@Z	?erase@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAVCItem@NInventory@@PAV34@0@Z	005c2a13	the call / reference to 0x005C1ECC (respell_batch)
+?Insert_005c2831@CRetailVector_elem20@@QAEXPAUSElement20@@KABU2@@Z	?_M_fill_insert@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXPAVCItem@NInventory@@IABV34@@Z	005c2a13	the call / reference to 0x005C2831 (respell_batch)
+?ClearEntry@CSoundPairTable_005c2a5c@@QAEXJ@Z	?Resize@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXJ@Z	005c2a5c	the self (respell_batch)
+?SetAt@CSoundPairArray@@QAEXJABUSSoundPairEntry@@@Z	?resize@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXIABVCItem@NInventory@@@Z	005c2a5c	the call / reference to 0x005C2A13 (respell_batch)

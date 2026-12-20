@@ -1,0 +1,4 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/46/CRetailVectorelem20_resize_0046acce.cpp	a94c3917df909b8448ba3fdc43f108cc20edfb01	23	stage/rebuild/src/compiled/00/46/CRetailVectorelem20_resize_0046acce.cpp	replace	45b0f03e09d892b489839e147683ff1b5b62b359
+rebuild/src/compiled/00/5c/CRetailVectorelem20_resize_005c2a13.cpp	317b4b1335638656289459105317294c54a625c9	24	stage/rebuild/src/compiled/00/5c/CRetailVectorelem20_resize_005c2a13.cpp	replace	69bd7b3bcdd8c5977da4fdb551068c0f4c0a4a85
+rebuild/src/compiled/00/5c/unattributed_ClearEntry_005c2a5c.cpp	e6b46d5f62127dddaefa5c0218dec6323655d83d	40	stage/rebuild/src/compiled/00/5c/unattributed_ClearEntry_005c2a5c.cpp	replace	b4c8d983ba2581f4004d1fd4ee2d1164c42c178c
