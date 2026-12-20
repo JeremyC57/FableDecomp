@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+00762ab0	?InitialiseFrom@CTCShapeManager@@QAEXPBV1@@Z	?InitialiseFrom@CTCShapeManager@@QAEXPBV1@@Z	?Destroy_00763a10@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCShape@NShape@@@@SIXPAX@Z
+00762ab0	?InitialiseFrom@CTCShapeManager@@QAEXPBV1@@Z	?InitialiseFrom@CTCShapeManager@@QAEXPBV1@@Z	?AddNewShape@CTCShapeManager@@QAEXUCShapePointer@@@Z	?AddNewShape@CTCShapeManager@@QAEXV?$CCountedPointer@VCShape@NShape@@@@@Z

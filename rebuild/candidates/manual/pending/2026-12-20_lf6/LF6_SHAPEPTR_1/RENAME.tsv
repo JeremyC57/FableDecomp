@@ -1,0 +1,3 @@
+old	new	address	note
+?Destroy_00763a10@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCShape@NShape@@@@SIXPAX@Z	00762ab0	the call / reference to 0x00763A10 (respell_batch)
+?AddNewShape@CTCShapeManager@@QAEXUCShapePointer@@@Z	?AddNewShape@CTCShapeManager@@QAEXV?$CCountedPointer@VCShape@NShape@@@@@Z	00762ab0	the call / reference to 0x00762580 (respell_batch)

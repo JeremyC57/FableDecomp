@@ -1,0 +1,2 @@
+owner	old	new	target
+00762ab0	?AddNewShape@CTCShapeManager@@QAEXUCShapePointer@@@Z	?AddNewShape@CTCShapeManager@@QAEXV?$CCountedPointer@VCShape@NShape@@@@@Z	00762580
