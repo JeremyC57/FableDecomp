@@ -1,0 +1,526 @@
+diff --git a/rebuild/src/compiled/00/99/CDataInputStream_SetPositionAssumeWithinSourceChunk_00993c10.cpp b/rebuild/src/compiled/00/99/CDataInputStream_SetPositionAssumeWithinSourceChunk_00993c10.cpp
+index 7386269c6e..f93d2dab9b 100644
+--- a/rebuild/src/compiled/00/99/CDataInputStream_SetPositionAssumeWithinSourceChunk_00993c10.cpp
++++ b/rebuild/src/compiled/00/99/CDataInputStream_SetPositionAssumeWithinSourceChunk_00993c10.cpp
+@@ -1,26 +1,18 @@
+-// CDataInputStream::SetPositionAssumeWithinSourceChunk(unsigned long)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00993C10, oracle length 39 bytes.
+-// Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
+-//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
+-//
++// 00993c10 CDataInputStream::SetPositionAssumeWithinSourceChunk
++// Leaf: ?SetPositionAssumeWithinSourceChunk@CDataInputStream@@IAEXK@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00993C10, oracle length 39 bytes; Ego_r.pdb / FableWin.pdb
++// ?SetPositionAssumeWithinSourceChunk@CDataInputStream@@IAEXK@Z (protected).
+ // Retail bytes:  mov edx,[esp+4] ; mov eax,[ecx+4] ; push esi ; push edi ; mov edi,[ecx+0Ch] ; mov esi,edx ; sub esi,eax ; add edi,esi ; mov esi,[ecx+14h] ; sub eax,edx ; add esi,eax ; mov [ecx+0Ch],edi ; pop edi ; mov [ecx+14h],esi ; mov [ecx+4],edx ; pop esi ; ret 4
+-// engine/CDataInputStream.h (PDB): +0x04 StreamPos, +0x0C CurrentSourcePtr, +0x14
+-// SourceChunkBytesRemaining. Seeks within the current source chunk: the source pointer moves by
+-// the delta, the bytes-remaining count shrinks by it, and the stream position is updated.
+-//
+-// Lane feedback: SRC_FAIL was pointer arithmetic on the header's `void*`; cast to unsigned char*. The retail
+-// body computes the forward and backward deltas separately (no shared local). MATCH.
++// engine/CDataInputStream.h (PDB): +0x04 StreamPos, +0x0C CurrentSourcePtr, +0x14 SourceChunkBytesRemaining. Seeks within the current
++// source chunk: the source pointer moves by the delta, the bytes-remaining count shrinks by it (the two deltas computed separately),
++// and the stream position is updated. The body is the header's inline (FABLE_RETAIL_CDATAINPUTSTREAM_CHUNKSEEK), which the stream rows
++// emit as pick-any copies; this row emits retail's out-of-line copy through the scaffolding helper (rule-3 home change form (b),
++// protected member: explicit-instantiation address-of form).
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAINPUTSTREAM_CHUNKSEEK
+ #include "engine/CDataInputStream.h"
+-
+-struct CDataInputStream_Methods : CDataInputStream {
+-    void SetPositionAssumeWithinSourceChunk(unsigned long position);
+-};
+-
+-void CDataInputStream_Methods::SetPositionAssumeWithinSourceChunk(unsigned long position)
+-{
+-    // Two independently computed deltas (retail does not share `position - StreamPos` between
+-    // the pointer advance and the bytes-remaining update; a common `delta` local is 14 bytes shorter).
+-    this->CurrentSourcePtr           = (unsigned char*)this->CurrentSourcePtr + (position - this->StreamPos);
+-    this->SourceChunkBytesRemaining += this->StreamPos - position;
+-    this->StreamPos                  = position;
+-}
+\ No newline at end of file
++namespace {   // Fidelity: scaffolding, not retail (emits the inline protected member as this row's COMDAT; EXTRA_RULES 2026-11-20 form)
++typedef void (CDataInputStream::*SetPositionAssumeWithinSourceChunkPtr)(unsigned long);
++template<SetPositionAssumeWithinSourceChunkPtr F> struct CAddressOfSetPositionAssumeWithinSourceChunk { static SetPositionAssumeWithinSourceChunkPtr Get() { return F; } };
++template struct CAddressOfSetPositionAssumeWithinSourceChunk<&CDataInputStream::SetPositionAssumeWithinSourceChunk>;
++}
+diff --git a/rebuild/src/compiled/00/9c/CBankFileEntryUpdateData_SetInfo_009cc6f0.cpp b/rebuild/src/compiled/00/9c/CBankFileEntryUpdateData_SetInfo_009cc6f0.cpp
+index 4da552b0fd..938749ff6f 100644
+--- a/rebuild/src/compiled/00/9c/CBankFileEntryUpdateData_SetInfo_009cc6f0.cpp
++++ b/rebuild/src/compiled/00/9c/CBankFileEntryUpdateData_SetInfo_009cc6f0.cpp
+@@ -1,46 +1,26 @@
+-// CBankFileEntryUpdateData::SetInfo(const CArray<char>&) -- replace the owned info buffer with a copy of the array
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009CC6F0, oracle length 89 bytes.
+-// Callees: operator delete[] @ 0x00BFEB1C, operator new[] @ 0x00BFEB22 (both __cdecl, `add esp,4`); the copy is the
+-//          intrinsic memcpy (`rep movsd ; rep movsb`).
+-//
+-// Retail bytes:  push ebx ; mov ebx,ecx ; mov eax,[ebx+8] ; push esi ; xor esi,esi ; cmp eax,esi ; je A ; push eax ; call operator delete[] ; add esp,4 ; mov [ebx+8],esi ;
+-//                A: mov [ebx+4],esi ; mov esi,[esp+0Ch] ; mov eax,[esi+4] ; sub eax,[esi] ; mov [ebx+4],eax ; je E ; push eax ; call operator new[] ; mov [ebx+8],eax ;
+-//                mov ecx,[esi] ; mov edx,[esi+4] ; add esp,4 ; sub edx,ecx ; je B ; mov esi,ecx ; B: mov ecx,[ebx+4] ; push edi ; mov edi,eax ; mov eax,ecx ; shr ecx,2 ;
+-//                rep movsd ; mov ecx,eax ; and ecx,3 ; rep movsb ; pop edi ; E: pop esi ; pop ebx ; ret 4
+-// Free the old buffer (size then zeroed), take the array's byte count, and when it is non-zero
+-// allocate and memcpy from the array's data accessor; that inline accessor hands back the first
+-// element for a non-empty array and the array object's own address otherwise (`mov esi,ecx` is
+-// skipped when end == first), which is why the source register is conditionally rewritten.  The
+-// element count is re-read from the member for the copy length.
+-void __cdecl operator delete[](void* block);   // MSVCR71 import thunk 0x00BFEB1C (the lane <new> lacks it)
+-void* __cdecl operator new[](unsigned int size);   // MSVCR71 import thunk 0x00BFEB22 (the lane <new> lacks it)
+-struct CArray_char {                 // retail CArray<char>: 12 bytes
+-    char* m_pFirst;
+-    char* m_pLast;
+-    char* m_pEnd;
+-    long GetCount() const { return m_pLast - m_pFirst; }
+-    const char* GetData() const { return m_pLast - m_pFirst != 0 ? m_pFirst : reinterpret_cast<const char*>(this); }
+-};
+-
+-extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int count);
+-
+-class CBankFileEntryUpdateData { public:
+-    unsigned char _pad[4];
+-    unsigned long m_infoSize;        // +0x04
+-    char*         m_pInfo;           // +0x08
+-    void SetInfo(const CArray_char& info);   // 0x009CC6F0
+-};
+-
+-void CBankFileEntryUpdateData::SetInfo(const CArray_char& info)
+-{
+-    if (m_pInfo != 0) {
+-        delete[] m_pInfo;
+-        m_pInfo = 0;
+-    }
+-    m_infoSize = 0;
+-    m_infoSize = info.GetCount();
+-    if (m_infoSize != 0) {
+-        m_pInfo = new char[m_infoSize];
+-        memcpy(m_pInfo, info.GetData(), m_infoSize);
+-    }
+-}
+\ No newline at end of file
++// 009cc6f0 CBankFileEntryUpdateData::SetInfo
++// Leaf: ?SetInfo@CBankFileEntryUpdateData@@AAEXABV?$CArray@D@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009CC6F0; Ego_r.pdb / FableWin.pdb ?SetInfo@CBankFileEntryUpdateData@@AAEXABV?$CArray@D@@@Z
++// (private). Callees: operator delete[] 0x00BFEB1C, operator new[] 0x00BFEB22 (MSVCR71 import thunks), memcpy (intrinsic rep movs).
++// Frees InfoBuffer (+0x08), clears InfoSize (+0x04, twice as the source does), then copies the array's bytes into a fresh buffer.
++// The body is the header's inline SetInfo (engine/CBankFileEntryUpdateData.h, FABLE_RETAIL_CBANKFILE_READENTRIES_PASS26), which the
++// bank rows that expand it emit as pick-any copies; this row emits retail's one out-of-line copy through the scaffolding helper
++// (rule-3 home change form (b), private member: explicit-instantiation address-of form).
++#define FABLE_RETAIL_CBANKFILE_READENTRIES_PASS26
++#define FABLE_RETAIL_CBANKFILEENTRYUPDATEDATA_RETAIL
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CARRAY_ORIGINAL_USER_SPECIAL_MEMBERS_PASS22
++#define FABLE_RETAIL_CARRAY_GETASCARRAY_START
++#define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22
++#include <stddef.h>
++void __cdecl operator delete[](void* block);       // MSVCR71 import thunk 0x00BFEB1C (the lane <new> lacks it; as the landed row)
++void* __cdecl operator new[](unsigned int size);   // MSVCR71 import thunk 0x00BFEB22
++#include <string.h>
++#include "engine/CBankFileEntryUpdateData.h"
++namespace {   // Fidelity: scaffolding, not retail (emits the inline private member as this row's COMDAT; EXTRA_RULES 2026-11-20 form)
++typedef void (CBankFileEntryUpdateData::*SetInfoPtr)(const CArray<char>&);
++template<SetInfoPtr F> struct CAddressOfSetInfo { static SetInfoPtr Get() { return F; } };
++template struct CAddressOfSetInfo<&CBankFileEntryUpdateData::SetInfo>;
++}
+diff --git a/rebuild/src/compiled/00/9c/CBankFile_Align_009cbb90.cpp b/rebuild/src/compiled/00/9c/CBankFile_Align_009cbb90.cpp
+index c6baa1b390..7d9efe3c04 100644
+--- a/rebuild/src/compiled/00/9c/CBankFile_Align_009cbb90.cpp
++++ b/rebuild/src/compiled/00/9c/CBankFile_Align_009cbb90.cpp
+@@ -1,60 +1,16 @@
+-// CBankFile::Align(unsigned long)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009CBB90, oracle length 24 bytes.
+-// Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
+-//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
+-//
++// 009cbb90 CBankFile::Align
++// Leaf: ?Align@CBankFile@@QBEKK@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009CBB90, oracle length 24 bytes; Ego_r.pdb 0x00B198E0 / FableWin.pdb ?Align@CBankFile@@QBEKK@Z
++// (lib_bank_file.obj); Ego_d line 1216, parameter n.
+ // Retail bytes:  mov ecx,[ecx+98h] ; mov eax,[esp+4] ; lea eax,[ecx+eax-1] ; xor edx,edx ; div ecx ; imul eax,ecx ; ret 4
+-// Rounds `size` up to the bank's alignment (unsigned arithmetic: div/imul).
+-
+-// Retail CBankFile layout. In the shipped binary every std::vector / CArray / map / CVectorMap is
+-// 4 bytes smaller than in Ego_r.pdb (engine/CBankFile.h), so each container before a member moves
+-// it 4 bytes earlier: the four CArrays before +0x48 give PDB-0x10 from there on, and the three
+-// maps + CVectorMap + CArray between +0xAC and +0x110 give PDB-0x24 for ProgressCallback and
+-// WarningFlag. The members below are the PDB names at their retail offsets.
+-struct CDiskFileWin32Calls;
+-struct CProgressCallbackCalls;
+-struct CBankFile_Retail {
+-    void*                   __vftable;                 // +0x00
+-    unsigned long           Size;                      // +0x04
+-    unsigned char           Symbols[0x0C];             // +0x08 CArray<CCharString>        (retail 12 bytes)
+-    unsigned char           Checksums[0x0C];           // +0x14 CArray<unsigned long>      (retail 12 bytes)
+-    unsigned char           RuntimeData[0x0C];         // +0x20 CArray<CRuntimeData>       (retail 12 bytes)
+-    unsigned char           UpdateData[0x0C];          // +0x2C CArray<CBankFileEntryUpdateData*> (retail 12 bytes)
+-    unsigned char           PackedDataOffset[0x10];    // +0x38 CPackedUIntArray   (PDB +0x48)
+-    unsigned char           PackedDataSize[0x10];      // +0x48 CPackedUIntArray   (PDB +0x58)
+-    unsigned char           PackedDataType[0x10];      // +0x58 CPackedUIntArray   (PDB +0x68)
+-    unsigned char           PackedValid[0x10];         // +0x68 CPackedUIntArray   (PDB +0x78)
+-    unsigned long           OpenFlags;                 // +0x78                    (PDB +0x88)
+-    CDiskFileWin32Calls*    BankFile_Data;             // +0x7C CCountedPointer<CDiskFileWin32>::Data (PDB +0x8C)
+-    void*                   BankFile_Info;             // +0x80
+-    void*                   Filename_PStringData;      // +0x84 CWideString
+-    void*                   BankHandle_PStringData;    // +0x88 CCharString
+-    bool                    RetailMode;                // +0x8C
+-    bool                    ReadOnly;                  // +0x8D
+-    bool                    WrittenToFile;             // +0x8E
+-    bool                    Solid;                     // +0x8F
+-    unsigned long           ChangeCount;               // +0x90
+-    bool                    FileValid;                 // +0x94
+-    bool                    UpdatingFlag;              // +0x95
+-    unsigned char           _pad_0x96[2];
+-    unsigned long           Alignment;                 // +0x98                    (PDB +0xA8)
+-    unsigned long           BankFormatVersion;         // +0x9C
+-    unsigned long           HeaderSize;                // +0xA0                    (PDB +0xB0)
+-    unsigned long           FileInformationSize;       // +0xA4                    (PDB +0xB4)
+-    unsigned long           FileSize;                  // +0xA8                    (PDB +0xB8)
+-    unsigned char           SymbolIndices[0x0C];       // +0xAC map<CCharString,ulong>      (retail 12 bytes)
+-    unsigned char           OldSymbolIndices[0x0C];    // +0xB8 map<CCharString,ulong>      (retail 12 bytes)
+-    unsigned char           FilenameIndices[0x0C];     // +0xC4 multimap<CCharString,ulong> (retail 12 bytes)
+-    unsigned char           SymbolCRCIndices[0x10];    // +0xD0 CVectorMap<ulong,ulong>     (retail 16 bytes)
+-    unsigned char           BlockOrder[0x0C];          // +0xE0 CArray<unsigned long>       (retail 12 bytes)
+-    CProgressCallbackCalls* ProgressCallback;          // +0xEC                    (PDB +0x110)
+-    void*                   HeaderEnumerationType_PStringData; // +0xF0 CCharString
+-    bool                    WarningFlag;               // +0xF4                    (PDB +0x118)
+-    unsigned long Align(unsigned long size);
+-};
+-
+-unsigned long CBankFile_Retail::Align(unsigned long size)
+-{
+-    unsigned long alignment = this->Alignment;
+-    return (size + alignment - 1) / alignment * alignment;
+-}
+\ No newline at end of file
++// Rounds `n` up to the bank's Alignment (+0x98 on engine/CBankFile.h, its static assert). The same body is the header's inline Align
++// (FABLE_RETAIL_CBANKFILE_WRITEFILEINFORMATION, which row 0x009CE370 expands and emits as a pick-any copy); here it is spelt inline on the
++// NF72 declaration (FABLE_RETAIL_CBANKFILE_ALIGN) and emitted through the scaffolding helper (rule-3 home change form (a)).
++#define FABLE_RETAIL_CBANKFILE_ALIGN
++#include "engine/CBankFile.h"
++inline unsigned long CBankFile::Align(unsigned long n) const { return (n + Alignment - 1) / Alignment * Alignment; }
++namespace {   // Fidelity: scaffolding, not retail (emits the inline member as this row's COMDAT; the address-of form of the rule-3 home change)
++typedef unsigned long (CBankFile::*AlignPtr)(unsigned long) const;
++template<AlignPtr F> struct CAddressOfAlign { static AlignPtr Get() { return F; } };
++template struct CAddressOfAlign<&CBankFile::Align>;
++}
+diff --git a/rebuild/src/compiled/00/9c/CBufferChunk_CBufferChunk_009c6020.cpp b/rebuild/src/compiled/00/9c/CBufferChunk_CBufferChunk_009c6020.cpp
+index 0c77cfad80..033ad5b5f1 100644
+--- a/rebuild/src/compiled/00/9c/CBufferChunk_CBufferChunk_009c6020.cpp
++++ b/rebuild/src/compiled/00/9c/CBufferChunk_CBufferChunk_009c6020.cpp
+@@ -1,41 +1,31 @@
+-// CBufferChunk::~CBufferChunk() -- release the chunk's memory block back to the global allocator (the inlined GFFreeFromGlobalAllocator), tearing the allocator down when it is flagged to die once empty
+-// Leaf: ??1CBufferChunk
++// 009c6020 CFileInstaller::CBufferChunk::~CBufferChunk
++// Leaf: ??1CBufferChunk@CFileInstaller@@QAE@XZ
+ // Flags: /d2inlT114
+-// Inline-budget: /d2inlT114 (EXTRA_RULES 2026-11-08 preference 2; replaces the nf140 FABLE_FORCEINLINE in the header) -- retail
+-//   expands the header inlines CMemoryAllocator::Deallocate and Destroy (engine/CMemoryAllocator.h opt-in
+-//   FABLE_RETAIL_CMEMORYALLOCATOR_DEALLOCATE, plain inline) here; at the default threshold both stay calls (DIFFER 69v98).
+-//   Sweep NF145: T74..T113 all DIFFER, T114 is the smallest match (T114..T2000 match on 0x00BD9B90; /d2inlS85 also matches there).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009C6020, length 98 bytes.
+-// Callees: CMemoryAllocator::EnterSynchronisation @ 0x009F2000 / CMemoryAllocator::LeaveSynchronisation @ 0x009F2010 (the tail jump),
+-// CMemoryAllocator::InternalDeallocate(void*) @ 0x009F2920, CMemoryAllocator::GetAllocationCount() @ 0x009F1F10,
+-// CMemoryAllocator::~CMemoryAllocator @ 0x009F2310, the class's `__fastcall` operator delete @ 0x009F1F90.
+-// Globals: the allocator @ 0x013CAA90, the destroy-when-empty flag @ 0x013CAA94.
+-// Layout = Ego_r.pdb CBufferChunk (8 bytes): Mem +0, Used +4, IsInput +5.
+-// Shape: `if (Mem) CMemoryAllocator::Deallocate(Mem);` with the landed free function (0x009A4350) inlined: Mem is read
+-// once into esi, the early `pop esi ; ret` is the outer null test, the inlined body re-tests the block after taking
+-// the lock, `delete` of the global is the null-tested destructor + class operator delete pair, and the lock release is
+-// the tail jump.
++// Inline-budget: /d2inlT114 (kept from the landed row; EXTRA_RULES 2026-11-08 preference 2): retail expands the header inlines
++//   CMemoryAllocator::Deallocate and Destroy here; at the default threshold both stay calls (DIFFER 69v98).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009C6020; Ego_r.pdb ??1CBufferChunk@CFileInstaller@@QAE@XZ (CFileInstaller::CBufferChunk,
++// 8 bytes: Mem +0, Used +4, IsInput +5; engine/CFileInstaller.h). Callee: CMemoryAllocator::Deallocate (inline: the allocator's
++// synchronised free) when Mem is set.
++// Row 0x009C6D60 (std::__destroy_aux) expands the same inline destructor and emits it as a pick-any copy; this row emits retail's
++// out-of-line copy (rule-3 home change form (a): inline here, emitted through the scaffolding below; a destructor has no address, so the
++// helper's array delete passes it by address).
+ #include "fable_compiler.h"
+-// NF140 (q4197 / q4198): the allocation is the inline public static CMemoryAllocator::Allocate(size, flags) of engine/CMemoryAllocator.h
+-// (Ego_r.pdb / FableWin.pdb ?Allocate@CMemoryAllocator@@SIPAXKK@Z, inline in release): ?Create@CMemoryAllocator@@KIXXZ 0x009F2870, the protected
+-// statics ?EnterSynchronisation@CMemoryAllocator@@KIXXZ 0x009F2000 / ?LeaveSynchronisation@CMemoryAllocator@@KIXXZ 0x009F2010 (both PDBs),
+-// PMemoryAllocator 0x013CAA90 and InternalAllocate 0x009F2A40, as the landed 0x009A3640 binds them.
+-// NF140 (q4197 / q4198): the frees are the inline public static CMemoryAllocator::Deallocate(block) (FableWin.pdb ?Deallocate@CMemoryAllocator@@SIXPAX@Z,
+-// out of line at 0x009A4350; engine/CMemoryAllocator.h opt-in FABLE_RETAIL_CMEMORYALLOCATOR_DEALLOCATE, the body of the landed 0x009F2B20).
+ #define FABLE_RETAIL_CMEMORYALLOCATOR_DEALLOCATE
+ #include "engine/CMemoryAllocator.h"
+-
+-
+-class CBufferChunk {
+-public:
+-    unsigned char* Mem;                       // +0x00
+-    bool           Used;                      // +0x04
+-    bool           IsInput;                   // +0x05
+-    ~CBufferChunk();
+-};
+-
+-CBufferChunk::~CBufferChunk()
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCOMPRESSORZLIB
++#define FABLE_RETAIL_CACOMPRESSOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#include <string.h>
++#include "engine/CFileInstaller.h"
++inline CFileInstaller::CBufferChunk::~CBufferChunk()
+ {
+     if (Mem)
+         CMemoryAllocator::Deallocate(Mem);
+-}
+\ No newline at end of file
++}
++namespace {   // Fidelity: scaffolding, not retail (emits the inline destructor as this row's COMDAT: array delete takes its address)
++template<int N> struct CEmitBufferChunkDtor { static void Destroy(CFileInstaller::CBufferChunk* p) { delete[] p; } };
++template struct CEmitBufferChunkDtor<0>;
++}
+diff --git a/rebuild/src/compiled/00/9c/CFileInstaller_FreeBuffer_009c3330.cpp b/rebuild/src/compiled/00/9c/CFileInstaller_FreeBuffer_009c3330.cpp
+index 5f86d870cd..15fb036ae0 100644
+--- a/rebuild/src/compiled/00/9c/CFileInstaller_FreeBuffer_009c3330.cpp
++++ b/rebuild/src/compiled/00/9c/CFileInstaller_FreeBuffer_009c3330.cpp
+@@ -1,32 +1,33 @@
+-// CFileInstaller::FreeBuffer(SInstallBuffer* buffer) -- when the buffer is marked in use (+4): clear the mark, count a free buffer (+0x30), drop the pending count (+0x34) by one if the buffer's "pending" byte (+5) is set, and signal the two events at +0x84 and +0x88
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009C3330, length 69 bytes.
+-// Callees: KERNEL32 SetEvent (IAT 0x0143FDE0, twice through edi: `__declspec(dllimport)`). Shape: the in-use byte through cl, the pending byte through dl
+-// turned into 0/1 with `setne cl` and subtracted, edi saved only around the two signals, `ret 4`. The manifest label is the class's.
+-extern "C" __declspec(dllimport) int __stdcall SetEvent(void* event);   // IAT 0x0143FDE0
+-
+-struct SInstallBuffer_009c3330 {
+-    long m_0;
+-    bool m_inUse;                                  // +0x04
+-    bool m_pending;                                // +0x05
+-};
+-
+-class CFileInstaller { public:
+-    unsigned char _pad[0x30];
+-    long          m_freeBuffers;                   // +0x30
+-    long          m_pendingBuffers;                // +0x34
+-    unsigned char _pad38[0x4c];
+-    void*         m_hBufferFreedEvent;             // +0x84
+-    void*         m_hWakeEvent;                    // +0x88
+-    void FreeBuffer(SInstallBuffer_009c3330* buffer);
+-};
+-
+-void CFileInstaller::FreeBuffer(SInstallBuffer_009c3330* buffer)
++// 009c3330 CFileInstaller::FreeBuffer
++// Leaf: ?FreeBuffer@CFileInstaller@@IAEXPAVCBufferChunk@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009C3330; Ego_r.pdb / FableWin.pdb ?FreeBuffer@CFileInstaller@@IAEXPAVCBufferChunk@1@@Z (protected).
++// Callees: KERNEL32 SetEvent (IAT 0x0143FDE0, twice).
++// Clears the chunk's Used byte (+4), counts it back into AvailableBuffers (+0x30), drops AllocatedInputBuffers (+0x34) when the chunk
++// was an input buffer (IsInput +5), then wakes both worker threads (Event +0x84, DecompressionEvent +0x88): engine/CFileInstaller.h.
++// Rows 0x009C3FB0 / 0x009C3C20 expand the same inline text; this row emits retail's one out-of-line copy through the scaffolding
++// helper (rule-3 home change form (a), protected member: explicit-instantiation address-of form).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCOMPRESSORZLIB
++#define FABLE_RETAIL_CACOMPRESSOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_WIN32_OVERLAPPED_FILE_API_PASS27
++#include <string.h>
++#include "engine/CFileInstaller.h"
++inline void CFileInstaller::FreeBuffer(CBufferChunk* pchunk)
+ {
+-    if (buffer->m_inUse) {
+-        buffer->m_inUse = false;
+-        ++m_freeBuffers;
+-        m_pendingBuffers -= (buffer->m_pending ? 1 : 0);
+-        SetEvent(m_hBufferFreedEvent);
+-        SetEvent(m_hWakeEvent);
++    if (pchunk->Used)
++    {
++        pchunk->Used = false;
++        ++AvailableBuffers;
++        AllocatedInputBuffers -= (pchunk->IsInput ? 1 : 0);
++        SetEvent(Event);
++        SetEvent(DecompressionEvent);
+     }
+-}
+\ No newline at end of file
++}
++namespace {   // Fidelity: scaffolding, not retail (emits the inline protected member as this row's COMDAT; EXTRA_RULES 2026-11-20 form)
++typedef void (CFileInstaller::*FreeBufferPtr)(CFileInstaller::CBufferChunk*);
++template<FreeBufferPtr F> struct CAddressOfFreeBuffer { static FreeBufferPtr Get() { return F; } };
++template struct CAddressOfFreeBuffer<&CFileInstaller::FreeBuffer>;
++}
+diff --git a/rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_GrowFreeArea_00a02c00.cpp b/rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_GrowFreeArea_00a02c00.cpp
+index 277b8a3c3e..27941ad4ab 100644
+--- a/rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_GrowFreeArea_00a02c00.cpp
++++ b/rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_GrowFreeArea_00a02c00.cpp
+@@ -1,32 +1,59 @@
+-// CHandleBasedMemoryPool::GrowFreeArea(CHeader*&) PDB00B6DB90. Leaf: GrowFreeArea
+-#define CHandleBasedMemoryPool CHandleBasedMemoryPoolDonor
++// 00a02c00 CHandleBasedMemoryPool::GrowFreeArea
++// Leaf: ?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A02C00, 285 bytes; Ego_r.pdb 0x00B6DB90 ?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@1@@Z
++// (private). Callees: CombineAreas 0x00A01E40, FindFreeArea, MoveArea, CombineAdjacentAreas 0x00A02470, the CanMoveResource virtual.
++// Tries to grow `area` into its next contiguous neighbour (merge a free one; move a movable resource out of the way), then into the
++// previous one; members are Ego_r's CHeader (engine/CHandleBasedMemoryPool.h, FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_DEFRAG).
++// Row 0x00A02DF0 (PartialDefragment) defines the same text above its body (retail's same-TU order), now inline; this row emits retail's
++// out-of-line copy through the scaffolding helper (rule-3 home change form (a), private member: explicit-instantiation address-of form).
++#define FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_DEFRAG
+ #include "engine/CHandleBasedMemoryPool.h"
+-#undef CHandleBasedMemoryPool
+-struct BaseClass {BaseClass();virtual ~BaseClass();}; // genuine99A2D0/99A2E0
+-struct BaseNonCopyable:BaseClass {BaseNonCopyable();virtual ~BaseNonCopyable();}; // genuine99A2F0/99A300
+-struct Header {Header();void*Resource;long Handle,Size;short Padding;unsigned char Status,Locked;Header**RefAvailable;Header*NextAvailable,*PrevContiguous,*NextContiguous;}; //PDBB6CBD0, native32 no repository header
+-class CHandleBasedMemoryPool:public BaseNonCopyable { public:
+- CHandleBasedMemoryPool();virtual ~CHandleBasedMemoryPool();
+- virtual void MoveResource(void*,long,void*,void*,unsigned long);
+- virtual bool CanMoveResource(void*,long);
+- virtual void ValidateResource(void*);
+- void CombineAreas(Header*,Header*);Header*FindFreeArea(long);void MoveArea(Header*,Header*);void CombineAdjacentAreas(Header*&);
+- bool GrowFreeArea(Header*&);
+-};
+-// NativeVT129C964 4 genuine slots A03AA0/A02120/A03A40/A03A50; RTTI1356A1C hierarchy HandlePool->BaseNonCopyable->BaseClass.
+-// ConstructorB6DF10. CanMoveResource fablewinPDB319A010 bool(void*,long), nonconst.
+-// CombineAreas A01E40/PDBB6CCD0, FindFreeArea A01ED0/B6CDA0, MoveArea A028F0/B6D830, CombineAdjacentAreas A02470/B6D3A0, all void except Find.
+-bool CHandleBasedMemoryPool::GrowFreeArea(Header*&area){
+- Header*next=area->NextContiguous;
+- if(next){Header*combined=next;if(next->RefAvailable){CombineAreas(area,next);return true;}
+- if(!next->Locked&&CanMoveResource(next->Resource,next->Handle)){
+- area->Locked=1;Header*free=FindFreeArea(next->Size);area->Locked=0;
+- if(free&&free!=next&&free!=area){MoveArea(next,free);CombineAdjacentAreas(combined);area=combined;return true;}
+- }}
+- next=area->PrevContiguous;
+- if(next){Header*combined=next;if(next->RefAvailable){CombineAreas(next,area);area=next;return true;}
+- if(!next->Locked&&CanMoveResource(next->Resource,next->Handle)){
+- area->Locked=1;Header*free=FindFreeArea(next->Size);area->Locked=0;
+- if(free&&free!=next&&free!=area){MoveArea(next,free);CombineAdjacentAreas(combined);area=combined;return true;}
+- }}return false;
+-}
+\ No newline at end of file
++
++inline bool CHandleBasedMemoryPool::GrowFreeArea(CHeader*& area)
++{
++    CHeader* next = area->NextContiguous;
++    if (next) {
++        CHeader* combined = next;
++        if (next->RefAvailable) {
++            CombineAreas(area, next);
++            return true;
++        }
++        if (!next->Locked && CanMoveResource(next->Resource, next->Handle)) {
++            area->Locked = 1;
++            CHeader* freeArea = FindFreeArea(next->Size);
++            area->Locked = 0;
++            if (freeArea && freeArea != next && freeArea != area) {
++                MoveArea(next, freeArea);
++                CombineAdjacentAreas(combined);
++                area = combined;
++                return true;
++            }
++        }
++    }
++    next = area->PrevContiguous;
++    if (next) {
++        CHeader* combined = next;
++        if (next->RefAvailable) {
++            CombineAreas(next, area);
++            area = next;
++            return true;
++        }
++        if (!next->Locked && CanMoveResource(next->Resource, next->Handle)) {
++            area->Locked = 1;
++            CHeader* freeArea = FindFreeArea(next->Size);
++            area->Locked = 0;
++            if (freeArea && freeArea != next && freeArea != area) {
++                MoveArea(next, freeArea);
++                CombineAdjacentAreas(combined);
++                area = combined;
++                return true;
++            }
++        }
++    }
++    return false;
++}
++namespace {   // Fidelity: scaffolding, not retail (emits the inline private member as this row's COMDAT; EXTRA_RULES 2026-11-20 form)
++typedef bool (CHandleBasedMemoryPool::*GrowFreeAreaPtr)(CHandleBasedMemoryPool::CHeader*&);
++template<GrowFreeAreaPtr F> struct CAddressOfGrowFreeArea { static GrowFreeAreaPtr Get() { return F; } };
++template struct CAddressOfGrowFreeArea<&CHandleBasedMemoryPool::GrowFreeArea>;
++}
+diff --git a/rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_PartialDefragment_00a02df0.cpp b/rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_PartialDefragment_00a02df0.cpp
+index 0658082e45..3bca5dc2f4 100644
+--- a/rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_PartialDefragment_00a02df0.cpp
++++ b/rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_PartialDefragment_00a02df0.cpp
+@@ -65,7 +65,8 @@ bool CHandleBasedMemoryPool::TestIfAreaIsGrowable(CHeader* area, long size)
+     return false;
+ }
+ 
+-bool CHandleBasedMemoryPool::GrowFreeArea(CHeader*& area)
++// inline: the one out-of-line copy is row 0x00A02C00's (B2 link-first home change); the text stays here, above the body, as retail's TU order.
++inline bool CHandleBasedMemoryPool::GrowFreeArea(CHeader*& area)
+ {
+     CHeader* next = area->NextContiguous;
+     if (next) {
+diff --git a/rebuild/src/compiled/00/b9/CEngineSubPrimitiveBase_CEngineSubPrimitiveBase_00b98a50.cpp b/rebuild/src/compiled/00/b9/CEngineSubPrimitiveBase_CEngineSubPrimitiveBase_00b98a50.cpp
+index 34b45cfa3a..c6a2036d11 100644
+--- a/rebuild/src/compiled/00/b9/CEngineSubPrimitiveBase_CEngineSubPrimitiveBase_00b98a50.cpp
++++ b/rebuild/src/compiled/00/b9/CEngineSubPrimitiveBase_CEngineSubPrimitiveBase_00b98a50.cpp
+@@ -1,24 +1,19 @@
+-// CEngineSubPrimitiveBase::CEngineSubPrimitiveBase(void* primitive) -- CBase, the primitive at +0xc, this class's vtable, the cleared link at +0x10
+-// Leaf: ??0CEngineSubPrimitiveBase@
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B98A50, length 34 bytes.
+-// Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0. Vtable 0x012A3E7C = CEngineSubPrimitiveBase (rtti-vtables.tsv). Shape: the primitive store precedes the vtable, the cleared
+-// word follows it (an immediate); `this` is returned.
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();   // 0x0099A300
+-    CBaseClassNonCopyable();                                       // 0x0099A2F0
++// 00b98a50 CEngineSubPrimitiveBase::CEngineSubPrimitiveBase
++// Leaf: ??0CEngineSubPrimitiveBase@@QAE@PAVCEngineInternalPrimitiveBase@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B98A50; Ego_r.pdb / FableWin.pdb ??0CEngineSubPrimitiveBase@@QAE@PAVCEngineInternalPrimitiveBase@@@Z.
++// Callee: CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0; vtable 0x012A3E7C. Parent (+0x0C) = parent, NextSubPrimitive (+0x10) = 0
++// (engine/CEngineSubPrimitiveBase.h, the header's inline constructor). The particle-group rows that construct sub-primitives in place emit
++// the same inline as pick-any copies; this row emits retail's out-of-line copy through the scaffolding below (rule-3 home change form (b):
++// a constructor has no address, so the helper constructs in place with inline expansion off).
++#define FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS   // the implicit destructor, as row 0x00B9C110 (its ??_G, which this TU also emits)
++#include <new>
++#include "fable_compiler.h"
++#include "engine/CEngineSubPrimitiveBase.h"
++namespace {   // Fidelity: scaffolding, not retail (emits the inline constructor as this row's COMDAT)
++#pragma inline_depth(0)
++template<int N> struct CEmitSubPrimitiveBaseCtor {
++    static void Construct(void* p, CEngineInternalPrimitiveBase* parent) { ::new(p) CEngineSubPrimitiveBase(parent); }
+ };
+-
+-class CEngineSubPrimitiveBase : public CBaseClassNonCopyable { public:           // vtable 0x012A3E7C
+-    unsigned char _pad04[8];                       // +0x04 .. +0x0c
+-    void*         m_pPrimitive;                    // +0x0c
+-    long          m_pNext;                         // +0x10
+-    CEngineSubPrimitiveBase(void* primitive);
+-};
+-
+-CEngineSubPrimitiveBase::CEngineSubPrimitiveBase(void* primitive)
+-    : CBaseClassNonCopyable()
+-    , m_pPrimitive(primitive)
+-    , m_pNext(0)
+-{
+-}
+\ No newline at end of file
++template struct CEmitSubPrimitiveBaseCtor<0>;
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/9c/std_destroyaux_009c6d60.cpp b/rebuild/src/compiled/00/9c/std_destroyaux_009c6d60.cpp
+index 5f16b65dca..ed4a4acd01 100644
+--- a/rebuild/src/compiled/00/9c/std_destroyaux_009c6d60.cpp
++++ b/rebuild/src/compiled/00/9c/std_destroyaux_009c6d60.cpp
+@@ -1,9 +1,15 @@
+ // std::__destroy_aux(CFileInstaller::CBufferChunk* first, CFileInstaller::CBufferChunk* last, const __false_type&) -- run the inlined ~CBufferChunk over [first, last): give each chunk's memory back to the global allocator
++// Inline-budget: /d2inlT114 -- the home 0x009C6020 (~CBufferChunk) compiles under the same flag; without it this TU's pick-any
++//   ~CBufferChunk copy differs from the home's (69 v 98 bytes, the Deallocate expansion), with it the copy is comdat_cmp IDENTICAL and the
++//   leaf still matches (B2 kit B_PICKHOME_2, 2026-12-20; folded into the resend of B_PICKHOME_1).
++// Flags: /d2inlT114
++// Revisit: inline-depth -- byte-exact under a per-row inline-threshold flag retail most likely never set per file; redo flag-free once the
++//   retail mechanism for the Deallocate expansion is found.
+ // Inline: the header inlines CMemoryAllocator::Deallocate and Destroy (engine/CMemoryAllocator.h opt-in
+ //   FABLE_RETAIL_CMEMORYALLOCATOR_DEALLOCATE) are plain inline; VC7.1 expands both here at its default threshold (NF145 sweep:
+ //   MATCH with no inline control; the nf140 FABLE_FORCEINLINE is gone from the header).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009C6D60, length 123 bytes (padded to 128).
+-// Leaf: __destroy_aux
++// Leaf: ?__destroy_aux@std@@YIXPAVCBufferChunk@CFileInstaller@@0ABU__false_type@1@@Z
+ // Label: the catalog "_Destroy_range<std::allocator<CFileInstaller::CBufferChunk>>" names the element correctly: the
+ // stride is 8 = Ego_r.pdb CBufferChunk {Mem +0, Used +4}; as an STLport out-of-line body it is `__destroy_aux(first,
+ // last, const __false_type&)` (nine callers in the CFileInstaller code, 0x009C52E7 ...).

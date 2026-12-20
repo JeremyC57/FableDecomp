@@ -1,0 +1,2 @@
+address	field	old	new	evidence
+009c6d60	CompilerFlags	-	/d2inlT114	the home 0x009C6020 (~CBufferChunk) carries CompilerFlags /d2inlT114; at it this row's pick-any ~CBufferChunk copy is comdat_cmp IDENTICAL to the home's (98 bytes; 69 at the default budget), the leaf comdat_cmp IDENTICAL to HEAD's, the row RELOCATION_MATCH (pk_all NEQ 2 -> 0); source // Flags: /d2inlT114
