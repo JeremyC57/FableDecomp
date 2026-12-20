@@ -1,0 +1,2 @@
+start	length	name	evidence
+00c09de0	18	PKCTRList<CListItem>::PKCTRList	CX1_PKLIST_1: the only code reference to vftable 0x012B1BC0 (PKCTRList<CListItem>); 18 bytes to `ret 4` at 0x00C09DF0; the preceding 0x00C09DC0 ends at 0x00C09DDE, int3 padding to the next start 0x00C09E00

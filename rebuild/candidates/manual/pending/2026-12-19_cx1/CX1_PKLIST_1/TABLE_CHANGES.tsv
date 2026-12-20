@@ -1,0 +1,11 @@
+action	symbol	target	witness	note
+rewitness	??_7T@@6B@	012b1ab0	00c098c0	respell_batch CX1_PKLIST_1: the witness is respelt; 68 binders remain
+delete	?Dtor_00c098b0@T@@QAEXXZ	00c098b0	00c09e00	respell_batch CX1_PKLIST_1: every binder of this spelling is respelt (00c09e00)
+add	??1?$PKCTRList@UCListItem@@@@UAE@XZ	00c098b0	00c098b0	respell_batch CX1_PKLIST_1: the PDB spelling, bound by 00c098b0
+add	?MorphToArray@?$PKCTRList@UCListItem@@@@UAEXXZ	00c09bc0	00c09bc0	respell_batch CX1_PKLIST_1: the PDB spelling, bound by 00c09bc0
+add	?MorphToTree@?$PKCTRList@UCListItem@@@@UAEXXZ	00c09bd0	00c09bd0	respell_batch CX1_PKLIST_1: the PDB spelling, bound by 00c09bd0
+add	?Find@?$PKCTRList@UCListItem@@@@UAEPAUCListItem@@PBU2@@Z	00c09be0	00c09be0	respell_batch CX1_PKLIST_1: the PDB spelling, bound by 00c09be0
+add	?Remove@?$PKCTRList@UCListItem@@@@UAEXPAUCListItem@@@Z	00c09c00	00c09c00	respell_batch CX1_PKLIST_1: the PDB spelling, bound by 00c09c00
+add	?Add@?$PKCTRList@UCListItem@@@@UAEXPAUCListItem@@@Z	00c09c20	00c09c20	respell_batch CX1_PKLIST_1: the PDB spelling, bound by 00c09c20
+add	??_G?$PKCTRList@UCListItem@@@@UAEPAXI@Z	00c09e00	00c09e00	respell_batch CX1_PKLIST_1: the PDB spelling, bound by 00c09e00
+add	??_7?$PKCTRList@UCListItem@@@@6B@	012b1bc0	00c09de0	CX1_PKLIST_1: the vftable PKCTRList<CListItem>'s constructor 0x00C09DE0 stores (`mov dword ptr [eax],12B1BC0h`, its only code reference); slot 4 = 0x00C09E00, slots 5-15 = the list forwarders (logs/vt_012b1bc0_hand.txt)

@@ -1,0 +1,8 @@
+address	field	old	new
+00c098b0	name	_global::SetMemberConst_00c098b0	PKCTRList<CListItem>::~PKCTRList
+00c09e00	name	CVtable_012b1bc0::`scalar deleting destructor'	PKCTRList<CListItem>::`scalar deleting destructor'
+00c09bc0	name	sub_00c09bc0	PKCTRList<CListItem>::MorphToArray
+00c09bd0	name	sub_00c09bd0	PKCTRList<CListItem>::MorphToTree
+00c09be0	name	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	PKCTRList<CListItem>::Find
+00c09c00	name	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	PKCTRList<CListItem>::Remove
+00c09c20	name	CVtable_012b1b78::vfunc_9	PKCTRList<CListItem>::Add

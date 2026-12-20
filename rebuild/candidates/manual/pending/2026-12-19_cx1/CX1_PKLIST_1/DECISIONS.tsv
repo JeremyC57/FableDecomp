@@ -1,0 +1,8 @@
+address	new_symbol	basis	evidence	lane
+00c098b0	??1?$PKCTRList@UCListItem@@@@UAE@XZ	descriptive	out-of-line destructor: the deleting destructor 0x00C09E00 (vftable 0x012B1BC0 slot 4) calls it; descriptive (libpk has no PDB / RTTI; descriptive_names line)	CODEX
+00c09e00	??_G?$PKCTRList@UCListItem@@@@UAEPAXI@Z	descriptive	slot 4 of vftable 0x012B1BC0 (stored by the new constructor row 0x00C09DE0); descriptive (libpk has no PDB / RTTI; descriptive_names line)	CODEX
+00c09bc0	?MorphToArray@?$PKCTRList@UCListItem@@@@UAEXXZ	descriptive	slot 5 of vftable 0x012B1BC0 (stored by the new constructor row 0x00C09DE0); descriptive (libpk has no PDB / RTTI; descriptive_names line)	CODEX
+00c09bd0	?MorphToTree@?$PKCTRList@UCListItem@@@@UAEXXZ	descriptive	slot 6 of vftable 0x012B1BC0 (stored by the new constructor row 0x00C09DE0); descriptive (libpk has no PDB / RTTI; descriptive_names line)	CODEX
+00c09be0	?Find@?$PKCTRList@UCListItem@@@@UAEPAUCListItem@@PBU2@@Z	descriptive	slot 7 of vftable 0x012B1BC0 (stored by the new constructor row 0x00C09DE0); descriptive (libpk has no PDB / RTTI; descriptive_names line)	CODEX
+00c09c00	?Remove@?$PKCTRList@UCListItem@@@@UAEXPAUCListItem@@@Z	descriptive	slot 8 of vftable 0x012B1BC0 (stored by the new constructor row 0x00C09DE0); descriptive (libpk has no PDB / RTTI; descriptive_names line)	CODEX
+00c09c20	?Add@?$PKCTRList@UCListItem@@@@UAEXPAUCListItem@@@Z	descriptive	slot 9 of vftable 0x012B1BC0 (stored by the new constructor row 0x00C09DE0); descriptive (libpk has no PDB / RTTI; descriptive_names line)	CODEX
