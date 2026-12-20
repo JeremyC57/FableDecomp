@@ -1,0 +1,4 @@
+address	leaf
+009a5a30	?SetHasInputFocus@CSystemManager@@AAEX_N@Z
+009f4e20	?SetHasInputFocus@CInputManager@@QAEX_N@Z
+00a5fa70	?AddChar@CInkeyBuffer@@QAEXG_N@Z
