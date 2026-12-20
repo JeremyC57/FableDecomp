@@ -1,0 +1,10 @@
+action	symbol	target	witness	note
+delete	??$__copy_backward@UElement@N009d3a20@@@N009d3a20@@YIPAUElement@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	009d1d40	009d3a20	respell_batch B_BANKFILLINSERT_1: every binder of this spelling is respelt (009d3a20)
+delete	??$__uninitialized_copy@UElement@N009d3a20@@@N009d3a20@@YIPAUElement@0@PAU10@00ABU__false_type@0@@Z	009d23f0	009d3a20	respell_batch B_BANKFILLINSERT_1: every binder of this spelling is respelt (009d3a20)
+delete	??$__uninitialized_fill_n@UElement@N009d3a20@@@N009d3a20@@YIPAUElement@0@PAU10@IABU10@@Z	009d2450	009d3a20	respell_batch B_BANKFILLINSERT_1: every binder of this spelling is respelt (009d3a20)
+delete	??$fill@UElement@N009d3a20@@@N009d3a20@@YIXPAUElement@0@0ABU10@@Z	009d1bb0	009d3a20	respell_batch B_BANKFILLINSERT_1: every binder of this spelling is respelt (009d3a20)
+delete	?_M_insert_overflow@?$vector@UElement@N009d3a20@@@N009d3a20@@QAEXPAUElement@2@ABU32@ABU__false_type@2@I_N@Z	009d3580	009d3a20	respell_batch B_BANKFILLINSERT_1: every binder of this spelling is respelt (009d3a20)
+add	??$fill@PAVCRuntimeData@CBankFile@@V12@@std@@YIXPAVCRuntimeData@CBankFile@@0ABV12@@Z	009d1bb0	009d1bb0	respell_batch B_BANKFILLINSERT_1: the PDB spelling, bound by 009d1bb0
+add	??$__copy_backward@PAVCRuntimeData@CBankFile@@PAV12@H@std@@YIPAVCRuntimeData@CBankFile@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	009d1d40	009d1d40	respell_batch B_BANKFILLINSERT_1: the PDB spelling, bound by 009d1d40
+add	??$uninitialized_fill_n@PAVCRuntimeData@CBankFile@@IV12@@std@@YIPAVCRuntimeData@CBankFile@@PAV12@IABV12@@Z	009d2450	009d2450	respell_batch B_BANKFILLINSERT_1: the PDB spelling, bound by 009d2450
+add	?_M_insert_overflow@?$vector@VCRuntimeData@CBankFile@@V?$allocator@VCRuntimeData@CBankFile@@@std@@@std@@IAEXPAVCRuntimeData@CBankFile@@ABV34@ABU__false_type@2@I_N@Z	009d3580	009d3a20	respell_batch B_BANKFILLINSERT_1: the PDB spelling, bound by 009d3a20
