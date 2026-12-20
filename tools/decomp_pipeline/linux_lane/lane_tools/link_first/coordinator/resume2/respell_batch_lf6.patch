@@ -1,0 +1,55 @@
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
+@@ -267,6 +267,11 @@
+     decl_home = {}; decl_inc = {}; decl_emit = set(); decl_cmp = {}; decl_call = {}; a._dcmp = decl_cmp; a._dcall = decl_call
+     gth = {}; gth_home = collections.defaultdict(list); decl_refused = {}
+     a._pkdebt = []; a._pkwhy = {}; PKD = {}
++    R4B = collections.defaultdict(list)   # LF6 (ruling R4b): caller<TAB>symbol<TAB>home lines, the explicit kit list
++    if getattr(a, 'r4b', ''):
++        for l_ in open(a.r4b, encoding='utf-8').read().splitlines():
++            q_ = l_.split('\t')
++            if len(q_) >= 3 and re.fullmatch(r'[0-9a-f]{8}', q_[0].lower()): R4B[q_[0].lower()].append((q_[1], q_[2].lower()))
+     if a.pk_debt:
+         rows_, err = read_pkd(a.pk_debt)
+         if err: sys.exit('--pk-debt: ' + err)
+@@ -606,6 +611,22 @@
+             elif not re.fullmatch(r'[0-9a-f]{8}', t or ''): ln = dict(owner=o, target='', X=old, P=new, self='n', maponly='y')
+             else: ln = dict(owner=o, target=t, X=old, P=new, self='n')
+             mp.append((old, new, ln)); seen.add((old, new))
++        if not mp and o in R4B:   # LF6 (ruling R4b, 2026-12-19): a caller whose only edit drops its pick-any copy of the home's spelling
++            hl = P_.get(o + '#self') or ''
++            if not hl: revert('R4b: no census self (leaf) for the caller'); continue
++            bad = ''
++            for sym_, home_ in R4B[o]:
++                if (sym_, home_) not in set(P_.get(o, [])): bad = 'R4b: the census reference of %s is not the home %s' % (sym_[:60], home_); break
++                if any(s['name'] == sym_ and s['sec'] > 0 for s in nsy.values()): bad = 'R4b: the new object still defines %s' % sym_[:70]; break
++                if not any(s['name'] == sym_ and s['sec'] == 0 for s in nsy.values()): bad = 'R4b: the new object does not reference %s' % sym_[:70]; break
++                if not any(s['name'] == sym_ and s['sec'] > 0 for s in hsy.values()): bad = 'R4b: the HEAD object defines no copy of %s' % sym_[:70]; break
++            if bad: revert(bad); continue
++            lm = sh(['python3', os.path.join(KT, 'lmap.py'), ho, no]).stdout; lf = O + '/%s.leafmap' % o; open(lf, 'w').write('old\tnew\n' + lm)
++            r2 = sh(['python3', os.path.join(KT, 'leafeq.py')] + (['--retail-addr', o] if re.fullmatch(r'[0-9a-f]{8}', o) else []) + [ho, no, hl, hl, lf])
++            if r2.returncode != 0: revert('R4b: caller leafeq fails: ' + (r2.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
++            okr, why = DC.rest_equal(ho, no, [s_ for s_, _ in R4B[o]])
++            if not okr: revert('R4b: the object differs beyond the dropped copy: ' + why); continue
++            ok.append(o); leafeq.append((o, hl, hl)); continue
+         if not mp and o not in eqd: revert('no kit pair is respelt in the new object (X still present or P absent)'); continue
+         # 4. second-target refusal and one-target X
+         bad = ''
+@@ -626,7 +647,7 @@
+             selfm, calls = leafeq_plan(mp, P_.get(o + '#self') or '')
+             if selfm is not None:   # (N1_TOOLS5, N1_K6P; cap lifted 2026-12-18) any number of callee pairs: gate step 7d reads every LEAFEQ line
+                 lf = O + '/%s.leafmap' % o; open(lf, 'w').write('old\tnew\n' + ''.join('%s\t%s\n' % c for c in calls) + lm)
+-                r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), ho, no, selfm[0], selfm[1], lf])
++                r2 = sh(['python3', os.path.join(KT, 'leafeq.py')] + (['--retail-addr', o] if re.fullmatch(r'[0-9a-f]{8}', o) else []) + [ho, no, selfm[0], selfm[1], lf])   # LF6: as gate step 7d (ruling R1c)
+                 if r2.returncode == 0: proof = 'leafeq'
+                 else: revert('objeq_rename and leafeq fail: ' + (r.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
+             else: revert('objeq_rename fails: ' + (r.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
+@@ -1057,7 +1078,7 @@
+ def main():
+     ap = argparse.ArgumentParser(); ap.add_argument('mode', choices=('prep', 'build')); ap.add_argument('kit'); ap.add_argument('out')
+     ap.add_argument('--auto', action='store_true'); ap.add_argument('--hand', default=''); ap.add_argument('--kit-id', default='')
+-    ap.add_argument('--local-gate', action='store_true'); ap.add_argument('--headers', action='store_true'); ap.add_argument('--decl', default=''); ap.add_argument('--gthin', default=''); ap.add_argument('--hthin', default=''); ap.add_argument('--pickany', action='store_true'); ap.add_argument('--pk-debt', default=''); ap.add_argument('--cache', default=os.path.join(S, 'census', 'cache'))
++    ap.add_argument('--local-gate', action='store_true'); ap.add_argument('--headers', action='store_true'); ap.add_argument('--decl', default=''); ap.add_argument('--gthin', default=''); ap.add_argument('--hthin', default=''); ap.add_argument('--pickany', action='store_true'); ap.add_argument('--pk-debt', default=''); ap.add_argument('--r4b', default=''); ap.add_argument('--cache', default=os.path.join(S, 'census', 'cache'))
+     a = ap.parse_args()
+     if os.path.realpath(ROOT) == '/home/user/FableDecomp': sys.exit('run in a worktree, not the shared checkout')
+     # tools02h (V01-2): env.sh exports FABLE_ROOT=/home/user/FableDecomp; every tool this one runs (cc.py's include path, apply_table,
