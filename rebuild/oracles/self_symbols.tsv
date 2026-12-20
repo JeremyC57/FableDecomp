@@ -4700,7 +4700,7 @@ address	symbol	status	leaf_given
 005486d0	?CEditControlCentre_PeekConnectedToTrackNode@@YIPAVCThingTrackNode@@PBVCEditControlCentre@@@Z	MATCH	PeekConnectedToTrackNode
 005486f0	?GetScreenAspectRatio@CUserProfileManager@@QBEKXZ	MATCH	?GetScreenAspectRatio@CUserProfileManager@@QBEKXZ
 00548710	?IsVerticalSyncEnabled@CUserProfileManager@@QBE_NXZ	MATCH	?IsVerticalSyncEnabled@CUserProfileManager@@QBE_NXZ
-00548740	?IsShowingTargetingStatus@CUserProfileManager_Retail@@QAE_NXZ	MATCH	IsCameraResetting
+00548740	?GetShowTargetingStatus@CUserProfileManager@@QBE_NXZ	MATCH	?GetShowTargetingStatus@CUserProfileManager@@QBE_NXZ
 00548790	?GetValueFromProfile@CTextSlider@NUISystem@@MAEXXZ	RELOCATION_MATCH	?GetValueFromProfile@CTextSlider@NUISystem@@MAEXXZ
 00548b50	?AdjustValueToProfile@CTextSlider@NUISystem@@QAEXXZ	RELOCATION_MATCH	AdjustValueToProfile
 005491a0	?RevertValue@CTextSlider@NUISystem@@UAEXXZ	RELOCATION_MATCH	?RevertValue@CTextSlider@NUISystem@@UAEXXZ
@@ -6092,7 +6092,7 @@ address	symbol	status	leaf_given
 005edff7	?GetAbilityMoralityCostFactor@CTCInventoryAbilities@@QAEMW4EHeroAbility@@@Z	RELOCATION_MATCH	?GetAbilityMoralityCostFactor@CTCInventoryAbilities@@QAEMW4EHeroAbility@@@Z
 005ee02e	?IsAbilityPotentiallyAvailable@CTCInventoryAbilities@@QBE_NW4EHeroAbility@@@Z	RELOCATION_MATCH	IsAbilityPotentiallyAvailable
 005ee0e7	?SetAllAbilitiesAsAvailable@CTCInventoryAbilities_Retail@@QAEX_N@Z	RELOCATION_MATCH	SetAllAbilitiesAsAvailable
-005ee146	?GetNumAssignedReceivedAbilities@CTCInventoryAbilities_Retail@@QBEJXZ	MATCH	GetNumAssignedReceivedAbilities
+005ee146	?GetNumAssignedReceivedAbilities@CTCInventoryAbilities@@QBEJXZ	MATCH	?GetNumAssignedReceivedAbilities@CTCInventoryAbilities@@QBEJXZ
 005ee183	?GetNumAssignedAbilityRows@CTCInventoryAbilities@@QBEJXZ	RELOCATION_MATCH	GetNumAssignedAbilityRows
 005ee24b	?GetNumAssignedReceivedExpressions@CTCInventoryAbilities@@QBEJXZ	MATCH	?GetNumAssignedReceivedExpressions@CTCInventoryAbilities@@QBEJXZ
 005ee288	?GetMenuEntryFromCategory@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@W4EUISpellCategory@1@PAV23@@Z	RELOCATION_MATCH	?GetMenuEntryFromCategory@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@W4EUISpellCategory@1@PAV23@@Z

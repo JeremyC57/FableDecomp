@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00548740	split_fixable	->	agree_pdb	1	?GetShowTargetingStatus@CUserProfileManager@@QBE_NXZ
+MOVE	005ee146	split_fixable	->	agree_pdb	1	?GetNumAssignedReceivedAbilities@CTCInventoryAbilities@@QBEJXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

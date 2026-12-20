@@ -18263,7 +18263,7 @@ address	name	length	bytes
 00c5d570	CVtable_012b8fc8::CVtable_012b8fc8	17	c701c88f2b0183c10451ff15e4fd4301c3
 00c620b0	ToC2DBoxF	17	db41048b442404db01d918d95804c20400
 004c7e70	CThing::HasScriptThing	18	8bc18b0dfc893b018b490450e80fc92300c3
-00548740	IsCameraResetting	18	8a410c84c074078a8134010000c38a416cc3
+00548740	CUserProfileManager::GetShowTargetingStatus	18	8a410c84c074078a8134010000c38a416cc3
 00565360	std::_String_base<char,std::allocator<char> >::_M_throw_out_of_range	18	68b0c52401e88897690083c404e97a976900
 00565a30	std::_String_base<char,std::allocator<char> >::_M_throw_length_error	18	68b0c52401e8b890690083c404e9aa906900
 0099c550	std::_String_base<unsigned short,std::allocator<unsigned short> >::_M_throw_length_error	18	68b0c52401e89825260083c404e98a252600

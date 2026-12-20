@@ -1,0 +1,2 @@
+?GetNumAssignedReceivedAbilities@CTCInventoryAbilities@@QBEJXZ
+?GetShowTargetingStatus@CUserProfileManager@@QBE_NXZ

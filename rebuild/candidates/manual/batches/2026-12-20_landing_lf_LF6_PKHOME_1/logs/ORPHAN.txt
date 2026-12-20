@@ -1,0 +1,6 @@
+orphan check: 2 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15664 live self addresses added)
+orphan check: 2 symbols lose their last address
+orphan check: 4 landed candidate objects
+orphan check: symbol cache 4 hits, 0 compiled ($S/orphan_cache)
+  ?GetNumAssignedReceivedAbilities@CTCInventoryAbilities_Retail@@QBEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsShowingTargetingStatus@CUserProfileManager_Retail@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
