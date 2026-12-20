@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?IsKeyPressed@CManager@NUISystem@@QAE_NW4EUsedKeys@12@@Z	0041e10d	0041e10d	respell_batch LF18_KEYPRESSED_1: the PDB spelling, bound by 0041e10d

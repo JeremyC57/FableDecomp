@@ -1,0 +1,2 @@
+old	new	address	note
+?IsKeyHeld@CManager@NUISystem@@QAE_NW4EUsedKeys@12@@Z	?IsKeyPressed@CManager@NUISystem@@QAE_NW4EUsedKeys@12@@Z	0041e10d	the self (respell_batch)

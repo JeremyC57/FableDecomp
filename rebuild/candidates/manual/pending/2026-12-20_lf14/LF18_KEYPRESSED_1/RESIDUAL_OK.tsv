@@ -1,0 +1,2 @@
+symbol	reason
+?IsKeyHeld@CManager@NUISystem@@QAE_NW4EUsedKeys@12@@Z	respell_batch: the text census greps `CManager::IsKeyHeld`, which also matches 1 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0041E10D
