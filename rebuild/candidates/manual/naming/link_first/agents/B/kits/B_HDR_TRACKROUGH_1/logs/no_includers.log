@@ -1,0 +1,10 @@
+$ git grep -n -E '#include *"(engine/)?CAIStateGroup_NonVillageGuardPatrol.h"' 4294e9d769 -- . | wc -l
+0
+$ git cat-file -e 4294e9d769:rebuild/include/engine/CAIStateGroup_NonVillageGuardPatrol.h
+fatal: path 'rebuild/include/engine/CAIStateGroup_NonVillageGuardPatrol.h' does not exist in '4294e9d769'
+$ git grep -n -E '#include *"(engine/)?CThingFilter_HasTrackName.h"' 4294e9d769 -- . | wc -l
+0
+$ git cat-file -e 4294e9d769:rebuild/include/engine/CThingFilter_HasTrackName.h
+fatal: path 'rebuild/include/engine/CThingFilter_HasTrackName.h' does not exist in '4294e9d769'
+$ git grep -n -F 'CAIStateGroup_NonVillageGuardPatrol.h' 4294e9d769 -- .   (the only hit is a prose mention, not an include)
+4294e9d769:rebuild/candidates/manual/pending/2026-11-25_nf429_handback/T3.txt:94:nf429	0x008FF5FA	deleting-destructor port	??_GCAIStateGroup_NonVillageGuardPatr
