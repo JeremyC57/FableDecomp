@@ -59,20 +59,15 @@ class CThing { public:
     }
 };
 
-namespace NEntityEvents {
-class __declspec(novtable) CEventBase { public:
-    virtual void v00();
-    long WorldFrame;                                 // +0x04
-    CEventBase() : WorldFrame(0) {}
-};
-}
-namespace NEntityEvents {
-struct CEventReceivedItemInInventory : NEntityEvents::CEventBase {  // vtable 0x01253C8C
-    long ItemDefIndex;                               // +0x08
-    CEventReceivedItemInInventory(long itemDefIndex) : ItemDefIndex(itemDefIndex) {}
-    virtual void v00();
-};
-}
+// The event (kit LF10_EVTFOLLOW_1): the shared class model on the canonical NEntityEvents::CEventBase with its inline empty destructor (was
+//   a local __declspec(novtable) model with a placeholder virtual, whose vtable copy differed from retail's 0x01253C8C).
+#define FABLE_RETAIL_CEVENTCREATURECHARGING_INLINE_DTOR
+#include "engine/NEntityEvents_CEventCreatureCharging.h"
+// Fidelity: row device, not retail (kit LF2_CHARGING_1 precedent): the canonical header's region ends with optimize("", on), so the
+//   size-mode unit restates its pragma before the class header (VC7.1 compiles the implicit deleting destructor under the state at the
+//   class definition; retail 0x005C0754 is the size form) and for the leaf below.
+#pragma optimize("s", on)
+#include "engine/NEntityEvents_CEventReceivedItemInInventory.h"
 class CTCEntityEvents { public:                             // interface type 0x42
     void AddEvent(NEntityEvents::CEventBase* event);                // 0x008113C0
 };

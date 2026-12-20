@@ -1,0 +1,12 @@
+# leaf ?OnItemAdded@CTCInventoryBase@NInventory@@MAEXJ_N0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CEventBase@NEntityEvents@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CEventBase@NEntityEvents@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0CEventReceivedItemInInventory@NEntityEvents@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+EQ	EQ	0057a502	c	pickany	29	29	n	y	??_GCEventBase@NEntityEvents@@UAEPAXI@Z
+EQ	EQ	005c0754	b,c	pickany	29	29	n	y	??_GCEventReceivedItemInInventory@NEntityEvents@@UAEPAXI@Z
+NEQ	NEQ	0040f020	a,b	pickany	61	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??$GetTC@VCTCHero@@@CThing@@QAEPAVCTCHero@@J@Z
+NOADDR	NOADDR	-	-	pickany	68	-	n	n	??$QueryTC@VCTCEntityEvents@@@CThing@@QAEPAVCTCEntityEvents@@J@Z
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??$GetInterface@VCTCHero@@@CThing@@QAE_NPAPAVCTCHero@@J@Z

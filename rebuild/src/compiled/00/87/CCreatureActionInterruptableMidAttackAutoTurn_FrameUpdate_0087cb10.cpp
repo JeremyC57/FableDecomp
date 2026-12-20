@@ -14,18 +14,9 @@
 // Shape: the 0x68 component's def is a by-value CDefPointer temporary inside an `&&` (its destruction flag is the frame
 //   word zeroed on entry); the flourish flag is a bool initialised false at the top and set in the hit arm.
 #include "fable_compiler.h"
-namespace NEntityEvents {
-class CEventBase { public:
-    virtual void v00();
-    long Data;                                               // +4
-    CEventBase() : Data(0) { }
-};
-}
-namespace NEntityEvents {
-class CEventAttackedWithFlourishWithoutHittingAnything : public CEventBase { public:   // RTTI (vtable 0x01277874); Ego_r.pdb, 8 bytes
-    virtual void v00();
-};
-}
+// The event (kit LF10_EVTFOLLOW_1): the shared class model on the canonical NEntityEvents::CEventBase with its inline empty destructor (was a
+//   local model with a placeholder virtual and a made-up member name, whose vtable copy differed from retail's 0x01277874).
+#include "engine/NEntityEvents_CEventAttackedWithFlourishWithoutHittingAnything.h"
 class CTCEntityEvents { public:
     void AddEvent(NEntityEvents::CEventBase* event);                        // 0x008113C0
 };

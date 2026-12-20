@@ -1,0 +1,5 @@
+0087cb10.obj ??_7CEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@6B@ retail 01277874 slots 5 OK notes 0
+  0 OK 0087dd70 ??_ECEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z ??_G bytes EQ (31)
+0087cb10.obj ??_7CEventBase@NEntityEvents@@6B@ retail 0124f2c4 slots 5 OK notes 0
+  0 OK 0057a502 ??_ECEventBase@NEntityEvents@@UAEPAXI@Z ??_G bytes EQ (29)
+GATE2 OK

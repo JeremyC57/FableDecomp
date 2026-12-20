@@ -1,0 +1,20 @@
+addr       parity           behav  name
+005be028   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005be028   WARN SHARED_HEADER_AVAILABLE CTCEntityEvents (engine/CTCEntityEvents.h)
+005be028   WARN SHARED_HEADER_AVAILABLE CTCHero (engine/CTCHero.h)
+005be028   WARN RELOC_NAME: ?IsTutorialSubDefItem@@YI_NJ@Z -> 005d98b0 labelled 'CTCInventoryItem::IsStockItem'
+005be028   RELOCATION_MATCH PASS   OnItemAdded
+0087cb10   WARN SHARED_HEADER_AVAILABLE CTCEntityEvents (engine/CTCEntityEvents.h)
+0087cb10   WARN SHARED_HEADER_AVAILABLE CTCStealth (engine/CTCStealth.h)
+0087cb10   WARN SHARED_HEADER_AVAILABLE CTCCombat (engine/CTCCombat.h)
+0087cb10   WARN SHARED_HEADER_AVAILABLE CWeaponDef (engine/CWeaponDef.h)
+0087cb10   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0087cb10   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0087cb10   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0087cb10   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+0087cb10   WARN SHARED_HEADER_AVAILABLE CCreatureAction_InterruptableMidAttackAutoTurn (engine/CCreatureAction_InterruptableMidAttackAutoTurn.h)
+0087cb10   RELOCATION_MATCH PASS   FrameUpdate
+
+WINS: 2
+  005be028 RELOCATION_MATCH NInventory::CTCInventoryBase::?OnItemAdded@CTCInventoryBase@NInventory@@MAEXJ_N0@Z
+  0087cb10 RELOCATION_MATCH CCreatureAction_InterruptableMidAttackAutoTurn::?FrameUpdate@CCreatureAction_InterruptableMidAttackAutoTurn@@UAEXXZ

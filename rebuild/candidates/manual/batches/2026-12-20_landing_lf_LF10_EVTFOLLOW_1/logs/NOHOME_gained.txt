@@ -1,0 +1,4 @@
+005be028	??1CEventBase@NEntityEvents@@UAE@XZ	listed: unbooked, unreached
+005be028	??0CEventBase@NEntityEvents@@QAE@XZ	listed: unbooked, unreached
+0087cb10	??1CEventBase@NEntityEvents@@UAE@XZ	listed: unbooked, unreached
+0087cb10	??0CEventBase@NEntityEvents@@QAE@XZ	listed: unbooked, unreached
