@@ -1,0 +1,5 @@
+00636e90.obj ??_7CMoveOnCylinder@NCameraModes@@6B@ retail 0125a064 slots 1 BAD notes 0
+  0 OK 00637830 ??_ECMoveOnCylinder@NCameraModes@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 0085c470 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 22, 1 emitted (our table is short)
+GATE2 BAD
