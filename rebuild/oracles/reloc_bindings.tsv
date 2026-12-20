@@ -1681,7 +1681,6 @@ _GetActionRegistrar	006f90b0	00692380
 @Inner_call_edx@8	00698a30	00699090
 ?GFROR13@@YIJK@Z	00497890	00699560
 __isnan	00bfec26	0069ab80
-?Erase@CRetailTree_erase0069d3d0@@QAEXPAUnode@1@@Z	0069d3d0	0069da60
 ??_7CStringAndCage@NCameraModes@@6B@	0125c404	0069de30
 ??_7CFixedDolly@NCameraModes@@6B@	0125c48c	0069df50
 ??_7CTrack@NCameraModes@@6B@	0125c50c	0069df80
@@ -2091,7 +2090,6 @@ __CIfmod	00bfeb28	006f99b0
 ?UpdateSplit@CShape@NShape@@QAE_NXZ	007622c0	00762f50
 ??4CElement12_0075b8d0@@QAEAAU0@ABU0@@Z	0075b8d0	00764e90
 ??1CShape@NShape@@UAE@XZ	00764f70	007650d0
-?Erase@CRetailTree_erase00769650@@QAEXPAUnode@1@@Z	00769650	0076a6b0
 ??4CElement12_0076b1e0@@QAEAAU0@ABU0@@Z	0076b1e0	0076ba70
 ??4CElement12_0076b320@@QAEAAU0@ABU0@@Z	0076b320	0076bac0
 ??0CElement24_00769040@@QAE@ABU0@@Z	00769040	0076bc70
@@ -46322,3 +46320,7 @@ __real@40c90fdb	0128f608	00b4ac10
 ??1CCodaObjectList@@UAE@XZ	00c3caa0	00c3caa0
 ??_GCCodaObjectList@@UAEPAXI@Z	00c3cb00	00c3cb00
 ?SAL_DefaultCaps@@3U_CCAPS@@B	012b5ad8	00c4d1f0
+??1?$_Rb_tree@W4EMode@NCameraModes@@U?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@std@@U?$_Select1st@U?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@std@@@4@U?$less@W4EMode@NCameraModes@@@4@V?$allocator@U?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@std@@@4@@std@@QAE@XZ	0069da60	0069da60
+??1?$map@W4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@U?$less@W4EMode@NCameraModes@@@std@@V?$allocator@U?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@std@@@5@@std@@QAE@XZ	0069db60	0069db60
+??1?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationSoundSet@@@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationSoundSet@@@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationSoundSet@@@std@@@3@@std@@QAE@XZ	0076a6b0	0076a6b0
+??1?$map@W4EObjectAugmentationType@@VCObjectAugmentationSoundSet@@U?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationSoundSet@@@std@@@4@@std@@QAE@XZ	0076ad30	0076ad30

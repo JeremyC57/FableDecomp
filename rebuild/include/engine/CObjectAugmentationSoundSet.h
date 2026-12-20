@@ -15,7 +15,13 @@ public:
  bool Played;
  CCharString Sound;
  unsigned long Handle;
+#ifndef FABLE_RETAIL_COBJECTAUGMENTATIONSOUNDSET_IMPLICIT_DTOR
  ~CObjectAugmentationSoundSet();
+#else
+ // LF15 opt-in (rows 0x0076A6B0 / 0x0076AD30): retail destroys the sound set inline (its Sound string, ~CCharString 0x0099EAE0 at
+ // +4) inside STLport's _M_erase 0x00769650; the out-of-line declaration above would make it a call (FableWin.pdb alone holds an
+ // out-of-line ??1CObjectAugmentationSoundSet@@QAE@XZ; no Fable.exe census self holds one). The destructor is the implicit one here.
+#endif
  CObjectAugmentationSoundSet & operator=(const CObjectAugmentationSoundSet & p0);
 };
 FABLE_STATIC_ASSERT_AT(15, sizeof(CObjectAugmentationSoundSet)==12);
