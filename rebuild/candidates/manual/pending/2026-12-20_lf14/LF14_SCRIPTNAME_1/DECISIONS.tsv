@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+00811100	??RCIsHitEventHitByThingWithScriptName@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z	pdb	Ego_r.pdb 0x00807220 + FableWin.pdb 0x025A7680 ??RCIsHitEventHitByThingWithScriptName@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z (two PDB sets); self was the made-up global-class spelling ??RCIsHitEventHitByThingWithScriptName@@QBE_NABUCHitEvent@@@Z	A

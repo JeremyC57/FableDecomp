@@ -1,0 +1,2 @@
+address	head_leaf	new_leaf	map_old	map_new
+00811100	??RCIsHitEventHitByThingWithScriptName@@QBE_NABUCHitEvent@@@Z	??RCIsHitEventHitByThingWithScriptName@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z	?CompareStrings@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z
