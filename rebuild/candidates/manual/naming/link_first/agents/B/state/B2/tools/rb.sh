@@ -1,6 +1,6 @@
 #!/bin/bash
 # rb.sh KDIR KITNAME [extra build args] : clean out/, prep on a clean tree (edits saved and restored), then build --headers (+HAND.tsv if present)
-source "${B_ENV:?set B_ENV to the producer env file}"; K=$1; N=$2; shift 2; cd $W || exit 1
+source $S/p9_b2.env; K=$1; N=$2; shift 2; cd $W || exit 1
 git -C $W diff > $K/edits.patch; git -C $W checkout -q -- rebuild; git -C $W clean -fdq -- rebuild/src rebuild/tests rebuild/include
 rm -rf $K/out; python3 $RB prep $K/KIT.tsv $K/out 2>&1 | tail -1
 git -C $W apply $K/edits.patch || { echo REAPPLY_FAILED; exit 2; }

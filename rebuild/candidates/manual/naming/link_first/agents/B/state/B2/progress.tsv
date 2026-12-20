@@ -19,7 +19,6 @@ addr	status	kit_or_reason
 00bf6160	done	B_LANDTREE_1
 00bf7370	done	B_LANDTREE_1
 0093e760	done	B_LOOKAT_1
-009e3800	held	R-B2-1 addend (ADDEND_HOLDS.tsv)
 00a9b030	held	same-TU IPA binder models
 00a9b0c0	held	same-TU IPA binder models
 00939a50	skip	needs CThingObject headers
@@ -34,5 +33,23 @@ addr	status	kit_or_reason
 00929e60	defer	self is a raw-offset stand-in (DestVal_A8_E); the CCreatureAction_ReloadMissileWeapon family (0x00718790, 0x00718710, ...) is modelled by offsets; needs a class port
 0095d4c0	defer	self correct (FableWin IAE vector); binder 0x0095D590 has a same-TU stand-in body (IPA) with a CThingVector model
 00aa8490	defer	self on a CChunkedFileSuperChunk_Retail local model (raw arrays, placeholder virtuals); virtual dtor respell pulls vtable copies; needs class port onto engine/CChunkedFileSuperChunk.h
-009c6d60	parked	R-B2-2: B_DESTROYAUX_1 hand kit after A lands B_PICKHOME_1 (src in k13)
 009f33e0	done	B_SURFLOCK_1
+00987670	kit	B_C4DVEC_1
+009107b0	defer	binder 0x00942D40 same-TU stand-in body (BestSink); declaration-only template DIFFER 415v415 (frame 0x1c v 0x18: IPA stack packing); needs the real template body in the binder (pick-any IDENTICAL to home) = CThingSearchTools port
+00a37360	held	self respell to protected MAE also renames the TU ??_G pick-any copy to ??_GCClassFactory@@MAEPAXI@Z, NEQ vs retail 0x00A38080 (retail inlines the dtor with the tag homed at [esp+8], ours pushes ecx); HEAD debt surfaces; needs a ??_G fix or replace line + main call. Attempts: protected only; +noinline dtor (??_G call form, NEQ); see e3
+009badd0	kit	B_PERSISTCTX_1
+00afe220	kit	B_PARTPRIM_1
+00afe2a0	kit	B_PARTPRIM_1
+00b5a1d0	defer	MATCH on engine/CEngineInit.h (src e3/b5a1d0.cpp) but ??_G emitter row 0x00B5BB00 defines the PDB ctor strong (empty body): needs gthin / Option S thin row of the home
+00a2cfe0	defer	header port (CMeshBankStateBlock.h, 0x00A2D710 opt-ins) RELOCATION_MATCH but gains NEQ pick-any _Rb_tree copies (_M_erase/clear/~_Rb_tree)
+00a555c0	defer	binder 0x00A55400 is a CMulti_ adjustor-thunk stand-in; needs a real MI class model for the ??_G thunk
+00b38d10	defer	same as 00a555c0 (thunk 0x00B38CC0)
+00b866a0	defer	same as 00a555c0 (thunk 0x00B86510)
+00a82380	defer	IAE respell OK but landed pick-any copies (0x00A79930/0x00A79A30/0x00A83770) comdat_cmp DIFFERENT (6b)
+00a82480	defer	IAE respell OK but landed pick-any copy 0x00A837E0 comdat_cmp DIFFERENT (6b)
+00ad4d10	defer	IAE respell OK but landed pick-any copy 0x00AC8AE0 comdat_cmp DIFFERENT (6b)
+009e3800	kit	B_PIXDEPTH_1
+00b84290	kit	B_SORTDIST_1
+009c6d60	kit	B_PICKHOME_2 (flag follow-up)
+00a23f30	defer	header inline IsLoading (both branches) emits mov eax,1 / xor eax,eax: DIFFER(23v20) v retail mov al,1; needs a header body change that touches every expansion
+0099b9a0	defer	fable_string.h CWideStringData::Append inline (FILL_PASS32) fails to compile (char_traits<unsigned short>::assign); kept out of B_PROTACCESS_2

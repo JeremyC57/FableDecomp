@@ -1,6 +1,6 @@
 #!/bin/bash
 # cc.sh SRC : compile SRC in the experiment tree (vc71 path, BASE flags) and print the compiler errors
-SRC=$(realpath $1); source "${B_ENV:?set B_ENV to the producer env file}"; export FABLE_ROOT=$S/p9_b2/x; cd $FABLE_ROOT
+SRC=$(realpath $1); source $S/p9_b2.env; export FABLE_ROOT=$S/p9_b2/x; cd $FABLE_ROOT
 python3 -I -B -c "
 import sys;sys.path.insert(0,'tools/decomp_pipeline');import verify_and_land as V
 from pathlib import Path
