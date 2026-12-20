@@ -1,0 +1,638 @@
+diff --git a/rebuild/src/compiled/00/50/CCountedPointerCFileFormatLevel_DeleteData_0050cde0.cpp b/rebuild/src/compiled/00/50/CCountedPointerCFileFormatLevel_DeleteData_0050cde0.cpp
+index 66f3780eb8..1af6ef6cba 100644
+--- a/rebuild/src/compiled/00/50/CCountedPointerCFileFormatLevel_DeleteData_0050cde0.cpp
++++ b/rebuild/src/compiled/00/50/CCountedPointerCFileFormatLevel_DeleteData_0050cde0.cpp
+@@ -1,11 +1,19 @@
++// CCountedPointer<CFileFormatLevel>::DeleteData(void* data) -- the count block's per-type deleter: deletes the trivially destructible record
++// Leaf: ?DeleteData@?$CCountedPointer@VCFileFormatLevel@@@@SIXPAX@Z
++// Inline-budget: #pragma optimize("s",on) -- kept from HEAD (alignment debt, R1c cannot prove 1->16): the 8 bytes are the same either way; retail places this home 16-aligned with int3 padding.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0050CDE0, oracle length 8 bytes, static __fastcall (pointer in ecx).
++// Retail bytes:  push ecx ; call operator delete 0x00BFE9BC ; pop ecx ; ret
++// Name (LF4 link-first, 2026-12-19): FableWin.pdb 0x01CC4E50 (one PDB set) ?DeleteData@?$CCountedPointer@VCFileFormatLevel@@@@SIXPAX@Z;
++//   the count blocks built for this T store 0x0050CDE0 under it (link probe wrong binding: they bound the pick-any copies in 0x00517EF0).
++//   Was a free operator-delete thunk stand-in.
++// Form: an explicit instantiation of the shared engine/CCountedPointer.h DeleteData (the in-class `delete static_cast<T*>(data)` body, as
++//   the landed copy rows emit it), pick-any like every other instance of the template; the copies in 0x00517EF0 are comdat_cmp IDENTICAL.
++//   T from the shared engine/CFileFormatBrush.h (the packed retail file records).
++#define FABLE_RETAIL_CFILEFORMATBRUSH
++#define FABLE_RETAIL_CFILEFORMAT_HEIGHTMAP_V5
++#define FABLE_RETAIL_CFILEFORMAT_MAPHEADER
++#define FABLE_RETAIL_CFILEFORMAT_OLDMAPHEADER12
++#include "engine/CCountedPointer.h"
++#include "engine/CFileFormatBrush.h"
+ #pragma optimize("s",on)
+-// Leaf: OperatorDelete_thunk_0050cde0
+-// OperatorDelete_thunk_0050cde0 @ 0050cde0 (catalog name _global::OperatorDelete_thunk_0050cde0)
+-// push ecx ; call 0x00BFE9BC ; pop ecx ; ret -- the pointer in ecx is handed to the scalar operator delete
+-// (0x00BFE9BC is the MSVCR71 ??3@YAXPAX@Z import thunk; the row was first landed as a copy of 0x004C73B0's
+-// allocator stand-in `operator_new` calling an invented `helper_bfeb1c`).
+-
+-void __fastcall OperatorDelete_thunk_0050cde0(void* p)
+-{
+-    ::operator delete(p);
+-}
++template void CCountedPointer<CFileFormatLevel>::DeleteData(void* data);
+diff --git a/rebuild/src/compiled/00/50/CCountedPointerCFileFormatMapHeader_DeleteData_0050cdd0.cpp b/rebuild/src/compiled/00/50/CCountedPointerCFileFormatMapHeader_DeleteData_0050cdd0.cpp
+index 60f33fe870..3f1eb96c83 100644
+--- a/rebuild/src/compiled/00/50/CCountedPointerCFileFormatMapHeader_DeleteData_0050cdd0.cpp
++++ b/rebuild/src/compiled/00/50/CCountedPointerCFileFormatMapHeader_DeleteData_0050cdd0.cpp
+@@ -1,11 +1,19 @@
++// CCountedPointer<CFileFormatMapHeader>::DeleteData(void* data) -- the count block's per-type deleter: deletes the trivially destructible record
++// Leaf: ?DeleteData@?$CCountedPointer@VCFileFormatMapHeader@@@@SIXPAX@Z
++// Inline-budget: #pragma optimize("s",on) -- kept from HEAD (alignment debt, R1c cannot prove 1->16): the 8 bytes are the same either way; retail places this home 16-aligned with int3 padding.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0050CDD0, oracle length 8 bytes, static __fastcall (pointer in ecx).
++// Retail bytes:  push ecx ; call operator delete 0x00BFE9BC ; pop ecx ; ret
++// Name (LF4 link-first, 2026-12-19): FableWin.pdb 0x01CC4E20 (one PDB set) ?DeleteData@?$CCountedPointer@VCFileFormatMapHeader@@@@SIXPAX@Z;
++//   the count blocks built for this T store 0x0050CDD0 under it (link probe wrong binding: they bound the pick-any copies in 0x0051C2F0).
++//   Was a free operator-delete thunk stand-in.
++// Form: an explicit instantiation of the shared engine/CCountedPointer.h DeleteData (the in-class `delete static_cast<T*>(data)` body, as
++//   the landed copy rows emit it), pick-any like every other instance of the template; the copies in 0x0051C2F0 are comdat_cmp IDENTICAL.
++//   T from the shared engine/CFileFormatBrush.h (the packed retail file records).
++#define FABLE_RETAIL_CFILEFORMATBRUSH
++#define FABLE_RETAIL_CFILEFORMAT_HEIGHTMAP_V5
++#define FABLE_RETAIL_CFILEFORMAT_MAPHEADER
++#define FABLE_RETAIL_CFILEFORMAT_OLDMAPHEADER12
++#include "engine/CCountedPointer.h"
++#include "engine/CFileFormatBrush.h"
+ #pragma optimize("s",on)
+-// Leaf: OperatorDelete_thunk_0050cdd0
+-// OperatorDelete_thunk_0050cdd0 @ 0050cdd0 (catalog name _global::OperatorDelete_thunk_0050cdd0)
+-// push ecx ; call 0x00BFE9BC ; pop ecx ; ret -- the pointer in ecx is handed to the scalar operator delete
+-// (0x00BFE9BC is the MSVCR71 ??3@YAXPAX@Z import thunk; the row was first landed as a copy of 0x004C73B0's
+-// allocator stand-in `operator_new` calling an invented `helper_bfeb1c`).
+-
+-void __fastcall OperatorDelete_thunk_0050cdd0(void* p)
+-{
+-    ::operator delete(p);
+-}
++template void CCountedPointer<CFileFormatMapHeader>::DeleteData(void* data);
+diff --git a/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatLevel1_DeleteData_0050d040.cpp b/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatLevel1_DeleteData_0050d040.cpp
+index 9bf694d118..6133511381 100644
+--- a/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatLevel1_DeleteData_0050d040.cpp
++++ b/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatLevel1_DeleteData_0050d040.cpp
+@@ -1,11 +1,15 @@
++// CCountedPointer<COldFileFormatLevel1>::DeleteData(void* data) -- the count block's per-type deleter: deletes the trivially destructible record
++// Leaf: ?DeleteData@?$CCountedPointer@VCOldFileFormatLevel1@@@@SIXPAX@Z
++// Inline-budget: #pragma optimize("s",on) -- kept from HEAD (alignment debt, R1c cannot prove 1->16): the 8 bytes are the same either way; retail places this home 16-aligned with int3 padding.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0050D040, oracle length 8 bytes, static __fastcall (pointer in ecx).
++// Retail bytes:  push ecx ; call operator delete 0x00BFE9BC ; pop ecx ; ret
++// Name (LF4 link-first, 2026-12-19): FableWin.pdb 0x01CC7A30 (one PDB set) ?DeleteData@?$CCountedPointer@VCOldFileFormatLevel1@@@@SIXPAX@Z;
++//   the count blocks built for this T store 0x0050D040 under it (link probe wrong binding: they bound the pick-any copies in 0x00512BC0).
++//   Was a free operator-delete thunk stand-in.
++// Form: an explicit instantiation of the shared engine/CCountedPointer.h DeleteData (the in-class `delete static_cast<T*>(data)` body, as
++//   the landed copy rows emit it), pick-any like every other instance of the template; the copies in 0x00512BC0 are comdat_cmp IDENTICAL.
++//   T has no shared header (no record layout recovered); a trivially destructible empty class is enough, as the body only frees the block.
++#include "engine/CCountedPointer.h"
++class COldFileFormatLevel1 { };
+ #pragma optimize("s",on)
+-// Leaf: OperatorDelete_thunk_0050d040
+-// OperatorDelete_thunk_0050d040 @ 0050d040 (catalog name _global::OperatorDelete_thunk_0050d040)
+-// push ecx ; call 0x00BFE9BC ; pop ecx ; ret -- the pointer in ecx is handed to the scalar operator delete
+-// (0x00BFE9BC is the MSVCR71 ??3@YAXPAX@Z import thunk; the row was first landed as a copy of 0x004C73B0's
+-// allocator stand-in `operator_new` calling an invented `helper_bfeb1c`).
+-
+-void __fastcall OperatorDelete_thunk_0050d040(void* p)
+-{
+-    ::operator delete(p);
+-}
++template void CCountedPointer<COldFileFormatLevel1>::DeleteData(void* data);
+diff --git a/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatLevel2_DeleteData_0050cfa0.cpp b/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatLevel2_DeleteData_0050cfa0.cpp
+index cf7a85ddcf..358ab076b9 100644
+--- a/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatLevel2_DeleteData_0050cfa0.cpp
++++ b/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatLevel2_DeleteData_0050cfa0.cpp
+@@ -1,11 +1,15 @@
++// CCountedPointer<COldFileFormatLevel2>::DeleteData(void* data) -- the count block's per-type deleter: deletes the trivially destructible record
++// Leaf: ?DeleteData@?$CCountedPointer@VCOldFileFormatLevel2@@@@SIXPAX@Z
++// Inline-budget: #pragma optimize("s",on) -- kept from HEAD (alignment debt, R1c cannot prove 1->16): the 8 bytes are the same either way; retail places this home 16-aligned with int3 padding.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0050CFA0, oracle length 8 bytes, static __fastcall (pointer in ecx).
++// Retail bytes:  push ecx ; call operator delete 0x00BFE9BC ; pop ecx ; ret
++// Name (LF4 link-first, 2026-12-19): Ego_r.pdb 0x004E0790 + FableWin.pdb 0x01CC6F00 ?DeleteData@?$CCountedPointer@VCOldFileFormatLevel2@@@@SIXPAX@Z;
++//   the count blocks built for this T store 0x0050CFA0 under it (link probe wrong binding: they bound the pick-any copies in 0x00514790).
++//   Was a free operator-delete thunk stand-in.
++// Form: an explicit instantiation of the shared engine/CCountedPointer.h DeleteData (the in-class `delete static_cast<T*>(data)` body, as
++//   the landed copy rows emit it), pick-any like every other instance of the template; the copies in 0x00514790 are comdat_cmp IDENTICAL.
++//   T has no shared header (no record layout recovered); a trivially destructible empty class is enough, as the body only frees the block.
++#include "engine/CCountedPointer.h"
++class COldFileFormatLevel2 { };
+ #pragma optimize("s",on)
+-// Leaf: OperatorDelete_thunk_0050cfa0
+-// OperatorDelete_thunk_0050cfa0 @ 0050cfa0 (catalog name _global::OperatorDelete_thunk_0050cfa0)
+-// push ecx ; call 0x00BFE9BC ; pop ecx ; ret -- the pointer in ecx is handed to the scalar operator delete
+-// (0x00BFE9BC is the MSVCR71 ??3@YAXPAX@Z import thunk; the row was first landed as a copy of 0x004C73B0's
+-// allocator stand-in `operator_new` calling an invented `helper_bfeb1c`).
+-
+-void __fastcall OperatorDelete_thunk_0050cfa0(void* p)
+-{
+-    ::operator delete(p);
+-}
++template void CCountedPointer<COldFileFormatLevel2>::DeleteData(void* data);
+diff --git a/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatLevel3_DeleteData_0050cec0.cpp b/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatLevel3_DeleteData_0050cec0.cpp
+index 5d0c173cbd..48851a9018 100644
+--- a/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatLevel3_DeleteData_0050cec0.cpp
++++ b/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatLevel3_DeleteData_0050cec0.cpp
+@@ -1,11 +1,15 @@
++// CCountedPointer<COldFileFormatLevel3>::DeleteData(void* data) -- the count block's per-type deleter: deletes the trivially destructible record
++// Leaf: ?DeleteData@?$CCountedPointer@VCOldFileFormatLevel3@@@@SIXPAX@Z
++// Inline-budget: #pragma optimize("s",on) -- kept from HEAD (alignment debt, R1c cannot prove 1->16): the 8 bytes are the same either way; retail places this home 16-aligned with int3 padding.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0050CEC0, oracle length 8 bytes, static __fastcall (pointer in ecx).
++// Retail bytes:  push ecx ; call operator delete 0x00BFE9BC ; pop ecx ; ret
++// Name (LF4 link-first, 2026-12-19): FableWin.pdb 0x01CC6110 (one PDB set) ?DeleteData@?$CCountedPointer@VCOldFileFormatLevel3@@@@SIXPAX@Z;
++//   the count blocks built for this T store 0x0050CEC0 under it (link probe wrong binding: they bound the pick-any copies in 0x00515E90).
++//   Was a free operator-delete thunk stand-in.
++// Form: an explicit instantiation of the shared engine/CCountedPointer.h DeleteData (the in-class `delete static_cast<T*>(data)` body, as
++//   the landed copy rows emit it), pick-any like every other instance of the template; the copies in 0x00515E90 are comdat_cmp IDENTICAL.
++//   T has no shared header (no record layout recovered); a trivially destructible empty class is enough, as the body only frees the block.
++#include "engine/CCountedPointer.h"
++class COldFileFormatLevel3 { };
+ #pragma optimize("s",on)
+-// Leaf: OperatorDelete_thunk_0050cec0
+-// OperatorDelete_thunk_0050cec0 @ 0050cec0 (catalog name _global::OperatorDelete_thunk_0050cec0)
+-// push ecx ; call 0x00BFE9BC ; pop ecx ; ret -- the pointer in ecx is handed to the scalar operator delete
+-// (0x00BFE9BC is the MSVCR71 ??3@YAXPAX@Z import thunk; the row was first landed as a copy of 0x004C73B0's
+-// allocator stand-in `operator_new` calling an invented `helper_bfeb1c`).
+-
+-void __fastcall OperatorDelete_thunk_0050cec0(void* p)
+-{
+-    ::operator delete(p);
+-}
++template void CCountedPointer<COldFileFormatLevel3>::DeleteData(void* data);
+diff --git a/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatMapHeader1_DeleteData_0050d230.cpp b/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatMapHeader1_DeleteData_0050d230.cpp
+index 59d3242b0f..59e9cfd099 100644
+--- a/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatMapHeader1_DeleteData_0050d230.cpp
++++ b/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatMapHeader1_DeleteData_0050d230.cpp
+@@ -1,11 +1,19 @@
++// CCountedPointer<COldFileFormatMapHeader1>::DeleteData(void* data) -- the count block's per-type deleter: deletes the trivially destructible record
++// Leaf: ?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader1@@@@SIXPAX@Z
++// Inline-budget: #pragma optimize("s",on) -- kept from HEAD (alignment debt, R1c cannot prove 1->16): the 8 bytes are the same either way; retail places this home 16-aligned with int3 padding.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0050D230, oracle length 8 bytes, static __fastcall (pointer in ecx).
++// Retail bytes:  push ecx ; call operator delete 0x00BFE9BC ; pop ecx ; ret
++// Name (LF4 link-first, 2026-12-19): FableWin.pdb 0x01CC91F0 (one PDB set) ?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader1@@@@SIXPAX@Z;
++//   the count blocks built for this T store 0x0050D230 under it (link probe wrong binding: they bound the pick-any copies in 0x00512C70).
++//   Was a free operator-delete thunk stand-in.
++// Form: an explicit instantiation of the shared engine/CCountedPointer.h DeleteData (the in-class `delete static_cast<T*>(data)` body, as
++//   the landed copy rows emit it), pick-any like every other instance of the template; the copies in 0x00512C70 are comdat_cmp IDENTICAL.
++//   T from the shared engine/CFileFormatBrush.h (the packed retail file records).
++#define FABLE_RETAIL_CFILEFORMATBRUSH
++#define FABLE_RETAIL_CFILEFORMAT_HEIGHTMAP_V5
++#define FABLE_RETAIL_CFILEFORMAT_MAPHEADER
++#define FABLE_RETAIL_CFILEFORMAT_OLDMAPHEADER12
++#include "engine/CCountedPointer.h"
++#include "engine/CFileFormatBrush.h"
+ #pragma optimize("s",on)
+-// Leaf: OperatorDelete_thunk_0050d230
+-// OperatorDelete_thunk_0050d230 @ 0050d230 (catalog name _global::OperatorDelete_thunk_0050d230)
+-// push ecx ; call 0x00BFE9BC ; pop ecx ; ret -- the pointer in ecx is handed to the scalar operator delete
+-// (0x00BFE9BC is the MSVCR71 ??3@YAXPAX@Z import thunk; the row was first landed as a copy of 0x004C73B0's
+-// allocator stand-in `operator_new` calling an invented `helper_bfeb1c`).
+-
+-void __fastcall OperatorDelete_thunk_0050d230(void* p)
+-{
+-    ::operator delete(p);
+-}
++template void CCountedPointer<COldFileFormatMapHeader1>::DeleteData(void* data);
+diff --git a/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatMapHeader3_DeleteData_0050d180.cpp b/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatMapHeader3_DeleteData_0050d180.cpp
+index 0c2f8e0734..81a7c40b2a 100644
+--- a/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatMapHeader3_DeleteData_0050d180.cpp
++++ b/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatMapHeader3_DeleteData_0050d180.cpp
+@@ -1,11 +1,15 @@
++// CCountedPointer<COldFileFormatMapHeader3>::DeleteData(void* data) -- the count block's per-type deleter: deletes the trivially destructible record
++// Leaf: ?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader3@@@@SIXPAX@Z
++// Inline-budget: #pragma optimize("s",on) -- kept from HEAD (alignment debt, R1c cannot prove 1->16): the 8 bytes are the same either way; retail places this home 16-aligned with int3 padding.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0050D180, oracle length 8 bytes, static __fastcall (pointer in ecx).
++// Retail bytes:  push ecx ; call operator delete 0x00BFE9BC ; pop ecx ; ret
++// Name (LF4 link-first, 2026-12-19): FableWin.pdb 0x01CC8CB0 (one PDB set) ?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader3@@@@SIXPAX@Z;
++//   the count blocks built for this T store 0x0050D180 under it (link probe wrong binding: they bound the pick-any copies in 0x00516010).
++//   Was a free operator-delete thunk stand-in.
++// Form: an explicit instantiation of the shared engine/CCountedPointer.h DeleteData (the in-class `delete static_cast<T*>(data)` body, as
++//   the landed copy rows emit it), pick-any like every other instance of the template; the copies in 0x00516010 are comdat_cmp IDENTICAL.
++//   T has no shared header (no record layout recovered); a trivially destructible empty class is enough, as the body only frees the block.
++#include "engine/CCountedPointer.h"
++class COldFileFormatMapHeader3 { };
+ #pragma optimize("s",on)
+-// Leaf: OperatorDelete_thunk_0050d180
+-// OperatorDelete_thunk_0050d180 @ 0050d180 (catalog name _global::OperatorDelete_thunk_0050d180)
+-// push ecx ; call 0x00BFE9BC ; pop ecx ; ret -- the pointer in ecx is handed to the scalar operator delete
+-// (0x00BFE9BC is the MSVCR71 ??3@YAXPAX@Z import thunk; the row was first landed as a copy of 0x004C73B0's
+-// allocator stand-in `operator_new` calling an invented `helper_bfeb1c`).
+-
+-void __fastcall OperatorDelete_thunk_0050d180(void* p)
+-{
+-    ::operator delete(p);
+-}
++template void CCountedPointer<COldFileFormatMapHeader3>::DeleteData(void* data);
+diff --git a/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatMapHeader4_DeleteData_0050d120.cpp b/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatMapHeader4_DeleteData_0050d120.cpp
+index e3b3d66d96..142842f04a 100644
+--- a/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatMapHeader4_DeleteData_0050d120.cpp
++++ b/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatMapHeader4_DeleteData_0050d120.cpp
+@@ -1,11 +1,15 @@
++// CCountedPointer<COldFileFormatMapHeader4>::DeleteData(void* data) -- the count block's per-type deleter: deletes the trivially destructible record
++// Leaf: ?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader4@@@@SIXPAX@Z
++// Inline-budget: #pragma optimize("s",on) -- kept from HEAD (alignment debt, R1c cannot prove 1->16): the 8 bytes are the same either way; retail places this home 16-aligned with int3 padding.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0050D120, oracle length 8 bytes, static __fastcall (pointer in ecx).
++// Retail bytes:  push ecx ; call operator delete 0x00BFE9BC ; pop ecx ; ret
++// Name (LF4 link-first, 2026-12-19): FableWin.pdb 0x01CC8780 (one PDB set) ?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader4@@@@SIXPAX@Z;
++//   the count blocks built for this T store 0x0050D120 under it (link probe wrong binding: they bound the pick-any copies in 0x00518040).
++//   Was a free operator-delete thunk stand-in.
++// Form: an explicit instantiation of the shared engine/CCountedPointer.h DeleteData (the in-class `delete static_cast<T*>(data)` body, as
++//   the landed copy rows emit it), pick-any like every other instance of the template; the copies in 0x00518040 are comdat_cmp IDENTICAL.
++//   T has no shared header (no record layout recovered); a trivially destructible empty class is enough, as the body only frees the block.
++#include "engine/CCountedPointer.h"
++class COldFileFormatMapHeader4 { };
+ #pragma optimize("s",on)
+-// Leaf: OperatorDelete_thunk_0050d120
+-// OperatorDelete_thunk_0050d120 @ 0050d120 (catalog name _global::OperatorDelete_thunk_0050d120)
+-// push ecx ; call 0x00BFE9BC ; pop ecx ; ret -- the pointer in ecx is handed to the scalar operator delete
+-// (0x00BFE9BC is the MSVCR71 ??3@YAXPAX@Z import thunk; the row was first landed as a copy of 0x004C73B0's
+-// allocator stand-in `operator_new` calling an invented `helper_bfeb1c`).
+-
+-void __fastcall OperatorDelete_thunk_0050d120(void* p)
+-{
+-    ::operator delete(p);
+-}
++template void CCountedPointer<COldFileFormatMapHeader4>::DeleteData(void* data);
+diff --git a/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatMapHeader5_DeleteData_0050d0a0.cpp b/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatMapHeader5_DeleteData_0050d0a0.cpp
+index 069b7adc85..0b400d114c 100644
+--- a/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatMapHeader5_DeleteData_0050d0a0.cpp
++++ b/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatMapHeader5_DeleteData_0050d0a0.cpp
+@@ -1,11 +1,15 @@
++// CCountedPointer<COldFileFormatMapHeader5>::DeleteData(void* data) -- the count block's per-type deleter: deletes the trivially destructible record
++// Leaf: ?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader5@@@@SIXPAX@Z
++// Inline-budget: #pragma optimize("s",on) -- kept from HEAD (alignment debt, R1c cannot prove 1->16): the 8 bytes are the same either way; retail places this home 16-aligned with int3 padding.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0050D0A0, oracle length 8 bytes, static __fastcall (pointer in ecx).
++// Retail bytes:  push ecx ; call operator delete 0x00BFE9BC ; pop ecx ; ret
++// Name (LF4 link-first, 2026-12-19): FableWin.pdb 0x01CC8050 (one PDB set) ?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader5@@@@SIXPAX@Z;
++//   the count blocks built for this T store 0x0050D0A0 under it (link probe wrong binding: they bound the pick-any copies in 0x005196E0).
++//   Was a free operator-delete thunk stand-in.
++// Form: an explicit instantiation of the shared engine/CCountedPointer.h DeleteData (the in-class `delete static_cast<T*>(data)` body, as
++//   the landed copy rows emit it), pick-any like every other instance of the template; the copies in 0x005196E0 are comdat_cmp IDENTICAL.
++//   T has no shared header (no record layout recovered); a trivially destructible empty class is enough, as the body only frees the block.
++#include "engine/CCountedPointer.h"
++class COldFileFormatMapHeader5 { };
+ #pragma optimize("s",on)
+-// Leaf: OperatorDelete_thunk_0050d0a0
+-// OperatorDelete_thunk_0050d0a0 @ 0050d0a0 (catalog name _global::OperatorDelete_thunk_0050d0a0)
+-// push ecx ; call 0x00BFE9BC ; pop ecx ; ret -- the pointer in ecx is handed to the scalar operator delete
+-// (0x00BFE9BC is the MSVCR71 ??3@YAXPAX@Z import thunk; the row was first landed as a copy of 0x004C73B0's
+-// allocator stand-in `operator_new` calling an invented `helper_bfeb1c`).
+-
+-void __fastcall OperatorDelete_thunk_0050d0a0(void* p)
+-{
+-    ::operator delete(p);
+-}
++template void CCountedPointer<COldFileFormatMapHeader5>::DeleteData(void* data);
+diff --git a/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatMapHeader6_DeleteData_0050d030.cpp b/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatMapHeader6_DeleteData_0050d030.cpp
+index 097c26f4ab..aa8489753c 100644
+--- a/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatMapHeader6_DeleteData_0050d030.cpp
++++ b/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatMapHeader6_DeleteData_0050d030.cpp
+@@ -1,11 +1,15 @@
++// CCountedPointer<COldFileFormatMapHeader6>::DeleteData(void* data) -- the count block's per-type deleter: deletes the trivially destructible record
++// Leaf: ?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader6@@@@SIXPAX@Z
++// Inline-budget: #pragma optimize("s",on) -- kept from HEAD (alignment debt, R1c cannot prove 1->16): the 8 bytes are the same either way; retail places this home 16-aligned with int3 padding.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0050D030, oracle length 8 bytes, static __fastcall (pointer in ecx).
++// Retail bytes:  push ecx ; call operator delete 0x00BFE9BC ; pop ecx ; ret
++// Name (LF4 link-first, 2026-12-19): FableWin.pdb 0x01CC7A00 (one PDB set) ?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader6@@@@SIXPAX@Z;
++//   the count blocks built for this T store 0x0050D030 under it (link probe wrong binding: they bound the pick-any copies in 0x0051A5A0).
++//   Was a free operator-delete thunk stand-in.
++// Form: an explicit instantiation of the shared engine/CCountedPointer.h DeleteData (the in-class `delete static_cast<T*>(data)` body, as
++//   the landed copy rows emit it), pick-any like every other instance of the template; the copies in 0x0051A5A0 are comdat_cmp IDENTICAL.
++//   T has no shared header (no record layout recovered); a trivially destructible empty class is enough, as the body only frees the block.
++#include "engine/CCountedPointer.h"
++class COldFileFormatMapHeader6 { };
+ #pragma optimize("s",on)
+-// Leaf: OperatorDelete_thunk_0050d030
+-// OperatorDelete_thunk_0050d030 @ 0050d030 (catalog name _global::OperatorDelete_thunk_0050d030)
+-// push ecx ; call 0x00BFE9BC ; pop ecx ; ret -- the pointer in ecx is handed to the scalar operator delete
+-// (0x00BFE9BC is the MSVCR71 ??3@YAXPAX@Z import thunk; the row was first landed as a copy of 0x004C73B0's
+-// allocator stand-in `operator_new` calling an invented `helper_bfeb1c`).
+-
+-void __fastcall OperatorDelete_thunk_0050d030(void* p)
+-{
+-    ::operator delete(p);
+-}
++template void CCountedPointer<COldFileFormatMapHeader6>::DeleteData(void* data);
+diff --git a/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatMapHeader7_DeleteData_0050cf90.cpp b/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatMapHeader7_DeleteData_0050cf90.cpp
+index 0c38448bcf..1fd24c3aa0 100644
+--- a/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatMapHeader7_DeleteData_0050cf90.cpp
++++ b/rebuild/src/compiled/00/50/CCountedPointerCOldFileFormatMapHeader7_DeleteData_0050cf90.cpp
+@@ -1,11 +1,15 @@
++// CCountedPointer<COldFileFormatMapHeader7>::DeleteData(void* data) -- the count block's per-type deleter: deletes the trivially destructible record
++// Leaf: ?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader7@@@@SIXPAX@Z
++// Inline-budget: #pragma optimize("s",on) -- kept from HEAD (alignment debt, R1c cannot prove 1->16): the 8 bytes are the same either way; retail places this home 16-aligned with int3 padding.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0050CF90, oracle length 8 bytes, static __fastcall (pointer in ecx).
++// Retail bytes:  push ecx ; call operator delete 0x00BFE9BC ; pop ecx ; ret
++// Name (LF4 link-first, 2026-12-19): FableWin.pdb 0x01CC6ED0 (one PDB set) ?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader7@@@@SIXPAX@Z;
++//   the count blocks built for this T store 0x0050CF90 under it (link probe wrong binding: they bound the pick-any copies in 0x0051B0A0 and 0x0051B940).
++//   Was a free operator-delete thunk stand-in.
++// Form: an explicit instantiation of the shared engine/CCountedPointer.h DeleteData (the in-class `delete static_cast<T*>(data)` body, as
++//   the landed copy rows emit it), pick-any like every other instance of the template; the copies in 0x0051B0A0 and 0x0051B940 are comdat_cmp IDENTICAL.
++//   T has no shared header (no record layout recovered); a trivially destructible empty class is enough, as the body only frees the block.
++#include "engine/CCountedPointer.h"
++class COldFileFormatMapHeader7 { };
+ #pragma optimize("s",on)
+-// Leaf: OperatorDelete_thunk_0050cf90
+-// OperatorDelete_thunk_0050cf90 @ 0050cf90 (catalog name _global::OperatorDelete_thunk_0050cf90)
+-// push ecx ; call 0x00BFE9BC ; pop ecx ; ret -- the pointer in ecx is handed to the scalar operator delete
+-// (0x00BFE9BC is the MSVCR71 ??3@YAXPAX@Z import thunk; the row was first landed as a copy of 0x004C73B0's
+-// allocator stand-in `operator_new` calling an invented `helper_bfeb1c`).
+-
+-void __fastcall OperatorDelete_thunk_0050cf90(void* p)
+-{
+-    ::operator delete(p);
+-}
++template void CCountedPointer<COldFileFormatMapHeader7>::DeleteData(void* data);
+diff --git a/rebuild/src/compiled/00/50/global_operatornew_0050ceb0.cpp b/rebuild/src/compiled/00/50/global_operatornew_0050ceb0.cpp
+index bdd0563cdd..64e89b2e7f 100644
+--- a/rebuild/src/compiled/00/50/global_operatornew_0050ceb0.cpp
++++ b/rebuild/src/compiled/00/50/global_operatornew_0050ceb0.cpp
+@@ -1,13 +1,15 @@
++// CCountedPointer<COldFileFormatMapHeader8>::DeleteData(void* data) -- the count block's per-type deleter: deletes the trivially destructible record
++// Leaf: ?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader8@@@@SIXPAX@Z
++// Inline-budget: #pragma optimize("s",on) -- kept from HEAD (alignment debt, R1c cannot prove 1->16): the 8 bytes are the same either way; retail places this home 16-aligned with int3 padding.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0050CEB0, oracle length 8 bytes, static __fastcall (pointer in ecx).
++// Retail bytes:  push ecx ; call operator delete 0x00BFE9BC ; pop ecx ; ret
++// Name (LF4 link-first, 2026-12-19): FableWin.pdb 0x01CC60E0 (one PDB set) ?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader8@@@@SIXPAX@Z;
++//   the count blocks built for this T store 0x0050CEB0 under it (link probe wrong binding: they bound the pick-any copies in 0x0051B940 and 0x0051C2F0).
++//   Was a free operator-delete thunk stand-in.
++// Form: an explicit instantiation of the shared engine/CCountedPointer.h DeleteData (the in-class `delete static_cast<T*>(data)` body, as
++//   the landed copy rows emit it), pick-any like every other instance of the template; the copies in 0x0051B940 and 0x0051C2F0 are comdat_cmp IDENTICAL.
++//   T has no shared header (no record layout recovered); a trivially destructible empty class is enough, as the body only frees the block.
++#include "engine/CCountedPointer.h"
++class COldFileFormatMapHeader8 { };
+ #pragma optimize("s",on)
+-// Leaf: DeleteData_0050ceb0
+-// DeleteData_0050ceb0 @ 0050ceb0 (catalog name CCountedPointer::DeleteData)
+-// push ecx ; call 0x00BFE9BC ; pop ecx ; ret -- the pointer in ecx is handed to the scalar operator delete
+-// (0x00BFE9BC is the MSVCR71 ??3@YAXPAX@Z import thunk; the row was first landed as a copy of 0x004C73B0's
+-// allocator stand-in `operator_new` calling an invented `helper_bfeb1c`).
+-// The catalog names the row CCountedPointer::DeleteData; the member form (class, `this` convention) is unproven,
+-// so the function keeps a descriptive free-function name.
+-
+-void __fastcall DeleteData_0050ceb0(void* p)
+-{
+-    ::operator delete(p);
+-}
++template void CCountedPointer<COldFileFormatMapHeader8>::DeleteData(void* data);
+diff --git a/rebuild/src/compiled/00/82/CCountedPointerCFileFormatBrush_DeleteData_00822c00.cpp b/rebuild/src/compiled/00/82/CCountedPointerCFileFormatBrush_DeleteData_00822c00.cpp
+index 0257d8bd04..60734deef6 100644
+--- a/rebuild/src/compiled/00/82/CCountedPointerCFileFormatBrush_DeleteData_00822c00.cpp
++++ b/rebuild/src/compiled/00/82/CCountedPointerCFileFormatBrush_DeleteData_00822c00.cpp
+@@ -1,11 +1,19 @@
++// CCountedPointer<CFileFormatBrush>::DeleteData(void* data) -- the count block's per-type deleter: deletes the trivially destructible record
++// Leaf: ?DeleteData@?$CCountedPointer@VCFileFormatBrush@@@@SIXPAX@Z
++// Inline-budget: #pragma optimize("s",on) -- kept from HEAD (alignment debt, R1c cannot prove 1->16): the 8 bytes are the same either way; retail places this home 16-aligned with int3 padding.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00822C00, oracle length 8 bytes, static __fastcall (pointer in ecx).
++// Retail bytes:  push ecx ; call operator delete 0x00BFE9BC ; pop ecx ; ret
++// Name (LF4 link-first, 2026-12-19): FableWin.pdb 0x02245FD0 (one PDB set) ?DeleteData@?$CCountedPointer@VCFileFormatBrush@@@@SIXPAX@Z;
++//   the count blocks built for this T store 0x00822C00 under it (link probe wrong binding: they bound the pick-any copies in 0x00825590).
++//   Was a free operator-delete thunk stand-in.
++// Form: an explicit instantiation of the shared engine/CCountedPointer.h DeleteData (the in-class `delete static_cast<T*>(data)` body, as
++//   the landed copy rows emit it), pick-any like every other instance of the template; the copies in 0x00825590 are comdat_cmp IDENTICAL.
++//   T from the shared engine/CFileFormatBrush.h (the packed retail file records).
++#define FABLE_RETAIL_CFILEFORMATBRUSH
++#define FABLE_RETAIL_CFILEFORMAT_HEIGHTMAP_V5
++#define FABLE_RETAIL_CFILEFORMAT_MAPHEADER
++#define FABLE_RETAIL_CFILEFORMAT_OLDMAPHEADER12
++#include "engine/CCountedPointer.h"
++#include "engine/CFileFormatBrush.h"
+ #pragma optimize("s",on)
+-// Leaf: OperatorDelete_thunk_00822c00
+-// OperatorDelete_thunk_00822c00 @ 00822c00 (catalog name _global::OperatorDelete_thunk_00822c00)
+-// push ecx ; call 0x00BFE9BC ; pop ecx ; ret -- the pointer in ecx is handed to the scalar operator delete
+-// (0x00BFE9BC is the MSVCR71 ??3@YAXPAX@Z import thunk; the row was first landed as a copy of 0x004C73B0's
+-// allocator stand-in `operator_new` calling an invented `helper_bfeb1c`).
+-
+-void __fastcall OperatorDelete_thunk_00822c00(void* p)
+-{
+-    ::operator delete(p);
+-}
++template void CCountedPointer<CFileFormatBrush>::DeleteData(void* data);
+diff --git a/rebuild/src/compiled/00/82/CCountedPointerCFileFormatHeightMapCell_DeleteData_00822bf0.cpp b/rebuild/src/compiled/00/82/CCountedPointerCFileFormatHeightMapCell_DeleteData_00822bf0.cpp
+index 86c9ca45a5..5b6bf079f8 100644
+--- a/rebuild/src/compiled/00/82/CCountedPointerCFileFormatHeightMapCell_DeleteData_00822bf0.cpp
++++ b/rebuild/src/compiled/00/82/CCountedPointerCFileFormatHeightMapCell_DeleteData_00822bf0.cpp
+@@ -1,11 +1,19 @@
++// CCountedPointer<CFileFormatHeightMapCell>::DeleteData(void* data) -- the count block's per-type deleter: deletes the trivially destructible record
++// Leaf: ?DeleteData@?$CCountedPointer@VCFileFormatHeightMapCell@@@@SIXPAX@Z
++// Inline-budget: #pragma optimize("s",on) -- kept from HEAD (alignment debt, R1c cannot prove 1->16): the 8 bytes are the same either way; retail places this home 16-aligned with int3 padding.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00822BF0, oracle length 8 bytes, static __fastcall (pointer in ecx).
++// Retail bytes:  push ecx ; call operator delete 0x00BFE9BC ; pop ecx ; ret
++// Name (LF4 link-first, 2026-12-19): FableWin.pdb 0x02245FA0 (one PDB set) ?DeleteData@?$CCountedPointer@VCFileFormatHeightMapCell@@@@SIXPAX@Z;
++//   the count blocks built for this T store 0x00822BF0 under it (link probe wrong binding: they bound the pick-any copies in 0x008271E0).
++//   Was a free operator-delete thunk stand-in.
++// Form: an explicit instantiation of the shared engine/CCountedPointer.h DeleteData (the in-class `delete static_cast<T*>(data)` body, as
++//   the landed copy rows emit it), pick-any like every other instance of the template; the copies in 0x008271E0 are comdat_cmp IDENTICAL.
++//   T from the shared engine/CFileFormatBrush.h (the packed retail file records).
++#define FABLE_RETAIL_CFILEFORMATBRUSH
++#define FABLE_RETAIL_CFILEFORMAT_HEIGHTMAP_V5
++#define FABLE_RETAIL_CFILEFORMAT_MAPHEADER
++#define FABLE_RETAIL_CFILEFORMAT_OLDMAPHEADER12
++#include "engine/CCountedPointer.h"
++#include "engine/CFileFormatBrush.h"
+ #pragma optimize("s",on)
+-// Leaf: OperatorDelete_thunk_00822bf0
+-// OperatorDelete_thunk_00822bf0 @ 00822bf0 (catalog name _global::OperatorDelete_thunk_00822bf0)
+-// push ecx ; call 0x00BFE9BC ; pop ecx ; ret -- the pointer in ecx is handed to the scalar operator delete
+-// (0x00BFE9BC is the MSVCR71 ??3@YAXPAX@Z import thunk; the row was first landed as a copy of 0x004C73B0's
+-// allocator stand-in `operator_new` calling an invented `helper_bfeb1c`).
+-
+-void __fastcall OperatorDelete_thunk_00822bf0(void* p)
+-{
+-    ::operator delete(p);
+-}
++template void CCountedPointer<CFileFormatHeightMapCell>::DeleteData(void* data);
+diff --git a/rebuild/src/compiled/00/82/CCountedPointerCOldFileFormatBrush_DeleteData_00822cb0.cpp b/rebuild/src/compiled/00/82/CCountedPointerCOldFileFormatBrush_DeleteData_00822cb0.cpp
+index efbf5894cc..d71a0f4597 100644
+--- a/rebuild/src/compiled/00/82/CCountedPointerCOldFileFormatBrush_DeleteData_00822cb0.cpp
++++ b/rebuild/src/compiled/00/82/CCountedPointerCOldFileFormatBrush_DeleteData_00822cb0.cpp
+@@ -1,11 +1,15 @@
++// CCountedPointer<COldFileFormatBrush>::DeleteData(void* data) -- the count block's per-type deleter: deletes the trivially destructible record
++// Leaf: ?DeleteData@?$CCountedPointer@VCOldFileFormatBrush@@@@SIXPAX@Z
++// Inline-budget: #pragma optimize("s",on) -- kept from HEAD (alignment debt, R1c cannot prove 1->16): the 8 bytes are the same either way; retail places this home 16-aligned with int3 padding.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00822CB0, oracle length 8 bytes, static __fastcall (pointer in ecx).
++// Retail bytes:  push ecx ; call operator delete 0x00BFE9BC ; pop ecx ; ret
++// Name (LF4 link-first, 2026-12-19): FableWin.pdb 0x02246790 (one PDB set) ?DeleteData@?$CCountedPointer@VCOldFileFormatBrush@@@@SIXPAX@Z;
++//   the count blocks built for this T store 0x00822CB0 under it (link probe wrong binding: they bound the pick-any copies in 0x00824C50 and 0x00825590).
++//   Was a free operator-delete thunk stand-in.
++// Form: an explicit instantiation of the shared engine/CCountedPointer.h DeleteData (the in-class `delete static_cast<T*>(data)` body, as
++//   the landed copy rows emit it), pick-any like every other instance of the template; the copies in 0x00824C50 and 0x00825590 are comdat_cmp IDENTICAL.
++//   T has no shared header (no record layout recovered); a trivially destructible empty class is enough, as the body only frees the block.
++#include "engine/CCountedPointer.h"
++class COldFileFormatBrush { };
+ #pragma optimize("s",on)
+-// Leaf: OperatorDelete_thunk_00822cb0
+-// OperatorDelete_thunk_00822cb0 @ 00822cb0 (catalog name _global::OperatorDelete_thunk_00822cb0)
+-// push ecx ; call 0x00BFE9BC ; pop ecx ; ret -- the pointer in ecx is handed to the scalar operator delete
+-// (0x00BFE9BC is the MSVCR71 ??3@YAXPAX@Z import thunk; the row was first landed as a copy of 0x004C73B0's
+-// allocator stand-in `operator_new` calling an invented `helper_bfeb1c`).
+-
+-void __fastcall OperatorDelete_thunk_00822cb0(void* p)
+-{
+-    ::operator delete(p);
+-}
++template void CCountedPointer<COldFileFormatBrush>::DeleteData(void* data);
+diff --git a/rebuild/src/compiled/00/82/CCountedPointerCOldFileFormatHeightMapCell1_DeleteData_00822ea0.cpp b/rebuild/src/compiled/00/82/CCountedPointerCOldFileFormatHeightMapCell1_DeleteData_00822ea0.cpp
+index e0967c8d02..78a19e8c01 100644
+--- a/rebuild/src/compiled/00/82/CCountedPointerCOldFileFormatHeightMapCell1_DeleteData_00822ea0.cpp
++++ b/rebuild/src/compiled/00/82/CCountedPointerCOldFileFormatHeightMapCell1_DeleteData_00822ea0.cpp
+@@ -1,11 +1,19 @@
++// CCountedPointer<COldFileFormatHeightMapCell1>::DeleteData(void* data) -- the count block's per-type deleter: deletes the trivially destructible record
++// Leaf: ?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell1@@@@SIXPAX@Z
++// Inline-budget: #pragma optimize("s",on) -- kept from HEAD (alignment debt, R1c cannot prove 1->16): the 8 bytes are the same either way; retail places this home 16-aligned with int3 padding.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00822EA0, oracle length 8 bytes, static __fastcall (pointer in ecx).
++// Retail bytes:  push ecx ; call operator delete 0x00BFE9BC ; pop ecx ; ret
++// Name (LF4 link-first, 2026-12-19): FableWin.pdb 0x02247DF0 (one PDB set) ?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell1@@@@SIXPAX@Z;
++//   the count blocks built for this T store 0x00822EA0 under it (link probe wrong binding: they bound the pick-any copies in 0x00824D30 and 0x00825700).
++//   Was a free operator-delete thunk stand-in.
++// Form: an explicit instantiation of the shared engine/CCountedPointer.h DeleteData (the in-class `delete static_cast<T*>(data)` body, as
++//   the landed copy rows emit it), pick-any like every other instance of the template; the copies in 0x00824D30 and 0x00825700 are comdat_cmp IDENTICAL.
++//   T from the shared engine/CFileFormatBrush.h (the packed retail file records).
++#define FABLE_RETAIL_CFILEFORMATBRUSH
++#define FABLE_RETAIL_CFILEFORMAT_HEIGHTMAP_V5
++#define FABLE_RETAIL_CFILEFORMAT_MAPHEADER
++#define FABLE_RETAIL_CFILEFORMAT_OLDMAPHEADER12
++#include "engine/CCountedPointer.h"
++#include "engine/CFileFormatBrush.h"
+ #pragma optimize("s",on)
+-// Leaf: OperatorDelete_thunk_00822ea0
+-// OperatorDelete_thunk_00822ea0 @ 00822ea0 (catalog name _global::OperatorDelete_thunk_00822ea0)
+-// push ecx ; call 0x00BFE9BC ; pop ecx ; ret -- the pointer in ecx is handed to the scalar operator delete
+-// (0x00BFE9BC is the MSVCR71 ??3@YAXPAX@Z import thunk; the row was first landed as a copy of 0x004C73B0's
+-// allocator stand-in `operator_new` calling an invented `helper_bfeb1c`).
+-
+-void __fastcall OperatorDelete_thunk_00822ea0(void* p)
+-{
+-    ::operator delete(p);
+-}
++template void CCountedPointer<COldFileFormatHeightMapCell1>::DeleteData(void* data);
+diff --git a/rebuild/src/compiled/00/82/CCountedPointerCOldFileFormatHeightMapCell2_DeleteData_00822e60.cpp b/rebuild/src/compiled/00/82/CCountedPointerCOldFileFormatHeightMapCell2_DeleteData_00822e60.cpp
+index 5a2b819db0..e92b4c7d4b 100644
+--- a/rebuild/src/compiled/00/82/CCountedPointerCOldFileFormatHeightMapCell2_DeleteData_00822e60.cpp
++++ b/rebuild/src/compiled/00/82/CCountedPointerCOldFileFormatHeightMapCell2_DeleteData_00822e60.cpp
+@@ -1,11 +1,19 @@
++// CCountedPointer<COldFileFormatHeightMapCell2>::DeleteData(void* data) -- the count block's per-type deleter: deletes the trivially destructible record
++// Leaf: ?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell2@@@@SIXPAX@Z
++// Inline-budget: #pragma optimize("s",on) -- kept from HEAD (alignment debt, R1c cannot prove 1->16): the 8 bytes are the same either way; retail places this home 16-aligned with int3 padding.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00822E60, oracle length 8 bytes, static __fastcall (pointer in ecx).
++// Retail bytes:  push ecx ; call operator delete 0x00BFE9BC ; pop ecx ; ret
++// Name (LF4 link-first, 2026-12-19): FableWin.pdb 0x02247C00 (one PDB set) ?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell2@@@@SIXPAX@Z;
++//   the count blocks built for this T store 0x00822E60 under it (link probe wrong binding: they bound the pick-any copies in 0x00825700).
++//   Was a free operator-delete thunk stand-in.
++// Form: an explicit instantiation of the shared engine/CCountedPointer.h DeleteData (the in-class `delete static_cast<T*>(data)` body, as
++//   the landed copy rows emit it), pick-any like every other instance of the template; the copies in 0x00825700 are comdat_cmp IDENTICAL.
++//   T from the shared engine/CFileFormatBrush.h (the packed retail file records).
++#define FABLE_RETAIL_CFILEFORMATBRUSH
++#define FABLE_RETAIL_CFILEFORMAT_HEIGHTMAP_V5
++#define FABLE_RETAIL_CFILEFORMAT_MAPHEADER
++#define FABLE_RETAIL_CFILEFORMAT_OLDMAPHEADER12
++#include "engine/CCountedPointer.h"
++#include "engine/CFileFormatBrush.h"
+ #pragma optimize("s",on)
+-// Leaf: OperatorDelete_thunk_00822e60
+-// OperatorDelete_thunk_00822e60 @ 00822e60 (catalog name _global::OperatorDelete_thunk_00822e60)
+-// push ecx ; call 0x00BFE9BC ; pop ecx ; ret -- the pointer in ecx is handed to the scalar operator delete
+-// (0x00BFE9BC is the MSVCR71 ??3@YAXPAX@Z import thunk; the row was first landed as a copy of 0x004C73B0's
+-// allocator stand-in `operator_new` calling an invented `helper_bfeb1c`).
+-
+-void __fastcall OperatorDelete_thunk_00822e60(void* p)
+-{
+-    ::operator delete(p);
+-}
++template void CCountedPointer<COldFileFormatHeightMapCell2>::DeleteData(void* data);
+diff --git a/rebuild/src/compiled/00/82/CCountedPointerCOldFileFormatHeightMapCell4_DeleteData_00822d90.cpp b/rebuild/src/compiled/00/82/CCountedPointerCOldFileFormatHeightMapCell4_DeleteData_00822d90.cpp
+index 1f727d9fc9..0101c53bda 100644
+--- a/rebuild/src/compiled/00/82/CCountedPointerCOldFileFormatHeightMapCell4_DeleteData_00822d90.cpp
++++ b/rebuild/src/compiled/00/82/CCountedPointerCOldFileFormatHeightMapCell4_DeleteData_00822d90.cpp
+@@ -1,11 +1,19 @@
++// CCountedPointer<COldFileFormatHeightMapCell4>::DeleteData(void* data) -- the count block's per-type deleter: deletes the trivially destructible record
++// Leaf: ?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell4@@@@SIXPAX@Z
++// Inline-budget: #pragma optimize("s",on) -- kept from HEAD (alignment debt, R1c cannot prove 1->16): the 8 bytes are the same either way; retail places this home 16-aligned with int3 padding.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00822D90, oracle length 8 bytes, static __fastcall (pointer in ecx).
++// Retail bytes:  push ecx ; call operator delete 0x00BFE9BC ; pop ecx ; ret
++// Name (LF4 link-first, 2026-12-19): FableWin.pdb 0x02247380 (one PDB set) ?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell4@@@@SIXPAX@Z;
++//   the count blocks built for this T store 0x00822D90 under it (link probe wrong binding: they bound the pick-any copies in 0x008265C0).
++//   Was a free operator-delete thunk stand-in.
++// Form: an explicit instantiation of the shared engine/CCountedPointer.h DeleteData (the in-class `delete static_cast<T*>(data)` body, as
++//   the landed copy rows emit it), pick-any like every other instance of the template; the copies in 0x008265C0 are comdat_cmp IDENTICAL.
++//   T from the shared engine/CFileFormatBrush.h (the packed retail file records).
++#define FABLE_RETAIL_CFILEFORMATBRUSH
++#define FABLE_RETAIL_CFILEFORMAT_HEIGHTMAP_V5
++#define FABLE_RETAIL_CFILEFORMAT_MAPHEADER
++#define FABLE_RETAIL_CFILEFORMAT_OLDMAPHEADER12
++#include "engine/CCountedPointer.h"
++#include "engine/CFileFormatBrush.h"
+ #pragma optimize("s",on)
+-// Leaf: OperatorDelete_thunk_00822d90
+-// OperatorDelete_thunk_00822d90 @ 00822d90 (catalog name _global::OperatorDelete_thunk_00822d90)
+-// push ecx ; call 0x00BFE9BC ; pop ecx ; ret -- the pointer in ecx is handed to the scalar operator delete
+-// (0x00BFE9BC is the MSVCR71 ??3@YAXPAX@Z import thunk; the row was first landed as a copy of 0x004C73B0's
+-// allocator stand-in `operator_new` calling an invented `helper_bfeb1c`).
+-
+-void __fastcall OperatorDelete_thunk_00822d90(void* p)
+-{
+-    ::operator delete(p);
+-}
++template void CCountedPointer<COldFileFormatHeightMapCell4>::DeleteData(void* data);
+diff --git a/rebuild/src/compiled/00/82/CCountedPointerCOldFileFormatHeightMapCell5_DeleteData_00822d10.cpp b/rebuild/src/compiled/00/82/CCountedPointerCOldFileFormatHeightMapCell5_DeleteData_00822d10.cpp
+index 6951690b47..10da1fab71 100644
+--- a/rebuild/src/compiled/00/82/CCountedPointerCOldFileFormatHeightMapCell5_DeleteData_00822d10.cpp
++++ b/rebuild/src/compiled/00/82/CCountedPointerCOldFileFormatHeightMapCell5_DeleteData_00822d10.cpp
+@@ -1,11 +1,19 @@
++// CCountedPointer<COldFileFormatHeightMapCell5>::DeleteData(void* data) -- the count block's per-type deleter: deletes the trivially destructible record
++// Leaf: ?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell5@@@@SIXPAX@Z
++// Inline-budget: #pragma optimize("s",on) -- kept from HEAD (alignment debt, R1c cannot prove 1->16): the 8 bytes are the same either way; retail places this home 16-aligned with int3 padding.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00822D10, oracle length 8 bytes, static __fastcall (pointer in ecx).
++// Retail bytes:  push ecx ; call operator delete 0x00BFE9BC ; pop ecx ; ret
++// Name (LF4 link-first, 2026-12-19): FableWin.pdb 0x02246D30 (one PDB set) ?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell5@@@@SIXPAX@Z;
++//   the count blocks built for this T store 0x00822D10 under it (link probe wrong binding: they bound the pick-any copies in 0x00826C90 and 0x00826F10).
++//   Was a free operator-delete thunk stand-in.
++// Form: an explicit instantiation of the shared engine/CCountedPointer.h DeleteData (the in-class `delete static_cast<T*>(data)` body, as
++//   the landed copy rows emit it), pick-any like every other instance of the template; the copies in 0x00826C90 and 0x00826F10 are comdat_cmp IDENTICAL.
++//   T from the shared engine/CFileFormatBrush.h (the packed retail file records).
++#define FABLE_RETAIL_CFILEFORMATBRUSH
++#define FABLE_RETAIL_CFILEFORMAT_HEIGHTMAP_V5
++#define FABLE_RETAIL_CFILEFORMAT_MAPHEADER
++#define FABLE_RETAIL_CFILEFORMAT_OLDMAPHEADER12
++#include "engine/CCountedPointer.h"
++#include "engine/CFileFormatBrush.h"
+ #pragma optimize("s",on)
+-// Leaf: OperatorDelete_thunk_00822d10
+-// OperatorDelete_thunk_00822d10 @ 00822d10 (catalog name _global::OperatorDelete_thunk_00822d10)
+-// push ecx ; call 0x00BFE9BC ; pop ecx ; ret -- the pointer in ecx is handed to the scalar operator delete
+-// (0x00BFE9BC is the MSVCR71 ??3@YAXPAX@Z import thunk; the row was first landed as a copy of 0x004C73B0's
+-// allocator stand-in `operator_new` calling an invented `helper_bfeb1c`).
+-
+-void __fastcall OperatorDelete_thunk_00822d10(void* p)
+-{
+-    ::operator delete(p);
+-}
++template void CCountedPointer<COldFileFormatHeightMapCell5>::DeleteData(void* data);
+diff --git a/rebuild/src/compiled/00/82/CCountedPointerCOldFileFormatHeightMapCell6_DeleteData_00822ca0.cpp b/rebuild/src/compiled/00/82/CCountedPointerCOldFileFormatHeightMapCell6_DeleteData_00822ca0.cpp
+index 6094a3fe61..09c0f082c8 100644
+--- a/rebuild/src/compiled/00/82/CCountedPointerCOldFileFormatHeightMapCell6_DeleteData_00822ca0.cpp
++++ b/rebuild/src/compiled/00/82/CCountedPointerCOldFileFormatHeightMapCell6_DeleteData_00822ca0.cpp
+@@ -1,11 +1,15 @@
++// CCountedPointer<COldFileFormatHeightMapCell6>::DeleteData(void* data) -- the count block's per-type deleter: deletes the trivially destructible record
++// Leaf: ?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell6@@@@SIXPAX@Z
++// Inline-budget: #pragma optimize("s",on) -- kept from HEAD (alignment debt, R1c cannot prove 1->16): the 8 bytes are the same either way; retail places this home 16-aligned with int3 padding.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00822CA0, oracle length 8 bytes, static __fastcall (pointer in ecx).
++// Retail bytes:  push ecx ; call operator delete 0x00BFE9BC ; pop ecx ; ret
++// Name (LF4 link-first, 2026-12-19): FableWin.pdb 0x02246760 (one PDB set) ?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell6@@@@SIXPAX@Z;
++//   the count blocks built for this T store 0x00822CA0 under it (link probe wrong binding: they bound the pick-any copies in 0x00826F10 and 0x008271E0).
++//   Was a free operator-delete thunk stand-in.
++// Form: an explicit instantiation of the shared engine/CCountedPointer.h DeleteData (the in-class `delete static_cast<T*>(data)` body, as
++//   the landed copy rows emit it), pick-any like every other instance of the template; the copies in 0x00826F10 and 0x008271E0 are comdat_cmp IDENTICAL.
++//   T has no shared header (no record layout recovered); a trivially destructible empty class is enough, as the body only frees the block.
++#include "engine/CCountedPointer.h"
++class COldFileFormatHeightMapCell6 { };
+ #pragma optimize("s",on)
+-// Leaf: OperatorDelete_thunk_00822ca0
+-// OperatorDelete_thunk_00822ca0 @ 00822ca0 (catalog name _global::OperatorDelete_thunk_00822ca0)
+-// push ecx ; call 0x00BFE9BC ; pop ecx ; ret -- the pointer in ecx is handed to the scalar operator delete
+-// (0x00BFE9BC is the MSVCR71 ??3@YAXPAX@Z import thunk; the row was first landed as a copy of 0x004C73B0's
+-// allocator stand-in `operator_new` calling an invented `helper_bfeb1c`).
+-
+-void __fastcall OperatorDelete_thunk_00822ca0(void* p)
+-{
+-    ::operator delete(p);
+-}
++template void CCountedPointer<COldFileFormatHeightMapCell6>::DeleteData(void* data);
