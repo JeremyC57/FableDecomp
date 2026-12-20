@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?IsKickable@CThing@@QAE_NXZ	00838a30	008444a0	respell_batch LF1_DMGFX_1: every binder of this spelling is respelt (008444a0)
+delete	?OnKicked@CThing@@QAEXXZ	00661ee0	008444a0	respell_batch LF1_DMGFX_1: every binder of this spelling is respelt (008444a0)
+add	?GetDamageEffect@CThingCreatureBase@@QBEKXZ	00661ee0	00661ee0	respell_batch LF1_DMGFX_1: the PDB spelling, bound by 00661ee0
+add	?IsVulnerableToMelee@CThingGameObject@@QBE_NXZ	00838a30	00838a30	respell_batch LF1_DMGFX_1: the PDB spelling, bound by 00838a30

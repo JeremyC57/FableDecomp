@@ -1,0 +1,3 @@
+address	field	old	new
+00661ee0	name	_global::GetMember_dword0xe0_deref0xf8_00661ee0	CThingCreatureBase::GetDamageEffect
+00838a30	name	CPersistContext_TransferableSubComponent<CCreatureStatsDef>::AreDefaultValsApplied	CThingGameObject::IsVulnerableToMelee

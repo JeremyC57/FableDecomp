@@ -1,0 +1,4 @@
+address	leaf
+00661ee0	?GetDamageEffect@CThingCreatureBase@@QBEKXZ
+00838a30	?IsVulnerableToMelee@CThingGameObject@@QBE_NXZ
+008444a0	?PerformAction@CCreatureAction_KickCreature@@UAEXXZ

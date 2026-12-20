@@ -1,0 +1,5 @@
+old	new	address	note
+?CountReferences@@YIHPAUOuter@@@Z	?GetDamageEffect@CThingCreatureBase@@QBEKXZ	00661ee0	the self (respell_batch)
+?AreDefaultValsApplied@CPersistContext_TransferableSubComponent_CCreatureStatsDef_@@QAIEPAX@Z	?IsVulnerableToMelee@CThingGameObject@@QBE_NXZ	00838a30	the self (respell_batch)
+?OnKicked@CThing@@QAEXXZ	?GetDamageEffect@CThingCreatureBase@@QBEKXZ	008444a0	the call / reference to 0x00661EE0 (respell_batch)
+?IsKickable@CThing@@QAE_NXZ	?IsVulnerableToMelee@CThingGameObject@@QBE_NXZ	008444a0	the call / reference to 0x00838A30 (respell_batch)

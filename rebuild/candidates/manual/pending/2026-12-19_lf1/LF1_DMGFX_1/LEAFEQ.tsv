@@ -1,0 +1,5 @@
+address	head_leaf	new_leaf	map_old	map_new
+00661ee0	?CountReferences@@YIHPAUOuter@@@Z	?GetDamageEffect@CThingCreatureBase@@QBEKXZ
+00838a30	?AreDefaultValsApplied@CPersistContext_TransferableSubComponent_CCreatureStatsDef_@@QAIEPAX@Z	?IsVulnerableToMelee@CThingGameObject@@QBE_NXZ
+008444a0	?PerformAction@CCreatureAction_KickCreature@@UAEXXZ	?PerformAction@CCreatureAction_KickCreature@@UAEXXZ	?OnKicked@CThing@@QAEXXZ	?GetDamageEffect@CThingCreatureBase@@QBEKXZ
+008444a0	?PerformAction@CCreatureAction_KickCreature@@UAEXXZ	?PerformAction@CCreatureAction_KickCreature@@UAEXXZ	?IsKickable@CThing@@QAE_NXZ	?IsVulnerableToMelee@CThingGameObject@@QBE_NXZ
