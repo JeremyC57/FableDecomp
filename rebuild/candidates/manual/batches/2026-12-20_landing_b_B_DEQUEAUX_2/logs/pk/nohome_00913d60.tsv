@@ -1,0 +1,6 @@
+??0C3DVector@@QAE@ABV0@@Z
+??0CBezierCurve@@QAE@ABV0@@Z
+?_M_reserve_map_at_back@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXI@Z
+?_M_set_node@?$_Deque_iterator_base@VCBezierCurve@@@std@@QAEXPAPAVCBezierCurve@@@Z
+?allocate@?$allocator@VCBezierCurve@@@std@@QAEPAVCBezierCurve@@IPBX@Z
+?buffer_size@?$_Deque_base@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@SAIXZ

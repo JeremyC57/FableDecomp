@@ -1,0 +1,2 @@
+00912840 pk debt (EXTRA_RULES 2026-11-24): ?push_back@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@QAEXABVCBezierCurve@@@Z @ 00913e70 object-identical to landed 009130d0's copy
+00912ba0 pk debt (EXTRA_RULES 2026-11-24): ?push_back@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@QAEXABVCBezierCurve@@@Z @ 00913e70 object-identical to landed 009130d0's copy

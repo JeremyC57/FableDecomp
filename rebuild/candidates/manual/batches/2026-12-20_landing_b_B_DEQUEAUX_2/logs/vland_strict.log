@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00912840   RELOCATION_MATCH PASS   AddRandomBezierCurveToPath
+00912ba0   RELOCATION_MATCH PASS   CalculatePrettyPath
+
+WINS: 2
+  00912840 RELOCATION_MATCH CAIStateGroup_FlyingThingBase::?AddRandomBezierCurveToPath@CAIStateGroup_FlyingThingBase@@IAE_NAAV?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@@Z
+  00912ba0 RELOCATION_MATCH CAIStateGroup_FlyingThingBase::?CalculatePrettyPath@CAIStateGroup_FlyingThingBase@@IAE_NAAV?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@ABVC3DVector@@@Z

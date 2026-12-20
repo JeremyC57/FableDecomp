@@ -11123,7 +11123,6 @@ _fclose	00bfea20	00402130
 ?IsReadable@LSocket@LHNetworkLib@@QAE_NJ@Z	008f8210	0090b160
 ?Receive@LSocket@LHNetworkLib@@QAE_NAAV?$vector@DV?$allocator@D@std@@@std@@AAULAddress@2@ABU52@@Z	008f9320	0090b160
 ?Think@LSocket@LHNetworkLib@@SI_NXZ	008f84a0	0090b160
-?_M_reallocate_map@?$deque@VCBezierCurve@@@std@@QAEXI_N@Z	00913a80	00913d60
 ??$__introsort_loop@PAPAVCThing@@PAV1@HVCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x6ab2b160@@@std@@YIXPAPAVCThing@@00HVCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x6ab2b160@@@Z	00979760	00979760
 ??$__median@PAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x6ab2b160@@@std@@YIABQAVCThing@@ABQAV1@00VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x6ab2b160@@@Z	00978920	00979760
 ??$__partial_sort@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x6ab2b160@@@std@@YIXPAPAVCThing@@000VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x6ab2b160@@@Z	00979650	00979760
@@ -46333,3 +46332,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@@@QAEXAAVCMemoryDataInputStream@@AAVCBrainUpdateZone@@@Z	00466c8e	00466beb
 ?TransferBinaryIn@?$CPersistTraits@VCMusicSetEntry@@@@QAEXAAVCMemoryDataInputStream@@AAVCMusicSetEntry@@@Z	0046ba4b	0046b9b0
 ?FinishAction@CCreatureAction_StabbedToDeath@@UAEXXZ	0087e840	0087e840
+?_M_reallocate_map@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXI_N@Z	00913a80	00913d60

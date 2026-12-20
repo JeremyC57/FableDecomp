@@ -1,0 +1,11 @@
+# leaf ?_M_push_back_aux_v@?$deque@VCBezierCurve@@@std@@QAEXABVCBezierCurve@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	79	-	n	n	??0CBezierCurve@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?buffer_size@?$deque@VCBezierCurve@@@std@@SAIXZ
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?_M_reserve_map_at_back@?$deque@VCBezierCurve@@@std@@QAEXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCBezierCurve@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@VCBezierCurve@@@std@@QAEPAVCBezierCurve@@I@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?_S_buffer_size@?$_Deque_iterator@VCBezierCurve@@@std@@SAIXZ
+NOADDR	NOADDR	-	-	pickany	83	-	n	n	??$_Construct@VCBezierCurve@@V1@@std@@YAXPAVCBezierCurve@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?_M_set_node@?$_Deque_iterator@VCBezierCurve@@@std@@QAEXPAPAVCBezierCurve@@@Z

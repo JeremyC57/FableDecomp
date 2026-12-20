@@ -1,0 +1,3 @@
+SAME	0x00913D60 new self (pickany) v 0x00912840 (pickany): ?_M_push_back_aux_v@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXABVCBezierCurve@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00913D60 new self (pickany) v 0x00912BA0 (pickany): ?_M_push_back_aux_v@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXABVCBezierCurve@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00913D60 new self (pickany) v 0x009130D0 (pickany): ?_M_push_back_aux_v@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXABVCBezierCurve@@@Z [comdat_cmp IDENTICAL]

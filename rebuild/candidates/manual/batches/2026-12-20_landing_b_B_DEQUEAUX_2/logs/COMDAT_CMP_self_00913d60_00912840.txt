@@ -1,0 +1,8 @@
+selection	2	2	same
+size	262	262	same
+value	0	0	same
+bytes	6cc0bdf3b3bdd3589c8255626004459d199d05a1	6cc0bdf3b3bdd3589c8255626004459d199d05a1	same
+relocs	2	2	same
+  reloc	+77	type 20	?_M_reallocate_map@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXI_N@Z
+  reloc	+7e	type 20	_malloc
+IDENTICAL

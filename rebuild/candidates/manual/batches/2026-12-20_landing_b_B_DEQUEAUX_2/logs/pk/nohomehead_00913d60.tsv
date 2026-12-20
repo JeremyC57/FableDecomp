@@ -1,0 +1,9 @@
+??$_Construct@VCBezierCurve@@V1@@std@@YAXPAVCBezierCurve@@ABV1@@Z
+??0?$allocator@VCBezierCurve@@@std@@QAE@XZ
+??0C3DVector@@QAE@ABV0@@Z
+??0CBezierCurve@@QAE@ABV0@@Z
+?_M_reserve_map_at_back@?$deque@VCBezierCurve@@@std@@QAEXI@Z
+?_M_set_node@?$_Deque_iterator@VCBezierCurve@@@std@@QAEXPAPAVCBezierCurve@@@Z
+?_S_buffer_size@?$_Deque_iterator@VCBezierCurve@@@std@@SAIXZ
+?allocate@?$allocator@VCBezierCurve@@@std@@QAEPAVCBezierCurve@@I@Z
+?buffer_size@?$deque@VCBezierCurve@@@std@@SAIXZ

@@ -15930,7 +15930,7 @@ address	symbol	status	leaf_given
 00913960	?GetAssignedInputsPassive@CUserProfileManager@@QAEAAUSElement30@@XZ	MATCH	GetAssignedInputsPassive
 00913a20	?clear@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$deque@
 00913cc0	??1?$deque@VCUnprovenElement_00913cc0@@V?$allocator@VCUnprovenElement_00913cc0@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$deque@VCUnprovenElement_00913cc0@@
-00913d60	?_M_push_back_aux_v@?$deque@VCBezierCurve@@@std@@QAEXABVCBezierCurve@@@Z	RELOCATION_MATCH	?_M_push_back_aux_v@
+00913d60	?_M_push_back_aux_v@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXABVCBezierCurve@@@Z	RELOCATION_MATCH	?_M_push_back_aux_v@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXABVCBezierCurve@@@Z
 00913e70	?push_back@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@QAEXABVCBezierCurve@@@Z	RELOCATION_MATCH	?push_back@?$deque@
 00914460	?Update@CAIStateGroup_BirdGroundWander@@UAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_BirdGroundWander@@UAEXXZ
 00914aa0	??$GetPFirstThing@V?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_IsChild@@@@VCThingAICreature@@@CThingSearchToolsMethods@@QAE_NABV?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_IsChild@@@@PAPAVCThingAICreature@@@Z	RELOCATION_MATCH	GetPFirstThing

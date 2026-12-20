@@ -1,5 +1,10 @@
 // CAIStateGroup_FlyingThingBase::CalculatePrettyPath(std::deque<CBezierCurve>& path, const C3DVector& destination) -- rebuild a flying creature's path: one random Bezier hop from its position (three random flight positions lifted by a random height), up to two more random hops, then a final curve that leaves the last one along its tangent (halved until it clears the ground, at most 10 times) and ends at the destination
 // Leaf: ?CalculatePrettyPath@CAIStateGroup_FlyingThingBase@@IAE_NAAV?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@ABVC3DVector@@@Z
+// Home copy: the deque<CBezierCurve>::_M_push_back_aux_v copy this TU emits is comdat_cmp IDENTICAL to the home 0x00913D60 only with the
+//   __fastcall _Construct (FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL + the CBezierCurve specialisation, as 0x009130D0 spells it); the leaf is unchanged.
+// Pick-any: ?push_back@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@QAEXABVCBezierCurve@@@Z (deque::push_back, retail 0x00913E70) is an unreferenced debt copy here; with the __fastcall _Construct it
+//   changes from HEAD's and is comdat_cmp IDENTICAL to the landed emitter 0x009130D0's copy (PK_DEBT.tsv).
+#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
 // Retail: Fable.exe (TLC, VC7.1 RTM) @ 0x00912BA0, 1314 bytes, thiscall `ret 8`. Ego_r.pdb / FableWin.pdb
 //   ?CalculatePrettyPath@CAIStateGroup_FlyingThingBase@@IAE_NAAV?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@ABVC3DVector@@@Z
 //   (protected; Ego_r donor order GetRandomFlightPos 0x00936E50, AddRandomBezierCurveToPath 0x00936FB0, CalculatePrettyPath 0x00937310 =
@@ -48,6 +53,9 @@
 #include "engine/CBezierCurve.h"
 #include "stlport/fable_deque.h"
 #include "engine/CAIStateGroup_FlyingThingBase.h"
+namespace std {
+template<> FABLE_FORCEINLINE void FABLE_FASTCALL _Construct<CBezierCurve,CBezierCurve>(CBezierCurve* p,const CBezierCurve& v) { new(p) CBezierCurve(v); }
+}
 
 extern const C3DVector HeightProbeOffset;                                // 0x0138C500
 

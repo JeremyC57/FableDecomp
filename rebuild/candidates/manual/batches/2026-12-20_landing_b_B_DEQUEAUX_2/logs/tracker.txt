@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00913d60	split_unknown	->	agree_descriptive	1	?_M_push_back_aux_v@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXABVCBezierCurve@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

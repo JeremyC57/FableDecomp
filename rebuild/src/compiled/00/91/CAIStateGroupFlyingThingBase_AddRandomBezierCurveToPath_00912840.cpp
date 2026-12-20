@@ -1,5 +1,10 @@
 // CAIStateGroup_FlyingThingBase::AddRandomBezierCurveToPath(std::deque<CBezierCurve>&) -- continue the path smoothly from its last curve: mirror the previous control point (halving it until it is above ground, on the map and in the same map region), then pick two random flight positions for the remaining control points and append the curve
 // Leaf: ?AddRandomBezierCurveToPath@CAIStateGroup_FlyingThingBase@@IAE_NAAV?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@@Z
+// Home copy: the deque<CBezierCurve>::_M_push_back_aux_v copy this TU emits is comdat_cmp IDENTICAL to the home 0x00913D60 only with the
+//   __fastcall _Construct (FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL + the CBezierCurve specialisation, as 0x009130D0 spells it); the leaf is unchanged.
+// Pick-any: ?push_back@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@QAEXABVCBezierCurve@@@Z (deque::push_back, retail 0x00913E70) is an unreferenced debt copy here; with the __fastcall _Construct it
+//   changes from HEAD's and is comdat_cmp IDENTICAL to the landed emitter 0x009130D0's copy (PK_DEBT.tsv).
+#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00912840, 860 bytes, `ret 4`, thiscall; protected (Ego_r.pdb
 //   ?AddRandomBezierCurveToPath@CAIStateGroup_FlyingThingBase@@IAE_NAAV?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@@Z).
 // Callees: CAIStateGroupBase::PeekWorldMap 0x008FCFF0, the world map's GetMapNumberAt (virtual slot 16), CThingCreatureBase::GetHeightZBelowAt
@@ -43,6 +48,9 @@
 #include "engine/CWorldMap.h"
 #include "engine/GFFloatRandom.h"
 #include "engine/CAIStateGroup_FlyingThingBase.h"
+namespace std {
+template<> FABLE_FORCEINLINE void FABLE_FASTCALL _Construct<CBezierCurve,CBezierCurve>(CBezierCurve* p,const CBezierCurve& v) { new(p) CBezierCurve(v); }
+}
 extern const C3DVector HeightProbeOffset;          // 0x0138C500
 
 bool CAIStateGroup_FlyingThingBase::AddRandomBezierCurveToPath(std::deque<CBezierCurve>& path)

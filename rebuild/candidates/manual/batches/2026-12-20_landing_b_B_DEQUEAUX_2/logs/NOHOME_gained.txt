@@ -1,0 +1,4 @@
+00913d60	?_M_reserve_map_at_back@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXI@Z	listed: unbooked, unreached
+00913d60	?_M_set_node@?$_Deque_iterator_base@VCBezierCurve@@@std@@QAEXPAPAVCBezierCurve@@@Z	listed: unbooked, unreached
+00913d60	?allocate@?$allocator@VCBezierCurve@@@std@@QAEPAVCBezierCurve@@IPBX@Z	listed: unbooked, unreached
+00913d60	?buffer_size@?$_Deque_base@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@SAIXZ	listed: unbooked, unreached

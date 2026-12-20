@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 125 landed candidate objects
+orphan check: symbol cache 125 hits, 0 compiled ($S/orphan_cache)
+  ?_M_push_back_aux_v@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXABVCBezierCurve@@@Z: 2 landed objects define or reference it, 2 not cleared
