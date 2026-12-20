@@ -1,0 +1,41 @@
+addr       parity           behav  name
+0065b854   WARN SHARED_HEADER_AVAILABLE CGameTimeManager (engine/CGameTimeManager.h)
+0065b854   WARN SHARED_HEADER_AVAILABLE CTCLight (engine/CTCLight.h)
+0065b854   WARN SHARED_HEADER_AVAILABLE CVillageDef (engine/CVillageDef.h)
+0065b854   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+0065b854   WARN SHARED_HEADER_AVAILABLE CThingTrackNode (engine/CThingTrackNode.h)
+0065b854   RELOCATION_MATCH PASS   AddThingToVillage
+00664d00   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00664d00   WARN SHARED_HEADER_AVAILABLE CTCCombat (engine/CTCCombat.h)
+00664d00   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00664d00   RELOCATION_MATCH PASS   IsBlocking
+00d167c0   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00d167c0   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d167c0   WARN RELOC_NAME: ??0CScriptThingStored@@QAE@ABUCScriptThingRuntime@@@Z -> 004abe90 labelled 'CScriptThing::CScriptThing'
+00d167c0   WARN RELOC_NAME: ??1CScriptThingRuntime@@UAE@XZ -> 004aa840 labelled 'CScriptThing::~CScriptThing'
+00d167c0   RELOCATION_MATCH PASS   Init
+00d16bb0   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00d16bb0   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d16bb0   WARN RELOC_NAME: ??0CScriptThingStored@@QAE@ABUCScriptThingRuntime@@@Z -> 004abe90 labelled 'CScriptThing::CScriptThing'
+00d16bb0   WARN RELOC_NAME: ??1CScriptThingRuntime@@UAE@XZ -> 004aa840 labelled 'CScriptThing::~CScriptThing'
+00d16bb0   RELOCATION_MATCH PASS   Init
+00f08a30   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00f08a30   WARN SHARED_HEADER_AVAILABLE CQ_AmbushTradersScript (engine/CQ_AmbushTradersScript.h)
+00f08a30   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00f08a30   WARN RELOC_NAME: ??0CScriptThingStored@@QAE@ABUCScriptThingRuntime@@@Z -> 004abe90 labelled 'CScriptThing::CScriptThing'
+00f08a30   WARN RELOC_NAME: ??1CScriptThingRuntime@@UAE@XZ -> 004aa840 labelled 'CScriptThing::~CScriptThing'
+00f08a30   RELOCATION_MATCH PASS   Init
+00f08c30   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00f08c30   WARN SHARED_HEADER_AVAILABLE CQ_AmbushTradersScript (engine/CQ_AmbushTradersScript.h)
+00f08c30   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00f08c30   WARN RELOC_NAME: ??0CScriptThingStored@@QAE@ABUCScriptThingRuntime@@@Z -> 004abe90 labelled 'CScriptThing::CScriptThing'
+00f08c30   WARN RELOC_NAME: ??1CScriptThingRuntime@@UAE@XZ -> 004aa840 labelled 'CScriptThing::~CScriptThing'
+00f08c30   RELOCATION_MATCH PASS   Init
+
+WINS: 6
+  0065b854 RELOCATION_MATCH CTCVillage::?AddThingToVillage@CTCVillage@@QAEXAAVCThing@@@Z
+  00664d00 RELOCATION_MATCH CThingCreatureBase::?IsBlocking@CThingCreatureBase@@QBE_NXZ
+  00d167c0 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_Hostage1::?Init@CBH_Hostage1@CQ_BountyHuntScript@NScript@@EAEXXZ
+  00d16bb0 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_Hostage2::?Init@CBH_Hostage2@CQ_BountyHuntScript@NScript@@EAEXXZ
+  00f08a30 RELOCATION_MATCH NScript::CQ_AmbushTradersScript::CAT_Phase1Archer::?Init@CAT_Phase1Archer@CQ_AmbushTradersScript@NScript@@EAEXXZ
+  00f08c30 RELOCATION_MATCH NScript::CQ_AmbushTradersScript::CAT_ConvoyMember::?Init@CAT_ConvoyMember@CQ_AmbushTradersScript@NScript@@EAEXXZ

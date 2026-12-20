@@ -175,14 +175,14 @@ public:
 };
 #include "engine/CVillageTaskPatrol.h"
 #include "engine/CVillageTaskPickCrops.h"
-// The TU's own out-of-line template bodies (retail COMDATs): IS_THING_ALIVE<CIntelligentPointer<CThing> > 0x004CC340,
-// std::find<const EVillageTaskType*, EVillageTaskType> 0x0065E5A4 -> std::__find 0x0065D9EE (STLport 4.6 _algobase.c).
+// IS_THING_ALIVE<CIntelligentPointer<CThing> > is called out of line (home 0x004CC340, the landed explicit instantiation of
+// engine/ThingAlive.h): declaration only. LF7 (link-first, rule 1 declaration edit): this TU defined a strong explicit
+// specialisation of it (37 bytes, not equal to retail 0x004CC340), a group-1 collision (LNK2005 v 0x0064BFBA); the leaf does not
+// need the body (leafeq HEAD v new PASS).
+// The TU's own out-of-line template body (retail COMDAT): std::find<const EVillageTaskType*, EVillageTaskType> 0x0065E5A4 ->
+// std::__find 0x0065D9EE (STLport 4.6 _algobase.c).
+template <class T> bool __fastcall IS_THING_ALIVE(const T& thing);
 #pragma auto_inline(off)
-template <class T> __declspec(noinline) bool __fastcall IS_THING_ALIVE(const T& thing);
-template <> __declspec(noinline) bool __fastcall IS_THING_ALIVE<CIntelligentPointer<CThing> >(const CIntelligentPointer<CThing>& thing)
-{
-    return thing.Get() && !thing->IsDead();
-}
 namespace std {
 template <class _RandomAccessIter, class _Tp>
 __declspec(noinline) _RandomAccessIter __fastcall __find(_RandomAccessIter __first, _RandomAccessIter __last, const _Tp& __val,

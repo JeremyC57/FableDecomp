@@ -144,6 +144,7 @@ inline CScriptThingRuntime::CScriptThingRuntime(const CScriptThingStored& other)
 //   : CASuspendableProcess : CBaseClassNonCopyable : CBaseClass, 0x34, vtable 0x012C2F9C; ctor 0x00CDD450, implicit dtor 0x00CDD4C0).
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
 #include "engine/CSpawnedFuncBase.h"
+#include "engine/CSpawnedFunc1.h"                  // FABLE_SPAWNEDFUNC_INLINE: the retail CSpawnedFunc1<T, P1> constructor form
 
 template <class T> struct vector {                     // STLport vector (retail 12 bytes)
     T* _M_start;
@@ -847,7 +848,11 @@ FABLE_STATIC_ASSERT(offsetof(CAT_ConvoyMember, PMasterData) == 0x18);
 // Runtime slot body is external: retail D16780 copies Par1 directly into the
 // callback's by-value argument, then sets StopRunning. The callback's native
 // copy/destruction behavior is not synthesized into this Init translation unit.
-CSpawnedFuncAmbush::CSpawnedFuncAmbush(const CCharString& name, unsigned long id,
+// LF7 (link-first): the constructor takes engine/CSpawnedFunc1.h's FABLE_SPAWNEDFUNC_INLINE, the form that header writes the retail
+//   CSpawnedFunc1<T, P1> constructor in (this local CSpawnedFuncAmbush stands for that instantiation): retail expands it in Init and keeps no
+//   out-of-line copy. Written out of line it was a strong external definition that the sibling Init row of the same script also
+//   defined (LNK2005); now each row's copy is a pick-any COMDAT, identical between the siblings. The leaf is unchanged.
+FABLE_SPAWNEDFUNC_INLINE CSpawnedFuncAmbush::CSpawnedFuncAmbush(const CCharString& name, unsigned long id,
                                        SpawnedScriptCallback func, CQ_AmbushTradersScript* owner,
                                        CScriptThingRuntime par1)
     : CSpawnedFuncBase(name, id), Func(func), PClass(owner), Par1(par1)

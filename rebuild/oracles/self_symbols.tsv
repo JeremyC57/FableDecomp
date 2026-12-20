@@ -7108,7 +7108,7 @@ address	symbol	status	leaf_given
 006647f0	?SheatheAllWeapons@CThingCreatureBase@@QAEXXZ	RELOCATION_MATCH	SheatheAllWeapons
 00664c60	?IsAbleToRecoverFromStunned@CThingCreatureBase@@QBE_NXZ	RELOCATION_MATCH	IsAbleToRecoverFromStunned
 00664cb0	?GetMaxSneakingSpeed@CThingCreatureBase@@QBEMABVC3DVector@@@Z	RELOCATION_MATCH	GetMaxSneakingSpeed
-00664d00	?IsBlocking@CThingCreatureBase@@QBE_NXZ	RELOCATION_MATCH	IsBlocking
+00664d00	?IsBlocking@CThingCreatureBase@@QBE_NXZ	RELOCATION_MATCH	?IsBlocking@CThingCreatureBase@@QBE_NXZ
 00665190	?IsThingInFOV@CThingCreatureBase@@QAE_NPAVCThing@@_N@Z	RELOCATION_MATCH	IsThingInFOV
 00665510	?UseAbility@CThingCreatureBase@@QAEXJM@Z	RELOCATION_MATCH	UseAbility
 006655a0	?GetAnimationSpeedMultiplier@CThingCreatureBase@@QBEMXZ	RELOCATION_MATCH	?GetAnimationSpeedMultiplier@CThingCreatureBase@@QBEMXZ

@@ -1,0 +1,5 @@
+SAME	0x00664D00 selection 1 -> 2 (pickany) v 0x0085BD70 (pickany): ?IsBlocking@CThingCreatureBase@@QBE_NXZ [comdat_cmp IDENTICAL]
+SAME	0x00D167C0 selection 1 -> 2 (pickany) v 0x00D16BB0 (pickany): ??0CSpawnedFuncPhase3@@QAE@ABVCCharString@@KP8CQ_BountyHuntScript@NScript@@AEXUCScriptThingRuntime@@@ZPAV23@1@ [comdat_cmp IDENTICAL]
+SAME	0x00D16BB0 selection 1 -> 2 (pickany) v 0x00D167C0 (pickany): ??0CSpawnedFuncPhase3@@QAE@ABVCCharString@@KP8CQ_BountyHuntScript@NScript@@AEXUCScriptThingRuntime@@@ZPAV23@1@ [comdat_cmp IDENTICAL]
+SAME	0x00F08A30 selection 1 -> 2 (pickany) v 0x00F08C30 (pickany): ??0CSpawnedFuncAmbush@@QAE@ABVCCharString@@KP8CQ_AmbushTradersScript@NScript@@AEXVCScriptThing@@@ZPAV23@UCScri [comdat_cmp IDENTICAL]
+SAME	0x00F08C30 selection 1 -> 2 (pickany) v 0x00F08A30 (pickany): ??0CSpawnedFuncAmbush@@QAE@ABVCCharString@@KP8CQ_AmbushTradersScript@NScript@@AEXVCScriptThing@@@ZPAV23@UCScri [comdat_cmp IDENTICAL]

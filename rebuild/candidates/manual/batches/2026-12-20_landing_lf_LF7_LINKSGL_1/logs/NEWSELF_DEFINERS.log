@@ -1,0 +1,6 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 2268 landed candidate objects
+orphan check: symbol cache 2268 hits, 0 compiled ($S/orphan_cache)
+  ??0CSpawnedFuncAmbush@@QAE@ABVCCharString@@KP8CQ_AmbushTradersScript@NScript@@AEXVCScriptThing@@@ZPAV23@UCScriptThingRuntime@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CSpawnedFuncPhase3@@QAE@ABVCCharString@@KP8CQ_BountyHuntScript@NScript@@AEXUCScriptThingRuntime@@@ZPAV23@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsBlocking@CThingCreatureBase@@QBE_NXZ: 8 landed objects define or reference it, 8 not cleared

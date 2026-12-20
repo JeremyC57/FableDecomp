@@ -1,0 +1,10 @@
+selection	2	2	same
+size	68	68	same
+value	0	0	same
+bytes	9d1cfce41a5d9206db842a36599ef20e5dbb8bb8	9d1cfce41a5d9206db842a36599ef20e5dbb8bb8	same
+relocs	4	4	same
+  reloc	+10	type 20	??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z
+  reloc	+26	type 6	??_7CSpawnedFuncPhase3@@6B@
+  reloc	+31	type 20	??0CScriptThingStored@@QAE@ABUCScriptThingRuntime@@@Z
+  reloc	+3a	type 20	??1CScriptThingRuntime@@UAE@XZ
+IDENTICAL

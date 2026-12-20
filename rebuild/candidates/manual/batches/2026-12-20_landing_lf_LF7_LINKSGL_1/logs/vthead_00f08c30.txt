@@ -1,0 +1,3 @@
+??_7CScriptThingRuntime@@6B@ retail vftable not found
+??_7CSpawnedFuncAmbush@@6B@ retail vftable not found
+GATE2 BAD
