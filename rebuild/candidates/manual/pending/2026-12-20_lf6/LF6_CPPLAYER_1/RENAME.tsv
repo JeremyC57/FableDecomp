@@ -1,0 +1,2 @@
+old	new	address	note
+?Destroy_0056c0f0@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCBase@NCameraModes@@@@SIXPAX@Z	00636e90	the call / reference to 0x0056C0F0 (respell_batch)
