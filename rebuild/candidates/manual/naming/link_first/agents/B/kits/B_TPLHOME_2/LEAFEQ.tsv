@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+00919040	?IsThingAlive_00919040@@YI_NAAV?$CIntelligentPointer@VCThing@@@@@Z	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingMarker@@@@@@YI_NABV?$CIntelligentPointer@VCThingMarker@@@@@Z
+009d1e70	??0CNamedHandle_009d1e70@@QAE@VCCharString@@PAX@Z	??0CBankFileException@@QAE@VCCharString@@W4EBankFileExceptionType@0@@Z
+00a7faf0	??4SCountedRecord_00a7faf0@@QAEAAU0@ABU0@@Z	??4?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@QAEAAU01@ABU01@@Z

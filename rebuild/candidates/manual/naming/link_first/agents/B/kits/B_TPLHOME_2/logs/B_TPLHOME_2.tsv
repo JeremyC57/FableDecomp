@@ -1,0 +1,4 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00919040	B2	self	self	hand_port	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingMarker@@@@@@YI_NABV?$CIntelligentPointer@VCThingMarker@@@@@Z	00919040	
+00a7faf0	B2	self	self	hand_port	??4?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@QAEAAU01@ABU01@@Z	00a7faf0	
+009d1e70	B2	self	self	hand_port	??0CBankFileException@@QAE@VCCharString@@W4EBankFileExceptionType@0@@Z	009d1e70	
