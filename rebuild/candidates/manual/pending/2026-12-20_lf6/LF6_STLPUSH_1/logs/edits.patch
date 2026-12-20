@@ -1,0 +1,575 @@
+diff --git a/rebuild/src/compiled/00/4b/stdlist_pushback_004ba550.cpp b/rebuild/src/compiled/00/4b/stdlist_pushback_004ba550.cpp
+index 058d575e8d..7ec62d1194 100644
+--- a/rebuild/src/compiled/00/4b/stdlist_pushback_004ba550.cpp
++++ b/rebuild/src/compiled/00/4b/stdlist_pushback_004ba550.cpp
+@@ -1,66 +1,14 @@
+-// std::list::push_back(const CQuestManager::CBoast& __x) -- (list<CQuestManager::CBoast>) append a copy of the record
+-// Leaf: ?push_back@?$list@VCBoast@CQuestManager@@U?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAEXABVCBoast@CQuestManager@@@Z
++// std::list<CQuestManager::CBoast>::push_back(const CQuestManager::CBoast&) -- append a copy of the boast at the end
++// Leaf: ?push_back@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAEXABVCBoast@CQuestManager@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004BA550, 51 bytes, thiscall, `ret 4`.
+-// Identity (proven): the copy constructor 0x004B73A0 is bound ??0CBoast@CQuestManager@@QAE@ABV01@@Z (0x28-byte node = 8 + 0x20); its caller is CTCQuestCompletionUI::GlobalUpdate 0x005E78F0 (Ego_r.pdb CTCQuestCompletionUI::Boasts and CQuestManager::Boasts/AcceptedBoasts/TempBoasts are list<CQuestManager::CBoast>).
+-// Callees: malloc 0x00BFEA0E (the node allocator), CQuestManager::CBoast::CBoast(const CQuestManager::CBoast&) 0x004B73A0.
+-// Shape (family M086, representative 0x004BA550): the landed list push_back 0x004BA420 model -- `insert(end(), x)` with insert
+-//   and _M_create_node inline: allocate(1), the placement copy (null test), then the four link stores; speed TU.
+-#include "fable_compiler.h"
+-extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
+-inline void* __cdecl operator new(unsigned int, void* p) { return p; }
+-class CQuestManager {
+-public:
+-    class CBoast {                                        // Ego_r.pdb, 0x20 bytes
+-    public:
+-        CBoast(const CBoast& other);                      // 0x004B73A0
+-        unsigned long Members[8];
+-    };
+-};
+-namespace std {
+-struct _List_node_base {
+-    _List_node_base* _M_next;                             // +0x0
+-    _List_node_base* _M_prev;                             // +0x4
+-};
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;                                          // +0x8
+-};
+-template <class _T1, class _T2> FABLE_FORCEINLINE void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-template <class _Tp> struct allocator {
+-    FABLE_FORCEINLINE _Tp* allocate(unsigned int __n) { return static_cast<_Tp*>(malloc(__n * sizeof(_Tp))); }
+-};
+-template <class _Tp> struct _List_iterator {
+-    _List_node_base* _M_node;
+-    FABLE_FORCEINLINE _List_iterator(_List_node_base* __x) : _M_node(__x) { }
+-    FABLE_FORCEINLINE _List_iterator(const _List_iterator& __x) : _M_node(__x._M_node) { }
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list {
+-public:
+-    typedef _List_node<_Tp> _Node;
+-    typedef _List_iterator<_Tp> iterator;
+-    struct : allocator<_Node> { _List_node_base* _M_data; } _M_node;   // _STLP_alloc_proxy: the sentinel
+-    FABLE_FORCEINLINE iterator end() { return iterator(_M_node._M_data); }
+-    FABLE_FORCEINLINE _Node* _M_create_node(const _Tp& __x)
+-    {
+-        _Node* __p = _M_node.allocate(1);
+-        _Construct(&__p->_M_data, __x);
+-        return __p;
+-    }
+-    FABLE_FORCEINLINE iterator insert(iterator __position, const _Tp& __x)
+-    {
+-        _Node* __tmp = _M_create_node(__x);
+-        _List_node_base* __n = __position._M_node;
+-        _List_node_base* __p = __n->_M_prev;
+-        __tmp->_M_next = __n;
+-        __tmp->_M_prev = __p;
+-        __p->_M_next = __tmp;
+-        __n->_M_prev = __tmp;
+-        return iterator(__tmp);
+-    }
+-    void push_back(const _Tp& __x);
+-};
+-template <class _Tp, class _Alloc> void list<_Tp, _Alloc>::push_back(const _Tp& __x)
+-{
+-    insert(end(), __x);
+-}
+-template void list<CQuestManager::CBoast>::push_back(const CQuestManager::CBoast& __x);
+-}
+\ No newline at end of file
++// Name (LF6 link-first, 2026-12-19): the Ego_r.pdb + FableWin.pdb spelling above; the retail caller 0x004B05C0 binds this address under it (link probe
++//   wrong binding: it bound the pick-any copy in 0x004B05C0). Was a local STLport stand-in model with a made-up template spelling.
++// Form: an explicit instantiation of the shared stlport/fable_containers.h member (route A, as the landed 0x00ADCE10), pick-any like every
++//   other instance; its inline callees (insert, end, _M_create_node) stay pick-any COMDATs of this TU.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_STLP_LIST
++#include "fable_string.h"
++#include "engine/CQuestManager.h"
++
++template void std::list<CQuestManager::CBoast>::push_back(const CQuestManager::CBoast&);
+diff --git a/rebuild/src/compiled/00/4c/stdlistCTCBase_pushback_004cc820.cpp b/rebuild/src/compiled/00/4c/stdlistCTCBase_pushback_004cc820.cpp
+index a0e1c1ce49..bc917e5689 100644
+--- a/rebuild/src/compiled/00/4c/stdlistCTCBase_pushback_004cc820.cpp
++++ b/rebuild/src/compiled/00/4c/stdlistCTCBase_pushback_004cc820.cpp
+@@ -1,62 +1,11 @@
+-// std::list<CTCBase*>::push_back(CTCBase* const& x) -- STLport: append a thing-component pointer (a 12-byte node linked before the sentinel)
+-// Leaf: push_back
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004CC820, length 45 bytes, `ret 4` (thiscall: the value reference).
+-// Identity: CThing::UpdateComponentsList (+0x54, list<CTCBase*>, Ego_r.pdb); the single caller 0x004C9F48 is the landed
+-// CThing::AddTC 0x004C9D60, which already names this callee "list<CTCBase*>::push_back @ 0x004CC820". The catalog
+-// "ListNode_InsertTCNode" is behavioural.
+-// Callees: malloc @ 0x00BFEA0E.
+-// Shape: STLport 4.x `push_back(x) { insert(end(), x); }` with insert and `_M_create_node` inlined (as 0x004C0050): the
+-// sentinel loaded into esi first, the placement copy null-tested, prev re-read after the allocation.
+-#include "fable_compiler.h"
+-#include <stddef.h>
+-
+-extern "C" void* __cdecl malloc(size_t size);   // 0x00BFEA0E
+-inline void* operator new(unsigned int, void* where) { return where; }
+-
++// std::list<CTCBase*>::push_back(CTCBase* const&) -- append the pointer at the end
++// Leaf: ?push_back@?$list@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@QAEXABQAVCTCBase@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004CC820, length 45 bytes, `ret 4`.
++// Name (LF6 link-first, 2026-12-19): the FableWin.pdb (one PDB set) spelling above; the retail caller 0x004C9D60 binds this address under it (link probe
++//   wrong binding: it bound the pick-any copy in 0x004C9D60). Was a local STLport stand-in model with a made-up template spelling.
++// Form: an explicit instantiation of the shared stlport/fable_containers.h member (route A, as the landed 0x00ADCE10), pick-any like every
++//   other instance; its inline callees (insert, end, _M_create_node) stay pick-any COMDATs of this TU.
++#include "stlport/fable_containers.h"
+ class CTCBase;
+ 
+-namespace std {
+-struct _List_node_base {
+-    _List_node_base* _M_next;
+-    _List_node_base* _M_prev;
+-};
+-template <class T> struct _List_node : _List_node_base {
+-    T _M_data;
+-};
+-template <class T1, class T2> FABLE_FORCEINLINE void _Construct(T1* p, const T2& value) { new (p) T1(value); }
+-template <class T> struct allocator {
+-    FABLE_FORCEINLINE T* allocate(unsigned int n) { return static_cast<T*>(malloc(n * sizeof(T))); }
+-};
+-template <class T> struct _List_iterator {
+-    _List_node_base* _M_node;
+-    FABLE_FORCEINLINE _List_iterator(_List_node_base* x) : _M_node(x) {}
+-    FABLE_FORCEINLINE _List_iterator(const _List_iterator& x) : _M_node(x._M_node) {}
+-};
+-template <class T> class list {
+-public:
+-    typedef _List_node<T> _Node;
+-    typedef _List_iterator<T> iterator;
+-    struct : allocator<_Node> { _List_node_base* _M_data; } _M_node;   // _STLP_alloc_proxy: the sentinel
+-    FABLE_FORCEINLINE iterator end() { return iterator(_M_node._M_data); }
+-    FABLE_FORCEINLINE _Node* _M_create_node(const T& x)
+-    {
+-        _Node* p = _M_node.allocate(1);
+-        _Construct(&p->_M_data, x);
+-        return p;
+-    }
+-    FABLE_FORCEINLINE iterator insert(iterator position, const T& x)
+-    {
+-        _Node* tmp = _M_create_node(x);
+-        _List_node_base* n = position._M_node;
+-        _List_node_base* p = n->_M_prev;
+-        tmp->_M_next = n;
+-        tmp->_M_prev = p;
+-        p->_M_next = tmp;
+-        n->_M_prev = tmp;
+-        return iterator(tmp);
+-    }
+-    void push_back(const T& x) { insert(end(), x); }
+-};
+-
+-template void list<CTCBase*>::push_back(CTCBase* const& x);
+-}
+\ No newline at end of file
++template void std::list<CTCBase*>::push_back(CTCBase* const&);
+diff --git a/rebuild/src/compiled/00/61/stdlistpairconstCRegionconstCRegion_pushback_00617230.cpp b/rebuild/src/compiled/00/61/stdlistpairconstCRegionconstCRegion_pushback_00617230.cpp
+index 28ec49b4b8..e4f10bea3b 100644
+--- a/rebuild/src/compiled/00/61/stdlistpairconstCRegionconstCRegion_pushback_00617230.cpp
++++ b/rebuild/src/compiled/00/61/stdlistpairconstCRegionconstCRegion_pushback_00617230.cpp
+@@ -1,79 +1,11 @@
+-// std::list<pair<const CRegion*, const CRegion*> >::push_back(const std::pair<const CRegion*, const CRegion*>& x) -- STLport list push_back: insert(end(), x) -- malloc a 0x10-byte node, copy the region pair into it and link it before the sentinel
+-// Leaf: ?push_back@
++// std::list<std::pair<const CRegion*, const CRegion*> >::push_back(const value_type&) -- append the pair at the end
++// Leaf: ?push_back@?$list@U?$pair@PBVCRegion@@PBV1@@std@@V?$allocator@U?$pair@PBVCRegion@@PBV1@@std@@@2@@std@@QAEXABU?$pair@PBVCRegion@@PBV1@@2@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00617230, 53 bytes (+11 int3), thiscall `ret 4`.
+-// Caller: the CTCInventoryMap persist routine 0x00606300 (call at 0x0060696D): it looks two regions up
+-//   (0x004FB490 twice), stores them as {second call, first call} into a stack pair and pushes it -- the
+-//   PDB's CTCInventoryMap::RegionsCorrespondances, list<pair<const CRegion*, const CRegion*> > (Ego_r.pdb).
+-// Callee: malloc 0x00BFEA0E (the node: next +0, prev +4, the pair +8).
+-// Label correction: the catalog `CList_PushBack` is behavioural; the body is STLport `push_back(x) { insert(end(), x); }`.
+-// Shape: speed TU (no pragma), the landed 0x00567FC0 list push_back: end() (the sentinel pointer, `mov esi,[ecx]`) is
+-//   read before the node is created, placement new tests &node->_M_data, the pair is copied through edi/edx, then
+-//   the four link stores.
+-extern "C" void* __cdecl malloc(unsigned int size);                              // 0x00BFEA0E
+-
+-inline void* operator new(unsigned int, void* p) { return p; }
+-
++// Name (LF6 link-first, 2026-12-19): the FableWin.pdb (one PDB set) spelling above; the retail caller 0x00606300 binds this address under it (link probe
++//   wrong binding: it bound the pick-any copy in 0x00606300). Was a local STLport stand-in model with a made-up template spelling.
++// Form: an explicit instantiation of the shared stlport/fable_containers.h member (route A, as the landed 0x00ADCE10), pick-any like every
++//   other instance; its inline callees (insert, end, _M_create_node) stay pick-any COMDATs of this TU.
++#include "stlport/fable_containers.h"
+ class CRegion;
+ 
+-namespace std {
+-
+-template <class _T1, class _T2> struct pair {
+-    _T1 first;                                          // +0x00
+-    _T2 second;                                         // +0x04
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+-    pair(const pair& __p) : first(__p.first), second(__p.second) { }
+-};
+-
+-struct _List_node_base {
+-    _List_node_base* _M_next;
+-    _List_node_base* _M_prev;
+-};
+-
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;
+-};
+-
+-template <class _Tp> struct _List_iterator {
+-    _List_node_base* _M_node;
+-    _List_iterator(_List_node_base* __x) : _M_node(__x) { }
+-    _List_iterator(const _List_iterator& __x) : _M_node(__x._M_node) { }
+-};
+-
+-template <class _Tp> class list {
+-public:
+-    typedef _List_node<_Tp>     _Node;
+-    typedef _List_iterator<_Tp> iterator;
+-
+-    _List_node_base* _M_node;                           // the sentinel (retail list = one pointer)
+-
+-    _Node* _M_create_node(const _Tp& __x)
+-    {
+-        _Node* __p = (_Node*)malloc(sizeof(_Node));
+-        new (&__p->_M_data) _Tp(__x);
+-        return __p;
+-    }
+-    iterator end() { return iterator(_M_node); }
+-    iterator insert(iterator __position, const _Tp& __x)
+-    {
+-        _Node* __tmp = _M_create_node(__x);
+-        _List_node_base* __n = __position._M_node;
+-        _List_node_base* __p = __n->_M_prev;
+-        __tmp->_M_next = __n;
+-        __tmp->_M_prev = __p;
+-        __p->_M_next = __tmp;
+-        __n->_M_prev = __tmp;
+-        return iterator(__tmp);
+-    }
+-    void push_back(const _Tp& __x);
+-};
+-
+-template <class _Tp>
+-void list<_Tp>::push_back(const _Tp& __x)
+-{
+-    insert(end(), __x);
+-}
+-
+-typedef pair<const CRegion*, const CRegion*> TRegionPair;
+-template void list<TRegionPair>::push_back(const TRegionPair&);
+-
+-}
+\ No newline at end of file
++template void std::list<std::pair<const CRegion*, const CRegion*> >::push_back(const std::pair<const CRegion*, const CRegion*>&);
+diff --git a/rebuild/src/compiled/00/61/stdvectorunsignedint64_pushback_006181a0.cpp b/rebuild/src/compiled/00/61/stdvectorunsignedint64_pushback_006181a0.cpp
+index 35746a815d..4ff72229be 100644
+--- a/rebuild/src/compiled/00/61/stdvectorunsignedint64_pushback_006181a0.cpp
++++ b/rebuild/src/compiled/00/61/stdvectorunsignedint64_pushback_006181a0.cpp
+@@ -1,55 +1,11 @@
+ // std::vector<unsigned __int64>::push_back(const unsigned __int64& x) -- STLport append of a 64-bit value: copy into the spare slot, else grow through _M_insert_overflow
+-// Leaf: ?push_back@
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006181A0, 58 bytes (+6 int3), `ret 4`; caller: one site in the
+-//   CTCInventoryMap persist routine 0x00606300 (`call 0x51E210` returns edx:eax, both halves are stored to a stack
+-//   temporary and its address is pushed: the element is a 64-bit value).
+-// Callee: vector<unsigned __int64>::_M_insert_overflow(position, x, const __true_type&, fill_len, atend) 0x00617370
+-//   (this chunk; its element step is `sar eax,3`).
+-// Label correction: the catalog `Vector_PushBack_Pair` is behavioural; the body is STLport
+-//   `if (_M_finish != _M_end_of_storage._M_data) { _Construct(_M_finish, x); ++_M_finish; }
+-//   else _M_insert_overflow(_M_finish, x, __true_type(), 1UL, true);` for the 8-byte vector whose binary writer is
+-//   GFSerialiseVectorBinaryOut<unsigned __int64> 0x00612D30 (same persist TU).
+-// Shape: speed TU (no pragma); the landed 0x004CD2F0 8-byte push_back: placement new under VC's null test, the copy as
+-//   two dwords through esi/edx, `++_M_finish` as a memory `add [ecx+4],8`; the empty `__true_type` temporary is homed in
+-//   the dead x argument slot (`lea edx,[esp+0Ch]` after the two constant pushes).
+-#include <stddef.h>
+-#include <new>
+-
+-namespace std {
+-
+-struct __true_type { __true_type() { } };
+-
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-
+-template <class _Tp> struct allocator { };
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-struct _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-    _Value _M_data;
+-};
+-
+-template <class _Tp> class vector {
+-public:
+-    typedef _Tp* pointer;
+-    _Tp*                                                _M_start;             // +0x00
+-    _Tp*                                                _M_finish;            // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Tp, allocator<_Tp> >       _M_end_of_storage;    // +0x08
+-    void _M_insert_overflow(pointer __position, const _Tp& __x, const __true_type&, size_t __fill_len,
+-                            bool __atend = false);                            // 0x00617370
+-    void push_back(const _Tp& __x);
+-};
+-
+-template <class _Tp>
+-void vector<_Tp>::push_back(const _Tp& __x)
+-{
+-    if (_M_finish != _M_end_of_storage._M_data) {
+-        _Construct(_M_finish, __x);
+-        ++_M_finish;
+-    }
+-    else
+-        _M_insert_overflow(_M_finish, __x, __true_type(), 1UL, true);
+-}
+-
+-template void vector<unsigned __int64>::push_back(const unsigned __int64&);
+-
+-}
+\ No newline at end of file
++// Leaf: ?push_back@?$vector@_KV?$allocator@_K@std@@@std@@QAEXAB_K@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006181A0, 58 bytes (+6 int3), `ret 4`.
++// Name (LF6 link-first, 2026-12-19): the Ego_r.pdb + FableWin.pdb spelling above; the retail caller 0x00606300 binds this address under it (link probe
++//   wrong binding: it bound the pick-any copy in 0x00606300). Was a local STLport stand-in model with a made-up template spelling.
++// Form: an explicit instantiation of the shared stlport/fable_containers.h member (route A, as the landed 0x00ADCE10), pick-any like every
++//   other instance; FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY keeps _M_insert_overflow (its own row) a call, as retail.
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // the overflow path 0x00617370 is its own row (retail calls it)
++#include "stlport/fable_containers.h"
++
++template void std::vector<unsigned __int64>::push_back(const unsigned __int64&);
+diff --git a/rebuild/src/compiled/00/67/stdlistCReactionMatch_pushback_0067bcc0.cpp b/rebuild/src/compiled/00/67/stdlistCReactionMatch_pushback_0067bcc0.cpp
+index 411202466c..4956ede0c4 100644
+--- a/rebuild/src/compiled/00/67/stdlistCReactionMatch_pushback_0067bcc0.cpp
++++ b/rebuild/src/compiled/00/67/stdlistCReactionMatch_pushback_0067bcc0.cpp
+@@ -1,65 +1,11 @@
+-// std::list<CReactionMatch*>::push_back(CReactionMatch* const& x) -- STLport list append: insert(end(), x) inline -- malloc a 12-byte node, placement-copy the pointer, link it in front of the sentinel
+-// Leaf: ?push_back@?$list@PAVCReactionMatch@@
+-//
+-// Retail 0x0067BCC0, 45 bytes, thiscall `ret 4`.
+-// Callee: malloc @ 0x00BFEA0E (STLport's static malloc node allocator, no out-of-memory check).
+-// Callers: 0x00678B26 / 0x00678E2F / 0x006794D9 in the reaction-match parser (0x00678E2F follows the `new`
+-//   CReactionMatch_MoralityRenownBlob 0x00677760): each parsed match is appended to the list<CReactionMatch*> whose
+-//   range insert 0x0067CFF0 and element insert 0x0067B5B0 are its siblings.
+-// Shape: STLport 4.x _list.h `void push_back(const _Tp& x) { insert(end(), x); }` with insert inline: end() reads the
+-//   sentinel (`mov esi,[ecx]`) before the node allocation, then the placement copy (null test on &tmp->_M_data) and the
+-//   four link stores.  Speed TU.
+-// Label: catalog "LinkedList_InsertNode" (descriptive).  RTTI .?AVCReactionMatch@@ (class).
+-extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
+-
+-inline void* operator new(unsigned int, void* p) { return p; }
+-
++// std::list<CReactionMatch*>::push_back(CReactionMatch* const&) -- append the pointer at the end
++// Leaf: ?push_back@?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QAEXABQAVCReactionMatch@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067BCC0, 45 bytes, thiscall `ret 4`.
++// Name (LF6 link-first, 2026-12-19): the FableWin.pdb (one PDB set) spelling above; the retail caller 0x006782B0 binds this address under it (link probe
++//   wrong binding: it bound the pick-any copy in 0x006782B0). Was a local STLport stand-in model with a made-up template spelling.
++// Form: an explicit instantiation of the shared stlport/fable_containers.h member (route A, as the landed 0x00ADCE10), pick-any like every
++//   other instance; its inline callees (insert, end, _M_create_node) stay pick-any COMDATs of this TU.
++#include "stlport/fable_containers.h"
+ class CReactionMatch;
+ 
+-namespace std {
+-struct _List_node_base {
+-    _List_node_base* _M_next;                               // +0x00
+-    _List_node_base* _M_prev;                               // +0x04
+-};
+-
+-template <class _Tp> struct _List_node : _List_node_base {
+-    _Tp _M_data;                                            // +0x08
+-};
+-
+-template <class _Tp> struct _List_iterator {
+-    _List_node_base* _M_node;
+-    _List_iterator(_List_node_base* __x) : _M_node(__x) { }
+-    _List_iterator(const _List_iterator& __x) : _M_node(__x._M_node) { }
+-};
+-
+-template <class _Tp> class list {
+-public:
+-    typedef _List_node<_Tp>     _Node;
+-    typedef _List_iterator<_Tp> iterator;
+-
+-    _List_node_base* _M_node;                               // the sentinel node
+-
+-    _Node* _M_create_node(const _Tp& __x)
+-    {
+-        _Node* __p = (_Node*)malloc(sizeof(_Node));
+-        new (&__p->_M_data) _Tp(__x);
+-        return __p;
+-    }
+-
+-    iterator end() { return _M_node; }
+-    iterator insert(iterator __position, const _Tp& __x)
+-    {
+-        _Node* __tmp = _M_create_node(__x);
+-        _List_node_base* __n = __position._M_node;
+-        _List_node_base* __p = __n->_M_prev;
+-        __tmp->_M_next = __n;
+-        __tmp->_M_prev = __p;
+-        __p->_M_next = __tmp;
+-        __n->_M_prev = __tmp;
+-        return __tmp;
+-    }
+-    void push_back(const _Tp& __x) { insert(end(), __x); }
+-};
+-
+-template void list<CReactionMatch*>::push_back(CReactionMatch* const&);
+-}
+\ No newline at end of file
++template void std::list<CReactionMatch*>::push_back(CReactionMatch* const&);
+diff --git a/rebuild/src/compiled/00/71/stdlist_pushback_00711a10.cpp b/rebuild/src/compiled/00/71/stdlist_pushback_00711a10.cpp
+index 699d30e775..7eedcbe980 100644
+--- a/rebuild/src/compiled/00/71/stdlist_pushback_00711a10.cpp
++++ b/rebuild/src/compiled/00/71/stdlist_pushback_00711a10.cpp
+@@ -1,63 +1,11 @@
+-// std::list::push_back(const CAnimSet& __x) -- (list<CAnimSet>) append a copy of the record
+-// Leaf: ?push_back@?$list@VCAnimSet@@U?$allocator@VCAnimSet@@@std@@@std@@QAEXABVCAnimSet@@@Z
++// std::list<CAnimSet>::push_back(const CAnimSet&) -- append a copy of the animation set at the end
++// Leaf: ?push_back@?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXABVCAnimSet@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00711A10, 51 bytes, thiscall, `ret 4`.
+-// Identity (proven): the copy constructor 0x00710B80 is bound ??0CAnimSet@@QAE@ABV0@@Z (0x5C-byte node); its caller is CAnimateThing::SetMainAnim 0x0070D580 (Ego_r.pdb CCompleteAnimation::TransitionAnimSets / CombinationAnims and CDelayedAnimation::CombinationAnims are list<CAnimSet>).
+-// Callees: malloc 0x00BFEA0E (the node allocator), CAnimSet::CAnimSet(const CAnimSet&) 0x00710B80.
+-// Shape (family M086, representative 0x004BA550): the landed list push_back 0x004BA420 model -- `insert(end(), x)` with insert
+-//   and _M_create_node inline: allocate(1), the placement copy (null test), then the four link stores; speed TU.
+-#include "fable_compiler.h"
+-extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
+-inline void* __cdecl operator new(unsigned int, void* p) { return p; }
+-class CAnimSet {                                          // 0x54 bytes in retail
+-public:
+-    CAnimSet(const CAnimSet& other);                      // 0x00710B80
+-    unsigned long Members[21];
+-};
+-namespace std {
+-struct _List_node_base {
+-    _List_node_base* _M_next;                             // +0x0
+-    _List_node_base* _M_prev;                             // +0x4
+-};
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;                                          // +0x8
+-};
+-template <class _T1, class _T2> FABLE_FORCEINLINE void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-template <class _Tp> struct allocator {
+-    FABLE_FORCEINLINE _Tp* allocate(unsigned int __n) { return static_cast<_Tp*>(malloc(__n * sizeof(_Tp))); }
+-};
+-template <class _Tp> struct _List_iterator {
+-    _List_node_base* _M_node;
+-    FABLE_FORCEINLINE _List_iterator(_List_node_base* __x) : _M_node(__x) { }
+-    FABLE_FORCEINLINE _List_iterator(const _List_iterator& __x) : _M_node(__x._M_node) { }
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list {
+-public:
+-    typedef _List_node<_Tp> _Node;
+-    typedef _List_iterator<_Tp> iterator;
+-    struct : allocator<_Node> { _List_node_base* _M_data; } _M_node;   // _STLP_alloc_proxy: the sentinel
+-    FABLE_FORCEINLINE iterator end() { return iterator(_M_node._M_data); }
+-    FABLE_FORCEINLINE _Node* _M_create_node(const _Tp& __x)
+-    {
+-        _Node* __p = _M_node.allocate(1);
+-        _Construct(&__p->_M_data, __x);
+-        return __p;
+-    }
+-    FABLE_FORCEINLINE iterator insert(iterator __position, const _Tp& __x)
+-    {
+-        _Node* __tmp = _M_create_node(__x);
+-        _List_node_base* __n = __position._M_node;
+-        _List_node_base* __p = __n->_M_prev;
+-        __tmp->_M_next = __n;
+-        __tmp->_M_prev = __p;
+-        __p->_M_next = __tmp;
+-        __n->_M_prev = __tmp;
+-        return iterator(__tmp);
+-    }
+-    void push_back(const _Tp& __x);
+-};
+-template <class _Tp, class _Alloc> void list<_Tp, _Alloc>::push_back(const _Tp& __x)
+-{
+-    insert(end(), __x);
+-}
+-template void list<CAnimSet>::push_back(const CAnimSet& __x);
+-}
+\ No newline at end of file
++// Name (LF6 link-first, 2026-12-19): the FableWin.pdb (one PDB set) spelling above; the retail caller 0x0070D580 binds this address under it (link probe
++//   wrong binding: it bound the pick-any copy in 0x0070D580). Was a local STLport stand-in model with a made-up template spelling.
++// Form: an explicit instantiation of the shared stlport/fable_containers.h member (route A, as the landed 0x00ADCE10), pick-any like every
++//   other instance; its inline callees (insert, end, _M_create_node) stay pick-any COMDATs of this TU.
++#include "engine/CAnimSet.h"
++#include "stlport/fable_containers.h"
++
++template void std::list<CAnimSet>::push_back(const CAnimSet&);
+diff --git a/rebuild/src/compiled/00/75/stdlistCCharString_pushback_0075f660.cpp b/rebuild/src/compiled/00/75/stdlistCCharString_pushback_0075f660.cpp
+index 968e6661d1..fa26b4db8e 100644
+--- a/rebuild/src/compiled/00/75/stdlistCCharString_pushback_0075f660.cpp
++++ b/rebuild/src/compiled/00/75/stdlistCCharString_pushback_0075f660.cpp
+@@ -1,73 +1,12 @@
+-// std::list<CCharString>::push_back(const CCharString& x) -- STLport list push_back: insert(end(), x) -- malloc a 0x0C-byte node, copy the string into it and link it before the sentinel
+-// Leaf: ?push_back@
++// std::list<CCharString>::push_back(const CCharString&) -- append a copy of the string at the end
++// Leaf: ?push_back@?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXABVCCharString@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0075F660, 51 bytes, thiscall `ret 4`.
+-// Caller: CTCCameraPointScriptedSpline::UpdateCameraParams 0x0075D580 (call site 0x0075D84B).
+-// Callees: malloc 0x00BFEA0E, CCharString copy constructor 0x0099EC30.
+-// Shape: the landed STLport list<CClanMember>::push_back 0x00567FC0 with a one-word payload: end() (the sentinel,
+-//   `mov edi,[ecx]`) is read before the node is created, placement new null-tests &node->_M_data, then the four
+-//   link stores (tmp->next, tmp->prev, prev->next, sentinel->prev). The catalog's "DoublyLinkedList_InsertBack" is
+-//   a descriptive auto label.
+-extern "C" void* __cdecl malloc(unsigned int size);                              // 0x00BFEA0E
+-
+-inline void* operator new(unsigned int, void* p) { return p; }
+-
+-class CCharString {
+-public:
+-    void* PStringData;                                  // +0x00
+-    CCharString(const CCharString& other);              // 0x0099EC30
+-};
+-
+-namespace std {
+-
+-struct _List_node_base {
+-    _List_node_base* _M_next;
+-    _List_node_base* _M_prev;
+-};
+-
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;
+-};
+-
+-template <class _Tp> struct _List_iterator {
+-    _List_node_base* _M_node;
+-    _List_iterator(_List_node_base* __x) : _M_node(__x) { }
+-    _List_iterator(const _List_iterator& __x) : _M_node(__x._M_node) { }
+-};
+-
+-template <class _Tp> class list {
+-public:
+-    typedef _List_node<_Tp>     _Node;
+-    typedef _List_iterator<_Tp> iterator;
+-
+-    _List_node_base* _M_node;                           // the sentinel (retail list = one pointer)
+-
+-    _Node* _M_create_node(const _Tp& __x)
+-    {
+-        _Node* __p = (_Node*)malloc(sizeof(_Node));
+-        new (&__p->_M_data) _Tp(__x);
+-        return __p;
+-    }
+-    iterator end() { return iterator(_M_node); }
+-    iterator insert(iterator __position, const _Tp& __x)
+-    {
+-        _Node* __tmp = _M_create_node(__x);
+-        _List_node_base* __n = __position._M_node;
+-        _List_node_base* __p = __n->_M_prev;
+-        __tmp->_M_next = __n;
+-        __tmp->_M_prev = __p;
+-        __p->_M_next = __tmp;
+-        __n->_M_prev = __tmp;
+-        return iterator(__tmp);
+-    }
+-    void push_back(const _Tp& __x);
+-};
+-
+-template <class _Tp>
+-void list<_Tp>::push_back(const _Tp& __x)
+-{
+-    insert(end(), __x);
+-}
+-
+-template void list<CCharString>::push_back(const CCharString&);
+-
+-}
+\ No newline at end of file
++// Name (LF6 link-first, 2026-12-19): the Ego_r.pdb + FableWin.pdb spelling above; the retail caller 0x0075D580 binds this address under it (link probe
++//   wrong binding: it bound the pick-any copy in 0x0075D580). Was a local STLport stand-in model with a made-up template spelling.
++// Form: an explicit instantiation of the shared stlport/fable_containers.h member (route A, as the landed 0x00ADCE10), pick-any like every
++//   other instance; its inline callees (insert, end, _M_create_node) stay pick-any COMDATs of this TU.
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++
++template void std::list<CCharString>::push_back(const CCharString&);

@@ -1,0 +1,8 @@
+address	new_symbol	basis	evidence	lane
+0075f660	?push_back@?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXABVCCharString@@@Z	pdb	Ego_r.pdb + FableWin.pdb; caller 0x0075D580	C
+0067bcc0	?push_back@?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QAEXABQAVCReactionMatch@@@Z	pdb	FableWin.pdb (one PDB set); caller 0x006782B0	C
+004cc820	?push_back@?$list@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@QAEXABQAVCTCBase@@@Z	pdb	FableWin.pdb (one PDB set); caller 0x004C9D60	C
+00617230	?push_back@?$list@U?$pair@PBVCRegion@@PBV1@@std@@V?$allocator@U?$pair@PBVCRegion@@PBV1@@std@@@2@@std@@QAEXABU?$pair@PBVCRegion@@PBV1@@2@@Z	pdb	FableWin.pdb (one PDB set); caller 0x00606300	C
+004ba550	?push_back@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAEXABVCBoast@CQuestManager@@@Z	pdb	Ego_r.pdb + FableWin.pdb; caller 0x004B05C0	C
+00711a10	?push_back@?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXABVCAnimSet@@@Z	pdb	FableWin.pdb (one PDB set); caller 0x0070D580	C
+006181a0	?push_back@?$vector@_KV?$allocator@_K@std@@@std@@QAEXAB_K@Z	pdb	Ego_r.pdb + FableWin.pdb; caller 0x00606300	C

@@ -1,0 +1,7 @@
+address	head_leaf	new_leaf	map_old	map_new
+004ba550	?push_back@?$list@VCBoast@CQuestManager@@U?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAEXABVCBoast@CQuestManager@@@Z	?push_back@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAEXABVCBoast@CQuestManager@@@Z
+004cc820	?push_back@?$list@PAVCTCBase@@@std@@QAEXABQAVCTCBase@@@Z	?push_back@?$list@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@QAEXABQAVCTCBase@@@Z
+00617230	?push_back@?$list@U?$pair@PBVCRegion@@PBV1@@std@@@std@@QAEXABU?$pair@PBVCRegion@@PBV1@@2@@Z	?push_back@?$list@U?$pair@PBVCRegion@@PBV1@@std@@V?$allocator@U?$pair@PBVCRegion@@PBV1@@std@@@2@@std@@QAEXABU?$pair@PBVCRegion@@PBV1@@2@@Z
+0067bcc0	?push_back@?$list@PAVCReactionMatch@@@std@@QAEXABQAVCReactionMatch@@@Z	?push_back@?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QAEXABQAVCReactionMatch@@@Z
+00711a10	?push_back@?$list@VCAnimSet@@U?$allocator@VCAnimSet@@@std@@@std@@QAEXABVCAnimSet@@@Z	?push_back@?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXABVCAnimSet@@@Z
+0075f660	?push_back@?$list@VCCharString@@@std@@QAEXABVCCharString@@@Z	?push_back@?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXABVCCharString@@@Z

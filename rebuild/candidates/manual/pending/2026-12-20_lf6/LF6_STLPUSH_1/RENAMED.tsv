@@ -1,0 +1,8 @@
+old_symbol	target
+?push_back@?$list@VCBoast@CQuestManager@@U?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAEXABVCBoast@CQuestManager@@@Z	004ba550
+?push_back@?$list@PAVCTCBase@@@std@@QAEXABQAVCTCBase@@@Z	004cc820
+?push_back@?$list@U?$pair@PBVCRegion@@PBV1@@std@@@std@@QAEXABU?$pair@PBVCRegion@@PBV1@@2@@Z	00617230
+?push_back@?$vector@_K@std@@QAEXAB_K@Z	006181a0
+?push_back@?$list@PAVCReactionMatch@@@std@@QAEXABQAVCReactionMatch@@@Z	0067bcc0
+?push_back@?$list@VCAnimSet@@U?$allocator@VCAnimSet@@@std@@@std@@QAEXABVCAnimSet@@@Z	00711a10
+?push_back@?$list@VCCharString@@@std@@QAEXABVCCharString@@@Z	0075f660
