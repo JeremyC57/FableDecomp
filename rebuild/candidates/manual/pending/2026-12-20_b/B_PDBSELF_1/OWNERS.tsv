@@ -1,0 +1,7 @@
+address	leaf
+00941fc0	?IsRunnable@CAIStateGroup_KidReactToBlockage@@UAE_NXZ
+00942230	??0CIsVeryCloseMotionlessCreature@@QAE@AAVCThingAICreature@@@Z
+00982450	??$GetPBestLeafThing@V?$CFilter_Bind2@V?$unary_negate@VCThingFilter_HasScriptedControl@@@std@@VCThingFilter_AICreatureHasProperty@@@@VCThingCompare_Nearest@@VCThingAICreature@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@V?$unary_negate@VCThingFilter_HasScriptedControl@@@std@@VCThingFilter_AICreatureHasProperty@@@@ABVCThingCompare_Nearest@@PAPAVCThingAICreature@@@Z
+00ad0100	??0COptimisedFace@QuadricOptimiserInternals@@QAE@ABV01@@Z
+00ae7880	??0?$vector@V?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@V?$allocator@V?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@2@@std@@QAE@I@Z
+00baa1d0	??1?$vector@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@V?$allocator@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@@2@@std@@QAE@XZ

@@ -1,0 +1,597 @@
+diff --git a/rebuild/src/compiled/00/94/CAIStateGroupKidReactToBlockage_IsRunnable_00941fc0.cpp b/rebuild/src/compiled/00/94/CAIStateGroupKidReactToBlockage_IsRunnable_00941fc0.cpp
+index b0a87f5e96..0398cb43e6 100644
+--- a/rebuild/src/compiled/00/94/CAIStateGroupKidReactToBlockage_IsRunnable_00941fc0.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupKidReactToBlockage_IsRunnable_00941fc0.cpp
+@@ -51,7 +51,7 @@
+ #include "engine/CTCMapwho.h"
+ #include "engine/NThingMap_CThingMap.h"
+ #include "engine/CThingSearchTools.h"
+-CIsVeryCloseMotionlessCreature::CIsVeryCloseMotionlessCreature(CThingAICreature& creature):MyPos(creature.GetPos()),MyRadius(creature.GetPhysicsTC()->GetRadius()){}
++// CIsVeryCloseMotionlessCreature::CIsVeryCloseMotionlessCreature(CThingAICreature&) is row 0x00942230 (called out of line, as retail).
+ bool CAIStateGroup_KidReactToBlockage::IsRunnable(){
+  if(PeekWorld().GetFrame()-LastEndState<CurrentActivationMinInterval)return false;
+  CTCCreatureModeManager* tc_mode_manager;
+diff --git a/rebuild/src/compiled/00/94/CTCCameraPointDefinitionBase_GetActiveCameraPosition_00942230.cpp b/rebuild/src/compiled/00/94/CTCCameraPointDefinitionBase_GetActiveCameraPosition_00942230.cpp
+index 478bab99a7..d877b4f0d3 100644
+--- a/rebuild/src/compiled/00/94/CTCCameraPointDefinitionBase_GetActiveCameraPosition_00942230.cpp
++++ b/rebuild/src/compiled/00/94/CTCCameraPointDefinitionBase_GetActiveCameraPosition_00942230.cpp
+@@ -1,43 +1,25 @@
+-// CTCCameraPointDefinitionBase::GetActiveCameraPosition(const CThing* thing) -- catalog label; the body is the constructor of a bounding sphere taken from a thing: its position and its physics radius
+-// Leaf: ??0CThingBoundingSphere
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-//
+-// Retail 0x00942230, 47 bytes (`ret 4`, returns `this`). Callee: CThing::GetPos() const
+-// @ 0x004C73D0 (returns a const C3DVector&). Called from CAIStateGroup_KidReactToBlockage::IsRunnable
+-// (0x00941FC0), so the camera-point label is propagated over an unrelated body; the class is named
+-// here by what it builds (CThingBoundingSphere: a centre at +0 and a radius at +0xc).
+-// The thing's physics component is CThing +0x60 (PhysicsTC, Ego_r.pdb +0x70) and its Radius is
+-// CTCPhysicsBase +0x34 (Ego_r.pdb +0x34).
+-// Shape: a constructor (`mov eax,esi` at the end) storing the position into three SEPARATE float
+-// members (dword moves through ecx/edx/eax straight off `this` in esi) and then the radius; the thing
+-// argument is kept in edi across the call. A C3DVector member copied as a struct materialises its
+-// address first (`mov ecx,esi ; mov [ecx],edx`, 49v47).
+-
+-#include "engine/C3DVector.h"
+-
+-class CTCPhysicsBase
+-{ public:
+-    unsigned char _pad_0x00[0x34];
+-    float         Radius;                           // +0x34
+-};
+-
++// CIsVeryCloseMotionlessCreature::CIsVeryCloseMotionlessCreature(CThingAICreature& creature) -- the filter keeps the creature's
++//   position and its physics radius
++// Leaf: ??0CIsVeryCloseMotionlessCreature@@QAE@AAVCThingAICreature@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00942230, 47 bytes (`ret 4`, returns `this`). Callees: CThing::GetPos() const
++//   0x004C73D0, CThing::GetPhysicsTC.
++// Identity: FableWin.pdb name (one set = proven) and engine/CIsVeryCloseMotionlessCreature.h (Ego_r.pdb MyPos +0, MyRadius +0xc).
++//   Called from CAIStateGroup_KidReactToBlockage::IsRunnable 0x00941FC0, which held a strong same-TU copy of this body before.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#include "fable_string.h"
+ #include "engine/CThing.h"
+-
+-struct CThingBoundingSphere
+-{
+-    float CentreX;                                  // +0x00
+-    float CentreY;                                  // +0x04
+-    float CentreZ;                                  // +0x08
+-    float Radius;                                   // +0x0c
+-
+-    CThingBoundingSphere(const CThing* thing);
+-};
+-
+-CThingBoundingSphere::CThingBoundingSphere(const CThing* thing)
+-{
+-    const C3DVector& position = thing->GetPos();
+-    CentreX = position.X;
+-    CentreY = position.Y;
+-    CentreZ = position.Z;
+-    Radius = thing->GetPhysicsTC()->Radius;
+-}
+\ No newline at end of file
++#include "engine/CTCBase.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CIsVeryCloseMotionlessCreature.h"
++CIsVeryCloseMotionlessCreature::CIsVeryCloseMotionlessCreature(CThingAICreature& creature):MyPos(creature.GetPos()),MyRadius(creature.GetPhysicsTC()->GetRadius()){}
+diff --git a/rebuild/src/compiled/00/98/CThingSearchTools_GetPBestLeafThing_00982450.cpp b/rebuild/src/compiled/00/98/CThingSearchTools_GetPBestLeafThing_00982450.cpp
+index 03e97f9a3c..9b60abe021 100644
+--- a/rebuild/src/compiled/00/98/CThingSearchTools_GetPBestLeafThing_00982450.cpp
++++ b/rebuild/src/compiled/00/98/CThingSearchTools_GetPBestLeafThing_00982450.cpp
+@@ -1,108 +1,99 @@
+-// CThingSearchTools::GetPBestLeafThing(const TFilter& filter, const TCompare& compare, TThing** out) [TFilter = CFilter_Bind2<std::unary_negate<CThingFilter_HasScriptedControl>, CThingFilter_AICreatureHasProperty>, TCompare = CThingCompare_Nearest, TThing = CThingAICreature] -- the nearest scan-visible AI creature (type list 1) not under scripted control that has the property
+-// Leaf: GetPBestLeafThing
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00982450, 135 bytes (+ int3 padding to 144) (`ret 0Ch`).
+-// Callees: PeekTypeList 0x0049C780, CThingFilter_HasScriptedControl 0x006A8560 (negated), CThingFilter_AICreatureHasProperty 0x006A75D0, CThingCompare_Nearest::operator()<CThingAICreature> 0x0065DA97.
+-// Model: CThingSearchTools from engine/CThingSearchTools.h (`this` is only passed through to the list getter);
+-// CThing is a local retail-layout model; the filters and comparators are local models (Ego_r.pdb members),
+-// called out of line with the thing by reference; the CFilter_BindN / CFilter_Not hold their filters by reference.
+-// Shape: the template body of the landed siblings (0x00936950 GetPBestLeafThing, GetPBestThing re-reading `*it`).
+-#include "fable_compiler.h"
+-#include "engine/CThingSearchTools.h"
+-
+-// ---- CThing (retail layout; Ego_r.pdb offsets in brackets) -------------------------------------
+-// Retail CThing sits 0x10 below the PDB from ThingTypeFlags on: ThingTypeFlags +0x6c [PDB +0x7c], the state
+-// bit byte +0x91 [PDB +0xa1] = Dead 0x01, IncludeInThingScans 0x04, Activated 0x08, InLimbo 0x20.
+-class CThing { public:
+-    enum { ThingTypeMask = 0 };                       // every thing matches the CThing type mask
+-    unsigned char _pad_0x00[0x6c];
+-    unsigned long ThingTypeFlags;                     // +0x6c THING_TYPE_* inheritance bits
+-    unsigned char _pad_0x70[0x91 - 0x70];
+-    unsigned char StateBits;                          // +0x91 Dead / IncludeInThingScans / Activated / InLimbo
+-
+-    // CThing::IsIncludedInThingScans (out of line at 0x0048BC40), inlined here.
+-    bool IsIncludedInThingScans() const
+-    {
+-        unsigned char f = StateBits;
+-        unsigned char nf = ~f;
+-        if ((f & 0x04) && (f & 0x08) && (nf & 0x01) && !(f & 0x20))
+-            return true;
+-        return false;
+-    }
+-};
+-
+-// The type test: the mask is copied into a local first, so VC7.1 folds `x & 0` for CThing late
+-// and keeps retail's `xor al,al ; jne` (a constant enum operand folds the whole test away).
+-template <class T> inline bool IsThingOfType(const CThing* thing)
+-{
+-    unsigned long mask = T::ThingTypeMask;
+-    return (thing->ThingTypeFlags & mask) == mask;
+-}
+-// std::list<CThing*> (STLport: the node pointer at +0, node = next, prev, value).
+-struct CThingList {
+-    struct SNode { SNode* m_pNext; SNode* m_pPrev; CThing* m_value; };
+-    SNode* m_pHead;
+-    struct iterator {
+-        SNode* m_pNode;
+-        iterator(SNode* node) : m_pNode(node) {}
+-        CThing* operator*() const { return m_pNode->m_value; }
+-        iterator& operator++() { m_pNode = m_pNode->m_pNext; return *this; }
+-        bool operator!=(const iterator& o) const { return m_pNode != o.m_pNode; }
+-    };
+-    iterator begin() { return iterator(m_pHead->m_pNext); }
+-    iterator end() { return iterator(m_pHead); }
+-};
+-
+-class CThingAICreature : public CThing { public: enum { ThingListType = 1 }; };
++// CThingSearchTools::GetPBestLeafThing<CFilter_Bind2<std::unary_negate<CThingFilter_HasScriptedControl>,CThingFilter_AICreatureHasProperty>,
++//   CThingCompare_Nearest,CThingAICreature>(filter, compare, out) const -- the nearest AI creature not under scripted control with AI property 3
++// Leaf: ??$GetPBestLeafThing@V?$CFilter_Bind2@V?$unary_negate@VCThingFilter_HasScriptedControl@@@std@@VCThingFilter_AICreatureHasProperty@@@@VCThingCompare_Nearest@@VCThingAICreature@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@V?$unary_negate@VCThingFilter_HasScriptedControl@@@std@@VCThingFilter_AICreatureHasProperty@@@@ABVCThingCompare_Nearest@@PAPAVCThingAICreature@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00982450, 135 bytes (+ int3 padding to 144), `ret 0Ch`.
++// Identity: Ego_r.pdb + FableWin.pdb name (proven). Its binder CAIStateGroupBase::AIAction_FindAGuardAndYellForHelp 0x0097FEA0 emits it as
++//   a pick-any COMDAT of its own.
++// Shape: the shared engine/CThingSearchTools.h template body (FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTLEAF) under the binder's opt-ins and
++//   includes, explicitly instantiated: pick-any, comdat_cmp IDENTICAL to the binder's copies. CThingCompare_Nearest::operator()
++//   <CThingAICreature> (retail home 0x0065DA97) is declared only (FABLE_RETAIL_CTHINGCOMPARE_NEAREST_OUTOFLINE), so this TU emits no
++//   copy of it (the /O2 copy would be NEQ).
++#define FABLE_RETAIL_CTHINGCOMPARE_NEAREST_OUTOFLINE   // operator()<CThingAICreature> called out of line (retail 0x0065DA97); no NEQ copy in this TU
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_EQUALS
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_ATTACKEDBY
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CTHINGAICREATURE_STATGETTYPE
++#define FABLE_RETAIL_CTHINGPLAYERCREATURE
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK
++#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK_PROTECTED   // NF127 overlay opt-in (q5140): PeekWorld / PeekThingSearchTools protected (IBE) as Ego_r + FableWin
++#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEKDEFINITIONMANAGER
++#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEKDEFINITIONMANAGER_PROTECTED   // NF34: Ego_r + FableWin IBE (protected)
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
++#define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_FINDAGUARD_YELL
++#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
++#define FABLE_RETAIL_CAIBRAIN_SUSPENDABLE_BASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_ADDDEFMESSAGE
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_WORLD
++#define FABLE_RETAIL_PLAYER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_BODY
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTLEAF
++#define FABLE_RETAIL_STLP_REMOVE_COPY_IF
++#define FABLE_RETAIL_STLP_NOT1
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTCVILLAGE
++#define FABLE_RETAIL_CTCVILLAGE_CRIMES
++#define FABLE_RETAIL_CTCVILLAGE_APOLOGISE
++#define FABLE_RETAIL_CTCVILLAGE_YELLFORHELP
++#define FABLE_RETAIL_CTCVILLAGEMEMBER
++#define FABLE_RETAIL_CTCTALK
++#define FABLE_RETAIL_CTCTALK_AISPEECHTEXT
++#define FABLE_RETAIL_CTCENTITYEVENTS
++#define FABLE_RETAIL_CTCENTITYEVENTS_EVENTS
++#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_REPORTCRIMES
++#include "fable_string.h"
+ #include "engine/C3DVector.h"
+-class CThingFilter_HasScriptedControl { public:
+-    bool CheckForActive;
+-    bool operator()(const CThing& thing) const;       // 0x006A8560
+-};
+-namespace std {
+-template <class P> class unary_negate {               // !pred(x)
+-protected:
+-    P _M_pred;
+-public:
+-    template <class T> bool operator()(const T& x) const { return !_M_pred(x); }
+-};
+-}
+-class CThingFilter_AICreatureHasProperty { public:
+-    unsigned long Property;
+-    bool operator()(const CThing& thing) const;       // 0x006A75D0
+-};
+-template <class A, class B> class CFilter_Bind2 { public:     // both filters, held by reference
+-    const A& First;
+-    const B& Second;
+-    template <class T> FABLE_FORCEINLINE bool operator()(const T& thing) const { return First(thing) && Second(thing); }
+-};
+-class CThingCompare_Nearest { public:                       // out-of-line member template per thing type
+-    C3DVector Pos;
+-    template <class T> T* operator()(T* best, T* candidate) const;
+-};
+-
+-struct CThingSearchToolsMethods : CThingSearchTools {
+-    CThingList* PeekAllThings();                      // 0x0049C770: the thing manager's all-things list
+-    CThingList* PeekTypeList(long type);              // 0x0049C780: the per-type thing list
+-    template <class TFilter, class TCompare, class TThing> bool GetPBestThing(const TFilter& filter, const TCompare& compare, TThing** out);
+-    template <class TFilter, class TCompare, class TThing> bool GetPBestLeafThing(const TFilter& filter, const TCompare& compare, TThing** out);
+-};
+-
+-
+-// Best scan-visible thing of TThing's own type list that passes the filter.
+-template <class TFilter, class TCompare, class TThing>
+-bool CThingSearchToolsMethods::GetPBestLeafThing(const TFilter& filter, const TCompare& compare, TThing** out)
+-{
+-    TThing* best = 0;
+-    CThingList* things = PeekTypeList(TThing::ThingListType);
+-    for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
+-    {
+-        CThing* thing = *it;
+-        if (thing->IsIncludedInThingScans() && filter(*(TThing*)thing))
+-            best = compare(best, (TThing*)thing);
+-    }
+-    *out = best;
+-    return best != 0;
+-}
+-
+-template bool CThingSearchToolsMethods::GetPBestLeafThing<CFilter_Bind2<std::unary_negate<CThingFilter_HasScriptedControl>, CThingFilter_AICreatureHasProperty >, CThingCompare_Nearest, CThingAICreature >(const CFilter_Bind2<std::unary_negate<CThingFilter_HasScriptedControl>, CThingFilter_AICreatureHasProperty >&, const CThingCompare_Nearest&, CThingAICreature**);
+\ No newline at end of file
++#include "engine/CThing.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CThingPlayerCreature.h"
++#include "engine/CAIStateGroupBase.h"
++#include "engine/CAIBrain.h"
++#include "engine/CWorld.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/CPlayer.h"
++#include "engine/CDefPointer.h"
++#include "engine/CDefString.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CMessageEventDef.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CThingSearchTools.h"
++#include "engine/CFilter_Bind2.h"
++#include "engine/CThingFilter_HasScriptedControl.h"
++#include "engine/CThingFilter_AICreatureHasProperty.h"
++#include "engine/CThingCompare_Nearest.h"
++#include "engine/CTCVillageMember.h"
++#include "engine/CTCVillage.h"
++#include "engine/CTCTalk.h"
++#include "engine/CTCEntityEvents.h"
++#include "engine/NEntityEvents_CEventExpressionPerformedTo.h"
++#include "engine/CExpressionDef.h"
++#include "engine/EOpinionDeedType.h"
++#include "engine/CTCHeroOpinionDeedLog.h"
++template bool CThingSearchTools::GetPBestLeafThing<CFilter_Bind2<std::unary_negate<CThingFilter_HasScriptedControl>,CThingFilter_AICreatureHasProperty>,CThingCompare_Nearest,CThingAICreature>(const CFilter_Bind2<std::unary_negate<CThingFilter_HasScriptedControl>,CThingFilter_AICreatureHasProperty>&,const CThingCompare_Nearest&,CThingAICreature**) const;
+diff --git a/rebuild/src/compiled/00/ad/COptimisedFace_COptimisedFace_00ad0100.cpp b/rebuild/src/compiled/00/ad/COptimisedFace_COptimisedFace_00ad0100.cpp
+index e3e73707d7..8da53797c6 100644
+--- a/rebuild/src/compiled/00/ad/COptimisedFace_COptimisedFace_00ad0100.cpp
++++ b/rebuild/src/compiled/00/ad/COptimisedFace_COptimisedFace_00ad0100.cpp
+@@ -1,27 +1,14 @@
+-// COptimisedFace::COptimisedFace(const COptimisedFace&) -- the compiler-generated memberwise copy constructor of a 72-byte optimised mesh face (three index triples, two tangents, flags)
+-// Leaf: ??0COptimisedFace
+-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00AD0100, 131 bytes (`ret 4`, `this` returned in eax).
+-// Identity: the manifest label "CThingCompare_BestForTargeting2::CThingCompare_BestForTargeting2" is propagated (that
+-//   class is 52 bytes). Every caller (0x00AD05F5 _Copy_impl, 0x00AD19A7 / 0x00AD1A17 _Uninit_copy, 0x00AD4177 /
+-//   0x00AD419A / 0x00AD41B7 "InsertFillN_Element48", 0x00AD552F) is a vector copy loop over 0x48-byte elements, and the
+-//   copied fields fit Ego_r.pdb COptimisedFace (72 bytes) exactly: VertexIndices[3] +0x00, UniqueVertexIndices[3] +0x0c,
+-//   Edges[3] +0x18, UTangent +0x24, VTangent +0x30, Exists +0x3c, OutputIndex +0x40, Segment +0x44. Mesh / rendering
+-//   data (C3DMeshFile export side).
+-// Shape: C3DVector has a user copy constructor, so COptimisedFace's implicit copy ctor is non-trivial and is emitted
+-//   memberwise out of line: each array copied as one block through `lea` source/destination pointers, the vectors
+-//   through their (inline) copy ctors, then the scalars. A placement-new copy in this TU makes VC7.1 emit it.
+-inline void* operator new(unsigned int, void* p) { return p; }
++// QuadricOptimiserInternals::COptimisedFace::COptimisedFace(const COptimisedFace&) -- the compiler-generated memberwise copy
++//   constructor of the 72-byte optimised mesh face (index triples, edges, two tangents, flags)
++// Leaf: ??0COptimisedFace@QuadricOptimiserInternals@@QAE@ABV01@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AD0100, 131 bytes (`ret 4`, `this` returned in eax).
++// Identity: FableWin.pdb name (one set = proven); binders __uninitialized_copy 0x00AD1990 and _M_insert_overflow 0x00AD4100 call it.
++// Shape: engine/QuadricOptimiserTypes.h COptimisedFace (FABLE_RETAIL_QUADRIC_COPTIMISEDFACE, Ego_r.pdb layout); C3DVector has a user
++//   copy constructor, so the implicit copy ctor is non-trivial and emitted memberwise out of line. A placement-new copy in this TU
++//   makes VC7.1 emit it (as at HEAD).
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDFACE
++#include <new>
+ #include "engine/C3DVector.h"
+-struct COptimisedFace {
+-    unsigned long VertexIndices[3];
+-    unsigned long UniqueVertexIndices[3];
+-    long Edges[3];
+-    C3DVector UTangent;
+-    C3DVector VTangent;
+-    bool Exists;
+-    unsigned long OutputIndex;
+-    long Segment;
+-};
++#include "engine/QuadricOptimiserTypes.h"
+ // the use that makes the implicit copy constructor appear (its own symbol is graded)
+-COptimisedFace* CopyFace(void* p, const COptimisedFace& f) { return new (p) COptimisedFace(f); }
+\ No newline at end of file
++QuadricOptimiserInternals::COptimisedFace* CopyFace(void* p, const QuadricOptimiserInternals::COptimisedFace& f) { return new (p) QuadricOptimiserInternals::COptimisedFace(f); }
+diff --git a/rebuild/src/compiled/00/ae/STLvector_vector_00ae7880.cpp b/rebuild/src/compiled/00/ae/STLvector_vector_00ae7880.cpp
+index 3013027f7d..604560627a 100644
+--- a/rebuild/src/compiled/00/ae/STLvector_vector_00ae7880.cpp
++++ b/rebuild/src/compiled/00/ae/STLvector_vector_00ae7880.cpp
+@@ -1,170 +1,20 @@
+-// std::vector::vector(unsigned int n) -- STLport sized vector constructor (T = std::set<long>) for an array of index sets: allocate n 12-byte sets and copy-construct each from one empty set temporary, then destroy the temporary
+-// Leaf: ??0?$vector@
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00AE7880, 214 bytes, __fastcall `ret 4`, returns this.
+-// Callers: the particle-program adjacency builder 0x00AE2E20 (one set per particle, n = the particle count at +0x20; each
+-//   16-byte link {a, b} inserts b into set[a] and a into set[b] through the set insert 0x00514C10) and 0x00AE7E78.
+-// Callees: malloc 0x00BFEA0E (the element block and the temporary's 0x14-byte header node), the _Rb_tree copy constructor
+-//   0x00AD3A10, the recursive _Rb_tree::_M_erase 0x004CF810 (landed as a descriptive "FreeTree"; the temporary's clear()),
+-//   free 0x00BFEA14 (the temporary's header).
+-// Layout: STLport set = _Rb_tree {header-node proxy, _M_node_count, empty _M_key_compare} = 12 bytes; node = colour, parent,
+-//   left, right + a 4-byte value = 0x14. The value type is not visible in the bytes (4-byte particle indices): `long`.
+-// Label: catalog "Vector_Construct_Reserve" is descriptive.
+-// Shape: STLport 4.6 verbatim -- `vector(n) : _Vector_base(n, allocator_type()) { _M_finish = uninitialized_fill_n(_M_start,
+-//   n, T()); }` with _Vector_base's `_M_start(0), _M_finish(0), _M_end_of_storage(a, 0)` zero stores ahead of the
+-//   allocation, the fill loop inline (placement new null test, `jbe` from `n > 0`), the temporary set's
+-//   `_Rb_tree() { _M_empty_initialize(); }` built in the frame and its `~_Rb_tree() { clear(); }` + header deallocate after.
+-extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
+-extern "C" void __cdecl free(void* p);                      // 0x00BFEA14
+-
+-inline void* operator new(unsigned int, void* p) { return p; }
+-
+-namespace std {
+-struct __false_type { __false_type() { } };
+-
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-    allocator(const allocator&) { }
+-    template <class _Tp1> allocator(const allocator<_Tp1>&) { }
+-    _Tp* allocate(unsigned int __n, const void* = 0) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-};
+-
+-template <class _Tp> struct less {
+-    bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
+-};
+-template <class _Tp> struct _Identity {
+-    const _Tp& operator()(const _Tp& __x) const { return __x; }
+-};
+-
+-struct _Rb_tree_node_base {
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    bool      _M_color;                                     // +0x00 (false = red)
+-    _Base_ptr _M_parent;                                    // +0x04
+-    _Base_ptr _M_left;                                      // +0x08
+-    _Base_ptr _M_right;                                     // +0x0C
+-};
+-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    _Value _M_value_field;                                  // +0x10
+-};
+-
+-template <class _Tp, class _Alloc> struct _Rb_tree_base {
+-    typedef _Rb_tree_node<_Tp> _Node;
+-    typedef _Alloc allocator_type;
+-    _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;
+-    _Rb_tree_base(const allocator_type& __a) : _M_header(allocator<_Node>(__a), (_Node*)0)
+-    {
+-        _M_header._M_data = _M_header.allocate(1);
+-    }
+-    ~_Rb_tree_base() { _M_header.deallocate(_M_header._M_data, 1); }
+-};
+-
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc = allocator<_Value> >
+-class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
+-public:
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    typedef _Rb_tree_node<_Value>* _Link_type;
+-    typedef _Alloc allocator_type;
+-    unsigned int _M_node_count;
+-    _Compare _M_key_compare;
+-
+-    protected:
+-    _Base_ptr& _M_root() const { return this->_M_header._M_data->_M_parent; }
+-    public:
+-    protected:
+-    _Base_ptr& _M_leftmost() const { return this->_M_header._M_data->_M_left; }
+-    public:
+-    protected:
+-    _Base_ptr& _M_rightmost() const { return this->_M_header._M_data->_M_right; }
+-    public:
+-private:
+-    void _M_erase(_Link_type __x);                                                             // 0x004CF810
+-public:
+-    private:
+-    void _M_empty_initialize()
+-    {
+-        this->_M_header._M_data->_M_color = false;
+-        _M_root() = 0;
+-        _M_leftmost() = this->_M_header._M_data;
+-        _M_rightmost() = this->_M_header._M_data;
+-    }
+-    public:
+-    _Rb_tree(const _Compare& __comp, const allocator_type& __a)
+-        : _Rb_tree_base<_Value, _Alloc>(__a), _M_node_count(0), _M_key_compare(__comp)
+-    {
+-        _M_empty_initialize();
+-    }
+-    _Rb_tree(const _Rb_tree& __x);                                                             // 0x00AD3A10
+-    ~_Rb_tree() { clear(); }
+-    void clear()
+-    {
+-        if (_M_node_count != 0) {
+-            _M_erase((_Link_type)_M_root());
+-            _M_leftmost() = this->_M_header._M_data;
+-            _M_root() = 0;
+-            _M_rightmost() = this->_M_header._M_data;
+-            _M_node_count = 0;
+-        }
+-    }
+-};
+-
+-template <class _Key, class _Compare = less<_Key>, class _Alloc = allocator<_Key> >
+-class set {
+-public:
+-    typedef _Rb_tree<_Key, _Key, _Identity<_Key>, _Compare, _Alloc> _Rep_type;
+-    _Rep_type _M_t;
+-    set() : _M_t(_Compare(), _Alloc()) { }
+-};
+-
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-
+-template <class _ForwardIter, class _Size, class _Tp>
+-inline _ForwardIter __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
+-{
+-    _ForwardIter __cur = __first;
+-    for (; __n > 0; --__n, ++__cur)
+-        _Construct(&*__cur, __x);
+-    return __cur;
+-}
+-template <class _ForwardIter, class _Size, class _Tp>
+-inline _ForwardIter uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x)
+-{
+-    return __uninitialized_fill_n(__first, __n, __x, __false_type());
+-}
+-
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    typedef _Alloc allocator_type;
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+-    _Vector_base(unsigned int __n, const _Alloc& __a)
+-        : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0)
+-    {
+-        _M_start = _M_end_of_storage.allocate(__n);
+-        _M_finish = _M_start;
+-        _M_end_of_storage._M_data = _M_start + __n;
+-    }
+-};
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class vector : protected _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef unsigned int size_type;
+-    typedef _Alloc allocator_type;
+-    explicit vector(size_type __n)
+-        : _Vector_base<_Tp, _Alloc>(__n, allocator_type())
+-    {
+-        this->_M_finish = uninitialized_fill_n(this->_M_start, __n, _Tp());
+-    }
+-};
+-}
+-
+-template std::vector<std::set<long> >::vector(unsigned int);
+\ No newline at end of file
++// std::vector<std::set<unsigned long> >::vector(size_type n) -- STLport 4.6 sized constructor: allocate n 12-byte sets and
++//   copy-construct each from one empty set temporary
++// Leaf: ??0?$vector@V?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@V?$allocator@V?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@2@@std@@QAE@I@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AE7880, 214 bytes, thiscall, ret 4.
++// Identity: FableWin.pdb name (one set = proven). Its binder CParticleProgram::OptimiseSpringOrder 0x00AE2E20 builds
++//   CArray<std::set<unsigned long> >(no_particles) and emits this constructor as a pick-any COMDAT of its own.
++// Shape: the shared stlport headers under the binder's opt-ins, explicitly instantiated (default flags): pick-any, comdat_cmp IDENTICAL
++//   to the binder's copies (30 / 30 shared COMDATs; binder compiled with its /Gr).
++#define FABLE_RETAIL_CPARTICLEPROGRAM
++#define FABLE_RETAIL_STLP_SET
++#define FABLE_RETAIL_STLP_SET_COPY
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_STLP_VECTOR_SWAP
++#define FABLE_RETAIL_STLP_SORT2
++#define FABLE_RETAIL_CARRAY_PUSHBACK_FASTPATH
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "engine/CParticleProgram.h"
++#include "engine/CParticleDistanceConstraint.h"
++template std::vector<std::set<unsigned long> >::vector(size_t);
+diff --git a/rebuild/src/compiled/00/ba/unattributed_DestroyCRetailVector00baa1d0_00baa1d0.cpp b/rebuild/src/compiled/00/ba/unattributed_DestroyCRetailVector00baa1d0_00baa1d0.cpp
+index 626b8449b7..698fa4dc1c 100644
+--- a/rebuild/src/compiled/00/ba/unattributed_DestroyCRetailVector00baa1d0_00baa1d0.cpp
++++ b/rebuild/src/compiled/00/ba/unattributed_DestroyCRetailVector00baa1d0_00baa1d0.cpp
+@@ -1,34 +1,18 @@
+-// CRetailVector_00baa1d0::Destroy() -- free each element's owned block (at +0x10 of the 28-byte element, free @ 0x00BFEA14) from first to last, then the buffer
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BAA1D0, oracle length 58 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; push esi ; mov ebx,ecx ; mov esi,[ebx] ; push edi ; mov edi,[ebx+4] ; cmp esi,edi ; je F ; (pad) ; L: mov eax,[esi+0x10] ; test eax,eax ; je N ; push eax ; call free ; add esp,4 ; N: add esi,0x1c ; cmp esi,edi ; jne L ; F: mov ebx,[ebx] ; test ebx,ebx ; je R ; push ebx ; call free ; add esp,4 ; R: pop edi ; pop esi ; pop ebx ; ret
+-// Vector teardown for 28-byte elements that own one heap block each (at +0x10): the end
+-// pointer is cached before the loop, every non-null block is freed, then the buffer itself.
+-// Labels are propagated; names are descriptive. One of 7 bodies of this shape.
+-extern "C" void __cdecl free(void* block);
+-
+-struct SElement {
+-    unsigned char _head[0x10];
+-    void* m_pData;                         // +0x10 owned block
+-    unsigned char _rest[0x8];
+-};
+-
+-struct CRetailVector_00baa1d0 {
+-    SElement* first;
+-    SElement* last;
+-    void Destroy_CRetailVector_00baa1d0();
+-};
+-
+-void CRetailVector_00baa1d0::Destroy_CRetailVector_00baa1d0()
+-{
+-    SElement* p = first;
+-    SElement* end = last;
+-    for (; p != end; ++p) {
+-        if (p->m_pData)
+-            free(p->m_pData);
+-    }
+-    if (first)
+-        free(first);
+-}
+\ No newline at end of file
++// std::vector<std::pair<std::pair<long,long>,CEngineTextureDecal> >::~vector() -- STLport 4.6: destroy each element (each decal's
++//   OverlaidBlends block at +0x10 of the 28-byte element is freed), then free the buffer
++// Leaf: ??1?$vector@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@V?$allocator@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@@2@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BAA1D0, 58 bytes, thiscall. free 0x00BFEA14.
++// Identity: FableWin.pdb name (one set = proven). Its binder CEngineInternalPrimitiveMorphInfo::~CEngineInternalPrimitiveMorphInfo
++//   0x00BAA2B0 declares the destructor (explicit specialization declaration) and calls it out of line.
++// Shape: the shared engine headers under the binder's opt-ins, without FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL (retail expands
++//   __destroy_aux in this body), explicitly instantiated: pick-any, comdat_cmp IDENTICAL to the vector<...> instance copy the landed
++//   row 0x00BEF580 emits (22 / 22 shared COMDATs).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_PASS22_STATIC_MESH_RENDER
++#define FABLE_RETAIL_STLP_SET
++#define FABLE_RETAIL_STLP_TREE_ERASE_NOINLINE
++#define FABLE_RETAIL_ENGINE_MORPH_INFO_DESTRUCTION
++#include "rebuild_abi.h"
++#include "engine/CEngineTextureDecal.h"
++#include "engine/CEngineInternalPrimitiveMorphInfo.h"
++template std::vector<std::pair<std::pair<long,long>,CEngineTextureDecal> >::~vector();

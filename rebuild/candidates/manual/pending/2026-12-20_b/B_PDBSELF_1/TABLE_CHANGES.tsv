@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+rewitness	??0?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@ABV01@@Z	00ad3a10	00513700	respell_batch: 0x00513700 still defines this spelling (gate step 3d census, N4_TOOLS1); the line stays
+delete	??RCThingFilter_AICreatureHasProperty@@QBE_NABVCThing@@@Z	006a75d0	00982450	respell_batch B_PDBSELF_1: every binder of this spelling is respelt (00982450)
