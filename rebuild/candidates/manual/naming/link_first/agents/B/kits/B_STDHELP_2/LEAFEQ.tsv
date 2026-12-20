@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+009f64a0	?UninitCopy_CInputEvent_009f64a0@@YIPAVCInputEvent@@PAV1@00UCRetailAllocator@@@Z	??$__uninitialized_copy@PAVCInputEvent@@PAV1@@std@@YIPAVCInputEvent@@PAV1@00ABU__false_type@0@@Z
+00afe530	?CopyBackward_CElement12_00454886_00afe530@@YIPAUCElement12_00454886@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	??$__copy_backward@PAV?$CArray@J@@PAV1@H@std@@YIPAV?$CArray@J@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	??4CElement12_00454886@@QAEAAU0@ABU0@@Z	??4?$vector@JV?$allocator@J@std@@@std@@QAEAAV01@ABV01@@Z

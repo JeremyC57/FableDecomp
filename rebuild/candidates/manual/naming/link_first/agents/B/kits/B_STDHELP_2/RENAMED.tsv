@@ -1,0 +1,4 @@
+old_symbol	target
+?UninitCopy_CInputEvent_009f64a0@@YIPAVCInputEvent@@PAV1@00UCRetailAllocator@@@Z	009f64a0
+??$__uninitialized_copy@PBVCLipSyncPhoneme@@PAV1@@std@@YIPAVCLipSyncPhoneme@@PBV1@0PAV1@ABU__false_type@0@@Z	00a48670
+?CopyBackward_CElement12_00454886_00afe530@@YIPAUCElement12_00454886@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	00afe530
