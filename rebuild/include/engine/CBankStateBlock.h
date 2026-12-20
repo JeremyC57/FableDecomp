@@ -11,7 +11,12 @@
 class CBankStateBlock {
 public:
     CBankStateBlock() { }
+#ifdef FABLE_RETAIL_CBANKSTATEBLOCK_INLINE_DTOR
+    virtual ~CBankStateBlock() { }                                       // slot 0 (B1, B_BANKSTATEGDEL_1): the user-declared empty destructor,
+                                                                         // inline in retail (no Ego_r ??1; every ??_G stores this vtable itself)
+#else
     virtual ~CBankStateBlock();                                          // slot 0
+#endif
     virtual void GetDefault(CBankStateBlock& block) = 0;                 // slot 1
     virtual unsigned long CreateCRC() = 0;                               // slot 2
     void Reset(const CBankStateBlock* block);                            // ?Reset@CBankStateBlock@@QAEXPBV1@@Z

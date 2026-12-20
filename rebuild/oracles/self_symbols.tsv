@@ -18152,7 +18152,7 @@ address	symbol	status	leaf_given
 00a006e0	??1CSharedOwner_00a006e0@@QAE@XZ	RELOCATION_MATCH	??1CSharedOwner_00a006e0@
 00a00750	?__uninitialized_copy@std@@YIPAVCGraphicInfoFrame@@PAV2@00ABU__false_type@1@@Z	RELOCATION_MATCH	__uninitialized_copy
 00a00840	?__copy_backward@std@@YIPAVCGraphicInfoFrame@@PAV2@00ABUrandom_access_iterator_tag@1@PAH@Z	MATCH	__copy_backward
-00a00920	??_GCBankStateBlock@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+00a00920	??_GCGraphicBankStateBlock@@UAEPAXI@Z	RELOCATION_MATCH	??_GCGraphicBankStateBlock@@UAEPAXI@Z
 00a00940	?CreateCRC@CGraphicBankStateBlock@@UAEKXZ	RELOCATION_MATCH	?CreateCRC@CGraphicBankStateBlock@@UAEKXZ
 00a00950	?CalcCRC@CBankStateBlock@@IAEKPAXK@Z	RELOCATION_MATCH	?CalcCRC@CBankStateBlock@@IAEKPAXK@Z
 00a009a0	??_GCGraphicInfoFrame@@QAEPAXI@Z	RELOCATION_MATCH	??_GCGraphicInfoFrame
@@ -19095,7 +19095,7 @@ address	symbol	status	leaf_given
 00a61d20	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	RELOCATION_MATCH	SortTreeRecursively
 00a61db0	??0list_T_0x8_00a61db0@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x8_00a61db0@std@@
 00a61f40	?Set@CShaderBankStateBlock@@MAEXPBVCBankStateBlock@@@Z	MATCH	?Set@CShaderBankStateBlock@@MAEXPBVCBankStateBlock@@@Z
-00a61f70	??_GCBankStateBlock@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+00a61f70	??_GCShaderBankStateBlock@@UAEPAXI@Z	RELOCATION_MATCH	??_GCShaderBankStateBlock@@UAEPAXI@Z
 00a61f90	?GetDataFormatVersion@CShaderDataBank@@MAEKXZ	MATCH	?GetDataFormatVersion@CShaderDataBank@@MAEKXZ
 00a61fa0	?GetVertexShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z	MATCH	?GetVertexShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z
 00a61fb0	?GetPixelShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z	MATCH	?GetPixelShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z
@@ -20898,7 +20898,7 @@ address	symbol	status	leaf_given
 00b433a0	?CreateCRC@CStaticMapBankStateBlock@@UAEKXZ	MATCH	?CreateCRC@CStaticMapBankStateBlock@@UAEKXZ
 00b433b0	?Set@CStaticMapBankStateBlock@@MAEXPBVCBankStateBlock@@@Z	MATCH	?Set@CStaticMapBankStateBlock@@MAEXPBVCBankStateBlock@@@Z
 00b433c0	?Reset@?$CCountedPointer@VCBankFileAsyncEntry@@@@QAEXPAVCBankFileAsyncEntry@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCBankFileAsyncEntry@@@@QAEXPAVCBankFileAsyncEntry@@@Z
-00b43b30	??_GCBankStateBlock@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+00b43b30	??_GCStaticMapBankStateBlock@@UAEPAXI@Z	RELOCATION_MATCH	??_GCStaticMapBankStateBlock@@UAEPAXI@Z
 00b43b90	?List_InitializeNode_12Bytes@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	List_InitializeNode_12Bytes
 00b43bf0	??0_Rb_tree_base_node0x24_00b43bf0@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0_Rb_tree_base_node0x24_00b43bf0@std@@
 00b43ca0	?DestroyValue_00b43ca0@@YIXPAUSValue@@@Z	RELOCATION_MATCH	DestroyValue_00b43ca0
@@ -31686,3 +31686,5 @@ address	symbol	status	leaf_given
 00c44760	?SetEQFilter@CCoda2DSource@@UAEXPBU_CEQFILTER@@@Z	RELOCATION_MATCH	?SetEQFilter@CCoda2DSource@@UAEXPBU_CEQFILTER@@@Z
 00c447a0	?SetStereoLPFilter@CCoda2DSource@@QAEXPBU_CLPFILTER@@0@Z	RELOCATION_MATCH	?SetStereoLPFilter@CCoda2DSource@@QAEXPBU_CLPFILTER@@0@Z
 00c44800	?SetStereoEQFilter@CCoda2DSource@@QAEXPBU_CEQFILTER@@0@Z	RELOCATION_MATCH	?SetStereoEQFilter@CCoda2DSource@@QAEXPBU_CEQFILTER@@0@Z
+00b2d330	?UpdateDiskCacheTexture@CEngineSurfaceCompositionManager@@AAE_NAAVCCompositeSurfaceCache@@K_N@Z	RELOCATION_MATCH	?UpdateDiskCacheTexture@CEngineSurfaceCompositionManager@@AAE_NAAVCCompositeSurfaceCache@@K_N@Z
+00b3ff70	?CreateNewBankMap@CEngineWorldMap@@AAEKABVCCharString@@@Z	RELOCATION_MATCH	?CreateNewBankMap@CEngineWorldMap@@AAEKABVCCharString@@@Z

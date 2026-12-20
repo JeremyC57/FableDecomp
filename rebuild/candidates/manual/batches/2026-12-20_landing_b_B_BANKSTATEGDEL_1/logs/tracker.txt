@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	00a00920	rtti_conflict	->	agree_pdb	1	??_GCGraphicBankStateBlock@@UAEPAXI@Z
+MOVE	00a61f70	rtti_conflict	->	agree_pdb	1	??_GCShaderBankStateBlock@@UAEPAXI@Z
+MOVE	00b43b30	rtti_conflict	->	agree_pdb	1	??_GCStaticMapBankStateBlock@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,8 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: 1099 landed candidate objects
+orphan check: symbol cache 1094 hits, 5 compiled ($S/orphan_cache)
+  ??_GCGraphicBankStateBlock@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCShaderBankStateBlock@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCStaticMapBankStateBlock@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewBankMap@CEngineWorldMap@@AAEKABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateDiskCacheTexture@CEngineSurfaceCompositionManager@@AAE_NAAVCCompositeSurfaceCache@@K_N@Z: 1 landed objects define or reference it, 1 not cleared

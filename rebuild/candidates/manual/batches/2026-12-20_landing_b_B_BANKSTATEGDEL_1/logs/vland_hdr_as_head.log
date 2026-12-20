@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00a00920   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a61f70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b43b30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  00a00920 RELOCATION_MATCH CGraphicBankStateBlock::??_GCGraphicBankStateBlock@@UAEPAXI@Z
+  00a61f70 RELOCATION_MATCH CShaderBankStateBlock::??_GCShaderBankStateBlock@@UAEPAXI@Z
+  00b43b30 RELOCATION_MATCH CStaticMapBankStateBlock::??_GCStaticMapBankStateBlock@@UAEPAXI@Z

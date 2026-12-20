@@ -1,26 +1,23 @@
-// CBankStateBlock::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
-// Leaf: ??_GCBankStateBlock@@UAEPAXI@Z
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A00920, oracle length 31 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CBankStateBlock::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
-// The compiler-generated deleting destructor for an empty inline `virtual ~CBankStateBlock() {}`: it
-// restores the class's vtable (0x0129C82C, named through rtti-vtables.tsv), frees the object when
-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
-// inline destructor is re-emitted in every translation unit that needs it, which is why 94
-// byte-identical copies exist; this file is the copy at this address.
-class CBankStateBlock { public:
-    virtual ~CBankStateBlock() { }
-};
+// Leaf: ??_GCGraphicBankStateBlock@@UAEPAXI@Z
+// CGraphicBankStateBlock::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor: the implicit ~CGraphicBankStateBlock and the inline
+//   empty ~CBankStateBlock leave only the CBankStateBlock vtable store (0x0129C82C), then operator delete when bit 0 of the flags is set; returns this
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A00920, 31 bytes.
+// Identity (B1, B_BANKSTATEGDEL_1): slot 0 of the CGraphicBankStateBlock vftable 0x0129C888 (RTTI .?AVCGraphicBankStateBlock@@ : CBankStateBlock,
+//   rebuild/manifest/rtti-vtables-full.tsv; the body fills only that slot). Was ??_GCBankStateBlock@@UAEPAXI@Z, the base class's deleting destructor
+//   (its own address is 0x009FCCA0, vtable 0x0129C82C slot 0), a landed name six rows shared (group-1 collision). The class name is the RTTI type descriptor's.
+// Name: FableWin.pdb ??_G 0x02D8AD70 + Ego_d ??_E (egod_carved_names.tsv); VC7.1 emits the body as ??_G with ??_E a weak alias (no array new in the unit), so the leaf is the defined ??_G.
+// Destructors: FableWin.pdb flags ~CGraphicBankStateBlock compiler-generated (compgen=1) and ~CBankStateBlock user-declared (compgen=0); Ego_r.pdb has
+//   no out-of-line ??1 of either, and retail's body stores no CGraphicBankStateBlock vtable, so the derived destructor is implicit and the base's is inline and empty.
+#define FABLE_RETAIL_CBANKSTATEBLOCK_INLINE_DTOR
+#define FABLE_RETAIL_CGRAPHICBANKSTATEBLOCK
+#define FABLE_RETAIL_CGRAPHICBANKSTATEBLOCK_IMPLICIT_DTOR
+#include "engine/CGraphicBankStateBlock.h"
 
-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
-// unit that constructs the object; this helper is that construction, nothing more.
-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+// VC7.1 emits a class's vtable (and the deleting destructor it names) in every unit that constructs it; this helper is that construction, nothing more
+//   (file-local, the LF5_MAKEONE_1 form).
 namespace {
 void* MakeOne()
 {
-    return new CBankStateBlock;
+    return new CGraphicBankStateBlock;
 }
 }

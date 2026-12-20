@@ -1,0 +1,10 @@
+# leaf ??_GCGraphicBankStateBlock@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CBankStateBlock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CBankStateBlock@@UAE@XZ
+EQ_AMBIG	EQ	00a5ee70	c	pickany	31	31	n	y	??_GCBankStateBlock@@UAEPAXI@Z
+EQ_AMBIG	EQ	00a63320	c	pickany	31	31	n	y	??_GCBankStateBlock@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPixelFormat@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??0CPixelFormats@CGraphicBankStateBlock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??0CStateBlock@CGraphicBankStateBlock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0CGraphicBankStateBlock@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	69	-	n	n	?MakeOne@?A0x43232f80@@YAPAXXZ

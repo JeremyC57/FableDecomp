@@ -1,0 +1,7 @@
+00b2d330.obj ??_7CBankStateBlock@@6B@ retail 0129c82c slots 4 OK notes 0
+  0 OK 009fcca0 ??_ECBankStateBlock@@UAEPAXI@Z ??_G bytes EQ (31)
+00b2d330.obj ??_7CGraphicBankStateBlock@@6B@ retail 0129c888 slots 4 OK notes 0
+  0 OK 00a00920 ??_ECGraphicBankStateBlock@@UAEPAXI@Z ??_G bytes EQ (31)
+00b2d330.obj ??_7CSurface@@6B@ retail 0122f84c slots 1 OK notes 0
+  0 OK 0041c9c0 ??_ECSurface@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK

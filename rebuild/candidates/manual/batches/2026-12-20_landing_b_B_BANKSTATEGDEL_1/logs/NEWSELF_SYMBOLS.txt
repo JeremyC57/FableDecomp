@@ -1,0 +1,5 @@
+??_GCGraphicBankStateBlock@@UAEPAXI@Z
+??_GCShaderBankStateBlock@@UAEPAXI@Z
+??_GCStaticMapBankStateBlock@@UAEPAXI@Z
+?CreateNewBankMap@CEngineWorldMap@@AAEKABVCCharString@@@Z
+?UpdateDiskCacheTexture@CEngineSurfaceCompositionManager@@AAE_NAAVCCompositeSurfaceCache@@K_N@Z
