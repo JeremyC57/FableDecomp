@@ -1,0 +1,4 @@
+symbol	target	landed rows (row:use:verdict)
+?TransferBinaryIn@?$CPersistTraits@VCMusicEntry@@@@QBEXAAUCMemoryDataInputStreamReader@@PAVCMusicEntry@@@Z	004e9e0b	0046b4ab:references:ORPHAN
+?TransferBinaryOut@?$CPersistTraits@VCMusicEntry@@@@QBEXAAUCDataOutputStreamWriter@@PBVCMusicEntry@@@Z	004e9d34	0046b422:references:ORPHAN
+?resize@?$vector@VCMusicEntry@@@std@@QAEXI@Z	004e9f20	0046b4ab:references:ORPHAN
