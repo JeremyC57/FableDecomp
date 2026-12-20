@@ -1,0 +1,2 @@
+symbol	reason
+?Erase@CRetailTree_erase0071f8f0@@QAEXPAUnode@1@@Z	respell_batch: the text census greps `CRetailTree_erase0071f8f0::Erase`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0071F8F0
