@@ -1,0 +1,3 @@
+old	new	address	note
+?CEngineSubPrimitiveRenderer_SetMaxSortDistance@@YIXPAVCEngineSubPrimitiveRenderer@@M@Z	?SetMaxSortDistance@CEngineSubPrimitiveRenderer@@QAEXM@Z	00b84290	the self (respell_batch)
+?g_sortDistanceNumerator@@3MA	__real@4e800000	00b84290	a definition inside the object with no retail target (HAND, map only) (respell_batch)
