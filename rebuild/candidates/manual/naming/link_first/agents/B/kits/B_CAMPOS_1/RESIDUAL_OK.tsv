@@ -1,0 +1,2 @@
+symbol	reason
+?SetFogColour@CShaderRenderManager@@QAEXABVCRGBFloatColour@@@Z	respell_batch: the text census greps `CShaderRenderManager::SetFogColour`, which also matches 3 other landed rows and 4 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00988320

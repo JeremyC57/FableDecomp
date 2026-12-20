@@ -1,0 +1,3 @@
+address	leaf
+00988320	?SetCameraPos@CShaderRenderManager@@QAEXABVC3DVector@@@Z
+00b2fc50	?RefreshD3DTransforms@CEngineCamera_Methods@@QAEXXZ
