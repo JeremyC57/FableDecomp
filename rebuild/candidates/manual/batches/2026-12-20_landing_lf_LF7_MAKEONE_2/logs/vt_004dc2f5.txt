@@ -1,0 +1,8 @@
+004dc2f5.obj ??_7CTCCarriedActionUseLamp@@6B@ retail 0123f91c slots 28 BAD notes 0
+  0 OK 004dc2f5 ??_ECTCCarriedActionUseLamp@@UAEPAXI@Z ??_G bytes EQ (28)
+  4 BAD 007eac10 ?OnCreate@CTCBase@@UAEXXZ want ?OnCreate@CTCActionUseBase@@UAEXXZ
+  6 BAD 007eac70 ?OnInitialActivate@CTCBase@@UAEXXZ want ?OnInitialActivate@CTCActionUseBase@@UAEXXZ
+  21 BAD 004dac79 ?GetInterfaceType@CTCCarriedActionUseLamp@@UBE?AW4ETCInterfaceType@@XZ want ?GetInterfaceType@CTCCarriedActionUseBase@@UBE?AW4ETCInterfaceType@@XZ
+  RETAIL_LONGER next dword 007ecee0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 30, 28 emitted (our table is short)
+GATE2 BAD

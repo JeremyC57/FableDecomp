@@ -1,0 +1,73 @@
+addr       parity           behav  name
+0041c88f   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0041c8c5   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0047ce87   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0047cebd   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0047cef3   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004dbfaf   WARN STANDIN_LEAF ??_GCTCActionUseTorch@@UAEPAXI@Z (catalog CTCActionUseTorch::`scalar_deleting_destructor'; names another function)
+004dbfaf   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dbfe8   WARN STANDIN_LEAF ??_GCTCActionUseSign@@UAEPAXI@Z (catalog CTCActionUseSign::`scalar_deleting_destructor'; names another function)
+004dbfe8   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc082   WARN STANDIN_LEAF ??_GCTCActionUsePickUp@@UAEPAXI@Z (catalog CTCActionUsePickUp::`scalar_deleting_destructor'; names another function)
+004dc082   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc0bb   WARN STANDIN_LEAF ??_GCTCActionUsePickUpGenericBox@@UAEPAXI@Z (catalog CTCActionUsePickUpGenericBox::`scalar_deleting_destructor'; names another function)
+004dc0bb   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc0f4   WARN STANDIN_LEAF ??_GCTCActionUsePutInInventory@@UAEPAXI@Z (catalog CTCActionUsePutInInventory::`scalar_deleting_destructor'; names another function)
+004dc0f4   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc12d   WARN STANDIN_LEAF ??_GCTCActionUseMapTable@@UAEPAXI@Z (catalog CTCActionUseMapTable::`scalar_deleting_destructor'; names another function)
+004dc12d   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc166   WARN STANDIN_LEAF ??_GCTCActionUseSearch@@UAEPAXI@Z (catalog CTCActionUseSearch::`scalar_deleting_destructor'; names another function)
+004dc166   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc19f   WARN STANDIN_LEAF ??_GCTCActionUseBlowHorn@@UAEPAXI@Z (catalog CTCActionUseBlowHorn::`scalar_deleting_destructor'; names another function)
+004dc19f   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc211   WARN STANDIN_LEAF ??_GCTCActionUseAcceptBoast@@UAEPAXI@Z (catalog CTCActionUseAcceptBoast::`scalar_deleting_destructor'; names another function)
+004dc211   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc24a   WARN STANDIN_LEAF ??_GCTCActionUseStartExtrapolationMorph@@UAEPAXI@Z (catalog CTCActionUseStartExtrapolationMorph::`scalar_deleting_destructor'; names another function)
+004dc24a   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc2a0   WARN STANDIN_LEAF ??_GCTCActionUseKickChicken@@UAEPAXI@Z (catalog CTCActionUseKickChicken::`scalar_deleting_destructor'; names another function)
+004dc2a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc5ab   WARN STANDIN_LEAF ??_GCTCActionUseSwitch@@UAEPAXI@Z (catalog CTCActionUseSwitch::`scalar_deleting_destructor'; names another function)
+004dc5ab   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc69e   WARN STANDIN_LEAF ??_GCTCActionUseChest@@UAEPAXI@Z (catalog CTCActionUseChest::`scalar_deleting_destructor'; names another function)
+004dc69e   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dcc0b   WARN STANDIN_LEAF ??_GCTCActionUseWallMount@@UAEPAXI@Z (catalog CTCActionUseWallMount::`scalar_deleting_destructor'; names another function)
+004dcc0b   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dce88   WARN STANDIN_LEAF ??_GCTCSoundAtmosphereVillage@@UAEPAXI@Z (catalog CTCSoundAtmosphereVillage::`scalar_deleting_destructor'; names another function)
+004dce88   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0054a480   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00669360   RELOCATION_MATCH PASS   `scalar deleting destructor'
+007f5620   WARN STANDIN_LEAF ??_GCTCSoundAtmosphere@@UAEPAXI@Z (catalog CTCSoundAtmosphere::`scalar_deleting_destructor'; names another function)
+007f5620   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ab810   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ab8a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ab930   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c3c840   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 27
+  0041c88f RELOCATION_MATCH NUISystem::CActionParam::??_GCActionParam@NUISystem@@UAEPAXI@Z
+  0041c8c5 RELOCATION_MATCH NUISystem::CActionParamULONG::??_GCActionParamULONG@NUISystem@@UAEPAXI@Z
+  0047ce87 RELOCATION_MATCH NUISystem::CActionParamState::??_GCActionParamState@NUISystem@@UAEPAXI@Z
+  0047cebd RELOCATION_MATCH NUISystem::CActionParamSLONG::??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z
+  0047cef3 RELOCATION_MATCH NUISystem::CActionParamEBOOL::??_GCActionParamEBOOL@NUISystem@@UAEPAXI@Z
+  004dbfaf RELOCATION_MATCH CTCActionUseTorch::??_GCTCActionUseTorch@@UAEPAXI@Z
+  004dbfe8 RELOCATION_MATCH CTCActionUseSign::??_GCTCActionUseSign@@UAEPAXI@Z
+  004dc082 RELOCATION_MATCH CTCActionUsePickUp::??_GCTCActionUsePickUp@@UAEPAXI@Z
+  004dc0bb RELOCATION_MATCH CTCActionUsePickUpGenericBox::??_GCTCActionUsePickUpGenericBox@@UAEPAXI@Z
+  004dc0f4 RELOCATION_MATCH CTCActionUsePutInInventory::??_GCTCActionUsePutInInventory@@UAEPAXI@Z
+  004dc12d RELOCATION_MATCH CTCActionUseMapTable::??_GCTCActionUseMapTable@@UAEPAXI@Z
+  004dc166 RELOCATION_MATCH CTCActionUseSearch::??_GCTCActionUseSearch@@UAEPAXI@Z
+  004dc19f RELOCATION_MATCH CTCActionUseBlowHorn::??_GCTCActionUseBlowHorn@@UAEPAXI@Z
+  004dc211 RELOCATION_MATCH CTCActionUseAcceptBoast::??_GCTCActionUseAcceptBoast@@UAEPAXI@Z
+  004dc24a RELOCATION_MATCH CTCActionUseStartExtrapolationMorph::??_GCTCActionUseStartExtrapolationMorph@@UAEPAXI@Z
+  004dc2a0 RELOCATION_MATCH CTCActionUseKickChicken::??_GCTCActionUseKickChicken@@UAEPAXI@Z
+  004dc5ab RELOCATION_MATCH CTCActionUseSwitch::??_GCTCActionUseSwitch@@UAEPAXI@Z
+  004dc69e RELOCATION_MATCH CTCActionUseChest::??_GCTCActionUseChest@@UAEPAXI@Z
+  004dcc0b RELOCATION_MATCH CTCActionUseWallMount::??_GCTCActionUseWallMount@@UAEPAXI@Z
+  004dce88 RELOCATION_MATCH CTCSoundAtmosphereVillage::??_GCTCSoundAtmosphereVillage@@UAEPAXI@Z
+  0054a480 RELOCATION_MATCH NUISystem::CActionParamFloat::??_GCActionParamFloat@NUISystem@@UAEPAXI@Z
+  00669360 RELOCATION_MATCH NEntityEvents::CEventDied::??_GCEventDied@NEntityEvents@@UAEPAXI@Z
+  007f5620 RELOCATION_MATCH CTCSoundAtmosphere::??_GCTCSoundAtmosphere@@UAEPAXI@Z
+  008ab810 RELOCATION_MATCH NEntityEvents::CEventHeroHasBeenSpottedPickpocketing::??_GCEventHeroHasBeenSpottedPickpocketing@NEntityEvents@@UAEPAXI@Z
+  008ab8a0 RELOCATION_MATCH NEntityEvents::CEventHeroHasBeenSpottedPickingLock::??_GCEventHeroHasBeenSpottedPickingLock@NEntityEvents@@UAEPAXI@Z
+  008ab930 RELOCATION_MATCH NEntityEvents::CEventHeroHasBeenSpottedStealing::??_GCEventHeroHasBeenSpottedStealing@NEntityEvents@@UAEPAXI@Z
+  00c3c840 RELOCATION_MATCH CCodaObjectBase::??_GCCodaObjectBase@@UAEPAXI@Z

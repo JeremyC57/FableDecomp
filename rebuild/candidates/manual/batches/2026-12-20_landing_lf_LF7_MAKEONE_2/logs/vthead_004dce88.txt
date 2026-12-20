@@ -1,0 +1,8 @@
+004dce88.obj ??_7CTCSoundAtmosphereVillage@@6B@ retail 0124111c slots 28 BAD notes 0
+  0 OK 004dce88 ??_ECTCSoundAtmosphereVillage@@UAEPAXI@Z ??_G bytes EQ (28)
+  6 BAD 007f50b0 ?OnInitialActivate@CTCBase@@UAEXXZ want ?vfunc_6@CTCSoundAtmosphereVillage@@QAEXXZ
+  8 BAD 004dce75 ?HasFrameUpdate@CTCBase@@UBE_NXZ want ?HasFrameUpdate@CTCSoundAtmosphere@@UBE_NXZ
+  9 BAD 007f53b0 ?FrameUpdate@CTCBase@@UAEXXZ want ?FrameUpdate@CTCSoundAtmosphere@@UAEXXZ
+  RETAIL_LONGER next dword 007f5150 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 28, 28 emitted (our table is short)
+GATE2 BAD

@@ -70,7 +70,9 @@ class CEnginePrimitiveHandle : public CBaseClass { public:       // vtable 0x012
 };
 
 // VC7.1 emits the class's vtable and scalar deleting destructor in a TU that constructs it; this helper is that construction.
-void* MakeOne()
+// LF7 (LF7_MAKEONE_2): the row's MakeOne is file-local now (anonymous namespace; it was the external ?MakeOne@@YAPAXXZ that 204
+//   rows defined strongly), so this test's own construction helper is TU-local too (static).
+static void* MakeOne()
 {
     return new CEnginePrimitiveHandle;
 }

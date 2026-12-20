@@ -1,0 +1,97 @@
+addr       parity           behav  name
+0041c500   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+0041c500   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+0041c500   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+0041c500   WARN STANDIN_LEAF ??_GCEnginePrimitiveHandle@@UAEPAXI@Z (catalog CEnginePrimitiveHandle::`scalar_deleting_destructor'; names another function)
+0041c500   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc1d8   WARN SHARED_HEADER_AVAILABLE CTCActionUseWindow (engine/CTCActionUseWindow.h)
+004dc1d8   WARN STANDIN_LEAF ??_GCTCActionUseWindow@@UAEPAXI@Z (catalog CTCActionUseWindow::`scalar_deleting_destructor'; names another function)
+004dc1d8   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc2bc   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseBase (engine/CTCCarriedActionUseBase.h)
+004dc2bc   WARN STANDIN_LEAF ??_GCTCCarriedActionUseBase@@UAEPAXI@Z (catalog CTCCarriedActionUseBase::`scalar_deleting_destructor'; names another function)
+004dc2bc   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc2f5   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseBase (engine/CTCCarriedActionUseBase.h)
+004dc2f5   WARN STANDIN_LEAF ??_GCTCCarriedActionUseLamp@@UAEPAXI@Z (catalog CTCCarriedActionUseLamp::`scalar_deleting_destructor'; names another function)
+004dc2f5   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc32e   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseBase (engine/CTCCarriedActionUseBase.h)
+004dc32e   WARN STANDIN_LEAF ??_GCTCCarriedActionUseDrop@@UAEPAXI@Z (catalog CTCCarriedActionUseDrop::`scalar_deleting_destructor'; names another function)
+004dc32e   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc367   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseBase (engine/CTCCarriedActionUseBase.h)
+004dc367   WARN STANDIN_LEAF ??_GCTCCarriedActionUseDropGenericBox@@UAEPAXI@Z (catalog CTCCarriedActionUseDropGenericBox::`scalar_deleting_destructor'; names another function)
+004dc367   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc3a0   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseBase (engine/CTCCarriedActionUseBase.h)
+004dc3a0   WARN STANDIN_LEAF ??_GCTCCarriedActionUseGive@@UAEPAXI@Z (catalog CTCCarriedActionUseGive::`scalar_deleting_destructor'; names another function)
+004dc3a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc3d9   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseBase (engine/CTCCarriedActionUseBase.h)
+004dc3d9   WARN STANDIN_LEAF ??_GCTCCarriedActionUseGiveBeer@@UAEPAXI@Z (catalog CTCCarriedActionUseGiveBeer::`scalar_deleting_destructor'; names another function)
+004dc3d9   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc412   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseBase (engine/CTCCarriedActionUseBase.h)
+004dc412   WARN STANDIN_LEAF ??_GCTCCarriedActionUseGoldBag@@UAEPAXI@Z (catalog CTCCarriedActionUseGoldBag::`scalar_deleting_destructor'; names another function)
+004dc412   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc44b   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseBase (engine/CTCCarriedActionUseBase.h)
+004dc44b   WARN STANDIN_LEAF ??_GCTCCarriedActionUseShow@@UAEPAXI@Z (catalog CTCCarriedActionUseShow::`scalar_deleting_destructor'; names another function)
+004dc44b   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc484   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseBase (engine/CTCCarriedActionUseBase.h)
+004dc484   WARN STANDIN_LEAF ??_GCTCCarriedActionUseFood@@UAEPAXI@Z (catalog CTCCarriedActionUseFood::`scalar_deleting_destructor'; names another function)
+004dc484   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc4bd   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseBase (engine/CTCCarriedActionUseBase.h)
+004dc4bd   WARN STANDIN_LEAF ??_GCTCCarriedActionUseFish@@UAEPAXI@Z (catalog CTCCarriedActionUseFish::`scalar_deleting_destructor'; names another function)
+004dc4bd   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc4f6   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseBase (engine/CTCCarriedActionUseBase.h)
+004dc4f6   WARN STANDIN_LEAF ??_GCTCCarriedActionUsePotion@@UAEPAXI@Z (catalog CTCCarriedActionUsePotion::`scalar_deleting_destructor'; names another function)
+004dc4f6   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc52f   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseBase (engine/CTCCarriedActionUseBase.h)
+004dc52f   WARN STANDIN_LEAF ??_GCTCCarriedActionUseWallMount@@UAEPAXI@Z (catalog CTCCarriedActionUseWallMount::`scalar_deleting_destructor'; names another function)
+004dc52f   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc568   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseBase (engine/CTCCarriedActionUseBase.h)
+004dc568   WARN STANDIN_LEAF ??_GCTCCarriedActionUseTrophy@@UAEPAXI@Z (catalog CTCCarriedActionUseTrophy::`scalar_deleting_destructor'; names another function)
+004dc568   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc805   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseBase (engine/CTCCarriedActionUseBase.h)
+004dc805   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseExpression (engine/CTCCarriedActionUseExpression.h)
+004dc805   WARN STANDIN_LEAF ??_GCTCCarriedActionUseExpression@@UAEPAXI@Z (catalog CTCCarriedActionUseExpression::`scalar_deleting_destructor'; names another function)
+004dc805   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc953   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseBase (engine/CTCCarriedActionUseBase.h)
+004dc953   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseActivateQuest (engine/CTCCarriedActionUseActivateQuest.h)
+004dc953   WARN STANDIN_LEAF ??_GCTCCarriedActionUseActivateQuest@@UAEPAXI@Z (catalog CTCCarriedActionUseActivateQuest::`scalar_deleting_destructor'; names another function)
+004dc953   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dcb79   WARN SHARED_HEADER_AVAILABLE CTCActionUseActivateQuest (engine/CTCActionUseActivateQuest.h)
+004dcb79   WARN STANDIN_LEAF ??_GCTCActionUseActivateQuest@@UAEPAXI@Z (catalog CTCActionUseActivateQuest::`scalar_deleting_destructor'; names another function)
+004dcb79   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dcc44   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseBase (engine/CTCCarriedActionUseBase.h)
+004dcc44   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseFishingRod (engine/CTCCarriedActionUseFishingRod.h)
+004dcc44   WARN STANDIN_LEAF ??_GCTCCarriedActionUseFishingRod@@UAEPAXI@Z (catalog CTCCarriedActionUseFishingRod::`scalar_deleting_destructor'; names another function)
+004dcc44   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dcc7d   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseBase (engine/CTCCarriedActionUseBase.h)
+004dcc7d   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseSpade (engine/CTCCarriedActionUseSpade.h)
+004dcc7d   WARN STANDIN_LEAF ??_GCTCCarriedActionUseSpade@@UAEPAXI@Z (catalog CTCCarriedActionUseSpade::`scalar_deleting_destructor'; names another function)
+004dcc7d   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dcd88   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseBase (engine/CTCCarriedActionUseBase.h)
+004dcd88   WARN STANDIN_LEAF ??_GCTCCarriedActionUseRead@@UAEPAXI@Z (catalog CTCCarriedActionUseRead::`scalar_deleting_destructor'; names another function)
+004dcd88   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dcf8b   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseBase (engine/CTCCarriedActionUseBase.h)
+004dcf8b   WARN STANDIN_LEAF ??_GCTCCarriedActionUseAbility@@UAEPAXI@Z (catalog CTCCarriedActionUseAbility::`scalar_deleting_destructor'; names another function)
+004dcf8b   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 22
+  0041c500 RELOCATION_MATCH CEnginePrimitiveHandle::??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+  004dc1d8 RELOCATION_MATCH CTCActionUseWindow::??_GCTCActionUseWindow@@UAEPAXI@Z
+  004dc2bc RELOCATION_MATCH CTCCarriedActionUseBase::??_GCTCCarriedActionUseBase@@UAEPAXI@Z
+  004dc2f5 RELOCATION_MATCH CTCCarriedActionUseLamp::??_GCTCCarriedActionUseLamp@@UAEPAXI@Z
+  004dc32e RELOCATION_MATCH CTCCarriedActionUseDrop::??_GCTCCarriedActionUseDrop@@UAEPAXI@Z
+  004dc367 RELOCATION_MATCH CTCCarriedActionUseDropGenericBox::??_GCTCCarriedActionUseDropGenericBox@@UAEPAXI@Z
+  004dc3a0 RELOCATION_MATCH CTCCarriedActionUseGive::??_GCTCCarriedActionUseGive@@UAEPAXI@Z
+  004dc3d9 RELOCATION_MATCH CTCCarriedActionUseGiveBeer::??_GCTCCarriedActionUseGiveBeer@@UAEPAXI@Z
+  004dc412 RELOCATION_MATCH CTCCarriedActionUseGoldBag::??_GCTCCarriedActionUseGoldBag@@UAEPAXI@Z
+  004dc44b RELOCATION_MATCH CTCCarriedActionUseShow::??_GCTCCarriedActionUseShow@@UAEPAXI@Z
+  004dc484 RELOCATION_MATCH CTCCarriedActionUseFood::??_GCTCCarriedActionUseFood@@UAEPAXI@Z
+  004dc4bd RELOCATION_MATCH CTCCarriedActionUseFish::??_GCTCCarriedActionUseFish@@UAEPAXI@Z
+  004dc4f6 RELOCATION_MATCH CTCCarriedActionUsePotion::??_GCTCCarriedActionUsePotion@@UAEPAXI@Z
+  004dc52f RELOCATION_MATCH CTCCarriedActionUseWallMount::??_GCTCCarriedActionUseWallMount@@UAEPAXI@Z
+  004dc568 RELOCATION_MATCH CTCCarriedActionUseTrophy::??_GCTCCarriedActionUseTrophy@@UAEPAXI@Z
+  004dc805 RELOCATION_MATCH CTCCarriedActionUseExpression::??_GCTCCarriedActionUseExpression@@UAEPAXI@Z
+  004dc953 RELOCATION_MATCH CTCCarriedActionUseActivateQuest::??_GCTCCarriedActionUseActivateQuest@@UAEPAXI@Z
+  004dcb79 RELOCATION_MATCH CTCActionUseActivateQuest::??_GCTCActionUseActivateQuest@@UAEPAXI@Z
+  004dcc44 RELOCATION_MATCH CTCCarriedActionUseFishingRod::??_GCTCCarriedActionUseFishingRod@@UAEPAXI@Z
+  004dcc7d RELOCATION_MATCH CTCCarriedActionUseSpade::??_GCTCCarriedActionUseSpade@@UAEPAXI@Z
+  004dcd88 RELOCATION_MATCH CTCCarriedActionUseRead::??_GCTCCarriedActionUseRead@@UAEPAXI@Z
+  004dcf8b RELOCATION_MATCH CTCCarriedActionUseAbility::??_GCTCCarriedActionUseAbility@@UAEPAXI@Z

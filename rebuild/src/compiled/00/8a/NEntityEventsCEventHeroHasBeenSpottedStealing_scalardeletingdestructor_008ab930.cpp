@@ -35,7 +35,11 @@ public:
     CIntelligentPointer<CThing> PSpotter;                  // +0x10
 };
 }   // namespace NEntityEvents
+// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXPAVCThing@@0@Z that 4 landed rows
+//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+namespace {
 void* MakeOne(CThing* a, CThing* b)
 {
     return new NEntityEvents::CEventHeroHasBeenSpottedStealing(a, b);
+}
 }

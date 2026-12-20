@@ -2,7 +2,10 @@
 // through the virtual (scalar deleting) dtor frees it.
 #include <cstdio>
 #include "engine/NUISystem_CComponent.h"
-void* MakeOne();
+// LF7 (LF7_MAKEONE_2): the row's MakeOne is file-local now (anonymous namespace; it was the external ?MakeOne@@YAPAXXZ that 204
+//   rows defined strongly), so this test builds the object with its own TU-local copy of the same construction (same header and
+//   opt-ins as the row); the class's vtable and deleting destructor come from the header (pick-any COMDATs).
+static void* MakeOne() { return new NUISystem::CActionParam; }
 int main()
 {
     NUISystem::CActionParam* p = static_cast<NUISystem::CActionParam*>(MakeOne());

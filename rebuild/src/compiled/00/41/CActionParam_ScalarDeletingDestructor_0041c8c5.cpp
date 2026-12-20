@@ -12,7 +12,11 @@
 
 // VC7.1 emits a class's vftable (and the deleting destructor it references) in a translation unit that constructs the object; this
 // helper is that construction, nothing more.
+// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 (19 after LF5_MAKEONE_1) landed rows
+//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+namespace {
 void* MakeOne()
 {
     return new NUISystem::CActionParamULONG(0);
+}
 }

@@ -12,7 +12,11 @@
 // MakeOne: Fidelity: scaffolding, not retail -- the construction that makes VC7.1 emit the vtable and its deleting destructor (as at HEAD).
 #define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
 #include "engine/CCodaObjectBase.h"
+// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 (19 after LF5_MAKEONE_1) landed rows
+//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+namespace {
 void* MakeOne()
 {
     return new CCodaObjectBase;
+}
 }

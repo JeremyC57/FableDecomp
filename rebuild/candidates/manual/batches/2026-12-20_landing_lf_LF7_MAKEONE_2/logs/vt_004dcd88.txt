@@ -1,0 +1,10 @@
+004dcd88.obj ??_7CTCCarriedActionUseRead@@6B@ retail 01240834 slots 28 BAD notes 0
+  0 OK 004dcd88 ??_ECTCCarriedActionUseRead@@UAEPAXI@Z ??_G bytes EQ (28)
+  1 BAD 007e1e00 ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z want ?OnSerialise@CTCCarriedActionUseRead@@MAEXAAVCPersistContext@@_N@Z
+  4 BAD 007e1df0 ?OnCreate@CTCBase@@UAEXXZ want ?OnCreate@CTCCarriedActionUseRead@@UAEXXZ
+  6 BAD 007eac70 ?OnInitialActivate@CTCBase@@UAEXXZ want ?OnInitialActivate@CTCActionUseBase@@UAEXXZ
+  21 BAD 004dac79 ?GetInterfaceType@CTCCarriedActionUseRead@@UBE?AW4ETCInterfaceType@@XZ want ?GetInterfaceType@CTCCarriedActionUseBase@@UBE?AW4ETCInterfaceType@@XZ
+  23 BAD 004db396 ?IsComponentSerialisable@CTCBase@@UBE_NXZ want ?IsComponentSerialisable@CTCCarriedActionUseRead@@UBE_NXZ
+  RETAIL_LONGER next dword 007e1eb0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 28, 28 emitted (our table is short)
+GATE2 BAD

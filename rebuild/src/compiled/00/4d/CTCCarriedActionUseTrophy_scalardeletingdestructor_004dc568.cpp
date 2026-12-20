@@ -32,7 +32,11 @@ public:
     CTCCarriedActionUseWallMount PTCCarriedActionUseWallMount;          // +0x14 (Ego_r.pdb; its implicit dtor runs ~CTCActionUseBase first)
 };
 
+// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
+//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+namespace {
 void* MakeOne(CThing& thing)
 {
     return new CTCCarriedActionUseTrophy(thing);
+}
 }

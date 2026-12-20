@@ -3,7 +3,10 @@
 #include <cstdio>
 #define FABLE_RETAIL_CACTIONPARAMFLOAT_INLINE_DTOR
 #include "engine/NUISystem_CActionParamFloat.h"
-void* MakeOne();
+// LF7 (LF7_MAKEONE_2): the row's MakeOne is file-local now (anonymous namespace; it was the external ?MakeOne@@YAPAXXZ that 204
+//   rows defined strongly), so this test builds the object with its own TU-local copy of the same construction (same header and
+//   opt-ins as the row); the class's vtable and deleting destructor come from the header (pick-any COMDATs).
+static void* MakeOne() { return new NUISystem::CActionParamFloat(0.0f); }
 int main()
 {
     NUISystem::CActionParamFloat* p = static_cast<NUISystem::CActionParamFloat*>(MakeOne());

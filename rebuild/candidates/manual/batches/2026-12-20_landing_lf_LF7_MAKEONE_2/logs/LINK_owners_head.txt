@@ -1,0 +1,48 @@
+rc=145 LNK2005/LNK1169 lines=47
+0041c88f.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0041c500.obj
+0041c8c5.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0041c500.obj
+0047ce87.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0041c500.obj
+0047cebd.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0041c500.obj
+0047cef3.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0041c500.obj
+004dbfe8.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dc082.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dc0bb.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dc0f4.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dc12d.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dc166.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dc19f.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dc1d8.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dc211.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dc24a.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dc2a0.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dc2bc.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dc2f5.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dc32e.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dc367.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dc3a0.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dc3d9.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dc412.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dc44b.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dc484.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dc4bd.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dc4f6.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dc52f.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dc568.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dc5ab.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dc69e.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dc805.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dc953.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dcb79.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dcc0b.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dcc44.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dcc7d.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dcd88.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dce88.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+004dcf8b.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+0054a480.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0041c500.obj
+007f5620.obj : error LNK2005: "void * __cdecl MakeOne(class CThing &)" (?MakeOne@@YAPAXAAVCThing@@@Z) already defined in 004dbfaf.obj
+008ab810.obj : error LNK2005: "void * __cdecl MakeOne(class CThing *,class CThing *)" (?MakeOne@@YAPAXPAVCThing@@0@Z) already defined in 00669360.obj
+008ab8a0.obj : error LNK2005: "void * __cdecl MakeOne(class CThing *,class CThing *)" (?MakeOne@@YAPAXPAVCThing@@0@Z) already defined in 00669360.obj
+008ab930.obj : error LNK2005: "void * __cdecl MakeOne(class CThing *,class CThing *)" (?MakeOne@@YAPAXPAVCThing@@0@Z) already defined in 00669360.obj
+00c3c840.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0041c500.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_lf_LF7_MAKEONE_2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

@@ -1,0 +1,5 @@
+0054a480.obj ??_7CActionParam@NUISystem@@6B@ retail 0122f83c slots 1 BAD notes 1
+  0 BAD 0041c88f ??_ECActionParam@NUISystem@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+0054a480.obj ??_7CActionParamFloat@NUISystem@@6B@ retail 01248cd0 slots 1 OK notes 0
+  0 OK 0054a480 ??_ECActionParamFloat@NUISystem@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 BAD
