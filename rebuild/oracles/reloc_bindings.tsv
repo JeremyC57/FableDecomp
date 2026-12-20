@@ -4084,7 +4084,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ?Update@CSplinePosParamData@NParticleEngine@@QAEXPAUCParticleUpdateParameters@2@PAUCCardinalSpline@2@@Z	00b20ba0	00b215a0
 ??$GFInterpolateArray@K@NParticleEngine@@YI?AV?$CArray@K@@ABV1@0MABK@Z	00b22f30	00b217d0
 ?DeleteData@?$CCountedPointer@VCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@@SIXPAX@Z	00b230e0	00b23170
-?Destroy_00b231e0@@YIXPAX@Z	00b231e0	00b23240
 ??_7CIEngine@@6B@	012a0d24	00b23750
 ?g_envHost_b23b90@@3PAUCEnvHost@@A	01436e48	00b23b90
 ?g_pScreenEffectState_01436e40@@3PAUSScreenEffectState_01436e40@@A	01436e40	00b23ec0
@@ -46268,3 +46267,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?RemoveHeadI@CBaseList@@IAEPAXXZ	00cb1900	00cb1030
 ?RemoveI@CBaseList@@IAEPAXPAU__POSITION@@@Z	00cb13f0	00cb13f0
 ?DeleteData@?$CCountedPointer@$$CBVCIPhysicsFacesSegmentBase@@@@SIXPAX@Z	00a6dd80	00a6dd80
+?DeleteData@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@SIXPAX@Z	00b231e0	00b231e0

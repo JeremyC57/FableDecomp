@@ -1,0 +1,3 @@
+?DeleteSplineRandomOffsetData@@YIXPAUCSplineRandomOffsetData@@@Z	00b231e0
+?Destroy_00b231e0@@YIXPAX@Z	00b231e0
+?Reset@CCountedPointer_00b231e0@@QAEXPAX@Z	00b23240

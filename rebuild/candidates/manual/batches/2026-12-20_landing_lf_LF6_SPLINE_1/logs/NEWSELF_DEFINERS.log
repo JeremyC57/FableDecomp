@@ -1,0 +1,6 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 23156 landed candidate objects
+orphan check: symbol cache 23152 hits, 4 compiled ($S/orphan_cache)
+  ??1CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?DeleteData@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@SIXPAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Reset@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@QAEXPAVCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@Z: 4 landed objects define or reference it, 4 not cleared

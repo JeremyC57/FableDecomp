@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00b23240   RELOCATION_MATCH PASS   Reset
+
+WINS: 1
+  00b23240 RELOCATION_MATCH CCountedPointer<NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData>::?Reset@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@QAEXPAVCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@Z

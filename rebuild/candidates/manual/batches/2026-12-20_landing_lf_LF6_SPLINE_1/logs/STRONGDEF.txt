@@ -1,0 +1,5 @@
+SAME	0x00B231E0 new self (pickany) v 0x00B22670 (pickany): ?DeleteData@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@SIXPAX@Z [comdat_cmp IDENTICAL]
+SAME	0x00B23240 new self (pickany) v 0x00B22670 (pickany): ?Reset@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@QAEXPAVCSplineRandomOffset [comdat_cmp IDENTICAL]
+SAME	0x00B22EE0 selection 1 -> 2 (pickany) v 0x00B22670 (pickany): ??1CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00B22EE0 selection 1 -> 2 (pickany) v 0x00B23110 (pickany): ??1CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00B22EE0 selection 1 -> 2 (pickany) v 0x00B231E0 (pickany): ??1CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@XZ [comdat_cmp IDENTICAL]

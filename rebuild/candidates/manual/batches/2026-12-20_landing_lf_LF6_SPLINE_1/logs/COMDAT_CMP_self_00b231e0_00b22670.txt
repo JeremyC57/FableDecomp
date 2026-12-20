@@ -1,0 +1,11 @@
+selection	2	2	same
+size	82	82	same
+value	0	0	same
+bytes	63bc6b126dc3bcdf35b4df2cc107e6d7544b12c2	63bc6b126dc3bcdf35b4df2cc107e6d7544b12c2	same
+relocs	5	5	same
+  reloc	+10	type 20	_free
+  reloc	+20	type 20	_free
+  reloc	+30	type 20	_free
+  reloc	+40	type 20	_free
+  reloc	+49	type 20	??3@YAXPAX@Z
+IDENTICAL

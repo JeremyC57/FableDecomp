@@ -1,0 +1,10 @@
+selection	2	2	same
+size	69	69	same
+value	0	0	same
+bytes	985a5648436c081f7d782c1c1654945e879bf136	985a5648436c081f7d782c1c1654945e879bf136	same
+relocs	4	4	same
+  reloc	+c	type 20	_free
+  reloc	+1c	type 20	_free
+  reloc	+2c	type 20	_free
+  reloc	+3c	type 20	_free
+IDENTICAL

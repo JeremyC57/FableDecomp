@@ -20620,8 +20620,8 @@ address	symbol	status	leaf_given
 00b22eb0	??_GCBufferOwner_00b22eb0@@QAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_CBufferOwner_00b22eb0
 00b230c0	?CPSCSplineBase_scalar_deleting_destructor@@YIPAXPAUCPSCSplineBase@@HI@Z	RELOCATION_MATCH	`scalar deleting destructor'
 00b23170	?Reset@?$CCountedPointer@VCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@@QAEXPAVCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@@QAEXPAVCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@Z
-00b231e0	?DeleteSplineRandomOffsetData@@YIXPAUCSplineRandomOffsetData@@@Z	RELOCATION_MATCH	DeleteSplineRandomOffsetData
-00b23240	?Reset@CCountedPointer_00b231e0@@QAEXPAX@Z	RELOCATION_MATCH	Reset
+00b231e0	?DeleteData@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@SIXPAX@Z
+00b23240	?Reset@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@QAEXPAVCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@QAEXPAVCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@Z
 00b232d0	?Initialise@CIEngine@@UAE_NABVCEngineInit@@@Z	RELOCATION_MATCH	?Initialise@CIEngine@@UAE_NABVCEngineInit@@@Z
 00b232e0	?Release@CIEngine@@UAEXXZ	MATCH	?Release@CIEngine@@UAEXXZ
 00b232f0	?SetEnvironmentalEffectsAlwaysUpdate@CIEngine@@UAEX_N@Z	MATCH	?SetEnvironmentalEffectsAlwaysUpdate@CIEngine@@UAEX_N@Z

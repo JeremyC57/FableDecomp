@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00b231e0	split_unknown	->	agree_pdb	1	?DeleteData@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@SIXPAX@Z
+MOVE	00b23240	split_fixable	->	agree_pdb	1	?Reset@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@QAEXPAVCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

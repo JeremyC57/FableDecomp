@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00b22ee0   RELOCATION_MATCH PASS   ~CSplineRandomOffsetData
+00b231e0   RELOCATION_MATCH PASS   DeleteData
+
+WINS: 2
+  00b22ee0 RELOCATION_MATCH NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData::??1CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@XZ
+  00b231e0 RELOCATION_MATCH _global::?DeleteData@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@SIXPAX@Z

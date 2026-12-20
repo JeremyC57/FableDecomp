@@ -1,0 +1,4 @@
+00b231e0	??1CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@XZ	listed: unbooked, unreached
+00b231e0	??_GCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEPAXI@Z	listed: unbooked, unreached
+00b23240	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	listed: unbooked, unreached
+00b23240	?ReleaseData@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@QAEXXZ	listed: unbooked, unreached
