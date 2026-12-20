@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+00578c2a.obj : error LNK2005: "public: void __thiscall CCPtr::ShareData(void *,long *)" (?ShareData@CCPtr@@QAEXPAXPAJ@Z) already defined in 0042943a.obj
+005c053d.obj : error LNK2005: "public: void __thiscall CCPtr::ShareData(void *,long *)" (?ShareData@CCPtr@@QAEXPAXPAJ@Z) already defined in 0042943a.obj
+005c058f.obj : error LNK2005: "public: void __thiscall CCPtr::ShareData(void *,long *)" (?ShareData@CCPtr@@QAEXPAXPAJ@Z) already defined in 0042943a.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_lf_LF11_SHAREDATA_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

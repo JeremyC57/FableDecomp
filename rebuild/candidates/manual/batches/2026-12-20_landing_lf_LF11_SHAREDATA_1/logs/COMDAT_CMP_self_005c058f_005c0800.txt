@@ -1,0 +1,7 @@
+selection	2	2	same
+size	38	38	same
+value	0	0	same
+bytes	1c2e20bd2fe70b184dba844b3e5d1a7c9d3bfcd1	1c2e20bd2fe70b184dba844b3e5d1a7c9d3bfcd1	same
+relocs	1	1	same
+  reloc	+e	type 20	?ReleaseData@?$CCountedPointer@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@QAEXXZ
+IDENTICAL

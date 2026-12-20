@@ -287,7 +287,7 @@ address	symbol	status	leaf_given
 0042913a	?ShareData@?$CCountedPointer@VCTexture@@@@QAEXPAVCTexture@@PAVCCPPointerInfo@@@Z	RELOCATION_MATCH	?ShareData@?$CCountedPointer@VCTexture@@@@QAEXPAVCTexture@@PAVCCPPointerInfo@@@Z
 004292c0	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	MATCH	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
 00429418	??$__find@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@PAVCComponent@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@0@U10@0ABQAVCComponent@NUISystem@@ABUinput_iterator_tag@0@@Z	MATCH	__find
-0042943a	?ShareData@CCPtr@@QAEXPAXPAJ@Z	RELOCATION_MATCH	ShareData
+0042943a	?ShareData@?$CCountedPointer@VCMesh@NUISystem@@@@QAEXPAVCMesh@NUISystem@@PAVCCPPointerInfo@@@Z	RELOCATION_MATCH	?ShareData@?$CCountedPointer@VCMesh@NUISystem@@@@QAEXPAVCMesh@NUISystem@@PAVCCPPointerInfo@@@Z
 004294ac	??$__find@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@PAVCComponent@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@0@U10@0ABQAVCComponent@NUISystem@@ABUinput_iterator_tag@0@@Z	MATCH	__find
 004294d1	??0CClass_004294d1@@QAE@ABUCAllocator@@@Z	RELOCATION_MATCH	??0CClass_004294d1@@QAE@ABUCAllocator@@@Z
 0042982f	?Override_0042992b@CMulti_0042992b@@W3AEXXZ	RELOCATION_MATCH	Override_0042992b
@@ -5103,7 +5103,7 @@ address	symbol	status	leaf_given
 00578797	?Transfer@CHeroStatsBlock_00578797@@QAEXAAVCPersistContext@@J@Z	RELOCATION_MATCH	Transfer
 00578bde	?allocate@CRetailAllocator_12@@QAEPAUelement@1@KPBX@Z	RELOCATION_MATCH	allocate
 00578c0f	?_Fill_SoundEntry@@YIXPAUSoundEntry@@0ABU1@@Z	MATCH	??0?$pair@
-00578c2a	?ShareData@CCPtr@@QAEXPAXPAJ@Z	RELOCATION_MATCH	ShareData
+00578c2a	?ShareData@?$CCountedPointer@VCComponentContainer@NUISystem@@@@QAEXPAVCComponentContainer@NUISystem@@PAVCCPPointerInfo@@@Z	RELOCATION_MATCH	?ShareData@?$CCountedPointer@VCComponentContainer@NUISystem@@@@QAEXPAVCComponentContainer@NUISystem@@PAVCCPPointerInfo@@@Z
 00578c50	??$__copy@PAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@H@std@@YIPAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z	MATCH	??$__copy
 00578c8d	??$__uninitialized_fill_n@PAUExperienceSpendInfo@CTCInventoryExperience@@IU12@@std@@YIPAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@IABU12@ABU__false_type@0@@Z	MATCH	??$__uninitialized_fill_n
 00578ce6	?AddChildPrimitive@T@@QAEDXZ	MATCH	AddChildPrimitive
@@ -5714,8 +5714,8 @@ address	symbol	status	leaf_given
 005c024a	?AddCategory@CTCInventoryBase_Retail@@QAEXPAU1@JPAVCThing@@@Z	RELOCATION_MATCH	AddCategory
 005c0436	?allocate@?$allocator@VCItem@NInventory@@@std@@QAEPAVCItem@NInventory@@IPBX@Z	RELOCATION_MATCH	?allocate@?$allocator@VCItem@NInventory@@@std@@QAEPAVCItem@NInventory@@IPBX@Z
 005c04eb	?ShareData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXPAVCPerItemData@NInventory@@PAVCCPPointerInfo@@@Z	RELOCATION_MATCH	?ShareData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXPAVCPerItemData@NInventory@@PAVCCPPointerInfo@@@Z
-005c053d	?ShareData@CCPtr@@QAEXPAXPAJ@Z	RELOCATION_MATCH	ShareData
-005c058f	?ShareData@CCPtr@@QAEXPAXPAJ@Z	RELOCATION_MATCH	ShareData
+005c053d	?ShareData@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@QAEXPAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@PAVCCPPointerInfo@@@Z	RELOCATION_MATCH	?ShareData@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@QAEXPAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@PAVCCPPointerInfo@@@Z
+005c058f	?ShareData@?$CCountedPointer@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@QAEXPAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@PAVCCPPointerInfo@@@Z	RELOCATION_MATCH	?ShareData@?$CCountedPointer@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@QAEXPAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@PAVCCPPointerInfo@@@Z
 005c0754	??_GCEventReceivedItemInInventory@NEntityEvents@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEventReceivedItemInInventory@NEntityEvents@@UAEPAXI@Z
 005c0923	?Size@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEJXZ	MATCH	?Size@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEJXZ
 005c0932	??0?$_Vector_base@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@IABV?$allocator@VCItem@NInventory@@@1@@Z	RELOCATION_MATCH	??0?$_Vector_base@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@IABV?$allocator@VCItem@NInventory@@@1@@Z

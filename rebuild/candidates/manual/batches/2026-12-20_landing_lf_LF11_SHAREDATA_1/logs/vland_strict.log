@@ -1,0 +1,11 @@
+addr       parity           behav  name
+0042943a   RELOCATION_MATCH PASS   ShareData
+00578c2a   RELOCATION_MATCH PASS   ShareData
+005c053d   RELOCATION_MATCH PASS   ShareData
+005c058f   RELOCATION_MATCH PASS   ShareData
+
+WINS: 4
+  0042943a RELOCATION_MATCH CCountedPointer<NUISystem::CAction>::?ShareData@?$CCountedPointer@VCMesh@NUISystem@@@@QAEXPAVCMesh@NUISystem@@PAVCCPPointerInfo@@@Z
+  00578c2a RELOCATION_MATCH CCountedPointer<NUISystem::CAction>::?ShareData@?$CCountedPointer@VCComponentContainer@NUISystem@@@@QAEXPAVCComponentContainer@NUISystem@@PAVCCPPointerInfo@@@Z
+  005c053d RELOCATION_MATCH CCountedPointer<NUISystem::CAction>::?ShareData@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@QAEXPAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@PAVCCPPointerInfo@@@Z
+  005c058f RELOCATION_MATCH CCountedPointer<NUISystem::CAction>::?ShareData@?$CCountedPointer@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@QAEXPAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@PAVCCPPointerInfo@@@Z

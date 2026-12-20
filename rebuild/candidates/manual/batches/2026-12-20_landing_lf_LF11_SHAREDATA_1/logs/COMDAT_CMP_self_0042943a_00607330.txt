@@ -1,0 +1,7 @@
+selection	2	2	same
+size	38	67	DIFF
+value	0	0	same
+bytes	1c2e20bd2fe70b184dba844b3e5d1a7c9d3bfcd1	d7ae9c9e5a70091dae8dc9f77e358f257177413d	DIFF
+relocs	1	1	DIFF
+  reloc	+e	type 20	?ReleaseData@?$CCountedPointer@VCMesh@NUISystem@@@@QAEXXZ
+DIFFERENT

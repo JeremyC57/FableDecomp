@@ -1,0 +1,6 @@
+SAME	0x0042943A new self (pickany) v 0x0041E6D3 (pickany): ?ShareData@?$CCountedPointer@VCMesh@NUISystem@@@@QAEXPAVCMesh@NUISystem@@PAVCCPPointerInfo@@@Z [comdat_cmp IDENTICAL]
+SAME	0x0042943A new self (pickany) v 0x0042A2B9 (pickany): ?ShareData@?$CCountedPointer@VCMesh@NUISystem@@@@QAEXPAVCMesh@NUISystem@@PAVCCPPointerInfo@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00578C2A new self (pickany) v 0x00570332 (pickany): ?ShareData@?$CCountedPointer@VCComponentContainer@NUISystem@@@@QAEXPAVCComponentContainer@NUISystem@@PAVCCPPoi [comdat_cmp IDENTICAL]
+SAME	0x00578C2A new self (pickany) v 0x00571280 (pickany): ?ShareData@?$CCountedPointer@VCComponentContainer@NUISystem@@@@QAEXPAVCComponentContainer@NUISystem@@PAVCCPPoi [comdat_cmp IDENTICAL]
+SAME	0x005C053D new self (pickany) v 0x005C07E4 (pickany): ?ShareData@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@QAEXPA [comdat_cmp IDENTICAL]
+SAME	0x005C058F new self (pickany) v 0x005C0800 (pickany): ?ShareData@?$CCountedPointer@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@QAEXPAV?$vector@ [comdat_cmp IDENTICAL]

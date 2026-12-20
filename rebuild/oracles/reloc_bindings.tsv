@@ -43557,10 +43557,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??$GetSubDef@VCHasNameDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHasNameDef@@@@@Z	007f4c90	007f4c80
 ??$GetSubDef@VCBoastingPodiumDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBoastingPodiumDef@@@@@Z	008148c0	00813b70
 ?Release@Part@@QAEXXZ	0099eae0	004af240
-?ReleaseCur_00429230@CCPtr@@QAEXXZ	00429230	0042943a
-?ReleaseCur_00578a8d@CCPtr@@QAEXXZ	00578a8d	00578c2a
-?ReleaseCur_005c0511@CCPtr@@QAEXXZ	005c0511	005c053d
-?ReleaseCur_005c0563@CCPtr@@QAEXXZ	005c0563	005c058f
 ?ReleaseData@?$CCountedPointer@VCCreatureActionBase@@@@QAEXXZ	0048afb0	005cc091
 ?Release_0042ac25@Part@@QAEXXZ	0042ac25	0042bec0
 ?Release_0056cf20@Part@@QAEXXZ	0056cf20	0056d6e0

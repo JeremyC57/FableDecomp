@@ -1,0 +1,11 @@
+moves 8 expected 8
+
+MOVE	00429230	split_fixable	->	agree_pdb	1	?ReleaseData@?$CCountedPointer@VCMesh@NUISystem@@@@QAEXXZ
+MOVE	0042943a	split_fixable	->	agree_pdb	1	?ShareData@?$CCountedPointer@VCMesh@NUISystem@@@@QAEXPAVCMesh@NUISystem@@PAVCCPPointerInfo@@@Z
+MOVE	00578a8d	split_fixable	->	agree_pdb	1	?ReleaseData@?$CCountedPointer@VCComponentContainer@NUISystem@@@@QAEXXZ
+MOVE	00578c2a	split_fixable	->	agree_pdb	1	?ShareData@?$CCountedPointer@VCComponentContainer@NUISystem@@@@QAEXPAVCComponentContainer@NUISystem@@PAVCCPPointerInfo@@@Z
+MOVE	005c0511	split_fixable	->	agree_pdb	1	?ReleaseData@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@QAEXXZ
+MOVE	005c053d	split_fixable	->	agree_pdb	1	?ShareData@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@QAEXPAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@PAVCCPPointerInfo@@@Z
+MOVE	005c0563	split_fixable	->	agree_pdb	1	?ReleaseData@?$CCountedPointer@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@QAEXXZ
+MOVE	005c058f	split_fixable	->	agree_pdb	1	?ShareData@?$CCountedPointer@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@QAEXPAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@PAVCCPPointerInfo@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

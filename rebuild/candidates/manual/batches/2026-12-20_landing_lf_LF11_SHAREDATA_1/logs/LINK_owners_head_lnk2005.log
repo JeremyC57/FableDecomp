@@ -1,0 +1,3 @@
+00578c2a.obj : error LNK2005: "public: void __thiscall CCPtr::ShareData(void *,long *)" (?ShareData@CCPtr@@QAEXPAXPAJ@Z) already defined in 0042943a.obj
+005c053d.obj : error LNK2005: "public: void __thiscall CCPtr::ShareData(void *,long *)" (?ShareData@CCPtr@@QAEXPAXPAJ@Z) already defined in 0042943a.obj
+005c058f.obj : error LNK2005: "public: void __thiscall CCPtr::ShareData(void *,long *)" (?ShareData@CCPtr@@QAEXPAXPAJ@Z) already defined in 0042943a.obj
