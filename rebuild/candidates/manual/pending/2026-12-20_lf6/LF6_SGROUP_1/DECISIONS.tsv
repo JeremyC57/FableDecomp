@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+008302c0	?IsStateGroupPresentAndEnabled@CThingAICreature@@QBE_NABVCCharString@@@Z	pdb	Ego_r.pdb 0x005370E0 + FableWin.pdb 0x01D763A0 ?IsStateGroupPresentAndEnabled@CThingAICreature@@QBE_NABVCCharString@@@Z, the landed row's self (LF5_AISTATE_1, 5a99c1f9a5)	C

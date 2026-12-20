@@ -1,0 +1,2 @@
+old	new	address	note
+?IsInScriptGroup@CThingAICreature@@QBE_NABVCCharString@@@Z	?IsStateGroupPresentAndEnabled@CThingAICreature@@QBE_NABVCCharString@@@Z	008508b0	the call / reference to 0x008302C0 (respell_batch)

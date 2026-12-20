@@ -1,0 +1,24 @@
+diff --git a/rebuild/src/compiled/00/85/CContextSensitiveItemDef_TargetCreatureLikelyToReactToDeed_008508b0.cpp b/rebuild/src/compiled/00/85/CContextSensitiveItemDef_TargetCreatureLikelyToReactToDeed_008508b0.cpp
+index d5dbbdf63e..d0003cb61f 100644
+--- a/rebuild/src/compiled/00/85/CContextSensitiveItemDef_TargetCreatureLikelyToReactToDeed_008508b0.cpp
++++ b/rebuild/src/compiled/00/85/CContextSensitiveItemDef_TargetCreatureLikelyToReactToDeed_008508b0.cpp
+@@ -78,7 +78,9 @@ public:
+ class CThingPlayerCreature : public CThing {};
+ class CThingAICreature : public CThing {
+ public:
+-    bool IsInScriptGroup(const CCharString& group) const;   // 0x008302C0
++    // Link-first (LF6, 2026-12-20, lead from LF5_AISTATE_1): 0x008302C0 is Ego_r.pdb 0x005370E0 + FableWin.pdb 0x01D763A0
++    // ?IsStateGroupPresentAndEnabled@CThingAICreature@@QBE_NABVCCharString@@@Z (the landed row's self); was the made-up IsInScriptGroup.
++    bool IsStateGroupPresentAndEnabled(const CCharString& group) const;   // 0x008302C0
+ };
+ class CContextSensitiveItemDef { public:
+     unsigned char _pad00[0x28];
+@@ -104,7 +106,7 @@ bool CContextSensitiveItemDef::TargetCreatureLikelyToReactToDeed(const CThingPla
+     if ((target->GetInterface(&c1f, 0x1f) && (c1f->Flag18 || !reinterpret_cast<const CTCScriptedControl*>(c1f)->IsActionListEmpty()) && c1f->Level1C >= 4) ||
+         (target->GetInterface(&c4f, 0x4f) && !c4f->ReactsToDeed[deed]))
+         return false;
+-    if (!target->IsInScriptGroup("SG_DEED_REACTION_ROOT"))
++    if (!target->IsStateGroupPresentAndEnabled("SG_DEED_REACTION_ROOT"))
+         return false;
+     const CTCHeroOpinionDeedLog* c51 = 0;
+     player->GetInterface(&c51, 0x51);

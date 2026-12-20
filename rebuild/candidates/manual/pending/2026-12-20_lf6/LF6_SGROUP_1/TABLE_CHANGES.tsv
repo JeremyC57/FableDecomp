@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?IsInScriptGroup@CThingAICreature@@QBE_NABVCCharString@@@Z	008302c0	008508b0	respell_batch LF6_SGROUP_1: every binder of this spelling is respelt (008508b0)
