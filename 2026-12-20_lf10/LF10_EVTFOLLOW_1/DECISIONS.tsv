@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+005be028	?OnItemAdded@CTCInventoryBase@NInventory@@MAEXJ_N0@Z	pdb	self unchanged (?OnItemAdded@CTCInventoryBase@NInventory@@MAEXJ_N0@Z); event vtable 0x01253C8C (RTTI .?AVCEventReceivedItemInInventory@NEntityEvents@@)	A
+0087cb10	?FrameUpdate@CCreatureAction_InterruptableMidAttackAutoTurn@@UAEXXZ	pdb	self unchanged (?FrameUpdate@CCreatureAction_InterruptableMidAttackAutoTurn@@UAEXXZ); event vtable 0x01277874 (RTTI .?AVCEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@)	A

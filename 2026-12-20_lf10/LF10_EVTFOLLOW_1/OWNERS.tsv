@@ -1,0 +1,3 @@
+address	leaf
+005be028	?OnItemAdded@CTCInventoryBase@NInventory@@MAEXJ_N0@Z
+0087cb10	?FrameUpdate@CCreatureAction_InterruptableMidAttackAutoTurn@@UAEXXZ

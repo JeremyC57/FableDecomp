@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+005be028	?OnItemAdded@CTCInventoryBase@NInventory@@MAEXJ_N0@Z	?OnItemAdded@CTCInventoryBase@NInventory@@MAEXJ_N0@Z	??_7CEventReceivedItemInInventory@NEntityEvents@@6B@	??_7CEventReceivedItemInInventory@NEntityEvents@@6B@
+0087cb10	?FrameUpdate@CCreatureAction_InterruptableMidAttackAutoTurn@@UAEXXZ	?FrameUpdate@CCreatureAction_InterruptableMidAttackAutoTurn@@UAEXXZ	??_7CEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@6B@	??_7CEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@6B@
