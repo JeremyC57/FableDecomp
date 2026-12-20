@@ -1,0 +1,10 @@
+action	symbol	target	witness	note
+delete	?Erase@CRetailTree_erase00534c60@@QAEXPAUnode@1@@Z	00534c60	00535650	respell_batch LF15_RTREEDTOR_2: every binder of this spelling is respelt (00535650,00535790)
+delete	?Erase@CRetailTree_erase00623560@@QAEXPAUnode@1@@Z	00623560	006241a0	respell_batch LF15_RTREEDTOR_2: every binder of this spelling is respelt (006241a0,00624560)
+delete	?Erase@CRetailTree_erase006efc70@@QAEXPAUnode@1@@Z	006efc70	006f1a90	respell_batch LF15_RTREEDTOR_2: every binder of this spelling is respelt (006f1a90,006f23e0)
+add	??1?$_Rb_tree@PAVCComponent@NUISystem@@PAV12@U?$_Identity@PAVCComponent@NUISystem@@@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@PAVCComponent@NUISystem@@@4@@std@@QAE@XZ	00535650	00535650	respell_batch LF15_RTREEDTOR_2: the PDB spelling, bound by 00535650
+add	??1?$set@PAVCComponent@NUISystem@@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@PAVCComponent@NUISystem@@@4@@std@@QAE@XZ	00535790	00535790	respell_batch LF15_RTREEDTOR_2: the PDB spelling, bound by 00535790
+add	??1?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE@XZ	006241a0	006241a0	respell_batch LF15_RTREEDTOR_2: the PDB spelling, bound by 006241a0
+add	??1?$map@PAVCThing@@PAVCComponent@NUISystem@@U?$less@PAVCThing@@@std@@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE@XZ	00624560	00624560	respell_batch LF15_RTREEDTOR_2: the PDB spelling, bound by 00624560
+add	??1?$_Rb_tree@_KU?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Select1st@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@std@@QAE@XZ	006f1a90	006f1a90	respell_batch LF15_RTREEDTOR_2: the PDB spelling, bound by 006f1a90
+add	??1?$map@_KPAVCThingCreatureBase@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@3@@std@@QAE@XZ	006f23e0	006f23e0	respell_batch LF15_RTREEDTOR_2: the PDB spelling, bound by 006f23e0
