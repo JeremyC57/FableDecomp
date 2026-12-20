@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00c09be0   MATCH            PASS   Find
+00c09c00   MATCH            PASS   Remove
+
+WINS: 2
+  00c09be0 MATCH CTCCreatureNavigation::?Find@?$PKCTRList@UCListItem@@@@UAEPAUCListItem@@PBU2@@Z
+  00c09c00 MATCH CTCCreatureNavigation::?Remove@?$PKCTRList@UCListItem@@@@UAEXPAUCListItem@@@Z

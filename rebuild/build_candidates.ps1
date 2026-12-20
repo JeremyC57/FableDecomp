@@ -416882,6 +416882,13 @@ $catalog = @(
         TestSource = '00/7a/CTCWillEnflame_FrameUpdate_007a4660_test.cpp'
         PassPattern = '007a4660_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00c09de0'
+        Module = 'PKCTRList<CListItem>'
+        Source = '00/c0/PKCTRListCListItem_PKCTRList_00c09de0.cpp'
+        TestSource = '00/c0/PKCTRListCListItem_PKCTRList_00c09de0_test.cpp'
+        PassPattern = '00c09de0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

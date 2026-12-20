@@ -1,0 +1,11 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: 669 landed candidate objects
+orphan check: symbol cache 669 hits, 0 compiled ($S/orphan_cache)
+  ??0?$PKCTRList@UCListItem@@@@QAE@PAVPKCContainer_00c17b70@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCTRList@UCListItem@@@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$PKCTRList@UCListItem@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add@?$PKCTRList@UCListItem@@@@UAEXPAUCListItem@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find@?$PKCTRList@UCListItem@@@@UAEPAUCListItem@@PBU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToArray@?$PKCTRList@UCListItem@@@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToTree@?$PKCTRList@UCListItem@@@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Remove@?$PKCTRList@UCListItem@@@@UAEXPAUCListItem@@@Z: 0 landed objects define or reference it, 0 not cleared

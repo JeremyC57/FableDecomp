@@ -22092,10 +22092,10 @@ address	symbol	status	leaf_given
 00c09890	??_GCVtable_012b1ab0@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
 00c098f0	??1CScopedObjectPointer@@QAE@XZ	MATCH	??1CScopedObjectPointer
 00c09b40	??_GCVtable_012b1aa8@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
-00c09bc0	?Run@T@@QAEXXZ	MATCH	sub_00c09bc0
-00c09bd0	?Run@T@@QAEXXZ	MATCH	sub_00c09bd0
-00c09be0	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z	MATCH	IsNewDestinationGoingToResetNavigation
-00c09c00	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z	MATCH	IsNewDestinationGoingToResetNavigation
+00c09bc0	?MorphToArray@?$PKCTRList@UCListItem@@@@UAEXXZ	MATCH	?MorphToArray@?$PKCTRList@UCListItem@@@@UAEXXZ
+00c09bd0	?MorphToTree@?$PKCTRList@UCListItem@@@@UAEXXZ	MATCH	?MorphToTree@?$PKCTRList@UCListItem@@@@UAEXXZ
+00c09be0	?Find@?$PKCTRList@UCListItem@@@@UAEPAUCListItem@@PBU2@@Z	MATCH	?Find@?$PKCTRList@UCListItem@@@@UAEPAUCListItem@@PBU2@@Z
+00c09c00	?Remove@?$PKCTRList@UCListItem@@@@UAEXPAUCListItem@@@Z	MATCH	?Remove@?$PKCTRList@UCListItem@@@@UAEXPAUCListItem@@@Z
 00c09c90	?TransferAllFrom_CItemCollectionOwner_00c09c90@CItemCollectionOwner_00c09c90@@QAEXPAUCItemSource@@@Z	MATCH	TransferAllFrom_CItemCollectionOwner_00c09c90
 00c09e40	?Run@T@@QAEXXZ	MATCH	sub_00c09e40
 00c09e50	?Run@T@@QAEXXZ	MATCH	sub_00c09e50
@@ -31575,3 +31575,7 @@ address	symbol	status	leaf_given
 00457ae4	??1CSpecialAbilitiesTurncoatSpellDef@@UAE@XZ	RELOCATION_MATCH	??1CSpecialAbilitiesTurncoatSpellDef@@UAE@XZ
 00457e03	??1CSpecialAbilitiesSummonSpellDef@@UAE@XZ	RELOCATION_MATCH	??1CSpecialAbilitiesSummonSpellDef@@UAE@XZ
 00458476	??1CSoundDef@@UAE@XZ	RELOCATION_MATCH	??1CSoundDef@@UAE@XZ
+00c098b0	??1?$PKCTRList@UCListItem@@@@UAE@XZ	RELOCATION_MATCH	??1?$PKCTRList@UCListItem@@@@UAE@XZ
+00c09c20	?Add@?$PKCTRList@UCListItem@@@@UAEXPAUCListItem@@@Z	RELOCATION_MATCH	?Add@?$PKCTRList@UCListItem@@@@UAEXPAUCListItem@@@Z
+00c09e00	??_G?$PKCTRList@UCListItem@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$PKCTRList@UCListItem@@@@UAEPAXI@Z
+00c09de0	??0?$PKCTRList@UCListItem@@@@QAE@PAVPKCContainer_00c17b70@@@Z	RELOCATION_MATCH	??0?$PKCTRList@UCListItem@@@@QAE@PAVPKCContainer_00c17b70@@@Z

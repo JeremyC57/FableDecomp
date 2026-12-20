@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00c09de0   RELOCATION_MATCH PASS   PKCTRList
+00c098b0   RELOCATION_MATCH PASS   ~PKCTRList
+00c09bc0   MATCH            PASS   MorphToArray
+00c09bd0   MATCH            PASS   MorphToTree
+00c09c20   MATCH            PASS   Add
+00c09e00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 6
+  00c09de0 RELOCATION_MATCH PKCTRList<CListItem>::??0?$PKCTRList@UCListItem@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+  00c098b0 RELOCATION_MATCH _global::??1?$PKCTRList@UCListItem@@@@UAE@XZ
+  00c09bc0 MATCH _gapscan::?MorphToArray@?$PKCTRList@UCListItem@@@@UAEXXZ
+  00c09bd0 MATCH _gapscan::?MorphToTree@?$PKCTRList@UCListItem@@@@UAEXXZ
+  00c09c20 MATCH CVtable_012b1b78::?Add@?$PKCTRList@UCListItem@@@@UAEXPAUCListItem@@@Z
+  00c09e00 RELOCATION_MATCH CVtable_012b1bc0::??_G?$PKCTRList@UCListItem@@@@UAEPAXI@Z

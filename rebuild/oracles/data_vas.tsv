@@ -2853,6 +2853,7 @@ va	section	kind	evidence
 0x012B1B40	.rdata	bound	??_7CVtable_012b1b40@@6B@ (witness 00c08d20)
 0x012B1B70	.rdata	bound	??_7CParam_012b1b70@@6B@ (witness 00c091a0)
 0x012B1B78	.rdata	bound	??_7CInnerContainer_00c0a6d0@@6B@ (witness 00c0a6d0)
+0x012B1BC0	.rdata	bound	??_7?$PKCTRList@UCListItem@@@@6B@ (witness 00c09de0)
 0x012B1C40	.rdata	bound	??_7CVtable_012b1c40@@6B@ (witness 00c09f30)
 0x012B1C88	.rdata	bound	??_7CParam_012b1c88@@6B@ (witness 00c0a0a0)
 0x012B1C90	.rdata	bound	??_7CVtable_012b1c90@@6B@ (witness 00c0a100)

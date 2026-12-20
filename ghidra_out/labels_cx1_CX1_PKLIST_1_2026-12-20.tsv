@@ -1,0 +1,2 @@
+address	name	evidence
+00c09de0	PKCTRList<CListItem>::PKCTRList	CX1_PKLIST_1: stores the abstract vftable 0x012B1BC0 (its only code reference) and the container pointer (+4); libpk/PKCTRList.h explicit constructor; descriptive (libpk has no PDB / RTTI)

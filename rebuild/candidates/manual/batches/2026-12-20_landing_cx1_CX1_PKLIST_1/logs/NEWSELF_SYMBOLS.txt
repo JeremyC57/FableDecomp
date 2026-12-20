@@ -1,0 +1,8 @@
+??0?$PKCTRList@UCListItem@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+??1?$PKCTRList@UCListItem@@@@UAE@XZ
+??_G?$PKCTRList@UCListItem@@@@UAEPAXI@Z
+?Add@?$PKCTRList@UCListItem@@@@UAEXPAUCListItem@@@Z
+?Find@?$PKCTRList@UCListItem@@@@UAEPAUCListItem@@PBU2@@Z
+?MorphToArray@?$PKCTRList@UCListItem@@@@UAEXXZ
+?MorphToTree@?$PKCTRList@UCListItem@@@@UAEXXZ
+?Remove@?$PKCTRList@UCListItem@@@@UAEXPAUCListItem@@@Z

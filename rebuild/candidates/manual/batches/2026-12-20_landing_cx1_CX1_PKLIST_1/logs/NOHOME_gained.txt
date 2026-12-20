@@ -1,0 +1,8 @@
+00c09de0	??0CTypedListBase@@QAE@XZ	listed: unbooked, unreached
+00c09de0	??1CTypedListBase@@UAE@XZ	listed: unbooked, unreached
+00c09de0	??_GCTypedListBase@@UAEPAXI@Z	booked addr EQ (00c09890, unreached)
+00c098b0	??1CTypedListBase@@UAE@XZ	listed: unbooked, unreached
+00c098b0	??_GCTypedListBase@@UAEPAXI@Z	booked addr EQ (00c09890, reached)
+00c09e00	??0CTypedListBase@@QAE@XZ	listed: unbooked, unreached
+00c09e00	??1CTypedListBase@@UAE@XZ	listed: unbooked, unreached
+00c09e00	??_GCTypedListBase@@UAEPAXI@Z	booked addr EQ (00c09890, unreached)

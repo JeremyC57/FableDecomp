@@ -1,0 +1,12 @@
+moves 9 expected 9
+
+MOVE	00c098b0	split_unknown	->	agree_descriptive	1	??1?$PKCTRList@UCListItem@@@@UAE@XZ
+MOVE	00c09bc0	standin	->	agree_descriptive	1	?MorphToArray@?$PKCTRList@UCListItem@@@@UAEXXZ
+MOVE	00c09bd0	standin	->	agree_descriptive	1	?MorphToTree@?$PKCTRList@UCListItem@@@@UAEXXZ
+MOVE	00c09be0	standin	->	agree_descriptive	1	?Find@?$PKCTRList@UCListItem@@@@UAEPAUCListItem@@PBU2@@Z
+MOVE	00c09c00	standin	->	agree_descriptive	1	?Remove@?$PKCTRList@UCListItem@@@@UAEXPAUCListItem@@@Z
+MOVE	00c09c20	standin	->	agree_descriptive	1	?Add@?$PKCTRList@UCListItem@@@@UAEXPAUCListItem@@@Z
+MOVE	00c09de0	-	->	standin	1	??0?$PKCTRList@UCListItem@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+MOVE	00c09e00	standin	->	agree_descriptive	1	??_G?$PKCTRList@UCListItem@@@@UAEPAXI@Z
+MOVE	012b1bc0	-	->	agree_unverified	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0
