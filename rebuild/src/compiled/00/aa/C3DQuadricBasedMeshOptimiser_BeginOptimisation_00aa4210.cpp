@@ -1,5 +1,8 @@
 // C3DQuadricBasedMeshOptimiser::BeginOptimisation builds the mesh and applies its initial collapse costs.
 // Leaf: ?BeginOptimisation@C3DQuadricBasedMeshOptimiser@@QAE?AV?$CCountedPointer@VC3DOptimisedMeshBase@@@@AAVC3DMeshFile@@M@Z
+// Link-first group 2 (B3): the local is CCountedPointer<COptimisedMesh> (FableWin.pdb names the converting ctor to CCountedPointer<C3DOptimisedMeshBase>
+//   used by the return), so the Reset call spells the PDB Reset<COptimisedMesh> of row 0x00AA4460; DELETEDATA_DECL_ONLY: DeleteData has a strong home 0x00AA4310.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
 #define FABLE_RETAIL_QUADRIC_BEGIN_OPTIMISATION
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #define FABLE_RETAIL_CARRAY_ORIGINAL_USER_SPECIAL_MEMBERS_PASS22
@@ -51,8 +54,8 @@ C3DQuadricBasedMeshOptimiser::BeginOptimisation(C3DMeshFile& file, float quality
     params.UnsplitNormalWeight = 50.0f;
     params.HighPenalty = 1000000.0f;
     params.MaximumBonesPerVertex = 3;
-    CCountedPointer<C3DOptimisedMeshBase> mesh;
+    CCountedPointer<COptimisedMesh> mesh;
     mesh.Reset(new COptimisedMesh(file));
-    static_cast<COptimisedMesh*>(mesh.operator->())->Initialise(params);
+    mesh->Initialise(params);
     return mesh;
 }

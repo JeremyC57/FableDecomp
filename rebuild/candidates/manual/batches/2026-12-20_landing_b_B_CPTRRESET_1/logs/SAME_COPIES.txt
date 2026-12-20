@@ -1,0 +1,1 @@
+SAME	0x00AA4460 selection 1 -> 2 (pickany) v 0x00AA4210 (pickany): ?Reset@?$CCountedPointer@VCOptimisedMesh@QuadricOptimiserInternals@@@@QAEXPAVCOptimisedMesh@QuadricOptimiserIn [comdat_cmp IDENTICAL]

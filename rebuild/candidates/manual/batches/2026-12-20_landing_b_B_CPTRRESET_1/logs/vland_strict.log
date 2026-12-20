@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00aa4210   RELOCATION_MATCH PASS   BeginOptimisation
+00aa4460   RELOCATION_MATCH PASS   Reset
+
+WINS: 2
+  00aa4210 RELOCATION_MATCH C3DQuadricBasedMeshOptimiser::?BeginOptimisation@C3DQuadricBasedMeshOptimiser@@QAE?AV?$CCountedPointer@VC3DOptimisedMeshBase@@@@AAVC3DMeshFile@@M@Z
+  00aa4460 RELOCATION_MATCH CCountedPointer<QuadricOptimiserInternals::COptimisedMesh>::?Reset@?$CCountedPointer@VCOptimisedMesh@QuadricOptimiserInternals@@@@QAEXPAVCOptimisedMesh@QuadricOptimiserInternals@@@Z

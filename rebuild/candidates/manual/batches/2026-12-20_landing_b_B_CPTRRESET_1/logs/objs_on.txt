@@ -1,0 +1,1 @@
+$S/land_b_B_CPTRRESET_1/lv/00/aa/00aa4210/00aa4210.obj $S/land_b_B_CPTRRESET_1/lv/00/aa/00aa4460/00aa4460.obj

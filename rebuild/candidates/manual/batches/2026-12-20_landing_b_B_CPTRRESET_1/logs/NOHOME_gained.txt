@@ -1,0 +1,6 @@
+00aa4210	??$?0VCOptimisedMesh@QuadricOptimiserInternals@@@?$CCountedPointer@VC3DOptimisedMeshBase@@@@QAE@ABV?$CCountedPointer@VCOptimisedMesh@QuadricOptimiserInternals@@@@@Z	listed: unbooked, unreached
+00aa4210	??0?$CCountedPointer@VCOptimisedMesh@QuadricOptimiserInternals@@@@QAE@XZ	listed: unbooked, unreached
+00aa4210	??1?$CCountedPointer@VCOptimisedMesh@QuadricOptimiserInternals@@@@QAE@XZ	listed: unbooked, unreached
+00aa4210	??C?$CCountedPointer@VCOptimisedMesh@QuadricOptimiserInternals@@@@QBEPAVCOptimisedMesh@QuadricOptimiserInternals@@XZ	listed: unbooked, unreached
+00aa4210	?ReleaseData@?$CCountedPointer@VCOptimisedMesh@QuadricOptimiserInternals@@@@QAEXXZ	listed: unbooked, unreached
+00aa4460	?ReleaseData@?$CCountedPointer@VCOptimisedMesh@QuadricOptimiserInternals@@@@QAEXXZ	listed: unbooked, unreached

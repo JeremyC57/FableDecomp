@@ -1,0 +1,9 @@
+# leaf ?BeginOptimisation@C3DQuadricBasedMeshOptimiser@@QAE?AV?$CCountedPointer@VC3DOptimisedMeshBase@@@@AAVC3DMeshFile@@M@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VC3DOptimisedMeshBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VC3DOptimisedMeshBase@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VC3DOptimisedMeshBase@@@@QBEPAVC3DOptimisedMeshBase@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VC3DOptimisedMeshBase@@@@QAEXXZ
+EQ	EQ	00aa4310	a2	pickany	11	11	n	y	?DeleteData@?$CCountedPointer@VC3DOptimisedMeshBase@@@@SIXPAX@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VC3DOptimisedMeshBase@@@@QAE@XZ
+EQ	EQ	00aa4460	a	pickany	103	103	y	y	?Reset@?$CCountedPointer@VC3DOptimisedMeshBase@@@@QAEXPAVC3DOptimisedMeshBase@@@Z

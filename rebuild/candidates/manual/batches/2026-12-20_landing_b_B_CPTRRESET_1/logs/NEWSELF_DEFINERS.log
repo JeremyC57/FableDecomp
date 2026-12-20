@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 23192 landed candidate objects
+orphan check: symbol cache 23192 hits, 0 compiled ($S/orphan_cache)
+  ?Reset@?$CCountedPointer@VCOptimisedMesh@QuadricOptimiserInternals@@@@QAEXPAVCOptimisedMesh@QuadricOptimiserInternals@@@Z: 0 landed objects define or reference it, 0 not cleared

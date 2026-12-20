@@ -65,6 +65,9 @@ COptimisedMesh::COptimisedMesh(C3DMeshFile& file)
 }
 void COptimisedMesh::RemoveBones(const std::set<CCharString>&) { assert(false); }
 void COptimisedMesh::CopyTo(C3DMeshFile&) { assert(false); }
+// The row declares CCountedPointer<COptimisedMesh>::DeleteData only (its strong home is row 0x00AA4310, not linked here): the header's
+// body, instantiated for the test link.
+template void FABLE_FASTCALL CCountedPointer<COptimisedMesh>::DeleteData(void*);
 void COptimisedMesh::Initialise(const COptimisationParameters& p)
 {
     assert(!memcmp(&p.Scaling, &expectedQuality, sizeof(float)));
