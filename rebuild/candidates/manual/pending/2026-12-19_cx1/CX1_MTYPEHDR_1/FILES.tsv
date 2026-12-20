@@ -1,0 +1,3 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/include/engine/CDynamicOutputPin.h	aaae888fd7f8a74d773524610af0bc911edf74b8	50	stage/rebuild/include/engine/CDynamicOutputPin.h	replace	73f752482b050245e94dda06f9e71e134fecb86f
+rebuild/include/engine/CMediaType.h	e71a0ee6be042b34b639f369176441277a14d97f	35	stage/rebuild/include/engine/CMediaType.h	replace	6e8d5d82187f27d7a15b50dfa04e5dc8e4fa57fb
