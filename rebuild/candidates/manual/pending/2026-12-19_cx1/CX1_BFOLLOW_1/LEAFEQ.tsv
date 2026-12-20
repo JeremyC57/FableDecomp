@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+00461acd	??4CHitLocationDef@@QAEAAV0@ABV0@@Z	??4CHitLocationDef@@QAEAAV0@ABV0@@Z	?ShareData@CPhysicalPrimitivePointer@@QAEXPAUCPhysicalPrimitiveBase@@PAVCCPPointerInfo@@@Z	?ShareData@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXPAVCPhysicalPrimitiveBase@NHitLocations@@PAVCCPPointerInfo@@@Z
+009d58d0	?GetAsyncEntry@CBankFileAsync@@QAE?AV?$CCountedPointer@VCBankFileAsyncEntry@@@@K@Z	?GetAsyncEntry@CBankFileAsync@@QAE?AV?$CCountedPointer@VCBankFileAsyncEntry@@@@K@Z	?DeleteBankFileAsyncEntry@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCBankFileAsyncEntry@@@@SIXPAX@Z
+009d6100	?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AV?$CCountedPointer@VCBankFileAsyncData@@@@KKW4EThreadedFilePriority@@@Z	?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AV?$CCountedPointer@VCBankFileAsyncData@@@@KKW4EThreadedFilePriority@@@Z	?Destroy_009a42b0@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCBankFileAsyncData@@@@SIXPAX@Z

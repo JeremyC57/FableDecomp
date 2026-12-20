@@ -1,0 +1,6 @@
+address	leaf
+00461acd	??4CHitLocationDef@@QAEAAV0@ABV0@@Z
+008113c0	?AddEvent@CTCEntityEvents@@QAEXPAVCEventBase@NEntityEvents@@@Z
+009d58d0	?GetAsyncEntry@CBankFileAsync@@QAE?AV?$CCountedPointer@VCBankFileAsyncEntry@@@@K@Z
+009d6060	?BeginReadData@CBankFileAsyncEntry@@QAE?AV?$CCountedPointer@VCBankFileAsyncData@@@@KPAXKKW4EThreadedFilePriority@@@Z
+009d6100	?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AV?$CCountedPointer@VCBankFileAsyncData@@@@KKW4EThreadedFilePriority@@@Z

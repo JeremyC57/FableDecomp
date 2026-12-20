@@ -1,0 +1,5 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+008119a0	CX1	respell	X_binder	binder	?DeleteData@?$CCountedPointer@VCEventBase@NEntityEvents@@@@SIXPAX@Z	008113c0	
+009d6a60	CX1	respell	X_binder	binder	?DeleteData@?$CCountedPointer@VCBankFileAsyncEntry@@@@SIXPAX@Z	009d58d0	
+00461b5c	CX1	respell	X_binder	binder	?ShareData@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXPAVCPhysicalPrimitiveBase@NHitLocations@@PAVCCPPointerInfo@@@Z	00461acd	
+009a42b0	CX1	respell	X_binder	binder	?DeleteData@?$CCountedPointer@VCBankFileAsyncData@@@@SIXPAX@Z	009d6060,009d6100	

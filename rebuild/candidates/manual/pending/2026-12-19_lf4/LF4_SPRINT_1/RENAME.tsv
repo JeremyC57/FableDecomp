@@ -1,0 +1,2 @@
+old	new	address	note
+?SetSprinting@CTCHeroSpecialMovement_Retail@@QAEX_N@Z	?SetSprinting@CTCHeroSpecialMovement@@QAEX_N@Z	007e0670	the self (respell_batch)

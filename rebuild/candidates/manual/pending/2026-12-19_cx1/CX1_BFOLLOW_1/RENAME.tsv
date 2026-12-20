@@ -1,0 +1,6 @@
+old	new	address	note
+?ShareData@CPhysicalPrimitivePointer@@QAEXPAUCPhysicalPrimitiveBase@@PAVCCPPointerInfo@@@Z	?ShareData@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXPAVCPhysicalPrimitiveBase@NHitLocations@@PAVCCPPointerInfo@@@Z	00461acd	the call / reference to 0x00461B5C (respell_batch)
+?DeleteData@@YIXPAVCEventBase@NEntityEvents@@@Z	?DeleteData@?$CCountedPointer@VCEventBase@NEntityEvents@@@@SIXPAX@Z	008113c0	the call / reference to 0x008119A0 (respell_batch)
+?DeleteBankFileAsyncEntry@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCBankFileAsyncEntry@@@@SIXPAX@Z	009d58d0	the call / reference to 0x009D6A60 (respell_batch)
+?Destroy_009a42b0@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCBankFileAsyncData@@@@SIXPAX@Z	009d6060	the call / reference to 0x009A42B0 (respell_batch)
+?Destroy_009a42b0@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCBankFileAsyncData@@@@SIXPAX@Z	009d6100	the call / reference to 0x009A42B0 (respell_batch)

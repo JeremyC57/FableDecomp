@@ -1,0 +1,239 @@
+diff --git a/rebuild/src/compiled/00/46/CHitLocationDef_operator_00461acd.cpp b/rebuild/src/compiled/00/46/CHitLocationDef_operator_00461acd.cpp
+index fca71c3c00..6f14d12712 100644
+--- a/rebuild/src/compiled/00/46/CHitLocationDef_operator_00461acd.cpp
++++ b/rebuild/src/compiled/00/46/CHitLocationDef_operator_00461acd.cpp
+@@ -4,13 +4,13 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00461ACD, length 143 bytes.
+ // Pragma: #pragma optimize("s", on) -- the def module is size-optimised (every copy goes through eax/al).
+ // Callees: CParentDefClassBase::operator= @ 0x00431ED0,
+-//          CCountedPointer<CPhysicalPrimitiveBase>::ShareData(T*, CCPPointerInfo*) @ 0x00461B5C (landed).
++//          CCountedPointer<NHitLocations::CPhysicalPrimitiveBase>::ShareData(T*, CCPPointerInfo*) @ 0x00461B5C (landed).
+ // Identity: the catalog label "CParentDefClassBase::operator=" is propagated. Slot 19 (Copy) of
+ // CHitLocationDef's vtable 0x01234B54 is the 5-byte `jmp 0x00461ACD` right before this body; PDB members
+ // +0x40..+0x7c sit at retail +0x3c..+0x78 (retail base 0x39 bytes).
+ // Shape: CPhysicalPrimitiveInit is one CCountedPointer (Data, Info); its assignment is the inline
+ // `ShareData(other.Data, other.Info)` -- the two words pushed straight from the source (info first,
+-// arguments right to left). The init record and the pointer need written __forceinline operator=s: the implicit one is
++// arguments right to left). The init record and the pointer need __forceinline operator=s (the header's EXPAND_ASSIGN opt-in for the pointer): the implicit one is
+ // emitted out of line because its member has a user assignment, and a size TU out-lines plain inline ones. Enums/longs are dword moves, bools byte moves, in declaration order.
+ #pragma pack(push, 1)
+ // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+@@ -20,22 +20,15 @@
+ #include "engine/CParentDefClassBase.h"
+ #pragma pack(pop)
+ 
+-struct CPhysicalPrimitiveBase;
+-class CCPPointerInfo;
+-
+-struct CPhysicalPrimitivePointer {      // CCountedPointer<NHitLocations::CPhysicalPrimitiveBase> (8 bytes)
+-    CPhysicalPrimitiveBase* Data;
+-    CCPPointerInfo*         Info;
+-    void ShareData(CPhysicalPrimitiveBase* data, CCPPointerInfo* info);   // 0x00461B5C
+-    FABLE_FORCEINLINE CPhysicalPrimitivePointer& operator=(const CPhysicalPrimitivePointer& other)
+-    {
+-        ShareData(other.Data, other.Info);
+-        return *this;
+-    }
+-};
++// The counted pointer is the shared engine/CCountedPointer.h instance CCountedPointer<NHitLocations::CPhysicalPrimitiveBase> (8 bytes):
++//   ShareData is declared only (the row 0x00461B5C, FableWin.pdb name), operator= is the forceinline EXPAND_ASSIGN form.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_SHAREDATA_DECL_ONLY
++#define FABLE_RETAIL_CCOUNTEDPOINTER_EXPAND_ASSIGN_PASS33
++#include "engine/CCountedPointer.h"
++namespace NHitLocations { class CPhysicalPrimitiveBase; }
+ 
+ class CPhysicalPrimitiveInit { public:         // 8 bytes
+-    CPhysicalPrimitivePointer PPrimitive;
++    CCountedPointer<NHitLocations::CPhysicalPrimitiveBase> PPrimitive;
+     FABLE_FORCEINLINE CPhysicalPrimitiveInit& operator=(const CPhysicalPrimitiveInit& other)
+     {
+         PPrimitive = other.PPrimitive;
+diff --git a/rebuild/src/compiled/00/81/CTCEntityEvents_AddEvent_008113c0.cpp b/rebuild/src/compiled/00/81/CTCEntityEvents_AddEvent_008113c0.cpp
+index d5f82bf1cc..3035d3eab9 100644
+--- a/rebuild/src/compiled/00/81/CTCEntityEvents_AddEvent_008113c0.cpp
++++ b/rebuild/src/compiled/00/81/CTCEntityEvents_AddEvent_008113c0.cpp
+@@ -4,8 +4,9 @@
+ // Retail 0x008113C0, 143 bytes (`ret 4`). Callees: CTCBase::GetWorld() @ 0x00686A70 (manifest
+ // "CViewBase::GetDisplayEngine", propagated), CWorld::GetWorldFrame() @ 0x0049D870 (static), operator
+ // new @ 0x00BFEA1A (the 12-byte count block), malloc @ 0x00BFEA0E (the 16-byte list node), operator
+-// delete @ 0x00BFE9BC; the block's destroy function is DeleteData @ 0x008119A0 (`__fastcall`,
+-// `if (p) p->DeletingDestructor(1)`); the event's virtual slot 2 (+0x08) with the component.
++// delete @ 0x00BFE9BC; the block's destroy function is CCountedPointer<NEntityEvents::CEventBase>::DeleteData @ 0x008119A0
++// (Ego_r.pdb + FableWin.pdb ?DeleteData@?$CCountedPointer@VCEventBase@NEntityEvents@@@@SIXPAX@Z: a static `__fastcall`
++// member, `if (p) p->DeletingDestructor(1)`); the event's virtual slot 2 (+0x08) with the component.
+ // Layout = engine/CTCEntityEvents.h (Ego_r.pdb, 0x18): Events (list<CCountedPointer<CEventBase>>) at
+ // +0x0c, retail the 4-byte STLport list (its sentinel pointer); CEventBase's frame stamp at +0x04.
+ // The header's members are opaque bytes, so the list is modelled locally over the same offset.
+@@ -18,7 +19,6 @@ void __cdecl operator delete(void* p);               // 0x00BFE9BC
+ inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+ 
+ namespace NEntityEvents { class CEventBase; }
+-void __fastcall DeleteData(NEntityEvents::CEventBase* event);   // 0x008119A0
+ 
+ class CWorld { public:
+     static long __fastcall GetFrame();                            // 0x0049D870
+@@ -36,9 +36,10 @@ class CEventBase { public:
+ }
+ 
+ template <class T> class CCountedPointer { public:
++    static void __fastcall DeleteData(void* data);           // 0x008119A0 for T = NEntityEvents::CEventBase (Ego_r / FableWin)
+     struct SBlock {
+         long m_count;
+-        void (__fastcall *m_destroy)(T*);
++        void (__fastcall *m_destroy)(void*);
+         T*   m_object;
+         SBlock(T* object) : m_count(1), m_destroy(DeleteData), m_object(object) {}
+     };
+diff --git a/rebuild/src/compiled/00/9d/CBankFileAsyncEntry_BeginReadDataAutoAlloc_009d6100.cpp b/rebuild/src/compiled/00/9d/CBankFileAsyncEntry_BeginReadDataAutoAlloc_009d6100.cpp
+index 4bae9fa70a..34f1342e43 100644
+--- a/rebuild/src/compiled/00/9d/CBankFileAsyncEntry_BeginReadDataAutoAlloc_009d6100.cpp
++++ b/rebuild/src/compiled/00/9d/CBankFileAsyncEntry_BeginReadDataAutoAlloc_009d6100.cpp
+@@ -4,22 +4,23 @@
+ // Callees: CBankFile::GetAlignment() @ 0x009CBB80 (catalog "CWorld::DrawGetEnvironment", propagated), CBankFile::Align
+ // @ 0x009CBB90, operator new @ 0x00BFEA1A (the 0x48-byte data, the 12-byte count block), CBankFileAsyncData::CBankFileAsyncData
+ // (unsigned long, unsigned long, CMovableResourceMemoryPool*, CBankFileAsync&) @ 0x009D5DF0, the count block's destroy
+-// function @ 0x009A42B0, CBankFileAsyncEntry::SetupRead @ 0x009D5970, operator delete @ 0x00BFE9BC.
++// function @ 0x009A42B0 (CCountedPointer<CBankFileAsyncData>::DeleteData, FableWin.pdb), CBankFileAsyncEntry::SetupRead @ 0x009D5970, operator delete @ 0x00BFE9BC.
+ // Shape: the read size (skip + size) and the aligned size are homed in the dead size/start argument slots; the counted
+ // pointer is a NAMED local built from the new object (inline count block: 1, deleter, object) and returned by copy, so the
+ // copy's add-ref and the local's release survive as `inc ; dec` on the shared null test.
+ // Layout: CBankFileAsyncEntry (landed ctor 0x009D5260): m_pBank +4, m_index +8; retail CBankFileAsync: LoadingMemoryPool
+ // +0x118, NonCached +0x148.
+ void __cdecl operator delete(void* p);             // 0x00BFE9BC
+-void __fastcall Destroy_009a42b0(void* object);    // 0x009A42B0: the per-type deleter stored in the block
++class CBankFileAsyncData;
+ 
+ struct SCountBlock {
+     long m_references;                             // +0
+     void (__fastcall* m_pfnDestroy)(void*);        // +4
+     void* m_pObject;                               // +8
+-    SCountBlock(void* object) : m_references(1), m_pfnDestroy(Destroy_009a42b0), m_pObject(object) { }
++    SCountBlock(void* object);                     // stores CCountedPointer<CBankFileAsyncData>::DeleteData (0x009A42B0)
+ };
+ template <class T> class CCountedPointer { public:
++    static void __fastcall DeleteData(void* data);   // 0x009A42B0 for T = CBankFileAsyncData (FableWin.pdb ?DeleteData@?$CCountedPointer@VCBankFileAsyncData@@@@SIXPAX@Z)
+     T* Data;                                       // +0
+     SCountBlock* Info;                             // +4
+     T* GetPtr() const { return Data; }
+@@ -39,6 +40,7 @@ template <class T> class CCountedPointer { public:
+         }
+     }
+ };
++inline SCountBlock::SCountBlock(void* object) : m_references(1), m_pfnDestroy(CCountedPointer<CBankFileAsyncData>::DeleteData), m_pObject(object) { }
+ enum EThreadedFilePriority { THREADED_FILE_PRIORITY_DEFAULT = 3 };
+ class CMovableResourceMemoryPool;
+ class CBankFileAsync;
+diff --git a/rebuild/src/compiled/00/9d/CBankFileAsyncEntry_BeginReadData_009d6060.cpp b/rebuild/src/compiled/00/9d/CBankFileAsyncEntry_BeginReadData_009d6060.cpp
+index 8861158ec2..1537cf0746 100644
+--- a/rebuild/src/compiled/00/9d/CBankFileAsyncEntry_BeginReadData_009d6060.cpp
++++ b/rebuild/src/compiled/00/9d/CBankFileAsyncEntry_BeginReadData_009d6060.cpp
+@@ -6,22 +6,23 @@
+ // Catalogued as "CBankFileAsyncEntry_SetupReadRequest" (descriptive).
+ // Callees: operator new 0x00BFEA1A (the 0x48-byte data, the 12-byte count block), CBankFileAsyncData::CBankFileAsyncData
+ // (void* buffer, unsigned long size, CBankFileAsync& bank) 0x009D5D30 (three pushes in retail; the manifest's four-parameter
+-// signature is propagated from 0x009D5DF0), the count block's destroy function 0x009A42B0, CBankFileAsyncEntry::SetupRead
++// signature is propagated from 0x009D5DF0), the count block's destroy function 0x009A42B0 (CCountedPointer<CBankFileAsyncData>::DeleteData, FableWin.pdb), CBankFileAsyncEntry::SetupRead
+ // 0x009D5970 (skip 0: a caller buffer needs no alignment slack), operator delete 0x00BFE9BC.
+ // Shape: the sibling BeginReadDataAutoAlloc 0x009D6100 (landed) without the alignment arithmetic: the counted pointer
+ // is a NAMED local built from the new object (inline count block: 1, deleter, object; a null object or block leaves
+ // both words 0) and returned by copy, so the copy's add-ref and the local's release survive as `inc ; dec` on the shared
+ // null test. Layout: CBankFileAsyncEntry (landed ctor 0x009D5260): m_pBank +4, m_index +8.
+ void __cdecl operator delete(void* p);             // 0x00BFE9BC
+-void __fastcall Destroy_009a42b0(void* object);    // 0x009A42B0: the per-type deleter stored in the block
++class CBankFileAsyncData;
+ 
+ struct SCountBlock {
+     long m_references;                             // +0
+     void (__fastcall* m_pfnDestroy)(void*);        // +4
+     void* m_pObject;                               // +8
+-    SCountBlock(void* object) : m_references(1), m_pfnDestroy(Destroy_009a42b0), m_pObject(object) { }
++    SCountBlock(void* object);                     // stores CCountedPointer<CBankFileAsyncData>::DeleteData (0x009A42B0)
+ };
+ template <class T> class CCountedPointer { public:
++    static void __fastcall DeleteData(void* data);   // 0x009A42B0 for T = CBankFileAsyncData (FableWin.pdb ?DeleteData@?$CCountedPointer@VCBankFileAsyncData@@@@SIXPAX@Z)
+     T* Data;                                       // +0
+     SCountBlock* Info;                             // +4
+     T* GetPtr() const { return Data; }
+@@ -41,6 +42,7 @@ template <class T> class CCountedPointer { public:
+         }
+     }
+ };
++inline SCountBlock::SCountBlock(void* object) : m_references(1), m_pfnDestroy(CCountedPointer<CBankFileAsyncData>::DeleteData), m_pObject(object) { }
+ enum EThreadedFilePriority { THREADED_FILE_PRIORITY_DEFAULT = 3 };
+ class CBankFileAsync;
+ class CBankFileAsyncData {
+diff --git a/rebuild/src/compiled/00/9d/CBankFileAsync_GetAsyncEntry_009d58d0.cpp b/rebuild/src/compiled/00/9d/CBankFileAsync_GetAsyncEntry_009d58d0.cpp
+index be8c2166b8..1ca8413d0a 100644
+--- a/rebuild/src/compiled/00/9d/CBankFileAsync_GetAsyncEntry_009d58d0.cpp
++++ b/rebuild/src/compiled/00/9d/CBankFileAsync_GetAsyncEntry_009d58d0.cpp
+@@ -6,7 +6,8 @@
+ //   landed 0x009D5260 inlined, so `this` is the CBankFileAsync. The real method name is unknown (descriptive name).
+ // Callees: operator new @ 0x00BFEA1A (0x10, then the 12-byte count block), CBase::CBase @ 0x0099A2F0,
+ //   CBankFile::GetEntryDataSize @ 0x009CC240, CBankFile::Align @ 0x009CBB90, operator delete @ 0x00BFE9BC, and the
+-//   entry deleter @ 0x009D6A60 (`if (p) p->vdtor(1)`: a virtual `delete p`) stored in the count block.
++//   entry deleter @ 0x009D6A60 (`if (p) p->vdtor(1)`: a virtual `delete p`) stored in the count block: the shared
++//   engine/CCountedPointer.h (T*) constructor stores CCountedPointer<CBankFileAsyncEntry>::DeleteData (FableWin.pdb name of 0x009D6A60).
+ // Shape: `__fastcall` with the hidden return slot first on the stack (`ret 8`). `CCountedPointer<T> p(new T(...));
+ //   return p;` -- no NRVO, so the named local is copied into the hidden slot (add-reference) and destroyed (release):
+ //   the merged `inc ecx ; mov eax,ecx ; dec eax` with both count stores kept. The inlined entry constructor calls
+@@ -14,6 +15,8 @@
+ #define FABLE_RETAIL_CBANKFILE_ALIGN
+ #define FABLE_RETAIL_CBANKFILE_ENTRYDATASIZE
+ #include "engine/CBankFile.h"
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // DeleteData is the row 0x009D6A60: referenced, not emitted here
++#include "engine/CCountedPointer.h"
+ 
+ struct CBase {                       // the 4-slot root at 0x0099A2F0, stores vtable 0x0129A7C4
+     virtual void v00();
+@@ -32,42 +35,6 @@ class CBankFileAsyncEntry : public CBase { public:
+     inline CBankFileAsyncEntry(CBankFileAsync* bank, unsigned long index);
+ };
+ 
+-void __fastcall DeleteBankFileAsyncEntry(void* entry);   // 0x009D6A60
+-
+-struct SCountBlock {
+-    long  m_references;                          // +0
+-    void (__fastcall* m_pfnDestroy)(void*);      // +4: per-type deleter, object in ecx
+-    void* m_pObject;                             // +8
+-    SCountBlock(void* object, void (__fastcall* destroy)(void*)) : m_references(1), m_pfnDestroy(destroy), m_pObject(object) {}
+-};
+-
+-template <class T>
+-class CCountedPointer { public:
+-    T*           m_pObject;                      // +0
+-    SCountBlock* m_pCount;                       // +4
+-    CCountedPointer(T* object, void (__fastcall* destroy)(void*)) : m_pObject(object)
+-    {
+-        if (object)
+-            m_pCount = new SCountBlock(object, destroy);
+-        else
+-            m_pCount = 0;
+-    }
+-    CCountedPointer(const CCountedPointer& other) : m_pObject(other.m_pObject), m_pCount(other.m_pCount)
+-    {
+-        if (m_pCount)
+-            ++m_pCount->m_references;
+-    }
+-    ~CCountedPointer()
+-    {
+-        if (m_pCount) {
+-            if (--m_pCount->m_references == 0) {
+-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                delete m_pCount;
+-            }
+-        }
+-    }
+-};
+-
+ // P2_BF_1: the bank's GetEntryDataSize / Align are the inherited CBankFile members of the shared engine/CBankFile.h (Ego_r.pdb / FableWin.pdb
+ //   ?GetEntryDataSize@CBankFile@@QBEKK@Z 0x009CC240, ?Align@CBankFile@@QBEKK@Z 0x009CBB90); were CBankFileAsync-spelt stand-ins.
+ class CBankFileAsync : public CBankFile { public:
+@@ -82,6 +49,6 @@ inline CBankFileAsyncEntry::CBankFileAsyncEntry(CBankFileAsync* bank, unsigned l
+ 
+ CCountedPointer<CBankFileAsyncEntry> CBankFileAsync::GetAsyncEntry(unsigned long index)
+ {
+-    CCountedPointer<CBankFileAsyncEntry> entry(new CBankFileAsyncEntry(this, index), DeleteBankFileAsyncEntry);
++    CCountedPointer<CBankFileAsyncEntry> entry(new CBankFileAsyncEntry(this, index));
+     return entry;
+ }
+\ No newline at end of file
