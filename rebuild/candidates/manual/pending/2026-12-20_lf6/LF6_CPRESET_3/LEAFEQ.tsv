@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+00a9a420	?Reset@CCountedPointer_00a99fe0@@QAEXPAX@Z	?Reset@?$CCountedPointer@VC3DAnimFileRootChunk@@@@QAEXPAVC3DAnimFileRootChunk@@@Z
+00a9ced0	?Reset@CCountedPointer_00a9cb20@@QAEXPAX@Z	?Reset@?$CCountedPointer@VC3DMeshFileRootChunk@@@@QAEXPAVC3DMeshFileRootChunk@@@Z

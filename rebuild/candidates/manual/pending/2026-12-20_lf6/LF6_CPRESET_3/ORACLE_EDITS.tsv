@@ -1,0 +1,2 @@
+address	field	old	new
+00a8cb70	name	_unattributed::FreeSelf_00a8cb70	CCountedPointer<C3DBone2>::DeleteData

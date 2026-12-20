@@ -1,0 +1,190 @@
+diff --git a/rebuild/src/compiled/00/a7/CCountedPointerCNavRegionConnection_DeleteData_00a7c0a0.cpp b/rebuild/src/compiled/00/a7/CCountedPointerCNavRegionConnection_DeleteData_00a7c0a0.cpp
+index 944183c381..1cb03d1876 100644
+--- a/rebuild/src/compiled/00/a7/CCountedPointerCNavRegionConnection_DeleteData_00a7c0a0.cpp
++++ b/rebuild/src/compiled/00/a7/CCountedPointerCNavRegionConnection_DeleteData_00a7c0a0.cpp
+@@ -1,11 +1,14 @@
++// CCountedPointer<CNavRegionConnection>::DeleteData(void* data) -- the count block's per-type deleter: deletes the trivially destructible record
++// Leaf: ?DeleteData@?$CCountedPointer@VCNavRegionConnection@@@@SIXPAX@Z
++// Inline-budget: #pragma optimize("s",on) -- kept from HEAD (alignment debt, R1c cannot prove 1->16): the 8 bytes are the same either way; retail places this home 16-aligned with int3 padding.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A7C0A0, oracle length 8 bytes, static __fastcall (pointer in ecx), 16-aligned (int3 padding).
++// Retail bytes:  push ecx ; call operator delete 0x00BFE9BC ; pop ecx ; ret
++// Name (LF6 link-first, 2026-12-19): FableWin.pdb 0x032A0C00 (one PDB set) ?DeleteData@?$CCountedPointer@VCNavRegionConnection@@@@SIXPAX@Z;
++//   the count blocks built for this T store 0x00A7C0A0 under it (CNavRegion::SetAsConnectedToRegion 0x00A786C0 binds that spelling; link
++//   probe wrong binding: it bound its own pick-any copy). Was a free operator-delete thunk stand-in.
++// Form: an explicit instantiation of the shared engine/CCountedPointer.h DeleteData (the in-class `delete static_cast<T*>(data)` body), pick-any
++//   like every other instance of the template; T from the shared engine/CNavRegionConnection.h (no destructor).
++#include "engine/CCountedPointer.h"
++#include "engine/CNavRegionConnection.h"
+ #pragma optimize("s",on)
+-// Leaf: OperatorDelete_thunk_00a7c0a0
+-// OperatorDelete_thunk_00a7c0a0 @ 00a7c0a0 (catalog name _global::OperatorDelete_thunk_00a7c0a0)
+-// push ecx ; call 0x00BFE9BC ; pop ecx ; ret -- the pointer in ecx is handed to the scalar operator delete
+-// (0x00BFE9BC is the MSVCR71 ??3@YAXPAX@Z import thunk; the row was first landed as a copy of 0x004C73B0's
+-// allocator stand-in `operator_new` calling an invented `helper_bfeb1c`).
+-
+-void __fastcall OperatorDelete_thunk_00a7c0a0(void* p)
+-{
+-    ::operator delete(p);
+-}
++template void CCountedPointer<CNavRegionConnection>::DeleteData(void* data);
+diff --git a/rebuild/src/compiled/00/a8/unattributed_FreeSelf00a8cb70_00a8cb70.cpp b/rebuild/src/compiled/00/a8/unattributed_FreeSelf00a8cb70_00a8cb70.cpp
+index e97a25d86a..49f0c3053f 100644
+--- a/rebuild/src/compiled/00/a8/unattributed_FreeSelf00a8cb70_00a8cb70.cpp
++++ b/rebuild/src/compiled/00/a8/unattributed_FreeSelf00a8cb70_00a8cb70.cpp
+@@ -1,17 +1,12 @@
+-// CClass_00a8cb70::FreeSelf_00a8cb70() -- releases the object's own block through operator delete @ 0x00BFE9BC (no destructor runs)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A8CB70, oracle length 8 bytes.
+-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); the batch README records the lane verdict.
+-//
+-// Retail bytes:  push ecx ; call 0xbfe9bc ; pop ecx ; ret 
+-// Tiny-body shape `FreeSelf` synthesised from the instruction pattern (the class comes from the
+-// manifest label when it is a plain class name, else the method is landed under a descriptive
+-// placeholder); member names are descriptive. The one-slot cleanup is `pop ecx`, which the lander's size-pragma sweep reproduces.
+-struct CClass_00a8cb70 {
+-    void FreeSelf_00a8cb70();
+-};
+-
+-void CClass_00a8cb70::FreeSelf_00a8cb70()
+-{
+-    ::operator delete(this);
+-}
+\ No newline at end of file
++// CCountedPointer<C3DBone2>::DeleteData(void* data) -- the count block's per-type deleter: deletes the trivially destructible bone record
++// Leaf: ?DeleteData@?$CCountedPointer@VC3DBone2@@@@SIXPAX@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A8CB70, oracle length 8 bytes, static __fastcall (pointer in ecx).
++// Retail bytes:  push ecx ; call operator delete 0x00BFE9BC ; pop ecx ; ret
++// Name (LF6 link-first, 2026-12-19): FableWin.pdb 0x033698A0 (one PDB set) ?DeleteData@?$CCountedPointer@VC3DBone2@@@@SIXPAX@Z; the count
++//   blocks built for this T store 0x00A8CB70 under it (link probe wrong binding: they bound the pick-any copy in C3DMesh2::InitialiseBones
++//   0x00A8B990). Was a free FreeSelf member stand-in on an empty class.
++// Form: an explicit instantiation of the shared engine/CCountedPointer.h DeleteData (the in-class `delete static_cast<T*>(data)` body), pick-any
++//   like every other instance of the template; T from the shared engine/C3DBone2.h (no destructor).
++#include "engine/CCountedPointer.h"
++#include "engine/C3DBone2.h"
++template void CCountedPointer<C3DBone2>::DeleteData(void* data);
+diff --git a/rebuild/src/compiled/00/a9/CCountedPointer00a9cb20_Reset_00a9ced0.cpp b/rebuild/src/compiled/00/a9/CCountedPointer00a9cb20_Reset_00a9ced0.cpp
+index 510ea06d7c..6c7fb69fe1 100644
+--- a/rebuild/src/compiled/00/a9/CCountedPointer00a9cb20_Reset_00a9ced0.cpp
++++ b/rebuild/src/compiled/00/a9/CCountedPointer00a9cb20_Reset_00a9ced0.cpp
+@@ -1,48 +1,14 @@
+-// CCountedPointer_00a9cb20::Reset(T*) -- drop the shared count block (destroying the object on last reference), then adopt the new object
+-// Leaf: ?Reset@CCountedPointer_00a9cb20@@QAEXPAX@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A9CED0, oracle length 103 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
++// CCountedPointer<C3DMeshFileRootChunk>::Reset(C3DMeshFileRootChunk* data) -- drop the current share (destroying the pointee on the last reference), then adopt data with a fresh count block
++// Leaf: ?Reset@?$CCountedPointer@VC3DMeshFileRootChunk@@@@QAEXPAVC3DMeshFileRootChunk@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A9CED0, oracle length 103 bytes, thiscall `ret 4`.
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je A ; dec dword ptr [eax] ; mov eax,[esi+4] ; cmp dword ptr [eax],0 ; jne A ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[esi+4] ; push eax ; call operator delete ; add esp,4 ; A: mov eax,[esp+8] ; test eax,eax ; mov dword ptr [esi+4],0 ; mov [esi],eax ; je Z ; push 0Ch ; call operator new ; add esp,4 ; test eax,eax ; je N ; mov ecx,[esi] ; mov dword ptr [eax],1 ; mov dword ptr [eax+4],offset Destroy ; mov [eax+8],ecx ; mov [esi+4],eax ; pop esi ; ret 4 ; N: xor eax,eax ; mov [esi+4],eax ; Z: pop esi ; ret 4
+-// Intrusive-count smart pointer {object, count block}: the 12-byte count block holds the
+-// reference count, the per-type destroy function (0x00A9CB20, called with the object in ecx)
+-// and the object. Reset() decrements the old block (re-reading it after the decrement: the count
+-// is touched through a reference), destroys + frees it on zero, then adopts the new object by
+-// allocating a fresh block (operator new @ 0x00BFEA1A, null-checked; delete @ 0x00BFE9BC). The
+-// instantiation is named from the manifest label when unique, else from the destroy function.
+-// One of 121 bodies of this shape.
+-// Naming (NF282, 2026-11-22): the count block's deleter 0x00A9CB20 now binds its PDB spelling ?DeleteData@?$CCountedPointer@VC3DMeshFileRootChunk@@@@SIXPAX@Z (FableWin.pdb name set;
+-//   retail stores 0x00A9CB20 as the count block's DeleteFunc here), declared by the shared engine/CCountedPointer.h under FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY (only its
+-//   address is stored here, T is only declared); was the free stand-in ?Destroy_00a9cb20@@YIXPAX@Z. Object otherwise unchanged.
++// Name (LF6 link-first, 2026-12-19): FableWin.pdb 0x033D6750 ?Reset@?$CCountedPointer@VC3DMeshFileRootChunk@@@@QAEXPAVC3DMeshFileRootChunk@@@Z (one PDB set); the
++//   retail callers bind 0x00A9CED0 under it (link probe wrong binding: they bound the pick-any copy in 0x00A9BBE0). Was a local count-block stand-in class view.
++// Form: an explicit instantiation of the shared engine/CCountedPointer.h Reset (the default body), pick-any like every other instance of the
++//   template, as the landed 0x00695A00 / 0x00618660. FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY leaves the stored deleter
++//   ?DeleteData@?$CCountedPointer@VC3DMeshFileRootChunk@@@@SIXPAX@Z (0x00A9CB20, its own landed row) an external; T is only declared.
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+ #include "engine/CCountedPointer.h"
+ class C3DMeshFileRootChunk;
+ 
+-struct SCountBlock {
+-    long m_references;                     // +0
+-    void (__fastcall* m_pfnDestroy)(void*);// +4
+-    void* m_pObject;                       // +8
+-    SCountBlock(void* object) : m_references(1), m_pfnDestroy(&CCountedPointer<C3DMeshFileRootChunk>::DeleteData), m_pObject(object) { }
+-};
+-
+-struct CCountedPointer_00a9cb20 {
+-    void* m_pObject;                       // +0
+-    SCountBlock* m_pCount;                 // +4
+-    void Reset(void* object);
+-};
+-
+-void CCountedPointer_00a9cb20::Reset(void* object)
+-{
+-    if (m_pCount) {
+-        --m_pCount->m_references;
+-        if (m_pCount->m_references == 0) {
+-            m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-            delete m_pCount;
+-        }
+-    }
+-    m_pCount = 0;
+-    m_pObject = object;
+-    if (object)
+-        m_pCount = new SCountBlock(m_pObject);   // re-read through `this` (retail loads [esi] for the block), not the argument
+-}
+\ No newline at end of file
++template void CCountedPointer<C3DMeshFileRootChunk>::Reset(C3DMeshFileRootChunk* data);
+diff --git a/rebuild/src/compiled/00/a9/CCountedPointerC3DAnimFileRootChunk_Reset_00a9a420.cpp b/rebuild/src/compiled/00/a9/CCountedPointerC3DAnimFileRootChunk_Reset_00a9a420.cpp
+index 55f11b1bfd..0091842572 100644
+--- a/rebuild/src/compiled/00/a9/CCountedPointerC3DAnimFileRootChunk_Reset_00a9a420.cpp
++++ b/rebuild/src/compiled/00/a9/CCountedPointerC3DAnimFileRootChunk_Reset_00a9a420.cpp
+@@ -1,48 +1,14 @@
+-// CCountedPointer_00a99fe0::Reset(T*) -- drop the shared count block (destroying the object on last reference), then adopt the new object
+-// Leaf: ?Reset@CCountedPointer_00a99fe0@@QAEXPAX@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A9A420, oracle length 103 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
++// CCountedPointer<C3DAnimFileRootChunk>::Reset(C3DAnimFileRootChunk* data) -- drop the current share (destroying the pointee on the last reference), then adopt data with a fresh count block
++// Leaf: ?Reset@?$CCountedPointer@VC3DAnimFileRootChunk@@@@QAEXPAVC3DAnimFileRootChunk@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A9A420, oracle length 103 bytes, thiscall `ret 4`.
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je A ; dec dword ptr [eax] ; mov eax,[esi+4] ; cmp dword ptr [eax],0 ; jne A ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[esi+4] ; push eax ; call operator delete ; add esp,4 ; A: mov eax,[esp+8] ; test eax,eax ; mov dword ptr [esi+4],0 ; mov [esi],eax ; je Z ; push 0Ch ; call operator new ; add esp,4 ; test eax,eax ; je N ; mov ecx,[esi] ; mov dword ptr [eax],1 ; mov dword ptr [eax+4],offset Destroy ; mov [eax+8],ecx ; mov [esi+4],eax ; pop esi ; ret 4 ; N: xor eax,eax ; mov [esi+4],eax ; Z: pop esi ; ret 4
+-// Intrusive-count smart pointer {object, count block}: the 12-byte count block holds the
+-// reference count, the per-type destroy function (0x00A99FE0, called with the object in ecx)
+-// and the object. Reset() decrements the old block (re-reading it after the decrement: the count
+-// is touched through a reference), destroys + frees it on zero, then adopts the new object by
+-// allocating a fresh block (operator new @ 0x00BFEA1A, null-checked; delete @ 0x00BFE9BC). The
+-// instantiation is named from the manifest label when unique, else from the destroy function.
+-// One of 74 bodies of this shape.
+-// Naming (NF282, 2026-11-22): the count block's deleter 0x00A99FE0 now binds its PDB spelling ?DeleteData@?$CCountedPointer@VC3DAnimFileRootChunk@@@@SIXPAX@Z (FableWin.pdb name set;
+-//   retail stores 0x00A99FE0 as the count block's DeleteFunc here), declared by the shared engine/CCountedPointer.h under FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY (only its
+-//   address is stored here, T is only declared); was the free stand-in ?Destroy_00a99fe0@@YIXPAX@Z. Object otherwise unchanged.
++// Name (LF6 link-first, 2026-12-19): FableWin.pdb 0x03205E70 ?Reset@?$CCountedPointer@VC3DAnimFileRootChunk@@@@QAEXPAVC3DAnimFileRootChunk@@@Z (one PDB set); the
++//   retail callers bind 0x00A9A420 under it (link probe wrong binding: they bound the pick-any copy in 0x00A999B0). Was a local count-block stand-in class view.
++// Form: an explicit instantiation of the shared engine/CCountedPointer.h Reset (the default body), pick-any like every other instance of the
++//   template, as the landed 0x00695A00 / 0x00618660. FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY leaves the stored deleter
++//   ?DeleteData@?$CCountedPointer@VC3DAnimFileRootChunk@@@@SIXPAX@Z (0x00A99FE0, its own landed row) an external; T is only declared.
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+ #include "engine/CCountedPointer.h"
+ class C3DAnimFileRootChunk;
+ 
+-struct SCountBlock {
+-    long m_references;                     // +0
+-    void (__fastcall* m_pfnDestroy)(void*);// +4
+-    void* m_pObject;                       // +8
+-    SCountBlock(void* object) : m_references(1), m_pfnDestroy(&CCountedPointer<C3DAnimFileRootChunk>::DeleteData), m_pObject(object) { }
+-};
+-
+-struct CCountedPointer_00a99fe0 {
+-    void* m_pObject;                       // +0
+-    SCountBlock* m_pCount;                 // +4
+-    void Reset(void* object);
+-};
+-
+-void CCountedPointer_00a99fe0::Reset(void* object)
+-{
+-    if (m_pCount) {
+-        --m_pCount->m_references;
+-        if (m_pCount->m_references == 0) {
+-            m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-            delete m_pCount;
+-        }
+-    }
+-    m_pCount = 0;
+-    m_pObject = object;
+-    if (object)
+-        m_pCount = new SCountBlock(m_pObject);   // re-read through `this` (retail loads [esi] for the block), not the argument
+-}
+\ No newline at end of file
++template void CCountedPointer<C3DAnimFileRootChunk>::Reset(C3DAnimFileRootChunk* data);

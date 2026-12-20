@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+00a11750	?GetNoHelperPoints@CPhysicsMeshObject@@QBEJABVCCharString@@@Z	pdb	Ego_r.pdb 0x00B7F1F0 + FableWin.pdb 0x031D18D0 ?GetNoHelperPoints@CPhysicsMeshObject@@QBEJABVCCharString@@@Z; Ego_r donor order against the landed P1 neighbours 0x00A11760 / 0x00A11820 (retail symbol map OPEN for this address)	A
+00a11800	?GetNoDummyObjects@CPhysicsMeshObject@@QBEJABVCCharString@@@Z	pdb	Ego_r.pdb 0x00B7F2A0 + FableWin.pdb 0x031D1960 ?GetNoDummyObjects@CPhysicsMeshObject@@QBEJABVCCharString@@@Z; Ego_r donor order against the landed P1 neighbours 0x00A11760 / 0x00A11820 (retail symbol map OPEN for this address)	A

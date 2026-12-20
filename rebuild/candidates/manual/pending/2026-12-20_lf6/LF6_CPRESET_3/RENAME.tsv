@@ -1,0 +1,5 @@
+old	new	address	note
+?OperatorDelete_thunk_00a7c0a0@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCNavRegionConnection@@@@SIXPAX@Z	00a7c0a0	the self (respell_batch)
+?FreeSelf_00a8cb70@CClass_00a8cb70@@QAEXXZ	?DeleteData@?$CCountedPointer@VC3DBone2@@@@SIXPAX@Z	00a8cb70	the self (respell_batch)
+?Reset@CCountedPointer_00a99fe0@@QAEXPAX@Z	?Reset@?$CCountedPointer@VC3DAnimFileRootChunk@@@@QAEXPAVC3DAnimFileRootChunk@@@Z	00a9a420	the self (respell_batch)
+?Reset@CCountedPointer_00a9cb20@@QAEXPAX@Z	?Reset@?$CCountedPointer@VC3DMeshFileRootChunk@@@@QAEXPAVC3DMeshFileRootChunk@@@Z	00a9ced0	the self (respell_batch)

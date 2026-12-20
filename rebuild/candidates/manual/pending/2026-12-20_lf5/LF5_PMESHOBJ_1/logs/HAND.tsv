@@ -1,0 +1,3 @@
+owner	old	new	target
+00a11750	?Run_00a6c5a0@Sub@@QAEXXZ	?GetNoHelperPoints@CPhysicsMesh@@QBEJABVCCharString@@@Z	00a6c5a0
+00a11800	?Run_00a6c5f0@Sub@@QAEXXZ	?GetNoDummyObjects@CPhysicsMesh@@QBEJABVCCharString@@@Z	00a6c5f0

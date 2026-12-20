@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00a11750	LF5	respell	X_self	self_other	?GetNoHelperPoints@CPhysicsMeshObject@@QBEJABVCCharString@@@Z	00a11750	
+00a11800	LF5	respell	X_self	self_other	?GetNoDummyObjects@CPhysicsMeshObject@@QBEJABVCCharString@@@Z	00a11800	

@@ -1,0 +1,5 @@
+old	new	address	note
+?Run@T@@QAEXXZ	?GetNoHelperPoints@CPhysicsMeshObject@@QBEJABVCCharString@@@Z	00a11750	the self (respell_batch)
+?Run_00a6c5a0@Sub@@QAEXXZ	?GetNoHelperPoints@CPhysicsMesh@@QBEJABVCCharString@@@Z	00a11750	the call / reference to 0x00A6C5A0 (respell_batch)
+?Run@T@@QAEXXZ	?GetNoDummyObjects@CPhysicsMeshObject@@QBEJABVCCharString@@@Z	00a11800	the self (respell_batch)
+?Run_00a6c5f0@Sub@@QAEXXZ	?GetNoDummyObjects@CPhysicsMesh@@QBEJABVCCharString@@@Z	00a11800	the call / reference to 0x00A6C5F0 (respell_batch)
