@@ -1,0 +1,4 @@
+SAME	0x0073CC90 new self (pickany) v 0x00752640 (pickany): ?DeleteData@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@SIXPAX@Z [comdat_cmp IDENTICAL]
+SAME	0x0073CC90 new self (pickany) v 0x008621A0 (pickany): ?DeleteData@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@SIXPAX@Z [comdat_cmp IDENTICAL]
+SAME	0x0073D180 new self (pickany) v 0x00752640 (pickany): ??0?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAE@PAVCAnimEntryLite@NAnimationEntryBodge@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00863090 new self (pickany) v 0x008621A0 (pickany): ?Reset@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAEXPAVCAnimEntryLite@NAnimationEntryBodge@@@ [comdat_cmp IDENTICAL]

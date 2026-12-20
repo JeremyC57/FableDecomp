@@ -9541,9 +9541,9 @@ address	symbol	status	leaf_given
 0073afc0	?SetupInitialMode@CTCCreatureModeManager@@AAEXXZ	RELOCATION_MATCH	SetupInitialMode
 0073b110	_CTCCreatureModeManager_OnCreate	RELOCATION_MATCH	OnCreate
 0073b120	_CTCCreatureModeManager_InitialActivate	RELOCATION_MATCH	InitialActivate
-0073cc90	?FreeSelf_0073cc90@CClass_0073cc90@@QAEXXZ	RELOCATION_MATCH	FreeSelf_0073cc90
+0073cc90	?DeleteData@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@SIXPAX@Z
 0073d0e0	?LowerBound@?$CVectorMap@KVCDefString@@V?$CKeyPairCompareLess@KVCDefString@@@@@@QBEPAU?$pair@KVCDefString@@@@ABK@Z	MATCH	LowerBound
-0073d180	??0CCountedPointer_0073cc90@@QAE@PAX@Z	RELOCATION_MATCH	??0CCountedPointer_0073cc90@
+0073d180	??0?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAE@PAVCAnimEntryLite@NAnimationEntryBodge@@@Z	RELOCATION_MATCH	??0?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAE@PAVCAnimEntryLite@NAnimationEntryBodge@@@Z
 0073d720	?__unguarded_insertion_sort_aux@std@@YIXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@1@00V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@Z	MATCH	__unguarded_insertion_sort_aux
 0073d7a0	??_GCCharString@@QAEPAXI@Z	RELOCATION_MATCH	`vector_deleting_destructor'
 0073d7c0	?_Adjust_heap@FableHeap_0073d7c0@@YIXPAUSKeyedPair@1@JJU21@USKeyLess@1@@Z	RELOCATION_MATCH	_Adjust_heap
@@ -12625,7 +12625,7 @@ address	symbol	status	leaf_given
 00861a80	?SetUpMovementAnim@CModeStandBase@@ABEXAAVCAnimateThing@@W4EExistingAnimStatus@1@MABVCMovementSetup@1@2@Z	RELOCATION_MATCH	?SetUpMovementAnim@CModeStandBase@@ABEXAAVCAnimateThing@@W4EExistingAnimStatus@1@MABVCMovementSetup@1@2@Z
 00861e00	??0CModeStandBase@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeStandBase@@QAE@AAVCThing@@@Z
 00863030	?UpperBound@?$CVectorMap@KVCAnimationEntry@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@@QBEPAU?$pair@KVCAnimationEntry@@@@ABK@Z	MATCH	UpperBound
-00863090	?Reset@CCountedPointer_0073cc90@@QAEXPAX@Z	RELOCATION_MATCH	Reset
+00863090	?Reset@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAEXPAVCAnimEntryLite@NAnimationEntryBodge@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAEXPAVCAnimEntryLite@NAnimationEntryBodge@@@Z
 00863110	??_GCModeStandBase@@UAEPAXI@Z	RELOCATION_MATCH	??_GCModeStandBase@@UAEPAXI@Z
 00863130	?remove@?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEXABQAVCThing@@@Z	RELOCATION_MATCH	?remove@?$list@PAVCThing@@
 008631b0	?RemoveCreature@CCreatureInteraction@@QAEXPAVCThingCreatureBase@@@Z	RELOCATION_MATCH	RemoveCreature

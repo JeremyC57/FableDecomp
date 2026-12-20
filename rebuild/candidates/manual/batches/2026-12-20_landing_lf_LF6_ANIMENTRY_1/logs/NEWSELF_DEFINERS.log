@@ -1,0 +1,6 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 29617 landed candidate objects
+orphan check: symbol cache 29603 hits, 14 compiled ($S/orphan_cache)
+  ??0?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAE@PAVCAnimEntryLite@NAnimationEntryBodge@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?DeleteData@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@SIXPAX@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Reset@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAEXPAVCAnimEntryLite@NAnimationEntryBodge@@@Z: 2 landed objects define or reference it, 2 not cleared

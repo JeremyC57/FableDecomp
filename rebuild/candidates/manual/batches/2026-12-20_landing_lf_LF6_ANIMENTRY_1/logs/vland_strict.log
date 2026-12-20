@@ -1,0 +1,9 @@
+addr       parity           behav  name
+0073cc90   RELOCATION_MATCH PASS   DeleteData
+0073d180   RELOCATION_MATCH PASS   CCountedPointer
+00863090   RELOCATION_MATCH PASS   Reset
+
+WINS: 3
+  0073cc90 RELOCATION_MATCH _unattributed::?DeleteData@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@SIXPAX@Z
+  0073d180 RELOCATION_MATCH CCountedPointer_0073cc90::??0?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAE@PAVCAnimEntryLite@NAnimationEntryBodge@@@Z
+  00863090 RELOCATION_MATCH CCountedPointer_0073cc90::?Reset@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAEXPAVCAnimEntryLite@NAnimationEntryBodge@@@Z

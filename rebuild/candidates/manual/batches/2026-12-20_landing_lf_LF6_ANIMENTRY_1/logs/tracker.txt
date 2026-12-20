@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	0073cc90	split_unknown	->	agree_pdb	1	?DeleteData@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@SIXPAX@Z
+MOVE	0073d180	split_fixable	->	agree_pdb	1	??0?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAE@PAVCAnimEntryLite@NAnimationEntryBodge@@@Z
+MOVE	00863090	split_fixable	->	agree_pdb	1	?Reset@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAEXPAVCAnimEntryLite@NAnimationEntryBodge@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
