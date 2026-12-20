@@ -1,0 +1,3 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/6a/CThingAICreature_GetTargetPosition_006a9520.cpp	73d7ce29bb76b6dcce94fa355694f53579c8e52e	40	stage/rebuild/src/compiled/00/6a/CThingAICreature_GetTargetPosition_006a9520.cpp	replace	cb2bc3de43156b52da619021cf7fe883b6c33d53
+rebuild/include/engine/CThingPlayerCreature.h	79798569a8cd4941916410bf473e7a3f3e5953c8	290	stage/rebuild/include/engine/CThingPlayerCreature.h	replace	c69cfcb42ced1558cb14564cf026dad0b987504a

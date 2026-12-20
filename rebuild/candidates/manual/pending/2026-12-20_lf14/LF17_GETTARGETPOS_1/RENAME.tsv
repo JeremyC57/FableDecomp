@@ -1,0 +1,2 @@
+old	new	address	note
+?GetTargetPosition@CThingAICreature@@QBE?AVC3DVector@@XZ	?GetTargetPosition@CThingPlayerCreature@@QBE?AVC3DVector@@XZ	006a9520	the self (respell_batch)
