@@ -1,0 +1,3 @@
+owner	old	new	target
+00cb1900	?PersistTraitsHelper_00cb13f0@@YGXPAX@Z	?RemoveI@CBaseList@@IAEPAXPAU__POSITION@@@Z	00cb13f0
+00cb1030	?Pop@CReactionQueue_00cb1030@@QAEPAUSReaction_00cb1030@@XZ	?RemoveHeadI@CBaseList@@IAEPAXXZ	00cb1900

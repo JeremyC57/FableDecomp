@@ -1,0 +1,308 @@
+diff --git a/rebuild/include/engine/CActiveEntityScriptBase.h b/rebuild/include/engine/CActiveEntityScriptBase.h
+index c5efc4d869..be69814cb5 100644
+--- a/rebuild/include/engine/CActiveEntityScriptBase.h
++++ b/rebuild/include/engine/CActiveEntityScriptBase.h
+@@ -51,6 +51,16 @@ public:
+ FABLE_STATIC_ASSERT_AT(42, sizeof(CActiveEntityScriptBase) == 0x58);
+ #endif
+ FABLE_STATIC_ASSERT_AT(44, offsetof(CActiveEntityScriptBase, Entity) == 0x48);
++#ifdef FABLE_RETAIL_CACTIVEENTITYSCRIPTBASE_CTOR_BODY
++// Per-TU opt-in (LF7, link-first, 2026-12-20; off by default): the one text of ??0CActiveEntityScriptBase@@QAE@ABVCScriptThing@@_KK@Z
++// (retail 0x00CE1110, 153 bytes), inline so the home row 0x00CE1110 and the ??_G row 0x00CE1200 (which constructs the class to emit
++// its vtable) carry the same pick-any COMDAT (rule 3 home, the unit / no-helper form). Needs FABLE_RETAIL_CSPAWNEDFUNCBASE_CTOR_BODY
++// (retail expands the base constructor here) and, for retail's in-place Entity copy, FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY.
++inline CActiveEntityScriptBase::CActiveEntityScriptBase(const CScriptThing& entity, FableNScriptUInt64 uid, unsigned long flags)
++    : CSpawnedFuncBase(entity.GetName(), 1), Flags(flags), EntityUID(uid), Entity(entity)
++{
++}
++#endif
+ 
+ #endif // FABLE_RETAIL_NSCRIPT && FABLE_RETAIL_SUSPENDABLE_PROCESS
+ #endif // FABLE_ENGINE_CACTIVEENTITYSCRIPTBASE_H
+diff --git a/rebuild/include/engine/CScriptThing.h b/rebuild/include/engine/CScriptThing.h
+index 812f880105..7bffb6f42e 100644
+--- a/rebuild/include/engine/CScriptThing.h
++++ b/rebuild/include/engine/CScriptThing.h
+@@ -405,4 +405,22 @@ inline bool CScriptThing::MsgIsHitByWithProjectileWeapon(const CCharString& name
+     return PImp->MsgIsHitByWithProjectileWeapon(name, distance);
+ }
+ #endif
++#if defined(FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR) && !defined(FABLE_RETAIL_HAUNTED_THING_MEMBERS_PASS31) && !defined(FABLE_RETAIL_SPEECH_THING_FUNCTIONS_PASS31) && !defined(FABLE_RETAIL_MINION_GUARD_CHATTER_PASS29) && !defined(FABLE_RETAIL_BATTLE_MINION_MEMBERS)
++// Per-TU opt-in (LF7, link-first, 2026-12-20; off by default): the one text of ~CScriptThing (retail 0x004AA840; empty body, the
++// members' and CBaseClass's destruction follow), inline, so every TU that emits CScriptThing's vtable emits the same pick-any
++// ??_GCScriptThing@@UAEPAXI@Z (87 bytes, the dtor expanded) as its home row 0x004AB170, which had these bodies as row text. The copy
++// constructor and assignment come first, as that row wrote them: VC7.1 expands the destructor into ??_G only when its body follows them
++// (measured on 0x004AB170: the destructor defined first is called out of line, so moving only the destructor broke that row's objeq).
++// This block moves 0x004AB170's existing row text as it was (all three bodies, same order); it adds no new form. A TU with FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY /
++// _IMPLICIT_ASSIGNMENT keeps those members implicit.
++#ifndef FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
++inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
++#endif
++#ifndef FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_ASSIGNMENT
++inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
++#endif
++inline CScriptThing::~CScriptThing()
++{
++}
++#endif
+ #endif // FABLE_ENGINE_CSCRIPTTHING_H
+diff --git a/rebuild/include/engine/CSpawnedFuncBase.h b/rebuild/include/engine/CSpawnedFuncBase.h
+index f8e071f02a..4e3054e7a8 100644
+--- a/rebuild/include/engine/CSpawnedFuncBase.h
++++ b/rebuild/include/engine/CSpawnedFuncBase.h
+@@ -67,6 +67,17 @@ public:
+     CCountedPointer<const NScript::CPredicateBase> PPredicate;           // +0x2c
+ };
+ FABLE_STATIC_ASSERT_AT(54, sizeof(CSpawnedFuncBase) == 0x34);
++#ifdef FABLE_RETAIL_CSPAWNEDFUNCBASE_CTOR_BODY
++// Per-TU opt-in (LF7, link-first, 2026-12-20; off by default): the one text of the constructor ??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z
++// (retail 0x00CDD450, 80 bytes), inline so every TU that needs the body (the CActiveEntityScriptBase ctor 0x00CE1110 expands it in place)
++// emits the same pick-any COMDAT as the home row 0x00CDD450 (rule 3 home, the unit / no-helper form). The microthread base is
++// (running true, stack 0x40, timeslice 0.1); no frames run (-1 / -1), no region, no predicate (members' default ctors).
++inline CSpawnedFuncBase::CSpawnedFuncBase(const CCharString& name, unsigned long id)
++    : CSuspendableProcessMicrothread(true, 0x40, 0.1f), ID(id), LastScriptFrame(-1), CurrentScriptFrame(-1), Name(name),
++      FuncPaused(false), Interrupted(false)
++{
++}
++#endif
+ FABLE_STATIC_ASSERT_AT(55, offsetof(CSpawnedFuncBase, ID) == 0x14);
+ FABLE_STATIC_ASSERT_AT(56, offsetof(CSpawnedFuncBase, Name) == 0x20);
+ FABLE_STATIC_ASSERT_AT(57, offsetof(CSpawnedFuncBase, PPredicate) == 0x2c);
+diff --git a/rebuild/src/compiled/00/4a/CScriptThing_ScalarDeletingDestructor_004ab170.cpp b/rebuild/src/compiled/00/4a/CScriptThing_ScalarDeletingDestructor_004ab170.cpp
+index cb270e265e..d540c44ebb 100644
+--- a/rebuild/src/compiled/00/4a/CScriptThing_ScalarDeletingDestructor_004ab170.cpp
++++ b/rebuild/src/compiled/00/4a/CScriptThing_ScalarDeletingDestructor_004ab170.cpp
+@@ -22,17 +22,12 @@
+ 
+ // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+ #define FABLE_RETAIL_NSCRIPT
++// LF7 (link-first, LF7_CTORHOME_1): the inline copy constructor, assignment and ~CScriptThing bodies that were row text here are the
++//   shared header opt-in FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR (the same text, the same order), so the other TUs that emit this
++//   vtable compile the same ??_GCScriptThing text. (The empty virtual destructor is defined out of line: VC7.1 then inlines it (and the member's ~CCountedPointer) into the deleting destructor; an in-class `{ }` body made the deleting destructor call ~CCountedPointer out of line instead (tried: DIFFER).)
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
+ #include "engine/CScriptThing.h"
+ // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+-inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
+-inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
+-
+-// The empty virtual destructor is defined out of line: VC7.1 then inlines it (and the member's
+-// ~CCountedPointer) into the deleting destructor; an in-class `{ }` body made the deleting destructor
+-// call ~CCountedPointer out of line instead (tried: DIFFER).
+-inline CScriptThing::~CScriptThing()
+-{
+-}
+ 
+ namespace {
+ // Inline-budget: scaffolding, not retail (NF328, 2026-11-24, the ~CScriptThing one-definition unit): a qualified explicit destructor call of
+diff --git a/rebuild/src/compiled/00/cd/CSpawnedFuncBase_CSpawnedFuncBase_00cdd450.cpp b/rebuild/src/compiled/00/cd/CSpawnedFuncBase_CSpawnedFuncBase_00cdd450.cpp
+index 469b6605c9..5bb801e347 100644
+--- a/rebuild/src/compiled/00/cd/CSpawnedFuncBase_CSpawnedFuncBase_00cdd450.cpp
++++ b/rebuild/src/compiled/00/cd/CSpawnedFuncBase_CSpawnedFuncBase_00cdd450.cpp
+@@ -12,44 +12,20 @@
+ //   engine/CSpawnedFuncBase.h flattens the vptr into a data member, so it cannot carry the vtable store or the base ctor call.
+ // Shape: member-initialiser order (ID, both frames -1, Name copy, AssociatedRegionName default, the two bools, the counted
+ //   pointer's inline zeroing ctor); no /EHsc (retail has no EH frame).
+-class CCharString {                                       // one pointer to the shared string data
+-public:
+-    void* PStringData;                                    // +0x00
+-    CCharString();                                        // 0x0099E4B0
+-    CCharString(const CCharString& other);                // 0x0099EC30
+-    ~CCharString();                                       // 0x0099EAE0
+-};
+-namespace NScript { class CPredicateBase; }
++// Home change (LF7, link-first, LF7_CTORHOME_1; rule 3, the unit / no-helper form): the body is the shared engine/CSpawnedFuncBase.h
++//   opt-in FABLE_RETAIL_CSPAWNEDFUNCBASE_CTOR_BODY (inline), the pick-any COMDAT (selection 2) that 0x00CE1110 and 0x00CE1200, which
++//   expand the constructor, also carry: one definition, no LNK2005 against a strong home. Was a local polymorphic model (CScriptProcessBase,
++//   whose ctor bound the made-up ??0CScriptProcessBase@@QAE@JJM@Z); now the shared headers, so the 0x00A44740 call binds the PDB spelling
++//   ??0CSuspendableProcessMicrothread@@IAE@_NJM@Z (still unresolved: nothing defines 0x00A44740 yet, as before).
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CSPAWNEDFUNCBASE_CTOR_BODY
++#define FABLE_RETAIL_CSPAWNEDFUNCBASE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_SUSPENDABLE_PROCESS
++#include "fable_string.h"
+ #include "engine/CCountedPointer.h"
+-// The 0x14-byte process base: CASuspendableProcess (vptr, Running +4, StopRunning +5, TerminateUsingExceptions +6,
+-// TimeProcessSliceStarted +8, TimesliceLength +0xC) plus the dword at +0x10 its (bool, long, float) ctor 0x00A44740 zeroes.
+-class CScriptProcessBase {
+-public:
+-    bool Running;                                         // +0x04
+-    bool StopRunning;                                     // +0x05
+-    bool TerminateUsingExceptions;                        // +0x06
+-    float TimeProcessSliceStarted;                        // +0x08
+-    float TimesliceLength;                                // +0x0C
+-    unsigned long ProcessState;                           // +0x10
+-    CScriptProcessBase(bool running, long stackSize, float timesliceFraction);   // 0x00A44740
+-    virtual ~CScriptProcessBase();
+-    virtual void SuspendableProcess() = 0;
+-};
+-class CSpawnedFuncBase : public CScriptProcessBase {      // Ego_r.pdb: 0x34 bytes
+-public:
+-    unsigned long ID;                                     // +0x14
+-    long LastScriptFrame;                                 // +0x18
+-    long CurrentScriptFrame;                              // +0x1C
+-    CCharString Name;                                     // +0x20
+-    CCharString AssociatedRegionName;                     // +0x24
+-    bool FuncPaused;                                      // +0x28
+-    bool Interrupted;                                     // +0x29
+-    CCountedPointer<const NScript::CPredicateBase> PPredicate;   // +0x2C
+-    CSpawnedFuncBase(const CCharString& name, unsigned long id);
+-    virtual ~CSpawnedFuncBase();
+-};
+-CSpawnedFuncBase::CSpawnedFuncBase(const CCharString& name, unsigned long id)
+-    : CScriptProcessBase(true, 0x40, 0.1f), ID(id), LastScriptFrame(-1), CurrentScriptFrame(-1), Name(name),
+-      FuncPaused(false), Interrupted(false)
+-{
+-}
+\ No newline at end of file
++#include "engine/CSpawnedFuncBase.h"
++
++#pragma inline_depth(0)
++namespace {   // Fidelity: scaffolding, not retail: one out-of-line call of the header's inline constructor (inlining off for this helper only), so this TU emits it as its COMDAT (the graded body); never called
++CSpawnedFuncBase* ConstructOne(const CCharString& name, unsigned long id) { return new CSpawnedFuncBase(name, id); }
++}
+diff --git a/rebuild/src/compiled/00/ce/CActiveEntityScriptBase_CActiveEntityScriptBase_00ce1110.cpp b/rebuild/src/compiled/00/ce/CActiveEntityScriptBase_CActiveEntityScriptBase_00ce1110.cpp
+index 237ba13f00..df66a21796 100644
+--- a/rebuild/src/compiled/00/ce/CActiveEntityScriptBase_CActiveEntityScriptBase_00ce1110.cpp
++++ b/rebuild/src/compiled/00/ce/CActiveEntityScriptBase_CActiveEntityScriptBase_00ce1110.cpp
+@@ -15,86 +15,23 @@
+ // survives; the counted pointer's info block is add-ref'd behind a null test).
+ // The CSpawnedFuncBase constructor must be `__forceinline` (a plain inline one is emitted out of line).
+ // Leaf: ??0CActiveEntityScriptBase
+-
+-#include "fable_compiler.h"
+-class CCharString { public:
+-    void* m_pData;
+-    CCharString();                              // 0x0099E4B0
+-    CCharString(const CCharString& other);      // 0x0099EC30
+-};
+-
+-struct SCountBlock {
+-    long m_count;                               // +0x00
+-};
+-
+-struct CScriptThingImpPointer {                 // CCountedPointer<CScriptThing>: data + shared count block
+-    void* PImp_Data;
+-    SCountBlock* PImp_Info;
+-    CScriptThingImpPointer(const CScriptThingImpPointer& other) : PImp_Data(other.PImp_Data), PImp_Info(other.PImp_Info)
+-    {
+-        if (PImp_Info != 0)
+-            ++PImp_Info->m_count;
+-    }
+-};
+-
+-class CBaseObject { public:                            // root of CScriptThing (vtable 0x01231710)
+-    virtual void v00();
+-};
+-
+-class CScriptThing : public CBaseObject { public:             // vtable 0x01238C8C, 12 bytes
+-    CScriptThingImpPointer PImp;                // +0x04
+-    virtual void v00();
+-    virtual const CCharString& GetName() const; // slot 1 (+0x04)
+-};
+-
+-struct CPredicatePointer {                      // CCountedPointer<NScript::CPredicateBase const>
+-    void* Data;
+-    void* Info;
+-    CPredicatePointer() : Data(0), Info(0) { }
+-};
+-
+-struct CEntityScriptPointer {                   // CCountedPointer<CEntityScriptBase>
+-    void* Data;
+-    void* Info;
+-    CEntityScriptPointer() : Data(0), Info(0) { }
+-};
+-
+-struct CScriptProcessBase {                     // the process root (0x14 bytes)
+-    virtual void v00();
+-    unsigned char _body[0x10];                  // +0x04
+-    CScriptProcessBase(long a, long size, float fraction);   // 0x00A44740
+-};
+-
+-class CSpawnedFuncBase : public CScriptProcessBase { public:  // vtable 0x012C2F9C, 0x34 bytes
+-    unsigned long ID;                           // +0x14
+-    long LastScriptFrame;                       // +0x18
+-    long CurrentScriptFrame;                    // +0x1c
+-    CCharString Name;                           // +0x20
+-    CCharString AssociatedRegionName;           // +0x24
+-    bool FuncPaused;                            // +0x28
+-    bool Interrupted;                           // +0x29
+-    CPredicatePointer PPredicate;               // +0x2c
+-    virtual void v00();
+-    FABLE_FORCEINLINE CSpawnedFuncBase(const CCharString& name)
+-        : CScriptProcessBase(1, 0x40, 0.1f), ID(1), LastScriptFrame(-1), CurrentScriptFrame(-1), Name(name),
+-          AssociatedRegionName(), FuncPaused(false), Interrupted(false), PPredicate() { }
+-};
+-
+-class CActiveEntityScriptBase : public CSpawnedFuncBase { public:   // vtable 0x012C3594, 0x58 bytes
+-    CEntityScriptPointer PEntityScript;         // +0x34
+-    unsigned long Flags;                        // +0x3c
+-    unsigned __int64 EntityUID;                 // +0x40
+-    CScriptThing Entity;                        // +0x48
+-    virtual void v00();
+-    CActiveEntityScriptBase(const CScriptThing& entity, unsigned __int64 entityUID, unsigned long flags);
+-};
+-
+-CActiveEntityScriptBase::CActiveEntityScriptBase(const CScriptThing& entity, unsigned __int64 entityUID,
+-                                                 unsigned long flags)
+-    : CSpawnedFuncBase(entity.GetName())
+-    , PEntityScript()
+-    , Flags(flags)
+-    , EntityUID(entityUID)
+-    , Entity(entity)
+-{
+-}
+\ No newline at end of file
++// Home change (LF7, link-first, LF7_CTORHOME_1; rule 3, the unit / no-helper form): the body is the shared engine/CActiveEntityScriptBase.h
++//   opt-in FABLE_RETAIL_CACTIVEENTITYSCRIPTBASE_CTOR_BODY (inline; the base constructor expanded through FABLE_RETAIL_CSPAWNEDFUNCBASE_CTOR_BODY,
++//   the Entity copy through the existing FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY), the pick-any COMDAT that the ??_G row 0x00CE1200 also carries
++//   (it constructs the class to emit the vtable): one definition, no LNK2005 against a strong home. Was a local model whose base call bound
++//   the made-up ??0CScriptProcessBase@@QAE@JJM@Z; now ??0CSuspendableProcessMicrothread@@IAE@_NJM@Z (0x00A44740, still unresolved, as before).
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
++#define FABLE_RETAIL_CSPAWNEDFUNCBASE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_CSPAWNEDFUNCBASE_CTOR_BODY
++#define FABLE_RETAIL_CACTIVEENTITYSCRIPTBASE_CTOR_BODY
++#define FABLE_RETAIL_SUSPENDABLE_PROCESS
++#include "fable_string.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CActiveEntityScriptBase.h"
++
++#pragma inline_depth(0)
++namespace {   // Fidelity: scaffolding, not retail: one out-of-line call of the header's inline constructor (inlining off for this helper only), so this TU emits it as its COMDAT (the graded body); never called
++CActiveEntityScriptBase* ConstructOne(const CScriptThing& entity, FableNScriptUInt64 uid, unsigned long flags) { return new CActiveEntityScriptBase(entity, uid, flags); }
++}
+diff --git a/rebuild/src/compiled/00/ce/CActiveEntityScriptBase_scalardeletingdestructor_00ce1200.cpp b/rebuild/src/compiled/00/ce/CActiveEntityScriptBase_scalardeletingdestructor_00ce1200.cpp
+index 3e5327940c..6f22ed6ee6 100644
+--- a/rebuild/src/compiled/00/ce/CActiveEntityScriptBase_scalardeletingdestructor_00ce1200.cpp
++++ b/rebuild/src/compiled/00/ce/CActiveEntityScriptBase_scalardeletingdestructor_00ce1200.cpp
+@@ -10,20 +10,20 @@
+ // Shape: `new` of the class with the constructor (retail body 0x00CE1110) defined inline is this TU's emitter of the vtable and so
+ //   of ??_G (descriptive emitter name, not graded).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
++#define FABLE_RETAIL_CSPAWNEDFUNCBASE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_CSPAWNEDFUNCBASE_CTOR_BODY
++#define FABLE_RETAIL_CACTIVEENTITYSCRIPTBASE_CTOR_BODY
+ #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+ #include "fable_string.h"
+ #include "engine/CCountedPointer.h"
+ #include "engine/CActiveEntityScriptBase.h"
+ 
+-inline CSpawnedFuncBase::CSpawnedFuncBase(const CCharString& name, unsigned long id)
+-    : CSuspendableProcessMicrothread(true, 0x40, 0.1f), ID(id), LastScriptFrame(-1), CurrentScriptFrame(-1), Name(name),
+-      FuncPaused(false), Interrupted(false)
+-{
+-}
+-inline CActiveEntityScriptBase::CActiveEntityScriptBase(const CScriptThing& entity, FableNScriptUInt64 uid, unsigned long flags)
+-    : CSpawnedFuncBase(entity.GetName(), 1), Flags(flags), EntityUID(uid), Entity(entity)
+-{
+-}
++// LF7 (link-first, LF7_CTORHOME_1): both constructor bodies now come from the shared headers' guarded opt-ins
++//   (FABLE_RETAIL_CSPAWNEDFUNCBASE_CTOR_BODY, FABLE_RETAIL_CACTIVEENTITYSCRIPTBASE_CTOR_BODY), the one text the homes 0x00CDD450 / 0x00CE1110
++//   also compile, so this TU's pick-any copies are identical to theirs (they were row text here: an LNK2005 against the strong
++//   0x00CDD450 / 0x00CE1110). FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY (existing opt-in) expands the Entity copy in place, as retail 0x00CE1110 does.
+ CActiveEntityScriptBase* NewActiveEntityScriptBase(const CScriptThing& entity, FableNScriptUInt64 uid, unsigned long flags)
+ {
+     return new CActiveEntityScriptBase(entity, uid, flags);

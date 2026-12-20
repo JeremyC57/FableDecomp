@@ -1,0 +1,3 @@
+address	field	old	new
+00a6dd80	name	sub_00a6dd80	CCountedPointer<const CIPhysicsFacesSegmentBase>::DeleteData
+00a6e9a0	name	CCountedPointer_00a6dd80::Reset	CCountedPointer<const CIPhysicsFacesSegmentBase>::Reset

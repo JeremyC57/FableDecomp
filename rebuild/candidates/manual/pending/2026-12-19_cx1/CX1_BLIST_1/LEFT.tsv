@@ -1,0 +1,2 @@
+owner	target	X	P	reason
+00caff70	00cb13f0	?RemoveAt@CNodeList_00caff70@@QAEXPAX@Z	?RemoveI@CBaseList@@IAEPAXPAU__POSITION@@@Z	binder respell left (ruled shape (b), CX1_BLIST_1): 0x00CAFF70 (vendor-proof ?Remove@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z, landed on the placeholder self ?RemoveTrackNode@CEditControlCentre_00caff70) binds CBaseList::RemoveI under its own made-up spelling ?RemoveAt@CNodeList_00caff70 (and GetI / GetNextI likewise), which no row defined at HEAD either; it needs a port of its own (CCmdQueue onto the wxlist model); renamed, not cleared

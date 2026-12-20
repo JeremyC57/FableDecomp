@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+00a6dd80	?DeleteData@?$CCountedPointer@$$CBVCIPhysicsFacesSegmentBase@@@@SIXPAX@Z	pdb	FableWin.pdb 0x030FCA00 (one PDB set)	C
+00a6e9a0	?Reset@?$CCountedPointer@$$CBVCIPhysicsFacesSegmentBase@@@@QAEXPBVCIPhysicsFacesSegmentBase@@@Z	pdb	Ego_r.pdb 0x00B4EEF0 + FableWin.pdb 0x030FA970	C

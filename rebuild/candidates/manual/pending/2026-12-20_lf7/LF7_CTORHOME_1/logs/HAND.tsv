@@ -1,0 +1,5 @@
+owner	old	new	target
+00cdd450	??0CScriptProcessBase@@QAE@_NJM@Z	??0CSuspendableProcessMicrothread@@IAE@_NJM@Z	00a44740
+00ce1110	??0CScriptProcessBase@@QAE@JJM@Z	??0CSuspendableProcessMicrothread@@IAE@_NJM@Z	00a44740
+00ce1200	??0CActiveEntityScriptBase@@QAE@ABVCScriptThing@@_KK@Z	??0CActiveEntityScriptBase@@QAE@ABVCScriptThing@@_KK@Z	-
+004ab170	??_7CScriptThing@@6B@	??_7CScriptThing@@6B@	-

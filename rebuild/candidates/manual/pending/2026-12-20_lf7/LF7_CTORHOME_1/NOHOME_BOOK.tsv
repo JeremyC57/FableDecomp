@@ -1,0 +1,3 @@
+symbol	shape	source	note
+??_GCActiveEntityScriptBase@@UAEPAXI@Z	addr:00ce1200	LF7_CTORHOME_1	slot 0 of the CActiveEntityScriptBase vftable 0x012C3594 that the 0x00CE1110 ctor stores (reached by the leaf); the copy grades EQ at 0x00CE1200 (48 bytes), the kit row that takes this spelling as its self
+??_GCSpawnedFuncBase@@UAEPAXI@Z	addr:00cdd4a0	LF7_CTORHOME_1	slot 0 of the CSpawnedFuncBase vftable 0x012C2F9C that the 0x00CE1110 ctor stores through its inline CSpawnedFuncBase base ctor (reached by the leaf); the copy grades EQ at 0x00CDD4A0 (30 bytes, the landed ??_GCSpawnedFuncBase row)

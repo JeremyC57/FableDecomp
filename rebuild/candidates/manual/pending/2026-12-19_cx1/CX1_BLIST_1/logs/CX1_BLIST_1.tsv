@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00cb1900	CX1	respell	X_self	self_other	?RemoveHeadI@CBaseList@@IAEPAXXZ	00cb1900,00cb1030	
+00cb13f0	CX1	respell	X_self	self_other	?RemoveI@CBaseList@@IAEPAXPAU__POSITION@@@Z	00cb13f0,00cb1900	
