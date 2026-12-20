@@ -1,0 +1,2 @@
+old	new	address	note
+?UninitModeClickPastText@CPlayer_Methods@@QAEXJPAVCProcessedInput@@@Z	?UninitModeYesNoQuestion@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	00633670	the self (respell_batch)
