@@ -1,0 +1,3 @@
+owner	old	new	target
+009eef90	?Detach_009eecc0@CTCCarryable@@QAEXI@Z	?_M_erase@?$_Rb_tree@DU?$pair@$$CBDVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBDVCCharString@@@std@@@2@U?$less@D@2@V?$allocator@U?$pair@$$CBDVCCharString@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBDVCCharString@@@std@@@2@@Z	009eecc0
+009ef2e0	?Detach_009eecc0@CTCCarryable@@QAEXI@Z	?_M_erase@?$_Rb_tree@DU?$pair@$$CBDVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBDVCCharString@@@std@@@2@U?$less@D@2@V?$allocator@U?$pair@$$CBDVCCharString@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBDVCCharString@@@std@@@2@@Z	009eecc0
