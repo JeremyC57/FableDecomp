@@ -1,0 +1,5 @@
+address	new_symbol	basis	evidence	lane
+00640000	?GetWorld@CViewBase@NDisplayView@@IAEAAVCWorld@@XZ	pdb	Ego_r.pdb 0x006793A0 + FableWin.pdb 0x0220EFE0 ?GetWorld@CViewBase@NDisplayView@@IAEAAVCWorld@@XZ	A
+00640010	?PeekWorld@CViewBase@NDisplayView@@IBEABVCWorld@@XZ	pdb	Ego_r.pdb 0x006793B0 + FableWin.pdb 0x0220F000 ?PeekWorld@CViewBase@NDisplayView@@IBEABVCWorld@@XZ	A
+00640020	?PeekDisplayEngine@CViewBase@NDisplayView@@IBEABVCDisplayEngine@@XZ	pdb	Ego_r.pdb 0x006793C0 + FableWin.pdb 0x0220F020 ?PeekDisplayEngine@CViewBase@NDisplayView@@IBEABVCDisplayEngine@@XZ	A
+00640030	?GetDisplayEngine@CViewBase@NDisplayView@@IAEAAVCDisplayEngine@@XZ	pdb	Ego_r.pdb 0x006793D0 + FableWin.pdb 0x0220F040 ?GetDisplayEngine@CViewBase@NDisplayView@@IAEAAVCDisplayEngine@@XZ	A

@@ -1,0 +1,6 @@
+old	new	address	note
+?GetDisplayEngine@CViewBase@@QAEPAXXZ	?GetWorld@CViewBase@NDisplayView@@IAEAAVCWorld@@XZ	00640000	the self (respell_batch)
+?GetDisplayEngine@CViewBase@@QAEPAXXZ	?PeekWorld@CViewBase@NDisplayView@@IBEABVCWorld@@XZ	00640010	the self (respell_batch)
+?GetDisplayEngine@CViewBase@@QAEPAXXZ	?PeekDisplayEngine@CViewBase@NDisplayView@@IBEABVCDisplayEngine@@XZ	00640020	the self (respell_batch)
+?GetDisplayEngine@CViewBase@@QAEPAXXZ	?GetDisplayEngine@CViewBase@NDisplayView@@IAEAAVCDisplayEngine@@XZ	00640030	the self (respell_batch)
+?GetDisplayEngine@CViewBase@@QAEPAXXZ	?PeekWorld@CViewBase@NDisplayView@@IBEABVCWorld@@XZ	0069e8f0	the call / reference to 0x00640010 (respell_batch)

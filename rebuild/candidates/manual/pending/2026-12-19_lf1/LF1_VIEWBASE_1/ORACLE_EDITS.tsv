@@ -1,0 +1,5 @@
+address	field	old	new
+00640000	name	CViewBase::GetDisplayEngine	NDisplayView::CViewBase::GetWorld
+00640010	name	CViewBase::GetDisplayEngine	NDisplayView::CViewBase::PeekWorld
+00640020	name	CViewBase::GetDisplayEngine	NDisplayView::CViewBase::PeekDisplayEngine
+00640030	name	CViewBase::GetDisplayEngine	NDisplayView::CViewBase::GetDisplayEngine
