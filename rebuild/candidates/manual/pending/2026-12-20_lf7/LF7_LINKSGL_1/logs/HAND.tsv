@@ -1,0 +1,7 @@
+owner	old	new	target
+0065b854	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z	004cc340
+00664d00	?IsBlocking@CThingCreatureBase@@QBE_NXZ	?IsBlocking@CThingCreatureBase@@QBE_NXZ	00664d00
+00d16bb0	??0CSpawnedFuncPhase3@@QAE@ABVCCharString@@KP8CQ_BountyHuntScript@NScript@@AEXUCScriptThingRuntime@@@ZPAV23@1@Z	??0CSpawnedFuncPhase3@@QAE@ABVCCharString@@KP8CQ_BountyHuntScript@NScript@@AEXUCScriptThingRuntime@@@ZPAV23@1@Z	-
+00d167c0	??0CSpawnedFuncPhase3@@QAE@ABVCCharString@@KP8CQ_BountyHuntScript@NScript@@AEXUCScriptThingRuntime@@@ZPAV23@1@Z	??0CSpawnedFuncPhase3@@QAE@ABVCCharString@@KP8CQ_BountyHuntScript@NScript@@AEXUCScriptThingRuntime@@@ZPAV23@1@Z	-
+00f08c30	??0CSpawnedFuncAmbush@@QAE@ABVCCharString@@KP8CQ_AmbushTradersScript@NScript@@AEXVCScriptThing@@@ZPAV23@UCScriptThingRuntime@@@Z	??0CSpawnedFuncAmbush@@QAE@ABVCCharString@@KP8CQ_AmbushTradersScript@NScript@@AEXVCScriptThing@@@ZPAV23@UCScriptThingRuntime@@@Z	-
+00f08a30	??0CSpawnedFuncAmbush@@QAE@ABVCCharString@@KP8CQ_AmbushTradersScript@NScript@@AEXVCScriptThing@@@ZPAV23@UCScriptThingRuntime@@@Z	??0CSpawnedFuncAmbush@@QAE@ABVCCharString@@KP8CQ_AmbushTradersScript@NScript@@AEXVCScriptThing@@@ZPAV23@UCScriptThingRuntime@@@Z	-

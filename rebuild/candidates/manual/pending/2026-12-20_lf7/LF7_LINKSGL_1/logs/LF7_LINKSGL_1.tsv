@@ -1,0 +1,7 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00664d00	LF7	respell	X_self	self_other	?IsBlocking@CThingCreatureBase@@QBE_NXZ	00664d00	
+004cc340	LF7	respell	X_caller	caller	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z	0065b854	
+00d16bb0	LF7	respell	X_self	self_other	?Init@CBH_Hostage2@CQ_BountyHuntScript@NScript@@EAEXXZ	00d16bb0	
+00d167c0	LF7	respell	X_self	self_other	?Init@CBH_Hostage1@CQ_BountyHuntScript@NScript@@EAEXXZ	00d167c0	
+00f08c30	LF7	respell	X_self	self_other	?Init@CAT_ConvoyMember@CQ_AmbushTradersScript@NScript@@EAEXXZ	00f08c30	
+00f08a30	LF7	respell	X_self	self_other	?Init@CAT_Phase1Archer@CQ_AmbushTradersScript@NScript@@EAEXXZ	00f08a30	
