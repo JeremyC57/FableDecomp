@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00548740	LF6	respell	X_self	self_other	?GetShowTargetingStatus@CUserProfileManager@@QBE_NXZ	00548740	
+005ee146	LF6	respell	X_self	self_other	?GetNumAssignedReceivedAbilities@CTCInventoryAbilities@@QBEJXZ	005ee146	

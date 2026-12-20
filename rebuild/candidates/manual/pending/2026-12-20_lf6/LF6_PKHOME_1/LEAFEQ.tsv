@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+00548740	?IsShowingTargetingStatus@CUserProfileManager_Retail@@QAE_NXZ	?GetShowTargetingStatus@CUserProfileManager@@QBE_NXZ
+005ee146	?GetNumAssignedReceivedAbilities@CTCInventoryAbilities_Retail@@QBEJXZ	?GetNumAssignedReceivedAbilities@CTCInventoryAbilities@@QBEJXZ
