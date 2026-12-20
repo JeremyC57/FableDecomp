@@ -1,0 +1,16 @@
+0053eda0	??0C2DBoxF@@QAE@XZ	listed: unbooked, unreached
+0053eda0	??0C2DExtentsF@@QAE@MM@Z	listed: unbooked, unreached
+0053eda0	??0C2DVector@@QAE@ABV0@@Z	listed: unbooked, unreached
+0053eda0	??A?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEAAPAVCComponent@NUISystem@@I@Z	listed: unbooked, unreached
+0053eda0	??A?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAEAAV?$CCountedPointer@VCComponent@NUISystem@@@@I@Z	listed: unbooked, unreached
+0053eda0	??C?$CCountedPointer@VCComponent@NUISystem@@@@QBEPAVCComponent@NUISystem@@XZ	listed: unbooked, unreached
+0053eda0	?Get@?$CCountedPointer@VCComponent@NUISystem@@@@QBEPAVCComponent@NUISystem@@XZ	listed: unbooked, unreached
+0053eda0	?GetExtents@C2DBoxF@@QBE?AVC2DExtentsF@@XZ	listed: unbooked, unreached
+0053eda0	?GetHeight@C2DBoxF@@QBEMXZ	listed: unbooked, unreached
+0053eda0	?GetTLX@C2DBoxF@@QBEMXZ	listed: unbooked, unreached
+0053eda0	?GetTLY@C2DBoxF@@QBEMXZ	listed: unbooked, unreached
+0053eda0	?GetWidth@C2DBoxF@@QBEMXZ	listed: unbooked, unreached
+0053eda0	?begin@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@XZ	listed: unbooked, unreached
+0053eda0	?begin@?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCComponent@NUISystem@@@@XZ	listed: unbooked, unreached
+0053eda0	?size@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QBEIXZ	listed: unbooked, unreached
+0053eda0	?size@?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QBEIXZ	listed: unbooked, unreached

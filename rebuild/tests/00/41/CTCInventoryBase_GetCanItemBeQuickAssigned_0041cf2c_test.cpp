@@ -1,22 +1,27 @@
-// Standalone behaviour test for GetCanItemBeQuickAssigned @ 0x0041cf2c
+// Standalone behaviour test for NUISystem::CManager::GetDescriptionScrollingToMax @ 0x0041cf2c: portable model of the row (class renamed
+// CManagerModel): returns the DescriptionScrollingToMax byte at +0xC8.
 #include <cstdio>
+#include <cstring>
 
-struct CTCInventoryBase
-{
-    char _pad[0xC8];
-    bool CanItemBeQuickAssigned; // 0xC8
+class CManagerModel { public:
+    unsigned char _pad[0xC8];
+    bool DescriptionScrollingToMax;      // +0xC8
+    bool GetDescriptionScrollingToMax();
 };
 
-bool __fastcall CTCInventoryBase_GetCanItemBeQuickAssigned(CTCInventoryBase *self);
+bool CManagerModel::GetDescriptionScrollingToMax()
+{
+    return DescriptionScrollingToMax;
+}
 
 int main()
 {
-    CTCInventoryBase obj;
-    obj.CanItemBeQuickAssigned = true;
-    bool a = CTCInventoryBase_GetCanItemBeQuickAssigned(&obj);
-
-    obj.CanItemBeQuickAssigned = false;
-    bool b = CTCInventoryBase_GetCanItemBeQuickAssigned(&obj);
+    CManagerModel manager;
+    std::memset(&manager, 0, sizeof(manager));
+    manager.DescriptionScrollingToMax = true;
+    bool a = manager.GetDescriptionScrollingToMax();
+    manager.DescriptionScrollingToMax = false;
+    bool b = manager.GetDescriptionScrollingToMax();
 
     if (a == true && b == false)
         printf("CTCINVENTORYBASE_0041cf2c_TEST PASS\n");

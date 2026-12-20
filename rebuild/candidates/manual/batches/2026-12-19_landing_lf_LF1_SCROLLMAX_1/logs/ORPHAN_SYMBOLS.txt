@@ -1,0 +1,2 @@
+?CTCInventoryBase_GetCanItemBeQuickAssigned@@YI_NPAUCTCInventoryBase@@@Z	0041cf2c
+?IsScrollUnclamped@CManager@NUISystem@@QAE_NXZ	0041cf2c

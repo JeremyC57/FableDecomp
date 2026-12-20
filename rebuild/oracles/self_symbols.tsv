@@ -268,7 +268,7 @@ address	symbol	status	leaf_given
 0041cc11	?ProcessEvent@CControllerDisconnect@@QAEXH@Z	MATCH	ProcessEvent
 0041ce6a	?CManager_ClearErrorMessage@@YIXPAUCManager@@@Z	MATCH	ClearErrorMessage
 0041ce9d	?UpdateErrorMessage@CManager@NUISystem@@QAEXM@Z	MATCH	UpdateErrorMessage@CManager
-0041cf2c	?CTCInventoryBase_GetCanItemBeQuickAssigned@@YI_NPAUCTCInventoryBase@@@Z	MATCH	GetCanItemBeQuickAssigned
+0041cf2c	?GetDescriptionScrollingToMax@CManager@NUISystem@@QAE_NXZ	MATCH	?GetDescriptionScrollingToMax@CManager@NUISystem@@QAE_NXZ
 0041cfb2	?GetTextBySymbol@@YG?AVCWideString@@ABVCCharString@@@Z	RELOCATION_MATCH	GetTextBySymbol
 0041d03c	?RenderErrorMessage@CManager@NUISystem@@QAEXAAVCIEngine@@@Z	RELOCATION_MATCH	?RenderErrorMessage@CManager@NUISystem@@QAEXAAVCIEngine@@@Z
 0041d8e7	?GetMiscThingsDef@CManager@NUISystem@@UAE?AV?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@XZ	RELOCATION_MATCH	GetMiscThingsDef

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0041cf2c   MATCH            PASS   GetDescriptionScrollingToMax
+
+WINS: 1
+  0041cf2c MATCH NUISystem::CManager::?GetDescriptionScrollingToMax@CManager@NUISystem@@QAE_NXZ

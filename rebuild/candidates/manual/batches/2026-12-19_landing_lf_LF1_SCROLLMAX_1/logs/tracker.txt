@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	0041cf2c	split_unknown	->	agree_pdb	1	?GetDescriptionScrollingToMax@CManager@NUISystem@@QAE_NXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

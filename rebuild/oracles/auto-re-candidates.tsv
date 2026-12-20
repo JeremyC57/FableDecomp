@@ -92,7 +92,7 @@ address	name	length	bytes
 00c2d7b0	CTCInventory_CheckSlotTypeNegative	22	0fb7410e83e800740a48740348750483c8ffc333c0c3
 0042da70	CDefClassBase::IsParentDef	3	32c0c3
 0042daa0	CDefClassBase::GetPSubDefInfoMap	3	33c0c3
-0041cf2c	_global::GetMember_byte0xc8_0041cf2c	7	8a81c8000000c3
+0041cf2c	NUISystem::CManager::GetDescriptionScrollingToMax	7	8a81c8000000c3
 00ba7fe0	CEngineInternalPrimitiveMeshBase::GetMorphInfo	3	33c0c3
 00692460	CCreatureActionBase::GetAnimDelayTime	3	33c0c3
 00661ec0	CThingCreatureBase::GetCombatManager	9	e8eb5be6ff8b404cc3

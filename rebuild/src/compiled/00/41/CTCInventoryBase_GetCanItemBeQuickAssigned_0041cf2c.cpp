@@ -1,20 +1,13 @@
-// NInventory::CTCInventoryBase::GetCanItemBeQuickAssigned @ 0x0041cf2c
-// Leaf: GetCanItemBeQuickAssigned
-// Retail: 8a 81 c8 00 00 00 c3  ->  mov al,BYTE PTR [ecx+0xc8]; ret
-//
-// This is a this-only byte accessor. Modeled as __fastcall so the object
-// pointer arrives in ECX (byte-identical to __fastcall for a this-only
-// member). Reading the bool field at +0xC8 into AL and returning it
-// yields exactly `mov al,[ecx+0xc8]; ret` under cl /O2.
-
-struct CTCInventoryBase
+// NUISystem::CManager::GetDescriptionScrollingToMax -- LF1 link-first respell (unresolved alias)
+// Leaf: ?GetDescriptionScrollingToMax@CManager@NUISystem@@QAE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0041CF2C: `mov al,[ecx+0C8h] ; ret` (DescriptionScrollingToMax).
+// Name (LF1 link-first, 2026-12-19): Ego_r.pdb 0x0042D7E2 + FableWin.pdb 0x01B10935 ?GetDescriptionScrollingToMax@CManager@NUISystem@@QAE_NXZ (public);
+//   Ego_r order and spacing match retail (Ego_r 0x0042D7D5 / E2 / E9 / F6 = retail 0x0041CF1F / 2C / 33 / 40, the landed setter/getter rows).
+//   The landed caller 0x0053EDA0 NUISystem::CScrollingViewport::ScrollChildren is respelt to this name in the same kit (it bound the
+//   descriptive IsScrollUnclamped). Was the stand-in CTCInventoryBase_GetCanItemBeQuickAssigned (a byte-identical manifest label).
+#define FABLE_RETAIL_CMANAGER_DESCRIPTIONSCROLLING
+#include "engine/NUISystem_CManager.h"
+bool NUISystem::CManager::GetDescriptionScrollingToMax()
 {
-    char _pad[0xC8];      // 0x00 .. 0xC7
-    bool CanItemBeQuickAssigned; // 0xC8
-};
-
-// __fastcall puts the first (only) arg in ECX == this.
-bool __fastcall CTCInventoryBase_GetCanItemBeQuickAssigned(CTCInventoryBase *self)
-{
-    return self->CanItemBeQuickAssigned;
+    return DescriptionScrollingToMax;
 }

@@ -1,0 +1,10 @@
+# leaf ?ScrollChildren@CScrollingViewport@NUISystem@@UAEX_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_fabsf
+EQ	EQ	00415a10	c	pickany	7	7	n	n	?fabs@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCChildPointer@NUISystem@@QBEPAVCComponent@1@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CChildVector@NUISystem@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACChildVector@NUISystem@@QAEAAUCChildPointer@1@I@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CComponentVector@NUISystem@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACComponentVector@NUISystem@@QAEAAPAVCComponent@1@I@Z

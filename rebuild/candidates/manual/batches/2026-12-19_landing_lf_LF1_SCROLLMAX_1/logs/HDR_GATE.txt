@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/41/CTCInventoryBase_GetCanItemBeQuickAssigned_0041cf2c_test.cpp: new local class CManagerModel (no shared header)

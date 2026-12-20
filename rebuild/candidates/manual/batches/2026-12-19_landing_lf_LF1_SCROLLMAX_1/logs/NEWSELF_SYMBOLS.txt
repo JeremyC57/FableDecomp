@@ -1,0 +1,1 @@
+?GetDescriptionScrollingToMax@CManager@NUISystem@@QAE_NXZ

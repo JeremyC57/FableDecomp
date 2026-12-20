@@ -717,7 +717,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0041ce9d	UpdateErrorMessage	NUISystem::CManager	__thiscall	void	2	CManager *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CManager_UpdateErrorMessage_0041ce9d.cpp
 0041ceb3	PlaySample	NUISystem::CManager	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\41\0x0041CEB3_global_CASound_PlayFromSymbol.cpp				
 0041cf1f	SetMember_byte0xc8_0041cf1f	_global	__thiscall	void	2	CTCPhysicsNavigator *,bool	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CTCPhysicsNavigator_EnableNavigator_0041cf1f.cpp
-0041cf2c	GetMember_byte0xc8_0041cf2c	_global	__thiscall	bool	1	CTCInventoryBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CTCInventoryBase_GetCanItemBeQuickAssigned_0041cf2c.cpp
+0041cf2c	GetDescriptionScrollingToMax	NUISystem::CManager	__thiscall	bool	1	CTCInventoryBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CTCInventoryBase_GetCanItemBeQuickAssigned_0041cf2c.cpp
 0041cf33	SetMember_dword0xc4_0041cf33	_global	__thiscall	void	2	CObservable *,CObserver *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CObservable_AddExclusiveObserver_0041cf33.cpp
 0041cf40	GetMember_float0xc4_0041cf40	_global	__thiscall	float	2	CMap *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CMap_DrawGetSeaLevel_0041cf40.cpp
 0041cf47	GetUIScale	NUISystem::CManager	__thiscall	C2DVector	1	CManager *	1	yes	accepted									

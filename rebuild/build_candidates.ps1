@@ -693,7 +693,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0041cf2c'
-        Module = '_global'
+        Module = 'NUISystem::CManager'
         Source = '00/41/CTCInventoryBase_GetCanItemBeQuickAssigned_0041cf2c.cpp'
         TestSource = '00/41/CTCInventoryBase_GetCanItemBeQuickAssigned_0041cf2c_test.cpp'
         PassPattern = 'CTCINVENTORYBASE_0041cf2c_TEST PASS'

@@ -22412,7 +22412,6 @@ __imp__VirtualQuery@12	0143fe80	00a65720
 ?ProcessEvent@CClickable@NUISystem@@UAEXW4EEvent@2@@Z	0055ad60	0053d200
 ?Cancel@CRedefinerList@NUISystem@@SIXXZ	00556470	0053ddd0
 ?GetDescriptionScrollingOffset@CManager@NUISystem@@QAEMXZ	0041cf40	0053eda0
-?IsScrollUnclamped@CManager@NUISystem@@QAE_NXZ	0041cf2c	0053eda0
 ?PushZTargetMode@CGameCameraManager@@QAEXXZ	00698e40	006355d0
 ?PushSpecialCameraMode@CGameCameraManager@@QAEXXZ	00698f50	00635a50
 ?PushProjectileWeaponMode@CGameCameraManager@@QAEXXZ	00698d10	00635bf0
@@ -46132,3 +46131,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ??$GFSerialiseVectorBinaryOut@VCDefString@@@@YIXAAVCDataOutputStream@@ABV?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@@Z	004e95f5	004e959d
 ?PGameEventManager@NAnimationEvents@@3V?$CCountedPointer@VCManager@NAnimationEvents@@@@A	013babb4	006f90b0
 ?PSoundEventManager@NAnimationEvents@@3V?$CCountedPointer@VCManager@NAnimationEvents@@@@A	013babbc	006f90c0
+?GetDescriptionScrollingToMax@CManager@NUISystem@@QAE_NXZ	0041cf2c	0041cf2c
