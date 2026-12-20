@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c3c750	?CreateHardwareBuffer@CSoundBuffer_00c3c750@@QAEJXZ	?Use@CSalBuffer@@QAEHXZ	?g_pAudioDevice_0143bc2c@@3PAUCAudioDevice_00c3c750@@A	?g_pSal@@3PAVCSalPlatform@@A
+00c3c750	?CreateHardwareBuffer@CSoundBuffer_00c3c750@@QAEJXZ	?Use@CSalBuffer@@QAEHXZ	?GetDesc@CSoundBuffer_00c3c750@@QBEPBUSBufferDesc_00c3c750@@XZ	?GetDesc@CSalBufferBase@@QBEABU_CBUFFERDESC@@XZ
+00c3c750	?CreateHardwareBuffer@CSoundBuffer_00c3c750@@QAEJXZ	?Use@CSalBuffer@@QAEHXZ	?Create@CDeviceBuffer_00c3c750@@QAEJPBUSBufferDesc_00c3c750@@@Z	?Create@CSalOpenALBuffer@@QAEHABU_CBUFFERDESC@@@Z

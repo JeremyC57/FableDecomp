@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?Create@CDeviceBuffer_00c3c750@@QAEJPBUSBufferDesc_00c3c750@@@Z	00c4dc40	00c3c750	respell_batch CX1_CODAUSE_1: every binder of this spelling is respelt (00c3c750)
+delete	?GetDesc@CSoundBuffer_00c3c750@@QBEPBUSBufferDesc_00c3c750@@XZ	00c3c4a0	00c3c750	respell_batch CX1_CODAUSE_1: every binder of this spelling is respelt (00c3c750)
+delete	?g_pAudioDevice_0143bc2c@@3PAUCAudioDevice_00c3c750@@A	0143bc2c	00c3c750	respell_batch CX1_CODAUSE_1: every binder of this spelling is respelt (00c3c750)
+add	?Create@CSalOpenALBuffer@@QAEHABU_CBUFFERDESC@@@Z	00c4dc40	00c3c750	respell_batch CX1_CODAUSE_1: the PDB spelling, bound by 00c3c750

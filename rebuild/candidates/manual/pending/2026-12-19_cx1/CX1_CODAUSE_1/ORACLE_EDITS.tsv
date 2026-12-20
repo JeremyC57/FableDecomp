@@ -1,0 +1,2 @@
+address	field	old	new
+00c3c750	name	CSoundBuffer_00c3c750::CreateHardwareBuffer	CSalBuffer::Use
