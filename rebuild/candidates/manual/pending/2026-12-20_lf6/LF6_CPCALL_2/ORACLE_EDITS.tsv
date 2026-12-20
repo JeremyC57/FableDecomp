@@ -1,0 +1,2 @@
+address	field	old	new
+0056c880	name	CCountedPointer_0056c0f0::CCountedPointer_0056c0f0	CCountedPointer<NCameraModes::CBase>::CCountedPointer
