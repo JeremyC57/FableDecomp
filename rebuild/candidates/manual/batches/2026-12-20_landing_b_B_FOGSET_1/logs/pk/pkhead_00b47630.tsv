@@ -1,0 +1,10 @@
+# leaf ?SetupDefaultFogStates@CEngineLightingManager@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0C4DVector@@QAE@MMMM@Z
+NOADDR	NOADDR	-	-	pickany	88	-	n	n	??0CMatrix3x4@@QAE@MMMMMMMMMMMM@Z
+NOADDR	NOADDR	-	-	pickany	375	-	n	n	?PreMultiply@CMatrix3x4@@QAEXABV1@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?AddStateToUpdateList@CRenderStateManager@@AAEXAAUCStateInfo@1@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?SetFogParameters@CShaderRenderManager@@QAEXABVC4DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	102	-	n	n	?SetRenderState@CRenderStateManager@@AAEXKAAUCStateInfo@1@@Z
+NOADDR	NOADDR	-	-	pickany	107	-	n	n	?SetFogColour@CRenderStateManager@@QAEXK@Z
+NOADDR	NOADDR	-	-	pickany	114	-	n	n	?SetFogMode@CRenderStateManager@@QAEXW4FOG_MODE@@@Z
+NOADDR	NOADDR	-	-	pickany	114	-	n	n	?SetFogVertexMode@CRenderStateManager@@QAEXW4FOG_MODE@@@Z

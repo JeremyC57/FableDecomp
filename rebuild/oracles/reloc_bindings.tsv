@@ -28673,8 +28673,6 @@ _wcscpy	00bfed76	00999850
 ?SetWorldTransform@CRenderManagerCore@@QAEXABVCMatrix3x4@@@Z	00a0b140	00b2fc50
 ?SetWorldTransform@CShaderRenderManager@@QAEXABVCMatrix3x4@@@Z	009881f0	00b2fc50
 ?ResetWorldTransform@CEnginePrimitiveRenderer_Methods@@QAEXXZ	00b32100	00b32230
-?SetFogColour@CShaderRenderManager@@QAEXPBVCRGBFloatColour@@@Z	009886c0	00b47630
-?SetFogTransform@CShaderRenderManager@@QAEXPBVC4DVector@@@Z	00988600	00b47630
 ?gShowShadowBuffer@@3_NA	01437800	00b4d2c0
 ?DrawCurrentBuffersAsIndexedTris@CRenderManagerCore@@QAEXKKKK@Z	00a0ac60	00b54100
 ?SetVSConstants@CShaderRenderManager@@AAEXJPBXK@Z	0098b930	00b54100
@@ -46311,3 +46309,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ?clear@?$_Rb_tree@KU?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@2@@std@@QAEXXZ	00bce510	00bce510
 ?GetNoActiveParticles@CParticleSystem@NParticleEngine@@QBEJXZ	00af3f30	00aedca0
 ?GetNoActiveDecals@CParticleSystem@NParticleEngine@@QBEJXZ	00af3f70	00aedcd0
+?SetFogTransform@CShaderRenderManager@@QAEXABVC4DVector@@@Z	00988600	00988600
+?SetFogColour@CShaderRenderManager@@QAEXABVCRGBFloatColour@@@Z	009886c0	009886c0

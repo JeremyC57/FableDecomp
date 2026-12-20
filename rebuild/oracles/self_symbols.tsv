@@ -16921,9 +16921,9 @@ address	symbol	status	leaf_given
 00988350	?CShaderRenderManager_SetViewTransform@@YIXPAVCShaderRenderManager@@HPBUSrcMat@@@Z	MATCH	SetViewTransform
 00988490	?SetProjectionTransform@CShaderRenderManager@@QAEXMMMMMMMMMMMMMMMM@Z	MATCH	?SetProjectionTransform@CShaderRenderManager
 00988540	?SetProjectionTransform@CShaderRenderManager@@QAEXABVCMatrix4x4@@@Z	RELOCATION_MATCH	?SetProjectionTransform@CShaderRenderManager
-00988600	?SetFogColour@CShaderRenderManager@@QAEXPAVCRGBFloatColour@@@Z	MATCH	SetFogColour
+00988600	?SetFogTransform@CShaderRenderManager@@QAEXABVC4DVector@@@Z	MATCH	?SetFogTransform@CShaderRenderManager@@QAEXABVC4DVector@@@Z
 00988640	?ResetLight@CShaderRenderManager@@QAEXK@Z	MATCH	ResetLight
-009886c0	?SetFogColour@CShaderRenderManager@@QAEXPAVCRGBFloatColour@@@Z	MATCH	SetFogColour
+009886c0	?SetFogColour@CShaderRenderManager@@QAEXABVCRGBFloatColour@@@Z	MATCH	?SetFogColour@CShaderRenderManager@@QAEXABVCRGBFloatColour@@@Z
 009887b0	?SetVSMatrixConstantTransposed@CShaderRenderManager@@QAEXKPBUCMatrix@@K@Z	MATCH	SetVSMatrixConstantTransposed
 00988840	?SetVSMatrixConstantTransposed@CShaderRenderManager@@QAEXKPBVCMatrix4x4@@K@Z	MATCH	SetVSMatrixConstantTransposed
 00988990	?SetD3DMatrix@CShaderRenderManager@@QAE?AUD3DXMATRIX@@ABUCMatrix@@@Z	MATCH	SetD3DMatrix

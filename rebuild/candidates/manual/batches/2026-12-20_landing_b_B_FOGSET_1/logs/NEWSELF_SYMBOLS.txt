@@ -1,0 +1,2 @@
+?SetFogColour@CShaderRenderManager@@QAEXABVCRGBFloatColour@@@Z
+?SetFogTransform@CShaderRenderManager@@QAEXABVC4DVector@@@Z

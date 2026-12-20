@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00988600	split_unknown	->	agree_pdb	1	?SetFogTransform@CShaderRenderManager@@QAEXABVC4DVector@@@Z
+MOVE	009886c0	split_unknown	->	agree_pdb	1	?SetFogColour@CShaderRenderManager@@QAEXABVCRGBFloatColour@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

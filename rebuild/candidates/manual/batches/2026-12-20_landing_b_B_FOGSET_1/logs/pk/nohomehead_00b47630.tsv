@@ -1,0 +1,9 @@
+??0C4DVector@@QAE@MMMM@Z
+??0CMatrix3x4@@QAE@MMMMMMMMMMMM@Z
+?AddStateToUpdateList@CRenderStateManager@@AAEXAAUCStateInfo@1@@Z
+?PreMultiply@CMatrix3x4@@QAEXABV1@@Z
+?SetFogColour@CRenderStateManager@@QAEXK@Z
+?SetFogMode@CRenderStateManager@@QAEXW4FOG_MODE@@@Z
+?SetFogParameters@CShaderRenderManager@@QAEXABVC4DVector@@@Z
+?SetFogVertexMode@CRenderStateManager@@QAEXW4FOG_MODE@@@Z
+?SetRenderState@CRenderStateManager@@AAEXKAAUCStateInfo@1@@Z

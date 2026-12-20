@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00988600   WARN STANDIN_LEAF ?SetFogTransform@CShaderRenderManager@@QAEXABVC4DVector@@@Z (catalog CShaderRenderManager::SetFogColour; names another function)
+00988600   MATCH            PASS   SetFogColour
+009886c0   MATCH            PASS   SetFogColour
+00b47630   WARN RELOC_NAME: ?SetFogTransform@CShaderRenderManager@@QAEXABVC4DVector@@@Z -> 00988600 labelled 'CShaderRenderManager::SetFogColour'
+00b47630   RELOCATION_MATCH PASS   SetupDefaultFogStates
+
+WINS: 3
+  00988600 MATCH CShaderRenderManager::?SetFogTransform@CShaderRenderManager@@QAEXABVC4DVector@@@Z
+  009886c0 MATCH CShaderRenderManager::?SetFogColour@CShaderRenderManager@@QAEXABVCRGBFloatColour@@@Z
+  00b47630 RELOCATION_MATCH CEngineLightingManager::?SetupDefaultFogStates@CEngineLightingManager@@QAEXXZ

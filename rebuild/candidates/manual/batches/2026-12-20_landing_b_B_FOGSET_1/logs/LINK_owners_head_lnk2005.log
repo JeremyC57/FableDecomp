@@ -1,0 +1,1 @@
+009886c0.obj : error LNK2005: "public: void __thiscall CShaderRenderManager::SetFogColour(class CRGBFloatColour *)" (?SetFogColour@CShaderRenderManager@@QAEXPAVCRGBFloatColour@@@Z) already defined in 00988600.obj
