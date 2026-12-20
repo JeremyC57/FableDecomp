@@ -1,0 +1,15 @@
+??$_Destroy@PAVCCompositeBlendDesc@@@std@@YAXPAVCCompositeBlendDesc@@0@Z
+??$_Destroy@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@std@@YAXPAU?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@0@@Z
+??$_Destroy@VCCompositeBlendDesc@@@std@@YAXPAVCCompositeBlendDesc@@@Z
+??$__destroy@PAVCCompositeBlendDesc@@V1@@std@@YAXPAVCCompositeBlendDesc@@00@Z
+??$__destroy_aux@PAVCCompositeBlendDesc@@@std@@YAXPAVCCompositeBlendDesc@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCCompositeBlendDesc@@V1@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@XZ
+??1?$allocator@VCCompositeBlendDesc@@@std@@QAE@XZ
+??1?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@QAE@XZ
+??1?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@XZ
+??1CEngineTextureMorph@@QAE@XZ
+??_G?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@QAEPAXI@Z
+?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@I@Z
+?deallocate@?$allocator@VCCompositeBlendDesc@@@std@@QAEXPAVCCompositeBlendDesc@@I@Z
