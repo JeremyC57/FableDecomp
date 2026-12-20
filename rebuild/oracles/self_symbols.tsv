@@ -11210,7 +11210,7 @@ address	symbol	status	leaf_given
 007e0490	??1?$CDefPointer@$$CBVCTeleporterDef@@@@QAE@XZ	MATCH	??1?$CDefPointer@$$CBVCTeleporterDef@@@@QAE@XZ
 007e0500	?GetClassTypeName@CTCTeleporter@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCTeleporter@@UBE?AVCCharString@@XZ
 007e0600	?ScalarDeletingDestructor@CTCTeleporter@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-007e0670	?SetSprinting@CTCHeroSpecialMovement_Retail@@QAEX_N@Z	RELOCATION_MATCH	SetSprinting
+007e0670	?SetSprinting@CTCHeroSpecialMovement@@QAEX_N@Z	RELOCATION_MATCH	?SetSprinting@CTCHeroSpecialMovement@@QAEX_N@Z
 007e0700	?IsAvailableForSprint@CTCHeroSpecialMovement_Retail@@QBE_NXZ	RELOCATION_MATCH	IsAvailableForSprint
 007e0750	?FrameUpdate@CTCHeroSpecialMovement@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCHeroSpecialMovement@@UAEXXZ
 007e0980	?Release@?$CDefPointer@$$CBVCHeroSpecialMovementDef@@@@QAEXXZ	MATCH	?Release@?$CDefPointer@$$CBVCHeroSpecialMovementDef@@@@QAEXXZ

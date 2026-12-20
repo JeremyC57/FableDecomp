@@ -1,0 +1,3 @@
+# leaf ?GetAbilityButtonScale@CPlayerGui@@QBEMXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_fabsf
+EQ	EQ	00415a10	c	pickany	7	7	n	n	?fabs@@YAMM@Z

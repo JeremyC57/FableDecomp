@@ -5,7 +5,8 @@
 //   the special-ability buttons (uncastable overlay, shield-off graphic, effects) with the ability / expression list, the middle ring,
 //   and advance the normal<->special button scale.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00651B04, 5126 bytes, `ret 4`, biased frame (`push ebp ; lea ebp,[esp-74h] ; sub esp,0E0h`).
-// Flags: none (size TU: `#pragma optimize("s", on)` only, as CDrawPerceivers::Draw 0x0064499C).
+// Flags: none
+// Size TU: `#pragma optimize("s", on)` only, as CDrawPerceivers::Draw 0x0064499C (no command-line flags; the catalog has no CompilerFlags).
 // Callees: CPlayerManager::GetMainPlayer 0x00449970, CPlayer::PeekPControlledCreature 0x00487DD0, IS_THING_ALIVE 0x0043DBF0 / 0x0040DCE0,
 //   CPlayerGui::PeekGuiDef 0x00438570, vector<CEnginePrimitiveHandle>::erase 0x00440D70 / resize 0x00443F90, bitset<274>::test 0x00410DE0,
 //   CVectorMap::LowerBound 0x004365B0, NPlayerGui::GFAnchorToBottomRight 0x00643D0C (real body, same source file), CDrawBase::ScaleAlpha
