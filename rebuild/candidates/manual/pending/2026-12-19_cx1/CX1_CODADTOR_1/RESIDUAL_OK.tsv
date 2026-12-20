@@ -1,0 +1,3 @@
+symbol	reason
+_Forward	respell_batch: the text census greps `?::?`, which also matches 2026 other landed rows and 821 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C3D0D0
+_Forward	respell_batch: the text census greps `?::?`, which also matches 2026 other landed rows and 821 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C3D0E0

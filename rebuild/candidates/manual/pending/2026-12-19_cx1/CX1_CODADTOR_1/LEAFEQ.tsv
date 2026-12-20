@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c3d0d0	_Forward	??1CCoda2DSource@@UAE@XZ	_ForwardTarget_00c3cf40	??1CCodaSource@@UAE@XZ
+00c3d0e0	_Forward	??1CCoda3DSource@@UAE@XZ	_ForwardTarget_00c3cf40	??1CCodaSource@@UAE@XZ
