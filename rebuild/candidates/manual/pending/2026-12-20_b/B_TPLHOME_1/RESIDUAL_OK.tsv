@@ -1,0 +1,2 @@
+symbol	reason
+?fill@std@@YIXPAVC3DGeneratorObject@@0ABV2@@Z	respell_batch: the text census greps `std::fill`, which also matches 157 other landed rows and 91 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A32100

@@ -1,0 +1,282 @@
+diff --git a/rebuild/src/compiled/00/91/stddequeCUnprovenElement00913cc0_deque_00913cc0.cpp b/rebuild/src/compiled/00/91/stddequeCUnprovenElement00913cc0_deque_00913cc0.cpp
+index aacded2a11..b899d53401 100644
+--- a/rebuild/src/compiled/00/91/stddequeCUnprovenElement00913cc0_deque_00913cc0.cpp
++++ b/rebuild/src/compiled/00/91/stddequeCUnprovenElement00913cc0_deque_00913cc0.cpp
+@@ -1,75 +1,25 @@
+-// std::deque<CUnprovenElement_00913cc0>::~deque() -- STLport deque destructor: destroy every element, then free the node buffers and the map
+-// Leaf: ??1?$deque@VCUnprovenElement_00913cc0@@
++// std::deque<CBezierCurve>::~deque() -- STLport deque destructor: destroy every element, then free the node buffers and the map
++// Leaf: ??1?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00913CC0, 150 bytes, thiscall, plain `ret`.
+-// Identity (descriptive): its callers are CAIStateGroup_FlyingThingBase::ExecuteFlyingPath 0x009130D0 (a local deque); the element is not named.
++// Identity (FableWin.pdb ??1?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@QAE@XZ): its caller is
++//   CAIStateGroup_FlyingThingBase::AIAction_RandomFlyToPos 0x009130D0 (a local deque<CBezierCurve> pretty_path), which spells
++//   this destructor and emits the same pick-any copy.
+ // Callees: __destroy_aux(first, last, const __false_type&) 0x00913930 (__fastcall: the two 16-byte iterators by value, the tag
+ //   in ecx), _Deque_base::_M_destroy_nodes 0x00913690, free 0x00BFEA14.
+-// Shape (family K007, representative 0x004427D0): STLport 4.6 `~deque() { _Destroy(_M_start, _M_finish); }` with the inline
+-//   ~_Deque_base (the landed 0x0048CAF0 body).
+-#include "fable_compiler.h"
+-extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
+-class CUnprovenElement_00913cc0 { public: unsigned char _data[4]; };   // element unproven
+-namespace std {
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-
+-template <class _Tp> struct _Nonconst_traits { typedef _Tp& reference; typedef _Tp* pointer; };
+-
+-template <class _Tp> struct _Deque_iterator_base {          // 16 bytes
+-    enum _Constants { _blocksize = 128, __buffer_size = (sizeof(_Tp) < (unsigned int)_blocksize ? ((unsigned int)_blocksize / sizeof(_Tp)) : 1) };
+-    _Tp*  _M_cur;                                           // +0x00
+-    _Tp*  _M_first;                                         // +0x04
+-    _Tp*  _M_last;                                          // +0x08
+-    _Tp** _M_node;                                          // +0x0c
+-};
+-template <class _Tp, class _Traits> struct _Deque_iterator : public _Deque_iterator_base<_Tp> {
+-    typedef _Deque_iterator<_Tp, _Nonconst_traits<_Tp> > iterator;
+-    _Deque_iterator(const iterator& __x) : _Deque_iterator_base<_Tp>(__x) { }   // STLport 4.6: the user copy constructor
+-};
+-
+-template <class _Tp, class _Alloc> class _Deque_base {      // STLport 4.6 _deque.h
+-public:
+-    typedef _Deque_iterator<_Tp, _Nonconst_traits<_Tp> > iterator;
+-    static unsigned int buffer_size() { return (unsigned int)_Deque_iterator_base<_Tp>::__buffer_size; }
+-    FABLE_FORCEINLINE ~_Deque_base();
+-protected:
+-    void _M_destroy_nodes(_Tp** __nstart, _Tp** __nfinish);   // 0x00913690
+-    iterator _M_start;                                      // +0x00
+-    iterator _M_finish;                                     // +0x10
+-    _STLP_alloc_proxy<_Tp**, _Tp*, allocator<_Tp*> > _M_map;            // +0x20
+-    _STLP_alloc_proxy<unsigned int, _Tp, _Alloc>     _M_map_size;       // +0x24
+-};
+-
+-template <class _Tp, class _Alloc>
+-FABLE_FORCEINLINE _Deque_base<_Tp, _Alloc>::~_Deque_base()
+-{
+-    if (_M_map._M_data) {
+-        _M_destroy_nodes(_M_start._M_node, _M_finish._M_node + 1);
+-        _M_map.deallocate(_M_map._M_data, _M_map_size._M_data);
+-    }
+-}
+-struct __false_type { __false_type() { } };
+-template <class _Tp> struct __type_traits { typedef __false_type has_trivial_destructor; };
+-template <class _ForwardIterator>
+-void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // 0x00913930
+-template <class _Tp, class _ForwardIterator>
+-FABLE_FORCEINLINE void _Destroy_range(_ForwardIterator __first, _ForwardIterator __last, _Tp*)   // STLport _Destroy(first, last): iterators by value
+-{
+-    typedef typename __type_traits<_Tp>::has_trivial_destructor _Trivial_destructor;
+-    __destroy_aux(__first, __last, _Trivial_destructor());
+-}
+-template <class _Tp, class _Alloc = allocator<_Tp> > class deque : protected _Deque_base<_Tp, _Alloc> {
+-public:
+-    ~deque() { _Destroy_range(this->_M_start, this->_M_finish, (_Tp*)0); }
+-};
+-template deque<CUnprovenElement_00913cc0 >::~deque();
+-}
+\ No newline at end of file
++// Shape: STLport 4.6 `~deque() { _Destroy(_M_start, _M_finish); }` with the inline ~_Deque_base, from stlport/fable_deque.h
++//   under the STLport opt-ins 0x009130D0 uses, so this row's COMDAT (the home; a template member is pick-any) is comdat_cmp
++//   IDENTICAL to the caller's copy.
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#define FABLE_STLPORT_DEQUE_PUSH_BACK
++#define FABLE_STLPORT_DEQUE_PUSH_BACK_AUX_NOINLINE
++#define FABLE_RETAIL_STLP_DEQUE_CLEAR
++#define FABLE_RETAIL_STLP_DEQUE_PASS22_POP
++#define FABLE_RETAIL_STLP_DEQUE_MSUBTRACT_BODY
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CBEZIERCURVE
++#include "engine/C3DVector.h"
++#include "engine/CBezierCurve.h"
++#include "stlport/fable_deque.h"
++template std::deque<CBezierCurve>::~deque();
+diff --git a/rebuild/src/compiled/00/9d/CSTLportVectorSPair_CSTLportVector_009d2af0.cpp b/rebuild/src/compiled/00/9d/CSTLportVectorSPair_CSTLportVector_009d2af0.cpp
+index c3ac1ee8f2..186d5ff11a 100644
+--- a/rebuild/src/compiled/00/9d/CSTLportVectorSPair_CSTLportVector_009d2af0.cpp
++++ b/rebuild/src/compiled/00/9d/CSTLportVectorSPair_CSTLportVector_009d2af0.cpp
+@@ -1,62 +1,13 @@
+-// CSTLportVector<SPair>::CSTLportVector(unsigned long count) -- STLport vector(n): the three pointers nulled, count elements allocated (none for zero), finish / end-of-storage set, then every element copy-constructed from a zero pair
++// std::vector<CBankFileDataTypeCount>::vector(size_type n) -- STLport vector(n): the three pointers nulled, n elements allocated
++//   (none for zero), finish / end-of-storage set, then every element value-initialised
++// Leaf: ??0?$vector@VCBankFileDataTypeCount@@V?$allocator@VCBankFileDataTypeCount@@@std@@@std@@QAE@I@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009D2AF0, length 94 bytes.
+-// Leaf: ??0?$CSTLportVector@
+-// Callees: malloc @ 0x00BFEA0E (`__cdecl`, result kept: `add esp,4`).
+-// The manifest label "CSimpleMemoryPool::New<C3DAnimationSequence>" is propagated: `this` is the vector itself (three
+-// words), the body is STLport's _Vector_base(n) + uninitialized_fill_n(start, n, T()) inlined.
+-// Shape: STLport's real structure is needed -- _Vector_base(n, allocator_type()) with the end-of-storage pointer in an
+-// _STLP_alloc_proxy over the EMPTY allocator (a plain three-pointer class schedules `mov esi,ecx` after the count test);
+-// the base's zero initialisers stored as immediates (no zero register),
+-// `allocate(n)` = `n != 0 ? malloc(n * 8) : 0`, end-of-storage stored first by the scheduler, the null-checked
+-// placement-copy loop counting n down with the zero element in ecx. ONE zero register for both words needs a POD
+-// element whose T() temporary is value-initialised as a whole (a constructor zeroing two members gives ecx and edx), finish stored from the cursor.
+-#include <new>
+-#include <stddef.h>
+-
+-extern "C" void* __cdecl malloc(size_t size);   // 0x00BFEA0E
+-
+-struct SPair {                                  // 8-byte POD (no constructor): T() value-initialises it to zero
+-    long m_first;
+-    long m_second;
+-};
+-
+-template <class T> T* UninitializedFillN(T* first, unsigned long count, const T& value)
+-{
+-    T* cursor = first;
+-    for (; count > 0; --count, ++cursor)
+-        new (cursor) T(value);
+-    return cursor;
+-}
+-
+-template <class T> struct CAllocator {         // STLport allocator<T>: empty
+-    CAllocator() { }
+-    T* allocate(unsigned long count) { return count != 0 ? static_cast<T*>(malloc(count * sizeof(T))) : 0; }
+-};
+-
+-template <class T> struct CAllocProxy : CAllocator<T> {    // STLport _STLP_alloc_proxy<T*, T, allocator<T> >
+-    T* m_data;
+-    CAllocProxy(const CAllocator<T>& alloc, T* p) : CAllocator<T>(alloc), m_data(p) { }
+-};
+-
+-template <class T> struct CVectorBase {        // STLport _Vector_base<T, allocator<T> >
+-    T*             m_pStart;                    // +0
+-    T*             m_pFinish;                   // +4
+-    CAllocProxy<T> m_endOfStorage;              // +8
+-    CVectorBase(unsigned long count, const CAllocator<T>& alloc)
+-        : m_pStart(0), m_pFinish(0), m_endOfStorage(alloc, 0)
+-    {
+-        m_pStart = m_endOfStorage.allocate(count);
+-        m_pFinish = m_pStart;
+-        m_endOfStorage.m_data = m_pStart + count;
+-    }
+-};
+-
+-template <class T> struct CSTLportVector : CVectorBase<T> {     // STLport vector<T>
+-    explicit CSTLportVector(unsigned long count)
+-        : CVectorBase<T>(count, CAllocator<T>())
+-    {
+-        this->m_pFinish = UninitializedFillN(this->m_pStart, count, T());
+-    }
+-};
+-
+-template struct CSTLportVector<SPair>;
+\ No newline at end of file
++// Identity (FableWin.pdb ??0?$vector@VCBankFileDataTypeCount@@V?$allocator@VCBankFileDataTypeCount@@@std@@@std@@QAE@I@Z): its
++//   caller CBankFile::ReadEntryList 0x009CFBC0 spells it and emits the same pick-any copy. Callee: malloc 0x00BFEA0E.
++// Shape: STLport 4.6 _Vector_base(n, allocator_type()) + uninitialized_fill_n(start, n, T()) from stlport/fable_containers.h over
++//   the 8-byte engine/CBankFileDataTypeCount.h (FABLE_RETAIL_CBANKFILE_READENTRIES_PASS26, the opt-in 0x009CFBC0 uses).
++//   Explicitly instantiated: this row's pick-any home, comdat_cmp IDENTICAL to 0x009CFBC0's copy (and the helpers both emit).
++#define FABLE_RETAIL_CBANKFILE_READENTRIES_PASS26
++#include "engine/CBankFileDataTypeCount.h"
++#include "stlport/fable_containers.h"
++template std::vector<CBankFileDataTypeCount>::vector(unsigned int);
+diff --git a/rebuild/src/compiled/00/9f/std_fillCGraphicInfoCGraphicInfo_009fff90.cpp b/rebuild/src/compiled/00/9f/std_fillCGraphicInfoCGraphicInfo_009fff90.cpp
+index e672d10610..78f8c90bf7 100644
+--- a/rebuild/src/compiled/00/9f/std_fillCGraphicInfoCGraphicInfo_009fff90.cpp
++++ b/rebuild/src/compiled/00/9f/std_fillCGraphicInfoCGraphicInfo_009fff90.cpp
+@@ -1,17 +1,15 @@
+-// _Fill<SElement44*> -- assign value to every element of [first, last) (44-byte POD elements)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009FFF90, oracle length 40 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
++// std::fill<CGraphicInfo*, CGraphicInfo>(first, last, value) -- assign value to every graphic info record of [first, last)
++// Leaf: ??$fill@PAVCGraphicInfo@@V1@@std@@YIXPAVCGraphicInfo@@0ABV1@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009FFF90, oracle length 40 bytes, __fastcall (first in ecx, last in edx, the value
++//   reference on the stack), `ret 4`.
+ // Retail bytes:  cmp ecx,edx ; je E ; mov eax,[value] ; push esi ; L: (copy 44 bytes from [eax] to [ecx]) ; add ecx,0x2c ; cmp ecx,edx ; jne L ; pop esi ; E: ret 4
+-// Dinkumware `_Fill` (`__fastcall`: first in ecx, last in edx, the value reference on the
+-// stack) for 44-byte trivially-copyable elements. One of 10 bodies of this shape.
+-struct SElement44 {
+-    unsigned char _body[0x2c];
+-};
+-
+-void __fastcall Fill_SElement44_009fff90(SElement44* first, SElement44* last, const SElement44& value)
+-{
+-    for (; first != last; ++first)
+-        *first = value;
+-}
+\ No newline at end of file
++// Identity (Ego_r.pdb / FableWin.pdb ??$fill@PAVCGraphicInfo@@V1@@std@@YIXPAVCGraphicInfo@@0ABV1@@Z): the vector<CGraphicInfo>
++//   fill-insert helper; its caller vector<CGraphicInfo>::_M_fill_insert 0x00A01290 spells it and emits the same pick-any copy.
++// Shape: STLport 4.6 _algobase.h generic fill, kept out of line as a __fastcall COMDAT (stlport/fable_containers.h
++//   FABLE_RETAIL_STLP_FILL_NOINLINE), over the 44-byte Ego_r.pdb CGraphicInfo of engine/CGraphicInfo.h (implicit assignment = the
++//   block copy). Explicitly instantiated: the template COMDAT is this row's pick-any home, comdat_cmp IDENTICAL to 0x00A01290's copy.
++#define FABLE_RETAIL_STLP_FILL_NOINLINE
++#define FABLE_RETAIL_CGRAPHICDATABANK_SURFACECOMPOSITION
++#include "stlport/fable_containers.h"
++#include "engine/CGraphicInfo.h"
++template void __fastcall std::fill<CGraphicInfo*, CGraphicInfo>(CGraphicInfo*, CGraphicInfo*, const CGraphicInfo&);
+diff --git a/rebuild/src/compiled/00/a3/STL_fill_00a32100.cpp b/rebuild/src/compiled/00/a3/STL_fill_00a32100.cpp
+index f9c20d2b4e..71eb88e27c 100644
+--- a/rebuild/src/compiled/00/a3/STL_fill_00a32100.cpp
++++ b/rebuild/src/compiled/00/a3/STL_fill_00a32100.cpp
+@@ -1,41 +1,17 @@
+-// std::fill(C3DGeneratorObject* first, C3DGeneratorObject* last, const C3DGeneratorObject& val) -- assign val to every generator object of [first, last)
+-// Leaf: fill
++// std::fill<C3DGeneratorObject*, C3DGeneratorObject>(first, last, val) -- assign val to every generator object of [first, last)
++// Leaf: ??$fill@PAVC3DGeneratorObject@@V1@@std@@YIXPAVC3DGeneratorObject@@0ABV1@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A32100, 73 bytes, `ret 4` (__fastcall: first in ecx, last in edx, val on
+ //   the stack).
+-// Identity: the vector<C3DGeneratorObject> fill-insert helper (C3DMeshStats::MeshGenerators); the catalog's
+-//   "_Fill<CHeroMarriageInfo*,CHeroMarriageInfo>" is propagated. Callee: CCharString::operator=(const CCharString&)
+-//   @ 0x0099EFB0.
+-// Element: C3DGeneratorObject (64 bytes, see 0x00A31EC0); its implicit assignment block-copies the 13 leading POD dwords
+-//   (`rep movsd`), calls the string assignment, then copies BankIndex and UseLocalOrigin.
+-// Shape: STLport `for (; first != last; ++first) *first = val;` -- rotated loop, val kept in ebp, last spilled to the dead
+-//   ecx home.
+-class CCharString {
+-public:
+-    void* PStringData;
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
+-
+-class CMatrix3x4 { public: float M[12]; };
+-
+-class C3DDummyObject {                                  // 0x34 bytes (Ego_r.pdb)
+-public:
+-    CMatrix3x4 Transform;                               // +0x00
+-    long       BoneIndex;                               // +0x30
+-};
+-
+-class C3DGeneratorObject : public C3DDummyObject {      // 64 bytes; PDB ctor C3DGeneratorObject(const C3DDummyObject&, bool, const CCharString&, unsigned long)
+-public:
+-    CCharString   ObjectName;                           // +0x34
+-    unsigned long BankIndex;                            // +0x38
+-    bool          UseLocalOrigin;                       // +0x3c
+-};
+-
+-namespace std {
+-
+-void __fastcall fill(C3DGeneratorObject* first, C3DGeneratorObject* last, const C3DGeneratorObject& val)
+-{
+-    for (; first != last; ++first)
+-        *first = val;
+-}
+-
+-}
+\ No newline at end of file
++// Identity (FableWin.pdb ??$fill@PAVC3DGeneratorObject@@V1@@std@@YIXPAVC3DGeneratorObject@@0ABV1@@Z): the vector<C3DGeneratorObject>
++//   fill-insert helper (C3DMeshStats::MeshGenerators); its caller vector<C3DGeneratorObject>::_M_fill_insert 0x00A33F80 spells it
++//   and emits the same pick-any copy. Callee: CCharString::operator=(const CCharString&) 0x0099EFB0.
++// Element: C3DGeneratorObject (64 bytes, engine/C3DGeneratorObject.h); its implicit assignment block-copies the 13 leading POD
++//   dwords (`rep movsd`), calls the string assignment, then copies BankIndex and UseLocalOrigin.
++// Shape: STLport 4.6 `for (; first != last; ++first) *first = val;` out of line as a __fastcall COMDAT (stlport/fable_containers.h
++//   FABLE_RETAIL_STLP_FILL_NOINLINE). Explicitly instantiated: this row's pick-any home, comdat_cmp IDENTICAL to 0x00A33F80's copy
++//   (as is the implicit ??4C3DGeneratorObject both emit).
++#define FABLE_RETAIL_STLP_FILL_NOINLINE
++#define FABLE_RETAIL_CCHARSTRING
++#include "stlport/fable_containers.h"
++#include "engine/C3DGeneratorObject.h"
++template void __fastcall std::fill<C3DGeneratorObject*, C3DGeneratorObject>(C3DGeneratorObject*, C3DGeneratorObject*, const C3DGeneratorObject&);
