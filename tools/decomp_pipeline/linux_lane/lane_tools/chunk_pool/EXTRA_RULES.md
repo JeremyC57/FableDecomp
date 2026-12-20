@@ -1519,3 +1519,11 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   spellings go LEFT; net unresolved never rises. Pilot LF16_RTREECALLEE_1 (0x0079EEC0 set<CThing*>, 0x00566110 map<enum,float>, 6 rows); main
   reads its README. Pairs whose witness is the member run (not both classic witnesses) wait until the RTREEDTOR_5/_6 READMEs are reviewed and
   the pilot has landed. A pair whose callee key type was held as unproven (0x00630D90) needs the PDB spelling that fixes it before it builds.
+- **CODASNP_1 scope (advisor, CX1j request).** CX1_CODASNP_1 takes option (a): SetNotPlaying 0x00C436C0, FlushQueue 0x00C437C0, ReleaseQueue
+  0x00C43810, the SetBuffer port 0x00C43E20 (it binds 0x00C436C0's exact HEAD spelling and SetNotPlaying is private, so the caller must be a
+  CCodaSource member), its callee 0x00C43D30, and the 0x00C43EC0 retype with DATA_ADDEND. Blocking before build: close the exact-binder set
+  (binders of 0x00C43E20's exact HEAD spelling, and theirs); any row beyond these goes to main first. 0x00C43D30 takes one name, the SDK symbol,
+  with SDK diff counts for it and SetBuffer and descriptive lines basis sdk. No casts; CODAREF_1's LEFT (b) lines on 0x00C43E20
+  (?Release@ / ?AddRef@CSoundBuffer) retire, else back to main. A CCodaSource.h opt-in reached by an include row goes in a header-only precursor.
+- **DATA_ADDEND evidence amendment (advisor).** For GameCODA data, where no PDB set names anything, the new data spelling's evidence may be the
+  SDK symbol plus the landed binding of the containing object (?CODA@@3VCCodaContext@@A at 0x0143BB58); main reads LEAFEQ_DATA_ADDEND.txt at ship.
