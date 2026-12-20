@@ -1,0 +1,2 @@
+address	source	move	note
+00a46040	B_HEAPPOP_1	-	still split at this base: its self is spelt ??$_Adjust_heap@... until B_BONEHEAP_1 (committed by B, not yet landed) respells it to the STLport ??$__adjust_heap@... spelling that __make_heap 0x00A46350 and now __pop_heap 0x00A462A0 bind; this kit deletes the third (non-template ?__adjust_heap@@) spelling, so 0x00A46040 agrees once both kits are in
