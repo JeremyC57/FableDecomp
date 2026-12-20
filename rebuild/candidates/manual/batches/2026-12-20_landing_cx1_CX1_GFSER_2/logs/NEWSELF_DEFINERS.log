@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 737 landed candidate objects
+orphan check: symbol cache 737 hits, 0 compiled ($S/orphan_cache)
+  ??$TransferVector@VCDefIndex@@@CPersistContext@@QAEXPBDAAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,5 +1,7 @@
-// CPersistContext::Transfer<CDefIndex>(const char* name, std::vector<CDefIndex>& value) -- persist one vector member ("CreatureFamilies"): CRC-check the key, then by mode text load / text save / binary load / binary save / reset to empty
-// Leaf: Transfer
+// CPersistContext::TransferVector<CDefIndex>(const char* name, std::vector<CDefIndex>& value) -- persist one vector member ("CreatureFamilies"): CRC-check the key, then by mode text load / text save / binary load / binary save / reset to empty
+// Leaf: ??$TransferVector@VCDefIndex@@@CPersistContext@@QAEXPBDAAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z
+// Name: Ego_r.pdb (0x00503804) + FableWin.pdb (0x01BF733B) ??$TransferVector@VCDefIndex@@@CPersistContext@@...; the only TransferVector<CDefIndex> in
+//   either set, and the binder CTCCreatureGenerator::OnSerialise 0x0074B900 passes its CArray<CDefIndex> (a std::vector<CDefIndex>) here.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0074DE50 (the switch table follows the code), `ret 8`. Called from CTCCreatureGenerator serialise (0x0074B900) with the key "CreatureFamilies".
 // Callees: CPersistContext::CheckCRC 0x00404500, CPersistContext::TransferVectorLoadText 0x009BB110 and TransferVectorSaveText
 //   0x009BAC80 (both take the CPersistContext_TransferableVector<T> wrapper, vtable 0x01268AF0), GFSerialiseVectorBinaryIn<T>
@@ -13,24 +15,22 @@
 //   PSaveStream +0x28. The element type comes from the PDB member that owns the key where one exists.
 class CDataOutputStream;
 class CMemoryDataInputStream;
-class CDefIndex { public: long Index; };
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/CDefIndex.h"
+template <> void std::vector<CDefIndex, std::allocator<CDefIndex> >::clear();   // 0x0074D5D0: out of line in this module (declared, not defined)
 
-template <class T> struct vector {
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    void clear();                 // 0x0074D5D0 for this T (out of line)
-};
-
-void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStream* stream, vector<CDefIndex>& value);   // 0x004E89F7
-void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream* stream, vector<CDefIndex>& value);       // 0x004E89C5
+template <class T> void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStream& stream, std::vector<T, std::allocator<T> >& value);   // 0x004E89F7 for T = CDefIndex
+template <> void __fastcall GFSerialiseVectorBinaryIn<CDefIndex>(CMemoryDataInputStream& stream, std::vector<CDefIndex, std::allocator<CDefIndex> >& value);
+template <class T> void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, std::vector<T, std::allocator<T> >& value);       // 0x004E89C5 for T = CDefIndex
+template <> void __fastcall GFSerialiseVectorBinaryOut<CDefIndex>(CDataOutputStream& stream, std::vector<CDefIndex, std::allocator<CDefIndex> >& value);
 
 class CPersistContext_TransferableVectorGenericType { public:
     virtual long GetCount();
 };
 template <class T> struct CPersistContext_TransferableVector : CPersistContext_TransferableVectorGenericType {   // vtable 0x01268AF0
-    vector<T>* TransVector;
-    CPersistContext_TransferableVector(vector<T>& v) : TransVector(&v) {}
+    std::vector<T>* TransVector;
+    CPersistContext_TransferableVector(std::vector<T>& v) : TransVector(&v) {}
     virtual long GetCount();
 };
 
@@ -45,11 +45,11 @@ class CPersistContext { public:
     protected: void CheckCRC(const char* name); public:              protected: // 0x00404500
     void TransferVectorSaveText(const char* name, CPersistContext_TransferableVectorGenericType& item); public:   protected: // 0x009BAC80
     void TransferVectorLoadText(const char* name, CPersistContext_TransferableVectorGenericType& item); public:   // 0x009BB110
-    template <class T> void Transfer(const char* name, vector<T>& value);
+    template <class T> void TransferVector(const char* name, std::vector<T>& value);
 };
 
 template <class T>
-void CPersistContext::Transfer(const char* name, vector<T>& value)
+void CPersistContext::TransferVector(const char* name, std::vector<T>& value)
 {
     CheckCRC(name);
     switch (Mode) {
@@ -57,10 +57,10 @@ void CPersistContext::Transfer(const char* name, vector<T>& value)
         value.clear();
         break;
     case 3:
-        GFSerialiseVectorBinaryOut(PSaveStream, value);
+        GFSerialiseVectorBinaryOut<T>(*PSaveStream, value);
         break;
     case 2:
-        GFSerialiseVectorBinaryIn(PLoadStream, value);
+        GFSerialiseVectorBinaryIn<T>(*PLoadStream, value);
         break;
     case 1: {
         CPersistContext_TransferableVector<T> item(value);
@@ -77,4 +77,4 @@ void CPersistContext::Transfer(const char* name, vector<T>& value)
     }
 }
 
-template void CPersistContext::Transfer<CDefIndex>(const char* name, vector<CDefIndex>& value);
+template void CPersistContext::TransferVector<CDefIndex>(const char* name, std::vector<CDefIndex>& value);

@@ -31861,7 +31861,6 @@ __imp__setsockopt@20	01440534	008f8cc0
 ?RemoveAllModes@CTCCreatureModeManager@@QAEXXZ	0073ae70	00664370
 ?CancelButtonPressed@CTCFishing@@QAEXXZ	007b0cc0	00690b20
 ?ReelInButtonPressed@CTCFishing@@QAEXXZ	007b0ba0	00690b20
-??$Transfer@UCDefIndexArray@@@CPersistContext@@QAEXPBDAAUCDefIndexArray@@@Z	0074de50	0074b900
 ?GetTurningAngles@CTCLook@@AAE_NAAM0@Z	00751e80	007525c0
 ?DeleteData@?$CCountedPointer@VCCardinalSpline@@@@SIXPAX@Z	0075f830	0075fa30
 ?GetTrackPosAtLengthFraction@CTrack@NShape@@QBE?AVC3DVector@@M@Z	00760c40	00760da0
@@ -43436,14 +43435,12 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?GFSerialiseVectorBinaryIn@@YIXPAVCMemoryDataInputStream@@AAU?$vector@UCUIRegionInfo@@@@@Z	00619560	006197d0
 ?GFSerialiseVectorBinaryIn@@YIXPAVCMemoryDataInputStream@@AAU?$vector@VCCharString@@@@@Z	00433273	0049b8d0
 ?GFSerialiseVectorBinaryIn@@YIXPAVCMemoryDataInputStream@@AAU?$vector@VCCrimeWaitingForBribe@@@@@Z	007b5370	007b5470
-?GFSerialiseVectorBinaryIn@@YIXPAVCMemoryDataInputStream@@AAU?$vector@VCDefIndex@@@@@Z	004e89f7	0074de50
 ?GFSerialiseVectorBinaryIn@@YIXPAVCMemoryDataInputStream@@AAU?$vector@W4ECategory@@@@@Z	00619620	00619890
 ?GFSerialiseVectorBinaryOut@@YIXPAVCDataOutputStream@@AAU?$vector@UCTeleportUIDRecord@@@@@Z	00612d30	006192f0
 ?GFSerialiseVectorBinaryOut@@YIXPAVCDataOutputStream@@AAU?$vector@UCUIMiniMapMarker@@@@@Z	00614620	00619710
 ?GFSerialiseVectorBinaryOut@@YIXPAVCDataOutputStream@@AAU?$vector@UCUIRegionInfo@@@@@Z	00614700	006197d0
 ?GFSerialiseVectorBinaryOut@@YIXPAVCDataOutputStream@@AAU?$vector@VCCharString@@@@@Z	00433227	0049b8d0
 ?GFSerialiseVectorBinaryOut@@YIXPAVCDataOutputStream@@AAU?$vector@VCCrimeWaitingForBribe@@@@@Z	007b3b80	007b5470
-?GFSerialiseVectorBinaryOut@@YIXPAVCDataOutputStream@@AAU?$vector@VCDefIndex@@@@@Z	004e89c5	0074de50
 ?GFSerialiseVectorBinaryOut@@YIXPAVCDataOutputStream@@AAU?$vector@W4ECategory@@@@@Z	00614750	00619890
 ?GFToScreen@NPlayerGui@@YI?AVC2DBoxF@@ABV2@@Z	00643bef	0082a570
 ?GPEngineDef@NEngineInternal@@3PBVCEngineDef@@B	01436e20	00be6880
@@ -43949,7 +43946,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?clear@?$_Rb_tree@W4FRONTEND_SCREEN@@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4FRONTEND_SCREEN@@@3@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAEXXZ	0059af2a	0059b098
 ?clear@?$vector@UCTeleportUIDRecord@@@@QAEXXZ	00616c30	006192f0
 ?clear@?$vector@VCCrimeWaitingForBribe@@@@QAEXXZ	007b4bb0	007b5470
-?clear@?$vector@VCDefIndex@@@@QAEXXZ	0074d5d0	0074de50
 ?clear@?$vector@W4ECategory@@@@QAEXXZ	00618170	00619890
 ?clear@CGlobalList@@QAEXXZ	004855a3	0047d78b
 ?clear@CNodeList@@QAEXXZ	004855a3	0047e07f
@@ -46147,3 +46143,6 @@ __real@40c90fdb	0128f608	00b4ac10
 ?OnKill@CTCForcePushPower@@UAEXXZ	007a5440	007a5440
 ?HasFrameUpdate@CTCForcePushPower@@UBE_NXZ	007a6160	007a6160
 ?GetTotalBytesAllocated@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@UBEJXZ	00bca100	00bca100
+??$TransferVector@VCDefIndex@@@CPersistContext@@QAEXPBDAAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z	0074de50	0074b900
+??$GFSerialiseVectorBinaryIn@VCDefIndex@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z	004e89f7	0074de50
+?clear@?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@QAEXXZ	0074d5d0	0074de50

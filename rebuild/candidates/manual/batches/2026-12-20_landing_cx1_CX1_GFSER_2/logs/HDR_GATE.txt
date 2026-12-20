@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/74/CTCCreatureGenerator_OnSerialise_0074b900.cpp: 1 declarations added to the local model of CTCCreatureGenerator, which has a shared header

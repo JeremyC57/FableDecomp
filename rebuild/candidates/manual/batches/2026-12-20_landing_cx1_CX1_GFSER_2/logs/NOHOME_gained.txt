@@ -1,0 +1,1 @@
+0074de50	??0?$CPersistContext_TransferableVector@VCDefIndex@@@@QAE@AAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z	listed: unbooked, unreached

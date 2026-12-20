@@ -9874,7 +9874,7 @@ address	symbol	status	leaf_given
 0074ddf0	?CCreatureAction_OnGenerate_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_OnGenerate@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0074de10	??_GCCreatureAction_UndeadRiseUp@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0074de30	??_GCCreatureAction_UndeadIdleUnderground@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureAction_UndeadIdleUnderground@@UAEPAXI@Z
-0074de50	??$Transfer@VCDefIndex@@@CPersistContext@@QAEXPBDAAU?$vector@VCDefIndex@@@@@Z	RELOCATION_MATCH	Transfer
+0074de50	??$TransferVector@VCDefIndex@@@CPersistContext@@QAEXPBDAAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z	RELOCATION_MATCH	??$TransferVector@VCDefIndex@@@CPersistContext@@QAEXPBDAAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z
 0074df10	?Clone@CCreatureAction_RiseUp@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone
 0074df50	?Clone@CCreatureAction_OnGenerate@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone
 0074df80	?Clone@CCreatureAction_UndeadRiseUp@@QAEPAVCCombatActionBase@@XZ	RELOCATION_MATCH	Clone

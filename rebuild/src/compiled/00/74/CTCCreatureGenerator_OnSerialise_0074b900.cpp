@@ -4,7 +4,8 @@
 //   (public virtual, the context by reference); retail vtable 0x01268C24 slot 1 holds this address (engine/CTCCreatureGenerator.h retail
 //   branch). Was Persist(CPersistContext*, bool) (the catalog label); the row's local model is respelled in place.
 // Retail 0x0074B900, 416 bytes (`ret 8`), CTCCreatureGenerator vtable slot 1 (the TC persist hook).
-// Callees: CPersistContext::Transfer of the CArray<CDefIndex> families @ 0x0074DE50, Transfer<float> @ 0x00410620,
+// Callees: CPersistContext::TransferVector<CDefIndex> of the CArray<CDefIndex> families (its std::vector<CDefIndex> base) @ 0x0074DE50
+// (Ego_r.pdb + FableWin.pdb ??$TransferVector@VCDefIndex@@@CPersistContext@@QAEXPBDAAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z), Transfer<float> @ 0x00410620,
 // Transfer<bool> @ 0x004045C0, Transfer<long> @ 0x00410BE0, Transfer<CCharString> @ 0x004109A0 (manifest labels
 // are propagated), CCharString() @ 0x0099E4B0, CCharString(const CCharString&) @ 0x0099EC30, ~CCharString @ 0x0099EAE0.
 // Layout: Ego_r.pdb puts GenParams (TGenerationParameters) at +0x38 and Active at +0x5c; retail is 0x10 lower
@@ -24,11 +25,13 @@ class CCharString { public:
 
 inline CCharString EmptyName() { CCharString name; return name; }
 
-struct CDefIndexArray { unsigned char _pad[0x10]; };
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/CDefIndex.h"
 
 class CPersistContext { public:
-    template <class T> void Transfer(const char* name, T& value);   // CPersistContext::Transfer<T> (member template, PDB)
-    //   instances here: CDefIndexArray 0x0074DE50
+    template <class T> void TransferVector(const char* name, std::vector<T>& value);   // CPersistContext::TransferVector<T> (member template, PDB)
+    //   instance here: CDefIndex 0x0074DE50
     template <class T> void Transfer(const char* name, T& value, const T& defaultValue);   // CPersistContext::Transfer<T> (member template, PDB)
     //   instances here: float 0x00410620; bool 0x004045C0; long 0x00410BE0; CCharString 0x004109A0
 };
@@ -47,7 +50,8 @@ struct TGenerationParameters {
 
 class CTCCreatureGenerator { public:
     unsigned char         _pad04[0x08];             // +0x04 CTCBase
-    CDefIndexArray        CreatureFamilies;         // +0x0c
+    std::vector<CDefIndex> CreatureFamilies;        // +0x0c CArray<CDefIndex> (its std::vector base, 12 bytes)
+    unsigned char         _pad18[0x04];             // +0x18
     unsigned char         _pad1c[0x0c];             // +0x1c CreatedCreatures (retail size)
     TGenerationParameters GenParams;                // +0x28
     bool                  Active;                   // +0x4c
@@ -64,7 +68,7 @@ class CTCCreatureGenerator { public:
 
 void CTCCreatureGenerator::OnSerialise(CPersistContext& context, bool flag)
 {
-    context.Transfer("CreatureFamilies", CreatureFamilies);
+    context.TransferVector("CreatureFamilies", CreatureFamilies);
     context.Transfer("GenerationRadius", GenParams.GenerationRadius, 0.0f);
     context.Transfer("SelfTriggerRadius", GenParams.SelfTriggerRadius, 0.0f);
     context.Transfer("SelfTrigger", GenParams.SelfTrigger, false);

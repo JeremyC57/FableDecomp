@@ -1,0 +1,15 @@
+addr       parity           behav  name
+0074b900   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0074b900   WARN SHARED_HEADER_AVAILABLE CTCCreatureGenerator (engine/CTCCreatureGenerator.h)
+0074b900   WARN RELOC_NAME: ??$TransferVector@VCDefIndex@@@CPersistContext@@QAEXPBDAAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z -> 0074de50 labelled 'CPersistContext::Transfer<CDefIndex>'
+0074b900   RELOCATION_MATCH PASS   OnSerialise
+0074de50   WARN SHARED_HEADER_AVAILABLE CPersistContext_TransferableVectorGenericType (engine/CPersistContext_TransferableVectorGenericType.h)
+0074de50   WARN SHARED_HEADER_AVAILABLE CPersistContext_TransferableVector (engine/CPersistContext_TransferableVector.h)
+0074de50   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0074de50   WARN RELOC_NAME: ?clear@?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@QAEXXZ -> 0074d5d0 labelled 'NUISystem::CComponent::SetParentColour'
+0074de50   WARN STANDIN_LEAF ??$TransferVector@VCDefIndex@@@CPersistContext@@QAEXPBDAAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z (catalog CPersistContext::Transfer<CDefIndex>; names another function)
+0074de50   RELOCATION_MATCH PASS   Transfer<CDefIndex>
+
+WINS: 2
+  0074b900 RELOCATION_MATCH CTCCreatureGenerator::?OnSerialise@CTCCreatureGenerator@@UAEXAAVCPersistContext@@_N@Z
+  0074de50 RELOCATION_MATCH CPersistContext::??$TransferVector@VCDefIndex@@@CPersistContext@@QAEXPBDAAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z

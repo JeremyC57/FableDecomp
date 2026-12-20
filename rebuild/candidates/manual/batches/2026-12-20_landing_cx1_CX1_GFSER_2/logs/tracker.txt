@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	004e89c5	split_fixable	->	agree_pdb	1	??$GFSerialiseVectorBinaryOut@VCDefIndex@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z
+MOVE	0074d5d0	split_fixable	->	agree_pdb	1	?clear@?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@QAEXXZ
+MOVE	0074de50	split_unknown	->	agree_pdb	1	??$TransferVector@VCDefIndex@@@CPersistContext@@QAEXPBDAAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

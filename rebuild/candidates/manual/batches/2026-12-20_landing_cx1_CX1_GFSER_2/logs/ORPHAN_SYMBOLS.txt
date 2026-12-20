@@ -1,0 +1,5 @@
+??$Transfer@UCDefIndexArray@@@CPersistContext@@QAEXPBDAAUCDefIndexArray@@@Z	0074de50
+??$Transfer@VCDefIndex@@@CPersistContext@@QAEXPBDAAU?$vector@VCDefIndex@@@@@Z	0074de50
+?GFSerialiseVectorBinaryIn@@YIXPAVCMemoryDataInputStream@@AAU?$vector@VCDefIndex@@@@@Z	004e89f7
+?GFSerialiseVectorBinaryOut@@YIXPAVCDataOutputStream@@AAU?$vector@VCDefIndex@@@@@Z	004e89c5
+?clear@?$vector@VCDefIndex@@@@QAEXXZ	0074d5d0
