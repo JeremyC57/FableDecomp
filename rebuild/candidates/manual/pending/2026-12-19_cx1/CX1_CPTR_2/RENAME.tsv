@@ -1,0 +1,3 @@
+old	new	address	note
+?Reset@?$CCountedPointer@UCPhysicalPrimitiveBase@@@@QAEXPAUCPhysicalPrimitiveBase@@@Z	?Reset@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXPAVCPhysicalPrimitiveBase@NHitLocations@@@Z	0067f810	the call / reference to 0x0067FC10 (respell_batch)
+?Reset@CCountedPointer_0067f650@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXPAVCPhysicalPrimitiveBase@NHitLocations@@@Z	0067fc10	the self (respell_batch)

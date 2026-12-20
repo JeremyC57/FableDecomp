@@ -1,0 +1,142 @@
+diff --git a/rebuild/include/engine/CCountedPointer.h b/rebuild/include/engine/CCountedPointer.h
+index 553bded15a..9de1fb8b91 100644
+--- a/rebuild/include/engine/CCountedPointer.h
++++ b/rebuild/include/engine/CCountedPointer.h
+@@ -378,8 +378,33 @@ public:
+         }
+     }
+ #endif
+-#ifdef FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
++#if defined(FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL) || defined(FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY)
++    // _DECL_ONLY (CX1 CX1_CPTR_2, ruling R4b; caller 0x0067F810 CPhysicalPrimitiveInit::SetPPrimitiveFromType): retail calls the Reset home
++    // (0x0067FC10) where the in-class body would emit its own pick-any copy. Declaration only; the home row instantiates the body.
+     void Reset(T* data);
++#elif defined(FABLE_RETAIL_CCOUNTEDPOINTER_RESET_OWN_RELEASE)
++    // Per-TU opt-in, off by default (CX1 CX1_CPTR_2 one-row pilot, coordinator ruling 2026-12-20; row 0x0067FC10
++    // Reset<NHitLocations::CPhysicalPrimitiveBase>, speed TU): the default Reset with the default ReleaseData body written in place.
++    // FITTED TEXT, not the original: retail most likely wrote the plain `ReleaseData();` call (the default body below). An explicit
++    // instantiation of that default Reset also emits ReleaseData's in-class body as a pick-any COMDAT (VC7.1 instantiates the inline
++    // members it references), and that /O2 copy (53 bytes) differs from the retail size-form home 0x0044F3B2 (44 bytes, the _RELEASEDATA
++    // body); an optimize("s") context for the ReleaseData instantiation in the same TU does not change it (the pragma state at the end of
++    // the TU applies to both). Pair with FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY (ReleaseData declared, not emitted). Same
++    // expanded Reset bytes. Ask the coordinator before using it for a second Reset.
++    void Reset(T* data)
++    {
++        if (Info) {
++            --Info->RefCount;
++            if (Info->RefCount == 0) {
++                Info->DeleteFunc(Info->Data);
++                delete Info;
++            }
++        }
++        Info = 0;
++        Data = data;
++        if (data)
++            Info = new CCPPointerInfo(1, DeleteData, (void*)Data);
++    }
+ #elif defined(FABLE_RETAIL_CCOUNTEDPOINTER_RESET_ELSE_NULL)
+     // Opt-in (acctC agentC4, rows 0x005FF190 CreateMapMarkers / 0x0060EEB0 ConstructPCMapList, one TU): the same release and adopt
+     // with the count block built from the argument and an explicit `else Info = 0;`. Same expanded bytes; c2 then costs the
+diff --git a/rebuild/src/compiled/00/67/CCountedPointer0067f650_Reset_0067fc10.cpp b/rebuild/src/compiled/00/67/CCountedPointer0067f650_Reset_0067fc10.cpp
+index e411c8391e..fb98ba36ee 100644
+--- a/rebuild/src/compiled/00/67/CCountedPointer0067f650_Reset_0067fc10.cpp
++++ b/rebuild/src/compiled/00/67/CCountedPointer0067f650_Reset_0067fc10.cpp
+@@ -1,5 +1,5 @@
+-// CCountedPointer_0067f650::Reset(T*) -- drop the shared count block (destroying the object on last reference), then adopt the new object
+-// Leaf: ?Reset@CCountedPointer_0067f650@@QAEXPAX@Z
++// CCountedPointer<NHitLocations::CPhysicalPrimitiveBase>::Reset(NHitLocations::CPhysicalPrimitiveBase*) -- drop the shared count block (destroying the object on last reference), then adopt the new object
++// Leaf: ?Reset@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXPAVCPhysicalPrimitiveBase@NHitLocations@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0067FC10, oracle length 103 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -9,40 +9,24 @@
+ // reference count, the per-type destroy function (0x0067F650, called with the object in ecx)
+ // and the object. Reset() decrements the old block (re-reading it after the decrement: the count
+ // is touched through a reference), destroys + frees it on zero, then adopts the new object by
+-// allocating a fresh block (operator new @ 0x00BFEA1A, null-checked; delete @ 0x00BFE9BC). The
+-// instantiation is named from the manifest label when unique, else from the destroy function.
++// allocating a fresh block (operator new @ 0x00BFEA1A, null-checked; delete @ 0x00BFE9BC).
+ // One of 74 bodies of this shape.
+ // Naming (NF282, 2026-11-22): the count block's deleter 0x0067F650 now binds its PDB spelling ?DeleteData@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@SIXPAX@Z (FableWin.pdb name set;
+ //   retail stores 0x0067F650 as the count block's DeleteFunc here), declared by the shared engine/CCountedPointer.h under FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY (only its
+ //   address is stored here, T is only declared); was the free stand-in ?Destroy_0067f650@@YIXPAX@Z. Object otherwise unchanged.
++// Names (CX1 CX1_CPTR_2, link-first group 1): FableWin.pdb ?Reset@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXPAVCPhysicalPrimitiveBase@NHitLocations@@@Z
++//   (one PDB); its retail caller 0x0067F810 CPhysicalPrimitiveInit::SetPPrimitiveFromType calls it (PPrimitive is CCountedPointer<NHitLocations::
++//   CPhysicalPrimitiveBase>, Ego_r CPhysicalPrimitiveInit), and the count block stores DeleteData 0x0067F650 of the same T. Was the stand-in
++//   CCountedPointer_0067f650::Reset on a local count-block model.
++// Form: the shared engine/CCountedPointer.h member, explicitly instantiated. The plain `template void ...::Reset` (the sibling rows' form, e.g.
++//   0x004452E0) also emits ReleaseData's in-class body as a pick-any COMDAT: its /O2 bytes (53) differ from the size-form ReleaseData home
++//   0x0044F3B2 (44), a new differing definer of a proven spelling. Coordinator ruling (2026-12-20, one-row pilot): the guarded opt-in
++//   FABLE_RETAIL_CCOUNTEDPOINTER_RESET_OWN_RELEASE writes the default release in Reset's body (fitted text: retail most likely wrote the plain
++//   ReleaseData() call), with ReleaseData declared only (FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY). Same expanded bytes.
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_OWN_RELEASE
+ #include "engine/CCountedPointer.h"
+ namespace NHitLocations { class CPhysicalPrimitiveBase; }
+ 
+-struct SCountBlock {
+-    long m_references;                     // +0
+-    void (__fastcall* m_pfnDestroy)(void*);// +4
+-    void* m_pObject;                       // +8
+-    SCountBlock(void* object) : m_references(1), m_pfnDestroy(&CCountedPointer<NHitLocations::CPhysicalPrimitiveBase>::DeleteData), m_pObject(object) { }
+-};
+-
+-struct CCountedPointer_0067f650 {
+-    void* m_pObject;                       // +0
+-    SCountBlock* m_pCount;                 // +4
+-    void Reset(void* object);
+-};
+-
+-void CCountedPointer_0067f650::Reset(void* object)
+-{
+-    if (m_pCount) {
+-        --m_pCount->m_references;
+-        if (m_pCount->m_references == 0) {
+-            m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-            delete m_pCount;
+-        }
+-    }
+-    m_pCount = 0;
+-    m_pObject = object;
+-    if (object)
+-        m_pCount = new SCountBlock(m_pObject);   // re-read through `this` (retail loads [esi] for the block), not the argument
+-}
+\ No newline at end of file
++template void CCountedPointer<NHitLocations::CPhysicalPrimitiveBase>::Reset(NHitLocations::CPhysicalPrimitiveBase*);
+diff --git a/rebuild/src/compiled/00/67/CPhysicalPrimitiveInit_SetPPrimitiveFromType_0067f810.cpp b/rebuild/src/compiled/00/67/CPhysicalPrimitiveInit_SetPPrimitiveFromType_0067f810.cpp
+index 6c8bf6e022..c1d783bde7 100644
+--- a/rebuild/src/compiled/00/67/CPhysicalPrimitiveInit_SetPPrimitiveFromType_0067f810.cpp
++++ b/rebuild/src/compiled/00/67/CPhysicalPrimitiveInit_SetPPrimitiveFromType_0067f810.cpp
+@@ -11,14 +11,15 @@
+ // once (kept in esi for both virtual calls), re-reads `last` after every virtual call (the global
+ // may change), and exits through two separate epilogues (`xor al,al` / `mov al,1`). The loop head is
+ // aligned (`lea esp,[esp]`): a speed TU.
+-struct CPhysicalPrimitiveBase {
+-    virtual void Slot00();
+-    virtual CPhysicalPrimitiveBase* Clone() const;    // slot 1
+-    virtual void Slot08();
+-    virtual long GetType() const;                     // slot 3
+-};
+-
++// CX1 (CX1_CPTR_2): the prototype class is the shared NHitLocations::CPhysicalPrimitiveBase (vtable slot 1 Alloc = the clone, slot 3 GetType;
++//   was a local CPhysicalPrimitiveBase view), so the Reset call binds its PDB spelling
++//   ?Reset@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXPAVCPhysicalPrimitiveBase@NHitLocations@@@Z (FableWin.pdb), the home 0x0067FC10.
++//   Ruling R4b: retail calls that home, so the TU declares Reset only (FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY) instead of emitting its own
++//   pick-any Reset / ReleaseData / DeleteData copies (the ReleaseData copy would differ from the size-form home 0x0044F3B2). Leaf unchanged.
++#include "engine/NHitLocations_CPhysicalPrimitiveBase.h"
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY
+ #include "engine/CCountedPointer.h"
++using NHitLocations::CPhysicalPrimitiveBase;
+ 
+ struct CPrototypeVector {
+     CCountedPointer<CPhysicalPrimitiveBase>* m_pFirst;
+@@ -39,7 +40,7 @@ bool CPhysicalPrimitiveInit::SetPPrimitiveFromType(long type)
+          it != g_PrimitivePrototypes.m_pLast; ++it) {
+         CPhysicalPrimitiveBase* prototype = it->Data;
+         if (prototype->GetType() == type) {
+-            PPrimitive.Reset(prototype->Clone());
++            PPrimitive.Reset(prototype->Alloc());
+             return true;
+         }
+     }

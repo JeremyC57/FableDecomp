@@ -1,0 +1,2 @@
+address	field	old	new
+0067fc10	name	CCountedPointer_0067f650::Reset	CCountedPointer<NHitLocations::CPhysicalPrimitiveBase>::Reset
