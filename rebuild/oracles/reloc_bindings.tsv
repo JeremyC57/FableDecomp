@@ -12336,7 +12336,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CDrawBase@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	0064cc65	0064e8dc
 ??0CChangeText@@QAE@ABVC2DVector@@ABVCRGBColour@@ABVCWideString@@J_N@Z	00654f80	0064dae0
 ??$IS_THING_ALIVE@V?$CIntelligentPointer@$$CBVCThingPhysical@@@@@@YI_NABV?$CIntelligentPointer@$$CBVCThingPhysical@@@@@Z	00655d04	0064f885
-??0CQuestInfoElementBar@NPlayerGui@@QAE@PBVCThingPhysical@@ABVCRGBColour@@JM@Z	0064a450	0064f885
 ?GetAssignedInputForAction@CUserProfileManager@@QAE_NW4EGameAction@@_NPAVCActionInputControl@@@Z	00408c90	0064fb47
 ??$IS_THING_ALIVE@PBVCThingPlayerCreature@@@@YI_NABQBVCThingPlayerCreature@@@Z	0043dbf0	0065196c
 ?AddMessage@CDrawGuildSeal@NPlayerGui@@QAEXABVCCharString@@J_N@Z	0064e0da	0065196c
@@ -20183,7 +20182,6 @@ _New_c35b10@8	00c35b10	00c275e0
 ?ComputeSubContractionCost@COptimisedPrimitive@QuadricOptimiserInternals@@AAEMABVCSubContraction@2@ABVC3DVector@@@Z	00ac82a0	00ac92c0
 ?ContainsAllVertices@CVertexPairContraction@QuadricOptimiserInternals@@QAE_NABVCIndexList@2@@Z	00ac7a90	00ac92c0
 ?GetRemainingVertices@COptimisedPrimitive@QuadricOptimiserInternals@@ABE?AVCIndexList@2@ABV32@@Z	00ac8840	00ac92c0
-??$?0UCQuestInfoElementBar@NPlayerGui@@@?$CCountedPointer@UCQuestInfoElement@NPlayerGui@@@NPlayerGui@@QAE@ABV?$CCountedPointer@UCQuestInfoElementBar@NPlayerGui@@@1@@Z	00654b36	0064f885
 ??$_Push_heap@U?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00448950@@@FableHeap_00448950@@@FableHeap_00448950@@UCKeyPairCompareLess@2@@FableHeap_00448950@@YIXPAU?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00448950@@@FableHeap_00448950@@@0@HHU10@UCKeyPairCompareLess@0@@Z	004485e0	00448950
 ??$_Push_heap@U?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00825b80@@@FableHeap_00825b80@@@FableHeap_00825b80@@UCKeyPairCompareLess@2@@FableHeap_00825b80@@YIXPAU?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00825b80@@@FableHeap_00825b80@@@0@HHU10@UCKeyPairCompareLess@0@@Z	00825270	00825b80
 ??$_Push_heap@U?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00828dc0@@@FableHeap_00828dc0@@@FableHeap_00828dc0@@UCKeyPairCompareLess@2@@FableHeap_00828dc0@@YIXPAU?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00828dc0@@@FableHeap_00828dc0@@@0@HHU10@UCKeyPairCompareLess@0@@Z	00828160	00828dc0
@@ -41142,10 +41140,7 @@ _sc_fDefaultShortReverbInputGain	012bf158	00c780c0
 ?PeekTypeList@CThingSearchToolsMethods@@QAEPAUCThingList@@J@Z	0049c780	0048cb50
 ??ACSuitPartMap@@QAEAAJABJ@Z	005bbbf3	005b5be6
 ?GetAllThings@CThingSearchTools@@QAEXABUCFilter_Bind2@@AAU?$list@PAVCThing@@@@@Z	00617780	005fd1d0
-??0?$CCountedPointer@UCQuestInfoElementBar@NPlayerGui@@@NPlayerGui@@QAE@PAUCQuestInfoElementBar@1@@Z	0065707e	0064f885
-??1?$CCountedPointer@UCQuestInfoElementBar@NPlayerGui@@@NPlayerGui@@QAE@XZ	00654b0a	0064f885
 ??1?$vector@VCConversation@@U?$allocator@VCConversation@@@std@@@std@@QAE@XZ	00440c40	007e5920
-?AddElement@CDrawQuestInfo@NPlayerGui@@QAEXV?$CCountedPointer@UCQuestInfoElement@NPlayerGui@@@2@@Z	0064a3ed	0064f885
 ?DisplayMiniGameInfo@CDrawQuestInfo@@QAEXJJJ@Z	00654593	007e62d0
 ?GetActionName@@YI_NABVCActionInputControl@@AAVCWideString@@_N@Z	00446720	0049124e
 ?PeekGuiDef@@YIPBVCPlayerGuiDef@@XZ	00438570	00643d8c
@@ -46275,3 +46270,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?Resize@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXJ@Z	006d4aa0	006d4aa0
 ??1CPhysicalPrimitiveBase@NHitLocations@@UAE@XZ	0067f560	0067f560
 ??_7CPhysicalPrimitiveBase@NHitLocations@@6B@	0125b97c	0067f560
+??0CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@QAE@ABVCThingPhysical@@ABVCRGBColour@@JM@Z	0064a450	0064f885

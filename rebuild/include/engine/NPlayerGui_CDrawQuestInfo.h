@@ -86,6 +86,12 @@ public:
         // Original value-bar constructor in both player_gui_draw_modules.obj donors.
         CQuestInfoElementBar(float,float,const CRGBColour&,const CRGBColour&,long,long,float);
 #endif
+#ifdef FABLE_RETAIL_CDRAWQUESTINFO_ADDBARHEALTH
+        // Opt-in (kit LF6_BARHEALTH_1, row 0x0064F885 AddBarHealth): the thing-tracking bar constructor, Ego_r.pdb + FableWin.pdb
+        // ??0CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@QAE@ABVCThingPhysical@@ABVCRGBColour@@JM@Z (public; retail 0x0064A450).
+        // Declaration only: no layout change.
+        CQuestInfoElementBar(const CThingPhysical& thing, const CRGBColour& colour, long graphic, float scale);   // 0x0064A450
+#endif
         virtual float DrawAt(const C2DVector&,const CEnginePrimitivePrepareInfo&);
         virtual bool Update();
         virtual EElementType GetType() const;
@@ -232,6 +238,13 @@ private:
     // it also takes the out-of-line ~CCountedPointer<CQuestInfoElement> declaration at the end of this header (retail 0x0043E1C0).
 public:
     long AddCounter(const CCharString& symbol, long maximum, float scale);   // 0x0064FA0F
+private:
+#endif
+#ifdef FABLE_RETAIL_CDRAWQUESTINFO_ADDBARHEALTH
+    // Opt-in (kit LF6_BARHEALTH_1, row 0x0064F885): Ego_r.pdb + FableWin.pdb
+    // ?AddBarHealth@CDrawQuestInfo@NPlayerGui@@QAEJABVCThingPhysical@@ABVCRGBColour@@ABVCCharString@@M@Z (public). Declaration only.
+public:
+    long AddBarHealth(const CThingPhysical& thing, const CRGBColour& colour, const CCharString& symbol, float scale);   // 0x0064F885
 private:
 #endif
 #ifdef FABLE_RETAIL_CDRAWQUESTINFO_ADDELEMENT

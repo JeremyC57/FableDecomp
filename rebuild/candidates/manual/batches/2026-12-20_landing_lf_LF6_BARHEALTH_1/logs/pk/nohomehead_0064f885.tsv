@@ -1,0 +1,8 @@
+??0CCPPointerInfo@NPlayerGui@@QAE@KP6IXPAX@Z0@Z
+??1?$CCountedPointer@UCQuestInfoElement@NPlayerGui@@@NPlayerGui@@QAE@XZ
+??1?$CIntelligentPointer@$$CBVCThingPhysical@@@@UAE@XZ
+??1CQuestInfoElementBar@NPlayerGui@@QAE@XZ
+??C?$CCountedPointer@UCQuestInfoElementBar@NPlayerGui@@@NPlayerGui@@QBEPAUCQuestInfoElementBar@1@XZ
+??_GCQuestInfoElementBar@NPlayerGui@@QAEPAXI@Z
+?DeleteData@?$CCountedPointer@UCQuestInfoElementBar@NPlayerGui@@@NPlayerGui@@SIXPAX@Z
+?GetPItem@?$CIntelligentPointer@$$CBVCThingPhysical@@@@QBEPBVCThingPhysical@@XZ

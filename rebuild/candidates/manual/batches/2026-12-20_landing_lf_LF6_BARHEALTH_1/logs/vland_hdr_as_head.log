@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0064f885   RELOCATION_MATCH PASS   AddBarHealth
+
+WINS: 1
+  0064f885 RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::?AddBarHealth@CDrawQuestInfo@NPlayerGui@@QAEJABVCThingPhysical@@ABVCRGBColour@@ABVCCharString@@M@Z

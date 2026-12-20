@@ -1,0 +1,9 @@
+orphan check: 5 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15561 live self addresses added)
+orphan check: 5 symbols lose their last address
+orphan check: 29653 landed candidate objects
+orphan check: symbol cache 29652 hits, 1 compiled ($S/orphan_cache)
+  ??$?0UCQuestInfoElementBar@NPlayerGui@@@?$CCountedPointer@UCQuestInfoElement@NPlayerGui@@@NPlayerGui@@QAE@ABV?$CCountedPointer@UCQuestInfoElementBar@NPlayerGui@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$CCountedPointer@UCQuestInfoElementBar@NPlayerGui@@@NPlayerGui@@QAE@PAUCQuestInfoElementBar@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CQuestInfoElementBar@NPlayerGui@@QAE@PBVCThingPhysical@@ABVCRGBColour@@JM@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1?$CCountedPointer@UCQuestInfoElementBar@NPlayerGui@@@NPlayerGui@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?AddElement@CDrawQuestInfo@NPlayerGui@@QAEXV?$CCountedPointer@UCQuestInfoElement@NPlayerGui@@@2@@Z: 0 landed objects define or reference it, 0 not cleared

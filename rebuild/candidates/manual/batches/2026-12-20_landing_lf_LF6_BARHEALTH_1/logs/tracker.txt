@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	0064a3ed	split_fixable	->	agree_pdb	1	?AddElement@CDrawQuestInfo@NPlayerGui@@AAEXV?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@Z
+MOVE	0064a450	split_unknown	->	split_fixable	2	??0CQuestInfoElementBar@@QAE@PAVCThingPhysical@@ABVCRGBColour@@JM@Z
+MOVE	00654b0a	split_fixable	->	agree_pdb	1	?ReleaseData@?$CCountedPointer@VCQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@@@QAEXXZ
+MOVE	00654b36	split_fixable	->	agree_pdb	1	??$?0VCQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@ABV?$CCountedPointer@VCQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@@@@Z
+MOVE	0065707e	split_fixable	->	agree_pdb	1	??0?$CCountedPointer@VCQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@@@QAE@PAVCQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
