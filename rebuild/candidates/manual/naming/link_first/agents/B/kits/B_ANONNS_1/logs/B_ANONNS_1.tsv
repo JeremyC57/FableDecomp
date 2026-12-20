@@ -1,0 +1,4 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00961ab0	B2	callee	binder	hand_port	?GetPredictedTargetPosForThing@?A0x9e6dcc01@@YI?AVC3DVector@@ABVCThing@@0@Z	00961e80	
+00961b90	B2	callee	binder	hand_port	?IsThingInRangeOfPound@?A0x9e6dcc01@@YI_NABVCThing@@0@Z	00961e80	
+00925920	B2	callee	binder	hand_port	??0CCreatureAction_KrakenRoarLoop@?A0xe2035276@@QAE@AAVCThingCreatureBase@@J@Z	00924b40	

@@ -1,0 +1,4 @@
+address	new_symbol	basis	evidence	lane
+00961ab0	?GetPredictedTargetPosForThing@?A0x9e6dcc01@@YI?AVC3DVector@@ABVCThing@@0@Z	pdb	Ego_r.pdb name (anonymous namespace, const references, __fastcall); the landed self of 0x00961AB0 and the spelling its TU-mate 0x00961B90 binds; binder 0x00961E80 respelt	C
+00961b90	?IsThingInRangeOfPound@?A0x9e6dcc01@@YI_NABVCThing@@0@Z	pdb	Ego_r.pdb name (anonymous namespace, const references, __fastcall); the landed self of 0x00961B90 and the spelling 0x00961C50 binds; binder 0x00961E80 respelt	C
+00925920	??0CCreatureAction_KrakenRoarLoop@?A0xe2035276@@QAE@AAVCThingCreatureBase@@J@Z	pdb	FableWin.pdb name (anonymous namespace); the landed self of 0x00925920 and the spelling 0x00924B90 binds; binder 0x00924B40 respelt	B
