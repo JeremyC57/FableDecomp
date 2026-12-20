@@ -1,0 +1,52 @@
+--- $S/p9_lf6/lt/naming_batch/respell_batch.py	2026-12-20 01:22:52.723725204 +0000
++++ lt/naming_batch/respell_batch.py	2026-12-20 09:32:15.393925013 +0000
+@@ -296,6 +296,12 @@
+             if len(q_) >= 3 and re.fullmatch(r'[0-9a-f]{8}', q_[0].lower()):
+                 via_ = (q_[3].strip().lower()[4:] if len(q_) > 3 and q_[3].strip().lower().startswith('via=') else '')
+                 R4B[q_[0].lower()].append((q_[1], q_[2].lower(), via_))
++    DROPDEF = collections.defaultdict(list)   # LF11 (advisor ruling 2026-12-20, one-kit pilot LF11_GSTMGR_1): row<TAB>dropped symbol<TAB>new home<TAB>[added symbols, comma list]
++    if getattr(a, 'dropdef', ''):
++        for l_ in open(a.dropdef, encoding='utf-8').read().splitlines():
++            q_ = l_.split('\t')
++            if len(q_) >= 3 and re.fullmatch(r'[0-9a-f]{8}', q_[0].lower()):
++                DROPDEF[q_[0].lower()].append((q_[1], q_[2].lower(), [x for x in (q_[3].split(',') if len(q_) > 3 else []) if x.strip()]))
+     R4B_VIA = []   # LF6 (main 2026-12-20, R4b one hop): (caller, intermediate symbol, intermediate home) for the post-loop comdat_cmp
+     if a.pk_debt:
+         rows_, err = read_pkd(a.pk_debt)
+@@ -679,6 +685,27 @@
+             okr, why = DC.rest_equal(ho, no, [q[0] for q in R4B[o]])
+             if not okr: revert('R4b: the object differs beyond the dropped copy: ' + why); continue
+             ok.append(o); leafeq.append((o, hl, hl)); continue
++        if not mp and o in DROPDEF:   # LF11 (ruling 2026-12-20): a row whose only edit drops a strong stand-in definition of a symbol another kit row now owns
++            hl = P_.get(o + '#self') or ''
++            if not hl: revert('DROPDEF: no census self (leaf) for the row'); continue
++            kit_homes = {l_['owner'].lower() for l_ in L} | {l_['target'].lower() for l_ in L if l_['target'] != '-'}
++            bad = ''
++            for sym_, home_, add_ in DROPDEF[o]:
++                if home_ not in kit_homes: bad = 'DROPDEF: the new home %s is not a row of this kit' % home_; break
++                if not any(s['name'] == sym_ and s['sec'] > 0 for s in hsy.values()): bad = 'DROPDEF: the HEAD object does not define %s' % sym_[:70]; break
++                if any(s['name'] == sym_ and s['sec'] > 0 for s in nsy.values()): bad = 'DROPDEF: the new object still defines %s' % sym_[:70]; break
++            if bad: revert(bad); continue
++            lm = sh(['python3', os.path.join(KT, 'lmap.py'), ho, no]).stdout; lf = O + '/%s.leafmap' % o; open(lf, 'w').write('old\tnew\n' + lm)
++            r2 = sh(['python3', os.path.join(KT, 'leafeq.py')] + (['--retail-addr', o] if re.fullmatch(r'[0-9a-f]{8}', o) else []) + [ho, no, hl, hl, lf])
++            if r2.returncode != 0: revert('DROPDEF: leafeq fails: ' + (r2.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
++            okr, why = DC.rest_equal(ho, no, [q[0] for q in DROPDEF[o]], changed=[x for q in DROPDEF[o] for x in q[2]])
++            if not okr: revert('DROPDEF: the object differs beyond the dropped definition, the copies only it referenced and the listed additions: ' + why); continue
++            # the vtable is not exempted (ruling): every ??_7 the new object still defines passes vtgate2 against retail
++            r3 = sh(['python3', os.path.join(CO, 'vtgate2.py'), no], env=dict(os.environ, W=ROOT))
++            if 'GATE2 OK' not in r3.stdout: revert('DROPDEF: vtgate2 on the new object: ' + (r3.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
++            hv = sh(['python3', os.path.join(CO, 'vtgate2.py'), ho], env=dict(os.environ, W=ROOT)).stdout
++            open(O + '/DROPDEF_%s.txt' % o, 'w').write('# DROPDEF %s: leafeq PASS; rest_equal PASS; vtgate2 new object GATE2 OK\n# HEAD object vtgate2:\n%s\n# new object vtgate2:\n%s\n' % (o, hv, r3.stdout))
++            ok.append(o); leafeq.append((o, hl, hl)); continue
+         if not mp and o not in eqd: revert('no kit pair is respelt in the new object (X still present or P absent)'); continue
+         # 4. second-target refusal and one-target X
+         bad = ''
+@@ -1138,7 +1165,7 @@
+ def main():
+     ap = argparse.ArgumentParser(); ap.add_argument('mode', choices=('prep', 'build')); ap.add_argument('kit'); ap.add_argument('out')
+     ap.add_argument('--auto', action='store_true'); ap.add_argument('--hand', default=''); ap.add_argument('--kit-id', default='')
+-    ap.add_argument('--local-gate', action='store_true'); ap.add_argument('--headers', action='store_true'); ap.add_argument('--decl', default=''); ap.add_argument('--gthin', default=''); ap.add_argument('--hthin', default=''); ap.add_argument('--pickany', action='store_true'); ap.add_argument('--pk-debt', default=''); ap.add_argument('--r4b', default=''); ap.add_argument('--icopy', default=''); ap.add_argument('--cache', default=os.path.join(S, 'census', 'cache'))
++    ap.add_argument('--local-gate', action='store_true'); ap.add_argument('--headers', action='store_true'); ap.add_argument('--decl', default=''); ap.add_argument('--gthin', default=''); ap.add_argument('--hthin', default=''); ap.add_argument('--pickany', action='store_true'); ap.add_argument('--pk-debt', default=''); ap.add_argument('--r4b', default=''); ap.add_argument('--icopy', default=''); ap.add_argument('--dropdef', default=''); ap.add_argument('--cache', default=os.path.join(S, 'census', 'cache'))
+     a = ap.parse_args()
+     if os.path.realpath(ROOT) == '/home/user/FableDecomp': sys.exit('run in a worktree, not the shared checkout')
+     # tools02h (V01-2): env.sh exports FABLE_ROOT=/home/user/FableDecomp; every tool this one runs (cc.py's include path, apply_table,
