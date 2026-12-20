@@ -1,0 +1,379 @@
+diff --git a/rebuild/src/compiled/00/a2/CRetailTreeerase00a2dc20_CRetailTreeerase00a2dc20_00a2e1b0.cpp b/rebuild/src/compiled/00/a2/CRetailTreeerase00a2dc20_CRetailTreeerase00a2dc20_00a2e1b0.cpp
+index 8ada220440..909a012716 100644
+--- a/rebuild/src/compiled/00/a2/CRetailTreeerase00a2dc20_CRetailTreeerase00a2dc20_00a2e1b0.cpp
++++ b/rebuild/src/compiled/00/a2/CRetailTreeerase00a2dc20_CRetailTreeerase00a2dc20_00a2e1b0.cpp
+@@ -1,33 +1,47 @@
+-// CRetailTree_erase00a2dc20::~CRetailTree_erase00a2dc20() -- std::map/set destructor: erase all nodes through 0x00A2DC20, reset the head, free it
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A2E1B0, oracle length 66 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
+-// Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
+-// erase @ 0x00A2DC20 (a __fastcall member taking the root, head->parent) frees them, then the
+-// head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
+-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
+-// distinguishes the instantiations, so the class is named by it. One of 119 bodies.
+-extern "C" void __cdecl free(void* block);
++// std::_Rb_tree<...>::~_Rb_tree() of the map<CCharString, CArray<CMeshDataBank::CLipSyncEntry> > tree -- STLport 4.6 _tree.h destructor: clear() inline (when the tree holds nodes,
++//   _M_erase 0x00A2DC20 on the root, then the header's left / parent / right reset and the count zeroed), then the inline _Rb_tree_base destructor
++//   frees the header node (free 0x00BFEA14)
++// Leaf: ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A2E1B0, 66-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
++// Identity (B1b, B_RTREEDTOR_19, ruling R-B1-2; witness per A log 2657): the tree type is the proven callee's: 0x00A2DC20 is STLport _M_erase of map<CCharString, CArray<CMeshDataBank::CLipSyncEntry> > (CMeshDataBank::LipSyncAnimations, Ego_r.pdb; see that
++//   row). Retail holds two byte-identical bodies over that callee, 0x00A2E1B0 and 0x00A2E240 (no identical-code folding): the tree's destructor and the
++//   container's (which holds the tree as its member _M_t and inlines this whole body).
++// Order (R-B1-2 step 2): (a) PDB name sets: FableWin.pdb (a Dinkumware build) holds the ~map spelling (the same mangled name as STLport's container destructor)
++//   but no STLport ??1?$_Rb_tree, and its addresses do not order retail's; (b) $MAP has no name at either address; (c) retail neighbours
++//   (c) retail neighbours: 0x00A2E1B0 directly follows 0x00A2DEF0, the insert_unique of exactly this _Rb_tree instantiation (a non-stand-in name), and no other container over this tree exists (PDB name sets: map only; census: map / _Rb_tree only).
++//   That is A's positive witness (rule log 2657, tree-dtor twin placed by the tree's own member run): lower = ~_Rb_tree. 0x00A2E240 follows the stand-in
++//   ctor 0x00A2E200 and precedes map::operator[] 0x00A2E290 (container member), consistent with ~map.
++//   Best-evidence name (descriptive_names.tsv line).
++// Was the stand-in ??1CRetailTree_erase00a2dc20@@QAE@XZ over a local node model, shared with 0x00A2E240 (group-1 collision).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
++#define FABLE_RETAIL_CMESHDATABANK
++#define FABLE_RETAIL_CMESHDATABANK_BASES
++#define FABLE_RETAIL_CMESHDATABANK_CTOR
++#define FABLE_RETAIL_CMESHDATABANKENTRY
++#define FABLE_RETAIL_CMESHDATABANK_INITIALISEENTRY_PASS27
++#define FABLE_RETAIL_CARRAY_PUSHBACK_VALUE_DECL_PASS27
++#define FABLE_RETAIL_CARRAY_AT
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_C3DANIMATIONINFO
++#define FABLE_RETAIL_C3DMESHINFO_BOUNDINGBOX
++#define FABLE_RETAIL_C3DBOUNDINGSPHERE
++#define FABLE_RETAIL_C3DBOUNDINGBOX
++#define FABLE_RETAIL_C3DBOUNDINGBOX_SETMINMAX
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAINPUTSTREAM_ORIGINAL_READ_SCOPE
++#define FABLE_RETAIL_STLP_MAP
++#include "fable_string.h"
++#include "engine/CMeshDataBank.h"
+ 
+-struct CRetailTree_erase00a2dc20 {
+-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* head;
+-    unsigned long size;
+-    void Erase(node* root);                // 0x00A2DC20
+-    ~CRetailTree_erase00a2dc20();
+-};
++template std::_Rb_tree<CCharString, std::pair<CCharString const, CArray<CMeshDataBank::CLipSyncEntry> >, std::_Select1st<std::pair<CCharString const, CArray<CMeshDataBank::CLipSyncEntry> > >, std::less<CCharString>, std::allocator<std::pair<CCharString const, CArray<CMeshDataBank::CLipSyncEntry> > > >::~_Rb_tree();
+ 
+-CRetailTree_erase00a2dc20::~CRetailTree_erase00a2dc20()
+-{
+-    if (size) {
+-        Erase(head->parent);
+-        head->left = head;
+-        head->parent = 0;
+-        head->right = head;
+-        size = 0;
+-    }
+-    if (head)
+-        free(head);
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a2/CRetailTreeerase00a2dc20_CRetailTreeerase00a2dc20_00a2e240.cpp b/rebuild/src/compiled/00/a2/CRetailTreeerase00a2dc20_CRetailTreeerase00a2dc20_00a2e240.cpp
+index d1a6ff8f4f..5c8a6fae72 100644
+--- a/rebuild/src/compiled/00/a2/CRetailTreeerase00a2dc20_CRetailTreeerase00a2dc20_00a2e240.cpp
++++ b/rebuild/src/compiled/00/a2/CRetailTreeerase00a2dc20_CRetailTreeerase00a2dc20_00a2e240.cpp
+@@ -1,33 +1,48 @@
+-// CRetailTree_erase00a2dc20::~CRetailTree_erase00a2dc20() -- std::map/set destructor: erase all nodes through 0x00A2DC20, reset the head, free it
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A2E240, oracle length 66 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
+-// Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
+-// erase @ 0x00A2DC20 (a __fastcall member taking the root, head->parent) frees them, then the
+-// head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
+-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
+-// distinguishes the instantiations, so the class is named by it. One of 119 bodies.
+-extern "C" void __cdecl free(void* block);
++// std::map<CCharString, CArray<CMeshDataBank::CLipSyncEntry> >::~map() -- STLport 4.6 container destructor: the member tree's ~_Rb_tree inline (clear(): _M_erase 0x00A2DC20 on the root
++//   when the tree holds nodes, header reset, count zeroed; then the header node freed, free 0x00BFEA14)
++// Leaf: ??1?$map@VCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@4@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A2E240, 66-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
++// Identity (B1b, B_RTREEDTOR_19, ruling R-B1-2): map<CCharString, CArray<CMeshDataBank::CLipSyncEntry> > (CMeshDataBank::LipSyncAnimations, Ego_r.pdb), whose tree's _M_erase is the proven callee 0x00A2DC20. Byte-identical twin
++//   of 0x00A2E1B0. Order: the twin 0x00A2E1B0 is placed by its witness (it directly follows this tree's insert_unique 0x00A2DEF0; A log 2657), so this body is the container destructor (spelling in FableWin.pdb's name set: no descriptive line, A log 2643;
++//   the order doubt is on the twin's line).
++// Form: STLport's map has no user-declared destructor; the header's existing opt-in declares it and this row supplies the same empty body (the
++//   member tree's destructor does the work), explicitly instantiated so VC7.1 emits the out-of-line copy retail keeps.
++// Was the stand-in ??1CRetailTree_erase00a2dc20@@QAE@XZ over a local node model, shared with 0x00A2E1B0 (group-1 collision).
++#define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
++#define FABLE_RETAIL_CMESHDATABANK
++#define FABLE_RETAIL_CMESHDATABANK_BASES
++#define FABLE_RETAIL_CMESHDATABANK_CTOR
++#define FABLE_RETAIL_CMESHDATABANKENTRY
++#define FABLE_RETAIL_CMESHDATABANK_INITIALISEENTRY_PASS27
++#define FABLE_RETAIL_CARRAY_PUSHBACK_VALUE_DECL_PASS27
++#define FABLE_RETAIL_CARRAY_AT
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_C3DANIMATIONINFO
++#define FABLE_RETAIL_C3DMESHINFO_BOUNDINGBOX
++#define FABLE_RETAIL_C3DBOUNDINGSPHERE
++#define FABLE_RETAIL_C3DBOUNDINGBOX
++#define FABLE_RETAIL_C3DBOUNDINGBOX_SETMINMAX
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAINPUTSTREAM_ORIGINAL_READ_SCOPE
++#define FABLE_RETAIL_STLP_MAP
++#include "fable_string.h"
++#include "engine/CMeshDataBank.h"
+ 
+-struct CRetailTree_erase00a2dc20 {
+-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* head;
+-    unsigned long size;
+-    void Erase(node* root);                // 0x00A2DC20
+-    ~CRetailTree_erase00a2dc20();
+-};
+-
+-CRetailTree_erase00a2dc20::~CRetailTree_erase00a2dc20()
++template <class K, class V, class Compare, class A>
++std::map<K, V, Compare, A>::~map()
+ {
+-    if (size) {
+-        Erase(head->parent);
+-        head->left = head;
+-        head->parent = 0;
+-        head->right = head;
+-        size = 0;
+-    }
+-    if (head)
+-        free(head);
+-}
+\ No newline at end of file
++}
++
++template std::map<CCharString, CArray<CMeshDataBank::CLipSyncEntry> >::~map();
++
+diff --git a/rebuild/src/compiled/00/a2/CTCCarryable_OnKill_00a2deb0.cpp b/rebuild/src/compiled/00/a2/CTCCarryable_OnKill_00a2deb0.cpp
+index 7e3174e7d4..3f334b4a64 100644
+--- a/rebuild/src/compiled/00/a2/CTCCarryable_OnKill_00a2deb0.cpp
++++ b/rebuild/src/compiled/00/a2/CTCCarryable_OnKill_00a2deb0.cpp
+@@ -1,37 +1,40 @@
+-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
+-// Leaf: OnKill
+-// __fastcall, void, modeled as __fastcall(this in ecx).
+-//
+-// Retail idiom:
+-//   esi = this
+-//   if (this->m4 != 0) {
+-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
+-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
+-//       this->m0->f4 = 0;
+-//       this->m0->fc = this->m0;
+-//       this->m4 = 0;
+-//   }
++// std::_Rb_tree<...>::clear() of the map<CCharString, CArray<CMeshDataBank::CLipSyncEntry> > tree -- STLport 4.6 _tree.h clear(): when the tree holds nodes,
++//   _M_erase 0x00A2DC20 on the root, then the header's left / parent / right reset and the count zeroed
++// Leaf: ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A2DEB0, 51-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
++// Identity (B1b, B_RTREEDTOR_19): the tree type is the proven callee's (0x00A2DC20, _M_erase of map<CCharString, CArray<CMeshDataBank::CLipSyncEntry> >, CMeshDataBank::LipSyncAnimations, Ego_r.pdb). This is the only out-of-line
++//   clear body over that callee in Fable.exe, so it is the tree's own clear, by the landed precedent (_Rb_tree::clear 0x004CFF70 / 0x004E7720;
++//   same reading as kit B_RTREECLEAR_2). Best-evidence name (descriptive_names.tsv line).
++// Was the stand-in free function CTCCarryable_OnKill over a local model (group-1 collision, 38 bodies on B_LIST).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
++#define FABLE_RETAIL_CMESHDATABANK
++#define FABLE_RETAIL_CMESHDATABANK_BASES
++#define FABLE_RETAIL_CMESHDATABANK_CTOR
++#define FABLE_RETAIL_CMESHDATABANKENTRY
++#define FABLE_RETAIL_CMESHDATABANK_INITIALISEENTRY_PASS27
++#define FABLE_RETAIL_CARRAY_PUSHBACK_VALUE_DECL_PASS27
++#define FABLE_RETAIL_CARRAY_AT
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_C3DANIMATIONINFO
++#define FABLE_RETAIL_C3DMESHINFO_BOUNDINGBOX
++#define FABLE_RETAIL_C3DBOUNDINGSPHERE
++#define FABLE_RETAIL_C3DBOUNDINGBOX
++#define FABLE_RETAIL_C3DBOUNDINGBOX_SETMINMAX
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAINPUTSTREAM_ORIGINAL_READ_SCOPE
++#define FABLE_RETAIL_STLP_MAP
++#include "fable_string.h"
++#include "engine/CMeshDataBank.h"
+ 
+-struct CTCCarryableNode {
+-    void*        f0;   /* +0x0 */
+-    unsigned int f4;   /* +0x4 */
+-    void*        f8;   /* +0x8 */
+-    void*        fc;   /* +0xc */
+-};
++template void std::_Rb_tree<CCharString, std::pair<CCharString const, CArray<CMeshDataBank::CLipSyncEntry> >, std::_Select1st<std::pair<CCharString const, CArray<CMeshDataBank::CLipSyncEntry> > >, std::less<CCharString>, std::allocator<std::pair<CCharString const, CArray<CMeshDataBank::CLipSyncEntry> > > >::clear();
+ 
+-class CTCCarryable { public:
+-    CTCCarryableNode* m0;   /* +0x0 */
+-    unsigned int      ParentThing;   /* +0x4 */
+-    void Detach_00a2dc20(unsigned int a);   /* masked __fastcall callee */
+-};
+-
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->ParentThing != 0) {
+-        self->Detach_00a2dc20(self->m0->f4);
+-        self->m0->f8 = self->m0;
+-        self->m0->f4 = 0;
+-        self->m0->fc = self->m0;
+-        self->ParentThing = 0;
+-    }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a2/STLRbtreeCCharStringpairconstCCharStringCArrayCLipSyncEntry_Merase_00a2dc20.cpp b/rebuild/src/compiled/00/a2/STLRbtreeCCharStringpairconstCCharStringCArrayCLipSyncEntry_Merase_00a2dc20.cpp
+index fe6f3f7617..9ede2604aa 100644
+--- a/rebuild/src/compiled/00/a2/STLRbtreeCCharStringpairconstCCharStringCArrayCLipSyncEntry_Merase_00a2dc20.cpp
++++ b/rebuild/src/compiled/00/a2/STLRbtreeCCharStringpairconstCCharStringCArrayCLipSyncEntry_Merase_00a2dc20.cpp
+@@ -1,95 +1,32 @@
+-// std::_Rb_tree<CCharString,pair<const CCharString,CArray<CLipSyncEntry> > >::_M_erase(_Rb_tree_node* x) -- STLport recursive subtree release of the mesh bank's lip-sync map: for each node erase its right subtree, destroy the value (the entry array, then the key string) and free the node, continuing with its left child
+-// Leaf: ?_M_erase@
++// std::_Rb_tree<CCharString, pair<const CCharString, CArray<CMeshDataBank::CLipSyncEntry> >, ...>::_M_erase(_Rb_tree_node* x) -- STLport 4.6 recursive subtree
++//   release of the mesh bank's lip-sync map: for each node erase its right subtree, destroy the value (the entry array, then the key string) and free the
++//   node, continuing with its left child
++// Leaf: ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@2@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A2DC20, 112 bytes, thiscall, `ret 4`; recursive (calls itself at 0x00A2DC39).
+ // Identity: the tree of CMeshDataBank::LipSyncAnimations (Ego_r.pdb `map<CCharString, CArray<CMeshDataBank::CLipSyncEntry> >`,
+ //   CLipSyncEntry = CCharString PhonemeName +0, ulong AnimationIndex +4: the 8-byte stride of the element destructor loop).
+-//   Callers: the map destructor 0x00A2E1B0 / clear 0x00A2E240 (landed, named by this callee), 0x00A2744A, 0x00A2DEC2.
+-//   The catalog's "Utility_DestroyMapNodeWithAllocator" is descriptive.
++//   Callers: 0x00A2744A (binder 0x00A27350, already bound to this full spelling), the clear 0x00A2DEB0 and the destructors 0x00A2E1B0 / 0x00A2E240.
+ // Callees: ~CCharString 0x0099EAE0, free 0x00BFEA14.
+-// Shape: byte twin of the landed map<CCharString, vector<CCharString> >::_M_erase 0x007AE0E0 except the element stride:
+-//   STLport `while (x != 0) { _M_erase(_S_right(x)); y = _S_left(x); _Destroy(&x->_M_value_field); deallocate(x); x = y; }`;
+-//   the inlined ~CArray (= ~vector) destroys [start, finish) and frees the null-tested start, then the key is destroyed;
+-//   register pressure puts `this` in the `push ecx` word and y in x's dead argument slot.
+-extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
+-
+-class CCharString {
+-public:
+-    void* PStringData;
+-    ~CCharString();                                         // 0x0099EAE0
+-};
+-
+-namespace std {
+-
+-template <class T> inline void _Destroy(T* p) { p->~T(); }
+-template <class T> inline void _Destroy(T* first, T* last)
+-{
+-    for (; first != last; ++first)
+-        _Destroy(first);
+-}
+-
+-template <class T> class vector {
+-public:
+-    T* _M_start;                                            // +0
+-    T* _M_finish;                                           // +4
+-    T* _M_end_of_storage;                                   // +8
+-    ~vector()
+-    {
+-        _Destroy(_M_start, _M_finish);
+-        if (_M_start != 0)
+-            free(_M_start);
+-    }
+-};
+-
+-template <class T1, class T2> class pair {
+-public:
+-    T1 first;
+-    T2 second;
+-};
+-
+-struct _Rb_tree_node_base {
+-    bool                _M_color;                           // +0x00
+-    _Rb_tree_node_base* _M_parent;                          // +0x04
+-    _Rb_tree_node_base* _M_left;                            // +0x08
+-    _Rb_tree_node_base* _M_right;                           // +0x0c
+-};
+-template <class V> struct _Rb_tree_node : _Rb_tree_node_base {
+-    V _M_value_field;                                       // +0x10
+-};
+-
+-template <class K, class V> class _Rb_tree {
+-public:
+-    typedef _Rb_tree_node<V>* _Link_type;
+-    _Rb_tree_node_base* _M_header;                          // +0x00
+-    unsigned long       _M_node_count;                      // +0x04
+-    static _Link_type _S_left(_Link_type x) { return (_Link_type)x->_M_left; }
+-    static _Link_type _S_right(_Link_type x) { return (_Link_type)x->_M_right; }
+-private:
+-    void _M_erase(_Link_type x);
+-};
+-
+-template <class K, class V> void _Rb_tree<K, V>::_M_erase(_Link_type x)
+-{
+-    while (x != 0) {
+-        _M_erase(_S_right(x));
+-        _Link_type y = _S_left(x);
+-        _Destroy(&x->_M_value_field);
+-        free(x);
+-        x = y;
+-    }
+-}
+-
+-}
+-
+-class CMeshDataBank {
+-public:
+-    class CLipSyncEntry {                                   // 8 bytes
+-    public:
+-        CCharString   PhonemeName;                          // +0x00
+-        unsigned long AnimationIndex;                       // +0x04
+-    };
+-};
+-
+-template <class T> class CArray : public std::vector<T> {   // retail CArray: the 12-byte STLport vector
+-};
+-
+-template class std::_Rb_tree<CCharString, std::pair<const CCharString, CArray<CMeshDataBank::CLipSyncEntry> > >;
+\ No newline at end of file
++// Respelt (B1b, B_RTREEDTOR_19): the landed self was a two-argument local _Rb_tree<K, V> over a row-local model (`class pair`, V?$pair), not STLport's
++//   five-argument _Rb_tree<K, pair<const K, V>, _Select1st, less, allocator> (U?$pair) that binder 0x00A27350 and descriptive_names.tsv already spell;
++//   now the explicit instantiation of stlport/fable_map.h's _M_erase on the shared CMeshDataBank / fable_string headers (no row-local class model).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
++#define FABLE_RETAIL_CMESHDATABANK
++#define FABLE_RETAIL_CMESHDATABANK_BASES
++#define FABLE_RETAIL_CMESHDATABANK_CTOR
++#define FABLE_RETAIL_CMESHDATABANKENTRY
++#define FABLE_RETAIL_CMESHDATABANK_INITIALISEENTRY_PASS27
++#define FABLE_RETAIL_STLP_MAP
++#include "fable_string.h"
++#include "engine/CMeshDataBank.h"
++
++template void std::_Rb_tree<CCharString, std::pair<const CCharString, CArray<CMeshDataBank::CLipSyncEntry> >, std::_Select1st<std::pair<const CCharString, CArray<CMeshDataBank::CLipSyncEntry> > >, std::less<CCharString>,
++    std::allocator<std::pair<const CCharString, CArray<CMeshDataBank::CLipSyncEntry> > > >::_M_erase(std::_Rb_tree_node<std::pair<const CCharString, CArray<CMeshDataBank::CLipSyncEntry> > >*);
