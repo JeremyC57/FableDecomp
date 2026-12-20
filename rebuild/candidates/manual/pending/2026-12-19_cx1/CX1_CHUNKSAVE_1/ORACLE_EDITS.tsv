@@ -1,0 +1,2 @@
+address	field	old	new
+00aa7580	name	_global::Dtor_SharedBaseOf2_00aa7580	CChunkedFileSaver::~CChunkedFileSaver

@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+00aa7580	??1CChunkedFileSaver@@UAE@XZ	pdb	Ego_r.pdb + Ego_d (egod_carved_names) ??1CChunkedFileSaver@@UAE@XZ, a virtual destructor (UAE); it stores 0x0129E46C = ??_7CChunkedFileSaver@@6B@ (reloc_bindings, witness the landed deleting destructor 0x00AA8D30, RTTI .?AVCChunkedFileSaver@@); called by the deleting destructors 0x00A9A2C0 (C3DAnimFileSaver) and 0x00A9CE00 (C3DMeshFileSaver)	CODEX
