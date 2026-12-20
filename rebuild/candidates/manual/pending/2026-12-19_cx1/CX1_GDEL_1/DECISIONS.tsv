@@ -1,0 +1,5 @@
+address	new_symbol	basis	evidence	lane
+00c0eef0	??_GCDriver@@QAEPAXI@Z	pdb	calls 0x00C1E260 ??1CDriver@@QAE@XZ (landed, non-virtual) then operator delete under flag bit 0: CDriver's compiler-generated scalar deleting destructor	CODEX
+00c13600	??_GCPooledResource@@QAEPAXI@Z	pdb	calls 0x00C26550 ??1CPooledResource@@QAE@XZ (landed, non-virtual): CPooledResource's scalar deleting destructor	CODEX
+00c36b70	??_GCRegionSnapshot@@QAEPAXI@Z	pdb	calls 0x00C463A0 ??1CRegionSnapshot@@QAE@XZ (landed, non-virtual): CRegionSnapshot's scalar deleting destructor	CODEX
+00c48750	??_GCPKDecompressedStream@@QAEPAXI@Z	pdb	calls 0x00C62750 ??1CPKDecompressedStream@@QAE@XZ (landed, non-virtual; its own row notes this wrapper): CPKDecompressedStream's scalar deleting destructor	CODEX

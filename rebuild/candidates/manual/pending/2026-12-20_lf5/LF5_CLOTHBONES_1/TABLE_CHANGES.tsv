@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?Run_00ae15d0@Sub@@QAEXXZ	00ae15d0	00ac3ae0	respell_batch LF5_CLOTHBONES_1: every binder of this spelling is respelt (00ac3ae0)
+add	?GetUsedBones@C3DClothPrimitive@@QBEXAAV?$CArray@_N@@@Z	00ac3ae0	00ac3ae0	respell_batch LF5_CLOTHBONES_1: the PDB spelling, bound by 00ac3ae0
+add	?GetUsedBones@CParticleProgram@@QBEXAAV?$CArray@_N@@@Z	00ae15d0	00ac3ae0	respell_batch LF5_CLOTHBONES_1: the PDB spelling, bound by 00ac3ae0

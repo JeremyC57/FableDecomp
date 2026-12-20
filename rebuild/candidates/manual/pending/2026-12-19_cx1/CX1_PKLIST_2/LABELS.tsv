@@ -1,0 +1,4 @@
+address	name	evidence
+00c0f180	PKCTRList<CDriver>::PKCTRList	CX1_PKLIST_2: stores the abstract vftable 0x012B2288 (its only code reference) and the container pointer (+4); libpk/PKCTRList.h explicit constructor; descriptive (libpk has no PDB / RTTI)
+00c15290	PKCTRList<CEventScript>::PKCTRList	CX1_PKLIST_2: stores the abstract vftable 0x012B2888 (its only code reference) and the container pointer (+4); libpk/PKCTRList.h explicit constructor; descriptive (libpk has no PDB / RTTI)
+00c30ac0	PKCTRList<CLoadMessage>::PKCTRList	CX1_PKLIST_2: stores the abstract vftable 0x012B4C30 (its only code reference) and the container pointer (+4); libpk/PKCTRList.h explicit constructor; descriptive (libpk has no PDB / RTTI)

@@ -1,0 +1,141 @@
+diff --git a/rebuild/src/compiled/00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0eef0.cpp b/rebuild/src/compiled/00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0eef0.cpp
+index d9821fbd36..9caf8bdb2a 100644
+--- a/rebuild/src/compiled/00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0eef0.cpp
++++ b/rebuild/src/compiled/00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0eef0.cpp
+@@ -1,15 +1,17 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c1e260(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c1e260(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CDriver::`scalar deleting destructor'(unsigned int) -- run the destructor, then free the object when bit 0 of the flags is set; returns this
++// Leaf: ??_GCDriver@@QAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C0EEF0, 28 bytes (`push esi ; mov esi,ecx ; call ~CDriver ; test byte ptr [esp+8],1 ; je ; push esi ;
++//   call operator delete ; add esp,4 ; mov eax,esi ; pop esi ; ret 4`). No vftable slot and no code or data reference reaches it in Fable.exe.
++// Names (CX1 CX1_GDEL_1, link-first group 1; coordinator ruling for unreferenced deleting destructors: the `delete p` form, the class
++//   proven from the destructor it calls): it calls 0x00C1E260 ??1CDriver@@QAE@XZ (non-virtual, landed), so this is that class's compiler-generated
++//   scalar deleting destructor. Descriptive (libpk; descriptive_names line). Was the free stand-in ?CLandscapeBackgroundPatch_vector_deleting_destructor.
++// Model: libpk/CScriptHost.h (struct CDriver of libpk/CCustomDriver.h).
++#define FABLE_RETAIL_CSEGMENTFILE_DEFERRED_BANK_PASS23
++#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
++#define FABLE_RETAIL_SCRIPT_HOST_PLAY_STRUCT_PASS33
++#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
++#define FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
++#include "libpk/CScriptHost.h"
++namespace {   // Fidelity: scaffolding, not retail (`delete` of a CDriver emits its scalar deleting destructor COMDAT; never called)
++void DeleteDriver(CDriver* driver) { delete driver; }
++}
+diff --git a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c13600.cpp b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c13600.cpp
+index af08c743c4..f4d5ddeab9 100644
+--- a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c13600.cpp
++++ b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c13600.cpp
+@@ -1,15 +1,12 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c26550(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c26550(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CPooledResource::`scalar deleting destructor'(unsigned int) -- run the destructor, then free the object when bit 0 of the flags is set; returns this
++// Leaf: ??_GCPooledResource@@QAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C13600, 28 bytes (`push esi ; mov esi,ecx ; call ~CPooledResource ; test byte ptr [esp+8],1 ; je ; push esi ;
++//   call operator delete ; add esp,4 ; mov eax,esi ; pop esi ; ret 4`). No vftable slot and no code or data reference reaches it in Fable.exe.
++// Names (CX1 CX1_GDEL_1, link-first group 1; coordinator ruling for unreferenced deleting destructors: the `delete p` form, the class
++//   proven from the destructor it calls): it calls 0x00C26550 ??1CPooledResource@@QAE@XZ (non-virtual, landed), so this is that class's compiler-generated
++//   scalar deleting destructor. Descriptive (libpk; descriptive_names line). Was the free stand-in ?CLandscapeBackgroundPatch_vector_deleting_destructor.
++// Model: libpk/CPooledResource.h.
++#include "libpk/CPooledResource.h"
++namespace {   // Fidelity: scaffolding, not retail (`delete` of a CPooledResource emits its scalar deleting destructor COMDAT; never called)
++void DeletePooledResource(CPooledResource* resource) { delete resource; }
++}
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36b70.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36b70.cpp
+index 6aa02bd814..eed1e6cbb6 100644
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36b70.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36b70.cpp
+@@ -1,15 +1,14 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c463a0(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c463a0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CRegionSnapshot::`scalar deleting destructor'(unsigned int) -- run the destructor, then free the object when bit 0 of the flags is set; returns this
++// Leaf: ??_GCRegionSnapshot@@QAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C36B70, 28 bytes (`push esi ; mov esi,ecx ; call ~CRegionSnapshot ; test byte ptr [esp+8],1 ; je ; push esi ;
++//   call operator delete ; add esp,4 ; mov eax,esi ; pop esi ; ret 4`). No vftable slot and no code or data reference reaches it in Fable.exe.
++// Names (CX1 CX1_GDEL_1, link-first group 1; coordinator ruling for unreferenced deleting destructors: the `delete p` form, the class
++//   proven from the destructor it calls): it calls 0x00C463A0 ??1CRegionSnapshot@@QAE@XZ (non-virtual, landed), so this is that class's compiler-generated
++//   scalar deleting destructor. Descriptive (libpk; descriptive_names line). Was the free stand-in ?CLandscapeBackgroundPatch_vector_deleting_destructor.
++// Model: libpk/CGridCursor.h.
++#define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
++#define FABLE_RETAIL_AUDIO_GRID_CURSOR_PASS32
++#include "libpk/CGridCursor.h"
++namespace {   // Fidelity: scaffolding, not retail (`delete` of a CRegionSnapshot emits its scalar deleting destructor COMDAT; never called)
++void DeleteRegionSnapshot(CRegionSnapshot* snapshot) { delete snapshot; }
++}
+diff --git a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c48750.cpp b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c48750.cpp
+index 669b9f8238..8f45f4905c 100644
+--- a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c48750.cpp
++++ b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c48750.cpp
+@@ -1,15 +1,15 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
++// CPKDecompressedStream::`scalar deleting destructor'(unsigned int) -- run the destructor, then free the object when bit 0 of the flags is set; returns this
++// Leaf: ??_GCPKDecompressedStream@@QAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C48750, 28 bytes (`push esi ; mov esi,ecx ; call ~CPKDecompressedStream ; test byte ptr [esp+8],1 ; je ; push esi ;
++//   call operator delete ; add esp,4 ; mov eax,esi ; pop esi ; ret 4`). No vftable slot and no code or data reference reaches it in Fable.exe.
++// Names (CX1 CX1_GDEL_1, link-first group 1; coordinator ruling for unreferenced deleting destructors: the `delete p` form, the class
++//   proven from the destructor it calls): it calls 0x00C62750 ??1CPKDecompressedStream@@QAE@XZ (non-virtual, landed), so this is that class's compiler-generated
++//   scalar deleting destructor. Descriptive (libpk; descriptive_names line). Was the free stand-in ?CLandscapeBackgroundPatch_vector_deleting_destructor.
++// Model: a row-local declaration (no shared header models the class).
++class CPKDecompressedStream {   // no shared header models the class (the landed destructor 0x00C62750 keeps its own row-local model); only its
++public:                         // out-of-line non-virtual destructor is needed here
++    ~CPKDecompressedStream();                          // 0x00C62750
+ };
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c62750(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c62750(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++namespace {   // Fidelity: scaffolding, not retail (`delete` of a CPKDecompressedStream emits its scalar deleting destructor COMDAT; never called)
++void DeleteDecompressedStream(CPKDecompressedStream* stream) { delete stream; }
++}

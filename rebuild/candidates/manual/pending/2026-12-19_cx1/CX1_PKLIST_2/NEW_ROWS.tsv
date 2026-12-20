@@ -1,0 +1,4 @@
+address	module	name	length	bytes	source	test	pass	flags	compiler	manifest
+00c0f180	PKCTRList<CDriver>	PKCTRList	18	8bc18b4c2404c70088222b01894804c20400	00/c0/PKCTRListCDriver_PKCTRList_00c0f180.cpp	00/c0/PKCTRListCDriver_PKCTRList_00c0f180_test.cpp	00c0f180_TEST PASS			add
+00c15290	PKCTRList<CEventScript>	PKCTRList	18	8bc18b4c2404c70088282b01894804c20400	00/c1/PKCTRListCEventScript_PKCTRList_00c15290.cpp	00/c1/PKCTRListCEventScript_PKCTRList_00c15290_test.cpp	00c15290_TEST PASS			add
+00c30ac0	PKCTRList<CLoadMessage>	PKCTRList	18	8bc18b4c2404c700304c2b01894804c20400	00/c3/PKCTRListCLoadMessage_PKCTRList_00c30ac0.cpp	00/c3/PKCTRListCLoadMessage_PKCTRList_00c30ac0_test.cpp	00c30ac0_TEST PASS			add

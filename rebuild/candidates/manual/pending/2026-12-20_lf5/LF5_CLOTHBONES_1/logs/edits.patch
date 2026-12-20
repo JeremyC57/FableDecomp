@@ -1,0 +1,69 @@
+diff --git a/rebuild/include/engine/C3DClothPrimitive.h b/rebuild/include/engine/C3DClothPrimitive.h
+index 7f0b6e629b..9cdafde4bd 100644
+--- a/rebuild/include/engine/C3DClothPrimitive.h
++++ b/rebuild/include/engine/C3DClothPrimitive.h
+@@ -36,6 +36,12 @@ public:
+     // of PrimitiveIndex +0x0C). No layout change.
+     unsigned long GetPrimitiveIndex() const { return PrimitiveIndex; }
+ #endif
++#ifdef FABLE_RETAIL_C3DCLOTHPRIMITIVE_GETUSEDBONES
++    // LF5 opt-in (link-first, row 0x00AC3AE0): Ego_r.pdb 0x00C4B600 + FableWin.pdb 0x03496120 ?GetUsedBones@C3DClothPrimitive@@QBEXAAV?$CArray@_N@@@Z,
++    // out of line in retail (`mov ecx,[ecx+4] ; jmp CParticleProgram::GetUsedBones 0x00AE15D0`; Ego_r order GetUsedBones / RemapBoneIndices /
++    // SaveBinary = retail 0x00AC3AE0 / 0x00AC3AF0 / 0x00AC3B00). Declaration only (needs a CArray declaration); no layout change.
++    void GetUsedBones(CArray<bool>& used) const;                           // 0x00AC3AE0
++#endif
+ #ifdef FABLE_RETAIL_C3DCLOTHPRIMITIVE_REMAPBONEINDICES
+     // NF70 opt-in (round 7, row 0x00AC3AF0): Ego_r.pdb 0x00C4B610 / FableWin.pdb 0x03496150
+     // ?RemapBoneIndices@C3DClothPrimitive@@QAEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@@Z: forwards to the particle
+diff --git a/rebuild/include/engine/CParticleProgram.h b/rebuild/include/engine/CParticleProgram.h
+index 688d5e55c2..391f57ff80 100644
+--- a/rebuild/include/engine/CParticleProgram.h
++++ b/rebuild/include/engine/CParticleProgram.h
+@@ -63,6 +63,12 @@ public:
+     virtual void RelocateData(long,void*,void*,long);
+     const CParticleSimulation& PeekInitialSimulation() const { return InitialSimulation; }
+     CParticleSimulation& GetInitialSimulation() { return InitialSimulation; }
++#ifdef FABLE_RETAIL_CPARTICLEPROGRAM_GETUSEDBONES_PUBLIC
++    // LF5 opt-in (link-first, row 0x00AC3AE0 C3DClothPrimitive::GetUsedBones): Ego_r.pdb 0x00BED880 + FableWin.pdb 0x03337180
++    // ?GetUsedBones@CParticleProgram@@QBEXAAV?$CArray@_N@@@Z, the public overload (landed 0x00AE15D0) the cloth primitive forwards to.
++    // Declaration only (needs engine/CArray.h, included above); no layout change.
++    void GetUsedBones(CArray<bool>& used) const;                           // 0x00AE15D0
++#endif
+ #ifdef FABLE_RETAIL_CPARTICLEPROGRAM_REMAPBONEINDICES_PUBLIC
+     // NF70 opt-in (round 7, row 0x00AC3AF0): Ego_r.pdb / FableWin.pdb 0x033371C0 ?RemapBoneIndices@CParticleProgram@@QAEXAAV?$map@KKU?$less@K@std@@V?$
+     // allocator@U?$pair@$$CBKK@std@@@2@@std@@@Z, the public overload (landed 0x00AE3A30) that C3DClothPrimitive::RemapBoneIndices forwards to.
+diff --git a/rebuild/src/compiled/00/ac/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00ac3ae0.cpp b/rebuild/src/compiled/00/ac/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00ac3ae0.cpp
+index 65fc0ddb22..a4798ab64e 100644
+--- a/rebuild/src/compiled/00/ac/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00ac3ae0.cpp
++++ b/rebuild/src/compiled/00/ac/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00ac3ae0.cpp
+@@ -1,12 +1,17 @@
+-// Forwarder to a member of the sub-object pointer at this+0x4. VC7.1 tail-calls
+-// Leaf: ?Run@T@@QAEXXZ
+-// a void member->void member forward, so retail is `mov ecx,[ecx+d]; jmp rel32`.
+-#pragma pack(push,1)
+-struct Sub { void Run_00ae15d0(); };
+-struct T {
+-    char pad[0x4];
+-    Sub* sub;
+-    void Run();
+-};
+-#pragma pack(pop)
+-void T::Run() { this->sub->Run_00ae15d0(); }
+\ No newline at end of file
++// void C3DClothPrimitive::GetUsedBones(CArray<bool>&) const -- marks the bones the cloth's particle program uses (forwards to CParticleProgram::GetUsedBones)
++// Leaf: ?GetUsedBones@C3DClothPrimitive@@QBEXAAV?$CArray@_N@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AC3AE0, `mov ecx,[ecx+4] ; jmp 0x00AE15D0` (the ParticleProgram's object, then CParticleProgram::GetUsedBones, landed).
++// Name evidence: Ego_r.pdb 0x00C4B600 + FableWin.pdb 0x03496120 ?GetUsedBones@C3DClothPrimitive@@QBEXAAV?$CArray@_N@@@Z; Ego_r donor order
++//   GetUsedBones 0x00C4B600 / RemapBoneIndices 0x00C4B610 / SaveBinary 0x00C4B620 / ~C3DClothPrimitive 0x00C4B6A0 = retail 0x00AC3AE0 / 0x00AC3AF0
++//   (landed, P2) / 0x00AC3B00 (P3) / 0x00AC3B80 (P2), the same gaps; the callee is the same-named CParticleProgram method. Was the shared stand-in
++//   ?Run@T@@QAEXXZ (local T / Sub models: group-1 collision). Form and include set: the landed sibling forwarder 0x00AC3AF0 C3DClothPrimitive::RemapBoneIndices.
++#define FABLE_RETAIL_CPARTICLEPROGRAM
++#define FABLE_RETAIL_CPARTICLEPROGRAM_GETUSEDBONES_PUBLIC
++#define FABLE_RETAIL_C3DCLOTHPRIMITIVE_GETUSEDBONES
++#include "engine/CParticleProgram.h"
++#include "engine/C3DClothPrimitive.h"
++
++void C3DClothPrimitive::GetUsedBones(CArray<bool>& used) const
++{
++    ParticleProgram->GetUsedBones(used);
++}

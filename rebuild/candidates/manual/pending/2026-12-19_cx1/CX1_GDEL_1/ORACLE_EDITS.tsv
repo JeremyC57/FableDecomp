@@ -1,0 +1,5 @@
+address	field	old	new
+00c0eef0	name	_global::ScalarDeletingDtor_00c0eef0	CDriver::`scalar deleting destructor'
+00c13600	name	_global::ScalarDeletingDtor_00c13600	CPooledResource::`scalar deleting destructor'
+00c36b70	name	_global::ScalarDeletingDtor_00c36b70	CRegionSnapshot::`scalar deleting destructor'
+00c48750	name	_global::ScalarDeletingDtor_00c48750	CPKDecompressedStream::`scalar deleting destructor'

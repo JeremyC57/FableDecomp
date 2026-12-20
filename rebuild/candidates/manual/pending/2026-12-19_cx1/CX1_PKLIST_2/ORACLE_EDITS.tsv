@@ -1,0 +1,22 @@
+address	field	old	new
+00c0ef80	name	_global::SetMemberConst_00c0ef80	PKCTRList<CDriver>::~PKCTRList
+00c0f270	name	CVtable_012b2288::`scalar deleting destructor'	PKCTRList<CDriver>::`scalar deleting destructor'
+00c0f1a0	name	sub_00c0f1a0	PKCTRList<CDriver>::MorphToArray
+00c0f1b0	name	sub_00c0f1b0	PKCTRList<CDriver>::MorphToTree
+00c0f1c0	name	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	PKCTRList<CDriver>::Find
+00c0f1e0	name	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	PKCTRList<CDriver>::Remove
+00c0f200	name	CVtable_012b2288::vfunc_9	PKCTRList<CDriver>::Add
+00c15160	name	_global::SetMemberConst_00c15160	PKCTRList<CEventScript>::~PKCTRList
+00c15380	name	CVtable_012b2888::`scalar deleting destructor'	PKCTRList<CEventScript>::`scalar deleting destructor'
+00c152b0	name	sub_00c152b0	PKCTRList<CEventScript>::MorphToArray
+00c152c0	name	sub_00c152c0	PKCTRList<CEventScript>::MorphToTree
+00c152d0	name	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	PKCTRList<CEventScript>::Find
+00c152f0	name	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	PKCTRList<CEventScript>::Remove
+00c15310	name	CVtable_012b2888::vfunc_9	PKCTRList<CEventScript>::Add
+00c30ab0	name	_global::SetMemberConst_00c30ab0	PKCTRList<CLoadMessage>::~PKCTRList
+00c30bb0	name	CVtable_012b4c30::`scalar deleting destructor'	PKCTRList<CLoadMessage>::`scalar deleting destructor'
+00c30ae0	name	sub_00c30ae0	PKCTRList<CLoadMessage>::MorphToArray
+00c30af0	name	sub_00c30af0	PKCTRList<CLoadMessage>::MorphToTree
+00c30b00	name	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	PKCTRList<CLoadMessage>::Find
+00c30b20	name	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	PKCTRList<CLoadMessage>::Remove
+00c30b40	name	CVtable_012b4c30::vfunc_9	PKCTRList<CLoadMessage>::Add

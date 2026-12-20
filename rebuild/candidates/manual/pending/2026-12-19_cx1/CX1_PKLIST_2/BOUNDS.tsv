@@ -1,0 +1,4 @@
+start	length	name	evidence
+00c0f180	18	PKCTRList<CDriver>::PKCTRList	CX1_PKLIST_2: the only code reference to vftable 0x012B2288 (PKCTRList<CDriver>); 18 bytes to `ret 4` at 0x00C0F190; the preceding 0x00C0F160 ends at 0x00C0F17E, int3 padding to the next start 0x00C0F1A0
+00c15290	18	PKCTRList<CEventScript>::PKCTRList	CX1_PKLIST_2: the only code reference to vftable 0x012B2888 (PKCTRList<CEventScript>); 18 bytes to `ret 4` at 0x00C152A0; the preceding 0x00C15270 ends at 0x00C1528E, int3 padding to the next start 0x00C152B0
+00c30ac0	18	PKCTRList<CLoadMessage>::PKCTRList	CX1_PKLIST_2: the only code reference to vftable 0x012B4C30 (PKCTRList<CLoadMessage>); 18 bytes to `ret 4` at 0x00C30AD0; the preceding 0x00C30AB0 ends at 0x00C30AB7, int3 padding to the next start 0x00C30AE0

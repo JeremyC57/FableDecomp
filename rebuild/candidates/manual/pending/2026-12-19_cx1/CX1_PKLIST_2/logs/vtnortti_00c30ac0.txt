@@ -1,0 +1,8 @@
+??_7?$PKCTRList@UCLoadMessage@@@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b4c30
+00c30ac0.obj ??_7?$PKCTRList@UCLoadMessage@@@@6B@ retail 012b4c30 slots 16 BAD notes 0
+  4 OK 00c30bb0 ??_E?$PKCTRList@UCLoadMessage@@@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00c30c40 is a code address (function entry, or after CC / C3 / C2 xx 00)
+??_7CTypedListBase@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b1ab0
+00c30ac0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 BAD
