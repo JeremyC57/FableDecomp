@@ -1,0 +1,6 @@
+??_7CCodaSource@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b5a88
+00c3cf40.obj ??_7CCodaSource@@6B@ retail 012b5a88 slots 9 BAD notes 0
+  0 OK 00c3cfc0 ??_ECCodaSource@@UAEPAXI@Z ??_G bytes EQ (30)
+  6 BAD 00c43780 ?SetLPFilter@CCodaSource@@UAEXPBU_CLPFILTER@@@Z want ?SetLoopPoints@CAudioObject@@UAEXPBUSLoopPoints@@@Z;?SetPair@CAudioObject@@UAEXPBUCUnprovenAudioPair@@@Z
+  7 BAD 00c437a0 ?SetEQFilter@CCodaSource@@UAEXPBU_CEQFILTER@@@Z want ?SetTriple@CAudioObject@@UAEXPBUCUnprovenAudioTriple@@@Z;?SetVolumeParams@CAudioObject@@UAEXPBUSVolumeParams@@@Z
+GATE2 BAD
