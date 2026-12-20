@@ -1,0 +1,2 @@
+address	head_leaf	new_leaf	map_old	map_new
+00b84290	?CEngineSubPrimitiveRenderer_SetMaxSortDistance@@YIXPAVCEngineSubPrimitiveRenderer@@M@Z	?SetMaxSortDistance@CEngineSubPrimitiveRenderer@@QAEXM@Z	?g_sortDistanceNumerator@@3MA	__real@4e800000

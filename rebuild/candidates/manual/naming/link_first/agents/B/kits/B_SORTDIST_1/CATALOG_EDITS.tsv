@@ -1,0 +1,2 @@
+address	field	old	new	evidence
+00b84290	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3	the header-inline home grades RELOCATION_MATCH (pk_all NEQ 0) and comdat_cmp IDENTICAL to 0x00B84470's copy at the default flags; /Oa (from the landed stand-in row) is not needed, and the constructor TU 0x00B84470 compiles without it
