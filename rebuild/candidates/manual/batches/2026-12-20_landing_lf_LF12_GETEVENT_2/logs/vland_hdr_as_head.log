@@ -1,0 +1,9 @@
+addr       parity           behav  name
+008d0fb0   RELOCATION_MATCH PASS   MsgIsHitBy
+008d47a0   RELOCATION_MATCH PASS   GetEvent
+008d4840   RELOCATION_MATCH PASS   GetEvent
+
+WINS: 3
+  008d0fb0 RELOCATION_MATCH CGameScriptThing::?MsgIsHitBy@CGameScriptThing@@UBE_NABVCCharString@@@Z
+  008d47a0 RELOCATION_MATCH CTCEntityEvents::??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsEventCreatedBeforeOrOn@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsEventCreatedBeforeOrOn@2@@@@Z
+  008d4840 RELOCATION_MATCH CTCEntityEvents::??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind3@VCIsEventCreatedAfter@NEntityEvents@@VCIsEventCreatedBeforeOrOn@2@VCIsHitEventHitByThingWithScriptName@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind3@VCIsEventCreatedAfter@NEntityEvents@@VCIsEventCreatedBeforeOrOn@2@VCIsHitEventHitByThingWithScriptName@2@@@@Z

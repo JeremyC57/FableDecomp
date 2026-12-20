@@ -77,4 +77,15 @@ inline bool NEntityEvents::CIsHitEventHitBy::operator()(const CEventHitBase* pev
 inline bool NEntityEvents::CIsHitEventHitBy::operator()(const CEventHitBase* event)const{return event->GetPHitBy()==HitBy;}
 #endif
 #endif
+#ifdef FABLE_RETAIL_NENTITYEVENTS_FRAME_FILTERS_INLINE
+// LF12 opt-in (link-first, kit LF12_GETEVENT_2; rows 0x008D47A0 / 0x008D4840 / 0x008D0FB0): the frame filters' call operators, inline
+// in retail. FableWin.pdb (debug) has them out of line (??RCIsEventCreatedAfter@NEntityEvents@@QBE_NPBVCEventBase@1@@Z 0x02B09880,
+// ??RCIsEventCreatedBeforeOrOn@NEntityEvents@@QBE_NPBVCEventBase@1@@Z 0x02B098B0); Ego_r.pdb and Fable.exe have no copy, and retail
+// GetEvent instances compare WorldFrame in place (0x008D47A0). Needs the complete CEventBase of the canonical event header.
+#include "engine/NEntityEvents_CEventCreatureCharging.h"
+inline bool NEntityEvents::CIsEventCreatedAfter::operator()(const CEventBase* event)const{return event->WorldFrame>WorldFrame;}
+#ifdef FABLE_RETAIL_NENTITYEVENTS_FRAME_FILTERS
+inline bool NEntityEvents::CIsEventCreatedBeforeOrOn::operator()(const CEventBase* event)const{return event->WorldFrame<=WorldFrame;}
+#endif
+#endif
 #endif

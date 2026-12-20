@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	008d47a0	split_unknown	->	agree_pdb	1	??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsEventCreatedBeforeOrOn@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsEventCreatedBeforeOrOn@2@@@@Z
+MOVE	008d4840	split_unknown	->	agree_pdb	1	??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind3@VCIsEventCreatedAfter@NEntityEvents@@VCIsEventCreatedBeforeOrOn@2@VCIsHitEventHitByThingWithScriptName@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind3@VCIsEventCreatedAfter@NEntityEvents@@VCIsEventCreatedBeforeOrOn@2@VCIsHitEventHitByThingWithScriptName@2@@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

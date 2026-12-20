@@ -1,0 +1,9 @@
+selection	2	2	same
+size	166	166	same
+value	0	0	same
+bytes	7615def38cdd782e5e7bb509860618609c31a0a4	7615def38cdd782e5e7bb509860618609c31a0a4	same
+relocs	3	3	same
+  reloc	+48	type 20	??RCIsHitEventHitByThingWithScriptName@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z
+  reloc	+60	type 20	??3@YAXPAX@Z
+  reloc	+95	type 20	??3@YAXPAX@Z
+IDENTICAL

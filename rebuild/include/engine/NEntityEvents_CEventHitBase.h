@@ -26,7 +26,16 @@ namespace NEntityEvents {
 // rows write the retail values as casts). Under the Codex pass 21 opt-in the full enum comes from engine/NEntityEvents_EEventType.h instead.
 enum EEventType { };
 #endif // FABLE_RETAIL_NENTITYEVENTS_CEVENTBASE_VSLOTS3
-#ifdef FABLE_RETAIL_NENTITYEVENTS_BASE_ORIGINAL_PASS26
+#ifdef FABLE_RETAIL_CEVENTHITBASE_CANONICAL_BASE
+// LF12 opt-in (link-first, kit LF12_GETEVENT_2; rows 0x008D47A0 / 0x008D4840 / 0x008D0FB0): NEntityEvents::CEventBase from the canonical
+// event header engine/NEntityEvents_CEventCreatureCharging.h (Ego_r.pdb: vptr +0, WorldFrame +4 public; slots 0..4 of retail vtable
+// 0x0124F2C4), in place of the CEventBase models below, so the CTCEntityEvents::GetEvent body (GetType, slot 1) and the frame filters
+// (WorldFrame) compile on one CEventBase. It comes before the Codex pass 26 branch, so a unit that sets both takes this one. Declares
+// no out-of-line member; no layout change to CEventHitBase.
+}
+#include "engine/NEntityEvents_CEventCreatureCharging.h"
+namespace NEntityEvents {
+#elif defined(FABLE_RETAIL_NENTITYEVENTS_BASE_ORIGINAL_PASS26)
 #ifdef FABLE_RETAIL_COMBAT_DIALOGUE_EVENTS_PASS32
  // The expression and hit events share the original CEventBase in this translation unit.
 #define FABLE_ENGINE_NENTITYEVENTS_CEVENTBASE_DEFINED

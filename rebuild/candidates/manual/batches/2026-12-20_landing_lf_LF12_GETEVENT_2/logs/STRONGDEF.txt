@@ -1,0 +1,2 @@
+SAME	0x008D47A0 new self (pickany) v 0x008D0FB0 (pickany): ??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsEventCreated [comdat_cmp IDENTICAL]
+SAME	0x008D4840 new self (pickany) v 0x008D0FB0 (pickany): ??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind3@VCIsEventCreatedAfter@NEntityEvents@@VCIsEventCreated [comdat_cmp IDENTICAL]

@@ -79,7 +79,16 @@ bool CTCEntityEvents::GetEvent(E** out,const F& filter)const
 {
  for(std::list<CCountedPointer<NEntityEvents::CEventBase> >::const_reverse_iterator it=Events.rbegin();it!=Events.rend();++it){
   CCountedPointer<NEntityEvents::CEventBase> event=*it;
+#ifdef FABLE_RETAIL_CTCENTITYEVENTS_GETEVENT_BODY_TYPED
+  // Nested opt-in (link-first, kit LF12_GETEVENT_2; homes 0x008D47A0 / 0x008D4840, caller 0x008D0FB0): the filter is called with the
+  // event cast to E*, as retail instantiates it: FableWin.pdb ??$?RPAVCEventHitBy@NEntityEvents@@@?$CFilter_Bind2@..@@QBE_NABQAVCEventHitBy@..@Z
+  // (0x02B09810) and ??$?RPAVCEventHitBy@..@?$CFilter_Bind3@..@@QBE_NABQAVCEventHitBy@..@Z (0x02B098E0), the CFilter_BindN call operators
+  // on E* of exactly these two instances (Ego_r.pdb inlines them). A unit that instantiates one of those GetEvent instances sets this
+  // macro; the default (CEventBase*) branch is unchanged.
+  if(event->GetType()==E::StatGetType()&&filter(static_cast<E*>(event.Get()))){
+#else
   if(event->GetType()==E::StatGetType()&&filter(event.Get())){
+#endif
    *out=static_cast<E*>(event.Get());
    return true;
   }

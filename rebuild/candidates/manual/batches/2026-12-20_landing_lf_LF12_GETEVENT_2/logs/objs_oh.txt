@@ -1,0 +1,1 @@
+$S/land_lf_LF12_GETEVENT_2/own_head/008d0fb0.obj $S/land_lf_LF12_GETEVENT_2/own_head/008d47a0.obj $S/land_lf_LF12_GETEVENT_2/own_head/008d4840.obj
