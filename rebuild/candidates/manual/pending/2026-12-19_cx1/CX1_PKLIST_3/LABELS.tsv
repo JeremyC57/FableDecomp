@@ -1,0 +1,3 @@
+address	name	evidence
+00c3acd0	PKCTRList<SDriverIndexNode>::PKCTRList	CX1_PKLIST_3: stores the abstract vftable 0x012B54E8 (its only code reference) and the container pointer (+4); libpk/PKCTRList.h explicit constructor; descriptive (libpk has no PDB / RTTI)
+00c3b260	PKCTRList<SSampleIndexNode>::PKCTRList	CX1_PKLIST_3: stores the abstract vftable 0x012B55C0 (its only code reference) and the container pointer (+4); libpk/PKCTRList.h explicit constructor; descriptive (libpk has no PDB / RTTI)

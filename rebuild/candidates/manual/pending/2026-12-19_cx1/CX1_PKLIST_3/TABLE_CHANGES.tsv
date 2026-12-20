@@ -1,0 +1,19 @@
+action	symbol	target	witness	note
+delete	?CLandscapeBackgroundPatch_dtor_00c3acc0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c3acc0	00c3adc0	respell_batch CX1_PKLIST_3: every binder of this spelling is respelt (00c3adc0)
+delete	?CLandscapeBackgroundPatch_dtor_00c3b250@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c3b250	00c3b350	respell_batch CX1_PKLIST_3: every binder of this spelling is respelt (00c3b350)
+add	??1?$PKCTRList@USDriverIndexNode@@@@UAE@XZ	00c3acc0	00c3acc0	respell_batch CX1_PKLIST_3: the PDB spelling, bound by 00c3acc0
+add	?MorphToArray@?$PKCTRList@USDriverIndexNode@@@@UAEXXZ	00c3acf0	00c3acf0	respell_batch CX1_PKLIST_3: the PDB spelling, bound by 00c3acf0
+add	?MorphToTree@?$PKCTRList@USDriverIndexNode@@@@UAEXXZ	00c3ad00	00c3ad00	respell_batch CX1_PKLIST_3: the PDB spelling, bound by 00c3ad00
+add	?Find@?$PKCTRList@USDriverIndexNode@@@@UAEPAUSDriverIndexNode@@PBU2@@Z	00c3ad10	00c3ad10	respell_batch CX1_PKLIST_3: the PDB spelling, bound by 00c3ad10
+add	?Remove@?$PKCTRList@USDriverIndexNode@@@@UAEXPAUSDriverIndexNode@@@Z	00c3ad30	00c3ad30	respell_batch CX1_PKLIST_3: the PDB spelling, bound by 00c3ad30
+add	?Add@?$PKCTRList@USDriverIndexNode@@@@UAEXPAUSDriverIndexNode@@@Z	00c3ad50	00c3ad50	respell_batch CX1_PKLIST_3: the PDB spelling, bound by 00c3ad50
+add	??_G?$PKCTRList@USDriverIndexNode@@@@UAEPAXI@Z	00c3adc0	00c3adc0	respell_batch CX1_PKLIST_3: the PDB spelling, bound by 00c3adc0
+add	??1?$PKCTRList@USSampleIndexNode@@@@UAE@XZ	00c3b250	00c3b250	respell_batch CX1_PKLIST_3: the PDB spelling, bound by 00c3b250
+add	?MorphToArray@?$PKCTRList@USSampleIndexNode@@@@UAEXXZ	00c3b280	00c3b280	respell_batch CX1_PKLIST_3: the PDB spelling, bound by 00c3b280
+add	?MorphToTree@?$PKCTRList@USSampleIndexNode@@@@UAEXXZ	00c3b290	00c3b290	respell_batch CX1_PKLIST_3: the PDB spelling, bound by 00c3b290
+add	?Find@?$PKCTRList@USSampleIndexNode@@@@UAEPAUSSampleIndexNode@@PBU2@@Z	00c3b2a0	00c3b2a0	respell_batch CX1_PKLIST_3: the PDB spelling, bound by 00c3b2a0
+add	?Remove@?$PKCTRList@USSampleIndexNode@@@@UAEXPAUSSampleIndexNode@@@Z	00c3b2c0	00c3b2c0	respell_batch CX1_PKLIST_3: the PDB spelling, bound by 00c3b2c0
+add	?Add@?$PKCTRList@USSampleIndexNode@@@@UAEXPAUSSampleIndexNode@@@Z	00c3b2e0	00c3b2e0	respell_batch CX1_PKLIST_3: the PDB spelling, bound by 00c3b2e0
+add	??_G?$PKCTRList@USSampleIndexNode@@@@UAEPAXI@Z	00c3b350	00c3b350	respell_batch CX1_PKLIST_3: the PDB spelling, bound by 00c3b350
+add	??_7?$PKCTRList@USDriverIndexNode@@@@6B@	012b54e8	00c3acd0	CX1_PKLIST_3: the vftable PKCTRList<SDriverIndexNode>'s constructor 0x00C3ACD0 stores (its only code reference); slot 4 = 0x00C3ADC0, slots 5-15 = the list forwarders (logs/vt_012b54e8_hand.txt)
+add	??_7?$PKCTRList@USSampleIndexNode@@@@6B@	012b55c0	00c3b260	CX1_PKLIST_3: the vftable PKCTRList<SSampleIndexNode>'s constructor 0x00C3B260 stores (its only code reference); slot 4 = 0x00C3B350, slots 5-15 = the list forwarders (logs/vt_012b55c0_hand.txt)
