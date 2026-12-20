@@ -1,3 +1,4 @@
+// Leaf: ?AddQuestRegion@CQuestManager@@QAEXABVCCharString@@PBVCRegion@@@Z
 // CQuestManager::AddQuestRegion(const CCharString&, const CRegion*) -- find the active quest with the given name and add the region to it
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004B3900, length 95 bytes.
 // Callees: Compare(const char*, const char*) @ 0x00411570 (`__fastcall`, the inlined CCharString ==),
@@ -11,21 +12,14 @@
 // calls AddPRegion on the quest and returns through its own epilogue.
 #include "fable_compiler.h"
 class CRegion;
-class CCharStringData { public: const char* m_pData; unsigned long m_length; };
-long __fastcall Compare_00411570(const char* a, const char* b);   // 0x00411570
-
-class CCharString { public:
-    CCharStringData* PStringData;
-};
-
-FABLE_FORCEINLINE bool SameText(const CCharStringData* a, const CCharStringData* b)
-{
-    if (a == b)
-        return true;
-    if (a && b && a->m_length == b->m_length)
-        return Compare_00411570(a->m_pData, b->m_pData) == 0;
-    return false;
-}
+// LF8 (link-first, Compare_00411570 family B): the local CCharStringData / CCharString model and the made-up declaration
+//   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the inlined
+//   CCharString::operator== calls ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body
+//   stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY as a pick-any copy identical to the home (with it VC7.1 knows the
+//   call writes no memory and keeps the key's data block in a register across the calls, as retail does).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+#include "fable_string.h"
 
 struct CActiveQuestNode; class CQuestManager { public: struct CActiveQuest; unsigned char _pad_0x00[0x38]; CActiveQuestNode* ActiveQuests; void AddQuestRegion(const CCharString& questName, const CRegion* region); }; struct CQuestManager::CActiveQuest {   // NF334: the PDB nested CQuestManager::CActiveQuest (NF300 Q2); CQuestManager (ActiveQuests +0x38, the head node) moved up from below
     unsigned char _pad_0x00[0x30];
@@ -51,10 +45,9 @@ void CQuestManager::AddQuestRegion(const CCharString& questName, const CRegion* 
     CActiveQuestNode* head = ActiveQuests;
     CActiveQuestNode* node = head->next;
     if (node != head) {
-        const CCharStringData* key = questName.PStringData;
         do {
             CActiveQuest* quest = node->quest;
-            if (SameText(quest->QuestName.PStringData, key)) {
+            if (quest->QuestName == questName) {
                 quest->AddPRegion(region);
                 return;
             }

@@ -1,5 +1,5 @@
 // CQuestManager::RemoveBoastsForScript(CCharString scriptName) -- erase every offered (not yet accepted) boast that belongs to this script
-// Leaf: RemoveBoastsForScript
+// Leaf: ?RemoveBoastsForScript@CQuestManager@@QAEXVCCharString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004AFFA0, length 131 bytes (padded to 144), `ret 4`.
 // Callees: Compare(const char*, const char*) @ 0x00411570 (`__fastcall`, the inlined CCharString equality),
 // CWideString::~CWideString @ 0x0099B510 (Title, Text), CCharString::~CCharString @ 0x0099EAE0 (the boast's ScriptName and
@@ -11,47 +11,17 @@
 // Shape: `it = (match) ? erase(it) : next` as an if/else; STLport's inline erase unlinks, runs the implicit ~CBoast
 // (Title, Text, ScriptName) and frees the node; the head is re-read for every end test. The parameter's string block
 // stays in edi across the Compare call and is re-read only after an erase: that needs Compare's real body (landed
-// 0x00411570, 15 lines) defined above under `#pragma auto_inline(off)` so VC7.1 knows it writes no memory; with a bare
+// 0x00411570) visible (FABLE_RETAIL_CBASICSTRING_COMPARE_BODY) so VC7.1 knows it writes no memory; with a bare
 // declaration the block is re-read every pass.
 extern "C" void __cdecl free(void* p);             // 0x00BFEA14
-class CCharStringData { public:                           // the shared string block
-    const char*   m_pData;                         // +0x00
-    unsigned long m_length;                        // +0x04
-};
-#pragma auto_inline(off)
-long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570 (the landed body, global_global_00411570.cpp):
-{                                                                 // defined above the caller so VC7.1 knows it writes no memory
-    for (;;) {
-        char ca = *a;
-        if (ca == 0 && *b == 0)
-            return 0;
-        char cb = *b;
-        if (ca < cb)
-            return -1;
-        if (ca > cb)
-            return 1;
-        ++a;
-        ++b;
-    }
-}
-#pragma auto_inline(on)
-inline bool SameString(CCharStringData* a, CCharStringData* b)
-{
-    if (a == b)
-        return true;
-    if (a && b && a->m_length == b->m_length)
-        return Compare_00411570(a->m_pData, b->m_pData) == 0;
-    return false;
-}
-class CCharString { public:
-    CCharStringData* PStringData;
-    CCharString(const CCharString& other);           // (the by-value parameter is built by the caller)
-    ~CCharString();                                  // 0x0099EAE0
-};
-class CWideString { public:
-    void* PStringData;
-    ~CWideString();                                  // 0x0099B510
-};
+// LF8 (link-first, Compare_00411570 family B): the local CCharStringData / CCharString model, the SameString helper, the local CWideString model and the made-up same-TU strong stand-in
+//   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the inlined
+//   CCharString::operator== calls ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body
+//   stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY as a pick-any copy identical to the home (with it VC7.1 knows the
+//   call writes no memory and keeps the key's data block in a register across the calls, as retail does).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+#include "fable_string.h"
 struct CBoast {                                    // CQuestManager::CBoast (PDB, 32 bytes)
     long        ID;                                // +0x00
     long        Cost;                              // +0x04
@@ -89,7 +59,7 @@ void CQuestManager::RemoveBoastsForScript(CCharString scriptName)
 {
     CBoastNode* node = Boasts->next;
     while (node != Boasts) {
-        if (SameString(node->value.ScriptName.PStringData, scriptName.PStringData))
+        if (node->value.ScriptName == scriptName)
             node = Erase(node);
         else
             node = node->next;

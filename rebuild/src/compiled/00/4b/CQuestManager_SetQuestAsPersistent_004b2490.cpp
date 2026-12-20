@@ -9,23 +9,16 @@
 // Shape: a top-tested walk (head re-read for each end test, the name block re-read every pass because Compare is
 // only declared) that does not stop at the first match; the card is skipped when null or dead. The quest's name
 // block is read into a named local first: passing both blocks inline loads the key first (eax/ecx swapped).
-// Leaf: SetQuestAsPersistent
+// Leaf: ?SetQuestAsPersistent@CQuestManager@@QAEXABVCCharString@@_N@Z
 #include "fable_compiler.h"
-class CCharStringData { public: const char* m_pData; unsigned long m_length; };
-long __fastcall Compare_00411570(const char* a, const char* b);   // 0x00411570
-
-class CCharString { public:
-    CCharStringData* PStringData;
-};
-
-FABLE_FORCEINLINE bool SameText(const CCharStringData* a, const CCharStringData* b)
-{
-    if (a == b)
-        return true;
-    if (a && b && a->m_length == b->m_length)
-        return Compare_00411570(a->m_pData, b->m_pData) == 0;
-    return false;
-}
+// LF8 (link-first, Compare_00411570 family B): the local CCharStringData / CCharString model and the made-up declaration
+//   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the inlined
+//   CCharString::operator== calls ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body
+//   stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY as a pick-any copy identical to the home (with it VC7.1 knows the
+//   call writes no memory and keeps the key's data block in a register across the calls, as retail does).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+#include "fable_string.h"
 
 class CThing { public:
     unsigned char _pad00[0x91];
@@ -58,8 +51,7 @@ void CQuestManager::SetQuestAsPersistent(const CCharString& questName, bool pers
 {
     for (CActiveQuestNode* node = ActiveQuests->next; node != ActiveQuests; node = node->next) {
         CActiveQuest* quest = node->quest;
-        const CCharStringData* name = quest->QuestName.PStringData;
-        if (SameText(name, questName.PStringData)) {
+        if (quest->QuestName == questName) {
             quest->Persistent = persistent;
             CThing* card = GetActiveQuestCardFromScriptName(questName);
             if (card && !card->Dead)

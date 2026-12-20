@@ -1,3 +1,4 @@
+// Leaf: ?GetAvailableQuestCardDefNameFromScriptName@CQuestManager@@QBEABVCCharString@@ABV2@@Z
 // CQuestManager::GetAvailableQuestCardDefNameFromScriptName(const CCharString&) const -- the definition name of the available quest card whose script name equals the given one, or the shared empty string
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004AF670, length 84 bytes.
 // Callees: Compare(const char*, const char*) @ 0x00411570 (`__fastcall`, the inlined CCharString ==); the empty
@@ -10,24 +11,16 @@
 // the node's name on the left of the compare (`cmp eax,esi`), `neg ; sbb ; inc` for `Compare == 0`;
 // the found exit returns `&node->DefName` (`lea eax,[edi+8]`).
 #include "fable_compiler.h"
-class CCharStringData { public: const char* m_pData; unsigned long m_length; };
-long __fastcall Compare_00411570(const char* a, const char* b);   // 0x00411570
+// LF8 (link-first, Compare_00411570 family B): the local CCharStringData / CCharString model, the SameText helper and the made-up
+//   declaration `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the
+//   inlined CCharString::operator== calls ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body stays visible
+//   through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY as a pick-any copy identical to the home (with it VC7.1 keeps the key block in esi
+//   across the calls, as retail does).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_NULLSTRING
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+#include "fable_string.h"
 
-// Naming (NF481 gen): 0x013BD804 ?NullString@CCharString@@2V1@A (was ?g_EmptyCharString_013bd804@@3VCCharString@@A, DATA)
-class CCharString { public:
-    CCharStringData* PStringData;
-public: static CCharString NullString;  /* NF481: PDB member added to the row's model */ };
-
-FABLE_FORCEINLINE bool SameText(const CCharStringData* a, const CCharStringData* b)
-{
-    if (a == b)
-        return true;
-    if (a && b && a->m_length == b->m_length)
-        return Compare_00411570(a->m_pData, b->m_pData) == 0;
-    return false;
-}
-
-          // 0x013BD804
 
 struct CQuestCard {
     CCharString DefName;                       // +0x00
@@ -53,9 +46,8 @@ const CCharString& CQuestManager::GetAvailableQuestCardDefNameFromScriptName(con
     CQuestCardNode* head = AvailableQuestCardTypes;
     CQuestCardNode* node = head->next;
     if (node != head) {
-        const CCharStringData* key = scriptName.PStringData;
         do {
-            if (SameText(node->value.ScriptName.PStringData, key))
+            if (node->value.ScriptName == scriptName)
                 return node->value.DefName;
             node = node->next;
         } while (node != head);

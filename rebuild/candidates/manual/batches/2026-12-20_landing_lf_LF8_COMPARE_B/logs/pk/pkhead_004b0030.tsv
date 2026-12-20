@@ -1,0 +1,6 @@
+# leaf ?RemoveAcceptedBoastsForScript@CQuestManager@@QAEXVCCharString@@@Z  source_a=yes  
+EQ	EQ	00411570	a,b	strong	40	40	y	y	?Compare_00411570@@YIJPBD0@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?SameString@@YA_NPAVCCharStringData@@0@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??1CBoast@@QAE@XZ
+EQ	EQ	004b72f0	c	pickany	49	49	n	n	??_GCBoast@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?Erase@@YAPAUCBoastNode@@PAU1@@Z

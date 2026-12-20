@@ -1,0 +1,22 @@
+addr       parity           behav  name
+004af670   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004af670   RELOCATION_MATCH PASS   GetAvailableQuestCardDefNameFromScriptName
+004af740   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004af740   RELOCATION_MATCH PASS   GetIndexFromRegisteredQuest
+004affa0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004affa0   RELOCATION_MATCH PASS   RemoveBoastsForScript
+004b0030   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004b0030   RELOCATION_MATCH PASS   RemoveAcceptedBoastsForScript
+004b2490   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+004b2490   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004b2490   RELOCATION_MATCH PASS   SetQuestAsPersistent
+004b3900   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004b3900   RELOCATION_MATCH PASS   AddQuestRegion
+
+WINS: 6
+  004af670 RELOCATION_MATCH CQuestManager::?GetAvailableQuestCardDefNameFromScriptName@CQuestManager@@QBEABVCCharString@@ABV2@@Z
+  004af740 RELOCATION_MATCH CQuestManager::?GetIndexFromRegisteredQuest@CQuestManager@@QBEJABVCCharString@@@Z
+  004affa0 RELOCATION_MATCH CQuestManager::?RemoveBoastsForScript@CQuestManager@@QAEXVCCharString@@@Z
+  004b0030 RELOCATION_MATCH CQuestManager::?RemoveAcceptedBoastsForScript@CQuestManager@@QAEXVCCharString@@@Z
+  004b2490 RELOCATION_MATCH CQuestManager::?SetQuestAsPersistent@CQuestManager@@QAEXABVCCharString@@_N@Z
+  004b3900 RELOCATION_MATCH CQuestManager::?AddQuestRegion@CQuestManager@@QAEXABVCCharString@@PBVCRegion@@@Z
