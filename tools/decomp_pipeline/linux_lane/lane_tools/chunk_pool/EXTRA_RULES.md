@@ -1527,3 +1527,15 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   (?Release@ / ?AddRef@CSoundBuffer) retire, else back to main. A CCodaSource.h opt-in reached by an include row goes in a header-only precursor.
 - **DATA_ADDEND evidence amendment (advisor).** For GameCODA data, where no PDB set names anything, the new data spelling's evidence may be the
   SDK symbol plus the landed binding of the containing object (?CODA@@3VCCodaContext@@A at 0x0143BB58); main reads LEAFEQ_DATA_ADDEND.txt at ship.
+- **Sibling-class PDB proc in the retail run (coordinator, LF17 scope note; LF17_GETTARGETPOS_1).** A two-address byte-identical collision may
+  split when two PDB sets name the member on two related classes and each retail address sits inside the agree_pdb run of one class in that
+  class's Ego_r object proc order; the README lists both proc orders, the neighbour addresses with statuses, and the binders (exact-binder rule).
+  A copy without its own name evidence keeps its spelling.
+- **Home linkage follows where retail put the body (advisor, LF17_RFTRAITS_1).** Before choosing strong vs pick-any for a home, read the Ego_r
+  line records' source file for the proc: a .cpp body is strong; a header body is pick-any, and the producer probes header forms that are not
+  in-class inline (out-of-class template-member definition first; 6 attempts) before falling back. A strong home over a header body lands only
+  as a recorded divergence (forms tried in README, FINDINGS, coord_followups). Check the family first: if the member is user-declared
+  (compgen=0) for other T of the same template, it belongs to the primary template and the kit follows the family's form. A binding line
+  moves only when a relocation witnesses the new address, else it is deleted; references to the old spelling are listed by symbol, not only
+  by address. "0 callers" does not prove retail inlined a body (an expanded strong same-unit function looks the same without /OPT:REF):
+  without a header line record the inline-home form is marked scaffolding.
