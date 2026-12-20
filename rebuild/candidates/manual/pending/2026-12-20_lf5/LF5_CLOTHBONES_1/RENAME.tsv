@@ -1,0 +1,3 @@
+old	new	address	note
+?Run@T@@QAEXXZ	?GetUsedBones@C3DClothPrimitive@@QBEXAAV?$CArray@_N@@@Z	00ac3ae0	the self (respell_batch)
+?Run_00ae15d0@Sub@@QAEXXZ	?GetUsedBones@CParticleProgram@@QBEXAAV?$CArray@_N@@@Z	00ac3ae0	the call / reference to 0x00AE15D0 (respell_batch)
