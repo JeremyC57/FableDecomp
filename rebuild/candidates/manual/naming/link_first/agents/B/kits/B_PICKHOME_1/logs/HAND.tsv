@@ -1,0 +1,6 @@
+owner	old	new	target
+00a02df0	?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@1@@Z	?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@1@@Z	-
+00a02c00	?CombineAreas@CHandleBasedMemoryPool@@QAEXPAUHeader@@0@Z	?CombineAreas@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z	00a01e40
+00a02c00	?FindFreeArea@CHandleBasedMemoryPool@@QAEPAUHeader@@J@Z	?FindFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@J@Z	00a01ed0
+00a02c00	?MoveArea@CHandleBasedMemoryPool@@QAEXPAUHeader@@0@Z	?MoveArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z	00a028f0
+00a02c00	?CombineAdjacentAreas@CHandleBasedMemoryPool@@QAEXAAPAUHeader@@@Z	?CombineAdjacentAreas@CHandleBasedMemoryPool@@AAEXAAPAVCHeader@1@@Z	00a02470

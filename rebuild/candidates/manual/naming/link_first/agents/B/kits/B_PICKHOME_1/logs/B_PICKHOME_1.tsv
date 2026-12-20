@@ -1,0 +1,8 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+009cbb90	B2	self	self	hand_port	?Align@CBankFile@@QBEKK@Z	009cbb90	
+009cc6f0	B2	self	self	hand_port	?SetInfo@CBankFileEntryUpdateData@@AAEXABV?$CArray@D@@@Z	009cc6f0	
+009c3330	B2	self	self	hand_port	?FreeBuffer@CFileInstaller@@IAEXPAVCBufferChunk@1@@Z	009c3330	
+009c6020	B2	self	self	hand_port	??1CBufferChunk@CFileInstaller@@QAE@XZ	009c6020	
+00a02c00	B2	self	self	hand_port	?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@1@@Z	00a02c00	
+00993c10	B2	self	self	hand_port	?SetPositionAssumeWithinSourceChunk@CDataInputStream@@IAEXK@Z	00993c10	
+00b98a50	B2	self	self	hand_port	??0CEngineSubPrimitiveBase@@QAE@PAVCEngineInternalPrimitiveBase@@@Z	00b98a50	
