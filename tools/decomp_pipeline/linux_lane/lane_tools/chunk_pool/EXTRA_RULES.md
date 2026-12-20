@@ -1390,3 +1390,14 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
 - **Option S include rows for an abstract class's in-class slot bodies (first of its form, CX1_CODASRC_1).** Slot bodies and the ??_G
   of an abstract class may be include rows of the unit that emits its vtable. The rows have no code of their own, take that unit's flags
   through CATALOG_EDITS, and every copy is identical in 6b. The next two kits of this form get main's review.
+- **CCodaSource::Release slice (advisor, CX1g scope note).** Built leaf-first, one callee per kit, each gated at a HEAD that holds the one
+  before:
+  1. DecRefCount (0x00C3C5F0)
+  2. SetNotPlaying (0x00C436C0)
+  3. ReleaseVoice (0x00C4D070)
+  4. the Release port (0x00C44170), which closes the LEFT slot
+  For 0x00C3C5F0, the method name DecRefCount is best evidence (five call sites match the SDK's; one source, descriptive line saying the
+  body differs). The class scope is decided by three checks: the SDK Debug CodeView layouts, the retail increment counterpart's `this`,
+  and the landed buffer header's +0xC. No cast views; if the checks disagree, it comes back to main. Binders are recounted from
+  current-sha census entries after FINAL_OK. Net unresolved names never rise, and LEFT (b) is only for a binder that needs a full
+  CAudioObject port. The data aliases 0x0143BB5C / 0x0143BB70 stay out, and no kit adds a spelling for them.
