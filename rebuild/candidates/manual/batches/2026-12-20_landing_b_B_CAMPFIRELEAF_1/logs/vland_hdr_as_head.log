@@ -1,0 +1,11 @@
+addr       parity           behav  name
+009395f0   RELOCATION_MATCH PASS   GetPNearCampfire
+00939a50   WARN STANDIN_LEAF ??RCIsNearCampfireWithSpace@@QBE_NABVCThingObject@@@Z (catalog CIsNearCampfireWithSpace::operator; names another function)
+00939a50   RELOCATION_MATCH PASS   operator
+00939af0   WARN RELOC_NAME: ??$?RVCThingObject@@@CThingCompare_Nearest@@QBEPAVCThingObject@@PAV1@0@Z -> 00916b10 labelled 'CThingCompare_Nearest::operator()<CThingObject>'
+00939af0   RELOCATION_MATCH PASS   GetPBestLeafThing<CIsNearCampfireWithSpace, CThingCompare_Nearest, CThingObject>
+
+WINS: 3
+  009395f0 RELOCATION_MATCH CAIStateGroup_SitRoundCampfire::?GetPNearCampfire@CAIStateGroup_SitRoundCampfire@@ABEPAVCThingObject@@XZ
+  00939a50 RELOCATION_MATCH CIsNearCampfireWithSpace::??RCIsNearCampfireWithSpace@@QBE_NABVCThingObject@@@Z
+  00939af0 RELOCATION_MATCH CThingSearchTools::??$GetPBestLeafThing@VCIsNearCampfireWithSpace@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchTools@@QBE_NABVCIsNearCampfireWithSpace@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z

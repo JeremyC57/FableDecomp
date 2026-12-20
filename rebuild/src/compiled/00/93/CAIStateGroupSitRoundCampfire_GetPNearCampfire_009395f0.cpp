@@ -1,97 +1,93 @@
 // 009395f0 CAIStateGroup_SitRoundCampfire::GetPNearCampfire
 // Leaf: ?GetPNearCampfire@CAIStateGroup_SitRoundCampfire@@ABEPAVCThingObject@@XZ
-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
-// Flags:
-#define CClass CClassLayout
-#include "engine/CClass.h"
-#undef CClass
-#define CThing CThingLayout
-#define CTCGraphicAppearance CTCGraphicAppearanceLayout
-#include "engine/_quarantine/CThing.h"
-#undef CThing
-#undef CTCGraphicAppearance
-#define CThingPhysical CThingPhysicalLayout
-#include "engine/CThingPhysical.h"
-#undef CThingPhysical
-#define CThingGameObject CThingGameObjectLayout
-#include "engine/CThingGameObject.h"
-#undef CThingGameObject
-#define CThingCreatureBase CThingCreatureBaseLayout
-#include "engine/CThingCreatureBase.h"
-#undef CThingCreatureBase
-#define CThingAICreature CThingAICreatureLayout
+// Option S unit (B3, 2026-12-20). Both PDBs list GetPNearCampfire (Ego_r 0x0095C9C0 / FableWin 0x02B7A690), CIsNearCampfireWithSpace::operator()
+//   (Ego_r 0x0095CEA0 / FableWin 0x02B7A940; retail 0x00939A50) and CThingSearchTools::GetPBestLeafThing<CIsNearCampfireWithSpace,
+//   CThingCompare_Nearest,CThingObject> (Ego_r 0x0095CF70 / FableWin 0x02B7A7E0; retail 0x00939AF0) in one object, so this row (the lowest address)
+//   owns the unit and rows 0x00939A50 / 0x00939AF0 include it with no code of their own (the 0x0093AB70 / 0x0093B640 pattern).
+// Port: the layout-alias local models and the strong input-reading stand-in of GetPBestLeafThing<...> are replaced by the shared headers.
+// Why the bodies are visible: GetPNearCampfire's copy scheduling (the three C3DVector loads before the stores at +0x18 / +0x33) is retail's
+//   only when the search template, the filter's operator() and CThingCompare_Nearest::operator()<CThingObject> all have bodies in the TU;
+//   with the search template alone, or without the filter body, the stores interleave. The filter and comparator bodies are the
+//   committed 0x0093AB70 unit's (inline + noinline, pick-any; the comparator's home 0x00916B10 is a pick-any explicit instantiation).
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_SIT_ROUND_CAMPFIRE_PASS27
+#define FABLE_RETAIL_CISNEARCAMPFIREWITHSPACE_RANGE_SCOPE_PASS26
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_INITIALISE_SUB
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTLEAF
+#define FABLE_RETAIL_CTHINGCOMPARE_NEAREST_OUTOFLINE
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
+#define FABLE_RETAIL_CTHINGOBJECT_STATGETTYPE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTHINGOBJECT_HASPROPERTY
+#define FABLE_RETAIL_CTHINGOBJECT_HASPROPERTY_MASK_PASS26
+#define FABLE_RETAIL_CTCUSERACTIONPOINTBASE
+#define FABLE_RETAIL_CTCUSERACTIONPOINTBASE_ACTIONPOINTFREE_PASS26
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_C3DVECTOR_SQUARED_MAGNITUDE_ORIGINAL_EXPR_PASS23
+#include "fable_string.h"
+#include "engine/CThingObject.h"
 #include "engine/CThingAICreature.h"
-#undef CThingAICreature
-
-#pragma pack(push,1)
-#include "engine/C3DVector.h"
-#pragma pack(pop)
-namespace std {
-template<class A,class R>struct unary_function {typedef A argument_type;typedef R result_type;};
-}
-#define FABLE_RETAIL_BASE_OBJECT
-#include "engine/CBaseObject.h"
-#include "engine/CSuspendableProcessMicrothread.h"
-#pragma pack(push,1)
-class CClass:public CBaseObject {private:unsigned char unobservedClassState[sizeof(CClassLayout)-sizeof(CBaseObject)];};
-class CThing:public CClass {
-public:const C3DVector&GetPos()const;
-private:unsigned char unobservedThingState[sizeof(CThingLayout)-sizeof(CClass)];
-};
-class CThingPhysical:public CThing {public:const C3DVector&PeekPos()const;
-private:unsigned char unobservedPhysicalState[sizeof(CThingPhysicalLayout)-sizeof(CThing)];};
-class CThingGameObject:public CThingPhysical {private:unsigned char unobservedGameObjectState[sizeof(CThingGameObjectLayout)-sizeof(CThingPhysical)];};
-class CThingCreatureBase:public CThingGameObject {public:bool IsThingInFOV(const CThing&,bool)const;
-private:unsigned char unobservedCreatureState[sizeof(CThingCreatureBaseLayout)-sizeof(CThingGameObject)];};
-class CThingAICreature:public CThingCreatureBase {private:unsigned char unreadAI[sizeof(CThingAICreatureLayout)-sizeof(CThingCreatureBase)];};
-#pragma pack(pop)
-#define CAIBrain CAIBrainLayout
-#include "engine/CAIBrain.h"
-#undef CAIBrain
-#define CAIStateGroupBase CAIStateGroupBaseLayout
-#include "engine/CAIStateGroupBase.h"
-#undef CAIStateGroupBase
-class CMainGameComponent;class CThingSearchTools;
-// Layout: original microthread base20; private Component reference20, Creature24.
-class CAIBrain:public CSuspendableProcessMicrothread {
- const CMainGameComponent&Component;CThingAICreature&Creature;
- unsigned char unreadBrain[sizeof(CAIBrainLayout)-28];
-public:CThingAICreature&GetCreature()const{return Creature;}
-};
-class CAIStateGroupBase:public CBaseClass {
-protected:CAIBrain*PBrain;CThingAICreature&GetCreature()const{return PBrain->GetCreature();}
- const CThingSearchTools&PeekThingSearchTools()const;
-private:unsigned char unreadGroup[sizeof(CAIStateGroupBaseLayout)-8];
-};
-class CThingObject:public CThingGameObject{};
-class CThingCompare_Nearest{private:C3DVector Pos;public:CThingCompare_Nearest(const C3DVector&p):Pos(p){}};
-class CIsNearCampfireWithSpace:public std::unary_function<CThing,bool>{
-private:float DistanceSq;C3DVector FromPos;
-public:CIsNearCampfireWithSpace(float distance,const C3DVector&p):FromPos(p){DistanceSq=distance*distance;}
-};
-#define CThingSearchTools CThingSearchToolsLayout
-#include "engine/CThingSearchTools.h"
-#undef CThingSearchTools
-class CThingSearchTools{private:unsigned char unobservedSearch[sizeof(CThingSearchToolsLayout)];
-public:template<class Filter,class Compare,class T>bool GetPBestLeafThing(const Filter&,const Compare&,T**)const;
-};
-#define CAIStateGroup_SitRoundCampfire CAIStateGroup_SitRoundCampfireLayout
 #include "engine/CAIStateGroup_SitRoundCampfire.h"
-#undef CAIStateGroup_SitRoundCampfire
-class CAIStateGroup_SitRoundCampfire:public CAIStateGroupBase{
-private:unsigned char unobservedCampfire[sizeof(CAIStateGroup_SitRoundCampfireLayout)-sizeof(CAIStateGroupBase)];CThingObject*GetPNearCampfire()const;
-};
-// Analysis context only: a visible input-reading, conditional OUT stand-in.
-// Not offered as a reconstruction of the called search helper.
-template<> __declspec(noinline) bool CThingSearchTools::GetPBestLeafThing<CIsNearCampfireWithSpace,CThingCompare_Nearest,CThingObject>(const CIsNearCampfireWithSpace&filter,const CThingCompare_Nearest&compare,CThingObject**result)const {
- const unsigned char*f=reinterpret_cast<const unsigned char*>(&filter);
- const unsigned char*c=reinterpret_cast<const unsigned char*>(&compare);
- unsigned int any=0;for(unsigned int i=0;i<sizeof(filter);++i)any|=f[i];
- for(unsigned int j=0;j<sizeof(compare);++j)any|=c[j];
- if(any==0)*result=0;
- return *result!=0;
+#include "engine/CAIBrain.h"
+#include "engine/GFSqr.h"
+#include "engine/CIsNearCampfireWithSpace.h"
+#include "engine/CThingCompare_Nearest.h"
+#include "engine/CThingSearchTools.h"
+#include "engine/CTCUserActionPointBase.h"
+
+template<> inline
+#ifdef _MSC_VER
+__declspec(noinline)
+#endif
+CThingObject* CThingCompare_Nearest::operator()(CThingObject* first, CThingObject* second) const
+{
+    if (!first)
+        return second;
+    if (!second)
+        return first;
+    return (first->GetPos() - Pos).GetSquaredMagnitude() <
+           (second->GetPos() - Pos).GetSquaredMagnitude() ? first : second;
 }
-CThingObject*CAIStateGroup_SitRoundCampfire::GetPNearCampfire()const{
- CThingObject*campfire=0;CThingCompare_Nearest compare(GetCreature().GetPos());CIsNearCampfireWithSpace filter(22.0f,GetCreature().GetPos());
- PeekThingSearchTools().GetPBestLeafThing(filter,compare,&campfire);return campfire;
+
+#ifdef _MSC_VER
+__declspec(noinline)
+#endif
+inline bool CIsNearCampfireWithSpace::operator()(const CThingObject& campfire) const
+{
+    if (campfire.HasProperty(0x4000UL) && (campfire.GetPos() - FromPos).GetSquaredMagnitude() <= DistanceSq) {
+        const CTCSingleUserActionPoints* ptc_action_points;
+        if (campfire.PeekTC(&ptc_action_points))
+            return ptc_action_points->IsActionPointFree();
+    }
+    return false;
+}
+
+template bool CThingSearchTools::GetPBestLeafThing<CIsNearCampfireWithSpace,CThingCompare_Nearest,CThingObject>(
+    const CIsNearCampfireWithSpace&,const CThingCompare_Nearest&,CThingObject**) const;
+
+CThingObject* CAIStateGroup_SitRoundCampfire::GetPNearCampfire() const
+{
+    CThingObject* campfire = 0;
+    CThingCompare_Nearest compare(GetCreature().GetPos());
+    CIsNearCampfireWithSpace filter(22.0f, GetCreature().GetPos());
+    PeekThingSearchTools().GetPBestLeafThing(filter, compare, &campfire);
+    return campfire;
 }

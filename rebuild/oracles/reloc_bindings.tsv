@@ -13003,7 +13003,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetPlayerManager@CAIStateGroupBase@@IBEAAVCPlayerManager@@XZ	008fcf90	00933310
 ??$?RVCThingBuilding@@@CThingCompare_Nearest@@QBEPAVCThingBuilding@@PAV1@0@Z	0092be70	00936070
 ??$?RVCThingObject@@@CThingCompare_Nearest@@QBEPAVCThingObject@@PAV1@0@Z	00916b10	00939af0
-??RCIsNearCampfireWithSpace@@QBE_NPBVCThing@@@Z	00939a50	00939af0
 ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_HasExtraData@@@@@Z	00939c60	00939d00
 ?FindMostRecentMessage_00939cb0@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@@Z	00939cb0	00939d70
 ?GetDeedFromHandle@CTCHeroOpinionDeedLog@@QBEPBVCOpinionDeed@@J@Z	006c58f0	0093a3c0

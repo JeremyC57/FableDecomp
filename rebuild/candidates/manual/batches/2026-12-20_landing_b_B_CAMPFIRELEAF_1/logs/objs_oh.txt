@@ -1,0 +1,1 @@
+$S/land_b_B_CAMPFIRELEAF_1/own_head/009395f0.obj $S/land_b_B_CAMPFIRELEAF_1/own_head/00939a50.obj $S/land_b_B_CAMPFIRELEAF_1/own_head/00939af0.obj

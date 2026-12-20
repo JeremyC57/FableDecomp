@@ -1,0 +1,9 @@
+orphan check: 3 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15630 live self addresses added)
+orphan check: 3 symbols lose their last address
+orphan check: operator ??RCIsNearCampfireWithSpace@@QBE_NPAVCThing@@@Z: 12 class-token rows, 12 define or spell it (preprocessed text)
+orphan check: operator ??RCIsNearCampfireWithSpace@@QBE_NPBVCThing@@@Z: 12 class-token rows, 12 define or spell it (preprocessed text)
+orphan check: 431 landed candidate objects
+orphan check: symbol cache 431 hits, 0 compiled ($S/orphan_cache)
+  ??$GetPBestLeafThing@VCIsNearCampfireWithSpace@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchToolsMethods@@QAE_NABVCIsNearCampfireWithSpace@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??RCIsNearCampfireWithSpace@@QBE_NPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??RCIsNearCampfireWithSpace@@QBE_NPBVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared

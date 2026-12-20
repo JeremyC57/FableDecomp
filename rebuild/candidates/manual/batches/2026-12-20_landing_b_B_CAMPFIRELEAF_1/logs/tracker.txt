@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00939a50	split_fixable	->	agree_pdb	1	??RCIsNearCampfireWithSpace@@QBE_NABVCThingObject@@@Z
+MOVE	00939af0	split_fixable	->	agree_pdb	1	??$GetPBestLeafThing@VCIsNearCampfireWithSpace@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchTools@@QBE_NABVCIsNearCampfireWithSpace@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

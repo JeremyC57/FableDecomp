@@ -1,0 +1,3 @@
+??$GetPBestLeafThing@VCIsNearCampfireWithSpace@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchToolsMethods@@QAE_NABVCIsNearCampfireWithSpace@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z	00939af0
+??RCIsNearCampfireWithSpace@@QBE_NPAVCThing@@@Z	00939a50
+??RCIsNearCampfireWithSpace@@QBE_NPBVCThing@@@Z	00939a50

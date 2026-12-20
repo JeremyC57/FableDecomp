@@ -1,0 +1,2 @@
+SAME	0x00939A50 new self (pickany) v 0x0093AB70 (pickany): ??RCIsNearCampfireWithSpace@@QBE_NABVCThingObject@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00939A50 new self (pickany) v 0x0093B640 (pickany): ??RCIsNearCampfireWithSpace@@QBE_NABVCThingObject@@@Z [comdat_cmp IDENTICAL]
