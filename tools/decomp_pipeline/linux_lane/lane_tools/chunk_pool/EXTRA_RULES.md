@@ -1559,3 +1559,8 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   follows the line-record source file, within the landed family's form (family-wide divergence logged). No descriptive line for a PDB name. Each
   further family of the form gets its own note. Parallel adjacency to another tree's members is not a witness. File statics needing internal
   linkage (@ilog@4) hold with the anonymous-namespace six unless a landed file-static precedent is shown.
+- **B batch 3 rulings (advisor).** (1) The positive-witness rule covers tree clear() pairs: an order taken from one bound pair whose bodies
+  sit in different units is not a witness; member-run-decided pairs land with the neighbours in the basis, others hold. (2) Landed tree-dtor
+  kits placed by elimination are not reverted; their ~_Rb_tree basis is reworded, and a same-tree-container hit gets a fix kit. (3) CX1_owned
+  addresses inside B's band that CX1 has not in flight (0x00B95F60, 0x0098C2F0) may be carried by B. (4) Kits that edit widely included headers
+  land last as one batch, followed by one census refresh; A-side kits stay ahead of B's.
