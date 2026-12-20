@@ -1,0 +1,252 @@
+diff --git a/rebuild/src/compiled/00/99/CRetailTreeerase0098fd40_CRetailTreeerase0098fd40_009904f0.cpp b/rebuild/src/compiled/00/99/CRetailTreeerase0098fd40_CRetailTreeerase0098fd40_009904f0.cpp
+index e876c7f83b..0831b826fc 100644
+--- a/rebuild/src/compiled/00/99/CRetailTreeerase0098fd40_CRetailTreeerase0098fd40_009904f0.cpp
++++ b/rebuild/src/compiled/00/99/CRetailTreeerase0098fd40_CRetailTreeerase0098fd40_009904f0.cpp
+@@ -1,33 +1,24 @@
+-// CRetailTree_erase0098fd40::~CRetailTree_erase0098fd40() -- std::map/set destructor: erase all nodes through 0x0098FD40, reset the head, free it
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009904F0, oracle length 66 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
+-// Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
+-// erase @ 0x0098FD40 (a __fastcall member taking the root, head->parent) frees them, then the
+-// head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
+-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
+-// distinguishes the instantiations, so the class is named by it. One of 119 bodies.
+-extern "C" void __cdecl free(void* block);
++// std::_Rb_tree<...>::~_Rb_tree() of the map<CThreadedFileManager::CPendingObjectSortKey, CThreadedFileManager::CFileObject*> tree -- STLport 4.6 _tree.h destructor: clear() inline (when the tree
++//   holds nodes, _M_erase 0x0098FD40 on the root, then the header's left / parent / right reset and the count zeroed), then the inline
++//   _Rb_tree_base destructor frees the header node (free 0x00BFEA14)
++// Leaf: ??1?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Select1st@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@4@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009904F0, 66-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
++// Identity (B1b, B_RTREEDTOR_16, ruling R-B1-2): the tree type is the proven callee's: 0x0098FD40 is STLport _M_erase of the pending-object
++//   map<CThreadedFileManager::CPendingObjectSortKey, CThreadedFileManager::CFileObject*> (CThreadedFileManager::CPendingObjectMap::Objects, Ego_r/FableWin TPI; see that row). Retail holds three
++//   byte-identical bodies over that callee, 0x009904F0, 0x00990BD0 and 0x00991280 (no identical-code folding): the tree's destructor, the
++//   map's and CPendingObjectMap's (each inlines this whole body).
++// Order (R-B1-2 step 2): (a) FableWin.pdb names ??0CPendingObjectMap 0x0300CD90 directly followed by ??1CPendingObjectMap 0x0300CE00 (the
++//   class's ctor / dtor pair); FableWin also holds the ~map spelling (Dinkumware build, same mangled name; 0x0300CED0) but no
++//   STLport ??1?$_Rb_tree, and its STL addresses do not order retail's; (b) $MAP has no name at any of the three; (c) retail neighbours decide:
++//   this body directly follows the tree's own constructor _Rb_tree::_Rb_tree() 0x009904B0 (agree_std), 0x00990BD0 directly follows
++//   map::map() 0x00990B90 (agree_pdb), 0x00991280 directly follows CPendingObjectMap::CPendingObjectMap() 0x00991240 (agree_pdb): VC7.1
++//   emitted each constructor and destructor together. Descriptive-by-library (descriptive_names.tsv line).
++// Was the stand-in ??1CRetailTree_erase0098fd40@@QAE@XZ over a local node model, shared with 0x00990BD0 / 0x00991280 (group-1 collision).
++#define FABLE_RETAIL_CTHREADEDFILE
++#define FABLE_RETAIL_CTHREADEDFILE_PROCESS_PASS27
++#define FABLE_RETAIL_CTHREADEDFILE_CLOSE_STREAMS_PASS30
++#define FABLE_RETAIL_CTHREADEDFILE_REMOVE_FROM_PENDING_DECL
++#define FABLE_RETAIL_STLP_MAP
++#include "engine/CThreadedFileManager.h"
+ 
+-struct CRetailTree_erase0098fd40 {
+-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* head;
+-    unsigned long size;
+-    void Erase(node* root);                // 0x0098FD40
+-    ~CRetailTree_erase0098fd40();
+-};
+-
+-CRetailTree_erase0098fd40::~CRetailTree_erase0098fd40()
+-{
+-    if (size) {
+-        Erase(head->parent);
+-        head->left = head;
+-        head->parent = 0;
+-        head->right = head;
+-        size = 0;
+-    }
+-    if (head)
+-        free(head);
+-}
+\ No newline at end of file
++template std::_Rb_tree<CThreadedFileManager::CPendingObjectSortKey, std::pair<CThreadedFileManager::CPendingObjectSortKey const, CThreadedFileManager::CFileObject*>, std::_Select1st<std::pair<CThreadedFileManager::CPendingObjectSortKey const, CThreadedFileManager::CFileObject*> >, std::less<CThreadedFileManager::CPendingObjectSortKey>, std::allocator<std::pair<CThreadedFileManager::CPendingObjectSortKey const, CThreadedFileManager::CFileObject*> > >::~_Rb_tree();
+diff --git a/rebuild/src/compiled/00/99/CRetailTreeerase0098fd40_CRetailTreeerase0098fd40_00990bd0.cpp b/rebuild/src/compiled/00/99/CRetailTreeerase0098fd40_CRetailTreeerase0098fd40_00990bd0.cpp
+index fa5dbe7a24..a926d11d89 100644
+--- a/rebuild/src/compiled/00/99/CRetailTreeerase0098fd40_CRetailTreeerase0098fd40_00990bd0.cpp
++++ b/rebuild/src/compiled/00/99/CRetailTreeerase0098fd40_CRetailTreeerase0098fd40_00990bd0.cpp
+@@ -1,33 +1,26 @@
+-// CRetailTree_erase0098fd40::~CRetailTree_erase0098fd40() -- std::map/set destructor: erase all nodes through 0x0098FD40, reset the head, free it
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00990BD0, oracle length 66 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
+-// Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
+-// erase @ 0x0098FD40 (a __fastcall member taking the root, head->parent) frees them, then the
+-// head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
+-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
+-// distinguishes the instantiations, so the class is named by it. One of 119 bodies.
+-extern "C" void __cdecl free(void* block);
++// std::map<CThreadedFileManager::CPendingObjectSortKey, CThreadedFileManager::CFileObject*>::~map() -- STLport 4.6 container destructor: the member tree's ~_Rb_tree inline
++//   (clear(): _M_erase 0x0098FD40 on the root when the tree holds nodes, header reset, count zeroed; then the header node freed, free 0x00BFEA14)
++// Leaf: ??1?$map@VCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@std@@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@5@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00990BD0, 66-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
++// Identity (B1b, B_RTREEDTOR_16, ruling R-B1-2): map<CThreadedFileManager::CPendingObjectSortKey, CThreadedFileManager::CFileObject*> (CThreadedFileManager::CPendingObjectMap::Objects), whose tree's _M_erase
++//   is the proven callee 0x0098FD40. Byte-identical twin of 0x009904F0 (~_Rb_tree) and 0x00991280 (~CPendingObjectMap). Order: this body
++//   directly follows map::map() 0x00990B90 (agree_pdb), the container's constructor (VC7.1 emits a container's constructor and destructor
++//   together); see 0x009904F0 for the checks (spelling in FableWin.pdb's name set: no descriptive line, A log 2643;
++//   the order doubt is on the twin's line).
++// Form: STLport's map has no user-declared destructor; the header's existing opt-in declares it and this row supplies the same empty body (the
++//   member tree's destructor does the work), explicitly instantiated so VC7.1 emits the out-of-line copy retail keeps.
++// Was the stand-in ??1CRetailTree_erase0098fd40@@QAE@XZ over a local node model, shared with 0x009904F0 / 0x00991280 (group-1 collision).
++#define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
++#define FABLE_RETAIL_CTHREADEDFILE
++#define FABLE_RETAIL_CTHREADEDFILE_PROCESS_PASS27
++#define FABLE_RETAIL_CTHREADEDFILE_CLOSE_STREAMS_PASS30
++#define FABLE_RETAIL_CTHREADEDFILE_REMOVE_FROM_PENDING_DECL
++#define FABLE_RETAIL_STLP_MAP
++#include "engine/CThreadedFileManager.h"
+ 
+-struct CRetailTree_erase0098fd40 {
+-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* head;
+-    unsigned long size;
+-    void Erase(node* root);                // 0x0098FD40
+-    ~CRetailTree_erase0098fd40();
+-};
+-
+-CRetailTree_erase0098fd40::~CRetailTree_erase0098fd40()
++template <class K, class V, class Compare, class A>
++std::map<K, V, Compare, A>::~map()
+ {
+-    if (size) {
+-        Erase(head->parent);
+-        head->left = head;
+-        head->parent = 0;
+-        head->right = head;
+-        size = 0;
+-    }
+-    if (head)
+-        free(head);
+-}
+\ No newline at end of file
++}
++
++template std::map<CThreadedFileManager::CPendingObjectSortKey, CThreadedFileManager::CFileObject*>::~map();
+diff --git a/rebuild/src/compiled/00/99/CRetailTreeerase0098fd40_CRetailTreeerase0098fd40_00991280.cpp b/rebuild/src/compiled/00/99/CRetailTreeerase0098fd40_CRetailTreeerase0098fd40_00991280.cpp
+index ececabf9e5..f319a21e23 100644
+--- a/rebuild/src/compiled/00/99/CRetailTreeerase0098fd40_CRetailTreeerase0098fd40_00991280.cpp
++++ b/rebuild/src/compiled/00/99/CRetailTreeerase0098fd40_CRetailTreeerase0098fd40_00991280.cpp
+@@ -1,33 +1,31 @@
+-// CRetailTree_erase0098fd40::~CRetailTree_erase0098fd40() -- std::map/set destructor: erase all nodes through 0x0098FD40, reset the head, free it
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00991280, oracle length 66 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
+-// Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
+-// erase @ 0x0098FD40 (a __fastcall member taking the root, head->parent) frees them, then the
+-// head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
+-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
+-// distinguishes the instantiations, so the class is named by it. One of 108 bodies.
+-extern "C" void __cdecl free(void* block);
++// CThreadedFileManager::CPendingObjectMap::~CPendingObjectMap() -- the compiler-generated destructor: CurrentPosition (trivial), then the
++//   Objects map's ~map / ~_Rb_tree inline (clear(): _M_erase 0x0098FD40 on the root when the tree holds nodes, header reset, count zeroed;
++//   then the header node freed, free 0x00BFEA14); no vtable store (the class has no virtual functions)
++// Leaf: ??1CPendingObjectMap@CThreadedFileManager@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00991280, 66-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
++// PDB: FableWin.pdb ??1CPendingObjectMap@CThreadedFileManager@@QAE@XZ (0x0300CE00, directly after its ??0 0x0300CD90); the type record lists
++//   ~CPendingObjectMap compiler-generated in both PDBs (FableWin TPI 0xD52B, Ego_r TPI 0xD72A: onemethod attr=103 compgen=1). Layout Objects
++//   (map) +0x00, CurrentPosition (map iterator) +0x0C (engine/CThreadedFileManager.h).
++// Identity (B1b, B_RTREEDTOR_16, ruling R-B1-2 step 4, the triple's third member): byte-identical twin of 0x009904F0 (~_Rb_tree) and
++//   0x00990BD0 (~map) over the proven callee 0x0098FD40; this body directly follows CPendingObjectMap::CPendingObjectMap() 0x00991240
++//   (agree_pdb), as FableWin's ??1 follows its ??0 (FableWin.pdb spelling: no descriptive line, A log 2643).
++// Form (owner 2026-12-19, compiler-generated destructors land in their implicit form, CX1_DEFDTOR_1): the class declares no destructor; the
++//   emission harness below (not a retail function; anonymous namespace, so no global symbol) makes VC7.1 emit the implicit destructor's
++//   pick-any COMDAT, identical to the copies landed objects already emit (0x0098E690 ~CThreadedFileManager's object among them). The
++//   harness is a class template explicitly instantiated over the private nested type (explicit instantiation skips the access check;
++//   VC7.1 refuses a function template there), and calls the destructor qualified, as the landed harness 0x004554C6 does.
++// Was the stand-in ??1CRetailTree_erase0098fd40@@QAE@XZ over a local node model, shared with 0x009904F0 / 0x00990BD0 (group-1 collision).
++#define FABLE_RETAIL_CTHREADEDFILE
++#define FABLE_RETAIL_CTHREADEDFILE_PROCESS_PASS27
++#define FABLE_RETAIL_CTHREADEDFILE_CLOSE_STREAMS_PASS30
++#define FABLE_RETAIL_CTHREADEDFILE_REMOVE_FROM_PENDING_DECL
++#define FABLE_RETAIL_STLP_MAP
++#include "engine/CThreadedFileManager.h"
+ 
+-struct CRetailTree_erase0098fd40 {
+-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* head;
+-    unsigned long size;
+-    void Erase(node* root);                // 0x0098FD40
+-    ~CRetailTree_erase0098fd40();
++namespace {
++template <class T>
++struct CImplicitDestructorEmission {
++    static void Destroy(T* object) { object->T::~T(); }
+ };
+-
+-CRetailTree_erase0098fd40::~CRetailTree_erase0098fd40()
+-{
+-    if (size) {
+-        Erase(head->parent);
+-        head->left = head;
+-        head->parent = 0;
+-        head->right = head;
+-        size = 0;
+-    }
+-    if (head)
+-        free(head);
+-}
+\ No newline at end of file
++template struct CImplicitDestructorEmission<CThreadedFileManager::CPendingObjectMap>;
++}
+diff --git a/rebuild/src/compiled/00/99/CTCCarryable_OnKill_009900b0.cpp b/rebuild/src/compiled/00/99/CTCCarryable_OnKill_009900b0.cpp
+index e3a6417e1a..cc9465448c 100644
+--- a/rebuild/src/compiled/00/99/CTCCarryable_OnKill_009900b0.cpp
++++ b/rebuild/src/compiled/00/99/CTCCarryable_OnKill_009900b0.cpp
+@@ -1,37 +1,17 @@
+-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
+-// Leaf: OnKill
+-// __fastcall, void, modeled as __fastcall(this in ecx).
+-//
+-// Retail idiom:
+-//   esi = this
+-//   if (this->m4 != 0) {
+-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
+-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
+-//       this->m0->f4 = 0;
+-//       this->m0->fc = this->m0;
+-//       this->m4 = 0;
+-//   }
++// std::_Rb_tree<...>::clear() of the map<CThreadedFileManager::CPendingObjectSortKey, CThreadedFileManager::CFileObject*> tree -- STLport 4.6 _tree.h clear(): when the tree
++//   holds nodes, _M_erase 0x0098FD40 on the root, then the header's left / parent / right reset and the count zeroed
++// Leaf: ?clear@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Select1st@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@4@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009900B0, 51-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
++// Identity (B1b, B_RTREEDTOR_16): the tree type is the proven callee's (0x0098FD40, _M_erase of the pending-object map's tree). This is the
++//   only out-of-line clear body over that callee in Fable.exe (the tree's erase(first, last) 0x009905D0 inlines its own), so it is the tree's
++//   own clear, by the landed precedent (_Rb_tree::clear 0x004CFF70 / 0x004E7720; same reading as kit B_RTREECLEAR_2). Best-evidence name
++//   (descriptive_names.tsv line).
++// Was the stand-in free function CTCCarryable_OnKill over a local model (group-1 collision, 38 bodies on B_LIST).
++#define FABLE_RETAIL_CTHREADEDFILE
++#define FABLE_RETAIL_CTHREADEDFILE_PROCESS_PASS27
++#define FABLE_RETAIL_CTHREADEDFILE_CLOSE_STREAMS_PASS30
++#define FABLE_RETAIL_CTHREADEDFILE_REMOVE_FROM_PENDING_DECL
++#define FABLE_RETAIL_STLP_MAP
++#include "engine/CThreadedFileManager.h"
+ 
+-struct CTCCarryableNode {
+-    void*        f0;   /* +0x0 */
+-    unsigned int f4;   /* +0x4 */
+-    void*        f8;   /* +0x8 */
+-    void*        fc;   /* +0xc */
+-};
+-
+-class CTCCarryable { public:
+-    CTCCarryableNode* m0;   /* +0x0 */
+-    unsigned int      ParentThing;   /* +0x4 */
+-    void Detach_0098fd40(unsigned int a);   /* masked __fastcall callee */
+-};
+-
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->ParentThing != 0) {
+-        self->Detach_0098fd40(self->m0->f4);
+-        self->m0->f8 = self->m0;
+-        self->m0->f4 = 0;
+-        self->m0->fc = self->m0;
+-        self->ParentThing = 0;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<CThreadedFileManager::CPendingObjectSortKey, std::pair<CThreadedFileManager::CPendingObjectSortKey const, CThreadedFileManager::CFileObject*>, std::_Select1st<std::pair<CThreadedFileManager::CPendingObjectSortKey const, CThreadedFileManager::CFileObject*> >, std::less<CThreadedFileManager::CPendingObjectSortKey>, std::allocator<std::pair<CThreadedFileManager::CPendingObjectSortKey const, CThreadedFileManager::CFileObject*> > >::clear();
