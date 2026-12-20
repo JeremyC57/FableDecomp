@@ -1,0 +1,75 @@
+diff --git a/rebuild/include/engine/CEngineScene.h b/rebuild/include/engine/CEngineScene.h
+index 95a16cb508..3f1cfa9b83 100644
+--- a/rebuild/include/engine/CEngineScene.h
++++ b/rebuild/include/engine/CEngineScene.h
+@@ -25,6 +25,16 @@ class CEngineScene : public CBaseClassNonCopyable {
+ public:
+     void RenderEntireScene(EEngineRenderLayer layer);
+     void InvalidateBoundingBoxesAndDrawDistances(); // Ego_r00A46C40/FableWin02E21B80; native00B93500
++#ifdef FABLE_RETAIL_CENGINESCENE_FRAMEEND
++    // Opt-in (LF3 link-first, 2026-12-19, row 0x00B94A30): Ego_r.pdb + FableWin.pdb ?FrameEnd@CEngineScene@@QAEXXZ (public) and the private
++    // ?ClearNonPersistent@CEngineScene@@AAEXXZ (retail 0x00B91980) it tail-calls; the per-frame update it calls first (retail 0x00B948E0) is
++    // declared with its landed self spelling ?ForEachUpdate@CEngineScene@@QAEXXZ (no PDB name found). Declarations only: no layout change.
++    void FrameEnd();                                                         // 0x00B94A30
++    void ForEachUpdate();                                                    // 0x00B948E0 (landed spelling)
++private:
++    void ClearNonPersistent();                                               // 0x00B91980
++public:
++#endif
+ #ifdef FABLE_RETAIL_CENGINESCENE_RENDERSCENE
+     // Opt-in (wfh1 WH1D, F568-4, row 0x00B33010 CEnginePrimitiveRenderer::Render): Ego_r.pdb / FableWin.pdb publics
+     // ?RenderScene@CEngineScene@@QAEXW4EEngineRenderLayer@@ABVCEngineCamera@@@Z (Ego_r 0x00A46EA0 / FableWin 0x02E1DB90; retail 0x00B93F40),
+diff --git a/rebuild/src/compiled/00/9f/CObservable_AddExclusiveObserver_009fd0f0.cpp b/rebuild/src/compiled/00/9f/CObservable_AddExclusiveObserver_009fd0f0.cpp
+index 2be57fcc5f..1c0b2d05ab 100644
+--- a/rebuild/src/compiled/00/9f/CObservable_AddExclusiveObserver_009fd0f0.cpp
++++ b/rebuild/src/compiled/00/9f/CObservable_AddExclusiveObserver_009fd0f0.cpp
+@@ -1,7 +1,17 @@
+-struct S { char pad[0x268]; void* o; };
+-// Leaf: AddExclusiveObserver
+-void __fastcall AddExclusiveObserver(S* self, void* edx, void* arg)
++// CGraphicDataBank::SetUnloadFrameDelay(unsigned long delay) -- store the number of frames an unused graphic waits before it is unloaded (UnloadFrameDelay, +0x268)
++// Leaf: ?SetUnloadFrameDelay@CGraphicDataBank@@QAEXK@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009FD0F0, 13 bytes: mov eax,[esp+4] ; mov [ecx+268h],eax ; ret 4.
++// Name (LF3 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ?SetUnloadFrameDelay@CGraphicDataBank@@QAEXK@Z (public), MAP P1, declared by the shared
++//   header; the landed caller 0x00B2D9F0 binds this spelling here (Ego_r.pdb names the member UnloadFrameDelay; the PASS23 getter reads +0x268).
++//   Was the shared stand-in ?AddExclusiveObserver@@YIXPAUS@@PAX1@Z (also defined by 0x005BC4CB, a strong duplicate).
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CGRAPHICDATABANK_ORIGINAL_METHODS_PASS22
++#define FABLE_RETAIL_CGRAPHICDATABANK_DELAYS_PASS23
++#include "rebuild_abi.h"
++#include "fable_string.h"
++#include "engine/CGraphicDataBank.h"
++
++void CGraphicDataBank::SetUnloadFrameDelay(unsigned long delay)
+ {
+-    (void)edx;
+-    self->o = arg;
+-}
+\ No newline at end of file
++    UnloadFrameDelay = delay;
++}
+diff --git a/rebuild/src/compiled/00/b9/Destval_CRegisteredMusicEntry_00b94a30.cpp b/rebuild/src/compiled/00/b9/Destval_CRegisteredMusicEntry_00b94a30.cpp
+index 77f492d978..9315a332f8 100644
+--- a/rebuild/src/compiled/00/b9/Destval_CRegisteredMusicEntry_00b94a30.cpp
++++ b/rebuild/src/compiled/00/b9/Destval_CRegisteredMusicEntry_00b94a30.cpp
+@@ -1,4 +1,15 @@
+-struct S; extern void __fastcall h1_00b948e0(S* self); extern void __fastcall h2_00b91980(S* self);
+-// Leaf: ?Close@@YIXPAUS@@@Z
+-struct S { int x; };
+-void __fastcall Close(S* self){ h1_00b948e0(self); h2_00b91980(self); }
+\ No newline at end of file
++// CEngineScene::FrameEnd() -- end-of-frame housekeeping: run the per-frame update over the scene, then clear the non-persistent primitives
++// Leaf: ?FrameEnd@CEngineScene@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B94A30, 17 bytes: push esi ; mov esi,ecx ; call 0x00B948E0 ; mov ecx,esi ; pop esi ; jmp 0x00B91980.
++// Name (LF3 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ?FrameEnd@CEngineScene@@QAEXXZ (public), MAP P1; the landed caller 0x00B32820 binds this
++//   spelling here. Callees: 0x00B948E0 under its landed self spelling ?ForEachUpdate@CEngineScene@@QAEXXZ (no PDB name found) and the private
++//   ?ClearNonPersistent@CEngineScene@@AAEXXZ 0x00B91980 (Ego_r.pdb + FableWin.pdb), tail-called.
++//   Was the shared stand-in ?Close@@YIXPAUS@@@Z (also defined by 0x005FAD30 and 0x00AF5890, a strong duplicate).
++#define FABLE_RETAIL_CENGINESCENE_FRAMEEND
++#include "engine/CEngineScene.h"
++
++void CEngineScene::FrameEnd()
++{
++    ForEachUpdate();
++    ClearNonPersistent();
++}
