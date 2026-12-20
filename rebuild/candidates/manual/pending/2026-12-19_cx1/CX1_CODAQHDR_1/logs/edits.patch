@@ -1,0 +1,63 @@
+--- a/rebuild/include/engine/CCodaBufferQueue.h
++++ b/rebuild/include/engine/CCodaBufferQueue.h
+@@ -2,6 +2,17 @@
+ #define FABLE_CCODABUFFERQUEUE_H
+ #include "engine/CODA_PlatformTypes.h"
+ #include "engine/CodaSourceTypes.h"
++#if defined(FABLE_RETAIL_CCODABUFFERQUEUE_SDK) && !defined(FABLE_CQUEUEDESC_DEFINED)
++#define FABLE_CQUEUEDESC_DEFINED
++// GameCODA SDK 2.10 CODA.h source buffer queue descriptor (CQUEUEDESC), filled by CCodaBufferQueue::GetDesc (20 bytes).
++struct _CQUEUEDESC {
++ unsigned int nBuffers;
++ const CHANDLE *pcBuffers;
++ const CREFTIME *pcrtPlays;
++ unsigned int nPlayBuffer;
++ CHANDLE hLastBuffer;
++};
++#endif
+ class CCodaBufferQueue {
+ public:
+ #ifdef FABLE_RETAIL_CSALSW_UPDATE_PASS30
+@@ -38,6 +49,25 @@
+  // `mov eax,[ecx+64h] ; mov edx,[ecx+54h] ; mov eax,[edx+eax*4]` behind its own size test, 0x00C440A9). Descriptive name.
+  CSalBuffer* GetPlayBuffer()const{if(GetSize())return m_ppBuffer[m_nPlay];return 0;}
+ #endif
++#ifdef FABLE_RETAIL_CCODABUFFERQUEUE_SDK
++ // Retail opt-in (CX1_CODAQ_1): the GameCODA SDK 2.10 CodaBufferQueue.obj members with their SDK access. Retail 0x00C3CF30 is the
++ // inline destructor's out-of-line copy (pick-any in the SDK's CodaSource / CodaContext / Coda2DSource objects, `jmp Release`; the
++ // source destructor 0x00C3CF40 expands it); Create / Flush / AddBuffer / Release are private (AAE) and CCodaSource calls them.
++ // Add-only: the default branch declares none of them.
++ friend class CCodaSource;
++ ~CCodaBufferQueue() { Release(); }
++ void GetDesc(_CQUEUEDESC* pDesc);
++#ifndef FABLE_RETAIL_CSALOPENALVOICE_QUEUE_CORE_PASS31
++ bool IsBufferValid(unsigned int index) const;
++ CSalBuffer& GetBuffer(unsigned int index) const;
++ CREFTIME GetBufferTime(unsigned int index) const;
++#endif
++private:
++ bool Create(unsigned int nBuffers);
++ void Flush();
++ bool AddBuffer(CSalBuffer* pBuffer, CREFTIME rtPlay);
++ void Release();
++#endif
+ private:
+  CSalBuffer **m_ppBuffer;
+  CREFTIME * m_pPlayTime;
+@@ -47,13 +77,7 @@
+  void * m_hLastBuffer;
+  CQUEUEFORMAT m_Format;
+ };
+-#ifdef FABLE_RETAIL_CSALOPENAL_QUEUE_API_PASS31
+-inline bool CCodaBufferQueue::IsBufferValid(unsigned int index) const {
+- if (!IsCreated()) return false;
+- if (index >= m_nBuffers) return false;
+- return m_ppBuffer[index] != 0;
+-}
+-inline CSalBuffer& CCodaBufferQueue::GetBuffer(unsigned int index) const { return *m_ppBuffer[index]; }
+-inline CREFTIME CCodaBufferQueue::GetBufferTime(unsigned int index) const { return m_pPlayTime[index]; }
+-#endif
++// FABLE_RETAIL_CSALOPENAL_QUEUE_API_PASS31 (row 0x00C57B60) used to define IsBufferValid / GetBuffer / GetBufferTime inline here. Retail
++// has them out of line (0x00C44430 / 0x00C442C0 / 0x00C442D0, called by CSalOpenALVoice::UpdateQueue 0x00C72C40; strong in the SDK's
++// CodaBufferQueue.obj), so the header only declares them (FABLE_RETAIL_CSALOPENALVOICE_QUEUE_CORE_PASS31); CX1_CODAQ_1.
+ #endif
