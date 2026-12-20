@@ -10291,7 +10291,7 @@ address	symbol	status	leaf_given
 00777fe0	?_M_insert_overflow@?$vector@UGoodsPlace@CTCShop@@V?$allocator@UGoodsPlace@CTCShop@@@std@@@std@@IAEXPAUGoodsPlace@CTCShop@@ABU34@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@
 00778100	??0?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@ABV01@@Z	RELOCATION_MATCH	??0?$map@
 007781b0	??$__partial_sort@PAJJU?$less@J@std@@@std@@YIXPAJ000U?$less@J@0@@Z	RELOCATION_MATCH	??$__partial_sort@
-00778210	?push_back@CGoodsPlaceVector@@QAEXABUSGoodsPlace@@@Z	RELOCATION_MATCH	push_back
+00778210	?push_back@?$vector@UGoodsPlace@CTCShop@@V?$allocator@UGoodsPlace@CTCShop@@@std@@@std@@QAEXABUGoodsPlace@CTCShop@@@Z	RELOCATION_MATCH	?push_back@?$vector@UGoodsPlace@CTCShop@@V?$allocator@UGoodsPlace@CTCShop@@@std@@@std@@QAEXABUGoodsPlace@CTCShop@@@Z
 00778280	??A?$map@JVCShopItem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@3@@std@@QAEAAVCShopItem@@ABJ@Z	RELOCATION_MATCH	??A?$map@JVCShopItem@@
 00778390	?GetClassTypeName@CTCShop@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCShop@@UBE?AVCCharString@@XZ
 007783d0	?CTCShop_scalar_deleting_destructor@@YIPAXPAVCTCShop@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'

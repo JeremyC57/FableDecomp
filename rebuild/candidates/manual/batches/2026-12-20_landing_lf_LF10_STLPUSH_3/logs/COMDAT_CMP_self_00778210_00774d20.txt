@@ -1,0 +1,7 @@
+selection	2	2	same
+size	100	100	same
+value	0	0	same
+bytes	da55cc5b8c5c357de6834959eaab24eddff4a9a2	da55cc5b8c5c357de6834959eaab24eddff4a9a2	same
+relocs	1	1	same
+  reloc	+5d	type 20	?_M_insert_overflow@?$vector@UGoodsPlace@CTCShop@@V?$allocator@UGoodsPlace@CTCShop@@@std@@@std@@IAEXPAUGoodsPlace@CTCShop@@ABU34@ABU__false_type@2@I_N@Z
+IDENTICAL

@@ -1,0 +1,4 @@
+00778210	??$_Construct@UGoodsPlace@CTCShop@@U12@@std@@YAXPAUGoodsPlace@CTCShop@@ABU12@@Z	listed: unbooked, unreached
+00778210	??0C3DVector@@QAE@ABV0@@Z	listed: unbooked, unreached
+00778210	??0GoodsPlace@CTCShop@@QAE@ABU01@@Z	listed: unbooked, unreached
+00778210	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached

@@ -2123,7 +2123,6 @@ __CIfmod	00bfeb28	006f99b0
 ??_7CTCHeroPodium@@6B@	0126a89c	00771db0
 ?PushBack@CShopperList@@QAEXABUCIntelligentPointer@@@Z	0074da40	00773dc0
 ?Erase@CRetailTree_erase00776aa0@@QAEXPAUnode@1@@Z	00776aa0	00777560
-?_M_insert_overflow@CGoodsPlaceVector@@QAEXPAUSGoodsPlace@@ABU2@ABU__true_type@@K_N@Z	00777fe0	00778210
 ??_7CTCTimeAppearanceFade@@6B@	0126aa64	007785e0
 ??_7CTCDExperienceOrb@@6B@	0126abfc	0077ace0
 ?RegisterTrigger@CTCActivationReceptorBase@@QAEXPAVCTCActivationTrigger@@@Z	007f7810	0077b1c0
@@ -46269,3 +46268,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ??_GCEventAttackedWithMeleeWeaponWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z	0085a7b0	0085a7b0
 ??_GCEventAttackedWithBareHandsWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z	0085a7d0	0085a7d0
 ??_GCEventKicked@NEntityEvents@@UAEPAXI@Z	0087fea0	0087fea0
+?_M_insert_overflow@?$vector@UGoodsPlace@CTCShop@@V?$allocator@UGoodsPlace@CTCShop@@@std@@@std@@IAEXPAUGoodsPlace@CTCShop@@ABU34@ABU__false_type@2@I_N@Z	00777fe0	00778210

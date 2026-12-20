@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00778210   RELOCATION_MATCH PASS   push_back
+
+WINS: 1
+  00778210 RELOCATION_MATCH CGoodsPlaceVector::?push_back@?$vector@UGoodsPlace@CTCShop@@V?$allocator@UGoodsPlace@CTCShop@@@std@@@std@@QAEXABUGoodsPlace@CTCShop@@@Z

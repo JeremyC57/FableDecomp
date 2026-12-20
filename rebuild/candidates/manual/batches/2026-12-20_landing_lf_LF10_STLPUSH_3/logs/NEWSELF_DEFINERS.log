@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 28661 landed candidate objects
+orphan check: symbol cache 28658 hits, 3 compiled ($S/orphan_cache)
+  ?push_back@?$vector@UGoodsPlace@CTCShop@@V?$allocator@UGoodsPlace@CTCShop@@@std@@@std@@QAEXABUGoodsPlace@CTCShop@@@Z: 3 landed objects define or reference it, 3 not cleared
