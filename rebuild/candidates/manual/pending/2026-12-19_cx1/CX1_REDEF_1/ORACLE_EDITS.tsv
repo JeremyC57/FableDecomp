@@ -1,0 +1,2 @@
+address	field	old	new
+00556930	name	_global::FindScriptThingByUid_00556930	NUISystem::CRedefinerList::FindRedefinerForAlias

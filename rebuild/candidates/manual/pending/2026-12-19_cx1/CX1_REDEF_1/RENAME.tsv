@@ -1,0 +1,2 @@
+old	new	address	note
+?FindScriptThingByUid_00556930@@YGPAUCThing_00556930@@JPAUCThingList_00556930@@J@Z	?FindRedefinerForAlias@CRedefinerList@NUISystem@@IBEPAVCKeyRedefiner@2@W4EGameAction@@AAV?$list@PAVCKeyRedefiner@NUISystem@@V?$allocator@PAVCKeyRedefiner@NUISystem@@@std@@@std@@W4EGameActionSubType@32@@Z	00556930	the self (respell_batch)

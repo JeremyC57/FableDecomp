@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+00556930	?FindScriptThingByUid_00556930@@YGPAUCThing_00556930@@JPAUCThingList_00556930@@J@Z	?FindRedefinerForAlias@CRedefinerList@NUISystem@@IBEPAVCKeyRedefiner@2@W4EGameAction@@AAV?$list@PAVCKeyRedefiner@NUISystem@@V?$allocator@PAVCKeyRedefiner@NUISystem@@@std@@@std@@W4EGameActionSubType@32@@Z
+00556a40	?GenerateListItems@CRedefinerList@NUISystem@@IAEXABV?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@@Z	?GenerateListItems@CRedefinerList@NUISystem@@IAEXABV?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@@Z
