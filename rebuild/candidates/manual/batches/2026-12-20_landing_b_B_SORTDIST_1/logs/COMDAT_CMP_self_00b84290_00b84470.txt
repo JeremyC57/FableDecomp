@@ -1,0 +1,7 @@
+selection	2	2	same
+size	23	23	same
+value	0	0	same
+bytes	cd7004d571d74ea0a7e6e5caac4086e0a845c63d	cd7004d571d74ea0a7e6e5caac4086e0a845c63d	same
+relocs	1	1	same
+  reloc	+2	type 6	__real@4e800000
+IDENTICAL

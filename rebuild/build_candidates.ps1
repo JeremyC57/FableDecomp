@@ -43516,7 +43516,7 @@ $catalog = @(
         Module = 'CEngineSubPrimitiveRenderer'
         Source = '00/b8/CEngineSubPrimitiveRenderer_SetMaxSortDistance_00b84290.cpp'
         TestSource = '00/b8/CEngineSubPrimitiveRenderer_SetMaxSortDistance_00b84290_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Oa'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '00b84290_TEST PASS'
     }
     [pscustomobject]@{

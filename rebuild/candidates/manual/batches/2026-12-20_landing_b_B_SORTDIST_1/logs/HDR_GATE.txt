@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/b8/CEngineSubPrimitiveRenderer_SetMaxSortDistance_00b84290.cpp: new local class CAddressOfSetMaxSortDistance (no shared header)

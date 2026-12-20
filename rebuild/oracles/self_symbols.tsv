@@ -31740,3 +31740,4 @@ address	symbol	status	leaf_given
 004e9f20	?resize@?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QAEXI@Z	RELOCATION_MATCH	?resize@?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QAEXI@Z
 009e3800	?GetByteColourDepth@CPixelFormat@@QBEKXZ	RELOCATION_MATCH	?GetByteColourDepth@CPixelFormat@@QBEKXZ
 006aeb10	?EqualsCaseInsensitive@CDefString@@QBE_NABVCCharString@@@Z	RELOCATION_MATCH	?EqualsCaseInsensitive@CDefString@@QBE_NABVCCharString@@@Z
+00b84290	?SetMaxSortDistance@CEngineSubPrimitiveRenderer@@QAEXM@Z	RELOCATION_MATCH	?SetMaxSortDistance@CEngineSubPrimitiveRenderer@@QAEXM@Z
