@@ -1,3 +1,4 @@
+// Leaf: ??_GC3DMeshObject@@UAEPAXI@Z
 // C3DMeshObject::`scalar deleting destructor'(unsigned int) -- release the Mesh counted pointer, CBaseClass::~CBaseClass, free on bit 0
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004C3250, oracle length 87 bytes.
 // Callees: CBaseClass::~CBaseClass @ 0x0099A2E0, operator delete @ 0x00BFE9BC (both landed-trusted).
@@ -56,7 +57,11 @@ C3DMeshObject::~C3DMeshObject()
 
 // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
 // unit that constructs the object; this helper is that construction, nothing more.
+// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+namespace {
 void* MakeOne()
 {
     return new C3DMeshObject;
+}
 }

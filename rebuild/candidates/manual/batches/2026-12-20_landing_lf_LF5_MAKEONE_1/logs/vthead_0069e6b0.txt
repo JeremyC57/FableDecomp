@@ -1,0 +1,3 @@
+??_7CBase_0056e0e0@@6B@ retail vftable not found
+??_7CStringAndCageBase@@6B@ retail vftable not found
+GATE2 BAD

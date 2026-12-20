@@ -1,0 +1,10 @@
+00abecf0.obj ??_7C3DMeshFileUniqueVerticesChunk@@6B@ retail 0129ec6c slots 2 BAD notes 1
+  0 BAD 00abecf0 ?v00@CChunkedFileChunk@@UAEXXZ want ??_GC3DMeshFileUniqueVerticesChunk@@UAEPAXI@Z
+  1 BAD 00abeab0 ??_EC3DMeshFileUniqueVerticesChunk@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (54; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 00ab9fa0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 9, 2 emitted (our table is short)
+00abecf0.obj ??_7CChunkedFileChunk@@6B@ retail 0129e474 slots 2 BAD notes 1
+  0 BAD 00aa8d50 ?v00@CChunkedFileChunk@@UAEXXZ want ??_ECChunkedFileChunk@@UAEPAXI@Z;??_GCChunkedFileChunk@@UAEPAXI@Z
+  1 BAD 00aa75d0 ??_ECChunkedFileChunk@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 00aa75f0 is a manifest function start
+GATE2 BAD

@@ -1,0 +1,5 @@
+# leaf ??_GCEngineWeatherSettings@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CBaseClassNonCopyable@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCBaseClassNonCopyable@@MAEPAXI@Z
+NEQ	NEQ	00b50fb0	b,c	pickany	9	1018	n	n	??0CEngineWeatherSettings@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?MakeOne@@YAPAXXZ

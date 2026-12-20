@@ -1,0 +1,10 @@
+00bacd50.obj ??_7CEngineInternalPrimitiveOcclusionBase@@6B@ retail 012a3ed4 slots 1 BAD notes 0
+  0 BAD 00b9c6f0 ?v00@CEngineInternalPrimitiveOcclusionBase@@UAEXXZ want ??_GCEngineInternalPrimitiveOcclusionBase@@UAEPAXI@Z
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 28, 1 emitted (our table is short)
+00bacd50.obj ??_7CEngineInternalPrimitiveOcclusionGroup@@6B@ retail 012a5364 slots 2 BAD notes 1
+  0 BAD 00bacd50 ?v00@CEngineInternalPrimitiveOcclusionBase@@UAEXXZ want ??_GCEngineInternalPrimitiveOcclusionGroup@@UAEPAXI@Z
+  1 BAD 0042d930 ??_ECEngineInternalPrimitiveOcclusionGroup@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 00b3aa90 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 17, 2 emitted (our table is short)
+GATE2 BAD

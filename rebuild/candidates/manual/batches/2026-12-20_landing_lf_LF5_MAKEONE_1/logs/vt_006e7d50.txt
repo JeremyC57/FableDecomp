@@ -1,0 +1,8 @@
+006e7d50.obj ??_7CGameScriptInterface@@6B@ retail 01260f0c slots 1 BAD notes 0
+  0 OK 006e7d50 ??_ECGameScriptInterface@@UAEPAXI@Z ??_G bytes EQ (48)
+  RETAIL_LONGER next dword 0088de00 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 917, 1 emitted (our table is short)
+006e7d50.obj ??_7CGameScriptInterfaceBase@@6B@ retail 0126009c slots 1 BAD notes 0
+  0 OK 006e7180 ??_ECGameScriptInterfaceBase@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+GATE2 BAD

@@ -1,0 +1,4 @@
+00b43b30.obj ??_7CBankStateBlock@@6B@ retail 0129c82c slots 1 BAD notes 0
+  0 OK 009fcca0 ??_ECBankStateBlock@@UAEPAXI@Z ??_G bytes EQ (31)
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+GATE2 BAD

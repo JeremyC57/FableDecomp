@@ -1,3 +1,4 @@
+// Leaf: ??_GCEngineComponent@@UAEPAXI@Z
 // CEngineComponent::`scalar deleting destructor'(unsigned int) -- clear the owner's back-pointer to this component (when registered), restore the vtable, optional delete
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B59780, length 41 bytes.
 // Callees: operator delete @ 0x00BFE9BC when bit 0 of the flag is set. Vtable 0x012A2544 = CEngineComponent (rtti-vtables.tsv). Shape: the back-pointer at +4
@@ -18,7 +19,11 @@ class CEngineComponent { public:                          // vtable 0x012A2544
 
 // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
 // unit that constructs the object; this helper is that construction, nothing more.
+// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+namespace {
 void* MakeOne()
 {
     return new CEngineComponent;
+}
 }

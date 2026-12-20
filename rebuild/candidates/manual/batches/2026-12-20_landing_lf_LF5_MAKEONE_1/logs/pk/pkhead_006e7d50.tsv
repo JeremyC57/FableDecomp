@@ -1,0 +1,6 @@
+# leaf ??_GCGameScriptInterface@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CGameScriptInterfaceBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CGameScriptInterfaceBase@@UAE@XZ
+EQ	EQ	006e7180	c	pickany	30	30	n	n	??_GCGameScriptInterfaceBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??0CGameScriptInterface@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	54	-	n	n	?MakeOne@@YAPAXXZ

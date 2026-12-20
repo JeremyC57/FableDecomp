@@ -1,0 +1,6 @@
+0073ea40.obj ??_7CAnimFilterBase@@6B@ retail 0122ffcc slots 3 BAD notes 1
+  2 BAD 0041cce4 ??_ECAnimFilterBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+0073ea40.obj ??_7CAnimFilterOf2Groups@@6B@ retail 01267578 slots 3 BAD notes 0
+  0 BAD 0073ea00 ??RCAnimFilterOf2Groups@@UBE_NABVCAnimationEntry@@@Z want ?Accepts@CAnimFilterOf2Groups@@UAEJABUCAnimInfo@@@Z
+  2 OK 0073ea40 ??_ECAnimFilterOf2Groups@@UAEPAXI@Z ??_G bytes EQ (47)
+GATE2 BAD

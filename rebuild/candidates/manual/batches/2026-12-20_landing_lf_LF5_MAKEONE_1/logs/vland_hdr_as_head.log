@@ -1,0 +1,477 @@
+addr       parity           behav  name
+00415d10   WARN SHARED_HEADER_AVAILABLE CAEnvironmentInteraction (engine/CAEnvironmentInteraction.h)
+00415d10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00419300   WARN SHARED_HEADER_AVAILABLE CAEnvironmentInteraction (engine/CAEnvironmentInteraction.h)
+00419300   WARN STANDIN_LEAF ??_GCAEnvironmentInteraction@@UAEPAXI@Z (catalog CParticleEnvironmentInteraction::`scalar deleting destructor'; names another function)
+00419300   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0041cce4   WARN SHARED_HEADER_AVAILABLE CAnimFilterBase (engine/CAnimFilterBase.h)
+0041cce4   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004360f0   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+004360f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004455d0   WARN SHARED_HEADER_AVAILABLE CInputTypeBase (engine/CInputTypeBase.h)
+004455d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00447ab0   WARN SHARED_HEADER_AVAILABLE CInputTypeBase (engine/CInputTypeBase.h)
+00447ab0   WARN STANDIN_LEAF ??_GCInputTypeBase@@UAEPAXI@Z (catalog CInputTypeMouseButtonEvent::`scalar deleting destructor'; names another function)
+00447ab0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0044c45e   WARN SHARED_HEADER_AVAILABLE CCombatAbilityData (engine/CCombatAbilityData.h)
+0044c45e   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0044fc80   WARN SHARED_HEADER_AVAILABLE CCombatAbilityData (engine/CCombatAbilityData.h)
+0044fc80   WARN STANDIN_LEAF ??_GCCombatAbilityData@@UAEPAXI@Z (catalog CCombatAbilityMeleeAttackData::`scalar deleting destructor'; names another function)
+0044fc80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0044fc9d   WARN SHARED_HEADER_AVAILABLE CCombatAbilityData (engine/CCombatAbilityData.h)
+0044fc9d   WARN STANDIN_LEAF ??_GCCombatAbilityData@@UAEPAXI@Z (catalog CCombatAbilityStrafingData::`scalar deleting destructor'; names another function)
+0044fc9d   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0044fcba   WARN SHARED_HEADER_AVAILABLE CCombatAbilityData (engine/CCombatAbilityData.h)
+0044fcba   WARN STANDIN_LEAF ??_GCCombatAbilityData@@UAEPAXI@Z (catalog CCombatAbilityProjectileAttackData::`scalar deleting destructor'; names another function)
+0044fcba   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004664e0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+004664e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0046cdfc   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+0046cdfc   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+0046cdfc   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+0046cdfc   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+0046cdfc   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+0046cdfc   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+0046cdfc   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+0046cdfc   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+0046cdfc   WARN SHARED_HEADER_AVAILABLE CAnimationSet (engine/CAnimationSet.h)
+0046cdfc   WARN SHARED_HEADER_AVAILABLE CAppearanceDef (engine/CAppearanceDef.h)
+0046cdfc   WARN RELOC_NAME: ??1CAnimationSet@@QAE@XZ -> 00461f3b labelled '_global::StdList_Dtor_00461f3b'
+0046cdfc   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048d390   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0048d390   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+0048d390   WARN SHARED_HEADER_AVAILABLE CAInputProcess (engine/CAInputProcess.h)
+0048d390   WARN SHARED_HEADER_AVAILABLE CInputProcessGameBase (engine/CInputProcessGameBase.h)
+0048d390   WARN SHARED_HEADER_AVAILABLE CInputProcessJumpingAndRolling (engine/CInputProcessJumpingAndRolling.h)
+0048d390   WARN RELOC_NAME: ??1?$_List_base@U?$pair@VC2DVector@@J@std@@V?$allocator@U?$pair@VC2DVector@@J@std@@@2@@std@@QAE@XZ -> 0048ca00 labelled '_global::StdList_Clear_0048ca00'
+0048d390   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00497870   WARN SHARED_HEADER_AVAILABLE CAProgressDisplay (engine/CAProgressDisplay.h)
+00497870   WARN STANDIN_LEAF ??_GCAProgressDisplay@@UAEPAXI@Z (catalog CAProgressDisplay::ScalarDeletingDestructor; names another function)
+00497870   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+0049bc70   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+0049bc70   WARN SHARED_HEADER_AVAILABLE CGameJoystickManager (engine/CGameJoystickManager.h)
+0049bc70   WARN STANDIN_LEAF ??_GCGameJoystickManager@@UAEPAXI@Z (catalog CGameJoystickManager::ScalarDeletingDestructor; names another function)
+0049bc70   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+0049c920   WARN SHARED_HEADER_AVAILABLE CIDrawWorld (engine/CIDrawWorld.h)
+0049c920   WARN STANDIN_LEAF ??_GCIDrawWorld@@UAEPAXI@Z (catalog CIDrawWorld::ScalarDeletingDestructor; names another function)
+0049c920   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+004a7d00   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+004a7d00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004c3250   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+004c3250   WARN SHARED_HEADER_AVAILABLE C3DMeshObject (engine/C3DMeshObject.h)
+004c3250   WARN STANDIN_LEAF ??_GC3DMeshObject@@UAEPAXI@Z (catalog C3DMeshObject::ScalarDeletingDestructor; names another function)
+004c3250   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+004d8072   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+004d8072   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+004d8072   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004d8072   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+004d8072   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+004d8072   WARN SHARED_HEADER_AVAILABLE CChestDef (engine/CChestDef.h)
+004d8072   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004df532   WARN SHARED_HEADER_AVAILABLE CNavigatorExternalInterface (engine/CNavigatorExternalInterface.h)
+004df532   WARN STANDIN_LEAF ??_GCNavigatorExternalInterface@@UAEPAXI@Z (catalog CNavigatorExternalInterface::ScalarDeletingDestructor; names another function)
+004df532   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+004e2869   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+004e2869   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+004e2869   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+004e2869   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004e2869   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+004e2869   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+004e2869   WARN SHARED_HEADER_AVAILABLE CInitBaseClass (engine/CInitBaseClass.h)
+004e2869   WARN SHARED_HEADER_AVAILABLE CFireEffectCreationSet (engine/CFireEffectCreationSet.h)
+004e2869   WARN SHARED_HEADER_AVAILABLE CFlammableDef (engine/CFlammableDef.h)
+004e2869   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e2de7   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+004e2de7   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+004e2de7   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004e2de7   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+004e2de7   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+004e2de7   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+004e2de7   WARN SHARED_HEADER_AVAILABLE CTavernGameCardBaseDef (engine/CTavernGameCardBaseDef.h)
+004e2de7   RELOCATION_MATCH PASS   ~CTavernGameCardBaseDef
+004e32c2   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+004e32c2   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+004e32c2   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004e32c2   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+004e32c2   WARN SHARED_HEADER_AVAILABLE CRumbleDef (engine/CRumbleDef.h)
+004e32c2   RELOCATION_MATCH PASS   ~CRumbleDef
+004fa550   WARN SHARED_HEADER_AVAILABLE CIDrawWorldMap (engine/CIDrawWorldMap.h)
+004fa550   WARN STANDIN_LEAF ??_GCIDrawWorldMap@@UAEPAXI@Z (catalog CIDrawWorldMap::ScalarDeletingDestructor; names another function)
+004fa550   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00550820   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00550820   WARN STANDIN_LEAF ??_GCIVCountedPointeeBase@@UAEPAXI@Z (catalog C3DAnimationStateBase::`scalar deleting destructor'; names another function)
+00550820   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005df5d0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+005df5d0   WARN STANDIN_LEAF ??_GCIVCountedPointeeBase@@UAEPAXI@Z (catalog CAnimComponentBase::`scalar deleting destructor'; names another function)
+005df5d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0065dd4a   WARN SHARED_HEADER_AVAILABLE CVillageTaskBase (engine/CVillageTaskBase.h)
+0065dd4a   WARN SHARED_HEADER_AVAILABLE CVillageTaskSecuritySweep (engine/CVillageTaskSecuritySweep.h)
+0065dd4a   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0065ed59   WARN SHARED_HEADER_AVAILABLE CVillageTaskBase (engine/CVillageTaskBase.h)
+0065ed59   WARN SHARED_HEADER_AVAILABLE CVillageTaskTorch (engine/CVillageTaskTorch.h)
+0065ed59   RELOCATION_MATCH PASS   ~CVillageTaskTorch
+0065ee0c   WARN SHARED_HEADER_AVAILABLE CVillageTaskBase (engine/CVillageTaskBase.h)
+0065ee0c   WARN SHARED_HEADER_AVAILABLE CVillageTaskHorn (engine/CVillageTaskHorn.h)
+0065ee0c   RELOCATION_MATCH PASS   ~CVillageTaskHorn
+0065eebc   WARN SHARED_HEADER_AVAILABLE CVillageTaskBase (engine/CVillageTaskBase.h)
+0065eebc   WARN SHARED_HEADER_AVAILABLE CVillageTaskPatrol (engine/CVillageTaskPatrol.h)
+0065eebc   RELOCATION_MATCH PASS   ~CVillageTaskPatrol
+0065ef51   WARN SHARED_HEADER_AVAILABLE CVillageTaskBase (engine/CVillageTaskBase.h)
+0065ef51   WARN SHARED_HEADER_AVAILABLE CVillageTaskPickCrops (engine/CVillageTaskPickCrops.h)
+0065ef51   RELOCATION_MATCH PASS   ~CVillageTaskPickCrops
+0065eff4   WARN SHARED_HEADER_AVAILABLE CVillageTaskBase (engine/CVillageTaskBase.h)
+0065eff4   WARN SHARED_HEADER_AVAILABLE CVillageTaskCarryCrate (engine/CVillageTaskCarryCrate.h)
+0065eff4   RELOCATION_MATCH PASS   ~CVillageTaskCarryCrate
+00677520   WARN SHARED_HEADER_AVAILABLE CReactionMatch (engine/CReactionMatch.h)
+00677520   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0067a450   WARN SHARED_HEADER_AVAILABLE CReactionMatch (engine/CReactionMatch.h)
+0067a450   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0067a470   WARN SHARED_HEADER_AVAILABLE CReactionMatch (engine/CReactionMatch.h)
+0067a470   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0067a490   WARN SHARED_HEADER_AVAILABLE CReactionMatch (engine/CReactionMatch.h)
+0067a490   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0067a4b0   WARN SHARED_HEADER_AVAILABLE CReactionMatch (engine/CReactionMatch.h)
+0067a4b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0067a4d0   WARN SHARED_HEADER_AVAILABLE CReactionMatch (engine/CReactionMatch.h)
+0067a4d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00687050   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00687050   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00687050   WARN STANDIN_LEAF ??_GCTCBase@@UAEPAXI@Z (catalog CTCBase::ScalarDeletingDestructor; names another function)
+00687050   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+006971a0   WARN SHARED_HEADER_AVAILABLE CAIGameCameraBase (engine/CAIGameCameraBase.h)
+006971a0   WARN STANDIN_LEAF ??_GCAIGameCameraBase@@UAEPAXI@Z (catalog CAIGameCameraBase::ScalarDeletingDestructor; names another function)
+006971a0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+006b81a0   WARN SHARED_HEADER_AVAILABLE CGameMap (engine/CGameMap.h)
+006b81a0   WARN STANDIN_LEAF ??_GCGameMap@@UAEPAXI@Z (catalog CGameMap::ScalarDeletingDestructor; names another function)
+006b81a0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+006df8c0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+006df8c0   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+006df8c0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+006df8c0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_ShowTrophy (engine/CCreatureAction_ShowTrophy.h)
+006df8c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006e4690   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+006e4690   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+006e4690   WARN SHARED_HEADER_AVAILABLE CTCTalk (engine/CTCTalk.h)
+006e4690   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006e7d50   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+006e7d50   WARN SHARED_HEADER_AVAILABLE CGameScriptInterfaceBase (engine/CGameScriptInterfaceBase.h)
+006e7d50   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+006e7d50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0070bb80   WARN SHARED_HEADER_AVAILABLE CAnimateThing (engine/CAnimateThing.h)
+0070bb80   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0070bb80   WARN SHARED_HEADER_AVAILABLE CTCAnimationComplex (engine/CTCAnimationComplex.h)
+0070bb80   WARN STANDIN_LEAF ??_GCTCAnimationComplex@@UAEPAXI@Z (catalog CTCAnimationComplex::ScalarDeletingDestructor; names another function)
+0070bb80   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+0073ea40   WARN SHARED_HEADER_AVAILABLE CAnimFilterBase (engine/CAnimFilterBase.h)
+0073ea40   WARN SHARED_HEADER_AVAILABLE CAnimFilterOf2Groups (engine/CAnimFilterOf2Groups.h)
+0073ea40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0081e250   WARN SHARED_HEADER_AVAILABLE CIDrawMap (engine/CIDrawMap.h)
+0081e250   WARN STANDIN_LEAF ??_GCIDrawMap@@UAEPAXI@Z (catalog CIDrawMap::ScalarDeletingDestructor; names another function)
+0081e250   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00834cd0   WARN SHARED_HEADER_AVAILABLE CAnimFilterBase (engine/CAnimFilterBase.h)
+00834cd0   WARN STANDIN_LEAF ??_GCAnimFilterBase@@UAEPAXI@Z (catalog CAnimFilterAnyGroup::`scalar deleting destructor'; names another function)
+00834cd0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00855100   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00855100   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+00855100   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00855100   WARN SHARED_HEADER_AVAILABLE CCreatureAction_SpiritAttack (engine/CCreatureAction_SpiritAttack.h)
+00855100   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008c37c0   WARN SHARED_HEADER_AVAILABLE CAnimFilterBase (engine/CAnimFilterBase.h)
+008c37c0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+008c37c0   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+008c37c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ee910   WARN SHARED_HEADER_AVAILABLE Mass (engine/Mass.h)
+008ee910   WARN STANDIN_LEAF ??_GMass@@UAEPAXI@Z (catalog Mass::ScalarDeletingDestructor; names another function)
+008ee910   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+0090292e   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0090292e   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_EnemyCreatureBase (engine/CAIStateGroup_EnemyCreatureBase.h)
+0090292e   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_HoverMovementBase (engine/CAIStateGroup_HoverMovementBase.h)
+0090292e   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_HoverWanderAroundThing (engine/CAIStateGroup_HoverWanderAroundThing.h)
+0090292e   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00903383   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00903383   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_EnemyCreatureBase (engine/CAIStateGroup_EnemyCreatureBase.h)
+00903383   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_HoverMovementBase (engine/CAIStateGroup_HoverMovementBase.h)
+00903383   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_HoverHornetQueen (engine/CAIStateGroup_HoverHornetQueen.h)
+00903383   RELOCATION_MATCH PASS   ~CAIStateGroup_HoverHornetQueen
+00987d10   WARN SHARED_HEADER_AVAILABLE CShaderBase (engine/CShaderBase.h)
+00987d10   WARN STANDIN_LEAF ??_GCShaderBase@@UAEPAXI@Z (catalog CShaderBase::ScalarDeletingDestructor; names another function)
+00987d10   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+0099a470   WARN SHARED_HEADER_AVAILABLE CBaseClass (engine/CBaseClass.h)
+0099a470   WARN STANDIN_LEAF ??_GCBaseClass@@UAEPAXI@Z (catalog CBaseClass::ScalarDeletingDestructor; names another function)
+0099a470   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+009c6f40   WARN SHARED_HEADER_AVAILABLE CACompressor (engine/CACompressor.h)
+009c6f40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009d5110   WARN SHARED_HEADER_AVAILABLE CMovableResource (engine/CMovableResource.h)
+009d5110   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009d5140   WARN SHARED_HEADER_AVAILABLE CFailedAllocationHandler (engine/CFailedAllocationHandler.h)
+009d5140   WARN STANDIN_LEAF ??_GCFailedAllocationHandler@@UAEPAXI@Z (catalog CFailedAllocationHandler::ScalarDeletingDestructor; names another function)
+009d5140   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+009d6fa0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+009d6fa0   WARN SHARED_HEADER_AVAILABLE CBankFileAsyncEntry (engine/CBankFileAsyncEntry.h)
+009d6fa0   WARN STANDIN_LEAF ??_GCBankFileAsyncEntry@@UAEPAXI@Z (catalog CBankFileAsyncEntry::ScalarDeletingDestructor; names another function)
+009d6fa0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+009edb70   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+009edb70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009f0710   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+009f0710   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009fcca0   WARN SHARED_HEADER_AVAILABLE CBankStateBlock (engine/CBankStateBlock.h)
+009fcca0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a00920   WARN SHARED_HEADER_AVAILABLE CBankStateBlock (engine/CBankStateBlock.h)
+00a00920   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a0d410   WARN SHARED_HEADER_AVAILABLE CInputProcessManager (engine/CInputProcessManager.h)
+00a0d410   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00a0d410   WARN SHARED_HEADER_AVAILABLE CAInputProcess (engine/CAInputProcess.h)
+00a0d410   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a14b40   WARN SHARED_HEADER_AVAILABLE CAsyncLoadingMemoryPool (engine/CAsyncLoadingMemoryPool.h)
+00a14b40   WARN RELOC_NAME: ??1CBase_00a02db0@@QAE@XZ -> 00a02db0 labelled 'CHandleBasedMemoryPool::~CHandleBasedMemoryPool'
+00a14b40   WARN STANDIN_LEAF ??_GCAsyncLoadingMemoryPool@@UAEPAXI@Z (catalog CAsyncLoadingMemoryPool::ScalarDeletingDestructor; names another function)
+00a14b40   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00a175a0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00a175a0   WARN SHARED_HEADER_AVAILABLE CClassFactory (engine/CClassFactory.h)
+00a175a0   WARN SHARED_HEADER_AVAILABLE CNavigatorQueueManager (engine/CNavigatorQueueManager.h)
+00a175a0   WARN SHARED_HEADER_AVAILABLE CNavigatorManager (engine/CNavigatorManager.h)
+00a175a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a19c00   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00a19c00   WARN SHARED_HEADER_AVAILABLE CANavQuadTreeNode (engine/CANavQuadTreeNode.h)
+00a19c00   WARN STANDIN_LEAF ??_GCANavQuadTreeNode@@UAEPAXI@Z (catalog CANavQuadTreeNode::ScalarDeletingDestructor; names another function)
+00a19c00   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00a19d00   WARN SHARED_HEADER_AVAILABLE CSB (engine/CSB.h)
+00a19d00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a20870   WARN SHARED_HEADER_AVAILABLE CSB (engine/CSB.h)
+00a20870   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a208a0   WARN SHARED_HEADER_AVAILABLE CSB (engine/CSB.h)
+00a208a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a208d0   WARN SHARED_HEADER_AVAILABLE CSB (engine/CSB.h)
+00a208d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a20920   WARN SHARED_HEADER_AVAILABLE CSB (engine/CSB.h)
+00a20920   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a211e0   WARN SHARED_HEADER_AVAILABLE CSB (engine/CSB.h)
+00a211e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a5e670   WARN SHARED_HEADER_AVAILABLE CVertexStreamFormat (engine/CVertexStreamFormat.h)
+00a5e670   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a5ee70   WARN SHARED_HEADER_AVAILABLE CBankStateBlock (engine/CBankStateBlock.h)
+00a5ee70   WARN STANDIN_LEAF ??_GCBankStateBlock@@UAEPAXI@Z (catalog CStreamingFontBankStateBlock::`scalar deleting destructor'; names another function)
+00a5ee70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a61f70   WARN SHARED_HEADER_AVAILABLE CBankStateBlock (engine/CBankStateBlock.h)
+00a61f70   WARN STANDIN_LEAF ??_GCBankStateBlock@@UAEPAXI@Z (catalog CShaderBankStateBlock::`scalar deleting destructor'; names another function)
+00a61f70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a63320   WARN SHARED_HEADER_AVAILABLE CBankStateBlock (engine/CBankStateBlock.h)
+00a63320   WARN STANDIN_LEAF ??_GCBankStateBlock@@UAEPAXI@Z (catalog CFontBankStateBlock::`scalar deleting destructor'; names another function)
+00a63320   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a85f90   WARN SHARED_HEADER_AVAILABLE CIPhysicsFacesSegmentBase (engine/CIPhysicsFacesSegmentBase.h)
+00a85f90   WARN STANDIN_LEAF ??_GCIPhysicsFacesSegmentBase@@UAEPAXI@Z (catalog CIPhysicsFacesSegmentBase::ScalarDeletingDestructor; names another function)
+00a85f90   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00a88920   WARN SHARED_HEADER_AVAILABLE CSB (engine/CSB.h)
+00a88920   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00aa49f0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00aa49f0   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00aa49f0   WARN SHARED_HEADER_AVAILABLE C3DAnimFileXSequenceChunk (engine/C3DAnimFileXSequenceChunk.h)
+00aa49f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00aa7250   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00aa7250   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00aa7250   WARN SHARED_HEADER_AVAILABLE CVertexCompressionParams (engine/CVertexCompressionParams.h)
+00aa7250   WARN SHARED_HEADER_AVAILABLE C3DMeshFileXVertexDataChunk (engine/C3DMeshFileXVertexDataChunk.h)
+00aa7250   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00aa72a0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00aa72a0   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00aa72a0   WARN SHARED_HEADER_AVAILABLE C3DMeshFileXTriangleStripChunk (engine/C3DMeshFileXTriangleStripChunk.h)
+00aa72a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00aa8d10   WARN SHARED_HEADER_AVAILABLE CChunkedFileLoader (engine/CChunkedFileLoader.h)
+00aa8d10   WARN STANDIN_LEAF ??_GCChunkedFileLoader@@UAEPAXI@Z (catalog CChunkedFileLoader::ScalarDeletingDestructor; names another function)
+00aa8d10   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00aa8d50   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00aa8d50   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00aa8d50   WARN STANDIN_LEAF ??_GCChunkedFileChunk@@UAEPAXI@Z (catalog CChunkedFileChunk::ScalarDeletingDestructor; names another function)
+00aa8d50   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00abecf0   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00abecf0   WARN SHARED_HEADER_AVAILABLE C3DMeshFileUniqueVerticesChunk (engine/C3DMeshFileUniqueVerticesChunk.h)
+00abecf0   WARN STANDIN_LEAF ??_GC3DMeshFileUniqueVerticesChunk@@UAEPAXI@Z (catalog C3DMeshFileUniqueVerticesChunk::ScalarDeletingDestructor; names another function)
+00abecf0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00ac6ae0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00ac6ae0   WARN SHARED_HEADER_AVAILABLE C3DOptimisedMeshBase (engine/C3DOptimisedMeshBase.h)
+00ac6ae0   WARN STANDIN_LEAF ??_GC3DOptimisedMeshBase@@UAEPAXI@Z (catalog C3DOptimisedMeshBase::ScalarDeletingDestructor; names another function)
+00ac6ae0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00ae0630   WARN SHARED_HEADER_AVAILABLE CMovableResource (engine/CMovableResource.h)
+00ae0630   WARN SHARED_HEADER_AVAILABLE CParticleSimulation (engine/CParticleSimulation.h)
+00ae0630   RELOCATION_MATCH PASS   ~CParticleSimulation
+00ae6070   WARN SHARED_HEADER_AVAILABLE CMovableResource (engine/CMovableResource.h)
+00ae6070   WARN SHARED_HEADER_AVAILABLE CParticleSimulation (engine/CParticleSimulation.h)
+00ae6070   WARN STANDIN_LEAF ??_GCParticleSimulation@@UAEPAXI@Z (catalog CParticleSimulation::ScalarDeletingDestructor; names another function)
+00ae6070   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00b43b30   WARN SHARED_HEADER_AVAILABLE CBankStateBlock (engine/CBankStateBlock.h)
+00b43b30   WARN STANDIN_LEAF ??_GCBankStateBlock@@UAEPAXI@Z (catalog CStaticMapBankStateBlock::`scalar deleting destructor'; names another function)
+00b43b30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b49ad0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00b49ad0   WARN STANDIN_LEAF ??_GCIVCountedPointeeBase@@UAEPAXI@Z (catalog CEngineInternalPrimitiveLight::`scalar deleting destructor'; names another function)
+00b49ad0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b49af0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00b49af0   WARN STANDIN_LEAF ??_GCIVCountedPointeeBase@@UAEPAXI@Z (catalog CEngineInternalPrimitiveShadowedSpotLight::`scalar deleting destructor'; names another function)
+00b49af0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b50be0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00b50be0   WARN SHARED_HEADER_AVAILABLE CEngineWeatherSettings (engine/CEngineWeatherSettings.h)
+00b50be0   WARN STANDIN_LEAF ??_GCEngineWeatherSettings@@UAEPAXI@Z (catalog CEngineWeatherSettings::ScalarDeletingDestructor; names another function)
+00b50be0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00b59780   WARN SHARED_HEADER_AVAILABLE CEngineComponent (engine/CEngineComponent.h)
+00b59780   WARN STANDIN_LEAF ??_GCEngineComponent@@UAEPAXI@Z (catalog CEngineComponent::`scalar_deleting_destructor'; names another function)
+00b59780   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b8ffe0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00b8ffe0   WARN STANDIN_LEAF ??_GCIVCountedPointeeBase@@UAEPAXI@Z (catalog CEnginePersistentPrimitiveBase::`scalar deleting destructor'; names another function)
+00b8ffe0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b90000   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00b90000   WARN STANDIN_LEAF ??_GCIVCountedPointeeBase@@UAEPAXI@Z (catalog CEngineInternalPrimitiveBase::`scalar deleting destructor'; names another function)
+00b90000   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bacd50   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveOcclusionBase (engine/CEngineInternalPrimitiveOcclusionBase.h)
+00bacd50   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveOcclusionGroup (engine/CEngineInternalPrimitiveOcclusionGroup.h)
+00bacd50   WARN STANDIN_LEAF ??_GCEngineInternalPrimitiveOcclusionGroup@@UAEPAXI@Z (catalog CEngineInternalPrimitiveOcclusionGroup::ScalarDeletingDestructor; names another function)
+00bacd50   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00bb1850   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00bb1850   WARN STANDIN_LEAF ??_GCIVCountedPointeeBase@@UAEPAXI@Z (catalog CEngineInternalPrimitiveSprite::`scalar deleting destructor'; names another function)
+00bb1850   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bb1870   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00bb1870   WARN STANDIN_LEAF ??_GCIVCountedPointeeBase@@UAEPAXI@Z (catalog CEngineInternalPrimitive2DSprite::`scalar deleting destructor'; names another function)
+00bb1870   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bb1890   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00bb1890   WARN STANDIN_LEAF ??_GCIVCountedPointeeBase@@UAEPAXI@Z (catalog CEngineInternalPrimitive2DClockSprite::`scalar deleting destructor'; names another function)
+00bb1890   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bb6ca0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00bb6ca0   WARN STANDIN_LEAF ??_GCIVCountedPointeeBase@@UAEPAXI@Z (catalog CEngineInternalPrimitiveWeatherMask::`scalar deleting destructor'; names another function)
+00bb6ca0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bbbb80   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00bbbb80   WARN STANDIN_LEAF ??_GCIVCountedPointeeBase@@UAEPAXI@Z (catalog CEngineInternalPrimitiveDecal::`scalar deleting destructor'; names another function)
+00bbbb80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bc3b20   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00bc3b20   WARN STANDIN_LEAF ??_GCIVCountedPointeeBase@@UAEPAXI@Z (catalog CEngineInternalPrimitiveParticleMesh::`scalar deleting destructor'; names another function)
+00bc3b20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bc99c0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00bc99c0   WARN STANDIN_LEAF ??_GCIVCountedPointeeBase@@UAEPAXI@Z (catalog CEngineInternalPrimitiveLine::`scalar deleting destructor'; names another function)
+00bc99c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bce340   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00bce340   WARN STANDIN_LEAF ??_GCIVCountedPointeeBase@@UAEPAXI@Z (catalog CEngineInternalPrimitiveFlareSprite::`scalar deleting destructor'; names another function)
+00bce340   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bdf720   WARN SHARED_HEADER_AVAILABLE CMovableResource (engine/CMovableResource.h)
+00bdf720   WARN STANDIN_LEAF ??_GCMovableResource@@UAEPAXI@Z (catalog CLocalDetailPrimitiveBase::`scalar deleting destructor'; names another function)
+00bdf720   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00be8d90   WARN SHARED_HEADER_AVAILABLE CMovableResource (engine/CMovableResource.h)
+00be8d90   WARN STANDIN_LEAF ??_GCMovableResource@@UAEPAXI@Z (catalog CLandscapeBackgroundSubNodeBase::`scalar deleting destructor'; names another function)
+00be8d90   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bf5d30   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMemoryManager (engine/CEngineLandscapeMemoryManager.h)
+00bf5d30   WARN SHARED_HEADER_AVAILABLE CMovableResource (engine/CMovableResource.h)
+00bf5d30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bf8c60   WARN SHARED_HEADER_AVAILABLE CMovableResource (engine/CMovableResource.h)
+00bf8c60   WARN STANDIN_LEAF ??_GCMovableResource@@UAEPAXI@Z (catalog CEngineLandscapeFreeableResource::`scalar deleting destructor'; names another function)
+00bf8c60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ed7db0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00ed7db0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008fe105   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 110
+  00415d10 RELOCATION_MATCH NParticleEngine::CAEnvironmentInteraction::??_GCAEnvironmentInteraction@@UAEPAXI@Z
+  00419300 RELOCATION_MATCH CParticleEnvironmentInteraction::??_GCAEnvironmentInteraction@@UAEPAXI@Z
+  0041cce4 RELOCATION_MATCH CAnimFilterBase::??_GCAnimFilterBase@@UAEPAXI@Z
+  004360f0 RELOCATION_MATCH CTBaseSingleton<CEngineManager>::??_GCTBaseSingleton@@UAEPAXI@Z
+  004455d0 RELOCATION_MATCH CInputTypeBase::??_GCInputTypeBase@@UAEPAXI@Z
+  00447ab0 RELOCATION_MATCH CInputTypeMouseButtonEvent::??_GCInputTypeBase@@UAEPAXI@Z
+  0044c45e RELOCATION_MATCH CCombatAbilityData::??_GCCombatAbilityData@@UAEPAXI@Z
+  0044fc80 RELOCATION_MATCH CCombatAbilityMeleeAttackData::??_GCCombatAbilityData@@UAEPAXI@Z
+  0044fc9d RELOCATION_MATCH CCombatAbilityStrafingData::??_GCCombatAbilityData@@UAEPAXI@Z
+  0044fcba RELOCATION_MATCH CCombatAbilityProjectileAttackData::??_GCCombatAbilityData@@UAEPAXI@Z
+  004664e0 RELOCATION_MATCH CIVCountedPointeeBase::??_GCIVCountedPointeeBase@@UAEPAXI@Z
+  0046cdfc RELOCATION_MATCH CAppearanceDef::??_GCAppearanceDef@@UAEPAXI@Z
+  0048d390 RELOCATION_MATCH CInputProcessJumpingAndRolling::??_GCInputProcessJumpingAndRolling@@UAEPAXI@Z
+  00497870 RELOCATION_MATCH CAProgressDisplay::??_GCAProgressDisplay@@UAEPAXI@Z
+  0049bc70 RELOCATION_MATCH CGameJoystickManager::??_GCGameJoystickManager@@UAEPAXI@Z
+  0049c920 RELOCATION_MATCH CIDrawWorld::??_GCIDrawWorld@@UAEPAXI@Z
+  004a7d00 RELOCATION_MATCH CTBaseSingleton<CSkeletalMorphResourceManager>::??_GCTBaseSingleton@@UAEPAXI@Z
+  004c3250 RELOCATION_MATCH C3DMeshObject::??_GC3DMeshObject@@UAEPAXI@Z
+  004d8072 RELOCATION_MATCH CChestDef::??_GCChestDef@@UAEPAXI@Z
+  004df532 RELOCATION_MATCH CNavigatorExternalInterface::??_GCNavigatorExternalInterface@@UAEPAXI@Z
+  004e2869 RELOCATION_MATCH CFlammableDef::??_GCFlammableDef@@UAEPAXI@Z
+  004e2de7 RELOCATION_MATCH CTavernGameCardBaseDef::??1CTavernGameCardBaseDef@@UAE@XZ
+  004e32c2 RELOCATION_MATCH CRumbleDef::??1CRumbleDef@@UAE@XZ
+  004fa550 RELOCATION_MATCH CIDrawWorldMap::??_GCIDrawWorldMap@@UAEPAXI@Z
+  00550820 RELOCATION_MATCH C3DAnimationStateBase::??_GCIVCountedPointeeBase@@UAEPAXI@Z
+  005df5d0 RELOCATION_MATCH CAnimComponentBase::??_GCIVCountedPointeeBase@@UAEPAXI@Z
+  0065dd4a RELOCATION_MATCH CVillageTaskSecuritySweep::??_GCVillageTaskSecuritySweep@@UAEPAXI@Z
+  0065ed59 RELOCATION_MATCH CVillageTaskTorch::??1CVillageTaskTorch@@UAE@XZ
+  0065ee0c RELOCATION_MATCH CVillageTaskHorn::??1CVillageTaskHorn@@UAE@XZ
+  0065eebc RELOCATION_MATCH CVillageTaskPatrol::??1CVillageTaskPatrol@@UAE@XZ
+  0065ef51 RELOCATION_MATCH CVillageTaskPickCrops::??1CVillageTaskPickCrops@@UAE@XZ
+  0065eff4 RELOCATION_MATCH CVillageTaskCarryCrate::??1CVillageTaskCarryCrate@@UAE@XZ
+  00677520 RELOCATION_MATCH CReactionMatch::??_GCReactionMatch@@UAEPAXI@Z
+  0067a450 RELOCATION_MATCH CReactionMatch_SecondaryAxisMRShifted::??_GCReactionMatch@@UAEPAXI@Z
+  0067a470 RELOCATION_MATCH CReactionMatch_SecondaryAxisCentredMRShifted::??_GCReactionMatch@@UAEPAXI@Z
+  0067a490 RELOCATION_MATCH CReactionMatch_AsymmetricPyramid::??_GCReactionMatch@@UAEPAXI@Z
+  0067a4b0 RELOCATION_MATCH CReactionMatch_MRPyramid::??_GCReactionMatch@@UAEPAXI@Z
+  0067a4d0 RELOCATION_MATCH CReactionMatch_MoralityRenownBlob::??_GCReactionMatch@@UAEPAXI@Z
+  00687050 RELOCATION_MATCH CTCBase::??_GCTCBase@@UAEPAXI@Z
+  006971a0 RELOCATION_MATCH CAIGameCameraBase::??_GCAIGameCameraBase@@UAEPAXI@Z
+  006b81a0 RELOCATION_MATCH CGameMap::??_GCGameMap@@UAEPAXI@Z
+  006df8c0 RELOCATION_MATCH CCreatureAction_ShowToSheatheTrophy::??_GCCreatureAction_ShowToSheatheTrophy@@UAEPAXI@Z
+  006e4690 RELOCATION_MATCH CTCTalk::??_GCTCTalk@@UAEPAXI@Z
+  006e7d50 RELOCATION_MATCH CGameScriptInterface::??_GCGameScriptInterface@@UAEPAXI@Z
+  0070bb80 RELOCATION_MATCH CTCAnimationComplex::??_GCTCAnimationComplex@@UAEPAXI@Z
+  0073ea40 RELOCATION_MATCH CAnimFilterOf2Groups::??_GCAnimFilterOf2Groups@@UAEPAXI@Z
+  0081e250 RELOCATION_MATCH CIDrawMap::??_GCIDrawMap@@UAEPAXI@Z
+  00834cd0 RELOCATION_MATCH CAnimFilterAnyGroup::??_GCAnimFilterBase@@UAEPAXI@Z
+  00855100 RELOCATION_MATCH CCreatureAction_SpiritAttack::??_GCCreatureAction_SpiritAttack@@UAEPAXI@Z
+  008c37c0 RELOCATION_MATCH NCreatureMode::CModeBriarRoseTeleportIntangible::??_GCModeBriarRoseTeleportIntangible@NCreatureMode@@UAEPAXI@Z
+  008ee910 RELOCATION_MATCH Mass::??_GMass@@UAEPAXI@Z
+  0090292e RELOCATION_MATCH CAIStateGroup_HoverWanderAroundThing::??_GCAIStateGroup_HoverWanderAroundThing@@UAEPAXI@Z
+  00903383 RELOCATION_MATCH CAIStateGroup_HoverHornetQueen::??1CAIStateGroup_HoverHornetQueen@@UAE@XZ
+  00987d10 RELOCATION_MATCH CShaderBase::??_GCShaderBase@@UAEPAXI@Z
+  0099a470 RELOCATION_MATCH CBaseClass::??_GCBaseClass@@UAEPAXI@Z
+  009c6f40 RELOCATION_MATCH CACompressor::??_GCACompressor@@UAEPAXI@Z
+  009d5110 RELOCATION_MATCH CMovableResource::??_GCMovableResource@@UAEPAXI@Z
+  009d5140 RELOCATION_MATCH CFailedAllocationHandler::??_GCFailedAllocationHandler@@UAEPAXI@Z
+  009d6fa0 RELOCATION_MATCH CBankFileAsyncEntry::??_GCBankFileAsyncEntry@@UAEPAXI@Z
+  009edb70 RELOCATION_MATCH CTBaseSingleton<CConsole>::??_GCTBaseSingleton@@UAEPAXI@Z
+  009f0710 RELOCATION_MATCH CTBaseSingleton<CCodeSectionManager>::??_GCTBaseSingleton@@UAEPAXI@Z
+  009fcca0 RELOCATION_MATCH CBankStateBlock::??_GCBankStateBlock@@UAEPAXI@Z
+  00a00920 RELOCATION_MATCH CGraphicBankStateBlock::??_GCBankStateBlock@@UAEPAXI@Z
+  00a0d410 RELOCATION_MATCH CAInputProcess::??_GCAInputProcess@@UAEPAXI@Z
+  00a14b40 RELOCATION_MATCH CAsyncLoadingMemoryPool::??_GCAsyncLoadingMemoryPool@@UAEPAXI@Z
+  00a175a0 RELOCATION_MATCH CNavigatorManager::??_GCNavigatorManager@@UAEPAXI@Z
+  00a19c00 RELOCATION_MATCH CANavQuadTreeNode::??_GCANavQuadTreeNode@@UAEPAXI@Z
+  00a19d00 RELOCATION_MATCH CSB::??_GCSB@@UAEPAXI@Z
+  00a20870 RELOCATION_MATCH CSBGoal::??_GCSB@@UAEPAXI@Z
+  00a208a0 RELOCATION_MATCH CSBInput::??_GCSB@@UAEPAXI@Z
+  00a208d0 RELOCATION_MATCH CSBConstraint::??_GCSB@@UAEPAXI@Z
+  00a20920 RELOCATION_MATCH CSBCAgents::??_GCSB@@UAEPAXI@Z
+  00a211e0 RELOCATION_MATCH CSBIAgents::??_GCSB@@UAEPAXI@Z
+  00a5e670 RELOCATION_MATCH CVertexStreamFormat::??_GCVertexStreamFormat@@UAEPAXI@Z
+  00a5ee70 RELOCATION_MATCH CStreamingFontBankStateBlock::??_GCBankStateBlock@@UAEPAXI@Z
+  00a61f70 RELOCATION_MATCH CShaderBankStateBlock::??_GCBankStateBlock@@UAEPAXI@Z
+  00a63320 RELOCATION_MATCH CFontBankStateBlock::??_GCBankStateBlock@@UAEPAXI@Z
+  00a85f90 RELOCATION_MATCH CIPhysicsFacesSegmentBase::??_GCIPhysicsFacesSegmentBase@@UAEPAXI@Z
+  00a88920 RELOCATION_MATCH CSBAgents::??_GCSB@@UAEPAXI@Z
+  00aa49f0 RELOCATION_MATCH C3DAnimFileXSequenceChunk::??_GC3DAnimFileXSequenceChunk@@UAEPAXI@Z
+  00aa7250 RELOCATION_MATCH C3DMeshFileXVertexDataChunk::??_GC3DMeshFileXVertexDataChunk@@UAEPAXI@Z
+  00aa72a0 RELOCATION_MATCH C3DMeshFileXTriangleStripChunk::??_GC3DMeshFileXTriangleStripChunk@@UAEPAXI@Z
+  00aa8d10 RELOCATION_MATCH CChunkedFileLoader::??_GCChunkedFileLoader@@UAEPAXI@Z
+  00aa8d50 RELOCATION_MATCH CChunkedFileChunk::??_GCChunkedFileChunk@@UAEPAXI@Z
+  00abecf0 RELOCATION_MATCH C3DMeshFileUniqueVerticesChunk::??_GC3DMeshFileUniqueVerticesChunk@@UAEPAXI@Z
+  00ac6ae0 RELOCATION_MATCH C3DOptimisedMeshBase::??_GC3DOptimisedMeshBase@@UAEPAXI@Z
+  00ae0630 RELOCATION_MATCH CParticleSimulation::??1CParticleSimulation@@UAE@XZ
+  00ae6070 RELOCATION_MATCH CParticleSimulation::??_GCParticleSimulation@@UAEPAXI@Z
+  00b43b30 RELOCATION_MATCH CStaticMapBankStateBlock::??_GCBankStateBlock@@UAEPAXI@Z
+  00b49ad0 RELOCATION_MATCH CEngineInternalPrimitiveLight::??_GCIVCountedPointeeBase@@UAEPAXI@Z
+  00b49af0 RELOCATION_MATCH CEngineInternalPrimitiveShadowedSpotLight::??_GCIVCountedPointeeBase@@UAEPAXI@Z
+  00b50be0 RELOCATION_MATCH CEngineWeatherSettings::??_GCEngineWeatherSettings@@UAEPAXI@Z
+  00b59780 RELOCATION_MATCH CEngineComponent::??_GCEngineComponent@@UAEPAXI@Z
+  00b8ffe0 RELOCATION_MATCH CEnginePersistentPrimitiveBase::??_GCIVCountedPointeeBase@@UAEPAXI@Z
+  00b90000 RELOCATION_MATCH CEngineInternalPrimitiveBase::??_GCIVCountedPointeeBase@@UAEPAXI@Z
+  00bacd50 RELOCATION_MATCH CEngineInternalPrimitiveOcclusionGroup::??_GCEngineInternalPrimitiveOcclusionGroup@@UAEPAXI@Z
+  00bb1850 RELOCATION_MATCH CEngineInternalPrimitiveSprite::??_GCIVCountedPointeeBase@@UAEPAXI@Z
+  00bb1870 RELOCATION_MATCH CEngineInternalPrimitive2DSprite::??_GCIVCountedPointeeBase@@UAEPAXI@Z
+  00bb1890 RELOCATION_MATCH CEngineInternalPrimitive2DClockSprite::??_GCIVCountedPointeeBase@@UAEPAXI@Z
+  00bb6ca0 RELOCATION_MATCH CEngineInternalPrimitiveWeatherMask::??_GCIVCountedPointeeBase@@UAEPAXI@Z
+  00bbbb80 RELOCATION_MATCH CEngineInternalPrimitiveDecal::??_GCIVCountedPointeeBase@@UAEPAXI@Z
+  00bc3b20 RELOCATION_MATCH CEngineInternalPrimitiveParticleMesh::??_GCIVCountedPointeeBase@@UAEPAXI@Z
+  00bc99c0 RELOCATION_MATCH CEngineInternalPrimitiveLine::??_GCIVCountedPointeeBase@@UAEPAXI@Z
+  00bce340 RELOCATION_MATCH CEngineInternalPrimitiveFlareSprite::??_GCIVCountedPointeeBase@@UAEPAXI@Z
+  00bdf720 RELOCATION_MATCH CLocalDetailPrimitiveBase::??_GCMovableResource@@UAEPAXI@Z
+  00be8d90 RELOCATION_MATCH CLandscapeBackgroundSubNodeBase::??_GCMovableResource@@UAEPAXI@Z
+  00bf5d30 RELOCATION_MATCH CEngineLandscapePatch::??_GCEngineLandscapePatch@@UAEPAXI@Z
+  00bf8c60 RELOCATION_MATCH CEngineLandscapeFreeableResource::??_GCMovableResource@@UAEPAXI@Z
+  00ed7db0 RELOCATION_MATCH NScript::CV_TalentlessBardScript::CTB_Bard::??_GCTB_Bard@CV_TalentlessBardScript@NScript@@UAEPAXI@Z
+  008fe105 RELOCATION_MATCH CAIStateGroup_HoverMovementBase::??_GCAIStateGroup_HoverMovementBase@@MAEPAXI@Z

@@ -1,0 +1,10 @@
+0065dd4a.obj ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ retail 01237f1c slots 1 OK notes 1
+  0 OK 0048a4f0 ??_E?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+0065dd4a.obj ??_7CVillageTaskBase@@6B@ retail 0125a830 slots 2 BAD notes 0
+  0 OK 006582df ??_ECVillageTaskBase@@UAEPAXI@Z ??_G bytes EQ (34)
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+0065dd4a.obj ??_7CVillageTaskSecuritySweep@@6B@ retail 0125a868 slots 2 BAD notes 0
+  0 OK 0065dd4a ??_ECVillageTaskSecuritySweep@@UAEPAXI@Z ??_G bytes EQ (44)
+  RETAIL_LONGER next dword 008602f0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 8, 2 emitted (our table is short)
+GATE2 BAD

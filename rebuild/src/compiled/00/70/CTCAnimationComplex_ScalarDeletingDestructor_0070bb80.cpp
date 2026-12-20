@@ -1,3 +1,4 @@
+// Leaf: ??_GCTCAnimationComplex@@UAEPAXI@Z
 // CTCAnimationComplex::`scalar deleting destructor'(unsigned int) -- delete the owned animate-thing, ~CTCBase, optional delete
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0070BB80, length 63 bytes.
 // Callees: CAnimateThing::~CAnimateThing @ 0x0070BA90 (a direct call: the owned object's class is
@@ -34,7 +35,11 @@ class CTCAnimationComplex : public CTCBase { public:
 
 // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
 // unit that constructs the object; this helper is that construction, nothing more.
+// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+namespace {
 void* MakeOne()
 {
     return new CTCAnimationComplex;
+}
 }

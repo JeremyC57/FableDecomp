@@ -1,0 +1,4 @@
+00b59780.obj ??_7CEngineComponent@@6B@ retail 012a2544 slots 1 BAD notes 0
+  0 OK 00b59780 ??_ECEngineComponent@@UAEPAXI@Z ??_G bytes EQ (44)
+  RETAIL_LONGER next dword 00b28c20 is a manifest function start
+GATE2 BAD

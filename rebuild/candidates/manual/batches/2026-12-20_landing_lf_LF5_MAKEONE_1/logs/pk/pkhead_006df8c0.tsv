@@ -1,0 +1,13 @@
+# leaf ??_GCCreatureAction_ShowToSheatheTrophy@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+NOHOME_EQ	NOHOME_EQ	004a9710	nohome	pickany	30	30	n	n	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	??0CCreatureAction_ShowTrophy@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??1CCreatureAction_ShowTrophy@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??1CCreatureAction_ShowToSheatheTrophy@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??_GCCreatureAction_ShowTrophy@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	35	-	n	n	?KillTrophy@@YAXPAVCCreatureAction_ShowTrophy@@@Z
+NOADDR	NOADDR	-	-	strong	35	-	n	n	?KillOne@@YAXPAVCCreatureAction_ShowToSheatheTrophy@@@Z
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	??0CCreatureAction_ShowToSheatheTrophy@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	87	-	n	n	?MakeOne@@YAPAXXZ

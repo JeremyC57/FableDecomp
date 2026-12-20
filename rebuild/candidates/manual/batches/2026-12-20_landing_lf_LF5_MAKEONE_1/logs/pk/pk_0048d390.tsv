@@ -1,0 +1,9 @@
+# leaf ??_GCInputProcessJumpingAndRolling@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CInputProcessGameBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CInputProcessGameBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@U?$pair@VC2DVector@@J@std@@V?$allocator@U?$pair@VC2DVector@@J@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCInputProcessGameBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??0CInputProcessJumpingAndRolling@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	54	-	n	n	?MakeOne@?A0xbabb2f9b@@YAPAXXZ

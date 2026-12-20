@@ -1,0 +1,4 @@
+009c6f40.obj ??_7CACompressor@@6B@ retail 0129b424 slots 1 BAD notes 0
+  0 OK 009c6f40 ??_ECACompressor@@UAEPAXI@Z ??_G bytes EQ (48)
+  RETAIL_LONGER next dword 0052add0 is a manifest function start
+GATE2 BAD

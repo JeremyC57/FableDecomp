@@ -1,0 +1,3 @@
+00aa8d10.obj ??_7CChunkedFileLoader@@6B@ retail 0129e464 slots 1 OK notes 0
+  0 OK 00aa8d10 ??_ECChunkedFileLoader@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

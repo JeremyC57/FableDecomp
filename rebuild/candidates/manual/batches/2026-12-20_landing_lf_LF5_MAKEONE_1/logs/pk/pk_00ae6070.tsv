@@ -1,0 +1,10 @@
+# leaf ??_GCParticleSimulation@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1CCountedResourcePointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CMovableResource@@UAE@XZ
+EQ_AMBIG	EQ	00bdf720	c	pickany	31	31	n	y	??_GCMovableResource@@UAEPAXI@Z
+EQ_AMBIG	EQ	00be8d90	c	pickany	31	31	n	y	??_GCMovableResource@@UAEPAXI@Z
+EQ_AMBIG	EQ	00bf8c60	c	pickany	31	31	n	y	??_GCMovableResource@@UAEPAXI@Z
+EQ	EQ	00ae0630	c	strong	71	71	n	n	??1CParticleSimulation@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CMovableResource@@QAE@XZ
+NEQ	NEQ	00ae0600	b	pickany	9	36	n	n	??0CParticleSimulation@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?MakeOne@?A0xd60e1482@@YAPAXXZ

@@ -58,7 +58,11 @@ public:
     bool StickPulled;                                               // +0x4c
     long WFLastRoll;                                                // +0x50
 };
+// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+namespace {
 void* MakeOne()
 {
     return new CInputProcessJumpingAndRolling;
+}
 }

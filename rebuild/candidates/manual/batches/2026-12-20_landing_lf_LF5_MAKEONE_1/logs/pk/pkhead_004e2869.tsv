@@ -1,0 +1,10 @@
+# leaf ??_GCFlammableDef@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+NEQ	NEQ	0042d9a0	c	pickany	34	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	15	-	n	n	?KillDefBase@@YAXPAVCDefClassBase@@@Z
+NOADDR	NOADDR	-	-	strong	11	-	n	n	?KillOne@@YAXPAVCFlammableDef@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSubDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	15	-	n	n	?KillSubDef@@YAXPAVCSubDefClassBase@@@Z
+EQ	EQ	004e284b	b,c	pickany	26	26	n	n	??0CFlammableDef@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	22	-	n	n	?MakeOne@@YAPAXXZ

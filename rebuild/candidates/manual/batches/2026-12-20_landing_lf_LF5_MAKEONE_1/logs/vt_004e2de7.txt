@@ -1,0 +1,19 @@
+004e2de7.obj ??_7CDefClassBase@@6B@ retail 01230bcc slots 1 BAD notes 1
+  0 BAD 0042dab0 ??_ECDefClassBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (34; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 24, 1 emitted (our table is short)
+004e2de7.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 1 BAD notes 1
+  0 BAD 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (34; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 9, 1 emitted (our table is short)
+004e2de7.obj ??_7CResource@@6B@ retail 012354a4 slots 1 BAD notes 0
+  0 OK 004664ff ??_ECResource@@UAEPAXI@Z ??_G bytes EQ (28)
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+004e2de7.obj ??_7CSubDefClassBase@@6B@ retail 01231d54 slots 1 BAD notes 1
+  0 BAD 0044f620 ??_ECSubDefClassBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (34; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+004e2de7.obj ??_7CTavernGameCardBaseDef@@6B@ retail 0124258c slots 1 BAD notes 0
+  0 OK 004e2dcb ??_ECTavernGameCardBaseDef@@UAEPAXI@Z ??_G bytes EQ (28)
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 20, 1 emitted (our table is short)
+GATE2 BAD

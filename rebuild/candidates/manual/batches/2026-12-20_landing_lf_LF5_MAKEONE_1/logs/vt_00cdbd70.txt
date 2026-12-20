@@ -1,0 +1,3 @@
+??_7CQ_SunnyvaleMasterData@NScript@@6B@ retail vftable not found
+??_7CScriptDataBase@@6B@ retail vftable not found
+GATE2 BAD

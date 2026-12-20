@@ -1,3 +1,4 @@
+// Leaf: ??_GCBufferedReader_00cab6d0@@UAEPAXI@Z
 // CBufferedReader_00cab6d0::`scalar deleting destructor'(unsigned int) -- return the buffer at +0x3c when one is held, restore the vtable, optional delete
 // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/amfilter.cpp) ??_GCMediaSample@@UAEPAXI@Z -- 44 bytes verified against Fable.exe 0x00CAB6D0
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CAB6D0, length 41 bytes.
@@ -21,7 +22,11 @@ struct CBufferedReader_00cab6d0 {                  // vtable 0x012BF6E0
 
 // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
 // unit that constructs the object; this helper is that construction, nothing more.
+// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+namespace {
 void* MakeOne()
 {
     return new CBufferedReader_00cab6d0;
+}
 }

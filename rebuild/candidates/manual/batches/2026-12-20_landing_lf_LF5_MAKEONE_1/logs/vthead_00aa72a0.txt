@@ -1,0 +1,5 @@
+00aa72a0.obj ??_7C3DMeshFileXTriangleStripChunk@@6B@ retail 0129e380 slots 1 BAD notes 0
+  0 OK 00aa72a0 ??_EC3DMeshFileXTriangleStripChunk@@UAEPAXI@Z ??_G bytes EQ (48)
+  RETAIL_LONGER next dword 00aa7280 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 9, 1 emitted (our table is short)
+GATE2 BAD

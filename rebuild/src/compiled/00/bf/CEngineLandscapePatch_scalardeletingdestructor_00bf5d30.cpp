@@ -1,5 +1,5 @@
 // CEngineLandscapePatch::`scalar deleting destructor'(unsigned int flags) -- the inlined destructor (Clear, release of the counted resource pointer at +0x40/+0x44, CMovableResource vtable) then, for flag bit 0, frees the patch through the landscape memory manager
-// Leaf: ??_G
+// Leaf: ??_GCEngineLandscapePatch@@UAEPAXI@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BF5D30, length 100 bytes; the manifest's "~CEngineLandscapePatch" label is the
 // plain destructor's name propagated onto this deleting twin.
 // Callees: CEngineLandscapePatch::Clear @ 0x00BF38F0 (right after the CEngineLandscapePatch vtable store 0x012A8200), the
@@ -57,7 +57,11 @@ class CEngineLandscapePatch : public CMovableResource { public:  // vtable 0x012
 };
 
 // VC7.1 emits the class's vtable and scalar deleting destructor in a TU that constructs it; this helper is that construction.
+// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+namespace {
 void* MakeOne()
 {
     return new CEngineLandscapePatch;
+}
 }

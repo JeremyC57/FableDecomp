@@ -1,0 +1,11 @@
+006df8c0.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+006df8c0.obj ??_7CCreatureAction_ShowToSheatheTrophy@@6B@ retail 0125f9f4 slots 1 BAD notes 0
+  0 OK 006df8c0 ??_ECCreatureAction_ShowToSheatheTrophy@@UAEPAXI@Z ??_G bytes EQ (54)
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 11, 1 emitted (our table is short)
+006df8c0.obj ??_7CCreatureAction_ShowTrophy@@6B@ retail 0125f7b4 slots 1 BAD notes 0
+  0 OK 006df7c0 ??_ECCreatureAction_ShowTrophy@@UAEPAXI@Z ??_G bytes EQ (54)
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 12, 1 emitted (our table is short)
+GATE2 BAD

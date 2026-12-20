@@ -1,0 +1,2 @@
+??_7CBufferedReader_00cab6d0@@6B@ retail vftable not found
+GATE2 BAD

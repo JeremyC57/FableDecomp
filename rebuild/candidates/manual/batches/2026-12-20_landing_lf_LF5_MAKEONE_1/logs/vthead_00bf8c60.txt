@@ -1,0 +1,5 @@
+00bf8c60.obj ??_7CMovableResource@@6B@ retail 0129b860 slots 1 BAD notes 0
+  0 OK 009d5110 ??_ECMovableResource@@UAEPAXI@Z ??_G bytes EQ (31)
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 3, 1 emitted (our table is short)
+GATE2 BAD

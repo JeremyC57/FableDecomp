@@ -1,0 +1,5 @@
+006e4690.obj ??_7CTCTalk@@6B@ retail 0125ffec slots 1 BAD notes 0
+  0 OK 006e4690 ??_ECTCTalk@@UAEPAXI@Z ??_G bytes EQ (48)
+  RETAIL_LONGER next dword 006e2cb0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 23, 1 emitted (our table is short)
+GATE2 BAD

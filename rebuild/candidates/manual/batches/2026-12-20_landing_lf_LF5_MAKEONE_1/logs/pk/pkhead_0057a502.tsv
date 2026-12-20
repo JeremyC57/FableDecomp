@@ -1,0 +1,6 @@
+# leaf ??_GCEventBase@NEntityEvents@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CEventBase@NEntityEvents@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CEventBase@NEntityEvents@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CEventCreatureCharging@NEntityEvents@@QAE@XZ
+EQ	EQ	0097c740	c	pickany	31	31	n	n	??_GCEventCreatureCharging@NEntityEvents@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	26	-	n	n	?MakeOne@@YAPAXXZ

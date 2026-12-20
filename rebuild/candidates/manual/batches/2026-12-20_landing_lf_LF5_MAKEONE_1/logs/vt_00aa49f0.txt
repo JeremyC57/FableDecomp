@@ -1,0 +1,5 @@
+00aa49f0.obj ??_7C3DAnimFileXSequenceChunk@@6B@ retail 0129e194 slots 1 BAD notes 0
+  0 OK 00aa49f0 ??_EC3DAnimFileXSequenceChunk@@UAEPAXI@Z ??_G bytes EQ (48)
+  RETAIL_LONGER next dword 00aa49d0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 9, 1 emitted (our table is short)
+GATE2 BAD

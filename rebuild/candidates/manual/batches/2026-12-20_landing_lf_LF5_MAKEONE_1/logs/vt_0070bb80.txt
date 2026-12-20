@@ -1,0 +1,10 @@
+0070bb80.obj ??_7CTCAnimationComplex@@6B@ retail 012650a4 slots 2 BAD notes 1
+  0 BAD 0070bb80 ?v00@CTCBase@@UAEXXZ want ??_GCTCAnimationComplex@@UAEPAXI@Z
+  1 BAD 00686960 ??_ECTCAnimationComplex@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (63; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 006867f0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 31, 2 emitted (our table is short)
+0070bb80.obj ??_7CTCBase@@6B@ retail 0125be0c slots 2 BAD notes 1
+  0 BAD 00687050 ?v00@CTCBase@@UAEXXZ want ??_ECTCBase@@UAEPAXI@Z;??_GCTCBase@@UAEPAXI@Z
+  1 BAD 00686960 ??_ECTCBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 006867f0 is a manifest function start
+GATE2 BAD

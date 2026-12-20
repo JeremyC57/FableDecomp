@@ -1,3 +1,4 @@
+// Leaf: ?Override_009d8180@CMulti_009d8180@@W3AEXXZ
 // [thunk] CMulti_009d8180::Override_009d8180 `adjustor{4}' -- second-base override entry: this -= 4, jump to CMulti_009d8180::Override_009d8180 @ 0x009D8180
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009D80A0, oracle length 8 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -30,7 +31,11 @@ void CMulti_009d8180::Override_009d8180()
 // The vtables (and with them the adjustor thunk) are emitted in a translation unit that
 // constructs the object; this helper is that construction, nothing more. The lander grades the
 // largest symbol carrying the method name: the 8-byte thunk, not the 1-byte empty override.
+// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+namespace {
 void* MakeOne()
 {
     return new CMulti_009d8180;
+}
 }

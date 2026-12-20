@@ -1,0 +1,8 @@
+0048d390.obj ??_7CInputProcessGameBase@@6B@ retail 0125be98 slots 1 BAD notes 0
+  0 OK 00687df0 ??_ECInputProcessGameBase@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00687a70 is a manifest function start
+0048d390.obj ??_7CInputProcessJumpingAndRolling@@6B@ retail 01238050 slots 1 BAD notes 0
+  0 OK 0048d390 ??_ECInputProcessJumpingAndRolling@@UAEPAXI@Z ??_G bytes EQ (48)
+  RETAIL_LONGER next dword 00687a70 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 6, 1 emitted (our table is short)
+GATE2 BAD

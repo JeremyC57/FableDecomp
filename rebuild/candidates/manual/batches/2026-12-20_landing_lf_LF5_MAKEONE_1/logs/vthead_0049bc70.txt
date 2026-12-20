@@ -1,0 +1,5 @@
+0049bc70.obj ??_7CBaseClassNonCopyable@@6B@ retail 0129a7c4 slots 1 BAD notes 1
+  0 BAD 0099a470 ??_ECBaseClassNonCopyable@@MAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+0049bc70.obj ??_7CGameJoystickManager@@6B@ retail 01238b54 slots 1 OK notes 0
+  0 OK 0049bc70 ??_ECGameJoystickManager@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 BAD

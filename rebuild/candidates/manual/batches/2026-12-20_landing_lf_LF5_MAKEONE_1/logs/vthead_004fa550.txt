@@ -1,0 +1,5 @@
+004fa550.obj ??_7CIDrawWorldMap@@6B@ retail 01244284 slots 1 BAD notes 1
+  0 BAD 00bfea08 ??_ECIDrawWorldMap@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 11, 1 emitted (our table is short)
+GATE2 BAD

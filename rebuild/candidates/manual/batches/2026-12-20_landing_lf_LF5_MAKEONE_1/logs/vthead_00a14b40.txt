@@ -1,0 +1,6 @@
+00a14b40.obj ??_7CAsyncLoadingMemoryPool@@6B@ retail 0129ca6c slots 2 BAD notes 1
+  0 BAD 00a14b40 ?v00@CBase_00a02db0@@UAEXXZ want ??_ECAsyncLoadingMemoryPool@@UAEPAXI@Z;??_GCAsyncLoadingMemoryPool@@UAEPAXI@Z
+  1 BAD 00a02120 ??_ECAsyncLoadingMemoryPool@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 00a03a40 is a manifest function start
+??_7CBase_00a02db0@@6B@ retail vftable not found
+GATE2 BAD

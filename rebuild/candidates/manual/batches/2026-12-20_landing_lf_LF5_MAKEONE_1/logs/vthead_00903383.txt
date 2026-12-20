@@ -1,0 +1,9 @@
+00903383.obj ??_7CAIStateGroup_HoverHornetQueen@@6B@ retail 0128d484 slots 1 BAD notes 0
+  0 OK 00903367 ??_ECAIStateGroup_HoverHornetQueen@@UAEPAXI@Z ??_G bytes EQ (28)
+  RETAIL_LONGER next dword 0095a890 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 20, 1 emitted (our table is short)
+00903383.obj ??_7CAIStateGroup_HoverMovementBase@@6B@ retail 0128a1dc slots 1 BAD notes 0
+  0 OK 008fe105 ??_ECAIStateGroup_HoverMovementBase@@MAEPAXI@Z ??_G bytes EQ (34)
+  RETAIL_LONGER next dword 0091d820 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 22, 1 emitted (our table is short)
+GATE2 BAD

@@ -1,0 +1,237 @@
+addr       parity           behav  name
+0042982f   WARN RELOC_NAME: ?Override_0042992b@CMulti_0042992b@@UAEXXZ -> 0042992b labelled 'NUISystem::CControllerDisconnect::`scalar_deleting_destructor''
+0042982f   WARN STANDIN_LEAF ?Override_0042992b@CMulti_0042992b@@W3AEXXZ (catalog _unattributed::Override_0042992b; address-only name)
+0042982f   RELOCATION_MATCH PASS   Override_0042992b
+00429837   WARN RELOC_NAME: ?Override_0042992b@CMulti_0042992b@@UAEXXZ -> 0042992b labelled 'NUISystem::CControllerDisconnect::`scalar_deleting_destructor''
+00429837   WARN STANDIN_LEAF ?Override_0042992b@CMulti_0042992b@@WBI@AEXXZ (catalog _unattributed::Override_0042992b; address-only name)
+00429837   RELOCATION_MATCH PASS   Override_0042992b
+0042983f   WARN RELOC_NAME: ?Override_004298f3@CMulti_004298f3@@UAEXXZ -> 004298f3 labelled 'NUISystem::CYesNo::`scalar_deleting_destructor''
+0042983f   WARN STANDIN_LEAF ?Override_004298f3@CMulti_004298f3@@W3AEXXZ (catalog _unattributed::Override_004298f3; address-only name)
+0042983f   RELOCATION_MATCH PASS   Override_004298f3
+00429847   WARN RELOC_NAME: ?Override_004298f3@CMulti_004298f3@@UAEXXZ -> 004298f3 labelled 'NUISystem::CYesNo::`scalar_deleting_destructor''
+00429847   WARN STANDIN_LEAF ?Override_004298f3@CMulti_004298f3@@WBI@AEXXZ (catalog _unattributed::Override_004298f3; address-only name)
+00429847   RELOCATION_MATCH PASS   Override_004298f3
+0042984f   WARN RELOC_NAME: ?Override_0042990f@CMulti_0042990f@@UAEXXZ -> 0042990f labelled 'NUISystem::COk::`scalar_deleting_destructor''
+0042984f   WARN STANDIN_LEAF ?Override_0042990f@CMulti_0042990f@@W3AEXXZ (catalog _unattributed::Override_0042990f; address-only name)
+0042984f   RELOCATION_MATCH PASS   Override_0042990f
+00429857   WARN RELOC_NAME: ?Override_0042990f@CMulti_0042990f@@UAEXXZ -> 0042990f labelled 'NUISystem::COk::`scalar_deleting_destructor''
+00429857   WARN STANDIN_LEAF ?Override_0042990f@CMulti_0042990f@@WBI@AEXXZ (catalog _unattributed::Override_0042990f; address-only name)
+00429857   RELOCATION_MATCH PASS   Override_0042990f
+0043cb60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0049cdd0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004b6aa0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0052e360   WARN STANDIN_LEAF ??_GCUIInterface@@UAEPAXI@Z (catalog CUIInterface::ScalarDeletingDestructor; names another function)
+0052e360   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+0057a502   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0067f570   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0067f710   WARN STANDIN_LEAF ??_GCPhysicalPrimitiveBase@@UAEPAXI@Z (catalog NHitLocations::CPhysicalPrimitiveSphere::`scalar deleting destructor'; names another function)
+0067f710   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0067f770   WARN STANDIN_LEAF ??_GCPhysicalPrimitiveBase@@UAEPAXI@Z (catalog NHitLocations::CPhysicalPrimitiveCylinder::`scalar deleting destructor'; names another function)
+0067f770   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0067f7b0   WARN STANDIN_LEAF ??_GCPhysicalPrimitiveBase@@UAEPAXI@Z (catalog NHitLocations::CPhysicalPrimitiveMesh::`scalar deleting destructor'; names another function)
+0067f7b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0069de00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0069e6b0   WARN RELOC_NAME: ??1CBase_0056e0e0@@QAE@XZ -> 0056e0e0 labelled 'NCameraModes::CBase::~CBase'
+0069e6b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0084fc20   WARN STANDIN_LEAF ??_GCSubComponentBase@NCameraModes@@UAEPAXI@Z (catalog CSubComponentBase::ScalarDeletingDestructor; names another function)
+0084fc20   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+008734c0   WARN RELOC_NAME: ??1CBase_0056e0e0@@QAE@XZ -> 0056e0e0 labelled 'NCameraModes::CBase::~CBase'
+008734c0   WARN STANDIN_LEAF ??_GCStringAndCageBase@@UAEPAXI@Z (catalog NCameraModes::CSACCombat::`scalar deleting destructor'; names another function)
+008734c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009a6b70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009d80a0   WARN RELOC_NAME: ?Override_009d8180@CMulti_009d8180@@UAEXXZ -> 009d8180 labelled 'CBankFileAsyncData::`scalar_deleting_destructor''
+009d80a0   WARN STANDIN_LEAF ?Override_009d8180@CMulti_009d8180@@W3AEXXZ (catalog _unattributed::Override_009d8180; address-only name)
+009d80a0   RELOCATION_MATCH PASS   Override_009d8180
+00a3e290   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a3f9c0   WARN STANDIN_LEAF ??_GCAllocator@@UAEPAXI@Z (catalog CBBBSoundAllocator::`scalar deleting destructor'; names another function)
+00a3f9c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a3f9e0   WARN STANDIN_LEAF ??_GCAllocator@@UAEPAXI@Z (catalog CBBBSoundPhysicalAllocator::`scalar deleting destructor'; names another function)
+00a3f9e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a55400   WARN RELOC_NAME: ?Override_00a555c0@CMulti_00a555c0@@UAEXXZ -> 00a555c0 labelled 'C3DAnimation2::`scalar deleting destructor''
+00a55400   WARN STANDIN_LEAF ?Override_00a555c0@CMulti_00a555c0@@WCM@AEXXZ (catalog _unattributed::Override_00a555c0; address-only name)
+00a55400   RELOCATION_MATCH PASS   Override_00a555c0
+00aa8d30   WARN STANDIN_LEAF ??_GCChunkedFileSaver@@UAEPAXI@Z (catalog CChunkedFileSaver::ScalarDeletingDestructor; names another function)
+00aa8d30   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00add0e0   WARN STANDIN_LEAF ??_GCFile@@UAEPAXI@Z (catalog CFile::ScalarDeletingDestructor; names another function)
+00add0e0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00b38cc0   WARN RELOC_NAME: ?Override_00b38d10@CMulti_00b38d10@@UAEXXZ -> 00b38d10 labelled 'CEnginePrimitiveRenderer::`scalar deleting destructor''
+00b38cc0   WARN STANDIN_LEAF ?Override_00b38d10@CMulti_00b38d10@@WCGI@AEXXZ (catalog _unattributed::Override_00b38d10; address-only name)
+00b38cc0   RELOCATION_MATCH PASS   Override_00b38d10
+00b4a480   WARN RELOC_NAME: ?Override_00b4a4a0@CMulti_00b4a4a0@@UAEXXZ -> 00b4a4a0 labelled 'CEngineLightingManager::`scalar_deleting_destructor''
+00b4a480   WARN STANDIN_LEAF ?Override_00b4a4a0@CMulti_00b4a4a0@@WM@AEXXZ (catalog _unattributed::Override_00b4a4a0; address-only name)
+00b4a480   RELOCATION_MATCH PASS   Override_00b4a4a0
+00b86510   WARN RELOC_NAME: ?Override_00b866a0@CMulti_00b866a0@@UAEXXZ -> 00b866a0 labelled 'CEngineSubPrimitiveRenderer::`scalar deleting destructor''
+00b86510   WARN STANDIN_LEAF ?Override_00b866a0@CMulti_00b866a0@@W3AEXXZ (catalog _unattributed::Override_00b866a0; address-only name)
+00b86510   RELOCATION_MATCH PASS   Override_00b866a0
+00bdaec0   WARN RELOC_NAME: ?Override_00bdaf60@CMulti_00bdaf60@@UAEXXZ -> 00bdaf60 labelled 'CEngineLandscapeMemoryManager::`scalar_deleting_destructor''
+00bdaec0   WARN STANDIN_LEAF ?Override_00bdaf60@CMulti_00bdaf60@@W3AEXXZ (catalog _unattributed::Override_00bdaf60; address-only name)
+00bdaec0   RELOCATION_MATCH PASS   Override_00bdaf60
+00c09780   WARN STANDIN_LEAF ??_GCVtable_012b1a64@@UAEPAXI@Z (catalog CVtable_012b1a64::ScalarDeletingDestructor; address-only name)
+00c09780   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c09860   WARN STANDIN_LEAF ??_GCVtable_012b1aa0@@UAEPAXI@Z (catalog CVtable_012b1aa0::ScalarDeletingDestructor; address-only name)
+00c09860   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c09890   WARN STANDIN_LEAF ??_GCVtable_012b1ab0@@UAEPAXI@Z (catalog CVtable_012b1ab0::ScalarDeletingDestructor; address-only name)
+00c09890   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c09b40   WARN STANDIN_LEAF ??_GCVtable_012b1aa8@@UAEPAXI@Z (catalog CVtable_012b1aa8::ScalarDeletingDestructor; address-only name)
+00c09b40   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c0a100   WARN STANDIN_LEAF ??_GCVtable_012b1c90@@UAEPAXI@Z (catalog CVtable_012b1c90::ScalarDeletingDestructor; address-only name)
+00c0a100   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c0e590   WARN STANDIN_LEAF ??_GCVtable_012b221c@@UAEPAXI@Z (catalog CVtable_012b221c::ScalarDeletingDestructor; address-only name)
+00c0e590   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c0f010   WARN STANDIN_LEAF ??_GCVtable_012b2238@@UAEPAXI@Z (catalog CVtable_012b2238::ScalarDeletingDestructor; address-only name)
+00c0f010   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c10740   WARN STANDIN_LEAF ??_GCVtable_012b260c@@UAEPAXI@Z (catalog CVtable_012b260c::ScalarDeletingDestructor; address-only name)
+00c10740   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c14780   WARN STANDIN_LEAF ??_GCVtable_012b27e0@@UAEPAXI@Z (catalog CVtable_012b27e0::ScalarDeletingDestructor; address-only name)
+00c14780   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c147b0   WARN STANDIN_LEAF ??_GCVtable_012b2828@@UAEPAXI@Z (catalog CVtable_012b2828::ScalarDeletingDestructor; address-only name)
+00c147b0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c15130   WARN STANDIN_LEAF ??_GCVtable_012b2834@@UAEPAXI@Z (catalog CVtable_012b2834::ScalarDeletingDestructor; address-only name)
+00c15130   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c15a50   WARN STANDIN_LEAF ??_GCVtable_012b2a40@@UAEPAXI@Z (catalog CVtable_012b2a40::ScalarDeletingDestructor; address-only name)
+00c15a50   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c17af0   WARN STANDIN_LEAF ??_GCVtable_012b2db0@@UAEPAXI@Z (catalog CVtable_012b2db0::ScalarDeletingDestructor; address-only name)
+00c17af0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c19f70   WARN STANDIN_LEAF ??_GCVtable_012b2fb8@@UAEPAXI@Z (catalog CVtable_012b2fb8::ScalarDeletingDestructor; address-only name)
+00c19f70   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c1ed90   WARN STANDIN_LEAF ??_GCVtable_012b3420@@UAEPAXI@Z (catalog CVtable_012b3420::ScalarDeletingDestructor; address-only name)
+00c1ed90   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c1ede0   WARN STANDIN_LEAF ??_GCVtable_012b3444@@UAEPAXI@Z (catalog CVtable_012b3444::ScalarDeletingDestructor; address-only name)
+00c1ede0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c21dc0   WARN STANDIN_LEAF ??_GCVtable_012b37fc@@UAEPAXI@Z (catalog CVtable_012b37fc::ScalarDeletingDestructor; address-only name)
+00c21dc0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c22e00   WARN STANDIN_LEAF ??_GCVtable_012b3804@@UAEPAXI@Z (catalog CVtable_012b3804::ScalarDeletingDestructor; address-only name)
+00c22e00   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c22e60   WARN STANDIN_LEAF ??_GCVtable_012b380c@@UAEPAXI@Z (catalog CVtable_012b380c::ScalarDeletingDestructor; address-only name)
+00c22e60   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c2ab70   WARN STANDIN_LEAF ??_GCVtable_012b4150@@UAEPAXI@Z (catalog CVtable_012b4150::ScalarDeletingDestructor; address-only name)
+00c2ab70   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c2ac00   WARN STANDIN_LEAF ??_GCVtable_012b4158@@UAEPAXI@Z (catalog CVtable_012b4158::ScalarDeletingDestructor; address-only name)
+00c2ac00   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c2ac50   WARN STANDIN_LEAF ??_GCVtable_012b4160@@UAEPAXI@Z (catalog CVtable_012b4160::ScalarDeletingDestructor; address-only name)
+00c2ac50   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c2bf10   WARN STANDIN_LEAF ??_GCVtable_012b44a8@@UAEPAXI@Z (catalog CVtable_012b44a8::ScalarDeletingDestructor; address-only name)
+00c2bf10   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c2c710   WARN STANDIN_LEAF ??_GCVtable_012b463c@@UAEPAXI@Z (catalog CVtable_012b463c::ScalarDeletingDestructor; address-only name)
+00c2c710   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c2cd70   WARN STANDIN_LEAF ??_GCVtable_012b465c@@UAEPAXI@Z (catalog CVtable_012b465c::ScalarDeletingDestructor; address-only name)
+00c2cd70   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c2f440   WARN STANDIN_LEAF ??_GCVtable_012b4964@@UAEPAXI@Z (catalog CVtable_012b4964::ScalarDeletingDestructor; address-only name)
+00c2f440   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c2f460   WARN STANDIN_LEAF ??_GCVtable_012b496c@@UAEPAXI@Z (catalog CVtable_012b496c::ScalarDeletingDestructor; address-only name)
+00c2f460   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c2f480   WARN STANDIN_LEAF ??_GCVtable_012b4974@@UAEPAXI@Z (catalog CVtable_012b4974::ScalarDeletingDestructor; address-only name)
+00c2f480   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c30a70   WARN STANDIN_LEAF ??_GCVtable_012b4c20@@UAEPAXI@Z (catalog CVtable_012b4c20::ScalarDeletingDestructor; address-only name)
+00c30a70   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c31e90   WARN STANDIN_LEAF ??_GCVtable_012b4e00@@UAEPAXI@Z (catalog CVtable_012b4e00::ScalarDeletingDestructor; address-only name)
+00c31e90   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c33000   WARN STANDIN_LEAF ??_GCVtable_012b4f38@@UAEPAXI@Z (catalog CVtable_012b4f38::ScalarDeletingDestructor; address-only name)
+00c33000   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c34710   WARN RELOC_NAME: ??1CBase_00c426e0@@QAE@XZ -> 00c426e0 labelled 'CVtable_012b4f9c::Close'
+00c34710   WARN STANDIN_LEAF ??_GCVtable_012b4f9c@@UAEPAXI@Z (catalog CVtable_012b4f9c::ScalarDeletingDestructor; address-only name)
+00c34710   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c36700   WARN STANDIN_LEAF ??_GCVtable_012b50c4@@UAEPAXI@Z (catalog CVtable_012b50c4::ScalarDeletingDestructor; address-only name)
+00c36700   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c37ef0   WARN STANDIN_LEAF ??_GCVtable_012b527c@@UAEPAXI@Z (catalog CVtable_012b527c::ScalarDeletingDestructor; address-only name)
+00c37ef0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c383b0   WARN STANDIN_LEAF ??_GCVtable_012b53a0@@UAEPAXI@Z (catalog CVtable_012b53a0::ScalarDeletingDestructor; address-only name)
+00c383b0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c450d0   WARN STANDIN_LEAF ??_GCVtable_012b7bac@@UAEPAXI@Z (catalog CVtable_012b7bac::ScalarDeletingDestructor; address-only name)
+00c450d0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c46520   WARN STANDIN_LEAF ??_GCVtable_012b7d50@@UAEPAXI@Z (catalog CVtable_012b7d50::ScalarDeletingDestructor; address-only name)
+00c46520   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c47540   WARN STANDIN_LEAF ??_GCVtable_012b7e40@@UAEPAXI@Z (catalog CVtable_012b7e40::ScalarDeletingDestructor; address-only name)
+00c47540   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c47590   WARN STANDIN_LEAF ??_GCVtable_012b7e48@@UAEPAXI@Z (catalog CVtable_012b7e48::ScalarDeletingDestructor; address-only name)
+00c47590   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c493f0   WARN STANDIN_LEAF ??_GCVtable_012b80ac@@UAEPAXI@Z (catalog CVtable_012b80ac::ScalarDeletingDestructor; address-only name)
+00c493f0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c53ae0   WARN STANDIN_LEAF ??_GCVtable_012b89c4@@UAEPAXI@Z (catalog CVtable_012b89c4::ScalarDeletingDestructor; address-only name)
+00c53ae0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c595a0   WARN STANDIN_LEAF ??_GCVtable_012b8f64@@UAEPAXI@Z (catalog CVtable_012b8f64::ScalarDeletingDestructor; address-only name)
+00c595a0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c73e70   WARN STANDIN_LEAF ??_GCVtable_012beffc@@UAEPAXI@Z (catalog CVtable_012beffc::ScalarDeletingDestructor; address-only name)
+00c73e70   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00cab6d0   WARN RELOC_NAME: ?FreeBuffer@CBufferedReader_00cab6d0@@QAEXPAX@Z -> 00cb1f20 labelled '_unattributed::FreeComRecord_00cb1f20'
+00cab6d0   WARN VENDOR_PROOF_MISMATCH tree dxsdk/dxsdk-sum2004 of strmbase-dxsdk-sum2004 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00cab6d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00cdbd70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 76
+  0042982f RELOCATION_MATCH _unattributed::?Override_0042992b@CMulti_0042992b@@W3AEXXZ
+  00429837 RELOCATION_MATCH _unattributed::?Override_0042992b@CMulti_0042992b@@WBI@AEXXZ
+  0042983f RELOCATION_MATCH _unattributed::?Override_004298f3@CMulti_004298f3@@W3AEXXZ
+  00429847 RELOCATION_MATCH _unattributed::?Override_004298f3@CMulti_004298f3@@WBI@AEXXZ
+  0042984f RELOCATION_MATCH _unattributed::?Override_0042990f@CMulti_0042990f@@W3AEXXZ
+  00429857 RELOCATION_MATCH _unattributed::?Override_0042990f@CMulti_0042990f@@WBI@AEXXZ
+  0043cb60 RELOCATION_MATCH CTBaseSingletonNoDefaultAlloc<CPlayerGui>::??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z
+  0049cdd0 RELOCATION_MATCH CNavigatorManagerExternalInterface::??_GCNavigatorManagerExternalInterface@@UAEPAXI@Z
+  004b6aa0 RELOCATION_MATCH CTBaseSingletonNoDefaultAlloc<CQuestManager>::??_G?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAEPAXI@Z
+  0052e360 RELOCATION_MATCH CUIInterface::??_GCUIInterface@@UAEPAXI@Z
+  0057a502 RELOCATION_MATCH NEntityEvents::CEventBase::??_GCEventBase@NEntityEvents@@UAEPAXI@Z
+  0067f570 RELOCATION_MATCH NHitLocations::CPhysicalPrimitiveBase::??_GCPhysicalPrimitiveBase@@UAEPAXI@Z
+  0067f710 RELOCATION_MATCH NHitLocations::CPhysicalPrimitiveSphere::??_GCPhysicalPrimitiveBase@@UAEPAXI@Z
+  0067f770 RELOCATION_MATCH NHitLocations::CPhysicalPrimitiveCylinder::??_GCPhysicalPrimitiveBase@@UAEPAXI@Z
+  0067f7b0 RELOCATION_MATCH NHitLocations::CPhysicalPrimitiveMesh::??_GCPhysicalPrimitiveBase@@UAEPAXI@Z
+  0069de00 RELOCATION_MATCH NCameraModes::CStringAndCageBase::??_GCStringAndCageBase@NCameraModes@@UAEPAXI@Z
+  0069e6b0 RELOCATION_MATCH NCameraModes::CStringAndCage::??_GCStringAndCageBase@@UAEPAXI@Z
+  0084fc20 RELOCATION_MATCH CSubComponentBase::??_GCSubComponentBase@NCameraModes@@UAEPAXI@Z
+  008734c0 RELOCATION_MATCH NCameraModes::CSACCombat::??_GCStringAndCageBase@@UAEPAXI@Z
+  009a6b70 RELOCATION_MATCH CTBaseSingletonNoDefaultAlloc<CDriveManager>::??_G?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z
+  009d80a0 RELOCATION_MATCH _unattributed::?Override_009d8180@CMulti_009d8180@@W3AEXXZ
+  00a3e290 RELOCATION_MATCH LHA::CAllocator::??_GCAllocator@@UAEPAXI@Z
+  00a3f9c0 RELOCATION_MATCH CBBBSoundAllocator::??_GCAllocator@@UAEPAXI@Z
+  00a3f9e0 RELOCATION_MATCH CBBBSoundPhysicalAllocator::??_GCAllocator@@UAEPAXI@Z
+  00a55400 RELOCATION_MATCH _unattributed::?Override_00a555c0@CMulti_00a555c0@@WCM@AEXXZ
+  00aa8d30 RELOCATION_MATCH CChunkedFileSaver::??_GCChunkedFileSaver@@UAEPAXI@Z
+  00add0e0 RELOCATION_MATCH CFile::??_GCFile@@UAEPAXI@Z
+  00b38cc0 RELOCATION_MATCH _unattributed::?Override_00b38d10@CMulti_00b38d10@@WCGI@AEXXZ
+  00b4a480 RELOCATION_MATCH _unattributed::?Override_00b4a4a0@CMulti_00b4a4a0@@WM@AEXXZ
+  00b86510 RELOCATION_MATCH _unattributed::?Override_00b866a0@CMulti_00b866a0@@W3AEXXZ
+  00bdaec0 RELOCATION_MATCH _unattributed::?Override_00bdaf60@CMulti_00bdaf60@@W3AEXXZ
+  00c09780 RELOCATION_MATCH CVtable_012b1a64::??_GCVtable_012b1a64@@UAEPAXI@Z
+  00c09860 RELOCATION_MATCH CVtable_012b1aa0::??_GCVtable_012b1aa0@@UAEPAXI@Z
+  00c09890 RELOCATION_MATCH CVtable_012b1ab0::??_GCVtable_012b1ab0@@UAEPAXI@Z
+  00c09b40 RELOCATION_MATCH CVtable_012b1aa8::??_GCVtable_012b1aa8@@UAEPAXI@Z
+  00c0a100 RELOCATION_MATCH CVtable_012b1c90::??_GCVtable_012b1c90@@UAEPAXI@Z
+  00c0e590 RELOCATION_MATCH CVtable_012b221c::??_GCVtable_012b221c@@UAEPAXI@Z
+  00c0f010 RELOCATION_MATCH CVtable_012b2238::??_GCVtable_012b2238@@UAEPAXI@Z
+  00c10740 RELOCATION_MATCH CVtable_012b260c::??_GCVtable_012b260c@@UAEPAXI@Z
+  00c14780 RELOCATION_MATCH CVtable_012b27e0::??_GCVtable_012b27e0@@UAEPAXI@Z
+  00c147b0 RELOCATION_MATCH CVtable_012b2828::??_GCVtable_012b2828@@UAEPAXI@Z
+  00c15130 RELOCATION_MATCH CVtable_012b2834::??_GCVtable_012b2834@@UAEPAXI@Z
+  00c15a50 RELOCATION_MATCH CVtable_012b2a40::??_GCVtable_012b2a40@@UAEPAXI@Z
+  00c17af0 RELOCATION_MATCH CVtable_012b2db0::??_GCVtable_012b2db0@@UAEPAXI@Z
+  00c19f70 RELOCATION_MATCH CVtable_012b2fb8::??_GCVtable_012b2fb8@@UAEPAXI@Z
+  00c1ed90 RELOCATION_MATCH CVtable_012b3420::??_GCVtable_012b3420@@UAEPAXI@Z
+  00c1ede0 RELOCATION_MATCH CVtable_012b3444::??_GCVtable_012b3444@@UAEPAXI@Z
+  00c21dc0 RELOCATION_MATCH CVtable_012b37fc::??_GCVtable_012b37fc@@UAEPAXI@Z
+  00c22e00 RELOCATION_MATCH CVtable_012b3804::??_GCVtable_012b3804@@UAEPAXI@Z
+  00c22e60 RELOCATION_MATCH CVtable_012b380c::??_GCVtable_012b380c@@UAEPAXI@Z
+  00c2ab70 RELOCATION_MATCH CVtable_012b4150::??_GCVtable_012b4150@@UAEPAXI@Z
+  00c2ac00 RELOCATION_MATCH CVtable_012b4158::??_GCVtable_012b4158@@UAEPAXI@Z
+  00c2ac50 RELOCATION_MATCH CVtable_012b4160::??_GCVtable_012b4160@@UAEPAXI@Z
+  00c2bf10 RELOCATION_MATCH CVtable_012b44a8::??_GCVtable_012b44a8@@UAEPAXI@Z
+  00c2c710 RELOCATION_MATCH CVtable_012b463c::??_GCVtable_012b463c@@UAEPAXI@Z
+  00c2cd70 RELOCATION_MATCH CVtable_012b465c::??_GCVtable_012b465c@@UAEPAXI@Z
+  00c2f440 RELOCATION_MATCH CVtable_012b4964::??_GCVtable_012b4964@@UAEPAXI@Z
+  00c2f460 RELOCATION_MATCH CVtable_012b496c::??_GCVtable_012b496c@@UAEPAXI@Z
+  00c2f480 RELOCATION_MATCH CVtable_012b4974::??_GCVtable_012b4974@@UAEPAXI@Z
+  00c30a70 RELOCATION_MATCH CVtable_012b4c20::??_GCVtable_012b4c20@@UAEPAXI@Z
+  00c31e90 RELOCATION_MATCH CVtable_012b4e00::??_GCVtable_012b4e00@@UAEPAXI@Z
+  00c33000 RELOCATION_MATCH CVtable_012b4f38::??_GCVtable_012b4f38@@UAEPAXI@Z
+  00c34710 RELOCATION_MATCH CVtable_012b4f9c::??_GCVtable_012b4f9c@@UAEPAXI@Z
+  00c36700 RELOCATION_MATCH CVtable_012b50c4::??_GCVtable_012b50c4@@UAEPAXI@Z
+  00c37ef0 RELOCATION_MATCH CVtable_012b527c::??_GCVtable_012b527c@@UAEPAXI@Z
+  00c383b0 RELOCATION_MATCH CVtable_012b53a0::??_GCVtable_012b53a0@@UAEPAXI@Z
+  00c450d0 RELOCATION_MATCH CVtable_012b7bac::??_GCVtable_012b7bac@@UAEPAXI@Z
+  00c46520 RELOCATION_MATCH CVtable_012b7d50::??_GCVtable_012b7d50@@UAEPAXI@Z
+  00c47540 RELOCATION_MATCH CVtable_012b7e40::??_GCVtable_012b7e40@@UAEPAXI@Z
+  00c47590 RELOCATION_MATCH CVtable_012b7e48::??_GCVtable_012b7e48@@UAEPAXI@Z
+  00c493f0 RELOCATION_MATCH CVtable_012b80ac::??_GCVtable_012b80ac@@UAEPAXI@Z
+  00c53ae0 RELOCATION_MATCH CVtable_012b89c4::??_GCVtable_012b89c4@@UAEPAXI@Z
+  00c595a0 RELOCATION_MATCH CVtable_012b8f64::??_GCVtable_012b8f64@@UAEPAXI@Z
+  00c73e70 RELOCATION_MATCH CVtable_012beffc::??_GCVtable_012beffc@@UAEPAXI@Z
+  00cab6d0 RELOCATION_MATCH CBufferedReader_00cab6d0::??_GCBufferedReader_00cab6d0@@UAEPAXI@Z
+  00cdbd70 RELOCATION_MATCH NScript::CQ_SunnyvaleMasterData::??_GCQ_SunnyvaleMasterData@NScript@@UAEPAXI@Z

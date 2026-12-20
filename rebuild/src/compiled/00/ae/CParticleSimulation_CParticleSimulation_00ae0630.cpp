@@ -1,3 +1,4 @@
+// Leaf: ??1CParticleSimulation@@UAE@XZ
 // CParticleSimulation::~CParticleSimulation() -- resets the simulation (@ 0x00ADF1E0), releases the counted resource pointer at +4/+8 (object, count block), then the inlined empty CMovableResource destructor leaves its vtable
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AE0630, length 71 bytes (80 with padding); the scalar deleting destructor @ 0x00AE6070 inlines this body.
 // Callees: CParticleSimulation::Clear @ 0x00ADF1E0 (on `this`, right after the vtable store), the count block's destroy function at +4 (`__fastcall` with the
@@ -46,7 +47,11 @@ CParticleSimulation::~CParticleSimulation()
 }
 
 // VC7.1 emits the class's vtable and scalar deleting destructor in a translation unit that constructs it; this helper is that construction, nothing more.
+// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+namespace {
 void* MakeOne()
 {
     return new CParticleSimulation;
+}
 }

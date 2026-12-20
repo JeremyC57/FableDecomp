@@ -1,0 +1,10 @@
+# leaf ??_GCVillageTaskSecuritySweep@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CVillageTaskBase@@UAE@XZ
+NOHOME_EQ	NOHOME_EQ	006582df	nohome	pickany	34	34	n	y	??_GCVillageTaskBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	11	-	n	n	?KillOne@@YAXPAVCVillageTaskSecuritySweep@@@Z
+EQ	EQ	0048a400	c	pickany	18	18	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@XZ
+NOHOME_NEQ	NOHOME_NEQ	0048a4f0	nohome	pickany	28	30	n	n	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??0CVillageTaskSecuritySweep@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	22	-	n	n	?MakeOne@@YAPAXXZ

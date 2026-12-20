@@ -96,9 +96,13 @@ public:
     float FireDamagePeriod;                              // +0x34
     CFireEffectCreationSet EffectCreationSet;            // +0x38
 };
+// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+namespace {
 void* MakeOne()
 {
     return new CFlammableDef;
+}
 }
 void KillDefBase(CDefClassBase* p) { p->CDefClassBase::~CDefClassBase(); }
 void KillSubDef(CSubDefClassBase* p) { p->CSubDefClassBase::~CSubDefClassBase(); }

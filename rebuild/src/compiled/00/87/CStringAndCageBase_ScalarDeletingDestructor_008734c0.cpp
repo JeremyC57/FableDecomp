@@ -1,5 +1,5 @@
 // CStringAndCageBase::`scalar deleting destructor'(unsigned int) -- empty virtual destructor over CBase_0056e0e0::~CBase_0056e0e0, this copy from one translation unit
-// Leaf: ScalarDeletingDestructor
+// Leaf: ??_GCStringAndCageBase@@UAEPAXI@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008734C0, oracle length 36 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -21,7 +21,11 @@ struct CStringAndCageBase : CBase_0056e0e0 {
 
 // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
 // unit that constructs the object; this helper is that construction, nothing more.
+// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+namespace {
 void* MakeOne()
 {
     return new CStringAndCageBase;
+}
 }
