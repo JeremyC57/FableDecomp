@@ -1,0 +1,5 @@
+address	new_symbol	basis	evidence	lane
+00a51190	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z	pdb	FableWin.pdb 0x032302B0 (one PDB set)	C
+00a511a0	?DeleteData@?$CCountedPointer@VC3DAnimationSequenceData@@@@SIXPAX@Z	pdb	FableWin.pdb 0x032302E0 (one PDB set)	C
+00a52ce0	?Reset@?$CCountedPointer@VC3DAnimationSequence@@@@QAEXPAVC3DAnimationSequence@@@Z	pdb	FableWin.pdb 0x0322CDB0 (one PDB set)	C
+00a52d90	?Reset@?$CCountedPointer@VC3DAnimationSequenceData@@@@QAEXPAVC3DAnimationSequenceData@@@Z	pdb	FableWin.pdb 0x0322CFB0 (one PDB set)	C

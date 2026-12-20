@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?Destroy_00a51190@@YIXPAX@Z	00a51190	00a52ce0	respell_batch LF6_ANIMSEQ_1: every binder of this spelling is respelt (00a52ce0)
+delete	?Destroy_00a511a0@@YIXPAX@Z	00a511a0	00a52d90	respell_batch LF6_ANIMSEQ_1: every binder of this spelling is respelt (00a52d90)
+add	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z	00a51190	00a51190	respell_batch LF6_ANIMSEQ_1: the PDB spelling, bound by 00a51190
+add	?DeleteData@?$CCountedPointer@VC3DAnimationSequenceData@@@@SIXPAX@Z	00a511a0	00a511a0	respell_batch LF6_ANIMSEQ_1: the PDB spelling, bound by 00a511a0
