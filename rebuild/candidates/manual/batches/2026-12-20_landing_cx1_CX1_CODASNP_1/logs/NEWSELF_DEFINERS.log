@@ -1,0 +1,7 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 198 landed candidate objects
+orphan check: symbol cache 192 hits, 6 compiled ($S/orphan_cache)
+  ?CanPlayBuffer@CCodaSource@@AAE_NPAVCSalBuffer@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CanPlayRemote@CCodaSource@@AAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetNotPlaying@CCodaSource@@AAEXXZ: 0 landed objects define or reference it, 0 not cleared

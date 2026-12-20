@@ -31733,3 +31733,7 @@ address	symbol	status	leaf_given
 00c3ec20	?CreateHw3DVoice@CSalPlatform@@MAEPAVCSalVoice@@XZ	RELOCATION_MATCH	?CreateHw3DVoice@CSalPlatform@@MAEPAVCSalVoice@@XZ
 00c3f360	??_GCSalPlatform@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSalPlatform@@UAEPAXI@Z
 00c4d000	??0CSalContext@@IAE@XZ	RELOCATION_MATCH	??0CSalContext@@IAE@XZ
+00c43530	?CanPlayRemote@CCodaSource@@AAE_NXZ	RELOCATION_MATCH	?CanPlayRemote@CCodaSource@@AAE_NXZ
+00c43d30	?CanPlayBuffer@CCodaSource@@AAE_NPAVCSalBuffer@@@Z	RELOCATION_MATCH	?CanPlayBuffer@CCodaSource@@AAE_NPAVCSalBuffer@@@Z
+00c436c0	?SetNotPlaying@CCodaSource@@AAEXXZ	RELOCATION_MATCH	?SetNotPlaying@CCodaSource@@AAEXXZ
+00c43e20	?SetBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@@Z	RELOCATION_MATCH	?SetBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@@Z

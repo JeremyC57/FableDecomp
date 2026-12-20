@@ -1,0 +1,4 @@
+?CanPlayBuffer@CCodaSource@@AAE_NPAVCSalBuffer@@@Z
+?CanPlayRemote@CCodaSource@@AAE_NXZ
+?SetBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@@Z
+?SetNotPlaying@CCodaSource@@AAEXXZ

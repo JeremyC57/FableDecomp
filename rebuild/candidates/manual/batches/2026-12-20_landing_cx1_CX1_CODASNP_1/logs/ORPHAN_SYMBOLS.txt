@@ -1,0 +1,6 @@
+?AddRef@CSoundBuffer@@QAE_NXZ	00c3c5d0
+?CanUseBuffer@CAudioObject@@QAE_NPAUCSoundBuffer@@@Z	00c43d30
+?CreateHardwareBuffer@CSoundBuffer@@QAEJXZ	00c3c750
+?Release@CSoundBuffer@@QAEXXZ	00c3c5f0
+?Reset@CAudioObject@@QAEXXZ	00c436c0
+?gErrorState@@3UCErrorState@@A	0143bb58

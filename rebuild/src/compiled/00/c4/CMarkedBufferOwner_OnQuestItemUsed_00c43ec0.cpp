@@ -1,53 +1,55 @@
-// CCodaSource::CreateQueue(unsigned int nBuffers, callback, unsigned int nData) -- release any existing queue, set the source not playing, drop its current buffer (detaching the voice when it asks to be released), create the +0x54 buffer queue for nBuffers buffers, re-attach the voice, then store the queue callback and its data
+// CCodaSource::CreateQueue(unsigned int nBuffers, callback, unsigned int nData) -- release any existing queue, stop the source, drop its current buffer (releasing a voice that refuses to rebind), create the +0x54 buffer queue for nBuffers buffers, rebind the voice, then store the queue callback and its data
 // Leaf: ?CreateQueue@CCodaSource@@QAE_NIP6GXPAXPBU_CQUEUEDESC@@I@ZI@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C43EC0, 179 bytes, thiscall `ret 0Ch`, returns bool.
 // Identity (CX1_CODASRCQ_1): GameCODA SDK 2.10 CODAApi.lib CodaSource.obj ?CreateQueue@CCodaSource@@QAE_NIP6GXPAXPBU_CQUEUEDESC@@I@ZI@Z
-//   (183 bytes) has the same structure and call sequence (ReleaseQueue, SetNotPlaying, the buffer's DecRefCount, CODA.SetError,
-//   CCodaBufferQueue::Create, CCodaBufferQueue::Release), but the bytes differ (native fork, like CCodaBufferQueue::RemoveBuffer):
-//   SDK name, descriptive_names line "structure matches SDK, bytes differ (native fork)". Its only caller is the API forwarder
-//   0x00C359E0 (respelt in this kit). Was the made-up CMarkedBufferOwner::AllocateMarks (manifest label
-//   CExclusiveAssert::OnQuestItemUsed propagated).
-// Callees: ReleaseQueue 0x00C43810 (this kit; was bound as ?Shutdown@CMarkedBufferOwner@@QAEXXZ), 0x00C436C0 (SetNotPlaying;
-//   this row's landed spelling ?Cleanup@CMarkedBufferOwner@@QAEXXZ kept), the buffer's CCodaRefCounter::DecRefCount 0x00C3C5F0 (GameCODA SDK name, CX1_CODAREF_1; was the stand-in
-//   ?Release@CReferenceLease@@QAEXXZ), the voice's vftable
-//   slot 3 (detach), the voice manager release 0x00C4D070 on 0x0143BB5C, the queue's Create 0x00C44360 / Release 0x00C44550
-//   (CCodaBufferQueue::Create / Release since CX1_CODAQ_1, friend CCodaSource), CCodaContext::SetError 0x00C3D090 on 0x0143BB58.
-//   Every callee other than ReleaseQueue keeps this row's landed spelling through stand-in casts until its own kit.
-// Model: engine/CCodaSource.h with the add-only opt-in FABLE_RETAIL_CCODASOURCE_QUEUE_API (m_pVoice +0x50, m_Queue +0x54,
-//   m_pBuffer +0x78, m_pfnQueueCallback +0xD4, m_QueueData +0xD8).
+//   (183 bytes) has the same structure and call sequence, but the bytes differ (native fork): SDK name, descriptive_names line.
+// Binder retype (CX1_CODASNP_1, no casts): SetNotPlaying 0x00C436C0 (was the cast to ?Cleanup@CMarkedBufferOwner@@QAEXXZ), the voice's
+//   SetBuffer (CSalVoice slot 3; was a row-local CResourceLink view), CSalContext::ReleaseVoice 0x00C4D070 on CODA.GetSal() (was
+//   ?Release@CResourceManager), CCodaContext::SetError 0x00C3D090 on CODA.
+// Data: CODA (0x0143BB58; was ?gErrorState@@3UCErrorState@@A, same address); CODA.GetSal() loads CODA + 4 (0x0143BB5C) in place of the
+//   alias spelling ?gResourceManager@@3PAUCResourceManager@@A: spelling and addend change together (DATA_ADDEND.tsv; staged as a replace
+//   owner, proven by gate step 7d).
+// Model: engine/CCodaSource.h (m_pVoice +0x50, m_Queue +0x54, m_pBuffer +0x78, m_pfnQueueCallback +0xD4, m_QueueData +0xD8).
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_CSALVOICE_RETAIL_SLOT_ORDER
+#define FABLE_RETAIL_CSALVOICE_PURE_SLOTS
+#define FABLE_RETAIL_CSALCONTEXT_VOICES
 #define FABLE_RETAIL_CCODASOURCE_QUEUE_API
 #define FABLE_RETAIL_CCODABUFFERQUEUE_SDK
-#include "engine/CCodaSource.h"
+#define FABLE_RETAIL_CCODASOURCE_SETNOTPLAYING
 #define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
 #define FABLE_RETAIL_CSALSW_UPDATE_PASS30
 #define FABLE_RETAIL_CCODAREFCOUNTER_OBJECT
-#include "engine/CSalBuffer.h"     // CCodaRefCounter::DecRefCount / IncRefCount (CX1_CODAREF_1)
+#include "engine/CCodaSource.h"
+#include "engine/CSalBuffer.h"
+#include "engine/CSalPlatform.h"
+#include "engine/CSalVoice.h"
 
-struct CMarkedBufferOwner;
-struct CResourceLink {                          // the voice's native vftable view (tables 0x012B5C10 / 5C60 / 5CD0)
- virtual ~CResourceLink();
- virtual long AttachOwner(CMarkedBufferOwner*);
- virtual void Stop();
- virtual long DetachOwner(CMarkedBufferOwner*); // slot 3, owner argument and status return audited at both call sites
-};
-struct CResourceManager {void Release(CResourceLink*);}; //00c4d070
-extern CResourceManager* gResourceManager; //0143bb5c
-class CCodaContext { public:
-    void SetError(int a0);   // 0x00C3D090 (Ego_r.pdb ?SetError@CCodaContext@@QAEXH@Z)
-};
-struct CErrorState {};extern CErrorState gErrorState;//0143bb58
-struct CMarkedBufferOwner {                     // landed stand-in spelling of 0x00C436C0 (CCodaSource::SetNotPlaying)
- void Cleanup(); //00c436c0
-};
-
-bool CCodaSource::CreateQueue(unsigned int nBuffers, void (FABLE_STDCALL *pfnCallback)(void*, const _CQUEUEDESC*, unsigned int), unsigned int nData){
- CMarkedBufferOwner* owner=reinterpret_cast<CMarkedBufferOwner*>(this);
- if(m_Queue.m_nBuffers)ReleaseQueue();
- owner->Cleanup();
- if(m_pBuffer){m_pBuffer->DecRefCount();m_pBuffer=0;
-  if(m_pVoice&&reinterpret_cast<CResourceLink*>(m_pVoice)->DetachOwner(owner)){gResourceManager->Release(reinterpret_cast<CResourceLink*>(m_pVoice));m_pVoice=0;}
- }
- if(!m_Queue.Create(nBuffers))return false;
- if(m_pVoice){long error=reinterpret_cast<CResourceLink*>(m_pVoice)->DetachOwner(owner);if(error){m_Queue.Release();((CCodaContext*)&gErrorState)->SetError(error);return false;}}
- m_pfnQueueCallback=pfnCallback;m_QueueData=nData;return true;
+bool CCodaSource::CreateQueue(unsigned int nBuffers, void (FABLE_STDCALL *pfnCallback)(void*, const _CQUEUEDESC*, unsigned int), unsigned int nData)
+{
+    if (m_Queue.m_nBuffers)
+        ReleaseQueue();
+    SetNotPlaying();
+    if (m_pBuffer) {
+        m_pBuffer->DecRefCount();
+        m_pBuffer = 0;
+        if (m_pVoice && m_pVoice->SetBuffer(this)) {
+            CODA.GetSal().ReleaseVoice(m_pVoice);
+            m_pVoice = 0;
+        }
+    }
+    if (!m_Queue.Create(nBuffers))
+        return false;
+    if (m_pVoice) {
+        int error = m_pVoice->SetBuffer(this);
+        if (error) {
+            m_Queue.Release();
+            CODA.SetError(error);
+            return false;
+        }
+    }
+    m_pfnQueueCallback = pfnCallback;
+    m_QueueData = nData;
+    return true;
 }

@@ -1,0 +1,1 @@
+00c43d30.obj : error LNK2005: "public: bool __thiscall CAudioObject::CanUseHardwareVoice(void)" (?CanUseHardwareVoice@CAudioObject@@QAE_NXZ) already defined in 00c43530.obj

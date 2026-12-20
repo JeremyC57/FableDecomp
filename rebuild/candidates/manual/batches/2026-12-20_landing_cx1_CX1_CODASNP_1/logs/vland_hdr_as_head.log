@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00c43d30   WARN RELOC_NAME: ?GetDesc@CSalBufferBase@@QBEABU_CBUFFERDESC@@XZ -> 00c3c4a0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+00c43d30   RELOCATION_MATCH PASS   CanPlayBuffer
+00c43f80   WARN RELOC_NAME: ?Use@CSalBuffer@@QAEHXZ -> 00c3c750 labelled 'CSoundBuffer_00c3c750::CreateHardwareBuffer'
+00c43f80   WARN RELOC_NAME: ?AddBuffer@CCodaBufferQueue@@AAE_NPAVCSalBuffer@@_J@Z -> 00c44460 labelled 'CircularQueue::Enqueue'
+00c43f80   RELOCATION_MATCH PASS   QueueBuffer
+00c43530   RELOCATION_MATCH PASS   CanPlayRemote
+
+WINS: 3
+  00c43d30 RELOCATION_MATCH CAudioObject::?CanPlayBuffer@CCodaSource@@AAE_NPAVCSalBuffer@@@Z
+  00c43f80 RELOCATION_MATCH CAudioObject::?QueueBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@_J@Z
+  00c43530 RELOCATION_MATCH CAudioObject::?CanPlayRemote@CCodaSource@@AAE_NXZ

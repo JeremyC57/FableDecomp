@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	00c3c5d0	split_unknown	->	agree_descriptive	1	?IncRefCount@CCodaRefCounter@@QAE_NXZ
+MOVE	00c3c5f0	split_unknown	->	agree_descriptive	1	?DecRefCount@CCodaRefCounter@@QAEXXZ
+MOVE	00c43d30	agree_unverified	->	agree_descriptive	1	?CanPlayBuffer@CCodaSource@@AAE_NPAVCSalBuffer@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

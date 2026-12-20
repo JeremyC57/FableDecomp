@@ -2,42 +2,35 @@
 // Leaf: ?QueueBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@_J@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C43F80, 71 bytes (+ int3 padding), __thiscall `ret 0Ch`, returns bool.
 // Identity (CX1_CODASRCQ_1): GameCODA SDK 2.10 CODAApi.lib CodaSource.obj ?QueueBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@_J@Z is
-//   71 bytes and byte-identical to retail with its relocations masked (CanPlayBuffer, CSalBuffer::Use, CODA.SetError,
-//   CCodaBufferQueue::AddBuffer at the same offsets). One source (the SDK; no PDB name set has GameCODA classes):
-//   descriptive_names line. Was the libpk light name CAudioObject::PlaySource(CSoundBuffer*, unsigned __int64); its only caller
-//   is the API forwarder _CODA_SourceQueueBuffer@16 0x00C35A10 (respelt in this kit).
-// Callees: 0x00C43D30 (the SDK's private CCodaSource::CanPlayBuffer; landed ?CanUseBuffer@CAudioObject@@QAE_NPAUCSoundBuffer@@@Z),
-//   0x00C3C750 (CSalBuffer::Use in the SDK; landed caller spelling ?CreateHardwareBuffer@CSoundBuffer@@QAEJXZ), CCodaContext::SetError
-//   0x00C3D090 on the context 0x0143BB58, the +0x54 queue's CCodaBufferQueue::AddBuffer 0x00C44460 (CX1_CODAQ_1, friend
-//   CCodaSource). Every callee keeps its landed spelling through stand-in casts until its own kit.
-// Model: engine/CCodaSource.h with the add-only opt-in FABLE_RETAIL_CCODASOURCE_QUEUE_API.
+//   71 bytes and byte-identical to retail with its relocations masked. One source (the SDK; no PDB name set has GameCODA classes):
+//   descriptive_names line.
+// Binder retype (CX1_CODASNP_1, no casts): CanPlayBuffer 0x00C43D30 (was the cast to ?CanUseBuffer@CAudioObject), CSalBuffer::Use
+//   0x00C3C750 (SDK spelling ?Use@CSalBuffer@@QAEHXZ, was the cast to the unresolved ?CreateHardwareBuffer@CSoundBuffer@@QAEJXZ; the
+//   address's own self respell is the next kit), CCodaContext::SetError 0x00C3D090 on CODA (was ?g_audioSystem, same address), the +0x54
+//   queue's CCodaBufferQueue::AddBuffer 0x00C44460.
+// Model: engine/CCodaSource.h opt-ins FABLE_RETAIL_CCODASOURCE_QUEUE_API / FABLE_RETAIL_CCODASOURCE_SETNOTPLAYING, engine/CSalBuffer.h.
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_CSALVOICE_RETAIL_SLOT_ORDER
+#define FABLE_RETAIL_CSALVOICE_PURE_SLOTS
+#define FABLE_RETAIL_CSALCONTEXT_VOICES
 #define FABLE_RETAIL_CCODASOURCE_QUEUE_API
 #define FABLE_RETAIL_CCODABUFFERQUEUE_SDK
+#define FABLE_RETAIL_CCODASOURCE_SETNOTPLAYING
+#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
+#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+#define FABLE_RETAIL_CCODAREFCOUNTER_OBJECT
+#define FABLE_RETAIL_CSALBUFFER_USE_PORT30
 #include "engine/CCodaSource.h"
-
-struct CSoundBuffer {                           // landed stand-in spelling of the buffer (CSalBuffer)
-    long CreateHardwareBuffer();                // 0x00C3C750
-};
-
-class CCodaContext { public:
-    void SetError(int a0);   // 0x00C3D090 (Ego_r.pdb ?SetError@CCodaContext@@QAEXH@Z)
-};
-class CAudioSystem {
-};
-extern CAudioSystem g_audioSystem;              // 0x0143BB58
-
-class CAudioObject {                            // landed stand-in spelling of 0x00C43D30 (CCodaSource::CanPlayBuffer)
-public:
-    bool CanUseBuffer(CSoundBuffer* buffer);    // 0x00C43D30
-};
+#include "engine/CSalBuffer.h"
+#include "engine/CSalPlatform.h"
 
 bool CCodaSource::QueueBuffer(CSalBuffer* pBuffer, CREFTIME rtPlay)
 {
-    CSoundBuffer* buffer = reinterpret_cast<CSoundBuffer*>(pBuffer);
-    if (reinterpret_cast<CAudioObject*>(this)->CanUseBuffer(buffer)) {
-        long hr = buffer->CreateHardwareBuffer();
-        if (hr < 0) {
-            ((CCodaContext*)&g_audioSystem)->SetError(hr);
+    if (CanPlayBuffer(pBuffer)) {
+        int result = pBuffer->Use();
+        if (result < 0) {
+            CODA.SetError(result);
             return false;
         }
         return m_Queue.AddBuffer(pBuffer, rtPlay);

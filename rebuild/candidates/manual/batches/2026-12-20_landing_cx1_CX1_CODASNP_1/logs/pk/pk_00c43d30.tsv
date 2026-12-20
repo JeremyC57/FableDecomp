@@ -1,0 +1,5 @@
+# leaf ?CanPlayBuffer@CCodaSource@@AAE_NPAVCSalBuffer@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?IsStereoFilter@CCodaSource@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?IsFilter@CCodaSource@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?IsRemote@CSalBufferBase@@QBE_NXZ
+EQ	EQ	00c43530	b,c	strong	61	61	n	n	?CanPlayRemote@CCodaSource@@AAE_NXZ

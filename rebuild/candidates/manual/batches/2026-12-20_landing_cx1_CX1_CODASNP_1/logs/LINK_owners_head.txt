@@ -1,0 +1,3 @@
+rc=145 LNK2005/LNK1169 lines=2
+00c43d30.obj : error LNK2005: "public: bool __thiscall CAudioObject::CanUseHardwareVoice(void)" (?CanUseHardwareVoice@CAudioObject@@QAE_NXZ) already defined in 00c43530.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_cx1_CX1_CODASNP_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

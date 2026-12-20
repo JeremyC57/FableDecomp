@@ -1,0 +1,2 @@
+includer	00c43530	rebuild/src/compiled/00/c4/CAudioObject_CanUseHardwareVoice_00c43530.cpp	../src/compiled/00/c4/CAudioObject_CanUseBuffer_00c43d30.cpp	rebuild/src/compiled/00/c4/CAudioObject_CanUseBuffer_00c43d30.cpp	carried
+include_gate: 8 changed path(s), 1 includer line(s) (0 not carried, 0 flags_differ); 1 src/compiled include(s) checked in 16 file(s)

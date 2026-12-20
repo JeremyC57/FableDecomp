@@ -1,0 +1,13 @@
+00c43530	?IsFilter@CCodaSource@@QBE_NXZ	listed: unbooked, unreached
+00c43530	?IsRemote@CSalBufferBase@@QBE_NXZ	listed: unbooked, unreached
+00c43530	?IsStereoFilter@CCodaSource@@QBE_NXZ	listed: unbooked, unreached
+00c43d30	?IsFilter@CCodaSource@@QBE_NXZ	listed: unbooked, unreached
+00c43d30	?IsRemote@CSalBufferBase@@QBE_NXZ	listed: unbooked, unreached
+00c43d30	?IsStereoFilter@CCodaSource@@QBE_NXZ	listed: unbooked, unreached
+00c436c0	?GetSal@CCodaContext@@QAEAAVCSalPlatform@@XZ	listed: unbooked, unreached
+00c436c0	?IsMixing@CCodaSource@@QBE_NXZ	listed: unbooked, unreached
+00c436c0	?IsVoiceOwned@CCodaSource@@QBE_NXZ	listed: unbooked, unreached
+00c43e20	?GetSal@CCodaContext@@QAEAAVCSalPlatform@@XZ	listed: unbooked, unreached
+00c43e20	?GetSize@CCodaBufferQueue@@QBEIXZ	listed: unbooked, unreached
+00c43e20	?IsCreated@CCodaBufferQueue@@QBE_NXZ	listed: unbooked, unreached
+00c43ec0	?GetSal@CCodaContext@@QAEAAVCSalPlatform@@XZ	listed: unbooked, unreached

@@ -4980,10 +4980,9 @@ __imp__CreateSemaphoreA@16	0143fea8	00c36120
 ?g_pManager_0143bb5c@@3PAUCManager_00c3e730@@A	0143bb5c	00c40800
 ?g_renderFlags_0143bc28@@3KA	0143bc28	00c40830
 __CIpow	00bfeb40	00c40e50
-?Cleanup@CMarkedBufferOwner@@QAEXXZ	00c436c0	00c43ec0
-?Release@CResourceManager@@QAEXPAUCResourceLink@@@Z	00c4d070	00c43ec0
-?gErrorState@@3UCErrorState@@A	0143bb58	00c43ec0
-?gResourceManager@@3PAUCResourceManager@@A	0143bb5c	00c43ec0
+?Cleanup@CMarkedBufferOwner@@QAEXXZ	00c436c0	00c44170
+?Release@CResourceManager@@QAEXPAUCResourceLink@@@Z	00c4d070	00c44170
+?gResourceManager@@3PAUCResourceManager@@A	0143bb5c	00c44170
 ?g_ErrorState@@3UCErrorState@@A	0143bb58	00c44360
 ??_7CAIStateGroup_Derived_00c44580@@6B@	012b7b88	00c44580
 ??_7CVtable_012b7bbc@@6B@	012b7bbc	00c44da0
@@ -9115,7 +9114,7 @@ __imp__strncmp	01440138	00c2ecd0
 ??0CMaxValueVisitor@@QAE@XZ	00c36da0	00c37000
 ?GetDesc@CSoundBuffer@@QBEPBUSBufferDesc@@XZ	00c3c4a0	00c43390
 ?g_audioSystem@@3VCAudioSystem@@A	0143bb58	00c43390
-?g_voiceCaps@@3PAUSVoiceCaps@@A	0139c988	00c43530
+?g_voiceCaps@@3PAUSVoiceCaps@@A	0139c988	00c43910
 ?Count@CVoiceManager@@QAEXPAVCVoice@@@Z	00c3eaa0	00c43570
 ?Release@CVoiceManager@@QAEXPAVCVoice@@@Z	00c4d070	00c43570
 ?Uncount@CVoiceManager@@QAEXPAVCVoice@@@Z	00c3eb00	00c43570
@@ -9123,11 +9122,6 @@ __imp__strncmp	01440138	00c2ecd0
 ?CanAcquireVoice@CAudioObject@@QAE_NPAUCSoundBuffer@@KPBUSVoiceCaps@@1@Z	00c43390	00c43910
 ?g_audioFlags@@3KA	0139c9fc	00c43910
 ?SetState@CAudioObject@@QAEXK@Z	00c43570	00c43980
-?AddRef@CSoundBuffer@@QAE_NXZ	00c3c5d0	00c43e20
-?CanUseBuffer@CAudioObject@@QAE_NPAUCSoundBuffer@@@Z	00c43d30	00c43e20
-?CreateHardwareBuffer@CSoundBuffer@@QAEJXZ	00c3c750	00c43e20
-?Release@CSoundBuffer@@QAEXXZ	00c3c5f0	00c43e20
-?Reset@CAudioObject@@QAEXXZ	00c436c0	00c43e20
 ?g_speakerCount@@3JA	0139ca04	00c448d0
 ?g_speakerMask@@3KA	0139ca08	00c448d0
 ?Allocate@CVoiceManager@@QAEJPAVCAudioObject@@PAPAVCVoice@@@Z	00c4d520	00c449c0
@@ -46335,3 +46329,8 @@ __real@40c90fdb	0128f608	00b4ac10
 ?AllocateVoice@CSalContext@@AAEHPBVCCodaSource@@AAVCCodaObjectList@@AAH2W4SAL_VOICETYPE@@PAPAVCSalVoice@@@Z	00c4d240	00c4d240
 ?AllocateSw2DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z	00c4d520	00c4d520
 ?AllocateHw3DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z	00c4d4b0	00c4d4b0
+?CanPlayRemote@CCodaSource@@AAE_NXZ	00c43530	00c43530
+?SetNotPlaying@CCodaSource@@AAEXXZ	00c436c0	00c437c0
+?CanPlayBuffer@CCodaSource@@AAE_NPAVCSalBuffer@@@Z	00c43d30	00c43d30
+?Use@CSalBuffer@@QAEHXZ	00c3c750	00c43f80
+?SetBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@@Z	00c43e20	00c43e20

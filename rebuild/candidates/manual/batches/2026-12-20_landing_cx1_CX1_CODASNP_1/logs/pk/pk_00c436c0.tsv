@@ -1,0 +1,4 @@
+# leaf ?SetNotPlaying@CCodaSource@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?IsMixing@CCodaSource@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?IsVoiceOwned@CCodaSource@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetSal@CCodaContext@@QAEAAVCSalPlatform@@XZ
