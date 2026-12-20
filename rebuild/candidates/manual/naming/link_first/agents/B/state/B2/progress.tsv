@@ -96,3 +96,24 @@ addr	status	kit_or_reason
 00a7dcc0	kit	B_VMAPBOUND_1
 00a7df60	skip	binder 0x00A78800 spells CVectorMap<_K,bool>::LowerBound, self <_K,CANavQuadTreeNode*>: ICF fold
 00ad1700	defer	/Gr
+00b2efb0	defer	header __destroy_aux under caller 0x00B2D330 opt-ins RELOCATION_MATCH + 9/9 IDENTICAL, but object emits pick-any UnInitialise/Release copies whose homes are NODUPLICATES (gate 6b LNK2005) and ??_GCGraphicFrame NEQ; DTOR_FORCEINLINE makes copies differ from the caller: needs CGraphicFrame header work
+00a311b0	kit	B_STDAUX_1 (k50)
+00adcc80	kit	B_STDAUX_1 (k50)
+00a95c00	kit	B_STDAUX_1 (k50)
+00b6c4c0	kit	B_STDAUX_1 (k50)
+00bee420	defer	header __push_heap (DECAL_HEAP, /Gr) DIFFER 185v179 (verbatim STLport keeps top in ebp); needs a header explicit-specialization body with the row's register shape
+00a11210	defer	self MATCH on headers, but binder 0x00A13650 (local namespace std model) emits a DIFFERENT __uninitialized_copy<CPlane*> copy: binder port first
+009efa50	defer	self RELOCATION_MATCH, 19/19 IDENTICAL with 0x009EBDD0, but 0x009EFDF0's ??_7CGenericVar / ??_GCGenericVar copies differ from the self's: check which matches retail first
+00ab2c20	defer	matches on headers only with /Gr (binder 0x00AB2160 TU /Gr; HEAD catalog has none): CATALOG_EDITS flag route (hand kit)
+00ad54f0	defer	matches on headers only with /Gr (binder 0x00ACDB80 /Gr): CATALOG_EDITS flag route (hand kit)
+00a65e70	defer	binders 0x00A662A0/0x00A66450 define same-TU strong UnlinkChunk/PrependChunk on a local FixedSizeAllocator; three competing descriptive names; binder ports
+00a65ec0	defer	same as 00a65e70
+00ab2c20	kit	B_STDAUX_2 (k51; FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL instead of /Gr)
+00ad1700	kit	B_STDAUX_2 (k51; FABLE_STLP_OUTOFLINE_UNINIT_FILL_N instead of /Gr)
+00ad75f0	defer	uninit_copy<COptimisedSubMesh*> with OUTOFLINE_UNINIT_COPY DIFFER 212v235: element copy (CArray dtor) needs /Gr TU inlining
+009efa50	defer	works (gv4: PROCESS_COMMAND_LINE_PASS29 opt-in, 19/19 IDENTICAL to 0x009EBDD0, ??_G EQ) but needs 009ee0a0 + 009ee100 respelt with it; 009ee100 is in CX1_owned pause file
+009e6600	defer	header __copy RELOCATION_MATCH, 3 PAU binders IDENTICAL (k52 built), but binder 0x009E73F0 spells the const-first instance __copy<const pair*,pair*> at the same address: build predicts 0 moves (address stays split); decide which binder spelling is right first
+00a7d050	defer	header __find MATCH, IDENTICAL to 0x00A780B0 (k52 built), but binder 0x00A76A80 spells a local non-std ?find@@YI...: 0 moves; port 0x00A76A80 too
+009d4010	defer	self already V (PDB class) spelling; binder 0x009CE5E0 spells struct CRuntimeData (header default branch); FABLE_RETAIL_CBANKFILE_CRUNTIMEDATA_CTOR keeps it RELOCATION_MATCH (same NEQ set) but its resize copy then differs from the self's in a relocation (_M_fill_insert vs insert callee): resolve which callee retail binds
+00b96920	defer	destroy_aux<CCountedPointer<CEngineSceneGrid>*> on headers RELOCATION_MATCH; 4th binder 0x00B97CB0 spells CUnprovenPointee: needs that binder's pointee named too
+00a8db30	defer	destroy_aux<CCountedPointer<C3DBone2>*>: try FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL (binder /Gr, DIFFER 74v76 = the YA/YI shape); 2nd binder 0x00A8DDC0 spells CUnprovenPointee

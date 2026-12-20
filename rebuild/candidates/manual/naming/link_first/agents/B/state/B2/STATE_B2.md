@@ -106,3 +106,31 @@ back for a descriptive line (ANSWERS.md, last section): resend as B_DEQUEAUX_2 f
   explicit instantiation, tools/cand.sh SRC SELF; descriptive one-source:caller-binding; ORACLE_EDITS for stand-in catalog names;
   HAND.tsv callee pairs when leafeq fails; PK_DEBT for an NEQ debt copy identical to the caller's). Rows whose binders are local std
   models (stdvector_* binders with `namespace std`) need binder ports first.
+
+## B2e (from ~15:40Z)
+- B_PEMITTER_1 still waiting: B_PSYSNOACTIVE_2 queued (ab00920c77) but landed_as '-' at ad98352e96.
+- New tools: tools/mkinst.py BINDER SPELLING OUT (binder's #define/#include lines + one explicit instantiation from llvm-undname),
+  tools/scr.sh SELF BINDER SPELLING (grade + pa vs binder); scr/res.tsv = screen of 97 std rows of unk_single (most SRC_FAIL: binder
+  has a local std / template model => binder port first).
+- B_STDAUX_1 (k50): 0x00A311B0, 0x00A95C00, 0x00ADCC80, 0x00B6C4C0 (4 selves, DESCRIPTIVE, ORACLE_EDITS for 2 stand-in catalog names,
+  HAND.tsv map ctor callee pair for 00adcc80). 0x00B2EFB0 dropped (6b strong-definition: header ~CGraphicFrame emits pick-any
+  UnInitialise / Release copies whose homes are NODUPLICATES).
+- Gotchas: gate 3b greps `Class::member` of renamed old spellings across all sources: a `std::__destroy_aux`-shaped old spelling hits
+  hundreds of rows => RESIDUAL_OK.tsv line (kitfin now copies kNN/RESIDUAL_OK.tsv). EXPECTED_MOVES with DESCRIPTIVE lines =
+  agree_descriptive, not the build's agree_std prediction (write kNN/MOVES.tsv). Foreground tool calls time out at 120 s here.
+- B_STDAUX_1 PASS at ad98352e96 (k50; 4 rows). B_STDAUX_2 PASS at ad98352e96 (k51; 0x00AB2C20, 0x00AD1700). Both handed back.
+  INFLIGHT holds their selves (00a311b0 00adcc80 00a95c00 00b6c4c0 00ab2c20 00ad1700) until main collects.
+- Method win: a "/Gr flag route" hold can often use the header's existing fastcall opt-ins instead (FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL,
+  FABLE_STLP_OUTOFLINE_UNINIT_FILL_N / _COPY): no flag change. Fails when the element's inline copy/dtor chain itself differs under /Gr
+  (00ad75f0, 00ad54f0).
+- scr/run2.sh screens unk_bind2 rows outside unk_single/shared (scr/list2.tsv -> scr/res2.tsv).
+
+## Stop point (B2e, ~16:50Z, context nearly full)
+- Handed back (HANDBACK.log): B_STDAUX_1 (k50, 4 rows: 0x00A311B0 0x00A95C00 0x00ADCC80 0x00B6C4C0), B_STDAUX_2 (k51, 2 rows: 0x00AB2C20
+  0x00AD1700), both PASS at ad98352e96. Keep k50 / k51 until collected. INFLIGHT holds their 6 selves + the older uncollected sets.
+- B_PEMITTER_1 still blocked: B_PSYSNOACTIVE_2 queued (ab00920c77), landed_as '-' at ad98352e96. 0x00AEDCA0 / 0x00AEDCD0 stay in INFLIGHT.
+- Built but not handed back: k52 (0x009E6600 + 0x00A7D050, B_STDAUX_3): both prove, but the tracker predicts 0 moves (each address keeps a
+  second binder on another spelling). k52/src/full.patch kept. See progress.tsv for the per-row reason.
+- Next candidates (progress.tsv defer lines with a concrete next step): 0x00A8DB30 (fastcall opt-in trick + name the CUnprovenPointee binder),
+  0x009EFA50 trio (after CX1 releases 0x009EE100), 0x009D4010 (binder 0x009CE5E0 CRuntimeData class key: resolve the resize callee),
+  0x00B96920. Everything else left in unk_single / unk_bind2 has binders on local std / class models: binder ports first.
