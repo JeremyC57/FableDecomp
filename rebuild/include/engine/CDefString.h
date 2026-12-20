@@ -148,6 +148,12 @@ public:
  // retail at 0x004B7980 (landed; the expression def's instantiation name compared with the caller's CCharString). Declaration only.
  bool operator==(const CCharString& text) const;                       // 0x004B7980
 #endif
+#ifdef FABLE_RETAIL_CDEFSTRING_EQUALSCASEINSENSITIVE
+ // Opt-in (kit LF19_DEFSTRICMP_1, rows 0x006AEB10 / 0x008953A0): FableWin.pdb ?EqualsCaseInsensitive@CDefString@@QBE_NABVCCharString@@@Z
+ // (0x021F4A90; _stricmp of the table string against the CCharString), out of line in retail at 0x006AEB10 (its only caller is
+ // CGameScriptInterface::IsHeroPerformingExpression 0x008953A0). Declaration only, no layout change.
+ bool EqualsCaseInsensitive(const CCharString& text) const;           // 0x006AEB10
+#endif
 #ifdef FABLE_RETAIL_CDEFSTRING_NE_CHARSTRING
  // Opt-in (wf14, row 0x0076C9A0 CTCEnemy::OnSerialise): Ego_r.pdb ??9CDefString@@QBE_NABVCCharString@@@Z (0x0077B970), retail
  // 0x0076D640 (out of line, emitted in the CTCEnemy TU). Declaration only.

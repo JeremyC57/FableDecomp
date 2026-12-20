@@ -1,45 +1,21 @@
 // CGameScriptInterface::IsHeroPerformingExpression(const CCharString& name) const -- true when the live hero has an expression component (interface 0x8f) and the name is empty or names the expression it is performing
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008953A0, length 135 bytes.
 // Callees: the hero thing through the player (0x00449970 on PlayerManager, then 0x00487DC0; both labels propagated), live (+0x91 bit 0 clear), the inlined CThing::GetInterface (the presence bitset at +0x20, CVectorMap::LowerBound on the map at +0x44, end or a larger key -> the end entry); the current expression object at component+0xc, its virtual slot 10 (+0x28, GetDefName, CDefString by value) and CDefString::operator==(const CCharString&) @ 0x006AEB10.
-// Shape: the `push ecx` frame word serves both the lookup key and the CDefString result; the name argument is pushed for operator== before the virtual call.
-// Leaf: IsHeroPerformingExpression
+// Shape: the `push ecx` frame word serves both the lookup key and the CDefString result; the name argument is pushed for EqualsCaseInsensitive before the virtual call.
+// Binding (kit LF19_DEFSTRICMP_1): the compare 0x006AEB10 is CDefString::EqualsCaseInsensitive (FableWin; _stricmp, as Ego_r 0x008D1F20 expands it); was the
+//   namespace-local ??8CDefString@N_006aeb10@@QBE_NABVCCharString@@@Z (unresolved).
+// Leaf: ?IsHeroPerformingExpression@CGameScriptInterface@@UBE_NABVCCharString@@@Z
 // Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line). Also: engine/CCountedPointer.h included first (the header's PImp is a by-value CCountedPointer<CScriptThing>, Data +0x04 / Info +0x08; the row never expands its members).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound) re-padded by-value maps +8.
 #include "fable_compiler.h"
 #include <string.h>
-// CCharString (Ego_r.pdb layout, as the landed CCharString::operator!= 0x0099E960): a 4-byte handle on a 17-byte block.
-#pragma pack(push, 1)
-struct CBasicStringChar {                   // CBasicString<char>, 13 bytes
-    char*         PData;                    // +0x00
-    unsigned long StringLength;             // +0x04
-    unsigned long DataLength : 31;          // +0x08
-    bool          UseFastExtend : 1;        // +0x0c
-    bool operator==(const char* text) const;    // 0x004115A0
-};
-class CCharStringData { public:                    // 17 bytes
-    CBasicStringChar Data;                  // +0x00
-    long             NoRefs;                // +0x0d
-};
-#pragma pack(pop)
-class CCharString {
-public:
-    CCharStringData* PStringData;           // +0x00
-    CCharString(const char* text, long length);         // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-    bool operator==(const char* text) const
-    {
-        if (PStringData == 0)
-            return strcmp(text, "") == 0;
-        return PStringData->Data == text;
-    }
-    bool IsEmpty() const { return PStringData == 0 || PStringData->Data.StringLength == 0; }
-};
-namespace N_006aeb10 { struct CDefString {                                 // a def name: its offset into the def string table
-    long m_index;
-    CDefString(const CDefString& other) : m_index(other.m_index) { }   // user copy ctor: returned through the hidden pointer
-    bool operator==(const CCharString& expressionName) const; // 0x006AEB10 (a second copy at 0x004B7980)
-}; } using N_006aeb10::CDefString;
+// CCharString / CDefString: the shared fable_string.h and engine/CDefString.h (kit LF19_DEFSTRICMP_1: opt-in FABLE_RETAIL_CDEFSTRING_EQUALSCASEINSENSITIVE
+//   declares the FableWin member 0x006AEB10; the row-local CCharString / CDefString models leave).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRING_EQUALSCASEINSENSITIVE
+#include "fable_string.h"
+#include "engine/CDefString.h"
 struct CExpression_Retail {
     virtual void x000(); virtual void x001(); virtual void x002(); virtual void x003(); virtual void x004(); virtual void x005(); virtual void x006(); virtual void x007();
     virtual void x008(); virtual void x009();
@@ -139,7 +115,7 @@ bool CGameScriptInterface::IsHeroPerformingExpression(const CCharString& express
         CTCHeroExpression_Retail* expression;
         if (hero->GetInterface(&expression, 0x8f)) {
             CExpression_Retail* current = expression->m_pCurrentExpression;
-            if (expressionName.IsEmpty() || current->GetDefName() == expressionName)
+            if (expressionName.IsEmpty() || current->GetDefName().EqualsCaseInsensitive(expressionName))
                 return true;
         }
     }

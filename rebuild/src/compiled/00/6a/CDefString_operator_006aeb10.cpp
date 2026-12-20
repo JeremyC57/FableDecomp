@@ -1,42 +1,28 @@
-// CDefString::operator==(const CCharString& text) const -- whether the def-table string equals a CCharString, ignoring case (_stricmp; a null string compares as "")
-// Leaf: ??8CDefString@@QBE_NABVCCharString@@@Z
+// CDefString::EqualsCaseInsensitive(const CCharString& text) const -- whether the def-table string equals a CCharString, ignoring case (_stricmp; a null string compares as "")
+// Leaf: ?EqualsCaseInsensitive@CDefString@@QBE_NABVCCharString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006AEB10, 50 bytes (+ int3 padding), thiscall `ret 4`.
-// Identity: single caller 0x00895411, the landed CGameScriptInterface::IsHeroPerformingExpression 0x008953A0, which
-//   compares the current expression's GetDefName() result against the script's name through this address
-//   (`??8CDefString@@QBE_NABVCCharString@@@Z` is in Ego_r.pdb / FableWin.pdb). The catalog label
-//   "std::_Iterator_base12::_Getcont" is propagated and wrong.
+// Identity (kit LF19_DEFSTRICMP_1): one PDB (FableWin): FableWin.pdb ?EqualsCaseInsensitive@CDefString@@QBE_NABVCCharString@@@Z (0x021F4A90), whose
+//   body calls _stricmp (MSVCR100D import) where FableWin's ??8CDefString@@QBE_NABVCCharString@@@Z (0x01C4B100) calls a case-sensitive compare;
+//   this body calls _stricmp (0x00BFEBA8), the landed ??8 0x004B7980 an inline strcmp. Single caller 0x00895411, CGameScriptInterface::
+//   IsHeroPerformingExpression 0x008953A0; Ego_r's IsHeroPerformingExpression (0x008D1F20) expands the same compare as a _stricmp import call
+//   (MSVCR100 IAT 0x0101F470). HEAD spelled it ??8CDefString@@QBE_NABVCCharString@@@Z, 0x004B7980's own name (a group-1 collision). The catalog
+//   label "std::_Iterator_base12::_Getcont" is propagated and wrong.
 // Callees: CDefStringTable::GetStringAsCharArray(long) @ 0x009D49F0 on the global table @ 0x013CA828, _stricmp @
 //   0x00BFEBA8 (MSVCR71 import thunk; verified against the IAT slot 0x014400EC).
-// Shape: `_stricmp(table.GetStringAsCharArray(TablePos), text.GetChars()) == 0` -- VC evaluates the right-hand argument
+// Model: engine/CDefString.h (opt-in FABLE_RETAIL_CDEFSTRING_EQUALSCASEINSENSITIVE, the member declared; a member definition reads the private
+//   TablePos), fable_string.h (CCharString::GetAsCharArray, NullChar 0x0129AAF4) and fable_definition_table.h (GDefStringTable 0x013CA828).
+// Shape: `_stricmp(table.GetStringAsCharArray(TablePos), text.GetAsCharArray()) == 0` -- VC evaluates the right-hand argument
 //   first (the null-case-first CCharString accessor, "" @ 0x0129AAF4), then the table call; `== 0` is `neg/sbb/inc`.
-// Note: the landed twin 0x004B7980 (strcmp intrinsic, 107 bytes) carries the same symbol; one of the two is mislabelled
-//   (two different bodies cannot share one inline symbol) -- see NOTES.md / LESSONS.md.
-extern "C" int __cdecl _stricmp(const char* a, const char* b);   // 0x00BFEBA8
+// Note: 0x004B7980 keeps ??8CDefString@@QBE_NABVCCharString@@@Z (strcmp intrinsic, 107 bytes; Ego_r 0x004BC7F0 + FableWin 0x01C4B100).
+#include <string.h>
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRINGTABLE_ASCHARARRAY
+#define FABLE_RETAIL_CDEFSTRING_EQUALSCASEINSENSITIVE
+#include "fable_string.h"
+#include "engine/CDefString.h"
 
-class CCharStringData { public:
-    const char*   m_pChars;                         // +0x00
-    unsigned long m_length;                         // +0x04
-};
-extern const char g_emptyLiteral_0129aaf4[];        // 0x0129AAF4: ""
-class CCharString {                                 // PDB def types are classes (mangled V)
-public:
-    CCharStringData* m_pStringData;
-    const char* GetChars() const { return m_pStringData == 0 ? g_emptyLiteral_0129aaf4 : m_pStringData->m_pChars; }
-};
-
-class CDefStringTable { public:
-    const char* GetStringAsCharArray(long id) const;      // 0x009D49F0
-};
-
-extern CDefStringTable GDefStringTable;   // 0x013CA828 ?GDefStringTable@@3VCDefStringTable@@A (ESTABLISHED; naming wave 21)            // 0x013CA828
-
-class CDefString {
-public:
-    long TablePos;                                  // +0 (PDB CDefString: 4 bytes)
-    bool operator==(const CCharString& text) const;
-};
-
-bool CDefString::operator==(const CCharString& text) const
+bool CDefString::EqualsCaseInsensitive(const CCharString& text) const
 {
-    return _stricmp(GDefStringTable.GetStringAsCharArray(TablePos), text.GetChars()) == 0;
+    return _stricmp(GDefStringTable.GetStringAsCharArray(TablePos), text.GetAsCharArray()) == 0;
 }

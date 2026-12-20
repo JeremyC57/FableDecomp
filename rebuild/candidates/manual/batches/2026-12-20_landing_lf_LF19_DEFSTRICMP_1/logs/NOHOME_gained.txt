@@ -1,0 +1,3 @@
+006aeb10	?PeekData@?$CBasicString@D@@QBEPBDXZ	listed: unbooked, unreached
+008953a0	?GetLength@?$CBasicString@D@@QBEKXZ	listed: unbooked, unreached
+008953a0	?IsEmpty@CCharString@@QBE_NXZ	listed: unbooked, unreached

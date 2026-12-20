@@ -1,0 +1,11 @@
+addr       parity           behav  name
+006aeb10   WARN STANDIN_LEAF ?EqualsCaseInsensitive@CDefString@@QBE_NABVCCharString@@@Z (catalog CDefString::operator==; names another function)
+006aeb10   RELOCATION_MATCH PASS   operator==
+008953a0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+008953a0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+008953a0   WARN RELOC_NAME: ?EqualsCaseInsensitive@CDefString@@QBE_NABVCCharString@@@Z -> 006aeb10 labelled 'CDefString::operator=='
+008953a0   RELOCATION_MATCH PASS   IsHeroPerformingExpression
+
+WINS: 2
+  006aeb10 RELOCATION_MATCH CDefString::?EqualsCaseInsensitive@CDefString@@QBE_NABVCCharString@@@Z
+  008953a0 RELOCATION_MATCH CGameScriptInterface::?IsHeroPerformingExpression@CGameScriptInterface@@UBE_NABVCCharString@@@Z

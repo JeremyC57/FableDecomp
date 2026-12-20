@@ -35714,7 +35714,6 @@ _Unlink_0042a34e	0042a34e	00519560
 ??FSIterator@N_00613f00@@QAEAAU01@XZ	00613f00	00619d50
 ?TransferBinaryIn@?$CPersistTraits@J@@QBEXAAUCMemoryDataInputStreamReader@@PAJ@Z	006148a0	00619620
 ??0CElement16_00654dd4@@QAE@ABU0@@Z	00654dd4	00656ef2
-??8CDefString@N_006aeb10@@QBE_NABVCCharString@@@Z	006aeb10	008953a0
 ??$__copy_ptrs@PBU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@PAU12@@std@@YIPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@PBU10@0PAU10@ABU__false_type@0@@Z	006e1f40	006e22f0
 ??$__uninitialized_copy@PBU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@PAU12@@std@@YIPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@PBU10@0PAU10@ABU__false_type@0@@Z	006e1f80	006e22f0
 ??$_Destroy@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@0@Z	006e2200	006e22f0
@@ -46335,3 +46334,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?FindFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@J@Z	00a01ed0	00a02c00
 ?MoveArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z	00a028f0	00a02c00
 ?CombineAdjacentAreas@CHandleBasedMemoryPool@@AAEXAAPAVCHeader@1@@Z	00a02470	00a02c00
+?EqualsCaseInsensitive@CDefString@@QBE_NABVCCharString@@@Z	006aeb10	006aeb10
