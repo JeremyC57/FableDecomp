@@ -1,0 +1,16 @@
+action	symbol	target	witness	note
+rewitness	?g_voiceCaps@@3PAUSVoiceCaps@@A	0139c988	00c43910	respell_batch CX1_CODASNP_1: the witness is respelt; 2 binders remain
+add	?CanPlayRemote@CCodaSource@@AAE_NXZ	00c43530	00c43530	respell_batch CX1_CODASNP_1: the PDB spelling, bound by 00c43530
+add	?SetNotPlaying@CCodaSource@@AAEXXZ	00c436c0	00c437c0	respell_batch CX1_CODASNP_1: the PDB spelling, bound by 00c437c0
+add	?CanPlayBuffer@CCodaSource@@AAE_NPAVCSalBuffer@@@Z	00c43d30	00c43d30	respell_batch CX1_CODASNP_1: the PDB spelling, bound by 00c43d30
+add	?Use@CSalBuffer@@QAEHXZ	00c3c750	00c43f80	respell_batch CX1_CODASNP_1: the PDB spelling, bound by 00c43f80
+delete	?Reset@CAudioObject@@QAEXXZ	00c436c0	00c43e20	CX1_CODASNP_1 (hand, HANDOWN rows 0x00C436C0 / 0x00C43E20 / 0x00C43EC0): every census binder of this spelling is respelt (00c437c0,00c43810,00c43e20; cursym at the build HEAD)
+delete	?AddRef@CSoundBuffer@@QAE_NXZ	00c3c5d0	00c43e20	CX1_CODASNP_1 (hand, HANDOWN rows 0x00C436C0 / 0x00C43E20 / 0x00C43EC0): every census binder of this spelling is respelt (00c43e20; cursym at the build HEAD)
+delete	?Release@CSoundBuffer@@QAEXXZ	00c3c5f0	00c43e20	CX1_CODASNP_1 (hand, HANDOWN rows 0x00C436C0 / 0x00C43E20 / 0x00C43EC0): every census binder of this spelling is respelt (00c43e20; cursym at the build HEAD)
+delete	?CanUseBuffer@CAudioObject@@QAE_NPAUCSoundBuffer@@@Z	00c43d30	00c43e20	CX1_CODASNP_1 (hand, HANDOWN rows 0x00C436C0 / 0x00C43E20 / 0x00C43EC0): every census binder of this spelling is respelt (00c43e20,00c43f80; cursym at the build HEAD)
+delete	?CreateHardwareBuffer@CSoundBuffer@@QAEJXZ	00c3c750	00c43e20	CX1_CODASNP_1 (hand, HANDOWN rows 0x00C436C0 / 0x00C43E20 / 0x00C43EC0): every census binder of this spelling is respelt (00c43e20,00c43f80; cursym at the build HEAD)
+delete	?gErrorState@@3UCErrorState@@A	0143bb58	00c43ec0	CX1_CODASNP_1 (hand, HANDOWN rows 0x00C436C0 / 0x00C43E20 / 0x00C43EC0): every census binder of this spelling is respelt (00c43ec0; cursym at the build HEAD)
+rewitness	?Cleanup@CMarkedBufferOwner@@QAEXXZ	00c436c0	00c44170	CX1_CODASNP_1 (hand, HANDOWN rows 0x00C436C0 / 0x00C43E20 / 0x00C43EC0): the witness 0x00C43EC0 is respelt; 0x00C44170 (CCodaSource::Release, CX1_CODAREL_1) still binds it
+rewitness	?Release@CResourceManager@@QAEXPAUCResourceLink@@@Z	00c4d070	00c44170	CX1_CODASNP_1 (hand, HANDOWN rows 0x00C436C0 / 0x00C43E20 / 0x00C43EC0): the witness 0x00C43EC0 is respelt; 0x00C44170 (CCodaSource::Release, CX1_CODAREL_1) still binds it
+rewitness	?gResourceManager@@3PAUCResourceManager@@A	0143bb5c	00c44170	CX1_CODASNP_1 (hand, HANDOWN rows 0x00C436C0 / 0x00C43E20 / 0x00C43EC0): the witness 0x00C43EC0 is respelt; 0x00C44170 (CCodaSource::Release, CX1_CODAREL_1) still binds it
+add	?SetBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@@Z	00c43e20	00c43e20	CX1_CODASNP_1 (hand, HANDOWN rows 0x00C436C0 / 0x00C43E20 / 0x00C43EC0): the SDK spelling, bound by 00c43e20

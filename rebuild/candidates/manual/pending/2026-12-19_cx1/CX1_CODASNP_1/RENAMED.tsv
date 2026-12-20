@@ -1,0 +1,5 @@
+old_symbol	target
+?CanUseHardwareVoice@CAudioObject@@QAE_NXZ	00c43530
+?CanUseBuffer@CAudioObject@@QAE_NPAUCSoundBuffer@@@Z	00c43d30
+?Reset@CAudioObject@@QAEXXZ	00c436c0
+?SetBuffer@CAudioObject@@QAE_NPAUCSoundBuffer@@@Z	00c43e20

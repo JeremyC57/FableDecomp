@@ -1,0 +1,17 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c43530	?CanUseHardwareVoice@CAudioObject@@QAE_NXZ	?CanPlayRemote@CCodaSource@@AAE_NXZ	?g_voiceCaps@@3PAUSVoiceCaps@@A	?g_SalCaps@@3U_CCAPS@@A
+00c43d30	?CanUseBuffer@CAudioObject@@QAE_NPAUCSoundBuffer@@@Z	?CanPlayBuffer@CCodaSource@@AAE_NPAVCSalBuffer@@@Z	?g_voiceCaps@@3PAUSVoiceCaps@@A	?g_SalCaps@@3U_CCAPS@@A
+00c43d30	?CanUseBuffer@CAudioObject@@QAE_NPAUCSoundBuffer@@@Z	?CanPlayBuffer@CCodaSource@@AAE_NPAVCSalBuffer@@@Z	?GetDesc@CSoundBuffer@@QBEPBUSBufferDesc@@XZ	?GetDesc@CSalBufferBase@@QBEABU_CBUFFERDESC@@XZ
+00c43d30	?CanUseBuffer@CAudioObject@@QAE_NPAUCSoundBuffer@@@Z	?CanPlayBuffer@CCodaSource@@AAE_NPAVCSalBuffer@@@Z	?g_audioSystem@@3VCAudioSystem@@A	?CODA@@3VCCodaContext@@A
+00c436c0	?Reset@CAudioObject@@QAEXXZ	?SetNotPlaying@CCodaSource@@AAEXXZ	?Uncount@CVoiceManager@@QAEXPAVCVoice@@@Z	?DecPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z
+00c436c0	?Reset@CAudioObject@@QAEXXZ	?SetNotPlaying@CCodaSource@@AAEXXZ	?Release@CVoiceManager@@QAEXPAVCVoice@@@Z	?ReleaseVoice@CSalContext@@QAEXPAVCSalVoice@@@Z
+00c43e20	?SetBuffer@CAudioObject@@QAE_NPAUCSoundBuffer@@@Z	?SetBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@@Z	?Reset@CAudioObject@@QAEXXZ	?SetNotPlaying@CCodaSource@@AAEXXZ
+00c43e20	?SetBuffer@CAudioObject@@QAE_NPAUCSoundBuffer@@@Z	?SetBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@@Z	?CanUseBuffer@CAudioObject@@QAE_NPAUCSoundBuffer@@@Z	?CanPlayBuffer@CCodaSource@@AAE_NPAVCSalBuffer@@@Z
+00c43e20	?SetBuffer@CAudioObject@@QAE_NPAUCSoundBuffer@@@Z	?SetBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@@Z	?CreateHardwareBuffer@CSoundBuffer@@QAEJXZ	?Use@CSalBuffer@@QAEHXZ
+00c43e20	?SetBuffer@CAudioObject@@QAE_NPAUCSoundBuffer@@@Z	?SetBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@@Z	?g_audioSystem@@3VCAudioSystem@@A	?CODA@@3VCCodaContext@@A
+00c43e20	?SetBuffer@CAudioObject@@QAE_NPAUCSoundBuffer@@@Z	?SetBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@@Z	?AddRef@CSoundBuffer@@QAE_NXZ	?IncRefCount@CCodaRefCounter@@QAE_NXZ
+00c43e20	?SetBuffer@CAudioObject@@QAE_NPAUCSoundBuffer@@@Z	?SetBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@@Z	?Release@CSoundBuffer@@QAEXXZ	?DecRefCount@CCodaRefCounter@@QAEXXZ
+00c43e20	?SetBuffer@CAudioObject@@QAE_NPAUCSoundBuffer@@@Z	?SetBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@@Z	?Release@CVoiceManager@@QAEXPAVCVoice@@@Z	?ReleaseVoice@CSalContext@@QAEXPAVCSalVoice@@@Z
+00c43ec0	?CreateQueue@CCodaSource@@QAE_NIP6GXPAXPBU_CQUEUEDESC@@I@ZI@Z	?CreateQueue@CCodaSource@@QAE_NIP6GXPAXPBU_CQUEUEDESC@@I@ZI@Z	?Cleanup@CMarkedBufferOwner@@QAEXXZ	?SetNotPlaying@CCodaSource@@AAEXXZ
+00c43ec0	?CreateQueue@CCodaSource@@QAE_NIP6GXPAXPBU_CQUEUEDESC@@I@ZI@Z	?CreateQueue@CCodaSource@@QAE_NIP6GXPAXPBU_CQUEUEDESC@@I@ZI@Z	?Release@CResourceManager@@QAEXPAUCResourceLink@@@Z	?ReleaseVoice@CSalContext@@QAEXPAVCSalVoice@@@Z
+00c43ec0	?CreateQueue@CCodaSource@@QAE_NIP6GXPAXPBU_CQUEUEDESC@@I@ZI@Z	?CreateQueue@CCodaSource@@QAE_NIP6GXPAXPBU_CQUEUEDESC@@I@ZI@Z	?gErrorState@@3UCErrorState@@A	?CODA@@3VCCodaContext@@A
