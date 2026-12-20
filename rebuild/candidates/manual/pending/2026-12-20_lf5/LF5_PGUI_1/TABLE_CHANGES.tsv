@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?Run_00646709@Sub@@QAEXXZ	00646709	00437ff0	respell_batch LF5_PGUI_1: every binder of this spelling is respelt (00437ff0)
+add	?ForceMiniMapToBeNotCentered@CPlayerGui@@QAEXXZ	004378e0	004378e0	respell_batch LF5_PGUI_1: the PDB spelling, bound by 004378e0
+add	?ClearTargetingHighlight@CPlayerGui@@QAEXXZ	00437ff0	00437ff0	respell_batch LF5_PGUI_1: the PDB spelling, bound by 00437ff0

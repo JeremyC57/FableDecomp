@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004378e0	LF5	respell	X_self	self_other	?ForceMiniMapToBeNotCentered@CPlayerGui@@QAEXXZ	004378e0	
+00437ff0	LF5	respell	X_self	self_other	?ClearTargetingHighlight@CPlayerGui@@QAEXXZ	00437ff0	
