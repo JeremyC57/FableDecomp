@@ -5232,7 +5232,7 @@ address	symbol	status	leaf_given
 0057f29e	??$__copy@PAVCHeroMarriageInfo@@PAV1@H@std@@YIPAVCHeroMarriageInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	MATCH	??$__copy
 0057f2d1	?UninitFillN_CHeroMarriageInfo_0057f2d1@@YIPAVCHeroMarriageInfo@@PAV1@KABV1@UCRetailAllocator@@@Z	RELOCATION_MATCH	UninitFillN_CHeroMarriageInfo_0057f2d1
 0057f338	??$__copy_backward@PAVCHeroMarriageInfo@@PAV1@H@std@@YIPAVCHeroMarriageInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	MATCH	??$__copy_backward
-0057f36f	??_GCEventBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+0057f36f	??_GCEventMoralityChanged@NEntityEvents@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEventMoralityChanged@NEntityEvents@@UAEPAXI@Z
 0057f4e3	?Alloc@@YGPAVCScriptDataBase@@J@Z	RELOCATION_MATCH	Alloc
 0057f504	?Init@T@@QAEPAU1@HH@Z	MATCH	sub_0057f504
 0057f525	?Buynode@CRetailList_node0xc_dword@@QAEPAUSNode@1@ABJ@Z	RELOCATION_MATCH	Buynode
@@ -10836,7 +10836,7 @@ address	symbol	status	leaf_given
 007b3950	?Release@?$CDefPointer@$$CBVCGuardDef@@@@QAEXXZ	MATCH	?Release@?$CDefPointer@$$CBVCGuardDef@@@@QAEXXZ
 007b3b50	?Buffer_FreeAll@@YGXPAPAX0@Z	RELOCATION_MATCH	Buffer_FreeAll
 007b3b80	??$GFSerialiseVectorBinaryOut@VCCrimeWaitingForBribe@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCCrimeWaitingForBribe@@@std@@@Z	RELOCATION_MATCH	??$GFSerialiseVectorBinaryOut@
-007b3e50	??_GCEventBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+007b3e50	??_GCEventApologyReceived@NEntityEvents@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEventApologyReceived@NEntityEvents@@UAEPAXI@Z
 007b3e70	??1?$CDefPointer@$$CBVCGuardDef@@@@QAE@XZ	MATCH	??1?$CDefPointer@$$CBVCGuardDef@@@@QAE@XZ
 007b3fa0	?FreeBuffer@T@@QAEXXZ	RELOCATION_MATCH	FreeBuffer
 007b4010	?Size@?$CPersistContext_TransferableVector@VCCrimeWaitingForBribe@@@@EAEJXZ	MATCH	?Size@?$CPersistContext_TransferableVector@VCCrimeWaitingForBribe@@@@EAEJXZ
@@ -10956,7 +10956,7 @@ address	symbol	status	leaf_given
 007c25a0	?InitAttachedEffects@CTCShotDefinitionBase@@QAEXXZ	RELOCATION_MATCH	InitAttachedEffects
 007c2800	??$?RVCThing@@@?$CFilter_Bind3@VCThingFilter_IsNot@@VCThingFilter_ShotsToCheckForCollisionWith@?A0x43861dd3@@VCThingFilter_SolidToThing@@@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??$?RVCThing@@@?$CFilter_Bind3@VCThingFilter_IsNot@@VCThingFilter_ShotsToCheckForCollisionWith@?A0x43861dd3@@VCThingFilter_SolidToThing@@@@QBE_NABVCThing@@@Z
 007c2880	?thingbuilding_ip_equal@@YI_NPAUCIntelligentPointer@@0@Z	RELOCATION_MATCH	operator==<CThingBuilding>
-007c28a0	??_GCEventBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+007c28a0	??_GCEventShotStruck@NEntityEvents@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEventShotStruck@NEntityEvents@@UAEPAXI@Z
 007c2930	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z	RELOCATION_MATCH	??0?$CIntelligentPointer@
 007c2ce0	?InitMovement@CTCShotDefinitionBase@@QAEXXZ	MATCH	InitMovement
 007c2cf0	?CTCShotDefinitionBase_scalar_deleting_destructor@@YIPAXPAUCTCShotDefinitionBase@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -12529,8 +12529,8 @@ address	symbol	status	leaf_given
 00859d80	?FrameUpdate@CCombatActionBase@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CCombatActionBase@@UAEXXZ
 0085a5c0	?Release@?$CDefPointer@$$CBVCMeleeCombatKnockdownEffects@@@@QAEXXZ	MATCH	?Release@?$CDefPointer@$$CBVCMeleeCombatKnockdownEffects@@@@QAEXXZ
 0085a680	?GetPointType_CTCCameraPointFixedPoint_@@YI_NPAVCTCCameraPointDefinitionBase@@PAXPAPAV1@@Z	MATCH	GetPointType<CTCCameraPointFixedPoint>
-0085a7b0	??_GCEventBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
-0085a7d0	??_GCEventBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+0085a7b0	??_GCEventAttackedWithMeleeWeaponWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEventAttackedWithMeleeWeaponWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z
+0085a7d0	??_GCEventAttackedWithBareHandsWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEventAttackedWithBareHandsWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z
 0085a840	??0?$CCountedPointer@VCCombatActionBase@@@@QAE@PAVCCombatActionBase@@@Z	RELOCATION_MATCH	??0?$CCountedPointer@VCCombatActionBase@@@@QAE@PAVCCombatActionBase@@@Z
 0085a8d0	??1?$CDefPointer@$$CBVCMeleeCombatKnockdownEffects@@@@QAE@XZ	MATCH	??1?$CDefPointer@$$CBVCMeleeCombatKnockdownEffects@@@@QAE@XZ
 0085a960	??$for_each@V?$_List_const_iterator@V?$_List_val@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@V?$allocator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@@std@@VCGetActiveStrikeEventThatIsFirstToFinish@?A0x8c15ceaa@@@std@@YI?AVCGetActiveStrikeEventThatIsFirstToFinish@?A0x8c15ceaa@@V?$_List_const_iterator@V?$_List_val@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@V?$allocator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@@0@0V12@@Z	MATCH	??$for_each@V?$_List_const_iterator@V?$_List_val@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@V?$allocator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@@std@@VCGetActiveStrikeEventThatIsFirstToFinish@?A0x
@@ -12893,7 +12893,7 @@ address	symbol	status	leaf_given
 0087fe50	?GetAnimDelayTime@CCreatureAction_StabbedToDeath@@UBEJXZ	MATCH	?GetAnimDelayTime@CCreatureAction_StabbedToDeath@@UBEJXZ
 0087fe60	?GetAnimationTransitionInTime@CCreatureAction_StabbedToDeath_Methods@@QAEHXZ	MATCH	GetAnimationTransitionInTime
 0087fe80	??_GCCreatureAction_StabbedToDeath@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-0087fea0	??_GCEventBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+0087fea0	??_GCEventKicked@NEntityEvents@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEventKicked@NEntityEvents@@UAEPAXI@Z
 0087ff30	??_GCEventBase_Derived_0087ff30@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_CEventBase_Derived_0087ff30
 0087ff60	??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1@Z	RELOCATION_MATCH	??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1@Z
 00880020	?IsToPerformActionOnStrike@CCombatAction_KickThingOnGround@@UBE_NXZ	MATCH	IsToPerformActionOnStrike

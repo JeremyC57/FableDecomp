@@ -1,0 +1,5 @@
+007b3e50.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0057f36f.obj
+007c28a0.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0057f36f.obj
+0085a7b0.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0057f36f.obj
+0085a7d0.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0057f36f.obj
+0087fea0.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0057f36f.obj

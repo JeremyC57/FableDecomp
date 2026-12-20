@@ -1,0 +1,21 @@
+addr       parity           behav  name
+0057f36f   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005c0754   RELOCATION_MATCH PASS   `scalar deleting destructor'
+007b3e50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+007c28a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0085a7b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0085a7d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00864e00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0087dd70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0087fea0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 9
+  0057f36f RELOCATION_MATCH NEntityEvents::CEventMoralityChanged::??_GCEventMoralityChanged@NEntityEvents@@UAEPAXI@Z
+  005c0754 RELOCATION_MATCH NEntityEvents::CEventReceivedItemInInventory::??_GCEventReceivedItemInInventory@NEntityEvents@@UAEPAXI@Z
+  007b3e50 RELOCATION_MATCH NEntityEvents::CEventApologyReceived::??_GCEventApologyReceived@NEntityEvents@@UAEPAXI@Z
+  007c28a0 RELOCATION_MATCH NEntityEvents::CEventShotStruck::??_GCEventShotStruck@NEntityEvents@@UAEPAXI@Z
+  0085a7b0 RELOCATION_MATCH NEntityEvents::CEventAttackedWithMeleeWeaponWithoutHittingAnything::??_GCEventAttackedWithMeleeWeaponWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z
+  0085a7d0 RELOCATION_MATCH NEntityEvents::CEventAttackedWithBareHandsWithoutHittingAnything::??_GCEventAttackedWithBareHandsWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z
+  00864e00 RELOCATION_MATCH NEntityEvents::CEventHeroHasBeenSpokenToByVillagers::??_GCEventHeroHasBeenSpokenToByVillagers@NEntityEvents@@UAEPAXI@Z
+  0087dd70 RELOCATION_MATCH NEntityEvents::CEventAttackedWithFlourishWithoutHittingAnything::??_GCEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z
+  0087fea0 RELOCATION_MATCH NEntityEvents::CEventKicked::??_GCEventKicked@NEntityEvents@@UAEPAXI@Z

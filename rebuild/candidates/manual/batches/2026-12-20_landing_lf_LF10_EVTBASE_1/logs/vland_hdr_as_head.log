@@ -1,0 +1,37 @@
+addr       parity           behav  name
+0057c2e6   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0057c2e6   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0057c2e6   WARN SHARED_HEADER_AVAILABLE CTCHero (engine/CTCHero.h)
+0057c2e6   WARN SHARED_HEADER_AVAILABLE CTCEntityEvents (engine/CTCEntityEvents.h)
+0057c2e6   WARN SHARED_HEADER_AVAILABLE CTCSoundPlayer (engine/CTCSoundPlayer.h)
+0057c2e6   WARN SHARED_HEADER_AVAILABLE CTCHeroMorph (engine/CTCHeroMorph.h)
+0057c2e6   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+0057c2e6   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0057c2e6   WARN SHARED_HEADER_AVAILABLE CHeroStatsDef (engine/CHeroStatsDef.h)
+0057c2e6   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+0057c2e6   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0057c2e6   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+0057c2e6   RELOCATION_MATCH PASS   SetMorality
+00859d80   WARN SHARED_HEADER_AVAILABLE CBaseObjectPointer (engine/CBaseObjectPointer.h)
+00859d80   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00859d80   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00859d80   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+00859d80   RELOCATION_MATCH PASS   FrameUpdate
+008643a0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+008643a0   WARN SHARED_HEADER_AVAILABLE CSoundMap (engine/CSoundMap.h)
+008643a0   WARN SHARED_HEADER_AVAILABLE CEntitySoundDef (engine/CEntitySoundDef.h)
+008643a0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+008643a0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+008643a0   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+008643a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008643a0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008643a0   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+008643a0   WARN SHARED_HEADER_AVAILABLE CSoundInit (engine/CSoundInit.h)
+008643a0   WARN SHARED_HEADER_AVAILABLE CTCSoundPlayer (engine/CTCSoundPlayer.h)
+008643a0   WARN SHARED_HEADER_AVAILABLE CTCEntityEvents (engine/CTCEntityEvents.h)
+008643a0   RELOCATION_MATCH PASS   Talk
+
+WINS: 3
+  0057c2e6 RELOCATION_MATCH CTCHeroStats::?SetMorality@CTCHeroStats@@QAEXJ@Z
+  00859d80 RELOCATION_MATCH CCombatActionBase::?FrameUpdate@CCombatActionBase@@UAEXXZ
+  008643a0 RELOCATION_MATCH NCreatureAI::?Talk@NCreatureAI@@YIXAAVCThingAICreature@@AAVCThingCreatureBase@@ABVCCharString@@_N3@Z

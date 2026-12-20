@@ -1,0 +1,5 @@
+0057c2e6.obj ??_7CEventBase@NEntityEvents@@6B@ retail 0124f2c4 slots 5 OK notes 0
+  0 OK 0057a502 ??_ECEventBase@NEntityEvents@@UAEPAXI@Z ??_G bytes EQ (29)
+0057c2e6.obj ??_7CEventMoralityChanged@NEntityEvents@@6B@ retail 0124f2dc slots 5 OK notes 0
+  0 OK 0057f36f ??_ECEventMoralityChanged@NEntityEvents@@UAEPAXI@Z ??_G bytes EQ (29)
+GATE2 OK

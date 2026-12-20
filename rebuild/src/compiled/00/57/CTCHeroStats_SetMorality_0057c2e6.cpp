@@ -95,22 +95,20 @@ class CCharString { public:
     ~CCharString();                                  // 0x0099EAE0
 };
 
-namespace NEntityEvents {
-class CEventBase { public:
-    long WorldFrame;                                 // +0x04
-    CEventBase() : WorldFrame(0) {}
-    virtual ~CEventBase();
-};
-}
-
-namespace NEntityEvents {
-class CEventMoralityChanged : public NEntityEvents::CEventBase { public:          // vtable 0x0124F2DC
-    long ChangedBy;                                  // +0x08
-    CEventMoralityChanged(long changedBy) : ChangedBy(changedBy) {}
-    virtual ~CEventMoralityChanged();                // 0x0057F36F
-    virtual long GetType() const;                    // 0x0057A535
-};
-}
+// The morality-changed event (kit LF10_EVTBASE_1): the shared class model on the canonical NEntityEvents::CEventBase with its inline empty
+//   destructor (was a local model with out-of-line virtual destructors, whose ??_G / ??_7 copies differed from the homes 0x0057F36F /
+//   0x0124F2DC; GetType returned long). The implicit ??_GCEventMoralityChanged this unit emits is the home's size form.
+// Fidelity: row device, not retail (kit LF2_CHARGING_1 precedent): the unit's frame-pointer pragmas are reset around the canonical
+//   CEventBase so its ??_GCEventBase copy is the home 0x0057A502's form (no frame pointer; the header's own size region).
+#pragma optimize("", on)
+#define FABLE_RETAIL_CEVENTCREATURECHARGING_INLINE_DTOR
+#include "engine/NEntityEvents_CEventCreatureCharging.h"
+// Fidelity: row device, not retail (kit LF2_CHARGING_1 precedent): the canonical header's region ends with optimize("", on), so the
+//   unit restates its size pragma before the class header (VC7.1 compiles the implicit deleting destructor under the state at the class
+//   definition; retail 0x0057F36F is the size form without a frame pointer), then its frame-pointer pragma for the leaf below.
+#pragma optimize("s", on)
+#include "engine/NEntityEvents_CEventMoralityChanged.h"
+#pragma optimize("y", off)
 
 enum ETutorialCategory;   // MS forward enum (PDB parameter type)
 class CTCHero { public:

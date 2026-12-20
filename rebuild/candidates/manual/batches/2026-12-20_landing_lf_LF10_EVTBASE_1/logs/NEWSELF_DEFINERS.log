@@ -1,0 +1,9 @@
+orphan check: 6 symbols to census (--symbols)
+orphan check: 23 landed candidate objects
+orphan check: symbol cache 23 hits, 0 compiled ($S/orphan_cache)
+  ??_GCEventApologyReceived@NEntityEvents@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCEventAttackedWithBareHandsWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEventAttackedWithMeleeWeaponWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEventKicked@NEntityEvents@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCEventMoralityChanged@NEntityEvents@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEventShotStruck@NEntityEvents@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared

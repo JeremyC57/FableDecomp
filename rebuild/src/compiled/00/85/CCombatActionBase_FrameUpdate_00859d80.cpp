@@ -14,14 +14,11 @@
 #define __forceinline inline __attribute__((always_inline))
 #endif
 class C3DVector;class CCombatActionBase;
-namespace NEntityEvents {
-class CEventBase { public:
-    virtual ~CEventBase();virtual long GetEventType()const=0;
-    long WorldFrame;CEventBase():WorldFrame(0){}
-};
-struct CEventAttackedWithMeleeWeaponWithoutHittingAnything:CEventBase {virtual ~CEventAttackedWithMeleeWeaponWithoutHittingAnything();virtual long GetEventType()const;}; //vtable01276484 type30
-struct CEventAttackedWithBareHandsWithoutHittingAnything:CEventBase {virtual ~CEventAttackedWithBareHandsWithoutHittingAnything();virtual long GetEventType()const;}; //vtable0127649C type31
-}
+// The two miss events (kit LF10_EVTBASE_1): the shared class models on the canonical NEntityEvents::CEventBase with its inline empty
+//   destructor (was a local two-slot model with out-of-line virtual destructors and a made-up GetEventType, whose ??_G / ??_7 copies
+//   differed from the homes 0x0085A7B0 / 0x0085A7D0 / 0x0124F2C4). Vtables 0x01276484 / 0x0127649C.
+#include "engine/NEntityEvents_CEventAttackedWithMeleeWeaponWithoutHittingAnything.h"
+#include "engine/NEntityEvents_CEventAttackedWithBareHandsWithoutHittingAnything.h"
 // agentNF17: the InterfaceEntry / InterfaceMap stand-ins are the explicit specialisation CVectorMap<ETCInterfaceType, CTCBase*> (the
 //   landed 0x0074EE90 idiom) and its std::pair value_type; 0x0040F020 is its LowerBound (NF14 / established spelling).
 class CTCBase;

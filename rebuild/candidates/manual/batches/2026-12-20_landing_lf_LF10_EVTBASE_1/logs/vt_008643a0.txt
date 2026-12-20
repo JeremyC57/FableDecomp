@@ -1,0 +1,5 @@
+008643a0.obj ??_7CEventBase@NEntityEvents@@6B@ retail 0124f2c4 slots 5 OK notes 0
+  0 OK 0057a502 ??_ECEventBase@NEntityEvents@@UAEPAXI@Z ??_G bytes EQ (29)
+008643a0.obj ??_7CEventHeroHasBeenSpokenToByVillagers@NEntityEvents@@6B@ retail 01276e00 slots 5 OK notes 0
+  0 OK 00864e00 ??_ECEventHeroHasBeenSpokenToByVillagers@NEntityEvents@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

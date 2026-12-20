@@ -1,0 +1,6 @@
+??_GCEventApologyReceived@NEntityEvents@@UAEPAXI@Z
+??_GCEventAttackedWithBareHandsWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z
+??_GCEventAttackedWithMeleeWeaponWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z
+??_GCEventKicked@NEntityEvents@@UAEPAXI@Z
+??_GCEventMoralityChanged@NEntityEvents@@UAEPAXI@Z
+??_GCEventShotStruck@NEntityEvents@@UAEPAXI@Z

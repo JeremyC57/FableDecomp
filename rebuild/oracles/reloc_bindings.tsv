@@ -46267,3 +46267,9 @@ __real@40c90fdb	0128f608	00b4ac10
 ?ReleaseQueue@CCodaSource@@QAEXXZ	00c43810	00c35d50
 ?FlushQueue@CCodaSource@@QAEXXZ	00c437c0	00c437c0
 ?DeleteData@?$CCountedPointer@VCEntityScriptBindingBase@@@@SIXPAX@Z	00cb8d30	00cb8230
+??_GCEventMoralityChanged@NEntityEvents@@UAEPAXI@Z	0057f36f	0057f36f
+??_GCEventApologyReceived@NEntityEvents@@UAEPAXI@Z	007b3e50	007b3e50
+??_GCEventShotStruck@NEntityEvents@@UAEPAXI@Z	007c28a0	007c28a0
+??_GCEventAttackedWithMeleeWeaponWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z	0085a7b0	0085a7b0
+??_GCEventAttackedWithBareHandsWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z	0085a7d0	0085a7d0
+??_GCEventKicked@NEntityEvents@@UAEPAXI@Z	0087fea0	0087fea0

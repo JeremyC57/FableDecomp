@@ -154,22 +154,11 @@ public:
     unsigned long PlayAttachedSample(const CSoundPair& pair, const CSoundInit& init, bool a, bool b, bool c);   // 0x0066B280
 };
 
-namespace NEntityEvents {
-enum EEventType { EVENT_TYPE_0x12 = 0x12 };
-class CEventBase {
-public:
-    CEventBase() : WorldFrame(0) { }
-    virtual ~CEventBase();
-    virtual EEventType GetType() const;
-    long WorldFrame;                                        // +0x04
-};
-class CEventHeroHasBeenSpokenToByVillagers : public CEventBase {
-public:
-    virtual ~CEventHeroHasBeenSpokenToByVillagers();
-    virtual EEventType GetType() const;
-    virtual long GetLifeTime() const;
-};
-}
+// The event (kit LF10_EVTBASE_1): the shared class model on the canonical NEntityEvents::CEventBase with its inline empty destructor (was a
+//   local model with out-of-line virtual destructors, whose ??_G copy called ~CEventHeroHasBeenSpokenToByVillagers where retail's home
+//   0x00864E00 inlines it); EEventType from the shared enum header (both PDBs: EVENT_HERO_HAS_BEEN_SPOKEN_TO_BY_VILLAGERS = 18 = 0x12).
+#include "engine/NEntityEvents_EEventType.h"
+#include "engine/NEntityEvents_CEventHeroHasBeenSpokenToByVillagers.h"
 
 class CTCEntityEvents {                                     // interface type 0x42
 public:
@@ -188,7 +177,7 @@ void __fastcall Talk(CThingAICreature& creature, CThingCreatureBase& listener, c
         CTCSoundPlayer* sound_player = (CTCSoundPlayer*)creature.GetTC(0x10);
         if (creature.PBaseDef->GetSubDef(&sound_def) && listener.HasTC(0x42)) {
             CTCEntityEvents* events = (CTCEntityEvents*)listener.GetTC(0x42);
-            if (!tell_listener || !events->HasEventOfType(NEntityEvents::EVENT_TYPE_0x12)) {
+            if (!tell_listener || !events->HasEventOfType(NEntityEvents::EVENT_HERO_HAS_BEEN_SPOKEN_TO_BY_VILLAGERS)) {
                 const CSoundPair* pair = sound_def->SoundMap.GetPSoundPair(name);
                 if (pair) {
                     sound_player->PlayAttachedSample(*pair, CSoundInit(), true, false, false);

@@ -1,22 +1,20 @@
-// CEventBase::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
-// Leaf: ScalarDeletingDestructor
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0085A7B0, oracle length 31 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CEventBase::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
-// The compiler-generated deleting destructor for an empty inline `virtual ~CEventBase() {}`: it
-// restores the class's vtable (0x0124F2C4, named through rtti-vtables.tsv), frees the object when
-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
-// inline destructor is re-emitted in every translation unit that needs it, which is why 94
-// byte-identical copies exist; this file is the copy at this address.
-struct CEventBase {
-    virtual ~CEventBase() { }
-};
+// Leaf: ??_GCEventAttackedWithMeleeWeaponWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z
+// NEntityEvents::CEventAttackedWithMeleeWeaponWithoutHittingAnything::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor: the implicit
+//   empty ~CEventAttackedWithMeleeWeaponWithoutHittingAnything and the inline empty ~CEventBase leave only the CEventBase vtable store (0x0124F2C4), then operator delete when bit 0
+//   of the flags is set; returns this
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0085A7B0, 31 bytes (speed form).
+// Identity (LF8_EVTGDEL_1): slot 0 of the CEventAttackedWithMeleeWeaponWithoutHittingAnything vftable 0x01276484 (RTTI .?AVCEventAttackedWithMeleeWeaponWithoutHittingAnything@NEntityEvents@@, rebuild/manifest/rtti-vtables-full.tsv;
+//   the body fills only that slot). Was the global stand-in ??_GCEventBase@@UAEPAXI@Z, a wrong landed name shared by 11 addresses; only 0x0057A502 is the
+//   CEventBase deleting destructor itself (vtable 0x0124F2C4). The class name is the RTTI type descriptor's.
+// Name: FableWin.pdb ??_E (0x0282AA90) + Ego_d ??_G (egod_carved_names.tsv); VC7.1 emits the body as ??_G with ??_E
+//   a weak alias (no array new in the unit), so the leaf is the defined ??_G (as 0x0057A502).
+#include "engine/NEntityEvents_CEventAttackedWithMeleeWeaponWithoutHittingAnything.h"     // the shared class model on the canonical CEventBase with its inline empty destructor (kit LF10_EVTBASE_1)
 
-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
-// unit that constructs the object; this helper is that construction, nothing more.
+// VC7.1 emits a class's vtable (and the deleting destructor it names) in every unit that uses it; this helper is that use, nothing more
+//   (file-local: it was the external ?MakeOne@@YAPAXXZ that the landed scaffolding rows defined strongly).
+namespace {
 void* MakeOne()
 {
-    return new CEventBase;
+    return new NEntityEvents::CEventAttackedWithMeleeWeaponWithoutHittingAnything;
+}
 }

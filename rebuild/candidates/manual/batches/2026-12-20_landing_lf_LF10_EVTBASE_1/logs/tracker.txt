@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	0057f36f	agree_std	->	agree_pdb	1	??_GCEventMoralityChanged@NEntityEvents@@UAEPAXI@Z
+MOVE	007b3e50	agree_std	->	agree_pdb	1	??_GCEventApologyReceived@NEntityEvents@@UAEPAXI@Z
+MOVE	007c28a0	agree_std	->	agree_pdb	1	??_GCEventShotStruck@NEntityEvents@@UAEPAXI@Z
+MOVE	0085a7b0	agree_std	->	agree_pdb	1	??_GCEventAttackedWithMeleeWeaponWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z
+MOVE	0085a7d0	agree_std	->	agree_pdb	1	??_GCEventAttackedWithBareHandsWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z
+MOVE	0087fea0	agree_std	->	agree_pdb	1	??_GCEventKicked@NEntityEvents@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
