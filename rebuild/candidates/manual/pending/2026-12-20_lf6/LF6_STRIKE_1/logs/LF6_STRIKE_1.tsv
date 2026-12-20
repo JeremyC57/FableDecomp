@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0085b090	LF6	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@SIXPAX@Z	0085b090,00859a70	
+0085b250	LF6	respell	X_self	self_other	??0?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@QAE@PAVCStrikeEvent@CCombatActionBase@@@Z	0085b250	

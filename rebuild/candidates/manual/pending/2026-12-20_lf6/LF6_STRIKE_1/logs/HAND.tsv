@@ -1,0 +1,2 @@
+owner	old	new	target
+0085b250	?Destroy_0085b090@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@SIXPAX@Z	0085b090

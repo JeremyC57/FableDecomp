@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+00859a70	?SetupCombatStrikeEvents@CCombatActionBase@@IAEXXZ	?SetupCombatStrikeEvents@CCombatActionBase@@IAEXXZ
+0085b090	?DestroyNamedBufferOwner_0085b090@@YIXPAUCNamedBufferOwner_0085b090@@@Z	?DeleteData@?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@SIXPAX@Z
+0085b250	??0CCountedPointer_0085b090@@QAE@PAX@Z	??0?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@QAE@PAVCStrikeEvent@CCombatActionBase@@@Z	?Destroy_0085b090@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@SIXPAX@Z

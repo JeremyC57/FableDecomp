@@ -1,0 +1,2 @@
+address	field	old	new
+0085b090	name	_global::DestroyNamedBufferOwner_0085b090	CCountedPointer<CCombatActionBase::CStrikeEvent>::DeleteData
