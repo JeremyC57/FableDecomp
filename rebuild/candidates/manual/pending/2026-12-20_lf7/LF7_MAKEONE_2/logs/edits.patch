@@ -1,0 +1,926 @@
+diff --git a/rebuild/src/compiled/00/41/CActionParam_ScalarDeletingDestructor_0041c88f.cpp b/rebuild/src/compiled/00/41/CActionParam_ScalarDeletingDestructor_0041c88f.cpp
+index 3fec22ca0b..96f96256c6 100644
+--- a/rebuild/src/compiled/00/41/CActionParam_ScalarDeletingDestructor_0041c88f.cpp
++++ b/rebuild/src/compiled/00/41/CActionParam_ScalarDeletingDestructor_0041c88f.cpp
+@@ -10,7 +10,11 @@
+ 
+ // VC7.1 emits a class's vftable (and the deleting destructor it references) in a translation unit that constructs the object; this
+ // helper is that construction, nothing more.
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 (19 after LF5_MAKEONE_1) landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new NUISystem::CActionParam;
+ }
++}
+diff --git a/rebuild/src/compiled/00/41/CActionParam_ScalarDeletingDestructor_0041c8c5.cpp b/rebuild/src/compiled/00/41/CActionParam_ScalarDeletingDestructor_0041c8c5.cpp
+index 8025fb7263..b5c382cbab 100644
+--- a/rebuild/src/compiled/00/41/CActionParam_ScalarDeletingDestructor_0041c8c5.cpp
++++ b/rebuild/src/compiled/00/41/CActionParam_ScalarDeletingDestructor_0041c8c5.cpp
+@@ -12,7 +12,11 @@
+ 
+ // VC7.1 emits a class's vftable (and the deleting destructor it references) in a translation unit that constructs the object; this
+ // helper is that construction, nothing more.
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 (19 after LF5_MAKEONE_1) landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new NUISystem::CActionParamULONG(0);
+ }
++}
+diff --git a/rebuild/src/compiled/00/41/CEnginePrimitiveHandle_scalardeletingdestructor_0041c500.cpp b/rebuild/src/compiled/00/41/CEnginePrimitiveHandle_scalardeletingdestructor_0041c500.cpp
+index be0969e067..9cf15f3525 100644
+--- a/rebuild/src/compiled/00/41/CEnginePrimitiveHandle_scalardeletingdestructor_0041c500.cpp
++++ b/rebuild/src/compiled/00/41/CEnginePrimitiveHandle_scalardeletingdestructor_0041c500.cpp
+@@ -65,7 +65,11 @@ class CEnginePrimitiveHandle : public CBaseClass { public:       // vtable 0x012
+ };
+ 
+ // VC7.1 emits the class's vtable and scalar deleting destructor in a TU that constructs it; this helper is that construction.
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 (19 after LF5_MAKEONE_1) landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CEnginePrimitiveHandle;
+-}
+\ No newline at end of file
++}
++}
+diff --git a/rebuild/src/compiled/00/47/CActionParam_ScalarDeletingDestructor_0047ce87.cpp b/rebuild/src/compiled/00/47/CActionParam_ScalarDeletingDestructor_0047ce87.cpp
+index 747b09b9b2..6bd68b0622 100644
+--- a/rebuild/src/compiled/00/47/CActionParam_ScalarDeletingDestructor_0047ce87.cpp
++++ b/rebuild/src/compiled/00/47/CActionParam_ScalarDeletingDestructor_0047ce87.cpp
+@@ -12,7 +12,11 @@
+ 
+ // VC7.1 emits a class's vftable (and the deleting destructor it references) in a translation unit that constructs the object; this
+ // helper is that construction, nothing more.
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 (19 after LF5_MAKEONE_1) landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new NUISystem::CActionParamState(0);
+ }
++}
+diff --git a/rebuild/src/compiled/00/47/CActionParam_ScalarDeletingDestructor_0047cebd.cpp b/rebuild/src/compiled/00/47/CActionParam_ScalarDeletingDestructor_0047cebd.cpp
+index a22af0c045..9f3085a47f 100644
+--- a/rebuild/src/compiled/00/47/CActionParam_ScalarDeletingDestructor_0047cebd.cpp
++++ b/rebuild/src/compiled/00/47/CActionParam_ScalarDeletingDestructor_0047cebd.cpp
+@@ -12,7 +12,11 @@
+ 
+ // VC7.1 emits a class's vftable (and the deleting destructor it references) in a translation unit that constructs the object; this
+ // helper is that construction, nothing more.
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 (19 after LF5_MAKEONE_1) landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new NUISystem::CActionParamSLONG(0);
+ }
++}
+diff --git a/rebuild/src/compiled/00/47/CActionParam_ScalarDeletingDestructor_0047cef3.cpp b/rebuild/src/compiled/00/47/CActionParam_ScalarDeletingDestructor_0047cef3.cpp
+index 0104692e85..30c29f9a4e 100644
+--- a/rebuild/src/compiled/00/47/CActionParam_ScalarDeletingDestructor_0047cef3.cpp
++++ b/rebuild/src/compiled/00/47/CActionParam_ScalarDeletingDestructor_0047cef3.cpp
+@@ -12,7 +12,11 @@
+ 
+ // VC7.1 emits a class's vftable (and the deleting destructor it references) in a translation unit that constructs the object; this
+ // helper is that construction, nothing more.
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 (19 after LF5_MAKEONE_1) landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new NUISystem::CActionParamEBOOL(false);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCActionUseAcceptBoast_scalardeletingdestructor_004dc211.cpp b/rebuild/src/compiled/00/4d/CTCActionUseAcceptBoast_scalardeletingdestructor_004dc211.cpp
+index 6e1a504422..0a94355299 100644
+--- a/rebuild/src/compiled/00/4d/CTCActionUseAcceptBoast_scalardeletingdestructor_004dc211.cpp
++++ b/rebuild/src/compiled/00/4d/CTCActionUseAcceptBoast_scalardeletingdestructor_004dc211.cpp
+@@ -19,7 +19,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCActionUseAcceptBoast(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCActionUseActivateQuest_scalardeletingdestructor_004dcb79.cpp b/rebuild/src/compiled/00/4d/CTCActionUseActivateQuest_scalardeletingdestructor_004dcb79.cpp
+index 3efaf37a47..e1a3990cb6 100644
+--- a/rebuild/src/compiled/00/4d/CTCActionUseActivateQuest_scalardeletingdestructor_004dcb79.cpp
++++ b/rebuild/src/compiled/00/4d/CTCActionUseActivateQuest_scalardeletingdestructor_004dcb79.cpp
+@@ -19,7 +19,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCActionUseActivateQuest(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCActionUseBlowHorn_scalardeletingdestructor_004dc19f.cpp b/rebuild/src/compiled/00/4d/CTCActionUseBlowHorn_scalardeletingdestructor_004dc19f.cpp
+index d3ac94eec6..3520b6da05 100644
+--- a/rebuild/src/compiled/00/4d/CTCActionUseBlowHorn_scalardeletingdestructor_004dc19f.cpp
++++ b/rebuild/src/compiled/00/4d/CTCActionUseBlowHorn_scalardeletingdestructor_004dc19f.cpp
+@@ -19,7 +19,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCActionUseBlowHorn(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCActionUseChest_scalardeletingdestructor_004dc69e.cpp b/rebuild/src/compiled/00/4d/CTCActionUseChest_scalardeletingdestructor_004dc69e.cpp
+index 9b1a2dc676..31a23ac06f 100644
+--- a/rebuild/src/compiled/00/4d/CTCActionUseChest_scalardeletingdestructor_004dc69e.cpp
++++ b/rebuild/src/compiled/00/4d/CTCActionUseChest_scalardeletingdestructor_004dc69e.cpp
+@@ -19,7 +19,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCActionUseChest(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCActionUseKickChicken_scalardeletingdestructor_004dc2a0.cpp b/rebuild/src/compiled/00/4d/CTCActionUseKickChicken_scalardeletingdestructor_004dc2a0.cpp
+index 2d3f0a0c3f..87ab3496af 100644
+--- a/rebuild/src/compiled/00/4d/CTCActionUseKickChicken_scalardeletingdestructor_004dc2a0.cpp
++++ b/rebuild/src/compiled/00/4d/CTCActionUseKickChicken_scalardeletingdestructor_004dc2a0.cpp
+@@ -19,7 +19,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCActionUseKickChicken(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCActionUseMapTable_scalardeletingdestructor_004dc12d.cpp b/rebuild/src/compiled/00/4d/CTCActionUseMapTable_scalardeletingdestructor_004dc12d.cpp
+index e02dfafe5b..556a68e22d 100644
+--- a/rebuild/src/compiled/00/4d/CTCActionUseMapTable_scalardeletingdestructor_004dc12d.cpp
++++ b/rebuild/src/compiled/00/4d/CTCActionUseMapTable_scalardeletingdestructor_004dc12d.cpp
+@@ -19,7 +19,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCActionUseMapTable(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCActionUsePickUpGenericBox_scalardeletingdestructor_004dc0bb.cpp b/rebuild/src/compiled/00/4d/CTCActionUsePickUpGenericBox_scalardeletingdestructor_004dc0bb.cpp
+index 4066f0b153..471eb56b1e 100644
+--- a/rebuild/src/compiled/00/4d/CTCActionUsePickUpGenericBox_scalardeletingdestructor_004dc0bb.cpp
++++ b/rebuild/src/compiled/00/4d/CTCActionUsePickUpGenericBox_scalardeletingdestructor_004dc0bb.cpp
+@@ -19,7 +19,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCActionUsePickUpGenericBox(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCActionUsePickUp_scalardeletingdestructor_004dc082.cpp b/rebuild/src/compiled/00/4d/CTCActionUsePickUp_scalardeletingdestructor_004dc082.cpp
+index 0b29fbc73c..30699b12a3 100644
+--- a/rebuild/src/compiled/00/4d/CTCActionUsePickUp_scalardeletingdestructor_004dc082.cpp
++++ b/rebuild/src/compiled/00/4d/CTCActionUsePickUp_scalardeletingdestructor_004dc082.cpp
+@@ -19,7 +19,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCActionUsePickUp(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCActionUsePutInInventory_scalardeletingdestructor_004dc0f4.cpp b/rebuild/src/compiled/00/4d/CTCActionUsePutInInventory_scalardeletingdestructor_004dc0f4.cpp
+index 011648fbc5..74b75703e3 100644
+--- a/rebuild/src/compiled/00/4d/CTCActionUsePutInInventory_scalardeletingdestructor_004dc0f4.cpp
++++ b/rebuild/src/compiled/00/4d/CTCActionUsePutInInventory_scalardeletingdestructor_004dc0f4.cpp
+@@ -19,7 +19,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCActionUsePutInInventory(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCActionUseSearch_scalardeletingdestructor_004dc166.cpp b/rebuild/src/compiled/00/4d/CTCActionUseSearch_scalardeletingdestructor_004dc166.cpp
+index 9e635b0b47..efdbfe537e 100644
+--- a/rebuild/src/compiled/00/4d/CTCActionUseSearch_scalardeletingdestructor_004dc166.cpp
++++ b/rebuild/src/compiled/00/4d/CTCActionUseSearch_scalardeletingdestructor_004dc166.cpp
+@@ -19,7 +19,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCActionUseSearch(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCActionUseSign_scalardeletingdestructor_004dbfe8.cpp b/rebuild/src/compiled/00/4d/CTCActionUseSign_scalardeletingdestructor_004dbfe8.cpp
+index f051cb562f..767f5f78e2 100644
+--- a/rebuild/src/compiled/00/4d/CTCActionUseSign_scalardeletingdestructor_004dbfe8.cpp
++++ b/rebuild/src/compiled/00/4d/CTCActionUseSign_scalardeletingdestructor_004dbfe8.cpp
+@@ -19,7 +19,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCActionUseSign(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCActionUseStartExtrapolationMorph_scalardeletingdestructor_004dc24a.cpp b/rebuild/src/compiled/00/4d/CTCActionUseStartExtrapolationMorph_scalardeletingdestructor_004dc24a.cpp
+index cb7717076a..471ad20f97 100644
+--- a/rebuild/src/compiled/00/4d/CTCActionUseStartExtrapolationMorph_scalardeletingdestructor_004dc24a.cpp
++++ b/rebuild/src/compiled/00/4d/CTCActionUseStartExtrapolationMorph_scalardeletingdestructor_004dc24a.cpp
+@@ -19,7 +19,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCActionUseStartExtrapolationMorph(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCActionUseSwitch_scalardeletingdestructor_004dc5ab.cpp b/rebuild/src/compiled/00/4d/CTCActionUseSwitch_scalardeletingdestructor_004dc5ab.cpp
+index 3847db9006..92d9fe3a62 100644
+--- a/rebuild/src/compiled/00/4d/CTCActionUseSwitch_scalardeletingdestructor_004dc5ab.cpp
++++ b/rebuild/src/compiled/00/4d/CTCActionUseSwitch_scalardeletingdestructor_004dc5ab.cpp
+@@ -19,7 +19,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCActionUseSwitch(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCActionUseTorch_scalardeletingdestructor_004dbfaf.cpp b/rebuild/src/compiled/00/4d/CTCActionUseTorch_scalardeletingdestructor_004dbfaf.cpp
+index 3e2ad1a814..d664d70dd3 100644
+--- a/rebuild/src/compiled/00/4d/CTCActionUseTorch_scalardeletingdestructor_004dbfaf.cpp
++++ b/rebuild/src/compiled/00/4d/CTCActionUseTorch_scalardeletingdestructor_004dbfaf.cpp
+@@ -20,7 +20,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCActionUseTorch(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCActionUseWallMount_scalardeletingdestructor_004dcc0b.cpp b/rebuild/src/compiled/00/4d/CTCActionUseWallMount_scalardeletingdestructor_004dcc0b.cpp
+index 633ea3117a..76e9461d52 100644
+--- a/rebuild/src/compiled/00/4d/CTCActionUseWallMount_scalardeletingdestructor_004dcc0b.cpp
++++ b/rebuild/src/compiled/00/4d/CTCActionUseWallMount_scalardeletingdestructor_004dcc0b.cpp
+@@ -19,7 +19,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCActionUseWallMount(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCActionUseWindow_scalardeletingdestructor_004dc1d8.cpp b/rebuild/src/compiled/00/4d/CTCActionUseWindow_scalardeletingdestructor_004dc1d8.cpp
+index 2d6dc7f43e..33c839a441 100644
+--- a/rebuild/src/compiled/00/4d/CTCActionUseWindow_scalardeletingdestructor_004dc1d8.cpp
++++ b/rebuild/src/compiled/00/4d/CTCActionUseWindow_scalardeletingdestructor_004dc1d8.cpp
+@@ -19,7 +19,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCActionUseWindow(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCCarriedActionUseAbility_scalardeletingdestructor_004dcf8b.cpp b/rebuild/src/compiled/00/4d/CTCCarriedActionUseAbility_scalardeletingdestructor_004dcf8b.cpp
+index e453340d80..6a4453aa2d 100644
+--- a/rebuild/src/compiled/00/4d/CTCCarriedActionUseAbility_scalardeletingdestructor_004dcf8b.cpp
++++ b/rebuild/src/compiled/00/4d/CTCCarriedActionUseAbility_scalardeletingdestructor_004dcf8b.cpp
+@@ -24,7 +24,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCCarriedActionUseAbility(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCCarriedActionUseActivateQuest_scalardeletingdestructor_004dc953.cpp b/rebuild/src/compiled/00/4d/CTCCarriedActionUseActivateQuest_scalardeletingdestructor_004dc953.cpp
+index 1e0de50f18..8002c46554 100644
+--- a/rebuild/src/compiled/00/4d/CTCCarriedActionUseActivateQuest_scalardeletingdestructor_004dc953.cpp
++++ b/rebuild/src/compiled/00/4d/CTCCarriedActionUseActivateQuest_scalardeletingdestructor_004dc953.cpp
+@@ -24,7 +24,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCCarriedActionUseActivateQuest(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCCarriedActionUseBase_scalardeletingdestructor_004dc2bc.cpp b/rebuild/src/compiled/00/4d/CTCCarriedActionUseBase_scalardeletingdestructor_004dc2bc.cpp
+index 9549121106..93e176910c 100644
+--- a/rebuild/src/compiled/00/4d/CTCCarriedActionUseBase_scalardeletingdestructor_004dc2bc.cpp
++++ b/rebuild/src/compiled/00/4d/CTCCarriedActionUseBase_scalardeletingdestructor_004dc2bc.cpp
+@@ -19,7 +19,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCCarriedActionUseBase(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCCarriedActionUseDropGenericBox_scalardeletingdestructor_004dc367.cpp b/rebuild/src/compiled/00/4d/CTCCarriedActionUseDropGenericBox_scalardeletingdestructor_004dc367.cpp
+index 05a3cd7a44..f0c2621f41 100644
+--- a/rebuild/src/compiled/00/4d/CTCCarriedActionUseDropGenericBox_scalardeletingdestructor_004dc367.cpp
++++ b/rebuild/src/compiled/00/4d/CTCCarriedActionUseDropGenericBox_scalardeletingdestructor_004dc367.cpp
+@@ -24,7 +24,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCCarriedActionUseDropGenericBox(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCCarriedActionUseDrop_scalardeletingdestructor_004dc32e.cpp b/rebuild/src/compiled/00/4d/CTCCarriedActionUseDrop_scalardeletingdestructor_004dc32e.cpp
+index cbeba31f9d..4fad4d5012 100644
+--- a/rebuild/src/compiled/00/4d/CTCCarriedActionUseDrop_scalardeletingdestructor_004dc32e.cpp
++++ b/rebuild/src/compiled/00/4d/CTCCarriedActionUseDrop_scalardeletingdestructor_004dc32e.cpp
+@@ -24,7 +24,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCCarriedActionUseDrop(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCCarriedActionUseExpression_scalardeletingdestructor_004dc805.cpp b/rebuild/src/compiled/00/4d/CTCCarriedActionUseExpression_scalardeletingdestructor_004dc805.cpp
+index 55ce470ba6..37e2683890 100644
+--- a/rebuild/src/compiled/00/4d/CTCCarriedActionUseExpression_scalardeletingdestructor_004dc805.cpp
++++ b/rebuild/src/compiled/00/4d/CTCCarriedActionUseExpression_scalardeletingdestructor_004dc805.cpp
+@@ -24,7 +24,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCCarriedActionUseExpression(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCCarriedActionUseFish_scalardeletingdestructor_004dc4bd.cpp b/rebuild/src/compiled/00/4d/CTCCarriedActionUseFish_scalardeletingdestructor_004dc4bd.cpp
+index fcdbd19cf5..3d5482587c 100644
+--- a/rebuild/src/compiled/00/4d/CTCCarriedActionUseFish_scalardeletingdestructor_004dc4bd.cpp
++++ b/rebuild/src/compiled/00/4d/CTCCarriedActionUseFish_scalardeletingdestructor_004dc4bd.cpp
+@@ -24,7 +24,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCCarriedActionUseFish(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCCarriedActionUseFishingRod_scalardeletingdestructor_004dcc44.cpp b/rebuild/src/compiled/00/4d/CTCCarriedActionUseFishingRod_scalardeletingdestructor_004dcc44.cpp
+index a96905009c..319cb82370 100644
+--- a/rebuild/src/compiled/00/4d/CTCCarriedActionUseFishingRod_scalardeletingdestructor_004dcc44.cpp
++++ b/rebuild/src/compiled/00/4d/CTCCarriedActionUseFishingRod_scalardeletingdestructor_004dcc44.cpp
+@@ -24,7 +24,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCCarriedActionUseFishingRod(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCCarriedActionUseFood_scalardeletingdestructor_004dc484.cpp b/rebuild/src/compiled/00/4d/CTCCarriedActionUseFood_scalardeletingdestructor_004dc484.cpp
+index 873654c7c0..2337034b35 100644
+--- a/rebuild/src/compiled/00/4d/CTCCarriedActionUseFood_scalardeletingdestructor_004dc484.cpp
++++ b/rebuild/src/compiled/00/4d/CTCCarriedActionUseFood_scalardeletingdestructor_004dc484.cpp
+@@ -24,7 +24,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCCarriedActionUseFood(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCCarriedActionUseGiveBeer_scalardeletingdestructor_004dc3d9.cpp b/rebuild/src/compiled/00/4d/CTCCarriedActionUseGiveBeer_scalardeletingdestructor_004dc3d9.cpp
+index cb7a2fec84..3a746f4393 100644
+--- a/rebuild/src/compiled/00/4d/CTCCarriedActionUseGiveBeer_scalardeletingdestructor_004dc3d9.cpp
++++ b/rebuild/src/compiled/00/4d/CTCCarriedActionUseGiveBeer_scalardeletingdestructor_004dc3d9.cpp
+@@ -29,7 +29,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCCarriedActionUseGiveBeer(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCCarriedActionUseGive_scalardeletingdestructor_004dc3a0.cpp b/rebuild/src/compiled/00/4d/CTCCarriedActionUseGive_scalardeletingdestructor_004dc3a0.cpp
+index 3d448aa0dc..3c3f55f3e3 100644
+--- a/rebuild/src/compiled/00/4d/CTCCarriedActionUseGive_scalardeletingdestructor_004dc3a0.cpp
++++ b/rebuild/src/compiled/00/4d/CTCCarriedActionUseGive_scalardeletingdestructor_004dc3a0.cpp
+@@ -24,7 +24,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCCarriedActionUseGive(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCCarriedActionUseGoldBag_scalardeletingdestructor_004dc412.cpp b/rebuild/src/compiled/00/4d/CTCCarriedActionUseGoldBag_scalardeletingdestructor_004dc412.cpp
+index 037f025344..70b7d00d0a 100644
+--- a/rebuild/src/compiled/00/4d/CTCCarriedActionUseGoldBag_scalardeletingdestructor_004dc412.cpp
++++ b/rebuild/src/compiled/00/4d/CTCCarriedActionUseGoldBag_scalardeletingdestructor_004dc412.cpp
+@@ -24,7 +24,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCCarriedActionUseGoldBag(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCCarriedActionUseLamp_scalardeletingdestructor_004dc2f5.cpp b/rebuild/src/compiled/00/4d/CTCCarriedActionUseLamp_scalardeletingdestructor_004dc2f5.cpp
+index d1fdafc5ca..19bfec6bb1 100644
+--- a/rebuild/src/compiled/00/4d/CTCCarriedActionUseLamp_scalardeletingdestructor_004dc2f5.cpp
++++ b/rebuild/src/compiled/00/4d/CTCCarriedActionUseLamp_scalardeletingdestructor_004dc2f5.cpp
+@@ -24,7 +24,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCCarriedActionUseLamp(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCCarriedActionUsePotion_scalardeletingdestructor_004dc4f6.cpp b/rebuild/src/compiled/00/4d/CTCCarriedActionUsePotion_scalardeletingdestructor_004dc4f6.cpp
+index 5b62a224d9..cffb510281 100644
+--- a/rebuild/src/compiled/00/4d/CTCCarriedActionUsePotion_scalardeletingdestructor_004dc4f6.cpp
++++ b/rebuild/src/compiled/00/4d/CTCCarriedActionUsePotion_scalardeletingdestructor_004dc4f6.cpp
+@@ -24,7 +24,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCCarriedActionUsePotion(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCCarriedActionUseRead_scalardeletingdestructor_004dcd88.cpp b/rebuild/src/compiled/00/4d/CTCCarriedActionUseRead_scalardeletingdestructor_004dcd88.cpp
+index b4d609c4b8..d12e6c82a9 100644
+--- a/rebuild/src/compiled/00/4d/CTCCarriedActionUseRead_scalardeletingdestructor_004dcd88.cpp
++++ b/rebuild/src/compiled/00/4d/CTCCarriedActionUseRead_scalardeletingdestructor_004dcd88.cpp
+@@ -27,7 +27,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCCarriedActionUseRead(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCCarriedActionUseShow_scalardeletingdestructor_004dc44b.cpp b/rebuild/src/compiled/00/4d/CTCCarriedActionUseShow_scalardeletingdestructor_004dc44b.cpp
+index cf9c7a3df4..c5cddf4624 100644
+--- a/rebuild/src/compiled/00/4d/CTCCarriedActionUseShow_scalardeletingdestructor_004dc44b.cpp
++++ b/rebuild/src/compiled/00/4d/CTCCarriedActionUseShow_scalardeletingdestructor_004dc44b.cpp
+@@ -24,7 +24,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCCarriedActionUseShow(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCCarriedActionUseSpade_scalardeletingdestructor_004dcc7d.cpp b/rebuild/src/compiled/00/4d/CTCCarriedActionUseSpade_scalardeletingdestructor_004dcc7d.cpp
+index b6a49090a6..2c98d9b90f 100644
+--- a/rebuild/src/compiled/00/4d/CTCCarriedActionUseSpade_scalardeletingdestructor_004dcc7d.cpp
++++ b/rebuild/src/compiled/00/4d/CTCCarriedActionUseSpade_scalardeletingdestructor_004dcc7d.cpp
+@@ -24,7 +24,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCCarriedActionUseSpade(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCCarriedActionUseTrophy_scalardeletingdestructor_004dc568.cpp b/rebuild/src/compiled/00/4d/CTCCarriedActionUseTrophy_scalardeletingdestructor_004dc568.cpp
+index 494767006a..19bb246278 100644
+--- a/rebuild/src/compiled/00/4d/CTCCarriedActionUseTrophy_scalardeletingdestructor_004dc568.cpp
++++ b/rebuild/src/compiled/00/4d/CTCCarriedActionUseTrophy_scalardeletingdestructor_004dc568.cpp
+@@ -32,7 +32,11 @@ public:
+     CTCCarriedActionUseWallMount PTCCarriedActionUseWallMount;          // +0x14 (Ego_r.pdb; its implicit dtor runs ~CTCActionUseBase first)
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCCarriedActionUseTrophy(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCCarriedActionUseWallMount_scalardeletingdestructor_004dc52f.cpp b/rebuild/src/compiled/00/4d/CTCCarriedActionUseWallMount_scalardeletingdestructor_004dc52f.cpp
+index 42f47202f4..45cfc6e633 100644
+--- a/rebuild/src/compiled/00/4d/CTCCarriedActionUseWallMount_scalardeletingdestructor_004dc52f.cpp
++++ b/rebuild/src/compiled/00/4d/CTCCarriedActionUseWallMount_scalardeletingdestructor_004dc52f.cpp
+@@ -24,7 +24,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCCarriedActionUseWallMount(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCSoundAtmosphereVillage_scalardeletingdestructor_004dce88.cpp b/rebuild/src/compiled/00/4d/CTCSoundAtmosphereVillage_scalardeletingdestructor_004dce88.cpp
+index e6640d0662..9e596b7b75 100644
+--- a/rebuild/src/compiled/00/4d/CTCSoundAtmosphereVillage_scalardeletingdestructor_004dce88.cpp
++++ b/rebuild/src/compiled/00/4d/CTCSoundAtmosphereVillage_scalardeletingdestructor_004dce88.cpp
+@@ -23,7 +23,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCSoundAtmosphereVillage(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/54/CActionParam_ScalarDeletingDestructor_0054a480.cpp b/rebuild/src/compiled/00/54/CActionParam_ScalarDeletingDestructor_0054a480.cpp
+index 25b7d9184f..b50be91e79 100644
+--- a/rebuild/src/compiled/00/54/CActionParam_ScalarDeletingDestructor_0054a480.cpp
++++ b/rebuild/src/compiled/00/54/CActionParam_ScalarDeletingDestructor_0054a480.cpp
+@@ -11,7 +11,11 @@
+ 
+ // VC7.1 emits a class's vftable (and the deleting destructor it references) in a translation unit that constructs the object; this
+ // helper is that construction, nothing more.
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 (19 after LF5_MAKEONE_1) landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new NUISystem::CActionParamFloat(0.0f);
+ }
++}
+diff --git a/rebuild/src/compiled/00/66/NEntityEventsCEventDied_scalardeletingdestructor_00669360.cpp b/rebuild/src/compiled/00/66/NEntityEventsCEventDied_scalardeletingdestructor_00669360.cpp
+index df69fe3fd9..79b38a46e6 100644
+--- a/rebuild/src/compiled/00/66/NEntityEventsCEventDied_scalardeletingdestructor_00669360.cpp
++++ b/rebuild/src/compiled/00/66/NEntityEventsCEventDied_scalardeletingdestructor_00669360.cpp
+@@ -35,7 +35,11 @@ public:
+     CIntelligentPointer<CThing> PDeadBody;                  // +0x10
+ };
+ }   // namespace NEntityEvents
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXPAVCThing@@0@Z that 4 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing* a, CThing* b)
+ {
+     return new NEntityEvents::CEventDied(a, b);
+-}
+\ No newline at end of file
++}
++}
+diff --git a/rebuild/src/compiled/00/7f/CTCSoundAtmosphere_scalardeletingdestructor_007f5620.cpp b/rebuild/src/compiled/00/7f/CTCSoundAtmosphere_scalardeletingdestructor_007f5620.cpp
+index ea3b062e59..8cac13110c 100644
+--- a/rebuild/src/compiled/00/7f/CTCSoundAtmosphere_scalardeletingdestructor_007f5620.cpp
++++ b/rebuild/src/compiled/00/7f/CTCSoundAtmosphere_scalardeletingdestructor_007f5620.cpp
+@@ -17,7 +17,11 @@ public:
+     virtual CCharString GetClassTypeName() const;                        // CTCBase slot 22
+ };
+ 
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing& thing)
+ {
+     return new CTCSoundAtmosphere(thing);
+ }
++}
+diff --git a/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedPickingLock_scalardeletingdestructor_008ab8a0.cpp b/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedPickingLock_scalardeletingdestructor_008ab8a0.cpp
+index 22d3ff0c27..52be431378 100644
+--- a/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedPickingLock_scalardeletingdestructor_008ab8a0.cpp
++++ b/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedPickingLock_scalardeletingdestructor_008ab8a0.cpp
+@@ -35,7 +35,11 @@ public:
+     CIntelligentPointer<CThing> PSpotter;                  // +0x10
+ };
+ }   // namespace NEntityEvents
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXPAVCThing@@0@Z that 4 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing* a, CThing* b)
+ {
+     return new NEntityEvents::CEventHeroHasBeenSpottedPickingLock(a, b);
+-}
+\ No newline at end of file
++}
++}
+diff --git a/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedPickpocketing_scalardeletingdestructor_008ab810.cpp b/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedPickpocketing_scalardeletingdestructor_008ab810.cpp
+index b24e81b357..7eb1265362 100644
+--- a/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedPickpocketing_scalardeletingdestructor_008ab810.cpp
++++ b/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedPickpocketing_scalardeletingdestructor_008ab810.cpp
+@@ -35,7 +35,11 @@ public:
+     CIntelligentPointer<CThing> PSpotter;                  // +0x10
+ };
+ }   // namespace NEntityEvents
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXPAVCThing@@0@Z that 4 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing* a, CThing* b)
+ {
+     return new NEntityEvents::CEventHeroHasBeenSpottedPickpocketing(a, b);
+-}
+\ No newline at end of file
++}
++}
+diff --git a/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedStealing_scalardeletingdestructor_008ab930.cpp b/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedStealing_scalardeletingdestructor_008ab930.cpp
+index f69096b143..f895f4fc56 100644
+--- a/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedStealing_scalardeletingdestructor_008ab930.cpp
++++ b/rebuild/src/compiled/00/8a/NEntityEventsCEventHeroHasBeenSpottedStealing_scalardeletingdestructor_008ab930.cpp
+@@ -35,7 +35,11 @@ public:
+     CIntelligentPointer<CThing> PSpotter;                  // +0x10
+ };
+ }   // namespace NEntityEvents
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXPAVCThing@@0@Z that 4 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne(CThing* a, CThing* b)
+ {
+     return new NEntityEvents::CEventHeroHasBeenSpottedStealing(a, b);
+-}
+\ No newline at end of file
++}
++}
+diff --git a/rebuild/src/compiled/00/c3/CVtable012b5868_ScalarDeletingDestructor_00c3c840.cpp b/rebuild/src/compiled/00/c3/CVtable012b5868_ScalarDeletingDestructor_00c3c840.cpp
+index b5661b1030..9d96541de0 100644
+--- a/rebuild/src/compiled/00/c3/CVtable012b5868_ScalarDeletingDestructor_00c3c840.cpp
++++ b/rebuild/src/compiled/00/c3/CVtable012b5868_ScalarDeletingDestructor_00c3c840.cpp
+@@ -12,7 +12,11 @@
+ // MakeOne: Fidelity: scaffolding, not retail -- the construction that makes VC7.1 emit the vtable and its deleting destructor (as at HEAD).
+ #define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
+ #include "engine/CCodaObjectBase.h"
++// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 (19 after LF5_MAKEONE_1) landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CCodaObjectBase;
+ }
++}
+diff --git a/rebuild/tests/00/41/CActionParam_ScalarDeletingDestructor_0041c88f_test.cpp b/rebuild/tests/00/41/CActionParam_ScalarDeletingDestructor_0041c88f_test.cpp
+index ac5c372a39..df3b6ea9bd 100644
+--- a/rebuild/tests/00/41/CActionParam_ScalarDeletingDestructor_0041c88f_test.cpp
++++ b/rebuild/tests/00/41/CActionParam_ScalarDeletingDestructor_0041c88f_test.cpp
+@@ -2,7 +2,10 @@
+ // through the virtual (scalar deleting) dtor frees it.
+ #include <cstdio>
+ #include "engine/NUISystem_CComponent.h"
+-void* MakeOne();
++// LF7 (LF7_MAKEONE_2): the row's MakeOne is file-local now (anonymous namespace; it was the external ?MakeOne@@YAPAXXZ that 204
++//   rows defined strongly), so this test builds the object with its own TU-local copy of the same construction (same header and
++//   opt-ins as the row); the class's vtable and deleting destructor come from the header (pick-any COMDATs).
++static void* MakeOne() { return new NUISystem::CActionParam; }
+ int main()
+ {
+     NUISystem::CActionParam* p = static_cast<NUISystem::CActionParam*>(MakeOne());
+diff --git a/rebuild/tests/00/41/CActionParam_ScalarDeletingDestructor_0041c8c5_test.cpp b/rebuild/tests/00/41/CActionParam_ScalarDeletingDestructor_0041c8c5_test.cpp
+index a6e8377228..5f5e787ab7 100644
+--- a/rebuild/tests/00/41/CActionParam_ScalarDeletingDestructor_0041c8c5_test.cpp
++++ b/rebuild/tests/00/41/CActionParam_ScalarDeletingDestructor_0041c8c5_test.cpp
+@@ -4,7 +4,10 @@
+ #define FABLE_RETAIL_CACTIONPARAMULONG
+ #define FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR
+ #include "engine/NUISystem_CActionParamULONG.h"
+-void* MakeOne();
++// LF7 (LF7_MAKEONE_2): the row's MakeOne is file-local now (anonymous namespace; it was the external ?MakeOne@@YAPAXXZ that 204
++//   rows defined strongly), so this test builds the object with its own TU-local copy of the same construction (same header and
++//   opt-ins as the row); the class's vtable and deleting destructor come from the header (pick-any COMDATs).
++static void* MakeOne() { return new NUISystem::CActionParamULONG(0); }
+ int main()
+ {
+     NUISystem::CActionParamULONG* p = static_cast<NUISystem::CActionParamULONG*>(MakeOne());
+diff --git a/rebuild/tests/00/41/CEnginePrimitiveHandle_scalardeletingdestructor_0041c500_test.cpp b/rebuild/tests/00/41/CEnginePrimitiveHandle_scalardeletingdestructor_0041c500_test.cpp
+index f74fe20f3c..0ee725b88c 100644
+--- a/rebuild/tests/00/41/CEnginePrimitiveHandle_scalardeletingdestructor_0041c500_test.cpp
++++ b/rebuild/tests/00/41/CEnginePrimitiveHandle_scalardeletingdestructor_0041c500_test.cpp
+@@ -70,7 +70,9 @@ class CEnginePrimitiveHandle : public CBaseClass { public:       // vtable 0x012
+ };
+ 
+ // VC7.1 emits the class's vtable and scalar deleting destructor in a TU that constructs it; this helper is that construction.
+-void* MakeOne()
++// LF7 (LF7_MAKEONE_2): the row's MakeOne is file-local now (anonymous namespace; it was the external ?MakeOne@@YAPAXXZ that 204
++//   rows defined strongly), so this test's own construction helper is TU-local too (static).
++static void* MakeOne()
+ {
+     return new CEnginePrimitiveHandle;
+ }
+diff --git a/rebuild/tests/00/47/CActionParam_ScalarDeletingDestructor_0047ce87_test.cpp b/rebuild/tests/00/47/CActionParam_ScalarDeletingDestructor_0047ce87_test.cpp
+index 9d47970137..9c95c070e8 100644
+--- a/rebuild/tests/00/47/CActionParam_ScalarDeletingDestructor_0047ce87_test.cpp
++++ b/rebuild/tests/00/47/CActionParam_ScalarDeletingDestructor_0047ce87_test.cpp
+@@ -4,7 +4,10 @@
+ #define FABLE_RETAIL_CACTIONPARAMSTATE
+ #define FABLE_RETAIL_CACTIONPARAMSTATE_INLINE_DTOR
+ #include "engine/NUISystem_CActionParamState.h"
+-void* MakeOne();
++// LF7 (LF7_MAKEONE_2): the row's MakeOne is file-local now (anonymous namespace; it was the external ?MakeOne@@YAPAXXZ that 204
++//   rows defined strongly), so this test builds the object with its own TU-local copy of the same construction (same header and
++//   opt-ins as the row); the class's vtable and deleting destructor come from the header (pick-any COMDATs).
++static void* MakeOne() { return new NUISystem::CActionParamState(0); }
+ int main()
+ {
+     NUISystem::CActionParamState* p = static_cast<NUISystem::CActionParamState*>(MakeOne());
+diff --git a/rebuild/tests/00/47/CActionParam_ScalarDeletingDestructor_0047cebd_test.cpp b/rebuild/tests/00/47/CActionParam_ScalarDeletingDestructor_0047cebd_test.cpp
+index 5bcf358f5d..5151602b0e 100644
+--- a/rebuild/tests/00/47/CActionParam_ScalarDeletingDestructor_0047cebd_test.cpp
++++ b/rebuild/tests/00/47/CActionParam_ScalarDeletingDestructor_0047cebd_test.cpp
+@@ -4,7 +4,10 @@
+ #define FABLE_RETAIL_CACTIONPARAMSLONG
+ #define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27
+ #include "engine/NUISystem_CActionParamSLONG.h"
+-void* MakeOne();
++// LF7 (LF7_MAKEONE_2): the row's MakeOne is file-local now (anonymous namespace; it was the external ?MakeOne@@YAPAXXZ that 204
++//   rows defined strongly), so this test builds the object with its own TU-local copy of the same construction (same header and
++//   opt-ins as the row); the class's vtable and deleting destructor come from the header (pick-any COMDATs).
++static void* MakeOne() { return new NUISystem::CActionParamSLONG(0); }
+ int main()
+ {
+     NUISystem::CActionParamSLONG* p = static_cast<NUISystem::CActionParamSLONG*>(MakeOne());
+diff --git a/rebuild/tests/00/47/CActionParam_ScalarDeletingDestructor_0047cef3_test.cpp b/rebuild/tests/00/47/CActionParam_ScalarDeletingDestructor_0047cef3_test.cpp
+index f417286a4f..13de90df9b 100644
+--- a/rebuild/tests/00/47/CActionParam_ScalarDeletingDestructor_0047cef3_test.cpp
++++ b/rebuild/tests/00/47/CActionParam_ScalarDeletingDestructor_0047cef3_test.cpp
+@@ -4,7 +4,10 @@
+ #define FABLE_RETAIL_CACTIONPARAMEBOOL
+ #define FABLE_RETAIL_CACTIONPARAMEBOOL_INLINE_DTOR
+ #include "engine/NUISystem_CActionParamEBOOL.h"
+-void* MakeOne();
++// LF7 (LF7_MAKEONE_2): the row's MakeOne is file-local now (anonymous namespace; it was the external ?MakeOne@@YAPAXXZ that 204
++//   rows defined strongly), so this test builds the object with its own TU-local copy of the same construction (same header and
++//   opt-ins as the row); the class's vtable and deleting destructor come from the header (pick-any COMDATs).
++static void* MakeOne() { return new NUISystem::CActionParamEBOOL(false); }
+ int main()
+ {
+     NUISystem::CActionParamEBOOL* p = static_cast<NUISystem::CActionParamEBOOL*>(MakeOne());
+diff --git a/rebuild/tests/00/54/CActionParam_ScalarDeletingDestructor_0054a480_test.cpp b/rebuild/tests/00/54/CActionParam_ScalarDeletingDestructor_0054a480_test.cpp
+index 1378299cc6..81d68e4bdc 100644
+--- a/rebuild/tests/00/54/CActionParam_ScalarDeletingDestructor_0054a480_test.cpp
++++ b/rebuild/tests/00/54/CActionParam_ScalarDeletingDestructor_0054a480_test.cpp
+@@ -3,7 +3,10 @@
+ #include <cstdio>
+ #define FABLE_RETAIL_CACTIONPARAMFLOAT_INLINE_DTOR
+ #include "engine/NUISystem_CActionParamFloat.h"
+-void* MakeOne();
++// LF7 (LF7_MAKEONE_2): the row's MakeOne is file-local now (anonymous namespace; it was the external ?MakeOne@@YAPAXXZ that 204
++//   rows defined strongly), so this test builds the object with its own TU-local copy of the same construction (same header and
++//   opt-ins as the row); the class's vtable and deleting destructor come from the header (pick-any COMDATs).
++static void* MakeOne() { return new NUISystem::CActionParamFloat(0.0f); }
+ int main()
+ {
+     NUISystem::CActionParamFloat* p = static_cast<NUISystem::CActionParamFloat*>(MakeOne());
+diff --git a/rebuild/tests/00/c3/CVtable012b5868_ScalarDeletingDestructor_00c3c840_test.cpp b/rebuild/tests/00/c3/CVtable012b5868_ScalarDeletingDestructor_00c3c840_test.cpp
+index 8171457eb4..fdf69b1d6f 100644
+--- a/rebuild/tests/00/c3/CVtable012b5868_ScalarDeletingDestructor_00c3c840_test.cpp
++++ b/rebuild/tests/00/c3/CVtable012b5868_ScalarDeletingDestructor_00c3c840_test.cpp
+@@ -1,10 +1,13 @@
+-// Behaviour test for 0x00C3C840 CCodaObjectBase's scalar deleting destructor (NF432): links the row object. The row's MakeOne builds the
+-// object (its vtable and deleting destructor come from the row object); CodaMalloc / CodaFree are defined here over a static block and
++// Behaviour test for 0x00C3C840 CCodaObjectBase's scalar deleting destructor (NF432): links the row object. MakeOne (TU-local here) builds the
++// object; CodaMalloc / CodaFree are defined here over a static block and
+ // record their calls. `delete` through the virtual destructor must free exactly the block MakeOne got, once.
+ #define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
+ #include "engine/CCodaObjectBase.h"
+ #include <stdio.h>
+-void* MakeOne();
++// LF7 (LF7_MAKEONE_2): the row's MakeOne is file-local now (anonymous namespace; it was the external ?MakeOne@@YAPAXXZ that 204
++//   rows defined strongly), so this test builds the object with its own TU-local copy of the same construction (same header and
++//   opt-ins as the row); the class's vtable and deleting destructor come from the header (pick-any COMDATs).
++static void* MakeOne() { return new CCodaObjectBase; }
+ static double g_block[4]; static int g_mallocs = 0, g_frees = 0; static void* g_freed = 0;
+ extern "C" void* __cdecl CodaMalloc(unsigned int) { ++g_mallocs; return g_block; }
+ extern "C" void __cdecl CodaFree(void* p) { ++g_frees; g_freed = p; }
