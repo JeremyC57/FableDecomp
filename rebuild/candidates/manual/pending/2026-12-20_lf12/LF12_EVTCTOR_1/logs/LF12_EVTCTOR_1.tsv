@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00811ec0	LF12	respell	X_self	self_other	??_GCEventKilledCreature@NEntityEvents@@UAEPAXI@Z	00811ec0	
+00811ef0	LF12	respell	X_self	self_other	??_GCEventPerformedSpecialAbility@NEntityEvents@@UAEPAXI@Z	00811ef0	

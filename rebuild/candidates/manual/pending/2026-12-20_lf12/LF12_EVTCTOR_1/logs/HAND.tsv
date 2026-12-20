@@ -1,0 +1,7 @@
+owner	old	new	target
+00811ec0	?MakeOne@@YAPAXXZ	?MakeOne@?A0x00000000@@YAPAXABVCEventKilledCreature@NEntityEvents@@@Z	-
+00811ef0	?MakeOne@@YAPAXXZ	?MakeOne@?A0x00000000@@YAPAXABVCEventPerformedSpecialAbility@NEntityEvents@@@Z	-
+00811ec0	??_7CEventBase@@6B@	??_7CEventBase@NEntityEvents@@6B@	0124f2c4
+00811ef0	??_7CEventBase@@6B@	??_7CEventBase@NEntityEvents@@6B@	0124f2c4
+00811190	??_7CEventKilledCreature@NEntityEvents@@6B@	??_7CEventKilledCreature@NEntityEvents@@6B@	012723a8
+008111f0	??_7CEventPerformedSpecialAbility@NEntityEvents@@6B@	??_7CEventPerformedSpecialAbility@NEntityEvents@@6B@	012723c0

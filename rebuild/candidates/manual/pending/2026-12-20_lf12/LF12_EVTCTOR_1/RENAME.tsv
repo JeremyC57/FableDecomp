@@ -1,0 +1,9 @@
+old	new	address	note
+??_7CEventKilledCreature@NEntityEvents@@6B@	??_7CEventKilledCreature@NEntityEvents@@6B@	00811190	the call / reference to 0x012723A8 (respell_batch)
+??_7CEventPerformedSpecialAbility@NEntityEvents@@6B@	??_7CEventPerformedSpecialAbility@NEntityEvents@@6B@	008111f0	the call / reference to 0x012723C0 (respell_batch)
+??_GCEventBase@@UAEPAXI@Z	??_GCEventKilledCreature@NEntityEvents@@UAEPAXI@Z	00811ec0	the self (respell_batch)
+?MakeOne@@YAPAXXZ	?MakeOne@?A0x00000000@@YAPAXABVCEventKilledCreature@NEntityEvents@@@Z	00811ec0	a definition inside the object with no retail target (HAND, map only) (respell_batch)
+??_7CEventBase@@6B@	??_7CEventBase@NEntityEvents@@6B@	00811ec0	the call / reference to 0x0124F2C4 (respell_batch)
+??_GCEventBase@@UAEPAXI@Z	??_GCEventPerformedSpecialAbility@NEntityEvents@@UAEPAXI@Z	00811ef0	the self (respell_batch)
+?MakeOne@@YAPAXXZ	?MakeOne@?A0x00000000@@YAPAXABVCEventPerformedSpecialAbility@NEntityEvents@@@Z	00811ef0	a definition inside the object with no retail target (HAND, map only) (respell_batch)
+??_7CEventBase@@6B@	??_7CEventBase@NEntityEvents@@6B@	00811ef0	the call / reference to 0x0124F2C4 (respell_batch)

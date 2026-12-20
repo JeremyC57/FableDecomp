@@ -1,0 +1,3 @@
+symbol	reason
+??_GCEventBase@@UAEPAXI@Z	respell_batch: the text census greps `?::?`, which also matches 10 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00811EC0
+??_GCEventBase@@UAEPAXI@Z	respell_batch: the text census greps `?::?`, which also matches 10 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00811EF0
