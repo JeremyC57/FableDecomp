@@ -1,0 +1,3 @@
+owner	old	new	target
+0045720a	?CSub_dtor@@YIXPAUCSub@@@Z	??1?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	00414ea0
+00457e03	?dtor@CMember@@QAIXXZ	??1CCharString@@QAE@XZ	0099eae0

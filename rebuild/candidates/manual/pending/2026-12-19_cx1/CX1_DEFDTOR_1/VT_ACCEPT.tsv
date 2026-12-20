@@ -1,0 +1,2 @@
+address	verdict
+00456795	vtgate2 GATE2 BAD as at HEAD, one line better: slot 0 now OK (the size-form ??_GCCameraManagerDef copy grades EQ at 0x004567BF, 28 bytes; HEAD read it NEQ), and the one remaining BAD line is HEAD's own (slot 19 0x0045D500: the table names ?Copy@CCameraManagerDef@@UAEXPBVCDefClassBase@@@Z, the landed Copy row still defines a stand-in; not this kit's row). logs/vt_00456795.expected (kit object) and logs/vthead_00456795.txt (HEAD object)

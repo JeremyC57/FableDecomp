@@ -1,0 +1,4 @@
+00456795.obj ??_7CCameraManagerDef@@6B@ retail 01233be4 slots 25 BAD notes 1
+  0 BAD 004567bf ??_ECCameraManagerDef@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  19 BAD 0045d500 ?Copy@CCameraManagerDef@@UAEXPBVCDefClassBase@@@Z want ?CCameraManagerDef_Copy@@YIXPAVCCameraManagerDef@@PAX@Z
+GATE2 BAD

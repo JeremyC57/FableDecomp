@@ -1,0 +1,13 @@
+action	symbol	target	witness	note
+delete	?CSub_dtor@@YIXPAUCSub@@@Z	00414ea0	0045720a	respell_batch CX1_DEFDTOR_1: every binder of this spelling is respelt (0045720a)
+delete	?dtor@CMember@@QAIXXZ	0099eae0	00457e03	respell_batch CX1_DEFDTOR_1: every binder of this spelling is respelt (00457e03)
+add	??1CCameraManagerDef@@UAE@XZ	004567db	004567db	respell_batch CX1_DEFDTOR_1: the PDB spelling, bound by 004567db
+add	??1CSpecialAbilitiesBattleChargeDef@@UAE@XZ	00457132	00457132	respell_batch CX1_DEFDTOR_1: the PDB spelling, bound by 00457132
+add	??1CSpecialAbilitiesMultiStrikeDef@@UAE@XZ	0045720a	0045720a	respell_batch CX1_DEFDTOR_1: the PDB spelling, bound by 0045720a
+add	??1CSpecialAbilitiesMultiArrowDef@@UAE@XZ	004572a7	004572a7	respell_batch CX1_DEFDTOR_1: the PDB spelling, bound by 004572a7
+add	??1CSpecialAbilitiesForcePushDef@@UAE@XZ	004576db	004576db	respell_batch CX1_DEFDTOR_1: the PDB spelling, bound by 004576db
+add	??1CSpecialAbilitiesHealLifeDef@@UAE@XZ	004579c2	004579c2	respell_batch CX1_DEFDTOR_1: the PDB spelling, bound by 004579c2
+add	??1CSpecialAbilitiesTurncoatSpellDef@@UAE@XZ	00457ae4	00457ae4	respell_batch CX1_DEFDTOR_1: the PDB spelling, bound by 00457ae4
+add	??1CSpecialAbilitiesSummonSpellDef@@UAE@XZ	00457e03	00457e03	respell_batch CX1_DEFDTOR_1: the PDB spelling, bound by 00457e03
+add	??1CSpecialAbilitiesCreatureTintDef@@UAE@XZ	004583fa	004583fa	respell_batch CX1_DEFDTOR_1: the PDB spelling, bound by 004583fa
+add	??1CSoundDef@@UAE@XZ	00458476	00458476	respell_batch CX1_DEFDTOR_1: the PDB spelling, bound by 00458476
