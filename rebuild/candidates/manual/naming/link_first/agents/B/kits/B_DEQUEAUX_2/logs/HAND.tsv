@@ -1,0 +1,4 @@
+owner	old	new	target
+00913d60	?_M_reallocate_map@?$deque@VCBezierCurve@@@std@@QAEXI_N@Z	?_M_reallocate_map@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXI_N@Z	00913a80
+00912840	?_M_push_back_aux_v@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXABVCBezierCurve@@@Z	?_M_push_back_aux_v@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXABVCBezierCurve@@@Z	-
+00912ba0	?_M_push_back_aux_v@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXABVCBezierCurve@@@Z	?_M_push_back_aux_v@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXABVCBezierCurve@@@Z	-
