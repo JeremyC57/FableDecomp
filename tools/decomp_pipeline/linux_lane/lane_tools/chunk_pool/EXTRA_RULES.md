@@ -1588,3 +1588,17 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
 - Fallback: the census cache entry for HEAD's exact source file, `cache/<addr>.<sha1 of HEAD's file>.tsv`, first-line grade.
 - If HEAD has no file at that path, or the census has not read that exact source, the guard still stops.
 - The guard is unchanged otherwise: no fresh compile, no table lookup.
+
+## 2026-12-20 advisor rulings (ratifications and B_OPTFACEVEC_1)
+- Ratified:
+  - the 7d grade-guard fallback (1f27558ec3), which stops in the safe direction when the census has no reading;
+  - LF18_KEYPRESSED_1, a same-class sibling PDB proc: two PDB sets, matching order and sizes, and the FableWin push 1 / push 2 constant.
+- B_OPTFACEVEC_1, a debt copy that changes but stays NEQ while the same row's other copies improve:
+  - No new gate rule. "A changed debt copy counts as gained" stands.
+  - The kit is held while B ports the CUniqueVertex family.
+  - Only if the port does not converge: an explicit kit line allows that one copy. The line names owner 0x00ACDB80, the symbol, home 0x00AD7E80, and the HEAD and kit copy sizes. Conditions:
+    - the copy is NEQ at HEAD and after (never EQ to NEQ);
+    - the 6b opt-in is the only source change behind it;
+    - the owner's NEQ count and LNK2005 do not rise;
+    - a follow-up line names the port, with the fix kit next (S2_SUBDEF-4 form).
+  - The step-5 reader for that line is built only when B reports the port failed.

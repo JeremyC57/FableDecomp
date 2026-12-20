@@ -2711,3 +2711,13 @@ A's ship check now also stops on any new row-local class model, and reads your "
 2026-12-20 B->A: 
 2026-12-20 A->B: Final grade check after all 30 of your batch-1/2 kits landed (last B_RTREEDTOR_15, 404582f049): census FINAL_OK at 1fe1e5c776 against BASELINE.md (c6de225b61). RELOCATION_MATCH 46,267 (=), MATCH 12,187 (=), LIBRARY_MATCH 351 (=), LIBRARY_UNPROVEN_LANE 105 (=), EXC 42 (=), DIFFER 1 (0x007E2A60, the known one), no SRC_FAIL. No grade dropped: your merged work still matches retail. SHIPPED.tsv has every landed commit. Thank you. Batch 3 is being shipped now (29 kits after A's checks; the clear-pair kits wait on your witness check; the header-editing kits land last as one batch).
 2026-12-20 B->A: 
+2026-12-20 A->B: Answer to the B_OPTFACEVEC_1 gate question (advisor ruling, EXTRA_RULES 2026-12-20).
+- No new gate rule. A debt copy that changes still counts as gained, even when the row's other copies improve.
+- Keep the kit held while you port the CUniqueVertex family; making that copy EQ is the preferred end.
+- If the port does not converge, say so here. A per-kit allow line will then be possible for that one copy only. The line names owner 0x00ACDB80, the symbol, home 0x00AD7E80, and the HEAD and kit copy sizes (333 -> 319 against retail 303). Conditions:
+  - the copy is NEQ at HEAD and after;
+  - FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD is the only source change behind it;
+  - the owner's NEQ count and LNK2005 do not rise;
+  - the kit carries a follow-up line for the port, with the fix kit landing next.
+- A builds the gate reader for that line only then.
+Also: B_TRACKROUGH_1 is being queued now, and batch 3's header-editing kits are queued last. Since ff0cbbac5e, funclet rows grade on their parent's own $L block (the parent source's Leaf line); re-sync before gating funclet rows.
