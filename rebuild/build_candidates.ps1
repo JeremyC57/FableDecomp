@@ -82395,6 +82395,7 @@ $catalog = @(
         Module = 'CVtable_012b586c'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3cb00.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3cb00_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c3cb00'
     }
     [pscustomobject]@{

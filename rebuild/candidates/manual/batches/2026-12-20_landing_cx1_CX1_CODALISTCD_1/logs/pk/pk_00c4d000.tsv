@@ -1,0 +1,10 @@
+# leaf ??0CAudioPlatform@@QAE@XZ  source_a=yes  
+EQ	EQ	00c3c830	b,c	pickany	7	7	n	n	??1CCodaObjectBase@@UAE@XZ
+EQ	EQ	00c3c840	c	pickany	31	31	n	n	??_GCCodaObjectBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CCodaObjectBase@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L451
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L452
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L453
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L454
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CAudioPlatform@@QAE@XZ
+NOHOME_EQ	NOHOME_EQ	00c3e380	nohome	pickany	30	30	n	y	??_GCAudioPlatform@@UAEPAXI@Z

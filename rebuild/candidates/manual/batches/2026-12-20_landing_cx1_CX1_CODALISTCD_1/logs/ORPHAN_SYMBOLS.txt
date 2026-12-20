@@ -1,0 +1,5 @@
+??0CNodePool@@QAE@XZ	00c3c8a0
+??_7CNodePool@@6B@	012b586c
+?Clear@CNodePool@@QAEXXZ	00c3c930
+?Dtor_00c3caa0@T@@QAEXXZ	00c3caa0
+?k_defaultAudioConfig@@3USAudioConfig@@B	012b5ad8

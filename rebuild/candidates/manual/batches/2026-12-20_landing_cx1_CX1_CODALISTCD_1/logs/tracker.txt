@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00c3cb00	standin	->	agree_descriptive	1	??_GCCodaObjectList@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

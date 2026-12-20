@@ -10,20 +10,13 @@
 // Shape: EH state 0 is entered before the first member exists (the inlined root constructor's vtable store of
 //   0x012B5868 is dropped by VC7.1 because the derived store overwrites it; the root's inline empty destructor is what
 //   the destructor 0x00C3E2A0 ends with), then one state per constructed pool.
-class CCodaObjectBase {                                   // vtable 0x012B5868: the library's root class
-public:
-    virtual ~CCodaObjectBase() { }
-};
-
-class CNodePool : public CCodaObjectBase {                // vtable 0x012B586C, 0x14 bytes
-public:
-    CNodePool();                                    // 0x00C3C8A0
-    ~CNodePool();                                   // 0x00C3CAA0
-    void* m_pActiveHead;                            // +0x04
-    void* m_pFreeHead;                              // +0x08
-    long  m_freeCount;                              // +0x0c
-    long  m_activeCount;                            // +0x10
-};
+// Binder retype (CX1_CODALISTCD_1): the four members are the shared engine/CCodaContext.h CCodaObjectList (SDK 2.10 names: ctor
+//   ??0CCodaObjectList@@QAE@XZ 0x00C3C8A0, dtor ??1CCodaObjectList@@UAE@XZ 0x00C3CAA0) on the shared CCodaObjectBase root, in place of the
+//   row-local CNodePool / CCodaObjectBase models. The CAudioPlatform class itself (= the SDK CSalContext) stays row-local for this
+//   one kit; CX1_CODASALVT_1 moves it onto engine/CSalPlatform.h and respells this row's self.
+#define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
+#define FABLE_RETAIL_CCODAOBJECTLIST_CDTOR
+#include "engine/CCodaContext.h"
 
 class CAudioPlatform : public CCodaObjectBase {           // vtable 0x012B5B80
 public:
@@ -36,10 +29,10 @@ public:
     virtual long v05();                             // slot 5: 0x00C3E350
     virtual long v06();                             // slot 6: 0x00C3E360
     virtual long v07();                             // slot 7: 0x00C3E370
-    CNodePool m_pool04;                             // +0x04
-    CNodePool m_pool18;                             // +0x18
-    CNodePool m_poolA;                              // +0x2c (AcquireVoiceA)
-    CNodePool m_poolB;                              // +0x40 (AcquireVoiceB)
+    CCodaObjectList m_pool04;                       // +0x04
+    CCodaObjectList m_pool18;                       // +0x18
+    CCodaObjectList m_poolA;                        // +0x2c (AcquireVoiceA)
+    CCodaObjectList m_poolB;                        // +0x40 (AcquireVoiceB)
 };
 
 CAudioPlatform::CAudioPlatform()

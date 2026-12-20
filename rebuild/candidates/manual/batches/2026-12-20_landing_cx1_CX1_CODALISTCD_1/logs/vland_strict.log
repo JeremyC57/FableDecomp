@@ -1,0 +1,20 @@
+addr       parity           behav  name
+00c3c930   MATCH            PASS   Release
+00c3cb00   RELOCATION_MATCH PASS   vfunc_0
+00c3d7d0   WARN STANDIN_LEAF ??0SExpSpendUndo_00c3d7d0@@QAE@XZ (catalog CVtable_012b5870::CVtable_012b5870; address-only name)
+00c3d7d0   RELOCATION_MATCH PASS   CVtable_012b5870
+00c4d1f0   RELOCATION_MATCH PASS   Shutdown
+01214fa0   RELOCATION_MATCH PASS   Unwind@01214fa0
+01214fa8   RELOCATION_MATCH PASS   Unwind@01214fa8
+01214fb3   RELOCATION_MATCH PASS   Unwind@01214fb3
+01214fbe   RELOCATION_MATCH PASS   Unwind@01214fbe
+
+WINS: 8
+  00c3c930 MATCH CNodePool::?Release@CCodaObjectList@@QAEXXZ
+  00c3cb00 RELOCATION_MATCH CVtable_012b586c::??_GCCodaObjectList@@UAEPAXI@Z
+  00c3d7d0 RELOCATION_MATCH CVtable_012b5870::??0SExpSpendUndo_00c3d7d0@@QAE@XZ
+  00c4d1f0 RELOCATION_MATCH CAudioPlatform::?Shutdown@CAudioPlatform@@UAEXXZ
+  01214fa0 RELOCATION_MATCH _global::Unwind@01214fa0
+  01214fa8 RELOCATION_MATCH _global::Unwind@01214fa8
+  01214fb3 RELOCATION_MATCH _global::Unwind@01214fb3
+  01214fbe RELOCATION_MATCH _global::Unwind@01214fbe

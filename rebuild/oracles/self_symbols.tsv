@@ -31720,3 +31720,7 @@ address	symbol	status	leaf_given
 00f063b0	?Main@CAT_BanditAlly@CQ_AmbushTradersScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CAT_BanditAlly@CQ_AmbushTradersScript@NScript@@EAEXXZ
 00f09c70	??_G?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
 00f0d630	?Main@CAT_ConvoySpy@CQ_AmbushTradersScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CAT_ConvoySpy@CQ_AmbushTradersScript@NScript@@EAEXXZ
+00c3c8a0	??0CCodaObjectList@@QAE@XZ	RELOCATION_MATCH	??0CCodaObjectList@@QAE@XZ
+00c3c930	?Release@CCodaObjectList@@QAEXXZ	RELOCATION_MATCH	?Release@CCodaObjectList@@QAEXXZ
+00c3caa0	??1CCodaObjectList@@UAE@XZ	RELOCATION_MATCH	??1CCodaObjectList@@UAE@XZ
+00c3cb00	??_GCCodaObjectList@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCodaObjectList@@UAEPAXI@Z

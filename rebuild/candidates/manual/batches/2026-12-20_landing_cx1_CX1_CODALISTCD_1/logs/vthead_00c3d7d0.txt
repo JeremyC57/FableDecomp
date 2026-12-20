@@ -1,0 +1,3 @@
+??_7CUndoBase_00c3d7d0@@6B@ retail vftable not found
+??_7SExpSpendUndo_00c3d7d0@@6B@ retail vftable not found
+GATE2 BAD

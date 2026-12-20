@@ -1,0 +1,7 @@
+# leaf ??1CNodePool@@UAE@XZ  source_a=yes  
+EQ	EQ	00c3c830	b,c	pickany	7	7	n	n	??1CCodaObjectBase@@UAE@XZ
+EQ	EQ	00c3c840	c	pickany	31	31	n	y	??_GCCodaObjectBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?IsRecycling@CNodePool@@QBE_NXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L346
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CNodePool@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCNodePool@@UAEPAXI@Z

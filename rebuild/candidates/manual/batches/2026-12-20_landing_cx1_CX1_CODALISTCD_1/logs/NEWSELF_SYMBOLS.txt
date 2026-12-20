@@ -1,0 +1,4 @@
+??0CCodaObjectList@@QAE@XZ
+??1CCodaObjectList@@UAE@XZ
+??_GCCodaObjectList@@UAEPAXI@Z
+?Release@CCodaObjectList@@QAEXXZ

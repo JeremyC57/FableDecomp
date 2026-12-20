@@ -1,0 +1,6 @@
+# leaf ??_GCCodaObjectList@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00c3c830	b,c	pickany	7	7	n	n	??1CCodaObjectBase@@UAE@XZ
+EQ	EQ	00c3c840	c	pickany	31	31	n	y	??_GCCodaObjectBase@@UAEPAXI@Z
+EQ	EQ	00c3caa0	a,b,c	strong	86	86	y	y	??1CCodaObjectList@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L425
+EQ	EQ	01214ee8	a2	static	10	-	n	y	__ehhandler$??1CCodaObjectList@@UAE@XZ
