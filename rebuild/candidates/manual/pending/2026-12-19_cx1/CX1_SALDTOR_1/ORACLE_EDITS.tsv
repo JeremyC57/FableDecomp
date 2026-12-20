@@ -1,0 +1,7 @@
+address	field	old	new
+00c554e0	name	_global::TailJmp__CChunkedFileChunk_00c554e0	CSalRenderPanDelaySSE2::~CSalRenderPanDelaySSE2
+00c55510	name	_global::TailJmp__CChunkedFileChunk_00c55510	CSalRenderPanSSE2::~CSalRenderPanSSE2
+00c55540	name	_global::TailJmp__CChunkedFileChunk_00c55540	CSalRenderDisableSSE2::~CSalRenderDisableSSE2
+00c55570	name	_global::TailJmp__CChunkedFileChunk_00c55570	CSalRenderPanDelayMMX::~CSalRenderPanDelayMMX
+00c555a0	name	_global::TailJmp__CChunkedFileChunk_00c555a0	CSalRenderPanMMX::~CSalRenderPanMMX
+00c555d0	name	_global::TailJmp__CChunkedFileChunk_00c555d0	CSalRenderDisableMMX::~CSalRenderDisableMMX

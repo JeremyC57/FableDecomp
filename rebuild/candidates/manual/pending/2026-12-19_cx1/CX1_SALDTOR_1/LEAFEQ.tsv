@@ -1,0 +1,7 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c554e0	_Forward	??1CSalRenderPanDelaySSE2@@UAE@XZ	_ForwardTarget_00c6cac0	??1CSalRenderPanDelay@@UAE@XZ
+00c55510	_Forward	??1CSalRenderPanSSE2@@UAE@XZ	_ForwardTarget_00c6da30	??1CSalRenderPan@@UAE@XZ
+00c55540	_Forward	??1CSalRenderDisableSSE2@@UAE@XZ	_ForwardTarget_00c6e780	??1CSalRenderDisable@@UAE@XZ
+00c55570	_Forward	??1CSalRenderPanDelayMMX@@UAE@XZ	_ForwardTarget_00c6cac0	??1CSalRenderPanDelay@@UAE@XZ
+00c555a0	_Forward	??1CSalRenderPanMMX@@UAE@XZ	_ForwardTarget_00c6da30	??1CSalRenderPan@@UAE@XZ
+00c555d0	_Forward	??1CSalRenderDisableMMX@@UAE@XZ	_ForwardTarget_00c6e780	??1CSalRenderDisable@@UAE@XZ

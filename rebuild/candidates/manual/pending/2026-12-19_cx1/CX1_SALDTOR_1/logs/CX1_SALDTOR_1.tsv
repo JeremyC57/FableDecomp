@@ -1,0 +1,7 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00c554e0	CX1	respell	X_self	self_other	??1CSalRenderPanDelaySSE2@@UAE@XZ	00c554e0	
+00c55510	CX1	respell	X_self	self_other	??1CSalRenderPanSSE2@@UAE@XZ	00c55510	
+00c55540	CX1	respell	X_self	self_other	??1CSalRenderDisableSSE2@@UAE@XZ	00c55540	
+00c55570	CX1	respell	X_self	self_other	??1CSalRenderPanDelayMMX@@UAE@XZ	00c55570	
+00c555a0	CX1	respell	X_self	self_other	??1CSalRenderPanMMX@@UAE@XZ	00c555a0	
+00c555d0	CX1	respell	X_self	self_other	??1CSalRenderDisableMMX@@UAE@XZ	00c555d0	

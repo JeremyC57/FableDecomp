@@ -1,0 +1,168 @@
+diff --git a/rebuild/src/compiled/00/c5/CChunkedFileChunk_CChunkedFileChunk_00c554e0.cpp b/rebuild/src/compiled/00/c5/CChunkedFileChunk_CChunkedFileChunk_00c554e0.cpp
+index fe2ce0cf47..821de6b159 100644
+--- a/rebuild/src/compiled/00/c5/CChunkedFileChunk_CChunkedFileChunk_00c554e0.cpp
++++ b/rebuild/src/compiled/00/c5/CChunkedFileChunk_CChunkedFileChunk_00c554e0.cpp
+@@ -1,4 +1,18 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-// Leaf: _Forward
+-extern "C" void ForwardTarget_00c6cac0();
+-extern "C" void Forward() { ForwardTarget_00c6cac0(); }
+\ No newline at end of file
++// CSalRenderPanDelaySSE2::~CSalRenderPanDelaySSE2() -- the GameCODA renderer's implicit virtual destructor: no own members, so only the base CSalRenderPanDelay destructor remains,
++//   tail-called (`jmp 0x00C6CAC0`)
++// Leaf: ??1CSalRenderPanDelaySSE2@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C554E0, 5 bytes (`jmp CSalRenderPanDelay::~CSalRenderPanDelay` 0x00C6CAC0). Its deleting destructor 0x00C554C0 (slot 0
++//   of the class vftable, a held vftable-slot ??_G row) calls it.
++// Names (CX1 CX1_SALDTOR_1, link-first group 1): GameCODA 2.10 SDK (CODAApiDbg.lib CodeView: CSalRenderPanDelaySSE2 : public CSalRenderPanDelay, no own members; one
++//   source, descriptive_names line) and engine/CSalRenderPanDelaySSE2.h, whose comment records the implicit destructor and this address. Was the free
++//   forwarder stand-in `_Forward` (extern "C", the 56-home spelling).
++// Model: the shared engine/CSalRenderPanDelaySSE2.h (opt-ins FABLE_RETAIL_CSALRENDER_MEMBERS and FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23, the retail CSalRender
++//   layout the header requires).
++#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
++#define FABLE_RETAIL_CSALRENDER_MEMBERS
++#include "engine/CSalRender.h"
++#include "engine/CSalRenderPanDelaySSE2.h"
++namespace {   // Emission harness (not a retail function): the class declares no destructor; a qualified call makes VC7.1 emit the
++              // implicit destructor's COMDAT, as the deleting destructor's call does in retail
++void DestroyRenderer(CSalRenderPanDelaySSE2* renderer) { renderer->CSalRenderPanDelaySSE2::~CSalRenderPanDelaySSE2(); }
++}
+diff --git a/rebuild/src/compiled/00/c5/CChunkedFileChunk_CChunkedFileChunk_00c55510.cpp b/rebuild/src/compiled/00/c5/CChunkedFileChunk_CChunkedFileChunk_00c55510.cpp
+index 8d0e5456da..85cad668fa 100644
+--- a/rebuild/src/compiled/00/c5/CChunkedFileChunk_CChunkedFileChunk_00c55510.cpp
++++ b/rebuild/src/compiled/00/c5/CChunkedFileChunk_CChunkedFileChunk_00c55510.cpp
+@@ -1,4 +1,18 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-// Leaf: _Forward
+-extern "C" void ForwardTarget_00c6da30();
+-extern "C" void Forward() { ForwardTarget_00c6da30(); }
+\ No newline at end of file
++// CSalRenderPanSSE2::~CSalRenderPanSSE2() -- the GameCODA renderer's implicit virtual destructor: no own members, so only the base CSalRenderPan destructor remains,
++//   tail-called (`jmp 0x00C6DA30`)
++// Leaf: ??1CSalRenderPanSSE2@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C55510, 5 bytes (`jmp CSalRenderPan::~CSalRenderPan` 0x00C6DA30). Its deleting destructor 0x00C554F0 (slot 0
++//   of the class vftable, a held vftable-slot ??_G row) calls it.
++// Names (CX1 CX1_SALDTOR_1, link-first group 1): GameCODA 2.10 SDK (CODAApiDbg.lib CodeView: CSalRenderPanSSE2 : public CSalRenderPan, no own members; one
++//   source, descriptive_names line) and engine/CSalRenderPanSSE2.h, whose comment records the implicit destructor and this address. Was the free
++//   forwarder stand-in `_Forward` (extern "C", the 56-home spelling).
++// Model: the shared engine/CSalRenderPanSSE2.h (opt-ins FABLE_RETAIL_CSALRENDER_MEMBERS and FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23, the retail CSalRender
++//   layout the header requires).
++#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
++#define FABLE_RETAIL_CSALRENDER_MEMBERS
++#include "engine/CSalRender.h"
++#include "engine/CSalRenderPanSSE2.h"
++namespace {   // Emission harness (not a retail function): the class declares no destructor; a qualified call makes VC7.1 emit the
++              // implicit destructor's COMDAT, as the deleting destructor's call does in retail
++void DestroyRenderer(CSalRenderPanSSE2* renderer) { renderer->CSalRenderPanSSE2::~CSalRenderPanSSE2(); }
++}
+diff --git a/rebuild/src/compiled/00/c5/CChunkedFileChunk_CChunkedFileChunk_00c55540.cpp b/rebuild/src/compiled/00/c5/CChunkedFileChunk_CChunkedFileChunk_00c55540.cpp
+index 3e591a6c6e..c8700883d2 100644
+--- a/rebuild/src/compiled/00/c5/CChunkedFileChunk_CChunkedFileChunk_00c55540.cpp
++++ b/rebuild/src/compiled/00/c5/CChunkedFileChunk_CChunkedFileChunk_00c55540.cpp
+@@ -1,4 +1,18 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-// Leaf: _Forward
+-extern "C" void ForwardTarget_00c6e780();
+-extern "C" void Forward() { ForwardTarget_00c6e780(); }
+\ No newline at end of file
++// CSalRenderDisableSSE2::~CSalRenderDisableSSE2() -- the GameCODA renderer's implicit virtual destructor: no own members, so only the base CSalRenderDisable destructor remains,
++//   tail-called (`jmp 0x00C6E780`)
++// Leaf: ??1CSalRenderDisableSSE2@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C55540, 5 bytes (`jmp CSalRenderDisable::~CSalRenderDisable` 0x00C6E780). Its deleting destructor 0x00C55520 (slot 0
++//   of the class vftable, a held vftable-slot ??_G row) calls it.
++// Names (CX1 CX1_SALDTOR_1, link-first group 1): GameCODA 2.10 SDK (CODAApiDbg.lib CodeView: CSalRenderDisableSSE2 : public CSalRenderDisable, no own members; one
++//   source, descriptive_names line) and engine/CSalRenderDisableSSE2.h, whose comment records the implicit destructor and this address. Was the free
++//   forwarder stand-in `_Forward` (extern "C", the 56-home spelling).
++// Model: the shared engine/CSalRenderDisableSSE2.h (opt-ins FABLE_RETAIL_CSALRENDER_MEMBERS and FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23, the retail CSalRender
++//   layout the header requires).
++#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
++#define FABLE_RETAIL_CSALRENDER_MEMBERS
++#include "engine/CSalRender.h"
++#include "engine/CSalRenderDisableSSE2.h"
++namespace {   // Emission harness (not a retail function): the class declares no destructor; a qualified call makes VC7.1 emit the
++              // implicit destructor's COMDAT, as the deleting destructor's call does in retail
++void DestroyRenderer(CSalRenderDisableSSE2* renderer) { renderer->CSalRenderDisableSSE2::~CSalRenderDisableSSE2(); }
++}
+diff --git a/rebuild/src/compiled/00/c5/CChunkedFileChunk_CChunkedFileChunk_00c55570.cpp b/rebuild/src/compiled/00/c5/CChunkedFileChunk_CChunkedFileChunk_00c55570.cpp
+index fe2ce0cf47..5778b9ac53 100644
+--- a/rebuild/src/compiled/00/c5/CChunkedFileChunk_CChunkedFileChunk_00c55570.cpp
++++ b/rebuild/src/compiled/00/c5/CChunkedFileChunk_CChunkedFileChunk_00c55570.cpp
+@@ -1,4 +1,18 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-// Leaf: _Forward
+-extern "C" void ForwardTarget_00c6cac0();
+-extern "C" void Forward() { ForwardTarget_00c6cac0(); }
+\ No newline at end of file
++// CSalRenderPanDelayMMX::~CSalRenderPanDelayMMX() -- the GameCODA renderer's implicit virtual destructor: no own members, so only the base CSalRenderPanDelay destructor remains,
++//   tail-called (`jmp 0x00C6CAC0`)
++// Leaf: ??1CSalRenderPanDelayMMX@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C55570, 5 bytes (`jmp CSalRenderPanDelay::~CSalRenderPanDelay` 0x00C6CAC0). Its deleting destructor 0x00C55550 (slot 0
++//   of the class vftable, a held vftable-slot ??_G row) calls it.
++// Names (CX1 CX1_SALDTOR_1, link-first group 1): GameCODA 2.10 SDK (CODAApiDbg.lib CodeView: CSalRenderPanDelayMMX : public CSalRenderPanDelay, no own members; one
++//   source, descriptive_names line) and engine/CSalRenderPanDelayMMX.h, whose comment records the implicit destructor and this address. Was the free
++//   forwarder stand-in `_Forward` (extern "C", the 56-home spelling).
++// Model: the shared engine/CSalRenderPanDelayMMX.h (opt-ins FABLE_RETAIL_CSALRENDER_MEMBERS and FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23, the retail CSalRender
++//   layout the header requires).
++#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
++#define FABLE_RETAIL_CSALRENDER_MEMBERS
++#include "engine/CSalRender.h"
++#include "engine/CSalRenderPanDelayMMX.h"
++namespace {   // Emission harness (not a retail function): the class declares no destructor; a qualified call makes VC7.1 emit the
++              // implicit destructor's COMDAT, as the deleting destructor's call does in retail
++void DestroyRenderer(CSalRenderPanDelayMMX* renderer) { renderer->CSalRenderPanDelayMMX::~CSalRenderPanDelayMMX(); }
++}
+diff --git a/rebuild/src/compiled/00/c5/CChunkedFileChunk_CChunkedFileChunk_00c555a0.cpp b/rebuild/src/compiled/00/c5/CChunkedFileChunk_CChunkedFileChunk_00c555a0.cpp
+index 8d0e5456da..5014467eca 100644
+--- a/rebuild/src/compiled/00/c5/CChunkedFileChunk_CChunkedFileChunk_00c555a0.cpp
++++ b/rebuild/src/compiled/00/c5/CChunkedFileChunk_CChunkedFileChunk_00c555a0.cpp
+@@ -1,4 +1,18 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-// Leaf: _Forward
+-extern "C" void ForwardTarget_00c6da30();
+-extern "C" void Forward() { ForwardTarget_00c6da30(); }
+\ No newline at end of file
++// CSalRenderPanMMX::~CSalRenderPanMMX() -- the GameCODA renderer's implicit virtual destructor: no own members, so only the base CSalRenderPan destructor remains,
++//   tail-called (`jmp 0x00C6DA30`)
++// Leaf: ??1CSalRenderPanMMX@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C555A0, 5 bytes (`jmp CSalRenderPan::~CSalRenderPan` 0x00C6DA30). Its deleting destructor 0x00C55580 (slot 0
++//   of the class vftable, a held vftable-slot ??_G row) calls it.
++// Names (CX1 CX1_SALDTOR_1, link-first group 1): GameCODA 2.10 SDK (CODAApiDbg.lib CodeView: CSalRenderPanMMX : public CSalRenderPan, no own members; one
++//   source, descriptive_names line) and engine/CSalRenderPanMMX.h, whose comment records the implicit destructor and this address. Was the free
++//   forwarder stand-in `_Forward` (extern "C", the 56-home spelling).
++// Model: the shared engine/CSalRenderPanMMX.h (opt-ins FABLE_RETAIL_CSALRENDER_MEMBERS and FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23, the retail CSalRender
++//   layout the header requires).
++#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
++#define FABLE_RETAIL_CSALRENDER_MEMBERS
++#include "engine/CSalRender.h"
++#include "engine/CSalRenderPanMMX.h"
++namespace {   // Emission harness (not a retail function): the class declares no destructor; a qualified call makes VC7.1 emit the
++              // implicit destructor's COMDAT, as the deleting destructor's call does in retail
++void DestroyRenderer(CSalRenderPanMMX* renderer) { renderer->CSalRenderPanMMX::~CSalRenderPanMMX(); }
++}
+diff --git a/rebuild/src/compiled/00/c5/CChunkedFileChunk_CChunkedFileChunk_00c555d0.cpp b/rebuild/src/compiled/00/c5/CChunkedFileChunk_CChunkedFileChunk_00c555d0.cpp
+index 3e591a6c6e..3da8bc4891 100644
+--- a/rebuild/src/compiled/00/c5/CChunkedFileChunk_CChunkedFileChunk_00c555d0.cpp
++++ b/rebuild/src/compiled/00/c5/CChunkedFileChunk_CChunkedFileChunk_00c555d0.cpp
+@@ -1,4 +1,18 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-// Leaf: _Forward
+-extern "C" void ForwardTarget_00c6e780();
+-extern "C" void Forward() { ForwardTarget_00c6e780(); }
+\ No newline at end of file
++// CSalRenderDisableMMX::~CSalRenderDisableMMX() -- the GameCODA renderer's implicit virtual destructor: no own members, so only the base CSalRenderDisable destructor remains,
++//   tail-called (`jmp 0x00C6E780`)
++// Leaf: ??1CSalRenderDisableMMX@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C555D0, 5 bytes (`jmp CSalRenderDisable::~CSalRenderDisable` 0x00C6E780). Its deleting destructor 0x00C555B0 (slot 0
++//   of the class vftable, a held vftable-slot ??_G row) calls it.
++// Names (CX1 CX1_SALDTOR_1, link-first group 1): GameCODA 2.10 SDK (CODAApiDbg.lib CodeView: CSalRenderDisableMMX : public CSalRenderDisable, no own members; one
++//   source, descriptive_names line) and engine/CSalRenderDisableMMX.h, whose comment records the implicit destructor and this address. Was the free
++//   forwarder stand-in `_Forward` (extern "C", the 56-home spelling).
++// Model: the shared engine/CSalRenderDisableMMX.h (opt-ins FABLE_RETAIL_CSALRENDER_MEMBERS and FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23, the retail CSalRender
++//   layout the header requires).
++#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
++#define FABLE_RETAIL_CSALRENDER_MEMBERS
++#include "engine/CSalRender.h"
++#include "engine/CSalRenderDisableMMX.h"
++namespace {   // Emission harness (not a retail function): the class declares no destructor; a qualified call makes VC7.1 emit the
++              // implicit destructor's COMDAT, as the deleting destructor's call does in retail
++void DestroyRenderer(CSalRenderDisableMMX* renderer) { renderer->CSalRenderDisableMMX::~CSalRenderDisableMMX(); }
++}

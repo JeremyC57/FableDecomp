@@ -1,0 +1,13 @@
+action	symbol	target	witness	note
+delete	_ForwardTarget_00c6cac0	00c6cac0	00c554e0	respell_batch CX1_SALDTOR_1: every binder of this spelling is respelt (00c554e0,00c55570)
+delete	_ForwardTarget_00c6da30	00c6da30	00c55510	respell_batch CX1_SALDTOR_1: every binder of this spelling is respelt (00c55510,00c555a0)
+delete	_ForwardTarget_00c6e780	00c6e780	00c55540	respell_batch CX1_SALDTOR_1: every binder of this spelling is respelt (00c55540,00c555d0)
+add	??1CSalRenderPanDelaySSE2@@UAE@XZ	00c554e0	00c554e0	respell_batch CX1_SALDTOR_1: the PDB spelling, bound by 00c554e0
+add	??1CSalRenderPanDelay@@UAE@XZ	00c6cac0	00c554e0	respell_batch CX1_SALDTOR_1: the PDB spelling, bound by 00c554e0
+add	??1CSalRenderPanSSE2@@UAE@XZ	00c55510	00c55510	respell_batch CX1_SALDTOR_1: the PDB spelling, bound by 00c55510
+add	??1CSalRenderPan@@UAE@XZ	00c6da30	00c55510	respell_batch CX1_SALDTOR_1: the PDB spelling, bound by 00c55510
+add	??1CSalRenderDisableSSE2@@UAE@XZ	00c55540	00c55540	respell_batch CX1_SALDTOR_1: the PDB spelling, bound by 00c55540
+add	??1CSalRenderDisable@@UAE@XZ	00c6e780	00c55540	respell_batch CX1_SALDTOR_1: the PDB spelling, bound by 00c55540
+add	??1CSalRenderPanDelayMMX@@UAE@XZ	00c55570	00c55570	respell_batch CX1_SALDTOR_1: the PDB spelling, bound by 00c55570
+add	??1CSalRenderPanMMX@@UAE@XZ	00c555a0	00c555a0	respell_batch CX1_SALDTOR_1: the PDB spelling, bound by 00c555a0
+add	??1CSalRenderDisableMMX@@UAE@XZ	00c555d0	00c555d0	respell_batch CX1_SALDTOR_1: the PDB spelling, bound by 00c555d0
