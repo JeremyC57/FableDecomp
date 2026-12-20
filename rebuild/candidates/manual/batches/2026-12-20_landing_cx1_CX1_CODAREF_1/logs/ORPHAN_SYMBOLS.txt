@@ -1,0 +1,3 @@
+?Release@CReferenceLease@@QAEXXZ	00c3c5f0
+?SetQuestPersistentFlagImpl@CItem@@QAIX_N@Z	00c3c5f0
+?g_errSink@@3UErrSink@@A	0143bb58

@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00c44170   WARN RELOC_NAME: ?Cleanup@CMarkedBufferOwner@@QAEXXZ -> 00c436c0 labelled 'CAudioObject::Reset'
+00c44170   WARN STANDIN_LEAF ?Close@CMarkedBufferOwner@@UAEXXZ (catalog CExclusiveAssert::CExclusiveAssert::Destructor_Extended; names another function)
+00c44170   RELOCATION_MATCH PASS   Destructor_Extended
+00c44270   RELOCATION_MATCH PASS   RemoveBuffer
+00c443d0   WARN STANDIN_LEAF ?Flush@CCodaBufferQueue@@AAEXXZ (catalog CMarkedItemTable_00c443d0::ClearMarkedItems; names another function)
+00c443d0   RELOCATION_MATCH PASS   ClearMarkedItems
+
+WINS: 3
+  00c44170 RELOCATION_MATCH CMarkedBufferOwner::?Close@CMarkedBufferOwner@@UAEXXZ
+  00c44270 RELOCATION_MATCH CCodaBufferQueue::?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z
+  00c443d0 RELOCATION_MATCH CMarkedItemTable_00c443d0::?Flush@CCodaBufferQueue@@AAEXXZ

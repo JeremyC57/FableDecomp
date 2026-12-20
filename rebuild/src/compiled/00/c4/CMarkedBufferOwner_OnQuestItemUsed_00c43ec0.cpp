@@ -8,7 +8,8 @@
 //   0x00C359E0 (respelt in this kit). Was the made-up CMarkedBufferOwner::AllocateMarks (manifest label
 //   CExclusiveAssert::OnQuestItemUsed propagated).
 // Callees: ReleaseQueue 0x00C43810 (this kit; was bound as ?Shutdown@CMarkedBufferOwner@@QAEXXZ), 0x00C436C0 (SetNotPlaying;
-//   this row's landed spelling ?Cleanup@CMarkedBufferOwner@@QAEXXZ kept), the buffer's release 0x00C3C5F0, the voice's vftable
+//   this row's landed spelling ?Cleanup@CMarkedBufferOwner@@QAEXXZ kept), the buffer's CCodaRefCounter::DecRefCount 0x00C3C5F0 (GameCODA SDK name, CX1_CODAREF_1; was the stand-in
+//   ?Release@CReferenceLease@@QAEXXZ), the voice's vftable
 //   slot 3 (detach), the voice manager release 0x00C4D070 on 0x0143BB5C, the queue's Create 0x00C44360 / Release 0x00C44550
 //   (CCodaBufferQueue::Create / Release since CX1_CODAQ_1, friend CCodaSource), CCodaContext::SetError 0x00C3D090 on 0x0143BB58.
 //   Every callee other than ReleaseQueue keeps this row's landed spelling through stand-in casts until its own kit.
@@ -17,6 +18,10 @@
 #define FABLE_RETAIL_CCODASOURCE_QUEUE_API
 #define FABLE_RETAIL_CCODABUFFERQUEUE_SDK
 #include "engine/CCodaSource.h"
+#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
+#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+#define FABLE_RETAIL_CCODAREFCOUNTER_OBJECT
+#include "engine/CSalBuffer.h"     // CCodaRefCounter::DecRefCount / IncRefCount (CX1_CODAREF_1)
 
 struct CMarkedBufferOwner;
 struct CResourceLink {                          // the voice's native vftable view (tables 0x012B5C10 / 5C60 / 5CD0)
@@ -31,7 +36,6 @@ class CCodaContext { public:
     void SetError(int a0);   // 0x00C3D090 (Ego_r.pdb ?SetError@CCodaContext@@QAEXH@Z)
 };
 struct CErrorState {};extern CErrorState gErrorState;//0143bb58
-struct CReferenceLease {void Release();}; //00c3c5f0: decrement +c when nonzero
 struct CMarkedBufferOwner {                     // landed stand-in spelling of 0x00C436C0 (CCodaSource::SetNotPlaying)
  void Cleanup(); //00c436c0
 };
@@ -40,7 +44,7 @@ bool CCodaSource::CreateQueue(unsigned int nBuffers, void (FABLE_STDCALL *pfnCal
  CMarkedBufferOwner* owner=reinterpret_cast<CMarkedBufferOwner*>(this);
  if(m_Queue.m_nBuffers)ReleaseQueue();
  owner->Cleanup();
- if(m_pBuffer){reinterpret_cast<CReferenceLease*>(m_pBuffer)->Release();m_pBuffer=0;
+ if(m_pBuffer){m_pBuffer->DecRefCount();m_pBuffer=0;
   if(m_pVoice&&reinterpret_cast<CResourceLink*>(m_pVoice)->DetachOwner(owner)){gResourceManager->Release(reinterpret_cast<CResourceLink*>(m_pVoice));m_pVoice=0;}
  }
  if(!m_Queue.Create(nBuffers))return false;

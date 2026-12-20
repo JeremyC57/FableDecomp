@@ -7,20 +7,23 @@
 //   (native fork). SDK name, descriptive_names line. Its only caller is CCodaSource::QueueBuffer 0x00C43F80. Was the descriptive
 //   stand-in CircularQueue::Enqueue (the catalog label "CCreatureAction_FireMissileWeapon::ProcessAnimFrame" is wrong).
 // Callees: the buffer's descriptor 0x00C3C4A0 (this row's landed spelling CSoundBuffer::GetDesc kept; returns buffer + 0x10; the
-//   28-byte block is copied whole), the buffer add-ref 0x00C3C5D0 (landed CSoundBuffer::AddRef kept), CCodaContext::SetError
+//   28-byte block is copied whole), the buffer add-ref 0x00C3C5D0 (CCodaRefCounter::IncRefCount since CX1_CODAREF_1; was the stand-in CSoundBuffer::AddRef), CCodaContext::SetError
 //   0x00C3D090 on the context 0x0143BB58 (landed g_audioSystem kept).
 // Shape: the format test is an inline `matches` flag (retail's hoisted `mov al,1`, `xor al,al` on the first mismatch).
 // Model: engine/CCodaBufferQueue.h with the add-only opt-in FABLE_RETAIL_CCODABUFFERQUEUE_SDK (declares the member).
 #define FABLE_RETAIL_CCODABUFFERQUEUE_SDK
 #include "engine/CCodaBufferQueue.h"
+#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
+#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+#define FABLE_RETAIL_CCODAREFCOUNTER_OBJECT
+#include "engine/CSalBuffer.h"     // CCodaRefCounter::DecRefCount / IncRefCount (CX1_CODAREF_1)
 
 struct SBufferDesc {                            // 28 bytes at the buffer + 0x10
     CQUEUEFORMAT  Format;                       // +0x00 (the queue format's three words)
     unsigned long Rest[4];                      // +0x0c
 };
-struct CSoundBuffer {                           // landed spelling of the buffer's two callees
+struct CSoundBuffer {                           // landed spelling of the buffer's descriptor callee
     const SBufferDesc* GetDesc() const;        // 0x00C3C4A0 (returns this + 0x10)
-    bool AddRef();                              // 0x00C3C5D0
 };
 class CCodaContext { public:
     void SetError(int a0);   // 0x00C3D090 (Ego_r.pdb ?SetError@CCodaContext@@QAEXH@Z)
@@ -50,7 +53,7 @@ bool CCodaBufferQueue::AddBuffer(CSalBuffer* pBuffer, CREFTIME rtPlay)
         ((CCodaContext*)&g_audioSystem)->SetError(-15);
         return false;
     }
-    if (!buffer->AddRef())
+    if (!pBuffer->IncRefCount())
         return false;
     m_ppBuffer[m_nAdd] = pBuffer;
     m_pPlayTime[m_nAdd] = rtPlay;

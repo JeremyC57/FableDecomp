@@ -6,10 +6,30 @@
 #include "engine/CSalOpenALBuffer.h"
 // Both original GameCODA CodeView records name the second base and count.
 // Retail GetDesc returns this+16, immediately after CCodaObject and this count.
+#ifdef FABLE_RETAIL_CCODAREFCOUNTER_OBJECT
+// Retail opt-in (CX1_CODAREF_1; add-only, default off): Fable's GameCODA build derives the reference counter from CCodaObject,
+// and CSalBufferBase derives from it alone. Evidence: the buffer base ctor 0x00C3C3B0 calls 0x00C3C590 (??0CCodaObject 0x00C4CF20,
+// vftable 0x012B5860, count +0x0C = 0); the dtor 0x00C3C5C0 restores 0x012B5860, then jumps to ~CCodaObject 0x00C4CF40; the
+// increment / decrement 0x00C3C5D0 / 0x00C3C5F0 read this+0x0C and their seven retail call sites pass the bare buffer pointer.
+// This shape differs from SDK 2.10, whose CCodaRefCounter is a 4-byte non-polymorphic second base (CODAApiDbg.lib CodeView);
+// the class name and the member bodies are the SDK's (CodaRefCounter.obj), so the name is descriptive. Declarations only: no
+// translation unit emits the class's vftable through this opt-in, and CSalBufferBase's virtual slots are unchanged.
+class CCodaRefCounter : public CCodaObject {
+public:
+    CCodaRefCounter();
+    ~CCodaRefCounter();
+    bool IncRefCount();
+    void DecRefCount();
+private:
+    unsigned int m_uiRefCount;
+};
+class CSalBufferBase : public CCodaRefCounter {
+#else
 class CCodaRefCounter {
     unsigned int m_uiRefCount;
 };
 class CSalBufferBase : public CCodaObject, public CCodaRefCounter {
+#endif
 public:
     const _CBUFFERDESC& GetDesc() const;
 protected:

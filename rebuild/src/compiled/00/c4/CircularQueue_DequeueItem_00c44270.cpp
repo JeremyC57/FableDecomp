@@ -11,23 +11,23 @@
 //   stand-in CircularQueue::DequeueItem (NFB19 rmbuf, PRIORITY nfb6).
 // Model: engine/CCodaBufferQueue.h, add-only opt-in FABLE_RETAIL_CCODABUFFERQUEUE_REMOVEBUFFER (declares RemoveBuffer): m_ppBuffer +0x00,
 //   m_pPlayTime +0x04, m_hLastBuffer +0x14.
-// Callee kept on its landed spelling: 0x00C3C5F0 through a cast of the slot's buffer to the stand-in CReferenceLease (as HEAD).
+// Callee: 0x00C3C5F0 CCodaRefCounter::DecRefCount on the slot's buffer (CX1_CODAREF_1: Fable's counter is a CCodaObject-derived single
+//   base of the buffer, so the call takes the buffer itself; was the stand-in ?Release@CReferenceLease@@QAEXXZ through a cast).
 // Shape: the early `return false` keeps the fail block first; the slot is re-read for the last-buffer store and again for the release
 //   (three separate `m_ppBuffer[nBuffer]` reads -- a named slot reference keeps the scaled index in ebx instead).
 #define FABLE_RETAIL_CCODABUFFERQUEUE_REMOVEBUFFER
 #include "engine/CCodaBufferQueue.h"
-
-class CReferenceLease {                                 // landed stand-in (0x00C3C5F0)
-public:
-    void Release();                                     // 0x00C3C5F0: if (m_refCount) --m_refCount (+0x0C)
-};
+#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
+#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+#define FABLE_RETAIL_CCODAREFCOUNTER_OBJECT
+#include "engine/CSalBuffer.h"     // CCodaRefCounter::DecRefCount / IncRefCount (CX1_CODAREF_1)
 
 bool CCodaBufferQueue::RemoveBuffer(unsigned int nBuffer)
 {
     if (m_ppBuffer[nBuffer] == 0)
         return false;
     m_hLastBuffer = m_ppBuffer[nBuffer];
-    reinterpret_cast<CReferenceLease*>(m_ppBuffer[nBuffer])->Release();
+    m_ppBuffer[nBuffer]->DecRefCount();
     m_ppBuffer[nBuffer] = 0;
     m_pPlayTime[nBuffer] = 0;
     return true;

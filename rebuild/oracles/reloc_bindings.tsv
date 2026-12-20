@@ -4962,7 +4962,6 @@ __imp__CreateSemaphoreA@16	0143fea8	00c36120
 ?AllocBuffer@@YAPAXK@Z	00c3c360	00c3c3e0
 ?g_pNotificationManager@@3PAUCNotificationManager@@A	0143bb5c	00c3c450
 ??_7CVtable_012b5860@@6B@	012b5860	00c3c590
-?g_errSink@@3UErrSink@@A	0143bb58	00c3c5d0
 ??_7CAIStateGroupBase_00c3c660@@6B@	012b4f84	00c3c660
 ?Close@CVtable_012b4f74@@UAEXXZ	00c3c450	00c3c6b0
 ?Create@CAudioBuffer@@QAEJPBUSBufferDesc@@@Z	00c4dc40	00c3c6b0
@@ -5024,7 +5023,6 @@ __imp__CreateSemaphoreA@16	0143fea8	00c36120
 ?g_renderFlags_0143bc28@@3KA	0143bc28	00c40830
 __CIpow	00bfeb40	00c40e50
 ?Cleanup@CMarkedBufferOwner@@QAEXXZ	00c436c0	00c43ec0
-?Release@CReferenceLease@@QAEXXZ	00c3c5f0	00c43ec0
 ?Release@CResourceManager@@QAEXPAUCResourceLink@@@Z	00c4d070	00c43ec0
 ?gErrorState@@3UCErrorState@@A	0143bb58	00c43ec0
 ?gResourceManager@@3PAUCResourceManager@@A	0143bb5c	00c43ec0
@@ -46290,3 +46288,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ??1?$map@KV?$CCountedPointer@VC3DAnimation2@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@3@@std@@QAE@XZ	00a2d290	00a2d290
 ??1?$_Rb_tree@KU?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@2@@std@@QAE@XZ	00bce550	00bce550
 ??1?$map@KV?$CCountedPointer@VCVertexBufferWin32@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@3@@std@@QAE@XZ	00bce5e0	00bce5e0
+?IncRefCount@CCodaRefCounter@@QAE_NXZ	00c3c5d0	00c3c5d0
+?DecRefCount@CCodaRefCounter@@QAEXXZ	00c3c5f0	00c3c5f0

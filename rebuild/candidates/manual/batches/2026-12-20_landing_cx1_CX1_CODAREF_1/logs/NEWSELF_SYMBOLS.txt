@@ -1,0 +1,2 @@
+?DecRefCount@CCodaRefCounter@@QAEXXZ
+?IncRefCount@CCodaRefCounter@@QAE_NXZ

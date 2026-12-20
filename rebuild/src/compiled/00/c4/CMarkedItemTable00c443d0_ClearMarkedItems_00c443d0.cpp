@@ -8,23 +8,23 @@
 //   0x00C44460). SDK name, descriptive_names line. Callers CCodaSource::FlushQueue 0x00C437C0 / ReleaseQueue 0x00C43810 and
 //   CCodaBufferQueue::Release 0x00C44550, which bound the stand-in ?Clear@CircularQueue@@QAEXXZ while this row defined the made-up
 //   ?ClearMarkedItems@CMarkedItemTable_00c443d0@@QAEXXZ (manifest "CTCInventory::ClearMarkedItems" propagated).
-// Callees: the buffer's release 0x00C3C5F0 (`if (m_marks) --m_marks;`; this row's landed spelling CReferenceLease::Release kept).
+// Callees: the buffer's release 0x00C3C5F0 (`if (m_marks) --m_marks;`; CCodaRefCounter::DecRefCount since CX1_CODAREF_1; was the stand-in CReferenceLease::Release).
 // Shape: the slot is indexed at every use (`m_ppBuffer[i]`): VC CSEs the slot address into eax (`lea eax,[eax+edi*4]`) and
 //        re-reads it for the call after the m_hLastBuffer store; the play time is cleared by ONE __int64 store.
 // Model: engine/CCodaBufferQueue.h with the add-only opt-in FABLE_RETAIL_CCODABUFFERQUEUE_SDK (declares the member).
 #define FABLE_RETAIL_CCODABUFFERQUEUE_SDK
 #include "engine/CCodaBufferQueue.h"
-
-struct CReferenceLease {                             // landed spelling of the buffer release 0x00C3C5F0
-    void Release();                                  // 0x00C3C5F0
-};
+#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
+#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+#define FABLE_RETAIL_CCODAREFCOUNTER_OBJECT
+#include "engine/CSalBuffer.h"     // CCodaRefCounter::DecRefCount / IncRefCount (CX1_CODAREF_1)
 
 void CCodaBufferQueue::Flush()
 {
     for (unsigned int i = 0; i < m_nBuffers; ++i) {
         if (m_ppBuffer[i] != 0) {
             m_hLastBuffer = m_ppBuffer[i];
-            reinterpret_cast<CReferenceLease*>(m_ppBuffer[i])->Release();
+            m_ppBuffer[i]->DecRefCount();
             m_ppBuffer[i] = 0;
             m_pPlayTime[i] = 0;
         }

@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00c3c5d0   RELOCATION_MATCH PASS   IncRefCount
+00c3c5f0   MATCH            PASS   DecRefCount
+00c43ec0   WARN SHARED_HEADER_AVAILABLE CCodaContext (engine/CCodaContext.h)
+00c43ec0   WARN RELOC_NAME: ?Cleanup@CMarkedBufferOwner@@QAEXXZ -> 00c436c0 labelled 'CAudioObject::Reset'
+00c43ec0   WARN RELOC_NAME: ?Create@CCodaBufferQueue@@AAE_NI@Z -> 00c44360 labelled 'CircularQueue::Allocate'
+00c43ec0   RELOCATION_MATCH PASS   CreateQueue
+00c44460   WARN SHARED_HEADER_AVAILABLE CCodaContext (engine/CCodaContext.h)
+00c44460   WARN RELOC_NAME: ?GetDesc@CSoundBuffer@@QBEPBUSBufferDesc@@XZ -> 00c3c4a0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+00c44460   WARN STANDIN_LEAF ?AddBuffer@CCodaBufferQueue@@AAE_NPAVCSalBuffer@@_J@Z (catalog CircularQueue::Enqueue; names another function)
+00c44460   RELOCATION_MATCH PASS   Enqueue
+
+WINS: 4
+  00c3c5d0 RELOCATION_MATCH CCreatureAction_FireMissileWeapon::?IncRefCount@CCodaRefCounter@@QAE_NXZ
+  00c3c5f0 MATCH CItem::?DecRefCount@CCodaRefCounter@@QAEXXZ
+  00c43ec0 RELOCATION_MATCH CMarkedBufferOwner::?CreateQueue@CCodaSource@@QAE_NIP6GXPAXPBU_CQUEUEDESC@@I@ZI@Z
+  00c44460 RELOCATION_MATCH CircularQueue::?AddBuffer@CCodaBufferQueue@@AAE_NPAVCSalBuffer@@_J@Z

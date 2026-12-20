@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/c3/CCreatureActionFireMissileWeapon_FrameUpdate_00c3c5d0_test.cpp: new local class RefProbe (no shared header)
+NOTE	rebuild/tests/00/c3/CItem_CItemSetQuestPersistentFlag_00c3c5f0_test.cpp: new local class RefProbe (no shared header)
