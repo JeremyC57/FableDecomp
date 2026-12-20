@@ -1,0 +1,5 @@
+old	new	address	note
+?GetNoParticles@CParticleEmitter@@QAEJXZ	?GetNoParticles@CParticleEmitter@NParticleEngine@@QBEJXZ	00aedca0	the self (respell_batch)
+?GetNoDecals@CParticleEmitter@@QAEJXZ	?GetNoDecals@CParticleEmitter@NParticleEngine@@QBEJXZ	00aedcd0	the self (respell_batch)
+?GetNoParticles@CParticleEmitter@@QAEJXZ	?GetNoParticles@CParticleEmitter@NParticleEngine@@QBEJXZ	00b0c830	the call / reference to 0x00AEDCA0 (respell_batch)
+?GetNoDecals@CParticleEmitter@@QAEJXZ	?GetNoDecals@CParticleEmitter@NParticleEngine@@QBEJXZ	00b0c8a0	the call / reference to 0x00AEDCD0 (respell_batch)

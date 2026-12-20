@@ -1,0 +1,3 @@
+owner	old	new	target
+00b0c830	?GetNoParticles@CParticleEmitter@@QAEJXZ	?GetNoParticles@CParticleEmitter@NParticleEngine@@QBEJXZ	00aedca0
+00b0c8a0	?GetNoDecals@CParticleEmitter@@QAEJXZ	?GetNoDecals@CParticleEmitter@NParticleEngine@@QBEJXZ	00aedcd0
