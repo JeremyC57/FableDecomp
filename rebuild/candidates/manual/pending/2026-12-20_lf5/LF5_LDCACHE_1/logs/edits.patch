@@ -1,0 +1,40 @@
+diff --git a/rebuild/include/engine/CLocalDetailCacheMap.h b/rebuild/include/engine/CLocalDetailCacheMap.h
+index 2ace02797a..5d22d69709 100644
+--- a/rebuild/include/engine/CLocalDetailCacheMap.h
++++ b/rebuild/include/engine/CLocalDetailCacheMap.h
+@@ -56,6 +56,12 @@ public:
+     // Declaration only; no layout change.
+     void OpenStaticMap(CEngineStaticMapFileBlockManager* block_manager, class CDataInputStream& stream);   // 0x00BDF010
+ #endif
++#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_GETCACHEDOBJECTCOUNT
++    // LF5 opt-in (link-first, row 0x00BDDD90): Ego_r.pdb 0x00A8F3A0 + FableWin.pdb 0x02E3B4A0 ?GetCachedObjectCount@CLocalDetailCacheMap@@QAEJXZ
++    // (out of line at 0x00BDDD90, `xor eax,eax ; ret` in retail; called by CEngineLocalDetailGenerator::GetCachedObjectCount 0x00B59B00).
++    // Declaration only; no layout change.
++    long GetCachedObjectCount();                                         // 0x00BDDD90
++#endif
+ #ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_QUADTREE
+     class CQuadTreeElement;
+     class CObjectCacheGroupCollection;
+diff --git a/rebuild/src/compiled/00/bd/gapscan_sub00bddd90_00bddd90.cpp b/rebuild/src/compiled/00/bd/gapscan_sub00bddd90_00bddd90.cpp
+index 354aa0d28a..038882f320 100644
+--- a/rebuild/src/compiled/00/bd/gapscan_sub00bddd90_00bddd90.cpp
++++ b/rebuild/src/compiled/00/bd/gapscan_sub00bddd90_00bddd90.cpp
+@@ -1,3 +1,14 @@
+-// Constant-return member: returns 0. __fastcall this=ecx.
+-struct T { int Get(); };
+-int T::Get() { return 0; }
+\ No newline at end of file
++// CLocalDetailCacheMap::GetCachedObjectCount() -- the cached local-detail object count; 0 in the retail build
++// Leaf: ?GetCachedObjectCount@CLocalDetailCacheMap@@QAEJXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BDDD90: `xor eax,eax ; ret` (thiscall, `this` unused: the counting is compiled out of the retail build).
++// Name evidence: Ego_r.pdb 0x00A8F3A0 + FableWin.pdb 0x02E3B4A0 ?GetCachedObjectCount@CLocalDetailCacheMap@@QAEJXZ; retail symbol map tier P1
++//   (ref: its caller CEngineLocalDetailGenerator::GetCachedObjectCount 0x00B59B00, same name in both PDBs). Was the shared made-up stand-in
++//   `?Get@T@@QAEHXZ` (136 definers: group-1 collision).
++// Class: engine/CLocalDetailCacheMap.h, opt-in FABLE_RETAIL_CLOCALDETAILCACHEMAP_GETCACHEDOBJECTCOUNT (declaration only).
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_GETCACHEDOBJECTCOUNT
++#include "engine/CLocalDetailCacheMap.h"
++
++long CLocalDetailCacheMap::GetCachedObjectCount()
++{
++    return 0;
++}
