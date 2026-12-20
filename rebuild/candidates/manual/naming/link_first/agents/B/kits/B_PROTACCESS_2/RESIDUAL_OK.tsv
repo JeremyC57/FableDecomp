@@ -1,0 +1,2 @@
+symbol	reason
+?AllocStringData@CWideString@@AAEPAVCWideStringData@@PBGJ@Z	respell_batch: the text census greps `CWideString::AllocStringData`, which also matches 10 other landed rows and 11 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0099B3C0
