@@ -1243,3 +1243,23 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   - **Before any ruling on the 230 slot-??_G holds:** count how many meet both preconditions of the unmodified `--gthin` route (the census self is already ??_G, and the home object equals HEAD except for its ??_G COMDAT). If enough do, re-pilot five of those. If few do, the family stays held, and the count is the reason.
   - **The real finding is an ordinary model-port kit.** Four landed ctor rows model their vectors as destructor-less local structs. Fixing that goes through the normal gate, with a shared header first where one is missing (004570d3).
   - A reached no-home ??_G copy is not solved by a thin row outside this ruling.
+- **Unreached no-home header copies (coordinator, LF5_HITEV_1).** When a header inline body emits a pick-any COMDAT that has no retail address and that the gate lists as no-home and unreached, the kit leaves it alone. It is not a rule 3 home. If a later row reaches that copy (it shows as booked or graded), it becomes a home question for main.
+- **Implicit-destructor harness homes (coordinator).** The owner's 2026-12-19 DEFDTOR harness form may serve as a rule 3 home's helper. A destructor's address cannot be taken, so its README names the harness as a scaffolding helper that references only the home. The first such kits are reviewed by main: LF6_SPLINE_1, 0x00B22EE0, kit 1 of 3; CX1_PPBASE_1, form (b), a header opt-in inline virtual dtor plus the harness. PPBASE_1 also needs:
+  - retail evidence that the dtor was inline (the ??1 uncalled, the vptr store expanded in each ??_G);
+  - every copy comdat_cmp IDENTICAL, selection aside;
+  - the 4b line "kit rows only".
+- **Stand-in families with many definers (coordinator, LF7 Compare_00411570).** Scale family by family. Each kit takes every definer and every declarer in its family, with an X_caller respell line per declarer, so no declarer is left unresolved.
+  - A row that does not grade stays on the stand-in.
+  - Only the kit that moves the stand-in's last definer writes "link items cleared". Earlier kits read "renamed / definers reduced".
+  - Rows with local CBasicString / CCharString models take fable_string.h, not a new local model.
+- **CSpawnedFuncBase ctor home (coordinator, LF7, 0x00CDD450 / 0x00CE1110 / 0x00CE1200).** One 3-row kit:
+  - the ctor body goes in a new guarded, off-by-default opt-in on the shared CSpawnedFuncBase header, not row text, so every copy compiles from one text (as with CHUNKSAVE_1's shared model);
+  - the two homes respell their callee to the PDB spelling ??0CSuspendableProcessMicrothread@@IAE@_NJM@Z;
+  - 0x00A44740 is listed as still unresolved;
+  - kit 1 of 3 of the no-helper shape for LF7, reviewed by main before queueing.
+- **CCharString compare layering, Compare family C (advisor, LF7).** Five rows (0x008D19A0 0x008D1FD0 0x008D2BB0 0x008D2D90 0x008D2F80) grade DIFFER by a two-load swap. The cause is the header's two-layer CCharString::operator== -> CBasicString<char>::operator==; one flat layer grades. A new fitted EQ_FLAT opt-in for five rows is not allowed yet.
+  - (1) The clean rows ship now as "definers reduced". The stand-in stays.
+  - (2) Read CCharString's operator== overloads in the PDB type records. If CCharString declares no operator==(const CCharString&) of its own, the header's wrapper layer is the invented part, and the fix goes there (a header correction through the normal includer gate), not into a fitted opt-in.
+  - (3) On one failing row, first try spellings that are not fitted: CBasicString<char> operands, the const char* overload, !(a != b). Say what differs in source between the bodied clean row 0x008D29C0 and the five.
+  - (4) No opt-ins per family. Send one table over all 34 definers: grades nested / needs flat / neither.
+  - (5) Only if (2) and (3) both fail may EQ_FLAT come, on the CPTR_2 terms: one row, off by default, marked fitted in header and README, and the count to main before a second use.
