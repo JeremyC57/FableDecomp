@@ -1,0 +1,18 @@
+action	symbol	target	witness	note
+delete	??_7CEventBase@@6B@	01231710	00da29b0	respell_batch LF14_FIRESPAWN_1: every binder of this spelling is respelt (00da29b0,00dca660,00de8300,00e39100,00ea7610,00ec52f0,00ed9960,00ef8cc0)
+delete	??_7CEvent_00da29b0@@6B@	01238c8c	00da29b0	respell_batch LF14_FIRESPAWN_1: every binder of this spelling is respelt (00da29b0)
+delete	??_7CEvent_00dca660@@6B@	01238c8c	00dca660	respell_batch LF14_FIRESPAWN_1: every binder of this spelling is respelt (00dca660)
+delete	??_7CEvent_00de8300@@6B@	01238c8c	00de8300	respell_batch LF14_FIRESPAWN_1: every binder of this spelling is respelt (00de8300)
+delete	??_7CEvent_00e39100@@6B@	01238c8c	00e39100	respell_batch LF14_FIRESPAWN_1: every binder of this spelling is respelt (00e39100)
+delete	??_7CEvent_00ea7610@@6B@	01238c8c	00ea7610	respell_batch LF14_FIRESPAWN_1: every binder of this spelling is respelt (00ea7610)
+delete	??_7CEvent_00ec52f0@@6B@	01238c8c	00ec52f0	respell_batch LF14_FIRESPAWN_1: every binder of this spelling is respelt (00ec52f0)
+delete	??_7CEvent_00ed9960@@6B@	01238c8c	00ed9960	respell_batch LF14_FIRESPAWN_1: every binder of this spelling is respelt (00ed9960)
+delete	??_7CEvent_00ef8cc0@@6B@	01238c8c	00ef8cc0	respell_batch LF14_FIRESPAWN_1: every binder of this spelling is respelt (00ef8cc0)
+add	?SuspendableProcess@?$CSpawnedFunc1@VCQ_MinionCampScript@NScript@@VCScriptThing@@@@UAEXXZ	00da29b0	00da29b0	respell_batch LF14_FIRESPAWN_1: the PDB spelling, bound by 00da29b0
+add	?SuspendableProcess@?$CSpawnedFunc1@VCQ_OpeningGraveyardSecretPassageScript@NScript@@VCScriptThing@@@@UAEXXZ	00dca660	00dca660	respell_batch LF14_FIRESPAWN_1: the PDB spelling, bound by 00dca660
+add	?SuspendableProcess@?$CSpawnedFunc1@VCQ_RansomVictimScript@NScript@@VCScriptThing@@@@UAEXXZ	00de8300	00de8300	respell_batch LF14_FIRESPAWN_1: the PDB spelling, bound by 00de8300
+add	?SuspendableProcess@?$CSpawnedFunc1@VCV_AssassinAttacksScript@NScript@@VCScriptThing@@@@UAEXXZ	00e39100	00e39100	respell_batch LF14_FIRESPAWN_1: the PDB spelling, bound by 00e39100
+add	?SuspendableProcess@?$CSpawnedFunc1@VCV_LostTraderScript@NScript@@VCScriptThing@@@@UAEXXZ	00ea7610	00ea7610	respell_batch LF14_FIRESPAWN_1: the PDB spelling, bound by 00ea7610
+add	?SuspendableProcess@?$CSpawnedFunc1@VCV_RockTrollFirstEncounterScript@NScript@@VCScriptThing@@@@UAEXXZ	00ec52f0	00ec52f0	respell_batch LF14_FIRESPAWN_1: the PDB spelling, bound by 00ec52f0
+add	?SuspendableProcess@?$CSpawnedFunc1@VCV_TalentlessBardScript@NScript@@VCScriptThing@@@@UAEXXZ	00ed9960	00ed9960	respell_batch LF14_FIRESPAWN_1: the PDB spelling, bound by 00ed9960
+add	?SuspendableProcess@?$CSpawnedFunc1@VCPersonalScript_EmptyScript@NScript@@VCScriptThing@@@@UAEXXZ	00ef8cc0	00ef8cc0	respell_batch LF14_FIRESPAWN_1: the PDB spelling, bound by 00ef8cc0
