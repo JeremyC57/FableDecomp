@@ -1,0 +1,13 @@
+old	new	address	note
+?SetPositionAssumeWithinSourceChunk@CDataInputStream_Methods@@QAEXK@Z	?SetPositionAssumeWithinSourceChunk@CDataInputStream@@IAEXK@Z	00993c10	the self (respell_batch)
+?FreeBuffer@CFileInstaller@@QAEXPAUSInstallBuffer_009c3330@@@Z	?FreeBuffer@CFileInstaller@@IAEXPAVCBufferChunk@1@@Z	009c3330	the self (respell_batch)
+??1CBufferChunk@@QAE@XZ	??1CBufferChunk@CFileInstaller@@QAE@XZ	009c6020	the self (respell_batch)
+?Align@CBankFile_Retail@@QAEKK@Z	?Align@CBankFile@@QBEKK@Z	009cbb90	the self (respell_batch)
+?SetInfo@CBankFileEntryUpdateData@@QAEXABUCArray_char@@@Z	?SetInfo@CBankFileEntryUpdateData@@AAEXABV?$CArray@D@@@Z	009cc6f0	the self (respell_batch)
+?GrowFreeArea@CHandleBasedMemoryPool@@QAE_NAAPAUHeader@@@Z	?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@1@@Z	00a02c00	the self (respell_batch)
+?CombineAreas@CHandleBasedMemoryPool@@QAEXPAUHeader@@0@Z	?CombineAreas@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z	00a02c00	the call / reference to 0x00A01E40 (respell_batch)
+?FindFreeArea@CHandleBasedMemoryPool@@QAEPAUHeader@@J@Z	?FindFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@J@Z	00a02c00	the call / reference to 0x00A01ED0 (respell_batch)
+?MoveArea@CHandleBasedMemoryPool@@QAEXPAUHeader@@0@Z	?MoveArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z	00a02c00	the call / reference to 0x00A028F0 (respell_batch)
+?CombineAdjacentAreas@CHandleBasedMemoryPool@@QAEXAAPAUHeader@@@Z	?CombineAdjacentAreas@CHandleBasedMemoryPool@@AAEXAAPAVCHeader@1@@Z	00a02c00	the call / reference to 0x00A02470 (respell_batch)
+?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@1@@Z	?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@1@@Z	00a02df0	a definition inside the object with no retail target (HAND, map only) (respell_batch)
+??0CEngineSubPrimitiveBase@@QAE@PAX@Z	??0CEngineSubPrimitiveBase@@QAE@PAVCEngineInternalPrimitiveBase@@@Z	00b98a50	the self (respell_batch)

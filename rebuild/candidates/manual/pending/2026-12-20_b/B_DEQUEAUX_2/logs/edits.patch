@@ -1,0 +1,177 @@
+diff --git a/rebuild/src/compiled/00/91/CAIStateGroupFlyingThingBase_AddRandomBezierCurveToPath_00912840.cpp b/rebuild/src/compiled/00/91/CAIStateGroupFlyingThingBase_AddRandomBezierCurveToPath_00912840.cpp
+index d755b5f8ef..da0609344d 100644
+--- a/rebuild/src/compiled/00/91/CAIStateGroupFlyingThingBase_AddRandomBezierCurveToPath_00912840.cpp
++++ b/rebuild/src/compiled/00/91/CAIStateGroupFlyingThingBase_AddRandomBezierCurveToPath_00912840.cpp
+@@ -1,5 +1,10 @@
+ // CAIStateGroup_FlyingThingBase::AddRandomBezierCurveToPath(std::deque<CBezierCurve>&) -- continue the path smoothly from its last curve: mirror the previous control point (halving it until it is above ground, on the map and in the same map region), then pick two random flight positions for the remaining control points and append the curve
+ // Leaf: ?AddRandomBezierCurveToPath@CAIStateGroup_FlyingThingBase@@IAE_NAAV?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@@Z
++// Home copy: the deque<CBezierCurve>::_M_push_back_aux_v copy this TU emits is comdat_cmp IDENTICAL to the home 0x00913D60 only with the
++//   __fastcall _Construct (FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL + the CBezierCurve specialisation, as 0x009130D0 spells it); the leaf is unchanged.
++// Pick-any: ?push_back@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@QAEXABVCBezierCurve@@@Z (deque::push_back, retail 0x00913E70) is an unreferenced debt copy here; with the __fastcall _Construct it
++//   changes from HEAD's and is comdat_cmp IDENTICAL to the landed emitter 0x009130D0's copy (PK_DEBT.tsv).
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00912840, 860 bytes, `ret 4`, thiscall; protected (Ego_r.pdb
+ //   ?AddRandomBezierCurveToPath@CAIStateGroup_FlyingThingBase@@IAE_NAAV?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@@Z).
+ // Callees: CAIStateGroupBase::PeekWorldMap 0x008FCFF0, the world map's GetMapNumberAt (virtual slot 16), CThingCreatureBase::GetHeightZBelowAt
+@@ -43,6 +48,9 @@
+ #include "engine/CWorldMap.h"
+ #include "engine/GFFloatRandom.h"
+ #include "engine/CAIStateGroup_FlyingThingBase.h"
++namespace std {
++template<> FABLE_FORCEINLINE void FABLE_FASTCALL _Construct<CBezierCurve,CBezierCurve>(CBezierCurve* p,const CBezierCurve& v) { new(p) CBezierCurve(v); }
++}
+ extern const C3DVector HeightProbeOffset;          // 0x0138C500
+ 
+ bool CAIStateGroup_FlyingThingBase::AddRandomBezierCurveToPath(std::deque<CBezierCurve>& path)
+@@ -82,4 +90,4 @@ bool CAIStateGroup_FlyingThingBase::AddRandomBezierCurveToPath(std::deque<CBezie
+     }
+     path.push_back(curve);
+     return true;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/91/CAIStateGroupFlyingThingBase_CalculatePrettyPath_00912ba0.cpp b/rebuild/src/compiled/00/91/CAIStateGroupFlyingThingBase_CalculatePrettyPath_00912ba0.cpp
+index 35dcb6fb5f..e16be72dde 100644
+--- a/rebuild/src/compiled/00/91/CAIStateGroupFlyingThingBase_CalculatePrettyPath_00912ba0.cpp
++++ b/rebuild/src/compiled/00/91/CAIStateGroupFlyingThingBase_CalculatePrettyPath_00912ba0.cpp
+@@ -1,5 +1,10 @@
+ // CAIStateGroup_FlyingThingBase::CalculatePrettyPath(std::deque<CBezierCurve>& path, const C3DVector& destination) -- rebuild a flying creature's path: one random Bezier hop from its position (three random flight positions lifted by a random height), up to two more random hops, then a final curve that leaves the last one along its tangent (halved until it clears the ground, at most 10 times) and ends at the destination
+ // Leaf: ?CalculatePrettyPath@CAIStateGroup_FlyingThingBase@@IAE_NAAV?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@ABVC3DVector@@@Z
++// Home copy: the deque<CBezierCurve>::_M_push_back_aux_v copy this TU emits is comdat_cmp IDENTICAL to the home 0x00913D60 only with the
++//   __fastcall _Construct (FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL + the CBezierCurve specialisation, as 0x009130D0 spells it); the leaf is unchanged.
++// Pick-any: ?push_back@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@QAEXABVCBezierCurve@@@Z (deque::push_back, retail 0x00913E70) is an unreferenced debt copy here; with the __fastcall _Construct it
++//   changes from HEAD's and is comdat_cmp IDENTICAL to the landed emitter 0x009130D0's copy (PK_DEBT.tsv).
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
+ // Retail: Fable.exe (TLC, VC7.1 RTM) @ 0x00912BA0, 1314 bytes, thiscall `ret 8`. Ego_r.pdb / FableWin.pdb
+ //   ?CalculatePrettyPath@CAIStateGroup_FlyingThingBase@@IAE_NAAV?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@ABVC3DVector@@@Z
+ //   (protected; Ego_r donor order GetRandomFlightPos 0x00936E50, AddRandomBezierCurveToPath 0x00936FB0, CalculatePrettyPath 0x00937310 =
+@@ -48,6 +53,9 @@
+ #include "engine/CBezierCurve.h"
+ #include "stlport/fable_deque.h"
+ #include "engine/CAIStateGroup_FlyingThingBase.h"
++namespace std {
++template<> FABLE_FORCEINLINE void FABLE_FASTCALL _Construct<CBezierCurve,CBezierCurve>(CBezierCurve* p,const CBezierCurve& v) { new(p) CBezierCurve(v); }
++}
+ 
+ extern const C3DVector HeightProbeOffset;                                // 0x0138C500
+ 
+@@ -100,4 +108,4 @@ bool CAIStateGroup_FlyingThingBase::CalculatePrettyPath(std::deque<CBezierCurve>
+     last_curve.SetPoint3(mid);
+     path.push_back(last_curve);
+     return true;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/91/stddeque_Mpushbackauxv_00913d60.cpp b/rebuild/src/compiled/00/91/stddeque_Mpushbackauxv_00913d60.cpp
+index 3c20bb894f..717d921cfd 100644
+--- a/rebuild/src/compiled/00/91/stddeque_Mpushbackauxv_00913d60.cpp
++++ b/rebuild/src/compiled/00/91/stddeque_Mpushbackauxv_00913d60.cpp
+@@ -1,83 +1,29 @@
+-// std::deque::_M_push_back_aux_v(const CBezierCurve& t) -- STLport deque<CBezierCurve> slow push_back: copy t, make room in the node map, allocate the next 2-element buffer, construct the copy at the old finish cursor and move the finish iterator onto the new buffer
+-// Leaf: ?_M_push_back_aux_v@
+-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// std::deque<CBezierCurve>::_M_push_back_aux_v(const CBezierCurve& t) -- STLport 4.6 push_back slow path: reserve a map slot at the back,
++//   allocate the next node, copy-construct the curve at the old finish, step finish into the new node
++// Leaf: ?_M_push_back_aux_v@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXABVCBezierCurve@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00913D60, 272 bytes (+ int3 padding), thiscall `ret 4`.
+-// Identity: the catalog's "PathBuilder_AppendBezierCurveNode" is descriptive. Callers: the flying-thing path code
+-//   0x00912B8C / 0x00912D22 / 0x009130AE (inlined push_back) and the out-of-line deque<CBezierCurve>::push_back
+-//   0x00913E70 (landed, call 0x00913E98). Element: CBezierCurve (Ego_r.pdb, 48 bytes = four packed C3DVectors), the
+-//   flight-path deque of CAIStateGroup_FlyingThingBase; STLport buffer = 128 / 48 = 2 elements (0x60 bytes).
+ // Callees: deque::_M_reallocate_map(nodes_to_add, add_at_front) 0x00913A80, malloc 0x00BFEA0E.
+-// Shape: STLport 4.6 `_M_push_back_aux_v` (as the landed deque<CCrimeWaitingForBribe> twin 0x007B4F70): `__t_copy`
+-//   built in the frame, _M_reserve_map_at_back inlined (`2 > map_size - (finish.node - map)`, unsigned), the node
+-//   buffer from allocator::allocate(buffer_size()) folded to `malloc(60h)`, the placement-new copy under its null test,
+-//   then _M_set_node(node + 1) and `cur = first`. `_Construct` must be __forceinline: with a plain inline VC7.1 keeps it
+-//   an out-of-line call here (the TU's push_back 0x00913E70 does call an out-of-line _Construct, 0x00913590).
+-#include "fable_compiler.h"
+-extern "C" void* __cdecl malloc(unsigned int size);        // 0x00BFEA0E
+-inline void* operator new(unsigned int, void* p) { return p; }
+-
+-#pragma pack(push, 1)
++// Identity (STLport 4.6 _deque.c deque<_Tp, _Alloc>::_M_push_back_aux_v, protected; no PDB name set holds a STLport deque member, so the
++//   spelling is the std one its callers use): its callers CAIStateGroup_FlyingThingBase::AddRandomBezierCurveToPath 0x00912840,
++//   CalculatePrettyPath 0x00912BA0, AIAction_RandomFlyToPos 0x009130D0 and deque::push_back 0x00913E70 spell this instance; the first
++//   three emit it as a pick-any COMDAT of their own.
++// Shape: stlport/fable_deque.h (FABLE_STLPORT_DEQUE_PUSH_BACK_AUX_NOINLINE) under the STLport opt-ins of 0x009130D0, with the
++//   __fastcall _Construct (FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL; the CBezierCurve specialisation 0x009130D0 spells, the 48-byte copy
++//   expanded in place). Explicitly instantiated: this row's pick-any home, comdat_cmp IDENTICAL to the three callers' copies.
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#define FABLE_STLPORT_DEQUE_PUSH_BACK
++#define FABLE_STLPORT_DEQUE_PUSH_BACK_AUX_NOINLINE
++#define FABLE_RETAIL_STLP_DEQUE_CLEAR
++#define FABLE_RETAIL_STLP_DEQUE_PASS22_POP
++#define FABLE_RETAIL_STLP_DEQUE_MSUBTRACT_BODY
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CBEZIERCURVE
+ #include "engine/C3DVector.h"
+-#pragma pack(pop)
+-
+-class CBezierCurve {                            // Ego_r.pdb, 48 bytes
+-public:
+-    C3DVector Point1;                           // +0x00
+-    C3DVector Point2;                           // +0x0C
+-    C3DVector Point3;                           // +0x18
+-    C3DVector Point4;                           // +0x24
+-};
+-
++#include "engine/CBezierCurve.h"
++#include "stlport/fable_deque.h"
+ namespace std {
+-template <class _T1, class _T2> FABLE_FORCEINLINE void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-
+-template <class T> class allocator {
+-public:
+-    allocator() { }
+-    T* allocate(unsigned int n) { return n != 0 ? (T*)malloc(n * sizeof(T)) : 0; }
+-};
+-
+-template <class T> struct _Deque_iterator {
+-    T*  _M_cur;                                             // +0x00
+-    T*  _M_first;                                           // +0x04
+-    T*  _M_last;                                            // +0x08
+-    T** _M_node;                                            // +0x0c
+-    static unsigned int _S_buffer_size() { return 128 / sizeof(T); }
+-    void _M_set_node(T** __new_node)
+-    {
+-        _M_node = __new_node;
+-        _M_first = *__new_node;
+-        _M_last = _M_first + _S_buffer_size();
+-    }
+-};
+-
+-template <class T> class deque {
+-public:
+-    typedef T value_type;
+-    typedef unsigned int size_type;
+-    _Deque_iterator<T> _M_start;                            // +0x00
+-    _Deque_iterator<T> _M_finish;                           // +0x10
+-    T**                _M_map;                              // +0x20
+-    size_type          _M_map_size;                         // +0x24
+-    static size_type buffer_size() { return 128 / sizeof(T); }
+-    void _M_reallocate_map(size_type __nodes_to_add, bool __add_at_front);   // 0x00913A80
+-    void _M_reserve_map_at_back(size_type __nodes_to_add = 1)
+-    {
+-        if (__nodes_to_add + 1 > this->_M_map_size - (this->_M_finish._M_node - this->_M_map))
+-            _M_reallocate_map(__nodes_to_add, false);
+-    }
+-    void _M_push_back_aux_v(const value_type& __t);
+-};
+-
+-template <class T> void deque<T>::_M_push_back_aux_v(const value_type& __t)
+-{
+-    value_type __t_copy = __t;
+-    _M_reserve_map_at_back();
+-    *(this->_M_finish._M_node + 1) = allocator<T>().allocate(buffer_size());
+-    _Construct(this->_M_finish._M_cur, __t_copy);
+-    this->_M_finish._M_set_node(this->_M_finish._M_node + 1);
+-    this->_M_finish._M_cur = this->_M_finish._M_first;
++template<> FABLE_FORCEINLINE void FABLE_FASTCALL _Construct<CBezierCurve,CBezierCurve>(CBezierCurve* p,const CBezierCurve& v) { new(p) CBezierCurve(v); }
+ }
+-
+-template void deque<CBezierCurve>::_M_push_back_aux_v(const CBezierCurve&);
+-}
+\ No newline at end of file
++template void std::deque<CBezierCurve>::_M_push_back_aux_v(const CBezierCurve&);

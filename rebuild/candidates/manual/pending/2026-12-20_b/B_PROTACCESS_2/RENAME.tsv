@@ -1,0 +1,3 @@
+old	new	address	note
+?AllocStringData@CWideString@@QAEPAVCWideStringData@@PBGJ@Z	?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z	0099b770	the call / reference to 0x0099B3C0 (respell_batch)
+?AllocStringData@CWideString@@AAEPAVCWideStringData@@PBGJ@Z	?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z	0099b940	the call / reference to 0x0099B3C0 (respell_batch)

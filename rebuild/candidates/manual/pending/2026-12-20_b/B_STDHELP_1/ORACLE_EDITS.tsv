@@ -1,0 +1,4 @@
+address	field	old	new
+00aa8fc0	name	_global::Move_CountedPointer_00aa8fc0	std::__copy
+00ab2a80	name	_global::Move_CountedPointer_00ab2a80	std::__copy
+00a14ac0	name	_global::Find_00a14ac0	std::__find

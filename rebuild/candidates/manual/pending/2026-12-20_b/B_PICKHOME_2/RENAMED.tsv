@@ -1,0 +1,8 @@
+old_symbol	target
+?SetPositionAssumeWithinSourceChunk@CDataInputStream_Methods@@QAEXK@Z	00993c10
+?FreeBuffer@CFileInstaller@@QAEXPAUSInstallBuffer_009c3330@@@Z	009c3330
+??1CBufferChunk@@QAE@XZ	009c6020
+?Align@CBankFile_Retail@@QAEKK@Z	009cbb90
+?SetInfo@CBankFileEntryUpdateData@@QAEXABUCArray_char@@@Z	009cc6f0
+?GrowFreeArea@CHandleBasedMemoryPool@@QAE_NAAPAUHeader@@@Z	00a02c00
+??0CEngineSubPrimitiveBase@@QAE@PAX@Z	00b98a50

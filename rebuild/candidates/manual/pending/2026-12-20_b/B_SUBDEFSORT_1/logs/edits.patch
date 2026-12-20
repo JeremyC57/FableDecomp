@@ -1,0 +1,160 @@
+diff --git a/rebuild/src/compiled/00/9b/STL_introsortloop_009b7dd0.cpp b/rebuild/src/compiled/00/9b/STL_introsortloop_009b7dd0.cpp
+index 8097bc03b9..c27bfc57e7 100644
+--- a/rebuild/src/compiled/00/9b/STL_introsortloop_009b7dd0.cpp
++++ b/rebuild/src/compiled/00/9b/STL_introsortloop_009b7dd0.cpp
+@@ -1,25 +1,20 @@
+-// 009b7dd0 std::__introsort_loop
++// std::__introsort_loop(first, last, value_type*, depth_limit, comp) -- STLport 4.6 introsort over the sub-def info map's elements: partition around the median of three until 16 or fewer remain, falling back to __partial_sort at depth 0
+ // Flags: /Gr
+-// Leaf: __introsort_loop
+-// Layout: 12byte value, unsigned key+0 and8byte trivially copied payload+4;4byte comparator; actual payload aliases unknown.
+-#include "fable_compiler.h"
+-namespace FableSort_009b7dd0 {
+-template<class K,class V> struct pair {K first;V second;pair(){}pair(const pair& p):first(p.first),second(p.second){}};
+-typedef pair<unsigned int,pair<unsigned int,unsigned int> > CSortValue;
+-struct CKeyPairCompareLess {int State;bool operator()(const CSortValue&a,const CSortValue&b)const{return a.first<b.first;}};
+-template<class T,class C> FABLE_FORCEINLINE const T& __median(const T&a,const T&b,const T&c,C comp){
+- if(comp(a,b)){if(comp(b,c))return b;else if(comp(a,c))return c;else return a;}
+- else if(comp(a,c))return a;else if(comp(b,c))return c;else return b;
+-}
+-CSortValue* __fastcall __unguarded_partition(CSortValue*,CSortValue*,CSortValue,CKeyPairCompareLess);
+-void __fastcall __partial_sort(CSortValue*,CSortValue*,CSortValue*,CSortValue*,CKeyPairCompareLess);
+-template<class T,class C> void __introsort_loop(T* first,T* last,T*,int depth,C comp){
+- while(last-first>16){
+-  if(depth==0){__partial_sort(first,last,last,(T*)0,comp);return;}
+-  --depth;
+-  T* cut=__unguarded_partition(first,last,T(__median(*first,*(first+(last-first)/2),*(last-1),comp)),comp);
+-  __introsort_loop(cut,last,(T*)0,depth,comp);last=cut;
+- }
+-}
+-template void __introsort_loop<CSortValue,CKeyPairCompareLess>(CSortValue*,CSortValue*,CSortValue*,int,CKeyPairCompareLess);
+-}
+\ No newline at end of file
++// Leaf: ??$__introsort_loop@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@HV?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@00HV?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009B7DD0, /Gr __fastcall (first ecx, last edx; the (T*)0, depth and comp pushed), `ret 0Ch`.
++//   Callees: __unguarded_partition 0x009B3800, itself (0x009B7E83), __partial_sort 0x009B6AD0. Called from sort 0x009B84C0.
++// Identity: the 12-byte element with the unsigned key at +0 and an 8-byte payload, compared on the key by a 4-byte comparator, is
++//   pair<unsigned long, CDefClassBase::CSubDefInfo> under CKeyPairCompareLess (its callees 0x009B3800 / 0x009B6AD0 are that instance).
++//   STLport spelling, in no PDB name set (both PDBs are Dinkumware builds).
++// Port (B_SUBDEFSORT_1): the row-local FableSort_009b7dd0 model (pair<unsigned int, pair<unsigned int, unsigned int> >, a local
++//   comparator) is replaced by stlport/fable_containers.h (FABLE_RETAIL_STLP_INTROSORT_LOOP, the opt-in of the landed 0x006A3E00:
++//   __median inline, __unguarded_partition / __partial_sort declared out of line) over engine/CVectorMap.h + engine/CDefClassBase.h.
++#define FABLE_RETAIL_STLP_INTROSORT_LOOP
++#include "stlport/fable_containers.h"
++#include "engine/CVectorMap.h"
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CDefClassBase.h"
++
++typedef std::pair<unsigned long, CDefClassBase::CSubDefInfo> Element;
++typedef CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> Compare;
++template void FABLE_STLP_FASTCALL std::__introsort_loop(Element*, Element*, Element*, int, Compare);
+diff --git a/rebuild/src/compiled/00/9b/std_makeheap_009b3c00.cpp b/rebuild/src/compiled/00/9b/std_makeheap_009b3c00.cpp
+index a963a9cc6b..2321ab6605 100644
+--- a/rebuild/src/compiled/00/9b/std_makeheap_009b3c00.cpp
++++ b/rebuild/src/compiled/00/9b/std_makeheap_009b3c00.cpp
+@@ -1,20 +1,22 @@
+-// std::__make_heap(iterator first, iterator last, comparator comp, int*, value_type*) -- bottom-up heap construction.
+-// Leaf: ??$__make_heap@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@HU12@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@PAH0@Z
+-// Identity: proven; own SubDefInfoMap pair12 sort/reserve family; allocation0x9B2780/reserve0x9B4D80 <- CParentDefClassBase::InternalLoadBinary0x9AED70 proves CSubDefInfo8 and unsigned CRC key.
+-// Layout: no actual nested record headers; outer classes supply naming scopes only. Ordinary STLport pair user copy; actual unsigned CRC or signed expression enum key. Genuine same-TU adjust_heap/push_heap bodies retained.
+-class CDefClassBase { public: class CSubDefInfo { public: long DefIndex,OriginalParentDefIndex; }; };
+-#ifndef _MSC_VER
+-#define __fastcall
+-#define NOINLINE __attribute__((noinline))
+-#else
+-#define NOINLINE __declspec(noinline)
+-#endif
+-namespace std { template<class A,class B> struct pair { A first; B second; pair():first(A()),second(B()) {} pair(const pair& other):first(other.first),second(other.second) {} }; }
+-template<class K,class V> class CKeyPairCompareLess { public: bool operator()(const std::pair<K,V>& a,const std::pair<K,V>& b) const { return a.first<b.first; } };
+-namespace std {
+-template<class Iter,class Distance,class T,class Compare> NOINLINE void __fastcall __push_heap(Iter first,Distance hole,Distance top,T value,Compare comp) { Distance parent=(hole-1)/2; while(hole>top && comp(*(first+parent),value)) { *(first+hole)=*(first+parent); hole=parent; parent=(hole-1)/2; } *(first+hole)=value; }
+-template<class Iter,class Distance,class T,class Compare> NOINLINE void __fastcall __adjust_heap(Iter first,Distance hole,Distance length,T value,Compare comp) { Distance top=hole; Distance secondChild=2*hole+2; while(secondChild<length) { if(comp(*(first+secondChild),*(first+secondChild-1))) --secondChild; *(first+hole)=*(first+secondChild); hole=secondChild; secondChild=2*(secondChild+1); } if(secondChild==length) { *(first+hole)=*(first+secondChild-1); hole=secondChild-1; } __push_heap(first,hole,top,value,comp); }
+-}
+-namespace std {template<class Iter,class Compare,class Distance,class T> void __fastcall __make_heap(Iter first,Iter last,Compare comp,Distance*,T*) { if(last-first<2)return; Distance length=last-first;Distance parent=(length-2)/2;for(;;){__adjust_heap(first,parent,length,T(*(first+parent)),comp);if(parent==0)return;--parent;} } }
+-typedef std::pair<unsigned long,CDefClassBase::CSubDefInfo> Element;typedef CKeyPairCompareLess<unsigned long,CDefClassBase::CSubDefInfo> Compare;
+-template void __fastcall std::__make_heap<Element*,Compare,int,Element>(Element*,Element*,Compare,int*,Element*);
+\ No newline at end of file
++// std::__make_heap(iterator first, iterator last, comparator comp, value_type*, int*) -- bottom-up heap construction over the sub-def info map's elements
++// Leaf: ??$__make_heap@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@U12@H@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@0PAH@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009B3C00, __fastcall (first ecx, last edx; comp, the (T*)0 and the (int*)0 pushed), `ret 0Ch`;
++//   calls the out-of-line __adjust_heap 0x009B2F30. Called from __partial_sort 0x009B6AD0 (make_heap's inline front end).
++// Identity: the element is pair<unsigned long, CDefClassBase::CSubDefInfo> (the CVectorMap<unsigned long, CSubDefInfo> sub-def map;
++//   allocation 0x009B2780 / reserve 0x009B4D80 <- CParentDefClassBase::InternalLoadBinary 0x009AED70). STLport 4.6 _heap.c
++//   `__make_heap(first, last, comp, _Tp*, _Distance*)`: the template order <Iter, Compare, _Tp, _Distance>, as every other landed
++//   __make_heap row spells it (`...@@U12@H@` / `0PAH`); the former `<.., int, T>(.., int*, T*)` spelling was a local-model order.
++//   STLport spelling, in no PDB name set (both PDBs are Dinkumware builds).
++// Port (B_SUBDEFSORT_1): the row-local CDefClassBase / pair / CKeyPairCompareLess model and its same-TU __adjust_heap / __push_heap
++//   bodies are replaced by stlport/fable_containers.h (FABLE_RETAIL_STLP_HEAP + MAKE_HEAP_BODY: __adjust_heap declared only, out of
++//   line at 0x009B2F30) over engine/CVectorMap.h's CKeyPairCompareLess and engine/CDefClassBase.h's CSubDefInfo.
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
++#include "stlport/fable_containers.h"
++#include "engine/CVectorMap.h"
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CDefClassBase.h"
++
++typedef std::pair<unsigned long, CDefClassBase::CSubDefInfo> Element;
++typedef CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> Compare;
++template void __fastcall std::__make_heap<Element*, Compare, Element, int>(Element*, Element*, Compare, Element*, int*);
+diff --git a/rebuild/src/compiled/00/9b/std_partialsortordinarySTLportalgorithmoveritsactual_009b6ad0.cpp b/rebuild/src/compiled/00/9b/std_partialsortordinarySTLportalgorithmoveritsactual_009b6ad0.cpp
+index 51e6eec492..73fadf2cbf 100644
+--- a/rebuild/src/compiled/00/9b/std_partialsortordinarySTLportalgorithmoveritsactual_009b6ad0.cpp
++++ b/rebuild/src/compiled/00/9b/std_partialsortordinarySTLportalgorithmoveritsactual_009b6ad0.cpp
+@@ -1,36 +1,22 @@
+-// std::__partial_sort -- ordinary STLport algorithm over its actual unsigned-key map element.
++// std::__partial_sort(first, middle, last, value_type*, comp) -- heap-select the smallest (middle - first) elements of the sub-def info map's range into [first, middle), sorted
+ // Leaf: ??$__partial_sort@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@000V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z
+-// Identity: proven; own map/sort helper chain shares N080 element: own SubDefInfoMap pair12 sort/reserve family; allocation0x9B2780/reserve0x9B4D80 <- CParentDefClassBase::InternalLoadBinary0x9AED70 proves CSubDefInfo8 and unsigned CRC key.
+-// Layout: outer classes provide nested naming scopes only; no outer object accessed. PDB nested class keys and ordinary STLport pair copy; no matching nested record header.
+-class CDefClassBase { public: class CSubDefInfo { public: long DefIndex,OriginalParentDefIndex; }; };
+-#ifndef _MSC_VER
+-#define __fastcall
+-#define NOINLINE __attribute__((noinline))
+-#else
+-#define NOINLINE __declspec(noinline)
+-#endif
+-namespace std { template<class A,class B> struct pair { A first; B second; pair():first(A()),second(B()) {} pair(const pair& other):first(other.first),second(other.second) {} }; }
+-template<class K,class V> class CKeyPairCompareLess { public: bool operator()(const std::pair<K,V>& a,const std::pair<K,V>& b) const { return a.first<b.first; } };
+-namespace std {
+-template<class Iter,class Distance,class T,class Compare> NOINLINE void __fastcall __push_heap(Iter first,Distance hole,Distance top,T value,Compare comp) { Distance parent=(hole-1)/2; while(hole>top && comp(*(first+parent),value)) { *(first+hole)=*(first+parent); hole=parent; parent=(hole-1)/2; } *(first+hole)=value; }
+-template<class Iter,class Distance,class T,class Compare> NOINLINE void __fastcall __adjust_heap(Iter first,Distance hole,Distance length,T value,Compare comp) { Distance top=hole; Distance secondChild=2*hole+2; while(secondChild<length) { if(comp(*(first+secondChild),*(first+secondChild-1))) --secondChild; *(first+hole)=*(first+secondChild); hole=secondChild; secondChild=2*(secondChild+1); } if(secondChild==length) { *(first+hole)=*(first+secondChild-1); hole=secondChild-1; } __push_heap(first,hole,top,value,comp); }
+-}
+-template<class T> struct IterValue {}; template<class T> struct IterValue<T*> { typedef T type; };
+-namespace std {
+-template<class T> inline void swap(T& a,T& b) { T tmp=a; a=b; b=tmp; }
+-template<class Iter,class T,class Compare> Iter __fastcall __unguarded_partition(Iter first,Iter last,T pivot,Compare comp) { for(;;) { while(comp(*first,pivot)) ++first; --last; while(comp(pivot,*last)) --last; if(!(first<last)) return first; swap(*first,*last); ++first; } }
+-template<class Iter,class T,class Compare> void __fastcall __pop_heap_aux(Iter first,Iter last,T*,Compare comp) { T value=*(last-1); *(last-1)=*first; __adjust_heap(first,0,int(last-first-1),value,comp); }
+-template<class Iter,class Compare,class Distance,class T> NOINLINE void __fastcall __make_heap(Iter first,Iter last,Compare comp,Distance*,T*) { if(last-first<2) return; int length=int(last-first); int parent=(length-2)/2; for(;;) { __adjust_heap(first,parent,length,*(first+parent),comp); if(parent==0) return; --parent; } }
+-template<class Iter,class T,class Compare> NOINLINE void __fastcall __unguarded_linear_insert(Iter last,T value,Compare comp) { Iter next=last; --next; while(comp(value,*next)) { *last=*next;last=next;--next; } *last=value; }
+-struct __false_type {}; struct random_access_iterator_tag {};
+-template<class Iter,class Out,class Distance> NOINLINE Out __fastcall __copy_backward(Iter first,Iter last,Out result,const random_access_iterator_tag&,Distance*) { for(Distance n=last-first;n>0;--n) *--result=*--last; return result; }
+-template<class Iter,class T,class Compare> inline void __linear_insert(Iter first,Iter last,T*,Compare comp) { T value=*last; if(comp(value,*first)) { __copy_backward(first,last,last+1,random_access_iterator_tag(),(int*)0); *first=value; } else __unguarded_linear_insert(last,value,comp); }
+-template<class Iter,class Compare> void __fastcall __insertion_sort(Iter first,Iter last,Compare comp) { if(first==last) return; for(Iter i=first+1;i!=last;++i) __linear_insert(first,i,(typename IterValue<Iter>::type*)0,comp); }
+-}
+-namespace std {
+-template<class Iter,class Compare> NOINLINE void __fastcall __sort_heap(Iter first,Iter last,Compare comp) { while(last-first>1) { __pop_heap_aux(first,last,(typename IterValue<Iter>::type*)0,comp); --last; } }
+-template<class Iter,class T,class Compare> void __fastcall __partial_sort(Iter first,Iter middle,Iter last,T*,Compare comp) { __make_heap(first,middle,comp,(int*)0,(T*)0); for(Iter i=middle;i<last;++i) if(comp(*i,*first)) { typename IterValue<Iter>::type value=*i; *i=*first; __adjust_heap(first,0,int(middle-first),value,comp); } __sort_heap(first,middle,comp); }
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009B6AD0, __fastcall (first ecx, middle edx; last, the (T*)0 and comp pushed), `ret 0Ch`. Callees:
++//   __make_heap 0x009B3C00, __adjust_heap 0x009B2F30 (the inline __pop_heap), sort_heap 0x009B5AF0. Called from __introsort_loop
++//   0x009B7DD0 (call 0x009B7EB6).
++// Identity: the element is pair<unsigned long, CDefClassBase::CSubDefInfo> (allocation 0x009B2780 / reserve 0x009B4D80 <-
++//   CParentDefClassBase::InternalLoadBinary 0x009AED70 prove the 8-byte CSubDefInfo and the unsigned CRC key).
++// Port (B_SUBDEFSORT_1): the row-local model (local pair, CKeyPairCompareLess and same-TU heap / insertion-sort helper bodies, which
++//   called a made-up `__sort_heap`) is replaced by stlport/fable_containers.h's STLport 4.6 _algo.c body (the opt-in set of the landed
++//   0x005E2EB0: PARTIAL_SORT_BODY + PARTIAL_SORT_INLINE_MAKE_HEAP + HEAP: make_heap the inline front end over the out-of-line
++//   __make_heap, the visible __pop_heap expanded, sort_heap called out of line). It now binds sort_heap 0x009B5AF0 (FableWin.pdb
++//   spelling 0x03078D00) and the corrected __make_heap 0x009B3C00.
++#define FABLE_RETAIL_STLP_PARTIAL_SORT_BODY
++#define FABLE_RETAIL_STLP_PARTIAL_SORT_INLINE_MAKE_HEAP
++#define FABLE_RETAIL_STLP_HEAP
++#include "stlport/fable_containers.h"
++#include "engine/CVectorMap.h"
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CDefClassBase.h"
+ 
+-typedef std::pair<unsigned long,CDefClassBase::CSubDefInfo> Element; typedef CKeyPairCompareLess<unsigned long,CDefClassBase::CSubDefInfo> Compare;
+-template void __fastcall std::__partial_sort<Element*,Element,Compare>(Element*,Element*,Element*,Element*,Compare);
+\ No newline at end of file
++typedef std::pair<unsigned long, CDefClassBase::CSubDefInfo> Element;
++template void std::__partial_sort(Element*, Element*, Element*, Element*, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo>);

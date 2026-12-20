@@ -1,0 +1,5 @@
+old_symbol	target
+?Copy_SElement56_00a311b0@@YIPAUSElement56@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	00a311b0
+?Move_CountedPointer_00a95c00@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	00a95c00
+??$_M_insert_dispatch@U?$_List_iterator@VCVertexGroupBlock@@ABV1@@std@@@?$list@VCVertexGroupBlock@@@std@@QAEXU?$_List_iterator@VCVertexGroupBlock@@AAV1@@1@U?$_List_iterator@VCVertexGroupBlock@@ABV1@@1@1ABU__false_type@1@@Z	00adcc80
+?_M_insert_overflow@?$vector@VCUnprovenElement_00b6c4c0@@V?$allocator@VCUnprovenElement_00b6c4c0@@@std@@@std@@IAEXPAVCUnprovenElement_00b6c4c0@@ABV3@ABU__false_type@2@I_N@Z	00b6c4c0

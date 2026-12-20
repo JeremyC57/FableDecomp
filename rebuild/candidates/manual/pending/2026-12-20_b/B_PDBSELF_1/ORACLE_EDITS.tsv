@@ -1,0 +1,2 @@
+address	field	old	new
+00baa1d0	name	_unattributed::Destroy_CRetailVector_00baa1d0	std::vector<std::pair<std::pair<long,long>,CEngineTextureDecal> >::~vector

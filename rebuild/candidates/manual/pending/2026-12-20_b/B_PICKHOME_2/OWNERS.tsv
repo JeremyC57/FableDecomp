@@ -1,0 +1,10 @@
+address	leaf
+00993c10	?SetPositionAssumeWithinSourceChunk@CDataInputStream@@IAEXK@Z
+009c3330	?FreeBuffer@CFileInstaller@@IAEXPAVCBufferChunk@1@@Z
+009c6020	??1CBufferChunk@CFileInstaller@@QAE@XZ
+009cbb90	?Align@CBankFile@@QBEKK@Z
+009cc6f0	?SetInfo@CBankFileEntryUpdateData@@AAEXABV?$CArray@D@@@Z
+00a02c00	?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@1@@Z
+00a02df0	?PartialDefragment@CHandleBasedMemoryPool@@QAE_NJ@Z
+00b98a50	??0CEngineSubPrimitiveBase@@QAE@PAVCEngineInternalPrimitiveBase@@@Z
+009c6d60	?__destroy_aux@std@@YIXPAVCBufferChunk@CFileInstaller@@0ABU__false_type@1@@Z

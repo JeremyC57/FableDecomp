@@ -1,0 +1,15 @@
+// std::vector<CEngineScene*>::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len,
+//   bool atend) -- STLport 4.6 POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, fill, memmove the tail
+// Leaf: ?_M_insert_overflow@?$vector@PAVCEngineScene@@V?$allocator@PAVCEngineScene@@@std@@@std@@IAEXPAPAVCEngineScene@@ABQAV3@ABU__true_type@2@I_N@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B389D0, 216 bytes (+ int3 padding), thiscall, `ret 14h` (five arguments).
+// Identity: STLport 4.6 vector<_Tp>::_M_insert_overflow (the protected POD overload, defined in the class body), spelt as its binder
+//   CEnginePrimitiveRenderer::CEnginePrimitiveRenderer 0x00B33B50 binds it (reloc_bindings) and emits it as a pick-any COMDAT of its own.
+//   In no PDB name set (DESCRIPTIVE, one-source:caller-binding).
+// Callees: malloc 0x00BFEA0E (allocator::allocate), memmove 0x00BFEAE6 (__copy_trivial, head and tail), free 0x00BFEA14 (_M_clear).
+// Shape: the shared stlport/fable_containers.h vector (FABLE_RETAIL_STLP_VECTOR, FABLE_RETAIL_STLP_VECTOR_INDEX_START), explicitly
+//   instantiated: this row's pick-any home, comdat_cmp IDENTICAL to the binder's copy (13 / 13 shared COMDATs).
+#define FABLE_RETAIL_STLP_VECTOR_INDEX_START
+#define FABLE_RETAIL_STLP_VECTOR
+#include "stlport/fable_containers.h"
+class CEngineScene;
+template void std::vector<CEngineScene*>::_M_insert_overflow(CEngineScene**, CEngineScene* const&, const std::__true_type&, unsigned int, bool);

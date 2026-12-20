@@ -1,0 +1,13 @@
+address	from	to
+00a80000	agree_std	agree_descriptive
+00a80080	agree_std	agree_descriptive
+00a828c0	split_unknown	agree_descriptive
+00a829e0	split_unknown	agree_descriptive
+00a7fba0	split_unknown	agree_descriptive
+00a7fcb0	split_unknown	agree_descriptive
+00a7f0f0	split_unknown	agree_descriptive
+00a7f1a0	split_unknown	agree_descriptive
+00a7d6f0	split_unknown	agree_descriptive
+00a7d7a0	split_unknown	agree_descriptive
+00a81d90	split_fixable	agree_pdb
+00a81e80	split_fixable	agree_pdb

@@ -1,0 +1,5 @@
+old_symbol	target
+?Find_0091f680@@YIPAJPAJ0ABJUCIteratorTag@@@Z	0091f680
+?_M_insert_overflow@?$vector@PAVCUnprovenElement_0091ffe0@@V?$allocator@PAVCUnprovenElement_0091ffe0@@@std@@@std@@IAEXPAPAVCUnprovenElement_0091ffe0@@ABQAV3@ABU__true_type@2@I_N@Z	0091ffe0
+??$__find@PAJJ@std@@YIPAJPAJ0ABJABUrandom_access_iterator_tag@0@@Z	00a7d0e0
+?_M_insert_overflow@?$vector@PAVCUnprovenElement_00b389d0@@V?$allocator@PAVCUnprovenElement_00b389d0@@@std@@@std@@IAEXPAPAVCUnprovenElement_00b389d0@@ABQAV3@ABU__true_type@2@I_N@Z	00b389d0

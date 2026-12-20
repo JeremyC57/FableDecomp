@@ -1,0 +1,6 @@
+old_symbol	target
+?empty@?$vector@PAVCASuspendableProcess@@V?$allocator@PAVCASuspendableProcess@@@std@@@std@@QBE_NXZ	00a44930
+?M@C00a44a70@@QAEJXZ	00a44a70
+?pop_back@?$vector@PAVCASuspendableProcess@@V?$allocator@PAVCASuspendableProcess@@@std@@@std@@QAEXXZ	00a44a80
+?_M_insert_overflow@?$vector@PAVCUnprovenElement_00a44b40@@V?$allocator@PAVCUnprovenElement_00a44b40@@@std@@@std@@IAEXPAPAVCUnprovenElement_00a44b40@@ABQAV3@ABU__true_type@2@I_N@Z	00a44b40
+?PushBack_dword_00a44c20@CRetailVector_dword@@QAEXABJ@Z	00a44c20
