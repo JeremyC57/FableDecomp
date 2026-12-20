@@ -46266,3 +46266,6 @@ __real@40c90fdb	0128f608	00b4ac10
 ?DeleteData@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@SIXPAX@Z	00b231e0	00b231e0
 ?IsExclusive@CTCQuestCard@@QBE_NXZ	007022a0	007022a0
 ?DeleteData@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@SIXPAX@Z	007222b0	007222f0
+??_GCEventReceivedItemInInventory@NEntityEvents@@UAEPAXI@Z	005c0754	005c0754
+??_GCEventHeroHasBeenSpokenToByVillagers@NEntityEvents@@UAEPAXI@Z	00864e00	00864e00
+??_GCEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z	0087dd70	0087dd70

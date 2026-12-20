@@ -1,0 +1,3 @@
+??_GCEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z
+??_GCEventHeroHasBeenSpokenToByVillagers@NEntityEvents@@UAEPAXI@Z
+??_GCEventReceivedItemInInventory@NEntityEvents@@UAEPAXI@Z

@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	005c0754	agree_std	->	agree_pdb	1	??_GCEventReceivedItemInInventory@NEntityEvents@@UAEPAXI@Z
+MOVE	00864e00	agree_std	->	agree_pdb	1	??_GCEventHeroHasBeenSpokenToByVillagers@NEntityEvents@@UAEPAXI@Z
+MOVE	0087dd70	agree_std	->	agree_pdb	1	??_GCEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

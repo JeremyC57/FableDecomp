@@ -1,0 +1,3 @@
+NOTE	rebuild/src/compiled/00/5c/CEventBase_ScalarDeletingDestructor_005c0754.cpp: new local class CEventReceivedItemInInventory (no shared header)
+NOTE	rebuild/src/compiled/00/86/CEventBase_ScalarDeletingDestructor_00864e00.cpp: new local class CEventHeroHasBeenSpokenToByVillagers (no shared header)
+NOTE	rebuild/src/compiled/00/87/CEventBase_ScalarDeletingDestructor_0087dd70.cpp: new local class CEventAttackedWithFlourishWithoutHittingAnything (no shared header)

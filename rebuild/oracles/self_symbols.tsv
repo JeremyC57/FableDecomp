@@ -5716,7 +5716,7 @@ address	symbol	status	leaf_given
 005c04eb	?ShareData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXPAVCPerItemData@NInventory@@PAVCCPPointerInfo@@@Z	RELOCATION_MATCH	?ShareData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXPAVCPerItemData@NInventory@@PAVCCPPointerInfo@@@Z
 005c053d	?ShareData@CCPtr@@QAEXPAXPAJ@Z	RELOCATION_MATCH	ShareData
 005c058f	?ShareData@CCPtr@@QAEXPAXPAJ@Z	RELOCATION_MATCH	ShareData
-005c0754	??_GCEventBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+005c0754	??_GCEventReceivedItemInInventory@NEntityEvents@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEventReceivedItemInInventory@NEntityEvents@@UAEPAXI@Z
 005c0923	?Size@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEJXZ	MATCH	?Size@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEJXZ
 005c0932	??0?$_Vector_base@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@IABV?$allocator@VCItem@NInventory@@@1@@Z	RELOCATION_MATCH	??0?$_Vector_base@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@IABV?$allocator@VCItem@NInventory@@@1@@Z
 005c0c99	?GetDef_005c0c99@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	RELOCATION_MATCH	GetDef<CInventoryCategoryDef>
@@ -12636,7 +12636,7 @@ address	symbol	status	leaf_given
 008640f0	?PeekWitnessWillOverrideFactionEnemy@CTCOpinionSource@@QBE_NPBVCThingAICreature@@@Z	RELOCATION_MATCH	?PeekWitnessWillOverrideFactionEnemy@CTCOpinionSource@@QBE_NPBVCThingAICreature@@@Z
 00864250	?IsAwareOfThingImplementation@?A0xa5f2ac5c@@YI_NPBVCThingAICreature@@PBVCThing@@_NP8CTCPerceiveThing@@BE_NXZ@Z	RELOCATION_MATCH	?IsAwareOfThingImplementation@
 00864600	?IsAwareOfThingMoreGenerous@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@_N@Z	RELOCATION_MATCH	?IsAwareOfThingMoreGenerous@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@_N@Z
-00864e00	??_GCEventBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+00864e00	??_GCEventHeroHasBeenSpokenToByVillagers@NEntityEvents@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEventHeroHasBeenSpokenToByVillagers@NEntityEvents@@UAEPAXI@Z
 00864f60	??0CList24Node00864f60@@QAE@XZ	RELOCATION_MATCH	??0CList24Node00864f60
 00865650	??$__uninitialized_copy@PAVCFlash@NCreatureHitNotification@@PAV12@@std@@YIPAVCFlash@NCreatureHitNotification@@PAV12@00ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_copy@PAVCFlash@NCreatureHitNotification@@PAV12@@std@@YIPAVCFlash@NCreatureHitNotification@@PAV12@00ABU__false_type@0@@Z
 008656b0	??$__uninitialized_fill_n@PAVCFlash@NCreatureHitNotification@@IV12@@std@@YIPAVCFlash@NCreatureHitNotification@@PAV12@IABV12@ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_fill_n@
@@ -12864,7 +12864,7 @@ address	symbol	status	leaf_given
 0087db50	??$__find_if@PAPBVCAnimationEntry@@V?$unary_negate@VCTurningAnimCompare@?A0xbeadf149@@@std@@@std@@YIPAPBVCAnimationEntry@@PAPBV1@0V?$unary_negate@VCTurningAnimCompare@?A0xbeadf149@@@0@ABUrandom_access_iterator_tag@0@@Z	RELOCATION_MATCH	??$__find_if@
 0087dc30	??$__unguarded_linear_insert@PAPBVCAnimationEntry@@PBV1@VCTurningAnimCompare@?A0xc5e0664a@@@std@@YIXPAPBVCAnimationEntry@@PBV1@VCTurningAnimCompare@?A0xc5e0664a@@@Z	RELOCATION_MATCH	??$__unguarded_linear_insert@
 0087dca0	??$__push_heap@PAPBVCAnimationEntry@@HPBV1@VCTurningAnimCompare@?A0x9d710e61@@@std@@YIXPAPBVCAnimationEntry@@HHPBV1@VCTurningAnimCompare@?A0x9d710e61@@@Z	RELOCATION_MATCH	??$__push_heap@PAPBVCAnimationEntry@@HPBV1@VCTurningAnimCompare@?A0x9d710e61@@@std@@YIXPAPBVCAnimationEntry@@HHPBV1@VCTurningAnimCompare@?A0x9d710e61@@@Z
-0087dd70	??_GCEventBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+0087dd70	??_GCEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z
 0087ddd0	??$remove_copy_if@PAPBVCAnimationEntry@@PAPBV1@V?$unary_negate@VCTurningAnimCompare@?A0x3c65f430@@@std@@@std@@YIPAPBVCAnimationEntry@@PAPBV1@00V?$unary_negate@VCTurningAnimCompare@?A0x3c65f430@@@0@@Z	RELOCATION_MATCH	??$remove_copy_if@
 0087de50	??$__adjust_heap@PAPBVCAnimationEntry@@HPBV1@VCTurningAnimCompare@?A0x9d710e61@@@std@@YIXPAPBVCAnimationEntry@@HHPBV1@VCTurningAnimCompare@?A0x9d710e61@@@Z	RELOCATION_MATCH	??$__adjust_heap@PAPBVCAnimationEntry@@HPBV1@VCTurningAnimCompare@?A0x9d710e61@@@std@@YIXPAPBVCAnimationEntry@@HHPBV1@VCTurningAnimCompare@?A0x9d710e61@@@Z
 0087dfa0	??$__unguarded_partition@PAPBVCAnimationEntry@@PBV1@VCTurningAnimCompare@?A0x821d913b@@@std@@YIPAPBVCAnimationEntry@@PAPBV1@0PBV1@VCTurningAnimCompare@?A0x821d913b@@@Z	RELOCATION_MATCH	??$__unguarded_partition@

@@ -1,0 +1,9 @@
+005c0754	??0CEventBase@NEntityEvents@@QAE@XZ	listed: unbooked, unreached
+005c0754	??0CEventReceivedItemInInventory@NEntityEvents@@QAE@XZ	listed: unbooked, unreached
+005c0754	??1CEventBase@NEntityEvents@@UAE@XZ	listed: unbooked, unreached
+00864e00	??0CEventBase@NEntityEvents@@QAE@XZ	listed: unbooked, unreached
+00864e00	??0CEventHeroHasBeenSpokenToByVillagers@NEntityEvents@@QAE@XZ	listed: unbooked, unreached
+00864e00	??1CEventBase@NEntityEvents@@UAE@XZ	listed: unbooked, unreached
+0087dd70	??0CEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@QAE@XZ	listed: unbooked, unreached
+0087dd70	??0CEventBase@NEntityEvents@@QAE@XZ	listed: unbooked, unreached
+0087dd70	??1CEventBase@NEntityEvents@@UAE@XZ	listed: unbooked, unreached

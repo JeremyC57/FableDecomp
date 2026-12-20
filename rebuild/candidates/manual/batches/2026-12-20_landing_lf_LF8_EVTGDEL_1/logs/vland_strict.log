@@ -1,0 +1,9 @@
+addr       parity           behav  name
+005c0754   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00864e00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0087dd70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  005c0754 RELOCATION_MATCH NEntityEvents::CEventReceivedItemInInventory::??_GCEventReceivedItemInInventory@NEntityEvents@@UAEPAXI@Z
+  00864e00 RELOCATION_MATCH NEntityEvents::CEventHeroHasBeenSpokenToByVillagers::??_GCEventHeroHasBeenSpokenToByVillagers@NEntityEvents@@UAEPAXI@Z
+  0087dd70 RELOCATION_MATCH NEntityEvents::CEventAttackedWithFlourishWithoutHittingAnything::??_GCEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z
