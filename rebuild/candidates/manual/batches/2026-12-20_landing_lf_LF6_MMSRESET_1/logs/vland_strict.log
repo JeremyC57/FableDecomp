@@ -1,0 +1,5 @@
+addr       parity           behav  name
+007222f0   RELOCATION_MATCH PASS   Reset
+
+WINS: 1
+  007222f0 RELOCATION_MATCH CCountedPointer_007222b0::?Reset@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAEXPAVCMeshMorphSet@CTCAppearanceMorphBase@@@Z

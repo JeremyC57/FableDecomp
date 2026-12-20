@@ -1,0 +1,2 @@
+?Destroy_007222b0@@YIXPAX@Z	007222b0
+?Reset@CCountedPointer_007222b0@@QAEXPAX@Z	007222f0

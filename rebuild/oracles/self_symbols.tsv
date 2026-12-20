@@ -9261,7 +9261,7 @@ address	symbol	status	leaf_given
 00722070	?CGuiVarTransferBool_TransferToGui@@YIXPAVCGuiVarTransferBool@@@Z	RELOCATION_MATCH	TransferToGui
 007220c0	?OnInitialActivate@@YIXPAVCTCVillage@@@Z	RELOCATION_MATCH	OnInitialActivate
 00722130	?DestroyAux_SNestedVectorRecord10_00722130@@YIXPAUSNestedVectorRecord10@@0ABUSFalseType@@@Z	RELOCATION_MATCH	DestroyAux_SNestedVectorRecord10_00722130
-007222f0	?Reset@CCountedPointer_007222b0@@QAEXPAX@Z	RELOCATION_MATCH	Reset
+007222f0	?Reset@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAEXPAVCMeshMorphSet@CTCAppearanceMorphBase@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAEXPAVCMeshMorphSet@CTCAppearanceMorphBase@@@Z
 00722360	?GetClassTypeName@CTCHeroMorph@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCHeroMorph@@UBE?AVCCharString@@XZ
 007223a0	?Get@T@@QAEHXZ	MATCH	vfunc_29
 007223b0	?CTCHeroMorph_scalar_deleting_destructor@@YIPAXPAVCTCHeroMorph@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'

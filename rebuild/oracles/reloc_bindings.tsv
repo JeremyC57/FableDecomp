@@ -1957,7 +1957,6 @@ __CIfmod	00bfeb28	006f99b0
 ?UnguardedInsertionSortAux_0071f570@@YIXPAUSElement12@@00USCompare@@@Z	0071f570	00721890
 ?InsertionSort_00721360@@YIXPAUSElement24@@0USCompare@@@Z	00721360	007218e0
 ?UnguardedInsertionSortAux_0071fcf0@@YIXPAUSElement24@@00USCompare@@@Z	0071fcf0	007218e0
-?Destroy_007222b0@@YIXPAX@Z	007222b0	007222f0
 ??_7CTCSmokeGenerator@@6B@	01265d74	00722540
 ?g_fGravityStep@@3MA	01265df0	00723360
 ??_7CTCPhysicsLight@@6B@	01265dfc	00723400
@@ -46269,3 +46268,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?DeleteData@?$CCountedPointer@$$CBVCIPhysicsFacesSegmentBase@@@@SIXPAX@Z	00a6dd80	00a6dd80
 ?DeleteData@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@SIXPAX@Z	00b231e0	00b231e0
 ?IsExclusive@CTCQuestCard@@QBE_NXZ	007022a0	007022a0
+?DeleteData@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@SIXPAX@Z	007222b0	007222f0
