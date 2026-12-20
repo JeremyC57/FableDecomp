@@ -1,0 +1,109 @@
+diff --git a/rebuild/src/compiled/00/a1/global_DeleteData_00a110d0.cpp b/rebuild/src/compiled/00/a1/global_DeleteData_00a110d0.cpp
+index 26388e63b0..27ba81b7ee 100644
+--- a/rebuild/src/compiled/00/a1/global_DeleteData_00a110d0.cpp
++++ b/rebuild/src/compiled/00/a1/global_DeleteData_00a110d0.cpp
+@@ -1,9 +1,11 @@
+-struct AutoTinyVirtualObject
+-// Leaf: DeleteData
+-{
+-    virtual ~AutoTinyVirtualObject();
+-};
+-void __fastcall DeleteData(AutoTinyVirtualObject* object)
+-{
+-    delete object;
+-}
+\ No newline at end of file
++// CCountedPointer<CContainmentVolume>::DeleteData(void* data) -- the counted pointer's deleter: `delete static_cast<CContainmentVolume*>(data)` through the virtual (scalar deleting) destructor
++// Leaf: ?DeleteData@?$CCountedPointer@VCContainmentVolume@@@@SIXPAX@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A110D0, 11 bytes: test ecx,ecx ; je ; mov eax,[ecx] ; push 1 ; call [eax] ; ret (polymorphic T).
++// Name (LF3 link-first, 2026-12-19): FableWin.pdb ?DeleteData@?$CCountedPointer@VCContainmentVolume@@@@SIXPAX@Z (static __fastcall; one PDB name set, used as proven);
++//   the landed caller 0x00A12EE0 (Info = new CCPPointerInfo(1, DeleteData, Data)) binds this spelling here; same form as the landed
++//   CCountedPointer<CFontDataBank>::DeleteData 0x009E2960. Was the shared stand-in ?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z (17 rows).
++#define FABLE_RETAIL_CCONTAINMENTVOLUME
++#include "engine/CContainmentVolume.h"
++#include "engine/CCountedPointer.h"
++
++template void FABLE_FASTCALL CCountedPointer<CContainmentVolume>::DeleteData(void*);
+diff --git a/rebuild/src/compiled/00/a2/C3DMeshVolume_C3DMeshVolume_00a2e9a0.cpp b/rebuild/src/compiled/00/a2/C3DMeshVolume_C3DMeshVolume_00a2e9a0.cpp
+index f4e4c71d43..0f8d50d3f5 100644
+--- a/rebuild/src/compiled/00/a2/C3DMeshVolume_C3DMeshVolume_00a2e9a0.cpp
++++ b/rebuild/src/compiled/00/a2/C3DMeshVolume_C3DMeshVolume_00a2e9a0.cpp
+@@ -18,12 +18,11 @@ class CCharString { public:
+ };
+ 
+ class CPlane { public: float A, B, C, D; };                     // 16 bytes
+-class CMovableResourceMemoryPool;
+-class CContainmentVolume { public:
+-    CContainmentVolume();                                // 0x00A752D0
+-    bool Initialise(const CPlane* planes, unsigned long count, CMovableResourceMemoryPool* pool);   // 0x00A755C0
+-    unsigned char _body[0x10];
+-};
++// LF3 link-first (2026-12-19, kit LF3_DDFIX_1): CContainmentVolume from the shared header (the polymorphic retail class, ctor 0x00A752D0,
++//   Initialise 0x00A755C0), so this unit's pick-any CCountedPointer<CContainmentVolume>::DeleteData copy deletes through vtable slot 0 as
++//   retail 0x00A110D0 does (was a local non-polymorphic 0x10-byte model whose copy differed).
++#define FABLE_RETAIL_CCONTAINMENTVOLUME
++#include "engine/CContainmentVolume.h"
+ 
+ #include "engine/CCountedPointer.h"
+ 
+diff --git a/rebuild/src/compiled/00/ac/CCountedPointerC3DMeshFilePrimitiveChunk_DeleteData_00acf440.cpp b/rebuild/src/compiled/00/ac/CCountedPointerC3DMeshFilePrimitiveChunk_DeleteData_00acf440.cpp
+index 26388e63b0..1b5e81b709 100644
+--- a/rebuild/src/compiled/00/ac/CCountedPointerC3DMeshFilePrimitiveChunk_DeleteData_00acf440.cpp
++++ b/rebuild/src/compiled/00/ac/CCountedPointerC3DMeshFilePrimitiveChunk_DeleteData_00acf440.cpp
+@@ -1,9 +1,13 @@
+-struct AutoTinyVirtualObject
+-// Leaf: DeleteData
+-{
+-    virtual ~AutoTinyVirtualObject();
+-};
+-void __fastcall DeleteData(AutoTinyVirtualObject* object)
+-{
+-    delete object;
+-}
+\ No newline at end of file
++// CCountedPointer<C3DMeshFilePrimitiveChunk>::DeleteData(void* data) -- the counted pointer's deleter: `delete static_cast<C3DMeshFilePrimitiveChunk*>(data)` through the virtual (scalar deleting) destructor
++// Leaf: ?DeleteData@?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@SIXPAX@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00ACF440, 11 bytes: test ecx,ecx ; je ; mov eax,[ecx] ; push 1 ; call [eax] ; ret (polymorphic T).
++// Name (LF3 link-first, 2026-12-19): FableWin.pdb ?DeleteData@?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@SIXPAX@Z (static __fastcall; one PDB name set, used as proven);
++//   the landed caller 0x00ACD5A0 (Info = new CCPPointerInfo(1, DeleteData, Data)) binds this spelling here; same form as the landed
++//   CCountedPointer<CFontDataBank>::DeleteData 0x009E2960. Was the shared stand-in ?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z (17 rows).
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#define FABLE_RETAIL_C3DMESHFILEPRIMITIVECHUNK
++#include "engine/C3DMeshFilePrimitiveChunk.h"
++#include "engine/CCountedPointer.h"
++
++template void FABLE_FASTCALL CCountedPointer<C3DMeshFilePrimitiveChunk>::DeleteData(void*);
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedMesh_CopyTo_00acd5a0.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedMesh_CopyTo_00acd5a0.cpp
+index 461c287e25..e324230359 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedMesh_CopyTo_00acd5a0.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedMesh_CopyTo_00acd5a0.cpp
+@@ -20,18 +20,17 @@ template <class T> struct CVector {                      // STLport vector, 12 b
+     unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
+     T& operator[](unsigned int i) const { return _M_start[i]; }
+ };
+-class CChunkedFileChunk { };
+-class CChunkedFileSuperChunk : public CChunkedFileChunk {
+-public:
+-    void RemoveSubChunksOfType(const char* type);                        // 0x00AA82C0
+-    void AddSubChunk(const CCountedPointer<CChunkedFileChunk>& chunk);   // 0x00AA84F0
+-};
++// LF3 link-first (2026-12-19, kit LF3_DDFIX_1): CChunkedFileChunk / CChunkedFileSuperChunk / C3DMeshFilePrimitiveChunk from the shared
++//   headers (the polymorphic retail classes; RemoveSubChunksOfType 0x00AA82C0 and AddSubChunk 0x00AA84F0 by their opt-ins), so this unit's
++//   pick-any CCountedPointer<C3DMeshFilePrimitiveChunk>::DeleteData copy deletes through vtable slot 0 as retail 0x00ACF440 does (was local
++//   non-polymorphic models whose copy differed).
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK_ADDSUBCHUNK
++#define FABLE_RETAIL_QUADRIC_COPY_TO_PASS30
++#define FABLE_RETAIL_C3DMESHFILEPRIMITIVECHUNK
++#include "engine/C3DMeshFilePrimitiveChunk.h"
+ class C3DMeshFileSubMeshChunk : public CChunkedFileSuperChunk { };
+-class C3DMeshFilePrimitiveChunk : public CChunkedFileChunk {
+-public:
+-    unsigned char _body[0x38];
+-    C3DMeshFilePrimitiveChunk();                         // 0x00ABD080
+-};
+ class C3DMeshFileRootChunk : public CChunkedFileSuperChunk {
+ public:
+     CCountedPointer<C3DMeshFileSubMeshChunk> FindFirstSubMesh();                                  // 0x00A9AEC0
