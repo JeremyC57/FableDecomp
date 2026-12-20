@@ -19,6 +19,20 @@ extern const GUID SAL_EAX30_BufferProperties;
 extern const GUID SAL_EAX30_ListenerProperties;
 class CSalHw:public CCodaObjectBase {
 public:virtual ~CSalHw();
+#ifdef FABLE_RETAIL_CSALHW_VIRTUALS
+// Retail opt-in (CX1_CODASALVTHDR_1 for CX1_CODASALVT_1; default off, add-only): the first five virtuals after the destructor, in GameCODA
+// SDK 2.10 order (CODAApiDbg.lib CodeView field list of CSalHw: ~CSalHw, Create, Release, SetCaps, Create2DVoice, Create3DVoice, ...;
+// CODAApi.lib SalOpenAL.obj ??_7CSalHw@@6B@ holds __purecall in slots 1-9). The signatures are those of the landed CSalOpenAL overrides
+// (FABLE_RETAIL_CSALOPENAL_CREATE_VOICE, SalOpenAL.obj spellings). CSalPlatform calls them through m_pHw (+0x1D4): Release slot 2
+// (0x00C3E633 `call [eax+8]`), Create2DVoice / Create3DVoice slots 4 / 5 (0x00C3EC10 / 0x00C3EC20 `jmp [eax+10h]` / `jmp [eax+14h]`).
+// Slots 6-11 are not declared. Define FABLE_RETAIL_CSALOPENAL_CREATE_VOICE with it (CSalOpenAL, whose g_OpenAL is declared below, must
+// override the five, or it is abstract).
+ virtual int Create(const struct _CRESOURCEDESC*, const struct CPLATFORMDESC*)=0;
+ virtual void Release()=0;
+ virtual void SetCaps()=0;
+ virtual class CSalVoice* Create2DVoice()=0;
+ virtual class CSalVoice* Create3DVoice()=0;
+#endif
 };
 // Layout: SDK CSalOpenAL members; native resolver and global object prove +e8/+f0.
 // This retail library version has one extra pointer before those SDK slots.
