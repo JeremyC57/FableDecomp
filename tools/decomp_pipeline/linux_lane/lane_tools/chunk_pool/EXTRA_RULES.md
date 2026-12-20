@@ -1324,6 +1324,22 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
 - **Port that reaches a made-up ??_G home (advisor, LF11_MMSCALL_1).** If a port makes a ??_G copy match a retail slot whose landed row
   still carries a made-up free-function name (0x007223B0 ?CTCHeroMorph_scalar_deleting_destructor@@...), hold the port. Its predecessor is a
   separate kit that respells that slot to the derived ??_G / ??1 names under the mis-named-??_G ruling. Never book against the made-up name.
-- **Anonymous-namespace filter types (advisor, LF10_GETEVENT_1).** The 2026-11-20 rule stands: per-TU `?A0x<hash>` parts are one spelling,
-  compared with the hash stripped. A type's class key is not part of the hash, so a filter type declared `struct` where both PDBs record
-  `class` (U vs V in the mangled name) is a real misspelling. Fix it to `class`; with that fixed, the six GetEvent rows may land, but only together with the caller retypes (their callers 008d0fb0 / 008d15b0 / 008d16d0 / 008d1890 still bind made-up spellings).
+- **Anonymous-namespace filter types (advisor, LF10_GETEVENT_1; corrected the same day).** The 2026-11-20 rule stands: per-TU `?A0x<hash>`
+  parts are one spelling, compared with the hash stripped. A filter type declared `struct` where both PDBs record `class` is a real
+  misspelling; use `class`. The six GetEvent rows (008d48f0 / 49b0 / 4a90 / 4b50 / 4c10 / 4e30; callers 0x008D1130 / 1330 / 1440 / 17B0)
+  do not land with caller retypes: a home and its caller get different per-unit hashes, so they would define different symbols in a real
+  link. They wait for the body-visible form and their own proposal.
+- **Body-visible member template (advisor, LF12_GETEVENT_2 one-kit pilot).** Where a caller's leaf matches retail only with the callee body
+  visible (escape analysis changes the frame), the body may live in one shared guarded `.inl` that the homes and the caller all include, so
+  the caller's pick-any copies are the homes' own text. Conditions:
+  - The `.inl` is inert without its opt-in (`#ifdef`, never `#error`) and is committed alone by main as a brand-new header.
+  - The kit adds no new class model.
+  - Every COMDAT the objects gain or change is identical to its home or has no home; 6b shows 0 clashes.
+  - Any CEventBase vtable / ??_G copy is vtcmp-identical to the home.
+  - The rows already share flags and pragma state at HEAD (no row-device pragma to force it).
+  - 4b: 0 includers differ outside the kit, `__LINE__` asserts are pinned.
+  - Names carry their PDB set.
+  - It counts as first of its form for the first-3 review.
+- **GSTMGR_1 four-row form (advisor, record only).** The DROPDEF pilot may cover four rows (adding 0x008D4720). Prefer porting
+  0x008CFF60's real body onto engine/CGameScriptThing.h, so one unit emits the ctor, ??_G and ??1, over a scaffold in the include-only row.
+  vtgate2 must read OK on the new object (HEAD reading BAD is not a pass), and any NEQ_AMBIG copy gained stops it.
