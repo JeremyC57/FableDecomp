@@ -1,0 +1,182 @@
+diff --git a/rebuild/include/engine/CSurface.h b/rebuild/include/engine/CSurface.h
+index 6657ab1d09..c86958477d 100644
+--- a/rebuild/include/engine/CSurface.h
++++ b/rebuild/include/engine/CSurface.h
+@@ -86,6 +86,11 @@ public:
+  // level 0 is filled with `push 80h ; push data` = (data, pitch)). Declaration only.
+  void CopyFromMemoryAutoSwizzle(void* data, long pitch);  // 0x009F3470
+ #endif
++#ifdef FABLE_RETAIL_CSURFACE_AUTOUNSWIZZLE
++ // Opt-in (B2 kit B_SURFLOCK_1, row 0x009F3520): Ego_r.pdb / FableWin.pdb ?CopyToMemoryAutoUnswizzle@CSurface@@QAEXPAXJ@Z, the
++ // locked surface copied row by row into a linear buffer (the PC build does no unswizzling). Declaration only.
++ void CopyToMemoryAutoUnswizzle(void* data, long pitch);  // 0x009F3520
++#endif
+ #ifdef FABLE_RETAIL_CSURFACE_ASSIGN
+  // Retail opt-in (chunk 2008, row 0x00B665E0): Ego_r.pdb / FableWin.pdb ??4CSurface@@QAEAAV0@ABV0@@Z, out of line in retail at
+  // 0x009F2E70 (the GetSurfaceLevel result assigned, then the temporary destroyed in place). Declaration only.
+diff --git a/rebuild/src/compiled/00/9f/CSurface_CopyToMemoryAutoUnswizzle_009f3520.cpp b/rebuild/src/compiled/00/9f/CSurface_CopyToMemoryAutoUnswizzle_009f3520.cpp
+index 354afc7420..8ef823cadc 100644
+--- a/rebuild/src/compiled/00/9f/CSurface_CopyToMemoryAutoUnswizzle_009f3520.cpp
++++ b/rebuild/src/compiled/00/9f/CSurface_CopyToMemoryAutoUnswizzle_009f3520.cpp
+@@ -12,101 +12,40 @@
+ //   depth is fetched once, the row size (width * depth) is the loop-invariant memcpy length hoisted after the entry test, the
+ //   intrinsic memcpy is `rep movsd ; rep movsb`, the row counter lives in the dead `data` argument slot (the pointer itself
+ //   rides in eax), and both cursors step by their own pitch.
+-// Model: engine/CSurface.h (+4 PD3DSurface) and engine/CPixelFormat.h with methods structs; PDB CSurfaceLockedRect.
+-enum _D3DFORMAT { D3DFMT_UNKNOWN = 0, D3DFMT_A8R8G8B8 = 21, D3DFMT_D24S8 = 75, D3DFMT_DXT1 = 0x31545844, D3DFMT_DXT3 = 0x33545844, D3DFMT_DXT5 = 0x35545844, D3DFMT_FORCE_DWORD = 0x7fffffff };   // naming wave 25: the D3D format enum (Initialise takes it)
+-#include "engine/CSurface.h"
+-#define CPixelFormat CPixelFormatLayout
+-#include "engine/CPixelFormat.h"
+-#undef CPixelFormat
+-
+-class CPixelFormat : public CPixelFormatLayout
+-{
+-public:
+-    unsigned long GetByteColourDepth() const;   // 0x009E3800
+-    void Initialise(_D3DFORMAT d3dFormat);      // 0x009E3830 (naming wave 25: was on a CPixelFormat_Methods stand-in)
+-};
++// B2 kit B_SURFLOCK_1 (2026-12-20; link-first group 2 for 0x009F33E0): was ?CopyToMemoryAutoUnswizzle@CSurface_Methods@@QAEXPAXJ@Z (a
++//   row-local `_Methods` carrier with row-local D3D surface / CPixelFormat / CSurfaceLockedRect models and a strong same-TU stand-in
++//   ?Lock@CSurface_Methods@@, so the Lock call bound that stand-in, not 0x009F33E0); now the member engine/CSurface.h declares
++//   (FABLE_RETAIL_CSURFACE_AUTOUNSWIZZLE) on the sibling 0x009F3470's preamble: the header's Lock body (FABLE_RETAIL_CSURFACE_LOCK_BODY,
++//   the owner 0x009F33E0's body as a noinline inline, pick-any), CPixelFormat's inline constructor from the description (no GetPixelFormat definition: its pick-any copy would meet
++//   the strong home 0x009F2F60) and CPixelFormat's
++//   out-of-line GetByteColourDepth (FABLE_RETAIL_CPIXELFORMAT_BYTECOLOURDEPTH_OUTOFLINE). Ego_r.pdb ?CopyToMemoryAutoUnswizzle@CSurface@@QAEXPAXJ@Z.
++#define FABLE_RETAIL_C2DEXTENTSI_INITIALISE
++#define FABLE_RETAIL_CPIXELFORMAT
++#define FABLE_RETAIL_CPIXELFORMAT_COLOURDEPTH
++#define FABLE_RETAIL_CPIXELFORMAT_BYTECOLOURDEPTH_OUTOFLINE
++#define FABLE_RETAIL_CSURFACE
++#define FABLE_RETAIL_CSURFACE_PIXELFORMAT
++#define FABLE_RETAIL_CSURFACE_CLEAR
++#define FABLE_RETAIL_CSURFACE_AUTOUNSWIZZLE
++#define FABLE_RETAIL_CSURFACE_BITMAP
++#define FABLE_RETAIL_CSURFACE_DIMENSIONS_INLINE
++#define FABLE_RETAIL_CSURFACE_LOCK_BODY
++#include <stddef.h>
+ #include <string.h>
++#include "engine/Direct3DSurface9.h"
++#include "engine/CSurfaceLockedRect.h"
++#include "engine/CPixelFormat.h"
++#include "engine/CSurface.h"
+ 
+-struct D3DSURFACE_DESC_Local {                     // D3DSURFACE_DESC, 0x20 bytes
+-    _D3DFORMAT Format;                          // +0x00 D3DFORMAT
+-    unsigned long Type;                            // +0x04
+-    unsigned long Usage;                           // +0x08
+-    unsigned long Pool;                            // +0x0c
+-    unsigned long MultiSampleType;                 // +0x10
+-    unsigned long MultiSampleQuality;              // +0x14
+-    unsigned long Width;                           // +0x18
+-    unsigned long Height;                          // +0x1c
+-};
+-
+-// The COM surface (completes the header's forward declaration): IUnknown + IDirect3DResource9 slots.
+-struct IDirect3DSurface9 {
+-    virtual long __stdcall QueryInterface(const void* iid, void** object);   // slot 0
+-    virtual unsigned long __stdcall AddRef();                                // slot 1 (+0x04)
+-    virtual unsigned long __stdcall Release();                               // slot 2 (+0x08)
+-    virtual long __stdcall GetDevice(void** device);                         // slot 3
+-    virtual long __stdcall SetPrivateData(const void* guid, const void* data, unsigned long size, unsigned long flags);
+-    virtual long __stdcall GetPrivateData(const void* guid, void* data, unsigned long* size);
+-    virtual long __stdcall FreePrivateData(const void* guid);
+-    virtual unsigned long __stdcall SetPriority(unsigned long priority);
+-    virtual unsigned long __stdcall GetPriority();
+-    virtual void __stdcall PreLoad();
+-    virtual long __stdcall GetType();
+-    virtual long __stdcall GetContainer(const void* iid, void** container);  // slot 11
+-    virtual long __stdcall GetDesc(D3DSURFACE_DESC_Local* desc);             // slot 12 (+0x30)
+-    virtual long __stdcall LockRect(void* lockedRect, const void* rect, unsigned long flags);   // slot 13 (+0x34)
+-    virtual long __stdcall UnlockRect();                                     // slot 14 (+0x38)
+-};
+-
+-class C2DExtentsI { public:
+-    long X;
+-    long Y;
+-};
+-
+-class CSurfaceLockedRect { public:                        // PDB CSurfaceLockedRect, 16 bytes
+-    C2DExtentsI    Dimensions;                     // +0x00
+-    long           Pitch;                          // +0x08
+-    unsigned char* PMem;                           // +0x0c
+-};
+-
+-
+-struct CSurface_Methods : CSurface {
+-    CSurfaceLockedRect Lock(unsigned long lockFlags);   // 0x009F33E0
+-    void Unlock() { PD3DSurface->UnlockRect(); }
+-    void CopyToMemoryAutoUnswizzle(void* data, long pitch);
+-};
+-
+-struct D3DLOCKED_RECT_Local { long Pitch; void* pBits; };
+-struct RECT_Local { long left, top, right, bottom; };
+-// Same-TU stand-in for CSurface::Lock 0x009F33E0 (GetDesc, LockRect over the whole surface; zero rect on failure): with its
+-// body in view VC7.1 knows the returned rect's address goes no further, so `X * depth` is hoisted into the loop guard as retail.
+-#pragma auto_inline(off)
+-__declspec(noinline) CSurfaceLockedRect CSurface_Methods::Lock(unsigned long lockFlags)
+-{
+-    D3DSURFACE_DESC_Local desc;
+-    PD3DSurface->GetDesc(&desc);
+-    RECT_Local rect;
+-    rect.left = 0; rect.top = 0; rect.right = (long)desc.Width; rect.bottom = (long)desc.Height;
+-    D3DLOCKED_RECT_Local lr;
+-    CSurfaceLockedRect result;
+-    if (PD3DSurface->LockRect(&lr, &rect, lockFlags) >= 0) {
+-        result.Dimensions.X = (long)desc.Width; result.Dimensions.Y = (long)desc.Height;
+-        result.Pitch = lr.Pitch; result.PMem = (unsigned char*)lr.pBits;
+-    } else {
+-        result.Dimensions.X = 0; result.Dimensions.Y = 0; result.Pitch = 0; result.PMem = 0;
+-    }
+-    return result;
+-}
+-#pragma auto_inline(on)
+-void CSurface_Methods::CopyToMemoryAutoUnswizzle(void* data, long pitch)
++void CSurface::CopyToMemoryAutoUnswizzle(void* data, long pitch)
+ {
+     CSurfaceLockedRect locked = Lock(0);
+-    D3DSURFACE_DESC_Local desc;
++    _D3DSURFACE_DESC desc;
+     PD3DSurface->GetDesc(&desc);
+-    CPixelFormat format;
+-    format.Initialise(desc.Format);
++    CPixelFormat format(desc.Format);
+     unsigned long depth = format.GetByteColourDepth();
+     for (long y = 0; y < locked.Dimensions.Y; ++y) {
+         memcpy((unsigned char*)data + y * pitch, locked.PMem + y * locked.Pitch, locked.Dimensions.X * depth);
+     }
+     Unlock();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/9f/CSurface_GetDimensions_009f2f90.cpp b/rebuild/src/compiled/00/9f/CSurface_GetDimensions_009f2f90.cpp
+index 5704cc0a1c..097e930b22 100644
+--- a/rebuild/src/compiled/00/9f/CSurface_GetDimensions_009f2f90.cpp
++++ b/rebuild/src/compiled/00/9f/CSurface_GetDimensions_009f2f90.cpp
+@@ -6,15 +6,21 @@
+ //   C2DExtentsI by value); was the stand-in CSurface_Methods. engine/CSurface.h (FABLE_RETAIL_CSURFACE: PD3DSurface +0x04);
+ //   COM slot 12 (+0x30) is IDirect3DSurface9::GetDesc; the 32-byte D3DSURFACE_DESC is filled on the stack and its
+ //   Width/Height (+0x18/+0x1C) become the returned extents. Same body as the in-TU copy in CSurface::ReadOnlyLock 0x009F3010.
++// Home form (b) (B2 kit B_SURFLOCK_1, 2026-12-20): the CSurface TU-mates that expand GetDimensions (the header Lock body 0x009F33E0,
++//   CopyFromMemoryAutoSwizzle 0x009F3470, CopyToMemoryAutoUnswizzle 0x009F3520, ...) emit it as a pick-any COMDAT, so a strong definition
++//   here is an LNK2005; this row emits the header's inline (FABLE_RETAIL_CSURFACE_DIMENSIONS_INLINE, with the C2DExtentsI Initialise
++//   spelling the Lock body needs) through an address-of helper.
++#define FABLE_RETAIL_C2DEXTENTSI_INITIALISE
+ #define FABLE_RETAIL_CSURFACE
+ #define FABLE_RETAIL_CSURFACE_BITMAP
++#define FABLE_RETAIL_CSURFACE_DIMENSIONS_INLINE
+ #include "engine/Direct3DSurface9.h"
+ #include "engine/C2DExtentsI.h"
+ #include "engine/CSurface.h"
+-
+-C2DExtentsI CSurface::GetDimensions() const
+-{
+-    _D3DSURFACE_DESC desc;
+-    PD3DSurface->GetDesc(&desc);
+-    return C2DExtentsI(desc.Width, desc.Height);
++namespace {
++// Fidelity: scaffolding, not retail: the address of the header's inline GetDimensions, so this TU emits its pick-any COMDAT (the home).
++// Internal to this TU.
++typedef C2DExtentsI (CSurface::*GetDimensionsPtr)() const;
++template<GetDimensionsPtr F> struct CAddressOfGetDimensions { static GetDimensionsPtr Get() { return F; } };
++template struct CAddressOfGetDimensions<&CSurface::GetDimensions>;
+ }
