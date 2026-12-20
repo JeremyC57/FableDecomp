@@ -1,0 +1,6 @@
+address	new_symbol	basis	evidence	lane
+00514350	??0?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAE@ABV01@@Z	pdb	FableWin.pdb (one PDB set); caller 0x00502E90 (the one reloc_bindings spelling at the address)	C
+0075f6c0	??1?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	pdb	Ego_r.pdb + FableWin.pdb; binding witness 0x00CDDCB0	C
+0041971e	??1?$vector@MV?$allocator@M@std@@@std@@QAE@XZ	pdb	FableWin.pdb (one PDB set); callers 0x0043A570 (link probe) and 0x00CBFB7D (binding witness)	C
+004dcfbb	??1?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ	pdb	FableWin.pdb (one PDB set); callers 0x004E3325 (link probe) and 0x00CBFB7D (binding witness)	C
+0056d490	??0?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@QAE@ABV01@@Z	pdb	Ego_r.pdb + FableWin.pdb; caller 0x0056AD40 (link probe), binding witness 0x0056DEB0 (the second binding there, ??0CSecond_0056d490@@QAE@ABU0@@Z from 0x0056DAB0, stays an alias line)	C

@@ -1,0 +1,6 @@
+address	head_leaf	new_leaf	map_old	map_new
+0041971e	?ReleaseFirstMember_0041971e@CFirstMemberOwner_0041971e@@QAEXXZ	??1?$vector@MV?$allocator@M@std@@@std@@QAE@XZ
+004dcfbb	?ReleaseFirstMember_004dcfbb@CFirstMemberOwner_004dcfbb@@QAEXXZ	??1?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+00514350	??0?$vector@VCUnprovenElement_00514350@@V?$allocator@VCUnprovenElement_00514350@@@std@@@std@@QAE@ABV01@@Z	??0?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAE@ABV01@@Z
+0056d490	??0?$vector@PAVCQuestMenuEntry_0056d490@@V?$allocator@PAVCQuestMenuEntry_0056d490@@@std@@@std@@QAE@ABV01@@Z	??0?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@QAE@ABV01@@Z
+0075f6c0	??1list_T_0075f6c0@std@@QAE@XZ	??1?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	?clear@list_T_0075f6c0@std@@QAEXXZ	?clear@?$_List_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXXZ

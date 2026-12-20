@@ -1,0 +1,3 @@
+address	field	old	new
+00514350	name	std::vector::vector	std::vector<CThingAICreature*>::vector
+0056d490	name	std::vector<CQuestMenuEntry_0056d490*>::vector	std::vector<NUISystem::CMenuEntry*>::vector

@@ -1,0 +1,6 @@
+address	leaf
+0041971e	??1?$vector@MV?$allocator@M@std@@@std@@QAE@XZ
+004dcfbb	??1?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+00514350	??0?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAE@ABV01@@Z
+0056d490	??0?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@QAE@ABV01@@Z
+0075f6c0	??1?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
