@@ -1,0 +1,35 @@
+diff --git a/rebuild/src/compiled/00/a4/global_AdjustheapC3DSkeletalBoneMorph_00a46040.cpp b/rebuild/src/compiled/00/a4/global_AdjustheapC3DSkeletalBoneMorph_00a46040.cpp
+index f556e27d89..688aab20f9 100644
+--- a/rebuild/src/compiled/00/a4/global_AdjustheapC3DSkeletalBoneMorph_00a46040.cpp
++++ b/rebuild/src/compiled/00/a4/global_AdjustheapC3DSkeletalBoneMorph_00a46040.cpp
+@@ -1,12 +1,18 @@
+-// 00a46040 _Adjust_heap<C3DSkeletalBoneMorph*>
++// std::__adjust_heap(C3DSkeletalBoneMorph* first, int holeIndex, int len, C3DSkeletalBoneMorph val, bool (__fastcall* comp)(const C3DSkeletalBoneMorph&, const C3DSkeletalBoneMorph&)) -- SGI heap sift-down: move the larger child up to the hole until the bottom, then __push_heap val back up from there
+ // Flags: /O2 /Oy /Gr
+-// Leaf: _Adjust_heap
+-// Layout: retail stride20: CCharString +0, scalar +4, vector +8. String copy99EC30 assign99EFB0 dtor99EAE0.
+-struct StringStorage;
+-class CCharString { public:StringStorage* data;CCharString();CCharString(const CCharString&);const CCharString& operator=(const CCharString&);~CCharString();};
+-struct MorphVector {float x,y,z;};
+-class C3DSkeletalBoneMorph { public:CCharString name;float weight;MorphVector displacement; C3DSkeletalBoneMorph(){} C3DSkeletalBoneMorph(const C3DSkeletalBoneMorph&b):name(b.name){weight=b.weight;displacement.x=b.displacement.x;displacement.y=b.displacement.y;displacement.z=b.displacement.z;}};
+-typedef bool (__fastcall* MorphCompare)(const C3DSkeletalBoneMorph&,const C3DSkeletalBoneMorph&);
+-template<class T,class Compare> __declspec(noinline) void __fastcall _Push_heap(T*first,int hole,int top,T value,Compare comp){int parent=(hole-1)/2;while(hole>top&&comp(first[parent],value)){first[hole]=first[parent];hole=parent;parent=(hole-1)/2;}first[hole]=value;}
+-template<class T,class Compare> void __fastcall _Adjust_heap(T*first,int hole,int length,T value,Compare comp){int top=hole;int child=hole*2+2;while(child<length){if(comp(first[child],first[child-1]))--child;first[hole]=first[child];hole=child;child=2*(child+1);}if(child==length){first[hole]=first[child-1];hole=child-1;}_Push_heap(first,hole,top,value,comp);}
+-template void __fastcall _Adjust_heap(C3DSkeletalBoneMorph*,int,int,C3DSkeletalBoneMorph,MorphCompare);
+\ No newline at end of file
++// Leaf: ??$__adjust_heap@PAVC3DSkeletalBoneMorph@@HV1@P6I_NABV1@0@Z@std@@YIXPAVC3DSkeletalBoneMorph@@HHV1@P6I_NABV1@2@Z@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A46040, 251 bytes, `__fastcall` (/Gr TU): first in ecx, holeIndex in edx.
++// Identity: STLport 4.6 _heap.c __adjust_heap over C3DSkeletalBoneMorph* with the CompareCRCs-shaped `__fastcall` comparator
++//   pointer; spelt as its caller __make_heap 0x00A46350 binds it. Callee: __push_heap 0x00A45BC0 (out of line).
++// Layout: engine/C3DSkeletalMorph.h C3DSkeletalBoneMorph (FABLE_RETAIL_SKELETAL_MORPH_FILE_PASS30; Ego_r.pdb / FableWin.pdb, 20 bytes:
++//   BoneName CCharString +0, BoneNameCRC +4, Scaling C3DVector +8) with its implicit copy / assignment (CCharString copy 0x0099EC30,
++//   operator= 0x0099EFB0, dtor 0x0099EAE0 from fable_string.h); stlport/fable_containers.h FABLE_RETAIL_STLP_DECAL_HEAP bodies.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_SKELETAL_MORPH_FILE_PASS30
++#define FABLE_RETAIL_STLP_DECAL_HEAP
++#include "rebuild_abi.h"
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DSkeletalMorph.h"
++
++template void std::__adjust_heap(C3DSkeletalBoneMorph*, int, int, C3DSkeletalBoneMorph, bool (__fastcall*)(const C3DSkeletalBoneMorph&, const C3DSkeletalBoneMorph&));
