@@ -1,0 +1,2 @@
+?CShaderRenderManager_SetFogColour@@YIXPAVCShaderRenderManager@@PAXPBUColour@@@Z	00988320
+?SetFogColour@CShaderRenderManager@@QAEXABVCRGBFloatColour@@@Z	00988320

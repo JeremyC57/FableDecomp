@@ -28700,7 +28700,6 @@ _wcscpy	00bfed76	00999850
 ?g_QuadIndices@@3PAGA	013ac928	00f39a50
 ?empty_scene@?1???0CEnginePrimitiveRenderer2D@@QAE@XZ@4V?$CArray@PAVCEngineScene@@@@A	014377f0	0122ad60
 ?GFABoxToVBox@@YIXABVC2DBoxF@@AAV1@@Z	009e2020	00b2fc50
-?SetFogColour@CShaderRenderManager@@QAEXABVCRGBFloatColour@@@Z	00988320	00b2fc50
 ?SetPerspectiveTransform@CRenderManagerCore@@QAEXMMMM@Z	00a0b320	00b2fc50
 ?SetProjectionTransform@CShaderRenderManager@@QAEXABVCMatrix4x4@@@Z	00988540	00b2fc50
 ?SetViewTransform@CRenderManagerCore@@QAEXABVCMatrix3x4@@@Z	00a0b0a0	00b2fc50
@@ -46282,3 +46281,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?SetEQFilter@CCoda2DSource@@UAEXPBU_CEQFILTER@@@Z	00c44760	00c44760
 ?SetStereoLPFilter@CCoda2DSource@@QAEXPBU_CLPFILTER@@0@Z	00c447a0	00c447a0
 ?SetStereoEQFilter@CCoda2DSource@@QAEXPBU_CEQFILTER@@0@Z	00c44800	00c44800
+?SetCameraPos@CShaderRenderManager@@QAEXABVC3DVector@@@Z	00988320	00988320

@@ -16917,7 +16917,7 @@ address	symbol	status	leaf_given
 00987f70	?Set@CPreTransposedBoneMatrix@@QAEXABVCMatrix3x4@@@Z	MATCH	Set
 009880d0	?OnPostViewportChanged@CShaderRenderManager@@QAEXXZ	MATCH	OnPostViewportChanged
 00988290	?ResetWorldTransform@CShaderRenderManager@@QAEXXZ	MATCH	ResetWorldTransform
-00988320	?CShaderRenderManager_SetFogColour@@YIXPAVCShaderRenderManager@@PAXPBUColour@@@Z	MATCH	SetFogColour
+00988320	?SetCameraPos@CShaderRenderManager@@QAEXABVC3DVector@@@Z	MATCH	?SetCameraPos@CShaderRenderManager@@QAEXABVC3DVector@@@Z
 00988350	?CShaderRenderManager_SetViewTransform@@YIXPAVCShaderRenderManager@@HPBUSrcMat@@@Z	MATCH	SetViewTransform
 00988490	?SetProjectionTransform@CShaderRenderManager@@QAEXMMMMMMMMMMMMMMMM@Z	MATCH	?SetProjectionTransform@CShaderRenderManager
 00988540	?SetProjectionTransform@CShaderRenderManager@@QAEXABVCMatrix4x4@@@Z	RELOCATION_MATCH	?SetProjectionTransform@CShaderRenderManager
