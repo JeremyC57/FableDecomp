@@ -1,0 +1,11 @@
+00661ee0	??C?$CDefPointer@$$CBVCThingCreatureDef@@@@QBEPBVCThingCreatureDef@@XZ	listed: unbooked, unreached
+00661ee0	?Get@?$CDefPointer@$$CBVCThingCreatureDef@@@@QBEPBVCThingCreatureDef@@XZ	listed: unbooked, unreached
+00838a30	??D?$CDefPointer@$$CBVCThingBaseDef@@@@QBEABVCThingBaseDef@@XZ	listed: unbooked, unreached
+00838a30	?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ	listed: unbooked, unreached
+00838a30	?PeekBaseDef@CThing@@QBEABVCThingBaseDef@@XZ	listed: unbooked, unreached
+008444a0	??$?9VCThingCreatureBase@@@@YI_NABV?$CIntelligentPointer@VCThingCreatureBase@@@@H@Z	listed: unbooked, unreached
+008444a0	??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ	listed: unbooked, unreached
+008444a0	??GC3DVector@@QBE?BV0@ABV0@@Z	listed: unbooked, unreached
+008444a0	?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ	listed: unbooked, unreached
+008444a0	?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ	listed: unbooked, unreached
+008444a0	?IsDead@CThing@@QBE_NXZ	listed: unbooked, unreached

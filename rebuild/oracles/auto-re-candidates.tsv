@@ -4609,7 +4609,7 @@ address	name	length	bytes
 008300d0	CTCPhysicsStandard::CanCollideWithLandscape	12	8a81c8010000c0e8022401c3
 008300e0	CTCPhysicsStandard::CanCollideWithLandscape	12	8a81c8010000c0e8032401c3
 008300f0	CTCPhysicsStandard::CanCollideWithLandscape	12	8a81c8010000c0e8042401c3
-00838a30	CPersistContext_TransferableSubComponent<CCreatureStatsDef>::AreDefaultValsApplied	12	8b41708a4042c0e8052401c3
+00838a30	CThingGameObject::IsVulnerableToMelee	12	8b41708a4042c0e8052401c3
 008552e0	CCreatureAction_StartBlocking::FrameUpdate	12	c7411002000000e9944a0000
 008565c0	CCombatActionBase::IsMeleeFlourish	12	8b81b800000085c00f95c0c3
 008565d0	CCombatActionBase::IsKnockdownStrike	12	8b81b800000085c00f95c0c3
@@ -4663,7 +4663,7 @@ address	name	length	bytes
 004167cd	CMainGameComponent::GetCurrentFrameFinishTimeApproximation	13	568bf1e844faffffdc46585ec3
 0049d8b0	CWorld::StartCountdownTimer	13	8b4424048981a0000000c20400
 006588cf	CTCVillage::GetCostToBribe	13	8b81940000008b80f8000000c3
-00661ee0	_global::GetMember_dword0xe0_deref0xf8_00661ee0	13	8b81e00000008b80f8000000c3
+00661ee0	CThingCreatureBase::GetDamageEffect	13	8b81e00000008b80f8000000c3
 00661ff0	CThingCreatureBase::GetSex	13	8b81e00000008b80c0000000c3
 00662000	CThingCreatureBase::GetCreatureType	13	8b81e00000008b80c4000000c3
 00662010	CThingCreatureBase::GetProperty	13	8b81e00000008b80f0000000c3

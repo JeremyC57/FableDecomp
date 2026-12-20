@@ -33029,7 +33029,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00661ee0'
-        Module = '_global'
+        Module = 'CThingCreatureBase'
         Source = '00/66/CPixelShader_CountReferences_00661ee0.cpp'
         TestSource = '00/66/CPixelShader_CountReferences_00661ee0_test.cpp'
         PassPattern = '00661ee0_TEST PASS'

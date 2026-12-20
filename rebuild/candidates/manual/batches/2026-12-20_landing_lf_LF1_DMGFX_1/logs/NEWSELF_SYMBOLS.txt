@@ -1,0 +1,2 @@
+?GetDamageEffect@CThingCreatureBase@@QBEKXZ
+?IsVulnerableToMelee@CThingGameObject@@QBE_NXZ

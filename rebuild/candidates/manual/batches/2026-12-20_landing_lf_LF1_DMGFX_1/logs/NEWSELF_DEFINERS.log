@@ -1,0 +1,5 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 2870 landed candidate objects
+orphan check: symbol cache 2870 hits, 0 compiled ($S/orphan_cache)
+  ?GetDamageEffect@CThingCreatureBase@@QBEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsVulnerableToMelee@CThingGameObject@@QBE_NXZ: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,1 @@
+$S/land_lf_LF1_DMGFX_1/lv/00/66/00661ee0/00661ee0.obj $S/land_lf_LF1_DMGFX_1/lv/00/83/00838a30/00838a30.obj $S/land_lf_LF1_DMGFX_1/lv/00/84/008444a0/008444a0.obj

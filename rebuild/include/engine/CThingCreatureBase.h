@@ -217,6 +217,12 @@ public:
  // wfA1 (row 0x006D0830 CTCWife::GlobalUpdate): Ego_r.pdb 0x0053CE40 / FableWin.pdb 0x01D9A430 (`mov ecx,[esi+4] ; call ; cmp eax,2`, 0x006D0894).
  ESex GetSex() const;                                                 // 0x00661FF0
 #endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_GETDAMAGEEFFECT
+public:
+ // LF1 opt-in (link-first, row 0x00661EE0): Ego_r.pdb 0x0053CD30 / FableWin.pdb 0x01D8EC30 ?GetDamageEffect@CThingCreatureBase@@QBEKXZ,
+ // out of line in retail at 0x00661EE0 (`mov eax,[ecx+0E0h] ; mov eax,[eax+0F8h]`: the def's DamageEffectDef). Declaration only.
+ unsigned long GetDamageEffect() const;                               // 0x00661EE0
+#endif
 #ifdef FABLE_RETAIL_CTHINGCREATUREBASE_AUTOPLACENEAR
 public:
  // Retail opt-in (acctC wfA1, row 0x006D0830 CTCWife::GlobalUpdate; restored after the GETSEX re-copy dropped it): Ego_r.pdb 0x00541790

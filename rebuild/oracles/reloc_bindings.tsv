@@ -6270,8 +6270,6 @@ __imp__ShowWindow@8	01440354	009a64b0
 __imp__UpdateWindow@4	01440384	009a64b0
 ?GetActivationTimeForButton@CDrawQuickAccessIcons@NPlayerGui@@AAEMJ@Z	0064b5c1	0064d6a8
 ?DeleteDecal@CTCTextureDecal@@QAEXJ@Z	0070a430	00757440
-?IsKickable@CThing@@QAE_NXZ	00838a30	008444a0
-?OnKicked@CThing@@QAEXXZ	00661ee0	008444a0
 ??0CBoast@@QAE@ABU0@@Z	004b73a0	004b1720
 ?g_hoverables@NUISystem@@3UCHoverableList@1@A	013b8ad4	0055bc30
 ??0CBankFileAsyncData@@AAE@KKPAVCMovableResourceMemoryPool@@AAVCBankFileAsync@@@Z	009d5df0	009d6100
@@ -46132,3 +46130,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ?PGameEventManager@NAnimationEvents@@3V?$CCountedPointer@VCManager@NAnimationEvents@@@@A	013babb4	006f90b0
 ?PSoundEventManager@NAnimationEvents@@3V?$CCountedPointer@VCManager@NAnimationEvents@@@@A	013babbc	006f90c0
 ?GetDescriptionScrollingToMax@CManager@NUISystem@@QAE_NXZ	0041cf2c	0041cf2c
+?GetDamageEffect@CThingCreatureBase@@QBEKXZ	00661ee0	00661ee0
+?IsVulnerableToMelee@CThingGameObject@@QBE_NXZ	00838a30	00838a30

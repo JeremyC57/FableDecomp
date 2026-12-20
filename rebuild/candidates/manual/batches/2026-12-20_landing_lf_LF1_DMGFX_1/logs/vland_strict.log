@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00661ee0   MATCH            PASS   GetDamageEffect
+
+WINS: 1
+  00661ee0 MATCH CThingCreatureBase::?GetDamageEffect@CThingCreatureBase@@QBEKXZ

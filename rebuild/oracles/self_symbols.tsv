@@ -7062,7 +7062,7 @@ address	symbol	status	leaf_given
 00661ea0	?SetUpdateMovementVectorThisFrame@CThingCreatureBase@@QAEX_N@Z	MATCH	?SetUpdateMovementVectorThisFrame@CThingCreatureBase@@QAEX_N@Z
 00661ec0	?CThingCreatureBase__GetCombatManager@@YIPAVCCombatManager@@PAVCThingCreatureBase@@@Z	RELOCATION_MATCH	GetCombatManager
 00661ed0	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ	RELOCATION_MATCH	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ
-00661ee0	?CountReferences@@YIHPAUOuter@@@Z	MATCH	CountReferences
+00661ee0	?GetDamageEffect@CThingCreatureBase@@QBEKXZ	MATCH	?GetDamageEffect@CThingCreatureBase@@QBEKXZ
 00661ef0	?PerformBlockedReaction@CThingCreatureBase@@QAEXPAV1@_N@Z	MATCH	?PerformBlockedReaction@CThingCreatureBase@@QAEXPAV1@_N@Z
 00661f20	?HasQueuedActions@CThingCreatureBase@@QBE_NXZ	MATCH	?HasQueuedActions@CThingCreatureBase@@QBE_NXZ
 00661f90	?GetCombatRadius@CThingCreatureBase@@QBEMXZ	RELOCATION_MATCH	GetCombatRadius
@@ -12130,7 +12130,7 @@ address	symbol	status	leaf_given
 00838560	?DrawPreparePrimitivesForRendering@CThingNoise@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z	MATCH	?DrawPreparePrimitivesForRendering@CThingNoise@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z
 00838740	??_GCThingNoise@@UAEPAXI@Z	RELOCATION_MATCH	??_GCThingNoise@@UAEPAXI@Z
 008389a0	?SetAddToComboMultiplierOnHit@CThingGameObject@@QAEX_N@Z	MATCH	?SetAddToComboMultiplierOnHit@CThingGameObject@@QAEX_N@Z
-00838a30	?AreDefaultValsApplied@CPersistContext_TransferableSubComponent_CCreatureStatsDef_@@QAIEPAX@Z	MATCH	AreDefaultValsApplied
+00838a30	?IsVulnerableToMelee@CThingGameObject@@QBE_NXZ	MATCH	?IsVulnerableToMelee@CThingGameObject@@QBE_NXZ
 00838a40	?OnCreate@CThingGameObject@@MAE_NXZ	RELOCATION_MATCH	?OnCreate@CThingGameObject@@MAE_NXZ
 00838aa0	?UpdateStandingOnThing@CThingGameObject@@IAEXXZ	RELOCATION_MATCH	?UpdateStandingOnThing@CThingGameObject@@IAEXXZ
 00838b20	?IsAddToComboMultiplierOnHit@CThingGameObject@@QBE_NXZ	MATCH	IsAddToComboMultiplierOnHit

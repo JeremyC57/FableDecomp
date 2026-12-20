@@ -41,8 +41,8 @@ class CThing { public:
     unsigned char _pad64[0x91 - 0x64];
     unsigned char m_flags91;                // +0x91 bit 0: dead
     const C3DVector& GetPosition_006a4d00() const;   // 0x006A4D00
-    void OnKicked();                        // 0x00661EE0 (name unconfirmed)
-    bool IsKickable();                      // 0x00838A30 (name unconfirmed)
+    unsigned long GetDamageEffect() const;  // 0x00661EE0 (test stub of CThingCreatureBase::GetDamageEffect)
+    bool IsVulnerableToMelee();             // 0x00838A30 (test stub of CThingGameObject::IsVulnerableToMelee)
 };
 void __fastcall GetCreatureFirePosAndOrientation(CThing* creature, C3DVector* position, CRightHandedSet* orientation);   // 0x007BF000
 
@@ -77,8 +77,8 @@ void CCreatureAction_KickCreature::PerformAction()
         float creatureRadius = PCreature.GetPItem()->GetPlacement()->Radius;
         float targetRadius = PTargetCreature.GetPItem()->GetPlacement()->Radius;
         if (delta.GetLength() < creatureRadius + targetRadius + 1.5f) {
-            PTargetCreature.GetPItem()->OnKicked();
-            if (PTargetCreature.GetPItem()->IsKickable()) {
+            PTargetCreature.GetPItem()->GetDamageEffect();
+            if (PTargetCreature.GetPItem()->IsVulnerableToMelee()) {
                 C3DVector position;
                 CRightHandedSet orientation;
                 GetCreatureFirePosAndOrientation(PCreature.GetPItem(), &position, &orientation);
@@ -93,8 +93,8 @@ static C3DVector g_posA(0, 0, 0), g_posB(3, 4, 0);
 static int g_kicked = 0, g_fires = 0; static bool g_kickable = false; static CThing* g_fireCreature = 0;
 float C3DVector::GetLength() const { return (float)sqrt(X * X + Y * Y + Z * Z); }
 const C3DVector& CThing::GetPosition_006a4d00() const { return this == g_a ? g_posA : g_posB; }
-void CThing::OnKicked() { ++g_kicked; }
-bool CThing::IsKickable() { return g_kickable; }
+unsigned long CThing::GetDamageEffect() const { ++g_kicked; return 0; }
+bool CThing::IsVulnerableToMelee() { return g_kickable; }
 void __fastcall GetCreatureFirePosAndOrientation(CThing* creature, C3DVector*, CRightHandedSet*) { ++g_fires; g_fireCreature = creature; }
 CThing* CBaseIntelligentPointer::GetPItem() const { return m_pItem; }
 int main()

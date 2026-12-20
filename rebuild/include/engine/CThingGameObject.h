@@ -192,6 +192,12 @@ protected:
 #endif
 public:
 #endif // FABLE_RETAIL_CTHINGGAMEOBJECT_OVERRIDES
+#ifdef FABLE_RETAIL_CTHINGGAMEOBJECT_ISVULNERABLETOMELEE
+    // LF1 opt-in (link-first, row 0x00838A30): Ego_r.pdb 0x008136B0 + FableWin.pdb 0x027EFFE0 ?IsVulnerableToMelee@CThingGameObject@@QBE_NXZ
+    // (public, non-virtual): the base def's IsVulnerableToMelee bit (bit 5 of CThingBaseDef +0x42 behind PBaseDef +0x70). Declaration only.
+public:
+    bool IsVulnerableToMelee() const;                                    // 0x00838A30
+#endif
 #ifdef FABLE_RETAIL_CTHINGGAMEOBJECT_UPDATESTANDINGONTHING
     // Opt-in (agent BEH22, 2026-12-06, the 0x00838BA0 WorldUpdate group, T3 nf315 / nf386's port): Ego_r.pdb 0x00813720 + FableWin.pdb 0x027EC140
     // ?UpdateStandingOnThing@CThingGameObject@@IAEXXZ (protected, non-virtual) = retail 0x00838AA0, called by CThingGameObject::WorldUpdate

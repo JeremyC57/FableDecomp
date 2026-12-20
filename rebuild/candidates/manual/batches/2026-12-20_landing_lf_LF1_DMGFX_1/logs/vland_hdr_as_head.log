@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00838a30   MATCH            PASS   IsVulnerableToMelee
+008444a0   RELOCATION_MATCH PASS   PerformAction
+
+WINS: 2
+  00838a30 MATCH CPersistContext_TransferableSubComponent_CCreatureStatsDef_::?IsVulnerableToMelee@CThingGameObject@@QBE_NXZ
+  008444a0 RELOCATION_MATCH CCreatureAction_KickCreature::?PerformAction@CCreatureAction_KickCreature@@UAEXXZ

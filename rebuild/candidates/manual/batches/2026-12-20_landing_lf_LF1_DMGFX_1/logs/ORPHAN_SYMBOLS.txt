@@ -1,0 +1,4 @@
+?AreDefaultValsApplied@CPersistContext_TransferableSubComponent_CCreatureStatsDef_@@QAIEPAX@Z	00838a30
+?CountReferences@@YIHPAUOuter@@@Z	00661ee0
+?IsKickable@CThing@@QAE_NXZ	00838a30
+?OnKicked@CThing@@QAEXXZ	00661ee0
