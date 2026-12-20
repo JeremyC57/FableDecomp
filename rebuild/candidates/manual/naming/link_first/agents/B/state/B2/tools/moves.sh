@@ -1,7 +1,7 @@
 #!/bin/bash
 # moves.sh KITOUT : tracker of the worktree (edits in place) with the kit's TABLE_CHANGES + SELF_SYMBOLS applied, vs the clean-HEAD
 # baseline (made here from a patch round trip). Prints moves.
-source "${B_ENV:?set B_ENV to the producer env file}"; K=$1; cd $W || exit 1
+source $S/p9_b2.env; K=$1; cd $W || exit 1
 O=$S/p9_b2/_mv; rm -rf $O; mkdir -p $O
 git -C $W diff > $O/edits.patch
 git -C $W checkout -q -- rebuild
