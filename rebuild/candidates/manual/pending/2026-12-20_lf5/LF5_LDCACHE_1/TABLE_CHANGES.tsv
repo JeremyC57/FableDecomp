@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?GetCachedObjectCount@CLocalDetailCacheMap@@QAEJXZ	00bddd90	00bddd90	respell_batch LF5_LDCACHE_1: the PDB spelling, bound by 00bddd90

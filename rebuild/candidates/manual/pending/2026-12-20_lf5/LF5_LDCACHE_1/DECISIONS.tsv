@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+00bddd90	?GetCachedObjectCount@CLocalDetailCacheMap@@QAEJXZ	pdb	Ego_r.pdb 0x00A8F3A0 + FableWin.pdb 0x02E3B4A0 ?GetCachedObjectCount@CLocalDetailCacheMap@@QAEJXZ; retail symbol map P1 (ref, from CEngineLocalDetailGenerator::GetCachedObjectCount 0x00B59B00)	A

@@ -1,0 +1,7 @@
+old	new	address	note
+?Set@T@@QAEXH@Z	?SetHeight@CIMEFont@NUISystem@@UAEXI@Z	00404940	the self (respell_batch)
+?Hook@T@@QAEXXZ	?OnUninit@CViewBase@NDisplayView@@UAEXXZ	0069e830	the self (respell_batch)
+?AddChildPrimitive@@YIHXZ	?GetDefaultAmountOfMoneyWanted@CTCMoneyReceiver@@SIJXZ	007898f0	the self (respell_batch)
+?Hook@T@@QAEXXZ	?OnKill@CTCForcePushPower@@UAEXXZ	007a5440	the self (respell_batch)
+?Get@T@@QAE_NXZ	?HasFrameUpdate@CTCForcePushPower@@UBE_NXZ	007a6160	the self (respell_batch)
+?Get@T@@QAEHXZ	?GetTotalBytesAllocated@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@UBEJXZ	00bca100	the self (respell_batch)
