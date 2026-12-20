@@ -1,0 +1,13 @@
+addr       parity           behav  name
+0041971e   RELOCATION_MATCH PASS   ~vector
+004dcfbb   RELOCATION_MATCH PASS   ~vector
+00514350   RELOCATION_MATCH PASS   vector
+0056d490   RELOCATION_MATCH PASS   vector
+0075f6c0   RELOCATION_MATCH PASS   ~list
+
+WINS: 5
+  0041971e RELOCATION_MATCH std::vector<float,std::allocator<float>>::??1?$vector@MV?$allocator@M@std@@@std@@QAE@XZ
+  004dcfbb RELOCATION_MATCH std::vector<C3DVector,std::allocator<C3DVector>>::??1?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+  00514350 RELOCATION_MATCH std::vector::??0?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAE@ABV01@@Z
+  0056d490 RELOCATION_MATCH std::vector<CQuestMenuEntry_0056d490*>::??0?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@QAE@ABV01@@Z
+  0075f6c0 RELOCATION_MATCH std::list<CCharString,std::allocator<CCharString>>::??1?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ

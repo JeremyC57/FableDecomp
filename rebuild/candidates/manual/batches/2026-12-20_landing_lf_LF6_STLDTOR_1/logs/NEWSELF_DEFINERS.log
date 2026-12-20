@@ -1,0 +1,8 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: 38339 landed candidate objects
+orphan check: symbol cache 38339 hits, 0 compiled ($S/orphan_cache)
+  ??0?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@QAE@ABV01@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAE@ABV01@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??1?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1?$vector@MV?$allocator@M@std@@@std@@QAE@XZ: 84 landed objects define or reference it, 84 not cleared
+  ??1?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ: 94 landed objects define or reference it, 94 not cleared

@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	0041971e	split_fixable	->	agree_pdb	1	??1?$vector@MV?$allocator@M@std@@@std@@QAE@XZ
+MOVE	004dcfbb	split_fixable	->	agree_pdb	1	??1?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+MOVE	00514350	split_fixable	->	agree_pdb	1	??0?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAE@ABV01@@Z
+MOVE	0075f6c0	split_fixable	->	agree_pdb	1	??1?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

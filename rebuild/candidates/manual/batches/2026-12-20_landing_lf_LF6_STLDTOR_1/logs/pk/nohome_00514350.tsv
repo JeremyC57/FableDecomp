@@ -1,0 +1,13 @@
+??$__uninitialized_copy@PAVCThingAICreature@@@std@@YAPAPAVCThingAICreature@@PBQAV1@0PAPAV1@ABU__true_type@0@@Z
+??0?$_STLP_alloc_proxy@PAPAVCThingAICreature@@PAV1@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAE@ABV?$allocator@PAVCThingAICreature@@@1@PAPAVCThingAICreature@@@Z
+??0?$_Vector_base@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAE@IABV?$allocator@PAVCThingAICreature@@@1@@Z
+??0?$allocator@PAVCThingAICreature@@@std@@QAE@ABV01@@Z
+??0__true_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAPAVCThingAICreature@@PAV1@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAE@XZ
+??1?$allocator@PAVCThingAICreature@@@std@@QAE@XZ
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?allocate@?$allocator@PAVCThingAICreature@@@std@@QAEPAPAVCThingAICreature@@IPBX@Z
+?deallocate@?$allocator@PAVCThingAICreature@@@std@@QAEXPAPAVCThingAICreature@@I@Z
+?get_allocator@?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QBE?AV?$allocator@PAVCThingAICreature@@@2@XZ
+?size@?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QBEIXZ

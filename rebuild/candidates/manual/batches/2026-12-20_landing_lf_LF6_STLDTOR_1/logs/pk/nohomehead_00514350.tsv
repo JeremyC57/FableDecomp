@@ -1,0 +1,12 @@
+??$__uninitialized_copy@VCUnprovenElement_00514350@@@std@@YAPAVCUnprovenElement_00514350@@PBV1@0PAV1@ABU__true_type@0@@Z
+??0?$_STLP_alloc_proxy@PAVCUnprovenElement_00514350@@V1@V?$allocator@VCUnprovenElement_00514350@@@std@@@std@@QAE@ABV?$allocator@VCUnprovenElement_00514350@@@1@PAVCUnprovenElement_00514350@@@Z
+??0?$_Vector_base@VCUnprovenElement_00514350@@V?$allocator@VCUnprovenElement_00514350@@@std@@@std@@QAE@IABV?$allocator@VCUnprovenElement_00514350@@@1@@Z
+??0?$allocator@VCUnprovenElement_00514350@@@std@@QAE@ABV01@@Z
+??0?$allocator@VCUnprovenElement_00514350@@@std@@QAE@XZ
+??0__true_type@std@@QAE@XZ
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?allocate@?$allocator@VCUnprovenElement_00514350@@@std@@QAEPAVCUnprovenElement_00514350@@IPBX@Z
+?begin@?$vector@VCUnprovenElement_00514350@@V?$allocator@VCUnprovenElement_00514350@@@std@@@std@@QBEPBVCUnprovenElement_00514350@@XZ
+?end@?$vector@VCUnprovenElement_00514350@@V?$allocator@VCUnprovenElement_00514350@@@std@@@std@@QBEPBVCUnprovenElement_00514350@@XZ
+?get_allocator@?$vector@VCUnprovenElement_00514350@@V?$allocator@VCUnprovenElement_00514350@@@std@@@std@@QBE?AV?$allocator@VCUnprovenElement_00514350@@@2@XZ
+?size@?$vector@VCUnprovenElement_00514350@@V?$allocator@VCUnprovenElement_00514350@@@std@@@std@@QBEIXZ

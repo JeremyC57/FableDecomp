@@ -1,15 +1,10 @@
-// _unattributed::ReleaseFirstMember_0041971e() -- call 0x00BFEA14 on the first member when it is set (a release/free helper; owner unknown)
-// Leaf: ?ReleaseFirstMember_0041971e@CFirstMemberOwner_0041971e@
-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/41/CActiveFile_OnReadFinished_0041971e.cpp: 14-byte `if (first member) call 0x00BFEA14(member)` (size-optimised: pop ecx); neither the owner nor the callee's class is recoverable from the bytes; the propagated OnReadFinished label is wrong (no vtable, no CFileInstaller caller); descriptive placeholder
+// std::vector<float>::~vector() -- free the storage
+// Leaf: ??1?$vector@MV?$allocator@M@std@@@std@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0041971E, 14 bytes.
+// Name (LF6 link-first, 2026-12-19): the FableWin.pdb (one PDB set) spelling above; the retail caller 0x0043A570 binds this address under it (link probe
+//   wrong binding: it bound the pick-any copy in 0x0043A570). Was the made-up CFirstMemberOwner_0041971e::ReleaseFirstMember.
+// Form: an explicit instantiation of the shared stlport/fable_containers.h member (route A), pick-any like every other instance.
 #pragma optimize("s", on)
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-struct CFirstMemberOwner_0041971e {
-    void* m_pFirst;                                  // +0x00
-    void ReleaseFirstMember_0041971e();
-};
-void CFirstMemberOwner_0041971e::ReleaseFirstMember_0041971e()
-{
-    if (m_pFirst)
-        free(m_pFirst);
-}
+#include "stlport/fable_containers.h"
+
+template std::vector<float>::~vector();

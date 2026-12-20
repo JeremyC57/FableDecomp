@@ -1,0 +1,5 @@
+??0?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@QAE@ABV01@@Z
+??0?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAE@ABV01@@Z
+??1?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+??1?$vector@MV?$allocator@M@std@@@std@@QAE@XZ
+??1?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ

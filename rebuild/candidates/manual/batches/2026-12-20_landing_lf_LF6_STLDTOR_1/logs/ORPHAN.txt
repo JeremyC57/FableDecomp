@@ -1,0 +1,10 @@
+orphan check: 6 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15562 live self addresses added)
+orphan check: 6 symbols lose their last address
+orphan check: 34545 landed candidate objects
+orphan check: symbol cache 34535 hits, 10 compiled ($S/orphan_cache)
+  ??0?$vector@PAVCQuestMenuEntry_0056d490@@V?$allocator@PAVCQuestMenuEntry_0056d490@@@std@@@std@@QAE@ABV01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$vector@VCUnprovenElement_00514350@@V?$allocator@VCUnprovenElement_00514350@@@std@@@std@@QAE@ABV01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1list_T_0075f6c0@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseFirstMember_0041971e@CFirstMemberOwner_0041971e@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseFirstMember_004dcfbb@CFirstMemberOwner_004dcfbb@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear@list_T_0075f6c0@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
