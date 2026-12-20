@@ -235,3 +235,51 @@ back for a descriptive line (ANSWERS.md, last section): resend as B_DEQUEAUX_2 f
 - Handed back: B_GIFRAME_2 (k80, REVIEW, PASS at 865693f0c3; replaces B_GIFRAME_1). INFLIGHT holds its 8 rows + 00a009a0 + 00aedca0/00aedcd0 (PEMITTER).
 - W clean at origin/FullDecomp. Next: the 009E6600 family above; PEMITTER once B_PSYSNOACTIVE_2 lands; remaining split_unknown rows
   mostly need binder / class ports (see progress.tsv defer lines).
+
+## B2i (from ~20:15Z)
+- INFLIGHT cleared of B_GIFRAME_2 (committed by main); kept 00aedca0 00aedcd0 (PEMITTER: B_PSYSNOACTIVE_2 still landed_as '-' at bc70f251be).
+- 0x009E6600 family: HELD until B_SUBDEFRESERVE_1 lands (its FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_POINTER_RANGE opt-in is exactly the
+  random-access distance + __copy path 0x009E73F0 needs; an own opt-in would overlap that hunk). Not in SHIPPED.tsv at bc70f251be.
+- B_CRCSYMINS_1 PASS at 963fea16ee (k90): 0x009B61F0 cleared by porting binder 0x00A385A0 (AddSymbolDirty) + copy row 0x009B7A50 onto headers.
+- B_BONEHEAP_1 PASS at 8a755922e2 (k91): 0x00A45BC0 cleared by respelling stand-in 0x00A46040 onto headers. Follow-up: 0x00A462A0 / 0x00A466F0 (not on B_LIST).
+- ANSWERS: A batch-3 ruling (3) lets B2 carry 0x00B95F60 (CEngineSceneGrid family open; INFLIGHT it, README 'carried under A's batch-3 ruling (3)').
+- B_OPTFACEVEC_1 (k92): selves 0x00AD54F0 (fill_insert<COptimisedFace>, NO /Gr needed: existing fastcall opt-ins) + 0x00AD1A00, copy row
+  0x00ACDB80 (+ FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD only; the THEME/PASS22 set changed other element copies: gate stop). 6 moves.
+- Next: CEngineSceneGrid family (k93: sp.tsv spellings, run.sh generates c/cp/cprd variants). Then 0x00A462A0/0x00A466F0 follow-up,
+  CUniqueVertex family (0x00AD7E80 / 0x00AD7C70 binders of 0x00AD62E0 0x00AD6360 0x00AD6AE0 0x00AD6B50).
+- Deferred: 0x00A02170 / 0x00A02140 (Begin/EndCritical: PDB AAE private; binder 0x00A62E40 likely uses CScopedCritical; needs Allocate decl
+  in the DEFRAG header branch = header edit, and an emission form for private inline members). 0x00916D50 (binder 0x00917130 big local model).
+
+### B2i: R-B2-5 option (b) result (k92 HELD, waiting on A)
+- Attempt 1 (exploratory c3a/b/c): uninit/fill opt-ins in 0x00ACDB80 left CUniqueVertex NEQs (0x00AD62E0/0x00AD6AE0/0x00AD7E80) unchanged.
+  Cause found: in that TU CUniqueVertex's implicit copy copies the 12-byte set slots memberwise; retail 0x00AD62E0 calls the
+  out-of-line set<unsigned long> copy 0x00AD3A10 twice.
+- Attempt 2 (k92/src/d1.cpp = c2 + FABLE_RETAIL_STLP_SET_COPY): helpers 0x00AD62E0/0x00AD6AE0 go EQ but the leaf 0x00ACDB80 goes
+  DIFFER(2475v2674) (stack 0x17c->0x180, register cascade) and 0x00AD7E80 stays NEQ (retail 319 B, obj 345 B). Stopped (two attempts).
+- k92 B_OPTFACEVEC_1 HELD waiting on A (R-B2-5 option (a)); INFLIGHT 00ad54f0 00ad1a00 00acdb80 kept.
+
+### B2i: k93 B_SCENEGRIDVEC_1 (CEngineSceneGrid family, carried under A's batch-3 ruling (3))
+- 7 selves on CCountedPointer.h (+RELEASEDATA) + fable_containers.h: 00b97cb0 00b97e90 00b95fa0 00b96760 00b96920 00b967c0 00b95f60; rb 0 left.
+  00b97e90 needs GROUP_REMAP_PASS29 (protected _M_fill_insert = IAEX, what resize 0x00B98170 binds).
+- Gate 1 stopped at census (copy row 00b94540 HAND `sp sp -` + other binders of ResizeLevels): fixed with a RESIDUAL_OK line.
+- Gate 2 stopped at step 5: 00b94540's _M_insert_overflow copy (NEQ at HEAD, 318 B) became 294 B under the row's `// Flags: /d2inlT150`
+  (try.sh ignores Flags lines: pass them as extra args!). Adding FABLE_STLP_OUTOFLINE_UNINIT_COPY makes it IDENTICAL to the self but the
+  leaf goes DIFFER(648v664) (register cascade). Now trying the kit WITHOUT touching 00b94540 (k93b_save = the version with it).
+- Gate 3 (without 00b94540) stopped at 6b (new-self definer 00b94540 DIFFERENT). /d2inlT120/200 with OUTOFLINE_UNINIT_COPY: leaf DIFFER.
+  k93 HELD, R-B2-6 written (waiting on A). INFLIGHT keeps the SceneGrid addresses.
+- R-B2-6 answered (main): k93 HELD waiting on A (second allow-line request, untouched-owner 6b shape); k93b_save kept; 0x00B94540 untouched.
+- R-B2-5: CUniqueVertex port did NOT converge after the two attempts above (reported in hand-back; A's per-kit allow line for owner 0x00ACDB80 /
+  home 0x00AD7E80, 333->319 v retail 303, comes only after; k92 stays held).
+
+### B2i: k94 B_PEMITTER_1 (0x00AEDCA0 / 0x00AEDCD0 + binders 0x00B0C830 / 0x00B0C8A0)
+- Selves on CParticleEmitter.h (StartFrame opt-ins) + CParticleSystem.h; binders on CPSCUpdateNormal.h (new opt-in FABLE_RETAIL_CPSCUPDATENORMAL_GETCOUNTS,
+  add-only) + CIntelligentPointer.h. All RM first try. rb needed fresh census cache entries: run `FABLE_ROOT=$W CENSUS_TAG=b2 python3 $S/census/drv.py 0 1 ADDRFILE`
+  on a CLEAN W (checkout rebuild, then re-apply kNN/src/full.patch). rb 0 left. Gating at ff0cbbac5e.
+- B_PEMITTER_1 PASS at 113115990b (built ff0cbbac5e); HANDBACK line written; INFLIGHT + 00b0c830 00b0c8a0 (added late, after staging: note).
+
+## B2i stop point (~22:25Z, context near limit)
+- Passed and handed back this session: B_CRCSYMINS_1, B_BONEHEAP_1, B_PEMITTER_1.
+- Held: k92 B_OPTFACEVEC_1 (R-B2-5: CUniqueVertex port did not converge; waits on A's per-kit allow line), k93 B_SCENEGRIDVEC_1 (R-B2-6, waiting on A;
+  k93 = variant without 0x00B94540, k93b_save = with it), 0x009E6600 family (needs B_SUBDEFRESERVE_1 landed).
+- Next: more split_unknown (unk_todo.tsv); deferred 0x00A462A0/0x00A466F0 (BONEHEAP follow-up), 0x00A02170/0x00A02140, 0x00916D50, 0x00B833F0.
+- Lesson: try.sh ignores a row's `// Flags:` line: pass the flags as extra args (k93 lost a gate to this).

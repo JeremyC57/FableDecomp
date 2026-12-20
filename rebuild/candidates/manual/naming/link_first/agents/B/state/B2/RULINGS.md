@@ -46,3 +46,32 @@ modelled on the landed emission harnesses (0x00458111 / 0x00A009A0: a non-retail
 `DestroyGraphicInfoFrameCopy_00A004D0`), stated in the row and README; (b) hold the cluster (adding header-form selves would add more
 copies of the wrong ??_G variant: a differing same-spelling copy is a link breaker, R4b); (c) also fix 0x00A00C80's HEAD copy the same
 way in the same kit. Recommendation: (a)+(c) if harnesses are acceptable for an inlining-order effect, else (b). Held; nothing staged.
+
+## R-B2-5 (2026-12-20, B2i) B_OPTFACEVEC_1: a copy row's NEQ debt copy changes (closer to retail) and gate step 5 stops
+Case: kit B_OPTFACEVEC_1 ($FABLE_KITS_OUT/B_OPTFACEVEC_1, k92) respells the stand-ins 0x00AD54F0 vector<COptimisedFace>::_M_fill_insert and
+0x00AD1A00 uninitialized_fill_n onto the shared headers (RELOCATION_MATCH, every helper copy EQ to retail, 6 split_unknown clears). Gate 6b needs
+the caller 0x00ACDB80 (COptimisedPrimitive ctor, on headers, /Gr) to emit an IDENTICAL _M_fill_insert<COptimisedFace> copy; at HEAD its copy calls a
+single-type `??$__copy_backward_ptrs@VCOptimisedFace...` instance that is NEQ to retail 0x00AD19C0. Adding only the existing opt-in
+FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD to 0x00ACDB80 fixes that: its COptimisedFace and COptimisedVertex _M_fill_insert copies become EQ to
+retail (0x00AD54F0, 0x00AD85D0), pk_all NEQ 10 -> 8, row still RELOCATION_MATCH / LEAFEQ. But its CUniqueVertex _M_fill_insert copy (bound to
+0x00AD7E80) is NEQ at HEAD and NEQ after, only different (333 -> 319 bytes, retail 303: it now calls retail's out-of-line __copy_backward 0x00AD6360,
+EQ, as retail does; the rest of the gap is the CUniqueVertex element's own helpers 0x00AD62E0 / 0x00AD6AE0, NEQ before and after). land_check step 5
+counts it as `debt copy changed` and stops (CHAIN_STOP pk NEQ 1). No PK_DEBT emitter has that copy.
+Options: (a) accept a changed debt copy that stays NEQ when the kit's other copies of the same row improve (needs A: a gate rule / allow file);
+(b) also port the CUniqueVertex family (0x00AD7E80 / 0x00AD7C70 and helpers 0x00AD62E0 0x00AD6360 0x00AD6AE0 0x00AD6B50, all split_unknown on
+B_LIST) so the copy becomes EQ (the element model under FABLE_RETAIL_QUADRIC_CUNIQUEVERTEX gives NEQ helpers today: real work, may not converge);
+(c) leave 0x00ACDB80 alone and give the self a CATALOG_EDITS /Gr flag + the HEAD helper set so its copy is identical to 0x00ACDB80's (0x00AD19C0 then
+stays split; PK_DEBT for the shared NEQ single-type copy). Recommendation: (a) if A agrees, else I try (b). Kit k92 kept, not handed back.
+
+## R-B2-6 (B2i, 2026-12-20 ~22:15Z): B_SCENEGRIDVEC_1 (k93) held on the 0x00B94540 pick-any _M_insert_overflow copy
+Kit: 7 selves of the vector<CCountedPointer<CEngineSceneGrid> > family (0x00B97CB0 0x00B97E90 0x00B95FA0 0x00B96760 0x00B96920 0x00B967C0 0x00B95F60),
+all pk_all NEQ 0, rb 0 left; clears 9 split items. Carried under A's batch-3 ruling (3).
+Blocker: CEngineSceneMap::ResizeLevels 0x00B94540 (landed, `// Flags: /d2inlT150`) defines the new self spelling of 0x00B97CB0 as a pick-any copy
+(318 B, NEQ at HEAD, retail 218 B; at HEAD it was not tied to 0x00B97CB0 because the self was spelt over CUnprovenPointee_00b97cb0).
+- Untouched: gate step 6b stops (new self v 0x00B94540 comdat_cmp DIFFERENT, referenced from its code).
+- + FABLE_STLP_OUTOFLINE_UNINIT_FILL_N + _UNINIT_COPY_FALSE_FASTCALL_PASS26: leaf RM, copy 294 B (still NEQ) -> step 5 "debt copy changed".
+- + FABLE_STLP_OUTOFLINE_UNINIT_COPY as well: copy IDENTICAL to the self, but the leaf goes DIFFER(648v664) (register cascade);
+  /d2inlT120 / /d2inlT200 also DIFFER. Retail's TU evidently expanded the helpers in its own discarded copy.
+Options: (a) a per-kit allow line like R-B2-5's for owner 0x00B94540, home 0x00B97CB0 (copy 318 -> 294 against retail 218, or left at 318
+under 6b); (b) hold until someone finds a ResizeLevels spelling that keeps the helpers out of line only in the copy.
+Kit dirs: k93 (variant without 0x00B94540, the one gated), k93b_save (variant with the 0x00B94540 edit).

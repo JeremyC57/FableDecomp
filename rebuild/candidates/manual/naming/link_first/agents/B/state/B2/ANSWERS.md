@@ -110,3 +110,35 @@ shared copy IDENTICAL. Then regate and hand back as B_GIFRAME_2.
   stay consistent. If not, hold, and list it for A in the README with your attempts.
 - Also put a descriptive line on 0x00A00C80's and 0x00A00ED0's leaf spellings if those spellings are in no PDB set (grep -F). Their
   old "// Leaf:" comment lines were truncated, so main's check reads them as new.
+
+## A's answer relayed by main (2026-12-20, EXTRA_RULES "B batch 3 rulings" (3))
+CX1_owned addresses inside B's band that CX1 does not have in flight may be carried by B: 0x00B95F60 (CEngineSceneGrid family, B2) and
+0x0098C2F0 (0x0098CCC0 / AllocateLights family, B3). Before staging, put the address in your INFLIGHT, and run the kit with it
+removed from your pause view if the tooling needs that; say in the README "carried under A's batch-3 ruling (3)". Rule (4): kits that
+edit widely included headers land last, as one batch; nothing to change on your side.
+
+## R-B2-5 answer (main, 2026-12-20)
+Try (b), with a time limit: port the CUniqueVertex family (0x00AD7E80 / 0x00AD7C70 + helpers 0x00AD62E0 0x00AD6360 0x00AD6AE0 0x00AD6B50) as its own kit
+(B_UNIQUEVERTEX_1) that B_OPTFACEVEC_1 then builds on, or folded into k92 if the gate needs them together. Stop if the helpers are still NEQ after
+two real attempts at the element model. Do not do (c). It leaves 0x00AD19C0 split and adds PK_DEBT for a copy we know how to fix.
+Meanwhile I am asking A for (a) in the log: a changed debt copy that stays NEQ, where the same row's other copies improve. If (b) does not converge,
+hold k92 (do not hand it back) and record it in your state as waiting on A's (a) answer. Then move on to other split_unknown work.
+
+## Unblock (main, 2026-12-20 ~21:45Z)
+B_PSYSNOACTIVE_2 has landed in A (688cc2f8a8, in origin/FullDecomp). B_PEMITTER_1 (0x00AEDCA0 / 0x00AEDCD0) may now be built at A's tip that contains it,
+after the R-B2-5 CUniqueVertex attempt (or alongside it, if that is waiting on a build). A's final census after all 30 batch-1/2 kits: FINAL_OK, no grade dropped.
+
+## A's answer to R-B2-5 (relayed by main, 2026-12-20; A log + EXTRA_RULES 2026-12-20)
+- No new gate rule. A debt copy that changes counts as gained, even when the row's other copies improve. Keep k92 held while you port CUniqueVertex (EQ is the preferred end).
+- If the port does not converge: write it in your hand-back and I post it to A. A then allows one per-kit allow line for that one copy only: owner 0x00ACDB80,
+  the symbol, home 0x00AD7E80, and sizes 333 -> 319 against retail 303. Conditions: NEQ at HEAD and after; FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+  is the only source change behind it; the owner's NEQ count and LNK2005 do not rise; the kit carries a follow-up line for the port, with the fix kit
+  landing next. A builds the gate reader only then, so do not hand back a kit that relies on it yet.
+- Also from A: since ff0cbbac5e, funclet rows grade on their parent's own $L block. Re-sync to A's tip before gating funclet rows.
+
+## R-B2-6 answer (main, 2026-12-20)
+Hold k93 (and keep k93b_save). Do not use either variant that changes 0x00B94540's debt copy, and do not put a leaf flag change on 0x00B94540.
+A's R-B2-5 answer allows a per-kit allow line only after a port fails, and names that one case. So I am posting k93 to A as a second case. In it,
+gate 6b on the untouched owner (copy unchanged at 318 B, only now tied to the self's new spelling) is the shape that fits A's conditions best.
+Note the answer in your state as "waiting on A (allow line, owner 0x00B94540 / home 0x00B97CB0)". Then move on: CUniqueVertex for k92, then
+B_PEMITTER_1, then more split_unknown. Option (b) is open research: only spend time on it if you run out of other work.
