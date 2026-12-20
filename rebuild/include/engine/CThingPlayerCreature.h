@@ -242,6 +242,12 @@ public:
     // 0x012457FC (the CThing slot-20 override). Declaration only: an override adds no slot and no layout.
     virtual void WorldUpdateBulletTime();                                // 0x006A9510
 #endif // FABLE_RETAIL_CTHINGPLAYERCREATURE_WORLDUPDATEBULLETTIME
+#ifdef FABLE_RETAIL_CTHINGPLAYERCREATURE_GETTARGETPOSITION
+public:
+    // Opt-in (LF17, row 0x006A9520): Ego_r.pdb proc 8 of thing_player_creature.obj (40 bytes) / FableWin.pdb
+    // ?GetTargetPosition@CThingPlayerCreature@@QBE?AVC3DVector@@XZ (public, non-virtual). Declaration only: no layout change.
+    C3DVector GetTargetPosition() const;                                 // 0x006A9520
+#endif // FABLE_RETAIL_CTHINGPLAYERCREATURE_GETTARGETPOSITION
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(178, sizeof(CThingPlayerCreature)==0x208);

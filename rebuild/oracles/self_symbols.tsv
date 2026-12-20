@@ -7991,7 +7991,7 @@ address	symbol	status	leaf_given
 006a9180	?Init@CInputProcessControlSpirit@@UAEXXZ	RELOCATION_MATCH	Init
 006a91d0	?CInputProcessControlSpirit_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 006a92b0	??0CRecord_006a92b0@@QAE@JJJJE@Z	MATCH	??0CRecord_006a92b0@
-006a9520	?GetTargetPosition@CThingAICreature@@QBE?AVC3DVector@@XZ	RELOCATION_MATCH	GetTargetPosition
+006a9520	?GetTargetPosition@CThingPlayerCreature@@QBE?AVC3DVector@@XZ	RELOCATION_MATCH	?GetTargetPosition@CThingPlayerCreature@@QBE?AVC3DVector@@XZ
 006a9640	?GetCurrentRelativeMovementAngleXY@CThingPlayerCreature@@QAEMXZ	RELOCATION_MATCH	GetCurrentRelativeMovementAngleXY
 006a98c0	?DrawGetEditDrawInfo@CThingPlayerCreature@@UBE_NMPAVCEditEngineDrawInfo@@@Z	MATCH	?DrawGetEditDrawInfo@CThingPlayerCreature@@UBE_NMPAVCEditEngineDrawInfo@@@Z
 006a98d0	?M@C_006a98d0@@QAEKXZ	MATCH	Get_1e8

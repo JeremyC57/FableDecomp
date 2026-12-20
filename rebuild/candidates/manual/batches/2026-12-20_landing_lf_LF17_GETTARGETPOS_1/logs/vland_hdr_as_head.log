@@ -1,0 +1,6 @@
+addr       parity           behav  name
+006a9520   WARN STANDIN_LEAF ?GetTargetPosition@CThingPlayerCreature@@QBE?AVC3DVector@@XZ (catalog CThingAICreature::GetTargetPosition; names another function)
+006a9520   RELOCATION_MATCH PASS   GetTargetPosition
+
+WINS: 1
+  006a9520 RELOCATION_MATCH CThingAICreature::?GetTargetPosition@CThingPlayerCreature@@QBE?AVC3DVector@@XZ

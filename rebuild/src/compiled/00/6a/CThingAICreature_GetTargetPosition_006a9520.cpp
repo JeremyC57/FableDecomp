@@ -1,38 +1,40 @@
-// CThingAICreature::GetTargetPosition() -- the point others aim at: the creature's position raised by the height value of its physics component (+0x34)
-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
-// Retail: Fable.exe (TLC, VC7.1) @ 0x006A9520, 40 bytes. Callees: the thing's position accessor @ 0x006A4D00
-// Header: engine/CThingAICreature.h exists but names nothing at these offsets (all `_pad_*`, PDB offsets that
-// sit 0x30 above retail at the tail), so the class is modelled locally like the landed 0x00833BA0.
-// (returns a const C3DVector&; manifest label "CVertexBufferWin32::DoSizeof" is propagated).
-// Shape: wave-24o hidden-pointer C3DVector built field by field in a NAMED local and returned through a memberwise
-// user copy constructor: the three values stay on the x87 stack (x and y loaded first, then `height + z`) and
-// fold into `fxch st(2)` plus three `fstp` into the hidden result. PhysicsTC is CThing's retail +0x60.
-#include "engine/C3DVector.h"
+// CThingPlayerCreature::GetTargetPosition() -- the point others aim at: the hero's position raised by the radius of its physics component (+0x34)
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006A9520, 40 bytes. Callee: CThingPhysical::PeekPos() @ 0x006A4D00.
+// Identity (LF17, link-first group 1): this body and 0x0082FE60 are byte-identical and both landed as
+//   ?GetTargetPosition@CThingAICreature@@QBE?AVC3DVector@@XZ (one spelling at two addresses). Retail does not fold, so they are two
+//   functions. Ego_r.pdb has two 40-byte procs: CThingAICreature::GetTargetPosition (thing_ai_creature.obj proc 5, between
+//   WorldUpdateBulletTime and DrawIsDisplayingInformation) and CThingPlayerCreature::GetTargetPosition (thing_player_creature.obj proc 8, between
+//   CopyGameState / EditWorldUpdate and DrawUpdate / DrawIsDisplayingInformation / FeelsGravity); FableWin.pdb has both spellings too.
+//   0x006A9520 sits in the CThingPlayerCreature run (0x006A94B0 CopyGameState, 0x006A9550 DrawUpdate, 0x006A9560 DrawIsDisplayingInformation,
+//   0x006A9570 FeelsGravity, all agree_pdb), 0x0082FE60 in the CThingAICreature run (0x0082FD90 WorldUpdateBulletTime, 0x0082FE90
+//   DrawIsDisplayingInformation). So this address is CThingPlayerCreature's; 0x0082FE60 keeps the CThingAICreature spelling.
+// Shape: a hidden-pointer C3DVector built field by field in a named local (x and y loaded first, then `radius + z`, folded into
+//   `fxch st(2)` and three `fstp`). Moved off the row-local CThing / CThingAICreature model onto the shared headers.
+// Leaf: ?GetTargetPosition@CThingPlayerCreature@@QBE?AVC3DVector@@XZ
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE_GETTARGETPOSITION
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#include "fable_string.h"
+#include "engine/CThingPlayerCreature.h"
+#include "engine/CTCPhysicsBase.h"
 
-class CTCPhysicsBase { public:
-    unsigned char _pad00[0x34];
-    float         m_height;                          // +0x34
-};
-
-class CThingPhysical { public:  // retail: CThingPhysical derives from CThing; modelled as its base here (empty insertion, layout unchanged) so CThing-typed callers resolve the call
-    const C3DVector& PeekPos() const;            // 0x006A4D00
-};
-class CThing : public CThingPhysical { public:
-    void*           __vftable;                       // +0x00
-    unsigned char   _pad04[0x60 - 0x04];
-    CTCPhysicsBase* PhysicsTC;                       // +0x60 (PDB +0x70)
-};
-
-class CThingAICreature : public CThing { public:
-    C3DVector GetTargetPosition() const;
-};
-
-C3DVector CThingAICreature::GetTargetPosition() const
+C3DVector CThingPlayerCreature::GetTargetPosition() const
 {
     const C3DVector& position = PeekPos();
     C3DVector target;
     target.X = position.X;
     target.Y = position.Y;
-    target.Z = PhysicsTC->m_height + position.Z;
+    target.Z = PhysicsTC->GetRadius() + position.Z;
     return target;
 }

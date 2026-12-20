@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 1203 landed candidate objects
+orphan check: symbol cache 1203 hits, 0 compiled ($S/orphan_cache)
+  ?GetTargetPosition@CThingPlayerCreature@@QBE?AVC3DVector@@XZ: 0 landed objects define or reference it, 0 not cleared

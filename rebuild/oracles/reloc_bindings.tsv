@@ -46329,3 +46329,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ??1?$set@PAVCThing@@U?$less@PAVCThing@@@std@@V?$allocator@PAVCThing@@@3@@std@@QAE@XZ	0079f450	0079f450
 ??1?$_Rb_tree@JU?$pair@$$CBJVCEngineTextureDecal@@@std@@U?$_Select1st@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@@std@@QAE@XZ	0070af90	0070af90
 ??1?$map@JVCEngineTextureDecal@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@3@@std@@QAE@XZ	0070b0e0	0070b0e0
+?GetTargetPosition@CThingPlayerCreature@@QBE?AVC3DVector@@XZ	006a9520	006a9520

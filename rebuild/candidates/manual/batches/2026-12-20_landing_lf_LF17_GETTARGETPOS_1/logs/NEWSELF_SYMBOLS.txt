@@ -1,0 +1,1 @@
+?GetTargetPosition@CThingPlayerCreature@@QBE?AVC3DVector@@XZ
