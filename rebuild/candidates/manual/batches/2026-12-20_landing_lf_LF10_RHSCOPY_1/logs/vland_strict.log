@@ -1,0 +1,5 @@
+addr       parity           behav  name
+007bd2d1   RELOCATION_MATCH PASS   OnSubShotTrigger
+
+WINS: 1
+  007bd2d1 RELOCATION_MATCH NThingShot::CTCShotDefinitionThrow::?OnSubShotTrigger@CTCShotDefinitionThrow@NThingShot@@MAEXXZ

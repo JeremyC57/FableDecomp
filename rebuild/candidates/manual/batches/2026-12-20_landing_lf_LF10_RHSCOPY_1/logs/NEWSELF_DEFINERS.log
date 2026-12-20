@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 11502 landed candidate objects
+orphan check: symbol cache 11502 hits, 0 compiled ($S/orphan_cache)
+  ??0CRightHandedSet@@QAE@ABV0@@Z: 91 landed objects define or reference it, 91 not cleared

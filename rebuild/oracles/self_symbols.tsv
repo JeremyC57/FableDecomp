@@ -31666,3 +31666,4 @@ address	symbol	status	leaf_given
 00c43810	?ReleaseQueue@CCodaSource@@QAEXXZ	RELOCATION_MATCH	?ReleaseQueue@CCodaSource@@QAEXXZ
 00c43ec0	?CreateQueue@CCodaSource@@QAE_NIP6GXPAXPBU_CQUEUEDESC@@I@ZI@Z	RELOCATION_MATCH	?CreateQueue@CCodaSource@@QAE_NIP6GXPAXPBU_CQUEUEDESC@@I@ZI@Z
 00c43f80	?QueueBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@_J@Z	RELOCATION_MATCH	?QueueBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@_J@Z
+0049cf80	??0CRightHandedSet@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CRightHandedSet@@QAE@ABV0@@Z

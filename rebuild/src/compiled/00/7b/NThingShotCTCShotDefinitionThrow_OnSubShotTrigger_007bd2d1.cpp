@@ -41,6 +41,7 @@
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_CRIGHTHANDEDSET
+#define FABLE_RETAIL_CRIGHTHANDEDSET_CALLED_COPY       // R4b (kit LF10_RHSCOPY_1): the copy constructor declared, not emitted: retail calls the home 0x0049CF80 (0x007BD3EC); this unit's frame-pointer copy differed (46 v 43 bytes)
 #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
 #define FABLE_RETAIL_CTCPHYSICSBASE
 #define FABLE_RETAIL_CMAINGAMECOMPONENT

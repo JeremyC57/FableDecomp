@@ -1,6 +1,6 @@
 // Behaviour test for 0x007BD2D1 NThingShot::CTCShotDefinitionThrow::OnSubShotTrigger (links the REAL row object: the row body plus the
-// TU COMDATs it carries: CDefinitionManager::GetDef<CThingShotDef> with its expanded SetDynamicCast / Release, and CRightHandedSet's
-// compiler-generated copy constructor, so the copy handed to Create is the real one).
+// TU COMDATs it carries: CDefinitionManager::GetDef<CThingShotDef> with its expanded SetDynamicCast / Release). CRightHandedSet's copy
+// constructor is the out-of-line home 0x0049CF80 (kit LF10_RHSCOPY_1: the row declares it), modelled by a memberwise-copy stub.
 // Fixtures (native layout): the shot TC (0x9C: vptr, ParentThing +4, PShooter +0x28 / PWeapon +0x30 intelligent pointers, PShotDef +0x38,
 // PShotAbilityDef +0x3C, AccuracyPercentage +0x40, DamageMultiplier +0x44, ShotBuildupTime +0x48); CThingShotDef (pointee vptr +0 with
 // Delete in slot 1, IVRefCount +4, ShotDefinitionClassName +0x60, ObjectDef +0x7C, NumSubShots +0x98, SubShotType +0x9C,
@@ -31,6 +31,7 @@ static long __stdcall Crash(void* x) { unsigned long* rec = *(unsigned long**)x;
 #pragma comment(linker, "/alternatename:??BCDefString@@QBE?AVCCharString@@XZ=@StubConv@12")
 #pragma comment(linker, "/alternatename:?GetDefClassTypeNameFromGlobalIndex@CDefinitionManager@@QBE?AVCDefString@@J@Z=@StubClassName@16")
 #pragma comment(linker, "/alternatename:?PeekDefinitionManager@CMainGameComponent@@QBEABVCGameDefinitionManager@@XZ=@StubPeekDM@8")
+#pragma comment(linker, "/alternatename:??0CRightHandedSet@@QAE@ABV0@@Z=@StubRHSCopy@12")
 
 static int g_fail = 0, g_run = 0;
 static void Check(bool ok, int line) { if (!ok) { g_fail = 1; printf("check failed at line %d (run %d)\n", line, g_run); } }
@@ -111,6 +112,7 @@ extern "C" Str* __fastcall StubConv(long* self, void*, Str* ret)
 extern "C" long* __fastcall StubClassName(void* self, void*, long* ret, long index) { CHECK(self == &g_dm && index == g_sub.objectDef); *ret = 555; return ret; }
 extern "C" void* __fastcall StubPeekDM(void* self, void*) { CHECK(self == g_mgc); return &g_dm; }
 extern "C" const RHS* __fastcall StubGetRHSet(Physics* self, void*) { CHECK(self == g_parent.phys); return &g_rhs; }
+extern "C" RHS* __fastcall StubRHSCopy(RHS* self, void*, const RHS* other) { self->up = other->up; self->fwd = other->fwd; return self; }   // the home 0x0049CF80: Up, then Forward
 extern "C" void __fastcall StubDelete(Pointee* self, void*) { g_deletes++; }
 extern "C" void __fastcall CallRow(Shot* self, void*);
 

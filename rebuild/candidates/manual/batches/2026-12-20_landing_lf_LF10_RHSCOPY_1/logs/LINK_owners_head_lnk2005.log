@@ -1,0 +1,1 @@
+007bd2d1.obj : error LNK2005: "public: __thiscall CRightHandedSet::CRightHandedSet(class CRightHandedSet const &)" (??0CRightHandedSet@@QAE@ABV0@@Z) already defined in 0049cf80.obj

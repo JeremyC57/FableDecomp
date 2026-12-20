@@ -18,7 +18,9 @@ class CRightHandedSet { protected: C3DVector Up,Forward; public: const C3DVector
     // FableWin 018C4620 constructs Up, then Forward, from the same two source members.
     CRightHandedSet(const CRightHandedSet& other) : Up(other.Up), Forward(other.Forward) {}
 #endif
-#if (defined(FABLE_RETAIL_ACTION_EVENT_SHOT_PASS30) || defined(FABLE_RETAIL_ACTION_EVENT_PARTICLE_PASS32)) && !defined(FABLE_RETAIL_PREDICTIVE_RHS_COPY_PASS26)
+// LF10 opt-in FABLE_RETAIL_CRIGHTHANDEDSET_CALLED_COPY (kit LF10_RHSCOPY_1, R4b, row 0x007BD2D1): retail calls the copy constructor out of line
+// (0x0049CF80, the pick-any home); a size / frame-pointer unit that would emit a differing compiler-generated copy declares it instead.
+#if (defined(FABLE_RETAIL_ACTION_EVENT_SHOT_PASS30) || defined(FABLE_RETAIL_ACTION_EVENT_PARTICLE_PASS32) || defined(FABLE_RETAIL_CRIGHTHANDEDSET_CALLED_COPY)) && !defined(FABLE_RETAIL_PREDICTIVE_RHS_COPY_PASS26)
     CRightHandedSet(const CRightHandedSet&);    // 0x0049CF80
 #endif
     const C3DVector& GetUp() const { return Up; }

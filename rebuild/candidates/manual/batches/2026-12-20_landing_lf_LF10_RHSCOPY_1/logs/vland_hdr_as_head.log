@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0049cf80   MATCH            PASS   CRightHandedSet
+
+WINS: 1
+  0049cf80 MATCH CRightHandedSet::??0CRightHandedSet@@QAE@ABV0@@Z
