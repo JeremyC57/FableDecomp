@@ -143,3 +143,20 @@ addr	status	kit_or_reason
 00b83580	kit	B_CPTRHELP_1 (k65)
 00b82ec0	kit	B_CPTRHELP_1 (k65)
 00b81e20	kit	B_CPTRHELP_1 (k65)
+00a6b0e0	kit	B_CIVCPHELP_1
+00a6b340	kit	B_CIVCPHELP_1
+00a957c0	kit	B_CIVCPHELP_1
+00a6b700	kit	B_CIVCPHELP_1 (renamed; still split via 0x00A6BFC0 V__false_type class model)
+00a95a70	kit	B_VERTEXVEC_1
+00a97040	kit	B_VERTEXVEC_1 (copy row)
+009f64a0	kit	B_STDHELP_2
+00a48670	kit	B_STDHELP_2
+00afe530	kit	B_STDHELP_2
+00bcd850	held	pk_all NEQ CArray<C3DVector>::operator= @0075b8d0 debt
+00bcd950	held	same as 00bcd850
+00a31ec0	kit	B_MESHHELP_1
+00a31f20	kit	B_MESHHELP_1
+00a32fb0	kit	B_MESHHELP_1
+00a6ee30	kit	B_MESHHELP_1
+00a6fe70	kit	B_MESHHELP_1
+00a3fcd0	kit	B_MESHHELP_1
