@@ -3532,7 +3532,6 @@ __imp__SystemTimeToFileTime@8	0143fd4c	009e9d40
 ??_7CGenericVar@@6B@	0129c3e4	009ea230
 ??_7CConsoleCommandLine@@6B@	0129c400	009ea2b0
 ?RevertToUserEntry@CConsole@@AAEXXZ	009ea660	009ea9e0
-?Erase@CRetailTree_erase009ef6e0@@QAEXPAUnode@1@@Z	009ef6e0	009eff10
 _atexit	004012bc	009f0240
 ?Erase@CRetailTree_erase009f0d40@@QAEXPAUnode@1@@Z	009f0d40	009f1130
 ?Erase@CNameToHandleMap@@QAEXPAUCSectionMapNode@@@Z	00579435	009f1560
@@ -46287,3 +46286,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ??1?$map@DVCCharString@@U?$less@D@std@@V?$allocator@U?$pair@$$CBDVCCharString@@@std@@@3@@std@@QAE@XZ	009ef8b0	009ef8b0
 ??1?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAE@XZ	00ad2f60	00ad2f60
 ??1?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAE@XZ	00ad39a0	00ad39a0
+??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@@std@@QAE@XZ	009eff10	009eff10
+??1?$map@VCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@4@@std@@QAE@XZ	009effa0	009effa0

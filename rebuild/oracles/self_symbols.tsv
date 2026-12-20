@@ -17913,8 +17913,8 @@ address	symbol	status	leaf_given
 009efa50	?_M_insert_overflow@?$vector@UElement@N009efa50@@@N009efa50@@QAEXPAUElement@2@ABU32@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	_M_insert_overflow
 009efdb0	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
 009efeb0	?CallCommandFunction@?$CConsoleCommand@VCConsole@@@@UBEXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	MATCH	?CallCommandFunction@?$CConsoleCommand@VCConsole@@@@UBEXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
-009eff10	??1CRetailTree_erase009ef6e0@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase009ef6e0@
-009effa0	??1CRetailTree_erase009ef6e0@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase009ef6e0@
+009eff10	??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@@std@@QAE@XZ
+009effa0	??1?$map@VCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@4@@std@@QAE@XZ	RELOCATION_MATCH	??1?$map@VCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@4@@std@@QAE@XZ
 009efff0	?ScalarDeletingDestructor@CConsoleCommand@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 009f0040	?CConsole_scalar_deleting_destructor@@YIPAXPAVCConsole@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 009f0240	?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z	RELOCATION_MATCH	?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z
