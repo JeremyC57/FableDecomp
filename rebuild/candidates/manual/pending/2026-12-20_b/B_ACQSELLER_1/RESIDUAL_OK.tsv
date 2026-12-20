@@ -1,0 +1,2 @@
+symbol	reason
+?AddToCreatureInteraction@CThingCreatureBase@@QAEXABUCCountedPointerCreatureInteraction@@@Z	respell_batch: the text census greps `CThingCreatureBase::AddToCreatureInteraction`, which also matches 2 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00662550
