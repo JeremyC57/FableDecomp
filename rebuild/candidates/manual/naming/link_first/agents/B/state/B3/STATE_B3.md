@@ -111,3 +111,35 @@ Re-check at HEAD 0da6dfa284: 85 rows -> 4 agree_pdb (done earlier), 29 already i
   CCountedPointer, same-TU strong reserve body): full binder port needed. Not started.
 - B3d stopping (context). W clean. INFLIGHT (cleaned: committed k12/k14 addrs removed) holds held k10 + k13 addrs + k15 (009d3a20 009d1bb0 009d1d40 009d2450 009d23f0)
   + k16 (009b6ad0 009b3c00 009b5af0 009b3800 009b7dd0).
+
+## B3e (from ~19:15Z)
+- Held checks at a0c9449aa1: B_WAITMSG_2 not in SHIPPED.tsv; TRACKROUGH headers not on the tip (k13, k10, 0x00978250 still held).
+- k18 B_SUBDEFRESERVE_1 (0x009B4D80 family): binder 0x009B79B0 ported (k18/e1.cpp shape) + selves 0x009B5310 (PBU->PAU), 0x009B1620 / 0x009B18E0
+  (SElement12 -> std::__copy / __copy_backward<pair<ulong,CSubDefInfo>*,..,int>), 0x009B5F30 (-> PDB CArray<pair<..>>::DeallocateMemory), 0x009B79B0 self
+  V->U (PDB). New fable_containers.h opt-ins: STLP_VECTOR_RANGE_INSERT_POINTER_RANGE (nested in RANGE_INSERT), STLP_VECTOR_ALLOCATE_COPY_OUTOFLINE_BODY.
+  All RELOCATION_MATCH/MATCH, pk_all NEQ 0, pa 0 differ. Moves 5 (4d80 fixable->pdb, 5310 unk->descriptive, 5f30 unk->pdb, 2550 unk->std,
+  79b0 unk->fixable). 1620/18e0 stay split (binders 0x009B0170 CSubDefPair, 0x009B4650 SValue8 stand-ins). INFLIGHT adds 009b4d80 009b79b0 009b5310
+  009b5f30 009b1620 009b18e0 009b2550. Gate started 19:37Z.
+- 0x00BEEB80 scouting: binder 0x00BECBA0 self should be PDB ?InitialiseCompositeSurfaces@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$vector@VCEngineTextureMorph@@...
+  (Ego_r 0x00AA4D20, FableWin 0x02EE4220); body = new CVectorMap<long,CCompositeSurfaceInfo> reserve(size) / per morph Find in CompositeSurfaces,
+  copy info or ResourceBank->InitialiseCompositeSurface(&info) / info.GetCurrentMorph()=morph / Insert(key,info) / Update() / swap. Headers exist:
+  CEngineInternalPrimitiveMorphInfo.h (PASS22_STATIC_MESH_RENDER variant has CVectorMap<long,CCompositeSurfaceInfo>), CCompositeSurfaceInfo.h
+  (MORPH_PASS26 GetCurrentMorph), sibling row 0x00BECDE0 InitialiseTextureDecals define set. Callee rows are ALL local models with stand-in
+  spellings (LowerBound 0x00BED2A0 spelled CSkeletalMorph!, _M_insert_overflow 0x00BEEF90, sort 0x00BEF5C0, _Destroy_range 0x00BA9FD0, reserve 0x00BEEB80)
+  -> a port makes the binder emit pick-any copies of all of them: expect a multi-row unit (like k18).
+- k18 B_SUBDEFRESERVE_1 PASS (built a0c9449aa1, gated 0f2a441ecb, stale 0), handed back REVIEW. 4b: 25125 includers, 2 differ (kit rows only); 6b 8 identical
+  copies; LNK2005 gained 0. INFLIGHT keeps its 7 addrs until main collects.
+- Held checks at 0f2a441ecb: B_WAITMSG_2 not in SHIPPED.tsv; TRACKROUGH headers absent (k13, k10, 0x00978250 still held). ANSWERS.md: nothing new.
+- 0x00BEEB80 more scouting (NOT started, nothing in INFLIGHT): the binder's callee 0x00B2C460 is via g_pEngineSurfaceCompositionManager (0x01436EAC,
+  CEngineSurfaceCompositionManager*), PDB ?AddSurface@CEngineSurfaceCompositionManager@@QAEXAAVCCompositeSurfaceInfo@@@Z, but that self is spelled with a
+  stand-in class `CEngineSurfaceCompositionManager_Methods` (split_unknown) -> the unit must respell 0x00B2C460 (+ its HEAD-spelling binders) too, and
+  the binder's pick-any copies (reserve 0x00BEEB80 /Gr, _M_insert_overflow 0x00BEEF90, sort 0x00BEF5C0, LowerBound 0x00BED2A0 [spelled CSkeletalMorph],
+  __uninitialized_copy 0x00BEDB60, _Destroy_range/__destroy_aux 0x00BA9FD0) must equal retail or those rows get respelt/ported in the same kit.
+  Retail 0x00BECBA0 body: reserve on a stack CVectorMap, per element Find (out-of-line LowerBound + inline end/key test), CCompositeSurfaceInfo copy
+  (vtable 0x012A8154, count inc), AddSurface on miss, morph assignment into Cache+0x20 (vector operator= 0x006CADE0), push_back/_M_insert_overflow(1,true),
+  Dirty=1; after the loop Update() (fastcall sort ecx/edx + comparator byte), then swap + temp dtor folded. Needs a header decl opt-in for
+  InitialiseCompositeSurfaces in CEngineInternalPrimitiveMorphInfo.h (PASS22 branch) and AddSurface in CEngineSurfaceCompositionManager.h.
+- B3e stopping (context). W clean at 0f2a441ecb (gate reset).
+- Next for a successor: 0x00BEEB80 unit above; then 0x009B79B0's caller 0x009AE5F0 (CDefinitionManager::RemoveUnusedMemory, local CArray<SSubDefEntry>)
+  to clear 0x009B79B0; 0x009B0170 RemoveSubDef (local CSubDefPair __copy) to clear 0x009B1620; 0x009B4650 __linear_insert (pair<ulong,SValue8> = the
+  CSubDefInfo pair; also 0x009B2CB0 __unguarded_insertion_sort_aux) to clear 0x009B18E0; then the alias families listed under "Deferred".

@@ -1,0 +1,6 @@
+old_symbol	target
+?Copy_SElement12_009b1620@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	009b1620
+?CopyBackward_SElement12_009b18e0@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	009b18e0
+??$_M_range_insert@PBU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@1@PBU21@1ABUforward_iterator_tag@1@@Z	009b5310
+?DeallocateMemory@?$CArray@USElement12@@@@QAEXXZ	009b5f30
+?DeallocateUnusedMemory@?$CArray@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAEXXZ	009b79b0
