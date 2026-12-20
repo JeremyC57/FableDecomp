@@ -1,0 +1,5 @@
+old_symbol	target
+??$__uninitialized_copy@PAV?$CCountedPointer@VCUnprovenPointee_00a8ddc0@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCUnprovenPointee_00a8ddc0@@@@PAV1@00ABU__false_type@0@@Z	00a8d580
+?UninitFillN_CPairCountedRef8_00a8d5c0@@YIPAUCPairCountedRef8@@PAU1@KABU1@UCRetailAllocator@@@Z	00a8d5c0
+?DestroyRange_CountedPointer_00a8db30@@YIXPAUCCountedPointer@@0UCRetailAllocator@@@Z	00a8db30
+?_M_insert_overflow@?$vector@V?$CCountedPointer@VCUnprovenPointee_00a8ddc0@@@@V?$allocator@V?$CCountedPointer@VCUnprovenPointee_00a8ddc0@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCUnprovenPointee_00a8ddc0@@@@ABV3@ABU__false_type@2@I_N@Z	00a8ddc0
