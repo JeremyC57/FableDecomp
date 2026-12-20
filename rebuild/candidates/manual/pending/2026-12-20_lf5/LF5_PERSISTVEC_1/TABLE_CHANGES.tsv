@@ -1,0 +1,22 @@
+action	symbol	target	witness	note
+delete	?TransferIn@?$CPersistTraits@UCUIRegionInfo@@@@QAEXPAVCPersistContext@@PAVCStringParser@@PAUCUIRegionInfo@@@Z	00615e70	00615e10	respell_batch LF5_PERSISTVEC_1: every binder of this spelling is respelt (00615e10)
+delete	?TransferOut@?$CPersistTraits@UCUIRegionInfo@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAUCUIRegionInfo@@@Z	00614290	00614230	respell_batch LF5_PERSISTVEC_1: every binder of this spelling is respelt (00614230)
+add	?TransferOut@?$CPersistContext_TransferableVector@VCActionInputControl@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	0040f9d0	0040f9d0	respell_batch LF5_PERSISTVEC_1: the PDB spelling, bound by 0040f9d0
+add	?TransferIn@?$CPersistContext_TransferableVector@VCActionInputControl@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	00411250	00411250	respell_batch LF5_PERSISTVEC_1: the PDB spelling, bound by 00411250
+add	?Size@?$CPersistContext_TransferableVector@VCCharString@@@@EAEJXZ	0049b060	0049b060	respell_batch LF5_PERSISTVEC_1: the PDB spelling, bound by 0049b060
+add	?TransferIn@?$CPersistContext_TransferableVector@VCCharString@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	0049b070	0049b070	respell_batch LF5_PERSISTVEC_1: the PDB spelling, bound by 0049b070
+add	?TransferOut@?$CPersistContext_TransferableVector@VCCharString@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	0049b0b0	0049b0b0	respell_batch LF5_PERSISTVEC_1: the PDB spelling, bound by 0049b0b0
+add	?TransferOut@?$CPersistContext_TransferableComponent@N@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	004aa410	004aa410	respell_batch LF5_PERSISTVEC_1: the PDB spelling, bound by 004aa410
+add	?TransferOut@?$CPersistContext_TransferableComponent@F@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	004cbd30	004cbd30	respell_batch LF5_PERSISTVEC_1: the PDB spelling, bound by 004cbd30
+add	?Size@?$CPersistContext_TransferableVector@H@@EAEJXZ	00566320	00566320	respell_batch LF5_PERSISTVEC_1: the PDB spelling, bound by 00566320
+add	?TransferOut@?$CPersistContext_TransferableVector@VCUIRegionInfo@CTCInventoryMap@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	00614230	00614230	respell_batch LF5_PERSISTVEC_1: the PDB spelling, bound by 00614230
+add	?TransferOut@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCUIRegionInfo@CTCInventoryMap@@@Z	00614290	00614230	respell_batch LF5_PERSISTVEC_1: the PDB spelling, bound by 00614230
+add	?Size@?$CPersistContext_TransferableVector@_K@@EAEJXZ	00614420	00614420	respell_batch LF5_PERSISTVEC_1: the PDB spelling, bound by 00614420
+add	?TransferIn@?$CPersistContext_TransferableVector@_K@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	00614430	00614430	respell_batch LF5_PERSISTVEC_1: the PDB spelling, bound by 00614430
+add	?TransferOut@?$CPersistContext_TransferableVector@_K@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	00614450	00614450	respell_batch LF5_PERSISTVEC_1: the PDB spelling, bound by 00614450
+add	?Size@?$CPersistContext_TransferableVector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@EAEJXZ	006144b0	006144b0	respell_batch LF5_PERSISTVEC_1: the PDB spelling, bound by 006144b0
+add	?TransferIn@?$CPersistContext_TransferableVector@VCUIRegionInfo@CTCInventoryMap@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	00615e10	00615e10	respell_batch LF5_PERSISTVEC_1: the PDB spelling, bound by 00615e10
+add	?TransferIn@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCUIRegionInfo@CTCInventoryMap@@@Z	00615e70	00615e10	respell_batch LF5_PERSISTVEC_1: the PDB spelling, bound by 00615e10
+add	?Size@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEJXZ	0074cd90	0074cd90	respell_batch LF5_PERSISTVEC_1: the PDB spelling, bound by 0074cd90
+add	?Size@?$CPersistContext_TransferableVector@VCCrimeWaitingForBribe@@@@EAEJXZ	007b4010	007b4010	respell_batch LF5_PERSISTVEC_1: the PDB spelling, bound by 007b4010
+add	?TransferOut@?$CPersistContext_TransferableComponent@W4ECrimeSeverity@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	007b41a0	007b41a0	respell_batch LF5_PERSISTVEC_1: the PDB spelling, bound by 007b41a0
