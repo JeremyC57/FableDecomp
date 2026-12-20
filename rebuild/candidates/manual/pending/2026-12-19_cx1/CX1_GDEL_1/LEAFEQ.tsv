@@ -1,0 +1,5 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c0eef0	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCDriver@@QAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c1e260@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CDriver@@QAE@XZ
+00c13600	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCPooledResource@@QAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c26550@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CPooledResource@@QAE@XZ
+00c36b70	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCRegionSnapshot@@QAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c463a0@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CRegionSnapshot@@QAE@XZ
+00c48750	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCPKDecompressedStream@@QAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c62750@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CPKDecompressedStream@@QAE@XZ
