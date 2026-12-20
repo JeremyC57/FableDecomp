@@ -1539,3 +1539,8 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   moves only when a relocation witnesses the new address, else it is deleted; references to the old spelling are listed by symbol, not only
   by address. "0 callers" does not prove retail inlined a body (an expanded strong same-unit function looks the same without /OPT:REF):
   without a header line record the inline-home form is marked scaffolding.
+- **CODAALLOC_1 merges into CODASALVT_1 (coordinator, CX1j gate-4 stop).** Slot 2's body calls the exact SDK ?AllocateHw2DVoice@CSalContext,
+  whose address 0x00C4D440 still carries another label, so strict leaf (reloc_identity RELOC_NAME) refuses it. Rather than relabel an address
+  ahead of its self respell, the five allocators (0x00C4D240, 0x00C4D440, 0x00C4D4B0, 0x00C4D520, 0x00C4D5F0) join CX1_CODASALVT_1 (23 rows);
+  the slot-2 LEFT line and the CODAALLOC_1 name retire. The exact-binder closure is rerun over every respelled self at the gate HEAD. Order:
+  CODASALVT (with ALLOC), CODASNP, CODAREL.
