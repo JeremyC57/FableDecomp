@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+00af3f30	?CParticleSystem_GetNoActiveDecals@@YIJPAUCParticleSystem@@@Z	?GetNoActiveParticles@CParticleSystem@NParticleEngine@@QBEJXZ
+00af3f70	?CParticleSystem_GetNoActiveDecals@@YIJPAUCParticleSystem@@@Z	?GetNoActiveDecals@CParticleSystem@NParticleEngine@@QBEJXZ
