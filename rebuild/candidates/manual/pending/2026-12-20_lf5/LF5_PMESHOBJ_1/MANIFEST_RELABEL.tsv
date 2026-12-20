@@ -1,0 +1,3 @@
+address	module	name	manifest_name_now	manifest_module_now
+00a11750	CPhysicsMeshObject	GetNoHelperPoints	sub_00a11750	_global
+00a11800	CPhysicsMeshObject	GetNoDummyObjects	sub_00a11800	_global

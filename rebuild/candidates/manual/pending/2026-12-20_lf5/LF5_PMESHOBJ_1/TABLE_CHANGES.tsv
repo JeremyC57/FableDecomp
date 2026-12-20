@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+delete	?Run_00a6c5a0@Sub@@QAEXXZ	00a6c5a0	00a11750	respell_batch LF5_PMESHOBJ_1: every binder of this spelling is respelt (00a11750)
+delete	?Run_00a6c5f0@Sub@@QAEXXZ	00a6c5f0	00a11800	respell_batch LF5_PMESHOBJ_1: every binder of this spelling is respelt (00a11800)
+add	?GetNoHelperPoints@CPhysicsMeshObject@@QBEJABVCCharString@@@Z	00a11750	00a11750	respell_batch LF5_PMESHOBJ_1: the PDB spelling, bound by 00a11750
+add	?GetNoHelperPoints@CPhysicsMesh@@QBEJABVCCharString@@@Z	00a6c5a0	00a11750	respell_batch LF5_PMESHOBJ_1: the PDB spelling, bound by 00a11750
+add	?GetNoDummyObjects@CPhysicsMeshObject@@QBEJABVCCharString@@@Z	00a11800	00a11800	respell_batch LF5_PMESHOBJ_1: the PDB spelling, bound by 00a11800
+add	?GetNoDummyObjects@CPhysicsMesh@@QBEJABVCCharString@@@Z	00a6c5f0	00a11800	respell_batch LF5_PMESHOBJ_1: the PDB spelling, bound by 00a11800
