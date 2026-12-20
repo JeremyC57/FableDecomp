@@ -1,0 +1,5 @@
+old	new	address	note
+?Compare_00411570@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z	009c7ef0	the call / reference to 0x00411570 (respell_batch)
+?Compare_00411570@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z	009e50c0	the call / reference to 0x00411570 (respell_batch)
+?Compare_00411570@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z	00aee180	the call / reference to 0x00411570 (respell_batch)
+?Compare_00411570@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z	00aee1e0	the call / reference to 0x00411570 (respell_batch)

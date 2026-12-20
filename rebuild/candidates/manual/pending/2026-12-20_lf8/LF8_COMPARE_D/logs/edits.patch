@@ -1,0 +1,497 @@
+diff --git a/rebuild/src/compiled/00/cb/global_CSFindThing_00cbf9de.cpp b/rebuild/src/compiled/00/cb/global_CSFindThing_00cbf9de.cpp
+index bfeca234fe..854044a256 100644
+--- a/rebuild/src/compiled/00/cb/global_CSFindThing_00cbf9de.cpp
++++ b/rebuild/src/compiled/00/cb/global_CSFindThing_00cbf9de.cpp
+@@ -27,50 +27,19 @@
+ //   `xor esi,esi` that retail threads away. The two by-value thing sources share the frame temporary and one
+ //   assignment + destructor tail; no NRVO, the local is copied into the hidden result and destroyed.
+ #include <string.h>
+-#pragma auto_inline(off)
+-long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570 (the landed body)
+-{
+-    for (;;) {
+-        char ca = *a;
+-        if (ca == 0 && *b == 0)
+-            return 0;
+-        char cb = *b;
+-        if (ca < cb)
+-            return -1;
+-        if (ca > cb)
+-            return 1;
+-        ++a;
+-        ++b;
+-    }
+-}
+-#pragma auto_inline(on)
++// LF8 (link-first, Compare_00411570 family D, size-TU pilot): the local CBasicString / CCharStringData / CCharString model and the made-up same-TU strong stand-in
++//   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the comparison calls
++//   ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY (the 0x00D21B40 form) as a pick-any copy identical to the home.
++//   The text equality uses the existing forced-inline CBasicString<char>::operator==(const char*) (FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO
++//   with FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27, the 0x00E4FB8F form). The object's pick-any copies of Compare and of
++//   ??8?$CBasicString@D@@QBE_NPBD@Z (0x004115A0) are comdat_cmp IDENTICAL to their homes (see the size-TU note at the end).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
++#define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO
++#define FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
++#include "fable_string.h"
+ 
+-#pragma pack(push, 1)
+-struct CBasicStringChar {                       // CBasicString<char>, 13 bytes
+-    char*         PData;                        // +0x00
+-    unsigned long StringLength;                 // +0x04
+-    unsigned long DataLength : 31;              // +0x08
+-    bool          UseFastExtend : 1;            // +0x0c
+-    FABLE_FORCEINLINE bool operator==(const char* text) const { return Compare_00411570(PData, text) ? false : true; }
+-};
+-class CCharStringData { public:                        // 17 bytes
+-    CBasicStringChar Data;                      // +0x00
+-    long             NoRefs;                    // +0x0d
+-};
+-#pragma pack(pop)
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;
+-    FABLE_FORCEINLINE bool operator==(const char* text) const
+-    {
+-        if (PStringData == 0) {
+-            if (strcmp(text, "") == 0)
+-                return true;
+-            return false;
+-        }
+-        return PStringData->Data == text;
+-    }
+-};
+ #include "engine/CCountedPointer.h"                     // CCountedPointer<T> for CScriptThing::PImp (header contract)
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CScriptThing.h"                         // : CBaseClass, vtable 0x01238C8C; virtual ~CScriptThing 0x004AA840
+@@ -160,4 +129,11 @@ CScriptThing __fastcall CSFindThing(const CCharString& name, CActorMap& actors)
+             thing = pDSTGame->GetThingWithScriptName(name);
+     }
+     return thing;
+-}
+\ No newline at end of file
++}
++
++// LF8 size-TU pilot (coordinator ruling 2026-12-20, one row): scaffolding, not retail text. VC7.1 compiles a TU's implicit template
++// instantiations in the optimize state in force at the END of the TU, so under the row-head `#pragma optimize("s", on)` the pick-any
++// copies of CBasicString<char>::Compare (0x00411570) and operator==(const char*) (0x004115A0) came out size-built and differed from their
++// homes (37 v 40 and 22 v 88 bytes). Restoring the command-line state here leaves the leaf at /Os (non-template functions take the state
++// at their definition) and builds those copies as their homes are built.
++#pragma optimize("", on)
+diff --git a/rebuild/src/compiled/00/e3/NScriptCVAmbushScamScript_WatchForExpressions_00e32080.cpp b/rebuild/src/compiled/00/e3/NScriptCVAmbushScamScript_WatchForExpressions_00e32080.cpp
+index 5518979a40..d8ecc8b51d 100644
+--- a/rebuild/src/compiled/00/e3/NScriptCVAmbushScamScript_WatchForExpressions_00e32080.cpp
++++ b/rebuild/src/compiled/00/e3/NScriptCVAmbushScamScript_WatchForExpressions_00e32080.cpp
+@@ -17,52 +17,19 @@
+ //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
+ #include "fable_compiler.h"
+ #include <string.h>
+-#pragma auto_inline(off)
+-long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570 (same-TU stand-in of the landed body)
+-{
+-    for (;;) {
+-        char ca = *a;
+-        if (ca == 0 && *b == 0)
+-            return 0;
+-        char cb = *b;
+-        if (ca < cb)
+-            return -1;
+-        if (ca > cb)
+-            return 1;
+-        ++a;
+-        ++b;
+-    }
+-}
+-#pragma auto_inline(on)
++// LF8 (link-first, Compare_00411570 family D): the local CBasicString / CCharStringData / CCharString model and the made-up same-TU strong stand-in
++//   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the comparison calls
++//   ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY (the 0x00D21B40 form) as a pick-any copy identical to the home.
++//   The text equality uses the existing forced-inline CBasicString<char>::operator==(const char*) (FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO
++//   with FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27, the 0x00E4FB8F form): the plain inline body is called out of line here, where
++//   retail expands it (`call Compare ; neg ; sbb ; inc`). The object's pick-any copies of Compare and of ??8?$CBasicString@D@@QBE_NPBD@Z
++//   (0x004115A0) are comdat_cmp IDENTICAL to their homes.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
++#define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO
++#define FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27
++#include "fable_string.h"
+ 
+-#pragma pack(push, 1)
+-struct CBasicStringChar {                       // CBasicString<char>, 13 bytes
+-    char*         PData;                        // +0x00
+-    unsigned long StringLength;                 // +0x04
+-    unsigned long DataLength : 31;              // +0x08
+-    bool          UseFastExtend : 1;            // +0x0c
+-    bool operator==(const char* text) const { return Compare_00411570(PData, text) ? false : true; }
+-};
+-class CCharStringData { public:                        // 17 bytes
+-    CBasicStringChar Data;                      // +0x00
+-    long             NoRefs;                    // +0x0d
+-};
+-#pragma pack(pop)
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-    CCharString();                                          // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);        // 0x0099EBF0
+-    ~CCharString();                                         // 0x0099EAE0
+-    bool operator==(const char* text) const
+-    {
+-        if (PStringData == 0) {
+-            if (strcmp(text, "") == 0)
+-                return true;
+-            return false;
+-        }
+-        return PStringData->Data == text;
+-    }
+-};
+ void operator delete(void* p);                           // 0x00BFE9BC (MSVCR71)
+ 
+ #include "engine/CCountedPointer.h"
+diff --git a/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScriptCHenchmanComment_Main_00e5f2b0.cpp b/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScriptCHenchmanComment_Main_00e5f2b0.cpp
+index 4e319d71b3..2297d4feb3 100644
+--- a/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScriptCHenchmanComment_Main_00e5f2b0.cpp
++++ b/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScriptCHenchmanComment_Main_00e5f2b0.cpp
+@@ -57,51 +57,19 @@ class CIsThingAlive:public CPredicateBase { public:
+ };
+ }
+ #include <string.h>
+-#pragma auto_inline(off)
+-long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570 (the landed body)
+-{
+- for (;;) {
+-  char ca = *a;
+-  if (ca == 0 && *b == 0)
+-   return 0;
+-  char cb = *b;
+-  if (ca < cb)
+-   return -1;
+-  if (ca > cb)
+-   return 1;
+-  ++a;
+-  ++b;
+- }
+-}
+-#pragma auto_inline(on)
+-#pragma pack(push, 1)
+-struct CBasicStringChar {                            // CBasicString<char>, 13 bytes
+- char*         PData;                                // +0x00
+- unsigned long StringLength;                         // +0x04
+- unsigned long DataLength : 31;                      // +0x08
+- bool          UseFastExtend : 1;                    // +0x0c
+- bool operator==(const char* text) const { return Compare_00411570(PData, text) ? false : true; }
+-};
+-class CCharStringData { public:                             // 17 bytes
+- CBasicStringChar Data;                              // +0x00
+- long             NoRefs;                            // +0x0d
+-};
+-#pragma pack(pop)
+-class CCharString { public:
+- CCharStringData* PStringData;
+- CCharString(const char* text, long length = -1);   // 0x0099EBF0
+- CCharString(const CCharString& other);             // 0x0099EC30
+- ~CCharString();                                    // 0x0099EAE0
+- FABLE_FORCEINLINE bool operator==(const char* text) const
+- {
+-  if (PStringData == 0) {
+-   if (strcmp(text, "") == 0)
+-    return true;
+-   return false;
+-  }
+-  return PStringData->Data == text;
+- }
+-};
++// LF8 (link-first, Compare_00411570 family D): the local CBasicString / CCharStringData / CCharString model and the made-up same-TU strong stand-in
++//   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the comparison calls
++//   ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY (the 0x00D21B40 form) as a pick-any copy identical to the home.
++//   The text equality uses the existing forced-inline CBasicString<char>::operator==(const char*) (FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO
++//   with FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27, the 0x00E4FB8F form): the plain inline body is called out of line here, where
++//   retail expands it (`call Compare ; neg ; sbb ; inc`). The object's pick-any copies of Compare and of ??8?$CBasicString@D@@QBE_NPBD@Z
++//   (0x004115A0) are comdat_cmp IDENTICAL to their homes.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
++#define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO
++#define FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
++#include "fable_string.h"
+ struct CCountedPointerWords { void* Data; void* Info; CCountedPointerWords() : Data(0), Info(0) { } };
+ #define FABLE_RETAIL_BASE_OBJECT
+ #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+diff --git a/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScript_DoConversation_00e569d0.cpp b/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScript_DoConversation_00e569d0.cpp
+index ff29ac9746..d7ba066bc3 100644
+--- a/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScript_DoConversation_00e569d0.cpp
++++ b/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScript_DoConversation_00e569d0.cpp
+@@ -16,51 +16,19 @@
+ #include "fable_compiler.h"
+ #include <string.h>
+ #pragma intrinsic(strcmp)
+-#pragma auto_inline(off)
+-long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570 (the landed body: VC7.1 then knows it writes no memory)
+-{
+-    for (;;) {
+-        char ca = *a;
+-        if (ca == 0 && *b == 0)
+-            return 0;
+-        char cb = *b;
+-        if (ca < cb)
+-            return -1;
+-        if (ca > cb)
+-            return 1;
+-        ++a;
+-        ++b;
+-    }
+-}
+-#pragma auto_inline(on)
+-#pragma pack(push, 1)
+-struct CBasicStringChar {                                // CBasicString<char>, 13 bytes
+-    char*         PData;                                 // +0x00
+-    unsigned long StringLength;                          // +0x04
+-    unsigned long DataLength : 31;                       // +0x08
+-    bool          UseFastExtend : 1;                     // +0x0c
+-    bool operator==(const char* text) const { return Compare_00411570(PData, text) ? false : true; }
+-};
+-class CCharStringData { public:                                 // 17 bytes
+-    CBasicStringChar Data;                               // +0x00
+-    long             NoRefs;                             // +0x0d
+-};
+-#pragma pack(pop)
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-    CCharString(const CCharString& other);               // 0x0099EC30
+-    ~CCharString();                                      // 0x0099EAE0
+-    bool operator!=(const char* text) const;             // 0x0099E960
+-    FABLE_FORCEINLINE bool operator==(const char* text) const
+-    {
+-        if (PStringData == 0) {
+-            if (strcmp(text, "") == 0)
+-                return true;
+-            return false;
+-        }
+-        return PStringData->Data == text;
+-    }
+-};
++// LF8 (link-first, Compare_00411570 family D): the local CBasicString / CCharStringData / CCharString model and the made-up same-TU strong stand-in
++//   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the comparison calls
++//   ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY (the 0x00D21B40 form) as a pick-any copy identical to the home.
++//   The text equality uses the existing forced-inline CBasicString<char>::operator==(const char*) (FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO
++//   with FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27, the 0x00E4FB8F form): the plain inline body is called out of line here, where
++//   retail expands it (`call Compare ; neg ; sbb ; inc`). The object's pick-any copies of Compare and of ??8?$CBasicString@D@@QBE_NPBD@Z
++//   (0x004115A0) are comdat_cmp IDENTICAL to their homes.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
++#define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO
++#define FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
++#include "fable_string.h"
+ class CScriptGameResourceObjectScriptedThingBase;
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CCountedPointer.h"
+diff --git a/rebuild/src/compiled/00/e6/NScriptCVChapelOfEvilScript_WatchForExpressions_00e6a000.cpp b/rebuild/src/compiled/00/e6/NScriptCVChapelOfEvilScript_WatchForExpressions_00e6a000.cpp
+index 2a79c058f7..550fd6d0b0 100644
+--- a/rebuild/src/compiled/00/e6/NScriptCVChapelOfEvilScript_WatchForExpressions_00e6a000.cpp
++++ b/rebuild/src/compiled/00/e6/NScriptCVChapelOfEvilScript_WatchForExpressions_00e6a000.cpp
+@@ -15,51 +15,19 @@
+ //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
+ //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
+ #include <string.h>
+-#pragma auto_inline(off)
+-long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570 (the landed body)
+-{
+-    for (;;) {
+-        char ca = *a;
+-        if (ca == 0 && *b == 0)
+-            return 0;
+-        char cb = *b;
+-        if (ca < cb)
+-            return -1;
+-        if (ca > cb)
+-            return 1;
+-        ++a;
+-        ++b;
+-    }
+-}
+-#pragma auto_inline(on)
++// LF8 (link-first, Compare_00411570 family D): the local CBasicString / CCharStringData / CCharString model and the made-up same-TU strong stand-in
++//   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the comparison calls
++//   ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY (the 0x00D21B40 form) as a pick-any copy identical to the home.
++//   The text equality uses the existing forced-inline CBasicString<char>::operator==(const char*) (FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO
++//   with FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27, the 0x00E4FB8F form): the plain inline body is called out of line here, where
++//   retail expands it (`call Compare ; neg ; sbb ; inc`). The object's pick-any copies of Compare and of ??8?$CBasicString@D@@QBE_NPBD@Z
++//   (0x004115A0) are comdat_cmp IDENTICAL to their homes.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
++#define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO
++#define FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27
++#include "fable_string.h"
+ 
+-#pragma pack(push, 1)
+-struct CBasicStringChar {                       // CBasicString<char>, 13 bytes
+-    char*         PData;                        // +0x00
+-    unsigned long StringLength;                 // +0x04
+-    unsigned long DataLength : 31;              // +0x08
+-    bool          UseFastExtend : 1;            // +0x0c
+-    bool operator==(const char* text) const { return Compare_00411570(PData, text) ? false : true; }
+-};
+-class CCharStringData { public:                        // 17 bytes
+-    CBasicStringChar Data;                      // +0x00
+-    long             NoRefs;                    // +0x0d
+-};
+-#pragma pack(pop)
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-    CCharString();                                          // 0x0099E4B0
+-    ~CCharString();                                         // 0x0099EAE0
+-    bool operator==(const char* text) const
+-    {
+-        if (PStringData == 0) {
+-            if (strcmp(text, "") == 0)
+-                return true;
+-            return false;
+-        }
+-        return PStringData->Data == text;
+-    }
+-};
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+ #define FABLE_RETAIL_NSCRIPT
+diff --git a/rebuild/src/compiled/00/ec/NScriptCVRandomPopulationSimScript_ProcessAlbionPopulationSim_00ec2240.cpp b/rebuild/src/compiled/00/ec/NScriptCVRandomPopulationSimScript_ProcessAlbionPopulationSim_00ec2240.cpp
+index be1b0d3b8a..d80b750839 100644
+--- a/rebuild/src/compiled/00/ec/NScriptCVRandomPopulationSimScript_ProcessAlbionPopulationSim_00ec2240.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVRandomPopulationSimScript_ProcessAlbionPopulationSim_00ec2240.cpp
+@@ -15,53 +15,20 @@
+ #include "fable_compiler.h"
+ #include <string.h>
+ #pragma intrinsic(strcmp)
+-#pragma auto_inline(off)
+-long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570 (the landed body)
+-{
+-    for (;;) {
+-        char ca = *a;
+-        if (ca == 0 && *b == 0)
+-            return 0;
+-        char cb = *b;
+-        if (ca < cb)
+-            return -1;
+-        if (ca > cb)
+-            return 1;
+-        ++a;
+-        ++b;
+-    }
+-}
+-#pragma auto_inline(on)
+-#pragma pack(push, 1)
+-struct CBasicStringChar {                       // CBasicString<char>, 13 bytes
+-    char*         PData;                        // +0x00
+-    unsigned long StringLength;                 // +0x04
+-    unsigned long DataLength : 31;              // +0x08
+-    bool          UseFastExtend : 1;            // +0x0c
+-    FABLE_FORCEINLINE bool operator==(const char* text) const { return Compare_00411570(PData, text) ? false : true; }
+-};
+-class CCharStringData { public:                        // 17 bytes
+-    CBasicStringChar Data;                      // +0x00
+-    long             NoRefs;                    // +0x0d
+-};
+-#pragma pack(pop)
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-    CCharString();                                          // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);        // 0x0099EBF0
+-    CCharString(const CCharString& other);                  // 0x0099EC30
+-    ~CCharString();                                         // 0x0099EAE0
+-    CCharString GetAsUpperCase() const;                                  // 0x0099EE20 NF35: Ego_r + FableWin ?GetAsUpperCase@CCharString@@QBE?AV1@XZ (was ToUpper)
+-    FABLE_FORCEINLINE bool operator==(const char* text) const
+-    {
+-        if (PStringData == 0) {
+-            if (strcmp(text, "") == 0)
+-                return true;
+-            return false;
+-        }
+-        return PStringData->Data == text;
+-    }
+-};
++// LF8 (link-first, Compare_00411570 family D): the local CBasicString / CCharStringData / CCharString model and the made-up same-TU strong stand-in
++//   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the comparison calls
++//   ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY (the 0x00D21B40 form) as a pick-any copy identical to the home.
++//   The text equality uses the existing forced-inline CBasicString<char>::operator==(const char*) (FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO
++//   with FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27, the 0x00E4FB8F form): the plain inline body is called out of line here, where
++//   retail expands it (`call Compare ; neg ; sbb ; inc`). The object's pick-any copies of Compare and of ??8?$CBasicString@D@@QBE_NPBD@Z
++//   (0x004115A0) are comdat_cmp IDENTICAL to their homes.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETASUPPERCASE
++#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
++#define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO
++#define FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
++#include "fable_string.h"
+ CCharString __fastcall operator+(const CCharString& a, const CCharString& b);   // 0x0099F570
+ struct CDefVirtual {
+     virtual void v00();
+diff --git a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScript_GossipSetup_00ee07e0.cpp b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScript_GossipSetup_00ee07e0.cpp
+index 6c420db062..c2e1795bf5 100644
+--- a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScript_GossipSetup_00ee07e0.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScript_GossipSetup_00ee07e0.cpp
+@@ -13,52 +13,19 @@
+ //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
+ //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
+ #include <string.h>
+-#pragma auto_inline(off)
+-long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570 (same-TU stand-in of the landed body)
+-{
+-    for (;;) {
+-        char ca = *a;
+-        if (ca == 0 && *b == 0)
+-            return 0;
+-        char cb = *b;
+-        if (ca < cb)
+-            return -1;
+-        if (ca > cb)
+-            return 1;
+-        ++a;
+-        ++b;
+-    }
+-}
+-#pragma auto_inline(on)
++// LF8 (link-first, Compare_00411570 family D): the local CBasicString / CCharStringData / CCharString model and the made-up same-TU strong stand-in
++//   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the comparison calls
++//   ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY (the 0x00D21B40 form) as a pick-any copy identical to the home.
++//   The text equality uses the existing forced-inline CBasicString<char>::operator==(const char*) (FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO
++//   with FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27, the 0x00E4FB8F form): the plain inline body is called out of line here, where
++//   retail expands it (`call Compare ; neg ; sbb ; inc`). The object's pick-any copies of Compare and of ??8?$CBasicString@D@@QBE_NPBD@Z
++//   (0x004115A0) are comdat_cmp IDENTICAL to their homes.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
++#define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO
++#define FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27
++#include "fable_string.h"
+ 
+-#pragma pack(push, 1)
+-struct CBasicStringChar {                       // CBasicString<char>, 13 bytes
+-    char*         PData;                        // +0x00
+-    unsigned long StringLength;                 // +0x04
+-    unsigned long DataLength : 31;              // +0x08
+-    bool          UseFastExtend : 1;            // +0x0c
+-    bool operator==(const char* text) const { return Compare_00411570(PData, text) ? false : true; }
+-};
+-class CCharStringData { public:                        // 17 bytes
+-    CBasicStringChar Data;                      // +0x00
+-    long             NoRefs;                    // +0x0d
+-};
+-#pragma pack(pop)
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-    CCharString();                                          // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);        // 0x0099EBF0
+-    ~CCharString();                                         // 0x0099EAE0
+-    bool operator==(const char* text) const
+-    {
+-        if (PStringData == 0) {
+-            if (strcmp(text, "") == 0)
+-                return true;
+-            return false;
+-        }
+-        return PStringData->Data == text;
+-    }
+-};
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+ #define FABLE_RETAIL_NSCRIPT

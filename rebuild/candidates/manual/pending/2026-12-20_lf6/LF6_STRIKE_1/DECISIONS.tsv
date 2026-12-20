@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+0085b090	?DeleteData@?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@SIXPAX@Z	pdb	Ego_r.pdb 0x0083AFB0 (one PDB set)	C
+0085b250	??0?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@QAE@PAVCStrikeEvent@CCombatActionBase@@@Z	pdb	Ego_r.pdb 0x0083B5B0 (one PDB set)	C

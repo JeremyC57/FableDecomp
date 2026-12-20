@@ -1,0 +1,4 @@
+address	leaf
+00859a70	?SetupCombatStrikeEvents@CCombatActionBase@@IAEXXZ
+0085b090	?DeleteData@?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@SIXPAX@Z
+0085b250	??0?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@QAE@PAVCStrikeEvent@CCombatActionBase@@@Z

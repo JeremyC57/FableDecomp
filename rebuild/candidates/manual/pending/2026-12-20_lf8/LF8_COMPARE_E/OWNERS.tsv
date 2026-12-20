@@ -1,0 +1,5 @@
+address	leaf
+009c7ef0	?ConvertNarratorNameToIndex@CDataBank@NGameText@@QBEJABVCCharString@@@Z
+009e50c0	?FindFirstSymbolWithVal@CSymbolMap@@QBEPBVCSymbolInfo@1@ABVCCharString@@J@Z
+00aee180	?GetPParticleSystemFromName@CParticleEmitter@@QAEPAUCParticleSystem@@ABVCCharString@@@Z
+00aee1e0	?GetPParticleSystemFromName@CParticleEmitter@@QBEPBUCParticleSystem@@ABVCCharString@@@Z

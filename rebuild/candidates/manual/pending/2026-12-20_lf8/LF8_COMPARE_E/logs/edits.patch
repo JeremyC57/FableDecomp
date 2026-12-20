@@ -1,0 +1,222 @@
+diff --git a/rebuild/src/compiled/00/9c/CDataBank_ConvertNarratorNameToIndex_009c7ef0.cpp b/rebuild/src/compiled/00/9c/CDataBank_ConvertNarratorNameToIndex_009c7ef0.cpp
+index 41341e3202..3aed3375fd 100644
+--- a/rebuild/src/compiled/00/9c/CDataBank_ConvertNarratorNameToIndex_009c7ef0.cpp
++++ b/rebuild/src/compiled/00/9c/CDataBank_ConvertNarratorNameToIndex_009c7ef0.cpp
+@@ -5,32 +5,18 @@
+ // (same data block, both blocks present with equal lengths, then Compare == 0 as `neg ; sbb al,al ; inc al`).
+ // Layout: Narrators is the CArray<CCharString> at retail +0x204 (Ego_r.pdb +0x284; retail CArray is 0x0c bytes:
+ // first/last/end) -- modelled locally.
+-// Shape: an index loop against Size() (`(last - first) >> 2`, unsigned compare, re-read every iteration because the
+-// loop calls out) with the element reached through a cursor pointer taken from the first element once (ebx, `add ebx,4`;
+-// indexing `Narrators[i]` re-reads the array base each iteration); the key's data block is read
+-// once after the entry test, i.e. copied into a local inside the non-empty arm of the rotated loop (the landed
+-// 0x004AF740 shape).
++// Shape: a plain index loop against Size() (`(last - first) >> 2`, unsigned compare, re-read every iteration). With
++// Compare's body visible (FABLE_RETAIL_CBASICSTRING_COMPARE_BODY) VC7.1 knows the call writes no memory, so it rotates the
++// loop, walks the elements with a cursor (ebx, `add ebx,4`) and reads the key's data block once after the entry test.
+ #include "fable_compiler.h"
+-class CCharStringData { public:
+-    const char*   m_pChars;                        // +0x00
+-    unsigned long m_length;                        // +0x04
+-};
+-long __fastcall Compare_00411570(const char* a, const char* b);   // 0x00411570
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-};
+-static FABLE_FORCEINLINE bool operator==(const CCharString& sa, const CCharString& sb)
+-{
+-    CCharStringData* a = sa.m_pData;
+-    CCharStringData* b = sb.m_pData;
+-    if (a == b)
+-        return true;
+-    if (!a || !b)
+-        return false;
+-    if (a->m_length != b->m_length)
+-        return false;
+-    return Compare_00411570(a->m_pChars, b->m_pChars) == 0;
+-}
++// LF8 (link-first, Compare_00411570 family E): the local CCharStringData / CCharString model and the made-up declaration
++//   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the inlined
++//   CCharString::operator== calls ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body
++//   stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY as a pick-any copy identical to the home (with it VC7.1 knows the
++//   call writes no memory and keeps the key's data block in a register across the calls, as retail does).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
++#include "fable_string.h"
+ struct CCharStringArray {                          // CArray<CCharString>: first/last/end
+     CCharString* m_pFirst;
+     CCharString* m_pLast;
+@@ -52,16 +38,9 @@ using NGameText::CDataBank;
+ 
+ long NGameText::CDataBank::ConvertNarratorNameToIndex(const CCharString& name) const
+ {
+-    unsigned long i = 0;
+-    if (i < Narrators.Size()) {
+-        CCharString key = name;
+-        const CCharString* it = &Narrators[0];
+-        do {
+-            if (*it == key)
+-                return i;
+-            ++i;
+-            ++it;
+-        } while (i < Narrators.Size());
++    for (unsigned long i = 0; i < Narrators.Size(); ++i) {
++        if (Narrators[i] == name)
++            return i;
+     }
+     return -1;
+ }
+diff --git a/rebuild/src/compiled/00/9e/CSymbolMap_FindFirstSymbolWithVal_009e50c0.cpp b/rebuild/src/compiled/00/9e/CSymbolMap_FindFirstSymbolWithVal_009e50c0.cpp
+index d89a2a1a94..6dded3ef81 100644
+--- a/rebuild/src/compiled/00/9e/CSymbolMap_FindFirstSymbolWithVal_009e50c0.cpp
++++ b/rebuild/src/compiled/00/9e/CSymbolMap_FindFirstSymbolWithVal_009e50c0.cpp
+@@ -13,26 +13,14 @@
+ //   it; the four landed callers bind that spelling. In-place respelling of the row's existing local CSymbolInfo (was a global struct,
+ //   leaf PBUCSymbolInfo@@); layout and body unchanged.
+ #include "fable_compiler.h"
+-class CCharStringData { public:
+-    const char*   m_pChars;                        // +0x00
+-    unsigned long m_length;                        // +0x04
+-};
+-long __fastcall Compare_00411570(const char* a, const char* b);   // 0x00411570
+-
+-class CCharString { public:
+-    CCharStringData* m_pStringData;
+-};
+-
+-static FABLE_FORCEINLINE bool SameText(CCharStringData* a, CCharStringData* b)
+-{
+-    if (a == b)
+-        return true;
+-    if (!a || !b)
+-        return false;
+-    if (a->m_length != b->m_length)
+-        return false;
+-    return Compare_00411570(a->m_pChars, b->m_pChars) == 0;
+-}
++// LF8 (link-first, Compare_00411570 family E): the local CCharStringData / CCharString model, the SameText helper and the made-up declaration
++//   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the inlined
++//   CCharString::operator== calls ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body
++//   stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY as a pick-any copy identical to the home (with it VC7.1 knows the
++//   call writes no memory and keeps the key's data block in a register across the calls, as retail does).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
++#include "fable_string.h"
+ 
+ struct SSymbolPair;
+ 
+@@ -63,9 +51,8 @@ const CSymbolMap::CSymbolInfo* CSymbolMap::FindFirstSymbolWithVal(const CCharStr
+     const SSymbolPair* end = SLONGMap.m_pLast;
+     const SSymbolPair* it = SLONGMap.m_pFirst;
+     if (it != end) {
+-        CCharStringData* key = group.m_pStringData;
+         do {
+-            if (SameText(it->second.GroupName.m_pStringData, key) && it->second.Val == value)
++            if (it->second.GroupName == group && it->second.Val == value)
+                 return &it->second;
+         } while (++it != end);
+     }
+diff --git a/rebuild/src/compiled/00/ae/CParticleEmitter_GetPParticleSystemFromName_00aee180.cpp b/rebuild/src/compiled/00/ae/CParticleEmitter_GetPParticleSystemFromName_00aee180.cpp
+index ac923d326f..dfcf6a92e8 100644
+--- a/rebuild/src/compiled/00/ae/CParticleEmitter_GetPParticleSystemFromName_00aee180.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleEmitter_GetPParticleSystemFromName_00aee180.cpp
+@@ -13,33 +13,20 @@
+ // front of it: two 4-byte lists, a 16-byte CVectorMap and a 0x24-byte parameter block). The
+ // generated engine/CParticleEmitter.h keeps ParticleSystems opaque (16-byte PDB vector), so the
+ // emitter is modelled locally.
+-// Shape: the system's name is taken as a named pointer (`&system->GetName()`) and compared with a
+-// FREE inline operator==(const CCharString&, const CCharString&) that re-reads `left.m_pData` /
+-// `right.m_pData` at every use -- that keeps the name address in eax (`add eax,6Ch ; mov eax,[eax]`)
+-// and the length compare in ecx; the member operator== with block locals (the landed 0x0081E9F0
+-// form), a base-class accessor, a counted-pointer `operator->` and the pointer local alone all fold
+-// the address into `mov eax,[ecx+6Ch]` (tried). `neg ; sbb al,al ; inc al` for Compare == 0; a hit
+-// returns the re-read object pointer, a miss `xor eax,eax`.
+-
+-class CCharStringData { public:
+-    const char*   m_pData;
+-    unsigned long m_length;
+-};
+-
+-long __fastcall Compare_00411570(const char* a, const char* b);           // 0x00411570
+-
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-};
+-
+-inline bool operator==(const CCharString& left, const CCharString& right)
+-{
+-    if (left.m_pData == right.m_pData)
+-        return true;
+-    if (left.m_pData && right.m_pData && left.m_pData->m_length == right.m_pData->m_length)
+-        return Compare_00411570(left.m_pData->m_pData, right.m_pData->m_pData) == 0;
+-    return false;
+-}
++// Shape: the system's name is taken as a named pointer (`&system->GetName()`) and compared with fable_string.h's inline
++// CCharString::operator== (Compare's body visible: FABLE_RETAIL_CBASICSTRING_COMPARE_BODY), which keeps the name address in eax
++// (`add eax,6Ch ; mov eax,[eax]`) and the length compare in ecx. HEAD's local free operator==, which re-read both data pointers at
++// every use, gave the same bytes. `neg ; sbb al,al ; inc al` for Compare == 0; a hit returns the re-read object pointer, a miss
++// `xor eax,eax`.
++
++// LF8 (link-first, Compare_00411570 family E): the local CCharStringData / CCharString model, the free operator== and the made-up declaration
++//   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the inlined
++//   CCharString::operator== calls ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body
++//   stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY as a pick-any copy identical to the home (with it VC7.1 knows the
++//   call writes no memory and keeps the key's data block in a register across the calls, as retail does).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
++#include "fable_string.h"
+ 
+ struct CParticleSystem {
+     unsigned char _state[0x6c];
+diff --git a/rebuild/src/compiled/00/ae/CParticleEmitter_GetPParticleSystemFromName_00aee1e0.cpp b/rebuild/src/compiled/00/ae/CParticleEmitter_GetPParticleSystemFromName_00aee1e0.cpp
+index 8ba255f8a2..7dfb4f23df 100644
+--- a/rebuild/src/compiled/00/ae/CParticleEmitter_GetPParticleSystemFromName_00aee1e0.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleEmitter_GetPParticleSystemFromName_00aee1e0.cpp
+@@ -13,33 +13,20 @@
+ // front of it: two 4-byte lists, a 16-byte CVectorMap and a 0x24-byte parameter block). The
+ // generated engine/CParticleEmitter.h keeps ParticleSystems opaque (16-byte PDB vector), so the
+ // emitter is modelled locally.
+-// Shape: the system's name is taken as a named pointer (`&system->GetName()`) and compared with a
+-// FREE inline operator==(const CCharString&, const CCharString&) that re-reads `left.m_pData` /
+-// `right.m_pData` at every use -- that keeps the name address in eax (`add eax,6Ch ; mov eax,[eax]`)
+-// and the length compare in ecx; the member operator== with block locals (the landed 0x0081E9F0
+-// form), a base-class accessor, a counted-pointer `operator->` and the pointer local alone all fold
+-// the address into `mov eax,[ecx+6Ch]` (tried). `neg ; sbb al,al ; inc al` for Compare == 0; a hit
+-// returns the re-read object pointer, a miss `xor eax,eax`.
+-
+-class CCharStringData { public:
+-    const char*   m_pData;
+-    unsigned long m_length;
+-};
+-
+-long __fastcall Compare_00411570(const char* a, const char* b);           // 0x00411570
+-
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-};
+-
+-inline bool operator==(const CCharString& left, const CCharString& right)
+-{
+-    if (left.m_pData == right.m_pData)
+-        return true;
+-    if (left.m_pData && right.m_pData && left.m_pData->m_length == right.m_pData->m_length)
+-        return Compare_00411570(left.m_pData->m_pData, right.m_pData->m_pData) == 0;
+-    return false;
+-}
++// Shape: the system's name is taken as a named pointer (`&system->GetName()`) and compared with fable_string.h's inline
++// CCharString::operator== (Compare's body visible: FABLE_RETAIL_CBASICSTRING_COMPARE_BODY), which keeps the name address in eax
++// (`add eax,6Ch ; mov eax,[eax]`) and the length compare in ecx. HEAD's local free operator==, which re-read both data pointers at
++// every use, gave the same bytes. `neg ; sbb al,al ; inc al` for Compare == 0; a hit returns the re-read object pointer, a miss
++// `xor eax,eax`.
++
++// LF8 (link-first, Compare_00411570 family E): the local CCharStringData / CCharString model, the free operator== and the made-up declaration
++//   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the inlined
++//   CCharString::operator== calls ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body
++//   stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY as a pick-any copy identical to the home (with it VC7.1 knows the
++//   call writes no memory and keeps the key's data block in a register across the calls, as retail does).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
++#include "fable_string.h"
+ 
+ struct CParticleSystem {
+     unsigned char _state[0x6c];

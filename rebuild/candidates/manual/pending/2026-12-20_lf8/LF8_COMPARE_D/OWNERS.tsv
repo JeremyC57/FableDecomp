@@ -1,0 +1,8 @@
+address	leaf
+00cbf9de	?CSFindThing@@YI?AVCScriptThing@@ABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@@Z
+00e32080	?WatchForExpressions@CV_AmbushScamScript@NScript@@QAEXVCScriptThing@@@Z
+00e569d0	?DoConversation@CV_BookCollectingScript@NScript@@QAEXJJ@Z
+00e5f2b0	?Main@CHenchmanComment@CV_BodyGuardScript@NScript@@EAEXXZ
+00e6a000	?WatchForExpressions@CV_ChapelOfEvilScript@NScript@@QAEXXZ
+00ec2240	?ProcessAlbionPopulationSim@CV_RandomPopulationSimScript@NScript@@QAEXXZ
+00ee07e0	?GossipSetup@CV_TravellingHeroesScript@NScript@@QAEXVCCharString@@000@Z

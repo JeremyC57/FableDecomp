@@ -1,0 +1,6 @@
+address	head_leaf	new_leaf	map_old	map_new
+00488620	?GetPNearestTCVillage@CPlayer@@QAEPAVCTCVillage@@XZ	?GetPNearestTCVillage@CPlayer@@QAEPAVCTCVillage@@XZ
+004886f0	?GetPNearestTCVillage@CPlayer@@QBEPBVCTCVillage@@XZ	?GetPNearestTCVillage@CPlayer@@QBEPBVCTCVillage@@XZ
+00744fb0	?UpdateHearing@CTCPerceiveThing@@AAEXXZ	?UpdateHearing@CTCPerceiveThing@@AAEXXZ
+008930f0	?GetThingWithScriptName@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@0@Z	?GetThingWithScriptName@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@0@Z
+0097fea0	?AIAction_FindAGuardAndYellForHelp@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@VC3DVector@@K_N@Z	?AIAction_FindAGuardAndYellForHelp@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@VC3DVector@@K_N@Z
