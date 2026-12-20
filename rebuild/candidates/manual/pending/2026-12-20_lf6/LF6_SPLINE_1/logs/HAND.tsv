@@ -1,0 +1,2 @@
+owner	old	new	target
+00b23240	?Destroy_00b231e0@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@SIXPAX@Z	00b231e0

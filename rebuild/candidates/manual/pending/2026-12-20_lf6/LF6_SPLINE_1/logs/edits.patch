@@ -1,0 +1,209 @@
+diff --git a/rebuild/src/compiled/00/b2/CCountedPointerNParticleEngineCPSCSplineBaseCSplineRandomOffsetData_Reset_00b23240.cpp b/rebuild/src/compiled/00/b2/CCountedPointerNParticleEngineCPSCSplineBaseCSplineRandomOffsetData_Reset_00b23240.cpp
+index 81db5d8b5b..5c5e6092f7 100644
+--- a/rebuild/src/compiled/00/b2/CCountedPointerNParticleEngineCPSCSplineBaseCSplineRandomOffsetData_Reset_00b23240.cpp
++++ b/rebuild/src/compiled/00/b2/CCountedPointerNParticleEngineCPSCSplineBaseCSplineRandomOffsetData_Reset_00b23240.cpp
+@@ -1,42 +1,17 @@
+-// CCountedPointer_00b231e0::Reset(T*) -- drop the shared count block (destroying the object on last reference), then adopt the new object
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B23240, oracle length 103 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je A ; dec dword ptr [eax] ; mov eax,[esi+4] ; cmp dword ptr [eax],0 ; jne A ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[esi+4] ; push eax ; call operator delete ; add esp,4 ; A: mov eax,[esp+8] ; test eax,eax ; mov dword ptr [esi+4],0 ; mov [esi],eax ; je Z ; push 0Ch ; call operator new ; add esp,4 ; test eax,eax ; je N ; mov ecx,[esi] ; mov dword ptr [eax],1 ; mov dword ptr [eax+4],offset Destroy ; mov [eax+8],ecx ; mov [esi+4],eax ; pop esi ; ret 4 ; N: xor eax,eax ; mov [esi+4],eax ; Z: pop esi ; ret 4
+-// Intrusive-count smart pointer {object, count block}: the 12-byte count block holds the
+-// reference count, the per-type destroy function (0x00B231E0, called with the object in ecx)
+-// and the object. Reset() decrements the old block (re-reading it after the decrement: the count
+-// is touched through a reference), destroys + frees it on zero, then adopts the new object by
+-// allocating a fresh block (operator new @ 0x00BFEA1A, null-checked; delete @ 0x00BFE9BC). The
+-// instantiation is named from the manifest label when unique, else from the destroy function.
+-// One of 74 bodies of this shape.
+-void __fastcall Destroy_00b231e0(void* object);   // 0x00B231E0: the per-type deleter stored in the block
+-
+-struct SCountBlock {
+-    long m_references;                     // +0
+-    void (__fastcall* m_pfnDestroy)(void*);// +4
+-    void* m_pObject;                       // +8
+-    SCountBlock(void* object) : m_references(1), m_pfnDestroy(Destroy_00b231e0), m_pObject(object) { }
+-};
+-
+-struct CCountedPointer_00b231e0 {
+-    void* m_pObject;                       // +0
+-    SCountBlock* m_pCount;                 // +4
+-    void Reset(void* object);
+-};
+-
+-void CCountedPointer_00b231e0::Reset(void* object)
+-{
+-    if (m_pCount) {
+-        --m_pCount->m_references;
+-        if (m_pCount->m_references == 0) {
+-            m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-            delete m_pCount;
+-        }
+-    }
+-    m_pCount = 0;
+-    m_pObject = object;
+-    if (object)
+-        m_pCount = new SCountBlock(m_pObject);   // re-read through `this` (retail loads [esi] for the block), not the argument
+-}
+\ No newline at end of file
++// CCountedPointer<NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData>::Reset(NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData* data) -- drop the current share (destroying the pointee on the last reference), then adopt data with a fresh count block
++// Leaf: ?Reset@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@QAEXPAVCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B23240, oracle length 103 bytes, thiscall `ret 4`.
++// Name (LF6 link-first, 2026-12-19): Ego_r.pdb 0x00AE4560 + FableWin.pdb 0x02F60740 ?Reset@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@QAEXPAVCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@Z; the
++//   retail callers bind 0x00B23240 under it (link probe wrong binding: they bound the pick-any copy in 0x00B22670). Was a local count-block stand-in.
++// Form: an explicit instantiation of the shared engine/CCountedPointer.h Reset (the default body), pick-any like every other instance of the
++//   template, as the landed 0x00695A00 / 0x00618660. FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY leaves the stored deleter DeleteData
++//   (0x00B231E0, this kit) an external; T is engine/CPSCSplineBase.h's nested CSplineRandomOffsetData.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
++#define FABLE_RETAIL_CPSCSPLINEBASE_SERIAL_PASS29
++#define FABLE_RETAIL_CPSCSPLINEBASE_PASS23
++#define FABLE_RETAIL_CARRAY_ORIGINAL_USER_SPECIAL_MEMBERS_PASS22
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CPSCSplineBase.h"
++template void CCountedPointer<NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData>::Reset(NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData* data);
+diff --git a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_CSplineRandomOffsetData_00b22ee0.cpp b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_CSplineRandomOffsetData_00b22ee0.cpp
+index d0b3257a9e..5e20dff66c 100644
+--- a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_CSplineRandomOffsetData_00b22ee0.cpp
++++ b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_CSplineRandomOffsetData_00b22ee0.cpp
+@@ -1,46 +1,26 @@
+-// NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData::~CSplineRandomOffsetData() -- free the two offset arrays and both splines' control points
++// NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData::~CSplineRandomOffsetData() -- the compiler-generated destructor: the two offset
++//   CArrays and both splines' control-point CArrays free their buffers, in reverse member order
+ // Leaf: ??1CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@XZ
+-// Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+-// Retail: Fable.exe @ 0x00B22EE0, 69 bytes, plain `ret`. Catalog label "CWound::Kill" is propagated; no reference in the
+-// image (out-of-line copy of the destructor that 0x00B23110, the PDB-listed ??_G, inlines).
+-// Identification: the constructor 0x00B21DD0 (`InitialSpline` +0, ThisSpline copy at +4 via CArray copy 0x0075B8D0,
+-// PreviousSpline +0x18 with Tension 0.5f at +0x24, bools +0x2C/+0x2D, two empty CArrays at +0x30 / +0x3C) matches the
+-// Ego_r.pdb CSplineRandomOffsetData with retail 12-byte CArrays (CCardinalSpline 0x14: ControlPoints +0, Tension +0xC,
+-// EndPointsConnected +0x10).
+-// Callees: free 0x00BFEA14 (the CArray buffer).
+-// Shape: implicit member destructors in reverse order; the last buffer is read into esi.
+-extern "C" void __cdecl free(void* block);         // 0x00BFEA14
++// Retail: Fable.exe @ 0x00B22EE0, 69 bytes, plain `ret`; no reference in the image (the out-of-line copy of the destructor that the
++//   PDB-listed ??_G 0x00B23110 and the deleter 0x00B231E0 inline).
++// Name: Ego_r.pdb TPI 0x60587 / FableWin.pdb TPI 0x6e9c7 ~CSplineRandomOffsetData (onemethod attr=103 compgen=1 in both PDB sets:
++//   compiler-generated); ??1CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@XZ.
++// Form (owner decision 2026-12-19, "compiler-generated destructors land in their implicit form", CX1_DEFDTOR_1 / siblings 0x00458111,
++//   0x004554C6): the class is engine/CPSCSplineBase.h's nested CSplineRandomOffsetData (SERIAL_PASS29), which declares no destructor;
++//   the retail body stores no vftable (the class has none). Its implicit destructor is a pick-any COMDAT in retail, so the copies that
++//   0x00B231E0 (DeleteData) and 0x00B22670 emit are the same COMDAT (comdat_cmp IDENTICAL). Was a user-declared `~T(){}` on a local
++//   model (strong, NODUPLICATES: gate step 6b clashed with 0x00B231E0's pick-any copy, LF6_SPLINE_1).
++#define FABLE_RETAIL_CPSCSPLINEBASE_SERIAL_PASS29
++#define FABLE_RETAIL_CPSCSPLINEBASE_PASS23
++#define FABLE_RETAIL_CARRAY_ORIGINAL_USER_SPECIAL_MEMBERS_PASS22
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CPSCSplineBase.h"
+ 
+-#include "engine/C3DVector.h"
+-
+-#include "engine/CArray.h"
+-
+-class CCardinalSpline { public:                            // 0x14 bytes retail
+-    CArray<C3DVector> ControlPoints;                // +0x00
+-    float             Tension;                      // +0x0C
+-    bool              EndPointsConnected;           // +0x10
+-};
+-
+-namespace NParticleEngine {
+-
+-class CPSCSplineBase {
+-public:
+-    class CSplineRandomOffsetData {
+-    public:
+-        ~CSplineRandomOffsetData();
+-        CCardinalSpline*  InitialSpline;            // +0x00
+-        CCardinalSpline   ThisSpline;               // +0x04
+-        CCardinalSpline   PreviousSpline;           // +0x18
+-        bool              OffsetOnlyAtStartup;      // +0x2C
+-        bool              ResetEachFrame;           // +0x2D
+-        CArray<C3DVector> SplinePosOffsetLimits;    // +0x30
+-        CArray<C3DVector> SplinePosOffsetSpeed;     // +0x3C
+-    };
+-};
+-
+-CPSCSplineBase::CSplineRandomOffsetData::~CSplineRandomOffsetData()
++// Emission harness (not a retail function): the class declares no destructor (retail's stores no vtable); a qualified
++// call makes VC7.1 emit the implicit destructor's COMDAT, as the deleting destructor's use does in retail.
++void DestroyCSplineRandomOffsetData(NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData* data)
+ {
++    data->NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData::~CSplineRandomOffsetData();
+ }
+-
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b2/global_DeleteSplineRandomOffsetData_00b231e0.cpp b/rebuild/src/compiled/00/b2/global_DeleteSplineRandomOffsetData_00b231e0.cpp
+index f319354238..2898ec2ca7 100644
+--- a/rebuild/src/compiled/00/b2/global_DeleteSplineRandomOffsetData_00b231e0.cpp
++++ b/rebuild/src/compiled/00/b2/global_DeleteSplineRandomOffsetData_00b231e0.cpp
+@@ -1,46 +1,18 @@
+-// DeleteSplineRandomOffsetData(CSplineRandomOffsetData* data) -- the counted-pointer deleter of CSplineRandomOffsetData: null test, the inlined destructor frees its four C3DVector arrays, then operator delete
+-// Leaf: DeleteSplineRandomOffsetData
+-// Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B231E0, length 82 bytes (+ int3 padding).
+-// Callees: free @ 0x00BFEA14 four times (the inline CArray destructors), operator delete @ 0x00BFE9BC.
+-// Evidence: the address is stored as the destroy function (+4) of the 12-byte count block built by the
+-// CCountedPointer Reset @ 0x00B23240 (`mov dword ptr [eax+4],0xB231E0`; called with the object in ecx), whose callers
+-// allocate 0x48 bytes and run CSplineRandomOffsetData::CSplineRandomOffsetData @ 0x00B21DD0 on them. The catalog label
+-// "CPatchTesselationEdgeStrip::~CPatchTesselationEdgeStrip" is propagated.
+-// Layout: Ego_r.pdb CSplineRandomOffsetData with the retail 12-byte CArray: InitialSpline +0, ThisSpline (CCardinalSpline,
+-// retail 0x14: ControlPoints, Tension, EndPointsConnected) +0x04, PreviousSpline +0x18, OffsetOnlyAtStartup +0x2c,
+-// ResetEachFrame +0x2d, SplinePosOffsetLimits +0x30, SplinePosOffsetSpeed +0x3c (retail size 0x48). No engine header.
+-// Shape: a `__fastcall` deleter (object in ecx, kept in esi) written as the expanded `delete` (`if (data) { ~T; operator
+-// delete }`): a plain `delete data` of this non-polymorphic class calls an out-of-line `??_G`; the destructors are
+-// `__forceinline`, the arrays are freed in reverse order (+0x3c, +0x30, +0x18, +0x04).
+-extern "C" void __cdecl free(void* block);         // 0x00BFEA14
+-void __cdecl operator delete(void* block);         // 0x00BFE9BC
+-
+-#include "engine/C3DVector.h"
+-
+-#include "engine/CArray.h"
+-
+-class CCardinalSpline { public:                           // retail 0x14 bytes
+-    CArray<C3DVector> ControlPoints;               // +0x00
+-    float             Tension;                     // +0x0c
+-    bool              EndPointsConnected;          // +0x10
+-};
+-
+-struct CSplineRandomOffsetData {
+-    CCardinalSpline*  InitialSpline;               // +0x00
+-    CCardinalSpline   ThisSpline;                  // +0x04
+-    CCardinalSpline   PreviousSpline;              // +0x18
+-    bool              OffsetOnlyAtStartup;         // +0x2c
+-    bool              ResetEachFrame;              // +0x2d
+-    CArray<C3DVector> SplinePosOffsetLimits;       // +0x30
+-    CArray<C3DVector> SplinePosOffsetSpeed;        // +0x3c
+-};
+-
+-void __fastcall DeleteSplineRandomOffsetData(CSplineRandomOffsetData* data)
+-{
+-    if (data) {
+-        data->~CSplineRandomOffsetData();
+-        operator delete(data);
+-    }
+-}
+\ No newline at end of file
++// CCountedPointer<NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData>::DeleteData(void* data) -- the count block's per-type deleter: destroys the offset record (its four CArray buffers) and frees it
++// Leaf: ?DeleteData@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@SIXPAX@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B231E0, oracle length 82 bytes, static __fastcall (pointer in ecx).
++// Retail bytes:  push esi ; mov esi,ecx ; test esi,esi ; je R ; free [esi+3Ch], [esi+30h], [esi+18h], [esi+4] (each null-checked) ;
++//   push esi ; call operator delete ; add esp,4 ; R: pop esi ; ret
++// Name (LF6 link-first, 2026-12-19): Ego_r.pdb 0x00AE4540 + FableWin.pdb 0x02F609F0 ?DeleteData@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@SIXPAX@Z;
++//   CCountedPointer<NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData>::Reset 0x00B23240 stores 0x00B231E0 as the count block's delete function. Was a free stand-in over a local record model.
++// Form: an explicit instantiation of the shared engine/CCountedPointer.h DeleteData (`delete static_cast<T*>(data)`), pick-any like every
++//   other instance of the template; T is engine/CPSCSplineBase.h's nested CSplineRandomOffsetData (SERIAL_PASS29: the implicit destructor
++//   runs the two CCardinalSplines' and two CArrays' destructors), with the smallest include set that completes it.
++#define FABLE_RETAIL_CPSCSPLINEBASE_SERIAL_PASS29
++#define FABLE_RETAIL_CPSCSPLINEBASE_PASS23
++#define FABLE_RETAIL_CARRAY_ORIGINAL_USER_SPECIAL_MEMBERS_PASS22
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CPSCSplineBase.h"
++template void CCountedPointer<NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData>::DeleteData(void* data);

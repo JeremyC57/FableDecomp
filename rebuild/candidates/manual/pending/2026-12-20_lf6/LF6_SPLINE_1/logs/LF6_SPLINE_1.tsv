@@ -1,0 +1,4 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00b231e0	LF6	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@SIXPAX@Z	00b231e0	
+00b23240	LF6	respell	X_self	self_other	?Reset@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@QAEXPAVCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@Z	00b23240	
+00b22ee0	LF6	callee	binder	implicit_dtor	??1CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@XZ	00b22ee0	

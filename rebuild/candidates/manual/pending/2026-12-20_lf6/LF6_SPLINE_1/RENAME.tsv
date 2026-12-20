@@ -1,0 +1,4 @@
+old	new	address	note
+?DeleteSplineRandomOffsetData@@YIXPAUCSplineRandomOffsetData@@@Z	?DeleteData@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@SIXPAX@Z	00b231e0	the self (respell_batch)
+?Reset@CCountedPointer_00b231e0@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@QAEXPAVCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@Z	00b23240	the self (respell_batch)
+?Destroy_00b231e0@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@SIXPAX@Z	00b23240	the call / reference to 0x00B231E0 (respell_batch)
