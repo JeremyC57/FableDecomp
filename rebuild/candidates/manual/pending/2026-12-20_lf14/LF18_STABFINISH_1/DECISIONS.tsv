@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+0087e840	?FinishAction@CCreatureAction_StabbedToDeath@@UAEXXZ	pdb	RTTI: slot 4 of vftable 0x01277B74 (.?AVCCreatureAction_StabbedToDeath@@ : CCreatureActionBase). PDB sets: Ego_r.pdb and FableWin.pdb ?FinishAction@CCreatureAction_StabbedToDeath@@UAEXXZ (Ego_r combat_action_stealth.obj 0x00841EE0 after PerformAction 0x00841ED0; retail slot 3 PerformAction 0x0087E830 precedes it). Was ?FinishAction@CCreatureAction_Die@@UAEXXZ, shared with the Die override 0x008ED830 (slot 4 of 0x01287FC4, agree_pdb), byte-identical.	A

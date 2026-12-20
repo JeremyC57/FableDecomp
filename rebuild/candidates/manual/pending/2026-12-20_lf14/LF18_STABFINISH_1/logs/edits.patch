@@ -1,0 +1,75 @@
+diff --git a/rebuild/src/compiled/00/87/CCreatureActionStabbedToDeath_FinishAction_0087e840.cpp b/rebuild/src/compiled/00/87/CCreatureActionStabbedToDeath_FinishAction_0087e840.cpp
+index 13613fbfc9..147977a750 100644
+--- a/rebuild/src/compiled/00/87/CCreatureActionStabbedToDeath_FinishAction_0087e840.cpp
++++ b/rebuild/src/compiled/00/87/CCreatureActionStabbedToDeath_FinishAction_0087e840.cpp
+@@ -1,34 +1,39 @@
+-// CCreatureAction_Die::FinishAction  (retail 0x008ed830, __fastcall, void)
+-// Leaf: ?FinishAction@CCreatureAction_Die@@UAEXXZ
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-
+-#include "engine/CThing.h"
+-struct RetObj
+-{
+-};
+-
+-class CBaseObject;
++// CCreatureAction_StabbedToDeath::FinishAction() -- the base action's FinishAction, then kill the stabbed creature (CThing::Kill(true) on PCreature)
++// Leaf: ?FinishAction@CCreatureAction_StabbedToDeath@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0087E840, 27 bytes, `ret`.
++// Identity (LF18, kit LF18_STABFINISH_1): slot 4 of CCreatureAction_StabbedToDeath's vftable 0x01277B74 (RTTI .?AVCCreatureAction_StabbedToDeath@@
++//   : CCreatureActionBase; rebuild/manifest/rtti-vtables-full.tsv), named in two PDB sets: Ego_r.pdb / FableWin.pdb
++//   ?FinishAction@CCreatureAction_StabbedToDeath@@UAEXXZ (Ego_r combat_action_stealth.obj 0x00841EE0, right after PerformAction 0x00841ED0, as
++//   retail's slot 3 0x0087E830 PerformAction precedes it). Was CCreatureAction_Die's spelling (the Die override 0x008ED830, slot 4 of
++//   0x01287FC4, is byte-identical: both call the base FinishAction and kill PCreature), a group-1 collision.
++// Callees: CCreatureActionBase::FinishAction 0x00694430, CBaseIntelligentPointer::GetPItem 0x00A01B50 (PCreature +0x08), CThing::Kill 0x004C9B80.
++// Model: the shared engine/CCreatureAction_StabbedToDeath.h virtual model (FABLE_RETAIL_CCREATUREACTION_STABBEDTODEATH_VIRTUAL_MODEL) over
++//   engine/CCreatureActionBase.h with its PCreature member (FABLE_RETAIL_CCREATUREACTIONBASE_PCREATURE, Ego_r +0x08); replaces the row-local
++//   Base / CCreatureAction_Die / RetObj / SubObj models.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_PCREATURE
++#define FABLE_RETAIL_CCREATUREACTION_STABBEDTODEATH_VIRTUAL_MODEL
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/CTCBase.h"
++#include "engine/CThingCreatureBase.h"
+ #include "engine/CIntelligentPointer.h"
+-struct SubObj
+-{
+-};
+-
+-struct Base
+-{
+-    virtual void FinishAction();  // call 0x694430 (base FinishAction on this)
+-};
+-
+-class CCreatureAction_Die : public Base
+-{ public:
+-    int    filler;   // +4
+-    SubObj sub;      // +8
+-
+-    virtual void FinishAction();
+-};
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCreatureAction_StabbedToDeath.h"
+ 
+-void CCreatureAction_Die::FinishAction()
++void CCreatureAction_StabbedToDeath::FinishAction()
+ {
+-    Base::FinishAction();
+-    ((CThing*)(((RetObj*)((CBaseIntelligentPointer*)&(this->sub))->GetPItem())))->Kill(true);
+-}
+\ No newline at end of file
++    CCreatureActionBase::FinishAction();
++    PCreature->Kill(true);
++}
