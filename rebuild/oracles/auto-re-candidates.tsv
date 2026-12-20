@@ -15029,7 +15029,7 @@ address	name	length	bytes
 006567b8	NPlayerGui::CDrawQuestInfo::CQuestInfoElement::Update	3	b001c3
 006571b4	NPlayerGui::CDrawAbilityButtons::DrawExpressionList	3	c20800
 006571b7	NPlayerGui::CDrawAbilityButtons::DrawExpressionButton	3	c21800
-006571f0	NPlayerGui::CDrawAbilityButtonsPC::vfunc_2	5	e90fa9ffff
+006571f0	NPlayerGui::CDrawAbilityButtonsPC::Draw	5	e90fa9ffff
 00657220	NPlayerGui::CDrawAbilityButtonsPC::DrawAbilityList	5	e90669ffff
 0065d258	CCountedPointer<CVillageTaskPatrol>::DeleteData	11	85c974068b016a01ff10c3
 0065d2b1	CCountedPointer<CVillageTaskSecuritySweep>::DeleteData	11	85c974068b016a01ff10c3

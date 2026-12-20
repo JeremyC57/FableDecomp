@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00651b04	split_fixable	->	agree_pdb	1	?Draw@CDrawAbilityButtons@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+MOVE	006571f0	standin	->	agree_pdb	1	?Draw@CDrawAbilityButtonsPC@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -44251,7 +44251,6 @@ _ForwardTarget_005bca05	005bca05	005bcf4c
 _ForwardTarget_005ea400	005ea400	007d7c30
 _ForwardTarget_005fc510	005fc510	005fc610
 _ForwardTarget_00615420	00615420	00616870
-_ForwardTarget_00651b04	00651b04	006571f0
 _ForwardTarget_006a4ba0	006a4ba0	00661a60
 _ForwardTarget_007280c0	007280c0	007283f0
 _ForwardTarget_0073ac50	0073ac50	008d6770
@@ -46269,3 +46268,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ??1CSalRenderPanDelayMMX@@UAE@XZ	00c55570	00c55570
 ??1CSalRenderPanMMX@@UAE@XZ	00c555a0	00c555a0
 ??1CSalRenderDisableMMX@@UAE@XZ	00c555d0	00c555d0
+?Draw@CDrawAbilityButtonsPC@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	006571f0	006571f0
+?Draw@CDrawAbilityButtons@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00651b04	006571f0
