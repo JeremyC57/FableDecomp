@@ -1,0 +1,8 @@
+owner	old	new	target
+00461b5c	?ReleaseCur_0044f3b2@CCPtr@@QAEXXZ	?ReleaseData@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXXZ	0044f3b2
+005c04eb	?ReleaseCur_005c04bf@CCPtr@@QAEXXZ	?ReleaseData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXXZ	005c04bf
+005c1981	@FableH1_5c281c@4	??1?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	00414ea0
+007323d0	?Destroy_00732330@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCSpotLightInfo@CTCSpotLight@@@@SIXPAX@Z	00732330
+00731e20	?DeleteData@?$CCountedPointer@UCSpotLightInfo@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCSpotLightInfo@CTCSpotLight@@@@SIXPAX@Z	
+00731e20	?ReleaseData@?$CCountedPointer@UCSpotLightInfo@@@@QAEXXZ	?ReleaseData@?$CCountedPointer@VCSpotLightInfo@CTCSpotLight@@@@QAEXXZ	
+007320e0	??0CSpotLightInfo@@QAE@XZ	??0CSpotLightInfo@CTCSpotLight@@QAE@XZ	

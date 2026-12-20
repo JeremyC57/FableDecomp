@@ -1,0 +1,7 @@
+symbol	reason
+?ShareData@CCPtr@@QAEXPAXPAJ@Z	respell_batch: the text census greps `CCPtr::ShareData`, which also matches 6 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00461B5C
+?ShareData@CCPtr@@QAEXPAXPAJ@Z	respell_batch: the text census greps `CCPtr::ShareData`, which also matches 6 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x005C04EB
+?OnDie@CTCMapwho@@QAEXXZ	respell_batch: the text census greps `CTCMapwho::OnDie`, which also matches 21 other landed rows and 11 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x005C1981
+?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	respell_batch: the text census greps `?::?`, which also matches 9 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x008119A0
+?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	respell_batch: the text census greps `?::?`, which also matches 9 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x009A42B0
+?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	respell_batch: the text census greps `?::?`, which also matches 9 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x009D6A60

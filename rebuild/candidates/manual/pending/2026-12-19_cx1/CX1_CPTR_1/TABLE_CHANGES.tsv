@@ -1,0 +1,19 @@
+action	symbol	target	witness	note
+delete	?Destroy_00732330@@YIXPAX@Z	00732330	007323d0	respell_batch CX1_CPTR_1: every binder of this spelling is respelt (007323d0)
+rewitness	?Destroy_009a42b0@@YIXPAX@Z	009a42b0	009d6060	respell_batch CX1_CPTR_1: the witness is respelt; 2 binders remain
+delete	?Destroy_009d6a60@@YIXPAX@Z	009d6a60	00b433c0	respell_batch CX1_CPTR_1: every binder of this spelling is respelt (00b433c0)
+delete	?ReleaseCur_0044f3b2@CCPtr@@QAEXXZ	0044f3b2	00461b5c	respell_batch CX1_CPTR_1: every binder of this spelling is respelt (00461b5c)
+delete	?ReleaseCur_005c04bf@CCPtr@@QAEXXZ	005c04bf	005c04eb	respell_batch CX1_CPTR_1: every binder of this spelling is respelt (005c04eb)
+delete	?Reset@?$CCountedPointer@UCSpotLightInfo@@@@QAEXPAUCSpotLightInfo@@@Z	007323d0	00731e20	respell_batch CX1_CPTR_1: every binder of this spelling is respelt (00731e20)
+delete	?Reset@CSpotLightInfoPointer@@QAEXPAUCSpotLightInfo@@@Z	007323d0	007320e0	respell_batch CX1_CPTR_1: every binder of this spelling is respelt (007320e0)
+delete	?ShareData_005c04eb@CCPtr@@QAEXPAXPAJ@Z	005c04eb	005c077f	respell_batch CX1_CPTR_1: every binder of this spelling is respelt (005c077f)
+delete	@FableH1_5c281c@4	00414ea0	005c1981	respell_batch CX1_CPTR_1: every binder of this spelling is respelt (005c1981)
+add	?ShareData@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXPAVCPhysicalPrimitiveBase@NHitLocations@@PAVCCPPointerInfo@@@Z	00461b5c	00461b5c	respell_batch CX1_CPTR_1: the PDB spelling, bound by 00461b5c
+add	?ShareData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXPAVCPerItemData@NInventory@@PAVCCPPointerInfo@@@Z	005c04eb	005c04eb	respell_batch CX1_CPTR_1: the PDB spelling, bound by 005c04eb
+add	?Reset@?$CCountedPointer@VCSpotLightInfo@CTCSpotLight@@@@QAEXPAVCSpotLightInfo@CTCSpotLight@@@Z	007323d0	00731e20	respell_batch CX1_CPTR_1: the PDB spelling, bound by 00731e20
+add	?DeleteData@?$CCountedPointer@VCSpotLightInfo@CTCSpotLight@@@@SIXPAX@Z	00732330	00732330	respell_batch CX1_CPTR_1: the PDB spelling, bound by 00732330
+add	?DeleteData@?$CCountedPointer@VCEventBase@NEntityEvents@@@@SIXPAX@Z	008119a0	008119a0	respell_batch CX1_CPTR_1: the PDB spelling, bound by 008119a0
+add	?DeleteData@?$CCountedPointer@VCBankFileAsyncData@@@@SIXPAX@Z	009a42b0	009a42b0	respell_batch CX1_CPTR_1: the PDB spelling, bound by 009a42b0
+add	?Reset@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXPAVCBankFileAsyncData@@@Z	009a4490	009a4490	respell_batch CX1_CPTR_1: the PDB spelling, bound by 009a4490
+add	?DeleteData@?$CCountedPointer@VCBankFileAsyncEntry@@@@SIXPAX@Z	009d6a60	009d6a60	respell_batch CX1_CPTR_1: the PDB spelling, bound by 009d6a60
+add	?Reset@?$CCountedPointer@VCBankFileAsyncEntry@@@@QAEXPAVCBankFileAsyncEntry@@@Z	00b433c0	00b433c0	respell_batch CX1_CPTR_1: the PDB spelling, bound by 00b433c0

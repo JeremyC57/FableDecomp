@@ -1,0 +1,11 @@
+address	field	old	new
+008119a0	name	_global::DeleteViaVtable0_008119a0	CCountedPointer<NEntityEvents::CEventBase>::DeleteData
+009a42b0	name	_global::DeleteViaVtable0_009a42b0	CCountedPointer<CBankFileAsyncData>::DeleteData
+009d6a60	name	_global::DeleteViaVtable0_009d6a60	CCountedPointer<CBankFileAsyncEntry>::DeleteData
+005c1981	name	CTCMapwho::OnDie	CCountedPointer<std::vector<CCharString> >::DeleteData
+00461b5c	name	CCountedPointer<NUISystem::CAction>::ShareData	CCountedPointer<NHitLocations::CPhysicalPrimitiveBase>::ShareData
+005c04eb	name	CCountedPointer<NUISystem::CAction>::ShareData	CCountedPointer<NInventory::CPerItemData>::ShareData
+007323d0	name	CCountedPointer_00732330::Reset	CCountedPointer<CTCSpotLight::CSpotLightInfo>::Reset
+00732330	name	_unattributed::FreeSelf_00732330	CCountedPointer<CTCSpotLight::CSpotLightInfo>::DeleteData
+009a4490	name	CCountedPointer_009a42b0::Reset	CCountedPointer<CBankFileAsyncData>::Reset
+00b433c0	name	CCountedPointer_009d6a60::Reset	CCountedPointer<CBankFileAsyncEntry>::Reset
