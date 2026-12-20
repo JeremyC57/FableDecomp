@@ -1,0 +1,1066 @@
+diff --git a/rebuild/include/engine/CPersistTraits.h b/rebuild/include/engine/CPersistTraits.h
+index 1b62369c30..c4a1708488 100644
+--- a/rebuild/include/engine/CPersistTraits.h
++++ b/rebuild/include/engine/CPersistTraits.h
+@@ -66,6 +66,13 @@ public:
+     // long, 0x005CC6C0 for long); body below the class.
+     void TransferOut(CPersistContext& context,CCharString& out,const T& value);
+ #endif
++#if defined(FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT_NONCONST) && !defined(FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT)
++    // LF5 opt-in (link-first, row 0x0040F9D0 CPersistContext_TransferableVector<CActionInputControl>::TransferOut): the text writer with a
++    // non-const reference, as Ego_r.pdb 0x0040C7F0 + FableWin.pdb 0x0189A0C0 spell it for T = CActionInputControl
++    // (?TransferOut@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCActionInputControl@@@Z, out of line at
++    // 0x0040FA20). Declaration only, no layout change.
++    void TransferOut(CPersistContext& context,CCharString& out,T& value);
++#endif
+ };
+ #ifdef FABLE_RETAIL_CPERSISTTRAITS_ENGINE_GRAPHIC_PASS33
+ #include "engine/CEngineGraphic.h"
+diff --git a/rebuild/src/compiled/00/40/CPersistContextTransferableVectorCActionInputControl_TransferOut_0040f9d0.cpp b/rebuild/src/compiled/00/40/CPersistContextTransferableVectorCActionInputControl_TransferOut_0040f9d0.cpp
+index d1199b3750..f60c7ba5b3 100644
+--- a/rebuild/src/compiled/00/40/CPersistContextTransferableVectorCActionInputControl_TransferOut_0040f9d0.cpp
++++ b/rebuild/src/compiled/00/40/CPersistContextTransferableVectorCActionInputControl_TransferOut_0040f9d0.cpp
+@@ -1,64 +1,33 @@
+-// CPersistContext_TransferableVector<CActionInputControl>::TransferOut(CPersistContext* context, CCharString* out, long index) -- writes key binding `index` as text through a default CPersistTraits<CActionInputControl>
+-// Leaf: TransferOut
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0040F9D0, 72 bytes (+8 int3 padding), `ret 0Ch`.
+-// Callee: 0x0040FA20 CPersistTraits<CActionInputControl>::TransferOut(CPersistContext*, CCharString*,
+-// CActionInputControl*) (thiscall, `ret 0Ch`; writes "((action,controller,key,button,mouse,(x,y))").
+-// Persist WRITE hook (vtable 0x0122E010 slot 2; slot 3 is TransferIn 0x00411250, slot 1 Resize 0x00412C10, slot 0
+-// the count 0x0040F9B0) of CPersistContext_TransferableVector<CActionInputControl> { vptr; vector<T>* TransVector; }.
+-// The manifest's `<long>` is propagated: the 28-byte stride (`imul ecx,ecx,1Ch`) and the traits callee name the type
+-// (Ego_r.pdb CActionInputControl, 0x1c bytes: five enums and a C2DVector ControlDirection). The traits object
+-// ({ CActionInputControl DefaultVal; }, the `sub esp,1Ch` frame) is zeroed member by member through one register
+-// by the element's inline default constructor, ahead of the argument loads; no destructor runs.
+-// Naming (NF491 sr491): callee ?TransferOut@?$CPersistTraits@VCActionInputControl@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAVCActionInputControl@@@Z -> ?TransferOut@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCActionInputControl@@@Z (ptr2ref p0; unit with the self 0x0040FA20)
+-// Naming (NF491 sr491): callee ?TransferOut@?$CPersistTraits@VCActionInputControl@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAVCActionInputControl@@@Z -> ?TransferOut@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCActionInputControl@@@Z (ptr2ref p1; unit with the self 0x0040FA20)
+-// Naming (NF491 sr491): callee ?TransferOut@?$CPersistTraits@VCActionInputControl@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAVCActionInputControl@@@Z -> ?TransferOut@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCActionInputControl@@@Z (ptr2ref p2; unit with the self 0x0040FA20)
+-class CPersistContext;
+-class CStringParser;
+-class CCharString;
+-
+-class C2DVector {
+-public:
+-    float X;
+-    float Y;
+-};
+-
+-class CActionInputControl { public:
+-    long      GameAction;                          // +0x00 EGameAction
+-    long      ControllerType;                      // +0x04 EControllerType
+-    long      KeyboardKey;                         // +0x08 EInputKey
+-    long      XboxButton;                          // +0x0c EXboxControllerButton
+-    long      MouseButton;                         // +0x10 EMouseButtonControl
+-    C2DVector ControlDirection;                    // +0x14
+-    CActionInputControl() : GameAction(0), ControllerType(0), KeyboardKey(0), XboxButton(0), MouseButton(0)
+-    {
+-        ControlDirection.X = 0.0f;
+-        ControlDirection.Y = 0.0f;
+-    }
+-};
+-
+-template <class T> struct CRetailVector {
+-    T* m_pFirst;
+-    T* m_pLast;
+-    T* m_pEnd;
+-    T& operator[](long index) { return *(m_pFirst + index); }
+-};
+-
+-template <class T> struct CPersistTraits {
+-    T DefaultVal;
+-    void TransferOut(CPersistContext& context, CCharString& out, T& value);       // 0x0040FA20 for CActionInputControl
+-    void TransferIn(CPersistContext* context, CStringParser* parser, T* value);   // 0x004112A0 for CActionInputControl
+-};
+-
+-struct CPersistContext_TransferableVector {
+-    virtual long GetCount();
+-    virtual void Resize(long count);
+-    virtual void TransferOut(CPersistContext* context, CCharString* out, long index);
+-    virtual void TransferIn(CPersistContext* context, CStringParser* parser, long index);
+-    CRetailVector<CActionInputControl>* TransVector;   // +0x4
+-};
+-
+-void CPersistContext_TransferableVector::TransferOut(CPersistContext* context, CCharString* out, long index)
++// void CPersistContext_TransferableVector<CActionInputControl>::TransferOut(CPersistContext&, CCharString&, long) -- writes element `index` of the vector through a CPersistTraits<CActionInputControl> (0x0040FA20)
++// Leaf: ?TransferOut@?$CPersistContext_TransferableVector@VCActionInputControl@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0040F9D0, slot 2 of the vftable of CPersistContext_TransferableVector<CActionInputControl>.
++// Name evidence: Ego_r.pdb 0x0040C970 + FableWin.pdb 0x0189A030 ?TransferOut@?$CPersistContext_TransferableVector@VCActionInputControl@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z; retail symbol map tier P1 (vt,cdx: the retail vftable slot = the donor vftable slot).
++//   Was a shared stand-in spelling (group-1 collision). Form: the private TransferOut override of engine/CPersistContext_TransferableVector.h,
++//   template member definition + explicit instantiation (as the landed 0x00615920). The trait writer takes a non-const reference for this T
++//   (Ego_r / FableWin spelling of 0x0040FA20): engine/CPersistTraits.h opt-in FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT_NONCONST.
++#define FABLE_RETAIL_CPARSEDITEM
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CACTIONINPUTCONTROL_DEFAULT_CTOR
++#define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT_NONCONST
++#include "engine/CStringParser.h"
++#include "engine/CPersistContext.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistTraits.h"
++#include "engine/CPersistContext_TransferableVector.h"
++#include "engine/CActionInputControl.h"
++template <> void CPersistTraits<CActionInputControl>::TransferOut(CPersistContext& context, CCharString& out, CActionInputControl& value);   // 0x0040FA20
++template <class T>
++void CPersistContext_TransferableVector<T>::TransferOut(CPersistContext& context, CCharString& out, long index)
+ {
+-    CPersistTraits<CActionInputControl> traits;
+-    traits.TransferOut(*context, *out, (*TransVector)[index]);
+-}
+\ No newline at end of file
++    CPersistTraits<T> traits;
++    traits.TransferOut(context, out, (*TransVector)[index]);
++}
++template void CPersistContext_TransferableVector<CActionInputControl>::TransferOut(CPersistContext&, CCharString&, long);
+diff --git a/rebuild/src/compiled/00/41/CPersistContextTransferableVectorCActionInputControl_TransferIn_00411250.cpp b/rebuild/src/compiled/00/41/CPersistContextTransferableVectorCActionInputControl_TransferIn_00411250.cpp
+index 7b69b61ecd..9857e49bf8 100644
+--- a/rebuild/src/compiled/00/41/CPersistContextTransferableVectorCActionInputControl_TransferIn_00411250.cpp
++++ b/rebuild/src/compiled/00/41/CPersistContextTransferableVectorCActionInputControl_TransferIn_00411250.cpp
+@@ -1,65 +1,31 @@
+-// CPersistContext_TransferableVector<CActionInputControl>::TransferIn(CPersistContext* context, CStringParser* parser, long index) -- parses key binding `index` through a default CPersistTraits<CActionInputControl>
+-// Leaf: TransferIn
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00411250, 72 bytes (+8 int3 padding), `ret 0Ch`.
+-// Callee: 0x004112A0 CPersistTraits<CActionInputControl>::TransferIn(CPersistContext&, CStringParser&,
+-// CActionInputControl&) (thiscall, `ret 0Ch`; its manifest label `CPersistTraits<CSimVoice>` is propagated).
+-// Naming (C32X unit b1, 2026-12-11): the callee takes references, the Ego_r / FableWin spelling
+-//   ?TransferIn@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCActionInputControl@@@Z (Ego_r 0x0040D4E0,
+-//   FableWin 0x01898F80; the Codex pass 32 row 0x004112A0 defines it); was the pointer stand-in ...QAEXPAVCPersistContext@@PAVCStringParser@@PAVCActionInputControl@@@Z.
+-//   A reference passes the same address as the pointer did.
+-// Persist READ hook (vtable 0x0122E010 slot 3; slot 2 is TransferOut 0x0040F9D0, slot 1 Resize 0x00412C10, slot 0
+-// the count 0x0040F9B0) of CPersistContext_TransferableVector<CActionInputControl> { vptr; vector<T>* TransVector; }.
+-// The manifest's `<long>` is propagated: the 28-byte stride (`imul ecx,ecx,1Ch`) and the traits callee name the type
+-// (Ego_r.pdb CActionInputControl, 0x1c bytes: five enums and a C2DVector ControlDirection). The traits object
+-// ({ CActionInputControl DefaultVal; }, the `sub esp,1Ch` frame) is zeroed member by member through one register
+-// by the element's inline default constructor, ahead of the argument loads; no destructor runs.
+-class CPersistContext;
+-class CStringParser;
+-class CCharString;
+-
+-class C2DVector {
+-public:
+-    float X;
+-    float Y;
+-};
+-
+-class CActionInputControl { public:
+-    long      GameAction;                          // +0x00 EGameAction
+-    long      ControllerType;                      // +0x04 EControllerType
+-    long      KeyboardKey;                         // +0x08 EInputKey
+-    long      XboxButton;                          // +0x0c EXboxControllerButton
+-    long      MouseButton;                         // +0x10 EMouseButtonControl
+-    C2DVector ControlDirection;                    // +0x14
+-    CActionInputControl() : GameAction(0), ControllerType(0), KeyboardKey(0), XboxButton(0), MouseButton(0)
+-    {
+-        ControlDirection.X = 0.0f;
+-        ControlDirection.Y = 0.0f;
+-    }
+-};
+-
+-template <class T> struct CRetailVector {
+-    T* m_pFirst;
+-    T* m_pLast;
+-    T* m_pEnd;
+-    T& operator[](long index) { return *(m_pFirst + index); }
+-};
+-
+-template <class T> struct CPersistTraits {
+-    T DefaultVal;
+-    void TransferOut(CPersistContext* context, CCharString* out, T* value);       // 0x0040FA20 for CActionInputControl
+-    void TransferIn(CPersistContext& context, CStringParser& parser, T& value);   // 0x004112A0 for CActionInputControl
+-};
+-
+-struct CPersistContext_TransferableVector {
+-    virtual long GetCount();
+-    virtual void Resize(long count);
+-    virtual void TransferOut(CPersistContext* context, CCharString* out, long index);
+-    virtual void TransferIn(CPersistContext* context, CStringParser* parser, long index);
+-    CRetailVector<CActionInputControl>* TransVector;   // +0x4
+-};
+-
+-void CPersistContext_TransferableVector::TransferIn(CPersistContext* context, CStringParser* parser, long index)
++// void CPersistContext_TransferableVector<class CActionInputControl>::TransferIn(class CPersistContext &, class CStringParser &, long) -- parses element `index` of the vector through a CPersistTraits<CActionInputControl> (0x004112A0)
++// Leaf: ?TransferIn@?$CPersistContext_TransferableVector@VCActionInputControl@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00411250, slot 3 of the vftable of CPersistContext_TransferableVector<CActionInputControl>.
++// Name evidence: Ego_r.pdb 0x0040DB20 + FableWin.pdb 0x01898E90 ?TransferIn@?$CPersistContext_TransferableVector@VCActionInputControl@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z; retail symbol map tier P1 (vt,cdx: the retail vftable slot = the donor vftable slot).
++//   Was a shared stand-in spelling (group-1 collision). Form: the private TransferIn override of engine/CPersistContext_TransferableVector.h,
++//   template member definition + explicit instantiation (as the landed 0x00615920).
++#define FABLE_RETAIL_CPARSEDITEM
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CACTIONINPUTCONTROL_DEFAULT_CTOR
++#include "engine/CStringParser.h"
++#include "engine/CPersistContext.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistTraits.h"
++#include "engine/CPersistContext_TransferableVector.h"
++#include "engine/CActionInputControl.h"
++template <> void CPersistTraits<CActionInputControl>::TransferIn(CPersistContext& context, CStringParser& parser, CActionInputControl& value);   // 0x004112A0
++template <class T>
++void CPersistContext_TransferableVector<T>::TransferIn(CPersistContext& context, CStringParser& parser, long index)
+ {
+-    CPersistTraits<CActionInputControl> traits;
+-    traits.TransferIn(*context, *parser, (*TransVector)[index]);
+-}
+\ No newline at end of file
++    CPersistTraits<T> traits;
++    traits.TransferIn(context, parser, (*TransVector)[index]);
++}
++template void CPersistContext_TransferableVector<CActionInputControl>::TransferIn(CPersistContext&, CStringParser&, long);
+diff --git a/rebuild/src/compiled/00/49/CPersistContextTransferableVectorCCharString_TransferOut_0049b0b0.cpp b/rebuild/src/compiled/00/49/CPersistContextTransferableVectorCCharString_TransferOut_0049b0b0.cpp
+index 22570186b4..9b137f60cf 100644
+--- a/rebuild/src/compiled/00/49/CPersistContextTransferableVectorCCharString_TransferOut_0049b0b0.cpp
++++ b/rebuild/src/compiled/00/49/CPersistContextTransferableVectorCCharString_TransferOut_0049b0b0.cpp
+@@ -1,49 +1,30 @@
+-// CPersistContext_TransferableVector<CCharString>::TransferOut(CPersistContext*, CCharString*, long) -- writes element `index` of the CCharString vector through a CPersistTraits<CCharString> (0x0040E630) that owns a default string
+-// Leaf: TransferOut
+-// Name (2026-10-31, hand621 NAME_FIXES): the callee 0x0040E630 is ?TransferOut@?$CPersistTraits@VCCharString@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABV3@@Z
+-//   (Ego_r.pdb 0x0040C2D0 / FableWin.pdb 0x0189E7E0: references, value by const reference; was the pointer form). Bytes unchanged.
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0049B0B0, 59 bytes (+5 int3 padding).
+-// Callees: 0x0099E4B0 CCharString::CCharString(), 0x0040E630 CPersistTraits<CCharString>::TransferOut
+-// (CPersistContext*, CCharString*, CCharString*) (__fastcall), 0x0099EAE0 CCharString::~CCharString.
+-//
+-// Persist WRITE hook (vtable slot 2) of CPersistContext_TransferableVector<CCharString> (PDB: { vptr;
+-// vector<CCharString>* TransVector; }). The CPersistTraits<CCharString> local (PDB: { CCharString
+-// DefaultVal; }, the `push ecx` frame slot) is built first (its implicit constructor default-constructs
+-// the string, so `this` is parked in esi across the call), the writer appends
+-// &TransVector->first[index], and the implicit traits destructor destroys the string. The module is
+-// built without C++ exceptions (no EH frame around the string's lifetime).
+-class CPersistContext;
+-class CStringParser;
+-
+-class CCharString { public:
+-    struct SBlock* m_pBlock;
+-    CCharString();                         // 0x0099E4B0
+-    ~CCharString();                        // 0x0099EAE0
+-};
+-
+-template <class T> struct CRetailVector {
+-    T* m_pFirst;
+-    T* m_pLast;
+-    T* m_pEnd;
+-    T& operator[](long index) { return m_pFirst[index]; }
+-};
+-
+-template <class T> struct CPersistTraits {
+-    T DefaultVal;
+-    void TransferIn(CPersistContext& context, CStringParser& parser, T& value);       // 0x0040E510 for CCharString
+-    void TransferOut(CPersistContext& context, CCharString& out, const T& value);     // 0x0040E630 for CCharString
+-};
+-
+-struct CPersistContext_TransferableVector {
+-    virtual long GetCount();
+-    virtual void Resize(long count);
+-    virtual void TransferOut(CPersistContext* context, CCharString* out, long index);
+-    virtual void TransferIn(CPersistContext* context, CStringParser* parser, long index);
+-    CRetailVector<CCharString>* TransVector;   // +0x4
+-};
+-
+-void CPersistContext_TransferableVector::TransferOut(CPersistContext* context, CCharString* out, long index)
++// void CPersistContext_TransferableVector<class CCharString>::TransferOut(class CPersistContext &, class CCharString &, long) -- writes element `index` of the vector through a CPersistTraits<CCharString> (0x0040E630)
++// Leaf: ?TransferOut@?$CPersistContext_TransferableVector@VCCharString@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0049B0B0, slot 2 of the vftable of CPersistContext_TransferableVector<CCharString>.
++// Name evidence: Ego_r.pdb 0x0043D628 + FableWin.pdb 0x018B9510 ?TransferOut@?$CPersistContext_TransferableVector@VCCharString@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z; retail symbol map tier P1 (vt,cdx: the retail vftable slot = the donor vftable slot).
++//   Was a shared stand-in spelling (group-1 collision). Form: the private TransferOut override of engine/CPersistContext_TransferableVector.h,
++//   template member definition + explicit instantiation (as the landed 0x00615920).
++#define FABLE_RETAIL_CPARSEDITEM
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
++#include "engine/CStringParser.h"
++#include "engine/CPersistContext.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistTraits.h"
++#include "engine/CPersistContext_TransferableVector.h"
++template <> void CPersistTraits<CCharString>::TransferOut(CPersistContext& context, CCharString& out, const CCharString& value);   // 0x0040E630
++template <class T>
++void CPersistContext_TransferableVector<T>::TransferOut(CPersistContext& context, CCharString& out, long index)
+ {
+-    CPersistTraits<CCharString> traits;
+-    traits.TransferOut(*context, *out, (*TransVector)[index]);
+-}
+\ No newline at end of file
++    CPersistTraits<T> traits;
++    traits.TransferOut(context, out, (*TransVector)[index]);
++}
++template void CPersistContext_TransferableVector<CCharString>::TransferOut(CPersistContext&, CCharString&, long);
+diff --git a/rebuild/src/compiled/00/49/CPersistContextTransferableVector_TransferIn_0049b070.cpp b/rebuild/src/compiled/00/49/CPersistContextTransferableVector_TransferIn_0049b070.cpp
+index 2f148b3096..e7464200ba 100644
+--- a/rebuild/src/compiled/00/49/CPersistContextTransferableVector_TransferIn_0049b070.cpp
++++ b/rebuild/src/compiled/00/49/CPersistContextTransferableVector_TransferIn_0049b070.cpp
+@@ -1,49 +1,29 @@
+-// CPersistContext_TransferableVector::TransferIn(CPersistContext*, CStringParser*, long) -- parses element `index` of the CCharString vector through a CPersistTraits<CCharString> (0x0040E510) that owns a default string
+-// Leaf: TransferIn
+-// Name (2026-10-31, hand621 NAME_FIXES): the callee 0x0040E510 is ?TransferIn@?$CPersistTraits@VCCharString@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCCharString@@@Z
+-//   (Ego_r.pdb 0x0040C1F0 / FableWin.pdb 0x0189E580: reference parameters; was the pointer form). Bytes unchanged.
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0049B070, 59 bytes (+5 int3 padding).
+-// Callees: 0x0099E4B0 CCharString::CCharString(), 0x0040E510 CPersistTraits<CCharString>::TransferIn
+-// (CPersistContext*, CStringParser*, CCharString*) (__fastcall), 0x0099EAE0 CCharString::~CCharString.
+-//
+-// Persist READ hook (vtable slot 3) of CPersistContext_TransferableVector<CCharString> (PDB: { vptr;
+-// vector<CCharString>* TransVector; }). The CPersistTraits<CCharString> local (PDB: { CCharString
+-// DefaultVal; }, the `push ecx` frame slot) is built first (its implicit constructor default-constructs
+-// the string, so `this` is parked in esi across the call), the reader parses into
+-// &TransVector->first[index], and the implicit traits destructor destroys the string. The module is
+-// built without C++ exceptions (no EH frame around the string's lifetime).
+-class CPersistContext;
+-class CStringParser;
+-
+-class CCharString { public:
+-    struct SBlock* m_pBlock;
+-    CCharString();                         // 0x0099E4B0
+-    ~CCharString();                        // 0x0099EAE0
+-};
+-
+-template <class T> struct CRetailVector {
+-    T* m_pFirst;
+-    T* m_pLast;
+-    T* m_pEnd;
+-    T& operator[](long index) { return m_pFirst[index]; }
+-};
+-
+-template <class T> struct CPersistTraits {
+-    T DefaultVal;
+-    void TransferIn(CPersistContext& context, CStringParser& parser, T& value);       // 0x0040E510 for CCharString
+-    void TransferOut(CPersistContext* context, CCharString* out, T* value);           // 0x0040E630 for CCharString
+-};
+-
+-struct CPersistContext_TransferableVector {
+-    virtual long GetCount();
+-    virtual void Resize(long count);
+-    virtual void TransferOut(CPersistContext* context, CCharString* out, long index);
+-    virtual void TransferIn(CPersistContext* context, CStringParser* parser, long index);
+-    CRetailVector<CCharString>* TransVector;   // +0x4
+-};
+-
+-void CPersistContext_TransferableVector::TransferIn(CPersistContext* context, CStringParser* parser, long index)
++// void CPersistContext_TransferableVector<class CCharString>::TransferIn(class CPersistContext &, class CStringParser &, long) -- parses element `index` of the vector through a CPersistTraits<CCharString> (0x0040E510)
++// Leaf: ?TransferIn@?$CPersistContext_TransferableVector@VCCharString@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0049B070, slot 3 of the vftable of CPersistContext_TransferableVector<CCharString>.
++// Name evidence: Ego_r.pdb 0x0043D5DF + FableWin.pdb 0x018B91E0 ?TransferIn@?$CPersistContext_TransferableVector@VCCharString@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z; retail symbol map tier P1 (vt,cdx: the retail vftable slot = the donor vftable slot).
++//   Was a shared stand-in spelling (group-1 collision). Form: the private TransferIn override of engine/CPersistContext_TransferableVector.h,
++//   template member definition + explicit instantiation (as the landed 0x00615920).
++#define FABLE_RETAIL_CPARSEDITEM
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#include "engine/CStringParser.h"
++#include "engine/CPersistContext.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistTraits.h"
++#include "engine/CPersistContext_TransferableVector.h"
++template <> void CPersistTraits<CCharString>::TransferIn(CPersistContext& context, CStringParser& parser, CCharString& value);   // 0x0040E510
++template <class T>
++void CPersistContext_TransferableVector<T>::TransferIn(CPersistContext& context, CStringParser& parser, long index)
+ {
+-    CPersistTraits<CCharString> traits;
+-    traits.TransferIn(*context, *parser, (*TransVector)[index]);
+-}
+\ No newline at end of file
++    CPersistTraits<T> traits;
++    traits.TransferIn(context, parser, (*TransVector)[index]);
++}
++template void CPersistContext_TransferableVector<CCharString>::TransferIn(CPersistContext&, CStringParser&, long);
+diff --git a/rebuild/src/compiled/00/49/CPersistContextTransferableVector_vfunc0_0049b060.cpp b/rebuild/src/compiled/00/49/CPersistContextTransferableVector_vfunc0_0049b060.cpp
+index 0c9898a1ff..0fb0c7f411 100644
+--- a/rebuild/src/compiled/00/49/CPersistContextTransferableVector_vfunc0_0049b060.cpp
++++ b/rebuild/src/compiled/00/49/CPersistContextTransferableVector_vfunc0_0049b060.cpp
+@@ -1,12 +1,15 @@
+-// Element count of the vector reached through the member pointer at this+0x4
+-// Leaf: ?Size@T@@QAEHXZ
+-// (`(last - first) >> 2`). __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct Vec { int* first; int* last; };
+-struct T {
+-    char pad_0[0x4];
+-    Vec* vec;
+-    int Size();
+-};
+-#pragma pack(pop)
+-int T::Size() { return this->vec->last - this->vec->first; }
+\ No newline at end of file
++// long CPersistContext_TransferableVector<class CCharString>::Size(void) -- the element count of the transferred vector
++// Leaf: ?Size@?$CPersistContext_TransferableVector@VCCharString@@@@EAEJXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0049B060, slot 0 of the vftable of CPersistContext_TransferableVector<CCharString>.
++// Name evidence: FableWin.pdb 0x018B9130 ?Size@?$CPersistContext_TransferableVector@VCCharString@@@@EAEJXZ; retail symbol map tier P1 (vt,cdx: the retail vftable slot = the donor vftable slot).
++//   Was a shared stand-in spelling (group-1 collision). Form: the private Size override of engine/CPersistContext_TransferableVector.h,
++//   template member definition + explicit instantiation (as the landed 0x0057F745 / 0x00CDD040).
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "engine/CPersistContext_TransferableVector.h"
++template <class T>
++long CPersistContext_TransferableVector<T>::Size()
++{
++    return TransVector->size();
++}
++template long CPersistContext_TransferableVector<CCharString >::Size();
+diff --git a/rebuild/src/compiled/00/4a/CPersistContextTransferableComponentdouble_TransferOut_004aa410.cpp b/rebuild/src/compiled/00/4a/CPersistContextTransferableComponentdouble_TransferOut_004aa410.cpp
+index a49f75d1d1..e996c16206 100644
+--- a/rebuild/src/compiled/00/4a/CPersistContextTransferableComponentdouble_TransferOut_004aa410.cpp
++++ b/rebuild/src/compiled/00/4a/CPersistContextTransferableComponentdouble_TransferOut_004aa410.cpp
+@@ -1,27 +1,20 @@
+-// CPersistContext_TransferableComponent<double>::TransferOut(CPersistContext*, CCharString*) -- truncates the double behind the target pointer to a long local and hands its address to the long writer 0x009E2560
+-// Leaf: TransferOut
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004AA410, 36 bytes.
+-// Callees: 0x00BFEA70 __ftol2 (CRT, implicit), 0x009E2560 TransferOutLong (__fastcall: context in ecx,
+-// output string in edx, &value on the stack).
+-//
+-// Persist WRITE hook (vtable slot 0) of a double component that is saved as a whole number: the
+-// component holds a pointer to the double at +0x4; `fld qword ptr [eax] ; call __ftol2` is the C cast
+-// to long, the result is stored into the `push ecx` frame slot whose address goes to the long writer.
+-class CPersistContext;
+-class CCharString;
+-// Naming (DEF76): 0x009E2560 ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z (Ego_r.pdb + FableWin.pdb; static __fastcall: context ecx, out edx,
+-//   the value pushed by reference). Was the free stand-in `TransferOutLong`; bytes unchanged.
++// void CPersistContext_TransferableComponent<double>::TransferOut(class CPersistContext &, class CCharString &) -- writes the component as a whole number through the long writer CPersistTraitsSLONG::TransferOut 0x009E2560
++// Leaf: ?TransferOut@?$CPersistContext_TransferableComponent@N@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004AA410, slot 0 of the vftable of CPersistContext_TransferableComponent<double>.
++// Name evidence: Ego_r.pdb 0x004B2160 + FableWin.pdb 0x01B63B00 ?TransferOut@?$CPersistContext_TransferableComponent@N@@EAEXAAVCPersistContext@@AAVCCharString@@@Z; retail symbol map tier P2 (byt,vt,cdx: the retail vftable slot = the donor vftable slot).
++//   Was a shared stand-in spelling (group-1 collision). Form: the private TransferOut override of
++//   engine/CPersistContext_TransferableComponent.h, template member definition + explicit instantiation (as the landed 0x004AA340).
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#include "engine/CPersistContext.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistContext_TransferableComponent.h"
+ #define FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY
+ #define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
+ #include "engine/CPersistTraits.h"
+-
+-struct CPersistContext_TransferableComponent {
+-    virtual void TransferOut(CPersistContext* context, CCharString* out);
+-    double* m_pValue;                      // +0x4
+-};
+-
+-void CPersistContext_TransferableComponent::TransferOut(CPersistContext* context, CCharString* out)
++template <class T>
++void CPersistContext_TransferableComponent<T>::TransferOut(CPersistContext& context, CCharString& out)
+ {
+-    long value = (long)*m_pValue;
+-    CPersistTraitsSLONG::TransferOut(*context, *out, value);
+-}
+\ No newline at end of file
++    long value = (long)*Object;
++    CPersistTraitsSLONG::TransferOut(context, out, value);
++}
++template void CPersistContext_TransferableComponent<double>::TransferOut(CPersistContext& context, CCharString& out);
+diff --git a/rebuild/src/compiled/00/4c/CPersistContextTransferableComponentshort_TransferOut_004cbd30.cpp b/rebuild/src/compiled/00/4c/CPersistContextTransferableComponentshort_TransferOut_004cbd30.cpp
+index 24bfad3637..a2b5675757 100644
+--- a/rebuild/src/compiled/00/4c/CPersistContextTransferableComponentshort_TransferOut_004cbd30.cpp
++++ b/rebuild/src/compiled/00/4c/CPersistContextTransferableComponentshort_TransferOut_004cbd30.cpp
+@@ -1,27 +1,20 @@
+-// CPersistContext_TransferableComponent<short>::TransferOut(CPersistContext*, CCharString*) -- sign-extends the short behind the target pointer to a long local and hands its address to the long writer 0x009E2560
+-// Leaf: TransferOut
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004CBD30, 31 bytes (+1 int3 padding).
+-// Callee: 0x009E2560 TransferOutLong (__fastcall: context in ecx, output string in edx, &value on the stack).
+-//
+-// Persist WRITE hook (vtable slot 0) of a two-byte transferable component: the component holds a
+-// pointer to the transferred short at +0x4. The short is sign-extended (`movsx ecx, word ptr`) into
+-// a long local (the `push ecx` frame slot) whose address goes to the long writer. Same shape as the
+-// landed 0x007B41A0 family; the element type comes from the `movsx` width.
+-class CPersistContext;
+-class CCharString;
+-// Naming (DEF76): 0x009E2560 ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z (Ego_r.pdb + FableWin.pdb; static __fastcall: context ecx, out edx,
+-//   the value pushed by reference). Was the free stand-in `TransferOutLong`; bytes unchanged.
++// void CPersistContext_TransferableComponent<short>::TransferOut(class CPersistContext &, class CCharString &) -- writes the component as a whole number through the long writer CPersistTraitsSLONG::TransferOut 0x009E2560
++// Leaf: ?TransferOut@?$CPersistContext_TransferableComponent@F@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004CBD30, slot 0 of the vftable of CPersistContext_TransferableComponent<short>.
++// Name evidence: Ego_r.pdb 0x004CDC70 + FableWin.pdb 0x01D03120 ?TransferOut@?$CPersistContext_TransferableComponent@F@@EAEXAAVCPersistContext@@AAVCCharString@@@Z; retail symbol map tier P2 (byt,vt,cdx: the retail vftable slot = the donor vftable slot).
++//   Was a shared stand-in spelling (group-1 collision). Form: the private TransferOut override of
++//   engine/CPersistContext_TransferableComponent.h, template member definition + explicit instantiation (as the landed 0x004AA340).
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#include "engine/CPersistContext.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistContext_TransferableComponent.h"
+ #define FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY
+ #define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
+ #include "engine/CPersistTraits.h"
+-
+-struct CPersistContext_TransferableComponent {
+-    virtual void TransferOut(CPersistContext* context, CCharString* out);
+-    short* m_pValue;                       // +0x4
+-};
+-
+-void CPersistContext_TransferableComponent::TransferOut(CPersistContext* context, CCharString* out)
++template <class T>
++void CPersistContext_TransferableComponent<T>::TransferOut(CPersistContext& context, CCharString& out)
+ {
+-    long value = *m_pValue;
+-    CPersistTraitsSLONG::TransferOut(*context, *out, value);
+-}
+\ No newline at end of file
++    long value = *Object;
++    CPersistTraitsSLONG::TransferOut(context, out, value);
++}
++template void CPersistContext_TransferableComponent<short>::TransferOut(CPersistContext& context, CCharString& out);
+diff --git a/rebuild/src/compiled/00/56/CPersistContextTransferableVector_vfunc0_00566320.cpp b/rebuild/src/compiled/00/56/CPersistContextTransferableVector_vfunc0_00566320.cpp
+index 0c9898a1ff..595b63812d 100644
+--- a/rebuild/src/compiled/00/56/CPersistContextTransferableVector_vfunc0_00566320.cpp
++++ b/rebuild/src/compiled/00/56/CPersistContextTransferableVector_vfunc0_00566320.cpp
+@@ -1,12 +1,13 @@
+-// Element count of the vector reached through the member pointer at this+0x4
+-// Leaf: ?Size@T@@QAEHXZ
+-// (`(last - first) >> 2`). __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct Vec { int* first; int* last; };
+-struct T {
+-    char pad_0[0x4];
+-    Vec* vec;
+-    int Size();
+-};
+-#pragma pack(pop)
+-int T::Size() { return this->vec->last - this->vec->first; }
+\ No newline at end of file
++// long CPersistContext_TransferableVector<int>::Size(void) -- the element count of the transferred vector
++// Leaf: ?Size@?$CPersistContext_TransferableVector@H@@EAEJXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00566320, slot 0 of the vftable of CPersistContext_TransferableVector<int>.
++// Name evidence: Ego_r.pdb 0x006A2FA0 + FableWin.pdb 0x022FCA90 ?Size@?$CPersistContext_TransferableVector@H@@EAEJXZ; retail symbol map tier P1 (vt,cdxr: the retail vftable slot = the donor vftable slot).
++//   Was a shared stand-in spelling (group-1 collision). Form: the private Size override of engine/CPersistContext_TransferableVector.h,
++//   template member definition + explicit instantiation (as the landed 0x0057F745 / 0x00CDD040).
++#include "engine/CPersistContext_TransferableVector.h"
++template <class T>
++long CPersistContext_TransferableVector<T>::Size()
++{
++    return TransVector->size();
++}
++template long CPersistContext_TransferableVector<int >::Size();
+diff --git a/rebuild/src/compiled/00/61/CPersistContextTransferableVectorCTCInventoryMapCUIRegionInfo_TransferIn_00615e10.cpp b/rebuild/src/compiled/00/61/CPersistContextTransferableVectorCTCInventoryMapCUIRegionInfo_TransferIn_00615e10.cpp
+index acb90b8c1e..aec473a561 100644
+--- a/rebuild/src/compiled/00/61/CPersistContextTransferableVectorCTCInventoryMapCUIRegionInfo_TransferIn_00615e10.cpp
++++ b/rebuild/src/compiled/00/61/CPersistContextTransferableVectorCTCInventoryMapCUIRegionInfo_TransferIn_00615e10.cpp
+@@ -1,58 +1,30 @@
+-// CPersistContext_TransferableVector<CTCInventoryMap::CUIRegionInfo>::TransferIn(CPersistContext* context, CStringParser* parser, long index) -- parses map region record `index` through a default CPersistTraits<CUIRegionInfo>
+-// Leaf: TransferIn
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00615E10, 85 bytes (+11 int3 padding), `ret 0Ch`.
+-// Callee: 0x00615E70 CPersistTraits<CTCInventoryMap::CUIRegionInfo>::TransferIn(CPersistContext*, CStringParser*,
+-// CUIRegionInfo*) (thiscall, `ret 0Ch`).
+-// Persist READ hook (vtable 0x01257178 slot 3; slot 2 is TransferOut 0x00614230, slot 1 Resize 0x00619420, slot 0 the
+-// count 0x00614210) of CPersistContext_TransferableVector<CTCInventoryMap::CUIRegionInfo>. The manifest's `<long>` is
+-// propagated: the 40-byte stride (`lea edx,[eax+eax*4] ; lea ecx,[eax+edx*8]`) and the traits callee name the type
+-// (Ego_r.pdb CUIRegionInfo, 0x28 bytes: ten longs Region..Taverns). The traits object ({ CUIRegionInfo DefaultVal; },
+-// the `sub esp,28h` frame) is zeroed member by member through one register by the record's inline constructor.
+-class CPersistContext;
+-class CStringParser;
+-class CCharString;
+-
+-struct CUIRegionInfo {                             // CTCInventoryMap::CUIRegionInfo, 0x28 bytes
+-    long Region;                                   // +0x00
+-    long Shops;                                    // +0x04
+-    long BarberShops;                              // +0x08
+-    long TitleShops;                               // +0x0c
+-    long TatooShops;                               // +0x10
+-    long ShopsForSale;                             // +0x14
+-    long HousesForSale;                            // +0x18
+-    long ShopsOwned;                               // +0x1c
+-    long HousesOwned;                              // +0x20
+-    long Taverns;                                  // +0x24
+-    CUIRegionInfo()
+-        : Region(0), Shops(0), BarberShops(0), TitleShops(0), TatooShops(0), ShopsForSale(0), HousesForSale(0),
+-          ShopsOwned(0), HousesOwned(0), Taverns(0)
+-    {
+-    }
+-};
+-
+-template <class T> struct CRetailVector {
+-    T* m_pFirst;
+-    T* m_pLast;
+-    T* m_pEnd;
+-    T& operator[](long index) { return *(m_pFirst + index); }
+-};
+-
+-template <class T> struct CPersistTraits {
+-    T DefaultVal;
+-    void TransferOut(CPersistContext* context, CCharString* out, T* value);       // 0x00614290 for CUIRegionInfo
+-    void TransferIn(CPersistContext* context, CStringParser* parser, T* value);   // 0x00615E70 for CUIRegionInfo
+-};
+-
+-struct CPersistContext_TransferableVector {
+-    virtual long GetCount();
+-    virtual void Resize(long count);
+-    virtual void TransferOut(CPersistContext* context, CCharString* out, long index);
+-    virtual void TransferIn(CPersistContext* context, CStringParser* parser, long index);
+-    CRetailVector<CUIRegionInfo>* TransVector;         // +0x4
+-};
+-
+-void CPersistContext_TransferableVector::TransferIn(CPersistContext* context, CStringParser* parser, long index)
++// void CPersistContext_TransferableVector<class CTCInventoryMap::CUIRegionInfo>::TransferIn(class CPersistContext &, class CStringParser &, long) -- parses element `index` of the vector through a CPersistTraits<CTCInventoryMap::CUIRegionInfo> (0x00615E70)
++// Leaf: ?TransferIn@?$CPersistContext_TransferableVector@VCUIRegionInfo@CTCInventoryMap@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00615E10, slot 3 of the vftable of CPersistContext_TransferableVector<CTCInventoryMap::CUIRegionInfo>.
++// Name evidence: Ego_r.pdb 0x00666F30 + FableWin.pdb 0x020C69D0 ?TransferIn@?$CPersistContext_TransferableVector@VCUIRegionInfo@CTCInventoryMap@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z; retail symbol map tier P1 (vt,cdx: the retail vftable slot = the donor vftable slot).
++//   Was a shared stand-in spelling (group-1 collision). Form: the private TransferIn override of engine/CPersistContext_TransferableVector.h,
++//   template member definition + explicit instantiation (as the landed 0x00615920).
++#define FABLE_RETAIL_CPARSEDITEM
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#include "engine/CStringParser.h"
++#include "engine/CPersistContext.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistTraits.h"
++#include "engine/CPersistContext_TransferableVector.h"
++#include "engine/CTCInventoryMap.h"
++template <> void CPersistTraits<CTCInventoryMap::CUIRegionInfo>::TransferIn(CPersistContext& context, CStringParser& parser, CTCInventoryMap::CUIRegionInfo& value);   // 0x00615E70
++template <class T>
++void CPersistContext_TransferableVector<T>::TransferIn(CPersistContext& context, CStringParser& parser, long index)
+ {
+-    CPersistTraits<CUIRegionInfo> traits;
+-    traits.TransferIn(context, parser, &(*TransVector)[index]);
+-}
+\ No newline at end of file
++    CPersistTraits<T> traits;
++    traits.TransferIn(context, parser, (*TransVector)[index]);
++}
++template void CPersistContext_TransferableVector<CTCInventoryMap::CUIRegionInfo>::TransferIn(CPersistContext&, CStringParser&, long);
+diff --git a/rebuild/src/compiled/00/61/CPersistContextTransferableVectorCTCInventoryMapCUIRegionInfo_TransferOut_00614230.cpp b/rebuild/src/compiled/00/61/CPersistContextTransferableVectorCTCInventoryMapCUIRegionInfo_TransferOut_00614230.cpp
+index d222b5ea2b..0535e9e5ba 100644
+--- a/rebuild/src/compiled/00/61/CPersistContextTransferableVectorCTCInventoryMapCUIRegionInfo_TransferOut_00614230.cpp
++++ b/rebuild/src/compiled/00/61/CPersistContextTransferableVectorCTCInventoryMapCUIRegionInfo_TransferOut_00614230.cpp
+@@ -1,58 +1,31 @@
+-// CPersistContext_TransferableVector<CTCInventoryMap::CUIRegionInfo>::TransferOut(CPersistContext* context, CCharString* out, long index) -- writes map region record `index` as text through a default CPersistTraits<CUIRegionInfo>
+-// Leaf: TransferOut
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00614230, 85 bytes (+11 int3 padding), `ret 0Ch`.
+-// Callee: 0x00614290 CPersistTraits<CTCInventoryMap::CUIRegionInfo>::TransferOut(CPersistContext*, CCharString*,
+-// CUIRegionInfo*) (thiscall, `ret 0Ch`).
+-// Persist WRITE hook (vtable 0x01257178 slot 2; slot 3 is TransferIn 0x00615E10, slot 1 Resize 0x00619420, slot 0 the
+-// count 0x00614210) of CPersistContext_TransferableVector<CTCInventoryMap::CUIRegionInfo>. The manifest's `<long>` is
+-// propagated: the 40-byte stride (`lea edx,[eax+eax*4] ; lea ecx,[eax+edx*8]`) and the traits callee name the type
+-// (Ego_r.pdb CUIRegionInfo, 0x28 bytes: ten longs Region..Taverns). The traits object ({ CUIRegionInfo DefaultVal; },
+-// the `sub esp,28h` frame) is zeroed member by member through one register by the record's inline constructor.
+-class CPersistContext;
+-class CStringParser;
+-class CCharString;
+-
+-struct CUIRegionInfo {                             // CTCInventoryMap::CUIRegionInfo, 0x28 bytes
+-    long Region;                                   // +0x00
+-    long Shops;                                    // +0x04
+-    long BarberShops;                              // +0x08
+-    long TitleShops;                               // +0x0c
+-    long TatooShops;                               // +0x10
+-    long ShopsForSale;                             // +0x14
+-    long HousesForSale;                            // +0x18
+-    long ShopsOwned;                               // +0x1c
+-    long HousesOwned;                              // +0x20
+-    long Taverns;                                  // +0x24
+-    CUIRegionInfo()
+-        : Region(0), Shops(0), BarberShops(0), TitleShops(0), TatooShops(0), ShopsForSale(0), HousesForSale(0),
+-          ShopsOwned(0), HousesOwned(0), Taverns(0)
+-    {
+-    }
+-};
+-
+-template <class T> struct CRetailVector {
+-    T* m_pFirst;
+-    T* m_pLast;
+-    T* m_pEnd;
+-    T& operator[](long index) { return *(m_pFirst + index); }
+-};
+-
+-template <class T> struct CPersistTraits {
+-    T DefaultVal;
+-    void TransferOut(CPersistContext* context, CCharString* out, T* value);       // 0x00614290 for CUIRegionInfo
+-    void TransferIn(CPersistContext* context, CStringParser* parser, T* value);   // 0x00615E70 for CUIRegionInfo
+-};
+-
+-struct CPersistContext_TransferableVector {
+-    virtual long GetCount();
+-    virtual void Resize(long count);
+-    virtual void TransferOut(CPersistContext* context, CCharString* out, long index);
+-    virtual void TransferIn(CPersistContext* context, CStringParser* parser, long index);
+-    CRetailVector<CUIRegionInfo>* TransVector;         // +0x4
+-};
+-
+-void CPersistContext_TransferableVector::TransferOut(CPersistContext* context, CCharString* out, long index)
++// void CPersistContext_TransferableVector<class CTCInventoryMap::CUIRegionInfo>::TransferOut(class CPersistContext &, class CCharString &, long) -- writes element `index` of the vector through a CPersistTraits<CTCInventoryMap::CUIRegionInfo> (0x00614290)
++// Leaf: ?TransferOut@?$CPersistContext_TransferableVector@VCUIRegionInfo@CTCInventoryMap@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00614230, slot 2 of the vftable of CPersistContext_TransferableVector<CTCInventoryMap::CUIRegionInfo>.
++// Name evidence: Ego_r.pdb 0x00665610 + FableWin.pdb 0x020C8710 ?TransferOut@?$CPersistContext_TransferableVector@VCUIRegionInfo@CTCInventoryMap@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z; retail symbol map tier P1 (vt,cdx: the retail vftable slot = the donor vftable slot).
++//   Was a shared stand-in spelling (group-1 collision). Form: the private TransferOut override of engine/CPersistContext_TransferableVector.h,
++//   template member definition + explicit instantiation (as the landed 0x00615920).
++#define FABLE_RETAIL_CPARSEDITEM
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
++#include "engine/CStringParser.h"
++#include "engine/CPersistContext.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistTraits.h"
++#include "engine/CPersistContext_TransferableVector.h"
++#include "engine/CTCInventoryMap.h"
++template <> void CPersistTraits<CTCInventoryMap::CUIRegionInfo>::TransferOut(CPersistContext& context, CCharString& out, const CTCInventoryMap::CUIRegionInfo& value);   // 0x00614290
++template <class T>
++void CPersistContext_TransferableVector<T>::TransferOut(CPersistContext& context, CCharString& out, long index)
+ {
+-    CPersistTraits<CUIRegionInfo> traits;
+-    traits.TransferOut(context, out, &(*TransVector)[index]);
+-}
+\ No newline at end of file
++    CPersistTraits<T> traits;
++    traits.TransferOut(context, out, (*TransVector)[index]);
++}
++template void CPersistContext_TransferableVector<CTCInventoryMap::CUIRegionInfo>::TransferOut(CPersistContext&, CCharString&, long);
+diff --git a/rebuild/src/compiled/00/61/CPersistContextTransferableVector_TransferIn_00614430.cpp b/rebuild/src/compiled/00/61/CPersistContextTransferableVector_TransferIn_00614430.cpp
+index 99dbb0e4a8..5b55422426 100644
+--- a/rebuild/src/compiled/00/61/CPersistContextTransferableVector_TransferIn_00614430.cpp
++++ b/rebuild/src/compiled/00/61/CPersistContextTransferableVector_TransferIn_00614430.cpp
+@@ -1,37 +1,17 @@
+-// CPersistContext_TransferableVector::TransferIn(CPersistContext*, CStringParser*, long) -- reads a 64-bit integer with CStringParser::ReadAsUHUGE into element `index` of the vector
+-// Leaf: TransferIn
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00614430, 30 bytes (+2 int3 padding).
+-// Callee: 0x009BA5B0 CStringParser::ReadAsUHUGE (__fastcall, result in edx:eax).
+-//
+-// Persist READ hook (vtable slot 3) of CPersistContext_TransferableVector<__int64> (PDB layout of the
+-// family: { vptr; vector<T>* TransVector; }). The vector's first pointer is read before the call
+-// (kept in esi: a named local), the parser (second argument) is `this` of the reader, and the index
+-// is re-read from its slot after the call for the two dword stores (`[esi+ecx*8]`, `[esi+ecx*8+4]`).
+-class CPersistContext;
+-class CCharString;
+-
+-class CStringParser {
+-public:
+-    unsigned __int64 ReadAsUHUGE();   // 0x009BA5B0 (Ego_r.pdb ?ReadAsUHUGE@CStringParser@@QAE_KXZ)
+-private:                    // 0x009BA5B0
+-};
+-
+-template <class T> struct CRetailVector {
+-    T* m_pFirst;
+-    T* m_pLast;
+-    T* m_pEnd;
+-};
+-
+-struct CPersistContext_TransferableVector {
+-    virtual long GetCount();
+-    virtual void Resize(long count);
+-    virtual void TransferOut(CPersistContext* context, CCharString* out, long index);
+-    virtual void TransferIn(CPersistContext* context, CStringParser* parser, long index);
+-    CRetailVector<__int64>* TransVector;   // +0x4
+-};
+-
+-void CPersistContext_TransferableVector::TransferIn(CPersistContext* context, CStringParser* parser, long index)
++// void CPersistContext_TransferableVector<unsigned __int64>::TransferIn(CPersistContext&, CStringParser&, long) -- reads element `index` as an unsigned 64-bit number (CStringParser::ReadAsUHUGE 0x009BA5B0)
++// Leaf: ?TransferIn@?$CPersistContext_TransferableVector@_K@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00614430, slot 3 of the vftable of CPersistContext_TransferableVector<unsigned __int64>.
++// Name evidence: Ego_r.pdb 0x00665640 + FableWin.pdb 0x020C8B00 ?TransferIn@?$CPersistContext_TransferableVector@_K@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z; retail symbol map tier P1 (vt,cdx: the retail vftable slot = the donor vftable slot).
++//   Was a shared stand-in spelling (group-1 collision). Form: the private TransferIn override of engine/CPersistContext_TransferableVector.h,
++//   explicit specialization for unsigned __int64 (the CPersistTraits<unsigned __int64> reader inline, as the landed component reader 0x0044B7E0).
++#define FABLE_RETAIL_CPARSEDITEM
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CSTRINGPARSER_READASUHUGE
++#include "engine/CStringParser.h"
++#include "engine/CPersistContext_TransferableVector.h"
++template <> void CPersistContext_TransferableVector<unsigned __int64>::TransferIn(CPersistContext& context, CStringParser& parser, long index)
+ {
+-    __int64* first = TransVector->m_pFirst;
+-    first[index] = ((CStringParser*)parser)->ReadAsUHUGE();
+-}
+\ No newline at end of file
++    unsigned __int64& value = (*TransVector)[index];
++    value = parser.ReadAsUHUGE();
++}
+diff --git a/rebuild/src/compiled/00/61/CPersistContextTransferableVector_vfunc0_00614420.cpp b/rebuild/src/compiled/00/61/CPersistContextTransferableVector_vfunc0_00614420.cpp
+index bf2fa49b64..37e665e78c 100644
+--- a/rebuild/src/compiled/00/61/CPersistContextTransferableVector_vfunc0_00614420.cpp
++++ b/rebuild/src/compiled/00/61/CPersistContextTransferableVector_vfunc0_00614420.cpp
+@@ -1,26 +1,13 @@
+-// CPersistContext_TransferableVector::vfunc_0() -- the element count (8-byte elements) of the range object at +0x4
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00614420, oracle length 12 bytes.
+-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); the batch README records the lane verdict.
+-//
+-// Retail bytes:  mov ecx, dword ptr [ecx + 4] ; mov eax, dword ptr [ecx + 4] ; sub eax, dword ptr [ecx] ; sar eax, 3 ; ret 
+-// Tiny-body shape `GetCountThrough` synthesised from the instruction pattern (the class comes from the
+-// manifest label when it is a plain class name, else the method is landed under a descriptive
+-// placeholder); member names are descriptive. 
+-struct SElement { unsigned char _body[0x8]; };
+-
+-struct CRange {
+-    SElement* m_first;
+-    SElement* m_last;
+-};
+-
+-struct CPersistContext_TransferableVector {
+-    unsigned char _pad[0x4];
+-    CRange* m_pRange;                      // +0x4
+-    long vfunc_0();
+-};
+-
+-long CPersistContext_TransferableVector::vfunc_0()
++// long CPersistContext_TransferableVector<unsigned __int64>::Size(void) -- the element count of the transferred vector
++// Leaf: ?Size@?$CPersistContext_TransferableVector@_K@@EAEJXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00614420, slot 0 of the vftable of CPersistContext_TransferableVector<unsigned __int64>.
++// Name evidence: FableWin.pdb 0x020C8A60 ?Size@?$CPersistContext_TransferableVector@_K@@EAEJXZ; retail symbol map tier P1 (vt,cdx: the retail vftable slot = the donor vftable slot).
++//   Was a shared stand-in spelling (group-1 collision). Form: the private Size override of engine/CPersistContext_TransferableVector.h,
++//   template member definition + explicit instantiation (as the landed 0x0057F745 / 0x00CDD040).
++#include "engine/CPersistContext_TransferableVector.h"
++template <class T>
++long CPersistContext_TransferableVector<T>::Size()
+ {
+-    return m_pRange->m_last - m_pRange->m_first;
+-}
+\ No newline at end of file
++    return TransVector->size();
++}
++template long CPersistContext_TransferableVector<unsigned __int64 >::Size();
+diff --git a/rebuild/src/compiled/00/61/CPersistContextTransferableVector_vfunc0_006144b0.cpp b/rebuild/src/compiled/00/61/CPersistContextTransferableVector_vfunc0_006144b0.cpp
+index 0c9898a1ff..1e99b8f809 100644
+--- a/rebuild/src/compiled/00/61/CPersistContextTransferableVector_vfunc0_006144b0.cpp
++++ b/rebuild/src/compiled/00/61/CPersistContextTransferableVector_vfunc0_006144b0.cpp
+@@ -1,12 +1,14 @@
+-// Element count of the vector reached through the member pointer at this+0x4
+-// Leaf: ?Size@T@@QAEHXZ
+-// (`(last - first) >> 2`). __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct Vec { int* first; int* last; };
+-struct T {
+-    char pad_0[0x4];
+-    Vec* vec;
+-    int Size();
+-};
+-#pragma pack(pop)
+-int T::Size() { return this->vec->last - this->vec->first; }
+\ No newline at end of file
++// long CPersistContext_TransferableVector<enum CHeroLogBook::CHeroLogBookEntry::ECategory>::Size(void) -- the element count of the transferred vector
++// Leaf: ?Size@?$CPersistContext_TransferableVector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@EAEJXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006144B0, slot 0 of the vftable of CPersistContext_TransferableVector<CHeroLogBook::CHeroLogBookEntry::ECategory>.
++// Name evidence: FableWin.pdb 0x020C8CB0 ?Size@?$CPersistContext_TransferableVector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@EAEJXZ; retail symbol map tier P1 (vt,cdx: the retail vftable slot = the donor vftable slot).
++//   Was a shared stand-in spelling (group-1 collision). Form: the private Size override of engine/CPersistContext_TransferableVector.h,
++//   template member definition + explicit instantiation (as the landed 0x0057F745 / 0x00CDD040).
++#include "engine/CHeroLogBook.h"
++#include "engine/CPersistContext_TransferableVector.h"
++template <class T>
++long CPersistContext_TransferableVector<T>::Size()
++{
++    return TransVector->size();
++}
++template long CPersistContext_TransferableVector<CHeroLogBook::CHeroLogBookEntry::ECategory >::Size();
+diff --git a/rebuild/src/compiled/00/61/CPersistContextTransferableVectorunsignedint64_TransferOut_00614450.cpp b/rebuild/src/compiled/00/61/CPersistContextTransferableVectorunsignedint64_TransferOut_00614450.cpp
+index 538aba8d04..e07274d14a 100644
+--- a/rebuild/src/compiled/00/61/CPersistContextTransferableVectorunsignedint64_TransferOut_00614450.cpp
++++ b/rebuild/src/compiled/00/61/CPersistContextTransferableVectorunsignedint64_TransferOut_00614450.cpp
+@@ -1,45 +1,14 @@
+-// CPersistContext_TransferableVector<unsigned __int64>::TransferOut(CPersistContext*, CCharString*, long) -- formats element `index` of the unsigned 64-bit vector ("%I64u") and appends it to the output string
+-// Leaf: TransferOut
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00614450, 49 bytes.
+-// Callees: 0x0099F930 GFUHUGEToCharString(unsigned __int64), 0x0099F0A0
+-// CCharString::operator+=(const CCharString&), 0x0099EAE0 CCharString::~CCharString.
+-//
+-// Persist WRITE hook (vtable slot 2) of CPersistContext_TransferableVector<unsigned __int64>. Same
+-// body as the component writer 0x0044B800, but the CCharString temporary is built in the index's
+-// dead argument slot (`lea ecx,[esp+14h]` after the two halves are pushed, destroyed through
+-// `lea ecx,[esp+0Ch]`), so the function has no frame.
+-// The vector's first pointer is a named local: through the member chain VC loads it into ecx and
+-// the index into eax, where retail loads the index into ecx and keeps `first` in eax.
+-class CPersistContext;
+-class CStringParser;
+-
+-class CCharString { public:
+-    struct SBlock* m_pBlock;
+-    ~CCharString();                                              // 0x0099EAE0
+-    const CCharString& operator+=(const CCharString& other);           // 0x0099F0A0
+-};
+-// Naming (NF183, 2026-11-20, q4628): 0x0099F930 is the free __fastcall GFUHUGEToCharString (Ego_r.pdb + FableWin.pdb
+-//   ?GFUHUGEToCharString@@YI?AVCCharString@@_K@Z, the spelling the landed 0x004FB990 / 0x004B5EE0 / 0x008304A0 bind), was a stand-in
+-//   CCharString(unsigned __int64) constructor (same registers: hidden result in ecx, the value on the stack).
+-CCharString __fastcall GFUHUGEToCharString(unsigned __int64 value);   // 0x0099F930
+-
+-template <class T> struct CRetailVector {
+-    T* m_pFirst;
+-    T* m_pLast;
+-    T* m_pEnd;
+-    T& operator[](long index) { return m_pFirst[index]; }
+-};
+-
+-struct CPersistContext_TransferableVector {
+-    virtual long GetCount();
+-    virtual void Resize(long count);
+-    virtual void TransferOut(CPersistContext* context, CCharString* out, long index);
+-    virtual void TransferIn(CPersistContext* context, CStringParser* parser, long index);
+-    CRetailVector<unsigned __int64>* TransVector;   // +0x4
+-};
+-
+-void CPersistContext_TransferableVector::TransferOut(CPersistContext* context, CCharString* out, long index)
++// void CPersistContext_TransferableVector<unsigned __int64>::TransferOut(CPersistContext&, CCharString&, long) -- appends element `index` as decimal text (GFUHUGEToCharString 0x0099F930)
++// Leaf: ?TransferOut@?$CPersistContext_TransferableVector@_K@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00614450, slot 2 of the vftable of CPersistContext_TransferableVector<unsigned __int64>.
++// Name evidence: Ego_r.pdb 0x00665660 + FableWin.pdb 0x020C8BE0 ?TransferOut@?$CPersistContext_TransferableVector@_K@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z; retail symbol map tier P1 (vt,cdx: the retail vftable slot = the donor vftable slot).
++//   Was a shared stand-in spelling (group-1 collision). Form: the private TransferOut override of engine/CPersistContext_TransferableVector.h,
++//   explicit specialization for unsigned __int64 (the CPersistTraits<unsigned __int64> writer inline, as the landed component writer 0x0044B800).
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "engine/CPersistContext_TransferableVector.h"
++CCharString __fastcall GFUHUGEToCharString(unsigned __int64 value);   // 0x0099F930 ?GFUHUGEToCharString@@YI?AVCCharString@@_K@Z (no shared header declares it)
++template <> void CPersistContext_TransferableVector<unsigned __int64>::TransferOut(CPersistContext& context, CCharString& out, long index)
+ {
+-    unsigned __int64* first = TransVector->m_pFirst;
+-    *out += GFUHUGEToCharString(first[index]);
+-}
+\ No newline at end of file
++    out += GFUHUGEToCharString((*TransVector)[index]);
++}
+diff --git a/rebuild/src/compiled/00/74/CPersistContextTransferableVector_vfunc0_0074cd90.cpp b/rebuild/src/compiled/00/74/CPersistContextTransferableVector_vfunc0_0074cd90.cpp
+index 0c9898a1ff..f7c84e03c0 100644
+--- a/rebuild/src/compiled/00/74/CPersistContextTransferableVector_vfunc0_0074cd90.cpp
++++ b/rebuild/src/compiled/00/74/CPersistContextTransferableVector_vfunc0_0074cd90.cpp
+@@ -1,12 +1,15 @@
+-// Element count of the vector reached through the member pointer at this+0x4
+-// Leaf: ?Size@T@@QAEHXZ
+-// (`(last - first) >> 2`). __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct Vec { int* first; int* last; };
+-struct T {
+-    char pad_0[0x4];
+-    Vec* vec;
+-    int Size();
+-};
+-#pragma pack(pop)
+-int T::Size() { return this->vec->last - this->vec->first; }
+\ No newline at end of file
++// long CPersistContext_TransferableVector<class CDefIndex>::Size(void) -- the element count of the transferred vector
++// Leaf: ?Size@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEJXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0074CD90, slot 0 of the vftable of CPersistContext_TransferableVector<CDefIndex>.
++// Name evidence: FableWin.pdb 0x01BFF6C5 ?Size@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEJXZ; retail symbol map tier P1 (vt,cdx: the retail vftable slot = the donor vftable slot).
++//   Was a shared stand-in spelling (group-1 collision). Form: the private Size override of engine/CPersistContext_TransferableVector.h,
++//   template member definition + explicit instantiation (as the landed 0x0057F745 / 0x00CDD040).
++#include "rebuild_abi.h"
++#include "engine/CDefIndex.h"
++#include "engine/CPersistContext_TransferableVector.h"
++template <class T>
++long CPersistContext_TransferableVector<T>::Size()
++{
++    return TransVector->size();
++}
++template long CPersistContext_TransferableVector<CDefIndex >::Size();
+diff --git a/rebuild/src/compiled/00/7b/CPersistContextTransferableComponentECrimeSeverity_TransferOut_007b41a0.cpp b/rebuild/src/compiled/00/7b/CPersistContextTransferableComponentECrimeSeverity_TransferOut_007b41a0.cpp
+index d673fcc9fe..b662522687 100644
+--- a/rebuild/src/compiled/00/7b/CPersistContextTransferableComponentECrimeSeverity_TransferOut_007b41a0.cpp
++++ b/rebuild/src/compiled/00/7b/CPersistContextTransferableComponentECrimeSeverity_TransferOut_007b41a0.cpp
+@@ -1,29 +1,21 @@
+-// CTransferableLong_009e2560::vfunc_0(CPersistContext*, long) -- copies the target dword into a local and hands it to the __fastcall helper 0x009E2560
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007B41A0, oracle length 30 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ecx ; mov eax,[ecx+0x4] ; mov ecx,[eax] ; lea edx,[esp] ; mov [esp],ecx ; mov ecx,[esp+8] ; push edx ; mov edx,[esp+10h] ; call TransferOut ; pop ecx ; ret 8
+-// Persist write hook of a four-byte transferable component: the dword behind the target
+-// pointer at +0x4 is copied into a stack local whose address goes to the __fastcall helper
+-// @ 0x009E2560 (context in ecx, the dword second parameter in edx, &local on the stack).
+-// The manifest label (`CPersistContext_TransferableComponent::vfunc_0`) is propagated; the
+-// class is named by the helper. One of 15 bodies of this shape.
+-class CPersistContext;
+-// Naming (DEF76): 0x009E2560 ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z (Ego_r.pdb + FableWin.pdb; static __fastcall: context ecx, out edx,
+-//   the value pushed by reference). Was the free stand-in `TransferOut_009e2560`; bytes unchanged.
++// void CPersistContext_TransferableComponent<enum ECrimeSeverity>::TransferOut(class CPersistContext &, class CCharString &) -- writes the component as a whole number through the long writer CPersistTraitsSLONG::TransferOut 0x009E2560
++// Leaf: ?TransferOut@?$CPersistContext_TransferableComponent@W4ECrimeSeverity@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007B41A0, slot 0 of the vftable of CPersistContext_TransferableComponent<ECrimeSeverity>.
++// Name evidence: FableWin.pdb 0x019AC021 ?TransferOut@?$CPersistContext_TransferableComponent@W4ECrimeSeverity@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z; retail symbol map tier P1 (vt,cdx: the retail vftable slot = the donor vftable slot).
++//   Was a shared stand-in spelling (group-1 collision). Form: the private TransferOut override of
++//   engine/CPersistContext_TransferableComponent.h, template member definition + explicit instantiation (as the landed 0x004AA340).
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#include "engine/CPersistContext.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistContext_TransferableComponent.h"
++enum ECrimeSeverity { };   // global enum (FableWin.pdb W4ECrimeSeverity@@), as the landed 0x007B4180; enumerators not needed here
+ #define FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY
+ #define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
+ #include "engine/CPersistTraits.h"
+-
+-struct CTransferableLong_009e2560 {
+-    virtual void v00();
+-    long* m_pValue;                        // +0x4
+-    virtual void TransferOut(CPersistContext* context, long name);
+-};
+-
+-void CTransferableLong_009e2560::TransferOut(CPersistContext* context, long name)
++template <class T>
++void CPersistContext_TransferableComponent<T>::TransferOut(CPersistContext& context, CCharString& out)
+ {
+-    long value = *m_pValue;
+-    CPersistTraitsSLONG::TransferOut(*context, *(CCharString*)name, value);
+-}
+\ No newline at end of file
++    long value = *Object;
++    CPersistTraitsSLONG::TransferOut(context, out, value);
++}
++template void CPersistContext_TransferableComponent<ECrimeSeverity>::TransferOut(CPersistContext& context, CCharString& out);
+diff --git a/rebuild/src/compiled/00/7b/CPersistContextTransferableVector_vfunc0_007b4010.cpp b/rebuild/src/compiled/00/7b/CPersistContextTransferableVector_vfunc0_007b4010.cpp
+index d52252c50c..752b7811af 100644
+--- a/rebuild/src/compiled/00/7b/CPersistContextTransferableVector_vfunc0_007b4010.cpp
++++ b/rebuild/src/compiled/00/7b/CPersistContextTransferableVector_vfunc0_007b4010.cpp
+@@ -1,26 +1,14 @@
+-// CPersistContext_TransferableVector::vfunc_0() -- the element count (8-byte elements) of the range object at +0x4
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007B4010, oracle length 12 bytes.
+-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); the batch README records the lane verdict.
+-//
+-// Retail bytes:  mov ecx, dword ptr [ecx + 4] ; mov eax, dword ptr [ecx + 4] ; sub eax, dword ptr [ecx] ; sar eax, 3 ; ret 
+-// Tiny-body shape `GetCountThrough` synthesised from the instruction pattern (the class comes from the
+-// manifest label when it is a plain class name, else the method is landed under a descriptive
+-// placeholder); member names are descriptive. 
+-struct SElement { unsigned char _body[0x8]; };
+-
+-struct CRange {
+-    SElement* m_first;
+-    SElement* m_last;
+-};
+-
+-struct CPersistContext_TransferableVector {
+-    unsigned char _pad[0x4];
+-    CRange* m_pRange;                      // +0x4
+-    long vfunc_0();
+-};
+-
+-long CPersistContext_TransferableVector::vfunc_0()
++// long CPersistContext_TransferableVector<class CCrimeWaitingForBribe>::Size(void) -- the element count of the transferred vector
++// Leaf: ?Size@?$CPersistContext_TransferableVector@VCCrimeWaitingForBribe@@@@EAEJXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007B4010, slot 0 of the vftable of CPersistContext_TransferableVector<CCrimeWaitingForBribe>.
++// Name evidence: Ego_r.pdb 0x006FC6D0 + FableWin.pdb 0x026E0930 ?Size@?$CPersistContext_TransferableVector@VCCrimeWaitingForBribe@@@@EAEJXZ; retail symbol map tier P1 (vt,cdx: the retail vftable slot = the donor vftable slot).
++//   Was a shared stand-in spelling (group-1 collision). Form: the private Size override of engine/CPersistContext_TransferableVector.h,
++//   template member definition + explicit instantiation (as the landed 0x0057F745 / 0x00CDD040).
++#include "engine/CCrimeWaitingForBribe.h"
++#include "engine/CPersistContext_TransferableVector.h"
++template <class T>
++long CPersistContext_TransferableVector<T>::Size()
+ {
+-    return m_pRange->m_last - m_pRange->m_first;
+-}
+\ No newline at end of file
++    return TransVector->size();
++}
++template long CPersistContext_TransferableVector<CCrimeWaitingForBribe >::Size();

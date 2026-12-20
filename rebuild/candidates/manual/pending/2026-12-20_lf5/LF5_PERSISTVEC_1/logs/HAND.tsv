@@ -1,0 +1,3 @@
+owner	old	new	target
+00614230	?TransferOut@?$CPersistTraits@UCUIRegionInfo@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAUCUIRegionInfo@@@Z	?TransferOut@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCUIRegionInfo@CTCInventoryMap@@@Z	00614290
+00615e10	?TransferIn@?$CPersistTraits@UCUIRegionInfo@@@@QAEXPAVCPersistContext@@PAVCStringParser@@PAUCUIRegionInfo@@@Z	?TransferIn@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCUIRegionInfo@CTCInventoryMap@@@Z	00615e70

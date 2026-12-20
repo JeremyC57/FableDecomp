@@ -1,0 +1,18 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0040f9d0	LF5	respell	X_self	self_other	?TransferOut@?$CPersistContext_TransferableVector@VCActionInputControl@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	0040f9d0	
+00411250	LF5	respell	X_self	self_other	?TransferIn@?$CPersistContext_TransferableVector@VCActionInputControl@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	00411250	
+0049b060	LF5	respell	X_self	self_other	?Size@?$CPersistContext_TransferableVector@VCCharString@@@@EAEJXZ	0049b060	
+0049b070	LF5	respell	X_self	self_other	?TransferIn@?$CPersistContext_TransferableVector@VCCharString@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	0049b070	
+0049b0b0	LF5	respell	X_self	self_other	?TransferOut@?$CPersistContext_TransferableVector@VCCharString@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	0049b0b0	
+004aa410	LF5	respell	X_self	self_other	?TransferOut@?$CPersistContext_TransferableComponent@N@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	004aa410	
+004cbd30	LF5	respell	X_self	self_other	?TransferOut@?$CPersistContext_TransferableComponent@F@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	004cbd30	
+00566320	LF5	respell	X_self	self_other	?Size@?$CPersistContext_TransferableVector@H@@EAEJXZ	00566320	
+00614230	LF5	respell	X_self	self_other	?TransferOut@?$CPersistContext_TransferableVector@VCUIRegionInfo@CTCInventoryMap@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	00614230	
+00614420	LF5	respell	X_self	self_other	?Size@?$CPersistContext_TransferableVector@_K@@EAEJXZ	00614420	
+00614430	LF5	respell	X_self	self_other	?TransferIn@?$CPersistContext_TransferableVector@_K@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	00614430	
+00614450	LF5	respell	X_self	self_other	?TransferOut@?$CPersistContext_TransferableVector@_K@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	00614450	
+006144b0	LF5	respell	X_self	self_other	?Size@?$CPersistContext_TransferableVector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@EAEJXZ	006144b0	
+00615e10	LF5	respell	X_self	self_other	?TransferIn@?$CPersistContext_TransferableVector@VCUIRegionInfo@CTCInventoryMap@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	00615e10	
+0074cd90	LF5	respell	X_self	self_other	?Size@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEJXZ	0074cd90	
+007b4010	LF5	respell	X_self	self_other	?Size@?$CPersistContext_TransferableVector@VCCrimeWaitingForBribe@@@@EAEJXZ	007b4010	
+007b41a0	LF5	respell	X_self	self_other	?TransferOut@?$CPersistContext_TransferableComponent@W4ECrimeSeverity@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	007b41a0	
