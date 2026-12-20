@@ -1362,3 +1362,13 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   - Scope of "every definer and binder" (advisor, LF13 on EVTGDEL_2): it means every row tied to the retail address whose last home leaves
     (here 0x0124F2C4), not every user of the same spelling at another address. Rows binding the spelling elsewhere (eight FireCDispatcher
     rows at 0x01231710) become a named follow-up. The binder count uses current-sha census entries only, after FINAL_OK.
+- **CCodaSource unit (advisor, CX1g CODASRC_1).** Order: CX1_CODASRCHDR_1 (header-only), then CX1_CODASRC_1.
+  - The vtable's slot-0 ??_G 0x00C3CFC0 joins CODASRC_1 after a probe shows the header's ??_GCCodaSource equals retail (48 bytes, call to
+    0x00C3CF40, CodaFree relocation). If it differs, CODASRC_1 is held whole. The class is abstract, so the row shares a unit that already
+    emits the vtable (the include-row form). This is a one-row grant, not a reopening of gthin.
+  - Slots whose retype needs a port family (SetLPFilter / SetEQFilter) may stay LEFT (b) with NAME_FIXES lines, capped at the two named.
+    Rename-only slots are retyped in the kit, and vtgate2 checks all nine slots, pure ones included.
+  - The SDK's pick-any slot bodies (Is3D / IsCreated) become inline under a default-off opt-in, with every copy identical in 6b. This is a
+    new home form and counts as first of its form.
+  - The 68-row CAudioObject -> CCodaSource family port is not started by default. Only the slice that closes the two LEFT spellings comes
+    next; the rest is a follow-up ranked against the open list.
