@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+00403e40	?Reset@?$CCountedPointer@VCDataBank@NGameText@@@@QAEXPAVCDataBank@NGameText@@@Z	pdb	FableWin.pdb 0x01872120 ?Reset@?$CCountedPointer@VCDataBank@NGameText@@@@QAEXPAVCDataBank@NGameText@@@Z (one PDB set); census binders 0x00402510, 0x00416832 and 0x0042E98F name it at 0x00403E40; the stored deleter 0x00403650 is FableWin 0x01872820 DeleteData<NGameText::CDataBank>	C
+008ab230	?Reset@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXPAVCScriptGameResourceObjectScriptedThingBase@@@Z	pdb	FableWin.pdb 0x02AC7800 ?Reset@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXPAVCScriptGameResourceObjectScriptedThingBase@@@Z (one PDB set); census binder 0x008AB960 names it at 0x008AB230	C
