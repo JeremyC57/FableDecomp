@@ -1,0 +1,1453 @@
+diff --git a/rebuild/src/compiled/00/c3/CAudioPlatform_CAudioPlatform_00c3e2a0.cpp b/rebuild/src/compiled/00/c3/CAudioPlatform_CAudioPlatform_00c3e2a0.cpp
+index 24acb4ba28..a7168d27dd 100644
+--- a/rebuild/src/compiled/00/c3/CAudioPlatform_CAudioPlatform_00c3e2a0.cpp
++++ b/rebuild/src/compiled/00/c3/CAudioPlatform_CAudioPlatform_00c3e2a0.cpp
+@@ -1,46 +1,26 @@
+-// CAudioPlatform::~CAudioPlatform() -- EH-framed destructor of the libpk platform layer: its own vtable (0x012B5B80), Shutdown on `this` (0x00C4D1F0, called directly, EH state 4), the four 0x14-byte node pools at +0x40, +0x2c, +0x18 and +4 destroyed out of line in reverse order (CNodePool::~CNodePool 0x00C3CAA0, states 3..0), then the CCodaObjectBase root vtable (0x012B5868) from its inlined empty destructor
+-// Leaf: ??1CAudioPlatform@@UAE@XZ
+-// Flags: /EHsc
++// CSalContext::~CSalContext() -- the GameCODA SAL context's inline virtual destructor, out-of-line copy: own vtable (0x012B5B80), Release
++//   (0x00C4D1F0, called directly), the four voice lists at +0x40, +0x2C, +0x18 and +4 destroyed out of line in reverse order
++//   (??1CCodaObjectList 0x00C3CAA0, EH states 3..0), then the CCodaObjectBase root vtable (0x012B5868) from its inline empty destructor
++// Leaf: ??1CSalContext@@UAE@XZ
++// Flags: /O2 /Oy /W3 /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3E2A0, 122 bytes, thiscall, plain `ret`.
+-// Identity (sweep1, 2026-10-25; FINDINGS chunk 440 "0xC3E2A0 "CTCFishingSpot" dtor = CAudioPlatform dtor"):
+-//   - the vtable it stores, 0x012B5B80, is agent440's CAudioPlatform vtable: slot 3 is the landed CAudioPlatform::Shutdown
+-//     0x00C4D1F0, the function this destructor calls directly (a virtual called on `this` in a destructor is bound
+-//     statically), and slot 0 is the scalar deleting destructor 0x00C3E380 (`call 0x00C3E2A0 ; test [esp+8],1 ;
+-//     call 0x00C3C370`, CCodaObjectBase::operator delete);
+-//   - the four 0x14-byte members are the node pools Shutdown clears (CNodePool::Clear 0x00C3C930 on +4, +0x18, +0x2c,
+-//     +0x40; AcquireVoiceA 0x00C4D520 uses +0x2c and AcquireVoiceB 0x00C4D5F0 +0x40). Their destructor 0x00C3CAA0 stores
+-//     the pool vtable 0x012B586C, calls Clear 0x00C3C930 when the pool is still in use, and restores 0x012B5868;
+-//   - 0x012B5868 is the library root CCodaObjectBase (landed CEAXListener rows: virtual destructor, operator new 0x00C3C360 /
+-//     delete 0x00C3C370).
+-//   The landed CTCFishingSpot_00c3e2a0 / catalog CVtable_012b5868 names are propagated labels (no PDB/RTTI covers libpk);
+-//   descriptive names, agent440's class name, the pool named as in the CNodePool renames (agent440: CVoicePool).
+-// Shape: four separate members (an array would go through `__ehvec_dtor`), so each has its own EH state; the root's
+-//   destructor is inline and empty but its vtable store survives.
+-// Binder retype (CX1_CODALISTCD_1): the four members are the shared engine/CCodaContext.h CCodaObjectList (SDK 2.10 names: ctor
+-//   ??0CCodaObjectList@@QAE@XZ 0x00C3C8A0, dtor ??1CCodaObjectList@@UAE@XZ 0x00C3CAA0) on the shared CCodaObjectBase root, in place of the
+-//   row-local CNodePool / CCodaObjectBase models. The CAudioPlatform class itself (= the SDK CSalContext) stays row-local for this
+-//   one kit; CX1_CODASALVT_1 moves it onto engine/CSalPlatform.h and respells this row's self.
++// Names (CX1 CX1_CODASALVT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib emits ??1CSalContext@@UAE@XZ only as
++//   pick-any COMDATs (selection 2) in SalContext.obj (115 bytes) / SalPlatform.obj (54 bytes), i.e. the SDK header's inline destructor
++//   (Release, the four CCodaObjectList members m_Hw2DVoices..m_Sw3DVoices of the CodeView layout); retail is the native /EHsc build.
++//   Was ??1CAudioPlatform@@UAE@XZ on a row-local model (sweep1 identity: the vtable 0x012B5B80 it stores, slot 3 = CSalContext::Release).
++// Form (inline-dtor header opt-in + DEFDTOR harness home): engine/CSalPlatform.h FABLE_RETAIL_CSALCONTEXT_VTABLE (CX1_CODASALVTHDR_1)
++//   declares `virtual ~CSalContext() { Release(); }` and the whole native vftable; the harness below makes VC7.1 emit the destructor's
++//   pick-any COMDAT. The same unit emits ??_7CSalContext@@6B@ (slots as retail 0x012B5B80) and with it the slot functions the Option S
++//   include rows 0x00C3E320 (ReleaseBufferStream), 0x00C3E330 (AllocateHw2DStreamVoice), 0x00C3E340..0x00C3E370 (Create*Voice) and
++//   0x00C3E380 (??_G) take as their leaves; the unwind funclets 0x012150C0..0x012150E9 include this source as well.
++// Retail evidence the destructor is inline: no out-of-line ??1CSalContext in the SDK; the deleting destructor 0x00C3E380 and
++//   ~CSalPlatform 0x00C3F380 call this copy.
+ #define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
+ #define FABLE_RETAIL_CCODAOBJECTLIST_CDTOR
+-#include "engine/CCodaContext.h"
+-
+-class CAudioPlatform : public CCodaObjectBase {           // vtable 0x012B5B80
+-public:
+-    ~CAudioPlatform();                              // slot 0 (scalar deleting destructor 0x00C3E380)
+-    virtual void v01(long);                         // slot 1: 0x00C3E320 (`ret 4`)
+-    virtual void v02();                             // slot 2: 0x00C3E330 (jmp 0x00C4D440)
+-    virtual void Shutdown();                        // slot 3: 0x00C4D1F0
+-    virtual long v04();                             // slot 4: 0x00C3E340 (return 0)
+-    virtual long v05();                             // slot 5: 0x00C3E350 (return 0)
+-    virtual long v06();                             // slot 6: 0x00C3E360 (return 0)
+-    virtual long v07();                             // slot 7: 0x00C3E370 (return 0)
+-    CCodaObjectList m_pool04;                       // +0x04
+-    CCodaObjectList m_pool18;                       // +0x18
+-    CCodaObjectList m_poolA;                        // +0x2c (AcquireVoiceA)
+-    CCodaObjectList m_poolB;                        // +0x40 (AcquireVoiceB)
+-};
+-
+-CAudioPlatform::~CAudioPlatform()
+-{
+-    Shutdown();
++#define FABLE_RETAIL_CCODAOBJECTLIST_API
++#define FABLE_RETAIL_CSALCONTEXT_VTABLE
++#include "engine/CSalPlatform.h"
++namespace {   // Emission harness (not a retail function): a qualified call makes VC7.1 emit the inline destructor's pick-any
++              // COMDAT, as the deleting destructor's call does in retail. It references only the home.
++void DestroyContext(CSalContext* context) { context->CSalContext::~CSalContext(); }
+ }
+diff --git a/rebuild/src/compiled/00/c3/CCodaSystem_CreateHardwareVoiceA_00c3ec10.cpp b/rebuild/src/compiled/00/c3/CCodaSystem_CreateHardwareVoiceA_00c3ec10.cpp
+index fb3acbbcb4..e9267b1cc0 100644
+--- a/rebuild/src/compiled/00/c3/CCodaSystem_CreateHardwareVoiceA_00c3ec10.cpp
++++ b/rebuild/src/compiled/00/c3/CCodaSystem_CreateHardwareVoiceA_00c3ec10.cpp
+@@ -1,36 +1,19 @@
+-// CCodaSystem::CreateHardwareVoiceA() -- slot 4 of the GameCODA audio system: ask the OpenAL audio context (+0x1d4) for a new non-3D hardware voice (the context's slot 4)
+-// Leaf: ?CreateHardwareVoiceA@CCodaSystem@@UAEPAVCCodaVoice@@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3EC10, 11 bytes, thiscall: `mov ecx,[ecx+1D4h] ; mov eax,[ecx] ; jmp [eax+10h]` (a virtual
+-//   tail call: `this` becomes the context, the return value is the context's), then 5 int3 to the sibling 0x00C3EC20.
+-// Split (chunk 900): the gap-scan row 0x00C3EC10 (27 bytes) is this function (11) + 5 int3 + CreateHardwareVoiceB 0x00C3EC20 (11).
+-// Identity: slot 4 (cell 0x012B5BD0) of the CCodaSystem vtable 0x012B5BC0 (slot 5 = 0x00C3EC20, slot 7 = 0x00C3EBB0); the class is the
+-//   one whose ctor 0x00C3E520 stores that vtable and zeroes +0x1d4 (landed CCodaSystem::GetEAXProperty 0x00C3EB80 / SetEAXProperty
+-//   0x00C3EB60 on the same member). The base CAudioPlatform vtable 0x012B5B80 has `xor eax,eax ; ret` stubs at slots 4 / 5 (no
+-//   hardware voice). +0x1d4 holds g_AudioContext 0x0143BDB0 (stored by CAnimationEnvironment::InitializeWithDefaults 0x00C3EC30),
+-//   vtable 0x012B8C18: slot 4 = 0x00C56CD0 / slot 5 = 0x00C56860 `new` (0x88 bytes) the hardware voices with vtables 0x012B8D48
+-//   (non-3D) / 0x012B8CC8 (3D), and slots 8 / 9 (0x00C564F0 / 0x00C55F60) are the EAX set / get the landed 0x00C3EB60 / 0x00C3EB80
+-//   forward to. A comes before B in the vtable, as in CAudioPlatform::ReleaseVoice 0x00C4D070's hardware pools.
+-//   Names: descriptive (libpk / GameCODA, no PDB or RTTI; owner 2026-11-04 vendor-code naming rule).
+-class CCodaVoice;
++// CSalPlatform::CreateHw2DVoice() -- slot 4 of the CSalPlatform vftable 0x012B5BC0: ask the hardware layer (m_pHw, +0x1D4) for a new 2D voice
++//   (CSalHw slot 4, a virtual tail call)
++// Leaf: ?CreateHw2DVoice@CSalPlatform@@MAEPAVCSalVoice@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3EC10, 11 bytes, thiscall: `mov ecx,[ecx+1D4h] ; mov eax,[ecx] ; jmp [eax+10h]`, then 5 int3.
++// Names (CX1 CX1_CODASALVT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib SalPlatform.obj
++//   ?CreateHw2DVoice@CSalPlatform@@MAEPAVCSalVoice@@XZ (strong / nodup, 11 bytes, 0 differences; protected virtual: M). CSalHw slot 4 is
++//   Create2DVoice (SDK CodeView order; retail m_pHw is the OpenAL layer g_OpenAL, vftable 0x012B8C18 slot 4 = 0x00C56CD0). Was
++//   ?CreateHardwareVoiceA@CCodaSystem@@UAEPAVCCodaVoice@@XZ on a row-local model.
++#define FABLE_RETAIL_CSALCONTEXT_VTABLE
++#define FABLE_RETAIL_CSALHW_VIRTUALS
++#define FABLE_RETAIL_CSALOPENAL_CREATE_VOICE
++#define FABLE_RETAIL_CCODAOBJECTLIST_API
++#include "engine/CSalPlatform.h"
++#include "engine/CSalOpenAL.h"
+ 
+-class CAudioContext {                               // the OpenAL audio context (g_AudioContext 0x0143BDB0, vtable 0x012B8C18)
+-public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+-    virtual CCodaVoice* CreateVoiceA();             // slot 4 (+0x10): 0x00C56CD0, non-3D hardware voice (vtable 0x012B8D48)
+-    virtual CCodaVoice* CreateVoiceB();             // slot 5 (+0x14): 0x00C56860, 3D hardware voice (vtable 0x012B8CC8)
+-};
+-
+-class CCodaSystem {                                 // vtable 0x012B5BC0 (CAudioPlatform-derived)
+-public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+-    virtual CCodaVoice* CreateHardwareVoiceA();     // slot 4: 0x00C3EC10
+-    virtual CCodaVoice* CreateHardwareVoiceB();     // slot 5: 0x00C3EC20
+-    unsigned char _pad04[0x1d4 - 4];
+-    CAudioContext* m_pContext;                      // +0x1d4 (0 until the hardware device opens)
+-};
+-
+-// Create a non-3D hardware voice: the audio context owns the hardware voice factories.
+-CCodaVoice* CCodaSystem::CreateHardwareVoiceA()
++CSalVoice* CSalPlatform::CreateHw2DVoice()
+ {
+-    return m_pContext->CreateVoiceA();
+-}
+\ No newline at end of file
++    return m_pHw->Create2DVoice();
++}
+diff --git a/rebuild/src/compiled/00/c3/CCodaSystem_CreateHardwareVoiceB_00c3ec20.cpp b/rebuild/src/compiled/00/c3/CCodaSystem_CreateHardwareVoiceB_00c3ec20.cpp
+index 0e07443bbb..bf2dfc321f 100644
+--- a/rebuild/src/compiled/00/c3/CCodaSystem_CreateHardwareVoiceB_00c3ec20.cpp
++++ b/rebuild/src/compiled/00/c3/CCodaSystem_CreateHardwareVoiceB_00c3ec20.cpp
+@@ -1,33 +1,18 @@
+-// CCodaSystem::CreateHardwareVoiceB() -- slot 5 of the GameCODA audio system: ask the OpenAL audio context (+0x1d4) for a new 3D hardware voice (the context's slot 5)
+-// Leaf: ?CreateHardwareVoiceB@CCodaSystem@@UAEPAVCCodaVoice@@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3EC20, 11 bytes, thiscall: `mov ecx,[ecx+1D4h] ; mov eax,[ecx] ; jmp [eax+14h]` (a virtual
+-//   tail call), then int3 padding to the landed 0x00C3EC30.
+-// Split (chunk 900): NEW function start exposed by splitting the gap-scan row 0x00C3EC10 (27 bytes): 0x00C3EC10 (11) + 5 int3 + this (11).
+-// Identity: slot 5 (cell 0x012B5BD4) of the CCodaSystem vtable 0x012B5BC0 (slot 4 = CreateHardwareVoiceA 0x00C3EC10); the class is the
+-//   one whose ctor 0x00C3E520 stores that vtable and zeroes +0x1d4 (landed CCodaSystem::GetEAXProperty 0x00C3EB80 / SetEAXProperty
+-//   0x00C3EB60 on the same member). +0x1d4 holds g_AudioContext 0x0143BDB0, vtable 0x012B8C18, whose slot 5 = 0x00C56860 `new`s the
+-//   3D hardware voice (vtable 0x012B8CC8; CAudioPlatform::ReleaseVoice 0x00C4D070 lists it second, after the non-3D 0x012B8D48).
+-//   Names: descriptive (libpk / GameCODA, no PDB or RTTI; owner 2026-11-04 vendor-code naming rule).
+-class CCodaVoice;
++// CSalPlatform::CreateHw3DVoice() -- slot 5 of the CSalPlatform vftable 0x012B5BC0: ask the hardware layer (m_pHw, +0x1D4) for a new 3D voice
++//   (CSalHw slot 5, a virtual tail call)
++// Leaf: ?CreateHw3DVoice@CSalPlatform@@MAEPAVCSalVoice@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3EC20, 11 bytes, thiscall: `mov ecx,[ecx+1D4h] ; mov eax,[ecx] ; jmp [eax+14h]`.
++// Names (CX1 CX1_CODASALVT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib SalPlatform.obj
++//   ?CreateHw3DVoice@CSalPlatform@@MAEPAVCSalVoice@@XZ (strong / nodup, 11 bytes, 0 differences; protected virtual: M). CSalHw slot 5 is
++//   Create3DVoice (retail g_OpenAL slot 5 = 0x00C56860). Was ?CreateHardwareVoiceB@CCodaSystem@@UAEPAVCCodaVoice@@XZ on a row-local model.
++#define FABLE_RETAIL_CSALCONTEXT_VTABLE
++#define FABLE_RETAIL_CSALHW_VIRTUALS
++#define FABLE_RETAIL_CSALOPENAL_CREATE_VOICE
++#define FABLE_RETAIL_CCODAOBJECTLIST_API
++#include "engine/CSalPlatform.h"
++#include "engine/CSalOpenAL.h"
+ 
+-class CAudioContext {                               // the OpenAL audio context (g_AudioContext 0x0143BDB0, vtable 0x012B8C18)
+-public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+-    virtual CCodaVoice* CreateVoiceA();             // slot 4 (+0x10): 0x00C56CD0, non-3D hardware voice (vtable 0x012B8D48)
+-    virtual CCodaVoice* CreateVoiceB();             // slot 5 (+0x14): 0x00C56860, 3D hardware voice (vtable 0x012B8CC8)
+-};
+-
+-class CCodaSystem {                                 // vtable 0x012B5BC0 (CAudioPlatform-derived)
+-public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+-    virtual CCodaVoice* CreateHardwareVoiceA();     // slot 4: 0x00C3EC10
+-    virtual CCodaVoice* CreateHardwareVoiceB();     // slot 5: 0x00C3EC20
+-    unsigned char _pad04[0x1d4 - 4];
+-    CAudioContext* m_pContext;                      // +0x1d4 (0 until the hardware device opens)
+-};
+-
+-// Create a 3D hardware voice: the audio context owns the hardware voice factories.
+-CCodaVoice* CCodaSystem::CreateHardwareVoiceB()
++CSalVoice* CSalPlatform::CreateHw3DVoice()
+ {
+-    return m_pContext->CreateVoiceB();
+-}
+\ No newline at end of file
++    return m_pHw->Create3DVoice();
++}
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3e380.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3e380.cpp
+index 9133a22b90..a67bc9a4f2 100644
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3e380.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3e380.cpp
+@@ -1,10 +1,11 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?VecDel@T@@QAEPAXI@Z
+-struct T { void Dtor_00c3e2a0(); void* VecDel(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+-void* T::VecDel(unsigned flags) {
+-    this->Dtor_00c3e2a0();
+-    if (flags & 1) CodaFree(this);
+-    return this;
+-}
+\ No newline at end of file
++// CSalContext::`scalar deleting destructor'(unsigned int) -- slot 0 of the CSalContext vftable 0x012B5B80: call ~CSalContext 0x00C3E2A0,
++//   then, for flag 1, the class operator delete (CodaFree 0x00C3C370), `ret 4`
++// Leaf: ??_GCSalContext@@UAEPAXI@Z
++// Flags: /O2 /Oy /W3 /EHsc
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3E380, 30 bytes + int3 padding.
++// Names (CX1 CX1_CODASALVT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib SalContext.obj ??_GCSalContext@@UAEPAXI@Z,
++//   pick-any, 30 bytes (the same call of the out-of-line destructor copy; 0 non-relocation differences). Was the collision stand-in
++//   ?VecDel@T@@QAEPAXI@Z calling ?Dtor_00c3e2a0@T@@QAEXXZ (and the no-home booking ??_GCAudioPlatform@@UAEPAXI@Z of CX1_CODALISTCD_1).
++// Option S include row: the destructor unit 0x00C3E2A0 emits the vftable and with it this deleting destructor as a pick-any COMDAT whose
++//   bytes and relocations equal retail's here (??1CSalContext + _CodaFree); it is included below with no code of its own.
++#include "../src/compiled/00/c3/CAudioPlatform_CAudioPlatform_00c3e2a0.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f360.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f360.cpp
+index 79776b50df..c1d165c919 100644
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f360.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f360.cpp
+@@ -1,15 +1,12 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c3f380(CLandscapeBackgroundPatch* self);
+-#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c3f380(self);
+-    if (flags & 1)
+-        CodaFree(self);
+-    return self;
+-}
+\ No newline at end of file
++// CSalPlatform::`scalar deleting destructor'(unsigned int) -- slot 0 of the CSalPlatform vftable 0x012B5BC0: call ~CSalPlatform 0x00C3F380,
++//   then, for flag 1, the class operator delete (CodaFree 0x00C3C370), `ret 4`
++// Leaf: ??_GCSalPlatform@@UAEPAXI@Z
++// Flags: /O2 /Oy /W3 /EHsc
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3F360, 30 bytes + int3 padding.
++// Names (CX1 CX1_CODASALVT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib SalPlatform.obj ??_GCSalPlatform@@UAEPAXI@Z,
++//   pick-any (43 bytes there, with the destructor inlined; native calls the destructor's out-of-line copy). Was the stand-in free
++//   function ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z calling
++//   ?CLandscapeBackgroundPatch_dtor_00c3f380@@YIXPAVCLandscapeBackgroundPatch@@@Z.
++// Option S include row: the destructor unit 0x00C3F380 emits the vftable and with it this deleting destructor as a pick-any COMDAT whose
++//   bytes and relocations equal retail's here (??1CSalPlatform + _CodaFree); it is included below with no code of its own.
++#include "../src/compiled/00/c3/CScriptDefinitionManager_CScriptDefinitionManager_00c3f380.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CScriptDefinitionManager_CQuadTreeElement_00c3e580.cpp b/rebuild/src/compiled/00/c3/CScriptDefinitionManager_CQuadTreeElement_00c3e580.cpp
+index 919835f1a3..822f363fd6 100644
+--- a/rebuild/src/compiled/00/c3/CScriptDefinitionManager_CQuadTreeElement_00c3e580.cpp
++++ b/rebuild/src/compiled/00/c3/CScriptDefinitionManager_CQuadTreeElement_00c3e580.cpp
+@@ -1,43 +1,77 @@
+-// CScriptDefinitionManager::Shutdown() -- release owned services and two counted buffers after the helper reset; retail @ 0x00C3E580, 191 bytes.
+-// The manifest's CQuadTreeElement destructor name is propagated: landed CScriptDefinitionManager::~CScriptDefinitionManager @ 0x00C3F380 calls this routine. The preliminary helper at 0x00C4D1F0 performs the shared four-subobject cleanup; fields at +0x58, +0x174/+0x178, +0x180/+0x184/+0x188 and +0x1d4 are inferred directly from the retail accesses.
+-struct IDeletingService { virtual void Destroy(unsigned long flags) = 0; };
+-struct ICountedBuffer {
+-    virtual void Release(unsigned long flags) = 0;
+-    virtual void v1() = 0; virtual void v2() = 0; virtual void v3() = 0;
+-};
+-struct IServiceHub { virtual void v0() = 0; virtual void v1() = 0; virtual void Shutdown() = 0; };
+-extern void __cdecl operator delete(void*); // 0x00BFE9BC
+-class CScriptDefinitionManager { public:
+-    void* vftable;
+-    unsigned char pad04[0x54];
+-    IDeletingService* service58;
+-    unsigned char pad5c[0x118];
+-    ICountedBuffer* buffer174;
+-    ICountedBuffer* buffer178;
+-    unsigned char pad17c[4];
+-    IDeletingService* service180;
+-    IDeletingService* service184;
+-    IDeletingService* service188;
+-    unsigned char pad18c[0x48];
+-    IServiceHub* hub1d4;
+-    void Cleanup(); // 0x00C4D1F0
+-    void Shutdown();
+-};
+-void CScriptDefinitionManager::Shutdown() {
+-    Cleanup();
+-    if (service188) service188->Destroy(1);
+-    if (service58) { service58->Destroy(1); service58 = 0; }
+-    if (service180) { service180->Destroy(1); service180 = 0; }
+-    if (service184) service184->Destroy(1);
+-    if (buffer174) {
+-        if (*((unsigned int*)buffer174 - 1)) buffer174->Release(3);
+-        else operator delete((char*)buffer174 - 4);
+-        buffer174 = 0;
++// CSalPlatform::Release() -- the native fork of the SDK body: CSalContext::Release (0x00C4D1F0), then the output configuration, the mixer,
++//   the output and reverb output streams deleted, the software 2D / 3D voice arrays deleted with delete[], and the hardware layer
++//   released (CSalHw slot 2) and forgotten
++// Leaf: ?Release@CSalPlatform@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3E580, 191 bytes, plain `ret`; slot 3 of the CSalPlatform vftable 0x012B5BC0, also called
++//   directly by ~CSalPlatform 0x00C3F380.
++// Names (CX1 CX1_CODASALVT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib SalPlatform.obj ?Release@CSalPlatform@@UAEXXZ
++//   (strong / nodup, 201 bytes, public virtual: U). The native fork differs in control flow (67 instruction differences): the SDK guards
++//   the mixer / streams / voice arrays with one `if (m_pMixer)` and nulls fewer pointers; retail tests each pointer, nulls m_pMixer,
++//   m_pOutputStream and both voice arrays, and keeps the SDK's per-object deletes (virtual deleting destructor slot 0, flag 1; delete[]
++//   through the vector deleting destructor, flag 3, with ::operator delete 0x00BFE9BC for an empty array). Was
++//   ?Shutdown@CScriptDefinitionManager@@QAEXXZ on a row-local model with cast interfaces.
++// Members: engine/CSalPlatform.h (SDK CodeView): m_pOutputConfig +0x188 (engine/CSalOutputConfig.h), m_pMixer +0x58 (CSalMixer.h),
++//   m_pOutputStream +0x180 / m_pReverbOutputStream +0x184 (CSalOutput, CSalOutputKS.h), m_Sw2DVoiceMem +0x174 / m_Sw3DVoiceMem +0x178,
++//   m_pHw +0x1D4 (CSalHw, CSalOpenAL.h FABLE_RETAIL_CSALHW_VIRTUALS: Release is slot 2).
++#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
++#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
++#define FABLE_RETAIL_CSALVOICE_RETAIL_SLOT_ORDER
++#define FABLE_RETAIL_CSALVOICE_PURE_SLOTS
++#define FABLE_RETAIL_CSALVOICE_IMPLICIT_DTOR
++#define FABLE_RETAIL_CCODAOBJECT_CTOR
++#define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
++#define FABLE_RETAIL_CSALBASEVOICE_CTOR
++#define FABLE_RETAIL_CSALBASEVOICE_NO_ISCREATED
++#define FABLE_RETAIL_CSALSWBUFFER_INLINE_DTOR
++#define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
++#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
++#define FABLE_RETAIL_CSALPLATFORM_CREATE_SW_PASS23
++#define FABLE_RETAIL_CSALSW3D_CALCPARAMS
++#define FABLE_RETAIL_CSALSWBUFFER_STATIC_CTOR_PASS30
++#define FABLE_RETAIL_CSALSWBASEVOICE_CTOR
++#define FABLE_RETAIL_CSALSWVOICE_IMPLICIT_DTOR
++#define FABLE_RETAIL_CSALSW2D_INITPLAY
++#define FABLE_RETAIL_CSALSW2D_CREATE
++#define FABLE_RETAIL_CSALSW2D_INITPARAMS
++#define FABLE_RETAIL_CSALSW2D_SLOT_OVERRIDES
++#define FABLE_RETAIL_CSALSW3D_CREATE
++#define FABLE_RETAIL_CSALSW3D_SLOT_OVERRIDES
++#define FABLE_RETAIL_CSALCONTEXT_VTABLE
++#define FABLE_RETAIL_CSALHW_VIRTUALS
++#define FABLE_RETAIL_CSALOPENAL_CREATE_VOICE
++#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
++#include "engine/CodaPlatformDesc.h"
++#include "engine/CSalSw2DVoice.h"
++#include "engine/CSalSw3DVoice.h"
++#include "engine/CSalPlatform.h"
++#include "engine/CSalMixer.h"
++#include "engine/CSalOutputKS.h"
++#include "engine/CSalOutputConfig.h"
++#include "engine/CSalOpenAL.h"
++
++void CSalPlatform::Release()
++{
++    CSalContext::Release();
++    delete m_pOutputConfig;
++    if (m_pMixer) {
++        delete m_pMixer;
++        m_pMixer = 0;
+     }
+-    if (buffer178) {
+-        if (*((unsigned int*)buffer178 - 1)) buffer178->Release(3);
+-        else operator delete((char*)buffer178 - 4);
+-        buffer178 = 0;
++    if (m_pOutputStream) {
++        delete m_pOutputStream;
++        m_pOutputStream = 0;
+     }
+-    if (hub1d4) { hub1d4->Shutdown(); hub1d4 = 0; }
+-}
+\ No newline at end of file
++    delete m_pReverbOutputStream;
++    if (m_Sw2DVoiceMem) {
++        delete [] m_Sw2DVoiceMem;
++        m_Sw2DVoiceMem = 0;
++    }
++    if (m_Sw3DVoiceMem) {
++        delete [] m_Sw3DVoiceMem;
++        m_Sw3DVoiceMem = 0;
++    }
++    if (m_pHw) {
++        m_pHw->Release();
++        m_pHw = 0;
++    }
++}
+diff --git a/rebuild/src/compiled/00/c3/CScriptDefinitionManager_CScriptDefinitionManager_00c3f380.cpp b/rebuild/src/compiled/00/c3/CScriptDefinitionManager_CScriptDefinitionManager_00c3f380.cpp
+index 693dfb2394..86a5ff0256 100644
+--- a/rebuild/src/compiled/00/c3/CScriptDefinitionManager_CScriptDefinitionManager_00c3f380.cpp
++++ b/rebuild/src/compiled/00/c3/CScriptDefinitionManager_CScriptDefinitionManager_00c3f380.cpp
+@@ -1,21 +1,24 @@
+-// CScriptDefinitionManager::~CScriptDefinitionManager() -- EH-framed destructor: stores the vtable (0x012B5BC0), shuts down out of line (@ 0x00C3E580), then the base destructor (out of line @ 0x00C3E2A0)
++// CSalPlatform::~CSalPlatform() -- the GameCODA SAL platform's inline virtual destructor, out-of-line copy: own vtable (0x012B5BC0),
++//   Release (0x00C3E580, EH state 0), then the CSalContext destructor (out of line, 0x00C3E2A0)
++// Leaf: ??1CSalPlatform@@UAE@XZ
++// Flags: /O2 /Oy /W3 /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3F380, oracle length 79 bytes. Built under /EHsc.
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov dword ptr [esi],offset vtable ; mov dword ptr [esp+10h],0 ; call Shutdown ; mov ecx,esi ; mov dword ptr [esp+10h],-1 ; call ~CBase ; mov ecx,[esp+8] ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+-// The derived vtable is stored, EH state 0 covers the body (the base is alive and its destructor is
+-// out of line), the out-of-line Shutdown runs on `this`, then the base destructor (state -1). `this`
+-// is kept in the frame for the unwind funclet, which destroys the base. The class comes from the
+-// manifest label; the base and the helper are descriptive. One of 4 bodies of this shape.
+-namespace N_00c3e2a0 { struct CScriptDefinitionManagerBase {
+-    virtual void v00();
+-    ~CScriptDefinitionManagerBase();                          // 0x00C3E2A0
+-}; } using N_00c3e2a0::CScriptDefinitionManagerBase;
+-
+-class CScriptDefinitionManager : public CScriptDefinitionManagerBase { public:                 // vtable 0x012B5BC0
+-    void Shutdown();                       // 0x00C3E580
+-    ~CScriptDefinitionManager();
+-};
+-
+-CScriptDefinitionManager::~CScriptDefinitionManager()
+-{
+-    Shutdown();
+-}
+\ No newline at end of file
++// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov dword ptr [esi],offset vtable ; mov dword ptr [esp+10h],0 ; call Release ; mov ecx,esi ; mov dword ptr [esp+10h],-1 ; call ~CSalContext ; mov ecx,[esp+8] ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
++// Names (CX1 CX1_CODASALVT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib has no out-of-line ??1CSalPlatform COMDAT
++//   (SalPlatform.obj inlines the destructor into its pick-any ??_GCSalPlatform@@UAEPAXI@Z); the SDK class's virtual destructor is
++//   inline. Was ??1CScriptDefinitionManager@@QAE@XZ, a spelling three landed rows defined (0x00C331A0, 0x00C3CEC0 and this one; one
++//   collision fewer) on a row-local model.
++// Form (inline-dtor header opt-in + DEFDTOR harness home): engine/CSalPlatform.h FABLE_RETAIL_CSALCONTEXT_VTABLE declares
++//   `virtual ~CSalPlatform() { Release(); }`; the harness below makes VC7.1 emit its pick-any COMDAT. VC7.1 keeps ~CSalContext out of
++//   line here, as retail does. The same unit emits ??_7CSalPlatform@@6B@ (slots as retail 0x012B5BC0) and with it the deleting destructor
++//   the Option S include row 0x00C3F360 takes as its leaf; the unwind funclet 0x012151C0 includes this source.
++// Retail evidence the destructor is inline: no out-of-line ??1CSalPlatform in the SDK; the deleting destructor 0x00C3F360 calls this copy.
++#define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
++#define FABLE_RETAIL_CCODAOBJECTLIST_CDTOR
++#define FABLE_RETAIL_CCODAOBJECTLIST_API
++#define FABLE_RETAIL_CSALCONTEXT_VTABLE
++#include "engine/CSalPlatform.h"
++namespace {   // Emission harness (not a retail function): a qualified call makes VC7.1 emit the inline destructor's pick-any
++              // COMDAT, as the deleting destructor's call does in retail. It references only the home.
++void DestroyPlatform(CSalPlatform* platform) { platform->CSalPlatform::~CSalPlatform(); }
++}
+diff --git a/rebuild/src/compiled/00/c3/CTeleportState00c3e520_CTeleportState00c3e520_00c3e520.cpp b/rebuild/src/compiled/00/c3/CTeleportState00c3e520_CTeleportState00c3e520_00c3e520.cpp
+index 27192a82f3..3824f1ae71 100644
+--- a/rebuild/src/compiled/00/c3/CTeleportState00c3e520_CTeleportState00c3e520_00c3e520.cpp
++++ b/rebuild/src/compiled/00/c3/CTeleportState00c3e520_CTeleportState00c3e520_00c3e520.cpp
+@@ -1,54 +1,34 @@
+-// CTeleportState_00c3e520::CTeleportState_00c3e520() -- the TeleportData-style record base (@ 0x00C4D000), then twelve state words cleared and the own vtable stored
+-// Vendor naming wave V1 (one address, one name): 0x00C4D000 ??0CAudioPlatform@@QAE@XZ (was ??0TeleportData_00c4d000@@QAE@XZ)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3E520, length 89 bytes.
+-// Callees: the record base constructor @ 0x00C4D000 (landed as TeleportData_00c4d000: a novtable root with four 0x14-byte
+-// members; it stores its own vtable, overwritten here by 0x012B5BC0, which is not in rtti-vtables.tsv).
+-// Shape: every cleared member shares the `xor eax,eax` register; the store order (+0x1a4, +0x1a8, +0x180.., +0x58,
+-// +0x17c, +0x1d4, +0x174, +0x178) is not increasing, so these are constructor-body assignments in that order (an
+-// init list is emitted in declaration order); the vtable store is sunk below them by the scheduler. The
+-// manifest label "CDataInputStream::CDataInputStream" is propagated from a same-shape body; the class is named by
+-// address.
+-struct CAudioPlatform {                 // 0x54 bytes: vptr + four 0x14-byte members
+-    virtual void v00();
+-    unsigned char _members[0x54 - 4];
+-    CAudioPlatform();                   // 0x00C4D000
+-};
++// CSalPlatform::CSalPlatform() -- the CSalContext base (0x00C4D000), then twelve members cleared and the own vtable (0x012B5BC0) stored
++// Leaf: ??0CSalPlatform@@QAE@XZ
++// Flags: /O2 /Oy /W3 /EHsc
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3E520, length 89 bytes, no EH frame.
++// Names (CX1 CX1_CODASALVT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib SalPlatform.obj ??0CSalPlatform@@QAE@XZ
++//   (strong / nodup, 89 bytes, 0 non-relocation differences). Was ??0CTeleportState_00c3e520@@QAE@XZ on a row-local model.
++// Shape: every cleared member shares the `xor eax,eax` register; the store order (+0x1A4, +0x1A8, +0x180, +0x184, +0x188, +0x1B8,
++//   +0x1BC, +0x58, +0x17C, +0x1D4, +0x174, +0x178) is not the declaration order, so these are constructor-body assignments in that
++//   order; the vtable store is sunk below them by the scheduler. Members from the SDK CodeView layout of engine/CSalPlatform.h
++//   (m_SWOutputConfig = C_OUTPUT_NONE, the enumerator 0).
++// EH flag: /EHsc (CATALOG_EDITS) changes no byte of the constructor; the unit emits the vftable ??_7CSalPlatform@@6B@ with the pick-any
++//   ??_GCSalPlatform / ~CSalPlatform / ~CSalContext / slot copies, which are identical to their EH-framed homes (0x00C3F380, 0x00C3E2A0)
++//   only under the homes' flags.
++#define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
++#define FABLE_RETAIL_CCODAOBJECTLIST_CDTOR
++#define FABLE_RETAIL_CCODAOBJECTLIST_API
++#define FABLE_RETAIL_CSALCONTEXT_VTABLE
++#include "engine/CSalPlatform.h"
+ 
+-struct CTeleportState_00c3e520 : CAudioPlatform {   // vtable 0x012B5BC0
+-    virtual void v00();
+-    unsigned char _pad54[4];                   // +0x54
+-    long m_pending;                            // +0x58
+-    unsigned char _pad5c[0x174 - 0x5c];        // +0x5c .. +0x174
+-    long m_a;                                  // +0x174
+-    long m_b;                                  // +0x178
+-    long m_c;                                  // +0x17c
+-    long m_d;                                  // +0x180
+-    long m_e;                                  // +0x184
+-    long m_f;                                  // +0x188
+-    unsigned char _pad18c[0x1a4 - 0x18c];      // +0x18c
+-    long m_g;                                  // +0x1a4
+-    long m_h;                                  // +0x1a8
+-    unsigned char _pad1ac[0x1b8 - 0x1ac];      // +0x1ac
+-    long m_i;                                  // +0x1b8
+-    long m_j;                                  // +0x1bc
+-    unsigned char _pad1c0[0x1d4 - 0x1c0];      // +0x1c0
+-    long m_k;                                  // +0x1d4
+-    CTeleportState_00c3e520();
+-};
+-
+-CTeleportState_00c3e520::CTeleportState_00c3e520()
+-    : CAudioPlatform()
++CSalPlatform::CSalPlatform()
+ {
+-    m_g = 0;
+-    m_h = 0;
+-    m_d = 0;
+-    m_e = 0;
+-    m_f = 0;
+-    m_i = 0;
+-    m_j = 0;
+-    m_pending = 0;
+-    m_c = 0;
+-    m_k = 0;
+-    m_a = 0;
+-    m_b = 0;
+-}
+\ No newline at end of file
++    m_pfnSwMixOutputCallback = 0;
++    m_pfnSwMixPreLimiterCallback = 0;
++    m_pOutputStream = 0;
++    m_pReverbOutputStream = 0;
++    m_pOutputConfig = 0;
++    m_SWOutputConfig = C_OUTPUT_NONE;
++    m_nSWOutputChannels = 0;
++    m_pMixer = 0;
++    m_pReverb = 0;
++    m_pHw = 0;
++    m_Sw2DVoiceMem = 0;
++    m_Sw3DVoiceMem = 0;
++}
+diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c3e320_00c3e320.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c3e320_00c3e320.cpp
+index 227de506ea..77c4deeb0a 100644
+--- a/rebuild/src/compiled/00/c3/gapscan_sub00c3e320_00c3e320.cpp
++++ b/rebuild/src/compiled/00/c3/gapscan_sub00c3e320_00c3e320.cpp
+@@ -1,3 +1,10 @@
+-// Empty member hook. __fastcall this=ecx.
+-struct T { void Hook(int a0); };
+-void T::Hook(int a0) {}
+\ No newline at end of file
++// CSalContext::ReleaseBufferStream(CSalBuffer*) -- slot 1 of the CSalContext vftable 0x012B5B80 (inherited at 0x012B5BC4 by CSalPlatform): empty, `ret 4`
++// Leaf: ?ReleaseBufferStream@CSalContext@@UAEXPAVCSalBuffer@@@Z
++// Flags: /O2 /Oy /W3 /EHsc
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3E320, 3 bytes (`ret 4`) + int3 padding.
++// Names (CX1 CX1_CODASALVT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib SalContext.obj / SalPlatform.obj ?ReleaseBufferStream@CSalContext@@UAEXPAVCSalBuffer@@@Z, pick-any, 3 bytes, slot 1 of the SDK ??_7CSalContext@@6B@. Was the collision stand-in ?Hook@T@@QAEXH@Z.
++// Option S include row (CX1_CODASRC_1 slot-body form): the destructor unit 0x00C3E2A0 emits the vftable ??_7CSalContext@@6B@ and with it
++//   this slot function as a pick-any COMDAT whose bytes and relocations equal retail's here; it is included below with no code of its own
++//   (CATALOG_EDITS gives the row that unit's flags). Rule-3 pick-any home: every other unit that emits the vftable (0x00C4D000,
++//   0x00C3E520, 0x00C3F380) emits an identical copy.
++#include "../src/compiled/00/c3/CAudioPlatform_CAudioPlatform_00c3e2a0.cpp"
+diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c3e330_00c3e330.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c3e330_00c3e330.cpp
+index add0fbbb7d..afe72054fc 100644
+--- a/rebuild/src/compiled/00/c3/gapscan_sub00c3e330_00c3e330.cpp
++++ b/rebuild/src/compiled/00/c3/gapscan_sub00c3e330_00c3e330.cpp
+@@ -1,3 +1,10 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-extern "C" void ForwardTarget_00c4d440();
+-extern "C" void Forward() { ForwardTarget_00c4d440(); }
+\ No newline at end of file
++// CSalContext::AllocateHw2DStreamVoice(const CCodaSource*, CSalVoice**) -- slot 2 of the CSalContext vftable 0x012B5B80 (inherited at 0x012B5BC8): a tail call of AllocateHw2DVoice 0x00C4D440
++// Leaf: ?AllocateHw2DStreamVoice@CSalContext@@UAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z
++// Flags: /O2 /Oy /W3 /EHsc
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3E330, 5 bytes (`jmp 0x00C4D440`) + int3 padding.
++// Names (CX1 CX1_CODASALVT_1): made-up name (descriptive_names line, EXTRA_RULES "CSalContext slot 2 name"): SDK 2.10 has no slot between ReleaseBufferStream and Release (all four SDK libs); no PDB set, FSE manifest or string names it. SDK Allocate<Kind>Voice style: Hw2D = its forward target (SDK ?AllocateHw2DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z, 110 bytes = 0x00C4D440), Stream = the IsStreaming test of its only call site, the remote-streaming branch of CCodaSource::AllocateVoice 0x00C43B30 (buffer IsRemote && IsStreaming && format 1|0x40); U because it is called from outside the class; no Win32 override. The same kit respells the callee 0x00C4D440. Was _Forward calling _ForwardTarget_00c4d440.
++// Option S include row (CX1_CODASRC_1 slot-body form): the destructor unit 0x00C3E2A0 emits the vftable ??_7CSalContext@@6B@ and with it
++//   this slot function as a pick-any COMDAT whose bytes and relocations equal retail's here; it is included below with no code of its own
++//   (CATALOG_EDITS gives the row that unit's flags). Rule-3 pick-any home: every other unit that emits the vftable (0x00C4D000,
++//   0x00C3E520, 0x00C3F380) emits an identical copy.
++#include "../src/compiled/00/c3/CAudioPlatform_CAudioPlatform_00c3e2a0.cpp"
+diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c3e340_00c3e340.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c3e340_00c3e340.cpp
+index 354aa0d28a..39d48eb24b 100644
+--- a/rebuild/src/compiled/00/c3/gapscan_sub00c3e340_00c3e340.cpp
++++ b/rebuild/src/compiled/00/c3/gapscan_sub00c3e340_00c3e340.cpp
+@@ -1,3 +1,10 @@
+-// Constant-return member: returns 0. __fastcall this=ecx.
+-struct T { int Get(); };
+-int T::Get() { return 0; }
+\ No newline at end of file
++// CSalContext::CreateHw2DVoice() -- slot 4 of the CSalContext vftable 0x012B5B80: the base has no voice of that kind, returns 0 (CSalPlatform overrides it)
++// Leaf: ?CreateHw2DVoice@CSalContext@@MAEPAVCSalVoice@@XZ
++// Flags: /O2 /Oy /W3 /EHsc
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3E340, 3 bytes (`xor eax,eax ; ret`) + int3 padding.
++// Names (CX1 CX1_CODASALVT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib SalContext.obj / SalPlatform.obj ?CreateHw2DVoice@CSalContext@@MAEPAVCSalVoice@@XZ, pick-any, 3 bytes (protected virtual: M), slot 3 of the SDK table (the fork's slot 2 shifts it to 4). Was the collision stand-in ?Get@T@@QAEHXZ.
++// Option S include row (CX1_CODASRC_1 slot-body form): the destructor unit 0x00C3E2A0 emits the vftable ??_7CSalContext@@6B@ and with it
++//   this slot function as a pick-any COMDAT whose bytes and relocations equal retail's here; it is included below with no code of its own
++//   (CATALOG_EDITS gives the row that unit's flags). Rule-3 pick-any home: every other unit that emits the vftable (0x00C4D000,
++//   0x00C3E520, 0x00C3F380) emits an identical copy.
++#include "../src/compiled/00/c3/CAudioPlatform_CAudioPlatform_00c3e2a0.cpp"
+diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c3e350_00c3e350.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c3e350_00c3e350.cpp
+index 354aa0d28a..827bbb58d3 100644
+--- a/rebuild/src/compiled/00/c3/gapscan_sub00c3e350_00c3e350.cpp
++++ b/rebuild/src/compiled/00/c3/gapscan_sub00c3e350_00c3e350.cpp
+@@ -1,3 +1,10 @@
+-// Constant-return member: returns 0. __fastcall this=ecx.
+-struct T { int Get(); };
+-int T::Get() { return 0; }
+\ No newline at end of file
++// CSalContext::CreateHw3DVoice() -- slot 5 of the CSalContext vftable 0x012B5B80: the base has no voice of that kind, returns 0 (CSalPlatform overrides it)
++// Leaf: ?CreateHw3DVoice@CSalContext@@MAEPAVCSalVoice@@XZ
++// Flags: /O2 /Oy /W3 /EHsc
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3E350, 3 bytes (`xor eax,eax ; ret`) + int3 padding.
++// Names (CX1 CX1_CODASALVT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib SalContext.obj / SalPlatform.obj ?CreateHw3DVoice@CSalContext@@MAEPAVCSalVoice@@XZ, pick-any, 3 bytes (protected virtual: M), slot 4 of the SDK table (the fork's slot 2 shifts it to 5). Was the collision stand-in ?Get@T@@QAEHXZ.
++// Option S include row (CX1_CODASRC_1 slot-body form): the destructor unit 0x00C3E2A0 emits the vftable ??_7CSalContext@@6B@ and with it
++//   this slot function as a pick-any COMDAT whose bytes and relocations equal retail's here; it is included below with no code of its own
++//   (CATALOG_EDITS gives the row that unit's flags). Rule-3 pick-any home: every other unit that emits the vftable (0x00C4D000,
++//   0x00C3E520, 0x00C3F380) emits an identical copy.
++#include "../src/compiled/00/c3/CAudioPlatform_CAudioPlatform_00c3e2a0.cpp"
+diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c3e360_00c3e360.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c3e360_00c3e360.cpp
+index 354aa0d28a..66b5dd33e5 100644
+--- a/rebuild/src/compiled/00/c3/gapscan_sub00c3e360_00c3e360.cpp
++++ b/rebuild/src/compiled/00/c3/gapscan_sub00c3e360_00c3e360.cpp
+@@ -1,3 +1,10 @@
+-// Constant-return member: returns 0. __fastcall this=ecx.
+-struct T { int Get(); };
+-int T::Get() { return 0; }
+\ No newline at end of file
++// CSalContext::CreateSw2DVoice() -- slot 6 of the CSalContext vftable 0x012B5B80: the base has no voice of that kind, returns 0 (CSalPlatform overrides it)
++// Leaf: ?CreateSw2DVoice@CSalContext@@MAEPAVCSalVoice@@XZ
++// Flags: /O2 /Oy /W3 /EHsc
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3E360, 3 bytes (`xor eax,eax ; ret`) + int3 padding.
++// Names (CX1 CX1_CODASALVT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib SalContext.obj / SalPlatform.obj ?CreateSw2DVoice@CSalContext@@MAEPAVCSalVoice@@XZ, pick-any, 3 bytes (protected virtual: M), slot 5 of the SDK table (the fork's slot 2 shifts it to 6). Was the collision stand-in ?Get@T@@QAEHXZ.
++// Option S include row (CX1_CODASRC_1 slot-body form): the destructor unit 0x00C3E2A0 emits the vftable ??_7CSalContext@@6B@ and with it
++//   this slot function as a pick-any COMDAT whose bytes and relocations equal retail's here; it is included below with no code of its own
++//   (CATALOG_EDITS gives the row that unit's flags). Rule-3 pick-any home: every other unit that emits the vftable (0x00C4D000,
++//   0x00C3E520, 0x00C3F380) emits an identical copy.
++#include "../src/compiled/00/c3/CAudioPlatform_CAudioPlatform_00c3e2a0.cpp"
+diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c3e370_00c3e370.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c3e370_00c3e370.cpp
+index 354aa0d28a..1a297fb6eb 100644
+--- a/rebuild/src/compiled/00/c3/gapscan_sub00c3e370_00c3e370.cpp
++++ b/rebuild/src/compiled/00/c3/gapscan_sub00c3e370_00c3e370.cpp
+@@ -1,3 +1,10 @@
+-// Constant-return member: returns 0. __fastcall this=ecx.
+-struct T { int Get(); };
+-int T::Get() { return 0; }
+\ No newline at end of file
++// CSalContext::CreateSw3DVoice() -- slot 7 of the CSalContext vftable 0x012B5B80: the base has no voice of that kind, returns 0 (CSalPlatform overrides it)
++// Leaf: ?CreateSw3DVoice@CSalContext@@MAEPAVCSalVoice@@XZ
++// Flags: /O2 /Oy /W3 /EHsc
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3E370, 3 bytes (`xor eax,eax ; ret`) + int3 padding.
++// Names (CX1 CX1_CODASALVT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib SalContext.obj / SalPlatform.obj ?CreateSw3DVoice@CSalContext@@MAEPAVCSalVoice@@XZ, pick-any, 3 bytes (protected virtual: M), slot 6 of the SDK table (the fork's slot 2 shifts it to 7). Was the collision stand-in ?Get@T@@QAEHXZ.
++// Option S include row (CX1_CODASRC_1 slot-body form): the destructor unit 0x00C3E2A0 emits the vftable ??_7CSalContext@@6B@ and with it
++//   this slot function as a pick-any COMDAT whose bytes and relocations equal retail's here; it is included below with no code of its own
++//   (CATALOG_EDITS gives the row that unit's flags). Rule-3 pick-any home: every other unit that emits the vftable (0x00C4D000,
++//   0x00C3E520, 0x00C3F380) emits an identical copy.
++#include "../src/compiled/00/c3/CAudioPlatform_CAudioPlatform_00c3e2a0.cpp"
+diff --git a/rebuild/src/compiled/00/c3/global_CreateCAIStateGroupBase00c3f970_00c3f970.cpp b/rebuild/src/compiled/00/c3/global_CreateCAIStateGroupBase00c3f970_00c3f970.cpp
+index 37afa99c34..709e805b05 100644
+--- a/rebuild/src/compiled/00/c3/global_CreateCAIStateGroupBase00c3f970_00c3f970.cpp
++++ b/rebuild/src/compiled/00/c3/global_CreateCAIStateGroupBase00c3f970_00c3f970.cpp
+@@ -1,23 +1,12 @@
+-// Create_CAIStateGroupBase_00c3f970() -- `new CAIStateGroupBase_00c3f970` (0x250 bytes through the class operator new @ 0x00C3C360, constructor @ 0x00C3F760); EH-framed so a throwing constructor frees the block
+-// Leaf: ?Create_CAIStateGroupBase_00c3f970@@YAPAUCAIStateGroupBase_00c3f970@@XZ
+-// Flags: /EHsc
++// CSalPlatform::CreateSw2DVoice() -- slot 6 of the CSalPlatform vftable 0x012B5BC0: `new CSalSw2DVoice` (0x250 bytes through the inline
++//   CCodaObjectBase operator new = CodaMalloc 0x00C3C360, constructor 0x00C3F760); EH-framed so a throwing constructor frees the block
++// Leaf: ?CreateSw2DVoice@CSalPlatform@@MAEPAVCSalVoice@@XZ
++// Flags: /O2 /Oy /W3 /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3F970, oracle length 89 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push 0x250 ; call operator new ; add esp,4 ; mov [esp],eax ; test eax,eax ; mov dword ptr [esp+0Ch],0 ; je null ; mov ecx,eax ; call CAIStateGroupBase_00c3f970::CAIStateGroupBase_00c3f970 ; mov ecx,[esp+4] ; mov fs:[0],ecx ; add esp,10h ; ret ; null: mov ecx,[esp+4] ; xor eax,eax ; mov fs:[0],ecx ; add esp,10h ; ret
+-// A factory: `new CAIStateGroupBase_00c3f970` with the class's own `operator new` (@ 0x00C3C360, cdecl, caller
+-// cleans the size), the block null-checked, the out-of-line constructor @ 0x00C3F760 run on it
+-// and returned (null when the allocation failed). The block is kept in the frame because the
+-// constructor may throw: EH state 0 covers it and the unwind funclet passes it to the class's
+-// `operator delete`. Built under /EHsc (the funclet lands through the funclet pass). The
+-// constructor's manifest label names the class when it is unique; sizeof is modelled by an opaque
+-// body. One of 3 bodies of this shape.
+-// NFB27 run u2a (calls-only port; the self is unchanged -- the function's own name is not known, its stand-in return type stays): the
+-//   object is the GameCODA software 2D voice of engine/CSalSw2DVoice.h (0x250 bytes), so the constructor call spells
+-//   ??0CSalSw2DVoice@@QAE@XZ (0x00C3F760; was the stand-in ??0CAIStateGroupBase_00c3f970@@QAE@XZ) and the allocation and the unwind funclet's release
+-//   go through the inline CCodaObjectBase operator new / delete, i.e. _CodaMalloc 0x00C3C360 / _CodaFree 0x00C3C370 (were
+-//   ??2CAIStateGroupBase_00c3f970@@SAPAXI@Z and an unbound ??3).
++// Names (CX1 CX1_CODASALVT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib SalPlatform.obj
++//   ?CreateSw2DVoice@CSalPlatform@@MAEPAVCSalVoice@@XZ (strong / nodup, 52 bytes without an EH frame; retail is the /EHsc build; protected
++//   virtual: M). Was the stand-in factory ?Create_CAIStateGroupBase_00c3f970@@YAPAUCAIStateGroupBase_00c3f970@@XZ (NFB27 had already ported
++//   the body onto engine/CSalSw2DVoice.h; the stand-in return type and its reinterpret_cast leave with it).
+ #define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+ #define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+ #define FABLE_RETAIL_CSALVOICE_RETAIL_SLOT_ORDER
+@@ -39,11 +28,11 @@
+ #define FABLE_RETAIL_CSALSW2D_CREATE
+ #define FABLE_RETAIL_CSALSW2D_INITPARAMS
+ #define FABLE_RETAIL_CSALSW2D_SLOT_OVERRIDES
++#define FABLE_RETAIL_CSALCONTEXT_VTABLE
+ #include "engine/CSalSw2DVoice.h"
++#include "engine/CSalPlatform.h"
+ 
+-struct CAIStateGroupBase_00c3f970;                       // the row's stand-in return type (self unchanged)
+-
+-CAIStateGroupBase_00c3f970* Create_CAIStateGroupBase_00c3f970()
++CSalVoice* CSalPlatform::CreateSw2DVoice()
+ {
+-    return reinterpret_cast<CAIStateGroupBase_00c3f970*>(new CSalSw2DVoice);
++    return new CSalSw2DVoice;
+ }
+diff --git a/rebuild/src/compiled/00/c3/global_CreateCObject00c3ebb000c3ebb0_00c3ebb0.cpp b/rebuild/src/compiled/00/c3/global_CreateCObject00c3ebb000c3ebb0_00c3ebb0.cpp
+index 0bdba2b989..264c159227 100644
+--- a/rebuild/src/compiled/00/c3/global_CreateCObject00c3ebb000c3ebb0_00c3ebb0.cpp
++++ b/rebuild/src/compiled/00/c3/global_CreateCObject00c3ebb000c3ebb0_00c3ebb0.cpp
+@@ -1,23 +1,12 @@
+-// Create_CObject_00c3ebb0_00c3ebb0() -- `new CObject_00c3ebb0_00c3ebb0` (0x248 bytes through the class operator new @ 0x00C3C360, constructor @ 0x00C555E0); EH-framed so a throwing constructor frees the block
+-// Leaf: ?Create_CObject_00c3ebb0_00c3ebb0@@YAPAUCObject_00c3ebb0_00c3ebb0@@XZ
+-// Flags: /EHsc
++// CSalPlatform::CreateSw3DVoice() -- slot 7 of the CSalPlatform vftable 0x012B5BC0: `new CSalSw3DVoice` (0x248 bytes through the inline
++//   CCodaObjectBase operator new = CodaMalloc 0x00C3C360, constructor 0x00C555E0); EH-framed so a throwing constructor frees the block
++// Leaf: ?CreateSw3DVoice@CSalPlatform@@MAEPAVCSalVoice@@XZ
++// Flags: /O2 /Oy /W3 /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3EBB0, oracle length 89 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push 0x248 ; call operator new ; add esp,4 ; mov [esp],eax ; test eax,eax ; mov dword ptr [esp+0Ch],0 ; je null ; mov ecx,eax ; call CObject_00c3ebb0_00c3ebb0::CObject_00c3ebb0_00c3ebb0 ; mov ecx,[esp+4] ; mov fs:[0],ecx ; add esp,10h ; ret ; null: mov ecx,[esp+4] ; xor eax,eax ; mov fs:[0],ecx ; add esp,10h ; ret
+-// A factory: `new CObject_00c3ebb0_00c3ebb0` with the class's own `operator new` (@ 0x00C3C360, cdecl, caller
+-// cleans the size), the block null-checked, the out-of-line constructor @ 0x00C555E0 run on it
+-// and returned (null when the allocation failed). The block is kept in the frame because the
+-// constructor may throw: EH state 0 covers it and the unwind funclet passes it to the class's
+-// `operator delete`. Built under /EHsc (the funclet lands through the funclet pass). The
+-// constructor's manifest label names the class when it is unique; sizeof is modelled by an opaque
+-// body. One of 3 bodies of this shape.
+-// NFB27 run u2a (calls-only port; the self is unchanged -- the function's own name is not known, its stand-in return type stays): the
+-//   object is the GameCODA software 3D voice of engine/CSalSw3DVoice.h (0x248 bytes), so the constructor call spells
+-//   ??0CSalSw3DVoice@@QAE@XZ (0x00C555E0; was the stand-in ??0CObject_00c3ebb0_00c3ebb0@@QAE@XZ) and the allocation and the unwind funclet's release
+-//   go through the inline CCodaObjectBase operator new / delete, i.e. _CodaMalloc 0x00C3C360 / _CodaFree 0x00C3C370 (were
+-//   ??2CObject_00c3ebb0_00c3ebb0@@SAPAXI@Z and an unbound ??3).
++// Names (CX1 CX1_CODASALVT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib SalPlatform.obj
++//   ?CreateSw3DVoice@CSalPlatform@@MAEPAVCSalVoice@@XZ (strong / nodup, 27 bytes there; retail is the /EHsc build; protected virtual: M).
++//   Was the stand-in factory ?Create_CObject_00c3ebb0_00c3ebb0@@YAPAUCObject_00c3ebb0_00c3ebb0@@XZ (NFB27 had already ported the body
++//   onto engine/CSalSw3DVoice.h; the stand-in return type and its reinterpret_cast leave with it).
+ #define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+ #define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+ #define FABLE_RETAIL_CSALVOICE_RETAIL_SLOT_ORDER
+@@ -37,11 +26,11 @@
+ #define FABLE_RETAIL_CSALSWVOICE_IMPLICIT_DTOR
+ #define FABLE_RETAIL_CSALSW3D_CREATE
+ #define FABLE_RETAIL_CSALSW3D_SLOT_OVERRIDES
++#define FABLE_RETAIL_CSALCONTEXT_VTABLE
+ #include "engine/CSalSw3DVoice.h"
++#include "engine/CSalPlatform.h"
+ 
+-struct CObject_00c3ebb0_00c3ebb0;                       // the row's stand-in return type (self unchanged)
+-
+-CObject_00c3ebb0_00c3ebb0* Create_CObject_00c3ebb0_00c3ebb0()
++CSalVoice* CSalPlatform::CreateSw3DVoice()
+ {
+-    return reinterpret_cast<CObject_00c3ebb0_00c3ebb0*>(new CSalSw3DVoice);
++    return new CSalSw3DVoice;
+ }
+diff --git a/rebuild/src/compiled/00/c4/CAudioPlatform_AcquireVoiceA_00c4d520.cpp b/rebuild/src/compiled/00/c4/CAudioPlatform_AcquireVoiceA_00c4d520.cpp
+index cc6c720590..c4d4a338b4 100644
+--- a/rebuild/src/compiled/00/c4/CAudioPlatform_AcquireVoiceA_00c4d520.cpp
++++ b/rebuild/src/compiled/00/c4/CAudioPlatform_AcquireVoiceA_00c4d520.cpp
+@@ -1,105 +1,52 @@
+-// CAudioPlatform::AcquireVoiceA(CSoundDesc* desc, CPooledVoice** out) -- hand out a voice of kind A for the description: recycle the head of the free chain while preallocated voices remain (counting it down), else create one through the platform (slot 6); initialise it, keep it on the active chain, and return the result with the voice (null on failure; -5 when none can be created)
+-// Leaf: ?AcquireVoiceA@CAudioPlatform@@
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4D520, length 197 bytes (+ int3 padding); `ret 8`.
+-// Callees: the pool at +0x2c: GetFreeHead 0x00C3C9A0, PopFree 0x00C3CA30, PushActive 0x00C3C9B0 (landed under the propagated
+-// "CCombatActionPool" names); the voice's slot 1 (Init) and slot 0 (deleting destructor); the platform's slot 6.
+-// Globals: the voice-slot spare count 0x0139C9BC and the shared preallocation counter 0x0139CA18, both inside the 0xa0-byte
+-// configuration record 0x0139C988 (landed CSystemInit 0x00C3FD20 calls the slot "SubSystemBSlot0").
+-// Caller: 0x00C43CC4 / 0x00C44A3D, which picks this row when the description's slot-1 test is false (else AcquireVoiceB).
+-// The catalog label "CombatSequence_ProcessActionRound" is propagated; descriptive name (libpk, no PDB/RTTI).
+-// Shape: the pool address is taken once into a local (edi for the whole body, the create arm keeps ecx = this);
+-// one exit (`*out = voice; return result;`) that VC7.1 tail-duplicates into every arm; the recycled voice's
+-// failed Init shares the delete arm's `voice = 0`.
+-
+-struct CSoundDesc;
+-
+-struct CPooledVoice {                               // a recyclable voice (landed CPooledNode_00c3c930 shape)
+-    virtual ~CPooledVoice();                        // slot 0 (deleting destructor)
+-    virtual long Init(CSoundDesc* desc);            // slot 1
+-    CPooledVoice* m_pPrev;                          // +0x04
+-    CPooledVoice* m_pNext;                          // +0x08
+-};
+-
+-struct CVoicePool {                                 // 0x14 bytes (landed CNodePool_00c3c930 / CCombatActionPool_00c3c9b0)
+-    void*         m_pOwner;                         // +0x00
+-    CPooledVoice* m_pActiveHead;                    // +0x04
+-    CPooledVoice* m_pFreeHead;                      // +0x08
+-    long          m_freeCount;                      // +0x0c
+-    long          m_activeCount;                    // +0x10
+-    void          Clear();                          // 0x00C3C930
+-    CPooledVoice* GetFreeHead();                    // 0x00C3C9A0 (returns m_pFreeHead)
+-    void          PushActive(CPooledVoice* voice);  // 0x00C3C9B0
+-    void          PopFree();                        // 0x00C3CA30
+-};
+-
+-struct SVoiceSlot {                                 // 0x18 bytes (landed SSubSystemSlot)
+-    long m_00;                                      // +0x00
+-    long m_spare;                                   // +0x04: preallocated voices still on the free chain
+-    long m_rest[4];
+-};
+-
+-struct SAudioConfig {                               // 0xa0 bytes @ 0x0139C988
+-    unsigned char _pad00[0x30];
+-    SVoiceSlot    m_voicesA;                        // +0x30 (0x0139C9B8; pool +0x2c)
+-    SVoiceSlot    m_voicesB;                        // +0x48 (0x0139C9D0; pool +0x40)
+-    unsigned char _pad60[0x30];
+-    long          m_preallocatedLeft;               // +0x90 (0x0139CA18)
+-    unsigned char _pad94[0xc];
+-};
+-extern SAudioConfig       g_audioConfig;            // 0x0139C988
+-extern const SAudioConfig k_defaultAudioConfig;     // 0x012B5AD8
+-
+-struct CAudioMaster;
+-extern CAudioMaster* g_pAudioMaster;                // 0x0143BC2C
+-
+-struct CAudioPlatform {                             // vtable 0x012B5B80 (the base; slots 6 and 7 return 0 there)
+-    virtual ~CAudioPlatform();                      // slot 0
+-    virtual void v04();
+-    virtual void v08();
+-    virtual void Shutdown();                        // slot 3
+-    virtual void v10();
+-    virtual void v14();
+-    virtual CPooledVoice* CreateVoiceA();           // slot 6 (+0x18)
+-    virtual CPooledVoice* CreateVoiceB();           // slot 7 (+0x1c)
+-    CVoicePool m_pool04;                            // +0x04
+-    CVoicePool m_pool18;                            // +0x18
+-    CVoicePool m_poolA;                             // +0x2c
+-    CVoicePool m_poolB;                             // +0x40
+-    long AcquireVoiceA(CSoundDesc* desc, CPooledVoice** out);
+-    long AcquireVoiceB(CSoundDesc* desc, CPooledVoice** out);
+-};
+-
+-long CAudioPlatform::AcquireVoiceA(CSoundDesc* desc, CPooledVoice** out)
++// CSalContext::AllocateSw2DVoice(const CCodaSource*, CSalVoice**) -- the native fork's inline form of AllocateVoice for the software 2D
++//   list: a preallocated voice while SW2DVoice.nFreeVoices > 0 (nSWFreeVoices counted down too), else CreateSw2DVoice (slot 6)
++// Leaf: ?AllocateSw2DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4D520, `ret 8`.
++// Names (CX1 CX1_CODASALVT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib SalContext.obj (strong, 210 bytes; the
++//   native body differs). Was ?AcquireVoiceA@CAudioPlatform@@QAEJPAUCSoundDesc@@PAPAUCPooledVoice@@@Z on a row-local model; the caps
++//   record is g_SalCaps (0x0139C988, was the row-local ?g_audioConfig@@3USAudioConfig@@A, retired here).
++// Shape: retail takes the list's address first (`lea edi,[ecx+2Ch]` before the test), hence the local reference.
++#define FABLE_RETAIL_CCODAOBJECTLIST_API
++#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
++#define FABLE_RETAIL_CSALVOICE_PURE_SLOTS
++#define FABLE_RETAIL_CSALVOICE_RETAIL_SLOT_ORDER
++#define FABLE_RETAIL_CSALCONTEXT_VTABLE
++#define FABLE_RETAIL_CSALCONTEXT_ALLOCATE
++#include "engine/CSalPlatform.h"
++#include "engine/CSalVoice.h"
++#include "engine/CodaCaps.h"
++
++int CSalContext::AllocateSw2DVoice(const CCodaSource* pSource, CSalVoice** ppVoice)
+ {
+-    CVoicePool* pool = &m_poolA;
+-    CPooledVoice* voice;
+-    long result;
+-    if (g_audioConfig.m_voicesA.m_spare > 0) {
+-        voice = pool->GetFreeHead();
+-        result = voice->Init(desc);
++    CCodaObjectList& voices = m_Sw2DVoices;
++    CSalVoice* pVoice;
++    int result;
++    if (g_SalCaps.SW2DVoice.nFreeVoices > 0) {
++        pVoice = static_cast<CSalVoice*>(voices.GetFree());
++        result = pVoice->Create(pSource);
+         if (result == 0) {
+-            pool->PopFree();
+-            pool->PushActive(voice);
+-            --g_audioConfig.m_voicesA.m_spare;
+-            if (g_audioConfig.m_preallocatedLeft > 0)
+-                --g_audioConfig.m_preallocatedLeft;
++            voices.RemoveFree();
++            voices.Add(pVoice);
++            --g_SalCaps.SW2DVoice.nFreeVoices;
++            if (g_SalCaps.nSWFreeVoices > 0)
++                --g_SalCaps.nSWFreeVoices;
+         } else {
+-            voice = 0;
++            pVoice = 0;
+         }
+     } else {
+-        voice = CreateVoiceA();
+-        if (!voice) {
+-            result = -5;
++        pVoice = CreateSw2DVoice();
++        if (!pVoice) {
++            result = -5;                    // C_ERR_OUTOFMEMORY (GameCODA 2.10 CODA.h)
+         } else {
+-            result = voice->Init(desc);
++            result = pVoice->Create(pSource);
+             if (result == 0) {
+-                pool->PushActive(voice);
++                voices.Add(pVoice);
+             } else {
+-                delete voice;
+-                voice = 0;
++                delete pVoice;
++                pVoice = 0;
+             }
+         }
+     }
+-    *out = voice;
++    *ppVoice = pVoice;
+     return result;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c4/CAudioPlatform_AcquireVoiceB_00c4d5f0.cpp b/rebuild/src/compiled/00/c4/CAudioPlatform_AcquireVoiceB_00c4d5f0.cpp
+index e7733ff558..43b1377bba 100644
+--- a/rebuild/src/compiled/00/c4/CAudioPlatform_AcquireVoiceB_00c4d5f0.cpp
++++ b/rebuild/src/compiled/00/c4/CAudioPlatform_AcquireVoiceB_00c4d5f0.cpp
+@@ -1,105 +1,52 @@
+-// CAudioPlatform::AcquireVoiceB(CSoundDesc* desc, CPooledVoice** out) -- hand out a voice of kind B for the description: recycle the head of the free chain while preallocated voices remain (counting it down), else create one through the platform (slot 7); initialise it, keep it on the active chain, and return the result with the voice (null on failure; -5 when none can be created)
+-// Leaf: ?AcquireVoiceB@CAudioPlatform@@
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4D5F0, length 197 bytes (+ int3 padding); `ret 8`.
+-// Callees: the pool at +0x40: GetFreeHead 0x00C3C9A0, PopFree 0x00C3CA30, PushActive 0x00C3C9B0 (landed under the propagated
+-// "CCombatActionPool" names); the voice's slot 1 (Init) and slot 0 (deleting destructor); the platform's slot 7.
+-// Globals: the voice-slot spare count 0x0139C9D4 and the shared preallocation counter 0x0139CA18, both inside the 0xa0-byte
+-// configuration record 0x0139C988 (landed CSystemInit 0x00C3FD20 calls the slot "SubSystemBSlot1").
+-// Caller: 0x00C43CB5 / 0x00C410DA, which picks this row when the description's slot-1 test is true (else AcquireVoiceA).
+-// The catalog label "CombatSequence_ProcessActionRound_Alt" is propagated; descriptive name (libpk, no PDB/RTTI).
+-// Shape: the pool address is taken once into a local (edi for the whole body, the create arm keeps ecx = this);
+-// one exit (`*out = voice; return result;`) that VC7.1 tail-duplicates into every arm; the recycled voice's
+-// failed Init shares the delete arm's `voice = 0`.
+-
+-struct CSoundDesc;
+-
+-struct CPooledVoice {                               // a recyclable voice (landed CPooledNode_00c3c930 shape)
+-    virtual ~CPooledVoice();                        // slot 0 (deleting destructor)
+-    virtual long Init(CSoundDesc* desc);            // slot 1
+-    CPooledVoice* m_pPrev;                          // +0x04
+-    CPooledVoice* m_pNext;                          // +0x08
+-};
+-
+-struct CVoicePool {                                 // 0x14 bytes (landed CNodePool_00c3c930 / CCombatActionPool_00c3c9b0)
+-    void*         m_pOwner;                         // +0x00
+-    CPooledVoice* m_pActiveHead;                    // +0x04
+-    CPooledVoice* m_pFreeHead;                      // +0x08
+-    long          m_freeCount;                      // +0x0c
+-    long          m_activeCount;                    // +0x10
+-    void          Clear();                          // 0x00C3C930
+-    CPooledVoice* GetFreeHead();                    // 0x00C3C9A0 (returns m_pFreeHead)
+-    void          PushActive(CPooledVoice* voice);  // 0x00C3C9B0
+-    void          PopFree();                        // 0x00C3CA30
+-};
+-
+-struct SVoiceSlot {                                 // 0x18 bytes (landed SSubSystemSlot)
+-    long m_00;                                      // +0x00
+-    long m_spare;                                   // +0x04: preallocated voices still on the free chain
+-    long m_rest[4];
+-};
+-
+-struct SAudioConfig {                               // 0xa0 bytes @ 0x0139C988
+-    unsigned char _pad00[0x30];
+-    SVoiceSlot    m_voicesA;                        // +0x30 (0x0139C9B8; pool +0x2c)
+-    SVoiceSlot    m_voicesB;                        // +0x48 (0x0139C9D0; pool +0x40)
+-    unsigned char _pad60[0x30];
+-    long          m_preallocatedLeft;               // +0x90 (0x0139CA18)
+-    unsigned char _pad94[0xc];
+-};
+-extern SAudioConfig       g_audioConfig;            // 0x0139C988
+-extern const SAudioConfig k_defaultAudioConfig;     // 0x012B5AD8
+-
+-struct CAudioMaster;
+-extern CAudioMaster* g_pAudioMaster;                // 0x0143BC2C
+-
+-struct CAudioPlatform {                             // vtable 0x012B5B80 (the base; slots 6 and 7 return 0 there)
+-    virtual ~CAudioPlatform();                      // slot 0
+-    virtual void v04();
+-    virtual void v08();
+-    virtual void Shutdown();                        // slot 3
+-    virtual void v10();
+-    virtual void v14();
+-    virtual CPooledVoice* CreateVoiceA();           // slot 6 (+0x18)
+-    virtual CPooledVoice* CreateVoiceB();           // slot 7 (+0x1c)
+-    CVoicePool m_pool04;                            // +0x04
+-    CVoicePool m_pool18;                            // +0x18
+-    CVoicePool m_poolA;                             // +0x2c
+-    CVoicePool m_poolB;                             // +0x40
+-    long AcquireVoiceA(CSoundDesc* desc, CPooledVoice** out);
+-    long AcquireVoiceB(CSoundDesc* desc, CPooledVoice** out);
+-};
+-
+-long CAudioPlatform::AcquireVoiceB(CSoundDesc* desc, CPooledVoice** out)
++// CSalContext::AllocateSw3DVoice(const CCodaSource*, CSalVoice**) -- the native fork's inline form of AllocateVoice for the software 3D
++//   list: a preallocated voice while SW3DVoice.nFreeVoices > 0 (nSWFreeVoices counted down too), else CreateSw3DVoice (slot 7)
++// Leaf: ?AllocateSw3DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4D5F0, `ret 8`.
++// Names (CX1 CX1_CODASALVT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib SalContext.obj (strong, 210 bytes; the
++//   native body differs; 0x00C41060 already binds this spelling). Was ?AcquireVoiceB@CAudioPlatform@@QAEJPAUCSoundDesc@@PAPAUCPooledVoice@@@Z on a row-local model; the caps
++//   record is g_SalCaps (0x0139C988, was the row-local ?g_audioConfig@@3USAudioConfig@@A, retired here).
++// Shape: retail takes the list's address first (`lea edi,[ecx+2Ch]` before the test), hence the local reference.
++#define FABLE_RETAIL_CCODAOBJECTLIST_API
++#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
++#define FABLE_RETAIL_CSALVOICE_PURE_SLOTS
++#define FABLE_RETAIL_CSALVOICE_RETAIL_SLOT_ORDER
++#define FABLE_RETAIL_CSALCONTEXT_VTABLE
++#define FABLE_RETAIL_CSALCONTEXT_ALLOCATE
++#include "engine/CSalPlatform.h"
++#include "engine/CSalVoice.h"
++#include "engine/CodaCaps.h"
++
++int CSalContext::AllocateSw3DVoice(const CCodaSource* pSource, CSalVoice** ppVoice)
+ {
+-    CVoicePool* pool = &m_poolB;
+-    CPooledVoice* voice;
+-    long result;
+-    if (g_audioConfig.m_voicesB.m_spare > 0) {
+-        voice = pool->GetFreeHead();
+-        result = voice->Init(desc);
++    CCodaObjectList& voices = m_Sw3DVoices;
++    CSalVoice* pVoice;
++    int result;
++    if (g_SalCaps.SW3DVoice.nFreeVoices > 0) {
++        pVoice = static_cast<CSalVoice*>(voices.GetFree());
++        result = pVoice->Create(pSource);
+         if (result == 0) {
+-            pool->PopFree();
+-            pool->PushActive(voice);
+-            --g_audioConfig.m_voicesB.m_spare;
+-            if (g_audioConfig.m_preallocatedLeft > 0)
+-                --g_audioConfig.m_preallocatedLeft;
++            voices.RemoveFree();
++            voices.Add(pVoice);
++            --g_SalCaps.SW3DVoice.nFreeVoices;
++            if (g_SalCaps.nSWFreeVoices > 0)
++                --g_SalCaps.nSWFreeVoices;
+         } else {
+-            voice = 0;
++            pVoice = 0;
+         }
+     } else {
+-        voice = CreateVoiceB();
+-        if (!voice) {
+-            result = -5;
++        pVoice = CreateSw3DVoice();
++        if (!pVoice) {
++            result = -5;                    // C_ERR_OUTOFMEMORY (GameCODA 2.10 CODA.h)
+         } else {
+-            result = voice->Init(desc);
++            result = pVoice->Create(pSource);
+             if (result == 0) {
+-                pool->PushActive(voice);
++                voices.Add(pVoice);
+             } else {
+-                delete voice;
+-                voice = 0;
++                delete pVoice;
++                pVoice = 0;
+             }
+         }
+     }
+-    *out = voice;
++    *ppVoice = pVoice;
+     return result;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c4/CAudioPlatform_CAudioPlatform_00c4d000.cpp b/rebuild/src/compiled/00/c4/CAudioPlatform_CAudioPlatform_00c4d000.cpp
+index 88fe65e98b..9ee7247dd3 100644
+--- a/rebuild/src/compiled/00/c4/CAudioPlatform_CAudioPlatform_00c4d000.cpp
++++ b/rebuild/src/compiled/00/c4/CAudioPlatform_CAudioPlatform_00c4d000.cpp
+@@ -1,40 +1,21 @@
+-// CAudioPlatform::CAudioPlatform() -- EH-framed constructor of the libpk platform layer: its vtable (0x012B5B80) and the four 0x14-byte node pools at +4, +0x18, +0x2c, +0x40, each built with CNodePool::CNodePool (0x00C3C8A0; EH states 0..3)
+-// Leaf: ??0CAudioPlatform@@QAE@XZ
+-// Flags: /EHsc
++// CSalContext::CSalContext() -- EH-framed protected constructor of the GameCODA SAL context: its vtable (0x012B5B80) and the four
++//   0x14-byte voice lists at +4, +0x18, +0x2C, +0x40, each built with ??0CCodaObjectList 0x00C3C8A0 (EH states 0..3)
++// Leaf: ??0CSalContext@@IAE@XZ
++// Flags: /O2 /Oy /W3 /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4D000, 108 bytes, thiscall, plain `ret`.
+-// Identity (sweep1, 2026-10-25; follows FINDINGS chunk 440 "0xC3E2A0 = CAudioPlatform dtor"): it stores the
+-//   CAudioPlatform vtable 0x012B5B80 (slot 3 Shutdown 0x00C4D1F0, slot 0 the deleting destructor 0x00C3E380 around the
+-//   destructor 0x00C3E2A0) and builds the same four pool members the destructor tears down (+4/+0x18/+0x2c/+0x40) with
+-//   the pool constructor 0x00C3C8A0 (stores the CNodePool vtable 0x012B586C, zeroes the chains and counts, free count
+-//   -1). The landed TeleportData_00c4d000 name is a propagated manifest label; descriptive names (no PDB/RTTI covers libpk).
+-// Shape: EH state 0 is entered before the first member exists (the inlined root constructor's vtable store of
+-//   0x012B5868 is dropped by VC7.1 because the derived store overwrites it; the root's inline empty destructor is what
+-//   the destructor 0x00C3E2A0 ends with), then one state per constructed pool.
+-// Binder retype (CX1_CODALISTCD_1): the four members are the shared engine/CCodaContext.h CCodaObjectList (SDK 2.10 names: ctor
+-//   ??0CCodaObjectList@@QAE@XZ 0x00C3C8A0, dtor ??1CCodaObjectList@@UAE@XZ 0x00C3CAA0) on the shared CCodaObjectBase root, in place of the
+-//   row-local CNodePool / CCodaObjectBase models. The CAudioPlatform class itself (= the SDK CSalContext) stays row-local for this
+-//   one kit; CX1_CODASALVT_1 moves it onto engine/CSalPlatform.h and respells this row's self.
++// Names (CX1 CX1_CODASALVT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib SalContext.obj ??0CSalContext@@IAE@XZ
++//   (strong / nodup COMDAT, protected: the I access letter; 45 bytes without an EH frame, retail is the native /EHsc build of the same
++//   member construction). Was ??0CAudioPlatform@@QAE@XZ on a row-local model.
++// Shape: EH state 0 is entered before the first member exists (the inlined root constructor's vtable store of 0x012B5868 is dropped
++//   because the derived store overwrites it), then one state per constructed list. m_ffUpdate is not initialised (retail stores nothing
++//   at +0x54). The unit also emits the vftable ??_7CSalContext@@6B@ and its pick-any slot copies, identical to the homes in
++//   0x00C3E2A0's unit; the unwind funclets 0x01216060..0x0121607E include this source.
+ #define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
+ #define FABLE_RETAIL_CCODAOBJECTLIST_CDTOR
+-#include "engine/CCodaContext.h"
++#define FABLE_RETAIL_CCODAOBJECTLIST_API
++#define FABLE_RETAIL_CSALCONTEXT_VTABLE
++#include "engine/CSalPlatform.h"
+ 
+-class CAudioPlatform : public CCodaObjectBase {           // vtable 0x012B5B80
+-public:
+-    CAudioPlatform();
+-    ~CAudioPlatform();                              // 0x00C3E2A0 (slot 0: deleting destructor 0x00C3E380)
+-    virtual void v01(long);                         // slot 1: 0x00C3E320
+-    virtual void v02();                             // slot 2: 0x00C3E330
+-    virtual void Shutdown();                        // slot 3: 0x00C4D1F0
+-    virtual long v04();                             // slot 4: 0x00C3E340
+-    virtual long v05();                             // slot 5: 0x00C3E350
+-    virtual long v06();                             // slot 6: 0x00C3E360
+-    virtual long v07();                             // slot 7: 0x00C3E370
+-    CCodaObjectList m_pool04;                       // +0x04
+-    CCodaObjectList m_pool18;                       // +0x18
+-    CCodaObjectList m_poolA;                        // +0x2c (AcquireVoiceA)
+-    CCodaObjectList m_poolB;                        // +0x40 (AcquireVoiceB)
+-};
+-
+-CAudioPlatform::CAudioPlatform()
++CSalContext::CSalContext()
+ {
+ }
+diff --git a/rebuild/src/compiled/00/c4/CAudioPlatform_Shutdown_00c4d1f0.cpp b/rebuild/src/compiled/00/c4/CAudioPlatform_Shutdown_00c4d1f0.cpp
+index 942e3a47cf..1fccb67028 100644
+--- a/rebuild/src/compiled/00/c4/CAudioPlatform_Shutdown_00c4d1f0.cpp
++++ b/rebuild/src/compiled/00/c4/CAudioPlatform_Shutdown_00c4d1f0.cpp
+@@ -1,64 +1,28 @@
+-// CAudioPlatform::Shutdown() -- empty the platform layer's four voice pools, restore the global audio configuration record from its defaults and forget the global audio master
+-// Leaf: ?Shutdown@CAudioPlatform@@UAEXXZ
+-// Vendor naming wave V1 (one address, one name): 0x00C3C930 ?Clear@CNodePool@@QAEXXZ (was ?Clear@CVoicePool@@QAEXXZ)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4D1F0, length 66 bytes (+ int3 padding); plain `ret`; slot 3 of the
+-// platform layer's vtable 0x012B5B80, also called directly by its destructor 0x00C3E2A0 (landed as
+-// "CTCFishingSpot_00c3e2a0::~CTCFishingSpot_00c3e2a0", a propagated label; there it is "Cleanup").
+-// Callees: CCodaObjectList::Release 0x00C3C930 (GameCODA SDK name since CX1_CODALIST_1; was the stand-in CNodePool::Clear) on the pools at +4, +0x18, +0x2c (AcquireVoiceA 0x00C4D520) and +0x40
+-// (AcquireVoiceB 0x00C4D5F0).
+-// Globals: the 0xa0-byte configuration record 0x0139C988 and its defaults 0x012B5AD8 (the same pair the landed
+-// CreateMasterObject 0x00C4D340 restores on failure), the audio master pointer 0x0143BC2C.
+-// The catalog label "SetCurrentInterpolateInfo" is propagated; descriptive name (libpk, no PDB/RTTI).
+-// Shape: the record copy is a struct assignment (`mov ecx,28h ; rep movsd`); the master pointer store follows it.
+-// CX1_CODALISTCD_1 (moved from CX1_CODALIST_1 by the regroup): the pools are the shared engine/CCodaContext.h CCodaObjectList (opt-in FABLE_RETAIL_CCODAOBJECTLIST_API): the pool
+-//   calls take their GameCODA SDK names (byte-identical ObjectList.obj members), so this row binds them without casts.
+-//   The configuration record is the shared engine/CodaCaps.h g_SalCaps (0x0139C988, the bound SDK spelling; was the row-local
+-//   ?g_audioConfig@@3USAudioConfig@@A) and its defaults SAL_DefaultCaps (0x012B5AD8; GameCODA SDK 2.10 CODAApi.lib SalContext.obj
+-//   relocation ?SAL_DefaultCaps@@3U_CCAPS@@B in ~CSalContext's copy of this body; was ?k_defaultAudioConfig@@3USAudioConfig@@B), both
+-//   _CCAPS (0xa0 bytes: the same `mov ecx,28h ; rep movsd`). The master pointer keeps ?g_pAudioMaster@@3PAUCAudioMaster@@A for this kit;
+-//   CX1_CODASALVT_1, which ports this row onto engine/CSalPlatform.h as CSalContext::Release, takes the bound SDK spelling ?g_pSal.
++// CSalContext::Release() -- empty the SAL context's four voice lists, restore the global capability record from the SDK defaults and
++//   forget the global SAL platform
++// Leaf: ?Release@CSalContext@@MAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4D1F0, length 66 bytes (+ int3 padding); plain `ret`; slot 3 of the CSalContext vftable
++//   0x012B5B80, also called directly by ~CSalContext 0x00C3E2A0 and CSalPlatform::Release 0x00C3E580.
++// Names (CX1 CX1_CODASALVT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib SalContext.obj ?Release@CSalContext@@MAEXXZ
++//   (strong / nodup, 66 bytes, the same calls and stores; protected virtual: M). Was ?Shutdown@CAudioPlatform@@UAEXXZ (and, from
++//   0x00C3E580, ?Cleanup@CScriptDefinitionManager@@QAEXXZ).
++// Callees: CCodaObjectList::Release 0x00C3C930 on m_Hw2DVoices (+4), m_Hw3DVoices (+0x18), m_Sw2DVoices (+0x2C), m_Sw3DVoices (+0x40).
++// Globals: g_SalCaps (0x0139C988) = SAL_DefaultCaps (0x012B5AD8), a struct assignment (`mov ecx,28h ; rep movsd`); g_pSal (0x0143BC2C)
++//   = 0: the bound SDK spelling ?g_pSal@@3PAVCSalPlatform@@A (0x00C5ACB0 binds it; SDK relocation in this body), was the row-local
++//   ?g_pAudioMaster@@3PAUCAudioMaster@@A.
+ #define FABLE_RETAIL_CCODAOBJECTLIST_API
+-#include "engine/CCodaContext.h"
+-
+-struct CSoundDesc;
+-
+-struct CPooledVoice {                               // a recyclable voice (landed CPooledNode_00c3c930 shape)
+-    virtual ~CPooledVoice();                        // slot 0 (deleting destructor)
+-    virtual long Init(CSoundDesc* desc);            // slot 1
+-    CPooledVoice* m_pPrev;                          // +0x04
+-    CPooledVoice* m_pNext;                          // +0x08
+-};
+-
+-
++#define FABLE_RETAIL_CSALCONTEXT_VTABLE
++#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
++#include "engine/CSalPlatform.h"
+ #define FABLE_RETAIL_SAL_DEFAULTCAPS
+ #include "engine/CodaCaps.h"   // g_SalCaps, SAL_DefaultCaps
+ 
+-struct CAudioMaster;
+-extern CAudioMaster* g_pAudioMaster;                // 0x0143BC2C
+-
+-struct CAudioPlatform {                             // vtable 0x012B5B80 (the base; slots 6 and 7 return 0 there)
+-    virtual ~CAudioPlatform();                      // slot 0
+-    virtual void v04();
+-    virtual void v08();
+-    virtual void Shutdown();                        // slot 3
+-    virtual void v10();
+-    virtual void v14();
+-    virtual CPooledVoice* CreateVoiceA();           // slot 6 (+0x18)
+-    virtual CPooledVoice* CreateVoiceB();           // slot 7 (+0x1c)
+-    CCodaObjectList m_pool04;                      // +0x04
+-    CCodaObjectList m_pool18;                      // +0x18
+-    CCodaObjectList m_poolA;                       // +0x2c
+-    CCodaObjectList m_poolB;                       // +0x40
+-    long AcquireVoiceA(CSoundDesc* desc, CPooledVoice** out);
+-    long AcquireVoiceB(CSoundDesc* desc, CPooledVoice** out);
+-};
+-
+-void CAudioPlatform::Shutdown()
++void CSalContext::Release()
+ {
+-    m_pool04.Release();
+-    m_pool18.Release();
+-    m_poolA.Release();
+-    m_poolB.Release();
++    m_Hw2DVoices.Release();
++    m_Hw3DVoices.Release();
++    m_Sw2DVoices.Release();
++    m_Sw3DVoices.Release();
+     g_SalCaps = SAL_DefaultCaps;
+-    g_pAudioMaster = 0;
+-}
+\ No newline at end of file
++    g_pSal = 0;
++}
+diff --git a/rebuild/src/compiled/00/c4/CRenderLayerWin32_ApplySlotA_00c4d440.cpp b/rebuild/src/compiled/00/c4/CRenderLayerWin32_ApplySlotA_00c4d440.cpp
+index 489a8f6d6a..1181e7e57a 100644
+--- a/rebuild/src/compiled/00/c4/CRenderLayerWin32_ApplySlotA_00c4d440.cpp
++++ b/rebuild/src/compiled/00/c4/CRenderLayerWin32_ApplySlotA_00c4d440.cpp
+@@ -1,45 +1,25 @@
+-// CRenderLayerWin32::ApplySlotA(long a, long b) -- update slot set 0 from m_slotA; when it succeeds and m_slotA already matched m_slotB in x/y, mirror m_slotA into m_slotB and the set-0 state word into set 1's
+-// Leaf: ApplySlotA
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4D440, length 112 bytes (110 + int3 padding).
+-// Label correction: the catalog "CShaderConstantRange::operator!=" is propagated and wrong. The body is a
+-// member of the Win32 render layer class whose vtable sits at 0x012B5B80 (no RTTI; "Win32" tag string just
+-// before it): 0x00C4D440 is reached from its slot 2 through the tail-jump stub 0x00C3E330, 0x00C4D4B0 is
+-// called directly (0x00C43BDD). The class name and member names are descriptive.
+-// Callee: the shared slot-update helper @ 0x00C4D240 (returns 0 on success; its third argument points at
+-// a global counter, the fourth at a shared global, the fifth selects the slot set).
+-// Globals: 0x0139C98C / 0x0139C9A4 (the two slot sets' current-state words), 0x0139CA10 (shared state).
+-// Shape: returns the helper's result (left in eax, which is why the copies rotate through ecx/edx
+-// only); the slot is a reference local held in edi; `bool same = a.x == b.x && a.y == b.y;` (the `mov bl,1` / `xor bl,bl` pair) computed before the
+-// call; `if (Update(...) == 0 && same)` then four field copies and one global word copy.
+-struct SStateSlot {                                  // 20 bytes
+-    long id;                                         // +0x00
+-    long x, y, z, w;                                 // +0x04 .. +0x10
+-};
++// CSalContext::AllocateHw2DVoice(const CCodaSource*, CSalVoice**) -- AllocateVoice on the hardware 2D list with the caps counters
++//   HW2DVoice.nFreeVoices / nHWFreeVoices; when the 2D and 3D lists are one shared pool (equal chains), the 3D list and counter follow
++// Leaf: ?AllocateHw2DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4D440, 110 bytes, `ret 8`; slot 2 (0x00C3E330) tail-calls it.
++// Names (CX1 CX1_CODASALVT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib SalContext.obj (strong, 110 bytes,
++//   0 non-relocation differences). Was ?ApplySlotA@CRenderLayerWin32@@QAEJJJ@Z on a row-local model.
++// Data: the caps record g_SalCaps (0x0139C988; fields +4, +0x1C, +0x88) in place of three made-up globals ?g_slotStateA@@3JA (0x0139C98C),
++//   ?g_slotStateB@@3JA (0x0139C9A4), ?g_sharedSlotState@@3JA (0x0139CA10): spelling and addend change together (DATA_ADDEND.tsv).
++#define FABLE_RETAIL_CCODAOBJECTLIST_API
++#define FABLE_RETAIL_CCODAOBJECTLIST_EQ
++#define FABLE_RETAIL_CSALCONTEXT_VTABLE
++#define FABLE_RETAIL_CSALCONTEXT_ALLOCATE
++#include "engine/CSalPlatform.h"
++#include "engine/CodaCaps.h"
+ 
+-extern long g_slotStateA;                            // 0x0139C98C
+-extern long g_slotStateB;                            // 0x0139C9A4
+-extern long g_sharedSlotState;                       // 0x0139CA10
+-
+-struct CRenderLayerWin32 {
+-    virtual void v00();
+-    SStateSlot m_slotA;                              // +0x04
+-    SStateSlot m_slotB;                              // +0x18
+-    long UpdateSlot(long a, SStateSlot* slot, long* state, long* shared, long set, long b);   // 0x00C4D240
+-    long ApplySlotA(long a, long b);
+-    long ApplySlotB(long a, long b);
+-};
+-
+-long CRenderLayerWin32::ApplySlotA(long a, long b)
++int CSalContext::AllocateHw2DVoice(const CCodaSource* pSource, CSalVoice** ppVoice)
+ {
+-    SStateSlot& src = m_slotA;
+-    bool same = src.x == m_slotB.x && src.y == m_slotB.y;
+-    long result = UpdateSlot(a, &src, &g_slotStateA, &g_sharedSlotState, 0, b);
+-    if (result == 0 && same) {
+-        m_slotB.x = src.x;
+-        m_slotB.y = src.y;
+-        m_slotB.z = src.z;
+-        m_slotB.w = src.w;
+-        g_slotStateB = g_slotStateA;
++    bool bShared = (m_Hw2DVoices == m_Hw3DVoices);
++    int result = AllocateVoice(pSource, m_Hw2DVoices, g_SalCaps.HW2DVoice.nFreeVoices, g_SalCaps.nHWFreeVoices, HW2DVOICE, ppVoice);
++    if (result == 0 && bShared) {
++        m_Hw3DVoices = m_Hw2DVoices;
++        g_SalCaps.HW3DVoice.nFreeVoices = g_SalCaps.HW2DVoice.nFreeVoices;
+     }
+     return result;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c4/CRenderLayerWin32_ApplySlotB_00c4d4b0.cpp b/rebuild/src/compiled/00/c4/CRenderLayerWin32_ApplySlotB_00c4d4b0.cpp
+index bb6858fe3a..ea36cddefe 100644
+--- a/rebuild/src/compiled/00/c4/CRenderLayerWin32_ApplySlotB_00c4d4b0.cpp
++++ b/rebuild/src/compiled/00/c4/CRenderLayerWin32_ApplySlotB_00c4d4b0.cpp
+@@ -1,45 +1,25 @@
+-// CRenderLayerWin32::ApplySlotB(long a, long b) -- update slot set 1 from m_slotB; when it succeeds and m_slotB already matched m_slotA in x/y, mirror m_slotB into m_slotA and the set-1 state word into set 0's
+-// Leaf: ApplySlotB
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4D4B0, length 110 bytes.
+-// Label correction: the catalog "CShaderConstantRange::operator!=" is propagated and wrong. The body is a
+-// member of the Win32 render layer class whose vtable sits at 0x012B5B80 (no RTTI; "Win32" tag string just
+-// before it): 0x00C4D440 is reached from its slot 2 through the tail-jump stub 0x00C3E330, 0x00C4D4B0 is
+-// called directly (0x00C43BDD). The class name and member names are descriptive.
+-// Callee: the shared slot-update helper @ 0x00C4D240 (returns 0 on success; its third argument points at
+-// a global counter, the fourth at a shared global, the fifth selects the slot set).
+-// Globals: 0x0139C98C / 0x0139C9A4 (the two slot sets' current-state words), 0x0139CA10 (shared state).
+-// Shape: returns the helper's result (left in eax, which is why the copies rotate through ecx/edx
+-// only); the slot is a reference local held in edi; `bool same = a.x == b.x && a.y == b.y;` (the `mov bl,1` / `xor bl,bl` pair) computed before the
+-// call; `if (Update(...) == 0 && same)` then four field copies and one global word copy.
+-struct SStateSlot {                                  // 20 bytes
+-    long id;                                         // +0x00
+-    long x, y, z, w;                                 // +0x04 .. +0x10
+-};
++// CSalContext::AllocateHw3DVoice(const CCodaSource*, CSalVoice**) -- AllocateVoice on the hardware 3D list with the caps counters
++//   HW3DVoice.nFreeVoices / nHWFreeVoices; when the 2D and 3D lists are one shared pool (equal chains), the 2D list and counter follow
++// Leaf: ?AllocateHw3DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4D4B0, 112 bytes, `ret 8`.
++// Names (CX1 CX1_CODASALVT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib SalContext.obj (strong, 112 bytes,
++//   0 non-relocation differences). Was ?ApplySlotB@CRenderLayerWin32@@QAEJJJ@Z on a row-local model.
++// Data: the caps record g_SalCaps (0x0139C988; fields +4, +0x1C, +0x88) in place of three made-up globals ?g_slotStateA@@3JA (0x0139C98C),
++//   ?g_slotStateB@@3JA (0x0139C9A4), ?g_sharedSlotState@@3JA (0x0139CA10): spelling and addend change together (DATA_ADDEND.tsv).
++#define FABLE_RETAIL_CCODAOBJECTLIST_API
++#define FABLE_RETAIL_CCODAOBJECTLIST_EQ
++#define FABLE_RETAIL_CSALCONTEXT_VTABLE
++#define FABLE_RETAIL_CSALCONTEXT_ALLOCATE
++#include "engine/CSalPlatform.h"
++#include "engine/CodaCaps.h"
+ 
+-extern long g_slotStateA;                            // 0x0139C98C
+-extern long g_slotStateB;                            // 0x0139C9A4
+-extern long g_sharedSlotState;                       // 0x0139CA10
+-
+-struct CRenderLayerWin32 {
+-    virtual void v00();
+-    SStateSlot m_slotA;                              // +0x04
+-    SStateSlot m_slotB;                              // +0x18
+-    long UpdateSlot(long a, SStateSlot* slot, long* state, long* shared, long set, long b);   // 0x00C4D240
+-    long ApplySlotA(long a, long b);
+-    long ApplySlotB(long a, long b);
+-};
+-
+-long CRenderLayerWin32::ApplySlotB(long a, long b)
++int CSalContext::AllocateHw3DVoice(const CCodaSource* pSource, CSalVoice** ppVoice)
+ {
+-    SStateSlot& src = m_slotB;
+-    bool same = m_slotA.x == src.x && m_slotA.y == src.y;
+-    long result = UpdateSlot(a, &src, &g_slotStateB, &g_sharedSlotState, 1, b);
+-    if (result == 0 && same) {
+-        m_slotA.x = src.x;
+-        m_slotA.y = src.y;
+-        m_slotA.z = src.z;
+-        m_slotA.w = src.w;
+-        g_slotStateA = g_slotStateB;
++    bool bShared = (m_Hw2DVoices == m_Hw3DVoices);
++    int result = AllocateVoice(pSource, m_Hw3DVoices, g_SalCaps.HW3DVoice.nFreeVoices, g_SalCaps.nHWFreeVoices, HW3DVOICE, ppVoice);
++    if (result == 0 && bShared) {
++        m_Hw2DVoices = m_Hw3DVoices;
++        g_SalCaps.HW2DVoice.nFreeVoices = g_SalCaps.HW3DVoice.nFreeVoices;
+     }
+     return result;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c4/CRenderLayerWin32_CreatePooledEvent_00c4d240.cpp b/rebuild/src/compiled/00/c4/CRenderLayerWin32_CreatePooledEvent_00c4d240.cpp
+index af96ffd77f..61843ca9af 100644
+--- a/rebuild/src/compiled/00/c4/CRenderLayerWin32_CreatePooledEvent_00c4d240.cpp
++++ b/rebuild/src/compiled/00/c4/CRenderLayerWin32_CreatePooledEvent_00c4d240.cpp
+@@ -1,75 +1,58 @@
+-// CRenderLayerWin32::CreatePooledEvent(long params, CNodePool* pool, long* budget, long* total, long type, CPooledEvent** out) -- take an event from the pool's free chain while the budget lasts (else create one of the four kinds through the factory slots), initialise it and file it in the active chain; -5 when no event could be made
+-// Leaf: ?CreatePooledEvent@CRenderLayerWin32@@
+-// Flags: none
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C4D240, 256 bytes, thiscall `ret 18h`.
+-// Identity: libpk (no PDB): descriptive name; callers 0x00C4D440 / 0x00C4D4B0 (landed as CRenderLayerWin32::ApplySlotA/B, whose
+-//   "SStateSlot" is this 20-byte CNodePool). Pool calls: CNodePool::GetFree 0x00C3C9A0, PopFree 0x00C3CA30, PushActive 0x00C3C9B0.
+-// Shape: pooled path while the budget lasts, else factory slots 4..7 by type; -5 when nothing was made; one shared exit.
+-struct CPooledNode {                            // intrusive doubly-linked node; pooled libpk events derive from it
+-    virtual ~CPooledNode();                     // slot 0 (a discarded node is deleted through it)
+-    CPooledNode* m_pPrev;                       // +0x04
+-    CPooledNode* m_pNext;                       // +0x08
+-};
+-struct CPooledEvent : CPooledNode {
+-    virtual long Initialise(long params);       // slot 1
+-};
+-struct CNodePool {                              // 20 bytes: an active chain and a free chain
+-    void*        m_pOwner;                      // +0x00
+-    CPooledNode* m_pActiveHead;                 // +0x04
+-    CPooledNode* m_pFreeHead;                   // +0x08
+-    long         m_freeCount;                   // +0x0c
+-    long         m_activeCount;                 // +0x10
+-    CPooledNode* GetFree();                     // 0x00C3C9A0
+-    void PushActive(CPooledNode* node);         // 0x00C3C9B0
+-    void PopFree();                             // 0x00C3CA30
+-};
+-struct CRenderLayerWin32 {                      // vtable 0x012B5B80 (no RTTI)
+-    virtual void v00();
+-    virtual void v01();
+-    virtual void v02();
+-    virtual void v03();
+-    virtual CPooledEvent* CreateEvent0();       // slot 4
+-    virtual CPooledEvent* CreateEvent1();       // slot 5
+-    virtual CPooledEvent* CreateEvent2();       // slot 6
+-    virtual CPooledEvent* CreateEvent3();       // slot 7
+-    long CreatePooledEvent(long params, CNodePool* pool, long* budget, long* total, long type, CPooledEvent** out);
+-};
++// CSalContext::AllocateVoice(const CCodaSource*, CCodaObjectList&, int&, int&, SAL_VOICETYPE, CSalVoice**) -- take a preallocated voice
++//   from the list's free chain while the caps record says some are left (counting them and the shared pool down), else create one of
++//   the requested type through the vftable (slots 4-7); a voice whose Create fails is deleted
++// Leaf: ?AllocateVoice@CSalContext@@AAEHPBVCCodaSource@@AAVCCodaObjectList@@AAH2W4SAL_VOICETYPE@@PAPAVCSalVoice@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4D240, with its jump table after the code; thiscall, `ret 18h`.
++// Names (CX1 CX1_CODASALVT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib SalContext.obj ?AllocateVoice@CSalContext@@...
++//   (strong, 268 bytes, private: A; enum SAL_VOICETYPE from the CODAApiDbg.lib CodeView). The native fork differs in layout. Was
++//   ?CreatePooledEvent@CRenderLayerWin32@@QAEJJPAUCNodePool@@PAJ1JPAPAUCPooledEvent@@@Z on a row-local model.
++// Callees: CCodaObjectList::GetFree 0x00C3C9A0 / RemoveFree 0x00C3CA30 / Add 0x00C3C9B0 (SDK names; were the row-local CNodePool PAU
++//   spellings ?GetFree / ?PopFree / ?PushActive@CNodePool, which this kit retires); CSalVoice::Create is voice slot 1.
++#define FABLE_RETAIL_CCODAOBJECTLIST_API
++#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
++#define FABLE_RETAIL_CSALVOICE_PURE_SLOTS
++#define FABLE_RETAIL_CSALVOICE_RETAIL_SLOT_ORDER
++#define FABLE_RETAIL_CSALCONTEXT_VTABLE
++#define FABLE_RETAIL_CSALCONTEXT_ALLOCATE
++#include "engine/CSalPlatform.h"
++#include "engine/CSalVoice.h"
++#include "engine/CodaCaps.h"
+ 
+-long CRenderLayerWin32::CreatePooledEvent(long params, CNodePool* pool, long* budget, long* total, long type, CPooledEvent** out)
++int CSalContext::AllocateVoice(const CCodaSource* pSource, CCodaObjectList& voices, int& nPreallocated, int& nVoices, SAL_VOICETYPE type, CSalVoice** ppVoice)
+ {
+-    CPooledEvent* event = 0;
+-    long result;
+-    if (*budget > 0) {
+-        event = (CPooledEvent*)pool->GetFree();
+-        result = event->Initialise(params);
++    CSalVoice* pVoice = 0;
++    int result;
++    if (nPreallocated > 0) {
++        pVoice = static_cast<CSalVoice*>(voices.GetFree());
++        result = pVoice->Create(pSource);
+         if (result != 0) {
+-            event = 0;
++            pVoice = 0;
+         } else {
+-            pool->PopFree();
+-            pool->PushActive(event);
+-            --*budget;
+-            if (*total > 0)
+-                --*total;
++            voices.RemoveFree();
++            voices.Add(pVoice);
++            --nPreallocated;
++            if (nVoices > 0)
++                --nVoices;
+         }
+     } else {
+         switch (type) {
+-        case 0: event = CreateEvent0(); break;
+-        case 1: event = CreateEvent1(); break;
+-        case 2: event = CreateEvent2(); break;
+-        case 3: event = CreateEvent3(); break;
++        case HW2DVOICE: pVoice = CreateHw2DVoice(); break;
++        case HW3DVOICE: pVoice = CreateHw3DVoice(); break;
++        case SW2DVOICE: pVoice = CreateSw2DVoice(); break;
++        case SW3DVOICE: pVoice = CreateSw3DVoice(); break;
+         }
+-        if (event == 0) {
+-            result = -5;
++        if (pVoice == 0) {
++            result = -5;                    // C_ERR_OUTOFMEMORY (GameCODA 2.10 CODA.h)
+         } else {
+-            result = event->Initialise(params);
++            result = pVoice->Create(pSource);
+             if (result == 0) {
+-                pool->PushActive(event);
++                voices.Add(pVoice);
+             } else {
+-                delete event;
+-                event = 0;
++                delete pVoice;
++                pVoice = 0;
+             }
+         }
+     }
+-    *out = event;
++    *ppVoice = pVoice;
+     return result;
+-}
+\ No newline at end of file
++}
