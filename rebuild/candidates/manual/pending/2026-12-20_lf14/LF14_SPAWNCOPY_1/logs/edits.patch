@@ -1,0 +1,235 @@
+diff --git a/rebuild/src/compiled/00/d9/CSpawnedFunc1NScriptCQHobbeCaveScriptCScriptThing_scalardeletingdestructor_00d973a0.cpp b/rebuild/src/compiled/00/d9/CSpawnedFunc1NScriptCQHobbeCaveScriptCScriptThing_scalardeletingdestructor_00d973a0.cpp
+index c2cdd587ab..bc8487b37f 100644
+--- a/rebuild/src/compiled/00/d9/CSpawnedFunc1NScriptCQHobbeCaveScriptCScriptThing_scalardeletingdestructor_00d973a0.cpp
++++ b/rebuild/src/compiled/00/d9/CSpawnedFunc1NScriptCQHobbeCaveScriptCScriptThing_scalardeletingdestructor_00d973a0.cpp
+@@ -9,6 +9,10 @@
+ // Shape: the compiler's deleting destructor is emitted with the vtable, in a TU that constructs the class: MakeOne is that construction (the
+ //   0x00ED7DB0 precedent). The implicit ~CSpawnedFunc1 is expanded into it, the implicit ~CSpawnedFuncBase (engine/CSpawnedFuncBase.h)
+ //   called out of line.
++// SuspendableProcess copy: the CScriptThing copy constructor and destructor bodies are visible as in the slot body's own unit, so the
++//   pick-any CSpawnedFunc1<..>::SuspendableProcess copy this unit emits with the vtable (retail 0x012D613C, slot 4) equals its home 0x00D97360.
++#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
+ #include "fable_string.h"
+ #include "engine/CCountedPointer.h"
+ #define FABLE_RETAIL_NSCRIPT
+diff --git a/rebuild/src/compiled/00/d9/CSpawnedFunc1NScriptCQHobbeToothContestScriptCScriptThing_scalardeletingdestructor_00d9da90.cpp b/rebuild/src/compiled/00/d9/CSpawnedFunc1NScriptCQHobbeToothContestScriptCScriptThing_scalardeletingdestructor_00d9da90.cpp
+index 6ef6ed10e9..9879e13081 100644
+--- a/rebuild/src/compiled/00/d9/CSpawnedFunc1NScriptCQHobbeToothContestScriptCScriptThing_scalardeletingdestructor_00d9da90.cpp
++++ b/rebuild/src/compiled/00/d9/CSpawnedFunc1NScriptCQHobbeToothContestScriptCScriptThing_scalardeletingdestructor_00d9da90.cpp
+@@ -11,6 +11,10 @@
+ // Shape: the compiler's deleting destructor is emitted with the vtable, in a TU that constructs the class: MakeOne is that construction (the
+ //   0x00ED7DB0 precedent). The implicit ~CSpawnedFunc1 is expanded into it, the implicit ~CSpawnedFuncBase (engine/CSpawnedFuncBase.h)
+ //   called out of line.
++// SuspendableProcess copy: the CScriptThing copy constructor and destructor bodies are visible as in the slot body's own unit, so the
++//   pick-any CSpawnedFunc1<..>::SuspendableProcess copy this unit emits with the vtable (retail 0x012D6BF0, slot 4) equals its home 0x00D9D8F0.
++#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
+ #include "fable_string.h"
+ #include "engine/CCountedPointer.h"
+ #define FABLE_RETAIL_NSCRIPT
+diff --git a/rebuild/src/compiled/00/da/CSpawnedFunc1NScriptCQMinionCampScriptCScriptThing_scalardeletingdestructor_00da29f0.cpp b/rebuild/src/compiled/00/da/CSpawnedFunc1NScriptCQMinionCampScriptCScriptThing_scalardeletingdestructor_00da29f0.cpp
+index f519c3920a..7f5da3088b 100644
+--- a/rebuild/src/compiled/00/da/CSpawnedFunc1NScriptCQMinionCampScriptCScriptThing_scalardeletingdestructor_00da29f0.cpp
++++ b/rebuild/src/compiled/00/da/CSpawnedFunc1NScriptCQMinionCampScriptCScriptThing_scalardeletingdestructor_00da29f0.cpp
+@@ -9,6 +9,10 @@
+ // Shape: the compiler's deleting destructor is emitted with the vtable, in a TU that constructs the class: MakeOne is that construction (the
+ //   0x00ED7DB0 precedent). The implicit ~CSpawnedFunc1 is expanded into it, the implicit ~CSpawnedFuncBase (engine/CSpawnedFuncBase.h)
+ //   called out of line.
++// SuspendableProcess copy: the CScriptThing copy constructor and destructor bodies are visible as in the slot body's own unit, so the
++//   pick-any CSpawnedFunc1<..>::SuspendableProcess copy this unit emits with the vtable (retail 0x012D7064, slot 4) equals its home 0x00DA29B0.
++#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
+ #include "fable_string.h"
+ #include "engine/CCountedPointer.h"
+ #define FABLE_RETAIL_NSCRIPT
+diff --git a/rebuild/src/compiled/00/da/NScriptCQMinionCampScriptCBriarRose_Main_00da0ef0.cpp b/rebuild/src/compiled/00/da/NScriptCQMinionCampScriptCBriarRose_Main_00da0ef0.cpp
+index e22e3070fc..61274456cf 100644
+--- a/rebuild/src/compiled/00/da/NScriptCQMinionCampScriptCBriarRose_Main_00da0ef0.cpp
++++ b/rebuild/src/compiled/00/da/NScriptCQMinionCampScriptCBriarRose_Main_00da0ef0.cpp
+@@ -16,6 +16,9 @@
+ // Data: engine/CQ_MinionCampScript.h (new, chunk 809).
+ // Shape: generated entity script (T-check at the start of every nested block and after every WAIT loop); DoChant and
+ //   DoOnHeroHitSpeech (both PDB name sets, no retail copy) expanded.
++// SuspendableProcess: declared, not defined, here (rule 4 / R4b): the CSpawnedFunc1<..> vtable this Main stores (retail 0x012D7064) names
++//   slot 4 out of line, home 0x00DA29B0, so this unit emits no differing copy of it.
++#define FABLE_RETAIL_CSPAWNEDFUNC1_CALL_PROCESS_PASS33
+ #include "fable_compiler.h"
+ #define FABLE_RETAIL_NSCRIPT
+ #define FABLE_RETAIL_CLEVELSCRIPTBASE
+diff --git a/rebuild/src/compiled/00/dc/CSpawnedFunc1NScriptCQOpeningGraveyardSecretPassageScriptCScriptThing_scalardeletingdestructor_00dca6a0.cpp b/rebuild/src/compiled/00/dc/CSpawnedFunc1NScriptCQOpeningGraveyardSecretPassageScriptCScriptThing_scalardeletingdestructor_00dca6a0.cpp
+index 28e9330b68..1804e056ee 100644
+--- a/rebuild/src/compiled/00/dc/CSpawnedFunc1NScriptCQOpeningGraveyardSecretPassageScriptCScriptThing_scalardeletingdestructor_00dca6a0.cpp
++++ b/rebuild/src/compiled/00/dc/CSpawnedFunc1NScriptCQOpeningGraveyardSecretPassageScriptCScriptThing_scalardeletingdestructor_00dca6a0.cpp
+@@ -11,6 +11,10 @@
+ // Shape: the compiler's deleting destructor is emitted with the vtable, in a TU that constructs the class: MakeOne is that construction (the
+ //   0x00ED7DB0 precedent). The implicit ~CSpawnedFunc1 is expanded into it, the implicit ~CSpawnedFuncBase (engine/CSpawnedFuncBase.h)
+ //   called out of line.
++// SuspendableProcess copy: the CScriptThing copy constructor and destructor bodies are visible as in the slot body's own unit, so the
++//   pick-any CSpawnedFunc1<..>::SuspendableProcess copy this unit emits with the vtable (retail 0x012DAC78, slot 4) equals its home 0x00DCA660.
++#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
+ #include "fable_string.h"
+ #include "engine/CCountedPointer.h"
+ #define FABLE_RETAIL_NSCRIPT
+diff --git a/rebuild/src/compiled/00/de/CSpawnedFunc1NScriptCQRansomVictimScriptCScriptThing_scalardeletingdestructor_00de8340.cpp b/rebuild/src/compiled/00/de/CSpawnedFunc1NScriptCQRansomVictimScriptCScriptThing_scalardeletingdestructor_00de8340.cpp
+index 089437de41..5fbc41c306 100644
+--- a/rebuild/src/compiled/00/de/CSpawnedFunc1NScriptCQRansomVictimScriptCScriptThing_scalardeletingdestructor_00de8340.cpp
++++ b/rebuild/src/compiled/00/de/CSpawnedFunc1NScriptCQRansomVictimScriptCScriptThing_scalardeletingdestructor_00de8340.cpp
+@@ -9,6 +9,10 @@
+ // Shape: the compiler's deleting destructor is emitted with the vtable, in a TU that constructs the class: MakeOne is that construction (the
+ //   0x00ED7DB0 precedent). The implicit ~CSpawnedFunc1 is expanded into it, the implicit ~CSpawnedFuncBase (engine/CSpawnedFuncBase.h)
+ //   called out of line.
++// SuspendableProcess copy: the CScriptThing copy constructor and destructor bodies are visible as in the slot body's own unit, so the
++//   pick-any CSpawnedFunc1<..>::SuspendableProcess copy this unit emits with the vtable (retail 0x012DD860, slot 4) equals its home 0x00DE8300.
++#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
+ #include "fable_string.h"
+ #include "engine/CCountedPointer.h"
+ #define FABLE_RETAIL_NSCRIPT
+diff --git a/rebuild/src/compiled/00/de/NScriptCQRansomVictimScriptCVictim_Main_00de6c20.cpp b/rebuild/src/compiled/00/de/NScriptCQRansomVictimScriptCVictim_Main_00de6c20.cpp
+index 0b8b9a9f0b..8240becbdd 100644
+--- a/rebuild/src/compiled/00/de/NScriptCQRansomVictimScriptCVictim_Main_00de6c20.cpp
++++ b/rebuild/src/compiled/00/de/NScriptCQRansomVictimScriptCVictim_Main_00de6c20.cpp
+@@ -6,6 +6,9 @@
+ // Identity (proven, two sources): the Ego_r.pdb / FableWin.pdb name sets hold ?Main@CVictim@CQ_RansomVictimScript@NScript@@EAEXXZ
+ //   (private virtual); the address has one .rdata reference, slot 1 of the entity vtable 0x012DD1AC that the landed
+ //   CVictim::Alloc 0x00DE1A50 stores.
++// SuspendableProcess: declared, not defined, here (rule 4 / R4b): the CSpawnedFunc1<..> vtable this Main stores (retail 0x012DD860) names
++//   slot 4 out of line, home 0x00DE8300, so this unit emits no differing copy of it.
++#define FABLE_RETAIL_CSPAWNEDFUNC1_CALL_PROCESS_PASS33
+ #define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
+ #define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
+ #define FABLE_RETAIL_CPREDICATEBASE_ORIGINAL_MEMBERS
+diff --git a/rebuild/src/compiled/00/e3/CSpawnedFunc1NScriptCVAssassinAttacksScriptCScriptThing_scalardeletingdestructor_00e39510.cpp b/rebuild/src/compiled/00/e3/CSpawnedFunc1NScriptCVAssassinAttacksScriptCScriptThing_scalardeletingdestructor_00e39510.cpp
+index b04e6d415f..8c66b6543d 100644
+--- a/rebuild/src/compiled/00/e3/CSpawnedFunc1NScriptCVAssassinAttacksScriptCScriptThing_scalardeletingdestructor_00e39510.cpp
++++ b/rebuild/src/compiled/00/e3/CSpawnedFunc1NScriptCVAssassinAttacksScriptCScriptThing_scalardeletingdestructor_00e39510.cpp
+@@ -10,6 +10,10 @@
+ // Shape: the compiler's deleting destructor is emitted with the vtable, in a TU that constructs the class: MakeOne is that construction (the
+ //   0x00ED7DB0 precedent). The implicit ~CSpawnedFunc1 is expanded into it, the implicit ~CSpawnedFuncBase (engine/CSpawnedFuncBase.h)
+ //   called out of line.
++// SuspendableProcess copy: the CScriptThing copy constructor and destructor bodies are visible as in the slot body's own unit, so the
++//   pick-any CSpawnedFunc1<..>::SuspendableProcess copy this unit emits with the vtable (retail 0x012E37BC, slot 4) equals its home 0x00E39100.
++#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
+ #include "fable_string.h"
+ #include "engine/CCountedPointer.h"
+ #define FABLE_RETAIL_NSCRIPT
+diff --git a/rebuild/src/compiled/00/ea/CSpawnedFunc1NScriptCVLostTraderScriptCScriptThing_scalardeletingdestructor_00ea7650.cpp b/rebuild/src/compiled/00/ea/CSpawnedFunc1NScriptCVLostTraderScriptCScriptThing_scalardeletingdestructor_00ea7650.cpp
+index 9434e9c3b6..25c0cf1028 100644
+--- a/rebuild/src/compiled/00/ea/CSpawnedFunc1NScriptCVLostTraderScriptCScriptThing_scalardeletingdestructor_00ea7650.cpp
++++ b/rebuild/src/compiled/00/ea/CSpawnedFunc1NScriptCVLostTraderScriptCScriptThing_scalardeletingdestructor_00ea7650.cpp
+@@ -9,6 +9,10 @@
+ // Shape: the compiler's deleting destructor is emitted with the vtable, in a TU that constructs the class: MakeOne is that construction (the
+ //   0x00ED7DB0 precedent). The implicit ~CSpawnedFunc1 is expanded into it, the implicit ~CSpawnedFuncBase (engine/CSpawnedFuncBase.h)
+ //   called out of line.
++// SuspendableProcess copy: the CScriptThing copy constructor and destructor bodies are visible as in the slot body's own unit, so the
++//   pick-any CSpawnedFunc1<..>::SuspendableProcess copy this unit emits with the vtable (retail 0x012EE360, slot 4) equals its home 0x00EA7610.
++#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
+ #include "fable_string.h"
+ #include "engine/CCountedPointer.h"
+ #define FABLE_RETAIL_NSCRIPT
+diff --git a/rebuild/src/compiled/00/ea/NScriptCVLostTraderScriptCLostTraderBrother_Main_00ea59e0.cpp b/rebuild/src/compiled/00/ea/NScriptCVLostTraderScriptCLostTraderBrother_Main_00ea59e0.cpp
+index 802b73fdd4..f73590f7bb 100644
+--- a/rebuild/src/compiled/00/ea/NScriptCVLostTraderScriptCLostTraderBrother_Main_00ea59e0.cpp
++++ b/rebuild/src/compiled/00/ea/NScriptCVLostTraderScriptCLostTraderBrother_Main_00ea59e0.cpp
+@@ -20,6 +20,9 @@
+ //   the state-4 body must be its own `if (stateBrain == 4) { }` block (a3) so the Trader thing shares HomePos's slot +0x2C and both
+ //   exit through the shared ~CScriptThing pad (with `if (stateBrain != 4) return;` the trader got +0x40: a2, 16 lines). The hero-lag
+ //   test is `GetDistance(Me, Home) < GetDistance(Hero, Home)` (left operand first, `test ah,0x41`; a1 had the operands swapped).
++// SuspendableProcess: declared, not defined, here (rule 4 / R4b): the CSpawnedFunc1<..> vtable this Main stores (retail 0x012EE360) names
++//   slot 4 out of line, home 0x00EA7610, so this unit emits no differing copy of it.
++#define FABLE_RETAIL_CSPAWNEDFUNC1_CALL_PROCESS_PASS33
+ #define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
+ #define FABLE_RETAIL_NSCRIPT
+ #define FABLE_RETAIL_CLEVELSCRIPTBASE
+diff --git a/rebuild/src/compiled/00/ec/CSpawnedFunc1NScriptCVRockTrollFirstEncounterScriptCScriptThing_scalardeletingdestructor_00ec5330.cpp b/rebuild/src/compiled/00/ec/CSpawnedFunc1NScriptCVRockTrollFirstEncounterScriptCScriptThing_scalardeletingdestructor_00ec5330.cpp
+index 402d89d244..fb2dfe37f6 100644
+--- a/rebuild/src/compiled/00/ec/CSpawnedFunc1NScriptCVRockTrollFirstEncounterScriptCScriptThing_scalardeletingdestructor_00ec5330.cpp
++++ b/rebuild/src/compiled/00/ec/CSpawnedFunc1NScriptCVRockTrollFirstEncounterScriptCScriptThing_scalardeletingdestructor_00ec5330.cpp
+@@ -10,6 +10,10 @@
+ // Shape: the compiler's deleting destructor is emitted with the vtable, in a TU that constructs the class: MakeOne is that construction (the
+ //   0x00ED7DB0 precedent). The implicit ~CSpawnedFunc1 is expanded into it, the implicit ~CSpawnedFuncBase (engine/CSpawnedFuncBase.h)
+ //   called out of line.
++// SuspendableProcess copy: the CScriptThing copy constructor and destructor bodies are visible as in the slot body's own unit, so the
++//   pick-any CSpawnedFunc1<..>::SuspendableProcess copy this unit emits with the vtable (retail 0x012F17A8, slot 4) equals its home 0x00EC52F0.
++#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
+ #include "fable_string.h"
+ #include "engine/CCountedPointer.h"
+ #define FABLE_RETAIL_NSCRIPT
+diff --git a/rebuild/src/compiled/00/ed/CSpawnedFunc1NScriptCVTalentlessBardScriptCScriptThing_scalardeletingdestructor_00ed99a0.cpp b/rebuild/src/compiled/00/ed/CSpawnedFunc1NScriptCVTalentlessBardScriptCScriptThing_scalardeletingdestructor_00ed99a0.cpp
+index 89a966e534..75ec5d4410 100644
+--- a/rebuild/src/compiled/00/ed/CSpawnedFunc1NScriptCVTalentlessBardScriptCScriptThing_scalardeletingdestructor_00ed99a0.cpp
++++ b/rebuild/src/compiled/00/ed/CSpawnedFunc1NScriptCVTalentlessBardScriptCScriptThing_scalardeletingdestructor_00ed99a0.cpp
+@@ -10,6 +10,10 @@
+ // Shape: the compiler's deleting destructor is emitted with the vtable, in a TU that constructs the class: MakeOne is that construction (the
+ //   0x00ED7DB0 precedent). The implicit ~CSpawnedFunc1 is expanded into it, the implicit ~CSpawnedFuncBase (engine/CSpawnedFuncBase.h)
+ //   called out of line.
++// SuspendableProcess copy: the CScriptThing copy constructor and destructor bodies are visible as in the slot body's own unit, so the
++//   pick-any CSpawnedFunc1<..>::SuspendableProcess copy this unit emits with the vtable (retail 0x012F37D0, slot 4) equals its home 0x00ED9960.
++#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
+ #include "fable_string.h"
+ #include "engine/CCountedPointer.h"
+ #define FABLE_RETAIL_NSCRIPT
+diff --git a/rebuild/src/compiled/00/ef/CSpawnedFunc1NScriptCPersonalScriptEmptyScriptCScriptThing_scalardeletingdestructor_00ef8d00.cpp b/rebuild/src/compiled/00/ef/CSpawnedFunc1NScriptCPersonalScriptEmptyScriptCScriptThing_scalardeletingdestructor_00ef8d00.cpp
+index 1af36b26fc..244f4dd41f 100644
+--- a/rebuild/src/compiled/00/ef/CSpawnedFunc1NScriptCPersonalScriptEmptyScriptCScriptThing_scalardeletingdestructor_00ef8d00.cpp
++++ b/rebuild/src/compiled/00/ef/CSpawnedFunc1NScriptCPersonalScriptEmptyScriptCScriptThing_scalardeletingdestructor_00ef8d00.cpp
+@@ -11,6 +11,10 @@
+ // Shape: the compiler's deleting destructor is emitted with the vtable, in a TU that constructs the class: MakeOne is that construction (the
+ //   0x00ED7DB0 precedent). The implicit ~CSpawnedFunc1 is expanded into it, the implicit ~CSpawnedFuncBase (engine/CSpawnedFuncBase.h)
+ //   called out of line.
++// SuspendableProcess copy: the CScriptThing copy constructor and destructor bodies are visible as in the slot body's own unit, so the
++//   pick-any CSpawnedFunc1<..>::SuspendableProcess copy this unit emits with the vtable (retail 0x012F6888, slot 4) equals its home 0x00EF8CC0.
++#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
+ #include "fable_string.h"
+ #include "engine/CCountedPointer.h"
+ #define FABLE_RETAIL_NSCRIPT
+diff --git a/rebuild/src/compiled/00/f0/CSpawnedFunc1NScriptCQAmbushTradersScriptCScriptThing_scalardeletingdestructor_00f09c70.cpp b/rebuild/src/compiled/00/f0/CSpawnedFunc1NScriptCQAmbushTradersScriptCScriptThing_scalardeletingdestructor_00f09c70.cpp
+index 60335e01cb..1cceb70cf7 100644
+--- a/rebuild/src/compiled/00/f0/CSpawnedFunc1NScriptCQAmbushTradersScriptCScriptThing_scalardeletingdestructor_00f09c70.cpp
++++ b/rebuild/src/compiled/00/f0/CSpawnedFunc1NScriptCQAmbushTradersScriptCScriptThing_scalardeletingdestructor_00f09c70.cpp
+@@ -10,6 +10,10 @@
+ // Shape: the compiler's deleting destructor is emitted with the vtable, in a TU that constructs the class: MakeOne is that construction (the
+ //   0x00ED7DB0 precedent). The implicit ~CSpawnedFunc1 is expanded into it, the implicit ~CSpawnedFuncBase (engine/CSpawnedFuncBase.h)
+ //   called out of line.
++// SuspendableProcess copy: the CScriptThing copy constructor and destructor bodies are visible as in the slot body's own unit, so the
++//   pick-any CSpawnedFunc1<..>::SuspendableProcess copy this unit emits with the vtable (retail 0x012F7EBC, slot 4) equals its home 0x00F06370.
++#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
+ #include "fable_string.h"
+ #include "engine/CCountedPointer.h"
+ #define FABLE_RETAIL_NSCRIPT
+diff --git a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATBanditAlly_Main_00f063b0.cpp b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATBanditAlly_Main_00f063b0.cpp
+index 54188a67a7..7b45c044d2 100644
+--- a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATBanditAlly_Main_00f063b0.cpp
++++ b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATBanditAlly_Main_00f063b0.cpp
+@@ -20,6 +20,9 @@
+ //   Var +0xa60.
+ // Shape: generated entity script (the CAT_ConvoyMember 0x00F0CAA0 model): a T-check before every statement, WAIT_UNTIL loops,
+ //   `for (;;) { ...; NewScriptFrame(); T-return; }` main loop; the expression name is a function-scope CCharString.
++// SuspendableProcess: declared, not defined, here (rule 4 / R4b): the CSpawnedFunc1<..> vtable this Main stores (retail 0x012F7EBC) names
++//   slot 4 out of line, home 0x00F06370, so this unit emits no differing copy of it.
++#define FABLE_RETAIL_CSPAWNEDFUNC1_CALL_PROCESS_PASS33
+ #include "fable_compiler.h"
+ #define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATConvoySpy_Main_00f0d630.cpp b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATConvoySpy_Main_00f0d630.cpp
+index a5b3722cfc..0d1f3abd28 100644
+--- a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATConvoySpy_Main_00f0d630.cpp
++++ b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATConvoySpy_Main_00f0d630.cpp
+@@ -16,6 +16,9 @@
+ //   pGlobalScriptDef AmbushTradersQuestSuccessReward +0x9fc, AmbushTradersQuestSuccessBonus +0xa00.
+ // Shape: generated entity script (CAT_ConvoyMember 0x00F0CAA0 / CAT_BanditAlly 0x00F063B0 models): function-scope locals (the
+ //   expression name, the teleport record, an unused CScriptThing, seh_me), a T-check before every statement, `for (;;)` main loop.
++// SuspendableProcess: declared, not defined, here (rule 4 / R4b): the CSpawnedFunc1<..> vtable this Main stores (retail 0x012F7EBC) names
++//   slot 4 out of line, home 0x00F06370, so this unit emits no differing copy of it.
++#define FABLE_RETAIL_CSPAWNEDFUNC1_CALL_PROCESS_PASS33
+ #include "fable_compiler.h"
+ #define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
+ #define FABLE_RETAIL_CCHARSTRING
