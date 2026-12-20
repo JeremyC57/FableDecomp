@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?DeleteBankFileAsyncEntry@@YIXPAX@Z	009d6a60	009d58d0	respell_batch CX1_BFOLLOW_1: every binder of this spelling is respelt (009d58d0)
+delete	?DeleteData@@YIXPAVCEventBase@NEntityEvents@@@Z	008119a0	008113c0	respell_batch CX1_BFOLLOW_1: every binder of this spelling is respelt (008113c0)
+delete	?Destroy_009a42b0@@YIXPAX@Z	009a42b0	009d6060	respell_batch CX1_BFOLLOW_1: every binder of this spelling is respelt (009d6060,009d6100)
+delete	?ShareData@CPhysicalPrimitivePointer@@QAEXPAUCPhysicalPrimitiveBase@@PAVCCPPointerInfo@@@Z	00461b5c	00461acd	respell_batch CX1_BFOLLOW_1: every binder of this spelling is respelt (00461acd)
