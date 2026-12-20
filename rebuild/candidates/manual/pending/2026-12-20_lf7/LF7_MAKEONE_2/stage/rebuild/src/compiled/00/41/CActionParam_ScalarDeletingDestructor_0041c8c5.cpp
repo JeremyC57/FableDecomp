@@ -1,0 +1,22 @@
+#pragma optimize("s",on)
+// NUISystem::CActionParamULONG::`scalar deleting destructor'(unsigned int) -- the inline ~CActionParamULONG (it stores CActionParam's vftable)
+// Leaf: ??_GCActionParamULONG@NUISystem@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0041C8C5, oracle length 29 bytes (/Os form: `pop ecx` after operator delete).
+// Identity: FableWin.pdb, one PDB ??_GCActionParamULONG@NUISystem@@UAEPAXI@Z; RTTI .?AVCActionParamULONG@NUISystem@@ vftable 0x0122F844 slot 0 = 0x0041C8C5.
+//   The body stores 0x0122F83C (??_7CActionParam@NUISystem@@6B@): the derived dtor has no work of its own, so VC7.1 drops the dead
+//   CActionParamULONG vftable store (DEF50 q3/RETAIL_SCAN.txt). Both PDBs: ~CActionParamULONG user-declared `public virtual`.
+// Was: a local `struct CActionParam` with the unscoped made-up self ??_GCActionParam@@UAEPAXI@Z (Q50-2 binding, DEF53).
+#define FABLE_RETAIL_CACTIONPARAMULONG
+#define FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR
+#include "engine/NUISystem_CActionParamULONG.h"
+
+// VC7.1 emits a class's vftable (and the deleting destructor it references) in a translation unit that constructs the object; this
+// helper is that construction, nothing more.
+// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 (19 after LF5_MAKEONE_1) landed rows
+//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+namespace {
+void* MakeOne()
+{
+    return new NUISystem::CActionParamULONG(0);
+}
+}
