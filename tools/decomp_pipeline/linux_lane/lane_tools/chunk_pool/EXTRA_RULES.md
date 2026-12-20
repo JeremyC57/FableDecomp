@@ -1263,3 +1263,16 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   - (3) On one failing row, first try spellings that are not fitted: CBasicString<char> operands, the const char* overload, !(a != b). Say what differs in source between the bodied clean row 0x008D29C0 and the five.
   - (4) No opt-ins per family. Send one table over all 34 definers: grades nested / needs flat / neither.
   - (5) Only if (2) and (3) both fail may EQ_FLAT come, on the CPTR_2 terms: one row, off by default, marked fitted in header and README, and the count to main before a second use.
+- **Compare family C follow-up (coordinator, LF7).**
+  - Check (2) found that retail's nested layer is real. FableWin.pdb has ??8CCharString@@QBE_NABV0@@Z at 0x018D4500 calling the CBasicString operator==; Ego_r inlines it.
+  - Check (3) failed: the alternative spellings tried still DIFFER.
+  - So item (5) applies: EQ_FLAT is allowed as a one-row fitted pilot, after one non-fitted try on 0x008D19A0. That try is the out-of-line originator test, used only if retail's bytes show the out-of-line call.
+  - Count table over the 34 definers:
+    - 12 grade nested (COMPARE_1/2/3 take them, 34 -> 22 definers);
+    - 5 need flat;
+    - 17 neither: family A uses an inline operator< over Compare; family D's script rows DIFFER; B and E rows need hand ports.
+  - Family A: a guarded opt-in that makes CBasicString<char>::operator< an inline body may be proposed, with retail evidence (the out-of-line COMDAT 0x00429950 versus the inlined sites). That is ordinary inline-function behaviour, not fitted text.
+- **CScriptThing dtor text (coordinator, LF7 ctor kit).** The CSpawnedFuncBase ctor kit grows to 4 rows.
+  - 0x004AB170's row-text `inline ~CScriptThing() {}` moves into a guarded, off-by-default header opt-in, so every ??_GCScriptThing / ~CScriptThing copy compiles from one text.
+  - 0x004AB170's object stays objeq.
+  - If a 5th row or another new opt-in is needed, the kit is held rather than grown.
