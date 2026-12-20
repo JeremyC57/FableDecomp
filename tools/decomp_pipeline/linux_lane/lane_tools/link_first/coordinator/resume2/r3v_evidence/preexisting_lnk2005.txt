@@ -1,0 +1,18 @@
+0065b854.obj : error LNK2005: "bool __fastcall IS_THING_ALIVE<class CIntelligentPointer<class CThing> >(class CIntelligentPointer<class CThing> const &)" (??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z) already defined in 0064bfba.obj
+0065ed59.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0065dd4a.obj
+0065ee0c.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0065dd4a.obj
+0065eebc.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0065dd4a.obj
+0065ef51.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0065dd4a.obj
+0065eff4.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0065dd4a.obj
+00787f29.obj : error LNK2005: "public: bool __thiscall CBasicString<char>::operator==(class CBasicString<char> const &)const " (??8?$CBasicString@D@@QBE_NABV0@@Z) already defined in 00523cf0.obj
+0085bd70.obj : error LNK2005: "public: bool __thiscall CThingCreatureBase::IsBlocking(void)const " (?IsBlocking@CThingCreatureBase@@QBE_NXZ) already defined in 00664d00.obj
+008d04e0.obj : error LNK2005: "long __fastcall Compare_00411570(char const *,char const *)" (?Compare_00411570@@YIJPBD0@Z) already defined in 00787f29.obj
+008d19a0.obj : error LNK2005: "long __fastcall Compare_00411570(char const *,char const *)" (?Compare_00411570@@YIJPBD0@Z) already defined in 00787f29.obj
+008d1fd0.obj : error LNK2005: "long __fastcall Compare_00411570(char const *,char const *)" (?Compare_00411570@@YIJPBD0@Z) already defined in 00787f29.obj
+008d29c0.obj : error LNK2005: "long __fastcall Compare_00411570(char const *,char const *)" (?Compare_00411570@@YIJPBD0@Z) already defined in 00787f29.obj
+008d2bb0.obj : error LNK2005: "long __fastcall Compare_00411570(char const *,char const *)" (?Compare_00411570@@YIJPBD0@Z) already defined in 00787f29.obj
+008d2d90.obj : error LNK2005: "long __fastcall Compare_00411570(char const *,char const *)" (?Compare_00411570@@YIJPBD0@Z) already defined in 00787f29.obj
+008d2f80.obj : error LNK2005: "long __fastcall Compare_00411570(char const *,char const *)" (?Compare_00411570@@YIJPBD0@Z) already defined in 00787f29.obj
+00ce1200.obj : error LNK2005: "public: __thiscall CActiveEntityScriptBase::CActiveEntityScriptBase(class CScriptThing const &,unsigned __int64,unsigned long)" (??0CActiveEntityScriptBase@@QAE@ABVCScriptThing@@_KK@Z) already defined in 00ce1110.obj
+00d16bb0.obj : error LNK2005: "public: __thiscall CSpawnedFuncPhase3::CSpawnedFuncPhase3(class CCharString const &,unsigned long,void (__thiscall NScript::CQ_BountyHuntScript::*)(struct CScriptThingRuntime),class NScript::CQ_BountyHuntScript *,struct CScriptThingRuntime)" (??0CSpawnedFuncPhase3@@QAE@ABVCCharString@@KP8CQ_BountyHuntScript@NScript@@AEXUCScriptThingRuntime@@@ZPAV23@1@Z) already defined in 00d167c0.obj
+00f08c30.obj : error LNK2005: "public: __thiscall CSpawnedFuncAmbush::CSpawnedFuncAmbush(class CCharString const &,unsigned long,void (__thiscall NScript::CQ_AmbushTradersScript::*)(class CScriptThing),class NScript::CQ_AmbushTradersScript *,struct CScriptThingRuntime)" (??0CSpawnedFuncAmbush@@QAE@ABVCCharString@@KP8CQ_AmbushTradersScript@NScript@@AEXVCScriptThing@@@ZPAV23@UCScriptThingRuntime@@@Z) already defined in 00f08a30.obj

@@ -599,3 +599,12 @@ Tracker changes since 3ceb0f613b: agree_pdb +36, split_unknown −1, agree_unver
 **fix4: 29 rewitness lines applied, 0 status moves.** They move the witnesses of the bound symbols R7FIX renamed, and of their tree neighbours, onto current binders. Multi-target 44 → 44.
 
 **Never-recorded addresses: 321 (+1).** 0x0072E4C0 `?CatchMessage@CTCMeshAutomaticEntityCreator@@QAEXABUCMessageOnMeshReplaced@@@Z`: under P4A_R11B2, binder 0x0072E560 calls that row's self spelling, and the symbol has no reloc_bindings line yet. The census simulates the add; no status moves. `TRACKER_DIFF.tsv`: 247 lines, unchanged.
+
+## Refresh at ee6c74d765 (2026-12-20, link-first resume)
+Census caught up after the new-container restart (refresh17 at 5eb979f7b7, 18,747 stale rows; refresh18 regraded the one SRC_FAIL row
+0x00401670 to MATCH, a Wine start-up timeout), then refresh19 at ee6c74d765 (4,372 stale rows). Grades: RELOCATION_MATCH 46,255, MATCH 12,187,
+LIBRARY_MATCH 351, LIBRARY_UNPROVEN_LANE 105, DIFFER 1 (0x007E2A60, unchanged), EXC 42 (hand-landed library stubs with no oracle row: a census
+tool gap, not a code fault). No SRC_FAIL.
+Tracker delta a1bfaed539 -> ee6c74d765: 114 moves. The 32 link-first kits landed in that range predicted 115 moves; the only difference is
+0x004E89C5, moved by two kits in turn (CX1_GFSER_1 split_unknown -> split_fixable, CX1_GFSER_2 split_fixable -> agree_pdb), so the net move
+agrees. fix4: 57 rewitness lines applied with this commit (predicted moves: 0x0121A3B0 and 0x0121ED70 `_$E1` agree_std -> standin).

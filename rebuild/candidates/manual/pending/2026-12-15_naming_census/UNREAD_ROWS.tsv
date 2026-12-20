@@ -1,5 +1,47 @@
 address	status	kind	note
+00401374	EXC	N	RuntimeError: no oracle row
 00557c10	RELOCATION_MATCH	N	RELOC_UNCHECKED: no object block of the retail length (multi-block TU)
 006818a0	RELOCATION_MATCH	N	RELOC_UNCHECKED: no object block of the retail length (multi-block TU)
 006818f0	RELOCATION_MATCH	N	RELOC_UNCHECKED: no object block of the retail length (multi-block TU)
 007e2a60	DIFFER(707v707)	N	
+00a3bd10	EXC	N	RuntimeError: no oracle row
+00a3bd20	EXC	N	RuntimeError: no oracle row
+00a3bd30	EXC	N	RuntimeError: no oracle row
+00a3bd40	EXC	N	RuntimeError: no oracle row
+00a3bd50	EXC	N	RuntimeError: no oracle row
+00a3bd60	EXC	N	RuntimeError: no oracle row
+00a3bd70	EXC	N	RuntimeError: no oracle row
+00a3bd80	EXC	N	RuntimeError: no oracle row
+00a3bd90	EXC	N	RuntimeError: no oracle row
+00a3bda0	EXC	N	RuntimeError: no oracle row
+00a3bdb0	EXC	N	RuntimeError: no oracle row
+00ca5210	EXC	N	RuntimeError: no oracle row
+00ca5220	EXC	N	RuntimeError: no oracle row
+00ca5230	EXC	N	RuntimeError: no oracle row
+00ca5260	EXC	N	RuntimeError: no oracle row
+00ca5690	EXC	N	RuntimeError: no oracle row
+00ca56a0	EXC	N	RuntimeError: no oracle row
+00ca62e0	EXC	N	RuntimeError: no oracle row
+00ca62f0	EXC	N	RuntimeError: no oracle row
+00ca6300	EXC	N	RuntimeError: no oracle row
+00ca6310	EXC	N	RuntimeError: no oracle row
+00ca6320	EXC	N	RuntimeError: no oracle row
+00ca6330	EXC	N	RuntimeError: no oracle row
+00ca6340	EXC	N	RuntimeError: no oracle row
+00ca6350	EXC	N	RuntimeError: no oracle row
+00ca6360	EXC	N	RuntimeError: no oracle row
+00ca7d80	EXC	N	RuntimeError: no oracle row
+00ca9750	EXC	N	RuntimeError: no oracle row
+00caa480	EXC	N	RuntimeError: no oracle row
+00caa490	EXC	N	RuntimeError: no oracle row
+00caa7f0	EXC	N	RuntimeError: no oracle row
+00caf440	EXC	N	RuntimeError: no oracle row
+00caf450	EXC	N	RuntimeError: no oracle row
+00caf460	EXC	N	RuntimeError: no oracle row
+00cafc50	EXC	N	RuntimeError: no oracle row
+00cafc60	EXC	N	RuntimeError: no oracle row
+00cafc70	EXC	N	RuntimeError: no oracle row
+00cafc80	EXC	N	RuntimeError: no oracle row
+00cafc90	EXC	N	RuntimeError: no oracle row
+00cafca0	EXC	N	RuntimeError: no oracle row
+00cafcb0	EXC	N	RuntimeError: no oracle row

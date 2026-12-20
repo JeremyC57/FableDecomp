@@ -11,14 +11,14 @@ for o in objs:
     for s in syms.values():
         if s['sec']>0: defs.setdefault(s['name'], []).append(os.path.basename(o)[:8])
 bad=0
-for a, g, sym in homes:
+for a, o_home, g, sym in homes:
     d=sorted(set(defs.get(sym, [])))
     res=[]
     for o in d:
-        if o==a: continue
-        p=subprocess.run(['python3', KT+'/kit/comdat_cmp.py', sym, V+'/obj/%s.obj'%a, V+'/obj/%s.obj'%o], capture_output=True, text=True)
+        if o==o_home: continue
+        p=subprocess.run(['python3', KT+'/kit/comdat_cmp.py', sym, V+'/obj/%s.obj'%o_home, V+'/obj/%s.obj'%o], capture_output=True, text=True)
         last=(p.stdout.strip().splitlines() or ['?'])[-1]
         res.append('%s:%s'%(o, 'IDENTICAL' if 'IDENTICAL' in last else last[:60]))
         if 'IDENTICAL' not in last: bad+=1
-    print('%s %-17s home_defines=%s copies=%d %s'%(a, g, a in d, len(d)-(a in d), ' '.join(res)))
+    print('%s %-17s home_defines=%s copies=%d %s'%(a, g, o_home in d, len(d)-(o_home in d), ' '.join(res)))
 print('copy mismatches', bad)

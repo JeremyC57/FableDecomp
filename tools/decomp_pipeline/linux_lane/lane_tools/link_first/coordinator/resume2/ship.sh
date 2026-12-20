@@ -11,8 +11,18 @@ bad=${bad:-0}
 for f in $(cd $KD/stage && find rebuild/src -name '*.cpp' 2>/dev/null); do
   new=$(grep -oE '^\s*(struct|class) [A-Za-z_][A-Za-z0-9_]*\s*(:[^{;]*)?\{' $KD/stage/$f | sed -E 's/^\s*(struct|class) ([A-Za-z0-9_]+).*/\2/' | sort -u)
   old=$(git show FETCH_HEAD:$f 2>/dev/null | grep -oE '^\s*(struct|class) [A-Za-z_][A-Za-z0-9_]*\s*(:[^{;]*)?\{' | sed -E 's/^\s*(struct|class) ([A-Za-z0-9_]+).*/\2/' | sort -u)
-  add=$(comm -23 <(echo "$new") <(echo "$old") | grep -v '^$'); [ -n "$add" ] && { echo "NEW LOCAL MODEL in $f: $(echo $add)"; for c in $add; do h=$(ls rebuild/include/engine/$c.h rebuild/include/engine/*_$c.h 2>/dev/null | head -1); [ -n "$h" ] && { echo "  ^ STOP: shared header $h exists for $c"; bad=1; }; done; }
+  add=$(comm -23 <(echo "$new") <(echo "$old") | grep -v '^$'); [ -n "$add" ] && { echo "NEW LOCAL MODEL in $f: $(echo $add)"; NEWMODELS="$NEWMODELS $add"; for c in $add; do h=$(ls rebuild/include/engine/$c.h rebuild/include/engine/*_$c.h 2>/dev/null | head -1); [ -n "$h" ] && { echo "  ^ STOP: shared header $h exists for $c"; bad=1; }; done; }
 done
+# rule 3 home-change kits: every new-self definer must be an identical pick-any copy, and the README lists the homes
+if grep -iE "rule 3 pilot|pick-any home|scaffolding helper|address-of scaffolding|Option S thin|home change" $KD/README.md | grep -viqE "not rule 3|not a home change|no home change|not a rule 3"; then
+  ns=$(grep -h "new-self check" $KD/logs/land_check.log | tail -1)
+  echo "RULE3 KIT: ${ns:0:200}"
+  echo "$ns" | grep -qE "([0-9]+) define the self: \1 identical pick-any copies, 0 T3" || echo "$ns" | grep -qE " 0 define the self" || { echo "STOP: rule 3 kit whose step 6b new-self definers are not all identical pick-any copies"; bad=1; }
+  grep -qiE "home( change)?s?[^\n]{0,40}(0x)?[0-9A-Fa-f]{8}" $KD/README.md || { echo "STOP: rule 3 kit README does not list its home(s)"; bad=1; }
+  grep -qiE "gthin|deleting destructor home" $KD/README.md && echo "NOTE: gthin shape: only the 5-home mini-pilot is allowed until main rules"
+fi
+dup=$(echo "$NEWMODELS" | tr ' ' '\n' | grep -v '^$' | sort | uniq -d)
+[ -n "$dup" ] && { echo "STOP: the same class is modelled locally in two or more files: $(echo $dup) (one shared model, or a guarded opt-in)"; bad=1; }
 [ $bad = 1 ] && [ "$5" != force ] && exit 1
 [ "$5" = dry ] && exit 0
 export QK_PLAN=LF; bash $S/commit_kit_wt.sh $K $D $T "$SUBJ" 2>&1 | tail -2
