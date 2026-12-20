@@ -1,0 +1,3 @@
+symbol	reason
+?Transfer@S@@QAEXPAVCPersistContext@@@Z	respell_batch: the text census greps `S::Transfer`, which also matches 0 other landed rows and 32 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004DE772
+?Transfer@S@@QAEXPAVCPersistContext@@@Z	respell_batch: the text census greps `S::Transfer`, which also matches 0 other landed rows and 32 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004E39A2
