@@ -76511,7 +76511,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ac3ae0'
-        Module = '_global'
+        Module = 'C3DClothPrimitive'
         Source = '00/ac/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00ac3ae0.cpp'
         TestSource = '00/ac/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00ac3ae0_test.cpp'
         PassPattern = 'PASS_00ac3ae0'

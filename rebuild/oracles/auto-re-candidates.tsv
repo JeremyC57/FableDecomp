@@ -10867,7 +10867,7 @@ address	name	length	bytes
 00a2e700	C3DMeshVolume::PeekRoughProportionOfSphereContained	8	8b4904e9386c0400
 00a39c70	CWADFile::GetAlignment	8	8b4904e9081ff9ff
 00a39dc0	CWADFile::Open	5	e9fbfeffff
-00ac3ae0	_global::Forward_GetUsedBones_via0x4_00ac3ae0	8	8b4904e9e8da0100
+00ac3ae0	C3DClothPrimitive::GetUsedBones	8	8b4904e9e8da0100
 00ac3af0	C3DClothPrimitive::RemapBoneIndices	8	8b4904e938ff0100
 00aea9f0	NParticleEngine::GetTickRate	6	a104953901c3
 00aeaaa0	NParticleEngine::GetGraphicBank	6	a1082e3d01c3

@@ -63,6 +63,12 @@ public:
     virtual void RelocateData(long,void*,void*,long);
     const CParticleSimulation& PeekInitialSimulation() const { return InitialSimulation; }
     CParticleSimulation& GetInitialSimulation() { return InitialSimulation; }
+#ifdef FABLE_RETAIL_CPARTICLEPROGRAM_GETUSEDBONES_PUBLIC
+    // LF5 opt-in (link-first, row 0x00AC3AE0 C3DClothPrimitive::GetUsedBones): Ego_r.pdb 0x00BED880 + FableWin.pdb 0x03337180
+    // ?GetUsedBones@CParticleProgram@@QBEXAAV?$CArray@_N@@@Z, the public overload (landed 0x00AE15D0) the cloth primitive forwards to.
+    // Declaration only (needs engine/CArray.h, included above); no layout change.
+    void GetUsedBones(CArray<bool>& used) const;                           // 0x00AE15D0
+#endif
 #ifdef FABLE_RETAIL_CPARTICLEPROGRAM_REMAPBONEINDICES_PUBLIC
     // NF70 opt-in (round 7, row 0x00AC3AF0): Ego_r.pdb / FableWin.pdb 0x033371C0 ?RemapBoneIndices@CParticleProgram@@QAEXAAV?$map@KKU?$less@K@std@@V?$
     // allocator@U?$pair@$$CBKK@std@@@2@@std@@@Z, the public overload (landed 0x00AE3A30) that C3DClothPrimitive::RemapBoneIndices forwards to.

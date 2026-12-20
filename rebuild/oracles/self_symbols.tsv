@@ -31636,3 +31636,4 @@ address	symbol	status	leaf_given
 00c0f180	??0?$PKCTRList@UCDriver@@@@QAE@PAVPKCContainer_00c17b70@@@Z	RELOCATION_MATCH	??0?$PKCTRList@UCDriver@@@@QAE@PAVPKCContainer_00c17b70@@@Z
 00c15290	??0?$PKCTRList@VCEventScript@@@@QAE@PAVPKCContainer_00c17b70@@@Z	RELOCATION_MATCH	??0?$PKCTRList@VCEventScript@@@@QAE@PAVPKCContainer_00c17b70@@@Z
 00c30ac0	??0?$PKCTRList@UCLoadMessage@@@@QAE@PAVPKCContainer_00c17b70@@@Z	RELOCATION_MATCH	??0?$PKCTRList@UCLoadMessage@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+00ac3ae0	?GetUsedBones@C3DClothPrimitive@@QBEXAAV?$CArray@_N@@@Z	RELOCATION_MATCH	?GetUsedBones@C3DClothPrimitive@@QBEXAAV?$CArray@_N@@@Z

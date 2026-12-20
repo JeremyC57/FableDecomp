@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00ac3ae0   RELOCATION_MATCH PASS   GetUsedBones
+
+WINS: 1
+  00ac3ae0 RELOCATION_MATCH C3DClothPrimitive::?GetUsedBones@C3DClothPrimitive@@QBEXAAV?$CArray@_N@@@Z

@@ -36,6 +36,12 @@ public:
     // of PrimitiveIndex +0x0C). No layout change.
     unsigned long GetPrimitiveIndex() const { return PrimitiveIndex; }
 #endif
+#ifdef FABLE_RETAIL_C3DCLOTHPRIMITIVE_GETUSEDBONES
+    // LF5 opt-in (link-first, row 0x00AC3AE0): Ego_r.pdb 0x00C4B600 + FableWin.pdb 0x03496120 ?GetUsedBones@C3DClothPrimitive@@QBEXAAV?$CArray@_N@@@Z,
+    // out of line in retail (`mov ecx,[ecx+4] ; jmp CParticleProgram::GetUsedBones 0x00AE15D0`; Ego_r order GetUsedBones / RemapBoneIndices /
+    // SaveBinary = retail 0x00AC3AE0 / 0x00AC3AF0 / 0x00AC3B00). Declaration only (needs a CArray declaration); no layout change.
+    void GetUsedBones(CArray<bool>& used) const;                           // 0x00AC3AE0
+#endif
 #ifdef FABLE_RETAIL_C3DCLOTHPRIMITIVE_REMAPBONEINDICES
     // NF70 opt-in (round 7, row 0x00AC3AF0): Ego_r.pdb 0x00C4B610 / FableWin.pdb 0x03496150
     // ?RemapBoneIndices@C3DClothPrimitive@@QAEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@@Z: forwards to the particle

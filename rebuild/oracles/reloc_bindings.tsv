@@ -43638,7 +43638,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Run_0088bbb0@Sub@@QAEXXZ	0088bbb0	006d5ac0
 ?Run_00a1b470@Sub@@QAEXXZ	00a1b470	00a1bfc0
 ?Run_00a6d090@Sub@@QAEXXZ	00a6d090	00a11810
-?Run_00ae15d0@Sub@@QAEXXZ	00ae15d0	00ac3ae0
 ?Run_00b991d0@Sub@@QAEXXZ	00b991d0	00b31fe0
 ?Run_00c088d0@Sub@@QAEXXZ	00c088d0	00c14c30
 ?Run_00c19f90@Sub@@QAEXXZ	00c19f90	00c32f30
@@ -46262,3 +46261,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ??_7?$PKCTRList@UCDriver@@@@6B@	012b2288	00c0f180
 ??_7?$PKCTRList@VCEventScript@@@@6B@	012b2888	00c15290
 ??_7?$PKCTRList@UCLoadMessage@@@@6B@	012b4c30	00c30ac0
+?GetUsedBones@C3DClothPrimitive@@QBEXAAV?$CArray@_N@@@Z	00ac3ae0	00ac3ae0
+?GetUsedBones@CParticleProgram@@QBEXAAV?$CArray@_N@@@Z	00ae15d0	00ac3ae0

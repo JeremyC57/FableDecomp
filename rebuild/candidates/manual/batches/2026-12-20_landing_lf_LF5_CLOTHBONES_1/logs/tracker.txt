@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00ac3ae0	split_unknown	->	split_fixable	2	?GetUsedBones@C3DClothPrimitive@@QBEXAAV?$CArray@_N@@@Z
+MOVE	00ae15d0	split_fixable	->	agree_pdb	1	?GetUsedBones@CParticleProgram@@QBEXAAV?$CArray@_N@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
