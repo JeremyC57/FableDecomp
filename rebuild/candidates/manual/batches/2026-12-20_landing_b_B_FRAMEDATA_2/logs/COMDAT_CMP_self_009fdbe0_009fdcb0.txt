@@ -1,0 +1,8 @@
+selection	2	2	same
+size	51	51	same
+value	0	0	same
+bytes	b8766260144412ddc3b874e4f649d6e98982778f	b8766260144412ddc3b874e4f649d6e98982778f	same
+relocs	2	2	same
+  reloc	+c	type 20	?Sizeof@CGraphicFrameData@@QBEKXZ
+  reloc	+28	type 20	?Sizeof@CManagedTexture@@QBEKXZ
+IDENTICAL

@@ -46283,3 +46283,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?CreateNewBankMap@CEngineWorldMap@@AAEKABVCCharString@@@Z	00b3ff70	00b3ff70
 ??_GCStaticMapBankStateBlock@@UAEPAXI@Z	00b43b30	00b43b30
 ?DeleteConstantBuffers@CEngineWaterRenderer@@AAEXXZ	00b6d4b0	00b6d4b0
+?StopLoading@CFrameData@CGraphicInfoFrame@@QAE_NXZ	009fdc20	009fdc20

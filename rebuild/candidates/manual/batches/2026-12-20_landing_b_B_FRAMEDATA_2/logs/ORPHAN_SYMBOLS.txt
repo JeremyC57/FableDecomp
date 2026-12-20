@@ -1,0 +1,2 @@
+?Sizeof@CFrameData@@QAEJXZ	009fdbe0
+?StopLoading@CFrameData@@QAE_NXZ	009fdc20

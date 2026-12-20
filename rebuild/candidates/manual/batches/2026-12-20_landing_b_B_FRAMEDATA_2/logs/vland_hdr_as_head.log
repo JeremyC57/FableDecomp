@@ -1,0 +1,7 @@
+addr       parity           behav  name
+009fdbe0   RELOCATION_MATCH PASS   Sizeof
+009fdc20   RELOCATION_MATCH PASS   StopLoading
+
+WINS: 2
+  009fdbe0 RELOCATION_MATCH CFrameData::?Sizeof@CFrameData@CGraphicInfoFrame@@QBEKXZ
+  009fdc20 RELOCATION_MATCH CFrameData::?StopLoading@CFrameData@CGraphicInfoFrame@@QAE_NXZ

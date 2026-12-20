@@ -1,0 +1,1 @@
+009fdc20.obj : error LNK2005: "public: long __thiscall CFrameData::Sizeof(void)" (?Sizeof@CFrameData@@QAEJXZ) already defined in 009fdbe0.obj

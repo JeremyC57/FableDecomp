@@ -256,6 +256,10 @@ public:
 #ifdef FABLE_RETAIL_CFRAMEDATA_UPLOADFRAME
     bool UploadFrame(bool force);                            // 0x009FF220
 #endif
+#ifdef FABLE_RETAIL_CFRAMEDATA_STOPLOADING
+    // Opt-in (B2 link-first, row 0x009FDC20): Ego_r.pdb / FableWin.pdb ?StopLoading@CFrameData@CGraphicInfoFrame@@QAE_NXZ. Declaration only.
+    bool StopLoading();                                      // 0x009FDC20
+#endif
     // Ego_r c5c8 fields are public; no layout change.
 #else
 private:

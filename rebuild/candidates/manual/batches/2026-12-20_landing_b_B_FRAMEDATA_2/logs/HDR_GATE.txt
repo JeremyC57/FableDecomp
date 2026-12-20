@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/9f/CFrameData_Sizeof_009fdbe0.cpp: new local class CAddressOfFrameDataSizeof (no shared header)

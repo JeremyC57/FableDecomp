@@ -1,0 +1,16 @@
+009fdbe0	??$GFPIsNull@VCGraphicFrameData@@@@YI_NPAVCGraphicFrameData@@@Z	listed: unbooked, unreached
+009fdbe0	??$GFPSizeof@PAVCGraphicFrameData@@@@YIKABQAVCGraphicFrameData@@@Z	listed: unbooked, unreached
+009fdbe0	??$GFSizeof@VCGraphicFrameData@@@@YIKAAVCGraphicFrameData@@@Z	listed: unbooked, unreached
+009fdbe0	?Get@?$CAddressOfFrameDataSizeof@$1?Sizeof@CFrameData@CGraphicInfoFrame@@QBEKXZ@?A0xcda97929@@SAP8CFrameData@CGraphicInfoFrame@@BEKXZXZ	listed: unbooked, unreached
+009fdbe0	?IsNull@?$CIVCountedPointer@VCManagedTextureData@@@@QBE_NXZ	listed: unbooked, unreached
+009fdbe0	?IsValid@CManagedTexture@@QBE_NXZ	listed: unbooked, unreached
+009fdbe0	?Sizeof@CGraphicFrame@@QBEKXZ	listed: unbooked, unreached
+009fdc20	??$GFPIsNull@VCGraphicFrameData@@@@YI_NPAVCGraphicFrameData@@@Z	listed: unbooked, unreached
+009fdc20	??$GFPSizeof@PAVCGraphicFrameData@@@@YIKABQAVCGraphicFrameData@@@Z	listed: unbooked, unreached
+009fdc20	??$GFSizeof@VCGraphicFrameData@@@@YIKAAVCGraphicFrameData@@@Z	listed: unbooked, unreached
+009fdc20	??C?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ	listed: unbooked, unreached
+009fdc20	?IsNull@?$CCountedPointer@VCBankFileAsyncData@@@@QBE_NXZ	listed: unbooked, unreached
+009fdc20	?IsNull@?$CIVCountedPointer@VCManagedTextureData@@@@QBE_NXZ	listed: unbooked, unreached
+009fdc20	?IsValid@CManagedTexture@@QBE_NXZ	listed: unbooked, unreached
+009fdc20	?ReleaseData@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXXZ	listed: unbooked, unreached
+009fdc20	?Sizeof@CGraphicFrame@@QBEKXZ	listed: unbooked, unreached

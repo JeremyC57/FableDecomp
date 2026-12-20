@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	009fdbe0	split_fixable	->	agree_pdb	1	?Sizeof@CFrameData@CGraphicInfoFrame@@QBEKXZ
+MOVE	009fdc20	split_unknown	->	split_fixable	2	?StopLoading@CFrameData@CGraphicInfoFrame@@QAE_NXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

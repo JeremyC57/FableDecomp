@@ -1,0 +1,5 @@
+SAME	0x009FDBE0 new self (pickany) v 0x009FDC20 (pickany): ?Sizeof@CFrameData@CGraphicInfoFrame@@QBEKXZ [comdat_cmp IDENTICAL]
+SAME	0x009FDBE0 new self (pickany) v 0x009FDCB0 (pickany): ?Sizeof@CFrameData@CGraphicInfoFrame@@QBEKXZ [comdat_cmp IDENTICAL]
+SAME	0x009FDBE0 new self (pickany) v 0x009FDE80 (pickany): ?Sizeof@CFrameData@CGraphicInfoFrame@@QBEKXZ [comdat_cmp IDENTICAL]
+SAME	0x009FDBE0 new self (pickany) v 0x009FE460 (pickany): ?Sizeof@CFrameData@CGraphicInfoFrame@@QBEKXZ [comdat_cmp IDENTICAL]
+SAME	0x009FDBE0 new self (pickany) v 0x009FF220 (pickany): ?Sizeof@CFrameData@CGraphicInfoFrame@@QBEKXZ [comdat_cmp IDENTICAL]

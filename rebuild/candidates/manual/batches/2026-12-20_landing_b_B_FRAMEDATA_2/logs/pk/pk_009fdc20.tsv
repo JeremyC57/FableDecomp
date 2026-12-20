@@ -1,0 +1,11 @@
+# leaf ?StopLoading@CFrameData@CGraphicInfoFrame@@QAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CIVCountedPointer@VCManagedTextureData@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CCountedPointer@VCBankFileAsyncData@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??$GFPIsNull@VCGraphicFrameData@@@@YI_NPAVCGraphicFrameData@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??$GFSizeof@VCGraphicFrameData@@@@YIKAAVCGraphicFrameData@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?IsValid@CManagedTexture@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$GFPSizeof@PAVCGraphicFrameData@@@@YIKABQAVCGraphicFrameData@@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?Sizeof@CGraphicFrame@@QBEKXZ
+EQ	EQ	009fdbe0	b,c	pickany	51	51	n	n	?Sizeof@CFrameData@CGraphicInfoFrame@@QBEKXZ

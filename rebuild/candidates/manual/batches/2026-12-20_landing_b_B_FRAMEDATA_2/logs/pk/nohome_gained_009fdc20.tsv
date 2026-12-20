@@ -1,0 +1,9 @@
+??$GFPIsNull@VCGraphicFrameData@@@@YI_NPAVCGraphicFrameData@@@Z
+??$GFPSizeof@PAVCGraphicFrameData@@@@YIKABQAVCGraphicFrameData@@@Z
+??$GFSizeof@VCGraphicFrameData@@@@YIKAAVCGraphicFrameData@@@Z
+??C?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ
+?IsNull@?$CCountedPointer@VCBankFileAsyncData@@@@QBE_NXZ
+?IsNull@?$CIVCountedPointer@VCManagedTextureData@@@@QBE_NXZ
+?IsValid@CManagedTexture@@QBE_NXZ
+?ReleaseData@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXXZ
+?Sizeof@CGraphicFrame@@QBEKXZ

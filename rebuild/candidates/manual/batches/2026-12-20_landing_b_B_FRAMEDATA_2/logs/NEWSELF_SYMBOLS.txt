@@ -1,0 +1,2 @@
+?Sizeof@CFrameData@CGraphicInfoFrame@@QBEKXZ
+?StopLoading@CFrameData@CGraphicInfoFrame@@QAE_NXZ

@@ -1,0 +1,7 @@
+??$GFPIsNull@VCGraphicFrameData@@@@YI_NPAVCGraphicFrameData@@@Z
+??$GFPSizeof@PAVCGraphicFrameData@@@@YIKABQAVCGraphicFrameData@@@Z
+??$GFSizeof@VCGraphicFrameData@@@@YIKAAVCGraphicFrameData@@@Z
+?Get@?$CAddressOfFrameDataSizeof@$1?Sizeof@CFrameData@CGraphicInfoFrame@@QBEKXZ@?A0xcda97929@@SAP8CFrameData@CGraphicInfoFrame@@BEKXZXZ
+?IsNull@?$CIVCountedPointer@VCManagedTextureData@@@@QBE_NXZ
+?IsValid@CManagedTexture@@QBE_NXZ
+?Sizeof@CGraphicFrame@@QBEKXZ

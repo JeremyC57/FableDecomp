@@ -1,0 +1,4 @@
+# leaf ?StopLoading@CFrameData@@QAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?Reset@CCountedPointer_BankFileAsyncData@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?HasData@CManagedTexture@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?Sizeof@CFrameData@@QAEJXZ

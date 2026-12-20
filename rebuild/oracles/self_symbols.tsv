@@ -18128,8 +18128,8 @@ address	symbol	status	leaf_given
 009fd8d0	?Sizeof@CGraphicDataBank@@QBEKXZ	MATCH	?Sizeof@CGraphicDataBank@@QBEKXZ
 009fd970	?NotifyEntryRemoved@CGraphicDataBank@@MAEXK@Z	MATCH	?NotifyEntryRemoved@CGraphicDataBank@@MAEXK@Z
 009fdb80	??0CGraphicInfoFrame@@QAE@XZ	RELOCATION_MATCH	??0CGraphicInfoFrame@
-009fdbe0	?Sizeof@CFrameData@@QAEJXZ	RELOCATION_MATCH	Sizeof
-009fdc20	?StopLoading@CFrameData@@QAE_NXZ	RELOCATION_MATCH	StopLoading
+009fdbe0	?Sizeof@CFrameData@CGraphicInfoFrame@@QBEKXZ	RELOCATION_MATCH	?Sizeof@CFrameData@CGraphicInfoFrame@@QBEKXZ
+009fdc20	?StopLoading@CFrameData@CGraphicInfoFrame@@QAE_NXZ	RELOCATION_MATCH	?StopLoading@CFrameData@CGraphicInfoFrame@@QAE_NXZ
 009fdcb0	?GetDebugMemoryInUse@CFrameData@CGraphicInfoFrame@@UBEKXZ	RELOCATION_MATCH	?GetDebugMemoryInUse@CFrameData@CGraphicInfoFrame@@UBEKXZ
 009fe440	?ResetTexture@CFrameData@CGraphicInfoFrame@@QAEXXZ	RELOCATION_MATCH	?ResetTexture@CFrameData@CGraphicInfoFrame@@QAEXXZ
 009fe550	?InitialiseFrame@CGraphicInfoFrame@@QAEXABUSharedFrame@@ABVCManagedTexture@@C@Z	RELOCATION_MATCH	InitialiseFrame
