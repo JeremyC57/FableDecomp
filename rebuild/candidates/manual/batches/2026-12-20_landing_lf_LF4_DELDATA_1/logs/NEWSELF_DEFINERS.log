@@ -1,0 +1,23 @@
+orphan check: 20 symbols to census (--symbols)
+orphan check: 18927 landed candidate objects
+orphan check: symbol cache 18927 hits, 0 compiled ($S/orphan_cache)
+  ?DeleteData@?$CCountedPointer@VCFileFormatBrush@@@@SIXPAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DeleteData@?$CCountedPointer@VCFileFormatHeightMapCell@@@@SIXPAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DeleteData@?$CCountedPointer@VCFileFormatLevel@@@@SIXPAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DeleteData@?$CCountedPointer@VCFileFormatMapHeader@@@@SIXPAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DeleteData@?$CCountedPointer@VCOldFileFormatBrush@@@@SIXPAX@Z: 2 landed objects define or reference it, 2 not cleared
+  ?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell1@@@@SIXPAX@Z: 2 landed objects define or reference it, 2 not cleared
+  ?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell2@@@@SIXPAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell4@@@@SIXPAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell5@@@@SIXPAX@Z: 2 landed objects define or reference it, 2 not cleared
+  ?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell6@@@@SIXPAX@Z: 2 landed objects define or reference it, 2 not cleared
+  ?DeleteData@?$CCountedPointer@VCOldFileFormatLevel1@@@@SIXPAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DeleteData@?$CCountedPointer@VCOldFileFormatLevel2@@@@SIXPAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DeleteData@?$CCountedPointer@VCOldFileFormatLevel3@@@@SIXPAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader1@@@@SIXPAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader3@@@@SIXPAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader4@@@@SIXPAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader5@@@@SIXPAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader6@@@@SIXPAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader7@@@@SIXPAX@Z: 2 landed objects define or reference it, 2 not cleared
+  ?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader8@@@@SIXPAX@Z: 2 landed objects define or reference it, 2 not cleared

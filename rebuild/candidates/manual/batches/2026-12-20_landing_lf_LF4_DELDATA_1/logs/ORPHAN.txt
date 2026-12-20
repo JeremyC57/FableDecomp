@@ -1,0 +1,24 @@
+orphan check: 20 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15623 live self addresses added)
+orphan check: 20 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ?DeleteData_0050ceb0@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OperatorDelete_thunk_0050cdd0@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OperatorDelete_thunk_0050cde0@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OperatorDelete_thunk_0050cec0@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OperatorDelete_thunk_0050cf90@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OperatorDelete_thunk_0050cfa0@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OperatorDelete_thunk_0050d030@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OperatorDelete_thunk_0050d040@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OperatorDelete_thunk_0050d0a0@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OperatorDelete_thunk_0050d120@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OperatorDelete_thunk_0050d180@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OperatorDelete_thunk_0050d230@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OperatorDelete_thunk_00822bf0@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OperatorDelete_thunk_00822c00@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OperatorDelete_thunk_00822ca0@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OperatorDelete_thunk_00822cb0@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OperatorDelete_thunk_00822d10@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OperatorDelete_thunk_00822d90@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OperatorDelete_thunk_00822e60@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OperatorDelete_thunk_00822ea0@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared

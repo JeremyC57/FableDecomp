@@ -1,11 +1,15 @@
+// CCountedPointer<COldFileFormatBrush>::DeleteData(void* data) -- the count block's per-type deleter: deletes the trivially destructible record
+// Leaf: ?DeleteData@?$CCountedPointer@VCOldFileFormatBrush@@@@SIXPAX@Z
+// Inline-budget: #pragma optimize("s",on) -- kept from HEAD (alignment debt, R1c cannot prove 1->16): the 8 bytes are the same either way; retail places this home 16-aligned with int3 padding.
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00822CB0, oracle length 8 bytes, static __fastcall (pointer in ecx).
+// Retail bytes:  push ecx ; call operator delete 0x00BFE9BC ; pop ecx ; ret
+// Name (LF4 link-first, 2026-12-19): FableWin.pdb 0x02246790 (one PDB set) ?DeleteData@?$CCountedPointer@VCOldFileFormatBrush@@@@SIXPAX@Z;
+//   the count blocks built for this T store 0x00822CB0 under it (link probe wrong binding: they bound the pick-any copies in 0x00824C50 and 0x00825590).
+//   Was a free operator-delete thunk stand-in.
+// Form: an explicit instantiation of the shared engine/CCountedPointer.h DeleteData (the in-class `delete static_cast<T*>(data)` body, as
+//   the landed copy rows emit it), pick-any like every other instance of the template; the copies in 0x00824C50 and 0x00825590 are comdat_cmp IDENTICAL.
+//   T has no shared header (no record layout recovered); a trivially destructible empty class is enough, as the body only frees the block.
+#include "engine/CCountedPointer.h"
+class COldFileFormatBrush { };
 #pragma optimize("s",on)
-// Leaf: OperatorDelete_thunk_00822cb0
-// OperatorDelete_thunk_00822cb0 @ 00822cb0 (catalog name _global::OperatorDelete_thunk_00822cb0)
-// push ecx ; call 0x00BFE9BC ; pop ecx ; ret -- the pointer in ecx is handed to the scalar operator delete
-// (0x00BFE9BC is the MSVCR71 ??3@YAXPAX@Z import thunk; the row was first landed as a copy of 0x004C73B0's
-// allocator stand-in `operator_new` calling an invented `helper_bfeb1c`).
-
-void __fastcall OperatorDelete_thunk_00822cb0(void* p)
-{
-    ::operator delete(p);
-}
+template void CCountedPointer<COldFileFormatBrush>::DeleteData(void* data);
