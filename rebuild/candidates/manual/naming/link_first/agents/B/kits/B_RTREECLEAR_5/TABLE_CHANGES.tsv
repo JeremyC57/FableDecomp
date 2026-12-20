@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?Detach_009ef6e0@CTCCarryable@@QAEXI@Z	009ef6e0	009efa10	respell_batch B_RTREECLEAR_5: every binder of this spelling is respelt (009efa10,009efdb0)
+add	?clear@?$map@VCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@4@@std@@QAEXXZ	009efa10	009efa10	respell_batch B_RTREECLEAR_5: the PDB spelling, bound by 009efa10
+add	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@@std@@QAEXXZ	009efdb0	009efdb0	respell_batch B_RTREECLEAR_5: the PDB spelling, bound by 009efdb0
