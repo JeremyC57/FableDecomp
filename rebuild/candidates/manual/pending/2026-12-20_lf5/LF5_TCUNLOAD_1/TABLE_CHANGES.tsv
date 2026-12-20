@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	?dv_h1_007fb1c0@@YIXPAX@Z	007fb1c0	007fb230	respell_batch LF5_TCUNLOAD_1: every binder of this spelling is respelt (007fb230)
+delete	?dv_h2_00686900@@YIXPAX@Z	00686900	00744f80	respell_batch LF5_TCUNLOAD_1: every binder of this spelling is respelt (00744f80)
+delete	?dv_h2_007fb150@@YIXPAX@Z	007fb150	007fb230	respell_batch LF5_TCUNLOAD_1: every binder of this spelling is respelt (007fb230)
+add	?OnLevelUnload@CTCPerceiveThing@@UAEXXZ	00744f80	00744f80	respell_batch LF5_TCUNLOAD_1: the PDB spelling, bound by 00744f80
+add	?OnDie@CTCKraken@@UAEXXZ	007fb230	007fb230	respell_batch LF5_TCUNLOAD_1: the PDB spelling, bound by 007fb230

@@ -1,0 +1,6 @@
+old	new	address	note
+?Dest_val@@YIXPAX@Z	?OnLevelUnload@CTCPerceiveThing@@UAEXXZ	00744f80	the self (respell_batch)
+?dv_h2_00686900@@YIXPAX@Z	?OnLevelUnload@CTCBase@@UAEXXZ	00744f80	the call / reference to 0x00686900 (respell_batch)
+?Dest_val@@YIXPAX@Z	?OnDie@CTCKraken@@UAEXXZ	007fb230	the self (respell_batch)
+?dv_h2_007fb150@@YIXPAX@Z	?EndHeadEffects@CTCKraken@@QAEXXZ	007fb230	the call / reference to 0x007FB150 (respell_batch)
+?dv_h1_007fb1c0@@YIXPAX@Z	?KillTentacles@CTCKraken@@AAEXXZ	007fb230	the call / reference to 0x007FB1C0 (respell_batch)

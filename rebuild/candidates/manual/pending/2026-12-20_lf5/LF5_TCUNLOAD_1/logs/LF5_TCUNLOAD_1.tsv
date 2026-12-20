@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00744f80	LF5	respell	X_self	self_other	?OnLevelUnload@CTCPerceiveThing@@UAEXXZ	00744f80	
+007fb230	LF5	respell	X_self	self_other	?OnDie@CTCKraken@@UAEXXZ	007fb230	

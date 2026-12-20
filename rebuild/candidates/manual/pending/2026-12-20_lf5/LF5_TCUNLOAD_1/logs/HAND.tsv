@@ -1,0 +1,4 @@
+owner	old	new	target
+00744f80	?dv_h2_00686900@@YIXPAX@Z	?OnLevelUnload@CTCBase@@UAEXXZ	00686900
+007fb230	?dv_h2_007fb150@@YIXPAX@Z	?EndHeadEffects@CTCKraken@@QAEXXZ	007fb150
+007fb230	?dv_h1_007fb1c0@@YIXPAX@Z	?KillTentacles@CTCKraken@@AAEXXZ	007fb1c0
