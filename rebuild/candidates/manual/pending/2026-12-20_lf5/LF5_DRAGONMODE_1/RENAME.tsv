@@ -1,0 +1,6 @@
+old	new	address	note
+?OnActivate@CModeDragonRearUp@@QAEXXZ	?OnDeactivate@CModeDragonGetHit@NCreatureMode@@UAEXXZ	008d69d0	the self (respell_batch)
+?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z	?OnDeactivate@CModeStandBase@@UAEXXZ	008d69d0	the call / reference to 0x00861D00 (respell_batch)
+?OnActivate@CModeDragonRearUp@@QAEXXZ	?OnActivate@CModeDragonRearUp@NCreatureMode@@UAEXXZ	008d69f0	the self (respell_batch)
+?OnActivate@CModeDragonRearUp@@QAEXXZ	?OnDeactivate@CModeHitByEpicSpell@NCreatureMode@@UAEXXZ	008d6aa0	the self (respell_batch)
+?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z	?OnDeactivate@CModeStandBase@@UAEXXZ	008d6aa0	the call / reference to 0x00861D00 (respell_batch)

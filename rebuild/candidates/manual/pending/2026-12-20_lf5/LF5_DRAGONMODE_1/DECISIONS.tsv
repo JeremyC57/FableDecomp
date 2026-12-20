@@ -1,0 +1,4 @@
+address	new_symbol	basis	evidence	lane
+008d69f0	?OnActivate@CModeDragonRearUp@NCreatureMode@@UAEXXZ	pdb	Ego_r.pdb 0x00817D70 and FableWin.pdb 0x02864D90 ?OnActivate@CModeDragonRearUp@NCreatureMode@@UAEXXZ; retail symbol map P1 (vt, cdx)	A
+008d69d0	?OnDeactivate@CModeDragonGetHit@NCreatureMode@@UAEXXZ	pdb	Ego_r.pdb 0x00817D50 and FableWin.pdb 0x02864C60 ?OnDeactivate@CModeDragonGetHit@NCreatureMode@@UAEXXZ; retail symbol map P1 (vt, cdx)	A
+008d6aa0	?OnDeactivate@CModeHitByEpicSpell@NCreatureMode@@UAEXXZ	pdb	Ego_r.pdb 0x00817E20 and FableWin.pdb 0x0286B100 ?OnDeactivate@CModeHitByEpicSpell@NCreatureMode@@UAEXXZ; retail symbol map P1 (vt, cdx)	A

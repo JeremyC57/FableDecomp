@@ -1,0 +1,4 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+008d69f0	LF5	respell	X_self	self_other	?OnActivate@CModeDragonRearUp@NCreatureMode@@UAEXXZ	008d69f0	
+008d69d0	LF5	respell	X_self	self_other	?OnDeactivate@CModeDragonGetHit@NCreatureMode@@UAEXXZ	008d69d0	
+008d6aa0	LF5	respell	X_self	self_other	?OnDeactivate@CModeHitByEpicSpell@NCreatureMode@@UAEXXZ	008d6aa0	
