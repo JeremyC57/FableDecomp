@@ -1459,7 +1459,17 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   Access letters M (Release@CSalContext) / U (Release@CSalPlatform) are copied from SDK symbols. A fork port that fails is reported to main
   before it goes LEFT. Net count is recounted at the HEAD holding CODAVOICE_1. 0x00C4D520 / 0x00C4D5F0 (SDK AllocateSw2D/Sw3DVoice, the last
   rows spelled on CAudioPlatform) go into CODAALLOC_1 or a CODAALLOC_2, not an open follow-up. Main reads the README before shipping.
-  CX1_CODALISTCD_1 (coordinator, following leaf-first and the precursor rule) goes before SALVT_1: 0x00C3C8A0 / 0x00C3CAA0 become
+  CX1_CODALISTCD_1 (advisor, option (i)) goes before SALVT_1: 0x00C3C8A0 / 0x00C3CAA0 become
   ??0 / ??1CCodaObjectList, with ??_G 0x00C3CB00 as an include row if 6b reads identical; the CSalContext ctor/dtor and their funclets are
   retyped as binders only (selves stay for SALVT_1); binders that need an unidentified GameCODA class model go LEFT with no new name.
   Slice order: CODALIST, CODAVOICE, CODALISTCD, CODASALVT, CODAALLOC, CODASNP, CODAREL.
+  CODALISTCD_1 blocking checks: every row that references 0x0143BC00 by address (any binder outside the kit keeps 0x01224B80 / 0x0122AE10
+  LEFT and no global name lands; a CODA_Buffers name rests on the SDK alone and takes a descriptive line); every row that references the list
+  vtable 0x012B586C joins (one table, one name); the source of the name CCodaObjectBase (HEAD header or SDK text, else a made-up class name with
+  the full search and the note). The retyped CSalContext ctor/dtor may keep their row-local CAudioPlatform model for one kit: main reads the
+  diff before SHIP_LOCALMODEL_OK and the README names SALVT_1 as the kit that retires it.
+- **PDB-set names placed by neighbour order (advisor, LF15_RTREEDTOR_1).** A template-instance name present in a PDB name set (FableWin, Ego_r,
+  Ego_d carved) is one-PDB proven even when the retail address is chosen by neighbour order between byte-identical bodies: it takes no
+  descriptive_names line. The placement doubt lives on the twin's descriptive line (~_Rb_tree), whose basis names both addresses and the order
+  evidence. Existing lines of the old form (204 in descriptive_names.tsv, counted against FableWin + Ego_r + Ego_d carved without @std@@; B's
+  map rows are agree_descriptive) are removed through the tracker tools after B's batch has landed, never by hand.
