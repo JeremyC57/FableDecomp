@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 24017 landed candidate objects
+orphan check: symbol cache 24016 hits, 1 compiled ($S/orphan_cache)
+  ??1?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared

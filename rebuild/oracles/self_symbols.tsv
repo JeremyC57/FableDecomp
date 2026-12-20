@@ -7325,7 +7325,7 @@ address	symbol	status	leaf_given
 006776b0	?GetMatchType@CReactionMatch_AsymmetricPyramid@@UBE?AW4EReactionMatchType@@XZ	MATCH	?GetMatchType@CReactionMatch_AsymmetricPyramid@@UBE?AW4EReactionMatchType@@XZ
 00677740	?GetMatchType@CReactionMatch_MRPyramid@@UBE?AW4EReactionMatchType@@XZ	MATCH	?GetMatchType@CReactionMatch_MRPyramid@@UBE?AW4EReactionMatchType@@XZ
 00677760	??0CReactionMatch_MoralityRenownBlob@@QAE@W4EOpinionReactionType@@MMMMMMM@Z	RELOCATION_MATCH	??0CReactionMatch_MoralityRenownBlob
-00677810	??1CReactionFrequencyTraitsArray@@QAE@XZ	RELOCATION_MATCH	??1CReactionFrequencyTraitsArray
+00677810	??1CReactionFrequencyTraitsArray@@QAE@XZ	RELOCATION_MATCH	??1CReactionFrequencyTraitsArray@@QAE@XZ
 00677840	?TransferBinaryOut@?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAEXAAVCDataOutputStream@@ABVCReactionFrequencyTraitsArray@@@Z	RELOCATION_MATCH	TransferBinaryOut
 006778a0	?TransferBinaryIn@?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAEXAAVCMemoryDataInputStream@@AAVCReactionFrequencyTraitsArray@@@Z	RELOCATION_MATCH	?TransferBinaryIn@?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAEXAAVCMemoryDataInputStream@@AAVCReactionFrequencyTraitsArray@@@Z
 00678250	?TransferBinaryOut@?$CPersistTraits@V?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@@QAEXAAVCDataOutputStream@@ABV?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@Z	RELOCATION_MATCH	?TransferBinaryOut@?$CPersistTraits@V?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@@QAEXAAVCDataOutputStream@@ABV?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@Z
@@ -7335,7 +7335,7 @@ address	symbol	status	leaf_given
 0067a490	??_GCReactionMatch@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
 0067a4b0	??_GCReactionMatch@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
 0067a4d0	??_GCReactionMatch@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
-0067a520	??1CReactionFrequencyTraitsArray@@QAE@XZ	RELOCATION_MATCH	??1CReactionFrequencyTraitsArray
+0067a520	??1?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAE@XZ	RELOCATION_MATCH	??1?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAE@XZ
 0067aeb0	?StdList_InitEmpty_0067aeb0@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	StdList_InitEmpty_0067aeb0
 0067af20	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
 0067af60	??0_Rb_tree_base_node0x18_0067af60@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0_Rb_tree_base_node0x18_0067af60@std@@

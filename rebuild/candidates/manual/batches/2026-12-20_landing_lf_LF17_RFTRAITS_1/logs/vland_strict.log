@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0067b820   WARN RELOC_NAME: ??1?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAE@XZ -> 0067a520 labelled 'CReactionFrequencyTraitsArray::~CReactionFrequencyTraitsArray'
+0067b820   RELOCATION_MATCH PASS   Transfer<CReactionFrequencyTraitsArray>
+
+WINS: 1
+  0067b820 RELOCATION_MATCH CPersistContext::??$Transfer@VCReactionFrequencyTraitsArray@@@CPersistContext@@QAEXAAVCReactionFrequencyTraitsArray@@@Z

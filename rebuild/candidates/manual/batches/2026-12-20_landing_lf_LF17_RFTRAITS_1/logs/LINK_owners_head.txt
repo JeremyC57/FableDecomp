@@ -1,0 +1,3 @@
+rc=145 LNK2005/LNK1169 lines=2
+0067a520.obj : error LNK2005: "public: __thiscall CReactionFrequencyTraitsArray::~CReactionFrequencyTraitsArray(void)" (??1CReactionFrequencyTraitsArray@@QAE@XZ) already defined in 00677810.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_lf_LF17_RFTRAITS_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

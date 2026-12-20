@@ -7297,7 +7297,6 @@ _s_BlockCornerOffsets	01385818	0063aee0
 ??_7CCombatAbilityAttackBase@@6B@	012324d4	0044c503
 ??_7CThingPhysicalSwitchDef@@6B@	0123339c	00454f7c
 ?resize@?$vector@VCThingTypeInfo@@V?$allocator@VCThingTypeInfo@@@std@@@std@@QAEXIABVCThingTypeInfo@@@Z	0052bea0	0052bf50
-??1CReactionFrequencyTraitsArray@@QAE@XZ	0067a520	0067b820
 ?TransferBinaryIn@?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAEXAAVCMemoryDataInputStream@@AAVCReactionFrequencyTraitsArray@@@Z	006778a0	0067b820
 ?TransferBinaryOut@?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAEXAAVCDataOutputStream@@ABVCReactionFrequencyTraitsArray@@@Z	00677840	0067b820
 ??0CBase@N_0099a2d0@@QAE@XZ	0099a2d0	00404720
@@ -46330,3 +46329,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ??1?$_Rb_tree@JU?$pair@$$CBJVCEngineTextureDecal@@@std@@U?$_Select1st@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@@std@@QAE@XZ	0070af90	0070af90
 ??1?$map@JVCEngineTextureDecal@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@3@@std@@QAE@XZ	0070b0e0	0070b0e0
 ?GetTargetPosition@CThingPlayerCreature@@QBE?AVC3DVector@@XZ	006a9520	006a9520
+??1?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAE@XZ	0067a520	0067b820

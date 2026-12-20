@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00677810   RELOCATION_MATCH PASS   ~CReactionFrequencyTraitsArray
+0067a520   WARN STANDIN_LEAF ??1?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAE@XZ (catalog CReactionFrequencyTraitsArray::~CReactionFrequencyTraitsArray; names another function)
+0067a520   RELOCATION_MATCH PASS   ~CReactionFrequencyTraitsArray
+
+WINS: 2
+  00677810 RELOCATION_MATCH CReactionFrequencyTraitsArray::??1CReactionFrequencyTraitsArray@@QAE@XZ
+  0067a520 RELOCATION_MATCH CReactionFrequencyTraitsArray::??1?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAE@XZ
