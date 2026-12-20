@@ -48,7 +48,8 @@ public:
 class CMessageOnSetThingOwner : public CMessageBase {           // vtable 0x01270BF0: slot 0 dtor 0x007E8350, slot 1 GetType 0x007E8330
 public:
     CMessageOnSetThingOwner(CThing* owner) : Owner(owner) { }
-    virtual unsigned long GetType() const { return 4; }        // slot 1 0x007E8330 `mov eax,4 ; ret` (rtti-vtables 01270bf0)
+    virtual unsigned long GetType() const;                      // slot 1 0x007E8330 `mov eax,4 ; ret` (rtti-vtables 01270bf0), out of line:
+                                                                // the row 0x007E8330 defines it (LF5_TCMSG_1); retail emits one copy
     CThing* PeekOwner() const { return Owner; }
 private:
     CThing* Owner;                                              // +0x04

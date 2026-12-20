@@ -1,0 +1,7 @@
+rc=145 LNK2005/LNK1169 lines=6
+005d8cb0.obj : error LNK2005: "public: int __thiscall T::Get(void)" (?Get@T@@QAEHXZ) already defined in 004cb770.obj
+0071b820.obj : error LNK2005: "public: int __thiscall T::Get(void)" (?Get@T@@QAEHXZ) already defined in 004cb770.obj
+007a6670.obj : error LNK2005: "public: int __thiscall T::Get(void)" (?Get@T@@QAEHXZ) already defined in 004cb770.obj
+007e8330.obj : error LNK2005: "public: int __thiscall T::Get(void)" (?Get@T@@QAEHXZ) already defined in 004cb770.obj
+007e8590.obj : error LNK2005: "public: __thiscall NTCMessages::CMessageOnSetThingOwner::CMessageOnSetThingOwner(class CThing *)" (??0CMessageOnSetThingOwner@NTCMessages@@QAE@PAVCThing@@@Z) already defined in 007e8310.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_lf_LF5_TCMSG_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

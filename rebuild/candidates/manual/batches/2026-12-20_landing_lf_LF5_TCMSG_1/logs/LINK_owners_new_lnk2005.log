@@ -1,0 +1,1 @@
+007e8590.obj : error LNK2005: "public: __thiscall NTCMessages::CMessageOnSetThingOwner::CMessageOnSetThingOwner(class CThing *)" (??0CMessageOnSetThingOwner@NTCMessages@@QAE@PAVCThing@@@Z) already defined in 007e8310.obj

@@ -1,0 +1,17 @@
+addr       parity           behav  name
+004cb770   MATCH            PASS   vfunc_1
+005d8cb0   MATCH            PASS   vfunc_1
+0071b820   MATCH            PASS   vfunc_1
+007a6670   MATCH            PASS   vfunc_1
+007e8310   RELOCATION_MATCH PASS   CMessageOnSetThingOwner
+007e8330   MATCH            PASS   vfunc_1
+007e8590   RELOCATION_MATCH PASS   SetPOwner
+
+WINS: 7
+  004cb770 MATCH _gapscan::?GetType@CMessageClearPrimitives@NTCMessages@@UBEKXZ
+  005d8cb0 MATCH _gapscan::?GetType@CMessageOnPickup@NTCMessages@@UBEKXZ
+  0071b820 MATCH _gapscan::?GetType@CMessageOnMorphChanged@NTCMessages@@UBEKXZ
+  007a6670 MATCH _gapscan::?GetType@CMessageOnMeshReplaced@NTCMessages@@UBEKXZ
+  007e8310 RELOCATION_MATCH NTCMessages::CMessageOnSetThingOwner::??0CMessageOnSetThingOwner@NTCMessages@@QAE@PAVCThing@@@Z
+  007e8330 MATCH _gapscan::?GetType@CMessageOnSetThingOwner@NTCMessages@@UBEKXZ
+  007e8590 RELOCATION_MATCH CTCOwnedEntity::?SetPOwner@CTCOwnedEntity@@QAEXPAVCThing@@@Z

@@ -1,0 +1,2 @@
+HEAD	007e8310 (pickany) v 0x004C6FB0 (strong): ??0CMessageBase@NTCMessages@@QAE@XZ
+HEAD	007e8590 (pickany) v 0x004C6FB0 (strong): ??0CMessageBase@NTCMessages@@QAE@XZ

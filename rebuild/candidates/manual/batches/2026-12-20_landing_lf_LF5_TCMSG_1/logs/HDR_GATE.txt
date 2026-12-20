@@ -1,0 +1,5 @@
+NOTE	rebuild/src/compiled/00/4c/gapscan_sub004cb770_004cb770.cpp: new local class CMessageClearPrimitives (no shared header)
+NOTE	rebuild/src/compiled/00/5d/gapscan_sub005d8cb0_005d8cb0.cpp: new local class CMessageOnPickup (no shared header)
+NOTE	rebuild/src/compiled/00/71/gapscan_sub0071b820_0071b820.cpp: new local class CMessageOnMorphChanged (no shared header)
+NOTE	rebuild/src/compiled/00/7a/gapscan_sub007a6670_007a6670.cpp: new local class CMessageOnMeshReplaced (no shared header)
+NOTE	rebuild/src/compiled/00/7e/gapscan_sub007e8330_007e8330.cpp: new local class CMessageOnSetThingOwner (no shared header)

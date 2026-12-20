@@ -2686,7 +2686,7 @@ address	symbol	status	leaf_given
 004cb5e0	??$__unguarded_linear_insert@PAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@U12@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@std@@YIXPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@0@U10@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@Z	MATCH	??$__unguarded_linear_insert@
 004cb640	?_Push_heap@N004cb640@@YIXPAUSPair@1@JJU21@USLess@1@@Z	MATCH	_Push_heap
 004cb6e0	?GetMapwhoPosition@CTCPhysicsBase_Methods@@QAE?AVC3DVector@@XZ	MATCH	GetMapwhoPosition
-004cb770	?Get@T@@QAEHXZ	MATCH	vfunc_1
+004cb770	?GetType@CMessageClearPrimitives@NTCMessages@@UBEKXZ	MATCH	?GetType@CMessageClearPrimitives@NTCMessages@@UBEKXZ
 004cb780	?ScalarDeletingDestructor@CMessageClearPrimitives@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004cbbf0	??$_M_allocate_and_copy@PBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@1@IPBU21@0@Z	RELOCATION_MATCH	??$_M_allocate_and_copy@
 004cbc70	?TransferBinaryIn@?$CPersistTraits@F@@QAEXAAVCMemoryDataInputStream@@AAF@Z	RELOCATION_MATCH	?TransferBinaryIn@?$CPersistTraits@F@@QAEXAAVCMemoryDataInputStream@@AAF@Z
@@ -5859,7 +5859,7 @@ address	symbol	status	leaf_given
 005d8797	?OnItemSelected@CTCInventoryStats@@UAEXJAA_N@Z	MATCH	?OnItemSelected@CTCInventoryStats@@UAEXJAA_N@Z
 005d88fa	??_GCTCInventoryStats@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTCInventoryStats@@UAEPAXI@Z
 005d8c6a	?Transfer_long_@CPersistContext@@QAEXPADPAJ@Z	RELOCATION_MATCH	Transfer<long>
-005d8cb0	?Get@T@@QAEHXZ	MATCH	vfunc_1
+005d8cb0	?GetType@CMessageOnPickup@NTCMessages@@UBEKXZ	MATCH	?GetType@CMessageOnPickup@NTCMessages@@UBEKXZ
 005d8e20	?RemoveFromInventory@CTCInventoryItem@@QAEXXZ	RELOCATION_MATCH	RemoveFromInventory
 005d9030	?GetInventoryType@CTCInventoryItem@@QBE?AW4ETCInterfaceType@@XZ	MATCH	GetInventoryType@CTCInventoryItem
 005d9070	?GetDescription@CTCInventoryItem@@QBE?AVCWideString@@XZ	RELOCATION_MATCH	GetDescription
@@ -9184,7 +9184,7 @@ address	symbol	status	leaf_given
 0071b590	??$for_each@V?$CListIterator@V?$CIntelligentPointer@VCThing@@@@@@VCKillThing@@@std@@YI?AVCKillThing@@V?$CListIterator@V?$CIntelligentPointer@VCThing@@@@@@0V1@@Z	RELOCATION_MATCH	for_each
 0071b690	??$for_each@V?$CListIterator@V?$CIntelligentPointer@VCThing@@@@@@VCSetThingInLimbo@@@std@@YI?AVCSetThingInLimbo@@V?$CListIterator@V?$CIntelligentPointer@VCThing@@@@@@0V1@@Z	RELOCATION_MATCH	for_each
 0071b700	??$for_each@V?$CListIterator@V?$CIntelligentPointer@VCThing@@@@@@VCSetThingAsDrawable@@@std@@YI?AVCSetThingAsDrawable@@V?$CListIterator@V?$CIntelligentPointer@VCThing@@@@@@0V1@@Z	RELOCATION_MATCH	for_each
-0071b820	?Get@T@@QAEHXZ	MATCH	vfunc_1
+0071b820	?GetType@CMessageOnMorphChanged@NTCMessages@@UBEKXZ	MATCH	?GetType@CMessageOnMorphChanged@NTCMessages@@UBEKXZ
 0071b840	?CopyCustomTattooToUserDir@CTattooDef@@QBE_NXZ	RELOCATION_MATCH	CopyCustomTattooToUserDir
 0071ba40	?SetAsTeenager@CTCHeroMorph@@QAEX_N@Z	MATCH	SetAsTeenager
 0071bcd0	?CreateAlphaChannel@CTCHeroMorph@@ABEXAAVCTexture@@0@Z	RELOCATION_MATCH	CreateAlphaChannel
@@ -10722,7 +10722,7 @@ address	symbol	status	leaf_given
 007a6190	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	RELOCATION_MATCH	SortTreeRecursively
 007a62d0	??_GCTCForcePushPower@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTCForcePushPower
 007a6320	?ListHead_InitCircular_0xc_007a6320@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	ListHead_InitCircular_0xc_007a6320
-007a6670	?Get@T@@QAEHXZ	MATCH	vfunc_1
+007a6670	?GetType@CMessageOnMeshReplaced@NTCMessages@@UBEKXZ	MATCH	?GetType@CMessageOnMeshReplaced@NTCMessages@@UBEKXZ
 007a6690	?OnAppearanceClear@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEXXZ	MATCH	?OnAppearanceClear@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEXXZ
 007a66a0	??0CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CTCGraphicAppearanceReplaceableMesh
 007a6740	?OnCreate@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEXXZ
@@ -11330,7 +11330,7 @@ address	symbol	status	leaf_given
 007e8140	?OnCreate@CTCActionUseReadable@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCActionUseReadable@@UAEXXZ
 007e8160	?OnSerialise@CTCActionUseReadable@@UAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	OnSerialise
 007e81b0	?Transfer@CReadableDef_Transfer@@QAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	Transfer
-007e8330	?Get@T@@QAEHXZ	MATCH	vfunc_1
+007e8330	?GetType@CMessageOnSetThingOwner@NTCMessages@@UBEKXZ	MATCH	?GetType@CMessageOnSetThingOwner@NTCMessages@@UBEKXZ
 007e8350	?CMessageOnSetThingOwner_scalar_deleting_destructor@@YIPAXPAUCMessageOnSetThingOwner@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 007e83b0	?OnInitialActivate@CTCOwnedEntity@@UAEXXZ	RELOCATION_MATCH	OnInitialActivate
 007e8460	?OnSerialise@CTCOwnedEntity@@MAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	?OnSerialise@CTCOwnedEntity@@MAEXAAVCPersistContext@@_N@Z

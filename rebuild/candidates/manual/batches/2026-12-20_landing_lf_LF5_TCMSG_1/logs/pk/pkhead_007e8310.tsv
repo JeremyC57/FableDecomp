@@ -1,0 +1,6 @@
+# leaf ??0CMessageOnSetThingOwner@NTCMessages@@QAE@PAVCThing@@@Z  source_a=yes  
+EQ	EQ	004c6fb0	b,c	pickany	18	18	n	n	??0CMessageBase@NTCMessages@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CMessageBase@NTCMessages@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCMessageBase@NTCMessages@@UAEPAXI@Z
+EQ	EQ	007e8330	b,c	pickany	6	6	n	y	?GetType@CMessageOnSetThingOwner@NTCMessages@@UBEKXZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCMessageOnSetThingOwner@NTCMessages@@UAEPAXI@Z

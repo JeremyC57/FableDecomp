@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	004cb770	standin	->	agree_pdb	1	?GetType@CMessageClearPrimitives@NTCMessages@@UBEKXZ
+MOVE	005d8cb0	standin	->	agree_pdb	1	?GetType@CMessageOnPickup@NTCMessages@@UBEKXZ
+MOVE	0071b820	standin	->	agree_pdb	1	?GetType@CMessageOnMorphChanged@NTCMessages@@UBEKXZ
+MOVE	007a6670	standin	->	agree_pdb	1	?GetType@CMessageOnMeshReplaced@NTCMessages@@UBEKXZ
+MOVE	007e8330	standin	->	agree_pdb	1	?GetType@CMessageOnSetThingOwner@NTCMessages@@UBEKXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

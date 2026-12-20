@@ -1,0 +1,5 @@
+?GetType@CMessageClearPrimitives@NTCMessages@@UBEKXZ
+?GetType@CMessageOnMeshReplaced@NTCMessages@@UBEKXZ
+?GetType@CMessageOnMorphChanged@NTCMessages@@UBEKXZ
+?GetType@CMessageOnPickup@NTCMessages@@UBEKXZ
+?GetType@CMessageOnSetThingOwner@NTCMessages@@UBEKXZ
