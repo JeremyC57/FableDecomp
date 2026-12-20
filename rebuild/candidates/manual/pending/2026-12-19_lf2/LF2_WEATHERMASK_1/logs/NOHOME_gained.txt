@@ -1,0 +1,2 @@
+00bb6b50	??0CWeatherMask@@QAE@ABVC3DBoundingSphere@@ABVC3DBoundingBox@@ABVCMatrix3x4@@M@Z	listed: unbooked, unreached
+00bb6b50	?GetParentBase@CEngineSubPrimitiveBase@@QAEPAVCEngineInternalPrimitiveBase@@XZ	listed: unbooked, unreached

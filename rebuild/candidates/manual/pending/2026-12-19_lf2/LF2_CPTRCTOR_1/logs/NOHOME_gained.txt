@@ -1,0 +1,4 @@
+0065e25a	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	listed: unbooked, unreached
+007374f0	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	listed: unbooked, unreached
+00b2e340	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	listed: unbooked, unreached
+00ba7cf0	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	listed: unbooked, unreached

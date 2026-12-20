@@ -1,0 +1,4 @@
+owner	old	new	target
+0074de50	?GFSerialiseVectorBinaryIn@@YIXPAVCMemoryDataInputStream@@AAU?$vector@VCDefIndex@@@@@Z	??$GFSerialiseVectorBinaryIn@VCDefIndex@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z	004e89f7
+0074de50	?clear@?$vector@VCDefIndex@@@@QAEXXZ	?clear@?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@QAEXXZ	0074d5d0
+0074de50	??0?$CPersistContext_TransferableVector@VCDefIndex@@@@QAE@AAU?$vector@VCDefIndex@@@@@Z	??0?$CPersistContext_TransferableVector@VCDefIndex@@@@QAE@AAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z	

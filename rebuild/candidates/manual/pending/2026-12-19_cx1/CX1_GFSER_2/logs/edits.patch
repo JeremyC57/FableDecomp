@@ -1,0 +1,134 @@
+diff --git a/rebuild/src/compiled/00/74/CPersistContext_TransferCDefIndex_0074de50.cpp b/rebuild/src/compiled/00/74/CPersistContext_TransferCDefIndex_0074de50.cpp
+index 2604c71302..a872f1522b 100644
+--- a/rebuild/src/compiled/00/74/CPersistContext_TransferCDefIndex_0074de50.cpp
++++ b/rebuild/src/compiled/00/74/CPersistContext_TransferCDefIndex_0074de50.cpp
+@@ -1,5 +1,7 @@
+-// CPersistContext::Transfer<CDefIndex>(const char* name, std::vector<CDefIndex>& value) -- persist one vector member ("CreatureFamilies"): CRC-check the key, then by mode text load / text save / binary load / binary save / reset to empty
+-// Leaf: Transfer
++// CPersistContext::TransferVector<CDefIndex>(const char* name, std::vector<CDefIndex>& value) -- persist one vector member ("CreatureFamilies"): CRC-check the key, then by mode text load / text save / binary load / binary save / reset to empty
++// Leaf: ??$TransferVector@VCDefIndex@@@CPersistContext@@QAEXPBDAAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z
++// Name: Ego_r.pdb (0x00503804) + FableWin.pdb (0x01BF733B) ??$TransferVector@VCDefIndex@@@CPersistContext@@...; the only TransferVector<CDefIndex> in
++//   either set, and the binder CTCCreatureGenerator::OnSerialise 0x0074B900 passes its CArray<CDefIndex> (a std::vector<CDefIndex>) here.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0074DE50 (the switch table follows the code), `ret 8`. Called from CTCCreatureGenerator serialise (0x0074B900) with the key "CreatureFamilies".
+ // Callees: CPersistContext::CheckCRC 0x00404500, CPersistContext::TransferVectorLoadText 0x009BB110 and TransferVectorSaveText
+ //   0x009BAC80 (both take the CPersistContext_TransferableVector<T> wrapper, vtable 0x01268AF0), GFSerialiseVectorBinaryIn<T>
+@@ -13,24 +15,22 @@
+ //   PSaveStream +0x28. The element type comes from the PDB member that owns the key where one exists.
+ class CDataOutputStream;
+ class CMemoryDataInputStream;
+-class CDefIndex { public: long Index; };
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/CDefIndex.h"
++template <> void std::vector<CDefIndex, std::allocator<CDefIndex> >::clear();   // 0x0074D5D0: out of line in this module (declared, not defined)
+ 
+-template <class T> struct vector {
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    void clear();                 // 0x0074D5D0 for this T (out of line)
+-};
+-
+-void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStream* stream, vector<CDefIndex>& value);   // 0x004E89F7
+-void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream* stream, vector<CDefIndex>& value);       // 0x004E89C5
++template <class T> void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStream& stream, std::vector<T, std::allocator<T> >& value);   // 0x004E89F7 for T = CDefIndex
++template <> void __fastcall GFSerialiseVectorBinaryIn<CDefIndex>(CMemoryDataInputStream& stream, std::vector<CDefIndex, std::allocator<CDefIndex> >& value);
++template <class T> void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, std::vector<T, std::allocator<T> >& value);       // 0x004E89C5 for T = CDefIndex
++template <> void __fastcall GFSerialiseVectorBinaryOut<CDefIndex>(CDataOutputStream& stream, std::vector<CDefIndex, std::allocator<CDefIndex> >& value);
+ 
+ class CPersistContext_TransferableVectorGenericType { public:
+     virtual long GetCount();
+ };
+ template <class T> struct CPersistContext_TransferableVector : CPersistContext_TransferableVectorGenericType {   // vtable 0x01268AF0
+-    vector<T>* TransVector;
+-    CPersistContext_TransferableVector(vector<T>& v) : TransVector(&v) {}
++    std::vector<T>* TransVector;
++    CPersistContext_TransferableVector(std::vector<T>& v) : TransVector(&v) {}
+     virtual long GetCount();
+ };
+ 
+@@ -45,11 +45,11 @@ class CPersistContext { public:
+     protected: void CheckCRC(const char* name); public:              protected: // 0x00404500
+     void TransferVectorSaveText(const char* name, CPersistContext_TransferableVectorGenericType& item); public:   protected: // 0x009BAC80
+     void TransferVectorLoadText(const char* name, CPersistContext_TransferableVectorGenericType& item); public:   // 0x009BB110
+-    template <class T> void Transfer(const char* name, vector<T>& value);
++    template <class T> void TransferVector(const char* name, std::vector<T>& value);
+ };
+ 
+ template <class T>
+-void CPersistContext::Transfer(const char* name, vector<T>& value)
++void CPersistContext::TransferVector(const char* name, std::vector<T>& value)
+ {
+     CheckCRC(name);
+     switch (Mode) {
+@@ -57,10 +57,10 @@ void CPersistContext::Transfer(const char* name, vector<T>& value)
+         value.clear();
+         break;
+     case 3:
+-        GFSerialiseVectorBinaryOut(PSaveStream, value);
++        GFSerialiseVectorBinaryOut<T>(*PSaveStream, value);
+         break;
+     case 2:
+-        GFSerialiseVectorBinaryIn(PLoadStream, value);
++        GFSerialiseVectorBinaryIn<T>(*PLoadStream, value);
+         break;
+     case 1: {
+         CPersistContext_TransferableVector<T> item(value);
+@@ -77,4 +77,4 @@ void CPersistContext::Transfer(const char* name, vector<T>& value)
+     }
+ }
+ 
+-template void CPersistContext::Transfer<CDefIndex>(const char* name, vector<CDefIndex>& value);
+\ No newline at end of file
++template void CPersistContext::TransferVector<CDefIndex>(const char* name, std::vector<CDefIndex>& value);
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/74/CTCCreatureGenerator_OnSerialise_0074b900.cpp b/rebuild/src/compiled/00/74/CTCCreatureGenerator_OnSerialise_0074b900.cpp
+index 75dcfafce0..b6003ec37b 100644
+--- a/rebuild/src/compiled/00/74/CTCCreatureGenerator_OnSerialise_0074b900.cpp
++++ b/rebuild/src/compiled/00/74/CTCCreatureGenerator_OnSerialise_0074b900.cpp
+@@ -4,7 +4,8 @@
+ //   (public virtual, the context by reference); retail vtable 0x01268C24 slot 1 holds this address (engine/CTCCreatureGenerator.h retail
+ //   branch). Was Persist(CPersistContext*, bool) (the catalog label); the row's local model is respelled in place.
+ // Retail 0x0074B900, 416 bytes (`ret 8`), CTCCreatureGenerator vtable slot 1 (the TC persist hook).
+-// Callees: CPersistContext::Transfer of the CArray<CDefIndex> families @ 0x0074DE50, Transfer<float> @ 0x00410620,
++// Callees: CPersistContext::TransferVector<CDefIndex> of the CArray<CDefIndex> families (its std::vector<CDefIndex> base) @ 0x0074DE50
++// (Ego_r.pdb + FableWin.pdb ??$TransferVector@VCDefIndex@@@CPersistContext@@QAEXPBDAAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z), Transfer<float> @ 0x00410620,
+ // Transfer<bool> @ 0x004045C0, Transfer<long> @ 0x00410BE0, Transfer<CCharString> @ 0x004109A0 (manifest labels
+ // are propagated), CCharString() @ 0x0099E4B0, CCharString(const CCharString&) @ 0x0099EC30, ~CCharString @ 0x0099EAE0.
+ // Layout: Ego_r.pdb puts GenParams (TGenerationParameters) at +0x38 and Active at +0x5c; retail is 0x10 lower
+@@ -24,11 +25,13 @@ class CCharString { public:
+ 
+ inline CCharString EmptyName() { CCharString name; return name; }
+ 
+-struct CDefIndexArray { unsigned char _pad[0x10]; };
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/CDefIndex.h"
+ 
+ class CPersistContext { public:
+-    template <class T> void Transfer(const char* name, T& value);   // CPersistContext::Transfer<T> (member template, PDB)
+-    //   instances here: CDefIndexArray 0x0074DE50
++    template <class T> void TransferVector(const char* name, std::vector<T>& value);   // CPersistContext::TransferVector<T> (member template, PDB)
++    //   instance here: CDefIndex 0x0074DE50
+     template <class T> void Transfer(const char* name, T& value, const T& defaultValue);   // CPersistContext::Transfer<T> (member template, PDB)
+     //   instances here: float 0x00410620; bool 0x004045C0; long 0x00410BE0; CCharString 0x004109A0
+ };
+@@ -47,7 +50,8 @@ struct TGenerationParameters {
+ 
+ class CTCCreatureGenerator { public:
+     unsigned char         _pad04[0x08];             // +0x04 CTCBase
+-    CDefIndexArray        CreatureFamilies;         // +0x0c
++    std::vector<CDefIndex> CreatureFamilies;        // +0x0c CArray<CDefIndex> (its std::vector base, 12 bytes)
++    unsigned char         _pad18[0x04];             // +0x18
+     unsigned char         _pad1c[0x0c];             // +0x1c CreatedCreatures (retail size)
+     TGenerationParameters GenParams;                // +0x28
+     bool                  Active;                   // +0x4c
+@@ -64,7 +68,7 @@ class CTCCreatureGenerator { public:
+ 
+ void CTCCreatureGenerator::OnSerialise(CPersistContext& context, bool flag)
+ {
+-    context.Transfer("CreatureFamilies", CreatureFamilies);
++    context.TransferVector("CreatureFamilies", CreatureFamilies);
+     context.Transfer("GenerationRadius", GenParams.GenerationRadius, 0.0f);
+     context.Transfer("SelfTriggerRadius", GenParams.SelfTriggerRadius, 0.0f);
+     context.Transfer("SelfTrigger", GenParams.SelfTrigger, false);
