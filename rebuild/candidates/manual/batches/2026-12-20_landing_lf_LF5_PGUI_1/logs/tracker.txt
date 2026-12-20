@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	004378e0	split_unknown	->	split_fixable	2	?ForceMiniMapToBeNotCentered@CPlayerGui@@QAEXXZ
+MOVE	00437ff0	split_unknown	->	split_fixable	2	?ClearTargetingHighlight@CPlayerGui@@QAEXXZ
+MOVE	00646709	split_fixable	->	agree_pdb	1	?Clear@CDrawHighlightingTargetingCursor@NPlayerGui@@QAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

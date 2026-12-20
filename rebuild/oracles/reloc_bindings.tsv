@@ -43669,7 +43669,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?RunEntityThreads@CScriptBase@@IAEXXZ	00cb8170	00cb8220
 ?RunSpawnedFunctions@CScriptBase@@IAEXXZ	00cb7c40	00cb8220
 ?Run_00643fe4@Sub@@QAEXXZ	00643fe4	00437a30
-?Run_00646709@Sub@@QAEXXZ	00646709	00437ff0
 ?Run_0064dfde@Sub@@QAEXXZ	0064dfde	004378b0
 ?Run_00825440@Sub@@QAEXXZ	00825440	008201d0
 ?Run_0082d000@Sub@@QAEXXZ	0082d000	007ffd40
@@ -46132,3 +46131,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ?ClearNonPersistent@CEngineScene@@AAEXXZ	00b91980	00b94a30
 ?PeekRoughProportionOfSphereContained@CContainmentVolume@@QBEMABVC3DVector@@M@Z	00a75340	00a2e700
 ?IsContainingPartOfSphere@CContainmentVolume@@QBE_NABVC3DVector@@M@Z	00a754a0	00a2e730
+?ForceMiniMapToBeNotCentered@CPlayerGui@@QAEXXZ	004378e0	004378e0
+?ClearTargetingHighlight@CPlayerGui@@QAEXXZ	00437ff0	00437ff0

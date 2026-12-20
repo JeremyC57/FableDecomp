@@ -410,6 +410,13 @@ public:
     bool IsMiniMapFinishedOpening() const;                               // 0x00437830
     bool IsMiniMapFinishedClosing() const;                               // 0x00437840
 #endif // FABLE_RETAIL_CPLAYERGUI_MINIMAPREGIONLOAD
+#ifdef FABLE_RETAIL_CPLAYERGUI_LF5_FORWARDS
+    // LF5 opt-in (link-first, rows 0x004378E0 / 0x00437FF0): two more drawer forwards (`mov ecx,[ecx+d] ; jmp`), each spelled character
+    // for character in Ego_r.pdb (0x0044A580 / 0x0044AAB0) and FableWin.pdb (0x01A7FF00 / 0x01A83D90); retail symbol map P1 (ref).
+    // Declarations only.
+    void ForceMiniMapToBeNotCentered();                                  // 0x004378E0 ?ForceMiniMapToBeNotCentered@CPlayerGui@@QAEXXZ (PDrawMiniMap +0x160)
+    void ClearTargetingHighlight();                                      // 0x00437FF0 ?ClearTargetingHighlight@CPlayerGui@@QAEXXZ (PDrawHighlightingTargetingCursor +0x1f0)
+#endif
 #ifdef FABLE_RETAIL_CPLAYERGUI_HP13_DECLS
     // HP13 opt-in (2026-11-29, RHP12-3 / RHP7-6): add-only declarations of non-virtual members, each spelled character for character in
     // Ego_r.pdb and FableWin.pdb: the MiniMap forwards to PDrawMiniMap +0x160 that no other opt-in declares. Declarations only.

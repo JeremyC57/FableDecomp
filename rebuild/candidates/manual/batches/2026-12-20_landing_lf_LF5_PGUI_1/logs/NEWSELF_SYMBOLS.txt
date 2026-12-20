@@ -1,0 +1,2 @@
+?ClearTargetingHighlight@CPlayerGui@@QAEXXZ
+?ForceMiniMapToBeNotCentered@CPlayerGui@@QAEXXZ

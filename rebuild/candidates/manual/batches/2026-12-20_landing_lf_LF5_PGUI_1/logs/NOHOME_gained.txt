@@ -1,0 +1,2 @@
+004378e0	??C?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@QBEPAVCDrawMiniMap@NPlayerGui@@XZ	listed: unbooked, unreached
+00437ff0	??C?$CCountedPointer@VCDrawHighlightingTargetingCursor@NPlayerGui@@@@QBEPAVCDrawHighlightingTargetingCursor@NPlayerGui@@XZ	listed: unbooked, unreached

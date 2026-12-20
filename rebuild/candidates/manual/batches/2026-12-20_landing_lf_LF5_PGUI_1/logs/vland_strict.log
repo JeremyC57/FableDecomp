@@ -1,0 +1,7 @@
+addr       parity           behav  name
+004378e0   RELOCATION_MATCH PASS   Forward_Init_via0x160_004378e0
+00437ff0   RELOCATION_MATCH PASS   Forward_Clear_via0x1f0_00437ff0
+
+WINS: 2
+  004378e0 RELOCATION_MATCH _global::?ForceMiniMapToBeNotCentered@CPlayerGui@@QAEXXZ
+  00437ff0 RELOCATION_MATCH _global::?ClearTargetingHighlight@CPlayerGui@@QAEXXZ
