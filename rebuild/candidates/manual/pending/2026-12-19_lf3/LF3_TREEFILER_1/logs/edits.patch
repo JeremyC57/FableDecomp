@@ -1,0 +1,158 @@
+diff --git a/rebuild/include/engine/CEngineTreeFiler.h b/rebuild/include/engine/CEngineTreeFiler.h
+index 2f86d1a023..36eaa43274 100644
+--- a/rebuild/include/engine/CEngineTreeFiler.h
++++ b/rebuild/include/engine/CEngineTreeFiler.h
+@@ -42,6 +42,11 @@ public:
+ #ifdef FABLE_RETAIL_PASS31_TREEFILER_CONSTRUCTOR
+  // Both donor publics name the original public default constructor.
+  CEngineTreeFilerBase();
++#endif
++#ifdef FABLE_RETAIL_CENGINETREEFILER_INITIALISE
++ // Opt-in (LF3 link-first, 2026-12-19, kit LF3_TREEFILER_1; rows 0x00BCA0D0 / 0x00BCA4D0 / 0x00BCA770 / 0x00BCC5F0): Ego_r.pdb
++ // ?Initialise@CEngineTreeFilerBase@@QAEXJ@Z, public, retail 0x00BF3180 (out of line; sets KeySize and the root). Declaration only.
++ void Initialise(long key_size);                                        // 0x00BF3180
+ #endif
+  FABLE_FORCEINLINE unsigned long FindID(unsigned long* key)
+  {
+diff --git a/rebuild/src/compiled/00/bc/CEngineDynamic3DResourceManager_CEngineDynamic3DResourceManager_00bca0d0.cpp b/rebuild/src/compiled/00/bc/CEngineDynamic3DResourceManager_CEngineDynamic3DResourceManager_00bca0d0.cpp
+index c25d2e3237..3ff382d9ba 100644
+--- a/rebuild/src/compiled/00/bc/CEngineDynamic3DResourceManager_CEngineDynamic3DResourceManager_00bca0d0.cpp
++++ b/rebuild/src/compiled/00/bc/CEngineDynamic3DResourceManager_CEngineDynamic3DResourceManager_00bca0d0.cpp
+@@ -15,17 +15,10 @@ class CNodeHeader;
+ class CVertexBufferWin32;
+ template <class T, long N> class CEngineDynamic3DResource;
+ 
+-class CEngineTreeFilerBase {
+-public:
+-    CNodeHeader* BaseNode;                              // +0x00
+-    long         KeySize;                               // +0x04
+-    CEngineTreeFilerBase();                             // 0x00BF2880 (BaseNode = 0)
+-    void Initialise(long keySize);                      // 0x00BF3180
+-};
+-template <class T> class CEngineTreeFiler : public CEngineTreeFilerBase {
+-public:
+-    CEngineTreeFiler() {}
+-};
++#define FABLE_RETAIL_CENGINETREEFILER_INLINES
++#define FABLE_RETAIL_PASS31_TREEFILER_CONSTRUCTOR
++#define FABLE_RETAIL_CENGINETREEFILER_INITIALISE
++#include "engine/CEngineTreeFiler.h"   // CEngineTreeFilerBase: out-of-line ctor 0x00BF2880, Initialise 0x00BF3180 (LF3_TREEFILER_1, shared model)
+ 
+ template <class TResource> struct CEngineDynamic3DResourceManager {
+ public:
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_CEnginePrimitiveManagerSpriteTrails_00bca770.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_CEnginePrimitiveManagerSpriteTrails_00bca770.cpp
+index 9944d32ce5..52dbd9524a 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_CEnginePrimitiveManagerSpriteTrails_00bca770.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_CEnginePrimitiveManagerSpriteTrails_00bca770.cpp
+@@ -1,4 +1,4 @@
+-// CEnginePrimitiveManagerSpriteTrails::CEnginePrimitiveManagerSpriteTrails(CArray<CEngineScene*>&) -- initializes scene, shader and vertex-buffer pool; retail 00BCA770, 271 bytes. RTTI COL/CHD for VT 012A6A10 proves the zero-offset chain SpriteTrails -> Manager -> RenderUtil -> NonCopyable -> BaseClass; PDB signatures and retail constructor bodies establish each base constructor/dtor. The Manager vtable 012A53E8 has 13 real slots and the derived table overrides slots 0,1,2,5,7. Donor CEngine/CVertexShader/CShaderDataBank headers are included under aliases; retail engine resource is at +0x2A28, unlike donor engine extent. Pool vptrs 012A69DC/012A69EC are documented ABI views with three untyped native entries, not invented methods. Calls: 00BACDB0 manager ctor, 00A62FB0 shader ctor, 00BF2880 CBase ctor, 00BF3180 tree Initialise(3), 00BACD80 enable hook, 0099EBF0/0099EAE0 CCharString ctor/dtor, 00A5D5F0 by-value GetVertexShader(const CCharString&). Strings are retail literals.
++// CEnginePrimitiveManagerSpriteTrails::CEnginePrimitiveManagerSpriteTrails(CArray<CEngineScene*>&) -- initializes scene, shader and vertex-buffer pool; retail 00BCA770, 271 bytes. RTTI COL/CHD for VT 012A6A10 proves the zero-offset chain SpriteTrails -> Manager -> RenderUtil -> NonCopyable -> BaseClass; PDB signatures and retail constructor bodies establish each base constructor/dtor. The Manager vtable 012A53E8 has 13 real slots and the derived table overrides slots 0,1,2,5,7. Donor CEngine/CVertexShader/CShaderDataBank headers are included under aliases; retail engine resource is at +0x2A28, unlike donor engine extent. Pool vptrs 012A69DC/012A69EC are documented ABI views with three untyped native entries, not invented methods. Calls: 00BACDB0 manager ctor, 00A62FB0 shader ctor, 00BF2880 CEngineTreeFilerBase ctor, 00BF3180 tree Initialise(3), 00BACD80 enable hook, 0099EBF0/0099EAE0 CCharString ctor/dtor, 00A5D5F0 by-value GetVertexShader(const CCharString&). Strings are retail literals.
+ // Leaf: CEnginePrimitiveManagerSpriteTrails
+ #include "fable_compiler.h"
+ // NF46 (round 7): the 0x01436E98 global is NEngineInternal::GPResourceManager (Ego_r.pdb / FableWin.pdb
+@@ -132,14 +132,10 @@ private:
+     friend struct CShaderResourceTestFactory;
+ };
+ 
+-namespace N_00bf2880 { struct CBase {
+-    CNodeHeader* BaseNode;
+-    CBase(); // 00BF2880
+-}; } using N_00bf2880::CBase;
+-struct CEngineTreeFilerBase : CBase {
+-    long KeySize;
+-    void Initialise(long); // 00BF3180
+-};
++#define FABLE_RETAIL_CENGINETREEFILER_INLINES
++#define FABLE_RETAIL_PASS31_TREEFILER_CONSTRUCTOR
++#define FABLE_RETAIL_CENGINETREEFILER_INITIALISE
++#include "engine/CEngineTreeFiler.h"   // CEngineTreeFilerBase: out-of-line ctor 0x00BF2880, Initialise 0x00BF3180 (LF3_TREEFILER_1, shared model)
+ 
+ extern char CEngineDynamic3DResourceManagerNativeVTable[]; // 012A69DC, three audited native slots
+ extern char CEngineVertexBufferPoolNativeVTable[]; // 012A69EC, three audited native slots
+diff --git a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerWeaponTrails_CEnginePrimitiveManagerSpriteTrails_00bcc5f0.cpp b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerWeaponTrails_CEnginePrimitiveManagerSpriteTrails_00bcc5f0.cpp
+index c0dc496270..39ab3a6a8e 100644
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerWeaponTrails_CEnginePrimitiveManagerSpriteTrails_00bcc5f0.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerWeaponTrails_CEnginePrimitiveManagerSpriteTrails_00bcc5f0.cpp
+@@ -1,4 +1,4 @@
+-// CEnginePrimitiveManagerWeaponTrails::CEnginePrimitiveManagerWeaponTrails(CArray<CEngineScene*>&) -- initializes scene, shader and vertex-buffer pool; retail 00BCC5F0, 271 bytes. RTTI COL/CHD for VT 012A6AEC proves the zero-offset chain WeaponTrails -> Manager -> RenderUtil -> NonCopyable -> BaseClass; PDB signatures and retail constructor bodies establish each base constructor/dtor. The Manager vtable 012A53E8 has 13 real slots and the derived table overrides slots 0,1,2,5,7. The global at 01436E98 is CEngineResourceManager: its donor header is included under an alias, while the native shader-resource access at +0x2A28 is represented by a bounded ABI projection because donor field offsets differ. Pool vptrs 012A69DC/012A69EC are documented ABI views with three untyped native entries, not invented methods. Calls: 00BACDB0 manager ctor, 00A62FB0 shader ctor, 00BF2880 CBase ctor, 00BF3180 tree Initialise(3), 00BACD80 enable hook, 0099EBF0/0099EAE0 CCharString ctor/dtor, 00A5D5F0 by-value GetVertexShader(const CCharString&). Strings are retail literals.
++// CEnginePrimitiveManagerWeaponTrails::CEnginePrimitiveManagerWeaponTrails(CArray<CEngineScene*>&) -- initializes scene, shader and vertex-buffer pool; retail 00BCC5F0, 271 bytes. RTTI COL/CHD for VT 012A6AEC proves the zero-offset chain WeaponTrails -> Manager -> RenderUtil -> NonCopyable -> BaseClass; PDB signatures and retail constructor bodies establish each base constructor/dtor. The Manager vtable 012A53E8 has 13 real slots and the derived table overrides slots 0,1,2,5,7. The global at 01436E98 is CEngineResourceManager: its donor header is included under an alias, while the native shader-resource access at +0x2A28 is represented by a bounded ABI projection because donor field offsets differ. Pool vptrs 012A69DC/012A69EC are documented ABI views with three untyped native entries, not invented methods. Calls: 00BACDB0 manager ctor, 00A62FB0 shader ctor, 00BF2880 CEngineTreeFilerBase ctor, 00BF3180 tree Initialise(3), 00BACD80 enable hook, 0099EBF0/0099EAE0 CCharString ctor/dtor, 00A5D5F0 by-value GetVertexShader(const CCharString&). Strings are retail literals.
+ // Leaf: ??0CEnginePrimitiveManagerWeaponTrails@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+ #include "fable_compiler.h"
+ // NF46 (round 7): the 0x01436E98 global is NEngineInternal::GPResourceManager (Ego_r.pdb / FableWin.pdb
+@@ -132,14 +132,10 @@ private:
+     friend struct CShaderResourceTestFactory;
+ };
+ 
+-namespace N_00bf2880 { struct CBase {
+-    CNodeHeader* BaseNode;
+-    CBase(); // 00BF2880
+-}; } using N_00bf2880::CBase;
+-struct CEngineTreeFilerBase : CBase {
+-    long KeySize;
+-    void Initialise(long); // 00BF3180
+-};
++#define FABLE_RETAIL_CENGINETREEFILER_INLINES
++#define FABLE_RETAIL_PASS31_TREEFILER_CONSTRUCTOR
++#define FABLE_RETAIL_CENGINETREEFILER_INITIALISE
++#include "engine/CEngineTreeFiler.h"   // CEngineTreeFilerBase: out-of-line ctor 0x00BF2880, Initialise 0x00BF3180 (LF3_TREEFILER_1, shared model)
+ 
+ extern char CEngineDynamic3DResourceManagerNativeVTable[]; // 012A69DC, three audited native slots
+ extern char CEngineVertexBufferPoolNativeVTable[]; // 012A69EC, three audited native slots
+diff --git a/rebuild/src/compiled/00/bc/CEngineVertexBufferPool_CEngineVertexBufferPool_00bca4d0.cpp b/rebuild/src/compiled/00/bc/CEngineVertexBufferPool_CEngineVertexBufferPool_00bca4d0.cpp
+index a7fc17e511..e34f37abd7 100644
+--- a/rebuild/src/compiled/00/bc/CEngineVertexBufferPool_CEngineVertexBufferPool_00bca4d0.cpp
++++ b/rebuild/src/compiled/00/bc/CEngineVertexBufferPool_CEngineVertexBufferPool_00bca4d0.cpp
+@@ -13,17 +13,10 @@ class CNodeHeader;
+ class CVertexBufferWin32;
+ template <class T, long N> class CEngineDynamic3DResource;
+ 
+-class CEngineTreeFilerBase {
+-public:
+-    CNodeHeader* BaseNode;                              // +0x00
+-    long         KeySize;                               // +0x04
+-    CEngineTreeFilerBase();                             // 0x00BF2880 (BaseNode = 0)
+-    void Initialise(long keySize);                      // 0x00BF3180
+-};
+-template <class T> class CEngineTreeFiler : public CEngineTreeFilerBase {
+-public:
+-    CEngineTreeFiler() {}
+-};
++#define FABLE_RETAIL_CENGINETREEFILER_INLINES
++#define FABLE_RETAIL_PASS31_TREEFILER_CONSTRUCTOR
++#define FABLE_RETAIL_CENGINETREEFILER_INITIALISE
++#include "engine/CEngineTreeFiler.h"   // CEngineTreeFilerBase: out-of-line ctor 0x00BF2880, Initialise 0x00BF3180 (LF3_TREEFILER_1, shared model)
+ 
+ template <class TResource> struct CEngineDynamic3DResourceManager {
+ public:
+diff --git a/rebuild/src/compiled/00/bf/CBase_CBase_00bf2880.cpp b/rebuild/src/compiled/00/bf/CBase_CBase_00bf2880.cpp
+index b3635ad967..005f1ac815 100644
+--- a/rebuild/src/compiled/00/bf/CBase_CBase_00bf2880.cpp
++++ b/rebuild/src/compiled/00/bf/CBase_CBase_00bf2880.cpp
+@@ -1,11 +1,15 @@
+-// Zero the first 1 dword members and return `this`. __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct T {
+-    int f0;
+-    T* Init();
+-};
+-#pragma pack(pop)
+-T* T::Init() {
+-    this->f0 = 0;
+-    return this;
+-}
+\ No newline at end of file
++// CEngineTreeFilerBase::CEngineTreeFilerBase() -- an empty tree filer: BaseNode (+0) = 0 (KeySize is set later by the owner)
++// Leaf: ??0CEngineTreeFilerBase@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BF2880, 9 bytes: mov eax,ecx ; mov dword ptr [eax],0 ; ret.
++// Name (LF3 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ??0CEngineTreeFilerBase@@QAE@XZ (public), MAP P1; the landed caller 0x00BCA0D0 binds this
++//   spelling here. Layout Ego_r.pdb CEngineTreeFilerBase (8 bytes): BaseNode CNodeHeader* +0, KeySize long +4. The class is the shared
++//   engine/CEngineTreeFiler.h model (FABLE_RETAIL_PASS31_TREEFILER_CONSTRUCTOR declares the public ctor).
++//   Was the shared stand-in ?Init@T@@QAEPAU1@XZ (10 rows, a strong duplicate).
++#define FABLE_RETAIL_CENGINETREEFILER_INLINES
++#define FABLE_RETAIL_PASS31_TREEFILER_CONSTRUCTOR
++#include "engine/CEngineTreeFiler.h"
++
++CEngineTreeFilerBase::CEngineTreeFilerBase()
++    : BaseNode(0)
++{
++}

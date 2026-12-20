@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+00a110d0	?DeleteData@?$CCountedPointer@VCContainmentVolume@@@@SIXPAX@Z	pdb	FableWin.pdb 0x031D3700 (one PDB) ?DeleteData@?$CCountedPointer@VCContainmentVolume@@@@SIXPAX@Z	A
+00acf440	?DeleteData@?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@SIXPAX@Z	pdb	FableWin.pdb 0x034D92A0 (one PDB) ?DeleteData@?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@SIXPAX@Z	A

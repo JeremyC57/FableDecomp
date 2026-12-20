@@ -1,0 +1,5 @@
+old	new	address	note
+?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	?DeleteData@?$CCountedPointer@VCContainmentVolume@@@@SIXPAX@Z	00a110d0	the self (respell_batch)
+?DeleteData@?$CCountedPointer@VCContainmentVolume@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCContainmentVolume@@@@SIXPAX@Z	00a2e9a0	the call / reference to 0x00A110D0 (respell_batch)
+?DeleteData@?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@SIXPAX@Z	00acd5a0	the call / reference to 0x00ACF440 (respell_batch)
+?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	?DeleteData@?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@SIXPAX@Z	00acf440	the self (respell_batch)

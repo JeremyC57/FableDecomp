@@ -1,0 +1,5 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00a2e700	LF3	respell	X_self	self_other	?PeekRoughProportionOfSphereContained@C3DMeshVolume@@QBEMABVC3DVector@@M@Z	00a2e700	
+00a2e730	LF3	respell	X_self	self_other	?IsContainingPartOfSphere@C3DMeshVolume@@QBE_NABVC3DVector@@M@Z	00a2e730	
+00a75340	LF3	respell	X_self	self_other	?PeekRoughProportionOfSphereContained@CContainmentVolume@@QBEMABVC3DVector@@M@Z	00a75340,00a2e700	
+00a754a0	LF3	respell	X_self	self_other	?IsContainingPartOfSphere@CContainmentVolume@@QBE_NABVC3DVector@@M@Z	00a754a0,00a2e730	

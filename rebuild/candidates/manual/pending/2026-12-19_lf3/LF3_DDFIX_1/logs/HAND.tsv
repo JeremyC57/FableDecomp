@@ -1,0 +1,3 @@
+owner	old	new	target
+00a2e9a0	?DeleteData@?$CCountedPointer@VCContainmentVolume@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCContainmentVolume@@@@SIXPAX@Z	00a110d0
+00acd5a0	?DeleteData@?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@SIXPAX@Z	00acf440

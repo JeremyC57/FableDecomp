@@ -1,0 +1,6 @@
+address	leaf
+00bca0d0	??0?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@QAE@XZ
+00bca4d0	??0CEngineVertexBufferPool@@QAE@J@Z
+00bca770	??0CEnginePrimitiveManagerSpriteTrails@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+00bcc5f0	??0CEnginePrimitiveManagerWeaponTrails@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+00bf2880	??0CEngineTreeFilerBase@@QAE@XZ

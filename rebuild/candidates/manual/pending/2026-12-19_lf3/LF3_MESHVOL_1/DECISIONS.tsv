@@ -1,0 +1,5 @@
+address	new_symbol	basis	evidence	lane
+00a2e700	?PeekRoughProportionOfSphereContained@C3DMeshVolume@@QBEMABVC3DVector@@M@Z	pdb	Ego_r.pdb 0x00B8DE50 + FableWin.pdb 0x031E29B0 ?PeekRoughProportionOfSphereContained@C3DMeshVolume@@QBEMABVC3DVector@@M@Z	A
+00a2e730	?IsContainingPartOfSphere@C3DMeshVolume@@QBE_NABVC3DVector@@M@Z	pdb	Ego_r.pdb 0x00B8DEA0 + FableWin.pdb 0x031E2A60 ?IsContainingPartOfSphere@C3DMeshVolume@@QBE_NABVC3DVector@@M@Z	A
+00a75340	?PeekRoughProportionOfSphereContained@CContainmentVolume@@QBEMABVC3DVector@@M@Z	pdb	Ego_r.pdb 0x00C0E200 + FableWin.pdb 0x033D2230 ?PeekRoughProportionOfSphereContained@CContainmentVolume@@QBEMABVC3DVector@@M@Z	A
+00a754a0	?IsContainingPartOfSphere@CContainmentVolume@@QBE_NABVC3DVector@@M@Z	pdb	Ego_r.pdb 0x00C0E380 + FableWin.pdb 0x033D2410 ?IsContainingPartOfSphere@CContainmentVolume@@QBE_NABVC3DVector@@M@Z	A

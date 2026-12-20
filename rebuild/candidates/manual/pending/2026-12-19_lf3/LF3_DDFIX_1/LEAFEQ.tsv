@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+00a2e9a0	??0C3DMeshVolume@@QAE@ABUC3DMeshFileVolumeChunk@@PAVCMovableResourceMemoryPool@@@Z	??0C3DMeshVolume@@QAE@ABUC3DMeshFileVolumeChunk@@PAVCMovableResourceMemoryPool@@@Z	?DeleteData@?$CCountedPointer@VCContainmentVolume@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCContainmentVolume@@@@SIXPAX@Z
+00acd5a0	?CopyTo@COptimisedMesh@QuadricOptimiserInternals@@UAEXAAVC3DMeshFile@@@Z	?CopyTo@COptimisedMesh@QuadricOptimiserInternals@@UAEXAAVC3DMeshFile@@@Z	?DeleteData@?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@SIXPAX@Z

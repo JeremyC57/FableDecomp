@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?Run_00a75340@Sub@@QAEXXZ	00a75340	00a2e700	respell_batch LF3_MESHVOL_1: every binder of this spelling is respelt (00a2e700)
+delete	?Run_00a754a0@Sub@@QAEXXZ	00a754a0	00a2e730	respell_batch LF3_MESHVOL_1: every binder of this spelling is respelt (00a2e730)
+add	?PeekRoughProportionOfSphereContained@CContainmentVolume@@QBEMABVC3DVector@@M@Z	00a75340	00a2e700	respell_batch LF3_MESHVOL_1: the PDB spelling, bound by 00a2e700
+add	?IsContainingPartOfSphere@CContainmentVolume@@QBE_NABVC3DVector@@M@Z	00a754a0	00a2e730	respell_batch LF3_MESHVOL_1: the PDB spelling, bound by 00a2e730

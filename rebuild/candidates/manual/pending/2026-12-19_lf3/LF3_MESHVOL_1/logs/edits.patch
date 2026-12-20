@@ -1,0 +1,187 @@
+diff --git a/rebuild/include/engine/C3DMeshVolume.h b/rebuild/include/engine/C3DMeshVolume.h
+index d2b8c3b934..e0830dbedd 100644
+--- a/rebuild/include/engine/C3DMeshVolume.h
++++ b/rebuild/include/engine/C3DMeshVolume.h
+@@ -18,6 +18,12 @@ public:
+ #endif
+ #ifdef FABLE_RETAIL_MESH_VOLUME_POINT_PASS33
+     bool IsContainingPoint(const class C3DVector& point) const;
++#endif
++#ifdef FABLE_RETAIL_C3DMESHVOLUME_SPHERETESTS
++    // Opt-in (LF3 link-first, 2026-12-19, rows 0x00A2E700 / 0x00A2E730): Ego_r.pdb + FableWin.pdb public const forwarders to the convex
++    // volume (retail `mov ecx,[ecx+4] ; jmp` into CContainmentVolume 0x00A75340 / 0x00A754A0). Declarations only.
++    float PeekRoughProportionOfSphereContained(const class C3DVector& centre, float radius) const;   // 0x00A2E700
++    bool IsContainingPartOfSphere(const class C3DVector& centre, float radius) const;                // 0x00A2E730
+ #endif
+     const CContainmentVolume* GetConvexVolume() const { return ConvexVolume.Get(); }
+ private:
+diff --git a/rebuild/include/engine/CContainmentVolume.h b/rebuild/include/engine/CContainmentVolume.h
+index 5dd8c25589..b387389b45 100644
+--- a/rebuild/include/engine/CContainmentVolume.h
++++ b/rebuild/include/engine/CContainmentVolume.h
+@@ -17,6 +17,12 @@ public:
+ private:
+     template<class TTest> bool IsContaining(const TTest& test) const;
+ public:
++#endif
++#ifdef FABLE_RETAIL_CCONTAINMENTVOLUME_SPHERETESTS
++    // Opt-in (LF3 link-first, 2026-12-19, callers 0x00A2E700 / 0x00A2E730): Ego_r.pdb + FableWin.pdb public const members at retail
++    // 0x00A75340 / 0x00A754A0 (landed as CContainmentVolume_Methods stand-ins, a later respell). Declarations only.
++    float PeekRoughProportionOfSphereContained(const class C3DVector& centre, float radius) const;   // 0x00A75340
++    bool IsContainingPartOfSphere(const class C3DVector& centre, float radius) const;                // 0x00A754A0
+ #endif
+     CContainmentVolume();
+     virtual ~CContainmentVolume();
+@@ -68,6 +74,13 @@ public:
+     CPlane*                     ContainmentPlanes;           // +0x04
+     unsigned long               Size;                        // +0x08
+     CMovableResourceMemoryPool* MemoryPool;                  // +0x0c
++#ifdef FABLE_RETAIL_CCONTAINMENTVOLUME_SPHERETESTS
++    // Opt-in (LF3 link-first, 2026-12-19): the same two Ego_r.pdb + FableWin.pdb public const members for the generated model
++    // (rows 0x00A75340 / 0x00A754A0 define them). Declarations only.
++public:
++    float PeekRoughProportionOfSphereContained(const class C3DVector& centre, float radius) const;   // 0x00A75340
++    bool IsContainingPartOfSphere(const class C3DVector& centre, float radius) const;                // 0x00A754A0
++#endif
+ #ifdef FABLE_RETAIL_CCONTAINMENTVOLUME_SELFROWS_PL_R1_1
+     // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
+     // row 0x00A755C0: ?Initialise@CContainmentVolume@@QAE_NPBVCPlane@@KPAVCMovableResourceMemoryPool@@@Z
+diff --git a/rebuild/src/compiled/00/a2/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00a2e700.cpp b/rebuild/src/compiled/00/a2/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00a2e700.cpp
+index 6cd8979c31..8571401a3d 100644
+--- a/rebuild/src/compiled/00/a2/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00a2e700.cpp
++++ b/rebuild/src/compiled/00/a2/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00a2e700.cpp
+@@ -1,12 +1,20 @@
+-// Forwarder to a member of the sub-object pointer at this+0x4. VC7.1 tail-calls
+-// Leaf: ?Run@T@@QAEXXZ
+-// a void member->void member forward, so retail is `mov ecx,[ecx+d]; jmp rel32`.
+-#pragma pack(push,1)
+-struct Sub { void Run_00a75340(); };
+-struct T {
+-    char pad[0x4];
+-    Sub* sub;
+-    void Run();
+-};
+-#pragma pack(pop)
+-void T::Run() { this->sub->Run_00a75340(); }
+\ No newline at end of file
++// C3DMeshVolume::PeekRoughProportionOfSphereContained(const C3DVector& centre, float radius) const -- the rough fraction of the sphere inside the convex volume: forwards to ConvexVolume (CCountedPointer<CContainmentVolume> at +4)
++// Leaf: ?PeekRoughProportionOfSphereContained@C3DMeshVolume@@QBEMABVC3DVector@@M@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A2E700, 8 bytes: mov ecx,[ecx+4] ; jmp CContainmentVolume::PeekRoughProportionOfSphereContained (0x00A75340), the arguments left in place.
++// Name (LF3 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ?PeekRoughProportionOfSphereContained@C3DMeshVolume@@QBEMABVC3DVector@@M@Z (public const); the landed caller 0x00A6CA80
++//   (CPhysicsMesh) binds this spelling here. The callee spelling is the PDB's CContainmentVolume::PeekRoughProportionOfSphereContained (its row still defines a
++//   CContainmentVolume_Methods stand-in: group 4, alias-covered). Same shape as the landed twin C3DMeshVolume::IsContainingPoint 0x00A2E710.
++//   Was the shared stand-in ?Run@T@@QAEXXZ (89 rows, a strong duplicate).
++#define FABLE_RETAIL_C3DMESHVOLUME_SPHERETESTS
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCONTAINMENTVOLUME
++#define FABLE_RETAIL_CCONTAINMENTVOLUME_SPHERETESTS
++#include "engine/C3DMeshVolume.h"
++#include "engine/CContainmentVolume.h"
++#include "engine/C3DVector.h"
++
++float C3DMeshVolume::PeekRoughProportionOfSphereContained(const C3DVector& centre, float radius) const
++{
++    return ConvexVolume->PeekRoughProportionOfSphereContained(centre, radius);
++}
+diff --git a/rebuild/src/compiled/00/a2/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00a2e730.cpp b/rebuild/src/compiled/00/a2/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00a2e730.cpp
+index f750a6117b..c8229a273e 100644
+--- a/rebuild/src/compiled/00/a2/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00a2e730.cpp
++++ b/rebuild/src/compiled/00/a2/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00a2e730.cpp
+@@ -1,12 +1,20 @@
+-// Forwarder to a member of the sub-object pointer at this+0x4. VC7.1 tail-calls
+-// Leaf: ?Run@T@@QAEXXZ
+-// a void member->void member forward, so retail is `mov ecx,[ecx+d]; jmp rel32`.
+-#pragma pack(push,1)
+-struct Sub { void Run_00a754a0(); };
+-struct T {
+-    char pad[0x4];
+-    Sub* sub;
+-    void Run();
+-};
+-#pragma pack(pop)
+-void T::Run() { this->sub->Run_00a754a0(); }
+\ No newline at end of file
++// C3DMeshVolume::IsContainingPartOfSphere(const C3DVector& centre, float radius) const -- whether the convex volume contains any part of the sphere: forwards to ConvexVolume (CCountedPointer<CContainmentVolume> at +4)
++// Leaf: ?IsContainingPartOfSphere@C3DMeshVolume@@QBE_NABVC3DVector@@M@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A2E730, 8 bytes: mov ecx,[ecx+4] ; jmp CContainmentVolume::IsContainingPartOfSphere (0x00A754A0), the arguments left in place.
++// Name (LF3 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ?IsContainingPartOfSphere@C3DMeshVolume@@QBE_NABVC3DVector@@M@Z (public const); the landed caller 0x00A6CA20
++//   (CPhysicsMesh) binds this spelling here. The callee spelling is the PDB's CContainmentVolume::IsContainingPartOfSphere (its row still defines a
++//   CContainmentVolume_Methods stand-in: group 4, alias-covered). Same shape as the landed twin C3DMeshVolume::IsContainingPoint 0x00A2E710.
++//   Was the shared stand-in ?Run@T@@QAEXXZ (89 rows, a strong duplicate).
++#define FABLE_RETAIL_C3DMESHVOLUME_SPHERETESTS
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCONTAINMENTVOLUME
++#define FABLE_RETAIL_CCONTAINMENTVOLUME_SPHERETESTS
++#include "engine/C3DMeshVolume.h"
++#include "engine/CContainmentVolume.h"
++#include "engine/C3DVector.h"
++
++bool C3DMeshVolume::IsContainingPartOfSphere(const C3DVector& centre, float radius) const
++{
++    return ConvexVolume->IsContainingPartOfSphere(centre, radius);
++}
+diff --git a/rebuild/src/compiled/00/a7/CContainmentVolume_IsContainingPartOfSphere_00a754a0.cpp b/rebuild/src/compiled/00/a7/CContainmentVolume_IsContainingPartOfSphere_00a754a0.cpp
+index 47cd2c59f7..762b0d46ba 100644
+--- a/rebuild/src/compiled/00/a7/CContainmentVolume_IsContainingPartOfSphere_00a754a0.cpp
++++ b/rebuild/src/compiled/00/a7/CContainmentVolume_IsContainingPartOfSphere_00a754a0.cpp
+@@ -7,10 +7,13 @@
+ // precedes CContainmentVolume::LoadBinary (0x00A754E0) and calls the
+ // IsContaining<CIsContainingPartOfSphere> template on the unchanged `this`; the Ego_r PDB names the method
+ // ?IsContainingPartOfSphere@CContainmentVolume@@QBE_NABVC3DVector@@M@Z.
++// Name (LF3 link-first, 2026-12-19, kit LF3_MESHVOL_1): the row now defines that PDB spelling on the shared header (opt-in
++//   FABLE_RETAIL_CCONTAINMENTVOLUME_SPHERETESTS), the one its caller 0x00A2E730 binds; the template callee keeps its landed binding.
+ // PDB: CIsContainingPartOfSphere = { C3DVector Point; float Radius } (16 bytes). The functor is built in a
+ // 16-byte frame (`sub esp,10h`): the point copied as three dwords through edx/eax, the radius moved as
+ // a dword (a plain float copy needs no FPU), then passed by address; the bool comes back in al
+ // untouched. Same shape as the landed IsContainingPoint (0x00A75430).
++#define FABLE_RETAIL_CCONTAINMENTVOLUME_SPHERETESTS
+ #include "engine/CContainmentVolume.h"
+ 
+ #include "engine/C3DVector.h"
+@@ -23,10 +26,9 @@ class CIsContainingPartOfSphere { public:
+ 
+ struct CContainmentVolume_Methods : CContainmentVolume {
+     bool IsContaining(const CIsContainingPartOfSphere& functor) const;    // IsContaining<CIsContainingPartOfSphere> @ 0x00A757F0
+-    bool IsContainingPartOfSphere(const C3DVector& point, float radius) const;
+ };
+ 
+-bool CContainmentVolume_Methods::IsContainingPartOfSphere(const C3DVector& point, float radius) const
++bool CContainmentVolume::IsContainingPartOfSphere(const C3DVector& point, float radius) const
+ {
+-    return IsContaining(CIsContainingPartOfSphere(point, radius));
++    return static_cast<const CContainmentVolume_Methods*>(this)->IsContaining(CIsContainingPartOfSphere(point, radius));
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a7/CContainmentVolume_PeekRoughProportionOfSphereContained_00a75340.cpp b/rebuild/src/compiled/00/a7/CContainmentVolume_PeekRoughProportionOfSphereContained_00a75340.cpp
+index 31e4d02342..c180192442 100644
+--- a/rebuild/src/compiled/00/a7/CContainmentVolume_PeekRoughProportionOfSphereContained_00a75340.cpp
++++ b/rebuild/src/compiled/00/a7/CContainmentVolume_PeekRoughProportionOfSphereContained_00a75340.cpp
+@@ -3,10 +3,13 @@
+ // Leaf: PeekRoughProportionOfSphereContained
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A75340, 174 bytes (176 with padding),
+ //         `?PeekRoughProportionOfSphereContained@CContainmentVolume@@QBEMABVC3DVector@@M@Z` (FableWin.pdb export list).
++// Name (LF3 link-first, 2026-12-19, kit LF3_MESHVOL_1): the row now defines that PDB spelling on the shared header (opt-in
++//   FABLE_RETAIL_CCONTAINMENTVOLUME_SPHERETESTS), the one its caller 0x00A2E700 binds; was the CContainmentVolume_Methods stand-in.
+ // Float pool: -1e30 @ 0x0129DCA4 (start of the running maximum), 0.5 @ 0x0122F59C, 0.0 @ 0x0122DEDC, 1.0 @ 0x0122DED8.
+ // Shape: for each 16-byte CPlane { C3DVector Normal; float Distance } the outside distance is
+ // -(Y*Y + Z*Z + X*X - Distance) (fchs); any plane the sphere is fully outside of returns 0 early.
+ // The running maximum stays on the FPU stack; its value is spilled into the dead `centre` slot.
++#define FABLE_RETAIL_CCONTAINMENTVOLUME_SPHERETESTS
+ #include "engine/CContainmentVolume.h"
+ 
+ class C3DVector { public:
+@@ -30,11 +33,7 @@ static inline float Clamp01(float value)
+     return value;
+ }
+ 
+-struct CContainmentVolume_Methods : CContainmentVolume {
+-    float PeekRoughProportionOfSphereContained(const C3DVector& centre, float radius) const;
+-};
+-
+-float CContainmentVolume_Methods::PeekRoughProportionOfSphereContained(const C3DVector& centre, float radius) const
++float CContainmentVolume::PeekRoughProportionOfSphereContained(const C3DVector& centre, float radius) const
+ {
+     float maxDistance = -1e30f;
+     for (unsigned long i = 0; i < Size; ++i) {
