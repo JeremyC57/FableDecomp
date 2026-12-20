@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?Run_0082d000@Sub@@QAEXXZ	0082d000	007ffd40	respell_batch LF5_GATHERPT_1: every binder of this spelling is respelt (007ffd40)
+add	?IsPointInside@CTCGatherPointBuilding@@MBE_NABVC3DVector@@@Z	007ffd40	007ffd40	respell_batch LF5_GATHERPT_1: the PDB spelling, bound by 007ffd40

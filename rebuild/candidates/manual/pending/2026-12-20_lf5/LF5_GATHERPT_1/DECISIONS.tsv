@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+007ffd40	?IsPointInside@CTCGatherPointBuilding@@MBE_NABVC3DVector@@@Z	pdb	Ego_r.pdb 0x007F33D0 + FableWin.pdb 0x02667930 ?IsPointInside@CTCGatherPointBuilding@@MBE_NABVC3DVector@@@Z; retail RTTI vftable of CTCGatherPointBuilding 0x01242264 slot 28 = CTCGatherPointBase's pure IsPointInside slot (retail symbol map CAND for this address names the wrong function)	A
