@@ -1,0 +1,2 @@
+identifier	reason
+PKCContainer_00c17b70	the shared libpk/PKCTRList.h container class spelling (156 landed files); the constructor 0x00C09DE0 takes it as its parameter type, one name per address everywhere; coordinator ruling 2026-12-19: accepted, logged as naming debt

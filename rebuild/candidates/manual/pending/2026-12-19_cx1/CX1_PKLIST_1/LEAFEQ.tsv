@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c098b0	??1T@@QAE@XZ	??1?$PKCTRList@UCListItem@@@@UAE@XZ	??_7T@@6B@	??_7CTypedListBase@@6B@
+00c09e00	?VecDel@T@@QAEPAXI@Z	??_G?$PKCTRList@UCListItem@@@@UAEPAXI@Z	?Dtor_00c098b0@T@@QAEXXZ	??1?$PKCTRList@UCListItem@@@@UAE@XZ
