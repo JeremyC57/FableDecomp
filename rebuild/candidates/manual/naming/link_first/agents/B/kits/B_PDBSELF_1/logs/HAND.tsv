@@ -1,0 +1,6 @@
+owner	old	new	target
+00ae7880	??0?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@ABV01@@Z	??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z	00ad3a10
+00ae7880	?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z	?_M_erase@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@AAEXPAU?$_Rb_tree_node@K@2@@Z	004cf810
+00982450	?PeekTypeList@CThingSearchToolsMethods@@QAEPAUCThingList@@J@Z	?PeekTypeList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@J@Z	0049c780
+00982450	??RCThingFilter_AICreatureHasProperty@@QBE_NABVCThing@@@Z	??RCThingFilter_AICreatureHasProperty@@QBE_NABVCThingAICreature@@@Z	006a75d0
+00941fc0	??0CIsVeryCloseMotionlessCreature@@QAE@AAVCThingAICreature@@@Z	??0CIsVeryCloseMotionlessCreature@@QAE@AAVCThingAICreature@@@Z	-

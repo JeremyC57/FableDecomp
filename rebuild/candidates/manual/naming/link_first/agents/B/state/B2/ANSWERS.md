@@ -68,3 +68,15 @@ source. Precedent: 0x00593235 ?clear@?$_Rb_tree@... carries `one-source:caller-b
 Add DESCRIPTIVE.tsv (basis `one-source:caller-binding`, note naming the binders and STLport 4.6 _deque.c) and set EXPECTED_MOVES to
 whatever the tracker then computes (agree_descriptive, as in B_RTREECLEAR_2). Everything else stands (the two copy rows' _Construct
 opt-in, PK_DEBT.tsv). Same rule for the template members of B_TPLHOME-style kits whenever the spelling is not in a PDB set.
+
+## R-B2-3 answer (main, 2026-12-20)
+1. First prove the access error with a minimal TU on the lane compiler (RTM 13.10.3077, the row's flags). C++03 [temp.explicit]
+   says the usual access rules do not apply to names in an explicit instantiation, so VC7.1 may accept it as is. If it compiles,
+   use no header change at all. Put the compile result (pass, or the exact C2248 line) in the kit README.
+2. If C2248 is real, take option (a): one guarded, default-off, add-only opt-in per class, modelled exactly on the
+   FABLE_RETAIL_CDEFINITIONMANAGER_CINSTANTIATEDEFINFO_DECL precedent. The macro is defined only in the row's TU. It only
+   re-exposes the nested class name; no member, layout or other access changes. Gate 4b must show every includer unchanged.
+   The README states that access has no effect on these mangled names, and the row's OBJEQ/LEAFEQ proves it. Not (b): a friend
+   line names a made-up function in a retail class.
+3. The kit README gets a "Header opt-in" note listing the macro and the header line, so A sees it before landing.
+   Never guess a template T: the pair element types must come from the binder's bound spelling.

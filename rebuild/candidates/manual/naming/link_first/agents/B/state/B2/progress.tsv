@@ -75,3 +75,71 @@ addr	status	kit_or_reason
 00af6690	defer	CComponentInstance::operator= on engine/CComponentInstance.h (address-of helper) RELOCATION_MATCH, but emits an unreferenced NEQ ReleaseData<CPSCBase> copy (0x00AF5E10): needs the PK_DEBT route (src k31/src/c2.cpp)
 00ae5d80	skip	self already defines the vector copy ctor pick-any IDENTICAL; the remaining binders spell CArray<C3DVertexBlend2> copy ctor (ICF fold, one address two names)
 00913d60	kit	B_DEQUEAUX_1 (split_unknown)
+00913d60	kit	B_DEQUEAUX_2 (replaces _1; descriptive line)
+00913d60	kit	B_DEQUEAUX_2 (replaces _1; descriptive line)
+0091f680	kit	B_STDFIND_1
+0091ffe0	kit	B_STDFIND_1
+00a7d0e0	kit	B_STDFIND_1
+00b389d0	kit	B_STDFIND_1
+00990430	defer	erase(iterator) needs CThreadedFileManager::CFileObject (private nested) named in an explicit instantiation: VC7.1 C2248; needs a header access opt-in; R-B2-3
+00a038c0	defer	push_back calls _M_insert_overflow 0x00A03780 whose self is still CUnprovenElement: do both together (callee pair)
+00be0bf0	defer	insert_unique over private nested CEngineStaticMapFileBlockManager::CFileBlock: C2248 in explicit instantiation; R-B2-3
+00bee5d0	kit	B_STDTPL_1
+009b70d0	kit	B_STDTPL_1
+00bd9110	kit	B_STDTPL_1
+00ad0a30	kit	B_STDTPL_1
+009e47e0	kit	B_STDTPL_1
+00ad1700	defer	__uninitialized_fill_n<COptimisedBone*> needs /Gr (binder TU /Gr; header path emits YA without it): flag route
+00ad75f0	defer	same /Gr shape as 00ad1700
+00be0bf0	defer	R-B2-3 opt-in works, but caller 0x00BE06B0 own insert_unique copy is 194 v 180 retail (NEQ at HEAD): needs caller-side recipe
+00990430	kit	B_TREEERASE_1 (R-B2-3 opt-in)
+00a7dcc0	kit	B_VMAPBOUND_1
+00a7df60	skip	binder 0x00A78800 spells CVectorMap<_K,bool>::LowerBound, self <_K,CANavQuadTreeNode*>: ICF fold
+00ad1700	defer	/Gr
+00b2efb0	defer	header __destroy_aux under caller 0x00B2D330 opt-ins RELOCATION_MATCH + 9/9 IDENTICAL, but object emits pick-any UnInitialise/Release copies whose homes are NODUPLICATES (gate 6b LNK2005) and ??_GCGraphicFrame NEQ; DTOR_FORCEINLINE makes copies differ from the caller: needs CGraphicFrame header work
+00a311b0	kit	B_STDAUX_1 (k50)
+00adcc80	kit	B_STDAUX_1 (k50)
+00a95c00	kit	B_STDAUX_1 (k50)
+00b6c4c0	kit	B_STDAUX_1 (k50)
+00bee420	defer	header __push_heap (DECAL_HEAP, /Gr) DIFFER 185v179 (verbatim STLport keeps top in ebp); needs a header explicit-specialization body with the row's register shape
+00a11210	defer	self MATCH on headers, but binder 0x00A13650 (local namespace std model) emits a DIFFERENT __uninitialized_copy<CPlane*> copy: binder port first
+009efa50	defer	self RELOCATION_MATCH, 19/19 IDENTICAL with 0x009EBDD0, but 0x009EFDF0's ??_7CGenericVar / ??_GCGenericVar copies differ from the self's: check which matches retail first
+00ab2c20	defer	matches on headers only with /Gr (binder 0x00AB2160 TU /Gr; HEAD catalog has none): CATALOG_EDITS flag route (hand kit)
+00ad54f0	defer	matches on headers only with /Gr (binder 0x00ACDB80 /Gr): CATALOG_EDITS flag route (hand kit)
+00a65e70	defer	binders 0x00A662A0/0x00A66450 define same-TU strong UnlinkChunk/PrependChunk on a local FixedSizeAllocator; three competing descriptive names; binder ports
+00a65ec0	defer	same as 00a65e70
+00ab2c20	kit	B_STDAUX_2 (k51; FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL instead of /Gr)
+00ad1700	kit	B_STDAUX_2 (k51; FABLE_STLP_OUTOFLINE_UNINIT_FILL_N instead of /Gr)
+00ad75f0	defer	uninit_copy<COptimisedSubMesh*> with OUTOFLINE_UNINIT_COPY DIFFER 212v235: element copy (CArray dtor) needs /Gr TU inlining
+009efa50	defer	works (gv4: PROCESS_COMMAND_LINE_PASS29 opt-in, 19/19 IDENTICAL to 0x009EBDD0, ??_G EQ) but needs 009ee0a0 + 009ee100 respelt with it; 009ee100 is in CX1_owned pause file
+009e6600	defer	header __copy RELOCATION_MATCH, 3 PAU binders IDENTICAL (k52 built), but binder 0x009E73F0 spells the const-first instance __copy<const pair*,pair*> at the same address: build predicts 0 moves (address stays split); decide which binder spelling is right first
+00a7d050	defer	header __find MATCH, IDENTICAL to 0x00A780B0 (k52 built), but binder 0x00A76A80 spells a local non-std ?find@@YI...: 0 moves; port 0x00A76A80 too
+009d4010	defer	self already V (PDB class) spelling; binder 0x009CE5E0 spells struct CRuntimeData (header default branch); FABLE_RETAIL_CBANKFILE_CRUNTIMEDATA_CTOR keeps it RELOCATION_MATCH (same NEQ set) but its resize copy then differs from the self's in a relocation (_M_fill_insert vs insert callee): resolve which callee retail binds
+00b96920	defer	destroy_aux<CCountedPointer<CEngineSceneGrid>*> on headers RELOCATION_MATCH; 4th binder 0x00B97CB0 spells CUnprovenPointee: needs that binder's pointee named too
+00a8db30	defer	destroy_aux<CCountedPointer<C3DBone2>*>: try FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL (binder /Gr, DIFFER 74v76 = the YA/YI shape); 2nd binder 0x00A8DDC0 spells CUnprovenPointee
+00a97f70	kit	B_FILLINSERT_1 (k60)
+00a985a0	kit	B_FILLINSERT_1 (binder port)
+00a95820	kit	B_FILLINSERT_1
+00a7fba0	kit	B_NAVSORT_1 (k61)
+00a7fcb0	kit	B_NAVSORT_1 (k61)
+00a828c0	kit	B_NAVSORT_1 (k61)
+00a829e0	kit	B_NAVSORT_1 (k61)
+00a80000	kit	B_NAVSORT_1 (k61)
+00a80080	kit	B_NAVSORT_1 (k61)
+00a7f0f0	kit	B_NAVSORT_1 (k61)
+00a7f1a0	kit	B_NAVSORT_1 (k61)
+00a7d6f0	kit	B_NAVSORT_1 (k61)
+00a7d7a0	kit	B_NAVSORT_1 (k61)
+00aa8fc0	kit	B_STDHELP_1 (k62)
+00ab2a80	kit	B_STDHELP_1 (k62)
+00a14ac0	kit	B_STDHELP_1 (k62)
+00a8ddc0	kit	B_BONEVEC_1 (k64)
+00a8db30	kit	B_BONEVEC_1 (k64)
+00a8d580	kit	B_BONEVEC_1 (k64)
+00a8d5c0	kit	B_BONEVEC_1 (k64)
+00ab1070	kit	B_CPTRHELP_1 (k65)
+00a96430	kit	B_CPTRHELP_1 (k65)
+00b82860	kit	B_CPTRHELP_1 (k65)
+00b83580	kit	B_CPTRHELP_1 (k65)
+00b82ec0	kit	B_CPTRHELP_1 (k65)
+00b81e20	kit	B_CPTRHELP_1 (k65)

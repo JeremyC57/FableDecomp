@@ -66,8 +66,47 @@ Port of 0x00A63630 / 0x00A63B30 onto engine/CFontDataBank.h grows past a few row
 So: >= 3 rows edited (00a63630, 00a63b30, 00a63680) + 2-3 header opt-ins (CFontDataBank.h, CBankFile.h, a CCharString model) + up to
 9 local-model rows to screen. Probe kept: fdb/00a63b30.cpp (out-of-line ctor, explicit inline dtor call; RELOCATION_MATCH, no ??0 copies).
 
-## Saved to the repo (main, 2026-12-20 ~13:40Z)
-B1 has stopped (context full). Scratch paths are written as `$S` (the lane root; source the producer env). Collected kits' build trees
-were deleted; $S/p9_b1/kits keeps B_BANKSTATEGDEL_2 and B_RTREEDTOR_2 (both parked). fdb/ holds the 0x00A63B30 rewrite probe
-(RELOCATION_MATCH, no ??0CFontDataBank copies). $INFLIGHT (p7_inflight/B1.txt) now holds only the parked kits' addresses; the full
-list before the handover is $S/p9_b1/B1_inflight_before_handover.txt.
+## B1b (successor) 2026-12-20 from ~13:15Z
+- Work notes: $S/p9_b1b (ns/ = naming_status at b1fa8730e1; g1_rem.tsv = group-1 rows not agree and not in a handed-back kit; mkkit2.py = R-B1-2
+  step-3 best-guess pair kit generator (+ optional clear); mkclr.sh = clear-row probe). Probe dirs rtree/pT..pY.
+- Kits built by B1b: B_RTREEDTOR_16 (0098fd40 triple: 009904f0 ~_Rb_tree, 00990bd0 ~map, 00991280 ~CPendingObjectMap [FableWin PDB] + clear 009900b0;
+  header opt-in CThreadedFileManager.h FABLE_RETAIL_CTHREADEDFILE_PENDINGOBJECTMAP_DTOR_DECL, hdr/CThreadedFileManager.patch),
+  B_RTREEDTOR_17 (009b40f0: 009b6010 / 009b6f80 after ??0map 009b6f40 + clear 009b4d20; CDefPointer RELEASE_SIZE_BODY opt-in),
+  B_RTREEDTOR_18 (00a60a00: 00a61460 / 00a61770, best guess), _19 (00a2dc20: 00a2e1b0 / 00a2e240 best guess + clear 00a2deb0),
+  _20 (00b97580: 00b97d90 / 00b98040 best guess + clear 00b97940). Run sequentially: tools/run_kits.sh shares $W (never two chains at once).
+- Finding: FableWin.pdb DOES hold ??1?$map / ??0?$map spellings for these containers (Dinkumware build, same mangled name); B1's kits 1..15 say
+  "the PDB name sets hold no STL instance names" - inaccurate for ~map (it holds no ??1?$_Rb_tree). B1b kits word it correctly.
+- Held: 00b98350 pair (00b98800 / 00b98890) + clear 00b98590: the inner tree's _M_erase pick-any copy (0x00B97580) in the outer object is NEQ
+  (col 1) under stlport/fable_map.h (probe rtree/pY).
+- 13:35Z: B_RTREEDTOR_16 rebuilt with ~CPendingObjectMap in the DEFDTOR implicit form (anon-namespace class-template harness; first build's
+  strong out-of-line dtor hit 6b S2_CST-2 v 12 landed pick-any copies, e.g. 0x0098E690). Chain c17.log runs 16..20.
+- R-B1-4 asked and answered (ANSWERS: lower = container clear, higher = _Rb_tree::clear, basis style:pair-order). Kits made by
+  $S/p9_b1b/mkclrkit.py: B_RTREECLEAR_3 (009eef90/009ef2e0) _4 (00ad22c0/00ad2e80) _5 (009efa10/009efdb0) _6 (00b964c0/00b96a10)
+  _7 (00ad5e90/00ad6560) _8 (00a61210/00a61400) _9 (bank 009aabe0/009ab640); probes rtree/c*; all RELOCATION_MATCH. To run after c17.
+- Held: 0x009D31B0 (container clear over 0x00579435): grades, but its object's pick-any _Rb_tree::clear copy is NEQ to 0x005795C3 (probe
+  rtree/cZ, MERASE_DECL_ONLY tried). 0x00A21B20/0x00A22060: callee 0x00A21640 needs Option S (R-B1-4: hold).
+- Lead, not done: 0x00A61FB0 split_fixable: binder 0x00A5D620 binds ?GetShaderData@CShaderDataBank (made up); PDB spelling
+  ?GetPixelShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z needs 0x00A5D620 ported onto engine/CShaderResource.h (no Shaders /
+  ShaderRenderManager members there yet) + CShaderDataBank.h SHADERS opt-in.
+
+## B1b update 2026-12-20 ~14:12Z
+- Handed back: B_RTREEDTOR_20, B_RTREECLEAR_3, B_RTREECLEAR_4 (hb.sh checks FILES.tsv non-empty, owners>0). Chain c18 still running CLEAR_5..9.
+- B_RTREEDTOR_19 fix ready (not yet rebuilt; waits for c18): root cause of the empty build = callee 0x00A2DC20's landed self is a wrong
+  2-arg V?$pair spelling over a row-local model; binder 0x00A27350 and descriptive_names.tsv line 454 already carry the full U?$pair STLport
+  spelling. Kit now adds 0x00A2DC20 as X_self respell (src/00a2dc20.cpp = pW pre + explicit _M_erase instantiation, RELOCATION_MATCH);
+  HAND/HAND_ADD new spellings -> U. 00a2dc20 added to INFLIGHT. Rebuild: `tools/run_kits.sh B_RTREEDTOR_19` after c18.
+- Build trees of 16/17/18 deleted (committed).
+- New EXTRA_RULES (8c07e1e7f4) on neighbour order vs a landed caller's ~_Rb_tree binding: my dtor pairs have no landed callers; not affected.
+
+## B1b update 2026-12-20 ~15:05Z (stop point)
+- Handed back since last update: B_RTREECLEAR_5, _6, _7, _8, _9 and the REBUILT B_RTREEDTOR_19 (4 rows incl. callee 0x00A2DC20 respell; witness
+  insert_unique 0x00A2DEF0 per A log 2657). Committed by main: RTREEDTOR_16/17/18, RTREECLEAR_3/4 (build trees deleted).
+- WITHDRAWN by main after the witness check ($S/p9_b1/WITNESS_17_18_20.md): B_RTREEDTOR_17, _18, _20 -- pairs HELD (no positive witness).
+- HELD by main pending A: B_RTREECLEAR_8 and _9 (does rule log 2657 cover clear pairs?). No new clear-pair kits until A answers.
+- STOPPED: step-3 (address-order) destructor pairs are superseded by A rule 1 (log 2657). Any new dtor pair needs a ctor-adjacent twin or an
+  adjacent non-stand-in member of the same _Rb_tree instantiation + no other container over the tree.
+- Pending main's word: A may ask for the same witness check over kits 1-15.
+- hb.sh now copies a non-empty gate OUTSIDE_COPIES*.txt into the kit logs/ and refuses unless README names OUTSIDE_COPIES (main 14:2xZ rule).
+- Remaining group 1: unchanged holds (00b98350 pair + clear 00b98590 inner _M_erase NEQ; 009d31b0 clear NEQ vs 0x005795C3; Option S pair
+  00a21b20/00a22060; CSB / CIVCountedPointeeBase ??_G; ??_GCMovableResource pair; Get@T anon-namespace; FONTBANK / BANKSTATEGDEL_2 / RTREEDTOR_2
+  parked; GetPixelShader 0x00A61FB0 needs CShaderResource.h members). Rest of g1_rem.tsv = dtor/clear pairs now blocked by the rules above.

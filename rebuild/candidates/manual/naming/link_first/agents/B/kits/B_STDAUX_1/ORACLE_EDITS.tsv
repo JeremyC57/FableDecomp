@@ -1,0 +1,3 @@
+address	field	old	new
+00a311b0	name	_global::Copy_SElement56_00a311b0	std::__copy
+00a95c00	name	_global::Move_CountedPointer_00a95c00	std::__copy

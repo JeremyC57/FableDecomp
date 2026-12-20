@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+add	00a7dcc0	?UpperBound@?$CVectorMap@_KPAVCANavQuadTreeNode@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@@QAEPAU?$pair@_KPAVCANavQuadTreeNode@@@std@@AB_K@Z	one-source:caller-binding	non-const CVectorMap::UpperBound (engine/CVectorMap.h) for CVectorMap<unsigned __int64, CANavQuadTreeNode*>, std::pair element, spelt as its binder CNavQuadTree::SetSwitchableNodesAsBlocked 0x00A79240 binds it (reloc_bindings); in no PDB name set (egor / fablewin / egod_carved)

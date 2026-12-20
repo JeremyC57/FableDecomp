@@ -1,0 +1,228 @@
+diff --git a/rebuild/src/compiled/00/a9/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00a95820.cpp b/rebuild/src/compiled/00/a9/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00a95820.cpp
+index 05e18f7bb6..2618051656 100644
+--- a/rebuild/src/compiled/00/a9/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00a95820.cpp
++++ b/rebuild/src/compiled/00/a9/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00a95820.cpp
+@@ -1,11 +1,20 @@
+-// _Uninit_copy<pair<u64-ish 8B stride, refcounted 2nd dword>>. __fastcall first=ecx,last=edx,
+-// dest+tag on stack (ret 8). base /O2 /Oy (no pragma). family len50 x31 (template 004477c0).
+-struct Elem { void* a; long* b; };
+-struct Tag {};
+-Elem* __fastcall Uninit_copy(Elem* first, Elem* last, Elem* dest, Tag t) {
+-    while (first != last) {
+-        if (dest) { dest->a=first->a; long* p=first->b; dest->b=p; if(p) ++*p; }
+-        ++first; ++dest;
+-    }
+-    return dest;
+-}
+\ No newline at end of file
++// std::__uninitialized_copy(CCountedPointer<C3DGroup2>* first, last, result, const __false_type&) -- STLport non-POD uninitialized copy of a group-pointer range: copy-constructs each element in place (bumping its count block), returns the advanced result
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A95820, __fastcall (first in ecx, last in edx, result and the tag pushed, `ret 8`).
++// Leaf: ??$__uninitialized_copy@PAV?$CCountedPointer@VC3DGroup2@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DGroup2@@@@PAV1@00ABU__false_type@0@@Z
++// Identity: STLport 4.6 _uninitialized.h __uninitialized_copy for CCountedPointer<C3DGroup2> (N3DPrimitive::CDeviceIndependent::Groups'
++//   element, Ego_r.pdb). Its callers vector::_M_fill_insert 0x00A97F70 and vector::_M_insert_overflow 0x00A97CE0 bind this spelling,
++//   and 0x00A90D60 emits the same pick-any COMDAT.
++// Port (B_FILLINSERT_1): the row-local `Uninit_copy(Elem*, Elem*, Elem*, Tag)` stand-in (a global name shared with several other rows)
++//   is gone; engine/CCountedPointer.h + stlport/fable_containers.h under the callers' opt-ins (UNINIT_COPY_FALSE_FASTCALL_PASS26 gives
++//   the __fastcall form), one explicit instantiation (pick-any; comdat_cmp IDENTICAL to 0x00A97F70's and 0x00A90D60's copies).
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_STLP_VECTOR
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++class C3DGroup2;
++
++template CCountedPointer<C3DGroup2>* FABLE_FASTCALL std::__uninitialized_copy<CCountedPointer<C3DGroup2>*, CCountedPointer<C3DGroup2>*>(
++    CCountedPointer<C3DGroup2>*, CCountedPointer<C3DGroup2>*, CCountedPointer<C3DGroup2>*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/a9/std_vectorInsertRange_00a97f70.cpp b/rebuild/src/compiled/00/a9/std_vectorInsertRange_00a97f70.cpp
+index 5d95ca5c95..41adf7ca22 100644
+--- a/rebuild/src/compiled/00/a9/std_vectorInsertRange_00a97f70.cpp
++++ b/rebuild/src/compiled/00/a9/std_vectorInsertRange_00a97f70.cpp
+@@ -1,66 +1,27 @@
+-// 00a97f70 N00a97f70::vector<Element>::_M_fill_insert (STLport; catalog: vector_InsertRange)
++// std::vector<CCountedPointer<C3DGroup2> >::_M_fill_insert(iterator pos, size_type n, const value_type& x) -- STLport insert of n copies of x at pos: in place through __uninitialized_copy / __copy_backward / fill / __uninitialized_fill_n when capacity allows, else _M_insert_overflow
+ // Flags: /O2 /Oy /W3
+-// Leaf: _M_fill_insert
+-// Layout: counted pointer data/control at0/4 and 8-byte stride; a95890 uses ecx/edx plus one stack input and ret4. Tagged copy helpers remain distinct.
+-#include "fable_compiler.h"
+-#include <new>
+-namespace N00a97f70 {
+-struct __false_type { __false_type() {} }; struct random_access_iterator_tag { random_access_iterator_tag() {} };
+-struct RefBlock { unsigned int Refs; void (__fastcall *Destroy)(void*); void* Data; };
+-struct Base { virtual void v00(); ~Base(); };
+-template<class T> struct Counted {
+- T* Data; RefBlock* Block;
+- FABLE_FORCEINLINE Counted():Data(0),Block(0) {}
+- FABLE_FORCEINLINE Counted(const Counted& o):Data(o.Data),Block(o.Block) {if(Block) ++Block->Refs;}
+- FABLE_FORCEINLINE ~Counted() { Release(); Data=0;Block=0; }
+- FABLE_FORCEINLINE void Release() { RefBlock* block=Block;if(block) {if(--block->Refs==0) {block->Destroy(block->Data); ::operator delete(block);}} }
+- FABLE_FORCEINLINE Counted& operator=(const Counted& o) {T* data=o.Data; RefBlock* block=o.Block; if(Block!=block){Release();Data=data;Block=block;if(block)++block->Refs;}return *this;}
+-};
+-template<class T> struct PolyCounted:Base {
+- T* Data;RefBlock* Block;
+- FABLE_FORCEINLINE PolyCounted():Data(0),Block(0) {}
+- FABLE_FORCEINLINE PolyCounted(const PolyCounted& o):Data(o.Data),Block(o.Block) {if(Block)++Block->Refs;}
+- FABLE_FORCEINLINE ~PolyCounted(){if(Block){--Block->Refs;if(Block->Refs==0){Block->Destroy(Block->Data);::operator delete(Block);}}Data=0;Block=0;}
+- FABLE_FORCEINLINE PolyCounted& operator=(const PolyCounted& o){T* data=o.Data;RefBlock* block=o.Block;if(Block!=block){if(Block){--Block->Refs;if(Block->Refs==0){Block->Destroy(Block->Data);::operator delete(Block);}}Data=data;Block=block;if(block)++block->Refs;}return *this;}
+-};
+-struct String {unsigned int Key; String();String(const String&);~String();String& operator=(const String&);bool FastCompare(const String&) const;};
+-struct WideString {unsigned int Key; WideString();WideString(const WideString&);~WideString();WideString& operator=(const WideString&);};
+-struct Element {Counted<void> P;};
+-FABLE_FORCEINLINE void _Construct(Element* p,const Element& x){if(p)new(p)Element(x);}
+-#pragma auto_inline(off)
+-template<class T> __declspec(noinline) T* __fastcall __uninitialized_copy(T* first,T* last,T* out,const __false_type&) { for(;first!=last;++first,++out) _Construct(out,*first); return out; }
+-template<class T> __declspec(noinline) T* __fastcall __copy_backward(T* first,T* last,T* out,const random_access_iterator_tag&,int*) { for(int n=int(last-first);n>0;--n) *--out=*--last; return out; }
+-template<class T> __declspec(noinline) void __fastcall fill(T* first,T* last,const T& x) { for(;first!=last;++first) *first=x; }
+-template<class T> __declspec(noinline) T* __fastcall __uninitialized_fill_n(T* first,unsigned int n,const T& x) { for(;n>0;--n,++first) _Construct(first,x); return first; }
+-#pragma auto_inline(on)
+-template<class T> FABLE_FORCEINLINE T* __copy_backward_ptrs(T* first,T* last,T* out,const __false_type&) { return __copy_backward(first,last,out,random_access_iterator_tag(),(int*)0); }
+-template<class T> struct vector {
+- T* _M_start; T* _M_finish; T* _M_end_of_storage;
+- void _M_insert_overflow(T* pos,const T& x,const __false_type&,unsigned int n,bool atend=false);
+- void _M_fill_insert(T* pos,unsigned int n,const T& x);
+-};
+-template<class T> void vector<T>::_M_fill_insert(T* pos,unsigned int n,const T& x) {
+- if(n!=0) {
+-  if((unsigned int)(_M_end_of_storage-_M_finish)>=n) {
+-   T x_copy=x;
+-   const unsigned int after=_M_finish-pos;
+-   T* old_finish=_M_finish;
+-   if(after>n) {
+-    __uninitialized_copy(_M_finish-n,_M_finish,_M_finish,__false_type());
+-    _M_finish+=n;
+-    __copy_backward_ptrs(pos,old_finish-n,old_finish,__false_type());
+-    fill(pos,pos+n,x_copy);
+-   } else {
+-    __uninitialized_fill_n(_M_finish,n-after,x_copy);
+-    _M_finish+=n-after;
+-    __uninitialized_copy(pos,old_finish,_M_finish,__false_type());
+-    _M_finish+=after;
+-    fill(pos,old_finish,x_copy);
+-   }
+-  } else _M_insert_overflow(pos,x,__false_type(),n);
+- }
+-}
+-template void vector<Element>::_M_fill_insert(Element*,unsigned int,const Element&);
++// Leaf: ?_M_fill_insert@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DGroup2@@@@IABV3@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A97F70, oracle length 300 bytes, thiscall, `ret 0Ch`.
++// Identity: STLport 4.6 stl/_vector.c _M_fill_insert for CCountedPointer<C3DGroup2> (N3DPrimitive::CDeviceIndependent::Groups' element,
++//   Ego_r.pdb). Callers N3DPrimitive::CDeviceIndependent::RemapBoneIndices 0x00A90D60 (emits the same pick-any COMDAT) and
++//   vector::resize 0x00A985A0 (calls it) bind the protected (IAE) spelling, the access Ego_r / FableWin give _M_fill_insert.
++// Port (B_FILLINSERT_1): the row-local N00a97f70 vector / counted-pointer model is gone; engine/CCountedPointer.h + stlport/fable_containers.h
++//   under the caller 0x00A90D60's STLport opt-ins (GROUP_REMAP_PASS29: protected _M_fill_insert and the __fastcall uninitialized
++//   helpers; the fastcall copy_backward / fill / destroy_aux opt-ins), one explicit instantiation (pick-any; every COMDAT it shares
++//   with 0x00A90D60 comdat_cmp IDENTICAL).
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_FILL_FASTCALL
++#define FABLE_RETAIL_STLP_PASS22_COPY_BACKWARD_FASTCALL
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_STLP_VECTOR
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++class C3DGroup2;
+ 
+-
+-}
+\ No newline at end of file
++template void std::vector<CCountedPointer<C3DGroup2> >::_M_fill_insert(CCountedPointer<C3DGroup2>*, unsigned int, const CCountedPointer<C3DGroup2>&);
+diff --git a/rebuild/src/compiled/00/a9/stdvector_resize_00a985a0.cpp b/rebuild/src/compiled/00/a9/stdvector_resize_00a985a0.cpp
+index 175549feed..e60a13f485 100644
+--- a/rebuild/src/compiled/00/a9/stdvector_resize_00a985a0.cpp
++++ b/rebuild/src/compiled/00/a9/stdvector_resize_00a985a0.cpp
+@@ -1,6 +1,11 @@
+ // std::vector::resize(size_type new_size, const value_type& x) -- (vector<CCountedPointer<C3DGroup2> >) STLport two-argument resize with the range erase inline: shrink by copying the (empty) tail through the out-of-line __copy and destroying [new end, finish) through the out-of-line __destroy_aux, or grow through _M_fill_insert at the end
+ // Leaf: ?resize@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@QAEXIABV?$CCountedPointer@VC3DGroup2@@@@@Z
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
++// Port (B_FILLINSERT_1): the row-local namespace std vector / _Vector_base / allocator model is gone; stlport/fable_containers.h under
++//   the opt-ins of the other _M_fill_insert caller 0x00A90D60 (GROUP_REMAP_PASS29 gives _M_fill_insert its Ego_r / FableWin protected
++//   access, so this row now binds ?_M_fill_insert@...IAEX... = 0x00A97F70 instead of the public QAEX stand-in spelling), with
++//   FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY (the existing declaration-only opt-in: retail calls it out of line). __copy and
++//   __destroy_aux now come from the header bodies as pick-any COMDATs, comdat_cmp IDENTICAL to 0x00A90D60's copies.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A985A0, 88 bytes (+ int3 padding to 96), thiscall, `ret 8`.
+ // Identity (proven): std::vector<CCountedPointer<C3DGroup2> >::resize(size_type, const value_type&); evidence: its __destroy_aux callee 0x00A969D0 is catalog-bound as ??$__destroy_aux@PAV?$CCountedPointer@VC3DGroup2@@@@...; Ego_r.pdb / FableWin.pdb name the one-argument ?resize@?$vector@V?$CCountedPointer@VC3DGroup2@@@@... (the two-argument resize is this out-of-line COMDAT)
+ // Label: the manifest's "resize" is propagated (family J022: six resize bodies over 4/8-byte non-trivial elements;
+@@ -12,62 +17,19 @@
+ //   with erase = `pointer __i = __copy_ptrs(__last, _M_finish, __first, _TrivialAss()); _Destroy(__i, _M_finish);
+ //   _M_finish = __i;` and insert(pos, n, x) = _M_fill_insert(pos, n, x); the empty tags are homed in the dead size slot.
+ // Element: CCountedPointer<C3DGroup2>, CDeviceIndependent::Groups' element (Ego_r.pdb).
+-#include <stddef.h>
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_FILL_FASTCALL
++#define FABLE_RETAIL_STLP_PASS22_COPY_BACKWARD_FASTCALL
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
+ #include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
+ class C3DGroup2;
+-namespace std {
+-struct __false_type { __false_type() { } };
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };
+-template <class _Tp> class allocator { public: allocator() { } };
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-template <class _Tp, class _Alloc>
+-class _Vector_base {
+-public:
+-    _Tp* _M_start;                                              // +0x00
+-    _Tp* _M_finish;                                             // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;     // +0x08
+-};
+-template <class _RandomAccessIter, class _OutputIter, class _Distance>
+-_OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last,
+-                              _OutputIter __result, const random_access_iterator_tag&, _Distance*);   // out of line
+-template <class _Tp>
+-inline _Tp* __copy_ptrs(_Tp* __first, _Tp* __last, _Tp* __result, const __false_type&)
+-{
+-    return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+-}
+-template <class _ForwardIterator>
+-void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // out of line
+-template <class _Tp> inline void _Destroy(_Tp* __first, _Tp* __last) { __destroy_aux(__first, __last, __false_type()); }
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class vector : protected _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef _Tp* pointer;
+-    typedef _Tp* iterator;
+-    typedef unsigned int size_type;
+-    typedef __false_type _TrivialAss;
+-    iterator begin() { return this->_M_start; }
+-    iterator end() { return this->_M_finish; }
+-    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+-    iterator erase(iterator __first, iterator __last)
+-    {
+-        pointer __i = __copy_ptrs(__last, this->_M_finish, __first, _TrivialAss());
+-        _Destroy(__i, this->_M_finish);
+-        this->_M_finish = __i;
+-        return __first;
+-    }
+-    void _M_fill_insert(iterator __pos, size_type __n, const _Tp& __x);   // 0x00A97F70
+-    void insert(iterator __pos, size_type __n, const _Tp& __x) { _M_fill_insert(__pos, __n, __x); }
+-    void resize(size_type __new_size, const _Tp& __x)
+-    {
+-        if (__new_size < size())
+-            erase(begin() + __new_size, end());
+-        else
+-            insert(end(), __new_size - size(), __x);
+-    }
+-};
+-}
+-template void std::vector<CCountedPointer<C3DGroup2> >::resize(std::vector<CCountedPointer<C3DGroup2> >::size_type, const CCountedPointer<C3DGroup2>&);
+\ No newline at end of file
++
++template void std::vector<CCountedPointer<C3DGroup2> >::resize(std::vector<CCountedPointer<C3DGroup2> >::size_type, const CCountedPointer<C3DGroup2>&);

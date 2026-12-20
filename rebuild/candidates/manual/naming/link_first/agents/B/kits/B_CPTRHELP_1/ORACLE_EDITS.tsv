@@ -1,0 +1,6 @@
+address	field	old	new
+00ab1070	name	_global::UninitFillN_CPairCountedRef8_00ab1070	std::__uninitialized_fill_n
+00a96430	name	_global::Move_CountedPointer_00a96430	std::__copy
+00b82860	name	_global::UninitFillN_CPairCountedRef8_00b82860	std::__uninitialized_fill_n
+00b83580	name	_global::DestroyRange_CountedPointer_00b83580	std::__destroy_aux
+00b82ec0	name	_global::Move_CountedPointer_00b82ec0	std::__copy

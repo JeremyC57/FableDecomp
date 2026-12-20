@@ -1,0 +1,372 @@
+diff --git a/rebuild/include/engine/CEnginePrimitiveSimulationInfo.h b/rebuild/include/engine/CEnginePrimitiveSimulationInfo.h
+index d7705b2a6d..b7dfbc1fee 100644
+--- a/rebuild/include/engine/CEnginePrimitiveSimulationInfo.h
++++ b/rebuild/include/engine/CEnginePrimitiveSimulationInfo.h
+@@ -12,6 +12,7 @@
+ class CEnginePrimitiveSimulationInfo : public CIVCountedPointeeBase {
+ public:
+     void RunSimulation();                                                // 0x00B80B40
++    void Clear();                                                        // 0x00B81E20
+     CArray<CCountedPointer<CEngineSimulationBase> > Simulations;         // +0x08
+ };
+ #endif
+diff --git a/rebuild/src/compiled/00/a9/global_MoveCountedPointer00a96430_00a96430.cpp b/rebuild/src/compiled/00/a9/global_MoveCountedPointer00a96430_00a96430.cpp
+index 45f5278734..04ea28be50 100644
+--- a/rebuild/src/compiled/00/a9/global_MoveCountedPointer00a96430_00a96430.cpp
++++ b/rebuild/src/compiled/00/a9/global_MoveCountedPointer00a96430_00a96430.cpp
+@@ -1,51 +1,11 @@
+-// _Move<CCountedPointer*> -- copy-assign [first, last) onto dest (count-block release/adopt inlined), return the advanced dest
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A96430, oracle length 115 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ecx ; push ebx ; mov ebx,ecx ; sub edx,ebx ; sar edx,3 ; test edx,edx ; jle Z ; push ebp ; push esi ; mov esi,[dest] ; push edi ; mov [esp+10h],edx ; L: mov edi,[ebx+4] ; mov eax,[esi+4] ; cmp eax,edi ; mov ebp,[ebx] ; je N ; test eax,eax ; je A ; dec dword ptr [eax] ; mov eax,[esi+4] ; cmp dword ptr [eax],0 ; jne A ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[esi+4] ; push eax ; call operator delete ; add esp,4 ; A: test edi,edi ; mov [esi],ebp ; mov [esi+4],edi ; je N ; inc dword ptr [edi] ; N: mov eax,[esp+10h] ; add ebx,8 ; add esi,8 ; dec eax ; mov [esp+10h],eax ; jne L ; mov eax,esi ; ... ret 0Ch ; Z: mov eax,[dest] ; ... ret 0Ch
+-// Retail std::copy back end for CCountedPointer elements (`__fastcall`: first in ecx, last in edx,
+-// dest and two empty tag arguments on the stack, `ret 0Ch`): the signed element count is kept in
+-// a stack local and counted down; each assignment is the inlined CCountedPointer::operator= --
+-// when the count blocks differ, release the destination's block (destroy function @ slot +4
+-// with the object in ecx, flag-tested operator delete @ 0x00BFE9BC at zero), adopt the source's
+-// object and block, and bump its counter. Returns the advanced destination (the untouched dest
+-// for an empty range). One of 12 bodies of this shape.
+-struct SCountBlock {
+-    long m_references;                     // +0
+-    void (__fastcall* m_pfnDestroy)(void*);// +4
+-    void* m_pObject;                       // +8
+-};
++// std::__copy<CCountedPointer<C3DClothPrimitive>*, CCountedPointer<C3DClothPrimitive>*, int> -- STLport 4.6 _algobase.h random-access copy: counted-pointer assignment per element (release the old block, bump the new).
++// Leaf: ??$__copy@PAV?$CCountedPointer@VC3DClothPrimitive@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VC3DClothPrimitive@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A96430, 115 bytes, __fastcall (first ecx, last edx), ret 0Ch. RELOCATION_MATCH. Self respell onto the shared headers (pick-any COMDAT, one explicit instantiation).
++// Identity: spelt as its callers C3DPrimitive2::LoadBinary 0x00A92900 and vector<CCountedPointer<C3DClothPrimitive> >::resize 0x00A98540 bind it
++//   (reloc_bindings); 4 / 4 shared COMDATs IDENTICAL to the 0x00A92900 object (0x00A98540 emits no copy).
++#define FABLE_RETAIL_STLP_VECTOR
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++class C3DClothPrimitive;
+ 
+-struct CCountedPointer {
+-    void* m_pObject;                       // +0
+-    SCountBlock* m_pCount;                 // +4
+-    CCountedPointer& operator=(const CCountedPointer& other)
+-    {
+-        SCountBlock* count = other.m_pCount;   // the source's fields are read first (retail keeps them in edi/ebp across the release)
+-        void* object = other.m_pObject;
+-        if (m_pCount != count) {
+-            if (m_pCount) {
+-                --m_pCount->m_references;
+-                if (m_pCount->m_references == 0) {
+-                    m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                    delete m_pCount;
+-                }
+-            }
+-            m_pObject = object;
+-            m_pCount = count;
+-            if (count)
+-                ++count->m_references;
+-        }
+-        return *this;
+-    }
+-};
+-
+-struct SIteratorTag { SIteratorTag() { } };
+-
+-CCountedPointer* __fastcall Move_CountedPointer_00a96430(CCountedPointer* first, CCountedPointer* last, CCountedPointer* dest, SIteratorTag category, SIteratorTag range)
+-{
+-    for (long count = last - first; 0 < count; --count, ++first, ++dest)
+-        *dest = *first;
+-    return dest;
+-}
+\ No newline at end of file
++template CCountedPointer<C3DClothPrimitive> * FABLE_FASTCALL std::__copy<CCountedPointer<C3DClothPrimitive> *, CCountedPointer<C3DClothPrimitive> *, int>(CCountedPointer<C3DClothPrimitive> *, CCountedPointer<C3DClothPrimitive> *, CCountedPointer<C3DClothPrimitive> *, std::random_access_iterator_tag const &, int *);
+diff --git a/rebuild/src/compiled/00/ab/global_UninitFillNCPairCountedRef800ab1070_00ab1070.cpp b/rebuild/src/compiled/00/ab/global_UninitFillNCPairCountedRef800ab1070_00ab1070.cpp
+index cfd9ed0c81..1f9ccf0225 100644
+--- a/rebuild/src/compiled/00/ab/global_UninitFillNCPairCountedRef800ab1070_00ab1070.cpp
++++ b/rebuild/src/compiled/00/ab/global_UninitFillNCPairCountedRef800ab1070_00ab1070.cpp
+@@ -1,30 +1,12 @@
+-// _Uninit_fill_n<CPairCountedRef8*> -- placement-copy `count` 8-byte {key, counted ref} pairs (count bump inlined)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AB1070, oracle length 46 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test edx,edx ; mov eax,ecx ; jbe E ; push esi ; mov esi,edx ; mov edx,[esp+8] ; L: test eax,eax ; je N ; mov ecx,[edx] ; mov [eax],ecx ; mov ecx,[edx+4] ; test ecx,ecx ; mov [eax+4],ecx ; je N ; inc dword ptr [ecx] ; N: add eax,8 ; dec esi ; jne L ; pop esi ; E: ret 8
+-// Dinkumware `_Uninit_fill_n` (__fastcall: dest in ecx, count in edx, the value and the
+-// allocator on the stack): every slot is copy-constructed in place with placement new (null test
+-// on the slot) from the value, whose second member is an intrusive counted reference (copying
+-// it bumps the count block's first dword); the advanced destination is returned. The element
+-// type is named by its shape. One of
+-// 20 bodies.
+-#include <new>
+-
+-struct SCountBlock { long m_references; };
+-
+-struct CPairCountedRef8 {
+-    unsigned long m_key;
+-    SCountBlock* m_pCount;
+-    CPairCountedRef8(const CPairCountedRef8& other) : m_key(other.m_key), m_pCount(other.m_pCount) { if (m_pCount) ++m_pCount->m_references; }
+-};
+-
+-struct CRetailAllocator { };
+-
+-CPairCountedRef8* __fastcall UninitFillN_CPairCountedRef8_00ab1070(CPairCountedRef8* dest, unsigned long count, const CPairCountedRef8& value, CRetailAllocator allocator)
+-{
+-    for (; 0 < count; --count, ++dest)
+-        new (dest) CPairCountedRef8(value);
+-    return dest;                           // the advanced pointer is returned (retail keeps dest in eax from the start)
+-}
+\ No newline at end of file
++// std::__uninitialized_fill_n<CCountedPointer<C3DAnimFileSequenceChunk>*, unsigned int, CCountedPointer<C3DAnimFileSequenceChunk> > -- STLport 4.6 placement-copy x into n raw slots (count bump inlined).
++// Leaf: ??$__uninitialized_fill_n@PAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@IV1@@std@@YIPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@IABV1@ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AB1070, 46 bytes, __fastcall (first ecx, n edx), ret 8. MATCH; __fastcall through the header's existing FABLE_RETAIL_GROUP_REMAP_PASS29 opt-in (no per-row flag). Self respell onto the shared headers (pick-any COMDAT, one explicit instantiation).
++// Identity: spelt as its caller vector<CCountedPointer<C3DAnimFileSequenceChunk> >::_M_insert_overflow 0x00AB33E0 binds it (reloc_bindings);
++//   4 / 4 shared COMDATs comdat_cmp IDENTICAL to the 0x00AB33E0 object.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++class C3DAnimFileSequenceChunk;
++
++template CCountedPointer<C3DAnimFileSequenceChunk> * FABLE_FASTCALL std::__uninitialized_fill_n<CCountedPointer<C3DAnimFileSequenceChunk> *, unsigned int, CCountedPointer<C3DAnimFileSequenceChunk> >(CCountedPointer<C3DAnimFileSequenceChunk> *, unsigned int, CCountedPointer<C3DAnimFileSequenceChunk> const &, std::__false_type const &);
+diff --git a/rebuild/src/compiled/00/b8/CEnginePrimitiveSimulationInfo_Clear_00b81e20.cpp b/rebuild/src/compiled/00/b8/CEnginePrimitiveSimulationInfo_Clear_00b81e20.cpp
+index c95bc57d87..957c885be0 100644
+--- a/rebuild/src/compiled/00/b8/CEnginePrimitiveSimulationInfo_Clear_00b81e20.cpp
++++ b/rebuild/src/compiled/00/b8/CEnginePrimitiveSimulationInfo_Clear_00b81e20.cpp
+@@ -1,48 +1,22 @@
+-// CEnginePrimitiveSimulationInfo::Clear() -- empties the Simulations array (the VC6-era `erase(begin(), end())`: the empty tail moved onto the first element, every old element destroyed, the end pointer rewritten)
++// CEnginePrimitiveSimulationInfo::Clear() -- empties the Simulations array: STLport 4.6 vector::clear() = erase(begin(), end())
++//   (copy the empty tail onto the first element, destroy every old element, rewrite the finish pointer; no empty-range test).
+ // Leaf: ?Clear@CEnginePrimitiveSimulationInfo@@QAEXXZ
+-// Naming wave 28 (family c697): own row is ?Clear@CEnginePrimitiveSimulationInfo@@QAEXXZ (chunk 697: Ego_r.pdb 0x00A29FB0 /
+-//   FableWin.pdb 0x02D7CC40; Ego_r donor order ctor -> Clear = retail ctor 0x00B81E00 -> 0x00B81E20; the landed caller
+-//   ~CEngineInternalPrimitiveMeshBase already binds it). Was the descriptive ClearSimulations.
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00B81E20, 50 bytes.
+-// Callees: `__fastcall _Move(first, last, dest, tag, bool)` @ 0x00B82EC0 and `__fastcall _Destroy_range(first, last,
+-// allocator tag)` @ 0x00B83580 for CCountedPointer<CEngineSimulationBase> (8-byte elements; both labelled with other
+-// instantiations' names).
+-// Label: "CParticleProgram::ClearGroups" is propagated. The only caller is ~CEngineInternalPrimitiveMeshBase
+-// (0x00BEBC50), which runs it on its SimulationInfo (CIVCountedPointer<CEnginePrimitiveSimulationInfo>, +0x64)
+-// before releasing it; CEnginePrimitiveSimulationInfo is vptr + intrusive count + CArray<CCountedPointer<
+-// CEngineSimulationBase>> Simulations at +8 (PDB), the 12-byte retail array. Leaf named by role.
+-// Shape: VC6 `erase(first, last)` with no empty-range test (GOTCHAS wave 24n); both empty tag temporaries live in
+-// the high byte of the `push ecx` frame slot; last is read before first (that puts first in eax and the tag's
+-// `lea` in edx, as agent 54's CLipSyncDataBank::Close 0x00A42DA0).
+-class CEngineSimulationBase;
+-struct SCountBlock;
+-
+-struct CSimulationPointer {                          // CCountedPointer<CEngineSimulationBase>, 8 bytes
+-    CEngineSimulationBase* Object;
+-    SCountBlock*           Block;
+-};
+-
+-struct SMoveTag { SMoveTag() { } };
+-struct SAllocatorTag { SAllocatorTag() { } };
+-
+-CSimulationPointer* __fastcall Move_00b82ec0(CSimulationPointer* first, CSimulationPointer* last, CSimulationPointer* dest,
+-                                             const SMoveTag& tag, bool overlap);                          // 0x00B82EC0
+-void __fastcall DestroyRange_00b83580(CSimulationPointer* first, CSimulationPointer* last, const SAllocatorTag& allocator);   // 0x00B83580
+-
+-class CEnginePrimitiveSimulationInfo { public:
+-    void*               m_vtable;                    // +0x00
+-    long                m_refCount;                  // +0x04 (CIVCountedPointer intrusive count)
+-    CSimulationPointer* m_simulationsFirst;          // +0x08 Simulations (CArray)
+-    CSimulationPointer* m_simulationsLast;           // +0x0c
+-    CSimulationPointer* m_simulationsEnd;            // +0x10
+-    void Clear();
+-};
++// Naming wave 28 (family c697): ?Clear@CEnginePrimitiveSimulationInfo@@QAEXXZ (Ego_r.pdb 0x00A29FB0 / FableWin.pdb 0x02D7CC40; Ego_r donor
++//   order ctor -> Clear = retail ctor 0x00B81E00 -> 0x00B81E20; the landed caller ~CEngineInternalPrimitiveMeshBase 0x00BEBC50 binds it).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B81E20, 50 bytes. RELOCATION_MATCH.
++// Port (account B link-first, B_CPTRHELP_1): the row-local CSimulationPointer / tag model and its Move_00b82ec0 / DestroyRange_00b83580
++//   stand-in callees replaced by engine/CEnginePrimitiveSimulationInfo.h (Simulations: CArray<CCountedPointer<CEngineSimulationBase> > +0x08,
++//   Ego_r.pdb) + stlport/fable_containers.h. The callees are now the STLport instances the vector's other members bind:
++//   std::__copy<CCountedPointer<CEngineSimulationBase>*, ..., int> 0x00B82EC0 (as resize 0x00B840C0) and
++//   std::__destroy_aux<CCountedPointer<CEngineSimulationBase>*> 0x00B83580 (as _M_insert_overflow 0x00B83C30, ~vector 0x00B83DF0), both
++//   __fastcall (the destroy through the header's existing FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL opt-in). Every shared COMDAT comdat_cmp
++//   IDENTICAL to 0x00B840C0 (5), 0x00B83C30 (6), 0x00B83DF0 (4) and to the 0x00B82EC0 / 0x00B83580 selves (4 / 4).
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR
++#include "engine/CEnginePrimitiveSimulationInfo.h"
++#include "stlport/fable_containers.h"
+ 
+ void CEnginePrimitiveSimulationInfo::Clear()
+ {
+-    CSimulationPointer* last = m_simulationsLast;
+-    CSimulationPointer* first = m_simulationsFirst;
+-    CSimulationPointer* kept = Move_00b82ec0(last, last, first, SMoveTag(), false);
+-    DestroyRange_00b83580(kept, m_simulationsLast, SAllocatorTag());
+-    m_simulationsLast = kept;
+-}
+\ No newline at end of file
++    Simulations.clear();
++}
+diff --git a/rebuild/src/compiled/00/b8/global_DestroyRangeCountedPointer00b83580_00b83580.cpp b/rebuild/src/compiled/00/b8/global_DestroyRangeCountedPointer00b83580_00b83580.cpp
+index 1e6c6de062..efdfb51c86 100644
+--- a/rebuild/src/compiled/00/b8/global_DestroyRangeCountedPointer00b83580_00b83580.cpp
++++ b/rebuild/src/compiled/00/b8/global_DestroyRangeCountedPointer00b83580_00b83580.cpp
+@@ -1,41 +1,12 @@
+-// _Destroy_range<CCountedPointer*> -- run the inlined CCountedPointer destructor on [first, last)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B83580, oracle length 76 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; push edi ; mov edi,edx ; mov esi,ecx ; cmp esi,edi ; je E ; L: mov eax,[esi+4] ; test eax,eax ; je N ; dec dword ptr [eax] ; mov eax,[esi+4] ; cmp dword ptr [eax],0 ; jne N ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[esi+4] ; push eax ; call operator delete ; add esp,4 ; N: mov dword ptr [esi],0 ; mov dword ptr [esi+4],0 ; add esi,8 ; cmp esi,edi ; jne L ; E: pop edi ; pop esi ; ret 4
+-// Dinkumware `_Destroy_range` (`__fastcall`: first in ecx, last in edx, the by-value allocator
+-// on the stack) for CCountedPointer elements {object, count block}: each element's destructor is
+-// inlined -- decrement the block's count, at zero call its destroy function (slot +4, object in
+-// ecx) and delete the block through the flag-tested operator delete @ 0x00BFE9BC, then null
+-// both fields. One of 14 bodies of this shape.
+-struct SCountBlock {
+-    long m_references;                     // +0
+-    void (__fastcall* m_pfnDestroy)(void*);// +4
+-    void* m_pObject;                       // +8
+-};
++// std::__destroy_aux<CCountedPointer<CEngineSimulationBase>*> -- STLport 4.6 _Destroy over [first, last), each CCountedPointer destructor inlined (release the count block, null both words).
++// Leaf: ??$__destroy_aux@PAV?$CCountedPointer@VCEngineSimulationBase@@@@@std@@YIXPAV?$CCountedPointer@VCEngineSimulationBase@@@@0ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B83580, 76 bytes, __fastcall (first ecx, last edx), ret 4. RELOCATION_MATCH; __fastcall through the header's existing FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL opt-in (no per-row flag). Self respell onto the shared headers (pick-any COMDAT, one explicit instantiation).
++// Identity: spelt as its callers vector<CCountedPointer<CEngineSimulationBase> >::_M_insert_overflow 0x00B83C30, ~vector 0x00B83DF0 and resize
++//   0x00B840C0 bind it (reloc_bindings); 4 / 4 shared COMDATs IDENTICAL to 0x00B83C30 and to 0x00B83DF0 (0x00B840C0 emits no copy).
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++class CEngineSimulationBase;
+ 
+-struct CCountedPointer {
+-    void* m_pObject;                       // +0
+-    SCountBlock* m_pCount;                 // +4
+-    ~CCountedPointer()
+-    {
+-        if (m_pCount) {
+-            --m_pCount->m_references;
+-            if (m_pCount->m_references == 0) {
+-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                delete m_pCount;
+-            }
+-        }
+-        m_pObject = 0;
+-        m_pCount = 0;
+-    }
+-};
+-
+-struct CRetailAllocator { };
+-
+-void __fastcall DestroyRange_CountedPointer_00b83580(CCountedPointer* first, CCountedPointer* last, CRetailAllocator allocator)
+-{
+-    for (; first != last; ++first)
+-        first->~CCountedPointer();
+-}
+\ No newline at end of file
++template void FABLE_FASTCALL std::__destroy_aux<CCountedPointer<CEngineSimulationBase> *>(CCountedPointer<CEngineSimulationBase> *, CCountedPointer<CEngineSimulationBase> *, std::__false_type const &);
+diff --git a/rebuild/src/compiled/00/b8/global_MoveCountedPointer00b82ec0_00b82ec0.cpp b/rebuild/src/compiled/00/b8/global_MoveCountedPointer00b82ec0_00b82ec0.cpp
+index 934b53c1de..75aca5b707 100644
+--- a/rebuild/src/compiled/00/b8/global_MoveCountedPointer00b82ec0_00b82ec0.cpp
++++ b/rebuild/src/compiled/00/b8/global_MoveCountedPointer00b82ec0_00b82ec0.cpp
+@@ -1,51 +1,11 @@
+-// _Move<CCountedPointer*> -- copy-assign [first, last) onto dest (count-block release/adopt inlined), return the advanced dest
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B82EC0, oracle length 115 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ecx ; push ebx ; mov ebx,ecx ; sub edx,ebx ; sar edx,3 ; test edx,edx ; jle Z ; push ebp ; push esi ; mov esi,[dest] ; push edi ; mov [esp+10h],edx ; L: mov edi,[ebx+4] ; mov eax,[esi+4] ; cmp eax,edi ; mov ebp,[ebx] ; je N ; test eax,eax ; je A ; dec dword ptr [eax] ; mov eax,[esi+4] ; cmp dword ptr [eax],0 ; jne A ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[esi+4] ; push eax ; call operator delete ; add esp,4 ; A: test edi,edi ; mov [esi],ebp ; mov [esi+4],edi ; je N ; inc dword ptr [edi] ; N: mov eax,[esp+10h] ; add ebx,8 ; add esi,8 ; dec eax ; mov [esp+10h],eax ; jne L ; mov eax,esi ; ... ret 0Ch ; Z: mov eax,[dest] ; ... ret 0Ch
+-// Retail std::copy back end for CCountedPointer elements (`__fastcall`: first in ecx, last in edx,
+-// dest and two empty tag arguments on the stack, `ret 0Ch`): the signed element count is kept in
+-// a stack local and counted down; each assignment is the inlined CCountedPointer::operator= --
+-// when the count blocks differ, release the destination's block (destroy function @ slot +4
+-// with the object in ecx, flag-tested operator delete @ 0x00BFE9BC at zero), adopt the source's
+-// object and block, and bump its counter. Returns the advanced destination (the untouched dest
+-// for an empty range). One of 12 bodies of this shape.
+-struct SCountBlock {
+-    long m_references;                     // +0
+-    void (__fastcall* m_pfnDestroy)(void*);// +4
+-    void* m_pObject;                       // +8
+-};
++// std::__copy<CCountedPointer<CEngineSimulationBase>*, CCountedPointer<CEngineSimulationBase>*, int> -- STLport 4.6 _algobase.h random-access copy: counted-pointer assignment per element (release the old block, bump the new).
++// Leaf: ??$__copy@PAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B82EC0, 115 bytes, __fastcall (first ecx, last edx), ret 0Ch. RELOCATION_MATCH. Self respell onto the shared headers (pick-any COMDAT, one explicit instantiation).
++// Identity: spelt as its callers vector<CCountedPointer<CEngineSimulationBase> >::resize 0x00B840C0 and (after this kit) CEnginePrimitiveSimulationInfo::Clear
++//   0x00B81E20 bind it (reloc_bindings); 4 / 4 shared COMDATs IDENTICAL to the ported 0x00B81E20 object (0x00B840C0 emits no copy).
++#define FABLE_RETAIL_STLP_VECTOR
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++class CEngineSimulationBase;
+ 
+-struct CCountedPointer {
+-    void* m_pObject;                       // +0
+-    SCountBlock* m_pCount;                 // +4
+-    CCountedPointer& operator=(const CCountedPointer& other)
+-    {
+-        SCountBlock* count = other.m_pCount;   // the source's fields are read first (retail keeps them in edi/ebp across the release)
+-        void* object = other.m_pObject;
+-        if (m_pCount != count) {
+-            if (m_pCount) {
+-                --m_pCount->m_references;
+-                if (m_pCount->m_references == 0) {
+-                    m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                    delete m_pCount;
+-                }
+-            }
+-            m_pObject = object;
+-            m_pCount = count;
+-            if (count)
+-                ++count->m_references;
+-        }
+-        return *this;
+-    }
+-};
+-
+-struct SIteratorTag { SIteratorTag() { } };
+-
+-CCountedPointer* __fastcall Move_CountedPointer_00b82ec0(CCountedPointer* first, CCountedPointer* last, CCountedPointer* dest, SIteratorTag category, SIteratorTag range)
+-{
+-    for (long count = last - first; 0 < count; --count, ++first, ++dest)
+-        *dest = *first;
+-    return dest;
+-}
+\ No newline at end of file
++template CCountedPointer<CEngineSimulationBase> * FABLE_FASTCALL std::__copy<CCountedPointer<CEngineSimulationBase> *, CCountedPointer<CEngineSimulationBase> *, int>(CCountedPointer<CEngineSimulationBase> *, CCountedPointer<CEngineSimulationBase> *, CCountedPointer<CEngineSimulationBase> *, std::random_access_iterator_tag const &, int *);
+diff --git a/rebuild/src/compiled/00/b8/global_UninitFillNCPairCountedRef800b82860_00b82860.cpp b/rebuild/src/compiled/00/b8/global_UninitFillNCPairCountedRef800b82860_00b82860.cpp
+index aaef0a10f3..4692500dd9 100644
+--- a/rebuild/src/compiled/00/b8/global_UninitFillNCPairCountedRef800b82860_00b82860.cpp
++++ b/rebuild/src/compiled/00/b8/global_UninitFillNCPairCountedRef800b82860_00b82860.cpp
+@@ -1,30 +1,12 @@
+-// _Uninit_fill_n<CPairCountedRef8*> -- placement-copy `count` 8-byte {key, counted ref} pairs (count bump inlined)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B82860, oracle length 46 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test edx,edx ; mov eax,ecx ; jbe E ; push esi ; mov esi,edx ; mov edx,[esp+8] ; L: test eax,eax ; je N ; mov ecx,[edx] ; mov [eax],ecx ; mov ecx,[edx+4] ; test ecx,ecx ; mov [eax+4],ecx ; je N ; inc dword ptr [ecx] ; N: add eax,8 ; dec esi ; jne L ; pop esi ; E: ret 8
+-// Dinkumware `_Uninit_fill_n` (__fastcall: dest in ecx, count in edx, the value and the
+-// allocator on the stack): every slot is copy-constructed in place with placement new (null test
+-// on the slot) from the value, whose second member is an intrusive counted reference (copying
+-// it bumps the count block's first dword); the advanced destination is returned. The element
+-// type is named by its shape. One of
+-// 20 bodies.
+-#include <new>
+-
+-struct SCountBlock { long m_references; };
+-
+-struct CPairCountedRef8 {
+-    unsigned long m_key;
+-    SCountBlock* m_pCount;
+-    CPairCountedRef8(const CPairCountedRef8& other) : m_key(other.m_key), m_pCount(other.m_pCount) { if (m_pCount) ++m_pCount->m_references; }
+-};
+-
+-struct CRetailAllocator { };
+-
+-CPairCountedRef8* __fastcall UninitFillN_CPairCountedRef8_00b82860(CPairCountedRef8* dest, unsigned long count, const CPairCountedRef8& value, CRetailAllocator allocator)
+-{
+-    for (; 0 < count; --count, ++dest)
+-        new (dest) CPairCountedRef8(value);
+-    return dest;                           // the advanced pointer is returned (retail keeps dest in eax from the start)
+-}
+\ No newline at end of file
++// std::__uninitialized_fill_n<CCountedPointer<CEngineSimulationBase>*, unsigned int, CCountedPointer<CEngineSimulationBase> > -- STLport 4.6 placement-copy x into n raw slots (count bump inlined).
++// Leaf: ??$__uninitialized_fill_n@PAV?$CCountedPointer@VCEngineSimulationBase@@@@IV1@@std@@YIPAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@IABV1@ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B82860, 46 bytes, __fastcall (first ecx, n edx), ret 8. MATCH; __fastcall through the header's existing FABLE_RETAIL_GROUP_REMAP_PASS29 opt-in (no per-row flag). Self respell onto the shared headers (pick-any COMDAT, one explicit instantiation).
++// Identity: spelt as its caller vector<CCountedPointer<CEngineSimulationBase> >::_M_insert_overflow 0x00B83C30 binds it (reloc_bindings);
++//   4 / 4 shared COMDATs comdat_cmp IDENTICAL to the 0x00B83C30 object.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++class CEngineSimulationBase;
++
++template CCountedPointer<CEngineSimulationBase> * FABLE_FASTCALL std::__uninitialized_fill_n<CCountedPointer<CEngineSimulationBase> *, unsigned int, CCountedPointer<CEngineSimulationBase> >(CCountedPointer<CEngineSimulationBase> *, unsigned int, CCountedPointer<CEngineSimulationBase> const &, std::__false_type const &);

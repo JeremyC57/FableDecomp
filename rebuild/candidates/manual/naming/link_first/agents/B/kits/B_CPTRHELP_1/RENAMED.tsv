@@ -1,0 +1,6 @@
+old_symbol	target
+?Move_CountedPointer_00a96430@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	00a96430
+?UninitFillN_CPairCountedRef8_00ab1070@@YIPAUCPairCountedRef8@@PAU1@KABU1@UCRetailAllocator@@@Z	00ab1070
+?UninitFillN_CPairCountedRef8_00b82860@@YIPAUCPairCountedRef8@@PAU1@KABU1@UCRetailAllocator@@@Z	00b82860
+?Move_CountedPointer_00b82ec0@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	00b82ec0
+?DestroyRange_CountedPointer_00b83580@@YIXPAUCCountedPointer@@0UCRetailAllocator@@@Z	00b83580

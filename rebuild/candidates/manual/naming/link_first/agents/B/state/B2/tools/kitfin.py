@@ -13,7 +13,7 @@ for f in ('KIT.tsv', 'HAND.tsv', 'DECL.tsv'):
 if os.path.exists(src + '/edits.patch'): shutil.copy(src + '/edits.patch', out + '/logs/edits.patch')
 if os.path.exists(src + '/MOVES.tsv'): shutil.copy(src + '/MOVES.tsv', out + '/EXPECTED_MOVES.tsv')
 if os.path.exists(src + '/LEFT_EMPTY'): open(out + '/LEFT.tsv', 'w').write('owner\ttarget\tX\tP\treason\n')
-for f in ('DECISIONS.tsv', 'DESCRIPTIVE.tsv', 'NAME_FIXES.tsv', 'TABLE_CHANGES.tsv', 'NOHOME_BOOK.tsv', 'SELF_SYMBOLS.tsv', 'RENAMED.tsv', 'LABELS.tsv'):
+for f in ('DECISIONS.tsv', 'RESIDUAL_OK.tsv', 'DESCRIPTIVE.tsv', 'NAME_FIXES.tsv', 'TABLE_CHANGES.tsv', 'NOHOME_BOOK.tsv', 'SELF_SYMBOLS.tsv', 'RENAMED.tsv', 'LABELS.tsv'):
     if os.path.exists(os.path.join(src, f)): shutil.copy(os.path.join(src, f), out + '/' + f)
 if os.path.exists(src + '/fix.py'): runpy.run_path(src + '/fix.py', init_globals={'OUT': out})
 base = subprocess.run(['git', '-C', W, 'rev-parse', '--short=10', 'HEAD'], capture_output=True, text=True).stdout.strip()
@@ -25,6 +25,6 @@ for d, _, fs in os.walk(out):
         if os.path.getsize(p) > 400 * 1024: bad.append('BIG ' + p)
         try:
             t = open(p, errors='replace').read()
-            if '/tmp/claude' in t: bad.append('SCRATCH ' + p)
+            if '$S/...' in t: bad.append('SCRATCH ' + p)
         except Exception: pass
 print('kit', out, 'base', base); print('\n'.join(bad) if bad else 'checks OK')

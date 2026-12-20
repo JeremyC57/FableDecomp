@@ -81,3 +81,103 @@ Worktree $W clean at origin/FullDecomp. Parked: 009c6d60 (B_DESTROYAUX_1 hand ki
 B2c stopped (context full). Collected and committed by main: B_TPLHOME_1, B_TPLHOME_2. NOT committed: B_DEQUEAUX_1 -- main sent it
 back for a descriptive line (ANSWERS.md, last section): resend as B_DEQUEAUX_2 from k32 (kept). k31 kept (sources for 009b4a20,
 00af6690). `gate` and `x` deleted. INFLIGHT: 00aedca0 00aedcd0 (PEMITTER), 00913d60 00912840 00912ba0 (DEQUEAUX).
+
+## B2d (from ~14:35Z)
+- B_DEQUEAUX_2 PASS at 4d13a915bc (k32 kept until collected; README_v1.md = _1's README). INFLIGHT unchanged.
+- unk_todo.tsv = unk_bind2.tsv minus progress.tsv addresses (351 lines / 239 addrs); pause.a = union of pause files.
+- ~14:40Z: B_DEQUEAUX_1 superseded by B_DEQUEAUX_2 (DESCRIPTIVE one-source:caller-binding, agree_descriptive), PASS at 4d13a915bc; k32 kept until collected.
+  Rule from main: any std/template spelling not in a PDB name set needs a DESCRIPTIVE line (also for TPLHOME-style kits).
+- B_DEQUEAUX_2 committed by main (8f889cbe23, B2c's build); k32 deleted; INFLIGHT DEQUEAUX addrs cleared.
+- B_STDFIND_1 PASS at c1ff877167 (k40; 4 selves 0091f680 0091ffe0 00a7d0e0 00b389d0, descriptive + ORACLE_EDITS).
+- B_STDTPL_1 PASS at c1ff877167 (k41; +PK_DEBT for the CArray<C3DVector> copy ctor).
+- Method: tools/cand.sh SRC SELF (grade + pa vs binders with their Flags). Candidates: unk_shared.tsv (binders on shared headers).
+  rb.sh OVERWRITES kNN/edits.patch with the current W diff and the build REVERTS failed rows: keep a copy (kNN/src/full.patch) and
+  re-apply before re-running. Failed leafeq usually = a callee renamed: add HAND.tsv `owner old new target` (bind.tsv for target).
+- Held: 00990430, 00be0bf0 (R-B2-3, private nested element), 00a038c0 (needs 00a03780 callee self too).
+- B_TREEERASE_1 PASS at 0da6dfa284 (k42; 00990430, R-B2-3 header opt-in). 00be0bf0 held (caller copy NEQ). Next tried: 00a7dcc0 CVectorMap::UpperBound MATCH on engine/CVectorMap.h (k42/src/ub.cpp).
+
+## Stop point (B2d, ~15:35Z)
+- Handed back: B_STDFIND_1 (k40), B_STDTPL_1 (k41), B_TREEERASE_1 (k42, REVIEW header opt-in), B_VMAPBOUND_1 (k43, PASS at 0da6dfa284).
+  Build trees k40-k43 kept until collected. INFLIGHT holds their addresses + 00aedca0 00aedcd0 (PEMITTER).
+- Held/deferred this session (progress.tsv): 00be0bf0 (caller 0x00BE06B0 insert_unique copy NEQ 194v180), 00a038c0 (needs callee
+  00a03780 self respell too), 00ad1700 / 00ad75f0 (fastcall templates need /Gr: flag route), 009b2230 (binders local models; nested
+  CDefClassInfo access), 00a7df60 (binder spells CVectorMap<_K,bool>: ICF fold, one address two names).
+- Next: B_PEMITTER_1 once B_PSYSNOACTIVE_2 lands; then more unk_shared.tsv / unk_single.tsv std rows (method: copy the binder's opt-ins,
+  explicit instantiation, tools/cand.sh SRC SELF; descriptive one-source:caller-binding; ORACLE_EDITS for stand-in catalog names;
+  HAND.tsv callee pairs when leafeq fails; PK_DEBT for an NEQ debt copy identical to the caller's). Rows whose binders are local std
+  models (stdvector_* binders with `namespace std`) need binder ports first.
+
+## B2e (from ~15:40Z)
+- B_PEMITTER_1 still waiting: B_PSYSNOACTIVE_2 queued (ab00920c77) but landed_as '-' at ad98352e96.
+- New tools: tools/mkinst.py BINDER SPELLING OUT (binder's #define/#include lines + one explicit instantiation from llvm-undname),
+  tools/scr.sh SELF BINDER SPELLING (grade + pa vs binder); scr/res.tsv = screen of 97 std rows of unk_single (most SRC_FAIL: binder
+  has a local std / template model => binder port first).
+- B_STDAUX_1 (k50): 0x00A311B0, 0x00A95C00, 0x00ADCC80, 0x00B6C4C0 (4 selves, DESCRIPTIVE, ORACLE_EDITS for 2 stand-in catalog names,
+  HAND.tsv map ctor callee pair for 00adcc80). 0x00B2EFB0 dropped (6b strong-definition: header ~CGraphicFrame emits pick-any
+  UnInitialise / Release copies whose homes are NODUPLICATES).
+- Gotchas: gate 3b greps `Class::member` of renamed old spellings across all sources: a `std::__destroy_aux`-shaped old spelling hits
+  hundreds of rows => RESIDUAL_OK.tsv line (kitfin now copies kNN/RESIDUAL_OK.tsv). EXPECTED_MOVES with DESCRIPTIVE lines =
+  agree_descriptive, not the build's agree_std prediction (write kNN/MOVES.tsv). Foreground tool calls time out at 120 s here.
+- B_STDAUX_1 PASS at ad98352e96 (k50; 4 rows). B_STDAUX_2 PASS at ad98352e96 (k51; 0x00AB2C20, 0x00AD1700). Both handed back.
+  INFLIGHT holds their selves (00a311b0 00adcc80 00a95c00 00b6c4c0 00ab2c20 00ad1700) until main collects.
+- Method win: a "/Gr flag route" hold can often use the header's existing fastcall opt-ins instead (FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL,
+  FABLE_STLP_OUTOFLINE_UNINIT_FILL_N / _COPY): no flag change. Fails when the element's inline copy/dtor chain itself differs under /Gr
+  (00ad75f0, 00ad54f0).
+- scr/run2.sh screens unk_bind2 rows outside unk_single/shared (scr/list2.tsv -> scr/res2.tsv).
+
+## Stop point (B2e, ~16:50Z, context nearly full)
+- Handed back (HANDBACK.log): B_STDAUX_1 (k50, 4 rows: 0x00A311B0 0x00A95C00 0x00ADCC80 0x00B6C4C0), B_STDAUX_2 (k51, 2 rows: 0x00AB2C20
+  0x00AD1700), both PASS at ad98352e96. Keep k50 / k51 until collected. INFLIGHT holds their 6 selves + the older uncollected sets.
+- B_PEMITTER_1 still blocked: B_PSYSNOACTIVE_2 queued (ab00920c77), landed_as '-' at ad98352e96. 0x00AEDCA0 / 0x00AEDCD0 stay in INFLIGHT.
+- Built but not handed back: k52 (0x009E6600 + 0x00A7D050, B_STDAUX_3): both prove, but the tracker predicts 0 moves (each address keeps a
+  second binder on another spelling). k52/src/full.patch kept. See progress.tsv for the per-row reason.
+- Next candidates (progress.tsv defer lines with a concrete next step): 0x00A8DB30 (fastcall opt-in trick + name the CUnprovenPointee binder),
+  0x009EFA50 trio (after CX1 releases 0x009EE100), 0x009D4010 (binder 0x009CE5E0 CRuntimeData class key: resolve the resize callee),
+  0x00B96920. Everything else left in unk_single / unk_bind2 has binders on local std / class models: binder ports first.
+
+## B2f (from ~16:45Z)
+- INFLIGHT cleared of the 7 kits main committed (kept 00aedca0 00aedcd0 for PEMITTER; B_PSYSNOACTIVE_2 still landed_as '-' at ad98352e96).
+- B_FILLINSERT_1 PASS at ad98352e96 (k60; REVIEW): self 0x00A97F70 + binder port 0x00A985A0 (local std vector model -> fable_containers.h)
+  + self 0x00A95820 (group 1, callee); 6 moves (clears 0x00A95890 0x00A95E10 0x00A97CE0 0x00A95B00 through HAND callee pairs).
+- B_NAVSORT_1 (k61) in progress: 10 selves of the CVectorMap<u64,bool / CANavQuadTreeNode*> sort chain (__unguarded_partition,
+  __partial_sort, __make_heap, __adjust_heap, __push_heap x2) on fable_containers.h; all MATCH/RELOCATION_MATCH, IDENTICAL to the
+  introsort callers 0x00A83AB0 / 0x00A83BC0 (no binder port needed: their local-model copies are identical). HAND pairs from build.
+- Lesson: rb.sh build REVERTS failed rows in W; keep kNN/src/full.patch and re-apply with an ABSOLUTE path (git -C $W apply /abs/...).
+- Lesson: before respelling a callee-family row, check rows that are agree_std only because the self binds them (e.g. 00a80000
+  __make_heap V spelling): respell them in the same kit or the kit breaks them.
+- Candidates studied, not done:
+  - 0x00BED2A0 / 0x00BEEF90 / 0x00BA9FD0 / 0x00BEF5C0: all bound by 0x00BECBA0 InitialiseCompositeSurfaces (212-line local
+    CCompositeSurfaceMap model + same-TU sort/destroy/insert_overflow/reserve/LowerBound stand-ins). Port onto CVectorMap.h +
+    CEngineInternalPrimitiveMorphInfo.h unblocks 4 selves, but its callee 0x00B2C460 is itself on a stand-in name
+    (CEngineSurfaceCompositionManager_Methods::AddSurface; PDB says the param is vector<CEngineTextureMorph>): big unit.
+  - CGraphicInfoFrame cluster (0x00A004D0 0x00A00750 0x00A00840 0x00A00A90 0x00A00B20; binders 0x00A00C80 / 0x00A00F50 / 0x00A00ED0):
+    self on headers (STATICBLOCKS_TEXTURE_HELPERS + CIVCOUNTEDPOINTER + UNINIT_COPY_FALSE_FASTCALL_PASS26, rebuild_abi.h first) grades
+    RELOCATION_MATCH and is IDENTICAL to 0x00A00C80, but the emitted ??_GCGraphicInfoFrame@@UAEPAXI@Z calls the member dtor out of line
+    while retail 0x00A009A0 (vtable 0x0129C878 slot 0; its row spells QAE, rtti_conflict) inlines the CIVCountedPointer release, as
+    binder 0x00A00F50's local model does. Needs a header dtor opt-in (CIVCountedPointer inline release) first.
+  - 0x00A95D90 __copy<const CCountedPointer<C3DGroup2>*>: its two binders 0x00A90D60 (CCOUNTEDPOINTER_RELEASEDATA) and 0x00A97690
+    (default) emit different ?ReleaseData COMDATs (HEAD debt); any self choice differs from one. 0x00AA8FC0 / 0x00AB2A80 (same shape,
+    CChunkedFileChunk / C3DAnimFileSequenceChunk): FABLE_RETAIL_CCOUNTEDPOINTER without RELEASEDATA is IDENTICAL to their binders
+    (k62/src/v1 form): next kit B_CPTRCOPY_1 after checking other emitters.
+- (update ~17:45Z) B_NAVSORT_1 PASS (k61, 10 rows, 12 moves). B_STDHELP_1 PASS at 4294e9d769 (k62: 0x00AA8FC0 0x00AB2A80 __copy
+  + 0x00A14AC0 __find; 3 moves; ORACLE_EDITS 3). B_BONEVEC_1 (k64, REVIEW) PASS at 4294e9d769: 0x00A8DDC0 _M_insert_overflow, 0x00A8D580,
+  0x00A8D5C0, 0x00A8DB30 as vector<CCountedPointer<C3DBone2> > (type: InitialiseBones 0x00A8B990 binds 0x00A8DB30 as C3DBone2 +
+  Ego_d vector<CCountedPointer<C3DBone2> >::size); 3 HAND pairs; db30/d5c0 use existing fastcall opt-ins, no per-row flag.
+- HELD: CEngineSceneGrid vector family (0x00B97CB0 0x00B97E90 0x00B95FA0 0x00B96150 0x00B96280 0x00B96760 0x00B96920 0x00B967C0
+  0x00B98170): type provable (0x00B98170 resize binds 0x00B97E90 as vector<CCountedPointer<CEngineSceneGrid> >::_M_fill_insert, which
+  calls 0x00B97CB0 and the helpers; /OPT:NOICF), but 0x00B97CB0 / 0x00B97E90 bind 0x00B95F60 (Uninit_copy), which is in
+  CX1_owned.txt: respelling them would change a CX1-owned row's binding. Take after CX1 releases 0x00B95F60 (or in CX1's kit).
+- B_PEMITTER_1 still blocked: SHIPPED.tsv B_PSYSNOACTIVE_2 landed_as '-' (queued ab00920c77) at 4294e9d769.
+- B_CPTRHELP_1 (k65, REVIEW: add-only header decl + binder port 0x00B81E20) PASS at 4294e9d769: selves
+  0x00AB1070 0x00A96430 0x00B82860 0x00B83580 0x00B82EC0 (CCountedPointer fill_n / __copy / destroy_aux, existing fastcall opt-ins),
+  binder 0x00B81E20 Clear -> Simulations.clear(). 5 moves.
+- Method that worked (k65): for split_unknown CCountedPointer helpers whose binders carry local models, mkinst fails (no headers);
+  generate the self from the spelling with k65/gen.py (CCountedPointer.h + fable_containers.h + opt-ins), grade, then pa.sh against
+  each binder's HEAD object (try/B_<addr>): IDENTICAL means no binder port is needed. Then check other spellings bound to the same
+  address in bind.tsv (respell_batch predicts no move while one remains).
+- Next candidates (same method, not yet tried): 0x00A6B700 / 0x00A6B340 / 0x00A6B0E0 (CIVCountedPointer<CManagedTextureData>),
+  0x00A957C0 (CIVCountedPointer<CTriangleList>), 0x00B833F0 (needs binder 0x00B83D30), 0x00AF0D80 (two pointee spellings: unresolved).
+- k66 (CIVCountedPointer selves 0x00A6B700 0x00A6B340 0x00A6B0E0 0x00A957C0) started only: header form fails to compile with forward-declared
+  pointees (CIVCountedPointer.h release needs CIVCountedPointeeBase::Release/Delete: include the pointee header, e.g.
+  engine/CManagedTextureData.h, and find the binders' release opt-in). Not in INFLIGHT. 0x00A6B700 also has a second spelling bound by 0x00A6BFC0.
+- B2f stopped here (~18:15Z). W clean at 4294e9d769. INFLIGHT holds the addresses of the 5 passed kits awaiting landing + 00aedca0/00aedcd0 (PEMITTER).

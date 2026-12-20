@@ -1,0 +1,3 @@
+address	field	old	new
+0091f680	name	_global::Find_0091f680	std::__find<const CThingObject* const*,const CThingObject*>
+00a7d0e0	name	_global::Find_00a7d0e0	std::__find<const CANavQuadTreeNode* const*,const CANavQuadTreeNode*>

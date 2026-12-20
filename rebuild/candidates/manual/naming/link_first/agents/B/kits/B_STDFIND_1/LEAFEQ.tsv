@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+0091ffe0	?_M_insert_overflow@?$vector@PAVCUnprovenElement_0091ffe0@@V?$allocator@PAVCUnprovenElement_0091ffe0@@@std@@@std@@IAEXPAPAVCUnprovenElement_0091ffe0@@ABQAV3@ABU__true_type@2@I_N@Z	?_M_insert_overflow@?$vector@PBVCThingObject@@V?$allocator@PBVCThingObject@@@std@@@std@@IAEXPAPBVCThingObject@@ABQBV3@ABU__true_type@2@I_N@Z
+00b389d0	?_M_insert_overflow@?$vector@PAVCUnprovenElement_00b389d0@@V?$allocator@PAVCUnprovenElement_00b389d0@@@std@@@std@@IAEXPAPAVCUnprovenElement_00b389d0@@ABQAV3@ABU__true_type@2@I_N@Z	?_M_insert_overflow@?$vector@PAVCEngineScene@@V?$allocator@PAVCEngineScene@@@std@@@std@@IAEXPAPAVCEngineScene@@ABQAV3@ABU__true_type@2@I_N@Z

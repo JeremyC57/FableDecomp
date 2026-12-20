@@ -1,0 +1,3 @@
+symbol	reason
+??RCThingFilter_AICreatureHasProperty@@QBE_NABVCThing@@@Z	respell_batch: the text census greps `CThingFilter_AICreatureHasProperty::operator`, which also matches 4 other landed rows and 4 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x006A75D0
+??0COptimisedFace@@QAE@ABU0@@Z	respell_batch: the text census greps `COptimisedFace::COptimisedFace`, which also matches 1 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00AD0100

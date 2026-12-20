@@ -39,3 +39,17 @@ Options: (a) keep 0x00A63630 out of SELF_SYMBOLS (as at HEAD) via POST_BUILD, RE
 (b) hold the kit until the CFontDataBank port (separate unit, not on B_LIST); (c) A/main extend the 6b HEAD-debt rule to a new self
 line whose owner's HEAD object already defined the symbol strongly with the same landed pick-any definer.
 B1 holds B_BANKSTATEGDEL_2 meanwhile (INFLIGHT kept).
+
+## R-B1-4 (B1b, 2026-12-20 ~13:45Z) clear pairs of the CTCCarryable_OnKill family: best guess or hold?
+Eight trees have two byte-identical out-of-line clear bodies over one proven _M_erase (51 bytes each, unreferenced, no binding):
+0x009AABE0 / 0x009AB640 (map<CCharString, CBankFileManager::CBankInfo>, 0x009AA7C0), 0x009EEF90 / 0x009EF2E0 (0x009EECC0), 0x009EFA10 /
+0x009EFDB0 (0x009EF6E0), 0x00A21B20 / 0x00A22060 (0x00A21640, an Option S callee), 0x00A61210 / 0x00A61400 (0x00A60A00), 0x00AD22C0 /
+0x00AD2E80 (0x00AD14E0), 0x00AD5E90 / 0x00AD6560 (0x00AD5240), 0x00B964C0 / 0x00B96A10 (0x00B95EE0); plus 0x009D31B0, a second clear over
+0x00579435 whose first (0x005795C3) landed as ?clear@?$_Rb_tree. Each pair is _Rb_tree::clear and map::clear (STLport map::clear is an
+inline forwarder, so an out-of-line map::clear COMDAT has the tree's body), but nothing orders a pair: no binding, $MAP OPEN, and the
+only bound pair (0x009AACE0 map::clear by 0x00D7C470's binding, 0x009EF320 _Rb_tree::clear) puts map::clear at the LOWER address, against
+the dtor-pair guess, and neighbour order is not used for clears (main). FableWin.pdb names ?clear@?$_Tree (Dinkumware), not STLport's.
+Options: (a) hold the eight pairs (and 0x009D31B0) as a family until a binding appears; (b) best guess per R-B1-2 step 3 with descriptive
+lines, choosing lower = map::clear (the one bound precedent) or lower = _Rb_tree::clear (the dtor-pair convention) - either is a coin
+flip with one data point. Recommendation: (a) hold; the evidence is weaker than for the dtor pairs (no constructor adjacency at all) and
+the one precedent contradicts the convention. 16-17 rows, all unreferenced, so no link item but the group-1 collision depends on them.
