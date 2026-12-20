@@ -1,0 +1,6 @@
+owner	old	new	target
+00a00920	??_GCBankStateBlock@@UAEPAXI@Z	??_GCGraphicBankStateBlock@@UAEPAXI@Z	00a00920
+00a61f70	??_GCBankStateBlock@@UAEPAXI@Z	??_GCShaderBankStateBlock@@UAEPAXI@Z	00a61f70
+00b43b30	??_GCBankStateBlock@@UAEPAXI@Z	??_GCStaticMapBankStateBlock@@UAEPAXI@Z	00b43b30
+00b2d330	?UpdateDiskCacheTexture@CEngineSurfaceCompositionManager@@AAE_NAAVCCompositeSurfaceCache@@K_N@Z	?UpdateDiskCacheTexture@CEngineSurfaceCompositionManager@@AAE_NAAVCCompositeSurfaceCache@@K_N@Z	00b2d330
+00b3ff70	?CreateNewBankMap@CEngineWorldMap@@AAEKABVCCharString@@@Z	?CreateNewBankMap@CEngineWorldMap@@AAEKABVCCharString@@@Z	00b3ff70

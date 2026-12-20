@@ -1,0 +1,6 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00b6d4b0	B2	self	self	hand_port	?DeleteConstantBuffers@CEngineWaterRenderer@@AAEXXZ	00b6d4b0	
+00ac1ee0	B2	callee	binder	hand_port	?Uninitialise@CIndexBuffer@@QAEXXZ	00b6d4b0	
+00a63200	B2	callee	binder	hand_port	?Uninitialise@CVertexBufferWin32@@QAEXXZ	00b6d4b0	
+0099eae0	B2	callee	binder	hand_port	??1CCharString@@QAE@XZ	00564870	
+0099b510	B2	callee	binder	hand_port	??1CWideString@@QAE@XZ	00564870	

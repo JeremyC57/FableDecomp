@@ -1,0 +1,3 @@
+old	new	address	note
+?CShaderRenderManager_SetFogColour@@YIXPAVCShaderRenderManager@@PAXPBUColour@@@Z	?SetCameraPos@CShaderRenderManager@@QAEXABVC3DVector@@@Z	00988320	the self (respell_batch)
+?SetFogColour@CShaderRenderManager@@QAEXABVCRGBFloatColour@@@Z	?SetCameraPos@CShaderRenderManager@@QAEXABVC3DVector@@@Z	00b2fc50	the call / reference to 0x00988320 (respell_batch)

@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+add	??_GCGraphicBankStateBlock@@UAEPAXI@Z	00a00920	00a00920	respell_batch B_BANKSTATEGDEL_1: the PDB spelling, bound by 00a00920
+add	??_GCShaderBankStateBlock@@UAEPAXI@Z	00a61f70	00a61f70	respell_batch B_BANKSTATEGDEL_1: the PDB spelling, bound by 00a61f70
+add	?CreateNewBankMap@CEngineWorldMap@@AAEKABVCCharString@@@Z	00b3ff70	00b3ff70	respell_batch B_BANKSTATEGDEL_1: the PDB spelling, bound by 00b3ff70
+add	??_GCStaticMapBankStateBlock@@UAEPAXI@Z	00b43b30	00b43b30	respell_batch B_BANKSTATEGDEL_1: the PDB spelling, bound by 00b43b30
