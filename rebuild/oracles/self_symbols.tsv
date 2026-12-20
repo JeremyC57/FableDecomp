@@ -12531,7 +12531,7 @@ address	symbol	status	leaf_given
 0085a680	?GetPointType_CTCCameraPointFixedPoint_@@YI_NPAVCTCCameraPointDefinitionBase@@PAXPAPAV1@@Z	MATCH	GetPointType<CTCCameraPointFixedPoint>
 0085a7b0	??_GCEventBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
 0085a7d0	??_GCEventBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
-0085a840	??0CCountedPointer_0085a5a0@@QAE@PAX@Z	RELOCATION_MATCH	??0?$CCountedPointer@
+0085a840	??0?$CCountedPointer@VCCombatActionBase@@@@QAE@PAVCCombatActionBase@@@Z	RELOCATION_MATCH	??0?$CCountedPointer@VCCombatActionBase@@@@QAE@PAVCCombatActionBase@@@Z
 0085a8d0	??1?$CDefPointer@$$CBVCMeleeCombatKnockdownEffects@@@@QAE@XZ	MATCH	??1?$CDefPointer@$$CBVCMeleeCombatKnockdownEffects@@@@QAE@XZ
 0085a960	??$for_each@V?$_List_const_iterator@V?$_List_val@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@V?$allocator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@@std@@VCGetActiveStrikeEventThatIsFirstToFinish@?A0x8c15ceaa@@@std@@YI?AVCGetActiveStrikeEventThatIsFirstToFinish@?A0x8c15ceaa@@V?$_List_const_iterator@V?$_List_val@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@V?$allocator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@@0@0V12@@Z	MATCH	??$for_each@V?$_List_const_iterator@V?$_List_val@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@V?$allocator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@@std@@VCGetActiveStrikeEventThatIsFirstToFinish@?A0x
 0085a9c0	??$for_each@V?$CListIterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@@VCGetActiveStrikeEventThatIsFirstToFinish@@@std@@YI?AVCGetActiveStrikeEventThatIsFirstToFinish@@V?$CListIterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@@0V1@@Z	MATCH	for_each

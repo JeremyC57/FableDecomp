@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 29657 landed candidate objects
+orphan check: symbol cache 29648 hits, 9 compiled ($S/orphan_cache)
+  ??0?$CCountedPointer@VCCombatActionBase@@@@QAE@PAVCCombatActionBase@@@Z: 1 landed objects define or reference it, 1 not cleared

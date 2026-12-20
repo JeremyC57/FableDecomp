@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0085a840   RELOCATION_MATCH PASS   CCountedPointer
+
+WINS: 1
+  0085a840 RELOCATION_MATCH CCountedPointer<CCombatActionBase>::??0?$CCountedPointer@VCCombatActionBase@@@@QAE@PAVCCombatActionBase@@@Z
