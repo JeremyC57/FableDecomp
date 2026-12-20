@@ -615,3 +615,41 @@ Trial: 0x00C098C0 as `template PKCTRKeyedList<CListItem, unsigned long, &CListIt
 - Tools changed by CX1f: finish_cx1.py (funclet Unwind@ oracle names kept), mk_cx1.sh (RESIDUAL_OK.add, LEFT_DROP.in), drive_f1/f2/f3.sh
   (one-shot waiters, all exited). No background job of mine is running.
 - Holds unchanged; NAME_FIXES unchanged (00c3cf40 / 00c44170 / 00c3d8b0 / 00c3d910 lines still open; 00c3d8b0 / 00c3d910 under the slot hold).
+
+## CX1g (Opus, seventh producer) took over 2026-12-20 ~11:15
+- CODAQ_1 landed a073307f7a; CX1.txt pruned. Main rulings (2026-12-20, advisor): CODASLOT_1 withdrawn; order CODASRCHDR_1 -> CODASRC_1;
+  0x00C3CFC0 joins CODASRC_1 as an Option S include row of 0x00C3CF40's unit (one-row grant, not gthin); slots 1/2 inline under a default-off
+  opt-in (Option S include rows too); SetLPFilter / SetEQFilter / Release = LEFT (b) (cap: net new unresolved 2; Release is a swap for the
+  unresolved ?Cleanup@CAIStateGroup_CreatureUseCoverBase); vtgate2 must check all 9 slots (vtnortti + VT_ACCEPT).
+- CX1_CODASRCHDR_1 GATES_PASS 42010bb3b1 (145 includers 0 differ), landed 847c5a640f: CCodaSource.h INLINE_DTOR + INLINE_QUERIES,
+  CCodaBufferQueue.h CTOR. IsCreated text `(bool)(m_ffCaps!=(unsigned int)-1)`: SDK debug build CODAApiDbg.lib shows the same (main accepted).
+- CX1_CODASRC_1 (kits/CX1_CODASRC_1): 6 rows (00c3cf40 dtor home kit 3 of 3, 00c42d60 ctor, 00c44250 ??0CCodaBufferQueue, Option S rows 00c3cfa0
+  Is3D / 00c3cfb0 IsCreated / 00c3cfc0 ??_G), funclets 01214f80/88, 012152f0 X_self (no text). CATALOG_EDITS.in (/EHsc on the 3 Option S rows),
+  OPTION_S.in, TABLE_ADD (SetLPFilter / SetEQFilter adds; delete of the funclet-witnessed ??1CAIStateGroupBase_00c3cf40), RESIDUAL_OK.add,
+  LEFT_ADD (3 lines), VT_ACCEPT + logs/vt_*.expected + vtnortti logs. Ctor binders 0x00C3D970 / 0x00C44580 still call ??0CIcicleData
+  (pre-existing unresolved, unchanged; their retype = CCoda3DSource / CCoda2DSource ctor ports, owed family) -> tell main.
+- Tools changed (CX1g): mk_cx1.sh (CATALOG_EDITS.in pre-applied to the worktree catalog during respell_batch, assume-unchanged, restored;
+  OPTION_S.in), tools/catedit.py, tools/trye.sh (tryc with /EHsc), tools/objsec.py (object sections + retail compare).
+- Owed after CODASRC_1 (scope note first): slice 1 = 00c43780 / 00c437a0 + helpers 00c43420 / 00c434a0 + binders 00c447a0 / 00c44800 (and
+  00c41880 / 00c44720 / 00c418a0 / 00c44760); slice 2 = 00c44170 + 00c436c0 / 00c3c5f0 (label_trust + vtable lookup first) / 00c4d070.
+  Main wants a count of group 1-3 link items among the 68 CAudioObject rows.
+
+## CX1g resume point (2026-12-20 ~12:15, context nearly full)
+- Landed: CODASRCHDR_1 (847c5a640f), CODASRC_1 (9d457c00c9). GATES_PASS + reported, not landed at hand-back: CX1_CODAFILT_1 (owed slice 1,
+  gated d15f9e4f7e: 10 rows, 8 moves, 4 link items cleared, 0 added; 4b "144 includers, 10 differ (kit rows only: yes)"; vtnortti 0x012B5A88 9/9 OK).
+  CODAFILT_1 rebuild gotcha: build_only's MOVE_ACCEPTED re-adds wrong moves for 00c43420 / 00c434a0 (descriptive `replace` lines): drop them;
+  DESCRIPTIVE_ADD already has the replace + was: form; MOVES_ADD.tsv holds 00c447a0 / 00c44800.
+- In-flight ($S/p7_inflight/CX1.txt): CODAFILT_1's 10 addresses (00c43780 00c437a0 00c43420 00c434a0 00c41880 00c418a0 00c44720 00c44760
+  00c447a0 00c44800). Prune when main says it landed.
+- Next: owed slice 2 (CX1_CODAREL_1, Release 0x00C44170 + 0x00C436C0 SetNotPlaying (SDK 1-byte diff) + 0x00C3C5F0 (DecRefCount? native
+  layout, ruling pending) + 0x00C4D070 (ReleaseVoice, native fork) + binders): scope note sent; wait for main's ruling and a census recount
+  (the cache was being refilled at 12:10). Data aliases 0x0143BB5C / 0x0143BB70 (CODA members?) stay out unless ruled.
+- Main filed the CAudioObject family follow-up (1 group 2, 17 group 4, 50 group 6, from BY_ADDRESS2 snapshot): low priority.
+- After slice 2: the open list (w/open_f.tsv; _Forward CGenericList dtors need EH-parent ports; std families need a plan first).
+- NAME_FIXES.tsv: 00c3cf40 closed by CODASRC_1; 00c43780 / 00c437a0 closed by CODAFILT_1; 00c44170 open (slice 2).
+- Gotchas (CX1g): (1) Option S include rows of an /EHsc parent need CompilerFlags /EHsc in the catalog (CATALOG_EDITS.in; mk_cx1.sh pre-applies it
+  for respell_batch). (2) vtgate2 cannot find no-RTTI GameCODA tables: VT_ACCEPT + logs/vt_<a>.expected (vtgate2 output) + vtnortti logs (run
+  with W=the gate tree so the kit's table lines are visible). (3) A binding-table add for a target whose status does not move stops step 8
+  ("gain a spelling outside EXPECTED_MOVES"); an EXPECTED_MOVES line with no move reads MISSING. (4) The gate leaves wt_cx1 dirty (kit applied);
+  clean with git checkout/clean before fetch+checkout.
+- No background job of mine is running.
