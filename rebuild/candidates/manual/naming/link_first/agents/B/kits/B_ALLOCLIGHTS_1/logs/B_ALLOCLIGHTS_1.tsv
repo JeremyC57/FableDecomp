@@ -1,0 +1,6 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0098c2f0	B3	self	self	hand_port	??$__copy@PAVCLightInfo@CShaderRenderManager@@PAV12@H@std@@YIPAVCLightInfo@CShaderRenderManager@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	0098c2f0	
+0098c2f0	B3	binder	binder	hand_port	??$__copy@PAVCLightInfo@CShaderRenderManager@@PAV12@H@std@@YIPAVCLightInfo@CShaderRenderManager@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	0098b420	
+0098ccc0	B3	binder	binder	hand_port	??0?$vector@VCLightInfo@CShaderRenderManager@@V?$allocator@VCLightInfo@CShaderRenderManager@@@std@@@std@@QAE@I@Z	0098b420	
+0098cf70	B3	binder	binder	hand_port	?erase@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QAEPAVC4DVector@@PAV3@0@Z	0098b420	
+0098d360	B3	binder	binder	hand_port	?_M_fill_insert@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QAEXPAVC4DVector@@IABV3@@Z	0098b420	
