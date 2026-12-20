@@ -1,0 +1,106 @@
+diff --git a/rebuild/src/compiled/00/42/CCountedPointerNUISystemCAction_ShareData_0042943a.cpp b/rebuild/src/compiled/00/42/CCountedPointerNUISystemCAction_ShareData_0042943a.cpp
+index 34379e1d6e..a2d1bb7a83 100644
+--- a/rebuild/src/compiled/00/42/CCountedPointerNUISystemCAction_ShareData_0042943a.cpp
++++ b/rebuild/src/compiled/00/42/CCountedPointerNUISystemCAction_ShareData_0042943a.cpp
+@@ -1,5 +1,15 @@
+-#pragma optimize("s",on)
+-// CCountedPointer<T>::ShareData helper-release variant. factors old-ptr release into ReleaseCur (0x4057a0).
+-// pragma s. family len38 x8 (004190e2).
+-struct CCPtr { void* info; long* p; void ShareData(void* n, long* np); void ReleaseCur_00429230(); };
+-void CCPtr::ShareData(void* n, long* np){ if(this->p!=np){ this->ReleaseCur_00429230(); this->info=n; this->p=np; if(np) ++*np; } }
+\ No newline at end of file
++// CCountedPointer<NUISystem::CMesh>::ShareData(NUISystem::CMesh* data, CCPPointerInfo* info) -- adopt another pointer's share: when the info differs, release the current one (ReleaseData, called), take data and info, add a reference
++// Leaf: ?ShareData@?$CCountedPointer@VCMesh@NUISystem@@@@QAEXPAVCMesh@NUISystem@@PAVCCPPointerInfo@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0042943A, 38 bytes, thiscall `ret 8`; a size-optimised COMDAT that calls ReleaseData 0x00429230.
++// Name (LF11 link-first, 2026-12-20): FableWin.pdb 0x01B2D957 ?ShareData@?$CCountedPointer@VCMesh@NUISystem@@@@QAEXPAVCMesh@NUISystem@@PAVCCPPointerInfo@@@Z (one PDB set); the retail callers bind 0x0042943A under it (census).
++//   Was the shared stand-in ?ShareData@CCPtr@@QAEXPAXPAJ@Z, which four rows defined (0x0042943A, 0x00578C2A, 0x005C053D, 0x005C058F), with its release
++//   helper bound under the placeholder ?ReleaseCur_00429230@CCPtr@@QAEXXZ.
++// Form: an explicit instantiation of the shared engine/CCountedPointer.h ShareData (the header body), pick-any like every other instance;
++//   FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY keeps ReleaseData (its own row 0x00429230) a call, as retail.
++// Inline-budget: `#pragma optimize("s", on)` kept from HEAD (retail's size body: ReleaseData called, not expanded).
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
++namespace NUISystem { class CMesh; }
++#include "engine/CCountedPointer.h"
++
++template void CCountedPointer<NUISystem::CMesh >::ShareData(NUISystem::CMesh* data, CCPPointerInfo* info);
+diff --git a/rebuild/src/compiled/00/57/CCountedPointerNUISystemCAction_ShareData_00578c2a.cpp b/rebuild/src/compiled/00/57/CCountedPointerNUISystemCAction_ShareData_00578c2a.cpp
+index 7050a279a4..0b5d725575 100644
+--- a/rebuild/src/compiled/00/57/CCountedPointerNUISystemCAction_ShareData_00578c2a.cpp
++++ b/rebuild/src/compiled/00/57/CCountedPointerNUISystemCAction_ShareData_00578c2a.cpp
+@@ -1,5 +1,15 @@
+-#pragma optimize("s",on)
+-// CCountedPointer<T>::ShareData helper-release variant. factors old-ptr release into ReleaseCur (0x4057a0).
+-// pragma s. family len38 x8 (004190e2).
+-struct CCPtr { void* info; long* p; void ShareData(void* n, long* np); void ReleaseCur_00578a8d(); };
+-void CCPtr::ShareData(void* n, long* np){ if(this->p!=np){ this->ReleaseCur_00578a8d(); this->info=n; this->p=np; if(np) ++*np; } }
+\ No newline at end of file
++// CCountedPointer<NUISystem::CComponentContainer>::ShareData(NUISystem::CComponentContainer* data, CCPPointerInfo* info) -- adopt another pointer's share: when the info differs, release the current one (ReleaseData, called), take data and info, add a reference
++// Leaf: ?ShareData@?$CCountedPointer@VCComponentContainer@NUISystem@@@@QAEXPAVCComponentContainer@NUISystem@@PAVCCPPointerInfo@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00578C2A, 38 bytes, thiscall `ret 8`; a size-optimised COMDAT that calls ReleaseData 0x00578A8D.
++// Name (LF11 link-first, 2026-12-20): FableWin.pdb 0x023D1537 ?ShareData@?$CCountedPointer@VCComponentContainer@NUISystem@@@@QAEXPAVCComponentContainer@NUISystem@@PAVCCPPointerInfo@@@Z (one PDB set); the retail callers bind 0x00578C2A under it (census).
++//   Was the shared stand-in ?ShareData@CCPtr@@QAEXPAXPAJ@Z, which four rows defined (0x0042943A, 0x00578C2A, 0x005C053D, 0x005C058F), with its release
++//   helper bound under the placeholder ?ReleaseCur_00578a8d@CCPtr@@QAEXXZ.
++// Form: an explicit instantiation of the shared engine/CCountedPointer.h ShareData (the header body), pick-any like every other instance;
++//   FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY keeps ReleaseData (its own row 0x00578A8D) a call, as retail.
++// Inline-budget: `#pragma optimize("s", on)` kept from HEAD (retail's size body: ReleaseData called, not expanded).
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
++namespace NUISystem { class CComponentContainer; }
++#include "engine/CCountedPointer.h"
++
++template void CCountedPointer<NUISystem::CComponentContainer >::ShareData(NUISystem::CComponentContainer* data, CCPPointerInfo* info);
+diff --git a/rebuild/src/compiled/00/5c/CCountedPointerNUISystemCAction_ShareData_005c053d.cpp b/rebuild/src/compiled/00/5c/CCountedPointerNUISystemCAction_ShareData_005c053d.cpp
+index 136a3cc1c5..1d73078204 100644
+--- a/rebuild/src/compiled/00/5c/CCountedPointerNUISystemCAction_ShareData_005c053d.cpp
++++ b/rebuild/src/compiled/00/5c/CCountedPointerNUISystemCAction_ShareData_005c053d.cpp
+@@ -1,5 +1,16 @@
+-#pragma optimize("s",on)
+-// CCountedPointer<T>::ShareData helper-release variant. factors old-ptr release into ReleaseCur (0x4057a0).
+-// pragma s. family len38 x8 (004190e2).
+-struct CCPtr { void* info; long* p; void ShareData(void* n, long* np); void ReleaseCur_005c0511(); };
+-void CCPtr::ShareData(void* n, long* np){ if(this->p!=np){ this->ReleaseCur_005c0511(); this->info=n; this->p=np; if(np) ++*np; } }
+\ No newline at end of file
++// CCountedPointer<std::vector<NInventory::CItem>>::ShareData(std::vector<NInventory::CItem>* data, CCPPointerInfo* info) -- adopt another pointer's share: when the info differs, release the current one (ReleaseData, called), take data and info, add a reference
++// Leaf: ?ShareData@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@QAEXPAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@PAVCCPPointerInfo@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005C053D, 38 bytes, thiscall `ret 8`; a size-optimised COMDAT that calls ReleaseData 0x005C0511.
++// Name (LF11 link-first, 2026-12-20): FableWin.pdb 0x02371227 ?ShareData@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@QAEXPAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@PAVCCPPointerInfo@@@Z (one PDB set); the retail callers bind 0x005C053D under it (census).
++//   Was the shared stand-in ?ShareData@CCPtr@@QAEXPAXPAJ@Z, which four rows defined (0x0042943A, 0x00578C2A, 0x005C053D, 0x005C058F), with its release
++//   helper bound under the placeholder ?ReleaseCur_005c0511@CCPtr@@QAEXXZ.
++// Form: an explicit instantiation of the shared engine/CCountedPointer.h ShareData (the header body), pick-any like every other instance;
++//   FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY keeps ReleaseData (its own row 0x005C0511) a call, as retail.
++// Inline-budget: `#pragma optimize("s", on)` kept from HEAD (retail's size body: ReleaseData called, not expanded).
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
++#include "stlport/fable_containers.h"
++namespace NInventory { class CItem; }
++#include "engine/CCountedPointer.h"
++
++template void CCountedPointer<std::vector<NInventory::CItem> >::ShareData(std::vector<NInventory::CItem>* data, CCPPointerInfo* info);
+diff --git a/rebuild/src/compiled/00/5c/CCountedPointerNUISystemCAction_ShareData_005c058f.cpp b/rebuild/src/compiled/00/5c/CCountedPointerNUISystemCAction_ShareData_005c058f.cpp
+index f43413c880..2ee7b66012 100644
+--- a/rebuild/src/compiled/00/5c/CCountedPointerNUISystemCAction_ShareData_005c058f.cpp
++++ b/rebuild/src/compiled/00/5c/CCountedPointerNUISystemCAction_ShareData_005c058f.cpp
+@@ -1,5 +1,16 @@
+-#pragma optimize("s",on)
+-// CCountedPointer<T>::ShareData helper-release variant. factors old-ptr release into ReleaseCur (0x4057a0).
+-// pragma s. family len38 x8 (004190e2).
+-struct CCPtr { void* info; long* p; void ShareData(void* n, long* np); void ReleaseCur_005c0563(); };
+-void CCPtr::ShareData(void* n, long* np){ if(this->p!=np){ this->ReleaseCur_005c0563(); this->info=n; this->p=np; if(np) ++*np; } }
+\ No newline at end of file
++// CCountedPointer<std::vector<CCharString>>::ShareData(std::vector<CCharString>* data, CCPPointerInfo* info) -- adopt another pointer's share: when the info differs, release the current one (ReleaseData, called), take data and info, add a reference
++// Leaf: ?ShareData@?$CCountedPointer@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@QAEXPAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@PAVCCPPointerInfo@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005C058F, 38 bytes, thiscall `ret 8`; a size-optimised COMDAT that calls ReleaseData 0x005C0563.
++// Name (LF11 link-first, 2026-12-20): FableWin.pdb 0x023714C3 ?ShareData@?$CCountedPointer@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@QAEXPAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@PAVCCPPointerInfo@@@Z (one PDB set); the retail callers bind 0x005C058F under it (census).
++//   Was the shared stand-in ?ShareData@CCPtr@@QAEXPAXPAJ@Z, which four rows defined (0x0042943A, 0x00578C2A, 0x005C053D, 0x005C058F), with its release
++//   helper bound under the placeholder ?ReleaseCur_005c0563@CCPtr@@QAEXXZ.
++// Form: an explicit instantiation of the shared engine/CCountedPointer.h ShareData (the header body), pick-any like every other instance;
++//   FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY keeps ReleaseData (its own row 0x005C0563) a call, as retail.
++// Inline-budget: `#pragma optimize("s", on)` kept from HEAD (retail's size body: ReleaseData called, not expanded).
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
++#include "stlport/fable_containers.h"
++class CCharString;
++#include "engine/CCountedPointer.h"
++
++template void CCountedPointer<std::vector<CCharString> >::ShareData(std::vector<CCharString>* data, CCPPointerInfo* info);

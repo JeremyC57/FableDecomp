@@ -1,0 +1,9 @@
+old	new	address	note
+?ShareData@CCPtr@@QAEXPAXPAJ@Z	?ShareData@?$CCountedPointer@VCMesh@NUISystem@@@@QAEXPAVCMesh@NUISystem@@PAVCCPPointerInfo@@@Z	0042943a	the self (respell_batch)
+?ReleaseCur_00429230@CCPtr@@QAEXXZ	?ReleaseData@?$CCountedPointer@VCMesh@NUISystem@@@@QAEXXZ	0042943a	the call / reference to 0x00429230 (respell_batch)
+?ShareData@CCPtr@@QAEXPAXPAJ@Z	?ShareData@?$CCountedPointer@VCComponentContainer@NUISystem@@@@QAEXPAVCComponentContainer@NUISystem@@PAVCCPPointerInfo@@@Z	00578c2a	the self (respell_batch)
+?ReleaseCur_00578a8d@CCPtr@@QAEXXZ	?ReleaseData@?$CCountedPointer@VCComponentContainer@NUISystem@@@@QAEXXZ	00578c2a	the call / reference to 0x00578A8D (respell_batch)
+?ShareData@CCPtr@@QAEXPAXPAJ@Z	?ShareData@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@QAEXPAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@PAVCCPPointerInfo@@@Z	005c053d	the self (respell_batch)
+?ReleaseCur_005c0511@CCPtr@@QAEXXZ	?ReleaseData@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@QAEXXZ	005c053d	the call / reference to 0x005C0511 (respell_batch)
+?ShareData@CCPtr@@QAEXPAXPAJ@Z	?ShareData@?$CCountedPointer@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@QAEXPAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@PAVCCPPointerInfo@@@Z	005c058f	the self (respell_batch)
+?ReleaseCur_005c0563@CCPtr@@QAEXXZ	?ReleaseData@?$CCountedPointer@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@QAEXXZ	005c058f	the call / reference to 0x005C0563 (respell_batch)

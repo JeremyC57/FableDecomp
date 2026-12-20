@@ -1,0 +1,5 @@
+owner	old	new	target
+0042943a	?ReleaseCur_00429230@CCPtr@@QAEXXZ	?ReleaseData@?$CCountedPointer@VCMesh@NUISystem@@@@QAEXXZ	00429230
+00578c2a	?ReleaseCur_00578a8d@CCPtr@@QAEXXZ	?ReleaseData@?$CCountedPointer@VCComponentContainer@NUISystem@@@@QAEXXZ	00578a8d
+005c053d	?ReleaseCur_005c0511@CCPtr@@QAEXXZ	?ReleaseData@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@QAEXXZ	005c0511
+005c058f	?ReleaseCur_005c0563@CCPtr@@QAEXXZ	?ReleaseData@?$CCountedPointer@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@QAEXXZ	005c0563
