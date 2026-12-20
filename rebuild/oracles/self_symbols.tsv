@@ -23271,7 +23271,7 @@ address	symbol	status	leaf_given
 00c3c660	??0CAIStateGroupBase_00c3c660@@QAE@XZ	RELOCATION_MATCH	CAIStateGroupBase_00c3c660
 00c3c6b0	?Setup@CVtable_012b4f74@@QAEJABUSBufferDesc@@@Z	RELOCATION_MATCH	Setup
 00c3c720	?Close@CVtable_012b4f84@@UAEXXZ	RELOCATION_MATCH	?Close@CVtable_012b4f84
-00c3c750	?CreateHardwareBuffer@CSoundBuffer_00c3c750@@QAEJXZ	RELOCATION_MATCH	?CreateHardwareBuffer@CSoundBuffer_00c3c750@@
+00c3c750	?Use@CSalBuffer@@QAEHXZ	RELOCATION_MATCH	?Use@CSalBuffer@@QAEHXZ
 00c3c7a0	?SetupEventNotification@CVtable_012b4f84@@UAEJPBUSBufferDesc_00c3c7a0@@@Z	RELOCATION_MATCH	?SetupEventNotification@CVtable_012b4f84@@
 00c3c810	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	RELOCATION_MATCH	`vector_deleting_destructor'
 00c3c830	??1CCodaObjectBase@@UAE@XZ	RELOCATION_MATCH	??1CCodaObjectBase@@UAE@XZ

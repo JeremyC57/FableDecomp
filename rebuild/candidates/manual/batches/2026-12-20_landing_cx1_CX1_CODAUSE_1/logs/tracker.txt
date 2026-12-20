@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00c3c750	split_unknown	->	agree_descriptive	1	?Use@CSalBuffer@@QAEHXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

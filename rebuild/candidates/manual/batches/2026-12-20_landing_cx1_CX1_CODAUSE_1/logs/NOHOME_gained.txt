@@ -1,0 +1,2 @@
+00c3c750	?IsCreated@CSalOpenALBuffer@@QBE_NXZ	listed: unbooked, unreached
+00c3c750	?IsHwCreated@CSalPlatform@@ABE_NXZ	listed: unbooked, unreached

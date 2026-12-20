@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00c3c750   WARN RELOC_NAME: ?GetDesc@CSalBufferBase@@QBEABU_CBUFFERDESC@@XZ -> 00c3c4a0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+00c3c750   RELOCATION_MATCH PASS   Use
+
+WINS: 1
+  00c3c750 RELOCATION_MATCH CSoundBuffer_00c3c750::?Use@CSalBuffer@@QAEHXZ

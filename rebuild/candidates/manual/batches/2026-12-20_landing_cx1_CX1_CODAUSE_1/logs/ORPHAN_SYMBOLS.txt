@@ -1,0 +1,4 @@
+?Create@CDeviceBuffer_00c3c750@@QAEJPBUSBufferDesc_00c3c750@@@Z	00c4dc40
+?CreateHardwareBuffer@CSoundBuffer_00c3c750@@QAEJXZ	00c3c750
+?GetDesc@CSoundBuffer_00c3c750@@QBEPBUSBufferDesc_00c3c750@@XZ	00c3c4a0
+?g_pAudioDevice_0143bc2c@@3PAUCAudioDevice_00c3c750@@A	0143bc2c
