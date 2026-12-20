@@ -1,0 +1,15 @@
+address	field	old	new
+00c475e0	name	_global::SetMemberConst_00c475e0	PKCTRList<CAmbientTrigger>::~PKCTRList
+00c476f0	name	CVtable_012b7e68::`scalar deleting destructor'	PKCTRList<CAmbientTrigger>::`scalar deleting destructor'
+00c47620	name	sub_00c47620	PKCTRList<CAmbientTrigger>::MorphToArray
+00c47630	name	sub_00c47630	PKCTRList<CAmbientTrigger>::MorphToTree
+00c47640	name	CVtable_012b7e68::vfunc_7	PKCTRList<CAmbientTrigger>::Find
+00c47660	name	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	PKCTRList<CAmbientTrigger>::Remove
+00c47680	name	CVtable_012b7e68::vfunc_9	PKCTRList<CAmbientTrigger>::Add
+00c475f0	name	_global::SetMemberConst_00c475f0	PKCTRList<CAmbientChannel>::~PKCTRList
+00c47800	name	CVtable_012b7ea8::`scalar deleting destructor'	PKCTRList<CAmbientChannel>::`scalar deleting destructor'
+00c47730	name	sub_00c47730	PKCTRList<CAmbientChannel>::MorphToArray
+00c47740	name	sub_00c47740	PKCTRList<CAmbientChannel>::MorphToTree
+00c47750	name	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	PKCTRList<CAmbientChannel>::Find
+00c47770	name	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	PKCTRList<CAmbientChannel>::Remove
+00c47790	name	CVtable_012b7ea8::vfunc_9	PKCTRList<CAmbientChannel>::Add

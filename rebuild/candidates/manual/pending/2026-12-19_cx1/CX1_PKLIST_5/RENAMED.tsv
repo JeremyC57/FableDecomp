@@ -1,0 +1,15 @@
+old_symbol	target
+??1T@@QAE@XZ	00c475e0
+??1T@@QAE@XZ	00c475f0
+?Run@T@@QAEXXZ	00c47620
+?Run@T@@QAEXXZ	00c47630
+?IsNewDestinationGoingToResetNavigation@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z	00c47640
+?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z	00c47660
+?Run@T@@QAEXH@Z	00c47680
+?VecDel@T@@QAEPAXI@Z	00c476f0
+?Run@T@@QAEXXZ	00c47730
+?Run@T@@QAEXXZ	00c47740
+?IsNewDestinationGoingToResetNavigation@T@@QAE_NPAX@Z	00c47750
+?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z	00c47770
+?Run@T@@QAEXH@Z	00c47790
+?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	00c47800

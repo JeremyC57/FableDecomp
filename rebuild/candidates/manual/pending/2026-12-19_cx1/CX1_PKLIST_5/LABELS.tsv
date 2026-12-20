@@ -1,0 +1,3 @@
+address	name	evidence
+00c47600	PKCTRList<CAmbientTrigger>::PKCTRList	CX1_PKLIST_5: stores the abstract vftable 0x012B7E68 (its only code reference) and the container pointer (+4); libpk/PKCTRList.h explicit constructor; descriptive (libpk has no PDB / RTTI)
+00c47710	PKCTRList<CAmbientChannel>::PKCTRList	CX1_PKLIST_5: stores the abstract vftable 0x012B7EA8 (its only code reference) and the container pointer (+4); libpk/PKCTRList.h explicit constructor; descriptive (libpk has no PDB / RTTI)
