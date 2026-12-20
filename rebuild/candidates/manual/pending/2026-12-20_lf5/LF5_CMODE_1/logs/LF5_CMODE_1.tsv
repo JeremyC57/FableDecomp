@@ -1,0 +1,5 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00741fd0	LF5	respell	X_self	self_other	?IsRemoveOnDeactivate@CModeBriarRoseConcentrate@NCreatureMode@@UBE_NXZ	00741fd0	
+008c36a0	LF5	respell	X_self	self_other	?IsRemoveOnDeactivate@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UBE_NXZ	008c36a0	
+008c37b0	LF5	respell	X_self	self_other	?IsRemoveOnDeactivate@CModeBriarRoseTeleportIntangible@NCreatureMode@@UBE_NXZ	008c37b0	
+008e3600	LF5	respell	X_self	self_other	?GetHoldingAnimIndex@CModeCarryingWeaponStand@NCreatureMode@@MBEJXZ	008e3600	

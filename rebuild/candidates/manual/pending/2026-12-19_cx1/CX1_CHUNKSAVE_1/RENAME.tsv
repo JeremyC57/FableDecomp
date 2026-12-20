@@ -1,0 +1,5 @@
+old	new	address	note
+?C3DAnimFileSaver_dtor@@YIXPAUC3DAnimFileSaver@@@Z	??1CChunkedFileSaver@@UAE@XZ	00a9a2c0	the call / reference to 0x00AA7580 (respell_batch)
+?C3DMeshFileSaver_dtor@@YIXPAUC3DMeshFileSaver@@@Z	??1CChunkedFileSaver@@UAE@XZ	00a9ce00	the call / reference to 0x00AA7580 (respell_batch)
+??1T@@QAE@XZ	??1CChunkedFileSaver@@UAE@XZ	00aa7580	the self (respell_batch)
+??_7T@@6B@	??_7CChunkedFileSaver@@6B@	00aa7580	the call / reference to 0x0129E46C (respell_batch)

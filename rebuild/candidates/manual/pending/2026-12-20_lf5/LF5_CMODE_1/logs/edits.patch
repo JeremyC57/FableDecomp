@@ -1,0 +1,142 @@
+diff --git a/rebuild/src/compiled/00/74/gapscan_sub00741fd0_00741fd0.cpp b/rebuild/src/compiled/00/74/gapscan_sub00741fd0_00741fd0.cpp
+index 37a45cac8d..2518dc6cb4 100644
+--- a/rebuild/src/compiled/00/74/gapscan_sub00741fd0_00741fd0.cpp
++++ b/rebuild/src/compiled/00/74/gapscan_sub00741fd0_00741fd0.cpp
+@@ -1,3 +1,22 @@
+-// Constant-return member: returns true. __fastcall this=ecx.
+-struct T { bool Get(); };
+-bool T::Get() { return true; }
+\ No newline at end of file
++// NCreatureMode::CModeBriarRoseConcentrate::IsRemoveOnDeactivate() const -- true: the mode is removed when it deactivates
++// Leaf: ?IsRemoveOnDeactivate@CModeBriarRoseConcentrate@NCreatureMode@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00741FD0, thiscall: `mov al,1 ; ret`.
++// Name evidence: FableWin.pdb 0x024C1080 (one PDB) ?IsRemoveOnDeactivate@CModeBriarRoseConcentrate@NCreatureMode@@UBE_NXZ; retail symbol map tier P1 (vt,cdxr: the retail RTTI vftable of NCreatureMode::CModeBriarRoseConcentrate, the slot = the donor
++//   vftable slot). Was a shared made-up stand-in (group-1 collision).
++// Class: engine/NCreatureMode_CModeBriarRoseConcentrate.h (declares IsRemoveOnDeactivate).
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#include "engine/ETCInterfaceType.h"
++#include "fable_string.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++#include "engine/NCreatureMode_CModeBriarRoseConcentrate.h"
++
++bool NCreatureMode::CModeBriarRoseConcentrate::IsRemoveOnDeactivate() const
++{
++    return true;
++}
+diff --git a/rebuild/src/compiled/00/8c/gapscan_sub008c36a0_008c36a0.cpp b/rebuild/src/compiled/00/8c/gapscan_sub008c36a0_008c36a0.cpp
+index 37a45cac8d..ce0ad0b848 100644
+--- a/rebuild/src/compiled/00/8c/gapscan_sub008c36a0_008c36a0.cpp
++++ b/rebuild/src/compiled/00/8c/gapscan_sub008c36a0_008c36a0.cpp
+@@ -1,3 +1,28 @@
+-// Constant-return member: returns true. __fastcall this=ecx.
+-struct T { bool Get(); };
+-bool T::Get() { return true; }
+\ No newline at end of file
++// NCreatureMode::CModeBriarRoseTeleportInvulnerable::IsRemoveOnDeactivate() const -- true: the mode is removed when it deactivates
++// Leaf: ?IsRemoveOnDeactivate@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008C36A0, thiscall: `mov al,1 ; ret`.
++// Name evidence: FableWin.pdb 0x02A13B50 (one PDB) ?IsRemoveOnDeactivate@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UBE_NXZ; retail symbol map tier P1 (vt,cdxr: the retail RTTI vftable of NCreatureMode::CModeBriarRoseTeleportInvulnerable, the slot = the donor
++//   vftable slot). Was a shared made-up stand-in (group-1 collision).
++// Class: no shared header models NCreatureMode::CModeBriarRoseTeleportInvulnerable; a local declaration over the shared CModeStandBase, as the landed
++//   0x00743CB0 CModeIceTrollGroundSmashIcicleAssault::IsRemoveOnDeactivate.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#include "engine/ETCInterfaceType.h"
++#include "fable_string.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++
++namespace NCreatureMode {
++class CModeBriarRoseTeleportInvulnerable : public CModeStandBase {
++public:
++    virtual bool IsRemoveOnDeactivate() const;
++};
++}
++
++bool NCreatureMode::CModeBriarRoseTeleportInvulnerable::IsRemoveOnDeactivate() const
++{
++    return true;
++}
+diff --git a/rebuild/src/compiled/00/8c/gapscan_sub008c37b0_008c37b0.cpp b/rebuild/src/compiled/00/8c/gapscan_sub008c37b0_008c37b0.cpp
+index 37a45cac8d..f931cccb6e 100644
+--- a/rebuild/src/compiled/00/8c/gapscan_sub008c37b0_008c37b0.cpp
++++ b/rebuild/src/compiled/00/8c/gapscan_sub008c37b0_008c37b0.cpp
+@@ -1,3 +1,28 @@
+-// Constant-return member: returns true. __fastcall this=ecx.
+-struct T { bool Get(); };
+-bool T::Get() { return true; }
+\ No newline at end of file
++// NCreatureMode::CModeBriarRoseTeleportIntangible::IsRemoveOnDeactivate() const -- true: the mode is removed when it deactivates
++// Leaf: ?IsRemoveOnDeactivate@CModeBriarRoseTeleportIntangible@NCreatureMode@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008C37B0, thiscall: `mov al,1 ; ret`.
++// Name evidence: FableWin.pdb 0x02A141D0 (one PDB) ?IsRemoveOnDeactivate@CModeBriarRoseTeleportIntangible@NCreatureMode@@UBE_NXZ; retail symbol map tier P1 (vt,cdxr: the retail RTTI vftable of NCreatureMode::CModeBriarRoseTeleportIntangible, the slot = the donor
++//   vftable slot). Was a shared made-up stand-in (group-1 collision).
++// Class: no shared header models NCreatureMode::CModeBriarRoseTeleportIntangible; a local declaration over the shared CModeStandBase, as the landed
++//   0x00743CB0 CModeIceTrollGroundSmashIcicleAssault::IsRemoveOnDeactivate.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#include "engine/ETCInterfaceType.h"
++#include "fable_string.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++
++namespace NCreatureMode {
++class CModeBriarRoseTeleportIntangible : public CModeStandBase {
++public:
++    virtual bool IsRemoveOnDeactivate() const;
++};
++}
++
++bool NCreatureMode::CModeBriarRoseTeleportIntangible::IsRemoveOnDeactivate() const
++{
++    return true;
++}
+diff --git a/rebuild/src/compiled/00/8e/NCreatureModeCModeCarryingWeaponStand_vfunc12_008e3600.cpp b/rebuild/src/compiled/00/8e/NCreatureModeCModeCarryingWeaponStand_vfunc12_008e3600.cpp
+index 32940c7121..6d75b8494b 100644
+--- a/rebuild/src/compiled/00/8e/NCreatureModeCModeCarryingWeaponStand_vfunc12_008e3600.cpp
++++ b/rebuild/src/compiled/00/8e/NCreatureModeCModeCarryingWeaponStand_vfunc12_008e3600.cpp
+@@ -1,3 +1,28 @@
+-// Constant-return member: returns -1. __fastcall this=ecx.
+-struct T { int Get(); };
+-int T::Get() { return -1; }
+\ No newline at end of file
++// NCreatureMode::CModeCarryingWeaponStand::GetHoldingAnimIndex() const -- -1: no holding animation
++// Leaf: ?GetHoldingAnimIndex@CModeCarryingWeaponStand@NCreatureMode@@MBEJXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008E3600, thiscall: `or eax,0FFFFFFFFh ; ret`.
++// Name evidence: Ego_r.pdb 0x00753040 + FableWin.pdb 0x02841410 ?GetHoldingAnimIndex@CModeCarryingWeaponStand@NCreatureMode@@MBEJXZ; retail symbol map tier P1 (vt,cdx: the retail RTTI vftable of NCreatureMode::CModeCarryingWeaponStand, the slot = the donor
++//   vftable slot). Was a shared made-up stand-in (group-1 collision).
++// Class: no shared header models NCreatureMode::CModeCarryingWeaponStand; a local declaration over the shared CModeStandBase
++//   (protected virtual, ?..@@MBEJXZ), as the landed sibling 0x008D6540 CModeCarryingPlateStand::GetHoldingAnimIndex declares it.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#include "engine/ETCInterfaceType.h"
++#include "fable_string.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++
++namespace NCreatureMode {
++class CModeCarryingWeaponStand : public CModeStandBase {
++protected:
++    virtual long GetHoldingAnimIndex() const;
++};
++}
++
++long NCreatureMode::CModeCarryingWeaponStand::GetHoldingAnimIndex() const
++{
++    return -1;
++}
