@@ -1,0 +1,337 @@
+diff --git a/rebuild/src/compiled/00/4a/CQuestManager_GetAvailableQuestCardDefNameFromScriptName_004af670.cpp b/rebuild/src/compiled/00/4a/CQuestManager_GetAvailableQuestCardDefNameFromScriptName_004af670.cpp
+index 1933e582cf..20f88a6115 100644
+--- a/rebuild/src/compiled/00/4a/CQuestManager_GetAvailableQuestCardDefNameFromScriptName_004af670.cpp
++++ b/rebuild/src/compiled/00/4a/CQuestManager_GetAvailableQuestCardDefNameFromScriptName_004af670.cpp
+@@ -10,24 +10,16 @@
+ // the node's name on the left of the compare (`cmp eax,esi`), `neg ; sbb ; inc` for `Compare == 0`;
+ // the found exit returns `&node->DefName` (`lea eax,[edi+8]`).
+ #include "fable_compiler.h"
+-class CCharStringData { public: const char* m_pData; unsigned long m_length; };
+-long __fastcall Compare_00411570(const char* a, const char* b);   // 0x00411570
++// LF8 (link-first, Compare_00411570 family B): the local CCharStringData / CCharString model, the SameText helper and the made-up
++//   declaration `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the
++//   inlined CCharString::operator== calls ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body stays visible
++//   through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY as a pick-any copy identical to the home (with it VC7.1 keeps the key block in esi
++//   across the calls, as retail does).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_NULLSTRING
++#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
++#include "fable_string.h"
+ 
+-// Naming (NF481 gen): 0x013BD804 ?NullString@CCharString@@2V1@A (was ?g_EmptyCharString_013bd804@@3VCCharString@@A, DATA)
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-public: static CCharString NullString;  /* NF481: PDB member added to the row's model */ };
+-
+-FABLE_FORCEINLINE bool SameText(const CCharStringData* a, const CCharStringData* b)
+-{
+-    if (a == b)
+-        return true;
+-    if (a && b && a->m_length == b->m_length)
+-        return Compare_00411570(a->m_pData, b->m_pData) == 0;
+-    return false;
+-}
+-
+-          // 0x013BD804
+ 
+ struct CQuestCard {
+     CCharString DefName;                       // +0x00
+@@ -53,9 +45,8 @@ const CCharString& CQuestManager::GetAvailableQuestCardDefNameFromScriptName(con
+     CQuestCardNode* head = AvailableQuestCardTypes;
+     CQuestCardNode* node = head->next;
+     if (node != head) {
+-        const CCharStringData* key = scriptName.PStringData;
+         do {
+-            if (SameText(node->value.ScriptName.PStringData, key))
++            if (node->value.ScriptName == scriptName)
+                 return node->value.DefName;
+             node = node->next;
+         } while (node != head);
+diff --git a/rebuild/src/compiled/00/4a/CQuestManager_GetIndexFromRegisteredQuest_004af740.cpp b/rebuild/src/compiled/00/4a/CQuestManager_GetIndexFromRegisteredQuest_004af740.cpp
+index 039871ea06..e1e2130137 100644
+--- a/rebuild/src/compiled/00/4a/CQuestManager_GetIndexFromRegisteredQuest_004af740.cpp
++++ b/rebuild/src/compiled/00/4a/CQuestManager_GetIndexFromRegisteredQuest_004af740.cpp
+@@ -14,32 +14,18 @@
+ // iteration, so the found exit returns it directly while the fall-through returns a fresh -1.
+ // The vector's end pointer is cached in ebx; the argument's data block is read ONCE, after the
+ // entry test, into esi: the source is the rotated loop (entry test, then a do/while) with the key
+-// copied into a local inside the non-empty arm (a plain `for` re-reads `name` every iteration, and
+-// a local declared before the loop is loaded ahead of the entry test). CCharString is modelled as
+-// its single data-block pointer, so the local copy is that pointer (no add-ref in this body).
++// read inside the non-empty arm (a plain `for` re-reads `name` every iteration).
+ // Retail-offset view of CQuestManager: engine/CQuestManager.h carries the PDB layout (RegisteredQuestNames
+ // at +0x34, 16-byte vectors), which disagrees with the retail bytes (+0x2C), so the model is local.
+ #include "fable_compiler.h"
+-class CCharStringData { public:
+-    const char*   m_pChars;                        // +0x00
+-    unsigned long m_length;                        // +0x04
+-};
+-long __fastcall Compare_00411570(const char* a, const char* b);   // 0x00411570
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-};
+-static FABLE_FORCEINLINE bool operator==(const CCharString& sa, const CCharString& sb)
+-{
+-    CCharStringData* a = sa.m_pData;
+-    CCharStringData* b = sb.m_pData;
+-    if (a == b)
+-        return true;
+-    if (!a || !b)
+-        return false;
+-    if (a->m_length != b->m_length)
+-        return false;
+-    return Compare_00411570(a->m_pChars, b->m_pChars) == 0;
+-}
++// LF8 (link-first, Compare_00411570 family B): the local CCharStringData / CCharString model and the made-up declaration
++//   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the inlined
++//   CCharString::operator== calls ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body
++//   stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY as a pick-any copy identical to the home (with it VC7.1 knows the
++//   call writes no memory and keeps the key's data block in a register across the calls, as retail does).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
++#include "fable_string.h"
+ struct CCharStringVector {                         // retail std::vector: first/last/end
+     CCharString* first;
+     CCharString* last;
+@@ -58,10 +44,9 @@ long CQuestManager::GetIndexFromRegisteredQuest(const CCharString& name) const
+     long index = -1;
+     CCharString* it = RegisteredQuestNames.first;
+     if (it != last) {
+-        CCharString key = name;
+         do {
+             ++index;
+-            if (*it == key)
++            if (*it == name)
+                 return index;
+             ++it;
+         } while (it != last);
+diff --git a/rebuild/src/compiled/00/4a/CQuestManager_RemoveBoastsForScript_004affa0.cpp b/rebuild/src/compiled/00/4a/CQuestManager_RemoveBoastsForScript_004affa0.cpp
+index 3e162e436b..0f59b1298f 100644
+--- a/rebuild/src/compiled/00/4a/CQuestManager_RemoveBoastsForScript_004affa0.cpp
++++ b/rebuild/src/compiled/00/4a/CQuestManager_RemoveBoastsForScript_004affa0.cpp
+@@ -11,47 +11,17 @@
+ // Shape: `it = (match) ? erase(it) : next` as an if/else; STLport's inline erase unlinks, runs the implicit ~CBoast
+ // (Title, Text, ScriptName) and frees the node; the head is re-read for every end test. The parameter's string block
+ // stays in edi across the Compare call and is re-read only after an erase: that needs Compare's real body (landed
+-// 0x00411570, 15 lines) defined above under `#pragma auto_inline(off)` so VC7.1 knows it writes no memory; with a bare
++// 0x00411570) visible (FABLE_RETAIL_CBASICSTRING_COMPARE_BODY) so VC7.1 knows it writes no memory; with a bare
+ // declaration the block is re-read every pass.
+ extern "C" void __cdecl free(void* p);             // 0x00BFEA14
+-class CCharStringData { public:                           // the shared string block
+-    const char*   m_pData;                         // +0x00
+-    unsigned long m_length;                        // +0x04
+-};
+-#pragma auto_inline(off)
+-long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570 (the landed body, global_global_00411570.cpp):
+-{                                                                 // defined above the caller so VC7.1 knows it writes no memory
+-    for (;;) {
+-        char ca = *a;
+-        if (ca == 0 && *b == 0)
+-            return 0;
+-        char cb = *b;
+-        if (ca < cb)
+-            return -1;
+-        if (ca > cb)
+-            return 1;
+-        ++a;
+-        ++b;
+-    }
+-}
+-#pragma auto_inline(on)
+-inline bool SameString(CCharStringData* a, CCharStringData* b)
+-{
+-    if (a == b)
+-        return true;
+-    if (a && b && a->m_length == b->m_length)
+-        return Compare_00411570(a->m_pData, b->m_pData) == 0;
+-    return false;
+-}
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-    CCharString(const CCharString& other);           // (the by-value parameter is built by the caller)
+-    ~CCharString();                                  // 0x0099EAE0
+-};
+-class CWideString { public:
+-    void* PStringData;
+-    ~CWideString();                                  // 0x0099B510
+-};
++// LF8 (link-first, Compare_00411570 family B): the local CCharStringData / CCharString model, the SameString helper, the local CWideString model and the made-up same-TU strong stand-in
++//   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the inlined
++//   CCharString::operator== calls ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body
++//   stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY as a pick-any copy identical to the home (with it VC7.1 knows the
++//   call writes no memory and keeps the key's data block in a register across the calls, as retail does).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
++#include "fable_string.h"
+ struct CBoast {                                    // CQuestManager::CBoast (PDB, 32 bytes)
+     long        ID;                                // +0x00
+     long        Cost;                              // +0x04
+@@ -89,7 +59,7 @@ void CQuestManager::RemoveBoastsForScript(CCharString scriptName)
+ {
+     CBoastNode* node = Boasts->next;
+     while (node != Boasts) {
+-        if (SameString(node->value.ScriptName.PStringData, scriptName.PStringData))
++        if (node->value.ScriptName == scriptName)
+             node = Erase(node);
+         else
+             node = node->next;
+diff --git a/rebuild/src/compiled/00/4b/CQuestManager_AddQuestRegion_004b3900.cpp b/rebuild/src/compiled/00/4b/CQuestManager_AddQuestRegion_004b3900.cpp
+index f25ece6185..560334b0b4 100644
+--- a/rebuild/src/compiled/00/4b/CQuestManager_AddQuestRegion_004b3900.cpp
++++ b/rebuild/src/compiled/00/4b/CQuestManager_AddQuestRegion_004b3900.cpp
+@@ -11,21 +11,14 @@
+ // calls AddPRegion on the quest and returns through its own epilogue.
+ #include "fable_compiler.h"
+ class CRegion;
+-class CCharStringData { public: const char* m_pData; unsigned long m_length; };
+-long __fastcall Compare_00411570(const char* a, const char* b);   // 0x00411570
+-
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-};
+-
+-FABLE_FORCEINLINE bool SameText(const CCharStringData* a, const CCharStringData* b)
+-{
+-    if (a == b)
+-        return true;
+-    if (a && b && a->m_length == b->m_length)
+-        return Compare_00411570(a->m_pData, b->m_pData) == 0;
+-    return false;
+-}
++// LF8 (link-first, Compare_00411570 family B): the local CCharStringData / CCharString model and the made-up declaration
++//   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the inlined
++//   CCharString::operator== calls ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body
++//   stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY as a pick-any copy identical to the home (with it VC7.1 knows the
++//   call writes no memory and keeps the key's data block in a register across the calls, as retail does).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
++#include "fable_string.h"
+ 
+ struct CActiveQuestNode; class CQuestManager { public: struct CActiveQuest; unsigned char _pad_0x00[0x38]; CActiveQuestNode* ActiveQuests; void AddQuestRegion(const CCharString& questName, const CRegion* region); }; struct CQuestManager::CActiveQuest {   // NF334: the PDB nested CQuestManager::CActiveQuest (NF300 Q2); CQuestManager (ActiveQuests +0x38, the head node) moved up from below
+     unsigned char _pad_0x00[0x30];
+@@ -51,10 +44,9 @@ void CQuestManager::AddQuestRegion(const CCharString& questName, const CRegion*
+     CActiveQuestNode* head = ActiveQuests;
+     CActiveQuestNode* node = head->next;
+     if (node != head) {
+-        const CCharStringData* key = questName.PStringData;
+         do {
+             CActiveQuest* quest = node->quest;
+-            if (SameText(quest->QuestName.PStringData, key)) {
++            if (quest->QuestName == questName) {
+                 quest->AddPRegion(region);
+                 return;
+             }
+diff --git a/rebuild/src/compiled/00/4b/CQuestManager_RemoveAcceptedBoastsForScript_004b0030.cpp b/rebuild/src/compiled/00/4b/CQuestManager_RemoveAcceptedBoastsForScript_004b0030.cpp
+index 9347bebfe7..c29063c7a1 100644
+--- a/rebuild/src/compiled/00/4b/CQuestManager_RemoveAcceptedBoastsForScript_004b0030.cpp
++++ b/rebuild/src/compiled/00/4b/CQuestManager_RemoveAcceptedBoastsForScript_004b0030.cpp
+@@ -11,47 +11,17 @@
+ // Shape: `it = (match) ? erase(it) : next` as an if/else; STLport's inline erase unlinks, runs the implicit ~CBoast
+ // (Title, Text, ScriptName) and frees the node; the head is re-read for every end test. The parameter's string block
+ // stays in edi across the Compare call and is re-read only after an erase: that needs Compare's real body (landed
+-// 0x00411570, 15 lines) defined above under `#pragma auto_inline(off)` so VC7.1 knows it writes no memory; with a bare
++// 0x00411570) visible (FABLE_RETAIL_CBASICSTRING_COMPARE_BODY) so VC7.1 knows it writes no memory; with a bare
+ // declaration the block is re-read every pass.
+ extern "C" void __cdecl free(void* p);             // 0x00BFEA14
+-class CCharStringData { public:                           // the shared string block
+-    const char*   m_pData;                         // +0x00
+-    unsigned long m_length;                        // +0x04
+-};
+-#pragma auto_inline(off)
+-long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570 (the landed body, global_global_00411570.cpp):
+-{                                                                 // defined above the caller so VC7.1 knows it writes no memory
+-    for (;;) {
+-        char ca = *a;
+-        if (ca == 0 && *b == 0)
+-            return 0;
+-        char cb = *b;
+-        if (ca < cb)
+-            return -1;
+-        if (ca > cb)
+-            return 1;
+-        ++a;
+-        ++b;
+-    }
+-}
+-#pragma auto_inline(on)
+-inline bool SameString(CCharStringData* a, CCharStringData* b)
+-{
+-    if (a == b)
+-        return true;
+-    if (a && b && a->m_length == b->m_length)
+-        return Compare_00411570(a->m_pData, b->m_pData) == 0;
+-    return false;
+-}
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-    CCharString(const CCharString& other);           // (the by-value parameter is built by the caller)
+-    ~CCharString();                                  // 0x0099EAE0
+-};
+-class CWideString { public:
+-    void* PStringData;
+-    ~CWideString();                                  // 0x0099B510
+-};
++// LF8 (link-first, Compare_00411570 family B): the local CCharStringData / CCharString model, the SameString helper, the local CWideString model and the made-up same-TU strong stand-in
++//   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the inlined
++//   CCharString::operator== calls ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body
++//   stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY as a pick-any copy identical to the home (with it VC7.1 knows the
++//   call writes no memory and keeps the key's data block in a register across the calls, as retail does).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
++#include "fable_string.h"
+ struct CBoast {                                    // CQuestManager::CBoast (PDB, 32 bytes)
+     long        ID;                                // +0x00
+     long        Cost;                              // +0x04
+@@ -89,7 +59,7 @@ void CQuestManager::RemoveAcceptedBoastsForScript(CCharString scriptName)
+ {
+     CBoastNode* node = AcceptedBoasts->next;
+     while (node != AcceptedBoasts) {
+-        if (SameString(node->value.ScriptName.PStringData, scriptName.PStringData))
++        if (node->value.ScriptName == scriptName)
+             node = Erase(node);
+         else
+             node = node->next;
+diff --git a/rebuild/src/compiled/00/4b/CQuestManager_SetQuestAsPersistent_004b2490.cpp b/rebuild/src/compiled/00/4b/CQuestManager_SetQuestAsPersistent_004b2490.cpp
+index 148470d592..0363d88472 100644
+--- a/rebuild/src/compiled/00/4b/CQuestManager_SetQuestAsPersistent_004b2490.cpp
++++ b/rebuild/src/compiled/00/4b/CQuestManager_SetQuestAsPersistent_004b2490.cpp
+@@ -11,21 +11,14 @@
+ // block is read into a named local first: passing both blocks inline loads the key first (eax/ecx swapped).
+ // Leaf: SetQuestAsPersistent
+ #include "fable_compiler.h"
+-class CCharStringData { public: const char* m_pData; unsigned long m_length; };
+-long __fastcall Compare_00411570(const char* a, const char* b);   // 0x00411570
+-
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-};
+-
+-FABLE_FORCEINLINE bool SameText(const CCharStringData* a, const CCharStringData* b)
+-{
+-    if (a == b)
+-        return true;
+-    if (a && b && a->m_length == b->m_length)
+-        return Compare_00411570(a->m_pData, b->m_pData) == 0;
+-    return false;
+-}
++// LF8 (link-first, Compare_00411570 family B): the local CCharStringData / CCharString model and the made-up declaration
++//   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the inlined
++//   CCharString::operator== calls ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body
++//   stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY as a pick-any copy identical to the home (with it VC7.1 knows the
++//   call writes no memory and keeps the key's data block in a register across the calls, as retail does).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
++#include "fable_string.h"
+ 
+ class CThing { public:
+     unsigned char _pad00[0x91];
+@@ -58,8 +51,7 @@ void CQuestManager::SetQuestAsPersistent(const CCharString& questName, bool pers
+ {
+     for (CActiveQuestNode* node = ActiveQuests->next; node != ActiveQuests; node = node->next) {
+         CActiveQuest* quest = node->quest;
+-        const CCharStringData* name = quest->QuestName.PStringData;
+-        if (SameText(name, questName.PStringData)) {
++        if (quest->QuestName == questName) {
+             quest->Persistent = persistent;
+             CThing* card = GetActiveQuestCardFromScriptName(questName);
+             if (card && !card->Dead)

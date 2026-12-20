@@ -1298,3 +1298,7 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   - Example: 0x00636E90's copy differs only in naming the deleter by a made-up spelling of the same retail address.
   - The README names it, and a follow-up kit makes it identical (LF6_CPPLAYER_1).
   - Main's ship check stops any kit whose 6b reads "N define the self: M identical" with M < N until main has read the copy.
+- **Mis-named ??_G rows with an RTTI slot (coordinator, LF8, the CEventBase rows).** Eleven landed rows hold the self ??_GCEventBase@@UAEPAXI@Z, but each is slot 0 of its own NEntityEvents::CEvent* derived vftable (rebuild/manifest/rtti-vtables-full.tsv). Only 0x0057A502 is CEventBase's own ??_G.
+  - **Never widen a self to more addresses.** Doing so breaks one address, one name.
+  - **Each row takes its own derived class's ??_G spelling**, from the RTTI type descriptor, on the shared headers. The existing scaffolding that constructs the class stays (the form at HEAD, renamed), so this is not the gthin shape.
+  - **Tracker:** the tracker reads such rows as agree_std, which is wrong. They move to agree_pdb only where a PDB set has the derived spelling, else to agree_descriptive with an RTTI basis.
