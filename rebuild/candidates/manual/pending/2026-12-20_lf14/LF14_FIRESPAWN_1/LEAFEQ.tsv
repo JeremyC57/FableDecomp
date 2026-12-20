@@ -1,0 +1,17 @@
+address	head_leaf	new_leaf	map_old	map_new
+00da29b0	?Fire_CDispatcher_00da29b0@CDispatcher_00da29b0@@QAEXXZ	?SuspendableProcess@?$CSpawnedFunc1@VCQ_MinionCampScript@NScript@@VCScriptThing@@@@UAEXXZ	??_7CEventBase@@6B@	??_7CBaseClass@@6B@
+00da29b0	?Fire_CDispatcher_00da29b0@CDispatcher_00da29b0@@QAEXXZ	?SuspendableProcess@?$CSpawnedFunc1@VCQ_MinionCampScript@NScript@@VCScriptThing@@@@UAEXXZ	??_7CEvent_00da29b0@@6B@	??_7CScriptThing@@6B@
+00dca660	?Fire_CDispatcher_00dca660@CDispatcher_00dca660@@QAEXXZ	?SuspendableProcess@?$CSpawnedFunc1@VCQ_OpeningGraveyardSecretPassageScript@NScript@@VCScriptThing@@@@UAEXXZ	??_7CEventBase@@6B@	??_7CBaseClass@@6B@
+00dca660	?Fire_CDispatcher_00dca660@CDispatcher_00dca660@@QAEXXZ	?SuspendableProcess@?$CSpawnedFunc1@VCQ_OpeningGraveyardSecretPassageScript@NScript@@VCScriptThing@@@@UAEXXZ	??_7CEvent_00dca660@@6B@	??_7CScriptThing@@6B@
+00de8300	?Fire_CDispatcher_00de8300@CDispatcher_00de8300@@QAEXXZ	?SuspendableProcess@?$CSpawnedFunc1@VCQ_RansomVictimScript@NScript@@VCScriptThing@@@@UAEXXZ	??_7CEventBase@@6B@	??_7CBaseClass@@6B@
+00de8300	?Fire_CDispatcher_00de8300@CDispatcher_00de8300@@QAEXXZ	?SuspendableProcess@?$CSpawnedFunc1@VCQ_RansomVictimScript@NScript@@VCScriptThing@@@@UAEXXZ	??_7CEvent_00de8300@@6B@	??_7CScriptThing@@6B@
+00e39100	?Fire_CDispatcher_00e39100@CDispatcher_00e39100@@QAEXXZ	?SuspendableProcess@?$CSpawnedFunc1@VCV_AssassinAttacksScript@NScript@@VCScriptThing@@@@UAEXXZ	??_7CEventBase@@6B@	??_7CBaseClass@@6B@
+00e39100	?Fire_CDispatcher_00e39100@CDispatcher_00e39100@@QAEXXZ	?SuspendableProcess@?$CSpawnedFunc1@VCV_AssassinAttacksScript@NScript@@VCScriptThing@@@@UAEXXZ	??_7CEvent_00e39100@@6B@	??_7CScriptThing@@6B@
+00ea7610	?Fire_CDispatcher_00ea7610@CDispatcher_00ea7610@@QAEXXZ	?SuspendableProcess@?$CSpawnedFunc1@VCV_LostTraderScript@NScript@@VCScriptThing@@@@UAEXXZ	??_7CEventBase@@6B@	??_7CBaseClass@@6B@
+00ea7610	?Fire_CDispatcher_00ea7610@CDispatcher_00ea7610@@QAEXXZ	?SuspendableProcess@?$CSpawnedFunc1@VCV_LostTraderScript@NScript@@VCScriptThing@@@@UAEXXZ	??_7CEvent_00ea7610@@6B@	??_7CScriptThing@@6B@
+00ec52f0	?Fire_CDispatcher_00ec52f0@CDispatcher_00ec52f0@@QAEXXZ	?SuspendableProcess@?$CSpawnedFunc1@VCV_RockTrollFirstEncounterScript@NScript@@VCScriptThing@@@@UAEXXZ	??_7CEventBase@@6B@	??_7CBaseClass@@6B@
+00ec52f0	?Fire_CDispatcher_00ec52f0@CDispatcher_00ec52f0@@QAEXXZ	?SuspendableProcess@?$CSpawnedFunc1@VCV_RockTrollFirstEncounterScript@NScript@@VCScriptThing@@@@UAEXXZ	??_7CEvent_00ec52f0@@6B@	??_7CScriptThing@@6B@
+00ed9960	?Fire_CDispatcher_00ed9960@CDispatcher_00ed9960@@QAEXXZ	?SuspendableProcess@?$CSpawnedFunc1@VCV_TalentlessBardScript@NScript@@VCScriptThing@@@@UAEXXZ	??_7CEventBase@@6B@	??_7CBaseClass@@6B@
+00ed9960	?Fire_CDispatcher_00ed9960@CDispatcher_00ed9960@@QAEXXZ	?SuspendableProcess@?$CSpawnedFunc1@VCV_TalentlessBardScript@NScript@@VCScriptThing@@@@UAEXXZ	??_7CEvent_00ed9960@@6B@	??_7CScriptThing@@6B@
+00ef8cc0	?Fire_CDispatcher_00ef8cc0@CDispatcher_00ef8cc0@@QAEXXZ	?SuspendableProcess@?$CSpawnedFunc1@VCPersonalScript_EmptyScript@NScript@@VCScriptThing@@@@UAEXXZ	??_7CEventBase@@6B@	??_7CBaseClass@@6B@
+00ef8cc0	?Fire_CDispatcher_00ef8cc0@CDispatcher_00ef8cc0@@QAEXXZ	?SuspendableProcess@?$CSpawnedFunc1@VCPersonalScript_EmptyScript@NScript@@VCScriptThing@@@@UAEXXZ	??_7CEvent_00ef8cc0@@6B@	??_7CScriptThing@@6B@
