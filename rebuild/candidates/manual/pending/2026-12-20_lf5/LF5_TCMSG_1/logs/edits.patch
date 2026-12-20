@@ -1,0 +1,158 @@
+diff --git a/rebuild/src/compiled/00/4c/gapscan_sub004cb770_004cb770.cpp b/rebuild/src/compiled/00/4c/gapscan_sub004cb770_004cb770.cpp
+index 2d35aee589..dfee91000c 100644
+--- a/rebuild/src/compiled/00/4c/gapscan_sub004cb770_004cb770.cpp
++++ b/rebuild/src/compiled/00/4c/gapscan_sub004cb770_004cb770.cpp
+@@ -1,3 +1,17 @@
+-// Constant-return member: returns 0x1. __fastcall this=ecx.
+-struct T { int Get(); };
+-int T::Get() { return 0x1; }
+\ No newline at end of file
++// NTCMessages::CMessageClearPrimitives::GetType() const -- returns 1, this message's type id
++// Leaf: ?GetType@CMessageClearPrimitives@NTCMessages@@UBEKXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004CB770, thiscall: `mov eax,1 ; ret`.
++// Name evidence: FableWin.pdb 0x01CF9120 (one PDB) ?GetType@CMessageClearPrimitives@NTCMessages@@UBEKXZ; retail symbol map tier P1 (vt,cdx: the retail RTTI vftable of NTCMessages::CMessageClearPrimitives, slot 1 = the donor
++//   vftable slot, the GetType override of the landed NTCMessages::CMessageBase::GetType 0x004C6FD0). Was the shared stand-in `?Get@T@@QAEHXZ`
++//   (a made-up constant-return view on 136 addresses: group-1 collision).
++// Class: no shared header models NTCMessages::CMessageClearPrimitives; a local declaration with the PDB signature, as the landed 0x004C6FD0.
++namespace NTCMessages {
++class CMessageClearPrimitives {
++public:
++    virtual unsigned long GetType() const;
++};
++unsigned long CMessageClearPrimitives::GetType() const
++{
++    return 1;
++}
++}
+diff --git a/rebuild/src/compiled/00/5d/gapscan_sub005d8cb0_005d8cb0.cpp b/rebuild/src/compiled/00/5d/gapscan_sub005d8cb0_005d8cb0.cpp
+index 92486713ab..ff81056bc6 100644
+--- a/rebuild/src/compiled/00/5d/gapscan_sub005d8cb0_005d8cb0.cpp
++++ b/rebuild/src/compiled/00/5d/gapscan_sub005d8cb0_005d8cb0.cpp
+@@ -1,3 +1,17 @@
+-// Constant-return member: returns 0x2. __fastcall this=ecx.
+-struct T { int Get(); };
+-int T::Get() { return 0x2; }
+\ No newline at end of file
++// NTCMessages::CMessageOnPickup::GetType() const -- returns 2, this message's type id
++// Leaf: ?GetType@CMessageOnPickup@NTCMessages@@UBEKXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005D8CB0, thiscall: `mov eax,2 ; ret`.
++// Name evidence: FableWin.pdb 0x01E00560 (one PDB) ?GetType@CMessageOnPickup@NTCMessages@@UBEKXZ; retail symbol map tier P1 (vt,cdx: the retail RTTI vftable of NTCMessages::CMessageOnPickup, slot 1 = the donor
++//   vftable slot, the GetType override of the landed NTCMessages::CMessageBase::GetType 0x004C6FD0). Was the shared stand-in `?Get@T@@QAEHXZ`
++//   (a made-up constant-return view on 136 addresses: group-1 collision).
++// Class: no shared header models NTCMessages::CMessageOnPickup; a local declaration with the PDB signature, as the landed 0x004C6FD0.
++namespace NTCMessages {
++class CMessageOnPickup {
++public:
++    virtual unsigned long GetType() const;
++};
++unsigned long CMessageOnPickup::GetType() const
++{
++    return 2;
++}
++}
+diff --git a/rebuild/src/compiled/00/71/gapscan_sub0071b820_0071b820.cpp b/rebuild/src/compiled/00/71/gapscan_sub0071b820_0071b820.cpp
+index 494d84e49d..77cfe07ae7 100644
+--- a/rebuild/src/compiled/00/71/gapscan_sub0071b820_0071b820.cpp
++++ b/rebuild/src/compiled/00/71/gapscan_sub0071b820_0071b820.cpp
+@@ -1,3 +1,17 @@
+-// Constant-return member: returns 0x3. __fastcall this=ecx.
+-struct T { int Get(); };
+-int T::Get() { return 0x3; }
+\ No newline at end of file
++// NTCMessages::CMessageOnMorphChanged::GetType() const -- returns 3, this message's type id
++// Leaf: ?GetType@CMessageOnMorphChanged@NTCMessages@@UBEKXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0071B820, thiscall: `mov eax,3 ; ret`.
++// Name evidence: FableWin.pdb 0x01E43B00 (one PDB) ?GetType@CMessageOnMorphChanged@NTCMessages@@UBEKXZ; retail symbol map tier P1 (vt,cdx: the retail RTTI vftable of NTCMessages::CMessageOnMorphChanged, slot 1 = the donor
++//   vftable slot, the GetType override of the landed NTCMessages::CMessageBase::GetType 0x004C6FD0). Was the shared stand-in `?Get@T@@QAEHXZ`
++//   (a made-up constant-return view on 136 addresses: group-1 collision).
++// Class: no shared header models NTCMessages::CMessageOnMorphChanged; a local declaration with the PDB signature, as the landed 0x004C6FD0.
++namespace NTCMessages {
++class CMessageOnMorphChanged {
++public:
++    virtual unsigned long GetType() const;
++};
++unsigned long CMessageOnMorphChanged::GetType() const
++{
++    return 3;
++}
++}
+diff --git a/rebuild/src/compiled/00/7a/gapscan_sub007a6670_007a6670.cpp b/rebuild/src/compiled/00/7a/gapscan_sub007a6670_007a6670.cpp
+index 26d81bf399..5f44080f35 100644
+--- a/rebuild/src/compiled/00/7a/gapscan_sub007a6670_007a6670.cpp
++++ b/rebuild/src/compiled/00/7a/gapscan_sub007a6670_007a6670.cpp
+@@ -1,3 +1,17 @@
+-// Constant-return member: returns 0x5. __fastcall this=ecx.
+-struct T { int Get(); };
+-int T::Get() { return 0x5; }
+\ No newline at end of file
++// NTCMessages::CMessageOnMeshReplaced::GetType() const -- returns 5, this message's type id
++// Leaf: ?GetType@CMessageOnMeshReplaced@NTCMessages@@UBEKXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007A6670, thiscall: `mov eax,5 ; ret`.
++// Name evidence: FableWin.pdb 0x026C5000 (one PDB) ?GetType@CMessageOnMeshReplaced@NTCMessages@@UBEKXZ; retail symbol map tier P1 (vt,cdx: the retail RTTI vftable of NTCMessages::CMessageOnMeshReplaced, slot 1 = the donor
++//   vftable slot, the GetType override of the landed NTCMessages::CMessageBase::GetType 0x004C6FD0). Was the shared stand-in `?Get@T@@QAEHXZ`
++//   (a made-up constant-return view on 136 addresses: group-1 collision).
++// Class: no shared header models NTCMessages::CMessageOnMeshReplaced; a local declaration with the PDB signature, as the landed 0x004C6FD0.
++namespace NTCMessages {
++class CMessageOnMeshReplaced {
++public:
++    virtual unsigned long GetType() const;
++};
++unsigned long CMessageOnMeshReplaced::GetType() const
++{
++    return 5;
++}
++}
+diff --git a/rebuild/src/compiled/00/7e/CTCOwnedEntity_SetPOwner_007e8590.cpp b/rebuild/src/compiled/00/7e/CTCOwnedEntity_SetPOwner_007e8590.cpp
+index e90de5d3a9..775ac5e9bd 100644
+--- a/rebuild/src/compiled/00/7e/CTCOwnedEntity_SetPOwner_007e8590.cpp
++++ b/rebuild/src/compiled/00/7e/CTCOwnedEntity_SetPOwner_007e8590.cpp
+@@ -48,7 +48,8 @@ public:
+ class CMessageOnSetThingOwner : public CMessageBase {           // vtable 0x01270BF0: slot 0 dtor 0x007E8350, slot 1 GetType 0x007E8330
+ public:
+     CMessageOnSetThingOwner(CThing* owner) : Owner(owner) { }
+-    virtual unsigned long GetType() const { return 4; }        // slot 1 0x007E8330 `mov eax,4 ; ret` (rtti-vtables 01270bf0)
++    virtual unsigned long GetType() const;                      // slot 1 0x007E8330 `mov eax,4 ; ret` (rtti-vtables 01270bf0), out of line:
++                                                                // the row 0x007E8330 defines it (LF5_TCMSG_1); retail emits one copy
+     CThing* PeekOwner() const { return Owner; }
+ private:
+     CThing* Owner;                                              // +0x04
+diff --git a/rebuild/src/compiled/00/7e/NTCMessagesCMessageOnSetThingOwner_CMessageOnSetThingOwner_007e8310.cpp b/rebuild/src/compiled/00/7e/NTCMessagesCMessageOnSetThingOwner_CMessageOnSetThingOwner_007e8310.cpp
+index e225e98624..5f7d20189d 100644
+--- a/rebuild/src/compiled/00/7e/NTCMessagesCMessageOnSetThingOwner_CMessageOnSetThingOwner_007e8310.cpp
++++ b/rebuild/src/compiled/00/7e/NTCMessagesCMessageOnSetThingOwner_CMessageOnSetThingOwner_007e8310.cpp
+@@ -20,7 +20,8 @@ public:
+ class CMessageOnSetThingOwner : public CMessageBase {           // vtable 0x01270BF0: slot 0 dtor 0x007E8350, slot 1 GetType 0x007E8330
+ public:
+     CMessageOnSetThingOwner(CThing* owner);
+-    virtual unsigned long GetType() const { return 4; }        // slot 1 0x007E8330 `mov eax,4 ; ret` (rtti-vtables 01270bf0)
++    virtual unsigned long GetType() const;                      // slot 1 0x007E8330 `mov eax,4 ; ret` (rtti-vtables 01270bf0), out of line:
++                                                                // the row 0x007E8330 defines it (LF5_TCMSG_1); retail emits one copy
+     CThing* PeekOwner() const { return Owner; }
+ private:
+     CThing* Owner;                                              // +0x04
+diff --git a/rebuild/src/compiled/00/7e/gapscan_sub007e8330_007e8330.cpp b/rebuild/src/compiled/00/7e/gapscan_sub007e8330_007e8330.cpp
+index 2aa0b5f006..ddd64a78cc 100644
+--- a/rebuild/src/compiled/00/7e/gapscan_sub007e8330_007e8330.cpp
++++ b/rebuild/src/compiled/00/7e/gapscan_sub007e8330_007e8330.cpp
+@@ -1,3 +1,17 @@
+-// Constant-return member: returns 0x4. __fastcall this=ecx.
+-struct T { int Get(); };
+-int T::Get() { return 0x4; }
+\ No newline at end of file
++// NTCMessages::CMessageOnSetThingOwner::GetType() const -- returns 4, this message's type id
++// Leaf: ?GetType@CMessageOnSetThingOwner@NTCMessages@@UBEKXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007E8330, thiscall: `mov eax,4 ; ret`.
++// Name evidence: FableWin.pdb 0x0258AB30 (one PDB) ?GetType@CMessageOnSetThingOwner@NTCMessages@@UBEKXZ; retail symbol map tier P1 (vt,cdx: the retail RTTI vftable of NTCMessages::CMessageOnSetThingOwner, slot 1 = the donor
++//   vftable slot, the GetType override of the landed NTCMessages::CMessageBase::GetType 0x004C6FD0). Was the shared stand-in `?Get@T@@QAEHXZ`
++//   (a made-up constant-return view on 136 addresses: group-1 collision).
++// Class: no shared header models NTCMessages::CMessageOnSetThingOwner; a local declaration with the PDB signature, as the landed 0x004C6FD0.
++namespace NTCMessages {
++class CMessageOnSetThingOwner {
++public:
++    virtual unsigned long GetType() const;
++};
++unsigned long CMessageOnSetThingOwner::GetType() const
++{
++    return 4;
++}
++}

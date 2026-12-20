@@ -1,0 +1,5 @@
+004cb770	?GetType@CMessageClearPrimitives@NTCMessages@@UBEKXZ	MATCH	?GetType@CMessageClearPrimitives@NTCMessages@@UBEKXZ
+005d8cb0	?GetType@CMessageOnPickup@NTCMessages@@UBEKXZ	MATCH	?GetType@CMessageOnPickup@NTCMessages@@UBEKXZ
+0071b820	?GetType@CMessageOnMorphChanged@NTCMessages@@UBEKXZ	MATCH	?GetType@CMessageOnMorphChanged@NTCMessages@@UBEKXZ
+007a6670	?GetType@CMessageOnMeshReplaced@NTCMessages@@UBEKXZ	MATCH	?GetType@CMessageOnMeshReplaced@NTCMessages@@UBEKXZ
+007e8330	?GetType@CMessageOnSetThingOwner@NTCMessages@@UBEKXZ	MATCH	?GetType@CMessageOnSetThingOwner@NTCMessages@@UBEKXZ

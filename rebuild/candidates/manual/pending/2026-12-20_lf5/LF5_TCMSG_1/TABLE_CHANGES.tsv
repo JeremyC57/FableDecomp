@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+add	?GetType@CMessageClearPrimitives@NTCMessages@@UBEKXZ	004cb770	004cb770	respell_batch LF5_TCMSG_1: the PDB spelling, bound by 004cb770
+add	?GetType@CMessageOnPickup@NTCMessages@@UBEKXZ	005d8cb0	005d8cb0	respell_batch LF5_TCMSG_1: the PDB spelling, bound by 005d8cb0
+add	?GetType@CMessageOnMorphChanged@NTCMessages@@UBEKXZ	0071b820	0071b820	respell_batch LF5_TCMSG_1: the PDB spelling, bound by 0071b820
+add	?GetType@CMessageOnMeshReplaced@NTCMessages@@UBEKXZ	007a6670	007a6670	respell_batch LF5_TCMSG_1: the PDB spelling, bound by 007a6670
+add	?GetType@CMessageOnSetThingOwner@NTCMessages@@UBEKXZ	007e8330	007e8310	respell_batch LF5_TCMSG_1: the PDB spelling, bound by 007e8310

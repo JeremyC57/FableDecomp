@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+007e8310	??0CMessageOnSetThingOwner@NTCMessages@@QAE@PAVCThing@@@Z	??0CMessageOnSetThingOwner@NTCMessages@@QAE@PAVCThing@@@Z	?GetType@CMessageOnSetThingOwner@NTCMessages@@UBEKXZ	?GetType@CMessageOnSetThingOwner@NTCMessages@@UBEKXZ
+007e8590	?SetPOwner@CTCOwnedEntity@@QAEXPAVCThing@@@Z	?SetPOwner@CTCOwnedEntity@@QAEXPAVCThing@@@Z	?GetType@CMessageOnSetThingOwner@NTCMessages@@UBEKXZ	?GetType@CMessageOnSetThingOwner@NTCMessages@@UBEKXZ
