@@ -1,96 +1,41 @@
-// CIsHitEventHitByThingWithScriptName::operator()(const CHitEvent& hit) const -- true when the predicate's script name is empty, or when the hit's attacker is alive and carries that script name
-// Leaf: ??RCIsHitEventHitByThingWithScriptName
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00811100, length 130 bytes.
-// Callees: CBasicString<char>::operator==(const char*) @ 0x004115A0 (this = the string block), CBaseIntelligentPointer::GetPItem
-// @ 0x00A01B50, the __fastcall string Compare(const char*, const char*) @ 0x00411570. Literal "" @ 0x0122D70E.
-// Model: CIsHitEventHitByThingWithScriptName is one CCharString ScriptName (Ego_r.pdb, 4 bytes); the CCharString
-// equalities as the landed CCharString::operator!= 0x0099E960 (`== const char*`: an unassigned string equals only "",
-// the strcmp intrinsic over the pooled literal) and CScriptBase::OnRegionLoaded 0x00CB7B00 (`== CCharString`: same
-// block, or both present, equal lengths and Compare == 0). The hit event's +8 record holds the attacker as an
-// intelligent pointer at +0x50; the retail CThing keeps ScriptName at +0x74 and the dead bit at +0x91 (PDB +0x84 / +0xa1).
-#include "fable_compiler.h"
-#include <string.h>
-// Retry 10: the `== ""` test split by hand (strcmp on a null block / the block compare) with both "true" exits joined by
-// goto into one label, the attacker test in its own block, and the hit record read into a local before GetAttacker().
-#pragma pack(push, 1)
-template <class T> class CBasicString { public:                          // CBasicString<char>
-    char*         PData;                           // +0x00
-    unsigned long StringLength;                    // +0x04
-    bool operator==(const char* text) const;       // 0x004115A0
-};
-#pragma pack(pop)
-long __fastcall CompareStrings(const char* a, const char* b);   // 0x00411570
-class CCharString {
-public:
-    CBasicString<char>* PStringData;                 // +0x00 (the shared block starts with its CBasicString)
-    FABLE_FORCEINLINE bool operator==(const char* text) const
-    {
-        if (PStringData == 0)
-            return strcmp(text, "") == 0;
-        return *PStringData == text;
-    }
-    FABLE_FORCEINLINE bool operator==(const CCharString& other) const
-    {
-        CBasicString<char>* a = PStringData;
-        CBasicString<char>* b = other.PStringData;
-        if (a == b)
-            return true;
-        if (a && b && a->StringLength == b->StringLength)
-            return CompareStrings(a->PData, b->PData) == 0;
-        return false;
-    }
-};
-class CThing { public:
-    unsigned char _pad00[0x74];
-    CCharString   ScriptName;                      // +0x74
-    unsigned char _pad78[0x91 - 0x78];
-    unsigned char Dead : 1;                        // +0x91 bit 0
-    unsigned char _flags91 : 7;
-};
-class CBaseObject;
-class CBaseObjectPointer;
-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
-public:
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-private:
-    CBaseObjectPointer* PData;                           // +0x04
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
-public:
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
-};
-struct CHitRecord {
-    unsigned char           _pad00[0x50];
-    CIntelligentPointer<CThing> PAttacker;             // +0x50
-    CIntelligentPointer<CThing>* GetAttacker() { return &PAttacker; }
-};
-struct CHitEvent {
-    unsigned char _pad00[8];
-    CHitRecord*   PRecord;                         // +0x08
-};
-struct CIsHitEventHitByThingWithScriptName {
-    CCharString ScriptName;                        // +0x00
-    bool operator()(const CHitEvent& hit) const;
-};
-
-bool CIsHitEventHitByThingWithScriptName::operator()(const CHitEvent& hit) const
+// NEntityEvents::CIsHitEventHitByThingWithScriptName::operator()(const CEventHitBase* event) const -- true when the filter's script name is
+//   empty, or when the event's hitting thing is alive and carries that script name
+// Leaf: ??RCIsHitEventHitByThingWithScriptName@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00811100, length 130 bytes (`ret 4`, bool in al).
+// Name: Ego_r.pdb 0x00807220 + FableWin.pdb 0x025A7680 ??RCIsHitEventHitByThingWithScriptName@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z; the
+//   landed GetEvent instances 0x008D4840 / 0x008D48F0 / 0x008D49B0 / 0x008D4A90 / 0x008D4B50 / 0x008D4C10 / 0x008D4CD0 and the CFilter_Bind4
+//   operator 0x008D45A0 call it by that spelling.
+// Callees: CBasicString<char>::operator==(const char*) @ 0x004115A0 ("" @ 0x0122D70E), CBaseIntelligentPointer::GetPItem @ 0x00A01B50, the
+//   __fastcall CBasicString<char>::Compare @ 0x00411570.
+// Link-first (kit LF14_SCRIPTNAME_1): respelled from the made-up ??RCIsHitEventHitByThingWithScriptName@@QBE_NABUCHitEvent@@@Z (a global
+//   class on local CHitEvent / CHitRecord / CThing / CCharString / CBasicString / CIntelligentPointer models) onto the shared headers: the
+//   class from engine/NEntityEvents_EventFilters.h (FRAME_FILTERS + SCRIPTNAME_FILTER: CCharString ScriptName +0, Ego_r.pdb), the event from
+//   engine/NEntityEvents_CEventHitBase.h (PHitParams +8), the hit parameters from engine/CHitParameters.h (PThingHitting +0x50), the
+//   thing from engine/CThing.h (ScriptName +0x74, Dead +0x91 bit 0; IsDead, GetScriptName) and CCharString from fable_string.h.
+// Shape: both CCharString equalities expand in place: operator==(const char*) (a null block compares the literal with "" as `repe cmpsb`,
+//   else the out-of-line CBasicString compare 0x004115A0) and operator==(const CCharString&) with its CBasicString length-then-Compare body
+//   (fable_string.h's per-TU FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQ, as the landed 0x005E78F0). CEventHitBase::GetPHitBy (out of line at
+//   0x00810FC0, its own row) is expanded here in retail (same unit: `mov eax,[ecx+8] ; lea ecx,[eax+50h] ; call GetPItem`); the row reads
+//   PHitParams->GetPThingHitting() in place, the same expression, because a visible inline GetPHitBy body would emit a pick-any copy beside
+//   the out-of-line home 0x00810FC0.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQ
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CTHING_GETSCRIPTNAME
+#define FABLE_RETAIL_NENTITYEVENTS_FRAME_FILTERS
+#define FABLE_RETAIL_NENTITYEVENTS_SCRIPTNAME_FILTER
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/NEntityEvents_CEventHitBase.h"
+#include "engine/NEntityEvents_EventFilters.h"
+bool NEntityEvents::CIsHitEventHitByThingWithScriptName::operator()(const CEventHitBase* event) const
 {
-    if (ScriptName.PStringData == 0) {
-        if (strcmp("", "") == 0)
-            goto empty;
-    } else if (*ScriptName.PStringData == "")
-        goto empty;
-    {
-        CHitRecord* record = hit.PRecord;
-        CThing* attacker = record->GetAttacker()->GetPItem();
-        if (attacker && !attacker->Dead && attacker->ScriptName == ScriptName)
-            goto empty;
-    }
+    if (ScriptName == "")
+        return true;
+    CThing* thing = event->PHitParams->GetPThingHitting();
+    if (thing && !thing->IsDead() && thing->GetScriptName() == ScriptName)
+        return true;
     return false;
-empty:
-    return true;
 }

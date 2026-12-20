@@ -11716,7 +11716,7 @@ address	symbol	status	leaf_given
 00810f70	??RCIsHitEventHitByShot@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z	RELOCATION_MATCH	??RCIsHitEventHitByShot@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z
 00810f90	??RCIsHitEventHasHitByThing@@QAE_NPBUSHitEvent_00810f90@@@Z	RELOCATION_MATCH	operator
 008110a0	??0CEventHitThing@NEntityEvents@@QAE@ABVCThing@@AAV2@_N22PBV2@22@Z	RELOCATION_MATCH	??0CEventHitThing@NEntityEvents@@QAE@ABVCThing@@AAV2@_N22PBV2@22@Z
-00811100	??RCIsHitEventHitByThingWithScriptName@@QBE_NABUCHitEvent@@@Z	RELOCATION_MATCH	??RCIsHitEventHitByThingWithScriptName
+00811100	??RCIsHitEventHitByThingWithScriptName@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z	RELOCATION_MATCH	??RCIsHitEventHitByThingWithScriptName@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z
 008113c0	?AddEvent@CTCEntityEvents@@QAEXPAVCEventBase@NEntityEvents@@@Z	RELOCATION_MATCH	AddEvent
 00811470	?OnAdd@CEventKnockedOut@NEntityEvents@@UAEXABVCTCEntityEvents@@@Z	RELOCATION_MATCH	OnAdd
 008115a0	?OnAdd@CEventDied@NEntityEvents@@UAEXABVCTCEntityEvents@@@Z	RELOCATION_MATCH	OnAdd

@@ -1,0 +1,4 @@
+# leaf ??RCIsHitEventHitByThingWithScriptName@@QBE_NABUCHitEvent@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??8CCharString@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetAttacker@CHitRecord@@QAEPAV?$CIntelligentPointer@VCThing@@@@XZ
+NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ

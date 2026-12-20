@@ -1,0 +1,7 @@
+orphan check: 2 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15655 live self addresses added)
+orphan check: 2 symbols lose their last address
+orphan check: operator ??RCIsHitEventHitByThingWithScriptName@@QBE_NABUCHitEvent@@@Z: 34 class-token rows, 32 define or spell it (preprocessed text)
+orphan check: 32 landed candidate objects
+orphan check: symbol cache 32 hits, 0 compiled ($S/orphan_cache)
+  ??RCIsHitEventHitByThingWithScriptName@@QBE_NABUCHitEvent@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CompareStrings@@YIJPBD0@Z: 0 landed objects define or reference it, 0 not cleared

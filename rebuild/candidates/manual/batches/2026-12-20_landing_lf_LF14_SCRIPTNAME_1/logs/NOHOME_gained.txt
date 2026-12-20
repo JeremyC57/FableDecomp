@@ -1,0 +1,7 @@
+00811100	??8CCharString@@QBE_NPBD@Z	listed: unbooked, unreached
+00811100	??C?$CCountedPointer@VCHitParameters@@@@QBEPAVCHitParameters@@XZ	listed: unbooked, unreached
+00811100	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ	listed: unbooked, unreached
+00811100	?GetPThingHitting@CHitParameters@@QBEPAVCThing@@XZ	listed: unbooked, unreached
+00811100	?GetScriptName@CThing@@QBEABVCCharString@@XZ	listed: unbooked, unreached
+00811100	?IsDead@CThing@@QBE_NXZ	listed: unbooked, unreached
+00811100	??8CCharString@@QBE_NABV0@@Z	listed: unbooked, unreached

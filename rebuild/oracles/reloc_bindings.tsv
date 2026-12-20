@@ -42850,7 +42850,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CheckBanditDead@CV_GhostGrannyNecklaceScript@NScript@@QAEXVCScriptThing@@@Z	00e8cf40	00e8cb40
 ?ClearSkeletalMorphs@CTCSkeletalMorph@@QAEXJ@Z	00786580	007280c0
 ?ClipPatch@CEngineLandscapePatch@@AAE_NXZ	00bf3860	00bf4570
-?CompareStrings@@YIJPBD0@Z	00411570	00811100
 ?ConnectHorizantalMapEdge@CNavQuadTree@@AAEXMMABVCNavigatorManager@@@Z	00a793d0	00a7a650
 ?ConnectVerticalMapEdge@CNavQuadTree@@AAEXMMABVCNavigatorManager@@@Z	00a79680	00a7a650
 ?Copy@CBaseDef@@QAEXPBVCDefClassBase@@@Z	00431f10	004e3fd0
