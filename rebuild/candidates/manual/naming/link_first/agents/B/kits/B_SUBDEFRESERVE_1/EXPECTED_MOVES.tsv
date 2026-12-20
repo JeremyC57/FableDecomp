@@ -1,0 +1,6 @@
+address	from	to
+009b2550	split_unknown	agree_std
+009b4d80	split_fixable	agree_pdb
+009b5310	split_unknown	agree_descriptive
+009b5f30	split_unknown	agree_pdb
+009b79b0	split_unknown	split_fixable
