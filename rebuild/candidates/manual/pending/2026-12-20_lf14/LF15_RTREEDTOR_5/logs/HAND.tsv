@@ -1,0 +1,3 @@
+owner	old	new	target
+0070af90	?Erase@CRetailTree_erase0070adb0@@QAEXPAUnode@1@@Z	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCEngineTextureDecal@@@std@@U?$_Select1st@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@@Z	0070adb0
+0070b0e0	?Erase@CRetailTree_erase0070adb0@@QAEXPAUnode@1@@Z	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCEngineTextureDecal@@@std@@U?$_Select1st@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@@Z	0070adb0
