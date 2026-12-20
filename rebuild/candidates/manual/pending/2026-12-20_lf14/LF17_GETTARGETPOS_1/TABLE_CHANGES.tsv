@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?GetTargetPosition@CThingPlayerCreature@@QBE?AVC3DVector@@XZ	006a9520	006a9520	respell_batch LF17_GETTARGETPOS_1: the PDB spelling, bound by 006a9520

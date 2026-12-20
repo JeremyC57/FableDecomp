@@ -1,0 +1,2 @@
+address	head_leaf	new_leaf	map_old	map_new
+006a9520	?GetTargetPosition@CThingAICreature@@QBE?AVC3DVector@@XZ	?GetTargetPosition@CThingPlayerCreature@@QBE?AVC3DVector@@XZ
