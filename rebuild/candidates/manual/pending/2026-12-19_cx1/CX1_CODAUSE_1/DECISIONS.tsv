@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+00c3c750	?Use@CSalBuffer@@QAEHXZ	descriptive	CODAApi.lib SalBuffer.obj ?Use@CSalBuffer@@QAEHXZ (nodup, 39 bytes; native fork 69 bytes: the platform hardware-layer test and the two-channel limit); was ?CreateHardwareBuffer@CSoundBuffer_00c3c750@@QAEJXZ. Its callers SetBuffer 0x00C43E20 and QueueBuffer 0x00C43F80 bind ?Use@CSalBuffer@@QAEHXZ since CX1_CODASNP_1.	CODEX

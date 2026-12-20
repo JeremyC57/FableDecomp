@@ -1,0 +1,82 @@
+diff --git a/rebuild/src/compiled/00/c3/CSoundBuffer00c3c750_CreateHardwareBuffer_00c3c750.cpp b/rebuild/src/compiled/00/c3/CSoundBuffer00c3c750_CreateHardwareBuffer_00c3c750.cpp
+index ec52f55c7d..547bccd0d3 100644
+--- a/rebuild/src/compiled/00/c3/CSoundBuffer00c3c750_CreateHardwareBuffer_00c3c750.cpp
++++ b/rebuild/src/compiled/00/c3/CSoundBuffer00c3c750_CreateHardwareBuffer_00c3c750.cpp
+@@ -1,50 +1,31 @@
+-// CSoundBuffer_00c3c750::CreateHardwareBuffer() -- create the device buffer of a sound buffer object once the audio device is up: with a device (global 0x0143BC2C, its +0x1d4 interface set) and the "software" bit (+0x38 bit 0) clear, a descriptor of more than two channels fails with -14, otherwise the device buffer (+0x30) is created from the descriptor; no device returns 0
+-// Leaf: ?CreateHardwareBuffer@CSoundBuffer_00c3c750@@
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3C750, 69 bytes (+ int3 padding), __fastcall, plain `ret`, long status.
+-// Library: libpk audio (no PDB/RTTI); descriptive names. `this` derives from the landed vtable-0x012B4F74 base
+-//   (CVtable_012b4f74: slot 1 Close 0x00C3C450, slot 2 SetupEventNotification 0x00C3C4E0, descriptor copy +0x10, state
+-//   +0x2c); its own vtable is 0x012B4F84 (slot 1 0x00C3C720, slot 2 0x00C3C7A0). Callers 0x00C43E56 / 0x00C43F94.
+-//   The manifest's "CModeBlock_CreateAudioBuffer" is propagated.
+-// Callees: GetDesc 0x00C3C4A0 (`lea eax,[ecx+10h] ; ret`, called out of line twice), the device buffer's Create
+-//   0x00C4DC40 (it repeats the channel check itself).
+-// Shape: ONE `result = 0` variable returned at the end (`xor eax,eax` before the first test, the guard misses fall
+-//   straight to the shared `pop esi ; ret`); the channel failure is its own early return.
+-struct SBufferDesc_00c3c750 {                   // 28 bytes (the base's SNotificationDesc)
+-    unsigned long m_mode;                       // +0x00
+-    unsigned long m_channels;                   // +0x04
+-    unsigned long m_words[5];                   // +0x08
+-};
++// CSalBuffer::Use() -- create the buffer's OpenAL copy on first use: with a platform whose hardware layer exists (g_pSal, m_pHw +0x1D4)
++//   and the OpenAL buffer not yet created (+0x38 bit 0), refuse a descriptor of more than two channels with -14 (C_ERR_BUFFERTYPE),
++//   otherwise create the OpenAL buffer (+0x30) from the descriptor; without a hardware layer it returns 0
++// Leaf: ?Use@CSalBuffer@@QAEHXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3C750, 69 bytes (+ int3 padding), thiscall, plain `ret`.
++// Names (CX1 CX1_CODAUSE_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib SalBuffer.obj ?Use@CSalBuffer@@QAEHXZ
++//   (nodup, 39 bytes). Native fork: the SDK tests g_OpenAL.IsLoaded() and has no channel check; retail tests the platform's hardware
++//   layer and refuses more than two channels. Was ?CreateHardwareBuffer@CSoundBuffer_00c3c750@@QAEJXZ on a row-local model; its callers
++//   SetBuffer 0x00C43E20 and QueueBuffer 0x00C43F80 bind ?Use@CSalBuffer@@QAEHXZ since CX1_CODASNP_1 (main ruling (i)).
++// Callees: CSalBufferBase::GetDesc 0x00C3C4A0 (out of line, twice; SDK spelling, already bound there), CSalOpenALBuffer::Create
++//   0x00C4DC40 (SDK spelling; was the row-local ?Create@CDeviceBuffer_00c3c750; the address keeps its own self until its port).
++// Data: ?g_pSal@@3PAVCSalPlatform@@A (0x0143BC2C), was ?g_pAudioDevice_0143bc2c@@3PAUCAudioDevice_00c3c750@@A at the same address.
++#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
++#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
++#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
++#define FABLE_RETAIL_CCODAREFCOUNTER_OBJECT
++#define FABLE_RETAIL_CSALBUFFER_USE_PORT30
++#define FABLE_RETAIL_CSALOPENALBUFFER_ISCREATED_INLINE
++#include "engine/CSalBuffer.h"
++#include "engine/CSalPlatform.h"
+ 
+-struct CAudioDevice_00c3c750 {
+-    unsigned char _pad_0x000[0x1d4];
+-    void* m_pInterface;                         // +0x1d4
+-};
+-
+-extern CAudioDevice_00c3c750* g_pAudioDevice_0143bc2c;  // 0x0143BC2C
+-
+-struct CDeviceBuffer_00c3c750 {
+-    long Create(const SBufferDesc_00c3c750* desc);      // 0x00C4DC40
+-};
+-
+-struct CSoundBuffer_00c3c750 {
+-    virtual void v00();
+-    unsigned char _pad_0x04[0x0c];
+-    SBufferDesc_00c3c750 m_desc;                // +0x10
+-    unsigned long m_state;                      // +0x2c
+-    CDeviceBuffer_00c3c750 m_buffer;            // +0x30
+-    unsigned char _pad_0x31[7];
+-    unsigned char m_flags;                      // +0x38 (bit 0: software buffer)
+-    const SBufferDesc_00c3c750* GetDesc() const;        // 0x00C3C4A0
+-    long CreateHardwareBuffer();
+-};
+-
+-long CSoundBuffer_00c3c750::CreateHardwareBuffer()
++int CSalBuffer::Use()
+ {
+-    long result = 0;
+-    if (g_pAudioDevice_0143bc2c && g_pAudioDevice_0143bc2c->m_pInterface && !(m_flags & 1)) {
+-        if (GetDesc()->m_channels > 2)
++    int result = 0;
++    if (g_pSal && g_pSal->IsHwCreated() && !m_OALBuffer.IsCreated()) {
++        if (GetDesc().nChannels > 2)
+             return -14;
+-        result = m_buffer.Create(GetDesc());
++        result = m_OALBuffer.Create(GetDesc());
+     }
+     return result;
+-}
+\ No newline at end of file
++}

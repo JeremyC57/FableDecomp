@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+add	00c3c750	?Use@CSalBuffer@@QAEHXZ	sdk:GameCODA 2.10 SDK (CODAApi.lib SalBuffer.obj ?Use@CSalBuffer@@QAEHXZ, nodup, 39 bytes; native fork, 69 bytes: the platform hardware-layer test and the two-channel limit)	GameCODA SDK name, one source, body differs (fork); was ?CreateHardwareBuffer@CSoundBuffer_00c3c750@@QAEJXZ (CX1_CODAUSE_1)
