@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+00a5f0a0	?GetFontInfo@CStreamingFontDataBank@@QBEPAVCStreamingFontDataBankEntry@@K@Z	pdb	Ego_r.pdb 0x00BFF600 + FableWin.pdb 0x033B3820 ?GetFontInfo@CStreamingFontDataBank@@QBEPAVCStreamingFontDataBankEntry@@K@Z	A
+00a635d0	?GetFontInfo@CFontDataBank@@QBEPAVCFontDataBankEntry@@K@Z	pdb	Ego_r.pdb 0x00C05360 + FableWin.pdb 0x033B9770 ?GetFontInfo@CFontDataBank@@QBEPAVCFontDataBankEntry@@K@Z	A

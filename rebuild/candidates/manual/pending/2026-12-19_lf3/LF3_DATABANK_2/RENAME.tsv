@@ -1,0 +1,5 @@
+old	new	address	note
+?GetEntry@CFontBankB_009e2b40@@QAEPAUCFontEntry_009e2b40@@J@Z	?GetFontInfo@CStreamingFontDataBank@@QBEPAVCStreamingFontDataBankEntry@@K@Z	009e2b40	the call / reference to 0x00A5F0A0 (respell_batch)
+?GetEntry@CFontBank_009e2b40@@QAEPAUCFontEntry_009e2b40@@J@Z	?GetFontInfo@CFontDataBank@@QBEPAVCFontDataBankEntry@@K@Z	009e2b40	the call / reference to 0x00A635D0 (respell_batch)
+?GetAbilityLevel@S@@QAEJH@Z	?GetFontInfo@CStreamingFontDataBank@@QBEPAVCStreamingFontDataBankEntry@@K@Z	00a5f0a0	the self (respell_batch)
+?GetAbilityLevel@S@@QAEJH@Z	?GetFontInfo@CFontDataBank@@QBEPAVCFontDataBankEntry@@K@Z	00a635d0	the self (respell_batch)

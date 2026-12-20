@@ -1,0 +1,4 @@
+address	leaf
+009e2b40	?ReleaseFont@CFontManager@@QAEXABVCCharString@@@Z
+00a5f0a0	?GetFontInfo@CStreamingFontDataBank@@QBEPAVCStreamingFontDataBankEntry@@K@Z
+00a635d0	?GetFontInfo@CFontDataBank@@QBEPAVCFontDataBankEntry@@K@Z

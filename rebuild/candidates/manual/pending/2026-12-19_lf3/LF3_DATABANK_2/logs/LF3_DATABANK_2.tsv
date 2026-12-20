@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00a5f0a0	LF3	respell	X_self	self_other	?GetFontInfo@CStreamingFontDataBank@@QBEPAVCStreamingFontDataBankEntry@@K@Z	00a5f0a0,009e2b40	
+00a635d0	LF3	respell	X_self	self_other	?GetFontInfo@CFontDataBank@@QBEPAVCFontDataBankEntry@@K@Z	00a635d0,009e2b40	
