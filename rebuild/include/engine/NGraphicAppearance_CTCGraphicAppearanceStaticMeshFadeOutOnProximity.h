@@ -9,6 +9,12 @@ class CTCGraphicAppearanceStaticMeshFadeOutOnProximity:public CTCBase,public CAG
 public:
     CPrimitive* PrimHandle;
     virtual bool OnAppearanceDraw(CTCGraphicAppearance&,const CGraphicAppearanceDrawInfo&);
+#ifdef FABLE_RETAIL_CTCSMFADE_ONAPPEARANCECLEAR
+    // LF5 opt-in (link-first, row 0x0077BE30): Ego_r.pdb 0x00785750 + FableWin.pdb 0x0263C5D0 ?OnAppearanceClear@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UAEXXZ, the
+    // CAGraphicAppearanceComponent slot override (`mov dword ptr [ecx+4],0 ; ret`: PrimHandle +0x10 from the component base +0x0C). Declaration only:
+    // an override of the base slot, no new slot, no layout change.
+    virtual void OnAppearanceClear();
+#endif
 };
 }
 FABLE_STATIC_ASSERT(sizeof(NGraphicAppearance::CTCGraphicAppearanceStaticMeshFadeOutOnProximity)==20);

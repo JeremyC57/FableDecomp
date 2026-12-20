@@ -1,0 +1,6 @@
+rc=145 LNK2005/LNK1169 lines=5
+0077b9a0.obj : error LNK2005: "public: void __thiscall T::Clear(void)" (?Clear@T@@QAEXXZ) already defined in 0077b240.obj
+0077be30.obj : error LNK2005: "public: void __thiscall T::Clear(void)" (?Clear@T@@QAEXXZ) already defined in 0077b240.obj
+0077c350.obj : error LNK2005: "public: void __thiscall T::Clear(void)" (?Clear@T@@QAEXXZ) already defined in 0077b240.obj
+007a6690.obj : error LNK2005: "public: void __thiscall T::Clear(void)" (?Clear@T@@QAEXXZ) already defined in 0077b240.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_lf_LF5_GAPPCLEAR_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

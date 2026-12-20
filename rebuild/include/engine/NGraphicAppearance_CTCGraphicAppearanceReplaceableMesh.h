@@ -14,6 +14,12 @@ public:
  CPrimitive* PrimHandle;
  CDefPointer<const CReplaceableMeshDef> PDef;
  virtual bool OnAppearanceDraw(CTCGraphicAppearance&,const CGraphicAppearanceDrawInfo&);
+#ifdef FABLE_RETAIL_CTCREPLACEABLEMESH_ONAPPEARANCECLEAR
+ // LF5 opt-in (link-first, row 0x007A6690): Ego_r.pdb 0x007AB440 + FableWin.pdb 0x026C4420 ?OnAppearanceClear@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEXXZ, the
+ // CAGraphicAppearanceComponent slot override (`mov dword ptr [ecx+0Ch],0 ; ret`: PrimHandle +0x18 from the component base +0x0C). Declaration only:
+ // an override of the base slot, no new slot, no layout change.
+ virtual void OnAppearanceClear();
+#endif
 #ifdef FABLE_RETAIL_CTCREPLACEABLEMESH_REPLACEMESHBYINDEX
  // NF200 opt-in (2026-11-20, row 0x006412B0 CTCLight::SetActive): Ego_r.pdb 0x007AB780 + FableWin.pdb 0x026C4B30
  // ?ReplaceMeshByIndex@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@QAEXK@Z, out of line in retail at 0x007A69F0 (landed).

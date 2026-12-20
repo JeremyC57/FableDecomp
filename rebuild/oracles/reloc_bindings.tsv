@@ -46137,3 +46137,9 @@ __real@40c90fdb	0128f608	00b4ac10
 ?IsRemoveOnDeactivate@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UBE_NXZ	008c36a0	008c36a0
 ?IsRemoveOnDeactivate@CModeBriarRoseTeleportIntangible@NCreatureMode@@UBE_NXZ	008c37b0	008c37b0
 ?GetHoldingAnimIndex@CModeCarryingWeaponStand@NCreatureMode@@MBEJXZ	008e3600	008e3600
+?OnAppearanceClear@CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@UAEXXZ	0077b240	0077b240
+?OnAppearanceClear@CTCGraphicAppearanceStaticMesh@NGraphicAppearance@@UAEXXZ	0077b9a0	0077b9a0
+?OnAppearanceClear@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UAEXXZ	0077be30	0077be30
+?OnAppearanceClear@CTCGraphicAppearanceSprite@NGraphicAppearance@@UAEXXZ	0077c350	0077c350
+?GetMeshesUsed@CTCGraphicAppearanceSprite@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z	0077c3d0	0077c3d0
+?OnAppearanceClear@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEXXZ	007a6690	007a6690

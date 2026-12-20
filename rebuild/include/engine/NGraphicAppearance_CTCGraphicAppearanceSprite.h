@@ -21,6 +21,18 @@ public:
  static CCharString FABLE_FASTCALL StatGetClassTypeName() { return CCharString("CTCGraphicAppearanceSprite"); }
  void SetRotationAngle(float angle);                                    // 0x0077C490
 #endif
+#ifdef FABLE_RETAIL_CTCGRAPHICAPPEARANCESPRITE_ONAPPEARANCECLEAR
+ // LF5 opt-in (link-first, row 0x0077C350): Ego_r.pdb 0x00785BF0 + FableWin.pdb 0x0263D740 ?OnAppearanceClear@CTCGraphicAppearanceSprite@NGraphicAppearance@@UAEXXZ, the
+ // CAGraphicAppearanceComponent slot override (`mov dword ptr [ecx+20h],0 ; ret`: PrimHandle +0x2C from the component base +0x0C). Declaration only:
+ // an override of the base slot, no new slot, no layout change.
+ virtual void OnAppearanceClear();
+#endif
+#ifdef FABLE_RETAIL_CTCGRAPHICAPPEARANCESPRITE_GETMESHESUSED
+ // LF5 opt-in (link-first, row 0x0077C3D0): Ego_r.pdb 0x00785C80 + FableWin.pdb 0x0263E0F0
+ // ?GetMeshesUsed@CTCGraphicAppearanceSprite@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z,
+ // the CAGraphicAppearanceComponent slot override (empty: `ret 4`). Declaration only: an override of the base slot, no new slot, no layout change.
+ virtual void GetMeshesUsed(std::vector<CMeshInfo>&) const;
+#endif
 protected:
  float GetInterpolatedAnimStage(float)const;
  float RotationAmountPerFrame,RotationAngle,OldRotationAngle,AnimStage,LastAnimStage,AnimSpeed;

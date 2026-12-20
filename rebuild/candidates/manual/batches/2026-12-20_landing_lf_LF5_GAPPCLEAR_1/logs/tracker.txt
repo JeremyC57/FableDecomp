@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	0077b240	standin	->	agree_pdb	1	?OnAppearanceClear@CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@UAEXXZ
+MOVE	0077b9a0	standin	->	agree_pdb	1	?OnAppearanceClear@CTCGraphicAppearanceStaticMesh@NGraphicAppearance@@UAEXXZ
+MOVE	0077be30	standin	->	agree_pdb	1	?OnAppearanceClear@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UAEXXZ
+MOVE	0077c350	standin	->	agree_pdb	1	?OnAppearanceClear@CTCGraphicAppearanceSprite@NGraphicAppearance@@UAEXXZ
+MOVE	0077c3d0	standin	->	agree_pdb	1	?GetMeshesUsed@CTCGraphicAppearanceSprite@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z
+MOVE	007a6690	standin	->	agree_pdb	1	?OnAppearanceClear@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

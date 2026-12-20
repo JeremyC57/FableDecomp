@@ -1,0 +1,19 @@
+addr       parity           behav  name
+0077b240   MATCH            PASS   vfunc_1
+0077b9a0   MATCH            PASS   vfunc_1
+0077be30   MATCH            PASS   vfunc_1
+0077bec0   RELOCATION_MATCH PASS   OnAppearanceDraw
+0077c260   RELOCATION_MATCH PASS   GetClassTypeName
+0077c350   MATCH            PASS   vfunc_1
+0077c3d0   MATCH            PASS   vfunc_2
+007a6690   MATCH            PASS   vfunc_1
+
+WINS: 8
+  0077b240 MATCH NGraphicAppearance::CTCGraphicAppearanceAnimatedMesh::?OnAppearanceClear@CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@UAEXXZ
+  0077b9a0 MATCH NGraphicAppearance::CTCGraphicAppearanceStaticMesh::?OnAppearanceClear@CTCGraphicAppearanceStaticMesh@NGraphicAppearance@@UAEXXZ
+  0077be30 MATCH NGraphicAppearance::CTCGraphicAppearanceStaticMeshFadeOutOnProximity::?OnAppearanceClear@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UAEXXZ
+  0077bec0 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceStaticMeshFadeOutOnProximity::?OnAppearanceDraw@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UAE_NAAVCTCGraphicAppearance@2@ABVCGraphicAppearanceDrawInfo@2@@Z
+  0077c260 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceStaticMeshFadeOutOnProximity::?GetClassTypeName@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UBE?AVCCharString@@XZ
+  0077c350 MATCH NGraphicAppearance::CTCGraphicAppearanceSprite::?OnAppearanceClear@CTCGraphicAppearanceSprite@NGraphicAppearance@@UAEXXZ
+  0077c3d0 MATCH _gapscan::?GetMeshesUsed@CTCGraphicAppearanceSprite@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z
+  007a6690 MATCH NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh::?OnAppearanceClear@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEXXZ

@@ -1,0 +1,4 @@
+0077b9a0.obj : error LNK2005: "public: void __thiscall T::Clear(void)" (?Clear@T@@QAEXXZ) already defined in 0077b240.obj
+0077be30.obj : error LNK2005: "public: void __thiscall T::Clear(void)" (?Clear@T@@QAEXXZ) already defined in 0077b240.obj
+0077c350.obj : error LNK2005: "public: void __thiscall T::Clear(void)" (?Clear@T@@QAEXXZ) already defined in 0077b240.obj
+007a6690.obj : error LNK2005: "public: void __thiscall T::Clear(void)" (?Clear@T@@QAEXXZ) already defined in 0077b240.obj

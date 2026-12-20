@@ -1,0 +1,9 @@
+orphan check: 6 symbols to census (--symbols)
+orphan check: 30 landed candidate objects
+orphan check: symbol cache 30 hits, 0 compiled ($S/orphan_cache)
+  ?GetMeshesUsed@CTCGraphicAppearanceSprite@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnAppearanceClear@CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@UAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?OnAppearanceClear@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?OnAppearanceClear@CTCGraphicAppearanceSprite@NGraphicAppearance@@UAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?OnAppearanceClear@CTCGraphicAppearanceStaticMesh@NGraphicAppearance@@UAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?OnAppearanceClear@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UAEXXZ: 1 landed objects define or reference it, 1 not cleared
