@@ -1,0 +1,7 @@
+address	head_leaf	new_leaf	map_old	map_new
+004af670	?GetAvailableQuestCardDefNameFromScriptName@CQuestManager@@QBEABVCCharString@@ABV2@@Z	?GetAvailableQuestCardDefNameFromScriptName@CQuestManager@@QBEABVCCharString@@ABV2@@Z	?Compare_00411570@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z
+004af740	?GetIndexFromRegisteredQuest@CQuestManager@@QBEJABVCCharString@@@Z	?GetIndexFromRegisteredQuest@CQuestManager@@QBEJABVCCharString@@@Z	?Compare_00411570@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z
+004affa0	?RemoveBoastsForScript@CQuestManager@@QAEXVCCharString@@@Z	?RemoveBoastsForScript@CQuestManager@@QAEXVCCharString@@@Z	?Compare_00411570@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z
+004b0030	?RemoveAcceptedBoastsForScript@CQuestManager@@QAEXVCCharString@@@Z	?RemoveAcceptedBoastsForScript@CQuestManager@@QAEXVCCharString@@@Z	?Compare_00411570@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z
+004b2490	?SetQuestAsPersistent@CQuestManager@@QAEXABVCCharString@@_N@Z	?SetQuestAsPersistent@CQuestManager@@QAEXABVCCharString@@_N@Z	?Compare_00411570@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z
+004b3900	?AddQuestRegion@CQuestManager@@QAEXABVCCharString@@PBVCRegion@@@Z	?AddQuestRegion@CQuestManager@@QAEXABVCCharString@@PBVCRegion@@@Z	?Compare_00411570@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z
