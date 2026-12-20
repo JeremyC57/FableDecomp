@@ -1,0 +1,2 @@
+address	head_leaf	new_leaf	map_old	map_new
+0087e840	?FinishAction@CCreatureAction_Die@@UAEXXZ	?FinishAction@CCreatureAction_StabbedToDeath@@UAEXXZ	?FinishAction@Base@@UAEXXZ	?FinishAction@CCreatureActionBase@@UAEXXZ

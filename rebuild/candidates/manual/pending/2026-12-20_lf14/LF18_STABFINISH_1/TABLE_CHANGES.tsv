@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+rewitness	?FinishAction@Base@@UAEXXZ	00694430	008ed830	respell_batch LF18_STABFINISH_1: the witness is respelt; 1 binders remain
+add	?FinishAction@CCreatureAction_StabbedToDeath@@UAEXXZ	0087e840	0087e840	respell_batch LF18_STABFINISH_1: the PDB spelling, bound by 0087e840

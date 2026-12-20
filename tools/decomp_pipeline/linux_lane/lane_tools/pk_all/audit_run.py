@@ -85,7 +85,7 @@ def main():
             if k == 'toolchain_library' or not purity.is_genuine(src0):
                 rec.update(grade='SKIP_' + k); out.write(json.dumps(rec) + '\n'); out.flush(); continue
             retail = bytes.fromhex(orc[a][3])
-            ext = V.funclet_extractor(int(c['funclet_offset']), len(retail), retail) if c.get('funclet_offset') is not None else None
+            ext = V.funclet_extractor(int(c['funclet_offset']), len(retail), retail, V.funclet_parent_leaf(src0)) if c.get('funclet_offset') is not None else None
             try:
                 st, built, sec = V.parity_of(src0, a, leaf, retail, wd, e, extra=flags, text_extractor=ext)
             except Exception as ex:

@@ -44,10 +44,10 @@ mine = [a for i, a in enumerate(addrs) if i % NW == W]
 e = V.env(); active = None
 OVR = json.load(open(os.environ['CENSUS_OVERRIDE'])) if os.environ.get('CENSUS_OVERRIDE') else {}
 log = open(f'{C}/logs/w{TAG}.log', 'a'); t0 = time.time(); n = 0
-def funclet_pairs(obj, a, retail, off, built):
+def funclet_pairs(obj, a, retail, off, built, parent=None):
     """relocations of the $L slice the grader compared (funclet_extractor picks block + offset)"""
     out = subprocess.run([V.OBJDUMP, "-dr", "-w", str(obj)], capture_output=True, text=True).stdout
-    ext = V.funclet_extractor(off, len(retail), retail)
+    ext = V.funclet_extractor(off, len(retail), retail, parent)
     blk, sec, lab, o = ext(obj, "")
     pairs = []; bl = list(R._blocks(out))
     hit = [(bsec, start) for bsec, start, name, ln, rel in bl if name == lab]
@@ -95,9 +95,10 @@ for a in mine:
         else:
             fo = re.search(r"funclet block offset (0x[0-9a-fA-F]+|\d+)", src0)
             ext = None
-            if fo and "Unwind@" in name: ext = V.funclet_extractor(int(fo.group(1), 0), len(retail), retail); kind = 'F'
+            fparent = V.funclet_parent_leaf(src0)   # the parent's own $L block when several match (ruling 2026-12-20)
+            if fo and "Unwind@" in name: ext = V.funclet_extractor(int(fo.group(1), 0), len(retail), retail, fparent); kind = 'F'
             elif ov and 'funclet' in ov:   # probe: grade as an EH funclet slice (offset searched, as funclet_extractor does)
-                fo = re.match(r'(.*)', str(ov['funclet'])); ext = V.funclet_extractor(int(ov['funclet']), len(retail), retail); kind = 'F'
+                fo = re.match(r'(.*)', str(ov['funclet'])); ext = V.funclet_extractor(int(ov['funclet']), len(retail), retail, fparent); kind = 'F'
             work = V.shard_directory(V.WORK_ROOT, a, leaf=True); work.mkdir(parents=True, exist_ok=True)
             st, built, sec = V.parity_of(src, a, leaf, retail, work, e, extra=extra, text_extractor=ext)
             status = st; obj = work / f"{a}.obj"
@@ -108,7 +109,7 @@ for a in mine:
                 if selfsym and V.anon_norm(leaf) not in V.anon_norm(selfsym):
                     note = ('LEAF_NOT_GRADED leaf=' + leaf[:80] + ' graded=' + selfsym[:80] + (';' + note if note else ''))
             if not obj.exists(): status = 'NO_OBJECT:' + st
-            elif ext is not None: pairs = funclet_pairs(obj, a, retail, int(fo.group(1), 0), built)
+            elif ext is not None: pairs = funclet_pairs(obj, a, retail, int(fo.group(1), 0), built, fparent)
             else:
                 with contextlib.redirect_stdout(io.StringIO()):
                     hard, warn, pp = R.check(ROOT, V.OBJDUMP, obj, leaf, a, retail, built=built)
