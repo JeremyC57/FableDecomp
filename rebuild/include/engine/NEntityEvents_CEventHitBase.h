@@ -78,6 +78,13 @@ public:
     virtual ~CEventHitBase();                            // slot 0
     CThing* GetPHitBy() const;                           // 0x00810FC0 PHitParams->PThingHitting
     CThing* GetPWeaponUsed() const;                      // 0x00810FD0 PHitParams->PWeapon
+#ifdef FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBASE_HITFLAGS
+    // LF5 opt-in (link-first, rows 0x00810F00 / 0x00810F10): Ego_r.pdb 0x00807020 / 0x00807030 + FableWin.pdb 0x025A7CE0 / 0x025A7D10
+    // ?IsKnockDown@ / ?IsDecapitate@CEventHitBase@NEntityEvents@@QBE_NXZ, out of line in retail (`mov eax,[ecx+8] ; mov al,[eax+1Ah|1Bh] ;
+    // ret`: the hit parameters' KnockDown / Decapitate). The landed callers 0x0094E480 / 0x00970190 bind IsKnockDown. Declarations only.
+    bool IsKnockDown() const;                            // 0x00810F00
+    bool IsDecapitate() const;                           // 0x00810F10
+#endif
 #ifdef FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBASE_GETHITPARAMS
     // wf18 row 0x0094F180: Ego_r ?GetHitParams@CEventHitBase@NEntityEvents@@QBEABVCHitParameters@@XZ, out of line in retail (0x00810F40).
     const CHitParameters& GetHitParams() const;                    // 0x00810F40

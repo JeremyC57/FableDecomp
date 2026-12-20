@@ -1,0 +1,4 @@
+??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z
+??RCIsHitEventHitByShot@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z
+?IsDecapitate@CEventHitBase@NEntityEvents@@QBE_NXZ
+?IsKnockDown@CEventHitBase@NEntityEvents@@QBE_NXZ

@@ -1,0 +1,9 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: operator ??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z: 19 class-token rows, 19 define or spell it (preprocessed text)
+orphan check: operator ??RCIsHitEventHitByShot@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z: 27 class-token rows, 27 define or spell it (preprocessed text)
+orphan check: 138 landed candidate objects
+orphan check: symbol cache 138 hits, 0 compiled ($S/orphan_cache)
+  ??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??RCIsHitEventHitByShot@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z: 5 landed objects define or reference it, 5 not cleared
+  ?IsDecapitate@CEventHitBase@NEntityEvents@@QBE_NXZ: 2 landed objects define or reference it, 2 not cleared
+  ?IsKnockDown@CEventHitBase@NEntityEvents@@QBE_NXZ: 2 landed objects define or reference it, 2 not cleared

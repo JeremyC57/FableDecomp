@@ -4828,8 +4828,8 @@ address	name	length	bytes
 007e7450	CScriptGameResourceObjectScriptedThingBase::IsPerformingScriptTask	15	8b490885c9750332c0c38b01ff6068
 007e7460	CScriptGameResourceObjectScriptedThingBase::IsFollowingThing	15	8b490885c9750332c0c38b01ff606c
 007f6150	CTCUserActionPointBase::IsActionPointFree	15	8b41488b1033c93bd00f95c18ac1c3
-00810f60	std::_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&>	15	8b4424048b4808e884790500c20400
-00810f70	std::_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&>	15	8b4424048b4808e844790500c20400
+00810f60	NEntityEvents::CIsHitEventHitByExplosion::operator	15	8b4424048b4808e884790500c20400
+00810f70	NEntityEvents::CIsHitEventHitByShot::operator	15	8b4424048b4808e844790500c20400
 00810f80	NEntityEvents::CIsHitEventHitByMelee::operator()	15	8b4424048b4808e8d4780500c20400
 00856b10	CCombatActionBase::GetCombatManager	15	83c108e838b01a008bc8e9b1b3e0ff
 00860940	CVillageTaskPatrol::IsValid	15	83c108e808121a00f7d81bc0f7d8c3
@@ -21130,7 +21130,7 @@ address	name	length	bytes
 006bf890	CTCBuyableHouse::GetIsInitiallyEmpty	7	8b410c8a4026c3
 007022e0	CTCShotDefinitionBase::CanBeHitByMeleeStrike	7	8b410c8a4059c3
 00810ef0	NEntityEvents::CEventHitBase::IsFlourish	7	8b41088a401dc3
-00810f00	CTCShotDefinitionBase::CanBeHitByMeleeStrike	7	8b41088a401ac3
+00810f00	NEntityEvents::CEventHitBase::IsKnockDown	7	8b41088a401ac3
 0084d7c0	NCameraModes::CBase::IsRaiseUpOnHeroNearby	7	8b41448a4060c3
 0084d7d0	NCameraModes::CBase::IsStretchAroundHero	7	8b41448a4061c3
 00724ba0	CTCPhysicsStandard::IsPhysicsEnabled	12	8a8185000000c0e8022401c3

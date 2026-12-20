@@ -7455,7 +7455,6 @@ __imp__LoadLibraryW@4	0143fe38	00401fe0
 ?ConvertToThisVersion@?$CReplaceSerialise@VCFileFormatLevel@@VCOldFileFormatLevel3@@@@SIXPAX@Z	00519510	0051a240
 ??RCThingFilter_IsValidAttackTargetForCreature@?A0x9be6fef6@@QBE_NABUCThing@@@Z	007f6df0	007f7040
 ?IsDecapitate@CEventHitBase@NEntityEvents@@QBE_NXZ	00810f10	008d4b50
-??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NABUCEventBase@@@Z	00810f60	0094e530
 ?Reset@LHHttp2@LHNetworkLib@@QAEXXZ	0083ff80	00840070
 ___WSAFDIsSet@8	00c003ec	008f8210
 __imp__select@20	0144055c	008f8210
@@ -44010,7 +44009,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?clear@list_T_00cdb530@std@@QAEXXZ	00cd4df0	00cdb530
 ?clear@list_T_00cdb730@std@@QAEXXZ	00cd4df0	00cdb730
 ?cons_construct_0076d4f0@@YIXPAXPAUPair@@@Z	0076d4f0	006a7a40
-?cons_helper_008688c0@@YIXPAX@Z	008688c0	00810f70
 ?construct_00578c8d@AllocT@@QAEPAUEWeaponClass@@PAU2@PAD@Z	00578c8d	005790fc
 ?construct_0057f2d1@AllocT@@QAEPAUEWeaponClass@@PAU2@PAD@Z	0057f2d1	0057f992
 ?construct_005ba30d@AllocT@@QAEPAUEWeaponClass@@PAU2@PAD@Z	005ba30d	005ba7f9
@@ -46238,3 +46236,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?DeleteData@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@SIXPAX@Z	0073cc90	0073cc90
 ?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z	00a51190	00a51190
 ?DeleteData@?$CCountedPointer@VC3DAnimationSequenceData@@@@SIXPAX@Z	00a511a0	00a511a0
+??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z	00810f60	00810f60

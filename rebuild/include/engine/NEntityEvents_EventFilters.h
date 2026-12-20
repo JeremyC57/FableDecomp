@@ -26,6 +26,12 @@ private:long WorldFrame;
 };
 class CIsHitEventHitByShot {public:CIsHitEventHitByShot(){} bool operator()(const CEventHitBase*)const;};
 class CIsHitEventHitByMelee {public:CIsHitEventHitByMelee(){} bool operator()(const CEventHitBase*)const;};
+#ifdef FABLE_RETAIL_NENTITYEVENTS_CISHITEVENTHITBYEXPLOSION
+// LF5 opt-in (link-first, row 0x00810F60): Ego_r.pdb 0x00807080 + FableWin.pdb 0x025A7730
+// ??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z, out of line in retail at 0x00810F60, 0x10 before the
+// CIsHitEventHitByShot operator 0x00810F70 (Ego_r 0x00807090), as declared above. Declaration only.
+class CIsHitEventHitByExplosion {public:CIsHitEventHitByExplosion(){} bool operator()(const CEventHitBase*)const;};
+#endif
 #ifdef FABLE_RETAIL_NENTITYEVENTS_CISHITEVENTHITBY
 // chunk Q15 (row 0x00738A80): Ego_r.pdb CIsHitEventHitBy (4 bytes: CThing* HitBy +0); operator() inline in retail
 // (GetPHitBy 0x00810FC0, then `cmp eax,[HitBy]`). FableWin.pdb name set: CFilter_Bind2/3 instances with CIsHitEventHitBy@2.

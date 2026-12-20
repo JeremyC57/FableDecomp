@@ -1,25 +1,19 @@
-// CTCShotDefinitionBase::CanBeHitByMeleeStrike() -- returns the byte at +0x1a of the object pointed to by +0x8
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00810F00, oracle length 7 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov eax,[ecx+0x8] ; mov al,[eax+0x1a] ; ret
-// Virtual getter through one pointer member: loads the object at +0x8 and returns its byte at
-// +0x1a in al. Classes and member names are descriptive (vtable-slot label for the class).
-// One of 11 bodies of this shape.
-struct CTarget {
-    unsigned char _pad[0x1a];
-    unsigned char m_value;                 // +0x1a
-};
+// NEntityEvents::CEventHitBase::IsKnockDown() const -- the hit parameters' KnockDown flag
+// Leaf: ?IsKnockDown@CEventHitBase@NEntityEvents@@QBE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00810F00: `mov eax,[ecx+8] ; mov al,[eax+1Ah] ; ret` (PHitParams +0x08 -> CHitParameters::KnockDown +0x1A).
+// Name evidence: Ego_r.pdb 0x00807020 + FableWin.pdb 0x025A7CE0 ?IsKnockDown@CEventHitBase@NEntityEvents@@QBE_NXZ (Ego_r donor order IsKnockDown / IsDecapitate =
+//   retail 0x00810F00 / 0x00810F10); retail symbol map P1 (ref); the landed callers 0x0094E480 / 0x00970190 bind this spelling (census).
+//   Was a made-up `CanBeHitByMeleeStrike` view (a generated body-shape label that collides with the real
+//   NThingShot::CTCShotDefinitionBase::CanBeHitByMeleeStrike 0x007BEFA0).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBASE_HITFLAGS
+#include "engine/CThing.h"                     // CIntelligentPointer<CThing> members of CHitParameters need the complete CThing
+#include "engine/CCountedPointer.h"
+#include "engine/NEntityEvents_CEventHitBase.h"
 
-struct CTCShotDefinitionBase {
-    virtual void v00();
-    virtual unsigned char CanBeHitByMeleeStrike();
-    unsigned char _pad[0x4];
-    CTarget* m_target;                     // +0x8
-};
-
-unsigned char CTCShotDefinitionBase::CanBeHitByMeleeStrike()
+bool NEntityEvents::CEventHitBase::IsKnockDown() const
 {
-    return m_target->m_value;
+    return PHitParams->IsKnockDown();
 }

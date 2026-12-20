@@ -1,0 +1,10 @@
+orphan check: 5 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15580 live self addresses added)
+orphan check: 5 symbols lose their last address
+orphan check: operator ??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NABUCEventBase@@@Z: 19 class-token rows, 19 define or spell it (preprocessed text)
+orphan check: 121 landed candidate objects
+orphan check: symbol cache 121 hits, 0 compiled ($S/orphan_cache)
+  ??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NABUCEventBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CanBeHitByMeleeStrike@@YI_NPAUCTCShotDefinitionBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@UAEEXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Cons_val@@YIXPAUAlloc@@PAUPair@@PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?cons_helper_008688c0@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared

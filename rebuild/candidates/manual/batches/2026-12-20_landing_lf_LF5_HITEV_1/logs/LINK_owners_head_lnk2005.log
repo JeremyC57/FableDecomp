@@ -1,0 +1,1 @@
+00810f70.obj : error LNK2005: "void __fastcall Cons_val(struct Alloc *,struct Pair *,char *)" (?Cons_val@@YIXPAUAlloc@@PAUPair@@PAD@Z) already defined in 00810f60.obj

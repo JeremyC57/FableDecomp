@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00810f00   MATCH            PASS   IsKnockDown
+00810f10   MATCH            PASS   IsDecapitate
+00810f70   WARN STANDIN_LEAF ??RCIsHitEventHitByShot@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z (catalog NEntityEvents::CIsHitEventHitByShot::operator; names another function)
+00810f70   RELOCATION_MATCH PASS   operator
+
+WINS: 3
+  00810f00 MATCH CTCShotDefinitionBase::?IsKnockDown@CEventHitBase@NEntityEvents@@QBE_NXZ
+  00810f10 MATCH NEntityEvents::CEventHitBase::?IsDecapitate@CEventHitBase@NEntityEvents@@QBE_NXZ
+  00810f70 RELOCATION_MATCH _global::??RCIsHitEventHitByShot@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z

@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	00810f00	split_fixable	->	agree_pdb	1	?IsKnockDown@CEventHitBase@NEntityEvents@@QBE_NXZ
+MOVE	00810f10	split_fixable	->	agree_pdb	1	?IsDecapitate@CEventHitBase@NEntityEvents@@QBE_NXZ
+MOVE	00810f60	split_unknown	->	agree_pdb	1	??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z
+MOVE	00810f70	split_fixable	->	agree_pdb	1	??RCIsHitEventHitByShot@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z
+MOVE	008688c0	split_fixable	->	agree_pdb	1	?IsShotStrike@CHitParameters@@QBE_NXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

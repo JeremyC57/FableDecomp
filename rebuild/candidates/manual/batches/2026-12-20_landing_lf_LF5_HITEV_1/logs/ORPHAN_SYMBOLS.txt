@@ -1,0 +1,5 @@
+??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NABUCEventBase@@@Z	00810f60
+?CanBeHitByMeleeStrike@@YI_NPAUCTCShotDefinitionBase@@@Z	00810f10
+?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@UAEEXZ	00810f00
+?Cons_val@@YIXPAUAlloc@@PAUPair@@PAD@Z	00810f60,00810f70
+?cons_helper_008688c0@@YIXPAX@Z	008688c0

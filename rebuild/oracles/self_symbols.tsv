@@ -11708,12 +11708,12 @@ address	symbol	status	leaf_given
 0080fd90	?OnInitialActivate@CTCNymph@@UAEXXZ	RELOCATION_MATCH	OnInitialActivate
 008100a0	?OnInitialActivate@CTCDExplosiveTrail@@UAEXXZ	RELOCATION_MATCH	OnInitialActivate
 00810d40	?push_back@?$list@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@std@@QAEXABU?$pair@V?$CIntelligentPointer@VCThing@@@@J@2@@Z	RELOCATION_MATCH	?push_back@?$list@
-00810f00	?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@UAEEXZ	MATCH	CanBeHitByMeleeStrike
-00810f10	?CanBeHitByMeleeStrike@@YI_NPAUCTCShotDefinitionBase@@@Z	MATCH	CanBeHitByMeleeStrike
+00810f00	?IsKnockDown@CEventHitBase@NEntityEvents@@QBE_NXZ	MATCH	?IsKnockDown@CEventHitBase@NEntityEvents@@QBE_NXZ
+00810f10	?IsDecapitate@CEventHitBase@NEntityEvents@@QBE_NXZ	MATCH	?IsDecapitate@CEventHitBase@NEntityEvents@@QBE_NXZ
 00810f30	?GetFloatThrough_0x08_0x2c_00810f30@_unattributed@@QAEMXZ	MATCH	?GetFloatThrough_0x08_0x2c_00810f30@_unattributed@@
 00810f50	?IsHitBlockedCall@@YIEPAX0PAUX@@@Z	MATCH	??RCIsHitEventBlocked@
-00810f60	?Cons_val@@YIXPAUAlloc@@PAUPair@@PAD@Z	RELOCATION_MATCH	CEntry>_const&>
-00810f70	?Cons_val@@YIXPAUAlloc@@PAUPair@@PAD@Z	RELOCATION_MATCH	CEntry>_const&>
+00810f60	??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z	RELOCATION_MATCH	??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z
+00810f70	??RCIsHitEventHitByShot@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z	RELOCATION_MATCH	??RCIsHitEventHitByShot@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z
 00810f90	??RCIsHitEventHasHitByThing@@QAE_NPBUSHitEvent_00810f90@@@Z	RELOCATION_MATCH	operator
 008110a0	??0CEventHitThing@NEntityEvents@@QAE@ABVCThing@@AAV2@_N22PBV2@22@Z	RELOCATION_MATCH	??0CEventHitThing@NEntityEvents@@QAE@ABVCThing@@AAV2@_N22PBV2@22@Z
 00811100	??RCIsHitEventHitByThingWithScriptName@@QBE_NABUCHitEvent@@@Z	RELOCATION_MATCH	??RCIsHitEventHitByThingWithScriptName

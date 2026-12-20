@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00810f60   WARN STANDIN_LEAF ??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z (catalog NEntityEvents::CIsHitEventHitByExplosion::operator; names another function)
+00810f60   RELOCATION_MATCH PASS   operator
+0094e530   RELOCATION_MATCH PASS   GetEvent
+
+WINS: 2
+  00810f60 RELOCATION_MATCH _global::??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z
+  0094e530 RELOCATION_MATCH CTCEntityEvents::??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitByExplosion@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitByExplosion@2@@@@Z

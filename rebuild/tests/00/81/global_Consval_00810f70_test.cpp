@@ -1,9 +1,21 @@
+// Behaviour test for NEntityEvents::CIsHitEventHitByShot::operator() (0x00810F70): portable model of the row (the hit event's
+// CCountedPointer<CHitParameters> at +8 is asked IsShotStrike).
 #include <cstdio>
-struct Pair; struct Alloc;
-static void* g_v=0;
-static void cons_helper_008688c0(void* p){ g_v=p; }
-static void Cons_val(Alloc* self, Pair* dst, char* val){ (void)self; (void)dst; cons_helper_008688c0(*reinterpret_cast<void**>(val + 8)); }
-int main(){ char blk[16]; void* inner=(void*)0x77; *reinterpret_cast<void**>(blk+8)=inner;
- Cons_val((Alloc*)1,(Pair*)2,blk);
- if(g_v!=inner){ std::printf("00810f70_TEST FAIL\n"); return 1;}
- std::printf("00810f70_TEST PASS\n"); return 0;}
+class CHitParametersModel { public: bool Answer; bool IsShotStrike() const { return Answer; } };
+struct CCountedPointerModel { CHitParametersModel* Data; CHitParametersModel* operator->() const { return Data; } };
+class CEventHitBaseModel { public: void* vptr; long WorldFrame; CCountedPointerModel PHitParams; };
+class CIsHitEventHitByShotModel { public: bool operator()(const CEventHitBaseModel* pevent) const; };
+bool CIsHitEventHitByShotModel::operator()(const CEventHitBaseModel* pevent) const
+{
+    return pevent->PHitParams->IsShotStrike();
+}
+int main()
+{
+    CHitParametersModel yes, no; yes.Answer = true; no.Answer = false;
+    CEventHitBaseModel e; e.vptr = 0; e.WorldFrame = 0; CIsHitEventHitByShotModel f;
+    e.PHitParams.Data = &yes; bool a = f(&e);
+    e.PHitParams.Data = &no; bool b = f(&e);
+    if (a && !b) { std::printf("00810f70_TEST PASS\n"); return 0; }
+    std::printf("00810f70_TEST FAIL\n");
+    return 1;
+}
