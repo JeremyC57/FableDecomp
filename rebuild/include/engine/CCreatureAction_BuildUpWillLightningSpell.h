@@ -28,7 +28,8 @@ public:
     // out of line in retail at 0x008BCB80, in the landed row's spelling ??0CCreatureAction_BuildUpWillLightningSpell@@QAE@PAVCThingCreatureBase@@@Z
     // so the caller links to it. Ego_r.pdb 0x008F51B0 + FableWin.pdb 0x02A1EB60 spell the creature by reference (..@@QAE@AAVCThingCreatureBase@@@Z): a
     // parameter-type respell of that self row, handed back as a NAME_FIXES line (same bytes: both push the pointer).
-    CCreatureAction_BuildUpWillLightningSpell(CThingCreatureBase* creature);   // 0x008BCB80
+    // LF2_WLCTOR_1: the self row and this declaration respelt together to the PDB reference form above (AAV); same bytes.
+    CCreatureAction_BuildUpWillLightningSpell(CThingCreatureBase& creature);   // 0x008BCB80
 #endif
 public:
 };

@@ -1,0 +1,1 @@
+$S/land_lf_LF2_WLCTOR_1/own_head/008bcb80.obj $S/land_lf_LF2_WLCTOR_1/own_head/007a2640.obj

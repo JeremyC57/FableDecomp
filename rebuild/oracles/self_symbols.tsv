@@ -14098,7 +14098,7 @@ address	symbol	status	leaf_given
 008bc790	??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@@Z
 008bc8c0	??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@JM@Z	RELOCATION_MATCH	??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@JM@Z
 008bca00	??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@JMAAVCThing@@@Z	RELOCATION_MATCH	??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@JMAAVCThing@@@Z
-008bcb80	??0CCreatureAction_BuildUpWillLightningSpell@@QAE@PAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_BuildUpWillLightningSpell@
+008bcb80	??0CCreatureAction_BuildUpWillLightningSpell@@QAE@AAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_BuildUpWillLightningSpell@@QAE@AAVCThingCreatureBase@@@Z
 008bcbe0	??0CCreatureAction_ReleaseWillLightningSpell@@QAE@AAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_ReleaseWillLightningSpell@@QAE@AAVCThingCreatureBase@@@Z
 008bcd10	??0CCreatureAction_CastWillFireballSpell@@QAE@AAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_CastWillFireballSpell@
 008bcd60	??0CCreatureAction_CastWillFireballSpell@@QAE@PAVCThingCreatureBase@@J_NJ@Z	RELOCATION_MATCH	??0CCreatureAction_CastWillFireballSpell@

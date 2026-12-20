@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	008bcb80	agree_unverified	->	agree_pdb	1	??0CCreatureAction_BuildUpWillLightningSpell@@QAE@AAVCThingCreatureBase@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

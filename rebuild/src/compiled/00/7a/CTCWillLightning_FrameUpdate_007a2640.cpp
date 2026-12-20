@@ -10,7 +10,7 @@
 //   MakeNoise("SIMPLE_NOISE"), list::size, MakeRandomBeam(i & 1), the beam CCountedPointer copy + FrameUpdate(player, GetWorldSeed()) + erase.
 // Callees (retail): CBaseIntelligentPointer::GetPItem 0x00A01B50; CLightningBeam::IsTargetValid 0x0079FD90 (respelt in this kit);
 //   InitialiseBeams 0x007A16F0; CWillButtonHelperTimer::FrameUpdate 0x008EDDD0; Deactivate 0x007A0310; StartHandEffects 0x007A00E0;
-//   CCreatureAction_BuildUpWillLightningSpell ctor 0x008BCB80 (landed spelling, see NAME_FIXES); CThingCreatureBase::SetCurrentAction
+//   CCreatureAction_BuildUpWillLightningSpell ctor 0x008BCB80 (by reference, both PDBs; respelt in LF2_WLCTOR_1); CThingCreatureBase::SetCurrentAction
 //   0x006644F0; ~CCombatActionBase 0x0062E900 (the actions' implicit destructors); CThing::GetPos 0x004C73D0; __CIfmod 0x00BFEB28 (GetAngleXY);
 //   AllBeamsInactive 0x0079F7A0; CCreatureAction_ReleaseWillLightningSpell ctor 0x008BCBE0; IS_THING_ALIVE<CIntelligentPointer<CThing> >
 //   0x004CC340 (out of line for PItemRemoved only: VC7.1's choice, every other test is expanded); CIntelligentPointer<CThing> copy 0x004A9730;
@@ -125,7 +125,7 @@ void CTCWillLightning::FrameUpdate()
     switch (m_lsState) {
     case ACTIVATING:
         if (m_cbpPlayer->GetType() == 1)
-            m_cbpPlayer->SetCurrentAction(CCreatureAction_BuildUpWillLightningSpell(m_cbpPlayer.Get()));
+            m_cbpPlayer->SetCurrentAction(CCreatureAction_BuildUpWillLightningSpell(*m_cbpPlayer.Get()));
         if (m_fTime - m_fTimeBase >= m_fActivationTime)
             ChangeState(ACTIVE);
         break;
@@ -136,7 +136,7 @@ void CTCWillLightning::FrameUpdate()
                 C3DVector direction = PTargetOverride->GetPos() - m_cbpPlayer->GetPos();
                 m_cbpPlayer->GetPhysicsTC()->SetFacingAngleXY(direction.GetAngleXY());
             }
-            m_cbpPlayer->SetCurrentAction(CCreatureAction_BuildUpWillLightningSpell(m_cbpPlayer.Get()));
+            m_cbpPlayer->SetCurrentAction(CCreatureAction_BuildUpWillLightningSpell(*m_cbpPlayer.Get()));
         }
         break;
     case DEACTIVATING:
@@ -151,10 +151,10 @@ void CTCWillLightning::FrameUpdate()
                 ChangeState(DEAD);
                 StopLoopingSound();
             } else if (m_cbpPlayer->GetType() == 1) {
-                m_cbpPlayer->SetCurrentAction(CCreatureAction_BuildUpWillLightningSpell(m_cbpPlayer.Get()));
+                m_cbpPlayer->SetCurrentAction(CCreatureAction_BuildUpWillLightningSpell(*m_cbpPlayer.Get()));
             }
         } else if (m_cbpPlayer->GetType() == 1) {
-            m_cbpPlayer->SetCurrentAction(CCreatureAction_BuildUpWillLightningSpell(m_cbpPlayer.Get()));
+            m_cbpPlayer->SetCurrentAction(CCreatureAction_BuildUpWillLightningSpell(*m_cbpPlayer.Get()));
         }
         break;
     case DEAD: {
