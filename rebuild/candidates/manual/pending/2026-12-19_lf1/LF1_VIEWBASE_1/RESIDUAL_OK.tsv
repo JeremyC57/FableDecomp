@@ -1,0 +1,6 @@
+symbol	reason
+?GetDisplayEngine@CViewBase@@QAEPAXXZ	respell_batch: the text census greps `CViewBase::GetDisplayEngine`, which also matches 100 other landed rows and 12 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00640010
+?GetDisplayEngine@CViewBase@@QAEPAXXZ	respell_batch: the text census greps `CViewBase::GetDisplayEngine`, which also matches 100 other landed rows and 12 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00640000
+?GetDisplayEngine@CViewBase@@QAEPAXXZ	respell_batch: the text census greps `CViewBase::GetDisplayEngine`, which also matches 100 other landed rows and 12 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00640010
+?GetDisplayEngine@CViewBase@@QAEPAXXZ	respell_batch: the text census greps `CViewBase::GetDisplayEngine`, which also matches 100 other landed rows and 12 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00640020
+?GetDisplayEngine@CViewBase@@QAEPAXXZ	respell_batch: the text census greps `CViewBase::GetDisplayEngine`, which also matches 100 other landed rows and 12 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00640030

@@ -1,0 +1,6 @@
+address	leaf
+00640000	?GetWorld@CViewBase@NDisplayView@@IAEAAVCWorld@@XZ
+00640010	?PeekWorld@CViewBase@NDisplayView@@IBEABVCWorld@@XZ
+00640020	?PeekDisplayEngine@CViewBase@NDisplayView@@IBEABVCDisplayEngine@@XZ
+00640030	?GetDisplayEngine@CViewBase@NDisplayView@@IAEAAVCDisplayEngine@@XZ
+0069e8f0	?GetCamera@CView3DThirdPerson@NDisplayView@@UAE?AVCCamera@@ABVCInterpolationInfo@@@Z

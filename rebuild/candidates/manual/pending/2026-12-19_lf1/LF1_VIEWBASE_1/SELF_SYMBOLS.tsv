@@ -1,0 +1,4 @@
+00640000	?GetWorld@CViewBase@NDisplayView@@IAEAAVCWorld@@XZ	RELOCATION_MATCH	?GetWorld@CViewBase@NDisplayView@@IAEAAVCWorld@@XZ
+00640010	?PeekWorld@CViewBase@NDisplayView@@IBEABVCWorld@@XZ	RELOCATION_MATCH	?PeekWorld@CViewBase@NDisplayView@@IBEABVCWorld@@XZ
+00640020	?PeekDisplayEngine@CViewBase@NDisplayView@@IBEABVCDisplayEngine@@XZ	RELOCATION_MATCH	?PeekDisplayEngine@CViewBase@NDisplayView@@IBEABVCDisplayEngine@@XZ
+00640030	?GetDisplayEngine@CViewBase@NDisplayView@@IAEAAVCDisplayEngine@@XZ	RELOCATION_MATCH	?GetDisplayEngine@CViewBase@NDisplayView@@IAEAAVCDisplayEngine@@XZ
