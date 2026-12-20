@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "rebuild_abi.h"
+#include "engine/C4DVector.h"
 
 struct FablePixelShaderDevice;
 typedef long (__stdcall *FableSetPixelConstantsCall)(
@@ -15,12 +16,6 @@ struct FablePixelShaderDevice
     void** vtable;
 };
 
-struct CPixelShaderConstantVector
-{
-    fable_u32 values[4];
-
-    CPixelShaderConstantVector();
-};
 
 struct CPixelShaderConstantDataView
 {
@@ -36,7 +31,7 @@ struct CShaderRenderManagerUpdatePixelConstantsView
     fable_u8 unknown1D8[0x0C];
     CPixelShaderConstantDataView* pixelShaderData1E4;
     fable_u8 unknown1E8[0x1E4];
-    const CPixelShaderConstantVector* pixelConstants3CC;
+    const C4DVector* pixelConstants3CC;
     fable_u8 unknown3D0[8];
     fable_u32 shaderStateMask3D8;
 
@@ -46,9 +41,9 @@ struct CShaderRenderManagerUpdatePixelConstantsView
 static fable_i32 g_Calls;
 static FablePixelShaderDevice* g_Device;
 static fable_i32 g_StartRegister;
-static const CPixelShaderConstantVector* g_Constants;
+static const C4DVector* g_Constants;
 static fable_u32 g_ConstantCount;
-static CPixelShaderConstantVector g_Observed[8];
+static C4DVector g_Observed[8];
 
 static long __stdcall ObservePixelConstants(
     FablePixelShaderDevice* device,
@@ -60,7 +55,7 @@ static long __stdcall ObservePixelConstants(
     g_Device = device;
     g_StartRegister = startRegister;
     g_Constants =
-        static_cast<const CPixelShaderConstantVector*>(data);
+        static_cast<const C4DVector*>(data);
     g_ConstantCount = vectorCount;
     for (fable_u32 index = 0; index < vectorCount; ++index)
     {
@@ -70,13 +65,13 @@ static long __stdcall ObservePixelConstants(
 }
 
 static bool Equal(
-    const CPixelShaderConstantVector& left,
-    const CPixelShaderConstantVector& right)
+    const C4DVector& left,
+    const C4DVector& right)
 {
-    return left.values[0] == right.values[0] &&
-        left.values[1] == right.values[1] &&
-        left.values[2] == right.values[2] &&
-        left.values[3] == right.values[3];
+    return left.X == right.X &&
+        left.Y == right.Y &&
+        left.Z == right.Z &&
+        left.W == right.W;
 }
 
 int main()
@@ -86,13 +81,13 @@ int main()
         reinterpret_cast<void*>(&ObservePixelConstants);
     FablePixelShaderDevice device = {vtable};
 
-    CPixelShaderConstantVector source[8];
+    C4DVector source[8];
     for (fable_u32 index = 0; index < 8; ++index)
     {
-        source[index].values[0] = index * 10 + 1;
-        source[index].values[1] = index * 10 + 2;
-        source[index].values[2] = index * 10 + 3;
-        source[index].values[3] = index * 10 + 4;
+        source[index].X = index * 10 + 1;
+        source[index].Y = index * 10 + 2;
+        source[index].Z = index * 10 + 3;
+        source[index].W = index * 10 + 4;
     }
     const fable_u32 indices[3] = {2, 0, 5};
     CPixelShaderConstantDataView shaderData = {};
@@ -121,14 +116,14 @@ int main()
         return 1;
     }
 
-    const CPixelShaderConstantVector* firstBuffer =
+    const C4DVector* firstBuffer =
         g_Constants;
-    source[2].values[0] = 999;
+    source[2].X = 999;
     manager.shaderStateMask3D8 = 2;
     manager.UpdatePixelShaderConstants();
     if (g_Calls != 2 ||
         g_Constants != firstBuffer ||
-        g_Observed[0].values[0] != 999 ||
+        g_Observed[0].X != 999 ||
         manager.shaderStateMask3D8 != 0)
     {
         printf(

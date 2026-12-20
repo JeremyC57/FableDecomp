@@ -1,4 +1,6 @@
+// Leaf: ?UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsView@@QAEXXZ
 #include "rebuild_abi.h"
+#include "engine/C4DVector.h"
 
 struct FablePixelShaderDevice;
 typedef long (__stdcall *FableSetPixelConstantsCall)(
@@ -12,16 +14,6 @@ struct FablePixelShaderDevice
     void** vtable;
 };
 
-struct CPixelShaderConstantVector
-{
-    fable_u32 values[4];
-
-    CPixelShaderConstantVector();
-};
-
-CPixelShaderConstantVector::CPixelShaderConstantVector()
-{
-}
 
 struct CPixelShaderConstantDataView
 {
@@ -37,7 +29,7 @@ struct CShaderRenderManagerUpdatePixelConstantsView
     fable_u8 unknown1D8[0x0C];
     CPixelShaderConstantDataView* pixelShaderData1E4;
     fable_u8 unknown1E8[0x1E4];
-    const CPixelShaderConstantVector* pixelConstants3CC;
+    const C4DVector* pixelConstants3CC;
     fable_u8 unknown3D0[8];
     fable_u32 shaderStateMask3D8;
 
@@ -58,7 +50,7 @@ UpdatePixelShaderConstants()
             shaderData->constantCount0C;
         const fable_u32* constantIndices =
             shaderData->constantIndices10;
-        static CPixelShaderConstantVector constants[8];
+        static C4DVector constants[8];
         for (fable_u32 index = 0;
              index < constantCount;
              ++index)

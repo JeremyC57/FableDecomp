@@ -3285,7 +3285,6 @@ __imp__DeleteCriticalSection@4	0143fde4	00a3b380
 ??_7CPixelShader@@6B@	0129a054	00987e20
 ?Transpose@CMatrix4x4@@QAEXXZ	00a5cab0	00988540
 ?$S1@?5??UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsView@@QAEXXZ@4IA	013bc430	00989bf0
-??0CPixelShaderConstantVector@@QAE@XZ	00987670	00989bf0
 ?constants@?5??UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsView@@QAEXXZ@4PAUCPixelShaderConstantVector@@A	013bc3b0	00989bf0
 ?Uninitialise@CShaderResource@@AAEXXZ	00a5d7a0	0098a7a0
 ?erase_range@ListImpl@@QAEXHPAPAUListNode@@@Z	0098d870	0098b280
