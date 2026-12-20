@@ -1,0 +1,6 @@
+owner	old	new	target
+009395f0	??$GetPBestLeafThing@VCIsNearCampfireWithSpace@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchTools@@QBE_NABVCIsNearCampfireWithSpace@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z	??$GetPBestLeafThing@VCIsNearCampfireWithSpace@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchTools@@QBE_NABVCIsNearCampfireWithSpace@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z	00939af0
+00939af0	??$GetPBestLeafThing@VCIsNearCampfireWithSpace@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchToolsMethods@@QAE_NABVCIsNearCampfireWithSpace@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z	??$GetPBestLeafThing@VCIsNearCampfireWithSpace@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchTools@@QBE_NABVCIsNearCampfireWithSpace@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z	-
+00939af0	??RCIsNearCampfireWithSpace@@QBE_NPBVCThing@@@Z	??RCIsNearCampfireWithSpace@@QBE_NABVCThingObject@@@Z	00939a50
+00939a50	??RCIsNearCampfireWithSpace@@QBE_NPAVCThing@@@Z	??RCIsNearCampfireWithSpace@@QBE_NABVCThingObject@@@Z	-
+00939af0	?PeekTypeList@CThingSearchToolsMethods@@QAEPAUCThingList@@J@Z	?PeekTypeList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@J@Z	0049c780

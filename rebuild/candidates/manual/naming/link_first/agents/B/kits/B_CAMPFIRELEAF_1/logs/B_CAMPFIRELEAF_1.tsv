@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00939af0	B3	self	self	hand_port	??$GetPBestLeafThing@VCIsNearCampfireWithSpace@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchTools@@QBE_NABVCIsNearCampfireWithSpace@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z	00939af0	
+00939a50	B3	self	self	hand_port	??RCIsNearCampfireWithSpace@@QBE_NABVCThingObject@@@Z	00939a50	
