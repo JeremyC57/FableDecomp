@@ -31,7 +31,15 @@ public:
 #ifdef FABLE_RETAIL_CSALSW2D_CALCPARAMS_PASS29
  bool IsStereoFilter() const { return (m_ffStatus & 0x10000) != 0; }
 #endif
+#ifdef FABLE_RETAIL_CCODASOURCE_INLINE_DTOR
+ // Retail opt-in (CX1_CODASRC_1, row 0x00C3CF40): the GameCODA SDK 2.10 inline destructor (CODAApi.lib emits ??1CCodaSource@@UAE@XZ only
+ // as pick-any COMDATs, selection 2, in CodaContext.obj / Coda2DSource.obj, and inlines it into ??_GCCodaSource in CodaSource.obj): it
+ // calls Release (needs FABLE_RETAIL_PASS22_CCODA3D_CREATE) and the queue member's inline destructor runs after it (needs
+ // FABLE_RETAIL_CCODABUFFERQUEUE_SDK). Native 0x00C3CF40 is the out-of-line copy. Add-only: the default branch keeps the declaration.
+ virtual ~CCodaSource() { Release(); }
+#else
  virtual ~CCodaSource();
+#endif
 #ifndef FABLE_RETAIL_CCODACONTEXT_PROCESS
  #ifndef FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
  #ifndef FABLE_RETAIL_PASS22_CCODA3D_CREATE
@@ -56,8 +64,16 @@ public:
  // Retail opt-in (Codex pass22): original const Get2D identity and native Is3D query.
  CCoda2DSource* Get2D()const;
 #endif
+#ifdef FABLE_RETAIL_CCODASOURCE_INLINE_QUERIES
+ // Retail opt-in (CX1_CODASRC_1, rows 0x00C3CFA0 / 0x00C3CFB0): the GameCODA SDK 2.10 in-class bodies (CODAApi.lib emits
+ // ?Is3D@CCodaSource@@UBE_NXZ, 3 bytes, and ?IsCreated@CCodaSource@@UBE_NXZ, 8 bytes, only as pick-any COMDATs, selection 2, in
+ // CodaSource.obj / CodaContext.obj / Coda2DSource.obj; byte-identical to retail). A unit that emits the vftable emits them. Add-only.
+ virtual bool Is3D()const{return false;}
+ virtual bool IsCreated()const{return (bool)(m_ffCaps!=(unsigned int)-1);}
+#else
  virtual bool Is3D()const;
  virtual bool IsCreated()const;
+#endif
  virtual bool Create(unsigned int);
 #ifdef FABLE_RETAIL_PASS22_CCODA3D_CREATE
  virtual void Release();

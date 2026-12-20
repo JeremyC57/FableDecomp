@@ -41,6 +41,11 @@ public:
  // (R-NFB19-1: best-evidence name; the native fork releases the slot's buffer through 0x00C3C5F0).
  bool RemoveBuffer(unsigned int);
 #endif
+#ifdef FABLE_RETAIL_CCODABUFFERQUEUE_CTOR
+ // Retail opt-in (CX1_CODASRC_1, row 0x00C44250): the GameCODA SDK 2.10 out-of-line constructor ??0CCodaBufferQueue@@QAE@XZ (CODAApi.lib
+ // CodaBufferQueue.obj, strong, 31 bytes, byte-identical to retail); CCodaSource's constructor 0x00C42D60 calls it. Add-only.
+ CCodaBufferQueue();
+#endif
  unsigned int GetSize()const{return m_nBuffers;}
  bool IsCreated()const{return GetSize()!=0;}
  bool IsEmpty()const{return IsCreated() && m_Format.ffFormat==0;}
