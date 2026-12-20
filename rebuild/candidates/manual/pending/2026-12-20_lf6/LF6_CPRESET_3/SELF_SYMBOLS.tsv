@@ -1,0 +1,4 @@
+00a7c0a0	?DeleteData@?$CCountedPointer@VCNavRegionConnection@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCNavRegionConnection@@@@SIXPAX@Z
+00a8cb70	?DeleteData@?$CCountedPointer@VC3DBone2@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VC3DBone2@@@@SIXPAX@Z
+00a9a420	?Reset@?$CCountedPointer@VC3DAnimFileRootChunk@@@@QAEXPAVC3DAnimFileRootChunk@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VC3DAnimFileRootChunk@@@@QAEXPAVC3DAnimFileRootChunk@@@Z
+00a9ced0	?Reset@?$CCountedPointer@VC3DMeshFileRootChunk@@@@QAEXPAVC3DMeshFileRootChunk@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VC3DMeshFileRootChunk@@@@QAEXPAVC3DMeshFileRootChunk@@@Z
