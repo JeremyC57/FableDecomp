@@ -1,0 +1,4 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00a00920	B1	respell	X_self	self_other	??_GCGraphicBankStateBlock@@UAEPAXI@Z	00a00920	
+00a61f70	B1	respell	X_self	self_other	??_GCShaderBankStateBlock@@UAEPAXI@Z	00a61f70	
+00b43b30	B1	respell	X_self	self_other	??_GCStaticMapBankStateBlock@@UAEPAXI@Z	00b43b30	

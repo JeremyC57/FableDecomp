@@ -1,0 +1,294 @@
+diff --git a/rebuild/include/engine/CBankStateBlock.h b/rebuild/include/engine/CBankStateBlock.h
+index d54644bc3b..841663e645 100644
+--- a/rebuild/include/engine/CBankStateBlock.h
++++ b/rebuild/include/engine/CBankStateBlock.h
+@@ -11,7 +11,12 @@
+ class CBankStateBlock {
+ public:
+     CBankStateBlock() { }
++#ifdef FABLE_RETAIL_CBANKSTATEBLOCK_INLINE_DTOR
++    virtual ~CBankStateBlock() { }                                       // slot 0 (B1, B_BANKSTATEGDEL_1): the user-declared empty destructor,
++                                                                         // inline in retail (no Ego_r ??1; every ??_G stores this vtable itself)
++#else
+     virtual ~CBankStateBlock();                                          // slot 0
++#endif
+     virtual void GetDefault(CBankStateBlock& block) = 0;                 // slot 1
+     virtual unsigned long CreateCRC() = 0;                               // slot 2
+     void Reset(const CBankStateBlock* block);                            // ?Reset@CBankStateBlock@@QAEXPBV1@@Z
+diff --git a/rebuild/include/engine/CGraphicBankStateBlock.h b/rebuild/include/engine/CGraphicBankStateBlock.h
+index be672b3a4e..0636cda5da 100644
+--- a/rebuild/include/engine/CGraphicBankStateBlock.h
++++ b/rebuild/include/engine/CGraphicBankStateBlock.h
+@@ -41,7 +41,12 @@ public:
+                       EnableCompression, EnableSurfaceSection, EnableSignedFormats;   // +0x58
+     };
+     CGraphicBankStateBlock() { }
++#ifndef FABLE_RETAIL_CGRAPHICBANKSTATEBLOCK_IMPLICIT_DTOR
+     virtual ~CGraphicBankStateBlock();
++#else
++    // B1 (B_BANKSTATEGDEL_1): no destructor declared, so VC7.1 makes the implicit one (FableWin.pdb flags ~CGraphicBankStateBlock compgen=1);
++    //   its ??_G then stores only the CBankStateBlock vtable, as retail's does. Needs FABLE_RETAIL_CBANKSTATEBLOCK_INLINE_DTOR.
++#endif
+     virtual void GetDefault(CBankStateBlock& block);                     // slot 1  0x009FCEF0
+     virtual unsigned long CreateCRC();                                   // slot 2  0x00A00940
+ protected:
+@@ -49,7 +54,7 @@ protected:
+ public:
+     CStateBlock State;                                                   // +0x04
+ };
+-FABLE_STATIC_ASSERT(sizeof(CGraphicBankStateBlock) == 0x64);
++FABLE_STATIC_ASSERT_AT(52, sizeof(CGraphicBankStateBlock) == 0x64);
+ #else
+ 
+ #pragma pack(push, 1)
+@@ -60,9 +65,9 @@ public:
+ };
+ #pragma pack(pop)
+ 
+-FABLE_STATIC_ASSERT(sizeof(CGraphicBankStateBlock) == 0x64);
+-FABLE_STATIC_ASSERT(offsetof(CGraphicBankStateBlock, __vftable) == 0x0);
+-FABLE_STATIC_ASSERT(offsetof(CGraphicBankStateBlock, State) == 0x4);
++FABLE_STATIC_ASSERT_AT(63, sizeof(CGraphicBankStateBlock) == 0x64);
++FABLE_STATIC_ASSERT_AT(64, offsetof(CGraphicBankStateBlock, __vftable) == 0x0);
++FABLE_STATIC_ASSERT_AT(65, offsetof(CGraphicBankStateBlock, State) == 0x4);
+ 
+ #endif // FABLE_RETAIL_CGRAPHICBANKSTATEBLOCK
+ 
+diff --git a/rebuild/include/engine/CShaderBankStateBlock.h b/rebuild/include/engine/CShaderBankStateBlock.h
+index 76276e900e..61bfeb8e9e 100644
+--- a/rebuild/include/engine/CShaderBankStateBlock.h
++++ b/rebuild/include/engine/CShaderBankStateBlock.h
+@@ -13,7 +13,12 @@
+ #include "engine/CBankStateBlock.h"
+ class CShaderBankStateBlock : public CBankStateBlock {
+ public:
++#ifndef FABLE_RETAIL_CSHADERBANKSTATEBLOCK_IMPLICIT_DTOR
+     virtual ~CShaderBankStateBlock();
++#else
++    // B1 (B_BANKSTATEGDEL_1): no destructor declared, so VC7.1 makes the implicit one (FableWin.pdb flags ~CShaderBankStateBlock compgen=1);
++    //   its ??_G then stores only the CBankStateBlock vtable, as retail's does. Needs FABLE_RETAIL_CBANKSTATEBLOCK_INLINE_DTOR.
++#endif
+     virtual void GetDefault(CBankStateBlock& block);                     // slot 1  0x00A61F20
+     virtual unsigned long CreateCRC();                                   // slot 2  0x00A62580
+ protected:
+@@ -21,7 +26,7 @@ protected:
+ public:
+     unsigned char State[0x8];                                        // +0x04 CStateBlock
+ };
+-FABLE_STATIC_ASSERT(sizeof(CShaderBankStateBlock) == 0xc);
++FABLE_STATIC_ASSERT_AT(24, sizeof(CShaderBankStateBlock) == 0xc);
+ #else
+ #pragma pack(push, 1)
+ class CShaderBankStateBlock {
+@@ -30,7 +35,7 @@ public:
+     unsigned char State[0x8];                                // +0x04 CStateBlock
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CShaderBankStateBlock) == 0xc);
++FABLE_STATIC_ASSERT_AT(33, sizeof(CShaderBankStateBlock) == 0xc);
+ #endif // FABLE_RETAIL_CSHADERBANKSTATEBLOCK
+ 
+ #endif // FABLE_ENGINE_CSHADERBANKSTATEBLOCK_H
+diff --git a/rebuild/include/engine/CStaticMapBankStateBlock.h b/rebuild/include/engine/CStaticMapBankStateBlock.h
+index 91b60a0045..a95bb404f1 100644
+--- a/rebuild/include/engine/CStaticMapBankStateBlock.h
++++ b/rebuild/include/engine/CStaticMapBankStateBlock.h
+@@ -16,7 +16,12 @@
+ class CStaticMapBankStateBlock : public CBankStateBlock {
+ public:
+     CStaticMapBankStateBlock() { }
++#ifndef FABLE_RETAIL_CSTATICMAPBANKSTATEBLOCK_IMPLICIT_DTOR
+     virtual ~CStaticMapBankStateBlock();
++#else
++    // B1 (B_BANKSTATEGDEL_1): no destructor declared, so VC7.1 makes the implicit one (FableWin.pdb flags ~CStaticMapBankStateBlock compgen=1);
++    //   its ??_G then stores only the CBankStateBlock vtable, as retail's does. Needs FABLE_RETAIL_CBANKSTATEBLOCK_INLINE_DTOR.
++#endif
+     virtual void GetDefault(CBankStateBlock& block);
+     virtual unsigned long CreateCRC();
+ protected:
+@@ -24,7 +29,7 @@ protected:
+ public:
+     unsigned char State[0x4];                                // +0x04 CStateBlock
+ };
+-FABLE_STATIC_ASSERT(sizeof(CStaticMapBankStateBlock) == 0x8);
++FABLE_STATIC_ASSERT_AT(27, sizeof(CStaticMapBankStateBlock) == 0x8);
+ #else
+ #pragma pack(push, 1)
+ class CStaticMapBankStateBlock {
+diff --git a/rebuild/src/compiled/00/a0/CBankStateBlock_ScalarDeletingDestructor_00a00920.cpp b/rebuild/src/compiled/00/a0/CBankStateBlock_ScalarDeletingDestructor_00a00920.cpp
+index 01ded1a249..133a845527 100644
+--- a/rebuild/src/compiled/00/a0/CBankStateBlock_ScalarDeletingDestructor_00a00920.cpp
++++ b/rebuild/src/compiled/00/a0/CBankStateBlock_ScalarDeletingDestructor_00a00920.cpp
+@@ -1,26 +1,23 @@
+-// CBankStateBlock::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
+-// Leaf: ??_GCBankStateBlock@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A00920, oracle length 31 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CBankStateBlock::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// The compiler-generated deleting destructor for an empty inline `virtual ~CBankStateBlock() {}`: it
+-// restores the class's vtable (0x0129C82C, named through rtti-vtables.tsv), frees the object when
+-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+-// inline destructor is re-emitted in every translation unit that needs it, which is why 94
+-// byte-identical copies exist; this file is the copy at this address.
+-class CBankStateBlock { public:
+-    virtual ~CBankStateBlock() { }
+-};
++// Leaf: ??_GCGraphicBankStateBlock@@UAEPAXI@Z
++// CGraphicBankStateBlock::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor: the implicit ~CGraphicBankStateBlock and the inline
++//   empty ~CBankStateBlock leave only the CBankStateBlock vtable store (0x0129C82C), then operator delete when bit 0 of the flags is set; returns this
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A00920, 31 bytes.
++// Identity (B1, B_BANKSTATEGDEL_1): slot 0 of the CGraphicBankStateBlock vftable 0x0129C888 (RTTI .?AVCGraphicBankStateBlock@@ : CBankStateBlock,
++//   rebuild/manifest/rtti-vtables-full.tsv; the body fills only that slot). Was ??_GCBankStateBlock@@UAEPAXI@Z, the base class's deleting destructor
++//   (its own address is 0x009FCCA0, vtable 0x0129C82C slot 0), a landed name six rows shared (group-1 collision). The class name is the RTTI type descriptor's.
++// Name: FableWin.pdb ??_G 0x02D8AD70 + Ego_d ??_E (egod_carved_names.tsv); VC7.1 emits the body as ??_G with ??_E a weak alias (no array new in the unit), so the leaf is the defined ??_G.
++// Destructors: FableWin.pdb flags ~CGraphicBankStateBlock compiler-generated (compgen=1) and ~CBankStateBlock user-declared (compgen=0); Ego_r.pdb has
++//   no out-of-line ??1 of either, and retail's body stores no CGraphicBankStateBlock vtable, so the derived destructor is implicit and the base's is inline and empty.
++#define FABLE_RETAIL_CBANKSTATEBLOCK_INLINE_DTOR
++#define FABLE_RETAIL_CGRAPHICBANKSTATEBLOCK
++#define FABLE_RETAIL_CGRAPHICBANKSTATEBLOCK_IMPLICIT_DTOR
++#include "engine/CGraphicBankStateBlock.h"
+ 
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++// VC7.1 emits a class's vtable (and the deleting destructor it names) in every unit that constructs it; this helper is that construction, nothing more
++//   (file-local, the LF5_MAKEONE_1 form).
+ namespace {
+ void* MakeOne()
+ {
+-    return new CBankStateBlock;
++    return new CGraphicBankStateBlock;
++}
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a6/CBankStateBlock_ScalarDeletingDestructor_00a61f70.cpp b/rebuild/src/compiled/00/a6/CBankStateBlock_ScalarDeletingDestructor_00a61f70.cpp
+index 10063de023..328225366f 100644
+--- a/rebuild/src/compiled/00/a6/CBankStateBlock_ScalarDeletingDestructor_00a61f70.cpp
++++ b/rebuild/src/compiled/00/a6/CBankStateBlock_ScalarDeletingDestructor_00a61f70.cpp
+@@ -1,26 +1,23 @@
+-// CBankStateBlock::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
+-// Leaf: ??_GCBankStateBlock@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A61F70, oracle length 31 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CBankStateBlock::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// The compiler-generated deleting destructor for an empty inline `virtual ~CBankStateBlock() {}`: it
+-// restores the class's vtable (0x0129C82C, named through rtti-vtables.tsv), frees the object when
+-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+-// inline destructor is re-emitted in every translation unit that needs it, which is why 94
+-// byte-identical copies exist; this file is the copy at this address.
+-class CBankStateBlock { public:
+-    virtual ~CBankStateBlock() { }
+-};
++// Leaf: ??_GCShaderBankStateBlock@@UAEPAXI@Z
++// CShaderBankStateBlock::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor: the implicit ~CShaderBankStateBlock and the inline
++//   empty ~CBankStateBlock leave only the CBankStateBlock vtable store (0x0129C82C), then operator delete when bit 0 of the flags is set; returns this
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A61F70, 31 bytes.
++// Identity (B1, B_BANKSTATEGDEL_1): slot 0 of the CShaderBankStateBlock vftable 0x0129D630 (RTTI .?AVCShaderBankStateBlock@@ : CBankStateBlock,
++//   rebuild/manifest/rtti-vtables-full.tsv; the body fills only that slot). Was ??_GCBankStateBlock@@UAEPAXI@Z, the base class's deleting destructor
++//   (its own address is 0x009FCCA0, vtable 0x0129C82C slot 0), a landed name six rows shared (group-1 collision). The class name is the RTTI type descriptor's.
++// Name: FableWin.pdb ??_E 0x0336E910 + Ego_d ??_G (egod_carved_names.tsv); VC7.1 emits the body as ??_G with ??_E a weak alias (no array new in the unit), so the leaf is the defined ??_G.
++// Destructors: FableWin.pdb flags ~CShaderBankStateBlock compiler-generated (compgen=1) and ~CBankStateBlock user-declared (compgen=0); Ego_r.pdb has
++//   no out-of-line ??1 of either, and retail's body stores no CShaderBankStateBlock vtable, so the derived destructor is implicit and the base's is inline and empty.
++#define FABLE_RETAIL_CBANKSTATEBLOCK_INLINE_DTOR
++#define FABLE_RETAIL_CSHADERBANKSTATEBLOCK
++#define FABLE_RETAIL_CSHADERBANKSTATEBLOCK_IMPLICIT_DTOR
++#include "engine/CShaderBankStateBlock.h"
+ 
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++// VC7.1 emits a class's vtable (and the deleting destructor it names) in every unit that constructs it; this helper is that construction, nothing more
++//   (file-local, the LF5_MAKEONE_1 form).
+ namespace {
+ void* MakeOne()
+ {
+-    return new CBankStateBlock;
++    return new CShaderBankStateBlock;
++}
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_UpdateDiskCacheTexture_00b2d330.cpp b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_UpdateDiskCacheTexture_00b2d330.cpp
+index 5056722e43..b50c7ad478 100644
+--- a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_UpdateDiskCacheTexture_00b2d330.cpp
++++ b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_UpdateDiskCacheTexture_00b2d330.cpp
+@@ -48,6 +48,8 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CBANKFILE_ENTRIES
+ #define FABLE_RETAIL_CGRAPHICBANKSTATEBLOCK
++#define FABLE_RETAIL_CBANKSTATEBLOCK_INLINE_DTOR              // B1 (B_BANKSTATEGDEL_1): the inline empty ~CBankStateBlock and
++#define FABLE_RETAIL_CGRAPHICBANKSTATEBLOCK_IMPLICIT_DTOR    //   the implicit ~CGraphicBankStateBlock, so this unit's pick-any ??_G copies equal the homes (0x00A00920, 0x009FCCA0)
+ #define FABLE_RETAIL_CGRAPHICFRAME_CTOR
+ #define FABLE_RETAIL_CRENDERMANAGERCORE
+ #define FABLE_RETAIL_CRENDERMANAGER2D
+diff --git a/rebuild/src/compiled/00/b3/CEngineWorldMap_CreateNewBankMap_00b3ff70.cpp b/rebuild/src/compiled/00/b3/CEngineWorldMap_CreateNewBankMap_00b3ff70.cpp
+index 976924ac3b..ef05c5da1e 100644
+--- a/rebuild/src/compiled/00/b3/CEngineWorldMap_CreateNewBankMap_00b3ff70.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineWorldMap_CreateNewBankMap_00b3ff70.cpp
+@@ -22,6 +22,8 @@
+ #define FABLE_RETAIL_CBANKFILEASYNC_DATA
+ #define FABLE_RETAIL_CSTATICMAPBANKFILE_CLASS
+ #define FABLE_RETAIL_CSTATICMAPBANKSTATEBLOCK_CLASS
++#define FABLE_RETAIL_CBANKSTATEBLOCK_INLINE_DTOR              // B1 (B_BANKSTATEGDEL_1): the inline empty ~CBankStateBlock and
++#define FABLE_RETAIL_CSTATICMAPBANKSTATEBLOCK_IMPLICIT_DTOR  //   the implicit ~CStaticMapBankStateBlock, so this unit's pick-any ??_G copies equal the homes (0x00B43B30, 0x009FCCA0)
+ #include "fable_compiler.h"
+ #include "engine/CCountedPointer.h"
+ #include "engine/CBankStateBlock.h"
+diff --git a/rebuild/src/compiled/00/b4/CBankStateBlock_ScalarDeletingDestructor_00b43b30.cpp b/rebuild/src/compiled/00/b4/CBankStateBlock_ScalarDeletingDestructor_00b43b30.cpp
+index 0cc7521982..bd87cc9aa6 100644
+--- a/rebuild/src/compiled/00/b4/CBankStateBlock_ScalarDeletingDestructor_00b43b30.cpp
++++ b/rebuild/src/compiled/00/b4/CBankStateBlock_ScalarDeletingDestructor_00b43b30.cpp
+@@ -1,26 +1,24 @@
+-// CBankStateBlock::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
+-// Leaf: ??_GCBankStateBlock@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B43B30, oracle length 31 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CBankStateBlock::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// The compiler-generated deleting destructor for an empty inline `virtual ~CBankStateBlock() {}`: it
+-// restores the class's vtable (0x0129C82C, named through rtti-vtables.tsv), frees the object when
+-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+-// inline destructor is re-emitted in every translation unit that needs it, which is why 72
+-// byte-identical copies exist; this file is the copy at this address.
+-class CBankStateBlock { public:
+-    virtual ~CBankStateBlock() { }
+-};
++// Leaf: ??_GCStaticMapBankStateBlock@@UAEPAXI@Z
++// CStaticMapBankStateBlock::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor: the implicit ~CStaticMapBankStateBlock and the inline
++//   empty ~CBankStateBlock leave only the CBankStateBlock vtable store (0x0129C82C), then operator delete when bit 0 of the flags is set; returns this
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B43B30, 31 bytes.
++// Identity (B1, B_BANKSTATEGDEL_1): slot 0 of the CStaticMapBankStateBlock vftable 0x012A1F3C (RTTI .?AVCStaticMapBankStateBlock@@ : CBankStateBlock,
++//   rebuild/manifest/rtti-vtables-full.tsv; the body fills only that slot). Was ??_GCBankStateBlock@@UAEPAXI@Z, the base class's deleting destructor
++//   (its own address is 0x009FCCA0, vtable 0x0129C82C slot 0), a landed name six rows shared (group-1 collision). The class name is the RTTI type descriptor's.
++// Name: FableWin.pdb ??_G 0x02D60150 + Ego_d ??_E (egod_carved_names.tsv); VC7.1 emits the body as ??_G with ??_E a weak alias (no array new in the unit), so the leaf is the defined ??_G.
++// Destructors: FableWin.pdb flags ~CStaticMapBankStateBlock compiler-generated (compgen=1) and ~CBankStateBlock user-declared (compgen=0); Ego_r.pdb has
++//   no out-of-line ??1 of either, and retail's body stores no CStaticMapBankStateBlock vtable, so the derived destructor is implicit and the base's is inline and empty.
++#define FABLE_RETAIL_CBANKSTATEBLOCK_INLINE_DTOR
++#define FABLE_RETAIL_CSTATICMAPBANKSTATEBLOCK_CLASS
++#define FABLE_RETAIL_CSTATICMAPBANKSTATEBLOCK_IMPLICIT_DTOR
++#include "engine/CBankStateBlock.h"
++#include "engine/CStaticMapBankStateBlock.h"
+ 
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++// VC7.1 emits a class's vtable (and the deleting destructor it names) in every unit that constructs it; this helper is that construction, nothing more
++//   (file-local, the LF5_MAKEONE_1 form).
+ namespace {
+ void* MakeOne()
+ {
+-    return new CBankStateBlock;
++    return new CStaticMapBankStateBlock;
++}
+ }
+-}
+\ No newline at end of file

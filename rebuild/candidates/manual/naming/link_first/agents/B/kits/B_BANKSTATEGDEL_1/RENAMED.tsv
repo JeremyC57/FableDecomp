@@ -1,0 +1,6 @@
+old_symbol	target
+??_GCBankStateBlock@@UAEPAXI@Z	00a00920
+??_GCBankStateBlock@@UAEPAXI@Z	00a61f70
+?UpdateDiskCacheTexture@CEngineSurfaceCompositionManager@@AAE_NAAVCCompositeSurfaceCache@@K_N@Z	00b2d330
+?CreateNewBankMap@CEngineWorldMap@@AAEKABVCCharString@@@Z	00b3ff70
+??_GCBankStateBlock@@UAEPAXI@Z	00b43b30
