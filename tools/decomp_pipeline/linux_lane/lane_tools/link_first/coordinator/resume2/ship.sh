@@ -21,6 +21,12 @@ if grep -iE "rule 3 pilot|pick-any home|address-of scaffolding|Option S thin|hom
   grep -qiE "home( change)?s?[^\n]{0,40}(0x)?[0-9A-Fa-f]{8}" $KD/README.md || { echo "STOP: rule 3 kit README does not list its home(s)"; bad=1; }
   grep -qiE "gthin|deleting destructor home" $KD/README.md && echo "NOTE: gthin shape: only the 5-home mini-pilot is allowed until main rules"
 fi
+# every kit: a new self with a differing (non-identical) definer must be explained to main before it lands
+ns2=$(grep -h "new-self check" $KD/logs/land_check.log | tail -1)
+if echo "$ns2" | grep -qE "([0-9]+) define the self: ([0-9]+) identical"; then
+  set -- $(echo "$ns2" | sed -E 's/.* ([0-9]+) define the self: ([0-9]+) identical.*/\1 \2/')
+  [ "$1" != "$2" ] && { echo "STOP: 6b reads $1 definers of the new self but only $2 identical; read OUTSIDE_COPIES / COMDAT_CMP before queueing (override SHIP_DIFFCOPY_OK=1 after review)"; [ -z "$SHIP_DIFFCOPY_OK" ] && bad=1; }
+fi
 dup=$(echo "$NEWMODELS" | tr ' ' '\n' | grep -v '^$' | sort | uniq -d)
 [ -n "$dup" ] && { echo "STOP: the same class is modelled locally in two or more files: $(echo $dup) (one shared model, or a guarded opt-in)"; bad=1; }
 [ $bad = 1 ] && [ "$5" != force ] && exit 1
