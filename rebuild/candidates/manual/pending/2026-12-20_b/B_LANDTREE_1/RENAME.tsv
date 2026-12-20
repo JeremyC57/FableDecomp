@@ -1,0 +1,4 @@
+old	new	address	note
+?GetPatch@CLandscapeBackgroundTreeNode_Retail@@QAEPAUCLandscapeBackgroundSubNodeVirtuals@@XZ	?GetPatch@CLandscapeBackgroundTreeNode@@QAEPAVCLandscapeBackgroundPatch@@XZ	00bf6130	the self (respell_batch)
+?GetSplitBranch@CLandscapeBackgroundTreeNode_Retail@@QAEPAUCLandscapeBackgroundSubNodeVirtuals@@XZ	?GetSplitBranch@CLandscapeBackgroundTreeNode@@QAEPAVCLandscapeBackgroundSubNodeSplitBranch@@XZ	00bf6160	the self (respell_batch)
+?SetVisibilityFlagAndUpdateParentChain@CLandscapeBackgroundTreeNode_Retail@@QAEX_N@Z	?SetVisibilityFlagAndUpdateParentChain@CLandscapeBackgroundTreeNode@@QAEX_N@Z	00bf7370	the self (respell_batch)

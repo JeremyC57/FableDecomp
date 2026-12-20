@@ -1,0 +1,205 @@
+diff --git a/rebuild/include/engine/CLandscapeBackgroundTreeNode.h b/rebuild/include/engine/CLandscapeBackgroundTreeNode.h
+index c07c682ab8..8b61dce6b5 100644
+--- a/rebuild/include/engine/CLandscapeBackgroundTreeNode.h
++++ b/rebuild/include/engine/CLandscapeBackgroundTreeNode.h
+@@ -49,6 +49,16 @@ public:
+     CLandscapeBackgroundPatch* GetPatch() {
+         return SubNode && SubNode->IsPatch() ? static_cast<CLandscapeBackgroundPatch*>(SubNode) : 0;
+     }
++#ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_VISIBILITY
++    // Opt-in (B2 link-first, row 0x00BF7370): Ego_r.pdb 0x00A3EBA0 / FableWin.pdb 0x02DE6100
++    // ?SetVisibilityFlagAndUpdateParentChain@CLandscapeBackgroundTreeNode@@QAEX_N@Z and the private
++    // ?UpdateParentChainVisibilityFlag@CLandscapeBackgroundTreeNode@@AAEXXZ (Ego_r 0x00A3DCC0 / FableWin 0x02DE6290; retail 0x00BF6AC0).
++    // Declarations only, no layout change.
++    void SetVisibilityFlagAndUpdateParentChain(bool visible);                 // 0x00BF7370
++private:
++    void UpdateParentChainVisibilityFlag();                                   // 0x00BF6AC0
++public:
++#endif
+ #ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_GETEDGESTRIP
+     // NF188 opt-in (row 0x00BF6930): Ego_r.pdb 0x00A3DB20 / FableWin.pdb 0x02DE5700
+     // ?GetEdgeStrip@CLandscapeBackgroundTreeNode@@QAEPAVCPatchTesselationEdgeStrip@@JJW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z, Ego_r.pdb
+diff --git a/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_GetPatch_00bf6130.cpp b/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_GetPatch_00bf6130.cpp
+index 9807e9d259..7c756b0054 100644
+--- a/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_GetPatch_00bf6130.cpp
++++ b/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_GetPatch_00bf6130.cpp
+@@ -1,28 +1,20 @@
+-// CLandscapeBackgroundTreeNode::GetPatch()
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BF6130, oracle length 36 bytes.
+-// Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
+-//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+0A0h] ; test eax,eax ; je Z ; mov ecx,eax ; mov eax,[ecx] ; call [eax+10h] ; test al,al ; je Z ; mov eax,[esi+0A0h] ; pop esi ; ret ; Z: xor eax,eax ; pop esi ; ret
+-// Returns the sub-node when it is a leaf patch (virtual slot 4 answers true), else null.
+-
+-// Retail CLandscapeBackgroundTreeNode keeps SubNode at +0xA0 where engine/CLandscapeBackgroundTreeNode.h
+-// (Ego_r.pdb) has AsyncLoadTask (+0xA0) / SubNode (+0xA8): two std containers inside the preceding
+-// members are each 4 bytes smaller in the shipped build, so a retail-offset view is declared here.
+-struct CLandscapeBackgroundSubNodeVirtuals {
+-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
+-    virtual bool IsPatch();            // slot 4 (+0x10): true for a leaf patch, false for a split branch
+-};
+-
+-struct CLandscapeBackgroundTreeNode_Retail {
+-    unsigned char                        _pad_0x00[0xA0];
+-    CLandscapeBackgroundSubNodeVirtuals* SubNode;      // +0xA0 (PDB +0xA8)
+-    CLandscapeBackgroundSubNodeVirtuals* GetPatch();
+-};
+-
+-CLandscapeBackgroundSubNodeVirtuals* CLandscapeBackgroundTreeNode_Retail::GetPatch()
+-{
+-    if (this->SubNode && this->SubNode->IsPatch())
+-        return this->SubNode;
+-    return 0;
+-}
+\ No newline at end of file
++// 00bf6130 CLandscapeBackgroundTreeNode::GetPatch
++// Leaf: ?GetPatch@CLandscapeBackgroundTreeNode@@QAEPAVCLandscapeBackgroundPatch@@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BF6130; Ego_r.pdb ?GetPatch@CLandscapeBackgroundTreeNode@@QAEPAVCLandscapeBackgroundPatch@@XZ.
++// The sub-node (+0xA0) when it is a patch (its IsPatch virtual, slot 4), else 0: the header's inline (engine/CLandscapeBackgroundTreeNode.h),
++// which the landscape rows emit as pick-any copies; this row emits retail's out-of-line copy through the scaffolding helper (rule-3 home
++// change form (b)).
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DBOUNDINGBOX
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE_PASS22_ISPATCH
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_PATCH
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_PASS22
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_GETEDGESTRIP
++#include "engine/CLandscapeBackgroundTreeNode.h"
++namespace {   // Fidelity: scaffolding, not retail (emits the inline member as this row's COMDAT; the address-of form of the rule-3 home change)
++typedef CLandscapeBackgroundPatch* (CLandscapeBackgroundTreeNode::*GetPatchPtr)();
++template<GetPatchPtr F> struct CAddressOfGetPatch { static GetPatchPtr Get() { return F; } };
++template struct CAddressOfGetPatch<&CLandscapeBackgroundTreeNode::GetPatch>;
++}
+diff --git a/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_GetSplitBranch_00bf6160.cpp b/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_GetSplitBranch_00bf6160.cpp
+index 8908b6291a..8f066ea48b 100644
+--- a/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_GetSplitBranch_00bf6160.cpp
++++ b/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_GetSplitBranch_00bf6160.cpp
+@@ -1,28 +1,20 @@
+-// CLandscapeBackgroundTreeNode::GetSplitBranch()
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BF6160, oracle length 36 bytes.
+-// Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
+-//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+0A0h] ; test eax,eax ; je Z ; mov ecx,eax ; mov eax,[ecx] ; call [eax+10h] ; test al,al ; jne Z ; mov eax,[esi+0A0h] ; pop esi ; ret ; Z: xor eax,eax ; pop esi ; ret
+-// Returns the sub-node when it is a split branch (virtual slot 4 answers false), else null.
+-
+-// Retail CLandscapeBackgroundTreeNode keeps SubNode at +0xA0 where engine/CLandscapeBackgroundTreeNode.h
+-// (Ego_r.pdb) has AsyncLoadTask (+0xA0) / SubNode (+0xA8): two std containers inside the preceding
+-// members are each 4 bytes smaller in the shipped build, so a retail-offset view is declared here.
+-struct CLandscapeBackgroundSubNodeVirtuals {
+-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
+-    virtual bool IsPatch();            // slot 4 (+0x10): true for a leaf patch, false for a split branch
+-};
+-
+-struct CLandscapeBackgroundTreeNode_Retail {
+-    unsigned char                        _pad_0x00[0xA0];
+-    CLandscapeBackgroundSubNodeVirtuals* SubNode;      // +0xA0 (PDB +0xA8)
+-    CLandscapeBackgroundSubNodeVirtuals* GetSplitBranch();
+-};
+-
+-CLandscapeBackgroundSubNodeVirtuals* CLandscapeBackgroundTreeNode_Retail::GetSplitBranch()
+-{
+-    if (this->SubNode && !this->SubNode->IsPatch())
+-        return this->SubNode;
+-    return 0;
+-}
+\ No newline at end of file
++// 00bf6160 CLandscapeBackgroundTreeNode::GetSplitBranch
++// Leaf: ?GetSplitBranch@CLandscapeBackgroundTreeNode@@QAEPAVCLandscapeBackgroundSubNodeSplitBranch@@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BF6160; Ego_r.pdb ?GetSplitBranch@CLandscapeBackgroundTreeNode@@QAEPAVCLandscapeBackgroundSubNodeSplitBranch@@XZ.
++// The sub-node (+0xA0) when it is not a patch (its IsPatch virtual, slot 4), else 0: the header's inline (engine/CLandscapeBackgroundTreeNode.h,
++// FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_GETEDGESTRIP), which the landscape rows emit as pick-any copies; this row emits retail's
++// out-of-line copy through the scaffolding helper (rule-3 home change form (b)).
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DBOUNDINGBOX
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE_PASS22_ISPATCH
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_PATCH
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_PASS22
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_GETEDGESTRIP
++#include "engine/CLandscapeBackgroundTreeNode.h"
++namespace {   // Fidelity: scaffolding, not retail (emits the inline member as this row's COMDAT; the address-of form of the rule-3 home change)
++typedef CLandscapeBackgroundSubNodeSplitBranch* (CLandscapeBackgroundTreeNode::*GetSplitBranchPtr)();
++template<GetSplitBranchPtr F> struct CAddressOfGetSplitBranch { static GetSplitBranchPtr Get() { return F; } };
++template struct CAddressOfGetSplitBranch<&CLandscapeBackgroundTreeNode::GetSplitBranch>;
++}
+diff --git a/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_SetVisibilityFlagAndUpdateParentChain_00bf7370.cpp b/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_SetVisibilityFlagAndUpdateParentChain_00bf7370.cpp
+index e8d8136046..80cb47601a 100644
+--- a/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_SetVisibilityFlagAndUpdateParentChain_00bf7370.cpp
++++ b/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_SetVisibilityFlagAndUpdateParentChain_00bf7370.cpp
+@@ -1,40 +1,33 @@
+-// CLandscapeBackgroundTreeNode::SetVisibilityFlagAndUpdateParentChain(bool)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BF7370, oracle length 43 bytes.
+-// Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
+-//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
+-//
++// 00bf7370 CLandscapeBackgroundTreeNode::SetVisibilityFlagAndUpdateParentChain
++// Leaf: ?SetVisibilityFlagAndUpdateParentChain@CLandscapeBackgroundTreeNode@@QAEX_N@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BF7370, oracle length 43 bytes; Ego_r.pdb 0x00A3EBA0 / FableWin.pdb 0x02DE6100.
+ // Retail bytes:  mov al,[esp+4] ; cmp [ecx+0E4h],al ; je R ; mov [ecx+0E4h],al ; mov byte ptr [ecx+0E5h],1 ; mov ecx,[ecx+9Ch] ; test ecx,ecx ; je R ; call CLandscapeBackgroundTreeNode::UpdateParentChainVisibilityFlag ; R: ret 4
+-// engine/CLandscapeBackgroundTreeNode.h (PDB): Parent +0xA4, VisibleLastFrame +0xEC,
+-// VisibleLastFrameHasBeenUpdated +0xED; retail is 8 bytes earlier (see batch b2/b3). When the
+-// visibility changes it is recorded, flagged as updated, and the parent re-derives its own flag
+-// from its children (0x00BF6AC0, __fastcall on the parent).
+-// Layout note: in the shipped binary a std::vector / CArray / map / set / CVectorMap is 4 bytes
+-// smaller than in Ego_r.pdb (the editor build carries an extra word per container) and a
+-// std::list is 8 bytes smaller (retail keeps only the head pointer; the PDB list is 0xC bytes).
+-// A retail std::vector is {first, last, end} with `first` at +0. Members after such containers
+-// therefore sit earlier than the generated engine header says: 4 bytes per vector/map/set/CArray
+-// and 8 bytes per list that precede them.
+-
+-struct CLandscapeBackgroundTreeNode_Retail {
+-    unsigned char                        _pad_0x00[0x9C];
+-    CLandscapeBackgroundTreeNode_Retail* Parent;                          // +0x9C (PDB +0xA4)
+-    unsigned char                        _pad_0xA0[0x44];
+-    bool                                 VisibleLastFrame;                // +0xE4 (PDB +0xEC)
+-    bool                                 VisibleLastFrameHasBeenUpdated;  // +0xE5 (PDB +0xED)
+-    void SetVisibilityFlagAndUpdateParentChain(bool visible);
+-};
+-
+-// Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+-//   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+-//   0x00BF6AC0 ?UpdateParentChainVisibilityFlag@CLandscapeBackgroundTreeNode@@AAEXXZ (was ?UpdateParentChainVisibilityFlag@CLandscapeBackgroundTreeNode_Retail@@QAEXXZ)
+-struct CLandscapeBackgroundTreeNode_Retail;
+-class CLandscapeBackgroundTreeNode { public: private: void UpdateParentChainVisibilityFlag(); public: friend struct ::CLandscapeBackgroundTreeNode_Retail; };
+-void CLandscapeBackgroundTreeNode_Retail::SetVisibilityFlagAndUpdateParentChain(bool visible)
++// engine/CLandscapeBackgroundTreeNode.h (the retail layout: Parent +0x9C, VisibleLastFrame +0xE4, VisibleLastFrameHasBeenUpdated +0xE5).
++// When the visibility changes it is recorded, flagged as updated, and the parent re-derives its own flag from its children
++// (UpdateParentChainVisibilityFlag 0x00BF6AC0). Both members are declared by the opt-in FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_VISIBILITY.
++// Home form (a): defined inline here and emitted through the address-of helper below (0x00BF6AC0 emits a pick-any copy of it).
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DBOUNDINGBOX
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE_PASS22_ISPATCH
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_PATCH
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_PASS22
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_VISIBILITY
++#include "engine/CLandscapeBackgroundTreeNode.h"
++inline void CLandscapeBackgroundTreeNode::SetVisibilityFlagAndUpdateParentChain(bool visible)
+ {
+-    if (this->VisibleLastFrame != visible) {
+-        this->VisibleLastFrame = visible;
+-        this->VisibleLastFrameHasBeenUpdated = true;
+-        if (this->Parent)
+-            reinterpret_cast<CLandscapeBackgroundTreeNode*>(this->Parent)->UpdateParentChainVisibilityFlag();
++    if (VisibleLastFrame != visible) {
++        VisibleLastFrame = visible;
++        VisibleLastFrameHasBeenUpdated = true;
++        if (Parent)
++            Parent->UpdateParentChainVisibilityFlag();
+     }
+-}
+\ No newline at end of file
++}
++namespace {
++// Fidelity: scaffolding, not retail: the address of the inline SetVisibilityFlagAndUpdateParentChain, so this TU emits its pick-any
++// COMDAT (the home; 0x00BF6AC0, its retail TU-mate, emits the same pick-any copy). Internal to this TU.
++typedef void (CLandscapeBackgroundTreeNode::*SetVisibilityFlagAndUpdateParentChainPtr)(bool);
++template<SetVisibilityFlagAndUpdateParentChainPtr F> struct CAddressOfSetVisibilityFlagAndUpdateParentChain { static SetVisibilityFlagAndUpdateParentChainPtr Get() { return F; } };
++template struct CAddressOfSetVisibilityFlagAndUpdateParentChain<&CLandscapeBackgroundTreeNode::SetVisibilityFlagAndUpdateParentChain>;
++}
