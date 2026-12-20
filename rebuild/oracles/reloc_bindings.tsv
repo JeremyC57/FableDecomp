@@ -4273,7 +4273,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ??1CTrailArray@@QAE@XZ	00bcdad0	00bcde40
 ??_7CEngineInternalPrimitiveFlareSprite@@6B@	012a6ba4	00bcdf50
 ?Erase@CVertexBufferMap@@QAEXPAUSVertexBufferTreeNode@@@Z	00bce4b0	00bce160
-?Erase@CRetailTree_erase00bce4b0@@QAEXPAUnode@1@@Z	00bce4b0	00bce550
 ??_7CEngineSubPrimitiveAnimatedMesh@@6B@	012a6c5c	00bce740
 ?MZ@Sub@@QAEXPAX@Z	00bebe90	00bd2b70
 ?Copy@CRetailTree_00bd8b30@@QAEPAUnode@1@PAU21@0@Z	00bd8b30	00bd8d00
@@ -46289,3 +46288,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ??1?$map@VCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@4@@std@@QAE@XZ	009effa0	009effa0
 ??1?$_Rb_tree@KU?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@@std@@QAE@XZ	00a2cc20	00a2cc20
 ??1?$map@KV?$CCountedPointer@VC3DAnimation2@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@3@@std@@QAE@XZ	00a2d290	00a2d290
+??1?$_Rb_tree@KU?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@2@@std@@QAE@XZ	00bce550	00bce550
+??1?$map@KV?$CCountedPointer@VCVertexBufferWin32@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@3@@std@@QAE@XZ	00bce5e0	00bce5e0

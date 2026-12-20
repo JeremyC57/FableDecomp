@@ -21566,8 +21566,8 @@ address	symbol	status	leaf_given
 00bce340	??_GCIVCountedPointeeBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
 00bce370	??0_Rb_tree_base_node0x1c_00bce370@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0_Rb_tree_base_node0x1c_00bce370@std@@
 00bce510	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
-00bce550	??1CRetailTree_erase00bce4b0@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase00bce4b0@
-00bce5e0	??1CRetailTree_erase00bce4b0@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase00bce4b0@
+00bce550	??1?$_Rb_tree@KU?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@2@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_Rb_tree@KU?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@2@@std@@QAE@XZ
+00bce5e0	??1?$map@KV?$CCountedPointer@VCVertexBufferWin32@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@3@@std@@QAE@XZ	RELOCATION_MATCH	??1?$map@KV?$CCountedPointer@VCVertexBufferWin32@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@3@@std@@QAE@XZ
 00bce630	??_GCEnginePrimitiveManagerFlareSprites@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00bce740	??0CEngineSubPrimitiveAnimatedMesh@@QAE@PAVCEngineInternalPrimitiveAnimatedMesh@@PAVC3DPrimitive2@@W4ERenderMode@@_N@Z	RELOCATION_MATCH	??0CEngineSubPrimitiveAnimatedMesh@@QAE@PAVCEngineInternalPrimitiveAnimatedMesh@@PAVC3DPrimitive2@@W4ERenderMode@@_N@Z
 00bce9f0	?GetTransformFrameStart@CEngineInternalPrimitiveAnimatedMesh@@UBE_NAAVCMatrix3x4@@@Z	RELOCATION_MATCH	?GetTransformFrameStart@CEngineInternalPrimitiveAnimatedMesh@@UBE_NAAVCMatrix3x4@@@Z

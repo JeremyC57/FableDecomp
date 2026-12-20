@@ -1,0 +1,8 @@
+??$_Destroy@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@std@@YAXPAU?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@0@@Z
+??1?$_Rb_tree_base@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@std@@@std@@QAE@XZ
+??1?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@QAE@XZ
+??_G?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@QAEPAXI@Z
+?clear@?$_Rb_tree@KU?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@2@@std@@QAEXXZ
+?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@2@I@Z

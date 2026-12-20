@@ -1,0 +1,2 @@
+SAME	0x00BCE550 new self (pickany) v 0x00BCE5A0 (pickany): ??1?$_Rb_tree@KU?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CCou [comdat_cmp IDENTICAL]
+SAME	0x00BCE550 new self (pickany) v 0x00BCE5E0 (pickany): ??1?$_Rb_tree@KU?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CCou [comdat_cmp IDENTICAL]
