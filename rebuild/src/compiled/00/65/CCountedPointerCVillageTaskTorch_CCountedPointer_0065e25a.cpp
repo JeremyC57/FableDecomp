@@ -1,6 +1,7 @@
 #pragma optimize("s",on)
-// Leaf: ??0CCountedPointer_0065d290@@QAE@PAX@Z
-// CCountedPointer_0065d290::CCountedPointer_0065d290(T*) -- adopt the object: null-checked count block with the per-type destroy function
+// Leaf: ??0?$CCountedPointer@VCVillageTaskTorch@@@@QAE@PAVCVillageTaskTorch@@@Z
+// Inline-budget: #pragma optimize("s",on) -- kept from the HEAD row (not new in this kit): retail emits the size-optimised 62-byte body; the /O2 instantiation is 78 bytes (DIFFER(78v62), LF2_CPTRCTOR_1 probe), so the TU keeps its size mode.
+// CCountedPointer<CVillageTaskTorch>::CCountedPointer(T*) -- adopt the object: null-checked count block with the per-type destroy function
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0065E25A, oracle length 62 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -13,28 +14,11 @@
 // Naming (MC3_DELDATA_2): the count block's deleter 0x0065D290 binds its PDB spelling ?DeleteData@?$CCountedPointer@VCVillageTaskTorch@@@@SIXPAX@Z (now a landed row),
 //   declared by the shared engine/CCountedPointer.h under FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY (only its address is stored here, T is only
 //   declared); was the free stand-in ?Destroy_0065d290@@YIXPAX@Z. Same pattern as the landed 0x0065E198. Object otherwise unchanged.
+// Respell (LF2_CPTRCTOR_1): was the stand-in self ??0CCountedPointer_0065d290@@QAE@PAX@Z (a local {object, block} model). Now the in-class
+//   (T*) constructor of the shared engine/CCountedPointer.h, explicitly instantiated for T = CVillageTaskTorch (pick-any COMDAT, `ret 4`).
+// T = CVillageTaskTorch, proven by: (1) the count block stores 0x0065D290, the landed row ?DeleteData@?$CCountedPointer@VCVillageTaskTorch@@@@SIXPAX@Z,
+//   which only CCountedPointer<CVillageTaskTorch>::CCountedPointer(T*) stores; (2) FableWin.pdb 0x0216DBDD names ??0?$CCountedPointer@VCVillageTaskTorch@@@@QAE@PAVCVillageTaskTorch@@@Z.
 #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
 #include "engine/CCountedPointer.h"
 class CVillageTaskTorch;
-
-struct SCountBlock {
-    long m_references;                     // +0
-    void (__fastcall* m_pfnDestroy)(void*);// +4
-    void* m_pObject;                       // +8
-    SCountBlock(void* object) : m_references(1), m_pfnDestroy(&CCountedPointer<CVillageTaskTorch>::DeleteData), m_pObject(object) { }
-};
-
-struct CCountedPointer_0065d290 {
-    void* m_pObject;                       // +0
-    SCountBlock* m_pCount;                 // +4
-    CCountedPointer_0065d290(void* object);
-};
-
-CCountedPointer_0065d290::CCountedPointer_0065d290(void* object)
-    : m_pObject(object)
-{
-    if (object)
-        m_pCount = new SCountBlock(m_pObject);   // re-read through `this` (retail loads [esi] for the block), not the argument
-    else
-        m_pCount = 0;
-}
+template CCountedPointer<CVillageTaskTorch>::CCountedPointer(CVillageTaskTorch*);

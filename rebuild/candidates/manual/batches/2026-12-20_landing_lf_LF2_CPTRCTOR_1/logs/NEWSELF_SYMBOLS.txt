@@ -1,0 +1,4 @@
+??0?$CCountedPointer@VCCombatAbilityData@@@@QAE@PAVCCombatAbilityData@@@Z
+??0?$CCountedPointer@VCEngineSimulationBase@@@@QAE@PAVCEngineSimulationBase@@@Z
+??0?$CCountedPointer@VCGraphicBankStateBlock@@@@QAE@PAVCGraphicBankStateBlock@@@Z
+??0?$CCountedPointer@VCVillageTaskTorch@@@@QAE@PAVCVillageTaskTorch@@@Z

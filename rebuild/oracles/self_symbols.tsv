@@ -6954,7 +6954,7 @@ address	symbol	status	leaf_given
 0065e17c	?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0065e1db	??0?$CCountedPointer@VCVillageTaskPickCrops@@@@QAE@PAVCVillageTaskPickCrops@@@Z	RELOCATION_MATCH	??0?$CCountedPointer@VCVillageTaskPickCrops@@@@QAE@PAVCVillageTaskPickCrops@@@Z
 0065e21e	??0?$CIntelligentPointer@VCThingMarker@@@@QAE@PAVCThingMarker@@@Z	RELOCATION_MATCH	??0?$CIntelligentPointer@
-0065e25a	??0CCountedPointer_0065d290@@QAE@PAX@Z	RELOCATION_MATCH	??0?$CCountedPointer@
+0065e25a	??0?$CCountedPointer@VCVillageTaskTorch@@@@QAE@PAVCVillageTaskTorch@@@Z	RELOCATION_MATCH	??0?$CCountedPointer@VCVillageTaskTorch@@@@QAE@PAVCVillageTaskTorch@@@Z
 0065e29d	??0?$CCountedPointer@VCVillageTaskHorn@@@@QAE@PAVCVillageTaskHorn@@@Z	RELOCATION_MATCH	??0?$CCountedPointer@VCVillageTaskHorn@@@@QAE@PAVCVillageTaskHorn@@@Z
 0065e37e	??0?$CIntelligentPointer@VCVillageTaskBase@@@@QAE@ABV0@@Z	RELOCATION_MATCH	??0?$CIntelligentPointer@
 0065e412	?LowerBound@?$CVectorMap@KUSValue8@@V?$CKeyPairCompareLess@KUSValue8@@@@@@QAEPAU?$pair@KUSValue8@@@@ABK@Z	MATCH	LowerBound
@@ -9499,7 +9499,7 @@ address	symbol	status	leaf_given
 00737190	?UninitCopy_00737190@@YIPAUSElement@@PBU1@0PAU1@UCRetailAllocator@@@Z	MATCH	UninitCopy_00737190
 00737310	?thingbuilding_ip_equal@@YI_NPAUCIntelligentPointer@@0@Z	RELOCATION_MATCH	operator==<CThingBuilding>
 00737370	??0CCombatAbilityMeleeAttackData@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CCombatAbilityMeleeAttackData
-007374f0	??0CCountedPointer_00736df0@@QAE@PAX@Z	RELOCATION_MATCH	??0?$CCountedPointer@
+007374f0	??0?$CCountedPointer@VCCombatAbilityData@@@@QAE@PAVCCombatAbilityData@@@Z	RELOCATION_MATCH	??0?$CCountedPointer@VCCombatAbilityData@@@@QAE@PAVCCombatAbilityData@@@Z
 00737880	??$__find@PBV?$CIntelligentPointer@$$CBVCThing@@@@V1@@std@@YIPBV?$CIntelligentPointer@$$CBVCThing@@@@PBV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z	RELOCATION_MATCH	BinarySearch_IntelligentPointer
 00737f50	??0_Rb_tree_base_node0x24_00737f50@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0_Rb_tree_base_node0x24_00737f50@std@@
 00737f80	?GetDef_00737f80@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	RELOCATION_MATCH	GetDef<CMeleeCombatAbilityDef>
@@ -20754,7 +20754,7 @@ address	symbol	status	leaf_given
 00b2c460	?AddSurface@CEngineSurfaceCompositionManager_Methods@@QAEXAAVCCompositeSurfaceInfo@@@Z	RELOCATION_MATCH	?AddSurface@CEngineSurfaceCompositionManager_Methods@@
 00b2c4e0	?AddCustomMorphTexture@CEngineSurfaceCompositionManager@@QAEKAAVCTexture@@ABVCCharString@@@Z	RELOCATION_MATCH	AddCustomMorphTexture
 00b2c8e0	?CopyIntermediateBank@CEngineSurfaceCompositionManager@@AAEXXZ	RELOCATION_MATCH	?CopyIntermediateBank@CEngineSurfaceCompositionManager@@AAEXXZ
-00b2e340	??0CCountedPointer_00b2de90@@QAE@PAX@Z	RELOCATION_MATCH	??0CCountedPointer_00b2de90@
+00b2e340	??0?$CCountedPointer@VCGraphicBankStateBlock@@@@QAE@PAVCGraphicBankStateBlock@@@Z	RELOCATION_MATCH	??0?$CCountedPointer@VCGraphicBankStateBlock@@@@QAE@PAVCGraphicBankStateBlock@@@Z
 00b2e630	??$_M_find@U?$pair@JJ@std@@@?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@1@ABU?$pair@JJ@1@@Z	MATCH	??$_M_find@U?$pair@JJ@std@@@?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@1@ABU?$pair@JJ@1@@Z
 00b2e6c0	??1CSurfaceCompositor@@UAE@XZ	RELOCATION_MATCH	??1CSurfaceCompositor
 00b2e760	??0list_T_0x8_00b2e760@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x8_00b2e760@std@@
@@ -21345,7 +21345,7 @@ address	symbol	status	leaf_given
 00ba6ef0	?GetSupportedTypes@CEnginePrimitiveManagerStaticMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z	RELOCATION_MATCH	?GetSupportedTypes@CEnginePrimitiveManagerStaticMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z
 00ba7820	?CreateInternalPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	RELOCATION_MATCH	?CreateInternalPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
 00ba7be0	?ScalarDeletingDestructor@CEngineSubPrimitiveStaticMesh@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00ba7cf0	??0CCountedPointer_00ba7cf0@@QAE@PAUCObject@@@Z	RELOCATION_MATCH	CCountedPointer_00ba7cf0
+00ba7cf0	??0?$CCountedPointer@VCEngineSimulationBase@@@@QAE@PAVCEngineSimulationBase@@@Z	RELOCATION_MATCH	??0?$CCountedPointer@VCEngineSimulationBase@@@@QAE@PAVCEngineSimulationBase@@@Z
 00ba7f40	??1CBase_0099a2e0_Derived_00ba7f40@@QAE@XZ	RELOCATION_MATCH	??1CBase_0099a2e0_Derived_00ba7f40@
 00ba7fc0	?GetTransformFrameStart@CEngineInternalPrimitiveMeshBase@@UBE_NAAVCMatrix3x4@@@Z	MATCH	?GetTransformFrameStart@CEngineInternalPrimitiveMeshBase@@UBE_NAAVCMatrix3x4@@@Z
 00ba7fd0	?GetTransformFrameEnd@CEngineInternalPrimitiveMeshBase@@UBE_NAAVCMatrix3x4@@@Z	MATCH	?GetTransformFrameEnd@CEngineInternalPrimitiveMeshBase@@UBE_NAAVCMatrix3x4@@@Z

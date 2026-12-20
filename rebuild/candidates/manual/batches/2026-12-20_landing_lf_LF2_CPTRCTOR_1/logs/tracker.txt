@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	0065e25a	split_fixable	->	agree_pdb	1	??0?$CCountedPointer@VCVillageTaskTorch@@@@QAE@PAVCVillageTaskTorch@@@Z
+MOVE	007374f0	split_fixable	->	agree_pdb	1	??0?$CCountedPointer@VCCombatAbilityData@@@@QAE@PAVCCombatAbilityData@@@Z
+MOVE	00ba7cf0	split_unknown	->	split_fixable	2	??0?$CCountedPointer@VCEngineSimulationBase@@@@QAE@PAVCEngineSimulationBase@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
