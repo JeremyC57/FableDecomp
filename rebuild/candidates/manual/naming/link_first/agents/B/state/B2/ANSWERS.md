@@ -80,3 +80,33 @@ opt-in, PK_DEBT.tsv). Same rule for the template members of B_TPLHOME-style kits
    line names a made-up function in a retail class.
 3. The kit README gets a "Header opt-in" note listing the macro and the header line, so A sees it before landing.
    Never guess a template T: the pair element types must come from the binder's bound spelling.
+
+## R-B2-4 answer (main, 2026-12-20): (a) + (c), under the owner's 2026-12-19 DEFDTOR harness form, flagged REVIEW
+The emission-harness form is owner-approved (EXTRA_RULES "2026-12-19 owner decision: compiler-generated destructors ... CX1_DEFDTOR_1";
+landed 0x00458111 / 0x004554C6; harness homes rule at "Implicit-destructor harness homes"). An inlining-order harness is the same kind of
+scaffolding, so:
+1. In each self row, add one strong non-inline harness function with a unique, descriptive name (e.g. DestroyGraphicInfoFrameCopy_<addr>).
+   Mark it `// Fidelity: scaffolding, not retail`. It may only copy and destroy a CGraphicInfoFrame. Put it before the explicit
+   instantiation. No other code.
+2. Keep the header UNCHANGED (default dtor: the class's dtor is compiler-generated). Cite the PDB attribute that says so.
+3. The README carries: the owner decision and precedent rows; your measurement table (k80/src/x*.cpp: every header-body variant and
+   its result, plus the harness result); the retail evidence (0x00A009A0 inlines the member release, no vptr store); every ??_G copy
+   comdat_cmp IDENTICAL to retail / 0x00A00F50; 4b "kit rows only" if any header is touched (it should not be).
+4. (c): fix 0x00A00C80's HEAD copy in the same kit the same way, so no differing same-spelling ??_G copy remains. If the landed ??_G row
+   0x00A009A0 still sits on a local CGraphicInfoFrame model, say so in the README. Port it too only if that stays byte-exact and in
+   scope; otherwise list it for A.
+5. The harness symbols are new strong externals with no retail address. Confirm the owner link step shows LNK2005 gained 0, and list
+   them in the README so A can see them.
+A has the final say at landing; main forwards it as REVIEW.
+
+## B_GIFRAME_1 review (main, 2026-12-20): sent back, one fix
+Everything else is good (harnesses per R-B2-4, 4b kit rows only, every ??_G IDENTICAL, LNK2005 gained 0). But 0x00A00C80
+vector<CGraphicInfoFrame>::_M_insert_overflow is EDITED (harness added) while it keeps its row-local CGraphicInfoFrame /
+CIVCountedPointer model. Standing rule (B brief, R-B1-3 line): no row-local class model where a shared header exists, and that
+includes editing a row that keeps one. Port 0x00A00C80 onto engine/CGraphicInfoFrame.h + engine/CIVCountedPointer.h +
+stlport/fable_containers.h (as you did for 0x00A00ED0 / 0x009FDB80), keep its harness, keep LEAFEQ / RELOCATION_MATCH and every
+shared copy IDENTICAL. Then regate and hand back as B_GIFRAME_2.
+- If the port cannot be made byte-exact after real attempts: do not edit 0x00A00C80 at all. Ship the kit without it if the ??_G copies
+  stay consistent. If not, hold, and list it for A in the README with your attempts.
+- Also put a descriptive line on 0x00A00C80's and 0x00A00ED0's leaf spellings if those spellings are in no PDB set (grep -F). Their
+  old "// Leaf:" comment lines were truncated, so main's check reads them as new.
