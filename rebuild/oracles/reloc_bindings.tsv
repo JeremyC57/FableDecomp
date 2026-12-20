@@ -3370,7 +3370,6 @@ __vsnprintf	00bfedac	0099f1f0
 ?destroy@MemberAt8@@QAEXXZ	0099eae0	009a0b00
 ?g_CInputProcessManager_vtbl@@3HB	0129ab38	009a0b00
 ??_7CFontBank@@6B@	0129ab38	009a0b30
-?Destroy_009a42b0@@YIXPAX@Z	009a42b0	009d6060
 __imp__MessageBoxW@16	014402c8	009a4ed0
 __imp__GetForegroundWindow@0	01440378	009a57b0
 ?NotifyFocus@FocusSink@@QAEX_N@Z	009f4e20	009a5a30
@@ -3488,7 +3487,6 @@ __imp__DeleteFileW@4	0143fe34	009cea70
 ??_7CFailedAllocationHandler@@6B@	0129b874	009d5140
 ?SetupBuffer@CBankFileAsyncData@@AAE_N_N@Z	009d52d0	009d5440
 ?SetPriority@Consumer@@QAEXPAUInner@@H@Z	0098f0e0	009d5630
-?DeleteBankFileAsyncEntry@@YIXPAX@Z	009d6a60	009d58d0
 ??_7CLoadingMemoryFailureHandler@@6B@	0129b8c4	009d5eb0
 __imp__InitializeCriticalSection@4	0143fee4	009d5eb0
 ??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z	00a62920	009d5f10
@@ -11778,7 +11776,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?_M_allocate_and_copy@CMusicSetEntryVector@@QAEPAVCMusicSetEntry@@IPBV2@0@Z	00460fc6	00460eb5
 ?_M_allocate_and_copy@CReverbEnvironmentEntryVector@@QAEPAVCReverbEnvironmentEntry@@IPBV2@0@Z	00461136	00461017
 ??4CArmourDef@@QAEAAV0@ABV0@@Z	00461344	0046133f
-?ShareData@CPhysicalPrimitivePointer@@QAEXPAUCPhysicalPrimitiveBase@@PAVCCPPointerInfo@@@Z	00461b5c	00461acd
 ?Copy@BaseDef@@QAEXPBVCDefClassBase@@@Z	00431f10	00461b98
 ?Copy@SubDef@@QAEXPBVCDefClassBase@@@Z	00461bb7	00461b98
 ??4CCombatSequenceDef@@QAEAAV0@ABV0@@Z	00461d50	00461d4b
@@ -12845,7 +12842,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?ApplyRingImpulse@@YIXPAPAVCThing@@0USIterTag@@UCRingImpulse@@@Z	0080e530	0080c590
 ?UpdateHitThings@CTCDExplosion@@AAEXABVC3DVector@@0@Z	0080cd40	0080d750
 ??$GetSubDef@VCExplosiveTrailDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExplosiveTrailDef@@@@@Z	00810c80	008100a0
-?DeleteData@@YIXPAVCEventBase@NEntityEvents@@@Z	008119a0	008113c0
 ?OnSerialise@CTCContainerRewardHero@@UAEXPAVCPersistContext@@_N@Z	0074e240	00812370
 ?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ	006a4d00	00812ca0
 ?RemoveMember@CTCCreatureGroup@@QAE_NPBVCThing@@@Z	00813100	00813860

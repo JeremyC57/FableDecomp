@@ -1,0 +1,28 @@
+addr       parity           behav  name
+00461acd   WARN SHARED_HEADER_AVAILABLE CPhysicalPrimitiveInit (engine/CPhysicalPrimitiveInit.h)
+00461acd   WARN SHARED_HEADER_AVAILABLE CHitLocationDef (engine/CHitLocationDef.h)
+00461acd   RELOCATION_MATCH PASS   operator=
+008113c0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+008113c0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+008113c0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+008113c0   WARN SHARED_HEADER_AVAILABLE CTCEntityEvents (engine/CTCEntityEvents.h)
+008113c0   RELOCATION_MATCH PASS   AddEvent
+009d58d0   WARN SHARED_HEADER_AVAILABLE CBankFileAsyncEntry (engine/CBankFileAsyncEntry.h)
+009d58d0   WARN SHARED_HEADER_AVAILABLE CBankFileAsync (engine/CBankFileAsync.h)
+009d58d0   RELOCATION_MATCH PASS   GetAsyncEntry
+009d6060   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+009d6060   WARN SHARED_HEADER_AVAILABLE CBankFileAsyncData (engine/CBankFileAsyncData.h)
+009d6060   WARN SHARED_HEADER_AVAILABLE CBankFileAsyncEntry (engine/CBankFileAsyncEntry.h)
+009d6060   RELOCATION_MATCH PASS   BeginReadData
+009d6100   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+009d6100   WARN SHARED_HEADER_AVAILABLE CBankFileAsyncData (engine/CBankFileAsyncData.h)
+009d6100   WARN SHARED_HEADER_AVAILABLE CBankFileAsync (engine/CBankFileAsync.h)
+009d6100   WARN SHARED_HEADER_AVAILABLE CBankFileAsyncEntry (engine/CBankFileAsyncEntry.h)
+009d6100   RELOCATION_MATCH PASS   BeginReadDataAutoAlloc
+
+WINS: 5
+  00461acd RELOCATION_MATCH CHitLocationDef::??4CHitLocationDef@@QAEAAV0@ABV0@@Z
+  008113c0 RELOCATION_MATCH CTCEntityEvents::?AddEvent@CTCEntityEvents@@QAEXPAVCEventBase@NEntityEvents@@@Z
+  009d58d0 RELOCATION_MATCH CBankFileAsync::?GetAsyncEntry@CBankFileAsync@@QAE?AV?$CCountedPointer@VCBankFileAsyncEntry@@@@K@Z
+  009d6060 RELOCATION_MATCH CBankFileAsyncEntry::?BeginReadData@CBankFileAsyncEntry@@QAE?AV?$CCountedPointer@VCBankFileAsyncData@@@@KPAXKKW4EThreadedFilePriority@@@Z
+  009d6100 RELOCATION_MATCH CBankFileAsyncEntry::?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AV?$CCountedPointer@VCBankFileAsyncData@@@@KKW4EThreadedFilePriority@@@Z

@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	00461b5c	split_fixable	->	agree_pdb	1	?ShareData@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXPAVCPhysicalPrimitiveBase@NHitLocations@@PAVCCPPointerInfo@@@Z
+MOVE	008119a0	split_fixable	->	agree_pdb	1	?DeleteData@?$CCountedPointer@VCEventBase@NEntityEvents@@@@SIXPAX@Z
+MOVE	009a42b0	split_fixable	->	agree_pdb	1	?DeleteData@?$CCountedPointer@VCBankFileAsyncData@@@@SIXPAX@Z
+MOVE	009d6a60	split_fixable	->	agree_pdb	1	?DeleteData@?$CCountedPointer@VCBankFileAsyncEntry@@@@SIXPAX@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

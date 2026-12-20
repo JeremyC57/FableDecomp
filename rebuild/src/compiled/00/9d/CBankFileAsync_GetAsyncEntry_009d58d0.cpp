@@ -6,7 +6,8 @@
 //   landed 0x009D5260 inlined, so `this` is the CBankFileAsync. The real method name is unknown (descriptive name).
 // Callees: operator new @ 0x00BFEA1A (0x10, then the 12-byte count block), CBase::CBase @ 0x0099A2F0,
 //   CBankFile::GetEntryDataSize @ 0x009CC240, CBankFile::Align @ 0x009CBB90, operator delete @ 0x00BFE9BC, and the
-//   entry deleter @ 0x009D6A60 (`if (p) p->vdtor(1)`: a virtual `delete p`) stored in the count block.
+//   entry deleter @ 0x009D6A60 (`if (p) p->vdtor(1)`: a virtual `delete p`) stored in the count block: the shared
+//   engine/CCountedPointer.h (T*) constructor stores CCountedPointer<CBankFileAsyncEntry>::DeleteData (FableWin.pdb name of 0x009D6A60).
 // Shape: `__fastcall` with the hidden return slot first on the stack (`ret 8`). `CCountedPointer<T> p(new T(...));
 //   return p;` -- no NRVO, so the named local is copied into the hidden slot (add-reference) and destroyed (release):
 //   the merged `inc ecx ; mov eax,ecx ; dec eax` with both count stores kept. The inlined entry constructor calls
@@ -14,6 +15,8 @@
 #define FABLE_RETAIL_CBANKFILE_ALIGN
 #define FABLE_RETAIL_CBANKFILE_ENTRYDATASIZE
 #include "engine/CBankFile.h"
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // DeleteData is the row 0x009D6A60: referenced, not emitted here
+#include "engine/CCountedPointer.h"
 
 struct CBase {                       // the 4-slot root at 0x0099A2F0, stores vtable 0x0129A7C4
     virtual void v00();
@@ -32,42 +35,6 @@ class CBankFileAsyncEntry : public CBase { public:
     inline CBankFileAsyncEntry(CBankFileAsync* bank, unsigned long index);
 };
 
-void __fastcall DeleteBankFileAsyncEntry(void* entry);   // 0x009D6A60
-
-struct SCountBlock {
-    long  m_references;                          // +0
-    void (__fastcall* m_pfnDestroy)(void*);      // +4: per-type deleter, object in ecx
-    void* m_pObject;                             // +8
-    SCountBlock(void* object, void (__fastcall* destroy)(void*)) : m_references(1), m_pfnDestroy(destroy), m_pObject(object) {}
-};
-
-template <class T>
-class CCountedPointer { public:
-    T*           m_pObject;                      // +0
-    SCountBlock* m_pCount;                       // +4
-    CCountedPointer(T* object, void (__fastcall* destroy)(void*)) : m_pObject(object)
-    {
-        if (object)
-            m_pCount = new SCountBlock(object, destroy);
-        else
-            m_pCount = 0;
-    }
-    CCountedPointer(const CCountedPointer& other) : m_pObject(other.m_pObject), m_pCount(other.m_pCount)
-    {
-        if (m_pCount)
-            ++m_pCount->m_references;
-    }
-    ~CCountedPointer()
-    {
-        if (m_pCount) {
-            if (--m_pCount->m_references == 0) {
-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-                delete m_pCount;
-            }
-        }
-    }
-};
-
 // P2_BF_1: the bank's GetEntryDataSize / Align are the inherited CBankFile members of the shared engine/CBankFile.h (Ego_r.pdb / FableWin.pdb
 //   ?GetEntryDataSize@CBankFile@@QBEKK@Z 0x009CC240, ?Align@CBankFile@@QBEKK@Z 0x009CBB90); were CBankFileAsync-spelt stand-ins.
 class CBankFileAsync : public CBankFile { public:
@@ -82,6 +49,6 @@ inline CBankFileAsyncEntry::CBankFileAsyncEntry(CBankFileAsync* bank, unsigned l
 
 CCountedPointer<CBankFileAsyncEntry> CBankFileAsync::GetAsyncEntry(unsigned long index)
 {
-    CCountedPointer<CBankFileAsyncEntry> entry(new CBankFileAsyncEntry(this, index), DeleteBankFileAsyncEntry);
+    CCountedPointer<CBankFileAsyncEntry> entry(new CBankFileAsyncEntry(this, index));
     return entry;
 }

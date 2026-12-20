@@ -1,11 +1,12 @@
 // CTCEntityEvents::AddEvent(NEntityEvents::CEventBase*) -- stamp the event with the world frame, put a counted pointer to it at the front of the component's event list, then tell the event it was added
-// Leaf: AddEvent
+// Leaf: ?AddEvent@CTCEntityEvents@@QAEXPAVCEventBase@NEntityEvents@@@Z
 //
 // Retail 0x008113C0, 143 bytes (`ret 4`). Callees: CTCBase::GetWorld() @ 0x00686A70 (manifest
 // "CViewBase::GetDisplayEngine", propagated), CWorld::GetWorldFrame() @ 0x0049D870 (static), operator
 // new @ 0x00BFEA1A (the 12-byte count block), malloc @ 0x00BFEA0E (the 16-byte list node), operator
-// delete @ 0x00BFE9BC; the block's destroy function is DeleteData @ 0x008119A0 (`__fastcall`,
-// `if (p) p->DeletingDestructor(1)`); the event's virtual slot 2 (+0x08) with the component.
+// delete @ 0x00BFE9BC; the block's destroy function is CCountedPointer<NEntityEvents::CEventBase>::DeleteData @ 0x008119A0
+// (Ego_r.pdb + FableWin.pdb ?DeleteData@?$CCountedPointer@VCEventBase@NEntityEvents@@@@SIXPAX@Z: a static `__fastcall`
+// member, `if (p) p->DeletingDestructor(1)`); the event's virtual slot 2 (+0x08) with the component.
 // Layout = engine/CTCEntityEvents.h (Ego_r.pdb, 0x18): Events (list<CCountedPointer<CEventBase>>) at
 // +0x0c, retail the 4-byte STLport list (its sentinel pointer); CEventBase's frame stamp at +0x04.
 // The header's members are opaque bytes, so the list is modelled locally over the same offset.
@@ -18,7 +19,6 @@ void __cdecl operator delete(void* p);               // 0x00BFE9BC
 inline void* __cdecl operator new(unsigned int, void* where) { return where; }
 
 namespace NEntityEvents { class CEventBase; }
-void __fastcall DeleteData(NEntityEvents::CEventBase* event);   // 0x008119A0
 
 class CWorld { public:
     static long __fastcall GetFrame();                            // 0x0049D870
@@ -36,9 +36,10 @@ class CEventBase { public:
 }
 
 template <class T> class CCountedPointer { public:
+    static void __fastcall DeleteData(void* data);           // 0x008119A0 for T = NEntityEvents::CEventBase (Ego_r / FableWin)
     struct SBlock {
         long m_count;
-        void (__fastcall *m_destroy)(T*);
+        void (__fastcall *m_destroy)(void*);
         T*   m_object;
         SBlock(T* object) : m_count(1), m_destroy(DeleteData), m_object(object) {}
     };

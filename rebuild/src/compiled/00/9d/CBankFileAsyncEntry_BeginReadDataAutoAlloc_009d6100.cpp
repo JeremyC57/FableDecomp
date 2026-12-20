@@ -4,22 +4,23 @@
 // Callees: CBankFile::GetAlignment() @ 0x009CBB80 (catalog "CWorld::DrawGetEnvironment", propagated), CBankFile::Align
 // @ 0x009CBB90, operator new @ 0x00BFEA1A (the 0x48-byte data, the 12-byte count block), CBankFileAsyncData::CBankFileAsyncData
 // (unsigned long, unsigned long, CMovableResourceMemoryPool*, CBankFileAsync&) @ 0x009D5DF0, the count block's destroy
-// function @ 0x009A42B0, CBankFileAsyncEntry::SetupRead @ 0x009D5970, operator delete @ 0x00BFE9BC.
+// function @ 0x009A42B0 (CCountedPointer<CBankFileAsyncData>::DeleteData, FableWin.pdb), CBankFileAsyncEntry::SetupRead @ 0x009D5970, operator delete @ 0x00BFE9BC.
 // Shape: the read size (skip + size) and the aligned size are homed in the dead size/start argument slots; the counted
 // pointer is a NAMED local built from the new object (inline count block: 1, deleter, object) and returned by copy, so the
 // copy's add-ref and the local's release survive as `inc ; dec` on the shared null test.
 // Layout: CBankFileAsyncEntry (landed ctor 0x009D5260): m_pBank +4, m_index +8; retail CBankFileAsync: LoadingMemoryPool
 // +0x118, NonCached +0x148.
 void __cdecl operator delete(void* p);             // 0x00BFE9BC
-void __fastcall Destroy_009a42b0(void* object);    // 0x009A42B0: the per-type deleter stored in the block
+class CBankFileAsyncData;
 
 struct SCountBlock {
     long m_references;                             // +0
     void (__fastcall* m_pfnDestroy)(void*);        // +4
     void* m_pObject;                               // +8
-    SCountBlock(void* object) : m_references(1), m_pfnDestroy(Destroy_009a42b0), m_pObject(object) { }
+    SCountBlock(void* object);                     // stores CCountedPointer<CBankFileAsyncData>::DeleteData (0x009A42B0)
 };
 template <class T> class CCountedPointer { public:
+    static void __fastcall DeleteData(void* data);   // 0x009A42B0 for T = CBankFileAsyncData (FableWin.pdb ?DeleteData@?$CCountedPointer@VCBankFileAsyncData@@@@SIXPAX@Z)
     T* Data;                                       // +0
     SCountBlock* Info;                             // +4
     T* GetPtr() const { return Data; }
@@ -39,6 +40,7 @@ template <class T> class CCountedPointer { public:
         }
     }
 };
+inline SCountBlock::SCountBlock(void* object) : m_references(1), m_pfnDestroy(CCountedPointer<CBankFileAsyncData>::DeleteData), m_pObject(object) { }
 enum EThreadedFilePriority { THREADED_FILE_PRIORITY_DEFAULT = 3 };
 class CMovableResourceMemoryPool;
 class CBankFileAsync;

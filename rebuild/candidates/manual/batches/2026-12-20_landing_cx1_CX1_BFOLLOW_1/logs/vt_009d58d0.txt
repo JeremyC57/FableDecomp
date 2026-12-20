@@ -1,0 +1,6 @@
+009d58d0.obj ??_7CBankFileAsyncEntry@@6B@ retail 0129b880 slots 4 BAD notes 0
+  0 BAD 009d6fa0 ?v00@CBase@@UAEXXZ want ??_ECBankFileAsyncEntry@@UAEPAXI@Z;??_GCBankFileAsyncEntry@@UAEPAXI@Z
+  1 BAD retail slot 6e65704f is not a code address in .text (our vftable longer than retail?)
+  2 BAD retail slot 6e614220 is not a code address in .text (our vftable longer than retail?)
+  3 BAD retail slot 6946206b is not a code address in .text (our vftable longer than retail?)
+GATE2 BAD
