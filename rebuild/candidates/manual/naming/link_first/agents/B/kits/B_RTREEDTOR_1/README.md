@@ -1,0 +1,26 @@
+# B_RTREEDTOR_1: The two byte-identical destructors over the CEngineStaticMapFileBlockManager block tree become STLport's ~_Rb_tree and ~map (group-1 collision cleared; order by retail neighbours per R-B1-2)
+
+B1 (account B) link-first hand kit (group 1, collisions). Built with `respell_batch.py prep / build --headers` (hand row edits; `logs/B_RTREEDTOR_1.tsv`, `logs/edits.patch`). Built at 38f7e44e2f. Gated at 38f7e44e2f: `KIT_B_RTREEDTOR_1_GATES_PASS` (`logs/land_check.log`).
+
+**Rows (2).** 0x00B44290 `??1?$_Rb_tree@JU?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Select1st@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@QAE@XZ` (was `?Erase@CRetailTree_erase00b441f0@@QAEXPAUnode@1@@Z`), 0x00B44320 `??1?$map@JUCFileBlock@CEngineStaticMapFileBlockManager@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@4@@std@@QAE@XZ` (was `?Erase@CRetailTree_erase00b441f0@@QAEXPAUnode@1@@Z`).
+
+**Headers.** none
+
+**REVIEW (first R-B1-2 kit).** Main's ruling R-B1-2 lets the ??1CRetailTree_erase<callee> pairs be named when the pair's _M_erase callee carries a proven type, after ordering checks, else by address order with descriptive lines. Callee 0x00B441F0's spelling is STLport's _M_erase over map<long, CEngineStaticMapFileBlockManager::CFileBlock> with the type proven from Ego_r.pdb (CEngineStaticMapFileBlockManager::Blocks) and the landed manager destructor 0x00B443B0 calling it (its row header, "Identity (proven)"); its tracker status is split_unknown only because of extra binders: this pair's stand-in ?Erase@CRetailTree_erase00b441f0 (cleared here) plus ?Detach_00b441f0@CTCCarryable and ?_Erase@CResourceTree (not this kit's). STL instance names are descriptive-by-library (EXTRA_RULES: the PDB name sets hold none).
+**Order checks (R-B1-2 step 2).** (a) PDB name sets: no STL instance names (egor / fablewin / egod hold no ??1?$_Rb_tree or matching ??1?$map). The FableWin.pdb compiland Engine_World_Map.obj (Dinkumware debug build) lists ~map<long,CFileBlock> (index 5) before ~_Tree (129) but also ~CEngineStaticMapFileBlockManager (4) before both, where retail places both bodies before it (0x00B443B0): its order does not carry over, not decisive. (b) $MAP: OPEN, no name at either address. (c) Retail neighbours, decisive: 0x00B44290 follows this tree's clear() at 0x00B44250 (calls 0x00B441F0; landed under the stand-in CTCCarryable_OnKill), and 0x00B44320 directly follows map<long, CFileBlock>::map() at 0x00B442E0 (agree_pdb). VC7.1 emitted the container's constructor and destructor together; the same pattern holds for map<CCharString, CBankFileManager::CBankInfo> (::map 0x009AC1C0 agree_pdb, then 0x009AC200; the twin 0x009AB700 sits among the tree's own members). Result: lower = ~_Rb_tree, higher = ~map, both with descriptive_names.tsv lines (DESCRIPTIVE.tsv `add`; STL instance names are descriptive-by-library).
+**Rows.** Both rows defined ??1CRetailTree_erase00b441f0@@QAE@XZ strongly over a local node model (group-1 collision, LNK2005). 0x00B44290 is now `template std::_Rb_tree<long, pair<long const, CFileBlock>, ...>::~_Rb_tree();` on the shared engine/CEngineStaticMapFileBlockManager.h (stlport/fable_map.h); 0x00B44320 defines map's empty destructor body (declared by the existing FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY opt-in) and instantiates it, so the tree destructor inlines into it as in retail. Both grade RELOCATION_MATCH; each object's _M_erase pick-any copy is EQ to 0x00B441F0. Proof is leafeq with the callee pair (HAND line: the stand-in ?Erase@CRetailTree_erase00b441f0 -> 0x00B441F0's own _M_erase spelling).
+**Reserved check.** reserved.py (main copy) lists both addresses as plan5/assign/parked (D6_shared_other); parked rows are released to link_first (main 2026-12-19, LF1's reserved copy) and both are on B_LIST group 1.
+**Home changes:** none. **Out of band:** none. **Header changes:** none.
+**Ownership.** Account B link-first (B_LIST group 1), producer B1.
+
+**Link items cleared (2).** group 1 collision cleared: ??1CRetailTree_erase00b441f0@@QAE@XZ loses both selves (0x00B44290, 0x00B44320); the stand-in binding ?Erase@CRetailTree_erase00b441f0@@QAEXPAUnode@1@@Z (two binders, both these rows) is gone, and both now bind 0x00B441F0's own spelling (definers of that split reduced by one spelling).
+
+**Reservation check.** `reserved.py --kit` (stock): RESERVED_OK.
+
+**Moves (2).** 00b44290 standin -> agree_descriptive; 00b44320 standin -> agree_descriptive.
+
+**Left.** 0 lines (LEFT.tsv).
+
+## Landing
+- Queue subject: `land: The two byte-identical destructors over the CEngineStaticMapFileBlockManager block tree become STLport's ~_Rb_tree and ~map (group-1 collision cleared; order by retail neighbours per R-B1-2), 2 rows, 2 tracker moves (B1 kit B_RTREEDTOR_1)`
+- Body: `The two byte-identical destructors over the CEngineStaticMapFileBlockManager block tree become STLport's ~_Rb_tree and ~map over the shared header type, instead of one stand-in destructor defined at both addresses; which is which follows retail's neighbours (the map destructor directly after the map constructor), with descriptive_names.tsv lines. Built at 38f7e44e2f: 2 tracker moves expected (EXPECTED_MOVES.tsv).`
