@@ -1,0 +1,60 @@
+diff --git a/rebuild/include/engine/CTCQuestCard.h b/rebuild/include/engine/CTCQuestCard.h
+index 028af20eab..f4d87f1d6a 100644
+--- a/rebuild/include/engine/CTCQuestCard.h
++++ b/rebuild/include/engine/CTCQuestCard.h
+@@ -83,6 +83,11 @@ public:
+ #ifdef FABLE_RETAIL_CTCQUESTCARD_ISFEAT_PASS26
+     // FableWin 0x01C54420 and the native +0x14 comparison at 0x004B1F43.
+     bool IsFeat() const { return FeatIndex > -1; }
++#endif
++#ifdef FABLE_RETAIL_CTCQUESTCARD_ISEXCLUSIVE
++    // Nested opt-in (kit LF6_QCARD_2, row 0x007022A0): Ego_r.pdb 0x00723DC0 / FableWin.pdb 0x02554800 ?IsExclusive@CTCQuestCard@@QBE_NXZ,
++    // out of line (Ego_r order IsCore < IsExclusive < IsOptional < IsVignette). Declaration only.
++    bool IsExclusive() const;                                            // 0x007022A0
+ #endif
+     bool IsOptional() const;                                             // 0x007022C0
+ #ifdef FABLE_RETAIL_CTCQUESTCARD_ISVIGNETTE
+diff --git a/rebuild/src/compiled/00/70/CTCQuestCard_IsCore_007022a0.cpp b/rebuild/src/compiled/00/70/CTCQuestCard_IsCore_007022a0.cpp
+index e30c8ae5dd..7fbe563c67 100644
+--- a/rebuild/src/compiled/00/70/CTCQuestCard_IsCore_007022a0.cpp
++++ b/rebuild/src/compiled/00/70/CTCQuestCard_IsCore_007022a0.cpp
+@@ -1,17 +1,26 @@
++// CTCQuestCard::IsExclusive() const -- a quest card is exclusive when it is no feat card (FeatIndex <= -1) and its def's IsExclusive flag is set
++// Leaf: ?IsExclusive@CTCQuestCard@@QBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x007022A0, thiscall `ret` (FeatIndex +0x14, PDef +0x0C, CQuestCardDef::IsExclusive +0x5A).
++// Name evidence: Ego_r.pdb 0x00723DC0 + FableWin.pdb 0x02554800 ?IsExclusive@CTCQuestCard@@QBE_NXZ; Ego_r order IsCore / IsExclusive /
++//   IsOptional / IsVignette = retail 0x00702280 / 0x007022A0 / 0x007022C0 / 0x007022E0, and the body reads the def's IsExclusive (+0x5A,
++//   engine/CQuestCardDef.h: IsCore +0x58, IsVignette +0x59, IsExclusive +0x5A). Was the made-up free `?IsCore_2@@YI_NPAUQCard@@@Z` over a
++//   local QCard view (lead from LF5 via the coordinator, 2026-12-20).
++// Shape: as the landed IsCore 0x00702280 / IsOptional 0x007022C0: `if (FeatIndex <= -1) { if (flag) return true; } return false;`.
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCQUESTCARD
++#define FABLE_RETAIL_CTCQUESTCARD_ACCESSORS
++#define FABLE_RETAIL_CTCQUESTCARD_ISEXCLUSIVE
++#define FABLE_RETAIL_CDEFPOINTER_ORIGINAL_DIRECT_DEREF_PASS26
++#include "engine/CTCQuestCard.h"
+ 
+-struct QCard {
+-    char pad0[0xc];
+-    unsigned char* f0c;
+-    int pad10;
+-    int f14;
+-};
+-
+-bool __fastcall IsCore_2(QCard* self)
++bool CTCQuestCard::IsExclusive() const
+ {
+-    if (self->f14 <= -1)
+-    {
+-        if (self->f0c[0x5a] != 0)
++    if (FeatIndex <= -1) {
++        if (PDef->IsExclusive)
+             return true;
+     }
+     return false;
+-}
+\ No newline at end of file
++}

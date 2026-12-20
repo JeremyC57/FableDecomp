@@ -1,0 +1,2 @@
+address	field	old	new
+007022a0	name	CTCQuestCard::IsCore	CTCQuestCard::IsExclusive
