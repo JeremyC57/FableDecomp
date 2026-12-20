@@ -1,0 +1,2 @@
+address	old_data_symbol	new_symbol_plus_addend
+0x009E3800	?g_pixFmtTable@@3PAUPixFmtEntry@@A+0	?GD3DFormats@@3QBVCD3DFormatInfo@@B+8
