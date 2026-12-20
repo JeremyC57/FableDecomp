@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	??0CCreatureAction_KrakenRoarLoop@@QAE@AAVCThingCreatureBase@@J@Z	00925920	00924b40	respell_batch B_ANONNS_1: every binder of this spelling is respelt (00924b40)
+delete	?GetPredictedTargetPosForThing@@YI?AVC3DVector@@PAVCThing@@0@Z	00961ab0	00961e80	respell_batch B_ANONNS_1: every binder of this spelling is respelt (00961e80)
+delete	?IsThingInRangeOfPound@@YI_NPAVCThing@@0@Z	00961b90	00961e80	respell_batch B_ANONNS_1: every binder of this spelling is respelt (00961e80)
+delete	?IsThingInRangeOfPound@@YI_NPAUCThing@@0@Z	00961b90	00961c50	B_ANONNS_1: stale line, no landed binder spells it (0x00961C50 binds the anonymous-namespace PDB spelling at HEAD, census)

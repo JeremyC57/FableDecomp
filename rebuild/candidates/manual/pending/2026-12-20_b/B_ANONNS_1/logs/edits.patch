@@ -1,0 +1,57 @@
+diff --git a/rebuild/src/compiled/00/92/CCreatureActionKrakenRoarInto_FinishAction_00924b40.cpp b/rebuild/src/compiled/00/92/CCreatureActionKrakenRoarInto_FinishAction_00924b40.cpp
+index 099e3dbaab..cf39c85941 100644
+--- a/rebuild/src/compiled/00/92/CCreatureActionKrakenRoarInto_FinishAction_00924b40.cpp
++++ b/rebuild/src/compiled/00/92/CCreatureActionKrakenRoarInto_FinishAction_00924b40.cpp
+@@ -1,5 +1,5 @@
+ // CCreatureAction_KrakenRoarInto::FinishAction() -- the creature-action base FinishAction (skipping CCombatActionBase's), then make the roar loop (loop 0) the owner's current action
+-// Leaf: ?FinishAction@
++// Leaf: ?FinishAction@CCreatureAction_KrakenRoarInto@@UAEXXZ
+ // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00924B40, length 72 bytes (+ int3 padding), vtable slot 4 of 0x0129133C
+ // (RTTI `?A0x29922355::CCreatureAction_KrakenRoarInto`; FableWin.pdb ?FinishAction@CCreatureAction_KrakenRoarInto@?A0xe2035276@@UAEXXZ).
+@@ -39,10 +39,14 @@ class CCombatActionBase : public CCreatureActionBase { public:   // retail sizeo
+     unsigned char           _padb0[0x114 - 0xb0];
+     virtual ~CCombatActionBase();                       // 0x0062E900
+ };
++// The roar loop is file-local in retail (FableWin.pdb ??0CCreatureAction_KrakenRoarLoop@?A0xe2035276@@QAE@AAVCThingCreatureBase@@J@Z,
++// anonymous namespace), as the landed constructor row 0x00925920 defines it (link-first B2: the old global spelling was defined by no row).
++namespace {
+ struct CCreatureAction_KrakenRoarLoop : CCombatActionBase {   // vtable 0x01291494
+     long LoopNum;                               // +0x114 (PDB +0x12c)
+     CCreatureAction_KrakenRoarLoop(CThingCreatureBase& creature, long loopNum);   // 0x00925920
+ };
++}
+ struct CCreatureAction_KrakenRoarInto : CCombatActionBase {   // vtable 0x0129133C
+     virtual void FinishAction();
+ };
+diff --git a/rebuild/src/compiled/00/96/CAIStateGroupIceTrollPoundGroundAttack_IsRunnable_00961e80.cpp b/rebuild/src/compiled/00/96/CAIStateGroupIceTrollPoundGroundAttack_IsRunnable_00961e80.cpp
+index 8ae13b66b1..5b7100e484 100644
+--- a/rebuild/src/compiled/00/96/CAIStateGroupIceTrollPoundGroundAttack_IsRunnable_00961e80.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupIceTrollPoundGroundAttack_IsRunnable_00961e80.cpp
+@@ -188,8 +188,13 @@ struct CThingEnemy {
+     unsigned char m_flags91;                    // +0x91 bit 0: dead
+ };
+ 
+-C3DVector __fastcall GetPredictedTargetPosForThing(CThing* creature, CThing* target);   // 0x00961AB0
+-bool __fastcall IsThingInRangeOfPound(CThing* creature, CThing* target);                // 0x00961B90
++// Both helpers are file-local in retail (Ego_r.pdb ?GetPredictedTargetPosForThing@?A0x9e6dcc01@@YI?AVC3DVector@@ABVCThing@@0@Z,
++// ?IsThingInRangeOfPound@?A0x9e6dcc01@@YI_NABVCThing@@0@Z: anonymous namespace, const references), declared here as the landed
++// rows 0x00961AB0 / 0x00961B90 define them (link-first B2: the old global pointer spellings were defined by no row).
++namespace {
++C3DVector __fastcall GetPredictedTargetPosForThing(const CThing& creature, const CThing& target);   // 0x00961AB0
++bool __fastcall IsThingInRangeOfPound(const CThing& creature, const CThing& target);                // 0x00961B90
++}
+ 
+ struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>
+     virtual void v00();
+@@ -210,8 +215,8 @@ bool CAIStateGroup_IceTrollPoundGroundAttack::IsRunnable()
+     if (PBrain->PCreature->GetInterfaceT(&combat, 8)) {
+         CThing* enemy = combat->GetEnemy();
+         if (enemy && !(((CThingEnemy*)enemy)->m_flags91 & 1) && (((CThingEnemy*)enemy)->m_flags6c & 8)) {
+-            GetPredictedTargetPosForThing(PBrain->PCreature, enemy);
+-            if (IsThingInRangeOfPound(PBrain->PCreature, enemy)) {
++            GetPredictedTargetPosForThing(*PBrain->PCreature, *enemy);
++            if (IsThingInRangeOfPound(*PBrain->PCreature, *enemy)) {
+                 CIntelligentPointerConstThing target(enemy);
+                 PTarget = target;
+                 return true;

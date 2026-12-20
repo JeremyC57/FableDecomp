@@ -15,7 +15,7 @@ for f in $(cd $KD/stage && find rebuild/src -name '*.cpp' 2>/dev/null); do
   add=$(comm -23 <(echo "$new") <(echo "$old") | grep -v '^$'); [ -n "$add" ] && { echo "NEW LOCAL MODEL in $f: $(echo $add)"; NEWMODELS="$NEWMODELS $add"; for c in $add; do h=$(ls rebuild/include/engine/$c.h rebuild/include/engine/*_$c.h 2>/dev/null | head -1); [ -n "$h" ] && { echo "  ^ STOP: shared header $h exists for $c"; bad=1; }; done; }
 done
 # rule 3 home-change kits: every new-self definer must be an identical pick-any copy, and the README lists the homes
-if grep -iE "rule 3 pilot|pick-any home|address-of scaffolding|Option S thin|home change" $KD/README.md | grep -viqE "not rule 3|not a home change|no home change|not a rule 3"; then
+if grep -iE "rule 3 pilot|pick-any home|address-of scaffolding|Option S thin|home change" $KD/README.md | grep -viqE "not rule 3|not a home change|no home change|not a rule 3|home changes?[.:]?\*{0,2} *none"; then
   ns=$(grep -h "new-self check" $KD/logs/land_check.log | tail -1)
   echo "RULE3 KIT: ${ns:0:200}"
   echo "$ns" | grep -qE "([0-9]+) define the self: \1 identical pick-any copies, 0 T3" || echo "$ns" | grep -qE " 0 define the self" || { echo "STOP: rule 3 kit whose step 6b new-self definers are not all identical pick-any copies"; bad=1; }
