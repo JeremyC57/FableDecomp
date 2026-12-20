@@ -1,0 +1,7 @@
+addr       parity           behav  name
+004de772   RELOCATION_MATCH PASS   Transfer
+004e39a2   RELOCATION_MATCH PASS   Transfer
+
+WINS: 2
+  004de772 RELOCATION_MATCH CBoastingPodiumDef::?Transfer@CBoastingPodiumDef@@UAEXAAVCPersistContext@@@Z
+  004e39a2 RELOCATION_MATCH CWaspQueenBattleDef::?Transfer@CWaspQueenBattleDef@@UAEXAAVCPersistContext@@@Z

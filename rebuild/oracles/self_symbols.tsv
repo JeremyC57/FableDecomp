@@ -3431,7 +3431,7 @@ address	symbol	status	leaf_given
 004de72a	?GetClassTypeName@CTCCreatureItemLevitationNymph@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCCreatureItemLevitationNymph@@UBE?AVCCharString@@XZ
 004de73e	?Get@T@@QAEHXZ	MATCH	vfunc_30
 004de75a	?GetClassTypeName@CTCCreatureItemLevitationHero@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCCreatureItemLevitationHero@@UBE?AVCCharString@@XZ
-004de772	?Transfer@S@@QAEXPAVCPersistContext@@@Z	RELOCATION_MATCH	Transfer
+004de772	?Transfer@CBoastingPodiumDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CBoastingPodiumDef@@UAEXAAVCPersistContext@@@Z
 004de7dc	??0CCreatureModeDef@@QAE@XZ	RELOCATION_MATCH	??0CCreatureModeDef@@QAE@XZ
 004de829	?GetClassTypeName@CTCParticleAttacher@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCParticleAttacher@@UBE?AVCCharString@@XZ
 004de86e	?GetClassTypeName@CTCAnimatingObject@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCAnimatingObject@@UBE?AVCCharString@@XZ
@@ -3757,7 +3757,7 @@ address	symbol	status	leaf_given
 004e391d	?CThunderBattleDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004e394f	?Transfer@CWhisperBattleDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CWhisperBattleDef@@UAEXAAVCPersistContext@@@Z
 004e3970	?CWhisperBattleDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-004e39a2	?Transfer@S@@QAEXPAVCPersistContext@@@Z	RELOCATION_MATCH	Transfer
+004e39a2	?Transfer@CWaspQueenBattleDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CWaspQueenBattleDef@@UAEXAAVCPersistContext@@@Z
 004e39b2	?CWaspQueenBattleDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004e39e0	?GetSizeofClass@CJackOfBladesBattleDef@@UAEKXZ	MATCH	?GetSizeofClass@CJackOfBladesBattleDef@@UAEKXZ
 004e3aae	?CJackOfBladesBattleDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'

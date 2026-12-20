@@ -46333,3 +46333,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ?TransferBinaryIn@?$CPersistTraits@VCParticleAttachmentInfo@NParticleAttachment@@@@QAEXAAVCMemoryDataInputStream@@AAVCParticleAttachmentInfo@NParticleAttachment@@@Z	004e9e0b	004e9d71
 ?resize@?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QAEXI@Z	004e9f20	004e9d71
 ?resize@?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QAEXIABVCParticleAttachmentInfo@NParticleAttachment@@@Z	004e9f47	004e9f20
+?Transfer@CBoastingPodiumDef@@UAEXAAVCPersistContext@@@Z	004de772	004de772
+?Transfer@CWaspQueenBattleDef@@UAEXAAVCPersistContext@@@Z	004e39a2	004e39a2

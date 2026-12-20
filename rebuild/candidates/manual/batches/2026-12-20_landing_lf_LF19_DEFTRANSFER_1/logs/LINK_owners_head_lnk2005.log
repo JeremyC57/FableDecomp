@@ -1,0 +1,1 @@
+004e39a2.obj : error LNK2005: "public: void __thiscall S::Transfer(class CPersistContext *)" (?Transfer@S@@QAEXPAVCPersistContext@@@Z) already defined in 004de772.obj

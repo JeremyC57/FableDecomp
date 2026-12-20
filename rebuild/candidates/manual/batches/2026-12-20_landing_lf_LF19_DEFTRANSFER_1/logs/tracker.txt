@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	004de772	rtti_identified	->	agree_pdb	1	?Transfer@CBoastingPodiumDef@@UAEXAAVCPersistContext@@@Z
+MOVE	004e39a2	rtti_identified	->	agree_pdb	1	?Transfer@CWaspQueenBattleDef@@UAEXAAVCPersistContext@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

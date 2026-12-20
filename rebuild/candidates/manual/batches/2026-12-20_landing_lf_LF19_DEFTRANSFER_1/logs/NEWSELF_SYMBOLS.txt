@@ -1,0 +1,2 @@
+?Transfer@CBoastingPodiumDef@@UAEXAAVCPersistContext@@@Z
+?Transfer@CWaspQueenBattleDef@@UAEXAAVCPersistContext@@@Z

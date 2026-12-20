@@ -1,0 +1,5 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 15 landed candidate objects
+orphan check: symbol cache 15 hits, 0 compiled ($S/orphan_cache)
+  ?Transfer@CBoastingPodiumDef@@UAEXAAVCPersistContext@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Transfer@CWaspQueenBattleDef@@UAEXAAVCPersistContext@@@Z: 1 landed objects define or reference it, 1 not cleared
