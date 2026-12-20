@@ -13836,7 +13836,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?DestructMember_00729900@@YIXPAX@Z	00729900	00729a00
 ?DestructMember_00739db0@@YIXPAX@Z	00739db0	0073ed20
 ?DestructSecondMember@@YIXPAX@Z	00739db0	00741490
-?dv_h2_00686900@@YIXPAX@Z	00686900	00744f80
 ?DestructMember_00756ab0@@YIXPAX@Z	00756ab0	00756cc0
 ?DestructMember_004df88a@@YIXPAX@Z	004df88a	00771030
 ?DestructMember_00780000@@YIXPAX@Z	00780000	00780310
@@ -44046,9 +44045,7 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?destroy@CThingPlayerCreature@@QAEXXZ	006aa230	0052abf0
 ?destroy@Pair@@QAEXXZ	004db5bb	004e366b
 ?dv_h1_005fd0f0@@YIXPAX@Z	005fd0f0	005fe830
-?dv_h1_007fb1c0@@YIXPAX@Z	007fb1c0	007fb230
 ?dv_h2_005fd1d0@@YIXPAX@Z	005fd1d0	005fe830
-?dv_h2_007fb150@@YIXPAX@Z	007fb150	007fb230
 ?dv_h2_00859a20@@YIXPAX@Z	00859a20	008c52b0
 ?erase@?$CRetailVector@VCInputEvent@@@@QAEPAVCInputEvent@@PAV2@0@Z	009f67e0	009f5540
 ?erase@?$list@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QAE?AU?$_List_iterator@VCMessageEvent@@U?$_Nonconst_traits@VCMessageEvent@@@std@@@2@U32@@Z	004937cb	00493b5b
@@ -46157,3 +46154,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ?Add@?$PKCTRList@UCListItem@@@@UAEXPAUCListItem@@@Z	00c09c20	00c09c20
 ??_G?$PKCTRList@UCListItem@@@@UAEPAXI@Z	00c09e00	00c09e00
 ??_7?$PKCTRList@UCListItem@@@@6B@	012b1bc0	00c09de0
+?OnLevelUnload@CTCPerceiveThing@@UAEXXZ	00744f80	00744f80
+?OnDie@CTCKraken@@UAEXXZ	007fb230	007fb230

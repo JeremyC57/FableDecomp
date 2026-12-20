@@ -11520,7 +11520,7 @@ address	symbol	status	leaf_given
 007fac80	??$__introsort_loop@PAPAVCThing@@PAV1@HVCThingCompare_BestForTargeting2@@@std@@YIXPAPAVCThing@@00HVCThingCompare_BestForTargeting2@@@Z	RELOCATION_MATCH	??$__introsort_loop@
 007faf60	?DoHeadTracking@CTCKraken@@AAEXXZ	RELOCATION_MATCH	?DoHeadTracking@CTCKraken@@AAEXXZ
 007fb120	?HeadReadyToStrike@CTCKraken@@QAE_NXZ	RELOCATION_MATCH	?HeadReadyToStrike@CTCKraken@@QAE_NXZ
-007fb230	?Dest_val@@YIXPAX@Z	RELOCATION_MATCH	OnDie
+007fb230	?OnDie@CTCKraken@@UAEXXZ	RELOCATION_MATCH	?OnDie@CTCKraken@@UAEXXZ
 007fb500	?HasTargetBeenHitByKraken@CTCKraken@@QAE_NXZ	RELOCATION_MATCH	HasTargetBeenHitByKraken
 007fb6a0	?StartBeamEffect@CTCKraken@@AAEXXZ	RELOCATION_MATCH	?StartBeamEffect@CTCKraken@@AAEXXZ
 007fb870	?KillBeamEffect@CTCKraken@@AAEXXZ	RELOCATION_MATCH	KillBeamEffect
@@ -31579,3 +31579,4 @@ address	symbol	status	leaf_given
 00c09c20	?Add@?$PKCTRList@UCListItem@@@@UAEXPAUCListItem@@@Z	RELOCATION_MATCH	?Add@?$PKCTRList@UCListItem@@@@UAEXPAUCListItem@@@Z
 00c09e00	??_G?$PKCTRList@UCListItem@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$PKCTRList@UCListItem@@@@UAEPAXI@Z
 00c09de0	??0?$PKCTRList@UCListItem@@@@QAE@PAVPKCContainer_00c17b70@@@Z	RELOCATION_MATCH	??0?$PKCTRList@UCListItem@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+00744f80	?OnLevelUnload@CTCPerceiveThing@@UAEXXZ	RELOCATION_MATCH	?OnLevelUnload@CTCPerceiveThing@@UAEXXZ

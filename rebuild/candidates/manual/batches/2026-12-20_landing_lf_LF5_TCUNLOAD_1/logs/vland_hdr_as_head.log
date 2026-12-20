@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00744f80   RELOCATION_MATCH PASS   OnLevelUnload
+
+WINS: 1
+  00744f80 RELOCATION_MATCH CTCPerceiveThing::?OnLevelUnload@CTCPerceiveThing@@UAEXXZ

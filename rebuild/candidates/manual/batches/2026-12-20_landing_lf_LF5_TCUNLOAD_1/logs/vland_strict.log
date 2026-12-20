@@ -1,0 +1,5 @@
+addr       parity           behav  name
+007fb230   RELOCATION_MATCH PASS   OnDie
+
+WINS: 1
+  007fb230 RELOCATION_MATCH CTCKraken::?OnDie@CTCKraken@@UAEXXZ

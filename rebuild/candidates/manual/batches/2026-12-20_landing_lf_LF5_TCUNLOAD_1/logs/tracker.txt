@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	005fe830	standin	->	agree_unverified	1	?Dest_val@@YIXPAX@Z
+MOVE	00686900	split_fixable	->	agree_pdb	1	?OnLevelUnload@CTCBase@@UAEXXZ
+MOVE	00744f80	standin	->	agree_pdb	1	?OnLevelUnload@CTCPerceiveThing@@UAEXXZ
+MOVE	007fb150	split_fixable	->	agree_pdb	1	?EndHeadEffects@CTCKraken@@QAEXXZ
+MOVE	007fb1c0	split_fixable	->	agree_pdb	1	?KillTentacles@CTCKraken@@AAEXXZ
+MOVE	007fb230	standin	->	agree_pdb	1	?OnDie@CTCKraken@@UAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0
