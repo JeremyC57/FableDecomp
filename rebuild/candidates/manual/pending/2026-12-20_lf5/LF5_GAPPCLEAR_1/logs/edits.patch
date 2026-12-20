@@ -1,0 +1,226 @@
+diff --git a/rebuild/include/engine/NGraphicAppearance_CTCGraphicAppearanceReplaceableMesh.h b/rebuild/include/engine/NGraphicAppearance_CTCGraphicAppearanceReplaceableMesh.h
+index 421f95b4a5..e902e1a099 100644
+--- a/rebuild/include/engine/NGraphicAppearance_CTCGraphicAppearanceReplaceableMesh.h
++++ b/rebuild/include/engine/NGraphicAppearance_CTCGraphicAppearanceReplaceableMesh.h
+@@ -14,6 +14,12 @@ public:
+  CPrimitive* PrimHandle;
+  CDefPointer<const CReplaceableMeshDef> PDef;
+  virtual bool OnAppearanceDraw(CTCGraphicAppearance&,const CGraphicAppearanceDrawInfo&);
++#ifdef FABLE_RETAIL_CTCREPLACEABLEMESH_ONAPPEARANCECLEAR
++ // LF5 opt-in (link-first, row 0x007A6690): Ego_r.pdb 0x007AB440 + FableWin.pdb 0x026C4420 ?OnAppearanceClear@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEXXZ, the
++ // CAGraphicAppearanceComponent slot override (`mov dword ptr [ecx+0Ch],0 ; ret`: PrimHandle +0x18 from the component base +0x0C). Declaration only:
++ // an override of the base slot, no new slot, no layout change.
++ virtual void OnAppearanceClear();
++#endif
+ #ifdef FABLE_RETAIL_CTCREPLACEABLEMESH_REPLACEMESHBYINDEX
+  // NF200 opt-in (2026-11-20, row 0x006412B0 CTCLight::SetActive): Ego_r.pdb 0x007AB780 + FableWin.pdb 0x026C4B30
+  // ?ReplaceMeshByIndex@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@QAEXK@Z, out of line in retail at 0x007A69F0 (landed).
+diff --git a/rebuild/include/engine/NGraphicAppearance_CTCGraphicAppearanceSprite.h b/rebuild/include/engine/NGraphicAppearance_CTCGraphicAppearanceSprite.h
+index 6003ee11b1..1a1f8f6040 100644
+--- a/rebuild/include/engine/NGraphicAppearance_CTCGraphicAppearanceSprite.h
++++ b/rebuild/include/engine/NGraphicAppearance_CTCGraphicAppearanceSprite.h
+@@ -21,6 +21,18 @@ public:
+  static CCharString FABLE_FASTCALL StatGetClassTypeName() { return CCharString("CTCGraphicAppearanceSprite"); }
+  void SetRotationAngle(float angle);                                    // 0x0077C490
+ #endif
++#ifdef FABLE_RETAIL_CTCGRAPHICAPPEARANCESPRITE_ONAPPEARANCECLEAR
++ // LF5 opt-in (link-first, row 0x0077C350): Ego_r.pdb 0x00785BF0 + FableWin.pdb 0x0263D740 ?OnAppearanceClear@CTCGraphicAppearanceSprite@NGraphicAppearance@@UAEXXZ, the
++ // CAGraphicAppearanceComponent slot override (`mov dword ptr [ecx+20h],0 ; ret`: PrimHandle +0x2C from the component base +0x0C). Declaration only:
++ // an override of the base slot, no new slot, no layout change.
++ virtual void OnAppearanceClear();
++#endif
++#ifdef FABLE_RETAIL_CTCGRAPHICAPPEARANCESPRITE_GETMESHESUSED
++ // LF5 opt-in (link-first, row 0x0077C3D0): Ego_r.pdb 0x00785C80 + FableWin.pdb 0x0263E0F0
++ // ?GetMeshesUsed@CTCGraphicAppearanceSprite@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z,
++ // the CAGraphicAppearanceComponent slot override (empty: `ret 4`). Declaration only: an override of the base slot, no new slot, no layout change.
++ virtual void GetMeshesUsed(std::vector<CMeshInfo>&) const;
++#endif
+ protected:
+  float GetInterpolatedAnimStage(float)const;
+  float RotationAmountPerFrame,RotationAngle,OldRotationAngle,AnimStage,LastAnimStage,AnimSpeed;
+diff --git a/rebuild/include/engine/NGraphicAppearance_CTCGraphicAppearanceStaticMeshFadeOutOnProximity.h b/rebuild/include/engine/NGraphicAppearance_CTCGraphicAppearanceStaticMeshFadeOutOnProximity.h
+index ca43c35e29..a82deae678 100644
+--- a/rebuild/include/engine/NGraphicAppearance_CTCGraphicAppearanceStaticMeshFadeOutOnProximity.h
++++ b/rebuild/include/engine/NGraphicAppearance_CTCGraphicAppearanceStaticMeshFadeOutOnProximity.h
+@@ -9,6 +9,12 @@ class CTCGraphicAppearanceStaticMeshFadeOutOnProximity:public CTCBase,public CAG
+ public:
+     CPrimitive* PrimHandle;
+     virtual bool OnAppearanceDraw(CTCGraphicAppearance&,const CGraphicAppearanceDrawInfo&);
++#ifdef FABLE_RETAIL_CTCSMFADE_ONAPPEARANCECLEAR
++    // LF5 opt-in (link-first, row 0x0077BE30): Ego_r.pdb 0x00785750 + FableWin.pdb 0x0263C5D0 ?OnAppearanceClear@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UAEXXZ, the
++    // CAGraphicAppearanceComponent slot override (`mov dword ptr [ecx+4],0 ; ret`: PrimHandle +0x10 from the component base +0x0C). Declaration only:
++    // an override of the base slot, no new slot, no layout change.
++    virtual void OnAppearanceClear();
++#endif
+ };
+ }
+ FABLE_STATIC_ASSERT(sizeof(NGraphicAppearance::CTCGraphicAppearanceStaticMeshFadeOutOnProximity)==20);
+diff --git a/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceAnimatedMesh_vfunc1_0077b240.cpp b/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceAnimatedMesh_vfunc1_0077b240.cpp
+index f89618f140..82cc6cde18 100644
+--- a/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceAnimatedMesh_vfunc1_0077b240.cpp
++++ b/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceAnimatedMesh_vfunc1_0077b240.cpp
+@@ -1,9 +1,12 @@
+-// Clear the member at this+0x4. __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct T {
+-    char pad_0[0x4];
+-    int field;
+-    void Clear();
+-};
+-#pragma pack(pop)
+-void T::Clear() { this->field = 0; }
+\ No newline at end of file
++// NGraphicAppearance::CTCGraphicAppearanceAnimatedMesh::OnAppearanceClear() -- forgets the drawn primitive: PrimHandle (+0x10) = 0
++// Leaf: ?OnAppearanceClear@CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0077B240: `mov dword ptr [ecx+4],0 ; ret` (`this` is the CAGraphicAppearanceComponent base at +0x0C, which introduces the slot).
++// Name evidence: Ego_r.pdb 0x00784AF0 + FableWin.pdb 0x0263AB20 ?OnAppearanceClear@CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@UAEXXZ; retail symbol map tier P1 (cdx). Was the shared made-up stand-in `?Clear@T@@QAEXXZ` (group-1 collision).
++// Class: engine/NGraphicAppearance_CTCGraphicAppearanceAnimatedMesh.h (declares it).
++#define FABLE_RETAIL_CTCBASE
++#include "engine/NGraphicAppearance_CTCGraphicAppearanceAnimatedMesh.h"
++
++void NGraphicAppearance::CTCGraphicAppearanceAnimatedMesh::OnAppearanceClear()
++{
++    PrimHandle = 0;
++}
+diff --git a/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceSprite_vfunc1_0077c350.cpp b/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceSprite_vfunc1_0077c350.cpp
+index 452b045b3f..de5d33b55d 100644
+--- a/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceSprite_vfunc1_0077c350.cpp
++++ b/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceSprite_vfunc1_0077c350.cpp
+@@ -1,9 +1,14 @@
+-// Clear the member at this+0x20. __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct T {
+-    char pad_0[0x20];
+-    int field;
+-    void Clear();
+-};
+-#pragma pack(pop)
+-void T::Clear() { this->field = 0; }
+\ No newline at end of file
++// NGraphicAppearance::CTCGraphicAppearanceSprite::OnAppearanceClear() -- forgets the drawn primitive: PrimHandle (+0x2C) = 0
++// Leaf: ?OnAppearanceClear@CTCGraphicAppearanceSprite@NGraphicAppearance@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0077C350: `mov dword ptr [ecx+20h],0 ; ret` (`this` is the CAGraphicAppearanceComponent base at +0x0C, which introduces the slot).
++// Name evidence: Ego_r.pdb 0x00785BF0 + FableWin.pdb 0x0263D740 ?OnAppearanceClear@CTCGraphicAppearanceSprite@NGraphicAppearance@@UAEXXZ; retail symbol map tier P1 (cdx). Was the shared made-up stand-in `?Clear@T@@QAEXXZ` (group-1 collision).
++// Class: engine/NGraphicAppearance_CTCGraphicAppearanceSprite.h, opt-in FABLE_RETAIL_CTCGRAPHICAPPEARANCESPRITE_ONAPPEARANCECLEAR.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCGRAPHICAPPEARANCESPRITE_PASS22
++#define FABLE_RETAIL_CTCGRAPHICAPPEARANCESPRITE_ONAPPEARANCECLEAR
++#include "engine/NGraphicAppearance_CTCGraphicAppearanceSprite.h"
++
++void NGraphicAppearance::CTCGraphicAppearanceSprite::OnAppearanceClear()
++{
++    PrimHandle = 0;
++}
+diff --git a/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceStaticMeshFadeOutOnProximity_vfunc1_0077be30.cpp b/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceStaticMeshFadeOutOnProximity_vfunc1_0077be30.cpp
+index f89618f140..cc005e4e4a 100644
+--- a/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceStaticMeshFadeOutOnProximity_vfunc1_0077be30.cpp
++++ b/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceStaticMeshFadeOutOnProximity_vfunc1_0077be30.cpp
+@@ -1,9 +1,14 @@
+-// Clear the member at this+0x4. __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct T {
+-    char pad_0[0x4];
+-    int field;
+-    void Clear();
+-};
+-#pragma pack(pop)
+-void T::Clear() { this->field = 0; }
+\ No newline at end of file
++// NGraphicAppearance::CTCGraphicAppearanceStaticMeshFadeOutOnProximity::OnAppearanceClear() -- forgets the drawn primitive: PrimHandle (+0x10) = 0
++// Leaf: ?OnAppearanceClear@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0077BE30: `mov dword ptr [ecx+4],0 ; ret` (`this` is the CAGraphicAppearanceComponent base at +0x0C, which introduces the slot).
++// Name evidence: Ego_r.pdb 0x00785750 + FableWin.pdb 0x0263C5D0 ?OnAppearanceClear@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UAEXXZ; retail symbol map tier P1 (cdx). Was the shared made-up stand-in `?Clear@T@@QAEXXZ` (group-1 collision).
++// Class: engine/NGraphicAppearance_CTCGraphicAppearanceStaticMeshFadeOutOnProximity.h, opt-in FABLE_RETAIL_CTCSMFADE_ONAPPEARANCECLEAR.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCSMFADE_PASS22
++#define FABLE_RETAIL_CTCSMFADE_ONAPPEARANCECLEAR
++#include "engine/NGraphicAppearance_CTCGraphicAppearanceStaticMeshFadeOutOnProximity.h"
++
++void NGraphicAppearance::CTCGraphicAppearanceStaticMeshFadeOutOnProximity::OnAppearanceClear()
++{
++    PrimHandle = 0;
++}
+diff --git a/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceStaticMesh_vfunc1_0077b9a0.cpp b/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceStaticMesh_vfunc1_0077b9a0.cpp
+index f89618f140..5095069409 100644
+--- a/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceStaticMesh_vfunc1_0077b9a0.cpp
++++ b/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceStaticMesh_vfunc1_0077b9a0.cpp
+@@ -1,9 +1,12 @@
+-// Clear the member at this+0x4. __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct T {
+-    char pad_0[0x4];
+-    int field;
+-    void Clear();
+-};
+-#pragma pack(pop)
+-void T::Clear() { this->field = 0; }
+\ No newline at end of file
++// NGraphicAppearance::CTCGraphicAppearanceStaticMesh::OnAppearanceClear() -- forgets the drawn primitive: PrimHandle (+0x10) = 0
++// Leaf: ?OnAppearanceClear@CTCGraphicAppearanceStaticMesh@NGraphicAppearance@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0077B9A0: `mov dword ptr [ecx+4],0 ; ret` (`this` is the CAGraphicAppearanceComponent base at +0x0C, which introduces the slot).
++// Name evidence: Ego_r.pdb 0x00785310 + FableWin.pdb 0x0263BEF0 ?OnAppearanceClear@CTCGraphicAppearanceStaticMesh@NGraphicAppearance@@UAEXXZ; retail symbol map tier P1 (cdx). Was the shared made-up stand-in `?Clear@T@@QAEXXZ` (group-1 collision).
++// Class: engine/NGraphicAppearance_CTCGraphicAppearanceStaticMesh.h (declares it).
++#define FABLE_RETAIL_CTCBASE
++#include "engine/NGraphicAppearance_CTCGraphicAppearanceStaticMesh.h"
++
++void NGraphicAppearance::CTCGraphicAppearanceStaticMesh::OnAppearanceClear()
++{
++    PrimHandle = 0;
++}
+diff --git a/rebuild/src/compiled/00/77/gapscan_sub0077c3d0_0077c3d0.cpp b/rebuild/src/compiled/00/77/gapscan_sub0077c3d0_0077c3d0.cpp
+index 227de506ea..3ef3cb2b17 100644
+--- a/rebuild/src/compiled/00/77/gapscan_sub0077c3d0_0077c3d0.cpp
++++ b/rebuild/src/compiled/00/77/gapscan_sub0077c3d0_0077c3d0.cpp
+@@ -1,3 +1,15 @@
+-// Empty member hook. __fastcall this=ecx.
+-struct T { void Hook(int a0); };
+-void T::Hook(int a0) {}
+\ No newline at end of file
++// NGraphicAppearance::CTCGraphicAppearanceSprite::GetMeshesUsed(std::vector<CMeshInfo>&) const -- a sprite adds no meshes: empty
++// Leaf: ?GetMeshesUsed@CTCGraphicAppearanceSprite@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0077C3D0: `ret 4` (the CAGraphicAppearanceComponent slot, `this` the component base at +0x0C).
++// Name evidence: Ego_r.pdb 0x00785C80 + FableWin.pdb 0x0263E0F0 (the spelling above); retail symbol map tier P1 (vt, cdx: the retail
++//   vftable of the CAGraphicAppearanceComponent base in CTCGraphicAppearanceSprite). Was the shared made-up stand-in `?Hook@T@@QAEXH@Z`
++//   (19 definers: group-1 collision).
++// Class: engine/NGraphicAppearance_CTCGraphicAppearanceSprite.h, opt-in FABLE_RETAIL_CTCGRAPHICAPPEARANCESPRITE_GETMESHESUSED.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCGRAPHICAPPEARANCESPRITE_PASS22
++#define FABLE_RETAIL_CTCGRAPHICAPPEARANCESPRITE_GETMESHESUSED
++#include "engine/NGraphicAppearance_CTCGraphicAppearanceSprite.h"
++
++void NGraphicAppearance::CTCGraphicAppearanceSprite::GetMeshesUsed(std::vector<CMeshInfo>&) const
++{
++}
+diff --git a/rebuild/src/compiled/00/7a/NGraphicAppearanceCTCGraphicAppearanceReplaceableMesh_vfunc1_007a6690.cpp b/rebuild/src/compiled/00/7a/NGraphicAppearanceCTCGraphicAppearanceReplaceableMesh_vfunc1_007a6690.cpp
+index 38eb6dfb17..08219b6995 100644
+--- a/rebuild/src/compiled/00/7a/NGraphicAppearanceCTCGraphicAppearanceReplaceableMesh_vfunc1_007a6690.cpp
++++ b/rebuild/src/compiled/00/7a/NGraphicAppearanceCTCGraphicAppearanceReplaceableMesh_vfunc1_007a6690.cpp
+@@ -1,9 +1,18 @@
+-// Clear the member at this+0xc. __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct T {
+-    char pad_0[0xc];
+-    int field;
+-    void Clear();
+-};
+-#pragma pack(pop)
+-void T::Clear() { this->field = 0; }
+\ No newline at end of file
++// NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh::OnAppearanceClear() -- forgets the drawn primitive: PrimHandle (+0x18) = 0
++// Leaf: ?OnAppearanceClear@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007A6690: `mov dword ptr [ecx+0Ch],0 ; ret` (`this` is the CAGraphicAppearanceComponent base at +0x0C, which introduces the slot).
++// Name evidence: Ego_r.pdb 0x007AB440 + FableWin.pdb 0x026C4420 ?OnAppearanceClear@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEXXZ; retail symbol map tier P1 (cdx). Was the shared made-up stand-in `?Clear@T@@QAEXXZ` (group-1 collision).
++// Class: engine/NGraphicAppearance_CTCGraphicAppearanceReplaceableMesh.h, opt-in FABLE_RETAIL_CTCREPLACEABLEMESH_ONAPPEARANCECLEAR.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CREPLACEABLEMESHDEF_PASS22
++#define FABLE_RETAIL_CTCREPLACEABLEMESH_PASS22
++#define FABLE_RETAIL_CTCREPLACEABLEMESH_ONAPPEARANCECLEAR
++#include "engine/NGraphicAppearance_CTCGraphicAppearanceReplaceableMesh.h"
++
++void NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh::OnAppearanceClear()
++{
++    PrimHandle = 0;
++}

@@ -1,0 +1,9 @@
+address	leaf
+0077b240	?OnAppearanceClear@CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@UAEXXZ
+0077b9a0	?OnAppearanceClear@CTCGraphicAppearanceStaticMesh@NGraphicAppearance@@UAEXXZ
+0077be30	?OnAppearanceClear@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UAEXXZ
+0077bec0	?OnAppearanceDraw@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UAE_NAAVCTCGraphicAppearance@2@ABVCGraphicAppearanceDrawInfo@2@@Z
+0077c260	?GetClassTypeName@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UBE?AVCCharString@@XZ
+0077c350	?OnAppearanceClear@CTCGraphicAppearanceSprite@NGraphicAppearance@@UAEXXZ
+0077c3d0	?GetMeshesUsed@CTCGraphicAppearanceSprite@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z
+007a6690	?OnAppearanceClear@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEXXZ

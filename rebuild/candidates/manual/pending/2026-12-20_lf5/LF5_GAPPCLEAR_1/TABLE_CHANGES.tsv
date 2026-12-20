@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+add	?OnAppearanceClear@CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@UAEXXZ	0077b240	0077b240	respell_batch LF5_GAPPCLEAR_1: the PDB spelling, bound by 0077b240
+add	?OnAppearanceClear@CTCGraphicAppearanceStaticMesh@NGraphicAppearance@@UAEXXZ	0077b9a0	0077b9a0	respell_batch LF5_GAPPCLEAR_1: the PDB spelling, bound by 0077b9a0
+add	?OnAppearanceClear@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UAEXXZ	0077be30	0077be30	respell_batch LF5_GAPPCLEAR_1: the PDB spelling, bound by 0077be30
+add	?OnAppearanceClear@CTCGraphicAppearanceSprite@NGraphicAppearance@@UAEXXZ	0077c350	0077c350	respell_batch LF5_GAPPCLEAR_1: the PDB spelling, bound by 0077c350
+add	?GetMeshesUsed@CTCGraphicAppearanceSprite@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z	0077c3d0	0077c3d0	respell_batch LF5_GAPPCLEAR_1: the PDB spelling, bound by 0077c3d0
+add	?OnAppearanceClear@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEXXZ	007a6690	007a6690	respell_batch LF5_GAPPCLEAR_1: the PDB spelling, bound by 007a6690

@@ -1,0 +1,7 @@
+old	new	address	note
+?Clear@T@@QAEXXZ	?OnAppearanceClear@CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@UAEXXZ	0077b240	the self (respell_batch)
+?Clear@T@@QAEXXZ	?OnAppearanceClear@CTCGraphicAppearanceStaticMesh@NGraphicAppearance@@UAEXXZ	0077b9a0	the self (respell_batch)
+?Clear@T@@QAEXXZ	?OnAppearanceClear@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UAEXXZ	0077be30	the self (respell_batch)
+?Clear@T@@QAEXXZ	?OnAppearanceClear@CTCGraphicAppearanceSprite@NGraphicAppearance@@UAEXXZ	0077c350	the self (respell_batch)
+?Hook@T@@QAEXH@Z	?GetMeshesUsed@CTCGraphicAppearanceSprite@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z	0077c3d0	the self (respell_batch)
+?Clear@T@@QAEXXZ	?OnAppearanceClear@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEXXZ	007a6690	the self (respell_batch)
