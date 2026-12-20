@@ -1,0 +1,8 @@
+address	head_leaf	new_leaf	map_old	map_new
+005c1981	?OnDie@CTCMapwho@@QAEXXZ	?DeleteData@?$CCountedPointer@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@SIXPAX@Z	@FableH1_5c281c@4	??1?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+007320e0	?OnSerialise@CTCSpotLight@@UAEXAAVCPersistContext@@_N@Z	?OnSerialise@CTCSpotLight@@UAEXAAVCPersistContext@@_N@Z	?Reset@CSpotLightInfoPointer@@QAEXPAUCSpotLightInfo@@@Z	?Reset@?$CCountedPointer@VCSpotLightInfo@CTCSpotLight@@@@QAEXPAVCSpotLightInfo@CTCSpotLight@@@Z
+007320e0	?OnSerialise@CTCSpotLight@@UAEXAAVCPersistContext@@_N@Z	?OnSerialise@CTCSpotLight@@UAEXAAVCPersistContext@@_N@Z	??0CSpotLightInfo@@QAE@XZ	??0CSpotLightInfo@CTCSpotLight@@QAE@XZ
+007323d0	?Reset@CCountedPointer_00732330@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCSpotLightInfo@CTCSpotLight@@@@QAEXPAVCSpotLightInfo@CTCSpotLight@@@Z	?Destroy_00732330@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCSpotLightInfo@CTCSpotLight@@@@SIXPAX@Z
+009a4490	?Reset@CCountedPointer_009a42b0@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXPAVCBankFileAsyncData@@@Z	?Destroy_009a42b0@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCBankFileAsyncData@@@@SIXPAX@Z
+00b433c0	?Reset@CCountedPointer_009d6a60@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCBankFileAsyncEntry@@@@QAEXPAVCBankFileAsyncEntry@@@Z	?Destroy_009d6a60@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCBankFileAsyncEntry@@@@SIXPAX@Z
+005c1e91	?Reset@?$CCountedPointer@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@QAEXPAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	?Reset@?$CCountedPointer@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@QAEXPAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z

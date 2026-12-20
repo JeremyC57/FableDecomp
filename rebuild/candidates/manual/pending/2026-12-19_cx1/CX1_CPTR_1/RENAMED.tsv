@@ -1,0 +1,12 @@
+old_symbol	target
+?ShareData@CCPtr@@QAEXPAXPAJ@Z	00461b5c
+?ShareData@CCPtr@@QAEXPAXPAJ@Z	005c04eb
+?AssignFrom@CCPtr@@QAEAAU1@ABU1@@Z	005c077f
+?OnDie@CTCMapwho@@QAEXXZ	005c1981
+?FreeSelf_00732330@CClass_00732330@@QAEXXZ	00732330
+?Reset@CCountedPointer_00732330@@QAEXPAX@Z	007323d0
+?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	008119a0
+?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	009a42b0
+?Reset@CCountedPointer_009a42b0@@QAEXPAX@Z	009a4490
+?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	009d6a60
+?Reset@CCountedPointer_009d6a60@@QAEXPAX@Z	00b433c0

@@ -1,0 +1,570 @@
+diff --git a/rebuild/include/engine/CTCSpotLight.h b/rebuild/include/engine/CTCSpotLight.h
+index 3c7f49ff7a..1578cfaedb 100644
+--- a/rebuild/include/engine/CTCSpotLight.h
++++ b/rebuild/include/engine/CTCSpotLight.h
+@@ -33,7 +33,14 @@ public:
+  void SetAngle(float);
+ #endif
+ 
++#ifdef FABLE_RETAIL_CTCSPOTLIGHT_SPOTLIGHTINFO_CLASS_KEY
++    // Opt-in (CX1, 2026-12-19, row 0x007323D0 CCountedPointer<CTCSpotLight::CSpotLightInfo>::Reset): Ego_r.pdb + FableWin.pdb mangle the nested type
++    // with the `class` key (..@VCSpotLightInfo@CTCSpotLight@@..). Same members, all public; no layout change.
++    class CSpotLightInfo {
++    public:
++#else
+     struct CSpotLightInfo {
++#endif
+         float Angle;                                         // +0x00
+         float Width;                                         // +0x04
+         float InnerRadius;                                   // +0x08
+diff --git a/rebuild/src/compiled/00/46/CCountedPointerNUISystemCAction_ShareData_00461b5c.cpp b/rebuild/src/compiled/00/46/CCountedPointerNUISystemCAction_ShareData_00461b5c.cpp
+index 3eb23d8fca..f6e669dd14 100644
+--- a/rebuild/src/compiled/00/46/CCountedPointerNUISystemCAction_ShareData_00461b5c.cpp
++++ b/rebuild/src/compiled/00/46/CCountedPointerNUISystemCAction_ShareData_00461b5c.cpp
+@@ -1,5 +1,11 @@
++// CCountedPointer<NHitLocations::CPhysicalPrimitiveBase>::ShareData(T* data, CCPPointerInfo* info) -- take a share of another pointer's count block: release the current one (out of line), store Data / Info, count the new block
++// Leaf: ?ShareData@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXPAVCPhysicalPrimitiveBase@NHitLocations@@PAVCCPPointerInfo@@@Z
+ #pragma optimize("s",on)
+-// CCountedPointer<T>::ShareData helper-release variant. factors old-ptr release into ReleaseCur (0x4057a0).
+-// pragma s. family len38 x8 (004190e2).
+-struct CCPtr { void* info; long* p; void ShareData(void* n, long* np); void ReleaseCur_0044f3b2(); };
+-void CCPtr::ShareData(void* n, long* np){ if(this->p!=np){ this->ReleaseCur_0044f3b2(); this->info=n; this->p=np; if(np) ++*np; } }
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00461B5C, 38 bytes, `ret 8`. Callee: this instantiation's ReleaseData 0x0044F3B2 (out of line in this
++//   size-optimised TU: the _DECL_ONLY opt-in of the shared header).
++// Names (CX1, link-first group 1): FableWin.pdb ?ShareData@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXPAVCPhysicalPrimitiveBase@NHitLocations@@PAVCCPPointerInfo@@@Z
++//   (one PDB); its caller 0x00461ACD already binds the row under the counted pointer of that class.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
++#include "engine/CCountedPointer.h"
++namespace NHitLocations { class CPhysicalPrimitiveBase; }
++template void CCountedPointer<NHitLocations::CPhysicalPrimitiveBase>::ShareData(NHitLocations::CPhysicalPrimitiveBase*, CCPPointerInfo*);
+diff --git a/rebuild/src/compiled/00/5c/CCountedPointerCTexture_operator_005c077f.cpp b/rebuild/src/compiled/00/5c/CCountedPointerCTexture_operator_005c077f.cpp
+index 5dcd623d61..751e709e9c 100644
+--- a/rebuild/src/compiled/00/5c/CCountedPointerCTexture_operator_005c077f.cpp
++++ b/rebuild/src/compiled/00/5c/CCountedPointerCTexture_operator_005c077f.cpp
+@@ -1,7 +1,11 @@
++// CCountedPointer<NInventory::CPerItemData>::operator=(const CCountedPointer& other) -- share the other pointer's data and count block, return *this
++// Leaf: ??4?$CCountedPointer@VCPerItemData@NInventory@@@@QAEAAV0@ABV0@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005C077F, 23 bytes, thiscall, `ret 4`; size-optimised TU. Calls ShareData 0x005C04EB out of line.
++// Names (CX1, link-first binder of 0x005C04EB; was a local `CCPtr::AssignFrom` stand-in): FableWin.pdb ??4?$CCountedPointer@VCPerItemData@NInventory@@@@QAEAAV0@ABV0@@Z
++//   (one PDB); the callee is CCountedPointer<NInventory::CPerItemData>::ShareData 0x005C04EB (FableWin.pdb, same kit).
++// Shape: engine/CCountedPointer.h operator= (ShareData(other.Data, other.Info); return *this), ShareData declared only (_SHAREDATA_DECL_ONLY).
+ #pragma optimize("s",on)
+-// Leaf: ?AssignFrom@CCPtr@@QAEAAU1@ABU1@@Z
+-// CCountedPointer<CTexture>::operator= -> forwards to ShareData(0x4190e2), returns this.
+-// family len23 x4 (template 00419463). Authored as AssignFrom so the .obj symbol carries a
+-// matchable leaf ("operator=" mangles to ??4 which obj_text can't leaf-match); bytes identical.
+-struct CCPtr { void* info; long* p; CCPtr& AssignFrom(const CCPtr& o); void ShareData_005c04eb(void* ni, long* np); };
+-CCPtr& CCPtr::AssignFrom(const CCPtr& o) { this->ShareData_005c04eb(o.info, o.p); return *this; }
+\ No newline at end of file
++#define FABLE_RETAIL_CCOUNTEDPOINTER_SHAREDATA_DECL_ONLY
++#include "engine/CCountedPointer.h"
++namespace NInventory { class CPerItemData; }
++template CCountedPointer<NInventory::CPerItemData>& CCountedPointer<NInventory::CPerItemData>::operator=(const CCountedPointer<NInventory::CPerItemData>&);
+diff --git a/rebuild/src/compiled/00/5c/CCountedPointerNUISystemCAction_ShareData_005c04eb.cpp b/rebuild/src/compiled/00/5c/CCountedPointerNUISystemCAction_ShareData_005c04eb.cpp
+index fc01983951..4eac184244 100644
+--- a/rebuild/src/compiled/00/5c/CCountedPointerNUISystemCAction_ShareData_005c04eb.cpp
++++ b/rebuild/src/compiled/00/5c/CCountedPointerNUISystemCAction_ShareData_005c04eb.cpp
+@@ -1,5 +1,11 @@
++// CCountedPointer<NInventory::CPerItemData>::ShareData(T* data, CCPPointerInfo* info) -- take a share of another pointer's count block: release the current one (out of line), store Data / Info, count the new block
++// Leaf: ?ShareData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXPAVCPerItemData@NInventory@@PAVCCPPointerInfo@@@Z
+ #pragma optimize("s",on)
+-// CCountedPointer<T>::ShareData helper-release variant. factors old-ptr release into ReleaseCur (0x4057a0).
+-// pragma s. family len38 x8 (004190e2).
+-struct CCPtr { void* info; long* p; void ShareData(void* n, long* np); void ReleaseCur_005c04bf(); };
+-void CCPtr::ShareData(void* n, long* np){ if(this->p!=np){ this->ReleaseCur_005c04bf(); this->info=n; this->p=np; if(np) ++*np; } }
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005C04EB, 38 bytes, `ret 8`. Callee: this instantiation's ReleaseData 0x005C04BF (out of line in this
++//   size-optimised TU: the _DECL_ONLY opt-in of the shared header).
++// Names (CX1, link-first group 1): FableWin.pdb ?ShareData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXPAVCPerItemData@NInventory@@PAVCCPPointerInfo@@@Z
++//   (one PDB); see the kit NOTES for the class proof.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
++#include "engine/CCountedPointer.h"
++namespace NInventory { class CPerItemData; }
++template void CCountedPointer<NInventory::CPerItemData>::ShareData(NInventory::CPerItemData*, CCPPointerInfo*);
+diff --git a/rebuild/src/compiled/00/5c/CCountedPointer_Reset_005c1e91.cpp b/rebuild/src/compiled/00/5c/CCountedPointer_Reset_005c1e91.cpp
+index 1120292c09..24a5a3765b 100644
+--- a/rebuild/src/compiled/00/5c/CCountedPointer_Reset_005c1e91.cpp
++++ b/rebuild/src/compiled/00/5c/CCountedPointer_Reset_005c1e91.cpp
+@@ -1,5 +1,5 @@
+ // CCountedPointer::Reset(T* p) -- (CCountedPointer<std::vector<CCharString> >) drop the current share through ReleaseData, then adopt p with a fresh count block
+-// Leaf: ?Reset@?$CCountedPointer@V?$vector@VCCharString@@
++// Leaf: ?Reset@?$CCountedPointer@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@QAEXPAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005C1E91, 59 bytes (size-optimised TU, odd entry), thiscall, `ret 4`.
+ // Identity: CCountedPointer<std::vector<CCharString> >::Reset(std::vector<CCharString>*) -- proven; evidence: its only caller CTCInventoryBase::OnSerialise 0x005BFD5E resets this+0x80 with a new zeroed 12-byte vector (Ego_r.pdb CTCInventoryBase::SerialisedSelectedItems, CCountedPointer<vector<CCharString> > at +136; retail is 8 lower after the two 12-byte STLport vectors Components and Categories). FableWin.pdb name set holds ?Reset@?$CCountedPointer@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@QAEXPAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z. Family G054 (CCountedPointer
+@@ -9,10 +9,12 @@
+ // Shape: Data is stored before the null test; the block takes Data re-read through `this`; a failed new stores 0.
+ #pragma optimize("s", on)
+ void* __cdecl operator new(unsigned int size);             // 0x00BFEA1A
+-class CCharString;
+-namespace std {
+-template <class _Tp> class allocator { };
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector { public: _Tp* _M_start; _Tp* _M_finish; _Tp* _M_end_of_storage; };
+-}
++// CX1 (2026-12-19): std::vector<CCharString> is the shared STLport vector (stlport/fable_containers.h, destructor out of line as in this
++//   size-optimised TU) instead of a local skeleton, so the DeleteData COMDAT this instantiation emits (the deleter Reset stores) is the
++//   same copy as its own row 0x005C1981 (`delete (T*)data` calls the vector destructor 0x00414EA0).
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
++#include "stlport/fable_containers.h"
+ #include "engine/CCountedPointer.h"
+ template void CCountedPointer<std::vector<CCharString> >::Reset(std::vector<CCharString>*);
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/5c/CTCMapwho_OnDie_005c1981.cpp b/rebuild/src/compiled/00/5c/CTCMapwho_OnDie_005c1981.cpp
+index 293ec74aa0..61a8e88300 100644
+--- a/rebuild/src/compiled/00/5c/CTCMapwho_OnDie_005c1981.cpp
++++ b/rebuild/src/compiled/00/5c/CTCMapwho_OnDie_005c1981.cpp
+@@ -1,11 +1,14 @@
++// CCountedPointer<std::vector<CCharString> >::DeleteData(void* data) -- the counted pointer's per-type deleter: `delete (T*)data`, null-guarded; the vector's destructor is called out of line, then operator delete
++// Leaf: ?DeleteData@?$CCountedPointer@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@SIXPAX@Z
+ #pragma optimize("s",on)
+-#include "rebuild_abi.h"
+-// CTCMapwho::OnDie @ 0x005c281c
+-class CTCMapwho;
+-extern "C" void FABLE_FASTCALL FableH1_5c281c(CTCMapwho *self);
+-class CTCMapwho { public: char dummy; void OnDie(); };
+-void CTCMapwho::OnDie(){
+-    if (!this) return;
+-    FableH1_5c281c(this);
+-    operator delete(this);
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005C1981, 21 bytes, a static __fastcall member (data in ecx), plain `ret`. Callees: the
++//   std::vector<CCharString> destructor 0x00414EA0 (out of line in this size-optimised TU), operator delete 0x00BFE9BC.
++// Names (CX1, link-first group 1): Ego_r.pdb + FableWin.pdb ?DeleteData@?$CCountedPointer@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@SIXPAX@Z;
++//   its one reference is the store in that instantiation's Reset 0x005C1E91, which already binds this spelling.
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
++
++template void FABLE_FASTCALL CCountedPointer<std::vector<CCharString> >::DeleteData(void*);
+diff --git a/rebuild/src/compiled/00/73/CCountedPointer00732330_Reset_007323d0.cpp b/rebuild/src/compiled/00/73/CCountedPointer00732330_Reset_007323d0.cpp
+index e8ca2dabbd..84718fd994 100644
+--- a/rebuild/src/compiled/00/73/CCountedPointer00732330_Reset_007323d0.cpp
++++ b/rebuild/src/compiled/00/73/CCountedPointer00732330_Reset_007323d0.cpp
+@@ -1,42 +1,17 @@
+-// CCountedPointer_00732330::Reset(T*) -- drop the shared count block (destroying the object on last reference), then adopt the new object
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007323D0, oracle length 103 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je A ; dec dword ptr [eax] ; mov eax,[esi+4] ; cmp dword ptr [eax],0 ; jne A ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[esi+4] ; push eax ; call operator delete ; add esp,4 ; A: mov eax,[esp+8] ; test eax,eax ; mov dword ptr [esi+4],0 ; mov [esi],eax ; je Z ; push 0Ch ; call operator new ; add esp,4 ; test eax,eax ; je N ; mov ecx,[esi] ; mov dword ptr [eax],1 ; mov dword ptr [eax+4],offset Destroy ; mov [eax+8],ecx ; mov [esi+4],eax ; pop esi ; ret 4 ; N: xor eax,eax ; mov [esi+4],eax ; Z: pop esi ; ret 4
+-// Intrusive-count smart pointer {object, count block}: the 12-byte count block holds the
+-// reference count, the per-type destroy function (0x00732330, called with the object in ecx)
+-// and the object. Reset() decrements the old block (re-reading it after the decrement: the count
+-// is touched through a reference), destroys + frees it on zero, then adopts the new object by
+-// allocating a fresh block (operator new @ 0x00BFEA1A, null-checked; delete @ 0x00BFE9BC). The
+-// instantiation is named from the manifest label when unique, else from the destroy function.
+-// One of 121 bodies of this shape.
+-void __fastcall Destroy_00732330(void* object);   // 0x00732330: the per-type deleter stored in the block
+-
+-struct SCountBlock {
+-    long m_references;                     // +0
+-    void (__fastcall* m_pfnDestroy)(void*);// +4
+-    void* m_pObject;                       // +8
+-    SCountBlock(void* object) : m_references(1), m_pfnDestroy(Destroy_00732330), m_pObject(object) { }
+-};
+-
+-struct CCountedPointer_00732330 {
+-    void* m_pObject;                       // +0
+-    SCountBlock* m_pCount;                 // +4
+-    void Reset(void* object);
+-};
+-
+-void CCountedPointer_00732330::Reset(void* object)
+-{
+-    if (m_pCount) {
+-        --m_pCount->m_references;
+-        if (m_pCount->m_references == 0) {
+-            m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-            delete m_pCount;
+-        }
+-    }
+-    m_pCount = 0;
+-    m_pObject = object;
+-    if (object)
+-        m_pCount = new SCountBlock(m_pObject);   // re-read through `this` (retail loads [esi] for the block), not the argument
+-}
+\ No newline at end of file
++// CCountedPointer<CTCSpotLight::CSpotLightInfo>::Reset(T* data) -- drop the current share (destroying the pointee on the last reference), then adopt data with a fresh count block
++// Leaf: ?Reset@?$CCountedPointer@VCSpotLightInfo@CTCSpotLight@@@@QAEXPAVCSpotLightInfo@CTCSpotLight@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007323D0, 103 bytes, thiscall, `ret 4`. Stores DeleteData 0x00732330.
++// Names (CX1, link-first group 2; was CCountedPointer_00732330::Reset, a stand-in with a local count-block model): Ego_r.pdb + FableWin.pdb
++//   ?Reset@?$CCountedPointer@VCSpotLightInfo@CTCSpotLight@@@@QAEXPAVCSpotLightInfo@CTCSpotLight@@@Z; Ego_r CTCSpotLight::PLightInfo is that pointer.
++// Shape: engine/CCountedPointer.h Reset: ReleaseData expanded (its trailing Data store is dead), Data = data, then the count block
++//   for a non-null data re-reads Data through `this`; a failed new leaves Info 0. DeleteData is only declared (_DECL_ONLY; its body is the row 0x00732330).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CSPOTLIGHTDEF
++#define FABLE_RETAIL_CTCSPOTLIGHT_BASES
++#include "engine/CThing.h"
++#define FABLE_RETAIL_CTCSPOTLIGHT_SPOTLIGHTINFO_CLASS_KEY
++#include "engine/CTCSpotLight.h"
++template void CCountedPointer<CTCSpotLight::CSpotLightInfo>::Reset(CTCSpotLight::CSpotLightInfo*);
+diff --git a/rebuild/src/compiled/00/73/CTCSpotLight_OnCreate_00731e20.cpp b/rebuild/src/compiled/00/73/CTCSpotLight_OnCreate_00731e20.cpp
+index a5cd95b537..ec5fc20346 100644
+--- a/rebuild/src/compiled/00/73/CTCSpotLight_OnCreate_00731e20.cpp
++++ b/rebuild/src/compiled/00/73/CTCSpotLight_OnCreate_00731e20.cpp
+@@ -39,16 +39,17 @@ class CThing { public:
+     unsigned char _pad00[0x70];
+     CDefClassBase* PDef;                            // +0x70
+ };
+-struct CSpotLightInfo {                             // CTCSpotLight::CSpotLightInfo, 0x18 bytes
+-    float Angle;                                    // +0x00
+-    float Width;                                    // +0x04
+-    float InnerRadius;                              // +0x08
+-    float OuterRadius;                              // +0x0c
+-    float Flicker;                                  // +0x10
+-    CRGBColour Colour;                              // +0x14
+-};
+ void* operator new(unsigned int size);              // 0x00BFEA1A
+ class CTCSpotLight { public:
++    // CX1: nested, `class` key, as Ego_r.pdb / FableWin.pdb mangle it (..@VCSpotLightInfo@CTCSpotLight@@..), so Reset binds the retail instantiation 0x007323D0.
++    class CSpotLightInfo { public:                  // 0x18 bytes
++        float Angle;                                // +0x00
++        float Width;                                // +0x04
++        float InnerRadius;                          // +0x08
++        float OuterRadius;                          // +0x0c
++        float Flicker;                              // +0x10
++        CRGBColour Colour;                          // +0x14
++    };
+     virtual void v00();
+     CThing* ParentThing;                            // +0x04 (CTCBase)
+     unsigned char _base08[4];
+diff --git a/rebuild/src/compiled/00/73/CTCSpotLight_OnSerialise_007320e0.cpp b/rebuild/src/compiled/00/73/CTCSpotLight_OnSerialise_007320e0.cpp
+index 5376ed6542..1369f790ec 100644
+--- a/rebuild/src/compiled/00/73/CTCSpotLight_OnSerialise_007320e0.cpp
++++ b/rebuild/src/compiled/00/73/CTCSpotLight_OnSerialise_007320e0.cpp
+@@ -22,21 +22,9 @@ class CPersistContext { public:
+     template <class T> void Transfer(const char* name, T& value, const T& defaultValue);   // CPersistContext::Transfer<T> (member template, PDB)
+     //   instances here: bool 0x004045C0; CRGBColour 0x006420F0; float 0x00410620
+ };
+-struct CSpotLightInfo {
+-    float      Angle;                                   // +0x00
+-    float      Width;                                   // +0x04
+-    float      InnerRadius;                             // +0x08
+-    float      OuterRadius;                             // +0x0c
+-    float      Flicker;                                 // +0x10
+-    CRGBColour Colour;                                  // +0x14
+-};
+-class CCPPointerInfo;
+-struct CSpotLightInfoPointer {                          // CCountedPointer<CTCSpotLight::CSpotLightInfo>
+-    CSpotLightInfo* Data;
+-    CCPPointerInfo* Info;
+-    void Reset(CSpotLightInfo* data);                   // 0x007323D0
+-    CSpotLightInfo* operator->() const { return Data; }
+-};
++// CX1: the pointer is the shared engine/CCountedPointer.h over the nested CTCSpotLight::CSpotLightInfo (`class` key, as Ego_r.pdb / FableWin.pdb mangle it), so
++//   Reset binds the retail instantiation 0x007323D0.
++#include "engine/CCountedPointer.h"
+ // NF484 class port (2026-11-28, route B-nobase / R483-1): the base is the shared CTCBase (its engine header under the landed
+ // define block below, copied from the landed includer 00/75/CTCCameraPointDefinitionBase_CTCCameraPointDefinitionBase_0075c180.cpp). CTCSpotLight stays the row's local retail-offset model, now derived
+ // from it; the fields it modelled for the base's bytes (+0 .. sizeof(base)) are dropped, so its override is virtual (the
+@@ -47,12 +35,23 @@ struct CSpotLightInfoPointer {                          // CCountedPointer<CTCSp
+ class CTCSpotLight : public CTCBase  {
+     unsigned char _pad_0xc[0x10 - 0xc];   // NF484: the derived model's bytes from the end of its bases
+  public:
+-    CSpotLightInfoPointer PLightInfo;                   // +0x10
++    class CSpotLightInfo { public:
++        float      Angle;                               // +0x00
++        float      Width;                               // +0x04
++        float      InnerRadius;                         // +0x08
++        float      OuterRadius;                         // +0x0c
++        float      Flicker;                             // +0x10
++        CRGBColour Colour;                              // +0x14
++    };
++    CCountedPointer<CSpotLightInfo> PLightInfo;         // +0x10
+     void*         PLightDef_Object;                     // +0x18
+     bool          Overridden;                           // +0x1c
+     void OnSerialise(CPersistContext& context, bool loading);
+ };
+ 
++// Declared only (explicit specialisation without a body): the call binds the retail copy 0x007323D0 and this object emits none, as before.
++template <> void CCountedPointer<CTCSpotLight::CSpotLightInfo>::Reset(CTCSpotLight::CSpotLightInfo* data);
++
+ void CTCSpotLight::OnSerialise(CPersistContext& context, bool loading)
+ {
+     context.Transfer("Overridden", Overridden, false);
+@@ -61,23 +60,23 @@ void CTCSpotLight::OnSerialise(CPersistContext& context, bool loading)
+     bool saving = context.Mode == 1 || context.Mode == 3;
+     if (saving)
+     {
+-        context.Transfer("Colour", PLightInfo->Colour, CRGBColour(0, 0, 0, 0xff));
+-        context.Transfer("InnerRadius", PLightInfo->InnerRadius, 0.0f);
+-        context.Transfer("OuterRadius", PLightInfo->OuterRadius, 0.0f);
+-        context.Transfer("Angle", PLightInfo->Angle, 0.0f);
+-        context.Transfer("Width", PLightInfo->Width, 0.0f);
+-        context.Transfer("Flicker", PLightInfo->Flicker, 0.0f);
++        context.Transfer("Colour", PLightInfo.Data->Colour, CRGBColour(0, 0, 0, 0xff));
++        context.Transfer("InnerRadius", PLightInfo.Data->InnerRadius, 0.0f);
++        context.Transfer("OuterRadius", PLightInfo.Data->OuterRadius, 0.0f);
++        context.Transfer("Angle", PLightInfo.Data->Angle, 0.0f);
++        context.Transfer("Width", PLightInfo.Data->Width, 0.0f);
++        context.Transfer("Flicker", PLightInfo.Data->Flicker, 0.0f);
+     }
+     else
+     {
+         PLightInfo.Reset(new CSpotLightInfo);
+         CRGBColour colour;
+         context.Transfer("Colour", colour, CRGBColour(0, 0, 0, 0xff));
+-        PLightInfo->Colour = colour;
+-        context.Transfer("InnerRadius", PLightInfo->InnerRadius, 0.0f);
+-        context.Transfer("OuterRadius", PLightInfo->OuterRadius, 0.0f);
+-        context.Transfer("Angle", PLightInfo->Angle, 0.0f);
+-        context.Transfer("Width", PLightInfo->Width, 0.0f);
+-        context.Transfer("Flicker", PLightInfo->Flicker, 0.0f);
++        PLightInfo.Data->Colour = colour;
++        context.Transfer("InnerRadius", PLightInfo.Data->InnerRadius, 0.0f);
++        context.Transfer("OuterRadius", PLightInfo.Data->OuterRadius, 0.0f);
++        context.Transfer("Angle", PLightInfo.Data->Angle, 0.0f);
++        context.Transfer("Width", PLightInfo.Data->Width, 0.0f);
++        context.Transfer("Flicker", PLightInfo.Data->Flicker, 0.0f);
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/73/unattributed_FreeSelf00732330_00732330.cpp b/rebuild/src/compiled/00/73/unattributed_FreeSelf00732330_00732330.cpp
+index ba51f56393..2a3b05860f 100644
+--- a/rebuild/src/compiled/00/73/unattributed_FreeSelf00732330_00732330.cpp
++++ b/rebuild/src/compiled/00/73/unattributed_FreeSelf00732330_00732330.cpp
+@@ -1,17 +1,16 @@
+-// CClass_00732330::FreeSelf_00732330() -- releases the object's own block through operator delete @ 0x00BFE9BC (no destructor runs)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00732330, oracle length 8 bytes.
+-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); the batch README records the lane verdict.
+-//
+-// Retail bytes:  push ecx ; call 0xbfe9bc ; pop ecx ; ret 
+-// Tiny-body shape `FreeSelf` synthesised from the instruction pattern (the class comes from the
+-// manifest label when it is a plain class name, else the method is landed under a descriptive
+-// placeholder); member names are descriptive. The one-slot cleanup is `pop ecx`, which the lander's size-pragma sweep reproduces.
+-struct CClass_00732330 {
+-    void FreeSelf_00732330();
+-};
+-
+-void CClass_00732330::FreeSelf_00732330()
+-{
+-    ::operator delete(this);
+-}
+\ No newline at end of file
++// CCountedPointer<CTCSpotLight::CSpotLightInfo>::DeleteData(void* data) -- the counted pointer's per-type deleter: `delete (T*)data` (the light info has no destructor to run)
++// Leaf: ?DeleteData@?$CCountedPointer@VCSpotLightInfo@CTCSpotLight@@@@SIXPAX@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00732330, 8 bytes, a static __fastcall member (data in ecx): `push ecx ; call operator delete 0x00BFE9BC ;
++//   pop ecx ; ret`. Only its address is used: CCountedPointer<CTCSpotLight::CSpotLightInfo>::Reset 0x007323D0 stores it as the count block's DeleteFunc.
++// Names (CX1, link-first binder of 0x007323D0; was a free-standing `FreeSelf` stand-in): FableWin.pdb
++//   ?DeleteData@?$CCountedPointer@VCSpotLightInfo@CTCSpotLight@@@@SIXPAX@Z (one PDB), the spelling the Reset 0x007323D0 binds (same kit).
++// Shape: engine/CCountedPointer.h DeleteData, explicit instantiation over the shared engine/CTCSpotLight.h nested class (class key opt-in, as the Reset row).
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CSPOTLIGHTDEF
++#define FABLE_RETAIL_CTCSPOTLIGHT_BASES
++#include "engine/CThing.h"
++#define FABLE_RETAIL_CTCSPOTLIGHT_SPOTLIGHTINFO_CLASS_KEY
++#include "engine/CTCSpotLight.h"
++template void FABLE_FASTCALL CCountedPointer<CTCSpotLight::CSpotLightInfo>::DeleteData(void*);
+diff --git a/rebuild/src/compiled/00/81/global_DeleteData_008119a0.cpp b/rebuild/src/compiled/00/81/global_DeleteData_008119a0.cpp
+index 26388e63b0..56979ae304 100644
+--- a/rebuild/src/compiled/00/81/global_DeleteData_008119a0.cpp
++++ b/rebuild/src/compiled/00/81/global_DeleteData_008119a0.cpp
+@@ -1,9 +1,11 @@
+-struct AutoTinyVirtualObject
+-// Leaf: DeleteData
+-{
+-    virtual ~AutoTinyVirtualObject();
+-};
+-void __fastcall DeleteData(AutoTinyVirtualObject* object)
+-{
+-    delete object;
+-}
+\ No newline at end of file
++// CCountedPointer<NEntityEvents::CEventBase>::DeleteData(void* data) -- the counted pointer's per-type deleter: `delete (T*)data`, null-guarded, through the object's virtual destructor (vtable slot 0, flag 1)
++// Leaf: ?DeleteData@?$CCountedPointer@VCEventBase@NEntityEvents@@@@SIXPAX@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008119A0, 11 bytes: `test ecx,ecx; je; mov eax,[ecx]; push 1; call [eax]; ret` -- a static __fastcall member (data in
++//   ecx); only its address is used (stored as a count block's DeleteFunc).
++// Names (CX1, link-first group 1): Ego_r.pdb + FableWin.pdb ?DeleteData@?$CCountedPointer@VCEventBase@NEntityEvents@@@@SIXPAX@Z; stored by CTCEntityEvents::AddEvent 0x008113C0 (which takes an NEntityEvents::CEventBase*).
++// Shape: engine/CCountedPointer.h DeleteData (`delete static_cast<T*>(data)`) on a polymorphic T; the explicit instantiation emits the COMDAT.
++//   Only T's virtual destructor in slot 0 matters here, so T is declared with that alone.
++namespace NEntityEvents { class CEventBase { public: virtual ~CEventBase(); }; }
++#include "engine/CCountedPointer.h"
++
++template void FABLE_FASTCALL CCountedPointer<NEntityEvents::CEventBase>::DeleteData(void*);
+diff --git a/rebuild/src/compiled/00/9a/CCountedPointer009a42b0_Reset_009a4490.cpp b/rebuild/src/compiled/00/9a/CCountedPointer009a42b0_Reset_009a4490.cpp
+index 1848afafca..9986e101be 100644
+--- a/rebuild/src/compiled/00/9a/CCountedPointer009a42b0_Reset_009a4490.cpp
++++ b/rebuild/src/compiled/00/9a/CCountedPointer009a42b0_Reset_009a4490.cpp
+@@ -1,42 +1,12 @@
+-// CCountedPointer_009a42b0::Reset(T*) -- drop the shared count block (destroying the object on last reference), then adopt the new object
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009A4490, oracle length 103 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je A ; dec dword ptr [eax] ; mov eax,[esi+4] ; cmp dword ptr [eax],0 ; jne A ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[esi+4] ; push eax ; call operator delete ; add esp,4 ; A: mov eax,[esp+8] ; test eax,eax ; mov dword ptr [esi+4],0 ; mov [esi],eax ; je Z ; push 0Ch ; call operator new ; add esp,4 ; test eax,eax ; je N ; mov ecx,[esi] ; mov dword ptr [eax],1 ; mov dword ptr [eax+4],offset Destroy ; mov [eax+8],ecx ; mov [esi+4],eax ; pop esi ; ret 4 ; N: xor eax,eax ; mov [esi+4],eax ; Z: pop esi ; ret 4
+-// Intrusive-count smart pointer {object, count block}: the 12-byte count block holds the
+-// reference count, the per-type destroy function (0x009A42B0, called with the object in ecx)
+-// and the object. Reset() decrements the old block (re-reading it after the decrement: the count
+-// is touched through a reference), destroys + frees it on zero, then adopts the new object by
+-// allocating a fresh block (operator new @ 0x00BFEA1A, null-checked; delete @ 0x00BFE9BC). The
+-// instantiation is named from the manifest label when unique, else from the destroy function.
+-// One of 74 bodies of this shape.
+-void __fastcall Destroy_009a42b0(void* object);   // 0x009A42B0: the per-type deleter stored in the block
+-
+-struct SCountBlock {
+-    long m_references;                     // +0
+-    void (__fastcall* m_pfnDestroy)(void*);// +4
+-    void* m_pObject;                       // +8
+-    SCountBlock(void* object) : m_references(1), m_pfnDestroy(Destroy_009a42b0), m_pObject(object) { }
+-};
+-
+-struct CCountedPointer_009a42b0 {
+-    void* m_pObject;                       // +0
+-    SCountBlock* m_pCount;                 // +4
+-    void Reset(void* object);
+-};
+-
+-void CCountedPointer_009a42b0::Reset(void* object)
+-{
+-    if (m_pCount) {
+-        --m_pCount->m_references;
+-        if (m_pCount->m_references == 0) {
+-            m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-            delete m_pCount;
+-        }
+-    }
+-    m_pCount = 0;
+-    m_pObject = object;
+-    if (object)
+-        m_pCount = new SCountBlock(m_pObject);   // re-read through `this` (retail loads [esi] for the block), not the argument
+-}
+\ No newline at end of file
++// CCountedPointer<CBankFileAsyncData>::Reset(T* data) -- drop the current share (destroying the pointee on the last reference), then adopt data with a fresh count block
++// Leaf: ?Reset@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXPAVCBankFileAsyncData@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009A4490, 103 bytes, thiscall, `ret 4`. Stores DeleteData 0x009A42B0 as the count block's DeleteFunc.
++// Names (CX1, link-first binder of 0x009A42B0; was a stand-in with a local count-block model): FableWin.pdb
++//   ?Reset@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXPAVCBankFileAsyncData@@@Z (one PDB); the body stores CCountedPointer<CBankFileAsyncData>::DeleteData 0x009A42B0 (same kit).
++// Shape: engine/CCountedPointer.h Reset, the form of the landed 0x0067FC10 / 0x007323D0: ReleaseData expanded (its trailing Data store is dead),
++//   Data = data, then the count block for a non-null data re-reads Data through `this`; a failed new leaves Info 0. DeleteData is only declared
++//   (_DECL_ONLY: T is incomplete here; its body is the row 0x009A42B0).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
++#include "engine/CCountedPointer.h"
++class CBankFileAsyncData;
++template void CCountedPointer<CBankFileAsyncData>::Reset(CBankFileAsyncData*);
+diff --git a/rebuild/src/compiled/00/9a/global_DeleteData_009a42b0.cpp b/rebuild/src/compiled/00/9a/global_DeleteData_009a42b0.cpp
+index 26388e63b0..90cbd51df8 100644
+--- a/rebuild/src/compiled/00/9a/global_DeleteData_009a42b0.cpp
++++ b/rebuild/src/compiled/00/9a/global_DeleteData_009a42b0.cpp
+@@ -1,9 +1,11 @@
+-struct AutoTinyVirtualObject
+-// Leaf: DeleteData
+-{
+-    virtual ~AutoTinyVirtualObject();
+-};
+-void __fastcall DeleteData(AutoTinyVirtualObject* object)
+-{
+-    delete object;
+-}
+\ No newline at end of file
++// CCountedPointer<CBankFileAsyncData>::DeleteData(void* data) -- the counted pointer's per-type deleter: `delete (T*)data`, null-guarded, through the object's virtual destructor (vtable slot 0, flag 1)
++// Leaf: ?DeleteData@?$CCountedPointer@VCBankFileAsyncData@@@@SIXPAX@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009A42B0, 11 bytes: `test ecx,ecx; je; mov eax,[ecx]; push 1; call [eax]; ret` -- a static __fastcall member (data in
++//   ecx); only its address is used (stored as a count block's DeleteFunc).
++// Names (CX1, link-first group 1): FableWin.pdb ?DeleteData@?$CCountedPointer@VCBankFileAsyncData@@@@SIXPAX@Z (one PDB); stored by CBankFileAsyncEntry::BeginReadDataAutoAlloc 0x009D6100, which returns a CCountedPointer<CBankFileAsyncData>.
++// Shape: engine/CCountedPointer.h DeleteData (`delete static_cast<T*>(data)`) on a polymorphic T; the explicit instantiation emits the COMDAT.
++//   T is the shared engine/CBankFileAsyncData.h model (virtual destructor in slot 0).
++#include "engine/CBankFileAsyncData.h"
++#include "engine/CCountedPointer.h"
++
++template void FABLE_FASTCALL CCountedPointer<CBankFileAsyncData>::DeleteData(void*);
+diff --git a/rebuild/src/compiled/00/9d/global_DeleteData_009d6a60.cpp b/rebuild/src/compiled/00/9d/global_DeleteData_009d6a60.cpp
+index 26388e63b0..855e2393f3 100644
+--- a/rebuild/src/compiled/00/9d/global_DeleteData_009d6a60.cpp
++++ b/rebuild/src/compiled/00/9d/global_DeleteData_009d6a60.cpp
+@@ -1,9 +1,14 @@
+-struct AutoTinyVirtualObject
+-// Leaf: DeleteData
+-{
+-    virtual ~AutoTinyVirtualObject();
+-};
+-void __fastcall DeleteData(AutoTinyVirtualObject* object)
+-{
+-    delete object;
+-}
+\ No newline at end of file
++// CCountedPointer<CBankFileAsyncEntry>::DeleteData(void* data) -- the counted pointer's per-type deleter: `delete (T*)data`, null-guarded, through the object's virtual destructor (vtable slot 0, flag 1)
++// Leaf: ?DeleteData@?$CCountedPointer@VCBankFileAsyncEntry@@@@SIXPAX@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009D6A60, 11 bytes: `test ecx,ecx; je; mov eax,[ecx]; push 1; call [eax]; ret` -- a static __fastcall member (data in
++//   ecx); only its address is used (stored as a count block's DeleteFunc).
++// Names (CX1, link-first group 1): FableWin.pdb ?DeleteData@?$CCountedPointer@VCBankFileAsyncEntry@@@@SIXPAX@Z (one PDB); stored inside CBankFileAsyncData::RelocateData 0x009D5670 and the CBankFileAsyncEntry deleting destructor 0x009D6FA0.
++// Shape: engine/CCountedPointer.h DeleteData (`delete static_cast<T*>(data)`) on a polymorphic T; the explicit instantiation emits the COMDAT.
++//   T is the shared engine/CBankFileAsyncEntry.h model (virtual destructor in slot 0).
++#include "engine/CCountedPointer.h"
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CBANKFILE_ENTRYDATASIZE
++#define FABLE_RETAIL_CBANKFILEASYNCENTRY_WATER
++#include "engine/CBankFileAsyncEntry.h"
++
++template void FABLE_FASTCALL CCountedPointer<CBankFileAsyncEntry>::DeleteData(void*);
+diff --git a/rebuild/src/compiled/00/b4/CCountedPointer009d6a60_Reset_00b433c0.cpp b/rebuild/src/compiled/00/b4/CCountedPointer009d6a60_Reset_00b433c0.cpp
+index 4054a8c588..a95a7c0e01 100644
+--- a/rebuild/src/compiled/00/b4/CCountedPointer009d6a60_Reset_00b433c0.cpp
++++ b/rebuild/src/compiled/00/b4/CCountedPointer009d6a60_Reset_00b433c0.cpp
+@@ -1,42 +1,12 @@
+-// CCountedPointer_009d6a60::Reset(T*) -- drop the shared count block (destroying the object on last reference), then adopt the new object
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B433C0, oracle length 103 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je A ; dec dword ptr [eax] ; mov eax,[esi+4] ; cmp dword ptr [eax],0 ; jne A ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[esi+4] ; push eax ; call operator delete ; add esp,4 ; A: mov eax,[esp+8] ; test eax,eax ; mov dword ptr [esi+4],0 ; mov [esi],eax ; je Z ; push 0Ch ; call operator new ; add esp,4 ; test eax,eax ; je N ; mov ecx,[esi] ; mov dword ptr [eax],1 ; mov dword ptr [eax+4],offset Destroy ; mov [eax+8],ecx ; mov [esi+4],eax ; pop esi ; ret 4 ; N: xor eax,eax ; mov [esi+4],eax ; Z: pop esi ; ret 4
+-// Intrusive-count smart pointer {object, count block}: the 12-byte count block holds the
+-// reference count, the per-type destroy function (0x009D6A60, called with the object in ecx)
+-// and the object. Reset() decrements the old block (re-reading it after the decrement: the count
+-// is touched through a reference), destroys + frees it on zero, then adopts the new object by
+-// allocating a fresh block (operator new @ 0x00BFEA1A, null-checked; delete @ 0x00BFE9BC). The
+-// instantiation is named from the manifest label when unique, else from the destroy function.
+-// One of 74 bodies of this shape.
+-void __fastcall Destroy_009d6a60(void* object);   // 0x009D6A60: the per-type deleter stored in the block
+-
+-struct SCountBlock {
+-    long m_references;                     // +0
+-    void (__fastcall* m_pfnDestroy)(void*);// +4
+-    void* m_pObject;                       // +8
+-    SCountBlock(void* object) : m_references(1), m_pfnDestroy(Destroy_009d6a60), m_pObject(object) { }
+-};
+-
+-struct CCountedPointer_009d6a60 {
+-    void* m_pObject;                       // +0
+-    SCountBlock* m_pCount;                 // +4
+-    void Reset(void* object);
+-};
+-
+-void CCountedPointer_009d6a60::Reset(void* object)
+-{
+-    if (m_pCount) {
+-        --m_pCount->m_references;
+-        if (m_pCount->m_references == 0) {
+-            m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-            delete m_pCount;
+-        }
+-    }
+-    m_pCount = 0;
+-    m_pObject = object;
+-    if (object)
+-        m_pCount = new SCountBlock(m_pObject);   // re-read through `this` (retail loads [esi] for the block), not the argument
+-}
+\ No newline at end of file
++// CCountedPointer<CBankFileAsyncEntry>::Reset(T* data) -- drop the current share (destroying the pointee on the last reference), then adopt data with a fresh count block
++// Leaf: ?Reset@?$CCountedPointer@VCBankFileAsyncEntry@@@@QAEXPAVCBankFileAsyncEntry@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B433C0, 103 bytes, thiscall, `ret 4`. Stores DeleteData 0x009D6A60 as the count block's DeleteFunc.
++// Names (CX1, link-first binder of 0x009D6A60; was a stand-in with a local count-block model): FableWin.pdb
++//   ?Reset@?$CCountedPointer@VCBankFileAsyncEntry@@@@QAEXPAVCBankFileAsyncEntry@@@Z (one PDB); the body stores CCountedPointer<CBankFileAsyncEntry>::DeleteData 0x009D6A60 (same kit).
++// Shape: engine/CCountedPointer.h Reset, the form of the landed 0x0067FC10 / 0x007323D0: ReleaseData expanded (its trailing Data store is dead),
++//   Data = data, then the count block for a non-null data re-reads Data through `this`; a failed new leaves Info 0. DeleteData is only declared
++//   (_DECL_ONLY: T is incomplete here; its body is the row 0x009D6A60).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
++#include "engine/CCountedPointer.h"
++class CBankFileAsyncEntry;
++template void CCountedPointer<CBankFileAsyncEntry>::Reset(CBankFileAsyncEntry*);
