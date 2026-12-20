@@ -1,5 +1,8 @@
 // 00659800 CTCVillage::CalculateSecuritySweepTasks
 // Leaf: ?CalculateSecuritySweepTasks@CTCVillage@@AAEXXZ
+// Caller edit (LF6_CPCALL_1, ruling R4b): FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR declares the counted-pointer (T*) constructor only, so this
+//   TU calls the home row 0x0065E2E0 (as retail does) and no longer emits its own pick-any copy of it (65 bytes: this frame-pointer
+//   TU's `optimize("y", off)` gave the copy a push ebp / mov ebp,esp frame; retail's home is the 62-byte FPO body). The leaf is unchanged.
 // Flags: none
 #define FABLE_RETAIL_STLP_FIND_IF_GUARD_BODY_PASS23
 
@@ -32,6 +35,7 @@
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR   // R4b: the (T*) constructor is its own row 0x0065E2E0 (retail calls it); no copy here
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_VILLAGE

@@ -1,0 +1,15 @@
+addr       parity           behav  name
+004174f1   WARN SHARED_HEADER_AVAILABLE CAEnvironmentInteraction (engine/CAEnvironmentInteraction.h)
+004174f1   WARN SHARED_HEADER_AVAILABLE CParticleEmitterDatabase (engine/CParticleEmitterDatabase.h)
+004174f1   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+004174f1   RELOCATION_MATCH PASS   InitParticleEngine
+0065b854   WARN SHARED_HEADER_AVAILABLE CGameTimeManager (engine/CGameTimeManager.h)
+0065b854   WARN SHARED_HEADER_AVAILABLE CTCLight (engine/CTCLight.h)
+0065b854   WARN SHARED_HEADER_AVAILABLE CVillageDef (engine/CVillageDef.h)
+0065b854   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+0065b854   WARN SHARED_HEADER_AVAILABLE CThingTrackNode (engine/CThingTrackNode.h)
+0065b854   RELOCATION_MATCH PASS   AddThingToVillage
+
+WINS: 2
+  004174f1 RELOCATION_MATCH CMainGameComponent::?InitParticleEngine@CMainGameComponent@@IAEXXZ
+  0065b854 RELOCATION_MATCH CTCVillage::?AddThingToVillage@CTCVillage@@QAEXAAVCThing@@@Z

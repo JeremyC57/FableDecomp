@@ -4,6 +4,9 @@
 // objects (torches lit by night, crops with a pick-crops task when the def lists task type 2, horns, gates, cages, campfires),
 // patrol track starts on the def's PatrolTrackName (a patrol task when the def lists task type 1), markers, and dummy villagers.
 // Leaf: ?AddThingToVillage@CTCVillage@@QAEXAAVCThing@@@Z
+// Caller edit (LF6_CPCALL_1, ruling R4b): FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR declares the counted-pointer (T*) constructor only, so this
+//   TU calls the home row 0x0065E198 / 0x0065E1DB (as retail does) and no longer emits its own pick-any copy of it (65 bytes: this frame-pointer
+//   TU's `optimize("y", off)` gave the copy a push ebp / mov ebp,esp frame; retail's home is the 62-byte FPO body). The leaf is unchanged.
 // Flags: none
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0065B854, 1502 bytes, `ret 4`. Frame-pointer size TU: optimize("y",off) + ("s",on).
 // Callees (retail): std::bitset<274>::test 0x00410DE0 (inline CThing::HasTC), CVectorMap<..>::LowerBound 0x0040F020 (inline
@@ -35,6 +38,7 @@
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR   // R4b: the (T*) constructor is its own row 0x0065E198/0x0065E1DB (retail calls it); no copy here
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CINTELLIGENTPOINTER

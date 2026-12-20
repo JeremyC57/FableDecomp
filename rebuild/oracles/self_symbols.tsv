@@ -6952,10 +6952,10 @@ address	symbol	status	leaf_given
 0065e133	??0?$CIntelligentPointer@VCThingObject@@@@QAE@PAVCThingObject@@@Z	RELOCATION_MATCH	??0?$CIntelligentPointer@
 0065e15d	??0?$CIntelligentPointer@VCThingTrackNode@@@@QAE@PAVCThingTrackNode@@@Z	RELOCATION_MATCH	??0?$CIntelligentPointer@
 0065e17c	?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-0065e1db	??0CCountedPointer_0065d263@@QAE@PAX@Z	RELOCATION_MATCH	??0?$CCountedPointer@
+0065e1db	??0?$CCountedPointer@VCVillageTaskPickCrops@@@@QAE@PAVCVillageTaskPickCrops@@@Z	RELOCATION_MATCH	??0?$CCountedPointer@VCVillageTaskPickCrops@@@@QAE@PAVCVillageTaskPickCrops@@@Z
 0065e21e	??0?$CIntelligentPointer@VCThingMarker@@@@QAE@PAVCThingMarker@@@Z	RELOCATION_MATCH	??0?$CIntelligentPointer@
 0065e25a	??0CCountedPointer_0065d290@@QAE@PAX@Z	RELOCATION_MATCH	??0?$CCountedPointer@
-0065e29d	??0CCountedPointer_0065d29b@@QAE@PAX@Z	RELOCATION_MATCH	??0?$CCountedPointer@
+0065e29d	??0?$CCountedPointer@VCVillageTaskHorn@@@@QAE@PAVCVillageTaskHorn@@@Z	RELOCATION_MATCH	??0?$CCountedPointer@VCVillageTaskHorn@@@@QAE@PAVCVillageTaskHorn@@@Z
 0065e37e	??0?$CIntelligentPointer@VCVillageTaskBase@@@@QAE@ABV0@@Z	RELOCATION_MATCH	??0?$CIntelligentPointer@
 0065e412	?LowerBound@?$CVectorMap@KUSValue8@@V?$CKeyPairCompareLess@KUSValue8@@@@@@QAEPAU?$pair@KUSValue8@@@@ABK@Z	MATCH	LowerBound
 0065e5a4	_FableUmove_0065e5a4@4	RELOCATION_MATCH	find<enum EVillageTaskType const*,enum EVillageTaskType>
@@ -31558,3 +31558,6 @@ address	symbol	status	leaf_given
 00b94a30	?FrameEnd@CEngineScene@@QAEXXZ	RELOCATION_MATCH	?FrameEnd@CEngineScene@@QAEXXZ
 00a2e700	?PeekRoughProportionOfSphereContained@C3DMeshVolume@@QBEMABVC3DVector@@M@Z	RELOCATION_MATCH	?PeekRoughProportionOfSphereContained@C3DMeshVolume@@QBEMABVC3DVector@@M@Z
 00a2e730	?IsContainingPartOfSphere@C3DMeshVolume@@QBE_NABVC3DVector@@M@Z	RELOCATION_MATCH	?IsContainingPartOfSphere@C3DMeshVolume@@QBE_NABVC3DVector@@M@Z
+0041956c	??0?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@QAE@PAVCAEnvironmentInteraction@NParticleEngine@@@Z	RELOCATION_MATCH	??0?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@QAE@PAVCAEnvironmentInteraction@NParticleEngine@@@Z
+0065e198	??0?$CCountedPointer@VCVillageTaskPatrol@@@@QAE@PAVCVillageTaskPatrol@@@Z	RELOCATION_MATCH	??0?$CCountedPointer@VCVillageTaskPatrol@@@@QAE@PAVCVillageTaskPatrol@@@Z
+0065e2e0	??0?$CCountedPointer@VCVillageTaskSecuritySweep@@@@QAE@PAVCVillageTaskSecuritySweep@@@Z	RELOCATION_MATCH	??0?$CCountedPointer@VCVillageTaskSecuritySweep@@@@QAE@PAVCVillageTaskSecuritySweep@@@Z

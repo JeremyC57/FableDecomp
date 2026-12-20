@@ -1,0 +1,8 @@
+# leaf ?InitParticleEngine@CMainGameComponent@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAEnvironmentInteraction@NParticleEngine@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NEQ	NEQ	00418fbc	a,b	pickany	28	25	y	y	??0?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@QAE@ABV0@@Z
+EQ	EQ	004191c1	a,b	pickany	44	44	y	y	??1?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@QAE@XZ
+NEQ	NEQ	00419086	b	pickany	8	11	n	y	?DeleteData@?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@SIXPAX@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CParticleEnvironmentInteraction@@QAE@ABVCWorld@@@Z
+NEQ	NEQ	0041956c	a,b,c	pickany	65	62	y	y	??0?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@QAE@PAVCAEnvironmentInteraction@NParticleEngine@@@Z

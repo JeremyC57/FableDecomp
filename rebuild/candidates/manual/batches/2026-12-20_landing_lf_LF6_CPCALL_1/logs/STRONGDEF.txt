@@ -1,0 +1,4 @@
+HEAD	0065b854 (strong) v 0x004CC340 (pickany): ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z
+HEAD	0065be6c (pickany) v 0x0065F0FA (strong): ??0CIsHornTaskWithThisHorn@@QAE@V?$CIntelligentPointer@VCThing@@@@@Z
+HEAD	0065be6c (pickany) v 0x0065EDBA (strong): ??0CVillageTaskHorn@@QAE@AAVCThing@@@Z
+HEAD	0065be6c (pickany) v 0x0065F116 (strong): ??RCIsHornTaskWithThisHorn@@QBE_NV?$CCountedPointer@VCVillageTaskHorn@@@@@Z

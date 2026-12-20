@@ -2,6 +2,9 @@
 // Inline-budget: /d2inlS10 expands the original implicit predicate copy; S20 also expands its owning constructor.
 // Retail: 0065be6c,336 bytes.
 // Leaf: ?UpdateHornTasks@CTCVillage@@AAEXXZ
+// Caller edit (LF6_CPCALL_1, ruling R4b): FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR declares the counted-pointer (T*) constructor only, so this
+//   TU calls the home row 0x0065E29D (as retail does) and no longer emits its own pick-any copy of it (65 bytes: this frame-pointer
+//   TU's `optimize("y", off)` gave the copy a push ebp / mov ebp,esp frame; retail's home is the 62-byte FPO body). The leaf is unchanged.
 // Flags: /d2inlS10
 #define FABLE_RETAIL_CGAMETIMEMANAGER_FULL
 #define FABLE_RETAIL_HORN_TASKS
@@ -17,6 +20,7 @@
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
 #define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR   // R4b: the (T*) constructor is its own row 0x0065E29D (retail calls it); no copy here
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CTCVILLAGE
 #define FABLE_RETAIL_CVILLAGETASKHORN

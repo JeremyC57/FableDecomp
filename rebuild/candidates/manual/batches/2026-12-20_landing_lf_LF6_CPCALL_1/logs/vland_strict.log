@@ -1,0 +1,20 @@
+addr       parity           behav  name
+0041956c   RELOCATION_MATCH PASS   CCountedPointer
+00659800   WARN RELOC_NAME: ??$count_if@U?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@UHasGuardProperty@@@std@@YIHU?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@0@0UHasGuardProperty@@@Z -> 0065f6a6 labelled 'std::count_if<struct std::_List_iterator<class CIntelligentPointer<class CThingAICreature>,struct std::_Nonconst_traits<class CIntelligentPointer<class CThingAICreature>>>,struct HasGuardProperty>'
+00659800   WARN RELOC_NAME: ??$GetPBestThing@V?$binary_compose@U?$logical_or@_N@std@@VCThingFilter_HasTC@@V3@@std@@VCThingCompare_Nearest@@VCThing@@@CThingSearchTools@@QBE_NABV?$binary_compose@U?$logical_or@_N@std@@VCThingFilter_HasTC@@V3@@std@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z -> 0065f6da labelled 'CThingSearchTools::GetPBestThing<class std::binary_compose<struct std::logical_or<bool>,class CThingFilter_HasTC,class CThingFilter_HasTC>,class CThingCompare_Nearest,class CThing>'
+00659800   RELOCATION_MATCH PASS   CalculateSecuritySweepTasks
+0065be6c   WARN RELOC_NAME: ?push_back@?$list@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCVillageTaskHorn@@@@@Z -> 00660539 labelled 'UpdateHornTasks_LuaClosure'
+0065be6c   RELOCATION_MATCH PASS   UpdateHornTasks
+0065e198   RELOCATION_MATCH PASS   CCountedPointer
+0065e1db   RELOCATION_MATCH PASS   CCountedPointer
+0065e29d   RELOCATION_MATCH PASS   CCountedPointer
+0065e2e0   RELOCATION_MATCH PASS   CCountedPointer
+
+WINS: 7
+  0041956c RELOCATION_MATCH CCountedPointer<NParticleEngine::CAEnvironmentInteraction>::??0?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@QAE@PAVCAEnvironmentInteraction@NParticleEngine@@@Z
+  00659800 RELOCATION_MATCH CTCVillage::?CalculateSecuritySweepTasks@CTCVillage@@AAEXXZ
+  0065be6c RELOCATION_MATCH CTCVillage::?UpdateHornTasks@CTCVillage@@AAEXXZ
+  0065e198 RELOCATION_MATCH CCountedPointer_0065d258::??0?$CCountedPointer@VCVillageTaskPatrol@@@@QAE@PAVCVillageTaskPatrol@@@Z
+  0065e1db RELOCATION_MATCH CCountedPointer_0065d263::??0?$CCountedPointer@VCVillageTaskPickCrops@@@@QAE@PAVCVillageTaskPickCrops@@@Z
+  0065e29d RELOCATION_MATCH CCountedPointer<CVillageTaskHorn>::??0?$CCountedPointer@VCVillageTaskHorn@@@@QAE@PAVCVillageTaskHorn@@@Z
+  0065e2e0 RELOCATION_MATCH CCountedPointer_0065d2b1::??0?$CCountedPointer@VCVillageTaskSecuritySweep@@@@QAE@PAVCVillageTaskSecuritySweep@@@Z

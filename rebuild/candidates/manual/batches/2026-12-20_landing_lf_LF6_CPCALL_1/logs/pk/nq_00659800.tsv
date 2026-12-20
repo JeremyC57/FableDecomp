@@ -1,0 +1,14 @@
+00405c10	??2@YAPAXIPAX@Z
+0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+00410de0	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+004118c0	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+0041c780	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+0041c7a0	?_M_incr@_List_iterator_base@std@@QAEXXZ
+0041c7c0	??9_List_iterator_base@std@@QBE_NABU01@@Z
+0048bc40	?IsIncludedInThingScans@CThing@@QBE_NXZ
+004a8d80	??$?RVCThing@@@CThingCompare_Nearest@@QBEPAVCThing@@PAV1@0@Z
+004aa6c0	??R?$binary_compose@U?$logical_or@_N@std@@VCThingFilter_HasTC@@V3@@std@@QBE_NABVCThing@@@Z
+0050f410	??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@ABV0@@Z
+0065f9ab	??$__find_if@U?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@UHasGuardProperty@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@0@U10@0UHasGuardProperty@@ABUinput_iterator_tag@0@@Z
+0065fda8	?insert@?$list@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@2@U32@ABV?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@Z
+006d4d10	??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@ABV0@@Z

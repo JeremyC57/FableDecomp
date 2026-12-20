@@ -1,4 +1,7 @@
 // Leaf: ?InitParticleEngine@CMainGameComponent@@IAEXXZ
+// Caller edit (LF6_CPCALL_1, ruling R4b): FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR declares the counted-pointer (T*) constructor only, so this
+//   TU calls the home row 0x0041956C (as retail does) and no longer emits its own pick-any copy of it (65 bytes: this frame-pointer
+//   TU's `optimize("y", off)` gave the copy a push ebp / mov ebp,esp frame; retail's home is the 62-byte FPO body). The leaf is unchanged.
 // CMainGameComponent::InitParticleEngine() -- start the particle engine: initialise it, give it the game's environment-interaction object (a new counted object holding the world), and open the "PARTICLE_MAIN" bank of its emitter database
 // Naming (PLAN3 kit V01): the environment-interaction object is CParticleEnvironmentInteraction (RTTI at vtable 0x0122ED8C; Ego_r.pdb
 //   ??_7CParticleEnvironmentInteraction@@6B@, ctor (const CWorld&), member PWorld +0x04); was the made-up CGameEnvironmentInteraction.
@@ -34,6 +37,7 @@ struct CParticleEnvironmentInteraction : NParticleEngine::CAEnvironmentInteracti
     CParticleEnvironmentInteraction(const CWorld& world) : PWorld(const_cast<CWorld*>(&world)) { }   // Ego_r.pdb ??0CParticleEnvironmentInteraction@@QAE@ABVCWorld@@@Z (inline here)
     virtual void v00();
 };
+#define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR   // R4b: the (T*) constructor is its own row 0x0041956C (retail calls it); no copy here
 #include "engine/CCountedPointer.h"
 namespace NParticleEngine {
 class CParticleEmitterDatabase { public:

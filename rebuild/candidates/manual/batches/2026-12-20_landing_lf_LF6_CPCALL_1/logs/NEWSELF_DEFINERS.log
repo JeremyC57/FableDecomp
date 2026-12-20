@@ -1,0 +1,8 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: 29525 landed candidate objects
+orphan check: symbol cache 29518 hits, 7 compiled ($S/orphan_cache)
+  ??0?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@QAE@PAVCAEnvironmentInteraction@NParticleEngine@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$CCountedPointer@VCVillageTaskHorn@@@@QAE@PAVCVillageTaskHorn@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$CCountedPointer@VCVillageTaskPatrol@@@@QAE@PAVCVillageTaskPatrol@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$CCountedPointer@VCVillageTaskPickCrops@@@@QAE@PAVCVillageTaskPickCrops@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$CCountedPointer@VCVillageTaskSecuritySweep@@@@QAE@PAVCVillageTaskSecuritySweep@@@Z: 0 landed objects define or reference it, 0 not cleared

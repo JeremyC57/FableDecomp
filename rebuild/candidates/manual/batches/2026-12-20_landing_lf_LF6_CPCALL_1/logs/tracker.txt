@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	0041956c	split_fixable	->	agree_pdb	1	??0?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@QAE@PAVCAEnvironmentInteraction@NParticleEngine@@@Z
+MOVE	0065e198	split_fixable	->	agree_pdb	1	??0?$CCountedPointer@VCVillageTaskPatrol@@@@QAE@PAVCVillageTaskPatrol@@@Z
+MOVE	0065e1db	split_fixable	->	agree_pdb	1	??0?$CCountedPointer@VCVillageTaskPickCrops@@@@QAE@PAVCVillageTaskPickCrops@@@Z
+MOVE	0065e29d	split_fixable	->	agree_pdb	1	??0?$CCountedPointer@VCVillageTaskHorn@@@@QAE@PAVCVillageTaskHorn@@@Z
+MOVE	0065e2e0	split_fixable	->	agree_pdb	1	??0?$CCountedPointer@VCVillageTaskSecuritySweep@@@@QAE@PAVCVillageTaskSecuritySweep@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
