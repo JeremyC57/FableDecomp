@@ -1,0 +1,3 @@
+old	new	address	note
+??0CPixelShaderConstantVector@@QAE@XZ	??0C4DVector@@QAE@XZ	00989bf0	the call / reference to 0x00987670 (respell_batch)
+?constants@?5??UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsView@@QAEXXZ@4PAUCPixelShaderConstantVector@@A	?constants@?5??UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsView@@QAEXXZ@4PAVC4DVector@@A	00989bf0	a definition inside the object with no retail target (HAND, map only) (respell_batch)
