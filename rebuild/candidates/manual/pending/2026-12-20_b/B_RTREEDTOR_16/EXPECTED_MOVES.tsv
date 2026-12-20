@@ -1,0 +1,6 @@
+address	from	to
+0098fd40	split_unknown	agree_std
+009900b0	standin	agree_descriptive
+009904f0	standin	agree_descriptive
+00990bd0	standin	agree_pdb
+00991280	standin	agree_pdb
