@@ -1,0 +1,15 @@
+addr       parity           behav  name
+005e9030   WARN STANDIN_LEAF ??1?$_Rb_tree@JU?$pair@$$CBJK@std@@U?$_Select1st@U?$pair@$$CBJK@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJK@std@@@2@@std@@QAE@XZ (catalog CRetailTree_erase005e8c00::~CRetailTree_erase005e8c00; names another function)
+005e9030   RELOCATION_MATCH PASS   ~CRetailTree_erase005e8c00
+005e9360   WARN STANDIN_LEAF ??1?$map@JKU?$less@J@std@@V?$allocator@U?$pair@$$CBJK@std@@@2@@std@@QAE@XZ (catalog CRetailTree_erase005e8c00::~CRetailTree_erase005e8c00; names another function)
+005e9360   RELOCATION_MATCH PASS   ~CRetailTree_erase005e8c00
+00777560   WARN STANDIN_LEAF ??1?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@std@@U?$_Select1st@U?$pair@$$CBJVCShopItem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@2@@std@@QAE@XZ (catalog CRetailTree_erase00776aa0::~CRetailTree_erase00776aa0; names another function)
+00777560   RELOCATION_MATCH PASS   ~CRetailTree_erase00776aa0
+00777a40   WARN STANDIN_LEAF ??1?$map@JVCShopItem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@3@@std@@QAE@XZ (catalog CRetailTree_erase00776aa0::~CRetailTree_erase00776aa0; names another function)
+00777a40   RELOCATION_MATCH PASS   ~CRetailTree_erase00776aa0
+
+WINS: 4
+  005e9030 RELOCATION_MATCH CRetailTree_erase005e8c00::??1?$_Rb_tree@JU?$pair@$$CBJK@std@@U?$_Select1st@U?$pair@$$CBJK@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJK@std@@@2@@std@@QAE@XZ
+  005e9360 RELOCATION_MATCH CRetailTree_erase005e8c00::??1?$map@JKU?$less@J@std@@V?$allocator@U?$pair@$$CBJK@std@@@2@@std@@QAE@XZ
+  00777560 RELOCATION_MATCH CRetailTree_erase00776aa0::??1?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@std@@U?$_Select1st@U?$pair@$$CBJVCShopItem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@2@@std@@QAE@XZ
+  00777a40 RELOCATION_MATCH CRetailTree_erase00776aa0::??1?$map@JVCShopItem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@3@@std@@QAE@XZ

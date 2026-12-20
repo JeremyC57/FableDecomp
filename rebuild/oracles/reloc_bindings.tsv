@@ -1378,7 +1378,6 @@ _GetCellBoundingBox_callee_005ba9f9	005ba9f9	005baeac
 ?FinalInsertionSort_005e34b0@@YIXPAUSElement20@@0USCompare@@@Z	005e34b0	005e3cd0
 ?IntrosortLoop_005e3b50@@YIXPAUSElement20@@00JUSCompare@@@Z	005e3b50	005e3cd0
 ?GuiSetBool@@YIXPAUGuiTarget@@H_N@Z	005e3cd0	005e3d50
-?Erase@CRetailTree_erase005e8c00@@QAEXPAUnode@1@@Z	005e8c00	005e9030
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	005eb510
 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	005c47d5
 ??_7CScriptModuleBase@NCameraModes@@6B@	01255f74	005ed070
@@ -2122,7 +2121,6 @@ __CIfmod	00bfeb28	006f99b0
 ??_7CTCOpinionSource@@6B@	0126a81c	00771360
 ??_7CTCHeroPodium@@6B@	0126a89c	00771db0
 ?PushBack@CShopperList@@QAEXABUCIntelligentPointer@@@Z	0074da40	00773dc0
-?Erase@CRetailTree_erase00776aa0@@QAEXPAUnode@1@@Z	00776aa0	00777560
 ??_7CTCTimeAppearanceFade@@6B@	0126aa64	007785e0
 ??_7CTCDExperienceOrb@@6B@	0126abfc	0077ace0
 ?RegisterTrigger@CTCActivationReceptorBase@@QAEXPAVCTCActivationTrigger@@@Z	007f7810	0077b1c0
@@ -46311,3 +46309,7 @@ __real@40c90fdb	0128f608	00b4ac10
 ?GetNoActiveDecals@CParticleSystem@NParticleEngine@@QBEJXZ	00af3f70	00aedcd0
 ?SetFogTransform@CShaderRenderManager@@QAEXABVC4DVector@@@Z	00988600	00988600
 ?SetFogColour@CShaderRenderManager@@QAEXABVCRGBFloatColour@@@Z	009886c0	009886c0
+??1?$_Rb_tree@JU?$pair@$$CBJK@std@@U?$_Select1st@U?$pair@$$CBJK@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJK@std@@@2@@std@@QAE@XZ	005e9030	005e9030
+??1?$map@JKU?$less@J@std@@V?$allocator@U?$pair@$$CBJK@std@@@2@@std@@QAE@XZ	005e9360	005e9360
+??1?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@std@@U?$_Select1st@U?$pair@$$CBJVCShopItem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@2@@std@@QAE@XZ	00777560	00777560
+??1?$map@JVCShopItem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@3@@std@@QAE@XZ	00777a40	00777a40

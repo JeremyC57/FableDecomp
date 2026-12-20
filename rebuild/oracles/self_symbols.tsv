@@ -6037,10 +6037,10 @@ address	symbol	status	leaf_given
 005e8e10	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
 005e8e50	??0_Rb_tree_base_node0x18_005e8e50@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0_Rb_tree_base_node0x18_005e8e50@std@@
 005e8f90	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
-005e9030	??1CRetailTree_erase005e8c00@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase005e8c00@
+005e9030	??1?$_Rb_tree@JU?$pair@$$CBJK@std@@U?$_Select1st@U?$pair@$$CBJK@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJK@std@@@2@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_Rb_tree@JU?$pair@$$CBJK@std@@U?$_Select1st@U?$pair@$$CBJK@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJK@std@@@2@@std@@QAE@XZ
 005e90b0	?erase@?$list@VCBoast@CQuestManager@@@std@@QAE?AU?$_List_iterator@VCBoast@CQuestManager@@AAV12@@2@U32@0@Z	RELOCATION_MATCH	?erase@
 005e9280	??$_M_insert_dispatch@U?$_List_iterator@VCBoast@CQuestManager@@ABV12@@std@@@?$list@VCBoast@CQuestManager@@@std@@QAEXU?$_List_iterator@VCBoast@CQuestManager@@AAV12@@1@U?$_List_iterator@VCBoast@CQuestManager@@ABV12@@1@1ABU__false_type@1@@Z	RELOCATION_MATCH	??$_M_insert_dispatch@
-005e9360	??1CRetailTree_erase005e8c00@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase005e8c00@
+005e9360	??1?$map@JKU?$less@J@std@@V?$allocator@U?$pair@$$CBJK@std@@@2@@std@@QAE@XZ	RELOCATION_MATCH	??1?$map@JKU?$less@J@std@@V?$allocator@U?$pair@$$CBJK@std@@@2@@std@@QAE@XZ
 005e93e0	?insert_unique@?$_Rb_tree@JU?$pair@$$CBJK@std@@U?$_Select1st@U?$pair@$$CBJK@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJK@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJK@std@@U?$_Nonconst_traits@U?$pair@$$CBJK@std@@@2@@2@U32@ABU?$pair@$$CBJK@2@@Z	RELOCATION_MATCH	?insert_unique@?$_Rb_tree@
 005e9630	??4?$list@VCBoast@CQuestManager@@@std@@QAEAAV01@ABV01@@Z	RELOCATION_MATCH	??4?$list@
 005e9730	?GetClassTypeName@CTCQuestCompletionUI@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCQuestCompletionUI@@UBE?AVCCharString@@XZ
@@ -10282,9 +10282,9 @@ address	symbol	status	leaf_given
 007771e0	??$__lower_bound@PAJJU?$less@J@std@@H@std@@YIPAJPAJ0ABJU?$less@J@0@PAH@Z	MATCH	??$__lower_bound@
 007772f0	??$__make_heap@PAJU?$less@J@std@@JH@std@@YIXPAJ0U?$less@J@0@0PAH@Z	RELOCATION_MATCH	??$__make_heap@
 007774a0	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
-00777560	??1CRetailTree_erase00776aa0@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase00776aa0@
+00777560	??1?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@std@@U?$_Select1st@U?$pair@$$CBJVCShopItem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@2@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@std@@U?$_Select1st@U?$pair@$$CBJVCShopItem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@2@@std@@QAE@XZ
 00777920	??$__insertion_sort@PAJU?$less@J@std@@@std@@YIXPAJ0U?$less@J@0@@Z	RELOCATION_MATCH	??$__insertion_sort@
-00777a40	??1CRetailTree_erase00776aa0@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase00776aa0@
+00777a40	??1?$map@JVCShopItem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@3@@std@@QAE@XZ	RELOCATION_MATCH	??1?$map@JVCShopItem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@3@@std@@QAE@XZ
 00777db0	?reserve@basic_string@std@@QAEXI@Z	RELOCATION_MATCH	?reserve@
 00777ee0	??$_Sort_heap@PAJU?$less@J@std@@@std@@YIXPAJ0U?$less@J@0@@Z	RELOCATION_MATCH	_Sort_heap
 00777f80	?push_back@basic_string@std@@QAEXD@Z	RELOCATION_MATCH	?push_back@
