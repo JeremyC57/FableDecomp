@@ -1,0 +1,8 @@
+selection	2	2	same
+size	50	29	DIFF
+value	0	0	same
+bytes	836cc6b685c907a1c130073ac18d9d39f7a8ff4e	144403fb501762c47a024c7e20f569d76d0ef2bb	DIFF
+relocs	2	1	DIFF
+  reloc	+8	type 6	??_7CBaseClass@@6B@
+  reloc	+e	type 6	??_7CScriptThing@@6B@
+DIFFERENT

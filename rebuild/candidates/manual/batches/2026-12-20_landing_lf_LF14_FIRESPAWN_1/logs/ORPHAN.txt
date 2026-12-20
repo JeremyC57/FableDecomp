@@ -1,0 +1,21 @@
+orphan check: 17 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15653 live self addresses added)
+orphan check: 17 symbols lose their last address
+orphan check: 28748 landed candidate objects
+orphan check: symbol cache 28746 hits, 2 compiled ($S/orphan_cache)
+  ??_7CEventBase@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CEvent_00da29b0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CEvent_00dca660@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CEvent_00de8300@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CEvent_00e39100@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CEvent_00ea7610@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CEvent_00ec52f0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CEvent_00ed9960@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CEvent_00ef8cc0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?Fire_CDispatcher_00da29b0@CDispatcher_00da29b0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Fire_CDispatcher_00dca660@CDispatcher_00dca660@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Fire_CDispatcher_00de8300@CDispatcher_00de8300@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Fire_CDispatcher_00e39100@CDispatcher_00e39100@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Fire_CDispatcher_00ea7610@CDispatcher_00ea7610@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Fire_CDispatcher_00ec52f0@CDispatcher_00ec52f0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Fire_CDispatcher_00ed9960@CDispatcher_00ed9960@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Fire_CDispatcher_00ef8cc0@CDispatcher_00ef8cc0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

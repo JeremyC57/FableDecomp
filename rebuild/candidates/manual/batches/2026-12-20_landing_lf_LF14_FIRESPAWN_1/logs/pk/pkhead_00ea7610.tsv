@@ -1,0 +1,5 @@
+# leaf ?Fire_CDispatcher_00ea7610@CDispatcher_00ea7610@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCountedPointer@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CEventBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CEvent_00ea7610@@QAE@ABUCCountedPointer@@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CEvent_00ea7610@@QAE@XZ

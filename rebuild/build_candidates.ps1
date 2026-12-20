@@ -179265,7 +179265,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00da29b0'
-        Module = '_unattributed'
+        Module = 'CSpawnedFunc1<NScript::CQ_MinionCampScript,CScriptThing>'
         Source = '00/da/unattributed_FireCDispatcher00da29b0_00da29b0.cpp'
         TestSource = '00/da/unattributed_FireCDispatcher00da29b0_00da29b0_test.cpp'
         PassPattern = '00da29b0_TEST PASS'
@@ -179279,14 +179279,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00dca660'
-        Module = '_unattributed'
+        Module = 'CSpawnedFunc1<NScript::CQ_OpeningGraveyardSecretPassageScript,CScriptThing>'
         Source = '00/dc/unattributed_FireCDispatcher00dca660_00dca660.cpp'
         TestSource = '00/dc/unattributed_FireCDispatcher00dca660_00dca660_test.cpp'
         PassPattern = '00dca660_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00de8300'
-        Module = '_unattributed'
+        Module = 'CSpawnedFunc1<NScript::CQ_RansomVictimScript,CScriptThing>'
         Source = '00/de/unattributed_FireCDispatcher00de8300_00de8300.cpp'
         TestSource = '00/de/unattributed_FireCDispatcher00de8300_00de8300_test.cpp'
         PassPattern = '00de8300_TEST PASS'
@@ -179328,7 +179328,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e39100'
-        Module = '_unattributed'
+        Module = 'CSpawnedFunc1<NScript::CV_AssassinAttacksScript,CScriptThing>'
         Source = '00/e3/unattributed_FireCDispatcher00e39100_00e39100.cpp'
         TestSource = '00/e3/unattributed_FireCDispatcher00e39100_00e39100_test.cpp'
         PassPattern = '00e39100_TEST PASS'
@@ -179370,14 +179370,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ea7610'
-        Module = '_unattributed'
+        Module = 'CSpawnedFunc1<NScript::CV_LostTraderScript,CScriptThing>'
         Source = '00/ea/unattributed_FireCDispatcher00ea7610_00ea7610.cpp'
         TestSource = '00/ea/unattributed_FireCDispatcher00ea7610_00ea7610_test.cpp'
         PassPattern = '00ea7610_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00ec52f0'
-        Module = '_unattributed'
+        Module = 'CSpawnedFunc1<NScript::CV_RockTrollFirstEncounterScript,CScriptThing>'
         Source = '00/ec/unattributed_FireCDispatcher00ec52f0_00ec52f0.cpp'
         TestSource = '00/ec/unattributed_FireCDispatcher00ec52f0_00ec52f0_test.cpp'
         PassPattern = '00ec52f0_TEST PASS'
@@ -179391,7 +179391,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ed9960'
-        Module = '_unattributed'
+        Module = 'CSpawnedFunc1<NScript::CV_TalentlessBardScript,CScriptThing>'
         Source = '00/ed/unattributed_FireCDispatcher00ed9960_00ed9960.cpp'
         TestSource = '00/ed/unattributed_FireCDispatcher00ed9960_00ed9960_test.cpp'
         PassPattern = '00ed9960_TEST PASS'
@@ -179405,7 +179405,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ef8cc0'
-        Module = '_unattributed'
+        Module = 'CSpawnedFunc1<NScript::CPersonalScript_EmptyScript,CScriptThing>'
         Source = '00/ef/unattributed_FireCDispatcher00ef8cc0_00ef8cc0.cpp'
         TestSource = '00/ef/unattributed_FireCDispatcher00ef8cc0_00ef8cc0_test.cpp'
         PassPattern = '00ef8cc0_TEST PASS'

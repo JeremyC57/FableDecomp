@@ -1,0 +1,4 @@
+SAME	0x00DCA660 new self (pickany) v 0x00DC93F0 (pickany): ?SuspendableProcess@?$CSpawnedFunc1@VCQ_OpeningGraveyardSecretPassageScript@NScript@@VCScriptThing@@@@UAEXXZ [comdat_cmp IDENTICAL]
+SAME	0x00EC52F0 new self (pickany) v 0x00EC4A00 (pickany): ?SuspendableProcess@?$CSpawnedFunc1@VCV_RockTrollFirstEncounterScript@NScript@@VCScriptThing@@@@UAEXXZ [comdat_cmp IDENTICAL]
+SAME	0x00ED9960 new self (pickany) v 0x00ED8680 (pickany): ?SuspendableProcess@?$CSpawnedFunc1@VCV_TalentlessBardScript@NScript@@VCScriptThing@@@@UAEXXZ [comdat_cmp IDENTICAL]
+SAME	0x00EF8CC0 new self (pickany) v 0x00EF87D0 (pickany): ?SuspendableProcess@?$CSpawnedFunc1@VCPersonalScript_EmptyScript@NScript@@VCScriptThing@@@@UAEXXZ [comdat_cmp IDENTICAL]

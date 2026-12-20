@@ -51139,7 +51139,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00da26b0	DoOnHitSpeech	NScript::CQ_MinionCampScript::CBriarRose	__thiscall	void	1	CBriarRose *	1	yes	accepted									
 00da27b0	DoOnSpeakToSpeech	NScript::CQ_MinionCampScript::CBriarRose	__thiscall	void	1	CBriarRose *	1	yes	accepted									
 00da2860	CheckBriarHit	CQ_MinionCampScript	__thiscall	void	2	CQ_MinionCampScript *,CScriptThing	1	yes	accepted									
-00da29b0	Fire_CDispatcher_00da29b0	_unattributed	unknown	undefined	0		0			discovered	gapscan							
+00da29b0	SuspendableProcess	CSpawnedFunc1<NScript::CQ_MinionCampScript,CScriptThing>	unknown	undefined	0		0			discovered	gapscan							
 00da29f0	`scalar deleting destructor'	CSpawnedFunc1<NScript::CQ_MinionCampScript,CScriptThing>	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\da\CEngineSubPrimitiveText_scalardeletingdestructor_00da29f0.cpp
 00da2a20	UpdateTarget	NScript::CQ_MinionCampScript::CBriarRose	__thiscall	bool	1	CBriarRose *	1	yes	accepted									
 00da2ca0	PlayCutscene	NScript::CQ_MinionCampScript::CBriarRose	unknown	undefined	0		0	yes	accepted									
@@ -51482,7 +51482,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00dc8890	Main	NScript::CQ_OpeningGraveyardSecretPassageScript::CSpeakingMarker	__thiscall	void	1	CSpeakingMarker *	1	yes	accepted									
 00dc8c80	CheckDoor	NScript::CQ_OpeningGraveyardSecretPassageScript	__thiscall	void	1	CQ_OpeningGraveyardSecretPassageScript *	1	yes	accepted									
 00dc93f0	Main	NScript::CQ_OpeningGraveyardSecretPassageScript::CSecretPassageSkeleton	unknown	undefined	0		0			discovered	gapscan							
-00dca660	Fire_CDispatcher_00dca660	_unattributed	unknown	undefined	0		0			discovered	gapscan							
+00dca660	SuspendableProcess	CSpawnedFunc1<NScript::CQ_OpeningGraveyardSecretPassageScript,CScriptThing>	unknown	undefined	0		0			discovered	gapscan							
 00dca6a0	`scalar deleting destructor'	CSpawnedFunc1<NScript::CQ_OpeningGraveyardSecretPassageScript,CScriptThing>	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\dc\CEngineSubPrimitiveText_scalardeletingdestructor_00dca6a0.cpp
 00dca6d0	Main	NScript::CQ_OpeningGraveyardSecretPassageScript::CSecretPassageGraveyardKeeper	unknown	undefined	0		0			discovered	gapscan							
 00dcc000	`scalar deleting destructor'	NScript::CQ_OpeningGraveyardSecretPassageScript	unknown	undefined	0		0			discovered	gapscan							
@@ -51794,7 +51794,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00de6730	PlayCutscene	NScript::CQ_RansomVictimScript	__thiscall	void	4	CV_ExposeMayorScript *,CCharString,bool,CCharString	1	yes	accepted									
 00de6c20	Main	NScript::CQ_RansomVictimScript::CVictim	unknown	undefined	0		0			discovered	gapscan							
 00de81b0	CheckVictimHit	NScript::CQ_RansomVictimScript	__thiscall	void	2	CQ_MinionCampScript *,CScriptThing	1	yes	accepted									
-00de8300	Fire_CDispatcher_00de8300	_unattributed	unknown	undefined	0		0			discovered	gapscan							
+00de8300	SuspendableProcess	CSpawnedFunc1<NScript::CQ_RansomVictimScript,CScriptThing>	unknown	undefined	0		0			discovered	gapscan							
 00de8340	`scalar deleting destructor'	CSpawnedFunc1<NScript::CQ_RansomVictimScript,CScriptThing>	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\de\CEngineSubPrimitiveText_scalardeletingdestructor_00de8340.cpp
 00de8370	Main	NScript::CQ_RansomVictimScript::CRansommer	unknown	undefined	0		0			discovered	gapscan							
 00de9690	Main	NScript::CQ_RansomVictimScript::CRansomHelper	unknown	undefined	0		0			discovered	gapscan							
@@ -52737,7 +52737,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00e38f40	TransferIn	CPersistContext_TransferableComponent<NScript::CV_AssassinAttacksScript::AA_LocationIdentifier>	unknown	undefined	0		0			discovered	gapscan							
 00e38f60	TransferOut	CPersistContext_TransferableComponent<NScript::CV_AssassinAttacksScript::AA_LocationIdentifier>	unknown	undefined	0		0			discovered	gapscan							
 00e38f80	Init	NScript::CV_AssassinAttacksScript::CAttackingAssassin	__thiscall	void	1	CAttackingAssassin *	1	yes	accepted									
-00e39100	Fire_CDispatcher_00e39100	_unattributed	unknown	undefined	0		0			discovered	gapscan							
+00e39100	SuspendableProcess	CSpawnedFunc1<NScript::CV_AssassinAttacksScript,CScriptThing>	unknown	undefined	0		0			discovered	gapscan							
 00e39140	WatchForAssassinDead	NScript::CV_AssassinAttacksScript	unknown	undefined	0		0	yes	accepted									
 00e39510	`scalar deleting destructor'	CSpawnedFunc1<NScript::CV_AssassinAttacksScript,CScriptThing>	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\e3\CEngineSubPrimitiveText_scalardeletingdestructor_00e39510.cpp
 00e39540	Init	NScript::CV_AssassinAttacksScript	__thiscall	void	1	CV_AssassinAttacksScript *	1	yes	accepted									
@@ -53675,7 +53675,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ea5990	OnPersist	NScript::CV_LostTraderScript::CLostTraderBrother	unknown	undefined	0		0			discovered	gapscan							
 00ea59e0	Main	NScript::CV_LostTraderScript::CLostTraderBrother	unknown	undefined	0		0			discovered	gapscan							
 00ea7460	WatchForQuestFailureState	NScript::CV_LostTraderScript	__thiscall	void	2	CV_LostTraderScript *,CScriptThing	1	yes	accepted									
-00ea7610	Fire_CDispatcher_00ea7610	_unattributed	unknown	undefined	0		0			discovered	gapscan							
+00ea7610	SuspendableProcess	CSpawnedFunc1<NScript::CV_LostTraderScript,CScriptThing>	unknown	undefined	0		0			discovered	gapscan							
 00ea7650	`scalar deleting destructor'	CSpawnedFunc1<NScript::CV_LostTraderScript,CScriptThing>	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ea\CEngineSubPrimitiveText_scalardeletingdestructor_00ea7650.cpp
 00ea7680	Alloc	NScript::CV_LostTraderScript	__thiscall	CActionEventBase *	4	CActionEventShot *,long,CThingCreatureBase *,CGameCameraManager *	1	yes	accepted									
 00ea76c0	`scalar deleting destructor'	NScript::CV_LostTraderScript	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ea\CLandscapeBackgroundPatch_vectordeletingdestructor_00ea76c0.cpp
@@ -53998,7 +53998,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ec4a00	Main	NScript::CV_RockTrollFirstEncounterScript::CRTFE_RockTroll	unknown	undefined	0		0	yes	accepted									
 00ec5010	WatchForRockTrollKilled	NScript::CV_RockTrollFirstEncounterScript	__thiscall	void	2	CV_RockTrollFirstEncounterScript *,CScriptThing	1	yes	accepted									
 00ec5140	WatchForRockTrollHit	NScript::CV_RockTrollFirstEncounterScript	__thiscall	void	2	CQ_AmbushTradersScript *,CScriptThing	1	yes	accepted									
-00ec52f0	Fire_CDispatcher_00ec52f0	_unattributed	unknown	undefined	0		0			discovered	gapscan							
+00ec52f0	SuspendableProcess	CSpawnedFunc1<NScript::CV_RockTrollFirstEncounterScript,CScriptThing>	unknown	undefined	0		0			discovered	gapscan							
 00ec5330	`scalar deleting destructor'	CSpawnedFunc1<NScript::CV_RockTrollFirstEncounterScript,CScriptThing>	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ec\CEngineSubPrimitiveText_scalardeletingdestructor_00ec5330.cpp
 00ec5360	Alloc	NScript::CV_RockTrollFirstEncounterScript	__thiscall	CActionEventBase *	4	CActionEventShot *,long,CThingCreatureBase *,CGameCameraManager *	1	yes	accepted									
 00ec53a0	`scalar deleting destructor'	NScript::CV_RockTrollFirstEncounterScript	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ec\CLandscapeBackgroundPatch_vectordeletingdestructor_00ec53a0.cpp
@@ -54184,7 +54184,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ed8680	Main	NScript::CV_TalentlessBardScript::CTB_Bard	unknown	undefined	0		0			discovered	gapscan							
 00ed94d0	WatchForResetWanderCentre	NScript::CV_TalentlessBardScript	__thiscall	void	2	CV_TalentlessBardScript *,CScriptThing	1	yes	accepted									
 00ed9790	WatchForAttack	NScript::CV_TalentlessBardScript	__thiscall	void	2	CV_TalentlessBardScript *,CScriptThing	1	yes	accepted									
-00ed9960	Fire_CDispatcher_00ed9960	_unattributed	unknown	undefined	0		0			discovered	gapscan							
+00ed9960	SuspendableProcess	CSpawnedFunc1<NScript::CV_TalentlessBardScript,CScriptThing>	unknown	undefined	0		0			discovered	gapscan							
 00ed99a0	`scalar deleting destructor'	CSpawnedFunc1<NScript::CV_TalentlessBardScript,CScriptThing>	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ed\CEngineSubPrimitiveText_scalardeletingdestructor_00ed99a0.cpp
 00ed99d0	GetRandomSpeech	NScript::CV_TalentlessBardScript::CTB_Bard	__thiscall	CCharString	1	CTB_Bard *	1	yes	accepted									
 00ed9b40	ProcessSongsQuestComplete	NScript::CV_TalentlessBardScript	__thiscall	void	1	CV_TalentlessBardScript *	1	yes	accepted									
@@ -54787,7 +54787,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ef8780	Clone	NScript::CPredicate_And<NScript::CIsThingConscious, NScript::CIsThingConscious>	unknown	undefined	0		0			discovered	gapscan							
 00ef87d0	Main	NScript::CPersonalScript_EmptyScript::CUndeadFellow	unknown	undefined	0		0			discovered	gapscan							
 00ef8bc0	ChangeAlpha	NScript::CPersonalScript_EmptyScript	__thiscall	void	2	CPersonalScript_EmptyScript *,CScriptThing	1	yes	accepted									
-00ef8cc0	Fire_CDispatcher_00ef8cc0	_unattributed	unknown	undefined	0		0			discovered	gapscan							
+00ef8cc0	SuspendableProcess	CSpawnedFunc1<NScript::CPersonalScript_EmptyScript,CScriptThing>	unknown	undefined	0		0			discovered	gapscan							
 00ef8d00	`scalar deleting destructor'	CSpawnedFunc1<NScript::CPersonalScript_EmptyScript,CScriptThing>	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ef\CEngineSubPrimitiveText_scalardeletingdestructor_00ef8d00.cpp
 00ef8d30	Main	NScript::CPersonalScript_EmptyScript::CVillager	unknown	undefined	0		0			discovered	gapscan							
 00ef9130	Alloc	NScript::CPersonalScript_EmptyScript	__thiscall	CActionEventBase *	4	CActionEventShot *,long,CThingCreatureBase *,CGameCameraManager *	1	yes	accepted									

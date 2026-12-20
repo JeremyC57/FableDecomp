@@ -1,0 +1,11 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: 775 landed candidate objects
+orphan check: symbol cache 775 hits, 0 compiled ($S/orphan_cache)
+  ?SuspendableProcess@?$CSpawnedFunc1@VCPersonalScript_EmptyScript@NScript@@VCScriptThing@@@@UAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?SuspendableProcess@?$CSpawnedFunc1@VCQ_MinionCampScript@NScript@@VCScriptThing@@@@UAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?SuspendableProcess@?$CSpawnedFunc1@VCQ_OpeningGraveyardSecretPassageScript@NScript@@VCScriptThing@@@@UAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?SuspendableProcess@?$CSpawnedFunc1@VCQ_RansomVictimScript@NScript@@VCScriptThing@@@@UAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?SuspendableProcess@?$CSpawnedFunc1@VCV_AssassinAttacksScript@NScript@@VCScriptThing@@@@UAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?SuspendableProcess@?$CSpawnedFunc1@VCV_LostTraderScript@NScript@@VCScriptThing@@@@UAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?SuspendableProcess@?$CSpawnedFunc1@VCV_RockTrollFirstEncounterScript@NScript@@VCScriptThing@@@@UAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?SuspendableProcess@?$CSpawnedFunc1@VCV_TalentlessBardScript@NScript@@VCScriptThing@@@@UAEXXZ: 2 landed objects define or reference it, 2 not cleared

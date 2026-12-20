@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00da29b0   RELOCATION_MATCH PASS   SuspendableProcess
+00dca660   RELOCATION_MATCH PASS   SuspendableProcess
+00de8300   RELOCATION_MATCH PASS   SuspendableProcess
+00e39100   RELOCATION_MATCH PASS   SuspendableProcess
+00ea7610   RELOCATION_MATCH PASS   SuspendableProcess
+00ec52f0   RELOCATION_MATCH PASS   SuspendableProcess
+00ed9960   RELOCATION_MATCH PASS   SuspendableProcess
+00ef8cc0   RELOCATION_MATCH PASS   SuspendableProcess
+
+WINS: 8
+  00da29b0 RELOCATION_MATCH CSpawnedFunc1<NScript::CQ_MinionCampScript,CScriptThing>::?SuspendableProcess@?$CSpawnedFunc1@VCQ_MinionCampScript@NScript@@VCScriptThing@@@@UAEXXZ
+  00dca660 RELOCATION_MATCH CSpawnedFunc1<NScript::CQ_OpeningGraveyardSecretPassageScript,CScriptThing>::?SuspendableProcess@?$CSpawnedFunc1@VCQ_OpeningGraveyardSecretPassageScript@NScript@@VCScriptThing@@@@UAEXXZ
+  00de8300 RELOCATION_MATCH CSpawnedFunc1<NScript::CQ_RansomVictimScript,CScriptThing>::?SuspendableProcess@?$CSpawnedFunc1@VCQ_RansomVictimScript@NScript@@VCScriptThing@@@@UAEXXZ
+  00e39100 RELOCATION_MATCH CSpawnedFunc1<NScript::CV_AssassinAttacksScript,CScriptThing>::?SuspendableProcess@?$CSpawnedFunc1@VCV_AssassinAttacksScript@NScript@@VCScriptThing@@@@UAEXXZ
+  00ea7610 RELOCATION_MATCH CSpawnedFunc1<NScript::CV_LostTraderScript,CScriptThing>::?SuspendableProcess@?$CSpawnedFunc1@VCV_LostTraderScript@NScript@@VCScriptThing@@@@UAEXXZ
+  00ec52f0 RELOCATION_MATCH CSpawnedFunc1<NScript::CV_RockTrollFirstEncounterScript,CScriptThing>::?SuspendableProcess@?$CSpawnedFunc1@VCV_RockTrollFirstEncounterScript@NScript@@VCScriptThing@@@@UAEXXZ
+  00ed9960 RELOCATION_MATCH CSpawnedFunc1<NScript::CV_TalentlessBardScript,CScriptThing>::?SuspendableProcess@?$CSpawnedFunc1@VCV_TalentlessBardScript@NScript@@VCScriptThing@@@@UAEXXZ
+  00ef8cc0 RELOCATION_MATCH CSpawnedFunc1<NScript::CPersonalScript_EmptyScript,CScriptThing>::?SuspendableProcess@?$CSpawnedFunc1@VCPersonalScript_EmptyScript@NScript@@VCScriptThing@@@@UAEXXZ

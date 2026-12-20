@@ -1,0 +1,11 @@
+moves 8 expected 8
+
+MOVE	00da29b0	standin	->	agree_pdb	1	?SuspendableProcess@?$CSpawnedFunc1@VCQ_MinionCampScript@NScript@@VCScriptThing@@@@UAEXXZ
+MOVE	00dca660	standin	->	agree_pdb	1	?SuspendableProcess@?$CSpawnedFunc1@VCQ_OpeningGraveyardSecretPassageScript@NScript@@VCScriptThing@@@@UAEXXZ
+MOVE	00de8300	standin	->	agree_pdb	1	?SuspendableProcess@?$CSpawnedFunc1@VCQ_RansomVictimScript@NScript@@VCScriptThing@@@@UAEXXZ
+MOVE	00e39100	standin	->	agree_pdb	1	?SuspendableProcess@?$CSpawnedFunc1@VCV_AssassinAttacksScript@NScript@@VCScriptThing@@@@UAEXXZ
+MOVE	00ea7610	standin	->	agree_pdb	1	?SuspendableProcess@?$CSpawnedFunc1@VCV_LostTraderScript@NScript@@VCScriptThing@@@@UAEXXZ
+MOVE	00ec52f0	standin	->	agree_pdb	1	?SuspendableProcess@?$CSpawnedFunc1@VCV_RockTrollFirstEncounterScript@NScript@@VCScriptThing@@@@UAEXXZ
+MOVE	00ed9960	standin	->	agree_pdb	1	?SuspendableProcess@?$CSpawnedFunc1@VCV_TalentlessBardScript@NScript@@VCScriptThing@@@@UAEXXZ
+MOVE	00ef8cc0	standin	->	agree_pdb	1	?SuspendableProcess@?$CSpawnedFunc1@VCPersonalScript_EmptyScript@NScript@@VCScriptThing@@@@UAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0
