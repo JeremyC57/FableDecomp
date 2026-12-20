@@ -608,3 +608,12 @@ tool gap, not a code fault). No SRC_FAIL.
 Tracker delta a1bfaed539 -> ee6c74d765: 114 moves. The 32 link-first kits landed in that range predicted 115 moves; the only difference is
 0x004E89C5, moved by two kits in turn (CX1_GFSER_1 split_unknown -> split_fixable, CX1_GFSER_2 split_fixable -> agree_pdb), so the net move
 agrees. fix4: 57 rewitness lines applied with this commit (predicted moves: 0x0121A3B0 and 0x0121ED70 `_$E1` agree_std -> standin).
+
+## Refresh at db00df9013 (2026-12-20, after about 50 link-first kits)
+480 changed files, so 19,629 rows were stale (19,480 through header includes). Refresh20 recompiled them in 1h45 on 2 workers. Grades: RELOCATION_MATCH
+46,267 (+12), MATCH 12,187, LIBRARY_MATCH 351, LIBRARY_UNPROVEN_LANE 105, DIFFER 1 (0x007E2A60, unchanged), EXC 42 (the same census tool gap).
+No SRC_FAIL.
+Tracker ee6c74d765 -> db00df9013: agree_pdb +105, agree_descriptive +94, agree_unverified +7, standin -107, split_fixable -38,
+split_unknown -36, agree_std -1. fix4: 24 rewitness lines applied with this commit, 0 status moves, multi-target 42 -> 42.
+Not yet in the tracker: the contested mark for 0x00C2CD90 / 0x00C2DDE0, which still count as agree_pdb (coordinator follow-up), and the
+8 remaining wrong ??_GCEventBase@@ selves, which still read agree_std.

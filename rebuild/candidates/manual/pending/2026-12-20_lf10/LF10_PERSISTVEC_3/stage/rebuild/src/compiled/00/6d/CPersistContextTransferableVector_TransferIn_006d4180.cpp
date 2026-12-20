@@ -1,0 +1,31 @@
+// void CPersistContext_TransferableVector<std::pair<CCharString, long> >::TransferIn(CPersistContext&, CStringParser&, long) -- parses element `index` of the vector through a CPersistTraits<std::pair<CCharString, long> > (0x006D41F0)
+// Leaf: ?TransferIn@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006D4180, 0 bytes, slot 3 of the vftable of CPersistContext_TransferableVector<std::pair<CCharString, long> >.
+// Name evidence: Ego_r.pdb 0x00709010 + FableWin.pdb 0x02490E40; retail symbol map P1 (vt,cdx). Was the shared stand-in
+//   ?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z (group-1 collision).
+//   Form: the private TransferIn override of engine/CPersistContext_TransferableVector.h, template member definition + explicit instantiation
+//   (as 0x00615E10 / 0x00614230). Callee CPersistTraits<std::pair<CCharString, long> >::TransferIn 0x006D41F0, declared by the header opt-in PAIR_CCHARSTRING_LONG.
+#define FABLE_RETAIL_CPARSEDITEM
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CSTRINGPARSER
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CPERSISTTRAITS_PAIR_CCHARSTRING_LONG
+#include "engine/CStringParser.h"
+#include "engine/CPersistContext.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistTraits.h"
+#include "engine/CPersistContext_TransferableVector.h"
+
+template <class T>
+void CPersistContext_TransferableVector<T>::TransferIn(CPersistContext& context, CStringParser& parser, long index)
+{
+    CPersistTraits<T> traits;
+    traits.TransferIn(context, parser, (*TransVector)[index]);
+}
+template void CPersistContext_TransferableVector<std::pair<CCharString, long> >::TransferIn(CPersistContext&, CStringParser&, long);

@@ -1,0 +1,13 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0057f754	LF10	respell	X_self	self_other	?TransferOut@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	0057f754	
+00580159	LF10	respell	X_self	self_other	?TransferIn@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	00580159	
+006d3810	LF10	respell	X_self	self_other	?TransferOut@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	006d3810	
+006d4180	LF10	respell	X_self	self_other	?TransferIn@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	006d4180	
+0074cda0	LF10	respell	X_self	self_other	?TransferIn@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	0074cda0	
+0074cdd0	LF10	respell	X_self	self_other	?TransferOut@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	0074cdd0	
+0057f78f	LF10	respell	X_self	self_other	?TransferOut@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCHeroMarriageInfo@@@Z	0057f78f	
+00580194	LF10	respell	X_self	self_other	?TransferIn@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCHeroMarriageInfo@@@Z	00580194	
+006d3880	LF10	respell	X_self	self_other	?TransferOut@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAU?$pair@VCCharString@@J@std@@@Z	006d3880	
+006d41f0	LF10	respell	X_self	self_other	?TransferIn@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@VCCharString@@J@std@@@Z	006d41f0	
+00a3e0d0	LF10	respell	X_self	self_other	?TransferIn@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCDefIndex@@@Z	00a3e0d0	
+00a3e180	LF10	respell	X_self	self_other	?TransferOut@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCDefIndex@@@Z	00a3e180	

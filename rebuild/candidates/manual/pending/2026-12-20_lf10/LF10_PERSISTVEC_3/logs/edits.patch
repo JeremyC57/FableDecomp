@@ -1,0 +1,924 @@
+diff --git a/rebuild/src/compiled/00/57/CPersistContextTransferableVectorCHeroMarriageInfo_TransferOut_0057f754.cpp b/rebuild/src/compiled/00/57/CPersistContextTransferableVectorCHeroMarriageInfo_TransferOut_0057f754.cpp
+index ae03e936df..078695391c 100644
+--- a/rebuild/src/compiled/00/57/CPersistContextTransferableVectorCHeroMarriageInfo_TransferOut_0057f754.cpp
++++ b/rebuild/src/compiled/00/57/CPersistContextTransferableVectorCHeroMarriageInfo_TransferOut_0057f754.cpp
+@@ -1,55 +1,36 @@
+-// CPersistContext_TransferableVector<CHeroMarriageInfo>::TransferOut(CPersistContext* context, CCharString* out, long index) -- writes marriage record `index` as text through a default CPersistTraits<CHeroMarriageInfo>
+-// Leaf: TransferOut
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0057F754, 59 bytes, `leave ; ret 0Ch`.
+-// Callee: 0x0057F78F CPersistTraits<CHeroMarriageInfo>::TransferOut(CPersistContext*, CCharString*, CHeroMarriageInfo*)
+-// (thiscall, `ret 0Ch`; manifest label `Inventory_FormatItemTransferDetails` is a guess; its read twin 0x00580194 is
+-// labelled CPersistTraits<CHeroMarriageInfo>::TransferIn).
+-// Persist WRITE hook (vtable 0x0124F350 slot 2; slot 3 is TransferIn 0x00580159, slot 0 the count 0x0057F745) of
+-// CPersistContext_TransferableVector<CHeroMarriageInfo> { vptr; vector<CHeroMarriageInfo>* TransVector; }. The
+-// manifest's `<long>` is propagated: the 24-byte element stride (`lea eax,[eax+eax*2] ; lea eax,[ecx+eax*8]`) and the
+-// traits frame name CHeroMarriageInfo (Ego_r.pdb 0x18 bytes: WifeUID, MaritalHomeUID (u64), State, bool GayMarriage).
+-// The traits constructor zeroes the default record member by member through one register: five dwords then the
+-// GayMarriage byte (`mov byte ptr [ebp-4],al`; the 3 pad bytes are untouched). No destructor runs.
+-// EBP frame + size TU (optimize("y", off), optimize("s", on)).
++// void CPersistContext_TransferableVector<CHeroMarriageInfo>::TransferOut(CPersistContext&, CCharString&, long) -- writes element `index` of the vector through a CPersistTraits<CHeroMarriageInfo> (0x0057F78F)
++// Leaf: ?TransferOut@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0057F754, 59 bytes, slot 2 of the vftable of CPersistContext_TransferableVector<CHeroMarriageInfo>.
++// Name evidence: Ego_r.pdb 0x0057297F + FableWin.pdb 0x01E78AFD; retail symbol map P1 (vt,cdx). Was the shared stand-in
++//   ?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z (group-1 collision).
++//   Form: the private TransferOut override of engine/CPersistContext_TransferableVector.h, template member definition + explicit instantiation
++//   (as 0x00615E10 / 0x00614230). Callee CPersistTraits<CHeroMarriageInfo>::TransferOut 0x0057F78F, declared as an explicit specialization.
++// EBP frame + size TU, as the HEAD row (retail `leave ; ret 0Ch`).
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
++#define FABLE_RETAIL_CPARSEDITEM
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
++#define FABLE_RETAIL_CHEROMARRIAGEINFO_CTOR
++#include "engine/CStringParser.h"
++#include "engine/CPersistContext.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistTraits.h"
++#include "engine/CPersistContext_TransferableVector.h"
+ #include "engine/CHeroMarriageInfo.h"
+-
+-class CPersistContext;
+-class CStringParser;
+-class CCharString;
+-
+-template <class T> struct CRetailVector {
+-    T* m_pFirst;
+-    T* m_pLast;
+-    T* m_pEnd;
+-    T& operator[](long index) { return *(m_pFirst + index); }
+-};
+-
+-template <class T> struct CPersistTraits;
+-template <> struct CPersistTraits<CHeroMarriageInfo> {
+-    CHeroMarriageInfo DefaultVal;
+-    CPersistTraits()
+-    {
+-        DefaultVal.WifeUID = 0;
+-        DefaultVal.MaritalHomeUID = 0;
+-        *(long*)DefaultVal.State = 0;                   // EMarriageState (opaque 4 bytes in the header)
+-        DefaultVal.GayMarriage = false;
+-    }
+-    void TransferOut(CPersistContext* context, CCharString* out, CHeroMarriageInfo* value);       // 0x0057F78F
+-    void TransferIn(CPersistContext* context, CStringParser* parser, CHeroMarriageInfo* value);   // 0x00580194
+-};
+-
+-struct CPersistContext_TransferableVector {
+-    virtual long GetCount();
+-    virtual void Resize(long count);
+-    virtual void TransferOut(CPersistContext* context, CCharString* out, long index);
+-    virtual void TransferIn(CPersistContext* context, CStringParser* parser, long index);
+-    CRetailVector<CHeroMarriageInfo>* TransVector;     // +0x4
+-};
+-
+-void CPersistContext_TransferableVector::TransferOut(CPersistContext* context, CCharString* out, long index)
++template <> void CPersistTraits<CHeroMarriageInfo>::TransferOut(CPersistContext& context, CCharString& out, const CHeroMarriageInfo& value);   // 0x0057F78F
++template <class T>
++void CPersistContext_TransferableVector<T>::TransferOut(CPersistContext& context, CCharString& out, long index)
+ {
+-    CPersistTraits<CHeroMarriageInfo> traits;
+-    traits.TransferOut(context, out, &(*TransVector)[index]);
+-}
+\ No newline at end of file
++    CPersistTraits<T> traits;
++    traits.TransferOut(context, out, (*TransVector)[index]);
++}
++template void CPersistContext_TransferableVector<CHeroMarriageInfo>::TransferOut(CPersistContext&, CCharString&, long);
+diff --git a/rebuild/src/compiled/00/57/CPersistTraitsCHeroMarriageInfo_TransferOut_0057f78f.cpp b/rebuild/src/compiled/00/57/CPersistTraitsCHeroMarriageInfo_TransferOut_0057f78f.cpp
+index c15e98de32..5a41f6f103 100644
+--- a/rebuild/src/compiled/00/57/CPersistTraitsCHeroMarriageInfo_TransferOut_0057f78f.cpp
++++ b/rebuild/src/compiled/00/57/CPersistTraitsCHeroMarriageInfo_TransferOut_0057f78f.cpp
+@@ -1,4 +1,5 @@
+-// CPersistTraits<CHeroMarriageInfo>::TransferOut(CPersistContext& context, CCharString& out, const CHeroMarriageInfo* value) const -- text persist write of a marriage record as "(wifeUID,homeUID,state,TRUE|FALSE)"
++// CPersistTraits<CHeroMarriageInfo>::TransferOut(CPersistContext& context, CCharString& out, const CHeroMarriageInfo& value) -- text persist write of a marriage record as "(wifeUID,homeUID,state,TRUE|FALSE)"
++// Name (kit LF10_PERSISTVEC_3, link-first): self respelt to ?TransferOut@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCHeroMarriageInfo@@@Z (Ego_r.pdb + FableWin.pdb; was QBE with a const pointer value). Reference parameters: the same ABI and bytes.
+ // Leaf: ?TransferOut@?$CPersistTraits@VCHeroMarriageInfo@@@@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0057F78F, 178 bytes, thiscall `ret 0Ch` (the traits `this` is unused). Called by
+ //   the CHeroMarriageInfo vector's text transfer (0x0057F770 passes element i = begin + 18h*i and a 0x18-byte traits
+@@ -73,22 +74,22 @@ template <> struct CPersistTraits<bool> {
+ 
+ template <> struct CPersistTraits<CHeroMarriageInfo> {
+     CHeroMarriageInfo DefaultVal;
+-    void TransferOut(CPersistContext& context, CCharString& out, const CHeroMarriageInfo* value) const;
++    void TransferOut(CPersistContext& context, CCharString& out, const CHeroMarriageInfo& value);
+ };
+ 
+ void CPersistTraits<CHeroMarriageInfo>::TransferOut(CPersistContext& context, CCharString& out,
+-                                                    const CHeroMarriageInfo* value) const
++                                                    const CHeroMarriageInfo& value)
+ {
+     CPersistTraits<unsigned __int64> uidTraits;
+     CPersistTraits<long> stateTraits;
+     CPersistTraits<bool> flagTraits;
+     out += "(";
+-    uidTraits.TransferOut(context, out, &value->WifeUID);
++    uidTraits.TransferOut(context, out, &value.WifeUID);
+     out += ",";
+-    uidTraits.TransferOut(context, out, &value->MaritalHomeUID);
++    uidTraits.TransferOut(context, out, &value.MaritalHomeUID);
+     out += ",";
+-    stateTraits.TransferOut(context, out, (const long*)value->State);
++    stateTraits.TransferOut(context, out, (const long*)value.State);
+     out += ",";
+-    flagTraits.TransferOut(context, out, &value->GayMarriage);
++    flagTraits.TransferOut(context, out, &value.GayMarriage);
+     out += ")";
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/58/CPersistContextTransferableVectorCHeroMarriageInfo_TransferIn_00580159.cpp b/rebuild/src/compiled/00/58/CPersistContextTransferableVectorCHeroMarriageInfo_TransferIn_00580159.cpp
+index 4826a54e7e..9d84e5c07b 100644
+--- a/rebuild/src/compiled/00/58/CPersistContextTransferableVectorCHeroMarriageInfo_TransferIn_00580159.cpp
++++ b/rebuild/src/compiled/00/58/CPersistContextTransferableVectorCHeroMarriageInfo_TransferIn_00580159.cpp
+@@ -1,54 +1,35 @@
+-// CPersistContext_TransferableVector<CHeroMarriageInfo>::TransferIn(CPersistContext* context, CStringParser* parser, long index) -- parses marriage record `index` through a default CPersistTraits<CHeroMarriageInfo>
+-// Leaf: TransferIn
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00580159, 59 bytes, `leave ; ret 0Ch`.
+-// Callee: 0x00580194 CPersistTraits<CHeroMarriageInfo>::TransferIn(CPersistContext*, CStringParser*, CHeroMarriageInfo*)
+-// (thiscall, `ret 0Ch`).
+-// Persist READ hook (vtable 0x0124F350 slot 3; slot 2 is TransferOut 0x0057F754, slot 0 the count 0x0057F745) of
+-// CPersistContext_TransferableVector<CHeroMarriageInfo> { vptr; vector<CHeroMarriageInfo>* TransVector; }. The
+-// manifest's `<long>` is propagated: the 24-byte element stride (`lea eax,[eax+eax*2] ; lea eax,[ecx+eax*8]`) and the
+-// traits frame name CHeroMarriageInfo (Ego_r.pdb 0x18 bytes: WifeUID, MaritalHomeUID (u64), State, bool GayMarriage).
+-// The traits constructor zeroes the default record member by member through one register: five dwords then the
+-// GayMarriage byte (`mov byte ptr [ebp-4],al`; the 3 pad bytes are untouched). No destructor runs.
+-// EBP frame + size TU (optimize("y", off), optimize("s", on)).
++// void CPersistContext_TransferableVector<CHeroMarriageInfo>::TransferIn(CPersistContext&, CStringParser&, long) -- parses element `index` of the vector through a CPersistTraits<CHeroMarriageInfo> (0x00580194)
++// Leaf: ?TransferIn@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00580159, 59 bytes, slot 3 of the vftable of CPersistContext_TransferableVector<CHeroMarriageInfo>.
++// Name evidence: Ego_r.pdb 0x005730E4 + FableWin.pdb 0x01E77D51; retail symbol map P1 (vt,cdx). Was the shared stand-in
++//   ?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z (group-1 collision).
++//   Form: the private TransferIn override of engine/CPersistContext_TransferableVector.h, template member definition + explicit instantiation
++//   (as 0x00615E10 / 0x00614230). Callee CPersistTraits<CHeroMarriageInfo>::TransferIn 0x00580194, declared as an explicit specialization.
++// EBP frame + size TU, as the HEAD row (retail `leave ; ret 0Ch`).
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
++#define FABLE_RETAIL_CPARSEDITEM
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CHEROMARRIAGEINFO_CTOR
++#include "engine/CStringParser.h"
++#include "engine/CPersistContext.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistTraits.h"
++#include "engine/CPersistContext_TransferableVector.h"
+ #include "engine/CHeroMarriageInfo.h"
+-
+-class CPersistContext;
+-class CStringParser;
+-class CCharString;
+-
+-template <class T> struct CRetailVector {
+-    T* m_pFirst;
+-    T* m_pLast;
+-    T* m_pEnd;
+-    T& operator[](long index) { return *(m_pFirst + index); }
+-};
+-
+-template <class T> struct CPersistTraits;
+-template <> struct CPersistTraits<CHeroMarriageInfo> {
+-    CHeroMarriageInfo DefaultVal;
+-    CPersistTraits()
+-    {
+-        DefaultVal.WifeUID = 0;
+-        DefaultVal.MaritalHomeUID = 0;
+-        *(long*)DefaultVal.State = 0;                   // EMarriageState (opaque 4 bytes in the header)
+-        DefaultVal.GayMarriage = false;
+-    }
+-    void TransferOut(CPersistContext* context, CCharString* out, CHeroMarriageInfo* value);       // 0x0057F78F
+-    void TransferIn(CPersistContext* context, CStringParser* parser, CHeroMarriageInfo* value);   // 0x00580194
+-};
+-
+-struct CPersistContext_TransferableVector {
+-    virtual long GetCount();
+-    virtual void Resize(long count);
+-    virtual void TransferOut(CPersistContext* context, CCharString* out, long index);
+-    virtual void TransferIn(CPersistContext* context, CStringParser* parser, long index);
+-    CRetailVector<CHeroMarriageInfo>* TransVector;     // +0x4
+-};
+-
+-void CPersistContext_TransferableVector::TransferIn(CPersistContext* context, CStringParser* parser, long index)
++template <> void CPersistTraits<CHeroMarriageInfo>::TransferIn(CPersistContext& context, CStringParser& parser, CHeroMarriageInfo& value);   // 0x00580194
++template <class T>
++void CPersistContext_TransferableVector<T>::TransferIn(CPersistContext& context, CStringParser& parser, long index)
+ {
+-    CPersistTraits<CHeroMarriageInfo> traits;
+-    traits.TransferIn(context, parser, &(*TransVector)[index]);
+-}
+\ No newline at end of file
++    CPersistTraits<T> traits;
++    traits.TransferIn(context, parser, (*TransVector)[index]);
++}
++template void CPersistContext_TransferableVector<CHeroMarriageInfo>::TransferIn(CPersistContext&, CStringParser&, long);
+diff --git a/rebuild/src/compiled/00/58/CPersistTraitsCHeroMarriageInfo_TransferIn_00580194.cpp b/rebuild/src/compiled/00/58/CPersistTraitsCHeroMarriageInfo_TransferIn_00580194.cpp
+index 6e7e831738..aa28de49b1 100644
+--- a/rebuild/src/compiled/00/58/CPersistTraitsCHeroMarriageInfo_TransferIn_00580194.cpp
++++ b/rebuild/src/compiled/00/58/CPersistTraitsCHeroMarriageInfo_TransferIn_00580194.cpp
+@@ -1,4 +1,5 @@
+-// CPersistTraits<CHeroMarriageInfo>::TransferIn(CPersistContext* context, CStringParser* parser, CHeroMarriageInfo* value) -- text load of the hero's marriage record "(wifeUID,homeUID,state,gay)" into a defaulted record
++// CPersistTraits<CHeroMarriageInfo>::TransferIn(CPersistContext& context, CStringParser& parser, CHeroMarriageInfo& value) -- text load of the hero's marriage record "(wifeUID,homeUID,state,gay)" into a defaulted record
++// Name (kit LF10_PERSISTVEC_3, link-first): self respelt to ?TransferIn@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCHeroMarriageInfo@@@Z (Ego_r.pdb + FableWin.pdb; was pointer parameters). Reference parameters: the same ABI and bytes.
+ // Leaf: ?TransferIn@?$CPersistTraits@VCHeroMarriageInfo@@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00580194, 440 bytes, `ret 0Ch` (traits `this` unused).
+ // Ego_r.pdb: CHeroMarriageInfo (0x18) = { unsigned __int64 WifeUID +0, unsigned __int64 MaritalHomeUID +8, EMarriageState
+@@ -78,24 +79,24 @@ __declspec(noinline) void CPersistTraits<bool>::TransferIn(CPersistContext* cont
+ }
+ #pragma auto_inline(on)
+ template <> struct CPersistTraits<CHeroMarriageInfo> {
+-    void TransferIn(CPersistContext* context, CStringParser* parser, CHeroMarriageInfo* value);
++    void TransferIn(CPersistContext& context, CStringParser& parser, CHeroMarriageInfo& value);
+ };
+ 
+-void CPersistTraits<CHeroMarriageInfo>::TransferIn(CPersistContext* context, CStringParser* parser, CHeroMarriageInfo* value)
++void CPersistTraits<CHeroMarriageInfo>::TransferIn(CPersistContext& context, CStringParser& parser, CHeroMarriageInfo& value)
+ {
+-    *value = CHeroMarriageInfo();
+-    if (parser->ReadAsSymbol() == "(") {
+-        value->WifeUID = ((CStringParser*)parser)->ReadAsUHUGE();
+-        if (parser->ReadAsSymbol() == ",") {
+-            value->MaritalHomeUID = ((CStringParser*)parser)->ReadAsUHUGE();
+-            if (parser->ReadAsSymbol() == ",") {
+-                value->State = (EMarriageState)CPersistTraitsSLONG::TransferIn(*context, *parser);
+-                if (parser->ReadAsSymbol() == ",") {
++    value = CHeroMarriageInfo();
++    if (parser.ReadAsSymbol() == "(") {
++        value.WifeUID = parser.ReadAsUHUGE();
++        if (parser.ReadAsSymbol() == ",") {
++            value.MaritalHomeUID = parser.ReadAsUHUGE();
++            if (parser.ReadAsSymbol() == ",") {
++                value.State = (EMarriageState)CPersistTraitsSLONG::TransferIn(context, parser);
++                if (parser.ReadAsSymbol() == ",") {
+                     {
+                         CPersistTraits<bool> boolTraits;
+-                        boolTraits.TransferIn(context, parser, &value->GayMarriage);
++                        boolTraits.TransferIn(&context, &parser, &value.GayMarriage);
+                     }
+-                    parser->ReadAsSymbol();
++                    parser.ReadAsSymbol();
+                 }
+             }
+         }
+diff --git a/rebuild/src/compiled/00/5c/CPersistContextTransferableComponentCDefIndex_TransferIn_005cbe9d.cpp b/rebuild/src/compiled/00/5c/CPersistContextTransferableComponentCDefIndex_TransferIn_005cbe9d.cpp
+index 5bad2e0b3f..1c1d846ba2 100644
+--- a/rebuild/src/compiled/00/5c/CPersistContextTransferableComponentCDefIndex_TransferIn_005cbe9d.cpp
++++ b/rebuild/src/compiled/00/5c/CPersistContextTransferableComponentCDefIndex_TransferIn_005cbe9d.cpp
+@@ -5,25 +5,22 @@
+ // Identity (NF385): retail vftable 0x01253F18 (RTTI CPersistContext_TransferableComponent<CDefIndex>) slot 1 = FableWin slot 1
+ // ?TransferIn@?$CPersistContext_TransferableComponent@VCDefIndex@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z; both PDB name sets
+ // (definition_manager.obj; Ego_r 29 B = retail); the callee 0x00A3E0D0 is CPersistTraits<CDefIndex>::TransferIn (landed self).
+-// `this` is the shared engine/CPersistContext_TransferableComponent.h model; the callee keeps its landed table spelling (NAME_FIXES 0x00A3E0D0).
++// `this` is the shared engine/CPersistContext_TransferableComponent.h model; the callee is bound under its PDB spelling (kit LF10_PERSISTVEC_3: was the made-up TransferHelper::Apply).
++// The traits local is CPersistTraits<CDefIndex> (its DefaultVal, the inline CDefIndex() storing 0: retail's `and [esp],0` local) passed to
++// the callee's empty `this`.
+ 
+-class CPersistContext;
+-class CStringParser;
+-
+-// Helper temp object constructed on the stack (single dword, zero-inited),
+-// then a __fastcall method invoked on it with (persist, parser, value).
+-struct TransferHelper {
+-    unsigned int m_dword;
+-    // out-of-line __fastcall method -> emitted as a direct call
+-    void Apply(CPersistContext* ctx, CStringParser* parser, unsigned int value);
+-};
+-
+-class CDefIndex;
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_CDEFINDEX_INLINE_DEFAULT_CTOR
++#include "engine/CDefIndex.h"
+ #include "engine/CPersistContext_TransferableComponent.h"
++template<class T> struct CPersistTraits;
++template<> struct CPersistTraits<CDefIndex> {
++    CDefIndex DefaultVal;
++    void TransferIn(CPersistContext& context, CStringParser& parser, CDefIndex& value);   // 0x00A3E0D0
++};
+ 
+ template <> void CPersistContext_TransferableComponent<CDefIndex>::TransferIn(CPersistContext& ctx, CStringParser& parser)
+ {
+-    TransferHelper tmp;
+-    tmp.m_dword = 0;
+-    tmp.Apply(&ctx, &parser, (unsigned int)this->Object);
++    CPersistTraits<CDefIndex> traits;
++    traits.TransferIn(ctx, parser, *Object);
+ }
+diff --git a/rebuild/src/compiled/00/5c/CPersistContextTransferableComponentfloat_TransferIn_005cbeba.cpp b/rebuild/src/compiled/00/5c/CPersistContextTransferableComponentfloat_TransferIn_005cbeba.cpp
+index ab712dd6aa..86cc2696cf 100644
+--- a/rebuild/src/compiled/00/5c/CPersistContextTransferableComponentfloat_TransferIn_005cbeba.cpp
++++ b/rebuild/src/compiled/00/5c/CPersistContextTransferableComponentfloat_TransferIn_005cbeba.cpp
+@@ -5,27 +5,23 @@
+ // Identity (NF385): retail vftable 0x01253F18 (RTTI CPersistContext_TransferableComponent<CDefIndex>) slot 0 = FableWin slot 0
+ // ?TransferOut@?$CPersistContext_TransferableComponent@VCDefIndex@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z; both PDB name sets
+ // (definition_manager.obj; Ego_r 29 B = retail); its callee 0x00A3E180 is CPersistTraits<CDefIndex>::TransferOut (table witness
+-// 0x0074CDD0, landed self). `this` is the shared engine/CPersistContext_TransferableComponent.h model. The callee keeps its HEAD
+-// stand-in symbol (its parameter is modelled as the parser's; the real callee takes CCharString&: NAME_FIXES 0x00A3E180), so the
+-// string argument goes through the stand-in's pointer type.
++// 0x0074CDD0, landed self). `this` is the shared engine/CPersistContext_TransferableComponent.h model. The callee is bound under its
++// PDB spelling ?TransferOut@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCDefIndex@@@Z (kit LF10_PERSISTVEC_3:
++// was the made-up TransferHelper::Apply_00a3e180 with the string passed as a parser pointer). The traits local is CPersistTraits<CDefIndex>
++// (its DefaultVal, the inline CDefIndex() storing 0: retail's zeroed local) passed to the callee's empty `this`.
+ 
+-class CPersistContext;
+-class CStringParser;
+-
+-// Helper temp object constructed on the stack (single dword, zero-inited),
+-// then a __fastcall method invoked on it with (persist, parser, value).
+-struct TransferHelper {
+-    unsigned int m_dword;
+-    // out-of-line __fastcall method -> emitted as a direct call
+-    void Apply_00a3e180(CPersistContext* ctx, CStringParser* parser, unsigned int value);
+-};
+-
+-class CDefIndex;
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_CDEFINDEX_INLINE_DEFAULT_CTOR
++#include "engine/CDefIndex.h"
+ #include "engine/CPersistContext_TransferableComponent.h"
++template<class T> struct CPersistTraits;
++template<> struct CPersistTraits<CDefIndex> {
++    CDefIndex DefaultVal;
++    void TransferOut(CPersistContext& context, CCharString& out, CDefIndex& value);   // 0x00A3E180
++};
+ 
+ template <> void CPersistContext_TransferableComponent<CDefIndex>::TransferOut(CPersistContext& ctx, CCharString& out)
+ {
+-    TransferHelper tmp;
+-    tmp.m_dword = 0;
+-    tmp.Apply_00a3e180(&ctx, (CStringParser*)&out, (unsigned int)this->Object);
++    CPersistTraits<CDefIndex> traits;
++    traits.TransferOut(ctx, out, *Object);
+ }
+diff --git a/rebuild/src/compiled/00/6d/CPersistContextTransferableVector_TransferIn_006d4180.cpp b/rebuild/src/compiled/00/6d/CPersistContextTransferableVector_TransferIn_006d4180.cpp
+index afe1fcc8a0..e184f4eb74 100644
+--- a/rebuild/src/compiled/00/6d/CPersistContextTransferableVector_TransferIn_006d4180.cpp
++++ b/rebuild/src/compiled/00/6d/CPersistContextTransferableVector_TransferIn_006d4180.cpp
+@@ -1,56 +1,31 @@
+-// CPersistContext_TransferableVector::TransferIn(CPersistContext* context, CStringParser* parser, long index) -- parse element `index` of a vector of (CCharString, long) pairs through a CPersistTraits whose default value is ("", 0)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006D4180, length 101 bytes (+ int3 padding).
+-// Leaf: ?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z
+-// Slot 3 of the CPersistContext_TransferableVector vtable 0x0125ED48 (catalogued "vfunc_3"; slot 3 is the persist READ
+-// hook, as the landed TransferIn 0x0049B070). The element type is 8 bytes {CCharString, long}: the traits reader
+-// @ 0x006D41F0 (catalogued as the propagated CPersistTraits<CSimVoice>::TransferIn; Ego_r.pdb CSimVoice is 28 bytes)
+-// parses a "(name, number)" pair into it.
+-// Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0 with "" @ 0x0122D70E, CCharString::CCharString(const
+-// CCharString&) @ 0x0099EC30, ~CCharString @ 0x0099EAE0 (x2), CPersistTraits<pair<CCharString,long>>::TransferIn @ 0x006D41F0.
+-// Shape: the traits object (esp+8: the pair) is built inline as `DefaultVal("", 0)`: the IMPLICIT CCharString("") conversion
+-// temporary (esp+4; an explicit `CCharString("")` argument reuses the constructor's eax for the copy) is copied into
+-// `first` and destroyed right after `second = 0`; the element address is `first + index*8`; `ret 0Ch`.
+-class CPersistContext;
+-class CStringParser;
++// void CPersistContext_TransferableVector<std::pair<CCharString, long> >::TransferIn(CPersistContext&, CStringParser&, long) -- parses element `index` of the vector through a CPersistTraits<std::pair<CCharString, long> > (0x006D41F0)
++// Leaf: ?TransferIn@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006D4180, 0 bytes, slot 3 of the vftable of CPersistContext_TransferableVector<std::pair<CCharString, long> >.
++// Name evidence: Ego_r.pdb 0x00709010 + FableWin.pdb 0x02490E40; retail symbol map P1 (vt,cdx). Was the shared stand-in
++//   ?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z (group-1 collision).
++//   Form: the private TransferIn override of engine/CPersistContext_TransferableVector.h, template member definition + explicit instantiation
++//   (as 0x00615E10 / 0x00614230). Callee CPersistTraits<std::pair<CCharString, long> >::TransferIn 0x006D41F0, declared by the header opt-in PAIR_CCHARSTRING_LONG.
++#define FABLE_RETAIL_CPARSEDITEM
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CPERSISTTRAITS_PAIR_CCHARSTRING_LONG
++#include "engine/CStringParser.h"
++#include "engine/CPersistContext.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistTraits.h"
++#include "engine/CPersistContext_TransferableVector.h"
+ 
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    CCharString(const CCharString& other);             // 0x0099EC30
+-    ~CCharString();                                    // 0x0099EAE0
+-};
+-
+-template <class T1, class T2>
+-struct pair {
+-    T1 first;
+-    T2 second;
+-    pair(const T1& a, const T2& b) : first(a), second(b) { }
+-};
+-
+-template <class T> struct CRetailVector {
+-    T* m_pFirst;
+-    T* m_pLast;
+-    T* m_pEnd;
+-    T& operator[](long index) { return *(m_pFirst + index); }
+-};
+-
+-template <class T> struct CPersistTraits;
+-template <> struct CPersistTraits<pair<CCharString, long> > {
+-    pair<CCharString, long> DefaultVal;
+-    CPersistTraits() : DefaultVal("", 0) { }
+-    void TransferIn(CPersistContext* context, CStringParser* parser, pair<CCharString, long>* value);   // 0x006D41F0
+-};
+-
+-struct CPersistContext_TransferableVector {
+-    virtual long GetCount();
+-    virtual void Resize(long count);
+-    virtual void TransferOut(CPersistContext* context, CCharString* out, long index);
+-    virtual void TransferIn(CPersistContext* context, CStringParser* parser, long index);
+-    CRetailVector<pair<CCharString, long> >* TransVector;   // +0x4
+-};
+-
+-void CPersistContext_TransferableVector::TransferIn(CPersistContext* context, CStringParser* parser, long index)
++template <class T>
++void CPersistContext_TransferableVector<T>::TransferIn(CPersistContext& context, CStringParser& parser, long index)
+ {
+-    CPersistTraits<pair<CCharString, long> > traits;
+-    traits.TransferIn(context, parser, &(*TransVector)[index]);
+-}
+\ No newline at end of file
++    CPersistTraits<T> traits;
++    traits.TransferIn(context, parser, (*TransVector)[index]);
++}
++template void CPersistContext_TransferableVector<std::pair<CCharString, long> >::TransferIn(CPersistContext&, CStringParser&, long);
+diff --git a/rebuild/src/compiled/00/6d/CPersistContextTransferableVectorstdpairCCharStringlong_TransferOut_006d3810.cpp b/rebuild/src/compiled/00/6d/CPersistContextTransferableVectorstdpairCCharStringlong_TransferOut_006d3810.cpp
+index 494c6c1641..b0577dc528 100644
+--- a/rebuild/src/compiled/00/6d/CPersistContextTransferableVectorstdpairCCharStringlong_TransferOut_006d3810.cpp
++++ b/rebuild/src/compiled/00/6d/CPersistContextTransferableVectorstdpairCCharStringlong_TransferOut_006d3810.cpp
+@@ -1,56 +1,31 @@
+-// CPersistContext_TransferableVector<std::pair<CCharString,long> >::TransferOut(CPersistContext* context, CCharString* out, long index) -- writes element `index` of a vector of (CCharString, long) pairs through a CPersistTraits whose default value is ("", 0)
+-// Leaf: ?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006D3810, 101 bytes (+11 int3 padding), `ret 0Ch`.
+-// Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0 with "" @ 0x0122D70E, CCharString::CCharString(const
+-// CCharString&) @ 0x0099EC30, ~CCharString @ 0x0099EAE0 (x2), CPersistTraits<pair<CCharString,long>>::TransferOut
+-// @ 0x006D3880 (thiscall, `ret 0Ch`).
+-// Persist WRITE hook (vtable 0x0125ED48 slot 2) -- the write twin of the landed TransferIn 0x006D4180 (slot 3) and
+-// Resize 0x006D4AA0 (slot 1). The manifest's `<CCharString>` is propagated: the 8-byte stride (`lea ecx,[edx+eax*8]`)
+-// and the pair default name the element. Shape (as 0x006D4180): the traits object (esp+8: the pair) is built inline as
+-// `DefaultVal("", 0)`; the IMPLICIT CCharString("") conversion temporary (esp+4) is copied into `first` and destroyed
+-// right after `second = 0`; the element address is `first + index*8`; `this` is parked in esi.
+-class CPersistContext;
+-class CStringParser;
++// void CPersistContext_TransferableVector<std::pair<CCharString, long> >::TransferOut(CPersistContext&, CCharString&, long) -- writes element `index` of the vector through a CPersistTraits<std::pair<CCharString, long> > (0x006D3880)
++// Leaf: ?TransferOut@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006D3810, 101 bytes, slot 2 of the vftable of CPersistContext_TransferableVector<std::pair<CCharString, long> >.
++// Name evidence: Ego_r.pdb 0x00708D40 + FableWin.pdb 0x024916D0; retail symbol map P1 (vt,cdx). Was the shared stand-in
++//   ?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z (group-1 collision).
++//   Form: the private TransferOut override of engine/CPersistContext_TransferableVector.h, template member definition + explicit instantiation
++//   (as 0x00615E10 / 0x00614230). Callee CPersistTraits<std::pair<CCharString, long> >::TransferOut 0x006D3880, declared by the header opt-in PAIR_CCHARSTRING_LONG.
++#define FABLE_RETAIL_CPARSEDITEM
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CPERSISTTRAITS_PAIR_CCHARSTRING_LONG
++#include "engine/CStringParser.h"
++#include "engine/CPersistContext.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistTraits.h"
++#include "engine/CPersistContext_TransferableVector.h"
+ 
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    CCharString(const CCharString& other);             // 0x0099EC30
+-    ~CCharString();                                    // 0x0099EAE0
+-};
+-
+-template <class T1, class T2>
+-struct pair {
+-    T1 first;
+-    T2 second;
+-    pair(const T1& a, const T2& b) : first(a), second(b) { }
+-};
+-
+-template <class T> struct CRetailVector {
+-    T* m_pFirst;
+-    T* m_pLast;
+-    T* m_pEnd;
+-    T& operator[](long index) { return *(m_pFirst + index); }
+-};
+-
+-template <class T> struct CPersistTraits;
+-template <> struct CPersistTraits<pair<CCharString, long> > {
+-    pair<CCharString, long> DefaultVal;
+-    CPersistTraits() : DefaultVal("", 0) { }
+-    void TransferOut(CPersistContext* context, CCharString* out, pair<CCharString, long>* value);       // 0x006D3880
+-    void TransferIn(CPersistContext* context, CStringParser* parser, pair<CCharString, long>* value);   // 0x006D41F0
+-};
+-
+-struct CPersistContext_TransferableVector {
+-    virtual long GetCount();
+-    virtual void Resize(long count);
+-    virtual void TransferOut(CPersistContext* context, CCharString* out, long index);
+-    virtual void TransferIn(CPersistContext* context, CStringParser* parser, long index);
+-    CRetailVector<pair<CCharString, long> >* TransVector;   // +0x4
+-};
+-
+-void CPersistContext_TransferableVector::TransferOut(CPersistContext* context, CCharString* out, long index)
++template <class T>
++void CPersistContext_TransferableVector<T>::TransferOut(CPersistContext& context, CCharString& out, long index)
+ {
+-    CPersistTraits<pair<CCharString, long> > traits;
+-    traits.TransferOut(context, out, &(*TransVector)[index]);
+-}
+\ No newline at end of file
++    CPersistTraits<T> traits;
++    traits.TransferOut(context, out, (*TransVector)[index]);
++}
++template void CPersistContext_TransferableVector<std::pair<CCharString, long> >::TransferOut(CPersistContext&, CCharString&, long);
+diff --git a/rebuild/src/compiled/00/6d/CPersistTraitsCSimVoice_TransferIn_006d41f0.cpp b/rebuild/src/compiled/00/6d/CPersistTraitsCSimVoice_TransferIn_006d41f0.cpp
+index 97bb454a30..de7f8c4f0e 100644
+--- a/rebuild/src/compiled/00/6d/CPersistTraitsCSimVoice_TransferIn_006d41f0.cpp
++++ b/rebuild/src/compiled/00/6d/CPersistTraitsCSimVoice_TransferIn_006d41f0.cpp
+@@ -1,4 +1,5 @@
+-// 006d41f0 N006d41f0::CPersistTraits<Element>::TransferIn (Element is a pair<CCharString,long>-shaped 8B record; catalog CPersistTraits<CSimVoice> is wrong, PDB CSimVoice is 28B)
++// CPersistTraits<std::pair<CCharString,long> >::TransferIn(CPersistContext&, CStringParser&, std::pair<CCharString,long>&) -- text load of a {string, long} pair "(first,second)" (catalog CPersistTraits<CSimVoice> is wrong, PDB CSimVoice is 28B)
++// Name (kit LF10_PERSISTVEC_3, link-first): self respelt to ?TransferIn@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@VCCharString@@J@std@@@Z (Ego_r.pdb 0x00708E10 + FableWin.pdb, as engine/CPersistTraits.h declares it; the caller 0x006D4180 (CPersistContext_TransferableVector<pair<CCharString,long> >::TransferIn) calls it; was the local N006d41f0::CPersistTraits<Element> template with pointer parameters. The row's string models stay local (reinterpret casts at the boundary, as before)). Reference parameters: the same ABI and bytes.
+ // Flags: /O2 /Oy /W3
+ // Leaf: TransferIn
+ // Layout:40e510 ret12 with ECX pointing at local CCharString default proves StringTraits member; CStringParser shared header; parenthesis/comma token literals and output +0/+4 assignments are retail evidence.
+@@ -28,21 +29,20 @@ class CCharString;
+ class CPersistContext;
+ template<class T> struct CPersistTraits;
+ template<> struct CPersistTraits<CCharString> {N006d41f0::CCharString Default;void TransferIn(CPersistContext& context,CStringParser& parser,CCharString& value);};   // 0x0040E510
++namespace std { template <class T1, class T2> struct pair; }
+ namespace N006d41f0 {
+ typedef ::CPersistTraits< ::CCharString> StringTraits;
+-struct SubValue {unsigned int Value;};
+-struct SubTraits {unsigned int Default;void TransferIn(CPersistContext*,Parser*,SubValue*);};
+-struct Element {CCharString first;unsigned int second;};
+-template<class T> struct CPersistTraits { void TransferIn(CPersistContext*,Parser*,T*);};
+-template<class T> void CPersistTraits<T>::TransferIn(CPersistContext* ctx,Parser* parser,T* out) {
+- StringTraits tag;
+- if(!parser->ReadAsString().CompareEqual("(")) return;
+- tag.TransferIn(reinterpret_cast< ::CPersistContext&>(*ctx),*parser,reinterpret_cast< ::CCharString&>(out->first));
+- if(parser->ReadAsString().Equal(",")) {
+-  { long second;CPersistTraitsSLONG::TransferIn(reinterpret_cast< ::CPersistContext&>(*ctx),*parser,second);out->second=second; }
+-  if(parser->ReadAsString().Equal(")")) return;
++struct Element {CCharString first;unsigned int second;};   // the std::pair<CCharString,long> element (8 bytes) as the row's string model sees it
++}
++template<> struct CPersistTraits<std::pair< ::CCharString,long> > {void TransferIn(::CPersistContext& context,CStringParser& parser,std::pair< ::CCharString,long>& value);};
++void CPersistTraits<std::pair< ::CCharString,long> >::TransferIn(::CPersistContext& context,CStringParser& parser,std::pair< ::CCharString,long>& value) {
++ N006d41f0::Parser& p=static_cast<N006d41f0::Parser&>(parser);
++ N006d41f0::Element& out=reinterpret_cast<N006d41f0::Element&>(value);
++ N006d41f0::StringTraits tag;
++ if(!p.ReadAsString().CompareEqual("(")) return;
++ tag.TransferIn(context,p,reinterpret_cast< ::CCharString&>(out.first));
++ if(p.ReadAsString().Equal(",")) {
++  { long second;CPersistTraitsSLONG::TransferIn(context,p,second);out.second=second; }
++  if(p.ReadAsString().Equal(")")) return;
+  }
+ }
+-template void CPersistTraits<Element>::TransferIn(CPersistContext*,Parser*,Element*);
+-
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/6d/CPersistTraitsstdpairCCharStringlong_TransferOut_006d3880.cpp b/rebuild/src/compiled/00/6d/CPersistTraitsstdpairCCharStringlong_TransferOut_006d3880.cpp
+index 7132837be4..f510176ba1 100644
+--- a/rebuild/src/compiled/00/6d/CPersistTraitsstdpairCCharStringlong_TransferOut_006d3880.cpp
++++ b/rebuild/src/compiled/00/6d/CPersistTraitsstdpairCCharStringlong_TransferOut_006d3880.cpp
+@@ -1,4 +1,5 @@
+-// CPersistTraits<std::pair<CCharString,long> >::TransferOut(CPersistContext&, CCharString&, const std::pair<CCharString,long>*) -- text persist write of a {string, long} pair as "(first,second)"
++// CPersistTraits<std::pair<CCharString,long> >::TransferOut(CPersistContext&, CCharString&, std::pair<CCharString,long>&) -- text persist write of a {string, long} pair as "(first,second)"
++// Name (kit LF10_PERSISTVEC_3, link-first): self respelt to ?TransferOut@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAU?$pair@VCCharString@@J@std@@@Z (Ego_r.pdb + FableWin.pdb, as engine/CPersistTraits.h declares it; was QBE with a const pointer value). Reference parameters: the same ABI and bytes.
+ // Leaf: TransferOut
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006D3880, 110 bytes, `__fastcall`, `ret 0Ch`.
+ // Callees: CCharString::operator+=(const char*) @ 0x0099F100 (x3; literals "(" 0x0122E028, "," 0x0122E024, ")" 0x0122E020),
+@@ -57,14 +58,14 @@ template <> struct CPersistTraits<CCharString> {
+ 
+ template <class T1, class T2> struct CPersistTraits<std::pair<T1, T2> > {
+     std::pair<T1, T2> DefaultVal;
+-    void TransferOut(CPersistContext& context, CCharString& out, const std::pair<T1, T2>* value) const
++    void TransferOut(CPersistContext& context, CCharString& out, std::pair<T1, T2>& value)
+     {
+         CPersistTraits<T1> firstTraits;
+         CPersistTraits<T2> secondTraits;
+         out += "(";
+-        firstTraits.TransferOut(context, out, value->first);
++        firstTraits.TransferOut(context, out, value.first);
+         out += ",";
+-        secondTraits.TransferOut(context, out, value->second);
++        secondTraits.TransferOut(context, out, value.second);
+         out += ")";
+     }
+ };
+diff --git a/rebuild/src/compiled/00/74/CPersistContextTransferableVectorCDefIndex_TransferOut_0074cdd0.cpp b/rebuild/src/compiled/00/74/CPersistContextTransferableVectorCDefIndex_TransferOut_0074cdd0.cpp
+index bc25b4f2ba..1feb956a66 100644
+--- a/rebuild/src/compiled/00/74/CPersistContextTransferableVectorCDefIndex_TransferOut_0074cdd0.cpp
++++ b/rebuild/src/compiled/00/74/CPersistContextTransferableVectorCDefIndex_TransferOut_0074cdd0.cpp
+@@ -1,44 +1,34 @@
+-// CPersistContext_TransferableVector<CDefIndex>::TransferOut(CPersistContext*, CCharString*, long) -- writes element `index` of the CDefIndex vector through a default-constructed CPersistTraits<CDefIndex> (0x00A3E180)
+-// Leaf: TransferOut
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0074CDD0, 44 bytes.
+-// Callee: 0x00A3E180 CPersistTraits<CDefIndex>::TransferOut(CPersistContext*, CCharString*, CDefIndex*) (__fastcall).
+-//
+-// Persist WRITE hook (vtable slot 2) of CPersistContext_TransferableVector<CDefIndex> (PDB: { vptr;
+-// vector<CDefIndex>* TransVector; }). A CPersistTraits<CDefIndex> (PDB: { CDefIndex DefaultVal; }, CDefIndex = { long Val; }) lives in the
+-// `push ecx` frame slot; its constructor value-initialises DefaultVal (`mov dword ptr [esp],0`,
+-// scheduled early because the object's address escapes) and the traits writer formats
+-// &TransVector->first[index] (`lea eax,[ecx+edx*4]`). Retail std::vector is three pointers.
+-class CPersistContext;
+-class CStringParser;
+-class CCharString;
+-
+-class CDefIndex { public:
+-    long Val;
+-};
+-
+-template <class T> struct CRetailVector {
+-    T* m_pFirst;
+-    T* m_pLast;
+-    T* m_pEnd;
+-    T& operator[](long index) { return m_pFirst[index]; }
+-};
+-
+-template <class T> struct CPersistTraits {
+-    T DefaultVal;
+-    CPersistTraits() : DefaultVal() {}
+-    void TransferOut(CPersistContext* context, CCharString* out, T* value);   // 0x00A3E180 for CDefIndex
+-};
+-
+-struct CPersistContext_TransferableVector {
+-    virtual long GetCount();
+-    virtual void Resize(long count);
+-    virtual void TransferOut(CPersistContext* context, CCharString* out, long index);
+-    virtual void TransferIn(CPersistContext* context, CStringParser* parser, long index);
+-    CRetailVector<CDefIndex>* TransVector;     // +0x4
+-};
+-
+-void CPersistContext_TransferableVector::TransferOut(CPersistContext* context, CCharString* out, long index)
++// void CPersistContext_TransferableVector<class CDefIndex>::TransferOut(class CPersistContext &, class CCharString &, long) -- writes element `index` of the vector through a CPersistTraits<CDefIndex> (0x00A3E180)
++// Leaf: ?TransferOut@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0074CDD0, 44 bytes, slot 2 of the vftable of CPersistContext_TransferableVector<CDefIndex>.
++// Name evidence: Ego_r.pdb 0x004FE04E + FableWin.pdb 0x01BFF7DB; retail symbol map P1 (vt,cdx). Was the shared stand-in
++//   ?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z (group-1 collision).
++//   Form: the private TransferOut override of engine/CPersistContext_TransferableVector.h, template member definition + explicit instantiation
++//   (as 0x0040F9D0). The traits writer takes a non-const reference for T = CDefIndex (retail symbol map P1 for 0x00A3E180:
++//   ?TransferOut@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCDefIndex@@@Z), the NONCONST opt-in.
++#define FABLE_RETAIL_CPARSEDITEM
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CDEFINDEX_INLINE_DEFAULT_CTOR
++#define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT_NONCONST
++#include "engine/CStringParser.h"
++#include "engine/CPersistContext.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistTraits.h"
++#include "engine/CPersistContext_TransferableVector.h"
++#include "engine/CDefIndex.h"
++template <> void CPersistTraits<CDefIndex>::TransferOut(CPersistContext& context, CCharString& out, CDefIndex& value);   // 0x00A3E180
++template <class T>
++void CPersistContext_TransferableVector<T>::TransferOut(CPersistContext& context, CCharString& out, long index)
+ {
+-    CPersistTraits<CDefIndex> traits;
+-    traits.TransferOut(context, out, &(*TransVector)[index]);
+-}
+\ No newline at end of file
++    CPersistTraits<T> traits;
++    traits.TransferOut(context, out, (*TransVector)[index]);
++}
++template void CPersistContext_TransferableVector<CDefIndex>::TransferOut(CPersistContext&, CCharString&, long);
+diff --git a/rebuild/src/compiled/00/74/CPersistContextTransferableVector_TransferIn_0074cda0.cpp b/rebuild/src/compiled/00/74/CPersistContextTransferableVector_TransferIn_0074cda0.cpp
+index 5db0e3615d..b8e2fef34e 100644
+--- a/rebuild/src/compiled/00/74/CPersistContextTransferableVector_TransferIn_0074cda0.cpp
++++ b/rebuild/src/compiled/00/74/CPersistContextTransferableVector_TransferIn_0074cda0.cpp
+@@ -1,43 +1,32 @@
+-// CPersistContext_TransferableVector::TransferIn(CPersistContext*, CStringParser*, long) -- parses element `index` of the CDefIndex vector through a default-constructed CPersistTraits<CDefIndex> (0x00A3E0D0)
+-// Leaf: TransferIn
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0074CDA0, 44 bytes (+4 int3 padding).
+-// Callee: 0x00A3E0D0 CPersistTraits<CDefIndex>::TransferIn(CPersistContext*, CStringParser*, CDefIndex*) (__fastcall).
+-//
+-// Persist READ hook (vtable slot 3) of CPersistContext_TransferableVector<CDefIndex> (PDB: { vptr;
+-// vector<CDefIndex>* TransVector; }). A CPersistTraits<CDefIndex> (PDB: { CDefIndex DefaultVal; }, CDefIndex = { long Val; }) lives in the
+-// `push ecx` frame slot; its constructor value-initialises DefaultVal (`mov dword ptr [esp],0`,
+-// scheduled early because the object's address escapes) and the traits reader parses into
+-// &TransVector->first[index] (`lea eax,[ecx+edx*4]`). Retail std::vector is three pointers.
+-class CPersistContext;
+-class CStringParser;
+-
+-class CDefIndex { public:
+-    long Val;
+-};
+-
+-template <class T> struct CRetailVector {
+-    T* m_pFirst;
+-    T* m_pLast;
+-    T* m_pEnd;
+-    T& operator[](long index) { return m_pFirst[index]; }
+-};
+-
+-template <class T> struct CPersistTraits {
+-    T DefaultVal;
+-    CPersistTraits() : DefaultVal() {}
+-    void TransferIn(CPersistContext* context, CStringParser* parser, T* value);   // 0x00A3E0D0 for CDefIndex
+-};
+-
+-struct CPersistContext_TransferableVector {
+-    virtual long GetCount();
+-    virtual void Resize(long count);
+-    virtual void TransferOut(CPersistContext* context, class CCharString* out, long index);
+-    virtual void TransferIn(CPersistContext* context, CStringParser* parser, long index);
+-    CRetailVector<CDefIndex>* TransVector;     // +0x4
+-};
+-
+-void CPersistContext_TransferableVector::TransferIn(CPersistContext* context, CStringParser* parser, long index)
++// void CPersistContext_TransferableVector<class CDefIndex>::TransferIn(class CPersistContext &, class CStringParser &, long) -- parses element `index` of the vector through a CPersistTraits<CDefIndex> (0x00A3E0D0)
++// Leaf: ?TransferIn@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0074CDA0, 44 bytes, slot 3 of the vftable of CPersistContext_TransferableVector<CDefIndex>.
++// Name evidence: Ego_r.pdb 0x004FE01F + FableWin.pdb 0x01BFF757; retail symbol map P1 (vt,cdx). Was the shared stand-in
++//   ?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z (group-1 collision).
++//   Form: the private TransferIn override of engine/CPersistContext_TransferableVector.h, template member definition + explicit instantiation
++//   (as 0x00615E10). Callee CPersistTraits<CDefIndex>::TransferIn 0x00A3E0D0.
++#define FABLE_RETAIL_CPARSEDITEM
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CDEFINDEX_INLINE_DEFAULT_CTOR
++#include "engine/CStringParser.h"
++#include "engine/CPersistContext.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistTraits.h"
++#include "engine/CPersistContext_TransferableVector.h"
++#include "engine/CDefIndex.h"
++template <> void CPersistTraits<CDefIndex>::TransferIn(CPersistContext& context, CStringParser& parser, CDefIndex& value);   // 0x00A3E0D0
++template <class T>
++void CPersistContext_TransferableVector<T>::TransferIn(CPersistContext& context, CStringParser& parser, long index)
+ {
+-    CPersistTraits<CDefIndex> traits;
+-    traits.TransferIn(context, parser, &(*TransVector)[index]);
+-}
+\ No newline at end of file
++    CPersistTraits<T> traits;
++    traits.TransferIn(context, parser, (*TransVector)[index]);
++}
++template void CPersistContext_TransferableVector<CDefIndex>::TransferIn(CPersistContext&, CStringParser&, long);
+diff --git a/rebuild/src/compiled/00/a3/CPersistTraitsCDefIndex_TransferIn_00a3e0d0.cpp b/rebuild/src/compiled/00/a3/CPersistTraitsCDefIndex_TransferIn_00a3e0d0.cpp
+index 26ae9e6c16..ab3798dec2 100644
+--- a/rebuild/src/compiled/00/a3/CPersistTraitsCDefIndex_TransferIn_00a3e0d0.cpp
++++ b/rebuild/src/compiled/00/a3/CPersistTraitsCDefIndex_TransferIn_00a3e0d0.cpp
+@@ -1,8 +1,9 @@
+-// CPersistTraits<CDefIndex>::TransferIn(CPersistContext*, CStringParser*, CDefIndex*) -- parse a definition name and store its global index; "" and "NULL" leave the index alone, an unknown name is reported
++// CPersistTraits<CDefIndex>::TransferIn(CPersistContext&, CStringParser&, CDefIndex&) -- parse a definition name and store its global index; "" and "NULL" leave the index alone, an unknown name is reported
++// Name (kit LF10_PERSISTVEC_3, link-first): self respelt to ?TransferIn@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCDefIndex@@@Z (Ego_r.pdb + FableWin.pdb; was pointer parameters). Reference parameters: the same ABI and bytes.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A3E0D0, 168 bytes (+ int3 padding), `ret 0Ch` (__fastcall, the empty traits `this` is unused).
+ // Callees: CCharString::CCharString() @ 0x0099E4B0 (x2), CPersistTraits<CCharString>::TransferIn(CPersistContext&, CStringParser&, CCharString&) @ 0x0040E510,
+ //   CCharString::operator!=(const char*) @ 0x0099E960, CDefinitionManager::GetDefGlobalIndexFromName(const CCharString&)
+-//   @ 0x009AD410 on context->PDefinitionManager (+0), operator+(const char*, const CCharString&) @ 0x0099F690 (__fastcall),
++//   @ 0x009AD410 on context.PDefinitionManager (+0), operator+(const char*, const CCharString&) @ 0x0099F690 (__fastcall),
+ //   CPersistContext::PersistError(const CStringParser&, const CCharString&) @ 0x009BAA90, ~CCharString @ 0x0099EAE0.
+ //   Strings: "" 0x0122D70E, "NULL" 0x012393E4, "Unknown definition symbol " 0x0129D240.
+ // Layout: PDB CDefIndex { long Val; }; CPersistContext +0 PDefinitionManager (as the landed 0x00463334 model); the
+@@ -46,19 +47,19 @@ template<> struct CPersistTraits<CCharString> {
+     void TransferOut(CPersistContext* context, CCharString* out, CCharString* value);       // 0x0040E630
+ };
+ template<> struct CPersistTraits<CDefIndex> {
+-    void TransferIn(CPersistContext* context, CStringParser* parser, CDefIndex* value);
++    void TransferIn(CPersistContext& context, CStringParser& parser, CDefIndex& value);
+ };
+ 
+-void CPersistTraits<CDefIndex>::TransferIn(CPersistContext* context, CStringParser* parser, CDefIndex* value)
++void CPersistTraits<CDefIndex>::TransferIn(CPersistContext& context, CStringParser& parser, CDefIndex& value)
+ {
+     CPersistTraits<CCharString> traits;
+     CCharString name;
+-    traits.TransferIn(*context, *parser, name);
++    traits.TransferIn(context, parser, name);
+     if (name != "" && name != "NULL") {
+-        CDefinitionManager* manager = context->PDefinitionManager;
++        CDefinitionManager* manager = context.PDefinitionManager;
+         long index = manager->GetDefGlobalIndexFromName(name);
+-        value->Val = index;
++        value.Val = index;
+         if (index == 0)
+-            context->PersistError(*parser, "Unknown definition symbol " + name);
++            context.PersistError(parser, "Unknown definition symbol " + name);
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a3/CPersistTraitsCDefIndex_TransferOut_00a3e180.cpp b/rebuild/src/compiled/00/a3/CPersistTraitsCDefIndex_TransferOut_00a3e180.cpp
+index 68f6cc1068..48ca09f592 100644
+--- a/rebuild/src/compiled/00/a3/CPersistTraitsCDefIndex_TransferOut_00a3e180.cpp
++++ b/rebuild/src/compiled/00/a3/CPersistTraitsCDefIndex_TransferOut_00a3e180.cpp
+@@ -1,7 +1,8 @@
+-// CPersistTraits<CDefIndex>::TransferOut(CPersistContext*, CCharString*, const CDefIndex*) -- write the definition's name for a positive index, "NULL" when the name is empty, through the CCharString traits
++// CPersistTraits<CDefIndex>::TransferOut(CPersistContext&, CCharString&, CDefIndex&) -- write the definition's name for a positive index, "NULL" when the name is empty, through the CCharString traits
++// Name (kit LF10_PERSISTVEC_3, link-first): self respelt to ?TransferOut@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCDefIndex@@@Z (Ego_r.pdb + FableWin.pdb; was pointer parameters with a const value). Reference parameters: the same ABI and bytes.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A3E180, 195 bytes, `ret 0Ch` (__fastcall, the empty traits `this` is unused).
+ // Callees: CCharString::CCharString() @ 0x0099E4B0 (x2), CDefinitionManager::GetDefNameFromGlobalIndex(long) @ 0x009ACCC0
+-//   (CDefString by hidden pointer) on context->PDefinitionManager (+0), CDefStringTable::GetString(long) @ 0x009D49B0 on
++//   (CDefString by hidden pointer) on context.PDefinitionManager (+0), CDefStringTable::GetString(long) @ 0x009D49B0 on
+ //   GDefStringTable 0x013CA828, CCharString::operator=(const CCharString&) @ 0x0099EFB0, CBasicString<char>::operator==
+ //   (const char*) @ 0x004115A0 (on the string data), CCharString::operator=(const char*) @ 0x0099EFE0,
+ //   CPersistTraits<CCharString>::TransferOut(CPersistContext&, CCharString&, const CCharString&) @ 0x0040E630, ~CCharString @ 0x0099EAE0. Strings: "" 0x0122D70E,
+@@ -66,18 +67,18 @@ template<> struct CPersistTraits<CCharString> {
+     void TransferOut(CPersistContext& context, CCharString& out, const CCharString& value);   // 0x0040E630
+ };
+ template<> struct CPersistTraits<CDefIndex> {
+-    void TransferOut(CPersistContext* context, CCharString* out, const CDefIndex* value);
++    void TransferOut(CPersistContext& context, CCharString& out, CDefIndex& value);
+ };
+ 
+-void CPersistTraits<CDefIndex>::TransferOut(CPersistContext* context, CCharString* out, const CDefIndex* value)
++void CPersistTraits<CDefIndex>::TransferOut(CPersistContext& context, CCharString& out, CDefIndex& value)
+ {
+     CPersistTraits<CCharString> traits;
+     CCharString name;
+-    if (value->Val > 0) {
+-        CDefinitionManager* manager = context->PDefinitionManager;
+-        name = manager->GetDefNameFromGlobalIndex(value->Val).GetString();
++    if (value.Val > 0) {
++        CDefinitionManager* manager = context.PDefinitionManager;
++        name = manager->GetDefNameFromGlobalIndex(value.Val).GetString();
+     }
+     if (name == "")
+         name = "NULL";
+-    traits.TransferOut(*context, *out, name);
++    traits.TransferOut(context, out, name);
+ }
+\ No newline at end of file
+diff --git a/rebuild/tests/00/57/CPersistTraitsCHeroMarriageInfo_TransferOut_0057f78f_test.cpp b/rebuild/tests/00/57/CPersistTraitsCHeroMarriageInfo_TransferOut_0057f78f_test.cpp
+index 55ce3a68c0..3690e1f033 100644
+--- a/rebuild/tests/00/57/CPersistTraitsCHeroMarriageInfo_TransferOut_0057f78f_test.cpp
++++ b/rebuild/tests/00/57/CPersistTraitsCHeroMarriageInfo_TransferOut_0057f78f_test.cpp
+@@ -8,7 +8,7 @@
+ extern "C" void __cdecl NF420TrapHit(const char* sym) { printf("FAIL unexpected call %s\n", sym); exit(3); }
+ extern "C" char NF420TrapData[4096] = { 0 };
+ // ---- row declarations (copied from the row source; its function definition left out) ----
+-// CPersistTraits<CHeroMarriageInfo>::TransferOut(CPersistContext& context, CCharString& out, const CHeroMarriageInfo* value) const -- text persist write of a marriage record as "(wifeUID,homeUID,state,TRUE|FALSE)"
++// CPersistTraits<CHeroMarriageInfo>::TransferOut(CPersistContext& context, CCharString& out, const CHeroMarriageInfo& value) -- text persist write of a marriage record as "(wifeUID,homeUID,state,TRUE|FALSE)"
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0057F78F, 178 bytes, thiscall `ret 0Ch` (the traits `this` is unused). Called by
+ //   the CHeroMarriageInfo vector's text transfer (0x0057F770 passes element i = begin + 18h*i and a 0x18-byte traits
+ //   local); the binary twin is the landed TransferBinaryOut 0x0057A3CD. Label correction: the catalog
+@@ -72,7 +72,7 @@ template <> struct CPersistTraits<bool> {
+ 
+ template <> struct CPersistTraits<CHeroMarriageInfo> {
+     CHeroMarriageInfo DefaultVal;
+-    void TransferOut(CPersistContext& context, CCharString& out, const CHeroMarriageInfo* value) const;
++    void TransferOut(CPersistContext& context, CCharString& out, const CHeroMarriageInfo& value);   // the row's PDB spelling (kit LF10_PERSISTVEC_3)
+ };
+ 
+ // ---- end of row declarations ----
+@@ -93,10 +93,10 @@ int main()
+     CHeroMarriageInfo info; memset(&info, 0, sizeof(info));
+     info.WifeUID = 12345678901ull; info.MaritalHomeUID = 7; *(long*)info.State = -3; info.GayMarriage = true;
+     CCharString out; out.m_pBlock = (SBlock*)g_out;
+-    traits.TransferOut(ctx, out, &info);
++    traits.TransferOut(ctx, out, info);
+     bool ok = strcmp(g_out, "(12345678901,7,-3,TRUE)") == 0;
+     info.GayMarriage = false; g_out[0] = 0;
+-    traits.TransferOut(ctx, out, &info);
++    traits.TransferOut(ctx, out, info);
+     ok = ok && strcmp(g_out, "(12345678901,7,-3,FALSE)") == 0 && g_ctxOk;
+     if (ok) printf("0057f78f_TEST PASS\n");
+     else printf("FAIL out=%s\n", g_out);
+diff --git a/rebuild/tests/00/6d/CPersistTraitsstdpairCCharStringlong_TransferOut_006d3880_test.cpp b/rebuild/tests/00/6d/CPersistTraitsstdpairCCharStringlong_TransferOut_006d3880_test.cpp
+index bebb2c9726..4fbed610f5 100644
+--- a/rebuild/tests/00/6d/CPersistTraitsstdpairCCharStringlong_TransferOut_006d3880_test.cpp
++++ b/rebuild/tests/00/6d/CPersistTraitsstdpairCCharStringlong_TransferOut_006d3880_test.cpp
+@@ -15,7 +15,7 @@ template <class T> struct CPersistTraits;
+ template <> struct CPersistTraits<CCharString> { CCharString DefaultVal; void TransferOut(CPersistContext& context, CCharString& out, const CCharString& value); };
+ template <class T1, class T2> struct CPersistTraits<std::pair<T1, T2> > {   // the row's member, declared only: the test calls the row's copy
+     std::pair<T1, T2> DefaultVal;
+-    void TransferOut(CPersistContext& context, CCharString& out, const std::pair<T1, T2>* value) const;
++    void TransferOut(CPersistContext& context, CCharString& out, std::pair<T1, T2>& value);   // the row's PDB spelling (kit LF10_PERSISTVEC_3)
+ };
+ static char g_out[256]; static CPersistContext* g_ctx = 0; static int g_ctxOk = 1; static int g_live = 0;
+ CCharString::CCharString() { PStringData = 0; ++g_live; }
+@@ -36,7 +36,7 @@ int main()
+     static char name[] = "HERO"; static double vraw[4]; std::pair<CCharString, long>& v = *(std::pair<CCharString, long>*)vraw;
+     v.first.PStringData = name; v.second = -9;
+     static double oraw[2]; CCharString& out = *(CCharString*)oraw; out.PStringData = g_out;
+-    traits.TransferOut(ctx, out, &v);
++    traits.TransferOut(ctx, out, v);
+     bool ok = strcmp(g_out, "('HERO',-9)") == 0 && g_ctxOk && g_live == 0;
+     if (ok) printf("006d3880_TEST PASS\n");
+     else printf("FAIL out=%s live=%d\n", g_out, g_live);

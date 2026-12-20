@@ -1,0 +1,13 @@
+old_symbol	target
+?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z	0057f754
+?TransferOut@?$CPersistTraits@VCHeroMarriageInfo@@@@QBEXAAVCPersistContext@@AAVCCharString@@PBVCHeroMarriageInfo@@@Z	0057f78f
+?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z	00580159
+?TransferIn@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXPAVCPersistContext@@PAVCStringParser@@PAVCHeroMarriageInfo@@@Z	00580194
+?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z	006d3810
+?TransferOut@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QBEXAAVCPersistContext@@AAVCCharString@@PBU?$pair@VCCharString@@J@std@@@Z	006d3880
+?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z	006d4180
+?TransferIn@?$CPersistTraits@UElement@N006d41f0@@@N006d41f0@@QAEXPAUCPersistContext@2@PAUParser@2@PAUElement@2@@Z	006d41f0
+?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z	0074cda0
+?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z	0074cdd0
+?TransferIn@?$CPersistTraits@VCDefIndex@@@@QAEXPAVCPersistContext@@PAVCStringParser@@PAVCDefIndex@@@Z	00a3e0d0
+?TransferOut@?$CPersistTraits@VCDefIndex@@@@QAEXPAVCPersistContext@@PAVCCharString@@PBVCDefIndex@@@Z	00a3e180

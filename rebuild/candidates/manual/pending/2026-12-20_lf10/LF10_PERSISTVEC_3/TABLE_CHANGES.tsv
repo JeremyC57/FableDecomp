@@ -1,0 +1,21 @@
+action	symbol	target	witness	note
+delete	?Apply@TransferHelper@@QAEXPAVCPersistContext@@PAVCStringParser@@I@Z	00a3e0d0	005cbe9d	respell_batch LF10_PERSISTVEC_3: every binder of this spelling is respelt (005cbe9d)
+delete	?Apply_00a3e180@TransferHelper@@QAEXPAVCPersistContext@@PAVCStringParser@@I@Z	00a3e180	005cbeba	respell_batch LF10_PERSISTVEC_3: every binder of this spelling is respelt (005cbeba)
+delete	?TransferIn@?$CPersistTraits@U?$pair@VCCharString@@J@@@@QAEXPAVCPersistContext@@PAVCStringParser@@PAU?$pair@VCCharString@@J@@@Z	006d41f0	006d4180	respell_batch LF10_PERSISTVEC_3: every binder of this spelling is respelt (006d4180)
+delete	?TransferIn@?$CPersistTraits@VCDefIndex@@@@QAEXPAVCPersistContext@@PAVCStringParser@@PAVCDefIndex@@@Z	00a3e0d0	0074cda0	respell_batch LF10_PERSISTVEC_3: every binder of this spelling is respelt (0074cda0,00a3e0d0)
+delete	?TransferIn@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXPAVCPersistContext@@PAVCStringParser@@PAVCHeroMarriageInfo@@@Z	00580194	00580159	respell_batch LF10_PERSISTVEC_3: every binder of this spelling is respelt (00580159,00580194)
+delete	?TransferOut@?$CPersistTraits@U?$pair@VCCharString@@J@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAU?$pair@VCCharString@@J@@@Z	006d3880	006d3810	respell_batch LF10_PERSISTVEC_3: every binder of this spelling is respelt (006d3810)
+delete	?TransferOut@?$CPersistTraits@VCDefIndex@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAVCDefIndex@@@Z	00a3e180	0074cdd0	respell_batch LF10_PERSISTVEC_3: every binder of this spelling is respelt (0074cdd0)
+delete	?TransferOut@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAVCHeroMarriageInfo@@@Z	0057f78f	0057f754	respell_batch LF10_PERSISTVEC_3: every binder of this spelling is respelt (0057f754)
+add	?TransferOut@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	0057f754	0057f754	respell_batch LF10_PERSISTVEC_3: the PDB spelling, bound by 0057f754
+add	?TransferOut@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCHeroMarriageInfo@@@Z	0057f78f	0057f754	respell_batch LF10_PERSISTVEC_3: the PDB spelling, bound by 0057f754
+add	?TransferIn@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	00580159	00580159	respell_batch LF10_PERSISTVEC_3: the PDB spelling, bound by 00580159
+add	?TransferIn@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCHeroMarriageInfo@@@Z	00580194	00580159	respell_batch LF10_PERSISTVEC_3: the PDB spelling, bound by 00580159
+add	?TransferIn@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCDefIndex@@@Z	00a3e0d0	005cbe9d	respell_batch LF10_PERSISTVEC_3: the PDB spelling, bound by 005cbe9d
+add	?TransferOut@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCDefIndex@@@Z	00a3e180	005cbeba	respell_batch LF10_PERSISTVEC_3: the PDB spelling, bound by 005cbeba
+add	?TransferOut@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	006d3810	006d3810	respell_batch LF10_PERSISTVEC_3: the PDB spelling, bound by 006d3810
+add	?TransferOut@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAU?$pair@VCCharString@@J@std@@@Z	006d3880	006d3810	respell_batch LF10_PERSISTVEC_3: the PDB spelling, bound by 006d3810
+add	?TransferIn@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	006d4180	006d4180	respell_batch LF10_PERSISTVEC_3: the PDB spelling, bound by 006d4180
+add	?TransferIn@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@VCCharString@@J@std@@@Z	006d41f0	006d4180	respell_batch LF10_PERSISTVEC_3: the PDB spelling, bound by 006d4180
+add	?TransferIn@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	0074cda0	0074cda0	respell_batch LF10_PERSISTVEC_3: the PDB spelling, bound by 0074cda0
+add	?TransferOut@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	0074cdd0	0074cdd0	respell_batch LF10_PERSISTVEC_3: the PDB spelling, bound by 0074cdd0
