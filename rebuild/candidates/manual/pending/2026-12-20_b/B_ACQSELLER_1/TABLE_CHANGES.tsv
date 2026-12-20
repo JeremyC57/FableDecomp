@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?AddToCreatureInteraction@CThingCreatureBase@@QAEXABUCCountedPointerCreatureInteraction@@@Z	00662550	0091a9b0	respell_batch B_ACQSELLER_1: every binder of this spelling is respelt (0091a9b0)
+delete	?FindThingsInRoughArea@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_In2DRange@@@@AAV?$list@PAVCThingCreatureBase@@@std@@@Z	0091a750	0091a9b0	respell_batch B_ACQSELLER_1: every binder of this spelling is respelt (0091a9b0)
+add	??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$list@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_In2DRange@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_In2DRange@@@@AAV?$list@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@@Z	0091a750	0091a9b0	respell_batch B_ACQSELLER_1: the PDB spelling, bound by 0091a9b0
+add	?AddToCreatureInteraction@CThingCreatureBase@@QAEXAAV?$CCountedPointer@VCCreatureInteraction@@@@@Z	00662550	0091a9b0	respell_batch B_ACQSELLER_1: the PDB spelling, bound by 0091a9b0

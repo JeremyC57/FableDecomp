@@ -1,0 +1,8 @@
+symbol	home_obj	copy_obj	result
+~_Rb_tree (0x007208E0)	007208e0 kit row	007223d0 kit row	IDENTICAL
+~map (0x00720E80)	00720e80 kit row	007223d0 kit row	IDENTICAL
+_M_erase (0x0071F8F0)	0071f8f0 kit row	007208e0 kit row	IDENTICAL
+_M_erase (0x0071F8F0)	0071f8f0 kit row	00720e80 kit row	IDENTICAL
+~_Rb_tree (0x007208E0)	007208e0 kit row	00720e80 kit row	IDENTICAL
+??_GCTCHeroMorph@@UAEPAXI@Z	007223d0 HEAD	007223d0 kit	IDENTICAL
+??_7CTCHeroMorph@@6B@	007223d0 HEAD	007223d0 kit	IDENTICAL

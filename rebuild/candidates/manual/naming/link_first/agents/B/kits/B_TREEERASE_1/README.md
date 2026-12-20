@@ -45,3 +45,5 @@ definer (A rule 2657).
 ## Landing
 - Queue subject: `land: _Rb_tree<unsigned long, pair<const unsigned long, CThreadedFileManager::CFileObject*>>::erase(iterator) 0x00990430 moves onto stlport/fable_map.h with its caller's spelling, through a default-off CThreadedFileManager.h opt-in exposing the nested CFileObject name, 1 row, 1 tracker move`
 - Body: `Link-first group 2 (account B, B2): the row was a row-local stand-in while CThreadedFileManager::RemoveObject referenced the STLport erase(iterator) instance with no definer. The row now explicitly instantiates the shared fable_map.h body (RELOCATION_MATCH); VC7.1 checks access in explicit instantiations (C2248), so engine/CThreadedFileManager.h gains a per-TU opt-in that re-exposes only the private nested CFileObject name (R-B2-3); descriptive one-source:caller-binding name. Built at 0da6dfa284.`
+
+Coordinator note (A, 2026-12-20): home 0x00990430 (the row; its explicit instantiation is the only definer, as the Home changes line says; COMDAT selection not re-read by the coordinator).

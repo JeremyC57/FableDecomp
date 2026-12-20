@@ -1,0 +1,254 @@
+diff --git a/rebuild/src/compiled/00/71/unattributed_FreeTreeCTreeOwner0071f8f0_0071f8f0.cpp b/rebuild/src/compiled/00/71/unattributed_FreeTreeCTreeOwner0071f8f0_0071f8f0.cpp
+index 14828fb102..ec1b52c47e 100644
+--- a/rebuild/src/compiled/00/71/unattributed_FreeTreeCTreeOwner0071f8f0_0071f8f0.cpp
++++ b/rebuild/src/compiled/00/71/unattributed_FreeTreeCTreeOwner0071f8f0_0071f8f0.cpp
+@@ -1,40 +1,20 @@
+-// CTreeOwner_0071f8f0::FreeTree(SNode*) -- recursive free of a child-linked (+0xc) / sibling-linked (+0x8) node list, CCharString member at +0x10 destroyed first
+-// Naming (naming wave 22, ccs): the string type is the PDB CCharString (was CMember_0099eae0); name-only.
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0071F8F0, oracle length 59 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; push esi ; mov esi,[esp+0Ch] ; test esi,esi ; mov ebx,ecx ; je E ; push edi ; L: mov eax,[esi+0xc] ; push eax ; mov ecx,ebx ; call FreeTree ; mov edi,[esi+0x8] ; lea ecx,[esi+0x10] ; call CCharString::~CCharString ; push esi ; call free ; add esp,4 ; test edi,edi ; mov esi,edi ; jne L ; pop edi ; E: pop esi ; pop ebx ; ret 4
+-// Walks a sibling list: recurses into each node's child list at +0xc, remembers the sibling at
+-// +0x8, destroys the node's CCharString member at +0x10 (destructor @ 0x0099EAE0), frees the
+-// node (free @ 0x00BFEA14) and continues with the sibling. The manifest label
+-// (`LTextTreeWalkThrough::BuildTreeArray`) is propagated; the owner is named descriptively.
+-// One of 12 bodies of this shape.
+-extern "C" void __cdecl free(void* block);
++// std::_Rb_tree<CCharString, pair<const CCharString, pair<long, CDateAndTime> >, ...>::_M_erase(node*) -- STLport 4.6 _tree.c: the recursive node free of
++//   map<CCharString, pair<long, CDateAndTime> > (recurse right, remember left, destroy the value -- the key's CCharString -- free the node 0x00BFEA14, continue left)
++// Leaf: ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0071F8F0; called by ~CTCHeroMorph 0x007223D0 (on this+0x28), the tree's clear() shape 0x00720130 (own this),
++//   its own recursion and the pair 0x007208E0 / 0x00720E80.
++// Identity (LF17, EXTRA_RULES "Tree-dtor pairs over a stand-in _M_erase callee", member-run pair): the map<CCharString, pair<long, CDateAndTime> > tree, fixed by
++//   (1) Ego_r.pdb CTCHeroMorph::CustomToBankIndex, the class's only tree member (Ego_r +60; retail +0x28 after the 12-byte TC base, the 8-byte CCountedPointer,
++//   two 4-byte STLport lists and the 12-byte Tattoos vector), freed through this body by ~CTCHeroMorph; (2) the pair of destructors that call it: 0x00720E80
++//   directly follows ??0?$map<CCharString, pair<long, CDateAndTime> > 0x00720E40 (agree_pdb), and its twin 0x007208E0 sits in the tree's own member run
++//   (next: insert_unique 0x00720960 of the same _Rb_tree, agree_std). The callee itself follows _M_lower_bound 0x0071F890 of the same tree (agree_std).
++//   STLport member name _M_erase; no PDB name set holds this instance's name (descriptive_names line).
++// Was the stand-in ?FreeTree_CTreeOwner_0071f8f0@CTreeOwner_0071f8f0@@QAEXPAUSNode@@@Z over a local node model.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++#include "engine/CDateAndTime.h"
+ 
+-class CCharString { public:
+-    void* m_data;
+-    ~CCharString();                             // 0x0099EAE0
+-};
+-
+-struct SNode {
+-    unsigned char _pad[0x8];
+-    SNode* m_next;                       // +0x8
+-    SNode* m_child;                       // +0xc
+-    CCharString m_name;        // +0x10
+-};
+-
+-struct CTreeOwner_0071f8f0 {
+-    void FreeTree_CTreeOwner_0071f8f0(SNode* node);
+-};
+-
+-void CTreeOwner_0071f8f0::FreeTree_CTreeOwner_0071f8f0(SNode* node)
+-{
+-    while (node) {
+-        FreeTree_CTreeOwner_0071f8f0(node->m_child);
+-        SNode* next = node->m_next;
+-        node->m_name.~CCharString();
+-        free(node);
+-        node = next;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<CCharString, std::pair<CCharString const, std::pair<long, CDateAndTime> >, std::_Select1st<std::pair<CCharString const, std::pair<long, CDateAndTime> > >, std::less<CCharString>, std::allocator<std::pair<CCharString const, std::pair<long, CDateAndTime> > > >::_M_erase(std::_Rb_tree_node<std::pair<CCharString const, std::pair<long, CDateAndTime> > >*);
+diff --git a/rebuild/src/compiled/00/72/CRetailTreeerase0071f8f0_CRetailTreeerase0071f8f0_007208e0.cpp b/rebuild/src/compiled/00/72/CRetailTreeerase0071f8f0_CRetailTreeerase0071f8f0_007208e0.cpp
+index 2e7acebf7c..9d32958f22 100644
+--- a/rebuild/src/compiled/00/72/CRetailTreeerase0071f8f0_CRetailTreeerase0071f8f0_007208e0.cpp
++++ b/rebuild/src/compiled/00/72/CRetailTreeerase0071f8f0_CRetailTreeerase0071f8f0_007208e0.cpp
+@@ -1,33 +1,20 @@
+-// CRetailTree_erase0071f8f0::~CRetailTree_erase0071f8f0() -- std::map/set destructor: erase all nodes through 0x0071F8F0, reset the head, free it
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007208E0, oracle length 66 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
+-// Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
+-// erase @ 0x0071F8F0 (a __fastcall member taking the root, head->parent) frees them, then the
+-// head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
+-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
+-// distinguishes the instantiations, so the class is named by it. One of 108 bodies.
+-extern "C" void __cdecl free(void* block);
++// std::_Rb_tree<CCharString, pair<const CCharString, pair<long, CDateAndTime> >, ...>::~_Rb_tree() -- STLport 4.6 _tree.h destructor: clear() inline
++//   (when the tree holds nodes, _M_erase 0x0071F8F0 on the root, then the header reset and the count zeroed), then the header node freed (free 0x00BFEA14)
++// Leaf: ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x007208E0, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
++// Identity (LF17, member-run form, EXTRA_RULES "Tree-dtor twin placed by the tree's own member run"): the tree type is the callee's,
++//   map<CCharString, pair<long, CDateAndTime> > (see row 0x0071F8F0). Retail holds two bodies over that callee that differ only in their rel32 call
++//   displacements, 0x007208E0 and 0x00720E80: the tree's destructor and the map's. Retail links without identical-COMDAT folding, so both stay.
++// Order: (a) PDB name sets: no ~_Rb_tree instance name; FableWin.pdb / Ego_r.pdb hold ??0 / ??1 / ??A of map<CCharString, pair<long, CDateAndTime> > and no
++//   multimap / set over this tree; (b) $MAP has no name at either address; (c) 0x00720E80 directly follows map::map() 0x00720E40 (agree_pdb), so it is ~map;
++//   this body sits in the tree's own member run: its next neighbour 0x00720960 is insert_unique of the same _Rb_tree instantiation (agree_std; the previous
++//   neighbour 0x00720810 is split_unknown and is no witness). Descriptive-by-library (descriptive_names.tsv line).
++// Was the stand-in ??1CRetailTree_erase0071f8f0@@QAE@XZ over a local node model, shared with 0x00720E80 (group-1 collision).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++#include "engine/CDateAndTime.h"
+ 
+-struct CRetailTree_erase0071f8f0 {
+-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* head;
+-    unsigned long size;
+-    void Erase(node* root);                // 0x0071F8F0
+-    ~CRetailTree_erase0071f8f0();
+-};
+-
+-CRetailTree_erase0071f8f0::~CRetailTree_erase0071f8f0()
+-{
+-    if (size) {
+-        Erase(head->parent);
+-        head->left = head;
+-        head->parent = 0;
+-        head->right = head;
+-        size = 0;
+-    }
+-    if (head)
+-        free(head);
+-}
+\ No newline at end of file
++template std::_Rb_tree<CCharString, std::pair<CCharString const, std::pair<long, CDateAndTime> >, std::_Select1st<std::pair<CCharString const, std::pair<long, CDateAndTime> > >, std::less<CCharString>, std::allocator<std::pair<CCharString const, std::pair<long, CDateAndTime> > > >::~_Rb_tree();
+diff --git a/rebuild/src/compiled/00/72/CRetailTreeerase0071f8f0_CRetailTreeerase0071f8f0_00720e80.cpp b/rebuild/src/compiled/00/72/CRetailTreeerase0071f8f0_CRetailTreeerase0071f8f0_00720e80.cpp
+index a806c1c85a..6be02c7d31 100644
+--- a/rebuild/src/compiled/00/72/CRetailTreeerase0071f8f0_CRetailTreeerase0071f8f0_00720e80.cpp
++++ b/rebuild/src/compiled/00/72/CRetailTreeerase0071f8f0_CRetailTreeerase0071f8f0_00720e80.cpp
+@@ -1,33 +1,23 @@
+-// CRetailTree_erase0071f8f0::~CRetailTree_erase0071f8f0() -- std::map/set destructor: erase all nodes through 0x0071F8F0, reset the head, free it
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00720E80, oracle length 66 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
+-// Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
+-// erase @ 0x0071F8F0 (a __fastcall member taking the root, head->parent) frees them, then the
+-// head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
+-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
+-// distinguishes the instantiations, so the class is named by it. One of 108 bodies.
+-extern "C" void __cdecl free(void* block);
++// std::map<CCharString, pair<long, CDateAndTime> >::~map() -- STLport 4.6 container destructor: the member tree's ~_Rb_tree inline (clear(): _M_erase
++//   0x0071F8F0 on the root when the tree holds nodes, header reset, count zeroed; then the header node freed, free 0x00BFEA14)
++// Leaf: ??1?$map@VCCharString@@U?$pair@JVCDateAndTime@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00720E80, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
++// Identity (LF17): map<CCharString, pair<long, CDateAndTime> > (Ego_r CTCHeroMorph::CustomToBankIndex), whose tree's _M_erase is 0x0071F8F0; the spelling is
++//   in the PDB name sets (one-PDB proven). Twin of 0x007208E0 (the tree destructor). Order: this body directly follows map::map() 0x00720E40 (agree_pdb).
++// Form: STLport's map has no user-declared destructor; the header's existing opt-in declares it and this row supplies the same empty body (the
++//   member tree's destructor does the work), explicitly instantiated so VC7.1 emits the out-of-line copy retail keeps.
++// Was the stand-in ??1CRetailTree_erase0071f8f0@@QAE@XZ over a local node model, shared with 0x007208E0 (group-1 collision).
++#define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++#include "engine/CDateAndTime.h"
+ 
+-struct CRetailTree_erase0071f8f0 {
+-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* head;
+-    unsigned long size;
+-    void Erase(node* root);                // 0x0071F8F0
+-    ~CRetailTree_erase0071f8f0();
+-};
+-
+-CRetailTree_erase0071f8f0::~CRetailTree_erase0071f8f0()
++template <class K, class V, class Compare, class A>
++std::map<K, V, Compare, A>::~map()
+ {
+-    if (size) {
+-        Erase(head->parent);
+-        head->left = head;
+-        head->parent = 0;
+-        head->right = head;
+-        size = 0;
+-    }
+-    if (head)
+-        free(head);
+-}
+\ No newline at end of file
++}
++
++template std::map<CCharString, std::pair<long, CDateAndTime> >::~map();
+diff --git a/rebuild/src/compiled/00/72/CTCHeroMorph_CTCHeroMorph_007223d0.cpp b/rebuild/src/compiled/00/72/CTCHeroMorph_CTCHeroMorph_007223d0.cpp
+index d647ed9daf..16093fc22d 100644
+--- a/rebuild/src/compiled/00/72/CTCHeroMorph_CTCHeroMorph_007223d0.cpp
++++ b/rebuild/src/compiled/00/72/CTCHeroMorph_CTCHeroMorph_007223d0.cpp
+@@ -4,15 +4,28 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007223D0, length 204 bytes. Called only by the deleting destructor 0x007223B0
+ // (slot 0 of CTCHeroMorph's vtable 0x01265CF4); the catalog label "CPatchTesselationEdgeStrip::~CPatchTesselationEdgeStrip"
+ // is propagated.
+-// Callees: the map<CCharString, pair<long, CDateAndTime>> erase @ 0x0071F8F0 (landed CRetailTree_erase0071f8f0), the 4-byte
++// Callees: the map<CCharString, pair<long, CDateAndTime> > tree's STLport _M_erase @ 0x0071F8F0 (out of line), the 4-byte
+ //          element range destructor @ 0x005B26E9 (__fastcall first/last + allocator; landed under the name
+ //          _Destroy_range_CFlash, kept here so the address has one symbol -- the Tattoos elements are CDefPointers), the list
+ //          clear @ 0x004B8050 (landed CRetailList_004b8050::clear_CRetailList_004b8050, x2), free @ 0x00BFEA14 (x4),
+ //          operator delete @ 0x00BFE9BC (the count block), CTCBase::~CTCBase @ 0x00686830.
+ // Layout: Ego_r.pdb CTCHeroMorph at retail offsets: PMeshMorphSet +0x0c (CCountedPointer), ParticleEmitters +0x14 and
+-// IdleParticleEmitters +0x18 (one-word STLport lists), Tattoos +0x1c (12-byte vector), CustomToBaseTattooMap +0x28.
++// IdleParticleEmitters +0x18 (one-word STLport lists), Tattoos +0x1c (12-byte vector), CustomToBankIndex +0x28 (Ego_r +60, map<CCharString, pair<long, CDateAndTime> >; was the
++// made-up member name CustomToBaseTattooMap over a row-local tree model).
+ // Shape: members die in reverse order with every container destructor inline (the zero kept in ebx); the counted pointer's
+ // destructor releases the count block (destroy member-function pointer, then delete) and nulls both words.
++// The map member is the shared STLport map (stlport/fable_map.h over fable_string.h's CCharString and engine/CDateAndTime.h; LF18,
++//   kit LF17_RTREECALLEE_3): its implicit destructor inlines ~_Rb_tree (clear(): _M_erase on the root when the tree holds nodes, header
++//   reset, count zeroed) and the header-node free; _M_erase stays a call to the home 0x0071F8F0. The existing opt-in
++//   FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves _M_erase declared only, so this unit references the home instead of emitting its own
++//   copy (and the CCharString / pair destructor copies that copy would pull in); the leaf grades the same either way. The ~_Rb_tree / ~map
++//   pick-any copies this unit still emits are identical to their homes 0x007208E0 / 0x00720E80.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++#include "engine/CDateAndTime.h"
+ extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
+ void __cdecl operator delete(void* block);                  // 0x00BFE9BC
+ 
+@@ -61,26 +74,6 @@ struct CThingBaseDefPointerVector {                         // vector<CDefPointe
+     }
+ };
+ 
+-struct CRetailTree_erase0071f8f0 {                          // map<CCharString, pair<long, CDateAndTime>>
+-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* head;
+-    unsigned long size;
+-    unsigned long _comp;
+-    void Erase(node* root);                                 // 0x0071F8F0
+-    ~CRetailTree_erase0071f8f0()
+-    {
+-        if (size) {
+-            Erase(head->parent);
+-            head->left = head;
+-            head->parent = 0;
+-            head->right = head;
+-            size = 0;
+-        }
+-        if (head)
+-            free(head);
+-    }
+-};
+-
+ struct CMeshMorphSet;
+ 
+ class CTCHeroMorph : public CTCBase { public:                             // vtable 0x01265CF4
+@@ -88,7 +81,7 @@ class CTCHeroMorph : public CTCBase { public:                             // vta
+     CRetailList_004b8050       ParticleEmitters;            // +0x14
+     CRetailList_004b8050       IdleParticleEmitters;        // +0x18
+     CThingBaseDefPointerVector Tattoos;                     // +0x1c
+-    CRetailTree_erase0071f8f0  CustomToBaseTattooMap;       // +0x28
++    std::map<CCharString, std::pair<long, CDateAndTime> > CustomToBankIndex;   // +0x28
+     long  FrameTattoosChanged;                              // +0x34
+     long  FrameHeroBecameIdle;                              // +0x38
+     bool  IdleParticlesAdded;                               // +0x3c

@@ -1,0 +1,4 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/91/CAIStateGroupWorkBase_AcquireSeller_0091a9b0.cpp	67f3dab8d5a708ffdf7b68abdb7b1baa581ae861	99	stage/rebuild/src/compiled/00/91/CAIStateGroupWorkBase_AcquireSeller_0091a9b0.cpp	replace	48ddd4e2df1bf1e1bfcae3c0e53bb500819356cc
+rebuild/include/engine/CThingCreatureBase.h	11bc34d93ed2b4365995ff37727f7ad8e6a1bd20	940	stage/rebuild/include/engine/CThingCreatureBase.h	replace	7b489a865c08b0e81901548053ed8b46cac5e067
+rebuild/include/engine/GFRandom.h	8d2fc6031efb3e92b6451439c8571448773f4bd8	45	stage/rebuild/include/engine/GFRandom.h	replace	60e86b037e72cc372a381cfc032fa357a8c7b5cf

@@ -1,0 +1,3 @@
+old	new	address	note
+?AllocateMemoryFromExistingChunks@CMemoryAllocatorVariableSize@@QAEPAUSVarChunk_00a64c10@@J@Z	?GetTreeAreaWithSizeGreaterThanOrEqualTo@CMemoryAllocatorVariableSize@@IBEPAVCMemoryArea@1@J@Z	00a64c10	the self (respell_batch)
+?GetTreeAreaWithSizeGreaterThanOrEqualTo@CMemoryAllocatorVariableSize@@IBEPAVCMemoryArea@1@J@Z	?GetTreeAreaWithSizeGreaterThanOrEqualTo@CMemoryAllocatorVariableSize@@IBEPAVCMemoryArea@1@J@Z	00a659c0	a definition inside the object with no retail target (HAND, map only) (respell_batch)
