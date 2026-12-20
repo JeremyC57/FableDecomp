@@ -653,3 +653,83 @@ Trial: 0x00C098C0 as `template PKCTRKeyedList<CListItem, unsigned long, &CListIt
   ("gain a spelling outside EXPECTED_MOVES"); an EXPECTED_MOVES line with no move reads MISSING. (4) The gate leaves wt_cx1 dirty (kit applied);
   clean with git checkout/clean before fetch+checkout.
 - No background job of mine is running.
+
+## CX1h (Opus, eighth producer) took over 2026-12-20 ~12:3x
+- Census FINAL_OK at c6de225b61 (main). wt_cx1 synced to 1a0afc28ba. CODAFILT_1 queued (a87206e72d), not landed: CX1.txt keeps its 10.
+- New tools: tools/curbind.py ADDR... (binders from census entries whose sha1 = current row source in $W; STALE flagged);
+  tools/cvtypes.py LIB CLASS... (CodeView /Z7 class layouts from a static lib's .debug$T; parses ST and non-ST leaves).
+- Recount (current-sha): 00c3c5f0 <- 00c43e20 (?Release@CSoundBuffer), 00c43ec0 00c44170 00c44270 00c443d0 (?Release@CReferenceLease);
+  00c3c5d0 <- 00c43e20 00c44460 (?AddRef@CSoundBuffer); 00c436c0 <- 00c437c0 00c43810 00c43e20 (?Reset@CAudioObject), 00c43ec0 00c44170
+  (?Cleanup@CMarkedBufferOwner); 00c4d070 <- 00c43570 00c436c0 00c43b30 00c43e20 (?Release@CVoiceManager), 00c43ec0 00c44170
+  (?Release@CResourceManager); 00c44170 <- 00c3cf40 (?Release@CCodaSource).
+- DecRefCount three checks DISAGREE -> ruling request sent to main (options A/B/C, recommended A):
+  SDK: CCodaRefCounter 4-byte non-polymorphic 2nd base of CSalBufferBase (+0xC release), body reads [ecx], callers lea +0xC.
+  Retail: 00c3c5d0/00c3c5f0 read [ecx+0xC], callers pass the bare buffer; ctor chain 00c3c670 (vt 012b4f84) -> 00c3c3b0 (vt 012b4f74) ->
+  00c3c590 (??0CCodaObject 00c4cf20, vt 012b5860 [00c3c600 ??_G, 00c3c5b0 ret], +0xC=0); dtor 00c3c5c0 -> ~CCodaObject 00c4cf40.
+  Landed CSalBuffer.h: SDK shape (CCodaRefCounter 2nd base). (A) = opt-in CCodaRefCounter : CCodaObject in CSalBuffer.h.
+- ?CODA@@3VCCodaContext@@A binds at 0x0143BB58 (landed 00c35e30 / 00c33690; SDK IncRefCount reloc = retail mov ecx,0x143bb58).
+- 12:5x CX1_CODAREF_1 GATES_PASS (a53b58885f; regated with LEFT_ADD for 00c43e20), reported; main queued it. 7 rows, 0 moves, 2 cleared
+  (?Release@CReferenceLease, ?g_errSink), LEFT (b) 00c43e20 x2. In-flight: its 7 addresses (prune when landed).
+- Rulings: order CODAREF -> CODALIST (a) -> CODALIST (b) -> CODAVOICE (ReleaseVoice + DecPlayingVoices 0x00C3EB00) -> CODASNP -> CODAREL.
+  The leafeq data-addend extension landed (EXTRA_RULES "Data relocation with a changed addend"; kit file DATA_ADDEND.tsv old<TAB>new):
+  0x0143BB5C may be spelt CODA.m_pSal (?CODA@@3VCCodaContext@@A +4) in kits 2-4; cite the CODA binding evidence (landed 00c35e30 / 00c33690).
+- SDK facts: SetNotPlaying +0x57 = CSalVoice::Stop(0) slot 19 (SDK) v 11 (retail order, CSalVoice.h RETAIL_SLOT_ORDER); DecPlayingVoices
+  0x00C3EB00 = SDK SalPlatform.obj body with voice slot shift only; ReleaseVoice 0x00C4D070 = SDK SalContext.obj + an IsCreated early exit;
+  00c3cde0 = SDK Global.obj CodaReleaseBuffer (CODA_Buffers 0x0143BC00; Release slot 1); 00c3d610 / 00c3d660 / 00c3d6a0 = CCodaContext::
+  ReleaseSource / ReleaseListener / ReleaseEnvironment (structure). All 10 CCodaObjectList / CCodaObject list primitives (0x00C3C8C0..0x00C3CA50,
+  0x00C4CED0 Insert, 0x00C4CEF0 Remove) are SDK ObjectList.obj / Object.obj byte-identical.
+- CODALIST (a) plan: 10 selves + binders whose spellings equal the old selves (00c4d240, 00c3dde0, 00c3d610, 00c4d1f0 retyped; 00c3caa0 and
+  00c4d070 LEFT: +3 names) -> cleared 6 (Add/CreateStatic/GetFree/RemoveFree@CCodaObjectList, GetFree/PushActive@CNodePool PAV) net -3.
+- 13:0x CX1_CODALISTHDR_1 (header-only, hand-assembled in $S/codex_review/kits/CX1_CODALISTHDR_1 from CODALIST_1's hdr.patch) GATES_PASS
+  5320e9a488 (4b 9321 includers 0 differ), reported. Gate it by hand: write kitwork/<KIT>/BASE first, then gate_slot gd_gate.sh <KIT>, then
+  scrub the gate log into logs/land_check.log and fix "Gated at" in README.
+- CX1_CODALIST_1 (kits/CX1_CODALIST_1: KIT/HAND.in/DESCRIPTIVE_ADD/LEFT_ADD/META/hdr.patch, src/ 13 rows) is ready: rebuild with
+  `bash tools/bg.sh CX1_CODALIST_1` once CODALISTHDR_1 is at tip; FIRST drop hdr.patch (move aside) since the headers land with HDR_1.
+  All rows try MATCH/RELOCATION_MATCH (00c3dde0 needs trye /EHsc); 13 HEAD tests PASS against the new objects. Net 0 (6 cleared, 6 LEFT).
+- CODAVOICE_1 plan: 0x00C4D070 ReleaseVoice + 0x00C3EB00 DecPlayingVoices + 0x00C4D240 AllocateVoice (SDK private, fork) onto
+  engine/CSalPlatform.h CSalContext / CSalPlatform; binder 0x00C43EC0 retyped (CODA.m_pSal + DATA_ADDEND); CAudioObject-model binders
+  (00c43570 00c43b30 00c43890 00c43980 00c43e20) LEFT (b); 00c436c0 / 00c44170 = kits 3 / 4. Retires 5 CNodePool spellings from CODALIST.
+- In-flight CX1.txt: CODAFILT_1's 10 (landed? main has not said), CODAREF_1's 7 (queued), CODALIST_1's 13.
+
+## CX1h resume point (2026-12-20 ~13:2x, context getting full)
+- Passed + reported: CX1_CODAREF_1 (queued by main), CX1_CODALISTHDR_1 (header-only; queued by main). CODAFILT_1 is still QUEUED per main
+  (not confirmed landed); prune its 10 from CX1.txt only when main says so.
+- In-flight CX1.txt: CODAFILT_1 10, CODAREF_1 7 (00c3c5f0 00c3c5d0 00c43ec0 00c44170 00c44270 00c443d0 00c44460), CODALIST_1 13
+  (00c4ced0 00c4cef0 00c3c8c0 00c3c930 00c3c9a0 00c3c9b0 00c3c9e0 00c3ca00 00c3ca30 00c3ca50 00c3d610 00c3dde0 00c4d1f0). Prune each set when
+  main says it landed.
+- NEXT 1: CX1_CODALIST_1 once CODALISTHDR_1 is at tip (hdr.patch already moved aside to hdr.patch.landed_in_CODALISTHDR_1; META header updated),
+  clean+sync wt_cx1, `setsid nohup bash tools/bg.sh CX1_CODALIST_1 > kits/codalist_b2.out &`. Expect net 0 (6 cleared / 6 LEFT, ruled OK).
+  If build_only's MOVE_ACCEPTED adds a wrong move for 00c3ca50 (descriptive `replace`), drop it from EXPECTED_MOVES (CX1g gotcha).
+- NEXT 2: CX1_CODAVOICE_1 (scope approved by main: ReleaseVoice 0x00C4D070 + DecPlayingVoices 0x00C3EB00 + AllocateVoice 0x00C4D240;
+  descriptive lines; CAudioObject-model binders 00c43570 00c43b30 00c43890 00c43980 00c43e20 LEFT (b); 0x00C43EC0 retyped with CODA.m_pSal
+  via DATA_ADDEND.tsv citing the CODA binding at 0x0143BB58 (landed 00c35e30 / 00c33690); README gives the net across CODALIST + CODAVOICE).
+  Done so far (kits/CX1_CODAVOICE_1): src/00c4d070.cpp (RELOCATION_MATCH) and src/00c3eb00.cpp (MATCH) against proot_c (see proot_c/TIP; it was rebuilt and no longer carries CODAREF_1's CSalBuffer.h opt-in) +
+  CODALIST hdr.patch + hdr.patch.after_CODALISTHDR (CCodaContext.h FABLE_RETAIL_CCODAOBJECTLIST_EQ inline operator==, CSalPlatform.h
+  FABLE_RETAIL_CSALCONTEXT_VOICES: CSalContext::ReleaseVoice, CSalPlatform::DecPlayingVoices). The rows need full comment headers (copy
+  the style of CODAREF_1 rows) before the build. 0x00C4D070 has thin/include rows? check with git grep before building (the CODALIST lesson:
+  an include row of an edited parent forces a header-only precursor kit when the parent needs new header opt-ins).
+  Open: AllocateVoice 0x00C4D240 = SDK private ?AllocateVoice@CSalContext@@AAEHPBVCCodaSource@@AAVCCodaObjectList@@AAH2W4SAL_VOICETYPE@@
+  PAPAVCSalVoice@@@Z (SAL_VOICETYPE HW2DVOICE 0 / HW3DVOICE 1 / SW2DVOICE 2 / SW3DVOICE 3, CodeView). Its factory calls are CSalContext vftable
+  0x012B5B80 slots 4..7 (Create Hw2D / Hw3D / Sw2D / Sw3D Voice). Declaring them needs slots 1..3: slot 1 0x00C3E320 `ret 4` = SDK
+  ReleaseBufferStream(CSalBuffer*); slot 2 0x00C3E330 `jmp 0x00C4D440` = NOT in SDK 2.10 (Fable fork; name unknown -> ruling needed);
+  slot 3 0x00C4D1F0 = ?Release@CSalContext@@MAEXXZ (SDK 66 bytes; landed CAudioPlatform::Shutdown). Ask main before declaring slot 2.
+  0x00C4D440 / 0x00C4D4B0 (binders of 0x00C4D240) look like SDK AllocateHw2DVoice / AllocateHw3DVoice (check sizes 110 / 112).
+- THEN: CODASNP_1 (SetNotPlaying 0x00C436C0: SDK text on CCodaSource.h with retail CSalVoice slot order; CODA.m_pSal->DecPlayingVoices /
+  ReleaseVoice via DATA_ADDEND), CODAREL_1 (Release 0x00C44170; closes CODASRC_1 LEFT slot 4), then the open list (w/open_nonlib.tsv).
+- Later kits noted: X-rows of CCodaRefCounter (0x00C3C590 ctor, 0x00C3C5C0 dtor, 0x00C3C600 ??_G, 0x00C3C5B0 Release slot; ??_G matches only
+  when ~X is defined outside the vftable unit); CCodaObjectList dtor 0x00C3CAA0 (15 binders bind ??1CNodePool); CSalContext::Release 0x00C4D1F0;
+  CodaReleaseBuffer 0x00C3CDE0 (SDK Global.obj, 1 slot-shift diff); CCodaContext::ReleaseSource / ReleaseListener / ReleaseEnvironment
+  (0x00C3D610 / 0x00C3D660 / 0x00C3D6A0, SDK structure, native-fork bytes).
+- Tools added by CX1h: tools/curbind.py (current-sha binders), tools/cvtypes.py (CodeView class/enum layouts from a /Z7 lib), w/coda/sdkdis.py
+  (SDK COMDAT disassembly with retail diff marks). No background job of mine is running.
+- Checked: no include/thin rows include 0x00C4D070 / 0x00C3EB00 / 0x00C4D240 sources (git grep), so CODAVOICE_1 needs no header-only precursor beyond CODALISTHDR_1 if its own opt-ins are add-only (4b will tell).
+- Corrections (advisor): CODALIST_1 thin rows 0x00C33100 / 0x01215040 include 0x00C3DDE0's source; added to CX1.txt; at the build check OPTION_S /
+  include_gate read them as carried, else list them as owner rows (CODASRC_1 form); expect $T renumbering in funclet objects (CODAQ_1 lesson).
+  Update META "header" of CODALIST_1: the opt-ins land with CODALISTHDR_1, the kit itself changes no header.
+  CODALIST_1 keeps static_cast downcasts of GetFree() in 0x00C3DDE0 / (00c4d240 is LEFT); landed 0x00C3DA60 / 0x00C3DB80 take GetFree() into a
+  CCodaObject* and convert later: told main.
+  CODAVOICE_1 builds at a HEAD holding CODAREF_1 AND CODALIST_1 (0x00C43EC0 shared with CODAREF_1). CX1.txt now also lists 00c4d070 00c3eb00 00c4d240.
+  Verify FABLE_RETAIL_CCODAOBJECTLIST_EQ's operator== against SDK SalContext.obj ??8CCodaObjectList (33 bytes) and the implicit ??4 before
+  building; read EXTRA_RULES "Data relocation with a changed addend"; try CCodaContext::GetSal() (PASS22_CCODA3D_CREATE) for CODA.m_pSal.
+- NAME_FIXES.tsv: 14 CX1h lines appended (LEFT binders and proven-wrong landed names of the GameCODA family).
+- Sent main (13:3x): AllocateVoice slot-2 ruling request (recommended (b): split to CX1_CODAALLOC_1; CODAVOICE_1 = ReleaseVoice + DecPlayingVoices + 0x00C43EC0 binder) and the CODALIST_1 static_cast disclosure. Await answer.

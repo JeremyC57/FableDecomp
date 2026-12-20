@@ -1,0 +1,632 @@
+diff --git a/rebuild/src/compiled/00/9a/CTCCarryable_OnKill_009aace0.cpp b/rebuild/src/compiled/00/9a/CTCCarryable_OnKill_009aace0.cpp
+index 660bf71e74..9c984dcf66 100644
+--- a/rebuild/src/compiled/00/9a/CTCCarryable_OnKill_009aace0.cpp
++++ b/rebuild/src/compiled/00/9a/CTCCarryable_OnKill_009aace0.cpp
+@@ -1,37 +1,17 @@
+-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
+-// Leaf: OnKill
+-// __fastcall, void, modeled as __fastcall(this in ecx).
+-//
+-// Retail idiom:
+-//   esi = this
+-//   if (this->m4 != 0) {
+-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
+-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
+-//       this->m0->f4 = 0;
+-//       this->m0->fc = this->m0;
+-//       this->m4 = 0;
+-//   }
++// std::map<CCharString, CCharString>::clear() -- STLport 4.6 _map.h `_M_t.clear()` with the tree clear expanded: when the tree holds nodes,
++//   _M_erase 0x009AA830 on the root, then the header reset and the count zeroed
++// Leaf: ?clear@?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009AACE0, 51-byte shape, speed TU.
++// Identity (B1, B_RTREECLEAR_2): the tree is the proven callee's: 0x009AA830 is STLport _M_erase of map<CCharString, CCharString>
++//   (CBankFileManager::BankAliasMap / CConsole::StringBindingMap, Ego_r.pdb). Retail holds two byte-identical clear bodies over that callee,
++//   0x009AACE0 and 0x009EF320 (no identical-code folding).
++// Which: the binding table already binds this address as ?clear@?$map@VCCharString@@V1@... (the landed caller 0x00D7C470,
++//   CV_BordelloScript::PlayCutscene, calls the map's clear COMDAT out of line: FABLE_RETAIL_STLP_MAP_CLEAR_DECL_ONLY), so this body is the
++//   container's clear and its twin 0x009EF320 the tree's own (the 0x006DC970 / 0x004E7720 precedent). Descriptive-by-library spelling.
++// Was the stand-in ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z (a group-1 collision with 37 other bodies of this shape).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_MAP
++#include "fable_string.h"
++#include "stlport/fable_map.h"
+ 
+-struct CTCCarryableNode {
+-    void*        f0;   /* +0x0 */
+-    unsigned int f4;   /* +0x4 */
+-    void*        f8;   /* +0x8 */
+-    void*        fc;   /* +0xc */
+-};
+-
+-class CTCCarryable { public:
+-    CTCCarryableNode* m0;   /* +0x0 */
+-    unsigned int      ParentThing;   /* +0x4 */
+-    void Detach_009aa830(unsigned int a);   /* masked __fastcall callee */
+-};
+-
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->ParentThing != 0) {
+-        self->Detach_009aa830(self->m0->f4);
+-        self->m0->f8 = self->m0;
+-        self->m0->f4 = 0;
+-        self->m0->fc = self->m0;
+-        self->ParentThing = 0;
+-    }
+-}
+\ No newline at end of file
++template void std::map<CCharString, CCharString>::clear();
+diff --git a/rebuild/src/compiled/00/9c/CTCCarryable_OnKill_009c2270.cpp b/rebuild/src/compiled/00/9c/CTCCarryable_OnKill_009c2270.cpp
+index f19fab7abf..78c89e01e1 100644
+--- a/rebuild/src/compiled/00/9c/CTCCarryable_OnKill_009c2270.cpp
++++ b/rebuild/src/compiled/00/9c/CTCCarryable_OnKill_009c2270.cpp
+@@ -1,37 +1,15 @@
+-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
+-// Leaf: OnKill
+-// __fastcall, void, modeled as __fastcall(this in ecx).
+-//
+-// Retail idiom:
+-//   esi = this
+-//   if (this->m4 != 0) {
+-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
+-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
+-//       this->m0->f4 = 0;
+-//       this->m0->fc = this->m0;
+-//       this->m4 = 0;
+-//   }
++// std::_Rb_tree<...>::clear() of the set<CDisplayModeDesc> tree -- STLport 4.6 _tree.h clear(): when the tree holds nodes, _M_erase 0x009C1DC0 on the root
++//   (header->parent), then the header's left / parent / right reset (re-read per store) and the count zeroed
++// Leaf: ?clear@?$_Rb_tree@VCDisplayModeDesc@@V1@U?$_Identity@VCDisplayModeDesc@@@std@@U?$less@VCDisplayModeDesc@@@3@V?$allocator@VCDisplayModeDesc@@@3@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009C2270, 51-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
++// Identity (B1, B_RTREECLEAR_1): the tree type is the proven callee's: 0x009C1DC0 is STLport _M_erase of set<CDisplayModeDesc> (the display-mode set of CDisplayManager::EnumerateDisplayModes 0x009C02D0, Ego_r.pdb; see that
++//   row). This is the only out-of-line clear body over that callee in Fable.exe, so it is the tree's own clear (the landed precedent
++//   0x004CFF70 / 0x004E7720 rule: one copy is _Rb_tree::clear; a second copy over the same tree is the container's inline clear, 0x006DC970).
++//   Descriptive-by-library (STLport 4.6 spelling; the PDB name sets hold no STL instance names).
++// Was the stand-in ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z (a __fastcall free function on a local model calling ?Detach_009c1dc0@CTCCarryable),
++//   a group-1 collision with 37 other bodies of this shape.
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++#include "engine/CDisplayModeDesc.h"
+ 
+-struct CTCCarryableNode {
+-    void*        f0;   /* +0x0 */
+-    unsigned int f4;   /* +0x4 */
+-    void*        f8;   /* +0x8 */
+-    void*        fc;   /* +0xc */
+-};
+-
+-class CTCCarryable { public:
+-    CTCCarryableNode* m0;   /* +0x0 */
+-    unsigned int      ParentThing;   /* +0x4 */
+-    void Detach_009c1dc0(unsigned int a);   /* masked __fastcall callee */
+-};
+-
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->ParentThing != 0) {
+-        self->Detach_009c1dc0(self->m0->f4);
+-        self->m0->f8 = self->m0;
+-        self->m0->f4 = 0;
+-        self->m0->fc = self->m0;
+-        self->ParentThing = 0;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<CDisplayModeDesc, CDisplayModeDesc, std::_Identity<CDisplayModeDesc>, std::less<CDisplayModeDesc>, std::allocator<CDisplayModeDesc> >::clear();
+diff --git a/rebuild/src/compiled/00/9e/CTCCarryable_OnKill_009ef320.cpp b/rebuild/src/compiled/00/9e/CTCCarryable_OnKill_009ef320.cpp
+index 660bf71e74..157ea8ffc4 100644
+--- a/rebuild/src/compiled/00/9e/CTCCarryable_OnKill_009ef320.cpp
++++ b/rebuild/src/compiled/00/9e/CTCCarryable_OnKill_009ef320.cpp
+@@ -1,37 +1,16 @@
+-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
+-// Leaf: OnKill
+-// __fastcall, void, modeled as __fastcall(this in ecx).
+-//
+-// Retail idiom:
+-//   esi = this
+-//   if (this->m4 != 0) {
+-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
+-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
+-//       this->m0->f4 = 0;
+-//       this->m0->fc = this->m0;
+-//       this->m4 = 0;
+-//   }
++// std::_Rb_tree<CCharString, pair<CCharString const, CCharString>, ...>::clear() -- STLport 4.6 _tree.h clear(): when the tree holds nodes,
++//   _M_erase 0x009AA830 on the root, then the header reset and the count zeroed
++// Leaf: ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V1@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V1@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009EF320, 51-byte shape, speed TU.
++// Identity (B1, B_RTREECLEAR_2): the tree is the proven callee's: 0x009AA830 is STLport _M_erase of map<CCharString, CCharString>
++//   (CBankFileManager::BankAliasMap / CConsole::StringBindingMap, Ego_r.pdb). Retail holds two byte-identical clear bodies over that callee,
++//   0x009AACE0 and 0x009EF320 (no identical-code folding).
++// Which: the twin 0x009AACE0 is bound as the map's clear (landed caller 0x00D7C470), so this one is the tree's own clear (the
++//   0x006DC970 / 0x004E7720 precedent). Descriptive-by-library spelling.
++// Was the stand-in ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z (a group-1 collision with 37 other bodies of this shape).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_MAP
++#include "fable_string.h"
++#include "stlport/fable_map.h"
+ 
+-struct CTCCarryableNode {
+-    void*        f0;   /* +0x0 */
+-    unsigned int f4;   /* +0x4 */
+-    void*        f8;   /* +0x8 */
+-    void*        fc;   /* +0xc */
+-};
+-
+-class CTCCarryable { public:
+-    CTCCarryableNode* m0;   /* +0x0 */
+-    unsigned int      ParentThing;   /* +0x4 */
+-    void Detach_009aa830(unsigned int a);   /* masked __fastcall callee */
+-};
+-
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->ParentThing != 0) {
+-        self->Detach_009aa830(self->m0->f4);
+-        self->m0->f8 = self->m0;
+-        self->m0->f4 = 0;
+-        self->m0->fc = self->m0;
+-        self->ParentThing = 0;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<CCharString, std::pair<CCharString const, CCharString>, std::_Select1st<std::pair<CCharString const, CCharString> >, std::less<CCharString>, std::allocator<std::pair<CCharString const, CCharString> > >::clear();
+diff --git a/rebuild/src/compiled/00/9f/CTCCarryable_OnKill_009f0f30.cpp b/rebuild/src/compiled/00/9f/CTCCarryable_OnKill_009f0f30.cpp
+index 38d711ef87..cd516b907f 100644
+--- a/rebuild/src/compiled/00/9f/CTCCarryable_OnKill_009f0f30.cpp
++++ b/rebuild/src/compiled/00/9f/CTCCarryable_OnKill_009f0f30.cpp
+@@ -1,37 +1,16 @@
+-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
+-// Leaf: OnKill
+-// __fastcall, void, modeled as __fastcall(this in ecx).
+-//
+-// Retail idiom:
+-//   esi = this
+-//   if (this->m4 != 0) {
+-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
+-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
+-//       this->m0->f4 = 0;
+-//       this->m0->fc = this->m0;
+-//       this->m4 = 0;
+-//   }
++// std::_Rb_tree<...>::clear() of the map<unsigned long, CCodeSectionManager::CSectionDesc> tree -- STLport 4.6 _tree.h clear(): when the tree holds nodes, _M_erase 0x009F0D40 on the root
++//   (header->parent), then the header's left / parent / right reset (re-read per store) and the count zeroed
++// Leaf: ?clear@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009F0F30, 51-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
++// Identity (B1, B_RTREECLEAR_1): the tree type is the proven callee's: 0x009F0D40 is STLport _M_erase of map<unsigned long, CCodeSectionManager::CSectionDesc> (CCodeSectionManager::SectionDesc, Ego_r.pdb; see that
++//   row). This is the only out-of-line clear body over that callee in Fable.exe, so it is the tree's own clear (the landed precedent
++//   0x004CFF70 / 0x004E7720 rule: one copy is _Rb_tree::clear; a second copy over the same tree is the container's inline clear, 0x006DC970).
++//   Descriptive-by-library (STLport 4.6 spelling; the PDB name sets hold no STL instance names).
++// Was the stand-in ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z (a __fastcall free function on a local model calling ?Detach_009f0d40@CTCCarryable),
++//   a group-1 collision with 37 other bodies of this shape.
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CCODESECTIONMANAGER_GETSECTIONDESC
++#include "stlport/fable_map.h"
++#include "engine/CCodeSectionManager.h"
+ 
+-struct CTCCarryableNode {
+-    void*        f0;   /* +0x0 */
+-    unsigned int f4;   /* +0x4 */
+-    void*        f8;   /* +0x8 */
+-    void*        fc;   /* +0xc */
+-};
+-
+-class CTCCarryable { public:
+-    CTCCarryableNode* m0;   /* +0x0 */
+-    unsigned int      ParentThing;   /* +0x4 */
+-    void Detach_009f0d40(unsigned int a);   /* masked __fastcall callee */
+-};
+-
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->ParentThing != 0) {
+-        self->Detach_009f0d40(self->m0->f4);
+-        self->m0->f8 = self->m0;
+-        self->m0->f4 = 0;
+-        self->m0->fc = self->m0;
+-        self->ParentThing = 0;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<unsigned long, std::pair<unsigned long const, CCodeSectionManager::CSectionDesc>, std::_Select1st<std::pair<unsigned long const, CCodeSectionManager::CSectionDesc> >, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CCodeSectionManager::CSectionDesc> > >::clear();
+diff --git a/rebuild/src/compiled/00/a2/CTCCarryable_OnKill_00a2c0b0.cpp b/rebuild/src/compiled/00/a2/CTCCarryable_OnKill_00a2c0b0.cpp
+index 9e64109d37..ed3524a1e3 100644
+--- a/rebuild/src/compiled/00/a2/CTCCarryable_OnKill_00a2c0b0.cpp
++++ b/rebuild/src/compiled/00/a2/CTCCarryable_OnKill_00a2c0b0.cpp
+@@ -1,37 +1,16 @@
+-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
+-// Leaf: OnKill
+-// __fastcall, void, modeled as __fastcall(this in ecx).
+-//
+-// Retail idiom:
+-//   esi = this
+-//   if (this->m4 != 0) {
+-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
+-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
+-//       this->m0->f4 = 0;
+-//       this->m0->fc = this->m0;
+-//       this->m4 = 0;
+-//   }
++// std::_Rb_tree<...>::clear() of the map<unsigned long, CCountedPointer<C3DAnimation2> > tree -- STLport 4.6 _tree.h clear(): when the tree holds nodes, _M_erase 0x00A2B9D0 on the root
++//   (header->parent), then the header's left / parent / right reset (re-read per store) and the count zeroed
++// Leaf: ?clear@?$_Rb_tree@KU?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A2C0B0, 51-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
++// Identity (B1, B_RTREECLEAR_1): the tree type is the proven callee's: 0x00A2B9D0 is STLport _M_erase of map<unsigned long, CCountedPointer<C3DAnimation2> > (C3DAnimationInfo::CAnimationData::Animations, Ego_r.pdb; see that
++//   row). This is the only out-of-line clear body over that callee in Fable.exe, so it is the tree's own clear (the landed precedent
++//   0x004CFF70 / 0x004E7720 rule: one copy is _Rb_tree::clear; a second copy over the same tree is the container's inline clear, 0x006DC970).
++//   Descriptive-by-library (STLport 4.6 spelling; the PDB name sets hold no STL instance names).
++// Was the stand-in ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z (a __fastcall free function on a local model calling ?Detach_00a2b9d0@CTCCarryable),
++//   a group-1 collision with 37 other bodies of this shape.
++#define FABLE_RETAIL_STLP_MAP
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_map.h"
++class C3DAnimation2;
+ 
+-struct CTCCarryableNode {
+-    void*        f0;   /* +0x0 */
+-    unsigned int f4;   /* +0x4 */
+-    void*        f8;   /* +0x8 */
+-    void*        fc;   /* +0xc */
+-};
+-
+-class CTCCarryable { public:
+-    CTCCarryableNode* m0;   /* +0x0 */
+-    unsigned int      ParentThing;   /* +0x4 */
+-    void Detach_00a2b9d0(unsigned int a);   /* masked __fastcall callee */
+-};
+-
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->ParentThing != 0) {
+-        self->Detach_00a2b9d0(self->m0->f4);
+-        self->m0->f8 = self->m0;
+-        self->m0->f4 = 0;
+-        self->m0->fc = self->m0;
+-        self->ParentThing = 0;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<unsigned long, std::pair<unsigned long const, CCountedPointer<C3DAnimation2> >, std::_Select1st<std::pair<unsigned long const, CCountedPointer<C3DAnimation2> > >, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CCountedPointer<C3DAnimation2> > > >::clear();
+diff --git a/rebuild/src/compiled/00/a5/CTCCarryable_OnKill_00a54620.cpp b/rebuild/src/compiled/00/a5/CTCCarryable_OnKill_00a54620.cpp
+index 8f65cfe939..82885e8db5 100644
+--- a/rebuild/src/compiled/00/a5/CTCCarryable_OnKill_00a54620.cpp
++++ b/rebuild/src/compiled/00/a5/CTCCarryable_OnKill_00a54620.cpp
+@@ -1,37 +1,16 @@
+-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
+-// Leaf: OnKill
+-// __fastcall, void, modeled as __fastcall(this in ecx).
+-//
+-// Retail idiom:
+-//   esi = this
+-//   if (this->m4 != 0) {
+-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
+-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
+-//       this->m0->f4 = 0;
+-//       this->m0->fc = this->m0;
+-//       this->m4 = 0;
+-//   }
++// std::_Rb_tree<...>::clear() of the map / multimap<CCharString, float> (one _Rb_tree type) tree -- STLport 4.6 _tree.h clear(): when the tree holds nodes, _M_erase 0x00A54240 on the root
++//   (header->parent), then the header's left / parent / right reset (re-read per store) and the count zeroed
++// Leaf: ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@M@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@M@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@M@std@@@3@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A54620, 51-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
++// Identity (B1, B_RTREECLEAR_1): the tree type is the proven callee's: 0x00A54240 is STLport _M_erase of map / multimap<CCharString, float> (one _Rb_tree type) (C3DAnimationStats::TimingEvents, Ego_r.pdb; see that
++//   row). This is the only out-of-line clear body over that callee in Fable.exe, so it is the tree's own clear (the landed precedent
++//   0x004CFF70 / 0x004E7720 rule: one copy is _Rb_tree::clear; a second copy over the same tree is the container's inline clear, 0x006DC970).
++//   Descriptive-by-library (STLport 4.6 spelling; the PDB name sets hold no STL instance names).
++// Was the stand-in ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z (a __fastcall free function on a local model calling ?Detach_00a54240@CTCCarryable),
++//   a group-1 collision with 37 other bodies of this shape.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_MAP
++#include "fable_string.h"
++#include "stlport/fable_map.h"
+ 
+-struct CTCCarryableNode {
+-    void*        f0;   /* +0x0 */
+-    unsigned int f4;   /* +0x4 */
+-    void*        f8;   /* +0x8 */
+-    void*        fc;   /* +0xc */
+-};
+-
+-class CTCCarryable { public:
+-    CTCCarryableNode* m0;   /* +0x0 */
+-    unsigned int      ParentThing;   /* +0x4 */
+-    void Detach_00a54240(unsigned int a);   /* masked __fastcall callee */
+-};
+-
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->ParentThing != 0) {
+-        self->Detach_00a54240(self->m0->f4);
+-        self->m0->f8 = self->m0;
+-        self->m0->f4 = 0;
+-        self->m0->fc = self->m0;
+-        self->ParentThing = 0;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<CCharString, std::pair<CCharString const, float>, std::_Select1st<std::pair<CCharString const, float> >, std::less<CCharString>, std::allocator<std::pair<CCharString const, float> > >::clear();
+diff --git a/rebuild/src/compiled/00/ad/CTCCarryable_OnKill_00ad3df0.cpp b/rebuild/src/compiled/00/ad/CTCCarryable_OnKill_00ad3df0.cpp
+index 3b96dcf6b3..b667d7c87f 100644
+--- a/rebuild/src/compiled/00/ad/CTCCarryable_OnKill_00ad3df0.cpp
++++ b/rebuild/src/compiled/00/ad/CTCCarryable_OnKill_00ad3df0.cpp
+@@ -1,37 +1,15 @@
+-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
+-// Leaf: OnKill
+-// __fastcall, void, modeled as __fastcall(this in ecx).
+-//
+-// Retail idiom:
+-//   esi = this
+-//   if (this->m4 != 0) {
+-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
+-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
+-//       this->m0->f4 = 0;
+-//       this->m0->fc = this->m0;
+-//       this->m4 = 0;
+-//   }
++// std::_Rb_tree<...>::clear() of the map<pair<long, long>, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction> > tree -- STLport 4.6 _tree.h clear(): when the tree holds nodes, _M_erase 0x00AD3300 on the root
++//   (header->parent), then the header's left / parent / right reset (re-read per store) and the count zeroed
++// Leaf: ?clear@?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AD3DF0, 51-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
++// Identity (B1, B_RTREECLEAR_1): the tree type is the proven callee's: 0x00AD3300 is STLport _M_erase of map<pair<long, long>, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction> > (the local tree of COptimisedPrimitive::Initialise 0x00ACA830, Ego_r.pdb; see that
++//   row). This is the only out-of-line clear body over that callee in Fable.exe, so it is the tree's own clear (the landed precedent
++//   0x004CFF70 / 0x004E7720 rule: one copy is _Rb_tree::clear; a second copy over the same tree is the container's inline clear, 0x006DC970).
++//   Descriptive-by-library (STLport 4.6 spelling; the PDB name sets hold no STL instance names).
++// Was the stand-in ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z (a __fastcall free function on a local model calling ?Detach_00ad3300@CTCCarryable),
++//   a group-1 collision with 37 other bodies of this shape.
++#define FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION
++#define FABLE_RETAIL_STLP_MAP
++#include "engine/QuadricOptimiserTypes.h"
+ 
+-struct CTCCarryableNode {
+-    void*        f0;   /* +0x0 */
+-    unsigned int f4;   /* +0x4 */
+-    void*        f8;   /* +0x8 */
+-    void*        fc;   /* +0xc */
+-};
+-
+-class CTCCarryable { public:
+-    CTCCarryableNode* m0;   /* +0x0 */
+-    unsigned int      ParentThing;   /* +0x4 */
+-    void Detach_00ad3300(unsigned int a);   /* masked __fastcall callee */
+-};
+-
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->ParentThing != 0) {
+-        self->Detach_00ad3300(self->m0->f4);
+-        self->m0->f8 = self->m0;
+-        self->m0->f4 = 0;
+-        self->m0->fc = self->m0;
+-        self->ParentThing = 0;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<std::pair<long, long>, std::pair<std::pair<long, long> const, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction> >, std::_Select1st<std::pair<std::pair<long, long> const, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction> > >, std::less<std::pair<long, long> >, std::allocator<std::pair<std::pair<long, long> const, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction> > > >::clear();
+diff --git a/rebuild/src/compiled/00/ad/CTCCarryable_OnKill_00ad4fb0.cpp b/rebuild/src/compiled/00/ad/CTCCarryable_OnKill_00ad4fb0.cpp
+index 352ffa157a..b89f0d8092 100644
+--- a/rebuild/src/compiled/00/ad/CTCCarryable_OnKill_00ad4fb0.cpp
++++ b/rebuild/src/compiled/00/ad/CTCCarryable_OnKill_00ad4fb0.cpp
+@@ -1,37 +1,15 @@
+-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
+-// Leaf: OnKill
+-// __fastcall, void, modeled as __fastcall(this in ecx).
+-//
+-// Retail idiom:
+-//   esi = this
+-//   if (this->m4 != 0) {
+-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
+-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
+-//       this->m0->f4 = 0;
+-//       this->m0->fc = this->m0;
+-//       this->m4 = 0;
+-//   }
++// std::_Rb_tree<...>::clear() of the multimap<float, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction> > tree -- STLport 4.6 _tree.h clear(): when the tree holds nodes, _M_erase 0x00AD3FB0 on the root
++//   (header->parent), then the header's left / parent / right reset (re-read per store) and the count zeroed
++// Leaf: ?clear@?$_Rb_tree@MU?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@U?$_Select1st@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@U?$less@M@2@V?$allocator@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AD4FB0, 51-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
++// Identity (B1, B_RTREECLEAR_1): the tree type is the proven callee's: 0x00AD3FB0 is STLport _M_erase of multimap<float, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction> > (COptimisedPrimitive::VertexPairContractions, Ego_r.pdb; see that
++//   row). This is the only out-of-line clear body over that callee in Fable.exe, so it is the tree's own clear (the landed precedent
++//   0x004CFF70 / 0x004E7720 rule: one copy is _Rb_tree::clear; a second copy over the same tree is the container's inline clear, 0x006DC970).
++//   Descriptive-by-library (STLport 4.6 spelling; the PDB name sets hold no STL instance names).
++// Was the stand-in ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z (a __fastcall free function on a local model calling ?Detach_00ad3fb0@CTCCarryable),
++//   a group-1 collision with 37 other bodies of this shape.
++#define FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION
++#define FABLE_RETAIL_STLP_MAP
++#include "engine/QuadricOptimiserTypes.h"
+ 
+-struct CTCCarryableNode {
+-    void*        f0;   /* +0x0 */
+-    unsigned int f4;   /* +0x4 */
+-    void*        f8;   /* +0x8 */
+-    void*        fc;   /* +0xc */
+-};
+-
+-class CTCCarryable { public:
+-    CTCCarryableNode* m0;   /* +0x0 */
+-    unsigned int      ParentThing;   /* +0x4 */
+-    void Detach_00ad3fb0(unsigned int a);   /* masked __fastcall callee */
+-};
+-
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->ParentThing != 0) {
+-        self->Detach_00ad3fb0(self->m0->f4);
+-        self->m0->f8 = self->m0;
+-        self->m0->f4 = 0;
+-        self->m0->fc = self->m0;
+-        self->ParentThing = 0;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<float, std::pair<float const, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction> >, std::_Select1st<std::pair<float const, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction> > >, std::less<float>, std::allocator<std::pair<float const, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction> > > >::clear();
+diff --git a/rebuild/src/compiled/00/b2/CTCCarryable_OnKill_00b2f020.cpp b/rebuild/src/compiled/00/b2/CTCCarryable_OnKill_00b2f020.cpp
+index 37c03bdb58..99e3a6db7d 100644
+--- a/rebuild/src/compiled/00/b2/CTCCarryable_OnKill_00b2f020.cpp
++++ b/rebuild/src/compiled/00/b2/CTCCarryable_OnKill_00b2f020.cpp
+@@ -1,37 +1,15 @@
+-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
+-// Leaf: OnKill
+-// __fastcall, void, modeled as __fastcall(this in ecx).
+-//
+-// Retail idiom:
+-//   esi = this
+-//   if (this->m4 != 0) {
+-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
+-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
+-//       this->m0->f4 = 0;
+-//       this->m0->fc = this->m0;
+-//       this->m4 = 0;
+-//   }
++// std::_Rb_tree<...>::clear() of the map<pair<long, long>, CEngineTextureMorph> tree -- STLport 4.6 _tree.h clear(): when the tree holds nodes, _M_erase 0x00B2EF20 on the root
++//   (header->parent), then the header's left / parent / right reset (re-read per store) and the count zeroed
++// Leaf: ?clear@?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B2F020, 51-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
++// Identity (B1, B_RTREECLEAR_1): the tree type is the proven callee's: 0x00B2EF20 is STLport _M_erase of map<pair<long, long>, CEngineTextureMorph> (CEngineSurfaceCompositionManager::GeneratedMorphs, Ego_r.pdb; see that
++//   row). This is the only out-of-line clear body over that callee in Fable.exe, so it is the tree's own clear (the landed precedent
++//   0x004CFF70 / 0x004E7720 rule: one copy is _Rb_tree::clear; a second copy over the same tree is the container's inline clear, 0x006DC970).
++//   Descriptive-by-library (STLport 4.6 spelling; the PDB name sets hold no STL instance names).
++// Was the stand-in ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z (a __fastcall free function on a local model calling ?Detach_00b2ef20@CTCCarryable),
++//   a group-1 collision with 37 other bodies of this shape.
++#define FABLE_RETAIL_STLP_MAP
++#include "engine/CEngineTextureMorph.h"
++#include "stlport/fable_map.h"
+ 
+-struct CTCCarryableNode {
+-    void*        f0;   /* +0x0 */
+-    unsigned int f4;   /* +0x4 */
+-    void*        f8;   /* +0x8 */
+-    void*        fc;   /* +0xc */
+-};
+-
+-class CTCCarryable { public:
+-    CTCCarryableNode* m0;   /* +0x0 */
+-    unsigned int      ParentThing;   /* +0x4 */
+-    void Detach_00b2ef20(unsigned int a);   /* masked __fastcall callee */
+-};
+-
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->ParentThing != 0) {
+-        self->Detach_00b2ef20(self->m0->f4);
+-        self->m0->f8 = self->m0;
+-        self->m0->f4 = 0;
+-        self->m0->fc = self->m0;
+-        self->ParentThing = 0;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<std::pair<long, long>, std::pair<std::pair<long, long> const, CEngineTextureMorph>, std::_Select1st<std::pair<std::pair<long, long> const, CEngineTextureMorph> >, std::less<std::pair<long, long> >, std::allocator<std::pair<std::pair<long, long> const, CEngineTextureMorph> > >::clear();
+diff --git a/rebuild/src/compiled/00/b4/CTCCarryable_OnKill_00b44250.cpp b/rebuild/src/compiled/00/b4/CTCCarryable_OnKill_00b44250.cpp
+index 1d00aa7d85..b275fbbe7f 100644
+--- a/rebuild/src/compiled/00/b4/CTCCarryable_OnKill_00b44250.cpp
++++ b/rebuild/src/compiled/00/b4/CTCCarryable_OnKill_00b44250.cpp
+@@ -1,37 +1,13 @@
+-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
+-// Leaf: OnKill
+-// __fastcall, void, modeled as __fastcall(this in ecx).
+-//
+-// Retail idiom:
+-//   esi = this
+-//   if (this->m4 != 0) {
+-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
+-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
+-//       this->m0->f4 = 0;
+-//       this->m0->fc = this->m0;
+-//       this->m4 = 0;
+-//   }
++// std::_Rb_tree<...>::clear() of the map<long, CEngineStaticMapFileBlockManager::CFileBlock> tree -- STLport 4.6 _tree.h clear(): when the tree holds nodes, _M_erase 0x00B441F0 on the root
++//   (header->parent), then the header's left / parent / right reset (re-read per store) and the count zeroed
++// Leaf: ?clear@?$_Rb_tree@JU?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Select1st@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B44250, 51-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
++// Identity (B1, B_RTREECLEAR_1): the tree type is the proven callee's: 0x00B441F0 is STLport _M_erase of map<long, CEngineStaticMapFileBlockManager::CFileBlock> (CEngineStaticMapFileBlockManager::Blocks, Ego_r.pdb; see that
++//   row). This is the only out-of-line clear body over that callee in Fable.exe, so it is the tree's own clear (the landed precedent
++//   0x004CFF70 / 0x004E7720 rule: one copy is _Rb_tree::clear; a second copy over the same tree is the container's inline clear, 0x006DC970).
++//   Descriptive-by-library (STLport 4.6 spelling; the PDB name sets hold no STL instance names).
++// Was the stand-in ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z (a __fastcall free function on a local model calling ?Detach_00b441f0@CTCCarryable),
++//   a group-1 collision with 37 other bodies of this shape.
++#include "engine/CEngineStaticMapFileBlockManager.h"
+ 
+-struct CTCCarryableNode {
+-    void*        f0;   /* +0x0 */
+-    unsigned int f4;   /* +0x4 */
+-    void*        f8;   /* +0x8 */
+-    void*        fc;   /* +0xc */
+-};
+-
+-class CTCCarryable { public:
+-    CTCCarryableNode* m0;   /* +0x0 */
+-    unsigned int      ParentThing;   /* +0x4 */
+-    void Detach_00b441f0(unsigned int a);   /* masked __fastcall callee */
+-};
+-
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->ParentThing != 0) {
+-        self->Detach_00b441f0(self->m0->f4);
+-        self->m0->f8 = self->m0;
+-        self->m0->f4 = 0;
+-        self->m0->fc = self->m0;
+-        self->ParentThing = 0;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<long, std::pair<long const, CEngineStaticMapFileBlockManager::CFileBlock>, std::_Select1st<std::pair<long const, CEngineStaticMapFileBlockManager::CFileBlock> >, std::less<long>, std::allocator<std::pair<long const, CEngineStaticMapFileBlockManager::CFileBlock> > >::clear();
+diff --git a/rebuild/src/compiled/00/bc/CTCCarryable_OnKill_00bce510.cpp b/rebuild/src/compiled/00/bc/CTCCarryable_OnKill_00bce510.cpp
+index 53b5d7cab9..18f3bc9986 100644
+--- a/rebuild/src/compiled/00/bc/CTCCarryable_OnKill_00bce510.cpp
++++ b/rebuild/src/compiled/00/bc/CTCCarryable_OnKill_00bce510.cpp
+@@ -1,37 +1,16 @@
+-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
+-// Leaf: OnKill
+-// __fastcall, void, modeled as __fastcall(this in ecx).
+-//
+-// Retail idiom:
+-//   esi = this
+-//   if (this->m4 != 0) {
+-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
+-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
+-//       this->m0->f4 = 0;
+-//       this->m0->fc = this->m0;
+-//       this->m4 = 0;
+-//   }
++// std::_Rb_tree<...>::clear() of the map<unsigned long, CCountedPointer<CVertexBufferWin32> > tree -- STLport 4.6 _tree.h clear(): when the tree holds nodes, _M_erase 0x00BCE4B0 on the root
++//   (header->parent), then the header's left / parent / right reset (re-read per store) and the count zeroed
++// Leaf: ?clear@?$_Rb_tree@KU?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@2@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BCE510, 51-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
++// Identity (B1, B_RTREECLEAR_1): the tree type is the proven callee's: 0x00BCE4B0 is STLport _M_erase of map<unsigned long, CCountedPointer<CVertexBufferWin32> > (CEnginePrimitiveManagerFlareSprites::FlareVertexBuffers, Ego_r.pdb; see that
++//   row). This is the only out-of-line clear body over that callee in Fable.exe, so it is the tree's own clear (the landed precedent
++//   0x004CFF70 / 0x004E7720 rule: one copy is _Rb_tree::clear; a second copy over the same tree is the container's inline clear, 0x006DC970).
++//   Descriptive-by-library (STLport 4.6 spelling; the PDB name sets hold no STL instance names).
++// Was the stand-in ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z (a __fastcall free function on a local model calling ?Detach_00bce4b0@CTCCarryable),
++//   a group-1 collision with 37 other bodies of this shape.
++#define FABLE_RETAIL_STLP_MAP
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_map.h"
++class CVertexBufferWin32;
+ 
+-struct CTCCarryableNode {
+-    void*        f0;   /* +0x0 */
+-    unsigned int f4;   /* +0x4 */
+-    void*        f8;   /* +0x8 */
+-    void*        fc;   /* +0xc */
+-};
+-
+-class CTCCarryable { public:
+-    CTCCarryableNode* m0;   /* +0x0 */
+-    unsigned int      ParentThing;   /* +0x4 */
+-    void Detach_00bce4b0(unsigned int a);   /* masked __fastcall callee */
+-};
+-
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->ParentThing != 0) {
+-        self->Detach_00bce4b0(self->m0->f4);
+-        self->m0->f8 = self->m0;
+-        self->m0->f4 = 0;
+-        self->m0->fc = self->m0;
+-        self->ParentThing = 0;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<unsigned long, std::pair<unsigned long const, CCountedPointer<CVertexBufferWin32> >, std::_Select1st<std::pair<unsigned long const, CCountedPointer<CVertexBufferWin32> > >, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CCountedPointer<CVertexBufferWin32> > > >::clear();

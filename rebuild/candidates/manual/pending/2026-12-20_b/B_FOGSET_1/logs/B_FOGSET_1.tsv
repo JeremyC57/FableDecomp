@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00988600	B1	respell	X_self	self_other	?SetFogTransform@CShaderRenderManager@@QAEXABVC4DVector@@@Z	00988600,00b47630	
+009886c0	B1	respell	X_self	self_other	?SetFogColour@CShaderRenderManager@@QAEXABVCRGBFloatColour@@@Z	009886c0,00b47630	

@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+00988600	?SetFogTransform@CShaderRenderManager@@QAEXABVC4DVector@@@Z	pdb	Ego_r.pdb + FableWin.pdb ?SetFogTransform@CShaderRenderManager@@QAEXABVC4DVector@@@Z; caller CEngineLightingManager::SetupDefaultFogStates 0x00B47630 binds this address as SetFogTransform (reloc_bindings); body stores FogTransform (+0x370) and UPDATE_FLAG_WORLD/OBJECT_SPACE_FOG_TRANSFORM (0x6000)	B
+009886c0	?SetFogColour@CShaderRenderManager@@QAEXABVCRGBFloatColour@@@Z	pdb	Ego_r.pdb + FableWin.pdb ?SetFogColour@CShaderRenderManager@@QAEXABVCRGBFloatColour@@@Z; caller 0x00B47630 binds it as SetFogColour; body stores FogColour (+0x1BC) and UPDATE_FLAG_FOG_COLOUR (0x20000)	B

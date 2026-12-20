@@ -1,0 +1,5 @@
+old	new	address	note
+?GetNoActiveParticles@CParticleSystem@@QAEJXZ	?GetNoActiveParticles@CParticleSystem@NParticleEngine@@QBEJXZ	00aedca0	the call / reference to 0x00AF3F30 (respell_batch)
+?GetNoActiveDecals@CParticleSystem@@QAEJXZ	?GetNoActiveDecals@CParticleSystem@NParticleEngine@@QBEJXZ	00aedcd0	the call / reference to 0x00AF3F70 (respell_batch)
+?CParticleSystem_GetNoActiveDecals@@YIJPAUCParticleSystem@@@Z	?GetNoActiveParticles@CParticleSystem@NParticleEngine@@QBEJXZ	00af3f30	the self (respell_batch)
+?CParticleSystem_GetNoActiveDecals@@YIJPAUCParticleSystem@@@Z	?GetNoActiveDecals@CParticleSystem@NParticleEngine@@QBEJXZ	00af3f70	the self (respell_batch)

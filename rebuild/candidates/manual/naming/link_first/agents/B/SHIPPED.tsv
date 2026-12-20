@@ -1,14 +1,14 @@
 kit	b_commit	queued_as	landed_as	note
 B_CAMPOS_1	-	1427e82796	25f2b8b89f	queued by A 2026-12-20; re-gated at A's HEAD by the landing queue
 B_BANKSTATEGDEL_1	-	2270e2d561	fa699ff85f	queued by A 2026-12-20; re-gated at A's HEAD by the landing queue
-B_WATERBUF_1	-	6e347fb4e5	-	queued by A 2026-12-20; re-gated at A's HEAD by the landing queue
-B_FRAMEDATA_1	-	95addc9aaa	-	queued by A 2026-12-20; re-gated at A's HEAD by the landing queue
-B_FRAMEDATA_2	-	63affb2e33	-	queued by A 2026-12-20; re-gated at A's HEAD by the landing queue
-B_LANDTREE_1	-	2b8d2fd2a2	-	queued by A 2026-12-20; re-gated at A's HEAD by the landing queue
-B_RTREEDTOR_1	-	d1f7e0cdad	-	queued by A 2026-12-20; re-gated at A's HEAD by the landing queue
-B_RTREEDTOR_3	-	a2eb519410	-	queued by A 2026-12-20; re-gated at A's HEAD by the landing queue
-B_LOOKAT_1	-	a26557cdbf	-	queued by A 2026-12-20; re-gated at A's HEAD by the landing queue
-B_RTREEDTOR_4	-	86d4b3fbbc	-	queued by A 2026-12-20; re-gated at A's HEAD by the landing queue
+B_WATERBUF_1	-	6e347fb4e5	cb542fc820	queued by A 2026-12-20; re-gated at A's HEAD by the landing queue
+B_FRAMEDATA_1	-	95addc9aaa	9c7cb98cf2	queued by A 2026-12-20; re-gated at A's HEAD by the landing queue
+B_FRAMEDATA_2	-	63affb2e33	178d2548b3	queued by A 2026-12-20; re-gated at A's HEAD by the landing queue
+B_LANDTREE_1	-	2b8d2fd2a2	e502413857	queued by A 2026-12-20; re-gated at A's HEAD by the landing queue
+B_RTREEDTOR_1	-	d1f7e0cdad	90042b8bb8	queued by A 2026-12-20; re-gated at A's HEAD by the landing queue
+B_RTREEDTOR_3	-	a2eb519410	c9f293df1d	queued by A 2026-12-20; re-gated at A's HEAD by the landing queue
+B_LOOKAT_1	-	a26557cdbf	7b2ecd00ad	queued by A 2026-12-20; re-gated at A's HEAD by the landing queue
+B_RTREEDTOR_4	-	86d4b3fbbc	ae561d124a	queued by A 2026-12-20; re-gated at A's HEAD by the landing queue
 B_RTREEDTOR_5	-	458496002b	-	queued by A 2026-12-20; re-gated at A's HEAD by the landing queue
 B_RTREEDTOR_6	-	cbfc759c21	-	queued by A 2026-12-20; re-gated at A's HEAD by the landing queue
 B_RTREEDTOR_7	-	0c6c0f87c6	-	queued by A 2026-12-20; re-gated at A's HEAD by the landing queue
@@ -23,3 +23,11 @@ B_TREEITER_1	-	b43b676a5f	-	queued by A 2026-12-20; re-gated at A's HEAD by the 
 B_ANONNS_1	-	9321081f3b	-	queued by A 2026-12-20; re-gated at A's HEAD by the landing queue
 B_PICKHOME_1	-	-	-	sent back: rule 3 needs all 33 copies identical; fold the 0x009C6D60 // Flags: /d2inlT114 follow-up into this kit
 B_PSYSNOACTIVE_1	-	-	-	sent back: 0x00AEDCA0 / 0x00AEDCD0 keep a row-local CParticleSystem model; port them onto engine/CParticleSystem.h
+B_PERSISTCTX_1	-	705fe90863	-	queued by A 2026-12-20; re-gated at A's HEAD by the landing queue
+B_RTREEDTOR_13	-	412326555b	-	queued by A 2026-12-20; re-gated at A's HEAD by the landing queue
+B_RTREEDTOR_14	-	53159958e6	-	queued by A 2026-12-20; re-gated at A's HEAD by the landing queue
+B_PARTPRIM_1	-	e4d760b522	-	queued by A 2026-12-20; re-gated at A's HEAD by the landing queue
+B_RTREEDTOR_15	-	2dc5045e8f	-	queued by A 2026-12-20; re-gated at A's HEAD by the landing queue
+B_RTREECLEAR_2	-	0cd8ee4ce7	-	queued by A 2026-12-20; re-gated at A's HEAD by the landing queue
+B_PSYSNOACTIVE_2	-	ab00920c77	-	queued by A 2026-12-20; re-gated at A's HEAD by the landing queue
+B_FOGSET_1	-	435d5eb0f8	-	queued by A 2026-12-20; re-gated at A's HEAD by the landing queue

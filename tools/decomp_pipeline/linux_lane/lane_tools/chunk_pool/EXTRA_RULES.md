@@ -1412,3 +1412,19 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   - every other byte is equal;
   - the row's step-4 grade is unchanged against HEAD.
   The README cites the new symbol's PDB evidence. Data relocations only: a code target never qualifies.
+- **AllocateVoice split and CSalContext slot 2 (advisor, CX1h CODAVOICE_1).** AllocateVoice 0x00C4D240 leaves CODAVOICE_1 for its own kit
+  CX1_CODAALLOC_1. The made-up name is not taken before the full search: retail vftable 0x012B5B80 has a slot (2, 0x00C3E330, `jmp 0x00C4D440`)
+  that SDK 2.10 lacks.
+  - CODAVOICE_1 adds no virtual to CSalContext in engine/CSalPlatform.h; every slot arrives in one edit in CODAALLOC_1, so the header never
+    carries a partial vtable. Its README says which kit carries the 0x00C43EC0 retype and DATA_ADDEND.tsv. The LEFT lines for ?GetFree /
+    ?PushActive / ?PopFree@CNodePool name CODAALLOC_1 as the kit that retires them, and the net-unresolved cap is re-checked with 2 retired.
+  - CODAALLOC_1 first checks: RTTI at 0x012B5B80 (whose table, full slot count); all three PDB name sets for 0x00C3E330, 0x00C4D440,
+    0x00C4D4B0; the SDK debug build and any other SDK version on disk for a virtual between ReleaseBufferStream and Release. One address, one
+    name: 0x00C4D440 is named on evidence first, slot 2 from it and its `ret N`. Slot 1 (ReleaseBufferStream, SDK order + `ret 4`) and slot 2
+    take descriptive_names lines. Slots 1-2 at 0x00C3E320 / 0x00C3E330 sit outside the 0x00C4Dxxx unit (likely in-class inline virtuals):
+    expect pick-any homes under rule 3 and say so in the README. Order: after CODAVOICE_1; it holds up CODASNP / CODAREL only if they bind
+    0x00C4D240 or a slot.
+  - CODALIST_1's `static_cast<CListenerState*>(m_listenerPool.GetFree())` in 0x00C3DDE0 is accepted (landed 0x00C3DA60 precedent; not a
+    reinterpret port), provided the CListenerState -> CCodaObject base is already evidenced in the header (SDK text or PDB); if the kit adds it,
+    the README cites the SDK text.
+  - Slice order: CODAREF, CODALISTHDR, CODALIST, CODAVOICE, CODAALLOC, CODASNP, CODAREL.

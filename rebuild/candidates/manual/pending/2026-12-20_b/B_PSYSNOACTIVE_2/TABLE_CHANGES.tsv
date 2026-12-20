@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?GetNoActiveDecals@CParticleSystem@@QAEJXZ	00af3f70	00aedcd0	respell_batch B_PSYSNOACTIVE_2: every binder of this spelling is respelt (00aedcd0)
+delete	?GetNoActiveParticles@CParticleSystem@@QAEJXZ	00af3f30	00aedca0	respell_batch B_PSYSNOACTIVE_2: every binder of this spelling is respelt (00aedca0)
+add	?GetNoActiveParticles@CParticleSystem@NParticleEngine@@QBEJXZ	00af3f30	00aedca0	respell_batch B_PSYSNOACTIVE_2: the PDB spelling, bound by 00aedca0
+add	?GetNoActiveDecals@CParticleSystem@NParticleEngine@@QBEJXZ	00af3f70	00aedcd0	respell_batch B_PSYSNOACTIVE_2: the PDB spelling, bound by 00aedcd0
