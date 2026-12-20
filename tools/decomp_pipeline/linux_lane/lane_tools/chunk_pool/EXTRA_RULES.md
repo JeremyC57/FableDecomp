@@ -1366,7 +1366,10 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   - The vtable's slot-0 ??_G 0x00C3CFC0 joins CODASRC_1 after a probe shows the header's ??_GCCodaSource equals retail (48 bytes, call to
     0x00C3CF40, CodaFree relocation). If it differs, CODASRC_1 is held whole. The class is abstract, so the row shares a unit that already
     emits the vtable (the include-row form). This is a one-row grant, not a reopening of gthin.
-  - Slots whose retype needs a port family (SetLPFilter / SetEQFilter) may stay LEFT (b) with NAME_FIXES lines, capped at the two named.
+  - Slots whose retype needs a port family (SetLPFilter / SetEQFilter / Release) may stay LEFT (b) with NAME_FIXES lines. The cap counts net
+    unresolved names, not slots: three slots named, no fourth. Release swaps an already-unresolved spelling (proven by the link_probe2 line).
+    Reinterpret-cast ports onto row-local classes are fitted text and are refused.
+    Header inline text comes from the SDK's shipped headers where they have it. A form chosen because it fits goes to main first.
     Rename-only slots are retyped in the kit, and vtgate2 checks all nine slots, pure ones included.
   - The SDK's pick-any slot bodies (Is3D / IsCreated) become inline under a default-off opt-in, with every copy identical in 6b. This is a
     new home form and counts as first of its form.
