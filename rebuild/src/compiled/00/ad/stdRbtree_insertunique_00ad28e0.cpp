@@ -110,7 +110,26 @@ template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tre
     _Rb_tree_iterator(_Link_type __x) { _M_node = __x; }
     _Rb_tree_iterator(const _Self& __it) { _M_node = __it._M_node; }
     typename _Traits::reference operator*() const { return _Link_type(_M_node)->_M_value_field; }
-    __declspec(noinline) _Self& operator++() { _M_increment(); return *this; }   // out of line in retail (per instantiation)
+    __declspec(noinline) _Self& operator++()   // B1 (kit B_TREEITER_1): retail's out-of-line step, node in a local, stored back once (IDENTICAL to the iterator row's copy)
+    {
+        _Base_ptr __x = _M_node;
+        if (__x->_M_right != 0) {
+            __x = __x->_M_right;
+            while (__x->_M_left != 0)
+                __x = __x->_M_left;
+        }
+        else {
+            _Base_ptr __y = __x->_M_parent;
+            while (__x == __y->_M_right) {
+                __x = __y;
+                __y = __y->_M_parent;
+            }
+            if (__x->_M_right != __y)
+                __x = __y;
+        }
+        _M_node = __x;
+        return *this;
+    }
     __declspec(noinline) _Self& operator--()           // out of line in retail (per instantiation)
     {
         if (_M_node->_M_color == false && _M_node->_M_parent->_M_parent == _M_node)

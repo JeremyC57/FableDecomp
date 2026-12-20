@@ -1,5 +1,5 @@
 // std::_Rb_tree::insert_unique(const value_type& v) -- STLport unique insert for map<pair<long,long>,CCountedPointer<CVertexPairContraction> >: walk down to the insertion parent, step back one node when the walk ended left, insert unless that node's key equals v's
-// Leaf: ?insert_unique@?$_Rb_tree@U?$pair@JJ@std@@
+// Leaf: ?insert_unique@?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@2@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AD4720, 175 bytes (+int3), thiscall `ret 8` (hidden pair<iterator,bool>
 //   result + v).
@@ -126,22 +126,26 @@ template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tre
     _Self& operator++() { _M_increment(); return *this; }
     __declspec(noinline) _Self& operator--()           // out of line in retail (0x00AD18A0 for the pair key)
     {
-        if (_M_node->_M_color == false && _M_node->_M_parent->_M_parent == _M_node)
-            _M_node = _M_node->_M_right;
-        else if (_M_node->_M_left != 0) {
-            _Base_ptr __y = _M_node->_M_left;
+        // B1 (kit B_TREEITER_1): retail's out-of-line step (the 0x0056CD10 / fable_map.h form, _Rb_global::_M_decrement inlined) works on
+        //   a local copy of the node and stores it back once; this copy is now IDENTICAL to the iterator row's (gate 6b). The leaf only calls it.
+        _Base_ptr __x = _M_node;
+        if (__x->_M_color == false && __x->_M_parent->_M_parent == __x)
+            __x = __x->_M_right;
+        else if (__x->_M_left != 0) {
+            _Base_ptr __y = __x->_M_left;
             while (__y->_M_right != 0)
                 __y = __y->_M_right;
-            _M_node = __y;
+            __x = __y;
         }
         else {
-            _Base_ptr __y = _M_node->_M_parent;
-            while (_M_node == __y->_M_left) {
-                _M_node = __y;
+            _Base_ptr __y = __x->_M_parent;
+            while (__x == __y->_M_left) {
+                __x = __y;
                 __y = __y->_M_parent;
             }
-            _M_node = __y;
+            __x = __y;
         }
+        _M_node = __x;
         return *this;
     }
     bool operator==(const _Self& __y) const { return _M_node == __y._M_node; }

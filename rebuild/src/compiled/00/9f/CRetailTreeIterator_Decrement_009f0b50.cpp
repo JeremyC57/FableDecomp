@@ -1,39 +1,15 @@
-// CRetailTreeIterator::Decrement() -- red-black tree iterator operator--: predecessor node
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009F0B50, oracle length 79 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov eax,ecx ; push edi ; mov edi,[eax] ; cmp byte ptr [edi],0 ; jne L ; mov ecx,[edi+4] ; cmp [ecx+4],edi ; jne L ; mov edi,[edi+0Ch] ; mov [eax],edi ; pop edi ; ret ; L: push esi ; mov esi,[edi+8] ; test esi,esi ; je P ; (descend right from the left child) ; mov [eax],esi ; pop esi ; pop edi ; ret ; P: (climb while node is its parent's left) ; pop esi ; mov [eax],edx ; pop edi ; ret
-// Dinkumware-shaped `_Dec` on the retail node {flag, parent, left, right, value}: the head node
-// (flag 0 and parent->parent == node) steps to its right child (the maximum); a node with a left
-// child goes to the rightmost node of that subtree; otherwise it climbs while it is its parent's
-// left child. Returns `*this`. Every instantiation emits a byte-identical copy; this file is the
-// copy at this address. One of 72 bodies of this shape.
-struct CRetailTreeIterator {
-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; };
-    node* current;
-    CRetailTreeIterator& Decrement();
-};
-
-CRetailTreeIterator& CRetailTreeIterator::Decrement()
-{
-    node* p = current;
-    if (p->flag == 0 && p->parent->parent == p)
-        p = p->right;
-    else if (p->left) {
-        node* q = p->left;
-        while (q->right)
-            q = q->right;
-        p = q;
-    }
-    else {
-        node* q = p->parent;
-        while (p == q->left) {
-            p = q;
-            q = q->parent;
-        }
-        p = q;
-    }
-    current = p;
-    return *this;
-}
+// std::_Rb_tree_iterator::operator--() -- STLport 4.6 tree iterator pre-decrement (_Rb_global::_M_decrement inlined), value type pair<const unsigned long, CCodeSectionManager::CSectionDesc>
+// Leaf: ??F?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAEAAU01@XZ
+// Identity: called from 0x009F1040 / 0x009F1180 (this map's insert_unique pair); the caller's object emits this exact spelling as its own pick-any copy of the iterator step it calls (Ego_r.pdb member type CCodeSectionManager::SectionDesc (CSectionDesc a struct: pdb_class_keys U)).
+//   Retail has no identical-code folding, so each byte-identical body is one instantiation (one value type). The body is STLport 4.6
+//   _Rb_tree_iterator::operator-- (the 0x0056CD10 / 0x004AA220 form). Was the invented stand-in CRetailTreeIterator::Decrement (group-1 collision: one
+//   spelling defined strongly at 8 addresses).
+// Model: stlport/fable_map.h + the explicit instantiation of the member (its own COMDAT, as retail). The size-body opt-in makes the
+//   _Rb_global<bool> pick-any copy the TU also emits the owner's (row 0x004294E2) body.
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
+#define FABLE_RETAIL_CCODESECTIONMANAGER_GETSECTIONDESC
+#include "engine/CCodeSectionManager.h"
+#include "stlport/fable_map.h"
+#include "stlport/fable_containers.h"
+template std::_Rb_tree_iterator<std::pair<const unsigned long, CCodeSectionManager::CSectionDesc>, std::_Nonconst_traits<std::pair<const unsigned long, CCodeSectionManager::CSectionDesc> > >& std::_Rb_tree_iterator<std::pair<const unsigned long, CCodeSectionManager::CSectionDesc>, std::_Nonconst_traits<std::pair<const unsigned long, CCodeSectionManager::CSectionDesc> > >::operator--();

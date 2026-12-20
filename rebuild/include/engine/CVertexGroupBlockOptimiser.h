@@ -15,6 +15,13 @@ public:
 };
 
 class CVertexGroupBlockOptimiser {
+#ifdef FABLE_RETAIL_CVERTEXGROUPBLOCKOPTIMISER_CGROUPINFO
+    // B1 opt-in (kit B_TREEITER_1, row 0x00ADAE60, the map iterator's operator--): the nested CGroupInfo that Ego_r.pdb / FableWin.pdb name in
+    // map<unsigned long, CVertexGroupBlockOptimiser::CGroupInfo> (class key V, pdb_class_keys.tsv). Declaration only; no layout change.
+public:
+    class CGroupInfo;
+private:
+#endif
     CVertexGroupBlockList InputList;
     std::list<CVertexGroupBlock> OptimalBlockList;
     std::list<CVertexGroupBlock> Blocks;

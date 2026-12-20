@@ -1,35 +1,15 @@
-// CRetailTreeIterator::Increment() -- red-black tree iterator operator++: successor node
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B95B70, oracle length 62 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov eax,ecx ; mov edx,[eax] ; mov ecx,[edx+0Ch] ; test ecx,ecx ; je P ; (descend left from the right child) ; mov [eax],ecx ; ret ; P: push esi ; mov esi,[edx+4] ; (climb while node is its parent's right) ; cmp [edx+0Ch],esi ; je K ; mov [eax],esi ; pop esi ; ret ; K: mov [eax],edx ; pop esi ; ret
-// Dinkumware-shaped `_Inc` on the retail node {flag, parent, left, right, value}: a node with a
-// right child goes to the leftmost node of that subtree; otherwise it climbs while it is its
-// parent's right child and steps to that parent unless it already is the node's right child (the
-// end() case). Returns `*this`. Byte-identical per instantiation; this is the copy at this
-// address. One of 48 bodies of this shape.
-struct CRetailTreeIterator {
-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; };
-    node* current;
-    CRetailTreeIterator& Increment();
-};
-
-CRetailTreeIterator& CRetailTreeIterator::Increment()
-{
-    node* p = current;
-    if (p->right) {                       // descend: leftmost node of the right subtree (one variable, no helper)
-        p = p->right;
-        while (p->left)
-            p = p->left;
-    }
-    else {
-        node* q;
-        while (p == (q = p->parent)->right)
-            p = q;
-        if (p->right != q)
-            p = q;
-    }
-    current = p;
-    return *this;
-}
+// std::_Rb_tree_iterator::operator++() -- STLport 4.6 tree iterator pre-increment (_Rb_global::_M_increment inlined), value type pair<const long, CCountedPointer<CEngineSceneMap> >
+// Leaf: ??E?$_Rb_tree_iterator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@@std@@QAEAAU01@XZ
+// Identity: called from 0x00B975E0 (std::_Rb_tree::insert_unique of this map, agree_std); the caller's object emits this exact spelling as its own pick-any copy of the iterator step it calls.
+//   Retail has no identical-code folding, so each byte-identical body is one instantiation (one value type). The body is STLport 4.6
+//   _Rb_tree_iterator::operator++ (the 0x0056CD10 / 0x004AA220 form). Was the invented stand-in CRetailTreeIterator::Increment (group-1 collision: one
+//   spelling defined strongly at 7 addresses).
+// Model: stlport/fable_map.h + the explicit instantiation of the member (its own COMDAT, as retail). The size-body opt-in makes the
+//   _Rb_global<bool> pick-any copy the TU also emits the owner's (row 0x004292C0) body.
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
+#include "engine/CCountedPointer.h"
+class CEngineSceneMap;
+#include "stlport/fable_map.h"
+#include "stlport/fable_containers.h"
+template std::_Rb_tree_iterator<std::pair<const long, CCountedPointer<CEngineSceneMap> >, std::_Nonconst_traits<std::pair<const long, CCountedPointer<CEngineSceneMap> > > >& std::_Rb_tree_iterator<std::pair<const long, CCountedPointer<CEngineSceneMap> >, std::_Nonconst_traits<std::pair<const long, CCountedPointer<CEngineSceneMap> > > >::operator++();

@@ -1,5 +1,5 @@
 // std::_Rb_tree::insert_unique(iterator position, const value_type& v) -- (_Rb_tree<long, pair<long const, CCountedPointer<CEngineSceneMap> >, ...>) STLport 4.6 hinted unique insert: the begin / end / interior hint cases, falling back on the unhinted insert_unique when the hint does not bracket v
-// Leaf: ?insert_unique@?$_Rb_tree@
+// Leaf: ?insert_unique@?$_Rb_tree@JU?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@U?$_Select1st@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@@2@U32@ABU?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@2@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B975E0, 518 bytes (+ int3 padding), thiscall `ret 0Ch` (hidden iterator result,
 //   position, v).
@@ -112,7 +112,26 @@ template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tre
     _Rb_tree_iterator(_Link_type __x) { _M_node = __x; }
     _Rb_tree_iterator(const _Self& __it) { _M_node = __it._M_node; }
     typename _Traits::reference operator*() const { return _Link_type(_M_node)->_M_value_field; }
-    __declspec(noinline) _Self& operator++() { _M_increment(); return *this; }   // out of line in retail (per instantiation)
+    __declspec(noinline) _Self& operator++()   // B1 (kit B_TREEITER_1): retail's out-of-line step, node in a local, stored back once (IDENTICAL to the iterator row's copy)
+    {
+        _Base_ptr __x = _M_node;
+        if (__x->_M_right != 0) {
+            __x = __x->_M_right;
+            while (__x->_M_left != 0)
+                __x = __x->_M_left;
+        }
+        else {
+            _Base_ptr __y = __x->_M_parent;
+            while (__x == __y->_M_right) {
+                __x = __y;
+                __y = __y->_M_parent;
+            }
+            if (__x->_M_right != __y)
+                __x = __y;
+        }
+        _M_node = __x;
+        return *this;
+    }
     __declspec(noinline) _Self& operator--()           // out of line in retail (per instantiation)
     {
         if (_M_node->_M_color == false && _M_node->_M_parent->_M_parent == _M_node)

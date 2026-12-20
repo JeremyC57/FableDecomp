@@ -122,22 +122,26 @@ template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tre
     NOINLINE _Self& operator++() { _M_increment(); return *this; }   
     NOINLINE _Self& operator--()           
     {
-        if (_M_node->_M_color == false && _M_node->_M_parent->_M_parent == _M_node)
-            _M_node = _M_node->_M_right;
-        else if (_M_node->_M_left != 0) {
-            _Base_ptr __y = _M_node->_M_left;
+        // B1 (kit B_TREEITER_1): retail's out-of-line step (the 0x0056CD10 / fable_map.h form, _Rb_global::_M_decrement inlined) works on
+        //   a local copy of the node and stores it back once; this copy is now IDENTICAL to the iterator row's (gate 6b). The leaf only calls it.
+        _Base_ptr __x = _M_node;
+        if (__x->_M_color == false && __x->_M_parent->_M_parent == __x)
+            __x = __x->_M_right;
+        else if (__x->_M_left != 0) {
+            _Base_ptr __y = __x->_M_left;
             while (__y->_M_right != 0)
                 __y = __y->_M_right;
-            _M_node = __y;
+            __x = __y;
         }
         else {
-            _Base_ptr __y = _M_node->_M_parent;
-            while (_M_node == __y->_M_left) {
-                _M_node = __y;
+            _Base_ptr __y = __x->_M_parent;
+            while (__x == __y->_M_left) {
+                __x = __y;
                 __y = __y->_M_parent;
             }
-            _M_node = __y;
+            __x = __y;
         }
+        _M_node = __x;
         return *this;
     }
     bool operator==(const _Self& __y) const { return _M_node == __y._M_node; }
