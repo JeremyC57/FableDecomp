@@ -1302,3 +1302,9 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   - **Never widen a self to more addresses.** Doing so breaks one address, one name.
   - **Each row takes its own derived class's ??_G spelling**, from the RTTI type descriptor, on the shared headers. The existing scaffolding that constructs the class stays (the form at HEAD, renamed), so this is not the gthin shape.
   - **Tracker:** the tracker reads such rows as agree_std, which is wrong. They move to agree_pdb only where a PDB set has the derived spelling, else to agree_descriptive with an RTTI basis.
+- **inline_depth construction scaffold (coordinator, LF7_CTORHOME_1, kit 1 of 3 of the unit / no-helper form).** A `#pragma inline_depth(0)` ... `#pragma inline_depth()` pair around a home's construction scaffold, which keeps the scaffold from inlining the home's ctor, counts as scaffolding on the terms of the address-of helper.
+  - It wraps the scaffold only, never the leaf.
+  - It carries a row comment.
+  - The row stays LEAFEQ / OBJEQ.
+  - Main is told before each further kit uses it.
+- **Header-only kits (coordinator, CX1e).** An edit to a header that already has includers lands only through the gate, as a header-only kit (4b "N includers, 0 differ"), never as a bare coordinator commit. A brand-new header with no includers may be committed alone (engine/CBaseList.h, ef067316bb).
