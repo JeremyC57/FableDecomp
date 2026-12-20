@@ -283,3 +283,27 @@ back for a descriptive line (ANSWERS.md, last section): resend as B_DEQUEAUX_2 f
   k93 = variant without 0x00B94540, k93b_save = with it), 0x009E6600 family (needs B_SUBDEFRESERVE_1 landed).
 - Next: more split_unknown (unk_todo.tsv); deferred 0x00A462A0/0x00A466F0 (BONEHEAP follow-up), 0x00A02170/0x00A02140, 0x00916D50, 0x00B833F0.
 - Lesson: try.sh ignores a row's `// Flags:` line: pass the flags as extra args (k93 lost a gate to this).
+
+## B2j (from ~22:35Z)
+- INFLIGHT cleared of B_CRCSYMINS_1 / B_BONEHEAP_1 / B_PEMITTER_1 (committed by main); kept k92 (00ad54f0 00ad1a00 00acdb80) and k93 SceneGrid addrs (held).
+- W synced to 8943a6176a. B_SUBDEFRESERVE_1 still not in SHIPPED.tsv (0x009E6600 family stays held).
+- B_HEAPPOP_1 PASS at acc71aea68 (k100; 0x00A462A0 + 0x00A466F0, BONEHEAP follow-up), handed back REVIEW.
+- B_STDCOPY_1 (k101): 0x00A45990 __copy<const C3DSkeletalBoneMorph*> on headers (RELOCATION_MATCH, DESCRIPTIVE, ORACLE_EDITS). Built at 75e1363d48.
+  Dropped while building: 0x00A2BBB0 (NEQ ??4C3DMeshInfo HEAD debt), 0x00BEE7B0 (6b: 0x00BEF580 local model's DIFFERENT copy). Reasons in progress.tsv.
+- Screened (progress.tsv defer lines with sources in k101/src): 0x00B31A30 (private nested, C2248), 0x00B6BAB0 (??_G copies v binders), 0x00A5E7F0, 0x00A37A80.
+- GOTCHA: never start gate.sh twice (a `&` job whose "Done" line looked like the first had ended): two gates on W clash (index.lock, kit copy deleted).
+- GOTCHA: `git -C $W apply rel/path` resolves against W: always absolute paths (lost k101/src/full.patch once; rb.sh's edits.patch saved it).
+
+## B2j stop point (~23:00Z, paused by the user via main)
+- Passed and handed back: B_HEAPPOP_1 (k100, PASS at acc71aea68); B_STDCOPY_1 (k101, PASS at 937fbf2cc4, built 75e1363d48).
+- Held (unchanged, waiting on A): k92 B_OPTFACEVEC_1 (R-B2-5), k93 / k93b_save B_SCENEGRIDVEC_1 (R-B2-6), 0x009E6600 family (B_SUBDEFRESERVE_1 not landed),
+  0x00BCD850 / 0x00BCD950 (CArray debt).
+- Resume: 0x00BEE7B0 by porting 0x00BEF580 (vector<pair<pair<long,long>,CEngineTextureDecal> >::_M_clear) onto CEngineTextureDecal.h + fable_containers.h
+  with the 00beea00 opt-ins, then the k101/src/td.cpp self + HAND_bee7b0.tsv; then 0x00B6BAB0 (gate it, see 6b); 0x00B31A30 (needs an access opt-in
+  modelled on R-B2-3); then the rest of uf2.a (fresh group-2 split_unknown at HEAD not in progress.tsv; ns6/ = naming_status at 8943a6176a).
+  Deferred from main's list still open: 0x00A02170 / 0x00A02140, 0x00916D50 (+ 0x00916EF0: port binder 0x00917130's local vector onto
+  fable_containers.h; push_back is inline at one site and out of line at the other), 0x00B833F0.
+- Kit dirs kept: k92, k93, k93b_save (held), k100 (until B_HEAPPOP_1 collected), k101 (until B_STDCOPY_1 collected; src/ has the screened candidates).
+- INFLIGHT: k92 (00ad54f0 00ad1a00 00acdb80), k93 SceneGrid (00b97cb0 00b97e90 00b95fa0 00b96150 00b96280 00b96760 00b96920 00b967c0 00b95f60),
+  B_HEAPPOP_1 (00a462a0 00a466f0), B_STDCOPY_1 (00a45990).
+- No new rulings asked this session (R-B2-7 unused).

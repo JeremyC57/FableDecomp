@@ -1,0 +1,233 @@
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_COptimisedPrimitive_00acdb80.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_COptimisedPrimitive_00acdb80.cpp
+index 1f85b7dc5f..bb426c842d 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_COptimisedPrimitive_00acdb80.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_COptimisedPrimitive_00acdb80.cpp
+@@ -26,6 +26,10 @@
+ //   _COPTIMISEDFACE_CTOR and _COPTIMISEDPRIMITIVE_CTOR (ctor + GetVertex); CIndexList::AddIndex, COptimisedVertex::AddGroup,
+ //   COptimisedFace() and COptimisedPrimitive::GetVertex are FableWin.pdb inline members (fwsize SAME for AddGroup 14i/36b and
+ //   GetVertex 12i/28b).
++// B_OPTFACEVEC_1: STLport's random-access __copy_backward_ptrs / __copy_backward dispatch (existing opt-in, plain inline bodies): VC7.1's
++//   inliner then calls __copy_backward_ptrs<COptimisedFace*> 0x00AD19C0 and __copy_backward<COptimisedVertex*> 0x00AD7120 out of line as retail does,
++//   so the pick-any _M_fill_insert copies for COptimisedFace (0x00AD54F0) and COptimisedVertex (0x00AD85D0) become EQ to retail.
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+ #define FABLE_RETAIL_STLP_VECTOR
+ #define FABLE_RETAIL_CARRAY
+ #define FABLE_RETAIL_STLP_MAP
+@@ -51,6 +55,7 @@
+ #define FABLE_RETAIL_QUADRIC_COPTIMISEDEDGE
+ #define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE
+ #define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_CTOR
++#include "rebuild_abi.h"
+ #include "engine/CArray.h"
+ #include "stlport/fable_map.h"
+ #include "engine/CCountedPointer.h"
+@@ -130,4 +135,4 @@ COptimisedPrimitive::COptimisedPrimitive(C3DMeshFilePrimitiveChunk& chunk)
+     }
+ }
+ 
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/ad/global_UninitFillNCElement7200ad010000ad1a00_00ad1a00.cpp b/rebuild/src/compiled/00/ad/global_UninitFillNCElement7200ad010000ad1a00_00ad1a00.cpp
+index ec8f14d8ae..e28ba151c9 100644
+--- a/rebuild/src/compiled/00/ad/global_UninitFillNCElement7200ad010000ad1a00_00ad1a00.cpp
++++ b/rebuild/src/compiled/00/ad/global_UninitFillNCElement7200ad010000ad1a00_00ad1a00.cpp
+@@ -1,25 +1,51 @@
+-// _Uninit_fill_n<CElement72_00ad0100*> -- placement-copy `count` copies of value from first (72-byte elements, copy ctor @ 0x00AD0100), return the advanced pointer
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AD1A00, oracle length 42 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test edx,edx ; push esi ; mov esi,ecx ; jbe E ; push edi ; mov edi,edx ; L: test esi,esi ; je S ; push [value] ; mov ecx,esi ; call CElement72_00ad0100::CElement72_00ad0100(const CElement72_00ad0100&) ; S: add esi,0x48 ; dec edi ; jne L ; pop edi ; E: mov eax,esi ; pop esi ; ret 4
+-// Retail std::vector helper (Dinkumware `_Uninit_fill_n`, __fastcall: first in ecx, count in edx,
+-// the value reference on the stack): copy-constructs `count` elements in place with
+-// placement new (hence the null test on the destination) through the out-of-line copy
+-// constructor @ 0x00AD0100 and returns the advanced destination. `ret 4` pops the value
+-// reference. The element type is named from the copy constructor's label when
+-// unique. One of 9 bodies.
+-#include <new>
++// std::uninitialized_fill_n(COptimisedFace* first, unsigned int n, const COptimisedFace& x) -- STLport 4.6 _uninitialized.h: placement-copy n copies of x from first (72-byte elements, copy ctor 0x00AD0100), return the advanced pointer
++// Leaf: ??$uninitialized_fill_n@PAVCOptimisedFace@QuadricOptimiserInternals@@IV12@@std@@YIPAVCOptimisedFace@QuadricOptimiserInternals@@PAV12@IABV12@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AD1A00, 42 bytes, `__fastcall` (first in ecx, n in edx, `ret 4`).
++// Identity: spelt as its caller vector<COptimisedFace>::_M_fill_insert 0x00AD54F0 binds it on the shared headers (was the
++//   generated stand-in UninitFillN_CElement72_00ad0100_00ad1a00); element engine/QuadricOptimiserTypes.h COptimisedFace (Ego_r.pdb).
++// Layout: as 0x00AD54F0 (same includes / opt-ins; FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE keeps it the out-of-line __fastcall COMDAT).
++#define FABLE_RETAIL_STLP_PASS22_COPY_BACKWARD_FASTCALL
++#define FABLE_RETAIL_STLP_FILL_FASTCALL
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_THEME_FILL_HELPERS_PASS30
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK_FINDNEXTSUBCHUNKOFTYPE
++#define FABLE_RETAIL_C3DMESHFILEPRIMITIVECHUNK
++#define FABLE_RETAIL_C3DMESHFILEPRIMITIVECHUNK_ACCESSORS
++#define FABLE_RETAIL_C3DMESHFILEVERTICESCHUNK
++#define FABLE_RETAIL_C3DMESHFILEVERTICESCHUNK_PEEKVERTEX
++#define FABLE_RETAIL_C3DMESHFILEUNIQUEVERTICESCHUNK
++#define FABLE_RETAIL_C3DMESHFILEUNIQUEVERTICESCHUNK_GETUNIQUEVERTEXINDEX
++#define FABLE_RETAIL_C3DMESHFILETRIANGLESCHUNK
++#define FABLE_RETAIL_C3DMESHFILETRIANGLESCHUNK_ACCESSORS
++#define FABLE_RETAIL_C3DMESHFILETRIANGLESCHUNK_PEEKTRIANGLE
++#define FABLE_RETAIL_C3DMESHFILEGROUPCHUNK
++#define FABLE_RETAIL_C3DMESHFILEGROUPCHUNK_ACCESSORS
++#define FABLE_RETAIL_C3DVERTEXBLEND2_GETTERS
++#define FABLE_RETAIL_QUADRIC_CUNIQUEVERTEX
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDVERTEX_GROUPS
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDFACE
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDFACE_CTOR
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDEDGE
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_CTOR
++#include "engine/CArray.h"
++#include "stlport/fable_map.h"
++#include "engine/CCountedPointer.h"
++#include "engine/C3DVector.h"
++#include "engine/C3DMeshFilePrimitiveChunk.h"
++#include "engine/C3DMeshFileVerticesChunk.h"
++#include "engine/C3DMeshFileUniqueVerticesChunk.h"
++#include "engine/C3DMeshFileTrianglesChunk.h"
++#include "engine/C3DMeshFileGroupChunk.h"
++#include "engine/QuadricOptimiserTypes.h"
++#include "engine/COptimisedPrimitive.h"
+ 
+-struct CElement72_00ad0100 {
+-    unsigned char _body[0x48];
+-    CElement72_00ad0100(const CElement72_00ad0100& other);           // 0x00AD0100
+-};
+-
+-CElement72_00ad0100* __fastcall UninitFillN_CElement72_00ad0100_00ad1a00(CElement72_00ad0100* first, unsigned long count, const CElement72_00ad0100& value)
+-{
+-    for (; 0 < count; --count, ++first)
+-        new (first) CElement72_00ad0100(value);
+-    return first;
+-}
+\ No newline at end of file
++template QuadricOptimiserInternals::COptimisedFace* std::uninitialized_fill_n(QuadricOptimiserInternals::COptimisedFace*, unsigned int, const QuadricOptimiserInternals::COptimisedFace&);
+diff --git a/rebuild/src/compiled/00/ad/std_vectorInsertFillNElement72_00ad54f0.cpp b/rebuild/src/compiled/00/ad/std_vectorInsertFillNElement72_00ad54f0.cpp
+index 7cd0fbe80a..b7ec375eeb 100644
+--- a/rebuild/src/compiled/00/ad/std_vectorInsertFillNElement72_00ad54f0.cpp
++++ b/rebuild/src/compiled/00/ad/std_vectorInsertFillNElement72_00ad54f0.cpp
+@@ -1,63 +1,54 @@
+-// 00ad54f0 N00ad54f0::vector<Element>::_M_fill_insert (STLport; catalog: vector_InsertFillN_Element72)
+-// Flags: /O2 /Oy /W3
+-// Leaf: _M_fill_insert
+-// Layout: oracle element stride 72 bytes and local copy/destruction call offsets; uncertain element identity.
+-#include "fable_compiler.h"
+-#include <new>
+-extern "C" void* __cdecl malloc(unsigned int);
+-namespace N00ad54f0 {
+-struct __false_type { __false_type() {} }; struct random_access_iterator_tag { random_access_iterator_tag() {} };
++// std::vector<QuadricOptimiserInternals::COptimisedFace>::_M_fill_insert(pointer pos, size_type n, const value_type& x) -- STLport 4.6 vector.c fill insert of n copies of x at pos for the 72-byte COptimisedFace element: in place (copy the tail up, copy_backward, fill) when capacity allows, else _M_insert_overflow
++// Leaf: ?_M_fill_insert@?$vector@VCOptimisedFace@QuadricOptimiserInternals@@V?$allocator@VCOptimisedFace@QuadricOptimiserInternals@@@std@@@std@@QAEXPAVCOptimisedFace@QuadricOptimiserInternals@@IABV34@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AD54F0, thiscall `ret 0Ch`.
++// Identity: element COptimisedFace (Ego_r.pdb, 72 bytes; out-of-line implicit copy ctor 0x00AD0100); spelt as its callers
++//   COptimisedPrimitive::COptimisedPrimitive 0x00ACDB80 and 0x00AD6860 bind it on the shared headers.
++// Callees (out of line, __fastcall through the headers' existing opt-ins): __uninitialized_copy 0x00AD1990, __copy_backward_ptrs
++//   0x00AD19C0 (its random-access __copy_backward inline), fill 0x00AD04A0, uninitialized_fill_n 0x00AD1A00, _M_insert_overflow 0x00AD4100.
++// Layout: engine/QuadricOptimiserTypes.h COptimisedFace (FABLE_RETAIL_QUADRIC_COPTIMISEDFACE) and stlport/fable_containers.h, with the
++//   includes / opt-ins of the landed caller 0x00ACDB80 plus the per-helper fastcall opt-ins (no // Flags change).
++#define FABLE_RETAIL_STLP_PASS22_COPY_BACKWARD_FASTCALL
++#define FABLE_RETAIL_STLP_FILL_FASTCALL
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_THEME_FILL_HELPERS_PASS30
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK_FINDNEXTSUBCHUNKOFTYPE
++#define FABLE_RETAIL_C3DMESHFILEPRIMITIVECHUNK
++#define FABLE_RETAIL_C3DMESHFILEPRIMITIVECHUNK_ACCESSORS
++#define FABLE_RETAIL_C3DMESHFILEVERTICESCHUNK
++#define FABLE_RETAIL_C3DMESHFILEVERTICESCHUNK_PEEKVERTEX
++#define FABLE_RETAIL_C3DMESHFILEUNIQUEVERTICESCHUNK
++#define FABLE_RETAIL_C3DMESHFILEUNIQUEVERTICESCHUNK_GETUNIQUEVERTEXINDEX
++#define FABLE_RETAIL_C3DMESHFILETRIANGLESCHUNK
++#define FABLE_RETAIL_C3DMESHFILETRIANGLESCHUNK_ACCESSORS
++#define FABLE_RETAIL_C3DMESHFILETRIANGLESCHUNK_PEEKTRIANGLE
++#define FABLE_RETAIL_C3DMESHFILEGROUPCHUNK
++#define FABLE_RETAIL_C3DMESHFILEGROUPCHUNK_ACCESSORS
++#define FABLE_RETAIL_C3DVERTEXBLEND2_GETTERS
++#define FABLE_RETAIL_QUADRIC_CUNIQUEVERTEX
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDVERTEX_GROUPS
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDFACE
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDFACE_CTOR
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDEDGE
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_CTOR
++#include "engine/CArray.h"
++#include "stlport/fable_map.h"
++#include "engine/CCountedPointer.h"
++#include "engine/C3DVector.h"
++#include "engine/C3DMeshFilePrimitiveChunk.h"
++#include "engine/C3DMeshFileVerticesChunk.h"
++#include "engine/C3DMeshFileUniqueVerticesChunk.h"
++#include "engine/C3DMeshFileTrianglesChunk.h"
++#include "engine/C3DMeshFileGroupChunk.h"
++#include "engine/QuadricOptimiserTypes.h"
++#include "engine/COptimisedPrimitive.h"
+ 
+-extern "C" void __cdecl free(void*);
+-struct Buffer {
+- unsigned int* _M_start; unsigned int* _M_finish; unsigned int* _M_end_of_storage;
+- Buffer(); Buffer(const Buffer&); Buffer& operator=(const Buffer&);
+- FABLE_FORCEINLINE ~Buffer() { if(_M_start) free(_M_start); }
+-};
+-struct String { unsigned int W0; String(); String(const String&); ~String(); String& operator=(const String&); };
+-struct Element { unsigned int W0; unsigned int Data[17]; Element(); Element(const Element&); Element& operator=(const Element&); };
+-void _Construct(Element*,const Element&);
+-#pragma auto_inline(off)
+-template<class T> __declspec(noinline) T* __fastcall __uninitialized_copy(T* first,T* last,T* out,const __false_type&) { for(;first!=last;++first,++out) _Construct(out,*first); return out; }
+-template<class T> __declspec(noinline) T* __fastcall __copy_backward(T* first,T* last,T* out,const random_access_iterator_tag&) { for(int n=int(last-first);n>0;--n) *--out=*--last; return out; }
+-template<class T> __declspec(noinline) void __fastcall fill(T* first,T* last,const T& x) { for(;first!=last;++first) *first=x; }
+-template<class T> __declspec(noinline) T* __fastcall __uninitialized_fill_n(T* first,unsigned int n,const T& x) { for(;n>0;--n,++first) _Construct(first,x); return first; }
+-#pragma auto_inline(on)
+-template<class T> FABLE_FORCEINLINE T* __copy_backward_ptrs(T* first,T* last,T* out,const __false_type&) { return __copy_backward(first,last,out,random_access_iterator_tag()); }
+-template<class T> FABLE_FORCEINLINE T* UninitializedFillN(T* first,unsigned int n,const T& x){return __uninitialized_fill_n(first,n,x);}
+-template<class T> struct vector {
+- T* _M_start; T* _M_finish; T* _M_end_of_storage;
+- template<class Tag> __declspec(noinline) void _M_insert_overflow(T* pos,const T& x,const Tag&,unsigned int n,bool atend=false);
+- void _M_fill_insert(T* pos,unsigned int n,const T& x);
+-};
+-template<class T>template<class Tag> __declspec(noinline) void vector<T>::_M_insert_overflow(T* pos,const T& x,const Tag&,unsigned int n,bool atend){
+- unsigned int old_size=(unsigned int)(_M_finish-_M_start);unsigned int grow=old_size<n?n:old_size;unsigned int len=old_size+grow;T* start=len?(T*)malloc(sizeof(T)*len):0;T* out=start;
+- for(T* p=_M_start;p!=pos;++p,++out)if(out)new(out)T(*p);
+- for(unsigned int i=0;i<n;++i,++out)if(out)new(out)T(x);
+- if(!atend)for(T* p=pos;p!=_M_finish;++p,++out)if(out)new(out)T(*p);
+- for(T* p=_M_start;p!=_M_finish;++p)p->~T();if(_M_start)free(_M_start);_M_start=start;_M_finish=out;_M_end_of_storage=start+len;
+-}
+-template<class T> void vector<T>::_M_fill_insert(T* pos,unsigned int n,const T& x) {
+- if(n!=0) {
+-  if((unsigned int)(_M_end_of_storage-_M_finish)>=n) {
+-   T x_copy=x;
+-   const unsigned int after=_M_finish-pos;
+-   T* old_finish=_M_finish;
+-   if(after>n) {
+-    __uninitialized_copy(_M_finish-n,_M_finish,_M_finish,__false_type());
+-    _M_finish+=n;
+-    __copy_backward_ptrs(pos,old_finish-n,old_finish,__false_type());
+-    fill(pos,pos+n,x_copy);
+-   } else {
+-    UninitializedFillN(_M_finish,n-after,x_copy);
+-    _M_finish+=n-after;
+-    __uninitialized_copy(pos,old_finish,_M_finish,__false_type());
+-    _M_finish+=after;
+-    fill(pos,old_finish,x_copy);
+-   }
+-  } else _M_insert_overflow(pos,x,__false_type(),n);
+- }
+-}
+-template void vector<Element>::_M_fill_insert(Element*,unsigned int,const Element&);
+-
+-}
+\ No newline at end of file
++template void std::vector<QuadricOptimiserInternals::COptimisedFace, std::allocator<QuadricOptimiserInternals::COptimisedFace> >::_M_fill_insert(QuadricOptimiserInternals::COptimisedFace*, unsigned int, const QuadricOptimiserInternals::COptimisedFace&);
