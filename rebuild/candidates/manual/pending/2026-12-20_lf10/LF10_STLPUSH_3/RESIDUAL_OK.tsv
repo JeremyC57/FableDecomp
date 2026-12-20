@@ -1,0 +1,2 @@
+symbol	reason
+?push_back@CGoodsPlaceVector@@QAEXABUSGoodsPlace@@@Z	respell_batch: the text census greps `CGoodsPlaceVector::push_back`, which also matches 0 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00778210

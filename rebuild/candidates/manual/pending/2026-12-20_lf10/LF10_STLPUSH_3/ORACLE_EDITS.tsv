@@ -1,0 +1,2 @@
+address	field	old	new
+00778210	name	CGoodsPlaceVector::push_back	std::vector<CTCShop::GoodsPlace>::push_back
