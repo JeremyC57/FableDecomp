@@ -1,0 +1,233 @@
+diff --git a/rebuild/src/compiled/00/63/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_006334f0.cpp b/rebuild/src/compiled/00/63/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_006334f0.cpp
+index 1e57c43559..d5928c615c 100644
+--- a/rebuild/src/compiled/00/63/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_006334f0.cpp
++++ b/rebuild/src/compiled/00/63/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_006334f0.cpp
+@@ -1,24 +1,26 @@
+-// Retail 0x006334f0
+-// void __fastcall _Dest_val(Owner* this, allocator*, pair*)
+-// push esi; mov esi,ecx; mov ecx,[esi+0x140]; call 0xa0d2d0;
+-// mov ecx,[esi+0x1a4]; call 0xa0d2d0; pop esi; ret 8
++// CPlayer::UninitModeClickPastText(EPlayerMode mode, CProcessedInput* input) -- leave the mode: take the click-past-text (+0x140) and cut-scene (+0x1a4) input processes off the player interface
++// Leaf: ?UninitModeClickPastText@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006334F0: `push esi ; mov esi,ecx ; mov ecx,[esi+140h] ; call 0x00A0D2D0 ; mov ecx,[esi+1A4h] ; call 0x00A0D2D0 ; pop esi ; ret 8`.
++// Identity: Ego_r.pdb 0x00553AA0 + FableWin.pdb 0x01F5CD10 ?UninitModeClickPastText@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z (private; one of the PlayerModeInfo
++//   Init/Uninit members, engine/CPlayer.h). Ego_r places UninitModeClickPastText / UninitModeCutScene 0x20 apart (0x00553AA0 / 0x00553AC0), as retail
++//   0x006334F0 / 0x00633510; the landed caller 0x0121AF20 (CPlayer's PlayerModeInfo dynamic initializer) binds this exact spelling here
++//   (rebuild/oracles/reloc_bindings.tsv). The two bodies are byte-identical in retail (both modes drop both processes).
++//   Was the stand-in Owner::_Dest_val_helper (a propagated STL label).
++// Body: InputProcessClickPastText / InputProcessCutScene (boost::scoped_ptr, Ego_r +0x140 / +0x1A4) ->RemoveFromInterface() (CAInputProcess 0x00A0D2D0).
++#define FABLE_RETAIL_PLAYER
++#define FABLE_RETAIL_PLAYER_INPUTPROCESSES
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_SCOPED_PTR_RESET
++#define FABLE_RETAIL_INPUTPROCESS
++#define FABLE_RETAIL_CAINPUTPROCESS_REMOVEFROMINTERFACE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CPlayer.h"
++#include "engine/CInputProcessClickPastText.h"
++#include "engine/CInputProcessCutScene.h"
+ 
+-class CAInputProcess { public:
+-    int pad;
+-public:
+-    void RemoveFromInterface();   // 0x00A0D2D0
+-};
+-
+-struct Owner {
+-    char pad[0x140];
+-    CAInputProcess* m_a;        // +0x140
+-    char pad2[0x1a4 - 0x140 - 4];
+-    CAInputProcess* m_b;        // +0x1a4
+-    void _Dest_val_helper(void* al, void* pr);
+-};
+-
+-void Owner::_Dest_val_helper(void* al, void* pr)
++void CPlayer::UninitModeClickPastText(EPlayerMode mode, CProcessedInput* input)
+ {
+-    m_a->RemoveFromInterface();
+-    m_b->RemoveFromInterface();
+-}
+\ No newline at end of file
++    InputProcessClickPastText->RemoveFromInterface();
++    InputProcessCutScene->RemoveFromInterface();
++}
+diff --git a/rebuild/src/compiled/00/63/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00633510.cpp b/rebuild/src/compiled/00/63/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00633510.cpp
+index 1e57c43559..4a89b925b3 100644
+--- a/rebuild/src/compiled/00/63/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00633510.cpp
++++ b/rebuild/src/compiled/00/63/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00633510.cpp
+@@ -1,24 +1,26 @@
+-// Retail 0x006334f0
+-// void __fastcall _Dest_val(Owner* this, allocator*, pair*)
+-// push esi; mov esi,ecx; mov ecx,[esi+0x140]; call 0xa0d2d0;
+-// mov ecx,[esi+0x1a4]; call 0xa0d2d0; pop esi; ret 8
++// CPlayer::UninitModeCutScene(EPlayerMode mode, CProcessedInput* input) -- leave the mode: take the click-past-text (+0x140) and cut-scene (+0x1a4) input processes off the player interface
++// Leaf: ?UninitModeCutScene@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00633510: `push esi ; mov esi,ecx ; mov ecx,[esi+140h] ; call 0x00A0D2D0 ; mov ecx,[esi+1A4h] ; call 0x00A0D2D0 ; pop esi ; ret 8`.
++// Identity: Ego_r.pdb 0x00553AC0 + FableWin.pdb 0x01F5CE40 ?UninitModeCutScene@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z (private; one of the PlayerModeInfo
++//   Init/Uninit members, engine/CPlayer.h). Ego_r places UninitModeClickPastText / UninitModeCutScene 0x20 apart (0x00553AA0 / 0x00553AC0), as retail
++//   0x006334F0 / 0x00633510; the landed caller 0x0121AF20 (CPlayer's PlayerModeInfo dynamic initializer) binds this exact spelling here
++//   (rebuild/oracles/reloc_bindings.tsv). The two bodies are byte-identical in retail (both modes drop both processes).
++//   Was the stand-in Owner::_Dest_val_helper (a propagated STL label).
++// Body: InputProcessClickPastText / InputProcessCutScene (boost::scoped_ptr, Ego_r +0x140 / +0x1A4) ->RemoveFromInterface() (CAInputProcess 0x00A0D2D0).
++#define FABLE_RETAIL_PLAYER
++#define FABLE_RETAIL_PLAYER_INPUTPROCESSES
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_SCOPED_PTR_RESET
++#define FABLE_RETAIL_INPUTPROCESS
++#define FABLE_RETAIL_CAINPUTPROCESS_REMOVEFROMINTERFACE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CPlayer.h"
++#include "engine/CInputProcessClickPastText.h"
++#include "engine/CInputProcessCutScene.h"
+ 
+-class CAInputProcess { public:
+-    int pad;
+-public:
+-    void RemoveFromInterface();   // 0x00A0D2D0
+-};
+-
+-struct Owner {
+-    char pad[0x140];
+-    CAInputProcess* m_a;        // +0x140
+-    char pad2[0x1a4 - 0x140 - 4];
+-    CAInputProcess* m_b;        // +0x1a4
+-    void _Dest_val_helper(void* al, void* pr);
+-};
+-
+-void Owner::_Dest_val_helper(void* al, void* pr)
++void CPlayer::UninitModeCutScene(EPlayerMode mode, CProcessedInput* input)
+ {
+-    m_a->RemoveFromInterface();
+-    m_b->RemoveFromInterface();
+-}
+\ No newline at end of file
++    InputProcessClickPastText->RemoveFromInterface();
++    InputProcessCutScene->RemoveFromInterface();
++}
+diff --git a/rebuild/tests/00/63/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_006334f0_test.cpp b/rebuild/tests/00/63/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_006334f0_test.cpp
+index 02365b786e..01a200be5a 100644
+--- a/rebuild/tests/00/63/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_006334f0_test.cpp
++++ b/rebuild/tests/00/63/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_006334f0_test.cpp
+@@ -1,45 +1,46 @@
++// Behaviour test (classes renamed *Model) for CPlayer::UninitModeClickPastText (0x006334f0): portable model of the row (engine/CPlayer.h InputProcessClickPastText +0x140 and
++// InputProcessCutScene +0x1a4, both taken off the interface in member order; the mode arguments are unused).
+ #include <cstdio>
+ 
+-struct Sub {
+-    int pad;
+-    void Helper();
+-};
++class CAInputProcessModel { public: int pad; void RemoveFromInterface(); };
++typedef long EPlayerMode;
++class CProcessedInput;
+ 
+-struct Owner {
++class CPlayerModel { public:
+     char pad[0x140];
+-    Sub* m_a;
++    CAInputProcessModel* InputProcessClickPastText;   // +0x140
+     char pad2[0x1a4 - 0x140 - 4];
+-    Sub* m_b;
+-    void _Dest_val_helper(void* al, void* pr);
++    CAInputProcessModel* InputProcessCutScene;        // +0x1a4
++    void UninitModeClickPastText(EPlayerMode mode, CProcessedInput* input);
+ };
+ 
+ static int g_calls = 0;
+-static Sub* g_seen[4];
++static CAInputProcessModel* g_seen[4];
+ 
+-void Sub::Helper()
++void CAInputProcessModel::RemoveFromInterface()
+ {
+     if (g_calls < 4) g_seen[g_calls] = this;
+     g_calls++;
+ }
+ 
+-void Owner::_Dest_val_helper(void* al, void* pr)
++void CPlayerModel::UninitModeClickPastText(EPlayerMode mode, CProcessedInput* input)
+ {
+-    m_a->Helper();
+-    m_b->Helper();
++    InputProcessClickPastText->RemoveFromInterface();
++    InputProcessCutScene->RemoveFromInterface();
+ }
+ 
+ int main()
+ {
+-    Owner o;
+-    Sub a, b;
+-    o.m_a = &a;
+-    o.m_b = &b;
++    CPlayerModel p;
++    CAInputProcessModel a, b;
++    p.InputProcessClickPastText = &a;
++    p.InputProcessCutScene = &b;
+     g_calls = 0;
+-    o._Dest_val_helper((void*)0x1234, (void*)0x5678);
++    p.UninitModeClickPastText(3, (CProcessedInput*)0);
+     if (g_calls == 2 && g_seen[0] == &a && g_seen[1] == &b) {
+         printf("DEST_VAL_OK\n");
+         return 0;
+     }
+     printf("FAIL calls=%d\n", g_calls);
+     return 1;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/63/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00633510_test.cpp b/rebuild/tests/00/63/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00633510_test.cpp
+index 3ab186685c..5b7b710bbb 100644
+--- a/rebuild/tests/00/63/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00633510_test.cpp
++++ b/rebuild/tests/00/63/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00633510_test.cpp
+@@ -1,2 +1,46 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00633510\n"); return 0; }
+\ No newline at end of file
++// Behaviour test (classes renamed *Model) for CPlayer::UninitModeCutScene (0x00633510): portable model of the row (engine/CPlayer.h InputProcessClickPastText +0x140 and
++// InputProcessCutScene +0x1a4, both taken off the interface in member order; the mode arguments are unused).
++#include <cstdio>
++
++class CAInputProcessModel { public: int pad; void RemoveFromInterface(); };
++typedef long EPlayerMode;
++class CProcessedInput;
++
++class CPlayerModel { public:
++    char pad[0x140];
++    CAInputProcessModel* InputProcessClickPastText;   // +0x140
++    char pad2[0x1a4 - 0x140 - 4];
++    CAInputProcessModel* InputProcessCutScene;        // +0x1a4
++    void UninitModeCutScene(EPlayerMode mode, CProcessedInput* input);
++};
++
++static int g_calls = 0;
++static CAInputProcessModel* g_seen[4];
++
++void CAInputProcessModel::RemoveFromInterface()
++{
++    if (g_calls < 4) g_seen[g_calls] = this;
++    g_calls++;
++}
++
++void CPlayerModel::UninitModeCutScene(EPlayerMode mode, CProcessedInput* input)
++{
++    InputProcessClickPastText->RemoveFromInterface();
++    InputProcessCutScene->RemoveFromInterface();
++}
++
++int main()
++{
++    CPlayerModel p;
++    CAInputProcessModel a, b;
++    p.InputProcessClickPastText = &a;
++    p.InputProcessCutScene = &b;
++    g_calls = 0;
++    p.UninitModeCutScene(3, (CProcessedInput*)0);
++    if (g_calls == 2 && g_seen[0] == &a && g_seen[1] == &b) {
++        printf("PASS_00633510\n");
++        return 0;
++    }
++    printf("FAIL calls=%d\n", g_calls);
++    return 1;
++}
