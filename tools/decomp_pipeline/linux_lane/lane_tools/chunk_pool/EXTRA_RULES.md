@@ -1308,3 +1308,7 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   - The row stays LEAFEQ / OBJEQ.
   - Main is told before each further kit uses it.
 - **Header-only kits (coordinator, CX1e).** An edit to a header that already has includers lands only through the gate, as a header-only kit (4b "N includers, 0 differ"), never as a bare coordinator commit. A brand-new header with no includers may be committed alone (engine/CBaseList.h, ef067316bb).
+- **Differing pre-existing definer extension (coordinator, LF8_EVTGDEL_1).** The CPCALL_2 rule also covers this case: the differing copy was the only definer of the spelling at HEAD, it is unreferenced, and it sits outside the kit's include closure. The kit then adds the correct body beside it, so the link gets no worse, even though the copy's code differs. Example: 0x008643A0's ??_G calls an out-of-line ~D that retail inlines.
+  - The README names the copy.
+  - The follow-up that moves its row onto the shared model is listed.
+  - Main reads it before shipping (SHIP_DIFFCOPY_OK).

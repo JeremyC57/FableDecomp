@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+007222f0	?Reset@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAEXPAVCMeshMorphSet@CTCAppearanceMorphBase@@@Z	pdb	Ego_r.pdb 0x0056CA80 + FableWin.pdb 0x01E4D430 ?Reset@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAEXPAVCMeshMorphSet@CTCAppearanceMorphBase@@@Z; the oracle name is already CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet>::Reset	C

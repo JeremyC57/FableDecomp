@@ -1,0 +1,7 @@
+address	head_leaf	new_leaf	map_old	map_new
+005c0754	??_GCEventBase@@UAEPAXI@Z	??_GCEventReceivedItemInInventory@NEntityEvents@@UAEPAXI@Z	?MakeOne@@YAPAXXZ	?MakeOne@?A0x00000000@@YAPAXXZ
+005c0754	??_GCEventBase@@UAEPAXI@Z	??_GCEventReceivedItemInInventory@NEntityEvents@@UAEPAXI@Z	??_7CEventBase@@6B@	??_7CEventBase@NEntityEvents@@6B@
+00864e00	??_GCEventBase@@UAEPAXI@Z	??_GCEventHeroHasBeenSpokenToByVillagers@NEntityEvents@@UAEPAXI@Z	?MakeOne@@YAPAXXZ	?MakeOne@?A0x00000000@@YAPAXXZ
+00864e00	??_GCEventBase@@UAEPAXI@Z	??_GCEventHeroHasBeenSpokenToByVillagers@NEntityEvents@@UAEPAXI@Z	??_7CEventBase@@6B@	??_7CEventBase@NEntityEvents@@6B@
+0087dd70	??_GCEventBase@@UAEPAXI@Z	??_GCEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z	?MakeOne@@YAPAXXZ	?MakeOne@?A0x00000000@@YAPAXXZ
+0087dd70	??_GCEventBase@@UAEPAXI@Z	??_GCEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z	??_7CEventBase@@6B@	??_7CEventBase@NEntityEvents@@6B@

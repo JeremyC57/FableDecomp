@@ -1,0 +1,4 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+005c0754	LF8	respell	X_self	self_other	??_GCEventReceivedItemInInventory@NEntityEvents@@UAEPAXI@Z	005c0754	
+00864e00	LF8	respell	X_self	self_other	??_GCEventHeroHasBeenSpokenToByVillagers@NEntityEvents@@UAEPAXI@Z	00864e00	
+0087dd70	LF8	respell	X_self	self_other	??_GCEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z	0087dd70	

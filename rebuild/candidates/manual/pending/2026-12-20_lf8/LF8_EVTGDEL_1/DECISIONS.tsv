@@ -1,0 +1,4 @@
+address	new_symbol	basis	evidence	lane
+005c0754	??_GCEventReceivedItemInInventory@NEntityEvents@@UAEPAXI@Z	pdb	RTTI vftable 0x01253C8C (.?AVCEventReceivedItemInInventory@NEntityEvents@@) slot 0; FableWin.pdb ??_G 0x023665A2 + Ego_d ??_E (egod_carved_names.tsv)	A
+00864e00	??_GCEventHeroHasBeenSpokenToByVillagers@NEntityEvents@@UAEPAXI@Z	pdb	RTTI vftable 0x01276E00 (.?AVCEventHeroHasBeenSpokenToByVillagers@NEntityEvents@@) slot 0; FableWin.pdb ??_E 0x02817900 + Ego_d ??_G	A
+0087dd70	??_GCEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z	pdb	RTTI vftable 0x01277874 (.?AVCEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@) slot 0; FableWin.pdb ??_E 0x02873520 + Ego_d ??_G	A

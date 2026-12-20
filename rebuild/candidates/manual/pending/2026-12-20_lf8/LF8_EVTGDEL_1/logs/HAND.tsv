@@ -1,0 +1,7 @@
+owner	old	new	target
+005c0754	?MakeOne@@YAPAXXZ	?MakeOne@?A0x00000000@@YAPAXXZ	-
+00864e00	?MakeOne@@YAPAXXZ	?MakeOne@?A0x00000000@@YAPAXXZ	-
+0087dd70	?MakeOne@@YAPAXXZ	?MakeOne@?A0x00000000@@YAPAXXZ	-
+005c0754	??_7CEventBase@@6B@	??_7CEventBase@NEntityEvents@@6B@	0124f2c4
+00864e00	??_7CEventBase@@6B@	??_7CEventBase@NEntityEvents@@6B@	0124f2c4
+0087dd70	??_7CEventBase@@6B@	??_7CEventBase@NEntityEvents@@6B@	0124f2c4

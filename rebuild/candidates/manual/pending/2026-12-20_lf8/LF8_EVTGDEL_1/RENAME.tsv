@@ -1,0 +1,10 @@
+old	new	address	note
+??_GCEventBase@@UAEPAXI@Z	??_GCEventReceivedItemInInventory@NEntityEvents@@UAEPAXI@Z	005c0754	the self (respell_batch)
+?MakeOne@@YAPAXXZ	?MakeOne@?A0x00000000@@YAPAXXZ	005c0754	a definition inside the object with no retail target (HAND, map only) (respell_batch)
+??_7CEventBase@@6B@	??_7CEventBase@NEntityEvents@@6B@	005c0754	the call / reference to 0x0124F2C4 (respell_batch)
+??_GCEventBase@@UAEPAXI@Z	??_GCEventHeroHasBeenSpokenToByVillagers@NEntityEvents@@UAEPAXI@Z	00864e00	the self (respell_batch)
+?MakeOne@@YAPAXXZ	?MakeOne@?A0x00000000@@YAPAXXZ	00864e00	a definition inside the object with no retail target (HAND, map only) (respell_batch)
+??_7CEventBase@@6B@	??_7CEventBase@NEntityEvents@@6B@	00864e00	the call / reference to 0x0124F2C4 (respell_batch)
+??_GCEventBase@@UAEPAXI@Z	??_GCEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z	0087dd70	the self (respell_batch)
+?MakeOne@@YAPAXXZ	?MakeOne@?A0x00000000@@YAPAXXZ	0087dd70	a definition inside the object with no retail target (HAND, map only) (respell_batch)
+??_7CEventBase@@6B@	??_7CEventBase@NEntityEvents@@6B@	0087dd70	the call / reference to 0x0124F2C4 (respell_batch)
