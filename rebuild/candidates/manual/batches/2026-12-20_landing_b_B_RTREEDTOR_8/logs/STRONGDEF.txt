@@ -1,0 +1,2 @@
+SAME	0x009F1130 new self (pickany) v 0x009F13C0 (pickany): ??1?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@ [comdat_cmp IDENTICAL]
+SAME	0x009F1130 new self (pickany) v 0x009F1400 (pickany): ??1?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@ [comdat_cmp IDENTICAL]

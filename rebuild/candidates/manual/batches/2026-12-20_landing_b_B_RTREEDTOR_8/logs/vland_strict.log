@@ -1,0 +1,9 @@
+addr       parity           behav  name
+009f1130   WARN STANDIN_LEAF ??1?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAE@XZ (catalog CRetailTree_erase009f0d40::~CRetailTree_erase009f0d40; names another function)
+009f1130   RELOCATION_MATCH PASS   ~CRetailTree_erase009f0d40
+009f1400   WARN STANDIN_LEAF ??1?$map@KUCSectionDesc@CCodeSectionManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@4@@std@@QAE@XZ (catalog CRetailTree_erase009f0d40::~CRetailTree_erase009f0d40; names another function)
+009f1400   RELOCATION_MATCH PASS   ~CRetailTree_erase009f0d40
+
+WINS: 2
+  009f1130 RELOCATION_MATCH CRetailTree_erase009f0d40::??1?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAE@XZ
+  009f1400 RELOCATION_MATCH CRetailTree_erase009f0d40::??1?$map@KUCSectionDesc@CCodeSectionManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@4@@std@@QAE@XZ

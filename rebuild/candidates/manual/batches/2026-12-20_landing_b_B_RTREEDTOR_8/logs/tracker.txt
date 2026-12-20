@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	009f1130	standin	->	agree_descriptive	1	??1?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAE@XZ
+MOVE	009f1400	standin	->	agree_descriptive	1	??1?$map@KUCSectionDesc@CCodeSectionManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@4@@std@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0
