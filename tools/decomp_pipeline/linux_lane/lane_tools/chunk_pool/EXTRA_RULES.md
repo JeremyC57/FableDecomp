@@ -1375,3 +1375,12 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
     new home form and counts as first of its form.
   - The 68-row CAudioObject -> CCodaSource family port is not started by default. Only the slice that closes the two LEFT spellings comes
     next; the rest is a follow-up ranked against the open list.
+  - Amendment (advisor, LF13): no new `.inl` is needed for GetEvent. The landed opt-in FABLE_RETAIL_CTCENTITYEVENTS_GETEVENT_BODY in
+    engine/CTCEntityEvents.h (NF67) already holds the shared body, used by six rows, so it is a landed form and needs no first-of-form review.
+    LF12_GETEVENT_2 is one kit of three rows (homes 0x008D47A0 / 0x008D4840 and caller 0x008D0FB0; the homes never ship alone). It adds three
+    default-off opt-ins:
+    - GETEVENT_BODY_TYPED: the README cites the PDB sets showing the filters instantiated on E*, and each instantiation is compiled under one
+      branch in every unit.
+    - HitBase.h CANONICAL_BASE, exclusive with PASS26 by #if order.
+    - EventFilters.h FRAME_FILTERS_INLINE, valid only if no landed object defines those operator() out of line (symbol map and census cache).
+    4b shows 0 includers differ, including the four GETEVENT_BODY users in B's band.
