@@ -1548,3 +1548,6 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   row whose data relocations change spelling and addend together (0x00C4D440 / 0x00C4D4B0: made-up globals -> g_SalCaps +4 / +0x1C / +0x88) is
   staged as a replace owner with hand self / table lines, so gate step 7d (leafeq --data-addend) proves it; no private respell_batch copy.
   The kit carries DATA_ADDEND.tsv in its output.
+- **plan5 RESERVED "CODEX C10_unknown_unverified" rows (coordinator, LF17 RTREECALLEE_2).** A row held only by that stale catalog bucket, and
+  in no active list (cx1_list.tsv, CX1_owned.txt, any in-flight file but the producer's own), is released to link_first like the
+  plan5/assign/parked rows; the README cites this line and the reserved.py hit.
