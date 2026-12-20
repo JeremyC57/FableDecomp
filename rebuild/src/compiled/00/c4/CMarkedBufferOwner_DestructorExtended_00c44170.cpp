@@ -3,6 +3,10 @@
 // Retail00c44170 182bytes. Manifest Destructor_Extended is a propagated label: no vptr reset/deallocation.
 // Owner IsOpen virtualslot2 audited in retail12b5a88; shared by12b5ab0/12b7b88.
 // Address-named native views: no PDB header/RTTI mapping for this library.
+// CX1_CODASRCQ_1: 0x00C43810 is CCodaSource::ReleaseQueue (GameCODA SDK name, engine/CCodaSource.h opt-in
+//   FABLE_RETAIL_CCODASOURCE_QUEUE_API); this call was the stand-in ?Shutdown@CMarkedBufferOwner@@QAEXXZ, which no row defined.
+#define FABLE_RETAIL_CCODASOURCE_QUEUE_API
+#include "engine/CCodaSource.h"
 struct CMarkedBufferOwner;struct CResourceLink;
 struct CResourceLink {
  virtual ~CResourceLink();
@@ -36,7 +40,6 @@ struct CMarkedBufferOwner {
  unsigned char BufferState[0xc];CReferenceLease* Lease;
  unsigned char OpenState[0x58];PFNMARK MarkCallback;void* MarkContext;
  void* StateCallback;void* StateContext;unsigned char RegistrationState[0x10];void* OwnedMemory;CEAXBuffer* RegistrationID;
- void Shutdown(); //00c43810
  void Cleanup(); //00c436c0
  bool AllocateMarks(long,PFNMARK,void*);
 };
@@ -44,7 +47,7 @@ struct CMarkedBufferOwner {
 void CMarkedBufferOwner::Close(){
  if(IsOpen()){
   StateCallback=0;
-  if(Buffer.Count)Shutdown();
+  if(Buffer.Count)reinterpret_cast<CCodaSource*>(this)->ReleaseQueue();
   Cleanup();
   if(Lease){Lease->Release();Lease=0;
    if(Resource&&Resource->DetachOwner(this)){gResourceManager->Release(Resource);Resource=0;}

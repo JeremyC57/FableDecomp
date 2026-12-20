@@ -4862,7 +4862,6 @@ _Callback_00C3E260	00c3e260	00c33470
 ?UpdateBusy@CNavigation_00c35c50@@QAEXPAX0@Z	00c43370	00c35c50
 ?UpdateIdle@CNavigation_00c35c50@@QAEXPAX0@Z	00c43980	00c35c50
 ?SetTarget@CMarkedBufferOwner_00c43810@@QAE_NPAUCTarget_00c43e20@@@Z	00c43e20	00c35d50
-?Shutdown@CMarkedBufferOwner_00c43810@@QAEXXZ	00c43810	00c35d50
 _Callback_00C3CDE0	00c3cde0	00c36090
 __imp__CreateSemaphoreA@16	0143fea8	00c36120
 ?g_cmp@@3P6GHPAD0@ZA	0143feac	00c36150
@@ -5038,7 +5037,6 @@ __CIpow	00bfeb40	00c40e50
 ?Cleanup@CMarkedBufferOwner@@QAEXXZ	00c436c0	00c43ec0
 ?Release@CReferenceLease@@QAEXXZ	00c3c5f0	00c43ec0
 ?Release@CResourceManager@@QAEXPAUCResourceLink@@@Z	00c4d070	00c43ec0
-?Shutdown@CMarkedBufferOwner@@QAEXXZ	00c43810	00c43ec0
 ?gErrorState@@3UCErrorState@@A	0143bb58	00c43ec0
 ?gResourceManager@@3PAUCResourceManager@@A	0143bb5c	00c43ec0
 ?Enqueue@CircularQueue@@QAE_NPAUCSoundBuffer@@_K@Z	00c44460	00c43f80
@@ -9189,7 +9187,6 @@ __imp__strncmp	01440138	00c2ecd0
 ?GetY@CFloatPair@@QBEMXZ	00c1bd50	00c34530
 ?SetX@CFloatPair@@QAEXM@Z	00c1bd60	00c34530
 ?SetY@CFloatPair@@QAEXM@Z	00c1bd70	00c34530
-?Play@CAudioObject@@QAE_NJJJ@Z	00c43ec0	00c359e0
 ?SetOutputFlags@CAudioSystem@@QAEXK@Z	00c3da60	00c35ec0
 ??0CAllocateVisitor@@QAE@PAUCResourceWorld@@@Z	00c36270	00c362f0
 ??0CMaxValueVisitor@@QAE@XZ	00c36da0	00c37000
@@ -9209,7 +9206,6 @@ __imp__strncmp	01440138	00c2ecd0
 ?CanUseBuffer@CAudioObject@@QAE_NPAUCSoundBuffer@@@Z	00c43d30	00c43e20
 ?CreateHardwareBuffer@CSoundBuffer@@QAEJXZ	00c3c750	00c43e20
 ?Release@CSoundBuffer@@QAEXXZ	00c3c5f0	00c43e20
-?ReleaseQueue@CAudioObject@@QAEXXZ	00c43810	00c43e20
 ?Reset@CAudioObject@@QAEXXZ	00c436c0	00c43e20
 ?g_speakerCount@@3JA	0139ca04	00c448d0
 ?g_speakerMask@@3KA	0139ca08	00c448d0
@@ -17142,7 +17138,6 @@ _bitreverse	00c962b0	00c96320
 ??0CSlotTable_00c3a310@@QAE@XZ	00c3a310	00c39130
 ??0CUnprovenBase_00c39d30@@QAE@XZ	00c39d30	00c39130
 ??0CUnprovenBase_00c3a520@@QAE@XZ	00c3a520	00c39130
-?FlushQueue@CAudioObject@@QAEXXZ	00c437c0	00c43a10
 ?g_audioDirtyFlags@@3KA	0143bbfc	00c43a10
 ?FindI@CBaseList@@QBEPAU__POSITION@@PAX@Z	00cb13c0	00caafc0
 ??$__copy_backward_ptrs@PAVC3DQuad2@@PAV1@@std@@YIPAVC3DQuad2@@PAV1@00ABU__false_type@0@@Z	00ae5880	00ae6e60
@@ -28428,7 +28423,6 @@ _CODA_GetSourcePosition@4	00c35cc0	00c276b0
 ?ResizeAllocation@PKCTRArray@@QAEXJ@Z	00c32950	00c32cd0
 ?ThreadProc_00c35510@@YGKPAX@Z	00c35510	00c355e0
 __imp__SetThreadPriority@8	0143fdd0	00c355e0
-?PlaySource@CAudioObject@@QAE_NPAUCAudioSource@@JJ@Z	00c43f80	00c35a10
 _helper_00c3cd00	00c3cd00	00c36080
 ??0CCodaFrameStreamer_00c49650@@QAE@KJKKM@Z	00c49820	00c38d60
 ?Advance@CRampedParam_00c3a8f0@@QAEXPAUSItem_00c38b20@@J@Z	00c3a7d0	00c38d60
@@ -46269,3 +46263,7 @@ __real@40c90fdb	0128f608	00b4ac10
 ?ChangeOutputFormat@CDynamicOutputPin@@QAEJPBU_AMMediaType@@_J1N@Z	00cac4a0	00cac4a0
 ?ChangeMediaType@CDynamicOutputPin@@QAEJPBVCMediaType@@@Z	00cab990	00cac4a0
 ?Set@CMediaType@@QAEJABU_AMMediaType@@@Z	00cb1e50	00cb1e50
+?CreateQueue@CCodaSource@@QAE_NIP6GXPAXPBU_CQUEUEDESC@@I@ZI@Z	00c43ec0	00c359e0
+?QueueBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@_J@Z	00c43f80	00c35a10
+?ReleaseQueue@CCodaSource@@QAEXXZ	00c43810	00c35d50
+?FlushQueue@CCodaSource@@QAEXXZ	00c437c0	00c437c0

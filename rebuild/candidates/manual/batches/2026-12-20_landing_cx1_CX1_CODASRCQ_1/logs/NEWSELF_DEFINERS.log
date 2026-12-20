@@ -1,0 +1,7 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 154 landed candidate objects
+orphan check: symbol cache 154 hits, 0 compiled ($S/orphan_cache)
+  ?CreateQueue@CCodaSource@@QAE_NIP6GXPAXPBU_CQUEUEDESC@@I@ZI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FlushQueue@CCodaSource@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?QueueBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@_J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseQueue@CCodaSource@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

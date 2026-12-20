@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	00c43810	split_unknown	->	agree_descriptive	1	?ReleaseQueue@CCodaSource@@QAEXXZ
+MOVE	00c43ec0	split_unknown	->	agree_descriptive	1	?CreateQueue@CCodaSource@@QAE_NIP6GXPAXPBU_CQUEUEDESC@@I@ZI@Z
+MOVE	00c43f80	split_unknown	->	agree_descriptive	1	?QueueBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@_J@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,4 @@
+?CreateQueue@CCodaSource@@QAE_NIP6GXPAXPBU_CQUEUEDESC@@I@ZI@Z
+?FlushQueue@CCodaSource@@QAEXXZ
+?QueueBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@_J@Z
+?ReleaseQueue@CCodaSource@@QAEXXZ

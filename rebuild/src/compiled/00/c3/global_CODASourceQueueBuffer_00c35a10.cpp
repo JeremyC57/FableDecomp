@@ -8,8 +8,13 @@
 //   The sibling 0x00C35990 runs the same source check (with a null-source escape this row does not have).
 // Shape: the flag bits come through inline `(m_flags >> n) & 1` accessors (`mov edx,eax ; shr edx,2 ; test dl,1`;
 //   1-bit fields give `test al,4`); `r ? 1 : 0` gives the `neg al ; sbb ; neg` tail.
-// Callees: the global audio system (0x0143BB58)'s SetError @ 0x00C3D090 and the object's member @ 0x00C43F80
-//   (__fastcall, three words, returns a bool).
+// Callees: the global audio system (0x0143BB58)'s SetError @ 0x00C3D090 and the object's member @ 0x00C43F80,
+//   CCodaSource::QueueBuffer(CSalBuffer*, CREFTIME) (GameCODA SDK name, engine/CCodaSource.h opt-in FABLE_RETAIL_CCODASOURCE_QUEUE_API;
+//   CX1_CODASRCQ_1 respelt it from the stand-in ?PlaySource@CAudioObject@@QAE_NPAUCAudioSource@@JJ@Z, which no row defined). The time
+//   is the API's CREFTIME (the two words the caller 0x00C49470 passes as its CREFTIME); the decoration stays @16.
+#define FABLE_RETAIL_CCODASOURCE_QUEUE_API
+#include "engine/CCodaSource.h"
+
 class CCodaContext { public:
     void SetError(int a0);   // 0x00C3D090 (Ego_r.pdb ?SetError@CCodaContext@@QAEXH@Z)
 };
@@ -25,15 +30,13 @@ struct CAudioSource {
     bool IsStreamed() const { return (m_flags >> 2) & 1; }
     bool IsLocked() const { return (m_flags >> 3) & 1; }
 };
-struct CAudioObject {
-    bool PlaySource(CAudioSource* source, long a, long b);   // 0x00C43F80
-};
+struct CAudioObject;
 
-extern "C" int __stdcall CODA_SourceQueueBuffer(CAudioObject* object, CAudioSource* source, long a, long b)
+extern "C" int __stdcall CODA_SourceQueueBuffer(CAudioObject* object, CAudioSource* source, CREFTIME rtPlay)
 {
     if (source->IsStreamed() && source->IsLocked() && source->m_pending) {
         ((CCodaContext*)&g_audioSystem)->SetError(-6);
         return 0;
     }
-    return object->PlaySource(source, a, b) ? 1 : 0;
+    return reinterpret_cast<CCodaSource*>(object)->QueueBuffer(reinterpret_cast<CSalBuffer*>(source), rtPlay) ? 1 : 0;
 }

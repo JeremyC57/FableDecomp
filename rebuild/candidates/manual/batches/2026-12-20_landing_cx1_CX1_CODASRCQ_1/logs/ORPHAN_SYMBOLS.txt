@@ -1,0 +1,6 @@
+?FlushQueue@CAudioObject@@QAEXXZ	00c437c0
+?Play@CAudioObject@@QAE_NJJJ@Z	00c43ec0
+?PlaySource@CAudioObject@@QAE_NPAUCAudioSource@@JJ@Z	00c43f80
+?ReleaseQueue@CAudioObject@@QAEXXZ	00c43810
+?Shutdown@CMarkedBufferOwner@@QAEXXZ	00c43810
+?Shutdown@CMarkedBufferOwner_00c43810@@QAEXXZ	00c43810

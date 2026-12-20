@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00c35a10   WARN SHARED_HEADER_AVAILABLE CCodaContext (engine/CCodaContext.h)
+00c35a10   RELOCATION_MATCH PASS   CODA_SourceQueueBuffer
+00c43e20   WARN SHARED_HEADER_AVAILABLE CCodaContext (engine/CCodaContext.h)
+00c43e20   WARN RELOC_NAME: ?AddRef@CSoundBuffer@@QAE_NXZ -> 00c3c5d0 labelled 'CCreatureAction_FireMissileWeapon::FrameUpdate'
+00c43e20   RELOCATION_MATCH PASS   SetBuffer
+00c43ec0   WARN SHARED_HEADER_AVAILABLE CCodaContext (engine/CCodaContext.h)
+00c43ec0   WARN RELOC_NAME: ?Cleanup@CMarkedBufferOwner@@QAEXXZ -> 00c436c0 labelled 'CAudioObject::Reset'
+00c43ec0   RELOCATION_MATCH PASS   CreateQueue
+00c43f80   WARN SHARED_HEADER_AVAILABLE CCodaContext (engine/CCodaContext.h)
+00c43f80   RELOCATION_MATCH PASS   QueueBuffer
+
+WINS: 4
+  00c35a10 RELOCATION_MATCH _global::_CODA_SourceQueueBuffer@16
+  00c43e20 RELOCATION_MATCH CAudioObject::?SetBuffer@CAudioObject@@QAE_NPAUCSoundBuffer@@@Z
+  00c43ec0 RELOCATION_MATCH CMarkedBufferOwner::?CreateQueue@CCodaSource@@QAE_NIP6GXPAXPBU_CQUEUEDESC@@I@ZI@Z
+  00c43f80 RELOCATION_MATCH CAudioObject::?QueueBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@_J@Z

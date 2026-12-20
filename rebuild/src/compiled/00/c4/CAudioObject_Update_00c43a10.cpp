@@ -3,7 +3,7 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C43A10, 274 bytes, thiscall, `ret 8`.
 // Callers: the audio manager's update loop 0x00C3D56D / 0x00C3D59E (every object whose flags have a bit of 0x217 set,
 //   with the 64-bit elapsed time now - start).
-// Callees: CAudioObject::SetState 0x00C43570 (landed), FlushQueue 0x00C437C0 (landed), ReportQueueInfo 0x00C432F0 (landed
+// Callees: CAudioObject::SetState 0x00C43570 (landed), CCodaSource::FlushQueue 0x00C437C0 (SDK name, CX1_CODASRCQ_1), ReportQueueInfo 0x00C432F0 (landed
 //   under the placeholder CMarkedBufferOwner_00c43810::ReportMark; NAME_FIXES.tsv), the voice (+0x50) slots 7..10 and the
 //   `__stdcall` state-change callback +0xDC (object, low 16 flag bits, data +0xE0); global g_audioDirtyFlags 0x0143BBFC.
 // Name: descriptive (libpk: no PDB or RTTI). The class layout is the landed CAudioObject model (flags +0x10, dirty flags
@@ -22,6 +22,7 @@
 //   other callee keep their landed stand-in spellings until their own cut lands.
 #define FABLE_RETAIL_CSALSW_UPDATE_PASS30
 #define FABLE_RETAIL_CCODABUFFERQUEUE_GETPLAYBUFFER
+#define FABLE_RETAIL_CCODASOURCE_QUEUE_API                // CX1_CODASRCQ_1: CCodaSource::FlushQueue 0x00C437C0 (GameCODA SDK name)
 #include "engine/CCodaSource.h"
 class CSoundBuffer;
 class CAudioObject;
@@ -74,7 +75,6 @@ public:
     unsigned long GetState() const { return m_flags & 0x7f; }
     bool IsVirtual() const { return (m_flags >> 9) & 1; }
     void SetState(unsigned long state);             // 0x00C43570
-    void FlushQueue();                              // 0x00C437C0
     void Update(__int64 time);
 };
 
@@ -101,7 +101,7 @@ void CAudioObject::Update(__int64 time)
                 m_stateCallback(this, m_flags & 0xffff, m_stateCallbackData);
         }
         if (flags == 0 && m_queue.m_capacity != 0 && !m_queue.IsEmpty()) {
-            FlushQueue();
+            reinterpret_cast<CCodaSource*>(this)->FlushQueue();
             reinterpret_cast<CCodaSource*>(this)->QueueCallback();
         }
     }

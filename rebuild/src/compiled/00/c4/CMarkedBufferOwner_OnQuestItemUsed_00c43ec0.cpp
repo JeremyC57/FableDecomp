@@ -1,59 +1,53 @@
-// CMarkedBufferOwner::AllocateMarks(long, callback, context) -- reset state, allocate marks, bind its resource and retain notification.
-// Leaf: ?AllocateMarks@CMarkedBufferOwner@@QAE_NJP6GXPAU1@PAX1@Z1@Z
-// Retail00c43ec0 179bytes. Manifest CExclusiveAssert::OnQuestItemUsed is propagated;
-// sibling00c43810 uses this same buffer/callback layout. Calls audited directly; no RTTI class identity asserted.
-// Address-named native views: no PDB header/RTTI mapping for this library.
-struct CMarkedBufferOwner;struct CResourceLink;
-struct CResourceLink {
+// CCodaSource::CreateQueue(unsigned int nBuffers, callback, unsigned int nData) -- release any existing queue, set the source not playing, drop its current buffer (detaching the voice when it asks to be released), create the +0x54 buffer queue for nBuffers buffers, re-attach the voice, then store the queue callback and its data
+// Leaf: ?CreateQueue@CCodaSource@@QAE_NIP6GXPAXPBU_CQUEUEDESC@@I@ZI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C43EC0, 179 bytes, thiscall `ret 0Ch`, returns bool.
+// Identity (CX1_CODASRCQ_1): GameCODA SDK 2.10 CODAApi.lib CodaSource.obj ?CreateQueue@CCodaSource@@QAE_NIP6GXPAXPBU_CQUEUEDESC@@I@ZI@Z
+//   (183 bytes) has the same structure and call sequence (ReleaseQueue, SetNotPlaying, the buffer's DecRefCount, CODA.SetError,
+//   CCodaBufferQueue::Create, CCodaBufferQueue::Release), but the bytes differ (native fork, like CCodaBufferQueue::RemoveBuffer):
+//   SDK name, descriptive_names line "structure matches SDK, bytes differ (native fork)". Its only caller is the API forwarder
+//   0x00C359E0 (respelt in this kit). Was the made-up CMarkedBufferOwner::AllocateMarks (manifest label
+//   CExclusiveAssert::OnQuestItemUsed propagated).
+// Callees: ReleaseQueue 0x00C43810 (this kit; was bound as ?Shutdown@CMarkedBufferOwner@@QAEXXZ), 0x00C436C0 (SetNotPlaying;
+//   this row's landed spelling ?Cleanup@CMarkedBufferOwner@@QAEXXZ kept), the buffer's release 0x00C3C5F0, the voice's vftable
+//   slot 3 (detach), the voice manager release 0x00C4D070 on 0x0143BB5C, the queue's Create 0x00C44360 / Release 0x00C44550
+//   (stand-in spellings CircularQueue::Allocate / Release until CX1_CODAQ_1), CCodaContext::SetError 0x00C3D090 on 0x0143BB58.
+//   Every callee other than ReleaseQueue keeps this row's landed spelling through stand-in casts until its own kit.
+// Model: engine/CCodaSource.h with the add-only opt-in FABLE_RETAIL_CCODASOURCE_QUEUE_API (m_pVoice +0x50, m_Queue +0x54,
+//   m_pBuffer +0x78, m_pfnQueueCallback +0xD4, m_QueueData +0xD8).
+#define FABLE_RETAIL_CCODASOURCE_QUEUE_API
+#include "engine/CCodaSource.h"
+
+struct CMarkedBufferOwner;
+struct CResourceLink {                          // the voice's native vftable view (tables 0x012B5C10 / 5C60 / 5CD0)
  virtual ~CResourceLink();
- // Concrete native tables012b5c10/5c60/5cd0: dtor slot0; attach C596E0; stop C59710.
  virtual long AttachOwner(CMarkedBufferOwner*);
  virtual void Stop();
- virtual long DetachOwner(CMarkedBufferOwner*); // slot3, owner argument and status return audited at both call sites
+ virtual long DetachOwner(CMarkedBufferOwner*); // slot 3, owner argument and status return audited at both call sites
 };
 struct CResourceManager {void Release(CResourceLink*);}; //00c4d070
 extern CResourceManager* gResourceManager; //0143bb5c
 class CCodaContext { public:
     void SetError(int a0);   // 0x00C3D090 (Ego_r.pdb ?SetError@CCodaContext@@QAEXH@Z)
 };
-struct CErrorState {};extern CErrorState gErrorState;//0143bb58;Report00c3d090
+struct CErrorState {};extern CErrorState gErrorState;//0143bb58
 struct CReferenceLease {void Release();}; //00c3c5f0: decrement +c when nonzero
-class CSoundBuffer;
-// The +0x54 buffer queue, the landed sibling model of 0x00C437C0 / 0x00C43810 (descriptive, libpk has no PDB); was CMarkedBuffer.
-class CircularQueue { public:
- bool Allocate(long); //00c44360, allocates12 bytes per item
+class CircularQueue { public:                   // landed stand-in of CCodaBufferQueue (CX1_CODAQ_1 respells it)
+ bool Allocate(long); //00c44360, allocates 12 bytes per item
  void Release(); //00c44550
- CSoundBuffer** m_items; unsigned __int64* m_times; unsigned long m_capacity; unsigned long m_head; unsigned long m_tail;
- CSoundBuffer* m_lastItem; unsigned long m_stats[3];
+ void* m_items; void* m_times; unsigned long m_capacity; // +0x00 / +0x04 / +0x08 (the landed sibling model)
 };
-typedef void (__stdcall* PFNMARK)(CMarkedBufferOwner*,void*,void*);
-struct CRegistrationList {long Remove(long);}; //00c5ff60
-struct CRegistrationContext {unsigned char ContextPrefix[0xe4];CRegistrationList* Registrations;};
-extern CRegistrationContext* gRegistrationContext; //0143bb70
-void __cdecl ReleaseOwnedMemory(void*); //00c3c370 calls configured free callback
-struct CMarkedBufferOwner {
- virtual ~CMarkedBufferOwner(); //slot0 retail00c3cfc0
- virtual bool IsAllocated(); //slot1 retail00c3cfa0
- virtual bool IsOpen(); //slot2 retail00c3cfb0: Handle!=-1
- virtual bool Initialise(void*); //slot3 retail00c42dd0: parameter pointer, bool result
- virtual void Close(); //slot4 retail00c44170
- void* Previous;void* Next;long Handle;unsigned long Flags;
- unsigned char OwnerState[0x3c];CResourceLink* Resource;CircularQueue Buffer;
- CReferenceLease* Lease; // +0x78 (the queue's +0x18 stats were BufferState[0xc])
- unsigned char OpenState[0x58];PFNMARK MarkCallback;void* MarkContext;
- void* StateCallback;void* StateContext;unsigned char RegistrationState[0x10];void* OwnedMemory;long RegistrationID;
- void Shutdown(); //00c43810
+struct CMarkedBufferOwner {                     // landed stand-in spelling of 0x00C436C0 (CCodaSource::SetNotPlaying)
  void Cleanup(); //00c436c0
- bool AllocateMarks(long,PFNMARK,void*);
 };
 
-bool CMarkedBufferOwner::AllocateMarks(long count,PFNMARK callback,void* context){
- if(Buffer.m_capacity)Shutdown();
- Cleanup();
- if(Lease){Lease->Release();Lease=0;
-  if(Resource&&Resource->DetachOwner(this)){gResourceManager->Release(Resource);Resource=0;}
+bool CCodaSource::CreateQueue(unsigned int nBuffers, void (FABLE_STDCALL *pfnCallback)(void*, const _CQUEUEDESC*, unsigned int), unsigned int nData){
+ CMarkedBufferOwner* owner=reinterpret_cast<CMarkedBufferOwner*>(this);
+ if(reinterpret_cast<CircularQueue&>(m_Queue).m_capacity)ReleaseQueue();
+ owner->Cleanup();
+ if(m_pBuffer){reinterpret_cast<CReferenceLease*>(m_pBuffer)->Release();m_pBuffer=0;
+  if(m_pVoice&&reinterpret_cast<CResourceLink*>(m_pVoice)->DetachOwner(owner)){gResourceManager->Release(reinterpret_cast<CResourceLink*>(m_pVoice));m_pVoice=0;}
  }
- if(!Buffer.Allocate(count))return false;
- if(Resource){long error=Resource->DetachOwner(this);if(error){Buffer.Release();((CCodaContext*)&gErrorState)->SetError(error);return false;}}
- MarkCallback=callback;MarkContext=context;return true;
+ if(!reinterpret_cast<CircularQueue&>(m_Queue).Allocate((long)nBuffers))return false;
+ if(m_pVoice){long error=reinterpret_cast<CResourceLink*>(m_pVoice)->DetachOwner(owner);if(error){reinterpret_cast<CircularQueue&>(m_Queue).Release();((CCodaContext*)&gErrorState)->SetError(error);return false;}}
+ m_pfnQueueCallback=pfnCallback;m_QueueData=nData;return true;
 }

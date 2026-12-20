@@ -100,6 +100,16 @@ public:
  bool IsBufferSet()const{return m_pBuffer!=0 || (m_Queue.IsCreated() && !m_Queue.IsEmpty());}
  // Native Play returns its voice-acquisition error or zero; SDK2.10 changed this return to void.
  int Play(bool bLooping);
+#ifdef FABLE_RETAIL_CCODASOURCE_QUEUE_API
+ // Retail opt-in (CX1_CODASRCQ_1, rows 0x00C437C0 / 0x00C43810 / 0x00C43EC0 / 0x00C43F80): the GameCODA SDK 2.10 CodaSource.obj
+ // public queue members ?FlushQueue@CCodaSource@@QAEXXZ, ?ReleaseQueue@CCodaSource@@QAEXXZ,
+ // ?CreateQueue@CCodaSource@@QAE_NIP6GXPAXPBU_CQUEUEDESC@@I@ZI@Z and ?QueueBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@_J@Z.
+ // Add-only: the default branch declares none of them.
+ void FlushQueue();
+ void ReleaseQueue();
+ bool CreateQueue(unsigned int nBuffers, void (FABLE_STDCALL *pfnCallback)(void*, const _CQUEUEDESC*, unsigned int), unsigned int nData);
+ bool QueueBuffer(CSalBuffer* pBuffer, CREFTIME rtPlay);
+#endif
 protected:
  unsigned int m_ffCaps;
  unsigned int m_ffStatus;

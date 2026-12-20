@@ -1,16 +1,20 @@
-// CAudioObject::PlaySource(CSoundBuffer* buffer, unsigned __int64 startTime) -- queue a sound buffer on the audio object: when the object can take it, create its hardware buffer (a failed HRESULT goes to the audio system's error latch) and push it with its start time onto the +0x54 buffer queue
-// Leaf: ?PlaySource@CAudioObject@@QAE_NPAUCSoundBuffer@@_K@Z
+// CCodaSource::QueueBuffer(CSalBuffer* pBuffer, CREFTIME rtPlay) -- queue a buffer on the source: when the source can play it, take a use of the buffer (a failed result goes to the context's error latch) and add it with its play time to the +0x54 buffer queue
+// Leaf: ?QueueBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@_J@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C43F80, 71 bytes (+ int3 padding), __thiscall `ret 0Ch`, returns bool.
-// Identity (sweep1, 2026-10-25; FINDINGS chunk 439 "0xC43F80 = CAudioObject::PlaySource"): `this` is the libpk audio object --
-//   it calls CAudioObject::CanUseBuffer 0x00C43D30 on itself (agent439's CanUseBuffer row names this call site, 0x00C43F89, its
-//   queueing caller) and pushes onto the CircularQueue member at +0x54 (DequeueNext 0x00C44320). Its only caller is the API
-//   forwarder 0x00C35A10, catalogued _global::AudioObject_PlaySource. Descriptive names (no PDB covers libpk).
-// Label correction: the landed row was a `__fastcall` with a dummy edx argument, _global::Weapon_ProcessAnimFrameIfReady (a
-//   propagated forge auto-name), over invented CWeapon/CObj/CSub/CLogger types; the same callees and global, typed here.
-// Callees: CanUseBuffer 0x00C43D30, CSoundBuffer::CreateHardwareBuffer 0x00C3C750 (returns an HRESULT), CCodaContext::SetError
-//   0x00C3D090 on g_audioSystem 0x0143BB58, CircularQueue::Enqueue 0x00C44460 (stores the buffer at m_items[m_head] and the 64-bit
-//   start time at m_times[m_head], `ret 0Ch`).
-struct CSoundBuffer {
+// Identity (CX1_CODASRCQ_1): GameCODA SDK 2.10 CODAApi.lib CodaSource.obj ?QueueBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@_J@Z is
+//   71 bytes and byte-identical to retail with its relocations masked (CanPlayBuffer, CSalBuffer::Use, CODA.SetError,
+//   CCodaBufferQueue::AddBuffer at the same offsets). One source (the SDK; no PDB name set has GameCODA classes):
+//   descriptive_names line. Was the libpk light name CAudioObject::PlaySource(CSoundBuffer*, unsigned __int64); its only caller
+//   is the API forwarder _CODA_SourceQueueBuffer@16 0x00C35A10 (respelt in this kit).
+// Callees: 0x00C43D30 (the SDK's private CCodaSource::CanPlayBuffer; landed ?CanUseBuffer@CAudioObject@@QAE_NPAUCSoundBuffer@@@Z),
+//   0x00C3C750 (CSalBuffer::Use in the SDK; landed caller spelling ?CreateHardwareBuffer@CSoundBuffer@@QAEJXZ), CCodaContext::SetError
+//   0x00C3D090 on the context 0x0143BB58, the +0x54 queue's AddBuffer 0x00C44460 (landed stand-in spelling CircularQueue::Enqueue,
+//   respelt by CX1_CODAQ_1). Every callee keeps its landed spelling through stand-in casts until its own kit.
+// Model: engine/CCodaSource.h with the add-only opt-in FABLE_RETAIL_CCODASOURCE_QUEUE_API.
+#define FABLE_RETAIL_CCODASOURCE_QUEUE_API
+#include "engine/CCodaSource.h"
+
+struct CSoundBuffer {                           // landed stand-in spelling of the buffer (CSalBuffer)
     long CreateHardwareBuffer();                // 0x00C3C750
 };
 
@@ -21,42 +25,25 @@ class CAudioSystem {
 };
 extern CAudioSystem g_audioSystem;              // 0x0143BB58
 
-class CircularQueue {                           // the audio object's buffer queue (+0x54)
+class CircularQueue {                           // landed stand-in of CCodaBufferQueue (CX1_CODAQ_1 respells it)
 public:
     bool Enqueue(CSoundBuffer* buffer, unsigned __int64 startTime);   // 0x00C44460
-    CSoundBuffer**    m_items;                  // +0x00
-    unsigned __int64* m_times;                  // +0x04
-    unsigned long     m_capacity;               // +0x08
-    unsigned long     m_head;                   // +0x0c
-    unsigned long     m_tail;                   // +0x10
-    CSoundBuffer*     m_lastItem;               // +0x14
-    unsigned long     m_stats[3];               // +0x18
 };
-
-class CVoice;
-
-class CAudioObject {
+class CAudioObject {                            // landed stand-in spelling of 0x00C43D30 (CCodaSource::CanPlayBuffer)
 public:
-    void*         m_vptr;                       // +0x00 (vtable 0x012B5A88)
-    unsigned long m_node[2];                    // +0x04
-    unsigned long m_caps;                       // +0x0c
-    unsigned char m_pad10[0x50 - 0x10];
-    CVoice*       m_pVoice;                     // +0x50
-    CircularQueue m_queue;                      // +0x54
-    CSoundBuffer* m_pCurrentBuffer;             // +0x78
     bool CanUseBuffer(CSoundBuffer* buffer);    // 0x00C43D30
-    bool PlaySource(CSoundBuffer* buffer, unsigned __int64 startTime);
 };
 
-bool CAudioObject::PlaySource(CSoundBuffer* buffer, unsigned __int64 startTime)
+bool CCodaSource::QueueBuffer(CSalBuffer* pBuffer, CREFTIME rtPlay)
 {
-    if (CanUseBuffer(buffer)) {
+    CSoundBuffer* buffer = reinterpret_cast<CSoundBuffer*>(pBuffer);
+    if (reinterpret_cast<CAudioObject*>(this)->CanUseBuffer(buffer)) {
         long hr = buffer->CreateHardwareBuffer();
         if (hr < 0) {
             ((CCodaContext*)&g_audioSystem)->SetError(hr);
             return false;
         }
-        return m_queue.Enqueue(buffer, startTime);
+        return reinterpret_cast<CircularQueue&>(m_Queue).Enqueue(buffer, (unsigned __int64)rtPlay);
     }
     return false;
 }
