@@ -43466,7 +43466,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?ListBoxDataHelper@@YIKKKK@Z	00405ba0	0066ece6
 ?Load@CObjectTypeCollectionPalette@CLocalDetailCacheMap@@QAEXAAVCDataInputStream@@@Z	00bdedd0	00bdf010
 ?LoadThingsWithSectionNames@CWorldMap@@QAEXABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@W4ELoadType@1@@Z	00500eb0	004b2510
-?Lock@CSurface_Methods@@QAE?AVCSurfaceLockedRect@@K@Z	009f33e0	009f3520
 ?LookUpInventoryItemDef@@YIJJ@Z	005d9710	00584157
 ?LowerBound@?$CPreAllocVectorMap@KVC3DDummyObject@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@@QBEPAU?$pair@KVC3DDummyObject@@@std@@ABK@Z	00a31790	00a2e960
 ?LowerBound@?$CPreAllocVectorMap@KVC3DHelperPoint@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@@QBEPAU?$pair@KVC3DHelperPoint@@@std@@ABK@Z	00a316b0	00a2e900
@@ -46289,3 +46288,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?SuspendableProcess@?$CSpawnedFunc1@VCV_RockTrollFirstEncounterScript@NScript@@VCScriptThing@@@@UAEXXZ	00ec52f0	00ec52f0
 ?SuspendableProcess@?$CSpawnedFunc1@VCV_TalentlessBardScript@NScript@@VCScriptThing@@@@UAEXXZ	00ed9960	00ed9960
 ?SuspendableProcess@?$CSpawnedFunc1@VCPersonalScript_EmptyScript@NScript@@VCScriptThing@@@@UAEXXZ	00ef8cc0	00ef8cc0
+?CopyToMemoryAutoUnswizzle@CSurface@@QAEXPAXJ@Z	009f3520	009f3520

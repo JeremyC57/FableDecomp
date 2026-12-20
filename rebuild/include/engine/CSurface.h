@@ -86,6 +86,11 @@ public:
  // level 0 is filled with `push 80h ; push data` = (data, pitch)). Declaration only.
  void CopyFromMemoryAutoSwizzle(void* data, long pitch);  // 0x009F3470
 #endif
+#ifdef FABLE_RETAIL_CSURFACE_AUTOUNSWIZZLE
+ // Opt-in (B2 kit B_SURFLOCK_1, row 0x009F3520): Ego_r.pdb / FableWin.pdb ?CopyToMemoryAutoUnswizzle@CSurface@@QAEXPAXJ@Z, the
+ // locked surface copied row by row into a linear buffer (the PC build does no unswizzling). Declaration only.
+ void CopyToMemoryAutoUnswizzle(void* data, long pitch);  // 0x009F3520
+#endif
 #ifdef FABLE_RETAIL_CSURFACE_ASSIGN
  // Retail opt-in (chunk 2008, row 0x00B665E0): Ego_r.pdb / FableWin.pdb ??4CSurface@@QAEAAV0@ABV0@@Z, out of line in retail at
  // 0x009F2E70 (the GetSurfaceLevel result assigned, then the temporary destroyed in place). Declaration only.

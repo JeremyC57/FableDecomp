@@ -17965,7 +17965,7 @@ address	symbol	status	leaf_given
 009f3390	?GetPitch@CSurface@@QBEKXZ	RELOCATION_MATCH	?GetPitch@CSurface@@QBEKXZ
 009f33e0	?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z	MATCH	?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z
 009f3470	?CopyFromMemoryAutoSwizzle@CSurface@@QAEXPAXJ@Z	RELOCATION_MATCH	?CopyFromMemoryAutoSwizzle@CSurface@@QAEXPAXJ@Z
-009f3520	?CopyToMemoryAutoUnswizzle@CSurface_Methods@@QAEXPAXJ@Z	RELOCATION_MATCH	CopyToMemoryAutoUnswizzle
+009f3520	?CopyToMemoryAutoUnswizzle@CSurface@@QAEXPAXJ@Z	RELOCATION_MATCH	?CopyToMemoryAutoUnswizzle@CSurface@@QAEXPAXJ@Z
 009f35d0	?CanDoProperSignedConversion@CSurface@@AAE_NPBVC2DBoxI@@0ABVCPixelFormat@@@Z	RELOCATION_MATCH	?CanDoProperSignedConversion@CSurface@@AAE_NPBVC2DBoxI@@0ABVCPixelFormat@@@Z
 009f36e0	?CopyFromUnsignedDataToSignedSurface@CSurface@@AAEXPBXABVCPixelFormat@@J@Z	RELOCATION_MATCH	?CopyFromUnsignedDataToSignedSurface@CSurface@@AAEXPBXABVCPixelFormat@@J@Z
 009f37e0	?CopyFromSurface@CSurface@@QAEXPBVC2DBoxI@@ABV1@0K@Z	RELOCATION_MATCH	CopyFromSurface
@@ -31689,3 +31689,4 @@ address	symbol	status	leaf_given
 00b2d330	?UpdateDiskCacheTexture@CEngineSurfaceCompositionManager@@AAE_NAAVCCompositeSurfaceCache@@K_N@Z	RELOCATION_MATCH	?UpdateDiskCacheTexture@CEngineSurfaceCompositionManager@@AAE_NAAVCCompositeSurfaceCache@@K_N@Z
 00b3ff70	?CreateNewBankMap@CEngineWorldMap@@AAEKABVCCharString@@@Z	RELOCATION_MATCH	?CreateNewBankMap@CEngineWorldMap@@AAEKABVCCharString@@@Z
 00c3c5d0	?IncRefCount@CCodaRefCounter@@QAE_NXZ	RELOCATION_MATCH	?IncRefCount@CCodaRefCounter@@QAE_NXZ
+009f2f90	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ	RELOCATION_MATCH	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ

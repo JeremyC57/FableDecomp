@@ -1,0 +1,4 @@
+# leaf ?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?Initialise@C2DExtentsI@@QAEXJJ@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DExtentsI@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CAddressOfGetDimensions@$1?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ@?A0x8c853348@@SAP8CSurface@@BE?AVC2DExtentsI@@XZXZ

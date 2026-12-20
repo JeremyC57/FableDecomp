@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/9f/CSurface_GetDimensions_009f2f90.cpp: new local class CAddressOfGetDimensions (no shared header)

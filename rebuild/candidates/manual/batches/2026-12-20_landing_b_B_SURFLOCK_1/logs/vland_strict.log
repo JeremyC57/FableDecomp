@@ -1,0 +1,5 @@
+addr       parity           behav  name
+009f2f90   MATCH            PASS   GetDimensions
+
+WINS: 1
+  009f2f90 MATCH CSurface::?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ

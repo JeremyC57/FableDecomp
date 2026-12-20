@@ -1,0 +1,6 @@
+orphan check: 2 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15653 live self addresses added)
+orphan check: 2 symbols lose their last address
+orphan check: 16 landed candidate objects
+orphan check: symbol cache 16 hits, 0 compiled ($S/orphan_cache)
+  ?CopyToMemoryAutoUnswizzle@CSurface_Methods@@QAEXPAXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Lock@CSurface_Methods@@QAE?AVCSurfaceLockedRect@@K@Z: 0 landed objects define or reference it, 0 not cleared

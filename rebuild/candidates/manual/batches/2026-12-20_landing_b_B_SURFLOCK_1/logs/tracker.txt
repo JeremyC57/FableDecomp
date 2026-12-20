@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	009f33e0	split_fixable	->	agree_pdb	1	?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z
+MOVE	009f3520	split_unknown	->	split_fixable	2	?CopyToMemoryAutoUnswizzle@CSurface@@QAEXPAXJ@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

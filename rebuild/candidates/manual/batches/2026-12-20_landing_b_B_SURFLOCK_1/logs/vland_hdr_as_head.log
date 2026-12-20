@@ -1,0 +1,5 @@
+addr       parity           behav  name
+009f3520   RELOCATION_MATCH PASS   CopyToMemoryAutoUnswizzle
+
+WINS: 1
+  009f3520 RELOCATION_MATCH CSurface::?CopyToMemoryAutoUnswizzle@CSurface@@QAEXPAXJ@Z

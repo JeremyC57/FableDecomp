@@ -1,0 +1,2 @@
+?CopyToMemoryAutoUnswizzle@CSurface_Methods@@QAEXPAXJ@Z	009f3520
+?Lock@CSurface_Methods@@QAE?AVCSurfaceLockedRect@@K@Z	009f33e0
