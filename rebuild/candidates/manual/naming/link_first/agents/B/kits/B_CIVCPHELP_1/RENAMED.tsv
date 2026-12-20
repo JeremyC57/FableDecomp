@@ -1,0 +1,5 @@
+old_symbol	target
+??$__copy_backward@PAV?$CIVCountedPointer@VCLocalDetailPlacementGrid@@@@PAV1@H@std@@YIPAV?$CIVCountedPointer@VCLocalDetailPlacementGrid@@@@PAV1@00ABVrandom_access_iterator_tag@0@PAH@Z	00a6b0e0
+?UninitFillN_CIVCountedPointer_00a6b340@@YIPAUCIVCountedPointer@@PAU1@KABU1@@Z	00a6b340
+?Destroy_00a6b700@@YIXPAUCCountedPointer@@0J@Z	00a6b700
+?UninitCopy_00a957c0@@YIPAUSElement@@PBU1@0PAU1@UCRetailAllocator@@@Z	00a957c0

@@ -1,0 +1,430 @@
+diff --git a/rebuild/src/compiled/00/a6/STL_copybackward_00a6b0e0.cpp b/rebuild/src/compiled/00/a6/STL_copybackward_00a6b0e0.cpp
+index 7ff39f43f3..a3dc677002 100644
+--- a/rebuild/src/compiled/00/a6/STL_copybackward_00a6b0e0.cpp
++++ b/rebuild/src/compiled/00/a6/STL_copybackward_00a6b0e0.cpp
+@@ -1,68 +1,17 @@
+-// std::__copy_backward(CIVCountedPointer<CLocalDetailPlacementGrid>* first, CIVCountedPointer<CLocalDetailPlacementGrid>* last, CIVCountedPointer<CLocalDetailPlacementGrid>* result, const random_access_iterator_tag&, int*) -- copy [first, last) backwards onto the range ending at result, counted-pointer assignment inlined
+-// Leaf: ??$__copy_backward@
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6B0E0, 88 bytes, `ret 0Ch` (link-time __fastcall: first in ecx, last
+-//   in edx; result, the tag reference and the null distance pointer on the stack). No direct callees (the pointee's
+-//   slot-1 virtual release).
+-// Callers: 0x00A6B39C and 0x00A6BD49 -- the vector<CIVCountedPointer<CLocalDetailPlacementGrid> > insert paths of the
+-//   CLocalDetailPlacementGrid TU (0x00A6BCD0 "Vector_InsertN_DetailPlacementGrid", next to the catalogued
+-//   _Fill<CIVCountedPointer<CLocalDetailPlacementGrid>*> 0x00A6B000 and the landed _Uninit_fill_n 0x00A6B340).
+-// Label: the manifest's `_Copy_backward<CDefPointer<CThingBaseDef const>*,...>` is propagated from the byte-identical
+-//   landed 0x00769210 (CDefPointer<const CThingBaseDef>, same one-word counted pointer over a vptr + count-at-+4
+-//   pointee); this instance's callers sort/insert the detail-placement-grid pointers.
+-// Shape: STLport `__copy_backward(first, last, result, random_access_iterator_tag, _Distance*)`: `for (n = last -
+-//   first; n > 0; --n) *--result = *--last; return result;` -- the count in ebx, an empty range returns result
+-//   straight from its slot. The element assignment is the inlined CIVCountedPointer::operator= (self test; old pointee
+-//   released through its slot-1 virtual at count zero and nulled inside the non-null branch; new pointee adopted and
+-//   add-ref'd). The pointee is modelled locally (engine/CIVCountedPointeeBase.h carries the vptr as a data member, so
+-//   the slot-1 call cannot be spelled through it); its layout (vptr +0, IVRefCount +4) is the header's.
+-class CIVCountedPointeeBase {
+-public:
+-    virtual void Destroy(int flags);              // slot 0
+-    virtual void Delete();                        // slot 1 (+0x04): destroy at count zero
+-    unsigned long IVRefCount;                     // +0x04
+-    void RemoveRef()
+-    {
+-        if (--IVRefCount == 0)
+-            Delete();
+-    }
+-};
+-
+-class CLocalDetailPlacementGrid : public CIVCountedPointeeBase {
+-};
+-
+-template <class T> class CIVCountedPointer {
+-public:
+-    T* Object;                                    // +0x00
+-    CIVCountedPointer& operator=(const CIVCountedPointer& other)
+-    {
+-        if (Object != other.Object) {
+-            if (Object) {
+-                Object->RemoveRef();
+-                Object = 0;
+-            }
+-            Object = other.Object;
+-            if (Object)
+-                ++Object->IVRefCount;
+-        }
+-        return *this;
+-    }
+-};
+-
+-namespace std {
+-
+-class random_access_iterator_tag { public: random_access_iterator_tag() { } };
+-
+-template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
+-_BidirectionalIter __fastcall __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last,
+-                                              _BidirectionalIter __result, const random_access_iterator_tag&, _Distance*)
+-{
+-    for (_Distance __n = __last - __first; __n > 0; --__n)
+-        *--__result = *--__last;
+-    return __result;
+-}
+-
+-typedef CIVCountedPointer<CLocalDetailPlacementGrid> TGridPtr;
+-template TGridPtr* __fastcall __copy_backward<TGridPtr*, TGridPtr*, int>(TGridPtr*, TGridPtr*, TGridPtr*,
+-                                                                         const random_access_iterator_tag&, int*);
+-
+-}
+\ No newline at end of file
++// std::__copy_backward<CIVCountedPointer<CManagedTextureData>*, CIVCountedPointer<CManagedTextureData>*, int> -- STLport 4.6 _algobase.h random-access copy_backward: assign [first, last) backwards onto the range ending at result (inline counted-pointer operator=), return result.
++// Leaf: ??$__copy_backward@PAV?$CIVCountedPointer@VCManagedTextureData@@@@PAV1@H@std@@YIPAV?$CIVCountedPointer@VCManagedTextureData@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6B0E0, 88 bytes, __fastcall (first ecx, last edx), ret 0Ch. MATCH; __fastcall through the header's existing
++//   FABLE_RETAIL_STLP_PASS22_COPY_BACKWARD_FASTCALL opt-in (no per-row flag); the element assignment is the shared FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN operator=.
++// Identity: spelt as its caller vector<CIVCountedPointer<CManagedTextureData> >::_M_fill_insert 0x00A6BCD0 binds it (reloc_bindings); the old comment's
++//   CLocalDetailPlacementGrid pointee was the catalog label's guess. Every shared COMDAT comdat_cmp IDENTICAL to the ported 0x00A6BCD0.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_PASS22_COPY_BACKWARD_FASTCALL
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/CIVCountedPointeeBase.h"
++#include "engine/CIVCountedPointer.h"
++class CManagedTextureData;
++template CIVCountedPointer<CManagedTextureData>* std::__copy_backward<CIVCountedPointer<CManagedTextureData>*, CIVCountedPointer<CManagedTextureData>*, int>(CIVCountedPointer<CManagedTextureData>*, CIVCountedPointer<CManagedTextureData>*, CIVCountedPointer<CManagedTextureData>*, const std::random_access_iterator_tag&, int*);
+diff --git a/rebuild/src/compiled/00/a6/global_Destroy00a6b700_00a6b700.cpp b/rebuild/src/compiled/00/a6/global_Destroy00a6b700_00a6b700.cpp
+index cc5c264be1..4959719aa3 100644
+--- a/rebuild/src/compiled/00/a6/global_Destroy00a6b700_00a6b700.cpp
++++ b/rebuild/src/compiled/00/a6/global_Destroy00a6b700_00a6b700.cpp
+@@ -1,25 +1,15 @@
+-// _Destroy_range<CCountedPointer*> -- release every counted pointer in [first, last) (count at +4, virtual slot 1 destroys at zero, field nulled)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6B700, oracle length 50 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; push edi ; mov edi,edx ; mov esi,ecx ; cmp esi,edi ; je R ; (pad) ; L: mov ecx,[esi] ; test ecx,ecx ; je N ; dec dword ptr [ecx+4] ; jne Z ; mov eax,[ecx] ; call [eax+4] ; Z: mov dword ptr [esi],0 ; N: ; add esi,0x4 ; cmp esi,edi ; jne L ; R: pop edi ; pop esi ; ret 4
+-// Dinkumware `_Destroy_range` over 4-byte elements: each counted pointer releases its object through CObject::Release (the count at +4, virtual slot 1 at zero) and nulls its field. Fastcall: first in ecx, last in edx; a trailing stack argument (the allocator) is unused. The manifest label is
+-// propagated; the element type is opaque. One of 8 bodies of this shape.
+-struct CObject {
+-    virtual void v00();
+-    virtual void Destroy();                // slot 1
+-    long m_references;                     // +4
+-    void Release() { if (--m_references == 0) Destroy(); }
+-};
+-
+-struct CCountedPointer {
+-    CObject* m_p;
+-    ~CCountedPointer() { if (m_p) { m_p->Release(); m_p = 0; } }
+-};
+-
+-void __fastcall Destroy_00a6b700(CCountedPointer* first, CCountedPointer* last, long unused)
+-{
+-    for (; first != last; ++first)
+-        first->~CCountedPointer();
+-}
+\ No newline at end of file
++// std::__destroy_aux<CIVCountedPointer<CManagedTextureData>*> -- STLport 4.6 _construct.h: destroy [first, last), each CIVCountedPointer destructor inlined (release the pointee, null the field).
++// Leaf: ??$__destroy_aux@PAV?$CIVCountedPointer@VCManagedTextureData@@@@@std@@YIXPAV?$CIVCountedPointer@VCManagedTextureData@@@@0ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6B700, 50 bytes, __fastcall (first ecx, last edx), ret 4. MATCH; __fastcall through the header's existing
++//   FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL opt-in (no per-row flag). Self respell onto the shared headers (pick-any COMDAT, one explicit instantiation).
++// Identity: spelt as its callers vector<CIVCountedPointer<CManagedTextureData> >::_M_insert_overflow 0x00A6BA60, CArray<..>::DeallocateMemory 0x00A6BE40
++//   and resize 0x00A6C020 bind it (reloc_bindings; none emits a copy). ~CPreallocTexturePool 0x00A6BFC0 binds it as `V__false_type` from its row-local std model.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/CIVCountedPointeeBase.h"
++#include "engine/CIVCountedPointer.h"
++class CManagedTextureData;
++template void FABLE_FASTCALL std::__destroy_aux<CIVCountedPointer<CManagedTextureData>*>(CIVCountedPointer<CManagedTextureData>*, CIVCountedPointer<CManagedTextureData>*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/a6/global_UninitFillNCIVCountedPointer00a6b340_00a6b340.cpp b/rebuild/src/compiled/00/a6/global_UninitFillNCIVCountedPointer00a6b340_00a6b340.cpp
+index 8b76c59f51..8c25bfb34e 100644
+--- a/rebuild/src/compiled/00/a6/global_UninitFillNCIVCountedPointer00a6b340_00a6b340.cpp
++++ b/rebuild/src/compiled/00/a6/global_UninitFillNCIVCountedPointer00a6b340_00a6b340.cpp
+@@ -1,30 +1,15 @@
+-// _global::UninitFillN_CIVCountedPointer_00a6b340(CIVCountedPointer* first, unsigned long count, const CIVCountedPointer& value) -- placement-copy `count` intrusive counted pointers (pointee IVRefCount bumped), return the advanced pointer
+-// Leaf: UninitFillN_CIVCountedPointer_00a6b340
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6B340, 41 bytes. No callees.
+-//
+-// Retail bytes:  test edx,edx ; mov eax,ecx ; jbe E ; mov ecx,[value] ; push esi ; mov esi,edx ;
+-//   L: test eax,eax ; je S ; mov edx,[ecx] ; test edx,edx ; mov [eax],edx ; je S ; inc [edx+4] ;
+-//   S: add eax,4 ; dec esi ; jne L ; pop esi ; E: ret 4
+-// Dinkumware `_Uninit_fill_n` (__fastcall: first in ecx, count in edx, the value reference the
+-// only stack argument -> `ret 4`: this instantiation's caller passes no allocator). The manifest
+-// label is propagated; the bytes copy a 4-byte CIVCountedPointer whose pointee keeps its
+-// intrusive count at +4 (engine/CIVCountedPointeeBase.h: vptr +0, IVRefCount +4). The only caller
+-// is the manifest's Vector_InsertN_DetailPlacementGrid (0x00A6BCD0).
+-#include <new>
++// std::uninitialized_fill_n<CIVCountedPointer<CManagedTextureData>*, unsigned int, CIVCountedPointer<CManagedTextureData> > -- STLport 4.6 _uninitialized.h: copy-construct n intrusive texture-data pointers at first (AddRef each pointee), return the end.
++// Leaf: ??$uninitialized_fill_n@PAV?$CIVCountedPointer@VCManagedTextureData@@@@IV1@@std@@YIPAV?$CIVCountedPointer@VCManagedTextureData@@@@PAV1@IABV1@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6B340, 41 bytes, __fastcall (first ecx, n edx), ret 4. MATCH; out of line and __fastcall through the header's existing
++//   FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE opt-in (no per-row flag). Self respell onto the shared headers (pick-any COMDAT, one explicit instantiation).
++// Identity: spelt as its caller vector<CIVCountedPointer<CManagedTextureData> >::_M_fill_insert 0x00A6BCD0 binds it (reloc_bindings); every shared COMDAT
++//   comdat_cmp IDENTICAL to 0x00A6BCD0 (HEAD and ported). Element type as the sibling landed __uninitialized_copy 0x00A6AFD0 (CPreallocTexturePool::Textures).
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
+ #include "engine/CIVCountedPointeeBase.h"
+-
+-struct CIVCountedPointer {
+-    CIVCountedPointeeBase* Object;
+-    CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object)
+-    {
+-        if (Object)
+-            ++Object->IVRefCount;
+-    }
+-};
+-
+-CIVCountedPointer* __fastcall UninitFillN_CIVCountedPointer_00a6b340(CIVCountedPointer* first, unsigned long count, const CIVCountedPointer& value)
+-{
+-    for (; 0 < count; --count, ++first)
+-        new (first) CIVCountedPointer(value);
+-    return first;
+-}
+\ No newline at end of file
++#include "engine/CIVCountedPointer.h"
++class CManagedTextureData;
++template CIVCountedPointer<CManagedTextureData>* FABLE_FASTCALL std::uninitialized_fill_n<CIVCountedPointer<CManagedTextureData>*, unsigned int, CIVCountedPointer<CManagedTextureData> >(CIVCountedPointer<CManagedTextureData>*, unsigned int, const CIVCountedPointer<CManagedTextureData>&);
+diff --git a/rebuild/src/compiled/00/a6/stdvector_Mfillinsert_00a6bcd0.cpp b/rebuild/src/compiled/00/a6/stdvector_Mfillinsert_00a6bcd0.cpp
+index b4b28302e1..70ab57eef7 100644
+--- a/rebuild/src/compiled/00/a6/stdvector_Mfillinsert_00a6bcd0.cpp
++++ b/rebuild/src/compiled/00/a6/stdvector_Mfillinsert_00a6bcd0.cpp
+@@ -8,173 +8,24 @@
+ //   __copy_backward(.., const random_access_iterator_tag&, int*) 0x00A6B0E0, uninitialized_fill_n 0x00A6B340 (`ret 4`),
+ //   fill 0x00A6B000 (`ret 4`, shared tail), _M_insert_overflow 0x00A6BA60 (thiscall, `push 0` atend); the pointee's
+ //   slot-1 virtual (the release when the last reference goes) from the inline ~CIVCountedPointer of `__x_copy`.
+-// Shape: the 0x009CAF60 STLport `_M_fill_insert` model; the 4-byte `__x_copy` (inline copy ctor: `inc [p+4]`) is homed in
+-//   the dead `__x` argument slot, so there is no frame. x_copy's release at the shared exit (`mov ecx,[x] ; test ; je ;
+-//   dec [ecx+4] ; jne ; call [vt+4]`) needs the real intrusive pointer: the shared engine/CIVCountedPointeeBase.h retail
+-//   opt-in (AddRef / Release accessors, FableWin.pdb), the release-and-zero dtor and a real inline operator= (fill's
+-//   same-TU body reaches it with &x_copy): the 0x00AF2010 model. With a declared-only operator= VC7.1 treats x_copy as
+-//   clobbered and reloads it after the `dec` (285v276, the prior). STLport 4.6: `vector : public _Vector_base`, and
+-//   _M_insert_overflow is protected (`IAE`, the landed 0x00A6BA60 leaf).
+-#include "rebuild_abi.h"
++// Body: the STLport 4.6 _vector.c template of the shared stlport/fable_containers.h (FABLE_RETAIL_STLP_VECTOR, _M_insert_overflow declaration only) over
++//   the shared engine/CIVCountedPointer.h (counted copy, operator=, release-and-zero dtor; FABLE_RETAIL_DEF_CLASS_BASE accessors). The helpers stay out of line
++//   as __fastcall COMDATs through the existing opt-ins of the NF68 _M_fill_insert row 0x00AD85D0 (COPY_BACKWARD_NOINLINE, FILL_NOINLINE,
++//   UNINITIALIZED_FILL_N_NOINLINE, FABLE_STLP_OUTOFLINE_UNINIT_COPY). Each pick-any COMDAT is comdat_cmp IDENTICAL to its home / sibling rows
++//   (0x00A6AFD0, 0x00A6B0E0, 0x00A6B340, 0x00A6BA60, 0x00A6BE40, 0x00A6C020). Replaces the row-local CIVCountedPointer / std models.
+ #define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_RETAIL_STLP_FILL_NOINLINE
++#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
+ #include "engine/CIVCountedPointeeBase.h"
+-
+-inline void* operator new(unsigned int, void* p) { return p; }
+-
+-template <class T> class CIVCountedPointer {                // Ego_r.pdb, 4 bytes
+-public:
+-    CIVCountedPointeeBase* Object;                          // +0x00
+-    CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object)
+-    {
+-        if (Object)
+-            Object->AddRef();
+-    }
+-    ~CIVCountedPointer()
+-    {
+-        if (Object) {
+-            if (Object->Release() == 0)
+-                Object->Delete();
+-            Object = 0;
+-        }
+-    }
+-    CIVCountedPointer& operator=(const CIVCountedPointer& other)
+-    {
+-        if (Object != other.Object) {
+-            if (Object) {
+-                if (Object->Release() == 0)
+-                    Object->Delete();
+-                Object = 0;
+-            }
+-            Object = other.Object;
+-            if (Object)
+-                Object->AddRef();
+-        }
+-        return *this;
+-    }
+-};
++#include "engine/CIVCountedPointer.h"
+ class CManagedTextureData;
+-
+-namespace std {
+-
+-struct __false_type { __false_type() { } };
+-struct input_iterator_tag { };
+-struct output_iterator_tag { };
+-struct forward_iterator_tag : public input_iterator_tag { };
+-struct bidirectional_iterator_tag : public forward_iterator_tag { };
+-struct random_access_iterator_tag : public bidirectional_iterator_tag { };
+-
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-    allocator(const allocator&) { }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-};
+-
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-
+-template <class _InputIter, class _ForwardIter>
+-__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last,
+-                                                                  _ForwardIter __result, const __false_type&)
+-{                                                                               // 0x00A6AFD0
+-    _ForwardIter __cur = __result;
+-    for (; __first != __last; ++__first, ++__cur)
+-        _Construct(&*__cur, *__first);
+-    return __cur;
+-}
+-
+-template <class _ForwardIter, class _Size, class _Tp>
+-inline _ForwardIter __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
+-{
+-    _ForwardIter __cur = __first;
+-    for (; __n > 0; --__n, ++__cur)
+-        _Construct(&*__cur, __x);
+-    return __cur;
+-}
+-
+-template <class _ForwardIter, class _Size, class _Tp>
+-__declspec(noinline) _ForwardIter __fastcall uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x)
+-{                                                                               // 0x00A6B340
+-    return __uninitialized_fill_n(__first, __n, __x, __false_type());
+-}
+-
+-template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
+-__declspec(noinline) _BidirectionalIter __fastcall __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last,
+-                                                                   _BidirectionalIter __result,
+-                                                                   const random_access_iterator_tag&, _Distance*)
+-{                                                                               // 0x00A6B0E0
+-    for (_Distance __n = __last - __first; __n > 0; --__n)
+-        *--__result = *--__last;
+-    return __result;
+-}
+-
+-template <class _BidirectionalIter1, class _BidirectionalIter2>
+-inline _BidirectionalIter2 __copy_backward_ptrs(_BidirectionalIter1 __first, _BidirectionalIter1 __last,
+-                                                _BidirectionalIter2 __result, const __false_type&)
+-{
+-    return __copy_backward(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+-}
+-
+-template <class _ForwardIter, class _Tp>
+-__declspec(noinline) void __fastcall fill(_ForwardIter __first, _ForwardIter __last, const _Tp& __val)
+-{                                                                               // 0x00A6B000
+-    for (; __first != __last; ++__first)
+-        *__first = __val;
+-}
+-
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+-};
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef unsigned int size_type;
+-    typedef _Tp* pointer;
+-    typedef _Tp* iterator;
+-    typedef __false_type _IsPODType;
+-    typedef __false_type _TrivialAss;
+-protected:
+-    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
+-                            bool __atend = false);                              // 0x00A6BA60
+-public:
+-    void _M_fill_insert(iterator __position, size_type __n, const _Tp& __x);
+-};
+-
+-template <class _Tp, class _Alloc>
+-void vector<_Tp, _Alloc>::_M_fill_insert(iterator __position, size_type __n, const _Tp& __x)
+-{
+-    if (__n != 0) {
+-        if (size_type(this->_M_end_of_storage._M_data - this->_M_finish) >= __n) {
+-            _Tp __x_copy = __x;
+-            const size_type __elems_after = this->_M_finish - __position;
+-            pointer __old_finish = this->_M_finish;
+-            if (__elems_after > __n) {
+-                __uninitialized_copy(this->_M_finish - __n, this->_M_finish, this->_M_finish, _IsPODType());
+-                this->_M_finish += __n;
+-                __copy_backward_ptrs(__position, __old_finish - __n, __old_finish, _TrivialAss());
+-                fill(__position, __position + __n, __x_copy);
+-            } else {
+-                uninitialized_fill_n(this->_M_finish, __n - __elems_after, __x_copy);
+-                this->_M_finish += __n - __elems_after;
+-                __uninitialized_copy(__position, __old_finish, this->_M_finish, _IsPODType());
+-                this->_M_finish += __elems_after;
+-                fill(__position, __old_finish, __x_copy);
+-            }
+-        } else
+-            _M_insert_overflow(__position, __x, _IsPODType(), __n);
+-    }
+-}
+-
+-template void vector<CIVCountedPointer<CManagedTextureData> >::_M_fill_insert(
+-    CIVCountedPointer<CManagedTextureData>*, unsigned int, const CIVCountedPointer<CManagedTextureData>&);
+-
+-}
+\ No newline at end of file
++template void std::vector<CIVCountedPointer<CManagedTextureData> >::_M_fill_insert(CIVCountedPointer<CManagedTextureData>*, unsigned int, const CIVCountedPointer<CManagedTextureData>&);
+diff --git a/rebuild/src/compiled/00/a9/global_UninitCopy00a957c0_00a957c0.cpp b/rebuild/src/compiled/00/a9/global_UninitCopy00a957c0_00a957c0.cpp
+index ddac108777..50623ce37a 100644
+--- a/rebuild/src/compiled/00/a9/global_UninitCopy00a957c0_00a957c0.cpp
++++ b/rebuild/src/compiled/00/a9/global_UninitCopy00a957c0_00a957c0.cpp
+@@ -1,25 +1,15 @@
+-// _Uninit_copy<T*> -- placement-copy [first, last) to dest (4-byte counted-pointer elements, allocator by value), return the advanced destination
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A957C0, oracle length 45 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  cmp ecx,edx ; mov eax,[dest] ; je R ; push esi ; (alignment pad) ; L: test eax,eax ; je N ; <copy 4 bytes [ecx] -> [eax] ; addref> ; N: add ecx,0x4 ; add eax,0x4 ; cmp ecx,edx ; jne L ; pop esi ; R: ret 8
+-// Dinkumware `_Uninit_copy` for a 4-byte element: each copy is a placement new -- VC emits the null
+-// check on the placement address -- from the source range; the allocator rides along by value
+-// (a 1-byte class in a 4-byte slot). The element is a counted pointer whose copy constructor bumps the block's reference count when the block is present.
+-// The speed TU pads the loop head. Fastcall: first in ecx, last in edx. The manifest label is propagated; the element type is modelled by size. One of 7 bodies of this shape.
+-#include <new>
+-
+-struct SCountBlock { long m_a; long m_references; };
+-struct SElement {                          // counted pointer: the copy bumps the block's count at +4
+-    SCountBlock* m_pCount;
+-    SElement(const SElement& other) : m_pCount(other.m_pCount) { if (m_pCount) ++m_pCount->m_references; }
+-};
+-struct CRetailAllocator { };
+-
+-SElement* __fastcall UninitCopy_00a957c0(const SElement* first, const SElement* last, SElement* dest, CRetailAllocator allocator)
+-{
+-    for (; first != last; ++first, ++dest)
+-        new (dest) SElement(*first);
+-    return dest;
+-}
+\ No newline at end of file
++// std::__uninitialized_copy<CIVCountedPointer<N3DPrimitive::CTriangleList>*, CIVCountedPointer<N3DPrimitive::CTriangleList>*> -- STLport 4.6 _uninitialized.h: copy-construct [first, last) into raw storage at result (AddRef each pointee), return the end.
++// Leaf: ??$__uninitialized_copy@PAV?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@PAV1@@std@@YIPAV?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@PAV1@00ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A957C0, 45 bytes, __fastcall (first ecx, last edx), ret 8. MATCH; __fastcall through the header's existing
++//   FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26 opt-in (no per-row flag). Self respell onto the shared headers (pick-any COMDAT, one explicit instantiation).
++// Identity: spelt as its caller vector<CIVCountedPointer<N3DPrimitive::CTriangleList> >::_M_insert_overflow 0x00A97BE0 binds it (reloc_bindings); 5 / 5 shared
++//   COMDATs comdat_cmp IDENTICAL to 0x00A97BE0. FableWin.pdb names CArray<CIVCountedPointer<N3DPrimitive::CTriangleList> > (CDeviceIndependent::AddTriangleList).
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/CIVCountedPointeeBase.h"
++#include "engine/CIVCountedPointer.h"
++namespace N3DPrimitive { class CTriangleList; }
++template CIVCountedPointer<N3DPrimitive::CTriangleList>* FABLE_FASTCALL std::__uninitialized_copy<CIVCountedPointer<N3DPrimitive::CTriangleList>*, CIVCountedPointer<N3DPrimitive::CTriangleList>* >(CIVCountedPointer<N3DPrimitive::CTriangleList>*, CIVCountedPointer<N3DPrimitive::CTriangleList>*, CIVCountedPointer<N3DPrimitive::CTriangleList>*, const std::__false_type&);
