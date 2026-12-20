@@ -1,0 +1,4 @@
+old	new	address	note
+??8CDefString@@QBE_NABVCCharString@@@Z	?EqualsCaseInsensitive@CDefString@@QBE_NABVCCharString@@@Z	006aeb10	the self (respell_batch)
+?g_emptyLiteral_0129aaf4@@3QBDB	?NullChar@CCharString@@1DB	006aeb10	the call / reference to 0x0129AAF4 (respell_batch)
+??8CDefString@N_006aeb10@@QBE_NABVCCharString@@@Z	?EqualsCaseInsensitive@CDefString@@QBE_NABVCCharString@@@Z	008953a0	the call / reference to 0x006AEB10 (respell_batch)

@@ -1,0 +1,156 @@
+diff --git a/rebuild/include/engine/CDefString.h b/rebuild/include/engine/CDefString.h
+index bf6960509b..0b491bad60 100644
+--- a/rebuild/include/engine/CDefString.h
++++ b/rebuild/include/engine/CDefString.h
+@@ -148,6 +148,12 @@ public:
+  // retail at 0x004B7980 (landed; the expression def's instantiation name compared with the caller's CCharString). Declaration only.
+  bool operator==(const CCharString& text) const;                       // 0x004B7980
+ #endif
++#ifdef FABLE_RETAIL_CDEFSTRING_EQUALSCASEINSENSITIVE
++ // Opt-in (kit LF19_DEFSTRICMP_1, rows 0x006AEB10 / 0x008953A0): FableWin.pdb ?EqualsCaseInsensitive@CDefString@@QBE_NABVCCharString@@@Z
++ // (0x021F4A90; _stricmp of the table string against the CCharString), out of line in retail at 0x006AEB10 (its only caller is
++ // CGameScriptInterface::IsHeroPerformingExpression 0x008953A0). Declaration only, no layout change.
++ bool EqualsCaseInsensitive(const CCharString& text) const;           // 0x006AEB10
++#endif
+ #ifdef FABLE_RETAIL_CDEFSTRING_NE_CHARSTRING
+  // Opt-in (wf14, row 0x0076C9A0 CTCEnemy::OnSerialise): Ego_r.pdb ??9CDefString@@QBE_NABVCCharString@@@Z (0x0077B970), retail
+  // 0x0076D640 (out of line, emitted in the CTCEnemy TU). Declaration only.
+diff --git a/rebuild/src/compiled/00/6a/CDefString_operator_006aeb10.cpp b/rebuild/src/compiled/00/6a/CDefString_operator_006aeb10.cpp
+index 20e5378fbb..8bbbd8b505 100644
+--- a/rebuild/src/compiled/00/6a/CDefString_operator_006aeb10.cpp
++++ b/rebuild/src/compiled/00/6a/CDefString_operator_006aeb10.cpp
+@@ -1,42 +1,28 @@
+-// CDefString::operator==(const CCharString& text) const -- whether the def-table string equals a CCharString, ignoring case (_stricmp; a null string compares as "")
+-// Leaf: ??8CDefString@@QBE_NABVCCharString@@@Z
++// CDefString::EqualsCaseInsensitive(const CCharString& text) const -- whether the def-table string equals a CCharString, ignoring case (_stricmp; a null string compares as "")
++// Leaf: ?EqualsCaseInsensitive@CDefString@@QBE_NABVCCharString@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006AEB10, 50 bytes (+ int3 padding), thiscall `ret 4`.
+-// Identity: single caller 0x00895411, the landed CGameScriptInterface::IsHeroPerformingExpression 0x008953A0, which
+-//   compares the current expression's GetDefName() result against the script's name through this address
+-//   (`??8CDefString@@QBE_NABVCCharString@@@Z` is in Ego_r.pdb / FableWin.pdb). The catalog label
+-//   "std::_Iterator_base12::_Getcont" is propagated and wrong.
++// Identity (kit LF19_DEFSTRICMP_1): one PDB (FableWin): FableWin.pdb ?EqualsCaseInsensitive@CDefString@@QBE_NABVCCharString@@@Z (0x021F4A90), whose
++//   body calls _stricmp (MSVCR100D import) where FableWin's ??8CDefString@@QBE_NABVCCharString@@@Z (0x01C4B100) calls a case-sensitive compare;
++//   this body calls _stricmp (0x00BFEBA8), the landed ??8 0x004B7980 an inline strcmp. Single caller 0x00895411, CGameScriptInterface::
++//   IsHeroPerformingExpression 0x008953A0; Ego_r's IsHeroPerformingExpression (0x008D1F20) expands the same compare as a _stricmp import call
++//   (MSVCR100 IAT 0x0101F470). HEAD spelled it ??8CDefString@@QBE_NABVCCharString@@@Z, 0x004B7980's own name (a group-1 collision). The catalog
++//   label "std::_Iterator_base12::_Getcont" is propagated and wrong.
+ // Callees: CDefStringTable::GetStringAsCharArray(long) @ 0x009D49F0 on the global table @ 0x013CA828, _stricmp @
+ //   0x00BFEBA8 (MSVCR71 import thunk; verified against the IAT slot 0x014400EC).
+-// Shape: `_stricmp(table.GetStringAsCharArray(TablePos), text.GetChars()) == 0` -- VC evaluates the right-hand argument
++// Model: engine/CDefString.h (opt-in FABLE_RETAIL_CDEFSTRING_EQUALSCASEINSENSITIVE, the member declared; a member definition reads the private
++//   TablePos), fable_string.h (CCharString::GetAsCharArray, NullChar 0x0129AAF4) and fable_definition_table.h (GDefStringTable 0x013CA828).
++// Shape: `_stricmp(table.GetStringAsCharArray(TablePos), text.GetAsCharArray()) == 0` -- VC evaluates the right-hand argument
+ //   first (the null-case-first CCharString accessor, "" @ 0x0129AAF4), then the table call; `== 0` is `neg/sbb/inc`.
+-// Note: the landed twin 0x004B7980 (strcmp intrinsic, 107 bytes) carries the same symbol; one of the two is mislabelled
+-//   (two different bodies cannot share one inline symbol) -- see NOTES.md / LESSONS.md.
+-extern "C" int __cdecl _stricmp(const char* a, const char* b);   // 0x00BFEBA8
++// Note: 0x004B7980 keeps ??8CDefString@@QBE_NABVCCharString@@@Z (strcmp intrinsic, 107 bytes; Ego_r 0x004BC7F0 + FableWin 0x01C4B100).
++#include <string.h>
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRINGTABLE_ASCHARARRAY
++#define FABLE_RETAIL_CDEFSTRING_EQUALSCASEINSENSITIVE
++#include "fable_string.h"
++#include "engine/CDefString.h"
+ 
+-class CCharStringData { public:
+-    const char*   m_pChars;                         // +0x00
+-    unsigned long m_length;                         // +0x04
+-};
+-extern const char g_emptyLiteral_0129aaf4[];        // 0x0129AAF4: ""
+-class CCharString {                                 // PDB def types are classes (mangled V)
+-public:
+-    CCharStringData* m_pStringData;
+-    const char* GetChars() const { return m_pStringData == 0 ? g_emptyLiteral_0129aaf4 : m_pStringData->m_pChars; }
+-};
+-
+-class CDefStringTable { public:
+-    const char* GetStringAsCharArray(long id) const;      // 0x009D49F0
+-};
+-
+-extern CDefStringTable GDefStringTable;   // 0x013CA828 ?GDefStringTable@@3VCDefStringTable@@A (ESTABLISHED; naming wave 21)            // 0x013CA828
+-
+-class CDefString {
+-public:
+-    long TablePos;                                  // +0 (PDB CDefString: 4 bytes)
+-    bool operator==(const CCharString& text) const;
+-};
+-
+-bool CDefString::operator==(const CCharString& text) const
++bool CDefString::EqualsCaseInsensitive(const CCharString& text) const
+ {
+-    return _stricmp(GDefStringTable.GetStringAsCharArray(TablePos), text.GetChars()) == 0;
+-}
+\ No newline at end of file
++    return _stricmp(GDefStringTable.GetStringAsCharArray(TablePos), text.GetAsCharArray()) == 0;
++}
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_IsHeroPerformingExpression_008953a0.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_IsHeroPerformingExpression_008953a0.cpp
+index e14943c1de..3bcbe1e26a 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_IsHeroPerformingExpression_008953a0.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_IsHeroPerformingExpression_008953a0.cpp
+@@ -1,45 +1,21 @@
+ // CGameScriptInterface::IsHeroPerformingExpression(const CCharString& name) const -- true when the live hero has an expression component (interface 0x8f) and the name is empty or names the expression it is performing
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008953A0, length 135 bytes.
+ // Callees: the hero thing through the player (0x00449970 on PlayerManager, then 0x00487DC0; both labels propagated), live (+0x91 bit 0 clear), the inlined CThing::GetInterface (the presence bitset at +0x20, CVectorMap::LowerBound on the map at +0x44, end or a larger key -> the end entry); the current expression object at component+0xc, its virtual slot 10 (+0x28, GetDefName, CDefString by value) and CDefString::operator==(const CCharString&) @ 0x006AEB10.
+-// Shape: the `push ecx` frame word serves both the lookup key and the CDefString result; the name argument is pushed for operator== before the virtual call.
++// Shape: the `push ecx` frame word serves both the lookup key and the CDefString result; the name argument is pushed for EqualsCaseInsensitive before the virtual call.
++// Binding (kit LF19_DEFSTRICMP_1): the compare 0x006AEB10 is CDefString::EqualsCaseInsensitive (FableWin; _stricmp, as Ego_r 0x008D1F20 expands it); was the
++//   namespace-local ??8CDefString@N_006aeb10@@QBE_NABVCCharString@@@Z (unresolved).
+ // Leaf: IsHeroPerformingExpression
+ // Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line). Also: engine/CCountedPointer.h included first (the header's PImp is a by-value CCountedPointer<CScriptThing>, Data +0x04 / Info +0x08; the row never expands its members).
+ // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound) re-padded by-value maps +8.
+ #include "fable_compiler.h"
+ #include <string.h>
+-// CCharString (Ego_r.pdb layout, as the landed CCharString::operator!= 0x0099E960): a 4-byte handle on a 17-byte block.
+-#pragma pack(push, 1)
+-struct CBasicStringChar {                   // CBasicString<char>, 13 bytes
+-    char*         PData;                    // +0x00
+-    unsigned long StringLength;             // +0x04
+-    unsigned long DataLength : 31;          // +0x08
+-    bool          UseFastExtend : 1;        // +0x0c
+-    bool operator==(const char* text) const;    // 0x004115A0
+-};
+-class CCharStringData { public:                    // 17 bytes
+-    CBasicStringChar Data;                  // +0x00
+-    long             NoRefs;                // +0x0d
+-};
+-#pragma pack(pop)
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;           // +0x00
+-    CCharString(const char* text, long length);         // 0x0099EBF0
+-    ~CCharString();                                     // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-    bool operator==(const char* text) const
+-    {
+-        if (PStringData == 0)
+-            return strcmp(text, "") == 0;
+-        return PStringData->Data == text;
+-    }
+-    bool IsEmpty() const { return PStringData == 0 || PStringData->Data.StringLength == 0; }
+-};
+-namespace N_006aeb10 { struct CDefString {                                 // a def name: its offset into the def string table
+-    long m_index;
+-    CDefString(const CDefString& other) : m_index(other.m_index) { }   // user copy ctor: returned through the hidden pointer
+-    bool operator==(const CCharString& expressionName) const; // 0x006AEB10 (a second copy at 0x004B7980)
+-}; } using N_006aeb10::CDefString;
++// CCharString / CDefString: the shared fable_string.h and engine/CDefString.h (kit LF19_DEFSTRICMP_1: opt-in FABLE_RETAIL_CDEFSTRING_EQUALSCASEINSENSITIVE
++//   declares the FableWin member 0x006AEB10; the row-local CCharString / CDefString models leave).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_EQUALSCASEINSENSITIVE
++#include "fable_string.h"
++#include "engine/CDefString.h"
+ struct CExpression_Retail {
+     virtual void x000(); virtual void x001(); virtual void x002(); virtual void x003(); virtual void x004(); virtual void x005(); virtual void x006(); virtual void x007();
+     virtual void x008(); virtual void x009();
+@@ -139,7 +115,7 @@ bool CGameScriptInterface::IsHeroPerformingExpression(const CCharString& express
+         CTCHeroExpression_Retail* expression;
+         if (hero->GetInterface(&expression, 0x8f)) {
+             CExpression_Retail* current = expression->m_pCurrentExpression;
+-            if (expressionName.IsEmpty() || current->GetDefName() == expressionName)
++            if (expressionName.IsEmpty() || current->GetDefName().EqualsCaseInsensitive(expressionName))
+                 return true;
+         }
+     }

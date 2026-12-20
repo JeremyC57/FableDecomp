@@ -1,0 +1,4 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/6a/CDefString_operator_006aeb10.cpp	4a9ac83535b9012b8fbad261af6ffd4902ea5d3c	28	stage/rebuild/src/compiled/00/6a/CDefString_operator_006aeb10.cpp	replace	4ab87e08d52428c5e778f91f51829b157f248f9e
+rebuild/src/compiled/00/89/CGameScriptInterface_IsHeroPerformingExpression_008953a0.cpp	5306f87224f2d8919031eaee811d963438cca50d	123	stage/rebuild/src/compiled/00/89/CGameScriptInterface_IsHeroPerformingExpression_008953a0.cpp	replace	4079f371b54f86da28fa01d9046f7d1c51788847
+rebuild/include/engine/CDefString.h	7792db9e2405a6e06bec4247023bdfcc43817cca	171	stage/rebuild/include/engine/CDefString.h	replace	0d3cf16126941907b4efb7b61379f07299da7408
