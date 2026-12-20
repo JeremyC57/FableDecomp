@@ -1,0 +1,3 @@
+address	leaf
+00b50c80	?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@K@Z
+00bb6b50	?RenderSubPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
