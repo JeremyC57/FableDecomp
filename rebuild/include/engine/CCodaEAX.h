@@ -29,6 +29,12 @@ struct EAXSOURCE_tag {
 };
 #endif
 class CCodaEAX:public CCodaObjectBase {
+#ifdef FABLE_RETAIL_CCODAEAX_SOURCE_FRIEND
+    // Retail opt-in (CX1_CODAREL_1; default off). Inferred: CCodaSource::Release 0x00C44170 reads the private m_pEAXListener (+0xe4)
+    // of CODA's EAX context directly (the SDK 2.10 body reads it at its own +0xec offset with no accessor call); friendship keeps the
+    // member access without inventing an accessor name (the CSalBaseVoice friend precedent above).
+    friend class CCodaSource;
+#endif
 #ifdef FABLE_RETAIL_CCODAEAX_VOICE_SET_PASS30
     // Inferred: the native CSalBaseVoice member calls private SetEAX4Source directly.
     friend class CSalBaseVoice;

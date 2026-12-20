@@ -32,6 +32,11 @@ class CSalBufferBase : public CCodaObject, public CCodaRefCounter {
 #endif
 public:
     const _CBUFFERDESC& GetDesc() const;
+#ifdef FABLE_RETAIL_CSALBUFFERBASE_ISREMOTE
+    // Retail opt-in (CX1_CODASNP_1; default off, add-only): SDK 2.10 inline ?IsRemote@CSalBufferBase@@QBE_NXZ (CODAApiDbg.lib
+    // SalBufferBase.obj COMDAT: the status word masked with 4 and converted to bool); CanPlayBuffer 0x00C43D30 inlines it.
+    bool IsRemote() const { return (bool)(m_ffStatus & 4); }
+#endif
 protected:
     _CBUFFERDESC m_Desc;
     unsigned int m_ffStatus;

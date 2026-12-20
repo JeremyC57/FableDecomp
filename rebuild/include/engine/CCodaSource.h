@@ -18,6 +18,28 @@ struct _GUID;
 class CCoda2DSource;
 #endif
 class CCodaSource:public CCodaObject {
+#ifdef FABLE_RETAIL_CCODASOURCE_SETNOTPLAYING
+// Retail opt-in (CX1_CODASNP_1; default off, add-only): SDK 2.10 CODAApi.lib CodaSource.obj members of CCodaSource (no PDB set names
+// GameCODA): SetBuffer ?SetBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@@Z (nodup, 170 bytes; retail 0x00C43E20), the private
+// SetNotPlaying (nodup, 160; 0x00C436C0), CanPlayRemote (nodup, 61; 0x00C43530, also inlined by CanPlayBuffer) and CanPlayBuffer
+// (nodup, 176; 0x00C43D30); access letters from the SDK symbols.
+public:
+ // SDK 2.10 inline accessors. IsMixing / IsVoiceOwned: CODAApiDbg.lib COMDATs ?IsMixing@CCodaSource@@QBE_NXZ / ?IsVoiceOwned@CCodaSource@@QBE_NXZ
+ // (the status word masked with 0x200 / 0x20000 and converted to bool, `and ; neg ; sbb ; neg`). IsStereoFilter / IsFilter: CODAApi.lib
+ // CodaSource.obj pick-any COMDATs ?IsStereoFilter@CCodaSource@@QBE_NXZ (9 bytes; the landed PASS29 text, which emits the same bytes)
+ // and ?IsFilter@CCodaSource@@QBE_NXZ (29 bytes: the stereo bit, then the LP and EQ filter pointers of the parameter block).
+ bool IsMixing() const { return (bool)(m_ffStatus & 0x200); }
+ bool IsVoiceOwned() const { return (bool)(m_ffStatus & 0x20000); }
+#ifndef FABLE_RETAIL_CSALSW2D_CALCPARAMS_PASS29
+ bool IsStereoFilter() const { return (m_ffStatus & 0x10000) != 0; }
+#endif
+ bool IsFilter() const { return IsStereoFilter() || m_Params.pLPFilter != 0 || m_Params.pEQFilter != 0; }
+ bool SetBuffer(CSalBuffer* pBuffer);
+private:
+ void SetNotPlaying();
+ bool CanPlayRemote();
+ bool CanPlayBuffer(CSalBuffer* pBuffer);
+#endif
 #ifdef FABLE_RETAIL_CCODASOURCE_SALBASEVOICE_FRIEND
  // Retail opt-in (NFB24, row 0x00C596E0). Inferred: the native CSalBaseVoice::Create reads the private m_pEAXSource directly
  // (0x00C596F0 `mov eax,[eax+0F4h]` on the source pointer, no accessor call; the SDK 2.10 body has no such read and names no accessor);

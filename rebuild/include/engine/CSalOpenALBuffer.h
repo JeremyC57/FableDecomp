@@ -8,7 +8,13 @@ public:
     ~CSalOpenALBuffer();
     int Create(const _CBUFFERDESC&);
     void Release();
+#ifdef FABLE_RETAIL_CSALOPENALBUFFER_ISCREATED_INLINE
+    // Retail opt-in (CX1_CODAUSE_1; default off): SDK 2.10 inline ?IsCreated@CSalOpenALBuffer@@QBE_NXZ (CODAApi.lib SalBuffer.obj pick-any
+    // COMDAT, 7 bytes: the status word's bit 0); CSalBuffer::Use 0x00C3C750 inlines it (`test byte ptr [esi+38h],1`).
+    bool IsCreated() const { return (bool)(m_ffStatus & 1); }
+#else
     bool IsCreated() const;
+#endif
     int SetLocalDesc(const _CBUFFERDESC&);
 #ifdef FABLE_RETAIL_CSALOPENALBUFFER_GETID_INLINE
     // Inferred: inline in the SDK header -- CSalOpenALVoice::GetBufferID 0x00C724F0 reads m_uiBuffer[0] (+0x30 of the
