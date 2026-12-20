@@ -1,0 +1,6 @@
+??$_Destroy@PAVCComponent@NUISystem@@@std@@YAXPAPAVCComponent@NUISystem@@@Z
+??1?$_Rb_tree_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@PAVCComponent@NUISystem@@@std@@U12@V?$allocator@U?$_Rb_tree_node@PAVCComponent@NUISystem@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+?clear@?$_Rb_tree@PAVCComponent@NUISystem@@PAV12@U?$_Identity@PAVCComponent@NUISystem@@@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@PAVCComponent@NUISystem@@@4@@std@@QAEXXZ
+?deallocate@?$allocator@U?$_Rb_tree_node@PAVCComponent@NUISystem@@@std@@@std@@QAEXPAU?$_Rb_tree_node@PAVCComponent@NUISystem@@@2@I@Z

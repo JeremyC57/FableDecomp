@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+00535790.obj : error LNK2005: "public: __thiscall CRetailTree_erase00534c60::~CRetailTree_erase00534c60(void)" (??1CRetailTree_erase00534c60@@QAE@XZ) already defined in 00535650.obj
+00624560.obj : error LNK2005: "public: __thiscall CRetailTree_erase00623560::~CRetailTree_erase00623560(void)" (??1CRetailTree_erase00623560@@QAE@XZ) already defined in 006241a0.obj
+006f23e0.obj : error LNK2005: "public: __thiscall CRetailTree_erase006efc70::~CRetailTree_erase006efc70(void)" (??1CRetailTree_erase006efc70@@QAE@XZ) already defined in 006f1a90.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_lf_LF15_RTREEDTOR_2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

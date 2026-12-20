@@ -1,33 +1,17 @@
-// CRetailTree_erase006efc70::~CRetailTree_erase006efc70() -- std::map/set destructor: erase all nodes through 0x006EFC70, reset the head, free it
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006F1A90, oracle length 66 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
-// Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
-// erase @ 0x006EFC70 (a __fastcall member taking the root, head->parent) frees them, then the
-// head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
-// distinguishes the instantiations, so the class is named by it. One of 119 bodies.
-extern "C" void __cdecl free(void* block);
+// std::_Rb_tree<...>::~_Rb_tree() of the map<unsigned __int64, CThingCreatureBase*> tree -- STLport 4.6 _tree.h destructor: clear() inline (when the tree holds nodes, _M_erase 0x006EFC70
+//   on the root, then the header's left / parent / right reset and the count zeroed), then the inline _Rb_tree_base destructor frees the header node (free 0x00BFEA14)
+// Leaf: ??1?$_Rb_tree@_KU?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Select1st@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006F1A90, 66-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
+// Identity (LF15, ruling R-B1-2): the tree type is the proven callee's: 0x006EFC70 is STLport _M_erase of map<unsigned __int64, CThingCreatureBase*> (proven by the landed caller 0x006F1BF0's binding of that _Rb_tree instance, Ego_r.pdb; see that row).
+//   Retail holds two bodies over that callee that differ only in their rel32 call displacements (same targets), 0x006F1A90 and 0x006F23E0: the tree's destructor
+//   and the container's (which holds the tree as its member _M_t and inlines this whole body). Retail links without identical-COMDAT folding
+//   (/DEBUG defaults NOREF,NOICF; B_RTREEDTOR ICF addendum), so both stay.
+// Order (R-B1-2 step 2): (a) PDB name sets: no ~_Rb_tree instance name (none in any set); FableWin.pdb holds the container spelling ??1?$map@_KPAVCThingCreatureBase@@.. (no address of ours); (b) $MAP has no name at either address;
+//   (c) retail neighbours decide: this body directly follows the tree constructor ??0?$_Rb_tree<..> 0x006F1A50 (agree_std) and 0x006F23E0 directly follows
+//   map::map() 0x006F23A0 (agree_pdb): VC7.1 emitted each constructor and destructor together. Descriptive-by-library (descriptive_names.tsv line).
+// Was the stand-in ??1CRetailTree_erase006efc70@@QAE@XZ over a local node model, shared with 0x006F23E0 (group-1 collision).
+#define FABLE_RETAIL_STLP_MAP
+#include "stlport/fable_map.h"
+class CThingCreatureBase;
 
-struct CRetailTree_erase006efc70 {
-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
-    node* head;
-    unsigned long size;
-    void Erase(node* root);                // 0x006EFC70
-    ~CRetailTree_erase006efc70();
-};
-
-CRetailTree_erase006efc70::~CRetailTree_erase006efc70()
-{
-    if (size) {
-        Erase(head->parent);
-        head->left = head;
-        head->parent = 0;
-        head->right = head;
-        size = 0;
-    }
-    if (head)
-        free(head);
-}
+template std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CThingCreatureBase*>, std::_Select1st<std::pair<unsigned __int64 const, CThingCreatureBase*> >, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __int64 const, CThingCreatureBase*> > >::~_Rb_tree();

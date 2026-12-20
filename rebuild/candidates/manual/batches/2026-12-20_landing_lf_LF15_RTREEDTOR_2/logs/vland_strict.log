@@ -1,0 +1,21 @@
+addr       parity           behav  name
+00535650   WARN STANDIN_LEAF ??1?$_Rb_tree@PAVCComponent@NUISystem@@PAV12@U?$_Identity@PAVCComponent@NUISystem@@@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@PAVCComponent@NUISystem@@@4@@std@@QAE@XZ (catalog CRetailTree_erase00534c60::~CRetailTree_erase00534c60; names another function)
+00535650   RELOCATION_MATCH PASS   ~CRetailTree_erase00534c60
+00535790   WARN STANDIN_LEAF ??1?$set@PAVCComponent@NUISystem@@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@PAVCComponent@NUISystem@@@4@@std@@QAE@XZ (catalog CRetailTree_erase00534c60::~CRetailTree_erase00534c60; names another function)
+00535790   RELOCATION_MATCH PASS   ~CRetailTree_erase00534c60
+006241a0   WARN STANDIN_LEAF ??1?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE@XZ (catalog CRetailTree_erase00623560::~CRetailTree_erase00623560; names another function)
+006241a0   RELOCATION_MATCH PASS   ~CRetailTree_erase00623560
+00624560   WARN STANDIN_LEAF ??1?$map@PAVCThing@@PAVCComponent@NUISystem@@U?$less@PAVCThing@@@std@@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE@XZ (catalog CRetailTree_erase00623560::~CRetailTree_erase00623560; names another function)
+00624560   RELOCATION_MATCH PASS   ~CRetailTree_erase00623560
+006f1a90   WARN STANDIN_LEAF ??1?$_Rb_tree@_KU?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Select1st@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@std@@QAE@XZ (catalog CRetailTree_erase006efc70::~CRetailTree_erase006efc70; names another function)
+006f1a90   RELOCATION_MATCH PASS   ~CRetailTree_erase006efc70
+006f23e0   WARN STANDIN_LEAF ??1?$map@_KPAVCThingCreatureBase@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@3@@std@@QAE@XZ (catalog CRetailTree_erase006efc70::~CRetailTree_erase006efc70; names another function)
+006f23e0   RELOCATION_MATCH PASS   ~CRetailTree_erase006efc70
+
+WINS: 6
+  00535650 RELOCATION_MATCH CRetailTree_erase00534c60::??1?$_Rb_tree@PAVCComponent@NUISystem@@PAV12@U?$_Identity@PAVCComponent@NUISystem@@@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@PAVCComponent@NUISystem@@@4@@std@@QAE@XZ
+  00535790 RELOCATION_MATCH CRetailTree_erase00534c60::??1?$set@PAVCComponent@NUISystem@@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@PAVCComponent@NUISystem@@@4@@std@@QAE@XZ
+  006241a0 RELOCATION_MATCH CRetailTree_erase00623560::??1?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE@XZ
+  00624560 RELOCATION_MATCH CRetailTree_erase00623560::??1?$map@PAVCThing@@PAVCComponent@NUISystem@@U?$less@PAVCThing@@@std@@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE@XZ
+  006f1a90 RELOCATION_MATCH CRetailTree_erase006efc70::??1?$_Rb_tree@_KU?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Select1st@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@std@@QAE@XZ
+  006f23e0 RELOCATION_MATCH CRetailTree_erase006efc70::??1?$map@_KPAVCThingCreatureBase@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@3@@std@@QAE@XZ
