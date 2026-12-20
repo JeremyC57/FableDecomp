@@ -1312,3 +1312,18 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   - The README names the copy.
   - The follow-up that moves its row onto the shared model is listed.
   - Main reads it before shipping (SHIP_DIFFCOPY_OK).
+- **Dropped stand-in definition without a respell pair (advisor, LF11_GSTMGR_1 pilot).** A row edit that only removes a strong stand-in
+  definition (here ??0CGameScriptThing@@AAE@AAVCWorld@@@Z in 0x008D4740), because another row of the same kit takes that symbol as its real self,
+  may pass respell_batch through an explicit `DROPDEF.tsv` (row, dropped symbol, new home), as a one-kit pilot. Conditions:
+  - The new home is in the same kit.
+  - 6b shows exactly one strong definer of the dropped symbol afterwards.
+  - The vtable is not exempted from comparison; it passes vtgate2 / vtcmp against its home.
+  - leafeq passes, and rest_equal holds except for the dropped definition and the pick-any copies that only the stand-in referenced.
+  - The tool patch comes back to the coordinator.
+  - The row counts toward the inline-dtor+harness first-3 review.
+- **Port that reaches a made-up ??_G home (advisor, LF11_MMSCALL_1).** If a port makes a ??_G copy match a retail slot whose landed row
+  still carries a made-up free-function name (0x007223B0 ?CTCHeroMorph_scalar_deleting_destructor@@...), hold the port. Its predecessor is a
+  separate kit that respells that slot to the derived ??_G / ??1 names under the mis-named-??_G ruling. Never book against the made-up name.
+- **Anonymous-namespace filter types (advisor, LF10_GETEVENT_1).** The 2026-11-20 rule stands: per-TU `?A0x<hash>` parts are one spelling,
+  compared with the hash stripped. A type's class key is not part of the hash, so a filter type declared `struct` where both PDBs record
+  `class` (U vs V in the mangled name) is a real misspelling. Fix it to `class`; with that fixed, the six GetEvent rows may land, but only together with the caller retypes (their callers 008d0fb0 / 008d15b0 / 008d16d0 / 008d1890 still bind made-up spellings).

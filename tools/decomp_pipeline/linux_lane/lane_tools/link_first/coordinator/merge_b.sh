@@ -26,7 +26,11 @@ K=rebuild/candidates/manual/naming/link_first/agents/B
 for d in $K/kits/*/; do
   [ -d "$d" ] || continue; n=$(basename $d)
   grep -q "^$n	" $K/SHIPPED.tsv 2>/dev/null && continue
+  G=tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit
+  if ! cmp -s $d/land_check.sh $G/land_check.stub.sh && ! cmp -s $d/land_check.sh $G/land_check.sh; then
+    echo "NEW KIT $n: land_check.sh is not A's stub: send back (never set ALLOW_KIT_FORK for a B kit)"; continue; fi
   grep -q "_GATES_PASS" $d/logs/land_check.log 2>/dev/null && echo "NEW KIT $n (GATES_PASS on B)" || echo "NEW KIT $n (no GATES_PASS line: send back)"
 done
+echo "B's GATES_PASS is B's claim only: land_followon.sh re-runs the kit's land_check.sh in A's shared tree at A's HEAD, which is the retail proof."
 echo "Next, per kit: copy $K/kits/<KIT> to \$S/codex_review/kits/<KIT>, run ship.sh (its freshness and ship checks apply as to A's kits),"
 echo "record the queue commit in $K/SHIPPED.tsv, and after the batch lands run a census refresh and post the grade counts in the log."

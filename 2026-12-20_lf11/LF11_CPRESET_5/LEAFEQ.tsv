@@ -1,0 +1,5 @@
+address	head_leaf	new_leaf	map_old	map_new
+00403e40	?Reset@CCountedPointer_CIPhysicsFacesSegmentBase_const@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCDataBank@NGameText@@@@QAEXPAVCDataBank@NGameText@@@Z
+00416832	?InitialiseText@CMainGameComponent@@IAEXXZ	?InitialiseText@CMainGameComponent@@IAEXXZ
+0042e98f	?Init2@CNewFrontendGameComponent@@AAEXXZ	?Init2@CNewFrontendGameComponent@@AAEXXZ
+008ab230	?Reset@CCountedPointer_008aa7e0@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXPAVCScriptGameResourceObjectScriptedThingBase@@@Z
