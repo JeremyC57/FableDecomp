@@ -1,0 +1,476 @@
+diff --git a/rebuild/src/compiled/00/41/global_PushBackdword004121d0_004121d0.cpp b/rebuild/src/compiled/00/41/global_PushBackdword004121d0_004121d0.cpp
+index 08fdfdc7cb..5021971392 100644
+--- a/rebuild/src/compiled/00/41/global_PushBackdword004121d0_004121d0.cpp
++++ b/rebuild/src/compiled/00/41/global_PushBackdword004121d0_004121d0.cpp
+@@ -1,32 +1,13 @@
+-// CRetailVector_dword::push_back(const long&) -- store at `last` when there is room, else InsertGrow @ 0x00411A10 for one element
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004121D0, oracle length 50 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,[ecx+4] ; cmp eax,[ecx+8] ; je G ; test eax,eax ; je S ; mov edx,[esp+4] ; mov edx,[edx] ; mov [eax],edx ; S: add dword ptr [ecx+4],4 ; ret 4 ; G: push 1 ; push 1 ; lea edx,[esp+0Ch] ; push edx ; mov edx,[esp+10h] ; push edx ; push eax ; call InsertGrow ; ret 4
+-// Retail vector push_back for 4-byte scalar elements {first, last, end}: with spare capacity the
+-// value is placement-copied at `last` (hence the null test) and `last` advances; when full, the
+-// reallocating insert @ 0x00411A10 is called for one element with `noTail` set, its third
+-// argument the address of a 1-byte empty-tag temporary homed in the dead argument slot. `this`
+-// stays in ecx for the call. One of 13 bodies of this shape.
+-#include <new>
++// std::vector<ETutorialCategory>::push_back(const ETutorialCategory& x) -- STLport append of an enum: copy into the spare slot, else grow through _M_insert_overflow
++// Leaf: ?push_back@?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEXABW4ETutorialCategory@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004121D0, 50 bytes, `ret 4`.
++// Name (LF6 link-first, 2026-12-20): the spelling above; the retail caller 0x0040B790 binds this address under it (census; link probe
++//   wrong binding: it bound the pick-any copy in 0x0040B790). Was a CRetailVector_dword stand-in with a made-up member name.
++// Form: an explicit instantiation of the shared stlport/fable_containers.h member (route A, as the landed 0x00ADCE10), pick-any like every
++//   other instance; FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY keeps _M_insert_overflow (its own row 0x00411A10, the __false_type
++//   overload STLport picks for an enum) a call, as retail.
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // the overflow path 0x00411A10 is its own row (retail calls it)
++#include "stlport/fable_containers.h"
++enum ETutorialCategory { ETutorialCategory_Force32 = 0x7fffffff };   // enumerators not needed (as the landed overflow row 0x00411A10)
+ 
+-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
+-
+-struct CRetailVector_dword {
+-    long* first;
+-    long* last;
+-    long* end;
+-    void InsertGrow_00411a10(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00411A10
+-    void PushBack_dword_004121d0(const long& value);
+-};
+-
+-void CRetailVector_dword::PushBack_dword_004121d0(const long& value)
+-{
+-    if (last != end) {
+-        new (last) long(value);
+-        ++last;
+-    }
+-    else
+-        InsertGrow_00411a10(last, value, SScalarTag(), 1, true);
+-}
+\ No newline at end of file
++template void std::vector<ETutorialCategory>::push_back(const ETutorialCategory&);
+diff --git a/rebuild/src/compiled/00/56/stdvectorNUISystemCMenuEntrystdallocatorNUISystemCMenuEntry_pushback_0056dce0.cpp b/rebuild/src/compiled/00/56/stdvectorNUISystemCMenuEntrystdallocatorNUISystemCMenuEntry_pushback_0056dce0.cpp
+index 31d0c60656..fce4dffd3b 100644
+--- a/rebuild/src/compiled/00/56/stdvectorNUISystemCMenuEntrystdallocatorNUISystemCMenuEntry_pushback_0056dce0.cpp
++++ b/rebuild/src/compiled/00/56/stdvectorNUISystemCMenuEntrystdallocatorNUISystemCMenuEntry_pushback_0056dce0.cpp
+@@ -1,32 +1,12 @@
+-// CRetailVector_dword::push_back(const long&) -- store at `last` when there is room, else InsertGrow @ 0x0056D850 for one element
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0056DCE0, oracle length 50 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,[ecx+4] ; cmp eax,[ecx+8] ; je G ; test eax,eax ; je S ; mov edx,[esp+4] ; mov edx,[edx] ; mov [eax],edx ; S: add dword ptr [ecx+4],4 ; ret 4 ; G: push 1 ; push 1 ; lea edx,[esp+0Ch] ; push edx ; mov edx,[esp+10h] ; push edx ; push eax ; call InsertGrow ; ret 4
+-// Retail vector push_back for 4-byte scalar elements {first, last, end}: with spare capacity the
+-// value is placement-copied at `last` (hence the null test) and `last` advances; when full, the
+-// reallocating insert @ 0x0056D850 is called for one element with `noTail` set, its third
+-// argument the address of a 1-byte empty-tag temporary homed in the dead argument slot. `this`
+-// stays in ecx for the call. One of 13 bodies of this shape.
+-#include <new>
++// std::vector<NUISystem::CMenuEntry*>::push_back(CMenuEntry* const& x) -- STLport append of a pointer: copy into the spare slot, else grow through _M_insert_overflow
++// Leaf: ?push_back@?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@QAEXABQAVCMenuEntry@NUISystem@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0056DCE0, 50 bytes, `ret 4`.
++// Name (LF6 link-first, 2026-12-20): FableWin.pdb spelling above (one PDB set); the retail caller 0x0056AD40 binds this address under it (census;
++//   link probe wrong binding: it bound the pick-any copy in 0x0056AD40). Was a CRetailVector_dword stand-in with a made-up member name.
++// Form: an explicit instantiation of the shared stlport/fable_containers.h member (route A, as the landed 0x00ADCE10), pick-any like every
++//   other instance; FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY keeps _M_insert_overflow (its own row 0x0056D850) a call, as retail.
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // the overflow path 0x0056D850 is its own row (retail calls it)
++#include "stlport/fable_containers.h"
++namespace NUISystem { class CMenuEntry; }
+ 
+-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
+-
+-struct CRetailVector_dword {
+-    long* first;
+-    long* last;
+-    long* end;
+-    void InsertGrow_0056d850(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x0056D850
+-    void PushBack_dword_0056dce0(const long& value);
+-};
+-
+-void CRetailVector_dword::PushBack_dword_0056dce0(const long& value)
+-{
+-    if (last != end) {
+-        new (last) long(value);
+-        ++last;
+-    }
+-    else
+-        InsertGrow_0056d850(last, value, SScalarTag(), 1, true);
+-}
+\ No newline at end of file
++template void std::vector<NUISystem::CMenuEntry*>::push_back(NUISystem::CMenuEntry* const&);
+diff --git a/rebuild/src/compiled/00/56/stdvector_Minsertoverflow_0056d850.cpp b/rebuild/src/compiled/00/56/stdvector_Minsertoverflow_0056d850.cpp
+index b0d2a84934..f1f7fc2bb6 100644
+--- a/rebuild/src/compiled/00/56/stdvector_Minsertoverflow_0056d850.cpp
++++ b/rebuild/src/compiled/00/56/stdvector_Minsertoverflow_0056d850.cpp
+@@ -1,7 +1,7 @@
+-// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len, bool atend) -- (vector<CUnprovenElement_0056d850*>) STLport POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, write fill_len copies of x, memmove the tail unless atend, free the old block, adopt the new one
+-// Leaf: ?_M_insert_overflow@?$vector@PAVCUnprovenElement_0056d850@@V?$allocator@PAVCUnprovenElement_0056d850@@@std@@@std@@IAEX
++// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len, bool atend) -- (vector<NUISystem::CMenuEntry*>) STLport POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, write fill_len copies of x, memmove the tail unless atend, free the old block, adopt the new one
++// Leaf: ?_M_insert_overflow@?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@IAEXPAPAVCMenuEntry@NUISystem@@ABQAV34@ABU__true_type@2@I_N@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0056D850, 216 bytes (+ int3 padding), thiscall, `ret 14h` (five arguments).
+-// Identity: element `CUnprovenElement_0056d850*` -- DESCRIPTIVE element type: `CUnprovenElement_0056d850*` is a placeholder for an unidentified 4-byte pointer element; evidence: its only caller is the out-of-line push_back 0x0056DCE0 (called from CQuestManager::UpdateUI_QuestMenu); the element type is not named anywhere.
++// Identity: element `NUISystem::CMenuEntry*` (LF6 link-first, 2026-12-20): the only caller is the out-of-line push_back 0x0056DCE0, which the retail caller 0x0056AD40 binds as std::vector<NUISystem::CMenuEntry*>::push_back (census; Ego_r.pdb spelling), so this is that vector's overflow (Ego_r.pdb ?_M_insert_overflow@?$vector@PAVCMenuEntry@NUISystem@@...). Was the placeholder element CUnprovenElement_0056d850.
+ //   Family F005 (40 byte-identical bodies, each its own COMDAT next to the TU that first instantiated it): the manifest
+ //   label "Vector_InsertN" is propagated and behavioural. STLport 4.6 `vector<_Tp>::_M_insert_overflow(pos, x,
+ //   const __true_type&, fill_len, atend)` (the protected POD overload, defined in the class body) verbatim.
+@@ -14,7 +14,7 @@ extern "C" void* __cdecl malloc(unsigned int size);
+ extern "C" void __cdecl free(void* block);                                       // 0x00BFEA14
+ extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size); // 0x00BFEAE6
+ 
+-class CUnprovenElement_0056d850;
++namespace NUISystem { class CMenuEntry; }
+ 
+ namespace std {
+ 
+@@ -89,6 +89,6 @@ protected:
+     }
+ };
+ 
+-template void vector<CUnprovenElement_0056d850* >::_M_insert_overflow(CUnprovenElement_0056d850**, CUnprovenElement_0056d850* const&, const __true_type&, unsigned int, bool);
++template void vector<NUISystem::CMenuEntry* >::_M_insert_overflow(NUISystem::CMenuEntry**, NUISystem::CMenuEntry* const&, const __true_type&, unsigned int, bool);
+ 
+ } // namespace std
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/5e/stdvectorCAnimationEntryconststdallocatorCAnimationEntryconst_pushback_005e1eb0.cpp b/rebuild/src/compiled/00/5e/stdvectorCAnimationEntryconststdallocatorCAnimationEntryconst_pushback_005e1eb0.cpp
+index 933e54a5fd..294d61d260 100644
+--- a/rebuild/src/compiled/00/5e/stdvectorCAnimationEntryconststdallocatorCAnimationEntryconst_pushback_005e1eb0.cpp
++++ b/rebuild/src/compiled/00/5e/stdvectorCAnimationEntryconststdallocatorCAnimationEntryconst_pushback_005e1eb0.cpp
+@@ -1,32 +1,12 @@
+-// CRetailVector_dword::push_back(const long&) -- store at `last` when there is room, else InsertGrow @ 0x005E1420 for one element
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005E1EB0, oracle length 50 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,[ecx+4] ; cmp eax,[ecx+8] ; je G ; test eax,eax ; je S ; mov edx,[esp+4] ; mov edx,[edx] ; mov [eax],edx ; S: add dword ptr [ecx+4],4 ; ret 4 ; G: push 1 ; push 1 ; lea edx,[esp+0Ch] ; push edx ; mov edx,[esp+10h] ; push edx ; push eax ; call InsertGrow ; ret 4
+-// Retail vector push_back for 4-byte scalar elements {first, last, end}: with spare capacity the
+-// value is placement-copied at `last` (hence the null test) and `last` advances; when full, the
+-// reallocating insert @ 0x005E1420 is called for one element with `noTail` set, its third
+-// argument the address of a 1-byte empty-tag temporary homed in the dead argument slot. `this`
+-// stays in ecx for the call. One of 10 bodies of this shape.
+-#include <new>
++// std::vector<const CAnimationEntry*>::push_back(const CAnimationEntry* const& x) -- STLport append of a pointer: copy into the spare slot, else grow through _M_insert_overflow
++// Leaf: ?push_back@?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@QAEXABQBVCAnimationEntry@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005E1EB0, 50 bytes, `ret 4`.
++// Name (LF6 link-first, 2026-12-20): the spelling above; the retail caller 0x005DCB00 binds this address under it (census; link probe
++//   wrong binding: it bound the pick-any copy in 0x005DCB00). Was a CRetailVector_dword stand-in with a made-up member name.
++// Form: an explicit instantiation of the shared stlport/fable_containers.h member (route A, as the landed 0x00ADCE10), pick-any like every
++//   other instance; FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY keeps _M_insert_overflow (its own row 0x005E1420) a call, as retail.
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // the overflow path 0x005E1420 is its own row (retail calls it)
++#include "stlport/fable_containers.h"
++class CAnimationEntry;
+ 
+-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
+-
+-struct CRetailVector_dword {
+-    long* first;
+-    long* last;
+-    long* end;
+-    void InsertGrow_005e1420(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x005E1420
+-    void PushBack_dword_005e1eb0(const long& value);
+-};
+-
+-void CRetailVector_dword::PushBack_dword_005e1eb0(const long& value)
+-{
+-    if (last != end) {
+-        new (last) long(value);
+-        ++last;
+-    }
+-    else
+-        InsertGrow_005e1420(last, value, SScalarTag(), 1, true);
+-}
+\ No newline at end of file
++template void std::vector<const CAnimationEntry*>::push_back(const CAnimationEntry* const&);
+diff --git a/rebuild/src/compiled/00/66/stdvectorCAnimSetstdallocatorCAnimSet_pushback_0066c4d0.cpp b/rebuild/src/compiled/00/66/stdvectorCAnimSetstdallocatorCAnimSet_pushback_0066c4d0.cpp
+index f094ac9fcf..5cf58b5067 100644
+--- a/rebuild/src/compiled/00/66/stdvectorCAnimSetstdallocatorCAnimSet_pushback_0066c4d0.cpp
++++ b/rebuild/src/compiled/00/66/stdvectorCAnimSetstdallocatorCAnimSet_pushback_0066c4d0.cpp
+@@ -1,32 +1,12 @@
+-// CRetailVector_dword::push_back(const long&) -- store at `last` when there is room, else InsertGrow @ 0x0066C3F0 for one element
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0066C4D0, oracle length 50 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,[ecx+4] ; cmp eax,[ecx+8] ; je G ; test eax,eax ; je S ; mov edx,[esp+4] ; mov edx,[edx] ; mov [eax],edx ; S: add dword ptr [ecx+4],4 ; ret 4 ; G: push 1 ; push 1 ; lea edx,[esp+0Ch] ; push edx ; mov edx,[esp+10h] ; push edx ; push eax ; call InsertGrow ; ret 4
+-// Retail vector push_back for 4-byte scalar elements {first, last, end}: with spare capacity the
+-// value is placement-copied at `last` (hence the null test) and `last` advances; when full, the
+-// reallocating insert @ 0x0066C3F0 is called for one element with `noTail` set, its third
+-// argument the address of a 1-byte empty-tag temporary homed in the dead argument slot. `this`
+-// stays in ecx for the call. One of 10 bodies of this shape.
+-#include <new>
++// std::vector<CAnimSet*>::push_back(CAnimSet* const& x) -- STLport append of a pointer: copy into the spare slot, else grow through _M_insert_overflow
++// Leaf: ?push_back@?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QAEXABQAVCAnimSet@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0066C4D0, 50 bytes, `ret 4`.
++// Name (LF6 link-first, 2026-12-20): the spelling above; the retail caller 0x0066B370 binds this address under it (census; link probe
++//   wrong binding: it bound the pick-any copy in 0x0066B370). Was a CRetailVector_dword stand-in with a made-up member name.
++// Form: an explicit instantiation of the shared stlport/fable_containers.h member (route A, as the landed 0x00ADCE10), pick-any like every
++//   other instance; FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY keeps _M_insert_overflow (its own row 0x0066C3F0) a call, as retail.
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // the overflow path 0x0066C3F0 is its own row (retail calls it)
++#include "stlport/fable_containers.h"
++class CAnimSet;
+ 
+-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
+-
+-struct CRetailVector_dword {
+-    long* first;
+-    long* last;
+-    long* end;
+-    void InsertGrow_0066c3f0(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x0066C3F0
+-    void PushBack_dword_0066c4d0(const long& value);
+-};
+-
+-void CRetailVector_dword::PushBack_dword_0066c4d0(const long& value)
+-{
+-    if (last != end) {
+-        new (last) long(value);
+-        ++last;
+-    }
+-    else
+-        InsertGrow_0066c3f0(last, value, SScalarTag(), 1, true);
+-}
+\ No newline at end of file
++template void std::vector<CAnimSet*>::push_back(CAnimSet* const&);
+diff --git a/rebuild/src/compiled/00/84/stdvectorLHNetworkLibLHHttpDocumentPartsstdallocatorLHNetworkLibLHHttpDocumentPa_pushback_00841a70.cpp b/rebuild/src/compiled/00/84/stdvectorLHNetworkLibLHHttpDocumentPartsstdallocatorLHNetworkLibLHHttpDocumentPa_pushback_00841a70.cpp
+index d7544d6884..0418f4a4bf 100644
+--- a/rebuild/src/compiled/00/84/stdvectorLHNetworkLibLHHttpDocumentPartsstdallocatorLHNetworkLibLHHttpDocumentPa_pushback_00841a70.cpp
++++ b/rebuild/src/compiled/00/84/stdvectorLHNetworkLibLHHttpDocumentPartsstdallocatorLHNetworkLibLHHttpDocumentPa_pushback_00841a70.cpp
+@@ -1,32 +1,12 @@
+-// CRetailVector_dword::push_back(const long&) -- store at `last` when there is room, else InsertGrow @ 0x00841820 for one element
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00841A70, oracle length 50 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,[ecx+4] ; cmp eax,[ecx+8] ; je G ; test eax,eax ; je S ; mov edx,[esp+4] ; mov edx,[edx] ; mov [eax],edx ; S: add dword ptr [ecx+4],4 ; ret 4 ; G: push 1 ; push 1 ; lea edx,[esp+0Ch] ; push edx ; mov edx,[esp+10h] ; push edx ; push eax ; call InsertGrow ; ret 4
+-// Retail vector push_back for 4-byte scalar elements {first, last, end}: with spare capacity the
+-// value is placement-copied at `last` (hence the null test) and `last` advances; when full, the
+-// reallocating insert @ 0x00841820 is called for one element with `noTail` set, its third
+-// argument the address of a 1-byte empty-tag temporary homed in the dead argument slot. `this`
+-// stays in ecx for the call. One of 10 bodies of this shape.
+-#include <new>
++// std::vector<LHNetworkLib::LHHttpDocumentParts*>::push_back(LHNetworkLib::LHHttpDocumentParts* const& x) -- STLport append of a pointer: copy into the spare slot, else grow through _M_insert_overflow
++// Leaf: ?push_back@?$vector@PAULHHttpDocumentParts@LHNetworkLib@@V?$allocator@PAULHHttpDocumentParts@LHNetworkLib@@@std@@@std@@QAEXABQAULHHttpDocumentParts@LHNetworkLib@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00841A70, 50 bytes, `ret 4`.
++// Name (LF6 link-first, 2026-12-20): the spelling above; the retail caller 0x0083EFE0 binds this address under it (census; link probe
++//   wrong binding: it bound the pick-any copy in 0x0083EFE0). Was a CRetailVector_dword stand-in with a made-up member name.
++// Form: an explicit instantiation of the shared stlport/fable_containers.h member (route A, as the landed 0x00ADCE10), pick-any like every
++//   other instance; FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY keeps _M_insert_overflow (its own row 0x00841820) a call, as retail.
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // the overflow path 0x00841820 is its own row (retail calls it)
++#include "stlport/fable_containers.h"
++namespace LHNetworkLib { struct LHHttpDocumentParts; }
+ 
+-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
+-
+-struct CRetailVector_dword {
+-    long* first;
+-    long* last;
+-    long* end;
+-    void InsertGrow_00841820(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00841820
+-    void PushBack_dword_00841a70(const long& value);
+-};
+-
+-void CRetailVector_dword::PushBack_dword_00841a70(const long& value)
+-{
+-    if (last != end) {
+-        new (last) long(value);
+-        ++last;
+-    }
+-    else
+-        InsertGrow_00841820(last, value, SScalarTag(), 1, true);
+-}
+\ No newline at end of file
++template void std::vector<LHNetworkLib::LHHttpDocumentParts*>::push_back(LHNetworkLib::LHHttpDocumentParts* const&);
+diff --git a/rebuild/src/compiled/00/84/stdvector_Minsertoverflow_00841820.cpp b/rebuild/src/compiled/00/84/stdvector_Minsertoverflow_00841820.cpp
+index 20b25d0aec..373948ecd5 100644
+--- a/rebuild/src/compiled/00/84/stdvector_Minsertoverflow_00841820.cpp
++++ b/rebuild/src/compiled/00/84/stdvector_Minsertoverflow_00841820.cpp
+@@ -1,7 +1,7 @@
+-// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len, bool atend) -- (vector<CUnprovenElement_00841820*>) STLport POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, write fill_len copies of x, memmove the tail unless atend, free the old block, adopt the new one
+-// Leaf: ?_M_insert_overflow@?$vector@PAVCUnprovenElement_00841820@@V?$allocator@PAVCUnprovenElement_00841820@@@std@@@std@@IAEX
++// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len, bool atend) -- (vector<LHNetworkLib::LHHttpDocumentParts*>) STLport POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, write fill_len copies of x, memmove the tail unless atend, free the old block, adopt the new one
++// Leaf: ?_M_insert_overflow@?$vector@PAULHHttpDocumentParts@LHNetworkLib@@V?$allocator@PAULHHttpDocumentParts@LHNetworkLib@@@std@@@std@@IAEXPAPAULHHttpDocumentParts@LHNetworkLib@@ABQAU34@ABU__true_type@2@I_N@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00841820, 216 bytes (+ int3 padding), thiscall, `ret 14h` (five arguments).
+-// Identity: element `CUnprovenElement_00841820*` -- DESCRIPTIVE element type: `CUnprovenElement_00841820*` is a placeholder for an unidentified 4-byte pointer element; evidence: its only caller is the push_back 0x00841A70 (from LHHttp2::ReceiveDocumentAsync); the element is not named.
++// Identity: element `LHNetworkLib::LHHttpDocumentParts*` (LF6 link-first, 2026-12-20): its only caller is the push_back 0x00841A70, which the retail caller 0x0083EFE0 (LHHttp2::ReceiveDocumentAsync) binds as std::vector<LHNetworkLib::LHHttpDocumentParts*>::push_back (census; FableWin.pdb spelling), so this is that vector's overflow. Was the placeholder element CUnprovenElement_00841820.
+ //   Family F005 (40 byte-identical bodies, each its own COMDAT next to the TU that first instantiated it): the manifest
+ //   label "Vector_InsertN" is propagated and behavioural. STLport 4.6 `vector<_Tp>::_M_insert_overflow(pos, x,
+ //   const __true_type&, fill_len, atend)` (the protected POD overload, defined in the class body) verbatim.
+@@ -14,7 +14,7 @@ extern "C" void* __cdecl malloc(unsigned int size);
+ extern "C" void __cdecl free(void* block);                                       // 0x00BFEA14
+ extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size); // 0x00BFEAE6
+ 
+-class CUnprovenElement_00841820;
++namespace LHNetworkLib { struct LHHttpDocumentParts; }
+ 
+ namespace std {
+ 
+@@ -89,6 +89,6 @@ protected:
+     }
+ };
+ 
+-template void vector<CUnprovenElement_00841820* >::_M_insert_overflow(CUnprovenElement_00841820**, CUnprovenElement_00841820* const&, const __true_type&, unsigned int, bool);
++template void vector<LHNetworkLib::LHHttpDocumentParts* >::_M_insert_overflow(LHNetworkLib::LHHttpDocumentParts**, LHNetworkLib::LHHttpDocumentParts* const&, const __true_type&, unsigned int, bool);
+ 
+ } // namespace std
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a1/global_PushBackdword00a17400_00a17400.cpp b/rebuild/src/compiled/00/a1/global_PushBackdword00a17400_00a17400.cpp
+index dcec98d5ec..e3a58c8ef6 100644
+--- a/rebuild/src/compiled/00/a1/global_PushBackdword00a17400_00a17400.cpp
++++ b/rebuild/src/compiled/00/a1/global_PushBackdword00a17400_00a17400.cpp
+@@ -1,32 +1,12 @@
+-// CRetailVector_dword::push_back(const long&) -- store at `last` when there is room, else InsertGrow @ 0x00A17190 for one element
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A17400, oracle length 50 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,[ecx+4] ; cmp eax,[ecx+8] ; je G ; test eax,eax ; je S ; mov edx,[esp+4] ; mov edx,[edx] ; mov [eax],edx ; S: add dword ptr [ecx+4],4 ; ret 4 ; G: push 1 ; push 1 ; lea edx,[esp+0Ch] ; push edx ; mov edx,[esp+10h] ; push edx ; push eax ; call InsertGrow ; ret 4
+-// Retail vector push_back for 4-byte scalar elements {first, last, end}: with spare capacity the
+-// value is placement-copied at `last` (hence the null test) and `last` advances; when full, the
+-// reallocating insert @ 0x00A17190 is called for one element with `noTail` set, its third
+-// argument the address of a 1-byte empty-tag temporary homed in the dead argument slot. `this`
+-// stays in ecx for the call. One of 13 bodies of this shape.
+-#include <new>
++// std::vector<const CANavQuadTreeNode*>::push_back(const CANavQuadTreeNode* const& x) -- STLport append of a pointer: copy into the spare slot, else grow through _M_insert_overflow
++// Leaf: ?push_back@?$vector@PBVCANavQuadTreeNode@@V?$allocator@PBVCANavQuadTreeNode@@@std@@@std@@QAEXABQBVCANavQuadTreeNode@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A17400, 50 bytes, `ret 4`.
++// Name (LF6 link-first, 2026-12-20): the spelling above; the retail caller 0x00A15890 binds this address under it (census; link probe
++//   wrong binding: it bound the pick-any copy in 0x00A15890). Was a CRetailVector_dword stand-in with a made-up member name.
++// Form: an explicit instantiation of the shared stlport/fable_containers.h member (route A, as the landed 0x00ADCE10), pick-any like every
++//   other instance; FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY keeps _M_insert_overflow (its own row 0x00A17190) a call, as retail.
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // the overflow path 0x00A17190 is its own row (retail calls it)
++#include "stlport/fable_containers.h"
++class CANavQuadTreeNode;
+ 
+-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
+-
+-struct CRetailVector_dword {
+-    long* first;
+-    long* last;
+-    long* end;
+-    void InsertGrow_00a17190(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00A17190
+-    void PushBack_dword_00a17400(const long& value);
+-};
+-
+-void CRetailVector_dword::PushBack_dword_00a17400(const long& value)
+-{
+-    if (last != end) {
+-        new (last) long(value);
+-        ++last;
+-    }
+-    else
+-        InsertGrow_00a17190(last, value, SScalarTag(), 1, true);
+-}
+\ No newline at end of file
++template void std::vector<const CANavQuadTreeNode*>::push_back(const CANavQuadTreeNode* const&);
+diff --git a/rebuild/src/compiled/00/a1/global_PushBackdword00a17440_00a17440.cpp b/rebuild/src/compiled/00/a1/global_PushBackdword00a17440_00a17440.cpp
+index 1704ffb46d..9f5202ace3 100644
+--- a/rebuild/src/compiled/00/a1/global_PushBackdword00a17440_00a17440.cpp
++++ b/rebuild/src/compiled/00/a1/global_PushBackdword00a17440_00a17440.cpp
+@@ -1,32 +1,12 @@
+-// CRetailVector_dword::push_back(const long&) -- store at `last` when there is room, else InsertGrow @ 0x00A17270 for one element
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A17440, oracle length 50 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,[ecx+4] ; cmp eax,[ecx+8] ; je G ; test eax,eax ; je S ; mov edx,[esp+4] ; mov edx,[edx] ; mov [eax],edx ; S: add dword ptr [ecx+4],4 ; ret 4 ; G: push 1 ; push 1 ; lea edx,[esp+0Ch] ; push edx ; mov edx,[esp+10h] ; push edx ; push eax ; call InsertGrow ; ret 4
+-// Retail vector push_back for 4-byte scalar elements {first, last, end}: with spare capacity the
+-// value is placement-copied at `last` (hence the null test) and `last` advances; when full, the
+-// reallocating insert @ 0x00A17270 is called for one element with `noTail` set, its third
+-// argument the address of a 1-byte empty-tag temporary homed in the dead argument slot. `this`
+-// stays in ecx for the call. One of 13 bodies of this shape.
+-#include <new>
++// std::vector<CNavBlockedQuadTreeNode*>::push_back(CNavBlockedQuadTreeNode* const& x) -- STLport append of a pointer: copy into the spare slot, else grow through _M_insert_overflow
++// Leaf: ?push_back@?$vector@PAVCNavBlockedQuadTreeNode@@V?$allocator@PAVCNavBlockedQuadTreeNode@@@std@@@std@@QAEXABQAVCNavBlockedQuadTreeNode@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A17440, 50 bytes, `ret 4`.
++// Name (LF6 link-first, 2026-12-20): the spelling above; the retail caller 0x00A15890 binds this address under it (census; link probe
++//   wrong binding: it bound the pick-any copy in 0x00A15890). Was a CRetailVector_dword stand-in with a made-up member name.
++// Form: an explicit instantiation of the shared stlport/fable_containers.h member (route A, as the landed 0x00ADCE10), pick-any like every
++//   other instance; FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY keeps _M_insert_overflow (its own row 0x00A17270) a call, as retail.
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // the overflow path 0x00A17270 is its own row (retail calls it)
++#include "stlport/fable_containers.h"
++class CNavBlockedQuadTreeNode;
+ 
+-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
+-
+-struct CRetailVector_dword {
+-    long* first;
+-    long* last;
+-    long* end;
+-    void InsertGrow_00a17270(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00A17270
+-    void PushBack_dword_00a17440(const long& value);
+-};
+-
+-void CRetailVector_dword::PushBack_dword_00a17440(const long& value)
+-{
+-    if (last != end) {
+-        new (last) long(value);
+-        ++last;
+-    }
+-    else
+-        InsertGrow_00a17270(last, value, SScalarTag(), 1, true);
+-}
+\ No newline at end of file
++template void std::vector<CNavBlockedQuadTreeNode*>::push_back(CNavBlockedQuadTreeNode* const&);
+diff --git a/rebuild/src/compiled/00/a1/stdvector_Minsertoverflow_00a17190.cpp b/rebuild/src/compiled/00/a1/stdvector_Minsertoverflow_00a17190.cpp
+index 23ced60953..0e5a39e335 100644
+--- a/rebuild/src/compiled/00/a1/stdvector_Minsertoverflow_00a17190.cpp
++++ b/rebuild/src/compiled/00/a1/stdvector_Minsertoverflow_00a17190.cpp
+@@ -1,7 +1,7 @@
+-// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len, bool atend) -- (vector<CUnprovenElement_00a17190*>) STLport POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, write fill_len copies of x, memmove the tail unless atend, free the old block, adopt the new one
+-// Leaf: ?_M_insert_overflow@?$vector@PAVCUnprovenElement_00a17190@@V?$allocator@PAVCUnprovenElement_00a17190@@@std@@@std@@IAEX
++// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len, bool atend) -- (vector<const CANavQuadTreeNode*>) STLport POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, write fill_len copies of x, memmove the tail unless atend, free the old block, adopt the new one
++// Leaf: ?_M_insert_overflow@?$vector@PBVCANavQuadTreeNode@@V?$allocator@PBVCANavQuadTreeNode@@@std@@@std@@IAEXPAPBVCANavQuadTreeNode@@ABQBV3@ABU__true_type@2@I_N@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A17190, 216 bytes (+ int3 padding), thiscall, `ret 14h` (five arguments).
+-// Identity: element `CUnprovenElement_00a17190*` -- DESCRIPTIVE element type: `CUnprovenElement_00a17190*` is a placeholder for an unidentified 4-byte pointer element; evidence: callers are CNavigatorManager navigation-data setup 0x00A15890 and its push_back 0x00A17400; the element is not named.
++// Identity: element `const CANavQuadTreeNode*` (LF6 link-first, 2026-12-20): the retail caller 0x00A15890 (CNavigatorManager navigation-data setup, RELOCATION_MATCH on the shared STLport header) binds this address as std::vector<const CANavQuadTreeNode*>::_M_insert_overflow (census), and the push_back 0x00A17400 calls it. Was the placeholder element CUnprovenElement_00a17190.
+ //   Family F005 (40 byte-identical bodies, each its own COMDAT next to the TU that first instantiated it): the manifest
+ //   label "Vector_InsertN" is propagated and behavioural. STLport 4.6 `vector<_Tp>::_M_insert_overflow(pos, x,
+ //   const __true_type&, fill_len, atend)` (the protected POD overload, defined in the class body) verbatim.
+@@ -14,7 +14,7 @@ extern "C" void* __cdecl malloc(unsigned int size);
+ extern "C" void __cdecl free(void* block);                                       // 0x00BFEA14
+ extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size); // 0x00BFEAE6
+ 
+-class CUnprovenElement_00a17190;
++class CANavQuadTreeNode;
+ 
+ namespace std {
+ 
+@@ -89,6 +89,6 @@ protected:
+     }
+ };
+ 
+-template void vector<CUnprovenElement_00a17190* >::_M_insert_overflow(CUnprovenElement_00a17190**, CUnprovenElement_00a17190* const&, const __true_type&, unsigned int, bool);
++template void vector<const CANavQuadTreeNode* >::_M_insert_overflow(const CANavQuadTreeNode**, const CANavQuadTreeNode* const&, const __true_type&, unsigned int, bool);
+ 
+ } // namespace std
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a1/stdvector_Minsertoverflow_00a17270.cpp b/rebuild/src/compiled/00/a1/stdvector_Minsertoverflow_00a17270.cpp
+index ae33b647ce..b8e4e4b5b0 100644
+--- a/rebuild/src/compiled/00/a1/stdvector_Minsertoverflow_00a17270.cpp
++++ b/rebuild/src/compiled/00/a1/stdvector_Minsertoverflow_00a17270.cpp
+@@ -1,7 +1,7 @@
+-// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len, bool atend) -- (vector<CUnprovenElement_00a17270*>) STLport POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, write fill_len copies of x, memmove the tail unless atend, free the old block, adopt the new one
+-// Leaf: ?_M_insert_overflow@?$vector@PAVCUnprovenElement_00a17270@@V?$allocator@PAVCUnprovenElement_00a17270@@@std@@@std@@IAEX
++// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len, bool atend) -- (vector<CNavBlockedQuadTreeNode*>) STLport POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, write fill_len copies of x, memmove the tail unless atend, free the old block, adopt the new one
++// Leaf: ?_M_insert_overflow@?$vector@PAVCNavBlockedQuadTreeNode@@V?$allocator@PAVCNavBlockedQuadTreeNode@@@std@@@std@@IAEXPAPAVCNavBlockedQuadTreeNode@@ABQAV3@ABU__true_type@2@I_N@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A17270, 216 bytes (+ int3 padding), thiscall, `ret 14h` (five arguments).
+-// Identity: element `CUnprovenElement_00a17270*` -- DESCRIPTIVE element type: `CUnprovenElement_00a17270*` is a placeholder for an unidentified 4-byte pointer element; evidence: callers are CNavigatorManager navigation-data setup and the push_back after it (descriptive CRetailVector_dword); the element is not named.
++// Identity: element `CNavBlockedQuadTreeNode*` (LF6 link-first, 2026-12-20): the retail caller 0x00A15890 (CNavigatorManager navigation-data setup, RELOCATION_MATCH on the shared STLport header) binds this address as std::vector<CNavBlockedQuadTreeNode*>::_M_insert_overflow (census), and the push_back 0x00A17440 calls it. Was the placeholder element CUnprovenElement_00a17270.
+ //   Family F007 (32 byte-identical bodies; the same STLport source as family F005, split from it only by the int3 padding):
+ //   the manifest label "Std_Vector_Insert_Range" is propagated and wrong (no range is inserted). STLport 4.6 `vector<_Tp>::_M_insert_overflow(pos, x,
+ //   const __true_type&, fill_len, atend)` (the protected POD overload, defined in the class body) verbatim.
+@@ -14,7 +14,7 @@ extern "C" void* __cdecl malloc(unsigned int size);
+ extern "C" void __cdecl free(void* block);                                       // 0x00BFEA14
+ extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size); // 0x00BFEAE6
+ 
+-class CUnprovenElement_00a17270;
++class CNavBlockedQuadTreeNode;
+ 
+ namespace std {
+ 
+@@ -89,6 +89,6 @@ protected:
+     }
+ };
+ 
+-template void vector<CUnprovenElement_00a17270* >::_M_insert_overflow(CUnprovenElement_00a17270**, CUnprovenElement_00a17270* const&, const __true_type&, unsigned int, bool);
++template void vector<CNavBlockedQuadTreeNode* >::_M_insert_overflow(CNavBlockedQuadTreeNode**, CNavBlockedQuadTreeNode* const&, const __true_type&, unsigned int, bool);
+ 
+ } // namespace std
+\ No newline at end of file

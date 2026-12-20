@@ -1,0 +1,6 @@
+owner	old	new	target
+00c35d50	?Shutdown@CMarkedBufferOwner_00c43810@@QAEXXZ	?ReleaseQueue@CCodaSource@@QAEXXZ	00c43810
+00c43ec0	?Shutdown@CMarkedBufferOwner@@QAEXXZ	?ReleaseQueue@CCodaSource@@QAEXXZ	00c43810
+00c44170	?Shutdown@CMarkedBufferOwner@@QAEXXZ	?ReleaseQueue@CCodaSource@@QAEXXZ	00c43810
+00c359e0	?Play@CAudioObject@@QAE_NJJJ@Z	?CreateQueue@CCodaSource@@QAE_NIP6GXPAXPBU_CQUEUEDESC@@I@ZI@Z	00c43ec0
+00c35a10	?PlaySource@CAudioObject@@QAE_NPAUCAudioSource@@JJ@Z	?QueueBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@_J@Z	00c43f80

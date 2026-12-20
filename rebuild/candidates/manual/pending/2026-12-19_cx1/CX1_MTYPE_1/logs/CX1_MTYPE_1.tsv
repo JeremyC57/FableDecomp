@@ -1,0 +1,11 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00cb1bd0	CX1	respell	X_self	self_other	?CopyMediaType@@YGJPAU_AMMediaType@@PBU1@@Z	00cb1bd0,00ca8370,00cb1d60,00cb1e50,00cb1f70	
+00cb1d60	CX1	respell	X_self	self_other	??0CMediaType@@QAE@ABU_AMMediaType@@PAJ@Z	00cb1d60,00cac4a0	
+00cb1f70	CX1	respell	X_self	self_other	?CreateMediaType@@YGPAU_AMMediaType@@PBU1@@Z	00cb1f70	
+00cb1e50	CX1	respell	X_self	self_other	?Set@CMediaType@@QAEJABU_AMMediaType@@@Z	00cb1e50,00cb2020	
+00cb2020	CX1	respell	X_self	self_other	?Set@CMediaType@@QAEJABV1@@Z	00cb2020	
+00ca8370	CX1	respell	X_self	self_other	?ConnectionMediaType@CBasePin@@UAGJPAU_AMMediaType@@@Z	00ca8370	
+00cac4a0	CX1	respell	X_self	self_other	?ChangeOutputFormat@CDynamicOutputPin@@QAEJPBU_AMMediaType@@_J1N@Z	00cac4a0	
+00cab990	CX1	respell	X_binder	binder	?ChangeMediaType@CDynamicOutputPin@@QAEJPBVCMediaType@@@Z	00cac4a0	
+012170e0	CX1	respell	X_self	self_other	?ChangeOutputFormat@CDynamicOutputPin@@QAEJPBU_AMMediaType@@_J1N@Z	012170e0	
+01216c60	CX1	respell	X_self	self_other	?ConnectionMediaType@CBasePin@@UAGJPAU_AMMediaType@@@Z	01216c60	

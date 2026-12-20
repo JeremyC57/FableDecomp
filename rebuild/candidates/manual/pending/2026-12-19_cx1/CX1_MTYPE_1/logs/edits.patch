@@ -1,0 +1,374 @@
+diff --git a/rebuild/src/compiled/00/ca/CBasePin_ConnectionMediaType_00ca8370.cpp b/rebuild/src/compiled/00/ca/CBasePin_ConnectionMediaType_00ca8370.cpp
+index 1ffeffe723..da9d64d1f8 100644
+--- a/rebuild/src/compiled/00/ca/CBasePin_ConnectionMediaType_00ca8370.cpp
++++ b/rebuild/src/compiled/00/ca/CBasePin_ConnectionMediaType_00ca8370.cpp
+@@ -1,6 +1,9 @@
+ // CBasePin::ConnectionMediaType(AM_MEDIA_TYPE* pmt) -- DirectShow amfilter.cpp IPin::ConnectionMediaType: E_POINTER on a null pointer; under the pin lock copy the connection media type out (S_OK) when connected, else reset *pmt with CMediaType::InitMediaType and return VFW_E_NOT_CONNECTED
+ // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/amfilter.cpp) ?ConnectionMediaType@CBasePin@@UAGJPAU_AMMediaType@@@Z -- 168 bytes verified against Fable.exe 0x00CA8370
+-// Leaf: ?ConnectionMediaType@CBasePin@@UAGJPAUAM_MEDIA_TYPE@@@Z
++// Leaf: ?ConnectionMediaType@CBasePin@@UAGJPAU_AMMediaType@@@Z
++// Names (CX1 CX1_MTYPE_1): the struct tag is strmif.h's _AMMediaType, which VC7.1 mangles (the vendor-proof line above); the landed
++//   row spelled the tag AM_MEDIA_TYPE, a mangling retail never had. The model names the tag directly (no AM_MEDIA_TYPE typedef: a typedef
++//   shifts VC7.1's internal EH label numbering in this object).
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00CA8370, 168 bytes, STDMETHODIMP `ret 8`; `this` on the stack is the IPin subobject (+0x0C),
+ // so m_pLock reads +0x14, m_Connected +0x0C and m_mt +0x28 from it; EH frame (state 0 = the CAutoLock).
+@@ -9,8 +12,7 @@
+ // CBasePin::ConnectedTo 0x00CA8340 and QueryPinInfo 0x00CA8420, in amfilter.cpp declaration order. Catalogued as gap-scan sub_00ca8370.
+ // Callees: Enter/LeaveCriticalSection (IAT 0x0143FE0C / 0x0143FE10), CopyMediaType @ 0x00CB1BD0 (WINAPI, result dropped),
+ // CMediaType::InitMediaType @ 0x00CB1AC0.
+-// Model: the landed CBaseInputPin / CBasePin model (0x00CA8CF0) pasted verbatim; AM_MEDIA_TYPE carries the struct name the landed
+-// CopyMediaType binding uses.
++// Model: the landed CBaseInputPin / CBasePin model (0x00CA8CF0) pasted verbatim, with strmif.h's _AMMediaType tag.
+ // ---- DirectShow BaseClasses model (strmbase, DX9 SDK era, UNICODE build; combase.h / wxutil.h) ----
+ typedef long HRESULT;
+ typedef unsigned long ULONG;
+@@ -98,11 +100,11 @@ public:
+     CRefTime& operator+=(const CRefTime& rt) { return (*this = *this + rt); }
+ };
+ // ---- strmbase amfilter.h / mtype.h model (only the members and vtable slots these bodies use are named) ----
+-struct AM_MEDIA_TYPE {                          // strmif.h _AMMediaType, spelled like the landed CopyMediaType 0x00CB1BD0 binding
++struct _AMMediaType {                          // strmif.h (the tag VC7.1 mangles)
+     GUID majortype; GUID subtype; BOOL bFixedSizeSamples; BOOL bTemporalCompression; ULONG lSampleSize;
+     GUID formattype; IUnknown* pUnk; ULONG cbFormat; BYTE* pbFormat;      // 0x48 bytes
+ };
+-class CMediaType : public AM_MEDIA_TYPE {          // mtype.h (no virtuals)
++class CMediaType : public _AMMediaType {          // mtype.h (no virtuals)
+ public:
+     ~CMediaType();                                // 0x00CB1CC0
+     CMediaType();                                 // 0x00CB1D00
+@@ -110,8 +112,8 @@ public:
+     BOOL IsPartiallySpecified() const;            // 0x00CB1AE0
+     BOOL MatchesPartial(const CMediaType* ppartial) const;   // 0x00CB1B20
+ };
+-void __stdcall DeleteMediaType(AM_MEDIA_TYPE* pmt);           // 0x00CB1F20 (WINAPI)
+-AM_MEDIA_TYPE* __stdcall CreateMediaType(const AM_MEDIA_TYPE* pSrc);   // 0x00CB1F70 (WINAPI)
++void __stdcall DeleteMediaType(_AMMediaType* pmt);           // 0x00CB1F20 (WINAPI)
++_AMMediaType* __stdcall CreateMediaType(const _AMMediaType* pSrc);   // 0x00CB1F70 (WINAPI)
+ enum PIN_DIRECTION { PINDIR_INPUT = 0, PINDIR_OUTPUT = 1 };
+ enum FILTER_STATE { State_Stopped = 0, State_Paused = 1, State_Running = 2 };
+ struct IBaseFilter;
+@@ -127,15 +129,15 @@ struct PIN_INFO { IBaseFilter* pFilter; PIN_DIRECTION dir; WCHAR achName[128]; }
+ struct ALLOCATOR_PROPERTIES { long cBuffers; long cbBuffer; long cbAlign; long cbPrefix; };
+ struct Quality { int Type; long Proportion; REFERENCE_TIME Late; REFERENCE_TIME TimeStamp; };
+ struct __declspec(novtable) IPin : IUnknown {
+-    virtual HRESULT __stdcall Connect(IPin* pReceivePin, const AM_MEDIA_TYPE* pmt) = 0;            // 3
+-    virtual HRESULT __stdcall ReceiveConnection(IPin* pConnector, const AM_MEDIA_TYPE* pmt) = 0;   // 4
++    virtual HRESULT __stdcall Connect(IPin* pReceivePin, const _AMMediaType* pmt) = 0;            // 3
++    virtual HRESULT __stdcall ReceiveConnection(IPin* pConnector, const _AMMediaType* pmt) = 0;   // 4
+     virtual HRESULT __stdcall Disconnect() = 0;                                                    // 5
+     virtual HRESULT __stdcall ConnectedTo(IPin** pPin) = 0;                                        // 6
+-    virtual HRESULT __stdcall ConnectionMediaType(AM_MEDIA_TYPE* pmt) = 0;                         // 7
++    virtual HRESULT __stdcall ConnectionMediaType(_AMMediaType* pmt) = 0;                         // 7
+     virtual HRESULT __stdcall QueryPinInfo(PIN_INFO* pInfo) = 0;                                   // 8
+     virtual HRESULT __stdcall QueryDirection(PIN_DIRECTION* pPinDir) = 0;                          // 9
+     virtual HRESULT __stdcall QueryId(WCHAR** Id) = 0;                                             // 10
+-    virtual HRESULT __stdcall QueryAccept(const AM_MEDIA_TYPE* pmt) = 0;                           // 11
++    virtual HRESULT __stdcall QueryAccept(const _AMMediaType* pmt) = 0;                           // 11
+     virtual HRESULT __stdcall EnumMediaTypes(IEnumMediaTypes** ppEnum) = 0;                        // 12
+     virtual HRESULT __stdcall QueryInternalConnections(IPin** apPin, ULONG* nPin) = 0;             // 13
+     virtual HRESULT __stdcall EndOfStream() = 0;                                                   // 14
+@@ -148,7 +150,7 @@ struct __declspec(novtable) IQualityControl : IUnknown {
+     virtual HRESULT __stdcall SetSink(IQualityControl* piqc) = 0;          // 4
+ };
+ struct __declspec(novtable) IEnumMediaTypes : IUnknown {
+-    virtual HRESULT __stdcall Next(ULONG cMediaTypes, AM_MEDIA_TYPE** ppMediaTypes, ULONG* pcFetched) = 0;   // 3
++    virtual HRESULT __stdcall Next(ULONG cMediaTypes, _AMMediaType** ppMediaTypes, ULONG* pcFetched) = 0;   // 3
+     virtual HRESULT __stdcall Skip(ULONG cMediaTypes) = 0;                                                  // 4
+     virtual HRESULT __stdcall Reset() = 0;                                                                  // 5
+     virtual HRESULT __stdcall Clone(IEnumMediaTypes** ppEnum) = 0;                                          // 6
+@@ -267,15 +269,15 @@ public:
+     HRESULT __stdcall NonDelegatingQueryInterface(const IID& riid, void** ppv);
+     ULONG __stdcall NonDelegatingRelease();
+     ULONG __stdcall NonDelegatingAddRef();
+-    HRESULT __stdcall Connect(IPin* pReceivePin, const AM_MEDIA_TYPE* pmt);
+-    HRESULT __stdcall ReceiveConnection(IPin* pConnector, const AM_MEDIA_TYPE* pmt);
++    HRESULT __stdcall Connect(IPin* pReceivePin, const _AMMediaType* pmt);
++    HRESULT __stdcall ReceiveConnection(IPin* pConnector, const _AMMediaType* pmt);
+     HRESULT __stdcall Disconnect();
+     HRESULT __stdcall ConnectedTo(IPin** pPin);
+-    HRESULT __stdcall ConnectionMediaType(AM_MEDIA_TYPE* pmt);
++    HRESULT __stdcall ConnectionMediaType(_AMMediaType* pmt);
+     HRESULT __stdcall QueryPinInfo(PIN_INFO* pInfo);
+     HRESULT __stdcall QueryDirection(PIN_DIRECTION* pPinDir);
+     HRESULT __stdcall QueryId(WCHAR** Id);
+-    HRESULT __stdcall QueryAccept(const AM_MEDIA_TYPE* pmt);
++    HRESULT __stdcall QueryAccept(const _AMMediaType* pmt);
+     HRESULT __stdcall EnumMediaTypes(IEnumMediaTypes** ppEnum);
+     HRESULT __stdcall QueryInternalConnections(IPin** apPin, ULONG* nPin) { return 0x80004001L; }
+     HRESULT __stdcall EndOfStream();
+@@ -320,7 +322,7 @@ public:
+     virtual HRESULT DeliverEndFlush();                                                            // 21
+     virtual HRESULT DeliverNewSegment(REFERENCE_TIME tStart, REFERENCE_TIME tStop, double dRate);   // 22
+ };
+-struct AM_SAMPLE2_PROPERTIES { DWORD cbData; DWORD dwTypeSpecificFlags; DWORD dwSampleFlags; LONG lActual; REFERENCE_TIME tStart; REFERENCE_TIME tStop; DWORD dwStreamId; AM_MEDIA_TYPE* pMediaType; BYTE* pbBuffer; LONG cbBuffer; };
++struct AM_SAMPLE2_PROPERTIES { DWORD cbData; DWORD dwTypeSpecificFlags; DWORD dwSampleFlags; LONG lActual; REFERENCE_TIME tStart; REFERENCE_TIME tStop; DWORD dwStreamId; _AMMediaType* pMediaType; BYTE* pbBuffer; LONG cbBuffer; };
+ class __declspec(novtable) CBaseInputPin : public CBasePin, public IMemInputPin {   // IMemInputPin +0x98
+ protected:
+     IMemAllocator* m_pAllocator;                  // +0x9C
+@@ -385,9 +387,9 @@ protected:
+     IGraphConfig* m_pGraphConfig;                 // +0xD4
+     BOOL m_bPinUsesReadOnlyAllocator;             // +0xD8
+ };
+-HRESULT __stdcall CopyMediaType(AM_MEDIA_TYPE* pmtTarget, const AM_MEDIA_TYPE* pmtSource);   // 0x00CB1BD0 (WINAPI)
++HRESULT __stdcall CopyMediaType(_AMMediaType* pmtTarget, const _AMMediaType* pmtSource);   // 0x00CB1BD0 (WINAPI)
+ 
+-HRESULT __stdcall CBasePin::ConnectionMediaType(AM_MEDIA_TYPE* pmt)
++HRESULT __stdcall CBasePin::ConnectionMediaType(_AMMediaType* pmt)
+ {
+     if (pmt == 0) return (HRESULT)0x80004003L;   // CheckPointer(pmt, E_POINTER)
+     CAutoLock cObjectLock(m_pLock);
+diff --git a/rebuild/src/compiled/00/ca/global_GradeRELOCATIONMATCHwithcl13103077_00cac4a0.cpp b/rebuild/src/compiled/00/ca/global_GradeRELOCATIONMATCHwithcl13103077_00cac4a0.cpp
+index df16cabeb1..c6c9e6be9d 100644
+--- a/rebuild/src/compiled/00/ca/global_GradeRELOCATIONMATCHwithcl13103077_00cac4a0.cpp
++++ b/rebuild/src/compiled/00/ca/global_GradeRELOCATIONMATCHwithcl13103077_00cac4a0.cpp
+@@ -1,44 +1,35 @@
+ // Grade: RELOCATION_MATCH with cl 13.10.3077 (RTM); the DDK 13.10.4035 build emits a different /GS prologue for this body.
+ // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/amfilter.cpp) ?ChangeOutputFormat@CDynamicOutputPin@@QAEJPBU_AMMediaType@@_J1N@Z -- 194 bytes verified against Fable.exe 0x00CAC4A0
+-// CEngineScreenEffectRenderer::OnRenderEffect(const AM_MEDIA_TYPE*, long, long, long, long, double) -- copy the media type into a CMediaType local, apply it through the object's type setter and, when that succeeds, hand the remaining arguments to virtual slot 22; returns the first failing HRESULT, else S_OK
+-// Leaf: OnRenderEffect
++// CDynamicOutputPin::ChangeOutputFormat(const AM_MEDIA_TYPE*, REFERENCE_TIME, REFERENCE_TIME, double) -- DirectShow amfilter.cpp: copy the media type into a CMediaType temporary, apply it through ChangeMediaType and, when that succeeds, DeliverNewSegment (virtual slot 22) with the segment start, stop and rate; returns the first failing HRESULT, else S_OK
++// Leaf: ?ChangeOutputFormat@CDynamicOutputPin@@QAEJPBU_AMMediaType@@_J1N@Z
+ // Flags: /EHsc /GS
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00CAC4A0, 194 bytes (+ int3 padding), `ret 1Ch`; EH frame (handler 0x012170E8) and a /GS
+ //   cookie (0x0139C8A8, __security_check_cookie 0x00BFE9F9).
+-// Identity: the catalog label is propagated and unproven (no direct call or vtable reference reaches 0x00CAC4A0); the body is
+-//   DirectShow base-class code linked into Fable.exe (the 0x00CAxxxx strmbase region): CMediaType::CMediaType(const
+-//   AM_MEDIA_TYPE&, HRESULT*) 0x00CB1D60 (CopyMediaType 0x00CB1BD0, the HRESULT stored through phr on failure) and
+-//   CMediaType::~CMediaType 0x00CB1CC0 (FreeMediaType). The type setter 0x00CAB990 (on `this`) takes the CMediaType*.
+-// Shape: the 0x48-byte CMediaType local (EH state 0) is destroyed on each return path; `if (FAILED(hr)) return hr;` twice,
++// Names (CX1 CX1_MTYPE_1): the vendor-proof line above (strmbase amfilter.cpp, high confidence; DX9 SDK amfilter.h declares
++//   `HRESULT ChangeOutputFormat(const AM_MEDIA_TYPE *pmt, REFERENCE_TIME tSegmentStart, REFERENCE_TIME tSegmentStop, double dSegmentRate)`
++//   on CDynamicOutputPin). The landed name CEngineScreenEffectRenderer::OnRenderEffect was a propagated manifest label (no PDB
++//   set has it at this address); its four `long` arguments are the two 64-bit REFERENCE_TIMEs (same stack words). The type setter
++//   0x00CAB990 is CDynamicOutputPin::ChangeMediaType (its landed self ?ChangeMediaType@CDynamicOutputPin@@QAEJPBVCMediaType@@@Z,
++//   which this row now binds; it bound a made-up SetMediaType spelling). The struct tag is strmif.h's _AMMediaType, which VC7.1 mangles.
++// Model: the shared engine/CDynamicOutputPin.h (FABLE_RETAIL_CDYNAMICOUTPUTPIN_PASS23, as the landed CDynamicOutputPin::Disconnect 0x00CA97A0)
++//   with the opt-in FABLE_RETAIL_CDYNAMICOUTPUTPIN_CHANGEOUTPUTFORMAT (the two amfilter.h members); CMediaType from engine/CMediaType.h.
++// Callees: CMediaType::CMediaType(const AM_MEDIA_TYPE&, HRESULT*) 0x00CB1D60 (CopyMediaType 0x00CB1BD0, the HRESULT stored through
++//   phr on failure) and CMediaType::~CMediaType 0x00CB1CC0 (FreeMediaType); DeliverNewSegment is a virtual call (slot 22, +0x58).
++// Shape: the 0x48-byte CMediaType temporary (EH state 0) is destroyed on each return path; `if (FAILED(hr)) return hr;` twice,
+ //   then `return S_OK` (`xor eax,eax`).
+-struct AM_MEDIA_TYPE {                                 // 0x48 bytes
+-    unsigned char _body[0x48];
+-};
+-struct CMediaType : AM_MEDIA_TYPE {
+-    CMediaType(const AM_MEDIA_TYPE& rt, long* phr = 0);    // 0x00CB1D60
+-    ~CMediaType();                                     // 0x00CB1CC0
+-};
++#define FABLE_RETAIL_CDYNAMICOUTPUTPIN_PASS23
++#define FABLE_RETAIL_CDYNAMICOUTPUTPIN_CHANGEOUTPUTFORMAT
++#include "rebuild_abi.h"
++#include "engine/CDynamicOutputPin.h"
+ 
+-struct CMediaEffectSink {
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+-    virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015();
+-    virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021();
+-    virtual long RenderEffect(long a, long b, long c, long d, double time);   // slot 22 (+0x58)
+-};
+-
+-struct CEngineScreenEffectRenderer : CMediaEffectSink {
+-    long SetMediaType(CMediaType* type);               // 0x00CAB990
+-    long OnRenderEffect(const AM_MEDIA_TYPE* type, long a, long b, long c, long d, double time);
+-};
+-
+-long CEngineScreenEffectRenderer::OnRenderEffect(const AM_MEDIA_TYPE* type, long a, long b, long c, long d, double time)
++long CDynamicOutputPin::ChangeOutputFormat(const _AMMediaType* pmt, REFERENCE_TIME tSegmentStart, REFERENCE_TIME tSegmentStop, double dSegmentRate)
+ {
+-    CMediaType mediaType(*type, 0);
+-    long hr = SetMediaType(&mediaType);
++    CMediaType mediaType(*pmt, 0);
++    long hr = ChangeMediaType(&mediaType);
+     if (hr < 0)
+         return hr;
+-    hr = RenderEffect(a, b, c, d, time);
++    hr = DeliverNewSegment(tSegmentStart, tSegmentStop, dSegmentRate);
+     if (hr < 0)
+         return hr;
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/cb/CMediaType_CMediaType_00cb1d60.cpp b/rebuild/src/compiled/00/cb/CMediaType_CMediaType_00cb1d60.cpp
+index 6ae69f1fa0..203c1989e8 100644
+--- a/rebuild/src/compiled/00/cb/CMediaType_CMediaType_00cb1d60.cpp
++++ b/rebuild/src/compiled/00/cb/CMediaType_CMediaType_00cb1d60.cpp
+@@ -1,6 +1,8 @@
+ // CMediaType::CMediaType(const AM_MEDIA_TYPE& rt, long* phr) -- DirectShow mtype.cpp: construct by CopyMediaType(this, &rt), storing a failure HRESULT through phr when given
+ // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/mtype.cpp) ??0CMediaType@@QAE@ABU_AMMediaType@@PAJ@Z -- 34 bytes verified against Fable.exe 0x00CB1D60
+-// Leaf: ??0CMediaType@@
++// Leaf: ??0CMediaType@@QAE@ABU_AMMediaType@@PAJ@Z
++// Names (CX1 CX1_MTYPE_1): the struct tag is strmif.h's _AMMediaType, which VC7.1 mangles (the vendor-proof line above); the landed
++//   row spelled the tag AM_MEDIA_TYPE, a mangling retail never had.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CB1D60, 34 bytes. __fastcall constructor, `ret 8`, returns this.
+ // Library: DirectShow base classes (strmbase mtype.cpp). The manifest label "COM_CopyVariantSafe" is descriptive.
+ // Callee: CopyMediaType @ 0x00CB1BD0 (WINAPI, `push &rt ; push this`, callee-clean).
+@@ -13,8 +15,8 @@ struct IUnknown_mt {
+ 
+ struct GUID { unsigned long Data1; unsigned short Data2, Data3; unsigned char Data4[8]; };
+ 
+-// AM_MEDIA_TYPE (strmif.h _AMMediaType), 0x48 bytes; named like the landed CMediaType rows 0x00CB19C0 / 0x00CB1E50.
+-struct AM_MEDIA_TYPE {
++// AM_MEDIA_TYPE (strmif.h `typedef struct _AMMediaType {...} AM_MEDIA_TYPE`), 0x48 bytes.
++typedef struct _AMMediaType {   // strmif.h: VC7.1 mangles the tag _AMMediaType (every vendor-proof line spells it so)
+     GUID           majortype;                       // +0x00
+     GUID           subtype;                         // +0x10
+     int            bFixedSizeSamples;               // +0x20
+@@ -24,7 +26,7 @@ struct AM_MEDIA_TYPE {
+     IUnknown_mt*   pUnk;                            // +0x3c
+     unsigned long  cbFormat;                        // +0x40
+     unsigned char* pbFormat;                        // +0x44
+-};
++} AM_MEDIA_TYPE;
+ 
+ long __stdcall CopyMediaType(AM_MEDIA_TYPE* pmtTarget, const AM_MEDIA_TYPE* pmtSource);   // 0x00CB1BD0
+ 
+diff --git a/rebuild/src/compiled/00/cb/CMediaType_Set_00cb1e50.cpp b/rebuild/src/compiled/00/cb/CMediaType_Set_00cb1e50.cpp
+index 3eed495d1b..01d093cef5 100644
+--- a/rebuild/src/compiled/00/cb/CMediaType_Set_00cb1e50.cpp
++++ b/rebuild/src/compiled/00/cb/CMediaType_Set_00cb1e50.cpp
+@@ -1,9 +1,13 @@
+-// CMediaType::Set(const CMediaType&) -- DirectShow media-type copy: unless self, free this type's format block and IUnknown, then CopyMediaType; E_OUTOFMEMORY on failure
++// CMediaType::Set(const AM_MEDIA_TYPE&) -- DirectShow media-type copy: unless self, free this type's format block and IUnknown, then CopyMediaType; E_OUTOFMEMORY on failure
+ // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/mtype.cpp) ?Set@CMediaType@@QAEJABU_AMMediaType@@@Z -- 91 bytes verified against Fable.exe 0x00CB1E50
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CB1E50, length 91 bytes (catalogued as the propagated label
+ // "CTCObstacle::OnKill"; its callers @ 0x00CB1FE8 / 0x00CB2008 are the two `CMediaType::operator=` forwarders and
+ // 0x00CB2020 is a jmp thunk to it). The layout is AM_MEDIA_TYPE: pUnk +0x3c, cbFormat +0x40, pbFormat +0x44.
+-// Leaf: Set
++// Leaf: ?Set@CMediaType@@QAEJABU_AMMediaType@@@Z
++// Names (CX1 CX1_MTYPE_1): the struct tag is strmif.h's _AMMediaType, which VC7.1 mangles (the vendor-proof line above); the landed
++//   row spelled the tag AM_MEDIA_TYPE, a mangling retail never had.
++//   The parameter is the AM_MEDIA_TYPE overload (mtype.cpp `HRESULT CMediaType::Set(const AM_MEDIA_TYPE& rt)`); the landed row
++//   declared it const CMediaType& (ABU1), the other overload, whose retail body is the jmp thunk 0x00CB2020.
+ // Callees: ole32 CoTaskMemFree (IAT 0x01440630), IUnknown::Release (virtual slot 2, __stdcall), CopyMediaType(AM_MEDIA_TYPE*,
+ // const AM_MEDIA_TYPE*) @ 0x00CB1BD0 (WINAPI: `push src ; push this`, no cleanup).
+ // Shape: the DirectShow base-class `Set`: `&rt != this` (`cmp ebx,esi`), FreeMediaType inlined (the landed out-of-line copy is
+@@ -18,7 +22,7 @@ struct IUnknown_00cb1e50 {
+ 
+ struct GUID_00cb1e50 { unsigned long Data1; unsigned short Data2, Data3; unsigned char Data4[8]; };
+ 
+-struct AM_MEDIA_TYPE {
++typedef struct _AMMediaType {   // strmif.h: VC7.1 mangles the tag _AMMediaType (every vendor-proof line spells it so)
+     GUID_00cb1e50      majortype;                   // +0x00
+     GUID_00cb1e50      subtype;                     // +0x10
+     long               bFixedSizeSamples;           // +0x20
+@@ -28,7 +32,7 @@ struct AM_MEDIA_TYPE {
+     IUnknown_00cb1e50* pUnk;                        // +0x3c
+     unsigned long      cbFormat;                    // +0x40
+     unsigned char*     pbFormat;                    // +0x44
+-};
++} AM_MEDIA_TYPE;
+ 
+ long __stdcall CopyMediaType(AM_MEDIA_TYPE* target, const AM_MEDIA_TYPE* source);   // 0x00CB1BD0
+ 
+@@ -46,10 +50,10 @@ inline void FreeMediaType(AM_MEDIA_TYPE& mt)
+ }
+ 
+ struct CMediaType : AM_MEDIA_TYPE {
+-    long Set(const CMediaType& rt);
++    long Set(const AM_MEDIA_TYPE& rt);
+ };
+ 
+-long CMediaType::Set(const CMediaType& rt)
++long CMediaType::Set(const AM_MEDIA_TYPE& rt)
+ {
+     if (&rt != this) {
+         FreeMediaType(*this);
+diff --git a/rebuild/src/compiled/00/cb/CTCObstacle_OnKill_00cb2020.cpp b/rebuild/src/compiled/00/cb/CTCObstacle_OnKill_00cb2020.cpp
+index 2060723f41..16791fa8a8 100644
+--- a/rebuild/src/compiled/00/cb/CTCObstacle_OnKill_00cb2020.cpp
++++ b/rebuild/src/compiled/00/cb/CTCObstacle_OnKill_00cb2020.cpp
+@@ -1,3 +1,20 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-extern "C" void ForwardTarget_00cb1e50();
+-extern "C" void Forward() { ForwardTarget_00cb1e50(); }
+\ No newline at end of file
++// CMediaType::Set(const CMediaType&) -- DirectShow mtype.cpp: the CMediaType overload forwards to the AM_MEDIA_TYPE overload
++//   (VC7.1 tail-calls it, `jmp 0x00CB1E50`)
++// Vendor: strmbase mtype.cpp `HRESULT CMediaType::Set(const CMediaType& rt) { return Set((AM_MEDIA_TYPE &) rt); }`
++// Leaf: ?Set@CMediaType@@QAEJABV1@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CB2020, 5 bytes (`jmp 0x00CB1E50`, CMediaType::Set(const AM_MEDIA_TYPE&)).
++//   CBasePin::SetMediaType 0x00CA80A0 already binds this spelling (its vendor-proof relocation +9 names it).
++// Names (CX1 CX1_MTYPE_1, link-first group 1): strmbase amfilter.cpp's call relocation in 0x00CA80A0 (vendor_signatures.tsv) and
++//   the mtype.cpp body; the class key is `class` (mtype.h), which the V1 back-reference carries. Was the free forwarder
++//   stand-in `_Forward` (extern "C", the 56-home spelling).
++// Model: the shared engine/CMediaType.h (FABLE_RETAIL_CDYNAMICOUTPUTPIN_PASS23) with the opt-in FABLE_RETAIL_CMEDIATYPE_SET (mtype.h's two
++//   Set overloads).
++#define FABLE_RETAIL_CDYNAMICOUTPUTPIN_PASS23
++#define FABLE_RETAIL_CMEDIATYPE_SET
++#include "rebuild_abi.h"
++#include "engine/CMediaType.h"
++
++long CMediaType::Set(const CMediaType& rt)
++{
++    return Set((const _AMMediaType&)rt);
++}
+diff --git a/rebuild/src/compiled/00/cb/global_CopyMediaType_00cb1bd0.cpp b/rebuild/src/compiled/00/cb/global_CopyMediaType_00cb1bd0.cpp
+index de16ac1186..27fa85a66f 100644
+--- a/rebuild/src/compiled/00/cb/global_CopyMediaType_00cb1bd0.cpp
++++ b/rebuild/src/compiled/00/cb/global_CopyMediaType_00cb1bd0.cpp
+@@ -1,6 +1,8 @@
+ // CopyMediaType(AM_MEDIA_TYPE* pmtTarget, const AM_MEDIA_TYPE* pmtSource) -- DirectShow mtype.cpp: struct copy plus a CoTaskMemAlloc'd copy of the format block and an AddRef of pUnk
+ // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/mtype.cpp) ?CopyMediaType@@YGJPAU_AMMediaType@@PBU1@@Z -- 103 bytes verified against Fable.exe 0x00CB1BD0
+-// Leaf: ?CopyMediaType@@
++// Leaf: ?CopyMediaType@@YGJPAU_AMMediaType@@PBU1@@Z
++// Names (CX1 CX1_MTYPE_1): the struct tag is strmif.h's _AMMediaType, which VC7.1 mangles (the vendor-proof line above); the landed
++//   row spelled the tag AM_MEDIA_TYPE, a mangling retail never had.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CB1BD0, 103 bytes. WINAPI (__stdcall, C++ linkage), `ret 8`.
+ // Library: DirectShow base classes (strmbase mtype.cpp). The manifest label "COM_CopyVariant" is descriptive. It is
+ // called by the landed CMediaType::Set 0x00CB1E50 (same `CopyMediaType` declaration, same symbol), by the
+@@ -20,8 +22,8 @@ struct IUnknown_mt {
+ 
+ struct GUID { unsigned long Data1; unsigned short Data2, Data3; unsigned char Data4[8]; };
+ 
+-// AM_MEDIA_TYPE (strmif.h _AMMediaType), 0x48 bytes; named like the landed CMediaType rows 0x00CB19C0 / 0x00CB1E50.
+-struct AM_MEDIA_TYPE {
++// AM_MEDIA_TYPE (strmif.h `typedef struct _AMMediaType {...} AM_MEDIA_TYPE`), 0x48 bytes.
++typedef struct _AMMediaType {   // strmif.h: VC7.1 mangles the tag _AMMediaType (every vendor-proof line spells it so)
+     GUID           majortype;                       // +0x00
+     GUID           subtype;                         // +0x10
+     int            bFixedSizeSamples;               // +0x20
+@@ -31,7 +33,7 @@ struct AM_MEDIA_TYPE {
+     IUnknown_mt*   pUnk;                            // +0x3c
+     unsigned long  cbFormat;                        // +0x40
+     unsigned char* pbFormat;                        // +0x44
+-};
++} AM_MEDIA_TYPE;
+ 
+ long __stdcall CopyMediaType(AM_MEDIA_TYPE* pmtTarget, const AM_MEDIA_TYPE* pmtSource)
+ {
+diff --git a/rebuild/src/compiled/00/cb/global_CreateMediaType_00cb1f70.cpp b/rebuild/src/compiled/00/cb/global_CreateMediaType_00cb1f70.cpp
+index 9da230e706..e86ab45a15 100644
+--- a/rebuild/src/compiled/00/cb/global_CreateMediaType_00cb1f70.cpp
++++ b/rebuild/src/compiled/00/cb/global_CreateMediaType_00cb1f70.cpp
+@@ -1,6 +1,8 @@
+ // CreateMediaType(const AM_MEDIA_TYPE* pSrc) -- DirectShow mtype.cpp: CoTaskMemAlloc a new AM_MEDIA_TYPE and CopyMediaType into it; NULL (block freed) on failure
+ // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/mtype.cpp) ?CreateMediaType@@YGPAU_AMMediaType@@PBU1@@Z -- 49 bytes verified against Fable.exe 0x00CB1F70
+-// Leaf: ?CreateMediaType@@
++// Leaf: ?CreateMediaType@@YGPAU_AMMediaType@@PBU1@@Z
++// Names (CX1 CX1_MTYPE_1): the struct tag is strmif.h's _AMMediaType, which VC7.1 mangles (the vendor-proof line above); the landed
++//   row spelled the tag AM_MEDIA_TYPE, a mangling retail never had.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CB1F70, 47 bytes. WINAPI (__stdcall, C++ linkage), `ret 4`.
+ // Library: DirectShow base classes (strmbase mtype.cpp). The manifest label "ImmContext_Create" is descriptive.
+ // Callees: ole32 CoTaskMemAlloc (IAT 0x01440638), CoTaskMemFree (IAT 0x01440630), CopyMediaType @ 0x00CB1BD0.
+@@ -16,8 +18,8 @@ struct IUnknown_mt {
+ 
+ struct GUID { unsigned long Data1; unsigned short Data2, Data3; unsigned char Data4[8]; };
+ 
+-// AM_MEDIA_TYPE (strmif.h _AMMediaType), 0x48 bytes; named like the landed CMediaType rows 0x00CB19C0 / 0x00CB1E50.
+-struct AM_MEDIA_TYPE {
++// AM_MEDIA_TYPE (strmif.h `typedef struct _AMMediaType {...} AM_MEDIA_TYPE`), 0x48 bytes.
++typedef struct _AMMediaType {   // strmif.h: VC7.1 mangles the tag _AMMediaType (every vendor-proof line spells it so)
+     GUID           majortype;                       // +0x00
+     GUID           subtype;                         // +0x10
+     int            bFixedSizeSamples;               // +0x20
+@@ -27,7 +29,7 @@ struct AM_MEDIA_TYPE {
+     IUnknown_mt*   pUnk;                            // +0x3c
+     unsigned long  cbFormat;                        // +0x40
+     unsigned char* pbFormat;                        // +0x44
+-};
++} AM_MEDIA_TYPE;
+ 
+ long __stdcall CopyMediaType(AM_MEDIA_TYPE* pmtTarget, const AM_MEDIA_TYPE* pmtSource);   // 0x00CB1BD0
+ 

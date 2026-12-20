@@ -1,0 +1,11 @@
+action	symbol	target	witness	note
+delete	??0CMediaType@@QAE@ABUAM_MEDIA_TYPE@@PAJ@Z	00cb1d60	00cac4a0	respell_batch CX1_MTYPE_1: every binder of this spelling is respelt (00cac4a0,00cb1d60)
+delete	?CopyMediaType@@YGJPAUAM_MEDIA_TYPE@@PBU1@@Z	00cb1bd0	00cb1e50	respell_batch CX1_MTYPE_1: every binder of this spelling is respelt (00ca8370,00cb1bd0,00cb1d60,00cb1e50,00cb1f70)
+delete	?SetMediaType@CEngineScreenEffectRenderer@@QAEJPAUCMediaType@@@Z	00cab990	00cac4a0	respell_batch CX1_MTYPE_1: every binder of this spelling is respelt (00cac4a0)
+delete	_ForwardTarget_00cb1e50	00cb1e50	00cb2020	respell_batch CX1_MTYPE_1: every binder of this spelling is respelt (00cb2020)
+add	?CopyMediaType@@YGJPAU_AMMediaType@@PBU1@@Z	00cb1bd0	00ca8370	respell_batch CX1_MTYPE_1: the PDB spelling, bound by 00ca8370
+add	?ConnectionMediaType@CBasePin@@UAGJPAU_AMMediaType@@@Z	00ca8370	00ca8370	respell_batch CX1_MTYPE_1: the PDB spelling, bound by 00ca8370
+add	??0CMediaType@@QAE@ABU_AMMediaType@@PAJ@Z	00cb1d60	00cac4a0	respell_batch CX1_MTYPE_1: the PDB spelling, bound by 00cac4a0
+add	?ChangeOutputFormat@CDynamicOutputPin@@QAEJPBU_AMMediaType@@_J1N@Z	00cac4a0	00cac4a0	respell_batch CX1_MTYPE_1: the PDB spelling, bound by 00cac4a0
+add	?ChangeMediaType@CDynamicOutputPin@@QAEJPBVCMediaType@@@Z	00cab990	00cac4a0	respell_batch CX1_MTYPE_1: the PDB spelling, bound by 00cac4a0
+add	?Set@CMediaType@@QAEJABU_AMMediaType@@@Z	00cb1e50	00cb1e50	respell_batch CX1_MTYPE_1: the PDB spelling, bound by 00cb1e50

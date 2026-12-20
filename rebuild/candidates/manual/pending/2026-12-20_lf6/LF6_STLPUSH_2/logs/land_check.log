@@ -1,0 +1,106 @@
+FABLE_ROOT=$S/wt_lf4 GATED_AT=151bb00e6d
+/dev/vda        252G   65G  4.0G  95% /
+[step 0] 08:39:32 +0s
+[step 0b] 08:39:42 +10s
+[step 0e] 08:39:47 +15s
+header snapshot: 11 staged sources / tests (0 new); HDR_AS_HEAD 0 rows
+[step 1] 08:39:48 +16s
+include_gate: 11 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 22 file(s)
+placeholder_gate: 11 staged files, 0 new placeholder identifiers
+[step 1e] 08:39:53 +21s
+header policy: 11 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 08:39:54 +22s
+catalog edits 0
+oracle edits 3
+rows: 0; owners: 11
+[step 2] 08:39:54 +22s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 08:39:55 +23s
+table lines 9 to apply; 0 adds already in the table
+{'delete': 7, 'add': 2} misses 0
+multi-target before 42 after 42 new []
+self_symbols lines added 4 replaced (in-place rows) 7
+descriptive lines added/replaced 4 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 996, now 996; widened or new 0
+respelt selves 11; descriptive lines left on an old spelling 0
+[step 3d] 08:39:56 +24s
+orphan check: 14 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15658 live self addresses added)
+orphan check: 14 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ?InsertGrow_00411a10@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow_0056d850@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow_005e1420@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow_0066c3f0@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow_00841820@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow_00a17190@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow_00a17270@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_dword_004121d0@CRetailVector_dword@@QAEXABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_dword_0056dce0@CRetailVector_dword@@QAEXABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_dword_005e1eb0@CRetailVector_dword@@QAEXABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_dword_0066c4d0@CRetailVector_dword@@QAEXABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_dword_00841a70@CRetailVector_dword@@QAEXABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_dword_00a17400@CRetailVector_dword@@QAEXABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_dword_00a17440@CRetailVector_dword@@QAEXABJ@Z: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 08:40:05 +33s
+# residual binders: 0
+[step 4] 08:40:16 +44s
+regrade 11 / 11 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 08:40:24 +52s
+[step 4w] 08:40:24 +52s
+datum witnesses: none
+[step 4p] 08:40:24 +52s
+einit proc anchors: none; einit thunks: none
+[step 5] 08:40:24 +52s
+004121d0 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+0056d850 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 0)
+0056dce0 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+005e1eb0 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+0066c4d0 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+00841820 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 0)
+00841a70 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+00a17190 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 0)
+00a17270 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 0)
+00a17400 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+00a17440 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 7 NOADDR 46 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 38 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 08:40:45 +73s
+vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 08:40:45 +73s
+new-self definers (N4_TOOLS3): 17 landed objects outside the kit define 11 of the 11 new selves (orphan cache census)
+strong-definition pre-check: 11 row objects, 7 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 11 new selves (0 homes define no copy, 0 anonymous-namespace), 132 candidate objects read (22 landed compiled, 0 not compilable), 22 define the self: 21 identical pick-any copies, 0 T3 pick-any debt, 1 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 08:45:37 +365s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 08:45:37 +365s
+[step 7d] 08:45:38 +366s
+leaf equality 004121d0: LEAFEQ PASS (50 bytes, 1 relocations, map 2 lines)
+leaf equality 0056d850: LEAFEQ PASS (216 bytes, 4 relocations, map 1 lines)
+leaf equality 0056dce0: LEAFEQ PASS (50 bytes, 1 relocations, map 2 lines)
+leaf equality 005e1eb0: LEAFEQ PASS (50 bytes, 1 relocations, map 2 lines)
+leaf equality 0066c4d0: LEAFEQ PASS (50 bytes, 1 relocations, map 2 lines)
+leaf equality 00841820: LEAFEQ PASS (216 bytes, 4 relocations, map 1 lines)
+leaf equality 00841a70: LEAFEQ PASS (50 bytes, 1 relocations, map 2 lines)
+leaf equality 00a17190: LEAFEQ PASS (216 bytes, 4 relocations, map 1 lines)
+leaf equality 00a17270: LEAFEQ PASS (216 bytes, 4 relocations, map 1 lines)
+leaf equality 00a17400: LEAFEQ PASS (50 bytes, 1 relocations, map 2 lines)
+leaf equality 00a17440: LEAFEQ PASS (50 bytes, 1 relocations, map 2 lines)
+[step 7b] 08:45:44 +372s
+owner link: 11 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 08:45:44 +372s
+moves 12 expected 12
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 08:45:55 +383s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 08:45:55 +383s
+[step end] 08:45:55 +383s
+steps (s): 0=10 0b=5 0e=1 1=5 1e=1 1b=0 2=1 3=1 3d=9 3b=11 4=8 4b=0 4w=0 4p=0 5=21 6=0 6b=292 7=0 7c=1 7d=6 7b=0 8=11 9=0 10=0 total=383
+KIT_LF6_STLPUSH_2_GATES_PASS

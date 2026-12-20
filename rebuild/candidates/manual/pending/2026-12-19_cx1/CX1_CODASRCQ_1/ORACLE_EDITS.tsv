@@ -1,0 +1,5 @@
+address	field	old	new
+00c437c0	name	CAudioObject::FlushQueue	CCodaSource::FlushQueue
+00c43810	name	CAudioObject::ReleaseQueue	CCodaSource::ReleaseQueue
+00c43ec0	name	CExclusiveAssert::CExclusiveAssert::OnQuestItemUsed	CCodaSource::CreateQueue
+00c43f80	name	CAudioObject::PlaySource	CCodaSource::QueueBuffer

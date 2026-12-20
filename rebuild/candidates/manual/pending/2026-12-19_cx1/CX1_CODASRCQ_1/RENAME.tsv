@@ -1,0 +1,12 @@
+old	new	address	note
+?Play@CAudioObject@@QAE_NJJJ@Z	?CreateQueue@CCodaSource@@QAE_NIP6GXPAXPBU_CQUEUEDESC@@I@ZI@Z	00c359e0	the call / reference to 0x00C43EC0 (respell_batch)
+?PlaySource@CAudioObject@@QAE_NPAUCAudioSource@@JJ@Z	?QueueBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@_J@Z	00c35a10	the call / reference to 0x00C43F80 (respell_batch)
+?Shutdown@CMarkedBufferOwner_00c43810@@QAEXXZ	?ReleaseQueue@CCodaSource@@QAEXXZ	00c35d50	the call / reference to 0x00C43810 (respell_batch)
+?FlushQueue@CAudioObject@@QAEXXZ	?FlushQueue@CCodaSource@@QAEXXZ	00c437c0	the self (respell_batch)
+?ReleaseQueue@CAudioObject@@QAEXXZ	?ReleaseQueue@CCodaSource@@QAEXXZ	00c43810	the self (respell_batch)
+?FlushQueue@CAudioObject@@QAEXXZ	?FlushQueue@CCodaSource@@QAEXXZ	00c43a10	the call / reference to 0x00C437C0 (respell_batch)
+?ReleaseQueue@CAudioObject@@QAEXXZ	?ReleaseQueue@CCodaSource@@QAEXXZ	00c43e20	the call / reference to 0x00C43810 (respell_batch)
+?Shutdown@CMarkedBufferOwner@@QAEXXZ	?ReleaseQueue@CCodaSource@@QAEXXZ	00c43ec0	the call / reference to 0x00C43810 (respell_batch)
+?AllocateMarks@CMarkedBufferOwner@@QAE_NJP6GXPAU1@PAX1@Z1@Z	?CreateQueue@CCodaSource@@QAE_NIP6GXPAXPBU_CQUEUEDESC@@I@ZI@Z	00c43ec0	the self (respell_batch)
+?PlaySource@CAudioObject@@QAE_NPAUCSoundBuffer@@_K@Z	?QueueBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@_J@Z	00c43f80	the self (respell_batch)
+?Shutdown@CMarkedBufferOwner@@QAEXXZ	?ReleaseQueue@CCodaSource@@QAEXXZ	00c44170	the call / reference to 0x00C43810 (respell_batch)
