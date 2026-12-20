@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+009fe440	?ResetTexture@CFrameData@CGraphicInfoFrame@@QAEXXZ	pdb	Ego_r.pdb ?ResetTexture@CFrameData@CGraphicInfoFrame@@QAEXXZ; retail symbol map tier P2; Ego_r members ManagedTexture +0x20 / Frame +0x1c / CurrentMipmapLevel +0x38 / TouchedMipmapLevel +0x3a are the offsets the body uses, RELOCATION_MATCH; binder 0x009FE460 already calls this spelling; self respell of the landed row	B

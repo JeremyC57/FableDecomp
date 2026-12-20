@@ -1,0 +1,114 @@
+diff --git a/rebuild/include/engine/CGraphicFrame.h b/rebuild/include/engine/CGraphicFrame.h
+index 605f897505..251b182af1 100644
+--- a/rebuild/include/engine/CGraphicFrame.h
++++ b/rebuild/include/engine/CGraphicFrame.h
+@@ -272,6 +272,11 @@ public:
+     bool IsInitialised() const {return FrameData!=0;}
+     unsigned long Sizeof() const;
+ #endif
++#ifdef FABLE_RETAIL_CFRAMEDATA_RESETTEXTURE
++    // Opt-in (B2 link-first, row 0x009FE440 CFrameData::ResetTexture): Ego_r.pdb ?UnInitialise@CGraphicFrame@@QAEXXZ, called out of line
++    // there (retail COMDAT 0x00A00B90). Declaration only, no layout change.
++    void UnInitialise();                                     // 0x00A00B90
++#endif
+ #ifdef FABLE_RETAIL_CFRAMEDATA_UPLOADFRAME
+     // Retail opt-in (wf12, row 0x009FF220): FableWin.pdb ??0/??1/??4CGraphicFrame@@, all inline in retail (0x009FF2FA ctor,
+     // 0x009FF338 operator= release `dec [edi] ; jne`, 0x009FF3AE dtor release `dec [edi] ; cmp [edi],0`). VC7.1 will not auto-inline
+diff --git a/rebuild/include/engine/CManagedTexture.h b/rebuild/include/engine/CManagedTexture.h
+index 69eac2102a..e6ff714e58 100644
+--- a/rebuild/include/engine/CManagedTexture.h
++++ b/rebuild/include/engine/CManagedTexture.h
+@@ -53,6 +53,11 @@ public:
+     const CManagedTexture& operator=(const CManagedTexture&);  // 0x00A69B20
+     bool Release();                                             // 0x00A69AD0
+ #endif
++#if defined(FABLE_RETAIL_CFRAMEDATA_RESETTEXTURE) && !defined(FABLE_RETAIL_CFRAMEDATA_UPLOADFRAME) && !defined(FABLE_RETAIL_TEXTURE_MIP_REDUCE_PASS29)
++    // Opt-in (B2 link-first, row 0x009FE440 CFrameData::ResetTexture): Ego_r.pdb ?Release@CManagedTexture@@QAE_NXZ (0x00A69AD0), called
++    // out of line, as the UploadFrame opt-in above declares it. Declaration only, no layout change.
++    bool Release();                                             // 0x00A69AD0
++#endif
+ #ifdef FABLE_RETAIL_CMANAGEDTEXTURE_LOCK
+     // agentC27 (row 0x009FDE80): FableWin.pdb ?Lock@CManagedTexture@@QAEXXZ / ?Unlock@CManagedTexture@@QAEXXZ (inline: the data's
+     // Locked byte +0x49 set / cleared when Data is set) and the out-of-line ??1CManagedTexture@@UAE@XZ (retail 0x00A69E20).
+diff --git a/rebuild/src/compiled/00/9f/CFrameData_ResetTexture_009fe440.cpp b/rebuild/src/compiled/00/9f/CFrameData_ResetTexture_009fe440.cpp
+index feee724d69..59c7a86b43 100644
+--- a/rebuild/src/compiled/00/9f/CFrameData_ResetTexture_009fe440.cpp
++++ b/rebuild/src/compiled/00/9f/CFrameData_ResetTexture_009fe440.cpp
+@@ -1,34 +1,29 @@
+-// CFrameData::ResetTexture  (retail 0x009fe440)
+-
+-class CGraphicFrame { public:
+-    void UnInitialise();   // 0x00A00B90 (Ego_r.pdb ?UnInitialise@CGraphicFrame@@QAEXXZ)
+-};
+-struct SubA {  // member at CFrameData+0x1c
+-    int x;
+-};
+-
+-class CManagedTexture { public:
+-    bool Release();   // 0x00A69AD0 (Ego_r.pdb ?Release@CManagedTexture@@QAE_NXZ)
+-};
+-struct SubB {  // member at CFrameData+0x20
+-    int x;
+-};
+-
+-struct CFrameData {
+-    char pad[0x1c];         // 0x00..0x1b
+-    SubA a;                 // 0x1c
+-    SubB b;                 // 0x20
+-    char pad2[0x38 - 0x24]; // 0x24..0x37
+-    unsigned char f38;      // 0x38
+-    unsigned char f39;      // 0x39
+-    unsigned char f3a;      // 0x3a
+-    void ResetTexture();
+-};
+-
+-void CFrameData::ResetTexture()
++// 009fe440 CGraphicInfoFrame::CFrameData::ResetTexture
++// Leaf: ?ResetTexture@CFrameData@CGraphicInfoFrame@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009FE440; Ego_r.pdb ?ResetTexture@CFrameData@CGraphicInfoFrame@@QAEXXZ.
++// Callees: CManagedTexture::Release 0x00A69AD0 (ManagedTexture +0x20), CGraphicFrame::UnInitialise 0x00A00B90 (Frame +0x1c);
++// CurrentMipmapLevel (+0x38) = -1, TouchedMipmapLevel (+0x3a) = 127. Same body as the one ~CFrameData (row 0x009FE6C0) expands;
++// both rows spell it inline (rule-3 home change form (a)); the scaffolding below emits this row's pick-any copy, which row 0x009FE460
++// FreeTextureMemory calls and which is comdat_cmp IDENTICAL to the one row 0x009FE6C0 emits.
++#define FABLE_RETAIL_CGRAPHICINFOFRAME_FREE
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CFRAMEDATA_RESETTEXTURE
++#include "engine/CGraphicInfo.h"
++inline void CGraphicInfoFrame::CFrameData::ResetTexture()
+ {
+-    ((CManagedTexture*)&(this->b))->Release();
+-    ((CGraphicFrame*)&(this->a))->UnInitialise();
+-    this->f38 = 0xff;
+-    this->f3a = 0x7f;
+-}
+\ No newline at end of file
++    ManagedTexture.Release();
++    Frame.UnInitialise();
++    CurrentMipmapLevel = -1;
++    TouchedMipmapLevel = 127;
++}
++namespace {   // Fidelity: scaffolding, not retail (emits the inline member as this row's COMDAT; the address-of form of the rule-3 home change)
++typedef void (CGraphicInfoFrame::CFrameData::*ResetTexturePtr)();
++template<ResetTexturePtr F> struct CAddressOfResetTexture { static ResetTexturePtr Get() { return F; } };
++template struct CAddressOfResetTexture<&CGraphicInfoFrame::CFrameData::ResetTexture>;
++}
+diff --git a/rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_CFrameData_009fe6c0.cpp b/rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_CFrameData_009fe6c0.cpp
+index 34a9a7e9f5..d81aaf646f 100644
+--- a/rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_CFrameData_009fe6c0.cpp
++++ b/rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_CFrameData_009fe6c0.cpp
+@@ -106,7 +106,8 @@ public:
+     unsigned long                       TouchedFrame;            // +0x3c
+     const CGraphicInfoFrame*            GraphicInfoFrame;        // +0x40
+ };
+-void CGraphicInfoFrame::CFrameData::ResetTexture()
++// inline: the one out-of-line copy is row 0x009FE440's (B2 link-first home change); the body here is the same text, expanded as before.
++inline void CGraphicInfoFrame::CFrameData::ResetTexture()
+ {
+     ManagedTexture.Release();
+     Frame.UnInitialise();
