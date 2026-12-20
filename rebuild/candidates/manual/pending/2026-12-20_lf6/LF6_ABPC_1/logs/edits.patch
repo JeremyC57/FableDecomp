@@ -1,0 +1,67 @@
+diff --git a/rebuild/include/engine/NPlayerGui_CDrawAbilityButtons.h b/rebuild/include/engine/NPlayerGui_CDrawAbilityButtons.h
+index e15df5c2f7..fe7e6e1f27 100644
+--- a/rebuild/include/engine/NPlayerGui_CDrawAbilityButtons.h
++++ b/rebuild/include/engine/NPlayerGui_CDrawAbilityButtons.h
+@@ -35,5 +35,27 @@ protected:
+ };
+ }
+ FABLE_STATIC_ASSERT_AT(35, sizeof(NPlayerGui::CDrawAbilityButtons)==84);
++#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWABILITYBUTTONSPC
++// Opt-in (kit LF6_ABPC_1, row 0x006571F0): NPlayerGui::CDrawAbilityButtonsPC, RTTI CDrawAbilityButtonsPC : CDrawAbilityButtons (vftable
++// 0x0125A7D8). Member declarations as Ego_r.pdb / FableWin.pdb spell them (access and constness from the mangled names); the virtual
++// ones override CDrawAbilityButtons', except DrawExpressionButton, whose PC spelling takes std::vector<long>& in both PDBs. Declarations
++// only: neither PDB's layout table records the class, so its own data (the ctor 0x006579B0 stores 2 at +0x28) is not modelled.
++namespace NPlayerGui {
++class CDrawAbilityButtonsPC : public CDrawAbilityButtons {
++public:
++    CDrawAbilityButtonsPC(CPlayerGui&, std::vector<CDrawBase*>&);                       // 0x006579B0
++    virtual void Draw(const CEnginePrimitivePrepareInfo&);                               // 0x006571F0
++protected:
++    virtual long GetAssignableSpecialMoveIndexForButtonDef(const CAbilityButtonGuiDef&) const;   // 0x00657200
++    virtual void DrawAbilityList(const CEnginePrimitivePrepareInfo&, float);             // 0x00657220
++    virtual void GetAbilityButtonMapping(std::vector<long>&);                            // 0x00657AC0
++    virtual void GetAbilityPositionMapping(std::vector<long>&);                          // 0x006579E0
++    virtual void DrawExpressionList(const CEnginePrimitivePrepareInfo&, float);          // 0x00657D90
++    virtual void DrawExpressionButton(const CEnginePrimitivePrepareInfo&, std::vector<long>&, long, long, long, float);   // 0x00658020
++    void GetExpressionButtonMapping(std::vector<long>&);                                 // 0x00657C80
++    void GetExpressionPositionMapping(std::vector<long>&);                               // 0x00657BA0
++};
++}
++#endif
+ #endif
+ #endif
+diff --git a/rebuild/src/compiled/00/65/gapscan_sub006571f0_006571f0.cpp b/rebuild/src/compiled/00/65/gapscan_sub006571f0_006571f0.cpp
+index 897e1854f2..fd306d9bed 100644
+--- a/rebuild/src/compiled/00/65/gapscan_sub006571f0_006571f0.cpp
++++ b/rebuild/src/compiled/00/65/gapscan_sub006571f0_006571f0.cpp
+@@ -1,3 +1,26 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-extern "C" void ForwardTarget_00651b04();
+-extern "C" void Forward() { ForwardTarget_00651b04(); }
+\ No newline at end of file
++// NPlayerGui::CDrawAbilityButtonsPC::Draw(const CEnginePrimitivePrepareInfo&) -- the PC ability-button drawer draws as its base
++// Leaf: ?Draw@CDrawAbilityButtonsPC@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006571F0: `jmp 0x00651B04` (the qualified CDrawAbilityButtons::Draw, same `this` and argument).
++// Name evidence: Ego_r.pdb 0x006993D0 + FableWin.pdb 0x02112730 (the spelling above); retail symbol map tier P1 (vt, cdx: the RTTI vftable of
++//   NPlayerGui::CDrawAbilityButtonsPC, the Draw slot). Was the shared made-up free forwarder `Forward` (a group-1 collision with the other
++//   gap-scan forwarders) calling `ForwardTarget_00651b04`; the callee is the landed ?Draw@CDrawAbilityButtons@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@@Z 0x00651B04.
++// Class: the guarded opt-in FABLE_RETAIL_NPLAYERGUI_CDRAWABILITYBUTTONSPC of engine/NPlayerGui_CDrawAbilityButtons.h (the PDB member declarations of
++//   CDrawAbilityButtonsPC), with the define set of the landed 0x0064528A. Handed over from LF5 (its probe: RELOCATION_MATCH).
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_HANDLES
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWABILITYBUTTONS_PASS23
++#define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_ENUM_CTORS
++#include "fable_compiler.h"
++#include "engine/CEnginePrimitive2DSprite.h"
++#include "engine/CEnginePrimitiveHandle.h"
++#include "engine/NPlayerGui_CDrawBase.h"
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWABILITYBUTTONSPC
++#include "engine/NPlayerGui_CDrawAbilityButtons.h"
++
++void NPlayerGui::CDrawAbilityButtonsPC::Draw(const CEnginePrimitivePrepareInfo& info)
++{
++    CDrawAbilityButtons::Draw(info);
++}

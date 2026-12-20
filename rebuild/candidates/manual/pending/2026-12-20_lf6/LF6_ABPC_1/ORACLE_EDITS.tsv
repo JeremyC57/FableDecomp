@@ -1,0 +1,2 @@
+address	field	old	new
+006571f0	name	NPlayerGui::CDrawAbilityButtonsPC::vfunc_2	NPlayerGui::CDrawAbilityButtonsPC::Draw
