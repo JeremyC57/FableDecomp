@@ -1,0 +1,19 @@
+rc=145 LNK2005/LNK1169 lines=18
+00c0f0a0.obj : error LNK2005: "public: void __thiscall T::Run(void)" (?Run@T@@QAEXXZ) already defined in 00c0f090.obj
+00c2f380.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0f030.obj
+00c2f390.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0f030.obj
+00c2f3a0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0f030.obj
+00c2f4c0.obj : error LNK2005: "public: void __thiscall T::Run(void)" (?Run@T@@QAEXXZ) already defined in 00c0f090.obj
+00c2f500.obj : error LNK2005: "public: bool __thiscall CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation(class C3DVector *)" (?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z) already defined in 00c0f0d0.obj
+00c2f520.obj : error LNK2005: "public: void __thiscall T::Run(int)" (?Run@T@@QAEXH@Z) already defined in 00c0f0f0.obj
+00c2f590.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 00c0f160.obj
+00c2f5d0.obj : error LNK2005: "public: void __thiscall T::Run(void)" (?Run@T@@QAEXXZ) already defined in 00c0f090.obj
+00c2f5f0.obj : error LNK2005: "public: bool __thiscall CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation(class C3DVector *)" (?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z) already defined in 00c0f0d0.obj
+00c2f610.obj : error LNK2005: "public: bool __thiscall CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation(class C3DVector *)" (?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z) already defined in 00c0f0d0.obj
+00c2f630.obj : error LNK2005: "public: void __thiscall T::Run(int)" (?Run@T@@QAEXH@Z) already defined in 00c0f0f0.obj
+00c2f6a0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 00c0f160.obj
+00c2f6e0.obj : error LNK2005: "public: void __thiscall T::Run(void)" (?Run@T@@QAEXXZ) already defined in 00c0f090.obj
+00c2f700.obj : error LNK2005: "public: bool __thiscall T::IsNewDestinationGoingToResetNavigation(void *)" (?IsNewDestinationGoingToResetNavigation@T@@QAE_NPAX@Z) already defined in 00c0f0b0.obj
+00c2f720.obj : error LNK2005: "bool __fastcall IsNewDestinationGoingToResetNavigation(class CTCCreatureNavigation *,int,class C3DVector *)" (?IsNewDestinationGoingToResetNavigation@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z) already defined in 00c2f4e0.obj
+00c2f740.obj : error LNK2005: "public: void __thiscall T::Run(int)" (?Run@T@@QAEXH@Z) already defined in 00c0f0f0.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_cx1_CX1_PKLIST_4\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

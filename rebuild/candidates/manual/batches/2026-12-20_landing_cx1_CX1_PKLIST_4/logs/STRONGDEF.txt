@@ -1,0 +1,8 @@
+SAME	0x00C0F160 new self (pickany) v 0x00C0F070 (pickany): ??_G?$PKCTRList@UCBufferedSample@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C2F590 new self (pickany) v 0x00C2F4A0 (pickany): ??_G?$PKCTRList@USSampleHeader@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C2F6A0 new self (pickany) v 0x00C2F5B0 (pickany): ??_G?$PKCTRList@USDriverRecord@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C2F7B0 new self (pickany) v 0x00C2F6C0 (pickany): ??_G?$PKCTRList@UCEventRecord@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C2F4A0 new self (pickany) v 0x00C2F590 (pickany): ??0?$PKCTRList@USSampleHeader@@@@QAE@PAVPKCContainer_00c17b70@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00C2F5B0 new self (pickany) v 0x00C2F6A0 (pickany): ??0?$PKCTRList@USDriverRecord@@@@QAE@PAVPKCContainer_00c17b70@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00C2F6C0 new self (pickany) v 0x00C2F7B0 (pickany): ??0?$PKCTRList@UCEventRecord@@@@QAE@PAVPKCContainer_00c17b70@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00C0F070 new self (pickany) v 0x00C0F160 (pickany): ??0?$PKCTRList@UCBufferedSample@@@@QAE@PAVPKCContainer_00c17b70@@@Z [comdat_cmp IDENTICAL]

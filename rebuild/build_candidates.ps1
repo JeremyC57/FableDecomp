@@ -416917,6 +416917,34 @@ $catalog = @(
         TestSource = '00/c4/PKCTRListCAmbientChannel_PKCTRList_00c47710_test.cpp'
         PassPattern = '00c47710_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00c2f4a0'
+        Module = 'PKCTRList<SSampleHeader>'
+        Source = '00/c2/PKCTRListSSampleHeader_PKCTRList_00c2f4a0.cpp'
+        TestSource = '00/c2/PKCTRListSSampleHeader_PKCTRList_00c2f4a0_test.cpp'
+        PassPattern = '00c2f4a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c2f5b0'
+        Module = 'PKCTRList<SDriverRecord>'
+        Source = '00/c2/PKCTRListSDriverRecord_PKCTRList_00c2f5b0.cpp'
+        TestSource = '00/c2/PKCTRListSDriverRecord_PKCTRList_00c2f5b0_test.cpp'
+        PassPattern = '00c2f5b0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c2f6c0'
+        Module = 'PKCTRList<CEventRecord>'
+        Source = '00/c2/PKCTRListCEventRecord_PKCTRList_00c2f6c0.cpp'
+        TestSource = '00/c2/PKCTRListCEventRecord_PKCTRList_00c2f6c0_test.cpp'
+        PassPattern = '00c2f6c0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c0f070'
+        Module = 'PKCTRList<CBufferedSample>'
+        Source = '00/c0/PKCTRListCBufferedSample_PKCTRList_00c0f070.cpp'
+        TestSource = '00/c0/PKCTRListCBufferedSample_PKCTRList_00c0f070_test.cpp'
+        PassPattern = '00c0f070_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

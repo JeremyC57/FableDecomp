@@ -1,0 +1,7 @@
+?CLandscapeBackgroundPatch_dtor_00c2f3a0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c2f3a0
+?CManager_UpdateErrorMessage_a@@YIXPAUCManagerFwd@@PAX@Z	00c2f4d0
+?CManager_UpdateErrorMessage_b@@YIXPAUCManagerB_Self@@@Z	00c2f5e0
+?Dtor_00c0f030@T@@QAEXXZ	00c0f030
+?Dtor_00c2f380@T@@QAEXXZ	00c2f380
+?Dtor_00c2f390@T@@QAEXXZ	00c2f390
+@CManager_UpdateErrorMessage_c@4	00c2f6f0

@@ -1,0 +1,32 @@
+00c2f4a0	??0CTypedListBase@@QAE@XZ	listed: unbooked, unreached
+00c2f4a0	??1CTypedListBase@@UAE@XZ	listed: unbooked, unreached
+00c2f4a0	??_GCTypedListBase@@UAEPAXI@Z	booked addr EQ (00c09890, unreached)
+00c2f5b0	??0CTypedListBase@@QAE@XZ	listed: unbooked, unreached
+00c2f5b0	??1CTypedListBase@@UAE@XZ	listed: unbooked, unreached
+00c2f5b0	??_GCTypedListBase@@UAEPAXI@Z	booked addr EQ (00c09890, unreached)
+00c2f6c0	??0CTypedListBase@@QAE@XZ	listed: unbooked, unreached
+00c2f6c0	??1CTypedListBase@@UAE@XZ	listed: unbooked, unreached
+00c2f6c0	??_GCTypedListBase@@UAEPAXI@Z	booked addr EQ (00c09890, unreached)
+00c0f070	??0CTypedListBase@@QAE@XZ	listed: unbooked, unreached
+00c0f070	??1CTypedListBase@@UAE@XZ	listed: unbooked, unreached
+00c0f070	??_GCTypedListBase@@UAEPAXI@Z	booked addr EQ (00c09890, unreached)
+00c0f030	??1CTypedListBase@@UAE@XZ	listed: unbooked, unreached
+00c0f030	??_GCTypedListBase@@UAEPAXI@Z	booked addr EQ (00c09890, reached)
+00c0f160	??0CTypedListBase@@QAE@XZ	listed: unbooked, unreached
+00c0f160	??1CTypedListBase@@UAE@XZ	listed: unbooked, unreached
+00c0f160	??_GCTypedListBase@@UAEPAXI@Z	booked addr EQ (00c09890, unreached)
+00c2f380	??1CTypedListBase@@UAE@XZ	listed: unbooked, unreached
+00c2f380	??_GCTypedListBase@@UAEPAXI@Z	booked addr EQ (00c09890, reached)
+00c2f390	??1CTypedListBase@@UAE@XZ	listed: unbooked, unreached
+00c2f390	??_GCTypedListBase@@UAEPAXI@Z	booked addr EQ (00c09890, reached)
+00c2f3a0	??1CTypedListBase@@UAE@XZ	listed: unbooked, unreached
+00c2f3a0	??_GCTypedListBase@@UAEPAXI@Z	booked addr EQ (00c09890, reached)
+00c2f590	??0CTypedListBase@@QAE@XZ	listed: unbooked, unreached
+00c2f590	??1CTypedListBase@@UAE@XZ	listed: unbooked, unreached
+00c2f590	??_GCTypedListBase@@UAEPAXI@Z	booked addr EQ (00c09890, unreached)
+00c2f6a0	??0CTypedListBase@@QAE@XZ	listed: unbooked, unreached
+00c2f6a0	??1CTypedListBase@@UAE@XZ	listed: unbooked, unreached
+00c2f6a0	??_GCTypedListBase@@UAEPAXI@Z	booked addr EQ (00c09890, unreached)
+00c2f7b0	??0CTypedListBase@@QAE@XZ	listed: unbooked, unreached
+00c2f7b0	??1CTypedListBase@@UAE@XZ	listed: unbooked, unreached
+00c2f7b0	??_GCTypedListBase@@UAEPAXI@Z	booked addr EQ (00c09890, unreached)

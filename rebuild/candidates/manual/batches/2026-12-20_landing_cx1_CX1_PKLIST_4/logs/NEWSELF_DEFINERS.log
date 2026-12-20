@@ -1,0 +1,35 @@
+orphan check: 32 symbols to census (--symbols)
+orphan check: 709 landed candidate objects
+orphan check: symbol cache 693 hits, 16 compiled ($S/orphan_cache)
+  ??0?$PKCTRList@UCBufferedSample@@@@QAE@PAVPKCContainer_00c17b70@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$PKCTRList@UCEventRecord@@@@QAE@PAVPKCContainer_00c17b70@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$PKCTRList@USDriverRecord@@@@QAE@PAVPKCContainer_00c17b70@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$PKCTRList@USSampleHeader@@@@QAE@PAVPKCContainer_00c17b70@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCTRList@UCBufferedSample@@@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCTRList@UCEventRecord@@@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCTRList@USDriverRecord@@@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCTRList@USSampleHeader@@@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$PKCTRList@UCBufferedSample@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$PKCTRList@UCEventRecord@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$PKCTRList@USDriverRecord@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$PKCTRList@USSampleHeader@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add@?$PKCTRList@UCBufferedSample@@@@UAEXPAUCBufferedSample@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add@?$PKCTRList@UCEventRecord@@@@UAEXPAUCEventRecord@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add@?$PKCTRList@USDriverRecord@@@@UAEXPAUSDriverRecord@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add@?$PKCTRList@USSampleHeader@@@@UAEXPAUSSampleHeader@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@PBU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find@?$PKCTRList@UCEventRecord@@@@UAEPAUCEventRecord@@PBU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find@?$PKCTRList@USDriverRecord@@@@UAEPAUSDriverRecord@@PBU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find@?$PKCTRList@USSampleHeader@@@@UAEPAUSSampleHeader@@PBU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToArray@?$PKCTRList@UCBufferedSample@@@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToArray@?$PKCTRList@UCEventRecord@@@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToArray@?$PKCTRList@USDriverRecord@@@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToArray@?$PKCTRList@USSampleHeader@@@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToTree@?$PKCTRList@UCBufferedSample@@@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToTree@?$PKCTRList@UCEventRecord@@@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToTree@?$PKCTRList@USDriverRecord@@@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToTree@?$PKCTRList@USSampleHeader@@@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Remove@?$PKCTRList@UCBufferedSample@@@@UAEXPAUCBufferedSample@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Remove@?$PKCTRList@UCEventRecord@@@@UAEXPAUCEventRecord@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Remove@?$PKCTRList@USDriverRecord@@@@UAEXPAUSDriverRecord@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Remove@?$PKCTRList@USSampleHeader@@@@UAEXPAUSSampleHeader@@@Z: 0 landed objects define or reference it, 0 not cleared

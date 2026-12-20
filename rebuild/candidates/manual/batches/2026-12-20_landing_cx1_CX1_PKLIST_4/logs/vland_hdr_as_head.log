@@ -1,0 +1,23 @@
+addr       parity           behav  name
+00c0f0b0   MATCH            PASS   Find
+00c0f0d0   MATCH            PASS   Remove
+00c2f4e0   MATCH            PASS   Find
+00c2f500   MATCH            PASS   Remove
+00c2f5f0   MATCH            PASS   Find
+00c2f610   MATCH            PASS   Remove
+00c2f6f0   MATCH            PASS   MorphToTree
+00c2f700   MATCH            PASS   Find
+00c2f720   MATCH            PASS   Remove
+00c2f7b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 10
+  00c0f0b0 MATCH CTCCreatureNavigation::?Find@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@PBU2@@Z
+  00c0f0d0 MATCH CTCCreatureNavigation::?Remove@?$PKCTRList@UCBufferedSample@@@@UAEXPAUCBufferedSample@@@Z
+  00c2f4e0 MATCH CVtable_012b4998::?Find@?$PKCTRList@USSampleHeader@@@@UAEPAUSSampleHeader@@PBU2@@Z
+  00c2f500 MATCH CTCCreatureNavigation::?Remove@?$PKCTRList@USSampleHeader@@@@UAEXPAUSSampleHeader@@@Z
+  00c2f5f0 MATCH CTCCreatureNavigation::?Find@?$PKCTRList@USDriverRecord@@@@UAEPAUSDriverRecord@@PBU2@@Z
+  00c2f610 MATCH CTCCreatureNavigation::?Remove@?$PKCTRList@USDriverRecord@@@@UAEXPAUSDriverRecord@@@Z
+  00c2f6f0 MATCH CVtable_012b4a18::?MorphToTree@?$PKCTRList@UCEventRecord@@@@UAEXXZ
+  00c2f700 MATCH CTCCreatureNavigation::?Find@?$PKCTRList@UCEventRecord@@@@UAEPAUCEventRecord@@PBU2@@Z
+  00c2f720 MATCH CVtable_012b4a18::?Remove@?$PKCTRList@UCEventRecord@@@@UAEXPAUCEventRecord@@@Z
+  00c2f7b0 RELOCATION_MATCH CVtable_012b4a18::??_G?$PKCTRList@UCEventRecord@@@@UAEPAXI@Z

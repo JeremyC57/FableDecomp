@@ -1,26 +1,16 @@
-struct IErrorNotifierVtbl
-// Leaf: UpdateErrorMessage
-{
-    void* slot0;
-    void* slot1;
-    void* slot2;
-    void (__fastcall *NotifyOwner)(void* self, void* edx, void* owner);
-};
+// PKCTRList<CEventRecord>::MorphToTree -- the list forwards to its container implementation (+4): container slot 3 (+0x0C), the list itself first
+// Leaf: ?MorphToTree@?$PKCTRList@UCEventRecord@@@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2F6F0.
+// Identity (descriptive; libpk has no PDB or RTTI): slot 6 of PKCTRList<CEventRecord>'s abstract vtable 0x012B4A18 (stored by its
+//   constructor 0x00C2F6C0; slot 4 its deleting destructor 0x00C2F7B0, slot 11 the landed GetFirst 0x00C2F760). The member is the libpk/PKCTRList.h slot-6 forwarder (slot map
+//   there); body as the landed PKCTRList<CListItem> instance of the same member. Was a shared stand-in.
+#include "libpk/PKCTRList.h"
 
-struct IErrorNotifier
-{
-    IErrorNotifierVtbl* vt;
-};
+struct CEventRecord;             // the item type of this list instance (as the landed PKCTRList<CEventRecord>::GetFirst 0x00C2F760)
 
-class CManager
+template<class T> void PKCTRList<T>::MorphToTree()
 {
-public:
-    void* World;
-    IErrorNotifier* notifier;
-};
-
-extern "C" void __fastcall CManager_UpdateErrorMessage_c(CManager* this_)
-{
-    IErrorNotifier* notifier = this_->notifier;
-    notifier->vt->NotifyOwner(notifier, notifier->vt, this_);
+    m_pImpl->MorphToTree(this);
 }
+
+template void PKCTRList<CEventRecord>::MorphToTree();

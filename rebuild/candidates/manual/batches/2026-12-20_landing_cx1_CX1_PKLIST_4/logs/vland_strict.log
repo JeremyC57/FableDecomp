@@ -1,0 +1,47 @@
+addr       parity           behav  name
+00c2f4a0   RELOCATION_MATCH PASS   PKCTRList
+00c2f5b0   RELOCATION_MATCH PASS   PKCTRList
+00c2f6c0   RELOCATION_MATCH PASS   PKCTRList
+00c0f070   RELOCATION_MATCH PASS   PKCTRList
+00c0f030   RELOCATION_MATCH PASS   ~PKCTRList
+00c0f090   MATCH            PASS   MorphToArray
+00c0f0a0   MATCH            PASS   MorphToTree
+00c0f0f0   MATCH            PASS   Add
+00c0f160   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c2f380   RELOCATION_MATCH PASS   ~PKCTRList
+00c2f390   RELOCATION_MATCH PASS   ~PKCTRList
+00c2f3a0   RELOCATION_MATCH PASS   ~PKCTRList
+00c2f4c0   MATCH            PASS   MorphToArray
+00c2f4d0   MATCH            PASS   MorphToTree
+00c2f520   MATCH            PASS   Add
+00c2f590   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c2f5d0   MATCH            PASS   MorphToArray
+00c2f5e0   MATCH            PASS   MorphToTree
+00c2f630   MATCH            PASS   Add
+00c2f6a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c2f6e0   MATCH            PASS   MorphToArray
+00c2f740   MATCH            PASS   Add
+
+WINS: 22
+  00c2f4a0 RELOCATION_MATCH PKCTRList<SSampleHeader>::??0?$PKCTRList@USSampleHeader@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+  00c2f5b0 RELOCATION_MATCH PKCTRList<SDriverRecord>::??0?$PKCTRList@USDriverRecord@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+  00c2f6c0 RELOCATION_MATCH PKCTRList<CEventRecord>::??0?$PKCTRList@UCEventRecord@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+  00c0f070 RELOCATION_MATCH PKCTRList<CBufferedSample>::??0?$PKCTRList@UCBufferedSample@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+  00c0f030 RELOCATION_MATCH _global::??1?$PKCTRList@UCBufferedSample@@@@UAE@XZ
+  00c0f090 MATCH _gapscan::?MorphToArray@?$PKCTRList@UCBufferedSample@@@@UAEXXZ
+  00c0f0a0 MATCH _gapscan::?MorphToTree@?$PKCTRList@UCBufferedSample@@@@UAEXXZ
+  00c0f0f0 MATCH CVtable_012b2248::?Add@?$PKCTRList@UCBufferedSample@@@@UAEXPAUCBufferedSample@@@Z
+  00c0f160 RELOCATION_MATCH CVtable_012b2248::??_G?$PKCTRList@UCBufferedSample@@@@UAEPAXI@Z
+  00c2f380 RELOCATION_MATCH _global::??1?$PKCTRList@USSampleHeader@@@@UAE@XZ
+  00c2f390 RELOCATION_MATCH _global::??1?$PKCTRList@USDriverRecord@@@@UAE@XZ
+  00c2f3a0 RELOCATION_MATCH _global::??1?$PKCTRList@UCEventRecord@@@@UAE@XZ
+  00c2f4c0 MATCH _gapscan::?MorphToArray@?$PKCTRList@USSampleHeader@@@@UAEXXZ
+  00c2f4d0 MATCH CVtable_012b4998::?MorphToTree@?$PKCTRList@USSampleHeader@@@@UAEXXZ
+  00c2f520 MATCH CVtable_012b4998::?Add@?$PKCTRList@USSampleHeader@@@@UAEXPAUSSampleHeader@@@Z
+  00c2f590 RELOCATION_MATCH CVtable_012b4998::??_G?$PKCTRList@USSampleHeader@@@@UAEPAXI@Z
+  00c2f5d0 MATCH _gapscan::?MorphToArray@?$PKCTRList@USDriverRecord@@@@UAEXXZ
+  00c2f5e0 MATCH CVtable_012b49d8::?MorphToTree@?$PKCTRList@USDriverRecord@@@@UAEXXZ
+  00c2f630 MATCH CVtable_012b49d8::?Add@?$PKCTRList@USDriverRecord@@@@UAEXPAUSDriverRecord@@@Z
+  00c2f6a0 RELOCATION_MATCH CVtable_012b49d8::??_G?$PKCTRList@USDriverRecord@@@@UAEPAXI@Z
+  00c2f6e0 MATCH _gapscan::?MorphToArray@?$PKCTRList@UCEventRecord@@@@UAEXXZ
+  00c2f740 MATCH CVtable_012b4a18::?Add@?$PKCTRList@UCEventRecord@@@@UAEXPAUCEventRecord@@@Z

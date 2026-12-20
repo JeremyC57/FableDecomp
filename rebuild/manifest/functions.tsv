@@ -58939,3 +58939,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c3b260	PKCTRList<SSampleIndexNode>::PKCTRList	PKCTRList<SSampleIndexNode>	unknown	undefined	0		0			discovered	function_partition							
 00c47600	PKCTRList<CAmbientTrigger>::PKCTRList	PKCTRList<CAmbientTrigger>	unknown	undefined	0		0			discovered	function_partition							
 00c47710	PKCTRList<CAmbientChannel>::PKCTRList	PKCTRList<CAmbientChannel>	unknown	undefined	0		0			discovered	function_partition							
+00c2f4a0	PKCTRList<SSampleHeader>::PKCTRList	PKCTRList<SSampleHeader>	unknown	undefined	0		0			discovered	function_partition							
+00c2f5b0	PKCTRList<SDriverRecord>::PKCTRList	PKCTRList<SDriverRecord>	unknown	undefined	0		0			discovered	function_partition							
+00c2f6c0	PKCTRList<CEventRecord>::PKCTRList	PKCTRList<CEventRecord>	unknown	undefined	0		0			discovered	function_partition							
+00c0f070	PKCTRList<CBufferedSample>::PKCTRList	PKCTRList<CBufferedSample>	unknown	undefined	0		0			discovered	function_partition							

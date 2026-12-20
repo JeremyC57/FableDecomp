@@ -1,59 +1,71 @@
+// Behaviour test for 0x00C2F4E0 PKCTRList<SSampleHeader>::Find (list vtable 0x012B4998 slot 7): links the row object and checks that the
+// list forwards to its container implementation (+4), container slot 7, passing the list itself as the first argument.
+// The libpk/PKCTRList.h members other than Find get stub bodies here (the list's vtable names them); Find comes from the row.
 #include <cstdio>
-
-class C3DVector { public: float x,y,z; };
-class CTCCreatureNavigation;
-
-static void* g_seen_this;
-static C3DVector* g_seen_dest;
-static bool g_ret;
-
-struct SubObj {
-    virtual void s0() {}
-    virtual void s1() {}
-    virtual void s2() {}
-    virtual void s3() {}
-    virtual void s4() {}
-    virtual void s5() {}
-    virtual void s6() {}
-    virtual bool s7(CTCCreatureNavigation* thisNav, C3DVector* dest) {
-        g_seen_this = thisNav;
-        g_seen_dest = dest;
-        return g_ret;
-    }
+#define FABLE_RETAIL_LIBPK_CONTAINER_DTOR_INLINE
+#include "libpk/PKCTRList.h"
+struct SSampleHeader { public: long Key; };
+static int g_slot = -1;
+static const void* g_a = 0;
+static const void* g_b = 0;
+static SSampleHeader found = { 7 };
+int PKCContainer_00c17b70::IsArray() { return 0; }          // the interface's own bodies (the list test needs only the overrides)
+int PKCContainer_00c17b70::IsTree() { return 0; }
+void PKCContainer_00c17b70::MorphToArray(void*) { }
+void PKCContainer_00c17b70::MorphToTree(void*) { }
+void PKCContainer_00c17b70::Reserve(long) { }
+void PKCContainer_00c17b70::Add(void*, void*) { }
+void PKCContainer_00c17b70::Remove(void*, void*) { }
+void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }
+void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
+void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }
+long PKCContainer_00c17b70::GetCount() { return 0; }
+void* PKCContainer_00c17b70::GetFirst() { return 0; }
+void* PKCContainer_00c17b70::GetLast() { return 0; }
+void PKCContainer_00c17b70::ForEach(void*) { }
+struct CRecordingContainer : PKCContainer_00c17b70 {
+    virtual int IsArray() { return 0; }
+    virtual int IsTree() { return 0; }
+    virtual void MorphToArray(void* c) { g_slot = 2; g_a = c; g_b = 0; }
+    virtual void MorphToTree(void* c) { g_slot = 3; g_a = c; g_b = 0; }
+    virtual void Reserve(long) { g_slot = 4; }
+    virtual void Add(void* o, void* i) { g_slot = 5; g_a = o; g_b = i; }
+    virtual void Remove(void* o, void* i) { g_slot = 6; g_a = o; g_b = i; }
+    virtual void* Find(void* c, const void* i) { g_slot = 7; g_a = c; g_b = i; return &found; }
+    virtual void* FindByKey(void*, const void*) { g_slot = 8; return 0; }
+    virtual void* GetItemByIndex(long) { g_slot = 9; return 0; }
+    virtual long GetCount() { g_slot = 10; return 0; }
+    virtual void* GetFirst() { g_slot = 11; return 0; }
+    virtual void* GetLast() { g_slot = 12; return 0; }
+    virtual void ForEach(void*) { g_slot = 13; }
 };
-
-class CTCCreatureNavigation { public:
-    void* pad0;
-    SubObj* subptr;
+template <class T> void PKCTRList<T>::MorphToArray() { std::printf("FAIL stub MorphToArray\n"); }
+template <class T> void PKCTRList<T>::MorphToTree() { std::printf("FAIL stub MorphToTree\n"); }
+template <class T> void PKCTRList<T>::Remove(T*) { std::printf("FAIL stub Remove\n"); }
+template <class T> void PKCTRList<T>::Add(T*) { std::printf("FAIL stub Add\n"); }
+template <class T> void PKCTRList<T>::ForEach(void*) { }
+template <class T> T* PKCTRList<T>::GetFirst() { return 0; }
+template <class T> T* PKCTRList<T>::GetLast() { return 0; }
+template <class T> T* PKCTRList<T>::GetItemByIndex(long) { return 0; }
+template <class T> void PKCTRList<T>::Reserve(long) { }
+template <class T> long PKCTRList<T>::GetCount() { return 0; }
+struct CTestList : PKCTRList<SSampleHeader> {
+    explicit CTestList(PKCContainer_00c17b70* impl) : PKCTRList<SSampleHeader>(impl) { }
+    virtual int IsEqual(const void*, const void*) const { return 0; }
+    virtual int IsLess(const void*, const void*) const { return 0; }
+    virtual int IsKeyEqual(const void*, const void*) const { return 0; }
+    virtual int IsKeyLess(const void*, const void*) const { return 0; }
 };
-
-bool __fastcall IsNewDestinationGoingToResetNavigation(CTCCreatureNavigation* self, int, C3DVector* dest)
-{
-    return self->subptr->s7(self, dest);
-}
-
 int main()
 {
-    SubObj so;
-    SubObj* pso = &so;
-    CTCCreatureNavigation nav;
-    CTCCreatureNavigation* pnav = &nav;
-    nav.pad0 = 0;
-    nav.subptr = pso;
-    C3DVector vec;
-    C3DVector* pvec = &vec;
-    vec.x = 1; vec.y = 2; vec.z = 3;
-
-    g_ret = true;
-    bool r = IsNewDestinationGoingToResetNavigation(pnav, 0, pvec);
-    if (!r) { printf("FAIL true\n"); return 1; }
-    if (g_seen_this != pnav) { printf("FAIL this\n"); return 1; }
-    if (g_seen_dest != pvec) { printf("FAIL dest\n"); return 1; }
-
-    g_ret = false;
-    r = IsNewDestinationGoingToResetNavigation(pnav, 0, pvec);
-    if (r) { printf("FAIL false\n"); return 1; }
-
-    printf("OK_00c2f4e0\n");
+    CRecordingContainer impl;
+    CTestList obj(&impl);
+    PKCTRList<SSampleHeader>* list = &obj;
+    const void* base = static_cast<const void*>(list);
+    SSampleHeader item = { 3 };
+    (void)item;
+    SSampleHeader* r = list->Find(&item);
+    if (!(g_slot == 7 && g_a == base && g_b == &item && r == (void*)&found)) { std::printf("FAIL slot %d\n", g_slot); return 1; }
+    std::printf("OK_00c2f4e0\n");
     return 0;
 }

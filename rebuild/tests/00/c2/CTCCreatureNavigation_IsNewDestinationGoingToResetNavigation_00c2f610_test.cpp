@@ -1,41 +1,71 @@
+// Behaviour test for 0x00C2F610 PKCTRList<SDriverRecord>::Remove (list vtable 0x012B49D8 slot 8): links the row object and checks that the
+// list forwards to its container implementation (+4), container slot 6, passing the list itself as the first argument.
+// The libpk/PKCTRList.h members other than Remove get stub bodies here (the list's vtable names them); Remove comes from the row.
 #include <cstdio>
-
-class C3DVector { public: float x, y, z; };
-class CTCCreatureNavigation;
-
-struct Helper {
-    virtual bool check(CTCCreatureNavigation* nav, C3DVector* v) = 0;
+#define FABLE_RETAIL_LIBPK_CONTAINER_DTOR_INLINE
+#include "libpk/PKCTRList.h"
+struct SDriverRecord { public: long Key; };
+static int g_slot = -1;
+static const void* g_a = 0;
+static const void* g_b = 0;
+static SDriverRecord found = { 7 };
+int PKCContainer_00c17b70::IsArray() { return 0; }          // the interface's own bodies (the list test needs only the overrides)
+int PKCContainer_00c17b70::IsTree() { return 0; }
+void PKCContainer_00c17b70::MorphToArray(void*) { }
+void PKCContainer_00c17b70::MorphToTree(void*) { }
+void PKCContainer_00c17b70::Reserve(long) { }
+void PKCContainer_00c17b70::Add(void*, void*) { }
+void PKCContainer_00c17b70::Remove(void*, void*) { }
+void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }
+void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
+void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }
+long PKCContainer_00c17b70::GetCount() { return 0; }
+void* PKCContainer_00c17b70::GetFirst() { return 0; }
+void* PKCContainer_00c17b70::GetLast() { return 0; }
+void PKCContainer_00c17b70::ForEach(void*) { }
+struct CRecordingContainer : PKCContainer_00c17b70 {
+    virtual int IsArray() { return 0; }
+    virtual int IsTree() { return 0; }
+    virtual void MorphToArray(void* c) { g_slot = 2; g_a = c; g_b = 0; }
+    virtual void MorphToTree(void* c) { g_slot = 3; g_a = c; g_b = 0; }
+    virtual void Reserve(long) { g_slot = 4; }
+    virtual void Add(void* o, void* i) { g_slot = 5; g_a = o; g_b = i; }
+    virtual void Remove(void* o, void* i) { g_slot = 6; g_a = o; g_b = i; }
+    virtual void* Find(void* c, const void* i) { g_slot = 7; g_a = c; g_b = i; return &found; }
+    virtual void* FindByKey(void*, const void*) { g_slot = 8; return 0; }
+    virtual void* GetItemByIndex(long) { g_slot = 9; return 0; }
+    virtual long GetCount() { g_slot = 10; return 0; }
+    virtual void* GetFirst() { g_slot = 11; return 0; }
+    virtual void* GetLast() { g_slot = 12; return 0; }
+    virtual void ForEach(void*) { g_slot = 13; }
 };
-
-class CTCCreatureNavigation { public:
-    void* field_0;
-    Helper* helper;
-    bool IsNewDestinationGoingToResetNavigation(C3DVector* v) {
-        return this->helper->check(this, v);
-    }
+template <class T> void PKCTRList<T>::MorphToArray() { std::printf("FAIL stub MorphToArray\n"); }
+template <class T> void PKCTRList<T>::MorphToTree() { std::printf("FAIL stub MorphToTree\n"); }
+template <class T> T* PKCTRList<T>::Find(const T*) { std::printf("FAIL stub Find\n"); return 0; }
+template <class T> void PKCTRList<T>::Add(T*) { std::printf("FAIL stub Add\n"); }
+template <class T> void PKCTRList<T>::ForEach(void*) { }
+template <class T> T* PKCTRList<T>::GetFirst() { return 0; }
+template <class T> T* PKCTRList<T>::GetLast() { return 0; }
+template <class T> T* PKCTRList<T>::GetItemByIndex(long) { return 0; }
+template <class T> void PKCTRList<T>::Reserve(long) { }
+template <class T> long PKCTRList<T>::GetCount() { return 0; }
+struct CTestList : PKCTRList<SDriverRecord> {
+    explicit CTestList(PKCContainer_00c17b70* impl) : PKCTRList<SDriverRecord>(impl) { }
+    virtual int IsEqual(const void*, const void*) const { return 0; }
+    virtual int IsLess(const void*, const void*) const { return 0; }
+    virtual int IsKeyEqual(const void*, const void*) const { return 0; }
+    virtual int IsKeyLess(const void*, const void*) const { return 0; }
 };
-
-struct HelperTrue : Helper {
-    CTCCreatureNavigation* got_nav; C3DVector* got_v;
-    bool check(CTCCreatureNavigation* nav, C3DVector* v) { got_nav=nav; got_v=v; return true; }
-};
-struct HelperFalse : Helper {
-    bool check(CTCCreatureNavigation* nav, C3DVector* v) { (void)nav;(void)v; return false; }
-};
-
-int main() {
-    C3DVector v = {1,2,3};
-    HelperTrue ht;
-    CTCCreatureNavigation a; a.field_0=0; a.helper=&ht;
-    bool r1 = a.IsNewDestinationGoingToResetNavigation(&v);
-    if (!r1) { printf("FAIL r1\n"); return 1; }
-    if (ht.got_nav != &a || ht.got_v != &v) { printf("FAIL args\n"); return 1; }
-
-    HelperFalse hf;
-    CTCCreatureNavigation b; b.field_0=0; b.helper=&hf;
-    bool r2 = b.IsNewDestinationGoingToResetNavigation(&v);
-    if (r2) { printf("FAIL r2\n"); return 1; }
-
-    printf("OK_00c2f610\n");
+int main()
+{
+    CRecordingContainer impl;
+    CTestList obj(&impl);
+    PKCTRList<SDriverRecord>* list = &obj;
+    const void* base = static_cast<const void*>(list);
+    SDriverRecord item = { 3 };
+    (void)item;
+    list->Remove(&item);
+    if (!(g_slot == 6 && g_a == base && g_b == &item)) { std::printf("FAIL slot %d\n", g_slot); return 1; }
+    std::printf("OK_00c2f610\n");
     return 0;
 }

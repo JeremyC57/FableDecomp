@@ -1,26 +1,16 @@
-#include "engine/C3DVector.h"
-// Leaf: IsNewDestinationGoingToResetNavigation
-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
-class CTCCreatureNavigation;
+// PKCTRList<SSampleHeader>::Find -- the list forwards to its container implementation (+4): container slot 7 (+0x1C), the list itself first
+// Leaf: ?Find@?$PKCTRList@USSampleHeader@@@@UAEPAUSSampleHeader@@PBU2@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2F4E0.
+// Identity (descriptive; libpk has no PDB or RTTI): slot 7 of PKCTRList<SSampleHeader>'s abstract vtable 0x012B4998 (stored by its
+//   constructor 0x00C2F4A0; slot 4 its deleting destructor 0x00C2F590, slot 11 the landed GetFirst 0x00C2F540). The member is the libpk/PKCTRList.h slot-7 forwarder (slot map
+//   there); body as the landed PKCTRList<CListItem> instance of the same member. Was a shared stand-in.
+#include "libpk/PKCTRList.h"
 
-struct Sub {
-    // virtual with slot7 (+0x1c) taking (CTCCreatureNavigation*, C3DVector*)
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-    virtual void s6();
-    virtual bool s7(CTCCreatureNavigation* thisNav, C3DVector* dest);
-};
+struct SSampleHeader;            // the item type of this list instance (as the landed PKCTRList<SSampleHeader>::GetFirst 0x00C2F540)
 
-class CTCCreatureNavigation { public:
-    void* pad0;
-    Sub* sub;   // +4
-};
-
-bool __fastcall IsNewDestinationGoingToResetNavigation(CTCCreatureNavigation* self, int /*edx*/, C3DVector* dest)
+template<class T> T* PKCTRList<T>::Find(const T* item)
 {
-    return self->sub->s7(self, dest);
+    return static_cast<T*>(m_pImpl->Find(this, item));
 }
+
+template SSampleHeader* PKCTRList<SSampleHeader>::Find(const SSampleHeader* item);

@@ -1,0 +1,39 @@
+moves 36 expected 36
+
+MOVE	00c0f030	split_unknown	->	agree_descriptive	1	??1?$PKCTRList@UCBufferedSample@@@@UAE@XZ
+MOVE	00c0f070	-	->	standin	1	??0?$PKCTRList@UCBufferedSample@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+MOVE	00c0f090	standin	->	agree_descriptive	1	?MorphToArray@?$PKCTRList@UCBufferedSample@@@@UAEXXZ
+MOVE	00c0f0a0	standin	->	agree_descriptive	1	?MorphToTree@?$PKCTRList@UCBufferedSample@@@@UAEXXZ
+MOVE	00c0f0b0	standin	->	agree_descriptive	1	?Find@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@PBU2@@Z
+MOVE	00c0f0d0	standin	->	agree_descriptive	1	?Remove@?$PKCTRList@UCBufferedSample@@@@UAEXPAUCBufferedSample@@@Z
+MOVE	00c0f0f0	standin	->	agree_descriptive	1	?Add@?$PKCTRList@UCBufferedSample@@@@UAEXPAUCBufferedSample@@@Z
+MOVE	00c0f160	standin	->	agree_descriptive	1	??_G?$PKCTRList@UCBufferedSample@@@@UAEPAXI@Z
+MOVE	00c2f380	split_unknown	->	agree_descriptive	1	??1?$PKCTRList@USSampleHeader@@@@UAE@XZ
+MOVE	00c2f390	split_unknown	->	agree_descriptive	1	??1?$PKCTRList@USDriverRecord@@@@UAE@XZ
+MOVE	00c2f3a0	split_unknown	->	agree_descriptive	1	??1?$PKCTRList@UCEventRecord@@@@UAE@XZ
+MOVE	00c2f4a0	-	->	standin	1	??0?$PKCTRList@USSampleHeader@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+MOVE	00c2f4c0	standin	->	agree_descriptive	1	?MorphToArray@?$PKCTRList@USSampleHeader@@@@UAEXXZ
+MOVE	00c2f4d0	agree_unverified	->	agree_descriptive	1	?MorphToTree@?$PKCTRList@USSampleHeader@@@@UAEXXZ
+MOVE	00c2f4e0	standin	->	agree_descriptive	1	?Find@?$PKCTRList@USSampleHeader@@@@UAEPAUSSampleHeader@@PBU2@@Z
+MOVE	00c2f500	standin	->	agree_descriptive	1	?Remove@?$PKCTRList@USSampleHeader@@@@UAEXPAUSSampleHeader@@@Z
+MOVE	00c2f520	standin	->	agree_descriptive	1	?Add@?$PKCTRList@USSampleHeader@@@@UAEXPAUSSampleHeader@@@Z
+MOVE	00c2f590	standin	->	agree_descriptive	1	??_G?$PKCTRList@USSampleHeader@@@@UAEPAXI@Z
+MOVE	00c2f5b0	-	->	standin	1	??0?$PKCTRList@USDriverRecord@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+MOVE	00c2f5d0	standin	->	agree_descriptive	1	?MorphToArray@?$PKCTRList@USDriverRecord@@@@UAEXXZ
+MOVE	00c2f5e0	agree_unverified	->	agree_descriptive	1	?MorphToTree@?$PKCTRList@USDriverRecord@@@@UAEXXZ
+MOVE	00c2f5f0	standin	->	agree_descriptive	1	?Find@?$PKCTRList@USDriverRecord@@@@UAEPAUSDriverRecord@@PBU2@@Z
+MOVE	00c2f610	standin	->	agree_descriptive	1	?Remove@?$PKCTRList@USDriverRecord@@@@UAEXPAUSDriverRecord@@@Z
+MOVE	00c2f630	standin	->	agree_descriptive	1	?Add@?$PKCTRList@USDriverRecord@@@@UAEXPAUSDriverRecord@@@Z
+MOVE	00c2f6a0	standin	->	agree_descriptive	1	??_G?$PKCTRList@USDriverRecord@@@@UAEPAXI@Z
+MOVE	00c2f6c0	-	->	standin	1	??0?$PKCTRList@UCEventRecord@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+MOVE	00c2f6e0	standin	->	agree_descriptive	1	?MorphToArray@?$PKCTRList@UCEventRecord@@@@UAEXXZ
+MOVE	00c2f6f0	agree_unverified	->	agree_descriptive	1	?MorphToTree@?$PKCTRList@UCEventRecord@@@@UAEXXZ
+MOVE	00c2f700	standin	->	agree_descriptive	1	?Find@?$PKCTRList@UCEventRecord@@@@UAEPAUCEventRecord@@PBU2@@Z
+MOVE	00c2f720	standin	->	agree_descriptive	1	?Remove@?$PKCTRList@UCEventRecord@@@@UAEXPAUCEventRecord@@@Z
+MOVE	00c2f740	standin	->	agree_descriptive	1	?Add@?$PKCTRList@UCEventRecord@@@@UAEXPAUCEventRecord@@@Z
+MOVE	00c2f7b0	standin	->	agree_descriptive	1	??_G?$PKCTRList@UCEventRecord@@@@UAEPAXI@Z
+MOVE	012b2248	-	->	agree_unverified	1	
+MOVE	012b4998	-	->	agree_unverified	1	
+MOVE	012b49d8	-	->	agree_unverified	1	
+MOVE	012b4a18	-	->	agree_unverified	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

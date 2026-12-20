@@ -1,60 +1,71 @@
+// Behaviour test for 0x00C2F4D0 PKCTRList<SSampleHeader>::MorphToTree (list vtable 0x012B4998 slot 6): links the row object and checks that the
+// list forwards to its container implementation (+4), container slot 3, passing the list itself as the first argument.
+// The libpk/PKCTRList.h members other than MorphToTree get stub bodies here (the list's vtable names them); MorphToTree comes from the row.
 #include <cstdio>
-
-struct CManagerFwd;
-
-struct IErrorMessageSink
-{
-    virtual void f0() = 0;
-    virtual void f1() = 0;
-    virtual void f2() = 0;
-    virtual void UpdateErrorMessage(CManagerFwd* pOwner) = 0;
+#define FABLE_RETAIL_LIBPK_CONTAINER_DTOR_INLINE
+#include "libpk/PKCTRList.h"
+struct SSampleHeader { public: long Key; };
+static int g_slot = -1;
+static const void* g_a = 0;
+static const void* g_b = 0;
+static SSampleHeader found = { 7 };
+int PKCContainer_00c17b70::IsArray() { return 0; }          // the interface's own bodies (the list test needs only the overrides)
+int PKCContainer_00c17b70::IsTree() { return 0; }
+void PKCContainer_00c17b70::MorphToArray(void*) { }
+void PKCContainer_00c17b70::MorphToTree(void*) { }
+void PKCContainer_00c17b70::Reserve(long) { }
+void PKCContainer_00c17b70::Add(void*, void*) { }
+void PKCContainer_00c17b70::Remove(void*, void*) { }
+void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }
+void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
+void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }
+long PKCContainer_00c17b70::GetCount() { return 0; }
+void* PKCContainer_00c17b70::GetFirst() { return 0; }
+void* PKCContainer_00c17b70::GetLast() { return 0; }
+void PKCContainer_00c17b70::ForEach(void*) { }
+struct CRecordingContainer : PKCContainer_00c17b70 {
+    virtual int IsArray() { return 0; }
+    virtual int IsTree() { return 0; }
+    virtual void MorphToArray(void* c) { g_slot = 2; g_a = c; g_b = 0; }
+    virtual void MorphToTree(void* c) { g_slot = 3; g_a = c; g_b = 0; }
+    virtual void Reserve(long) { g_slot = 4; }
+    virtual void Add(void* o, void* i) { g_slot = 5; g_a = o; g_b = i; }
+    virtual void Remove(void* o, void* i) { g_slot = 6; g_a = o; g_b = i; }
+    virtual void* Find(void* c, const void* i) { g_slot = 7; g_a = c; g_b = i; return &found; }
+    virtual void* FindByKey(void*, const void*) { g_slot = 8; return 0; }
+    virtual void* GetItemByIndex(long) { g_slot = 9; return 0; }
+    virtual long GetCount() { g_slot = 10; return 0; }
+    virtual void* GetFirst() { g_slot = 11; return 0; }
+    virtual void* GetLast() { g_slot = 12; return 0; }
+    virtual void ForEach(void*) { g_slot = 13; }
 };
-
-struct CManagerFwd
-{
-    void* vtbl;
-    IErrorMessageSink* sink;
+template <class T> void PKCTRList<T>::MorphToArray() { std::printf("FAIL stub MorphToArray\n"); }
+template <class T> T* PKCTRList<T>::Find(const T*) { std::printf("FAIL stub Find\n"); return 0; }
+template <class T> void PKCTRList<T>::Remove(T*) { std::printf("FAIL stub Remove\n"); }
+template <class T> void PKCTRList<T>::Add(T*) { std::printf("FAIL stub Add\n"); }
+template <class T> void PKCTRList<T>::ForEach(void*) { }
+template <class T> T* PKCTRList<T>::GetFirst() { return 0; }
+template <class T> T* PKCTRList<T>::GetLast() { return 0; }
+template <class T> T* PKCTRList<T>::GetItemByIndex(long) { return 0; }
+template <class T> void PKCTRList<T>::Reserve(long) { }
+template <class T> long PKCTRList<T>::GetCount() { return 0; }
+struct CTestList : PKCTRList<SSampleHeader> {
+    explicit CTestList(PKCContainer_00c17b70* impl) : PKCTRList<SSampleHeader>(impl) { }
+    virtual int IsEqual(const void*, const void*) const { return 0; }
+    virtual int IsLess(const void*, const void*) const { return 0; }
+    virtual int IsKeyEqual(const void*, const void*) const { return 0; }
+    virtual int IsKeyLess(const void*, const void*) const { return 0; }
 };
-
-typedef CManagerFwd CManager;
-
-void __fastcall CManager_UpdateErrorMessage_a(CManager* self, void* /*edx*/)
-{
-    self->sink->UpdateErrorMessage(self);
-}
-
-static int g_calls = 0;
-static void* g_lastSelf = 0;
-
-struct SinkImpl : IErrorMessageSink
-{
-    virtual void f0() {}
-    virtual void f1() {}
-    virtual void f2() {}
-    virtual void UpdateErrorMessage(CManagerFwd* pOwner)
-    {
-        g_calls = g_calls + 1;
-        g_lastSelf = pOwner;
-    }
-};
-
 int main()
 {
-    SinkImpl sink;
-    CManager mgr;
-    mgr.vtbl = 0;
-    mgr.sink = &sink;
-
-    CManager_UpdateErrorMessage_a(&mgr, 0);
-
-    if (g_calls == 1 && g_lastSelf == (void*)&mgr)
-    {
-        printf("PASS_UPDATE_ERROR_MSG_FORWARD\n");
-    }
-    else
-    {
-        printf("FAIL\n");
-    }
-
+    CRecordingContainer impl;
+    CTestList obj(&impl);
+    PKCTRList<SSampleHeader>* list = &obj;
+    const void* base = static_cast<const void*>(list);
+    SSampleHeader item = { 3 };
+    (void)item;
+    list->MorphToTree();
+    if (!(g_slot == 3 && g_a == base && g_b == 0)) { std::printf("FAIL slot %d\n", g_slot); return 1; }
+    std::printf("PASS_UPDATE_ERROR_MSG_FORWARD\n");
     return 0;
 }
