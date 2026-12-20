@@ -1,0 +1,7 @@
+old_symbol	target
+?__uninitialized_copy@std@@YIPAVC3DGeneratorObject@@PBV2@0PAV2@ABU__false_type@1@@Z	00a31ec0
+?__uninitialized_fill_n@std@@YIPAUC3DGeneratorObject@FableFill_00a31f20@@PAU23@KABU23@ABU__false_type@@@Z	00a31f20
+?UninitFillN_SPairLongNamedCountedPointer_00a32fb0@@YIPAUSPairLongNamedCountedPointer@@PAU1@KABU1@UCRetailAllocator@@@Z	00a32fb0
+??$__copy@PAVCUnprovenSoundNameEntry_00A3FCD0@@PAV1@H@std@@YIPAVCUnprovenSoundNameEntry_00A3FCD0@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00a3fcd0
+??$__uninitialized_copy@PAV?$pair@VCCharString@@VC3DDummyObject@@@std@@PAV12@@std@@YIPAV?$pair@VCCharString@@VC3DDummyObject@@@0@PAV10@00ABV__false_type@0@@Z	00a6ee30
+?UninitFillN_SPairLongNamedCountedPointer_00a6fe70@@YIPAUSPairLongNamedCountedPointer@@PAU1@KABU1@UCRetailAllocator@@@Z	00a6fe70

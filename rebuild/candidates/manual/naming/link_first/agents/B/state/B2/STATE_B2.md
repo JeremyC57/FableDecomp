@@ -181,3 +181,31 @@ back for a descriptive line (ANSWERS.md, last section): resend as B_DEQUEAUX_2 f
   pointees (CIVCountedPointer.h release needs CIVCountedPointeeBase::Release/Delete: include the pointee header, e.g.
   engine/CManagedTextureData.h, and find the binders' release opt-in). Not in INFLIGHT. 0x00A6B700 also has a second spelling bound by 0x00A6BFC0.
 - B2f stopped here (~18:15Z). W clean at 4294e9d769. INFLIGHT holds the addresses of the 5 passed kits awaiting landing + 00aedca0/00aedcd0 (PEMITTER).
+
+## B2g (from ~18:20Z)
+- INFLIGHT cleared of the 5 kits main committed (kept 00aedca0 00aedcd0 for PEMITTER: B_PSYSNOACTIVE_2 still landed_as '-' at 4133d56178).
+- B_CIVCPHELP_1 PASS at 4133d56178 (k70; REVIEW binder port 0x00A6BCD0): selves 0x00A6B340 0x00A6B0E0 0x00A957C0 (3 moves) + 0x00A6B700 (renamed only:
+  0x00A6BFC0 CPreallocTexturePool class model keeps a V__false_type spelling). Form: copy the landed sibling 0x00A6AFD0 (FABLE_RETAIL_DEF_CLASS_BASE +
+  FABLE_RETAIL_CIVCOUNTEDPOINTER, rebuild_abi.h, fable_containers.h, CIVCountedPointeeBase.h, CIVCountedPointer.h) + per-function fastcall opt-ins.
+- Copy rows (binder ports with unchanged spelling) go through HAND.tsv `owner<TAB>sp<TAB>sp<TAB>-` (respell_batch reverts a KIT.tsv binder line whose spelling does not change).
+- tools/fcdefs.py: per-STLport-helper fastcall opt-in map (copy_backward, fill, copy_backward_ptrs, __uninitialized_fill_n, uninitialized_fill_n,
+  __uninitialized_copy, __destroy_aux). tools/sib.sh SELF SIBLING: candidate from a landed sibling row's includes (works only if the sibling uses headers).
+- Evidence found (deferred, not built):
+  - 0x009E6600 __copy<pair<CCharString,CSymbolInfo>*>: binder 0x009E73F0 (_M_range_insert) spells const pair* but calls 0x009E6270 __uninitialized_copy for
+    BOTH its moves of existing elements (pair*) and the inserted range: one address = one instance (/OPT:NOICF) => first/last are pair*; Ego_r + FableWin
+    DeallocateUnusedMemory calls insert<_Vector_iterator> (non-const). Fix needs 0x009E73F0 ported (header _M_range_insert uses input_iterator __copy:
+    needs a guarded random-access opt-in = header edit) and reserve 0x009E72C0 (also binds the const spelling at 0x009E6270).
+  - 0x00A7D050 __find: binder 0x00A76A80 (~CNavNavigableLeafNode) spells value const CANavQuadTreeNode*; `this` in the dtor is CNavNavigableLeafNode* as
+    0x00A780B0 binds; port of the dtor onto CNavNavigableLeafNode.h needs CSmallVector dtor + virtual dtor opt-ins (big).
+  - group 1 (B1's) rows that grade MATCH + IDENTICAL on headers with k65/gen.py: 0x0098BFF0 (binder 0x0098DC30), 0x00AA8F00 (0x00AA9330), 0x00B82CC0
+    (0x00B83970 / 0x00B83B00). Not taken (group 1).
+
+### B2g progress (~19:20Z)
+- B_VERTEXVEC_1 PASS at 854ee944f2 (reduced: self 00a95a70 + copy row 00a97040); HANDBACK REVIEW line written.
+- B_STDHELP_2 (k73) PASS at 98e7f8020a: 009f64a0, 00a48670, 00afe530. HAND callee pair ??4CElement12_00454886 -> vector<long>::operator= 0x00454886
+  (leafeq needs callee pairs when the HEAD stand-in called a local-model callee). Held 00bcd850 / 00bcd950: their objects emit
+  ??4?$CArray@VC3DVector@@@@QAEAAV0@ABV0@@Z, bound at 0075b8d0 by HEAD's table, pk_all NEQ (debt; needs its own fix / coordinator call).
+- B_MESHHELP_1 (k74) PASS at a0c9449aa1: 00a31ec0 00a31f20 00a32fb0 00a6ee30 00a6fe70 00a3fcd0 (HAND callee pair CCharString copy ctor 0x0099EC30 for 00a31f20).
+- Lesson: the build predicts agree_std for std:: spellings; MOVES.tsv overrides to agree_descriptive (ruling).
+- Waiting: PEMITTER (B_PSYSNOACTIVE_2 landed_as still '-'), CEngineSceneGrid (no ANSWERS line on 0x00B95F60).
+- B2g handing back at 19:25Z; INFLIGHT holds the 4 passed kits' addresses + aedca0/aedcd0 (PEMITTER reserve) until main collects.
