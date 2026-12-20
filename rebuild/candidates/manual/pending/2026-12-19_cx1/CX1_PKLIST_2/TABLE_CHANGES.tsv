@@ -1,0 +1,28 @@
+action	symbol	target	witness	note
+delete	?CLandscapeBackgroundPatch_dtor_00c15160@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c15160	00c15380	respell_batch CX1_PKLIST_2: every binder of this spelling is respelt (00c15380)
+delete	?CLandscapeBackgroundPatch_dtor_00c30ab0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c30ab0	00c30bb0	respell_batch CX1_PKLIST_2: every binder of this spelling is respelt (00c30bb0)
+delete	?Dtor_00c0ef80@T@@QAEXXZ	00c0ef80	00c0f270	respell_batch CX1_PKLIST_2: every binder of this spelling is respelt (00c0f270)
+add	??1?$PKCTRList@UCDriver@@@@UAE@XZ	00c0ef80	00c0ef80	respell_batch CX1_PKLIST_2: the PDB spelling, bound by 00c0ef80
+add	?MorphToArray@?$PKCTRList@UCDriver@@@@UAEXXZ	00c0f1a0	00c0f1a0	respell_batch CX1_PKLIST_2: the PDB spelling, bound by 00c0f1a0
+add	?MorphToTree@?$PKCTRList@UCDriver@@@@UAEXXZ	00c0f1b0	00c0f1b0	respell_batch CX1_PKLIST_2: the PDB spelling, bound by 00c0f1b0
+add	?Find@?$PKCTRList@UCDriver@@@@UAEPAUCDriver@@PBU2@@Z	00c0f1c0	00c0f1c0	respell_batch CX1_PKLIST_2: the PDB spelling, bound by 00c0f1c0
+add	?Remove@?$PKCTRList@UCDriver@@@@UAEXPAUCDriver@@@Z	00c0f1e0	00c0f1e0	respell_batch CX1_PKLIST_2: the PDB spelling, bound by 00c0f1e0
+add	?Add@?$PKCTRList@UCDriver@@@@UAEXPAUCDriver@@@Z	00c0f200	00c0f200	respell_batch CX1_PKLIST_2: the PDB spelling, bound by 00c0f200
+add	??_G?$PKCTRList@UCDriver@@@@UAEPAXI@Z	00c0f270	00c0f270	respell_batch CX1_PKLIST_2: the PDB spelling, bound by 00c0f270
+add	??1?$PKCTRList@VCEventScript@@@@UAE@XZ	00c15160	00c15160	respell_batch CX1_PKLIST_2: the PDB spelling, bound by 00c15160
+add	?MorphToArray@?$PKCTRList@VCEventScript@@@@UAEXXZ	00c152b0	00c152b0	respell_batch CX1_PKLIST_2: the PDB spelling, bound by 00c152b0
+add	?MorphToTree@?$PKCTRList@VCEventScript@@@@UAEXXZ	00c152c0	00c152c0	respell_batch CX1_PKLIST_2: the PDB spelling, bound by 00c152c0
+add	?Find@?$PKCTRList@VCEventScript@@@@UAEPAVCEventScript@@PBV2@@Z	00c152d0	00c152d0	respell_batch CX1_PKLIST_2: the PDB spelling, bound by 00c152d0
+add	?Remove@?$PKCTRList@VCEventScript@@@@UAEXPAVCEventScript@@@Z	00c152f0	00c152f0	respell_batch CX1_PKLIST_2: the PDB spelling, bound by 00c152f0
+add	?Add@?$PKCTRList@VCEventScript@@@@UAEXPAVCEventScript@@@Z	00c15310	00c15310	respell_batch CX1_PKLIST_2: the PDB spelling, bound by 00c15310
+add	??_G?$PKCTRList@VCEventScript@@@@UAEPAXI@Z	00c15380	00c15380	respell_batch CX1_PKLIST_2: the PDB spelling, bound by 00c15380
+add	??1?$PKCTRList@UCLoadMessage@@@@UAE@XZ	00c30ab0	00c30ab0	respell_batch CX1_PKLIST_2: the PDB spelling, bound by 00c30ab0
+add	?MorphToArray@?$PKCTRList@UCLoadMessage@@@@UAEXXZ	00c30ae0	00c30ae0	respell_batch CX1_PKLIST_2: the PDB spelling, bound by 00c30ae0
+add	?MorphToTree@?$PKCTRList@UCLoadMessage@@@@UAEXXZ	00c30af0	00c30af0	respell_batch CX1_PKLIST_2: the PDB spelling, bound by 00c30af0
+add	?Find@?$PKCTRList@UCLoadMessage@@@@UAEPAUCLoadMessage@@PBU2@@Z	00c30b00	00c30b00	respell_batch CX1_PKLIST_2: the PDB spelling, bound by 00c30b00
+add	?Remove@?$PKCTRList@UCLoadMessage@@@@UAEXPAUCLoadMessage@@@Z	00c30b20	00c30b20	respell_batch CX1_PKLIST_2: the PDB spelling, bound by 00c30b20
+add	?Add@?$PKCTRList@UCLoadMessage@@@@UAEXPAUCLoadMessage@@@Z	00c30b40	00c30b40	respell_batch CX1_PKLIST_2: the PDB spelling, bound by 00c30b40
+add	??_G?$PKCTRList@UCLoadMessage@@@@UAEPAXI@Z	00c30bb0	00c30bb0	respell_batch CX1_PKLIST_2: the PDB spelling, bound by 00c30bb0
+add	??_7?$PKCTRList@UCDriver@@@@6B@	012b2288	00c0f180	CX1_PKLIST_2: the vftable PKCTRList<CDriver>'s constructor 0x00C0F180 stores (its only code reference); slot 4 = 0x00C0F270, slots 5-15 = the list forwarders (logs/vt_012b2288_hand.txt)
+add	??_7?$PKCTRList@VCEventScript@@@@6B@	012b2888	00c15290	CX1_PKLIST_2: the vftable PKCTRList<CEventScript>'s constructor 0x00C15290 stores (its only code reference); slot 4 = 0x00C15380, slots 5-15 = the list forwarders (logs/vt_012b2888_hand.txt)
+add	??_7?$PKCTRList@UCLoadMessage@@@@6B@	012b4c30	00c30ac0	CX1_PKLIST_2: the vftable PKCTRList<CLoadMessage>'s constructor 0x00C30AC0 stores (its only code reference); slot 4 = 0x00C30BB0, slots 5-15 = the list forwarders (logs/vt_012b4c30_hand.txt)
