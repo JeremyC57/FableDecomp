@@ -1,0 +1,7 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 86 landed candidate objects
+orphan check: symbol cache 86 hits, 0 compiled ($S/orphan_cache)
+  ?UpdateRepeatedZSprite@CEnginePrimitiveManagerRepeatedZSprites@@QAEXABVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateRepeatedZSprite@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateStaticMeshAlpha@CEnginePrimitiveManagerStaticMeshesBase@@QAEXABVCEnginePrimitiveHandle@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateStaticMeshAlpha@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitiveHandle@@J@Z: 1 landed objects define or reference it, 1 not cleared

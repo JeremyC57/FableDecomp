@@ -1,0 +1,4 @@
+00b31ff0	??C?$CCountedPointer@VCEnginePrimitiveManagerStaticMeshes@@@@QBEPAVCEnginePrimitiveManagerStaticMeshes@@XZ	listed: unbooked, unreached
+00b32000	??C?$CCountedPointer@VCEnginePrimitiveManagerRepeatedZSprites@@@@QBEPAVCEnginePrimitiveManagerRepeatedZSprites@@XZ	listed: unbooked, unreached
+00b9d650	??D?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEAAVCEnginePersistentPrimitiveBase@@XZ	listed: unbooked, unreached
+00b9d650	?GetData@CEnginePrimitiveHandle@@QBEAAVCEnginePersistentPrimitiveBase@@XZ	listed: unbooked, unreached

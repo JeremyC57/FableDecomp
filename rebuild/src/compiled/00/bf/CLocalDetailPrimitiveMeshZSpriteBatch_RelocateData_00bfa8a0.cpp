@@ -12,15 +12,14 @@
 //   ?RelocateData@CLocalDetailPrimitiveMeshZSpriteBatch@@UAEXJPAX0J@Z; anchor 0x00BDF700 ?RelocateData@CLocalDetailPrimitiveBase@@UAEXJPAX0J@Z):
 //   the PDB's (long, void*, void*, long), as the landed CWaterPatchMesh override (was void*, char*, char*, unsigned long); the range test and the
 //   rebase read the two bases as char*.
-struct CAddPrimitiveDesc { unsigned char _body[0x50]; };
+#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER_UPDATEREPEATED
+#include "engine/CEnginePrimitiveRenderer.h"                // UpdateRepeatedZSprite 0x00B32000 (Ego_r.pdb + FableWin.pdb; LF3 2026-12-19)
+namespace NEnginePrimitiveManagerRepeatedZSprites { struct CAddPrimitiveDesc { unsigned char _body[0x50]; }; }
+using NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc;
 class CEnginePrimitiveHandle { public: void* __vftable; void* Data; };
-struct CEngine_01436e80 {
-    void UpdatePrimitive(CEnginePrimitiveHandle* handle, const CAddPrimitiveDesc& desc);   // 0x00B32000
-};
-class CEnginePrimitiveRenderer;
 namespace NEngineInternal { extern CEnginePrimitiveRenderer* GPPrimitiveRenderer; }   // 0x01436E80 (the engine's primitive-renderer component; Codex name fix 2026-11-10)
-// The members read here are modelled by the local CEngine_01436e80 view of that object (name debt: the shared
-// engine/CEnginePrimitiveRenderer.h retail branch).
+// LF3 link-first (2026-12-19): the update call spells the shared header's CEnginePrimitiveRenderer::UpdateRepeatedZSprite (was a local
+// CEngine_01436e80::UpdatePrimitive view), and SetupPrimitiveDesc its private PDB spelling with the namespaced CAddPrimitiveDesc.
 inline bool IsInBlock(const char* p, const char* base, unsigned long size)
 {
     return p && p >= base && p < base + size;
@@ -38,7 +37,8 @@ struct CLocalDetailPrimitiveMeshZSpriteBatch {
     char*                  m_pIndexBlock;          // +0x3c
     unsigned char          _pad40[8];
     CEnginePrimitiveHandle m_handle;               // +0x48
-    CAddPrimitiveDesc SetupPrimitiveDesc();        // 0x00BF9FA0
+private:
+    CAddPrimitiveDesc SetupPrimitiveDesc();        // 0x00BF9FA0 ?SetupPrimitiveDesc@CLocalDetailPrimitiveMeshZSpriteBatch@@AAE?AUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@XZ
 };
 
 void CLocalDetailPrimitiveMeshZSpriteBatch::RelocateData(long, void* oldData, void* newData, long size)
@@ -49,5 +49,5 @@ void CLocalDetailPrimitiveMeshZSpriteBatch::RelocateData(long, void* oldData, vo
         Rebase(m_pVertexBlock, oldBase, newBase);
     else if (IsInBlock(m_pIndexBlock, oldBase, size))
         Rebase(m_pIndexBlock, oldBase, newBase);
-    ((CEngine_01436e80*)NEngineInternal::GPPrimitiveRenderer)->UpdatePrimitive(&m_handle, SetupPrimitiveDesc());
+    NEngineInternal::GPPrimitiveRenderer->UpdateRepeatedZSprite(m_handle, SetupPrimitiveDesc());
 }

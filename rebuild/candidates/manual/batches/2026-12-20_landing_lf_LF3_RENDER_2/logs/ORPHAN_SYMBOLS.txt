@@ -1,0 +1,5 @@
+?M@S@@QAEXPAUA@@D@Z	00b9d650
+?Run_00b9d650@Sub@@QAEXXZ	00b9d650
+?Run_00baa780@Sub@@QAEXXZ	00baa780
+?UpdatePrimitive@CEngine_01436e80@@QAEXPAVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@@@Z	00b32000
+?UpdateRepeatedZSprite@CEnginePrimitiveManagerRepeatedZSprites_Methods@@QAEXABVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z	00baa780

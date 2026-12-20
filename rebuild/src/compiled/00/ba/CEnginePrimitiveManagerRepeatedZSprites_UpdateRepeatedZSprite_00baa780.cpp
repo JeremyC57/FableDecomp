@@ -1,3 +1,4 @@
+// Leaf: ?UpdateRepeatedZSprite@CEnginePrimitiveManagerRepeatedZSprites@@QAEXABVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z
 // CEnginePrimitiveManagerRepeatedZSprites::UpdateRepeatedZSprite(const CEnginePrimitiveHandle&, const NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc&) -- copies the add-description (objects, mesh, fade distances, alpha reference, bounds, max scale) into the handle's internal repeated-Z-sprite primitive and sets its engine flags to 0x300
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BAA780, length 147 bytes (+ int3 padding). No callees.
@@ -12,6 +13,9 @@
 // Shape: plain statement-order assignments; the 8-byte fade distance copies as two dword moves, the alpha
 // reference narrows to a byte, the sphere and box are POD records copied through re-based pointers (`lea` of
 // both ends, esi/edi/edx), as implicit struct assignments do in this module.
+// Name (LF3 link-first, 2026-12-19, kit LF3_RENDER_2): the row now defines the Ego_r.pdb + FableWin.pdb public member (guarded opt-in
+//   FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_UPDATEREPEATEDZSPRITE), the tail-jump target of CEnginePrimitiveRenderer::UpdateRepeatedZSprite 0x00B32000; was the CEnginePrimitiveManagerRepeatedZSprites_Methods stand-in.
+#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_UPDATEREPEATEDZSPRITE
 #include "engine/CEnginePrimitiveManagerRepeatedZSprites.h"
 
 #include "engine/C3DVector.h"
@@ -62,12 +66,7 @@ class CEnginePrimitiveHandle { public:
     CEngineInternalPrimitiveRepeatedZSprite* Data;       // +0x04 (CIVCountedPointer object)
 };
 
-struct CEnginePrimitiveManagerRepeatedZSprites_Methods : CEnginePrimitiveManagerRepeatedZSprites {
-    void UpdateRepeatedZSprite(const CEnginePrimitiveHandle& handle,
-                               const NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc& desc);
-};
-
-void CEnginePrimitiveManagerRepeatedZSprites_Methods::UpdateRepeatedZSprite(
+void CEnginePrimitiveManagerRepeatedZSprites::UpdateRepeatedZSprite(
     const CEnginePrimitiveHandle& handle, const NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc& desc)
 {
     CEngineInternalPrimitiveRepeatedZSprite* sprite = handle.Data;

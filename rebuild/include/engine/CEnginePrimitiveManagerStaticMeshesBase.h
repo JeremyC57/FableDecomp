@@ -27,6 +27,12 @@ private:
 public:
     virtual ~CEnginePrimitiveManagerStaticMeshesBase();
 public:
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERSTATICMESHESBASE_UPDATESTATICMESHALPHA
+    // Opt-in (LF3 link-first, 2026-12-19, row 0x00B31FF0 CEnginePrimitiveRenderer::UpdateStaticMeshAlpha): Ego_r.pdb + FableWin.pdb
+    // ?UpdateStaticMeshAlpha@CEnginePrimitiveManagerStaticMeshesBase@@QAEXABVCEnginePrimitiveHandle@@J@Z (public; retail 0x00B9D650, its
+    // tail-jump target). Declaration only: no layout change.
+    void UpdateStaticMeshAlpha(const class CEnginePrimitiveHandle& handle, long alpha);   // 0x00B9D650
+#endif
 #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH
     CEnginePrimitiveHandle AddStaticMesh(const C3DMeshInfo*,const C3DMeshInfo*,const CMatrix3x4&,float,const CEngineFadeDistance&,long,const CRGBColour&,long,float,bool,unsigned long);
 #endif

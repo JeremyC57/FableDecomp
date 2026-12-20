@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00b9d650   MATCH            PASS   UpdateStaticMeshAlpha
+00baa780   WARN SHARED_HEADER_AVAILABLE C3DBoundingSphere (engine/C3DBoundingSphere.h)
+00baa780   WARN SHARED_HEADER_AVAILABLE C3DBoundingBox (engine/C3DBoundingBox.h)
+00baa780   WARN SHARED_HEADER_AVAILABLE CEngineFadeDistance (engine/CEngineFadeDistance.h)
+00baa780   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveRepeatedZSprite (engine/CEngineInternalPrimitiveRepeatedZSprite.h)
+00baa780   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00baa780   MATCH            PASS   UpdateRepeatedZSprite
+00bfa8a0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00bfa8a0   WARN SHARED_HEADER_AVAILABLE CLocalDetailPrimitiveMeshZSpriteBatch (engine/CLocalDetailPrimitiveMeshZSpriteBatch.h)
+00bfa8a0   RELOCATION_MATCH PASS   RelocateData
+
+WINS: 3
+  00b9d650 MATCH CEnginePrimitiveManagerStaticMeshesBase::?UpdateStaticMeshAlpha@CEnginePrimitiveManagerStaticMeshesBase@@QAEXABVCEnginePrimitiveHandle@@J@Z
+  00baa780 MATCH CEnginePrimitiveManagerRepeatedZSprites::?UpdateRepeatedZSprite@CEnginePrimitiveManagerRepeatedZSprites@@QAEXABVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z
+  00bfa8a0 RELOCATION_MATCH CLocalDetailPrimitiveMeshZSpriteBatch::?RelocateData@CLocalDetailPrimitiveMeshZSpriteBatch@@UAEXJPAX0J@Z

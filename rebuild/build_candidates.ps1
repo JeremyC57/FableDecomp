@@ -35769,7 +35769,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b9d650'
-        Module = 'CGameScriptInterface'
+        Module = 'CEnginePrimitiveManagerStaticMeshesBase'
         Source = '00/b9/CGameScriptInterface_SetGuildMasterMessages_00b9d650.cpp'
         TestSource = '00/b9/CGameScriptInterface_SetGuildMasterMessages_00b9d650_test.cpp'
         PassPattern = '00b9d650_TEST PASS'
@@ -76567,21 +76567,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b31fe0'
-        Module = '_global'
+        Module = 'CEnginePrimitiveRenderer'
         Source = '00/b3/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00b31fe0.cpp'
         TestSource = '00/b3/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00b31fe0_test.cpp'
         PassPattern = 'PASS_00b31fe0'
     }
     [pscustomobject]@{
         Address = '00b31ff0'
-        Module = '_global'
+        Module = 'CEnginePrimitiveRenderer'
         Source = '00/b3/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00b31ff0.cpp'
         TestSource = '00/b3/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00b31ff0_test.cpp'
         PassPattern = 'PASS_00b31ff0'
     }
     [pscustomobject]@{
         Address = '00b32000'
-        Module = '_global'
+        Module = 'CEnginePrimitiveRenderer'
         Source = '00/b3/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00b32000.cpp'
         TestSource = '00/b3/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00b32000_test.cpp'
         PassPattern = 'PASS_00b32000'

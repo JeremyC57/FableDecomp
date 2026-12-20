@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00b31ff0   RELOCATION_MATCH PASS   UpdateStaticMeshAlpha
+00b32000   RELOCATION_MATCH PASS   UpdateRepeatedZSprite
+
+WINS: 2
+  00b31ff0 RELOCATION_MATCH CEnginePrimitiveRenderer::?UpdateStaticMeshAlpha@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitiveHandle@@J@Z
+  00b32000 RELOCATION_MATCH CEnginePrimitiveRenderer::?UpdateRepeatedZSprite@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z

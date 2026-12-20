@@ -1,5 +1,12 @@
 #ifndef FABLE_ENGINE_CENGINEPRIMITIVERENDERER_H
 #define FABLE_ENGINE_CENGINEPRIMITIVERENDERER_H
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERER_UPDATEREPEATED
+// Opt-in (LF3 link-first, 2026-12-19, rows 0x00B31FE0 / 0x00B32000 and their callers 0x00BF9CC0 / 0x00BFA8A0): the two primitive
+// descriptions of the Ego_r.pdb / FableWin.pdb update members, in their PDB namespaces (forward declarations only; both branches below).
+class CEnginePrimitiveHandle;
+namespace NEnginePrimitiveManagerRepeatedStaticMeshes { struct CAddMeshDesc; }
+namespace NEnginePrimitiveManagerRepeatedZSprites { struct CAddPrimitiveDesc; }
+#endif
 #ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERER
 // Retail branch (chunk 731, 2026-11-03): RTTI .?AVCEnginePrimitiveRenderer@@ (vtable 0x012A1348) : CEnginePrimitiveRendererSharedData (+0x0), CEngineComponent (+0x268); sizeof 0x350 from
 // CEngine::Initialise 0x00B26360 (`new` of 0x350 bytes before the constructor call). Constructor ??0CEnginePrimitiveRenderer@@QAE@XZ 0x00B33B50 and
@@ -88,6 +95,16 @@ public:
     // (FableWin 0x02DA8F90), the CEngineComponent override (`this` is the +0x268 component, so the shared data reads at negative offsets).
     // Declaration only: no layout change.
     virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams& params);   // 0x00B328C0
+#endif
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERER_UPDATEREPEATED
+    // Opt-in (LF3 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb publics
+    // ?UpdateRepeatedStaticMesh@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z
+    // and ?UpdateRepeatedZSprite@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z
+    // (forwarders to the repeated-mesh / repeated-z-sprite managers). Declarations only: no layout change.
+    void UpdateRepeatedStaticMesh(const CEnginePrimitiveHandle& handle,
+                                  const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc& desc);      // 0x00B31FE0
+    void UpdateRepeatedZSprite(const CEnginePrimitiveHandle& handle,
+                               const NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc& desc);        // 0x00B32000
 #endif
 #ifdef FABLE_RETAIL_LOCAL_DETAIL_RENDER_PASS29
     void UpdateStaticMeshAlpha(const class CEnginePrimitiveHandle&, long);
@@ -307,6 +324,16 @@ class CEnginePrimitiveOcclusionGroupManager;
 #pragma pack(push, 1)
 class CEnginePrimitiveRenderer {
 public:
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERER_UPDATEREPEATED
+    // Opt-in (LF3 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb publics
+    // ?UpdateRepeatedStaticMesh@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z
+    // and ?UpdateRepeatedZSprite@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z
+    // (forwarders to the repeated-mesh / repeated-z-sprite managers). Declarations only: no layout change.
+    void UpdateRepeatedStaticMesh(const CEnginePrimitiveHandle& handle,
+                                  const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc& desc);      // 0x00B31FE0
+    void UpdateRepeatedZSprite(const CEnginePrimitiveHandle& handle,
+                               const NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc& desc);        // 0x00B32000
+#endif
 #ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERER_ADDSTATICMESH
     // Opt-in (wf1 row 0x00BFA920): Ego_r.pdb / FableWin.pdb
     // ?AddStaticMesh@CEnginePrimitiveRenderer@@QAE?AVCEnginePrimitiveHandle@@PBVC3DMeshInfo@@0ABVCMatrix3x4@@MABVCEngineFadeDistance@@JABVCRGBColour@@JM_NK@Z

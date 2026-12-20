@@ -28372,8 +28372,7 @@ _s_CornerOrderNormal	0129b94c	009dca80
 ?IsObjectOffsetsInRange@@YI_NPAPAVC4DVector@@PAXJ@Z	00bfb750	00bf9cc0
 ?SetupPrimitiveDesc@CLocalDetailPrimitiveRepeatedMesh@@QAE?AUCAddMeshDesc@@XZ	00bf9bc0	00bf9cc0
 ?UpdateRepeatedStaticMesh@CLocalDetailRenderer@@QAEXAAVCEnginePrimitiveHandle@@ABUCAddMeshDesc@@@Z	00b31fe0	00bf9cc0
-?SetupPrimitiveDesc@CLocalDetailPrimitiveMeshZSpriteBatch@@QAE?AUCAddPrimitiveDesc@@XZ	00bf9fa0	00bfa8a0
-?UpdatePrimitive@CEngine_01436e80@@QAEXPAVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@@@Z	00b32000	00bfa8a0
+?SetupPrimitiveDesc@CLocalDetailPrimitiveMeshZSpriteBatch@@QAE?AUCAddPrimitiveDesc@@XZ	00bf9fa0	00bfacc0
 ?AddStaticMesh@CEnginePrimitiveRenderer@@QAE?AVCEnginePrimitiveHandle@@PBVC3DMeshInfo@@0ABVCMatrix3x4@@MABVCEngineFadeDistance@@JABVCRGBColour@@JM_NK@Z	00b32f20	00bfa920
 ?AddRepeatedStaticMesh@CLocalDetailRenderer@@QAE?AVCEnginePrimitiveHandle@@ABUCAddMeshDesc@@@Z	00b32f70	00bfaba0
 ?AddRepeatedZSprite@CLocalDetailRenderer@@QAE?AVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@@@Z	00b32ff0	00bfacc0
@@ -43663,8 +43662,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Run_00a6d090@Sub@@QAEXXZ	00a6d090	00a11810
 ?Run_00ae15d0@Sub@@QAEXXZ	00ae15d0	00ac3ae0
 ?Run_00b991d0@Sub@@QAEXXZ	00b991d0	00b31fe0
-?Run_00b9d650@Sub@@QAEXXZ	00b9d650	00b31ff0
-?Run_00baa780@Sub@@QAEXXZ	00baa780	00b32000
 ?Run_00c088d0@Sub@@QAEXXZ	00c088d0	00c14c30
 ?Run_00c19f90@Sub@@QAEXXZ	00c19f90	00c32f30
 ?Run_00c36180@Sub@@QAEXXZ	00c36180	00c36260
@@ -46184,3 +46181,7 @@ __real@40c90fdb	0128f608	00b4ac10
 ??_G?$PKCTRList@VCAmbientChannel@@@@UAEPAXI@Z	00c47800	00c47800
 ??_7?$PKCTRList@VCAmbientTrigger@@@@6B@	012b7e68	00c47600
 ??_7?$PKCTRList@VCAmbientChannel@@@@6B@	012b7ea8	00c47710
+?UpdateStaticMeshAlpha@CEnginePrimitiveManagerStaticMeshesBase@@QAEXABVCEnginePrimitiveHandle@@J@Z	00b9d650	00b31ff0
+?UpdateRepeatedZSprite@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z	00b32000	00b32000
+?UpdateRepeatedZSprite@CEnginePrimitiveManagerRepeatedZSprites@@QAEXABVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z	00baa780	00b32000
+?SetupPrimitiveDesc@CLocalDetailPrimitiveMeshZSpriteBatch@@AAE?AUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@XZ	00bf9fa0	00bfa8a0
