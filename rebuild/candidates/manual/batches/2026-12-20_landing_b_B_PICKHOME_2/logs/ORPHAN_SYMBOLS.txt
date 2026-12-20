@@ -1,0 +1,11 @@
+??0CEngineSubPrimitiveBase@@QAE@PAX@Z	00b98a50
+??1CBufferChunk@@QAE@XZ	009c6020
+?Align@CBankFile_Retail@@QAEKK@Z	009cbb90
+?CombineAdjacentAreas@CHandleBasedMemoryPool@@QAEXAAPAUHeader@@@Z	00a02470
+?CombineAreas@CHandleBasedMemoryPool@@QAEXPAUHeader@@0@Z	00a01e40
+?FindFreeArea@CHandleBasedMemoryPool@@QAEPAUHeader@@J@Z	00a01ed0
+?FreeBuffer@CFileInstaller@@QAEXPAUSInstallBuffer_009c3330@@@Z	009c3330
+?GrowFreeArea@CHandleBasedMemoryPool@@QAE_NAAPAUHeader@@@Z	00a02c00
+?MoveArea@CHandleBasedMemoryPool@@QAEXPAUHeader@@0@Z	00a028f0
+?SetInfo@CBankFileEntryUpdateData@@QAEXABUCArray_char@@@Z	009cc6f0
+?SetPositionAssumeWithinSourceChunk@CDataInputStream_Methods@@QAEXK@Z	00993c10

@@ -1,0 +1,15 @@
+addr       parity           behav  name
+009c3330   RELOCATION_MATCH PASS   FreeBuffer
+009cc6f0   RELOCATION_MATCH PASS   SetInfo
+00a02c00   RELOCATION_MATCH PASS   GrowFreeArea
+00b98a50   RELOCATION_MATCH PASS   CEngineSubPrimitiveBase
+009c6d60   WARN SHARED_HEADER_AVAILABLE CFileInstaller (engine/CFileInstaller.h)
+009c6d60   WARN RELOC_NAME: ?GetNoAllocations@CMemoryAllocator@@QAEKXZ -> 009f1f10 labelled 'CMemoryAllocator::GetAllocationCount'
+009c6d60   RELOCATION_MATCH PASS   __destroy_aux
+
+WINS: 5
+  009c3330 RELOCATION_MATCH CFileInstaller::?FreeBuffer@CFileInstaller@@IAEXPAVCBufferChunk@1@@Z
+  009cc6f0 RELOCATION_MATCH CBankFileEntryUpdateData::?SetInfo@CBankFileEntryUpdateData@@AAEXABV?$CArray@D@@@Z
+  00a02c00 RELOCATION_MATCH CHandleBasedMemoryPool::?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@1@@Z
+  00b98a50 RELOCATION_MATCH CEngineSubPrimitiveBase::??0CEngineSubPrimitiveBase@@QAE@PAVCEngineInternalPrimitiveBase@@@Z
+  009c6d60 RELOCATION_MATCH std::?__destroy_aux@std@@YIXPAVCBufferChunk@CFileInstaller@@0ABU__false_type@1@@Z

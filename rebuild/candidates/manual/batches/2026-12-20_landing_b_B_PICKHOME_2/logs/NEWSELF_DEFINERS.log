@@ -1,0 +1,10 @@
+orphan check: 7 symbols to census (--symbols)
+orphan check: 14024 landed candidate objects
+orphan check: symbol cache 14024 hits, 0 compiled ($S/orphan_cache)
+  ??0CEngineSubPrimitiveBase@@QAE@PAVCEngineInternalPrimitiveBase@@@Z: 25 landed objects define or reference it, 25 not cleared
+  ??1CBufferChunk@CFileInstaller@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ?Align@CBankFile@@QBEKK@Z: 6 landed objects define or reference it, 6 not cleared
+  ?FreeBuffer@CFileInstaller@@IAEXPAVCBufferChunk@1@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetInfo@CBankFileEntryUpdateData@@AAEXABV?$CArray@D@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?SetPositionAssumeWithinSourceChunk@CDataInputStream@@IAEXK@Z: 11 landed objects define or reference it, 11 not cleared

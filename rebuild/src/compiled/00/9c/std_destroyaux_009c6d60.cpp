@@ -1,9 +1,15 @@
 // std::__destroy_aux(CFileInstaller::CBufferChunk* first, CFileInstaller::CBufferChunk* last, const __false_type&) -- run the inlined ~CBufferChunk over [first, last): give each chunk's memory back to the global allocator
+// Inline-budget: /d2inlT114 -- the home 0x009C6020 (~CBufferChunk) compiles under the same flag; without it this TU's pick-any
+//   ~CBufferChunk copy differs from the home's (69 v 98 bytes, the Deallocate expansion), with it the copy is comdat_cmp IDENTICAL and the
+//   leaf still matches (B2 kit B_PICKHOME_2, 2026-12-20; folded into the resend of B_PICKHOME_1).
+// Flags: /d2inlT114
+// Revisit: inline-depth -- byte-exact under a per-row inline-threshold flag retail most likely never set per file; redo flag-free once the
+//   retail mechanism for the Deallocate expansion is found.
 // Inline: the header inlines CMemoryAllocator::Deallocate and Destroy (engine/CMemoryAllocator.h opt-in
 //   FABLE_RETAIL_CMEMORYALLOCATOR_DEALLOCATE) are plain inline; VC7.1 expands both here at its default threshold (NF145 sweep:
 //   MATCH with no inline control; the nf140 FABLE_FORCEINLINE is gone from the header).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009C6D60, length 123 bytes (padded to 128).
-// Leaf: __destroy_aux
+// Leaf: ?__destroy_aux@std@@YIXPAVCBufferChunk@CFileInstaller@@0ABU__false_type@1@@Z
 // Label: the catalog "_Destroy_range<std::allocator<CFileInstaller::CBufferChunk>>" names the element correctly: the
 // stride is 8 = Ego_r.pdb CBufferChunk {Mem +0, Used +4}; as an STLport out-of-line body it is `__destroy_aux(first,
 // last, const __false_type&)` (nine callers in the CFileInstaller code, 0x009C52E7 ...).

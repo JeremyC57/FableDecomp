@@ -1,0 +1,3 @@
+includer	00a01f50	rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_FindLargestFreeArea_00a01f50.cpp	../src/compiled/00/a0/CHandleBasedMemoryPool_PartialDefragment_00a02df0.cpp	rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_PartialDefragment_00a02df0.cpp	carried
+includer	00a02020	rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_TestIfAreaIsGrowable_00a02020.cpp	../src/compiled/00/a0/CHandleBasedMemoryPool_PartialDefragment_00a02df0.cpp	rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_PartialDefragment_00a02df0.cpp	carried
+include_gate: 9 changed path(s), 2 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 18 file(s)

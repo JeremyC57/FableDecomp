@@ -1,0 +1,15 @@
+orphan check: 11 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15620 live self addresses added)
+orphan check: 11 symbols lose their last address
+orphan check: 1025 landed candidate objects
+orphan check: symbol cache 1015 hits, 10 compiled ($S/orphan_cache)
+  ??0CEngineSubPrimitiveBase@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CBufferChunk@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Align@CBankFile_Retail@@QAEKK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CombineAdjacentAreas@CHandleBasedMemoryPool@@QAEXAAPAUHeader@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CombineAreas@CHandleBasedMemoryPool@@QAEXPAUHeader@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindFreeArea@CHandleBasedMemoryPool@@QAEPAUHeader@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FreeBuffer@CFileInstaller@@QAEXPAUSInstallBuffer_009c3330@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GrowFreeArea@CHandleBasedMemoryPool@@QAE_NAAPAUHeader@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MoveArea@CHandleBasedMemoryPool@@QAEXPAUHeader@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetInfo@CBankFileEntryUpdateData@@QAEXABUCArray_char@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPositionAssumeWithinSourceChunk@CDataInputStream_Methods@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared

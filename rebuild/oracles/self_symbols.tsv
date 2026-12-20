@@ -17056,7 +17056,7 @@ address	symbol	status	leaf_given
 00993ba0	?NeedsBufferedRead@CDataInputStream@@EAE_NJ@Z	MATCH	?NeedsBufferedRead@CDataInputStream@@EAE_NJ@Z
 00993bb0	?InternalReadUnbuffered@CDataInputStream@@EAEXPAEJ@Z	MATCH	?InternalReadUnbuffered@CDataInputStream@@EAEXPAEJ@Z
 00993bc0	?SetPosition@CDataInputStream@@UAEXK@Z	MATCH	?SetPosition@CDataInputStream@@UAEXK@Z
-00993c10	?SetPositionAssumeWithinSourceChunk@CDataInputStream_Methods@@QAEXK@Z	MATCH	SetPositionAssumeWithinSourceChunk
+00993c10	?SetPositionAssumeWithinSourceChunk@CDataInputStream@@IAEXK@Z	MATCH	?SetPositionAssumeWithinSourceChunk@CDataInputStream@@IAEXK@Z
 00993e30	?WriteEBOOL@CDataOutputStream@@QAEX_N@Z	MATCH	WriteEBOOL
 00993e50	?WriteUBYTE@CDataOutputStream@@QAEXE@Z	MATCH	?WriteUBYTE@CDataOutputStream@@QAEXE@Z
 00993f00	?WriteNullTerminatedWString@CDataOutputStream@@QAEXABVCWideString@@@Z	RELOCATION_MATCH	WriteNullTerminatedWString
@@ -17516,7 +17516,7 @@ address	symbol	status	leaf_given
 009c3250	?Unpause@CFileInstaller@@QAEXXZ	RELOCATION_MATCH	Unpause
 009c32b0	?IsComplete@CFileInstaller@@QBE_NXZ	MATCH	?IsComplete@CFileInstaller@@QBE_NXZ
 009c32c0	?GetPercentComplete@CFileInstaller@@QAEMXZ	RELOCATION_MATCH	GetPercentComplete
-009c3330	?FreeBuffer@CFileInstaller@@QAEXPAUSInstallBuffer_009c3330@@@Z	RELOCATION_MATCH	FreeBuffer
+009c3330	?FreeBuffer@CFileInstaller@@IAEXPAVCBufferChunk@1@@Z	RELOCATION_MATCH	?FreeBuffer@CFileInstaller@@IAEXPAVCBufferChunk@1@@Z
 009c3510	?OnReadFinished@CActiveFile@CFileInstaller@@QAEXXZ	RELOCATION_MATCH	?OnReadFinished@CActiveFile@CFileInstaller@@QAEXXZ
 009c3a60	?AllocateBuffer@CFileInstaller@@QAEPAUCBufferChunk@@_N@Z	MATCH	AllocateBuffer
 009c3ae0	?ProcessActiveFileForRead@CFileInstaller@@IAEXAAVCActiveFile@1@@Z	RELOCATION_MATCH	?ProcessActiveFileForRead@CFileInstaller@@IAEXAAVCActiveFile@1@@Z
@@ -17526,7 +17526,7 @@ address	symbol	status	leaf_given
 009c5310	?InitBuffers@CFileInstaller@@IAEXKK@Z	RELOCATION_MATCH	?InitBuffers@CFileInstaller@@IAEXKK@Z
 009c53a0	?ProcessReads@CFileInstaller@@IAEXXZ	RELOCATION_MATCH	?ProcessReads@CFileInstaller@@IAEXXZ
 009c5650	?SetBuffers@CFileInstaller@@QAEXPAXJ@Z	RELOCATION_MATCH	SetBuffers
-009c6020	??1CBufferChunk@@QAE@XZ	RELOCATION_MATCH	??1CBufferChunk
+009c6020	??1CBufferChunk@CFileInstaller@@QAE@XZ	RELOCATION_MATCH	??1CBufferChunk@CFileInstaller@@QAE@XZ
 009c6710	??0list_T_0xc_009c6710@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0xc_009c6710@std@@
 009c6730	??1?$list@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$list@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QAE@XZ
 009c67b0	?ListSentinel_Ctor_szc_009c67b0@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	ListSentinel_Ctor_szc_009c67b0
@@ -17538,7 +17538,7 @@ address	symbol	status	leaf_given
 009c6af0	?push_back@?$list@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QAEXABVCPendingWrite@CFileInstaller@@@Z	RELOCATION_MATCH	?push_back@?$list@VCPendingWrite@CFileInstaller@@
 009c6b60	?ListSentinel_Ctor_szc_009c6b60@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	ListSentinel_Ctor_szc_009c6b60
 009c6cc0	?clear@?$_List_base@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@V?$allocator@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@std@@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_List_base@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@V?$allocator@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@std@@@std@@QAEXXZ
-009c6d60	?__destroy_aux@std@@YIXPAVCBufferChunk@CFileInstaller@@0ABU__false_type@1@@Z	RELOCATION_MATCH	__destroy_aux
+009c6d60	?__destroy_aux@std@@YIXPAVCBufferChunk@CFileInstaller@@0ABU__false_type@1@@Z	RELOCATION_MATCH	?__destroy_aux@std@@YIXPAVCBufferChunk@CFileInstaller@@0ABU__false_type@1@@Z
 009c6e50	?remove@?$list@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@V?$allocator@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@std@@@std@@QAEXABV?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@Z	RELOCATION_MATCH	?remove@?$list@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@
 009c6ec0	??1list_T_009c6ec0@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_009c6ec0@std@@
 009c6f70	??0?$list@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QAE@ABV01@@Z	RELOCATION_MATCH	??0?$list@
@@ -17587,7 +17587,7 @@ address	symbol	status	leaf_given
 009cb910	?AddCombinationBlend@C3DAnimationBlendState@@QAEPAV1@PAVC3DAnimationStateAlpha@@@Z	RELOCATION_MATCH	AddCombinationBlend
 009cba70	?AdjustUpdateEntries@CBankFile@@MAEKXZ	MATCH	?AdjustUpdateEntries@CBankFile@@MAEKXZ
 009cbb80	?GetAlignment@CBankFile@@QBEKXZ	MATCH	?GetAlignment@CBankFile@@QBEKXZ
-009cbb90	?Align@CBankFile_Retail@@QAEKK@Z	MATCH	Align
+009cbb90	?Align@CBankFile@@QBEKK@Z	MATCH	?Align@CBankFile@@QBEKK@Z
 009cbbf0	?NotifyBankSize@CBankFile@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z	MATCH	?NotifyBankSize@CBankFile@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z
 009cbc00	?NotifyBankOpened@CBankFile@@MAEXXZ	MATCH	?NotifyBankOpened@CBankFile@@MAEXXZ
 009cbc10	?NotifyEntryUpdated@CBankFile@@MAEXKKABV?$CArray@D@@@Z	MATCH	?NotifyEntryUpdated@CBankFile@@MAEXKKABV?$CArray@D@@@Z
@@ -17611,7 +17611,7 @@ address	symbol	status	leaf_given
 009cc4c0	?GetUnusedSpace@CBankFile_Retail@@QAEKXZ	RELOCATION_MATCH	GetUnusedSpace
 009cc530	?CreateSymbolMap@CBankFile@@QBEXAAVCSymbolMap@@_N@Z	RELOCATION_MATCH	CreateSymbolMap
 009cc640	??RCompareDataOffset@@QAE_NKK@Z	RELOCATION_MATCH	??RCompareDataOffset
-009cc6f0	?SetInfo@CBankFileEntryUpdateData@@QAEXABUCArray_char@@@Z	RELOCATION_MATCH	SetInfo
+009cc6f0	?SetInfo@CBankFileEntryUpdateData@@AAEXABV?$CArray@D@@@Z	RELOCATION_MATCH	?SetInfo@CBankFileEntryUpdateData@@AAEXABV?$CArray@D@@@Z
 009cc750	?Equals@CBankFileEntryUpdateData@@ABE_NABV?$CArray@VCCharString@@@@V?$CCountedPointer@VCBankStateBlock@@@@@Z	RELOCATION_MATCH	?Equals@CBankFileEntryUpdateData@@ABE_NABV?$CArray@VCCharString@@@@V?$CCountedPointer@VCBankStateBlock@@@@@Z
 009cc840	?SetFilenames@CBankFileEntryUpdateData@@AAEXABV?$CArray@VCCharString@@@@@Z	RELOCATION_MATCH	?SetFilenames@CBankFileEntryUpdateData@@AAEXABV?$CArray@VCCharString@@@@@Z
 009cc9f0	?PrepareDataForInclusion@CBankFile@@QAEXJABU?$CSourcePointer@VCCharString@@@@JV?$CCountedPointer@UCBankEntryInfo@@@@PAUCDataWriter@@J@Z	RELOCATION_MATCH	?PrepareDataForInclusion@CBankFile
@@ -18197,7 +18197,7 @@ address	symbol	status	leaf_given
 00a028f0	?MoveArea@CHandleBasedMemoryPool@@QAEXPAUCHeader@@0@Z	RELOCATION_MATCH	MoveArea
 00a02ad0	?ValidateResources@CHandleBasedMemoryPool@@QAEXXZ	MATCH	ValidateResources
 00a02b30	?Free@CHandleBasedMemoryPool@@QAEXJ@Z	RELOCATION_MATCH	Free
-00a02c00	?GrowFreeArea@CHandleBasedMemoryPool@@QAE_NAAPAUHeader@@@Z	RELOCATION_MATCH	GrowFreeArea
+00a02c00	?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@1@@Z	RELOCATION_MATCH	?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@1@@Z
 00a02d20	??0CHandleBasedMemoryPool@@QAE@XZ	RELOCATION_MATCH	??0CHandleBasedMemoryPool
 00a03040	?InternalAllocateHandle@CHandleBasedMemoryPool@@AAEJXZ	RELOCATION_MATCH	?InternalAllocateHandle@CHandleBasedMemoryPool@@AAEJXZ
 00a030d0	?InternalAllocate@CHandleBasedMemoryPool@@AAE_NPAJK@Z	RELOCATION_MATCH	?InternalAllocate@CHandleBasedMemoryPool@@AAE_NPAJK@Z
@@ -21296,7 +21296,7 @@ address	symbol	status	leaf_given
 00b98800	??1CRetailTree_erase00b98350@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase00b98350@
 00b98890	??1CRetailTree_erase00b98350@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase00b98350@
 00b98a10	??_GCEngineScene@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEngineScene@@UAEPAXI@Z
-00b98a50	??0CEngineSubPrimitiveBase@@QAE@PAX@Z	RELOCATION_MATCH	??0CEngineSubPrimitiveBase@
+00b98a50	??0CEngineSubPrimitiveBase@@QAE@PAVCEngineInternalPrimitiveBase@@@Z	RELOCATION_MATCH	??0CEngineSubPrimitiveBase@@QAE@PAVCEngineInternalPrimitiveBase@@@Z
 00b98bc0	??0CEngineSubPrimitiveRepeatedStaticMesh@@QAE@PAVCEngineInternalPrimitiveRepeatedStaticMesh@@PAVC3DPrimitive2@@W4ERenderMode@@@Z	RELOCATION_MATCH	??0CEngineSubPrimitiveRepeatedStaticMesh@@QAE@PAVCEngineInternalPrimitiveRepeatedStaticMesh@@PAVC3DPrimitive2@@W4ERenderMode@@@Z
 00b98d70	?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveRepeatedStaticMesh@@UAE_NAAVC3DBoundingBox@@@Z	RELOCATION_MATCH	?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveRepeatedStaticMesh@@UAE_NAAVC3DBoundingBox@@@Z
 00b98da0	?GetFadeDistance@CEngineInternalPrimitiveRepeatedStaticMesh@@UBE?AVCEngineFadeDistance@@XZ	RELOCATION_MATCH	?GetFadeDistance@CEngineInternalPrimitiveRepeatedStaticMesh@@UBE?AVCEngineFadeDistance@@XZ

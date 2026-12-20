@@ -1,0 +1,7 @@
+??0CEngineSubPrimitiveBase@@QAE@PAVCEngineInternalPrimitiveBase@@@Z
+??1CBufferChunk@CFileInstaller@@QAE@XZ
+?Align@CBankFile@@QBEKK@Z
+?FreeBuffer@CFileInstaller@@IAEXPAVCBufferChunk@1@@Z
+?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@1@@Z
+?SetInfo@CBankFileEntryUpdateData@@AAEXABV?$CArray@D@@@Z
+?SetPositionAssumeWithinSourceChunk@CDataInputStream@@IAEXK@Z

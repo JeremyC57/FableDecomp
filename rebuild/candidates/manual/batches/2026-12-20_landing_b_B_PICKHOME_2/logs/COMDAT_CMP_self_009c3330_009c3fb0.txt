@@ -1,0 +1,7 @@
+selection	2	2	same
+size	69	69	same
+value	0	0	same
+bytes	836c26019dc7b43c77175ad4b8f6ab9ee703a7dc	836c26019dc7b43c77175ad4b8f6ab9ee703a7dc	same
+relocs	1	1	same
+  reloc	+1e	type 6	__imp__SetEvent@4
+IDENTICAL

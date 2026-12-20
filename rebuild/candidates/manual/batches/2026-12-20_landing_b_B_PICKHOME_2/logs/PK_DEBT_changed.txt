@@ -1,0 +1,4 @@
+00b98a50 no-home debt copy changed: ??_GCEngineSubPrimitiveBase@@UAEPAXI@Z
+009c6d60 no-home debt copy changed: ??$_Destroy@VCBufferChunk@CFileInstaller@@@std@@YAXPAVCBufferChunk@CFileInstaller@@@Z
+009c6d60 no-home debt copy changed: ??_GCBufferChunk@CFileInstaller@@QAEPAXI@Z
+009c6d60 no-home debt copy changed: ?Deallocate@CMemoryAllocator@@SIXPAX@Z

@@ -1,0 +1,5 @@
+??_ECBufferChunk@CFileInstaller@@QAEPAXI@Z
+??_GCMemoryAllocator@@IAEPAXI@Z
+?Deallocate@CMemoryAllocator@@SIXPAX@Z
+?Destroy@?$CEmitBufferChunkDtor@$0A@@?A0x4939c8c2@@SAXPAVCBufferChunk@CFileInstaller@@@Z
+?Destroy@CMemoryAllocator@@KIXXZ

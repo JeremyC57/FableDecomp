@@ -1,0 +1,17 @@
+selection	2	2	same
+size	98	98	same
+value	0	0	same
+bytes	5711774df209d38d6cea200243a74bdfb626aa40	5711774df209d38d6cea200243a74bdfb626aa40	same
+relocs	11	11	same
+  reloc	+8	type 20	?EnterSynchronisation@CMemoryAllocator@@KIXXZ
+  reloc	+12	type 6	?PMemoryAllocator@CMemoryAllocator@@1PAV1@A
+  reloc	+1c	type 20	?InternalDeallocate@CMemoryAllocator@@IAEXPAX@Z
+  reloc	+21	type 6	?DestroyWhenEmpty@CMemoryAllocator@@1_NA
+  reloc	+2b	type 6	?PMemoryAllocator@CMemoryAllocator@@1PAV1@A
+  reloc	+30	type 20	?GetNoAllocations@CMemoryAllocator@@QAEKXZ
+  reloc	+3a	type 6	?PMemoryAllocator@CMemoryAllocator@@1PAV1@A
+  reloc	+45	type 20	??1CMemoryAllocator@@IAE@XZ
+  reloc	+4c	type 20	??3CMemoryAllocator@@KIXPAX@Z
+  reloc	+52	type 6	?PMemoryAllocator@CMemoryAllocator@@1PAV1@A
+  reloc	+5c	type 20	?LeaveSynchronisation@CMemoryAllocator@@KIXXZ
+IDENTICAL

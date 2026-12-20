@@ -1,0 +1,14 @@
+00993c10	?Get@?$CAddressOfSetPositionAssumeWithinSourceChunk@$1?SetPositionAssumeWithinSourceChunk@CDataInputStream@@IAEXK@Z@?A0xe2b8bec3@@SAP8CDataInputStream@@AEXK@ZXZ	listed: unbooked, unreached
+009c3330	?Get@?$CAddressOfFreeBuffer@$1?FreeBuffer@CFileInstaller@@IAEXPAVCBufferChunk@2@@Z@?A0x325e2a28@@SAP8CFileInstaller@@AEXPAVCBufferChunk@3@@ZXZ	listed: unbooked, unreached
+009c6020	??_ECBufferChunk@CFileInstaller@@QAEPAXI@Z	listed: unbooked, unreached
+009c6020	?Destroy@?$CEmitBufferChunkDtor@$0A@@?A0x4939c8c2@@SAXPAVCBufferChunk@CFileInstaller@@@Z	listed: unbooked, unreached
+009cbb90	?Get@?$CAddressOfAlign@$1?Align@CBankFile@@QBEKK@Z@?A0x28f5c474@@SAP8CBankFile@@BEKK@ZXZ	listed: unbooked, unreached
+009cc6f0	?Get@?$CAddressOfSetInfo@$1?SetInfo@CBankFileEntryUpdateData@@AAEXABV?$CArray@D@@@Z@?A0xab8176ac@@SAP8CBankFileEntryUpdateData@@AEXABV?$CArray@D@@@ZXZ	listed: unbooked, unreached
+009cc6f0	?GetAsCArray@?$CArray@D@@QBEPBDXZ	listed: unbooked, unreached
+009cc6f0	?size@?$vector@DV?$allocator@D@std@@@std@@QBEIXZ	listed: unbooked, unreached
+00a02c00	?Get@?$CAddressOfGrowFreeArea@$1?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@2@@Z@?A0x2659a70a@@SAP8CHandleBasedMemoryPool@@AE_NAAPAVCHeader@3@@ZXZ	listed: unbooked, unreached
+00b98a50	?Construct@?$CEmitSubPrimitiveBaseCtor@$0A@@?A0x6d52ff06@@SAXPAXPAVCEngineInternalPrimitiveBase@@@Z	listed: unbooked, unreached
+00b98a50	??_GCEngineSubPrimitiveBase@@UAEPAXI@Z	booked addr EQ (00b9c110, reached)
+009c6d60	??$_Destroy@VCBufferChunk@CFileInstaller@@@std@@YAXPAVCBufferChunk@CFileInstaller@@@Z	listed: unbooked, unreached
+009c6d60	??_GCBufferChunk@CFileInstaller@@QAEPAXI@Z	listed: unbooked, unreached
+009c6d60	?Deallocate@CMemoryAllocator@@SIXPAX@Z	listed: unbooked, unreached

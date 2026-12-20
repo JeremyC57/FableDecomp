@@ -1,0 +1,3 @@
+# leaf ?SetInfo@CBankFileEntryUpdateData@@QAEXABUCArray_char@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetCount@CArray_char@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?GetData@CArray_char@@QBEPBDXZ

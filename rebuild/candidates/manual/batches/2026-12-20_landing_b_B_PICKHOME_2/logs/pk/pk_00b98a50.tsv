@@ -1,0 +1,4 @@
+# leaf ??0CEngineSubPrimitiveBase@@QAE@PAVCEngineInternalPrimitiveBase@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?Construct@?$CEmitSubPrimitiveBaseCtor@$0A@@?A0x6d52ff06@@SAXPAXPAVCEngineInternalPrimitiveBase@@@Z
+NOHOME_EQ	NOHOME_EQ	00b9c110	nohome	pickany	28	28	n	y	??_GCEngineSubPrimitiveBase@@UAEPAXI@Z

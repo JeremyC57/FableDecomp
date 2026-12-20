@@ -3580,10 +3580,6 @@ _atexit	004012bc	009f0240
 ?InsertFreeArea@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@@Z	00a01da0	00a01e40
 __imp__TryEnterCriticalSection@4	0143fd30	00a02140
 ?CombineAreas@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@0@Z	00a01e40	00a02470
-?CombineAdjacentAreas@CHandleBasedMemoryPool@@QAEXAAPAUHeader@@@Z	00a02470	00a02c00
-?CombineAreas@CHandleBasedMemoryPool@@QAEXPAUHeader@@0@Z	00a01e40	00a02c00
-?FindFreeArea@CHandleBasedMemoryPool@@QAEPAUHeader@@J@Z	00a01ed0	00a02c00
-?MoveArea@CHandleBasedMemoryPool@@QAEXPAUHeader@@0@Z	00a028f0	00a02c00
 ??_7CHandleBasedMemoryPool@@6B@	0129c964	00a02d20
 ?InsertGrow@CHandleArray_Retail@@QAEXPAPAUCHandleInfo_Retail@@ABQAU2@ABUSScalarTag@@K_N@Z	00a03900	00a03040
 ?Free@CHandleBasedMemoryPool@@QAEXJ@Z	00a02b30	00a032f0
@@ -46335,3 +46331,7 @@ __real@40c90fdb	0128f608	00b4ac10
 ?resize@?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QAEXIABVCParticleAttachmentInfo@NParticleAttachment@@@Z	004e9f47	004e9f20
 ?Transfer@CBoastingPodiumDef@@UAEXAAVCPersistContext@@@Z	004de772	004de772
 ?Transfer@CWaspQueenBattleDef@@UAEXAAVCPersistContext@@@Z	004e39a2	004e39a2
+?CombineAreas@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z	00a01e40	00a02c00
+?FindFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@J@Z	00a01ed0	00a02c00
+?MoveArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z	00a028f0	00a02c00
+?CombineAdjacentAreas@CHandleBasedMemoryPool@@AAEXAAPAVCHeader@1@@Z	00a02470	00a02c00

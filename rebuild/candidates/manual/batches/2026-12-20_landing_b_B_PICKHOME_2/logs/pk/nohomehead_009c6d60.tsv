@@ -1,0 +1,5 @@
+??$_Destroy@VCBufferChunk@CFileInstaller@@@std@@YAXPAVCBufferChunk@CFileInstaller@@@Z
+??_GCBufferChunk@CFileInstaller@@QAEPAXI@Z
+??_GCMemoryAllocator@@IAEPAXI@Z
+?Deallocate@CMemoryAllocator@@SIXPAX@Z
+?Destroy@CMemoryAllocator@@KIXXZ

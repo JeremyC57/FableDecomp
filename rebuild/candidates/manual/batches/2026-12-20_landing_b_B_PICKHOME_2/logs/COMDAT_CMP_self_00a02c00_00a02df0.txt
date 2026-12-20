@@ -1,0 +1,14 @@
+selection	2	2	same
+size	285	285	same
+value	0	0	same
+bytes	c37e41d90c262186b7640b16e6844e66468df5bf	c37e41d90c262186b7640b16e6844e66468df5bf	same
+relocs	8	8	same
+  reloc	+22	type 20	?CombineAreas@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z
+  reloc	+55	type 20	?FindFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@J@Z
+  reloc	+70	type 20	?MoveArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z
+  reloc	+7c	type 20	?CombineAdjacentAreas@CHandleBasedMemoryPool@@AAEXAAPAVCHeader@1@@Z
+  reloc	+a7	type 20	?CombineAreas@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z
+  reloc	+dc	type 20	?FindFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@J@Z
+  reloc	+f7	type 20	?MoveArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z
+  reloc	+103	type 20	?CombineAdjacentAreas@CHandleBasedMemoryPool@@AAEXAAPAVCHeader@1@@Z
+IDENTICAL

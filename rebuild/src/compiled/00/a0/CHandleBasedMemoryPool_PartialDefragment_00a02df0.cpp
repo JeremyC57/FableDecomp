@@ -65,7 +65,8 @@ bool CHandleBasedMemoryPool::TestIfAreaIsGrowable(CHeader* area, long size)
     return false;
 }
 
-bool CHandleBasedMemoryPool::GrowFreeArea(CHeader*& area)
+// inline: the one out-of-line copy is row 0x00A02C00's (B2 link-first home change); the text stays here, above the body, as retail's TU order.
+inline bool CHandleBasedMemoryPool::GrowFreeArea(CHeader*& area)
 {
     CHeader* next = area->NextContiguous;
     if (next) {

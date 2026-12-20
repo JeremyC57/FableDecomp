@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00993c10   MATCH            PASS   SetPositionAssumeWithinSourceChunk
+009c6020   WARN RELOC_NAME: ?GetNoAllocations@CMemoryAllocator@@QAEKXZ -> 009f1f10 labelled 'CMemoryAllocator::GetAllocationCount'
+009c6020   RELOCATION_MATCH PASS   ~CBufferChunk
+009cbb90   MATCH            PASS   Align
+00a02df0   RELOCATION_MATCH PASS   PartialDefragment
+00a01f50   MATCH            PASS   FindLargestFreeArea
+00a02020   MATCH            PASS   TestIfAreaIsGrowable
+
+WINS: 6
+  00993c10 MATCH CDataInputStream::?SetPositionAssumeWithinSourceChunk@CDataInputStream@@IAEXK@Z
+  009c6020 RELOCATION_MATCH CBufferChunk::??1CBufferChunk@CFileInstaller@@QAE@XZ
+  009cbb90 MATCH CBankFile::?Align@CBankFile@@QBEKK@Z
+  00a02df0 RELOCATION_MATCH CHandleBasedMemoryPool::?PartialDefragment@CHandleBasedMemoryPool@@QAE_NJ@Z
+  00a01f50 MATCH CHandleBasedMemoryPool::?FindLargestFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@XZ
+  00a02020 MATCH CHandleBasedMemoryPool::?TestIfAreaIsGrowable@CHandleBasedMemoryPool@@AAE_NPAVCHeader@1@J@Z

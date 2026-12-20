@@ -1,41 +1,31 @@
-// CBufferChunk::~CBufferChunk() -- release the chunk's memory block back to the global allocator (the inlined GFFreeFromGlobalAllocator), tearing the allocator down when it is flagged to die once empty
-// Leaf: ??1CBufferChunk
+// 009c6020 CFileInstaller::CBufferChunk::~CBufferChunk
+// Leaf: ??1CBufferChunk@CFileInstaller@@QAE@XZ
 // Flags: /d2inlT114
-// Inline-budget: /d2inlT114 (EXTRA_RULES 2026-11-08 preference 2; replaces the nf140 FABLE_FORCEINLINE in the header) -- retail
-//   expands the header inlines CMemoryAllocator::Deallocate and Destroy (engine/CMemoryAllocator.h opt-in
-//   FABLE_RETAIL_CMEMORYALLOCATOR_DEALLOCATE, plain inline) here; at the default threshold both stay calls (DIFFER 69v98).
-//   Sweep NF145: T74..T113 all DIFFER, T114 is the smallest match (T114..T2000 match on 0x00BD9B90; /d2inlS85 also matches there).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009C6020, length 98 bytes.
-// Callees: CMemoryAllocator::EnterSynchronisation @ 0x009F2000 / CMemoryAllocator::LeaveSynchronisation @ 0x009F2010 (the tail jump),
-// CMemoryAllocator::InternalDeallocate(void*) @ 0x009F2920, CMemoryAllocator::GetAllocationCount() @ 0x009F1F10,
-// CMemoryAllocator::~CMemoryAllocator @ 0x009F2310, the class's `__fastcall` operator delete @ 0x009F1F90.
-// Globals: the allocator @ 0x013CAA90, the destroy-when-empty flag @ 0x013CAA94.
-// Layout = Ego_r.pdb CBufferChunk (8 bytes): Mem +0, Used +4, IsInput +5.
-// Shape: `if (Mem) CMemoryAllocator::Deallocate(Mem);` with the landed free function (0x009A4350) inlined: Mem is read
-// once into esi, the early `pop esi ; ret` is the outer null test, the inlined body re-tests the block after taking
-// the lock, `delete` of the global is the null-tested destructor + class operator delete pair, and the lock release is
-// the tail jump.
+// Inline-budget: /d2inlT114 (kept from the landed row; EXTRA_RULES 2026-11-08 preference 2): retail expands the header inlines
+//   CMemoryAllocator::Deallocate and Destroy here; at the default threshold both stay calls (DIFFER 69v98).
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009C6020; Ego_r.pdb ??1CBufferChunk@CFileInstaller@@QAE@XZ (CFileInstaller::CBufferChunk,
+// 8 bytes: Mem +0, Used +4, IsInput +5; engine/CFileInstaller.h). Callee: CMemoryAllocator::Deallocate (inline: the allocator's
+// synchronised free) when Mem is set.
+// Row 0x009C6D60 (std::__destroy_aux) expands the same inline destructor and emits it as a pick-any copy; this row emits retail's
+// out-of-line copy (rule-3 home change form (a): inline here, emitted through the scaffolding below; a destructor has no address, so the
+// helper's array delete passes it by address).
 #include "fable_compiler.h"
-// NF140 (q4197 / q4198): the allocation is the inline public static CMemoryAllocator::Allocate(size, flags) of engine/CMemoryAllocator.h
-// (Ego_r.pdb / FableWin.pdb ?Allocate@CMemoryAllocator@@SIPAXKK@Z, inline in release): ?Create@CMemoryAllocator@@KIXXZ 0x009F2870, the protected
-// statics ?EnterSynchronisation@CMemoryAllocator@@KIXXZ 0x009F2000 / ?LeaveSynchronisation@CMemoryAllocator@@KIXXZ 0x009F2010 (both PDBs),
-// PMemoryAllocator 0x013CAA90 and InternalAllocate 0x009F2A40, as the landed 0x009A3640 binds them.
-// NF140 (q4197 / q4198): the frees are the inline public static CMemoryAllocator::Deallocate(block) (FableWin.pdb ?Deallocate@CMemoryAllocator@@SIXPAX@Z,
-// out of line at 0x009A4350; engine/CMemoryAllocator.h opt-in FABLE_RETAIL_CMEMORYALLOCATOR_DEALLOCATE, the body of the landed 0x009F2B20).
 #define FABLE_RETAIL_CMEMORYALLOCATOR_DEALLOCATE
 #include "engine/CMemoryAllocator.h"
-
-
-class CBufferChunk {
-public:
-    unsigned char* Mem;                       // +0x00
-    bool           Used;                      // +0x04
-    bool           IsInput;                   // +0x05
-    ~CBufferChunk();
-};
-
-CBufferChunk::~CBufferChunk()
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCOMPRESSORZLIB
+#define FABLE_RETAIL_CACOMPRESSOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_LIST
+#include <string.h>
+#include "engine/CFileInstaller.h"
+inline CFileInstaller::CBufferChunk::~CBufferChunk()
 {
     if (Mem)
         CMemoryAllocator::Deallocate(Mem);
+}
+namespace {   // Fidelity: scaffolding, not retail (emits the inline destructor as this row's COMDAT: array delete takes its address)
+template<int N> struct CEmitBufferChunkDtor { static void Destroy(CFileInstaller::CBufferChunk* p) { delete[] p; } };
+template struct CEmitBufferChunkDtor<0>;
 }

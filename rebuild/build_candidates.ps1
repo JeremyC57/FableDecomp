@@ -284637,6 +284637,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/9c/std_destroyaux_009c6d60.cpp'
         TestSource = '00/9c/std_destroyaux_009c6d60_test.cpp'
+        CompilerFlags = '/d2inlT114'
         PassPattern = '009c6d60_TEST PASS'
     }
     [pscustomobject]@{

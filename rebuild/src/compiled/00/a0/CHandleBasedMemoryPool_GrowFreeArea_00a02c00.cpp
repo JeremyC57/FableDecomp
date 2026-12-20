@@ -1,32 +1,59 @@
-// CHandleBasedMemoryPool::GrowFreeArea(CHeader*&) PDB00B6DB90. Leaf: GrowFreeArea
-#define CHandleBasedMemoryPool CHandleBasedMemoryPoolDonor
+// 00a02c00 CHandleBasedMemoryPool::GrowFreeArea
+// Leaf: ?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@1@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A02C00, 285 bytes; Ego_r.pdb 0x00B6DB90 ?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@1@@Z
+// (private). Callees: CombineAreas 0x00A01E40, FindFreeArea, MoveArea, CombineAdjacentAreas 0x00A02470, the CanMoveResource virtual.
+// Tries to grow `area` into its next contiguous neighbour (merge a free one; move a movable resource out of the way), then into the
+// previous one; members are Ego_r's CHeader (engine/CHandleBasedMemoryPool.h, FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_DEFRAG).
+// Row 0x00A02DF0 (PartialDefragment) defines the same text above its body (retail's same-TU order), now inline; this row emits retail's
+// out-of-line copy through the scaffolding helper (rule-3 home change form (a), private member: explicit-instantiation address-of form).
+#define FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_DEFRAG
 #include "engine/CHandleBasedMemoryPool.h"
-#undef CHandleBasedMemoryPool
-struct BaseClass {BaseClass();virtual ~BaseClass();}; // genuine99A2D0/99A2E0
-struct BaseNonCopyable:BaseClass {BaseNonCopyable();virtual ~BaseNonCopyable();}; // genuine99A2F0/99A300
-struct Header {Header();void*Resource;long Handle,Size;short Padding;unsigned char Status,Locked;Header**RefAvailable;Header*NextAvailable,*PrevContiguous,*NextContiguous;}; //PDBB6CBD0, native32 no repository header
-class CHandleBasedMemoryPool:public BaseNonCopyable { public:
- CHandleBasedMemoryPool();virtual ~CHandleBasedMemoryPool();
- virtual void MoveResource(void*,long,void*,void*,unsigned long);
- virtual bool CanMoveResource(void*,long);
- virtual void ValidateResource(void*);
- void CombineAreas(Header*,Header*);Header*FindFreeArea(long);void MoveArea(Header*,Header*);void CombineAdjacentAreas(Header*&);
- bool GrowFreeArea(Header*&);
-};
-// NativeVT129C964 4 genuine slots A03AA0/A02120/A03A40/A03A50; RTTI1356A1C hierarchy HandlePool->BaseNonCopyable->BaseClass.
-// ConstructorB6DF10. CanMoveResource fablewinPDB319A010 bool(void*,long), nonconst.
-// CombineAreas A01E40/PDBB6CCD0, FindFreeArea A01ED0/B6CDA0, MoveArea A028F0/B6D830, CombineAdjacentAreas A02470/B6D3A0, all void except Find.
-bool CHandleBasedMemoryPool::GrowFreeArea(Header*&area){
- Header*next=area->NextContiguous;
- if(next){Header*combined=next;if(next->RefAvailable){CombineAreas(area,next);return true;}
- if(!next->Locked&&CanMoveResource(next->Resource,next->Handle)){
- area->Locked=1;Header*free=FindFreeArea(next->Size);area->Locked=0;
- if(free&&free!=next&&free!=area){MoveArea(next,free);CombineAdjacentAreas(combined);area=combined;return true;}
- }}
- next=area->PrevContiguous;
- if(next){Header*combined=next;if(next->RefAvailable){CombineAreas(next,area);area=next;return true;}
- if(!next->Locked&&CanMoveResource(next->Resource,next->Handle)){
- area->Locked=1;Header*free=FindFreeArea(next->Size);area->Locked=0;
- if(free&&free!=next&&free!=area){MoveArea(next,free);CombineAdjacentAreas(combined);area=combined;return true;}
- }}return false;
+
+inline bool CHandleBasedMemoryPool::GrowFreeArea(CHeader*& area)
+{
+    CHeader* next = area->NextContiguous;
+    if (next) {
+        CHeader* combined = next;
+        if (next->RefAvailable) {
+            CombineAreas(area, next);
+            return true;
+        }
+        if (!next->Locked && CanMoveResource(next->Resource, next->Handle)) {
+            area->Locked = 1;
+            CHeader* freeArea = FindFreeArea(next->Size);
+            area->Locked = 0;
+            if (freeArea && freeArea != next && freeArea != area) {
+                MoveArea(next, freeArea);
+                CombineAdjacentAreas(combined);
+                area = combined;
+                return true;
+            }
+        }
+    }
+    next = area->PrevContiguous;
+    if (next) {
+        CHeader* combined = next;
+        if (next->RefAvailable) {
+            CombineAreas(next, area);
+            area = next;
+            return true;
+        }
+        if (!next->Locked && CanMoveResource(next->Resource, next->Handle)) {
+            area->Locked = 1;
+            CHeader* freeArea = FindFreeArea(next->Size);
+            area->Locked = 0;
+            if (freeArea && freeArea != next && freeArea != area) {
+                MoveArea(next, freeArea);
+                CombineAdjacentAreas(combined);
+                area = combined;
+                return true;
+            }
+        }
+    }
+    return false;
+}
+namespace {   // Fidelity: scaffolding, not retail (emits the inline private member as this row's COMDAT; EXTRA_RULES 2026-11-20 form)
+typedef bool (CHandleBasedMemoryPool::*GrowFreeAreaPtr)(CHandleBasedMemoryPool::CHeader*&);
+template<GrowFreeAreaPtr F> struct CAddressOfGrowFreeArea { static GrowFreeAreaPtr Get() { return F; } };
+template struct CAddressOfGrowFreeArea<&CHandleBasedMemoryPool::GrowFreeArea>;
 }

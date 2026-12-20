@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	009cc6f0	split_fixable	->	agree_pdb	1	?SetInfo@CBankFileEntryUpdateData@@AAEXABV?$CArray@D@@@Z
+MOVE	00a01e40	split_unknown	->	split_fixable	3	?CombineAreas@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@0@Z
+MOVE	00a01ed0	split_unknown	->	split_fixable	3	?FindFreeArea@CHandleBasedMemoryPool_Methods@@QAEPAUCHeader@@J@Z
+MOVE	00a02470	split_unknown	->	split_fixable	2	?CombineAdjacentAreas@CHandleBasedMemoryPool_Methods@@QAEXPAPAUCHeader@@@Z
+MOVE	00a028f0	split_unknown	->	split_fixable	2	?MoveArea@CHandleBasedMemoryPool@@QAEXPAUCHeader@@0@Z
+MOVE	00a02c00	split_fixable	->	agree_pdb	1	?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@1@@Z
+MOVE	00b98a50	split_fixable	->	agree_pdb	1	??0CEngineSubPrimitiveBase@@QAE@PAVCEngineInternalPrimitiveBase@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

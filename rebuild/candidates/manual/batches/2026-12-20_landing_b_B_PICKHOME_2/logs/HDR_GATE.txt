@@ -1,0 +1,7 @@
+NOTE	rebuild/src/compiled/00/99/CDataInputStream_SetPositionAssumeWithinSourceChunk_00993c10.cpp: new local class CAddressOfSetPositionAssumeWithinSourceChunk (no shared header)
+NOTE	rebuild/src/compiled/00/9c/CFileInstaller_FreeBuffer_009c3330.cpp: new local class CAddressOfFreeBuffer (no shared header)
+NOTE	rebuild/src/compiled/00/9c/CBufferChunk_CBufferChunk_009c6020.cpp: new local class CEmitBufferChunkDtor (no shared header)
+NOTE	rebuild/src/compiled/00/9c/CBankFile_Align_009cbb90.cpp: new local class CAddressOfAlign (no shared header)
+NOTE	rebuild/src/compiled/00/9c/CBankFileEntryUpdateData_SetInfo_009cc6f0.cpp: new local class CAddressOfSetInfo (no shared header)
+NOTE	rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_GrowFreeArea_00a02c00.cpp: new local class CAddressOfGrowFreeArea (no shared header)
+NOTE	rebuild/src/compiled/00/b9/CEngineSubPrimitiveBase_CEngineSubPrimitiveBase_00b98a50.cpp: new local class CEmitSubPrimitiveBaseCtor (no shared header)
