@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00a110d0   MATCH            PASS   DeleteData
+00acf440   MATCH            PASS   DeleteData
+
+WINS: 2
+  00a110d0 MATCH CCountedPointer<CContainmentVolume>::?DeleteData@?$CCountedPointer@VCContainmentVolume@@@@SIXPAX@Z
+  00acf440 MATCH CCountedPointer<C3DMeshFilePrimitiveChunk>::?DeleteData@?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@SIXPAX@Z

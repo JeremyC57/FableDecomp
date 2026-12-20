@@ -28833,7 +28833,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a110d0'
-        Module = '_global'
+        Module = 'CCountedPointer<CContainmentVolume>'
         Source = '00/a1/global_DeleteData_00a110d0.cpp'
         TestSource = '00/a1/global_DeleteData_00a110d0_test.cpp'
         PassPattern = 'AUTO_TINY_00a110d0_TEST PASS'

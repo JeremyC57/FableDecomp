@@ -4091,7 +4091,7 @@ address	name	length	bytes
 009a42b0	CCountedPointer<CBankFileAsyncData>::DeleteData	11	85c974068b016a01ff10c3
 009d6a60	CCountedPointer<CBankFileAsyncEntry>::DeleteData	11	85c974068b016a01ff10c3
 009edc50	CCountedPointer<CConsoleInputBase>::DeleteData	11	85c974068b016a01ff10c3
-00a110d0	_global::DeleteViaVtable0_00a110d0	11	85c974068b016a01ff10c3
+00a110d0	CCountedPointer<CContainmentVolume>::DeleteData	11	85c974068b016a01ff10c3
 00a99fd0	CCountedPointer<CChunkedFileSuperChunk>::DeleteData	11	85c974068b016a01ff10c3
 00a99fe0	CCountedPointer<C3DAnimFileRootChunk>::DeleteData	11	85c974068b016a01ff10c3
 00a99ff0	CCountedPointer<CChunkedFileChunk>::DeleteData	11	85c974068b016a01ff10c3

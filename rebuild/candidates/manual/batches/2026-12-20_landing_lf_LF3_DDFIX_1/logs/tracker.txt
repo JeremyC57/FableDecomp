@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00a110d0	split_fixable	->	agree_pdb	1	?DeleteData@?$CCountedPointer@VCContainmentVolume@@@@SIXPAX@Z
+MOVE	00acf440	split_fixable	->	agree_pdb	1	?DeleteData@?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@SIXPAX@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

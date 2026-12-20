@@ -1,0 +1,72 @@
+[step 0] 00:35:34 +1s
+[step 0b] 00:35:45 +12s
+[step 0e] 00:35:47 +14s
+header snapshot: 4 staged sources / tests (0 new); HDR_AS_HEAD 2 rows
+[step 1] 00:35:47 +14s
+include_gate: 4 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 8 file(s)
+placeholder_gate: 4 staged files, 0 new placeholder identifiers
+[step 1e] 00:35:49 +16s
+header policy: 4 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 00:35:50 +17s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 4
+[step 2] 00:35:50 +17s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+relabel 1 rows
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 00:35:52 +19s
+table lines 0 to apply; 0 adds already in the table
+self_symbols lines added 0 replaced (in-place rows) 2
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 1007, now 1007; widened or new 0
+respelt selves 2; descriptive lines left on an old spelling 0
+[step 3d] 00:35:52 +19s
+orphan check: 0 symbols lose their last address
+[step 3b] 00:35:53 +20s
+# residual binders: 0
+[step 4] 00:35:54 +21s
+regrade 4 / 4 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 00:36:03 +30s
+[step 4w] 00:36:03 +30s
+datum witnesses: none
+[step 4p] 00:36:03 +30s
+einit proc anchors: none; einit thunks: none
+[step 5] 00:36:03 +30s
+00a110d0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00a2e9a0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00acd5a0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00acf440 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 4 NOADDR 22 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 1; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 0 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 00:36:11 +38s
+vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 00:36:11 +38s
+new-self definers (N4_TOOLS3): 1 landed objects outside the kit define 1 of the 2 new selves (orphan cache census)
+strong-definition pre-check: 4 row objects, 3 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 2 new selves (0 homes define no copy, 0 anonymous-namespace), 8 candidate objects read (2 landed compiled, 0 not compilable), 3 define the self: 3 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 00:39:30 +237s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 00:39:30 +237s
+rename equality 00a110d0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00acf440: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+[step 7d] 00:39:32 +239s
+leaf equality 00a2e9a0: LEAFEQ PASS (126 bytes, 6 relocations, map 2 lines)
+leaf equality 00acd5a0: LEAFEQ PASS (670 bytes, 18 relocations, map 2 lines)
+[step 7b] 00:39:33 +240s
+owner link: 4 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=2; LNK2005 symbols or definers gained 0
+[step 8] 00:39:34 +241s
+moves 2 expected 2
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 00:39:46 +253s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 00:39:46 +253s
+[step end] 00:39:46 +253s
+steps (s): 0=11 0b=2 0e=0 1=2 1e=1 1b=0 2=2 3=0 3d=1 3b=1 4=9 4b=0 4w=0 4p=0 5=8 6=0 6b=199 7=0 7c=2 7d=1 7b=1 8=12 9=0 10=0 total=253
+KIT_LF3_DDFIX_1_GATES_PASS

@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00a2e9a0   WARN SHARED_HEADER_AVAILABLE CPlane (engine/CPlane.h)
+00a2e9a0   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00a2e9a0   WARN SHARED_HEADER_AVAILABLE C3DMeshVolume (engine/C3DMeshVolume.h)
+00a2e9a0   RELOCATION_MATCH PASS   C3DMeshVolume
+00acd5a0   WARN SHARED_HEADER_AVAILABLE C3DMeshFileSubMeshChunk (engine/C3DMeshFileSubMeshChunk.h)
+00acd5a0   WARN SHARED_HEADER_AVAILABLE C3DMeshFileRootChunk (engine/C3DMeshFileRootChunk.h)
+00acd5a0   WARN SHARED_HEADER_AVAILABLE C3DMeshFile (engine/C3DMeshFile.h)
+00acd5a0   WARN SHARED_HEADER_AVAILABLE COptimisedPrimitive (engine/COptimisedPrimitive.h)
+00acd5a0   WARN SHARED_HEADER_AVAILABLE COptimisedSubMesh (engine/COptimisedSubMesh.h)
+00acd5a0   WARN SHARED_HEADER_AVAILABLE COptimisedMesh (engine/COptimisedMesh.h)
+00acd5a0   RELOCATION_MATCH PASS   CopyTo
+
+WINS: 2
+  00a2e9a0 RELOCATION_MATCH C3DMeshVolume::??0C3DMeshVolume@@QAE@ABUC3DMeshFileVolumeChunk@@PAVCMovableResourceMemoryPool@@@Z
+  00acd5a0 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedMesh::?CopyTo@COptimisedMesh@QuadricOptimiserInternals@@UAEXAAVC3DMeshFile@@@Z

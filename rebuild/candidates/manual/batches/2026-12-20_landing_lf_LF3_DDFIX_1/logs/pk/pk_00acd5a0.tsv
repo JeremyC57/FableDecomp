@@ -1,0 +1,19 @@
+# leaf ?CopyTo@COptimisedMesh@QuadricOptimiserInternals@@UAEXAAVC3DMeshFile@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$CVector@VCOptimisedFace@QuadricOptimiserInternals@@@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CVector@VCOptimisedFace@QuadricOptimiserInternals@@@@QBEAAVCOptimisedFace@QuadricOptimiserInternals@@I@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CVector@V?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CVector@V?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@@@QBEAAV?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CVector@VCOptimisedSubMesh@QuadricOptimiserInternals@@@@QBEAAVCOptimisedSubMesh@QuadricOptimiserInternals@@I@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VC3DMeshFileRootChunk@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VC3DMeshFileSubMeshChunk@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCChunkedFileChunk@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@QAE@XZ
+EQ	EQ	00acf440	a,b,c	pickany	11	11	y	y	?DeleteData@?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@SIXPAX@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VC3DMeshFileSubMeshChunk@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??$?0VC3DMeshFilePrimitiveChunk@@@?$CCountedPointer@VCChunkedFileChunk@@@@QAE@ABV?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??$?0VC3DMeshFileSubMeshChunk@@@?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@QAE@ABV?$CCountedPointer@VC3DMeshFileSubMeshChunk@@@@@Z
+NOADDR	NOADDR	-	-	pickany	78	-	n	n	??0?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@QAE@PAVC3DMeshFilePrimitiveChunk@@@Z
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?ShareData@?$CCountedPointer@VC3DMeshFileSubMeshChunk@@@@QAEXPAVC3DMeshFileSubMeshChunk@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VC3DMeshFileSubMeshChunk@@@@QAEAAV0@ABV0@@Z

@@ -1,0 +1,2 @@
+?DeleteData@?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@SIXPAX@Z
+?DeleteData@?$CCountedPointer@VCContainmentVolume@@@@SIXPAX@Z

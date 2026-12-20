@@ -20,18 +20,17 @@ template <class T> struct CVector {                      // STLport vector, 12 b
     unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
     T& operator[](unsigned int i) const { return _M_start[i]; }
 };
-class CChunkedFileChunk { };
-class CChunkedFileSuperChunk : public CChunkedFileChunk {
-public:
-    void RemoveSubChunksOfType(const char* type);                        // 0x00AA82C0
-    void AddSubChunk(const CCountedPointer<CChunkedFileChunk>& chunk);   // 0x00AA84F0
-};
+// LF3 link-first (2026-12-19, kit LF3_DDFIX_1): CChunkedFileChunk / CChunkedFileSuperChunk / C3DMeshFilePrimitiveChunk from the shared
+//   headers (the polymorphic retail classes; RemoveSubChunksOfType 0x00AA82C0 and AddSubChunk 0x00AA84F0 by their opt-ins), so this unit's
+//   pick-any CCountedPointer<C3DMeshFilePrimitiveChunk>::DeleteData copy deletes through vtable slot 0 as retail 0x00ACF440 does (was local
+//   non-polymorphic models whose copy differed).
+#define FABLE_RETAIL_CCHUNKEDFILECHUNK
+#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK_ADDSUBCHUNK
+#define FABLE_RETAIL_QUADRIC_COPY_TO_PASS30
+#define FABLE_RETAIL_C3DMESHFILEPRIMITIVECHUNK
+#include "engine/C3DMeshFilePrimitiveChunk.h"
 class C3DMeshFileSubMeshChunk : public CChunkedFileSuperChunk { };
-class C3DMeshFilePrimitiveChunk : public CChunkedFileChunk {
-public:
-    unsigned char _body[0x38];
-    C3DMeshFilePrimitiveChunk();                         // 0x00ABD080
-};
 class C3DMeshFileRootChunk : public CChunkedFileSuperChunk {
 public:
     CCountedPointer<C3DMeshFileSubMeshChunk> FindFirstSubMesh();                                  // 0x00A9AEC0

@@ -1,0 +1,17 @@
+??$?0VC3DMeshFilePrimitiveChunk@@@?$CCountedPointer@VCChunkedFileChunk@@@@QAE@ABV?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@@Z
+??$?0VC3DMeshFileSubMeshChunk@@@?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@QAE@ABV?$CCountedPointer@VC3DMeshFileSubMeshChunk@@@@@Z
+??0?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@QAE@PAVC3DMeshFilePrimitiveChunk@@@Z
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??1?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@QAE@XZ
+??1?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@QAE@XZ
+??1?$CCountedPointer@VC3DMeshFileRootChunk@@@@QAE@XZ
+??1?$CCountedPointer@VC3DMeshFileSubMeshChunk@@@@QAE@XZ
+??1?$CCountedPointer@VCChunkedFileChunk@@@@QAE@XZ
+??4?$CCountedPointer@VC3DMeshFileSubMeshChunk@@@@QAEAAV0@ABV0@@Z
+??A?$CVector@V?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@@@QBEAAV?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@I@Z
+??A?$CVector@VCOptimisedFace@QuadricOptimiserInternals@@@@QBEAAVCOptimisedFace@QuadricOptimiserInternals@@I@Z
+??A?$CVector@VCOptimisedSubMesh@QuadricOptimiserInternals@@@@QBEAAVCOptimisedSubMesh@QuadricOptimiserInternals@@I@Z
+?ReleaseData@?$CCountedPointer@VC3DMeshFileSubMeshChunk@@@@QAEXXZ
+?ShareData@?$CCountedPointer@VC3DMeshFileSubMeshChunk@@@@QAEXPAVC3DMeshFileSubMeshChunk@@PAVCCPPointerInfo@@@Z
+?size@?$CVector@V?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@@@QBEIXZ
+?size@?$CVector@VCOptimisedFace@QuadricOptimiserInternals@@@@QBEIXZ

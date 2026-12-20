@@ -35958,7 +35958,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a10e30	Uninitialise	CRenderTarget	__thiscall	void	1	CRenderTarget *	1	yes	accepted									
 00a10e60	AttachTarget	CRenderTarget	__thiscall	void	2	CRenderTarget *,CSurface *	1	yes	accepted									
 00a10e90	AttachZBuffer	CRenderTarget	__thiscall	void	2	CRenderTarget *,CSurface *	1	yes	accepted									
-00a110d0	DeleteViaVtable0_00a110d0	_global	__fastcall	void	1	void *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a1\global_DeleteData_00a110d0.cpp
+00a110d0	DeleteData	CCountedPointer<CContainmentVolume>	__fastcall	void	1	void *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a1\global_DeleteData_00a110d0.cpp
 00a11210	__uninitialized_copy<CPlane*,CPlane*>	std	__fastcall	C2DLineF *	3	C2DLineF *,C2DLineF *,C2DLineF *	1	yes	accepted									
 00a11250	__uninitialized_fill_n<CPlane*,unsigned int,CPlane>	std	__fastcall	void	3	C3DClothQuad *,C3DClothQuad *,C3DClothQuad *	1	yes	accepted									
 00a112f0	TransformPlane	CMatrix3x4	unknown	undefined	0		0	yes	accepted									

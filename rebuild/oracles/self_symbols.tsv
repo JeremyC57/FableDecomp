@@ -18340,7 +18340,7 @@ address	symbol	status	leaf_given
 00a10e30	?Uninitialise@CRenderTarget@@QAEXXZ	RELOCATION_MATCH	Uninitialise
 00a10e60	?AttachTarget@CRenderTarget@@QAEXABVCSurface@@@Z	RELOCATION_MATCH	AttachTarget
 00a10e90	?AttachZBuffer@CRenderTarget@@QAEXABVCSurface@@@Z	RELOCATION_MATCH	AttachZBuffer
-00a110d0	?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	MATCH	DeleteData
+00a110d0	?DeleteData@?$CCountedPointer@VCContainmentVolume@@@@SIXPAX@Z	MATCH	?DeleteData@?$CCountedPointer@VCContainmentVolume@@@@SIXPAX@Z
 00a11210	?UninitCopy_SElement16_00a11210@@YIPAUSElement16@@PAU1@00UCRetailAllocator@@@Z	MATCH	__uninitialized_copy<CPlane*,CPlane*>
 00a11430	?GetWorldPosition@CEngineInternalPrimitiveLine@@QBE?AVC3DVector@@XZ	RELOCATION_MATCH	GetWorldPosition
 00a11610	?IsRigidBodyBoundingPointsValid@CPhysicsMeshObject@@QBE_NAAU?$vector@VC3DVector@@@@@Z	RELOCATION_MATCH	IsRigidBodyBoundingPointsValid
@@ -20104,7 +20104,7 @@ address	symbol	status	leaf_given
 00acf3b0	?DeleteData@?$CCountedPointer@VC3DMeshFileGroupChunk@@@@SIXPAX@Z	MATCH	?DeleteData@?$CCountedPointer@VC3DMeshFileGroupChunk@@@@SIXPAX@Z
 00acf420	?DeleteData@?$CCountedPointer@VC3DMeshFileVerticesChunk@@@@SIXPAX@Z	MATCH	?DeleteData@?$CCountedPointer@VC3DMeshFileVerticesChunk@@@@SIXPAX@Z
 00acf430	?DeleteData@?$CCountedPointer@VC3DMeshFileTrianglesChunk@@@@SIXPAX@Z	MATCH	?DeleteData@?$CCountedPointer@VC3DMeshFileTrianglesChunk@@@@SIXPAX@Z
-00acf440	?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	MATCH	DeleteData
+00acf440	?DeleteData@?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@SIXPAX@Z	MATCH	?DeleteData@?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@SIXPAX@Z
 00acffe0	??$__uninitialized_fill_n@PAVCOptimisedEdge@QuadricOptimiserInternals@@IV12@@std@@YIPAVCOptimisedEdge@QuadricOptimiserInternals@@PAV12@IABV12@ABU__false_type@0@@Z	MATCH	??$__uninitialized_fill_n@
 00ad0100	??0COptimisedFace@@QAE@ABU0@@Z	MATCH	??0COptimisedFace
 00ad04a0	??$fill@PAVCOptimisedFace@QuadricOptimiserInternals@@V12@@std@@YIXPAVCOptimisedFace@QuadricOptimiserInternals@@0ABV12@@Z	MATCH	??$fill@
