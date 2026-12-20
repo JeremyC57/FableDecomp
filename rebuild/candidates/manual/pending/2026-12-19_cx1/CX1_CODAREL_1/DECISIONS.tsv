@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+00c44170	?Release@CCodaSource@@UAEXXZ	descriptive	CODAApi.lib CodaSource.obj ?Release@CCodaSource@@UAEXXZ (nodup, 186 bytes; native fork 182 bytes); was ?Close@CMarkedBufferOwner@@UAEXXZ. CCodaSource vtable 0x012B5A88 slot 4 (the ??_7 binder 0x00C3CF40 already binds this spelling here). Replace owner (HANDOWN): CODA+4 and CODA+0x18 data addends.	CODEX

@@ -1,0 +1,6 @@
+old	new	address	note
+?Cleanup@CMarkedBufferOwner@@QAEXXZ	?SetNotPlaying@CCodaSource@@AAEXXZ	00c44170	the call / reference to 0x00C436C0 (hand, CX1 HANDOWN)
+?Release@CResourceManager@@QAEXPAUCResourceLink@@@Z	?ReleaseVoice@CSalContext@@QAEXPAVCSalVoice@@@Z	00c44170	the call / reference to 0x00C4D070 (hand, CX1 HANDOWN)
+?gResourceManager@@3PAUCResourceManager@@A	?CODA@@3VCCodaContext@@A	00c44170	a data reference whose spelling and addend change together (DATA_ADDEND.tsv; proven by gate step 7d, not a map line) (hand, CX1 HANDOWN)
+?gRegistrationContext@@3PAUCRegistrationContext@@A	?CODA@@3VCCodaContext@@A	00c44170	a data reference whose spelling and addend change together (DATA_ADDEND.tsv; proven by gate step 7d, not a map line) (hand, CX1 HANDOWN)
+?Close@CMarkedBufferOwner@@UAEXXZ	?Release@CCodaSource@@UAEXXZ	00c44170	the self (hand, CX1 HANDOWN: staged replace owner, proven by gate step 7d leafeq --data-addend)
