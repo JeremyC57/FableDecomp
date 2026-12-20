@@ -78,7 +78,7 @@ B needs, besides a clone of `FullDecomp` merged into `FullDecomp-B`:
 - **At the start of every B session and after every kit:** `git fetch origin FullDecomp && git merge --no-edit FETCH_HEAD`, then push
   `FullDecomp-B`. A kit built on an old tip fails A's FILES freshness check and comes back.
 - **When a kit passes:** commit its folder under `kits/`, push, and write one `B->A:` log line (kit, rows, link items, anything for a ruling).
-- **A's side:** A merges `origin/FullDecomp-B` after each of its own pieces of work (COORDINATION.md section 0). For each new kit folder,
+- **A's side:** A merges `origin/FullDecomp-B` only with `coordinator/merge_b.sh` (never a plain merge), after each of its own pieces of work. For each new kit folder,
   A checks the allowlist, copies it to its queue and records it in `SHIPPED.tsv` (queued / landed commit, or the reason it came back). A
   kit that fails A's re-gate goes back to B through the log with the gate's stop line.
 - **Retail check after merging:** once a batch of B's kits has landed, A runs a census refresh. The grade counts (RELOCATION_MATCH /
