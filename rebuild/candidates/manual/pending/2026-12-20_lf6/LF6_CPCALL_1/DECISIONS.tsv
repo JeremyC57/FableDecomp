@@ -1,0 +1,6 @@
+address	new_symbol	basis	evidence	lane
+0041956c	??0?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@QAE@PAVCAEnvironmentInteraction@NParticleEngine@@@Z	pdb	FableWin.pdb 0x018AB4DA (one PDB set); deleter 0x00419086 already its PDB spelling	C
+0065e198	??0?$CCountedPointer@VCVillageTaskPatrol@@@@QAE@PAVCVillageTaskPatrol@@@Z	pdb	FableWin.pdb 0x0216D944 (one PDB set); deleter 0x0065D258	C
+0065e1db	??0?$CCountedPointer@VCVillageTaskPickCrops@@@@QAE@PAVCVillageTaskPickCrops@@@Z	pdb	FableWin.pdb 0x0216DA72 (one PDB set); deleter 0x0065D263	C
+0065e2e0	??0?$CCountedPointer@VCVillageTaskSecuritySweep@@@@QAE@PAVCVillageTaskSecuritySweep@@@Z	pdb	FableWin.pdb 0x0216DE8E (one PDB set); deleter 0x0065D2B1	C
+0065e29d	??0?$CCountedPointer@VCVillageTaskHorn@@@@QAE@PAVCVillageTaskHorn@@@Z	pdb	Ego_r.pdb 0x0069F5CC + FableWin.pdb 0x0216DCCE; deleter 0x0065D29B	C
