@@ -1,0 +1,589 @@
+diff --git a/rebuild/src/compiled/00/b9/CEngineSceneMap_ResizeLevels_00b94540.cpp b/rebuild/src/compiled/00/b9/CEngineSceneMap_ResizeLevels_00b94540.cpp
+index dc27f48f52..dc27556c59 100644
+--- a/rebuild/src/compiled/00/b9/CEngineSceneMap_ResizeLevels_00b94540.cpp
++++ b/rebuild/src/compiled/00/b9/CEngineSceneMap_ResizeLevels_00b94540.cpp
+@@ -20,9 +20,16 @@
+ //   CCountedPointer<CEngineSceneGrid>::DeleteData 0x00B94F90.
+ // Overlay (add-only opt-in): engine/CEngineSceneMap.h FABLE_RETAIL_CENGINESCENEMAP_RESIZELEVELS (the Ego_r.pdb CEngineSceneGrid layout,
+ //   its private constructor body as the landed 0x00B93EB0 writes it, MovePrimitivesDown / MovePrimitivesUp).
++// B_SCENEGRIDVEC_1: rebuild_abi.h + the existing FABLE_STLP_OUTOFLINE_UNINIT_FILL_N / FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++//   opt-ins make its pick-any vector<CCountedPointer<CEngineSceneGrid> >::_M_insert_overflow copy call the out-of-line __fastcall helpers
++//   0x00B95F60 / 0x00B95FA0 as retail 0x00B97CB0 does: comdat_cmp IDENTICAL to the new 0x00B97CB0 self (19 shared / 0 differ); grade
++//   unchanged (RELOCATION_MATCH; pk_all NEQ only ~CEngineSceneGrid 0x00B93E40, as at HEAD).
++#include "rebuild_abi.h"
+ #define FABLE_RETAIL_CARRAY
+ #define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+ #define FABLE_RETAIL_CENGINESCENEMAP_RESIZELEVELS
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+ #include "engine/CEngineSceneMap.h"
+ 
+ void CEngineSceneMap::ResizeLevels(long new_levels)
+diff --git a/rebuild/src/compiled/00/b9/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00b95f60.cpp b/rebuild/src/compiled/00/b9/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00b95f60.cpp
+index 05e18f7bb6..eb1b2a9a6a 100644
+--- a/rebuild/src/compiled/00/b9/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00b95f60.cpp
++++ b/rebuild/src/compiled/00/b9/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00b95f60.cpp
+@@ -1,11 +1,19 @@
+-// _Uninit_copy<pair<u64-ish 8B stride, refcounted 2nd dword>>. __fastcall first=ecx,last=edx,
+-// dest+tag on stack (ret 8). base /O2 /Oy (no pragma). family len50 x31 (template 004477c0).
+-struct Elem { void* a; long* b; };
+-struct Tag {};
+-Elem* __fastcall Uninit_copy(Elem* first, Elem* last, Elem* dest, Tag t) {
+-    while (first != last) {
+-        if (dest) { dest->a=first->a; long* p=first->b; dest->b=p; if(p) ++*p; }
+-        ++first; ++dest;
+-    }
+-    return dest;
+-}
+\ No newline at end of file
++// std::__uninitialized_copy<CCountedPointer<CEngineSceneGrid>*, CCountedPointer<CEngineSceneGrid>*> -- copy-construct [first, last) into raw storage at result
++// Leaf: ??$__uninitialized_copy@PAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@00ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B95F60, __fastcall (ecx first, edx last), `ret 8`. MATCH.
++// Port (account B link-first, B_SCENEGRIDVEC_1; carried under A's batch-3 ruling (3)): the stand-in pointee CUnprovenPointee_00b97cb0 /
++//   row-local CCountedPointer model replaced by engine/CCountedPointer.h (FABLE_RETAIL_CCOUNTEDPOINTER + _RELEASEDATA: ReleaseData 0x00B953E0 out
++//   of line) + stlport/fable_containers.h. The pointee is CEngineSceneGrid: FableWin.pdb names vector<CCountedPointer<CEngineSceneGrid> > and
++//   CEngineSceneMap::ResizeLevels 0x00B94540 / vector ctor 0x00B97AF0 / resize 0x00B98170 bind these instances under that spelling.
++//   Explicit instantiation (pick-any); __fastcall helpers through the headers' existing opt-ins.
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++class CEngineSceneGrid;
++template CCountedPointer<CEngineSceneGrid> * FABLE_FASTCALL std::__uninitialized_copy<CCountedPointer<CEngineSceneGrid> *, CCountedPointer<CEngineSceneGrid> *>(CCountedPointer<CEngineSceneGrid> *, CCountedPointer<CEngineSceneGrid> *, CCountedPointer<CEngineSceneGrid> *, std::__false_type const &);
+diff --git a/rebuild/src/compiled/00/b9/global_DestroyRangeCountedPointer00b96920_00b96920.cpp b/rebuild/src/compiled/00/b9/global_DestroyRangeCountedPointer00b96920_00b96920.cpp
+index 286d690931..4050bed689 100644
+--- a/rebuild/src/compiled/00/b9/global_DestroyRangeCountedPointer00b96920_00b96920.cpp
++++ b/rebuild/src/compiled/00/b9/global_DestroyRangeCountedPointer00b96920_00b96920.cpp
+@@ -1,41 +1,19 @@
+-// _Destroy_range<CCountedPointer*> -- run the inlined CCountedPointer destructor on [first, last)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B96920, oracle length 76 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; push edi ; mov edi,edx ; mov esi,ecx ; cmp esi,edi ; je E ; L: mov eax,[esi+4] ; test eax,eax ; je N ; dec dword ptr [eax] ; mov eax,[esi+4] ; cmp dword ptr [eax],0 ; jne N ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[esi+4] ; push eax ; call operator delete ; add esp,4 ; N: mov dword ptr [esi],0 ; mov dword ptr [esi+4],0 ; add esi,8 ; cmp esi,edi ; jne L ; E: pop edi ; pop esi ; ret 4
+-// Dinkumware `_Destroy_range` (`__fastcall`: first in ecx, last in edx, the by-value allocator
+-// on the stack) for CCountedPointer elements {object, count block}: each element's destructor is
+-// inlined -- decrement the block's count, at zero call its destroy function (slot +4, object in
+-// ecx) and delete the block through the flag-tested operator delete @ 0x00BFE9BC, then null
+-// both fields. One of 13 bodies of this shape.
+-struct SCountBlock {
+-    long m_references;                     // +0
+-    void (__fastcall* m_pfnDestroy)(void*);// +4
+-    void* m_pObject;                       // +8
+-};
+-
+-struct CCountedPointer {
+-    void* m_pObject;                       // +0
+-    SCountBlock* m_pCount;                 // +4
+-    ~CCountedPointer()
+-    {
+-        if (m_pCount) {
+-            --m_pCount->m_references;
+-            if (m_pCount->m_references == 0) {
+-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                delete m_pCount;
+-            }
+-        }
+-        m_pObject = 0;
+-        m_pCount = 0;
+-    }
+-};
+-
+-struct CRetailAllocator { };
+-
+-void __fastcall DestroyRange_CountedPointer_00b96920(CCountedPointer* first, CCountedPointer* last, CRetailAllocator allocator)
+-{
+-    for (; first != last; ++first)
+-        first->~CCountedPointer();
+-}
+\ No newline at end of file
++// std::__destroy_aux<CCountedPointer<CEngineSceneGrid>*> -- run the counted-pointer destructor on [first, last)
++// Leaf: ??$__destroy_aux@PAV?$CCountedPointer@VCEngineSceneGrid@@@@@std@@YIXPAV?$CCountedPointer@VCEngineSceneGrid@@@@0ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B96920, 76 bytes, __fastcall (ecx first, edx last), `ret 4`. RELOCATION_MATCH.
++// Port (account B link-first, B_SCENEGRIDVEC_1; carried under A's batch-3 ruling (3)): the stand-in pointee CUnprovenPointee_00b97cb0 /
++//   row-local CCountedPointer model replaced by engine/CCountedPointer.h (FABLE_RETAIL_CCOUNTEDPOINTER + _RELEASEDATA: ReleaseData 0x00B953E0 out
++//   of line) + stlport/fable_containers.h. The pointee is CEngineSceneGrid: FableWin.pdb names vector<CCountedPointer<CEngineSceneGrid> > and
++//   CEngineSceneMap::ResizeLevels 0x00B94540 / vector ctor 0x00B97AF0 / resize 0x00B98170 bind these instances under that spelling.
++//   Explicit instantiation (pick-any); __fastcall helpers through the headers' existing opt-ins.
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++class CEngineSceneGrid;
++template void FABLE_FASTCALL std::__destroy_aux<CCountedPointer<CEngineSceneGrid> *>(CCountedPointer<CEngineSceneGrid> *, CCountedPointer<CEngineSceneGrid> *, std::__false_type const &);
+diff --git a/rebuild/src/compiled/00/b9/global_MoveCountedPointer00b967c0_00b967c0.cpp b/rebuild/src/compiled/00/b9/global_MoveCountedPointer00b967c0_00b967c0.cpp
+index 104d30be84..954c487339 100644
+--- a/rebuild/src/compiled/00/b9/global_MoveCountedPointer00b967c0_00b967c0.cpp
++++ b/rebuild/src/compiled/00/b9/global_MoveCountedPointer00b967c0_00b967c0.cpp
+@@ -1,51 +1,19 @@
+-// _Move<CCountedPointer*> -- copy-assign [first, last) onto dest (count-block release/adopt inlined), return the advanced dest
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B967C0, oracle length 115 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ecx ; push ebx ; mov ebx,ecx ; sub edx,ebx ; sar edx,3 ; test edx,edx ; jle Z ; push ebp ; push esi ; mov esi,[dest] ; push edi ; mov [esp+10h],edx ; L: mov edi,[ebx+4] ; mov eax,[esi+4] ; cmp eax,edi ; mov ebp,[ebx] ; je N ; test eax,eax ; je A ; dec dword ptr [eax] ; mov eax,[esi+4] ; cmp dword ptr [eax],0 ; jne A ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[esi+4] ; push eax ; call operator delete ; add esp,4 ; A: test edi,edi ; mov [esi],ebp ; mov [esi+4],edi ; je N ; inc dword ptr [edi] ; N: mov eax,[esp+10h] ; add ebx,8 ; add esi,8 ; dec eax ; mov [esp+10h],eax ; jne L ; mov eax,esi ; ... ret 0Ch ; Z: mov eax,[dest] ; ... ret 0Ch
+-// Retail std::copy back end for CCountedPointer elements (`__fastcall`: first in ecx, last in edx,
+-// dest and two empty tag arguments on the stack, `ret 0Ch`): the signed element count is kept in
+-// a stack local and counted down; each assignment is the inlined CCountedPointer::operator= --
+-// when the count blocks differ, release the destination's block (destroy function @ slot +4
+-// with the object in ecx, flag-tested operator delete @ 0x00BFE9BC at zero), adopt the source's
+-// object and block, and bump its counter. Returns the advanced destination (the untouched dest
+-// for an empty range). One of 12 bodies of this shape.
+-struct SCountBlock {
+-    long m_references;                     // +0
+-    void (__fastcall* m_pfnDestroy)(void*);// +4
+-    void* m_pObject;                       // +8
+-};
+-
+-struct CCountedPointer {
+-    void* m_pObject;                       // +0
+-    SCountBlock* m_pCount;                 // +4
+-    CCountedPointer& operator=(const CCountedPointer& other)
+-    {
+-        SCountBlock* count = other.m_pCount;   // the source's fields are read first (retail keeps them in edi/ebp across the release)
+-        void* object = other.m_pObject;
+-        if (m_pCount != count) {
+-            if (m_pCount) {
+-                --m_pCount->m_references;
+-                if (m_pCount->m_references == 0) {
+-                    m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                    delete m_pCount;
+-                }
+-            }
+-            m_pObject = object;
+-            m_pCount = count;
+-            if (count)
+-                ++count->m_references;
+-        }
+-        return *this;
+-    }
+-};
+-
+-struct SIteratorTag { SIteratorTag() { } };
+-
+-CCountedPointer* __fastcall Move_CountedPointer_00b967c0(CCountedPointer* first, CCountedPointer* last, CCountedPointer* dest, SIteratorTag category, SIteratorTag range)
+-{
+-    for (long count = last - first; 0 < count; --count, ++first, ++dest)
+-        *dest = *first;
+-    return dest;
+-}
+\ No newline at end of file
++// std::__copy<CCountedPointer<CEngineSceneGrid>*, CCountedPointer<CEngineSceneGrid>*, int> -- random-access assignment copy of [first, last) to result
++// Leaf: ??$__copy@PAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B967C0, 115 bytes, __fastcall (ecx first, edx last), `ret 8`. RELOCATION_MATCH.
++// Port (account B link-first, B_SCENEGRIDVEC_1; carried under A's batch-3 ruling (3)): the stand-in pointee CUnprovenPointee_00b97cb0 /
++//   row-local CCountedPointer model replaced by engine/CCountedPointer.h (FABLE_RETAIL_CCOUNTEDPOINTER + _RELEASEDATA: ReleaseData 0x00B953E0 out
++//   of line) + stlport/fable_containers.h. The pointee is CEngineSceneGrid: FableWin.pdb names vector<CCountedPointer<CEngineSceneGrid> > and
++//   CEngineSceneMap::ResizeLevels 0x00B94540 / vector ctor 0x00B97AF0 / resize 0x00B98170 bind these instances under that spelling.
++//   Explicit instantiation (pick-any); __fastcall helpers through the headers' existing opt-ins.
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++class CEngineSceneGrid;
++template CCountedPointer<CEngineSceneGrid> * FABLE_FASTCALL std::__copy<CCountedPointer<CEngineSceneGrid> *, CCountedPointer<CEngineSceneGrid> *, int>(CCountedPointer<CEngineSceneGrid> *, CCountedPointer<CEngineSceneGrid> *, CCountedPointer<CEngineSceneGrid> *, std::random_access_iterator_tag const &, int *);
+diff --git a/rebuild/src/compiled/00/b9/global_UninitFillNCCountedPointer00b95fa0_00b95fa0.cpp b/rebuild/src/compiled/00/b9/global_UninitFillNCCountedPointer00b95fa0_00b95fa0.cpp
+index cbb95fd27d..080b3c0bac 100644
+--- a/rebuild/src/compiled/00/b9/global_UninitFillNCCountedPointer00b95fa0_00b95fa0.cpp
++++ b/rebuild/src/compiled/00/b9/global_UninitFillNCCountedPointer00b95fa0_00b95fa0.cpp
+@@ -1,36 +1,19 @@
+-// _Uninit_fill_n<CCountedPointer*> -- placement-copy `count` counted pointers (object + count block, count incremented when present), return the advanced pointer
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B95FA0, oracle length 46 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test edx,edx ; mov eax,ecx ; jbe E ; push esi ; mov esi,edx ; mov edx,[value] ; L: test eax,eax ; je S ; mov ecx,[edx] ; mov [eax],ecx ; mov ecx,[edx+4] ; test ecx,ecx ; mov [eax+4],ecx ; je S ; inc dword ptr [ecx] ; S: add eax,8 ; dec esi ; jne L ; pop esi ; E: ret 8
+-// Retail std::vector helper (Dinkumware `_Uninit_fill_n`, __fastcall: first in ecx, count in edx,
+-// value reference and the by-value allocator on the stack) for 8-byte counted-pointer
+-// elements: the copy constructor is inlined under the placement-new null test (object and
+-// count-block pointers copied, the block's count incremented when present); the advanced
+-// destination is returned. The manifest label names a {__int64, CCountedPointer} pair
+-// instantiation and is propagated; the bytes copy one 8-byte counted pointer. One of 14 bodies.
+-#include <new>
+-
+-struct SCountBlock {
+-    long m_references;                     // +0
+-};
+-
+-struct CCountedPointer {
+-    void* m_pObject;                       // +0
+-    SCountBlock* m_pCount;                 // +4
+-    CCountedPointer(const CCountedPointer& other) : m_pObject(other.m_pObject), m_pCount(other.m_pCount)
+-    {
+-        if (m_pCount)
+-            ++m_pCount->m_references;
+-    }
+-};
+-
+-struct CRetailAllocator { };
+-
+-CCountedPointer* __fastcall UninitFillN_CCountedPointer_00b95fa0(CCountedPointer* first, unsigned long count, const CCountedPointer& value, CRetailAllocator allocator)
+-{
+-    for (; 0 < count; --count, ++first)
+-        new (first) CCountedPointer(value);
+-    return first;
+-}
+\ No newline at end of file
++// std::__uninitialized_fill_n<CCountedPointer<CEngineSceneGrid>*, unsigned int, CCountedPointer<CEngineSceneGrid> > -- copy-construct n counted pointers from x into raw storage
++// Leaf: ??$__uninitialized_fill_n@PAV?$CCountedPointer@VCEngineSceneGrid@@@@IV1@@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@IABV1@ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B95FA0, 46 bytes, __fastcall (ecx first, edx n), `ret 8`. MATCH.
++// Port (account B link-first, B_SCENEGRIDVEC_1; carried under A's batch-3 ruling (3)): the stand-in pointee CUnprovenPointee_00b97cb0 /
++//   row-local CCountedPointer model replaced by engine/CCountedPointer.h (FABLE_RETAIL_CCOUNTEDPOINTER + _RELEASEDATA: ReleaseData 0x00B953E0 out
++//   of line) + stlport/fable_containers.h. The pointee is CEngineSceneGrid: FableWin.pdb names vector<CCountedPointer<CEngineSceneGrid> > and
++//   CEngineSceneMap::ResizeLevels 0x00B94540 / vector ctor 0x00B97AF0 / resize 0x00B98170 bind these instances under that spelling.
++//   Explicit instantiation (pick-any); __fastcall helpers through the headers' existing opt-ins.
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++class CEngineSceneGrid;
++template CCountedPointer<CEngineSceneGrid> * FABLE_FASTCALL std::__uninitialized_fill_n<CCountedPointer<CEngineSceneGrid> *, unsigned int, CCountedPointer<CEngineSceneGrid> >(CCountedPointer<CEngineSceneGrid> *, unsigned int, CCountedPointer<CEngineSceneGrid> const &, std::__false_type const &);
+diff --git a/rebuild/src/compiled/00/b9/std_fill_00b96760.cpp b/rebuild/src/compiled/00/b9/std_fill_00b96760.cpp
+index 39bd511ac0..86ec62857c 100644
+--- a/rebuild/src/compiled/00/b9/std_fill_00b96760.cpp
++++ b/rebuild/src/compiled/00/b9/std_fill_00b96760.cpp
+@@ -1,18 +1,20 @@
+-// std::fill(CCountedPointer<CUnprovenPointee_00b97cb0>* first, CCountedPointer<CUnprovenPointee_00b97cb0>* last, const CCountedPointer<CUnprovenPointee_00b97cb0>& value) -- assign value to every element
+-// Leaf: ??$fill@PAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@V1@@std@@YIXPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@0ABV1@@Z
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00b96760, 94 bytes, /Gr `__fastcall` (first ecx, last edx spilled, value on the stack), `ret 4`.
+-// Identity (descriptive): called by the fill insert 0x00B97E90, whose __uninitialized_copy 0x00B95F60 is bound only with the descriptive pointee CUnprovenPointee_00b97cb0 (reused here so the vector's helpers share one element spelling).
+-// Callee: operator delete 0x00BFE9BC (a released count block); CCountedPointer's operator= inline (the source's fields read first,
+-//   release the old block, adopt, add-ref).
+-class CUnprovenPointee_00b97cb0;
++// std::fill<CCountedPointer<CEngineSceneGrid>*, CCountedPointer<CEngineSceneGrid> > -- assign x to every element of [first, last)
++// Leaf: ??$fill@PAV?$CCountedPointer@VCEngineSceneGrid@@@@V1@@std@@YIXPAV?$CCountedPointer@VCEngineSceneGrid@@@@0ABV1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B96760, 94 bytes, __fastcall (ecx first, edx last), `ret 4`. RELOCATION_MATCH.
++// Port (account B link-first, B_SCENEGRIDVEC_1; carried under A's batch-3 ruling (3)): the stand-in pointee CUnprovenPointee_00b97cb0 /
++//   row-local CCountedPointer model replaced by engine/CCountedPointer.h (FABLE_RETAIL_CCOUNTEDPOINTER + _RELEASEDATA: ReleaseData 0x00B953E0 out
++//   of line) + stlport/fable_containers.h. The pointee is CEngineSceneGrid: FableWin.pdb names vector<CCountedPointer<CEngineSceneGrid> > and
++//   CEngineSceneMap::ResizeLevels 0x00B94540 / vector ctor 0x00B97AF0 / resize 0x00B98170 bind these instances under that spelling.
++//   Explicit instantiation (pick-any); __fastcall helpers through the headers' existing opt-ins.
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_STLP_FILL_FASTCALL
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #include "engine/CCountedPointer.h"
+-namespace std {
+-template <class _ForwardIter, class _Tp>
+-void __fastcall fill(_ForwardIter __first, _ForwardIter __last, const _Tp& __val)
+-{
+-    for ( ; __first != __last; ++__first)
+-        *__first = __val;
+-}
+-template void __fastcall fill(CCountedPointer<CUnprovenPointee_00b97cb0>*, CCountedPointer<CUnprovenPointee_00b97cb0>*, const CCountedPointer<CUnprovenPointee_00b97cb0>&);
+-}
+\ No newline at end of file
++#include "stlport/fable_containers.h"
++class CEngineSceneGrid;
++template void FABLE_FASTCALL std::fill<CCountedPointer<CEngineSceneGrid> *, CCountedPointer<CEngineSceneGrid> >(CCountedPointer<CEngineSceneGrid> *, CCountedPointer<CEngineSceneGrid> *, CCountedPointer<CEngineSceneGrid> const &);
+diff --git a/rebuild/src/compiled/00/b9/stdvectorCCountedPointerCUnprovenPointee00b97cb0_Mfillinsert_00b97e90.cpp b/rebuild/src/compiled/00/b9/stdvectorCCountedPointerCUnprovenPointee00b97cb0_Mfillinsert_00b97e90.cpp
+index 6e87b6f910..4bbf77514d 100644
+--- a/rebuild/src/compiled/00/b9/stdvectorCCountedPointerCUnprovenPointee00b97cb0_Mfillinsert_00b97e90.cpp
++++ b/rebuild/src/compiled/00/b9/stdvectorCCountedPointerCUnprovenPointee00b97cb0_Mfillinsert_00b97e90.cpp
+@@ -1,114 +1,23 @@
+-// std::vector<CCountedPointer<CUnprovenPointee_00b97cb0> >::_M_fill_insert(pointer position, size_type n, const value_type& x) -- STLport fill insert: with room, shift the tail by n (copy the last n into raw storage, copy_backward the rest, assign x) or fill the raw part first; without room, grow through _M_insert_overflow
+-// Leaf: ?_M_fill_insert@?$vector@V?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@V?$allocator@V?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@@std@@@std@@QAEXPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@IABV3@@Z
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00b97e90, 300 bytes, thiscall, `ret 0Ch`.
+-// Identity (descriptive): unbound; its __uninitialized_copy 0x00B95F60 is bound only with the descriptive pointee CUnprovenPointee_00b97cb0 and its fill 0x00B96760 (family L107) uses the same spelling; callers the resize 0x00B98170 and a tail jump at 0x00B98090; nothing names the pointee.
+-// Callees: __uninitialized_copy 0x00B95F60, __copy_backward 0x00B96280, uninitialized_fill_n 0x00B96150, fill 0x00B96760 (all __fastcall),
+-//   _M_insert_overflow 0x00B97CB0 (thiscall), operator delete 0x00BFE9BC (__x_copy's release).
+-// Shape (family L111 = family L004's model with the 8-byte CCountedPointer element): __x_copy in the frame, its inline
+-//   destructor at the end of the in-place arm; the tag-taking helpers as same-TU noinline bodies, __copy_backward and
+-//   _M_insert_overflow as declarations.
+-inline void* operator new(unsigned int, void* p) { return p; }
+-namespace std {
+-struct __false_type { __false_type() { } };
+-struct input_iterator_tag { input_iterator_tag() { } };
+-struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() { } };
+-struct bidirectional_iterator_tag : public forward_iterator_tag { bidirectional_iterator_tag() { } };
+-struct random_access_iterator_tag : public bidirectional_iterator_tag { random_access_iterator_tag() { } };
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-    allocator(const allocator&) { }
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-template <class _InputIter, class _ForwardIter>
+-__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last,
+-                                                                  _ForwardIter __result, const __false_type&)
+-{                                                                                              // 0x00B95F60
+-    _ForwardIter __cur = __result;
+-    for (; __first != __last; ++__first, ++__cur)
+-        _Construct(&*__cur, *__first);
+-    return __cur;
+-}
+-template <class _ForwardIter, class _Size, class _Tp>
+-inline _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x,
+-                                                      const __false_type&)
+-{
+-    _ForwardIter __cur = __first;
+-    for (; __n > 0; --__n, ++__cur)
+-        _Construct(&*__cur, __x);
+-    return __cur;
+-}
+-template <class _ForwardIter, class _Size, class _Tp>
+-__declspec(noinline) _ForwardIter __fastcall uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x)
+-{                                                                                              // 0x00B96150
+-    return __uninitialized_fill_n(__first, __n, __x, __false_type());
+-}
+-template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
+-_BidirectionalIter __fastcall __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last,
+-                                              _BidirectionalIter __result, const random_access_iterator_tag&,
+-                                              _Distance*);                                     // 0x00B96280
+-template <class _BidirectionalIter1, class _BidirectionalIter2>
+-inline _BidirectionalIter2 __fastcall __copy_backward_ptrs(_BidirectionalIter1 __first, _BidirectionalIter1 __last,
+-                                                           _BidirectionalIter2 __result, const __false_type&)
+-{
+-    return __copy_backward(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+-}
+-template <class _ForwardIter, class _Tp>
+-__declspec(noinline) void __fastcall fill(_ForwardIter __first, _ForwardIter __last, const _Tp& __val)
+-{                                                                                              // 0x00B96760
+-    for (; __first != __last; ++__first)
+-        *__first = __val;
+-}
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class vector : protected _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef unsigned int size_type;
+-    typedef _Tp* pointer;
+-    void _M_fill_insert(pointer __position, size_type __n, const _Tp& __x);
+-protected:
+-    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
+-                            bool __atend = false);                                             // 0x00B97CB0
+-};
+-template <class _Tp, class _Alloc>
+-void vector<_Tp, _Alloc>::_M_fill_insert(pointer __position, size_type __n, const _Tp& __x)
+-{
+-    if (__n != 0) {
+-        if (size_type(this->_M_end_of_storage._M_data - this->_M_finish) >= __n) {
+-            _Tp __x_copy = __x;
+-            const size_type __elems_after = this->_M_finish - __position;
+-            pointer __old_finish = this->_M_finish;
+-            if (__elems_after > __n) {
+-                __uninitialized_copy(this->_M_finish - __n, this->_M_finish, this->_M_finish, __false_type());
+-                this->_M_finish += __n;
+-                __copy_backward_ptrs(__position, __old_finish - __n, __old_finish, __false_type());
+-                fill(__position, __position + __n, __x_copy);
+-            }
+-            else {
+-                uninitialized_fill_n(this->_M_finish, __n - __elems_after, __x_copy);
+-                this->_M_finish += __n - __elems_after;
+-                __uninitialized_copy(__position, __old_finish, this->_M_finish, __false_type());
+-                this->_M_finish += __elems_after;
+-                fill(__position, __old_finish, __x_copy);
+-            }
+-        }
+-        else
+-            _M_insert_overflow(__position, __x, __false_type(), __n);
+-    }
+-}
+-}
+-class CUnprovenPointee_00b97cb0;
++// std::vector<CCountedPointer<CEngineSceneGrid> >::_M_fill_insert -- insert n copies of x at pos (in place when capacity allows, else _M_insert_overflow)
++// Leaf: ?_M_fill_insert@?$vector@V?$CCountedPointer@VCEngineSceneGrid@@@@V?$allocator@V?$CCountedPointer@VCEngineSceneGrid@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCEngineSceneGrid@@@@IABV3@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B97E90, 300 bytes, thiscall, `ret 0Ch`. RELOCATION_MATCH.
++// Port (account B link-first, B_SCENEGRIDVEC_1; carried under A's batch-3 ruling (3)): the stand-in pointee CUnprovenPointee_00b97cb0 /
++//   row-local CCountedPointer model replaced by engine/CCountedPointer.h (FABLE_RETAIL_CCOUNTEDPOINTER + _RELEASEDATA: ReleaseData 0x00B953E0 out
++//   of line) + stlport/fable_containers.h. The pointee is CEngineSceneGrid: FableWin.pdb names vector<CCountedPointer<CEngineSceneGrid> > and
++//   CEngineSceneMap::ResizeLevels 0x00B94540 / vector ctor 0x00B97AF0 / resize 0x00B98170 bind these instances under that spelling.
++//   Explicit instantiation (pick-any); __fastcall helpers through the headers' existing opt-ins.
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_RETAIL_STLP_FILL_NOINLINE
++#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #include "engine/CCountedPointer.h"
+-
+-template void std::vector<CCountedPointer<CUnprovenPointee_00b97cb0> >::_M_fill_insert(CCountedPointer<CUnprovenPointee_00b97cb0>*, unsigned int, const CCountedPointer<CUnprovenPointee_00b97cb0>&);
+\ No newline at end of file
++#include "stlport/fable_containers.h"
++class CEngineSceneGrid;
++template void std::vector<CCountedPointer<CEngineSceneGrid>, std::allocator<CCountedPointer<CEngineSceneGrid> > >::_M_fill_insert(CCountedPointer<CEngineSceneGrid> *, unsigned int, CCountedPointer<CEngineSceneGrid> const &);
+diff --git a/rebuild/src/compiled/00/b9/stdvector_Minsertoverflow_00b97cb0.cpp b/rebuild/src/compiled/00/b9/stdvector_Minsertoverflow_00b97cb0.cpp
+index d11c944673..f146563c26 100644
+--- a/rebuild/src/compiled/00/b9/stdvector_Minsertoverflow_00b97cb0.cpp
++++ b/rebuild/src/compiled/00/b9/stdvector_Minsertoverflow_00b97cb0.cpp
+@@ -1,120 +1,19 @@
+-// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __false_type&, size_type fill_len, bool atend) -- (vector<CCountedPointer<CUnprovenPointee_00b97cb0>>) STLport growth insert for an 8-byte counted-pointer element: allocate size + max(size, fill_len) elements, copy-construct the head, x (once, or fill_len times) and the tail unless atend, destroy and free the old block, adopt the new one
+-// Leaf: ?_M_insert_overflow@?$vector@V?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@V?$allocator@
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B97CB0, 218 bytes (+ int3 padding), thiscall, `ret 14h` (five arguments).
+-// Identity: element `CCountedPointer<CUnprovenPointee_00b97cb0>` (descriptive: the pointee is a placeholder); evidence: its callers are the fill insert 0x00B97E90 (behind two resize bodies) and the push_back 0x00B98000; the destroy helper 0x00B96920 also serves CEngineScene::ResizeGrid, whose Ego_r grid holds map<long, map<long, CCountedPointer<CEngineSceneMap> > >, not a vector.
+-//   Family F011 (17 byte-identical bodies, one COMDAT per element type): the manifest label "std_vector_realloc_with_fill" is
+-//   propagated and behavioural. STLport 4.6 vector.c `_M_insert_overflow(pos, x, const __false_type&, fill_len, atend)`
+-//   (no EH: _STLP_TRY/_STLP_UNWIND are empty) with the three range helpers out of line.
+-// Callees: malloc 0x00BFEA0E (allocator::allocate), __uninitialized_copy 0x00B95F60 (head and tail), __uninitialized_fill_n
+-//   0x00B95FA0 (fill_len != 1), __destroy_aux 0x00B96920 (_M_clear's _Destroy), free 0x00BFEA14 (deallocate behind its null
+-//   test). The helpers are this element type's own COMDATs next to this body and are `__fastcall` in retail (first two
+-//   arguments in ecx/edx, the value and the tag on the stack, `ret 8` / `ret 4`).
+-// Shape: `(max)` through its references (`lea ecx,[esp+24h]` / `jb` / `lea ecx,[esp+10h]`), len in ebp, new_start in ebx,
+-//   the fill_len == 1 placement copy inline (both words, Info->RefCount bumped when set). Every __false_type temporary
+-//   lands on the atend argument slot (even while atend is still live: the tag is empty and never written); that needs
+-//   the same-TU noinline helper bodies below -- with bare declarations the first tag gets its own frame byte.
+-extern "C" void* __cdecl malloc(unsigned int size);                              // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);                                       // 0x00BFEA14
+-inline void* operator new(unsigned int, void* p) { return p; }
+-
++// std::vector<CCountedPointer<CEngineSceneGrid> >::_M_insert_overflow -- grow the storage, copy the prefix, fill n copies of x, copy the suffix, free the old block
++// Leaf: ?_M_insert_overflow@?$vector@V?$CCountedPointer@VCEngineSceneGrid@@@@V?$allocator@V?$CCountedPointer@VCEngineSceneGrid@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCEngineSceneGrid@@@@ABV3@ABU__false_type@2@I_N@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B97CB0, 218 bytes, thiscall, `ret 14h`. RELOCATION_MATCH.
++// Port (account B link-first, B_SCENEGRIDVEC_1; carried under A's batch-3 ruling (3)): the stand-in pointee CUnprovenPointee_00b97cb0 /
++//   row-local CCountedPointer model replaced by engine/CCountedPointer.h (FABLE_RETAIL_CCOUNTEDPOINTER + _RELEASEDATA: ReleaseData 0x00B953E0 out
++//   of line) + stlport/fable_containers.h. The pointee is CEngineSceneGrid: FableWin.pdb names vector<CCountedPointer<CEngineSceneGrid> > and
++//   CEngineSceneMap::ResizeLevels 0x00B94540 / vector ctor 0x00B97AF0 / resize 0x00B98170 bind these instances under that spelling.
++//   Explicit instantiation (pick-any); __fastcall helpers through the headers' existing opt-ins.
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #include "engine/CCountedPointer.h"
+-
+-
+-class CUnprovenPointee_00b97cb0;                    // descriptive: pointee type unproven
+-
+-namespace std {
+-
+-struct __false_type { __false_type() { } };
+-
+-template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-
+-template <class _InputIter, class _ForwardIter>
+-__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result,
+-                                                                  const __false_type&)
+-{
+-    _ForwardIter __cur = __result;
+-    for (; __first != __last; ++__first, ++__cur)
+-        _Construct(&*__cur, *__first);
+-    return __cur;
+-}
+-template <class _ForwardIter, class _Size, class _Tp>
+-__declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x,
+-                                                                    const __false_type&)
+-{
+-    _ForwardIter __cur = __first;
+-    for (; __n > 0; --__n, ++__cur)
+-        _Construct(&*__cur, __x);
+-    return __cur;
+-}
+-template <class _ForwardIterator>
+-__declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
+-{
+-    for (; __first != __last; ++__first)
+-        _Destroy(&*__first);
+-}
+-template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+-{
+-    __destroy_aux(__first, __last, __false_type());
+-}
+-
+-template <class _Tp> class allocator {
+-public:
+-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-template <class _Value, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
+-public:
+-    _Value _M_data;
+-};
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Tp* _M_start;                                          // +0x00
+-    _Tp* _M_finish;                                         // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;      // +0x08
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef _Tp* pointer;
+-    typedef unsigned int size_type;
+-    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+-protected:
+-    void _M_clear()
+-    {
+-        _Destroy(this->_M_start, this->_M_finish);
+-        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+-    }
+-    void _M_set(pointer __s, pointer __f, pointer __e)
+-    {
+-        this->_M_start = __s;
+-        this->_M_finish = __f;
+-        this->_M_end_of_storage._M_data = __e;
+-    }
+-    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
+-                            bool __atend = false);
+-};
+-template <class _Tp, class _Alloc>
+-void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
+-                                             size_type __fill_len, bool __atend)
+-{
+-    const size_type __old_size = size();
+-    const size_type __len = __old_size + (max)(__old_size, __fill_len);
+-    pointer __new_start = this->_M_end_of_storage.allocate(__len);
+-    pointer __new_finish = __new_start;
+-    __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, __false_type());
+-    // handle insertion
+-    if (__fill_len == 1) {
+-        _Construct(__new_finish, __x);
+-        ++__new_finish;
+-    } else
+-        __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
+-    if (!__atend)
+-        // copy remainder
+-        __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, __false_type());
+-    _M_clear();
+-    _M_set(__new_start, __new_finish, __new_start + __len);
+-}
+-template void vector<CCountedPointer<CUnprovenPointee_00b97cb0> >::_M_insert_overflow(CCountedPointer<CUnprovenPointee_00b97cb0>*, const CCountedPointer<CUnprovenPointee_00b97cb0>&, const __false_type&, unsigned int, bool);
+-} // namespace std
+\ No newline at end of file
++#include "stlport/fable_containers.h"
++class CEngineSceneGrid;
++template void std::vector<CCountedPointer<CEngineSceneGrid>, std::allocator<CCountedPointer<CEngineSceneGrid> > >::_M_insert_overflow(CCountedPointer<CEngineSceneGrid> *, CCountedPointer<CEngineSceneGrid> const &, std::__false_type const &, unsigned int, bool);

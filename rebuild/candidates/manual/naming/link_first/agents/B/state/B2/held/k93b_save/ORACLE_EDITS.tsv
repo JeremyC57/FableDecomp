@@ -1,0 +1,7 @@
+address	field	old	new
+00b97e90	name	std::vector<CCountedPointer<CUnprovenPointee_00b97cb0>, std::allocator<CCountedPointer<CUnprovenPointee_00b97cb0>>>::_M_fill_insert	std::vector::_M_fill_insert
+00b95fa0	name	_global::UninitFillN_CCountedPointer_00b95fa0	std::__uninitialized_fill_n
+00b96760	name	std::fill<CCountedPointer<CUnprovenPointee_00b97cb0> *, CCountedPointer<CUnprovenPointee_00b97cb0>>	std::fill
+00b96920	name	_global::DestroyRange_CountedPointer_00b96920	std::__destroy_aux
+00b967c0	name	_global::Move_CountedPointer_00b967c0	std::__copy
+00b95f60	name	std::_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>_>,std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>	std::__uninitialized_copy

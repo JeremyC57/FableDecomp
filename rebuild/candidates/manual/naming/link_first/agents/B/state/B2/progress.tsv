@@ -171,3 +171,22 @@ addr	status	kit_or_reason
 00b833f0	defer	binders 0x00B83D30 (CArray DeallocateMemory local std model, global __false_type) + cloth dtors 0x00B81E60 / 0x00B84030 (local class models, _Destroy_range stand-in) need class ports (CEngineClothSimulationMeshBase.h has an out-of-line virtual dtor; retail inlines it)
 00af0d80	defer	two pointee spellings: 0x00AF0FA0 (itself split: CGuiVarTransferStruct::Add 0x00AEEF40 binds it as CGuiVarTransferBase, emitter rows 0x00AEF1F0 / 0x00AEFAA0 as CParticleSystem); bytes are pointee-independent, no proof which
 009b61f0	defer	binder 0x00A385A0 AddSymbolDirty has a same-TU IPA stand-in body spelling __true_type/QAE (3 other binders IAE __false_type): needs header noinline body
+009b61f0	kit	B_CRCSYMINS_1 (k90; binder ports 00a385a0 + copy row 009b7a50)
+00a385a0	kit	B_CRCSYMINS_1 binder port
+009b7a50	kit	B_CRCSYMINS_1 copy row
+00a45bc0	kit	B_BONEHEAP_1 (k91)
+00a46040	kit	B_BONEHEAP_1 self (in band, not on B_LIST)
+00ad54f0	held	B_OPTFACEVEC_1 built (k92), gate step 5 stop: 0x00ACDB80 CUniqueVertex debt copy changed (R-B2-5)
+00ad1a00	held	R-B2-5 (k92)
+00aedca0	B_PEMITTER_1	pass
+00aedcd0	B_PEMITTER_1	pass
+00b97cb0	B_SCENEGRIDVEC_1	held R-B2-6
+00a462a0	kit	B_HEAPPOP_1 (k100)
+00a466f0	kit	B_HEAPPOP_1 (k100)
+00a2bbb0	defer	header __copy<C3DMeshInfo*> (k72/src/sib_00a2bbb0_00a2b030.cpp opt-ins) RELOCATION_MATCH, IDENTICAL to caller 0x00A2C910, but emits NEQ HEAD-debt pick-any ??4C3DMeshInfo (home 0x00A2B3C0)
+00bee7b0	defer	header __copy (k101/src/td.cpp + HAND_bee7b0.tsv) RELOCATION_MATCH, IDENTICAL to caller 0x00BEF510, but 6b: landed 0x00BEF580 _M_clear local model defines a DIFFERENT pick-any copy; port 0x00BEF580 first
+00b31a30	defer	CEngineCamera::CDebugScriptElement is a private nested struct: C2248 in the explicit instantiation (k101/src/dse.cpp); needs an R-B2-3-style access opt-in in CEngineCamera.h
+00b6bab0	defer	header __uninitialized_copy<CVertexShader*> (k101/src/vs.cpp) RELOCATION_MATCH, but its ??_G/??_7 CVertexShader pick-any copies differ from binders 0x00B6C120 / 0x00B6C5D0 local models (try gate 6b)
+00a5e7f0	defer	header __uninitialized_copy<const CStreamInfo*> (k101/src/si.cpp) DIFFER(118v61): CVertexStreamFormat copy chain differs
+00a37a80	defer	sibling-form __copy_backward<CClassTypeInfo*> DIFFER(100v103), differs from binder 0x00A37F40
+00a45990	kit	B_STDCOPY_1 (k101)
