@@ -1,0 +1,5 @@
+# leaf ?SetPPrimitiveFromType@CPhysicalPrimitiveInit@@QAE_NJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@UCPhysicalPrimitiveBase@@@@QAEXXZ
+NEQ	NEQ	0067f650	a2	pickany	8	11	n	y	?DeleteData@?$CCountedPointer@UCPhysicalPrimitiveBase@@@@SIXPAX@Z
+EQ	EQ	0067fc10	a	pickany	103	103	y	y	?Reset@?$CCountedPointer@UCPhysicalPrimitiveBase@@@@QAEXPAUCPhysicalPrimitiveBase@@@Z

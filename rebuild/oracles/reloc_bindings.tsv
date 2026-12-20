@@ -1643,7 +1643,6 @@ __imp__QueryPerformanceCounter@4	0143fe00	0062f790
 ??_7CBlurredAttitudesDef@@6B@	0125b8ac	0067c6d0
 ??1CResource@@UAE@XZ	009fc550	0067d610
 ??_7CPhysicalPrimitiveBase@@6B@	0125b97c	0067f570
-?Reset@?$CCountedPointer@UCPhysicalPrimitiveBase@@@@QAEXPAUCPhysicalPrimitiveBase@@@Z	0067fc10	0067f810
 ?g_PrimitivePrototypes@@3UCPrototypeVector@@A	013ba888	0067f810
 ?resize@?$CArray@UCVoiceEntry@@@@QAEXK@Z	00681340	00680950
 ?LinearInsert_00680cb0@@YIXPAUSElement8@@0U1@USCompare@@@Z	00680cb0	00680dc0
@@ -46238,3 +46237,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?SetStateGroupEnabled@CAIBrain@@QAEXABVCCharString@@_N@Z	0088b9e0	008302d0
 ?SetAllStateGroupsEnabled@CAIBrain@@QAEX_N@Z	0088b8c0	008302e0
 ?DeleteData@?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@SIXPAX@Z	00834970	00834970
+?Reset@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXPAVCPhysicalPrimitiveBase@NHitLocations@@@Z	0067fc10	0067f810

@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0067fc10   WARN RELOC_NAME: ?DeleteData@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@SIXPAX@Z -> 0067f650 labelled '_global::DeleteViaVtable0_0067f650'
+0067fc10   RELOCATION_MATCH PASS   Reset
+
+WINS: 1
+  0067fc10 RELOCATION_MATCH CCountedPointer_0067f650::?Reset@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXPAVCPhysicalPrimitiveBase@NHitLocations@@@Z

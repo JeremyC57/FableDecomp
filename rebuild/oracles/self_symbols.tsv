@@ -31623,3 +31623,4 @@ address	symbol	status	leaf_given
 008302c0	?IsStateGroupPresentAndEnabled@CThingAICreature@@QBE_NABVCCharString@@@Z	RELOCATION_MATCH	?IsStateGroupPresentAndEnabled@CThingAICreature@@QBE_NABVCCharString@@@Z
 008302d0	?SetStateGroupEnabled@CThingAICreature@@QAEXABVCCharString@@_N@Z	RELOCATION_MATCH	?SetStateGroupEnabled@CThingAICreature@@QAEXABVCCharString@@_N@Z
 008302e0	?SetAllStateGroupsEnabled@CThingAICreature@@QAEX_N@Z	RELOCATION_MATCH	?SetAllStateGroupsEnabled@CThingAICreature@@QAEX_N@Z
+0067fc10	?Reset@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXPAVCPhysicalPrimitiveBase@NHitLocations@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXPAVCPhysicalPrimitiveBase@NHitLocations@@@Z

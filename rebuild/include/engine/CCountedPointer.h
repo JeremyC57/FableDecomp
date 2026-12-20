@@ -378,8 +378,33 @@ public:
         }
     }
 #endif
-#ifdef FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
+#if defined(FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL) || defined(FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY)
+    // _DECL_ONLY (CX1 CX1_CPTR_2, ruling R4b; caller 0x0067F810 CPhysicalPrimitiveInit::SetPPrimitiveFromType): retail calls the Reset home
+    // (0x0067FC10) where the in-class body would emit its own pick-any copy. Declaration only; the home row instantiates the body.
     void Reset(T* data);
+#elif defined(FABLE_RETAIL_CCOUNTEDPOINTER_RESET_OWN_RELEASE)
+    // Per-TU opt-in, off by default (CX1 CX1_CPTR_2 one-row pilot, coordinator ruling 2026-12-20; row 0x0067FC10
+    // Reset<NHitLocations::CPhysicalPrimitiveBase>, speed TU): the default Reset with the default ReleaseData body written in place.
+    // FITTED TEXT, not the original: retail most likely wrote the plain `ReleaseData();` call (the default body below). An explicit
+    // instantiation of that default Reset also emits ReleaseData's in-class body as a pick-any COMDAT (VC7.1 instantiates the inline
+    // members it references), and that /O2 copy (53 bytes) differs from the retail size-form home 0x0044F3B2 (44 bytes, the _RELEASEDATA
+    // body); an optimize("s") context for the ReleaseData instantiation in the same TU does not change it (the pragma state at the end of
+    // the TU applies to both). Pair with FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY (ReleaseData declared, not emitted). Same
+    // expanded Reset bytes. Ask the coordinator before using it for a second Reset.
+    void Reset(T* data)
+    {
+        if (Info) {
+            --Info->RefCount;
+            if (Info->RefCount == 0) {
+                Info->DeleteFunc(Info->Data);
+                delete Info;
+            }
+        }
+        Info = 0;
+        Data = data;
+        if (data)
+            Info = new CCPPointerInfo(1, DeleteData, (void*)Data);
+    }
 #elif defined(FABLE_RETAIL_CCOUNTEDPOINTER_RESET_ELSE_NULL)
     // Opt-in (acctC agentC4, rows 0x005FF190 CreateMapMarkers / 0x0060EEB0 ConstructPCMapList, one TU): the same release and adopt
     // with the count block built from the argument and an explicit `else Info = 0;`. Same expanded bytes; c2 then costs the

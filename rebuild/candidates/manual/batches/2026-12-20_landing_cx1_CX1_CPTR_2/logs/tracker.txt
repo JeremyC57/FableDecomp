@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	0067fc10	split_unknown	->	agree_pdb	1	?Reset@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXPAVCPhysicalPrimitiveBase@NHitLocations@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

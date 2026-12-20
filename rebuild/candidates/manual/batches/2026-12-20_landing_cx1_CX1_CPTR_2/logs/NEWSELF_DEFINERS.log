@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 23036 landed candidate objects
+orphan check: symbol cache 23036 hits, 0 compiled ($S/orphan_cache)
+  ?Reset@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXPAVCPhysicalPrimitiveBase@NHitLocations@@@Z: 0 landed objects define or reference it, 0 not cleared

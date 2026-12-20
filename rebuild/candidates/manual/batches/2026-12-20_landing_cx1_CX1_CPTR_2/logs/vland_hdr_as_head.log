@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0067f810   WARN SHARED_HEADER_AVAILABLE CPhysicalPrimitiveInit (engine/CPhysicalPrimitiveInit.h)
+0067f810   RELOCATION_MATCH PASS   SetPPrimitiveFromType
+
+WINS: 1
+  0067f810 RELOCATION_MATCH CPhysicalPrimitiveInit::?SetPPrimitiveFromType@CPhysicalPrimitiveInit@@QAE_NJ@Z
