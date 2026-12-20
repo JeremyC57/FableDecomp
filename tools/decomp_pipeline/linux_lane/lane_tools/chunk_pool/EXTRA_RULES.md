@@ -1351,3 +1351,11 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   - The new header opt-in is mutually exclusive with PASS31 by #if order.
   - Differing copies outside the kit fall under the differing-definer rule.
   - Event-header kits are built one at a time.
+- **Last definers of a made-up global spelling (advisor, LF12_EVTCTOR_1 / LF12_EVTGDEL_2).** When a kit would remove the last retail
+  addresses of a made-up global spelling (here ??_GCEventBase@@UAEPAXI@Z) while landed rows outside it still define it through their own
+  vtables, those rows go first, in a precursor kit of the same form (mis-named-??_G ruling, EVTBASE form). The dependent kit stays held
+  until then, and gate step 3d is never waived in advance. Conditions:
+  - Size the precursor once, from the census cache and link_probe2: every definer and binder of the spelling and its ??_7 / ??1 companions.
+  - New class headers only where no definition exists under any filename. Members come from the PDB layouts, and main commits them alone.
+  - No row binds a CEventBase_Derived_<addr> spelling afterwards.
+  - A row whose retail ??_G is not the trivial shape gets its own kit or is held, with no fitting.
