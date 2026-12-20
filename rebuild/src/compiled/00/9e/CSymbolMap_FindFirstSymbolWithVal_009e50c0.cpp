@@ -13,26 +13,14 @@
 //   it; the four landed callers bind that spelling. In-place respelling of the row's existing local CSymbolInfo (was a global struct,
 //   leaf PBUCSymbolInfo@@); layout and body unchanged.
 #include "fable_compiler.h"
-class CCharStringData { public:
-    const char*   m_pChars;                        // +0x00
-    unsigned long m_length;                        // +0x04
-};
-long __fastcall Compare_00411570(const char* a, const char* b);   // 0x00411570
-
-class CCharString { public:
-    CCharStringData* m_pStringData;
-};
-
-static FABLE_FORCEINLINE bool SameText(CCharStringData* a, CCharStringData* b)
-{
-    if (a == b)
-        return true;
-    if (!a || !b)
-        return false;
-    if (a->m_length != b->m_length)
-        return false;
-    return Compare_00411570(a->m_pChars, b->m_pChars) == 0;
-}
+// LF8 (link-first, Compare_00411570 family E): the local CCharStringData / CCharString model, the SameText helper and the made-up declaration
+//   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the inlined
+//   CCharString::operator== calls ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body
+//   stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY as a pick-any copy identical to the home (with it VC7.1 knows the
+//   call writes no memory and keeps the key's data block in a register across the calls, as retail does).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+#include "fable_string.h"
 
 struct SSymbolPair;
 
@@ -63,9 +51,8 @@ const CSymbolMap::CSymbolInfo* CSymbolMap::FindFirstSymbolWithVal(const CCharStr
     const SSymbolPair* end = SLONGMap.m_pLast;
     const SSymbolPair* it = SLONGMap.m_pFirst;
     if (it != end) {
-        CCharStringData* key = group.m_pStringData;
         do {
-            if (SameText(it->second.GroupName.m_pStringData, key) && it->second.Val == value)
+            if (it->second.GroupName == group && it->second.Val == value)
                 return &it->second;
         } while (++it != end);
     }

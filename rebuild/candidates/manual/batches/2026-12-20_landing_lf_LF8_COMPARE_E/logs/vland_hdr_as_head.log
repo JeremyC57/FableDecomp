@@ -1,0 +1,14 @@
+addr       parity           behav  name
+009e50c0   WARN SHARED_HEADER_AVAILABLE CSymbolMap (engine/CSymbolMap.h)
+009e50c0   RELOCATION_MATCH PASS   FindFirstSymbolWithVal
+00aee180   WARN SHARED_HEADER_AVAILABLE CParticleSystem (engine/CParticleSystem.h)
+00aee180   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00aee180   RELOCATION_MATCH PASS   GetPParticleSystemFromName
+00aee1e0   WARN SHARED_HEADER_AVAILABLE CParticleSystem (engine/CParticleSystem.h)
+00aee1e0   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00aee1e0   RELOCATION_MATCH PASS   GetPParticleSystemFromName
+
+WINS: 3
+  009e50c0 RELOCATION_MATCH CSymbolMap::?FindFirstSymbolWithVal@CSymbolMap@@QBEPBVCSymbolInfo@1@ABVCCharString@@J@Z
+  00aee180 RELOCATION_MATCH CParticleEmitter::?GetPParticleSystemFromName@CParticleEmitter@@QAEPAUCParticleSystem@@ABVCCharString@@@Z
+  00aee1e0 RELOCATION_MATCH CParticleEmitter::?GetPParticleSystemFromName@CParticleEmitter@@QBEPBUCParticleSystem@@ABVCCharString@@@Z

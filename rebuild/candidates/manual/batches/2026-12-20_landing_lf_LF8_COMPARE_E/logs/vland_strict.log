@@ -1,0 +1,5 @@
+addr       parity           behav  name
+009c7ef0   RELOCATION_MATCH PASS   ConvertNarratorNameToIndex
+
+WINS: 1
+  009c7ef0 RELOCATION_MATCH NGameText::CDataBank::?ConvertNarratorNameToIndex@CDataBank@NGameText@@QBEJABVCCharString@@@Z

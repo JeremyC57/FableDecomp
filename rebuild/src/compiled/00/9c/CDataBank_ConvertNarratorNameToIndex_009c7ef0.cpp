@@ -5,32 +5,18 @@
 // (same data block, both blocks present with equal lengths, then Compare == 0 as `neg ; sbb al,al ; inc al`).
 // Layout: Narrators is the CArray<CCharString> at retail +0x204 (Ego_r.pdb +0x284; retail CArray is 0x0c bytes:
 // first/last/end) -- modelled locally.
-// Shape: an index loop against Size() (`(last - first) >> 2`, unsigned compare, re-read every iteration because the
-// loop calls out) with the element reached through a cursor pointer taken from the first element once (ebx, `add ebx,4`;
-// indexing `Narrators[i]` re-reads the array base each iteration); the key's data block is read
-// once after the entry test, i.e. copied into a local inside the non-empty arm of the rotated loop (the landed
-// 0x004AF740 shape).
+// Shape: a plain index loop against Size() (`(last - first) >> 2`, unsigned compare, re-read every iteration). With
+// Compare's body visible (FABLE_RETAIL_CBASICSTRING_COMPARE_BODY) VC7.1 knows the call writes no memory, so it rotates the
+// loop, walks the elements with a cursor (ebx, `add ebx,4`) and reads the key's data block once after the entry test.
 #include "fable_compiler.h"
-class CCharStringData { public:
-    const char*   m_pChars;                        // +0x00
-    unsigned long m_length;                        // +0x04
-};
-long __fastcall Compare_00411570(const char* a, const char* b);   // 0x00411570
-class CCharString { public:
-    CCharStringData* m_pData;
-};
-static FABLE_FORCEINLINE bool operator==(const CCharString& sa, const CCharString& sb)
-{
-    CCharStringData* a = sa.m_pData;
-    CCharStringData* b = sb.m_pData;
-    if (a == b)
-        return true;
-    if (!a || !b)
-        return false;
-    if (a->m_length != b->m_length)
-        return false;
-    return Compare_00411570(a->m_pChars, b->m_pChars) == 0;
-}
+// LF8 (link-first, Compare_00411570 family E): the local CCharStringData / CCharString model and the made-up declaration
+//   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the inlined
+//   CCharString::operator== calls ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body
+//   stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY as a pick-any copy identical to the home (with it VC7.1 knows the
+//   call writes no memory and keeps the key's data block in a register across the calls, as retail does).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+#include "fable_string.h"
 struct CCharStringArray {                          // CArray<CCharString>: first/last/end
     CCharString* m_pFirst;
     CCharString* m_pLast;
@@ -52,16 +38,9 @@ using NGameText::CDataBank;
 
 long NGameText::CDataBank::ConvertNarratorNameToIndex(const CCharString& name) const
 {
-    unsigned long i = 0;
-    if (i < Narrators.Size()) {
-        CCharString key = name;
-        const CCharString* it = &Narrators[0];
-        do {
-            if (*it == key)
-                return i;
-            ++i;
-            ++it;
-        } while (i < Narrators.Size());
+    for (unsigned long i = 0; i < Narrators.Size(); ++i) {
+        if (Narrators[i] == name)
+            return i;
     }
     return -1;
 }

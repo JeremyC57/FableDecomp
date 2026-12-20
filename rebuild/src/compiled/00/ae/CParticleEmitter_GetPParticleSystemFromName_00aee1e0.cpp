@@ -1,5 +1,5 @@
 // CParticleEmitter::GetPParticleSystemFromName(const CCharString& name) const -- returns the first particle system whose Name equals `name` (inline CCharString ==: same data block, or equal lengths and Compare == 0), else null
-// Leaf: GetPParticleSystemFromName
+// Leaf: ?GetPParticleSystemFromName@CParticleEmitter@@QBEPBUCParticleSystem@@ABVCCharString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AEE1E0, length 86 bytes (`ret 4`).
 // Overloads: this is the const lookup (called on the SOURCE emitter by CParticleEmitter::DatabaseCopy
 // 0x00AEF059); the byte-identical non-const twin 0x00AEE180 is called on `this` (0x00AEF00D).
@@ -13,33 +13,20 @@
 // front of it: two 4-byte lists, a 16-byte CVectorMap and a 0x24-byte parameter block). The
 // generated engine/CParticleEmitter.h keeps ParticleSystems opaque (16-byte PDB vector), so the
 // emitter is modelled locally.
-// Shape: the system's name is taken as a named pointer (`&system->GetName()`) and compared with a
-// FREE inline operator==(const CCharString&, const CCharString&) that re-reads `left.m_pData` /
-// `right.m_pData` at every use -- that keeps the name address in eax (`add eax,6Ch ; mov eax,[eax]`)
-// and the length compare in ecx; the member operator== with block locals (the landed 0x0081E9F0
-// form), a base-class accessor, a counted-pointer `operator->` and the pointer local alone all fold
-// the address into `mov eax,[ecx+6Ch]` (tried). `neg ; sbb al,al ; inc al` for Compare == 0; a hit
-// returns the re-read object pointer, a miss `xor eax,eax`.
+// Shape: the system's name is taken as a named pointer (`&system->GetName()`) and compared with fable_string.h's inline
+// CCharString::operator== (Compare's body visible: FABLE_RETAIL_CBASICSTRING_COMPARE_BODY), which keeps the name address in eax
+// (`add eax,6Ch ; mov eax,[eax]`) and the length compare in ecx. HEAD's local free operator==, which re-read both data pointers at
+// every use, gave the same bytes. `neg ; sbb al,al ; inc al` for Compare == 0; a hit returns the re-read object pointer, a miss
+// `xor eax,eax`.
 
-class CCharStringData { public:
-    const char*   m_pData;
-    unsigned long m_length;
-};
-
-long __fastcall Compare_00411570(const char* a, const char* b);           // 0x00411570
-
-class CCharString { public:
-    CCharStringData* m_pData;
-};
-
-inline bool operator==(const CCharString& left, const CCharString& right)
-{
-    if (left.m_pData == right.m_pData)
-        return true;
-    if (left.m_pData && right.m_pData && left.m_pData->m_length == right.m_pData->m_length)
-        return Compare_00411570(left.m_pData->m_pData, right.m_pData->m_pData) == 0;
-    return false;
-}
+// LF8 (link-first, Compare_00411570 family E): the local CCharStringData / CCharString model, the free operator== and the made-up declaration
+//   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the inlined
+//   CCharString::operator== calls ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body
+//   stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY as a pick-any copy identical to the home (with it VC7.1 knows the
+//   call writes no memory and keeps the key's data block in a register across the calls, as retail does).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+#include "fable_string.h"
 
 struct CParticleSystem {
     unsigned char _state[0x6c];
