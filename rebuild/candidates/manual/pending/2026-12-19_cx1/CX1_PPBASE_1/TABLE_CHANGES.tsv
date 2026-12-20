@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	??_7T@@6B@	0125b97c	0067f560	respell_batch CX1_PPBASE_1: every binder of this spelling is respelt (0067f560)
+add	??1CPhysicalPrimitiveBase@NHitLocations@@UAE@XZ	0067f560	0067f560	respell_batch CX1_PPBASE_1: the PDB spelling, bound by 0067f560
+add	??_7CPhysicalPrimitiveBase@NHitLocations@@6B@	0125b97c	0067f560	respell_batch CX1_PPBASE_1: the PDB spelling, bound by 0067f560
