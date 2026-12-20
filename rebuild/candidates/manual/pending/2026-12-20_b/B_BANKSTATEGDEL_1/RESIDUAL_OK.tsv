@@ -1,0 +1,6 @@
+symbol	reason
+??_GCBankStateBlock@@UAEPAXI@Z	respell_batch: the text census greps `?::?`, which also matches 4 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A00920
+??_GCBankStateBlock@@UAEPAXI@Z	respell_batch: the text census greps `?::?`, which also matches 4 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A61F70
+?UpdateDiskCacheTexture@CEngineSurfaceCompositionManager@@AAE_NAAVCCompositeSurfaceCache@@K_N@Z	respell_batch: the text census greps `CEngineSurfaceCompositionManager::UpdateDiskCacheTexture`, which also matches 4 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00B2D330
+?CreateNewBankMap@CEngineWorldMap@@AAEKABVCCharString@@@Z	respell_batch: the text census greps `CEngineWorldMap::CreateNewBankMap`, which also matches 11 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00B3FF70
+??_GCBankStateBlock@@UAEPAXI@Z	respell_batch: the text census greps `?::?`, which also matches 4 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00B43B30

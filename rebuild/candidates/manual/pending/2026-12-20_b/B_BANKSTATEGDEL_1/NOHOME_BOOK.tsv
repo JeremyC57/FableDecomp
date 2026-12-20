@@ -1,0 +1,2 @@
+symbol	shape	source	note
+??_GCBankStateBlock@@UAEPAXI@Z	addr:009fcca0	B_BANKSTATEGDEL_1	slot 0 of the CBankStateBlock vftable 0x0129C82C, reached by the derived ??_G leaves through the base vtable the inline CBankStateBlock constructor stores; the 31-byte scalar body grades EQ at 0x009FCCA0 (home row leaf ??_G, no self_symbols line while six rows shared the spelling; reloc_bindings binds its ??_E alias there, witness 0x00A2D650)
