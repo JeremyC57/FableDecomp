@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+00c087b0	??0CInitialiseAtmosOptions@LHA@@QAE@XZ	one-source:fablewin-tpi-ctor	FableWin TPI 0x70B76 / 0x70B7B (the class declares its default constructor out of line); landed callers 0x00A3E850 / 0x00A3E920 bind it	C
