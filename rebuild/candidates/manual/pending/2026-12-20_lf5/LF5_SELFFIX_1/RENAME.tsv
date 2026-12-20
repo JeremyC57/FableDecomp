@@ -1,0 +1,4 @@
+old	new	address	note
+?AddChild@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	?AddChildDynamically@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	00533cc0	the self (respell_batch)
+?_M_insert_overflow@?$CCountedVector@VCComponent@NUISystem@@@@QAEXPAV?$CCountedPointer@VCComponent@NUISystem@@@@ABV2@ABU__false_type@@K_N@Z	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCComponent@NUISystem@@@@ABV3@ABU__false_type@2@I_N@Z	00533cc0	the call / reference to 0x005359D0 (respell_batch)
+??1CCriticalSectionLock@@QAE@XZ	?Release@CCriticalSectionLock@@QAEXXZ	00a62960	the self (respell_batch)

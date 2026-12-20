@@ -1,0 +1,3 @@
+symbol	reason
+?AddChild@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	respell_batch: the text census greps `CComponent::AddChild`, which also matches 19 other landed rows and 24 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00533CC0
+??1CCriticalSectionLock@@QAE@XZ	respell_batch: the text census greps `CCriticalSectionLock::~CCriticalSectionLock`, which also matches 2 other landed rows and 11 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A62960

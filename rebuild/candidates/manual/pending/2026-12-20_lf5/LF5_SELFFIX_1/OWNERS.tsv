@@ -1,0 +1,3 @@
+address	leaf
+00533cc0	?AddChildDynamically@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+00a62960	?Release@CCriticalSectionLock@@QAEXXZ
