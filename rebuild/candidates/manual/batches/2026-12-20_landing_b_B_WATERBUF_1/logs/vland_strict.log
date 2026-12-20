@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00564870   RELOCATION_MATCH PASS   Dtor_CCharStringBase_00564870
+00b6d4b0   RELOCATION_MATCH PASS   DeleteConstantBuffers
+
+WINS: 2
+  00564870 RELOCATION_MATCH _global::?_Dest_val_CSymbolInfo___@@YIXPAUPair@@@Z
+  00b6d4b0 RELOCATION_MATCH _Dest_val<std::allocator<std::pair<CCharString,CSymbolMap::CSymbolInfo>_>,std::pair<CCharString,CSymbolMap::?DeleteConstantBuffers@CEngineWaterRenderer@@AAEXXZ

@@ -1,0 +1,4 @@
+NOTE	rebuild/src/compiled/00/b6/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00b6d4b0.cpp: new local class CAddressOfDeleteConstantBuffers (no shared header)
+NOTE	rebuild/tests/00/b6/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00b6d4b0_test.cpp: new local class TestIndexBuffer (no shared header)
+NOTE	rebuild/tests/00/b6/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00b6d4b0_test.cpp: new local class TestVertexBuffer (no shared header)
+NOTE	rebuild/tests/00/b6/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00b6d4b0_test.cpp: new local class TestWaterRenderer (no shared header)

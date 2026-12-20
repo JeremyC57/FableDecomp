@@ -1,0 +1,9 @@
+selection	2	2	same
+size	28	28	same
+value	0	0	same
+bytes	bd0d8c18408537b0f83709e76d9dc8eeabf0d065	bd0d8c18408537b0f83709e76d9dc8eeabf0d065	same
+relocs	3	3	same
+  reloc	+7	type 20	?Uninitialise@CIndexBuffer@@QAEXXZ
+  reloc	+f	type 20	?Uninitialise@CIndexBuffer@@QAEXXZ
+  reloc	+18	type 20	?Uninitialise@CVertexBufferWin32@@QAEXXZ
+IDENTICAL

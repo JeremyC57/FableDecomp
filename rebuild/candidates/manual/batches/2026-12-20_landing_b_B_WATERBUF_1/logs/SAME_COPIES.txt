@@ -1,0 +1,2 @@
+SAME	0x00B6D4B0 new self (pickany) v 0x00B71880 (pickany): ?DeleteConstantBuffers@CEngineWaterRenderer@@AAEXXZ [comdat_cmp IDENTICAL]
+SAME	0x00B71880 selection 1 -> 2 (pickany) v 0x00B6D4B0 (pickany): ?DeleteConstantBuffers@CEngineWaterRenderer@@AAEXXZ [comdat_cmp IDENTICAL]

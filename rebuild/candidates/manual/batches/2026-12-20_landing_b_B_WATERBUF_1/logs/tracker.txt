@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	00a63200	split_fixable	->	agree_pdb	1	?Uninitialise@CVertexBufferWin32@@QAEXXZ
+MOVE	00ac1ee0	split_fixable	->	agree_pdb	1	?Uninitialise@CIndexBuffer@@QAEXXZ
+MOVE	00b6d4b0	agree_unverified	->	agree_pdb	1	?DeleteConstantBuffers@CEngineWaterRenderer@@AAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

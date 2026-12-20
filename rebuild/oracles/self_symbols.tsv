@@ -21045,7 +21045,7 @@ address	symbol	status	leaf_given
 00b6cd80	?erase@?$vector@VCTVertexLandscapeBackground@@V?$allocator@VCTVertexLandscapeBackground@@@std@@@std@@QAEPAVCTVertexLandscapeBackground@@PAV3@0@Z	MATCH	?erase@
 00b6d420	?LoadSea@CEngineWaterRenderer@@QAEXAAVCMemoryDataInputStream@@@Z	RELOCATION_MATCH	LoadSea
 00b6d480	?ReleaseSeaBuffers@CEngineWaterRenderer@@QAEXXZ	RELOCATION_MATCH	ReleaseSeaBuffers
-00b6d4b0	?Dest_val_CSymbolInfo___@@YIXPAUDestPair@@@Z	RELOCATION_MATCH	DeleteConstantBuffers
+00b6d4b0	?DeleteConstantBuffers@CEngineWaterRenderer@@AAEXXZ	RELOCATION_MATCH	?DeleteConstantBuffers@CEngineWaterRenderer@@AAEXXZ
 00b6d4d0	?OpenStaticMapForUse@CEngineWaterRenderer@@QAEXPAVCStaticMapBankFile@@VCCharString@@@Z	RELOCATION_MATCH	OpenStaticMapForUse
 00b6d500	?FrameEnd@CEngineWaterRenderer@@UAEXABVCEngineComponentParams@@@Z	MATCH	?FrameEnd@CEngineWaterRenderer@@UAEXABVCEngineComponentParams@@@Z
 00b6d600	?CloseStaticMap@CLocalDetailCacheMap_00b6d600@@QAEXXZ	RELOCATION_MATCH	CloseStaticMap

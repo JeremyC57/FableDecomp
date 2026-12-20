@@ -44238,10 +44238,6 @@ _sub	004292c0	005925ca
 ??$__partial_sort@PAU?$pair@VC3DVector@@J@std@@U12@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x2f9899e2@@@std@@YIXPAU?$pair@VC3DVector@@J@0@000UCCompareTargetedPositionsForFirstPersonTargeting@?A0x2f9899e2@@@Z	0080ac10	0080b1a0
 ??$__unguarded_insertion_sort@PAU?$pair@VC3DVector@@J@std@@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x9df8ec47@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0UCCompareTargetedPositionsForFirstPersonTargeting@?A0x9df8ec47@@@Z	00808a30	00809e40
 ??$__unguarded_linear_insert@PAU?$pair@VC3DVector@@J@std@@U12@UCCompareTargetedPositionsForFirstPersonTargeting@?A0xbde33441@@@std@@YIXPAU?$pair@VC3DVector@@J@0@U10@UCCompareTargetedPositionsForFirstPersonTargeting@?A0xbde33441@@@Z	008074a0	00808120
-??1A@@QAE@XZ	0099eae0	00564870
-??1A@@QAE@XZ	00ac1ee0	00b6d4b0
-??1B@@QAE@XZ	0099b510	00564870
-??1B@@QAE@XZ	00a63200	00b6d4b0
 ??1CVtable_012b9584@@UAE@XZ	00c69870	00c698b0
 ??_7C3DAnimationUtil@@6B@	012b5de0	00c3f7b0
 ??_7C3DAnimationUtil@@6B@	012b8e20	00c573e0
@@ -46286,3 +46282,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ??_GCShaderBankStateBlock@@UAEPAXI@Z	00a61f70	00a61f70
 ?CreateNewBankMap@CEngineWorldMap@@AAEKABVCCharString@@@Z	00b3ff70	00b3ff70
 ??_GCStaticMapBankStateBlock@@UAEPAXI@Z	00b43b30	00b43b30
+?DeleteConstantBuffers@CEngineWaterRenderer@@AAEXXZ	00b6d4b0	00b6d4b0

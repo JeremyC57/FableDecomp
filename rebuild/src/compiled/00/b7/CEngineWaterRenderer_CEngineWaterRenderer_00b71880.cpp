@@ -8,7 +8,7 @@
 //   its only caller is the class's ??_G 0x00B7EE60 (vtable slot 0). The catalog label "~CEnginePrimitiveRendererSharedData" is wrong
 //   (that destructor is 0x00B36EC0).
 // Body: DeleteConstantBuffers() (Ego_r / FableWin ?DeleteConstantBuffers@CEngineWaterRenderer@@AAEXXZ; retail keeps an out-of-line
-//   copy at 0x00B6D4B0 and inlines it here: CIndexBuffer::Uninitialise 0x00AC1EE0 on +0x0C / +0x20, CVertexBufferWin32::Uninitialise
+//   copy at 0x00B6D4B0 (the rule 3 home; this row used to define a strong copy, now the header opt-in's inline body) and inlines it here: CIndexBuffer::Uninitialise 0x00AC1EE0 on +0x0C / +0x20, CVertexBufferWin32::Uninitialise
 //   0x00A63200 on +0x34) and UninitialiseDynamicTextures() (?UninitialiseDynamicTextures@CEngineWaterRenderer@@AAEXXZ, inline:
 //   CGPUScratchBufferTextureManager::FreeMemoryPage 0x00F37030 on the resource manager's scratch manager, then the handle cleared).
 //   The rest is the implicit member destruction: ~CCountedPointer x2, ~CCharString 0x0099EAE0 x3, the tesselators' CArrays, Settings
@@ -22,6 +22,7 @@
 //   places GPUScratchBufferTextureManager at +0x33C0; retail reads it at +0x3190 (here and in the landed 0x00B23F60 / 0x00B6D630),
 //   because retail CShaderDataBank is 0x14 bytes shorter (28 banks before it).
 #define FABLE_RETAIL_CENGINEWATERRENDERER
+#define FABLE_RETAIL_CENGINEWATERRENDERER_DELETECONSTANTBUFFERS_INLINE   // link-first B2 (B_WATERBUF_1): the one header text of the body
 #define FABLE_RETAIL_CENGINERESOURCEMANAGER
 #include "engine/CEngineWaterRenderer.h"
 #include "engine/CEngineResourceManager.h"
@@ -30,13 +31,6 @@ class CGPUScratchBufferTextureManager { public:
     void FreeMemoryPage(long page);                    // 0x00F37030 ?FreeMemoryPage@CGPUScratchBufferTextureManager@@QAEXJ@Z
 };
 namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }    // 0x01436E98 (descriptive; no PDB name for this global)
-
-void CEngineWaterRenderer::DeleteConstantBuffers()
-{
-    ForegroundIndexBuffers.Uninitialise();
-    ForegroundTextureIndexBuffers.Uninitialise();
-    ForegroundTextureVertexBuffers.Uninitialise();
-}
 
 void CEngineWaterRenderer::UninitialiseDynamicTextures()
 {

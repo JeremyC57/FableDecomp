@@ -564,6 +564,18 @@ public:
     float                WaterBumpFactor;                                // +0x5c0
 };
 #endif
+#ifdef FABLE_RETAIL_CENGINEWATERRENDERER_DELETECONSTANTBUFFERS_INLINE
+// Opt-in (B_WATERBUF_1, rule 3 home 0x00B6D4B0, the body-in-header + address-of helper form): FableWin.pdb / Ego_r.pdb
+// ?DeleteConstantBuffers@CEngineWaterRenderer@@AAEXXZ (private). Retail compiles it with the destructor: ~CEngineWaterRenderer 0x00B71880
+// expands it inline, and the out-of-line copy is 0x00B6D4B0 (27 bytes). One text for both rows: the home row emits the pick-any copy
+// through a scaffolding helper, the destructor row expands it and emits no copy.
+inline void CEngineWaterRenderer::DeleteConstantBuffers()
+{
+    ForegroundIndexBuffers.Uninitialise();
+    ForegroundTextureIndexBuffers.Uninitialise();
+    ForegroundTextureVertexBuffers.Uninitialise();
+}
+#endif
 
 #ifdef FABLE_RETAIL_CENGINEWATERRENDERER_ADDTORENDERLIST
 // Opt-in bodies (wf3, row 0x00BE7BE0; names FableWin.pdb). Retail also holds an out-of-line copy of each, unreferenced and not in

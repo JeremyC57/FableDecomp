@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00b71880   WARN SHARED_HEADER_AVAILABLE CGPUScratchBufferTextureManager (engine/CGPUScratchBufferTextureManager.h)
+00b71880   RELOCATION_MATCH PASS   ~CEngineWaterRenderer
+
+WINS: 1
+  00b71880 RELOCATION_MATCH CEngineWaterRenderer::??1CEngineWaterRenderer@@UAE@XZ
