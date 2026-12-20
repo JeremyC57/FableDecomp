@@ -1,0 +1,53 @@
+diff --git a/rebuild/include/engine/CCodaSource.h b/rebuild/include/engine/CCodaSource.h
+index 2d31b6dd8d..3bccd8b4c8 100644
+--- a/rebuild/include/engine/CCodaSource.h
++++ b/rebuild/include/engine/CCodaSource.h
+@@ -31,7 +31,15 @@ public:
+ #ifdef FABLE_RETAIL_CSALSW2D_CALCPARAMS_PASS29
+  bool IsStereoFilter() const { return (m_ffStatus & 0x10000) != 0; }
+ #endif
++#ifdef FABLE_RETAIL_CCODASOURCE_INLINE_DTOR
++ // Retail opt-in (CX1_CODASRC_1, row 0x00C3CF40): the GameCODA SDK 2.10 inline destructor (CODAApi.lib emits ??1CCodaSource@@UAE@XZ only
++ // as pick-any COMDATs, selection 2, in CodaContext.obj / Coda2DSource.obj, and inlines it into ??_GCCodaSource in CodaSource.obj): it
++ // calls Release (needs FABLE_RETAIL_PASS22_CCODA3D_CREATE) and the queue member's inline destructor runs after it (needs
++ // FABLE_RETAIL_CCODABUFFERQUEUE_SDK). Native 0x00C3CF40 is the out-of-line copy. Add-only: the default branch keeps the declaration.
++ virtual ~CCodaSource() { Release(); }
++#else
+  virtual ~CCodaSource();
++#endif
+ #ifndef FABLE_RETAIL_CCODACONTEXT_PROCESS
+  #ifndef FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+  #ifndef FABLE_RETAIL_PASS22_CCODA3D_CREATE
+@@ -56,8 +64,16 @@ public:
+  // Retail opt-in (Codex pass22): original const Get2D identity and native Is3D query.
+  CCoda2DSource* Get2D()const;
+ #endif
++#ifdef FABLE_RETAIL_CCODASOURCE_INLINE_QUERIES
++ // Retail opt-in (CX1_CODASRC_1, rows 0x00C3CFA0 / 0x00C3CFB0): the GameCODA SDK 2.10 in-class bodies (CODAApi.lib emits
++ // ?Is3D@CCodaSource@@UBE_NXZ, 3 bytes, and ?IsCreated@CCodaSource@@UBE_NXZ, 8 bytes, only as pick-any COMDATs, selection 2, in
++ // CodaSource.obj / CodaContext.obj / Coda2DSource.obj; byte-identical to retail). A unit that emits the vftable emits them. Add-only.
++ virtual bool Is3D()const{return false;}
++ virtual bool IsCreated()const{return (bool)(m_ffCaps!=(unsigned int)-1);}
++#else
+  virtual bool Is3D()const;
+  virtual bool IsCreated()const;
++#endif
+  virtual bool Create(unsigned int);
+ #ifdef FABLE_RETAIL_PASS22_CCODA3D_CREATE
+  virtual void Release();
+diff --git a/rebuild/include/engine/CCodaBufferQueue.h b/rebuild/include/engine/CCodaBufferQueue.h
+index 053e6980b1..5047335373 100644
+--- a/rebuild/include/engine/CCodaBufferQueue.h
++++ b/rebuild/include/engine/CCodaBufferQueue.h
+@@ -40,6 +40,11 @@ public:
+  // Retail opt-in (NFB19 rmbuf, row 0x00C44270): SDK 2.10 CodaBufferQueue.obj public ?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z
+  // (R-NFB19-1: best-evidence name; the native fork releases the slot's buffer through 0x00C3C5F0).
+  bool RemoveBuffer(unsigned int);
++#endif
++#ifdef FABLE_RETAIL_CCODABUFFERQUEUE_CTOR
++ // Retail opt-in (CX1_CODASRC_1, row 0x00C44250): the GameCODA SDK 2.10 out-of-line constructor ??0CCodaBufferQueue@@QAE@XZ (CODAApi.lib
++ // CodaBufferQueue.obj, strong, 31 bytes, byte-identical to retail); CCodaSource's constructor 0x00C42D60 calls it. Add-only.
++ CCodaBufferQueue();
+ #endif
+  unsigned int GetSize()const{return m_nBuffers;}
+  bool IsCreated()const{return GetSize()!=0;}
