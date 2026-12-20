@@ -1,0 +1,2 @@
+HEAD	0097df60 (pickany) v 0x00835620 (strong): ??0CBrainOutput@@QAE@XZ
+HEAD	0097df60 (pickany) v 0x0093E760 (strong): ?SetAsLookAtThing@CBrainOutput@@QAEXPBVCThing@@J@Z

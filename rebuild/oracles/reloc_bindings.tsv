@@ -42903,7 +42903,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Copy@CBaseDef@@QAEXPBVCDefClassBase@@@Z	00431f10	004e3fd0
 ?Copy@SubMember@@QAEXPBU1@@Z	00471832	004ebbf2
 ?Copy_004611f5@SubDef@@QAEXPBX@Z	004611f5	004611d6
-?CountedDestroy@@YIXPAX@Z	00668610	0097df60
 ?CreatePhysicalBarrierThing@@YIPAVCThing@@ABVC3DVector@@0M@Z	007fd4b0	008f5490
 ?CurrentSetting@X_00c3f110@@3IA	0139ca04	00c3f110
 ?DeleteData@?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@SIXPAX@Z	00aecca0	00aeccc0
