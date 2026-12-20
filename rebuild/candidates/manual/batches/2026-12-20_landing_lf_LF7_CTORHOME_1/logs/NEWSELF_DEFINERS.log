@@ -1,0 +1,5 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 7821 landed candidate objects
+orphan check: symbol cache 7821 hits, 0 compiled ($S/orphan_cache)
+  ??0CActiveEntityScriptBase@@QAE@ABVCScriptThing@@_KK@Z: 172 landed objects define or reference it, 172 not cleared
+  ??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z: 543 landed objects define or reference it, 543 not cleared

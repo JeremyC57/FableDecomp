@@ -5389,7 +5389,6 @@ __imp__CoTaskMemFree@4	01440630	00cb1cc0
 ??0CScriptThing@@QAE@PAX@Z	004abe90	00ef2150
 ??_7CEntityScriptBase@@6B@	012c3224	00cdfeb0
 ??1ScriptThingCopy@@QAE@XZ	004aa840	00cdff50
-??0CScriptProcessBase@@QAE@JJM@Z	00a44740	00ce1110
 ??_7CActiveEntityScriptBase@@6B@	012c3594	00ce1110
 ??_7CSpawnedFuncBase@@6B@	012c2f9c	00ce1110
 ?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	00cb7940	00d15090
@@ -7432,7 +7431,6 @@ _s_BlockCornerOffsets	01385818	0063aee0
 ?ConvertToThisVersion@?$CReplaceSerialise@VCFileFormatBrush@@VCOldFileFormatBrush@@@@SIXPAX@Z	00825d40	00826a00
 ?ConvertToThisVersion@?$CReplaceSerialise@VCFileFormatHeightMapCell@@VCOldFileFormatHeightMapCell6@@@@SIXPAX@Z	008273d0	008275b0
 ?GetMaxSize@COldFileFormatHeightMapCell6@@SIJJJ@Z	00826560	008275b0
-??0CScriptProcessBase@@QAE@_NJM@Z	00a44740	00cdd450
 ?TransferBinaryIn@?$CPersistTraits@W4EGameAction@@@@QBEXAAUCMemoryDataInputStreamReader@@PAW4EGameAction@@@Z	00475b93	00475aa6
 ?TransferBinaryIn@?$CPersistTraits@UCUIMiniMapMarker@@@@QBEXAAUCMemoryDataInputStreamReader@@PAUCUIMiniMapMarker@@@Z	00614af0	006194a0
 ?resize@?$vector@UCUIMiniMapMarker@@@std@@QAEXI@Z	00619220	006194a0

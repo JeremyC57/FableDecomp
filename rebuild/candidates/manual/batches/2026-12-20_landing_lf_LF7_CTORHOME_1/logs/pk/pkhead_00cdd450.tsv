@@ -1,0 +1,4 @@
+# leaf ??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ
+EQ	EQ	00cdd4f0	b,c	pickany	53	53	n	n	??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ
+NOHOME_EQ	NOHOME_EQ	00cdd4a0	nohome	pickany	30	30	n	y	??_GCSpawnedFuncBase@@UAEPAXI@Z

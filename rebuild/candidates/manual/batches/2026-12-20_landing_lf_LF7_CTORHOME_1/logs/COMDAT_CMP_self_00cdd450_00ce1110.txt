@@ -1,0 +1,10 @@
+selection	2	2	same
+size	80	80	same
+value	0	0	same
+bytes	20621ff2ce7cf6cab96829ef157d08d6cbe59e51	20621ff2ce7cf6cab96829ef157d08d6cbe59e51	same
+relocs	4	4	same
+  reloc	+d	type 20	??0CSuspendableProcessMicrothread@@IAE@_NJM@Z
+  reloc	+25	type 6	??_7CSpawnedFuncBase@@6B@
+  reloc	+30	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+38	type 20	??0CCharString@@QAE@XZ
+IDENTICAL

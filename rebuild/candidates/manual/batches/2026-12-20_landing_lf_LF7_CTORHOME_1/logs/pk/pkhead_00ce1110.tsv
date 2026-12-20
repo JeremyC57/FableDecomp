@@ -1,0 +1,7 @@
+# leaf ??0CActiveEntityScriptBase@@QAE@ABVCScriptThing@@_KK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CScriptThingImpPointer@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CPredicatePointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CEntityScriptPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	80	-	n	n	??0CSpawnedFuncBase@@QAE@ABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CBaseObject@@QAE@ABV0@@Z
+EQ	EQ	004abe90	b,c	pickany	33	33	n	n	??0CScriptThing@@QAE@ABV0@@Z

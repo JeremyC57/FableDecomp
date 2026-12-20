@@ -1,0 +1,2 @@
+00ce1200.obj : error LNK2005: "public: __thiscall CSpawnedFuncBase::CSpawnedFuncBase(class CCharString const &,unsigned long)" (??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z) already defined in 00cdd450.obj
+00ce1200.obj : error LNK2005: "public: __thiscall CActiveEntityScriptBase::CActiveEntityScriptBase(class CScriptThing const &,unsigned __int64,unsigned long)" (??0CActiveEntityScriptBase@@QAE@ABVCScriptThing@@_KK@Z) already defined in 00ce1110.obj

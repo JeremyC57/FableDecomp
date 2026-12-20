@@ -10,20 +10,20 @@
 // Shape: `new` of the class with the constructor (retail body 0x00CE1110) defined inline is this TU's emitter of the vtable and so
 //   of ??_G (descriptive emitter name, not graded).
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_CTOR_BODY
+#define FABLE_RETAIL_CACTIVEENTITYSCRIPTBASE_CTOR_BODY
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CActiveEntityScriptBase.h"
 
-inline CSpawnedFuncBase::CSpawnedFuncBase(const CCharString& name, unsigned long id)
-    : CSuspendableProcessMicrothread(true, 0x40, 0.1f), ID(id), LastScriptFrame(-1), CurrentScriptFrame(-1), Name(name),
-      FuncPaused(false), Interrupted(false)
-{
-}
-inline CActiveEntityScriptBase::CActiveEntityScriptBase(const CScriptThing& entity, FableNScriptUInt64 uid, unsigned long flags)
-    : CSpawnedFuncBase(entity.GetName(), 1), Flags(flags), EntityUID(uid), Entity(entity)
-{
-}
+// LF7 (link-first, LF7_CTORHOME_1): both constructor bodies now come from the shared headers' guarded opt-ins
+//   (FABLE_RETAIL_CSPAWNEDFUNCBASE_CTOR_BODY, FABLE_RETAIL_CACTIVEENTITYSCRIPTBASE_CTOR_BODY), the one text the homes 0x00CDD450 / 0x00CE1110
+//   also compile, so this TU's pick-any copies are identical to theirs (they were row text here: an LNK2005 against the strong
+//   0x00CDD450 / 0x00CE1110). FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY (existing opt-in) expands the Entity copy in place, as retail 0x00CE1110 does.
 CActiveEntityScriptBase* NewActiveEntityScriptBase(const CScriptThing& entity, FableNScriptUInt64 uid, unsigned long flags)
 {
     return new CActiveEntityScriptBase(entity, uid, flags);

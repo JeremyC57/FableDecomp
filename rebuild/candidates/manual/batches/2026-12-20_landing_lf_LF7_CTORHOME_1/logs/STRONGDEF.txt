@@ -1,0 +1,5 @@
+SAME	0x00CDD450 selection 1 -> 2 (pickany) v 0x00CDD4A0 (pickany): ??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z [comdat_cmp IDENTICAL]
+SAME	0x00CDD450 selection 1 -> 2 (pickany) v 0x00CE1110 (pickany): ??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z [comdat_cmp IDENTICAL]
+SAME	0x00CDD450 selection 1 -> 2 (pickany) v 0x00CE1200 (pickany): ??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z [comdat_cmp IDENTICAL]
+SAME	0x00CDD450 selection 1 -> 2 (pickany) v 0x00E95F10 (pickany): ??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z [comdat_cmp IDENTICAL]
+SAME	0x00CE1110 selection 1 -> 2 (pickany) v 0x00CE1200 (pickany): ??0CActiveEntityScriptBase@@QAE@ABVCScriptThing@@_KK@Z [comdat_cmp IDENTICAL]

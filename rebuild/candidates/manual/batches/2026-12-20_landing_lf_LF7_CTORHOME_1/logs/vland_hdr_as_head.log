@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00cdd450   RELOCATION_MATCH PASS   CSpawnedFuncBase
+00ce1110   RELOCATION_MATCH PASS   CActiveEntityScriptBase
+
+WINS: 2
+  00cdd450 RELOCATION_MATCH CSpawnedFuncBase::??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z
+  00ce1110 RELOCATION_MATCH CActiveEntityScriptBase::??0CActiveEntityScriptBase@@QAE@ABVCScriptThing@@_KK@Z

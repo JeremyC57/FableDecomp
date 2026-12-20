@@ -1,0 +1,12 @@
+selection	2	2	same
+size	153	153	same
+value	0	0	same
+bytes	187eba881aa74c11c88521e447cea66e27183de0	187eba881aa74c11c88521e447cea66e27183de0	same
+relocs	6	6	same
+  reloc	+1e	type 20	??0CSuspendableProcessMicrothread@@IAE@_NJM@Z
+  reloc	+2b	type 6	??_7CSpawnedFuncBase@@6B@
+  reloc	+3d	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+45	type 20	??0CCharString@@QAE@XZ
+  reloc	+61	type 6	??_7CActiveEntityScriptBase@@6B@
+  reloc	+7b	type 6	??_7CScriptThing@@6B@
+IDENTICAL

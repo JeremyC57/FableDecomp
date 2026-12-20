@@ -1,5 +1,5 @@
 // CSpawnedFuncBase::CSpawnedFuncBase(const CCharString& name, unsigned long id) -- build a spawned script function: a 0x40-word, 0.1-timeslice running process with the given name and ID, no frames run, no region, no predicate
-// Leaf: ??0CSpawnedFuncBase
+// Leaf: ??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00CDD450, 80 bytes, `__fastcall`, `ret 8`; vtable 0x012C2F9C. The manifest label
 //   (CSpawnedFunc<NScript::CExpression_FollowScript> ctor) is propagated: the body stores only the base vtable and takes two
@@ -12,44 +12,20 @@
 //   engine/CSpawnedFuncBase.h flattens the vptr into a data member, so it cannot carry the vtable store or the base ctor call.
 // Shape: member-initialiser order (ID, both frames -1, Name copy, AssociatedRegionName default, the two bools, the counted
 //   pointer's inline zeroing ctor); no /EHsc (retail has no EH frame).
-class CCharString {                                       // one pointer to the shared string data
-public:
-    void* PStringData;                                    // +0x00
-    CCharString();                                        // 0x0099E4B0
-    CCharString(const CCharString& other);                // 0x0099EC30
-    ~CCharString();                                       // 0x0099EAE0
-};
-namespace NScript { class CPredicateBase; }
+// Home change (LF7, link-first, LF7_CTORHOME_1; rule 3, the unit / no-helper form): the body is the shared engine/CSpawnedFuncBase.h
+//   opt-in FABLE_RETAIL_CSPAWNEDFUNCBASE_CTOR_BODY (inline), the pick-any COMDAT (selection 2) that 0x00CE1110 and 0x00CE1200, which
+//   expand the constructor, also carry: one definition, no LNK2005 against a strong home. Was a local polymorphic model (CScriptProcessBase,
+//   whose ctor bound the made-up ??0CScriptProcessBase@@QAE@JJM@Z); now the shared headers, so the 0x00A44740 call binds the PDB spelling
+//   ??0CSuspendableProcessMicrothread@@IAE@_NJM@Z (still unresolved: nothing defines 0x00A44740 yet, as before).
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_CTOR_BODY
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#include "fable_string.h"
 #include "engine/CCountedPointer.h"
-// The 0x14-byte process base: CASuspendableProcess (vptr, Running +4, StopRunning +5, TerminateUsingExceptions +6,
-// TimeProcessSliceStarted +8, TimesliceLength +0xC) plus the dword at +0x10 its (bool, long, float) ctor 0x00A44740 zeroes.
-class CScriptProcessBase {
-public:
-    bool Running;                                         // +0x04
-    bool StopRunning;                                     // +0x05
-    bool TerminateUsingExceptions;                        // +0x06
-    float TimeProcessSliceStarted;                        // +0x08
-    float TimesliceLength;                                // +0x0C
-    unsigned long ProcessState;                           // +0x10
-    CScriptProcessBase(bool running, long stackSize, float timesliceFraction);   // 0x00A44740
-    virtual ~CScriptProcessBase();
-    virtual void SuspendableProcess() = 0;
-};
-class CSpawnedFuncBase : public CScriptProcessBase {      // Ego_r.pdb: 0x34 bytes
-public:
-    unsigned long ID;                                     // +0x14
-    long LastScriptFrame;                                 // +0x18
-    long CurrentScriptFrame;                              // +0x1C
-    CCharString Name;                                     // +0x20
-    CCharString AssociatedRegionName;                     // +0x24
-    bool FuncPaused;                                      // +0x28
-    bool Interrupted;                                     // +0x29
-    CCountedPointer<const NScript::CPredicateBase> PPredicate;   // +0x2C
-    CSpawnedFuncBase(const CCharString& name, unsigned long id);
-    virtual ~CSpawnedFuncBase();
-};
-CSpawnedFuncBase::CSpawnedFuncBase(const CCharString& name, unsigned long id)
-    : CScriptProcessBase(true, 0x40, 0.1f), ID(id), LastScriptFrame(-1), CurrentScriptFrame(-1), Name(name),
-      FuncPaused(false), Interrupted(false)
-{
+#include "engine/CSpawnedFuncBase.h"
+
+#pragma inline_depth(0)
+namespace {   // Fidelity: scaffolding, not retail: one out-of-line call of the header's inline constructor (inlining off for this helper only), so this TU emits it as its COMDAT (the graded body); never called
+CSpawnedFuncBase* ConstructOne(const CCharString& name, unsigned long id) { return new CSpawnedFuncBase(name, id); }
 }

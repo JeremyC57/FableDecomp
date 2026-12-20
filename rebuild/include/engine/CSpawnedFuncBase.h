@@ -67,6 +67,17 @@ public:
     CCountedPointer<const NScript::CPredicateBase> PPredicate;           // +0x2c
 };
 FABLE_STATIC_ASSERT_AT(54, sizeof(CSpawnedFuncBase) == 0x34);
+#ifdef FABLE_RETAIL_CSPAWNEDFUNCBASE_CTOR_BODY
+// Per-TU opt-in (LF7, link-first, 2026-12-20; off by default): the one text of the constructor ??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z
+// (retail 0x00CDD450, 80 bytes), inline so every TU that needs the body (the CActiveEntityScriptBase ctor 0x00CE1110 expands it in place)
+// emits the same pick-any COMDAT as the home row 0x00CDD450 (rule 3 home, the unit / no-helper form). The microthread base is
+// (running true, stack 0x40, timeslice 0.1); no frames run (-1 / -1), no region, no predicate (members' default ctors).
+inline CSpawnedFuncBase::CSpawnedFuncBase(const CCharString& name, unsigned long id)
+    : CSuspendableProcessMicrothread(true, 0x40, 0.1f), ID(id), LastScriptFrame(-1), CurrentScriptFrame(-1), Name(name),
+      FuncPaused(false), Interrupted(false)
+{
+}
+#endif
 FABLE_STATIC_ASSERT_AT(55, offsetof(CSpawnedFuncBase, ID) == 0x14);
 FABLE_STATIC_ASSERT_AT(56, offsetof(CSpawnedFuncBase, Name) == 0x20);
 FABLE_STATIC_ASSERT_AT(57, offsetof(CSpawnedFuncBase, PPredicate) == 0x2c);

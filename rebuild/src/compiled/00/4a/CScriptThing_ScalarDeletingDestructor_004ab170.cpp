@@ -22,17 +22,12 @@
 
 // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
 #define FABLE_RETAIL_NSCRIPT
+// LF7 (link-first, LF7_CTORHOME_1): the inline copy constructor, assignment and ~CScriptThing bodies that were row text here are the
+//   shared header opt-in FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR (the same text, the same order), so the other TUs that emit this
+//   vtable compile the same ??_GCScriptThing text. (The empty virtual destructor is defined out of line: VC7.1 then inlines it (and the member's ~CCountedPointer) into the deleting destructor; an in-class `{ }` body made the deleting destructor call ~CCountedPointer out of line instead (tried: DIFFER).)
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
 #include "engine/CScriptThing.h"
 // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
-inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
-inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
-
-// The empty virtual destructor is defined out of line: VC7.1 then inlines it (and the member's
-// ~CCountedPointer) into the deleting destructor; an in-class `{ }` body made the deleting destructor
-// call ~CCountedPointer out of line instead (tried: DIFFER).
-inline CScriptThing::~CScriptThing()
-{
-}
 
 namespace {
 // Inline-budget: scaffolding, not retail (NF328, 2026-11-24, the ~CScriptThing one-definition unit): a qualified explicit destructor call of

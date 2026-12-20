@@ -14,87 +14,24 @@
 // 64-bit argument's two words) and Entity copy-constructed inline (only the CScriptThing vtable store
 // survives; the counted pointer's info block is add-ref'd behind a null test).
 // The CSpawnedFuncBase constructor must be `__forceinline` (a plain inline one is emitted out of line).
-// Leaf: ??0CActiveEntityScriptBase
+// Leaf: ??0CActiveEntityScriptBase@@QAE@ABVCScriptThing@@_KK@Z
+// Home change (LF7, link-first, LF7_CTORHOME_1; rule 3, the unit / no-helper form): the body is the shared engine/CActiveEntityScriptBase.h
+//   opt-in FABLE_RETAIL_CACTIVEENTITYSCRIPTBASE_CTOR_BODY (inline; the base constructor expanded through FABLE_RETAIL_CSPAWNEDFUNCBASE_CTOR_BODY,
+//   the Entity copy through the existing FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY), the pick-any COMDAT that the ??_G row 0x00CE1200 also carries
+//   (it constructs the class to emit the vtable): one definition, no LNK2005 against a strong home. Was a local model whose base call bound
+//   the made-up ??0CScriptProcessBase@@QAE@JJM@Z; now ??0CSuspendableProcessMicrothread@@IAE@_NJM@Z (0x00A44740, still unresolved, as before).
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_CTOR_BODY
+#define FABLE_RETAIL_CACTIVEENTITYSCRIPTBASE_CTOR_BODY
+#define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CActiveEntityScriptBase.h"
 
-#include "fable_compiler.h"
-class CCharString { public:
-    void* m_pData;
-    CCharString();                              // 0x0099E4B0
-    CCharString(const CCharString& other);      // 0x0099EC30
-};
-
-struct SCountBlock {
-    long m_count;                               // +0x00
-};
-
-struct CScriptThingImpPointer {                 // CCountedPointer<CScriptThing>: data + shared count block
-    void* PImp_Data;
-    SCountBlock* PImp_Info;
-    CScriptThingImpPointer(const CScriptThingImpPointer& other) : PImp_Data(other.PImp_Data), PImp_Info(other.PImp_Info)
-    {
-        if (PImp_Info != 0)
-            ++PImp_Info->m_count;
-    }
-};
-
-class CBaseObject { public:                            // root of CScriptThing (vtable 0x01231710)
-    virtual void v00();
-};
-
-class CScriptThing : public CBaseObject { public:             // vtable 0x01238C8C, 12 bytes
-    CScriptThingImpPointer PImp;                // +0x04
-    virtual void v00();
-    virtual const CCharString& GetName() const; // slot 1 (+0x04)
-};
-
-struct CPredicatePointer {                      // CCountedPointer<NScript::CPredicateBase const>
-    void* Data;
-    void* Info;
-    CPredicatePointer() : Data(0), Info(0) { }
-};
-
-struct CEntityScriptPointer {                   // CCountedPointer<CEntityScriptBase>
-    void* Data;
-    void* Info;
-    CEntityScriptPointer() : Data(0), Info(0) { }
-};
-
-struct CScriptProcessBase {                     // the process root (0x14 bytes)
-    virtual void v00();
-    unsigned char _body[0x10];                  // +0x04
-    CScriptProcessBase(long a, long size, float fraction);   // 0x00A44740
-};
-
-class CSpawnedFuncBase : public CScriptProcessBase { public:  // vtable 0x012C2F9C, 0x34 bytes
-    unsigned long ID;                           // +0x14
-    long LastScriptFrame;                       // +0x18
-    long CurrentScriptFrame;                    // +0x1c
-    CCharString Name;                           // +0x20
-    CCharString AssociatedRegionName;           // +0x24
-    bool FuncPaused;                            // +0x28
-    bool Interrupted;                           // +0x29
-    CPredicatePointer PPredicate;               // +0x2c
-    virtual void v00();
-    FABLE_FORCEINLINE CSpawnedFuncBase(const CCharString& name)
-        : CScriptProcessBase(1, 0x40, 0.1f), ID(1), LastScriptFrame(-1), CurrentScriptFrame(-1), Name(name),
-          AssociatedRegionName(), FuncPaused(false), Interrupted(false), PPredicate() { }
-};
-
-class CActiveEntityScriptBase : public CSpawnedFuncBase { public:   // vtable 0x012C3594, 0x58 bytes
-    CEntityScriptPointer PEntityScript;         // +0x34
-    unsigned long Flags;                        // +0x3c
-    unsigned __int64 EntityUID;                 // +0x40
-    CScriptThing Entity;                        // +0x48
-    virtual void v00();
-    CActiveEntityScriptBase(const CScriptThing& entity, unsigned __int64 entityUID, unsigned long flags);
-};
-
-CActiveEntityScriptBase::CActiveEntityScriptBase(const CScriptThing& entity, unsigned __int64 entityUID,
-                                                 unsigned long flags)
-    : CSpawnedFuncBase(entity.GetName())
-    , PEntityScript()
-    , Flags(flags)
-    , EntityUID(entityUID)
-    , Entity(entity)
-{
+#pragma inline_depth(0)
+namespace {   // Fidelity: scaffolding, not retail: one out-of-line call of the header's inline constructor (inlining off for this helper only), so this TU emits it as its COMDAT (the graded body); never called
+CActiveEntityScriptBase* ConstructOne(const CScriptThing& entity, FableNScriptUInt64 uid, unsigned long flags) { return new CActiveEntityScriptBase(entity, uid, flags); }
 }

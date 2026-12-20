@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+00ce1200.obj : error LNK2005: "public: __thiscall CSpawnedFuncBase::CSpawnedFuncBase(class CCharString const &,unsigned long)" (??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z) already defined in 00cdd450.obj
+00ce1200.obj : error LNK2005: "public: __thiscall CActiveEntityScriptBase::CActiveEntityScriptBase(class CScriptThing const &,unsigned __int64,unsigned long)" (??0CActiveEntityScriptBase@@QAE@ABVCScriptThing@@_KK@Z) already defined in 00ce1110.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_lf_LF7_CTORHOME_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

@@ -405,4 +405,22 @@ inline bool CScriptThing::MsgIsHitByWithProjectileWeapon(const CCharString& name
     return PImp->MsgIsHitByWithProjectileWeapon(name, distance);
 }
 #endif
+#if defined(FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR) && !defined(FABLE_RETAIL_HAUNTED_THING_MEMBERS_PASS31) && !defined(FABLE_RETAIL_SPEECH_THING_FUNCTIONS_PASS31) && !defined(FABLE_RETAIL_MINION_GUARD_CHATTER_PASS29) && !defined(FABLE_RETAIL_BATTLE_MINION_MEMBERS)
+// Per-TU opt-in (LF7, link-first, 2026-12-20; off by default): the one text of ~CScriptThing (retail 0x004AA840; empty body, the
+// members' and CBaseClass's destruction follow), inline, so every TU that emits CScriptThing's vtable emits the same pick-any
+// ??_GCScriptThing@@UAEPAXI@Z (87 bytes, the dtor expanded) as its home row 0x004AB170, which had these bodies as row text. The copy
+// constructor and assignment come first, as that row wrote them: VC7.1 expands the destructor into ??_G only when its body follows them
+// (measured on 0x004AB170: the destructor defined first is called out of line, so moving only the destructor broke that row's objeq).
+// This block moves 0x004AB170's existing row text as it was (all three bodies, same order); it adds no new form. A TU with FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY /
+// _IMPLICIT_ASSIGNMENT keeps those members implicit.
+#ifndef FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
+inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
+#endif
+#ifndef FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_ASSIGNMENT
+inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
+#endif
+inline CScriptThing::~CScriptThing()
+{
+}
+#endif
 #endif // FABLE_ENGINE_CSCRIPTTHING_H

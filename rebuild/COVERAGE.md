@@ -1,6 +1,6 @@
 # Full-decompilation coverage dashboard
 
-Generated: `2026-12-20T06:00:39+00:00`
+Generated: `2026-12-20T07:13:07+00:00`
 
 ## Landed reconstruction (live)
 

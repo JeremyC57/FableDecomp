@@ -1,0 +1,2 @@
+??0CActiveEntityScriptBase@@QAE@ABVCScriptThing@@_KK@Z
+??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z

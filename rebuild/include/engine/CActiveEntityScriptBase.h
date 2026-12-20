@@ -51,6 +51,16 @@ public:
 FABLE_STATIC_ASSERT_AT(42, sizeof(CActiveEntityScriptBase) == 0x58);
 #endif
 FABLE_STATIC_ASSERT_AT(44, offsetof(CActiveEntityScriptBase, Entity) == 0x48);
+#ifdef FABLE_RETAIL_CACTIVEENTITYSCRIPTBASE_CTOR_BODY
+// Per-TU opt-in (LF7, link-first, 2026-12-20; off by default): the one text of ??0CActiveEntityScriptBase@@QAE@ABVCScriptThing@@_KK@Z
+// (retail 0x00CE1110, 153 bytes), inline so the home row 0x00CE1110 and the ??_G row 0x00CE1200 (which constructs the class to emit
+// its vtable) carry the same pick-any COMDAT (rule 3 home, the unit / no-helper form). Needs FABLE_RETAIL_CSPAWNEDFUNCBASE_CTOR_BODY
+// (retail expands the base constructor here) and, for retail's in-place Entity copy, FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY.
+inline CActiveEntityScriptBase::CActiveEntityScriptBase(const CScriptThing& entity, FableNScriptUInt64 uid, unsigned long flags)
+    : CSpawnedFuncBase(entity.GetName(), 1), Flags(flags), EntityUID(uid), Entity(entity)
+{
+}
+#endif
 
 #endif // FABLE_RETAIL_NSCRIPT && FABLE_RETAIL_SUSPENDABLE_PROCESS
 #endif // FABLE_ENGINE_CACTIVEENTITYSCRIPTBASE_H

@@ -1,0 +1,10 @@
+??_7CActiveEntityScriptBase@@6B@ retail vftable not found
+00ce1110.obj ??_7CBaseObject@@6B@ retail 0129a7d8 slots 1 BAD notes 0
+  0 BAD 0099a4d0 ?v00@CBaseObject@@UAEXXZ want ??_ECBaseObject@@MAEPAXI@Z;??_GCBaseObject@@MAEPAXI@Z
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+00ce1110.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 2 BAD notes 0
+  0 BAD 004ab170 ?v00@CScriptThing@@UAEXXZ want ??_ECScriptThing@@UAEPAXI@Z;??_GCScriptThing@@UAEPAXI@Z
+  RETAIL_LONGER next dword 004aa8d0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 78, 2 emitted (our table is short)
+??_7CSpawnedFuncBase@@6B@ retail vftable not found
+GATE2 BAD
