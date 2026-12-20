@@ -1,0 +1,4 @@
+address	field	old	new
+004121d0	name	_global::PushBack_dword_004121d0	std::vector<ETutorialCategory>::push_back
+00a17400	name	_global::PushBack_dword_00a17400	std::vector<const CANavQuadTreeNode*>::push_back
+00a17440	name	_global::PushBack_dword_00a17440	std::vector<CNavBlockedQuadTreeNode*>::push_back
