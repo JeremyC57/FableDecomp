@@ -53,6 +53,11 @@ public:
     const CManagedTexture& operator=(const CManagedTexture&);  // 0x00A69B20
     bool Release();                                             // 0x00A69AD0
 #endif
+#if defined(FABLE_RETAIL_CFRAMEDATA_RESETTEXTURE) && !defined(FABLE_RETAIL_CFRAMEDATA_UPLOADFRAME) && !defined(FABLE_RETAIL_TEXTURE_MIP_REDUCE_PASS29)
+    // Opt-in (B2 link-first, row 0x009FE440 CFrameData::ResetTexture): Ego_r.pdb ?Release@CManagedTexture@@QAE_NXZ (0x00A69AD0), called
+    // out of line, as the UploadFrame opt-in above declares it. Declaration only, no layout change.
+    bool Release();                                             // 0x00A69AD0
+#endif
 #ifdef FABLE_RETAIL_CMANAGEDTEXTURE_LOCK
     // agentC27 (row 0x009FDE80): FableWin.pdb ?Lock@CManagedTexture@@QAEXXZ / ?Unlock@CManagedTexture@@QAEXXZ (inline: the data's
     // Locked byte +0x49 set / cleared when Data is set) and the out-of-line ??1CManagedTexture@@UAE@XZ (retail 0x00A69E20).

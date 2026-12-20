@@ -1,0 +1,12 @@
+addr       parity           behav  name
+009fe440   RELOCATION_MATCH PASS   ResetTexture
+009fe6c0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+009fe6c0   WARN SHARED_HEADER_AVAILABLE CManagedTexture (engine/CManagedTexture.h)
+009fe6c0   WARN SHARED_HEADER_AVAILABLE CGraphicFrame (engine/CGraphicFrame.h)
+009fe6c0   WARN SHARED_HEADER_AVAILABLE CManagedTextureOwner (engine/CManagedTextureOwner.h)
+009fe6c0   WARN SHARED_HEADER_AVAILABLE CGraphicInfoFrame (engine/CGraphicInfoFrame.h)
+009fe6c0   RELOCATION_MATCH PASS   ~CFrameData
+
+WINS: 2
+  009fe440 RELOCATION_MATCH CFrameData::?ResetTexture@CFrameData@CGraphicInfoFrame@@QAEXXZ
+  009fe6c0 RELOCATION_MATCH CGraphicInfoFrame::CFrameData::??1CFrameData@CGraphicInfoFrame@@UAE@XZ

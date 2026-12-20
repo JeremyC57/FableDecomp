@@ -1,0 +1,8 @@
+selection	2	2	same
+size	29	29	same
+value	0	0	same
+bytes	69605bd50a67b534b01443aaef2c6096c7c03da7	69605bd50a67b534b01443aaef2c6096c7c03da7	same
+relocs	2	2	same
+  reloc	+7	type 20	?Release@CManagedTexture@@QAE_NXZ
+  reloc	+f	type 20	?UnInitialise@CGraphicFrame@@QAEXXZ
+IDENTICAL

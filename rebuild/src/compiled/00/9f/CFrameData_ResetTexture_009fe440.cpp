@@ -1,34 +1,29 @@
-// CFrameData::ResetTexture  (retail 0x009fe440)
-
-class CGraphicFrame { public:
-    void UnInitialise();   // 0x00A00B90 (Ego_r.pdb ?UnInitialise@CGraphicFrame@@QAEXXZ)
-};
-struct SubA {  // member at CFrameData+0x1c
-    int x;
-};
-
-class CManagedTexture { public:
-    bool Release();   // 0x00A69AD0 (Ego_r.pdb ?Release@CManagedTexture@@QAE_NXZ)
-};
-struct SubB {  // member at CFrameData+0x20
-    int x;
-};
-
-struct CFrameData {
-    char pad[0x1c];         // 0x00..0x1b
-    SubA a;                 // 0x1c
-    SubB b;                 // 0x20
-    char pad2[0x38 - 0x24]; // 0x24..0x37
-    unsigned char f38;      // 0x38
-    unsigned char f39;      // 0x39
-    unsigned char f3a;      // 0x3a
-    void ResetTexture();
-};
-
-void CFrameData::ResetTexture()
+// 009fe440 CGraphicInfoFrame::CFrameData::ResetTexture
+// Leaf: ?ResetTexture@CFrameData@CGraphicInfoFrame@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009FE440; Ego_r.pdb ?ResetTexture@CFrameData@CGraphicInfoFrame@@QAEXXZ.
+// Callees: CManagedTexture::Release 0x00A69AD0 (ManagedTexture +0x20), CGraphicFrame::UnInitialise 0x00A00B90 (Frame +0x1c);
+// CurrentMipmapLevel (+0x38) = -1, TouchedMipmapLevel (+0x3a) = 127. Same body as the one ~CFrameData (row 0x009FE6C0) expands;
+// both rows spell it inline (rule-3 home change form (a)); the scaffolding below emits this row's pick-any copy, which row 0x009FE460
+// FreeTextureMemory calls and which is comdat_cmp IDENTICAL to the one row 0x009FE6C0 emits.
+#define FABLE_RETAIL_CGRAPHICINFOFRAME_FREE
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CFRAMEDATA_RESETTEXTURE
+#include "engine/CGraphicInfo.h"
+inline void CGraphicInfoFrame::CFrameData::ResetTexture()
 {
-    ((CManagedTexture*)&(this->b))->Release();
-    ((CGraphicFrame*)&(this->a))->UnInitialise();
-    this->f38 = 0xff;
-    this->f3a = 0x7f;
+    ManagedTexture.Release();
+    Frame.UnInitialise();
+    CurrentMipmapLevel = -1;
+    TouchedMipmapLevel = 127;
+}
+namespace {   // Fidelity: scaffolding, not retail (emits the inline member as this row's COMDAT; the address-of form of the rule-3 home change)
+typedef void (CGraphicInfoFrame::CFrameData::*ResetTexturePtr)();
+template<ResetTexturePtr F> struct CAddressOfResetTexture { static ResetTexturePtr Get() { return F; } };
+template struct CAddressOfResetTexture<&CGraphicInfoFrame::CFrameData::ResetTexture>;
 }

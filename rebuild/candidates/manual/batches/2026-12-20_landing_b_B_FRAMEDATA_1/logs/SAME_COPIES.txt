@@ -1,0 +1,2 @@
+SAME	0x009FE440 new self (pickany) v 0x009FE6C0 (pickany): ?ResetTexture@CFrameData@CGraphicInfoFrame@@QAEXXZ [comdat_cmp IDENTICAL]
+SAME	0x009FE6C0 selection 1 -> 2 (pickany) v 0x009FE440 (pickany): ?ResetTexture@CFrameData@CGraphicInfoFrame@@QAEXXZ [comdat_cmp IDENTICAL]

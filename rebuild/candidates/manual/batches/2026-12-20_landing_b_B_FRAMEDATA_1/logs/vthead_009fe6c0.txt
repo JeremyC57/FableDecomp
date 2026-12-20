@@ -1,0 +1,8 @@
+009fe6c0.obj ??_7CFrameData@CGraphicInfoFrame@@6B@ retail 0129c89c slots 11 BAD notes 0
+  0 OK 00a010a0 ??_ECFrameData@CGraphicInfoFrame@@UAEPAXI@Z ??_G bytes EQ (30)
+  3 BAD 009fd830 ?GetUnloadableMemory@CResource@@UBEKXZ want ?GetUnloadableMemory@CFrameData@@QAEJXZ
+  4 BAD 009fd7f0 ?IsResourceLoaded@CResource@@UBE_NXZ want ?IsResourceLoaded@CFrameData@@QBE_NXZ;IsResourceLoaded
+  5 BAD 009ff860 ?OnResourceLoaded@CResource@@UAEXXZ want ?OnResourceLoaded@CFrameData@CGraphicInfoFrame@@UAEXXZ
+  8 BAD 009fdcb0 ?GetDebugMemoryInUse@CResource@@UBEKXZ want ?GetDebugMemoryInUse@CFrameData@CGraphicInfoFrame@@UBEKXZ
+  9 BAD 009fd4d0 ?ResetDebugMemoryInUse@CResource@@UAEXXZ want ?ResetDebugMemoryInUse@CFrameData@CGraphicInfoFrame@@UAEXXZ
+GATE2 BAD

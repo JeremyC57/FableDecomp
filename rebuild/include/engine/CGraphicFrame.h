@@ -272,6 +272,11 @@ public:
     bool IsInitialised() const {return FrameData!=0;}
     unsigned long Sizeof() const;
 #endif
+#ifdef FABLE_RETAIL_CFRAMEDATA_RESETTEXTURE
+    // Opt-in (B2 link-first, row 0x009FE440 CFrameData::ResetTexture): Ego_r.pdb ?UnInitialise@CGraphicFrame@@QAEXXZ, called out of line
+    // there (retail COMDAT 0x00A00B90). Declaration only, no layout change.
+    void UnInitialise();                                     // 0x00A00B90
+#endif
 #ifdef FABLE_RETAIL_CFRAMEDATA_UPLOADFRAME
     // Retail opt-in (wf12, row 0x009FF220): FableWin.pdb ??0/??1/??4CGraphicFrame@@, all inline in retail (0x009FF2FA ctor,
     // 0x009FF338 operator= release `dec [edi] ; jne`, 0x009FF3AE dtor release `dec [edi] ; cmp [edi],0`). VC7.1 will not auto-inline

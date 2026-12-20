@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/9f/CFrameData_ResetTexture_009fe440.cpp: new local class CAddressOfResetTexture (no shared header)

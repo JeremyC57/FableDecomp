@@ -106,7 +106,8 @@ public:
     unsigned long                       TouchedFrame;            // +0x3c
     const CGraphicInfoFrame*            GraphicInfoFrame;        // +0x40
 };
-void CGraphicInfoFrame::CFrameData::ResetTexture()
+// inline: the one out-of-line copy is row 0x009FE440's (B2 link-first home change); the body here is the same text, expanded as before.
+inline void CGraphicInfoFrame::CFrameData::ResetTexture()
 {
     ManagedTexture.Release();
     Frame.UnInitialise();

@@ -18131,7 +18131,7 @@ address	symbol	status	leaf_given
 009fdbe0	?Sizeof@CFrameData@@QAEJXZ	RELOCATION_MATCH	Sizeof
 009fdc20	?StopLoading@CFrameData@@QAE_NXZ	RELOCATION_MATCH	StopLoading
 009fdcb0	?GetDebugMemoryInUse@CFrameData@CGraphicInfoFrame@@UBEKXZ	RELOCATION_MATCH	?GetDebugMemoryInUse@CFrameData@CGraphicInfoFrame@@UBEKXZ
-009fe440	?ResetTexture@CFrameData@@QAEXXZ	RELOCATION_MATCH	ResetTexture
+009fe440	?ResetTexture@CFrameData@CGraphicInfoFrame@@QAEXXZ	RELOCATION_MATCH	?ResetTexture@CFrameData@CGraphicInfoFrame@@QAEXXZ
 009fe550	?InitialiseFrame@CGraphicInfoFrame@@QAEXABUSharedFrame@@ABVCManagedTexture@@C@Z	RELOCATION_MATCH	InitialiseFrame
 009fe8e0	?UnloadFrame@CGraphicInfo@@QAEXK@Z	RELOCATION_MATCH	UnloadFrame
 009fea00	?ReleaseTexture@CFrameData@CGraphicInfoFrame@@UAEXXZ	RELOCATION_MATCH	?ReleaseTexture@CFrameData@CGraphicInfoFrame@@UAEXXZ
