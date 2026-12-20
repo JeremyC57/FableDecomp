@@ -1,0 +1,1 @@
+00a635d0.obj : error LNK2005: "public: long __thiscall S::GetAbilityLevel(int)" (?GetAbilityLevel@S@@QAEJH@Z) already defined in 00a5f0a0.obj

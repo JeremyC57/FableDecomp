@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00a5f0a0	split_unknown	->	agree_pdb	1	?GetFontInfo@CStreamingFontDataBank@@QBEPAVCStreamingFontDataBankEntry@@K@Z
+MOVE	00a635d0	split_unknown	->	agree_pdb	1	?GetFontInfo@CFontDataBank@@QBEPAVCFontDataBankEntry@@K@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

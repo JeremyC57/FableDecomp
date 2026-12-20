@@ -1,0 +1,15 @@
+addr       parity           behav  name
+009e2b40   WARN SHARED_HEADER_AVAILABLE CSymbolMap (engine/CSymbolMap.h)
+009e2b40   WARN SHARED_HEADER_AVAILABLE CFontManager (engine/CFontManager.h)
+009e2b40   WARN RELOC_NAME: ?GetFontInfo@CFontDataBank@@QBEPAVCFontDataBankEntry@@K@Z -> 00a635d0 labelled 'CTCInventoryAbilities::GetAbilityLevel'
+009e2b40   WARN RELOC_NAME: ?GetFontInfo@CStreamingFontDataBank@@QBEPAVCStreamingFontDataBankEntry@@K@Z -> 00a5f0a0 labelled 'CTCInventoryAbilities::GetAbilityLevel'
+009e2b40   RELOCATION_MATCH PASS   ReleaseFont
+00a5f0a0   WARN STANDIN_LEAF ?GetFontInfo@CStreamingFontDataBank@@QBEPAVCStreamingFontDataBankEntry@@K@Z (catalog CTCInventoryAbilities::GetAbilityLevel; names another function)
+00a5f0a0   MATCH            PASS   GetAbilityLevel
+00a635d0   WARN STANDIN_LEAF ?GetFontInfo@CFontDataBank@@QBEPAVCFontDataBankEntry@@K@Z (catalog CTCInventoryAbilities::GetAbilityLevel; names another function)
+00a635d0   MATCH            PASS   GetAbilityLevel
+
+WINS: 3
+  009e2b40 RELOCATION_MATCH CFontManager::?ReleaseFont@CFontManager@@QAEXABVCCharString@@@Z
+  00a5f0a0 MATCH CTCInventoryAbilities::?GetFontInfo@CStreamingFontDataBank@@QBEPAVCStreamingFontDataBankEntry@@K@Z
+  00a635d0 MATCH CTCInventoryAbilities::?GetFontInfo@CFontDataBank@@QBEPAVCFontDataBankEntry@@K@Z

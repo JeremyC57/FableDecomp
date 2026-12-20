@@ -3510,8 +3510,6 @@ __imp__InitializeCriticalSection@4	0143fee4	009d5eb0
 __imp__timeGetTime@0	014404b4	009e1cb0
 ?VIRTUAL_SCREEN_WIDTH@@3NA	013961e8	009e1da0
 ?SymbolExists@CSymbolMap@@QBE_NABVCCharString@@@Z	009e51c0	009e2b40
-?GetEntry@CFontBankB_009e2b40@@QAEPAUCFontEntry_009e2b40@@J@Z	00a5f0a0	009e2b40
-?GetEntry@CFontBank_009e2b40@@QAEPAUCFontEntry_009e2b40@@J@Z	00a635d0	009e2b40
 ?GetSymbolSLONG@CSymbolMap@@QBEJABVCCharString@@@Z	009e5120	009e2b40
 ??_7CFontManager@@6B@	0129ba38	009e2d00
 ?InsertN@CRetailVector_009e3580@@QAEXPAJKABJ@Z	009e3430	009e3580
@@ -46156,3 +46154,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ??_7?$PKCTRList@UCListItem@@@@6B@	012b1bc0	00c09de0
 ?OnLevelUnload@CTCPerceiveThing@@UAEXXZ	00744f80	00744f80
 ?OnDie@CTCKraken@@UAEXXZ	007fb230	007fb230
+?GetFontInfo@CStreamingFontDataBank@@QBEPAVCStreamingFontDataBankEntry@@K@Z	00a5f0a0	009e2b40
+?GetFontInfo@CFontDataBank@@QBEPAVCFontDataBankEntry@@K@Z	00a635d0	009e2b40

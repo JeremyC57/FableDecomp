@@ -1,0 +1,3 @@
+?GetAbilityLevel@S@@QAEJH@Z	00a5f0a0,00a635d0
+?GetEntry@CFontBankB_009e2b40@@QAEPAUCFontEntry_009e2b40@@J@Z	00a5f0a0
+?GetEntry@CFontBank_009e2b40@@QAEPAUCFontEntry_009e2b40@@J@Z	00a635d0

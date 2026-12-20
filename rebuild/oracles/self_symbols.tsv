@@ -19059,7 +19059,7 @@ address	symbol	status	leaf_given
 00a5ef10	?GetEnumerationType@CStreamingFontDataBank@@MBE?AVCCharString@@K@Z	RELOCATION_MATCH	GetEnumerationType@CStreamingFontDataBank
 00a5ef50	?InitStreamingEntry@CStreamingFontDataBank@@QAEXAAVCSymbolMap@@@Z	RELOCATION_MATCH	InitStreamingEntry
 00a5f090	?PeekFontInfo@CStreamingFontDataBank@@QBEPBVCStreamingFontDataBankEntry@@K@Z	MATCH	?PeekFontInfo@CStreamingFontDataBank@@QBEPBVCStreamingFontDataBankEntry@@K@Z
-00a5f0a0	?GetAbilityLevel@S@@QAEJH@Z	MATCH	GetAbilityLevel
+00a5f0a0	?GetFontInfo@CStreamingFontDataBank@@QBEPAVCStreamingFontDataBankEntry@@K@Z	MATCH	?GetFontInfo@CStreamingFontDataBank@@QBEPAVCStreamingFontDataBankEntry@@K@Z
 00a5f0f0	?PrepareDataForInclusion@CStreamingFontDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z	RELOCATION_MATCH	PrepareDataForInclusion
 00a5f110	??0CStreamingFontDataBankEntry@@QAE@JJJ@Z	RELOCATION_MATCH	??0CStreamingFontDataBankEntry@
 00a5f220	?IsLoaded@CStreamingFontDataBankEntry@@UBE_NXZ	MATCH	?IsLoaded@CStreamingFontDataBankEntry@@UBE_NXZ
@@ -19136,7 +19136,7 @@ address	symbol	status	leaf_given
 00a63550	?IsLoaded@CFontDataBankEntry@@UBE_NXZ	MATCH	?IsLoaded@CFontDataBankEntry@@UBE_NXZ
 00a63560	?CanUnload@CFontDataBankEntry@@UBE_NXZ	MATCH	?CanUnload@CFontDataBankEntry@@UBE_NXZ
 00a635c0	?Close@CFontDataBank@@UAEXXZ	RELOCATION_MATCH	?Close@CFontDataBank@@UAEXXZ
-00a635d0	?GetAbilityLevel@S@@QAEJH@Z	MATCH	GetAbilityLevel
+00a635d0	?GetFontInfo@CFontDataBank@@QBEPAVCFontDataBankEntry@@K@Z	MATCH	?GetFontInfo@CFontDataBank@@QBEPAVCFontDataBankEntry@@K@Z
 00a635e0	?PeekFontInfo@CFontDataBank@@QBEPBVCFontDataBankEntry@@K@Z	MATCH	?PeekFontInfo@CFontDataBank@@QBEPBVCFontDataBankEntry@@K@Z
 00a63890	?CreateCRC@CFontBankStateBlock@@UAEKXZ	RELOCATION_MATCH	?CreateCRC@CFontBankStateBlock@@UAEKXZ
 00a63b30	??_GCFontDataBank@@UAEPAXI@Z	RELOCATION_MATCH	??_GCFontDataBank
