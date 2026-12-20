@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?h1_00b948e0@@YIXPAUS@@@Z	00b948e0	00b94a30	respell_batch LF3_MISC_1: every binder of this spelling is respelt (00b94a30)
+delete	?h2_00b91980@@YIXPAUS@@@Z	00b91980	00b94a30	respell_batch LF3_MISC_1: every binder of this spelling is respelt (00b94a30)
+add	?ForEachUpdate@CEngineScene@@QAEXXZ	00b948e0	00b94a30	respell_batch LF3_MISC_1: the PDB spelling, bound by 00b94a30
+add	?ClearNonPersistent@CEngineScene@@AAEXXZ	00b91980	00b94a30	respell_batch LF3_MISC_1: the PDB spelling, bound by 00b94a30

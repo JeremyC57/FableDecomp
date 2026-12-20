@@ -1,0 +1,5 @@
+address	new_symbol	basis	evidence	lane
+009fd0f0	?SetUnloadFrameDelay@CGraphicDataBank@@QAEXK@Z	pdb	Ego_r.pdb 0x00B56690 + FableWin.pdb 0x03117A60 ?SetUnloadFrameDelay@CGraphicDataBank@@QAEXK@Z	A
+00b94a30	?FrameEnd@CEngineScene@@QAEXXZ	pdb	Ego_r.pdb 0x00A479B0 + FableWin.pdb 0x02E211B0 ?FrameEnd@CEngineScene@@QAEXXZ	A
+00b948e0	?ForEachUpdate@CEngineScene@@QAEXXZ	pdb	landed self spelling, kept (no PDB name found in the three name sets) ?ForEachUpdate@CEngineScene@@QAEXXZ	A
+00b91980	?ClearNonPersistent@CEngineScene@@AAEXXZ	pdb	Ego_r.pdb 0x00A44840 + FableWin.pdb 0x02E21380 ?ClearNonPersistent@CEngineScene@@AAEXXZ	A

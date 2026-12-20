@@ -1,0 +1,5 @@
+old	new	address	note
+?AddExclusiveObserver@@YIXPAUS@@PAX1@Z	?SetUnloadFrameDelay@CGraphicDataBank@@QAEXK@Z	009fd0f0	the self (respell_batch)
+?Close@@YIXPAUS@@@Z	?FrameEnd@CEngineScene@@QAEXXZ	00b94a30	the self (respell_batch)
+?h1_00b948e0@@YIXPAUS@@@Z	?ForEachUpdate@CEngineScene@@QAEXXZ	00b94a30	the call / reference to 0x00B948E0 (respell_batch)
+?h2_00b91980@@YIXPAUS@@@Z	?ClearNonPersistent@CEngineScene@@AAEXXZ	00b94a30	the call / reference to 0x00B91980 (respell_batch)

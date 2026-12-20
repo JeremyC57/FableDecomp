@@ -1,0 +1,4 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/9f/CObservable_AddExclusiveObserver_009fd0f0.cpp	c6bbbfe3d2f91fbd18f8038aa16f9b5aa42b5138	17	stage/rebuild/src/compiled/00/9f/CObservable_AddExclusiveObserver_009fd0f0.cpp	replace	5c9da4340b55d4b5f63754c80730f7723d28ea50
+rebuild/src/compiled/00/b9/Destval_CRegisteredMusicEntry_00b94a30.cpp	f8c7d3558d149def6596db4bf13672738fd47961	15	stage/rebuild/src/compiled/00/b9/Destval_CRegisteredMusicEntry_00b94a30.cpp	replace	830dc5752190b9bce2b1f6b76384566e086cd6b5
+rebuild/include/engine/CEngineScene.h	3e03efe1c7e8a3123fb88677420764e9ec6f86ed	81	stage/rebuild/include/engine/CEngineScene.h	replace	404cc625fba4e9bdc62fc8100934c4941e024a66
