@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00811ec0	agree_std	->	agree_pdb	1	??_GCEventKilledCreature@NEntityEvents@@UAEPAXI@Z
+MOVE	00811ef0	agree_std	->	agree_pdb	1	??_GCEventPerformedSpecialAbility@NEntityEvents@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

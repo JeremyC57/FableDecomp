@@ -67,20 +67,11 @@ public:
     unsigned char _pad0[0x70];
     CDefPointer<const CThingBaseDef> PBaseDef;              // +0x70
 };
-namespace NEntityEvents {
-class CEventBase {
-public:
-    virtual ~CEventBase();
-    long WorldFrame;                                        // +0x04
-    CEventBase() : WorldFrame(0) { }
-};
-class CEventKilledCreature : public CEventBase {
-public:
-    unsigned long CreatureGroupOfKilledThing;               // +0x08
-    CEventKilledCreature(const CThing& killer, const CThing& killed);
-    virtual ~CEventKilledCreature();
-};
-}
+// Event classes (kit LF12_EVTCTOR_1): the shared engine/NEntityEvents_CEventKilledCreature.h (its canonical-base opt-in: the five-slot CEventBase with
+//   the inline empty destructor, the class's GetType slot 0x00811EB0 and no declared destructor), in place of a local model whose out-of-line
+//   ~CEventKilledCreature made this unit's ??_GCEventKilledCreature call ??1 (retail's 0x00811EC0 stores only the CEventBase vtable).
+#define FABLE_RETAIL_CEVENTKILLEDCREATURE_CANONICAL_BASE
+#include "engine/NEntityEvents_CEventKilledCreature.h"
 NEntityEvents::CEventKilledCreature::CEventKilledCreature(const CThing& killer, const CThing& killed)
     : CreatureGroupOfKilledThing(0)
 {

@@ -1,0 +1,6 @@
+# leaf ??_GCEventPerformedSpecialAbility@NEntityEvents@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CEventBase@NEntityEvents@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CEventBase@NEntityEvents@@QAE@ABV01@@Z
+EQ	EQ	0057a502	c	pickany	29	29	n	y	??_GCEventBase@NEntityEvents@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??0CEventPerformedSpecialAbility@NEntityEvents@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	strong	52	-	n	n	?MakeOne@?A0x0c6f3ea5@@YAPAXABVCEventPerformedSpecialAbility@NEntityEvents@@@Z

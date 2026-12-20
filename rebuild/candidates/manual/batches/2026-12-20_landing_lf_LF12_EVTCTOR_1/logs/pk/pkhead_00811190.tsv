@@ -1,0 +1,9 @@
+# leaf ??0CEventKilledCreature@NEntityEvents@@QAE@ABVCThing@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CEventBase@NEntityEvents@@QAE@XZ
+NEQ	NEQ	0057a502	c	pickany	30	29	n	n	??_GCEventBase@NEntityEvents@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ
+NEQ	NEQ	004854af	b,c	pickany	24	24	n	n	??1?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCCreatureDef@@@@QBEPBVCCreatureDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+NEQ	NEQ	00485815	a,b,c	strong	120	162	y	y	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z
+NEQ	NEQ	00811ec0	b,c	pickany	30	31	n	y	??_GCEventKilledCreature@NEntityEvents@@UAEPAXI@Z

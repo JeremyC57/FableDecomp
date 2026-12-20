@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00811190   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+00811190   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00811190   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00811190   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00811190   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+00811190   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00811190   RELOCATION_MATCH PASS   CEventKilledCreature
+008111f0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+008111f0   WARN SHARED_HEADER_AVAILABLE CHeroAbilityDef (engine/CHeroAbilityDef.h)
+008111f0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+008111f0   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+008111f0   RELOCATION_MATCH PASS   CEventPerformedSpecialAbility
+
+WINS: 2
+  00811190 RELOCATION_MATCH NEntityEvents::CEventKilledCreature::??0CEventKilledCreature@NEntityEvents@@QAE@ABVCThing@@0@Z
+  008111f0 RELOCATION_MATCH NEntityEvents::CEventPerformedSpecialAbility::??0CEventPerformedSpecialAbility@NEntityEvents@@QAE@W4EHeroAbility@@@Z

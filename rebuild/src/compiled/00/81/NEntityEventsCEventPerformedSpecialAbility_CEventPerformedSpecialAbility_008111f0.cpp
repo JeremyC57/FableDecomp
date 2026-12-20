@@ -60,21 +60,12 @@ template <> __declspec(noinline) bool CDefinitionManager::GetDef<CHeroAbilityDef
     return true;
 }
 #pragma auto_inline(on)
-enum EHeroAbility { HERO_ABILITY_NULL = 0 };
+// Event classes (kit LF12_EVTCTOR_1): the shared engine/NEntityEvents_CEventPerformedSpecialAbility.h (Ability +0x08, Aggressive +0x0C, GetType slot
+//   0x00811EE0) on Kicked.h's canonical-base opt-in (the five-slot CEventBase with the inline empty destructor), and engine/EHeroAbility.h, in place of
+//   placeholder `virtual void v00()` models whose vtables named made-up slots.
+#define FABLE_RETAIL_CEVENTKICKED_CANONICAL_BASE
+#include "engine/NEntityEvents_CEventPerformedSpecialAbility.h"
 namespace NEntityEvents {
-class CEventBase {                                      // vtable 0x0124F2C4
-public:
-    virtual void v00();
-    long WorldFrame;                                    // +0x04
-    CEventBase() : WorldFrame(0) { }
-};
-class CEventPerformedSpecialAbility : public CEventBase {   // vtable 0x012723C0
-public:
-    EHeroAbility Ability;                               // +0x08
-    bool Aggressive;                                    // +0x0C
-    virtual void v00();
-    CEventPerformedSpecialAbility(EHeroAbility ability);
-};
 
 CEventPerformedSpecialAbility::CEventPerformedSpecialAbility(EHeroAbility ability)
     : Ability(ability), Aggressive(true)

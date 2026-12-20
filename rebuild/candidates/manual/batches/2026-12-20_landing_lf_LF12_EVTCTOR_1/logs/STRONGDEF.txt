@@ -1,0 +1,3 @@
+SAME	0x00811EC0 new self (pickany) v 0x00811190 (pickany): ??_GCEventKilledCreature@NEntityEvents@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00811EF0 new self (pickany) v 0x008111F0 (pickany): ??_GCEventPerformedSpecialAbility@NEntityEvents@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+HEAD	00811190 (strong) v 0x00485815 (pickany): ??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z

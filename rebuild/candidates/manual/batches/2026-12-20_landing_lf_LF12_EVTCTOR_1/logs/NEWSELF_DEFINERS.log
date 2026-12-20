@@ -1,0 +1,5 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 7 landed candidate objects
+orphan check: symbol cache 7 hits, 0 compiled ($S/orphan_cache)
+  ??_GCEventKilledCreature@NEntityEvents@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEventPerformedSpecialAbility@NEntityEvents@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared

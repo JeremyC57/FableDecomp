@@ -1,0 +1,2 @@
+??_GCEventKilledCreature@NEntityEvents@@UAEPAXI@Z
+??_GCEventPerformedSpecialAbility@NEntityEvents@@UAEPAXI@Z

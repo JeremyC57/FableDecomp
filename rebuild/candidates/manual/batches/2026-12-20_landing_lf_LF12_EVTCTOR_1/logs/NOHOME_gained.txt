@@ -1,0 +1,10 @@
+00811190	??1CEventBase@NEntityEvents@@UAE@XZ	listed: unbooked, unreached
+00811190	??0CEventBase@NEntityEvents@@QAE@XZ	listed: unbooked, unreached
+008111f0	??1CEventBase@NEntityEvents@@UAE@XZ	listed: unbooked, unreached
+008111f0	??0CEventBase@NEntityEvents@@QAE@XZ	listed: unbooked, unreached
+00811ec0	??0CEventBase@NEntityEvents@@QAE@ABV01@@Z	listed: unbooked, unreached
+00811ec0	??0CEventKilledCreature@NEntityEvents@@QAE@ABV01@@Z	listed: unbooked, unreached
+00811ec0	??1CEventBase@NEntityEvents@@UAE@XZ	listed: unbooked, unreached
+00811ef0	??0CEventBase@NEntityEvents@@QAE@ABV01@@Z	listed: unbooked, unreached
+00811ef0	??0CEventPerformedSpecialAbility@NEntityEvents@@QAE@ABV01@@Z	listed: unbooked, unreached
+00811ef0	??1CEventBase@NEntityEvents@@UAE@XZ	listed: unbooked, unreached

@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00811ec0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00811ef0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00811ec0 RELOCATION_MATCH NEntityEvents::CEventKilledCreature::??_GCEventKilledCreature@NEntityEvents@@UAEPAXI@Z
+  00811ef0 RELOCATION_MATCH NEntityEvents::CEventPerformedSpecialAbility::??_GCEventPerformedSpecialAbility@NEntityEvents@@UAEPAXI@Z

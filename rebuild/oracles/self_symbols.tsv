@@ -11726,8 +11726,8 @@ address	symbol	status	leaf_given
 00811e20	??$__find_if@U?$_List_iterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@U?$_Const_traits@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@VCIsEventOfTypeAfterFrame@NEntityEvents@@@std@@YI?AU?$_List_iterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@U?$_Const_traits@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@0@U10@0VCIsEventOfTypeAfterFrame@NEntityEvents@@ABUinput_iterator_tag@0@@Z	MATCH	__find_if
 00811e70	??_GCEventReceivedItem@NEntityEvents@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEventReceivedItem@NEntityEvents@@UAEPAXI@Z
 00811e90	??_GCEventSoldItem@NEntityEvents@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEventSoldItem@NEntityEvents@@UAEPAXI@Z
-00811ec0	??_GCEventBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
-00811ef0	??_GCEventBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+00811ec0	??_GCEventKilledCreature@NEntityEvents@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEventKilledCreature@NEntityEvents@@UAEPAXI@Z
+00811ef0	??_GCEventPerformedSpecialAbility@NEntityEvents@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEventPerformedSpecialAbility@NEntityEvents@@UAEPAXI@Z
 00812030	??$remove_if@VCPred_EventExpired@NEntityEvents@@@?$list@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@V?$allocator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@QAEXVCPred_EventExpired@NEntityEvents@@@Z	RELOCATION_MATCH	??$remove_if@VCPred_EventExpired@NEntityEvents@@@?$list@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@
 00812130	?CEventShownItem_scalar_deleting_destructor@@YIPAXPAUCEventShownItem@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00812320	?CEventHitBySpecialAbility_scalar_deleting_destructor@@YIPAXPAUCEventHitBySpecialAbility@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
