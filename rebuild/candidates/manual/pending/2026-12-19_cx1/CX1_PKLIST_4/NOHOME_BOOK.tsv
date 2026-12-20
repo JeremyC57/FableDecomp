@@ -1,0 +1,2 @@
+symbol	shape	source	note
+??_GCTypedListBase@@UAEPAXI@Z	addr:00c09890	CX1_PKLIST	slot 4 of the libpk CTypedListBase vftable 0x012B1AB0 (??_7CTypedListBase@@6B@, landed), which every PKCTRList destructor stores for its base part (reached by its leaf through the stored table); the scalar body grades EQ at 0x00C09890 (31 bytes; vtnortti in logs/), the landed deleting destructor row of that table (its placeholder self ??_GCVtable_012b1ab0 stays)

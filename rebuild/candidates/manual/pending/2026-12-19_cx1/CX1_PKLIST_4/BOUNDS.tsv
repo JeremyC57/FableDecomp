@@ -1,0 +1,5 @@
+start	length	name	evidence
+00c2f4a0	18	PKCTRList<SSampleHeader>::PKCTRList	CX1_PKLIST_4: the only code reference to vftable 0x012B4998 (PKCTRList<SSampleHeader>); 18 bytes to `ret 4` at 0x00C2F4B0; the preceding 0x00C2F480 ends at 0x00C2F49F, int3 padding to the next start 0x00C2F4C0
+00c2f5b0	18	PKCTRList<SDriverRecord>::PKCTRList	CX1_PKLIST_4: the only code reference to vftable 0x012B49D8 (PKCTRList<SDriverRecord>); 18 bytes to `ret 4` at 0x00C2F5C0; the preceding 0x00C2F590 ends at 0x00C2F5AE, int3 padding to the next start 0x00C2F5D0
+00c2f6c0	18	PKCTRList<CEventRecord>::PKCTRList	CX1_PKLIST_4: the only code reference to vftable 0x012B4A18 (PKCTRList<CEventRecord>); 18 bytes to `ret 4` at 0x00C2F6D0; the preceding 0x00C2F6A0 ends at 0x00C2F6BE, int3 padding to the next start 0x00C2F6E0
+00c0f070	18	PKCTRList<CBufferedSample>::PKCTRList	CX1_PKLIST_4: the only code reference to vftable 0x012B2248 (PKCTRList<CBufferedSample>); 18 bytes to `ret 4` at 0x00C0F080; the preceding 0x00C0F060 ends at 0x00C0F067, int3 padding to the next start 0x00C0F090
