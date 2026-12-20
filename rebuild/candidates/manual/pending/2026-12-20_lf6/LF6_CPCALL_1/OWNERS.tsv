@@ -1,0 +1,10 @@
+address	leaf
+004174f1	?InitParticleEngine@CMainGameComponent@@IAEXXZ
+0041956c	??0?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@QAE@PAVCAEnvironmentInteraction@NParticleEngine@@@Z
+00659800	?CalculateSecuritySweepTasks@CTCVillage@@AAEXXZ
+0065b854	?AddThingToVillage@CTCVillage@@QAEXAAVCThing@@@Z
+0065be6c	?UpdateHornTasks@CTCVillage@@AAEXXZ
+0065e198	??0?$CCountedPointer@VCVillageTaskPatrol@@@@QAE@PAVCVillageTaskPatrol@@@Z
+0065e1db	??0?$CCountedPointer@VCVillageTaskPickCrops@@@@QAE@PAVCVillageTaskPickCrops@@@Z
+0065e29d	??0?$CCountedPointer@VCVillageTaskHorn@@@@QAE@PAVCVillageTaskHorn@@@Z
+0065e2e0	??0?$CCountedPointer@VCVillageTaskSecuritySweep@@@@QAE@PAVCVillageTaskSecuritySweep@@@Z

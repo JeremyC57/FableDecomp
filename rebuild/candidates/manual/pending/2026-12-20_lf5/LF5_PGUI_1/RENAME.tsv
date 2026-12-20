@@ -1,0 +1,4 @@
+old	new	address	note
+?Run@T@@QAEXXZ	?ForceMiniMapToBeNotCentered@CPlayerGui@@QAEXXZ	004378e0	the self (respell_batch)
+?Run@T@@QAEXXZ	?ClearTargetingHighlight@CPlayerGui@@QAEXXZ	00437ff0	the self (respell_batch)
+?Run_00646709@Sub@@QAEXXZ	?Clear@CDrawHighlightingTargetingCursor@NPlayerGui@@QAEXXZ	00437ff0	the call / reference to 0x00646709 (respell_batch)

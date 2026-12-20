@@ -1,0 +1,2 @@
+symbol	reason
+?GetFlagsAt@CGameMapInterface@@UAEJMM@Z	the only hit outside the kit is the host-model test of 0x00A3F900 (a self-contained class compiled by the host compiler, never linked with rows)

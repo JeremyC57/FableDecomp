@@ -1,0 +1,6 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0041956c	LF6	respell	X_self	self_other	??0?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@QAE@PAVCAEnvironmentInteraction@NParticleEngine@@@Z	0041956c,004174f1	
+0065e198	LF6	respell	X_self	self_other	??0?$CCountedPointer@VCVillageTaskPatrol@@@@QAE@PAVCVillageTaskPatrol@@@Z	0065e198,0065b854	
+0065e1db	LF6	respell	X_self	self_other	??0?$CCountedPointer@VCVillageTaskPickCrops@@@@QAE@PAVCVillageTaskPickCrops@@@Z	0065e1db,0065b854	
+0065e2e0	LF6	respell	X_self	self_other	??0?$CCountedPointer@VCVillageTaskSecuritySweep@@@@QAE@PAVCVillageTaskSecuritySweep@@@Z	0065e2e0,00659800	
+0065e29d	LF6	respell	X_self	self_other	??0?$CCountedPointer@VCVillageTaskHorn@@@@QAE@PAVCVillageTaskHorn@@@Z	0065e29d,0065be6c	

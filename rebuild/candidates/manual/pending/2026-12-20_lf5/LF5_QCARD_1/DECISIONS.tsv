@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+007022e0	?IsVignette@CTCQuestCard@@QBE_NXZ	pdb	Ego_r.pdb 0x00723E00 and FableWin.pdb 0x02554AA0 ?IsVignette@CTCQuestCard@@QBE_NXZ; retail symbol map P1 (ref); Ego_r order IsCore < IsExclusive < IsOptional < IsVignette = retail 0x00702280 / 0x007022A0 / 0x007022C0 / 0x007022E0	A

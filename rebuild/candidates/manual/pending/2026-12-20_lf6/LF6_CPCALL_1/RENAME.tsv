@@ -1,0 +1,6 @@
+old	new	address	note
+??0CCountedPointer_00419086@@QAE@PAX@Z	??0?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@QAE@PAVCAEnvironmentInteraction@NParticleEngine@@@Z	0041956c	the self (respell_batch)
+??0CCountedPointer_0065d258@@QAE@PAX@Z	??0?$CCountedPointer@VCVillageTaskPatrol@@@@QAE@PAVCVillageTaskPatrol@@@Z	0065e198	the self (respell_batch)
+??0CCountedPointer_0065d263@@QAE@PAX@Z	??0?$CCountedPointer@VCVillageTaskPickCrops@@@@QAE@PAVCVillageTaskPickCrops@@@Z	0065e1db	the self (respell_batch)
+??0CCountedPointer_0065d29b@@QAE@PAX@Z	??0?$CCountedPointer@VCVillageTaskHorn@@@@QAE@PAVCVillageTaskHorn@@@Z	0065e29d	the self (respell_batch)
+??0CCountedPointer_0065d2b1@@QAE@PAX@Z	??0?$CCountedPointer@VCVillageTaskSecuritySweep@@@@QAE@PAVCVillageTaskSecuritySweep@@@Z	0065e2e0	the self (respell_batch)

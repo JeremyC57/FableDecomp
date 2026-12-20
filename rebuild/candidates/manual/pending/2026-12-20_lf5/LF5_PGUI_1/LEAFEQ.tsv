@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+004378e0	?Run@T@@QAEXXZ	?ForceMiniMapToBeNotCentered@CPlayerGui@@QAEXXZ
+00437ff0	?Run@T@@QAEXXZ	?ClearTargetingHighlight@CPlayerGui@@QAEXXZ	?Run_00646709@Sub@@QAEXXZ	?Clear@CDrawHighlightingTargetingCursor@NPlayerGui@@QAEXXZ
