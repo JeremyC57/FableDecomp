@@ -1,0 +1,4 @@
+00c44170	?GetEAX@CCodaContext@@QBEPAVCCodaEAX@@XZ	listed: unbooked, unreached
+00c44170	?GetSal@CCodaContext@@QAEAAVCSalPlatform@@XZ	listed: unbooked, unreached
+00c44170	?GetSize@CCodaBufferQueue@@QBEIXZ	listed: unbooked, unreached
+00c44170	?IsCreated@CCodaBufferQueue@@QBE_NXZ	listed: unbooked, unreached

@@ -23375,7 +23375,7 @@ address	symbol	status	leaf_given
 00c434a0	?UpdateEQFilter@CCodaSource@@IAEXPAPAU_CEQFILTER@@PAU2@PBU2@@Z	MATCH	?UpdateEQFilter@CCodaSource@@IAEXPAPAU_CEQFILTER@@PAU2@PBU2@@Z
 00c438f0	?SetBankUpdateStatus@CBankFile@@QAEXPAVCCharString@@@Z	MATCH	SetBankUpdateStatus
 00c43fd0	?OnVisibilityChange@CDrawAutoPickups@@QAEJ_N@Z	RELOCATION_MATCH	OnVisibilityChange
-00c44170	?Close@CMarkedBufferOwner@@UAEXXZ	RELOCATION_MATCH	Destructor_Extended
+00c44170	?Release@CCodaSource@@UAEXXZ	RELOCATION_MATCH	?Release@CCodaSource@@UAEXXZ
 00c44250	??0CCodaBufferQueue@@QAE@XZ	MATCH	??0CCodaBufferQueue@@QAE@XZ
 00c44270	?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z	RELOCATION_MATCH	?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z
 00c443d0	?Flush@CCodaBufferQueue@@AAEXXZ	RELOCATION_MATCH	?Flush@CCodaBufferQueue@@AAEXXZ

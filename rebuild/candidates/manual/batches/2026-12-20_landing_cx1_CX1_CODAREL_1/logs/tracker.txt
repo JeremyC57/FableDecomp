@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	00c436c0	split_unknown	->	agree_descriptive	1	?SetNotPlaying@CCodaSource@@AAEXXZ
+MOVE	00c44170	split_unknown	->	agree_descriptive	1	?Release@CCodaSource@@UAEXXZ
+MOVE	0143bb70	split_unknown	->	agree_unverified	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 21056 landed candidate objects
+orphan check: symbol cache 21052 hits, 4 compiled ($S/orphan_cache)
+  ?Release@CCodaSource@@UAEXXZ: 3 landed objects define or reference it, 3 not cleared

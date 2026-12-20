@@ -4980,9 +4980,6 @@ __imp__CreateSemaphoreA@16	0143fea8	00c36120
 ?g_pManager_0143bb5c@@3PAUCManager_00c3e730@@A	0143bb5c	00c40800
 ?g_renderFlags_0143bc28@@3KA	0143bc28	00c40830
 __CIpow	00bfeb40	00c40e50
-?Cleanup@CMarkedBufferOwner@@QAEXXZ	00c436c0	00c44170
-?Release@CResourceManager@@QAEXPAUCResourceLink@@@Z	00c4d070	00c44170
-?gResourceManager@@3PAUCResourceManager@@A	0143bb5c	00c44170
 ?g_ErrorState@@3UCErrorState@@A	0143bb58	00c44360
 ??_7CAIStateGroup_Derived_00c44580@@6B@	012b7b88	00c44580
 ??_7CVtable_012b7bbc@@6B@	012b7bbc	00c44da0
@@ -32600,7 +32597,6 @@ __imp__VirtualAlloc@16	0143fd44	009f2870
 ?g_bSaveBinarySoundSymbols@@3_NA	0138dd3b	00a01950
 ?GetStreamBlockOffset@@YIKPAVCStreamBlockReader@@K@Z	00c1e970	00c1e990
 ?GetStreamBlockTail@@YIJPAVCStreamBlockReader@@JJ@Z	00c1e990	00c1e9f0
-?gRegistrationContext@@3PAUCRegistrationContext@@A	0143bb70	00c44170
 ?Process@CSalIIRFilter@@QAEXPAF@Z	00c6c0f0	00c54f30
 ?Process@CSalIIRFilter@@QAEXPAFPBF@Z	00c6c530	00c54f30
 ?g_pEAXManager@@3PAVCEAXManager@@A	0143bb70	00c54f30

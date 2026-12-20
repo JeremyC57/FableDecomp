@@ -1,0 +1,4 @@
+LEAFEQ_DATA_ADDEND +0x4d ?gResourceManager@@3PAUCResourceManager@@A 0x0143BB5C+0 == ?CODA@@3VCCodaContext@@A 0x0143BB58+4 = 0x0143BB5C
+LEAFEQ_DATA_ADDEND +0x63 ?gResourceManager@@3PAUCResourceManager@@A 0x0143BB5C+0 == ?CODA@@3VCCodaContext@@A 0x0143BB58+4 = 0x0143BB5C
+LEAFEQ_DATA_ADDEND +0x80 ?gRegistrationContext@@3PAUCRegistrationContext@@A 0x0143BB70+0 == ?CODA@@3VCCodaContext@@A 0x0143BB58+24 = 0x0143BB70
+LEAFEQ PASS (182 bytes, 10 relocations, map 3 lines)

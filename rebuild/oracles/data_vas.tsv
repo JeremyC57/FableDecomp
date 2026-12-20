@@ -6046,7 +6046,7 @@ va	section	kind	evidence
 0x0143BB48	.data	bound	?CODA_Error@@3HA (witness 00c3db80)
 0x0143BB58	.data	bound	?g_allocInstance@@3UAlloc@@A (witness 00c33670)
 0x0143BB5C	.data	bound	?g_pNotificationManager@@3PAUCNotificationManager@@A (witness 00c3c450)
-0x0143BB70	.data	bound	?gRegistrationContext@@3PAUCRegistrationContext@@A (witness 00c44170)
+0x0143BB70	.data	bound	?g_pEAXManager@@3PAVCEAXManager@@A (witness 00c54f30)
 0x0143BBD4	.data	bound	?g_pfnReport_0143bbd4@@3P6GXJ@ZA (witness 00c3dcd0)
 0x0143BBFC	.data	bound	?g_audioDirtyFlags@@3KA (witness 00c43a10)
 0x0143BC00	.data	bound	?g_CStatic_00c3c8a0_0143bc00@@3UCStatic_00c3c8a0@@A (witness 01224b80)

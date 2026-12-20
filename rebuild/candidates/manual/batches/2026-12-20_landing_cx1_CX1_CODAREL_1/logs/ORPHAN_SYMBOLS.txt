@@ -1,0 +1,5 @@
+?Cleanup@CMarkedBufferOwner@@QAEXXZ	00c436c0
+?Close@CMarkedBufferOwner@@UAEXXZ	00c44170
+?Release@CResourceManager@@QAEXPAUCResourceLink@@@Z	00c4d070
+?gRegistrationContext@@3PAUCRegistrationContext@@A	0143bb70
+?gResourceManager@@3PAUCResourceManager@@A	0143bb5c
