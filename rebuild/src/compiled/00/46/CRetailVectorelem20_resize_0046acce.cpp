@@ -1,33 +1,23 @@
-#pragma optimize("s",on)
-// CRetailVector_elem20::resize(unsigned long, const T&) -- Erase @ 0x0046AD17 of the tail or Insert @ 0x0046AD59 of the missing elements (20-byte elements, signed size)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0046ACCE, oracle length 73 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebx ; mov ebx,[ecx+4] ; push esi ; push edi ; mov edi,[ecx] ; mov eax,ebx ; sub eax,edi ; push 0x14 ; cdq ; pop esi ; idiv esi ; mov esi,[n] ; cmp esi,eax ; jae G ; lea eax,[esi+esi*2] ; push ebx ; lea eax,[edi+eax*4] ; push eax ; call Erase ; jmp R ; G: mov ebx,[ecx+4] ; push [value] ; mov eax,ebx ; sub eax,edi ; push 0x14 ; pop edi ; cdq ; idiv edi ; sub esi,eax ; push esi ; push ebx ; call Insert ; R: pop edi ; pop esi ; pop ebx ; ret 8
-// Retail vector resize for 20-byte elements: the size is a signed element count (`cdq / idiv`),
-// `n` below it erases the tail through Erase(first + n, last) @ 0x0046AD17, otherwise
-// Insert(last, n - size, value) @ 0x0046AD59 appends the missing elements (the size is
-// re-derived from the re-read `last`). The manifest label (`CArray<...>::push_back`) is
-// propagated. One of 9 bodies of this shape.
-struct SElement20 {
-    unsigned char _body[0x14];
-};
+// std::vector<CSoundBankEntry>::resize(size_type new_size, const CSoundBankEntry& x) -- erase the tail or append copies of x
+// Leaf: ?resize@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@QAEXIABVCSoundBankEntry@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0046ACCE, 73 bytes, thiscall `ret 8`; size-optimised TU.
+// Identity (kit LF19_ELEM20RESIZE_1; was the stand-in ?resize@CRetailVector_elem20@@QAEXKABUSElement20@@@Z, shared with 0x005C2A13): STLport 4.6
+//   vector<CSoundBankEntry>::resize(n, const T&) (the const-reference form retail's STLport uses; both PDBs spell the later by-value form
+//   ?resize@..@@QAEXIVCSoundBankEntry@@@Z, so this spelling is descriptive: one-source caller binding). Element evidence: its only caller, the
+//   one-argument resize(n) 0x0046ACA8 (?resize@?$vector@VCSoundBankEntry@@...@@QAEXI@Z), already binds this exact spelling; the callees are
+//   vector<CSoundBankEntry>::erase 0x0046AD17 and _M_fill_insert 0x0046AD59 (20-byte CSoundBankEntry, Ego_r layout).
+// Callees: erase(first, last) @ 0x0046AD17 (out of line, FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE), _M_fill_insert @ 0x0046AD59 (its
+//   allocator-form spelling is not yet that row's self: the HEAD self lacks the allocator argument; follow-up callee kit).
+// Shape: the shared STLport body `if (n < size()) erase(begin() + n, end()); else _M_fill_insert(end(), n - size(), x);` kept out of line
+//   (FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE), explicitly instantiated; signed size (`cdq ; idiv`).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CSoundDef.h"
+#pragma optimize("s", on)                         // after the includes (GOTCHAS F519-3)
 
-struct CRetailVector_elem20 {
-    SElement20* first;
-    SElement20* last;
-    SElement20* end;
-    SElement20* Erase(SElement20* f, SElement20* l);   // 0x0046AD17
-    void Insert(SElement20* where, unsigned long count, const SElement20& value);   // 0x0046AD59
-    long size() const { return last - first; }
-    void resize(unsigned long n, const SElement20& value);
-};
-
-void CRetailVector_elem20::resize(unsigned long n, const SElement20& value)
-{
-    if (n < (unsigned long)size())
-        Erase(first + n, last);
-    else
-        Insert(last, n - size(), value);
-}
+template void std::vector<CSoundBankEntry>::resize(std::vector<CSoundBankEntry>::size_type, const CSoundBankEntry&);

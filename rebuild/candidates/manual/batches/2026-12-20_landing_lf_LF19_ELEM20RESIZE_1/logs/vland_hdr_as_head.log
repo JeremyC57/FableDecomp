@@ -1,0 +1,6 @@
+addr       parity           behav  name
+005c2a5c   WARN STANDIN_LEAF ?Resize@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXJ@Z (catalog _unattributed::ClearEntry; names another function)
+005c2a5c   RELOCATION_MATCH PASS   ClearEntry
+
+WINS: 1
+  005c2a5c RELOCATION_MATCH _unattributed::?Resize@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXJ@Z

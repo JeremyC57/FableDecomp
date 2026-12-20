@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0046acce   RELOCATION_MATCH PASS   resize
+005c2a13   RELOCATION_MATCH PASS   resize
+
+WINS: 2
+  0046acce RELOCATION_MATCH CRetailVector_elem20::?resize@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@QAEXIABVCSoundBankEntry@@@Z
+  005c2a13 RELOCATION_MATCH CRetailVector_elem20::?resize@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXIABVCItem@NInventory@@@Z

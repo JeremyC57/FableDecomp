@@ -1,0 +1,1 @@
+005c2a13.obj : error LNK2005: "public: void __thiscall CRetailVector_elem20::resize(unsigned long,struct SElement20 const &)" (?resize@CRetailVector_elem20@@QAEXKABUSElement20@@@Z) already defined in 0046acce.obj

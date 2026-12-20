@@ -1,0 +1,7 @@
+?ClearEntry@CSoundPairTable_005c2a5c@@QAEXJ@Z	005c2a5c
+?Erase@CRetailVector_elem20@@QAEPAUSElement20@@PAU2@0@Z	0046ad17
+?Erase_005c1ecc@CRetailVector_elem20@@QAEPAUSElement20@@PAU2@0@Z	005c1ecc
+?Insert@CRetailVector_elem20@@QAEXPAUSElement20@@KABU2@@Z	0046ad59
+?Insert_005c2831@CRetailVector_elem20@@QAEXPAUSElement20@@KABU2@@Z	005c2831
+?SetAt@CSoundPairArray@@QAEXJABUSSoundPairEntry@@@Z	005c2a13
+?resize@CRetailVector_elem20@@QAEXKABUSElement20@@@Z	0046acce,005c2a13

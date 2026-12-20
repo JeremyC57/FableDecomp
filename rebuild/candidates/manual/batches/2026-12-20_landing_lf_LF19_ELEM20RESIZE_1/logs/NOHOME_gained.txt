@@ -1,0 +1,10 @@
+0046acce	?begin@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@QAEPAVCSoundBankEntry@@XZ	listed: unbooked, unreached
+0046acce	?end@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@QAEPAVCSoundBankEntry@@XZ	listed: unbooked, unreached
+0046acce	?size@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@QBEIXZ	listed: unbooked, unreached
+005c2a13	?begin@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAVCItem@NInventory@@XZ	listed: unbooked, unreached
+005c2a13	?end@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAVCItem@NInventory@@XZ	listed: unbooked, unreached
+005c2a13	?size@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QBEIXZ	listed: unbooked, unreached
+005c2a5c	??0?$CPersistTraits@VCItem@NInventory@@@@QAE@XZ	listed: unbooked, unreached
+005c2a5c	??0CItem@NInventory@@QAE@XZ	listed: unbooked, unreached
+005c2a5c	??1?$CPersistTraits@VCItem@NInventory@@@@QAE@XZ	listed: unbooked, unreached
+005c2a5c	??1CItem@NInventory@@QAE@XZ	listed: unbooked, unreached

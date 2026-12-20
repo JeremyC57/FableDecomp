@@ -1,0 +1,3 @@
+?Resize@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXJ@Z
+?resize@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXIABVCItem@NInventory@@@Z
+?resize@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@QAEXIABVCSoundBankEntry@@@Z

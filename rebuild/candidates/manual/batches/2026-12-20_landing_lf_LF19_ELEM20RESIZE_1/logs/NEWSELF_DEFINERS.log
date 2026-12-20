@@ -1,0 +1,6 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 26880 landed candidate objects
+orphan check: symbol cache 26872 hits, 8 compiled ($S/orphan_cache)
+  ?Resize@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXJ@Z: 1 landed objects define or reference it, 1 not cleared
+  ?resize@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXIABVCItem@NInventory@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@QAEXIABVCSoundBankEntry@@@Z: 1 landed objects define or reference it, 1 not cleared

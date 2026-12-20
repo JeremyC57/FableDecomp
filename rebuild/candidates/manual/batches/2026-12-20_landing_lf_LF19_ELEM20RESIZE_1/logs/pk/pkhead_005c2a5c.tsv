@@ -1,0 +1,7 @@
+# leaf ?ClearEntry@CSoundPairTable_005c2a5c@@QAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	??0?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ
+EQ	EQ	005c04bf	a,b	pickany	44	44	y	y	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1SSoundPairEntry@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0SSoundPairEntry@@QAE@XZ

@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	0046acce	split_unknown	->	agree_descriptive	1	?resize@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@QAEXIABVCSoundBankEntry@@@Z
+MOVE	0046ad17	split_unknown	->	agree_std	1	?erase@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@QAEPAVCSoundBankEntry@@PAV3@0@Z
+MOVE	005c1ecc	split_unknown	->	agree_std	1	?erase@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAVCItem@NInventory@@PAV34@0@Z
+MOVE	005c2a5c	standin	->	agree_pdb	1	?Resize@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXJ@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

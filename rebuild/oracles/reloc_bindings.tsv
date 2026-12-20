@@ -397,8 +397,6 @@ _FreeThing@4	00451b82	00453630
 ?Construct@@YIXPAUCElement@@ABU1@@Z	0045bb8f	00469149
 ?_Insert_n@CArrayPair@@QAEXPAUPair@@IABU2@@Z	00469e74	00469e00
 ?erase_00469e3e@CArrayPair@@QAEXPAUPair@@0@Z	00469e3e	00469e00
-?Erase@CRetailVector_elem20@@QAEPAUSElement20@@PAU2@0@Z	0046ad17	0046acce
-?Insert@CRetailVector_elem20@@QAEXPAUSElement20@@KABU2@@Z	0046ad59	0046acce
 ?Clear@CRetailTree_0046ec57@@QAEXXZ	00453630	0046ebe4
 ?Copy@CRetailTree_0046ec57@@QAEPAUnode@1@PAU21@0@Z	0046ec57	0046ebe4
 ?Buynode@CRetailTree_0046ece7@@QAEPAUnode@1@AAY03$$CBE@Z	0046ece7	0046ec57
@@ -32389,7 +32387,6 @@ _D3DXLoadSurfaceFromFileW@32	00bfefbc	009f2dd0
 ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ	0052c730	00543d30
 ?TransferOut@?$CPersistTraits@VCItem@NInventory@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCItem@NInventory@@@Z	005c0e81	005c0e41
 ?TransferIn@?$CPersistTraits@VCItem@NInventory@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCItem@NInventory@@@Z	005c2118	005c20d8
-?SetAt@CSoundPairArray@@QAEXJABUSSoundPairEntry@@@Z	005c2a13	005c2a5c
 ?RemoveAllConfiscatedItems@CTCInventoryBase@NInventory@@UAEXXZ	005bf969	005c2e68
 ?SetUpdateParameters@CParticleEmitter@NParticleEngine@@QAEXABUCParticleUpdateParameters@@@Z	00af0610	006e14e0
 ?Create@CTCDRumble@@SIPAVCThing@@ABVC3DVector@@W4EQuakeStrength@@W4EQuakeLength@@_N@Z	007f1b70	0080d0b0
@@ -43164,7 +43161,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Erase_0047073f@CRetailVector_elem12@@QAEPAUSElement12@@PAU2@0@Z	0047073f	004706f6
 ?Erase_005798a3@CRetailVector_elem12@@QAEPAUSElement12@@PAU2@0@Z	005798a3	00579ef5
 ?Erase_0058034c@CRetailVector_elem24@@QAEPAUSElement24@@PAU2@0@Z	0058034c	005811f1
-?Erase_005c1ecc@CRetailVector_elem20@@QAEPAUSElement20@@PAU2@0@Z	005c1ecc	005c2a13
 ?Erase_00f26500@CRetailVector_elem56@@QAEPAUSElement56@@PAU2@0@Z	00f26500	00f26490
 ?Erase_00f288e0@CRetailVector_elem56@@QAEPAUSElement56@@PAU2@0@Z	00f288e0	00f28870
 ?Erase_00f34cc0@CRetailVector_elem56@@QAEPAUSElement56@@PAU2@0@Z	00f34cc0	00f34c50
@@ -43305,7 +43301,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Insert_00470778@CRetailVector_elem12@@QAEXPAUSElement12@@KABU2@@Z	00470778	004706f6
 ?Insert_00579b3c@CRetailVector_elem12@@QAEXPAUSElement12@@KABU2@@Z	00579b3c	00579ef5
 ?Insert_00580928@CRetailVector_elem24@@QAEXPAUSElement24@@KABU2@@Z	00580928	005811f1
-?Insert_005c2831@CRetailVector_elem20@@QAEXPAUSElement20@@KABU2@@Z	005c2831	005c2a13
 ?Insert_00f26570@CRetailVector_elem56@@QAEXPAUSElement56@@KABU2@@Z	00f26570	00f26490
 ?Insert_00f28990@CRetailVector_elem56@@QAEXPAUSElement56@@KABU2@@Z	00f28990	00f28870
 ?Insert_00f34d70@CRetailVector_elem56@@QAEXPAUSElement56@@KABU2@@Z	00f34d70	00f34c50
@@ -46335,3 +46330,8 @@ __real@40c90fdb	0128f608	00b4ac10
 ?MoveArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z	00a028f0	00a02c00
 ?CombineAdjacentAreas@CHandleBasedMemoryPool@@AAEXAAPAVCHeader@1@@Z	00a02470	00a02c00
 ?EqualsCaseInsensitive@CDefString@@QBE_NABVCCharString@@@Z	006aeb10	006aeb10
+?erase@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@QAEPAVCSoundBankEntry@@PAV3@0@Z	0046ad17	0046acce
+?_M_fill_insert@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@QAEXPAVCSoundBankEntry@@IABV3@@Z	0046ad59	0046acce
+?resize@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXIABVCItem@NInventory@@@Z	005c2a13	005c2a13
+?_M_fill_insert@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXPAVCItem@NInventory@@IABV34@@Z	005c2831	005c2a13
+?Resize@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXJ@Z	005c2a5c	005c2a5c

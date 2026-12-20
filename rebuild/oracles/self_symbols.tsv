@@ -1588,7 +1588,7 @@ address	symbol	status	leaf_given
 0046ab33	??$GFSerialiseVectorBinaryIn@VCSoundBankEntry@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCSoundBankEntry@@@std@@@Z	RELOCATION_MATCH	GFSerialiseVectorBinaryIn
 0046abc4	??0CIndexTriple_0046abc4@@QAE@XZ	MATCH	??0CIndexTriple_0046abc4@
 0046abd6	?TransferBinaryIn@?$CPersistTraits@VCSoundBankEntry@@@@QAEXPAVCDataInputStream@@PAVCSoundBankEntry@@@Z	RELOCATION_MATCH	TransferBinaryIn
-0046acce	?resize@CRetailVector_elem20@@QAEXKABUSElement20@@@Z	RELOCATION_MATCH	resize
+0046acce	?resize@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@QAEXIABVCSoundBankEntry@@@Z	RELOCATION_MATCH	?resize@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@QAEXIABVCSoundBankEntry@@@Z
 0046ad59	?_M_fill_insert@?$vector@VCSoundBankEntry@@@std@@QAEXPAVCSoundBankEntry@@IABV3@@Z	RELOCATION_MATCH	?_M_fill_insert@?$vector@VCSoundBankEntry@@
 0046aecc	?_M_insert_overflow@?$vector@VCSoundBankEntry@@@std@@QAEXPAVCSoundBankEntry@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@VCSoundBankEntry@@
 0046afc6	?TransferBinary_0046afc6@CPersistContext@@QAEXPAUSValue@@@Z	RELOCATION_MATCH	TransferBinary_0046afc6
@@ -5759,8 +5759,8 @@ address	symbol	status	leaf_given
 005c2954	?UninitFillN_CElement44_005c2086_005c2954@@YIPAUCElement44_005c2086@@PAU1@KABU1@UCRetailAllocator@@@Z	RELOCATION_MATCH	UninitFillN_CElement44_005c2086_005c2954
 005c2996	?push_back@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXABVCItem@NInventory@@@Z	RELOCATION_MATCH	?push_back@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXABVCItem@NInventory@@@Z
 005c29ce	?Reset@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@QAEXPAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@QAEXPAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z
-005c2a13	?resize@CRetailVector_elem20@@QAEXKABUSElement20@@@Z	RELOCATION_MATCH	resize
-005c2a5c	?ClearEntry@CSoundPairTable_005c2a5c@@QAEXJ@Z	RELOCATION_MATCH	ClearEntry
+005c2a13	?resize@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXIABVCItem@NInventory@@@Z	RELOCATION_MATCH	?resize@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXIABVCItem@NInventory@@@Z
+005c2a5c	?Resize@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXJ@Z	RELOCATION_MATCH	?Resize@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXJ@Z
 005c2aa9	?resize@?$vector@VCItem@NInventory@@@std@@QAEXI@Z	RELOCATION_MATCH	?resize@
 005c2ad8	??$GFSerialiseVectorBinaryIn@VCItem@NInventory@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCItem@NInventory@@@std@@@Z	RELOCATION_MATCH	GFSerialiseVectorBinaryIn
 005c2c1f	??1?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAE@XZ
