@@ -1,0 +1,8 @@
+selection	2	2	same
+size	21	21	same
+value	0	0	same
+bytes	024d951f2bbe6c0747438fd2b1f5fb1d58c462fe	024d951f2bbe6c0747438fd2b1f5fb1d58c462fe	same
+relocs	2	2	same
+  reloc	+8	type 20	??1?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+  reloc	+e	type 20	??3@YAXPAX@Z
+IDENTICAL

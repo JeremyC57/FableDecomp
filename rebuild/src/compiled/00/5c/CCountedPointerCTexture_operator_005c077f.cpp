@@ -1,7 +1,11 @@
+// CCountedPointer<NInventory::CPerItemData>::operator=(const CCountedPointer& other) -- share the other pointer's data and count block, return *this
+// Leaf: ??4?$CCountedPointer@VCPerItemData@NInventory@@@@QAEAAV0@ABV0@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005C077F, 23 bytes, thiscall, `ret 4`; size-optimised TU. Calls ShareData 0x005C04EB out of line.
+// Names (CX1, link-first binder of 0x005C04EB; was a local `CCPtr::AssignFrom` stand-in): FableWin.pdb ??4?$CCountedPointer@VCPerItemData@NInventory@@@@QAEAAV0@ABV0@@Z
+//   (one PDB); the callee is CCountedPointer<NInventory::CPerItemData>::ShareData 0x005C04EB (FableWin.pdb, same kit).
+// Shape: engine/CCountedPointer.h operator= (ShareData(other.Data, other.Info); return *this), ShareData declared only (_SHAREDATA_DECL_ONLY).
 #pragma optimize("s",on)
-// Leaf: ?AssignFrom@CCPtr@@QAEAAU1@ABU1@@Z
-// CCountedPointer<CTexture>::operator= -> forwards to ShareData(0x4190e2), returns this.
-// family len23 x4 (template 00419463). Authored as AssignFrom so the .obj symbol carries a
-// matchable leaf ("operator=" mangles to ??4 which obj_text can't leaf-match); bytes identical.
-struct CCPtr { void* info; long* p; CCPtr& AssignFrom(const CCPtr& o); void ShareData_005c04eb(void* ni, long* np); };
-CCPtr& CCPtr::AssignFrom(const CCPtr& o) { this->ShareData_005c04eb(o.info, o.p); return *this; }
+#define FABLE_RETAIL_CCOUNTEDPOINTER_SHAREDATA_DECL_ONLY
+#include "engine/CCountedPointer.h"
+namespace NInventory { class CPerItemData; }
+template CCountedPointer<NInventory::CPerItemData>& CCountedPointer<NInventory::CPerItemData>::operator=(const CCountedPointer<NInventory::CPerItemData>&);

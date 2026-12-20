@@ -39,16 +39,17 @@ class CThing { public:
     unsigned char _pad00[0x70];
     CDefClassBase* PDef;                            // +0x70
 };
-struct CSpotLightInfo {                             // CTCSpotLight::CSpotLightInfo, 0x18 bytes
-    float Angle;                                    // +0x00
-    float Width;                                    // +0x04
-    float InnerRadius;                              // +0x08
-    float OuterRadius;                              // +0x0c
-    float Flicker;                                  // +0x10
-    CRGBColour Colour;                              // +0x14
-};
 void* operator new(unsigned int size);              // 0x00BFEA1A
 class CTCSpotLight { public:
+    // CX1: nested, `class` key, as Ego_r.pdb / FableWin.pdb mangle it (..@VCSpotLightInfo@CTCSpotLight@@..), so Reset binds the retail instantiation 0x007323D0.
+    class CSpotLightInfo { public:                  // 0x18 bytes
+        float Angle;                                // +0x00
+        float Width;                                // +0x04
+        float InnerRadius;                          // +0x08
+        float OuterRadius;                          // +0x0c
+        float Flicker;                              // +0x10
+        CRGBColour Colour;                          // +0x14
+    };
     virtual void v00();
     CThing* ParentThing;                            // +0x04 (CTCBase)
     unsigned char _base08[4];

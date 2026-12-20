@@ -1,0 +1,14 @@
+orphan check: 11 symbols to census (--symbols)
+orphan check: 29513 landed candidate objects
+orphan check: symbol cache 29513 hits, 0 compiled ($S/orphan_cache)
+  ??4?$CCountedPointer@VCPerItemData@NInventory@@@@QAEAAV0@ABV0@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?DeleteData@?$CCountedPointer@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@SIXPAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DeleteData@?$CCountedPointer@VCBankFileAsyncData@@@@SIXPAX@Z: 6 landed objects define or reference it, 6 not cleared
+  ?DeleteData@?$CCountedPointer@VCBankFileAsyncEntry@@@@SIXPAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DeleteData@?$CCountedPointer@VCEventBase@NEntityEvents@@@@SIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeleteData@?$CCountedPointer@VCSpotLightInfo@CTCSpotLight@@@@SIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXPAVCBankFileAsyncData@@@Z: 6 landed objects define or reference it, 6 not cleared
+  ?Reset@?$CCountedPointer@VCBankFileAsyncEntry@@@@QAEXPAVCBankFileAsyncEntry@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Reset@?$CCountedPointer@VCSpotLightInfo@CTCSpotLight@@@@QAEXPAVCSpotLightInfo@CTCSpotLight@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ShareData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXPAVCPerItemData@NInventory@@PAVCCPPointerInfo@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?ShareData@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXPAVCPhysicalPrimitiveBase@NHitLocations@@PAVCCPPointerInfo@@@Z: 0 landed objects define or reference it, 0 not cleared

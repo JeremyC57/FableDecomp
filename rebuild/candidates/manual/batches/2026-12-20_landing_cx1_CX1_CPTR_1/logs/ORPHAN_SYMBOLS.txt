@@ -1,0 +1,12 @@
+?Destroy_00732330@@YIXPAX@Z	00732330
+?Destroy_009d6a60@@YIXPAX@Z	009d6a60
+?FreeSelf_00732330@CClass_00732330@@QAEXXZ	00732330
+?ReleaseCur_0044f3b2@CCPtr@@QAEXXZ	0044f3b2
+?ReleaseCur_005c04bf@CCPtr@@QAEXXZ	005c04bf
+?Reset@?$CCountedPointer@UCSpotLightInfo@@@@QAEXPAUCSpotLightInfo@@@Z	007323d0
+?Reset@CCountedPointer_00732330@@QAEXPAX@Z	007323d0
+?Reset@CCountedPointer_009a42b0@@QAEXPAX@Z	009a4490
+?Reset@CCountedPointer_009d6a60@@QAEXPAX@Z	00b433c0
+?Reset@CSpotLightInfoPointer@@QAEXPAUCSpotLightInfo@@@Z	007323d0
+?ShareData_005c04eb@CCPtr@@QAEXPAXPAJ@Z	005c04eb
+@FableH1_5c281c@4	00414ea0

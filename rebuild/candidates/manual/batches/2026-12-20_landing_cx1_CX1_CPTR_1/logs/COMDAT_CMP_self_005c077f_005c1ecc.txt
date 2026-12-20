@@ -1,0 +1,7 @@
+selection	2	2	same
+size	23	23	same
+value	0	0	same
+bytes	2ff04b1b5a78b7c2a12fe49a1c2c4f1e16912199	2ff04b1b5a78b7c2a12fe49a1c2c4f1e16912199	same
+relocs	1	1	same
+  reloc	+d	type 20	?ShareData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXPAVCPerItemData@NInventory@@PAVCCPPointerInfo@@@Z
+IDENTICAL

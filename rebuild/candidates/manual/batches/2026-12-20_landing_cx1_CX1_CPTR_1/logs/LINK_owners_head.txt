@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+005c04eb.obj : error LNK2005: "public: void __thiscall CCPtr::ShareData(void *,long *)" (?ShareData@CCPtr@@QAEXPAXPAJ@Z) already defined in 00461b5c.obj
+009a42b0.obj : error LNK2005: "void __fastcall DeleteData(struct AutoTinyVirtualObject *)" (?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z) already defined in 008119a0.obj
+009d6a60.obj : error LNK2005: "void __fastcall DeleteData(struct AutoTinyVirtualObject *)" (?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z) already defined in 008119a0.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_cx1_CX1_CPTR_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

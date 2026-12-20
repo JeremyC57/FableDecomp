@@ -1,0 +1,18 @@
+addr       parity           behav  name
+005c1981   RELOCATION_MATCH PASS   DeleteData
+00731e20   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00731e20   WARN SHARED_HEADER_AVAILABLE CSpotLightDef (engine/CSpotLightDef.h)
+00731e20   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00731e20   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00731e20   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00731e20   WARN SHARED_HEADER_AVAILABLE CTCSpotLight (engine/CTCSpotLight.h)
+00731e20   RELOCATION_MATCH PASS   OnCreate
+007320e0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+007320e0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+007320e0   WARN SHARED_HEADER_AVAILABLE CTCSpotLight (engine/CTCSpotLight.h)
+007320e0   RELOCATION_MATCH PASS   OnSerialise
+
+WINS: 3
+  005c1981 RELOCATION_MATCH CTCMapwho::?DeleteData@?$CCountedPointer@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@SIXPAX@Z
+  00731e20 RELOCATION_MATCH CTCSpotLight::?OnCreate@CTCSpotLight@@UAEXXZ
+  007320e0 RELOCATION_MATCH CTCSpotLight::?OnSerialise@CTCSpotLight@@UAEXAAVCPersistContext@@_N@Z

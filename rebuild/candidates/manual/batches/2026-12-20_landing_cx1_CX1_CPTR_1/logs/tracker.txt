@@ -1,0 +1,15 @@
+moves 12 expected 12
+
+MOVE	0044f3b2	split_fixable	->	agree_pdb	1	?ReleaseData@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXXZ
+MOVE	00461b5c	split_unknown	->	split_fixable	2	?ShareData@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXPAVCPhysicalPrimitiveBase@NHitLocations@@PAVCCPPointerInfo@@@Z
+MOVE	005c04eb	split_unknown	->	agree_pdb	1	?ShareData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXPAVCPerItemData@NInventory@@PAVCCPPointerInfo@@@Z
+MOVE	005c077f	split_fixable	->	agree_pdb	1	??4?$CCountedPointer@VCPerItemData@NInventory@@@@QAEAAV0@ABV0@@Z
+MOVE	005c1981	split_fixable	->	agree_pdb	1	?DeleteData@?$CCountedPointer@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@SIXPAX@Z
+MOVE	00732330	split_unknown	->	agree_pdb	1	?DeleteData@?$CCountedPointer@VCSpotLightInfo@CTCSpotLight@@@@SIXPAX@Z
+MOVE	007323d0	split_unknown	->	agree_pdb	1	?Reset@?$CCountedPointer@VCSpotLightInfo@CTCSpotLight@@@@QAEXPAVCSpotLightInfo@CTCSpotLight@@@Z
+MOVE	008119a0	split_unknown	->	split_fixable	2	?DeleteData@?$CCountedPointer@VCEventBase@NEntityEvents@@@@SIXPAX@Z
+MOVE	009a42b0	split_unknown	->	split_fixable	2	?DeleteData@?$CCountedPointer@VCBankFileAsyncData@@@@SIXPAX@Z
+MOVE	009a4490	standin	->	agree_pdb	1	?Reset@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXPAVCBankFileAsyncData@@@Z
+MOVE	009d6a60	split_unknown	->	split_fixable	2	?DeleteData@?$CCountedPointer@VCBankFileAsyncEntry@@@@SIXPAX@Z
+MOVE	00b433c0	standin	->	agree_pdb	1	?Reset@?$CCountedPointer@VCBankFileAsyncEntry@@@@QAEXPAVCBankFileAsyncEntry@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

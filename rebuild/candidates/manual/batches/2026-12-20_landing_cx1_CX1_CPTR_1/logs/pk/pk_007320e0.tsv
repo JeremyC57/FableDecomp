@@ -1,0 +1,4 @@
+# leaf ?OnSerialise@CTCSpotLight@@UAEXAAVCPersistContext@@_N@Z  source_a=yes  
+EQ	EQ	004048e0	b	pickany	3	3	n	n	??0CRGBColour@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CRGBColour@@QAE@EEEE@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CSpotLightInfo@CTCSpotLight@@QAE@XZ

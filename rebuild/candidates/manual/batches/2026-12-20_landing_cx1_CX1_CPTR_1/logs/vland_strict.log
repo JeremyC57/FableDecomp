@@ -1,0 +1,26 @@
+addr       parity           behav  name
+00461b5c   RELOCATION_MATCH PASS   ShareData
+005c04eb   WARN RELOC_NAME: ?ReleaseData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXXZ -> 005c04bf labelled 'CCountedPointer<NInventory::CPerItemData>::~CCountedPointer'
+005c04eb   RELOCATION_MATCH PASS   ShareData
+005c077f   RELOCATION_MATCH PASS   operator=
+00732330   RELOCATION_MATCH PASS   DeleteData
+007323d0   RELOCATION_MATCH PASS   Reset
+008119a0   MATCH            PASS   DeleteData
+009a42b0   MATCH            PASS   DeleteData
+009a4490   RELOCATION_MATCH PASS   Reset
+009d6a60   MATCH            PASS   DeleteData
+00b433c0   RELOCATION_MATCH PASS   Reset
+005c1e91   RELOCATION_MATCH PASS   Reset
+
+WINS: 11
+  00461b5c RELOCATION_MATCH CCountedPointer<NUISystem::CAction>::?ShareData@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXPAVCPhysicalPrimitiveBase@NHitLocations@@PAVCCPPointerInfo@@@Z
+  005c04eb RELOCATION_MATCH CCountedPointer<NUISystem::CAction>::?ShareData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXPAVCPerItemData@NInventory@@PAVCCPPointerInfo@@@Z
+  005c077f RELOCATION_MATCH CCountedPointer<NInventory::CPerItemData>::??4?$CCountedPointer@VCPerItemData@NInventory@@@@QAEAAV0@ABV0@@Z
+  00732330 RELOCATION_MATCH _unattributed::?DeleteData@?$CCountedPointer@VCSpotLightInfo@CTCSpotLight@@@@SIXPAX@Z
+  007323d0 RELOCATION_MATCH CCountedPointer_00732330::?Reset@?$CCountedPointer@VCSpotLightInfo@CTCSpotLight@@@@QAEXPAVCSpotLightInfo@CTCSpotLight@@@Z
+  008119a0 MATCH _global::?DeleteData@?$CCountedPointer@VCEventBase@NEntityEvents@@@@SIXPAX@Z
+  009a42b0 MATCH _global::?DeleteData@?$CCountedPointer@VCBankFileAsyncData@@@@SIXPAX@Z
+  009a4490 RELOCATION_MATCH CCountedPointer_009a42b0::?Reset@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXPAVCBankFileAsyncData@@@Z
+  009d6a60 MATCH _global::?DeleteData@?$CCountedPointer@VCBankFileAsyncEntry@@@@SIXPAX@Z
+  00b433c0 RELOCATION_MATCH CCountedPointer_009d6a60::?Reset@?$CCountedPointer@VCBankFileAsyncEntry@@@@QAEXPAVCBankFileAsyncEntry@@@Z
+  005c1e91 RELOCATION_MATCH CCountedPointer::?Reset@?$CCountedPointer@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@QAEXPAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z

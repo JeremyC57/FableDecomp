@@ -33,7 +33,14 @@ public:
  void SetAngle(float);
 #endif
 
+#ifdef FABLE_RETAIL_CTCSPOTLIGHT_SPOTLIGHTINFO_CLASS_KEY
+    // Opt-in (CX1, 2026-12-19, row 0x007323D0 CCountedPointer<CTCSpotLight::CSpotLightInfo>::Reset): Ego_r.pdb + FableWin.pdb mangle the nested type
+    // with the `class` key (..@VCSpotLightInfo@CTCSpotLight@@..). Same members, all public; no layout change.
+    class CSpotLightInfo {
+    public:
+#else
     struct CSpotLightInfo {
+#endif
         float Angle;                                         // +0x00
         float Width;                                         // +0x04
         float InnerRadius;                                   // +0x08

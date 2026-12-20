@@ -1,0 +1,3 @@
+NOTE	rebuild/src/compiled/00/73/CTCSpotLight_OnCreate_00731e20.cpp: 1 declarations added to the local model of CTCSpotLight, which has a shared header
+NOTE	rebuild/src/compiled/00/73/CTCSpotLight_OnSerialise_007320e0.cpp: 1 declarations added to the local model of CTCSpotLight, which has a shared header
+NOTE	rebuild/src/compiled/00/81/global_DeleteData_008119a0.cpp: new local class CEventBase (no shared header)

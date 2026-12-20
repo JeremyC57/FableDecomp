@@ -1987,8 +1987,6 @@ __CIfmod	00bfeb28	006f99b0
 ?Enable@CTCJackPillar@@QAEX_N@Z	007317d0	007319a0
 ??_7CTCSpotLight@@6BCAGraphicAppearanceComponent@NGraphicAppearance@@@	01266fa4	00731d40
 ??_7CTCSpotLight@@6BCTCBase@@@	01266fbc	00731d40
-?Reset@?$CCountedPointer@UCSpotLightInfo@@@@QAEXPAUCSpotLightInfo@@@Z	007323d0	00731e20
-?Destroy_00732330@@YIXPAX@Z	00732330	007323d0
 ?g_someFactor@@3MA	012670d8	007331c0
 ?HasQueuedActions@CThingCreatureBase@@QBE_NXZ	00661f20	007332a0
 ?GetCombatAbilityData@CTCCombat@@AAE_NAAUCCombatAbilityIterator@@W4ECombatAbilityInterfaceType@@@Z	00733620	00733750
@@ -3372,7 +3370,7 @@ __vsnprintf	00bfedac	0099f1f0
 ?destroy@MemberAt8@@QAEXXZ	0099eae0	009a0b00
 ?g_CInputProcessManager_vtbl@@3HB	0129ab38	009a0b00
 ??_7CFontBank@@6B@	0129ab38	009a0b30
-?Destroy_009a42b0@@YIXPAX@Z	009a42b0	009a4490
+?Destroy_009a42b0@@YIXPAX@Z	009a42b0	009d6060
 __imp__MessageBoxW@16	014402c8	009a4ed0
 __imp__GetForegroundWindow@0	01440378	009a57b0
 ?NotifyFocus@FocusSink@@QAEX_N@Z	009f4e20	009a5a30
@@ -4164,7 +4162,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ?EnablePoolAllocation@CEngineLandscapeMemoryManager@@QAEX_N@Z	00bda070	00b428e0
 ?gStaticMapEngineState@@3PAUCStaticMapEngineState@@A	01436ea8	00b428e0
 ?DeleteMap@CEngineWorldMap@@QAEXJ@Z	00b42b10	00b42c70
-?Destroy_009d6a60@@YIXPAX@Z	009d6a60	00b433c0
 ?InsertN@CRetailVector_00b44170@@QAEXPAJKABJ@Z	00b43f80	00b44170
 ?Erase@CRetailTree_erase00b441f0@@QAEXPAUnode@1@@Z	00b441f0	00b44290
 ?_Erase@CResourceTree@@QAEXPAUSResourceNode@@@Z	00b441f0	00b443b0
@@ -6588,7 +6585,6 @@ __imp__ReadFile@20	0143fed0	0099a960
 ?SetSkill@CTCHeroMorph@@QAEXM@Z	0071bf40	006d83b0
 ?SetStrength@CTCHeroMorph@@QAEXM@Z	0071be20	006d83b0
 ??$GetDef@VCSpecialAbilitiesFireballSpellDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesFireballSpellDef@@@@@Z	005f8a57	007c87f0
-?Reset@CSpotLightInfoPointer@@QAEXPAUCSpotLightInfo@@@Z	007323d0	007320e0
 ?OnActionUse@CTCTavernBar@@QAEXJ@Z	007ba4f0	007ba8c0
 ?GetSubDef@CDefClassBase@@QAE_NPAUCSoundDefPtr@@@Z	0065f604	007c04a0
 ?TreeFind@CCache@@QAE?AUiterator@1@ABK@Z	00b83520	00b83750
@@ -13941,7 +13937,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?AutoTinyScalarDestructor_005930f3@@YIXPAX@Z	005930f3	005938d5
 ??1CVirtualKeyboard@@QAE@XZ	00851720	00594f78
 ?AutoTinyScalarDestructor_00414ea0@@YIXPAX@Z	00414ea0	005c18ef
-@FableH1_5c281c@4	00414ea0	005c1981
 ?AutoTinyScalarDestructor_005f8736@@YIXPAX@Z	005f8736	005f8d31
 ?CLevelLoader_Destruct@@YIXPAX@Z	00a44620	006c2e90
 ?DestructMember_006c2d20@@YIXPAX@Z	006c2d20	006c2e90
@@ -43651,9 +43646,7 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??$GetSubDef@VCBoastingPodiumDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBoastingPodiumDef@@@@@Z	008148c0	00813b70
 ?Release@Part@@QAEXXZ	0099eae0	004af240
 ?ReleaseCur_00429230@CCPtr@@QAEXXZ	00429230	0042943a
-?ReleaseCur_0044f3b2@CCPtr@@QAEXXZ	0044f3b2	00461b5c
 ?ReleaseCur_00578a8d@CCPtr@@QAEXXZ	00578a8d	00578c2a
-?ReleaseCur_005c04bf@CCPtr@@QAEXXZ	005c04bf	005c04eb
 ?ReleaseCur_005c0511@CCPtr@@QAEXXZ	005c0511	005c053d
 ?ReleaseCur_005c0563@CCPtr@@QAEXXZ	005c0563	005c058f
 ?ReleaseData@?$CCountedPointer@VCCreatureActionBase@@@@QAEXXZ	0048afb0	005cc091
@@ -43720,7 +43713,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?SetSelectedItemIndex@CCategory_Retail@@QAEXJ@Z	005bc479	005bdec1
 ?SetTargetVertexNormal@CLandscapeLayerMesh@@AAEXAAVCTVertexLandscapeForeground@@K@Z	00bfdec0	00bfe050
 ?SetViewport@CDisplayManager@@QAEXPAX@Z	009bef80	00b89140
-?ShareData_005c04eb@CCPtr@@QAEXPAXPAJ@Z	005c04eb	005c077f
 ?Shutdown@CScriptDefinitionManager@@QAEXXZ	00c3e580	00c3f380
 ?Shutdown_00c3c720@CScriptDefinitionManager@@QAEXXZ	00c3c720	00c331a0
 ?Shutdown_00c40800@CScriptDefinitionManager@@QAEXXZ	00c40800	00c3cec0
@@ -46132,3 +46124,12 @@ __real@40c90fdb	0128f608	00b4ac10
 ?FakeClosingScreenPC@CTCInventoryMap@@QAEXXZ	005fad30	00584fe3
 ?PeekWorld@CViewBase@NDisplayView@@IBEABVCWorld@@XZ	00640010	00640010
 ?CanBeHitByMeleeStrike@CTCShotDefinitionBase@NThingShot@@QBE_NXZ	007befa0	007befa0
+?ShareData@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXPAVCPhysicalPrimitiveBase@NHitLocations@@PAVCCPPointerInfo@@@Z	00461b5c	00461b5c
+?ShareData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXPAVCPerItemData@NInventory@@PAVCCPPointerInfo@@@Z	005c04eb	005c04eb
+?Reset@?$CCountedPointer@VCSpotLightInfo@CTCSpotLight@@@@QAEXPAVCSpotLightInfo@CTCSpotLight@@@Z	007323d0	00731e20
+?DeleteData@?$CCountedPointer@VCSpotLightInfo@CTCSpotLight@@@@SIXPAX@Z	00732330	00732330
+?DeleteData@?$CCountedPointer@VCEventBase@NEntityEvents@@@@SIXPAX@Z	008119a0	008119a0
+?DeleteData@?$CCountedPointer@VCBankFileAsyncData@@@@SIXPAX@Z	009a42b0	009a42b0
+?Reset@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXPAVCBankFileAsyncData@@@Z	009a4490	009a4490
+?DeleteData@?$CCountedPointer@VCBankFileAsyncEntry@@@@SIXPAX@Z	009d6a60	009d6a60
+?Reset@?$CCountedPointer@VCBankFileAsyncEntry@@@@QAEXPAVCBankFileAsyncEntry@@@Z	00b433c0	00b433c0
