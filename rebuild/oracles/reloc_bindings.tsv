@@ -4236,7 +4236,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ??_7CEngineInternalRepeatedZSpriteNative@@6B@	012a524c	00baba70
 ??_7CEnginePrimitiveHandleNative@@6B@	0122f598	00baba70
 ?RegisterPrimitive@CEnginePrimitiveManagerRepeatedZSpritesMethods@@QAEXPAUCEngineInternalPrimitiveNative@@_N@Z	00bacdd0	00baba70
-?UpdateRepeatedZSprite@CEnginePrimitiveManagerRepeatedZSpritesMethods@@QAEXABUCEnginePrimitiveHandleNative@@ABUCRepeatedSpriteDescription@@@Z	00baa780	00baba70
 ?resize@CRetailVector_uint@@QAEXKABK@Z	00bac990	00bac320
 ?InsertN@CRetailVector_00bac990@@QAEXPAJKABJ@Z	00bac800	00bac990
 ??_7CEngineInternalPrimitiveOcclusionGroup@@6B@	012a5364	00bacc00

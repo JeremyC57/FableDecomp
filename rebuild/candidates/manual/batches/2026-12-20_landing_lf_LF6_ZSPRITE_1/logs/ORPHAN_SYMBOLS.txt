@@ -1,0 +1,1 @@
+?UpdateRepeatedZSprite@CEnginePrimitiveManagerRepeatedZSpritesMethods@@QAEXABUCEnginePrimitiveHandleNative@@ABUCRepeatedSpriteDescription@@@Z	00baa780

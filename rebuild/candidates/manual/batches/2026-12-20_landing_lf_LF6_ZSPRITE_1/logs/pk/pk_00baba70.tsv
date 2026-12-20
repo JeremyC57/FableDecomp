@@ -1,0 +1,17 @@
+# leaf ?CreatePrimitive@CEnginePrimitiveManagerRepeatedZSpritesMethods@@QAE?AUCEnginePrimitiveHandleNative@@ABUCRepeatedSpriteDescription@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?RemoveReference@CEngineInternalPrimitiveNative@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??0CEngineInternalPrimitiveOcclusionNative@@QAE@JK@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEngineInternalPrimitiveOcclusionNative@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CRepeatedSphere@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??0CEngineInternalRepeatedZSpriteNative@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCEngineInternalRepeatedZSpriteNative@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CPrimitiveCountedPointerNative@@QAE@PAUCEngineInternalPrimitiveNative@@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0CPrimitiveCountedPointerNative@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1CPrimitiveCountedPointerNative@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??0CEnginePrimitiveHandleNative@@QAE@PAUCEngineInternalPrimitiveNative@@@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	??1CEnginePrimitiveHandleNative@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	81	-	n	y	??_GCEnginePrimitiveHandleNative@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CBaseClass@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	004371f0	c	pickany	30	30	n	n	??_GCBaseClass@@UAEPAXI@Z
+EQ_AMBIG	NEQ	0099a470	c	pickany	30	31	n	n	??_GCBaseClass@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CEnginePrimitiveHandleNative@@QAE@ABU0@@Z

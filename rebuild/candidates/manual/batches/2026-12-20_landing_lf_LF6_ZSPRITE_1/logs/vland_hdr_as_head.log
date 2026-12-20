@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00baba70   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerRepeatedZSprites (engine/CEnginePrimitiveManagerRepeatedZSprites.h)
+00baba70   WARN RELOC_NAME: ??0CEngineInternalPrimitiveNative@@QAE@JK@Z -> 00b8ff00 labelled 'CEngineInternalPrimitiveBase::CEngineInternalPrimitiveBase'
+00baba70   WARN RELOC_NAME: ?RegisterPrimitive@CEnginePrimitiveManagerRepeatedZSpritesMethods@@QAEXPAUCEngineInternalPrimitiveNative@@_N@Z -> 00bacdd0 labelled 'std::_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&>'
+00baba70   RELOCATION_MATCH PASS   CreatePrimitive
+
+WINS: 1
+  00baba70 RELOCATION_MATCH CEnginePrimitiveManagerRepeatedZSprites::?CreatePrimitive@CEnginePrimitiveManagerRepeatedZSpritesMethods@@QAE?AUCEnginePrimitiveHandleNative@@ABUCRepeatedSpriteDescription@@@Z
