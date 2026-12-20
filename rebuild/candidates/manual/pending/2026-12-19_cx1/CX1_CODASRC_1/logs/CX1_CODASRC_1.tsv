@@ -1,0 +1,10 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00c3cf40	CX1	respell	X_self	self_other	??1CCodaSource@@UAE@XZ	00c3cf40,01214f80,01214f88,00c3cfc0	
+01214f80	CX1	respell	X_self	self_other	??1CCodaSource@@UAE@XZ	01214f80	
+01214f88	CX1	respell	X_self	self_other	??1CCodaSource@@UAE@XZ	01214f88	
+00c42d60	CX1	respell	X_self	self_other	??0CCodaSource@@QAE@XZ	00c42d60,012152f0	
+012152f0	CX1	respell	X_self	self_other	??0CCodaSource@@QAE@XZ	012152f0	
+00c44250	CX1	respell	X_self	self_other	??0CCodaBufferQueue@@QAE@XZ	00c44250,00c42d60,012152f0	
+00c3cfa0	CX1	respell	X_self	self_other	?Is3D@CCodaSource@@UBE_NXZ	00c3cfa0	
+00c3cfb0	CX1	respell	X_self	self_other	?IsCreated@CCodaSource@@UBE_NXZ	00c3cfb0	
+00c3cfc0	CX1	respell	X_self	self_other	??_GCCodaSource@@UAEPAXI@Z	00c3cfc0	

@@ -1,0 +1,6 @@
+address	field	old	new
+00c3cf40	name	CAIStateGroup_CreatureUseCoverBase::~CAIStateGroup_CreatureUseCoverBase	CCodaSource::~CCodaSource
+00c42d60	name	CIcicleData::CIcicleData	CCodaSource::CCodaSource
+00c44250	name	CDisplayEngineInit::CDisplayEngineInit	CCodaBufferQueue::CCodaBufferQueue
+00c3cfa0	name	sub_00c3cfa0	CCodaSource::Is3D
+00c3cfb0	name	_unattributed::HasIndex_00c3cfb0	CCodaSource::IsCreated

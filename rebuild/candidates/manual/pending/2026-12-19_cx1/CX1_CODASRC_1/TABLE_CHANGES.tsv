@@ -1,0 +1,15 @@
+action	symbol	target	witness	note
+delete	??0CAIStateGroup_CreatureUseCoverBase_00c42d60@@QAE@XZ	00c42d60	00c44580	respell_batch CX1_CODASRC_1: every binder of this spelling is respelt (00c42d60)
+delete	??0CCoverMember_00c42d60@@QAE@XZ	00c44250	00c42d60	respell_batch CX1_CODASRC_1: every binder of this spelling is respelt (00c42d60,00c44250)
+rewitness	??1CAIStateGroupBase_00c3cf40@@QAE@XZ	00c4cf40	01214f80	respell_batch CX1_CODASRC_1: the witness is respelt; 1 binders remain
+delete	??_7CAIStateGroup_CreatureUseCoverBase@@6B@	012b5a88	00c3cf40	respell_batch CX1_CODASRC_1: every binder of this spelling is respelt (00c3cf40)
+delete	??_7CAIStateGroup_CreatureUseCoverBase_00c42d60@@6B@	012b5a88	00c42d60	respell_batch CX1_CODASRC_1: every binder of this spelling is respelt (00c42d60)
+delete	?CLandscapeBackgroundPatch_dtor_00c3cf40@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c3cf40	00c3cfc0	respell_batch CX1_CODASRC_1: every binder of this spelling is respelt (00c3cfc0)
+delete	?Cleanup@CAIStateGroup_CreatureUseCoverBase@@QAEXXZ	00c44170	00c3cf40	respell_batch CX1_CODASRC_1: every binder of this spelling is respelt (00c3cf40)
+add	??_7CCodaSource@@6B@	012b5a88	00c3cf40	respell_batch CX1_CODASRC_1: the PDB spelling, bound by 00c3cf40
+add	?Release@CCodaSource@@UAEXXZ	00c44170	00c3cf40	respell_batch CX1_CODASRC_1: the PDB spelling, bound by 00c3cf40
+add	?Is3D@CCodaSource@@UBE_NXZ	00c3cfa0	00c3cfa0	respell_batch CX1_CODASRC_1: the PDB spelling, bound by 00c3cfa0
+add	?IsCreated@CCodaSource@@UBE_NXZ	00c3cfb0	00c3cfb0	respell_batch CX1_CODASRC_1: the PDB spelling, bound by 00c3cfb0
+add	??_GCCodaSource@@UAEPAXI@Z	00c3cfc0	00c3cfc0	respell_batch CX1_CODASRC_1: the PDB spelling, bound by 00c3cfc0
+add	??0CCodaBufferQueue@@QAE@XZ	00c44250	00c42d60	respell_batch CX1_CODASRC_1: the PDB spelling, bound by 00c42d60
+delete	??1CAIStateGroupBase_00c3cf40@@QAE@XZ	00c4cf40	01214f80	CX1_CODASRC_1 (hand): the witnesses left are the EH unwind funclet rows 0x01214F80 / 0x01214F88, which have no text of their own and include 0x00C3CF40's source (a kit owner); that unit now calls ??1CCodaObject@@UAE@XZ at 0x00C4CF40 (the landed self there), so after landing no object spells the stand-in base destructor
