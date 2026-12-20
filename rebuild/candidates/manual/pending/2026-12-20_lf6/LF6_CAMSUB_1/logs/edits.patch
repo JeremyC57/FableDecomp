@@ -1,0 +1,45 @@
+diff --git a/rebuild/src/compiled/00/84/gapscan_sub0084fbf0_0084fbf0.cpp b/rebuild/src/compiled/00/84/gapscan_sub0084fbf0_0084fbf0.cpp
+index 3674a18ac6..c55e5eb520 100644
+--- a/rebuild/src/compiled/00/84/gapscan_sub0084fbf0_0084fbf0.cpp
++++ b/rebuild/src/compiled/00/84/gapscan_sub0084fbf0_0084fbf0.cpp
+@@ -1,3 +1,12 @@
+-// Empty member hook. __fastcall this=ecx.
+-struct T { void Hook(); };
+-void T::Hook() {}
+\ No newline at end of file
++// NCameraModes::CSubComponentBase::Reset() -- the base sub-component's reset hook: nothing to reset
++// Leaf: ?Reset@CSubComponentBase@NCameraModes@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0084FBF0, oracle length 1 byte: ret (vtable slot 1).
++// Name (LF6 link-first, HOLDS line 0084fbf0, MC3_CAMGOTO_1 NAME_FIXES): FableWin.pdb 0x0288C680 (one PDB set) ?Reset@CSubComponentBase@NCameraModes@@UAEXXZ.
++//   Was a gap-scan empty member on a placeholder class, a spelling other rows also define (group 1 collision).
++// Form: the out-of-line virtual on the shared engine/NCameraModes_CPhysicsLeaf.h declaration (CYLINDER branch).
++#define FABLE_RETAIL_NCAMERAMODES_CPHYSICSLEAF_CYLINDER
++#include "engine/NCameraModes_Types.h"
++#include "engine/NCameraModes_CPhysicsLeaf.h"
++void NCameraModes::CSubComponentBase::Reset()
++{
++}
+diff --git a/rebuild/src/compiled/00/84/gapscan_sub0084fd10_0084fd10.cpp b/rebuild/src/compiled/00/84/gapscan_sub0084fd10_0084fd10.cpp
+index 2d35aee589..422608d9ab 100644
+--- a/rebuild/src/compiled/00/84/gapscan_sub0084fd10_0084fd10.cpp
++++ b/rebuild/src/compiled/00/84/gapscan_sub0084fd10_0084fd10.cpp
+@@ -1,3 +1,15 @@
+-// Constant-return member: returns 0x1. __fastcall this=ecx.
+-struct T { int Get(); };
+-int T::Get() { return 0x1; }
+\ No newline at end of file
++// NCameraModes::CPhysicsTargetModelGoTo::GetType() const -- the sub-component type: SUBCOMPONENT_PHYSICS_GOTO
++// Leaf: ?GetType@CPhysicsTargetModelGoTo@NCameraModes@@UBE?AW4ESubComponentType@2@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0084FD10, oracle length 6 bytes: mov eax,1 ; ret (vtable slot 2 of the GoTo target models).
++// Name (LF6 link-first, HOLDS line 0084fd10, MC3_CAMGOTO_1 NAME_FIXES): FableWin.pdb 0x0288C6F0 (one PDB set)
++//   ?GetType@CPhysicsTargetModelGoTo@NCameraModes@@UBE?AW4ESubComponentType@2@XZ (StatGetType 0x0288C710 returns the same constant).
++//   Was a gap-scan constant-return member on a placeholder class, a spelling 130+ other rows also define (group 1 collision).
++// Form: the out-of-line virtual on the shared engine/NCameraModes_CPhysicsLeaf.h declaration (CYLINDER branch); ESubComponentType from
++//   engine/NCameraModes_Types.h (Ego_r TPI 0x3c132: SUBCOMPONENT_PHYSICS_GOTO = 1).
++#define FABLE_RETAIL_NCAMERAMODES_CPHYSICSLEAF_CYLINDER
++#include "engine/NCameraModes_Types.h"
++#include "engine/NCameraModes_CPhysicsLeaf.h"
++NCameraModes::ESubComponentType NCameraModes::CPhysicsTargetModelGoTo::GetType() const
++{
++    return SUBCOMPONENT_PHYSICS_GOTO;
++}

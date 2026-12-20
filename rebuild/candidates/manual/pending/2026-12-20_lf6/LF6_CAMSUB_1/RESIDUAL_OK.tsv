@@ -1,0 +1,3 @@
+symbol	reason
+?Hook@T@@QAEXXZ	respell_batch: the text census greps `T::Hook`, which also matches 282 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0084FBF0
+?Get@T@@QAEHXZ	respell_batch: the text census greps `T::Get`, which also matches 226 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0084FD10

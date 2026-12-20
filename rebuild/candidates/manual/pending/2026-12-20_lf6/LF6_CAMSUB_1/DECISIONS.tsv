@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+0084fd10	?GetType@CPhysicsTargetModelGoTo@NCameraModes@@UBE?AW4ESubComponentType@2@XZ	pdb	FableWin.pdb 0x0288C6F0 (one PDB set)	C
+0084fbf0	?Reset@CSubComponentBase@NCameraModes@@UAEXXZ	pdb	FableWin.pdb 0x0288C680 (one PDB set)	C

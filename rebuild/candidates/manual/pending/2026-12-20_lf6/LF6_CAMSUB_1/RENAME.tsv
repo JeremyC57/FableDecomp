@@ -1,0 +1,3 @@
+old	new	address	note
+?Hook@T@@QAEXXZ	?Reset@CSubComponentBase@NCameraModes@@UAEXXZ	0084fbf0	the self (respell_batch)
+?Get@T@@QAEHXZ	?GetType@CPhysicsTargetModelGoTo@NCameraModes@@UBE?AW4ESubComponentType@2@XZ	0084fd10	the self (respell_batch)
