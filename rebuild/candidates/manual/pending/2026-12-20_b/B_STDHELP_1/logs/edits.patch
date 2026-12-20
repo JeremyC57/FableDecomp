@@ -1,0 +1,202 @@
+diff --git a/rebuild/src/compiled/00/a1/global_Find00a14ac0_00a14ac0.cpp b/rebuild/src/compiled/00/a1/global_Find00a14ac0_00a14ac0.cpp
+index e3cd8d2be7..c486dbc79c 100644
+--- a/rebuild/src/compiled/00/a1/global_Find00a14ac0_00a14ac0.cpp
++++ b/rebuild/src/compiled/00/a1/global_Find00a14ac0_00a14ac0.cpp
+@@ -1,41 +1,17 @@
+-// std::find<long*> -- Dinkumware `_Find`: four-way unrolled scan with a switch on the remainder (4-byte elements)
++// std::__find(CAsyncLoadingProcessCallback** first, last, CAsyncLoadingProcessCallback* const& val, const random_access_iterator_tag&) -- STLport four-way unrolled pointer search with the remainder switch, returns the first match or last
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A14AC0, oracle length 112 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,ecx ; mov ecx,edx ; push ebx ; sub ecx,eax ; push esi ; sar ecx,4 ; test ecx,ecx ; push edi ; mov edi,[esp+10h] ; jle T ; mov esi,[edi] ; L: cmp [eax],esi ; je F ; (three more compare/advance steps) ; add eax,4 ; dec ecx ; test ecx,ecx ; jg L ; T: mov ecx,edx ; sub ecx,eax ; sar ecx,2 ; dec ecx ; je C1 ; dec ecx ; je C2 ; dec ecx ; jne D ; (case 3, 2, 1 compares) ; D: mov eax,edx ; F: pop edi ; pop esi ; pop ebx ; ret 8
+-// The retail Dinkumware `find` for 4-byte scalar elements (__fastcall: first in ecx, last in
+-// edx, the value by reference on the stack; `ret 8` also pops an unused tag): a loop over groups
+-// of four comparisons (the value cached in a register) followed by a `switch` on the 0..3
+-// remaining elements. Written out by hand because the DDK headers are a different revision.
+-// One of 23 bodies of this shape.
+-struct CIteratorTag { };
++// Leaf: ??$__find@PAPAVCAsyncLoadingProcessCallback@@PAV1@@std@@YIPAPAVCAsyncLoadingProcessCallback@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z
++// Identity: STLport 4.6 _algo.c random-access __find, __fastcall (first in ecx, last in edx). Its caller 0x00A14930 binds this spelling
++//   and emits the same pick-any COMDAT.
++// Port (B_STDHELP_1): the row-local Find_00a14ac0 stand-in (long* model) is gone; stlport/fable_containers.h + fable_algorithm.h with the
++//   existing FABLE_RETAIL_STLP_FIND_NOINLINE_BODY / _FIND_RANDOM_DISPATCH opt-ins (precedent B_STDFIND_1), one explicit instantiation
++//   (pick-any; comdat_cmp IDENTICAL to 0x00A14930's copy).
++#define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
++#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "stlport/fable_algorithm.h"
++class CAsyncLoadingProcessCallback;
+ 
+-long* __fastcall Find_00a14ac0(long* first, long* last, const long& value, CIteratorTag tag)
+-{
+-    long count;
+-    for (count = (last - first) >> 2; 0 < count; --count) {
+-        if (*first == value) return first;
+-        ++first;
+-        if (*first == value) return first;
+-        ++first;
+-        if (*first == value) return first;
+-        ++first;
+-        if (*first == value) return first;
+-        ++first;
+-    }
+-    switch (last - first) {
+-    case 3:
+-        if (*first == value) return first;
+-        ++first;
+-    case 2:
+-        if (*first == value) return first;
+-        ++first;
+-    case 1:
+-        if (*first == value) return first;
+-    case 0:
+-    default:
+-        break;
+-    }
+-    return last;
+-}
+\ No newline at end of file
++template CAsyncLoadingProcessCallback** FABLE_FASTCALL std::__find<CAsyncLoadingProcessCallback**, CAsyncLoadingProcessCallback*>(
++    CAsyncLoadingProcessCallback**, CAsyncLoadingProcessCallback**, CAsyncLoadingProcessCallback* const&, const std::random_access_iterator_tag&);
+diff --git a/rebuild/src/compiled/00/aa/global_MoveCountedPointer00aa8fc0_00aa8fc0.cpp b/rebuild/src/compiled/00/aa/global_MoveCountedPointer00aa8fc0_00aa8fc0.cpp
+index 902cede9e2..78e47d92c8 100644
+--- a/rebuild/src/compiled/00/aa/global_MoveCountedPointer00aa8fc0_00aa8fc0.cpp
++++ b/rebuild/src/compiled/00/aa/global_MoveCountedPointer00aa8fc0_00aa8fc0.cpp
+@@ -1,51 +1,15 @@
+-// _Move<CCountedPointer*> -- copy-assign [first, last) onto dest (count-block release/adopt inlined), return the advanced dest
++// std::__copy(const CCountedPointer<CChunkedFileChunk>* first, last, CCountedPointer<CChunkedFileChunk>* result, const random_access_iterator_tag&, int*) -- STLport counted copy-assign of a const range: each step the inline CCountedPointer::operator= (release the old count block, adopt and bump the source's), returns the advanced result
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AA8FC0, oracle length 115 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ecx ; push ebx ; mov ebx,ecx ; sub edx,ebx ; sar edx,3 ; test edx,edx ; jle Z ; push ebp ; push esi ; mov esi,[dest] ; push edi ; mov [esp+10h],edx ; L: mov edi,[ebx+4] ; mov eax,[esi+4] ; cmp eax,edi ; mov ebp,[ebx] ; je N ; test eax,eax ; je A ; dec dword ptr [eax] ; mov eax,[esi+4] ; cmp dword ptr [eax],0 ; jne A ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[esi+4] ; push eax ; call operator delete ; add esp,4 ; A: test edi,edi ; mov [esi],ebp ; mov [esi+4],edi ; je N ; inc dword ptr [edi] ; N: mov eax,[esp+10h] ; add ebx,8 ; add esi,8 ; dec eax ; mov [esp+10h],eax ; jne L ; mov eax,esi ; ... ret 0Ch ; Z: mov eax,[dest] ; ... ret 0Ch
+-// Retail std::copy back end for CCountedPointer elements (`__fastcall`: first in ecx, last in edx,
+-// dest and two empty tag arguments on the stack, `ret 0Ch`): the signed element count is kept in
+-// a stack local and counted down; each assignment is the inlined CCountedPointer::operator= --
+-// when the count blocks differ, release the destination's block (destroy function @ slot +4
+-// with the object in ecx, flag-tested operator delete @ 0x00BFE9BC at zero), adopt the source's
+-// object and block, and bump its counter. Returns the advanced destination (the untouched dest
+-// for an empty range). One of 12 bodies of this shape.
+-struct SCountBlock {
+-    long m_references;                     // +0
+-    void (__fastcall* m_pfnDestroy)(void*);// +4
+-    void* m_pObject;                       // +8
+-};
++// Leaf: ??$__copy@PBV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCChunkedFileChunk@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
++// Identity: STLport 4.6 _algobase.h random-access __copy, __fastcall (first in ecx, last in edx, `ret 0Ch`), const source instance.
++//   Its caller vector<CCountedPointer<CChunkedFileChunk> >::operator= 0x00AA9330 binds this spelling and emits the same pick-any COMDAT.
++// Port (B_STDHELP_1): the row-local Move_CountedPointer stand-in (local CCountedPointer / tag model) is gone; engine/CCountedPointer.h
++//   (FABLE_RETAIL_CCOUNTEDPOINTER, as the caller's TU) + stlport/fable_containers.h, one explicit instantiation (pick-any;
++//   every COMDAT it shares with 0x00AA9330 is comdat_cmp IDENTICAL).
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++class CChunkedFileChunk;
+ 
+-struct CCountedPointer {
+-    void* m_pObject;                       // +0
+-    SCountBlock* m_pCount;                 // +4
+-    CCountedPointer& operator=(const CCountedPointer& other)
+-    {
+-        SCountBlock* count = other.m_pCount;   // the source's fields are read first (retail keeps them in edi/ebp across the release)
+-        void* object = other.m_pObject;
+-        if (m_pCount != count) {
+-            if (m_pCount) {
+-                --m_pCount->m_references;
+-                if (m_pCount->m_references == 0) {
+-                    m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                    delete m_pCount;
+-                }
+-            }
+-            m_pObject = object;
+-            m_pCount = count;
+-            if (count)
+-                ++count->m_references;
+-        }
+-        return *this;
+-    }
+-};
+-
+-struct SIteratorTag { SIteratorTag() { } };
+-
+-CCountedPointer* __fastcall Move_CountedPointer_00aa8fc0(CCountedPointer* first, CCountedPointer* last, CCountedPointer* dest, SIteratorTag category, SIteratorTag range)
+-{
+-    for (long count = last - first; 0 < count; --count, ++first, ++dest)
+-        *dest = *first;
+-    return dest;
+-}
+\ No newline at end of file
++template CCountedPointer<CChunkedFileChunk>* FABLE_FASTCALL std::__copy<const CCountedPointer<CChunkedFileChunk>*, CCountedPointer<CChunkedFileChunk>*, int>(
++    const CCountedPointer<CChunkedFileChunk>*, const CCountedPointer<CChunkedFileChunk>*, CCountedPointer<CChunkedFileChunk>*, const std::random_access_iterator_tag&, int*);
+diff --git a/rebuild/src/compiled/00/ab/global_MoveCountedPointer00ab2a80_00ab2a80.cpp b/rebuild/src/compiled/00/ab/global_MoveCountedPointer00ab2a80_00ab2a80.cpp
+index e9e7a51084..c3fcc33b04 100644
+--- a/rebuild/src/compiled/00/ab/global_MoveCountedPointer00ab2a80_00ab2a80.cpp
++++ b/rebuild/src/compiled/00/ab/global_MoveCountedPointer00ab2a80_00ab2a80.cpp
+@@ -1,51 +1,15 @@
+-// _Move<CCountedPointer*> -- copy-assign [first, last) onto dest (count-block release/adopt inlined), return the advanced dest
++// std::__copy(const CCountedPointer<C3DAnimFileSequenceChunk>* first, last, CCountedPointer<C3DAnimFileSequenceChunk>* result, const random_access_iterator_tag&, int*) -- STLport counted copy-assign of a const range: each step the inline CCountedPointer::operator= (release the old count block, adopt and bump the source's), returns the advanced result
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AB2A80, oracle length 115 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ecx ; push ebx ; mov ebx,ecx ; sub edx,ebx ; sar edx,3 ; test edx,edx ; jle Z ; push ebp ; push esi ; mov esi,[dest] ; push edi ; mov [esp+10h],edx ; L: mov edi,[ebx+4] ; mov eax,[esi+4] ; cmp eax,edi ; mov ebp,[ebx] ; je N ; test eax,eax ; je A ; dec dword ptr [eax] ; mov eax,[esi+4] ; cmp dword ptr [eax],0 ; jne A ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[esi+4] ; push eax ; call operator delete ; add esp,4 ; A: test edi,edi ; mov [esi],ebp ; mov [esi+4],edi ; je N ; inc dword ptr [edi] ; N: mov eax,[esp+10h] ; add ebx,8 ; add esi,8 ; dec eax ; mov [esp+10h],eax ; jne L ; mov eax,esi ; ... ret 0Ch ; Z: mov eax,[dest] ; ... ret 0Ch
+-// Retail std::copy back end for CCountedPointer elements (`__fastcall`: first in ecx, last in edx,
+-// dest and two empty tag arguments on the stack, `ret 0Ch`): the signed element count is kept in
+-// a stack local and counted down; each assignment is the inlined CCountedPointer::operator= --
+-// when the count blocks differ, release the destination's block (destroy function @ slot +4
+-// with the object in ecx, flag-tested operator delete @ 0x00BFE9BC at zero), adopt the source's
+-// object and block, and bump its counter. Returns the advanced destination (the untouched dest
+-// for an empty range). One of 14 bodies of this shape.
+-struct SCountBlock {
+-    long m_references;                     // +0
+-    void (__fastcall* m_pfnDestroy)(void*);// +4
+-    void* m_pObject;                       // +8
+-};
++// Leaf: ??$__copy@PBV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
++// Identity: STLport 4.6 _algobase.h random-access __copy, __fastcall (first in ecx, last in edx, `ret 0Ch`), const source instance.
++//   Its caller vector<CCountedPointer<C3DAnimFileSequenceChunk> >::operator= 0x00AB30A0 binds this spelling and emits the same pick-any COMDAT.
++// Port (B_STDHELP_1): the row-local Move_CountedPointer stand-in (local CCountedPointer / tag model) is gone; engine/CCountedPointer.h
++//   (FABLE_RETAIL_CCOUNTEDPOINTER, as the caller's TU) + stlport/fable_containers.h, one explicit instantiation (pick-any;
++//   every COMDAT it shares with 0x00AB30A0 is comdat_cmp IDENTICAL).
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++class C3DAnimFileSequenceChunk;
+ 
+-struct CCountedPointer {
+-    void* m_pObject;                       // +0
+-    SCountBlock* m_pCount;                 // +4
+-    CCountedPointer& operator=(const CCountedPointer& other)
+-    {
+-        SCountBlock* count = other.m_pCount;   // the source's fields are read first (retail keeps them in edi/ebp across the release)
+-        void* object = other.m_pObject;
+-        if (m_pCount != count) {
+-            if (m_pCount) {
+-                --m_pCount->m_references;
+-                if (m_pCount->m_references == 0) {
+-                    m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                    delete m_pCount;
+-                }
+-            }
+-            m_pObject = object;
+-            m_pCount = count;
+-            if (count)
+-                ++count->m_references;
+-        }
+-        return *this;
+-    }
+-};
+-
+-struct SIteratorTag { SIteratorTag() { } };
+-
+-CCountedPointer* __fastcall Move_CountedPointer_00ab2a80(CCountedPointer* first, CCountedPointer* last, CCountedPointer* dest, SIteratorTag category, SIteratorTag range)
+-{
+-    for (long count = last - first; 0 < count; --count, ++first, ++dest)
+-        *dest = *first;
+-    return dest;
+-}
+\ No newline at end of file
++template CCountedPointer<C3DAnimFileSequenceChunk>* FABLE_FASTCALL std::__copy<const CCountedPointer<C3DAnimFileSequenceChunk>*, CCountedPointer<C3DAnimFileSequenceChunk>*, int>(
++    const CCountedPointer<C3DAnimFileSequenceChunk>*, const CCountedPointer<C3DAnimFileSequenceChunk>*, CCountedPointer<C3DAnimFileSequenceChunk>*, const std::random_access_iterator_tag&, int*);

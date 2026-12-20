@@ -1,0 +1,6 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00baa1d0	B3	self	self	hand_port	??1?$vector@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@V?$allocator@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@@2@@std@@QAE@XZ	00baa1d0	
+00ae7880	B3	self	self	hand_port	??0?$vector@V?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@V?$allocator@V?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@2@@std@@QAE@I@Z	00ae7880	
+00ad0100	B3	self	self	hand_port	??0COptimisedFace@QuadricOptimiserInternals@@QAE@ABV01@@Z	00ad0100	
+00982450	B3	self	self	hand_port	??$GetPBestLeafThing@V?$CFilter_Bind2@V?$unary_negate@VCThingFilter_HasScriptedControl@@@std@@VCThingFilter_AICreatureHasProperty@@@@VCThingCompare_Nearest@@VCThingAICreature@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@V?$unary_negate@VCThingFilter_HasScriptedControl@@@std@@VCThingFilter_AICreatureHasProperty@@@@ABVCThingCompare_Nearest@@PAPAVCThingAICreature@@@Z	00982450	
+00942230	B3	self	self	hand_port	??0CIsVeryCloseMotionlessCreature@@QAE@AAVCThingAICreature@@@Z	00942230	

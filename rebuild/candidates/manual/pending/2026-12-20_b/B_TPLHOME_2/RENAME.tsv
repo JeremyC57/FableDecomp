@@ -1,0 +1,4 @@
+old	new	address	note
+?IsThingAlive_00919040@@YI_NAAV?$CIntelligentPointer@VCThing@@@@@Z	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingMarker@@@@@@YI_NABV?$CIntelligentPointer@VCThingMarker@@@@@Z	00919040	the self (respell_batch)
+??0CNamedHandle_009d1e70@@QAE@VCCharString@@PAX@Z	??0CBankFileException@@QAE@VCCharString@@W4EBankFileExceptionType@0@@Z	009d1e70	the self (respell_batch)
+??4SCountedRecord_00a7faf0@@QAEAAU0@ABU0@@Z	??4?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@QAEAAU01@ABU01@@Z	00a7faf0	the self (respell_batch)

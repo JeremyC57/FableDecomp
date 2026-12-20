@@ -1,0 +1,5 @@
+old	new	address	note
+?_M_push_back_aux_v@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXABVCBezierCurve@@@Z	?_M_push_back_aux_v@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXABVCBezierCurve@@@Z	00912840	a definition inside the object with no retail target (HAND, map only) (respell_batch)
+?_M_push_back_aux_v@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXABVCBezierCurve@@@Z	?_M_push_back_aux_v@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXABVCBezierCurve@@@Z	00912ba0	a definition inside the object with no retail target (HAND, map only) (respell_batch)
+?_M_push_back_aux_v@?$deque@VCBezierCurve@@@std@@QAEXABVCBezierCurve@@@Z	?_M_push_back_aux_v@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXABVCBezierCurve@@@Z	00913d60	the self (respell_batch)
+?_M_reallocate_map@?$deque@VCBezierCurve@@@std@@QAEXI_N@Z	?_M_reallocate_map@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXI_N@Z	00913d60	the call / reference to 0x00913A80 (respell_batch)

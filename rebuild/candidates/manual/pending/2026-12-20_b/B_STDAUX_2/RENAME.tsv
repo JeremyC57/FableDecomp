@@ -1,0 +1,3 @@
+old	new	address	note
+?DestroyRange_CountedPointer_00ab2c20@@YIXPAUCCountedPointer@@0UCRetailAllocator@@@Z	??$__destroy_aux@PAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@@std@@YIXPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@0ABU__false_type@0@@Z	00ab2c20	the self (respell_batch)
+??$__uninitialized_fill_n@PAVCOptimisedBone@@IV1@@std@@YIPAVCOptimisedBone@@PAV1@IABV1@ABU__false_type@0@@Z	??$__uninitialized_fill_n@PAVCOptimisedBone@QuadricOptimiserInternals@@IV12@@std@@YIPAVCOptimisedBone@QuadricOptimiserInternals@@PAV12@IABV12@ABU__false_type@0@@Z	00ad1700	the self (respell_batch)

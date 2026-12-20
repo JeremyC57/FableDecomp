@@ -1,0 +1,164 @@
+diff --git a/rebuild/src/compiled/00/91/global_IsThingAlive00919040_00919040.cpp b/rebuild/src/compiled/00/91/global_IsThingAlive00919040_00919040.cpp
+index 0773c87c53..1b181cb5cf 100644
+--- a/rebuild/src/compiled/00/91/global_IsThingAlive00919040_00919040.cpp
++++ b/rebuild/src/compiled/00/91/global_IsThingAlive00919040_00919040.cpp
+@@ -1,28 +1,22 @@
+-// IS_THING_ALIVE<CIntelligentPointer<T>>(pointer) -- GetPItem @ 0x00A01B50 twice: null, then the dead bit (+0x91 & 1)
+-// Leaf: ?IsThingAlive_00919040@@YI_NAAV?$CIntelligentPointer@VCThing@@@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00919040, oracle length 36 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
++// IS_THING_ALIVE<CIntelligentPointer<CThingMarker> >(const CIntelligentPointer<CThingMarker>& thing) -- not null and not dead
++// Leaf: ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingMarker@@@@@@YI_NABV?$CIntelligentPointer@VCThingMarker@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00919040, oracle length 36 bytes, __fastcall (the reference in ecx).
+ // Retail bytes:  push esi ; mov esi,ecx ; call GetPItem ; test eax,eax ; je F ; mov ecx,esi ; call GetPItem ; test byte ptr [eax+91h],1 ; jne F ; mov al,1 ; pop esi ; ret ; F: xor al,al ; pop esi ; ret
+-// Script-side liveness predicate over an intelligent pointer: the item is
+-// fetched twice through CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (null means not alive),
+-// and its dead bit (bit 0 of the byte at +0x91) decides; the nested-if form keeps both tests as
+-// branches with the shared false tail at the end. Fastcall: the reference in ecx. The manifest
+-// label is propagated; the thing class is opaque. One of 7 bodies of this shape.
+-#include "engine/CThing.h"
+-
+-class CBaseObject;
+-class CBaseObjectPointer;
++// Identity (FableWin.pdb ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingMarker@@@@@@YI_NABV?$CIntelligentPointer@VCThingMarker@@@@@Z):
++//   its caller CAIStateGroup_Drunk::Update 0x00922860 (the village marker loop) spells this instance and emits the same pick-any copy.
++// Shape: engine/ThingAlive.h's IS_THING_ALIVE<T> kept out of line (FABLE_RETAIL_IS_THING_ALIVE_NOINLINE): GetPItem 0x00A01B50 twice
++//   through the inline Get / operator-> of engine/CIntelligentPointer.h, CThing::IsDead the dead bit (+0x91 & 1). Explicitly
++//   instantiated: the template COMDAT is this row's pick-any home, comdat_cmp IDENTICAL to 0x00922860's copy.
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_IS_THING_ALIVE_NOINLINE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
++#include "engine/CThing.h"
++#include "engine/CThingMarker.h"
+ #include "engine/CIntelligentPointer.h"
+-
+-
+-bool __fastcall IsThingAlive_00919040(CIntelligentPointer<CThing>& pointer)
+-{
+-    if (pointer.Get() != 0) {
+-        if (!pointer.Get()->IsDead())
+-            return true;
+-    }
+-    return false;
+-}
+\ No newline at end of file
++#include "engine/ThingAlive.h"
++template bool FABLE_FASTCALL IS_THING_ALIVE<CIntelligentPointer<CThingMarker> >(const CIntelligentPointer<CThingMarker>&);
+diff --git a/rebuild/src/compiled/00/9d/unattributed_CNamedHandle009d1e70_009d1e70.cpp b/rebuild/src/compiled/00/9d/unattributed_CNamedHandle009d1e70_009d1e70.cpp
+index db44800c83..3892da48d4 100644
+--- a/rebuild/src/compiled/00/9d/unattributed_CNamedHandle009d1e70_009d1e70.cpp
++++ b/rebuild/src/compiled/00/9d/unattributed_CNamedHandle009d1e70_009d1e70.cpp
+@@ -1,24 +1,23 @@
+-// CNamedHandle_009d1e70::CNamedHandle_009d1e70(CCharString name, void* object) -- two-argument constructor: reads the name's C string (result unused), keeps the object pointer, destroys the by-value name
++// CBankFileException::CBankFileException(CCharString message, EBankFileExceptionType type) -- the exception base takes the message
++//   (release build: the text conversion only), Type stored, the by-value message destroyed
++// Leaf: ??0CBankFileException@@QAE@VCCharString@@W4EBankFileExceptionType@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009D1E70, length 33 bytes.
+-// Callees: CCharString::operator const char*() @ 0x0099E4C0 (landed), CCharString::~CCharString
+-// @ 0x0099EAE0 (landed-trusted). `ret 8`: the first argument is a BY-VALUE CCharString (one
+-// pointer wide; its address is taken with `lea ecx,[esp+8]` for the two member calls, which a
+-// reference would not need), the second an opaque pointer stored at +0. The class has no vtable
+-// and nothing else is touched, so it cannot be named from the body; the manifest label
+-// "CAIStateGroupBase::CAIStateGroupBase" is propagated and rejected. The C-string result is
+-// dropped (eax is overwritten by the argument load) -- a stripped debug use of the name; the
+-// out-of-line conversion call survives. The by-value parameter's destructor runs before `this`
+-// is returned. One of two identical bodies (0x0099AE50).
+-#include "fable_string.h"
+-
+-struct CNamedHandle_009d1e70 {
+-    void* m_pObject;                        // +0x00
+-    CNamedHandle_009d1e70(CCharString name, void* object);
++// Identity (FableWin.pdb ??0CBankFileException@@QAE@VCCharString@@W4EBankFileExceptionType@0@@Z): its caller
++//   CBankFile::ReadFileInformation 0x009D0880 throws it with a message and emits the same pick-any copy of the header inline.
++// Shape: engine/CBankFileException.h's inline constructor (FABLE_RETAIL_CBANKFILE_READFILEINFORMATION_PASS29; CExceptionBase(const char*)
++//   of engine/CExceptionBase.h, FABLE_RETAIL_CWAVELOADER_PASS22_EXCEPTIONS, the opt-ins 0x009D0880 uses). A constructor has no address,
++//   so it is emitted as this row's pick-any COMDAT by an in-place construction helper under inline_depth(0) (rule-3 home change
++//   form (a)); comdat_cmp IDENTICAL to 0x009D0880's copy.
++#define FABLE_RETAIL_CBANKFILE_READFILEINFORMATION_PASS29
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWAVELOADER_PASS22_EXCEPTIONS
++#include <new>
++#include "engine/CBankFileException.h"
++namespace {   // Fidelity: scaffolding, not retail (emits the header's inline constructor as this row's COMDAT)
++#pragma inline_depth(0)
++template<int N> struct CEmitCBankFileExceptionCtor {
++    static void Construct(void* p, CCharString message, CBankFileException::EBankFileExceptionType type) { ::new(p) CBankFileException(message, type); }
+ };
+-
+-CNamedHandle_009d1e70::CNamedHandle_009d1e70(CCharString name, void* object)
+-{
+-    const char* text = name;                // stripped debug use: the conversion call is kept, the value dropped
+-    m_pObject = object;
+-    (void)text;
+-}
+\ No newline at end of file
++template struct CEmitCBankFileExceptionCtor<0>;
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/a7/SCountedRecord00a7faf0_operator_00a7faf0.cpp b/rebuild/src/compiled/00/a7/SCountedRecord00a7faf0_operator_00a7faf0.cpp
+index 62640d877e..320316db78 100644
+--- a/rebuild/src/compiled/00/a7/SCountedRecord00a7faf0_operator_00a7faf0.cpp
++++ b/rebuild/src/compiled/00/a7/SCountedRecord00a7faf0_operator_00a7faf0.cpp
+@@ -1,36 +1,19 @@
+-// SCountedRecord_00a7faf0::operator=(const SCountedRecord_00a7faf0& other) -- copy the word at +0 and, when the count block (+8) differs, release the old one (destroy and delete at zero) and take the other's object (+4) and block (counted up)
++// std::pair<long, CCountedPointer<CNavConnectorNode> >::operator=(const pair&) -- copy first, then the counted pointer's assignment
++//   (release the old count block when it differs, share the other's)
++// Leaf: ??4?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@QAEAAU01@ABU01@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A7FAF0, length 78 bytes.
+-// The chunk label "CItem::operator=" is propagated (two byte-identical bodies); named by address. Shape: the other's object in ebx and block in edi, `this` in esi, `mov eax,esi`, `ret 4`.
+-void __cdecl operator delete(void* block);         // 0x00BFE9BC
+-struct SCountBlock_00a7faf0 {
+-    long  m_references;                            // +0x00
+-    void (__fastcall* m_pfnDestroy)(void* object); // +0x04
+-    void* m_pObject;                               // +0x08
+-};
+-struct SCountedRecord_00a7faf0 {
+-    long               m_0;                        // +0x00
+-    void*              m_pObject;                  // +0x04
+-    SCountBlock_00a7faf0*  m_pCount;                   // +0x08
+-    SCountedRecord_00a7faf0& operator=(const SCountedRecord_00a7faf0& other);
+-};
+-
+-SCountedRecord_00a7faf0& SCountedRecord_00a7faf0::operator=(const SCountedRecord_00a7faf0& other)
+-{
+-    m_0 = other.m_0;
+-    void* object = other.m_pObject;
+-    SCountBlock_00a7faf0* count = other.m_pCount;
+-    if (m_pCount != count) {
+-        if (m_pCount) {
+-            --m_pCount->m_references;
+-            if (m_pCount->m_references == 0) {
+-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                operator delete(m_pCount);
+-            }
+-        }
+-        m_pObject = object;
+-        m_pCount = count;
+-        if (count)
+-            ++count->m_references;
+-    }
+-    return *this;
+-}
+\ No newline at end of file
++// Identity (FableWin.pdb ??4?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@QAEAAU01@ABU01@@Z): its callers, the heap helpers
++//   std::__adjust_heap 0x00A81170 and __linear_insert 0x00A834B0 over the CVectorMap<long, CCountedPointer<CNavConnectorNode> > entries,
++//   spell this instance and emit the same pick-any copy.
++// Shape: the implicit operator= of the shared stlport std::pair (stlport/fable_containers.h) over engine/CCountedPointer.h (its
++//   operator= / ReleaseData / ShareData inline). An implicit member has no definition to instantiate, so it is emitted as this row's
++//   pick-any COMDAT through an address-of helper (rule-3 home change form (b)); comdat_cmp IDENTICAL to 0x00A81170's and 0x00A834B0's.
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
++class CNavConnectorNode;
++typedef std::pair<long, CCountedPointer<CNavConnectorNode> > TNavConnectorEntry;
++namespace {   // Fidelity: scaffolding, not retail (emits the implicit operator= as this row's COMDAT; the address-of form of the rule-3 home change)
++typedef TNavConnectorEntry& (TNavConnectorEntry::*AssignPtr)(const TNavConnectorEntry&);
++template<AssignPtr F> struct CAddressOfAssign { static AssignPtr Get() { return F; } };
++template struct CAddressOfAssign<&TNavConnectorEntry::operator=>;
++}
