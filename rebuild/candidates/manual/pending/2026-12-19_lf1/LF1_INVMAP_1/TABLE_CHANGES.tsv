@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?Close@CTCMapMenu@@QAEXXZ	005fad30	00584fe3	respell_batch LF1_INVMAP_1: every binder of this spelling is respelt (00584fe3)
+add	?FakeClosingScreenPC@CTCInventoryMap@@QAEXXZ	005fad30	00584fe3	respell_batch LF1_INVMAP_1: the PDB spelling, bound by 00584fe3
