@@ -1,0 +1,5 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/include/engine/CCodaEAX.h	8678f5d58dc0e54a3f67cbcfab9dc660f02e18cd	87	stage/rebuild/include/engine/CCodaEAX.h	replace	4b5603790ab8bcfad504207c0015d75dad301088
+rebuild/include/engine/CCodaSource.h	84ace358c4c6eb4c3061b2460647c2238e564013	185	stage/rebuild/include/engine/CCodaSource.h	replace	8ef6fe7eb35adbfd35b5164586fd2a30682f6b84
+rebuild/include/engine/CSalBuffer.h	c68481d54059741a3576eb64f8d1afaefe69ae82	66	stage/rebuild/include/engine/CSalBuffer.h	replace	04d1c8af955d1723a706dd80ec82273bb85b0de0
+rebuild/include/engine/CSalOpenALBuffer.h	01695a3ad5a9e41f7e65b5dd0bf7e48316320b46	52	stage/rebuild/include/engine/CSalOpenALBuffer.h	replace	76832bc202236153d60bdaa15647c93be0cda6ba

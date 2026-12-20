@@ -1,0 +1,76 @@
+--- a/rebuild/include/engine/CCodaEAX.h
++++ b/rebuild/include/engine/CCodaEAX.h
+@@ -29,6 +29,12 @@
+ };
+ #endif
+ class CCodaEAX:public CCodaObjectBase {
++#ifdef FABLE_RETAIL_CCODAEAX_SOURCE_FRIEND
++    // Retail opt-in (CX1_CODAREL_1; default off). Inferred: CCodaSource::Release 0x00C44170 reads the private m_pEAXListener (+0xe4)
++    // of CODA's EAX context directly (the SDK 2.10 body reads it at its own +0xec offset with no accessor call); friendship keeps the
++    // member access without inventing an accessor name (the CSalBaseVoice friend precedent above).
++    friend class CCodaSource;
++#endif
+ #ifdef FABLE_RETAIL_CCODAEAX_VOICE_SET_PASS30
+     // Inferred: the native CSalBaseVoice member calls private SetEAX4Source directly.
+     friend class CSalBaseVoice;
+--- a/rebuild/include/engine/CCodaSource.h
++++ b/rebuild/include/engine/CCodaSource.h
+@@ -18,6 +18,28 @@
+ class CCoda2DSource;
+ #endif
+ class CCodaSource:public CCodaObject {
++#ifdef FABLE_RETAIL_CCODASOURCE_SETNOTPLAYING
++// Retail opt-in (CX1_CODASNP_1; default off, add-only): SDK 2.10 CODAApi.lib CodaSource.obj members of CCodaSource (no PDB set names
++// GameCODA): SetBuffer ?SetBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@@Z (nodup, 170 bytes; retail 0x00C43E20), the private
++// SetNotPlaying (nodup, 160; 0x00C436C0), CanPlayRemote (nodup, 61; 0x00C43530, also inlined by CanPlayBuffer) and CanPlayBuffer
++// (nodup, 176; 0x00C43D30); access letters from the SDK symbols.
++public:
++ // SDK 2.10 inline accessors. IsMixing / IsVoiceOwned: CODAApiDbg.lib COMDATs ?IsMixing@CCodaSource@@QBE_NXZ / ?IsVoiceOwned@CCodaSource@@QBE_NXZ
++ // (the status word masked with 0x200 / 0x20000 and converted to bool, `and ; neg ; sbb ; neg`). IsStereoFilter / IsFilter: CODAApi.lib
++ // CodaSource.obj pick-any COMDATs ?IsStereoFilter@CCodaSource@@QBE_NXZ (9 bytes; the landed PASS29 text, which emits the same bytes)
++ // and ?IsFilter@CCodaSource@@QBE_NXZ (29 bytes: the stereo bit, then the LP and EQ filter pointers of the parameter block).
++ bool IsMixing() const { return (bool)(m_ffStatus & 0x200); }
++ bool IsVoiceOwned() const { return (bool)(m_ffStatus & 0x20000); }
++#ifndef FABLE_RETAIL_CSALSW2D_CALCPARAMS_PASS29
++ bool IsStereoFilter() const { return (m_ffStatus & 0x10000) != 0; }
++#endif
++ bool IsFilter() const { return IsStereoFilter() || m_Params.pLPFilter != 0 || m_Params.pEQFilter != 0; }
++ bool SetBuffer(CSalBuffer* pBuffer);
++private:
++ void SetNotPlaying();
++ bool CanPlayRemote();
++ bool CanPlayBuffer(CSalBuffer* pBuffer);
++#endif
+ #ifdef FABLE_RETAIL_CCODASOURCE_SALBASEVOICE_FRIEND
+  // Retail opt-in (NFB24, row 0x00C596E0). Inferred: the native CSalBaseVoice::Create reads the private m_pEAXSource directly
+  // (0x00C596F0 `mov eax,[eax+0F4h]` on the source pointer, no accessor call; the SDK 2.10 body has no such read and names no accessor);
+--- a/rebuild/include/engine/CSalBuffer.h
++++ b/rebuild/include/engine/CSalBuffer.h
+@@ -32,6 +32,11 @@
+ #endif
+ public:
+     const _CBUFFERDESC& GetDesc() const;
++#ifdef FABLE_RETAIL_CSALBUFFERBASE_ISREMOTE
++    // Retail opt-in (CX1_CODASNP_1; default off, add-only): SDK 2.10 inline ?IsRemote@CSalBufferBase@@QBE_NXZ (CODAApiDbg.lib
++    // SalBufferBase.obj COMDAT: the status word masked with 4 and converted to bool); CanPlayBuffer 0x00C43D30 inlines it.
++    bool IsRemote() const { return (bool)(m_ffStatus & 4); }
++#endif
+ protected:
+     _CBUFFERDESC m_Desc;
+     unsigned int m_ffStatus;
+--- a/rebuild/include/engine/CSalOpenALBuffer.h
++++ b/rebuild/include/engine/CSalOpenALBuffer.h
+@@ -8,7 +8,13 @@
+     ~CSalOpenALBuffer();
+     int Create(const _CBUFFERDESC&);
+     void Release();
++#ifdef FABLE_RETAIL_CSALOPENALBUFFER_ISCREATED_INLINE
++    // Retail opt-in (CX1_CODAUSE_1; default off): SDK 2.10 inline ?IsCreated@CSalOpenALBuffer@@QBE_NXZ (CODAApi.lib SalBuffer.obj pick-any
++    // COMDAT, 7 bytes: the status word's bit 0); CSalBuffer::Use 0x00C3C750 inlines it (`test byte ptr [esi+38h],1`).
++    bool IsCreated() const { return (bool)(m_ffStatus & 1); }
++#else
+     bool IsCreated() const;
++#endif
+     int SetLocalDesc(const _CBUFFERDESC&);
+ #ifdef FABLE_RETAIL_CSALOPENALBUFFER_GETID_INLINE
+     // Inferred: inline in the SDK header -- CSalOpenALVoice::GetBufferID 0x00C724F0 reads m_uiBuffer[0] (+0x30 of the
