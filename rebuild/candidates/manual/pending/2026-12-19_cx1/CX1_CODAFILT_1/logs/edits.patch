@@ -1,0 +1,634 @@
+diff --git a/rebuild/include/engine/CCoda2DSource.h b/rebuild/include/engine/CCoda2DSource.h
+index b206b2a246..3b8f5b86dd 100644
+--- a/rebuild/include/engine/CCoda2DSource.h
++++ b/rebuild/include/engine/CCoda2DSource.h
+@@ -19,6 +19,16 @@ virtual bool Create(unsigned int);
+ #ifdef FABLE_RETAIL_CSALSW2D_CALCPARAMS_PASS29
+  const CODA2DSOURCE& Get2DParams() const { return m_2D; }
+ #endif
++#ifdef FABLE_RETAIL_CCODA2DSOURCE_FILTERS
++// Retail opt-in (CX1_CODAFILT_1, rows 0x00C44720 / 0x00C44760 / 0x00C447A0 / 0x00C44800): the GameCODA SDK 2.10 Coda2DSource.obj overrides
++// of the CCodaSource filter slots (6 and 7 of the 2D source vftable 0x012B7B88) and the public stereo filter setters; needs
++// FABLE_RETAIL_CCODASOURCE_EAX and FABLE_RETAIL_CCODASOURCE_FILTERS. Add-only.
++public:
++ virtual void SetLPFilter(const _CLPFILTER* pFilter);
++ virtual void SetEQFilter(const _CEQFILTER* pFilter);
++ void SetStereoLPFilter(const _CLPFILTER* pLeft, const _CLPFILTER* pRight);
++ void SetStereoEQFilter(const _CEQFILTER* pLeft, const _CEQFILTER* pRight);
++#endif
+ private:
+  CODA2DSOURCE m_2D;
+  _CSPEAKERGAINS m_SpeakerGains;
+diff --git a/rebuild/include/engine/CCoda3DSource.h b/rebuild/include/engine/CCoda3DSource.h
+index 262e09c503..0813967895 100644
+--- a/rebuild/include/engine/CCoda3DSource.h
++++ b/rebuild/include/engine/CCoda3DSource.h
+@@ -34,6 +34,12 @@ public:
+  // destroy (a user-declared empty destructor stores ??_7CCoda3DSource first); GameCODA 2.10 CODAApi.lib emits it as a pick-any COMDAT.
+ #endif
+  virtual bool Is3D()const;
++#ifdef FABLE_RETAIL_CCODA3DSOURCE_FILTERS
++ // Retail opt-in (CX1_CODAFILT_1, rows 0x00C41880 / 0x00C418A0): the GameCODA SDK 2.10 Coda3DSource.obj overrides of the CCodaSource filter
++ // slots (6 and 7 of the 3D source vftable 0x012B5AB0); needs FABLE_RETAIL_CCODASOURCE_EAX for the base declarations. Add-only.
++ virtual void SetLPFilter(const _CLPFILTER* pFilter);
++ virtual void SetEQFilter(const _CEQFILTER* pFilter);
++#endif
+ #ifdef FABLE_RETAIL_SOUND_POSITION_WRAPPERS
+  void SetPosition(const CCodaVector&);
+  void SetVelocity(const CCodaVector&);
+diff --git a/rebuild/include/engine/CCodaSource.h b/rebuild/include/engine/CCodaSource.h
+index 3bccd8b4c8..a2f354a57c 100644
+--- a/rebuild/include/engine/CCodaSource.h
++++ b/rebuild/include/engine/CCodaSource.h
+@@ -126,6 +126,15 @@ public:
+  bool CreateQueue(unsigned int nBuffers, void (FABLE_STDCALL *pfnCallback)(void*, const _CQUEUEDESC*, unsigned int), unsigned int nData);
+  bool QueueBuffer(CSalBuffer* pBuffer, CREFTIME rtPlay);
+ #endif
++#ifdef FABLE_RETAIL_CCODASOURCE_FILTERS
++ // Retail opt-in (CX1_CODAFILT_1, rows 0x00C43420 / 0x00C434A0): the GameCODA SDK 2.10 CodaSource.obj protected helpers
++ // ?UpdateLPFilter@CCodaSource@@IAEXPAPAU_CLPFILTER@@PAU2@PBU2@@Z and ?UpdateEQFilter@CCodaSource@@IAEXPAPAU_CEQFILTER@@PAU2@PBU2@@Z
++ // (set or clear an optional filter record, marking it dirty in m_Params.ffUpdate); SetLPFilter / SetEQFilter (FABLE_RETAIL_CCODASOURCE_EAX)
++ // and the 2D source's stereo setters call them. Add-only.
++protected:
++ void UpdateLPFilter(_CLPFILTER** ppCurrent, _CLPFILTER* pStorage, const _CLPFILTER* pFilter);
++ void UpdateEQFilter(_CEQFILTER** ppCurrent, _CEQFILTER* pStorage, const _CEQFILTER* pFilter);
++#endif
+ protected:
+  unsigned int m_ffCaps;
+  unsigned int m_ffStatus;
+diff --git a/rebuild/src/compiled/00/c4/CAudioObject_SetLoopPoints_00c43780.cpp b/rebuild/src/compiled/00/c4/CAudioObject_SetLoopPoints_00c43780.cpp
+index 5fe537c9c6..b2d9779fbd 100644
+--- a/rebuild/src/compiled/00/c4/CAudioObject_SetLoopPoints_00c43780.cpp
++++ b/rebuild/src/compiled/00/c4/CAudioObject_SetLoopPoints_00c43780.cpp
+@@ -1,30 +1,14 @@
+-// CAudioObject::SetLoopPoints(const SLoopPoints* value) -- slot-6 virtual of the libpk audio object: forward the optional loop-point record to the shared set-or-clear helper with the object's current-pointer member (+0x24) and its inline storage (+0x3c)
+-// Leaf: ?SetLoopPoints@CAudioObject@@UAEXPBUSLoopPoints@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C43780, 21 bytes (+ int3 padding), __fastcall `ret 4`.
+-// Library: libpk audio (no PDB/RTTI): descriptive names. Slot 6 of the audio-object vtable 0x012B5A88 (slot 0 the
+-//   destructor 0x00C3CFC0, slot 2 IsOpen 0x00C3CFB0, slot 3 Open 0x00C42DD0, slot 4 Close 0x00C44170, slot 7
+-//   SetVolumeParams 0x00C437A0); the derived vtable 0x012B5AB0 reaches it through 0x00C41880. The manifest's
+-//   "CMusicManager_SetLoop" is propagated (CMusicManager is not this class).
+-// Callee: the landed set-or-clear helper 0x00C43420 (`ret 0Ch`: current-pointer slot, storage, value; it marks dirty
+-//   bit 0x80 of +0x14).
+-// Shape: three pushes right to left (value, &storage, &current) and `this` left in ecx; the helper takes more stack
+-//   arguments than the forwarder, so there is no sibling-call `jmp`.
+-struct SLoopPoints {
+-    long  m_start;
+-    float m_length;
+-};
++// CCodaSource::SetLPFilter(const _CLPFILTER*) -- slot 6 of the GameCODA source vftable 0x012B5A88: set or clear the low-pass filter record (m_Params.pLPFilter / m_LPFilter)
++// Leaf: ?SetLPFilter@CCodaSource@@UAEXPBU_CLPFILTER@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C43780, 21 bytes.
++// Names (CX1 CX1_CODAFILT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib CodaSource.obj defines ?SetLPFilter@CCodaSource@@UAEXPBU_CLPFILTER@@@Z
++//   strong, 21 bytes, byte-identical to retail (relocations aside). Was ?SetLoopPoints@CAudioObject@@UAEXPBUSLoopPoints@@@Z on a row-local model.
++#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
++#define FABLE_RETAIL_CCODASOURCE_EAX
++#define FABLE_RETAIL_CCODASOURCE_FILTERS
++#include "engine/CCodaSource.h"
+ 
+-class CAudioObject {
+-public:
+-    virtual void SetLoopPoints(const SLoopPoints* value);
+-    void UpdateLoopPoints(SLoopPoints** current, SLoopPoints* storage, const SLoopPoints* value);   // 0x00C43420
+-    unsigned char m_pad04[0x24 - 4];
+-    SLoopPoints*  m_pLoopPoints;                // +0x24 current record (0 = none)
+-    unsigned char m_pad28[0x3c - 0x28];
+-    SLoopPoints   m_loopPointsStorage;          // +0x3c
+-};
+-
+-void CAudioObject::SetLoopPoints(const SLoopPoints* value)
++void CCodaSource::SetLPFilter(const _CLPFILTER* pFilter)
+ {
+-    UpdateLoopPoints(&m_pLoopPoints, &m_loopPointsStorage, value);
+-}
+\ No newline at end of file
++    UpdateLPFilter(&m_Params.pLPFilter, &m_LPFilter, pFilter);
++}
+diff --git a/rebuild/src/compiled/00/c4/CAudioObject_SetVolumeParams_00c437a0.cpp b/rebuild/src/compiled/00/c4/CAudioObject_SetVolumeParams_00c437a0.cpp
+index 583dfd361d..a26c3a3a1f 100644
+--- a/rebuild/src/compiled/00/c4/CAudioObject_SetVolumeParams_00c437a0.cpp
++++ b/rebuild/src/compiled/00/c4/CAudioObject_SetVolumeParams_00c437a0.cpp
+@@ -1,31 +1,14 @@
+-// CAudioObject::SetVolumeParams(const SVolumeParams* value) -- slot-7 virtual of the libpk audio object: forward the optional volume-parameter record to the shared set-or-clear helper with the object's current-pointer member (+0x28) and its inline storage (+0x44)
+-// Leaf: ?SetVolumeParams@CAudioObject@@UAEXPBUSVolumeParams@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C437A0, 21 bytes (+ int3 padding), __fastcall `ret 4`.
+-// Library: libpk audio (no PDB/RTTI): descriptive names. Slot 7 of the audio-object vtable 0x012B5A88 (slot 0 the
+-//   destructor 0x00C3CFC0, slot 2 IsOpen 0x00C3CFB0, slot 3 Open 0x00C42DD0, slot 4 Close 0x00C44170, slot 6
+-//   SetLoopPoints 0x00C43780); the derived vtable 0x012B5AB0 reaches it through 0x00C418A0. The manifest's
+-//   "CMusicManager_SetVolume" is propagated (CMusicManager is not this class).
+-// Callee: the landed set-or-clear helper 0x00C434A0 (`ret 0Ch`: current-pointer slot, storage, value; it marks dirty
+-//   bit 0x100 of +0x14).
+-// Shape: three pushes right to left (value, &storage, &current) and `this` left in ecx; the helper takes more stack
+-//   arguments than the forwarder, so there is no sibling-call `jmp`.
+-struct SVolumeParams {
+-    long  m_mode;
+-    float m_volume;
+-    float m_fadeTime;
+-};
++// CCodaSource::SetEQFilter(const _CEQFILTER*) -- slot 7 of the GameCODA source vftable 0x012B5A88: set or clear the EQ filter record (m_Params.pEQFilter / m_EQFilter)
++// Leaf: ?SetEQFilter@CCodaSource@@UAEXPBU_CEQFILTER@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C437A0, 21 bytes.
++// Names (CX1 CX1_CODAFILT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib CodaSource.obj defines ?SetEQFilter@CCodaSource@@UAEXPBU_CEQFILTER@@@Z
++//   strong, 21 bytes, byte-identical to retail (relocations aside). Was ?SetVolumeParams@CAudioObject@@UAEXPBUSVolumeParams@@@Z on a row-local model.
++#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
++#define FABLE_RETAIL_CCODASOURCE_EAX
++#define FABLE_RETAIL_CCODASOURCE_FILTERS
++#include "engine/CCodaSource.h"
+ 
+-class CAudioObject {
+-public:
+-    virtual void SetVolumeParams(const SVolumeParams* value);
+-    void UpdateVolumeParams(SVolumeParams** current, SVolumeParams* storage, const SVolumeParams* value);   // 0x00C434A0
+-    unsigned char m_pad04[0x28 - 4];
+-    SVolumeParams*  m_pVolumeParams;                // +0x28 current record (0 = none)
+-    unsigned char m_pad2c[0x44 - 0x2c];
+-    SVolumeParams   m_volumeParamsStorage;          // +0x44
+-};
+-
+-void CAudioObject::SetVolumeParams(const SVolumeParams* value)
++void CCodaSource::SetEQFilter(const _CEQFILTER* pFilter)
+ {
+-    UpdateVolumeParams(&m_pVolumeParams, &m_volumeParamsStorage, value);
+-}
+\ No newline at end of file
++    UpdateEQFilter(&m_Params.pEQFilter, &m_EQFilter, pFilter);
++}
+diff --git a/rebuild/src/compiled/00/c4/CLibpkObject1D8_SetLoopPointPair_00c447a0.cpp b/rebuild/src/compiled/00/c4/CLibpkObject1D8_SetLoopPointPair_00c447a0.cpp
+index 423f68288d..7dd7357f80 100644
+--- a/rebuild/src/compiled/00/c4/CLibpkObject1D8_SetLoopPointPair_00c447a0.cpp
++++ b/rebuild/src/compiled/00/c4/CLibpkObject1D8_SetLoopPointPair_00c447a0.cpp
+@@ -1,48 +1,23 @@
+-// CLibpkObject1D8::SetLoopPointPair(const SLoopPoints* first, const SLoopPoints* second) -- set or clear both loop-point records of the 3D audio object (+0x24/+0x3c and +0x110/+0x1a8); when that marked the loop points dirty (bit 0x80 of +0x14), drop the volume records instead (pointers +0x28/+0x114, dirty 0x100 -> 0x1000) and raise bit 0x10000 of +0x10
+-// Leaf: ?SetLoopPointPair@CLibpkObject1D8@@QAEXPBUSLoopPoints@@0@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C447A0, 91 bytes, thiscall `ret 8`.
+-// Identity: called from the libpk API wrapper at 0x00C35FD0; the helper 0x00C43420 is CAudioObject::UpdateLoopPoints (bound
+-//   name, landed SetLoopPoints 0x00C43780). The 3D object (vtable 0x012B5AB0, base CAudioObject 0x012B5A88) keeps a second
+-//   record set at +0x110.. and its dirty word at +0x1D8 (the landed CLibpkObject1D8 setters). Descriptive (libpk, no PDB).
+-// Shape: two helper calls (`this` reloaded from esi), then one read-modify-write of +0x14 and the zero stores.
+-struct SLoopPoints {
+-    long  m_start;
+-    float m_length;
+-};
+-struct SVolumeParams;
++// CCoda2DSource::SetStereoLPFilter(const _CLPFILTER*, const _CLPFILTER*) -- set or clear both low-pass records (the source's and the stereo one); when that marked the low-pass bit, the EQ records are dropped and stereo-filter mode (status 0x10000) set
++// Leaf: ?SetStereoLPFilter@CCoda2DSource@@QAEXPBU_CLPFILTER@@0@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C447A0, 91 bytes.
++// Names (CX1 CX1_CODAFILT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib Coda2DSource.obj defines ?SetStereoLPFilter@CCoda2DSource@@QAEXPBU_CLPFILTER@@0@Z
++//   strong, 91 bytes, byte-identical to retail (relocations aside). Was ?SetLoopPointPair@CLibpkObject1D8@@QAEXPBUSLoopPoints@@0@Z on a row-local model.
++#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
++#define FABLE_RETAIL_CCODASOURCE_EAX
++#define FABLE_RETAIL_CCODASOURCE_FILTERS
++#define FABLE_RETAIL_CCODACONTEXT_CREATE2D
++#define FABLE_RETAIL_CCODA2DSOURCE_FILTERS
++#include "engine/CCoda2DSource.h"
+ 
+-class CAudioObject {
+-public:
+-    void UpdateLoopPoints(SLoopPoints** current, SLoopPoints* storage, const SLoopPoints* value);   // 0x00C43420
+-    void*          m_vptr;                      // +0x00 (vtable 0x012B5A88)
+-    unsigned char  m_pad04[0x10 - 4];
+-    unsigned long  m_flags;                     // +0x10
+-    unsigned long  m_dirty;                     // +0x14
+-    unsigned char  m_pad18[0x24 - 0x18];
+-    SLoopPoints*   m_pLoopPoints;               // +0x24 current record (0 = none)
+-    SVolumeParams* m_pVolumeParams;             // +0x28
+-    unsigned char  m_pad2c[0x3c - 0x2c];
+-    SLoopPoints    m_loopPointsStorage;         // +0x3c
+-};
+-
+-class CLibpkObject1D8 : public CAudioObject {   // vtable 0x012B5AB0
+-public:
+-    unsigned char  m_pad44[0x110 - 0x44];
+-    SLoopPoints*   m_pLoopPoints2;              // +0x110
+-    SVolumeParams* m_pVolumeParams2;            // +0x114
+-    unsigned char  m_pad118[0x1a8 - 0x118];
+-    SLoopPoints    m_loopPointsStorage2;        // +0x1a8
+-    void SetLoopPointPair(const SLoopPoints* first, const SLoopPoints* second);
+-};
+-
+-void CLibpkObject1D8::SetLoopPointPair(const SLoopPoints* first, const SLoopPoints* second)
++void CCoda2DSource::SetStereoLPFilter(const _CLPFILTER* pLeft, const _CLPFILTER* pRight)
+ {
+-    UpdateLoopPoints(&m_pLoopPoints, &m_loopPointsStorage, first);
+-    UpdateLoopPoints(&m_pLoopPoints2, &m_loopPointsStorage2, second);
+-    if (m_dirty & 0x80) {
+-        m_dirty = (m_dirty & ~0x100) | 0x1000;
+-        m_pVolumeParams = 0;
+-        m_pVolumeParams2 = 0;
+-        m_flags |= 0x10000;
++    UpdateLPFilter(&m_Params.pLPFilter, &m_LPFilter, pLeft);
++    UpdateLPFilter(&m_2D.pStereoLPFilter, &m_StereoLPFilter, pRight);
++    if (m_Params.ffUpdate & 0x80) {
++        m_Params.ffUpdate = (m_Params.ffUpdate & ~0x100) | 0x1000;
++        m_Params.pEQFilter = 0;
++        m_2D.pStereoEQFilter = 0;
++        m_ffStatus |= 0x10000;
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c4/CLibpkObject1D8_SetVolumeParamPair_00c44800.cpp b/rebuild/src/compiled/00/c4/CLibpkObject1D8_SetVolumeParamPair_00c44800.cpp
+index 61d22bb34f..5c12272e44 100644
+--- a/rebuild/src/compiled/00/c4/CLibpkObject1D8_SetVolumeParamPair_00c44800.cpp
++++ b/rebuild/src/compiled/00/c4/CLibpkObject1D8_SetVolumeParamPair_00c44800.cpp
+@@ -1,47 +1,23 @@
+-// CLibpkObject1D8::SetVolumeParamPair(const SVolumeParams* first, const SVolumeParams* second) -- set or clear both volume-parameter records of the 3D audio object (+0x28/+0x44 and +0x114/+0x1b0); when that marked them dirty (bit 0x100 of +0x14), drop the loop-point records instead (pointers +0x24/+0x110, dirty 0x80 -> 0x1000) and raise bit 0x10000 of +0x10
+-// Leaf: ?SetVolumeParamPair@CLibpkObject1D8@@QAEXPBUSVolumeParams@@0@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C44800, 92 bytes, thiscall `ret 8`.
+-// Identity: called from the libpk API wrapper at 0x00C36000 (next to SetLoopPointPair's 0x00C35FD0); the helper 0x00C434A0
+-//   is CAudioObject::UpdateVolumeParams (bound name; landed SetVolumeParams 0x00C437A0). Descriptive (libpk, no PDB).
+-// Shape: two helper calls (`this` reloaded from esi), then one read-modify-write of +0x14 (`test ah,1`) and the zero stores.
+-struct SLoopPoints;
+-struct SVolumeParams {
+-    long m_0;
+-    long m_4;
+-};
++// CCoda2DSource::SetStereoEQFilter(const _CEQFILTER*, const _CEQFILTER*) -- set or clear both EQ records (the source's and the stereo one); when that marked the EQ bit, the low-pass records are dropped and stereo-filter mode (status 0x10000) set
++// Leaf: ?SetStereoEQFilter@CCoda2DSource@@QAEXPBU_CEQFILTER@@0@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C44800, 92 bytes.
++// Names (CX1 CX1_CODAFILT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib Coda2DSource.obj defines ?SetStereoEQFilter@CCoda2DSource@@QAEXPBU_CEQFILTER@@0@Z
++//   strong, 92 bytes, byte-identical to retail (relocations aside). Was ?SetVolumeParamPair@CLibpkObject1D8@@QAEXPBUSVolumeParams@@0@Z on a row-local model.
++#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
++#define FABLE_RETAIL_CCODASOURCE_EAX
++#define FABLE_RETAIL_CCODASOURCE_FILTERS
++#define FABLE_RETAIL_CCODACONTEXT_CREATE2D
++#define FABLE_RETAIL_CCODA2DSOURCE_FILTERS
++#include "engine/CCoda2DSource.h"
+ 
+-class CAudioObject {
+-public:
+-    void UpdateVolumeParams(SVolumeParams** current, SVolumeParams* storage, const SVolumeParams* value);   // 0x00C434A0
+-    void*          m_vptr;                      // +0x00 (vtable 0x012B5A88)
+-    unsigned char  m_pad04[0x10 - 4];
+-    unsigned long  m_flags;                     // +0x10
+-    unsigned long  m_dirty;                     // +0x14
+-    unsigned char  m_pad18[0x24 - 0x18];
+-    SLoopPoints*   m_pLoopPoints;               // +0x24
+-    SVolumeParams* m_pVolumeParams;             // +0x28 current record (0 = none)
+-    unsigned char  m_pad2c[0x44 - 0x2c];
+-    SVolumeParams  m_volumeParamsStorage;       // +0x44
+-};
+-
+-class CLibpkObject1D8 : public CAudioObject {   // vtable 0x012B5AB0
+-public:
+-    unsigned char  m_pad4c[0x110 - 0x4c];
+-    SLoopPoints*   m_pLoopPoints2;              // +0x110
+-    SVolumeParams* m_pVolumeParams2;            // +0x114
+-    unsigned char  m_pad118[0x1b0 - 0x118];
+-    SVolumeParams  m_volumeParamsStorage2;      // +0x1b0
+-    void SetVolumeParamPair(const SVolumeParams* first, const SVolumeParams* second);
+-};
+-
+-void CLibpkObject1D8::SetVolumeParamPair(const SVolumeParams* first, const SVolumeParams* second)
++void CCoda2DSource::SetStereoEQFilter(const _CEQFILTER* pLeft, const _CEQFILTER* pRight)
+ {
+-    UpdateVolumeParams(&m_pVolumeParams, &m_volumeParamsStorage, first);
+-    UpdateVolumeParams(&m_pVolumeParams2, &m_volumeParamsStorage2, second);
+-    if (m_dirty & 0x100) {
+-        m_dirty = (m_dirty & ~0x80) | 0x1000;
+-        m_pLoopPoints = 0;
+-        m_pLoopPoints2 = 0;
+-        m_flags |= 0x10000;
++    UpdateEQFilter(&m_Params.pEQFilter, &m_EQFilter, pLeft);
++    UpdateEQFilter(&m_2D.pStereoEQFilter, &m_StereoEQFilter, pRight);
++    if (m_Params.ffUpdate & 0x100) {
++        m_Params.ffUpdate = (m_Params.ffUpdate & ~0x80) | 0x1000;
++        m_Params.pLPFilter = 0;
++        m_2D.pStereoLPFilter = 0;
++        m_ffStatus |= 0x10000;
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c4/CMusicManager_SetLoopPoints_00c43420.cpp b/rebuild/src/compiled/00/c4/CMusicManager_SetLoopPoints_00c43420.cpp
+index 442540ddd3..b42baff6bf 100644
+--- a/rebuild/src/compiled/00/c4/CMusicManager_SetLoopPoints_00c43420.cpp
++++ b/rebuild/src/compiled/00/c4/CMusicManager_SetLoopPoints_00c43420.cpp
+@@ -1,40 +1,30 @@
+-// CAudioObject::UpdateLoopPoints(SLoopPoints**, SLoopPoints*, const SLoopPoints*) -- set or clear an optional loop-point record and mark it dirty
+-// Vendor naming wave V1 (one address, one name): 0x00C43420 ?UpdateLoopPoints@CAudioObject@@QAEXPAPAUSLoopPoints@@PAU2@PBU2@@Z (was ?SetLoopPoints@CMusicManager@@QAEXPAPAUSLoopPoints@@PAU2@PBU2@@Z)
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C43420, 116 bytes (+ int3 padding; `ret 0Ch`).
+-// A null value clears the current pointer (dirty only if it was set); with no current record the value is copied into the
+-//   caller's storage, which becomes current; otherwise the storage is overwritten only when the value differs. Each change
+-//   sets dirty bit 0x80 of the flag word at +0x14.
+-// Shape: the record is a long plus a float compared field by field (`cmp` then `fucompp ; test ah,44h ; jnp`), copied word
+-//   by word; the inequality is the negated inline operator==.
+-struct SLoopPoints {
+-    long  m_start;
+-    float m_length;
+-    bool operator==(const SLoopPoints& other) const { return m_start == other.m_start && m_length == other.m_length; }
+-};
++// CCodaSource::UpdateLPFilter(_CLPFILTER**, _CLPFILTER*, const _CLPFILTER*) -- set or clear an optional low-pass filter record; each change marks the low-pass bit (0x80) of m_Params.ffUpdate
++// Leaf: ?UpdateLPFilter@CCodaSource@@IAEXPAPAU_CLPFILTER@@PAU2@PBU2@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C43420, 116 bytes.
++// Names (CX1 CX1_CODAFILT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib CodaSource.obj defines ?UpdateLPFilter@CCodaSource@@IAEXPAPAU_CLPFILTER@@PAU2@PBU2@@Z
++//   strong, 116 bytes, byte-identical to retail (relocations aside). Protected. Was ?UpdateLoopPoints@CAudioObject@@QAEXPAPAUSLoopPoints@@PAU2@PBU2@@Z on a row-local model.
++#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
++#define FABLE_RETAIL_CCODASOURCE_EAX
++#define FABLE_RETAIL_CCODASOURCE_FILTERS
++#include "engine/CCodaSource.h"
+ 
+-class CAudioObject { public:
+-    unsigned char _pad00[0x14];
+-    unsigned long m_dirtyFlags;                    // +0x14
+-    void UpdateLoopPoints(SLoopPoints** current, SLoopPoints* storage, const SLoopPoints* value);
+-};
+-
+-void CAudioObject::UpdateLoopPoints(SLoopPoints** current, SLoopPoints* storage, const SLoopPoints* value)
++void CCodaSource::UpdateLPFilter(_CLPFILTER** ppCurrent, _CLPFILTER* pStorage, const _CLPFILTER* pFilter)
+ {
+-    if (!value) {
+-        if (*current) {
+-            *current = 0;
+-            m_dirtyFlags |= 0x80;
++    if (!pFilter) {
++        if (*ppCurrent) {
++            *ppCurrent = 0;
++            m_Params.ffUpdate |= 0x80;
+         }
+         return;
+     }
+-    if (!*current) {
+-        *current = storage;
+-        *storage = *value;
+-        m_dirtyFlags |= 0x80;
++    if (!*ppCurrent) {
++        *ppCurrent = pStorage;
++        *pStorage = *pFilter;
++        m_Params.ffUpdate |= 0x80;
+         return;
+     }
+-    if (!(*storage == *value)) {
+-        *storage = *value;
+-        m_dirtyFlags |= 0x80;
++    if (pStorage->uiFreq != pFilter->uiFreq || pStorage->fQ != pFilter->fQ) {
++        *pStorage = *pFilter;
++        m_Params.ffUpdate |= 0x80;
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c4/CMusicManager_SetVolumeParams_00c434a0.cpp b/rebuild/src/compiled/00/c4/CMusicManager_SetVolumeParams_00c434a0.cpp
+index ba99b7dac3..2f24ceb772 100644
+--- a/rebuild/src/compiled/00/c4/CMusicManager_SetVolumeParams_00c434a0.cpp
++++ b/rebuild/src/compiled/00/c4/CMusicManager_SetVolumeParams_00c434a0.cpp
+@@ -1,44 +1,30 @@
+-// CAudioObject::UpdateVolumeParams(SVolumeParams**, SVolumeParams*, const SVolumeParams*) -- set or clear an optional volume-parameter record and mark it dirty
+-// Vendor naming wave V1 (one address, one name): 0x00C434A0 ?UpdateVolumeParams@CAudioObject@@QAEXPAPAUSVolumeParams@@PAU2@PBU2@@Z (was ?SetVolumeParams@CMusicManager@@QAEXPAPAUSVolumeParams@@PAU2@PBU2@@Z)
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C434A0, 143 bytes (+ int3 padding; `ret 0Ch`).
+-// A null value clears the current pointer (dirty only if it was set); with no current record the value is copied into the
+-//   caller's storage, which becomes current; otherwise the storage is overwritten only when the value differs. Each change
+-//   sets dirty bit 0x100 of the flag word at +0x14.
+-// Shape: the record is a long plus two floats compared field by field (`cmp` then `fucompp ; test ah,44h ; jnp`), copied word
+-//   by word; the inequality is the negated inline operator==.
+-struct SVolumeParams {
+-    long  m_mode;
+-    float m_volume;
+-    float m_fadeTime;
+-    bool operator==(const SVolumeParams& other) const
+-    {
+-        return m_mode == other.m_mode && m_volume == other.m_volume && m_fadeTime == other.m_fadeTime;
+-    }
+-};
+-
+-class CAudioObject { public:
+-    unsigned char _pad00[0x14];
+-    unsigned long m_dirtyFlags;                    // +0x14
+-    void UpdateVolumeParams(SVolumeParams** current, SVolumeParams* storage, const SVolumeParams* value);
+-};
++// CCodaSource::UpdateEQFilter(_CEQFILTER**, _CEQFILTER*, const _CEQFILTER*) -- set or clear an optional EQ filter record; each change marks the EQ bit (0x100) of m_Params.ffUpdate
++// Leaf: ?UpdateEQFilter@CCodaSource@@IAEXPAPAU_CEQFILTER@@PAU2@PBU2@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C434A0, 143 bytes.
++// Names (CX1 CX1_CODAFILT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib CodaSource.obj defines ?UpdateEQFilter@CCodaSource@@IAEXPAPAU_CEQFILTER@@PAU2@PBU2@@Z
++//   strong, 143 bytes, byte-identical to retail (relocations aside). Protected. Was ?UpdateVolumeParams@CAudioObject@@QAEXPAPAUSVolumeParams@@PAU2@PBU2@@Z on a row-local model.
++#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
++#define FABLE_RETAIL_CCODASOURCE_EAX
++#define FABLE_RETAIL_CCODASOURCE_FILTERS
++#include "engine/CCodaSource.h"
+ 
+-void CAudioObject::UpdateVolumeParams(SVolumeParams** current, SVolumeParams* storage, const SVolumeParams* value)
++void CCodaSource::UpdateEQFilter(_CEQFILTER** ppCurrent, _CEQFILTER* pStorage, const _CEQFILTER* pFilter)
+ {
+-    if (!value) {
+-        if (*current) {
+-            *current = 0;
+-            m_dirtyFlags |= 0x100;
++    if (!pFilter) {
++        if (*ppCurrent) {
++            *ppCurrent = 0;
++            m_Params.ffUpdate |= 0x100;
+         }
+         return;
+     }
+-    if (!*current) {
+-        *current = storage;
+-        *storage = *value;
+-        m_dirtyFlags |= 0x100;
++    if (!*ppCurrent) {
++        *ppCurrent = pStorage;
++        *pStorage = *pFilter;
++        m_Params.ffUpdate |= 0x100;
+         return;
+     }
+-    if (!(*storage == *value)) {
+-        *storage = *value;
+-        m_dirtyFlags |= 0x100;
++    if (pStorage->uiFreq != pFilter->uiFreq || pStorage->fGain != pFilter->fGain || pStorage->fQ != pFilter->fQ) {
++        *pStorage = *pFilter;
++        m_Params.ffUpdate |= 0x100;
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c4/CUnprovenCurveAudioObject00C3D8B0_SetPair_00c44720.cpp b/rebuild/src/compiled/00/c4/CUnprovenCurveAudioObject00C3D8B0_SetPair_00c44720.cpp
+index 620dd90f60..0a7e4916a3 100644
+--- a/rebuild/src/compiled/00/c4/CUnprovenCurveAudioObject00C3D8B0_SetPair_00c44720.cpp
++++ b/rebuild/src/compiled/00/c4/CUnprovenCurveAudioObject00C3D8B0_SetPair_00c44720.cpp
+@@ -1,22 +1,23 @@
+-// CUnprovenCurveAudioObject_00C3D8B0::SetPair(input) -- update the parameter and clear the incompatible alternative state.
+-// Leaf: ?SetPair@CUnprovenCurveAudioObject_00C3D8B0@@UAEXPBUCUnprovenAudioPair@@@Z
+-// Identity: descriptive; Full node dtor00c4cf40 finalvptr store00c4cf69 proves common virtual-object base012b5868 beneath CPooledNode. Own base CAudioObject constructor00c42d60 calls CPooledNode00c4cf20 and source-set ctor00c44250 at54; base dtor00c3cf40 calls shutdown44170/source-setdtor44550/node4cf40. Actual vtable012b5a88 has dtor0/bool1/bool2/Init3/Shutdown4/pure5/SetPair6/SetTriple7/pureAttach8. Own derived tables012b5ab0 exclusive object (ctor inheritance and destructor3d0e0->3cf40, stride1dc) and012b7b88 curve object(ctor44580->42d60,dtor3d0d0->3cf40,stride1bc) override6/7/8. Base typed properties/state/pointer24/28/8-byte Pair3c/12-byte Triple44/Backend50/source-set54/callbackdc/contexte0 agree existing descriptive CAudioObject. Unknown inactive ranges remain explicit projections, no original field/type names claimed; no shared middleware header. Unused derived suffixes omitted without derived sizeof claim; actual base helper00c43780 uses optional8-byte parameter24/3c. Own curve-state bit10000 gates clearing alternative pointer and transitionwords110/114, dirtybits0x1100, then Statebit10000.
+-// Layout: genuine original CAudioObject/CPooledNode inheritance, typed base properties and source-set; inactive unknown members explicit.
+-#ifndef _MSC_VER
+-#define __stdcall
+-#endif
+-class CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenLibraryObject_012B5868();};
+-class CPooledNode:public CUnprovenLibraryObject_012B5868{public:CPooledNode* Prev;CPooledNode* Next;CPooledNode();virtual ~CPooledNode();};
+-class CAudioObject;class CUnprovenAudioBackend;class CUnprovenAudioSource;
+-typedef void(__stdcall* TStateCallback)(CAudioObject*,unsigned long,void*);
+-struct CUnprovenAudioPair{int Word;float Scalar;};struct CUnprovenAudioTriple{int Word;float Scalar1,Scalar2;};
+-class CUnprovenAudioSourceSet{public:CUnprovenAudioSource** Entries;CUnprovenAudioPair* Pairs;unsigned int Count,Capacity,Index;CUnprovenAudioSource* Current;unsigned int Unproven18,Unproven1C,Unproven20;unsigned int HasEntries(){return Count;}CUnprovenAudioSource* PeekCurrent(){if(Count)return Entries[Index];return 0;}};
+-struct CUnprovenAudioConfiguration24{unsigned int UnprovenWords[6];};
+-class CAudioObject:public CPooledNode{public:int Identifier;unsigned long StateFlags,DirtyFlags;float Scalar18,Scalar1C,Scalar20;CUnprovenAudioPair* Pair;CUnprovenAudioTriple* Triple;unsigned int UnprovenWords2C[4];CUnprovenAudioPair PairStorage;CUnprovenAudioTriple TripleStorage;CUnprovenAudioBackend* Backend;CUnprovenAudioSourceSet Sources;CUnprovenAudioSource* PreferredSource;unsigned char Unmodeled7C[88];void* UnprovenD4;void* UnprovenD8;TStateCallback StateCallback;void* StateContext;void* UnprovenE4;void* UnprovenE8;unsigned int UnprovenEC,ActiveF0;void* UnprovenF4;void* UnprovenF8;unsigned char UnmodeledFC[20];unsigned int Unproven110,Unproven114;CAudioObject();virtual ~CAudioObject();virtual bool IsDerived(){return false;}virtual bool IsInitialised(){return Identifier!=-1;}virtual bool Initialise(unsigned long)=0;virtual void Shutdown();virtual void UnknownSlot5()=0;virtual void SetPair(const CUnprovenAudioPair*);virtual void SetTriple(const CUnprovenAudioTriple*);virtual int AttachBackend(CUnprovenAudioSource*,CUnprovenAudioBackend**)=0;int AttachConfiguredBackend(CUnprovenAudioSource*,unsigned int,const CUnprovenAudioConfiguration24*,const CUnprovenAudioConfiguration24*,CUnprovenAudioBackend**);void Dispatch15(unsigned int,unsigned int,unsigned int,unsigned int);void Dispatch16(unsigned int,unsigned int,unsigned int,unsigned int);};
+-class CUnprovenExclusiveAudioObject_00C3D910:public CAudioObject{public:virtual bool IsDerived(){return true;}virtual bool Initialise(unsigned long);virtual void UnknownSlot5();virtual void SetPair(const CUnprovenAudioPair*);virtual void SetTriple(const CUnprovenAudioTriple*);virtual int AttachBackend(CUnprovenAudioSource*,CUnprovenAudioBackend**);};
+-class CUnprovenCurveAudioObject_00C3D8B0:public CAudioObject{public:virtual bool Initialise(unsigned long);virtual void UnknownSlot5();virtual void SetPair(const CUnprovenAudioPair*);virtual void SetTriple(const CUnprovenAudioTriple*);virtual int AttachBackend(CUnprovenAudioSource*,CUnprovenAudioBackend**);};
+-extern unsigned int g_UnprovenAudioCount_0139C9FC;extern CUnprovenAudioConfiguration24 g_UnprovenAudioConfig_0139C988,g_UnprovenAudioConfig_0139C9A0,g_UnprovenAudioConfig_0139C9B8,g_UnprovenAudioConfig_0139C9D0;
+-#ifdef _MSC_VER
+-typedef char ExactSourceSet[sizeof(CUnprovenAudioSourceSet)==36?1:-1];typedef char ExactAudioObject[sizeof(CAudioObject)==0x118?1:-1];
+-#endif
+-void CUnprovenCurveAudioObject_00C3D8B0::SetPair(const CUnprovenAudioPair* input){CAudioObject::SetPair(input);if(StateFlags&0x10000){DirtyFlags&=~0x1100UL;Triple=0;Unproven110=0;Unproven114=0;StateFlags&=~0x10000UL;}}
+\ No newline at end of file
++// CCoda2DSource::SetLPFilter(const _CLPFILTER*) -- slot 6 of the 2D source vftable 0x012B7B88: the base setter; in stereo-filter mode (status bit 0x10000) the EQ and stereo records are dropped and the mode cleared
++// Leaf: ?SetLPFilter@CCoda2DSource@@UAEXPBU_CLPFILTER@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C44720, 64 bytes.
++// Names (CX1 CX1_CODAFILT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib Coda2DSource.obj defines ?SetLPFilter@CCoda2DSource@@UAEXPBU_CLPFILTER@@@Z
++//   strong, 64 bytes, byte-identical to retail (relocations aside). Was ?SetPair@CUnprovenCurveAudioObject_00C3D8B0@@UAEXPBUCUnprovenAudioPair@@@Z on a row-local model.
++#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
++#define FABLE_RETAIL_CCODASOURCE_EAX
++#define FABLE_RETAIL_CCODASOURCE_FILTERS
++#define FABLE_RETAIL_CCODACONTEXT_CREATE2D
++#define FABLE_RETAIL_CCODA2DSOURCE_FILTERS
++#include "engine/CCoda2DSource.h"
++
++void CCoda2DSource::SetLPFilter(const _CLPFILTER* pFilter)
++{
++    CCodaSource::SetLPFilter(pFilter);
++    if (m_ffStatus & 0x10000) {
++        m_Params.ffUpdate &= ~0x1100UL;
++        m_Params.pEQFilter = 0;
++        m_2D.pStereoLPFilter = 0;
++        m_2D.pStereoEQFilter = 0;
++        m_ffStatus &= ~0x10000UL;
++    }
++}
+diff --git a/rebuild/src/compiled/00/c4/CUnprovenCurveAudioObject00C3D8B0_SetTriple_00c44760.cpp b/rebuild/src/compiled/00/c4/CUnprovenCurveAudioObject00C3D8B0_SetTriple_00c44760.cpp
+index bb416dffb7..8db08a21b4 100644
+--- a/rebuild/src/compiled/00/c4/CUnprovenCurveAudioObject00C3D8B0_SetTriple_00c44760.cpp
++++ b/rebuild/src/compiled/00/c4/CUnprovenCurveAudioObject00C3D8B0_SetTriple_00c44760.cpp
+@@ -1,22 +1,23 @@
+-// CUnprovenCurveAudioObject_00C3D8B0::SetTriple(input) -- update the parameter and clear the incompatible alternative state.
+-// Leaf: ?SetTriple@CUnprovenCurveAudioObject_00C3D8B0@@UAEXPBUCUnprovenAudioTriple@@@Z
+-// Identity: descriptive; Full node dtor00c4cf40 finalvptr store00c4cf69 proves common virtual-object base012b5868 beneath CPooledNode. Own base CAudioObject constructor00c42d60 calls CPooledNode00c4cf20 and source-set ctor00c44250 at54; base dtor00c3cf40 calls shutdown44170/source-setdtor44550/node4cf40. Actual vtable012b5a88 has dtor0/bool1/bool2/Init3/Shutdown4/pure5/SetPair6/SetTriple7/pureAttach8. Own derived tables012b5ab0 exclusive object (ctor inheritance and destructor3d0e0->3cf40, stride1dc) and012b7b88 curve object(ctor44580->42d60,dtor3d0d0->3cf40,stride1bc) override6/7/8. Base typed properties/state/pointer24/28/8-byte Pair3c/12-byte Triple44/Backend50/source-set54/callbackdc/contexte0 agree existing descriptive CAudioObject. Unknown inactive ranges remain explicit projections, no original field/type names claimed; no shared middleware header. Unused derived suffixes omitted without derived sizeof claim; actual base helper00c437a0 uses optional12-byte parameter28/44. Own curve-state bit10000 gates clearing alternative pointer and transitionwords110/114, dirtybits0x1080, then Statebit10000.
+-// Layout: genuine original CAudioObject/CPooledNode inheritance, typed base properties and source-set; inactive unknown members explicit.
+-#ifndef _MSC_VER
+-#define __stdcall
+-#endif
+-class CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenLibraryObject_012B5868();};
+-class CPooledNode:public CUnprovenLibraryObject_012B5868{public:CPooledNode* Prev;CPooledNode* Next;CPooledNode();virtual ~CPooledNode();};
+-class CAudioObject;class CUnprovenAudioBackend;class CUnprovenAudioSource;
+-typedef void(__stdcall* TStateCallback)(CAudioObject*,unsigned long,void*);
+-struct CUnprovenAudioPair{int Word;float Scalar;};struct CUnprovenAudioTriple{int Word;float Scalar1,Scalar2;};
+-class CUnprovenAudioSourceSet{public:CUnprovenAudioSource** Entries;CUnprovenAudioPair* Pairs;unsigned int Count,Capacity,Index;CUnprovenAudioSource* Current;unsigned int Unproven18,Unproven1C,Unproven20;unsigned int HasEntries(){return Count;}CUnprovenAudioSource* PeekCurrent(){if(Count)return Entries[Index];return 0;}};
+-struct CUnprovenAudioConfiguration24{unsigned int UnprovenWords[6];};
+-class CAudioObject:public CPooledNode{public:int Identifier;unsigned long StateFlags,DirtyFlags;float Scalar18,Scalar1C,Scalar20;CUnprovenAudioPair* Pair;CUnprovenAudioTriple* Triple;unsigned int UnprovenWords2C[4];CUnprovenAudioPair PairStorage;CUnprovenAudioTriple TripleStorage;CUnprovenAudioBackend* Backend;CUnprovenAudioSourceSet Sources;CUnprovenAudioSource* PreferredSource;unsigned char Unmodeled7C[88];void* UnprovenD4;void* UnprovenD8;TStateCallback StateCallback;void* StateContext;void* UnprovenE4;void* UnprovenE8;unsigned int UnprovenEC,ActiveF0;void* UnprovenF4;void* UnprovenF8;unsigned char UnmodeledFC[20];unsigned int Unproven110,Unproven114;CAudioObject();virtual ~CAudioObject();virtual bool IsDerived(){return false;}virtual bool IsInitialised(){return Identifier!=-1;}virtual bool Initialise(unsigned long)=0;virtual void Shutdown();virtual void UnknownSlot5()=0;virtual void SetPair(const CUnprovenAudioPair*);virtual void SetTriple(const CUnprovenAudioTriple*);virtual int AttachBackend(CUnprovenAudioSource*,CUnprovenAudioBackend**)=0;int AttachConfiguredBackend(CUnprovenAudioSource*,unsigned int,const CUnprovenAudioConfiguration24*,const CUnprovenAudioConfiguration24*,CUnprovenAudioBackend**);void Dispatch15(unsigned int,unsigned int,unsigned int,unsigned int);void Dispatch16(unsigned int,unsigned int,unsigned int,unsigned int);};
+-class CUnprovenExclusiveAudioObject_00C3D910:public CAudioObject{public:virtual bool IsDerived(){return true;}virtual bool Initialise(unsigned long);virtual void UnknownSlot5();virtual void SetPair(const CUnprovenAudioPair*);virtual void SetTriple(const CUnprovenAudioTriple*);virtual int AttachBackend(CUnprovenAudioSource*,CUnprovenAudioBackend**);};
+-class CUnprovenCurveAudioObject_00C3D8B0:public CAudioObject{public:virtual bool Initialise(unsigned long);virtual void UnknownSlot5();virtual void SetPair(const CUnprovenAudioPair*);virtual void SetTriple(const CUnprovenAudioTriple*);virtual int AttachBackend(CUnprovenAudioSource*,CUnprovenAudioBackend**);};
+-extern unsigned int g_UnprovenAudioCount_0139C9FC;extern CUnprovenAudioConfiguration24 g_UnprovenAudioConfig_0139C988,g_UnprovenAudioConfig_0139C9A0,g_UnprovenAudioConfig_0139C9B8,g_UnprovenAudioConfig_0139C9D0;
+-#ifdef _MSC_VER
+-typedef char ExactSourceSet[sizeof(CUnprovenAudioSourceSet)==36?1:-1];typedef char ExactAudioObject[sizeof(CAudioObject)==0x118?1:-1];
+-#endif
+-void CUnprovenCurveAudioObject_00C3D8B0::SetTriple(const CUnprovenAudioTriple* input){CAudioObject::SetTriple(input);if(StateFlags&0x10000){DirtyFlags&=~0x1080UL;Pair=0;Unproven110=0;Unproven114=0;StateFlags&=~0x10000UL;}}
+\ No newline at end of file
++// CCoda2DSource::SetEQFilter(const _CEQFILTER*) -- slot 7 of the 2D source vftable 0x012B7B88: the base setter; in stereo-filter mode (status bit 0x10000) the low-pass and stereo records are dropped and the mode cleared
++// Leaf: ?SetEQFilter@CCoda2DSource@@UAEXPBU_CEQFILTER@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C44760, 64 bytes.
++// Names (CX1 CX1_CODAFILT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib Coda2DSource.obj defines ?SetEQFilter@CCoda2DSource@@UAEXPBU_CEQFILTER@@@Z
++//   strong, 64 bytes, byte-identical to retail (relocations aside). Was ?SetTriple@CUnprovenCurveAudioObject_00C3D8B0@@UAEXPBUCUnprovenAudioTriple@@@Z on a row-local model.
++#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
++#define FABLE_RETAIL_CCODASOURCE_EAX
++#define FABLE_RETAIL_CCODASOURCE_FILTERS
++#define FABLE_RETAIL_CCODACONTEXT_CREATE2D
++#define FABLE_RETAIL_CCODA2DSOURCE_FILTERS
++#include "engine/CCoda2DSource.h"
++
++void CCoda2DSource::SetEQFilter(const _CEQFILTER* pFilter)
++{
++    CCodaSource::SetEQFilter(pFilter);
++    if (m_ffStatus & 0x10000) {
++        m_Params.ffUpdate &= ~0x1080UL;
++        m_Params.pLPFilter = 0;
++        m_2D.pStereoLPFilter = 0;
++        m_2D.pStereoEQFilter = 0;
++        m_ffStatus &= ~0x10000UL;
++    }
++}
+diff --git a/rebuild/src/compiled/00/c4/CUnprovenExclusiveAudioObject00C3D910_SetPair_00c41880.cpp b/rebuild/src/compiled/00/c4/CUnprovenExclusiveAudioObject00C3D910_SetPair_00c41880.cpp
+index 109b2a3c75..1d7f2a5187 100644
+--- a/rebuild/src/compiled/00/c4/CUnprovenExclusiveAudioObject00C3D910_SetPair_00c41880.cpp
++++ b/rebuild/src/compiled/00/c4/CUnprovenExclusiveAudioObject00C3D910_SetPair_00c41880.cpp
+@@ -1,22 +1,17 @@
+-// CUnprovenExclusiveAudioObject_00C3D910::SetPair(input) -- update the parameter and clear the incompatible alternative state.
+-// Leaf: ?SetPair@CUnprovenExclusiveAudioObject_00C3D910@@UAEXPBUCUnprovenAudioPair@@@Z
+-// Identity: descriptive; Full node dtor00c4cf40 finalvptr store00c4cf69 proves common virtual-object base012b5868 beneath CPooledNode. Own base CAudioObject constructor00c42d60 calls CPooledNode00c4cf20 and source-set ctor00c44250 at54; base dtor00c3cf40 calls shutdown44170/source-setdtor44550/node4cf40. Actual vtable012b5a88 has dtor0/bool1/bool2/Init3/Shutdown4/pure5/SetPair6/SetTriple7/pureAttach8. Own derived tables012b5ab0 exclusive object (ctor inheritance and destructor3d0e0->3cf40, stride1dc) and012b7b88 curve object(ctor44580->42d60,dtor3d0d0->3cf40,stride1bc) override6/7/8. Base typed properties/state/pointer24/28/8-byte Pair3c/12-byte Triple44/Backend50/source-set54/callbackdc/contexte0 agree existing descriptive CAudioObject. Unknown inactive ranges remain explicit projections, no original field/type names claimed; no shared middleware header. Unused derived suffixes omitted without derived sizeof claim; actual base helper00c43780 uses optional8-byte parameter24/3c. Own override marks alternative dirtybit0x100 and nulls alternative parameter pointer, after qualified original base setter.
+-// Layout: genuine original CAudioObject/CPooledNode inheritance, typed base properties and source-set; inactive unknown members explicit.
+-#ifndef _MSC_VER
+-#define __stdcall
+-#endif
+-class CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenLibraryObject_012B5868();};
+-class CPooledNode:public CUnprovenLibraryObject_012B5868{public:CPooledNode* Prev;CPooledNode* Next;CPooledNode();virtual ~CPooledNode();};
+-class CAudioObject;class CUnprovenAudioBackend;class CUnprovenAudioSource;
+-typedef void(__stdcall* TStateCallback)(CAudioObject*,unsigned long,void*);
+-struct CUnprovenAudioPair{int Word;float Scalar;};struct CUnprovenAudioTriple{int Word;float Scalar1,Scalar2;};
+-class CUnprovenAudioSourceSet{public:CUnprovenAudioSource** Entries;CUnprovenAudioPair* Pairs;unsigned int Count,Capacity,Index;CUnprovenAudioSource* Current;unsigned int Unproven18,Unproven1C,Unproven20;unsigned int HasEntries(){return Count;}CUnprovenAudioSource* PeekCurrent(){if(Count)return Entries[Index];return 0;}};
+-struct CUnprovenAudioConfiguration24{unsigned int UnprovenWords[6];};
+-class CAudioObject:public CPooledNode{public:int Identifier;unsigned long StateFlags,DirtyFlags;float Scalar18,Scalar1C,Scalar20;CUnprovenAudioPair* Pair;CUnprovenAudioTriple* Triple;unsigned int UnprovenWords2C[4];CUnprovenAudioPair PairStorage;CUnprovenAudioTriple TripleStorage;CUnprovenAudioBackend* Backend;CUnprovenAudioSourceSet Sources;CUnprovenAudioSource* PreferredSource;unsigned char Unmodeled7C[88];void* UnprovenD4;void* UnprovenD8;TStateCallback StateCallback;void* StateContext;void* UnprovenE4;void* UnprovenE8;unsigned int UnprovenEC,ActiveF0;void* UnprovenF4;void* UnprovenF8;unsigned char UnmodeledFC[20];unsigned int Unproven110,Unproven114;CAudioObject();virtual ~CAudioObject();virtual bool IsDerived(){return false;}virtual bool IsInitialised(){return Identifier!=-1;}virtual bool Initialise(unsigned long)=0;virtual void Shutdown();virtual void UnknownSlot5()=0;virtual void SetPair(const CUnprovenAudioPair*);virtual void SetTriple(const CUnprovenAudioTriple*);virtual int AttachBackend(CUnprovenAudioSource*,CUnprovenAudioBackend**)=0;int AttachConfiguredBackend(CUnprovenAudioSource*,unsigned int,const CUnprovenAudioConfiguration24*,const CUnprovenAudioConfiguration24*,CUnprovenAudioBackend**);void Dispatch15(unsigned int,unsigned int,unsigned int,unsigned int);void Dispatch16(unsigned int,unsigned int,unsigned int,unsigned int);};
+-class CUnprovenExclusiveAudioObject_00C3D910:public CAudioObject{public:virtual bool IsDerived(){return true;}virtual bool Initialise(unsigned long);virtual void UnknownSlot5();virtual void SetPair(const CUnprovenAudioPair*);virtual void SetTriple(const CUnprovenAudioTriple*);virtual int AttachBackend(CUnprovenAudioSource*,CUnprovenAudioBackend**);};
+-class CUnprovenCurveAudioObject_00C3D8B0:public CAudioObject{public:virtual bool Initialise(unsigned long);virtual void UnknownSlot5();virtual void SetPair(const CUnprovenAudioPair*);virtual void SetTriple(const CUnprovenAudioTriple*);virtual int AttachBackend(CUnprovenAudioSource*,CUnprovenAudioBackend**);};
+-extern unsigned int g_UnprovenAudioCount_0139C9FC;extern CUnprovenAudioConfiguration24 g_UnprovenAudioConfig_0139C988,g_UnprovenAudioConfig_0139C9A0,g_UnprovenAudioConfig_0139C9B8,g_UnprovenAudioConfig_0139C9D0;
+-#ifdef _MSC_VER
+-typedef char ExactSourceSet[sizeof(CUnprovenAudioSourceSet)==36?1:-1];typedef char ExactAudioObject[sizeof(CAudioObject)==0x118?1:-1];
+-#endif
+-void CUnprovenExclusiveAudioObject_00C3D910::SetPair(const CUnprovenAudioPair* input){CAudioObject::SetPair(input);DirtyFlags|=256;Triple=0;}
+\ No newline at end of file
++// CCoda3DSource::SetLPFilter(const _CLPFILTER*) -- slot 6 of the 3D source vftable 0x012B5AB0: the base setter, then the EQ dirty bit and the EQ record dropped
++// Leaf: ?SetLPFilter@CCoda3DSource@@UAEXPBU_CLPFILTER@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C41880, 31 bytes.
++// Names (CX1 CX1_CODAFILT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib Coda3DSource.obj defines ?SetLPFilter@CCoda3DSource@@UAEXPBU_CLPFILTER@@@Z
++//   strong, 31 bytes, byte-identical to retail (relocations aside). Was ?SetPair@CUnprovenExclusiveAudioObject_00C3D910@@UAEXPBUCUnprovenAudioPair@@@Z on a row-local model.
++#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
++#define FABLE_RETAIL_CCODASOURCE_EAX
++#define FABLE_RETAIL_CCODASOURCE_FILTERS
++#define FABLE_RETAIL_CCODA3DSOURCE_FILTERS
++#include "engine/CCoda3DSource.h"
++
++void CCoda3DSource::SetLPFilter(const _CLPFILTER* pFilter)
++{
++    CCodaSource::SetLPFilter(pFilter);
++    m_Params.ffUpdate |= 0x100;
++    m_Params.pEQFilter = 0;
++}
+diff --git a/rebuild/src/compiled/00/c4/CUnprovenExclusiveAudioObject00C3D910_SetTriple_00c418a0.cpp b/rebuild/src/compiled/00/c4/CUnprovenExclusiveAudioObject00C3D910_SetTriple_00c418a0.cpp
+index a9c66d5f73..6cadf15f63 100644
+--- a/rebuild/src/compiled/00/c4/CUnprovenExclusiveAudioObject00C3D910_SetTriple_00c418a0.cpp
++++ b/rebuild/src/compiled/00/c4/CUnprovenExclusiveAudioObject00C3D910_SetTriple_00c418a0.cpp
+@@ -1,22 +1,17 @@
+-// CUnprovenExclusiveAudioObject_00C3D910::SetTriple(input) -- update the parameter and clear the incompatible alternative state.
+-// Leaf: ?SetTriple@CUnprovenExclusiveAudioObject_00C3D910@@UAEXPBUCUnprovenAudioTriple@@@Z
+-// Identity: descriptive; Full node dtor00c4cf40 finalvptr store00c4cf69 proves common virtual-object base012b5868 beneath CPooledNode. Own base CAudioObject constructor00c42d60 calls CPooledNode00c4cf20 and source-set ctor00c44250 at54; base dtor00c3cf40 calls shutdown44170/source-setdtor44550/node4cf40. Actual vtable012b5a88 has dtor0/bool1/bool2/Init3/Shutdown4/pure5/SetPair6/SetTriple7/pureAttach8. Own derived tables012b5ab0 exclusive object (ctor inheritance and destructor3d0e0->3cf40, stride1dc) and012b7b88 curve object(ctor44580->42d60,dtor3d0d0->3cf40,stride1bc) override6/7/8. Base typed properties/state/pointer24/28/8-byte Pair3c/12-byte Triple44/Backend50/source-set54/callbackdc/contexte0 agree existing descriptive CAudioObject. Unknown inactive ranges remain explicit projections, no original field/type names claimed; no shared middleware header. Unused derived suffixes omitted without derived sizeof claim; actual base helper00c437a0 uses optional12-byte parameter28/44. Own override marks alternative dirtybit0x80 and nulls alternative parameter pointer, after qualified original base setter.
+-// Layout: genuine original CAudioObject/CPooledNode inheritance, typed base properties and source-set; inactive unknown members explicit.
+-#ifndef _MSC_VER
+-#define __stdcall
+-#endif
+-class CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenLibraryObject_012B5868();};
+-class CPooledNode:public CUnprovenLibraryObject_012B5868{public:CPooledNode* Prev;CPooledNode* Next;CPooledNode();virtual ~CPooledNode();};
+-class CAudioObject;class CUnprovenAudioBackend;class CUnprovenAudioSource;
+-typedef void(__stdcall* TStateCallback)(CAudioObject*,unsigned long,void*);
+-struct CUnprovenAudioPair{int Word;float Scalar;};struct CUnprovenAudioTriple{int Word;float Scalar1,Scalar2;};
+-class CUnprovenAudioSourceSet{public:CUnprovenAudioSource** Entries;CUnprovenAudioPair* Pairs;unsigned int Count,Capacity,Index;CUnprovenAudioSource* Current;unsigned int Unproven18,Unproven1C,Unproven20;unsigned int HasEntries(){return Count;}CUnprovenAudioSource* PeekCurrent(){if(Count)return Entries[Index];return 0;}};
+-struct CUnprovenAudioConfiguration24{unsigned int UnprovenWords[6];};
+-class CAudioObject:public CPooledNode{public:int Identifier;unsigned long StateFlags,DirtyFlags;float Scalar18,Scalar1C,Scalar20;CUnprovenAudioPair* Pair;CUnprovenAudioTriple* Triple;unsigned int UnprovenWords2C[4];CUnprovenAudioPair PairStorage;CUnprovenAudioTriple TripleStorage;CUnprovenAudioBackend* Backend;CUnprovenAudioSourceSet Sources;CUnprovenAudioSource* PreferredSource;unsigned char Unmodeled7C[88];void* UnprovenD4;void* UnprovenD8;TStateCallback StateCallback;void* StateContext;void* UnprovenE4;void* UnprovenE8;unsigned int UnprovenEC,ActiveF0;void* UnprovenF4;void* UnprovenF8;unsigned char UnmodeledFC[20];unsigned int Unproven110,Unproven114;CAudioObject();virtual ~CAudioObject();virtual bool IsDerived(){return false;}virtual bool IsInitialised(){return Identifier!=-1;}virtual bool Initialise(unsigned long)=0;virtual void Shutdown();virtual void UnknownSlot5()=0;virtual void SetPair(const CUnprovenAudioPair*);virtual void SetTriple(const CUnprovenAudioTriple*);virtual int AttachBackend(CUnprovenAudioSource*,CUnprovenAudioBackend**)=0;int AttachConfiguredBackend(CUnprovenAudioSource*,unsigned int,const CUnprovenAudioConfiguration24*,const CUnprovenAudioConfiguration24*,CUnprovenAudioBackend**);void Dispatch15(unsigned int,unsigned int,unsigned int,unsigned int);void Dispatch16(unsigned int,unsigned int,unsigned int,unsigned int);};
+-class CUnprovenExclusiveAudioObject_00C3D910:public CAudioObject{public:virtual bool IsDerived(){return true;}virtual bool Initialise(unsigned long);virtual void UnknownSlot5();virtual void SetPair(const CUnprovenAudioPair*);virtual void SetTriple(const CUnprovenAudioTriple*);virtual int AttachBackend(CUnprovenAudioSource*,CUnprovenAudioBackend**);};
+-class CUnprovenCurveAudioObject_00C3D8B0:public CAudioObject{public:virtual bool Initialise(unsigned long);virtual void UnknownSlot5();virtual void SetPair(const CUnprovenAudioPair*);virtual void SetTriple(const CUnprovenAudioTriple*);virtual int AttachBackend(CUnprovenAudioSource*,CUnprovenAudioBackend**);};
+-extern unsigned int g_UnprovenAudioCount_0139C9FC;extern CUnprovenAudioConfiguration24 g_UnprovenAudioConfig_0139C988,g_UnprovenAudioConfig_0139C9A0,g_UnprovenAudioConfig_0139C9B8,g_UnprovenAudioConfig_0139C9D0;
+-#ifdef _MSC_VER
+-typedef char ExactSourceSet[sizeof(CUnprovenAudioSourceSet)==36?1:-1];typedef char ExactAudioObject[sizeof(CAudioObject)==0x118?1:-1];
+-#endif
+-void CUnprovenExclusiveAudioObject_00C3D910::SetTriple(const CUnprovenAudioTriple* input){CAudioObject::SetTriple(input);DirtyFlags|=128;Pair=0;}
+\ No newline at end of file
++// CCoda3DSource::SetEQFilter(const _CEQFILTER*) -- slot 7 of the 3D source vftable 0x012B5AB0: the base setter, then the low-pass dirty bit and the low-pass record dropped
++// Leaf: ?SetEQFilter@CCoda3DSource@@UAEXPBU_CEQFILTER@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C418A0, 31 bytes.
++// Names (CX1 CX1_CODAFILT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib Coda3DSource.obj defines ?SetEQFilter@CCoda3DSource@@UAEXPBU_CEQFILTER@@@Z
++//   strong, 31 bytes, byte-identical to retail (relocations aside). Was ?SetTriple@CUnprovenExclusiveAudioObject_00C3D910@@UAEXPBUCUnprovenAudioTriple@@@Z on a row-local model.
++#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
++#define FABLE_RETAIL_CCODASOURCE_EAX
++#define FABLE_RETAIL_CCODASOURCE_FILTERS
++#define FABLE_RETAIL_CCODA3DSOURCE_FILTERS
++#include "engine/CCoda3DSource.h"
++
++void CCoda3DSource::SetEQFilter(const _CEQFILTER* pFilter)
++{
++    CCodaSource::SetEQFilter(pFilter);
++    m_Params.ffUpdate |= 0x80;
++    m_Params.pLPFilter = 0;
++}

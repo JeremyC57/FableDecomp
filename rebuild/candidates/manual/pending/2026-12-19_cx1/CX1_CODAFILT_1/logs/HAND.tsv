@@ -1,0 +1,5 @@
+owner	old	new	target
+00c41880	?SetPair@CAudioObject@@UAEXPBUCUnprovenAudioPair@@@Z	?SetLPFilter@CCodaSource@@UAEXPBU_CLPFILTER@@@Z	00c43780
+00c44720	?SetPair@CAudioObject@@UAEXPBUCUnprovenAudioPair@@@Z	?SetLPFilter@CCodaSource@@UAEXPBU_CLPFILTER@@@Z	00c43780
+00c418a0	?SetTriple@CAudioObject@@UAEXPBUCUnprovenAudioTriple@@@Z	?SetEQFilter@CCodaSource@@UAEXPBU_CEQFILTER@@@Z	00c437a0
+00c44760	?SetTriple@CAudioObject@@UAEXPBUCUnprovenAudioTriple@@@Z	?SetEQFilter@CCodaSource@@UAEXPBU_CEQFILTER@@@Z	00c437a0

@@ -1,0 +1,11 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00c43780	CX1	respell	X_self	self_other	?SetLPFilter@CCodaSource@@UAEXPBU_CLPFILTER@@@Z	00c43780,00c41880,00c44720	
+00c437a0	CX1	respell	X_self	self_other	?SetEQFilter@CCodaSource@@UAEXPBU_CEQFILTER@@@Z	00c437a0,00c418a0,00c44760	
+00c43420	CX1	respell	X_self	self_other	?UpdateLPFilter@CCodaSource@@IAEXPAPAU_CLPFILTER@@PAU2@PBU2@@Z	00c43420,00c43780,00c447a0	
+00c434a0	CX1	respell	X_self	self_other	?UpdateEQFilter@CCodaSource@@IAEXPAPAU_CEQFILTER@@PAU2@PBU2@@Z	00c434a0,00c437a0,00c44800	
+00c41880	CX1	respell	X_self	self_other	?SetLPFilter@CCoda3DSource@@UAEXPBU_CLPFILTER@@@Z	00c41880	
+00c418a0	CX1	respell	X_self	self_other	?SetEQFilter@CCoda3DSource@@UAEXPBU_CEQFILTER@@@Z	00c418a0	
+00c44720	CX1	respell	X_self	self_other	?SetLPFilter@CCoda2DSource@@UAEXPBU_CLPFILTER@@@Z	00c44720	
+00c44760	CX1	respell	X_self	self_other	?SetEQFilter@CCoda2DSource@@UAEXPBU_CEQFILTER@@@Z	00c44760	
+00c447a0	CX1	respell	X_self	self_other	?SetStereoLPFilter@CCoda2DSource@@QAEXPBU_CLPFILTER@@0@Z	00c447a0	
+00c44800	CX1	respell	X_self	self_other	?SetStereoEQFilter@CCoda2DSource@@QAEXPBU_CEQFILTER@@0@Z	00c44800	

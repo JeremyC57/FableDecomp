@@ -1,0 +1,4 @@
+??_7CCodaSource@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b5a88
+00c3cf40.obj ??_7CCodaSource@@6B@ retail 012b5a88 slots 9 OK notes 0
+  0 OK 00c3cfc0 ??_ECCodaSource@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

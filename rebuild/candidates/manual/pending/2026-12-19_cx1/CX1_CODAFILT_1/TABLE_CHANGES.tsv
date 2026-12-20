@@ -1,0 +1,15 @@
+action	symbol	target	witness	note
+delete	?SetPair@CAudioObject@@UAEXPBUCUnprovenAudioPair@@@Z	00c43780	00c41880	respell_batch CX1_CODAFILT_1: every binder of this spelling is respelt (00c41880,00c44720)
+delete	?SetTriple@CAudioObject@@UAEXPBUCUnprovenAudioTriple@@@Z	00c437a0	00c418a0	respell_batch CX1_CODAFILT_1: every binder of this spelling is respelt (00c418a0,00c44760)
+delete	?UpdateLoopPoints@CAudioObject@@QAEXPAPAUSLoopPoints@@PAU2@PBU2@@Z	00c43420	00c43780	respell_batch CX1_CODAFILT_1: every binder of this spelling is respelt (00c43420,00c43780,00c447a0)
+delete	?UpdateVolumeParams@CAudioObject@@QAEXPAPAUSVolumeParams@@PAU2@PBU2@@Z	00c434a0	00c437a0	respell_batch CX1_CODAFILT_1: every binder of this spelling is respelt (00c434a0,00c437a0,00c44800)
+add	?SetLPFilter@CCodaSource@@UAEXPBU_CLPFILTER@@@Z	00c43780	00c41880	respell_batch CX1_CODAFILT_1: the PDB spelling, bound by 00c41880
+add	?SetLPFilter@CCoda3DSource@@UAEXPBU_CLPFILTER@@@Z	00c41880	00c41880	respell_batch CX1_CODAFILT_1: the PDB spelling, bound by 00c41880
+add	?SetEQFilter@CCodaSource@@UAEXPBU_CEQFILTER@@@Z	00c437a0	00c418a0	respell_batch CX1_CODAFILT_1: the PDB spelling, bound by 00c418a0
+add	?SetEQFilter@CCoda3DSource@@UAEXPBU_CEQFILTER@@@Z	00c418a0	00c418a0	respell_batch CX1_CODAFILT_1: the PDB spelling, bound by 00c418a0
+add	?UpdateLPFilter@CCodaSource@@IAEXPAPAU_CLPFILTER@@PAU2@PBU2@@Z	00c43420	00c43420	respell_batch CX1_CODAFILT_1: the PDB spelling, bound by 00c43420
+add	?UpdateEQFilter@CCodaSource@@IAEXPAPAU_CEQFILTER@@PAU2@PBU2@@Z	00c434a0	00c434a0	respell_batch CX1_CODAFILT_1: the PDB spelling, bound by 00c434a0
+add	?SetLPFilter@CCoda2DSource@@UAEXPBU_CLPFILTER@@@Z	00c44720	00c44720	respell_batch CX1_CODAFILT_1: the PDB spelling, bound by 00c44720
+add	?SetEQFilter@CCoda2DSource@@UAEXPBU_CEQFILTER@@@Z	00c44760	00c44760	respell_batch CX1_CODAFILT_1: the PDB spelling, bound by 00c44760
+add	?SetStereoLPFilter@CCoda2DSource@@QAEXPBU_CLPFILTER@@0@Z	00c447a0	00c447a0	respell_batch CX1_CODAFILT_1: the PDB spelling, bound by 00c447a0
+add	?SetStereoEQFilter@CCoda2DSource@@QAEXPBU_CEQFILTER@@0@Z	00c44800	00c44800	respell_batch CX1_CODAFILT_1: the PDB spelling, bound by 00c44800

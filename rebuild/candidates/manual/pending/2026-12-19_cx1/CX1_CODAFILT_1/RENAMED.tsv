@@ -1,0 +1,11 @@
+old_symbol	target
+?SetPair@CUnprovenExclusiveAudioObject_00C3D910@@UAEXPBUCUnprovenAudioPair@@@Z	00c41880
+?SetTriple@CUnprovenExclusiveAudioObject_00C3D910@@UAEXPBUCUnprovenAudioTriple@@@Z	00c418a0
+?UpdateLoopPoints@CAudioObject@@QAEXPAPAUSLoopPoints@@PAU2@PBU2@@Z	00c43420
+?UpdateVolumeParams@CAudioObject@@QAEXPAPAUSVolumeParams@@PAU2@PBU2@@Z	00c434a0
+?SetLoopPoints@CAudioObject@@UAEXPBUSLoopPoints@@@Z	00c43780
+?SetVolumeParams@CAudioObject@@UAEXPBUSVolumeParams@@@Z	00c437a0
+?SetPair@CUnprovenCurveAudioObject_00C3D8B0@@UAEXPBUCUnprovenAudioPair@@@Z	00c44720
+?SetTriple@CUnprovenCurveAudioObject_00C3D8B0@@UAEXPBUCUnprovenAudioTriple@@@Z	00c44760
+?SetLoopPointPair@CLibpkObject1D8@@QAEXPBUSLoopPoints@@0@Z	00c447a0
+?SetVolumeParamPair@CLibpkObject1D8@@QAEXPBUSVolumeParams@@0@Z	00c44800
