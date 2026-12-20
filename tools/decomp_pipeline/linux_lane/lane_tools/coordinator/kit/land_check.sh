@@ -59,6 +59,7 @@ set -u -o pipefail
 : "${S:?set S}"; ME=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
 if [ $# -ge 1 ] && [ -f "$1/FILES.tsv" ]; then N=$(cd "$1" && pwd); shift; else N=$(dirname "$ME"); fi   # (tools02) the kit folder
 [ -f "$N/FILES.tsv" ] || { echo "CHAIN_STOP no FILES.tsv in $N (pass the kit folder)"; exit 1; }
+[ "$(tail -n +2 "$N/FILES.tsv" | grep -c .)" -gt 0 ] || [ -f "$N/TABLE_ONLY" ] || { echo "CHAIN_STOP empty FILES.tsv in $N: a kit whose staging failed (B report 2026-12-20); a table-only kit says so with a TABLE_ONLY file"; exit 1; }   # empty-kit guard
 cd "$(git -C "$N" rev-parse --show-toplevel)"; R=$PWD; NR=${N#$R/}; KIT=$(basename $N)
 source $S/wine/env.sh >/dev/null 2>&1; export FABLE_ROOT=$R W=$R FABLE_REPO=$R PYTHONDONTWRITEBYTECODE=1
 LT=tools/decomp_pipeline/linux_lane/lane_tools; LC=$LT/coordinator; C32=$LC/c32; L=${1:-$S/land_adv_$KIT}; rm -rf $L; mkdir -p $L; export LANDVERIFY_WORK=$L/lv
