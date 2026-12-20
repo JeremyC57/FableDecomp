@@ -1,0 +1,183 @@
+diff --git a/rebuild/include/engine/CReactionFrequencyTraitsArray.h b/rebuild/include/engine/CReactionFrequencyTraitsArray.h
+index 198a60ffa7..1a00fb1aba 100644
+--- a/rebuild/include/engine/CReactionFrequencyTraitsArray.h
++++ b/rebuild/include/engine/CReactionFrequencyTraitsArray.h
+@@ -10,15 +10,30 @@ public:
+     // Opt-in (agent DEF12, 2026-12-06, row 0x00679560 COpinionReactionManagerDef::COpinionReactionManagerDef): declarations only, no layout change.
+     // Both PDBs (Ego_r + FableWin) mark the default ctor and the dtor user-declared (public). The ctor is inline: retail 0x00679560 expands it as
+     // `lea ecx,[esi+0ACh] ; xor eax,eax ; mov [ecx+eax*4],ebx ; mov [ecx+eax*4+13Ch],ebx ; inc eax ; cmp eax,4Fh ; jb` (unsigned index). The dtor
+-    // is out of line: ??1CReactionFrequencyTraitsArray@@QAE@XZ 0x0067A520 (landed row; reloc_bindings witness 0x0067B820).
++    // is out of line: ??1CReactionFrequencyTraitsArray@@QAE@XZ 0x00677810 (Ego_r line records: opinion_reaction_manager_def.cpp 24-30; LF17_RFTRAITS_1:
++    // 0x0067A520 is ~CPersistTraits<CReactionFrequencyTraitsArray>, below).
+     // (Header granted to agent DEF13, BRIEF_DEF13; the size assert below is pinned at its pre-opt-in line 15.)
+     CReactionFrequencyTraitsArray() { for (unsigned long i = 0; i < 79; ++i) { LowHigh[0][i] = 0; LowHigh[1][i] = 0; } }
+-    ~CReactionFrequencyTraitsArray();                                    // 0x0067A520
++    ~CReactionFrequencyTraitsArray();                                    // 0x00677810
+ #endif
+ };
+ template<> class CPersistTraits<CReactionFrequencyTraitsArray> {
+ public:
+     CReactionFrequencyTraitsArray DefaultVal;
++#ifdef FABLE_RETAIL_CPERSISTTRAITS_REACTIONFREQUENCYTRAITSARRAY_DTOR
++    // Opt-in (LF17_RFTRAITS_1, rows 0x00677810 / 0x0067A520 / 0x0067B820): Ego_r.pdb / FableWin.pdb ??1?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAE@XZ,
++    // user-declared (TPI compgen=0 in both PDBs, as for all 200 CPersistTraits<T> in Ego_r: the family's empty in-class destructor, cf. the primary
++    // template's FABLE_RETAIL_CPERSISTTRAITS_EMPTY_DTOR). Ego_r proc 38 of opinion_reaction_manager_def.obj, line record opinion_reaction_manager_def.hpp
++    // line 81: a header body, so a pick-any COMDAT (retail 0x0067A520, emitted by the 0x00677810 unit). No layout change.
++    // Nested DECL_ONLY (caller 0x0067B820 only; recorded divergence): retail's Transfer calls this destructor out of line on both exit paths, but
++    // VC7.1 inlines every header form of it that was tried (in-class, out-of-class inline, after the instantiation, /Ob1, with the array destructor
++    // inline or same-unit), so the caller sees a declaration (as FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY does for STLport's map).
++#ifdef FABLE_RETAIL_CPERSISTTRAITS_REACTIONFREQUENCYTRAITSARRAY_DTOR_DECL_ONLY
++    ~CPersistTraits();                                                   // 0x0067A520 (caller 0x0067B820: declaration, called out of line)
++#else
++    ~CPersistTraits() {}                                                 // 0x0067A520
++#endif
++#endif
+     void TransferIn(CPersistContext& persist_context, CStringParser& parser, CReactionFrequencyTraitsArray& val);
+ #ifdef FABLE_RETAIL_CPERSISTTRAITS_REACTIONFREQUENCYTRAITSARRAY_BINARY
+     // Opt-in (agent DEF16, 2026-12-06, row 0x0067B820 CPersistContext::Transfer<CReactionFrequencyTraitsArray>): declarations only, no layout
+diff --git a/rebuild/src/compiled/00/67/CPersistContext_TransferBinary0067b820_0067b820.cpp b/rebuild/src/compiled/00/67/CPersistContext_TransferBinary0067b820_0067b820.cpp
+index b1457a00ef..1b780dcbef 100644
+--- a/rebuild/src/compiled/00/67/CPersistContext_TransferBinary0067b820_0067b820.cpp
++++ b/rebuild/src/compiled/00/67/CPersistContext_TransferBinary0067b820_0067b820.cpp
+@@ -2,7 +2,7 @@
+ // Leaf: ??$Transfer@VCReactionFrequencyTraitsArray@@@CPersistContext@@QAEXAAVCReactionFrequencyTraitsArray@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0067B820, length 140 bytes (144 with int3 padding), `ret 4`, /O2.
+ // Callees: CPersistContext::CheckCRC(const char*) @ 0x00404500 (the pooled empty key @ 0x0122D70E), CPersistTraits<CReactionFrequencyTraitsArray>::
+-//   TransferBinaryOut @ 0x00677840 / TransferBinaryIn @ 0x006778A0, ~CReactionFrequencyTraitsArray @ 0x0067A520 (the traits' DefaultVal).
++//   TransferBinaryOut @ 0x00677840 / TransferBinaryIn @ 0x006778A0, ~CPersistTraits<CReactionFrequencyTraitsArray> @ 0x0067A520 (the traits local).
+ // Identity: Ego_r.pdb + FableWin.pdb name the named form ??$Transfer@VCReactionFrequencyTraitsArray@@@CPersistContext@@QAEXPBDAAVCReactionFrequencyTraitsArray@@@Z;
+ //   TLC's release persist macro drops the name argument (the one-argument convention of the landed Transfer<T> rows, e.g. 0x0046F8DA;
+ //   DEF15 ruling 3), and the caller 0x00679740 (COpinionReactionManagerDef::Transfer) binds this one-argument spelling since runs/orm.
+@@ -10,6 +10,11 @@
+ //   (DEF15 NAME_FIXES 5); now the shared one-argument body (engine/CPersistContext.h FABLE_RETAIL_CPERSISTCONTEXT_TRANSFER_BINARY_BODY, as
+ //   CDegradableDef::Transfer 0x0067E290) over engine/CReactionFrequencyTraitsArray.h: the inline array ctor (the zero loop, `jb`) and the
+ //   out-of-line dtor, plus the new add-only opt-in FABLE_RETAIL_CPERSISTTRAITS_REACTIONFREQUENCYTRAITSARRAY_BINARY (the two binary members).
++// LF17_RFTRAITS_1: the traits local's destructor is CPersistTraits<CReactionFrequencyTraitsArray>::~CPersistTraits 0x0067A520 (Ego_r proc 38,
++//   opinion_reaction_manager_def.hpp line 81), which retail calls out of line on both exit paths; it was bound as ~CReactionFrequencyTraitsArray
++//   (that body is 0x00677810). FABLE_RETAIL_CPERSISTTRAITS_REACTIONFREQUENCYTRAITSARRAY_DTOR_DECL_ONLY makes the family's in-class destructor a
++//   declaration here (recorded divergence, the FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY form): with the body visible VC7.1 inlines it (six header forms
++//   measured, DIFFER 155v140 or a wrong binding; README), while retail's bytes call it.
+ #define FABLE_RETAIL_CDATAOUTPUTSTREAM
+ #define FABLE_RETAIL_CPERSISTCONTEXT
+ #define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFER_BINARY_BODY
+@@ -17,6 +22,8 @@
+ #define FABLE_RETAIL_REACTIONFREQUENCYTRAITS_CLASS_CHAIN_PASS24
+ #define FABLE_RETAIL_CREACTIONFREQUENCYTRAITSARRAY_CTOR
+ #define FABLE_RETAIL_CPERSISTTRAITS_REACTIONFREQUENCYTRAITSARRAY_BINARY
++#define FABLE_RETAIL_CPERSISTTRAITS_REACTIONFREQUENCYTRAITSARRAY_DTOR
++#define FABLE_RETAIL_CPERSISTTRAITS_REACTIONFREQUENCYTRAITSARRAY_DTOR_DECL_ONLY
+ #include "engine/CDataOutputStream.h"
+ #include "engine/CPersistContext.h"
+ #include "engine/CReactionFrequencyTraitsArray.h"
+diff --git a/rebuild/src/compiled/00/67/CReactionFrequencyTraitsArray_CReactionFrequencyTraitsArray_00677810.cpp b/rebuild/src/compiled/00/67/CReactionFrequencyTraitsArray_CReactionFrequencyTraitsArray_00677810.cpp
+index 37bd8e46ef..0609bd4732 100644
+--- a/rebuild/src/compiled/00/67/CReactionFrequencyTraitsArray_CReactionFrequencyTraitsArray_00677810.cpp
++++ b/rebuild/src/compiled/00/67/CReactionFrequencyTraitsArray_CReactionFrequencyTraitsArray_00677810.cpp
+@@ -1,22 +1,27 @@
+ // CReactionFrequencyTraitsArray::~CReactionFrequencyTraitsArray() -- delete the low- and high-frequency traits object of each of the 79 reaction types
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00677810, length 40 bytes (+ int3 padding). A byte-identical copy of the
+-// same inline destructor sits at 0x0067A520 (emitted by a second translation unit).
+-// Callees: operator delete @ 0x00BFE9BC (x2 per iteration).
+-// Layout (PDB, Ego_r.pdb): `CReactionFrequencyTraits* LowHigh[2][79]` -- 0x278 bytes, the high row at +0x13C
+-// (79 * 4); no engine header exists for this class.
+-// Shape: one counted loop over the reaction types (`cmp esi,4Fh ; jb` -- an unsigned index), deleting row 0 then
+-// row 1 of the same column; each `delete` is a bare `operator delete` call (no null test, no destructor call), so
+-// CReactionFrequencyTraits has a trivial, non-virtual destructor in this build. The class itself is not polymorphic
+-// (no vtable store) and is never deleted here, so the TU emits only `??1`.
+-// Leaf: ??1CReactionFrequencyTraitsArray
+-class CReactionFrequencyTraits { public:
+-    void* __vftable;                                    // +0x00 (polymorphic in the engine; its destructor is trivial)
+-};
+-
+-class CReactionFrequencyTraitsArray { public:
+-    CReactionFrequencyTraits* LowHigh[2][79];           // +0x000 low row, +0x13C high row
+-    ~CReactionFrequencyTraitsArray();
+-};
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00677810, length 40 bytes (+ int3 padding). Callees: operator delete @ 0x00BFE9BC (x2 per iteration).
++// Leaf: ??1CReactionFrequencyTraitsArray@@QAE@XZ
++// Identity (LF17_RFTRAITS_1): Ego_r.pdb opinion_reaction_manager_def.obj proc 2 (40 bytes, right after the ctor and before CPersistTraits<..>::
++//   TransferBinaryOut / TransferBinaryIn / TransferIn, procs 3-5 = retail 0x00677840 / 0x006778A0 / 0x00677970); FableWin.pdb the same order. Its
++//   C13 line records are opinion_reaction_manager_def.cpp lines 24-30: the destructor is defined out of line in the unit's .cpp, so its home is
++//   strong, as here. Its byte-identical twin 0x0067A520 is CPersistTraits<CReactionFrequencyTraitsArray>::~CPersistTraits (whose only member,
++//   DefaultVal, it expands), which landed under this spelling too (group-1 collision).
++// Shape: one counted loop over the reaction types (`cmp esi,4Fh ; jb`, unsigned index), deleting row 0 then row 1 of the same column with bare
++//   `operator delete` calls (CReactionFrequencyTraits has a trivial non-virtual destructor). Moved off the row-local model onto the shared header.
++// Unit (Option S home of 0x0067A520): retail's opinion_reaction_manager_def.obj also emits the header-inline ~CPersistTraits<CReactionFrequency-
++//   TraitsArray> (Ego_r proc 38, opinion_reaction_manager_def.hpp line 81, 40 bytes after the unit's five CReactionMatch_* deleting destructors,
++//   as retail 0x0067A450..0x0067A4D0 -> 0x0067A520), expanding this destructor (defined above it in the same unit). The opt-in
++//   FABLE_RETAIL_CPERSISTTRAITS_REACTIONFREQUENCYTRAITSARRAY_DTOR gives the specialization the family's in-class `~CPersistTraits() {}`; the
++//   harness below (scaffolding, not a retail function; it references only that destructor) makes VC7.1 emit its pick-any COMDAT, which the
++//   include row 0x0067A520 takes as its leaf. The harness symbol ?DestroyCPersistTraitsCReactionFrequencyTraitsArray@@YAXPAV?$CPersistTraits@
++//   VCReactionFrequencyTraitsArray@@@@@Z is strong, unreferenced and has no retail address.
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_REACTIONFREQUENCYTRAITS_CLASS_CHAIN_PASS24
++#define FABLE_RETAIL_CREACTIONFREQUENCYTRAITSARRAY_CTOR
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CPERSISTTRAITS_REACTIONFREQUENCYTRAITSARRAY_DTOR
++#include "engine/CDataOutputStream.h"
++#include "engine/CReactionFrequencyTraitsArray.h"
+ 
+ CReactionFrequencyTraitsArray::~CReactionFrequencyTraitsArray()
+ {
+@@ -24,4 +29,11 @@ CReactionFrequencyTraitsArray::~CReactionFrequencyTraitsArray()
+         delete LowHigh[0][i];
+         delete LowHigh[1][i];
+     }
+-}
+\ No newline at end of file
++}
++
++// Emission harness (scaffolding, not a retail function): a qualified call makes VC7.1 emit the inline traits destructor's COMDAT (0x0067A520),
++// as retail's CPersistContext::Transfer<CReactionFrequencyTraitsArray> 0x0067B820 in the same unit does.
++void DestroyCPersistTraitsCReactionFrequencyTraitsArray(CPersistTraits<CReactionFrequencyTraitsArray>* traits)
++{
++    traits->CPersistTraits<CReactionFrequencyTraitsArray>::~CPersistTraits();
++}
+diff --git a/rebuild/src/compiled/00/67/CReactionFrequencyTraitsArray_CReactionFrequencyTraitsArray_0067a520.cpp b/rebuild/src/compiled/00/67/CReactionFrequencyTraitsArray_CReactionFrequencyTraitsArray_0067a520.cpp
+index ef15cfb012..7aa0a480e1 100644
+--- a/rebuild/src/compiled/00/67/CReactionFrequencyTraitsArray_CReactionFrequencyTraitsArray_0067a520.cpp
++++ b/rebuild/src/compiled/00/67/CReactionFrequencyTraitsArray_CReactionFrequencyTraitsArray_0067a520.cpp
+@@ -1,27 +1,15 @@
+-// CReactionFrequencyTraitsArray::~CReactionFrequencyTraitsArray() -- delete the low- and high-frequency traits object of each of the 79 reaction types
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067A520, length 40 bytes. A byte-identical copy of the
+-// same inline destructor sits at 0x00677810 (emitted by another translation unit).
+-// Callees: operator delete @ 0x00BFE9BC (x2 per iteration).
+-// Layout (PDB, Ego_r.pdb): `CReactionFrequencyTraits* LowHigh[2][79]` -- 0x278 bytes, the high row at +0x13C
+-// (79 * 4); no engine header exists for this class.
+-// Shape: one counted loop over the reaction types (`cmp esi,4Fh ; jb` -- an unsigned index), deleting row 0 then
+-// row 1 of the same column; each `delete` is a bare `operator delete` call (no null test, no destructor call), so
+-// CReactionFrequencyTraits has a trivial, non-virtual destructor in this build. The class itself is not polymorphic
+-// (no vtable store) and is never deleted here, so the TU emits only `??1`.
+-// Leaf: ??1CReactionFrequencyTraitsArray
+-class CReactionFrequencyTraits { public:
+-    void* __vftable;                                    // +0x00 (polymorphic in the engine; its destructor is trivial)
+-};
+-
+-class CReactionFrequencyTraitsArray { public:
+-    CReactionFrequencyTraits* LowHigh[2][79];           // +0x000 low row, +0x13C high row
+-    ~CReactionFrequencyTraitsArray();
+-};
+-
+-CReactionFrequencyTraitsArray::~CReactionFrequencyTraitsArray()
+-{
+-    for (unsigned long i = 0; i < 79; ++i) {
+-        delete LowHigh[0][i];
+-        delete LowHigh[1][i];
+-    }
+-}
+\ No newline at end of file
++// CPersistTraits<CReactionFrequencyTraitsArray>::~CPersistTraits() -- the traits object's destructor: its DefaultVal array's destructor expanded
++//   (delete the low- and high-frequency traits object of each of the 79 reaction types)
++// Leaf: ??1?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067A520, 40 bytes; called out of line twice by CPersistContext::Transfer<CReactionFrequencyTraitsArray>
++//   0x0067B820 (the traits local's destructor on both exit paths).
++// Identity (LF17_RFTRAITS_1): Ego_r.pdb + FableWin.pdb name ??1?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAE@XZ, user-declared (TPI onemethod
++//   compgen=0 in both, as for all 200 CPersistTraits<T> types in Ego_r). Ego_r opinion_reaction_manager_def.obj proc 38 (40 bytes) follows the five
++//   CReactionMatch_* scalar deleting destructors (procs 33-37, 31 bytes each), exactly as retail 0x0067A520 follows 0x0067A450..0x0067A4D0; its C13
++//   line record is opinion_reaction_manager_def.hpp line 81 (a header body: pick-any, as here). Its only member is DefaultVal, so it expands the
++//   array destructor and is byte-identical to 0x00677810 (~CReactionFrequencyTraitsArray, proc 2). Was ??1CReactionFrequencyTraitsArray@@QAE@XZ,
++//   shared with 0x00677810 (group-1 collision).
++// Option S include row (the 0x00C3CFA0 form): the body is the family's in-class empty destructor (engine/CReactionFrequencyTraitsArray.h,
++//   FABLE_RETAIL_CPERSISTTRAITS_REACTIONFREQUENCYTRAITSARRAY_DTOR); the unit of 0x00677810, which defines the array destructor out of line as
++//   retail's .cpp does, emits it as a pick-any COMDAT whose bytes equal retail's here; it is included below with no code of its own.
++#include "../src/compiled/00/67/CReactionFrequencyTraitsArray_CReactionFrequencyTraitsArray_00677810.cpp"

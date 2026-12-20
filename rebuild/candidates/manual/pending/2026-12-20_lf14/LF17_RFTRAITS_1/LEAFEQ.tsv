@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+00677810	??1CReactionFrequencyTraitsArray@@QAE@XZ	??1CReactionFrequencyTraitsArray@@QAE@XZ
+0067a520	??1CReactionFrequencyTraitsArray@@QAE@XZ	??1?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAE@XZ
+0067b820	??$Transfer@VCReactionFrequencyTraitsArray@@@CPersistContext@@QAEXAAVCReactionFrequencyTraitsArray@@@Z	??$Transfer@VCReactionFrequencyTraitsArray@@@CPersistContext@@QAEXAAVCReactionFrequencyTraitsArray@@@Z	??1CReactionFrequencyTraitsArray@@QAE@XZ	??1?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAE@XZ

@@ -1,0 +1,4 @@
+old	new	address	note
+??1CReactionFrequencyTraitsArray@@QAE@XZ	??1CReactionFrequencyTraitsArray@@QAE@XZ	00677810	the self (respell_batch)
+??1CReactionFrequencyTraitsArray@@QAE@XZ	??1?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAE@XZ	0067a520	the self (respell_batch)
+??1CReactionFrequencyTraitsArray@@QAE@XZ	??1?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAE@XZ	0067b820	the call / reference to 0x0067A520 (respell_batch)
