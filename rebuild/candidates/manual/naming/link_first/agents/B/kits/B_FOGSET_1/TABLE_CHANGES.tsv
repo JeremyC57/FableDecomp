@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?SetFogColour@CShaderRenderManager@@QAEXPBVCRGBFloatColour@@@Z	009886c0	00b47630	respell_batch B_FOGSET_1: every binder of this spelling is respelt (00b47630)
+delete	?SetFogTransform@CShaderRenderManager@@QAEXPBVC4DVector@@@Z	00988600	00b47630	respell_batch B_FOGSET_1: every binder of this spelling is respelt (00b47630)
+add	?SetFogTransform@CShaderRenderManager@@QAEXABVC4DVector@@@Z	00988600	00988600	respell_batch B_FOGSET_1: the PDB spelling, bound by 00988600
+add	?SetFogColour@CShaderRenderManager@@QAEXABVCRGBFloatColour@@@Z	009886c0	009886c0	respell_batch B_FOGSET_1: the PDB spelling, bound by 009886c0

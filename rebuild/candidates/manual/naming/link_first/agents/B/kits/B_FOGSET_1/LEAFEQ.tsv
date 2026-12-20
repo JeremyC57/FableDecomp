@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+00b47630	?SetupDefaultFogStates@CEngineLightingManager@@QAEXXZ	?SetupDefaultFogStates@CEngineLightingManager@@QAEXXZ	?SetFogTransform@CShaderRenderManager@@QAEXPBVC4DVector@@@Z	?SetFogTransform@CShaderRenderManager@@QAEXABVC4DVector@@@Z
+00b47630	?SetupDefaultFogStates@CEngineLightingManager@@QAEXXZ	?SetupDefaultFogStates@CEngineLightingManager@@QAEXXZ	?SetFogColour@CShaderRenderManager@@QAEXPBVCRGBFloatColour@@@Z	?SetFogColour@CShaderRenderManager@@QAEXABVCRGBFloatColour@@@Z
