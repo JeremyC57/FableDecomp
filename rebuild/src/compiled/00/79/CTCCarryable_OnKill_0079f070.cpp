@@ -1,37 +1,16 @@
-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
-// Leaf: OnKill
-// __fastcall, void, modeled as __fastcall(this in ecx).
-//
-// Retail idiom:
-//   esi = this
-//   if (this->m4 != 0) {
-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
-//       this->m0->f4 = 0;
-//       this->m0->fc = this->m0;
-//       this->m4 = 0;
-//   }
+// std::_Rb_tree<...>::clear() of the set<CThing*> tree -- STLport 4.6 _tree.h clear(): when the tree holds nodes, _M_erase 0x0079EEC0 on the root
+//   (header->parent), then the header's left / parent / right reset (re-read per store) and the count zeroed
+// Leaf: ?clear@?$_Rb_tree@PAVCThing@@PAV1@U?$_Identity@PAVCThing@@@std@@U?$less@PAVCThing@@@3@V?$allocator@PAVCThing@@@3@@std@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0079F070, 51 bytes, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
+// Identity (CX1 CX1_RTREECLEAR_1, B_RTREECLEAR_2 form): the tree type is the proven callee's: 0x0079EEC0 is STLport _M_erase of set<CThing*>
+//   (landed LF16_RTREECALLEE_1). This is the only out-of-line clear body over that callee in Fable.exe (exe call xrefs of 0x0079EEC0:
+//   the tree's ~_Rb_tree / container destructors, 0x0079E990 (~CTCPhysicalShieldSpell), and this row), so it is the tree's own clear (landed precedent 0x004CFF70 /
+//   0x004E7720; batch-3 ruling: a lone clear body over a proven callee needs no pair order). Descriptive (one-source:callee-tree; STLport
+//   4.6 spelling, no PDB name set holds STL instance names).
+// Was the stand-in ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z (a __fastcall free function on a local model calling ?Detach_0079eec0@CTCCarryable),
+//   a group-1 collision with the other bodies of this shape.
+#define FABLE_RETAIL_STLP_MAP
+#include "stlport/fable_map.h"
+class CThing;
 
-struct CTCCarryableNode {
-    void*        f0;   /* +0x0 */
-    unsigned int f4;   /* +0x4 */
-    void*        f8;   /* +0x8 */
-    void*        fc;   /* +0xc */
-};
-
-class CTCCarryable { public:
-    CTCCarryableNode* m0;   /* +0x0 */
-    unsigned int      ParentThing;   /* +0x4 */
-    void Detach_0079eec0(unsigned int a);   /* masked __fastcall callee */
-};
-
-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
-{
-    if (self->ParentThing != 0) {
-        self->Detach_0079eec0(self->m0->f4);
-        self->m0->f8 = self->m0;
-        self->m0->f4 = 0;
-        self->m0->fc = self->m0;
-        self->ParentThing = 0;
-    }
-}
+template void std::_Rb_tree<CThing*, CThing*, std::_Identity<CThing*>, std::less<CThing*>, std::allocator<CThing*> >::clear();

@@ -1,0 +1,8 @@
+00566ba0	??$_Destroy@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@M@std@@@std@@YAXPAU?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@M@0@@Z	listed: unbooked, unreached
+00566ba0	?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@M@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@M@std@@@2@I@Z	listed: unbooked, unreached
+00720130	??$_Destroy@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@0@@Z	listed: unbooked, unreached
+00720130	??1?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00720130	??_G?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@QAEPAXI@Z	listed: unbooked, unreached
+00720130	?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@2@I@Z	listed: unbooked, unreached
+0079f070	??$_Destroy@PAVCThing@@@std@@YAXPAPAVCThing@@@Z	listed: unbooked, unreached
+0079f070	?deallocate@?$allocator@U?$_Rb_tree_node@PAVCThing@@@std@@@std@@QAEXPAU?$_Rb_tree_node@PAVCThing@@@2@I@Z	listed: unbooked, unreached
