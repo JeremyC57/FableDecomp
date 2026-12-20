@@ -1,0 +1,4 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/9f/CSurface_GetDimensions_009f2f90.cpp	64f2e9651d16cd768296d6da33b773e26e3ed44f	26	stage/rebuild/src/compiled/00/9f/CSurface_GetDimensions_009f2f90.cpp	replace	44c8f7b9016dbbbea3575db114d47d3caf02e101
+rebuild/src/compiled/00/9f/CSurface_CopyToMemoryAutoUnswizzle_009f3520.cpp	72087279c4479dd51f5d6934e1fc0cda17353736	51	stage/rebuild/src/compiled/00/9f/CSurface_CopyToMemoryAutoUnswizzle_009f3520.cpp	replace	19408e6d6801f38454e9e31f93e00fd57b7cb9de
+rebuild/include/engine/CSurface.h	73bf08d6f9bf28bdd4906dfc7d2be61ebe62b474	282	stage/rebuild/include/engine/CSurface.h	replace	7fc3cb3f514caa1c84653d7ce58d4aef5cc1f074
