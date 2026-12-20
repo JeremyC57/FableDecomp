@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?GetNoDecals@CParticleEmitter@@QAEJXZ	00aedcd0	00b0c8a0	respell_batch B_PEMITTER_1: every binder of this spelling is respelt (00aedcd0,00b0c8a0)
+delete	?GetNoParticles@CParticleEmitter@@QAEJXZ	00aedca0	00b0c830	respell_batch B_PEMITTER_1: every binder of this spelling is respelt (00aedca0,00b0c830)

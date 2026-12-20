@@ -1,0 +1,5 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00aedca0	B2	self	self	hand_port	?GetNoParticles@CParticleEmitter@NParticleEngine@@QBEJXZ	00aedca0	
+00aedcd0	B2	self	self	hand_port	?GetNoDecals@CParticleEmitter@NParticleEngine@@QBEJXZ	00aedcd0	
+00aedca0	B2	binder	binder	hand_port	?GetNoParticles@CParticleEmitter@NParticleEngine@@QBEJXZ	00b0c830	
+00aedcd0	B2	binder	binder	hand_port	?GetNoDecals@CParticleEmitter@NParticleEngine@@QBEJXZ	00b0c8a0	

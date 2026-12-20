@@ -1,0 +1,5 @@
+address	leaf
+00aedca0	?GetNoParticles@CParticleEmitter@NParticleEngine@@QBEJXZ
+00aedcd0	?GetNoDecals@CParticleEmitter@NParticleEngine@@QBEJXZ
+00b0c830	?GetParticleCount@CPSCUpdateNormal@NParticleEngine@@UAEJXZ
+00b0c8a0	?GetDecalCount@CPSCUpdateNormal@NParticleEngine@@UAEJXZ

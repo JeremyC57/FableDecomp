@@ -1,0 +1,5 @@
+symbol	reason
+?GetNoDecals@CParticleEmitter@@QAEJXZ	respell_batch: the text census greps `CParticleEmitter::GetNoDecals`, which also matches 1 other landed rows and 3 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00AEDCD0
+?GetNoParticles@CParticleEmitter@@QAEJXZ	respell_batch: the text census greps `CParticleEmitter::GetNoParticles`, which also matches 2 other landed rows and 3 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00AEDCA0
+?GetNoParticles@CParticleEmitter@@QAEJXZ	respell_batch: the text census greps `CParticleEmitter::GetNoParticles`, which also matches 2 other landed rows and 3 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00AEDCA0
+?GetNoDecals@CParticleEmitter@@QAEJXZ	respell_batch: the text census greps `CParticleEmitter::GetNoDecals`, which also matches 1 other landed rows and 3 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00AEDCD0
