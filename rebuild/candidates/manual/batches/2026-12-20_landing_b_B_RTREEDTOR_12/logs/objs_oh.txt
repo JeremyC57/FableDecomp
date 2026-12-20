@@ -1,0 +1,1 @@
+$S/land_b_B_RTREEDTOR_12/own_head/00ad6810.obj $S/land_b_B_RTREEDTOR_12/own_head/00ad7300.obj

@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00ad6810   WARN STANDIN_LEAF ??1?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@QAE@XZ (catalog CRetailTree_erase00ad5240::~CRetailTree_erase00ad5240; names another function)
+00ad6810   RELOCATION_MATCH PASS   ~CRetailTree_erase00ad5240
+00ad7300   WARN STANDIN_LEAF ??1?$map@KVCContractionReference@QuadricOptimiserInternals@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@4@@std@@QAE@XZ (catalog CRetailTree_erase00ad5240::~CRetailTree_erase00ad5240; names another function)
+00ad7300   RELOCATION_MATCH PASS   ~CRetailTree_erase00ad5240
+
+WINS: 2
+  00ad6810 RELOCATION_MATCH CRetailTree_erase00ad5240::??1?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@QAE@XZ
+  00ad7300 RELOCATION_MATCH CRetailTree_erase00ad5240::??1?$map@KVCContractionReference@QuadricOptimiserInternals@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@4@@std@@QAE@XZ

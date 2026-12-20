@@ -1,33 +1,18 @@
-// CRetailTree_erase00ad5240::~CRetailTree_erase00ad5240() -- std::map/set destructor: erase all nodes through 0x00AD5240, reset the head, free it
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AD6810, oracle length 66 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
-// Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
-// erase @ 0x00AD5240 (a __fastcall member taking the root, head->parent) frees them, then the
-// head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
-// distinguishes the instantiations, so the class is named by it. One of 119 bodies.
-extern "C" void __cdecl free(void* block);
+// std::_Rb_tree<...>::~_Rb_tree() of the map<unsigned long, QuadricOptimiserInternals::CContractionReference> tree -- STLport 4.6 _tree.h destructor: clear() inline (when the tree holds nodes,
+//   _M_erase 0x00AD5240 on the root, then the header's left / parent / right reset and the count zeroed), then the inline _Rb_tree_base destructor
+//   frees the header node (free 0x00BFEA14)
+// Leaf: ??1?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AD6810, 66-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
+// Identity (B1, B_RTREEDTOR_12, ruling R-B1-2): the tree type is the proven callee's: 0x00AD5240 is STLport _M_erase of map<unsigned long, QuadricOptimiserInternals::CContractionReference> (QuadricOptimiserInternals::COptimisedVertex::PairContractions, Ego_r.pdb; see that
+//   row). Retail holds two byte-identical bodies over that callee, 0x00AD6810 and 0x00AD7300 (no identical-code folding): the tree's destructor and the
+//   container's (which holds the tree as its member _M_t and inlines this whole body).
+// Order (R-B1-2 step 2): (a) the PDB name sets hold no STL instance names; (b) $MAP has no name at either address; (c) retail neighbours decide:
+//   0x00AD7300 directly follows map::map() 0x00AD72C0 (agree_pdb): VC7.1 emitted the container's constructor and destructor together
+//   (likewise 0x009AC1C0 / 0x009AC200, 0x00B442E0 / 0x00B44320); this body sits among other containers' members (0x00AD66E0 vector push_back, 0x00AD6740 a map operator[]), away from its container's constructor. Descriptive-by-library (descriptive_names.tsv line).
+// Was the stand-in ??1CRetailTree_erase00ad5240@@QAE@XZ over a local node model, shared with 0x00AD7300 (group-1 collision).
+#define FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION
+#define FABLE_RETAIL_STLP_MAP
+#include "engine/QuadricOptimiserTypes.h"
 
-struct CRetailTree_erase00ad5240 {
-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
-    node* head;
-    unsigned long size;
-    void Erase(node* root);                // 0x00AD5240
-    ~CRetailTree_erase00ad5240();
-};
+template std::_Rb_tree<unsigned long, std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>, std::_Select1st<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference> >, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference> > >::~_Rb_tree();
 
-CRetailTree_erase00ad5240::~CRetailTree_erase00ad5240()
-{
-    if (size) {
-        Erase(head->parent);
-        head->left = head;
-        head->parent = 0;
-        head->right = head;
-        size = 0;
-    }
-    if (head)
-        free(head);
-}

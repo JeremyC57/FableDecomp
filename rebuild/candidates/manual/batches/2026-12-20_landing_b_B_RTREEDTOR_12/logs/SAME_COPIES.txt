@@ -1,0 +1,4 @@
+SAME	0x00AD6810 new self (pickany) v 0x00ACA450 (pickany): ??1?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CB [comdat_cmp IDENTICAL]
+SAME	0x00AD6810 new self (pickany) v 0x00AD72C0 (pickany): ??1?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CB [comdat_cmp IDENTICAL]
+SAME	0x00AD6810 new self (pickany) v 0x00AD7300 (pickany): ??1?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CB [comdat_cmp IDENTICAL]
+SAME	0x00AD7300 new self (pickany) v 0x00ACA450 (pickany): ??1?$map@KVCContractionReference@QuadricOptimiserInternals@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCContrac [comdat_cmp IDENTICAL]

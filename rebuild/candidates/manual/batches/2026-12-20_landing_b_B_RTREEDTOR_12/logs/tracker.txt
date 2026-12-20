@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00ad6810	standin	->	agree_descriptive	1	??1?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@QAE@XZ
+MOVE	00ad7300	standin	->	agree_descriptive	1	??1?$map@KVCContractionReference@QuadricOptimiserInternals@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@4@@std@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0
