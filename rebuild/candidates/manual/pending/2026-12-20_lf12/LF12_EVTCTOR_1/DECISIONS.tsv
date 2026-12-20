@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+00811ec0	??_GCEventKilledCreature@NEntityEvents@@UAEPAXI@Z	pdb	FableWin.pdb ??_GCEventKilledCreature@NEntityEvents@@UAEPAXI@Z 0x025A9800 (debug\tc_entity_events.obj) + Ego_d ??_E; slot 0 of the CEventKilledCreature vftable 0x012723A8 (rtti-vtables-full.tsv; symbol map CONFLICT vt=)	A
+00811ef0	??_GCEventPerformedSpecialAbility@NEntityEvents@@UAEPAXI@Z	pdb	Ego_d ??_GCEventPerformedSpecialAbility@NEntityEvents@@UAEPAXI@Z + FableWin.pdb ??_E 0x025A9A50 (debug\tc_entity_events.obj); slot 0 of the CEventPerformedSpecialAbility vftable 0x012723C0 (rtti-vtables-full.tsv; symbol map CONFLICT vt=)	A

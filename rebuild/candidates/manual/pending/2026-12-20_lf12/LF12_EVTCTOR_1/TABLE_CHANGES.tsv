@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	??_GCEventKilledCreature@NEntityEvents@@UAEPAXI@Z	00811ec0	00811ec0	respell_batch LF12_EVTCTOR_1: the PDB spelling, bound by 00811ec0
+add	??_GCEventPerformedSpecialAbility@NEntityEvents@@UAEPAXI@Z	00811ef0	00811ef0	respell_batch LF12_EVTCTOR_1: the PDB spelling, bound by 00811ef0
