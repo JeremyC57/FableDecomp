@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00cb1900	split_unknown	->	agree_std	1	?RemoveHeadI@CBaseList@@IAEPAXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

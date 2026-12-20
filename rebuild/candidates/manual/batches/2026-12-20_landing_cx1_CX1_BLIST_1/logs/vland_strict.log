@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00cb1030   WARN VENDOR_PROOF_MISMATCH tree dxsdk/dxsdk-sum2004 of strmbase-dxsdk-sum2004 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00cb1030   RELOCATION_MATCH PASS   GetThreadMsg
+00cb1900   WARN VENDOR_PROOF_MISMATCH tree dxsdk/dxsdk-sum2004 of strmbase-dxsdk-sum2004 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00cb1900   RELOCATION_MATCH PASS   RemoveHeadI
+012173c0   RELOCATION_MATCH PASS   Unwind@012173c0
+
+WINS: 3
+  00cb1030 RELOCATION_MATCH CReactionManager::?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z
+  00cb1900 RELOCATION_MATCH CPersistTraits<CReactionFrequencyTraitsArray>::?RemoveHeadI@CBaseList@@IAEPAXXZ
+  012173c0 RELOCATION_MATCH _global::Unwind@012173c0

@@ -5331,7 +5331,6 @@ __imp__InterlockedExchange@8	0143ff00	00cb0d20
 ??1CNodeList_00cb0f10@@QAE@XZ	00cb1890	00cb0f10
 ?Clear@CNodeList_00cb0f10@@QAEXXZ	00cb1340	00cb0f10
 ?Remove@CNodeList_00cb0f10@@QAEPAUCNode_00cb0f10@@PAPAU2@@Z	00cb1380	00cb0f10
-?Pop@CReactionQueue_00cb1030@@QAEPAUSReaction_00cb1030@@XZ	00cb1900	00cb1030
 __imp__CoTaskMemFree@4	01440630	00cb1cc0
 ?CopyMediaType@@YGJPAUAM_MEDIA_TYPE@@PBU1@@Z	00cb1bd0	00cb1e50
 ?g_IMECursorBytes@@3KA	0143e894	00cb27f0
@@ -43568,7 +43567,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?ParseEnum@CSymbolMap@@IAE_NAAVCStringParser@@@Z	009e55a0	009e5ad0
 ?ParseResponseLine@LHHttp2@LHNetworkLib@@QAEJPAUCHttpResponse@2@@Z	00840b60	0055fb80
 ?PeekGuiDef@@YIPAUCGuiDef@@XZ	00438570	0065196c
-?PersistTraitsHelper_00cb13f0@@YGXPAX@Z	00cb13f0	00cb1900
 ?PhaseOne@CQ_SecretPassageScript@NScript@@QAEXXZ	00df06a0	00deff60
 ?PhaseOne@CV_KnotholeGladeGatesScript@NScript@@QAEXXZ	00ea1630	00ea1090
 ?PlayCutscene@CQ_SummoningTheShipScript@NScript@@QAEXVCCharString@@@Z	00df3e50	00df36e0
@@ -46271,3 +46269,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ?DeleteData@?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@SIXPAX@Z	0085b090	0085b090
 ??1CCodaSource@@UAE@XZ	00c3cf40	00c3d0d0
 ??1CBaseInputPin@@UAE@XZ	00ca8940	00ca8940
+?RemoveHeadI@CBaseList@@IAEPAXXZ	00cb1900	00cb1030
+?RemoveI@CBaseList@@IAEPAXPAU__POSITION@@@Z	00cb13f0	00cb13f0

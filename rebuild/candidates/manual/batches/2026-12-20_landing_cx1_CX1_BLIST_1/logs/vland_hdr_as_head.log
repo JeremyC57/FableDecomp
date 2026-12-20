@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00cb13f0   WARN VENDOR_PROOF_MISMATCH tree dxsdk/dxsdk-sum2004 of strmbase-dxsdk-sum2004 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00cb13f0   RELOCATION_MATCH PASS   RemoveI
+
+WINS: 1
+  00cb13f0 RELOCATION_MATCH CBaseList::?RemoveI@CBaseList@@IAEPAXPAU__POSITION@@@Z

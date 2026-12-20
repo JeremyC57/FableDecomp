@@ -1,0 +1,6 @@
+?AddToCache@CNodeCache@CBaseList@@QAEXPAVCNode@2@@Z
+?GetData@CNode@CBaseList@@QBEPAXXZ
+?Next@CNode@CBaseList@@QBEPAV12@XZ
+?Prev@CNode@CBaseList@@QBEPAV12@XZ
+?SetNext@CNode@CBaseList@@QAEXPAV12@@Z
+?SetPrev@CNode@CBaseList@@QAEXPAV12@@Z

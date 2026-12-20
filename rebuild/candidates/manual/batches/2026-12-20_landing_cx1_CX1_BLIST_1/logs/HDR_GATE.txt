@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/cb/CPersistTraitsCReactionFrequencyTraitsArray_CPersistTraitsCReactionFrequencyTraitsArray_00cb1900_test.cpp: new local class ListProbe (no shared header)

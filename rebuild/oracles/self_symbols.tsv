@@ -24185,7 +24185,7 @@ address	symbol	status	leaf_given
 00cb14d0	?AddHeadI@CBaseList@@QAEPAU__POSITION@@PAX@Z	RELOCATION_MATCH	?AddHeadI@CBaseList@@
 00cb1540	?AddTail@CBaseList@@QAEHPAV1@@Z	RELOCATION_MATCH	?AddTail@CBaseList@@
 00cb16a0	?AddBeforeI@CBaseList@@QAEPAU__POSITION@@PAU2@PAX@Z	RELOCATION_MATCH	?AddBeforeI@CBaseList@@
-00cb1900	?dtor_CPersistTraits_CReactionFrequencyTraitsArray_@@YIXPAUCPersistTraits_CReactionFrequencyTraitsArray_@@@Z	RELOCATION_MATCH	??1?$CPersistTraits@
+00cb1900	?RemoveHeadI@CBaseList@@IAEPAXXZ	RELOCATION_MATCH	?RemoveHeadI@CBaseList@@IAEPAXXZ
 00cb1920	?IsValid@CMediaType@@QBEHXZ	RELOCATION_MATCH	?IsValid@CMediaType@@
 00cb19c0	?ResetFormatBuffer@CMediaType@@QAEXXZ	RELOCATION_MATCH	ResetFormatBuffer
 00cb19e0	?AllocFormatBuffer@CMediaType@@QAEPAEK@Z	RELOCATION_MATCH	?AllocFormatBuffer@CMediaType@@
@@ -31652,3 +31652,4 @@ address	symbol	status	leaf_given
 006d4aa0	?Resize@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXJ@Z	RELOCATION_MATCH	?Resize@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXJ@Z
 00704430	??0?$CCountedPointer@VCScriptThing@@@@QAE@ABV0@@Z	RELOCATION_MATCH	??0?$CCountedPointer@VCScriptThing@@@@QAE@ABV0@@Z
 00702280	?IsCore@CTCQuestCard@@QBE_NXZ	RELOCATION_MATCH	?IsCore@CTCQuestCard@@QBE_NXZ
+00cb13f0	?RemoveI@CBaseList@@IAEPAXPAU__POSITION@@@Z	RELOCATION_MATCH	?RemoveI@CBaseList@@IAEPAXPAU__POSITION@@@Z
