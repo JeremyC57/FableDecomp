@@ -1,0 +1,2 @@
+symbol	reason
+??0CRightHandedSet@@QAE@ABV0@@Z	respell_batch: the text census greps `CRightHandedSet::CRightHandedSet`, which also matches 12 other landed rows and 10 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0049CF80

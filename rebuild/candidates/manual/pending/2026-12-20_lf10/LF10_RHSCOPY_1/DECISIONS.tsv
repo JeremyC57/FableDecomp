@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+0049cf80	??0CRightHandedSet@@QAE@ABV0@@Z	pdb	Ego_r.pdb / FableWin.pdb ??0CRightHandedSet@@QAE@ABV0@@Z (FableWin 0x018C4620); the proven copy-constructor address (chunk c675: CTCInventoryItem::GetRHSetFromOrientation 0x005D8EF0 and the landed callers bind it); self unchanged	A
