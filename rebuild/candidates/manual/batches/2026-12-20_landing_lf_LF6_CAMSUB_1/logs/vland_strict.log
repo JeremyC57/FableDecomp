@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0084fbf0   MATCH            PASS   Reset
+0084fd10   MATCH            PASS   GetType
+
+WINS: 2
+  0084fbf0 MATCH _gapscan::?Reset@CSubComponentBase@NCameraModes@@UAEXXZ
+  0084fd10 MATCH _gapscan::?GetType@CPhysicsTargetModelGoTo@NCameraModes@@UBE?AW4ESubComponentType@2@XZ

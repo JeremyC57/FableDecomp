@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	0084fbf0	standin	->	agree_pdb	1	?Reset@CSubComponentBase@NCameraModes@@UAEXXZ
+MOVE	0084fd10	standin	->	agree_pdb	1	?GetType@CPhysicsTargetModelGoTo@NCameraModes@@UBE?AW4ESubComponentType@2@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

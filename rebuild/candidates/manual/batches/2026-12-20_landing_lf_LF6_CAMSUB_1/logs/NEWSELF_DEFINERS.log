@@ -1,0 +1,5 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 153 landed candidate objects
+orphan check: symbol cache 153 hits, 0 compiled ($S/orphan_cache)
+  ?GetType@CPhysicsTargetModelGoTo@NCameraModes@@UBE?AW4ESubComponentType@2@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?Reset@CSubComponentBase@NCameraModes@@UAEXXZ: 3 landed objects define or reference it, 3 not cleared

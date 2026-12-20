@@ -12383,9 +12383,9 @@ address	symbol	status	leaf_given
 0084f3b0	??0list_T_0x10_0084f3b0@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x10_0084f3b0@std@@
 0084f4d0	??0C3DFrustrum@?A0x431e9ded@@QAE@ABVC3DVector@@0@Z	MATCH	??0C3DFrustrum@
 0084fab0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@
-0084fbf0	?Hook@T@@QAEXXZ	MATCH	vfunc_1
+0084fbf0	?Reset@CSubComponentBase@NCameraModes@@UAEXXZ	MATCH	?Reset@CSubComponentBase@NCameraModes@@UAEXXZ
 0084fc20	??_GCSubComponentBase@NCameraModes@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
-0084fd10	?Get@T@@QAEHXZ	MATCH	vfunc_2
+0084fd10	?GetType@CPhysicsTargetModelGoTo@NCameraModes@@UBE?AW4ESubComponentType@2@XZ	MATCH	?GetType@CPhysicsTargetModelGoTo@NCameraModes@@UBE?AW4ESubComponentType@2@XZ
 008501e0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	RELOCATION_MATCH	SortTreeRecursively
 00850280	?clear@?$list@U?$pair@JU?$list@J@std@@@std@@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$list@U?$pair@JV?$list@J
 008502f0	??1list_T_008502f0@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_008502f0@std@@

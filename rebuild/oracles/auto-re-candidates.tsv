@@ -15831,8 +15831,8 @@ address	name	length	bytes
 0084b800	NCreatureMode::CModeSleepBed::GetType	6	b80d000000c3
 0084b810	NCreatureMode::CModeSleepBed::GetAnimFilter	4	8d411cc3
 0084d090	NCameraModes::CBase::PreparePrimitivesForRendering	3	c20400
-0084fbf0	NCameraModes::CSubComponentBase::vfunc_1	1	c3
-0084fd10	NCameraModes::CPhysicsTargetModelGoTo::vfunc_2	6	b801000000c3
+0084fbf0	NCameraModes::CSubComponentBase::Reset	1	c3
+0084fd10	NCameraModes::CPhysicsTargetModelGoTo::GetType	6	b801000000c3
 00854360	NCameraModes::CScriptModuleFOVZoom::IsShortenOnOcclusion	7	8a8180000000c3
 00854370	NCameraModes::CScriptModuleFOVZoom::ResetCameraOnEnd	7	8a8181000000c3
 008544f0	NCameraModes::CScriptModuleOpenChest::IsShortenOnOcclusion	3	b001c3

@@ -46238,3 +46238,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ?SetAllStateGroupsEnabled@CAIBrain@@QAEX_N@Z	0088b8c0	008302e0
 ?DeleteData@?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@SIXPAX@Z	00834970	00834970
 ?Reset@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXPAVCPhysicalPrimitiveBase@NHitLocations@@@Z	0067fc10	0067f810
+?Reset@CSubComponentBase@NCameraModes@@UAEXXZ	0084fbf0	0084fbf0
+?GetType@CPhysicsTargetModelGoTo@NCameraModes@@UBE?AW4ESubComponentType@2@XZ	0084fd10	0084fd10
