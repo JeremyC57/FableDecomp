@@ -1,0 +1,182 @@
+diff --git a/rebuild/src/compiled/00/9b/CRetailTreeerase009b40f0_CRetailTreeerase009b40f0_009b6010.cpp b/rebuild/src/compiled/00/9b/CRetailTreeerase009b40f0_CRetailTreeerase009b40f0_009b6010.cpp
+index 8b96c72d7b..055aeeb078 100644
+--- a/rebuild/src/compiled/00/9b/CRetailTreeerase009b40f0_CRetailTreeerase009b40f0_009b6010.cpp
++++ b/rebuild/src/compiled/00/9b/CRetailTreeerase009b40f0_CRetailTreeerase009b40f0_009b6010.cpp
+@@ -1,33 +1,21 @@
+-// CRetailTree_erase009b40f0::~CRetailTree_erase009b40f0() -- std::map/set destructor: erase all nodes through 0x009B40F0, reset the head, free it
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009B6010, oracle length 66 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
+-// Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
+-// erase @ 0x009B40F0 (a __fastcall member taking the root, head->parent) frees them, then the
+-// head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
+-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
+-// distinguishes the instantiations, so the class is named by it. One of 108 bodies.
+-extern "C" void __cdecl free(void* block);
++// std::_Rb_tree<...>::~_Rb_tree() of the map<unsigned long, CDefPointer<CDefClassBase> > tree -- STLport 4.6 _tree.h destructor: clear() inline (when the tree holds nodes,
++//   _M_erase 0x009B40F0 on the root, then the header's left / parent / right reset and the count zeroed), then the inline _Rb_tree_base destructor
++//   frees the header node (free 0x00BFEA14)
++// Leaf: ??1?$_Rb_tree@KU?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@2@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009B6010, 66-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
++// Identity (B1, B_RTREEDTOR_17, ruling R-B1-2): the tree type is the proven callee's: 0x009B40F0 is STLport _M_erase of map<unsigned long, CDefPointer<CDefClassBase> > (CDefinitionManager::RecompiledDefs, Ego_r.pdb; see that
++//   row). Retail holds two byte-identical bodies over that callee, 0x009B6010 and 0x009B6F80 (no identical-code folding): the tree's destructor and the
++//   container's (which holds the tree as its member _M_t and inlines this whole body).
++// Order (R-B1-2 step 2): (a) PDB name sets: FableWin.pdb (a Dinkumware build) holds the ~map spelling (the same mangled name as STLport's container destructor) but no ??1?$_Rb_tree, and its addresses do not order retail's; (b) $MAP has no name at either address; (c) retail neighbours decide:
++//   0x009B6F80 directly follows map::map() 0x009B6F40 (agree_pdb): VC7.1 emitted the container's constructor and destructor together
++//   (likewise 0x009AC1C0 / 0x009AC200, 0x00B442E0 / 0x00B44320); this body sits in the CDefinitionManager TU's run of container helpers (after CArray<pair<unsigned long, unsigned long> >::DeallocateMemory 0x009B5FB0, before a vector _M_insert_overflow 0x009B60D0), not next to the map constructor. Descriptive-by-library (descriptive_names.tsv line).
++// Was the stand-in ??1CRetailTree_erase009b40f0@@QAE@XZ over a local node model, shared with 0x009B6F80 (group-1 collision).
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_STLP_MAP
++#include "engine/CDefPointer.h"
++#include "engine/CDefClassBase.h"
++#include "stlport/fable_map.h"
+ 
+-struct CRetailTree_erase009b40f0 {
+-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* head;
+-    unsigned long size;
+-    void Erase(node* root);                // 0x009B40F0
+-    ~CRetailTree_erase009b40f0();
+-};
++template std::_Rb_tree<unsigned long, std::pair<unsigned long const, CDefPointer<CDefClassBase> >, std::_Select1st<std::pair<unsigned long const, CDefPointer<CDefClassBase> > >, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CDefPointer<CDefClassBase> > > >::~_Rb_tree();
+ 
+-CRetailTree_erase009b40f0::~CRetailTree_erase009b40f0()
+-{
+-    if (size) {
+-        Erase(head->parent);
+-        head->left = head;
+-        head->parent = 0;
+-        head->right = head;
+-        size = 0;
+-    }
+-    if (head)
+-        free(head);
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/9b/CRetailTreeerase009b40f0_CRetailTreeerase009b40f0_009b6f80.cpp b/rebuild/src/compiled/00/9b/CRetailTreeerase009b40f0_CRetailTreeerase009b40f0_009b6f80.cpp
+index 6af03e55ac..4fa29e65d4 100644
+--- a/rebuild/src/compiled/00/9b/CRetailTreeerase009b40f0_CRetailTreeerase009b40f0_009b6f80.cpp
++++ b/rebuild/src/compiled/00/9b/CRetailTreeerase009b40f0_CRetailTreeerase009b40f0_009b6f80.cpp
+@@ -1,33 +1,26 @@
+-// CRetailTree_erase009b40f0::~CRetailTree_erase009b40f0() -- std::map/set destructor: erase all nodes through 0x009B40F0, reset the head, free it
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009B6F80, oracle length 66 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
+-// Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
+-// erase @ 0x009B40F0 (a __fastcall member taking the root, head->parent) frees them, then the
+-// head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
+-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
+-// distinguishes the instantiations, so the class is named by it. One of 108 bodies.
+-extern "C" void __cdecl free(void* block);
++// std::map<unsigned long, CDefPointer<CDefClassBase> >::~map() -- STLport 4.6 container destructor: the member tree's ~_Rb_tree inline (clear(): _M_erase 0x009B40F0 on the root
++//   when the tree holds nodes, header reset, count zeroed; then the header node freed, free 0x00BFEA14)
++// Leaf: ??1?$map@KV?$CDefPointer@VCDefClassBase@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@3@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009B6F80, 66-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
++// Identity (B1, B_RTREEDTOR_17, ruling R-B1-2): map<unsigned long, CDefPointer<CDefClassBase> > (CDefinitionManager::RecompiledDefs, Ego_r.pdb), whose tree's _M_erase is the proven callee 0x009B40F0. Byte-identical twin
++//   of 0x009B6010 (the tree destructor). Order: this body directly follows map::map() 0x009B6F40 (agree_pdb), the container's constructor (VC7.1 emits a container's constructor and
++//   destructor together); see 0x009B6010 for the checks (spelling in FableWin.pdb's name set: no descriptive line, A log 2643;
++//   the order doubt is on the twin's line).
++// Form: STLport's map has no user-declared destructor; the header's existing opt-in declares it and this row supplies the same empty body (the
++//   member tree's destructor does the work), explicitly instantiated so VC7.1 emits the out-of-line copy retail keeps.
++// Was the stand-in ??1CRetailTree_erase009b40f0@@QAE@XZ over a local node model, shared with 0x009B6010 (group-1 collision).
++#define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_STLP_MAP
++#include "engine/CDefPointer.h"
++#include "engine/CDefClassBase.h"
++#include "stlport/fable_map.h"
+ 
+-struct CRetailTree_erase009b40f0 {
+-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* head;
+-    unsigned long size;
+-    void Erase(node* root);                // 0x009B40F0
+-    ~CRetailTree_erase009b40f0();
+-};
+-
+-CRetailTree_erase009b40f0::~CRetailTree_erase009b40f0()
++template <class K, class V, class Compare, class A>
++std::map<K, V, Compare, A>::~map()
+ {
+-    if (size) {
+-        Erase(head->parent);
+-        head->left = head;
+-        head->parent = 0;
+-        head->right = head;
+-        size = 0;
+-    }
+-    if (head)
+-        free(head);
+-}
+\ No newline at end of file
++}
++
++template std::map<unsigned long, CDefPointer<CDefClassBase> >::~map();
++
+diff --git a/rebuild/src/compiled/00/9b/CTCCarryable_OnKill_009b4d20.cpp b/rebuild/src/compiled/00/9b/CTCCarryable_OnKill_009b4d20.cpp
+index 58540d68dd..4183940628 100644
+--- a/rebuild/src/compiled/00/9b/CTCCarryable_OnKill_009b4d20.cpp
++++ b/rebuild/src/compiled/00/9b/CTCCarryable_OnKill_009b4d20.cpp
+@@ -1,37 +1,19 @@
+-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
+-// Leaf: OnKill
+-// __fastcall, void, modeled as __fastcall(this in ecx).
+-//
+-// Retail idiom:
+-//   esi = this
+-//   if (this->m4 != 0) {
+-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
+-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
+-//       this->m0->f4 = 0;
+-//       this->m0->fc = this->m0;
+-//       this->m4 = 0;
+-//   }
++// std::_Rb_tree<...>::clear() of the map<unsigned long, CDefPointer<CDefClassBase> > tree -- STLport 4.6 _tree.h clear(): when the tree holds nodes,
++//   _M_erase 0x009B40F0 on the root, then the header's left / parent / right reset and the count zeroed
++// Leaf: ?clear@?$_Rb_tree@KU?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@2@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009B4D20, 51-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
++// Identity (B1b, B_RTREEDTOR_17): the tree type is the proven callee's (0x009B40F0, _M_erase of map<unsigned long, CDefPointer<CDefClassBase> >, CDefinitionManager::RecompiledDefs,
++//   Ego_r.pdb). This is the only out-of-line clear body over that callee in Fable.exe (~CDefinitionManager 0x009B02E0 inlines its own), so it is
++//   the tree's own clear, by the landed precedent (_Rb_tree::clear 0x004CFF70 / 0x004E7720; same reading as kit B_RTREECLEAR_2).
++//   Best-evidence name (descriptive_names.tsv line).
++// Form: FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY (existing opt-in, scaffolding for link determinism) makes the object's pick-any
++//   CDefPointer<CDefClassBase> Release / destructor copies the homes' 24-byte bodies (0x00485033 / 0x0048550C); the clear bytes do not change.
++// Was the stand-in free function CTCCarryable_OnKill over a local model (group-1 collision, 38 bodies on B_LIST).
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_STLP_MAP
++#include "engine/CDefPointer.h"
++#include "engine/CDefClassBase.h"
++#include "stlport/fable_map.h"
+ 
+-struct CTCCarryableNode {
+-    void*        f0;   /* +0x0 */
+-    unsigned int f4;   /* +0x4 */
+-    void*        f8;   /* +0x8 */
+-    void*        fc;   /* +0xc */
+-};
+-
+-class CTCCarryable { public:
+-    CTCCarryableNode* m0;   /* +0x0 */
+-    unsigned int      ParentThing;   /* +0x4 */
+-    void Detach_009b40f0(unsigned int a);   /* masked __fastcall callee */
+-};
+-
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->ParentThing != 0) {
+-        self->Detach_009b40f0(self->m0->f4);
+-        self->m0->f8 = self->m0;
+-        self->m0->f4 = 0;
+-        self->m0->fc = self->m0;
+-        self->ParentThing = 0;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<unsigned long, std::pair<unsigned long const, CDefPointer<CDefClassBase> >, std::_Select1st<std::pair<unsigned long const, CDefPointer<CDefClassBase> > >, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CDefPointer<CDefClassBase> > > >::clear();
