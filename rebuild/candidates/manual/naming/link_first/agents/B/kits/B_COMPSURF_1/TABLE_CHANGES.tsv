@@ -1,0 +1,13 @@
+action	symbol	target	witness	note
+delete	??$DestroySurfacePairs@U__false_type@@@@YIXPAUCSurfacePair@@0ABU__false_type@@@Z	00ba9fd0	00becba0	respell_batch B_COMPSURF_1: every binder of this spelling is respelt (00becba0)
+delete	??$SortSurfacePairs@UCKeyPairCompareLess@@@@YIXPAUCSurfacePair@@0UCKeyPairCompareLess@@@Z	00bef5c0	00becba0	respell_batch B_COMPSURF_1: every binder of this spelling is respelt (00becba0)
+delete	??$_M_insert_overflow@U__false_type@@@CCompositeSurfaceMap@@QAEXPAUCSurfacePair@@ABU1@ABU__false_type@@K_N@Z	00beef90	00becba0	respell_batch B_COMPSURF_1: every binder of this spelling is respelt (00becba0)
+delete	??4CSurfaceList@@QAEAAU0@ABU0@@Z	006cade0	00becba0	respell_batch B_COMPSURF_1: every binder of this spelling is respelt (00becba0)
+delete	?InitialiseCompositeSurface@CResourceBank@@QAEXPAVCCompositeSurfaceInfo@@@Z	00b2c460	00becba0	respell_batch B_COMPSURF_1: every binder of this spelling is respelt (00becba0)
+delete	?LowerBound@CCompositeSurfaceMap@@QAEPAUCSurfacePair@@ABJ@Z	00bed2a0	00becba0	respell_batch B_COMPSURF_1: every binder of this spelling is respelt (00becba0)
+delete	?g_pResourceBank_01436eac@@3PAVCResourceBank@@A	01436eac	00becba0	respell_batch B_COMPSURF_1: every binder of this spelling is respelt (00becba0)
+delete	?reserve@CCompositeSurfaceMap@@QAEXK@Z	00beeb80	00becba0	respell_batch B_COMPSURF_1: every binder of this spelling is respelt (00becba0)
+add	?AddSurface@CEngineSurfaceCompositionManager@@QAEXAAVCCompositeSurfaceInfo@@@Z	00b2c460	00b2c460	respell_batch B_COMPSURF_1: the PDB spelling, bound by 00b2c460
+add	?InitialiseCompositeSurfaces@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@@Z	00becba0	00becba0	respell_batch B_COMPSURF_1: the PDB spelling, bound by 00becba0
+add	?reserve@?$vector@U?$pair@JVCCompositeSurfaceInfo@@@std@@V?$allocator@U?$pair@JVCCompositeSurfaceInfo@@@std@@@2@@std@@QAEXI@Z	00beeb80	00becba0	respell_batch B_COMPSURF_1: the PDB spelling, bound by 00becba0
+add	??$sort@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@std@@YIXPAU?$pair@JVCCompositeSurfaceInfo@@@0@0V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@Z	00bef5c0	00becba0	respell_batch B_COMPSURF_1: the PDB spelling, bound by 00becba0
