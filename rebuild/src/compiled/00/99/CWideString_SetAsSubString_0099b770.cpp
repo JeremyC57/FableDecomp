@@ -7,45 +7,18 @@
 // block pointer (the member form emits a memory dec), then the member is re-read for `delete PStringData` (its inline ~basic_string frees the buffer) and zeroed;
 // then the landed CWideString(const wchar_t*) assignment tail (null/empty test, AllocStringData).
 // Layout: CWideStringData = STLport basic_string<wchar_t> {_M_start, _M_finish, _M_end_of_storage} + NoRefs +0xC.
-// Leaf: ?SetAsSubString@CWideString
-extern "C" void __cdecl free(void* block);              // 0x00BFEA14
-typedef unsigned short wchar16;          // wchar_t is not a built-in type under the retail flags
+// Leaf: ?SetAsSubString@CWideString@@QAEXPBGJ@Z
+// B2b (kit B_PROTACCESS_2): CWideString / CWideStringData are the shared fable_string.h models (FABLE_RETAIL_CWIDESTRING; the local-copy
+//   UnassignString is the header's FABLE_RETAIL_CWIDESTRING_SPRINTFDYNAMIC spelling; SetAsSubString is declared by
+//   FABLE_RETAIL_SUBTITLE_WRAP_BODY_PASS29). AllocStringData is the header's protected member (Ego_r / FableWin: IAE), so the call binds
+//   ?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z (0x0099B3C0).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CWIDESTRING_SPRINTFDYNAMIC
+#define FABLE_RETAIL_SUBTITLE_WRAP_BODY_PASS29
+#include "fable_string.h"
 
-struct CBasicStringW {                                  // STLport basic_string<wchar_t>, 12 bytes
-    wchar16* _M_start;                                  // +0x00
-    wchar16* _M_finish;                                 // +0x04
-    wchar16* _M_end_of_storage;                         // +0x08
-    ~CBasicStringW()
-    {
-        if (_M_start != 0)
-            free(_M_start);
-    }
-};
-class CWideStringData { public:                                // 16 bytes
-    CBasicStringW Data;                                 // +0x00
-    long          NoRefs;                               // +0x0c
-};
-
-class CWideString
-{
-public:
-    CWideStringData* PStringData;                       // +0x00
-    protected:
-    void UnassignString()                               // out-of-line copy 0x0099B4D0
-    {
-        CWideStringData* data = PStringData;
-        if (data != 0) {
-            if (--data->NoRefs <= 0)
-                delete PStringData;
-            PStringData = 0;
-        }
-    }
-    public:
-    CWideStringData* AllocStringData(const wchar16* text, long length);   // 0x0099B3C0
-    void SetAsSubString(const wchar16* text, long length);
-};
-
-void CWideString::SetAsSubString(const wchar16* text, long length)
+void CWideString::SetAsSubString(const wchar_t* text, long length)
 {
     UnassignString();
     if (text != 0 && *text != 0)

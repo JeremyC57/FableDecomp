@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0099b770   RELOCATION_MATCH PASS   SetAsSubString
+0099b940   RELOCATION_MATCH PASS   operator+=
+
+WINS: 2
+  0099b770 RELOCATION_MATCH CWideString::?SetAsSubString@CWideString@@QAEXPBGJ@Z
+  0099b940 RELOCATION_MATCH CWideString::??YCWideString@@QAEABV0@PBG@Z

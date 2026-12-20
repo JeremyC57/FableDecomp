@@ -1,0 +1,14 @@
+# leaf ?SetAsSubString@CWideString@@QAEXPBGJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@G@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@G@std@@QAEXPAGI@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAG@std@@YAXPAG0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAGGV?$allocator@G@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_deallocate_block@?$_String_base@GV?$allocator@G@std@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAGG@std@@YAXPAG00@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_String_base@GV?$allocator@G@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAG@std@@YAXPAG0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CWideStringData@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??_GCWideStringData@@QAEPAXI@Z
+EQ	EQ	0099b4d0	b	pickany	62	62	n	n	?UnassignString@CWideString@@IAEXXZ

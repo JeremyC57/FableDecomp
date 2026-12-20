@@ -1,0 +1,5 @@
+# leaf ?SetAsSubString@CWideString@@QAEXPBGJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CBasicStringW@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CWideStringData@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??_GCWideStringData@@QAEPAXI@Z
+EQ	EQ	0099b4d0	b	pickany	62	62	n	n	?UnassignString@CWideString@@IAEXXZ

@@ -42259,8 +42259,7 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?AdjustHeap_00a6b4f0@@YIXPAUSPair@@JJU1@USLess@@@Z	00a6b4f0	00a6b990
 ?AgentLists@CNavigatorExternalInterface@@2UCAgentLists_Retail@@A	013d2834	006ce670
 ?Align@CBankFileAsync@@QBEKK@Z	009cbb90	009d5970
-?AllocStringData@CWideString@@AAEPAVCWideStringData@@PBGJ@Z	0099b3c0	0099b940
-?AllocStringData@CWideString@@QAEPAVCWideStringData@@PBGJ@Z	0099b3c0	0099b770
+?AllocStringData@CWideString@@QAEPAVCWideStringData@@PBGJ@Z	0099b3c0	0099b9a0
 ?Allocate@?$CSmallVector@VCCharString@@$07@@IAEXK@Z	009d2160	009cfbc0
 ?Append@CString@@QAEXABV1@@Z	00c0dcf0	00c0dea0
 ?Append@CString@@QAEXJ@Z	00c0ddb0	00c0df00
