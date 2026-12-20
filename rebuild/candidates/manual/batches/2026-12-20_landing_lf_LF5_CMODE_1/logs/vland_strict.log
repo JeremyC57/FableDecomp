@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00741fd0   MATCH            PASS   vfunc_11
+008c36a0   MATCH            PASS   vfunc_11
+008c37b0   MATCH            PASS   vfunc_11
+008e3600   MATCH            PASS   vfunc_12
+
+WINS: 4
+  00741fd0 MATCH _gapscan::?IsRemoveOnDeactivate@CModeBriarRoseConcentrate@NCreatureMode@@UBE_NXZ
+  008c36a0 MATCH _gapscan::?IsRemoveOnDeactivate@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UBE_NXZ
+  008c37b0 MATCH _gapscan::?IsRemoveOnDeactivate@CModeBriarRoseTeleportIntangible@NCreatureMode@@UBE_NXZ
+  008e3600 MATCH NCreatureMode::CModeCarryingWeaponStand::?GetHoldingAnimIndex@CModeCarryingWeaponStand@NCreatureMode@@MBEJXZ

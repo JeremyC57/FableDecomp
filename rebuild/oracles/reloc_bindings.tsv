@@ -46133,3 +46133,7 @@ __real@40c90fdb	0128f608	00b4ac10
 ?IsContainingPartOfSphere@CContainmentVolume@@QBE_NABVC3DVector@@M@Z	00a754a0	00a2e730
 ?ForceMiniMapToBeNotCentered@CPlayerGui@@QAEXXZ	004378e0	004378e0
 ?ClearTargetingHighlight@CPlayerGui@@QAEXXZ	00437ff0	00437ff0
+?IsRemoveOnDeactivate@CModeBriarRoseConcentrate@NCreatureMode@@UBE_NXZ	00741fd0	00741fd0
+?IsRemoveOnDeactivate@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UBE_NXZ	008c36a0	008c36a0
+?IsRemoveOnDeactivate@CModeBriarRoseTeleportIntangible@NCreatureMode@@UBE_NXZ	008c37b0	008c37b0
+?GetHoldingAnimIndex@CModeCarryingWeaponStand@NCreatureMode@@MBEJXZ	008e3600	008e3600

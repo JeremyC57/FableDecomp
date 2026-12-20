@@ -1,0 +1,4 @@
+?GetHoldingAnimIndex@CModeCarryingWeaponStand@NCreatureMode@@MBEJXZ
+?IsRemoveOnDeactivate@CModeBriarRoseConcentrate@NCreatureMode@@UBE_NXZ
+?IsRemoveOnDeactivate@CModeBriarRoseTeleportIntangible@NCreatureMode@@UBE_NXZ
+?IsRemoveOnDeactivate@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UBE_NXZ

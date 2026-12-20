@@ -9687,7 +9687,7 @@ address	symbol	status	leaf_given
 00741db0	??0CModeIntangible@NCreatureMode@@QAE@AAVCThing@@PAVCCreatureActionBase@@@Z	RELOCATION_MATCH	??0CModeIntangible@NCreatureMode@@QAE@AAVCThing@@PAVCCreatureActionBase@@@Z
 00741eb0	?CModeIntangible_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00741ee0	??0CModeBriarRoseConcentrate@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeBriarRoseConcentrate
-00741fd0	?Get@T@@QAE_NXZ	MATCH	vfunc_11
+00741fd0	?IsRemoveOnDeactivate@CModeBriarRoseConcentrate@NCreatureMode@@UBE_NXZ	MATCH	?IsRemoveOnDeactivate@CModeBriarRoseConcentrate@NCreatureMode@@UBE_NXZ
 00741fe0	??0CModeStrafe@NCreatureMode@@QAE@AAVCThing@@_N@Z	RELOCATION_MATCH	??0CModeStrafe@NCreatureMode@@QAE@AAVCThing@@_N@Z
 007420c0	?CModeStrafe_scalar_deleting_destructor@@YIPAXPAVCModeStrafe@NCreatureMode@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 007420e0	??1CModeStrafe@NCreatureMode@@UAE@XZ	RELOCATION_MATCH	??1CModeStrafe
@@ -14365,10 +14365,10 @@ address	symbol	status	leaf_given
 008c3260	??0?$CCountedPointer@VCModeJackOfBladesFlash@NCreatureMode@@@@QAE@PAVCModeJackOfBladesFlash@NCreatureMode@@@Z	RELOCATION_MATCH	??0?$CCountedPointer@VCModeJackOfBladesFlash@NCreatureMode@@@@QAE@PAVCModeJackOfBladesFlash@NCreatureMode@@@Z
 008c34a0	??$remove_if@PAVC3DVector@@UCIsOutsideRadius@@@std@@YIPAVC3DVector@@PAV1@0UCIsOutsideRadius@@@Z	RELOCATION_MATCH	??$remove_if@
 008c35d0	??0CModeBriarRoseTeleportInvulnerable@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CModeBriarRoseTeleportInvulnerable@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z
-008c36a0	?Get@T@@QAE_NXZ	MATCH	vfunc_11
+008c36a0	?IsRemoveOnDeactivate@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UBE_NXZ	MATCH	?IsRemoveOnDeactivate@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UBE_NXZ
 008c36b0	?CModeBriarRoseTeleportInvulnerable_scalar_deleting_destructor@@YIPAXPAUCModeBriarRoseTeleportInvulnerable@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008c3700	??0CModeBriarRoseTeleportIntangible@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CModeBriarRoseTeleportIntangible@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z
-008c37b0	?Get@T@@QAE_NXZ	MATCH	vfunc_11
+008c37b0	?IsRemoveOnDeactivate@CModeBriarRoseTeleportIntangible@NCreatureMode@@UBE_NXZ	MATCH	?IsRemoveOnDeactivate@CModeBriarRoseTeleportIntangible@NCreatureMode@@UBE_NXZ
 008c39a0	??0CCreatureAction_BriarRoseShotFarOutof@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	RELOCATION_MATCH	??0CCreatureAction_BriarRoseShotFarOutof@
 008c3a30	?IsToFaceTarget@CCreatureAction_BriarRoseShotFarOutof@@UBE_NXZ	MATCH	IsToFaceTarget
 008c3a40	?IsToFaceTargetAtStart@CCreatureAction_BriarRoseShotFarOutof@@UBE_NXZ	MATCH	IsToFaceTargetAtStart
@@ -14903,7 +14903,7 @@ address	symbol	status	leaf_given
 008e34c0	??$__copy@PAVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@PAV123@H@std@@YIPAVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@PAV123@00ABUrandom_access_iterator_tag@0@PAH@Z	RELOCATION_MATCH	??$__copy@PAVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@PAV123@H@std@@YIPAVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@PAV123@00ABUrandom_access_iterator_tag@0@PAH@Z
 008e3570	?ScalarDeletingDestructor@CModeSitBase@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008e35f0	?IsAllowingPlayerSpecialMovementMoves@CModeCarryingWeaponStand@@QAE_NXZ	MATCH	IsAllowingPlayerSpecialMovementMoves
-008e3600	?Get@T@@QAEHXZ	MATCH	vfunc_12
+008e3600	?GetHoldingAnimIndex@CModeCarryingWeaponStand@NCreatureMode@@MBEJXZ	MATCH	?GetHoldingAnimIndex@CModeCarryingWeaponStand@NCreatureMode@@MBEJXZ
 008e3610	?CModeCarryingWeaponStand_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008e3660	?CModeCreatureIsProjectile_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008e36b0	?CModeRockTrollVulnerable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'

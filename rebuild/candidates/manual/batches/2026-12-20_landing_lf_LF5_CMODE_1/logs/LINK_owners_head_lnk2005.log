@@ -1,0 +1,2 @@
+008c36a0.obj : error LNK2005: "public: bool __thiscall T::Get(void)" (?Get@T@@QAE_NXZ) already defined in 00741fd0.obj
+008c37b0.obj : error LNK2005: "public: bool __thiscall T::Get(void)" (?Get@T@@QAE_NXZ) already defined in 00741fd0.obj

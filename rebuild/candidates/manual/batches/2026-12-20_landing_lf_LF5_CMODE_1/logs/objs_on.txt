@@ -1,0 +1,1 @@
+$S/land_lf_LF5_CMODE_1/lv/00/74/00741fd0/00741fd0.obj $S/land_lf_LF5_CMODE_1/lv/00/8c/008c36a0/008c36a0.obj $S/land_lf_LF5_CMODE_1/lv/00/8c/008c37b0/008c37b0.obj $S/land_lf_LF5_CMODE_1/lv/00/8e/008e3600/008e3600.obj

@@ -1,0 +1,7 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 16 landed candidate objects
+orphan check: symbol cache 16 hits, 0 compiled ($S/orphan_cache)
+  ?GetHoldingAnimIndex@CModeCarryingWeaponStand@NCreatureMode@@MBEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsRemoveOnDeactivate@CModeBriarRoseConcentrate@NCreatureMode@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsRemoveOnDeactivate@CModeBriarRoseTeleportIntangible@NCreatureMode@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsRemoveOnDeactivate@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
