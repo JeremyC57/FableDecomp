@@ -1,0 +1,81 @@
+17	R1 rtti dtor:right
+256	R12 pdb scope name (from the old spelling):right
+20	R12 pdb scope name (from the old spelling):wrong
+204	R5 pdb order:right
+1	R5 pdb order:wrong
+2035	kit self renames at HEAD
+1	map CONFLICT:right
+12	map CONFLICT:wrong
+2	map DESC:right
+11	map LIB:right
+8	map STD:right
+41	map cand_low:right
+33	map cand_low:wrong
+17	map cand_medium:right
+5	map cand_medium:wrong
+704	map proven:right
+28	map proven:wrong
+1395	new name in a PDB set
+640	new name in no PDB set
+326	superseded (HEAD self differs from the kit name)
+--- disagreements
+map cand_medium	0040e2d0	?clear@?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@QAEXXZ	??$__copy@PAVCActionInputControl@@PAV1@H@std@@YIPAVCActionInputControl@@PAV1@00ABUrandom_access_iterator_tag@0	Q2_T2_1
+map CONFLICT	0041e10d	?IsKeyHeld@CManager@NUISystem@@QAE_NW4EUsedKeys@12@@Z	?IsKeyPressed@CManager@NUISystem@@QAE_NW4EUsedKeys@12@@Z	LF18_KEYPRESSED_1
+map proven	0042943a	?ShareData@?$CCountedPointer@$$CBVCFontBank@@@@QAEXPBVCFontBank@@PAVCCPPointerInfo@@@Z	?ShareData@?$CCountedPointer@VCMesh@NUISystem@@@@QAEXPAVCMesh@NUISystem@@PAVCCPPointerInfo@@@Z	LF11_SHAREDATA_1
+map proven	004579c2	??1CBrainDef@@UAE@XZ	??1CSpecialAbilitiesHealLifeDef@@UAE@XZ	CX1_DEFDTOR_1
+map proven	00457ae4	??1CSoundDef@@UAE@XZ	??1CSpecialAbilitiesTurncoatSpellDef@@UAE@XZ	CX1_DEFDTOR_1
+map proven	00461b5c	?ShareData@?$CCountedPointer@$$CBVCFontBank@@@@QAEXPBVCFontBank@@PAVCCPPointerInfo@@@Z	?ShareData@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXPAVCPhysicalPrimitiveBase@NHitLocati	CX1_CPTR_1
+R5	004d341e	?GetSizeofClass@CCombatAbilityStrafeDef@@UAEKXZ	?GetSizeofClass@CSpotLightDef@@UAEKXZ	HP_HOLD2P1_1
+R12	004dc83e	?OnCreate@CTCActionUseBuyHouse@@UAEXXZ	?OnInitialActivate@CTCInterestingToVillagers@@EAEXXZ	S2_SPLIT26S
+map proven	004e89c5	??$GFSerialiseVectorBinaryOut@J@@YIXAAVCDataOutputStream@@AAV?$vector@JV?$allocator@J@std@@@std@@@Z	??$GFSerialiseVectorBinaryOut@VCDefIndex@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCDefIndex@@V?$allocator@VCDe	CX1_GFSER_1
+map proven	0050cdd0	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCFileFormatMapHeader@@@@SIXPAX@Z	LF4_DELDATA_1
+map proven	0050cde0	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCFileFormatLevel@@@@SIXPAX@Z	LF4_DELDATA_1
+map proven	0050ceb0	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader8@@@@SIXPAX@Z	LF4_DELDATA_1
+map proven	0050cec0	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCOldFileFormatLevel3@@@@SIXPAX@Z	LF4_DELDATA_1
+map proven	0050cf90	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader7@@@@SIXPAX@Z	LF4_DELDATA_1
+map proven	0050cfa0	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCOldFileFormatLevel2@@@@SIXPAX@Z	LF4_DELDATA_1
+map proven	0050d030	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader6@@@@SIXPAX@Z	LF4_DELDATA_1
+map proven	0050d040	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCOldFileFormatLevel1@@@@SIXPAX@Z	LF4_DELDATA_1
+map proven	0050d0a0	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader5@@@@SIXPAX@Z	LF4_DELDATA_1
+map proven	0050d120	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader4@@@@SIXPAX@Z	LF4_DELDATA_1
+map proven	0050d180	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader3@@@@SIXPAX@Z	LF4_DELDATA_1
+map proven	0050d230	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader1@@@@SIXPAX@Z	LF4_DELDATA_1
+map CONFLICT	0057f36f	??_GCEventBase@@UAEPAXI@Z	??_GCEventMoralityChanged@NEntityEvents@@UAEPAXI@Z	LF10_EVTBASE_1
+map CONFLICT	005c0754	??_GCEventBase@@UAEPAXI@Z	??_GCEventReceivedItemInInventory@NEntityEvents@@UAEPAXI@Z	LF8_EVTGDEL_1
+R12	005c1981	?OnDie@CTCMapwho@@UAEXXZ	?DeleteData@?$CCountedPointer@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@SIXPAX@Z	CX1_CPTR_1
+map proven	00711a10	?_Buynode@?$_List_val@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEPAU_Node@?$_List_nod@VCAnimSet@@V?$all	?push_back@?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXABVCAnimSet@@@Z	LF6_STLPUSH_1
+map proven	00732330	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCSpotLightInfo@CTCSpotLight@@@@SIXPAX@Z	CX1_CPTR_1
+map cand_medium	007323d0	?Reset@?$CCountedPointer@VC3DAnimationSequence@@@@QAEXPAVC3DAnimationSequence@@@Z	?Reset@?$CCountedPointer@VCSpotLightInfo@CTCSpotLight@@@@QAEXPAVCSpotLightInfo@CTCSpotLight@@@Z	CX1_CPTR_1
+R12	007b2a90	?OnCreate@CTCActionUseBuyHouse@@UAEXXZ	?OnInitialActivate@CTCGuard@@UAEXXZ	S2_SPLIT26S
+map CONFLICT	007b3e50	??_GCEventBase@@UAEPAXI@Z	??_GCEventApologyReceived@NEntityEvents@@UAEPAXI@Z	LF10_EVTBASE_1
+map CONFLICT	007c28a0	??_GCEventBase@@UAEPAXI@Z	??_GCEventShotStruck@NEntityEvents@@UAEPAXI@Z	LF10_EVTBASE_1
+map proven	0080e5d0	??$ForEachIf@V?$_Vector_iterator@V?$_Vector_val@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@std@@VCThingFi	??$ForEachIf@PAPAVCThing@@UCThingFilter_IsThrownByExplosion@?A0x646e14a3@@VCApplyAdditionalExplosiveImpulseIfI	n04
+map CONFLICT	00811ec0	??_GCEventBase@@UAEPAXI@Z	??_GCEventKilledCreature@NEntityEvents@@UAEPAXI@Z	LF12_EVTCTOR_1
+map CONFLICT	00811ef0	??_GCEventBase@@UAEPAXI@Z	??_GCEventPerformedSpecialAbility@NEntityEvents@@UAEPAXI@Z	LF12_EVTCTOR_1
+map proven	00822bf0	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCFileFormatHeightMapCell@@@@SIXPAX@Z	LF4_DELDATA_1
+map proven	00822ca0	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell6@@@@SIXPAX@Z	LF4_DELDATA_1
+map proven	00822cb0	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCOldFileFormatBrush@@@@SIXPAX@Z	LF4_DELDATA_1
+map proven	00822d10	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell5@@@@SIXPAX@Z	LF4_DELDATA_1
+map proven	00822d90	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell4@@@@SIXPAX@Z	LF4_DELDATA_1
+map proven	00822e60	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell2@@@@SIXPAX@Z	LF4_DELDATA_1
+map proven	00822ea0	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell1@@@@SIXPAX@Z	LF4_DELDATA_1
+map CONFLICT	0085a7b0	??_GCEventBase@@UAEPAXI@Z	??_GCEventAttackedWithMeleeWeaponWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z	LF10_EVTBASE_1
+map CONFLICT	0085a7d0	??_GCEventBase@@UAEPAXI@Z	??_GCEventAttackedWithBareHandsWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z	LF10_EVTBASE_1
+map CONFLICT	00864e00	??_GCEventBase@@UAEPAXI@Z	??_GCEventHeroHasBeenSpokenToByVillagers@NEntityEvents@@UAEPAXI@Z	LF8_EVTGDEL_1
+map CONFLICT	0087dd70	??_GCEventBase@@UAEPAXI@Z	??_GCEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z	LF8_EVTGDEL_1
+map CONFLICT	0087fea0	??_GCEventBase@@UAEPAXI@Z	??_GCEventKicked@NEntityEvents@@UAEPAXI@Z	LF10_EVTBASE_1
+R12	00988600	?SetFogColour@CShaderRenderManager@@QAEXABVCRGBFloatColour@@@Z	?SetFogTransform@CShaderRenderManager@@QAEXABVC4DVector@@@Z	B_FOGSET_1
+map cand_medium	009a42b0	?Delete@CIVCountedPointeeBase@@UBEXXZ	?DeleteData@?$CCountedPointer@VCBankFileAsyncData@@@@SIXPAX@Z	CX1_CPTR_1
+R12	009f16d0	?GetBlankTexture@CGraphicDataBank@@QBEPBVCTexture@@W4ETextureType@1@@Z	?GetEvent@CGameEventPackage@@QBEPBVCGameEvent@@K@Z	LF3_GEVENT_1
+R12	00a0d3c0	?GetBlankTexture@CGraphicDataBank@@QBEPBVCTexture@@W4ETextureType@1@@Z	?GetGameEvent@CProcessedInput@@QBEABVCGameEvent@@K@Z	LF3_GEVENT_1
+map cand_medium	00a3b0f0	?GFOutputDebugString@@YIXPBD@Z	?WaitForState@CVideoSys@@QAEXW4_FilterState@@@Z	P2_HP_2
+map cand_medium	00a99fd0	?Delete@CIVCountedPointeeBase@@UBEXXZ	?DeleteData@?$CCountedPointer@VCChunkedFileSuperChunk@@@@SIXPAX@Z	LF3_DELDATA_1
+map proven	00bbeaf0	??0CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@AAV?$CCountedPointer@VC	??0CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@ABV?$CCountedPointer@VC	S2_PMC
+R12	00c09be0	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QBE_NABVC3DVector@@M@Z	?Find@?$PKCTRList@UCListItem@@@@UAEPAUCListItem@@PBU2@@Z	CX1_PKLIST_1
+R12	00c09c00	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QBE_NABVC3DVector@@M@Z	?Remove@?$PKCTRList@UCListItem@@@@UAEXPAUCListItem@@@Z	CX1_PKLIST_1
+R12	00c0f0d0	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QBE_NABVC3DVector@@M@Z	?Remove@?$PKCTRList@UCBufferedSample@@@@UAEXPAUCBufferedSample@@@Z	CX1_PKLIST_4
+R12	00c0f1c0	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QBE_NABVC3DVector@@M@Z	?Find@?$PKCTRList@UCDriver@@@@UAEPAUCDriver@@PBU2@@Z	CX1_PKLIST_2
+R12	00c0f1e0	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QBE_NABVC3DVector@@M@Z	?Remove@?$PKCTRList@UCDriver@@@@UAEXPAUCDriver@@@Z	CX1_PKLIST_2
+R12	00c152f0	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QBE_NABVC3DVector@@M@Z	?Remove@?$PKCTRList@VCEventScript@@@@UAEXPAVCEventScript@@@Z	CX1_PKLIST_2
+R12	00c2f500	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QBE_NABVC3DVector@@M@Z	?Remove@?$PKCTRList@USSampleHeader@@@@UAEXPAUSSampleHeader@@@Z	CX1_PKLIST_4
+R12	00c2f5f0	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QBE_NABVC3DVector@@M@Z	?Find@?$PKCTRList@USDriverRecord@@@@UAEPAUSDriverRecord@@PBU2@@Z	CX1_PKLIST_4
