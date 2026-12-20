@@ -1,0 +1,2 @@
+address	head_leaf	new_leaf	map_old	map_new
+00924b40	?FinishAction@CCreatureAction_KrakenRoarInto@@UAEXXZ	?FinishAction@CCreatureAction_KrakenRoarInto@@UAEXXZ	??0CCreatureAction_KrakenRoarLoop@@QAE@AAVCThingCreatureBase@@J@Z	??0CCreatureAction_KrakenRoarLoop@?A0xe2035276@@QAE@AAVCThingCreatureBase@@J@Z
