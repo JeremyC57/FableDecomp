@@ -1,0 +1,13 @@
+old	new	address	note
+_Forward	??1CSalRenderPanDelaySSE2@@UAE@XZ	00c554e0	the self (respell_batch)
+_ForwardTarget_00c6cac0	??1CSalRenderPanDelay@@UAE@XZ	00c554e0	the call / reference to 0x00C6CAC0 (respell_batch)
+_Forward	??1CSalRenderPanSSE2@@UAE@XZ	00c55510	the self (respell_batch)
+_ForwardTarget_00c6da30	??1CSalRenderPan@@UAE@XZ	00c55510	the call / reference to 0x00C6DA30 (respell_batch)
+_Forward	??1CSalRenderDisableSSE2@@UAE@XZ	00c55540	the self (respell_batch)
+_ForwardTarget_00c6e780	??1CSalRenderDisable@@UAE@XZ	00c55540	the call / reference to 0x00C6E780 (respell_batch)
+_Forward	??1CSalRenderPanDelayMMX@@UAE@XZ	00c55570	the self (respell_batch)
+_ForwardTarget_00c6cac0	??1CSalRenderPanDelay@@UAE@XZ	00c55570	the call / reference to 0x00C6CAC0 (respell_batch)
+_Forward	??1CSalRenderPanMMX@@UAE@XZ	00c555a0	the self (respell_batch)
+_ForwardTarget_00c6da30	??1CSalRenderPan@@UAE@XZ	00c555a0	the call / reference to 0x00C6DA30 (respell_batch)
+_Forward	??1CSalRenderDisableMMX@@UAE@XZ	00c555d0	the self (respell_batch)
+_ForwardTarget_00c6e780	??1CSalRenderDisable@@UAE@XZ	00c555d0	the call / reference to 0x00C6E780 (respell_batch)
