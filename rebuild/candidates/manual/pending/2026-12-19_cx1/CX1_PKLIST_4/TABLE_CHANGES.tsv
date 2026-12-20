@@ -1,0 +1,37 @@
+action	symbol	target	witness	note
+delete	?CLandscapeBackgroundPatch_dtor_00c2f3a0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c2f3a0	00c2f7b0	respell_batch CX1_PKLIST_4: every binder of this spelling is respelt (00c2f7b0)
+delete	?Dtor_00c0f030@T@@QAEXXZ	00c0f030	00c0f160	respell_batch CX1_PKLIST_4: every binder of this spelling is respelt (00c0f160)
+delete	?Dtor_00c2f380@T@@QAEXXZ	00c2f380	00c2f590	respell_batch CX1_PKLIST_4: every binder of this spelling is respelt (00c2f590)
+delete	?Dtor_00c2f390@T@@QAEXXZ	00c2f390	00c2f6a0	respell_batch CX1_PKLIST_4: every binder of this spelling is respelt (00c2f6a0)
+add	??1?$PKCTRList@UCBufferedSample@@@@UAE@XZ	00c0f030	00c0f030	respell_batch CX1_PKLIST_4: the PDB spelling, bound by 00c0f030
+add	?MorphToArray@?$PKCTRList@UCBufferedSample@@@@UAEXXZ	00c0f090	00c0f090	respell_batch CX1_PKLIST_4: the PDB spelling, bound by 00c0f090
+add	?MorphToTree@?$PKCTRList@UCBufferedSample@@@@UAEXXZ	00c0f0a0	00c0f0a0	respell_batch CX1_PKLIST_4: the PDB spelling, bound by 00c0f0a0
+add	?Find@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@PBU2@@Z	00c0f0b0	00c0f0b0	respell_batch CX1_PKLIST_4: the PDB spelling, bound by 00c0f0b0
+add	?Remove@?$PKCTRList@UCBufferedSample@@@@UAEXPAUCBufferedSample@@@Z	00c0f0d0	00c0f0d0	respell_batch CX1_PKLIST_4: the PDB spelling, bound by 00c0f0d0
+add	?Add@?$PKCTRList@UCBufferedSample@@@@UAEXPAUCBufferedSample@@@Z	00c0f0f0	00c0f0f0	respell_batch CX1_PKLIST_4: the PDB spelling, bound by 00c0f0f0
+add	??_G?$PKCTRList@UCBufferedSample@@@@UAEPAXI@Z	00c0f160	00c0f160	respell_batch CX1_PKLIST_4: the PDB spelling, bound by 00c0f160
+add	??1?$PKCTRList@USSampleHeader@@@@UAE@XZ	00c2f380	00c2f380	respell_batch CX1_PKLIST_4: the PDB spelling, bound by 00c2f380
+add	??1?$PKCTRList@USDriverRecord@@@@UAE@XZ	00c2f390	00c2f390	respell_batch CX1_PKLIST_4: the PDB spelling, bound by 00c2f390
+add	??1?$PKCTRList@UCEventRecord@@@@UAE@XZ	00c2f3a0	00c2f3a0	respell_batch CX1_PKLIST_4: the PDB spelling, bound by 00c2f3a0
+add	?MorphToArray@?$PKCTRList@USSampleHeader@@@@UAEXXZ	00c2f4c0	00c2f4c0	respell_batch CX1_PKLIST_4: the PDB spelling, bound by 00c2f4c0
+add	?MorphToTree@?$PKCTRList@USSampleHeader@@@@UAEXXZ	00c2f4d0	00c2f4d0	respell_batch CX1_PKLIST_4: the PDB spelling, bound by 00c2f4d0
+add	?Find@?$PKCTRList@USSampleHeader@@@@UAEPAUSSampleHeader@@PBU2@@Z	00c2f4e0	00c2f4e0	respell_batch CX1_PKLIST_4: the PDB spelling, bound by 00c2f4e0
+add	?Remove@?$PKCTRList@USSampleHeader@@@@UAEXPAUSSampleHeader@@@Z	00c2f500	00c2f500	respell_batch CX1_PKLIST_4: the PDB spelling, bound by 00c2f500
+add	?Add@?$PKCTRList@USSampleHeader@@@@UAEXPAUSSampleHeader@@@Z	00c2f520	00c2f520	respell_batch CX1_PKLIST_4: the PDB spelling, bound by 00c2f520
+add	??_G?$PKCTRList@USSampleHeader@@@@UAEPAXI@Z	00c2f590	00c2f590	respell_batch CX1_PKLIST_4: the PDB spelling, bound by 00c2f590
+add	?MorphToArray@?$PKCTRList@USDriverRecord@@@@UAEXXZ	00c2f5d0	00c2f5d0	respell_batch CX1_PKLIST_4: the PDB spelling, bound by 00c2f5d0
+add	?MorphToTree@?$PKCTRList@USDriverRecord@@@@UAEXXZ	00c2f5e0	00c2f5e0	respell_batch CX1_PKLIST_4: the PDB spelling, bound by 00c2f5e0
+add	?Find@?$PKCTRList@USDriverRecord@@@@UAEPAUSDriverRecord@@PBU2@@Z	00c2f5f0	00c2f5f0	respell_batch CX1_PKLIST_4: the PDB spelling, bound by 00c2f5f0
+add	?Remove@?$PKCTRList@USDriverRecord@@@@UAEXPAUSDriverRecord@@@Z	00c2f610	00c2f610	respell_batch CX1_PKLIST_4: the PDB spelling, bound by 00c2f610
+add	?Add@?$PKCTRList@USDriverRecord@@@@UAEXPAUSDriverRecord@@@Z	00c2f630	00c2f630	respell_batch CX1_PKLIST_4: the PDB spelling, bound by 00c2f630
+add	??_G?$PKCTRList@USDriverRecord@@@@UAEPAXI@Z	00c2f6a0	00c2f6a0	respell_batch CX1_PKLIST_4: the PDB spelling, bound by 00c2f6a0
+add	?MorphToArray@?$PKCTRList@UCEventRecord@@@@UAEXXZ	00c2f6e0	00c2f6e0	respell_batch CX1_PKLIST_4: the PDB spelling, bound by 00c2f6e0
+add	?MorphToTree@?$PKCTRList@UCEventRecord@@@@UAEXXZ	00c2f6f0	00c2f6f0	respell_batch CX1_PKLIST_4: the PDB spelling, bound by 00c2f6f0
+add	?Find@?$PKCTRList@UCEventRecord@@@@UAEPAUCEventRecord@@PBU2@@Z	00c2f700	00c2f700	respell_batch CX1_PKLIST_4: the PDB spelling, bound by 00c2f700
+add	?Remove@?$PKCTRList@UCEventRecord@@@@UAEXPAUCEventRecord@@@Z	00c2f720	00c2f720	respell_batch CX1_PKLIST_4: the PDB spelling, bound by 00c2f720
+add	?Add@?$PKCTRList@UCEventRecord@@@@UAEXPAUCEventRecord@@@Z	00c2f740	00c2f740	respell_batch CX1_PKLIST_4: the PDB spelling, bound by 00c2f740
+add	??_G?$PKCTRList@UCEventRecord@@@@UAEPAXI@Z	00c2f7b0	00c2f7b0	respell_batch CX1_PKLIST_4: the PDB spelling, bound by 00c2f7b0
+add	??_7?$PKCTRList@USSampleHeader@@@@6B@	012b4998	00c2f4a0	CX1_PKLIST_4: the vftable PKCTRList<SSampleHeader>'s constructor 0x00C2F4A0 stores (its only code reference); slot 4 = 0x00C2F590, slots 5-15 = the list forwarders (logs/vt_012b4998_hand.txt)
+add	??_7?$PKCTRList@USDriverRecord@@@@6B@	012b49d8	00c2f5b0	CX1_PKLIST_4: the vftable PKCTRList<SDriverRecord>'s constructor 0x00C2F5B0 stores (its only code reference); slot 4 = 0x00C2F6A0, slots 5-15 = the list forwarders (logs/vt_012b49d8_hand.txt)
+add	??_7?$PKCTRList@UCEventRecord@@@@6B@	012b4a18	00c2f6c0	CX1_PKLIST_4: the vftable PKCTRList<CEventRecord>'s constructor 0x00C2F6C0 stores (its only code reference); slot 4 = 0x00C2F7B0, slots 5-15 = the list forwarders (logs/vt_012b4a18_hand.txt)
+add	??_7?$PKCTRList@UCBufferedSample@@@@6B@	012b2248	00c0f070	CX1_PKLIST_4: the vftable PKCTRList<CBufferedSample>'s constructor 0x00C0F070 stores (its only code reference); slot 4 = 0x00C0F160, slots 5-15 = the list forwarders (logs/vt_012b2248_hand.txt)

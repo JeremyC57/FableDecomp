@@ -1,0 +1,9 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c0f030	??1T@@QAE@XZ	??1?$PKCTRList@UCBufferedSample@@@@UAE@XZ	??_7T@@6B@	??_7CTypedListBase@@6B@
+00c0f160	?VecDel@T@@QAEPAXI@Z	??_G?$PKCTRList@UCBufferedSample@@@@UAEPAXI@Z	?Dtor_00c0f030@T@@QAEXXZ	??1?$PKCTRList@UCBufferedSample@@@@UAE@XZ
+00c2f380	??1T@@QAE@XZ	??1?$PKCTRList@USSampleHeader@@@@UAE@XZ	??_7T@@6B@	??_7CTypedListBase@@6B@
+00c2f390	??1T@@QAE@XZ	??1?$PKCTRList@USDriverRecord@@@@UAE@XZ	??_7T@@6B@	??_7CTypedListBase@@6B@
+00c2f3a0	??1T@@QAE@XZ	??1?$PKCTRList@UCEventRecord@@@@UAE@XZ	??_7T@@6B@	??_7CTypedListBase@@6B@
+00c2f590	?VecDel@T@@QAEPAXI@Z	??_G?$PKCTRList@USSampleHeader@@@@UAEPAXI@Z	?Dtor_00c2f380@T@@QAEXXZ	??1?$PKCTRList@USSampleHeader@@@@UAE@XZ
+00c2f6a0	?VecDel@T@@QAEPAXI@Z	??_G?$PKCTRList@USDriverRecord@@@@UAEPAXI@Z	?Dtor_00c2f390@T@@QAEXXZ	??1?$PKCTRList@USDriverRecord@@@@UAE@XZ
+00c2f7b0	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_G?$PKCTRList@UCEventRecord@@@@UAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c2f3a0@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1?$PKCTRList@UCEventRecord@@@@UAE@XZ

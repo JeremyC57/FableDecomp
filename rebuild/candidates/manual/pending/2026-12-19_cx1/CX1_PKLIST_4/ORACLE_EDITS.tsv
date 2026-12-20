@@ -1,0 +1,29 @@
+address	field	old	new
+00c2f380	name	_global::SetMemberConst_00c2f380	PKCTRList<SSampleHeader>::~PKCTRList
+00c2f590	name	CVtable_012b4998::`scalar deleting destructor'	PKCTRList<SSampleHeader>::`scalar deleting destructor'
+00c2f4c0	name	sub_00c2f4c0	PKCTRList<SSampleHeader>::MorphToArray
+00c2f4d0	name	CVtable_012b4998::vfunc_6	PKCTRList<SSampleHeader>::MorphToTree
+00c2f4e0	name	CVtable_012b4998::vfunc_7	PKCTRList<SSampleHeader>::Find
+00c2f500	name	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	PKCTRList<SSampleHeader>::Remove
+00c2f520	name	CVtable_012b4998::vfunc_9	PKCTRList<SSampleHeader>::Add
+00c2f390	name	_global::SetMemberConst_00c2f390	PKCTRList<SDriverRecord>::~PKCTRList
+00c2f6a0	name	CVtable_012b49d8::`scalar deleting destructor'	PKCTRList<SDriverRecord>::`scalar deleting destructor'
+00c2f5d0	name	sub_00c2f5d0	PKCTRList<SDriverRecord>::MorphToArray
+00c2f5e0	name	CVtable_012b49d8::vfunc_6	PKCTRList<SDriverRecord>::MorphToTree
+00c2f5f0	name	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	PKCTRList<SDriverRecord>::Find
+00c2f610	name	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	PKCTRList<SDriverRecord>::Remove
+00c2f630	name	CVtable_012b49d8::vfunc_9	PKCTRList<SDriverRecord>::Add
+00c2f3a0	name	_global::SetMemberConst_00c2f3a0	PKCTRList<CEventRecord>::~PKCTRList
+00c2f7b0	name	CVtable_012b4a18::`scalar deleting destructor'	PKCTRList<CEventRecord>::`scalar deleting destructor'
+00c2f6e0	name	sub_00c2f6e0	PKCTRList<CEventRecord>::MorphToArray
+00c2f6f0	name	CVtable_012b4a18::vfunc_6	PKCTRList<CEventRecord>::MorphToTree
+00c2f700	name	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	PKCTRList<CEventRecord>::Find
+00c2f720	name	CVtable_012b4a18::vfunc_8	PKCTRList<CEventRecord>::Remove
+00c2f740	name	CVtable_012b4a18::vfunc_9	PKCTRList<CEventRecord>::Add
+00c0f030	name	_global::SetMemberConst_00c0f030	PKCTRList<CBufferedSample>::~PKCTRList
+00c0f160	name	CVtable_012b2248::`scalar deleting destructor'	PKCTRList<CBufferedSample>::`scalar deleting destructor'
+00c0f090	name	sub_00c0f090	PKCTRList<CBufferedSample>::MorphToArray
+00c0f0a0	name	sub_00c0f0a0	PKCTRList<CBufferedSample>::MorphToTree
+00c0f0b0	name	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	PKCTRList<CBufferedSample>::Find
+00c0f0d0	name	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	PKCTRList<CBufferedSample>::Remove
+00c0f0f0	name	CVtable_012b2248::vfunc_9	PKCTRList<CBufferedSample>::Add
