@@ -1,0 +1,6 @@
+old_symbol	target
+??$GFSerialiseVectorBinaryOut@VCMusicEntry@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCMusicEntry@@@std@@@Z	004e9ce8
+?TransferBinaryOut@?$CPersistTraits@VCMusicEntry@@@@QAEXPAVCDataOutputStream@@PBVCMusicEntry@@@Z	004e9d34
+??$GFSerialiseVectorBinaryIn@VCMusicEntry@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCMusicEntry@@@std@@@Z	004e9d71
+?TransferBinaryIn@?$CPersistTraits@VCMusicEntry@@@@QAEXPAVCMemoryDataInputStream@@PAVCMusicEntry@@@Z	004e9e0b
+?resize@?$vector@VCMusicEntry@@V?$allocator@VCMusicEntry@@@std@@@std@@QAEXI@Z	004e9f20
