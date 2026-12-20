@@ -11,41 +11,14 @@
 // Shape: Compare's real body is defined above under auto_inline(off), so VC7.1 knows the call writes no memory:
 //   the element count and the phoneme's string block stay in registers across it. The hit returns through the
 //   element reference (`[ebx+4]`); indexing `entries[i]` twice re-derives start + i*8 from a spilled start.
-class CCharStringData { public:                                 // the shared string block
-    const char*   m_pData;                               // +0x00
-    unsigned long m_length;                              // +0x04
-};
+// LF7 (link-first, Compare_00411570 family): the local CBasicString / CCharStringData / CCharString model and the made-up same-TU strong stand-in
+//   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the comparison calls
+//   ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY (the 0x00D21B40 form) as a pick-any copy identical to the home.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+#include "fable_string.h"
 
-#pragma auto_inline(off)
-long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570 (the landed body)
-{
-    for (;;) {
-        char ca = *a;
-        if (ca == 0 && *b == 0)
-            return 0;
-        char cb = *b;
-        if (ca < cb)
-            return -1;
-        if (ca > cb)
-            return 1;
-        ++a;
-        ++b;
-    }
-}
-#pragma auto_inline(on)
 
-class CCharString {
-public:
-    CCharStringData* PStringData;
-    bool operator==(const CCharString& other) const
-    {
-        if (PStringData == other.PStringData)
-            return true;
-        if (PStringData && other.PStringData && PStringData->m_length == other.PStringData->m_length)
-            return Compare_00411570(PStringData->m_pData, other.PStringData->m_pData) ? false : true;
-        return false;
-    }
-};
 
 namespace std {
 template <class _T1, class _T2> struct pair {

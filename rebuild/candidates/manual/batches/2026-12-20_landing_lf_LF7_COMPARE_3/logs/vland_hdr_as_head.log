@@ -1,0 +1,57 @@
+addr       parity           behav  name
+004b0f10   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+004b0f10   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+004b0f10   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+004b0f10   WARN SHARED_HEADER_AVAILABLE CTCQuestCard (engine/CTCQuestCard.h)
+004b0f10   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004b0f10   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004b0f10   WARN RELOC_NAME: ?IsVignette@CTCQuestCard@@QBE_NXZ -> 007022e0 labelled 'CTCShotDefinitionBase::CanBeHitByMeleeStrike'
+004b0f10   RELOCATION_MATCH PASS   PrepareQuestsWhenFinalQuestIsActivated
+004b2fe0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004b2fe0   WARN RELOC_NAME: ?FindString@@YIPAVCCharString@@PAV1@0ABV1@ABUrandom_access_iterator_tag@@@Z -> 004b8e40 labelled 'std::__find<CCharString*, CCharString>'
+004b2fe0   RELOCATION_MATCH PASS   OnQuestStartScreenDisplayed
+004b3060   WARN SHARED_HEADER_AVAILABLE CTCDayOrNightOnlySupport (engine/CTCDayOrNightOnlySupport.h)
+004b3060   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+004b3060   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004b3060   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004b3060   WARN RELOC_NAME: ?BuildLoadSections@CQuestManager@@QAEXPAUCSectionSet@@@Z -> 004b2ca0 labelled 'CQuestManager::GetActiveQuestSectionNames'
+004b3060   RELOCATION_MATCH PASS   ActivateDayQuest
+004b3260   WARN SHARED_HEADER_AVAILABLE CTCDayOrNightOnlySupport (engine/CTCDayOrNightOnlySupport.h)
+004b3260   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+004b3260   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004b3260   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004b3260   WARN RELOC_NAME: ?BuildLoadSections@CQuestManager@@QAEXPAUCSectionSet@@@Z -> 004b2ca0 labelled 'CQuestManager::GetActiveQuestSectionNames'
+004b3260   RELOCATION_MATCH PASS   DeactivateDayQuest
+004b33e0   WARN SHARED_HEADER_AVAILABLE CTCDayOrNightOnlySupport (engine/CTCDayOrNightOnlySupport.h)
+004b33e0   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+004b33e0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004b33e0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004b33e0   WARN RELOC_NAME: ?BuildLoadSections@CQuestManager@@QAEXPAUCSectionSet@@@Z -> 004b2ca0 labelled 'CQuestManager::GetActiveQuestSectionNames'
+004b33e0   RELOCATION_MATCH PASS   ActivateNightQuest
+004b35e0   WARN SHARED_HEADER_AVAILABLE CTCDayOrNightOnlySupport (engine/CTCDayOrNightOnlySupport.h)
+004b35e0   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+004b35e0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004b35e0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004b35e0   WARN RELOC_NAME: ?BuildLoadSections@CQuestManager@@QAEXPAUCSectionSet@@@Z -> 004b2ca0 labelled 'CQuestManager::GetActiveQuestSectionNames'
+004b35e0   RELOCATION_MATCH PASS   DeactivateNightQuest
+006b9460   WARN SHARED_HEADER_AVAILABLE CFaction (engine/CFaction.h)
+006b9460   RELOCATION_MATCH PASS   IsAlliedWithFaction
+00702b10   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+00702b10   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+00702b10   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00702b10   WARN SHARED_HEADER_AVAILABLE CTCDayOrNightOnlySupport (engine/CTCDayOrNightOnlySupport.h)
+00702b10   RELOCATION_MATCH PASS   vfunc_6
+00a26530   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00a26530   WARN SHARED_HEADER_AVAILABLE CMeshDataBank (engine/CMeshDataBank.h)
+00a26530   RELOCATION_MATCH PASS   FindLipSyncAnimation
+
+WINS: 9
+  004b0f10 RELOCATION_MATCH CQuestManager::?PrepareQuestsWhenFinalQuestIsActivated@CQuestManager@@QAEXABVCCharString@@@Z
+  004b2fe0 RELOCATION_MATCH CQuestManager::?OnQuestStartScreenDisplayed@CQuestManager@@QAE_NABVCCharString@@@Z
+  004b3060 RELOCATION_MATCH CQuestManager::?ActivateDayQuest@CQuestManager@@QAEXXZ
+  004b3260 RELOCATION_MATCH CQuestManager::?DeactivateDayQuest@CQuestManager@@QAEXXZ
+  004b33e0 RELOCATION_MATCH CQuestManager::?ActivateNightQuest@CQuestManager@@QAEXXZ
+  004b35e0 RELOCATION_MATCH CQuestManager::?DeactivateNightQuest@CQuestManager@@QAEXXZ
+  006b9460 RELOCATION_MATCH CFaction::?IsAlliedWithFaction@CFaction@@QBE_NABV1@@Z
+  00702b10 RELOCATION_MATCH CTCDayOrNightOnlySupport::?vfunc_6@CTCDayOrNightOnlySupport@@QAEXXZ
+  00a26530 RELOCATION_MATCH CMeshDataBank::?FindLipSyncAnimation@CMeshDataBank@@QBEKABVCCharString@@0@Z

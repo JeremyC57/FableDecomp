@@ -1,0 +1,8 @@
+004b3060.obj : error LNK2005: "long __fastcall Compare_00411570(char const *,char const *)" (?Compare_00411570@@YIJPBD0@Z) already defined in 004b2fe0.obj
+004b3260.obj : error LNK2005: "long __fastcall Compare_00411570(char const *,char const *)" (?Compare_00411570@@YIJPBD0@Z) already defined in 004b2fe0.obj
+004b33e0.obj : error LNK2005: "long __fastcall Compare_00411570(char const *,char const *)" (?Compare_00411570@@YIJPBD0@Z) already defined in 004b2fe0.obj
+004b35e0.obj : error LNK2005: "long __fastcall Compare_00411570(char const *,char const *)" (?Compare_00411570@@YIJPBD0@Z) already defined in 004b2fe0.obj
+004b91f0.obj : error LNK2005: "long __fastcall Compare_00411570(char const *,char const *)" (?Compare_00411570@@YIJPBD0@Z) already defined in 004b2fe0.obj
+006b9460.obj : error LNK2005: "long __fastcall Compare_00411570(char const *,char const *)" (?Compare_00411570@@YIJPBD0@Z) already defined in 004b2fe0.obj
+00702b10.obj : error LNK2005: "long __fastcall Compare_00411570(char const *,char const *)" (?Compare_00411570@@YIJPBD0@Z) already defined in 004b2fe0.obj
+00a26530.obj : error LNK2005: "long __fastcall Compare_00411570(char const *,char const *)" (?Compare_00411570@@YIJPBD0@Z) already defined in 004b2fe0.obj

@@ -1,0 +1,6 @@
+# leaf ?PrepareQuestsWhenFinalQuestIsActivated@CQuestManager@@QAEXABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPAVCTCBase@@J@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?HasTC@CThing@@QBEKJ@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?GetTC@CThing@@QBEPAVCTCBase@@J@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	?GetQuestCard@@YAPAVCTCQuestCard@@PAVCThing@@@Z
+NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ

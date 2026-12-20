@@ -1,0 +1,7 @@
+# leaf ?ActivateNightQuest@CQuestManager@@QAEXXZ  source_a=yes  
+EQ	EQ	004ad460	b	pickany	54	54	n	n	??0CSectionSet@@QAE@XZ
+EQ	EQ	004ad4a0	b	pickany	66	66	n	n	??1CSectionSet@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?Increment@CSectionSet@@SAPAUCSectionNode@@PAU2@@Z
+EQ	EQ	00411570	a,a2,b,c	pickany	40	40	y	y	?Compare@?$CBasicString@D@@KIJPBD0@Z
+EQ	EQ	004a93c0	b,c	pickany	34	34	n	n	??8?$CBasicString@D@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??8CCharString@@QBE_NABV0@@Z

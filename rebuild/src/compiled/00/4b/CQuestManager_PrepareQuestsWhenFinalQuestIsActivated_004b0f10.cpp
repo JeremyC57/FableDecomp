@@ -1,3 +1,4 @@
+// Leaf: ?PrepareQuestsWhenFinalQuestIsActivated@CQuestManager@@QAEXABVCCharString@@@Z
 // CQuestManager::PrepareQuestsWhenFinalQuestIsActivated(const CCharString&) -- queue every active, non-vignette quest card's quest except the final one for deactivation (reason 2), then stop the map table showing quest cards
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004B0F10, length 165 bytes, `ret 4`
 // (PDB ?PrepareQuestsWhenFinalQuestIsActivated@CQuestManager@@QAEXABVCCharString@@@Z).
@@ -19,25 +20,11 @@
 #undef CWorld
 extern "C" void __cdecl free(void* p);                   // 0x00BFEA14 (MSVCR71)
 
-class CCharStringData { public:                                 // the shared string block
-    const char*   Data;                                  // +0x00
-    unsigned long Length;                                // +0x04
-};
-long __fastcall Compare_00411570(const char* a, const char* b);   // 0x00411570 (strcmp-style, landed)
-class CCharString { public:
-    CCharStringData* PStringData;
-    bool operator!=(const CCharString& other) const;     // 0x0099E900
-    bool operator==(const CCharString& other) const
-    {
-        CCharStringData* a = PStringData;
-        CCharStringData* b = other.PStringData;
-        if (a == b)
-            return true;
-        if (a && b && a->Length == b->Length)
-            return Compare_00411570(a->Data, b->Data) == 0;
-        return false;
-    }
-};
+// LF7 (link-first, Compare_00411570 family): the local CBasicString / CCharStringData / CCharString model and the made-up declaration
+//   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the comparison calls
+//   ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home).
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
 
 class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)

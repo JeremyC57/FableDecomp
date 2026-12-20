@@ -1,0 +1,5 @@
+# leaf ?vfunc_6@CTCDayOrNightOnlySupport@@QAEXXZ  source_a=yes  
+EQ	EQ	00411570	a,b	strong	40	40	y	y	?Compare_00411570@@YIJPBD0@Z
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??8CCharString@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ

@@ -1,0 +1,5 @@
+# leaf ?IsAlliedWithFaction@CFaction@@QBE_NABV1@@Z  source_a=yes  
+EQ	EQ	00411570	a,b	strong	40	40	y	y	?Compare_00411570@@YIJPBD0@Z
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??8CCharString@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?count@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QBEIABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?count@?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@QBEIABVCCharString@@@Z

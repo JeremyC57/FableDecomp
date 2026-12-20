@@ -15,42 +15,16 @@
 //   `Compare(..) ? false : true` = `neg ; sbb al,al ; inc al`); STLport `set::count` compares `_M_find(k)` with the header node, which
 //   reads the header word AFTER the out-of-line `_M_find` call (`find(..) != end()` evaluates end() first and hoists it).
 // Label correction: the catalog `FactionMap_FindAndCompare` is descriptive.
-class CCharStringData { public:                                // the shared string block
-    const char*   m_pData;                              // +0x00
-    unsigned long m_length;                             // +0x04
-};
+// LF7 (link-first, Compare_00411570 family): the local CBasicString / CCharStringData / CCharString model and the made-up same-TU strong stand-in
+//   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the comparison calls
+//   ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY (the 0x00D21B40 form) as a pick-any copy identical to the home.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS
+#include "fable_string.h"
 
-#pragma auto_inline(off)
-long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570 (the landed body)
-{
-    for (;;) {
-        char ca = *a;
-        if (ca == 0 && *b == 0)
-            return 0;
-        char cb = *b;
-        if (ca < cb)
-            return -1;
-        if (ca > cb)
-            return 1;
-        ++a;
-        ++b;
-    }
-}
-#pragma auto_inline(on)
 
-class CCharString {
-public:
-    CCharStringData* PStringData;                       // +0x00
-    bool operator<(const CCharString& other) const;
-    bool operator==(const CCharString& other) const
-    {
-        if (PStringData == other.PStringData)
-            return true;
-        if (PStringData && other.PStringData && PStringData->m_length == other.PStringData->m_length)
-            return Compare_00411570(PStringData->m_pData, other.PStringData->m_pData) ? false : true;
-        return false;
-    }
-};
 
 namespace std {
 
