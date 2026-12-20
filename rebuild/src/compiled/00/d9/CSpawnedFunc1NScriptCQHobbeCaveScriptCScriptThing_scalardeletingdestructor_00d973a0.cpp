@@ -9,6 +9,10 @@
 // Shape: the compiler's deleting destructor is emitted with the vtable, in a TU that constructs the class: MakeOne is that construction (the
 //   0x00ED7DB0 precedent). The implicit ~CSpawnedFunc1 is expanded into it, the implicit ~CSpawnedFuncBase (engine/CSpawnedFuncBase.h)
 //   called out of line.
+// SuspendableProcess copy: the CScriptThing copy constructor and destructor bodies are visible as in the slot body's own unit, so the
+//   pick-any CSpawnedFunc1<..>::SuspendableProcess copy this unit emits with the vtable (retail 0x012D613C, slot 4) equals its home 0x00D97360.
+#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #define FABLE_RETAIL_NSCRIPT

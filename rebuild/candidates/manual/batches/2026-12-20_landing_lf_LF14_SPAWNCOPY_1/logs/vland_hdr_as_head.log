@@ -1,0 +1,36 @@
+addr       parity           behav  name
+00d973a0   WARN SHARED_HEADER_AVAILABLE CQ_HobbeCaveScript (engine/CQ_HobbeCaveScript.h)
+00d973a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d9da90   WARN SHARED_HEADER_AVAILABLE CQ_HobbeToothContestScript (engine/CQ_HobbeToothContestScript.h)
+00d9da90   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00da29f0   WARN SHARED_HEADER_AVAILABLE CQ_MinionCampScript (engine/CQ_MinionCampScript.h)
+00da29f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00dca6a0   WARN SHARED_HEADER_AVAILABLE CQ_OpeningGraveyardSecretPassageScript (engine/CQ_OpeningGraveyardSecretPassageScript.h)
+00dca6a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00de8340   WARN SHARED_HEADER_AVAILABLE CQ_RansomVictimScript (engine/CQ_RansomVictimScript.h)
+00de8340   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e39510   WARN SHARED_HEADER_AVAILABLE CV_AssassinAttacksScript (engine/CV_AssassinAttacksScript.h)
+00e39510   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ea7650   WARN SHARED_HEADER_AVAILABLE CV_LostTraderScript (engine/CV_LostTraderScript.h)
+00ea7650   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ec5330   WARN SHARED_HEADER_AVAILABLE CV_RockTrollFirstEncounterScript (engine/CV_RockTrollFirstEncounterScript.h)
+00ec5330   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ed99a0   WARN SHARED_HEADER_AVAILABLE CV_TalentlessBardScript (engine/CV_TalentlessBardScript.h)
+00ed99a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ef8d00   WARN SHARED_HEADER_AVAILABLE CPersonalScript_EmptyScript (engine/CPersonalScript_EmptyScript.h)
+00ef8d00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00f09c70   WARN SHARED_HEADER_AVAILABLE CQ_AmbushTradersScript (engine/CQ_AmbushTradersScript.h)
+00f09c70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 11
+  00d973a0 RELOCATION_MATCH CSpawnedFunc1<NScript::CQ_HobbeCaveScript,CScriptThing>::??_G?$CSpawnedFunc1@VCQ_HobbeCaveScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+  00d9da90 RELOCATION_MATCH CSpawnedFunc1<NScript::CQ_HobbeToothContestScript,CScriptThing>::??_G?$CSpawnedFunc1@VCQ_HobbeToothContestScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+  00da29f0 RELOCATION_MATCH CSpawnedFunc1<NScript::CQ_MinionCampScript,CScriptThing>::??_G?$CSpawnedFunc1@VCQ_MinionCampScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+  00dca6a0 RELOCATION_MATCH CSpawnedFunc1<NScript::CQ_OpeningGraveyardSecretPassageScript,CScriptThing>::??_G?$CSpawnedFunc1@VCQ_OpeningGraveyardSecretPassageScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+  00de8340 RELOCATION_MATCH CSpawnedFunc1<NScript::CQ_RansomVictimScript,CScriptThing>::??_G?$CSpawnedFunc1@VCQ_RansomVictimScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+  00e39510 RELOCATION_MATCH CSpawnedFunc1<NScript::CV_AssassinAttacksScript,CScriptThing>::??_G?$CSpawnedFunc1@VCV_AssassinAttacksScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+  00ea7650 RELOCATION_MATCH CSpawnedFunc1<NScript::CV_LostTraderScript,CScriptThing>::??_G?$CSpawnedFunc1@VCV_LostTraderScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+  00ec5330 RELOCATION_MATCH CSpawnedFunc1<NScript::CV_RockTrollFirstEncounterScript,CScriptThing>::??_G?$CSpawnedFunc1@VCV_RockTrollFirstEncounterScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+  00ed99a0 RELOCATION_MATCH CSpawnedFunc1<NScript::CV_TalentlessBardScript,CScriptThing>::??_G?$CSpawnedFunc1@VCV_TalentlessBardScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+  00ef8d00 RELOCATION_MATCH CSpawnedFunc1<NScript::CPersonalScript_EmptyScript,CScriptThing>::??_G?$CSpawnedFunc1@VCPersonalScript_EmptyScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+  00f09c70 RELOCATION_MATCH CSpawnedFunc1<NScript::CQ_AmbushTradersScript,CScriptThing>::??_G?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@UAEPAXI@Z

@@ -1,0 +1,8 @@
+??_7?$CSpawnedFunc1@VCV_LostTraderScript@NScript@@VCScriptThing@@@@6B@ retail vftable not found
+??_7CIsThingAlive@NScript@@6B@ retail vftable not found
+??_7CPredicateBase@NScript@@6B@ retail vftable not found
+00ea59e0.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00ea59e0.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 OK notes 0
+  0 OK 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z ??_G bytes EQ (87)
+GATE2 BAD

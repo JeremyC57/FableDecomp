@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00da0ef0   RELOCATION_MATCH PASS   Main
+00de6c20   RELOCATION_MATCH PASS   Main
+00ea59e0   RELOCATION_MATCH PASS   Main
+00f063b0   RELOCATION_MATCH PASS   Main
+00f0d630   RELOCATION_MATCH PASS   Main
+
+WINS: 5
+  00da0ef0 RELOCATION_MATCH NScript::CQ_MinionCampScript::CBriarRose::?Main@CBriarRose@CQ_MinionCampScript@NScript@@EAEXXZ
+  00de6c20 RELOCATION_MATCH NScript::CQ_RansomVictimScript::CVictim::?Main@CVictim@CQ_RansomVictimScript@NScript@@EAEXXZ
+  00ea59e0 RELOCATION_MATCH NScript::CV_LostTraderScript::CLostTraderBrother::?Main@CLostTraderBrother@CV_LostTraderScript@NScript@@EAEXXZ
+  00f063b0 RELOCATION_MATCH NScript::CQ_AmbushTradersScript::CAT_BanditAlly::?Main@CAT_BanditAlly@CQ_AmbushTradersScript@NScript@@EAEXXZ
+  00f0d630 RELOCATION_MATCH NScript::CQ_AmbushTradersScript::CAT_ConvoySpy::?Main@CAT_ConvoySpy@CQ_AmbushTradersScript@NScript@@EAEXXZ

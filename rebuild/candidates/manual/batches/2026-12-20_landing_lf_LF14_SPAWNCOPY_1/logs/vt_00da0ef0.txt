@@ -1,0 +1,5 @@
+??_7?$CSpawnedFunc1@VCQ_MinionCampScript@NScript@@VCScriptThing@@@@6B@ retail vftable not found
+??_7?$CSpawnedFunc@VCQ_MinionCampScript@NScript@@@@6B@ retail vftable not found
+??_7CIsThingAlive@NScript@@6B@ retail vftable not found
+??_7CPredicateBase@NScript@@6B@ retail vftable not found
+GATE2 BAD

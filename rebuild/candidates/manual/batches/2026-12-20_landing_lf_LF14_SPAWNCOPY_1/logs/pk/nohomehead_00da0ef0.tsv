@@ -1,0 +1,13 @@
+??0?$CSpawnedFunc1@VCQ_MinionCampScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_MinionCampScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z
+??0?$CSpawnedFunc@VCQ_MinionCampScript@NScript@@@@QAE@ABVCCharString@@KPAVCQ_MinionCampScript@NScript@@P823@AEXXZ@Z
+??0?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+??0CPredicateBase@NScript@@QAE@XZ
+??0CRGBColour@@QAE@EEEE@Z
+??1CPredicateBase@NScript@@UAE@XZ
+??_G?$CSpawnedFunc@VCQ_MinionCampScript@NScript@@@@UAEPAXI@Z
+?DoChant@CBriarRose@CQ_MinionCampScript@NScript@@AAEXXZ
+?DoOnHeroHitSpeech@CBriarRose@CQ_MinionCampScript@NScript@@AAEXXZ
+?GetTime@CTimer@@QBEJXZ
+?SuspendableProcess@?$CSpawnedFunc@VCQ_MinionCampScript@NScript@@@@UAEXXZ
+?size@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBEIXZ

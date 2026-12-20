@@ -20,6 +20,9 @@
 //   the state-4 body must be its own `if (stateBrain == 4) { }` block (a3) so the Trader thing shares HomePos's slot +0x2C and both
 //   exit through the shared ~CScriptThing pad (with `if (stateBrain != 4) return;` the trader got +0x40: a2, 16 lines). The hero-lag
 //   test is `GetDistance(Me, Home) < GetDistance(Hero, Home)` (left operand first, `test ah,0x41`; a1 had the operands swapped).
+// SuspendableProcess: declared, not defined, here (rule 4 / R4b): the CSpawnedFunc1<..> vtable this Main stores (retail 0x012EE360) names
+//   slot 4 out of line, home 0x00EA7610, so this unit emits no differing copy of it.
+#define FABLE_RETAIL_CSPAWNEDFUNC1_CALL_PROCESS_PASS33
 #define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_CLEVELSCRIPTBASE

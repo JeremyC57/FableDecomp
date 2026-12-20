@@ -1,0 +1,9 @@
+selection	2	2	same
+size	40	40	same
+value	0	0	same
+bytes	8f5850b3c931c56a8d93bd545faedc62e0a54b1b	8f5850b3c931c56a8d93bd545faedc62e0a54b1b	same
+relocs	3	3	same
+  reloc	+7	type 20	??1CScriptThing@@UAE@XZ
+  reloc	+e	type 20	??1CSpawnedFuncBase@@UAE@XZ
+  reloc	+1b	type 20	??3@YAXPAX@Z
+IDENTICAL

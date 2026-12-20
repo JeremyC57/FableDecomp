@@ -1,0 +1,11 @@
+00d973a0 no-home debt copy changed: ??0?$CSpawnedFunc1@VCQ_HobbeCaveScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_HobbeCaveScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z
+00d9da90 no-home debt copy changed: ??0?$CSpawnedFunc1@VCQ_HobbeToothContestScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_HobbeToothContestScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z
+00da29f0 no-home debt copy changed: ??0?$CSpawnedFunc1@VCQ_MinionCampScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_MinionCampScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z
+00dca6a0 no-home debt copy changed: ??0?$CSpawnedFunc1@VCQ_OpeningGraveyardSecretPassageScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_OpeningGraveyardSecretPassageScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z
+00de8340 no-home debt copy changed: ??0?$CSpawnedFunc1@VCQ_RansomVictimScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_RansomVictimScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z
+00e39510 no-home debt copy changed: ??0?$CSpawnedFunc1@VCV_AssassinAttacksScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCV_AssassinAttacksScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z
+00ea7650 no-home debt copy changed: ??0?$CSpawnedFunc1@VCV_LostTraderScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCV_LostTraderScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z
+00ec5330 no-home debt copy changed: ??0?$CSpawnedFunc1@VCV_RockTrollFirstEncounterScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCV_RockTrollFirstEncounterScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z
+00ed99a0 no-home debt copy changed: ??0?$CSpawnedFunc1@VCV_TalentlessBardScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCV_TalentlessBardScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z
+00ef8d00 no-home debt copy changed: ??0?$CSpawnedFunc1@VCPersonalScript_EmptyScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCPersonalScript_EmptyScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z
+00f09c70 no-home debt copy changed: ??0?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_AmbushTradersScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z

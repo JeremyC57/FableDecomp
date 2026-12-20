@@ -16,6 +16,9 @@
 // Data: engine/CQ_MinionCampScript.h (new, chunk 809).
 // Shape: generated entity script (T-check at the start of every nested block and after every WAIT loop); DoChant and
 //   DoOnHeroHitSpeech (both PDB name sets, no retail copy) expanded.
+// SuspendableProcess: declared, not defined, here (rule 4 / R4b): the CSpawnedFunc1<..> vtable this Main stores (retail 0x012D7064) names
+//   slot 4 out of line, home 0x00DA29B0, so this unit emits no differing copy of it.
+#define FABLE_RETAIL_CSPAWNEDFUNC1_CALL_PROCESS_PASS33
 #include "fable_compiler.h"
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_CLEVELSCRIPTBASE

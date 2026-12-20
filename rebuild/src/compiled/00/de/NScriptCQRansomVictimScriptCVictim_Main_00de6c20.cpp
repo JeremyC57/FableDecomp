@@ -6,6 +6,9 @@
 // Identity (proven, two sources): the Ego_r.pdb / FableWin.pdb name sets hold ?Main@CVictim@CQ_RansomVictimScript@NScript@@EAEXXZ
 //   (private virtual); the address has one .rdata reference, slot 1 of the entity vtable 0x012DD1AC that the landed
 //   CVictim::Alloc 0x00DE1A50 stores.
+// SuspendableProcess: declared, not defined, here (rule 4 / R4b): the CSpawnedFunc1<..> vtable this Main stores (retail 0x012DD860) names
+//   slot 4 out of line, home 0x00DE8300, so this unit emits no differing copy of it.
+#define FABLE_RETAIL_CSPAWNEDFUNC1_CALL_PROCESS_PASS33
 #define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
 #define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
 #define FABLE_RETAIL_CPREDICATEBASE_ORIGINAL_MEMBERS

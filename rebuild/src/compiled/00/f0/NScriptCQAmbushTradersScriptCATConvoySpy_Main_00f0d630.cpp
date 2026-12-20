@@ -16,6 +16,9 @@
 //   pGlobalScriptDef AmbushTradersQuestSuccessReward +0x9fc, AmbushTradersQuestSuccessBonus +0xa00.
 // Shape: generated entity script (CAT_ConvoyMember 0x00F0CAA0 / CAT_BanditAlly 0x00F063B0 models): function-scope locals (the
 //   expression name, the teleport record, an unused CScriptThing, seh_me), a T-check before every statement, `for (;;)` main loop.
+// SuspendableProcess: declared, not defined, here (rule 4 / R4b): the CSpawnedFunc1<..> vtable this Main stores (retail 0x012F7EBC) names
+//   slot 4 out of line, home 0x00F06370, so this unit emits no differing copy of it.
+#define FABLE_RETAIL_CSPAWNEDFUNC1_CALL_PROCESS_PASS33
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
 #define FABLE_RETAIL_CCHARSTRING

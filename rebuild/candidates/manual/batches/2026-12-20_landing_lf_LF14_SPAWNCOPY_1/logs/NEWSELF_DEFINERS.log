@@ -1,0 +1,18 @@
+orphan check: 15 symbols to census (--symbols)
+orphan check: 4186 landed candidate objects
+orphan check: symbol cache 4186 hits, 0 compiled ($S/orphan_cache)
+  ??_G?$CSpawnedFunc1@VCPersonalScript_EmptyScript@NScript@@VCScriptThing@@@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_G?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@UAEPAXI@Z: 6 landed objects define or reference it, 6 not cleared
+  ??_G?$CSpawnedFunc1@VCQ_HobbeCaveScript@NScript@@VCScriptThing@@@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_G?$CSpawnedFunc1@VCQ_HobbeToothContestScript@NScript@@VCScriptThing@@@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_G?$CSpawnedFunc1@VCQ_MinionCampScript@NScript@@VCScriptThing@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CSpawnedFunc1@VCQ_OpeningGraveyardSecretPassageScript@NScript@@VCScriptThing@@@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_G?$CSpawnedFunc1@VCV_AssassinAttacksScript@NScript@@VCScriptThing@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CSpawnedFunc1@VCV_LostTraderScript@NScript@@VCScriptThing@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CSpawnedFunc1@VCV_RockTrollFirstEncounterScript@NScript@@VCScriptThing@@@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_G?$CSpawnedFunc1@VCV_TalentlessBardScript@NScript@@VCScriptThing@@@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Main@CAT_BanditAlly@CQ_AmbushTradersScript@NScript@@EAEXXZ: 4 landed objects define or reference it, 4 not cleared
+  ?Main@CAT_ConvoySpy@CQ_AmbushTradersScript@NScript@@EAEXXZ: 4 landed objects define or reference it, 4 not cleared
+  ?Main@CBriarRose@CQ_MinionCampScript@NScript@@EAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Main@CLostTraderBrother@CV_LostTraderScript@NScript@@EAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Main@CVictim@CQ_RansomVictimScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared

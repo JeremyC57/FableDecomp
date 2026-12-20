@@ -20,6 +20,9 @@
 //   Var +0xa60.
 // Shape: generated entity script (the CAT_ConvoyMember 0x00F0CAA0 model): a T-check before every statement, WAIT_UNTIL loops,
 //   `for (;;) { ...; NewScriptFrame(); T-return; }` main loop; the expression name is a function-scope CCharString.
+// SuspendableProcess: declared, not defined, here (rule 4 / R4b): the CSpawnedFunc1<..> vtable this Main stores (retail 0x012F7EBC) names
+//   slot 4 out of line, home 0x00F06370, so this unit emits no differing copy of it.
+#define FABLE_RETAIL_CSPAWNEDFUNC1_CALL_PROCESS_PASS33
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
 #define FABLE_RETAIL_CCHARSTRING

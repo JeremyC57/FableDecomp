@@ -1,0 +1,19 @@
+SAME	0x00D973A0 new self (pickany) v 0x00D95910 (pickany): ??_G?$CSpawnedFunc1@VCQ_HobbeCaveScript@NScript@@VCScriptThing@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00D9DA90 new self (pickany) v 0x00D9D4F0 (pickany): ??_G?$CSpawnedFunc1@VCQ_HobbeToothContestScript@NScript@@VCScriptThing@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00DA29F0 new self (pickany) v 0x00DA0EF0 (pickany): ??_G?$CSpawnedFunc1@VCQ_MinionCampScript@NScript@@VCScriptThing@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00DCA6A0 new self (pickany) v 0x00DC93F0 (pickany): ??_G?$CSpawnedFunc1@VCQ_OpeningGraveyardSecretPassageScript@NScript@@VCScriptThing@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00EA7650 new self (pickany) v 0x00EA59E0 (pickany): ??_G?$CSpawnedFunc1@VCV_LostTraderScript@NScript@@VCScriptThing@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00EC5330 new self (pickany) v 0x00EC4A00 (pickany): ??_G?$CSpawnedFunc1@VCV_RockTrollFirstEncounterScript@NScript@@VCScriptThing@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00ED99A0 new self (pickany) v 0x00ED8680 (pickany): ??_G?$CSpawnedFunc1@VCV_TalentlessBardScript@NScript@@VCScriptThing@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00EF8D00 new self (pickany) v 0x00EF87D0 (pickany): ??_G?$CSpawnedFunc1@VCPersonalScript_EmptyScript@NScript@@VCScriptThing@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00F09C70 new self (pickany) v 0x00F05F30 (pickany): ??_G?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00F09C70 new self (pickany) v 0x00F063B0 (pickany): ??_G?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00F09C70 new self (pickany) v 0x00F083A0 (pickany): ??_G?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00F09C70 new self (pickany) v 0x00F08E90 (pickany): ??_G?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00F09C70 new self (pickany) v 0x00F09420 (pickany): ??_G?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00F09C70 new self (pickany) v 0x00F09530 (pickany): ??_G?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00F09C70 new self (pickany) v 0x00F09640 (pickany): ??_G?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00F09C70 new self (pickany) v 0x00F0D630 (pickany): ??_G?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+HEAD	00de6c20 (strong) v 0x00CD4450 (pickany): ??0CTimer@@QAE@XZ
+HEAD	00de6c20 (strong) v 0x00CD4470 (pickany): ??1CTimer@@QAE@XZ
+HEAD	00f0d630 (pickany) v 0x00F0D470 (strong): ??0TeleportData@CQ_AmbushTradersScript@NScript@@QAE@XZ
