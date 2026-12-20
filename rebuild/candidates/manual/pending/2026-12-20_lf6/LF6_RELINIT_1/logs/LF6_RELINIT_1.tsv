@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00834970	LF6	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@SIXPAX@Z	00834970	
+00834d30	LF6	respell	X_self	self_other	?Reset@?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@QAEXPAVCRelationshipsInit@CThingAICreature@@@Z	00834d30	

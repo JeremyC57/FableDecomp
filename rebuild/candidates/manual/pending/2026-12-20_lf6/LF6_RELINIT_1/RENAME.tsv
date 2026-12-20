@@ -1,0 +1,4 @@
+old	new	address	note
+?FreeSelf_00834970@CClass_00834970@@QAEXXZ	?DeleteData@?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@SIXPAX@Z	00834970	the self (respell_batch)
+?Reset@CCountedPointer_00834970@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@QAEXPAVCRelationshipsInit@CThingAICreature@@@Z	00834d30	the self (respell_batch)
+?Destroy_00834970@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@SIXPAX@Z	00834d30	the call / reference to 0x00834970 (respell_batch)

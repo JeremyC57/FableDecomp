@@ -1,0 +1,2 @@
+address	head_leaf	new_leaf	map_old	map_new
+00834d30	?Reset@CCountedPointer_00834970@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@QAEXPAVCRelationshipsInit@CThingAICreature@@@Z	?Destroy_00834970@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@SIXPAX@Z
