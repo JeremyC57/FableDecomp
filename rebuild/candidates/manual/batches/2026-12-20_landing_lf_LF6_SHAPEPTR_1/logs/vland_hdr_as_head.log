@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00762ab0   WARN SHARED_HEADER_AVAILABLE CTCShapeManager (engine/CTCShapeManager.h)
+00762ab0   WARN RELOC_NAME: ??0CPointVector@@QAE@ABU0@@Z -> 006f0810 labelled 'std::vector<C3DVector>::vector'
+00762ab0   RELOCATION_MATCH PASS   InitialiseFrom
+
+WINS: 1
+  00762ab0 RELOCATION_MATCH CTCShapeManager::?InitialiseFrom@CTCShapeManager@@QAEXPBV1@@Z

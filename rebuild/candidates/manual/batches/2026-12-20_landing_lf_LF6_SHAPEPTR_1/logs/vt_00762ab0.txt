@@ -1,0 +1,9 @@
+00762ab0.obj ??_7CBasicShape@NShape@@6B@ retail 0126a31c slots 1 BAD notes 0
+  0 BAD 00765b10 ?v00@CBasicShape@NShape@@UAEXXZ want ?ScalarDeletingDestructor@CBasicShape@@QAEPAXI@Z
+  RETAIL_LONGER next dword 00765040 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 5, 1 emitted (our table is short)
+00762ab0.obj ??_7CShape@NShape@@6B@ retail 0126a208 slots 1 BAD notes 0
+  0 BAD 00764fc0 ?v00@CShape@NShape@@UAEXXZ want ??_ECShape@NShape@@UAEPAXI@Z;??_GCShape@NShape@@UAEPAXI@Z
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 5, 1 emitted (our table is short)
+GATE2 BAD

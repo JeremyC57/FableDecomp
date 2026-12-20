@@ -1,3 +1,4 @@
+// Leaf: ?InitialiseFrom@CTCShapeManager@@QAEXPBV1@@Z
 // CTCShapeManager::InitialiseFrom(const CTCShapeManager* other) -- rebuild this manager's persistent shapes as basic shapes over copies of the other manager's point lists
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00762AB0, 230 bytes (`ret 4`).
@@ -42,20 +43,19 @@ struct CBasicShape : CShape {                       // vtable 0x0126A31C
     CBasicShape(CTCShapeManager* owner, const CPointVector& points) : CShape(owner, points), Subdivisions() { }
 };
 }
-void __fastcall Destroy_00763a10(void* object);     // 0x00763A10: the per-type deleter stored in the count block
-class CCPPointerInfo { public:
-    long References;                                // +0
-    void (__fastcall* PfnDestroy)(void*);           // +4
-    void* Object;                                   // +8
-    CCPPointerInfo(void* object) : References(1), PfnDestroy(Destroy_00763a10), Object(object) { }
-};
-struct CShapePointer {                              // CCountedPointer<NShape::CShape>
-    NShape::CShape* Data;
-    CCPPointerInfo* Info;
-    CShapePointer(NShape::CShape* p) : Data(p) { if (Data) Info = new CCPPointerInfo(Data); else Info = 0; }
-    CShapePointer(const CShapePointer& other);
-    ~CShapePointer();
-};
+// Caller port (LF6 link-first): the local CCPPointerInfo / CShapePointer count-block model retires onto the shared
+// engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount / DeleteFunc / Data).
+// FABLE_RETAIL_CCOUNTEDPOINTER: the raw-pointer constructor tests the stored member (`if (Data)`), as the local model did;
+// the copy constructor and destructor stay declared only (COPY_DECL_ONLY / DTOR_DECL_ONLY), as the local model declared them;
+// DeleteData 0x00763A10 (FableWin.pdb ?DeleteData@?$CCountedPointer@VCShape@NShape@@@@SIXPAX@Z, the landed row) is declared only
+// (was the made-up, unresolved ?Destroy_00763a10@@YIXPAX@Z). AddNewShape 0x00762580 now takes the PDB parameter type
+// (Ego_r.pdb / FableWin.pdb ?AddNewShape@CTCShapeManager@@QAEXV?$CCountedPointer@VCShape@NShape@@@@@Z; was UCShapePointer).
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+#define FABLE_RETAIL_CCOUNTEDPOINTER_COPY_DECL_ONLY
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY
+#include "engine/CCountedPointer.h"
+typedef CCountedPointer<NShape::CShape> CShapePointer;
 class CTCShapeManager { public:
     virtual void v00();
     void*          ParentThing;                     // +0x04 (CTCBase)

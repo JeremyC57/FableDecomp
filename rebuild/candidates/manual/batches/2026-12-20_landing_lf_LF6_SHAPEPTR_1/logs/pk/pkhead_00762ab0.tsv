@@ -1,0 +1,10 @@
+# leaf ?InitialiseFrom@CTCShapeManager@@QAEXPBV1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CPointVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CPointVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0CShape@NShape@@QAE@PAVCTCShapeManager@@ABUCPointVector@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CSubdivisionVector@NShape@@QAE@XZ
+NEQ_AMBIG	NEQ	00761bd0	c	pickany	37	43	n	n	??1CShape@NShape@@QAE@XZ
+NEQ_AMBIG	NEQ	00765050	c	pickany	37	43	n	n	??1CShape@NShape@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@PAX@Z
+NOADDR	NOADDR	-	-	pickany	78	-	n	n	??0CShapePointer@@QAE@PAVCShape@NShape@@@Z
+NOADDR	NOADDR	-	-	pickany	61	-	n	n	??0CBasicShape@NShape@@QAE@PAVCTCShapeManager@@ABUCPointVector@@@Z
