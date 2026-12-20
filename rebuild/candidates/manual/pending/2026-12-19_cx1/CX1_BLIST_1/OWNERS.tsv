@@ -1,0 +1,4 @@
+address	leaf
+00cb1030	?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z
+00cb13f0	?RemoveI@CBaseList@@IAEPAXPAU__POSITION@@@Z
+00cb1900	?RemoveHeadI@CBaseList@@IAEPAXXZ

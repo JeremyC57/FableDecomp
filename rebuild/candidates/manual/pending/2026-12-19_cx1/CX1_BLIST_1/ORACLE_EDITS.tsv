@@ -1,0 +1,3 @@
+address	field	old	new
+00cb1900	name	CPersistTraits<CReactionFrequencyTraitsArray>::~CPersistTraits<CReactionFrequencyTraitsArray>	CBaseList::RemoveHeadI
+00cb1030	name	CReactionManager::CReactionManager::PopReactionQueue	CMsgThread::GetThreadMsg

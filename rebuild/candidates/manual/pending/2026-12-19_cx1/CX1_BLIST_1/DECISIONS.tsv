@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+00cb1900	?RemoveHeadI@CBaseList@@IAEPAXXZ	pdb	vendor_signatures.tsv (strmbase-dxsdk-sum2004 BaseClasses/wxlist.cpp, high, 9 bytes verified): ?RemoveHeadI@CBaseList@@IAEPAXXZ; body `return RemoveI((POSITION)m_pFirst);` (`mov eax,[ecx] ; push eax ; call 0x00CB13F0`, thiscall); callers CMsgThread::GetThreadMsg 0x00CB1030 (twice) and the out-of-line CGenericList<CMsg>::RemoveHead thunk 0x00CB0CC0 (`jmp 0x00CB1900`, no row)	CODEX
+00cb13f0	?RemoveI@CBaseList@@IAEPAXPAU__POSITION@@@Z	pdb	vendor_signatures.tsv (wxlist.cpp, 109 bytes): ?RemoveI@CBaseList@@IAEPAXPAU__POSITION@@@Z (protected, as DX9 wxlist.h declares the I-suffixed internals); the landed ?RemoveI@CBaseList@@QAEPAXPAU__POSITION@@@Z (public) was bound by no row	CODEX

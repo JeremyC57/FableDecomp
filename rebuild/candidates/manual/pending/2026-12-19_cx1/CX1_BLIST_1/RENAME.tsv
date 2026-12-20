@@ -1,0 +1,5 @@
+old	new	address	note
+?Pop@CReactionQueue_00cb1030@@QAEPAUSReaction_00cb1030@@XZ	?RemoveHeadI@CBaseList@@IAEPAXXZ	00cb1030	the call / reference to 0x00CB1900 (respell_batch)
+?RemoveI@CBaseList@@QAEPAXPAU__POSITION@@@Z	?RemoveI@CBaseList@@IAEPAXPAU__POSITION@@@Z	00cb13f0	the self (respell_batch)
+?dtor_CPersistTraits_CReactionFrequencyTraitsArray_@@YIXPAUCPersistTraits_CReactionFrequencyTraitsArray_@@@Z	?RemoveHeadI@CBaseList@@IAEPAXXZ	00cb1900	the self (respell_batch)
+?PersistTraitsHelper_00cb13f0@@YGXPAX@Z	?RemoveI@CBaseList@@IAEPAXPAU__POSITION@@@Z	00cb1900	the call / reference to 0x00CB13F0 (respell_batch)

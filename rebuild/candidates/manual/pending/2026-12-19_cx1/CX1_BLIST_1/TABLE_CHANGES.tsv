@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?PersistTraitsHelper_00cb13f0@@YGXPAX@Z	00cb13f0	00cb1900	respell_batch CX1_BLIST_1: every binder of this spelling is respelt (00cb1900)
+delete	?Pop@CReactionQueue_00cb1030@@QAEPAUSReaction_00cb1030@@XZ	00cb1900	00cb1030	respell_batch CX1_BLIST_1: every binder of this spelling is respelt (00cb1030)
+add	?RemoveHeadI@CBaseList@@IAEPAXXZ	00cb1900	00cb1030	respell_batch CX1_BLIST_1: the PDB spelling, bound by 00cb1030
+add	?RemoveI@CBaseList@@IAEPAXPAU__POSITION@@@Z	00cb13f0	00cb13f0	respell_batch CX1_BLIST_1: the PDB spelling, bound by 00cb13f0

@@ -1,0 +1,2 @@
+address	head_leaf	new_leaf	map_old	map_new
+00cb1030	?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z	?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z	?Pop@CReactionQueue_00cb1030@@QAEPAUSReaction_00cb1030@@XZ	?RemoveHeadI@CBaseList@@IAEPAXXZ
