@@ -1185,3 +1185,21 @@ Slot 20 is dropped. Homes 2, 7 and 12-18 land as ordinary kits.
    - every kit lists its home changes in README (address, class, form, copies retired);
    - a shape that fails the gate on two homes in a row stops for that family and goes to main with the residue;
    - explicit template instantiations from a shared header stay outside rule 3, as before.
+
+## 2026-12-19 night advisor ruling R4b: a differing pick-any caller copy against a pick-any home becomes a declaration (extends rule 4)
+Case (LF6, LF2_CPTRCTOR_1 / LF6_CPTRCTOR_2): a caller emits its own pick-any copy of a header-inline function (CCountedPointer ctor)
+whose bytes differ from the home (65 against 62 bytes). Retail calls the function out of line. Rule 4's "pick-any against pick-any stays as
+it is" was written for identical copies, which are harmless. A differing copy of the same spelling is a link breaker (the linker may keep
+either body). The caller may switch the copy off with a guarded opt-in before its header include (e.g. FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR),
+so the header declares instead of defines, in the same kit as the home. This is a declaration edit, not a rule 3 home change.
+Conditions, per caller (all must hold, else the row stays held):
+1. The caller's retail call target, from its census reference, is the home's address. This separates the case from "different classes, differing
+   -> each class's own version".
+2. The caller's leaf is byte- and relocation-identical before and after (leafeq).
+3. The object diff, HEAD against new: exactly that one COMDAT leaves, exactly that spelling becomes undefined, and every other section is equal.
+   The opt-in is class-wide, so this check guards the other instantiations.
+4. Gate step 6b afterwards shows every remaining definer of the spelling IDENTICAL to the home, and the row link shows 0 LNK2005.
+5. The README lists each caller edit (caller, spelling, home, copy size against retail size) and gives the cause of the size difference in one line.
+Tools: a private respell_batch copy may accept a no-pair caller edit, only for rows in an explicit kit list (caller, symbol, home); its patch goes
+back to main. land_check.sh stays unmodified. The home is never made a strong specialization only to satisfy --decl. Pilot: LF6's six rows
+(0x0065E1DB, 0x0065E29D, 0x0041956C, 0x0065E198, 0x0065E2E0, 0x0056C880); scale after the pilot lands.
