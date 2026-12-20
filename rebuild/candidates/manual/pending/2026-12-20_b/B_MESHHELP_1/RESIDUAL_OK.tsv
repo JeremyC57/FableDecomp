@@ -1,0 +1,4 @@
+symbol	reason
+??0CCharString@FableFill_00a31f20@@QAE@ABV01@@Z	respell_batch: the text census greps `CCharString::CCharString`, which also matches 2169 other landed rows and 2196 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0099EC30
+?__uninitialized_copy@std@@YIPAVC3DGeneratorObject@@PBV2@0PAV2@ABU__false_type@1@@Z	respell_batch: the text census greps `std::__uninitialized_copy`, which also matches 373 other landed rows and 115 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A31EC0
+?__uninitialized_fill_n@std@@YIPAUC3DGeneratorObject@FableFill_00a31f20@@PAU23@KABU23@ABU__false_type@@@Z	respell_batch: the text census greps `std::__uninitialized_fill_n`, which also matches 210 other landed rows and 96 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A31F20

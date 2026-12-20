@@ -1,0 +1,571 @@
+diff --git a/rebuild/include/engine/CAIStateGroupBase.h b/rebuild/include/engine/CAIStateGroupBase.h
+index bc9b9b82ec..c7bb99c37a 100644
+--- a/rebuild/include/engine/CAIStateGroupBase.h
++++ b/rebuild/include/engine/CAIStateGroupBase.h
+@@ -335,6 +335,37 @@ FABLE_STATIC_ASSERT_AT(255, offsetof(CAIStateGroupBase, PBrain) == 0x4);
+ FABLE_STATIC_ASSERT_AT(256, offsetof(CAIStateGroupBase, Name) == 0xc);
+ FABLE_STATIC_ASSERT_AT(257, offsetof(CAIStateGroupBase, Enabled) == 0x12);
+ 
++#if defined(FABLE_RETAIL_CAISTATEGROUPBASE_WAITMESSAGE) && defined(FABLE_RETAIL_CAISTATEGROUPBASE_WAITMESSAGE_BODY)
++// Opt-in (B3, row 0x0091A670 and its binders 0x00968460 / 0x00968510): the body of the member template
++// ??$AIAction_WaitForMessageCallback@<filter>@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABV<filter>@@PAPBVCMessageEvent@@@Z
++// (Ego_r.pdb + FableWin.pdb; one COMDAT per filter type, retail 0x0091A670 for CFilter_Bind3<IsOfType, IsOriginatedByThing,
++// IsTargettedAtThing>): stop at once when the group is stopping, else look for a matching message, suspend the brain's process and
++// look again while repeat is ACTION_REPEAT_UNTIL_FINISHED. Defined after the class, not inline: the row and every caller TU emit one
++// identical pick-any copy. MSVC resolves the body at instantiation, so the includer needs CWorld (GetMessageEventManager() const),
++// CAIBrain (SuspendSuspendableProcess) and CMessageEventManager (FindMostRecentMessage) complete before its first call.
++template<class Filter> EAIActionReturn CAIStateGroupBase::AIAction_WaitForMessageCallback(EAIActionRepeat repeat,const Filter& filter,const CMessageEvent** event)
++{
++    if (IsStopping())
++        return AI_ACTION_TERMINATE_PROCESS;
++    EAIActionReturn result;
++    do {
++        const CMessageEventManager& manager = PeekWorld().GetMessageEventManager();
++        *event = manager.FindMostRecentMessage(filter);
++        if (*event) {
++            result = AI_ACTION_FINISHED;
++            break;
++        }
++        PBrain->SuspendSuspendableProcess();
++        if (IsStopping()) {
++            result = AI_ACTION_TERMINATE_PROCESS;
++            break;
++        }
++        result = AI_ACTION_IN_PROGRESS;
++    } while (repeat == ACTION_REPEAT_UNTIL_FINISHED);
++    return result;
++}
++#endif
++
+ #else // flattened Ego_r layout (the landed default)
+ #include <stddef.h>
+ #include "rebuild_abi.h"
+diff --git a/rebuild/include/engine/CAIStateGroup_GoToPub.h b/rebuild/include/engine/CAIStateGroup_GoToPub.h
+index 24fe436001..28bb333bb6 100644
+--- a/rebuild/include/engine/CAIStateGroup_GoToPub.h
++++ b/rebuild/include/engine/CAIStateGroup_GoToPub.h
+@@ -34,6 +34,10 @@ protected:
+     bool Drink();
+     bool PayAtBar();
+ #endif
++#ifdef FABLE_RETAIL_CAISTATEGROUP_GOTOPUB_PAYMENTREPLY
++    // Opt-in (B3, row 0x00947E20): Ego_r.pdb / FableWin.pdb ?GetPaymentRequestReplyMessage@CAIStateGroup_GoToPub@@IAE_NXZ (protected).
++    bool GetPaymentRequestReplyMessage();                                   // 0x00947E20
++#endif
+ #ifdef FABLE_RETAIL_CAISTATEGROUP_GOTOPUB_WALKTOSEATANDSIT
+     // Opt-in (egod e12, row 0x00949580): Ego_r.pdb / FableWin.pdb ?WalktoSeatAndSit@CAIStateGroup_GoToPub@@IAE_N_N@Z (protected;
+     // Ego_d parameter name). Declaration only.
+diff --git a/rebuild/include/engine/CMessageEventFilters.h b/rebuild/include/engine/CMessageEventFilters.h
+index 7f353d20b1..760896860c 100644
+--- a/rebuild/include/engine/CMessageEventFilters.h
++++ b/rebuild/include/engine/CMessageEventFilters.h
+@@ -79,10 +79,16 @@ private:
+ };
+ class CMessageEventFilter_IsOriginatedByThing:public std::unary_function<CMessageEvent,bool> {
+ public:
++#ifdef FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINATED_CTOR_DECL
++ // Opt-in (B3, row 0x00947E20): the constructor declared only, for a TU that calls the strong home
++ // ??0CMessageEventFilter_IsOriginatedByThing@@QAE@ABVCThing@@@Z 0x006AF2B0 without emitting a pick-any copy of it.
++ CMessageEventFilter_IsOriginatedByThing(const CThing& thing);                                       // 0x006AF2B0
++#else
+ #ifdef _MSC_VER
+  __declspec(noinline)
+ #endif
+  CMessageEventFilter_IsOriginatedByThing(const CThing& thing):UID(thing.GetUniqueID()){}
++#endif
+ #ifdef FABLE_RETAIL_MINION_GOSSIP_PREDICATES_PASS29
+     bool operator()(const CMessageEvent& event) const;
+ #else
+diff --git a/rebuild/include/engine/CMessageEventManager.h b/rebuild/include/engine/CMessageEventManager.h
+index 20df428f24..75471ca1d7 100644
+--- a/rebuild/include/engine/CMessageEventManager.h
++++ b/rebuild/include/engine/CMessageEventManager.h
+@@ -84,6 +84,22 @@ const long CMessageEventManager::FindAllMessages(const TFilter& filter,
+ }
+ #endif
+ 
++#if defined(FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL) && defined(FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_OUTOFLINE) && !defined(FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT)
++// Opt-in (B3, binders 0x00968460 / 0x00968510 of row 0x0091A670): the FINDRECENT body defined after the class, not inline, so a TU sees
++// the member template's body (the retail header held it) but /O2 (/Ob1) does not inline it: its callers call the COMDAT out of line
++// (FindMostRecentMessage<CFilter_Bind3<IsOfType, IsOriginatedByThing, IsTargettedAtThing> > 0x0091A5B0) and the TU emits a pick-any copy.
++// The same walk as FINDRECENT. Needs the complete CMessageEvent (engine/CMessageEvent.h) at instantiation.
++template<class TFilter> const CMessageEvent* CMessageEventManager::FindMostRecentMessage(const TFilter& filter) const
++{
++ for (std::list<CMessageEvent>::const_iterator it = Messages.begin(); it != Messages.end(); ++it) {
++  const CMessageEvent* message = &*it;
++  if (filter(*message))
++   return message;
++ }
++ return 0;
++}
++#endif
++
+ #ifdef FABLE_RETAIL_MINION_CONFIRMATION_PASS29
+ // Fidelity: scaffolding, not retail. Physical list<CMessageEvent>::erase owner 004937cb uses size optimization.
+ // The block ends with optimize("", on). Include before any row-head optimization pragma.
+diff --git a/rebuild/src/compiled/00/91/CAIStateGroupBase_WaitForMessageEvent_0091a670.cpp b/rebuild/src/compiled/00/91/CAIStateGroupBase_WaitForMessageEvent_0091a670.cpp
+index bed47d3e62..d0e2373240 100644
+--- a/rebuild/src/compiled/00/91/CAIStateGroupBase_WaitForMessageEvent_0091a670.cpp
++++ b/rebuild/src/compiled/00/91/CAIStateGroupBase_WaitForMessageEvent_0091a670.cpp
+@@ -1,64 +1,98 @@
+-// CAIStateGroupBase::WaitForMessageEvent(long waitMode, const CFilter_Bind3& filter, CMessageEvent** event) -- AI state-group coroutine helper: poll the world's message-event manager for the most recent message passing a Bind3<IsOfType, HasExtraData, OccuredBetween> filter, yielding a frame between polls
+-// Leaf: WaitForMessageEvent
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0091A670, length 120 bytes (ret 0Ch).
+-// Callees: CAIStateGroupBase::IsStopping @ 0x008FD010, CAIStateGroupBase::GetPWorld @ 0x008FCFA0 (landed names),
+-// CMessageEventManager::FindMostRecentMessage<CFilter_Bind3> @ 0x0091A5B0; virtual slot 2 (+8) of the brain at +4
+-// (the coroutine yield).
+-// Label correction: the manifest's "CCOE_AltarEvil::Main" is propagated over byte-identical bodies; this is a
+-// CAIStateGroupBase template helper instantiated per filter type (0x00969760 is the twin for the other filter).
+-// Callers: 0x00919ABD, 0x00947E74, 0x009684DD, 0x0096858D (all pass waitMode 2 or 1, the filter from their frame).
+-// Shape: returns 1 when the state group is stopping (checked on entry and after every yield), 2 when a message was
+-// found (the result is stored through the out pointer before the null test), and 4 once a single poll failed unless
+-// waitMode is 1 (wait forever: `cmp ebp,1 ; mov eax,4 ; je loop` -- a result local set to 4 at the bottom of the
+-// do/while body, the 2 and 1 cases `break` out with their own value; returning the constants directly puts the
+-// `mov eax,4` after the branch). The world's message manager (+0x60) is read into a
+-// local before the filter is pushed (the chained call pushes the argument first).
++// CAIStateGroupBase::AIAction_WaitForMessageCallback<CFilter_Bind3<CMessageEventFilter_IsOfType, CMessageEventFilter_IsOriginatedByThing,
++//   CMessageEventFilter_IsTargettedAtThing> >(EAIActionRepeat repeat, const Filter& filter, const CMessageEvent** event) -- AI state-group
++//   coroutine helper: poll the world's message-event manager for the most recent message passing the filter, yielding a frame between polls
++// Leaf: ??$AIAction_WaitForMessageCallback@V?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@VCMessageEventFilter_IsTargettedAtThing@@@@@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@VCMessageEventFilter_IsTargettedAtThing@@@@PAPBVCMessageEvent@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0091A670, 120 bytes (ret 0Ch).
++// Identity: Ego_r.pdb + FableWin.pdb name (proven); engine/CAIStateGroupBase.h declares the member template
++//   (FABLE_RETAIL_CAISTATEGROUPBASE_WAITMESSAGE) and its binders 0x00919A70 / 0x00968460 / 0x00968510 call it out of line. Was the stand-in
++//   ?WaitForMessageEvent@CAIStateGroupBase@@QAEJJABUCFilter_Bind3@@PAPAVCMessageEvent@@@Z on a local model (the manifest label
++//   "CCOE_AltarEvil::Main" is propagated over byte-identical bodies).
++// Callees: CAIStateGroupBase::IsStopping 0x008FD010, CAIStateGroupBase::PeekWorld 0x008FCFA0, CMessageEventManager::FindMostRecentMessage<same
++//   filter> 0x0091A5B0 (declared only, FINDRECENT_DECL); virtual slot 2 (+8) of the brain (SuspendSuspendableProcess, the coroutine yield).
++// Shape: returns AI_ACTION_TERMINATE_PROCESS when stopping (checked on entry and after every yield), AI_ACTION_FINISHED when a message was found
++//   (stored through the out pointer before the null test), and AI_ACTION_IN_PROGRESS once a single poll failed unless repeat is
++//   ACTION_REPEAT_UNTIL_FINISHED (`cmp ebp,1 ; mov eax,4 ; je loop`: a result local set at the bottom of the do/while body, the other cases
++//   `break` out with their own value). The world's message manager (+0x60) is read before the filter is pushed. The member template body
++//   is the ONE shared header body (engine/CAIStateGroupBase.h, opt-in FABLE_RETAIL_CAISTATEGROUPBASE_WAITMESSAGE_BODY), explicitly
++//   instantiated here: a pick-any COMDAT like retail's, identical to the copies its binders 0x00968460 / 0x00968510 emit.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_EQUALS
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_ATTACKEDBY
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CTHINGAICREATURE_STATGETTYPE
++#define FABLE_RETAIL_CTHINGPLAYERCREATURE
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK
++#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK_PROTECTED   // NF127 overlay opt-in (q5140): PeekWorld / PeekThingSearchTools protected (IBE) as Ego_r + FableWin
++#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEKDEFINITIONMANAGER
++#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEKDEFINITIONMANAGER_PROTECTED   // NF34: Ego_r + FableWin IBE (protected)
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
++#define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_FINDAGUARD_YELL
++#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
++#define FABLE_RETAIL_CAIBRAIN_SUSPENDABLE_BASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_ADDDEFMESSAGE
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_WORLD
++#define FABLE_RETAIL_PLAYER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_BODY
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTLEAF
++#define FABLE_RETAIL_STLP_REMOVE_COPY_IF
++#define FABLE_RETAIL_STLP_NOT1
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTCVILLAGE
++#define FABLE_RETAIL_CTCVILLAGE_CRIMES
++#define FABLE_RETAIL_CTCVILLAGE_APOLOGISE
++#define FABLE_RETAIL_CTCVILLAGE_YELLFORHELP
++#define FABLE_RETAIL_CTCVILLAGEMEMBER
++#define FABLE_RETAIL_CTCTALK
++#define FABLE_RETAIL_CTCTALK_AISPEECHTEXT
++#define FABLE_RETAIL_CTCENTITYEVENTS
++#define FABLE_RETAIL_CTCENTITYEVENTS_EVENTS
++#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_REPORTCRIMES
++#define FABLE_RETAIL_CAISTATEGROUPBASE_WAITMESSAGE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_WAITMESSAGE_BODY
++#define FABLE_RETAIL_FILTER_BIND3_FUNCTION
++#define FABLE_RETAIL_CMESSAGEEVENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER_CONST
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
+ class CMessageEvent;
+-struct CFilter_Bind3;                                  // the bound message filter, passed by address
+-class CMessageEventManager { public:
+-    CMessageEvent* FindMostRecentMessage(const CFilter_Bind3& filter);   // 0x0091A5B0
+-};
+-class CWorld { public:
+-    unsigned char         _pad[0x60];
+-    CMessageEventManager* MessageEventManager; // +0x60
+-};
+-struct CBrain {
+-    virtual void v00();
+-    virtual void v01();
+-    virtual bool SuspendSuspendableProcess();                     // slot 2 (+8) 0x00A44840 ?SuspendSuspendableProcess@CSuspendableProcessMicrothread@@UAE_NXZ (Ego_r.pdb + FableWin.pdb, inherited; was the stand-in Yield; name-fix 2026-11-12)
+-};
+-
+-class CAIStateGroupBase {
+-public:
+-    void*   __vftable;                        // +0x00
+-    CBrain* PBrain;                           // +0x04
+-protected:
+-    bool IsStopping() const;                        // 0x008FD010 (Ego_r.pdb protected const)
+-public:
+-protected:
+-    const CWorld& PeekWorld() const;    // 0x008FCFA0 (PBrain->+0x1c->+0x24)
+-public:
+-    long WaitForMessageEvent(long waitMode, const CFilter_Bind3& filter, CMessageEvent** event);
+-};
+-
+-long CAIStateGroupBase::WaitForMessageEvent(long waitMode, const CFilter_Bind3& filter, CMessageEvent** event)
+-{
+-    if (IsStopping())
+-        return 1;
+-    long result;
+-    do {
+-        CMessageEventManager* manager = PeekWorld().MessageEventManager;
+-        *event = manager->FindMostRecentMessage(filter);
+-        if (*event) {
+-            result = 2;
+-            break;
+-        }
+-        PBrain->SuspendSuspendableProcess();
+-        if (IsStopping()) {
+-            result = 1;
+-            break;
+-        }
+-        result = 4;
+-    } while (waitMode == 1);
+-    return result;
+-}
+\ No newline at end of file
++#include "fable_string.h"
++#include "engine/EAIAction.h"
++#include "engine/C3DVector.h"
++#include "engine/CThing.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CAIStateGroupBase.h"
++#include "engine/CAIBrain.h"
++#include "engine/CWorld.h"
++#include "engine/CMessageEvent.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CFilter_Bind3.h"
++#include "engine/CMessageEventFilters.h"
++// The body is the header's (FABLE_RETAIL_CAISTATEGROUPBASE_WAITMESSAGE_BODY); the explicit instantiation emits this filter's COMDAT.
++template EAIActionReturn CAIStateGroupBase::AIAction_WaitForMessageCallback<CFilter_Bind3<CMessageEventFilter_IsOfType,CMessageEventFilter_IsOriginatedByThing,CMessageEventFilter_IsTargettedAtThing> >(EAIActionRepeat,const CFilter_Bind3<CMessageEventFilter_IsOfType,CMessageEventFilter_IsOriginatedByThing,CMessageEventFilter_IsTargettedAtThing>&,const CMessageEvent**);
+diff --git a/rebuild/src/compiled/00/94/CAIStateGroupGoToPub_GetPaymentRequestReplyMessage_00947e20.cpp b/rebuild/src/compiled/00/94/CAIStateGroupGoToPub_GetPaymentRequestReplyMessage_00947e20.cpp
+index ee587e70a3..20631a623d 100644
+--- a/rebuild/src/compiled/00/94/CAIStateGroupGoToPub_GetPaymentRequestReplyMessage_00947e20.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupGoToPub_GetPaymentRequestReplyMessage_00947e20.cpp
+@@ -1,113 +1,77 @@
+-// CAIStateGroup_GoToPub::GetPaymentRequestReplyMessage() -- wait for the barman's reply message (type 0x30) aimed at this creature; on arrival remove it and report success
++// CAIStateGroup_GoToPub::GetPaymentRequestReplyMessage() -- wait for the barman's reply message (type 0x30, MESSAGE_EVENT_PAYMENT_REQUEST) aimed
++//   at this creature; on arrival remove it and report success
+ // Leaf: ?GetPaymentRequestReplyMessage@CAIStateGroup_GoToPub@@IAE_NXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00947E20, length 132 bytes (+ int3 padding).
+-// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PBarman at +0x2c),
+-// CMessageEventFilter_IsTargettedAtThing(const CThing*) @ 0x006AF290 and
+-// CMessageEventFilter_IsOriginatedByThing(const CThing&) @ 0x006AF2B0 (byte-identical UID copies; the PDB
+-// CFilter_Bind3<IsOfType, IsOriginatedByThing, IsTargettedAtThing> fixes which is which),
+-// CAIStateGroupBase::AIAction_WaitForMessage<Bind3> @ 0x0091A670 (manifest "CCOE_AltarEvil::Main" is a
+-// propagated label), the state group's world accessor @ 0x008FCFC0 (PBrain->+0x1c->+0x24),
+-// CMessageEventManager::RemoveMessage @ 0x00493B5B.
+-// Shape: the creature (edi) and the barman (ebx) are named locals read before the filter is built; the Bind3 is
+-// built directly from three references (frame 0x24 = type 4 + event 4 + two UID filters 8+8 + Bind3 12). The
+-// template callee AIAction_WaitForMessage is a same-TU out-of-line stand-in that reads the bound filter (the
+-// landed 0x00922600 B-17 idiom), which schedules the Bind3.F1 = &IsOfType store right after the first filter
+-// constructor as in retail. On EAIActionReturn 2 the event is removed through the world's message manager
+-// (+0x60, inline accessor so its load follows the event push) and `true` returns via `mov al,1`. No engine
+-// header for the class.
+-#include "engine/CThing.h"
+-class CMessageEvent;
+-
+-class CMessageEventFilter_IsOfType { public:
+-    long m_type;
+-    CMessageEventFilter_IsOfType(long type) : m_type(type) { }
+-};
+-
+-class CMessageEventFilter_IsOriginatedByThing { public:
+-    unsigned __int64 UID;
+-    CMessageEventFilter_IsOriginatedByThing(const CThing& thing);   // 0x006AF2B0
+-};
+-
+-class CMessageEventFilter_IsTargettedAtThing { public:
+-    unsigned __int64 UID;
+-    CMessageEventFilter_IsTargettedAtThing(const CThing& thing);    // 0x006AF290 ??0CMessageEventFilter_IsTargettedAtThing@@QAE@ABVCThing@@@Z
+-};
+-
+-template<class A, class B> class CFilter_Bind2 { public:
+-    const A* m_pFirst;
+-    const B* m_pSecond;
+-    CFilter_Bind2(const A& a, const B& b) : m_pFirst(&a), m_pSecond(&b) { }
+-};
+-
+-template<class A, class B, class C> class CFilter_Bind3 { public:
+-    const A* F1;
+-    const B* F2;
+-    const C* F3;
+-    CFilter_Bind3(const A& a, const B& b, const C& c) : F1(&a), F2(&b), F3(&c) { }
+-};
+-
+-template<class A, class B> inline CFilter_Bind2<A, B> operator&&(const A& a, const B& b) { return CFilter_Bind2<A, B>(a, b); }
+-
+-typedef CFilter_Bind3<CMessageEventFilter_IsOfType, CMessageEventFilter_IsOriginatedByThing,
+-    CMessageEventFilter_IsTargettedAtThing> CReplyFilter;
+-
+-class CMessageEventManager { public:
+-    void RemoveMessage(const CMessageEvent* event);     // 0x00493B5B
+-};
+-
+-class CWorld { public:
+-    unsigned char _pad[0x60];
+-    CMessageEventManager* m_pMessageManager;    // +0x60
+-    CMessageEventManager* GetPMessageManager() { return m_pMessageManager; }
+-};
+-
+-class CBaseObject;
+-class CBaseObjectPointer;
++// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PBarman at +0x2c, through operator*), the filter constructors
++//   CMessageEventFilter_IsTargettedAtThing(const CThing&) @ 0x006AF290 and CMessageEventFilter_IsOriginatedByThing(const CThing&) @ 0x006AF2B0,
++//   CAIStateGroupBase::AIAction_WaitForMessageCallback<CFilter_Bind3<IsOfType, IsOriginatedByThing, IsTargettedAtThing> > @ 0x0091A670
++//   (Ego_r.pdb + FableWin.pdb), CAIStateGroupBase::GetWorld @ 0x008FCFC0, CMessageEventManager::RemoveMessage @ 0x00493B5B.
++// Shape: the same body as CAIStateGroup_TavernKeeper::GetPaymentFinishedMessage 0x00968460 without its alive test: GFFilter_Bind3 builds the
++//   bound filter in place from the three filters, the callback runs with ACTION_REPEAT_CALLBACK, and on AI_ACTION_FINISHED the event is
++//   removed through the world's message manager (+0x60) and `true` returns via `mov al,1`.
++// B3 (group 2, binder of 0x0091A670): was a local model whose same-TU stand-in ?AIAction_WaitForMessage@CAIStateGroupBase@@QAEJJ...@Z called
++//   a sink. Now on the shared headers with the TavernKeeper rows' opt-ins: the callback body is the one header body
++//   (FABLE_RETAIL_CAISTATEGROUPBASE_WAITMESSAGE_BODY) and FindMostRecentMessage is visible but out of line (FINDRECENT_OUTOFLINE), so this
++//   TU's pick-any copies of 0x0091A670 / 0x0091A5B0 are the retail bytes, identical to the rows'. The filters' operator() are declared only
++//   (the PASS29 opt-ins), as retail calls them out of line from 0x0091A5B0.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-
+-
+-class CAIBrain { public:
+-    unsigned char _pad[0x18];
+-    CThing* PCreature;                          // +0x18
+-};
+-
+-class CAIStateGroupBase { public:
+-    virtual ~CAIStateGroupBase();
+-    CAIBrain* PBrain;                           // +0x04
+-    unsigned char _pad[0x0c];                   // +0x08..+0x13
+-protected:
+-    CWorld& GetWorld() const;                        // 0x008FCFC0 ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ (Ego_r/FableWin, protected; agentNF16: was GetPWorld)
+-public:
+-    long AIAction_WaitForMessage(long mode, const CReplyFilter& filter, CMessageEvent** ppEvent);   // 0x0091A670
+-};
+-
+-struct CAIStateGroup_GoToPub : CAIStateGroupBase {
+-    CIntelligentPointer<CThing> PPub;               // +0x14 CIntelligentPointer<CThingBuilding>
+-    CIntelligentPointer<CThing> PBar;               // +0x1c CIntelligentPointer<CThingObject>
+-    CIntelligentPointer<CThing> PTable;             // +0x24 CIntelligentPointer<CThingObject>
+-    CIntelligentPointer<CThing> PBarman;            // +0x2c CIntelligentPointer<CThingAICreature>
+-    protected:
+-    bool GetPaymentRequestReplyMessage();
+-    public:
+-};
+-long TmplSink_00947e20(const void* self, long seen, CMessageEvent** ppEvent);   // stand-in: the work AIAction_WaitForMessage does
+-#pragma auto_inline(off)
+-__declspec(noinline) long CAIStateGroupBase::AIAction_WaitForMessage(long mode, const CReplyFilter& filter, CMessageEvent** ppEvent)
+-{
+-    return TmplSink_00947e20(this, mode + *(const long*)&filter, ppEvent);
+-}
+-#pragma auto_inline(on)
+-
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
++#define FABLE_RETAIL_CAISTATEGROUPBASE_WAITMESSAGE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_WAITMESSAGE_BODY
++#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
++#define FABLE_RETAIL_CAIBRAIN_SUSPENDABLE_BASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER_CONST
++#define FABLE_RETAIL_CAIBRAIN_CREATURE_REFERENCE
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_CMESSAGEEVENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT
++#define FABLE_RETAIL_MINION_GOSSIP_PREDICATES_PASS29            // filters IsOfType / IsOriginatedByThing: operator() declared only (0x006AF1C0 / 0x006AF200)
++#define FABLE_RETAIL_MINION_SINGLE_TARGET_PREDICATE_PASS29     // filter IsTargettedAtThing: operator() declared only (0x006AF1E0)
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINATED_CTOR_DECL  // the IsOriginatedByThing ctor declared only (strong home 0x006AF2B0)
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_REMOVE
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_OUTOFLINE
++#define FABLE_RETAIL_FILTER_BIND3_FUNCTION
++#define FABLE_RETAIL_CAISTATEGROUP_GOTOPUB
++#define FABLE_RETAIL_CAISTATEGROUP_GOTOPUB_PAYMENTREPLY
++#include "engine/EAIAction.h"
++#include "engine/EMessageEventType.h"
++class CMessageEvent;
++#include "engine/CThingAICreature.h"
++#include "engine/CAIStateGroup_GoToPub.h"
++#include "engine/CAIBrain.h"
++#include "engine/CWorld.h"
++#include "engine/CMessageEventFilters.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CFilter_Bind3.h"
++// AIAction_WaitForMessageCallback (0x0091A670) and FindMostRecentMessage (0x0091A5B0): the header bodies, pick-any copies identical to the rows'.
+ bool CAIStateGroup_GoToPub::GetPaymentRequestReplyMessage()
+ {
+-    CThing* creature = PBrain->PCreature;
+-    CThing* barman = PBarman.Get();
+-    CMessageEvent* event;
+-    if (AIAction_WaitForMessage(2, CReplyFilter(CMessageEventFilter_IsOfType(0x30), CMessageEventFilter_IsOriginatedByThing(*barman),
+-            CMessageEventFilter_IsTargettedAtThing(*creature)), &event) == 2) {
+-        GetWorld().GetPMessageManager()->RemoveMessage(event);
+-        return true;
+-    }
+-    return false;
+-}
+\ No newline at end of file
++ const CMessageEvent* pevent;
++ if(AIAction_WaitForMessageCallback(ACTION_REPEAT_CALLBACK,
++   GFFilter_Bind3(CMessageEventFilter_IsOfType(MESSAGE_EVENT_PAYMENT_REQUEST),
++     CMessageEventFilter_IsOriginatedByThing(*PBarman),CMessageEventFilter_IsTargettedAtThing(GetCreature())),&pevent)==AI_ACTION_FINISHED){
++  GetWorld().GetMessageEventManager().RemoveMessage(pevent);
++  return true;
++ }
++ return false;
++}
+diff --git a/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentCancelledMessage_00968510.cpp b/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentCancelledMessage_00968510.cpp
+index 28a31c5031..f8c3a1dfaf 100644
+--- a/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentCancelledMessage_00968510.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentCancelledMessage_00968510.cpp
+@@ -22,6 +22,7 @@
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_WAITMESSAGE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_WAITMESSAGE_BODY
+ #define FABLE_RETAIL_CAISTATEGROUP_TAVERNKEEPER
+ #define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+ #define FABLE_RETAIL_CAIBRAIN_SUSPENDABLE_BASE
+@@ -33,8 +34,11 @@
+ #define FABLE_RETAIL_CMESSAGEEVENT
+ #define FABLE_RETAIL_CMESSAGEEVENTFILTERS
+ #define FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT
++#define FABLE_RETAIL_MINION_GOSSIP_PREDICATES_PASS29            // filters IsOfType / IsOriginatedByThing: operator() declared only (0x006AF1C0 / 0x006AF200)
++#define FABLE_RETAIL_MINION_SINGLE_TARGET_PREDICATE_PASS29     // filter IsTargettedAtThing: operator() declared only (0x006AF1E0)
+ #define FABLE_RETAIL_CMESSAGEEVENTMANAGER_REMOVE
+-#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_OUTOFLINE
+ #define FABLE_RETAIL_FILTER_BIND3_FUNCTION
+ #define FABLE_RETAIL_IS_THING_ALIVE
+ #include "engine/EAIAction.h"
+@@ -48,24 +52,10 @@ class CMessageEvent;
+ #include "engine/CMessageEventManager.h"
+ #include "engine/CFilter_Bind3.h"
+ #include "engine/ThingAlive.h"
+-// Original donor02bc5110 and native0091a670: the real out-of-line callback loop.
+-template<class Filter>
+-#ifdef _MSC_VER
+-__declspec(noinline)
+-#endif
+-EAIActionReturn CAIStateGroupBase::AIAction_WaitForMessageCallback(EAIActionRepeat repeat,const Filter& filter,const CMessageEvent** ppevent)
+-{
+- if(IsStopping())return AI_ACTION_TERMINATE_PROCESS;
+- EAIActionReturn result=AI_ACTION_IN_PROGRESS;
+- do{
+-  *ppevent=PeekWorld().GetMessageEventManager().FindMostRecentMessage(filter);
+-  if(*ppevent){result=AI_ACTION_FINISHED;break;}
+-  PBrain->SuspendSuspendableProcess();
+-  if(IsStopping()){result=AI_ACTION_TERMINATE_PROCESS;break;}
+-  result=AI_ACTION_IN_PROGRESS;
+- }while(repeat==ACTION_REPEAT_UNTIL_FINISHED && result==AI_ACTION_IN_PROGRESS);
+- return result;
+-}
++// AIAction_WaitForMessageCallback<CFilter_Bind3<...> > (0x0091A670): the shared header body (WAITMESSAGE_BODY), one pick-any copy identical
++// to its row's. Its callee FindMostRecentMessage<same filter> (0x0091A5B0) is visible but out of line (FINDRECENT_OUTOFLINE, as the retail
++// header's template body under /Ob1) and calls the three filters out of line, as retail does: this TU's copies of both COMDATs are the
++// retail bytes, and the leaf keeps its registers (VC7.1 follows the same-TU callee bodies; with the callee declared only it swaps edi/ebx).
+ bool CAIStateGroup_TavernKeeper::GetPaymentCancelledMessage()
+ {
+  const CMessageEvent* pevent=0;
+diff --git a/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentFinishedMessage_00968460.cpp b/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentFinishedMessage_00968460.cpp
+index 8420569be1..efdac4bfe3 100644
+--- a/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentFinishedMessage_00968460.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentFinishedMessage_00968460.cpp
+@@ -22,6 +22,7 @@
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_WAITMESSAGE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_WAITMESSAGE_BODY
+ #define FABLE_RETAIL_CAISTATEGROUP_TAVERNKEEPER
+ #define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+ #define FABLE_RETAIL_CAIBRAIN_SUSPENDABLE_BASE
+@@ -33,8 +34,11 @@
+ #define FABLE_RETAIL_CMESSAGEEVENT
+ #define FABLE_RETAIL_CMESSAGEEVENTFILTERS
+ #define FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT
++#define FABLE_RETAIL_MINION_GOSSIP_PREDICATES_PASS29            // filters IsOfType / IsOriginatedByThing: operator() declared only (0x006AF1C0 / 0x006AF200)
++#define FABLE_RETAIL_MINION_SINGLE_TARGET_PREDICATE_PASS29     // filter IsTargettedAtThing: operator() declared only (0x006AF1E0)
+ #define FABLE_RETAIL_CMESSAGEEVENTMANAGER_REMOVE
+-#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_OUTOFLINE
+ #define FABLE_RETAIL_FILTER_BIND3_FUNCTION
+ #define FABLE_RETAIL_IS_THING_ALIVE
+ #include "engine/EAIAction.h"
+@@ -48,24 +52,10 @@ class CMessageEvent;
+ #include "engine/CMessageEventManager.h"
+ #include "engine/CFilter_Bind3.h"
+ #include "engine/ThingAlive.h"
+-// Original donor02bc5110 and native0091a670: the real out-of-line callback loop.
+-template<class Filter>
+-#ifdef _MSC_VER
+-__declspec(noinline)
+-#endif
+-EAIActionReturn CAIStateGroupBase::AIAction_WaitForMessageCallback(EAIActionRepeat repeat,const Filter& filter,const CMessageEvent** ppevent)
+-{
+- if(IsStopping())return AI_ACTION_TERMINATE_PROCESS;
+- EAIActionReturn result=AI_ACTION_IN_PROGRESS;
+- do{
+-  *ppevent=PeekWorld().GetMessageEventManager().FindMostRecentMessage(filter);
+-  if(*ppevent){result=AI_ACTION_FINISHED;break;}
+-  PBrain->SuspendSuspendableProcess();
+-  if(IsStopping()){result=AI_ACTION_TERMINATE_PROCESS;break;}
+-  result=AI_ACTION_IN_PROGRESS;
+- }while(repeat==ACTION_REPEAT_UNTIL_FINISHED && result==AI_ACTION_IN_PROGRESS);
+- return result;
+-}
++// AIAction_WaitForMessageCallback<CFilter_Bind3<...> > (0x0091A670): the shared header body (WAITMESSAGE_BODY), one pick-any copy identical
++// to its row's. Its callee FindMostRecentMessage<same filter> (0x0091A5B0) is visible but out of line (FINDRECENT_OUTOFLINE, as the retail
++// header's template body under /Ob1) and calls the three filters out of line, as retail does: this TU's copies of both COMDATs are the
++// retail bytes, and the leaf keeps its registers (VC7.1 follows the same-TU callee bodies; with the callee declared only it swaps edi/ebx).
+ bool CAIStateGroup_TavernKeeper::GetPaymentFinishedMessage()
+ {
+  const CMessageEvent* pevent=0;

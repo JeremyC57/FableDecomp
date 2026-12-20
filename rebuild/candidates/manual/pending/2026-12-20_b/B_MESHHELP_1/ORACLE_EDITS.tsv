@@ -1,0 +1,4 @@
+address	field	old	new
+00a32fb0	name	_global::UninitFillN_SPairLongNamedCountedPointer_00a32fb0	std::__uninitialized_fill_n
+00a6fe70	name	_global::UninitFillN_SPairLongNamedCountedPointer_00a6fe70	std::__uninitialized_fill_n
+00a3fcd0	name	std::__copy<CUnprovenSoundNameEntry_00A3FCD0 *, CUnprovenSoundNameEntry_00A3FCD0 *, int>	std::__copy

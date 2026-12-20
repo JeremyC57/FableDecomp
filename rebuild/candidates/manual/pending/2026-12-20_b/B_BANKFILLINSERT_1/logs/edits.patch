@@ -1,0 +1,263 @@
+diff --git a/rebuild/src/compiled/00/9d/global_CopyBackwardSElement12009d1d40_009d1d40.cpp b/rebuild/src/compiled/00/9d/global_CopyBackwardSElement12009d1d40_009d1d40.cpp
+index 51177b1ec3..6c067c916a 100644
+--- a/rebuild/src/compiled/00/9d/global_CopyBackwardSElement12009d1d40_009d1d40.cpp
++++ b/rebuild/src/compiled/00/9d/global_CopyBackwardSElement12009d1d40_009d1d40.cpp
+@@ -1,23 +1,31 @@
+-// SGI __copy_backward<SElement12*> (12-byte elements) -- counted backward copy, returns the moved-back result
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009D1D40, oracle length 76 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,edx ; sub edx,ecx ; (divide by 12) ; test eax,eax ; jle Z ; push ebx ; mov ecx,eax ; mov eax,[result] ; push edi ; L: sub esi,0xc ; sub eax,0xc ; dec ecx ; (block copy of 12 bytes from [esi] to [eax]) ; jne L ; pop edi ; pop ebx ; pop esi ; ret 0Ch ; Z: mov eax,[result] ; pop esi ; ret 0Ch
+-// SGI-STL `__copy_backward(first, last, result, random_access_iterator_tag, Distance*)` for
+-// 12-byte elements: `for (n = last - first; n > 0; --n) *--result = *--last;` and the moved-back
+-// result is returned. /Gr TU (__fastcall: first in ecx, last in edx, result + two tags on the
+-// stack, `ret 0Ch`). The POD copy is a block move through pointer registers. The manifest
+-// label (`_Move_backward` / `_Copy_backward`) is propagated from Dinkumware. One of 9 bodies.
+-struct SElement12 {
+-    unsigned char _body[0xc];
+-};
++// std::__copy_backward(CBankFile::CRuntimeData* first, CBankFile::CRuntimeData* last, CBankFile::CRuntimeData* result, const random_access_iterator_tag&, int*) -- counted backward copy, returns the moved-back result
++// Leaf: ??$__copy_backward@PAVCRuntimeData@CBankFile@@PAV12@H@std@@YIPAVCRuntimeData@CBankFile@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009D1D40, 76 bytes, __fastcall (first ecx, last edx, result + the tag + the Distance* on the
++//   stack), `ret 0Ch`.
++// Identity: its only call site is 0x009D3ABB in vector<CBankFile::CRuntimeData>::_M_fill_insert 0x009D3A20 (STLport 4.6
++//   __copy_backward_ptrs(..., __false_type) -> __copy_backward(first, last, result, random_access_iterator_tag(), (int*)0)); the
++//   instance follows from its caller (0x009D4010 resize, proven). STLport spelling, in no PDB set (both PDBs are Dinkumware builds).
++// Body: the shared stlport/fable_containers.h template (FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD + COPY_BACKWARD_NOINLINE, the
++//   opt-in set of its caller), explicitly instantiated over CBankFile::CRuntimeData (engine/CBankFile.h):
++//   `for (n = last - first; n > 0; --n) *--result = *--last;` with the 12-byte POD copy as a block move.
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_RETAIL_STLP_FILL_NOINLINE
++#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "engine/CArray.h"
++#include "engine/CPackedUIntArray.h"
++#define FABLE_RETAIL_CBANKFILE_FILENAMEINDICES
++#define FABLE_RETAIL_CBANKFILE_CRUNTIMEDATA_CTOR
++#include "engine/CBankFile.h"
+ 
+-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
+-
+-SElement12* __fastcall CopyBackward_SElement12_009d1d40(SElement12* first, SElement12* last, SElement12* result, SRandomAccessIteratorTag category, long* distance)
+-{
+-    for (long n = last - first; n > 0; --n)
+-        *--result = *--last;
+-    return result;
+-}
+\ No newline at end of file
++typedef CBankFile::CRuntimeData CRuntimeData;
++template CRuntimeData* __fastcall std::__copy_backward<CRuntimeData*, CRuntimeData*, int>(CRuntimeData*, CRuntimeData*, CRuntimeData*, const std::random_access_iterator_tag&, int*);
+diff --git a/rebuild/src/compiled/00/9d/global_UninitFillN009d2450_009d2450.cpp b/rebuild/src/compiled/00/9d/global_UninitFillN009d2450_009d2450.cpp
+index bdae88140e..366669df10 100644
+--- a/rebuild/src/compiled/00/9d/global_UninitFillN009d2450_009d2450.cpp
++++ b/rebuild/src/compiled/00/9d/global_UninitFillN009d2450_009d2450.cpp
+@@ -1,20 +1,30 @@
+-// _Uninit_fill_n<T*> -- placement-copy `count` copies of value from first (12-byte POD elements), return the advanced pointer
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009D2450, oracle length 52 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test edx,edx ; mov eax,ecx ; jbe R ; mov ecx,[value] ; push regs ; (alignment pad) ; L: test eax,eax ; je N ; <copy 12 bytes [ecx] -> [eax]> ; N: add eax,0xc ; dec edx ; jne L ; pop regs ; R: ret 4
+-// Dinkumware `_Uninit_fill_n` for a 12-byte element: each copy is a placement new -- VC emits the
+-// null check on the placement address -- of the value reference.
+-// A POD of dwords copied member by member (three registers when VC splits the base pointers).
+-// The speed TU pads the loop head. Fastcall: first in ecx, count in edx. The manifest label is propagated; the element type is modelled by size. One of 8 bodies of this shape.
+-#include <new>
++// std::uninitialized_fill_n(CBankFile::CRuntimeData* first, unsigned int n, const CBankFile::CRuntimeData& x) -- copy-construct n copies of x into raw storage at first, return the end
++// Leaf: ??$uninitialized_fill_n@PAVCRuntimeData@CBankFile@@IV12@@std@@YIPAVCRuntimeData@CBankFile@@PAV12@IABV12@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009D2450, 52 bytes, __fastcall (first ecx, n edx, the value reference on the stack), `ret 4`.
++// Identity: its only call site is 0x009D3AE8 in vector<CBankFile::CRuntimeData>::_M_fill_insert 0x009D3A20 (STLport 4.6 stl/_vector.c
++//   `uninitialized_fill_n(_M_finish, n - elems_after, x_copy)`); the instance follows from its caller (0x009D4010 resize, proven).
++//   STLport spelling, in no PDB set (both PDBs are Dinkumware builds).
++// Body: the shared stlport/fable_containers.h template (FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE, the opt-in set of its caller),
++//   explicitly instantiated over CBankFile::CRuntimeData (engine/CBankFile.h): __uninitialized_fill_n(..., __false_type) expands in
++//   place (the placement-new null test on each slot, the 12-byte copy through ebx); the loop head is padded (/O2).
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_RETAIL_STLP_FILL_NOINLINE
++#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "engine/CArray.h"
++#include "engine/CPackedUIntArray.h"
++#define FABLE_RETAIL_CBANKFILE_FILENAMEINDICES
++#define FABLE_RETAIL_CBANKFILE_CRUNTIMEDATA_CTOR
++#include "engine/CBankFile.h"
+ 
+-struct SElement { long m_0; long m_4; long m_8; };
+-
+-SElement* __fastcall UninitFillN_009d2450(SElement* first, unsigned long count, const SElement& value)
+-{
+-    for (; 0 < count; --count, ++first)
+-        new (first) SElement(value);
+-    return first;
+-}
+\ No newline at end of file
++typedef CBankFile::CRuntimeData CRuntimeData;
++template CRuntimeData* __fastcall std::uninitialized_fill_n<CRuntimeData*, unsigned int, CRuntimeData>(CRuntimeData*, unsigned int, const CRuntimeData&);
+diff --git a/rebuild/src/compiled/00/9d/std_fill_009d1bb0.cpp b/rebuild/src/compiled/00/9d/std_fill_009d1bb0.cpp
+index 70a0353d2b..a62ecf53a0 100644
+--- a/rebuild/src/compiled/00/9d/std_fill_009d1bb0.cpp
++++ b/rebuild/src/compiled/00/9d/std_fill_009d1bb0.cpp
+@@ -1,28 +1,31 @@
+-// std::fill(pair<unsigned long, CSoundPair>* first, pair<unsigned long, CSoundPair>* last, const pair<unsigned long, CSoundPair>& val) -- assign val to every element of [first, last)
+-// Leaf: fill
+-// Retail: Fable.exe @ 0x009D1BB0, 49 bytes, `ret 4`: __fastcall (first ecx, last edx, the value reference on the
+-// stack). Call sites 0x009D3ACA, 0x009D3B27 (the sound module's vector<pair<unsigned long, CSoundPair> > insert path).
+-// Types (Ego_r.pdb): CSoundPair (8 bytes) = FirstSound +0, LastSound +4; the pair is 12 bytes, all POD.
+-// Shape: the pair's implicit (trivial) copy assignment copies the whole 12-byte object as one block: VC7.1 sets up the
+-// string-move registers (`mov esi,eax` / `mov edi,ecx`) and moves the three words through ebx; the loop head is
+-// aligned behind a `jmp` (/O2).
+-class CSoundPair { public:                             // 8 bytes
+-    long FirstSound;                            // +0x00
+-    long LastSound;                             // +0x04
+-};
++// std::fill(CBankFile::CRuntimeData* first, CBankFile::CRuntimeData* last, const CBankFile::CRuntimeData& val) -- assign val to every element of [first, last)
++// Leaf: ??$fill@PAVCRuntimeData@CBankFile@@V12@@std@@YIXPAVCRuntimeData@CBankFile@@0ABV12@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009D1BB0, 49 bytes, `ret 4`: __fastcall (first ecx, last edx, the value reference on the stack).
++// Identity: its only call sites are 0x009D3ACA and 0x009D3B27 in vector<CBankFile::CRuntimeData>::_M_fill_insert 0x009D3A20 (the
++//   instance its caller 0x009D4010 vector<CBankFile::CRuntimeData>::resize proves; /OPT:NOICF keeps every instance apart), so the
++//   instance is fill<CBankFile::CRuntimeData*, CBankFile::CRuntimeData>. The former pair<unsigned long, CSoundPair> spelling (a
++//   FableWin.pdb name chosen by body shape; the retail body is equal to several 12-byte fills) had no binder.
++// Body: STLport 4.6 stl/_algobase.h fill, the shared stlport/fable_containers.h template (FABLE_RETAIL_STLP_FILL_NOINLINE, the opt-in
++//   set of its caller 0x009D3A20), explicitly instantiated over CBankFile::CRuntimeData (engine/CBankFile.h). The trivial 12-byte copy
++//   assignment is a block move through esi / edi / ebx; the loop head is aligned behind a `jmp` (/O2).
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_RETAIL_STLP_FILL_NOINLINE
++#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "engine/CArray.h"
++#include "engine/CPackedUIntArray.h"
++#define FABLE_RETAIL_CBANKFILE_FILENAMEINDICES
++#define FABLE_RETAIL_CBANKFILE_CRUNTIMEDATA_CTOR
++#include "engine/CBankFile.h"
+ 
+-namespace std {
+-template <class T1, class T2>
+-struct pair {
+-    T1 first;
+-    T2 second;
+-};
+-template <class ForwardIter, class T>
+-void __fastcall fill(ForwardIter first, ForwardIter last, const T& val)
+-{
+-    for (; first != last; ++first)
+-        *first = val;
+-}
+-typedef pair<unsigned long, CSoundPair> CSoundEntry;
+-template void __fastcall fill(CSoundEntry*, CSoundEntry*, const CSoundEntry&);
+-}
+\ No newline at end of file
++typedef CBankFile::CRuntimeData CRuntimeData;
++template void __fastcall std::fill<CRuntimeData*, CRuntimeData>(CRuntimeData*, CRuntimeData*, const CRuntimeData&);
+diff --git a/rebuild/src/compiled/00/9d/std_vectorinsertrange12byte_009d3a20.cpp b/rebuild/src/compiled/00/9d/std_vectorinsertrange12byte_009d3a20.cpp
+index 98e7705017..f42bfcc82c 100644
+--- a/rebuild/src/compiled/00/9d/std_vectorinsertrange12byte_009d3a20.cpp
++++ b/rebuild/src/compiled/00/9d/std_vectorinsertrange12byte_009d3a20.cpp
+@@ -1,46 +1,35 @@
+-// 009d3a20 N009d3a20::vector<Element>::_M_fill_insert (STLport; catalog: vector_insert_range_12byte)
++// std::vector<CBankFile::CRuntimeData>::_M_fill_insert(CRuntimeData* position, unsigned int n, const CRuntimeData& x) -- STLport 4.6: insert n copies of x at position, preserving the old tail (through _M_insert_overflow when the capacity is short)
+ // Flags: /O2 /Oy /W3
+-// Leaf: _M_fill_insert
+-// Layout: oracle pointer stride 12 bytes; vector offsets +0,+4,+8.
+-#include "fable_compiler.h"
+-namespace N009d3a20 {
++// Leaf: ?_M_fill_insert@?$vector@VCRuntimeData@CBankFile@@V?$allocator@VCRuntimeData@CBankFile@@@std@@@std@@IAEXPAVCRuntimeData@CBankFile@@IABV34@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009D3A20, thiscall, `ret 0Ch`; its only call site is 0x009D405D in
++//   vector<CBankFile::CRuntimeData>::resize 0x009D4010 (proven, bound; reached from CBankFile::AllocateBuffers 0x009CEAE0 /
++//   AddEntryMultipleFiles 0x009CE5E0), which binds the protected IAEX spelling (its landed model declares _M_fill_insert protected).
++// Identity: STLport 4.6 stl/_vector.c vector<T>::_M_fill_insert (descriptive-by-library: retail is STLport, both PDBs are Dinkumware
++//   builds). The element is CBankFile::CRuntimeData (12 bytes, Ego_r.pdb; a class: FableWin ??0CRuntimeData@CBankFile@@QAE@XZ), the
++//   same instance as its siblings _M_insert_overflow 0x009D3580 and __uninitialized_copy 0x009D23F0 (both already on CRuntimeData).
++// Port (account B link-first, B_BANKFILLINSERT_1): the row-local N009d3a20 model (Element, vector, five noinline helper stand-ins) is
++//   replaced by stlport/fable_containers.h's vector body over engine/CBankFile.h's CRuntimeData, with the opt-in set of the landed
++//   sibling 0x00AD85D0 (same five out-of-line __fastcall helpers: __uninitialized_copy 0x009D23F0 `ret 8`, __copy_backward 0x009D1D40
++//   `ret 0Ch`, fill 0x009D1BB0 `ret 4`, uninitialized_fill_n 0x009D2450 `ret 4`; _M_insert_overflow 0x009D3580 declaration-only) plus
++//   FABLE_RETAIL_GROUP_REMAP_PASS29 for the protected _M_fill_insert access 0x009D4010 binds (in this header-only use it changes nothing
++//   else: the two inline uninitialized_fill_n forms it also touches are not the ones the NOINLINE opt-in selects).
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_RETAIL_STLP_FILL_NOINLINE
++#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "engine/CArray.h"
++#include "engine/CPackedUIntArray.h"
++#define FABLE_RETAIL_CBANKFILE_FILENAMEINDICES
++#define FABLE_RETAIL_CBANKFILE_CRUNTIMEDATA_CTOR
++#include "engine/CBankFile.h"
+ 
+-struct __false_type { __false_type() {} }; struct random_access_iterator_tag { random_access_iterator_tag() {} };
+-struct Element { unsigned int W0; unsigned int W1; unsigned int W2; };
+-#pragma auto_inline(off)
+-template<class T> __declspec(noinline) T* __fastcall __uninitialized_copy(T* first,T* last,T* out,const __false_type&) { for(;first!=last;++first,++out) *out=*first; return out; }
+-template<class T> __declspec(noinline) T* __fastcall __copy_backward(T* first,T* last,T* out,const random_access_iterator_tag&,int*) { for(int n=int(last-first);n>0;--n) *--out=*--last; return out; }
+-template<class T> __declspec(noinline) void __fastcall fill(T* first,T* last,const T& x) { for(;first!=last;++first) *first=x; }
+-template<class T> __declspec(noinline) T* __fastcall __uninitialized_fill_n(T* first,unsigned int n,const T& x) { for(;n>0;--n,++first) *first=x; return first; }
+-#pragma auto_inline(on)
+-template<class T> FABLE_FORCEINLINE T* __copy_backward_ptrs(T* first,T* last,T* out,const __false_type&) { return __copy_backward(first,last,out,random_access_iterator_tag(),(int*)0); }
+-template<class T> FABLE_FORCEINLINE T* UninitializedFillN(T* first,unsigned int n,const T& x){return __uninitialized_fill_n(first,n,x);}
+-template<class T> struct vector {
+- T* _M_start; T* _M_finish; T* _M_end_of_storage;
+- void _M_insert_overflow(T* pos,const T& x,const __false_type&,unsigned int n,bool atend=false);
+- void _M_fill_insert(T* pos,unsigned int n,const T& x);
+-};
+-template<class T> void vector<T>::_M_fill_insert(T* pos,unsigned int n,const T& x) {
+- if(n!=0) {
+-  if((unsigned int)(_M_end_of_storage-_M_finish)>=n) {
+-   T x_copy=x;
+-   const unsigned int after=_M_finish-pos;
+-   T* old_finish=_M_finish;
+-   if(after>n) {
+-    __uninitialized_copy(_M_finish-n,_M_finish,_M_finish,__false_type());
+-    _M_finish+=n;
+-    __copy_backward_ptrs(pos,old_finish-n,old_finish,__false_type());
+-    fill(pos,pos+n,x_copy);
+-   } else {
+-    UninitializedFillN(_M_finish,n-after,x_copy);
+-    _M_finish+=n-after;
+-    __uninitialized_copy(pos,old_finish,_M_finish,__false_type());
+-    _M_finish+=after;
+-    fill(pos,old_finish,x_copy);
+-   }
+-  } else _M_insert_overflow(pos,x,__false_type(),n);
+- }
+-}
+-template void vector<Element>::_M_fill_insert(Element*,unsigned int,const Element&);
+-
+-}
+\ No newline at end of file
++template void std::vector<CBankFile::CRuntimeData>::_M_fill_insert(CBankFile::CRuntimeData*, unsigned int, const CBankFile::CRuntimeData&);

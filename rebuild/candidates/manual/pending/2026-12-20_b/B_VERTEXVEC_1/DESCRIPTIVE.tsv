@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+add	00a95a70	??$__copy_backward_ptrs@PAVC3DVertex2@@PAV1@@std@@YIPAVC3DVertex2@@PAV1@00ABU__false_type@0@@Z	one-source:caller-binding	STLport 4.6 _algobase.h __copy_backward_ptrs for C3DVertex2* (__fastcall), spelt as its caller vector<C3DVertex2>::_M_fill_insert 0x00A97040 binds it (reloc_bindings); in no PDB name set (egor / fablewin / egod_carved; Ego_r / FableWin vector<C3DVertex2> members are Dinkumware spellings)

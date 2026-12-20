@@ -1,0 +1,376 @@
+diff --git a/rebuild/src/compiled/00/a3/STL_uninitializedcopy_00a31ec0.cpp b/rebuild/src/compiled/00/a3/STL_uninitializedcopy_00a31ec0.cpp
+index 2c554ab42f..41549539c8 100644
+--- a/rebuild/src/compiled/00/a3/STL_uninitializedcopy_00a31ec0.cpp
++++ b/rebuild/src/compiled/00/a3/STL_uninitializedcopy_00a31ec0.cpp
+@@ -1,53 +1,9 @@
+-// std::__uninitialized_copy(const C3DGeneratorObject* first, const C3DGeneratorObject* last, C3DGeneratorObject* result, const __false_type&) -- copy-construct each generator object of [first, last) into raw storage at result, return the end of the copies
+-// Leaf: __uninitialized_copy
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A31EC0, 82 bytes (+ int3 padding), `ret 8` (__fastcall: first in ecx, last
+-//   in edx, result and the tag reference on the stack).
+-// Identity: the vector<C3DGeneratorObject> (C3DMeshStats::MeshGenerators) growth helper; the catalog's
+-//   "_Copy_impl<CDegradableInfo*,CDegradableInfo*>" is propagated. Callee: CCharString::CCharString(const CCharString&)
+-//   @ 0x0099EC30.
+-// Element: C3DGeneratorObject (Ego_r.pdb, 64 bytes; the landed C3DGeneratorObject::LoadBinary 0x00A2E5B0 names the
+-//   members): a C3DDummyObject base (CMatrix3x4 Transform +0, long BoneIndex +0x30 -- the PDB lists +0..+0x30 as
+-//   padding, i.e. a base, and FableWin.pdb's constructor takes a `const C3DDummyObject&`), CCharString ObjectName +0x34,
+-//   BankIndex +0x38, bool UseLocalOrigin +0x3c. Its implicit copy constructor copies the trivial base as one 13-dword
+-//   `rep movsd`, calls the string copy, then copies the dword and the byte.
+-// Shape: STLport `for (; first != last; ++first, ++cur) _Construct(&*cur, *first); return cur;` -- placement new with its
+-//   null test (`test ebp,ebp`), last spilled to the dead ecx home (`mov [esp+8],edx`) across the string call.
+-inline void* operator new(unsigned int, void* where) { return where; }
+-
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString(const CCharString& other);              // 0x0099EC30
+-};
+-
+-class CMatrix3x4 { public: float M[12]; };
+-
+-class C3DDummyObject {                                  // 0x34 bytes (Ego_r.pdb)
+-public:
+-    CMatrix3x4 Transform;                               // +0x00
+-    long       BoneIndex;                               // +0x30
+-};
+-
+-class C3DGeneratorObject : public C3DDummyObject {      // 64 bytes; PDB ctor C3DGeneratorObject(const C3DDummyObject&, bool, const CCharString&, unsigned long)
+-public:
+-    CCharString   ObjectName;                           // +0x34
+-    unsigned long BankIndex;                            // +0x38
+-    bool          UseLocalOrigin;                       // +0x3c
+-};
+-
+-namespace std {
+-
+-struct __false_type { __false_type() { } };
+-
+-template <class T1, class T2> inline void _Construct(T1* p, const T2& value) { new (p) T1(value); }
+-
+-C3DGeneratorObject* __fastcall __uninitialized_copy(const C3DGeneratorObject* first, const C3DGeneratorObject* last,
+-                                                    C3DGeneratorObject* result, const __false_type&)
+-{
+-    C3DGeneratorObject* cur = result;
+-    for (; first != last; ++first, ++cur)
+-        _Construct(&*cur, *first);
+-    return cur;
+-}
+-
+-}
+\ No newline at end of file
++// std::__uninitialized_copy<C3DGeneratorObject*, C3DGeneratorObject*>(.., const __false_type&) -- STLport 4.6 _uninitialized.h: placement copy-construct [first, last) of 64-byte mesh generator objects into raw storage at result, return the end.
++// Leaf: ??$__uninitialized_copy@PAVC3DGeneratorObject@@PAV1@@std@@YIPAVC3DGeneratorObject@@PAV1@00ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A31EC0, __fastcall (first ecx, last edx), ret 8. RELOCATION_MATCH; __fastcall through the header's existing FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26 opt-in (no per-row flag).
++// Identity: spelt as its callers vector<C3DGeneratorObject>::_M_insert_overflow 0x00A33C50 and ::_M_fill_insert 0x00A33F80 bind it (reloc_bindings); 4 / 4 shared COMDATs comdat_cmp IDENTICAL to each. Element engine/C3DGeneratorObject.h (Ego_r.pdb, 0x40 bytes).
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DGeneratorObject.h"
++template C3DGeneratorObject * FABLE_FASTCALL std::__uninitialized_copy<C3DGeneratorObject *, C3DGeneratorObject *>(C3DGeneratorObject *, C3DGeneratorObject *, C3DGeneratorObject *, std::__false_type const &);
+diff --git a/rebuild/src/compiled/00/a3/global_UninitFillNSPairLongNamedCountedPointer00a32fb0_00a32fb0.cpp b/rebuild/src/compiled/00/a3/global_UninitFillNSPairLongNamedCountedPointer00a32fb0_00a32fb0.cpp
+index 94987e8930..240f7023d0 100644
+--- a/rebuild/src/compiled/00/a3/global_UninitFillNSPairLongNamedCountedPointer00a32fb0_00a32fb0.cpp
++++ b/rebuild/src/compiled/00/a3/global_UninitFillNSPairLongNamedCountedPointer00a32fb0_00a32fb0.cpp
+@@ -1,55 +1,9 @@
+-// _global::UninitFillN_SPairLongNamedCountedPointer_00a32fb0(SPairLongNamedCountedPointer* first, unsigned long count, const SPairLongNamedCountedPointer& value, CRetailAllocator) -- placement-copy `count` {long, {CCharString, CCountedPointer}} pairs, return the advanced pointer
+-// Leaf: UninitFillN_SPairLongNamedCountedPointer_00a32fb0
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A32FB0, 87 bytes. Callee: CCharString copy ctor 0x0099EC30.
+-//
+-// Retail bytes:  push ecx ; test edx,edx ; push ebx ; mov ebx,ecx ; jbe E ; push ebp ; mov ebp,[value] ;
+-//   push esi ; push edi ; lea edi,[ebx+8] ; mov [count slot],edx ; L: test ebx,ebx ; je S ;
+-//   mov eax,[ebp] ; lea esi,[ebp+4] ; push esi ; lea ecx,[edi-4] ; mov [ebx],eax ;
+-//   call CCharString::CCharString(const CCharString&) ; [esi+4] -> [edi] ; mov esi,[esi+8] ;
+-//   test esi,esi ; mov [edi+4],esi ; je S ; inc [esi] ; S: ebx += 0x10 ; edi += 0x10 ; --count ;
+-//   jne L ; ... ; E: mov eax,ebx ; pop ebx ; pop ecx ; ret 8
+-// Dinkumware `_Uninit_fill_n` (__fastcall: first in ecx, count in edx, value reference and the
+-// by-value empty allocator on the stack). The manifest label is propagated; the bytes copy a
+-// 16-byte pair whose first is a 4-byte scalar and whose second is a {CCharString, CCountedPointer}
+-// pair (the inner copy is addressed through `&value.second` in esi: name at +0, CCountedPointer
+-// Data +4, Info +8 with its RefCount bumped when present). Register pressure spills the count to
+-// the `push ecx` slot; the second member's address is strength-reduced into edi.
+-#include <new>
+-
+-class CCharString { public:
+-    void* m_pData;
+-    CCharString(const CCharString& other);       // 0x0099EC30
+-};
+-
+-class CCPPointerInfo { public:
+-    unsigned long RefCount;                       // +0
+-};
+-
+-struct CCountedPointer {
+-    void* Data;                                   // +0
+-    CCPPointerInfo* Info;                         // +4
+-    CCountedPointer(const CCountedPointer& other) : Data(other.Data), Info(other.Info)
+-    {
+-        if (Info)
+-            ++Info->RefCount;
+-    }
+-};
+-
+-struct SPairCharStringCountedPointer {
+-    CCharString first;                            // +0
+-    CCountedPointer second;                       // +4
+-};
+-
+-struct SPairLongNamedCountedPointer {
+-    unsigned long first;                          // +0
+-    SPairCharStringCountedPointer second;         // +4
+-};
+-
+-struct CRetailAllocator { };
+-
+-SPairLongNamedCountedPointer* __fastcall UninitFillN_SPairLongNamedCountedPointer_00a32fb0(SPairLongNamedCountedPointer* first, unsigned long count, const SPairLongNamedCountedPointer& value, CRetailAllocator allocator)
+-{
+-    for (; 0 < count; --count, ++first)
+-        new (first) SPairLongNamedCountedPointer(value);
+-    return first;
+-}
+\ No newline at end of file
++// std::__uninitialized_fill_n<pair<unsigned long, C3DMeshVolume>*, unsigned int, pair<unsigned long, C3DMeshVolume> >(.., const __false_type&) -- STLport 4.6 _uninitialized.h: placement copy-construct n (id, mesh volume) pairs at first, return the end.
++// Leaf: ??$__uninitialized_fill_n@PAU?$pair@KVC3DMeshVolume@@@std@@IU12@@std@@YIPAU?$pair@KVC3DMeshVolume@@@0@PAU10@IABU10@ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A32FB0, __fastcall (first ecx, n edx), ret 8. RELOCATION_MATCH; __fastcall through the header's existing FABLE_RETAIL_GROUP_REMAP_PASS29 opt-in (no per-row flag).
++// Identity: spelt as its callers vector<pair<unsigned long, C3DMeshVolume> >::_M_insert_overflow 0x00A34F00 and ::_M_fill_insert 0x00A35010 bind it (reloc_bindings); 8 / 8 shared COMDATs comdat_cmp IDENTICAL to each. Element engine/C3DMeshVolume.h.
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DMeshVolume.h"
++template std::pair<unsigned long, C3DMeshVolume> * FABLE_FASTCALL std::__uninitialized_fill_n<std::pair<unsigned long, C3DMeshVolume> *, unsigned int, std::pair<unsigned long, C3DMeshVolume> >(std::pair<unsigned long, C3DMeshVolume> *, unsigned int, std::pair<unsigned long, C3DMeshVolume> const &, std::__false_type const &);
+diff --git a/rebuild/src/compiled/00/a3/std_copy_00a3fcd0.cpp b/rebuild/src/compiled/00/a3/std_copy_00a3fcd0.cpp
+index d3e32b4050..0f7e2e6894 100644
+--- a/rebuild/src/compiled/00/a3/std_copy_00a3fcd0.cpp
++++ b/rebuild/src/compiled/00/a3/std_copy_00a3fcd0.cpp
+@@ -1,12 +1,10 @@
+-// std::__copy(iterator first, iterator last, iterator result, const random_access_iterator_tag&, int*) -- assign the range forward and return the output end.
+-// Leaf: ??$__copy@PAVCUnprovenSoundNameEntry_00A3FCD0@@PAV1@H@std@@YIPAVCUnprovenSoundNameEntry_00A3FCD0@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+-// Identity: descriptive; own erase00A40CB0/clear00A41360 are unreferenced; first-word CCharString assignment0099EFB0 proven, value word type/owner unproved (hand952H009). Descriptive record exposes opaque second word without claiming CSoundBankLH pointer.
+-// Layout: no matching nested flash header; shared CCharString data header lacks assignment/destructor APIs, so actual four-byte PStringData view declares real methods. Flash uses actual namespace, node-list4+CreationFrame4; unknown sound value remains explicitly opaque.
+-class CCharStringData;class CCharString{public:CCharStringData* PStringData;CCharString():PStringData(0){}~CCharString();const CCharString& operator=(const CCharString&);};namespace std{template<class A,class B>struct pair{A first;B second;};}
+-class CUnprovenSoundNameEntry_00A3FCD0{public:CCharString Name;unsigned long UnprovenValue;};
+-#ifndef _MSC_VER
+-#define __fastcall
+-#endif
+-namespace std{struct random_access_iterator_tag{};template<class Iter,class Out,class Distance>Out __fastcall __copy(Iter first,Iter last,Out result,const random_access_iterator_tag&,Distance*){for(Distance n=last-first;n>0;--n){*result=*first;++first;++result;}return result;}}
+-typedef CUnprovenSoundNameEntry_00A3FCD0 Element;
+-template Element* __fastcall std::__copy<Element*,Element*,int>(Element*,Element*,Element*,const std::random_access_iterator_tag&,int*);
+\ No newline at end of file
++// std::__copy<pair<CCharString, CSoundBankLH*>*, pair<CCharString, CSoundBankLH*>*, int>(.., const random_access_iterator_tag&, int*) -- STLport 4.6 _algobase.h counted random-access copy of (bank name, sound bank) pairs, return the advanced result.
++// Leaf: ??$__copy@PAU?$pair@VCCharString@@PAVCSoundBankLH@@@std@@PAU12@H@std@@YIPAU?$pair@VCCharString@@PAVCSoundBankLH@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A3FCD0, __fastcall (first ecx, last edx), ret 0Ch. RELOCATION_MATCH; the header's random-access __copy is __fastcall (no opt-in, no per-row flag).
++// Identity: spelt as its caller vector<pair<CCharString, CSoundBankLH*> >::erase 0x00A40CB0 binds it (reloc_bindings); 2 / 2 shared COMDATs comdat_cmp IDENTICAL to 0x00A40CB0. The catalog's CUnprovenSoundNameEntry element was a stand-in for the pair.
++#define FABLE_RETAIL_CCHARSTRING
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CSoundBankLH.h"
++template std::pair<CCharString, CSoundBankLH *> * FABLE_FASTCALL std::__copy<std::pair<CCharString, CSoundBankLH *> *, std::pair<CCharString, CSoundBankLH *> *, int>(std::pair<CCharString, CSoundBankLH *> *, std::pair<CCharString, CSoundBankLH *> *, std::pair<CCharString, CSoundBankLH *> *, std::random_access_iterator_tag const &, int *);
+diff --git a/rebuild/src/compiled/00/a3/std_uninitializedfilln_00a31f20.cpp b/rebuild/src/compiled/00/a3/std_uninitializedfilln_00a31f20.cpp
+index ee261abf54..55f8dcb74b 100644
+--- a/rebuild/src/compiled/00/a3/std_uninitializedfilln_00a31f20.cpp
++++ b/rebuild/src/compiled/00/a3/std_uninitializedfilln_00a31f20.cpp
+@@ -1,52 +1,9 @@
+-// std::__uninitialized_fill_n(C3DGeneratorObject* first, unsigned long n, const C3DGeneratorObject& x, const __false_type&) -- copy-construct n copies of a 3D generator object into raw storage and return first + n
++// std::__uninitialized_fill_n<C3DGeneratorObject*, unsigned int, C3DGeneratorObject>(.., const __false_type&) -- STLport 4.6 _uninitialized.h: placement copy-construct n 64-byte mesh generator objects at first, return the end.
++// Leaf: ??$__uninitialized_fill_n@PAVC3DGeneratorObject@@IV1@@std@@YIPAVC3DGeneratorObject@@PAV1@IABV1@ABU__false_type@0@@Z
+ // Flags: /Gr
+-// Leaf: __uninitialized_fill_n
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00a31f20, 82 bytes (`ret 8`).
+-// Callee: CCharString copy ctor 0x0099EC30.
+-// Identity: the catalog label `_Cons_val<allocator<C3DGeneratorObject>,..>` names only the inlined
+-// construct step (its out-of-line twin is 0x00A31E70); the body is STLport's
+-// `__uninitialized_fill_n(first, n, x, __false_type)` (first/n in ecx/edx, x and the empty tag on the
+-// stack, returns the end) -- shape of the landed std::__uninitialized_fill_n 0x0076F7D0.
+-// Shape: `test edx,edx ; jbe` is the unsigned `n > 0`; n is counted down in the spilled `push ecx`
+-// slot; each step is the placement new (null test) + the implicit copy constructor (13-dword
+-// `rep movsd` block, name copy, bank index, flag byte) and `add ebx,40h`.
+-// Layout: Ego_r.pdb C3DGeneratorObject (0x40) = 13 unnamed dwords +0..+0x30, CCharString ObjectName
+-// +0x34, ulong BankIndex +0x38, bool UseLocalOrigin +0x3C.
+-inline void* operator new(unsigned int, void* where) { return where; }
+-
+-struct __false_type { __false_type() {} };
+-
+-namespace FableFill_00a31f20 {
+-
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString(const CCharString& other);              // 0x0099EC30
+-};
+-
+-struct SGeneratorTransform {                            // 0x34 bytes, POD (unnamed in the PDB)
+-    long m_words[13];
+-};
+-
+-struct C3DGeneratorObject {                             // 0x40 bytes
+-    SGeneratorTransform Transform;                      // +0x00 (descriptive)
+-    CCharString         ObjectName;                     // +0x34
+-    unsigned long       BankIndex;                      // +0x38
+-    bool                UseLocalOrigin;                 // +0x3C
+-};
+-
+-}
+-
+-namespace std {
+-
+-using FableFill_00a31f20::C3DGeneratorObject;
+-
+-C3DGeneratorObject* __fastcall __uninitialized_fill_n(C3DGeneratorObject* first, unsigned long n, const C3DGeneratorObject& x, const __false_type&)
+-{
+-    C3DGeneratorObject* cur = first;
+-    for (; n > 0; --n, ++cur)
+-        new ((void*)cur) C3DGeneratorObject(x);
+-    return cur;
+-}
+-
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A31F20, __fastcall (first ecx, n edx), ret 8. RELOCATION_MATCH under the row's existing catalog flag /Gr (unchanged).
++// Identity: spelt as its callers vector<C3DGeneratorObject>::_M_insert_overflow 0x00A33C50 and ::_M_fill_insert 0x00A33F80 bind it (reloc_bindings); 3 / 3 shared COMDATs comdat_cmp IDENTICAL to each. Element engine/C3DGeneratorObject.h.
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DGeneratorObject.h"
++template C3DGeneratorObject * FABLE_FASTCALL std::__uninitialized_fill_n<C3DGeneratorObject *, unsigned int, C3DGeneratorObject>(C3DGeneratorObject *, unsigned int, C3DGeneratorObject const &, std::__false_type const &);
+diff --git a/rebuild/src/compiled/00/a6/STL_uninitializedcopy_00a6ee30.cpp b/rebuild/src/compiled/00/a6/STL_uninitializedcopy_00a6ee30.cpp
+index fc18a910aa..686da40719 100644
+--- a/rebuild/src/compiled/00/a6/STL_uninitializedcopy_00a6ee30.cpp
++++ b/rebuild/src/compiled/00/a6/STL_uninitializedcopy_00a6ee30.cpp
+@@ -1,57 +1,11 @@
+-// std::__uninitialized_copy(pair<CCharString,C3DDummyObject>* first, pair<CCharString,C3DDummyObject>* last, pair<CCharString,C3DDummyObject>* result, const __false_type&) -- copy-construct the dummy-object map entries [first, last) into raw storage at result; returns the end of the copy
+-// Leaf: ??$__uninitialized_copy@
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6EE30, 89 bytes (+7 int3), /Gr `__fastcall` (first in ecx, last in
+-//   edx; result and the tag reference on the stack, `ret 8`).
+-// Callee: CCharString::CCharString(const CCharString&) 0x0099EC30.
+-// Identity: the manifest's "std_Copy_CCharString_Array" is descriptive. The 56-byte stride is the CPhysicsMesh::
+-//   DummyObjects entry pair<CCharString, C3DDummyObject> (as the __copy_backward 0x00A6E840 of the same TU).
+-// Shape: STLport `_ForwardIter __cur = __result; for (; __first != __last; ++__first, ++__cur) _Construct(&*__cur,
+-//   *__first); return __cur;` -- the cursor in ebp from before the empty test, the placement-new null test, STLport's
+-//   explicit pair copy constructor (the string copy, then C3DDummyObject's implicit 13-dword `rep movsd` from a
+-//   strength-reduced src+4 pointer spilled to the dead result slot); `last` lives in the `push ecx` frame word.
+-inline void* __cdecl operator new(unsigned int, void* p) throw() { return p; }   // placement new (null-tested result)
+-
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString(const CCharString& other);              // 0x0099EC30
+-};
+-
+-class CMatrix3x4 {                                      // 48 bytes
+-public:
+-    float M[12];
+-};
+-
+-class C3DDummyObject {                                  // 0x34 bytes (Ego_r.pdb)
+-public:
+-    CMatrix3x4 Transform;                               // +0x00
+-    long       BoneIndex;                               // +0x30
+-};
+-
+-namespace std {
+-
+-class __false_type { public: __false_type() { } };
+-
+-template <class _T1, class _T2> class pair {
+-public:
+-    _T1 first;
+-    _T2 second;
+-    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
+-};
+-
+-template <class _T1, class _T2>
+-inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-
+-template <class _InputIter, class _ForwardIter>
+-_ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
+-{
+-    _ForwardIter __cur = __result;
+-    for (; __first != __last; ++__first, ++__cur)
+-        _Construct(&*__cur, *__first);
+-    return __cur;
+-}
+-
+-typedef pair<CCharString, C3DDummyObject> TDummyEntry;
+-template TDummyEntry* __fastcall __uninitialized_copy<TDummyEntry*, TDummyEntry*>(TDummyEntry*, TDummyEntry*, TDummyEntry*, const __false_type&);
+-
+-}
+\ No newline at end of file
++// std::__uninitialized_copy<pair<CCharString, C3DDummyObject>*, pair<CCharString, C3DDummyObject>*>(.., const __false_type&) -- STLport 4.6 _uninitialized.h: placement copy-construct [first, last) of (name, dummy object) pairs into raw storage at result, return the end.
++// Leaf: ??$__uninitialized_copy@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@VC3DDummyObject@@@0@PAU10@00ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6EE30, __fastcall (first ecx, last edx), ret 8. RELOCATION_MATCH; __fastcall through the header's existing FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26 opt-in (no per-row flag).
++// Identity: spelt as its caller vector<pair<CCharString, C3DDummyObject> >::_M_insert_overflow 0x00A720E0 binds it (reloc_bindings); 4 / 4 shared COMDATs comdat_cmp IDENTICAL to 0x00A720E0. Elements fable_string.h + engine/C3DDummyObject.h.
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_CCHARSTRING
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/C3DDummyObject.h"
++template std::pair<CCharString, C3DDummyObject> * FABLE_FASTCALL std::__uninitialized_copy<std::pair<CCharString, C3DDummyObject> *, std::pair<CCharString, C3DDummyObject> *>(std::pair<CCharString, C3DDummyObject> *, std::pair<CCharString, C3DDummyObject> *, std::pair<CCharString, C3DDummyObject> *, std::__false_type const &);
+diff --git a/rebuild/src/compiled/00/a6/global_UninitFillNSPairLongNamedCountedPointer00a6fe70_00a6fe70.cpp b/rebuild/src/compiled/00/a6/global_UninitFillNSPairLongNamedCountedPointer00a6fe70_00a6fe70.cpp
+index 3406c78e2c..20f53e2363 100644
+--- a/rebuild/src/compiled/00/a6/global_UninitFillNSPairLongNamedCountedPointer00a6fe70_00a6fe70.cpp
++++ b/rebuild/src/compiled/00/a6/global_UninitFillNSPairLongNamedCountedPointer00a6fe70_00a6fe70.cpp
+@@ -1,55 +1,9 @@
+-// _global::UninitFillN_SPairLongNamedCountedPointer_00a6fe70(SPairLongNamedCountedPointer* first, unsigned long count, const SPairLongNamedCountedPointer& value, CRetailAllocator) -- placement-copy `count` {long, {CCharString, CCountedPointer}} pairs, return the advanced pointer
+-// Leaf: UninitFillN_SPairLongNamedCountedPointer_00a6fe70
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6FE70, 87 bytes (+9 int3 pad). Callee: CCharString copy ctor 0x0099EC30.
+-//
+-// Retail bytes:  push ecx ; test edx,edx ; push ebx ; mov ebx,ecx ; jbe E ; push ebp ; mov ebp,[value] ;
+-//   push esi ; push edi ; lea edi,[ebx+8] ; mov [count slot],edx ; L: test ebx,ebx ; je S ;
+-//   mov eax,[ebp] ; lea esi,[ebp+4] ; push esi ; lea ecx,[edi-4] ; mov [ebx],eax ;
+-//   call CCharString::CCharString(const CCharString&) ; [esi+4] -> [edi] ; mov esi,[esi+8] ;
+-//   test esi,esi ; mov [edi+4],esi ; je S ; inc [esi] ; S: ebx += 0x10 ; edi += 0x10 ; --count ;
+-//   jne L ; ... ; E: mov eax,ebx ; pop ebx ; pop ecx ; ret 8
+-// Dinkumware `_Uninit_fill_n` (__fastcall: first in ecx, count in edx, value reference and the
+-// by-value empty allocator on the stack). The manifest label is propagated; the bytes copy a
+-// 16-byte pair whose first is a 4-byte scalar and whose second is a {CCharString, CCountedPointer}
+-// pair (the inner copy is addressed through `&value.second` in esi: name at +0, CCountedPointer
+-// Data +4, Info +8 with its RefCount bumped when present). Register pressure spills the count to
+-// the `push ecx` slot; the second member's address is strength-reduced into edi.
+-#include <new>
+-
+-class CCharString { public:
+-    void* m_pData;
+-    CCharString(const CCharString& other);       // 0x0099EC30
+-};
+-
+-class CCPPointerInfo { public:
+-    unsigned long RefCount;                       // +0
+-};
+-
+-struct CCountedPointer {
+-    void* Data;                                   // +0
+-    CCPPointerInfo* Info;                         // +4
+-    CCountedPointer(const CCountedPointer& other) : Data(other.Data), Info(other.Info)
+-    {
+-        if (Info)
+-            ++Info->RefCount;
+-    }
+-};
+-
+-struct SPairCharStringCountedPointer {
+-    CCharString first;                            // +0
+-    CCountedPointer second;                       // +4
+-};
+-
+-struct SPairLongNamedCountedPointer {
+-    unsigned long first;                          // +0
+-    SPairCharStringCountedPointer second;         // +4
+-};
+-
+-struct CRetailAllocator { };
+-
+-SPairLongNamedCountedPointer* __fastcall UninitFillN_SPairLongNamedCountedPointer_00a6fe70(SPairLongNamedCountedPointer* first, unsigned long count, const SPairLongNamedCountedPointer& value, CRetailAllocator allocator)
+-{
+-    for (; 0 < count; --count, ++first)
+-        new (first) SPairLongNamedCountedPointer(value);
+-    return first;
+-}
+\ No newline at end of file
++// std::__uninitialized_fill_n<pair<long, C3DMeshVolume>*, unsigned int, pair<long, C3DMeshVolume> >(.., const __false_type&) -- STLport 4.6 _uninitialized.h: placement copy-construct n (index, mesh volume) pairs at first, return the end.
++// Leaf: ??$__uninitialized_fill_n@PAU?$pair@JVC3DMeshVolume@@@std@@IU12@@std@@YIPAU?$pair@JVC3DMeshVolume@@@0@PAU10@IABU10@ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6FE70, __fastcall (first ecx, n edx), ret 8. RELOCATION_MATCH; __fastcall through the header's existing FABLE_RETAIL_GROUP_REMAP_PASS29 opt-in (no per-row flag).
++// Identity: spelt as its caller vector<pair<long, C3DMeshVolume> >::_M_insert_overflow 0x00A72CC0 binds it (reloc_bindings); 7 / 7 shared COMDATs comdat_cmp IDENTICAL to 0x00A72CC0. Element engine/C3DMeshVolume.h.
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DMeshVolume.h"
++template std::pair<long, C3DMeshVolume> * FABLE_FASTCALL std::__uninitialized_fill_n<std::pair<long, C3DMeshVolume> *, unsigned int, std::pair<long, C3DMeshVolume> >(std::pair<long, C3DMeshVolume> *, unsigned int, std::pair<long, C3DMeshVolume> const &, std::__false_type const &);
