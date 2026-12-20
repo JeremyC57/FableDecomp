@@ -1310,6 +1310,11 @@ private:
     _Rep_type _M_t;
 public:
     typedef typename _Rep_type::iterator iterator;
+#ifdef FABLE_RETAIL_STLP_MULTIMAP_DTOR_DECL_ONLY
+    // B1 opt-in (kit B_RTREEDTOR_15, row 0x00AD6650; like FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY): STLport 4.6 _multimap.h declares no destructor;
+    // declared only, so a row can define the same empty body (the member tree's destructor does the work) and instantiate the out-of-line copy.
+    ~multimap();
+#endif
 #ifdef FABLE_RETAIL_STLP_MULTIMAP_PASS22_ATMOS_ITERATION
     // Retail opt-in (Codex pass 22): STLport 4.6 _multimap.h const iteration, 0x006B17BB..0x006B1862.
     typedef typename _Rep_type::const_iterator const_iterator;

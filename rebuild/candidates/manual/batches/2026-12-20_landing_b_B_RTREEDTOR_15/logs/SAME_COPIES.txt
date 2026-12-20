@@ -1,0 +1,4 @@
+SAME	0x00AD5F00 new self (pickany) v 0x00ACDB80 (pickany): ??1?$_Rb_tree@MU?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@U?$_ [comdat_cmp IDENTICAL]
+SAME	0x00AD5F00 new self (pickany) v 0x00AD6610 (pickany): ??1?$_Rb_tree@MU?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@U?$_ [comdat_cmp IDENTICAL]
+SAME	0x00AD5F00 new self (pickany) v 0x00AD6650 (pickany): ??1?$_Rb_tree@MU?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@U?$_ [comdat_cmp IDENTICAL]
+SAME	0x00AD6650 new self (pickany) v 0x00ACDB80 (pickany): ??1?$multimap@MV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@U?$less@M@std@@V?$alloc [comdat_cmp IDENTICAL]

@@ -3958,7 +3958,6 @@ __chkstk	00bfea30	00ab6060
 ??_7C3DOptimisedMeshBase@@6B@	0129f048	00ac6ae0
 ?helper2@CTCLook@@QAE_NPAULoc@@PAUArg@@@Z	00514c10	00ad3940
 ?Insert@CRetailTree_00ad4480@@QAEPAUSIterator@N_00ad1800@@PAU23@PAUSNode@@1ABUSValue@@1@Z	00ad42c0	00ad4480
-?Erase@CRetailTree_erase00ad3fb0@@QAEXPAUnode@1@@Z	00ad3fb0	00ad5f00
 ??1CMember_00ad83a0@@QAE@XZ	00ad83a0	00ad88c0
 ?EraseSubtree@CRetailTree@@QAEXPAUnode@1@@Z	004507a1	00ad90c0
 ?AddGroup@CVertexGroupBlock@@QAEXK@Z	00ad91f0	00ad9260
@@ -46330,3 +46329,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ??1?$map@JVCEngineTextureDecal@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@3@@std@@QAE@XZ	0070b0e0	0070b0e0
 ?GetTargetPosition@CThingPlayerCreature@@QBE?AVC3DVector@@XZ	006a9520	006a9520
 ??1?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAE@XZ	0067a520	0067b820
+??1?$_Rb_tree@MU?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@U?$_Select1st@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@U?$less@M@2@V?$allocator@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@@std@@QAE@XZ	00ad5f00	00ad5f00
+??1?$multimap@MV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@U?$less@M@std@@V?$allocator@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@3@@std@@QAE@XZ	00ad6650	00ad6650

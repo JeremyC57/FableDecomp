@@ -1,0 +1,1 @@
+00ad6650.obj : error LNK2005: "public: __thiscall CRetailTree_erase00ad3fb0::~CRetailTree_erase00ad3fb0(void)" (??1CRetailTree_erase00ad3fb0@@QAE@XZ) already defined in 00ad5f00.obj
