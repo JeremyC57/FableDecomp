@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00548670	LF1	respell	X_self	self_other	?GetAntialiasing@CUserProfileManager@@QBEKXZ	00548670	
+005486f0	LF1	respell	X_self	self_other	?GetScreenAspectRatio@CUserProfileManager@@QBEKXZ	005486f0	

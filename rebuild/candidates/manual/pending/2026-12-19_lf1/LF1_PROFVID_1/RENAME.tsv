@@ -1,0 +1,3 @@
+old	new	address	note
+?CEditControlCentre_PeekConnectedToTrackNode@@YIPAVCThingTrackNode@@PAVCEditControlCentre@@@Z	?GetAntialiasing@CUserProfileManager@@QBEKXZ	00548670	the self (respell_batch)
+?CEditControlCentre_PeekConnectedToTrackNode@@YIPAVCThingTrackNode@@PAVCEditControlCentre@@@Z	?GetScreenAspectRatio@CUserProfileManager@@QBEKXZ	005486f0	the self (respell_batch)

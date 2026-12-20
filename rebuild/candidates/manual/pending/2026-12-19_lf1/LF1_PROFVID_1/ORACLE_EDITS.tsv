@@ -1,0 +1,3 @@
+address	field	old	new
+00548670	name	CEditControlCentre::PeekConnectedToTrackNode	CUserProfileManager::GetAntialiasing
+005486f0	name	CEditControlCentre::PeekConnectedToTrackNode	CUserProfileManager::GetScreenAspectRatio

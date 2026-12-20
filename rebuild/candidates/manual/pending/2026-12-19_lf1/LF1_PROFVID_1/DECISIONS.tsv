@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+00548670	?GetAntialiasing@CUserProfileManager@@QBEKXZ	pdb	FableWin.pdb 0x02276340 (one PDB) ?GetAntialiasing@CUserProfileManager@@QBEKXZ	A
+005486f0	?GetScreenAspectRatio@CUserProfileManager@@QBEKXZ	pdb	FableWin.pdb 0x02276450 (one PDB) ?GetScreenAspectRatio@CUserProfileManager@@QBEKXZ	A
