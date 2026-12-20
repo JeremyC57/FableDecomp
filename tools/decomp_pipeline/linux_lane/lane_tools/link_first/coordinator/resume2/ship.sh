@@ -30,6 +30,7 @@ if echo "$ns2" | grep -qE "([0-9]+) define the self: ([0-9]+) identical"; then
 fi
 dup=$(echo "$NEWMODELS" | tr ' ' '\n' | grep -v '^$' | sort | uniq -d)
 [ -n "$dup" ] && { echo "STOP: the same class is modelled locally in two or more files: $(echo $dup) (one shared model, or a guarded opt-in)"; bad=1; }
+[ -n "$(echo $NEWMODELS)" ] && [ -z "$SHIP_LOCALMODEL_OK" ] && { echo "STOP: new row-local class models ($(echo $NEWMODELS)); check each against rebuild/include (a view of a class that has a header, e.g. XNative over CX, is not allowed) then override SHIP_LOCALMODEL_OK=1"; bad=1; }
 [ $bad = 1 ] && [ "$5" != force ] && exit 1
 [ "$5" = dry ] && exit 0
 export QK_PLAN=LF; bash $S/commit_kit_wt.sh $K $D $T "$SUBJ" 2>&1 | tail -2
