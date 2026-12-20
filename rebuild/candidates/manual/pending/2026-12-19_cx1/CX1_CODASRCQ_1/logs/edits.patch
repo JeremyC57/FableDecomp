@@ -1,0 +1,612 @@
+diff --git a/rebuild/include/engine/CCodaSource.h b/rebuild/include/engine/CCodaSource.h
+index 591218b73d..2d31b6dd8d 100644
+--- a/rebuild/include/engine/CCodaSource.h
++++ b/rebuild/include/engine/CCodaSource.h
+@@ -100,6 +100,16 @@ public:
+  bool IsBufferSet()const{return m_pBuffer!=0 || (m_Queue.IsCreated() && !m_Queue.IsEmpty());}
+  // Native Play returns its voice-acquisition error or zero; SDK2.10 changed this return to void.
+  int Play(bool bLooping);
++#ifdef FABLE_RETAIL_CCODASOURCE_QUEUE_API
++ // Retail opt-in (CX1_CODASRCQ_1, rows 0x00C437C0 / 0x00C43810 / 0x00C43EC0 / 0x00C43F80): the GameCODA SDK 2.10 CodaSource.obj
++ // public queue members ?FlushQueue@CCodaSource@@QAEXXZ, ?ReleaseQueue@CCodaSource@@QAEXXZ,
++ // ?CreateQueue@CCodaSource@@QAE_NIP6GXPAXPBU_CQUEUEDESC@@I@ZI@Z and ?QueueBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@_J@Z.
++ // Add-only: the default branch declares none of them.
++ void FlushQueue();
++ void ReleaseQueue();
++ bool CreateQueue(unsigned int nBuffers, void (FABLE_STDCALL *pfnCallback)(void*, const _CQUEUEDESC*, unsigned int), unsigned int nData);
++ bool QueueBuffer(CSalBuffer* pBuffer, CREFTIME rtPlay);
++#endif
+ protected:
+  unsigned int m_ffCaps;
+  unsigned int m_ffStatus;
+diff --git a/rebuild/src/compiled/00/c3/global_AudioObjectPlay_00c359e0.cpp b/rebuild/src/compiled/00/c3/global_AudioObjectPlay_00c359e0.cpp
+index af64d32132..097a215b69 100644
+--- a/rebuild/src/compiled/00/c3/global_AudioObjectPlay_00c359e0.cpp
++++ b/rebuild/src/compiled/00/c3/global_AudioObjectPlay_00c359e0.cpp
+@@ -2,13 +2,17 @@
+ // Leaf: AudioObject_Play
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C359E0, 33 bytes, __stdcall `ret 0x10`. Descriptive name (no PDB covers
+ //   libpk): the catalog's `CExclusiveAssert_OnQuestItemUsed_Bool` is propagated. Caller: 0x00C49A36.
+-// Callee: the object's member @ 0x00C43EC0 (__fastcall, three words, returns a bool).
++// Callee: the object's member @ 0x00C43EC0, CCodaSource::CreateQueue(unsigned int, callback, unsigned int) (GameCODA SDK name, engine/
++//   CCodaSource.h opt-in FABLE_RETAIL_CCODASOURCE_QUEUE_API; CX1_CODASRCQ_1 respelt it from the stand-in ?Play@CAudioObject@@QAE_NJJJ@Z,
++//   which no row defined). The object parameter keeps this row's landed type (its self spelling names it).
+ // Shape: `r ? 1 : 0` gives `neg al ; sbb eax,eax ; neg eax`.
+-struct CAudioObject {
+-    bool Play(long a, long b, long c);       // 0x00C43EC0
+-};
++#define FABLE_RETAIL_CCODASOURCE_QUEUE_API
++#include "engine/CCodaSource.h"
++
++struct CAudioObject;
++typedef void (FABLE_STDCALL *TCodaQueueCallback)(void*, const _CQUEUEDESC*, unsigned int);
+ 
+ int __stdcall AudioObject_Play(CAudioObject* object, long a, long b, long c)
+ {
+-    return object->Play(a, b, c) ? 1 : 0;
++    return reinterpret_cast<CCodaSource*>(object)->CreateQueue((unsigned int)a, (TCodaQueueCallback)b, (unsigned int)c) ? 1 : 0;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/global_CODASourceQueueBuffer_00c35a10.cpp b/rebuild/src/compiled/00/c3/global_CODASourceQueueBuffer_00c35a10.cpp
+index 045f014047..aae1a1f843 100644
+--- a/rebuild/src/compiled/00/c3/global_CODASourceQueueBuffer_00c35a10.cpp
++++ b/rebuild/src/compiled/00/c3/global_CODASourceQueueBuffer_00c35a10.cpp
+@@ -8,8 +8,13 @@
+ //   The sibling 0x00C35990 runs the same source check (with a null-source escape this row does not have).
+ // Shape: the flag bits come through inline `(m_flags >> n) & 1` accessors (`mov edx,eax ; shr edx,2 ; test dl,1`;
+ //   1-bit fields give `test al,4`); `r ? 1 : 0` gives the `neg al ; sbb ; neg` tail.
+-// Callees: the global audio system (0x0143BB58)'s SetError @ 0x00C3D090 and the object's member @ 0x00C43F80
+-//   (__fastcall, three words, returns a bool).
++// Callees: the global audio system (0x0143BB58)'s SetError @ 0x00C3D090 and the object's member @ 0x00C43F80,
++//   CCodaSource::QueueBuffer(CSalBuffer*, CREFTIME) (GameCODA SDK name, engine/CCodaSource.h opt-in FABLE_RETAIL_CCODASOURCE_QUEUE_API;
++//   CX1_CODASRCQ_1 respelt it from the stand-in ?PlaySource@CAudioObject@@QAE_NPAUCAudioSource@@JJ@Z, which no row defined). The time
++//   is the API's CREFTIME (the two words the caller 0x00C49470 passes as its CREFTIME); the decoration stays @16.
++#define FABLE_RETAIL_CCODASOURCE_QUEUE_API
++#include "engine/CCodaSource.h"
++
+ class CCodaContext { public:
+     void SetError(int a0);   // 0x00C3D090 (Ego_r.pdb ?SetError@CCodaContext@@QAEXH@Z)
+ };
+@@ -25,15 +30,13 @@ struct CAudioSource {
+     bool IsStreamed() const { return (m_flags >> 2) & 1; }
+     bool IsLocked() const { return (m_flags >> 3) & 1; }
+ };
+-struct CAudioObject {
+-    bool PlaySource(CAudioSource* source, long a, long b);   // 0x00C43F80
+-};
++struct CAudioObject;
+ 
+-extern "C" int __stdcall CODA_SourceQueueBuffer(CAudioObject* object, CAudioSource* source, long a, long b)
++extern "C" int __stdcall CODA_SourceQueueBuffer(CAudioObject* object, CAudioSource* source, CREFTIME rtPlay)
+ {
+     if (source->IsStreamed() && source->IsLocked() && source->m_pending) {
+         ((CCodaContext*)&g_audioSystem)->SetError(-6);
+         return 0;
+     }
+-    return object->PlaySource(source, a, b) ? 1 : 0;
++    return reinterpret_cast<CCodaSource*>(object)->QueueBuffer(reinterpret_cast<CSalBuffer*>(source), rtPlay) ? 1 : 0;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/global_Uninitialise_00c35d50.cpp b/rebuild/src/compiled/00/c3/global_Uninitialise_00c35d50.cpp
+index 8387da1284..3aca5fe597 100644
+--- a/rebuild/src/compiled/00/c3/global_Uninitialise_00c35d50.cpp
++++ b/rebuild/src/compiled/00/c3/global_Uninitialise_00c35d50.cpp
+@@ -8,6 +8,12 @@
+ // @ 0x00C43E20 (manifest "CExclusiveAssert_UpdateSelectedWeapon"; a `__fastcall` taking the new target, compared with
+ // the current one at +0x78, returning bool). Shape: the zero argument of the tail call overwrites this function's own
+ // argument slot (`mov dword ptr [esp+4],0 ; jmp`); both void exits share one `ret 4`.
++// CX1_CODASRCQ_1: 0x00C43810 is CCodaSource::ReleaseQueue (GameCODA SDK name, engine/CCodaSource.h opt-in
++//   FABLE_RETAIL_CCODASOURCE_QUEUE_API); this call was the stand-in ?Shutdown@CMarkedBufferOwner_00c43810@@QAEXXZ, which no row
++//   defined. The owner parameter keeps this row's landed type (its self spelling names it).
++#define FABLE_RETAIL_CCODASOURCE_QUEUE_API
++#include "engine/CCodaSource.h"
++
+ struct CTarget_00c43e20;
+ 
+ struct CMarkedBuffer_00c43810 {                    // the landed CMarkedBuffer_00c44550
+@@ -21,14 +27,13 @@ struct CMarkedBufferOwner_00c43810 {
+     CMarkedBuffer_00c43810 m_buffer;               // +0x54
+     unsigned char          _pad60[0x18];
+     CTarget_00c43e20*      m_pTarget;              // +0x78
+-    void Shutdown();                               // 0x00C43810
+     bool SetTarget(CTarget_00c43e20* target);      // 0x00C43E20
+ };
+ 
+ void __stdcall Uninitialise(CMarkedBufferOwner_00c43810* owner)
+ {
+     if (owner->m_buffer.m_pBuffer)
+-        owner->Shutdown();
++        reinterpret_cast<CCodaSource*>(owner)->ReleaseQueue();
+     else if (owner->m_pTarget)
+         owner->SetTarget(0);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c4/CAudioObject_FlushQueue_00c437c0.cpp b/rebuild/src/compiled/00/c4/CAudioObject_FlushQueue_00c437c0.cpp
+index 66c32cee16..7b9b2a26f9 100644
+--- a/rebuild/src/compiled/00/c4/CAudioObject_FlushQueue_00c437c0.cpp
++++ b/rebuild/src/compiled/00/c4/CAudioObject_FlushQueue_00c437c0.cpp
+@@ -1,62 +1,44 @@
+-// CAudioObject::FlushQueue() -- reset the audio object, release every buffer in its +0x54 CircularQueue and, when a queue callback is set, report the emptied queue's state to it (the queue's arrays are kept)
+-// Leaf: ?FlushQueue@CAudioObject@@QAEXXZ
++// CCodaSource::FlushQueue() -- set the source not playing, release every buffer in its +0x54 buffer queue and, when a queue callback is set, report the emptied queue's descriptor to it (the queue's arrays are kept)
++// Leaf: ?FlushQueue@CCodaSource@@QAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C437C0, 69 bytes, thiscall, `ret`.
+-// Identity: libpk's CAudioObject (sweep1 class model: vtable 0x012B5A88, +0x54 CircularQueue, `__stdcall` queue callback
+-//   +0xD4 with context +0xD8). This body is the landed CAudioObject::ReleaseQueue 0x00C43810 without its closing
+-//   CircularQueue::Release (the arrays stay allocated), so the name is descriptive (no PDB covers libpk). Callers
+-//   0x00C35D3B and 0x00C43AFC. Label correction: the manifest row "CDisplayManager::DestroyDevice" is propagated.
+-// Callees: CAudioObject::Reset 0x00C436C0, CircularQueue::Clear 0x00C443D0, CircularQueue::GetInfo 0x00C442F0 (returns the
+-//   record it filled, landed definition), the callback at +0xD4.
+-// Shape: the landed ReleaseQueue model: a 0x14-byte frame for the record, the queue address kept in edi; the callback is
+-//   `push context ; push &info ; push this ; call [esi+0D4h]`.
+-struct SQueueInfo {                                 // 20 bytes, filled by CircularQueue::GetInfo 0x00C442F0
++// Identity (CX1_CODASRCQ_1): GameCODA SDK 2.10 CODAApi.lib CodaSource.obj ?FlushQueue@CCodaSource@@QAEXXZ is 69 bytes and
++//   byte-identical to retail with its relocations masked (SetNotPlaying, CCodaBufferQueue::Flush, CCodaBufferQueue::GetDesc at the
++//   same offsets). One source (the SDK; no PDB name set has GameCODA classes): descriptive_names line. Was the libpk light name
++//   CAudioObject::FlushQueue. Callers 0x00C35D3B (unlanded C API wrapper) and CCodaSource's update 0x00C43A10.
++// Callees: 0x00C436C0 (the SDK's private CCodaSource::SetNotPlaying; landed as ?Reset@CAudioObject@@QAEXXZ), the +0x54 queue's
++//   Flush 0x00C443D0 and GetDesc 0x00C442F0 (landed stand-in spellings CircularQueue::Clear / GetInfo, respelt by CX1_CODAQ_1),
++//   the queue callback m_pfnQueueCallback (+0xD4) with m_QueueData (+0xD8).
++// Model: engine/CCodaSource.h with the add-only opt-in FABLE_RETAIL_CCODASOURCE_QUEUE_API. The queue and SetNotPlaying calls
++//   keep their landed spellings through stand-in casts (as CCodaSource::QueueCallback 0x00C432F0 does) until CX1_CODAQ_1.
++// Shape: a 0x14-byte frame for the record, the queue address kept in edi; the callback is `push data ; push &desc ;
++//   push this ; call [esi+0D4h]`.
++#define FABLE_RETAIL_CCODASOURCE_QUEUE_API
++#include "engine/CCodaSource.h"
++
++struct SQueueInfo {                                 // 20 bytes (the SDK's _CQUEUEDESC), filled by GetDesc 0x00C442F0
+     unsigned long m_capacity;                       // +0x00 (queue +0x08)
+     void*         m_items;                          // +0x04 (queue +0x00)
+     void*         m_times;                          // +0x08 (queue +0x04)
+     unsigned long m_tail;                           // +0x0c (queue +0x10)
+     void*         m_lastItem;                       // +0x10 (queue +0x14)
+ };
+-
+-class CSoundBuffer;
+-
+-class CircularQueue {                               // the audio object's buffer queue (+0x54)
++class CircularQueue {                               // landed stand-in of CCodaBufferQueue (CX1_CODAQ_1 respells it)
+ public:
+     void Clear();                                   // 0x00C443D0
+     SQueueInfo& GetInfo(SQueueInfo& info);          // 0x00C442F0
+-    CSoundBuffer**    m_items;                      // +0x00
+-    unsigned __int64* m_times;                      // +0x04
+-    unsigned long     m_capacity;                   // +0x08
+-    unsigned long     m_head;                       // +0x0c
+-    unsigned long     m_tail;                       // +0x10
+-    CSoundBuffer*     m_lastItem;                   // +0x14
+-    unsigned long     m_stats[3];                   // +0x18
+ };
+-
+-class CAudioObject;
+-typedef void (__stdcall* TQueueCallback)(CAudioObject* object, SQueueInfo* info, void* context);
+-
+-class CVoice;
+-
+-class CAudioObject {
++class CAudioObject {                                // landed stand-in spelling of 0x00C436C0 (CCodaSource::SetNotPlaying)
+ public:
+-    void*          m_vptr;                          // +0x00 (vtable 0x012B5A88)
+-    unsigned char  m_pad04[0x50 - 4];
+-    CVoice*        m_pVoice;                        // +0x50
+-    CircularQueue  m_queue;                         // +0x54
+-    unsigned char  m_pad78[0xd4 - 0x78];
+-    TQueueCallback m_pfnQueueCallback;              // +0xd4
+-    void*          m_pQueueContext;                 // +0xd8
+     void Reset();                                   // 0x00C436C0
+-    void FlushQueue();
+ };
+ 
+-void CAudioObject::FlushQueue()
++void CCodaSource::FlushQueue()
+ {
+-    Reset();
+-    m_queue.Clear();
++    reinterpret_cast<CAudioObject*>(this)->Reset();
++    reinterpret_cast<CircularQueue&>(m_Queue).Clear();
+     if (m_pfnQueueCallback) {
+         SQueueInfo info;
+-        m_queue.GetInfo(info);
+-        m_pfnQueueCallback(this, &info, m_pQueueContext);
++        reinterpret_cast<CircularQueue&>(m_Queue).GetInfo(info);
++        m_pfnQueueCallback(this, reinterpret_cast<const _CQUEUEDESC*>(&info), m_QueueData);
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c4/CAudioObject_PlaySource_00c43f80.cpp b/rebuild/src/compiled/00/c4/CAudioObject_PlaySource_00c43f80.cpp
+index 4623435956..0400622a1e 100644
+--- a/rebuild/src/compiled/00/c4/CAudioObject_PlaySource_00c43f80.cpp
++++ b/rebuild/src/compiled/00/c4/CAudioObject_PlaySource_00c43f80.cpp
+@@ -1,16 +1,20 @@
+-// CAudioObject::PlaySource(CSoundBuffer* buffer, unsigned __int64 startTime) -- queue a sound buffer on the audio object: when the object can take it, create its hardware buffer (a failed HRESULT goes to the audio system's error latch) and push it with its start time onto the +0x54 buffer queue
+-// Leaf: ?PlaySource@CAudioObject@@QAE_NPAUCSoundBuffer@@_K@Z
++// CCodaSource::QueueBuffer(CSalBuffer* pBuffer, CREFTIME rtPlay) -- queue a buffer on the source: when the source can play it, take a use of the buffer (a failed result goes to the context's error latch) and add it with its play time to the +0x54 buffer queue
++// Leaf: ?QueueBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@_J@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C43F80, 71 bytes (+ int3 padding), __thiscall `ret 0Ch`, returns bool.
+-// Identity (sweep1, 2026-10-25; FINDINGS chunk 439 "0xC43F80 = CAudioObject::PlaySource"): `this` is the libpk audio object --
+-//   it calls CAudioObject::CanUseBuffer 0x00C43D30 on itself (agent439's CanUseBuffer row names this call site, 0x00C43F89, its
+-//   queueing caller) and pushes onto the CircularQueue member at +0x54 (DequeueNext 0x00C44320). Its only caller is the API
+-//   forwarder 0x00C35A10, catalogued _global::AudioObject_PlaySource. Descriptive names (no PDB covers libpk).
+-// Label correction: the landed row was a `__fastcall` with a dummy edx argument, _global::Weapon_ProcessAnimFrameIfReady (a
+-//   propagated forge auto-name), over invented CWeapon/CObj/CSub/CLogger types; the same callees and global, typed here.
+-// Callees: CanUseBuffer 0x00C43D30, CSoundBuffer::CreateHardwareBuffer 0x00C3C750 (returns an HRESULT), CCodaContext::SetError
+-//   0x00C3D090 on g_audioSystem 0x0143BB58, CircularQueue::Enqueue 0x00C44460 (stores the buffer at m_items[m_head] and the 64-bit
+-//   start time at m_times[m_head], `ret 0Ch`).
+-struct CSoundBuffer {
++// Identity (CX1_CODASRCQ_1): GameCODA SDK 2.10 CODAApi.lib CodaSource.obj ?QueueBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@_J@Z is
++//   71 bytes and byte-identical to retail with its relocations masked (CanPlayBuffer, CSalBuffer::Use, CODA.SetError,
++//   CCodaBufferQueue::AddBuffer at the same offsets). One source (the SDK; no PDB name set has GameCODA classes):
++//   descriptive_names line. Was the libpk light name CAudioObject::PlaySource(CSoundBuffer*, unsigned __int64); its only caller
++//   is the API forwarder _CODA_SourceQueueBuffer@16 0x00C35A10 (respelt in this kit).
++// Callees: 0x00C43D30 (the SDK's private CCodaSource::CanPlayBuffer; landed ?CanUseBuffer@CAudioObject@@QAE_NPAUCSoundBuffer@@@Z),
++//   0x00C3C750 (CSalBuffer::Use in the SDK; landed caller spelling ?CreateHardwareBuffer@CSoundBuffer@@QAEJXZ), CCodaContext::SetError
++//   0x00C3D090 on the context 0x0143BB58, the +0x54 queue's AddBuffer 0x00C44460 (landed stand-in spelling CircularQueue::Enqueue,
++//   respelt by CX1_CODAQ_1). Every callee keeps its landed spelling through stand-in casts until its own kit.
++// Model: engine/CCodaSource.h with the add-only opt-in FABLE_RETAIL_CCODASOURCE_QUEUE_API.
++#define FABLE_RETAIL_CCODASOURCE_QUEUE_API
++#include "engine/CCodaSource.h"
++
++struct CSoundBuffer {                           // landed stand-in spelling of the buffer (CSalBuffer)
+     long CreateHardwareBuffer();                // 0x00C3C750
+ };
+ 
+@@ -21,42 +25,25 @@ class CAudioSystem {
+ };
+ extern CAudioSystem g_audioSystem;              // 0x0143BB58
+ 
+-class CircularQueue {                           // the audio object's buffer queue (+0x54)
++class CircularQueue {                           // landed stand-in of CCodaBufferQueue (CX1_CODAQ_1 respells it)
+ public:
+     bool Enqueue(CSoundBuffer* buffer, unsigned __int64 startTime);   // 0x00C44460
+-    CSoundBuffer**    m_items;                  // +0x00
+-    unsigned __int64* m_times;                  // +0x04
+-    unsigned long     m_capacity;               // +0x08
+-    unsigned long     m_head;                   // +0x0c
+-    unsigned long     m_tail;                   // +0x10
+-    CSoundBuffer*     m_lastItem;               // +0x14
+-    unsigned long     m_stats[3];               // +0x18
+ };
+-
+-class CVoice;
+-
+-class CAudioObject {
++class CAudioObject {                            // landed stand-in spelling of 0x00C43D30 (CCodaSource::CanPlayBuffer)
+ public:
+-    void*         m_vptr;                       // +0x00 (vtable 0x012B5A88)
+-    unsigned long m_node[2];                    // +0x04
+-    unsigned long m_caps;                       // +0x0c
+-    unsigned char m_pad10[0x50 - 0x10];
+-    CVoice*       m_pVoice;                     // +0x50
+-    CircularQueue m_queue;                      // +0x54
+-    CSoundBuffer* m_pCurrentBuffer;             // +0x78
+     bool CanUseBuffer(CSoundBuffer* buffer);    // 0x00C43D30
+-    bool PlaySource(CSoundBuffer* buffer, unsigned __int64 startTime);
+ };
+ 
+-bool CAudioObject::PlaySource(CSoundBuffer* buffer, unsigned __int64 startTime)
++bool CCodaSource::QueueBuffer(CSalBuffer* pBuffer, CREFTIME rtPlay)
+ {
+-    if (CanUseBuffer(buffer)) {
++    CSoundBuffer* buffer = reinterpret_cast<CSoundBuffer*>(pBuffer);
++    if (reinterpret_cast<CAudioObject*>(this)->CanUseBuffer(buffer)) {
+         long hr = buffer->CreateHardwareBuffer();
+         if (hr < 0) {
+             ((CCodaContext*)&g_audioSystem)->SetError(hr);
+             return false;
+         }
+-        return m_queue.Enqueue(buffer, startTime);
++        return reinterpret_cast<CircularQueue&>(m_Queue).Enqueue(buffer, (unsigned __int64)rtPlay);
+     }
+     return false;
+ }
+diff --git a/rebuild/src/compiled/00/c4/CAudioObject_ReleaseQueue_00c43810.cpp b/rebuild/src/compiled/00/c4/CAudioObject_ReleaseQueue_00c43810.cpp
+index dfd1892514..9edd1ad908 100644
+--- a/rebuild/src/compiled/00/c4/CAudioObject_ReleaseQueue_00c43810.cpp
++++ b/rebuild/src/compiled/00/c4/CAudioObject_ReleaseQueue_00c43810.cpp
+@@ -1,69 +1,48 @@
+-// CAudioObject::ReleaseQueue() -- drop the audio object's queued buffers: Reset the object, release every buffer in its +0x54 CircularQueue, report the emptied queue's state through the `__stdcall` queue callback at +0xd4 (with the context at +0xd8) when one is set, then free the queue's arrays
+-// Leaf: ?ReleaseQueue@CAudioObject@@QAEXXZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C43810, length 76 bytes, thiscall.
+-// Identity (sweep1, 2026-10-25; FINDINGS chunk 439 "0xC43810 Shutdown = ReleaseQueue; the CMarkedBufferOwner models are
+-//   CAudioObject (+0x50 voice, +0x54 CircularQueue)"): agent439's landed CAudioObject::SetBuffer 0x00C43E20 calls this as
+-//   `if (m_queue.m_capacity) ReleaseQueue();` (rebuild/oracles/reloc_bindings.tsv already binds ?ReleaseQueue@CAudioObject@@QAEXXZ
+-//   to 0x00C43810), and its first call is CAudioObject::Reset 0x00C436C0 on `this`. The +0x54 member is the audio object's
+-//   CircularQueue (agent439: items +0, 64-bit times +4, capacity +8, head +0xc, tail +0x10, last item +0x14, stats +0x18):
+-//   Clear 0x00C443D0 releases each queued buffer (CSoundBuffer::Release 0x00C3C5F0) and zeroes the slots and counters,
+-//   GetInfo 0x00C442F0 copies {capacity, items, times, tail, last item} into a 20-byte record, and Release 0x00C44550 clears
+-//   and frees the arrays when the capacity is non-zero. Descriptive names (no PDB covers libpk).
+-//   GetInfo returns the record it filled (eax at its `ret 4`), the spelling the landed 0x00C437C0 / 0x00C432F0 bind (NF218, q12385).
+-// Label correction: the landed row was CMarkedBufferOwner_00c43810::Shutdown over a CMarkedBuffer_00c43810 model (the chunk
+-//   label "CExclusiveAssert::~CExclusiveAssert" is propagated); the same callees, typed as the audio object's.
+-// Shape: a 0x14-byte frame for the record, the queue address kept in edi; the callback is `push context ; push &info ;
++// CCodaSource::ReleaseQueue() -- set the source not playing, release every buffer in its +0x54 buffer queue, report the emptied queue's descriptor to the queue callback when one is set, then free the queue's arrays
++// Leaf: ?ReleaseQueue@CCodaSource@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C43810, 76 bytes, thiscall, `ret`.
++// Identity (CX1_CODASRCQ_1): GameCODA SDK 2.10 CODAApi.lib CodaSource.obj ?ReleaseQueue@CCodaSource@@QAEXXZ is 76 bytes and
++//   byte-identical to retail with its relocations masked (SetNotPlaying, CCodaBufferQueue::Flush, CCodaBufferQueue::GetDesc, CCodaBufferQueue::Release
++//   at the same offsets). One source (the SDK; no PDB name set has GameCODA classes): descriptive_names line. Was the libpk light name
++//   CAudioObject::ReleaseQueue, bound under three spellings (?Shutdown@CMarkedBufferOwner_00c43810@@QAEXXZ by 0x00C35D50,
++//   ?Shutdown@CMarkedBufferOwner@@QAEXXZ by 0x00C43EC0 / 0x00C44170, ?ReleaseQueue@CAudioObject@@QAEXXZ by 0x00C43E20).
++// Callees: 0x00C436C0 (the SDK's private CCodaSource::SetNotPlaying; landed as ?Reset@CAudioObject@@QAEXXZ), the +0x54 queue's
++//   Flush 0x00C443D0, GetDesc 0x00C442F0 and Release 0x00C44550 (landed stand-in spellings CircularQueue::Clear / GetInfo /
++//   Release, respelt by CX1_CODAQ_1),
++//   the queue callback m_pfnQueueCallback (+0xD4) with m_QueueData (+0xD8).
++// Model: engine/CCodaSource.h with the add-only opt-in FABLE_RETAIL_CCODASOURCE_QUEUE_API. The queue and SetNotPlaying calls
++//   keep their landed spellings through stand-in casts (as CCodaSource::QueueCallback 0x00C432F0 does) until CX1_CODAQ_1.
++// Shape: a 0x14-byte frame for the record, the queue address kept in edi; the callback is `push data ; push &desc ;
+ //   push this ; call [esi+0D4h]`.
+-struct SQueueInfo {                                 // 20 bytes, filled by CircularQueue::GetInfo 0x00C442F0
++#define FABLE_RETAIL_CCODASOURCE_QUEUE_API
++#include "engine/CCodaSource.h"
++
++struct SQueueInfo {                                 // 20 bytes (the SDK's _CQUEUEDESC), filled by GetDesc 0x00C442F0
+     unsigned long m_capacity;                       // +0x00 (queue +0x08)
+     void*         m_items;                          // +0x04 (queue +0x00)
+     void*         m_times;                          // +0x08 (queue +0x04)
+     unsigned long m_tail;                           // +0x0c (queue +0x10)
+     void*         m_lastItem;                       // +0x10 (queue +0x14)
+ };
+-
+-class CSoundBuffer;
+-
+-class CircularQueue {                               // the audio object's buffer queue (+0x54)
++class CircularQueue {                               // landed stand-in of CCodaBufferQueue (CX1_CODAQ_1 respells it)
+ public:
+     void Clear();                                   // 0x00C443D0
+     SQueueInfo& GetInfo(SQueueInfo& info);          // 0x00C442F0
+     void Release();                                 // 0x00C44550
+-    CSoundBuffer**    m_items;                      // +0x00
+-    unsigned __int64* m_times;                      // +0x04
+-    unsigned long     m_capacity;                   // +0x08
+-    unsigned long     m_head;                       // +0x0c
+-    unsigned long     m_tail;                       // +0x10
+-    CSoundBuffer*     m_lastItem;                   // +0x14
+-    unsigned long     m_stats[3];                   // +0x18
+ };
+-
+-class CAudioObject;
+-typedef void (__stdcall* TQueueCallback)(CAudioObject* object, SQueueInfo* info, void* context);
+-
+-class CVoice;
+-
+-class CAudioObject {
++class CAudioObject {                                // landed stand-in spelling of 0x00C436C0 (CCodaSource::SetNotPlaying)
+ public:
+-    void*          m_vptr;                          // +0x00 (vtable 0x012B5A88)
+-    unsigned char  m_pad04[0x50 - 4];
+-    CVoice*        m_pVoice;                        // +0x50
+-    CircularQueue  m_queue;                         // +0x54
+-    unsigned char  m_pad78[0xd4 - 0x78];
+-    TQueueCallback m_pfnQueueCallback;              // +0xd4
+-    void*          m_pQueueContext;                 // +0xd8
+     void Reset();                                   // 0x00C436C0
+-    void ReleaseQueue();
+ };
+ 
+-void CAudioObject::ReleaseQueue()
++void CCodaSource::ReleaseQueue()
+ {
+-    Reset();
+-    m_queue.Clear();
++    reinterpret_cast<CAudioObject*>(this)->Reset();
++    reinterpret_cast<CircularQueue&>(m_Queue).Clear();
+     if (m_pfnQueueCallback) {
+         SQueueInfo info;
+-        m_queue.GetInfo(info);
+-        m_pfnQueueCallback(this, &info, m_pQueueContext);
++        reinterpret_cast<CircularQueue&>(m_Queue).GetInfo(info);
++        m_pfnQueueCallback(this, reinterpret_cast<const _CQUEUEDESC*>(&info), m_QueueData);
+     }
+-    m_queue.Release();
++    reinterpret_cast<CircularQueue&>(m_Queue).Release();
+ }
+diff --git a/rebuild/src/compiled/00/c4/CAudioObject_SetBuffer_00c43e20.cpp b/rebuild/src/compiled/00/c4/CAudioObject_SetBuffer_00c43e20.cpp
+index bedd4fc027..709f81ab54 100644
+--- a/rebuild/src/compiled/00/c4/CAudioObject_SetBuffer_00c43e20.cpp
++++ b/rebuild/src/compiled/00/c4/CAudioObject_SetBuffer_00c43e20.cpp
+@@ -3,11 +3,14 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C43E20, 153 bytes (+ int3 padding), __fastcall `ret 4`, returns bool.
+ // Library: libpk audio (no PDB/RTTI): descriptive names. Callers: the `__stdcall` API wrapper 0x00C35990 (call) and
+ //   0x00C35D72 (tail jump). The manifest's "CExclusiveAssert_UpdateSelectedWeapon" is propagated.
+-// Callees: ReleaseQueue 0x00C43810 (landed as `Shutdown`), Reset 0x00C436C0, CanUseBuffer 0x00C43D30, the buffer's
++// Callees: CCodaSource::ReleaseQueue 0x00C43810 (GameCODA SDK name, CX1_CODASRCQ_1; was the stand-in ?ReleaseQueue@CAudioObject@@QAEXXZ), Reset 0x00C436C0, CanUseBuffer 0x00C43D30, the buffer's
+ //   CreateHardwareBuffer 0x00C3C750 / AddRef 0x00C3C5D0 / Release 0x00C3C5F0, SetError 0x00C3D090, the voice's slot 3
+ //   (owner; non-zero = cannot rebind) and the voice manager's Release 0x00C4D070 (g_pVoiceManager 0x0143BB5C).
+ // Shape: the guard of ReleaseQueue is the queue's capacity (+0x5C); the unchanged-buffer test and the changed block
+ //   compile the same as `if (m_pCurrentBuffer != buffer) { ... }` or an early `return true`.
++#define FABLE_RETAIL_CCODASOURCE_QUEUE_API
++#include "engine/CCodaSource.h"   // CCodaSource::ReleaseQueue (opt-in FABLE_RETAIL_CCODASOURCE_QUEUE_API)
++
+ struct CSoundBuffer {
+     long CreateHardwareBuffer();            // 0x00C3C750
+     bool AddRef();                          // 0x00C3C5D0
+@@ -57,7 +60,6 @@ public:
+     CVoice*       m_pVoice;                 // +0x50
+     CircularQueue m_queue;                  // +0x54
+     CSoundBuffer* m_pCurrentBuffer;         // +0x78
+-    void ReleaseQueue();                    // 0x00C43810
+     void Reset();                           // 0x00C436C0
+     bool CanUseBuffer(CSoundBuffer* buffer);    // 0x00C43D30
+     bool SetBuffer(CSoundBuffer* buffer);
+@@ -66,7 +68,7 @@ public:
+ bool CAudioObject::SetBuffer(CSoundBuffer* buffer)
+ {
+     if (m_queue.m_capacity)
+-        ReleaseQueue();
++        reinterpret_cast<CCodaSource*>(this)->ReleaseQueue();
+     Reset();
+     if (buffer && !CanUseBuffer(buffer))
+         return false;
+diff --git a/rebuild/src/compiled/00/c4/CAudioObject_Update_00c43a10.cpp b/rebuild/src/compiled/00/c4/CAudioObject_Update_00c43a10.cpp
+index 74ff2f75c4..eeb215f650 100644
+--- a/rebuild/src/compiled/00/c4/CAudioObject_Update_00c43a10.cpp
++++ b/rebuild/src/compiled/00/c4/CAudioObject_Update_00c43a10.cpp
+@@ -3,7 +3,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C43A10, 274 bytes, thiscall, `ret 8`.
+ // Callers: the audio manager's update loop 0x00C3D56D / 0x00C3D59E (every object whose flags have a bit of 0x217 set,
+ //   with the 64-bit elapsed time now - start).
+-// Callees: CAudioObject::SetState 0x00C43570 (landed), FlushQueue 0x00C437C0 (landed), ReportQueueInfo 0x00C432F0 (landed
++// Callees: CAudioObject::SetState 0x00C43570 (landed), CCodaSource::FlushQueue 0x00C437C0 (SDK name, CX1_CODASRCQ_1), ReportQueueInfo 0x00C432F0 (landed
+ //   under the placeholder CMarkedBufferOwner_00c43810::ReportMark; NAME_FIXES.tsv), the voice (+0x50) slots 7..10 and the
+ //   `__stdcall` state-change callback +0xDC (object, low 16 flag bits, data +0xE0); global g_audioDirtyFlags 0x0143BBFC.
+ // Name: descriptive (libpk: no PDB or RTTI). The class layout is the landed CAudioObject model (flags +0x10, dirty flags
+@@ -22,6 +22,7 @@
+ //   other callee keep their landed stand-in spellings until their own cut lands.
+ #define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+ #define FABLE_RETAIL_CCODABUFFERQUEUE_GETPLAYBUFFER
++#define FABLE_RETAIL_CCODASOURCE_QUEUE_API                // CX1_CODASRCQ_1: CCodaSource::FlushQueue 0x00C437C0 (GameCODA SDK name)
+ #include "engine/CCodaSource.h"
+ class CSoundBuffer;
+ class CAudioObject;
+@@ -74,7 +75,6 @@ public:
+     unsigned long GetState() const { return m_flags & 0x7f; }
+     bool IsVirtual() const { return (m_flags >> 9) & 1; }
+     void SetState(unsigned long state);             // 0x00C43570
+-    void FlushQueue();                              // 0x00C437C0
+     void Update(__int64 time);
+ };
+ 
+@@ -101,7 +101,7 @@ void CAudioObject::Update(__int64 time)
+                 m_stateCallback(this, m_flags & 0xffff, m_stateCallbackData);
+         }
+         if (flags == 0 && m_queue.m_capacity != 0 && !m_queue.IsEmpty()) {
+-            FlushQueue();
++            reinterpret_cast<CCodaSource*>(this)->FlushQueue();
+             reinterpret_cast<CCodaSource*>(this)->QueueCallback();
+         }
+     }
+diff --git a/rebuild/src/compiled/00/c4/CMarkedBufferOwner_DestructorExtended_00c44170.cpp b/rebuild/src/compiled/00/c4/CMarkedBufferOwner_DestructorExtended_00c44170.cpp
+index af7b97b425..4a587acbf3 100644
+--- a/rebuild/src/compiled/00/c4/CMarkedBufferOwner_DestructorExtended_00c44170.cpp
++++ b/rebuild/src/compiled/00/c4/CMarkedBufferOwner_DestructorExtended_00c44170.cpp
+@@ -3,6 +3,10 @@
+ // Retail00c44170 182bytes. Manifest Destructor_Extended is a propagated label: no vptr reset/deallocation.
+ // Owner IsOpen virtualslot2 audited in retail12b5a88; shared by12b5ab0/12b7b88.
+ // Address-named native views: no PDB header/RTTI mapping for this library.
++// CX1_CODASRCQ_1: 0x00C43810 is CCodaSource::ReleaseQueue (GameCODA SDK name, engine/CCodaSource.h opt-in
++//   FABLE_RETAIL_CCODASOURCE_QUEUE_API); this call was the stand-in ?Shutdown@CMarkedBufferOwner@@QAEXXZ, which no row defined.
++#define FABLE_RETAIL_CCODASOURCE_QUEUE_API
++#include "engine/CCodaSource.h"
+ struct CMarkedBufferOwner;struct CResourceLink;
+ struct CResourceLink {
+  virtual ~CResourceLink();
+@@ -36,7 +40,6 @@ struct CMarkedBufferOwner {
+  unsigned char BufferState[0xc];CReferenceLease* Lease;
+  unsigned char OpenState[0x58];PFNMARK MarkCallback;void* MarkContext;
+  void* StateCallback;void* StateContext;unsigned char RegistrationState[0x10];void* OwnedMemory;CEAXBuffer* RegistrationID;
+- void Shutdown(); //00c43810
+  void Cleanup(); //00c436c0
+  bool AllocateMarks(long,PFNMARK,void*);
+ };
+@@ -44,7 +47,7 @@ struct CMarkedBufferOwner {
+ void CMarkedBufferOwner::Close(){
+  if(IsOpen()){
+   StateCallback=0;
+-  if(Buffer.Count)Shutdown();
++  if(Buffer.Count)reinterpret_cast<CCodaSource*>(this)->ReleaseQueue();
+   Cleanup();
+   if(Lease){Lease->Release();Lease=0;
+    if(Resource&&Resource->DetachOwner(this)){gResourceManager->Release(Resource);Resource=0;}
+diff --git a/rebuild/src/compiled/00/c4/CMarkedBufferOwner_OnQuestItemUsed_00c43ec0.cpp b/rebuild/src/compiled/00/c4/CMarkedBufferOwner_OnQuestItemUsed_00c43ec0.cpp
+index b516b5061a..cbae6bfbdd 100644
+--- a/rebuild/src/compiled/00/c4/CMarkedBufferOwner_OnQuestItemUsed_00c43ec0.cpp
++++ b/rebuild/src/compiled/00/c4/CMarkedBufferOwner_OnQuestItemUsed_00c43ec0.cpp
+@@ -1,59 +1,53 @@
+-// CMarkedBufferOwner::AllocateMarks(long, callback, context) -- reset state, allocate marks, bind its resource and retain notification.
+-// Leaf: ?AllocateMarks@CMarkedBufferOwner@@QAE_NJP6GXPAU1@PAX1@Z1@Z
+-// Retail00c43ec0 179bytes. Manifest CExclusiveAssert::OnQuestItemUsed is propagated;
+-// sibling00c43810 uses this same buffer/callback layout. Calls audited directly; no RTTI class identity asserted.
+-// Address-named native views: no PDB header/RTTI mapping for this library.
+-struct CMarkedBufferOwner;struct CResourceLink;
+-struct CResourceLink {
++// CCodaSource::CreateQueue(unsigned int nBuffers, callback, unsigned int nData) -- release any existing queue, set the source not playing, drop its current buffer (detaching the voice when it asks to be released), create the +0x54 buffer queue for nBuffers buffers, re-attach the voice, then store the queue callback and its data
++// Leaf: ?CreateQueue@CCodaSource@@QAE_NIP6GXPAXPBU_CQUEUEDESC@@I@ZI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C43EC0, 179 bytes, thiscall `ret 0Ch`, returns bool.
++// Identity (CX1_CODASRCQ_1): GameCODA SDK 2.10 CODAApi.lib CodaSource.obj ?CreateQueue@CCodaSource@@QAE_NIP6GXPAXPBU_CQUEUEDESC@@I@ZI@Z
++//   (183 bytes) has the same structure and call sequence (ReleaseQueue, SetNotPlaying, the buffer's DecRefCount, CODA.SetError,
++//   CCodaBufferQueue::Create, CCodaBufferQueue::Release), but the bytes differ (native fork, like CCodaBufferQueue::RemoveBuffer):
++//   SDK name, descriptive_names line "structure matches SDK, bytes differ (native fork)". Its only caller is the API forwarder
++//   0x00C359E0 (respelt in this kit). Was the made-up CMarkedBufferOwner::AllocateMarks (manifest label
++//   CExclusiveAssert::OnQuestItemUsed propagated).
++// Callees: ReleaseQueue 0x00C43810 (this kit; was bound as ?Shutdown@CMarkedBufferOwner@@QAEXXZ), 0x00C436C0 (SetNotPlaying;
++//   this row's landed spelling ?Cleanup@CMarkedBufferOwner@@QAEXXZ kept), the buffer's release 0x00C3C5F0, the voice's vftable
++//   slot 3 (detach), the voice manager release 0x00C4D070 on 0x0143BB5C, the queue's Create 0x00C44360 / Release 0x00C44550
++//   (stand-in spellings CircularQueue::Allocate / Release until CX1_CODAQ_1), CCodaContext::SetError 0x00C3D090 on 0x0143BB58.
++//   Every callee other than ReleaseQueue keeps this row's landed spelling through stand-in casts until its own kit.
++// Model: engine/CCodaSource.h with the add-only opt-in FABLE_RETAIL_CCODASOURCE_QUEUE_API (m_pVoice +0x50, m_Queue +0x54,
++//   m_pBuffer +0x78, m_pfnQueueCallback +0xD4, m_QueueData +0xD8).
++#define FABLE_RETAIL_CCODASOURCE_QUEUE_API
++#include "engine/CCodaSource.h"
++
++struct CMarkedBufferOwner;
++struct CResourceLink {                          // the voice's native vftable view (tables 0x012B5C10 / 5C60 / 5CD0)
+  virtual ~CResourceLink();
+- // Concrete native tables012b5c10/5c60/5cd0: dtor slot0; attach C596E0; stop C59710.
+  virtual long AttachOwner(CMarkedBufferOwner*);
+  virtual void Stop();
+- virtual long DetachOwner(CMarkedBufferOwner*); // slot3, owner argument and status return audited at both call sites
++ virtual long DetachOwner(CMarkedBufferOwner*); // slot 3, owner argument and status return audited at both call sites
+ };
+ struct CResourceManager {void Release(CResourceLink*);}; //00c4d070
+ extern CResourceManager* gResourceManager; //0143bb5c
+ class CCodaContext { public:
+     void SetError(int a0);   // 0x00C3D090 (Ego_r.pdb ?SetError@CCodaContext@@QAEXH@Z)
+ };
+-struct CErrorState {};extern CErrorState gErrorState;//0143bb58;Report00c3d090
++struct CErrorState {};extern CErrorState gErrorState;//0143bb58
+ struct CReferenceLease {void Release();}; //00c3c5f0: decrement +c when nonzero
+-class CSoundBuffer;
+-// The +0x54 buffer queue, the landed sibling model of 0x00C437C0 / 0x00C43810 (descriptive, libpk has no PDB); was CMarkedBuffer.
+-class CircularQueue { public:
+- bool Allocate(long); //00c44360, allocates12 bytes per item
++class CircularQueue { public:                   // landed stand-in of CCodaBufferQueue (CX1_CODAQ_1 respells it)
++ bool Allocate(long); //00c44360, allocates 12 bytes per item
+  void Release(); //00c44550
+- CSoundBuffer** m_items; unsigned __int64* m_times; unsigned long m_capacity; unsigned long m_head; unsigned long m_tail;
+- CSoundBuffer* m_lastItem; unsigned long m_stats[3];
++ void* m_items; void* m_times; unsigned long m_capacity; // +0x00 / +0x04 / +0x08 (the landed sibling model)
+ };
+-typedef void (__stdcall* PFNMARK)(CMarkedBufferOwner*,void*,void*);
+-struct CRegistrationList {long Remove(long);}; //00c5ff60
+-struct CRegistrationContext {unsigned char ContextPrefix[0xe4];CRegistrationList* Registrations;};
+-extern CRegistrationContext* gRegistrationContext; //0143bb70
+-void __cdecl ReleaseOwnedMemory(void*); //00c3c370 calls configured free callback
+-struct CMarkedBufferOwner {
+- virtual ~CMarkedBufferOwner(); //slot0 retail00c3cfc0
+- virtual bool IsAllocated(); //slot1 retail00c3cfa0
+- virtual bool IsOpen(); //slot2 retail00c3cfb0: Handle!=-1
+- virtual bool Initialise(void*); //slot3 retail00c42dd0: parameter pointer, bool result
+- virtual void Close(); //slot4 retail00c44170
+- void* Previous;void* Next;long Handle;unsigned long Flags;
+- unsigned char OwnerState[0x3c];CResourceLink* Resource;CircularQueue Buffer;
+- CReferenceLease* Lease; // +0x78 (the queue's +0x18 stats were BufferState[0xc])
+- unsigned char OpenState[0x58];PFNMARK MarkCallback;void* MarkContext;
+- void* StateCallback;void* StateContext;unsigned char RegistrationState[0x10];void* OwnedMemory;long RegistrationID;
+- void Shutdown(); //00c43810
++struct CMarkedBufferOwner {                     // landed stand-in spelling of 0x00C436C0 (CCodaSource::SetNotPlaying)
+  void Cleanup(); //00c436c0
+- bool AllocateMarks(long,PFNMARK,void*);
+ };
+ 
+-bool CMarkedBufferOwner::AllocateMarks(long count,PFNMARK callback,void* context){
+- if(Buffer.m_capacity)Shutdown();
+- Cleanup();
+- if(Lease){Lease->Release();Lease=0;
+-  if(Resource&&Resource->DetachOwner(this)){gResourceManager->Release(Resource);Resource=0;}
++bool CCodaSource::CreateQueue(unsigned int nBuffers, void (FABLE_STDCALL *pfnCallback)(void*, const _CQUEUEDESC*, unsigned int), unsigned int nData){
++ CMarkedBufferOwner* owner=reinterpret_cast<CMarkedBufferOwner*>(this);
++ if(reinterpret_cast<CircularQueue&>(m_Queue).m_capacity)ReleaseQueue();
++ owner->Cleanup();
++ if(m_pBuffer){reinterpret_cast<CReferenceLease*>(m_pBuffer)->Release();m_pBuffer=0;
++  if(m_pVoice&&reinterpret_cast<CResourceLink*>(m_pVoice)->DetachOwner(owner)){gResourceManager->Release(reinterpret_cast<CResourceLink*>(m_pVoice));m_pVoice=0;}
+  }
+- if(!Buffer.Allocate(count))return false;
+- if(Resource){long error=Resource->DetachOwner(this);if(error){Buffer.Release();((CCodaContext*)&gErrorState)->SetError(error);return false;}}
+- MarkCallback=callback;MarkContext=context;return true;
+-}
+\ No newline at end of file
++ if(!reinterpret_cast<CircularQueue&>(m_Queue).Allocate((long)nBuffers))return false;
++ if(m_pVoice){long error=reinterpret_cast<CResourceLink*>(m_pVoice)->DetachOwner(owner);if(error){reinterpret_cast<CircularQueue&>(m_Queue).Release();((CCodaContext*)&gErrorState)->SetError(error);return false;}}
++ m_pfnQueueCallback=pfnCallback;m_QueueData=nData;return true;
++}

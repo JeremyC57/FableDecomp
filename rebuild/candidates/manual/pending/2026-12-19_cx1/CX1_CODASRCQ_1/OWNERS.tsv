@@ -1,0 +1,11 @@
+address	leaf
+00c359e0	?AudioObject_Play@@YGHPAUCAudioObject@@JJJ@Z
+00c35a10	_CODA_SourceQueueBuffer@16
+00c35d50	?Uninitialise@@YGXPAUCMarkedBufferOwner_00c43810@@@Z
+00c437c0	?FlushQueue@CCodaSource@@QAEXXZ
+00c43810	?ReleaseQueue@CCodaSource@@QAEXXZ
+00c43a10	?Update@CAudioObject@@QAEX_J@Z
+00c43e20	?SetBuffer@CAudioObject@@QAE_NPAUCSoundBuffer@@@Z
+00c43ec0	?CreateQueue@CCodaSource@@QAE_NIP6GXPAXPBU_CQUEUEDESC@@I@ZI@Z
+00c43f80	?QueueBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@_J@Z
+00c44170	?Close@CMarkedBufferOwner@@UAEXXZ

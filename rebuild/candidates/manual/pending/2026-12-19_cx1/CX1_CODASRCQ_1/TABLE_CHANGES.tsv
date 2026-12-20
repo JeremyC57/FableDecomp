@@ -1,0 +1,11 @@
+action	symbol	target	witness	note
+delete	?FlushQueue@CAudioObject@@QAEXXZ	00c437c0	00c43a10	respell_batch CX1_CODASRCQ_1: every binder of this spelling is respelt (00c437c0,00c43a10)
+delete	?Play@CAudioObject@@QAE_NJJJ@Z	00c43ec0	00c359e0	respell_batch CX1_CODASRCQ_1: every binder of this spelling is respelt (00c359e0)
+delete	?PlaySource@CAudioObject@@QAE_NPAUCAudioSource@@JJ@Z	00c43f80	00c35a10	respell_batch CX1_CODASRCQ_1: every binder of this spelling is respelt (00c35a10)
+delete	?ReleaseQueue@CAudioObject@@QAEXXZ	00c43810	00c43e20	respell_batch CX1_CODASRCQ_1: every binder of this spelling is respelt (00c43810,00c43e20)
+delete	?Shutdown@CMarkedBufferOwner@@QAEXXZ	00c43810	00c43ec0	respell_batch CX1_CODASRCQ_1: every binder of this spelling is respelt (00c43ec0,00c44170)
+delete	?Shutdown@CMarkedBufferOwner_00c43810@@QAEXXZ	00c43810	00c35d50	respell_batch CX1_CODASRCQ_1: every binder of this spelling is respelt (00c35d50)
+add	?CreateQueue@CCodaSource@@QAE_NIP6GXPAXPBU_CQUEUEDESC@@I@ZI@Z	00c43ec0	00c359e0	respell_batch CX1_CODASRCQ_1: the PDB spelling, bound by 00c359e0
+add	?QueueBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@_J@Z	00c43f80	00c35a10	respell_batch CX1_CODASRCQ_1: the PDB spelling, bound by 00c35a10
+add	?ReleaseQueue@CCodaSource@@QAEXXZ	00c43810	00c35d50	respell_batch CX1_CODASRCQ_1: the PDB spelling, bound by 00c35d50
+add	?FlushQueue@CCodaSource@@QAEXXZ	00c437c0	00c437c0	respell_batch CX1_CODASRCQ_1: the PDB spelling, bound by 00c437c0
