@@ -1,0 +1,2 @@
+symbol	shape	source	note
+??_GCEngineSubPrimitiveBase@@UAEPAXI@Z	addr:00b9c110	B_PICKHOME_1	slot 0 of the CEngineSubPrimitiveBase vftable that the 0x00B98A50 constructor stores (reached by the leaf); the 28-byte scalar body grades EQ at 0x00B9C110 (the landed pick-any home row of this ??_G, scaffolding vtable use)

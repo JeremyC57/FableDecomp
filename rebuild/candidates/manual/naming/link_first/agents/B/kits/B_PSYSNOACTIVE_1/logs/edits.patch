@@ -1,0 +1,233 @@
+diff --git a/rebuild/include/engine/CParticleSystem.h b/rebuild/include/engine/CParticleSystem.h
+index 6b1b7cd927..616fad692f 100644
+--- a/rebuild/include/engine/CParticleSystem.h
++++ b/rebuild/include/engine/CParticleSystem.h
+@@ -154,6 +154,13 @@ public:CParticleSystem();virtual ~CParticleSystem();
+  // 0x00AED623). Declaration only: no layout change.
+  void InterpolateTo(const CParticleSystem& other, float t);
+ #endif
++#ifdef FABLE_RETAIL_CPARTICLESYSTEM_GETNOACTIVE
++ // B1 opt-in (kit B_PSYSNOACTIVE_1, rows 0x00AF3F30 / 0x00AF3F70): Ego_r.pdb / FableWin.pdb ?GetNoActiveParticles@CParticleSystem@NParticleEngine@@QBEJXZ
++ // and ?GetNoActiveDecals@...@QBEJXZ (public const, out of line; callers CParticleEmitter::GetNoParticles 0x00AEDCA0 / GetNoDecals 0x00AEDCD0).
++ // Declarations only: no layout change.
++ long GetNoActiveParticles() const;
++ long GetNoActiveDecals() const;
++#endif
+ #ifdef FABLE_RETAIL_CPARTICLESYSTEM_UPDATE
+  // PDB accessors, donor02F3F4C0 and native AF5330/AF5380/AF22C0.
+  const CParticleEmitter& GetParentEmitter()const{return *PParentEmitter;}
+diff --git a/rebuild/src/compiled/00/ae/CParticleEmitter_GetNoDecals_00aedcd0.cpp b/rebuild/src/compiled/00/ae/CParticleEmitter_GetNoDecals_00aedcd0.cpp
+index bbecc00c11..baf4c7a6b5 100644
+--- a/rebuild/src/compiled/00/ae/CParticleEmitter_GetNoDecals_00aedcd0.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleEmitter_GetNoDecals_00aedcd0.cpp
+@@ -11,6 +11,10 @@
+ // Shape: the total lives in ebp (zeroed after both vector words are loaded), top-tested walk with
+ // `last` re-read each pass, `add ebp,eax` after each call.
+ 
++// B1 (kit B_PSYSNOACTIVE_1): the callee is declared as the PDB spells it, NParticleEngine::CParticleSystem::GetNoActiveDecals() const
++//   (?GetNoActiveDecals@CParticleSystem@NParticleEngine@@QBEJXZ, Ego_r.pdb + FableWin.pdb); the call bound ?GetNoActiveDecals@CParticleSystem@@QAEJXZ,
++//   which no row defines (unresolved). The leaf is unchanged.
++namespace NParticleEngine {
+ struct CParticleSystem {
+     unsigned char _state[0x50];
+     bool          Initialised           : 1;                              // +0x50 bit 0
+@@ -21,8 +25,10 @@ struct CParticleSystem {
+     bool          Visible               : 1;                              // +0x50 bit 5
+     bool          StayWithEmitter       : 1;                              // +0x50 bit 6
+     bool          ScaleParticles        : 1;                              // +0x50 bit 7
+-    long GetNoActiveDecals();                                             // 0x00AF3F70
++    long GetNoActiveDecals() const;                                       // 0x00AF3F70
+ };
++}
++using NParticleEngine::CParticleSystem;
+ 
+ struct CParticleSystemPtr {                                               // CCountedPointer<CParticleSystem> (8 bytes)
+     CParticleSystem* m_pObject;
+diff --git a/rebuild/src/compiled/00/ae/CParticleEmitter_GetNoParticles_00aedca0.cpp b/rebuild/src/compiled/00/ae/CParticleEmitter_GetNoParticles_00aedca0.cpp
+index e5cb3f6faa..4ab0cb9475 100644
+--- a/rebuild/src/compiled/00/ae/CParticleEmitter_GetNoParticles_00aedca0.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleEmitter_GetNoParticles_00aedca0.cpp
+@@ -11,6 +11,10 @@
+ // Shape: the total lives in ebp (zeroed after both vector words are loaded), top-tested walk with
+ // `last` re-read each pass, `add ebp,eax` after each call.
+ 
++// B1 (kit B_PSYSNOACTIVE_1): the callee is declared as the PDB spells it, NParticleEngine::CParticleSystem::GetNoActiveParticles() const
++//   (?GetNoActiveParticles@CParticleSystem@NParticleEngine@@QBEJXZ, Ego_r.pdb + FableWin.pdb); the call bound ?GetNoActiveParticles@CParticleSystem@@QAEJXZ,
++//   which no row defines (unresolved). The leaf is unchanged.
++namespace NParticleEngine {
+ struct CParticleSystem {
+     unsigned char _state[0x50];
+     bool          Initialised           : 1;                              // +0x50 bit 0
+@@ -21,8 +25,10 @@ struct CParticleSystem {
+     bool          Visible               : 1;                              // +0x50 bit 5
+     bool          StayWithEmitter       : 1;                              // +0x50 bit 6
+     bool          ScaleParticles        : 1;                              // +0x50 bit 7
+-    long GetNoActiveParticles();                                             // 0x00AF3F30
++    long GetNoActiveParticles() const;                                       // 0x00AF3F30
+ };
++}
++using NParticleEngine::CParticleSystem;
+ 
+ struct CParticleSystemPtr {                                               // CCountedPointer<CParticleSystem> (8 bytes)
+     CParticleSystem* m_pObject;
+diff --git a/rebuild/src/compiled/00/af/CParticleSystem_GetNoActiveDecals_00af3f30.cpp b/rebuild/src/compiled/00/af/CParticleSystem_GetNoActiveDecals_00af3f30.cpp
+index a328cbb07f..63d1549113 100644
+--- a/rebuild/src/compiled/00/af/CParticleSystem_GetNoActiveDecals_00af3f30.cpp
++++ b/rebuild/src/compiled/00/af/CParticleSystem_GetNoActiveDecals_00af3f30.cpp
+@@ -1,20 +1,50 @@
+-struct Decal { int a; int b; void** obj; int d; char active; char pad[7]; };
+-struct CParticleSystem { char pad0[0xc]; Decal* begin; Decal* end; char pad1[0x34]; long base; };
+-typedef long (__fastcall *Fn)(void* self);
+-long __fastcall CParticleSystem_GetNoActiveDecals(CParticleSystem* self)
++// NParticleEngine::CParticleSystem::GetNoActiveParticles() const -- the system's own active particles count plus every enabled component's GetParticleCount()
++// Leaf: ?GetNoActiveParticles@CParticleSystem@NParticleEngine@@QBEJXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AF3F30, thiscall const, returns long.
++// Identity: Ego_r.pdb + FableWin.pdb ?GetNoActiveParticles@CParticleSystem@NParticleEngine@@QBEJXZ. Its retail callers are
++//   CParticleEmitter::HasAllocatedParticles (0x00AED1B0) and CParticleEmitter::GetNoParticles (0x00AEDCA0), the emitter's Particles accessors (PDB names, landed). Was the
++//   stand-in ?CParticleSystem_GetNoActiveDecals@@YIJPAUCParticleSystem@@@Z (a __fastcall free function on a padded struct; group-1
++//   collision: one spelling defined strongly at 0x00AF3F30 and 0x00AF3F70).
++// Body: walks Components (the CVectorMap of pair<EPSCType, CComponentInstance>, 24-byte entries at +0x0C/+0x10), adds
++//   Component->GetParticleCount() (CPSCBase vtable +0x68) for each Enabled instance, and returns NoActiveParticles (+0x48) plus that sum.
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CMATRIX3X4
++#define FABLE_RETAIL_CMATRIX3X4_TRANSFORMVECTOR
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CPARTICLEEMITTER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_INNER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_DTOR
++#define FABLE_RETAIL_CIENGINE
++#define FABLE_RETAIL_CDECAL
++#define FABLE_RETAIL_CDECAL_CLEAR
++#define FABLE_RETAIL_CPARTICLESYSTEM
++#define FABLE_RETAIL_CPARTICLESYSTEM_UPDATE
++#define FABLE_RETAIL_CPARTICLESYSTEM_GETNOACTIVE
++#include "engine/CParticleSystem.h"
++#include "engine/CComponentInstance.h"
++
++namespace NParticleEngine {
++
++long CParticleSystem::GetNoActiveParticles() const
+ {
+-    long acc = 0;
+-    Decal* it = self->begin;
+-    if (it != self->end) {
+-        void** p = (void**)((char*)it + 8);
+-        do {
+-            if (((char*)p)[8]) {
+-                void** obj = (void**)*p;
+-                acc += (*(Fn*)((char*)*obj + 0x68))(obj);
+-            }
+-            ++it;
+-            p = (void**)((char*)p + 0x18);
+-        } while (it != self->end);
++    long count = 0;
++    for (CVectorMap<EPSCType, CComponentInstance, CKeyPairCompareLess<EPSCType, CComponentInstance> >::const_iterator it = Components.begin();
++         it != Components.end(); ++it) {
++        const CComponentInstance& instance = it->second;
++        if (instance.Enabled)
++            count += instance.Component->GetParticleCount();
+     }
+-    return self->base + acc;
+-}
+\ No newline at end of file
++    return NoActiveParticles + count;
++}
++
++}
+diff --git a/rebuild/src/compiled/00/af/CParticleSystem_GetNoActiveDecals_00af3f70.cpp b/rebuild/src/compiled/00/af/CParticleSystem_GetNoActiveDecals_00af3f70.cpp
+index 0430ee86d0..a09e049c53 100644
+--- a/rebuild/src/compiled/00/af/CParticleSystem_GetNoActiveDecals_00af3f70.cpp
++++ b/rebuild/src/compiled/00/af/CParticleSystem_GetNoActiveDecals_00af3f70.cpp
+@@ -1,35 +1,50 @@
+-struct DecalObjVtbl {
+-    long (__fastcall* fns[64])(void*);
+-};
++// NParticleEngine::CParticleSystem::GetNoActiveDecals() const -- the system's own active decals count plus every enabled component's GetDecalCount()
++// Leaf: ?GetNoActiveDecals@CParticleSystem@NParticleEngine@@QBEJXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AF3F70, thiscall const, returns long.
++// Identity: Ego_r.pdb + FableWin.pdb ?GetNoActiveDecals@CParticleSystem@NParticleEngine@@QBEJXZ. Its retail callers are
++//   CParticleEmitter::HasAllocatedDecals (0x00AED220) and CParticleEmitter::GetNoDecals (0x00AEDCD0), the emitter's Decals accessors (PDB names, landed). Was the
++//   stand-in ?CParticleSystem_GetNoActiveDecals@@YIJPAUCParticleSystem@@@Z (a __fastcall free function on a padded struct; group-1
++//   collision: one spelling defined strongly at 0x00AF3F30 and 0x00AF3F70).
++// Body: walks Components (the CVectorMap of pair<EPSCType, CComponentInstance>, 24-byte entries at +0x0C/+0x10), adds
++//   Component->GetDecalCount() (CPSCBase vtable +0x6C) for each Enabled instance, and returns NoActiveDecals (+0x4C) plus that sum.
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CMATRIX3X4
++#define FABLE_RETAIL_CMATRIX3X4_TRANSFORMVECTOR
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CPARTICLEEMITTER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_INNER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_DTOR
++#define FABLE_RETAIL_CIENGINE
++#define FABLE_RETAIL_CDECAL
++#define FABLE_RETAIL_CDECAL_CLEAR
++#define FABLE_RETAIL_CPARTICLESYSTEM
++#define FABLE_RETAIL_CPARTICLESYSTEM_UPDATE
++#define FABLE_RETAIL_CPARTICLESYSTEM_GETNOACTIVE
++#include "engine/CParticleSystem.h"
++#include "engine/CComponentInstance.h"
+ 
+-struct DecalObj {
+-    DecalObjVtbl* vtbl;
+-};
++namespace NParticleEngine {
+ 
+-struct CParticleSystem {
+-    char pad0[0xC];
+-    char* begin;
+-    char* end;
+-    char pad14[0x4C - 0x14];
+-    long base;
+-};
+-
+-long __fastcall CParticleSystem_GetNoActiveDecals(CParticleSystem* self)
++long CParticleSystem::GetNoActiveDecals() const
+ {
+-    long total = 0;
+-    char* p = (char*)self->begin;
+-    char* endp = (char*)self->end;
+-    if (p != endp) {
+-        char* q = p + 8;
+-        do {
+-            if (*(char*)(q + 8)) {
+-                DecalObj* o = *(DecalObj**)q;
+-                total += o->vtbl->fns[0x6c / 4](o);
+-            }
+-            endp = (char*)self->end;
+-            p += 0x18;
+-            q += 0x18;
+-        } while (p != endp);
++    long count = 0;
++    for (CVectorMap<EPSCType, CComponentInstance, CKeyPairCompareLess<EPSCType, CComponentInstance> >::const_iterator it = Components.begin();
++         it != Components.end(); ++it) {
++        const CComponentInstance& instance = it->second;
++        if (instance.Enabled)
++            count += instance.Component->GetDecalCount();
+     }
+-    return self->base + total;
+-}
+\ No newline at end of file
++    return NoActiveDecals + count;
++}
++
++}

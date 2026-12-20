@@ -1,0 +1,13 @@
+// std::_Rb_tree_iterator::operator++() -- STLport 4.6 tree iterator pre-increment (_Rb_global::_M_increment inlined), value type unsigned long (set<unsigned long>)
+// Leaf: ??E?$_Rb_tree_iterator@KU?$_Nonconst_traits@K@std@@@std@@QAEAAU01@XZ
+// Identity: called from 0x00AD28E0 (std::_Rb_tree::insert_unique of this set, agree_std); the caller's object emits this exact spelling as its own pick-any copy of the iterator step it calls (Ego_r.pdb member type set<unsigned long>: CCRCSymbolMap::NamesUsed, CDebugManager::ErrorsOff).
+//   Retail has no identical-code folding, so each byte-identical body is one instantiation (one value type). The body is STLport 4.6
+//   _Rb_tree_iterator::operator++ (the 0x0056CD10 / 0x004AA220 form). Was the invented stand-in CRetailTreeIterator::Increment (group-1 collision: one
+//   spelling defined strongly at 7 addresses).
+// Model: stlport/fable_map.h + the explicit instantiation of the member (its own COMDAT, as retail). The size-body opt-in makes the
+//   _Rb_global<bool> pick-any copy the TU also emits the owner's (row 0x004292C0) body.
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
+#include "stlport/fable_map.h"
+#include "stlport/fable_containers.h"
+template std::_Rb_tree_iterator<unsigned long, std::_Nonconst_traits<unsigned long > >& std::_Rb_tree_iterator<unsigned long, std::_Nonconst_traits<unsigned long > >::operator++();

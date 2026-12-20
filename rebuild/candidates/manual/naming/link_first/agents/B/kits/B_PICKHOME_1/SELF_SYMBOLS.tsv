@@ -1,0 +1,7 @@
+00993c10	?SetPositionAssumeWithinSourceChunk@CDataInputStream@@IAEXK@Z	MATCH	?SetPositionAssumeWithinSourceChunk@CDataInputStream@@IAEXK@Z
+009c3330	?FreeBuffer@CFileInstaller@@IAEXPAVCBufferChunk@1@@Z	RELOCATION_MATCH	?FreeBuffer@CFileInstaller@@IAEXPAVCBufferChunk@1@@Z
+009c6020	??1CBufferChunk@CFileInstaller@@QAE@XZ	RELOCATION_MATCH	??1CBufferChunk@CFileInstaller@@QAE@XZ
+009cbb90	?Align@CBankFile@@QBEKK@Z	MATCH	?Align@CBankFile@@QBEKK@Z
+009cc6f0	?SetInfo@CBankFileEntryUpdateData@@AAEXABV?$CArray@D@@@Z	RELOCATION_MATCH	?SetInfo@CBankFileEntryUpdateData@@AAEXABV?$CArray@D@@@Z
+00a02c00	?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@1@@Z	RELOCATION_MATCH	?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@1@@Z
+00b98a50	??0CEngineSubPrimitiveBase@@QAE@PAVCEngineInternalPrimitiveBase@@@Z	RELOCATION_MATCH	??0CEngineSubPrimitiveBase@@QAE@PAVCEngineInternalPrimitiveBase@@@Z
