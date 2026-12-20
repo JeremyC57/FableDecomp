@@ -1,0 +1,5 @@
+address	new_symbol	basis	evidence	lane
+00cdd450	??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z	pdb	self unchanged: Ego_r.pdb / FableWin.pdb ??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z (landed); selection becomes pick-any	A
+00ce1110	??0CActiveEntityScriptBase@@QAE@ABVCScriptThing@@_KK@Z	pdb	self unchanged: Ego_r.pdb ??0CActiveEntityScriptBase@@QAE@ABVCScriptThing@@_KK@Z (landed); selection becomes pick-any	A
+00ce1200	??_GCActiveEntityScriptBase@@UAEPAXI@Z	pdb	self unchanged: ??_GCActiveEntityScriptBase@@UAEPAXI@Z (landed)	A
+004ab170	??_GCScriptThing@@UAEPAXI@Z	pdb	self unchanged: ??_GCScriptThing@@UAEPAXI@Z (landed pick-any home); object OBJEQ_RENAME equal to HEAD	A

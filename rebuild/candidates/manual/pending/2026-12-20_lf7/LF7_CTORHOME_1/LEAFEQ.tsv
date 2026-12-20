@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+00cdd450	??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z	??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z	??0CScriptProcessBase@@QAE@_NJM@Z	??0CSuspendableProcessMicrothread@@IAE@_NJM@Z
+00ce1110	??0CActiveEntityScriptBase@@QAE@ABVCScriptThing@@_KK@Z	??0CActiveEntityScriptBase@@QAE@ABVCScriptThing@@_KK@Z	??0CScriptProcessBase@@QAE@JJM@Z	??0CSuspendableProcessMicrothread@@IAE@_NJM@Z
+00ce1200	??_GCActiveEntityScriptBase@@UAEPAXI@Z	??_GCActiveEntityScriptBase@@UAEPAXI@Z	??0CActiveEntityScriptBase@@QAE@ABVCScriptThing@@_KK@Z	??0CActiveEntityScriptBase@@QAE@ABVCScriptThing@@_KK@Z
