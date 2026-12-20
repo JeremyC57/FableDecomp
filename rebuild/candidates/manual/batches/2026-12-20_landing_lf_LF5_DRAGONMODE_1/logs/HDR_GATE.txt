@@ -1,0 +1,5 @@
+NOTE	rebuild/src/compiled/00/8d/CModeDragonRearUp_OnActivate_008d69d0.cpp: new local class CModeDragonGetHit (no shared header)
+NOTE	rebuild/tests/00/8d/CModeDragonRearUp_OnActivate_008d69f0_test.cpp: new local class CModeDragonRearUpModel (no shared header)
+NOTE	rebuild/tests/00/8d/CModeDragonRearUp_OnActivate_008d69f0_test.cpp: new local class CModeStandBaseModel (no shared header)
+NOTE	rebuild/tests/00/8d/CModeDragonRearUp_OnActivate_008d69f0_test.cpp: new local class CThingModel (no shared header)
+NOTE	rebuild/src/compiled/00/8d/CModeDragonRearUp_OnActivate_008d6aa0.cpp: new local class CModeHitByEpicSpell (no shared header)

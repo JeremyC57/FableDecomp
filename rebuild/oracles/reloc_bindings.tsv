@@ -2848,7 +2848,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ?GetOldTargetFlagsAndReplaceWith@NCreatureMode@@YIKAAVCThing@@W4ETargetingType@@@Z	0085f830	008d66e0
 ?OnActivate@CModeStandBase@NCreatureMode@@QAEXXZ	008621a0	008d66e0
 ?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	008d6860
-?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z	00861d00	008d69d0
 ?DragonRearUpBase_861d00@@YIXPAUCModeDragonRearUp@@@Z	00861d00	008d6a10
 ?h2@FableDestValV_008d6a30_inner@@QAIXD@Z	007e4330	008d6a30
 ??_7CModeBase@NCreatureMode@@6B@	012673cc	008d71d0
@@ -46236,3 +46235,6 @@ __real@40c90fdb	0128f608	00b4ac10
 ?GetNoHelperPoints@CPhysicsMesh@@QBEJABVCCharString@@@Z	00a6c5a0	00a11750
 ?GetNoDummyObjects@CPhysicsMeshObject@@QBEJABVCCharString@@@Z	00a11800	00a11800
 ?GetNoDummyObjects@CPhysicsMesh@@QBEJABVCCharString@@@Z	00a6c5f0	00a11800
+?OnDeactivate@CModeDragonGetHit@NCreatureMode@@UAEXXZ	008d69d0	008d69d0
+?OnActivate@CModeDragonRearUp@NCreatureMode@@UAEXXZ	008d69f0	008d69f0
+?OnDeactivate@CModeHitByEpicSpell@NCreatureMode@@UAEXXZ	008d6aa0	008d6aa0

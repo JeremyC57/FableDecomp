@@ -14806,13 +14806,13 @@ address	symbol	status	leaf_given
 008d6920	?OnActivate@CModeSummonerDie@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	OnActivate
 008d6960	?OnActivate@CModeChargeForcePush@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?OnActivate@CModeChargeForcePush@NCreatureMode@@UAEXXZ
 008d6980	?OnDeactivate@CModeChargeForcePush@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?OnDeactivate@CModeChargeForcePush@NCreatureMode@@UAEXXZ
-008d69d0	?OnActivate@CModeDragonRearUp@@QAEXXZ	RELOCATION_MATCH	OnActivate
-008d69f0	?OnActivate@CModeDragonRearUp@@QAEXXZ	RELOCATION_MATCH	OnActivate
+008d69d0	?OnDeactivate@CModeDragonGetHit@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?OnDeactivate@CModeDragonGetHit@NCreatureMode@@UAEXXZ
+008d69f0	?OnActivate@CModeDragonRearUp@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?OnActivate@CModeDragonRearUp@NCreatureMode@@UAEXXZ
 008d6a10	?OnDeactivate@CModeDragonRearUp@@QAEXXZ	RELOCATION_MATCH	OnDeactivate
 008d6a30	@FableDestValV_008d6a30@4	RELOCATION_MATCH	OnActivate
 008d6a50	?OnActivate@CModeDragonFireBeam@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	OnActivate
 008d6a80	?OnActivate@CModeHitByEpicSpell@@QAEXXZ	RELOCATION_MATCH	OnActivate
-008d6aa0	?OnActivate@CModeDragonRearUp@@QAEXXZ	RELOCATION_MATCH	OnActivate
+008d6aa0	?OnDeactivate@CModeHitByEpicSpell@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?OnDeactivate@CModeHitByEpicSpell@NCreatureMode@@UAEXXZ
 008d6cb0	?AnimUpdate@CModeSleepBed@NCreatureMode@@UAEXAAVCAnimateThing@@@Z	RELOCATION_MATCH	AnimUpdate
 008d6d70	?OnDeactivate@CModeBlock@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?OnDeactivate@CModeBlock
 008d6da0	?AnimUpdate@CModeConversation@NCreatureMode@@UAEXAAVCAnimateThing@@@Z	RELOCATION_MATCH	?AnimUpdate@CModeConversation@NCreatureMode@@UAEXAAVCAnimateThing@@@Z

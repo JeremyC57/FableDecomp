@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	008d69d0	standin	->	agree_pdb	1	?OnDeactivate@CModeDragonGetHit@NCreatureMode@@UAEXXZ
+MOVE	008d69f0	standin	->	agree_pdb	1	?OnActivate@CModeDragonRearUp@NCreatureMode@@UAEXXZ
+MOVE	008d6aa0	standin	->	agree_pdb	1	?OnDeactivate@CModeHitByEpicSpell@NCreatureMode@@UAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

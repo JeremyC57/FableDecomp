@@ -1,0 +1,2 @@
+008d69f0.obj : error LNK2005: "public: void __thiscall CModeDragonRearUp::OnActivate(void)" (?OnActivate@CModeDragonRearUp@@QAEXXZ) already defined in 008d69d0.obj
+008d6aa0.obj : error LNK2005: "public: void __thiscall CModeDragonRearUp::OnActivate(void)" (?OnActivate@CModeDragonRearUp@@QAEXXZ) already defined in 008d69d0.obj

@@ -1,0 +1,6 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 11 landed candidate objects
+orphan check: symbol cache 11 hits, 0 compiled ($S/orphan_cache)
+  ?OnActivate@CModeDragonRearUp@NCreatureMode@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnDeactivate@CModeDragonGetHit@NCreatureMode@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnDeactivate@CModeHitByEpicSpell@NCreatureMode@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared

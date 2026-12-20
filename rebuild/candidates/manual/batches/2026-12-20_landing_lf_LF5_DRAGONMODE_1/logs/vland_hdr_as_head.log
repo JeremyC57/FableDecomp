@@ -1,0 +1,11 @@
+addr       parity           behav  name
+008d69d0   WARN STANDIN_LEAF ?OnDeactivate@CModeDragonGetHit@NCreatureMode@@UAEXXZ (catalog NCreatureMode::CModeDragonRearUp::OnActivate; names another function)
+008d69d0   RELOCATION_MATCH PASS   OnActivate
+008d69f0   RELOCATION_MATCH PASS   OnActivate
+008d6aa0   WARN STANDIN_LEAF ?OnDeactivate@CModeHitByEpicSpell@NCreatureMode@@UAEXXZ (catalog NCreatureMode::CModeDragonRearUp::OnActivate; names another function)
+008d6aa0   RELOCATION_MATCH PASS   OnActivate
+
+WINS: 3
+  008d69d0 RELOCATION_MATCH CModeDragonRearUp::?OnDeactivate@CModeDragonGetHit@NCreatureMode@@UAEXXZ
+  008d69f0 RELOCATION_MATCH CModeDragonRearUp::?OnActivate@CModeDragonRearUp@NCreatureMode@@UAEXXZ
+  008d6aa0 RELOCATION_MATCH CModeDragonRearUp::?OnDeactivate@CModeHitByEpicSpell@NCreatureMode@@UAEXXZ

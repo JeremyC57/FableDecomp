@@ -1,0 +1,2 @@
+?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z	00861d00
+?OnActivate@CModeDragonRearUp@@QAEXXZ	008d69d0,008d69f0,008d6aa0

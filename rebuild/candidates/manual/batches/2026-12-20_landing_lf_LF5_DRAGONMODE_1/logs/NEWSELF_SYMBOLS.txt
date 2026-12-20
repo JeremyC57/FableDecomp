@@ -1,0 +1,3 @@
+?OnActivate@CModeDragonRearUp@NCreatureMode@@UAEXXZ
+?OnDeactivate@CModeDragonGetHit@NCreatureMode@@UAEXXZ
+?OnDeactivate@CModeHitByEpicSpell@NCreatureMode@@UAEXXZ
