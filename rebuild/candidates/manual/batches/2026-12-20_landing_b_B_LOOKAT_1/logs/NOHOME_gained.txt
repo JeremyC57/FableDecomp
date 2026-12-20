@@ -1,0 +1,3 @@
+0093dde0	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ	listed: unbooked, unreached
+0093dde0	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z	booked addr EQ (0048a4f0, reached)
+0093e760	?Get@?$CAddressOfSetAsLookAtThing@$1?SetAsLookAtThing@CBrainOutput@@QAEXABVCThing@@J@Z@?A0x31837bf7@@SAP8CBrainOutput@@AEXABVCThing@@J@ZXZ	listed: unbooked, unreached

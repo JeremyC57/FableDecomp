@@ -1,0 +1,8 @@
+??0C3DVector@@QAE@XZ
+??0CCountedPointer_CCreatureActionBase@@QAE@XZ
+??0CNavigationInput@@QAE@XZ
+??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+??1CCountedPointer_CCreatureActionBase@@QAE@XZ
+??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+?GetPCombatManager@CWorld@@QBEPAVCCombatManager@@XZ
+?Reset@CCountedPointer_CCreatureActionBase@@QAEXPAVCCreatureActionBase@@@Z

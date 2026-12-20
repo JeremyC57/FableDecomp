@@ -1,0 +1,15 @@
+??0C3DVector@@QAE@XZ
+??0CCountedPointer_CCreatureActionBase@@QAE@XZ
+??0CNavigationInput@@QAE@XZ
+??0SCountBlock@@QAE@PAX@Z
+??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+??1CCountedPointer_CCreatureActionBase@@QAE@XZ
+??4CCountedPointer_CCreatureActionBase@@QAEAAU0@PAVCCreatureActionBase@@@Z
+??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+?IS_THING_ALIVE@@YA_NABVCBaseIntelligentPointer@@@Z
+?IsDead@CThing@@QBE_NXZ
+?Release@CCountedPointer_CCreatureActionBase@@QAEXXZ
+?Reset@CCountedPointer_CCreatureActionBase@@QAEXPAVCCreatureActionBase@@@Z
+?SetAsLookAtThing@CBrainOutput@@QAEXPBVCThing@@J@Z
+?SetAsPerformAction@CBrainOutput@@QAEXPBVCCreatureActionBase@@@Z
+?SetPointer@?$CIntelligentPointer@$$CBVCThing@@@@AAEXPBVCThing@@@Z

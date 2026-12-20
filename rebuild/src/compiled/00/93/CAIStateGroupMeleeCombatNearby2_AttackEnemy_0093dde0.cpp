@@ -16,20 +16,22 @@
 // header flattens the base), PEnemy +0x14.
 // Name fix (agentNF26, 2026-11-12): CThingCreatureBase::IsInMeleeAsAttacker 0x00662410 is ?IsInMeleeAsAttacker@CThingCreatureBase@@QBE_NXZ
 //   (Ego_r.pdb + FableWin.pdb; body GetCombatManager().IsAttacker(*this)); was IsRegisteredCombatant (in neither PDB).
+// Name fix (B2 kit B_LOOKAT_1, 2026-12-20): the local CBrainOutput::SetAsLookAtThing takes `const CThing&`, the PDB spelling
+//   ?SetAsLookAtThing@CBrainOutput@@QAEXABVCThing@@J@Z (FableWin.pdb + Ego_r.pdb) its home 0x0093E760 now defines; was the pointer stand-in.
+//   Its local intelligent pointer is the template CIntelligentPointer<const CThing> (the vtable spelling the table binds at 0x01237F1C), so the
+//   pick-any copy equals the home's; no placeholder v00 slots, so the virtual destructor is vftable slot 0 as in retail.
 #include "fable_compiler.h"
 class CThing;
 
 class CBaseObject;
 struct CBaseIntelligentPointer {                // 8 bytes: vptr + the pointee link
-    virtual void v00();
     CThing* m_pItem;                            // +0x04
     CBaseIntelligentPointer();                  // 0x00A01B10
     virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
     void SetPItem(CBaseObject*a0);          // 0x00A01B90
     CBaseObject* GetPItem() const;                   // 0x00A01B50
 };
-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
-    virtual void v00();
+template<class T> struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
     CIntelligentPointer() : CBaseIntelligentPointer() { }
 };
 
@@ -83,7 +85,7 @@ class CBrainOutput { public:
     CCountedPointer_CCreatureActionBase PAction;          // +0x20
     C3DVector                           MoveToPos;        // +0x28
     C3DVector                           LookAtPos;        // +0x34
-    CIntelligentPointer                 LookAtThing;      // +0x40
+    CIntelligentPointer<const CThing>   LookAtThing;      // +0x40
     CBrainOutput()
         : NavigationInput(), PAction(), LookAtThing()
     {
@@ -92,12 +94,12 @@ class CBrainOutput { public:
         PAction.Reset(0);
     }
     ~CBrainOutput();                            // 0x006D60C0 (body below, this TU)
-    void SetAsLookAtThing(const CThing* thing, long lookFlags)
+    void SetAsLookAtThing(const CThing& thing, long lookFlags)
     {
         Types |= 4;
         {
-            CIntelligentPointer pointer;
-            pointer.SetPItem((CBaseObject*)thing);
+            CIntelligentPointer<const CThing> pointer;
+            pointer.SetPItem((CBaseObject*)&thing);
             LookAtThing.SetPItem((CBaseObject*)(((CThing*)pointer.GetPItem())));
         }
         LookFlags = lookFlags;
@@ -178,7 +180,7 @@ void CAIStateGroup_MeleeCombatNearby2::AttackEnemy()
             return;
         CBrainOutput output;
         output.Types |= 0x20;
-        output.SetAsLookAtThing(((CThing*)PEnemy.GetPItem()), 0x11);
+        output.SetAsLookAtThing(*((CThing*)PEnemy.GetPItem()), 0x11);
         PBrain->SetOutput(output);
         PBrain->SuspendSuspendableProcess();
         if (IsStopping()) {

@@ -16305,7 +16305,7 @@ address	symbol	status	leaf_given
 0093e240	?Cleanup@CAIStateGroup_MeleeCombatNearby2@@MAEXXZ	RELOCATION_MATCH	?Cleanup@CAIStateGroup_MeleeCombatNearby2@@MAEXXZ
 0093e2d0	?Update@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@MAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@MAEXXZ
 0093e560	?Cleanup@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@MAEXXZ	RELOCATION_MATCH	?Cleanup@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@MAEXXZ
-0093e760	?SetAsLookAtThing@CBrainOutput@@QAEXPBVCThing@@J@Z	RELOCATION_MATCH	SetAsLookAtThing
+0093e760	?SetAsLookAtThing@CBrainOutput@@QAEXABVCThing@@J@Z	RELOCATION_MATCH	?SetAsLookAtThing@CBrainOutput@@QAEXABVCThing@@J@Z
 0093e7e0	??0?$CIntelligentPointer@VCVillageTaskTorch@@@@QAE@PAVCVillageTaskTorch@@@Z	RELOCATION_MATCH	??0?$CIntelligentPointer@
 0093e800	??0?$CIntelligentPointer@VCVillageTaskTorch@@@@QAE@ABV0@@Z	RELOCATION_MATCH	??0?$CIntelligentPointer@
 0093e870	??0?$CIntelligentPointer@VCVillageTaskBase@@@@QAE@ABV0@@Z	RELOCATION_MATCH	??0?$CIntelligentPointer@

@@ -1,0 +1,5 @@
+# leaf ?SetAsLookAtThing@CBrainOutput@@QAEXABVCThing@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+EQ	EQ	0048a400	c	pickany	18	18	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@XZ
+NOHOME_EQ	NOHOME_EQ	0048a4f0	nohome	pickany	30	30	n	y	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CAddressOfSetAsLookAtThing@$1?SetAsLookAtThing@CBrainOutput@@QAEXABVCThing@@J@Z@?A0x31837bf7@@SAP8CBrainOutput@@AEXABVCThing@@J@ZXZ

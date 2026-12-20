@@ -1,0 +1,7 @@
+SAME	0x0093E760 new self (pickany) v 0x0093DDE0 (pickany): ?SetAsLookAtThing@CBrainOutput@@QAEXABVCThing@@J@Z [comdat_cmp IDENTICAL]
+SAME	0x0093E760 new self (pickany) v 0x0093E2D0 (pickany): ?SetAsLookAtThing@CBrainOutput@@QAEXABVCThing@@J@Z [comdat_cmp IDENTICAL]
+SAME	0x0093E760 new self (pickany) v 0x00962D50 (pickany): ?SetAsLookAtThing@CBrainOutput@@QAEXABVCThing@@J@Z [comdat_cmp IDENTICAL]
+SAME	0x0093E760 new self (pickany) v 0x00963A50 (pickany): ?SetAsLookAtThing@CBrainOutput@@QAEXABVCThing@@J@Z [comdat_cmp IDENTICAL]
+SAME	0x0093E760 new self (pickany) v 0x00972CC0 (pickany): ?SetAsLookAtThing@CBrainOutput@@QAEXABVCThing@@J@Z [comdat_cmp IDENTICAL]
+SAME	0x0093E760 new self (pickany) v 0x0097DCB0 (pickany): ?SetAsLookAtThing@CBrainOutput@@QAEXABVCThing@@J@Z [comdat_cmp IDENTICAL]
+SAME	0x0093E760 new self (pickany) v 0x0097DF60 (pickany): ?SetAsLookAtThing@CBrainOutput@@QAEXABVCThing@@J@Z [comdat_cmp IDENTICAL]

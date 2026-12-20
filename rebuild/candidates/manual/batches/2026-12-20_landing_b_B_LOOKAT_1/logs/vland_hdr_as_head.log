@@ -1,0 +1,27 @@
+addr       parity           behav  name
+0093dde0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0093dde0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0093dde0   WARN SHARED_HEADER_AVAILABLE CCombatManager (engine/CCombatManager.h)
+0093dde0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0093dde0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0093dde0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0093dde0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MeleeCombatNearby2 (engine/CAIStateGroup_MeleeCombatNearby2.h)
+0093dde0   WARN RELOC_NAME: ?IsCreatureInAttackRingSector@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z -> 006e94d0 labelled 'CCombatManager::Combat_CheckRingRangeToTarget'
+0093dde0   RELOCATION_MATCH PASS   AttackEnemy
+0093e760   RELOCATION_MATCH PASS   SetAsLookAtThing
+0097dcb0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0097dcb0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0097dcb0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0097dcb0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0097dcb0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0097dcb0   RELOCATION_MATCH PASS   AIAction_PerformActionTargetFaceAndWait
+0097df60   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0097df60   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0097df60   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0097df60   RELOCATION_MATCH PASS   AIAction_PerformActionTargetFace
+
+WINS: 4
+  0093dde0 RELOCATION_MATCH CAIStateGroup_MeleeCombatNearby2::?AttackEnemy@CAIStateGroup_MeleeCombatNearby2@@AAEXXZ
+  0093e760 RELOCATION_MATCH CBrainOutput::?SetAsLookAtThing@CBrainOutput@@QAEXABVCThing@@J@Z
+  0097dcb0 RELOCATION_MATCH CAIStateGroupBase::?AIAction_PerformActionTargetFaceAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@V?$CIntelligentPointer@$$CBVCThing@@@@_N@Z
+  0097df60 RELOCATION_MATCH CAIStateGroupBase::?AIAction_PerformActionTargetFace@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@V?$CIntelligentPointer@$$CBVCThing@@@@@Z

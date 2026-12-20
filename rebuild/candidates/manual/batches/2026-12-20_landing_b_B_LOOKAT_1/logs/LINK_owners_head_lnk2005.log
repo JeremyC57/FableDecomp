@@ -1,0 +1,1 @@
+0093e760.obj : error LNK2005: "public: void __thiscall CBrainOutput::SetAsLookAtThing(class CThing const *,long)" (?SetAsLookAtThing@CBrainOutput@@QAEXPBVCThing@@J@Z) already defined in 0093dde0.obj

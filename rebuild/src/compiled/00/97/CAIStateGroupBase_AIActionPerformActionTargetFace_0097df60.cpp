@@ -14,6 +14,8 @@
 //          SCountBlock for a non-null clone).
 // Layout: the base follows engine/CAIStateGroupBase.h (PBrain +4), modelled locally so the member functions can be declared;
 //          CBrainOutput per Ego_r.pdb / the landed 0x00835620 (Types +0, LookFlags +4, PAction +0x20, LookAtThing +0x40).
+// Name fix (B2 kit B_LOOKAT_1, 2026-12-20): the local CBrainOutput::SetAsLookAtThing takes `const CThing&`, the PDB spelling
+//   ?SetAsLookAtThing@CBrainOutput@@QAEXABVCThing@@J@Z (FableWin.pdb + Ego_r.pdb) its home 0x0093E760 now defines; was the pointer stand-in.
 #include "fable_compiler.h"
 #include "engine/C3DVector.h"
 #include "engine/CThing.h"
@@ -99,10 +101,10 @@ class CBrainOutput { public:
     C3DVector                           MoveToPos;        // +0x28
     C3DVector                           LookAtPos;        // +0x34
     CIntelligentPointerConstThing       LookAtThing;      // +0x40
-    FABLE_FORCEINLINE void SetAsLookAtThing(const CThing* thing, long lookFlags)
+    FABLE_FORCEINLINE void SetAsLookAtThing(const CThing& thing, long lookFlags)
     {
         Types |= 4;
-        LookAtThing = CIntelligentPointerConstThing(thing);
+        LookAtThing = CIntelligentPointerConstThing(&thing);
         LookFlags = lookFlags;
     }
     FABLE_FORCEINLINE void SetAsPerformAction(const CCreatureActionBase* action)
@@ -141,7 +143,7 @@ EAIActionReturn CAIStateGroupBase::AIAction_PerformActionTargetFace(const CCreat
         return AI_ACTION_DONE;
     {
         CBrainOutput output;
-        output.SetAsLookAtThing(((CThing*)target.GetPItem()), 0x23);
+        output.SetAsLookAtThing(*((CThing*)target.GetPItem()), 0x23);
         output.SetAsPerformAction(&action);
         PBrain->SetOutput(output);
     }

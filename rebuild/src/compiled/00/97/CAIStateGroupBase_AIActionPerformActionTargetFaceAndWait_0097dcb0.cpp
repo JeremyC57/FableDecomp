@@ -16,6 +16,8 @@
 // NF83 (round 7, q11020 binder): the stand-in CCountedPointer_CCreatureActionBase / SCountBlock (and its CountedDestroy declaration of
 //   0x00668610) replaced by the shared engine/CCountedPointer.h CCountedPointer<CCreatureActionBase>: SetAsPerformAction calls the
 //   out-of-line Reset(T*) 0x00668D90 (was a stand-in operator=(T*) at that address), the inline ctor release is the header ReleaseData.
+// Name fix (B2 kit B_LOOKAT_1, 2026-12-20): the local CBrainOutput::SetAsLookAtThing takes `const CThing&`, the PDB spelling
+//   ?SetAsLookAtThing@CBrainOutput@@QAEXABVCThing@@J@Z (FableWin.pdb + Ego_r.pdb) its home 0x0093E760 now defines; was the pointer stand-in.
 #include "fable_compiler.h"
 #include "engine/C3DVector.h"
 class CThing { public:
@@ -72,10 +74,10 @@ class CBrainOutput { public:
     C3DVector                           MoveToPos;        // +0x28
     C3DVector                           LookAtPos;        // +0x34
     CIntelligentPointer<const CThing>   LookAtThing;      // +0x40
-    FABLE_FORCEINLINE void SetAsLookAtThing(const CThing* thing, long lookFlags)
+    FABLE_FORCEINLINE void SetAsLookAtThing(const CThing& thing, long lookFlags)
     {
         Types |= 4;
-        LookAtThing = CIntelligentPointer<const CThing>(thing);
+        LookAtThing = CIntelligentPointer<const CThing>(&thing);
         LookFlags = lookFlags;
     }
     FABLE_FORCEINLINE void SetAsPerformAction(const CCreatureActionBase* action)
@@ -123,7 +125,7 @@ EAIActionReturn CAIStateGroupBase::AIAction_PerformActionTargetFaceAndWait(const
     while (PBrain->Creature->IsPerformingAnyAction() && !IsStopping() && IS_THING_ALIVE(target)
            && (!stopWhenReplaced || id == PBrain->Creature->CurrentAction->GetActionID())) {
         CBrainOutput look;
-        look.SetAsLookAtThing(((CThing*)target.GetPItem()), 0x11);
+        look.SetAsLookAtThing(*((CThing*)target.GetPItem()), 0x11);
         PBrain->SetOutput(look);
         PBrain->SuspendSuspendableProcess();
     }

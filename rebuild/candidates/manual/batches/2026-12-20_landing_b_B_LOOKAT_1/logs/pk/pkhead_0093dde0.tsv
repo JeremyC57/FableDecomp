@@ -1,0 +1,13 @@
+# leaf ?AttackEnemy@CAIStateGroup_MeleeCombatNearby2@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CIntelligentPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointer@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CCountedPointer_CCreatureActionBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1CCountedPointer_CCreatureActionBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	89	-	n	n	?Reset@CCountedPointer_CCreatureActionBase@@QAEXPAVCCreatureActionBase@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0CNavigationInput@@QAE@XZ
+EQ	EQ	00835620	b,c	pickany	89	89	n	n	??0CBrainOutput@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	85	-	n	n	?SetAsLookAtThing@CBrainOutput@@QAEXPBVCThing@@J@Z
+EQ	EQ	006d60c0	a,b,c	pickany	57	57	y	y	??1CBrainOutput@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPCombatManager@CWorld@@QBEPAVCCombatManager@@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCIntelligentPointer@@UAEPAXI@Z
