@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00702280   MATCH            PASS   IsCore
+
+WINS: 1
+  00702280 MATCH CTCQuestCard::?IsCore@CTCQuestCard@@QBE_NXZ
