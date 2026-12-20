@@ -1,0 +1,4 @@
+address	leaf
+00988600	?SetFogTransform@CShaderRenderManager@@QAEXABVC4DVector@@@Z
+009886c0	?SetFogColour@CShaderRenderManager@@QAEXABVCRGBFloatColour@@@Z
+00b47630	?SetupDefaultFogStates@CEngineLightingManager@@QAEXXZ
