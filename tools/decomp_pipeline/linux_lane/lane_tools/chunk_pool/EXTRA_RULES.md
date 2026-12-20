@@ -1405,3 +1405,10 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   unit's .rdata (each unit's vtable copy names its own pick-any COMDAT) may stay when: they were the only definers of the spelling at HEAD;
   the kit adds the correct home; main reads OUTSIDE_COPIES and a COMDAT_CMP first; the README names every copy; and the kit that makes them
   identical is next in the producer's order. The linker keeps one pick-any copy either way, so the link is no worse.
+- **Data relocation with a changed addend (R-B2-1, tool landed 2026-12-20).** A kit may carry DATA_ADDEND.tsv (`old<TAB>new` data spellings).
+  Gate step 7d then lets leafeq accept a DIR32 / DIR32NB data relocation whose spelling and addend change together, when:
+  - each spelling resolves to one retail address in reloc_bindings (HEAD plus the kit's tree);
+  - retail(old) + addend(old) == retail(new) + addend(new);
+  - every other byte is equal;
+  - the row's step-4 grade is unchanged against HEAD.
+  The README cites the new symbol's PDB evidence. Data relocations only: a code target never qualifies.
