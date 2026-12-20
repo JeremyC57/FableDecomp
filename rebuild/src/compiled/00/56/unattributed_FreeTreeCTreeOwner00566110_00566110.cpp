@@ -1,31 +1,15 @@
-// CTreeOwner_00566110::FreeTree(SNode*) -- recursive free of a child-linked (+0xc) / sibling-linked (+0x8) node list
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00566110, oracle length 51 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebx ; push esi ; mov esi,[esp+0Ch] ; test esi,esi ; mov ebx,ecx ; je E ; push edi ; L: mov eax,[esi+0xc] ; push eax ; mov ecx,ebx ; call FreeTree ; mov edi,[esi+0x8] ; push esi ; call free ; add esp,4 ; test edi,edi ; mov esi,edi ; jne L ; pop edi ; E: pop esi ; pop ebx ; ret 4
-// Walks a sibling list: recurses into each node's child list at +0xc, remembers the sibling at
-// +0x8, frees the node (free @ 0x00BFEA14) and continues with the sibling. `this` is only
-// needed for the recursive call. The manifest label (`LTextTreeWalkThrough::BuildTreeArray`) is
-// propagated; the owner is named descriptively. One of 26 bodies of this shape.
-extern "C" void __cdecl free(void* block);
+// std::_Rb_tree<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, pair<const EOnlineScoreboardActivity, float>, ...>::_M_erase(node*) -- STLport 4.6 _tree.c:
+//   the recursive node free of map<EOnlineScoreboardActivity, float> (recurse right, remember left, trivial value, free the node 0x00BFEA14, continue left)
+// Leaf: ?_M_erase@?$_Rb_tree@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@M@std@@@4@U?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@4@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@M@std@@@4@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@M@std@@@2@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00566110; called by ~CTCHeroOnlineScoreboard 0x00562FF0, the tree's clear/erase 0x00566BA0 and the pair 0x00567740 / 0x00567EF0.
+// Identity (LF16): the map<EOnlineScoreboardActivity, float> tree, fixed by (1) Ego_r.pdb CTCHeroOnlineScoreboard holds that map at +0x20 (its destructor
+//   0x00562FF0 calls this body); (2) the pair of destructors that call it: 0x00567740 directly follows ??0?$_Rb_tree<EOnlineScoreboardActivity, pair<.., float>..>
+//   0x00567700 (agree_std) and 0x00567EF0 directly follows ??0?$map<EOnlineScoreboardActivity, float> 0x00567EB0 (agree_pdb; its ~map is in FableWin.pdb).
+//   STLport member name _M_erase; no PDB name set holds this instance's name (descriptive_names line). The body shape is shared by every trivially
+//   destructible tree (no ICF in retail), so the type rests on the callers, not the bytes.
+// Was the stand-in ?FreeTree_CTreeOwner_00566110@CTreeOwner_00566110@@QAEXPAUSNode@@@Z over a local node model.
+#define FABLE_RETAIL_STLP_MAP
+#include "stlport/fable_map.h"
+#include "engine/CTCHeroOnlineScoreboard.h"
 
-struct SNode {
-    unsigned char _pad[0x8];
-    SNode* m_next;                       // +0x8
-    SNode* m_child;                       // +0xc
-};
-
-struct CTreeOwner_00566110 {
-    void FreeTree_CTreeOwner_00566110(SNode* node);
-};
-
-void CTreeOwner_00566110::FreeTree_CTreeOwner_00566110(SNode* node)
-{
-    while (node) {
-        FreeTree_CTreeOwner_00566110(node->m_child);
-        SNode* next = node->m_next;
-        free(node);
-        node = next;
-    }
-}
+template void std::_Rb_tree<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, float>, std::_Select1st<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, float> >, std::less<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>, std::allocator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, float> > >::_M_erase(std::_Rb_tree_node<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, float> >*);

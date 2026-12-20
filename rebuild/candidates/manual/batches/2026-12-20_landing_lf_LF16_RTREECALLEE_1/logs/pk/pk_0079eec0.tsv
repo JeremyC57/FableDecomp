@@ -1,0 +1,3 @@
+# leaf ?_M_erase@?$_Rb_tree@PAVCThing@@PAV1@U?$_Identity@PAVCThing@@@std@@U?$less@PAVCThing@@@3@V?$allocator@PAVCThing@@@3@@std@@AAEXPAU?$_Rb_tree_node@PAVCThing@@@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_Rb_tree_node@PAVCThing@@@std@@@std@@QAEXPAU?$_Rb_tree_node@PAVCThing@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCThing@@@std@@YAXPAPAVCThing@@@Z
