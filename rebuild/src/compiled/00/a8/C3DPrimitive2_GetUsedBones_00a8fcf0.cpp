@@ -1,3 +1,4 @@
+// Leaf: ?GetUsedBones@C3DPrimitive2@@QAEXAAUCBoolArray@@@Z
 // C3DPrimitive2::GetUsedBones(CArray<bool>& used) -- collect the bones used by the device-independent data and by every cloth primitive
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A8FCF0, oracle length 63 bytes.
 // Callees: N3DPrimitive::CDeviceIndependent::GetUsedBones(CArray<bool>&) @ 0x00A8EF50 (manifest label
@@ -19,9 +20,12 @@ struct CDeviceIndependent {
     void GetUsedBones(CBoolArray& used);   // 0x00A8EF50
 };
 
-class C3DClothPrimitive { public:
-    void GetUsedBones(CBoolArray& used);   // 0x00AC3AE0
-};
+// Link-first (LF6, 2026-12-20, lead from LF5_CLOTHBONES_1): the cloth callee 0x00AC3AE0 is engine/C3DClothPrimitive.h's Ego_r.pdb +
+//   FableWin.pdb ?GetUsedBones@C3DClothPrimitive@@QBEXAAV?$CArray@_N@@@Z (guarded opt-in, the row 0x00AC3AE0 defines it); this row bound
+//   the made-up ?GetUsedBones@C3DClothPrimitive@@QAEXAAUCBoolArray@@@Z of a local class model. The local CBoolArray view passes by reference.
+#define FABLE_RETAIL_C3DCLOTHPRIMITIVE_GETUSEDBONES
+#include "engine/CArray.h"
+#include "engine/C3DClothPrimitive.h"
 
 struct CCountedClothPointer {              // CCountedPointer<C3DClothPrimitive>
     C3DClothPrimitive* m_pObject;
@@ -49,5 +53,5 @@ void C3DPrimitive2::GetUsedBones(CBoolArray& used)
 {
     Data->GetUsedBones(used);
     for (unsigned long i = 0; i < ClothPrimitives.Size(); ++i)
-        ClothPrimitives[i].m_pObject->GetUsedBones(used);
+        ClothPrimitives[i].m_pObject->GetUsedBones(reinterpret_cast<CArray<bool>&>(used));   // 0x00AC3AE0
 }

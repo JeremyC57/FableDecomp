@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00a8fcf0   WARN SHARED_HEADER_AVAILABLE C3DPrimitive2 (engine/C3DPrimitive2.h)
+00a8fcf0   WARN RELOC_NAME: ?GetUsedBones@CDeviceIndependent@@QAEXAAUCBoolArray@@@Z -> 00a8ef50 labelled 'CGroupFlagOwner_00a8ef50::MarkGroups'
+00a8fcf0   RELOCATION_MATCH PASS   GetUsedBones
+
+WINS: 1
+  00a8fcf0 RELOCATION_MATCH C3DPrimitive2::?GetUsedBones@C3DPrimitive2@@QAEXAAUCBoolArray@@@Z
