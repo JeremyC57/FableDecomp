@@ -1,0 +1,2 @@
+address	field	old	new
+00ab2c20	name	_global::DestroyRange_CountedPointer_00ab2c20	std::__destroy_aux
