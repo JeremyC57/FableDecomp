@@ -134,3 +134,50 @@ back for a descriptive line (ANSWERS.md, last section): resend as B_DEQUEAUX_2 f
 - Next candidates (progress.tsv defer lines with a concrete next step): 0x00A8DB30 (fastcall opt-in trick + name the CUnprovenPointee binder),
   0x009EFA50 trio (after CX1 releases 0x009EE100), 0x009D4010 (binder 0x009CE5E0 CRuntimeData class key: resolve the resize callee),
   0x00B96920. Everything else left in unk_single / unk_bind2 has binders on local std / class models: binder ports first.
+
+## B2f (from ~16:45Z)
+- INFLIGHT cleared of the 7 kits main committed (kept 00aedca0 00aedcd0 for PEMITTER; B_PSYSNOACTIVE_2 still landed_as '-' at ad98352e96).
+- B_FILLINSERT_1 PASS at ad98352e96 (k60; REVIEW): self 0x00A97F70 + binder port 0x00A985A0 (local std vector model -> fable_containers.h)
+  + self 0x00A95820 (group 1, callee); 6 moves (clears 0x00A95890 0x00A95E10 0x00A97CE0 0x00A95B00 through HAND callee pairs).
+- B_NAVSORT_1 (k61) in progress: 10 selves of the CVectorMap<u64,bool / CANavQuadTreeNode*> sort chain (__unguarded_partition,
+  __partial_sort, __make_heap, __adjust_heap, __push_heap x2) on fable_containers.h; all MATCH/RELOCATION_MATCH, IDENTICAL to the
+  introsort callers 0x00A83AB0 / 0x00A83BC0 (no binder port needed: their local-model copies are identical). HAND pairs from build.
+- Lesson: rb.sh build REVERTS failed rows in W; keep kNN/src/full.patch and re-apply with an ABSOLUTE path (git -C $W apply /abs/...).
+- Lesson: before respelling a callee-family row, check rows that are agree_std only because the self binds them (e.g. 00a80000
+  __make_heap V spelling): respell them in the same kit or the kit breaks them.
+- Candidates studied, not done:
+  - 0x00BED2A0 / 0x00BEEF90 / 0x00BA9FD0 / 0x00BEF5C0: all bound by 0x00BECBA0 InitialiseCompositeSurfaces (212-line local
+    CCompositeSurfaceMap model + same-TU sort/destroy/insert_overflow/reserve/LowerBound stand-ins). Port onto CVectorMap.h +
+    CEngineInternalPrimitiveMorphInfo.h unblocks 4 selves, but its callee 0x00B2C460 is itself on a stand-in name
+    (CEngineSurfaceCompositionManager_Methods::AddSurface; PDB says the param is vector<CEngineTextureMorph>): big unit.
+  - CGraphicInfoFrame cluster (0x00A004D0 0x00A00750 0x00A00840 0x00A00A90 0x00A00B20; binders 0x00A00C80 / 0x00A00F50 / 0x00A00ED0):
+    self on headers (STATICBLOCKS_TEXTURE_HELPERS + CIVCOUNTEDPOINTER + UNINIT_COPY_FALSE_FASTCALL_PASS26, rebuild_abi.h first) grades
+    RELOCATION_MATCH and is IDENTICAL to 0x00A00C80, but the emitted ??_GCGraphicInfoFrame@@UAEPAXI@Z calls the member dtor out of line
+    while retail 0x00A009A0 (vtable 0x0129C878 slot 0; its row spells QAE, rtti_conflict) inlines the CIVCountedPointer release, as
+    binder 0x00A00F50's local model does. Needs a header dtor opt-in (CIVCountedPointer inline release) first.
+  - 0x00A95D90 __copy<const CCountedPointer<C3DGroup2>*>: its two binders 0x00A90D60 (CCOUNTEDPOINTER_RELEASEDATA) and 0x00A97690
+    (default) emit different ?ReleaseData COMDATs (HEAD debt); any self choice differs from one. 0x00AA8FC0 / 0x00AB2A80 (same shape,
+    CChunkedFileChunk / C3DAnimFileSequenceChunk): FABLE_RETAIL_CCOUNTEDPOINTER without RELEASEDATA is IDENTICAL to their binders
+    (k62/src/v1 form): next kit B_CPTRCOPY_1 after checking other emitters.
+- (update ~17:45Z) B_NAVSORT_1 PASS (k61, 10 rows, 12 moves). B_STDHELP_1 PASS at 4294e9d769 (k62: 0x00AA8FC0 0x00AB2A80 __copy
+  + 0x00A14AC0 __find; 3 moves; ORACLE_EDITS 3). B_BONEVEC_1 (k64, REVIEW) PASS at 4294e9d769: 0x00A8DDC0 _M_insert_overflow, 0x00A8D580,
+  0x00A8D5C0, 0x00A8DB30 as vector<CCountedPointer<C3DBone2> > (type: InitialiseBones 0x00A8B990 binds 0x00A8DB30 as C3DBone2 +
+  Ego_d vector<CCountedPointer<C3DBone2> >::size); 3 HAND pairs; db30/d5c0 use existing fastcall opt-ins, no per-row flag.
+- HELD: CEngineSceneGrid vector family (0x00B97CB0 0x00B97E90 0x00B95FA0 0x00B96150 0x00B96280 0x00B96760 0x00B96920 0x00B967C0
+  0x00B98170): type provable (0x00B98170 resize binds 0x00B97E90 as vector<CCountedPointer<CEngineSceneGrid> >::_M_fill_insert, which
+  calls 0x00B97CB0 and the helpers; /OPT:NOICF), but 0x00B97CB0 / 0x00B97E90 bind 0x00B95F60 (Uninit_copy), which is in
+  CX1_owned.txt: respelling them would change a CX1-owned row's binding. Take after CX1 releases 0x00B95F60 (or in CX1's kit).
+- B_PEMITTER_1 still blocked: SHIPPED.tsv B_PSYSNOACTIVE_2 landed_as '-' (queued ab00920c77) at 4294e9d769.
+- B_CPTRHELP_1 (k65, REVIEW: add-only header decl + binder port 0x00B81E20) PASS at 4294e9d769: selves
+  0x00AB1070 0x00A96430 0x00B82860 0x00B83580 0x00B82EC0 (CCountedPointer fill_n / __copy / destroy_aux, existing fastcall opt-ins),
+  binder 0x00B81E20 Clear -> Simulations.clear(). 5 moves.
+- Method that worked (k65): for split_unknown CCountedPointer helpers whose binders carry local models, mkinst fails (no headers);
+  generate the self from the spelling with k65/gen.py (CCountedPointer.h + fable_containers.h + opt-ins), grade, then pa.sh against
+  each binder's HEAD object (try/B_<addr>): IDENTICAL means no binder port is needed. Then check other spellings bound to the same
+  address in bind.tsv (respell_batch predicts no move while one remains).
+- Next candidates (same method, not yet tried): 0x00A6B700 / 0x00A6B340 / 0x00A6B0E0 (CIVCountedPointer<CManagedTextureData>),
+  0x00A957C0 (CIVCountedPointer<CTriangleList>), 0x00B833F0 (needs binder 0x00B83D30), 0x00AF0D80 (two pointee spellings: unresolved).
+- k66 (CIVCountedPointer selves 0x00A6B700 0x00A6B340 0x00A6B0E0 0x00A957C0) started only: header form fails to compile with forward-declared
+  pointees (CIVCountedPointer.h release needs CIVCountedPointeeBase::Release/Delete: include the pointee header, e.g.
+  engine/CManagedTextureData.h, and find the binders' release opt-in). Not in INFLIGHT. 0x00A6B700 also has a second spelling bound by 0x00A6BFC0.
+- B2f stopped here (~18:15Z). W clean at 4294e9d769. INFLIGHT holds the addresses of the 5 passed kits awaiting landing + 00aedca0/00aedcd0 (PEMITTER).
