@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+00ac3ae0	?GetUsedBones@C3DClothPrimitive@@QBEXAAV?$CArray@_N@@@Z	pdb	Ego_r.pdb 0x00C4B600 + FableWin.pdb 0x03496120 ?GetUsedBones@C3DClothPrimitive@@QBEXAAV?$CArray@_N@@@Z, defined by the row 0x00AC3AE0 (LF5_CLOTHBONES_1)	C
