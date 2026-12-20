@@ -28867,7 +28867,6 @@ _wcscpy	00bfed76	00999850
 ??_7CEnginePrimitiveManagerText@@6B@	012a68b0	00bc6b50
 ??_7CEnginePrimitiveManagerLines@@6B@	012a6990	00bc7e90
 ?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveLine@@QAEXM@Z	00b8fd40	00bc7f70
-??0CBase@N_00bf2880@@QAE@XZ	00bf2880	00bca770
 ??_7CEnginePrimitiveManagerSpriteTrails@@6B@	012a6a10	00bca770
 ?CEngineDynamic3DResourceManagerNativeVTable@@3PADA	012a69dc	00bca770
 ?CEngineVertexBufferPoolNativeVTable@@3PADA	012a69ec	00bca770

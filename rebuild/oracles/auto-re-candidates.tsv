@@ -13688,7 +13688,7 @@ address	name	length	bytes
 00aa7540	CChunkedFileLoader::~CChunkedFileLoader	7	c70164e42901c3
 00aa7580	_global::Dtor_SharedBaseOf2_00aa7580	7	c7016ce42901c3
 00b4b890	CEngineShadowRenderer::XBoxDeallocateShadowBuffer	3	32c0c3
-00bf2880	NHeroInformationScreens::CBase::CBase	9	8bc1c70000000000c3
+00bf2880	CEngineTreeFilerBase::CEngineTreeFilerBase	9	8bc1c70000000000c3
 00c08780	_global::SetMemberConst_00c08780	7	c701541a2b01c3
 00c087b0	NHeroInformationScreens::CBase::CBase	9	8bc1c70000000000c3
 00c09770	_global::SetMemberConst_00c09770	7	c701641a2b01c3

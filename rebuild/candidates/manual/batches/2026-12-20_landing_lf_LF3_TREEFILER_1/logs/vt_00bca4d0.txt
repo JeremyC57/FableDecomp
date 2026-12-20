@@ -1,0 +1,5 @@
+00bca4d0.obj ??_7?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@6B@ retail 012a69dc slots 3 BAD notes 0
+  0 BAD 00bca100 ?GetTotalBytesAllocated@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@UBEJXZ want ?Get@T@@QAEHXZ
+00bca4d0.obj ??_7CEngineVertexBufferPool@@6B@ retail 012a69ec slots 3 BAD notes 0
+  0 BAD 00bca100 ?GetTotalBytesAllocated@CEngineVertexBufferPool@@UBEJXZ want ?Get@T@@QAEHXZ
+GATE2 BAD

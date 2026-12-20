@@ -121208,7 +121208,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00bf2880'
-        Module = 'CBase'
+        Module = 'CEngineTreeFilerBase'
         Source = '00/bf/CBase_CBase_00bf2880.cpp'
         TestSource = '00/bf/CBase_CBase_00bf2880_test.cpp'
         PassPattern = 'PASS_00bf2880'

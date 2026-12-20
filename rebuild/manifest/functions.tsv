@@ -43301,7 +43301,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00bf18b0	AddGeneratedObjects	CEnginePrimitiveRenderUtil	__thiscall	void	3	CEnginePrimitiveRenderUtil *,CEngineInternalPrimitiveAnimatedMesh *,CMatrix3x4 *	1	yes	accepted									
 00bf1ee0	SetupOverlayAlphaBlendingStates	CEnginePrimitiveRenderUtil	__thiscall	void	3	CEnginePrimitiveRenderUtil *,ulong,CRGBColour	1	yes	accepted									
 00bf2240	SetupOutlineSmoothFillStates	CEnginePrimitiveRenderUtil	__thiscall	void	5	CEnginePrimitiveRenderUtil *,CEngineMeshEffectOutline *,float,bool,long	1	yes	accepted									
-00bf2880	CBase	NHeroInformationScreens::CBase	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\bf\CBase_CBase_00bf2880.cpp
+00bf2880	CEngineTreeFilerBase	CEngineTreeFilerBase	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\bf\CBase_CBase_00bf2880.cpp
 00bf2980	sub_00bf2980	_gapscan	unknown	undefined	0		0			discovered	gapscan							
 00bf29e0	DeleteTree	CEngineTreeFilerBase	__thiscall	void	2	CEngineTreeFilerBase *,CNodeHeader *	1	yes	accepted									
 00bf2a10	AddNode	CEngineTreeFilerBase	__thiscall	void	3	CEngineTreeFilerBase *,CNodeHeader *,CNodeHeader *	1	yes	accepted									

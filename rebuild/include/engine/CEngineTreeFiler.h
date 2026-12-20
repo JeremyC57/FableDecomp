@@ -43,6 +43,11 @@ public:
  // Both donor publics name the original public default constructor.
  CEngineTreeFilerBase();
 #endif
+#ifdef FABLE_RETAIL_CENGINETREEFILER_INITIALISE
+ // Opt-in (LF3 link-first, 2026-12-19, kit LF3_TREEFILER_1; rows 0x00BCA0D0 / 0x00BCA4D0 / 0x00BCA770 / 0x00BCC5F0): Ego_r.pdb
+ // ?Initialise@CEngineTreeFilerBase@@QAEXJ@Z, public, retail 0x00BF3180 (out of line; sets KeySize and the root). Declaration only.
+ void Initialise(long key_size);                                        // 0x00BF3180
+#endif
  FABLE_FORCEINLINE unsigned long FindID(unsigned long* key)
  {
   CNodeHeader* node = FindNode(BaseNode, key);

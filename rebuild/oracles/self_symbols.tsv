@@ -21835,7 +21835,7 @@ address	symbol	status	leaf_given
 00befc80	?Sort@CVectorMap_T_00befc80@@QAEXXZ	RELOCATION_MATCH	?Sort@CVectorMap_T_00befc80@
 00befca0	?OnInitialActivate@@YIXPAVCTCVillage@@@Z	RELOCATION_MATCH	OnInitialActivate
 00bf1030	?SetupStencilMask@CEnginePrimitiveRenderUtil@@QAEXPBVCEngineMeshEffect@@KW4ERenderPassType@@@Z	RELOCATION_MATCH	SetupStencilMask
-00bf2880	?Init@T@@QAEPAU1@XZ	MATCH	??0CBase@
+00bf2880	??0CEngineTreeFilerBase@@QAE@XZ	MATCH	??0CEngineTreeFilerBase@@QAE@XZ
 00bf29e0	?DeleteTree@CEngineTreeFilerBase@@QAEXPAUSTreeNode_00bf29e0@@@Z	RELOCATION_MATCH	DeleteTree
 00bf2a10	?AddNode@CEngineTreeFilerBase@@AAEXPAUCNodeHeader@1@0@Z	MATCH	?AddNode@CEngineTreeFilerBase@@AAEXPAUCNodeHeader@1@0@Z
 00bf2ad0	?ConvertTreeToList@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@@Z	RELOCATION_MATCH	?ConvertTreeToList@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@@Z

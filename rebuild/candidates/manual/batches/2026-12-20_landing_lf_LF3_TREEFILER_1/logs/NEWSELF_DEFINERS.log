@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 23 landed candidate objects
+orphan check: symbol cache 23 hits, 0 compiled ($S/orphan_cache)
+  ??0CEngineTreeFilerBase@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared

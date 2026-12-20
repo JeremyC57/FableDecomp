@@ -13,17 +13,10 @@ class CNodeHeader;
 class CVertexBufferWin32;
 template <class T, long N> class CEngineDynamic3DResource;
 
-class CEngineTreeFilerBase {
-public:
-    CNodeHeader* BaseNode;                              // +0x00
-    long         KeySize;                               // +0x04
-    CEngineTreeFilerBase();                             // 0x00BF2880 (BaseNode = 0)
-    void Initialise(long keySize);                      // 0x00BF3180
-};
-template <class T> class CEngineTreeFiler : public CEngineTreeFilerBase {
-public:
-    CEngineTreeFiler() {}
-};
+#define FABLE_RETAIL_CENGINETREEFILER_INLINES
+#define FABLE_RETAIL_PASS31_TREEFILER_CONSTRUCTOR
+#define FABLE_RETAIL_CENGINETREEFILER_INITIALISE
+#include "engine/CEngineTreeFiler.h"   // CEngineTreeFilerBase: out-of-line ctor 0x00BF2880, Initialise 0x00BF3180 (LF3_TREEFILER_1, shared model)
 
 template <class TResource> struct CEngineDynamic3DResourceManager {
 public:
