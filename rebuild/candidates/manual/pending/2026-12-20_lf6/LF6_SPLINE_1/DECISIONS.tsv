@@ -1,0 +1,4 @@
+address	new_symbol	basis	evidence	lane
+00b231e0	?DeleteData@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@SIXPAX@Z	pdb	Ego_r.pdb 0x00AE4540 + FableWin.pdb 0x02F609F0	C
+00b23240	?Reset@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@QAEXPAVCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@Z	pdb	Ego_r.pdb 0x00AE4560 + FableWin.pdb 0x02F60740	C
+00b22ee0	??1CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@XZ	pdb	Ego_r.pdb TPI 0x60587 + FableWin.pdb TPI 0x6e9c7 ~CSplineRandomOffsetData compgen=1 (compiler-generated); spelling unchanged, the row now emits the implicit destructor (pick-any)	C

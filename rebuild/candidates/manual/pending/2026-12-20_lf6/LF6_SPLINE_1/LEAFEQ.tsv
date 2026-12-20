@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+00b22ee0	??1CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@XZ	??1CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@XZ
+00b231e0	?DeleteSplineRandomOffsetData@@YIXPAUCSplineRandomOffsetData@@@Z	?DeleteData@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@SIXPAX@Z
+00b23240	?Reset@CCountedPointer_00b231e0@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@QAEXPAVCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@Z	?Destroy_00b231e0@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@SIXPAX@Z

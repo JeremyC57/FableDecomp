@@ -1,0 +1,2 @@
+address	field	old	new
+00b231e0	name	_global::DeleteSplineRandomOffsetData	CCountedPointer<NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData>::DeleteData
