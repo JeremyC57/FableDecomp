@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	_ForwardTarget_00ca7c80	00ca7c80	00ca85e0	respell_batch CX1_DSPIN_1: every binder of this spelling is respelt (00ca85e0)
+add	??1CBaseOutputPin@@UAE@XZ	00ca85e0	00ca85e0	respell_batch CX1_DSPIN_1: the PDB spelling, bound by 00ca85e0
