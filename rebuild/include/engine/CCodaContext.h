@@ -69,6 +69,13 @@ class CCodaObjectList : public CCodaObjectBase { public: // SDK 2.10 CodeView, 2
     // the same two chains. CSalContext::ReleaseVoice 0x00C4D070 expands it.
     bool operator==(const CCodaObjectList& o) const { return m_pObjects == o.m_pObjects && m_pFree == o.m_pFree; }
 #endif
+#ifdef FABLE_RETAIL_CCODAOBJECTLIST_CDTOR
+    // Retail opt-in (CX1_CODALISTCD_1; add-only, default off): the SDK 2.10 out-of-line constructor ??0CCodaObjectList@@QAE@XZ
+    // (CODAApi.lib ObjectList.obj, strong COMDAT, 27 bytes; native 0x00C3C8A0) and destructor ??1CCodaObjectList@@UAE@XZ (strong,
+    // 38 bytes; native 0x00C3CAA0, EH-framed in the /EHsc fork build). Retail vftable 0x012B586C: slot 0 ??_G 0x00C3CB00.
+    CCodaObjectList();
+    ~CCodaObjectList();
+#endif
     int GetNumFree() const { return m_nFree; }
 private:
     CCodaObject* m_pObjects;                             // +0x04
