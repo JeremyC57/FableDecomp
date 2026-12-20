@@ -1,0 +1,18 @@
+addr       parity           behav  name
+00924b40   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00924b40   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00924b40   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00924b40   RELOCATION_MATCH PASS   FinishAction
+00961e80   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00961e80   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00961e80   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00961e80   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+00961e80   WARN SHARED_HEADER_AVAILABLE CFilter_Bind3 (engine/CFilter_Bind3.h)
+00961e80   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00961e80   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_IceTrollPoundGroundAttack (engine/CAIStateGroup_IceTrollPoundGroundAttack.h)
+00961e80   WARN RELOC_NAME: ??0CIntelligentPointerConstThing@@QAE@PAVCThing@@@Z -> 004a96f0 labelled 'CIntelligentPointer<class CThing>::CIntelligentPointer'
+00961e80   RELOCATION_MATCH PASS   IsRunnable
+
+WINS: 2
+  00924b40 RELOCATION_MATCH CCreatureAction_KrakenRoarInto::?FinishAction@CCreatureAction_KrakenRoarInto@@UAEXXZ
+  00961e80 RELOCATION_MATCH CAIStateGroup_IceTrollPoundGroundAttack::?IsRunnable@CAIStateGroup_IceTrollPoundGroundAttack@@MAE_NXZ

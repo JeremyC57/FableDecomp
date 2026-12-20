@@ -188,8 +188,13 @@ struct CThingEnemy {
     unsigned char m_flags91;                    // +0x91 bit 0: dead
 };
 
-C3DVector __fastcall GetPredictedTargetPosForThing(CThing* creature, CThing* target);   // 0x00961AB0
-bool __fastcall IsThingInRangeOfPound(CThing* creature, CThing* target);                // 0x00961B90
+// Both helpers are file-local in retail (Ego_r.pdb ?GetPredictedTargetPosForThing@?A0x9e6dcc01@@YI?AVC3DVector@@ABVCThing@@0@Z,
+// ?IsThingInRangeOfPound@?A0x9e6dcc01@@YI_NABVCThing@@0@Z: anonymous namespace, const references), declared here as the landed
+// rows 0x00961AB0 / 0x00961B90 define them (link-first B2: the old global pointer spellings were defined by no row).
+namespace {
+C3DVector __fastcall GetPredictedTargetPosForThing(const CThing& creature, const CThing& target);   // 0x00961AB0
+bool __fastcall IsThingInRangeOfPound(const CThing& creature, const CThing& target);                // 0x00961B90
+}
 
 struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>
     virtual void v00();
@@ -210,8 +215,8 @@ bool CAIStateGroup_IceTrollPoundGroundAttack::IsRunnable()
     if (PBrain->PCreature->GetInterfaceT(&combat, 8)) {
         CThing* enemy = combat->GetEnemy();
         if (enemy && !(((CThingEnemy*)enemy)->m_flags91 & 1) && (((CThingEnemy*)enemy)->m_flags6c & 8)) {
-            GetPredictedTargetPosForThing(PBrain->PCreature, enemy);
-            if (IsThingInRangeOfPound(PBrain->PCreature, enemy)) {
+            GetPredictedTargetPosForThing(*PBrain->PCreature, *enemy);
+            if (IsThingInRangeOfPound(*PBrain->PCreature, *enemy)) {
                 CIntelligentPointerConstThing target(enemy);
                 PTarget = target;
                 return true;

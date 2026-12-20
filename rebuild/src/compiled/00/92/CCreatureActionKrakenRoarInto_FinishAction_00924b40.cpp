@@ -1,5 +1,5 @@
 // CCreatureAction_KrakenRoarInto::FinishAction() -- the creature-action base FinishAction (skipping CCombatActionBase's), then make the roar loop (loop 0) the owner's current action
-// Leaf: ?FinishAction@
+// Leaf: ?FinishAction@CCreatureAction_KrakenRoarInto@@UAEXXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00924B40, length 72 bytes (+ int3 padding), vtable slot 4 of 0x0129133C
 // (RTTI `?A0x29922355::CCreatureAction_KrakenRoarInto`; FableWin.pdb ?FinishAction@CCreatureAction_KrakenRoarInto@?A0xe2035276@@UAEXXZ).
@@ -39,10 +39,14 @@ class CCombatActionBase : public CCreatureActionBase { public:   // retail sizeo
     unsigned char           _padb0[0x114 - 0xb0];
     virtual ~CCombatActionBase();                       // 0x0062E900
 };
+// The roar loop is file-local in retail (FableWin.pdb ??0CCreatureAction_KrakenRoarLoop@?A0xe2035276@@QAE@AAVCThingCreatureBase@@J@Z,
+// anonymous namespace), as the landed constructor row 0x00925920 defines it (link-first B2: the old global spelling was defined by no row).
+namespace {
 struct CCreatureAction_KrakenRoarLoop : CCombatActionBase {   // vtable 0x01291494
     long LoopNum;                               // +0x114 (PDB +0x12c)
     CCreatureAction_KrakenRoarLoop(CThingCreatureBase& creature, long loopNum);   // 0x00925920
 };
+}
 struct CCreatureAction_KrakenRoarInto : CCombatActionBase {   // vtable 0x0129133C
     virtual void FinishAction();
 };

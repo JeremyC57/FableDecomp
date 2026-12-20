@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	00925920	split_fixable	->	agree_pdb	1	??0CCreatureAction_KrakenRoarLoop@?A0xfaca95fc@@QAE@AAVCThingCreatureBase@@J@Z
+MOVE	00961ab0	split_fixable	->	agree_pdb	1	?GetPredictedTargetPosForThing@?A0xf6339b43@@YI?AVC3DVector@@ABVCThing@@0@Z
+MOVE	00961b90	split_fixable	->	agree_pdb	1	?IsThingInRangeOfPound@?A0x987699b0@@YI_NABVCThing@@0@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

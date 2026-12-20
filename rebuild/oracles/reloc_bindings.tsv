@@ -3249,7 +3249,6 @@ __imp__DeleteCriticalSection@4	0143fde4	00a3b380
 ??_7CCreatureAction_WaspQueenLashOutAttack@@6B@	0129504c	0095ccd0
 ?g_dbgtable@@3PAUElem40@@A	013bb768	0095ede0
 ?IsOnFinalPhase@CTCBoss@@QAE_NXZ	007aede0	00961550
-?IsThingInRangeOfPound@@YI_NPAUCThing@@0@Z	00961b90	00961c50
 ??_7CCreatureAction_IceTrollIcicleAttack@@6B@	012960c4	00962920
 ?IsStillRunnable@CAIStateGroup_VersusEnemyBase@@MAE_NXZ	00962af0	009635c0
 ?IsModeActive@CTCCreatureModeManager@@QBE_NJ@Z	00811340	00963810
@@ -13080,7 +13079,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetPPlayerManager@CAIStateGroup_BanditKingCharge@@QAEPAVCPlayerManager@@XZ	008fcf90	009612f0
 ?GetPPlayerManager@CAIStateGroup_BanditKingThrowWeapons@@QAEPAVCPlayerManager@@XZ	008fcf90	00961550
 ??0CIntelligentPointerConstThing@@QAE@PAVCThing@@@Z	004a96f0	00961e80
-?GetPredictedTargetPosForThing@@YI?AVC3DVector@@PAVCThing@@0@Z	00961ab0	00961e80
 ??RCThingFilter_HasFreeActionPoint@@QBE_NABVCThing@@@Z	006a8b40	009650c0
 ?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	00965210
 ?FindPStealableItemOutsideTargetPointRange@CAIStateGroup_RecoverStealableItem@@ABEPAVCThing@@ABVC3DVector@@M@Z	00965210	00965320
@@ -23475,7 +23473,6 @@ __imp___strupr	0144002c	00c0c910
 ??RCMessageEventFilter_IsOfType@@QBE_NABVCMessageEvent@@@Z	006af1c0	0090e090
 ??R?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_IsNavLineOfSightToThing@@@@QBE_NABVCMessageEvent@@@Z	0090dfb0	0090e2e0
 ??RCThingFilter_IsValidGossipee@@QBE_NABVCThingAICreature@@@Z	0090c900	0090e2e0
-??0CCreatureAction_KrakenRoarLoop@@QAE@AAVCThingCreatureBase@@J@Z	00925920	00924b40
 ??$FindMostRecentMessage@U?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABU?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@Z	008d46d0	0097d360
 ?WriteBinary@CParticleSystem@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z	00af4240	00aedaf0
 ?Initialise@CPSCSplineBase@NParticleEngine@@UAE_NPAVCIEngine@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z	00b215a0	00b094b0
@@ -43449,7 +43446,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?IsSpaceInvader@CAIStateGroup_MinionFindPersonalSpace@@ABE_NABVCThingCreatureBase@@@Z	0092e890	0092ea90
 ?IsTargetInLineOfSight@CAIStateGroup_NymphAttack@@AAE_NPAVCThingCreatureBase@@@Z	0091c220	0091c6a0
 ?IsThingCarryingMeleeWeapon@@YI_NPAVCThing@@@Z	006a15a0	008d75d0
-?IsThingInRangeOfPound@@YI_NPAVCThing@@0@Z	00961b90	00961e80
 ?Less@CCharString@@QAE_NPAV1@@Z	00429950	009d2ba0
 ?ListBoxDataHelper@@YIKKKK@Z	00405ba0	0066ece6
 ?Load@CObjectTypeCollectionPalette@CLocalDetailCacheMap@@QAEXAAVCDataInputStream@@@Z	00bdedd0	00bdf010

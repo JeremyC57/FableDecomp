@@ -1,0 +1,4 @@
+??0CCreatureAction_KrakenRoarLoop@@QAE@AAVCThingCreatureBase@@J@Z	00925920
+?GetPredictedTargetPosForThing@@YI?AVC3DVector@@PAVCThing@@0@Z	00961ab0
+?IsThingInRangeOfPound@@YI_NPAUCThing@@0@Z	00961b90
+?IsThingInRangeOfPound@@YI_NPAVCThing@@0@Z	00961b90
