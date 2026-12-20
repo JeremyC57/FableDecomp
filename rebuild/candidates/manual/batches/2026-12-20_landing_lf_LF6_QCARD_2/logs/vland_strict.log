@@ -1,0 +1,5 @@
+addr       parity           behav  name
+007022a0   MATCH            PASS   IsExclusive
+
+WINS: 1
+  007022a0 MATCH CTCQuestCard::?IsExclusive@CTCQuestCard@@QBE_NXZ

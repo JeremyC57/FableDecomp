@@ -46268,3 +46268,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?RemoveI@CBaseList@@IAEPAXPAU__POSITION@@@Z	00cb13f0	00cb1900
 ?DeleteData@?$CCountedPointer@$$CBVCIPhysicsFacesSegmentBase@@@@SIXPAX@Z	00a6dd80	00a6dd80
 ?DeleteData@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@SIXPAX@Z	00b231e0	00b231e0
+?IsExclusive@CTCQuestCard@@QBE_NXZ	007022a0	007022a0

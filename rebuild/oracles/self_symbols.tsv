@@ -8930,7 +8930,7 @@ address	symbol	status	leaf_given
 00701e40	?TransferBinaryOut@CPODVector_00701e40@@QBEXPAVCDataOutputStream@@@Z	RELOCATION_MATCH	TransferBinaryOut
 00701fc0	??$find@W4EOpinionAttitudeType@@@?$_Rb_tree@W4EOpinionAttitudeType@@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@U?$less@W4EOpinionAttitudeType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@U?$_Const_traits@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@2@@1@ABW4EOpinionAttitudeType@@@Z	MATCH	??$find@W4EOpinionAttitudeType@@@?$_Rb_tree@W4EOpinionAttitudeType@@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@U?$less@W4EOpinionAttitudeType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@U?$_Const_traits@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@2@@1@ABW4EOpinionAttitudeType@@@Z
 007020d0	?TransferBinaryIn@COpinionSet@@QAEXAAVCMemoryDataInputStream@@@Z	RELOCATION_MATCH	TransferBinaryIn@COpinionSet
-007022a0	?IsCore_2@@YI_NPAUQCard@@@Z	MATCH	IsCore
+007022a0	?IsExclusive@CTCQuestCard@@QBE_NXZ	MATCH	?IsExclusive@CTCQuestCard@@QBE_NXZ
 007022e0	?IsVignette@CTCQuestCard@@QBE_NXZ	MATCH	?IsVignette@CTCQuestCard@@QBE_NXZ
 007022f0	?IsRouteToAppearOnMinimap@CTCQuestCard@@QBE_NXZ	MATCH	IsRouteToAppearOnMinimap
 00702310	?GetQuestName@CTCQuestCard@@QBE?AVCWideString@@XZ	RELOCATION_MATCH	GetQuestName

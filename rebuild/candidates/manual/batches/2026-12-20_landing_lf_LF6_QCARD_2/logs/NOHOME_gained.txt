@@ -1,0 +1,1 @@
+007022a0	??C?$CDefPointer@$$CBVCQuestCardDef@@@@QBEPBVCQuestCardDef@@XZ	listed: unbooked, unreached

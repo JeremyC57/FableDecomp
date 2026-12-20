@@ -84,6 +84,11 @@ public:
     // FableWin 0x01C54420 and the native +0x14 comparison at 0x004B1F43.
     bool IsFeat() const { return FeatIndex > -1; }
 #endif
+#ifdef FABLE_RETAIL_CTCQUESTCARD_ISEXCLUSIVE
+    // Nested opt-in (kit LF6_QCARD_2, row 0x007022A0): Ego_r.pdb 0x00723DC0 / FableWin.pdb 0x02554800 ?IsExclusive@CTCQuestCard@@QBE_NXZ,
+    // out of line (Ego_r order IsCore < IsExclusive < IsOptional < IsVignette). Declaration only.
+    bool IsExclusive() const;                                            // 0x007022A0
+#endif
     bool IsOptional() const;                                             // 0x007022C0
 #ifdef FABLE_RETAIL_CTCQUESTCARD_ISVIGNETTE
     // Nested opt-in (bwf1, CreateMapMarkers body in the 0x0060EEB0 TU): Ego_r.pdb / FableWin.pdb ?IsVignette@CTCQuestCard@@QBE_NXZ, out of line.
