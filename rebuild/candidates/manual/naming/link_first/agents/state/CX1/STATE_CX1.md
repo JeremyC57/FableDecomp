@@ -933,3 +933,115 @@ Trial: 0x00C098C0 as `template PKCTRKeyedList<CListItem, unsigned long, &CListIt
   tools/cc.sh (quick VC7.1 compile against proot_sv), tools/hdrkit_files.sh / hdrkit_files2.sh (header-only kit FILES + patch),
   tools/gate_b.sh (gate in a second worktree; only with main's grant), jenv.sh (env + cd). proot_sv = tip + draft header opt-ins
   (CSalPlatform.h / CSalOpenAL.h as landed, CCodaSource.h draft FABLE_RETAIL_CCODASOURCE_SETNOTPLAYING for CODASNP).
+
+## CX1k (Opus, eleventh producer) took over 2026-12-20 ~20:00
+- CX1_CODASALVT_1 rebuilt at 865693f0c3 (23 rows in FILES.tsv, all `replace`): 21 by respell_batch + 0x00C4D440 / 0x00C4D4B0 staged by the new
+  HANDOWN step (ruling "DATA_ADDEND rows in the build step"): kits/CX1_CODASALVT_1/HANDOWN.in -> tools/handown.py (called from mk_cx1.sh, also
+  copies DATA_ADDEND.tsv into OUT): FILES replace line, OWNERS, SELF_SYMBOLS, RENAMED, LEAFEQ (callee pair only; data pairs are NOT map lines),
+  RENAME notes, LEFT lines of the address dropped. Table deletes (?UpdateSlot@CRenderLayerWin32 00c4d240, three g_slot* data lines) + the
+  ?AllocateHw3DVoice add are in TABLE_ADD.tsv; RESIDUAL_OK.add answers the tests' text hits. Hand leafeq --data-addend PASS on both.
+- New tools: tools/predmoves.py OUT (gate steps 1-3 applied in $W, tracker before/after, verdict vs EXPECTED_MOVES; writes OUT.predmoves.tsv;
+  run after every build and copy it over EXPECTED_MOVES: build_only's prediction misses funclet agree_std moves and vanishing data addresses),
+  tools/vtpre.sh OUT (gate step 6 ahead of the gate: vtgate2 on every row/owner object; feeds VT_ACCEPT + logs/vt_<a>.expected).
+  finish_cx1.py: old spelling from the RENAME self line; META 'reservation' text; notes one paragraph each.
+- SALVT spec now carries VT_ACCEPT.tsv + logs/vt_*.expected (12 owners, no RTTI), EXPECTED_MOVES.predicted (35 moves), META evidence/basis/
+  renamed/cleared_n/link/reservation + README sections main asked for. RESERVED_HIT 42 = 0x00C3E320..370 in plan5 parked D6 (ruled rows; README says so).
+- Stray empty dir /CX1_CODASALVT_1.vt (two empty files) created by a vtpre call without env; rm was blocked by a safety check: left for main/owner.
+- Waiting: main's FINAL_OK for the B_RTREEDTOR_15 census delta, then clean wt_cx1, hpcheck + curbind closure at the gate HEAD, `bash tools/regate.sh CX1_CODASALVT_1`.
+- Main rulings on CODASNP_1 (20:4x): (a) 0x00C43530 joins as row 8, ?CanPlayRemote@CCodaSource@@AAE_NXZ (SDK nodup 61 bytes = retail's
+  out-of-line home), same unit as 0x00C43D30 (00c43d30's text defines CanPlayRemote then CanPlayBuffer; /O2 expands it; 00c43530 = Option S
+  include row). (i) SetBuffer + QueueBuffer bind ?Use@CSalBuffer@@QAEHXZ at 0x00C3C750 (net 0); the 0x00C3C750 Use port is the NEXT kit after
+  SNP_1, then CODAREL_1. 0x0143BB5C alias spellings retire through DATA_ADDEND (SDK symbol + ?CODA binding).
+- CX1_CODASNPHDR_1 assembled (codex_review/kits/CX1_CODASNPHDR_1; CCodaSource.h SETNOTPLAYING opt-in + CSalBuffer.h CSALBUFFERBASE_ISREMOTE;
+  kitwork BASE 963fea16ee); gate after FINAL_OK (wt_cx1, gd_gate; scrub log -> logs/land_check.log; fix GATE_BASE in README).
+- CX1_CODASNP_1 spec (kits/CX1_CODASNP_1): src 8 (all reloc-only on proot_sv), KIT 4 self lines, HAND.in 6, HANDOWN.in 12 (00c436c0,
+  00c43e20, 00c43ec0: data addend rows), DATA_ADDEND 2, TABLE_ADD 10, RESIDUAL_OK.add 6, LEFT_ADD 3 (00c35990, 00c35d50, 00c44170),
+  DESCRIPTIVE_ADD 4 (00c43530 replace), OPTION_S.in, META (evidence/basis; notes still to write), hdr.patch (= HDR kit patch; DELETE it before
+  the real build once HDR has landed). Probe build started 20:5x (kits/codasnp_b1.out).
+- handown.py now: census self from _work/head_pairs.json, binder-only rows (old == new self) write no SELF/RENAMED line, data pairs only where
+  the HEAD text names them, TABLE_DROP.in (symbol target) removes respell_batch table lines.
+- GOTCHA: proot_sv/rebuild/src is a SYMLINK into wt_cx1 (copying a probe source there dirties wt_cx1). Use a separate probe dir.
+- Main (21:0x): after CODAREL_1, cheap group-1: 0x00720130 / 0x0079F070 / 0x00566BA0 (CX1-owned) = lone 51-byte _Rb_tree<..>::clear bodies
+  over proven _M_erase 0x0071F8F0 (after LF17_RTREECALLEE_3 lands) / 0x0079EEC0 / 0x00566110; stand-in ?CTCCarryable_OnKill, made-up
+  ?Detach_<callee>@CTCCarryable table lines; B_RTREECLEAR_2 form, one-source:callee-tree descriptive line, no pair order needed (batch-3).
+- CODASNP probe build: --headers hard stop (expected: HANDOWN rows fail in respell_batch, so hdr.patch can't ride along) -> build only after
+  CX1_CODASNPHDR_1 has landed; hdr.patch removed from the spec.
+- CX1_RTREECLEAR_1 draft started (p9_cx1/w/rtc/0079f070.cpp, 00566ba0.cpp: explicit `template void std::_Rb_tree<..>::clear();` on
+  fable_map.h with FABLE_RETAIL_STLP_MAP, B_RTREECLEAR_2 form). Both VC7.1 compiles ran >5 min at 99% CPU and were killed (census delta
+  load, or a compiler loop on this form?) -> retry when the machine is quiet; callers checked by xrefs: each is the only clear body over its callee.
+- RTREECLEAR_1 spec drafted (kits/CX1_RTREECLEAR_1: src 2 reloc-only, KIT 2, HAND 2, DESCRIPTIVE_ADD 2; META to write). GOTCHA: tools/cc.sh has no CRT include path (STL headers fail / hang): probe STL rows with $W's lane cc.py (FABLE_ROOT=$W).
+- CX1_CODAUSE_1 (next after SNP_1, main ruling): src/00c3c750.cpp reloc-only on proot_sv (opt-in CSalOpenALBuffer.h FABLE_RETAIL_CSALOPENALBUFFER_ISCREATED_INLINE drafted in proot_sv + w/CSalOpenALBuffer.h.draft; CSalPlatform USE_PORT30 IsHwCreated already landed). Binds ?Create@CSalOpenALBuffer at 0x00C4DC40 (swap of the unresolved ?Create@CDeviceBuffer_00c3c750; 0x00C4DC40 is a 285-byte SDK fork, 96 diff lines: own port later). Spec not written.
+- CODASNPHDR_1 now also carries CSalOpenALBuffer.h ISCREATED_INLINE (CODAUSE_1) and CCodaEAX.h FABLE_RETAIL_CCODAEAX_SOURCE_FRIEND (CODAREL_1): 4 headers. CODAREL_1 draft w/snp/00c44170.cpp (CCodaSource::Release on the header; reloc-only on proot_sv; HANDOWN row: CODA+4 and CODA+0x18 (GetEAX, was gRegistrationContext alias 0x0143BB70) data addends; gErrorState? none here). Kit spec not written.
+- 21:3x SALVT regate (after FINAL_OK 1fe1e5c776; closure + hpcheck clean at 3c111abf10) STOPPED step 4 34/35: funclet 012151c0.
+  Cause: grader block selection. The 00c3f380 object holds two EH blocks (~CSalContext's inline copy $L759..763 first, ~CSalPlatform's
+  0x12 block second). verify_and_land.funclet_extractor takes the first masked match, i.e. $L759 (jmp ??1CCodaObjectBase), and reloc
+  identity then fails against retail 0x00C3E2A0. Proof: tools/fxsel.py (run from $W). The second block is exactly retail.
+  Ruling asked from main: (a) a tool fix preferring __ehhandler$<parent self> / reloc-identity among matches, or (b) a decl-only
+  ~CSalContext opt-in (needs a header precursor). No false table line. Waiting.
+- 21:43 CX1_CODASNPHDR_1 GATES_PASS b8e6951634 (4b 160 includers 0 differ), log scrubbed, README fixed, reported. Next after it lands:
+  bg.sh CX1_CODASNP_1, predmoves, vtpre (env sourced), hpcheck, closure, gate.
+- Main ruling 012151c0: (a). Main is making the tools fix (prefer the $L block whose __ehhandler$ names the parent self). Re-gate SALVT
+  when main posts that the tools commit is pushed (`bash tools/regate.sh CX1_CODASALVT_1`). SALVT META gained a funclet note naming the
+  second source: retail rows 0x012150C0..E9 (parent 0x00C3E2A0) hold the 0x3e block, first jmp 0x00C3C830; all 5 RELOCATION_MATCH PASS
+  in the gate (DIFFER at HEAD). Backup META.json.bak_funclet.
+- CODASNPHDR_1 shipped and queued (main). Build CODASNP_1 once main says it landed (landq.log).
+- CODAUSE_1 META written. CODAREL_1 spec written: src/00c44170.cpp (header comment), KIT 1, HANDOWN.in 2 (callees SetNotPlaying 00c436c0,
+  ReleaseVoice 00c4d070), DATA_ADDEND 2 (gResourceManager, gRegistrationContext -> CODA), TABLE_ADD 4 deletes, DESCRIPTIVE_ADD 1, META.
+  The SDK relocates CODA at +0xC/+0x20 (fork +4/+0x18). Build after SNP_1 and USE_1 land; check RESIDUAL hits (the 00c43ec0 test names
+  gRegistrationContext / CResourceManager::Release at the tip, before SNP).
+- CODASNPHDR_1 landed 0bf9b0aeba. CODASNP_1 built at 0bf9b0aeba (build_only): 8 rows replace. predmoves (fixed: now applies DESCRIPTIVE
+  replace / delete; backup predmoves.py.bak_cx1k2) gives 3 moves: 00c3c5d0 / 00c3c5f0 split_unknown->agree_descriptive, 00c43d30
+  agree_unverified->agree_descriptive (copied to EXPECTED_MOVES + spec EXPECTED_MOVES.predicted). vtpre: no vtable rows, VT_ACCEPT empty.
+  curbind closure + hpcheck clean at 0bf9b0aeba. META link: -2 code, -1 data alias (gErrorState), +0; cleared_n 2. Gate running 21:57
+  (kits/codasnp_g1.out).
+- RTREECLEAR_1 META written (2 rows; 00720130 waits for LF17_RTREECALLEE_3).
+- 22:00 CODASNP_1 gate stopped 7d (R-B2-1 guard: HEAD reloc_audit has no line for 00c436c0 / 00c43e20); main fixed (1f27558ec3: census
+  reading of HEAD's file). Regate CODASNP_1 after SALVT (main's ship order: SALVT first).
+- 22:07 SALVT regate on ff0cbbac5e (funclet fix): steps 4..7d PASS; step 8 crashed (land_check tracker snippet KeyError on moves to '-',
+  0139c98c / 9a4 / a10; moves 35 = expected 35). Reported to main as a tool bug; regate after its fix.
+- Kit land_check.sh in OUT is a 2-line wrapper to the tree's copy: no refresh needed.
+- 22:14 CX1_CODASALVT_1 GATES_PASS at 095395c622 (23 rows, 35 moves, -13 code / -4 data), reported. CODASNP_1 regate started 22:15.
+- 22:18 CX1_CODASNP_1 GATES_PASS at c9d3049ec7 (8 rows, 3 moves, -2 code / -1 data), reported; shipped, queued after SALVT.
+- TOOL (main-approved): tools/predmoves.py applies DESCRIPTIVE replace / delete lines as gate step 3 does (without it a `replace`
+  descriptive row predicts a false agree_descriptive -> agree_unverified move). Use predmoves for every kit's EXPECTED_MOVES.
+- Next: when main sends SNP_1's landing commit, build CODAUSE_1 (build_only), predmoves, vtpre, curbind+hpcheck, META link, regate;
+  then CODAREL_1 (same flow; HANDOWN). Then RTREECLEAR_1.
+- 22:2x SALVT landed acc71aea68 (pruned its 23 rows from p7_inflight/CX1.txt; backup w/CX1.txt.bak).
+- 22:31 CX1_RTREECLEAR_1 GATES_PASS at 8943a6176a (3 rows: 0079f070, 00566ba0, 00720130 added after LF17_RTREECALLEE_3 landed; 4 moves;
+  -3 code), reported. SNP_1 landed d1bddab846 -> building CODAUSE_1 then CODAREL_1.
+- 22:41 CX1_CODAUSE_1 GATES_PASS at bab796b469 (1 row 00c3c750, 1 move, -2 code / -1 data), reported, shipped.
+- 22:49 CX1_CODAREL_1 GATES_PASS at d6f3f5714d (built bab796b469; 1 HANDOWN row 00c44170, 3 moves, -3 code / -2 data), reported.
+  build_only prints EMPTY_KIT when respell_batch proves 0 rows even though handown staged the row: the OUT is complete; run predmoves,
+  append RESIDUAL_OK.add to OUT/RESIDUAL_OK.tsv by hand if mk_cx1 did not, then regate (finish runs there).
+- Ordered list done (SALVT, SNPHDR, SNP, USE, REL + RTREECLEAR). 0x007ADD50 held. Waiting on main: continue or pause (owner instruction).
+
+## RESUME POINT (CX1k paused, 2026-12-20 ~22:55, owner instruction via main)
+- Queued for landing (all GATES_PASS, shipped by main): CX1_RTREECLEAR_1 (8943a6176a; 3 rows 0079f070 / 00566ba0 / 00720130),
+  CX1_CODAUSE_1 (bab796b469; 0x00C3C750), CX1_CODAREL_1 (d6f3f5714d; 0x00C44170). p7_inflight/CX1.txt holds exactly these 5
+  addresses; prune each kit's rows when main posts its landing commit. Landed this session: CODASNPHDR_1 0bf9b0aeba, CODASALVT_1
+  acc71aea68, CODASNP_1 d1bddab846.
+- Held: 0x007ADD50 (RunCutsceneMacro /Os follow-up; LF15_RTREEDTOR_5 dependency, unchanged).
+- Follow-ups (not started):
+  * 0x00C4DC40 own port: CSalOpenALBuffer::Create (SDK ?Create@CSalOpenALBuffer@@QAEHABU_CBUFFERDESC@@@Z; 285-byte native fork,
+    ~96 diff lines vs SDK). HEAD self ?Create@CAudioBuffer@@QAEJPBUSAudioBufferDesc@@@Z; binders 00c3c6b0 (?Create@CAudioBuffer..),
+    00c3c750 (?Create@CSalOpenALBuffer, after CODAUSE_1), 00c4e1b0 (?Create@CAudioSoundBuffer@@QAEJPBUSWaveData@@@Z). Exact-binder
+    rule: 00c3c6b0 binds the exact HEAD spelling, so it must join the kit.
+  * CODASNP_1 LEFT binders of SetBuffer 0x00C43E20: 0x00C35990 (?SetSource@CAudioObject@@QAE_NPAUCAudioSource@@@Z, API wrapper
+    ?AudioObject_SetSource@@YGHPAUCAudioObject@@PAUCAudioSource@@@Z) and 0x00C35D50 (?SetTarget@CMarkedBufferOwner_00c43810..., self
+    ?Uninitialise@@YGXPAUCMarkedBufferOwner_00c43810@@@Z, tail-jump). Both are GameCODA API wrappers (CODAApi exports, e.g.
+    CODA_SetSourceBuffer-style); port each onto CCodaSource with SDK export names (check CODAApi.lib for the C wrapper symbols).
+  * 0x0143BB70: after CODAREL_1 it is agree_unverified (one remaining spelling); look at what still binds it (CODA+0x18 alias).
+  * Other CAudioObject-model binders left by earlier kits: 0x00C43B30 / 0x00C449C0 (CVoiceManager spellings, CODAALLOC LEFT (b)).
+- Remaining CX1_owned (p7_inflight/CX1_owned.txt, 953 lines, leave the file alone): the open-list surveys are w/open_nonlib.tsv
+  (238) / w/open_f.tsv (237): ~150 std stand-in families (need a plan to main before any large family), ~45 no-proposal collisions,
+  rest pdb / one-pdb / sdk. Notes above: _Forward CGenericList dtors need EH-parent ports; libpk notes at lines ~430-500.
+- Tools (this session): tools/handown.py (HANDOWN.in replace owners with DATA_ADDEND), mk_cx1.sh hook (backup mk_cx1.sh.bak_cx1k),
+  tools/predmoves.py (OUT -> OUT.predmoves.tsv; now applies DESCRIPTIVE replace / delete as gate step 3; main-approved; backup
+  predmoves.py.bak_cx1k2), tools/vtpre.sh (gate step 6 preview; ONLY with env.sh sourced), tools/relpair.py, tools/fxsel.py
+  (funclet block selection probe, run from $W). Flow per kit: build_only.sh -> predmoves (copy to EXPECTED_MOVES + spec
+  EXPECTED_MOVES.predicted) -> vtpre -> curbind closure + hpcheck (rows + binders; MISS => ask main for census) -> META link/cleared_n
+  -> regate.sh. Report base = the log's GATED_AT (BASE auto-moves), not the build HEAD.
+- Main tools fixes this session: ff0cbbac5e (funclet row graded on its parent's own $L block), 1f27558ec3 (R-B2-1 HEAD grade from the
+  census when reloc_audit lacks the row), 095395c622 (step-8 print with moves to '-').
+- Stray dir /CX1_CODASALVT_1.vt at filesystem root (vtpre without env): left for the user; do not remove.
+- No CX1 process running at pause.
