@@ -1,0 +1,4 @@
+old	new	address	note
+??0CCreatureAction_KrakenRoarLoop@@QAE@AAVCThingCreatureBase@@J@Z	??0CCreatureAction_KrakenRoarLoop@?A0xe2035276@@QAE@AAVCThingCreatureBase@@J@Z	00924b40	the call / reference to 0x00925920 (respell_batch)
+?GetPredictedTargetPosForThing@@YI?AVC3DVector@@PAVCThing@@0@Z	?GetPredictedTargetPosForThing@?A0x9e6dcc01@@YI?AVC3DVector@@ABVCThing@@0@Z	00961e80	the call / reference to 0x00961AB0 (respell_batch)
+?IsThingInRangeOfPound@@YI_NPAVCThing@@0@Z	?IsThingInRangeOfPound@?A0x9e6dcc01@@YI_NABVCThing@@0@Z	00961e80	the call / reference to 0x00961B90 (respell_batch)
