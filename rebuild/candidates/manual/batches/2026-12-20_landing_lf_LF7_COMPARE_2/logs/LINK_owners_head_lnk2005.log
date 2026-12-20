@@ -1,0 +1,1 @@
+008d29c0.obj : error LNK2005: "long __fastcall Compare_00411570(char const *,char const *)" (?Compare_00411570@@YIJPBD0@Z) already defined in 008d04e0.obj

@@ -19,47 +19,14 @@
 #include <string.h>
 #include "engine/CWorld.h"
 
-#pragma pack(push, 1)
-template <class T> class CBasicString { public:                               // CBasicString<char>, 13 bytes
-    char*         PData;                                // +0x00
-    unsigned long StringLength;                         // +0x04
-    unsigned long DataLength : 31;                      // +0x08
-    bool          UseFastExtend : 1;                    // +0x0c
-    bool operator==(const char* text) const;            // 0x004115A0
-};
-class CCharStringData { public:                                // 17 bytes
-    CBasicString<char> Data;                              // +0x00
-    long             NoRefs;                            // +0x0d
-};
-#pragma pack(pop)
-#pragma auto_inline(off)
-long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570 (the landed body)
-{
-    for (;;) {
-        char ca = *a;
-        if (ca == 0 && *b == 0)
-            return 0;
-        char cb = *b;
-        if (ca < cb)
-            return -1;
-        if (ca > cb)
-            return 1;
-        ++a;
-        ++b;
-    }
-}
-#pragma auto_inline(on)
-class CCharString { public:
-    CCharStringData* PStringData;
-    FABLE_FORCEINLINE bool operator==(const CCharString& other) const
-    {
-        if (PStringData == other.PStringData)
-            return true;
-        if (PStringData && other.PStringData && PStringData->Data.StringLength == other.PStringData->Data.StringLength)
-            return Compare_00411570(PStringData->Data.PData, other.PStringData->Data.PData) ? false : true;
-        return false;
-    }
-};
+// LF7 (link-first, Compare_00411570 family): the local CBasicString / CCharStringData / CCharString model and the made-up
+//   same-TU strong stand-in `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h (FABLE_RETAIL_CCHARSTRING + the guarded body opt-in FABLE_RETAIL_CBASICSTRING_COMPARE_BODY, the 0x00D21B40 form). The
+//   CCharString comparison calls ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home); the body stays visible (VC7.1 knows the call writes no memory) as a pick-any copy identical to the home.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQ
+#include "fable_string.h"
 
 #include "engine/CCountedPointer.h"
 // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
@@ -125,10 +92,7 @@ bool CGameScriptThing::MsgIsKilledBy(const CCharString& killer) const
     CMessageEvent* message = messages->FindMostRecentMessage(
         CMessageEventFilter_IsOfType(9) && CMessageEventFilter_IsTargettedAtThing(ThingUID));
     if (message) {
-        if (killer.PStringData == 0) {
-            if (strcmp("", "") == 0)
-                goto killed;
-        } else if (killer.PStringData->Data == "")
+        if (killer == "")      // fable_string.h's forceinline text operator== (FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ): the null / non-null arms in place
             goto killed;
         CThingRetail* thing = ((message->POriginator.GetPItem() != 0 && IsThingOfType<CThingRetail>((CThingRetail*)message->POriginator.GetPItem())) ? (CThingRetail*)message->POriginator.GetPItem() : 0);
         if (thing && !thing->Dead && killer == reinterpret_cast<const CThing*>(thing)->GetScriptThing().GetName())

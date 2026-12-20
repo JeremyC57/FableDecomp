@@ -20,46 +20,13 @@
 #include <string.h>
 
 class CBaseObject;
-#pragma pack(push, 1)
-template <class T> class CBasicString { public:                          // CBasicString<char>, 13 bytes
-    char*         PData;                           // +0x00
-    unsigned long StringLength;                    // +0x04
-    unsigned long DataLength : 31;                 // +0x08
-    bool          UseFastExtend : 1;               // +0x0c
-    bool operator==(const char* text) const;       // 0x004115A0
-};
-#pragma pack(pop)
-long __fastcall Compare_00411570(const char* a, const char* b);   // 0x00411570
-class CCharStringData { public:
-    CBasicString<char> Data;                         // +0x00 (text, length)
-};
-class CCharString {
-public:
-    CCharStringData* PStringData;                  // +0x00
-    FABLE_FORCEINLINE bool operator==(const char* text) const
-    {
-        if (PStringData == 0) {
-            if (strcmp(text, "") == 0)
-                return true;
-            return false;
-        }
-        return PStringData->Data == text;
-    }
-    FABLE_FORCEINLINE bool SameText(const CCharString& other) const
-    {
-        if (PStringData->Data.StringLength != other.PStringData->Data.StringLength)
-            return false;
-        return Compare_00411570(PStringData->Data.PData, other.PStringData->Data.PData) == 0;
-    }
-    FABLE_FORCEINLINE bool operator==(const CCharString& other) const
-    {
-        if (PStringData == other.PStringData)
-            return true;
-        if (PStringData && other.PStringData)
-            return SameText(other);
-        return false;
-    }
-};
+// LF7 (link-first, Compare_00411570 family): the local CBasicString / CCharStringData / CCharString model and the made-up
+//   declaration `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h (FABLE_RETAIL_CCHARSTRING). The
+//   CCharString comparison calls ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQ
+#include "fable_string.h"
 
 struct CTCBase_Retail;
 class CTCBase;
