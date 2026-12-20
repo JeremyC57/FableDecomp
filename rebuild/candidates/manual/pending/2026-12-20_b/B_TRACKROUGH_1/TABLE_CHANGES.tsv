@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	??_7CIntelligentPointerTrackNode@@6B@	0125a894	0093cc60	respell_batch B_TRACKROUGH_1: every binder of this spelling is respelt (0093cc60)
+delete	?GetPBestThingInRoughArea@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_HasTrackName@@ABVCThingCompare_Nearest@@PAPAVCThingTrackNode@@@Z	0093cdb0	0093cc60	respell_batch B_TRACKROUGH_1: every binder of this spelling is respelt (0093cc60)
+add	??$GetPBestThingInRoughArea@VCThingFilter_HasTrackName@@VCThingCompare_Nearest@@VCThingTrackNode@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_HasTrackName@@ABVCThingCompare_Nearest@@PAPAVCThingTrackNode@@@Z	0093cdb0	0093cc60	respell_batch B_TRACKROUGH_1: the PDB spelling, bound by 0093cc60
