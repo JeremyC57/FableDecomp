@@ -1,8 +1,8 @@
 #!/bin/bash
 # landq3.sh (landq2 + work-dir cleanup) : landq.sh with per-line kit roots. Queue line: kit<TAB>subject<TAB>body[<TAB>kit_dir[<TAB>tag[<TAB>title]]]; missing
 # fields default to KIT_DIR / TAG / TITLE from the environment. Done kits go to $S/landq.done keyed by kit; stops at the first failure.
-S=/tmp/claude-0/s/998039617953/scratchpad; cd /home/user/FableDecomp
-export S CLAUDE_SESSION_URL=https://claude.ai/code/session_01BuaLu9xVTMM9F5GsEcYsw2
+S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; cd /home/user/FableDecomp
+export S CLAUDE_SESSION_URL=https://claude.ai/code/session_01QQZuPZz9HopDchJ6W4b1nu
 DKD=${KIT_DIR:-rebuild/candidates/manual/pending/2026-12-15_advisor_work}; DTAG=${TAG:-adv}; DTITLE="${TITLE:-advisor work, kit}"
 source $S/wine/env.sh >/dev/null 2>&1; touch $S/landq.txt $S/landq.done; rm -f $S/landq.stop
 F=tools/decomp_pipeline/linux_lane/lane_tools/coordinator/c32/land_followon.sh

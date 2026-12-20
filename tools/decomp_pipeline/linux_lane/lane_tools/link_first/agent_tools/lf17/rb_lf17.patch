@@ -1,0 +1,27 @@
+--- /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_p3/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py	2026-12-19 21:18:01.869166347 +0000
++++ /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/p9_lf17/tools/rb/respell_batch.py	2026-12-20 19:44:08.381600402 +0000
+@@ -77,7 +77,7 @@
+ coordinator/kit/land_check.sh plus tools/, for gating before tools02 is applied), README.md (skeleton). The worktree keeps the proven edits."""
+ import argparse, collections, csv, hashlib, json, os, re, shutil, subprocess, sys
+ HERE = os.path.dirname(os.path.abspath(__file__))
+-sys.path.insert(0, HERE)
++sys.path.insert(0, os.path.join(os.getcwd(), "tools/decomp_pipeline/linux_lane/lane_tools/naming_batch")); sys.path.append(os.path.join(os.getcwd(), "tools/decomp_pipeline/linux_lane/lane_tools/naming_batch"))  # LF17 private copy: the lane modules stay in the tree
+ import census_pairs as CP   # noqa: E402
+ 
+ ROOT = os.getcwd(); S = os.environ.get('S', ''); OUTDIR = ['']
+@@ -339,6 +339,15 @@
+     tgt_of = collections.defaultdict(set); wit = {}
+     for q in tab:
+         if len(q) > 2: tgt_of[q[0]].add(q[1]); wit[(q[0], q[1])] = q[2]
++    # LF17 private patch (RFTRAITS_1): a (symbol, target) binding whose every witness is a kit owner whose HAND line moves that symbol away from
++    # that target (old -> new at the same address) no longer counts for the second-target refusal: the kit itself deletes it.
++    mv = collections.defaultdict(set)
++    for ow, hl in hand.items():
++        for old_, new_, t_ in hl:
++            if re.fullmatch(r'[0-9a-f]{8}', t_ or '') and old_ != new_: mv[(old_, t_)].add(ow)
++    for (sy, t_), ows in mv.items():
++        ws = {q[2].lower() for q in tab if len(q) > 2 and q[0] == sy and q[1] == t_}
++        if ws and ws <= ows: tgt_of[sy].discard(t_); print('LF17 patch: %s @ %s witnessed only by kit HAND owners %s: dropped from tgt_of' % (sy[:60], t_, ','.join(sorted(ws))))
+     sys.path.insert(0, KT); sys.path.insert(0, CO)
+     import hdr_gate as HG
+     cat = HG.catalog()
