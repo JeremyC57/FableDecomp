@@ -1,0 +1,6 @@
+??0CMediaType@@QAE@ABUAM_MEDIA_TYPE@@PAJ@Z	00cb1d60
+?CopyMediaType@@YGJPAUAM_MEDIA_TYPE@@PBU1@@Z	00cb1bd0
+?CreateMediaType@@YGPAUAM_MEDIA_TYPE@@PBU1@@Z	00cb1f70
+?Set@CMediaType@@QAEJABU1@@Z	00cb1e50
+?SetMediaType@CEngineScreenEffectRenderer@@QAEJPAUCMediaType@@@Z	00cab990
+_ForwardTarget_00cb1e50	00cb1e50

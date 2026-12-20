@@ -1,6 +1,8 @@
 // CreateMediaType(const AM_MEDIA_TYPE* pSrc) -- DirectShow mtype.cpp: CoTaskMemAlloc a new AM_MEDIA_TYPE and CopyMediaType into it; NULL (block freed) on failure
 // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/mtype.cpp) ?CreateMediaType@@YGPAU_AMMediaType@@PBU1@@Z -- 49 bytes verified against Fable.exe 0x00CB1F70
-// Leaf: ?CreateMediaType@@
+// Leaf: ?CreateMediaType@@YGPAU_AMMediaType@@PBU1@@Z
+// Names (CX1 CX1_MTYPE_1): the struct tag is strmif.h's _AMMediaType, which VC7.1 mangles (the vendor-proof line above); the landed
+//   row spelled the tag AM_MEDIA_TYPE, a mangling retail never had.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CB1F70, 47 bytes. WINAPI (__stdcall, C++ linkage), `ret 4`.
 // Library: DirectShow base classes (strmbase mtype.cpp). The manifest label "ImmContext_Create" is descriptive.
 // Callees: ole32 CoTaskMemAlloc (IAT 0x01440638), CoTaskMemFree (IAT 0x01440630), CopyMediaType @ 0x00CB1BD0.
@@ -16,8 +18,8 @@ struct IUnknown_mt {
 
 struct GUID { unsigned long Data1; unsigned short Data2, Data3; unsigned char Data4[8]; };
 
-// AM_MEDIA_TYPE (strmif.h _AMMediaType), 0x48 bytes; named like the landed CMediaType rows 0x00CB19C0 / 0x00CB1E50.
-struct AM_MEDIA_TYPE {
+// AM_MEDIA_TYPE (strmif.h `typedef struct _AMMediaType {...} AM_MEDIA_TYPE`), 0x48 bytes.
+typedef struct _AMMediaType {   // strmif.h: VC7.1 mangles the tag _AMMediaType (every vendor-proof line spells it so)
     GUID           majortype;                       // +0x00
     GUID           subtype;                         // +0x10
     int            bFixedSizeSamples;               // +0x20
@@ -27,7 +29,7 @@ struct AM_MEDIA_TYPE {
     IUnknown_mt*   pUnk;                            // +0x3c
     unsigned long  cbFormat;                        // +0x40
     unsigned char* pbFormat;                        // +0x44
-};
+} AM_MEDIA_TYPE;
 
 long __stdcall CopyMediaType(AM_MEDIA_TYPE* pmtTarget, const AM_MEDIA_TYPE* pmtSource);   // 0x00CB1BD0
 

@@ -1,0 +1,88 @@
+[step 0] 09:41:56 +0s
+[step 0b] 09:42:06 +10s
+[step 0e] 09:42:08 +12s
+header snapshot: 7 staged sources / tests (0 new); HDR_AS_HEAD 4 rows
+[step 1] 09:42:08 +12s
+include_gate: 7 changed path(s), 2 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 14 file(s)
+placeholder_gate: 7 staged files, 0 new placeholder identifiers
+[step 1e] 09:42:13 +17s
+header policy: 7 staged sources / tests, 0 gained warnings, 5 notes (HDR_GATE.txt)
+[step 1b] 09:42:14 +18s
+catalog edits 0
+oracle edits 4
+rows: 0; owners: 7
+[step 2] 09:42:14 +18s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 09:42:15 +19s
+table lines 10 to apply; 0 adds already in the table
+{'delete': 4, 'add': 6} misses 0
+multi-target before 42 after 42 new []
+self_symbols lines added 1 replaced (in-place rows) 6
+descriptive lines added/replaced 1 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 994, now 993; widened or new 0
+respelt selves 7; descriptive lines left on an old spelling 0
+[step 3d] 09:42:16 +20s
+orphan check: 6 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15654 live self addresses added)
+orphan check: 6 symbols lose their last address
+orphan check: 208 landed candidate objects
+orphan check: symbol cache 208 hits, 0 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ??0CMediaType@@QAE@ABUAM_MEDIA_TYPE@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CopyMediaType@@YGJPAUAM_MEDIA_TYPE@@PBU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateMediaType@@YGPAUAM_MEDIA_TYPE@@PBU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Set@CMediaType@@QAEJABU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetMediaType@CEngineScreenEffectRenderer@@QAEJPAUCMediaType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_00cb1e50: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 09:42:34 +38s
+# residual binders: 0
+[step 4] 09:42:43 +47s
+regrade 9 / 9 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 09:42:51 +55s
+[step 4w] 09:42:51 +55s
+datum witnesses: none
+[step 4p] 09:42:51 +55s
+einit proc anchors: none; einit thunks: none
+[step 5] 09:42:51 +55s
+00ca8370 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 2)
+00cac4a0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 2)
+00cb1bd0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00cb1d60 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00cb1e50 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00cb1f70 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00cb2020 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 1 NOADDR 9 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 1 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 09:43:02 +66s
+vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 09:43:02 +66s
+new-self definers (N4_TOOLS3): 1 landed objects outside the kit define 1 of the 7 new selves (orphan cache census)
+strong-definition pre-check: 7 row objects, 1 self hits compiled, 0 clashes, 1 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 7 new selves (0 homes define no copy, 0 anonymous-namespace), 46 candidate objects read (4 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 09:43:43 +107s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 09:43:43 +107s
+rename equality 00ca8370: OBJEQ_RENAME PASS (3 map lines, 10 sections, 16 symbols)
+rename equality 00cb1bd0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 2 symbols)
+rename equality 00cb1d60: OBJEQ_RENAME PASS (2 map lines, 2 sections, 2 symbols)
+rename equality 00cb1f70: OBJEQ_RENAME PASS (2 map lines, 2 sections, 4 symbols)
+rename equality 00cb2020: OBJEQ_RENAME PASS (2 map lines, 2 sections, 2 symbols)
+[step 7d] 09:43:45 +109s
+leaf equality 00cac4a0: LEAFEQ PASS (194 bytes, 10 relocations, map 5 lines)
+leaf equality 00cb1e50: LEAFEQ PASS (91 bytes, 2 relocations, map 2 lines)
+[step 7b] 09:43:46 +110s
+owner link: 7 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 09:43:47 +111s
+moves 11 expected 11
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 09:43:56 +120s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 09:43:56 +120s
+[step end] 09:43:56 +120s
+steps (s): 0=10 0b=2 0e=0 1=5 1e=1 1b=0 2=1 3=1 3d=18 3b=9 4=8 4b=0 4w=0 4p=0 5=11 6=0 6b=41 7=0 7c=2 7d=1 7b=1 8=9 9=0 10=0 total=120
+KIT_CX1_MTYPE_1_GATES_PASS

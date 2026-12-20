@@ -1,0 +1,24 @@
+addr       parity           behav  name
+00ca8370   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+00ca8370   WARN SHARED_HEADER_AVAILABLE CMediaType (engine/CMediaType.h)
+00ca8370   WARN SHARED_HEADER_AVAILABLE CDynamicOutputPin (engine/CDynamicOutputPin.h)
+00ca8370   WARN VENDOR_PROOF_MISMATCH tree dxsdk/dxsdk-sum2004 of strmbase-dxsdk-sum2004 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00ca8370   RELOCATION_MATCH PASS   ConnectionMediaType
+00cac4a0   WARN VENDOR_PROOF_MISMATCH tree dxsdk/dxsdk-sum2004 of strmbase-dxsdk-sum2004 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00cac4a0   RELOCATION_MATCH PASS   ChangeOutputFormat
+00cb1d60   WARN SHARED_HEADER_AVAILABLE CMediaType (engine/CMediaType.h)
+00cb1d60   WARN VENDOR_PROOF_MISMATCH tree dxsdk/dxsdk-sum2004 of strmbase-dxsdk-sum2004 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00cb1d60   RELOCATION_MATCH PASS   CMediaType
+00cb1e50   WARN SHARED_HEADER_AVAILABLE CMediaType (engine/CMediaType.h)
+00cb1e50   WARN VENDOR_PROOF_MISMATCH tree dxsdk/dxsdk-sum2004 of strmbase-dxsdk-sum2004 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00cb1e50   RELOCATION_MATCH PASS   Set
+01216c60   RELOCATION_MATCH PASS   Unwind@01216c60
+012170e0   RELOCATION_MATCH PASS   Unwind@012170e0
+
+WINS: 6
+  00ca8370 RELOCATION_MATCH CBasePin::?ConnectionMediaType@CBasePin@@UAGJPAU_AMMediaType@@@Z
+  00cac4a0 RELOCATION_MATCH _global::?ChangeOutputFormat@CDynamicOutputPin@@QAEJPBU_AMMediaType@@_J1N@Z
+  00cb1d60 RELOCATION_MATCH CMediaType::??0CMediaType@@QAE@ABU_AMMediaType@@PAJ@Z
+  00cb1e50 RELOCATION_MATCH CMediaType::?Set@CMediaType@@QAEJABU_AMMediaType@@@Z
+  01216c60 RELOCATION_MATCH _global::Unwind@01216c60
+  012170e0 RELOCATION_MATCH _global::Unwind@012170e0

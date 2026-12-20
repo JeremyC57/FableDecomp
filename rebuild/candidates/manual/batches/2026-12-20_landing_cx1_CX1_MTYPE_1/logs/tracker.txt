@@ -1,0 +1,14 @@
+moves 11 expected 11
+
+MOVE	00ca8370	agree_unverified	->	agree_std	1	?ConnectionMediaType@CBasePin@@UAGJPAU_AMMediaType@@@Z
+MOVE	00cab990	split_unknown	->	agree_std	1	?ChangeMediaType@CDynamicOutputPin@@QAEJPBVCMediaType@@@Z
+MOVE	00cac4a0	agree_unverified	->	agree_std	1	?ChangeOutputFormat@CDynamicOutputPin@@QAEJPBU_AMMediaType@@_J1N@Z
+MOVE	00cb1bd0	agree_unverified	->	agree_std	1	?CopyMediaType@@YGJPAU_AMMediaType@@PBU1@@Z
+MOVE	00cb1d60	agree_unverified	->	agree_std	1	??0CMediaType@@QAE@ABU_AMMediaType@@PAJ@Z
+MOVE	00cb1e50	split_unknown	->	agree_std	1	?Set@CMediaType@@QAEJABU_AMMediaType@@@Z
+MOVE	00cb1f70	split_unknown	->	agree_std	1	?CreateMediaType@@YGPAU_AMMediaType@@PBU1@@Z
+MOVE	00cb2020	split_unknown	->	agree_descriptive	1	?Set@CMediaType@@QAEJABV1@@Z
+MOVE	01216c60	agree_unverified	->	agree_std	1	?ConnectionMediaType@CBasePin@@UAGJPAUAM_MEDIA_TYPE@@@Z
+MOVE	01216fe0	agree_unverified	->	agree_std	1	?ChangeMediaType@CDynamicOutputPin@@QAEJPBVCMediaType@@@Z
+MOVE	012170e0	agree_unverified	->	agree_std	1	?OnRenderEffect@CEngineScreenEffectRenderer@@QAEJPBUAM_MEDIA_TYPE@@JJJJN@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

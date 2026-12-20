@@ -1,0 +1,10 @@
+orphan check: 7 symbols to census (--symbols)
+orphan check: 211 landed candidate objects
+orphan check: symbol cache 211 hits, 0 compiled ($S/orphan_cache)
+  ??0CMediaType@@QAE@ABU_AMMediaType@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ChangeOutputFormat@CDynamicOutputPin@@QAEJPBU_AMMediaType@@_J1N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ConnectionMediaType@CBasePin@@UAGJPAU_AMMediaType@@@Z: 8 landed objects define or reference it, 8 not cleared
+  ?CopyMediaType@@YGJPAU_AMMediaType@@PBU1@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CreateMediaType@@YGPAU_AMMediaType@@PBU1@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?Set@CMediaType@@QAEJABU_AMMediaType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Set@CMediaType@@QAEJABV1@@Z: 1 landed objects define or reference it, 1 not cleared

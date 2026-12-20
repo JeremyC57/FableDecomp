@@ -1,0 +1,5 @@
+NOTE	rebuild/src/compiled/00/ca/CBasePin_ConnectionMediaType_00ca8370.cpp: new local class _AMMediaType (no shared header)
+NOTE	rebuild/src/compiled/00/cb/global_CopyMediaType_00cb1bd0.cpp: new local class _AMMediaType (no shared header)
+NOTE	rebuild/src/compiled/00/cb/CMediaType_CMediaType_00cb1d60.cpp: new local class _AMMediaType (no shared header)
+NOTE	rebuild/src/compiled/00/cb/CMediaType_Set_00cb1e50.cpp: new local class _AMMediaType (no shared header)
+NOTE	rebuild/src/compiled/00/cb/global_CreateMediaType_00cb1f70.cpp: new local class _AMMediaType (no shared header)

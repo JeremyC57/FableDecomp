@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00cb1bd0   WARN VENDOR_PROOF_MISMATCH tree dxsdk/dxsdk-sum2004 of strmbase-dxsdk-sum2004 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00cb1bd0   RELOCATION_MATCH PASS   CopyMediaType
+00cb1f70   WARN VENDOR_PROOF_MISMATCH tree dxsdk/dxsdk-sum2004 of strmbase-dxsdk-sum2004 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00cb1f70   RELOCATION_MATCH PASS   CreateMediaType
+00cb2020   RELOCATION_MATCH PASS   Set
+
+WINS: 3
+  00cb1bd0 RELOCATION_MATCH _global::?CopyMediaType@@YGJPAU_AMMediaType@@PBU1@@Z
+  00cb1f70 RELOCATION_MATCH _global::?CreateMediaType@@YGPAU_AMMediaType@@PBU1@@Z
+  00cb2020 RELOCATION_MATCH CTCObstacle::?Set@CMediaType@@QAEJABV1@@Z

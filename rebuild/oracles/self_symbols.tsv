@@ -24118,7 +24118,7 @@ address	symbol	status	leaf_given
 00cac070	??0CBasePin@@QAE@PBDPAUCBaseFilter@@PAUCCritSec@@PAJPBGW4PIN_DIRECTION@@@Z	RELOCATION_MATCH	??0CBasePin
 00cac260	??0CEntryRecord_00cac260@@QAE@JJJJJ@Z	RELOCATION_MATCH	??0CBaseInputPin@
 00cac300	??0CDynamicOutputPin@@QAE@PBDPAUCBaseFilter@@PAUCCritSec@@PAJPBG@Z	RELOCATION_MATCH	Initialize
-00cac4a0	?OnRenderEffect@CEngineScreenEffectRenderer@@QAEJPBUAM_MEDIA_TYPE@@JJJJN@Z	RELOCATION_MATCH	OnRenderEffect
+00cac4a0	?ChangeOutputFormat@CDynamicOutputPin@@QAEJPBU_AMMediaType@@_J1N@Z	RELOCATION_MATCH	?ChangeOutputFormat@CDynamicOutputPin@@QAEJPBU_AMMediaType@@_J1N@Z
 00cac830	??0CBaseFilter@@QAE@PBDPAUIUnknown@@PAUCCritSec@@ABUGUID@@@Z	RELOCATION_MATCH	??0CBaseFilter
 00cac890	?EnumPins@CBaseFilter@@UAGJPAPAUIEnumPins@@@Z	RELOCATION_MATCH	EnumPins
 00cac920	?Block@CDynamicOutputPin@@UAGJKPAX@Z	RELOCATION_MATCH	?Block@CDynamicOutputPin
@@ -24192,12 +24192,12 @@ address	symbol	status	leaf_given
 00cb1a40	?ReallocFormatBuffer@CMediaType@@QAEPAEK@Z	RELOCATION_MATCH	?ReallocFormatBuffer@CMediaType@@
 00cb1ae0	?IsPartiallySpecified@CMediaType@@QBEHXZ	RELOCATION_MATCH	?IsPartiallySpecified@CMediaType@@
 00cb1b20	?MatchesPartial@CMediaType@@QBEHPBV1@@Z	RELOCATION_MATCH	?MatchesPartial@CMediaType@@
-00cb1bd0	?CopyMediaType@@YGJPAUAM_MEDIA_TYPE@@PBU1@@Z	RELOCATION_MATCH	?CopyMediaType@@
-00cb1d60	??0CMediaType@@QAE@ABUAM_MEDIA_TYPE@@PAJ@Z	RELOCATION_MATCH	??0CMediaType@@
-00cb1e50	?Set@CMediaType@@QAEJABU1@@Z	RELOCATION_MATCH	Set
+00cb1bd0	?CopyMediaType@@YGJPAU_AMMediaType@@PBU1@@Z	RELOCATION_MATCH	?CopyMediaType@@YGJPAU_AMMediaType@@PBU1@@Z
+00cb1d60	??0CMediaType@@QAE@ABU_AMMediaType@@PAJ@Z	RELOCATION_MATCH	??0CMediaType@@QAE@ABU_AMMediaType@@PAJ@Z
+00cb1e50	?Set@CMediaType@@QAEJABU_AMMediaType@@@Z	RELOCATION_MATCH	?Set@CMediaType@@QAEJABU_AMMediaType@@@Z
 00cb1f20	?FreeComRecord_00cb1f20@@YGXPAUSComRecord_00cb1f20@@@Z	RELOCATION_MATCH	FreeComRecord_00cb1f20
-00cb1f70	?CreateMediaType@@YGPAUAM_MEDIA_TYPE@@PBU1@@Z	RELOCATION_MATCH	?CreateMediaType@@
-00cb2020	_Forward	RELOCATION_MATCH	OnKill
+00cb1f70	?CreateMediaType@@YGPAU_AMMediaType@@PBU1@@Z	RELOCATION_MATCH	?CreateMediaType@@YGPAU_AMMediaType@@PBU1@@Z
+00cb2020	?Set@CMediaType@@QAEJABV1@@Z	RELOCATION_MATCH	?Set@CMediaType@@QAEJABV1@@Z
 00cb2670	?GetCandidateList@@YIKPAUHIMC__@@KPAPAUtagCANDIDATELIST@@@Z	RELOCATION_MATCH	?GetCandidateList@@
 00cb2d20	?SetCompStringColor@@YIXXZ	RELOCATION_MATCH	?SetCompStringColor@@
 00cb2f00	?_PumpMessage@@YIXXZ	RELOCATION_MATCH	?_PumpMessage@@
@@ -31661,3 +31661,4 @@ address	symbol	status	leaf_given
 00841820	?_M_insert_overflow@?$vector@PAULHHttpDocumentParts@LHNetworkLib@@V?$allocator@PAULHHttpDocumentParts@LHNetworkLib@@@std@@@std@@IAEXPAPAULHHttpDocumentParts@LHNetworkLib@@ABQAU34@ABU__true_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@PAULHHttpDocumentParts@LHNetworkLib@@V?$allocator@PAULHHttpDocumentParts@LHNetworkLib@@@std@@@std@@IAEXPAPAULHHttpDocumentParts@LHNetworkLib@@ABQAU34@ABU__true_type@2@I_N@Z
 00a17190	?_M_insert_overflow@?$vector@PBVCANavQuadTreeNode@@V?$allocator@PBVCANavQuadTreeNode@@@std@@@std@@IAEXPAPBVCANavQuadTreeNode@@ABQBV3@ABU__true_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@PBVCANavQuadTreeNode@@V?$allocator@PBVCANavQuadTreeNode@@@std@@@std@@IAEXPAPBVCANavQuadTreeNode@@ABQBV3@ABU__true_type@2@I_N@Z
 00a17270	?_M_insert_overflow@?$vector@PAVCNavBlockedQuadTreeNode@@V?$allocator@PAVCNavBlockedQuadTreeNode@@@std@@@std@@IAEXPAPAVCNavBlockedQuadTreeNode@@ABQAV3@ABU__true_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@PAVCNavBlockedQuadTreeNode@@V?$allocator@PAVCNavBlockedQuadTreeNode@@@std@@@std@@IAEXPAPAVCNavBlockedQuadTreeNode@@ABQAV3@ABU__true_type@2@I_N@Z
+00ca8370	?ConnectionMediaType@CBasePin@@UAGJPAU_AMMediaType@@@Z	RELOCATION_MATCH	?ConnectionMediaType@CBasePin@@UAGJPAU_AMMediaType@@@Z

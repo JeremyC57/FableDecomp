@@ -5326,7 +5326,6 @@ __imp__InterlockedExchange@8	0143ff00	00cb0d20
 ?Clear@CNodeList_00cb0f10@@QAEXXZ	00cb1340	00cb0f10
 ?Remove@CNodeList_00cb0f10@@QAEPAUCNode_00cb0f10@@PAPAU2@@Z	00cb1380	00cb0f10
 __imp__CoTaskMemFree@4	01440630	00cb1cc0
-?CopyMediaType@@YGJPAUAM_MEDIA_TYPE@@PBU1@@Z	00cb1bd0	00cb1e50
 ?g_IMECursorBytes@@3KA	0143e894	00cb27f0
 ?g_IMECursorChars@@3KA	0143e898	00cb27f0
 ?g_szCompAttrString@@3PAEA	0143e518	00cb27f0
@@ -5746,9 +5745,7 @@ __aullshr	00bfecf0	00779340
 ?g_resultLog_0143bb58@@3UCResultLog_0143bb58@@A	0143bb58	00c3cd00
 ??0CView3DThirdPerson@@QAE@XZ	0069e940	00487cf0
 ?SetView@CDisplayViewManager@@QAEXPAVCView3DThirdPerson@@@Z	00640050	00487cf0
-??0CMediaType@@QAE@ABUAM_MEDIA_TYPE@@PAJ@Z	00cb1d60	00cac4a0
 ??1CMediaType@@QAE@XZ	00cb1cc0	00cac4a0
-?SetMediaType@CEngineScreenEffectRenderer@@QAEJPAUCMediaType@@@Z	00cab990	00cac4a0
 ?AddEvent@CGameEventPackage@@QAEXPBVCGameEvent@@@Z	009f1650	009f1ac0
 ?InitFromCompressedBuffer@CGameEvent@@QAEJPBE@Z	009f1870	009f1ac0
 ?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ	00487dd0	0068fee0
@@ -44252,7 +44249,6 @@ _ForwardTarget_00c4d440	00c4d440	00c3e330
 _ForwardTarget_00c715d0	00c715d0	00c716c0
 _ForwardTarget_00ca8940	00ca8940	00ca7200
 _ForwardTarget_00cb1890	00cb1890	00ca7a10
-_ForwardTarget_00cb1e50	00cb1e50	00cb2020
 _ForwardTarget_00f25f10	00f25f10	00f25f00
 _Helper	004292c0	004293f2
 _INV_TWO_PI	01237f08	00875a30
@@ -46267,3 +46263,9 @@ __real@40c90fdb	0128f608	00b4ac10
 ?TransferOut@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	0074cdd0	0074cdd0
 ?_M_insert_overflow@?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@IAEXPAPAVCMenuEntry@NUISystem@@ABQAV34@ABU__true_type@2@I_N@Z	0056d850	0056d850
 ?_M_insert_overflow@?$vector@PAULHHttpDocumentParts@LHNetworkLib@@V?$allocator@PAULHHttpDocumentParts@LHNetworkLib@@@std@@@std@@IAEXPAPAULHHttpDocumentParts@LHNetworkLib@@ABQAU34@ABU__true_type@2@I_N@Z	00841820	00841820
+?CopyMediaType@@YGJPAU_AMMediaType@@PBU1@@Z	00cb1bd0	00ca8370
+?ConnectionMediaType@CBasePin@@UAGJPAU_AMMediaType@@@Z	00ca8370	00ca8370
+??0CMediaType@@QAE@ABU_AMMediaType@@PAJ@Z	00cb1d60	00cac4a0
+?ChangeOutputFormat@CDynamicOutputPin@@QAEJPBU_AMMediaType@@_J1N@Z	00cac4a0	00cac4a0
+?ChangeMediaType@CDynamicOutputPin@@QAEJPBVCMediaType@@@Z	00cab990	00cac4a0
+?Set@CMediaType@@QAEJABU_AMMediaType@@@Z	00cb1e50	00cb1e50

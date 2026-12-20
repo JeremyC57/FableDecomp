@@ -1,6 +1,9 @@
 // CBasePin::ConnectionMediaType(AM_MEDIA_TYPE* pmt) -- DirectShow amfilter.cpp IPin::ConnectionMediaType: E_POINTER on a null pointer; under the pin lock copy the connection media type out (S_OK) when connected, else reset *pmt with CMediaType::InitMediaType and return VFW_E_NOT_CONNECTED
 // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/amfilter.cpp) ?ConnectionMediaType@CBasePin@@UAGJPAU_AMMediaType@@@Z -- 168 bytes verified against Fable.exe 0x00CA8370
-// Leaf: ?ConnectionMediaType@CBasePin@@UAGJPAUAM_MEDIA_TYPE@@@Z
+// Leaf: ?ConnectionMediaType@CBasePin@@UAGJPAU_AMMediaType@@@Z
+// Names (CX1 CX1_MTYPE_1): the struct tag is strmif.h's _AMMediaType, which VC7.1 mangles (the vendor-proof line above); the landed
+//   row spelled the tag AM_MEDIA_TYPE, a mangling retail never had. The model names the tag directly (no AM_MEDIA_TYPE typedef: a typedef
+//   shifts VC7.1's internal EH label numbering in this object).
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00CA8370, 168 bytes, STDMETHODIMP `ret 8`; `this` on the stack is the IPin subobject (+0x0C),
 // so m_pLock reads +0x14, m_Connected +0x0C and m_mt +0x28 from it; EH frame (state 0 = the CAutoLock).
@@ -9,8 +12,7 @@
 // CBasePin::ConnectedTo 0x00CA8340 and QueryPinInfo 0x00CA8420, in amfilter.cpp declaration order. Catalogued as gap-scan sub_00ca8370.
 // Callees: Enter/LeaveCriticalSection (IAT 0x0143FE0C / 0x0143FE10), CopyMediaType @ 0x00CB1BD0 (WINAPI, result dropped),
 // CMediaType::InitMediaType @ 0x00CB1AC0.
-// Model: the landed CBaseInputPin / CBasePin model (0x00CA8CF0) pasted verbatim; AM_MEDIA_TYPE carries the struct name the landed
-// CopyMediaType binding uses.
+// Model: the landed CBaseInputPin / CBasePin model (0x00CA8CF0) pasted verbatim, with strmif.h's _AMMediaType tag.
 // ---- DirectShow BaseClasses model (strmbase, DX9 SDK era, UNICODE build; combase.h / wxutil.h) ----
 typedef long HRESULT;
 typedef unsigned long ULONG;
@@ -98,11 +100,11 @@ public:
     CRefTime& operator+=(const CRefTime& rt) { return (*this = *this + rt); }
 };
 // ---- strmbase amfilter.h / mtype.h model (only the members and vtable slots these bodies use are named) ----
-struct AM_MEDIA_TYPE {                          // strmif.h _AMMediaType, spelled like the landed CopyMediaType 0x00CB1BD0 binding
+struct _AMMediaType {                          // strmif.h (the tag VC7.1 mangles)
     GUID majortype; GUID subtype; BOOL bFixedSizeSamples; BOOL bTemporalCompression; ULONG lSampleSize;
     GUID formattype; IUnknown* pUnk; ULONG cbFormat; BYTE* pbFormat;      // 0x48 bytes
 };
-class CMediaType : public AM_MEDIA_TYPE {          // mtype.h (no virtuals)
+class CMediaType : public _AMMediaType {          // mtype.h (no virtuals)
 public:
     ~CMediaType();                                // 0x00CB1CC0
     CMediaType();                                 // 0x00CB1D00
@@ -110,8 +112,8 @@ public:
     BOOL IsPartiallySpecified() const;            // 0x00CB1AE0
     BOOL MatchesPartial(const CMediaType* ppartial) const;   // 0x00CB1B20
 };
-void __stdcall DeleteMediaType(AM_MEDIA_TYPE* pmt);           // 0x00CB1F20 (WINAPI)
-AM_MEDIA_TYPE* __stdcall CreateMediaType(const AM_MEDIA_TYPE* pSrc);   // 0x00CB1F70 (WINAPI)
+void __stdcall DeleteMediaType(_AMMediaType* pmt);           // 0x00CB1F20 (WINAPI)
+_AMMediaType* __stdcall CreateMediaType(const _AMMediaType* pSrc);   // 0x00CB1F70 (WINAPI)
 enum PIN_DIRECTION { PINDIR_INPUT = 0, PINDIR_OUTPUT = 1 };
 enum FILTER_STATE { State_Stopped = 0, State_Paused = 1, State_Running = 2 };
 struct IBaseFilter;
@@ -127,15 +129,15 @@ struct PIN_INFO { IBaseFilter* pFilter; PIN_DIRECTION dir; WCHAR achName[128]; }
 struct ALLOCATOR_PROPERTIES { long cBuffers; long cbBuffer; long cbAlign; long cbPrefix; };
 struct Quality { int Type; long Proportion; REFERENCE_TIME Late; REFERENCE_TIME TimeStamp; };
 struct __declspec(novtable) IPin : IUnknown {
-    virtual HRESULT __stdcall Connect(IPin* pReceivePin, const AM_MEDIA_TYPE* pmt) = 0;            // 3
-    virtual HRESULT __stdcall ReceiveConnection(IPin* pConnector, const AM_MEDIA_TYPE* pmt) = 0;   // 4
+    virtual HRESULT __stdcall Connect(IPin* pReceivePin, const _AMMediaType* pmt) = 0;            // 3
+    virtual HRESULT __stdcall ReceiveConnection(IPin* pConnector, const _AMMediaType* pmt) = 0;   // 4
     virtual HRESULT __stdcall Disconnect() = 0;                                                    // 5
     virtual HRESULT __stdcall ConnectedTo(IPin** pPin) = 0;                                        // 6
-    virtual HRESULT __stdcall ConnectionMediaType(AM_MEDIA_TYPE* pmt) = 0;                         // 7
+    virtual HRESULT __stdcall ConnectionMediaType(_AMMediaType* pmt) = 0;                         // 7
     virtual HRESULT __stdcall QueryPinInfo(PIN_INFO* pInfo) = 0;                                   // 8
     virtual HRESULT __stdcall QueryDirection(PIN_DIRECTION* pPinDir) = 0;                          // 9
     virtual HRESULT __stdcall QueryId(WCHAR** Id) = 0;                                             // 10
-    virtual HRESULT __stdcall QueryAccept(const AM_MEDIA_TYPE* pmt) = 0;                           // 11
+    virtual HRESULT __stdcall QueryAccept(const _AMMediaType* pmt) = 0;                           // 11
     virtual HRESULT __stdcall EnumMediaTypes(IEnumMediaTypes** ppEnum) = 0;                        // 12
     virtual HRESULT __stdcall QueryInternalConnections(IPin** apPin, ULONG* nPin) = 0;             // 13
     virtual HRESULT __stdcall EndOfStream() = 0;                                                   // 14
@@ -148,7 +150,7 @@ struct __declspec(novtable) IQualityControl : IUnknown {
     virtual HRESULT __stdcall SetSink(IQualityControl* piqc) = 0;          // 4
 };
 struct __declspec(novtable) IEnumMediaTypes : IUnknown {
-    virtual HRESULT __stdcall Next(ULONG cMediaTypes, AM_MEDIA_TYPE** ppMediaTypes, ULONG* pcFetched) = 0;   // 3
+    virtual HRESULT __stdcall Next(ULONG cMediaTypes, _AMMediaType** ppMediaTypes, ULONG* pcFetched) = 0;   // 3
     virtual HRESULT __stdcall Skip(ULONG cMediaTypes) = 0;                                                  // 4
     virtual HRESULT __stdcall Reset() = 0;                                                                  // 5
     virtual HRESULT __stdcall Clone(IEnumMediaTypes** ppEnum) = 0;                                          // 6
@@ -267,15 +269,15 @@ public:
     HRESULT __stdcall NonDelegatingQueryInterface(const IID& riid, void** ppv);
     ULONG __stdcall NonDelegatingRelease();
     ULONG __stdcall NonDelegatingAddRef();
-    HRESULT __stdcall Connect(IPin* pReceivePin, const AM_MEDIA_TYPE* pmt);
-    HRESULT __stdcall ReceiveConnection(IPin* pConnector, const AM_MEDIA_TYPE* pmt);
+    HRESULT __stdcall Connect(IPin* pReceivePin, const _AMMediaType* pmt);
+    HRESULT __stdcall ReceiveConnection(IPin* pConnector, const _AMMediaType* pmt);
     HRESULT __stdcall Disconnect();
     HRESULT __stdcall ConnectedTo(IPin** pPin);
-    HRESULT __stdcall ConnectionMediaType(AM_MEDIA_TYPE* pmt);
+    HRESULT __stdcall ConnectionMediaType(_AMMediaType* pmt);
     HRESULT __stdcall QueryPinInfo(PIN_INFO* pInfo);
     HRESULT __stdcall QueryDirection(PIN_DIRECTION* pPinDir);
     HRESULT __stdcall QueryId(WCHAR** Id);
-    HRESULT __stdcall QueryAccept(const AM_MEDIA_TYPE* pmt);
+    HRESULT __stdcall QueryAccept(const _AMMediaType* pmt);
     HRESULT __stdcall EnumMediaTypes(IEnumMediaTypes** ppEnum);
     HRESULT __stdcall QueryInternalConnections(IPin** apPin, ULONG* nPin) { return 0x80004001L; }
     HRESULT __stdcall EndOfStream();
@@ -320,7 +322,7 @@ public:
     virtual HRESULT DeliverEndFlush();                                                            // 21
     virtual HRESULT DeliverNewSegment(REFERENCE_TIME tStart, REFERENCE_TIME tStop, double dRate);   // 22
 };
-struct AM_SAMPLE2_PROPERTIES { DWORD cbData; DWORD dwTypeSpecificFlags; DWORD dwSampleFlags; LONG lActual; REFERENCE_TIME tStart; REFERENCE_TIME tStop; DWORD dwStreamId; AM_MEDIA_TYPE* pMediaType; BYTE* pbBuffer; LONG cbBuffer; };
+struct AM_SAMPLE2_PROPERTIES { DWORD cbData; DWORD dwTypeSpecificFlags; DWORD dwSampleFlags; LONG lActual; REFERENCE_TIME tStart; REFERENCE_TIME tStop; DWORD dwStreamId; _AMMediaType* pMediaType; BYTE* pbBuffer; LONG cbBuffer; };
 class __declspec(novtable) CBaseInputPin : public CBasePin, public IMemInputPin {   // IMemInputPin +0x98
 protected:
     IMemAllocator* m_pAllocator;                  // +0x9C
@@ -385,9 +387,9 @@ protected:
     IGraphConfig* m_pGraphConfig;                 // +0xD4
     BOOL m_bPinUsesReadOnlyAllocator;             // +0xD8
 };
-HRESULT __stdcall CopyMediaType(AM_MEDIA_TYPE* pmtTarget, const AM_MEDIA_TYPE* pmtSource);   // 0x00CB1BD0 (WINAPI)
+HRESULT __stdcall CopyMediaType(_AMMediaType* pmtTarget, const _AMMediaType* pmtSource);   // 0x00CB1BD0 (WINAPI)
 
-HRESULT __stdcall CBasePin::ConnectionMediaType(AM_MEDIA_TYPE* pmt)
+HRESULT __stdcall CBasePin::ConnectionMediaType(_AMMediaType* pmt)
 {
     if (pmt == 0) return (HRESULT)0x80004003L;   // CheckPointer(pmt, E_POINTER)
     CAutoLock cObjectLock(m_pLock);

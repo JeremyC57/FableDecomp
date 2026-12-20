@@ -1,0 +1,1 @@
+HEAD	00ca8370 (pickany) v 0x00CA48A0 (strong): ??0CAutoLock@@QAE@PAVCCritSec@@@Z

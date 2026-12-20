@@ -1,0 +1,7 @@
+??0CMediaType@@QAE@ABU_AMMediaType@@PAJ@Z
+?ChangeOutputFormat@CDynamicOutputPin@@QAEJPBU_AMMediaType@@_J1N@Z
+?ConnectionMediaType@CBasePin@@UAGJPAU_AMMediaType@@@Z
+?CopyMediaType@@YGJPAU_AMMediaType@@PBU1@@Z
+?CreateMediaType@@YGPAU_AMMediaType@@PBU1@@Z
+?Set@CMediaType@@QAEJABU_AMMediaType@@@Z
+?Set@CMediaType@@QAEJABV1@@Z
