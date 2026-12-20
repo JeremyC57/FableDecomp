@@ -23,7 +23,13 @@ public:
     CMediaType(const GUID*);
     CMediaType& operator=(const CMediaType&);
     CMediaType& operator=(const _AMMediaType&);
+#ifdef FABLE_RETAIL_CMEDIATYPE_SET
+    // Retail opt-in (CX1_MTYPE_1, row 0x00CB2020): mtype.h's two Set overloads (strmbase vendor-proof ?Set@CMediaType@@QAEJABU_AMMediaType@@@Z
+    // 0x00CB1E50; ?Set@CMediaType@@QAEJABV1@@Z 0x00CB2020, the spelling CBasePin::SetMediaType 0x00CA80A0 calls).
+    long Set(const CMediaType&);
+    long Set(const _AMMediaType&);
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CMediaType)==0x48);
+FABLE_STATIC_ASSERT_AT(27,sizeof(CMediaType)==0x48);
 #endif
 #endif
