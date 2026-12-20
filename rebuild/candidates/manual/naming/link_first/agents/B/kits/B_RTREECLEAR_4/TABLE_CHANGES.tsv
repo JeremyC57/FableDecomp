@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?Detach_00ad14e0@CTCCarryable@@QAEXI@Z	00ad14e0	00ad22c0	respell_batch B_RTREECLEAR_4: every binder of this spelling is respelt (00ad22c0,00ad2e80)
+add	?clear@?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAEXXZ	00ad22c0	00ad22c0	respell_batch B_RTREECLEAR_4: the PDB spelling, bound by 00ad22c0
+add	?clear@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAEXXZ	00ad2e80	00ad2e80	respell_batch B_RTREECLEAR_4: the PDB spelling, bound by 00ad2e80
