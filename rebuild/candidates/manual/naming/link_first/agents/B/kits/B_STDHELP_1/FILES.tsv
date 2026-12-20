@@ -1,0 +1,4 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/a1/global_Find00a14ac0_00a14ac0.cpp	8ba22898351c17bc64c521665f8b319e5a255f7b	17	stage/rebuild/src/compiled/00/a1/global_Find00a14ac0_00a14ac0.cpp	replace	6bb63ab0300d1aacc3e557ba0d54dea92ab5d41b
+rebuild/src/compiled/00/aa/global_MoveCountedPointer00aa8fc0_00aa8fc0.cpp	00eb5932364428b7eac020d5d8e1b49abecc47ae	15	stage/rebuild/src/compiled/00/aa/global_MoveCountedPointer00aa8fc0_00aa8fc0.cpp	replace	52f0762a991e9193110d3effa99a142c80023312
+rebuild/src/compiled/00/ab/global_MoveCountedPointer00ab2a80_00ab2a80.cpp	b8597fd5503507763f0957677b4a3177387e7614	15	stage/rebuild/src/compiled/00/ab/global_MoveCountedPointer00ab2a80_00ab2a80.cpp	replace	12d58d4ad01acf9d4b639dcfe2fd19ec31736987

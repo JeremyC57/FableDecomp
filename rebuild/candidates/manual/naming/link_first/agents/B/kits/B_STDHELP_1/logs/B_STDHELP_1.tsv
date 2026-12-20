@@ -1,0 +1,4 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00aa8fc0	B2	self	self	hand_port	??$__copy@PBV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCChunkedFileChunk@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	00aa8fc0	
+00ab2a80	B2	self	self	hand_port	??$__copy@PBV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	00ab2a80	
+00a14ac0	B2	self	self	hand_port	??$__find@PAPAVCAsyncLoadingProcessCallback@@PAV1@@std@@YIPAPAVCAsyncLoadingProcessCallback@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z	00a14ac0	

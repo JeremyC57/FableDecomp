@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+00aa8fc0	?Move_CountedPointer_00aa8fc0@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	??$__copy@PBV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCChunkedFileChunk@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+00ab2a80	?Move_CountedPointer_00ab2a80@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	??$__copy@PBV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
