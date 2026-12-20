@@ -1,0 +1,152 @@
+diff --git a/rebuild/src/compiled/00/9f/global_UninitCopyCInputEvent009f64a0_009f64a0.cpp b/rebuild/src/compiled/00/9f/global_UninitCopyCInputEvent009f64a0_009f64a0.cpp
+index 10b44fca8e..d9ccb65086 100644
+--- a/rebuild/src/compiled/00/9f/global_UninitCopyCInputEvent009f64a0_009f64a0.cpp
++++ b/rebuild/src/compiled/00/9f/global_UninitCopyCInputEvent009f64a0_009f64a0.cpp
+@@ -1,27 +1,16 @@
+-// _Uninit_copy<CInputEvent*> -- placement-copy [first, last) to dest (52-byte elements, copy ctor @ 0x009E4850)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009F64A0, oracle length 46 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; push esi ; mov ebx,edx ; mov esi,ecx ; cmp esi,ebx ; push edi ; mov edi,[esp+10h] ; je E ; L: test edi,edi ; je S ; push esi ; mov ecx,edi ; call CInputEvent::CInputEvent(const CInputEvent&) ; S: add esi,52 ; add edi,52 ; cmp esi,ebx ; jne L ; E: mov eax,edi ; pop edi ; pop esi ; pop ebx ; ret 8
+-// Retail std::vector helper (Dinkumware `_Uninit_copy`, __fastcall: first in ecx, last in edx,
+-// dest on the stack): copy-constructs every element in place with placement new (hence the null
+-// test on the destination) through the out-of-line copy constructor @ 0x009E4850 and returns
+-// the advanced destination. `ret 8` pops dest and the unused allocator argument. The element
+-// type is named from the copy constructor's label when unique. One of 21 bodies.
+-#include <new>
+-
+-class CInputEvent { public:
+-    unsigned char _body[0x34];
+-    CInputEvent(const CInputEvent& other);           // 0x009E4850
+-};
+-
+-struct CRetailAllocator { };
+-
+-CInputEvent* __fastcall UninitCopy_CInputEvent_009f64a0(CInputEvent* first, CInputEvent* last, CInputEvent* dest, CRetailAllocator allocator)
+-{
+-    CInputEvent* d = dest;                      // named local: retail loads dest before the loop test (GOTCHAS)
+-    for (; first != last; ++first, ++d)   // increment order = retail `add esi ; add edi` under /O1-style "s"
+-        new (d) CInputEvent(*first);
+-    return d;
+-}
+\ No newline at end of file
++// std::__uninitialized_copy<CInputEvent*, CInputEvent*>(first, last, result, const __false_type&) -- STLport 4.6 _uninitialized.h: placement copy-construct [first, last) of 52-byte input events into raw storage at result (out-of-line copy constructor), return the end.
++// Leaf: ??$__uninitialized_copy@PAVCInputEvent@@PAV1@@std@@YIPAVCInputEvent@@PAV1@00ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009F64A0, 46 bytes, __fastcall (first ecx, last edx), ret 8. RELOCATION_MATCH; out of line through the header's existing
++//   FABLE_STLP_OUTOFLINE_UNINIT_COPY opt-in (no per-row flag). Opt-ins as the sibling landed row 0x009F65B0 (the const-first instance of the same TU).
++// Identity: spelt as its caller vector<CInputEvent>::_M_insert_overflow 0x009F6AC0 binds it (reloc_bindings); 3 / 3 shared COMDATs comdat_cmp IDENTICAL to
++//   0x009F6AC0. Element engine/CInputEvent.h (FABLE_RETAIL_CINPUTEVENT_COPY: the out-of-line copy constructor 0x009E4850). Self respell onto the shared headers.
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
++#define FABLE_RETAIL_STLP_VECTOR_CLEAR_DECL
++#define FABLE_RETAIL_STLP_COPY_PTRS_FALSE_NOINLINE
++#define FABLE_RETAIL_STLP_DESTROY_RANGE_NOINLINE
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_RETAIL_CINPUTEVENT_COPY
++#include "stlport/fable_containers.h"
++#include "engine/CInputEvent.h"
++template CInputEvent * __fastcall std::__uninitialized_copy<CInputEvent *, CInputEvent *>(CInputEvent *, CInputEvent *, CInputEvent *, std::__false_type const &);
+diff --git a/rebuild/src/compiled/00/a4/STL_uninitializedcopy_00a48670.cpp b/rebuild/src/compiled/00/a4/STL_uninitializedcopy_00a48670.cpp
+index 93184203fb..af20ea68d6 100644
+--- a/rebuild/src/compiled/00/a4/STL_uninitializedcopy_00a48670.cpp
++++ b/rebuild/src/compiled/00/a4/STL_uninitializedcopy_00a48670.cpp
+@@ -1,43 +1,14 @@
+-// std::__uninitialized_copy(const CLipSyncPhoneme* first, const CLipSyncPhoneme* last, CLipSyncPhoneme* result, const __false_type&) -- placement copy-construct lip-sync phonemes into raw storage, return the advanced result
+-// Leaf: ??$__uninitialized_copy@
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A48670, length 58 bytes, `ret 8`.
+-// Callers: 0x00A4A77B and 0x00A4A7D0 (vector<CLipSyncPhoneme>::_M_insert_overflow 0x00A4A710). Callee: CCharString copy ctor 0x0099EC30.
+-// Identity: the catalog's `_Copy_backward<CBrainUpdateZone*,...>` is propagated (CBrainUpdateZone holds three longs and no
+-//   string). The 12-byte element {CCharString, dword, dword} is Ego_r.pdb CLipSyncPhoneme (Symbol +0, ID +4, Weight +8),
+-//   the element of the lip-sync TU's vectors around it; `ret 8` + the placement null test is STLport
+-//   `__uninitialized_copy(first, last, result, const __false_type&)`. Byte twin of 0x00A488C0 (same source).
+-// Shape: /Gr TU (`__fastcall` template: first in ecx -> esi, last in edx -> ebx, result and the tag reference on the
+-//   stack); `_Construct` is a placement new (null test on the destination) running the implicit copy ctor (the
+-//   string's out-of-line copy ctor, then two dword moves); the /O2 loop-head pad is a `nop`.
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (the null test on the destination)
+-
+-class CCharString {
+-public:
+-    void* m_pData;                                   // +0x00
+-    CCharString(const CCharString& other);           // 0x0099EC30
+-};
+-
+-class CLipSyncPhoneme {                              // 12 bytes
+-public:
+-    CCharString   Symbol;                            // +0x00
+-    unsigned long ID;                                // +0x04
+-    float         Weight;                            // +0x08
+-};
+-
+-namespace std {
+-struct __false_type { __false_type() { } };          // STLport _IS_POD_ITER result for a class element
+-
+-template <class _T1, class _T2>
+-inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-
+-template <class _InputIter, class _ForwardIter>
+-_ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
+-{
+-    _ForwardIter __cur = __result;
+-    for ( ; __first != __last; ++__first, ++__cur)
+-        _Construct(&*__cur, *__first);
+-    return __cur;
+-}
+-
+-template CLipSyncPhoneme* __fastcall __uninitialized_copy(const CLipSyncPhoneme*, const CLipSyncPhoneme*, CLipSyncPhoneme*, const __false_type&);
+-}
+\ No newline at end of file
++// std::__uninitialized_copy<CLipSyncPhoneme*, CLipSyncPhoneme*>(first, last, result, const __false_type&) -- STLport 4.6 _uninitialized.h: placement copy-construct [first, last) of 12-byte lip-sync phonemes (CCharString copy, two words) into raw storage at result, return the end.
++// Leaf: ??$__uninitialized_copy@PAVCLipSyncPhoneme@@PAV1@@std@@YIPAVCLipSyncPhoneme@@PAV1@00ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A48670, 58 bytes, __fastcall (first ecx, last edx), ret 8. RELOCATION_MATCH; __fastcall through the header's existing
++//   FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26 opt-in (no per-row flag). Element engine/CLipSyncPhoneme.h (Ego_r.pdb: Symbol +0, ID +4, Weight +8).
++// Identity: spelt as its caller vector<CLipSyncPhoneme>::_M_insert_overflow 0x00A4A710 binds it (two calls; reloc_bindings); 4 / 4 shared COMDATs comdat_cmp
++//   IDENTICAL to 0x00A4A710. The old row spelt the const-first instance, which is 0x00A488C0's (byte twin, bound there by 0x00A49C60 / 0x00A4A520).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#include "rebuild_abi.h"
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CLipSyncPhoneme.h"
++template CLipSyncPhoneme* FABLE_FASTCALL std::__uninitialized_copy<CLipSyncPhoneme*, CLipSyncPhoneme*>(CLipSyncPhoneme*, CLipSyncPhoneme*, CLipSyncPhoneme*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/af/global_CopyBackwardCElement120045488600afe530_00afe530.cpp b/rebuild/src/compiled/00/af/global_CopyBackwardCElement120045488600afe530_00afe530.cpp
+index fdbbabbc81..380d453890 100644
+--- a/rebuild/src/compiled/00/af/global_CopyBackwardCElement120045488600afe530_00afe530.cpp
++++ b/rebuild/src/compiled/00/af/global_CopyBackwardCElement120045488600afe530_00afe530.cpp
+@@ -1,24 +1,10 @@
+-// SGI __copy_backward<CElement12_00454886*> (12-byte elements, out-of-line operator= @ 0x00454886) -- counted backward copy, returns the moved-back result
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AFE530, oracle length 66 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,edx ; sub edx,ecx ; (divide by 12) ; test eax,eax ; jle Z ; push ebx ; push edi ; mov edi,[result] ; mov ebx,eax ; L: sub esi,0xc ; sub edi,0xc ; push esi ; mov ecx,edi ; call operator= ; dec ebx ; jne L ; mov eax,edi ; pop edi ; pop ebx ; pop esi ; ret 0Ch ; Z: mov eax,[result] ; pop esi ; ret 0Ch
+-// SGI-STL `__copy_backward(first, last, result, random_access_iterator_tag, Distance*)` for
+-// 12-byte elements: `for (n = last - first; n > 0; --n) *--result = *--last;` and the moved-back
+-// result is returned. /Gr TU (__fastcall: first in ecx, last in edx, result + two tags on the
+-// stack, `ret 0Ch`). Each element is assigned through the out-of-line operator= @ 0x00454886. The manifest
+-// label (`_Move_backward` / `_Copy_backward`) is propagated from Dinkumware. One of 9 bodies.
+-struct CElement12_00454886 {
+-    unsigned char _body[0xc];
+-    CElement12_00454886& operator=(const CElement12_00454886& other);   // 0x00454886
+-};
+-
+-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
+-
+-CElement12_00454886* __fastcall CopyBackward_CElement12_00454886_00afe530(CElement12_00454886* first, CElement12_00454886* last, CElement12_00454886* result, SRandomAccessIteratorTag category, long* distance)
+-{
+-    for (long n = last - first; n > 0; --n)
+-        *--result = *--last;
+-    return result;
+-}
+\ No newline at end of file
++// std::__copy_backward<CArray<long>*, CArray<long>*, int>(.., const random_access_iterator_tag&, int*) -- STLport 4.6 _algobase.h counted random-access copy_backward over 12-byte CArray<long> elements (assignment through the out-of-line vector<long>::operator=), return result.
++// Leaf: ??$__copy_backward@PAV?$CArray@J@@PAV1@H@std@@YIPAV?$CArray@J@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AFE530, 66 bytes, __fastcall (first ecx, last edx), ret 0Ch. RELOCATION_MATCH; __fastcall through the header's existing FABLE_RETAIL_STLP_PASS22_COPY_BACKWARD_FASTCALL opt-in (no per-row flag).
++// Identity: spelt as its caller 0x00AFE7C0 binds it (reloc_bindings); 2 / 2 shared COMDATs comdat_cmp IDENTICAL to 0x00AFE7C0. Form of the landed sibling __copy<CArray<long>*> 0x00AF72D0 (engine/CArray.h, FABLE_RETAIL_STLP_VECTOR_ASSIGN).
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_PASS22_COPY_BACKWARD_FASTCALL
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
++#include "engine/CArray.h"
++template CArray<long> * FABLE_FASTCALL std::__copy_backward<CArray<long> *, CArray<long> *, int>(CArray<long> *, CArray<long> *, CArray<long> *, std::random_access_iterator_tag const &, int *);
