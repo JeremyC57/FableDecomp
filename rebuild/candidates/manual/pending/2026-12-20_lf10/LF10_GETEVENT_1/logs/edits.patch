@@ -1,0 +1,343 @@
+diff --git a/rebuild/include/engine/NEntityEvents_EventFilters.h b/rebuild/include/engine/NEntityEvents_EventFilters.h
+index db938df168..88671a8834 100644
+--- a/rebuild/include/engine/NEntityEvents_EventFilters.h
++++ b/rebuild/include/engine/NEntityEvents_EventFilters.h
+@@ -26,6 +26,26 @@ private:long WorldFrame;
+ };
+ class CIsHitEventHitByShot {public:CIsHitEventHitByShot(){} bool operator()(const CEventHitBase*)const;};
+ class CIsHitEventHitByMelee {public:CIsHitEventHitByMelee(){} bool operator()(const CEventHitBase*)const;};
++#ifdef FABLE_RETAIL_NENTITYEVENTS_FRAME_FILTERS
++// LF12 opt-in (link-first, kit LF10_GETEVENT_1; callers 0x008D15B0 / 0x008D16D0 / 0x008D1890 of the CTCEntityEvents::GetEvent instances
++// 0x008D4CD0 / 0x008D4D90 / 0x008D4ED0): the other frame / hit filters those instances take, Ego_r.pdb / FableWin.pdb class names (both record
++// `class`): NEntityEvents::CIsEventCreatedBeforeOrOn (a long frame, as CIsEventCreatedAfter above) and CIsHitEventHasHitByThing (empty).
++// Constructors and call-operator declarations only; no layout change to anything above.
++class CIsEventCreatedBeforeOrOn {
++public:explicit CIsEventCreatedBeforeOrOn(long frame):WorldFrame(frame){} bool operator()(const CEventBase*)const;
++private:long WorldFrame;
++};
++class CIsHitEventHasHitByThing {public:CIsHitEventHasHitByThing(){} bool operator()(const CEventHitBase*)const;};
++#ifdef FABLE_RETAIL_NENTITYEVENTS_SCRIPTNAME_FILTER
++// Nested opt-in (same kit, caller 0x008D15B0): NEntityEvents::CIsHitEventHitByThingWithScriptName (Ego_r.pdb / FableWin.pdb: CCharString
++// ScriptName +0; the call operator is 0x00811100). The includer supplies a complete CCharString before this header (fable_string.h or the
++// row's own model); this header does not include one.
++class CIsHitEventHitByThingWithScriptName {
++public:explicit CIsHitEventHitByThingWithScriptName(const CCharString& name):ScriptName(name){} bool operator()(const CEventHitBase*)const;
++private:CCharString ScriptName;
++};
++#endif
++#endif
+ #ifdef FABLE_RETAIL_NENTITYEVENTS_CISHITEVENTHITBYEXPLOSION
+ // LF5 opt-in (link-first, row 0x00810F60): Ego_r.pdb 0x00807080 + FableWin.pdb 0x025A7730
+ // ??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z, out of line in retail at 0x00810F60, 0x10 before the
+diff --git a/rebuild/src/compiled/00/8d/CGameScriptThing_MsgIsHitByWithProjectileWeapon_008d15b0.cpp b/rebuild/src/compiled/00/8d/CGameScriptThing_MsgIsHitByWithProjectileWeapon_008d15b0.cpp
+index 21ecef519f..d72a263b0d 100644
+--- a/rebuild/src/compiled/00/8d/CGameScriptThing_MsgIsHitByWithProjectileWeapon_008d15b0.cpp
++++ b/rebuild/src/compiled/00/8d/CGameScriptThing_MsgIsHitByWithProjectileWeapon_008d15b0.cpp
+@@ -4,6 +4,7 @@
+ // Name fix (agentNF7 2026-11-10): 0x013B89FC bound as the PDB's CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass through the shared engine/CTBaseSingletonNoDefaultAlloc.h (was a private stand-in global).
+ #include "fable_compiler.h"
+ #include "engine/CBaseObject.h"
++#define FABLE_RETAIL_CTCENTITYEVENTS_GETEVENT_DECL
+ #include "engine/CTCEntityEvents.h"
+ #include "engine/CQuestManager.h"
+ #include "engine/CSpawnedFuncBase.h"
+@@ -11,15 +12,14 @@
+ #include "engine/_quarantine/CThing.h"
+ #undef CThing
+ class CTCBase;
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>
+-template <class K, class V> class CKeyPairCompareLess;
+-template <class K, class V, class TCompare> class CVectorMap;
+-typedef std::pair<ETCInterfaceType, CTCBase*> ComponentEntry;
+-template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:ComponentEntry *Start,*Finish,*Capacity;const ComponentEntry* LowerBound(const ETCInterfaceType& key) const;};
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > ComponentMap; //004365B0
++// The component map is the shared CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<..> > of engine/CVectorMap.h (0x10 bytes, as the
++//   landed 0x008D16D0), in place of a local std::pair / CVectorMap stand-in that clashed with STLport (kit LF10_GETEVENT_1: the shared
++//   NEntityEvents_EventFilters.h pulls stlport/fable_containers.h); the call still binds 0x004365B0.
++#include "engine/ETCInterfaceType.h"
++#include "engine/CVectorMap.h"
++typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > ComponentMap;
+ // Quarantined CThing donor has Components+48, retail has+44; lifecycle+91 confirmed by native.
+-struct CThingNative{void* VTable;unsigned char Base[0x1c];unsigned int UsingComponents[9];ComponentMap Components;unsigned char Metadata[0x41];unsigned char LifeFlags;};
++struct CThingNative{void* VTable;unsigned char Base[0x1c];unsigned int UsingComponents[9];ComponentMap Components;unsigned char Metadata[0x3D];unsigned char LifeFlags;};
+ struct IntelligentInfo{CThingNative* Object;long References;};
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+@@ -44,12 +44,16 @@ class CHitParameters;
+ struct HitEventBase:EventBase {HitEventBase(const CHitParameters&);virtual ~HitEventBase();virtual long GetLifeTime()const;virtual bool IsFlourish()const;CHitParameters* HitParams;void*HitParamsInfo;CThingNative* GetPHitBy()const;float GetBuildupTime()const;}; // PDB008078C0 ctor,00807010 virtual IsFlourish; native00810F30 GetBuildupTime
+ struct HitByEvent:HitEventBase {HitByEvent(const CHitParameters&);virtual ~HitByEvent();virtual NEntityEvents::EEventType GetType()const;}; // PDB00815E20 genuine const-reference ctor
+ 
+-struct ScriptNameFilter {CCharString ScriptName;ScriptNameFilter(const CCharString& s):ScriptName(s){}};
+-struct ShotFilter {ShotFilter(){}};
+-struct CreatedBeforeOrOn{long Frame;CreatedBeforeOrOn(long f):Frame(f){}};
+-struct CreatedAfter{long Frame;CreatedAfter(long f):Frame(f){}};
+-struct Bind4 {const ShotFilter*First;const ScriptNameFilter*Second;const CreatedBeforeOrOn*Third;const CreatedAfter*Fourth;Bind4(const ShotFilter&a,const ScriptNameFilter&b,const CreatedBeforeOrOn&c,const CreatedAfter&d):First(&a),Second(&b),Third(&c),Fourth(&d){}};
+-struct EntityEventsMethods:CTCEntityEvents{bool GetEvent_008d4cd0(HitByEvent**,const Bind4&)const;}; //008D4CD0 PDB0090B9D0
++// Caller retype (kit LF10_GETEVENT_1): the event query calls the PDB member template CTCEntityEvents::GetEvent<CEventHitBy,
++//   CFilter_Bind4<CIsHitEventHitByShot, CIsHitEventHitByThingWithScriptName, CIsEventCreatedBeforeOrOn, CIsEventCreatedAfter> > (0x008D4CD0;
++//   Ego_r.pdb 0x0090B9D0 / FableWin.pdb 0x02B07A80) through the header's GETEVENT_DECL opt-in, with the PDB filter classes (NEntityEvents)
++//   and the shared engine/CFilter_Bind4.h / NEntityEvents_EventFilters.h (its FRAME_FILTERS + SCRIPTNAME_FILTER opt-ins), in place of the made-up EntityEventsMethods::GetEvent_008d4cd0 and its local Bind4 / filter names.
++#include "engine/CFilter_Bind4.h"
++#define FABLE_RETAIL_NENTITYEVENTS_FRAME_FILTERS
++#define FABLE_RETAIL_NENTITYEVENTS_SCRIPTNAME_FILTER                  // needs the complete CCharString above
++#include "engine/NEntityEvents_EventFilters.h"
++typedef CFilter_Bind4<NEntityEvents::CIsHitEventHitByShot, NEntityEvents::CIsHitEventHitByThingWithScriptName,
++    NEntityEvents::CIsEventCreatedBeforeOrOn, NEntityEvents::CIsEventCreatedAfter> CShotByNameFilter;
+ // HP11 (RHP10-2): the stand-in CGameScriptThing (flat CGameScriptThing) replaced by engine/CGameScriptThing.h's retail branch with the override list.
+ #define FABLE_RETAIL_CGAMESCRIPTTHING
+ #define FABLE_RETAIL_CGAMESCRIPTTHING_VIRTUALS
+@@ -65,10 +69,10 @@ bool CGameScriptThing::MsgIsHitByWithProjectileWeapon(const CCharString& name,fl
+  long current=CurrentFrame(reinterpret_cast<QuestManagerNative*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->PQuestCurrentlyRunning);
+  CThingNative* thing=p->Get();
+  if(thing->UsingComponents[2]&4) {
+- EntityEventsMethods* events;
+- {ETCInterfaceType key = (ETCInterfaceType)(66);ComponentMap* map=&thing->Components;const ComponentEntry*it=map->LowerBound(key);const ComponentEntry*end=map->Finish;events=static_cast<EntityEventsMethods*>(((void*)(it==end||it->first>66?end:it)->second));}
+- HitByEvent* event;
+- if(events->GetEvent_008d4cd0(&event,Bind4(ShotFilter(),ScriptNameFilter(name),CreatedBeforeOrOn(current),CreatedAfter(last)))){buildup=event->GetBuildupTime();return true;}
++ const CTCEntityEvents* events;
++ {ETCInterfaceType key = (ETCInterfaceType)(66);const ComponentMap* map=&thing->Components;const ComponentMap::value_type*it=map->LowerBound(key);const ComponentMap::value_type*end=map->end();events=static_cast<const CTCEntityEvents*>(((void*)(it==end||it->first>66?end:it)->second));}
++ NEntityEvents::CEventHitBy* event;
++ if(events->GetEvent(&event,CShotByNameFilter(NEntityEvents::CIsHitEventHitByShot(),NEntityEvents::CIsHitEventHitByThingWithScriptName(name),NEntityEvents::CIsEventCreatedBeforeOrOn(current),NEntityEvents::CIsEventCreatedAfter(last)))){buildup=reinterpret_cast<HitByEvent*>(event)->GetBuildupTime();return true;}
+  }
+  }
+  return false;
+diff --git a/rebuild/src/compiled/00/8d/CGameScriptThing_MsgPerformedFlourish_008d16d0.cpp b/rebuild/src/compiled/00/8d/CGameScriptThing_MsgPerformedFlourish_008d16d0.cpp
+index d300d112d0..6b8350edf9 100644
+--- a/rebuild/src/compiled/00/8d/CGameScriptThing_MsgPerformedFlourish_008d16d0.cpp
++++ b/rebuild/src/compiled/00/8d/CGameScriptThing_MsgPerformedFlourish_008d16d0.cpp
+@@ -3,6 +3,7 @@
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Name fix (agentNF7 2026-11-10): 0x013B89FC bound as the PDB's CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass through the shared engine/CTBaseSingletonNoDefaultAlloc.h (was a private stand-in global).
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_CTCENTITYEVENTS_GETEVENT_DECL
+ #include "engine/CTCEntityEvents.h"
+ #include "engine/CQuestManager.h"
+ #include "engine/CSpawnedFuncBase.h"
+@@ -33,13 +34,15 @@ struct QuestManagerNative{unsigned char State[0x88];ActiveQuest* PQuestCurrently
+ // 0x013B89FC = CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass (private static; reached through the public inline Get())
+ FABLE_FORCEINLINE long LastFrame(ActiveQuest* q){return q&&q->Script?q->Script->PActiveThread->LastScriptFrame:0;}
+ FABLE_FORCEINLINE long CurrentFrame(ActiveQuest* q){return q&&q->Script?q->Script->PActiveThread->CurrentScriptFrame:0;}
+-struct CreatedBeforeOrOn{long Frame;CreatedBeforeOrOn(long f):Frame(f){}};
+-struct CreatedAfter{long Frame;CreatedAfter(long f):Frame(f){}};
+-struct HitWithFlourish{};
+-struct Bind2{const CreatedBeforeOrOn*First;const CreatedAfter*Second;Bind2(const CreatedBeforeOrOn&a,const CreatedAfter&b):First(&a),Second(&b){}};
+-struct Bind3{const HitWithFlourish*First;const CreatedBeforeOrOn*Second;const CreatedAfter*Third;Bind3(const HitWithFlourish&a,const CreatedBeforeOrOn&b,const CreatedAfter&c):First(&a),Second(&b),Third(&c){}};
+-struct EventBase;
+-struct EntityEventsMethods:CTCEntityEvents{bool GetFlourishEvent(EventBase**,const Bind2&);bool GetSuccessfulFlourishEvent(EventBase**,const Bind3&);}; //008D4D90/008D4E30
++// Caller retype (kit LF10_GETEVENT_1): the event query calls the PDB member template CTCEntityEvents::GetEvent<
++//   CEventAttackedWithFlourishWithoutHittingAnything, CFilter_Bind2<CIsEventCreatedBeforeOrOn, CIsEventCreatedAfter> > (0x008D4D90;
++//   Ego_r.pdb 0x0090BA90 / FableWin.pdb 0x02B07C50) through the header's GETEVENT_DECL opt-in, with the PDB filter classes (NEntityEvents)
++//   and the shared engine/CFilter_Bind2.h and engine/NEntityEvents_EventFilters.h (its FRAME_FILTERS opt-in), in place of the made-up EntityEventsMethods::GetFlourishEvent and its local Bind2 / filter names.
++#include "engine/CFilter_Bind2.h"
++#define FABLE_RETAIL_NENTITYEVENTS_FRAME_FILTERS
++#include "engine/NEntityEvents_EventFilters.h"
++namespace NEntityEvents { class CEventAttackedWithFlourishWithoutHittingAnything; }
++typedef CFilter_Bind2<NEntityEvents::CIsEventCreatedBeforeOrOn, NEntityEvents::CIsEventCreatedAfter> CInFramesFilter;
+ // HP11 (RHP10-2): the stand-in CGameScriptThing (flat CGameScriptThing) replaced by engine/CGameScriptThing.h's retail branch with the override list.
+ #define FABLE_RETAIL_CGAMESCRIPTTHING
+ #define FABLE_RETAIL_CGAMESCRIPTTHING_VIRTUALS
+@@ -53,5 +56,5 @@ struct EntityEventsMethods:CTCEntityEvents{bool GetFlourishEvent(EventBase**,con
+ bool CGameScriptThing::MsgPerformedFlourish()const{
+  const PointerView* p=reinterpret_cast<const PointerView*>(&PThing);if(((CThingNative*)((CBaseIntelligentPointer*)p)->GetPItem())&&!(((CThingNative*)((CBaseIntelligentPointer*)p)->GetPItem())->LifeFlags&1)){
+  long last=LastFrame(reinterpret_cast<QuestManagerNative*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->PQuestCurrentlyRunning);long current=CurrentFrame(reinterpret_cast<QuestManagerNative*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->PQuestCurrentlyRunning);
+- CThingNative* thing=((CThingNative*)((CBaseIntelligentPointer*)p)->GetPItem());if(thing->UsingComponents[2]&4){EntityEventsMethods* events;{ETCInterfaceType key=(ETCInterfaceType)66;const ComponentMap* map=&thing->Components;const ComponentMap::value_type* it=map->LowerBound(key);const ComponentMap::value_type* end=map->end();events=(EntityEventsMethods*)(it==end||it->first>66?end:it)->second;}EventBase* event;if(events->GetFlourishEvent(&event,Bind2(CreatedBeforeOrOn(current),CreatedAfter(last))))return true;}}return false;
++ CThingNative* thing=((CThingNative*)((CBaseIntelligentPointer*)p)->GetPItem());if(thing->UsingComponents[2]&4){const CTCEntityEvents* events;{ETCInterfaceType key=(ETCInterfaceType)66;const ComponentMap* map=&thing->Components;const ComponentMap::value_type* it=map->LowerBound(key);const ComponentMap::value_type* end=map->end();events=(const CTCEntityEvents*)(it==end||it->first>66?end:it)->second;}NEntityEvents::CEventAttackedWithFlourishWithoutHittingAnything* event;if(events->GetEvent(&event,CInFramesFilter(NEntityEvents::CIsEventCreatedBeforeOrOn(current),NEntityEvents::CIsEventCreatedAfter(last))))return true;}}return false;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/8d/CGameScriptThing_MsgWhoHitMe_008d1890.cpp b/rebuild/src/compiled/00/8d/CGameScriptThing_MsgWhoHitMe_008d1890.cpp
+index fa0e1bf2e4..dd8f212c16 100644
+--- a/rebuild/src/compiled/00/8d/CGameScriptThing_MsgWhoHitMe_008d1890.cpp
++++ b/rebuild/src/compiled/00/8d/CGameScriptThing_MsgWhoHitMe_008d1890.cpp
+@@ -10,6 +10,7 @@
+ struct ScriptMethods;
+ #include "engine/C3DVector.h"
+ #include "engine/CGameScriptThing.h"
++#define FABLE_RETAIL_CTCENTITYEVENTS_GETEVENT_DECL
+ #include "engine/CTCEntityEvents.h"
+ #include "engine/CQuestManager.h"
+ #include "engine/CSpawnedFuncBase.h"
+@@ -17,15 +18,14 @@ struct ScriptMethods;
+ #include "engine/_quarantine/CThing.h"
+ #undef CThing
+ class CTCBase;
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>
+-template <class K, class V> class CKeyPairCompareLess;
+-template <class K, class V, class TCompare> class CVectorMap;
+-typedef std::pair<ETCInterfaceType, CTCBase*> ComponentEntry;
+-template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:ComponentEntry *Start,*Finish,*Capacity;const ComponentEntry* LowerBound(const ETCInterfaceType& key) const;};
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > ComponentMap; //004365B0
++// The component map is the shared CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<..> > of engine/CVectorMap.h (0x10 bytes, as the
++//   landed 0x008D16D0), in place of a local std::pair / CVectorMap stand-in that clashed with STLport (kit LF10_GETEVENT_1: the shared
++//   NEntityEvents_EventFilters.h pulls stlport/fable_containers.h); the call still binds 0x004365B0.
++#include "engine/ETCInterfaceType.h"
++#include "engine/CVectorMap.h"
++typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > ComponentMap;
+ // Quarantined CThing donor has Components+48, retail has+44; lifecycle+91 confirmed by native.
+-struct CThingNative{void* VTable;unsigned char Base[0x1c];unsigned int UsingComponents[9];ComponentMap Components;unsigned char Metadata[0x41];unsigned char LifeFlags; ScriptMethods GetScriptThing()const;}; //004C7E50 const per PDB004C9A10
++struct CThingNative{void* VTable;unsigned char Base[0x1c];unsigned int UsingComponents[9];ComponentMap Components;unsigned char Metadata[0x3D];unsigned char LifeFlags; ScriptMethods GetScriptThing()const;}; //004C7E50 const per PDB004C9A10
+ namespace std {template<class T>class allocator;template<class T,class A>class vector;}
+ typedef long EAIStateGroupTypeABI;typedef long EScriptAIPriorityABI;typedef long EHeroAbilityABI; // enum ABI declarations only
+ struct CBaseClassNative{CBaseClassNative();virtual ~CBaseClassNative();}; //0099A2D0 ctor,0099A2E0 dtor,VT01231710
+@@ -151,11 +151,14 @@ namespace NEntityEvents { class CEventHitBase { public: CThing * GetPHitBy(void)
+ struct HitEventBase:EventBase {HitEventBase(const CHitParameters&);virtual ~HitEventBase();virtual long GetLifeTime()const;virtual bool IsFlourish()const;CHitParameters* HitParams;void*HitParamsInfo;CThingNative* GetPHitBy()const;float GetBuildupTime()const;}; // PDB008078C0 ctor,00807010 virtual IsFlourish; native00810F30 GetBuildupTime
+ struct HitByEvent:HitEventBase {HitByEvent(const CHitParameters&);virtual ~HitByEvent();virtual NEntityEvents::EEventType GetType()const;}; // PDB00815E20 genuine const-reference ctor
+ 
+-struct HasHitByThing {HasHitByThing(){}};
+-struct CreatedAfter {long Frame;CreatedAfter(long f):Frame(f){}};
+-struct CreatedBeforeOrOn {long Frame;CreatedBeforeOrOn(long f):Frame(f){}};
+-struct Bind3 {const HasHitByThing* First;const CreatedAfter* Second;const CreatedBeforeOrOn* Third;Bind3(const HasHitByThing&a,const CreatedAfter&b,const CreatedBeforeOrOn&c):First(&a),Second(&b),Third(&c){}};
+-struct EntityEventsMethods:CTCEntityEvents { bool GetEvent(const HitByEvent**,const Bind3&)const; }; //008D4ED0, PDB0090BBE0
++// Caller retype (kit LF10_GETEVENT_1): the event query calls the PDB member template CTCEntityEvents::GetEvent<const CEventHitBy,
++//   CFilter_Bind3<CIsHitEventHasHitByThing, CIsEventCreatedAfter, CIsEventCreatedBeforeOrOn> > (0x008D4ED0; Ego_r.pdb 0x0090BBE0 /
++//   FableWin.pdb 0x02B08010) through the header's GETEVENT_DECL opt-in, with the PDB filter classes (NEntityEvents) and the shared
++//   engine/CFilter_Bind3.h / NEntityEvents_EventFilters.h (its FRAME_FILTERS opt-in), in place of the made-up EntityEventsMethods::GetEvent and its local Bind3 / filter names.
++#include "engine/CFilter_Bind3.h"
++#define FABLE_RETAIL_NENTITYEVENTS_FRAME_FILTERS
++#include "engine/NEntityEvents_EventFilters.h"
++typedef CFilter_Bind3<NEntityEvents::CIsHitEventHasHitByThing, NEntityEvents::CIsEventCreatedAfter, NEntityEvents::CIsEventCreatedBeforeOrOn> CHasHitByInFramesFilter;
+ struct CGameScriptThingMethods:CGameScriptThing{ScriptMethods MsgWhoHitMe()const;};
+ ScriptMethods CGameScriptThingMethods::MsgWhoHitMe()const {
+  const PointerView* p=reinterpret_cast<const PointerView*>(PThing);
+@@ -164,10 +167,10 @@ ScriptMethods CGameScriptThingMethods::MsgWhoHitMe()const {
+  long current=CurrentFrame(reinterpret_cast<QuestManagerNative*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->PQuestCurrentlyRunning);
+  CThingNative* thing=p->Get();
+  if(thing->UsingComponents[2]&4) {
+- EntityEventsMethods* events;
+- {ETCInterfaceType key = (ETCInterfaceType)(66);ComponentMap* map=&thing->Components;const ComponentEntry*it=map->LowerBound(key);const ComponentEntry*end=map->Finish;events=static_cast<EntityEventsMethods*>(((void*)(it==end||it->first>66?end:it)->second));}
+- const HitByEvent* event;
+- if(events->GetEvent(&event,Bind3(HasHitByThing(),CreatedAfter(last),CreatedBeforeOrOn(current))))return reinterpret_cast<CThingNative *>(reinterpret_cast<const NEntityEvents::CEventHitBase*>(event)->GetPHitBy())->GetScriptThing();
++ const CTCEntityEvents* events;
++ {ETCInterfaceType key = (ETCInterfaceType)(66);const ComponentMap* map=&thing->Components;const ComponentMap::value_type*it=map->LowerBound(key);const ComponentMap::value_type*end=map->end();events=static_cast<const CTCEntityEvents*>(((void*)(it==end||it->first>66?end:it)->second));}
++ const NEntityEvents::CEventHitBy* event;
++ if(events->GetEvent(&event,CHasHitByInFramesFilter(NEntityEvents::CIsHitEventHasHitByThing(),NEntityEvents::CIsEventCreatedAfter(last),NEntityEvents::CIsEventCreatedBeforeOrOn(current))))return reinterpret_cast<CThingNative *>(reinterpret_cast<const NEntityEvents::CEventHitBase*>(event)->GetPHitBy())->GetScriptThing();
+ 
+  }
+  }
+diff --git a/rebuild/src/compiled/00/8d/CTCEntityEvents_GetEvent_008d4cd0.cpp b/rebuild/src/compiled/00/8d/CTCEntityEvents_GetEvent_008d4cd0.cpp
+index 2fe8d66dcf..fe38584a63 100644
+--- a/rebuild/src/compiled/00/8d/CTCEntityEvents_GetEvent_008d4cd0.cpp
++++ b/rebuild/src/compiled/00/8d/CTCEntityEvents_GetEvent_008d4cd0.cpp
+@@ -8,6 +8,10 @@
+ // sizes from Ego_r.pdb: the empty filters are 1 byte, the CFilter_BindN hold their filters by reference).
+ // Shape: the loop copies each counted pointer (count ++ / -- with the DeleteFunc + operator delete release on
+ // both exits); rend() is re-read through `this` every iteration; *out is stored before the copy is released.
++// Scope (kit LF10_GETEVENT_1): the member is CTCEntityEvents::GetEvent on the shared header (Ego_r.pdb / FableWin.pdb
++//   ??$GetEvent@...@CTCEntityEvents@@QBE...; the header's declaration opt-in, as the landed rows 0x0096BAC0 / 0x0096BC20), in place of a
++//   made-up derived class CTCEntityEventsMethods; the event list is read through the same cast of the opaque Events member.
++#define FABLE_RETAIL_CTCENTITYEVENTS_GETEVENT_DECL
+ #include "engine/CTCEntityEvents.h"
+ 
+ void __cdecl operator delete(void* block);            // 0x00BFE9BC
+@@ -93,16 +97,12 @@ struct CEventList {
+     reverse_iterator rend() const { return reverse_iterator(begin()); }
+ };
+ 
+-struct CTCEntityEventsMethods : CTCEntityEvents {
+-    const CEventList& GetEvents() const { return *(const CEventList*)Events; }
+-    template <class TEvent, class TFilter> bool GetEvent(TEvent** out, const TFilter& filter) const;
+-};
+ 
+ // The newest event of TEvent's type that passes the filter: stored to *out, true; false when none.
+ template <class TEvent, class TFilter>
+-bool CTCEntityEventsMethods::GetEvent(TEvent** out, const TFilter& filter) const
++bool CTCEntityEvents::GetEvent(TEvent** out, const TFilter& filter) const
+ {
+-    for (CEventList::reverse_iterator it = GetEvents().rbegin(); it != GetEvents().rend(); ++it)
++    for (CEventList::reverse_iterator it = (*(const CEventList*)Events).rbegin(); it != (*(const CEventList*)Events).rend(); ++it)
+     {
+         CCountedPointer<NEntityEvents::CEventBase> event = *it;
+         if (event->GetType() == TEvent::EventType && filter((TEvent*)event.Data))
+@@ -114,4 +114,4 @@ bool CTCEntityEventsMethods::GetEvent(TEvent** out, const TFilter& filter) const
+     return false;
+ }
+ 
+-template bool CTCEntityEventsMethods::GetEvent<NEntityEvents::CEventHitBy, CFilter_Bind4<NEntityEvents::CIsHitEventHitByShot, NEntityEvents::CIsHitEventHitByThingWithScriptName, NEntityEvents::CIsEventCreatedBeforeOrOn, NEntityEvents::CIsEventCreatedAfter > >(NEntityEvents::CEventHitBy**, const CFilter_Bind4<NEntityEvents::CIsHitEventHitByShot, NEntityEvents::CIsHitEventHitByThingWithScriptName, NEntityEvents::CIsEventCreatedBeforeOrOn, NEntityEvents::CIsEventCreatedAfter >&) const;
+\ No newline at end of file
++template bool CTCEntityEvents::GetEvent<NEntityEvents::CEventHitBy, CFilter_Bind4<NEntityEvents::CIsHitEventHitByShot, NEntityEvents::CIsHitEventHitByThingWithScriptName, NEntityEvents::CIsEventCreatedBeforeOrOn, NEntityEvents::CIsEventCreatedAfter > >(NEntityEvents::CEventHitBy**, const CFilter_Bind4<NEntityEvents::CIsHitEventHitByShot, NEntityEvents::CIsHitEventHitByThingWithScriptName, NEntityEvents::CIsEventCreatedBeforeOrOn, NEntityEvents::CIsEventCreatedAfter >&) const;
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/8d/CTCEntityEvents_GetEvent_008d4d90.cpp b/rebuild/src/compiled/00/8d/CTCEntityEvents_GetEvent_008d4d90.cpp
+index d04f44e251..eb3b2bb994 100644
+--- a/rebuild/src/compiled/00/8d/CTCEntityEvents_GetEvent_008d4d90.cpp
++++ b/rebuild/src/compiled/00/8d/CTCEntityEvents_GetEvent_008d4d90.cpp
+@@ -7,6 +7,10 @@
+ // the counted pointer, the event base and the filters are local models (CEventBase from Ego_r.pdb).
+ // Shape: the loop copies each counted pointer (count ++ / -- with the DeleteFunc + operator delete release on
+ // both exits); rend() is re-read through `this` every iteration; *out is stored before the copy is released.
++// Scope (kit LF10_GETEVENT_1): the member is CTCEntityEvents::GetEvent on the shared header (Ego_r.pdb / FableWin.pdb
++//   ??$GetEvent@...@CTCEntityEvents@@QBE...; the header's declaration opt-in, as the landed rows 0x0096BAC0 / 0x0096BC20), in place of a
++//   made-up derived class CTCEntityEventsMethods; the event list is read through the same cast of the opaque Events member.
++#define FABLE_RETAIL_CTCENTITYEVENTS_GETEVENT_DECL
+ #include "engine/CTCEntityEvents.h"
+ 
+ void __cdecl operator delete(void* block);            // 0x00BFE9BC
+@@ -60,16 +64,12 @@ namespace NEntityEvents {
+ class CEventAttackedWithFlourishWithoutHittingAnything : public CEventBase { public: enum { EventType = 0x20 }; };
+ }
+ 
+-struct CTCEntityEventsMethods : CTCEntityEvents {
+-    const CEventList& GetEvents() const { return *(const CEventList*)Events; }
+-    template <class TEvent, class TFilter> bool GetEvent(TEvent** out, const TFilter& filter) const;
+-};
+ 
+ // The newest event of TEvent's type that passes the filter: stored to *out, true; false when none.
+ template <class TEvent, class TFilter>
+-bool CTCEntityEventsMethods::GetEvent(TEvent** out, const TFilter& filter) const
++bool CTCEntityEvents::GetEvent(TEvent** out, const TFilter& filter) const
+ {
+-    for (CEventList::reverse_iterator it = GetEvents().rbegin(); it != GetEvents().rend(); ++it)
++    for (CEventList::reverse_iterator it = (*(const CEventList*)Events).rbegin(); it != (*(const CEventList*)Events).rend(); ++it)
+     {
+         CCountedPointer<CEventBase> event = *it;
+         if (event->GetType() == TEvent::EventType && filter(*(TEvent*)event.Data))
+@@ -81,4 +81,4 @@ bool CTCEntityEventsMethods::GetEvent(TEvent** out, const TFilter& filter) const
+     return false;
+ }
+ 
+-template bool CTCEntityEventsMethods::GetEvent<NEntityEvents::CEventAttackedWithFlourishWithoutHittingAnything, CFilter_Bind2<NEntityEvents::CIsEventCreatedBeforeOrOn, NEntityEvents::CIsEventCreatedAfter> >(NEntityEvents::CEventAttackedWithFlourishWithoutHittingAnything**, const CFilter_Bind2<NEntityEvents::CIsEventCreatedBeforeOrOn, NEntityEvents::CIsEventCreatedAfter>&) const;
+\ No newline at end of file
++template bool CTCEntityEvents::GetEvent<NEntityEvents::CEventAttackedWithFlourishWithoutHittingAnything, CFilter_Bind2<NEntityEvents::CIsEventCreatedBeforeOrOn, NEntityEvents::CIsEventCreatedAfter> >(NEntityEvents::CEventAttackedWithFlourishWithoutHittingAnything**, const CFilter_Bind2<NEntityEvents::CIsEventCreatedBeforeOrOn, NEntityEvents::CIsEventCreatedAfter>&) const;
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/8d/CTCEntityEvents_GetEvent_008d4ed0.cpp b/rebuild/src/compiled/00/8d/CTCEntityEvents_GetEvent_008d4ed0.cpp
+index 487d4a2371..b1cf0953d8 100644
+--- a/rebuild/src/compiled/00/8d/CTCEntityEvents_GetEvent_008d4ed0.cpp
++++ b/rebuild/src/compiled/00/8d/CTCEntityEvents_GetEvent_008d4ed0.cpp
+@@ -8,6 +8,10 @@
+ // sizes from Ego_r.pdb: the empty filters are 1 byte, the CFilter_BindN hold their filters by reference).
+ // Shape: the loop copies each counted pointer (count ++ / -- with the DeleteFunc + operator delete release on
+ // both exits); rend() is re-read through `this` every iteration; *out is stored before the copy is released.
++// Scope (kit LF10_GETEVENT_1): the member is CTCEntityEvents::GetEvent on the shared header (Ego_r.pdb / FableWin.pdb
++//   ??$GetEvent@...@CTCEntityEvents@@QBE...; the header's declaration opt-in, as the landed rows 0x0096BAC0 / 0x0096BC20), in place of a
++//   made-up derived class CTCEntityEventsMethods; the event list is read through the same cast of the opaque Events member.
++#define FABLE_RETAIL_CTCENTITYEVENTS_GETEVENT_DECL
+ #include "engine/CTCEntityEvents.h"
+ 
+ void __cdecl operator delete(void* block);            // 0x00BFE9BC
+@@ -88,16 +92,12 @@ struct CEventList {
+     reverse_iterator rend() const { return reverse_iterator(begin()); }
+ };
+ 
+-struct CTCEntityEventsMethods : CTCEntityEvents {
+-    const CEventList& GetEvents() const { return *(const CEventList*)Events; }
+-    template <class TEvent, class TFilter> bool GetEvent(TEvent** out, const TFilter& filter) const;
+-};
+ 
+ // The newest event of TEvent's type that passes the filter: stored to *out, true; false when none.
+ template <class TEvent, class TFilter>
+-bool CTCEntityEventsMethods::GetEvent(TEvent** out, const TFilter& filter) const
++bool CTCEntityEvents::GetEvent(TEvent** out, const TFilter& filter) const
+ {
+-    for (CEventList::reverse_iterator it = GetEvents().rbegin(); it != GetEvents().rend(); ++it)
++    for (CEventList::reverse_iterator it = (*(const CEventList*)Events).rbegin(); it != (*(const CEventList*)Events).rend(); ++it)
+     {
+         CCountedPointer<NEntityEvents::CEventBase> event = *it;
+         if (event->GetType() == TEvent::EventType && filter((TEvent*)event.Data))
+@@ -109,4 +109,4 @@ bool CTCEntityEventsMethods::GetEvent(TEvent** out, const TFilter& filter) const
+     return false;
+ }
+ 
+-template bool CTCEntityEventsMethods::GetEvent<const NEntityEvents::CEventHitBy, CFilter_Bind3<NEntityEvents::CIsHitEventHasHitByThing, NEntityEvents::CIsEventCreatedAfter, NEntityEvents::CIsEventCreatedBeforeOrOn > >(const NEntityEvents::CEventHitBy**, const CFilter_Bind3<NEntityEvents::CIsHitEventHasHitByThing, NEntityEvents::CIsEventCreatedAfter, NEntityEvents::CIsEventCreatedBeforeOrOn >&) const;
+\ No newline at end of file
++template bool CTCEntityEvents::GetEvent<const NEntityEvents::CEventHitBy, CFilter_Bind3<NEntityEvents::CIsHitEventHasHitByThing, NEntityEvents::CIsEventCreatedAfter, NEntityEvents::CIsEventCreatedBeforeOrOn > >(const NEntityEvents::CEventHitBy**, const CFilter_Bind3<NEntityEvents::CIsHitEventHasHitByThing, NEntityEvents::CIsEventCreatedAfter, NEntityEvents::CIsEventCreatedBeforeOrOn >&) const;
+\ No newline at end of file
