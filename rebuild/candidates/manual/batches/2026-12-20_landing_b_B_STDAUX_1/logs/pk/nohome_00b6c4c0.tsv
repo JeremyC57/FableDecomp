@@ -1,0 +1,14 @@
+??$_Construct@UCSubPatchSorterEntry@CEngineLandscapeRenderer@@U12@@std@@YAXPAUCSubPatchSorterEntry@CEngineLandscapeRenderer@@ABU12@@Z
+??$_Destroy@PAUCSubPatchSorterEntry@CEngineLandscapeRenderer@@@std@@YAXPAUCSubPatchSorterEntry@CEngineLandscapeRenderer@@0@Z
+??$_Destroy@UCSubPatchSorterEntry@CEngineLandscapeRenderer@@@std@@YAXPAUCSubPatchSorterEntry@CEngineLandscapeRenderer@@@Z
+??$__destroy@PAUCSubPatchSorterEntry@CEngineLandscapeRenderer@@U12@@std@@YAXPAUCSubPatchSorterEntry@CEngineLandscapeRenderer@@00@Z
+??$__destroy_aux@PAUCSubPatchSorterEntry@CEngineLandscapeRenderer@@@std@@YAXPAUCSubPatchSorterEntry@CEngineLandscapeRenderer@@0ABU__false_type@0@@Z
+??$__uninitialized_copy@PAUCSubPatchSorterEntry@CEngineLandscapeRenderer@@PAU12@@std@@YAPAUCSubPatchSorterEntry@CEngineLandscapeRenderer@@PAU12@00ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAUCSubPatchSorterEntry@CEngineLandscapeRenderer@@IU12@@std@@YAPAUCSubPatchSorterEntry@CEngineLandscapeRenderer@@PAU12@IABU12@ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+??0__false_type@std@@QAE@XZ
+?_M_clear@?$vector@UCSubPatchSorterEntry@CEngineLandscapeRenderer@@V?$allocator@UCSubPatchSorterEntry@CEngineLandscapeRenderer@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@UCSubPatchSorterEntry@CEngineLandscapeRenderer@@V?$allocator@UCSubPatchSorterEntry@CEngineLandscapeRenderer@@@std@@@std@@IAEXPAUCSubPatchSorterEntry@CEngineLandscapeRenderer@@00@Z
+?allocate@?$allocator@UCSubPatchSorterEntry@CEngineLandscapeRenderer@@@std@@QAEPAUCSubPatchSorterEntry@CEngineLandscapeRenderer@@IPBX@Z
+?deallocate@?$allocator@UCSubPatchSorterEntry@CEngineLandscapeRenderer@@@std@@QAEXPAUCSubPatchSorterEntry@CEngineLandscapeRenderer@@I@Z
+?size@?$vector@UCSubPatchSorterEntry@CEngineLandscapeRenderer@@V?$allocator@UCSubPatchSorterEntry@CEngineLandscapeRenderer@@@std@@@std@@QBEIXZ

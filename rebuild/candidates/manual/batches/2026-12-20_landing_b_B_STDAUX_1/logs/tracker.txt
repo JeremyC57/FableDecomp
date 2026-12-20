@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	00a311b0	split_unknown	->	agree_descriptive	1	??$__copy@PAU?$pair@KVC3DDummyObject@@@std@@PAU12@H@std@@YIPAU?$pair@KVC3DDummyObject@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	00a95c00	split_unknown	->	agree_descriptive	1	??$__copy@PAV?$CCountedPointer@VC3DGroup2@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VC3DGroup2@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	00adcc80	split_unknown	->	agree_descriptive	1	??$_M_insert_dispatch@U?$_List_iterator@VCVertexGroupBlock@@U?$_Const_traits@VCVertexGroupBlock@@@std@@@std@@@?$list@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@QAEXU?$_List_iterator@VCVertexGroupBlock@@U?$_Nonconst_traits@VCVertexGroupBlock@@@std@@@1@U?$_List_iterator@VCVertexGroupBlock@@U?$_Const_traits@VCVertexGroupBlock@@@std@@@1@1ABU__false_type@1@@Z
+MOVE	00b6c4c0	split_unknown	->	agree_descriptive	1	?_M_insert_overflow@?$vector@UCSubPatchSorterEntry@CEngineLandscapeRenderer@@V?$allocator@UCSubPatchSorterEntry@CEngineLandscapeRenderer@@@std@@@std@@IAEXPAUCSubPatchSorterEntry@CEngineLandscapeRenderer@@ABU34@ABU__false_type@2@I_N@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

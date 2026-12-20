@@ -18610,7 +18610,7 @@ address	symbol	status	leaf_given
 00a2f2d0	?LoadBinary@C3DMeshStats@@QAE_NAAVCMemoryDataInputStream@@@Z	RELOCATION_MATCH	LoadBinary
 00a30e20	??_GCOwner_00a30e20@@QAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_COwner_00a30e20
 00a31150	??$__copy@PAU?$pair@KVC3DHelperPoint@@@std@@PAU12@H@std@@YIPAU?$pair@KVC3DHelperPoint@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	MATCH	??$__copy@PAU?$pair@KVC3DHelperPoint@@@std@@PAU12@H@std@@
-00a311b0	?Copy_SElement56_00a311b0@@YIPAUSElement56@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	MATCH	Copy_SElement56_00a311b0
+00a311b0	??$__copy@PAU?$pair@KVC3DDummyObject@@@std@@PAU12@H@std@@YIPAU?$pair@KVC3DDummyObject@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	MATCH	??$__copy@PAU?$pair@KVC3DDummyObject@@@std@@PAU12@H@std@@YIPAU?$pair@KVC3DDummyObject@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
 00a31280	?__unguarded_linear_insert@std@@YIXPAU?$pair@KUSRecordInfo@std@@@1@U21@UCKeyPairCompareLess@1@@Z	MATCH	__unguarded_linear_insert
 00a312e0	??$swap@U?$pair@VCUnprovenKey_00a312e0@@VCUnprovenValue_00a312e0@@@std@@@std@@YIXAAU?$pair@VCUnprovenKey_00a312e0@@VCUnprovenValue_00a312e0@@@0@0@Z	MATCH	??$swap@
 00a31320	?__unguarded_linear_insert@std@@YIXPAU?$pair@KUC3DDummyObject@std@@@1@U21@UCKeyPairCompareLess@1@@Z	MATCH	__unguarded_linear_insert
@@ -19593,7 +19593,7 @@ address	symbol	status	leaf_given
 00a95a10	?UninitCopy_Record32_00a95a10@@YIPAUSRecord32@@PBU1@0PAU1@ABU__false_type@@@Z	MATCH	UninitCopy_Record32_00a95a10
 00a95a70	?CopyBackwardPtrs_Element32_00a95a70@@YIPAUSElement32@@PAU1@00ABU__false_type@@@Z	MATCH	CopyBackwardPtrs_Element32_00a95a70
 00a95ac0	??$__uninitialized_copy@PBV?$CCountedPointer@VC3DGroup2@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DGroup2@@@@PBV1@0PAV1@ABU__false_type@0@@Z	MATCH	??$__uninitialized_copy@PBV?$CCountedPointer@VC3DGroup2@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DGroup2@@@@PBV1@0PAV1@ABU__false_type@0@@Z
-00a95c00	?Move_CountedPointer_00a95c00@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	RELOCATION_MATCH	Move_CountedPointer_00a95c00
+00a95c00	??$__copy@PAV?$CCountedPointer@VC3DGroup2@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VC3DGroup2@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	RELOCATION_MATCH	??$__copy@PAV?$CCountedPointer@VC3DGroup2@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VC3DGroup2@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
 00a95d90	?Move_CountedPointer_00a95d90@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	RELOCATION_MATCH	Move_CountedPointer_00a95d90
 00a96000	??_GC3DClothPrimitive@@UAEPAXI@Z	RELOCATION_MATCH	??_GC3DClothPrimitive@@UAEPAXI@Z
 00a96100	??0?$vector@KV?$allocator@K@std@@@std@@QAE@I@Z	RELOCATION_MATCH	??0?$vector@K
@@ -20249,7 +20249,7 @@ address	symbol	status	leaf_given
 00adc930	??0list_T_0x18_00adc930@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x18_00adc930@std@@
 00adc950	??1list_T_00adc950@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_00adc950@std@@
 00adcb90	?reserve@?$vector@VCVertexGroupBlock@@@std@@QAEXI@Z	RELOCATION_MATCH	?reserve@?$vector@VCVertexGroupBlock
-00adcc80	??$_M_insert_dispatch@U?$_List_iterator@VCVertexGroupBlock@@ABV1@@std@@@?$list@VCVertexGroupBlock@@@std@@QAEXU?$_List_iterator@VCVertexGroupBlock@@AAV1@@1@U?$_List_iterator@VCVertexGroupBlock@@ABV1@@1@1ABU__false_type@1@@Z	RELOCATION_MATCH	??$_M_insert_dispatch@U?$_List_iterator@VCVertexGroupBlock
+00adcc80	??$_M_insert_dispatch@U?$_List_iterator@VCVertexGroupBlock@@U?$_Const_traits@VCVertexGroupBlock@@@std@@@std@@@?$list@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@QAEXU?$_List_iterator@VCVertexGroupBlock@@U?$_Nonconst_traits@VCVertexGroupBlock@@@std@@@1@U?$_List_iterator@VCVertexGroupBlock@@U?$_Const_traits@VCVertexGroupBlock@@@std@@@1@1ABU__false_type@1@@Z	RELOCATION_MATCH	??$_M_insert_dispatch@U?$_List_iterator@VCVertexGroupBlock@@U?$_Const_traits@VCVertexGroupBlock@@@std@@@std@@@?$list@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@QAEXU?$_List_iterator@VCVertexGroupBlock@@U?$_Nonconst_traits@VCVertexGroupBlock@@@std@@@1@U?$_List_iterator@VCVertexGroupBlock@@U?$_Const_traits@VCVertexGroupBlock@@@std@@@1@1ABU__false_type@1@@Z
 00adce60	?_M_insert_overflow@?$vector@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@IAEXPAVCVertexGroupBlock@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@VCVertexGroupBlock@@
 00add0e0	??_GCFile@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
 00add130	?OnFileReadCompletion@CLHFileCompletionCallback@@UAEX_N@Z	MATCH	?OnFileReadCompletion@CLHFileCompletionCallback@@
@@ -21034,7 +21034,7 @@ address	symbol	status	leaf_given
 00b6c0d0	?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z	MATCH	erase
 00b6c120	?_M_insert_overflow@?$vector@VCVertexShader@@V?$allocator@VCVertexShader@@@std@@@std@@IAEXPAVCVertexShader@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@VCVertexShader@@
 00b6c380	??1CBufferTriple_00b6c380@@QAE@XZ	RELOCATION_MATCH	??1CBufferTriple_00b6c380@
-00b6c4c0	?_M_insert_overflow@?$vector@VCUnprovenElement_00b6c4c0@@V?$allocator@VCUnprovenElement_00b6c4c0@@@std@@@std@@IAEXPAVCUnprovenElement_00b6c4c0@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@VCUnprovenElement_00b6c4c0@@V?$allocator@
+00b6c4c0	?_M_insert_overflow@?$vector@UCSubPatchSorterEntry@CEngineLandscapeRenderer@@V?$allocator@UCSubPatchSorterEntry@CEngineLandscapeRenderer@@@std@@@std@@IAEXPAUCSubPatchSorterEntry@CEngineLandscapeRenderer@@ABU34@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@UCSubPatchSorterEntry@CEngineLandscapeRenderer@@V?$allocator@UCSubPatchSorterEntry@CEngineLandscapeRenderer@@@std@@@std@@IAEXPAUCSubPatchSorterEntry@CEngineLandscapeRenderer@@ABU34@ABU__false_type@2@I_N@Z
 00b6c980	?CLandscapePatchTesselator_GetSizeOfVertex@@YIHXZ	MATCH	GetSizeOfVertex
 00b6c990	?GetBridgeVertexBufferSize@CLandscapePatchTesselator@@EAEJXZ	MATCH	?GetBridgeVertexBufferSize@CLandscapePatchTesselator@@EAEJXZ
 00b6c9b0	?GetBridgeVertexBufferAsCArray@CLandscapePatchTesselator@@EAEPAEXZ	MATCH	?GetBridgeVertexBufferAsCArray@CLandscapePatchTesselator@@EAEPAEXZ

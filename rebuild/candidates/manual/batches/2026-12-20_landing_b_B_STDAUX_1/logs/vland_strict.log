@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00a311b0   MATCH            PASS   __copy
+00b6c4c0   RELOCATION_MATCH PASS   _M_insert_overflow
+
+WINS: 2
+  00a311b0 MATCH _global::??$__copy@PAU?$pair@KVC3DDummyObject@@@std@@PAU12@H@std@@YIPAU?$pair@KVC3DDummyObject@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00b6c4c0 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@UCSubPatchSorterEntry@CEngineLandscapeRenderer@@V?$allocator@UCSubPatchSorterEntry@CEngineLandscapeRenderer@@@std@@@std@@IAEXPAUCSubPatchSorterEntry@CEngineLandscapeRenderer@@ABU34@ABU__false_type@2@I_N@Z

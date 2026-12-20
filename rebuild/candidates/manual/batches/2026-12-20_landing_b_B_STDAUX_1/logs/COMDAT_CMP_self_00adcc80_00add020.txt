@@ -1,0 +1,10 @@
+selection	2	2	same
+size	168	168	same
+value	0	0	same
+bytes	12a81357c0188fa56fe459e0d7fcc2b02f6981d3	12a81357c0188fa56fe459e0d7fcc2b02f6981d3	same
+relocs	4	4	same
+  reloc	+17	type 20	_malloc
+  reloc	+47	type 20	_malloc
+  reloc	+69	type 20	_memmove
+  reloc	+7d	type 20	??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV01@@Z
+IDENTICAL
