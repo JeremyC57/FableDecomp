@@ -26,6 +26,7 @@ EOM
 # agents/B/README.md; same rule as link_first/coordinator/merge_b.sh). A trial merge (--no-commit) is checked against HEAD, so A commits
 # that B already merged never read as B's; on a path outside the allowlist the merge is aborted and the refusal logged, never forced.
 BALLOW='^(rebuild/candidates/manual/naming/link_first/agents/B/|rebuild/candidates/manual/COORDINATION_CLAIMS\.tsv$|docs/journal/2026-11/COORDINATION_LOG\.md$)'
+git fetch -q origin FullDecomp && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; python3 $C/mergefix.py >/dev/null || stop "merge conflict with origin/FullDecomp"   # A's own new commits first, so they never read as B's
 if git fetch -q origin FullDecomp-B; then
   git merge -q --no-commit --no-ff FETCH_HEAD >/dev/null 2>&1
   if git rev-parse -q --verify MERGE_HEAD >/dev/null; then
