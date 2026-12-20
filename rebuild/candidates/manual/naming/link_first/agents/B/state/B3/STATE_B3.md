@@ -143,3 +143,37 @@ Re-check at HEAD 0da6dfa284: 85 rows -> 4 agree_pdb (done earlier), 29 already i
 - Next for a successor: 0x00BEEB80 unit above; then 0x009B79B0's caller 0x009AE5F0 (CDefinitionManager::RemoveUnusedMemory, local CArray<SSubDefEntry>)
   to clear 0x009B79B0; 0x009B0170 RemoveSubDef (local CSubDefPair __copy) to clear 0x009B1620; 0x009B4650 __linear_insert (pair<ulong,SValue8> = the
   CSubDefInfo pair; also 0x009B2CB0 __unguarded_insertion_sort_aux) to clear 0x009B18E0; then the alias families listed under "Deferred".
+
+## B3f (from ~20:00Z)
+- k19 B_COMPSURF_1 (0x00BEEB80 unit): binder 0x00BECBA0 ported + PDB self; 0x00B2C460 -> PDB AddSurface; 0x00BED2A0 -> CVectorMap<long,CCSI>::LowerBound
+  (DESCRIPTIVE one-source:caller-binding; off the ICF'd CSkeletalMorph name); 0x00BED440 Option S thin row of 0x00BECBA0 (header-inline ctor amendment).
+  5 header opt-ins (CVectorMap SWAP, CEIPMI COMPOSITE_SURFACES, CESCM ADDSURFACE, CCSCache/CCSInfo SETCURRENTMORPH) + 2 asserts pinned (pin_asserts.py).
+  HAND: 01436eac global (g_pResourceBank -> NEngineInternal::GPSurfaceCompositionManager), 00bed440 local ??0CCountedPointer map line.
+  Built at 8a755922e2: 4 rows proven, --headers 3 differ (kit rows), OPTION_S 1, moves 5. Gate started ~20:50Z.
+  INFLIGHT: 00becba0 00b2c460 00bed2a0 00bed440 00beeb80 00beef90 00bef5c0 00ba9fd0.
+- c08aa7a7c9 on the tip: new headers CThingFilter_HasTrackName.h + CAIStateGroup_NonVillageGuardPatrol.h (= B_HDR_TRACKROUGH_1?) -> recheck k10 / 0x00978250.
+- Coordinator: A's batch-3 ruling (3) lets B carry 0x0098C2F0 -> 0x0098CCC0 / AllocateLights family open after k19 (INFLIGHT first; README cites
+  "carried under A's batch-3 ruling (3)").
+- k19 B_COMPSURF_1 PASS (built + gated 8a755922e2, stale 0), handed back REVIEW. First gate stopped on the thin row's no-home ??_GCCompositeSurfaceInfo
+  (vtable slot 0) -> NOHOME_BOOK addr:00beda30 (landed agree_pdb row). INFLIGHT adds 006cade0 01436eac (targets).
+- k10 B_TRACKROUGH_1 PASS (built + gated 8a755922e2, stale 0), handed back REVIEW. Rebuilt on the landed headers: row 0x0093CC60 + guard define; new HAND line for
+  vftable 0x0125A894 (local ??_7CIntelligentPointerTrackNode -> CIntelligentPointer<const CThingTrackNode>) -> 2nd move; dropped an identity HAND line for
+  0x0093CDB0 (census step 3b read it as RESIDUAL). INFLIGHT adds 0125a894.
+- GOTCHA (mine): gate.sh resets W; running rb.sh after a gate without re-applying the patch overwrites kNN/edits.patch with an empty one
+  (recover from $FABLE_KITS_OUT/<KIT>/logs/edits.patch).
+- 0x00978250 scouted: binder 0x00977C40 Guildmaster::OnActivate's local filter "CThingFilter_HasTrackName" is really CThingFilter_HasScriptName
+  (retail self + engine/CThingFilter_HasScriptName.h exist); the template row 0x00978250 is itself an aliased local model (twin of 0x0096BCB0). Port
+  of 0x00977C40 needs the template body in-TU noinline (precedent: CThingSearchTools.h ROUGHAREA_TYPEDLOCAL, row 0x00969E70). Not started.
+- k20 B_ALLOCLIGHTS_1 (0x0098CCC0 family, 0x0098C2F0 carried under A's batch-3 ruling (3)): binder 0x0098B420 ported (k20/c1.cpp: STLP_COPY,
+  COPY_NOINLINE, VECTOR_SIZECTOR_VISIBLE_NOINLINE, ERASE_RANGE_OUTOFLINE [NOINLINE emits a differing erase copy], CARRAY, POOL FREEALL + new opt-ins
+  CSHADERGENERICLIGHT_CTOR / CSHADERRENDERMANAGER_CLIGHTINFO_CTOR; resize target = LightAttenuations +0x1A0): RELOCATION_MATCH, NEQ 0, copies EQ at
+  0x0098CCC0 / 0x0098C2F0 / 0x0098DA90. Self 0x0098C2F0 -> std::__copy<CLightInfo*,CLightInfo*,int> (k20/d1.cpp, MATCH, DESCRIPTIVE). First build:
+  160 includers differ (CShaderGenericLight.h size assert moved) -> pinned; rebuilding. INFLIGHT holds 0098b420 0098ccc0 0098c2f0 0098cf70 0098d360.
+- k20 B_ALLOCLIGHTS_1 PASS (built 962cc911d8, gated f9e63c1f91, stale 0), handed back REVIEW. 2 moves (0098c2f0 -> agree_descriptive, 0098ccc0 -> agree_pdb).
+  Next in family: 0x0098CF70 / 0x0098D360 stay split via binder 0x0098B2C0 (CLightGlobalArray stand-ins) -> port 0x0098B2C0.
+- main: B_COMPSURF_1 (1e71cd3f1a) and B_TRACKROUGH_1 (7ae4a00677) committed -> their addresses removed from INFLIGHT.
+- A notes (ANSWERS.md): funclet rows grade on the parent's $L block since ff0cbbac5e (re-sync before gating funclets); a debt copy that changes but
+  stays NEQ counts as gained in step 5.
+- Still held at f9e63c1f91: k13 B_KIDTAGRUN_1 (no ORIGINATED_CTOR_DECL on tip); scope 2 (0x009AE5F0, 0x009B0170, 0x009B4650/0x009B2CB0) wait for
+  B_SUBDEFRESERVE_1's opt-ins (RANGE_INSERT_POINTER_RANGE absent on tip).
+- B3f stopping (context). W clean (gate reset). INFLIGHT: held k13 (0090e090 00934920 00934e50 00935040) + k20 (0098b420 0098c2f0 0098ccc0 0098cf70 0098d360).

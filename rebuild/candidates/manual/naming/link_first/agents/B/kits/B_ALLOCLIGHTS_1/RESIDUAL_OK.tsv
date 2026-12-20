@@ -1,0 +1,4 @@
+symbol	reason
+??0CLightVector@@QAE@K@Z	respell_batch: the text census greps `CLightVector::CLightVector`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0098CCC0
+?_M_fill_insert@C4DVectorVector@@QAEXPAVC4DVector@@KABV2@@Z	respell_batch: the text census greps `C4DVectorVector::_M_fill_insert`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0098D360
+?erase@C4DVectorVector@@QAEPAVC4DVector@@PAV2@0@Z	respell_batch: the text census greps `C4DVectorVector::erase`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0098CF70

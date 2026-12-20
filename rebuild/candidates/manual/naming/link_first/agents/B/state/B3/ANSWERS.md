@@ -35,3 +35,13 @@ landed_as column), then build and gate it on that tip. Never duplicate another k
 evidence if the README cites (1) the PDB/object evidence that 0x00934920 and 0x00934E50 are in one retail compiland (addresses from both
 PDBs, as B_CAMPFIRELEAF_1 did), (2) where 0x00934E50's landed // Flags line carries it, and (3) the pk_all NEQ 1 -> 0 result.
 Flag the kit REVIEW: (flag + header opt-in).
+
+## A's answer relayed by main (2026-12-20, EXTRA_RULES "B batch 3 rulings" (3))
+CX1_owned addresses inside B's band that CX1 does not have in flight may be carried by B: 0x00B95F60 (CEngineSceneGrid family, B2) and
+0x0098C2F0 (0x0098CCC0 / AllocateLights family, B3). Before staging, put the address in your INFLIGHT, and run the kit with it
+removed from your pause view if the tooling needs that; say in the README "carried under A's batch-3 ruling (3)". Rule (4): kits that
+edit widely included headers land last, as one batch; nothing to change on your side.
+
+## Relayed from A (main, 2026-12-20): applies to B3 too
+- A changed debt copy that stays NEQ still counts as gained in gate step 5; no general rule (only a per-kit allow line, after a failed port, on A's say-so).
+- Since ff0cbbac5e, funclet rows grade on their parent's own $L block. Re-sync to A's tip before gating funclet rows.
