@@ -3532,7 +3532,6 @@ __imp__SystemTimeToFileTime@8	0143fd4c	009e9d40
 ??_7CGenericVar@@6B@	0129c3e4	009ea230
 ??_7CConsoleCommandLine@@6B@	0129c400	009ea2b0
 ?RevertToUserEntry@CConsole@@AAEXXZ	009ea660	009ea9e0
-?Erase@CRetailTree_erase009eecc0@@QAEXPAUnode@1@@Z	009eecc0	009ef430
 ?Erase@CRetailTree_erase009ef6e0@@QAEXPAUnode@1@@Z	009ef6e0	009eff10
 _atexit	004012bc	009f0240
 ?Erase@CRetailTree_erase009f0d40@@QAEXPAUnode@1@@Z	009f0d40	009f1130
@@ -46285,3 +46284,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ?StopLoading@CFrameData@CGraphicInfoFrame@@QAE_NXZ	009fdc20	009fdc20
 ??1?$_Rb_tree@JU?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Select1st@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@QAE@XZ	00b44290	00b44290
 ??1?$map@JUCFileBlock@CEngineStaticMapFileBlockManager@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@4@@std@@QAE@XZ	00b44320	00b44320
+??1?$_Rb_tree@DU?$pair@$$CBDVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBDVCCharString@@@std@@@2@U?$less@D@2@V?$allocator@U?$pair@$$CBDVCCharString@@@std@@@2@@std@@QAE@XZ	009ef430	009ef430
+??1?$map@DVCCharString@@U?$less@D@std@@V?$allocator@U?$pair@$$CBDVCCharString@@@std@@@3@@std@@QAE@XZ	009ef8b0	009ef8b0

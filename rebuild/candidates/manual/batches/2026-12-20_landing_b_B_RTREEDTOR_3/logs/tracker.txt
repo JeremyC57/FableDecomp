@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	009ef430	standin	->	agree_descriptive	1	??1?$_Rb_tree@DU?$pair@$$CBDVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBDVCCharString@@@std@@@2@U?$less@D@2@V?$allocator@U?$pair@$$CBDVCCharString@@@std@@@2@@std@@QAE@XZ
+MOVE	009ef8b0	standin	->	agree_descriptive	1	??1?$map@DVCCharString@@U?$less@D@std@@V?$allocator@U?$pair@$$CBDVCCharString@@@std@@@3@@std@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0
