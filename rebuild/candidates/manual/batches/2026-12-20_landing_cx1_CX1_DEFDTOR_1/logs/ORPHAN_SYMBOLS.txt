@@ -1,0 +1,2 @@
+?CSub_dtor@@YIXPAUCSub@@@Z	00414ea0
+?dtor@CMember@@QAIXXZ	0099eae0

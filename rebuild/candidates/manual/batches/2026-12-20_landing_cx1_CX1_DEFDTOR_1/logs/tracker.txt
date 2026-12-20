@@ -1,0 +1,13 @@
+moves 10 expected 10
+
+MOVE	004567db	split_unknown	->	split_fixable	2	??1CCameraManagerDef@@UAE@XZ
+MOVE	00457132	split_unknown	->	split_fixable	2	??1CSpecialAbilitiesBattleChargeDef@@UAE@XZ
+MOVE	0045720a	split_unknown	->	split_fixable	2	??1CSpecialAbilitiesMultiStrikeDef@@UAE@XZ
+MOVE	004572a7	split_unknown	->	split_fixable	2	??1CSpecialAbilitiesMultiArrowDef@@UAE@XZ
+MOVE	004576db	split_unknown	->	split_fixable	2	??1CSpecialAbilitiesForcePushDef@@UAE@XZ
+MOVE	004579c2	split_unknown	->	split_fixable	2	??1CSpecialAbilitiesHealLifeDef@@UAE@XZ
+MOVE	00457ae4	split_unknown	->	split_fixable	2	??1CSpecialAbilitiesTurncoatSpellDef@@UAE@XZ
+MOVE	00457e03	split_unknown	->	split_fixable	2	??1CSpecialAbilitiesSummonSpellDef@@UAE@XZ
+MOVE	004583fa	split_unknown	->	split_fixable	2	??1CSpecialAbilitiesCreatureTintDef@@UAE@XZ
+MOVE	00458476	split_unknown	->	split_fixable	2	??1CSoundDef@@UAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

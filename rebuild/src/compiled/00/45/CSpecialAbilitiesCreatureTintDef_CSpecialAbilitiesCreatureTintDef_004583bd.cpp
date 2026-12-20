@@ -23,6 +23,9 @@ public:
     std::vector<long> Color;
 };
 
+// CX1 (2026-12-19): the unit is size-optimised, as its destructor 0x004583FA (same unit, emitted here with the vtable): with the
+//   speed form the implicit destructor copy this object emits differs from that row's; the constructor bytes are the same either way.
+#pragma optimize("s",on)
 CSpecialAbilitiesCreatureTintDef::CSpecialAbilitiesCreatureTintDef()
 {
 }

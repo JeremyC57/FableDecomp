@@ -2,7 +2,11 @@
 #include <cstdio>
 
 class CPatchTesselationEdgeStrip { public: char _pad[0x6c + 4]; };
-void __fastcall CPatchTesselationEdgeStrip_dtor(CPatchTesselationEdgeStrip* thisptr);
+// CX1 kit DEFDTOR_1: the row is now the compiler-generated destructor ??1CSoundDef@@UAE@XZ (no free stand-in any more); the test reaches it
+// through the row's own Destroy function, which calls it qualified.
+class CSoundDef;                                  // the row's class (engine/CSoundDef.h); only its address is passed here
+void DestroyCSoundDef(CSoundDef* def);   // defined by the row: calls the compiler-generated destructor qualified
+static void CallDtor(void* object) { DestroyCSoundDef((CSoundDef*)object); }
 
 static int g_deletes = 0;
 static int g_base = 0;
@@ -32,7 +36,7 @@ int main()
     *(void**)(b + 0x48) = 0;
     *(void**)(b + 0x3c) = &v;
 
-    g_armed = 1; CPatchTesselationEdgeStrip_dtor(&obj); g_armed = 0;
+    g_armed = 1; CallDtor(&obj); g_armed = 0;
 
     if (g_deletes == 3 && g_base == 1)
         printf("OK_458476\n");

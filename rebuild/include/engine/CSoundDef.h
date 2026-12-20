@@ -14,16 +14,29 @@ class CAtmosBankEntry { public: unsigned long ID; CDefString Filename; };
 // reads its STLport start / finish at +0x60 / +0x64 and divides the byte span by 12 (`imul 2AAAAAABh ; sar edx,1`). Same offsets.
 class CMusicSetEntry { public: long NormalMusicID; long DangerMusicID; long LoopCount; };
 #endif
+#ifdef FABLE_RETAIL_CSOUNDDEF_ENTRY_VECTORS
+// Retail opt-in (CX1, 2026-12-19, row 0x00458476, the compiler-generated ~CSoundDef): all five entry lists typed as the Ego_r.pdb vectors, so the
+// implicit destructor frees each (retail frees +0x6C, +0x60, +0x54, +0x48, +0x3C). Needs FABLE_RETAIL_CSOUNDDEF_MUSICSETENTRIES for CMusicSetEntry.
+// Same offsets and size; element records from Ego_r.pdb (CMusicEntry 16 bytes, CReverbEnvironmentEntry 84 bytes).
+class CMusicEntry { public: unsigned long ID; CDefString Filename; float Gain; bool CacheToHD; };
+class CReverbEnvironmentEntry { public: float Params[21]; };
+#endif
 class CSoundDef : public CParentDefClassBase {
 public:
     std::vector<CSoundBankEntry> SoundBankEntries;
     std::vector<CAtmosBankEntry> AtmosBankEntries;
+#ifdef FABLE_RETAIL_CSOUNDDEF_ENTRY_VECTORS
+    std::vector<CMusicEntry> MusicEntries;                          // +0x54
+    std::vector<CMusicSetEntry> MusicSetEntries;                    // +0x60
+    std::vector<CReverbEnvironmentEntry> ReverbEnvironmentEntries;  // +0x6C
+#else
 #ifdef FABLE_RETAIL_CSOUNDDEF_MUSICSETENTRIES
     unsigned char MusicEntries[12];
     std::vector<CMusicSetEntry> MusicSetEntries;                    // +0x60
     unsigned char ReverbEnvironmentEntries[12];
 #else
     unsigned char MusicEntries[12],MusicSetEntries[12],ReverbEnvironmentEntries[12];
+#endif
 #endif
     float AtmosListenerDampingMin,AtmosListenerDampingRange,DistanceModelCurve;
 #ifdef FABLE_RETAIL_CSOUNDDEF_ALLOC

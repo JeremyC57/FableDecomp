@@ -1,0 +1,13 @@
+orphan check: 10 symbols to census (--symbols)
+orphan check: 658 landed candidate objects
+orphan check: symbol cache 658 hits, 0 compiled ($S/orphan_cache)
+  ??1CCameraManagerDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSoundDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSpecialAbilitiesBattleChargeDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSpecialAbilitiesCreatureTintDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSpecialAbilitiesForcePushDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSpecialAbilitiesHealLifeDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSpecialAbilitiesMultiArrowDef@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1CSpecialAbilitiesMultiStrikeDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSpecialAbilitiesSummonSpellDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSpecialAbilitiesTurncoatSpellDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared

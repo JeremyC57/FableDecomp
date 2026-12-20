@@ -1,0 +1,4 @@
+00456795 no-home debt copy changed: ??_GCCameraManagerDef@@UAEPAXI@Z
+00456795 no-home debt copy changed: ?deallocate@?$allocator@J@std@@QAEXPAJI@Z
+004583bd no-home debt copy changed: ??_GCSpecialAbilitiesCreatureTintDef@@UAEPAXI@Z
+004583bd no-home debt copy changed: ?deallocate@?$allocator@J@std@@QAEXPAJI@Z

@@ -1,0 +1,23 @@
+addr       parity           behav  name
+004567db   RELOCATION_MATCH PASS   ~CCameraManagerDef
+00457132   RELOCATION_MATCH PASS   ~CSpecialAbilitiesBattleChargeDef
+0045720a   RELOCATION_MATCH PASS   ~CSpecialAbilitiesMultiStrikeDef
+004572a7   RELOCATION_MATCH PASS   ~CSpecialAbilitiesMultiArrowDef
+004576db   RELOCATION_MATCH PASS   ~CSpecialAbilitiesForcePushDef
+004579c2   RELOCATION_MATCH PASS   ~CSpecialAbilitiesHealLifeDef
+00457ae4   RELOCATION_MATCH PASS   ~CSpecialAbilitiesTurncoatSpellDef
+00457e03   RELOCATION_MATCH PASS   ~CSpecialAbilitiesSummonSpellDef
+004583fa   RELOCATION_MATCH PASS   ~CSpecialAbilitiesCreatureTintDef
+00458476   RELOCATION_MATCH PASS   ~CSoundDef
+
+WINS: 10
+  004567db RELOCATION_MATCH CCameraManagerDef::??1CCameraManagerDef@@UAE@XZ
+  00457132 RELOCATION_MATCH CSpecialAbilitiesBattleChargeDef::??1CSpecialAbilitiesBattleChargeDef@@UAE@XZ
+  0045720a RELOCATION_MATCH CSpecialAbilitiesMultiStrikeDef::??1CSpecialAbilitiesMultiStrikeDef@@UAE@XZ
+  004572a7 RELOCATION_MATCH CSpecialAbilitiesMultiArrowDef::??1CSpecialAbilitiesMultiArrowDef@@UAE@XZ
+  004576db RELOCATION_MATCH CSpecialAbilitiesForcePushDef::??1CSpecialAbilitiesForcePushDef@@UAE@XZ
+  004579c2 RELOCATION_MATCH CSpecialAbilitiesHealLifeDef::??1CSpecialAbilitiesHealLifeDef@@UAE@XZ
+  00457ae4 RELOCATION_MATCH CSpecialAbilitiesTurncoatSpellDef::??1CSpecialAbilitiesTurncoatSpellDef@@UAE@XZ
+  00457e03 RELOCATION_MATCH CSpecialAbilitiesSummonSpellDef::??1CSpecialAbilitiesSummonSpellDef@@UAE@XZ
+  004583fa RELOCATION_MATCH CSpecialAbilitiesCreatureTintDef::??1CSpecialAbilitiesCreatureTintDef@@UAE@XZ
+  00458476 RELOCATION_MATCH CSoundDef::??1CSoundDef@@UAE@XZ

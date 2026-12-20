@@ -1,0 +1,3 @@
+NOTE	rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_00457132.cpp: new local class CSpecialAbilitiesBattleChargeDef (no shared header)
+NOTE	rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_004572a7.cpp: new local class CSpecialAbilitiesMultiArrowDef (no shared header)
+NOTE	rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_00457e03.cpp: new local class CSpecialAbilitiesSummonSpellDef (no shared header)

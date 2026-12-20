@@ -1,37 +1,26 @@
+// CSpecialAbilitiesTurncoatSpellDef::~CSpecialAbilitiesTurncoatSpellDef() -- the compiler-generated destructor: the members' destructors in reverse order (STLport vectors free their storage), then the out-of-line ~CParentDefClassBase
+// Leaf: ??1CSpecialAbilitiesTurncoatSpellDef@@UAE@XZ
 #pragma optimize("s",on)
-// Leaf: ?CPatchTesselationEdgeStrip_dtor@@YIXPAVCPatchTesselationEdgeStrip@@@Z
-#include "rebuild_abi.h"
-
-// operator delete (retail 0x7a6f30) — relocation-masked call target
-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
-//   operator= 0x00431ED0).
+// Retail: Fable.exe @ 0x00457AE4. Identity: its only caller is the scalar deleting destructor 0x00457AC8 in slot 0 of vtable 0x0123453C,
+//   RTTI .?AVCSpecialAbilitiesTurncoatSpellDef@@ : CParentDefClassBase (ghidra_out/rtti_bases.tsv); Ego_r.pdb / FableWin.pdb ??1CSpecialAbilitiesTurncoatSpellDef@@UAE@XZ.
+// Compiler-generated (owner ruling 2026-12-19, EXTRA_RULES): the Ego_r.pdb and FableWin.pdb type records flag ~CSpecialAbilitiesTurncoatSpellDef compiler-generated
+//   (LF_ONEMETHOD attr 0x107, compgenx; plan4_lane/p4a/vft1/pdb/meth.py), and the retail body stores no vftable of its own.
+// Callees: free 0x00BFEA14 (the STLport malloc allocator), CParentDefClassBase::~CParentDefClassBase 0x00430300 (Ego_r.pdb / FableWin.pdb ??1CParentDefClassBase@@UAE@XZ), the shared
+//   engine/CParentDefClassBase.h retail model.
+// Layout: Ego_r.pdb CSpecialAbilitiesTurncoatSpellDef members, at the retail offsets (the retail CParentDefClassBase is 0x39 bytes and STLport containers
+//   are smaller than the Ego_r Dinkumware ones). The class is the shared engine/CSpecialAbilitiesTurncoatSpellDef.h model.
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
 #include "engine/CParentDefClassBase.h"
-extern "C" void __cdecl free(void* block);   // MSVCR71 import thunk 0x00BFEA14
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/CDefString.h"
+#include "engine/CSpecialAbilitiesTurncoatSpellDef.h"
 
-class CPatchTesselationEdgeStrip;
-// base destructor tail-called at end (relocation-masked target)
-
-class CPatchTesselationEdgeStrip { public:
-    char pad00[0x3c];
-    void* p3c;   // +0x3c
-    char pad40[0x48 - 0x40];
-    void* p48;   // +0x48
-    char pad4c[0x54 - 0x4c];
-    void* p54;   // +0x54
-    char pad58[0x60 - 0x58];
-    void* p60;   // +0x60
-    char pad64[0x6c - 0x64];
-    void* p6c;   // +0x6c
-};
-
-void __fastcall CPatchTesselationEdgeStrip_dtor(CPatchTesselationEdgeStrip* thisptr)
+// Emission harness (not a retail function): the class declares no destructor (retail's stores no vtable); a qualified
+// call makes VC7.1 emit the implicit destructor's COMDAT, as the deleting destructor's call does in retail.
+void DestroyCSpecialAbilitiesTurncoatSpellDef(CSpecialAbilitiesTurncoatSpellDef* def)
 {
-    if (thisptr->p6c) { free(thisptr->p6c); }
-    if (thisptr->p60) { free(thisptr->p60); }
-    if (thisptr->p54) { free(thisptr->p54); }
-    if (thisptr->p48) { free(thisptr->p48); }
-    if (thisptr->p3c) { free(thisptr->p3c); }
-    ((CParentDefClassBase*)(thisptr))->CParentDefClassBase::~CParentDefClassBase();
+    def->CSpecialAbilitiesTurncoatSpellDef::~CSpecialAbilitiesTurncoatSpellDef();
 }

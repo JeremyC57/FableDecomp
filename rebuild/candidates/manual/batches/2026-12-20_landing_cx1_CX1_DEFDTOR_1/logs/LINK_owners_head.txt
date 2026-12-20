@@ -1,0 +1,10 @@
+rc=145 LNK2005/LNK1169 lines=9
+00457132.obj : error LNK2005: "void __fastcall CPatchTesselationEdgeStrip_dtor(class CPatchTesselationEdgeStrip *)" (?CPatchTesselationEdgeStrip_dtor@@YIXPAVCPatchTesselationEdgeStrip@@@Z) already defined in 004567db.obj
+0045720a.obj : error LNK2005: "void __fastcall CPatchTesselationEdgeStrip_dtor(class CPatchTesselationEdgeStrip *)" (?CPatchTesselationEdgeStrip_dtor@@YIXPAVCPatchTesselationEdgeStrip@@@Z) already defined in 004567db.obj
+004572a7.obj : error LNK2005: "void __fastcall CPatchTesselationEdgeStrip_dtor(class CPatchTesselationEdgeStrip *)" (?CPatchTesselationEdgeStrip_dtor@@YIXPAVCPatchTesselationEdgeStrip@@@Z) already defined in 004567db.obj
+004576db.obj : error LNK2005: "void __fastcall CPatchTesselationEdgeStrip_dtor(class CPatchTesselationEdgeStrip *)" (?CPatchTesselationEdgeStrip_dtor@@YIXPAVCPatchTesselationEdgeStrip@@@Z) already defined in 004567db.obj
+004579c2.obj : error LNK2005: "void __fastcall CPatchTesselationEdgeStrip_dtor(class CPatchTesselationEdgeStrip *)" (?CPatchTesselationEdgeStrip_dtor@@YIXPAVCPatchTesselationEdgeStrip@@@Z) already defined in 004567db.obj
+00457ae4.obj : error LNK2005: "void __fastcall CPatchTesselationEdgeStrip_dtor(class CPatchTesselationEdgeStrip *)" (?CPatchTesselationEdgeStrip_dtor@@YIXPAVCPatchTesselationEdgeStrip@@@Z) already defined in 004567db.obj
+00457e03.obj : error LNK2005: "void __fastcall CPatchTesselationEdgeStrip_dtor(class CPatchTesselationEdgeStrip *)" (?CPatchTesselationEdgeStrip_dtor@@YIXPAVCPatchTesselationEdgeStrip@@@Z) already defined in 004567db.obj
+00458476.obj : error LNK2005: "void __fastcall CPatchTesselationEdgeStrip_dtor(class CPatchTesselationEdgeStrip *)" (?CPatchTesselationEdgeStrip_dtor@@YIXPAVCPatchTesselationEdgeStrip@@@Z) already defined in 004567db.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_cx1_CX1_DEFDTOR_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

@@ -2,7 +2,11 @@
 #include "rebuild_abi.h"
 
 class CPatchTesselationEdgeStrip;
-void __fastcall CPatchTesselationEdgeStrip_dtor(CPatchTesselationEdgeStrip* thisptr);
+// CX1 kit DEFDTOR_1: the row is now the compiler-generated destructor ??1CSpecialAbilitiesTurncoatSpellDef@@UAE@XZ (no free stand-in any more); the test reaches it
+// through the row's own Destroy function, which calls it qualified.
+class CSpecialAbilitiesTurncoatSpellDef;                                  // the row's class (engine/CSpecialAbilitiesTurncoatSpellDef.h); only its address is passed here
+void DestroyCSpecialAbilitiesTurncoatSpellDef(CSpecialAbilitiesTurncoatSpellDef* def);   // defined by the row: calls the compiler-generated destructor qualified
+static void CallDtor(void* object) { DestroyCSpecialAbilitiesTurncoatSpellDef((CSpecialAbilitiesTurncoatSpellDef*)object); }
 
 static int g_freed = 0;
 // spy on the MSVCR71 free thunk (0x00BFEA14) the source calls; it never releases (test objects live on the stack)
@@ -39,7 +43,7 @@ int main() {
     obj.p54 = 0;          // exercise the null-skip path
     obj.p60 = (void*)4;
     obj.p6c = (void*)5;
-    g_armed = 1; CPatchTesselationEdgeStrip_dtor(&obj); g_armed = 0;
+    g_armed = 1; CallDtor(&obj); g_armed = 0;
     if (g_freed == 4 && g_base == 1) {
         printf("OK_00457ae4_DTOR\n");
     } else {

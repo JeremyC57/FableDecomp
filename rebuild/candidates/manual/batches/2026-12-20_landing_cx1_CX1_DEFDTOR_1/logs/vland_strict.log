@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00456795   RELOCATION_MATCH PASS   CCameraManagerDef
+004583bd   RELOCATION_MATCH PASS   CSpecialAbilitiesCreatureTintDef
+
+WINS: 2
+  00456795 RELOCATION_MATCH CCameraManagerDef::??0CCameraManagerDef@@QAE@XZ
+  004583bd RELOCATION_MATCH CSpecialAbilitiesCreatureTintDef::??0CSpecialAbilitiesCreatureTintDef@@QAE@XZ
