@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00c3c5f0	CX1	respell	X_self	self_other	?DecRefCount@CCodaRefCounter@@QAEXXZ	00c3c5f0,00c43ec0,00c44170,00c44270,00c443d0	
+00c3c5d0	CX1	respell	X_self	self_other	?IncRefCount@CCodaRefCounter@@QAE_NXZ	00c3c5d0,00c44460	

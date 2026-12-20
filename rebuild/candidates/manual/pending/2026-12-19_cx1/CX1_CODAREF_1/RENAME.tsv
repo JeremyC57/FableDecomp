@@ -1,0 +1,9 @@
+old	new	address	note
+?CCreatureAction_FireMissileWeapon_FrameUpdate@@YI_NPAVCCreatureAction_FireMissileWeapon@@@Z	?IncRefCount@CCodaRefCounter@@QAE_NXZ	00c3c5d0	the self (respell_batch)
+?g_errSink@@3UErrSink@@A	?CODA@@3VCCodaContext@@A	00c3c5d0	the call / reference to 0x0143BB58 (respell_batch)
+?SetQuestPersistentFlagImpl@CItem@@QAIX_N@Z	?DecRefCount@CCodaRefCounter@@QAEXXZ	00c3c5f0	the self (respell_batch)
+?Release@CReferenceLease@@QAEXXZ	?DecRefCount@CCodaRefCounter@@QAEXXZ	00c43ec0	the call / reference to 0x00C3C5F0 (respell_batch)
+?Release@CReferenceLease@@QAEXXZ	?DecRefCount@CCodaRefCounter@@QAEXXZ	00c44170	the call / reference to 0x00C3C5F0 (respell_batch)
+?Release@CReferenceLease@@QAEXXZ	?DecRefCount@CCodaRefCounter@@QAEXXZ	00c44270	the call / reference to 0x00C3C5F0 (respell_batch)
+?Release@CReferenceLease@@QAEXXZ	?DecRefCount@CCodaRefCounter@@QAEXXZ	00c443d0	the call / reference to 0x00C3C5F0 (respell_batch)
+?AddRef@CSoundBuffer@@QAE_NXZ	?IncRefCount@CCodaRefCounter@@QAE_NXZ	00c44460	the call / reference to 0x00C3C5D0 (respell_batch)

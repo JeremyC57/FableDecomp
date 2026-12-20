@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?Release@CReferenceLease@@QAEXXZ	00c3c5f0	00c43ec0	respell_batch CX1_CODAREF_1: every binder of this spelling is respelt (00c43ec0,00c44170,00c44270,00c443d0)
+delete	?g_errSink@@3UErrSink@@A	0143bb58	00c3c5d0	respell_batch CX1_CODAREF_1: every binder of this spelling is respelt (00c3c5d0)
+add	?IncRefCount@CCodaRefCounter@@QAE_NXZ	00c3c5d0	00c3c5d0	respell_batch CX1_CODAREF_1: the PDB spelling, bound by 00c3c5d0
+add	?DecRefCount@CCodaRefCounter@@QAEXXZ	00c3c5f0	00c3c5f0	respell_batch CX1_CODAREF_1: the PDB spelling, bound by 00c3c5f0

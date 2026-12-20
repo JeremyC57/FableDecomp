@@ -1,0 +1,471 @@
+diff --git a/rebuild/include/engine/CSalBuffer.h b/rebuild/include/engine/CSalBuffer.h
+index e50df56b0d..463ef7ddb9 100644
+--- a/rebuild/include/engine/CSalBuffer.h
++++ b/rebuild/include/engine/CSalBuffer.h
+@@ -6,10 +6,30 @@
+ #include "engine/CSalOpenALBuffer.h"
+ // Both original GameCODA CodeView records name the second base and count.
+ // Retail GetDesc returns this+16, immediately after CCodaObject and this count.
++#ifdef FABLE_RETAIL_CCODAREFCOUNTER_OBJECT
++// Retail opt-in (CX1_CODAREF_1; add-only, default off): Fable's GameCODA build derives the reference counter from CCodaObject,
++// and CSalBufferBase derives from it alone. Evidence: the buffer base ctor 0x00C3C3B0 calls 0x00C3C590 (??0CCodaObject 0x00C4CF20,
++// vftable 0x012B5860, count +0x0C = 0); the dtor 0x00C3C5C0 restores 0x012B5860, then jumps to ~CCodaObject 0x00C4CF40; the
++// increment / decrement 0x00C3C5D0 / 0x00C3C5F0 read this+0x0C and their seven retail call sites pass the bare buffer pointer.
++// This shape differs from SDK 2.10, whose CCodaRefCounter is a 4-byte non-polymorphic second base (CODAApiDbg.lib CodeView);
++// the class name and the member bodies are the SDK's (CodaRefCounter.obj), so the name is descriptive. Declarations only: no
++// translation unit emits the class's vftable through this opt-in, and CSalBufferBase's virtual slots are unchanged.
++class CCodaRefCounter : public CCodaObject {
++public:
++    CCodaRefCounter();
++    ~CCodaRefCounter();
++    bool IncRefCount();
++    void DecRefCount();
++private:
++    unsigned int m_uiRefCount;
++};
++class CSalBufferBase : public CCodaRefCounter {
++#else
+ class CCodaRefCounter {
+     unsigned int m_uiRefCount;
+ };
+ class CSalBufferBase : public CCodaObject, public CCodaRefCounter {
++#endif
+ public:
+     const _CBUFFERDESC& GetDesc() const;
+ protected:
+diff --git a/rebuild/src/compiled/00/c3/CCreatureActionFireMissileWeapon_FrameUpdate_00c3c5d0.cpp b/rebuild/src/compiled/00/c3/CCreatureActionFireMissileWeapon_FrameUpdate_00c3c5d0.cpp
+index b15511be2e..6eb01c0536 100644
+--- a/rebuild/src/compiled/00/c3/CCreatureActionFireMissileWeapon_FrameUpdate_00c3c5d0.cpp
++++ b/rebuild/src/compiled/00/c3/CCreatureActionFireMissileWeapon_FrameUpdate_00c3c5d0.cpp
+@@ -1,30 +1,28 @@
+-// Byte-exact reconstruction of CCreatureAction_FireMissileWeapon::FrameUpdate @ 0x00c3c5d0
+-// Leaf: ?CCreatureAction_FireMissileWeapon_FrameUpdate@@YI_NPAVCCreatureAction_FireMissileWeapon@@@Z
+-// __fastcall (this in ecx). Returns bool (al).
++// CCodaRefCounter::IncRefCount() -- take one more reference on a GameCODA buffer: the count at +0x0C rises by one; at the 0xFFFFFFFF limit
++//   the context records error -6 and the call fails
++// Leaf: ?IncRefCount@CCodaRefCounter@@QAE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3C5D0, 30 bytes (+ int3 padding), thiscall, plain `ret`, returns bool.
++// Name: GameCODA SDK 2.10 CODAApi.lib CodaRefCounter.obj ?IncRefCount@CCodaRefCounter@@QAE_NXZ (28 bytes; relocations CODA and
++//   CCodaContext::SetError): the same body on the count at +0x00. Retail reads +0x0C because Fable's GameCODA build derives the counter from
++//   CCodaObject (engine/CSalBuffer.h opt-in FABLE_RETAIL_CCODAREFCOUNTER_OBJECT). One source, descriptive line (the body differs from the
++//   SDK's by the member offset). Its two retail call sites (CCodaSource::SetBuffer 0x00C43E73, CCodaBufferQueue::AddBuffer 0x00C444FB) match
++//   the SDK's IncRefCount sites. Was the made-up free fastcall ?CCreatureAction_FireMissileWeapon_FrameUpdate@@YI_NPAVCCreatureAction_FireMissileWeapon@@@Z.
++// Callees: CCodaContext::SetError 0x00C3D090 on the context 0x0143BB58 (?CODA@@3VCCodaContext@@A, as landed rows 0x00C35E30 / 0x00C33690
++//   bind it; the SDK relocation at the same site).
++#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
++#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
++#define FABLE_RETAIL_CCODAREFCOUNTER_OBJECT
++#define FABLE_RETAIL_CCODACONTEXT_SETERROR
++#include "engine/CSalBuffer.h"
++#include "engine/CCodaContext.h"
++extern CCodaContext CODA;                      // 0x0143BB58 (declared by the header only under the CREATE3D profile)
+ 
+-// Global error sink referenced by mov ecx, 0x143bb58; call 0xc3d090 is a thiscall
+-// member taking one stack int arg. Model as a real (thiscall) member so codegen emits
+-// push <arg>; mov ecx, self; call  -- with NO edx setup.
+-class CCodaContext { public:
+-    void SetError(int a0);   // 0x00C3D090 (Ego_r.pdb ?SetError@CCodaContext@@QAEXH@Z)
+-};
+-struct ErrSink {
+-};
+-
+-extern ErrSink g_errSink;
+-
+-class CCreatureAction_FireMissileWeapon { public:
+-    char pad[0xc];
+-    unsigned int counter; // +0xc
+-};
+-
+-bool __fastcall CCreatureAction_FireMissileWeapon_FrameUpdate(CCreatureAction_FireMissileWeapon* self)
++bool CCodaRefCounter::IncRefCount()
+ {
+-    unsigned int v = self->counter;
+-    if (v < 0xFFFFFFFFu) {
+-        self->counter = v + 1;
++    if (m_uiRefCount < 0xFFFFFFFF) {
++        m_uiRefCount++;
+         return true;
+     }
+-    ((CCodaContext*)&g_errSink)->SetError(-6);
++    CODA.SetError(-6);
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c3/CItem_CItemSetQuestPersistentFlag_00c3c5f0.cpp b/rebuild/src/compiled/00/c3/CItem_CItemSetQuestPersistentFlag_00c3c5f0.cpp
+index 41b4de3dbb..6dd814e4a8 100644
+--- a/rebuild/src/compiled/00/c3/CItem_CItemSetQuestPersistentFlag_00c3c5f0.cpp
++++ b/rebuild/src/compiled/00/c3/CItem_CItemSetQuestPersistentFlag_00c3c5f0.cpp
+@@ -1,15 +1,21 @@
+-class CItem {
+-public:
+-    unsigned long field_0x0[3];
+-    unsigned long m_questPersistentFlag;
+-    void __fastcall SetQuestPersistentFlagImpl(bool bFlag);
+-};
++// CCodaRefCounter::DecRefCount() -- drop one reference from a GameCODA buffer: the count at +0x0C falls by one unless it is already zero
++// Leaf: ?DecRefCount@CCodaRefCounter@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3C5F0, 12 bytes (+ int3 padding), thiscall, plain `ret`.
++// Name: GameCODA SDK 2.10 CODAApi.lib CodaRefCounter.obj ?DecRefCount@CCodaRefCounter@@QAEXXZ (10 bytes, 8b0185c07403488901c3): the same
++//   body on the count at +0x00. Retail reads +0x0C because Fable's GameCODA build derives the counter from CCodaObject (engine/CSalBuffer.h
++//   opt-in FABLE_RETAIL_CCODAREFCOUNTER_OBJECT: ctor 0x00C3C590, vftable 0x012B5860, dtor 0x00C3C5C0). One source, descriptive line (the
++//   body differs from the SDK's by the member offset). Its five retail call sites (CCodaSource::CreateQueue 0x00C43EDE, SetBuffer 0x00C43E83,
++//   Release 0x00C4419F, CCodaBufferQueue::RemoveBuffer 0x00C44292, Flush 0x00C443F1) match the SDK's DecRefCount sites. Was the made-up
++//   fastcall ?SetQuestPersistentFlagImpl@CItem@@QAIX_N@Z (manifest label CItem propagated).
++// Model: engine/CSalBuffer.h with the add-only opt-ins FABLE_RETAIL_CSALSW_UPDATE_PASS30 / FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26 (the
++//   buffer types) and FABLE_RETAIL_CCODAREFCOUNTER_OBJECT.
++#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
++#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
++#define FABLE_RETAIL_CCODAREFCOUNTER_OBJECT
++#include "engine/CSalBuffer.h"
+ 
+-void __fastcall CItem::SetQuestPersistentFlagImpl(bool bFlag)
++void CCodaRefCounter::DecRefCount()
+ {
+-    (void)bFlag;
+-    if (m_questPersistentFlag != 0)
+-    {
+-        m_questPersistentFlag = m_questPersistentFlag - 1;
+-    }
+-}
+\ No newline at end of file
++    if (m_uiRefCount != 0)
++        m_uiRefCount--;
++}
+diff --git a/rebuild/src/compiled/00/c4/CMarkedBufferOwner_DestructorExtended_00c44170.cpp b/rebuild/src/compiled/00/c4/CMarkedBufferOwner_DestructorExtended_00c44170.cpp
+index 4a587acbf3..7048909167 100644
+--- a/rebuild/src/compiled/00/c4/CMarkedBufferOwner_DestructorExtended_00c44170.cpp
++++ b/rebuild/src/compiled/00/c4/CMarkedBufferOwner_DestructorExtended_00c44170.cpp
+@@ -7,6 +7,10 @@
+ //   FABLE_RETAIL_CCODASOURCE_QUEUE_API); this call was the stand-in ?Shutdown@CMarkedBufferOwner@@QAEXXZ, which no row defined.
+ #define FABLE_RETAIL_CCODASOURCE_QUEUE_API
+ #include "engine/CCodaSource.h"
++#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
++#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
++#define FABLE_RETAIL_CCODAREFCOUNTER_OBJECT
++#include "engine/CSalBuffer.h"     // CCodaRefCounter::DecRefCount / IncRefCount (CX1_CODAREF_1)
+ struct CMarkedBufferOwner;struct CResourceLink;
+ struct CResourceLink {
+  virtual ~CResourceLink();
+@@ -18,7 +22,6 @@ struct CResourceLink {
+ struct CResourceManager {void Release(CResourceLink*);}; //00c4d070
+ extern CResourceManager* gResourceManager; //0143bb5c
+ struct CErrorState {void Report(long);};extern CErrorState gErrorState;//0143bb58;Report00c3d090
+-struct CReferenceLease {void Release();}; //00c3c5f0: decrement +c when nonzero
+ struct CMarkedBuffer {void* Block;void* Cursor;long Count;long Used;void* Marks;long MarkCount;
+  bool Allocate(long); //00c44360, allocates12 bytes per item
+  void Release(); //00c44550
+@@ -37,7 +40,7 @@ struct CMarkedBufferOwner {
+  virtual void Close(); //slot4 retail00c44170
+  void* Previous;void* Next;long Handle;unsigned long Flags;
+  unsigned char OwnerState[0x3c];CResourceLink* Resource;CMarkedBuffer Buffer;
+- unsigned char BufferState[0xc];CReferenceLease* Lease;
++ unsigned char BufferState[0xc];CSalBuffer* Lease; //+0x78; release 0x00C3C5F0 = CCodaRefCounter::DecRefCount (CX1_CODAREF_1; was ?Release@CReferenceLease)
+  unsigned char OpenState[0x58];PFNMARK MarkCallback;void* MarkContext;
+  void* StateCallback;void* StateContext;unsigned char RegistrationState[0x10];void* OwnedMemory;CEAXBuffer* RegistrationID;
+  void Cleanup(); //00c436c0
+@@ -49,7 +52,7 @@ void CMarkedBufferOwner::Close(){
+   StateCallback=0;
+   if(Buffer.Count)reinterpret_cast<CCodaSource*>(this)->ReleaseQueue();
+   Cleanup();
+-  if(Lease){Lease->Release();Lease=0;
++  if(Lease){Lease->DecRefCount();Lease=0;
+    if(Resource&&Resource->DetachOwner(this)){gResourceManager->Release(Resource);Resource=0;}
+   }
+   if(Resource){gResourceManager->Release(Resource);Resource=0;}
+diff --git a/rebuild/src/compiled/00/c4/CMarkedBufferOwner_OnQuestItemUsed_00c43ec0.cpp b/rebuild/src/compiled/00/c4/CMarkedBufferOwner_OnQuestItemUsed_00c43ec0.cpp
+index 3aaed9568d..db40a62153 100644
+--- a/rebuild/src/compiled/00/c4/CMarkedBufferOwner_OnQuestItemUsed_00c43ec0.cpp
++++ b/rebuild/src/compiled/00/c4/CMarkedBufferOwner_OnQuestItemUsed_00c43ec0.cpp
+@@ -8,7 +8,8 @@
+ //   0x00C359E0 (respelt in this kit). Was the made-up CMarkedBufferOwner::AllocateMarks (manifest label
+ //   CExclusiveAssert::OnQuestItemUsed propagated).
+ // Callees: ReleaseQueue 0x00C43810 (this kit; was bound as ?Shutdown@CMarkedBufferOwner@@QAEXXZ), 0x00C436C0 (SetNotPlaying;
+-//   this row's landed spelling ?Cleanup@CMarkedBufferOwner@@QAEXXZ kept), the buffer's release 0x00C3C5F0, the voice's vftable
++//   this row's landed spelling ?Cleanup@CMarkedBufferOwner@@QAEXXZ kept), the buffer's CCodaRefCounter::DecRefCount 0x00C3C5F0 (GameCODA SDK name, CX1_CODAREF_1; was the stand-in
++//   ?Release@CReferenceLease@@QAEXXZ), the voice's vftable
+ //   slot 3 (detach), the voice manager release 0x00C4D070 on 0x0143BB5C, the queue's Create 0x00C44360 / Release 0x00C44550
+ //   (CCodaBufferQueue::Create / Release since CX1_CODAQ_1, friend CCodaSource), CCodaContext::SetError 0x00C3D090 on 0x0143BB58.
+ //   Every callee other than ReleaseQueue keeps this row's landed spelling through stand-in casts until its own kit.
+@@ -17,6 +18,10 @@
+ #define FABLE_RETAIL_CCODASOURCE_QUEUE_API
+ #define FABLE_RETAIL_CCODABUFFERQUEUE_SDK
+ #include "engine/CCodaSource.h"
++#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
++#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
++#define FABLE_RETAIL_CCODAREFCOUNTER_OBJECT
++#include "engine/CSalBuffer.h"     // CCodaRefCounter::DecRefCount / IncRefCount (CX1_CODAREF_1)
+ 
+ struct CMarkedBufferOwner;
+ struct CResourceLink {                          // the voice's native vftable view (tables 0x012B5C10 / 5C60 / 5CD0)
+@@ -31,7 +36,6 @@ class CCodaContext { public:
+     void SetError(int a0);   // 0x00C3D090 (Ego_r.pdb ?SetError@CCodaContext@@QAEXH@Z)
+ };
+ struct CErrorState {};extern CErrorState gErrorState;//0143bb58
+-struct CReferenceLease {void Release();}; //00c3c5f0: decrement +c when nonzero
+ struct CMarkedBufferOwner {                     // landed stand-in spelling of 0x00C436C0 (CCodaSource::SetNotPlaying)
+  void Cleanup(); //00c436c0
+ };
+@@ -40,7 +44,7 @@ bool CCodaSource::CreateQueue(unsigned int nBuffers, void (FABLE_STDCALL *pfnCal
+  CMarkedBufferOwner* owner=reinterpret_cast<CMarkedBufferOwner*>(this);
+  if(m_Queue.m_nBuffers)ReleaseQueue();
+  owner->Cleanup();
+- if(m_pBuffer){reinterpret_cast<CReferenceLease*>(m_pBuffer)->Release();m_pBuffer=0;
++ if(m_pBuffer){m_pBuffer->DecRefCount();m_pBuffer=0;
+   if(m_pVoice&&reinterpret_cast<CResourceLink*>(m_pVoice)->DetachOwner(owner)){gResourceManager->Release(reinterpret_cast<CResourceLink*>(m_pVoice));m_pVoice=0;}
+  }
+  if(!m_Queue.Create(nBuffers))return false;
+diff --git a/rebuild/src/compiled/00/c4/CMarkedItemTable00c443d0_ClearMarkedItems_00c443d0.cpp b/rebuild/src/compiled/00/c4/CMarkedItemTable00c443d0_ClearMarkedItems_00c443d0.cpp
+index 2365b48f7f..6d31fef35c 100644
+--- a/rebuild/src/compiled/00/c4/CMarkedItemTable00c443d0_ClearMarkedItems_00c443d0.cpp
++++ b/rebuild/src/compiled/00/c4/CMarkedItemTable00c443d0_ClearMarkedItems_00c443d0.cpp
+@@ -8,23 +8,23 @@
+ //   0x00C44460). SDK name, descriptive_names line. Callers CCodaSource::FlushQueue 0x00C437C0 / ReleaseQueue 0x00C43810 and
+ //   CCodaBufferQueue::Release 0x00C44550, which bound the stand-in ?Clear@CircularQueue@@QAEXXZ while this row defined the made-up
+ //   ?ClearMarkedItems@CMarkedItemTable_00c443d0@@QAEXXZ (manifest "CTCInventory::ClearMarkedItems" propagated).
+-// Callees: the buffer's release 0x00C3C5F0 (`if (m_marks) --m_marks;`; this row's landed spelling CReferenceLease::Release kept).
++// Callees: the buffer's release 0x00C3C5F0 (`if (m_marks) --m_marks;`; CCodaRefCounter::DecRefCount since CX1_CODAREF_1; was the stand-in CReferenceLease::Release).
+ // Shape: the slot is indexed at every use (`m_ppBuffer[i]`): VC CSEs the slot address into eax (`lea eax,[eax+edi*4]`) and
+ //        re-reads it for the call after the m_hLastBuffer store; the play time is cleared by ONE __int64 store.
+ // Model: engine/CCodaBufferQueue.h with the add-only opt-in FABLE_RETAIL_CCODABUFFERQUEUE_SDK (declares the member).
+ #define FABLE_RETAIL_CCODABUFFERQUEUE_SDK
+ #include "engine/CCodaBufferQueue.h"
+-
+-struct CReferenceLease {                             // landed spelling of the buffer release 0x00C3C5F0
+-    void Release();                                  // 0x00C3C5F0
+-};
++#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
++#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
++#define FABLE_RETAIL_CCODAREFCOUNTER_OBJECT
++#include "engine/CSalBuffer.h"     // CCodaRefCounter::DecRefCount / IncRefCount (CX1_CODAREF_1)
+ 
+ void CCodaBufferQueue::Flush()
+ {
+     for (unsigned int i = 0; i < m_nBuffers; ++i) {
+         if (m_ppBuffer[i] != 0) {
+             m_hLastBuffer = m_ppBuffer[i];
+-            reinterpret_cast<CReferenceLease*>(m_ppBuffer[i])->Release();
++            m_ppBuffer[i]->DecRefCount();
+             m_ppBuffer[i] = 0;
+             m_pPlayTime[i] = 0;
+         }
+diff --git a/rebuild/src/compiled/00/c4/CircularQueue_DequeueItem_00c44270.cpp b/rebuild/src/compiled/00/c4/CircularQueue_DequeueItem_00c44270.cpp
+index f59e748872..85951e3d9b 100644
+--- a/rebuild/src/compiled/00/c4/CircularQueue_DequeueItem_00c44270.cpp
++++ b/rebuild/src/compiled/00/c4/CircularQueue_DequeueItem_00c44270.cpp
+@@ -11,23 +11,23 @@
+ //   stand-in CircularQueue::DequeueItem (NFB19 rmbuf, PRIORITY nfb6).
+ // Model: engine/CCodaBufferQueue.h, add-only opt-in FABLE_RETAIL_CCODABUFFERQUEUE_REMOVEBUFFER (declares RemoveBuffer): m_ppBuffer +0x00,
+ //   m_pPlayTime +0x04, m_hLastBuffer +0x14.
+-// Callee kept on its landed spelling: 0x00C3C5F0 through a cast of the slot's buffer to the stand-in CReferenceLease (as HEAD).
++// Callee: 0x00C3C5F0 CCodaRefCounter::DecRefCount on the slot's buffer (CX1_CODAREF_1: Fable's counter is a CCodaObject-derived single
++//   base of the buffer, so the call takes the buffer itself; was the stand-in ?Release@CReferenceLease@@QAEXXZ through a cast).
+ // Shape: the early `return false` keeps the fail block first; the slot is re-read for the last-buffer store and again for the release
+ //   (three separate `m_ppBuffer[nBuffer]` reads -- a named slot reference keeps the scaled index in ebx instead).
+ #define FABLE_RETAIL_CCODABUFFERQUEUE_REMOVEBUFFER
+ #include "engine/CCodaBufferQueue.h"
+-
+-class CReferenceLease {                                 // landed stand-in (0x00C3C5F0)
+-public:
+-    void Release();                                     // 0x00C3C5F0: if (m_refCount) --m_refCount (+0x0C)
+-};
++#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
++#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
++#define FABLE_RETAIL_CCODAREFCOUNTER_OBJECT
++#include "engine/CSalBuffer.h"     // CCodaRefCounter::DecRefCount / IncRefCount (CX1_CODAREF_1)
+ 
+ bool CCodaBufferQueue::RemoveBuffer(unsigned int nBuffer)
+ {
+     if (m_ppBuffer[nBuffer] == 0)
+         return false;
+     m_hLastBuffer = m_ppBuffer[nBuffer];
+-    reinterpret_cast<CReferenceLease*>(m_ppBuffer[nBuffer])->Release();
++    m_ppBuffer[nBuffer]->DecRefCount();
+     m_ppBuffer[nBuffer] = 0;
+     m_pPlayTime[nBuffer] = 0;
+     return true;
+diff --git a/rebuild/src/compiled/00/c4/CircularQueue_Enqueue_00c44460.cpp b/rebuild/src/compiled/00/c4/CircularQueue_Enqueue_00c44460.cpp
+index fda0a5ecfa..765508e238 100644
+--- a/rebuild/src/compiled/00/c4/CircularQueue_Enqueue_00c44460.cpp
++++ b/rebuild/src/compiled/00/c4/CircularQueue_Enqueue_00c44460.cpp
+@@ -7,20 +7,23 @@
+ //   (native fork). SDK name, descriptive_names line. Its only caller is CCodaSource::QueueBuffer 0x00C43F80. Was the descriptive
+ //   stand-in CircularQueue::Enqueue (the catalog label "CCreatureAction_FireMissileWeapon::ProcessAnimFrame" is wrong).
+ // Callees: the buffer's descriptor 0x00C3C4A0 (this row's landed spelling CSoundBuffer::GetDesc kept; returns buffer + 0x10; the
+-//   28-byte block is copied whole), the buffer add-ref 0x00C3C5D0 (landed CSoundBuffer::AddRef kept), CCodaContext::SetError
++//   28-byte block is copied whole), the buffer add-ref 0x00C3C5D0 (CCodaRefCounter::IncRefCount since CX1_CODAREF_1; was the stand-in CSoundBuffer::AddRef), CCodaContext::SetError
+ //   0x00C3D090 on the context 0x0143BB58 (landed g_audioSystem kept).
+ // Shape: the format test is an inline `matches` flag (retail's hoisted `mov al,1`, `xor al,al` on the first mismatch).
+ // Model: engine/CCodaBufferQueue.h with the add-only opt-in FABLE_RETAIL_CCODABUFFERQUEUE_SDK (declares the member).
+ #define FABLE_RETAIL_CCODABUFFERQUEUE_SDK
+ #include "engine/CCodaBufferQueue.h"
++#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
++#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
++#define FABLE_RETAIL_CCODAREFCOUNTER_OBJECT
++#include "engine/CSalBuffer.h"     // CCodaRefCounter::DecRefCount / IncRefCount (CX1_CODAREF_1)
+ 
+ struct SBufferDesc {                            // 28 bytes at the buffer + 0x10
+     CQUEUEFORMAT  Format;                       // +0x00 (the queue format's three words)
+     unsigned long Rest[4];                      // +0x0c
+ };
+-struct CSoundBuffer {                           // landed spelling of the buffer's two callees
++struct CSoundBuffer {                           // landed spelling of the buffer's descriptor callee
+     const SBufferDesc* GetDesc() const;        // 0x00C3C4A0 (returns this + 0x10)
+-    bool AddRef();                              // 0x00C3C5D0
+ };
+ class CCodaContext { public:
+     void SetError(int a0);   // 0x00C3D090 (Ego_r.pdb ?SetError@CCodaContext@@QAEXH@Z)
+@@ -50,7 +53,7 @@ bool CCodaBufferQueue::AddBuffer(CSalBuffer* pBuffer, CREFTIME rtPlay)
+         ((CCodaContext*)&g_audioSystem)->SetError(-15);
+         return false;
+     }
+-    if (!buffer->AddRef())
++    if (!pBuffer->IncRefCount())
+         return false;
+     m_ppBuffer[m_nAdd] = pBuffer;
+     m_pPlayTime[m_nAdd] = rtPlay;
+diff --git a/rebuild/tests/00/c3/CCreatureActionFireMissileWeapon_FrameUpdate_00c3c5d0_test.cpp b/rebuild/tests/00/c3/CCreatureActionFireMissileWeapon_FrameUpdate_00c3c5d0_test.cpp
+index 31b3582650..b7ff9c7978 100644
+--- a/rebuild/tests/00/c3/CCreatureActionFireMissileWeapon_FrameUpdate_00c3c5d0_test.cpp
++++ b/rebuild/tests/00/c3/CCreatureActionFireMissileWeapon_FrameUpdate_00c3c5d0_test.cpp
+@@ -1,38 +1,31 @@
+-#include <cstdio>
+-
+-struct Obj { char pad[0xc]; unsigned int counter; };
+-
+-static int g_reported = 0;
+-static int g_lastCode = 0;
+-
+-void report_stub(int code) { g_reported = 1; g_lastCode = code; }
+-
+-bool FrameUpdate_model(Obj* self)
+-{
+-    unsigned int v = self->counter;
+-    if (v >= 0xFFFFFFFFu) {
+-        report_stub(-6);
+-        return false;
+-    }
+-    self->counter = v + 1;
+-    return true;
+-}
++// Behaviour test for 0x00C3C5D0 CCodaRefCounter::IncRefCount (GameCODA SDK name, CX1_CODAREF_1): links the row object; the counter is set
++//   up through a probe on raw storage (engine/CSalBuffer.h opt-in layout, count at +0x0C); CODA and CCodaContext::SetError are test stubs
++//   that record the error code.
++#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
++#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
++#define FABLE_RETAIL_CCODAREFCOUNTER_OBJECT
++#define FABLE_RETAIL_CCODACONTEXT_SETERROR
++#include "engine/CSalBuffer.h"
++#include "engine/CCodaContext.h"
++#include <stdio.h>
++static int g_err = 0;
++void CCodaContext::SetError(int error) { g_err = error; }
++CCodaObjectBase::~CCodaObjectBase() {}
++extern "C" void CodaFree(void*) {}               // stub for the inline CCodaObjectBase::operator delete
++CCodaContext CODA;
++struct RefProbe { void* vptr; void* prev; void* next; unsigned int count; };
+ 
+ int main()
+ {
+-    Obj o; o.counter = 5;
+-    bool r = FrameUpdate_model(&o);
+-    if (!(r == true && o.counter == 6 && g_reported == 0)) { printf("FAIL1\n"); return 1; }
+-
+-    o.counter = 0; r = FrameUpdate_model(&o);
+-    if (!(r == true && o.counter == 1)) { printf("FAIL2\n"); return 1; }
+-
+-    o.counter = 0xFFFFFFFEu; r = FrameUpdate_model(&o);
+-    if (!(r == true && o.counter == 0xFFFFFFFFu)) { printf("FAIL3\n"); return 1; }
+-
+-    o.counter = 0xFFFFFFFFu; g_reported = 0; r = FrameUpdate_model(&o);
+-    if (!(r == false && o.counter == 0xFFFFFFFFu && g_reported == 1 && g_lastCode == -6)) { printf("FAIL4\n"); return 1; }
+-
++    if (sizeof(RefProbe) != sizeof(CCodaRefCounter)) { printf("FAIL size\n"); return 1; }
++    static double storage[(sizeof(CCodaRefCounter) + 7) / 8];
++    RefProbe* p = reinterpret_cast<RefProbe*>(storage);
++    CCodaRefCounter* r = reinterpret_cast<CCodaRefCounter*>(storage);
++    p->count = 5;
++    if (!r->IncRefCount() || p->count != 6 || g_err != 0) { printf("FAIL1\n"); return 1; }
++    p->count = 0xFFFFFFFEu;
++    if (!r->IncRefCount() || p->count != 0xFFFFFFFFu || g_err != 0) { printf("FAIL2\n"); return 1; }
++    if (r->IncRefCount() || p->count != 0xFFFFFFFFu || g_err != -6) { printf("FAIL3\n"); return 1; }
+     printf("PARITY_OK\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c3/CItem_CItemSetQuestPersistentFlag_00c3c5f0_test.cpp b/rebuild/tests/00/c3/CItem_CItemSetQuestPersistentFlag_00c3c5f0_test.cpp
+index e4ac570316..94e6314503 100644
+--- a/rebuild/tests/00/c3/CItem_CItemSetQuestPersistentFlag_00c3c5f0_test.cpp
++++ b/rebuild/tests/00/c3/CItem_CItemSetQuestPersistentFlag_00c3c5f0_test.cpp
+@@ -1,50 +1,25 @@
++// Behaviour test for 0x00C3C5F0 CCodaRefCounter::DecRefCount (GameCODA SDK name, CX1_CODAREF_1): links the row object; the counter is set
++//   up through a probe on raw storage (its members are private; the probe mirrors engine/CSalBuffer.h's opt-in layout: CCodaObject's
++//   vptr and two links, then the count at +0x0C).
++#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
++#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
++#define FABLE_RETAIL_CCODAREFCOUNTER_OBJECT
++#include "engine/CSalBuffer.h"
+ #include <stdio.h>
+-
+-class CItem {
+-public:
+-    unsigned long field_0x0[3];
+-    unsigned long m_questPersistentFlag;
+-    void __fastcall SetQuestPersistentFlagImpl(bool bFlag);
+-};
+-
+-void __fastcall CItem::SetQuestPersistentFlagImpl(bool bFlag)
+-{
+-    (void)bFlag;
+-    if (m_questPersistentFlag != 0)
+-    {
+-        m_questPersistentFlag = m_questPersistentFlag - 1;
+-    }
+-}
++struct RefProbe { void* vptr; void* prev; void* next; unsigned int count; };
+ 
+ int main()
+ {
+-    CItem item;
+-    item.m_questPersistentFlag = 5;
+-    item.SetQuestPersistentFlagImpl(true);
+-    if (item.m_questPersistentFlag != 4)
+-    {
+-        printf("FAIL_DECREMENT\n");
+-        return 1;
+-    }
+-
+-    CItem item2;
+-    item2.m_questPersistentFlag = 0;
+-    item2.SetQuestPersistentFlagImpl(false);
+-    if (item2.m_questPersistentFlag != 0)
+-    {
+-        printf("FAIL_ZERO_GUARD\n");
+-        return 1;
+-    }
+-
+-    CItem item3;
+-    item3.m_questPersistentFlag = 1;
+-    item3.SetQuestPersistentFlagImpl(true);
+-    if (item3.m_questPersistentFlag != 0)
+-    {
+-        printf("FAIL_ONE_TO_ZERO\n");
+-        return 1;
+-    }
+-
++    if (sizeof(RefProbe) != sizeof(CCodaRefCounter)) { printf("00c3c5f0_TEST FAIL size\n"); return 1; }
++    static double storage[(sizeof(CCodaRefCounter) + 7) / 8];
++    RefProbe* p = reinterpret_cast<RefProbe*>(storage);
++    CCodaRefCounter* r = reinterpret_cast<CCodaRefCounter*>(storage);
++    p->count = 5; r->DecRefCount();
++    if (p->count != 4) { printf("00c3c5f0_TEST FAIL decrement\n"); return 1; }
++    p->count = 1; r->DecRefCount();
++    if (p->count != 0) { printf("00c3c5f0_TEST FAIL one\n"); return 1; }
++    r->DecRefCount();
++    if (p->count != 0) { printf("00c3c5f0_TEST FAIL zero guard\n"); return 1; }
+     printf("CITEM_SETQUESTPERSISTENTFLAG_OK\n");
+     return 0;
+-}
+\ No newline at end of file
++}

@@ -1,0 +1,8 @@
+address	leaf
+00c3c5d0	?IncRefCount@CCodaRefCounter@@QAE_NXZ
+00c3c5f0	?DecRefCount@CCodaRefCounter@@QAEXXZ
+00c43ec0	?CreateQueue@CCodaSource@@QAE_NIP6GXPAXPBU_CQUEUEDESC@@I@ZI@Z
+00c44170	?Close@CMarkedBufferOwner@@UAEXXZ
+00c44270	?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z
+00c443d0	?Flush@CCodaBufferQueue@@AAEXXZ
+00c44460	?AddBuffer@CCodaBufferQueue@@AAE_NPAVCSalBuffer@@_J@Z

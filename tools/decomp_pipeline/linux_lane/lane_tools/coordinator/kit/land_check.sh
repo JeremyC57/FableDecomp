@@ -543,7 +543,15 @@ if [ -s $NR/LEAFEQ.tsv ] && [ -n "$owners" ]; then mkdir -p $L/own_leq; plan $L/
     # (P3 tools patch 2026-12-18) lmap reads HEAD's leaf keys through the leaf pair and the callee pairs, so a respelt self keeps its `$L` map
     { cat $L/own_leq/map_$a.tsv; printf '%s\t%s\n' "$hl" "$nl"; } > $L/own_leq/lkey_$a.tsv
     python3 $KT/lmap.py $L/own_head/$a.obj $L/own_leq/$a.obj $L/own_leq/lkey_$a.tsv >> $L/own_leq/map_$a.tsv || stop "lmap $a (7d)"   # (tools02) `$L` labels the leaf may relocate against
-    python3 $KT/leafeq.py --retail-addr $a $L/own_head/$a.obj $L/own_leq/$a.obj "$hl" "$nl" $L/own_leq/map_$a.tsv > $L/LEAFEQ_$a.txt 2>&1 || { cat $L/LEAFEQ_$a.txt; stop "leafeq $a"; }
+    # (R-B2-1, 2026-12-20) a kit's DATA_ADDEND.tsv (old\tnew data spellings) lets leafeq accept a data relocation whose spelling and addend
+    # change together when both resolve to the same retail byte (reloc_bindings at HEAD plus the kit's tree); the step-4 grade must stay.
+    DA=""; if [ -f $NR/DATA_ADDEND.tsv ]; then { cat $L/reloc_bindings_head.tsv; tail -n +2 rebuild/oracles/reloc_bindings.tsv; } > $L/own_leq/bind_$a.tsv; DA="--data-addend $NR/DATA_ADDEND.tsv $L/own_leq/bind_$a.tsv"; fi
+    python3 $KT/leafeq.py --retail-addr $a $DA $L/own_head/$a.obj $L/own_leq/$a.obj "$hl" "$nl" $L/own_leq/map_$a.tsv > $L/LEAFEQ_$a.txt 2>&1 || { cat $L/LEAFEQ_$a.txt; stop "leafeq $a"; }
+    if grep -q '^LEAFEQ_DATA_ADDEND' $L/LEAFEQ_$a.txt; then
+      ng=$(cat $logs | grep -E "^$a +(MATCH|RELOCATION_MATCH) +PASS " | awk '{print $2}' | head -1)
+      hg=$(git show HEAD:rebuild/oracles/reloc_audit.tsv 2>/dev/null | awk -F'\t' -v a=$a '$1""==a""{print $2}' | head -1)
+      [ -n "$ng" ] && [ "$ng" = "$hg" ] || stop "leafeq $a: a data-addend accept needs the step-4 grade unchanged (HEAD ${hg:-none}, now ${ng:-none})"
+      echo "leaf equality $a: $(grep '^LEAFEQ_DATA_ADDEND' $L/LEAFEQ_$a.txt | tr '\n' ' '); step-4 grade $ng = HEAD $hg (R-B2-1)" | tee -a $L/LEAFEQ_DATA_ADDEND.txt; fi
     # (P4B_TOOLS_AL, ruling R1c) an alignment-only accept also needs the row's step-4 grade unchanged against HEAD's (reloc_audit.tsv at HEAD)
     if grep -q '^LEAFEQ_R1C ALIGN_ACCEPT' $L/LEAFEQ_$a.txt; then
       ng=$(cat $logs | grep -E "^$a +(MATCH|RELOCATION_MATCH) +PASS " | awk '{print $2}' | head -1)
