@@ -1,0 +1,4 @@
+owner	old	new	target
+00c3dde0	?GetFree@CNodePool@@QAEPAVCPooledNode@@XZ	?GetFree@CCodaObjectList@@QBEPAVCCodaObject@@XZ	00c3c9a0
+00c3dde0	?PushActive@CNodePool@@QAEXPAVCPooledNode@@@Z	?Add@CCodaObjectList@@QAEXPAVCCodaObject@@@Z	00c3c9b0
+00c4d070	?g_audioConfig@@3USAudioConfig@@A	?g_SalCaps@@3U_CCAPS@@A	0139c988

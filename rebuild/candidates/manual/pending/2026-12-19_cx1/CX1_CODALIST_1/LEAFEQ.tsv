@@ -1,0 +1,12 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c3c9e0	?RemoveActive@CNodePool@@QAEXPAUCPooledNode@@@Z	?Remove@CCodaObjectList@@QAEXPAVCCodaObject@@@Z	?Unlink@CPooledNode@@QAEXXZ	?Remove@CCodaObject@@QAEXXZ
+00c3ca30	?PopFree@CNodePool@@QAEXXZ	?RemoveFree@CCodaObjectList@@QAEXXZ	?Unlink@CPooledNode@@QAEXXZ	?Remove@CCodaObject@@QAEXXZ
+00c3ca50	?RemoveFree@CNodePool@@QAEXPAUCPooledNode@@@Z	?RemoveFreeObject@CCodaObjectList@@QAEXPAVCCodaObject@@@Z	?Unlink@CPooledNode@@QAEXXZ	?Remove@CCodaObject@@QAEXXZ
+00c3d610	?DiscardEvent@CAudioSystem@@QAEXPAUCAudioEvent@@@Z	?DiscardEvent@CAudioSystem@@QAEXPAUCAudioEvent@@@Z	?RemoveActive@CNodePool@@QAEXPAUCPooledNode@@@Z	?Remove@CCodaObjectList@@QAEXPAVCCodaObject@@@Z
+00c3d610	?DiscardEvent@CAudioSystem@@QAEXPAUCAudioEvent@@@Z	?DiscardEvent@CAudioSystem@@QAEXPAUCAudioEvent@@@Z	?PushFree@CNodePool@@QAEXPAUCPooledNode@@@Z	?AddFree@CCodaObjectList@@QAEXPAVCCodaObject@@@Z
+00c3dde0	?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ	?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ	?GetFree@CNodePool@@QAEPAVCPooledNode@@XZ	?GetFree@CCodaObjectList@@QBEPAVCCodaObject@@XZ
+00c3dde0	?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ	?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ	?PushActive@CNodePool@@QAEXPAVCPooledNode@@@Z	?Add@CCodaObjectList@@QAEXPAVCCodaObject@@@Z
+00c3dde0	?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ	?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ	?PopFree@CNodePool@@QAEXXZ	?RemoveFree@CCodaObjectList@@QAEXXZ
+00c4d070	?ReleaseVoice@CAudioPlatform@@QAEXPAVCCodaVoice@@@Z	?ReleaseVoice@CSalContext@@QAEXPAVCSalVoice@@@Z	?RemoveActive@CNodePool@@QAEXPAUCPooledNode@@@Z	?Remove@CCodaObjectList@@QAEXPAVCCodaObject@@@Z
+00c4d070	?ReleaseVoice@CAudioPlatform@@QAEXPAVCCodaVoice@@@Z	?ReleaseVoice@CSalContext@@QAEXPAVCSalVoice@@@Z	?PushFree@CNodePool@@QAEXPAUCPooledNode@@@Z	?AddFree@CCodaObjectList@@QAEXPAVCCodaObject@@@Z
+00c4d070	?ReleaseVoice@CAudioPlatform@@QAEXPAVCCodaVoice@@@Z	?ReleaseVoice@CSalContext@@QAEXPAVCSalVoice@@@Z	?g_audioConfig@@3USAudioConfig@@A	?g_SalCaps@@3U_CCAPS@@A

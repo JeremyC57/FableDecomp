@@ -1,0 +1,12 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00c4ced0	CX1	respell	X_self	self_other	?Insert@CCodaObject@@QAEXPAV1@0@Z	00c4ced0,00c3c8c0,00c3c9b0,00c3ca00	
+00c4cef0	CX1	respell	X_self	self_other	?Remove@CCodaObject@@QAEXXZ	00c4cef0,00c3c9e0,00c3ca30,00c3ca50	
+00c3c8c0	CX1	respell	X_self	self_other	?CreateStatic@CCodaObjectList@@QAEXPAVCCodaObject@@II@Z	00c3c8c0	
+00c3c9a0	CX1	respell	X_self	self_other	?GetFree@CCodaObjectList@@QBEPAVCCodaObject@@XZ	00c3c9a0,00c3dde0	
+00c3c9b0	CX1	respell	X_self	self_other	?Add@CCodaObjectList@@QAEXPAVCCodaObject@@@Z	00c3c9b0,00c3dde0	
+00c3c9e0	CX1	respell	X_self	self_other	?Remove@CCodaObjectList@@QAEXPAVCCodaObject@@@Z	00c3c9e0,00c3d610,00c4d070	
+00c3ca00	CX1	respell	X_self	self_other	?AddFree@CCodaObjectList@@QAEXPAVCCodaObject@@@Z	00c3ca00,00c3d610,00c4d070	
+00c3ca30	CX1	respell	X_self	self_other	?RemoveFree@CCodaObjectList@@QAEXXZ	00c3ca30,00c3dde0	
+00c3ca50	CX1	respell	X_self	self_other	?RemoveFreeObject@CCodaObjectList@@QAEXPAVCCodaObject@@@Z	00c3ca50	
+00c4d070	CX1	respell	X_self	self_other	?ReleaseVoice@CSalContext@@QAEXPAVCSalVoice@@@Z	00c4d070	
+00c3eb00	CX1	respell	X_self	self_other	?DecPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z	00c3eb00	

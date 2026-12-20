@@ -1,0 +1,14 @@
+address	leaf
+00c3c8c0	?CreateStatic@CCodaObjectList@@QAEXPAVCCodaObject@@II@Z
+00c3c9a0	?GetFree@CCodaObjectList@@QBEPAVCCodaObject@@XZ
+00c3c9b0	?Add@CCodaObjectList@@QAEXPAVCCodaObject@@@Z
+00c3c9e0	?Remove@CCodaObjectList@@QAEXPAVCCodaObject@@@Z
+00c3ca00	?AddFree@CCodaObjectList@@QAEXPAVCCodaObject@@@Z
+00c3ca30	?RemoveFree@CCodaObjectList@@QAEXXZ
+00c3ca50	?RemoveFreeObject@CCodaObjectList@@QAEXPAVCCodaObject@@@Z
+00c3d610	?DiscardEvent@CAudioSystem@@QAEXPAUCAudioEvent@@@Z
+00c3dde0	?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ
+00c3eb00	?DecPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z
+00c4ced0	?Insert@CCodaObject@@QAEXPAV1@0@Z
+00c4cef0	?Remove@CCodaObject@@QAEXXZ
+00c4d070	?ReleaseVoice@CSalContext@@QAEXPAVCSalVoice@@@Z
