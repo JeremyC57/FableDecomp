@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00704430   MATCH            PASS   CCountedPointer
+
+WINS: 1
+  00704430 MATCH _global::??0?$CCountedPointer@VCScriptThing@@@@QAE@ABV0@@Z

@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00704430	split_fixable	->	agree_pdb	1	??0?$CCountedPointer@VCScriptThing@@@@QAE@ABV0@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

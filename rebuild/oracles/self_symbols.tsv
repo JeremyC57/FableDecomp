@@ -31650,3 +31650,4 @@ address	symbol	status	leaf_given
 00c555d0	??1CSalRenderDisableMMX@@UAE@XZ	RELOCATION_MATCH	??1CSalRenderDisableMMX@@UAE@XZ
 0049b860	?Resize@?$CPersistContext_TransferableVector@VCCharString@@@@EAEXJ@Z	RELOCATION_MATCH	?Resize@?$CPersistContext_TransferableVector@VCCharString@@@@EAEXJ@Z
 006d4aa0	?Resize@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXJ@Z	RELOCATION_MATCH	?Resize@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXJ@Z
+00704430	??0?$CCountedPointer@VCScriptThing@@@@QAE@ABV0@@Z	RELOCATION_MATCH	??0?$CCountedPointer@VCScriptThing@@@@QAE@ABV0@@Z
