@@ -7,6 +7,9 @@
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CTHING
+// Link-first group 2 (LF6): CThing::IsIncludedInThingScans as retail spells it (`mov cl,al ; not cl ; test cl,1`, out-of-line copy 0x0048BC40),
+// so this TU's pick-any copies of it and of the CThingSearchTools scan template it calls equal the retail homes. Leaf unchanged.
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
 #define FABLE_RETAIL_CTHINGVILLAGE_STATGETTYPE
 #define FABLE_RETAIL_CTHINGPHYSICAL
 #define FABLE_RETAIL_CTHINGGAMEOBJECT

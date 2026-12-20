@@ -1,0 +1,1 @@
+HEAD	00744fb0 (pickany) v 0x006A8240 (strong): ??RCThingFilter_NoiseCanBeHeardFromPosition@@QBE_NABVCThing@@@Z

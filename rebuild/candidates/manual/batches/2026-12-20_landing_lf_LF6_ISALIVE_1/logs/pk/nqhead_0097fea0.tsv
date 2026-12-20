@@ -1,0 +1,6 @@
+0048bc40	?IsIncludedInThingScans@CThing@@QBE_NXZ
+004d69ec	?Release@?$CDefPointer@$$CBVCExpressionDef@@@@QAEXXZ
+004d99bf	??1?$CDefPointer@$$CBVCExpressionDef@@@@QAE@XZ
+0065da97	??$?RVCThingAICreature@@@CThingCompare_Nearest@@QBEPAVCThingAICreature@@PAV1@0@Z
+007923c0	??$GetDef@VCMessageEventDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCMessageEventDef@@@@@Z
+00982450	??$GetPBestLeafThing@V?$CFilter_Bind2@V?$unary_negate@VCThingFilter_HasScriptedControl@@@std@@VCThingFilter_AICreatureHasProperty@@@@VCThingCompare_Nearest@@VCThingAICreature@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@V?$unary_negate@VCThingFilter_HasScriptedControl@@@std@@VCThingFilter_AICreatureHasProperty@@@@ABVCThingCompare_Nearest@@PAPAVCThingAICreature@@@Z

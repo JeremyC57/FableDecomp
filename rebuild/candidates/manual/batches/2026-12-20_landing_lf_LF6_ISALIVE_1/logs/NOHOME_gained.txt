@@ -1,0 +1,5 @@
+00488620	?IsAlive@CThing@@QBE_NXZ	listed: unbooked, unreached
+004886f0	?IsAlive@CThing@@QBE_NXZ	listed: unbooked, unreached
+00744fb0	?IsAlive@CThing@@QBE_NXZ	listed: unbooked, unreached
+008930f0	?IsAlive@CThing@@QBE_NXZ	listed: unbooked, unreached
+0097fea0	?IsAlive@CThing@@QBE_NXZ	listed: unbooked, unreached

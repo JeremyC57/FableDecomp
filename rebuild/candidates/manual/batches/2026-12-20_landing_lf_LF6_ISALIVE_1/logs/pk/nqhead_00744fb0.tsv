@@ -1,0 +1,5 @@
+0048bc40	?IsIncludedInThingScans@CThing@@QBE_NXZ
+00643b3b	?IsAwareOfThing@CTCPerceiveThing@@QBE_NXZ
+006a81f0	??RCThingFilter_NoiseCameFromThing@@QBE_NABVCThing@@@Z
+006a8240	??RCThingFilter_NoiseCanBeHeardFromPosition@@QBE_NABVCThing@@@Z
+007461c0	??$GetPBestLeafThing@V?$CFilter_Bind2@VCThingFilter_NoiseCameFromThing@@VCThingFilter_NoiseCanBeHeardFromPosition@@@@VCThingCompare_GetMostRecentlyCreatedThing@@VCThingNoise@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_NoiseCameFromThing@@VCThingFilter_NoiseCanBeHeardFromPosition@@@@ABVCThingCompare_GetMostRecentlyCreatedThing@@PAPAVCThingNoise@@@Z
