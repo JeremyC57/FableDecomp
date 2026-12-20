@@ -18344,8 +18344,8 @@ address	symbol	status	leaf_given
 00a11210	?UninitCopy_SElement16_00a11210@@YIPAUSElement16@@PAU1@00UCRetailAllocator@@@Z	MATCH	__uninitialized_copy<CPlane*,CPlane*>
 00a11430	?GetWorldPosition@CEngineInternalPrimitiveLine@@QBE?AVC3DVector@@XZ	RELOCATION_MATCH	GetWorldPosition
 00a11610	?IsRigidBodyBoundingPointsValid@CPhysicsMeshObject@@QBE_NAAU?$vector@VC3DVector@@@@@Z	RELOCATION_MATCH	IsRigidBodyBoundingPointsValid
-00a11750	?Run@T@@QAEXXZ	RELOCATION_MATCH	sub_00a11750
-00a11800	?Run@T@@QAEXXZ	RELOCATION_MATCH	sub_00a11800
+00a11750	?GetNoHelperPoints@CPhysicsMeshObject@@QBEJABVCCharString@@@Z	RELOCATION_MATCH	?GetNoHelperPoints@CPhysicsMeshObject@@QBEJABVCCharString@@@Z
+00a11800	?GetNoDummyObjects@CPhysicsMeshObject@@QBEJABVCCharString@@@Z	RELOCATION_MATCH	?GetNoDummyObjects@CPhysicsMeshObject@@QBEJABVCCharString@@@Z
 00a11810	?Run@T@@QAEXXZ	RELOCATION_MATCH	sub_00a11810
 00a11ba0	?GetBoundingBoxZEdge@CPhysicsMeshObject@@QBE?AVC3DVector@@XZ	RELOCATION_MATCH	GetBoundingBoxZEdge
 00a11c90	?GetBoundingBoxYEdge@CPhysicsMeshObject@@QBE?AVC3DVector@@XZ	RELOCATION_MATCH	GetBoundingBoxYEdge

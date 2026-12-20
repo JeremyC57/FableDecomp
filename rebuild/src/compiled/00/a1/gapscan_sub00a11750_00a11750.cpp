@@ -1,11 +1,27 @@
-// Forwarder to a member of the sub-object pointer at this+0x4. VC7.1 tail-calls
-// a void member->void member forward, so retail is `mov ecx,[ecx+d]; jmp rel32`.
-#pragma pack(push,1)
-struct Sub { void Run_00a6c5a0(); };
-struct T {
-    char pad[0x4];
-    Sub* sub;
-    void Run();
-};
-#pragma pack(pop)
-void T::Run() { this->sub->Run_00a6c5a0(); }
+// long CPhysicsMeshObject::GetNoHelperPoints(const CCharString&) const -- the Mesh's GetNoHelperPoints for the named mesh part (forwards to CPhysicsMesh::GetNoHelperPoints)
+// Leaf: ?GetNoHelperPoints@CPhysicsMeshObject@@QBEJABVCCharString@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A11750, `mov ecx,[ecx+4] ; jmp 0x00A6C5A0` (the Mesh's object, then CPhysicsMesh::GetNoHelperPoints, landed).
+// Name evidence: Ego_r.pdb 0x00B7F1F0 + FableWin.pdb 0x031D18D0 ?GetNoHelperPoints@CPhysicsMeshObject@@QBEJABVCCharString@@@Z; Ego_r donor order
+//   GetNoHelperPoints 0x00B7F1F0 / GetHelperPointPositionStatic 0x00B7F200 / GetNoDummyObjects 0x00B7F2A0 / GetAllDummyObjectNames 0x00B7F2B0 /
+//   GetAllHelperPointNames 0x00B7F2C0 = retail 0x00A11750 / 0x00A11760 (landed) / 0x00A11800 / 0x00A11810 / 0x00A11820 (landed), the same gaps;
+//   the callee is the same-named CPhysicsMesh method (Ego_r 0x00B4D9B0). Was the shared stand-in ?Run@T@@QAEXXZ (local T / Sub models: group-1 collision).
+//   Form and include set: the landed sibling forwarder 0x00A11820 CPhysicsMeshObject::GetAllHelperPointNames.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CPHYSICSMESHOBJECT
+#define FABLE_RETAIL_CPHYSICSMESHOBJECT_GETNOHELPERS
+#define FABLE_RETAIL_CPHYSICSMESH_GETNOHELPERS
+#define FABLE_RETAIL_CWORLDMAP_NAVIGATION_AREA_UPDATE_PASS31
+#define FABLE_RETAIL_NAVIGATION_MESH_HELPER_CALLERS_PASS31
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CPHYSICSMESH_NAVIGATION
+#include "engine/C2DLineF.h"
+#include "engine/CPhysicsMesh.h"
+#include "engine/CPhysicsMeshObject.h"
+
+long CPhysicsMeshObject::GetNoHelperPoints(const CCharString& name) const
+{
+    return Mesh->GetNoHelperPoints(name);
+}

@@ -1,0 +1,2 @@
+?GetNoDummyObjects@CPhysicsMeshObject@@QBEJABVCCharString@@@Z
+?GetNoHelperPoints@CPhysicsMeshObject@@QBEJABVCCharString@@@Z

@@ -35965,9 +35965,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a11430	GetWorldPosition	CEngineInternalPrimitiveLine	__thiscall	bool	2	CEngineInternalPrimitiveLine *,C3DVector *	1	yes	accepted									
 00a114b0	SetPositionMatrix	CPhysicsMeshObject	__thiscall	void	4	CPhysicsMeshObject *,C3DVector *,CRightHandedSet *,float	1	yes	accepted									
 00a11610	IsRigidBodyBoundingPointsValid	CPhysicsMeshObject	__thiscall	bool	2	CPhysicsMeshObject *,vector<C3DVector,std::allocator<C3DVector>_> *	1	yes	accepted									
-00a11750	sub_00a11750	_global	unknown	undefined	0		0			discovered	gapscan							
+00a11750	GetNoHelperPoints	CPhysicsMeshObject	unknown	undefined	0		0			discovered	gapscan							
 00a11760	GetHelperPointPositionStatic	CPhysicsMeshObject	unknown	undefined	0		0	yes	accepted									
-00a11800	sub_00a11800	_global	unknown	undefined	0		0			discovered	gapscan							
+00a11800	GetNoDummyObjects	CPhysicsMeshObject	unknown	undefined	0		0			discovered	gapscan							
 00a11810	sub_00a11810	_global	unknown	undefined	0		0			discovered	gapscan							
 00a11820	GetAllHelperPointNames	CPhysicsMeshObject	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a1\ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00a11820.cpp
 00a11ae0	GetBoundingBoxCentre	CPhysicsMeshObject	__thiscall	C3DVector	1	CPhysicsMeshObject *	1	yes	accepted									

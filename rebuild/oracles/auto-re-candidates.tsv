@@ -15997,8 +15997,8 @@ address	name	length	bytes
 00a0bd20	CASoundBank::vfunc_9	5	32c0c20400
 00a0bd30	CASoundBank::vfunc_10	3	32c0c3
 00a0bde0	CSoundBankLH::vfunc_10	4	8a411cc3
-00a11750	sub_00a11750	8	8b4904e948ae0500
-00a11800	sub_00a11800	8	8b4904e9e8ad0500
+00a11750	CPhysicsMeshObject::GetNoHelperPoints	8	8b4904e948ae0500
+00a11800	CPhysicsMeshObject::GetNoDummyObjects	8	8b4904e9e8ad0500
 00a11810	sub_00a11810	8	8b4904e978b80500
 00a16270	CCountedPointer<CNavQuadTree>::DeleteData	11	85c974068b016a01ff10c3
 00a281b0	CCountedPointer<C3DAnimationManager>::DeleteData	11	85c974068b016a01ff10c3

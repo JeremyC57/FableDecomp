@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00a11750   RELOCATION_MATCH PASS   GetNoHelperPoints
+00a11800   RELOCATION_MATCH PASS   GetNoDummyObjects
+
+WINS: 2
+  00a11750 RELOCATION_MATCH CPhysicsMeshObject::?GetNoHelperPoints@CPhysicsMeshObject@@QBEJABVCCharString@@@Z
+  00a11800 RELOCATION_MATCH CPhysicsMeshObject::?GetNoDummyObjects@CPhysicsMeshObject@@QBEJABVCCharString@@@Z

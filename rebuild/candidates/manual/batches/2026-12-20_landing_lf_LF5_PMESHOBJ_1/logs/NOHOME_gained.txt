@@ -1,0 +1,2 @@
+00a11750	??C?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@QBEPBVCPhysicsMesh@@XZ	listed: unbooked, unreached
+00a11800	??C?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@QBEPBVCPhysicsMesh@@XZ	listed: unbooked, unreached

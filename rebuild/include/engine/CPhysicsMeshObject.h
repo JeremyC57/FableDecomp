@@ -30,6 +30,15 @@ private:
 #else
     unsigned char Mesh[4]; // CIVCountedPointer<const CPhysicsMesh>
 #endif
+#ifdef FABLE_RETAIL_CPHYSICSMESHOBJECT_GETNOHELPERS
+    // LF5 opt-in (link-first, rows 0x00A11750 / 0x00A11800): Ego_r.pdb 0x00B7F1F0 / 0x00B7F2A0 + FableWin.pdb 0x031D18D0 / 0x031D1960
+    // ?GetNoHelperPoints@CPhysicsMeshObject@@QBEJABVCCharString@@@Z and ?GetNoDummyObjects@CPhysicsMeshObject@@QBEJABVCCharString@@@Z, out of line in
+    // retail (`mov ecx,[ecx+4] ; jmp` to the Mesh's CPhysicsMesh method). Declarations only: no layout change.
+public:
+    long GetNoHelperPoints(const CCharString& name) const;              // 0x00A11750
+    long GetNoDummyObjects(const CCharString& name) const;              // 0x00A11800
+private:
+#endif
 #ifdef FABLE_RETAIL_CPHYSICSMESHOBJECT_MATRIX
     // Chunk 756 (row 0x00A11C20): the member's Ego_r.pdb type (CMatrix3x4, same offset and size).
     CMatrix3x4 PositionMatrix;

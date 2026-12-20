@@ -43650,8 +43650,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Run_0088b9e0@Sub@@QAEXXZ	0088b9e0	008302d0
 ?Run_0088bbb0@Sub@@QAEXXZ	0088bbb0	006d5ac0
 ?Run_00a1b470@Sub@@QAEXXZ	00a1b470	00a1bfc0
-?Run_00a6c5a0@Sub@@QAEXXZ	00a6c5a0	00a11750
-?Run_00a6c5f0@Sub@@QAEXXZ	00a6c5f0	00a11800
 ?Run_00a6d090@Sub@@QAEXXZ	00a6d090	00a11810
 ?Run_00ae15d0@Sub@@QAEXXZ	00ae15d0	00ac3ae0
 ?Run_00b991d0@Sub@@QAEXXZ	00b991d0	00b31fe0
@@ -46234,3 +46232,7 @@ __real@40c90fdb	0128f608	00b4ac10
 ?Size@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEJXZ	0074cd90	0074cd90
 ?Size@?$CPersistContext_TransferableVector@VCCrimeWaitingForBribe@@@@EAEJXZ	007b4010	007b4010
 ?TransferOut@?$CPersistContext_TransferableComponent@W4ECrimeSeverity@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	007b41a0	007b41a0
+?GetNoHelperPoints@CPhysicsMeshObject@@QBEJABVCCharString@@@Z	00a11750	00a11750
+?GetNoHelperPoints@CPhysicsMesh@@QBEJABVCCharString@@@Z	00a6c5a0	00a11750
+?GetNoDummyObjects@CPhysicsMeshObject@@QBEJABVCCharString@@@Z	00a11800	00a11800
+?GetNoDummyObjects@CPhysicsMesh@@QBEJABVCCharString@@@Z	00a6c5f0	00a11800

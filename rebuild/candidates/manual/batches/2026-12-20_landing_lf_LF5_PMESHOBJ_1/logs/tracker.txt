@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	00a11750	standin	->	agree_pdb	1	?GetNoHelperPoints@CPhysicsMeshObject@@QBEJABVCCharString@@@Z
+MOVE	00a11800	standin	->	agree_pdb	1	?GetNoDummyObjects@CPhysicsMeshObject@@QBEJABVCCharString@@@Z
+MOVE	00a6c5a0	split_fixable	->	agree_pdb	1	?GetNoHelperPoints@CPhysicsMesh@@QBEJABVCCharString@@@Z
+MOVE	00a6c5f0	split_fixable	->	agree_pdb	1	?GetNoDummyObjects@CPhysicsMesh@@QBEJABVCCharString@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -45,6 +45,13 @@ class CCharString;
 #endif
 class CPhysicsMesh : public CIVCountedPointeeBase {
 public:
+#ifdef FABLE_RETAIL_CPHYSICSMESH_GETNOHELPERS
+    // LF5 opt-in (link-first, rows 0x00A11750 / 0x00A11800, the CPhysicsMeshObject forwarders): Ego_r.pdb 0x00B4D9B0 / 0x00B4D9F0 + FableWin.pdb
+    // ?GetNoHelperPoints@CPhysicsMesh@@QBEJABVCCharString@@@Z and ?GetNoDummyObjects@CPhysicsMesh@@QBEJABVCCharString@@@Z, out of line in retail at
+    // 0x00A6C5A0 / 0x00A6C5F0 (landed). Declarations only: no layout change. Needs a CCharString declaration first.
+    long GetNoHelperPoints(const CCharString& name) const;              // 0x00A6C5A0
+    long GetNoDummyObjects(const CCharString& name) const;              // 0x00A6C5F0
+#endif
 #ifdef FABLE_RETAIL_PHYSICS_HELPER_POSITION_PASS33
     C3DVector GetHelperPointPositionStatic(const CCharString& name, long index) const;
 #endif

@@ -105595,14 +105595,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a11750'
-        Module = '_gapscan'
+        Module = 'CPhysicsMeshObject'
         Source = '00/a1/gapscan_sub00a11750_00a11750.cpp'
         TestSource = '00/a1/gapscan_sub00a11750_00a11750_test.cpp'
         PassPattern = 'PASS_00a11750'
     }
     [pscustomobject]@{
         Address = '00a11800'
-        Module = '_gapscan'
+        Module = 'CPhysicsMeshObject'
         Source = '00/a1/gapscan_sub00a11800_00a11800.cpp'
         TestSource = '00/a1/gapscan_sub00a11800_00a11800_test.cpp'
         PassPattern = 'PASS_00a11800'
