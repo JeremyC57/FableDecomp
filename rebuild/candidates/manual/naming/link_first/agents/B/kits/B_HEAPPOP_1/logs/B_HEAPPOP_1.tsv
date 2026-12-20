@@ -1,0 +1,5 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00a462a0	B2	self	self	hand_port	??$__pop_heap@PAVC3DSkeletalBoneMorph@@V1@P6I_NABV1@0@ZH@std@@YIXPAVC3DSkeletalBoneMorph@@00V1@P6I_NABV1@2@ZPAH@Z	00a462a0	
+00a466f0	B2	self	self	hand_port	??$sort_heap@PAVC3DSkeletalBoneMorph@@P6I_NABV1@0@Z@std@@YIXPAVC3DSkeletalBoneMorph@@0P6I_NABV1@1@Z@Z	00a466f0	
+00a462a0	B2	binder	binder	hand_port	??$__pop_heap@PAVC3DSkeletalBoneMorph@@V1@P6I_NABV1@0@ZH@std@@YIXPAVC3DSkeletalBoneMorph@@00V1@P6I_NABV1@2@ZPAH@Z	00a466f0	
+00a46040	B2	binder	binder	hand_port	??$__adjust_heap@PAVC3DSkeletalBoneMorph@@HV1@P6I_NABV1@0@Z@std@@YIXPAVC3DSkeletalBoneMorph@@HHV1@P6I_NABV1@2@Z@Z	00a462a0	

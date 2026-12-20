@@ -1,0 +1,5 @@
+old	new	address	note
+?__pop_heap@@YIXPAVC3DSkeletalBoneMorph@@00V1@P6I_NABV1@2@ZPAJ@Z	??$__pop_heap@PAVC3DSkeletalBoneMorph@@V1@P6I_NABV1@0@ZH@std@@YIXPAVC3DSkeletalBoneMorph@@00V1@P6I_NABV1@2@ZPAH@Z	00a462a0	the self (respell_batch)
+?__adjust_heap@@YIXPAVC3DSkeletalBoneMorph@@JJV1@P6I_NABV1@2@Z@Z	??$__adjust_heap@PAVC3DSkeletalBoneMorph@@HV1@P6I_NABV1@0@Z@std@@YIXPAVC3DSkeletalBoneMorph@@HHV1@P6I_NABV1@2@Z@Z	00a462a0	the call / reference to 0x00A46040 (respell_batch)
+?sort_heap@@YIXPAVC3DSkeletalBoneMorph@@0P6I_NABV1@1@Z@Z	??$sort_heap@PAVC3DSkeletalBoneMorph@@P6I_NABV1@0@Z@std@@YIXPAVC3DSkeletalBoneMorph@@0P6I_NABV1@1@Z@Z	00a466f0	the self (respell_batch)
+?__pop_heap@@YIXPAVC3DSkeletalBoneMorph@@00V1@P6I_NABV1@2@ZPAJ@Z	??$__pop_heap@PAVC3DSkeletalBoneMorph@@V1@P6I_NABV1@0@ZH@std@@YIXPAVC3DSkeletalBoneMorph@@00V1@P6I_NABV1@2@ZPAH@Z	00a466f0	the call / reference to 0x00A462A0 (respell_batch)

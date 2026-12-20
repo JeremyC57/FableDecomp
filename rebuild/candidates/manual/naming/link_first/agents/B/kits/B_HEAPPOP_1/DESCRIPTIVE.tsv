@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+add	00a462a0	??$__pop_heap@PAVC3DSkeletalBoneMorph@@V1@P6I_NABV1@0@ZH@std@@YIXPAVC3DSkeletalBoneMorph@@00V1@P6I_NABV1@2@ZPAH@Z	one-source:caller-binding	STLport 4.6 _heap.c __pop_heap<C3DSkeletalBoneMorph*, C3DSkeletalBoneMorph, bool (__fastcall*)(const C3DSkeletalBoneMorph&, const C3DSkeletalBoneMorph&), int> (/Gr), spelt as its caller __partial_sort 0x00A46940 binds it (sort_heap 0x00A466F0 now binds it too); element type Ego_r.pdb / FableWin.pdb vector<C3DSkeletalBoneMorph>; the PDBs are Dinkumware (no STLport __pop_heap spelling)
