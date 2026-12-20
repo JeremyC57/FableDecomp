@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+delete	?CombineAdjacentAreas@CHandleBasedMemoryPool@@QAEXAAPAUHeader@@@Z	00a02470	00a02c00	respell_batch B_PICKHOME_2: every binder of this spelling is respelt (00a02c00)
+delete	?CombineAreas@CHandleBasedMemoryPool@@QAEXPAUHeader@@0@Z	00a01e40	00a02c00	respell_batch B_PICKHOME_2: every binder of this spelling is respelt (00a02c00)
+delete	?FindFreeArea@CHandleBasedMemoryPool@@QAEPAUHeader@@J@Z	00a01ed0	00a02c00	respell_batch B_PICKHOME_2: every binder of this spelling is respelt (00a02c00)
+delete	?MoveArea@CHandleBasedMemoryPool@@QAEXPAUHeader@@0@Z	00a028f0	00a02c00	respell_batch B_PICKHOME_2: every binder of this spelling is respelt (00a02c00)
+add	?CombineAreas@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z	00a01e40	00a02c00	respell_batch B_PICKHOME_2: the PDB spelling, bound by 00a02c00
+add	?FindFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@J@Z	00a01ed0	00a02c00	respell_batch B_PICKHOME_2: the PDB spelling, bound by 00a02c00
+add	?MoveArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z	00a028f0	00a02c00	respell_batch B_PICKHOME_2: the PDB spelling, bound by 00a02c00
+add	?CombineAdjacentAreas@CHandleBasedMemoryPool@@AAEXAAPAVCHeader@1@@Z	00a02470	00a02c00	respell_batch B_PICKHOME_2: the PDB spelling, bound by 00a02c00
