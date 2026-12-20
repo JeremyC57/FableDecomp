@@ -1,0 +1,70 @@
+diff --git a/rebuild/src/compiled/00/48/CPlayer_GetPNearestTCVillage_00488620.cpp b/rebuild/src/compiled/00/48/CPlayer_GetPNearestTCVillage_00488620.cpp
+index ba90290c0e..8f06292693 100644
+--- a/rebuild/src/compiled/00/48/CPlayer_GetPNearestTCVillage_00488620.cpp
++++ b/rebuild/src/compiled/00/48/CPlayer_GetPNearestTCVillage_00488620.cpp
+@@ -7,6 +7,9 @@
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CTHING
++// Link-first group 2 (LF6): CThing::IsIncludedInThingScans as retail spells it (`mov cl,al ; not cl ; test cl,1`, out-of-line copy 0x0048BC40),
++// so this TU's pick-any copies of it and of the CThingSearchTools scan template it calls equal the retail homes. Leaf unchanged.
++#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
+ #define FABLE_RETAIL_CTHINGVILLAGE_STATGETTYPE
+ #define FABLE_RETAIL_CTHINGPHYSICAL
+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
+diff --git a/rebuild/src/compiled/00/48/CPlayer_GetPNearestTCVillage_004886f0.cpp b/rebuild/src/compiled/00/48/CPlayer_GetPNearestTCVillage_004886f0.cpp
+index 3b91bc840d..26c6a75a47 100644
+--- a/rebuild/src/compiled/00/48/CPlayer_GetPNearestTCVillage_004886f0.cpp
++++ b/rebuild/src/compiled/00/48/CPlayer_GetPNearestTCVillage_004886f0.cpp
+@@ -7,6 +7,9 @@
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CTHING
++// Link-first group 2 (LF6): CThing::IsIncludedInThingScans as retail spells it (`mov cl,al ; not cl ; test cl,1`, out-of-line copy 0x0048BC40),
++// so this TU's pick-any copies of it and of the CThingSearchTools scan template it calls equal the retail homes. Leaf unchanged.
++#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
+ #define FABLE_RETAIL_CTHINGVILLAGE_STATGETTYPE
+ #define FABLE_RETAIL_CTHINGPHYSICAL
+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
+diff --git a/rebuild/src/compiled/00/74/CTCPerceiveThing_UpdateHearing_00744fb0.cpp b/rebuild/src/compiled/00/74/CTCPerceiveThing_UpdateHearing_00744fb0.cpp
+index 6554ffd9da..ac35074aa1 100644
+--- a/rebuild/src/compiled/00/74/CTCPerceiveThing_UpdateHearing_00744fb0.cpp
++++ b/rebuild/src/compiled/00/74/CTCPerceiveThing_UpdateHearing_00744fb0.cpp
+@@ -10,6 +10,9 @@
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTHING
++// Link-first group 2 (LF6): CThing::IsIncludedInThingScans as retail spells it (`mov cl,al ; not cl ; test cl,1`, out-of-line copy 0x0048BC40),
++// so this TU's pick-any copies of it and of the CThingSearchTools scan template it calls equal the retail homes. Leaf unchanged.
++#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
+ #define FABLE_RETAIL_CTHING_GETTC_ORIGINAL_CHAIN
+ #define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_GetThingWithScriptName_008930f0.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_GetThingWithScriptName_008930f0.cpp
+index aa5bb8ab8b..236ed51f13 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_GetThingWithScriptName_008930f0.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_GetThingWithScriptName_008930f0.cpp
+@@ -21,6 +21,9 @@
+ #define FABLE_RETAIL_CCLASSFACTORY
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTHING
++// Link-first group 2 (LF6): CThing::IsIncludedInThingScans as retail spells it (`mov cl,al ; not cl ; test cl,1`, out-of-line copy 0x0048BC40),
++// so this TU's pick-any copies of it and of the CThingSearchTools scan template it calls equal the retail homes. Leaf unchanged.
++#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
+ #define FABLE_RETAIL_CTHING_STATEACCESS
+ #define FABLE_RETAIL_CWORLD
+ #define FABLE_RETAIL_CWORLDMAP
+diff --git a/rebuild/src/compiled/00/97/CAIStateGroupBase_AIActionFindAGuardAndYellForHelp_0097fea0.cpp b/rebuild/src/compiled/00/97/CAIStateGroupBase_AIActionFindAGuardAndYellForHelp_0097fea0.cpp
+index ae368b5c29..2c2d25d281 100644
+--- a/rebuild/src/compiled/00/97/CAIStateGroupBase_AIActionFindAGuardAndYellForHelp_0097fea0.cpp
++++ b/rebuild/src/compiled/00/97/CAIStateGroupBase_AIActionFindAGuardAndYellForHelp_0097fea0.cpp
+@@ -41,6 +41,9 @@
+ #define FABLE_RETAIL_CDEFSTRING_EQUALS
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTHING
++// Link-first group 2 (LF6): CThing::IsIncludedInThingScans as retail spells it (`mov cl,al ; not cl ; test cl,1`, out-of-line copy 0x0048BC40),
++// so this TU's pick-any copies of it and of the CThingSearchTools scan template it calls equal the retail homes. Leaf unchanged.
++#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE
+ #define FABLE_RETAIL_CTHINGPHYSICAL
