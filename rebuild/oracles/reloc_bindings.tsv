@@ -17511,7 +17511,6 @@ _floor0_map_lazy_init@12	00ca36e0	00ca39c0
 ?GetHealthPercentage@CThingPhysical@@QBEMXZ	006a4e40	00830cb0
 ?GetPlayer@CPlayerManager@@QBEABVCPlayer@@J@Z	00449910	00830cb0
 ?reserve@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z	00777db0	0083ecf0
-?IsInScriptGroup@CThingAICreature@@QBE_NABVCCharString@@@Z	008302c0	008508b0
 ?PeekPDeedEffectsDef@CTCHeroOpinionDeedLog@@QBE?AV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@W4EOpinionDeedType@@@Z	006c5630	008508b0
 ?SetStartingToBlock@CTCCombat@@QAEX_N@Z	00733230	00855880
 ?AttemptToStartParticle@CTCCombat@@AAEXPAVCThing@@@Z	00735fd0	00736760

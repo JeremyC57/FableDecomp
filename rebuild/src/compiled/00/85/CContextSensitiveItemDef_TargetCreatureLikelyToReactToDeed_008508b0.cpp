@@ -1,5 +1,5 @@
 // CContextSensitiveItemDef::TargetCreatureLikelyToReactToDeed(CThingPlayerCreature*, CThingAICreature*, EOpinionDeedType) const -- false when the target is busy (0x1F component), does not react to this deed (0x4F reaction table), is not in
-// Leaf: TargetCreatureLikelyToReactToDeed
+// Leaf: ?TargetCreatureLikelyToReactToDeed@CContextSensitiveItemDef@@ABE_NPBVCThingPlayerCreature@@PBVCThingAICreature@@W4EOpinionDeedType@@@Z
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local stand-in map class (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 004365b0: ?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // Grade: RELOCATION_MATCH -- ternary GetInterface store (landed 0x007A0490 form) frees ebp (retail reloads deed from its slot); same-TU const LowerBound stand-in (landed 0x008330D0 idiom) and local CDefPointer model kept: the engine CDefPointer header version grades 453v457
 // SG_DEED_REACTION_ROOT, or (for deed-reaction item types 1..0x5B) has an idle 0x0F component and the hero's CTCHeroOpinionDeedLog (0x51)
@@ -78,7 +78,9 @@ public:
 class CThingPlayerCreature : public CThing {};
 class CThingAICreature : public CThing {
 public:
-    bool IsInScriptGroup(const CCharString& group) const;   // 0x008302C0
+    // Link-first (LF6, 2026-12-20, lead from LF5_AISTATE_1): 0x008302C0 is Ego_r.pdb 0x005370E0 + FableWin.pdb 0x01D763A0
+    // ?IsStateGroupPresentAndEnabled@CThingAICreature@@QBE_NABVCCharString@@@Z (the landed row's self); was the made-up IsInScriptGroup.
+    bool IsStateGroupPresentAndEnabled(const CCharString& group) const;   // 0x008302C0
 };
 class CContextSensitiveItemDef { public:
     unsigned char _pad00[0x28];
@@ -104,7 +106,7 @@ bool CContextSensitiveItemDef::TargetCreatureLikelyToReactToDeed(const CThingPla
     if ((target->GetInterface(&c1f, 0x1f) && (c1f->Flag18 || !reinterpret_cast<const CTCScriptedControl*>(c1f)->IsActionListEmpty()) && c1f->Level1C >= 4) ||
         (target->GetInterface(&c4f, 0x4f) && !c4f->ReactsToDeed[deed]))
         return false;
-    if (!target->IsInScriptGroup("SG_DEED_REACTION_ROOT"))
+    if (!target->IsStateGroupPresentAndEnabled("SG_DEED_REACTION_ROOT"))
         return false;
     const CTCHeroOpinionDeedLog* c51 = 0;
     player->GetInterface(&c51, 0x51);

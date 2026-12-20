@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	008302c0	split_fixable	->	agree_pdb	1	?IsStateGroupPresentAndEnabled@CThingAICreature@@QBE_NABVCCharString@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
