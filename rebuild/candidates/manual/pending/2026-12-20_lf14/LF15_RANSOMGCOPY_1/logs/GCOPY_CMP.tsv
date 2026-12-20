@@ -1,0 +1,3 @@
+symbol	object_a	object_b	verdict	note
+??_G?$CSpawnedFunc1@VCQ_RansomVictimScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	home 0x00DE8340	0x00DE6C20 copy, LF14_SPAWNCOPY_1 source (auto_inline(off) bracket)	DIFFERENT	40 v 30 bytes, selection 2/2; the copy calls the out-of-line ??1?$CSpawnedFunc1@VCQ_RansomVictimScript@NScript@@VCScriptThing@@@@UAE@XZ and operator delete
+??_G?$CSpawnedFunc1@VCQ_RansomVictimScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	home 0x00DE8340	0x00DE6C20 copy, this kit's source (no bracket)	IDENTICAL	40 v 40 bytes, selection 2/2, same bytes and relocations (??1CScriptThing, ??1CSpawnedFuncBase, operator delete)

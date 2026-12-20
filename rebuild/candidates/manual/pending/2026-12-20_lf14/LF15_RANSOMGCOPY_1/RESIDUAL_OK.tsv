@@ -1,0 +1,3 @@
+symbol	reason
+?Main@CVictim@CQ_RansomVictimScript@NScript@@EAEXXZ	identity self line (LF15_RANSOMGCOPY_1): old = new = the unchanged self of 0x00de6c20; the table line left at that address is the row's own self, and no other landed source or test spells it
+??_G?$CSpawnedFunc1@VCQ_RansomVictimScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	identity self line (LF15_RANSOMGCOPY_1): old = new = the unchanged self of 0x00de8340; the table line left at that address is the row's own self, and no other landed source or test spells it

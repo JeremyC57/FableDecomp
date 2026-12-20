@@ -1506,3 +1506,16 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   basis token is the same as kits 1-4; the note names both addresses, the neighbour addresses and the same-body fact. A landed real-STLport
   caller that binds the twin's ~_Rb_tree spelling (0x00CBFB7D -> 0x007ADB50) is a strong second witness; count it as a cleared link item.
   Main reads the README of the first two kits of this form. Applies to account B's pairs too.
+- **split_unknown is not a member-run witness (coordinator, LF15 question; applies the member-run rule as written).** A neighbour whose tracker
+  status is split_unknown is neither a non-stand-in nor a proven name, so it does not witness a tree-dtor twin. 0x00792880 / 0x00797C20 stay held
+  unless another adjacent neighbour qualifies.
+- **Tree-dtor pairs over a stand-in _M_erase callee (advisor, LF16 request).** Where both classic witnesses hold (the twin follows the tree ctor,
+  the container dtor follows the PDB-named container ctor), the container ctor fixes the tree arguments, so the stand-in callee is ported as
+  STLport _M_erase<that tree> in the same kit as the pair (supersedes "leave the stand-in callees out" for such pairs; option (b) collapses into
+  this under the exact-binder rule). Blocking before build: every caller of the callee by address (xrefs, any spelling) with the container it
+  operates on (a caller whose member type a PDB layout proves to be a different tree returns the pair to main; the body alone cannot tell
+  same-size trivial trees apart); and an ownership check against CX1_owned.txt, reserved.py and B's list. The callee's name is one-pdb if
+  its spelling is in a PDB set, else a descriptive line naming the pair and both witnesses. Only binders on different, already-unresolved
+  spellings go LEFT; net unresolved never rises. Pilot LF16_RTREECALLEE_1 (0x0079EEC0 set<CThing*>, 0x00566110 map<enum,float>, 6 rows); main
+  reads its README. Pairs whose witness is the member run (not both classic witnesses) wait until the RTREEDTOR_5/_6 READMEs are reviewed and
+  the pilot has landed. A pair whose callee key type was held as unproven (0x00630D90) needs the PDB spelling that fixes it before it builds.

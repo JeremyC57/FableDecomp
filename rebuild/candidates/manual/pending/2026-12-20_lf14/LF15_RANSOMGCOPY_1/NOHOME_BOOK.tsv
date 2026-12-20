@@ -1,0 +1,2 @@
+symbol	shape	source	note
+??_G?$CSpawnedFunc1@VCQ_RansomVictimScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	addr:00de8340	LF15_RANSOMGCOPY_1	slot 0 of the CSpawnedFunc1<NScript::CQ_RansomVictimScript, CScriptThing> vftable 0x012DD860 that RansomVictim Main 0x00DE6C20 stores at +0x15E (reached by the leaf); home row 0x00DE8340 (leaf ??_G, no self line: it entered LF14_SPAWNCOPY_1 through a callee identity line); the 40-byte copy grades EQ at 0x00DE8340 (LF2_SCRIPTTHING_1 sibling form)

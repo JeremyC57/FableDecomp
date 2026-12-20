@@ -1,0 +1,3 @@
+address	source	move	note
+0067b630	LF15 R-B1-2 family check	-	No PDB name set (Ego_r, FableWin, Ego_d carved) holds any ??1?$_Rb_tree@ name, while FableWin holds 167 ??1?$map@ names: the ~_Rb_tree half of every ??1CRetailTree_erase pair (A and B kits) rests on the callee type plus retail neighbour order only
+00630d00	LF15 probe (cl.exe hang)	-	A TU that defines FABLE_RETAIL_STLP_MAP, includes stlport/fable_map.h and then engine/NUISystem_CUIDef.h (needed for NUISystem::ETableSprites) makes VC7.1 cl.exe spin at 100% CPU under Wine with no output (two probes, 0x00630D00 and 0x00630F90, killed after 5 minutes); the map<ETableSprites, long> RTREEDTOR pair (callee 0x00630A10) waits for a lighter enum header
