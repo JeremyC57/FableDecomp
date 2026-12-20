@@ -1,0 +1,2 @@
+owner	old	new	target
+00a6e9a0	?Destroy_00a6dd80@@YIXPAX@Z	?DeleteData@?$CCountedPointer@$$CBVCIPhysicsFacesSegmentBase@@@@SIXPAX@Z	00a6dd80

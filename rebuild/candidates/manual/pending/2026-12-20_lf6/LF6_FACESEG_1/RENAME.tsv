@@ -1,0 +1,4 @@
+old	new	address	note
+@CallIfSet@4	?DeleteData@?$CCountedPointer@$$CBVCIPhysicsFacesSegmentBase@@@@SIXPAX@Z	00a6dd80	the self (respell_batch)
+?Reset@CCountedPointer_00a6dd80@@QAEXPAX@Z	?Reset@?$CCountedPointer@$$CBVCIPhysicsFacesSegmentBase@@@@QAEXPBVCIPhysicsFacesSegmentBase@@@Z	00a6e9a0	the self (respell_batch)
+?Destroy_00a6dd80@@YIXPAX@Z	?DeleteData@?$CCountedPointer@$$CBVCIPhysicsFacesSegmentBase@@@@SIXPAX@Z	00a6e9a0	the call / reference to 0x00A6DD80 (respell_batch)

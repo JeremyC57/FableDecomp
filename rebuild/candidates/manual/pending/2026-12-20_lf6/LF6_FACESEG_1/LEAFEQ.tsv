@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+00a6da40	??0CPhysicsMesh@@QAE@ABVC3DMeshFile@@PAVCMovableResourceMemoryPool@@@Z	??0CPhysicsMesh@@QAE@ABVC3DMeshFile@@PAVCMovableResourceMemoryPool@@@Z
+00a6e9a0	?Reset@CCountedPointer_00a6dd80@@QAEXPAX@Z	?Reset@?$CCountedPointer@$$CBVCIPhysicsFacesSegmentBase@@@@QAEXPBVCIPhysicsFacesSegmentBase@@@Z	?Destroy_00a6dd80@@YIXPAX@Z	?DeleteData@?$CCountedPointer@$$CBVCIPhysicsFacesSegmentBase@@@@SIXPAX@Z
