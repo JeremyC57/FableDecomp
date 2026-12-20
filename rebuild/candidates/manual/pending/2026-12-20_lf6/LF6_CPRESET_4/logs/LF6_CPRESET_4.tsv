@@ -1,0 +1,4 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00403e40	LF6	respell	X_self	self_other	?Reset@?$CCountedPointer@VCDataBank@NGameText@@@@QAEXPAVCDataBank@NGameText@@@Z	00403e40	
+008ab230	LF6	respell	X_self	self_other	?Reset@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXPAVCScriptGameResourceObjectScriptedThingBase@@@Z	008ab230	
+00704430	LF6	respell	X_self	self_other	??0?$CCountedPointer@VCScriptThing@@@@QAE@ABV0@@Z	00704430	
