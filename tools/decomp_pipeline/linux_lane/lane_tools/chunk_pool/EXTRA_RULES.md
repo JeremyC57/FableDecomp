@@ -1439,3 +1439,14 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   override and the tail-jump; format 0x40 is named from the SDK enum. Table identity rests on constructor vtable stores via VT_ACCEPT (no RTTI).
   0x00C3E320 / 0x00C3E330 are pick-any homes; 6b must read every copy identical. 0x00C43B30 joins only if the net-unresolved cap needs it,
   else a LEFT line names its kit.
+- **CSalContext / CSalPlatform vtable precursor (advisor, CX1i check 2).** The wrong ??_7CAudioPlatform@@6B@ / ??_7CTeleportState_00c3e520@@6B@
+  spellings have three outside definers (0x00C4D000, 0x00C3E2A0, 0x00C3E520), so CX1_CODASALVT_1 goes first and carries the full-vtable
+  header edit (superseding "every slot arrives in one edit in CODAALLOC_1"); CODAALLOC_1 then carries AllocateVoice + the two Hw binders.
+  Slice order: CODALIST, CODAVOICE, CODASALVT, CODAALLOC, CODASNP, CODAREL. The slot 2 name stands (check 1 found nothing).
+  Before SALVT_1 builds: (1) list the HEAD spelling at every one of the 16 slot addresses (the ported ctors emit both tables); each is
+  respelled in the kit or a LEFT line under the net-unresolved cap; (2) slot 2's body references AllocateHw2DVoice: report the counts for
+  moving 0x00C4D440's self-respell (with its callers) into SALVT_1 versus a LEFT line naming CODAALLOC_1, and main picks; (3) count callers of
+  every member spelled on CAudioPlatform / CTeleportState_00c3e520; each is in the kit or another precursor goes first. Inline slot bodies
+  (0x00C3E320, 0x00C3E330, 0x00C3E340..70) are rule-3 pick-any homes and kit rows, 6b identical. Slot 0 prefers the landed inline-dtor form
+  and drops the CLandscapeBackgroundPatch label; LEFT only within the cap. Main reads the README before shipping (Option S slot-body form).
+  The CListenerState -> CCodaEnvironment rename is a NAME_FIXES / follow-up item, not widened into CODALIST_1.
