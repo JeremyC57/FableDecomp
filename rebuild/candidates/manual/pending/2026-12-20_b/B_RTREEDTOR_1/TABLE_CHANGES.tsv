@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?Erase@CRetailTree_erase00b441f0@@QAEXPAUnode@1@@Z	00b441f0	00b44290	respell_batch B_RTREEDTOR_1: every binder of this spelling is respelt (00b44290,00b44320)
+add	??1?$_Rb_tree@JU?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Select1st@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@QAE@XZ	00b44290	00b44290	respell_batch B_RTREEDTOR_1: the PDB spelling, bound by 00b44290
+add	??1?$map@JUCFileBlock@CEngineStaticMapFileBlockManager@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@4@@std@@QAE@XZ	00b44320	00b44320	respell_batch B_RTREEDTOR_1: the PDB spelling, bound by 00b44320

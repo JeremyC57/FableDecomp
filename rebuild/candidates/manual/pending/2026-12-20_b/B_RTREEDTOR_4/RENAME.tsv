@@ -1,0 +1,5 @@
+old	new	address	note
+??1CRetailTree_erase00ad14e0@@QAE@XZ	??1?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAE@XZ	00ad2f60	the self (respell_batch)
+?Erase@CRetailTree_erase00ad14e0@@QAEXPAUnode@1@@Z	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKM@std@@@2@@Z	00ad2f60	the call / reference to 0x00AD14E0 (respell_batch)
+??1CRetailTree_erase00ad14e0@@QAE@XZ	??1?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAE@XZ	00ad39a0	the self (respell_batch)
+?Erase@CRetailTree_erase00ad14e0@@QAEXPAUnode@1@@Z	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKM@std@@@2@@Z	00ad39a0	the call / reference to 0x00AD14E0 (respell_batch)

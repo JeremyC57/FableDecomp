@@ -1,0 +1,4 @@
+old	new	address	note
+?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ	009f2f90	the self (respell_batch)
+?Lock@CSurface_Methods@@QAE?AVCSurfaceLockedRect@@K@Z	?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z	009f3520	the call / reference to 0x009F33E0 (respell_batch)
+?CopyToMemoryAutoUnswizzle@CSurface_Methods@@QAEXPAXJ@Z	?CopyToMemoryAutoUnswizzle@CSurface@@QAEXPAXJ@Z	009f3520	the self (respell_batch)
