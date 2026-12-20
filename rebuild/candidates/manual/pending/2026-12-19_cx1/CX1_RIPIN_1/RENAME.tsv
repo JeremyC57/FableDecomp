@@ -1,0 +1,4 @@
+old	new	address	note
+??1CVolume_00ca8940@@QAE@XZ	??1CBaseInputPin@@UAE@XZ	00ca8940	the self (respell_batch)
+??1CVolumeData_00ca8940@@QAE@XZ	??1CBasePin@@UAE@XZ	00ca8940	the call / reference to 0x00CA7C80 (respell_batch)
+__ehhandler$??1CVolume_00ca8940@@QAE@XZ	__ehhandler$??1CBaseInputPin@@UAE@XZ	00ca8940	a definition inside the object with no retail target (HAND, map only) (respell_batch)

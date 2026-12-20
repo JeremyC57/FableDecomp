@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+00ca8940	??1CBaseInputPin@@UAE@XZ	pdb	vendor_signatures.tsv (strmbase-dxsdk-sum2004 BaseClasses/amfilter.cpp, high, 94 bytes verified): ??1CBaseInputPin@@UAE@XZ; body: release m_pAllocator (+0x9c), then ~CBasePin 0x00CA7C80 (landed ??1CBasePin@@UAE@XZ); no vptr store (AM_NOVTABLE). Was ??1CVolume_00ca8940@@QAE@XZ (propagated label)	CODEX
+00ca7c80	??1CBasePin@@UAE@XZ	pdb	binder line: 0x00CA8940 now calls 0x00CA7C80 under its landed self ??1CBasePin@@UAE@XZ (vendor high); it bound the made-up ??1CVolumeData_00ca8940@@QAE@XZ	CODEX

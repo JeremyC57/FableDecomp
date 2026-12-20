@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00ca8940	CX1	respell	X_self	self_other	??1CBaseInputPin@@UAE@XZ	00ca8940	
+00ca7c80	CX1	respell	X_binder	binder	??1CBasePin@@UAE@XZ	00ca8940	
