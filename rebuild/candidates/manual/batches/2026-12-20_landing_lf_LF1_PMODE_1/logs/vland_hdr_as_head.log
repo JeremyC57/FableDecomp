@@ -1,0 +1,7 @@
+addr       parity           behav  name
+006334f0   RELOCATION_MATCH PASS   UninitModeClickPastText
+00633510   RELOCATION_MATCH PASS   UninitModeCutScene
+
+WINS: 2
+  006334f0 RELOCATION_MATCH _Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager::?UninitModeClickPastText@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00633510 RELOCATION_MATCH _Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager::?UninitModeCutScene@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z

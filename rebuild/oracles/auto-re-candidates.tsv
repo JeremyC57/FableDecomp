@@ -6961,7 +6961,7 @@ address	name	length	bytes
 005ba4f1	CCountedPointer<class_C3DSkeletalMorph>::~CCountedPointer<class_C3DSkeletalMorph>	5	e902fcffff
 005bbf80	std::__destroy_aux<CEngineTextureMorph*>	29	56578bfa8bf1eb0c6a008bcee83dfcffff83c6143bf775f05f5ec20400
 005cbe9d	CPersistContext_TransferableComponent<CDefIndex>::TransferIn	29	558bec51ff71048365fc00ff750c8d4dfcff7508e81a224700c9c20800
-006334f0	std::_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager::CRegisteredMusicEntry>_>	29	568bf18b8e40010000e8d29d3d008b8ea4010000e8c79d3d005ec20800
+006334f0	CPlayer::UninitModeClickPastText	29	568bf18b8e40010000e8d29d3d008b8ea4010000e8c79d3d005ec20800
 00644627	NPlayerGui::CDrawBase::ClearPrimitivesIfNecessary	29	518079180075148b511c6870be4100ff71208d4c2408e81eaddfff59c3
 00658e73	CTCVillage::ResetCrier	29	568bf1e8a5fcffff8bce8886b0000000e82bffffff8886b10000005ec3
 00662170	CThingCreatureBase::GetCombatType	13	8b81e00000008b8024010000c3
@@ -13139,7 +13139,7 @@ address	name	length	bytes
 006313a0	CTavernTableDef::operator=	27	56578b7c240c578bf1e8e20be0ff8a470d88460d5f8bc65ec20400
 007e49c0	CTCCreditsUI::Deactivate	12	8a410c84c07404c6411c01c3
 0062ead0	CCombatActionBase::GetIsToFaceTargetMinDist	7	d9059cf52201c3
-00633510	std::_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager::CRegisteredMusicEntry>_>	29	568bf18b8e40010000e8b29d3d008b8ea4010000e8a79d3d005ec20800
+00633510	CPlayer::UninitModeCutScene	29	568bf18b8e40010000e8b29d3d008b8ea4010000e8a79d3d005ec20800
 00695760	NCreatureAction::CActionEventRemoveObject::`scalar_deleting_destructor'	40	568bf18d4e14e8759330008bcee86e4b3000f644240801740956e83d92560083c4048bc65ec20400
 006a5230	CThingPhysical::InitialActivate	22	568bf1e85844e2ff8b0d1c8a3b0156e81c8de7ff5ec3
 006a7a40	std::_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&>	14	8b5424048b09e8a55a0c00c20400

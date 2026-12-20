@@ -1,0 +1,4 @@
+006334f0	??C?$scoped_ptr@VCInputProcessClickPastText@@@boost@@QBEPAVCInputProcessClickPastText@@XZ	listed: unbooked, unreached
+006334f0	??C?$scoped_ptr@VCInputProcessCutScene@@@boost@@QBEPAVCInputProcessCutScene@@XZ	listed: unbooked, unreached
+00633510	??C?$scoped_ptr@VCInputProcessClickPastText@@@boost@@QBEPAVCInputProcessClickPastText@@XZ	listed: unbooked, unreached
+00633510	??C?$scoped_ptr@VCInputProcessCutScene@@@boost@@QBEPAVCInputProcessCutScene@@XZ	listed: unbooked, unreached

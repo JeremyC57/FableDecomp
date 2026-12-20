@@ -1,0 +1,4 @@
+NOTE	rebuild/tests/00/63/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_006334f0_test.cpp: new local class CAInputProcessModel (no shared header)
+NOTE	rebuild/tests/00/63/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_006334f0_test.cpp: new local class CPlayerModel (no shared header)
+NOTE	rebuild/tests/00/63/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00633510_test.cpp: new local class CAInputProcessModel (no shared header)
+NOTE	rebuild/tests/00/63/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00633510_test.cpp: new local class CPlayerModel (no shared header)

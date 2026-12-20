@@ -6548,8 +6548,8 @@ address	symbol	status	leaf_given
 00632b30	??$GFSerialiseMapBinaryOut@VCCharString@@KU?$less@K@std@@@@YIXAAVCDataOutputStream@@ABV?$map@KVCCharString@@U?$less@K@std@@@std@@@Z	RELOCATION_MATCH	GFSerialiseMapBinaryOut
 00633400	?Hook@T@@QAEXHH@Z	MATCH	InitModeLookThroughWindow
 00633420	?UninitModeControlCreature@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	RELOCATION_MATCH	?UninitModeControlCreature@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
-006334f0	?_Dest_val_helper@Owner@@QAEXPAX0@Z	RELOCATION_MATCH	CRegisteredMusicEntry>_>
-00633510	?_Dest_val_helper@Owner@@QAEXPAX0@Z	RELOCATION_MATCH	CRegisteredMusicEntry>_>
+006334f0	?UninitModeClickPastText@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	RELOCATION_MATCH	?UninitModeClickPastText@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+00633510	?UninitModeCutScene@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	RELOCATION_MATCH	?UninitModeCutScene@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
 006335e0	?InitModeControlFreeCamera@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	MATCH	?InitModeControlFreeCamera@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
 00633670	?UninitModeClickPastText@CPlayer_Methods@@QAEXJPAVCProcessedInput@@@Z	RELOCATION_MATCH	UninitModeClickPastText
 00633700	?InitModeChargeQuickAccess@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	MATCH	?InitModeChargeQuickAccess@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z

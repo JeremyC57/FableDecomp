@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	006334f0	split_fixable	->	agree_pdb	1	?UninitModeClickPastText@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+MOVE	00633510	split_fixable	->	agree_pdb	1	?UninitModeCutScene@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
