@@ -23371,8 +23371,8 @@ address	symbol	status	leaf_given
 00c42ac0	?DrawGetEnvironment@@YIHPBE@Z	MATCH	DrawGetEnvironment
 00c42c30	?sal_alog@CodaSource@@YAMM@Z	MATCH	?sal_alog@CodaSource@@YAMM@Z
 00c42d60	??0CCodaSource@@QAE@XZ	RELOCATION_MATCH	??0CCodaSource@@QAE@XZ
-00c43420	?UpdateLoopPoints@CAudioObject@@QAEXPAPAUSLoopPoints@@PAU2@PBU2@@Z	MATCH	SetLoopPoints
-00c434a0	?UpdateVolumeParams@CAudioObject@@QAEXPAPAUSVolumeParams@@PAU2@PBU2@@Z	MATCH	SetVolumeParams
+00c43420	?UpdateLPFilter@CCodaSource@@IAEXPAPAU_CLPFILTER@@PAU2@PBU2@@Z	MATCH	?UpdateLPFilter@CCodaSource@@IAEXPAPAU_CLPFILTER@@PAU2@PBU2@@Z
+00c434a0	?UpdateEQFilter@CCodaSource@@IAEXPAPAU_CEQFILTER@@PAU2@PBU2@@Z	MATCH	?UpdateEQFilter@CCodaSource@@IAEXPAPAU_CEQFILTER@@PAU2@PBU2@@Z
 00c438f0	?SetBankUpdateStatus@CBankFile@@QAEXPAVCCharString@@@Z	MATCH	SetBankUpdateStatus
 00c43fd0	?OnVisibilityChange@CDrawAutoPickups@@QAEJ_N@Z	RELOCATION_MATCH	OnVisibilityChange
 00c44170	?Close@CMarkedBufferOwner@@UAEXXZ	RELOCATION_MATCH	Destructor_Extended
@@ -31678,3 +31678,11 @@ address	symbol	status	leaf_given
 00c44550	?Release@CCodaBufferQueue@@AAEXXZ	RELOCATION_MATCH	?Release@CCodaBufferQueue@@AAEXXZ
 00c3cf40	??1CCodaSource@@UAE@XZ	RELOCATION_MATCH	??1CCodaSource@@UAE@XZ
 00c3cfc0	??_GCCodaSource@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCodaSource@@UAEPAXI@Z
+00c41880	?SetLPFilter@CCoda3DSource@@UAEXPBU_CLPFILTER@@@Z	RELOCATION_MATCH	?SetLPFilter@CCoda3DSource@@UAEXPBU_CLPFILTER@@@Z
+00c418a0	?SetEQFilter@CCoda3DSource@@UAEXPBU_CEQFILTER@@@Z	RELOCATION_MATCH	?SetEQFilter@CCoda3DSource@@UAEXPBU_CEQFILTER@@@Z
+00c43780	?SetLPFilter@CCodaSource@@UAEXPBU_CLPFILTER@@@Z	RELOCATION_MATCH	?SetLPFilter@CCodaSource@@UAEXPBU_CLPFILTER@@@Z
+00c437a0	?SetEQFilter@CCodaSource@@UAEXPBU_CEQFILTER@@@Z	RELOCATION_MATCH	?SetEQFilter@CCodaSource@@UAEXPBU_CEQFILTER@@@Z
+00c44720	?SetLPFilter@CCoda2DSource@@UAEXPBU_CLPFILTER@@@Z	RELOCATION_MATCH	?SetLPFilter@CCoda2DSource@@UAEXPBU_CLPFILTER@@@Z
+00c44760	?SetEQFilter@CCoda2DSource@@UAEXPBU_CEQFILTER@@@Z	RELOCATION_MATCH	?SetEQFilter@CCoda2DSource@@UAEXPBU_CEQFILTER@@@Z
+00c447a0	?SetStereoLPFilter@CCoda2DSource@@QAEXPBU_CLPFILTER@@0@Z	RELOCATION_MATCH	?SetStereoLPFilter@CCoda2DSource@@QAEXPBU_CLPFILTER@@0@Z
+00c44800	?SetStereoEQFilter@CCoda2DSource@@QAEXPBU_CEQFILTER@@0@Z	RELOCATION_MATCH	?SetStereoEQFilter@CCoda2DSource@@QAEXPBU_CEQFILTER@@0@Z

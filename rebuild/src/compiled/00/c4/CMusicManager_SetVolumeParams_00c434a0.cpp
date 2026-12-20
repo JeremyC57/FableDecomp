@@ -1,44 +1,30 @@
-// CAudioObject::UpdateVolumeParams(SVolumeParams**, SVolumeParams*, const SVolumeParams*) -- set or clear an optional volume-parameter record and mark it dirty
-// Vendor naming wave V1 (one address, one name): 0x00C434A0 ?UpdateVolumeParams@CAudioObject@@QAEXPAPAUSVolumeParams@@PAU2@PBU2@@Z (was ?SetVolumeParams@CMusicManager@@QAEXPAPAUSVolumeParams@@PAU2@PBU2@@Z)
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C434A0, 143 bytes (+ int3 padding; `ret 0Ch`).
-// A null value clears the current pointer (dirty only if it was set); with no current record the value is copied into the
-//   caller's storage, which becomes current; otherwise the storage is overwritten only when the value differs. Each change
-//   sets dirty bit 0x100 of the flag word at +0x14.
-// Shape: the record is a long plus two floats compared field by field (`cmp` then `fucompp ; test ah,44h ; jnp`), copied word
-//   by word; the inequality is the negated inline operator==.
-struct SVolumeParams {
-    long  m_mode;
-    float m_volume;
-    float m_fadeTime;
-    bool operator==(const SVolumeParams& other) const
-    {
-        return m_mode == other.m_mode && m_volume == other.m_volume && m_fadeTime == other.m_fadeTime;
-    }
-};
+// CCodaSource::UpdateEQFilter(_CEQFILTER**, _CEQFILTER*, const _CEQFILTER*) -- set or clear an optional EQ filter record; each change marks the EQ bit (0x100) of m_Params.ffUpdate
+// Leaf: ?UpdateEQFilter@CCodaSource@@IAEXPAPAU_CEQFILTER@@PAU2@PBU2@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C434A0, 143 bytes.
+// Names (CX1 CX1_CODAFILT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib CodaSource.obj defines ?UpdateEQFilter@CCodaSource@@IAEXPAPAU_CEQFILTER@@PAU2@PBU2@@Z
+//   strong, 143 bytes, byte-identical to retail (relocations aside). Protected. Was ?UpdateVolumeParams@CAudioObject@@QAEXPAPAUSVolumeParams@@PAU2@PBU2@@Z on a row-local model.
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#define FABLE_RETAIL_CCODASOURCE_EAX
+#define FABLE_RETAIL_CCODASOURCE_FILTERS
+#include "engine/CCodaSource.h"
 
-class CAudioObject { public:
-    unsigned char _pad00[0x14];
-    unsigned long m_dirtyFlags;                    // +0x14
-    void UpdateVolumeParams(SVolumeParams** current, SVolumeParams* storage, const SVolumeParams* value);
-};
-
-void CAudioObject::UpdateVolumeParams(SVolumeParams** current, SVolumeParams* storage, const SVolumeParams* value)
+void CCodaSource::UpdateEQFilter(_CEQFILTER** ppCurrent, _CEQFILTER* pStorage, const _CEQFILTER* pFilter)
 {
-    if (!value) {
-        if (*current) {
-            *current = 0;
-            m_dirtyFlags |= 0x100;
+    if (!pFilter) {
+        if (*ppCurrent) {
+            *ppCurrent = 0;
+            m_Params.ffUpdate |= 0x100;
         }
         return;
     }
-    if (!*current) {
-        *current = storage;
-        *storage = *value;
-        m_dirtyFlags |= 0x100;
+    if (!*ppCurrent) {
+        *ppCurrent = pStorage;
+        *pStorage = *pFilter;
+        m_Params.ffUpdate |= 0x100;
         return;
     }
-    if (!(*storage == *value)) {
-        *storage = *value;
-        m_dirtyFlags |= 0x100;
+    if (pStorage->uiFreq != pFilter->uiFreq || pStorage->fGain != pFilter->fGain || pStorage->fQ != pFilter->fQ) {
+        *pStorage = *pFilter;
+        m_Params.ffUpdate |= 0x100;
     }
 }

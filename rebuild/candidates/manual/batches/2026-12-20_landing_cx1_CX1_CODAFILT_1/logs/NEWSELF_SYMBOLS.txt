@@ -1,0 +1,10 @@
+?SetEQFilter@CCoda2DSource@@UAEXPBU_CEQFILTER@@@Z
+?SetEQFilter@CCoda3DSource@@UAEXPBU_CEQFILTER@@@Z
+?SetEQFilter@CCodaSource@@UAEXPBU_CEQFILTER@@@Z
+?SetLPFilter@CCoda2DSource@@UAEXPBU_CLPFILTER@@@Z
+?SetLPFilter@CCoda3DSource@@UAEXPBU_CLPFILTER@@@Z
+?SetLPFilter@CCodaSource@@UAEXPBU_CLPFILTER@@@Z
+?SetStereoEQFilter@CCoda2DSource@@QAEXPBU_CEQFILTER@@0@Z
+?SetStereoLPFilter@CCoda2DSource@@QAEXPBU_CLPFILTER@@0@Z
+?UpdateEQFilter@CCodaSource@@IAEXPAPAU_CEQFILTER@@PAU2@PBU2@@Z
+?UpdateLPFilter@CCodaSource@@IAEXPAPAU_CLPFILTER@@PAU2@PBU2@@Z
