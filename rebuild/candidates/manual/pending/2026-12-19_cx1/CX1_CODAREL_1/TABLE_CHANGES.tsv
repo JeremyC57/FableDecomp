@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?Cleanup@CMarkedBufferOwner@@QAEXXZ	00c436c0	00c44170	CX1_CODAREL_1 (hand, HANDOWN row 0x00C44170): every census binder of this spelling is respelt (00c44170; the last binder after CX1_CODASNP_1)
+delete	?Release@CResourceManager@@QAEXPAUCResourceLink@@@Z	00c4d070	00c44170	CX1_CODAREL_1 (hand, HANDOWN row 0x00C44170): every census binder of this spelling is respelt (00c44170; the last binder after CX1_CODASNP_1)
+delete	?gResourceManager@@3PAUCResourceManager@@A	0143bb5c	00c44170	CX1_CODAREL_1 (hand, HANDOWN row 0x00C44170): every census binder of this spelling is respelt (00c44170; the last binder after CX1_CODASNP_1)
+delete	?gRegistrationContext@@3PAUCRegistrationContext@@A	0143bb70	00c44170	CX1_CODAREL_1 (hand, HANDOWN row 0x00C44170): every census binder of this spelling is respelt (00c44170; the last binder after CX1_CODASNP_1)

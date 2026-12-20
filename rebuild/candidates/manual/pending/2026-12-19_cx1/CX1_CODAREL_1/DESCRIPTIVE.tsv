@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+add	00c44170	?Release@CCodaSource@@UAEXXZ	sdk:GameCODA 2.10 SDK (CODAApi.lib CodaSource.obj ?Release@CCodaSource@@UAEXXZ, nodup, 186 bytes; native fork, 182 bytes: same calls through ReleaseQueue / SetNotPlaying / DecRefCount / ReleaseVoice and the EAX listener RemoveSource)	GameCODA SDK name, one source, body differs (fork); was ?Close@CMarkedBufferOwner@@UAEXXZ (CX1_CODAREL_1)

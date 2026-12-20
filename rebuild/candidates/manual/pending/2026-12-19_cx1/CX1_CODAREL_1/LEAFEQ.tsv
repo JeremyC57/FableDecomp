@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c44170	?Close@CMarkedBufferOwner@@UAEXXZ	?Release@CCodaSource@@UAEXXZ	?Cleanup@CMarkedBufferOwner@@QAEXXZ	?SetNotPlaying@CCodaSource@@AAEXXZ
+00c44170	?Close@CMarkedBufferOwner@@UAEXXZ	?Release@CCodaSource@@UAEXXZ	?Release@CResourceManager@@QAEXPAUCResourceLink@@@Z	?ReleaseVoice@CSalContext@@QAEXPAVCSalVoice@@@Z
