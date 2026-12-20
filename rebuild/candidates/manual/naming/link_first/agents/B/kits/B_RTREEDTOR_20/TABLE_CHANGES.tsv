@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	?Detach_00b97580@CTCCarryable@@QAEXI@Z	00b97580	00b97940	respell_batch B_RTREEDTOR_20: every binder of this spelling is respelt (00b97940)
+delete	?Erase@CRetailTree_erase00b97580@@QAEXPAUnode@1@@Z	00b97580	00b97d90	respell_batch B_RTREEDTOR_20: every binder of this spelling is respelt (00b97d90,00b98040)
+add	?clear@?$_Rb_tree@JU?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@U?$_Select1st@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@@std@@QAEXXZ	00b97940	00b97940	respell_batch B_RTREEDTOR_20: the PDB spelling, bound by 00b97940
+add	??1?$_Rb_tree@JU?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@U?$_Select1st@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@@std@@QAE@XZ	00b97d90	00b97d90	respell_batch B_RTREEDTOR_20: the PDB spelling, bound by 00b97d90
+add	??1?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@QAE@XZ	00b98040	00b98040	respell_batch B_RTREEDTOR_20: the PDB spelling, bound by 00b98040
