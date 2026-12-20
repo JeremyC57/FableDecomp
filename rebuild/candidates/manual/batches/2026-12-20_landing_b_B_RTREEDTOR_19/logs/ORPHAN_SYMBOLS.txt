@@ -1,0 +1,4 @@
+??1CRetailTree_erase00a2dc20@@QAE@XZ	00a2e1b0,00a2e240
+?Detach_00a2dc20@CTCCarryable@@QAEXI@Z	00a2dc20
+?Erase@CRetailTree_erase00a2dc20@@QAEXPAUnode@1@@Z	00a2dc20
+?_M_erase@?$_Rb_tree@VCCharString@@V?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@std@@AAEXPAU?$_Rb_tree_node@V?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@2@@Z	00a2dc20

@@ -3635,7 +3635,6 @@ _iswdigit	00bfede2	00a0ce90
 ??4CTextRecord_00a2d6c0@@QAEAAU0@ABU0@@Z	006b9e00	00a2d6c0
 ??1CLODStateBlock@@QAE@XZ	00a2cfe0	00a2d710
 ?ctor2@AllocSecond@@QAEXPAUCArrayUL@@@Z	00a2b970	00a2daf0
-?Erase@CRetailTree_erase00a2dc20@@QAEXPAUnode@1@@Z	00a2dc20	00a2e1b0
 ??0CContainmentVolume@@QAE@XZ	00a752d0	00a2e860
 ?LowerBound@?$CPreAllocVectorMap@KVC3DHelperPoint@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@@QBEPBU?$pair@KVC3DHelperPoint@@@std@@ABK@Z	00a316b0	00a2e8c0
 ?FinalInsertionSort_00a34720@@YIXPAUSElement20@@0USCompare@@@Z	00a34720	00a35150
@@ -42830,7 +42829,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Detach_009d8460@CTCCarryable@@QAEXI@Z	009d8460	009d84a0
 ?Detach_009eecc0@CTCCarryable@@QAEXI@Z	009eecc0	009eef90
 ?Detach_009ef6e0@CTCCarryable@@QAEXI@Z	009ef6e0	009efa10
-?Detach_00a2dc20@CTCCarryable@@QAEXI@Z	00a2dc20	00a2deb0
 ?Detach_00a60a00@CTCCarryable@@QAEXI@Z	00a60a00	00a61210
 ?Detach_00ad14e0@CTCCarryable@@QAEXI@Z	00ad14e0	00ad22c0
 ?Detach_00ad5240@CTCCarryable@@QAEXI@Z	00ad5240	00ad5e90
@@ -43547,7 +43545,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@@Z	005e1f30	005e1f30
 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@2@@Z	005e1f30	005e2460
 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@@std@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@@std@@@std@@@2@@Z	007ae0e0	008ae380
-?_M_erase@?$_Rb_tree@VCCharString@@V?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@std@@AAEXPAU?$_Rb_tree_node@V?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@2@@Z	00a2dc20	00a2dc20
 ?_M_erase@?$_Rb_tree@VCDefString@@U?$pair@$$CBVCDefString@@J@std@@U?$_Select1st@U?$pair@$$CBVCDefString@@J@std@@@3@V?$CCompareDefString@J@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCDefString@@J@std@@@2@@Z	004da3ba	004dbb20
 ?_M_erase@?$_Rb_tree@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@2@@Z	0047c6a0	0047c6a0
 ?_M_erase@?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@2@@Z	004506ed	006768f0
@@ -46334,3 +46331,6 @@ __real@40c90fdb	0128f608	00b4ac10
 ?resize@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXIABVCItem@NInventory@@@Z	005c2a13	005c2a13
 ?_M_fill_insert@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXPAVCItem@NInventory@@IABV34@@Z	005c2831	005c2a13
 ?Resize@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXJ@Z	005c2a5c	005c2a5c
+?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@@std@@QAEXXZ	00a2deb0	00a2deb0
+??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@@std@@QAE@XZ	00a2e1b0	00a2e1b0
+??1?$map@VCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@4@@std@@QAE@XZ	00a2e240	00a2e240

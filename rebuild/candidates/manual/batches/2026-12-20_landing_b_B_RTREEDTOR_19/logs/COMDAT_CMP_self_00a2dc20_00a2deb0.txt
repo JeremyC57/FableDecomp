@@ -1,0 +1,11 @@
+selection	2	2	same
+size	112	112	same
+value	0	0	same
+bytes	460c7011394752ffa4bf855b808e116905caa1e1	460c7011394752ffa4bf855b808e116905caa1e1	same
+relocs	5	5	same
+  reloc	+1a	type 20	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@2@@Z
+  reloc	+35	type 20	??1CCharString@@QAE@XZ
+  reloc	+49	type 20	_free
+  reloc	+53	type 20	??1CCharString@@QAE@XZ
+  reloc	+59	type 20	_free
+IDENTICAL

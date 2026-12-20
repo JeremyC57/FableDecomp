@@ -1,0 +1,12 @@
+# leaf ?_M_erase@?$_Rb_tree@VCCharString@@V?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@std@@AAEXPAU?$_Rb_tree_node@V?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?_S_left@?$_Rb_tree@VCCharString@@V?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@std@@SAPAU?$_Rb_tree_node@V?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@2@PAU32@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?_S_right@?$_Rb_tree@VCCharString@@V?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@std@@SAPAU?$_Rb_tree_node@V?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@2@PAU32@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CLipSyncEntry@CMeshDataBank@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCLipSyncEntry@CMeshDataBank@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@VCLipSyncEntry@CMeshDataBank@@@std@@YAXPAVCLipSyncEntry@CMeshDataBank@@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$_Destroy@VCLipSyncEntry@CMeshDataBank@@@std@@YAXPAVCLipSyncEntry@CMeshDataBank@@0@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??1?$vector@VCLipSyncEntry@CMeshDataBank@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??1?$CArray@VCLipSyncEntry@CMeshDataBank@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??1?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	77	-	n	n	??_G?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	??$_Destroy@V?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@std@@YAXPAV?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@0@@Z
