@@ -733,3 +733,91 @@ Trial: 0x00C098C0 as `template PKCTRKeyedList<CListItem, unsigned long, &CListIt
   building; read EXTRA_RULES "Data relocation with a changed addend"; try CCodaContext::GetSal() (PASS22_CCODA3D_CREATE) for CODA.m_pSal.
 - NAME_FIXES.tsv: 14 CX1h lines appended (LEFT binders and proven-wrong landed names of the GameCODA family).
 - Sent main (13:3x): AllocateVoice slot-2 ruling request (recommended (b): split to CX1_CODAALLOC_1; CODAVOICE_1 = ReleaseVoice + DecPlayingVoices + 0x00C43EC0 binder) and the CODALIST_1 static_cast disclosure. Await answer.
+
+## CX1i (Opus, ninth producer) took over 2026-12-20 ~13:4x
+- wt_cx1 synced to 392d93076e+. CODAFILT_1 landed (8af9642df9), CODAREF_1 landed (467f89b681): both pruned from CX1.txt; their _work trees deleted.
+- Rulings received (EXTRA_RULES "CSalContext slot 2 name" d77f864d21, "CSalContext / CSalPlatform vtable precursor" d5f749924b):
+  slot 2 (0x00C3E330) = ?AllocateHw2DStreamVoice@CSalContext@@UAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z (descriptive; U because called from
+  0x00C43B30); 0x00C4D440 / 0x00C4D4B0 = AllocateHw2DVoice / AllocateHw3DVoice (sdk lines); order now CODALIST, CODAVOICE, CODASALVT,
+  CODAALLOC, CODASNP, CODAREL. CODALIST_1 static_cast condition met by SDK CodeView (CCodaEnvironment : CCodaObject @+0): cite in README.
+- Evidence (sent to main): no RTTI on 0x012B5B80 / 0x012B5BC0 (8 slots each; slot 2 extra vs all four SDK libs CODAApi/Dbg, OpenAL32/Dbg);
+  PDB sets 0 GameCODA names; FSE manifest 0 hits; no string in 0x00C43B30; fork branch = buffer IsRemote && IsStreaming && ffFormat 1|0x40.
+  0x00C3DDE0 = CCodaContext::CreateEnvironment (m_Environments +0x58, ReleaseEnvironment 0x00C3D6A0 pushes +0x58) -> NAME_FIXES.
+- SALVT_1 survey sent (counts message): ~19 rows (00c4d000 00c3e2a0 00c3e520 ctor/dtor; ??_G 00c3e380 00c3f360 as Option S include rows
+  (both call out-of-line dtors); inline homes 00c3e320 00c3e330 00c3e340..70; Release 00c4d1f0 (SDK diff 0) 00c3e580 (67 diffs, fork);
+  CSalPlatform Create*Voice 00c3ec10 00c3ec20 (0 diff) 00c3f970 (18) 00c3ebb0 (9); 00c3f380 ??1CSalPlatform + funclet 012151c0); 00c4d340
+  CSalContext::Create LEFT; 00c4d520/00c4d5f0 AllocateSw2D/Sw3DVoice follow-up. Slot 2's AllocateHw2DVoice: option (b) LEFT recommended. Await pick.
+- New tool: tools/cursym.py REGEX (current-sha census selves/refs matching a regex).
+- CX1_CODAVOICE_1 ready to build (kits/CX1_CODAVOICE_1: KIT.tsv, src 00c4d070 / 00c3eb00 with full headers, hdr.patch (= after_CODALISTHDR),
+  LEFT_ADD 10 lines, DESCRIPTIVE_ADD 2, META). Probe (proot_v = tip + CODALISTHDR patch + hdr.patch): 00c4d070 RELOCATION_MATCH, 00c3eb00
+  MATCH (true length 84; 96 incl. int3). 0x00C43EC0 retype + DATA_ADDEND moved to CODASNP_1 (edits the row once). Net -2.
+  Build only after CODALIST_1 has landed (its callees Remove/AddFree are CODALIST selves).
+- CODALIST_1 LEFT_ADD / META now name CODAALLOC_1 for ?GetFree / ?PushActive / ?PopFree@CNodePool.
+- 13:3x CODALISTHDR_1 landed cbdbe9c206. CODALIST_1 first gate: step 3b needed RESIDUAL_OK.add; step 8 stopped (0x00C3C930/9E0/A00 gain a
+  spelling: LEFT binders bound the exact old selves). Ruling (EXTRA_RULES "A self respell ships with every exact-spelling binder", 1562c422d7):
+  REGROUP (A): CODALIST_1 = CODALIST minus 0x00C3C930 / 0x00C4D1F0 plus CODAVOICE (0x00C4D070 + 0x00C3EB00, hdr.patch, 10 LEFT lines);
+  CODAVOICE_1 retired as a name. CODALISTCD_1 = list ctor/dtor/??_G + 0x00C3C930 Release + 0x00C4D1F0 retype; 0x00C3D7D0 binder-only retype
+  (binds ??0CNodePool exactly); 0x00C3CB30 + funclets and 0x00C3D160 / 0x01224B80 / 0x0122AE10 LEFT. Order: CODALIST, CODALISTCD, SALVT, ALLOC, SNP, REL.
+- CODALIST_1 rebuild needed a HAND line for 0x00C4D070's data rename ?g_audioConfig -> ?g_SalCaps (0x0139C988; leafeq map), and the
+  MOVE_ACCEPTED 00c3ca50 drop. Net -3 (3 PAU names owed to CODAALLOC_1). pre_regroup/ keeps the old spec files.
+- New tool: tools/curbind_rev.py (curbind against a committed REV, for when wt_cx1 is dirty).
+- Gotchas: (1) respell_batch keeps (rewitnesses) an old self's table line while any binder binds it exactly -> gate step 8 refuses the
+  n_spellings rise; every exact-spelling binder must be a kit row. (2) A data spelling change at the same address needs a HAND line or leafeq fails.
+- 14:0x CODALIST_1 (regrouped) GATES_PASS at 25f8bf55d2, reported; main queued it cdf9053a6d (landing). 13 rows, 1 move, net -3.
+  Thin rows 0x00C33100 / 0x01215040 carried (INCLUDE_GATE "carried", regrade RELOCATION_MATCH PASS).
+- CODALISTCD_1 ready (kits/CX1_CODALISTCD_1): KIT 5 lines (00c3c8a0 ctor, 00c3caa0 dtor, 01214ee0, 00c3cb00 ??_G include row, 00c3c930
+  Release) with owner rows incl. binder-only retypes 00c4d000(+01216060..7e) 00c3e2a0(+012150c0..e9) 00c3d7d0(+01214fa0..be) 00c4d1f0;
+  src/ 8 files (00c3c8a0 00c3caa0 00c3cb00 00c3c930 00c4d000 00c3e2a0 00c3d7d0 00c4d1f0; all RELOCATION_MATCH/MATCH on proot_v);
+  hdr.patch (CCodaContext.h CDTOR + CodaCaps.h SAL_DEFAULTCAPS; context = HEAD after CODALIST_1); HAND.in (vtable ??_7CNodePool->
+  ??_7CCodaObjectList at 012b586c, ehhandler map lines, 00c3d7d0 + funclets ??1CNodePool@@QAE, 00c3cb00 ?Dtor_00c3caa0@T, 00c4d1f0
+  g_audioConfig->g_SalCaps and k_defaultAudioConfig->SAL_DefaultCaps); LEFT_ADD 8 (01224b80 0122ae10 00c3cb30+4 funclets 00c3d160);
+  OPTION_S.in, CATALOG_EDITS.in (/EHsc on 00c3cb00), DESCRIPTIVE_ADD 5, FINDINGS_ADD.tsv (append by hand to OUT/FINDINGS.tsv after build:
+  0143bc00 five refs, 012b5ad8 two names, 0143bc2c two names), META. 00c3cb30 retype (RELOCATION_MATCH) kept in dropped/ (main: LEFT).
+  BUILD: when main says CODALIST_1 landed: clean+sync wt_cx1, git apply --check hdr.patch, bg.sh CX1_CODALIST_1? NO: bg.sh CX1_CODALISTCD_1.
+  Expect: MOVE_ACCEPTED fixes; VT_ACCEPT for ??_7CCodaObjectList (vtgate2 no RTTI; copy CODASRC_1 VT_ACCEPT wording + logs/vt_*.expected);
+  residual LEFT lines from respell_batch for kept old spellings (book in LEFT_ADD only if they are consequences of ruled LEFTs).
+- SALVT_1 plan (ruled 19 rows; not drafted yet; HEAD sources in w/salvt/head/):
+  header engine/CSalPlatform.h opt-in FABLE_RETAIL_CSALCONTEXT_VTABLE, all slots in one edit, SDK access letters:
+   CSalContext: ~CSalContext() inline {Release();} (pick-any, home 00c3e2a0 + harness), ReleaseBufferStream(CSalBuffer*) {} (U, slot1),
+   AllocateHw2DStreamVoice(const CCodaSource*,CSalVoice**) {return AllocateHw2DVoice(..);} (U, slot2, descriptive, AllocateHw2DVoice
+   declared, LEFT line naming CODAALLOC_1 under its exact SDK spelling), protected: Release() (M, slot3, 00c4d1f0 strong: lists Release,
+   g_SalCaps = SAL_DefaultCaps, g_pSal = 0), CreateHw2D/Hw3D/Sw2D/Sw3DVoice() {return 0;} (M, slots 4-7 pick-any 00c3e340..70),
+   protected ctor CSalContext() (I, 00c4d000 strong, empty body).
+   CSalPlatform: ~CSalPlatform inline (home 00c3f380 + harness; retail: vptr 0x012B5BC0, Release 00c3e580, ~CSalContext out of line),
+   Release() (U, 00c3e580 strong, fork port of HEAD body), CreateHw2DVoice {return m_pHw->Create2DVoice();} (slot 4 of CSalHw = SDK
+   pure slot 4; CSalOpenAL.h CREATE_VOICE opt-in names them Create2DVoice/Create3DVoice), CreateHw3DVoice (m_pHw slot 5), CreateSw2DVoice
+   {return new CSalSw2DVoice;} / CreateSw3DVoice {return new CSalSw3DVoice;} (HEAD free-function bodies already match retail), ctor
+   0x00C3E520 (SDK diff 0; port HEAD member stores onto header members).
+  Include rows (Option S, CATALOG_EDITS /EHsc): 00c3e380 ??_GCSalContext (= SDK SalContext.obj copy, 0 diffs), 00c3e320, 00c3e330,
+  00c3e340..70 in 00c3e2a0's unit; 00c3f360 ??_GCSalPlatform in 00c3f380's unit. Funclets 012150c0..e9 (00c3e2a0), 01216060..7e (00c4d000),
+  012151c0 (00c3f380) follow parents. VT_ACCEPT both tables (no RTTI; ctor stores). 00c4d340 CSalContext::Create LEFT (binds ??0CMaster).
+  SDK COMDAT selections: ??1 both + ??_G both + slots 1,4-7 = any; ctors, Release x2, CSalPlatform Create*Voice = nodup.
+- 14:0x CODALIST_1 landed 36698379dc (pruned from CX1.txt). CODALISTCD_1 build stopped at --headers (funclets 01214ee0 / 01214fa0..be
+  include edited parents) -> header-only precursor CX1_CODALISTCDHDR_1 (hand-assembled in codex_review/kits from CODALISTCD hdr.patch;
+  GATES_PASS 6848bc17a0, 4b 136 includers 0 differ), reported. CODALISTCD hdr.patch moved to hdr.patch.in_CODALISTCDHDR_1.
+  Added HAND lines for funclets: 01214ee0 (??1CNodePool@@UAE, ?Clear), 01214fa0..be (??0CNodePool). NEXT: when main says CODALISTCDHDR_1
+  landed: clean wt_cx1 (gate leaves it dirty), sync, bg.sh CX1_CODALISTCD_1; append FINDINGS_ADD.tsv to OUT/FINDINGS.tsv (cols: address source move note? adapt);
+  VT_ACCEPT for ??_7CCodaObjectList if vtgate2 asks; drop wrong MOVE_ACCEPTED for descriptive replace lines.
+- Main notes: 0x012B5AD8 two data names until a CSalContext::Create port; 0x0143BC2C g_pAudioMaster PAU/PAV pair -> FINDINGS (done in FINDINGS_ADD).
+  CODAALLOC_1 must also: HAND lines retiring ?g_audioConfig in 0x00C4D520 / 0x00C4D5F0 (AllocateSw2D/Sw3DVoice join CODAALLOC_1 or a _2).
+- 14:2x CODALISTCDHDR_1 landed f075cf38d6. CODALISTCD_1 rebuilt (no hdr.patch) with: funclet HAND lines; TABLE_ADD delete of the
+  funclet-rewitnessed ??1CNodePool@@UAE line + LEFT_DROP.in (10 funclets "not edited") + RESIDUAL_OK.add (CODAQ_1 funclet form);
+  NOHOME_BOOK.in ??_GCAudioPlatform addr:00c3e380 (copy now calls CodaFree = retail; EQ); VT_ACCEPT + logs/vt_<a>.expected for
+  00c3c8a0 00c3caa0 01214ee0 00c3cb00 (no-RTTI ??_7CCodaObjectList). FINDINGS appended by hand to OUT/FINDINGS.tsv (redo after any rebuild).
+  head_pairs miss check: no kit row / binder missing (main warned the census is being refreshed ~15:xx; check again before any rebuild).
+  Regate running 14:40 (codalistcd_g2.out).
+
+## CX1i resume point (2026-12-20 ~15:1x, context full; hand-back)
+- Landed this session: CODAREF_1 (467f89b681), CODALISTHDR_1 (cbdbe9c206), CODALIST_1 regrouped with CODAVOICE (36698379dc),
+  CODALISTCDHDR_1 (f075cf38d6). CX1.txt pruned for all of them.
+- CX1_CODALISTCD_1: built at 9e75244aea (8 rows in FILES.tsv; 1 move 00c3cb00 standin->agree_descriptive); regate started 14:40 stalled in
+  step 6b under census-pass load and its process DIED (killed ~15:05 with the session), NO verdict. NEXT: check the census refresh status
+  with main (head_pairs miss check was clean at build time), clean wt_cx1 (git checkout -- . ; git clean -fdq -- rebuild ghidra_out),
+  then `bash tools/regate.sh CX1_CODALISTCD_1` (kit OUT already has VT_ACCEPT, logs/vt_*.expected, NOHOME_BOOK, TABLE_ADD, FINDINGS rows).
+  If the HEAD moved and regate rebases, fine; if a rebuild is needed: bg.sh CX1_CODALISTCD_1, then re-append FINDINGS_ADD (awk form above),
+  copy VT_ACCEPT/logs are applied by mk_cx1 automatically. Report to main with FILES.tsv count and the exact-binder check (clean at 8426b2db26).
+- In-flight CX1.txt: 00c3c930 00c4d1f0 00c4d240 + CODALISTCD's 20 (selves, binders, funclets). Keep 00c4d240 (CODAALLOC_1).
+- Then: CX1_CODASALVT_1 (plan in the CX1h/CX1i notes above; 19 rows; nothing drafted beyond HEAD sources in w/salvt/head/), CODAALLOC_1
+  (+0x00C4D520/0x00C4D5F0 AllocateSw2D/Sw3DVoice + g_audioConfig HAND retirement), CODASNP_1 (with 0x00C43EC0 retype + DATA_ADDEND),
+  CODAREL_1. Every self respell ships with every exact-spelling binder (EXTRA_RULES 1562c422d7): run tools/curbind_rev.py first.
+- Tools added: tools/cursym.py, tools/curbind_rev.py, w/coda/sdksel.py (COMDAT selection), sdkdis.py SDKOBJ= filter.
