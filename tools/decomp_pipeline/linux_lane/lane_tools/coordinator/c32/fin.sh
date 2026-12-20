@@ -22,13 +22,18 @@ $2
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: ${CLAUDE_SESSION_URL:?set CLAUDE_SESSION_URL to the session link}
 EOM
-# FullDecomp-B is merged only when every path it changed since the merge base is inside account B's allowlist (owner hand-off 2026-12-20,
-# agents/B/README.md; same rule as link_first/coordinator/merge_b.sh). Otherwise the merge is skipped and the refusal logged, never forced.
+# FullDecomp-B is merged only when every path the merge would change is inside account B's allowlist (owner hand-off 2026-12-20,
+# agents/B/README.md; same rule as link_first/coordinator/merge_b.sh). A trial merge (--no-commit) is checked against HEAD, so A commits
+# that B already merged never read as B's; on a path outside the allowlist the merge is aborted and the refusal logged, never forced.
 BALLOW='^(rebuild/candidates/manual/naming/link_first/agents/B/|rebuild/candidates/manual/COORDINATION_CLAIMS\.tsv$|docs/journal/2026-11/COORDINATION_LOG\.md$)'
 if git fetch -q origin FullDecomp-B; then
-  BBASE=$(git merge-base HEAD FETCH_HEAD); BBAD=$(git diff --name-only $BBASE FETCH_HEAD | grep -Ev "$BALLOW" | head -20)
-  if [ -n "$BBAD" ]; then echo "B_MERGE_REFUSED: FullDecomp-B changed paths outside the allowlist:"; echo "$BBAD"; echo "$(date -u +%FT%T) $(git rev-parse --short FETCH_HEAD) $BBAD" >> ${S:?}/b_merge_refused.txt
-  else git merge --no-edit FETCH_HEAD 2>&1 | tail -1; python3 $C/mergefix.py || stop "merge conflict"; fi
+  git merge -q --no-commit --no-ff FETCH_HEAD >/dev/null 2>&1
+  if git rev-parse -q --verify MERGE_HEAD >/dev/null; then
+    BBAD=$( { git diff --cached --name-only HEAD; git diff --name-only --diff-filter=U; } | sort -u | grep -Ev "$BALLOW" | head -20)
+    if [ -n "$BBAD" ]; then git merge --abort; echo "B_MERGE_REFUSED: merging FullDecomp-B would change paths outside the allowlist:"; echo "$BBAD"
+      echo "$(date -u +%FT%T) $(git rev-parse --short FETCH_HEAD) $(echo $BBAD)" >> ${S:?}/b_merge_refused.txt
+    else git commit -q --no-edit; python3 $C/mergefix.py || stop "merge conflict"; fi
+  fi
 fi
 # a push rejected because an agent pushed a kit commit meanwhile: merge origin/FullDecomp (a merge commit, never a rebase) and retry
 for i in 1 2 3 4; do git push -q -u origin FullDecomp && break; sleep $((i*5)); git fetch -q origin FullDecomp && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; python3 $C/mergefix.py || stop "merge conflict with origin/FullDecomp"; done
