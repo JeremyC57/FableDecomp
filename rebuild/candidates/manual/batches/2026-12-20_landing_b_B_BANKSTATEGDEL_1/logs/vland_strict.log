@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00b2d330   RELOCATION_MATCH PASS   UpdateDiskCacheTexture
+00b3ff70   RELOCATION_MATCH PASS   CreateNewBankMap
+
+WINS: 2
+  00b2d330 RELOCATION_MATCH CEngineSurfaceCompositionManager::?UpdateDiskCacheTexture@CEngineSurfaceCompositionManager@@AAE_NAAVCCompositeSurfaceCache@@K_N@Z
+  00b3ff70 RELOCATION_MATCH CEngineWorldMap::?CreateNewBankMap@CEngineWorldMap@@AAEKABVCCharString@@@Z

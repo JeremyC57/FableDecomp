@@ -22,6 +22,8 @@
 #define FABLE_RETAIL_CBANKFILEASYNC_DATA
 #define FABLE_RETAIL_CSTATICMAPBANKFILE_CLASS
 #define FABLE_RETAIL_CSTATICMAPBANKSTATEBLOCK_CLASS
+#define FABLE_RETAIL_CBANKSTATEBLOCK_INLINE_DTOR              // B1 (B_BANKSTATEGDEL_1): the inline empty ~CBankStateBlock and
+#define FABLE_RETAIL_CSTATICMAPBANKSTATEBLOCK_IMPLICIT_DTOR  //   the implicit ~CStaticMapBankStateBlock, so this unit's pick-any ??_G copies equal the homes (0x00B43B30, 0x009FCCA0)
 #include "fable_compiler.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CBankStateBlock.h"

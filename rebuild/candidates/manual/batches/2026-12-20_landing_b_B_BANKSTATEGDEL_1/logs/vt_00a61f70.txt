@@ -1,0 +1,5 @@
+00a61f70.obj ??_7CBankStateBlock@@6B@ retail 0129c82c slots 4 OK notes 0
+  0 OK 009fcca0 ??_ECBankStateBlock@@UAEPAXI@Z ??_G bytes EQ (31)
+00a61f70.obj ??_7CShaderBankStateBlock@@6B@ retail 0129d630 slots 4 OK notes 0
+  0 OK 00a61f70 ??_ECShaderBankStateBlock@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

@@ -1,0 +1,2 @@
+SAME	0x00A00920 new self (pickany) v 0x00B2D330 (pickany): ??_GCGraphicBankStateBlock@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B43B30 new self (pickany) v 0x00B3FF70 (pickany): ??_GCStaticMapBankStateBlock@@UAEPAXI@Z [comdat_cmp IDENTICAL]

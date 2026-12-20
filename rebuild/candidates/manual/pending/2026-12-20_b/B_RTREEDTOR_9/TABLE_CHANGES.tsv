@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?Erase@CRetailTree_erase009c1dc0@@QAEXPAUnode@1@@Z	009c1dc0	009c2630	respell_batch B_RTREEDTOR_9: every binder of this spelling is respelt (009c2630,009c2b40)
+add	??1?$_Rb_tree@VCDisplayModeDesc@@V1@U?$_Identity@VCDisplayModeDesc@@@std@@U?$less@VCDisplayModeDesc@@@3@V?$allocator@VCDisplayModeDesc@@@3@@std@@QAE@XZ	009c2630	009c2630	respell_batch B_RTREEDTOR_9: the PDB spelling, bound by 009c2630
+add	??1?$set@VCDisplayModeDesc@@U?$less@VCDisplayModeDesc@@@std@@V?$allocator@VCDisplayModeDesc@@@3@@std@@QAE@XZ	009c2b40	009c2b40	respell_batch B_RTREEDTOR_9: the PDB spelling, bound by 009c2b40

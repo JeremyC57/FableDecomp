@@ -16,7 +16,12 @@
 class CStaticMapBankStateBlock : public CBankStateBlock {
 public:
     CStaticMapBankStateBlock() { }
+#ifndef FABLE_RETAIL_CSTATICMAPBANKSTATEBLOCK_IMPLICIT_DTOR
     virtual ~CStaticMapBankStateBlock();
+#else
+    // B1 (B_BANKSTATEGDEL_1): no destructor declared, so VC7.1 makes the implicit one (FableWin.pdb flags ~CStaticMapBankStateBlock compgen=1);
+    //   its ??_G then stores only the CBankStateBlock vtable, as retail's does. Needs FABLE_RETAIL_CBANKSTATEBLOCK_INLINE_DTOR.
+#endif
     virtual void GetDefault(CBankStateBlock& block);
     virtual unsigned long CreateCRC();
 protected:
@@ -24,7 +29,7 @@ protected:
 public:
     unsigned char State[0x4];                                // +0x04 CStateBlock
 };
-FABLE_STATIC_ASSERT(sizeof(CStaticMapBankStateBlock) == 0x8);
+FABLE_STATIC_ASSERT_AT(27, sizeof(CStaticMapBankStateBlock) == 0x8);
 #else
 #pragma pack(push, 1)
 class CStaticMapBankStateBlock {

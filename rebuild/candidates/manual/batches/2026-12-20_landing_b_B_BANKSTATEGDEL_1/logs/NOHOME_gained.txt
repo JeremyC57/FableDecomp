@@ -1,0 +1,11 @@
+00a00920	??0CGraphicBankStateBlock@@QAE@XZ	listed: unbooked, unreached
+00a00920	??0CPixelFormat@@QAE@XZ	listed: unbooked, unreached
+00a00920	??0CPixelFormats@CGraphicBankStateBlock@@QAE@XZ	listed: unbooked, unreached
+00a00920	??0CStateBlock@CGraphicBankStateBlock@@QAE@XZ	listed: unbooked, unreached
+00a00920	??1CBankStateBlock@@UAE@XZ	listed: unbooked, unreached
+00a61f70	??0CShaderBankStateBlock@@QAE@XZ	listed: unbooked, unreached
+00a61f70	??1CBankStateBlock@@UAE@XZ	listed: unbooked, unreached
+00b2d330	??1CBankStateBlock@@UAE@XZ	listed: unbooked, unreached
+00b3ff70	??1CBankStateBlock@@UAE@XZ	listed: unbooked, unreached
+00b43b30	??0CStaticMapBankStateBlock@@QAE@XZ	listed: unbooked, unreached
+00b43b30	??1CBankStateBlock@@UAE@XZ	listed: unbooked, unreached

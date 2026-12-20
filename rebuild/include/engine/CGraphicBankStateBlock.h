@@ -41,7 +41,12 @@ public:
                       EnableCompression, EnableSurfaceSection, EnableSignedFormats;   // +0x58
     };
     CGraphicBankStateBlock() { }
+#ifndef FABLE_RETAIL_CGRAPHICBANKSTATEBLOCK_IMPLICIT_DTOR
     virtual ~CGraphicBankStateBlock();
+#else
+    // B1 (B_BANKSTATEGDEL_1): no destructor declared, so VC7.1 makes the implicit one (FableWin.pdb flags ~CGraphicBankStateBlock compgen=1);
+    //   its ??_G then stores only the CBankStateBlock vtable, as retail's does. Needs FABLE_RETAIL_CBANKSTATEBLOCK_INLINE_DTOR.
+#endif
     virtual void GetDefault(CBankStateBlock& block);                     // slot 1  0x009FCEF0
     virtual unsigned long CreateCRC();                                   // slot 2  0x00A00940
 protected:
@@ -49,7 +54,7 @@ protected:
 public:
     CStateBlock State;                                                   // +0x04
 };
-FABLE_STATIC_ASSERT(sizeof(CGraphicBankStateBlock) == 0x64);
+FABLE_STATIC_ASSERT_AT(52, sizeof(CGraphicBankStateBlock) == 0x64);
 #else
 
 #pragma pack(push, 1)
@@ -60,9 +65,9 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CGraphicBankStateBlock) == 0x64);
-FABLE_STATIC_ASSERT(offsetof(CGraphicBankStateBlock, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CGraphicBankStateBlock, State) == 0x4);
+FABLE_STATIC_ASSERT_AT(63, sizeof(CGraphicBankStateBlock) == 0x64);
+FABLE_STATIC_ASSERT_AT(64, offsetof(CGraphicBankStateBlock, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(65, offsetof(CGraphicBankStateBlock, State) == 0x4);
 
 #endif // FABLE_RETAIL_CGRAPHICBANKSTATEBLOCK
 

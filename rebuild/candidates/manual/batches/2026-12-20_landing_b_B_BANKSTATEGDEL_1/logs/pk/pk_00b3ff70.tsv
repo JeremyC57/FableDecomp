@@ -1,0 +1,13 @@
+# leaf ?CreateNewBankMap@CEngineWorldMap@@AAEKABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CBankStateBlock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CBankStateBlock@@UAE@XZ
+EQ_AMBIG	EQ	00a5ee70	c	pickany	31	31	n	y	??_GCBankStateBlock@@UAEPAXI@Z
+EQ_AMBIG	EQ	00a63320	c	pickany	31	31	n	y	??_GCBankStateBlock@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CStaticMapBankStateBlock@@QAE@XZ
+EQ	EQ	00b434c0	c	pickany	53	53	n	n	??1?$CCountedPointer@VCStaticMapBankStateBlock@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCBankStateBlock@@@@QAE@XZ
+EQ	EQ	00b430a0	a,b	pickany	11	11	y	y	?DeleteData@?$CCountedPointer@VCStaticMapBankStateBlock@@@@SIXPAX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??$?0VCStaticMapBankStateBlock@@@?$CCountedPointer@VCBankStateBlock@@@@QAE@ABV?$CCountedPointer@VCStaticMapBankStateBlock@@@@@Z
+EQ	EQ	00b43b30	b,c	pickany	31	31	n	y	??_GCStaticMapBankStateBlock@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	78	-	n	n	??0?$CCountedPointer@VCStaticMapBankStateBlock@@@@QAE@PAVCStaticMapBankStateBlock@@@Z

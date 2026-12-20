@@ -13,7 +13,12 @@
 #include "engine/CBankStateBlock.h"
 class CShaderBankStateBlock : public CBankStateBlock {
 public:
+#ifndef FABLE_RETAIL_CSHADERBANKSTATEBLOCK_IMPLICIT_DTOR
     virtual ~CShaderBankStateBlock();
+#else
+    // B1 (B_BANKSTATEGDEL_1): no destructor declared, so VC7.1 makes the implicit one (FableWin.pdb flags ~CShaderBankStateBlock compgen=1);
+    //   its ??_G then stores only the CBankStateBlock vtable, as retail's does. Needs FABLE_RETAIL_CBANKSTATEBLOCK_INLINE_DTOR.
+#endif
     virtual void GetDefault(CBankStateBlock& block);                     // slot 1  0x00A61F20
     virtual unsigned long CreateCRC();                                   // slot 2  0x00A62580
 protected:
@@ -21,7 +26,7 @@ protected:
 public:
     unsigned char State[0x8];                                        // +0x04 CStateBlock
 };
-FABLE_STATIC_ASSERT(sizeof(CShaderBankStateBlock) == 0xc);
+FABLE_STATIC_ASSERT_AT(24, sizeof(CShaderBankStateBlock) == 0xc);
 #else
 #pragma pack(push, 1)
 class CShaderBankStateBlock {
@@ -30,7 +35,7 @@ public:
     unsigned char State[0x8];                                // +0x04 CStateBlock
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CShaderBankStateBlock) == 0xc);
+FABLE_STATIC_ASSERT_AT(33, sizeof(CShaderBankStateBlock) == 0xc);
 #endif // FABLE_RETAIL_CSHADERBANKSTATEBLOCK
 
 #endif // FABLE_ENGINE_CSHADERBANKSTATEBLOCK_H
