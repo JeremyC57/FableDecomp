@@ -3743,7 +3743,6 @@ __TI1?AUCFibreException@@	013692f8	00a44740
 ??0CSimpleMemoryPool@@QAE@KK@Z	00a5c570	00a4ee10
 ??_7C3DAnimation2@@6BC3DAnimationStats@@@	0129d548	00a4ee10
 ??_7C3DAnimation2@@6BCMovableResource@@@	0129d534	00a4ee10
-?Erase@CRetailTree_erase00a54240@@QAEXPAUnode@1@@Z	00a54240	00a54950
 ?Override_00a555c0@CMulti_00a555c0@@UAEXXZ	00a555c0	00a55400
 ?InsertionSort_00a5a860@@YIXPAUSElement4@@0USCompare@@@Z	00a5a860	00a5aba0
 ?IntrosortLoop_00a5aaa0@@YIXPAUSElement4@@00JUSCompare@@@Z	00a5aaa0	00a5aba0
@@ -46310,3 +46309,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ?Main@CAT_ConvoySpy@CQ_AmbushTradersScript@NScript@@EAEXXZ	00f0d630	00f0d630
 ??1?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@@std@@QAE@XZ	00ad4f30	00ad4f30
 ??1?$map@U?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@@std@@QAE@XZ	00ad5e00	00ad5e00
+??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@M@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@M@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@M@std@@@3@@std@@QAE@XZ	00a54950	00a54950
+??1?$map@VCCharString@@MU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@M@std@@@3@@std@@QAE@XZ	00a54e50	00a54e50

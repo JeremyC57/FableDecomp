@@ -18969,10 +18969,10 @@ address	symbol	status	leaf_given
 00a54580	??0?$vector@VC3DKeyframe@@V?$allocator@VC3DKeyframe@@@std@@@std@@QAE@I@Z	RELOCATION_MATCH	??0?$vector@
 00a54620	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
 00a547c0	?_M_copy@?$_Rb_tree@VCCharString@@V?$pair@$$CBVCCharString@@J@std@@V?$less@VCCharString@@@3@V?$allocator@V?$pair@$$CBVCCharString@@J@std@@@3@@std@@AAEPAU?$_Rb_tree_node@V?$pair@$$CBVCCharString@@J@std@@@2@PAU32@0@Z	RELOCATION_MATCH	?_M_copy@
-00a54950	??1CRetailTree_erase00a54240@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase00a54240@
+00a54950	??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@M@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@M@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@M@std@@@3@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@M@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@M@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@M@std@@@3@@std@@QAE@XZ
 00a549d0	?erase@?$vector@VCQuaternion@@V?$allocator@VCQuaternion@@@std@@@std@@QAEPAVCQuaternion@@PAV3@0@Z	MATCH	?erase@?$vector@VCQuaternion@@
 00a54b50	?insert_equal@CTimingEventMap_00a54b50@@QAE?AUiterator@1@ABU?$pair@$$CBVCCharString@@M@std@@@Z	RELOCATION_MATCH	insert_equal
-00a54e50	??1CRetailTree_erase00a54240@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase00a54240@
+00a54e50	??1?$map@VCCharString@@MU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@M@std@@@3@@std@@QAE@XZ	RELOCATION_MATCH	??1?$map@VCCharString@@MU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@M@std@@@3@@std@@QAE@XZ
 00a54fa0	?_M_insert_overflow@?$vector@VCQuaternion@@V?$allocator@VCQuaternion@@@std@@@std@@IAEXPAVCQuaternion@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	_M_insert_overflow
 00a55400	?Override_00a555c0@CMulti_00a555c0@@WCM@AEXXZ	RELOCATION_MATCH	Override_00a555c0
 00a55420	??1C3DAnimFileSequenceChunk@@UAE@XZ	RELOCATION_MATCH	??1C3DAnimFileSequenceChunk
