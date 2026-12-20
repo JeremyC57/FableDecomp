@@ -1490,3 +1490,10 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   STLport header without a declaration-only opt-in, reading which dtor symbol the object references. Order stands when both witnesses hold and
   the probe does not contradict them; the caller is then retyped in the same kit (exact-spelling-binder rule) with a NAME_FIXES line. If the
   probe sides with the caller, it comes back to main. Where order and binding agree (0x007ADB50), the pair builds with its caller.
+- **Differing-definer rule, pre-existing copy in a kit row (advisor, LF14_SPAWNCOPY_1).** A copy that already differed from an existing home at
+  HEAD, emitted by a row inside the kit, may stay when: comdat_cmp of that COMDAT, HEAD object against kit object, reads IDENTICAL (the kit
+  leaves it byte-unchanged); the kit carries a hand comdat_cmp table (home vs copy DIFFERENT pre-existing; HEAD copy vs kit copy IDENTICAL);
+  the README and FINDINGS name the copy, what it calls and whether the spelling has a home; and the fix kit is the producer's next kit (up to 6
+  attempts, the row's grade kept; on failure, evidence to main, FINDINGS_LOG, coord_followups). The kept-definer input is preferred over a
+  callee-line swap; main reads the table and the row diff at ship. Case: 0x00DE6C20's ??_G?$CSpawnedFunc1<CQ_RansomVictimScript,CScriptThing>
+  (30 bytes, calls an out-of-line ~CSpawnedFunc1 because its inline_depth(0) scaffolding covers the ctor specialization) vs home 0x00DE8340.
