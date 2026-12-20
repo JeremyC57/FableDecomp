@@ -1,0 +1,6 @@
+address	head_leaf	new_leaf	map_old	map_new
+00564870	?_Dest_val_CSymbolInfo___@@YIXPAUPair@@@Z	?_Dest_val_CSymbolInfo___@@YIXPAUPair@@@Z	??1A@@QAE@XZ	??1CCharString@@QAE@XZ
+00564870	?_Dest_val_CSymbolInfo___@@YIXPAUPair@@@Z	?_Dest_val_CSymbolInfo___@@YIXPAUPair@@@Z	??1B@@QAE@XZ	??1CWideString@@QAE@XZ
+00b6d4b0	?Dest_val_CSymbolInfo___@@YIXPAUDestPair@@@Z	?DeleteConstantBuffers@CEngineWaterRenderer@@AAEXXZ	??1A@@QAE@XZ	?Uninitialise@CIndexBuffer@@QAEXXZ
+00b6d4b0	?Dest_val_CSymbolInfo___@@YIXPAUDestPair@@@Z	?DeleteConstantBuffers@CEngineWaterRenderer@@AAEXXZ	??1B@@QAE@XZ	?Uninitialise@CVertexBufferWin32@@QAEXXZ
+00b71880	??1CEngineWaterRenderer@@UAE@XZ	??1CEngineWaterRenderer@@UAE@XZ	?DeleteConstantBuffers@CEngineWaterRenderer@@AAEXXZ	?DeleteConstantBuffers@CEngineWaterRenderer@@AAEXXZ

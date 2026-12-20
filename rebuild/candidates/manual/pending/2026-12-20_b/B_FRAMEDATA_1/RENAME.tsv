@@ -1,0 +1,3 @@
+old	new	address	note
+?ResetTexture@CFrameData@@QAEXXZ	?ResetTexture@CFrameData@CGraphicInfoFrame@@QAEXXZ	009fe440	the self (respell_batch)
+?ResetTexture@CFrameData@CGraphicInfoFrame@@QAEXXZ	?ResetTexture@CFrameData@CGraphicInfoFrame@@QAEXXZ	009fe6c0	a definition inside the object with no retail target (HAND, map only) (respell_batch)
