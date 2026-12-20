@@ -9024,8 +9024,8 @@ address	symbol	status	leaf_given
 0070aaf0	??$__uninitialized_fill_n@PAVCEngineTextureDecal@@IV1@@std@@YIPAVCEngineTextureDecal@@PAV1@IABV1@ABU__false_type@@@Z	RELOCATION_MATCH	??$__uninitialized_fill_n@
 0070ac30	??_GCBufferOwner_0070ac30@@QAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_CBufferOwner_0070ac30
 0070ae60	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
-0070af90	??1CRetailTree_erase0070adb0@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase0070adb0@
-0070b0e0	??1CRetailTree_erase0070adb0@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase0070adb0@
+0070af90	??1?$_Rb_tree@JU?$pair@$$CBJVCEngineTextureDecal@@@std@@U?$_Select1st@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_Rb_tree@JU?$pair@$$CBJVCEngineTextureDecal@@@std@@U?$_Select1st@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@@std@@QAE@XZ
+0070b0e0	??1?$map@JVCEngineTextureDecal@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@3@@std@@QAE@XZ	RELOCATION_MATCH	??1?$map@JVCEngineTextureDecal@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@3@@std@@QAE@XZ
 0070b1c0	?_M_clear@?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@IAEXXZ	RELOCATION_MATCH	?_M_clear@?$vector@VCEngineTextureDecal@@V?$allocator@
 0070b210	?GetClassTypeName@CTCTextureDecal@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCTextureDecal@@UBE?AVCCharString@@XZ
 0070b240	?_M_insert_overflow@?$vector@VCEngineTextureDecal@@@@QAEXPAVCEngineTextureDecal@@ABV2@ABU__false_type@@I_N@Z	RELOCATION_MATCH	_M_insert_overflow

@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	0070af90	standin	->	agree_descriptive	1	??1?$_Rb_tree@JU?$pair@$$CBJVCEngineTextureDecal@@@std@@U?$_Select1st@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@@std@@QAE@XZ
+MOVE	0070b0e0	standin	->	agree_pdb	1	??1?$map@JVCEngineTextureDecal@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@3@@std@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

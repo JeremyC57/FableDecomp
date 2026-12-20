@@ -1,0 +1,9 @@
+addr       parity           behav  name
+0070af90   WARN STANDIN_LEAF ??1?$_Rb_tree@JU?$pair@$$CBJVCEngineTextureDecal@@@std@@U?$_Select1st@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@@std@@QAE@XZ (catalog CRetailTree_erase0070adb0::~CRetailTree_erase0070adb0; names another function)
+0070af90   RELOCATION_MATCH PASS   ~CRetailTree_erase0070adb0
+0070b0e0   WARN STANDIN_LEAF ??1?$map@JVCEngineTextureDecal@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@3@@std@@QAE@XZ (catalog CRetailTree_erase0070adb0::~CRetailTree_erase0070adb0; names another function)
+0070b0e0   RELOCATION_MATCH PASS   ~CRetailTree_erase0070adb0
+
+WINS: 2
+  0070af90 RELOCATION_MATCH CRetailTree_erase0070adb0::??1?$_Rb_tree@JU?$pair@$$CBJVCEngineTextureDecal@@@std@@U?$_Select1st@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@@std@@QAE@XZ
+  0070b0e0 RELOCATION_MATCH CRetailTree_erase0070adb0::??1?$map@JVCEngineTextureDecal@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@3@@std@@QAE@XZ

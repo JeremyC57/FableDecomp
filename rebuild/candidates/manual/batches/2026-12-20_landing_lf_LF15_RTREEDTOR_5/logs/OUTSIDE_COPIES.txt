@@ -1,0 +1,1 @@
+OUTSIDE	0x0070B0E0 new self (pickany) v 0x0070A570 (pickany): ??1?$map@JVCEngineTextureDecal@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@3@@std@@ [comdat_cmp DIFFERENT from the home; 0x0070A570's include closure holds no kit file, so the copy is HEAD's: pre-existing, listed; unreferenced]

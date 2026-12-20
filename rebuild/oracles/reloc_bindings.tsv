@@ -1906,7 +1906,6 @@ __CIfmod	00bfeb28	006f99b0
 ??0CElement12_00708830@@QAE@ABU0@@Z	00708830	00709030
 ??4CElement12_00708ca0@@QAEAAU0@ABU0@@Z	00708ca0	00709090
 ??_7CTCTextureDecal@@6B@	01264fac	0070a520
-?Erase@CRetailTree_erase0070adb0@@QAEXPAUnode@1@@Z	0070adb0	0070af90
 ??_7CTCAnimationComplex@@6B@	012650a4	0070b3f0
 @base_70b8a0@4	0070b8a0	0070b990
 @CActiveFile_base_Cleanup@4	0070b8a0	0070b9e0
@@ -46328,3 +46327,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ?_M_erase@?$_Rb_tree@PAVCThing@@PAV1@U?$_Identity@PAVCThing@@@std@@U?$less@PAVCThing@@@3@V?$allocator@PAVCThing@@@3@@std@@AAEXPAU?$_Rb_tree_node@PAVCThing@@@2@@Z	0079eec0	0079eec0
 ??1?$_Rb_tree@PAVCThing@@PAV1@U?$_Identity@PAVCThing@@@std@@U?$less@PAVCThing@@@3@V?$allocator@PAVCThing@@@3@@std@@QAE@XZ	0079f2e0	0079f2e0
 ??1?$set@PAVCThing@@U?$less@PAVCThing@@@std@@V?$allocator@PAVCThing@@@3@@std@@QAE@XZ	0079f450	0079f450
+??1?$_Rb_tree@JU?$pair@$$CBJVCEngineTextureDecal@@@std@@U?$_Select1st@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@@std@@QAE@XZ	0070af90	0070af90
+??1?$map@JVCEngineTextureDecal@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@3@@std@@QAE@XZ	0070b0e0	0070b0e0
