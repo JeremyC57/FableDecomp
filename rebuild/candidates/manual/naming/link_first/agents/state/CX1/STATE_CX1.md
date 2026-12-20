@@ -549,3 +549,69 @@ Trial: 0x00C098C0 as `template PKCTRKeyedList<CListItem, unsigned long, &CListIt
 - In-flight: the 10 MTYPE_1 addresses only.
 - Next by order: CX1_CODAQ_1 (family plan + evidence above) -> CODASRC_1 -> CODASRC_2; then the open list (w/open_nonlib.tsv).
 - Holds added: 00ca7200 (adjustor-thunk clash), 00c3cf40 (behind CODAQ). NAME_FIXES: 00c3cf40, 00c44170, 00c3d8b0, 00c3d910 (all contested, sent).
+
+## CX1f (Opus, sixth producer) took over 2026-12-20 07:2x
+- Main ruling (A) for the CircularQueue family: CX1_CODASRCQ_1 first (CCodaSource queue members), then CX1_CODAQ_1 (queue respell,
+  `friend class CCodaSource;` + SDK access in the guarded opt-in), then CODASRC_1 / CODASRC_2.
+- CX1_CODASRCQ_1 (kits/CX1_CODASRCQ_1): selves 00c437c0 FlushQueue, 00c43810 ReleaseQueue, 00c43f80 QueueBuffer (SDK CodaSource.obj 0 diffs),
+  00c43ec0 CreateQueue (native fork); binders 00c43a10 00c35d50 00c43e20 00c44170 00c359e0 00c35a10 (HAND.in for the 5 non-self spellings).
+  hdr.patch: CCodaSource.h opt-in FABLE_RETAIL_CCODASOURCE_QUEUE_API (after `int Play(bool)`). Proot proot_q (tip 6e839efab6 + patch);
+  orig/ = HEAD sources, h/ = HEAD copies for tryc. All rows RELOCATION_MATCH; symbol diffs only the intended ones.
+  Pitfall: `m_Queue.GetSize()` in a row emitted an unreached 4-byte pick-any ?GetSize@CCodaBufferQueue copy -> used the stand-in field.
+- Driver: tools/drive_f1.sh (kits/drive_f1.out) replaced wait_mtypehdr.sh (stopped): runs kits/QUEUE.txt, then polls for MTYPEHDR_1, then MTYPE_1.
+  Append kit names to kits/QUEUE.txt; the driver picks them up every 5 min while waiting.
+- GetBuffer/GetBufferTime/IsBufferValid: retail out-of-line (00c442c0/00c442d0/00c44430, caller 00c72c40), SDK strong sel 1 ->
+  CODAQ_1 uses the existing declaration opt-in FABLE_RETAIL_CSALOPENALVOICE_QUEUE_CORE_PASS31; 00c57b60 (QUEUE_API inline defs) emits no copy.
+  Main: fold into CODAQ_1 if cheap: make QUEUE_API_PASS31 declare (not define) them, only if 00c57b60 stays OBJEQ and 4b "kit rows only";
+  else leave it and note why here.
+- SDK CCodaBufferQueue comdat: ~ is pick-any (sel 2, CodaSource/CodaContext/Coda2DSource objs, `jmp Release`); the other 8 are strong sel 1.
+- 08:16 CODASRCQ_1 built (BASE d1aebb273d, 10 rows proven, 4 moves) but gate stopped: a DESCRIPTIVE `replace` line needs `was:<old symbol>` in
+  column 5 (land_check.sh l.239). Fixed in DESCRIPTIVE_ADD + kit output; regate (kits/regate_sq.out), then drive_f1.sh restarts.
+- CX1_CODAQ_1 prepared (kits/CX1_CODAQ_1: KIT/HAND/DESCRIPTIVE_ADD/META/hdr.patch, src/ 16 rows; proot_q2 = tip + both patches; all try
+  MATCH/RELOCATION_MATCH, 00c3cf40 with /EHsc). Builds only after CODASRCQ_1 lands (shares 00c437c0 00c43810 00c43ec0 00c43f80).
+  HAND has speculative map-only $T345->$T504 / $T348->$T507 lines for 00c3cf40 + funclets 01214f88 / 01214f80 (EH table renumbering from the
+  header include; $L is mapped by lmap.py). Drop them if the build says a map line is unused.
+  Clears: unresolved ?Clear@CircularQueue (3 objs -> 00c443d0) and strong duplicate ??1CircularQueue (00c3cf30 strong v 00c3cf40 copy).
+- For CODASRC_1: 00c42d60 = CCodaSource ctor (local model, vftable spelt ??_7CAIStateGroup_CreatureUseCoverBase_00c42d60, funclet 012152f0);
+  00c44250 = ??0CCodaBufferQueue@@QAE@XZ (SDK strong, 31 bytes, byte-identical; landed ??0CCoverMember_00c42d60, consistent binding today).
+- 08:4x MTYPE_1 GATES_PASS 151bb00e6d and CODASRCQ_1 GATES_PASS 3ace766490, both reported. MTYPE_1 first stopped at regrade 7/9: finish_cx1 renamed
+  the funclet rows' oracle names (`_global::Unwind@<addr>` -> parent name) so vland graded them as plain rows (LEAF_MISMATCH); finish_cx1.py
+  now keeps Unwind@ names. CODASRCQ_1 also needed its EXPECTED_MOVES 00c437c0 line dropped (a `replace` descriptive row stays agree_descriptive).
+- drive_f1.sh has exited (MTYPE done). Next: wait for CODASRCQ_1 to land, then build CODAQ_1 (bash tools/bg.sh CX1_CODAQ_1 via a new driver).
+- Main queued MTYPE_1 (d5b978dd5f) and CODASRCQ_1 (f080b65e43). tools/drive_f2.sh (kits/drive_f2.out) waits for CODASRCQ_1 at tip, then
+  builds+gates CX1_CODAQ_1. On GATES_PASS send main the five review items (kit 2 of 3, inline dtor + harness): retail inline evidence
+  (0x00C3CF40 expands ~ -> direct Release call; funclet 0x01214F88 calls the copy; SDK sel-2 COMDATs), the 6b line, comdat_cmp of every copy
+  of ??1CCodaBufferQueue (00c3cf40 / 01214f80 / 01214f88 objects v the 00c3cf30 home), the 4b "kit rows only" line, the Homes line.
+- Open-list notes: _Forward 00ca7a10 (~CGenericList<CBasePin>; binders = funclets 01216c00 / 01217020 of 00ca7a20 / 00cabe00 on local
+  models) and 00caeea0 (~CGenericList<CDeferredCommand>; funclets 0121723b/46/6b/76 of 00caf500, V v U tag mismatch) need EH-parent ports
+  onto engine/CBaseList.h: not cheap. The 150 `std` items are big STL stand-in families (SortTreeRecursively 17, CTCCarryable_OnKill 14, ...),
+  family-by-family per the LF7 ruling.
+- CODASRC_1 plan (not started): 00c3cf40 -> ??1CCodaSource@@UAE@XZ on CCodaSource.h emits ??_7CCodaSource@@6B@ (slots must match 0x012B5A88:
+  needs PASS22_CCODA3D_CREATE + CCODASOURCE_EAX opt-ins); the ctor 00c42d60 emits the same table as ??_7CAIStateGroup_CreatureUseCoverBase_00c42d60
+  and calls 00c44250 (= ??0CCodaBufferQueue, SDK strong 31 B identical; landed ??0CCoverMember_00c42d60) -> best as one kit: ctor + dtor +
+  funclets 01214f80/88 + 012152f0 + 00c44250; the dtor's call to 0x00C44170 is CCodaSource::Release (CODASRC_2; maybe fold in).
+- Census refresh by hand: cd $S/p9_cx1/proot_t (mkproot_c.sh at tip, wt_cx1 clean); source $S/wine/env.sh; FABLE_ROOT=proot_t FABLE_VC71_VS2003=$S/wine/vc71rtm_vs2003 CENSUS_TAG=cx1f python3 $S/census/drv.py 0 1 ADDRFILE. Without wine/env.sh it writes EXC cache entries that block later runs (delete them). Done for CODASRCQ_1's 10 rows 10:1x.
+- 10:0x CODAQ_1 build stopped at --headers on funclets 01214f80/88 (they include 00c3cf40, HEAD compile = new parent text + HEAD headers).
+  -> header-only kit CX1_CODAQHDR_1 (hand-assembled output dir from MTYPEHDR_1's layout; stage = tip header + CODAQ_1 hdr.patch) GATES_PASS
+  04eb9e4efd (4b 97 includers 0 differ), reported. CODAQ_1's hdr.patch moved aside; tools/drive_f3.sh (kits/drive_f3.out) builds+gates
+  CODAQ_1 once CODAQHDR_1 is at tip. The $T map-only HAND lines may need fixing: the funclet objects number $T differently from 00c3cf40
+  ($T463/$T468 at HEAD in the funclet compile v $T345/$T348 in 00c3cf40's); lmap maps $L only.
+- 10:3x census refilled for CODAQ_1's 18 owners (resid3.txt) after main's census move; rebuilding (kits/codaq2.out).
+- CODAQHDR_1 landed ffa7d5de61. CODAQ_1 at tip: 16 rows proven; funclet 01214f88 "not edited" (no text of its own) left its table line
+  ??1CircularQueue -> 00c3cf30 (3b residual). Fix: TABLE_ADD.tsv delete line + RESIDUAL_OK.add + LEFT_DROP.in (mk_cx1.sh now applies the
+  last two; CX1f). Regrade then LINK_FAILed two tests that link the row object (00c432f0 stubbed CircularQueue::GetInfo; 00c442f0 called it):
+  new tests src/00c432f0_test.cpp (GetDesc stub) and src/00c442f0_test.cpp (probe on raw storage), both PASS locally. Rebuild 10:5x
+  (kits/codaq3.out). After GATES_PASS: fill META notes GATE_6B / GATE_4B placeholders from gate/CX1_CODAQ_1.log, regate or rerun post_gate,
+  report with the five review items.
+- Gotcha: a DESCRIPTIVE 'replace' row stays agree_descriptive (no move); build_only's MOVE_ACCEPTED adds a wrong move for it: fix EXPECTED_MOVES by hand (CODASRCQ_1, CODAQ_1).
+
+## CX1f resume point (2026-12-20 ~11:10, context nearly full)
+- Landed: MTYPE_1 (8675969671), CODASRCQ_1 (277a8442a4), CODAQHDR_1 (ffa7d5de61). GATES_PASS + reported, not yet landed: CODAQ_1 (74ca15ec99;
+  main reviews it as kit 2 of 3 of the inline-dtor + harness shape; README has the five items).
+- In-flight ($S/p7_inflight/CX1.txt): CODAQ_1's 18 addresses. Prune once it lands.
+- Next by order: CX1_CODASRC_1 (plan above: ctor 00c42d60 + dtor 00c3cf40 + funclets 01214f80/88 + 012152f0 + 00c44250 ??0CCodaBufferQueue +
+  vftable 0x012B5A88 emitted under ??_7CCodaSource; 00c3cf40's call to 0x00C44170 = CCodaSource::Release, CX1_CODASRC_2, maybe one kit),
+  then the open list (w/open_f.tsv, 237; notes above: _Forward CGenericList dtors need EH-parent ports; std families are big).
+- Tools changed by CX1f: finish_cx1.py (funclet Unwind@ oracle names kept), mk_cx1.sh (RESIDUAL_OK.add, LEFT_DROP.in), drive_f1/f2/f3.sh
+  (one-shot waiters, all exited). No background job of mine is running.
+- Holds unchanged; NAME_FIXES unchanged (00c3cf40 / 00c44170 / 00c3d8b0 / 00c3d910 lines still open; 00c3d8b0 / 00c3d910 under the slot hold).
