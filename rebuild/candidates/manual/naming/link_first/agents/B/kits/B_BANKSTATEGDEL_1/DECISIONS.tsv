@@ -1,0 +1,4 @@
+address	new_symbol	basis	evidence	lane
+00a00920	??_GCGraphicBankStateBlock@@UAEPAXI@Z	pdb	RTTI vftable 0x0129C888 (.?AVCGraphicBankStateBlock@@ : CBankStateBlock) slot 0; FableWin.pdb ??_G 0x02D8AD70 + Ego_d ??_E (egod_carved_names.tsv)	B
+00a61f70	??_GCShaderBankStateBlock@@UAEPAXI@Z	pdb	RTTI vftable 0x0129D630 (.?AVCShaderBankStateBlock@@ : CBankStateBlock) slot 0; FableWin.pdb ??_E 0x0336E910 + Ego_d ??_G (egod_carved_names.tsv)	B
+00b43b30	??_GCStaticMapBankStateBlock@@UAEPAXI@Z	pdb	RTTI vftable 0x012A1F3C (.?AVCStaticMapBankStateBlock@@ : CBankStateBlock) slot 0; FableWin.pdb ??_G 0x02D60150 + Ego_d ??_E (egod_carved_names.tsv)	B

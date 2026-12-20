@@ -1,0 +1,6 @@
+address	leaf
+00a00920	??_GCGraphicBankStateBlock@@UAEPAXI@Z
+00a61f70	??_GCShaderBankStateBlock@@UAEPAXI@Z
+00b2d330	?UpdateDiskCacheTexture@CEngineSurfaceCompositionManager@@AAE_NAAVCCompositeSurfaceCache@@K_N@Z
+00b3ff70	?CreateNewBankMap@CEngineWorldMap@@AAEKABVCCharString@@@Z
+00b43b30	??_GCStaticMapBankStateBlock@@UAEPAXI@Z
