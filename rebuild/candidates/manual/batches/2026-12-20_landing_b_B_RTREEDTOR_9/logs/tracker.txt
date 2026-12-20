@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	009c2630	standin	->	agree_descriptive	1	??1?$_Rb_tree@VCDisplayModeDesc@@V1@U?$_Identity@VCDisplayModeDesc@@@std@@U?$less@VCDisplayModeDesc@@@3@V?$allocator@VCDisplayModeDesc@@@3@@std@@QAE@XZ
+MOVE	009c2b40	standin	->	agree_descriptive	1	??1?$set@VCDisplayModeDesc@@U?$less@VCDisplayModeDesc@@@std@@V?$allocator@VCDisplayModeDesc@@@3@@std@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

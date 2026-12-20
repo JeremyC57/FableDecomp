@@ -17509,9 +17509,9 @@ address	symbol	status	leaf_given
 009c22b0	??0_Rb_tree_base_node0x20_009c22b0@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0_Rb_tree_base_node0x20_009c22b0@std@@
 009c2320	??0_Rb_tree_base_node0x14_009c2320@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0_Rb_tree_base_node0x14_009c2320@std@@
 009c2540	?ListSentinel_Ctor_szc_009c2540@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	ListSentinel_Ctor_szc_009c2540
-009c2630	??1CRetailTree_erase009c1dc0@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase009c1dc0@
+009c2630	??1?$_Rb_tree@VCDisplayModeDesc@@V1@U?$_Identity@VCDisplayModeDesc@@@std@@U?$less@VCDisplayModeDesc@@@3@V?$allocator@VCDisplayModeDesc@@@3@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_Rb_tree@VCDisplayModeDesc@@V1@U?$_Identity@VCDisplayModeDesc@@@std@@U?$less@VCDisplayModeDesc@@@3@V?$allocator@VCDisplayModeDesc@@@3@@std@@QAE@XZ
 009c2900	?reserve@?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@QAEXI@Z	RELOCATION_MATCH	?reserve@?$vector@VCDisplayModeDesc@@
-009c2b40	??1CRetailTree_erase009c1dc0@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase009c1dc0@
+009c2b40	??1?$set@VCDisplayModeDesc@@U?$less@VCDisplayModeDesc@@@std@@V?$allocator@VCDisplayModeDesc@@@3@@std@@QAE@XZ	RELOCATION_MATCH	??1?$set@VCDisplayModeDesc@@U?$less@VCDisplayModeDesc@@@std@@V?$allocator@VCDisplayModeDesc@@@3@@std@@QAE@XZ
 009c30b0	??_GCDisplayManager@@UAEPAXI@Z	RELOCATION_MATCH	??_GCDisplayManager@@UAEPAXI@Z
 009c3250	?Unpause@CFileInstaller@@QAEXXZ	RELOCATION_MATCH	Unpause
 009c32b0	?IsComplete@CFileInstaller@@QBE_NXZ	MATCH	?IsComplete@CFileInstaller@@QBE_NXZ

@@ -1,0 +1,5 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 36993 landed candidate objects
+orphan check: symbol cache 36800 hits, 193 compiled ($S/orphan_cache)
+  ??1?$_Rb_tree@VCDisplayModeDesc@@V1@U?$_Identity@VCDisplayModeDesc@@@std@@U?$less@VCDisplayModeDesc@@@3@V?$allocator@VCDisplayModeDesc@@@3@@std@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$set@VCDisplayModeDesc@@U?$less@VCDisplayModeDesc@@@std@@V?$allocator@VCDisplayModeDesc@@@3@@std@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared

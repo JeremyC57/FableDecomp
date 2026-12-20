@@ -3423,7 +3423,6 @@ __imp__GetWindowRect@8	01440308	009bed10
 ?Init@CRenderManagerCore@@QAEXPAUIDirect3DDevice9@@@Z	00a0a940	009bf550
 ?OnPostDeviceReset@CSystemManager@@QAE_NXZ	009a52c0	009bf550
 ?Uninitialise@CTexture@@QAEXXZ	009f9f70	009c20c0
-?Erase@CRetailTree_erase009c1dc0@@QAEXPAUnode@1@@Z	009c1dc0	009c2630
 ?Uninitialise@CTexture@@QAEXXZ	009f9f70	009c2f50
 ??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z	00a62920	009c5110
 ??1CCriticalSectionLock@@QAE@XZ	00a629a0	009c5110
@@ -46289,3 +46288,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ?CopyToMemoryAutoUnswizzle@CSurface@@QAEXPAXJ@Z	009f3520	009f3520
 ??1?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAE@XZ	009f1130	009f1130
 ??1?$map@KUCSectionDesc@CCodeSectionManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@4@@std@@QAE@XZ	009f1400	009f1400
+??1?$_Rb_tree@VCDisplayModeDesc@@V1@U?$_Identity@VCDisplayModeDesc@@@std@@U?$less@VCDisplayModeDesc@@@3@V?$allocator@VCDisplayModeDesc@@@3@@std@@QAE@XZ	009c2630	009c2630
+??1?$set@VCDisplayModeDesc@@U?$less@VCDisplayModeDesc@@@std@@V?$allocator@VCDisplayModeDesc@@@3@@std@@QAE@XZ	009c2b40	009c2b40

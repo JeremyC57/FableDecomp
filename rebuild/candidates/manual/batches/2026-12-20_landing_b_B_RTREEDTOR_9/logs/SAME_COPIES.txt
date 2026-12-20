@@ -1,0 +1,4 @@
+SAME	0x009C2630 new self (pickany) v 0x009C02D0 (pickany): ??1?$_Rb_tree@VCDisplayModeDesc@@V1@U?$_Identity@VCDisplayModeDesc@@@std@@U?$less@VCDisplayModeDesc@@@3@V?$all [comdat_cmp IDENTICAL]
+SAME	0x009C2630 new self (pickany) v 0x009C2B00 (pickany): ??1?$_Rb_tree@VCDisplayModeDesc@@V1@U?$_Identity@VCDisplayModeDesc@@@std@@U?$less@VCDisplayModeDesc@@@3@V?$all [comdat_cmp IDENTICAL]
+SAME	0x009C2630 new self (pickany) v 0x009C2B40 (pickany): ??1?$_Rb_tree@VCDisplayModeDesc@@V1@U?$_Identity@VCDisplayModeDesc@@@std@@U?$less@VCDisplayModeDesc@@@3@V?$all [comdat_cmp IDENTICAL]
+SAME	0x009C2B40 new self (pickany) v 0x009C02D0 (pickany): ??1?$set@VCDisplayModeDesc@@U?$less@VCDisplayModeDesc@@@std@@V?$allocator@VCDisplayModeDesc@@@3@@std@@QAE@XZ [comdat_cmp IDENTICAL]

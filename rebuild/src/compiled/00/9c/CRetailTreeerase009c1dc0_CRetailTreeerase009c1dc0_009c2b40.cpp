@@ -1,33 +1,17 @@
-// CRetailTree_erase009c1dc0::~CRetailTree_erase009c1dc0() -- std::map/set destructor: erase all nodes through 0x009C1DC0, reset the head, free it
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009C2B40, oracle length 66 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
-// Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
-// erase @ 0x009C1DC0 (a __fastcall member taking the root, head->parent) frees them, then the
-// head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
-// distinguishes the instantiations, so the class is named by it. One of 108 bodies.
-extern "C" void __cdecl free(void* block);
+// std::set<CDisplayModeDesc>::~set() -- STLport 4.6 container destructor: the member tree's ~_Rb_tree inline (clear(): _M_erase 0x009C1DC0 on the root
+//   when the tree holds nodes, header reset, count zeroed; then the header node freed, free 0x00BFEA14)
+// Leaf: ??1?$set@VCDisplayModeDesc@@U?$less@VCDisplayModeDesc@@@std@@V?$allocator@VCDisplayModeDesc@@@3@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009C2B40, 66-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
+// Identity (B1, B_RTREEDTOR_9, ruling R-B1-2): set<CDisplayModeDesc> (the display-mode set CDisplayManager::EnumerateDisplayModes 0x009C02D0 builds), whose tree's _M_erase is the proven callee 0x009C1DC0. Byte-identical twin
+//   of 0x009C2630 (the tree destructor). Order: this body directly follows set::set() 0x009C2B00 (agree_pdb), the container's constructor (VC7.1 emits a container's constructor and
+//   destructor together); see 0x009C2630 for the checks (descriptive_names.tsv line).
+// Form: STLport's set has no user-declared destructor; the header's existing opt-in FABLE_RETAIL_SPEECH_SET_DTOR26 gives it the same empty
+//   inline body (the member tree's destructor does the work), explicitly instantiated so VC7.1 emits the out-of-line copy retail keeps.
+// Was the stand-in ??1CRetailTree_erase009c1dc0@@QAE@XZ over a local node model, shared with 0x009C2630 (group-1 collision).
+#define FABLE_RETAIL_SPEECH_SET_DTOR26
+#define FABLE_RETAIL_STLP_MAP
+#include "stlport/fable_map.h"
+#include "engine/CDisplayModeDesc.h"
 
-struct CRetailTree_erase009c1dc0 {
-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
-    node* head;
-    unsigned long size;
-    void Erase(node* root);                // 0x009C1DC0
-    ~CRetailTree_erase009c1dc0();
-};
+template std::set<CDisplayModeDesc>::~set();
 
-CRetailTree_erase009c1dc0::~CRetailTree_erase009c1dc0()
-{
-    if (size) {
-        Erase(head->parent);
-        head->left = head;
-        head->parent = 0;
-        head->right = head;
-        size = 0;
-    }
-    if (head)
-        free(head);
-}
