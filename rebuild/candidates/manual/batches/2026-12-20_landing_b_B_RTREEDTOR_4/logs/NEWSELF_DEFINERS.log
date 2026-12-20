@@ -1,0 +1,5 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 33598 landed candidate objects
+orphan check: symbol cache 33593 hits, 5 compiled ($S/orphan_cache)
+  ??1?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared

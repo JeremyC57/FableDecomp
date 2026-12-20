@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00ad2f60	standin	->	agree_descriptive	1	??1?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAE@XZ
+MOVE	00ad39a0	standin	->	agree_descriptive	1	??1?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0
