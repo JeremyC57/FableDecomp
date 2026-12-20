@@ -1,0 +1,5 @@
+symbol	reason
+?Run@T@@QAEXXZ	respell_batch: the text census greps `T::Run`, which also matches 190 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A2E700
+?Run@T@@QAEXXZ	respell_batch: the text census greps `T::Run`, which also matches 190 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A2E730
+?PeekRoughProportionOfSphereContained@CContainmentVolume_Methods@@QBEMABVC3DVector@@M@Z	respell_batch: the text census greps `CContainmentVolume_Methods::PeekRoughProportionOfSphereContained`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A75340
+?IsContainingPartOfSphere@CContainmentVolume_Methods@@QBE_NABVC3DVector@@M@Z	respell_batch: the text census greps `CContainmentVolume_Methods::IsContainingPartOfSphere`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A754A0

@@ -1,0 +1,4 @@
+00a2e700	?PeekRoughProportionOfSphereContained@C3DMeshVolume@@QBEMABVC3DVector@@M@Z	RELOCATION_MATCH	?PeekRoughProportionOfSphereContained@C3DMeshVolume@@QBEMABVC3DVector@@M@Z
+00a2e730	?IsContainingPartOfSphere@C3DMeshVolume@@QBE_NABVC3DVector@@M@Z	RELOCATION_MATCH	?IsContainingPartOfSphere@C3DMeshVolume@@QBE_NABVC3DVector@@M@Z
+00a75340	?PeekRoughProportionOfSphereContained@CContainmentVolume@@QBEMABVC3DVector@@M@Z	RELOCATION_MATCH	?PeekRoughProportionOfSphereContained@CContainmentVolume@@QBEMABVC3DVector@@M@Z
+00a754a0	?IsContainingPartOfSphere@CContainmentVolume@@QBE_NABVC3DVector@@M@Z	RELOCATION_MATCH	?IsContainingPartOfSphere@CContainmentVolume@@QBE_NABVC3DVector@@M@Z
