@@ -16,7 +16,7 @@ line gets a `WARN VENDOR_PROOF_MISMATCH` line when lib_verify.py no longer prove
 Candidates without an authoritative manifest function start are always rejected. The prune
 flag removes already-landed outside-manifest rows from this specific authoring payload. The
 report mode strictly validates and prunes a saved mid-function-fragment audit."""
-import csv, json, re, subprocess, os, sys
+import csv, json, re, struct, subprocess, os, sys
 csv.field_size_limit(10**8)   # a 74 KB function (0x00CBFB7D) is a 150K-character oracle field, over csv's 128K default
 from pathlib import Path
 
@@ -103,12 +103,12 @@ def obj_text(path, leaf):
     sel=max(named or fns,key=lambda f:len(f["bytes"]))
     return bytes(sel["bytes"]),int(sel["section"]),str(sel["symbol"])
 
-def funclet_pairs(obj, addr, retail, offset, built):
+def funclet_pairs(obj, addr, retail, offset, built, parent=None):
     """[(offset, kind, symbol, retail target)] for the relocations of the `$L` slice an EH funclet row is graded on (the census
     worker's reading, 2026-12-14_full_census/tools/drv.py): the block and offset funclet_extractor picks, every objdump block of that
     section (objdump splits the contribution at each label), offsets relative to the slice."""
     out = subprocess.run([OBJDUMP, "-dr", "-w", str(obj)], capture_output=True, text=True).stdout
-    blk, sec, lab, o = funclet_extractor(offset, len(retail), retail)(obj, "")
+    blk, sec, lab, o = funclet_extractor(offset, len(retail), retail, parent)(obj, "")
     if built is None: built = blk   # the graded slice (what parity_of returns as the built bytes for a funclet row)
     bl = list(reloc_identity._blocks(out)); hit = [(bs, st) for bs, st, nm, ln, rel in bl if nm == lab]
     if not hit: raise RuntimeError("funclet label block not found: " + lab)
@@ -121,7 +121,7 @@ def funclet_pairs(obj, addr, retail, offset, built):
             pairs.append((off, k, s_, reloc_identity.retail_target(int(addr, 16), off, k, retail, built)))
     return pairs
 
-def funclet_extractor(offset, length, retail=None):
+def funclet_extractor(offset, length, retail=None, parent=None):
     """Text extractor for an EH unwind funclet: VC7.1 emits a function's funclets and its
     `__ehhandler$` thunk as one separate `.text` contribution headed by a `$L<n>` label, in
     unwind-map order (the retail layout at 0x0121xxxx is the same block, so a funclet's
@@ -148,15 +148,88 @@ def funclet_extractor(offset, length, retail=None):
         # address order, so when the expected offset does not reproduce the oracle look for the
         # slice anywhere in the block (relocation-masked compare), preferring the expected offset.
         if retail is not None and len(retail)==length:
+            hits=[]
             for sel in cands:
                 blk=bytes(sel["bytes"]); sec=int(sel["section"]); rel=obj_relocs(path,sec)
                 order=[offset]+[o for o in range(0,len(blk)-length+1) if o!=offset]
                 for o in order:
                     r=[x-o for x in rel if o<=x<o+length]
-                    if mask(retail,r)==mask(blk[o:o+length],r): return blk[o:o+length],sec,str(sel["symbol"]),o
+                    if mask(retail,r)==mask(blk[o:o+length],r): hits.append((blk[o:o+length],sec,str(sel["symbol"]),o)); break
+                if hits and parent is None: return hits[0]   # no parent given: the first match, as before
+            if len(hits)==1: return hits[0]
+            if hits:
+                # Several blocks reproduce the masked oracle (a TU that also emits an inline EH-framed function, e.g. the
+                # SDK's inline ~CSalContext beside ~CSalPlatform, 0x012151C0; ruling 2026-12-20). The row's block is the
+                # one its parent owns: the .text$x section associated with the parent's own function (`parent` = the
+                # parent row's leaf, funclet_parent_leaf). With no owner match, the first is kept only when every hit's
+                # in-slice relocation symbols agree; otherwise the choice would change the grade, so say so.
+                own=coff_text_owners(path)
+                mine=[h for h in hits if h[1]<len(own) and own[h[1]]==parent]
+                if not mine:   # a Leaf line may give the mangled name's head only (e.g. ??0PKCDeferredBank@@, 0x012119F7), as obj_text accepts
+                    mine=[h for h in hits if h[1]<len(own) and own[h[1]] and own[h[1]].startswith(parent)]
+                if len(mine)==1: return mine[0]
+                syms={tuple(s for ro,s in obj_reloc_syms(path,h[1]) if h[3]<=ro<h[3]+length) for h in hits}
+                if len(syms)==1: return hits[0]
+                raise RuntimeError(f"FUNCLET_AMBIGUOUS {len(hits)} $L blocks match and none is owned by {parent}")
         sel=cands[0]; blk=bytes(sel["bytes"]); sec=int(sel["section"])
         return blk[offset:offset+length],sec,str(sel["symbol"]),offset
     return extract
+
+def funclet_parent_leaf(src):
+    """The parent row's leaf for an EH funclet row: the `// Leaf:` line of the parent source the row #includes
+    (rows carry `parent @ 0x...` and include the parent's .cpp). None when the parent source names no leaf."""
+    m=re.search(r'#include\s+"(?:\.\./)*(?:rebuild/)?src/compiled/([^"]+)"', src or "")
+    if not m: return None
+    try: ps=(ROOT/"rebuild"/"src"/"compiled"/m.group(1)).read_text(encoding="utf-8",errors="replace")
+    except OSError: return None
+    lm=re.search(r"^//\s*Leaf:\s*(\S+)", ps, re.M)
+    return lm.group(1) if lm else None
+
+def coff_text_owners(path):
+    """For each .text / .text$* section of a COFF object, in header order (objdump -d's order), the function that owns
+    it: an associative COMDAT section (an EH function's .text$x block) maps to the section it is associated with."""
+    d=Path(path).read_bytes()
+    nsec,=struct.unpack_from("<H",d,2); symoff,nsym=struct.unpack_from("<II",d,8); opt,=struct.unpack_from("<H",d,16)
+    strtab=symoff+nsym*18
+    def sname(raw):
+        if raw[:4]==b"\0\0\0\0":
+            o,=struct.unpack_from("<I",raw,4); return d[strtab+o:d.index(b"\0",strtab+o)].decode("latin1")
+        return raw.rstrip(b"\0").decode("latin1")
+    secs=[]
+    for i in range(nsec):
+        n=d[20+opt+40*i:20+opt+40*i+8].rstrip(b"\0").decode("latin1")
+        if n.startswith("/"): o=strtab+int(n[1:]); n=d[o:d.index(b"\0",o)].decode("latin1")
+        secs.append(n)
+    assoc={}; funcs={}; i=0
+    while i<nsym:
+        o=symoff+18*i; val,sn,typ,cls,naux=struct.unpack_from("<IhHBB",d,o+8); name=sname(d[o:o+8])
+        if cls==3 and naux and 0<sn<=nsec and val==0 and name==secs[sn-1]:
+            num,=struct.unpack_from("<H",d,o+18+12)
+            if d[o+18+14]==5: assoc[sn]=num
+        elif cls in (2,3) and 0<sn<=nsec and (typ>>4)==2 and val==0 and not name.startswith("$"):   # external or static function
+            funcs.setdefault(sn,name)
+        i+=1+naux
+    return [funcs.get(assoc.get(k,k)) for k,n in enumerate(secs,1) if re.match(r"^\.text(?:\$\w+)?$",n)]
+
+def obj_reloc_syms(path, sel):
+    """[(offset, symbol)] of the relocations of the sel-th .text section (obj_relocs' numbering)."""
+    hp=subprocess.run([OBJDUMP,"-h",str(path)],capture_output=True,text=True,check=True)
+    flags=[];hl=hp.stdout.splitlines()
+    for i,l in enumerate(hl):
+        if TEXTSEC_H.match(l): flags.append("RELOC" in (hl[i+1] if i+1<len(hl) else ""))
+    if sel>=len(flags) or not flags[sel]: return []
+    bi=sum(flags[:sel+1])-1
+    rp=subprocess.run([OBJDUMP,"-r",str(path)],capture_output=True,text=True,check=True)
+    blocks=[];intext=False
+    for l in rp.stdout.splitlines():
+        if l.startswith("RELOCATION RECORDS FOR ["):
+            intext=bool(TEXTSEC_R.match(l))
+            if intext: blocks.append([])
+            continue
+        if intext:
+            m=re.match(r"^([0-9a-fA-F]{8})\s+\S+\s+(\S+)",l.strip())
+            if m: blocks[-1].append((int(m.group(1),16),m.group(2)))
+    return blocks[bi] if bi<len(blocks) else []
 
 def obj_relocs(path, sel):
     hp=subprocess.run([OBJDUMP,"-h",str(path)],capture_output=True,text=True,check=True)
@@ -666,7 +739,8 @@ def main():
         # /EHsc for a funclet) and `funclet_offset` (this entry is an EH unwind funclet of the
         # TU's function: compare `len(retail)` bytes at that offset of the `$L` block).
         pre=list(c.get("flags") or [])
-        ext=funclet_extractor(int(c["funclet_offset"]), len(retail), retail) if c.get("funclet_offset") is not None else None
+        fparent=funclet_parent_leaf(src0) if c.get("funclet_offset") is not None else None
+        ext=funclet_extractor(int(c["funclet_offset"]), len(retail), retail, fparent) if c.get("funclet_offset") is not None else None
         # try base source/flags, then a pragma x extra-flag sweep (permuter integrated).
         src=src0; winflags=pre; st,_,_=parity_of(src, addr, leaf, retail, work, e, extra=pre, text_extractor=ext)
         # a strict-leaf miss (LANDVERIFY_STRICT_LEAF=1) is the source's naming, not its flags: no pragma / flag sweep
@@ -708,7 +782,7 @@ def main():
         # records them too; and a pair whose external, non-placeholder symbol the table binds at another target holds the row
         # (retail has no ICF: one of the two bindings is wrong; per-TU / internal / stand-in symbols are recorded and flagged).
         if st.startswith(("MATCH","RELOCATION")) and ext is not None:
-            try: relpairs=funclet_pairs(sobj, addr, retail, int(c["funclet_offset"]), built_final)
+            try: relpairs=funclet_pairs(sobj, addr, retail, int(c["funclet_offset"]), built_final, fparent)
             except Exception as ex: print(f"{addr:10} WARN RELOC_FUNCLET_PAIRS: {ex}"); relpairs=[]
         if st.startswith(("MATCH","RELOCATION")):
             sec_=[(p_[2],p_[3]) for p_ in relpairs if reloc_identity.second_target(ROOT,p_[2],p_[3],sobj)=="refuse"]

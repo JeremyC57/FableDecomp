@@ -1564,3 +1564,20 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   kits placed by elimination are not reverted; their ~_Rb_tree basis is reworded, and a same-tree-container hit gets a fix kit. (3) CX1_owned
   addresses inside B's band that CX1 has not in flight (0x00B95F60, 0x0098C2F0) may be carried by B. (4) Kits that edit widely included headers
   land last as one batch, followed by one census refresh; A-side kits stay ahead of B's.
+
+## 2026-12-20 advisor ruling: an EH funclet row is graded on its parent's own $L block (CX1_CODASALVT_1, 0x012151C0)
+- Case: a TU that also emits an inline EH-framed function, here the SDK's inline ~CSalContext beside ~CSalPlatform 0x00C3F380. Then two `$L` blocks reproduce the funclet's masked 8 bytes. `funclet_extractor` took the first in section order (~CSalContext's) and step 4 read ??1CCodaObjectBase where retail jumps to ~CSalContext.
+- Ruling: fix the tool (option a). Do not change the source away from the SDK's inline destructor (option b).
+- Rule (verify_and_land.funclet_extractor, `parent` argument):
+  - When several blocks match, the row's block is the one whose `.text$x` section is associated with the parent's own function.
+  - The parent comes from its address, through the `// Leaf:` line of the parent source that the row #includes (`funclet_parent_leaf`), not from the row's own label.
+  - If no block's owner equals the leaf, a block whose owner starts with the leaf counts (a head-only Leaf line).
+  - If no owner matches, the first block is kept only when every match has the same in-slice relocation symbols. Otherwise the row fails with FUNCLET_AMBIGUOUS.
+  - A single match, or a parent source with no Leaf line (about 422 of the 1,366 funclet rows), keeps the old first-match behaviour.
+  - funclet_pairs, the census drv.py and pk_all/audit_run.py pass the same parent, so gate, audit and census pick the same block.
+- Never a tie-break that consults the binding table: it would stop step 4 from ever failing on these rows.
+- Proof: all 944 funclet rows whose parent has a Leaf line were compiled at 1fe1e5c776 and their old and new picks compared.
+  - 888 are unchanged.
+  - 56 change. All 56 now sit at exactly the "funclet block offset" their own source states; the old pick did for 19.
+  - 0 are ambiguous.
+  - The byte grade is unchanged (all RELOCATION_MATCH). Only the slice's relocation pairs change, so the census re-reads those 56 rows.
