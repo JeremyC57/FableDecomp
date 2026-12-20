@@ -1,0 +1,3 @@
+address	source	move	note
+00a2bbb0	B_STDCOPY_1	-	dropped: header __copy<C3DMeshInfo*> RELOCATION_MATCH but emits the NEQ HEAD-debt pick-any ??4C3DMeshInfo@@QAEAAV0@ABV0@@Z (home 0x00A2B3C0)
+00bee7b0	B_STDCOPY_1	-	dropped: header __copy over pair<pair<long,long>,CEngineTextureDecal> RELOCATION_MATCH and IDENTICAL to caller 0x00BEF510, but landed 0x00BEF580 (_M_clear, local model) defines a DIFFERENT pick-any copy (gate 6b): port 0x00BEF580 first

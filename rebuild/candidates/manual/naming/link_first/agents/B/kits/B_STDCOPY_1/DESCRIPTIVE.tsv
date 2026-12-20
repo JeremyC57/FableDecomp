@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+add	00a45990	??$__copy@PBVC3DSkeletalBoneMorph@@PAV1@H@std@@YIPAVC3DSkeletalBoneMorph@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	one-source:caller-binding	STLport 4.6 _algobase.h random-access __copy<const C3DSkeletalBoneMorph*, C3DSkeletalBoneMorph*, int> (__fastcall), spelt as its caller vector<C3DSkeletalBoneMorph>::operator= 0x00A46790 binds it; the PDBs are Dinkumware
