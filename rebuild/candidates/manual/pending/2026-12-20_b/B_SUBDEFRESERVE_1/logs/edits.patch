@@ -1,0 +1,748 @@
+diff --git a/rebuild/include/stlport/fable_containers.h b/rebuild/include/stlport/fable_containers.h
+index b94564361c..b03099f137 100644
+--- a/rebuild/include/stlport/fable_containers.h
++++ b/rebuild/include/stlport/fable_containers.h
+@@ -1398,7 +1398,17 @@ public:
+     template<class _ForwardIterator> __declspec(noinline) void _M_range_insert(iterator position,_ForwardIterator first,_ForwardIterator last,const forward_iterator_tag&) {
+ #endif
+         if(first!=last) {
++#ifdef FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_POINTER_RANGE
++            // Add-only nested opt-in (row 0x009B5310, vector<pair<unsigned long, CDefClassBase::CSubDefInfo> >::_M_range_insert<pair*>,
++            // and its caller CArray<..>::DeallocateUnusedMemory 0x009B79B0): a pointer range, so STLport's distance() / advance()
++            // dispatch to the random-access forms, expanded inline (`sub ; imul 2AAAAAABh ; sar` at 0x009B5323, `lea ; shl 2 ; add` at
++            // 0x009B53DF), and copy(first, last, position) of a type without trivial assignment ends in the random-access __copy
++            // (0x009B1620, called at 0x009B53C2 / 0x009B5435 with the tag reference and the (int*)0 distance pushed). Pair with
++            // FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD + FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE + FABLE_RETAIL_STLP_COPY_NOINLINE.
++            size_type n=last-first;
++#else
+             size_type n=distance(first,last);
++#endif
+             if(size_type(this->_M_end_of_storage._M_data-this->_M_finish)>=n) {
+                 const size_type elemsAfter=this->_M_finish-position;
+                 iterator oldFinish=this->_M_finish;
+@@ -1406,15 +1416,27 @@ public:
+                     __uninitialized_copy(this->_M_finish-n,this->_M_finish,this->_M_finish,_IsPODType());
+                     this->_M_finish+=n;
+                     __copy_backward_ptrs(position,oldFinish-n,oldFinish,_IsPODType());
++#ifdef FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_POINTER_RANGE
++                    __copy(first,last,position,random_access_iterator_tag(),(ptrdiff_t*)0);
++#else
+                     __copy(first,last,position,input_iterator_tag(),(ptrdiff_t*)0);
++#endif
+                 } else {
+                     _ForwardIterator mid=first;
++#ifdef FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_POINTER_RANGE
++                    mid+=elemsAfter;
++#else
+                     advance(mid,elemsAfter);
++#endif
+                     __uninitialized_copy(mid,last,this->_M_finish,_IsPODType());
+                     this->_M_finish+=n-elemsAfter;
+                     __uninitialized_copy(position,oldFinish,this->_M_finish,_IsPODType());
+                     this->_M_finish+=elemsAfter;
++#ifdef FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_POINTER_RANGE
++                    __copy(first,mid,position,random_access_iterator_tag(),(ptrdiff_t*)0);
++#else
+                     __copy(first,mid,position,input_iterator_tag(),(ptrdiff_t*)0);
++#endif
+                 }
+             } else {
+                 const size_type oldSize=size();
+@@ -1468,6 +1490,16 @@ protected:
+ #endif
+ };
+ // _vector.c: the growth paths are out-of-class, non-inline template members.
++#if defined(FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_OUTOFLINE_BODY) && defined(FABLE_RETAIL_STLP_VECTOR_C) && defined(FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL) && !defined(FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22)
++// Add-only opt-in (row 0x009B79B0 CArray<pair<unsigned long, CDefClassBase::CSubDefInfo> >::DeallocateUnusedMemory): the STLport 4.6
++// _vector.h _M_allocate_and_copy body for the FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL declaration, defined out of class and not
++// inline, so the TU sees it but VC7.1 (/Ob1) keeps the call (reserve 0x009B4D80 calls _M_allocate_and_copy<const pair*> 0x009B2780).
++template<class _Tp,class _Alloc> template<class _ForwardIter> _Tp* vector<_Tp,_Alloc>::_M_allocate_and_copy(size_type n,_ForwardIter first,_ForwardIter last) {
++    _Tp* result=this->_M_end_of_storage.allocate(n);
++    __uninitialized_copy(first,last,result,_IsPODType());
++    return result;
++}
++#endif
+ #ifdef FABLE_RETAIL_STLP_VECTOR_C
+ // STLport 4.6 stl/_vector.c operator= (see the in-class note): grow (allocate-and-copy, clear, new storage), shrink (copy, destroy
+ // the tail) or extend (copy over size(), uninitialized-copy the rest), then _M_finish = _M_start + xlen.
+diff --git a/rebuild/src/compiled/00/9b/CArraySElement12_DeallocateMemory_009b5f30.cpp b/rebuild/src/compiled/00/9b/CArraySElement12_DeallocateMemory_009b5f30.cpp
+index e641ade416..42bad9b0b9 100644
+--- a/rebuild/src/compiled/00/9b/CArraySElement12_DeallocateMemory_009b5f30.cpp
++++ b/rebuild/src/compiled/00/9b/CArraySElement12_DeallocateMemory_009b5f30.cpp
+@@ -1,130 +1,35 @@
+-// CArray<SElement12>::DeallocateMemory() -- release the array's storage: when it holds any capacity, erase every element and swap the storage out into an empty array, whose destructor frees the block
+-// Leaf: ?DeallocateMemory@?$CArray@USElement12@@@@QAEXXZ
++// CArray<std::pair<unsigned long, CDefClassBase::CSubDefInfo> >::DeallocateMemory() -- release the array's storage: when it holds any capacity, erase every element and swap the storage out into an empty array, whose destructor frees the block
++// Leaf: ?DeallocateMemory@?$CArray@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009B5F30, length 90 bytes.
+-// Callees: the random-access __copy<SElement12*> 0x009B1620 (landed; __fastcall: first in ecx, last in edx, result + the
+-//          iterator category tag + the Distance* on the stack), free 0x00BFEA14.
+-// The manifest label (CArray<std::pair<unsigned_long,...>>) is propagated; the stride is 12 (the 0x2AAAAAAB reciprocal); the
+-// element type is not recoverable from the bytes (descriptive SElement12, trivially destructible: no destroy call).
+-// Shape: the STLport 4.6 form of the landed CArray<CCountedPointer<CParticleSimulation> >::DeallocateMemory 0x00B83D30
+-//   (FableWin.pdb name): `if (capacity() > 0) { clear(); CArray<T>().swap(*this); }` with clear() = erase(begin(), end()) =
+-//   `_M_finish = copy(end, end, begin)` (copy -> __copy_aux(__true_type) -> __copy_ptrs(__false_type) -> the out-of-line
+-//   random-access __copy, its tag a one-byte temporary homed in the `push ecx` frame word, the null Distance* the
+-//   `push 0`), the destroy of the trivially destructible tail folding away; the swap with the zeroed temporary detaches
+-//   the three pointers and the temporary's destructor frees the block (`if (_M_start) free`). The landed form spelled
+-//   the swap as an `Exchange(slot, 0)` helper.
+-//   Namespace `std` as the landed 0x00B83D30 model (owner decision on std vs std pending).
+-extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+-
+-struct __true_type { __true_type() {} };
+-struct __false_type { __false_type() {} };
+-
+-struct SElement12 {                                     // 12-byte element (type not recoverable)
+-    unsigned char _body[0xc];
+-};
+-
+-namespace std {
+-struct input_iterator_tag { input_iterator_tag() {} };
+-struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() {} };
+-struct bidirectional_iterator_tag : public forward_iterator_tag { bidirectional_iterator_tag() {} };
+-struct random_access_iterator_tag : public bidirectional_iterator_tag { random_access_iterator_tag() {} };
+-
+-template <class _RandomAccessIter, class _OutputIter, class _Distance>
+-_OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
+-                              const random_access_iterator_tag&, _Distance*);                    // 0x009B1620
+-template <class _InputIter, class _OutputIter>
+-inline _OutputIter __copy_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&)
++// Name: Ego_r.pdb 0x00B0D4A0 / FableWin.pdb 0x03068660 ?DeallocateMemory@?$CArray@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAEXXZ;
++//   its caller CArray<pair<unsigned long, CSubDefInfo> >::DeallocateUnusedMemory 0x009B79B0 (call 0x009B7A1B) is that array's
++//   (the old SElement12 element was descriptive: the 12-byte stride is the sub-def pair).
++// Callees: the random-access __copy<pair*, pair*, int> 0x009B1620 (__fastcall: first in ecx, last in edx, result + the iterator
++//          category tag + the Distance* on the stack), free 0x00BFEA14.
++// Shape: the landed CArray<CCharString>::DeallocateMemory 0x009D3FB0 on the shared headers:
++//   `if (capacity() > 0) { clear(); CArray<T> empty; swap(empty); }` with clear() = erase(begin(), end()) =
++//   `_M_finish = copy(end, end, begin)` (copy -> __copy_ptrs(__false_type) -> the out-of-line random-access __copy,
++//   FABLE_RETAIL_STLP_COPY_NOINLINE), the destroy of the trivially destructible tail folding away; the swap with the empty
++//   temporary detaches the three pointers and the temporary's destructor frees the block (`if (_M_start) free`).
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
++#define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_SWAP
++#define FABLE_RETAIL_STLP_COPY_NOINLINE
++#include "stlport/fable_containers.h"
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "engine/CArray.h"
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CDefClassBase.h"
++template<class T> void CArray<T>::DeallocateMemory()
+ {
+-    return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+-}
+-template <class _InputIter, class _OutputIter>
+-inline _OutputIter __copy_aux(_InputIter __first, _InputIter __last, _OutputIter __result, const __true_type&)
+-{
+-    return __copy_ptrs(__first, __last, __result, __false_type());
+-}
+-template <class _InputIter, class _OutputIter>
+-inline _OutputIter copy(_InputIter __first, _InputIter __last, _OutputIter __result)
+-{
+-    return __copy_aux(__first, __last, __result, __true_type());
+-}
+-
+-template <class _ForwardIterator>
+-inline void __destroy_aux(_ForwardIterator, _ForwardIterator, const __true_type&) {}
+-template <class _ForwardIterator>
+-inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+-{
+-    __destroy_aux(__first, __last, __true_type());
+-}
+-
+-template <class _Tp> class allocator {
+-public:
+-    allocator() {}
+-    void deallocate(_Tp* __p, unsigned int) { free(__p); }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) {}
+-};
+-
+-template <class _Tp> inline void swap(_Tp& __a, _Tp& __b)
+-{
+-    _Tp __tmp = __a;
+-    __a = __b;
+-    __b = __tmp;
+-}
+-
+-template <class _Tp, class _Alloc>
+-class _Vector_base {
+-public:
+-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) {}
+-    ~_Vector_base()
+-    {
+-        if (_M_start != 0)
+-            _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
++    if (this->capacity() > 0) {
++        this->clear();
++        CArray<T> empty;
++        this->swap(empty);
+     }
+-    _Tp* _M_start;                                      // +0x00
+-    _Tp* _M_finish;                                     // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;   // +0x08
+-};
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef _Tp* iterator;
+-    typedef _Alloc allocator_type;
+-    explicit vector(const allocator_type& __a = allocator_type()) : _Vector_base<_Tp, _Alloc>(__a) {}
+-    ~vector() { _Destroy(this->_M_start, this->_M_finish); }
+-    iterator begin() { return this->_M_start; }
+-    iterator end() { return this->_M_finish; }
+-    unsigned int capacity() const { return unsigned int(this->_M_end_of_storage._M_data - this->_M_start); }
+-    void swap(vector<_Tp, _Alloc>& __x)
+-    {
+-        std::swap(this->_M_start, __x._M_start);
+-        std::swap(this->_M_finish, __x._M_finish);
+-        std::swap(this->_M_end_of_storage, __x._M_end_of_storage);
+-    }
+-    iterator erase(iterator __first, iterator __last)
+-    {
+-        _Tp* __i = copy(__last, this->_M_finish, __first);
+-        _Destroy(__i, this->_M_finish);
+-        this->_M_finish = __i;
+-        return __first;
+-    }
+-    void clear() { erase(begin(), end()); }
+-};
+ }
+-
+-template <class T> class CArray : public std::vector<T> {
+-public:
+-    void DeallocateMemory()
+-    {
+-        if (this->capacity() > 0) {
+-            this->clear();
+-            CArray<T>().swap(*this);
+-        }
+-    }
+-};
+-
+-template class CArray<SElement12>;
++template void CArray<std::pair<unsigned long, CDefClassBase::CSubDefInfo> >::DeallocateMemory();
+diff --git a/rebuild/src/compiled/00/9b/CArray_DeallocateUnusedMemory_009b79b0.cpp b/rebuild/src/compiled/00/9b/CArray_DeallocateUnusedMemory_009b79b0.cpp
+index 64a8db7cab..db7253d4ec 100644
+--- a/rebuild/src/compiled/00/9b/CArray_DeallocateUnusedMemory_009b79b0.cpp
++++ b/rebuild/src/compiled/00/9b/CArray_DeallocateUnusedMemory_009b79b0.cpp
+@@ -1,124 +1,53 @@
+ // CArray::DeallocateUnusedMemory() -- shrink the array to fit: when it has spare capacity, copy the elements into an exactly reserved temporary, release the old storage and adopt the temporary's
+ // Leaf: ?DeallocateUnusedMemory@
+-// Grade: RELOCATION_MATCH (agent902) -- the agent422 recipe (0x00A74EA0): STLport vector base + `CArray<T> temp;
+-//   temp.reserve(size()); temp.insert(temp.begin(), begin(), end()); DeallocateMemory(); swap(temp);` with same-TU noinline
+-//   bodies for reserve, the forward _M_range_insert (tag never touched) and the out-of-line DeallocateMemory: VC7.1 then
+-//   treats the temporary as uncaptured and folds swap + ~_Vector_base into "load the old start, take the temporary's three
+-//   words, free the old start" (retail's order; the Exchange hand-over loaded the temporary's start first).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009B79B0, length 153 bytes (+ int3 padding); called by the landed CDefinitionManager::RemoveUnusedMemory 0x009AE5F0 on each instantiated def's
+-// sub-def table (its GetSubDefInfo slot 24); DeallocateMemory 0x009B5F30 is the landed CArray<SElement12> body.
+-// Callees: vector::reserve 0x009B4D80 (on the temporary), vector::_M_range_insert(pos, first, last, forward_iterator_tag)
+-// 0x009B5310, CArray::DeallocateMemory 0x009B5F30, free 0x00BFEA14.
+-class CDefClassBase { public: class CSubDefInfo { public: unsigned long a, b; }; };
+-namespace std { template <class _T1, class _T2> class pair { public: _T1 first; _T2 second; }; }
+-extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
+-inline void* operator new(unsigned int, void* p) { return p; }
+-
+-namespace std {
+-struct forward_iterator_tag { forward_iterator_tag() { } };
+-template <class _Tp> inline void swap(_Tp& __a, _Tp& __b) { _Tp __tmp = __a; __a = __b; __b = __tmp; }
+-
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-    allocator(const allocator<_Tp>&) { }
+-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-};
+-
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
+-    ~_Vector_base() { _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start); }
+-    _Tp* _M_start;                                          // +0x00
+-    _Tp* _M_finish;                                         // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage; // +0x08
+-};
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef unsigned int size_type;
+-    typedef _Tp* pointer;
+-    typedef _Tp* iterator;
+-    typedef const _Tp* const_iterator;
+-    typedef _Alloc allocator_type;
+-    explicit vector(const allocator_type& __a = allocator_type()) : _Vector_base<_Tp, _Alloc>(__a) { }
+-    iterator begin() { return this->_M_start; }
+-    iterator end() { return this->_M_finish; }
+-    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+-    size_type capacity() const { return size_type(this->_M_end_of_storage._M_data - this->_M_start); }
+-    void reserve(size_type __n);
+-    void _M_range_insert(iterator __pos, const_iterator __first, const_iterator __last, const forward_iterator_tag&);
+-    void insert(iterator __pos, const_iterator __first, const_iterator __last)
+-    {
+-        _M_range_insert(__pos, __first, __last, forward_iterator_tag());
+-    }
+-    void swap(vector<_Tp, _Alloc>& __x)
+-    {
+-        std::swap(this->_M_start, __x._M_start);
+-        std::swap(this->_M_finish, __x._M_finish);
+-        std::swap(this->_M_end_of_storage._M_data, __x._M_end_of_storage._M_data);
+-    }
+-};
+-
+-#pragma auto_inline(off)
+-// vector::reserve -- same-TU noinline body (STLport: allocate, copy, free the old block, adopt).
+-template <class _Tp, class _Alloc>
+-__declspec(noinline) void vector<_Tp, _Alloc>::reserve(size_type __n)
+-{
+-    if (capacity() < __n) {
+-        const size_type __old_size = size();
+-        pointer __tmp = this->_M_end_of_storage.allocate(__n);
+-        for (pointer __s = this->_M_start, __d = __tmp; __s != this->_M_finish; ++__s, ++__d)
+-            new (__d) _Tp(*__s);
+-        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+-        this->_M_start = __tmp;
+-        this->_M_finish = __tmp + __old_size;
+-        this->_M_end_of_storage._M_data = __tmp + __n;
+-    }
+-}
+-// vector::_M_range_insert(pos, first, last, forward_iterator_tag) -- same-TU noinline stand-in (append into the reserved
+-// room; never touches the tag).
+-template <class _Tp, class _Alloc>
+-__declspec(noinline) void vector<_Tp, _Alloc>::_M_range_insert(iterator __pos, const_iterator __first, const_iterator __last, const forward_iterator_tag&)
+-{
+-    for (; __first != __last; ++__first, ++this->_M_finish)
+-        new (this->_M_finish) _Tp(*__first);
+-}
+-#pragma auto_inline(on)
+-}
+-
+-template <class T> class CArray : public std::vector<T> {
+-public:
+-    void DeallocateMemory();
+-    void DeallocateUnusedMemory();
+-};
++// sub-def table (its GetSubDefInfo slot 24). Name: Ego_r.pdb 0x00B0D700 / FableWin.pdb 0x03064190
++//   ?DeallocateUnusedMemory@?$CArray@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAEXXZ (STLport's pair is a struct).
++// Callees: vector::reserve 0x009B4D80 (on the temporary), vector::_M_range_insert<pair*>(pos, first, last, forward_iterator_tag)
++// 0x009B5310 (non-const begin()/end()), CArray::DeallocateMemory 0x009B5F30, free 0x00BFEA14.
++// Shape: the agent422 recipe (0x00A74EA0) on the shared headers: `CArray<T> temp; temp.reserve(size());
++//   temp.insert(temp.begin(), begin(), end()); DeallocateMemory(); swap(temp);` with reserve, _M_allocate_and_copy and the
++//   forward _M_range_insert visible but out of line (fable_containers.h opt-ins) and the out-of-line DeallocateMemory a same-TU
++//   noinline body: VC7.1 then treats the temporary as uncaptured and folds swap + ~_Vector_base into "load the old start, take the
++//   temporary's three words, free the old start" (retail's order). The emitted reserve / _M_allocate_and_copy / _M_range_insert /
++//   __copy / __copy_backward / DeallocateMemory copies equal retail's 0x009B4D80 / 0x009B2780 / 0x009B5310 / 0x009B1620 / 0x009B18E0 /
++//   0x009B5F30.
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
++#define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_SWAP
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_OUTOFLINE_BODY
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE_CONST_SOURCE_PASS33
++#define FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT
++#define FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_POINTER_RANGE
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_RETAIL_STLP_COPY_NOINLINE
++#include "stlport/fable_containers.h"
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "engine/CArray.h"
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CDefClassBase.h"
+ 
+ #pragma auto_inline(off)
+-// CArray::DeallocateMemory -- out of line in retail; same-TU noinline body (empty the array and free its block).
+-template <class T> __declspec(noinline) void CArray<T>::DeallocateMemory()
++// CArray::DeallocateMemory -- out of line in retail (0x009B5F30); same-TU noinline body (the landed 0x009D3FB0 form).
++template<class T> __declspec(noinline) void CArray<T>::DeallocateMemory()
+ {
+     if (this->capacity() > 0) {
+-        this->_M_finish = this->_M_start;
+-        T* p = this->_M_start;
+-        this->_M_start = 0;
+-        this->_M_finish = 0;
+-        this->_M_end_of_storage._M_data = 0;
+-        if (p)
+-            free(p);
++        this->clear();
++        CArray<T> empty;
++        this->swap(empty);
+     }
+ }
+ #pragma auto_inline(on)
+-
+-template <class T> void CArray<T>::DeallocateUnusedMemory()
++template<class T> void CArray<T>::DeallocateUnusedMemory()
+ {
+     if (this->capacity() > this->size()) {
+         CArray<T> temp;
+@@ -128,4 +57,4 @@ template <class T> void CArray<T>::DeallocateUnusedMemory()
+         this->swap(temp);
+     }
+ }
+-template class CArray<std::pair<unsigned long, CDefClassBase::CSubDefInfo> >;
+\ No newline at end of file
++template void CArray<std::pair<unsigned long, CDefClassBase::CSubDefInfo> >::DeallocateUnusedMemory();
+diff --git a/rebuild/src/compiled/00/9b/global_CopyBackwardSElement12009b18e0_009b18e0.cpp b/rebuild/src/compiled/00/9b/global_CopyBackwardSElement12009b18e0_009b18e0.cpp
+index bb30708170..bbceae2b85 100644
+--- a/rebuild/src/compiled/00/9b/global_CopyBackwardSElement12009b18e0_009b18e0.cpp
++++ b/rebuild/src/compiled/00/9b/global_CopyBackwardSElement12009b18e0_009b18e0.cpp
+@@ -1,23 +1,21 @@
+-// SGI __copy_backward<SElement12*> (12-byte elements) -- counted backward copy, returns the moved-back result
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009B18E0, oracle length 76 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,edx ; sub edx,ecx ; (divide by 12) ; test eax,eax ; jle Z ; push ebx ; mov ecx,eax ; mov eax,[result] ; push edi ; L: sub esi,0xc ; sub eax,0xc ; dec ecx ; (block copy of 12 bytes from [esi] to [eax]) ; jne L ; pop edi ; pop ebx ; pop esi ; ret 0Ch ; Z: mov eax,[result] ; pop esi ; ret 0Ch
+-// SGI-STL `__copy_backward(first, last, result, random_access_iterator_tag, Distance*)` for
+-// 12-byte elements: `for (n = last - first; n > 0; --n) *--result = *--last;` and the moved-back
+-// result is returned. /Gr TU (__fastcall: first in ecx, last in edx, result + two tags on the
+-// stack, `ret 0Ch`). The POD copy is a block move through pointer registers. The manifest
+-// label (`_Move_backward` / `_Copy_backward`) is propagated from Dinkumware. One of 9 bodies.
+-struct SElement12 {
+-    unsigned char _body[0xc];
+-};
+-
+-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
+-
+-SElement12* __fastcall CopyBackward_SElement12_009b18e0(SElement12* first, SElement12* last, SElement12* result, SRandomAccessIteratorTag category, long* distance)
+-{
+-    for (long n = last - first; n > 0; --n)
+-        *--result = *--last;
+-    return result;
+-}
+\ No newline at end of file
++// std::__copy_backward<pair<unsigned long, CDefClassBase::CSubDefInfo>*, pair<...>*, int>(first, last, result, const random_access_iterator_tag&, int*) -- STLport counted backward copy of 12-byte sub-def pairs, returns the moved-back result
++// Leaf: ??$__copy_backward@
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009B18E0, oracle length 76 bytes, /Gr `__fastcall` (first in ecx, last in edx, result + the
++//   tag reference + the (int*)0 distance on the stack, `ret 0Ch`).
++// Identity: called by vector<pair<unsigned long, CDefClassBase::CSubDefInfo> >::_M_range_insert<pair*> 0x009B5310 (the in-place tail
++//   shift, 0x009B53AD) and by the sub-def map sort's insertion sort 0x009B5670 / heap adjust 0x009B2F30 (pair<unsigned long, CSubDefInfo>
++//   under CKeyPairCompareLess); /OPT:NOICF keeps one function per instance, so this is the pair<.., CSubDefInfo> instance (the old
++//   SElement12 element was descriptive). STLport 4.6 _algobase.h names it __copy_backward (random-access overload).
++// Body: `for (_Distance n = last - first; n > 0; --n) *--result = *--last; return result;` (stlport/fable_containers.h,
++//   FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD + FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE).
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#include "stlport/fable_containers.h"
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CDefClassBase.h"
++typedef std::pair<unsigned long, CDefClassBase::CSubDefInfo> TSubDefPair;
++template TSubDefPair* __fastcall std::__copy_backward<TSubDefPair*, TSubDefPair*, int>(TSubDefPair*, TSubDefPair*, TSubDefPair*, const std::random_access_iterator_tag&, int*);
+diff --git a/rebuild/src/compiled/00/9b/global_CopySElement12009b1620_009b1620.cpp b/rebuild/src/compiled/00/9b/global_CopySElement12009b1620_009b1620.cpp
+index 21934c4947..0e02059154 100644
+--- a/rebuild/src/compiled/00/9b/global_CopySElement12009b1620_009b1620.cpp
++++ b/rebuild/src/compiled/00/9b/global_CopySElement12009b1620_009b1620.cpp
+@@ -1,29 +1,21 @@
+-// SGI __copy<SElement12*> (random-access, 12-byte POD elements) -- counted forward copy, returns the advanced result
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009B1620, oracle length 74 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  sub edx,ecx ; (divide by 12) ; test eax,eax ; jle Z ; push ebx ; push esi ; mov edx,eax ; mov eax,[result] ; push edi ; L: (copy 12 bytes from [ecx] to [eax]) ; add ecx,0xc ; add eax,0xc ; dec edx ; jne L ; pop edi ; pop esi ; pop ebx ; ret 0Ch ; Z: mov eax,[result] ; ret 0Ch
+-// SGI-STL `__copy(first, last, result, random_access_iterator_tag, Distance*)` for 12-byte
+-// trivially-copyable elements: the signed element count is computed once (the compiler's
+-// reciprocal multiply for the division by 12), the loop copies one element per iteration
+-// (`*result = *first; ++first; ++result;`) and the advanced result is returned (the untouched
+-// result for an empty range). The TU is compiled with /Gr (all free functions __fastcall):
+-// first in ecx, last in edx, result + the two tag arguments on the stack (`ret 0Ch`). The
+-// manifest label (`_Copy_impl<...>`) is propagated from Dinkumware; the body is SGI's.
+-// One of 14 bodies of this shape.
+-struct SElement12 {
+-    unsigned char _body[0xc];
+-};
+-
+-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
+-
+-SElement12* __fastcall Copy_SElement12_009b1620(SElement12* first, SElement12* last, SElement12* result, SRandomAccessIteratorTag category, long* distance)
+-{
+-    for (long n = last - first; n > 0; --n) {
+-        *result = *first;
+-        ++first;
+-        ++result;
+-    }
+-    return result;
+-}
+\ No newline at end of file
++// std::__copy<pair<unsigned long, CDefClassBase::CSubDefInfo>*, pair<...>*, int>(first, last, result, const random_access_iterator_tag&, int*) -- STLport counted forward copy of 12-byte sub-def pairs, returns the advanced result
++// Leaf: ??$__copy@
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009B1620, oracle length 74 bytes, /Gr `__fastcall` (first in ecx, last in edx, result + the
++//   tag reference + the (int*)0 distance on the stack, `ret 0Ch`).
++// Identity: called by vector<pair<unsigned long, CDefClassBase::CSubDefInfo> >::_M_range_insert<pair*> 0x009B5310 (copy(first, last,
++//   position) at 0x009B53C2 / 0x009B5435) and by CArray<pair<unsigned long, CSubDefInfo> >::DeallocateMemory 0x009B5F30 (Ego_r.pdb
++//   0x00B0D4A0 / FableWin.pdb 0x03068660; its clear() = erase(begin(), end()) at 0x009B5F5B), and by the sub-def map's other erase
++//   sites (RemoveSubDef 0x009B0170, 0x009B01D1); /OPT:NOICF keeps one function per instance, so this is the pair<.., CSubDefInfo>
++//   instance (the old SElement12 element was descriptive). STLport 4.6 _algobase.h names it __copy (random-access overload).
++// Body: `for (_Distance n = last - first; n > 0; --n) { *result = *first; ++first; ++result; } return result;` -- the signed count
++//   by the 0x2AAAAAAB reciprocal, the 12-byte assignment as a block move (stlport/fable_containers.h, FABLE_RETAIL_STLP_COPY_NOINLINE).
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_COPY_NOINLINE
++#include "stlport/fable_containers.h"
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CDefClassBase.h"
++typedef std::pair<unsigned long, CDefClassBase::CSubDefInfo> TSubDefPair;
++template TSubDefPair* __fastcall std::__copy<TSubDefPair*, TSubDefPair*, int>(TSubDefPair*, TSubDefPair*, TSubDefPair*, const std::random_access_iterator_tag&, int*);
+diff --git a/rebuild/src/compiled/00/9b/stdvector_Mrangeinsert_009b5310.cpp b/rebuild/src/compiled/00/9b/stdvector_Mrangeinsert_009b5310.cpp
+index 7308ad73b8..4477ba8864 100644
+--- a/rebuild/src/compiled/00/9b/stdvector_Mrangeinsert_009b5310.cpp
++++ b/rebuild/src/compiled/00/9b/stdvector_Mrangeinsert_009b5310.cpp
+@@ -1,198 +1,32 @@
+-// std::vector::_M_range_insert(pair* pos, const pair* first, const pair* last, const forward_iterator_tag&) -- (vector<pair<unsigned long, CDefClassBase::CSubDefInfo> >) STLport vector insert(pos, first, last) of 12-byte pairs: shift the tail in place when capacity allows, else reallocate to size + max(size, n) and copy prefix, range and suffix
++// std::vector::_M_range_insert(pair* pos, pair* first, pair* last, const forward_iterator_tag&) -- (vector<pair<unsigned long, CDefClassBase::CSubDefInfo> >) STLport vector insert(pos, first, last) of 12-byte pairs: shift the tail in place when capacity allows, else reallocate to size + max(size, n) and copy prefix, range and suffix
+ // Leaf: ??$_M_range_insert@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009B5310, 464 bytes, thiscall `ret 10h` (pos, first, last, the tag reference).
+-//   Callers: the inline insert(pos, first, last) wrapper 0x009B6818 (jmp), CArray<pair<unsigned long, CSubDefInfo> >::
+-//   DeallocateUnusedMemory 0x009B79B0 (landed; it names this callee) and 0x009B72C4. The catalog label
+-//   "Vector_InsertRange_12byte" is descriptive.
+-// Callees: __uninitialized_copy(first, last, result, const __false_type&) @ 0x009B2550 (`__fastcall`, `ret 8`; the
+-//   pair copy constructor inside), __copy_backward(.., const random_access_iterator_tag&, int*) @ 0x009B18E0,
+-//   __copy(.., const random_access_iterator_tag&, int*) @ 0x009B1620, malloc @ 0x00BFEA0E, free @ 0x00BFEA14.
++//   Callers: 0x009B6818 (jmp), CArray<pair<unsigned long, CSubDefInfo> >::DeallocateUnusedMemory 0x009B79B0 (landed; it inserts
++//   its own non-const begin()/end()) and 0x009B72C4. The catalog label "Vector_InsertRange_12byte" is descriptive.
++// Callees: __uninitialized_copy<pair*, pair*>(first, last, result, const __false_type&) @ 0x009B2550 (`__fastcall`, `ret 8`),
++//   __copy_backward<pair*, pair*, int> @ 0x009B18E0, __copy<pair*, pair*, int> @ 0x009B1620, malloc @ 0x00BFEA0E, free @ 0x00BFEA14.
++// Iterator: pair* (STLport iterator), not const pair*: all six __uninitialized_copy calls (the in-place moves of pair* ranges and
++//   the copies of [first, last)) go to the one <pair*, pair*> instance 0x009B2550, and copy(first, last, position) goes to the same
++//   __copy 0x009B1620 that DeallocateMemory's erase uses; under /OPT:NOICF a const pair* range would be separate instances.
+ // Layout: the element is STLport `pair<unsigned long, CDefClassBase::CSubDefInfo>` (12 bytes: `0x2AAAAAAB ; sar 1`,
+-//   `lea [n+n*2] ; shl 2`); pair has a user copy constructor and a trivial destructor, so the type traits are
+-//   __false_type but _Destroy's loop is empty and vanishes (no __destroy_aux call, unlike the CMapInfo sibling 0x00519CD0).
+-// Shape: STLport 4.6 member-template `_M_range_insert(pos, first, last, const forward_iterator_tag&)` verbatim (the
+-//   landed CMapInfo instantiation's model). Every out-of-line helper is a same-TU noinline body under `auto_inline(off)`
+-//   that never touches its tag, so VC7.1 homes every tag temporary on the (still live) `first` argument slot, as retail does.
+-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);            // 0x00BFEA14
+-
+-inline void* operator new(unsigned int, void* p) { return p; }
+-
+-class CDefClassBase {
+-public:
+-    class CSubDefInfo {                               // 8 bytes (opaque members)
+-    public:
+-        unsigned long Index;                          // +0x00
+-        unsigned long Count;                          // +0x04
+-    };
+-};
+-
+-namespace std {
+-struct __false_type { __false_type() { } };
+-struct input_iterator_tag { input_iterator_tag() { } };
+-struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() { } };
+-struct bidirectional_iterator_tag : public forward_iterator_tag { bidirectional_iterator_tag() { } };
+-struct random_access_iterator_tag : public bidirectional_iterator_tag { random_access_iterator_tag() { } };
+-
+-template <class _T1, class _T2> struct pair {
+-    _T1 first;
+-    _T2 second;
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+-    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
+-};
+-
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-    allocator(const allocator&) { }
+-    _Tp* allocate(unsigned int __n, const void* = 0) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p) free(__p); }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-};
+-
+-template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+-
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-
+-#pragma auto_inline(off)
+-template <class _InputIter, class _ForwardIter>
+-__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last,
+-                                                                  _ForwardIter __result, const __false_type&)
+-{                                                                                 // 0x009B2550
+-    _ForwardIter __cur = __result;
+-    for ( ; __first != __last; ++__first, ++__cur)
+-        _Construct(&*__cur, *__first);
+-    return __cur;
+-}
+-
+-template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
+-__declspec(noinline) _BidirectionalIter __fastcall __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last,
+-                                                                   _BidirectionalIter __result,
+-                                                                   const random_access_iterator_tag&, _Distance*)
+-{                                                                                 // 0x009B18E0
+-    for (_Distance __n = __last - __first; __n > 0; --__n)
+-        *--__result = *--__last;
+-    return __result;
+-}
+-
+-template <class _RandomAccessIter, class _OutputIter, class _Distance>
+-__declspec(noinline) _OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last,
+-                                                   _OutputIter __result, const random_access_iterator_tag&, _Distance*)
+-{                                                                                 // 0x009B1620
+-    for (_Distance __n = __last - __first; __n > 0; --__n) {
+-        *__result = *__first;
+-        ++__first;
+-        ++__result;
+-    }
+-    return __result;
+-}
+-#pragma auto_inline(on)
+-
+-template <class _ForwardIterator>
+-inline void __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
+-{
+-    for ( ; __first != __last; ++__first)
+-        _Destroy(&*__first);
+-}
+-
+-template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+-{
+-    __destroy_aux(__first, __last, __false_type());
+-}
+-
+-template <class _BidirectionalIter1, class _BidirectionalIter2>
+-inline _BidirectionalIter2 __copy_backward_ptrs(_BidirectionalIter1 __first, _BidirectionalIter1 __last,
+-                                                _BidirectionalIter2 __result, const __false_type&)
+-{
+-    return __copy_backward(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+-}
+-
+-template <class _InputIter, class _OutputIter>
+-inline _OutputIter copy(_InputIter __first, _InputIter __last, _OutputIter __result)
+-{
+-    return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+-}
+-
+-template <class _RandomAccessIterator, class _Distance>
+-inline void distance(const _RandomAccessIterator& __first, const _RandomAccessIterator& __last, _Distance& __n)
+-{
+-    __n += __last - __first;
+-}
+-
+-template <class _RandomAccessIterator, class _Distance>
+-inline void advance(_RandomAccessIterator& __i, _Distance __n)
+-{
+-    __i += __n;
+-}
+-
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Tp* _M_start;                                          // +0x00
+-    _Tp* _M_finish;                                         // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage; // +0x08
+-};
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class vector : protected _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef unsigned int size_type;
+-    typedef _Tp* pointer;
+-    typedef _Tp* iterator;
+-    typedef __false_type _IsPODType;
+-    typedef __false_type _TrivialAss;
+-    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+-
+-    template <class _ForwardIterator>
+-    void _M_range_insert(iterator __position, _ForwardIterator __first, _ForwardIterator __last,
+-                         const forward_iterator_tag&)
+-    {
+-        if (__first != __last) {
+-            size_type __n = 0;
+-            distance(__first, __last, __n);
+-
+-            if (size_type(this->_M_end_of_storage._M_data - this->_M_finish) >= __n) {
+-                const size_type __elems_after = this->_M_finish - __position;
+-                pointer __old_finish = this->_M_finish;
+-                if (__elems_after > __n) {
+-                    __uninitialized_copy(this->_M_finish - __n, this->_M_finish, this->_M_finish, _IsPODType());
+-                    this->_M_finish += __n;
+-                    __copy_backward_ptrs(__position, __old_finish - __n, __old_finish, _TrivialAss());
+-                    copy(__first, __last, __position);
+-                } else {
+-                    _ForwardIterator __mid = __first;
+-                    advance(__mid, __elems_after);
+-                    __uninitialized_copy(__mid, __last, this->_M_finish, _IsPODType());
+-                    this->_M_finish += __n - __elems_after;
+-                    __uninitialized_copy(__position, __old_finish, this->_M_finish, _IsPODType());
+-                    this->_M_finish += __elems_after;
+-                    copy(__first, __mid, __position);
+-                }
+-            } else {
+-                const size_type __old_size = size();
+-                const size_type __len = __old_size + (max)(__old_size, __n);
+-                pointer __new_start = this->_M_end_of_storage.allocate(__len);
+-                pointer __new_finish = __new_start;
+-                __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, _IsPODType());
+-                __new_finish = __uninitialized_copy(__first, __last, __new_finish, _IsPODType());
+-                __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, _IsPODType());
+-                _Destroy(this->_M_start, this->_M_finish);
+-                this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+-                this->_M_start = __new_start;
+-                this->_M_finish = __new_finish;
+-                this->_M_end_of_storage._M_data = __new_start + __len;
+-            }
+-        }
+-    }
+-};
+-
+-typedef pair<unsigned long, CDefClassBase::CSubDefInfo> _SubDefPair;
+-template void vector<_SubDefPair>::_M_range_insert<const _SubDefPair*>(_SubDefPair*, const _SubDefPair*, const _SubDefPair*,
+-                                                                       const forward_iterator_tag&);
+-}
+\ No newline at end of file
++//   `lea [n+n*2] ; shl 2`); pair has a user copy constructor and a trivial destructor (no __destroy_aux call).
++// Shape: STLport 4.6 member-template `_M_range_insert(pos, first, last, const forward_iterator_tag&)` from stlport/fable_containers.h
++//   (FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT + _POINTER_RANGE: the random-access distance / advance inline, copy ending in the
++//   random-access __copy), with the copy, copy_backward and uninitialized-copy helpers kept out of line as __fastcall COMDATs; the
++//   explicit instantiation is the pick-any copy the caller 0x009B79B0 also emits (the define set of that row).
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT
++#define FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_POINTER_RANGE
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_RETAIL_STLP_COPY_NOINLINE
++#include "stlport/fable_containers.h"
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CDefClassBase.h"
++typedef std::pair<unsigned long, CDefClassBase::CSubDefInfo> TSubDefPair;
++template void std::vector<TSubDefPair>::_M_range_insert<TSubDefPair*>(TSubDefPair*, TSubDefPair*, TSubDefPair*, const std::forward_iterator_tag&);
