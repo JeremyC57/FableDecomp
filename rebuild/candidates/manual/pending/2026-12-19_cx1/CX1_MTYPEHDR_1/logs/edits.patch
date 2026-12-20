@@ -1,0 +1,44 @@
+diff --git a/rebuild/include/engine/CDynamicOutputPin.h b/rebuild/include/engine/CDynamicOutputPin.h
+index 6cacb5883d..d8506edf0a 100644
+--- a/rebuild/include/engine/CDynamicOutputPin.h
++++ b/rebuild/include/engine/CDynamicOutputPin.h
+@@ -25,6 +25,12 @@ public:
+     virtual long StartUsingOutputPin();
+     virtual void StopUsingOutputPin();
+     virtual bool StreamingThreadUsingOutputPin();
++#ifdef FABLE_RETAIL_CDYNAMICOUTPUTPIN_CHANGEOUTPUTFORMAT
++    // Retail opt-in (CX1_MTYPE_1, row 0x00CAC4A0): amfilter.h's format-change members (strmbase vendor-proof
++    // ?ChangeOutputFormat@CDynamicOutputPin@@QAEJPBU_AMMediaType@@_J1N@Z 0x00CAC4A0, ?ChangeMediaType@CDynamicOutputPin@@QAEJPBVCMediaType@@@Z 0x00CAB990).
++    long ChangeOutputFormat(const _AMMediaType*,REFERENCE_TIME,REFERENCE_TIME,double);
++    long ChangeMediaType(const CMediaType*);
++#endif
+ protected:
+     enum BLOCK_STATE { NOT_BLOCKED,PENDING,BLOCKED };
+     CCritSec m_BlockStateLock;
+@@ -39,6 +45,6 @@ protected:
+ };
+ // Layout: SDK amfilter.h and CAB770; flow interface+a0, lock+a4, events+bc/c0,
+ // state+c4, thread+c8, users+cc, stop+d0, graph+d4, allocator flag+d8.
+-FABLE_STATIC_ASSERT(sizeof(CDynamicOutputPin)==0xe0);
++FABLE_STATIC_ASSERT_AT(42,sizeof(CDynamicOutputPin)==0xe0);
+ #endif
+ #endif
+diff --git a/rebuild/include/engine/CMediaType.h b/rebuild/include/engine/CMediaType.h
+index 4447604048..6acad438ed 100644
+--- a/rebuild/include/engine/CMediaType.h
++++ b/rebuild/include/engine/CMediaType.h
+@@ -23,7 +23,13 @@ public:
+     CMediaType(const GUID*);
+     CMediaType& operator=(const CMediaType&);
+     CMediaType& operator=(const _AMMediaType&);
++#ifdef FABLE_RETAIL_CMEDIATYPE_SET
++    // Retail opt-in (CX1_MTYPE_1, row 0x00CB2020): mtype.h's two Set overloads (strmbase vendor-proof ?Set@CMediaType@@QAEJABU_AMMediaType@@@Z
++    // 0x00CB1E50; ?Set@CMediaType@@QAEJABV1@@Z 0x00CB2020, the spelling CBasePin::SetMediaType 0x00CA80A0 calls).
++    long Set(const CMediaType&);
++    long Set(const _AMMediaType&);
++#endif
+ };
+-FABLE_STATIC_ASSERT(sizeof(CMediaType)==0x48);
++FABLE_STATIC_ASSERT_AT(27,sizeof(CMediaType)==0x48);
+ #endif
+ #endif
