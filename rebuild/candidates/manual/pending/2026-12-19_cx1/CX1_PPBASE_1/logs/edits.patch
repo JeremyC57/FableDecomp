@@ -1,0 +1,53 @@
+diff --git a/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveBase.h b/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveBase.h
+index a9f1028f1a..70d914689d 100644
+--- a/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveBase.h
++++ b/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveBase.h
+@@ -24,4 +24,11 @@ public:
+  NHitLocations::CPhysicalPrimitiveBase & operator=(const NHitLocations::CPhysicalPrimitiveBase & p0);
+ };}
+ FABLE_STATIC_ASSERT(sizeof(NHitLocations::CPhysicalPrimitiveBase)==4);
++#ifdef FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++// Opt-in (CX1 CX1_PPBASE_1, 2026-12-20, row 0x0067F560): the empty virtual destructor defined inline, as retail's header most likely did: retail's
++// deleting destructors 0x0067F570 (this class) and 0x0067F770 (CPhysicalPrimitiveCylinder) expand it (the vftable store) instead of calling
++// 0x0067F560, and the landed 0x0067FDD0 already emits it as a pick-any copy. 0x0067F560 is that pick-any COMDAT (FableWin.pdb
++// ??1CPhysicalPrimitiveBase@NHitLocations@@UAE@XZ). Off by default; placed after the class so no default-path line moves; no layout change.
++inline NHitLocations::CPhysicalPrimitiveBase::~CPhysicalPrimitiveBase() {}
++#endif
+ #endif
+diff --git a/rebuild/src/compiled/00/67/gapscan_sub0067f560_0067f560.cpp b/rebuild/src/compiled/00/67/gapscan_sub0067f560_0067f560.cpp
+index 1f24122044..66bd1e78cf 100644
+--- a/rebuild/src/compiled/00/67/gapscan_sub0067f560_0067f560.cpp
++++ b/rebuild/src/compiled/00/67/gapscan_sub0067f560_0067f560.cpp
+@@ -1,8 +1,23 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// NHitLocations::CPhysicalPrimitiveBase::~CPhysicalPrimitiveBase() -- the abstract hit-location primitive base's empty virtual destructor:
++//   only the class's own vftable store remains (`mov dword ptr [ecx],125B97Ch ; ret`)
++// Leaf: ??1CPhysicalPrimitiveBase@NHitLocations@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067F560, 7 bytes. No code or data reference reaches it in Fable.exe: the class's deleting
++//   destructor 0x0067F570 (slot 0 of the vftable) and CPhysicalPrimitiveCylinder's 0x0067F770 expand the destructor themselves.
++// Names (CX1 CX1_PPBASE_1, link-first group 1): FableWin.pdb ??1CPhysicalPrimitiveBase@NHitLocations@@UAE@XZ (one PDB);
++//   the stored vftable 0x0125B97C is CPhysicalPrimitiveBase's own (RTTI .?AVCPhysicalPrimitiveBase@NHitLocations@@). Was the gap-scan stand-in
++//   T::~T (`??1T@@QAE@XZ`, the shared 175-home spelling) on a local one-method class.
++// Model: the shared engine/NHitLocations_CPhysicalPrimitiveBase.h with its FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR opt-in:
++//   the empty destructor is inline, as retail's expansions say, so this row is a pick-any home of the COMDAT (rule 3); the landed 0x0067FDD0
++//   emits the same COMDAT, comdat_cmp IDENTICAL (selection 2, bytes, relocation names). The object also emits the class's vftable and
++//   deleting destructor COMDATs.
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#include "engine/NHitLocations_CPhysicalPrimitiveBase.h"
++
++namespace {
++// Emission harness (not a retail function): a qualified call makes VC7.1 emit the inline destructor's COMDAT (a destructor's
++// address cannot be taken), as the DEFDTOR rows do.
++void DestroyCPhysicalPrimitiveBase(NHitLocations::CPhysicalPrimitiveBase* p)
++{
++    p->NHitLocations::CPhysicalPrimitiveBase::~CPhysicalPrimitiveBase();
++}
++}

@@ -1,0 +1,11 @@
+address	leaf
+004b0f10	?PrepareQuestsWhenFinalQuestIsActivated@CQuestManager@@QAEXABVCCharString@@@Z
+004b2fe0	?OnQuestStartScreenDisplayed@CQuestManager@@QAE_NABVCCharString@@@Z
+004b3060	?ActivateDayQuest@CQuestManager@@QAEXXZ
+004b3260	?DeactivateDayQuest@CQuestManager@@QAEXXZ
+004b33e0	?ActivateNightQuest@CQuestManager@@QAEXXZ
+004b35e0	?DeactivateNightQuest@CQuestManager@@QAEXXZ
+004b91f0	??$__find_if@U?$_List_iterator@VCCharString@@U?$_Nonconst_traits@VCCharString@@@std@@@std@@UCStringIs@@@std@@YI?AU?$_List_iterator@VCCharString@@U?$_Nonconst_traits@VCCharString@@@std@@@0@U10@0UCStringIs@@ABUinput_iterator_tag@0@@Z
+006b9460	?IsAlliedWithFaction@CFaction@@QBE_NABV1@@Z
+00702b10	?vfunc_6@CTCDayOrNightOnlySupport@@QAEXXZ
+00a26530	?FindLipSyncAnimation@CMeshDataBank@@QBEKABVCCharString@@0@Z

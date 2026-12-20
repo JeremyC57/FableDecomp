@@ -303,3 +303,171 @@ Next steps, in order:
    -> holds tagged `awaiting rule-3 pilot decision (gthin)` with a one-line reason unless the class vftable can be emitted; kitwork/dtor_survey.tsv
    (141 dtor rows, mostly placeholder base vtables) likewise. Named candidates: 00c14770 CTCBaseShell, 00c10730/60/70/a0/d0 (CItemVisitor family),
    0067f560 CPhysicalPrimitiveBase, 00a2b6d0 ??_GCMeshData@C3DMeshInfo.
+
+## CX1d (Opus, fourth producer) took over 2026-12-19 21:2x (new container; no CX1c process; census final_refresh17 running)
+Setup: $S/p9_cx1 restored from agent_tools/CX1 (tools/, hdr/, env.sh) and wip/2026-12-19/CX1 (kits/, kitwork/); state files from state/CX1.
+- env.sh: `export S=...` added as line 1 (p9_cx1.env now says `S=$S`); /home/user/FableDecomp literals in resid_miss.py, kitwork/pk2/{gen,mkpk}.py point at $S/wt_cx1.
+- The hand-back lost every kit's META.json, HDRS.txt, *.in (HAND.in, OWNERS_ADD.in, NEW_ROWS.in, BOUNDS.in, LABELS.in, SELF_NEW.in, ORACLE_EDITS.in)
+  and logs/. Recovered: HAND.in = HAND.tsv minus header; header opt-ins = kits/<K>/hdr.patch (the rebuild/include part of edits.patch; all bases
+  still equal HEAD blobs at 2754d84571), applied by a new mk_cx1.sh hook (`git apply $K/hdr.patch`; backup tools/mk_cx1.sh.bak_cx1d);
+  META.json rewritten by hand from the row comments + STATE (PDBSELF_5, GFSER_1, CPTR_1 so far); CPTR_1 OWNERS_ADD.in = 005c1e91.
+  kitwork/pk2 lacks test.tmpl / ctest.tmpl / out/, so gen.py / mkpk.py cannot rerun: PKLIST kits need their .in files + META + logs rebuilt from
+  the kit contents (tools/pkmeta.py, to write).
+- New tool: tools/build_only.sh KIT... = run_kits.sh without the gate (build, reserved, move accept, finish).
+- In-flight $S/p7_inflight/CX1.txt pruned to the 159 addresses of the open kits (old list kept in $S/p9_cx1/CX1_inflight_inherited.txt).
+- b01 (21:26, base 2754d84571, census mid-refresh): PDBSELF_5 built, 10 rows, 9 moves, RESERVED_OK; 2 LEFT lines "residual text hit with no
+  census proof" (00838930, 006621a0 cache entries missing while the census refresh runs) -> rebuild after FINAL_OK. Tracker mismatch 00bdf0d0
+  standin->catalog_standin is the pre-finish view (ORACLE_EDITS renames the catalog name; the gate applies it).
+- RULING (main, ~22:00, owner; EXTRA_RULES "2026-12-19 night owner decision", 9d39a2b21c): rule 3 home changes approved at scale, pilot closed at 19.
+  No slot needed for: inline + address-of scaffolding pick-any home (r16 / ET_1), Option S thin home, PeekTC / selection-fix forms.
+  gthin (??_G / vecdel homes made thin) NOT approved: CX1d runs a 5-home mini-pilot (5 cheap ??_G rows from gdel_survey.tsv, ideally in vftables bound
+  to a real class name; one or two kits) and reports; main rules on the other ~228 after. Guardrails: each home passes the full gate alone; README lists
+  each home change (address, class, form, copies retired); a shape failing on two homes in a row stops for that family -> main with residue.
+  Items held only as "awaiting rule-3 pilot decision" in an approved shape are workable again.
+- 21:5x PKLIST: tools/pkmeta.py rebuilt HAND.in / ORACLE_EDITS.in / NEW_ROWS.in / BOUNDS.in / LABELS.in / SELF_NEW.in / META.json for PKLIST_1..5;
+  proot_c (tools/mkproot_c.sh) + kitwork/pk2/tryc_all.sh compiled all ctor / ??_G objects (all RELOCATION_MATCH); tools/pklogs.py regenerated
+  logs/ (vtnortti, vt_<a>.expected, vt_<vt>_hand.txt; w/vtroot2). PKLIST_5: SRegionNode instance dropped and held (HEAD binds its ??_7 spelling at
+  0x012B7DF8, a derived CRegionList-like table; holds.tsv 00c469c0). DEFDTOR_1: NOHOME_BOOK.in (??_G copies booked addr:004567bf / 004583de;
+  mk_cx1.sh hook appends it to OUT/NOHOME_BOOK.tsv, land_check 3n) + OWNERS_ADD.in 00456795 004583bd. finish_cx1.py now counts LEFT lines.
+- AMENDMENT (main): home-change kits (incl. the gthin mini-pilot) are surveyed and prepared but NOT gated until main sends "RULE 3 CONFIRMED". Non-home-change kits unaffected.
+- SCOPE LIMIT (main, EXTRA_RULES 6818530aa5, binding after RULE 3 CONFIRMED too): a home change retires only copies comdat_cmp reads IDENTICAL to the home (selection, bytes, relocation names); a differing copy keeps its own address and name. Applies to the gthin mini-pilot.
+- RULINGS (main, 22:1x): (1) plan6/queue/P1.tsv line 85 addr:LF-CX1:PKLIST (75 parked PKLIST addresses), b81071d125. (2) DEFDTOR_1 (b) approved: 10 ??_G
+  binders keep old callee spellings (LEFT "binder respell left for the gthin mini-pilot", MOVES_ADD split_unknown->split_fixable, "renamed" not "cleared",
+  not in the queue subject). NOHOME_BOOK 004567bf / 004583de fine. (3) SRegionNode hold agreed. (4) gthin mini-pilot plan accepted (after DEFDTOR_1
+  lands, gate only after RULE 3 CONFIRMED, retire only identical copies). (5) keep pkmeta.py / pklogs.py in tools for hand-back.
+- CX1_BFOLLOW_1 prepared (kits/CX1_BFOLLOW_1; X_binder rows 008119a0/009d6a60/00461b5c, binders 008113c0 / 009d58d0 / 00461acd; all three tryc
+  RELOCATION_MATCH, 009d58d0 with DELETEDATA_DECL_ONLY so no NEQ DeleteData copy). Build after CPTR_1 lands. 0074de50 not in it (needs a std::vector port
+  of its own self + 0x0074D5D0 + binders: separate kit).
+- 23:08 PDBSELF_5 GATES_PASS at d8f3355b8f (census FINAL_OK 5eb979f7b7), reported. g02 chain (tools/bg.sh = build_only + gate when LEFT has only ruled lines): GFSER_1 CPTR_1 PKLIST_1 CHUNKSAVE_1 DEFDTOR_1 (kits/g02.out).
+- 23:3x GFSER_1 GATES_PASS at 677a0dc13b, reported. 0074de50 -> separate kit CX1_GFSER_2 (self is TransferVector<CDefIndex> per map; binder 0074b900).
+- main: GFSER_1 queued afa03d96ec; GFSER_2 approved (0074de50 self -> TransferVector<CDefIndex> + std::vector port, binder 0074b900 callee); confirm name in PDB sets, README lists the sets.
+- 23:44 CPTR_1 CHAIN_STOP tracker (8: catalog_standin x4 = lost ORACLE_EDITS.in -> rewritten; 009a42b0 split_fixable: binders 009d6060/009d6100 use ?Destroy_009a42b0 -> LEFT_ADD + MOVES_ADD, added to BFOLLOW_1). Requeued g03 after g02.
+- 23:5x PKLIST_1 CHAIN_STOP pk: ??_GCTypedListBase copy (reached) unbooked -> NOHOME_BOOK.in addr:00c09890 for PKLIST_1..5; requeued g04 after g03.
+- 23:48 CHUNKSAVE_1 GATES_PASS 6a21e66a73 (HAND ??_7T->??_7CChunkedFileSaver at 0129e46c), reported.
+- 23:5x main: CHUNKSAVE_1 must use a shared model -> CChunkedFile.h opt-in FABLE_RETAIL_CCHUNKEDFILESAVER (Ego_r layout 12 bytes), rows + tests include it (old local versions in kitwork/chunk_local). Queue runner tools/qrun.sh + kits/QUEUE.txt (waits for g03 pid 6651): PKLIST_1, CHUNKSAVE_1. proot_k = proot_c + CHUNKSAVE hdr.patch (tryc CXROOT).
+- 23:57 DEFDTOR_1 CHAIN_STOP vtgate2 owner 00456795 differs from HEAD (better: slot 0 OK; slot 19 BAD is HEAD debt) -> VT_ACCEPT.tsv + logs/vt_00456795.expected; 004583bd goes GATE2 OK. Requeued.
+- R4b (advisor, EXTRA_RULES): differing caller pick-any copy of a header-inline fn -> declaration via guarded opt-in, 5 checks. CPTR_2 hold (0067fc10) may qualify; wait for one of LF6's six CCountedPointer ctor callers to land first.
+- DEFDTOR_1: CreatureTint def model (local in 004583bd at HEAD and added in 004583fa) moved to a guarded opt-in in engine/CTCCreatureTintEffect.h (FABLE_RETAIL_CSPECIALABILITIESCREATURETINTDEF_CLASS); hdr.patch now CSoundDef + Tint (old: hdr.patch.sound); tryc RELOCATION_MATCH on proot_d.
+- gthin mini-pilot candidates (prepare after DEFDTOR_1 lands): ??_G rows 00457116 / 004571ee / 0045728b / 004576bf / 004579a6 -> Option S thin rows of their landed ctors 004570d3 / 00457178 / 0045725b / 0045767e / 00457973 (each HEAD ctor object already emits a 28-byte size-form ??_G<Class> copy, retail ??_G is 28 bytes); precedent P3_CPG_1 (716b4e2d86, ??_GCPlayerGui thin row of the ~CPlayerGui TU). Alternates: 004567bf (home 00456795), 004583de (home 004583bd), 00457de7 (00457da9). 00457ac8 / 0045845a homes emit 30-byte copies (speed form): not candidates.
+- 00:12 CPTR_1 GATES_PASS 53a3847b5f, reported. BFOLLOW_1 waits for it to land.
+- main accepted CHUNKSAVE/DEFDTOR fixes; Tint opt-in comment now says why it lives in CTCCreatureTintEffect.h. CPTR_1 queued e390640512.
+
+### CX1d resume point (00:3x 2026-12-20)
+Kits (kits/STATUS.tsv authoritative):
+- landed: PDBSELF_5 (677a0dc13b), GFSER_1 (a6ac22bd0c). Queued by main: CPTR_1 (e390640512).
+- queue (kits/QUEUE.txt, runner tools/qrun.sh -> kits/qrun.out, one at a time through bg.sh): PKLIST_1 (NOHOME_BOOK ??_GCTypedListBase addr:00c09890),
+  CHUNKSAVE_1 (shared CChunkedFileSaver opt-in), GFSER_2 (TransferVector<CDefIndex>), DEFDTOR_1 (VT_ACCEPT 00456795 + Tint opt-in + LEFT/MOVES (b)).
+- after CPTR_1 lands: CX1_BFOLLOW_1 (binders 008113c0 009d58d0 00461acd 009d6060 009d6100; all tryc RELOCATION_MATCH).
+- after PKLIST_1 passes: PKLIST_2, 3, 4, 5 (5 without SRegionNode).
+- after DEFDTOR_1 lands + "RULE 3 CONFIRMED": gthin mini-pilot (respell_batch --gthin, P3_CPG_1 shape), homes 00457116/004571ee/0045728b/004576bf/004579a6.
+- later: CPTR_2 hold (0067fc10) via R4b once an LF6 CCountedPointer ctor caller lands.
+Bulk: 230 vftable-slot ??_G rows added to holds.tsv ("awaiting gthin mini-pilot decision", one-line reasons, from kitwork/gdel_slotcls.tsv);
+  33 unreferenced ??_G rows in kitwork/gdel_noslot_todo.tsv (workable: delete-p form with class proof); dtor_survey 141 rows open (CHUNKSAVE pattern:
+  self ??1<Class>@@UAE@XZ + HAND ??_7T->??_7<Class> + a SHARED class model; main insists on shared models). Open-list classes: python in STATE (std 151, onesrc 129).
+Tools added by CX1d (p9_cx1/tools): build_only.sh, bg.sh, qrun.sh, mkproot_c.sh, pkmeta.py, pklogs.py; mk_cx1.sh hooks (hdr.patch, NOHOME_BOOK.in);
+  finish_cx1.py LEFT count; kitwork/pk2/tryc_all.sh. Roots: proot_c (tip include/oracles copy), proot_k (+CHUNKSAVE hdr), proot_d (+DEFDTOR hdr).
+- 00:36 CHUNKSAVE_1 GATES_PASS 1d17ddcc40 (shared model), reported. PKLIST_1 CHAIN_STOP vtgate2 owner 00c098b0 (T->CTypedListBase name only) -> VT_ACCEPT + logs/vt_<dtor>.expected for every PKLIST dtor row; requeued.
+- 00:48 GFSER_2 GATES_PASS 773be97ada, reported.
+- 00:5x DEFDTOR_1 build failed: --headers includer 004583bd objeq fails -> 004583bd back to HEAD local model (OWNERS_ADD + LEAFEQ), only 004583fa uses the Tint opt-in; main told. bg.sh/build_only.sh now require RENAME.tsv + build: line. Queue: PKLIST_1 (running), BFOLLOW_1, DEFDTOR_1. CPTR_1 landed f3dc2eb0be.
+- main: DEFDTOR (a) approved; README note added (004583bd moves onto CTCCreatureTintEffect.h in a later respell kit). Tool follow-up: respell_batch includer LEAFEQ proof.
+- R4b pilot LF6_CPCALL_1 landed 22edefb3da: CPTR_2 via R4b allowed after the chain.
+- 00:55 PKLIST_1 CHAIN_STOP tracker: ??_G agree_descriptive (not std), new ctor '- -> standin' (placeholder param type, ruled), vftable '- -> agree_unverified' -> MOVES_ADD for PKLIST_1..5 + build_only fix; requeued.
+- 01:35 (CX1d) BFOLLOW_1, DEFDTOR_1, PKLIST_1, PKLIST_3 GATES_PASS, all reported. PKLIST_2 tests fixed (CEventScript opaque), requeued.
+  CPTR_2: ruling (A) pilot; kit kits/CX1_CPTR_2 (hdr.patch: RESET_OWN_RELEASE + RESET_DECL_ONLY; src 0067fc10 + caller 0067f810); queued after PKLIST_2.
+  Queue: PKLIST_4 (gating), PKLIST_5, PKLIST_2, CPTR_2. Next: gthin mini-pilot after DEFDTOR lands + RULE 3 CONFIRMED; 00556930 (CRedefinerList pick-any home, rule 3 shape).
+
+## libpk CTypedListBase-vftable destructor survey (CX1d, 2026-12-20; coordinator: hold all 40, "awaiting libpk hierarchy recovery")
+40 ??1T@@QAE@XZ destructors whose body is `mov dword ptr [ecx],12B1AB0h ; ret` (CTypedListBase vftable). None is ~PKCTRList<T>: each sits (through its ??_G, slot 4) in a derived list table whose slots 0-3 are concrete key compares (the abstract PKCTRList<T> tables have _purecall there; e.g. ~PKCTRList<CDriver> = 0x00C0EF80 in 012B2288, while 0x00C0F040 is in 012B2488). Every such table pairs with a second table sharing slots 0-3 (two derivation levels), so a slot-0 owner name does not prove which level a destructor belongs to. Codex's ??1?$PKCTRList@..@@UAE@XZ proposals for these addresses would give a second address the same name: do not use them.
+Trial: 0x00C098C0 as `template PKCTRKeyedList<CListItem, unsigned long, &CListItem::GetSecondaryKey>::~PKCTRKeyedList();` (local PKCTRKeyedList<T,V,Getter> : PKCTRList<T> model, FABLE_RETAIL_PKCTRLIST_DTOR, user-declared virtual dtor) reads RELOCATION_MATCH (7 bytes, reloc ??_7CTypedListBase@@6B@); its object also emits NOADDR pick-any ~CTypedListBase, ??_GCTypedListBase (book addr:00c09890 as PKLIST) and ~PKCTRList<CListItem> (EQ 00c098b0 once PKLIST_1 lands). Source: kitwork/keyed/k1.cpp; table: kitwork/keyed/survey.md, kitwork/keyed/map.tsv (all 141 dtor_survey rows).
+
+| dtor | its table | paired table (shares slots 0-3) | slots 0-3 (landed leaf of slot 0) | paired table slot 4 ??_G -> dtor it calls |
+|---|---|---|---|---|
+| 00c098c0 | 012b1d98 (G 00c0a4f0) | 012b1b78 | 00c09d20 00c09d50 00c09d70 00c09d90 (?IsEqual@?$PKCTRKeyedList@UCListItem@@K$1??_9@$B3AE@@UBEHPBUCListItem@) | 00c09dc0 -> 00c09b70 (??1CItemList@@QAE@XZ) |
+| 00c09b60 | 012b1d50 (G 00c0a4b0) | 012b1c40 | 00c0a010 00c0a040 00c0a060 00c0a080 (?IsEqual@?$PKCTRKeyedList@UCListItem@@K$1??_9@$BA@AE@@UBEHPBUCListItem) | 00c0a450 -> 00c09f30 (-) |
+| 00c09db0 | 012b1de0 (G 00c0a530) | 012b1c98 | 00c0a220 00c0a240 00c0a250 00c0a300 (-) | 00c0a470 -> 00c0a160 (-) |
+| 00c0f040 | 012b2488 (G 00c0fd50) | 012b2350 | 00c0f660 00c0f680 00c0f6a0 00c0f6c0 (-) | 00c0fb80 -> 00c0f580 (-) |
+| 00c0f050 | 012b24d0 (G 00c0fd90) | 012b23a0 | 00c0f860 00c0f880 00c0f8a0 00c0f8c0 (-) | 00c0fba0 -> 00c0f780 (-) |
+| 00c0f060 | 012b2518 (G 00c0fdd0) | 012b23f0 | 00c0fa60 00c0fa80 00c0faa0 00c0fac0 (-) | 00c0fbc0 -> 00c0f980 (-) |
+| 00c0f4d0 | 012b2440 (G 00c0fd10) | 012b2560 | 00c0fc90 00c0fcb0 00c0fcd0 00c0fcf0 (-) | 00c0ff80 -> 00c0fe40 (-) |
+| 00c15170 | 012b2968 (G 00c158e0) | 012b28d8 | 00c155d0 00c155f0 00c15620 00c15640 (-) | 00c15660 -> 00c154f0 (-) |
+| 00c15440 | 012b2920 (G 00c158a0) | 012b29b0 | 00c15710 00c15730 00c15740 00c157f0 (-) | 00c159f0 -> 00c15950 (-) |
+| 00c227d0 | 012b3df0 (G 00c25190) | 012b3860 | 00c230a0 00c230c0 00c230e0 00c23100 (?IsEqual@CVtable_012b3860@@UBEHPBX0@Z) | 00c234d0 -> 00c22ef0 (-) |
+| 00c227e0 | 012b3e38 (G 00c251d0) | 012b38a8 | 00c23200 00c23220 00c23240 00c23260 (-) | 00c234f0 -> 00c23120 (-) |
+| 00c227f0 | 012b3e80 (G 00c25210) | 012b38f0 | 00c23340 00c23360 00c23370 00c23420 (-) | 00c23510 -> 00c23280 (-) |
+| 00c22eb0 | 012b3cd0 (G 00c25090) | 012b3ac8 | 00c24600 00c24620 00c24640 00c24660 (-) | 00c24be0 -> 00c24520 (-) |
+| 00c22ec0 | 012b3d18 (G 00c250d0) | 012b3b10 | 00c24760 00c24780 00c247a0 00c247c0 (?IsEqual@CUnprovenKeyedList_00c24760@@UBEHPAVCUnprovenItem_00c24760@@0) | 00c24c00 -> 00c24680 (-) |
+| 00c22ed0 | 012b3d60 (G 00c25110) | 012b3b58 | 00c248c0 00c248e0 00c24900 00c24920 (-) | 00c24c20 -> 00c247e0 (-) |
+| 00c22ee0 | 012b3da8 (G 00c25150) | 012b3ba8 | 00c24ac0 00c24ae0 00c24b00 00c24b20 (-) | 00c24c40 -> 00c249e0 (-) |
+| 00c24310 | 012b3bf8 (G 00c24da0) | 012b3ec8 | 00c24d10 00c24d40 00c24d60 00c24d80 (?IsEqual@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHPAVCPo) | 00c25640 -> 00c25280 (-) |
+| 00c243c0 | 012b3c40 (G 00c24f00) | 012b3f10 | 00c24e70 00c24ea0 00c24ec0 00c24ee0 (?IsEqual@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBVCSoun) | 00c25660 -> 00c25320 (-) |
+| 00c24470 | 012b3c88 (G 00c25050) | 012b3f58 | 00c24fd0 00c24ff0 00c25010 00c25030 (-) | 00c25680 -> 00c253c0 (-) |
+| 00c2acd0 | 012b4388 (G 00c2b850) | 012b4268 | 00c2b300 00c2b320 00c2b340 00c2b360 (-) | 00c2b640 -> 00c2b220 (-) |
+| 00c2ace0 | 012b43d0 (G 00c2b890) | 012b42b0 | 00c2b460 00c2b480 00c2b4a0 00c2b4c0 (-) | 00c2b660 -> 00c2b380 (-) |
+| 00c2acf0 | 012b4418 (G 00c2b8d0) | 012b42f8 | 00c2b5c0 00c2b5e0 00c2b600 00c2b620 (-) | 00c2b680 -> 00c2b4e0 (-) |
+| 00c2b170 | 012b4340 (G 00c2b810) | 012b4460 | 00c2b750 00c2b780 00c2b7b0 00c2b7e0 (?Equal@CGridCursorComparator@@UBEHPBUCGridCursor@@0@Z) | 00c2ba80 -> 00c2b940 (-) |
+| 00c2bfa0 | 012b45a0 (G 00c2c460) | 012b4510 | 00c2c250 00c2c270 00c2c290 00c2c2b0 (?IsEqual@CEmitterKeyIndex@@UBEHPAVCSoundEmitter@@0@Z) | 00c2c2d0 -> 00c2c170 (-) |
+| 00c2c0c0 | 012b4558 (G 00c2c420) | 012b45e8 | 00c2c3a0 00c2c3c0 00c2c3e0 00c2c400 (-) | 00c2c570 -> 00c2c4d0 (-) |
+| 00c2dcc0 | 012b4740 (G 00c2ddc0) | many | 00bfea08 00bfea08 00bfea08 00bfea08 (-) | - |
+| 00c2f970 | 012b4a70 (G 00c2fff0) | 012b4b48 | 00c2ff70 00c2ff90 00c2ffb0 00c2ffd0 (-) | 00c303a0 -> 00c302b0 (-) |
+| 00c2fbc0 | 012b4ab8 (G 00c30140) | 012b4b90 | 00c300c0 00c300e0 00c30100 00c30120 (-) | 00c303c0 -> 00c30300 (-) |
+| 00c2fe10 | 012b4b00 (G 00c30290) | 012b4bd8 | 00c30210 00c30230 00c30250 00c30270 (?EqualValue@CEventCriteriaComparator@@UAEHPBX0@Z) | 00c303e0 -> 00c30350 (-) |
+| 00c30bd0 | 012b4c78 (G 00c30db0) | 012b4cc0 | 00c30d30 00c30d50 00c30d70 00c30d90 (-) | 00c30e70 -> 00c30e20 (-) |
+| 00c368b0 | 012b5138 (G 00c36a90) | 012b5180 | 00c36a10 00c36a30 00c36a50 00c36a70 (-) | 00c36b50 -> 00c36b00 (-) |
+| 00c37460 | 012b5238 (G 00c37700) | 012b51f0 | 00c37530 00c37550 00c37560 00c37610 (-) | 00c376c0 -> 00c37470 (-) |
+| 00c38060 | 012b52e0 (G 00c38240) | 012b5328 | 00c381c0 00c381e0 00c38200 00c38220 (-) | 00c38300 -> 00c382b0 (-) |
+| 00c3ade0 | 012b5530 (G 00c3afd0) | 012b5578 | 00c3af40 00c3af70 00c3af90 00c3afb0 (?EqualValue@CDriverIndexComparator@@UAEHPBX0@Z) | 00c3b090 -> 00c3b040 (-) |
+| 00c3b370 | 012b5608 (G 00c3b560) | 012b5650 | 00c3b4d0 00c3b500 00c3b520 00c3b540 (?EqualValue@CSampleIndexComparator@@UAEHPBX0@Z) | 00c3b620 -> 00c3b5d0 (-) |
+| 00c45210 | 012b7c10 (G 00c45400) | 012b7ca0 | 00c45380 00c453a0 00c453c0 00c453e0 (-) | 00c457a0 -> 00c456b0 (-) |
+| 00c452c0 | 012b7c58 (G 00c45640) | 012b7ce8 | 00c454b0 00c454d0 00c454e0 00c45590 (-) | 00c457c0 -> 00c45750 (-) |
+| 00c46ae0 | 012b7db0 (G 00c46cc0) | 012b7df8 | 00c46c40 00c46c60 00c46c80 00c46ca0 (?IsEqual@CUnprovenKeyedList_00c46c40@@UBEHPAVCUnprovenItem_00c46c40@@0) | 00c46d80 -> 00c46d30 (-) |
+| 00c47820 | 012b7ef8 (G 00c47ab0) | 012b7f88 | 00c47a30 00c47a50 00c47a70 00c47a90 (-) | 00c47e50 -> 00c47d60 (-) |
+| 00c478d0 | 012b7f40 (G 00c47cf0) | 012b7fd0 | 00c47b60 00c47b80 00c47b90 00c47c40 (-) | 00c47e70 -> 00c47e00 (-) |
+- 02:05 (CX1d) PKLIST_4/5 GATES_PASS reported (main queued 9449a8a30d and PKLIST_5). 40 libpk list-table dtors held (survey above).
+  New kits: CX1_PPBASE_1 (0067f560), CX1_GDEL_1 (4 noslot ??_G delete-p form; main OK), CX1_REDEF_1 (waits RULE 3 CONFIRMED).
+  Census final_refresh19 running: queue paused by tools/qwait.sh (restarts qrun after FINAL_OK); QUEUE: PKLIST_2 CPTR_2 PPBASE_1 GDEL_1.
+  CPTR_2 build was left running orphaned (bg.sh killed so it cannot gate mid-refresh); rerun via queue.
+  Disk cleanup per main: landed kits' _work/gate trees removed (858M).
+  Next candidates: GameCODA CSalRender* implicit dtors (00c554e0 00c55510 00c55540 00c55570 00c555a0 00c555d0; `jmp base` forwarders on
+  the `_Forward` 56-home stand-in; headers engine/CSalRender*.h say the dtor is implicit; binders = held ??_G 00c554c0.. -> LEFT (b)); trial kitwork/sal/t1.cpp.
+- 02:50 (CX1d) RULE 3 CONFIRMED (main, f7887154cc). Queue: CPTR_2, PKLIST_2 (rebuild; a stray kitwork_tmp file of mine broke the 02:34 build),
+  PPBASE_1, GDEL_1, SALDTOR_1 (6 GameCODA implicit dtors), DSPIN_1 (00ca85e0), REDEF_1, GTHIN_1 (gthin pilot: report pass/fail; gate no other gthin kit).
+  GTHIN_1 form: grow = comments + #include of ctor row (P3_CPG_1 form), KIT X_self ??_G<Class>, HAND old dtor stand-in -> ??1<Class> (closes DEFDTOR LEFT).
+  NAME_FIXES candidate (unproven, 1 source): 0x00C3CF40 landed ??1CAIStateGroup_CreatureUseCoverBase@@QAE@XZ is the jmp target of
+  ~CCoda2DSource 00c3d0d0 / ~CCoda3DSource 00c3d0e0 (Codex SDK names) -> likely ~CCodaSource (engine/CCodaSource.h virtual ~CCodaSource); needs a second source.
+  Finding: cl.exe under wine HANGS (not errors) on engine/CSalRender*.h without FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23 (static assert / #error path).
+- 03:3x survey correction: 00c2dcc0 is NOT a derived-list dtor: its ??_G 00c2ddc0 sits in the ABSTRACT table 012b4740 (slot 11 GetFirst<CSegment>):
+  it is ~PKCTRList<CSegment>; the landed 00c2dde0 (NF63, funclet-only) is the derived one. Same for CEvent: 00c15150 real, landed 00c2cd90 derived
+  (??_G 00c2cfc0 in derived table 012b4670, ctor 00c2cda0). NAME_FIXES.tsv lines for 00c2cd90 / 00c2dde0; both held (ruling (a)). Sweep of all 14
+  ~PKCTRList rows (tip + kits): only those two are funclet-only; the 12 others have an abstract-table slot-4 ??_G caller.
+- 2026-12-20 GTHIN_1 pilot RESULT: FAIL as planned (EMPTY_KIT, not gated). Cause: 4 of 5 HEAD homes (004570d3, 00457178, 0045767e, 00457973) model
+  their vectors with no destructor, so the home ??_G calls ??1CParentDefClassBase directly (leafeq: reloc +4 ??1C vs ??1CParentDefClassBase); retail
+  calls ~C (the DEFDTOR rows). My earlier "RELOCATION_MATCH" trial was not a real check (gth2 = HEAD text). 0045728b: leafeq OK, pk_all NEQ
+  ??0CDefString @0042d9d0 (home HEAD debt) is gained in the thin TU. Amended form tried (kitwork/gth3, root proot_g with kitwork/gth3/hdr.patch):
+  homes take the dtor rows' models (004570d3 local PDB model; 0045767e/00457973 shared headers + existing DEF_OVERRIDES; 00457178 shared header +
+  new guarded MULTISTRIKEDEF_DEF_OVERRIDES ctor decl + CDEFSTRING_DEFAULTCTOR_OUTOFLINE; 0045725b unchanged): every ctor leaf relocation-only vs
+  retail, every home ??_G 28 bytes calling ??1C + ??3, every home ??1C comdat_cmp IDENTICAL to the DEFDTOR row copy. Tool gap: no respell_batch
+  route proves stand-in self -> ??_G thin row + home model change (--gthin needs grow self ??_G and home equal except ??_G). Reported; awaiting main.
+- 2026-12-20 NOTE (main): CX1_SALDTOR_1 (queued ee5e694cd1) gated files still say "left for the gthin mini-pilot"; the gthin hold ruling in EXTRA_RULES b8c4958b4e supersedes that wording (binders 00c554c0..00c555b0 stay on the gthin hold).
+## Resume point (CX1d, 2026-12-20 04:30)
+- Passed + reported this stretch: REDEF_1, GDEL_1, DSPIN_1, SALDTOR_1 (MOVES_ADD standin->split_unknown x6), PPBASE_1 (inline-dtor opt-in after the class
+  assert; rule 3 pick-any home + DEFDTOR harness; addr:0067f570 booking; vftable 0125b97c MOVES_ADD). Earlier: BFOLLOW_1, DEFDTOR_1, PKLIST_1..5, CPTR_2.
+- GTHIN_1 held (main b8c4958b4e). 230 slot-??_G holds: 0 meet --gthin precondition (1).
+- Gotcha: a header opt-in inserted above a FABLE_STATIC_ASSERT shifts its __LINE__ typedef name, so every includer "differs" in equiv_check (4b);
+  put opt-in blocks after the assert / at the end.
+- ACCOUNT.tsv refreshed from gate/CX1_PPBASE_1/base.json: 546 open (163 group-1 + 65 group-2 + 10 group-3 outside libpk; 215 + 88 + 3 in libpk 0x00C0-0x00C8),
+  305 holds, 22 cleared by others.
+- In-flight: $S/p7_inflight/CX1.txt = the 38 rows/owners of the unlanded kits PKLIST_2, REDEF_1, GDEL_1, DSPIN_1, SALDTOR_1, PPBASE_1.
+- Env: env.sh exports FABLE_VC71_VS2003 (main note 2026-12-20).
+- 2026-12-20: main ship check: a 6b line 'N define the self: M identical' with M<N stops until main reads the differing copy; name the differing definer in the README.
+## Next kit surveyed, not built: CX1_MTYPE_1 (DirectShow mtype.cpp family; list item 0x00CB2020 + split 0x00CB1F70)
+- Landed rows spell AM_MEDIA_TYPE as a struct tag (local `struct AM_MEDIA_TYPE`), but the vendor-proof lines in the rows themselves (strmbase sum2004 mtype.obj)
+  give `_AMMediaType`: 00cb1bd0 ?CopyMediaType@@YGJPAU_AMMediaType@@PBU1@@Z, 00cb1f70 ?CreateMediaType@@YGPAU_AMMediaType@@PBU1@@Z (00ca93f0 already binds
+  this one: split), 00cb1e50 ?Set@CMediaType@@QAEJABU_AMMediaType@@@Z (landed ABU1 = Set(const struct CMediaType&), wrong), 00cb2020 (list; _Forward) ->
+  ?Set@CMediaType@@QAEJABV1@@Z (00ca80a0 already binds it; body `return Set((const AM_MEDIA_TYPE&)rt);`, jmp 0x00CB1E50).
+- Census binders of the AM_MEDIA_TYPE spellings: CopyMediaType <- 00ca8370, 00cb1d60, 00cb1e50, 00cb1f70; ??0CMediaType@@QAE@ABUAM_MEDIA_TYPE@@PAJ@Z (00cb1d60)
+  <- 00cac4a0 (landed as ?OnRenderEffect@CEngineScreenEffectRenderer..., looks misnamed); ConnectionMediaType 00ca8370 (+01216c60) also AM_MEDIA_TYPE.
+- Shape: shared engine/CMediaType.h (FABLE_RETAIL_CDYNAMICOUTPUTPIN_PASS23; has `_AMMediaType`); add a guarded opt-in declaring the two Set overloads inside
+  the class and pin the assert with FABLE_STATIC_ASSERT_AT(27, ...) so no includer's tokens change (CBasePin.h includes CMediaType.h). Whole family in one
+  kit (~7-9 rows) or keep AM_MEDIA_TYPE owners via HAND callee renames; decide after re-reading 00cac4a0 / 00ca8370.
+- Also open and cheap-looking: 00cb1900 CBaseList::RemoveHeadI (binder 00cb1030 stand-in), 00ca7200 ~CRendererInputPin (jmp 0x00CA8940 whose self is the
+  stand-in ??1CVolume_00ca8940; that is ~CBaseInputPin), CGenericList dtors 00ca7a10 / 00caeea0 (parents' funclet spellings first; DSPIN_1 notes).

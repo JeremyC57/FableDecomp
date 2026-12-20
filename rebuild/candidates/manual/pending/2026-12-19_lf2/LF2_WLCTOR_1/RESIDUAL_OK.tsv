@@ -1,0 +1,2 @@
+symbol	reason
+??0CCreatureAction_BuildUpWillLightningSpell@@QAE@PAVCThingCreatureBase@@@Z	the hits outside the kit (0x008BE090 row and test, 0x008BE960 Clone) name the class copy constructor (placement new / new from *this), not the creature constructor; the only caller of the creature constructor, 0x007A2640, is respelt in this kit

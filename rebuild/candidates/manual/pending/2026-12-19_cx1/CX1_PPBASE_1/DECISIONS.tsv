@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+0067f560	??1CPhysicalPrimitiveBase@NHitLocations@@UAE@XZ	pdb	FableWin.pdb ??1CPhysicalPrimitiveBase@NHitLocations@@UAE@XZ (one PDB); the body stores vftable 0x0125B97C, CPhysicalPrimitiveBase's own (RTTI .?AVCPhysicalPrimitiveBase@NHitLocations@@, its slot 0 the class's deleting destructor 0x0067F570); no code or data reference reaches 0x0067F560	CODEX

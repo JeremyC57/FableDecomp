@@ -1,0 +1,3 @@
+address	field	old	new
+00403e40	name	CCountedPointer_CIPhysicsFacesSegmentBase_const::Reset	CCountedPointer<NGameText::CDataBank>::Reset
+00704430	name	_global::CCountedPointer_CopyCtor_00704430	CCountedPointer<CScriptThing>::CCountedPointer

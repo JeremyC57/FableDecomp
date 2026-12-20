@@ -1,0 +1,11 @@
+address	head_leaf	new_leaf	map_old	map_new
+004b0f10	?PrepareQuestsWhenFinalQuestIsActivated@CQuestManager@@QAEXABVCCharString@@@Z	?PrepareQuestsWhenFinalQuestIsActivated@CQuestManager@@QAEXABVCCharString@@@Z	?Compare_00411570@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z
+004b2fe0	?OnQuestStartScreenDisplayed@CQuestManager@@QAE_NABVCCharString@@@Z	?OnQuestStartScreenDisplayed@CQuestManager@@QAE_NABVCCharString@@@Z	?Compare_00411570@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z
+004b3060	?ActivateDayQuest@CQuestManager@@QAEXXZ	?ActivateDayQuest@CQuestManager@@QAEXXZ	?Compare_00411570@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z
+004b3260	?DeactivateDayQuest@CQuestManager@@QAEXXZ	?DeactivateDayQuest@CQuestManager@@QAEXXZ	?Compare_00411570@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z
+004b33e0	?ActivateNightQuest@CQuestManager@@QAEXXZ	?ActivateNightQuest@CQuestManager@@QAEXXZ	?Compare_00411570@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z
+004b35e0	?DeactivateNightQuest@CQuestManager@@QAEXXZ	?DeactivateNightQuest@CQuestManager@@QAEXXZ	?Compare_00411570@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z
+004b91f0	??$__find_if@U?$_List_iterator@VCCharString@@U?$_Nonconst_traits@VCCharString@@@std@@@std@@UCStringIs@@@std@@YI?AU?$_List_iterator@VCCharString@@U?$_Nonconst_traits@VCCharString@@@std@@@0@U10@0UCStringIs@@ABUinput_iterator_tag@0@@Z	??$__find_if@U?$_List_iterator@VCCharString@@U?$_Nonconst_traits@VCCharString@@@std@@@std@@UCStringIs@@@std@@YI?AU?$_List_iterator@VCCharString@@U?$_Nonconst_traits@VCCharString@@@std@@@0@U10@0UCStringIs@@ABUinput_iterator_tag@0@@Z	?Compare_00411570@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z
+006b9460	?IsAlliedWithFaction@CFaction@@QBE_NABV1@@Z	?IsAlliedWithFaction@CFaction@@QBE_NABV1@@Z	?Compare_00411570@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z
+00702b10	?vfunc_6@CTCDayOrNightOnlySupport@@QAEXXZ	?vfunc_6@CTCDayOrNightOnlySupport@@QAEXXZ	?Compare_00411570@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z
+00a26530	?FindLipSyncAnimation@CMeshDataBank@@QBEKABVCCharString@@0@Z	?FindLipSyncAnimation@CMeshDataBank@@QBEKABVCCharString@@0@Z	?Compare_00411570@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z

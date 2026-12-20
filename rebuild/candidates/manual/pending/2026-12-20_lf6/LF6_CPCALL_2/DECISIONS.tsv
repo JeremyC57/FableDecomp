@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+0056c880	??0?$CCountedPointer@VCBase@NCameraModes@@@@QAE@PAVCBase@NCameraModes@@@Z	pdb	Ego_r.pdb 0x008E9740 + FableWin.pdb 0x01F6C550; deleter 0x0056C0F0 already its PDB spelling	C

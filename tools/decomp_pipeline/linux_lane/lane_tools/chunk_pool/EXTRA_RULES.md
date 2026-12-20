@@ -1283,3 +1283,18 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   - less<CCharString>;
   - _M_create_node.
   Compare's copy is reached from the leaf, so this is R4b's differing-copy case and stops the family. The opt-in patch is not landed for them. HEAD avoided it only through made-up local names.
+- **Size-optimised TUs, the end-of-TU restore (advisor, LF8, 0x00CBF9DE).**
+  - **The problem.** In a `#pragma optimize("s")` TU, implicit template COMDATs compile at the TU's final optimize state. They then differ from their /O2 homes (Compare, ??8 PBD, operator<).
+  - **One-row pilot.** On 0x00CBF9DE only, a final `#pragma optimize("", on)` is allowed as commented scaffolding. Conditions:
+    - leafeq PASS, and the leaf's section alignment is unchanged from HEAD;
+    - every copy with a retail home reads comdat_cmp IDENTICAL;
+    - pk_all shows 0 NEQ gained;
+    - the README lists every COMDAT whose optimize state changed.
+  - **Compare family A does not follow.** Its leaves may be template instances moved by the restore. Test one row and report its leaf grade before any proposal.
+- **Booking a leaf-reached no-home ??_G (advisor, LF7_CTORHOME_1).** Allowed on the CX1_PPBASE_1 precedent, but a NOHOME_EQ grade alone is not enough, because it masks relocations.
+  - Each booked ??_G copy must name the same destructor as the row at its address binds.
+  - If a name differs, the kit stops. If both names match, it is not the gthin shape.
+- **A differing definer of a new self (coordinator, LF6_CPCALL_2).** The kit may land when the differing copy is pre-existing, unreferenced, outside the kit's include closure, and its bytes run the same body.
+  - Example: 0x00636E90's copy differs only in naming the deleter by a made-up spelling of the same retail address.
+  - The README names it, and a follow-up kit makes it identical (LF6_CPPLAYER_1).
+  - Main's ship check stops any kit whose 6b reads "N define the self: M identical" with M < N until main has read the copy.
