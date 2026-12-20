@@ -1,0 +1,5 @@
+0049b860	?Resize@?$CPersistContext_TransferableVector@VCCharString@@@@EAEXJ@Z	RELOCATION_MATCH	?Resize@?$CPersistContext_TransferableVector@VCCharString@@@@EAEXJ@Z
+005c0e41	?TransferOut@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	RELOCATION_MATCH	?TransferOut@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+005c20d8	?TransferIn@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	RELOCATION_MATCH	?TransferIn@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+00614000	?TransferOut@?$CPersistContext_TransferableVector@VCUIMiniMapMarker@CTCInventoryMap@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	RELOCATION_MATCH	?TransferOut@?$CPersistContext_TransferableVector@VCUIMiniMapMarker@CTCInventoryMap@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+006d4aa0	?Resize@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXJ@Z	RELOCATION_MATCH	?Resize@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXJ@Z

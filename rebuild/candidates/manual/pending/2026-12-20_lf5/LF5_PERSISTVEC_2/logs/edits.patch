@@ -1,0 +1,534 @@
+diff --git a/rebuild/include/engine/CPersistTraits.h b/rebuild/include/engine/CPersistTraits.h
+index c4a1708488..3d88a75f32 100644
+--- a/rebuild/include/engine/CPersistTraits.h
++++ b/rebuild/include/engine/CPersistTraits.h
+@@ -582,6 +582,23 @@ public:
+     }
+ };
+ #endif
++#ifdef FABLE_RETAIL_CPERSISTTRAITS_PAIR_CCHARSTRING_LONG
++// LF5 opt-in (link-first, rows 0x006D3810 / 0x006D4180 / 0x006D4AA0 CPersistContext_TransferableVector<std::pair<CCharString,long> >
++// TransferOut / TransferIn / Resize): the traits of a (CCharString, long) pair. FableWin.pdb ??0?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAE@XZ
++// (0x02490DE0), inline in retail: DefaultVal("", 0), the "" conversion temporary (CCharString(const char*) 0x0099EBF0 with "" 0x0122D70E)
++// copied into first (0x0099EC30) and destroyed right after second = 0. The text reader / writer Ego_r.pdb 0x00708E10 / 0x00708AB0 +
++// FableWin.pdb ?TransferIn@...@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@VCCharString@@J@std@@@Z (0x006D41F0) and
++// ?TransferOut@...@@QAEXAAVCPersistContext@@AAVCCharString@@AAU?$pair@VCCharString@@J@std@@@Z (0x006D3880, non-const reference) are out
++// of line: declaration only. Do not combine with FABLE_RETAIL_CPERSISTTRAITS_PAIR's TransferIn for this pair in the same TU.
++#include "stlport/fable_containers.h"
++template<> class CPersistTraits<std::pair<CCharString,long> > {
++public:
++    std::pair<CCharString,long> DefaultVal;
++    CPersistTraits() : DefaultVal("", 0) { }
++    void TransferIn(CPersistContext& context,CStringParser& parser,std::pair<CCharString,long>& value);    // 0x006D41F0
++    void TransferOut(CPersistContext& context,CCharString& out,std::pair<CCharString,long>& value);        // 0x006D3880
++};
++#endif
+ #ifdef FABLE_RETAIL_GFSERIALISEMAPBINARYIN
+ // Retail opt-in (chunk 1018): the shared body of the global template ??$GFSerialiseMapBinaryIn@<V><K><C>@@YIXAAVCMemoryDataInputStream@@AAV?$map@...@std@@@Z
+ // (Ego_r.pdb / FableWin.pdb, __fastcall: stream in ecx, map in edx, plain `ret`): the key and value traits, clear(), the count
+diff --git a/rebuild/include/engine/NInventory_CTCInventoryBase.h b/rebuild/include/engine/NInventory_CTCInventoryBase.h
+index 377966e88e..139a845d88 100644
+--- a/rebuild/include/engine/NInventory_CTCInventoryBase.h
++++ b/rebuild/include/engine/NInventory_CTCInventoryBase.h
+@@ -27,6 +27,12 @@ class CPerItemData;
+ class CItem {
+ public:
+     CItem(const CItem&);
++#ifdef FABLE_RETAIL_NINVENTORY_CITEM_DEFAULT_CTOR
++    // LF5 opt-in (link-first, rows 0x005C0E41 / 0x005C20D8 CPersistContext_TransferableVector<NInventory::CItem>::TransferOut / TransferIn):
++    // FableWin.pdb ??0CItem@NInventory@@QAE@XZ (0x02372DD5), inline in retail: the CPersistTraits<NInventory::CItem> local's DefaultVal is zeroed
++    // through one register in member order (ItemType, NumberOfItems, the counted pointer's Data / Info, AverageBoughtPrice). No layout change.
++    CItem() : ItemType(0), NumberOfItems(0), PPerItemData(), AverageBoughtPrice(0) { }
++#endif
+ #ifdef FABLE_RETAIL_ITEM_DESCRIPTION_PASS33
+     CWideString GetItemDescription() const;
+ #endif
+diff --git a/rebuild/src/compiled/00/49/CPersistContextTransferableVector_Resize_0049b860.cpp b/rebuild/src/compiled/00/49/CPersistContextTransferableVector_Resize_0049b860.cpp
+index 16314a771c..234af6ed4d 100644
+--- a/rebuild/src/compiled/00/49/CPersistContextTransferableVector_Resize_0049b860.cpp
++++ b/rebuild/src/compiled/00/49/CPersistContextTransferableVector_Resize_0049b860.cpp
+@@ -1,34 +1,30 @@
+-// CPersistContext_TransferableVector::Resize(unsigned long count) -- resize the transferred vector<CCharString> to `count` (STLport resize(n, CCharString()) inlined: erase the tail when shrinking, fill-insert default strings when growing)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0049B860, length 99 bytes (+ int3 padding).
+-// Leaf: ?Resize@CPersistContext_TransferableVector@@UAEXK@Z
+-// Catalogued as CPersistContext_TransferableVector::vfunc_1 (slot 1 of the transferable-vector vtable: the count getter is
+-// slot 0, resize slot 1, as the landed CPersistContext_TransferableVector::Resize 0x00F349B0).
+-// Callees: CCharString::CCharString() @ 0x0099E4B0, vector<CCharString>::erase(first, last) @ 0x0043336A,
+-// vector<CCharString>::_M_fill_insert(pos, n, x) @ 0x004333B3, CCharString::~CCharString @ 0x0099EAE0.
+-// Shape: the default string is a named local built BEFORE TransVector is read (so the vector stays in ecx for the calls;
+-// `TransVector->resize(count)` with the one-argument resize reads the member first and keeps it in esi); it lives in the
+-// `push ecx` frame word; the size is `(finish - start) >> 2`; the
+-// shrink arm passes `start + n` and the cached finish, the grow arm reloads finish and passes (finish, n - size, &x);
+-// both arms destroy the temporary and return separately (`ret 4`).
+-// NF48 (round 7): TransVector points at an STLport 4.6.2 std::vector<CCharString> from the shared stlport/fable_containers.h (a
+-// local CCharStringVector stand-in before): the header's inline resize(n, x) calls the out-of-line erase(iterator, iterator)
+-// 0x0043336A (FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE) and the declaration-only _M_fill_insert 0x004333B3.
++// void CPersistContext_TransferableVector<class CCharString>::Resize(long) -- resizes the transferred vector to `size`, new elements copied from the traits default (an empty CCharString)
++// Leaf: ?Resize@?$CPersistContext_TransferableVector@VCCharString@@@@EAEXJ@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0049B860, 99 bytes, slot 1 of the vftable of CPersistContext_TransferableVector<CCharString>.
++// Name evidence: Ego_r.pdb 0x0043D824 + FableWin.pdb 0x018B9150; retail symbol map P1 (vt,cdx). Was the shared stand-in ?Resize@CPersistContext_TransferableVector@@UAEXK@Z
++//   (group-1 collision). Form: the private Resize override of engine/CPersistContext_TransferableVector.h, template member definition +
++//   explicit instantiation. STLport resize(n, x) inline on the traits default: erase(first, last) 0x0043336A out of line
++//   (FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE), _M_fill_insert 0x004333B3 declaration only.
+ #define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+-#include "stlport/fable_containers.h"
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString();                                 // 0x0099E4B0
+-    ~CCharString();                                // 0x0099EAE0
+-};
+-
+-struct CPersistContext_TransferableVector {
+-    virtual long GetCount();                       // slot 0
+-    virtual void Resize(unsigned long count);      // slot 1
+-    std::vector<CCharString>* TransVector;         // +0x4
+-};
+-
+-void CPersistContext_TransferableVector::Resize(unsigned long count)
++#define FABLE_RETAIL_CPARSEDITEM
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#include "engine/CStringParser.h"
++#include "engine/CPersistContext.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistTraits.h"
++#include "engine/CPersistContext_TransferableVector.h"
++template <class T>
++void CPersistContext_TransferableVector<T>::Resize(long size)
+ {
+-    CCharString defaultValue;
+-    TransVector->resize(count, defaultValue);
+-}
+\ No newline at end of file
++    CPersistTraits<T> traits;
++    TransVector->resize(size, traits.DefaultVal);
++}
++template void CPersistContext_TransferableVector<CCharString>::Resize(long);
+diff --git a/rebuild/src/compiled/00/5c/CPersistContextTransferableVectorNInventoryCItem_TransferIn_005c20d8.cpp b/rebuild/src/compiled/00/5c/CPersistContextTransferableVectorNInventoryCItem_TransferIn_005c20d8.cpp
+index ce1b5f458f..8767d1dda0 100644
+--- a/rebuild/src/compiled/00/5c/CPersistContextTransferableVectorNInventoryCItem_TransferIn_005c20d8.cpp
++++ b/rebuild/src/compiled/00/5c/CPersistContextTransferableVectorNInventoryCItem_TransferIn_005c20d8.cpp
+@@ -1,63 +1,36 @@
+-// CPersistContext_TransferableVector<NInventory::CItem>::TransferIn(CPersistContext* context, CStringParser* parser, long index) -- parses inventory item `index` through a default CPersistTraits<NInventory::CItem>
+-// Leaf: TransferIn
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005C20D8, 64 bytes, `leave ; ret 0Ch`.
+-// Callees: 0x005C2118 CPersistTraits<NInventory::CItem>::TransferIn(CPersistContext*, CStringParser*, CItem*)
+-// (thiscall, `ret 0Ch`); 0x005C04BF ~CCountedPointer<NInventory::CPerItemData> (manifest label `_Dest_val<...>` is
+-// propagated; the landed 0x005C2A5C uses it as the counted-pointer destructor too).
+-// Persist READ hook (vtable 0x01253CA4 slot 3; slot 2 is TransferOut 0x005C0E41, slot 1 Resize 0x005C2A5C, slot 0
+-// the count 0x005C0923 with its 20-byte divide) of CPersistContext_TransferableVector<NInventory::CItem>
+-// { vptr; vector<CItem>* TransVector; }. The traits object (PDB { CItem DefaultVal; }, 0x14 bytes at [ebp-14h]) is
+-// zeroed through one register by CItem's inline default constructor (ItemType, NumberOfItems, the counted pointer's
+-// Data/Info, AverageBoughtPrice); the element address is first + index*20 (`lea ; lea`), and the implicit traits
+-// destructor only runs the counted pointer's destructor at +8 ([ebp-0Ch]).
+-// Model: engine/CItem.h flattens PPerItemData into two raw words (no destructor), so CItem stays row-local with the shared
+-// counted pointer as its +8 member; offsets agree with the header (Ego_r.pdb CItem 0x14 bytes).
+-// EBP frame + size TU (optimize("s", on)), as the landed 0x005C2A5C next to it.
+-// NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+-//   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
++// void CPersistContext_TransferableVector<NInventory::CItem>::TransferIn(CPersistContext&, CStringParser&, long) -- parses element `index` of the vector through a CPersistTraits<NInventory::CItem> (0x005C2118)
++// Leaf: ?TransferIn@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005C20D8, 64 bytes, slot 3 of the vftable of CPersistContext_TransferableVector<NInventory::CItem>.
++// Name evidence: Ego_r.pdb 0x00624943 + FableWin.pdb 0x02372E1F; retail symbol map P1 (vt,cdx). Was the shared stand-in
++//   ?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z (group-1 collision).
++//   Form: the private TransferIn override of engine/CPersistContext_TransferableVector.h, template member definition + explicit instantiation
++//   (as 0x00615E10 / 0x00614230). Callee CPersistTraits<NInventory::CItem>::TransferIn 0x005C2118, declared as an explicit specialization.
++// Size TU, as the HEAD row (retail `leave ; ret 0Ch`).
+ #pragma optimize("s", on)
+-class CPersistContext;
+-class CStringParser;
+-class CCharString;
+-// NF158 (q5208): the counted pointer is the shared engine/CCountedPointer.h CCountedPointer<NInventory::CPerItemData>; its inline
+-//   destructor is the out-of-line COMDAT 0x005C04BF here (Ego_r.pdb / FableWin.pdb ??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ,
+-//   the self row's leaf; same as the landed size-TU siblings 0x005C19A3 / 0x005C2AD8); was the local stand-in CCountedPointer_CPerItemData.
+-#include "engine/CCountedPointer.h"
+-
+-namespace NInventory {
+-class CPerItemData;
+-class CItem { public:                              // 0x14 bytes
+-    long                         ItemType;            // +0x00
+-    long                         NumberOfItems;       // +0x04
+-    CCountedPointer<CPerItemData> PPerItemData;       // +0x08
+-    long                         AverageBoughtPrice;  // +0x10
+-    CItem() : ItemType(0), NumberOfItems(0), PPerItemData(), AverageBoughtPrice(0) { }
+-};
+-}
+-
+-template <class T> struct CRetailVector {
+-    T* m_pFirst;
+-    T* m_pLast;
+-    T* m_pEnd;
+-    T& operator[](long index) { return *(m_pFirst + index); }
+-};
+-
+-template <class T> struct CPersistTraits {
+-    T DefaultVal;
+-    void TransferOut(CPersistContext& context, CCharString& out, const T& value); // 0x005C0E81 for CItem
+-    void TransferIn(CPersistContext& context, CStringParser& parser, T& value);   // 0x005C2118 for CItem
+-};
+-
+-struct CPersistContext_TransferableVector {
+-    virtual long GetCount();
+-    virtual void Resize(long count);
+-    virtual void TransferOut(CPersistContext* context, CCharString* out, long index);
+-    virtual void TransferIn(CPersistContext* context, CStringParser* parser, long index);
+-    CRetailVector<NInventory::CItem>* TransVector;     // +0x4
+-};
+-
+-void CPersistContext_TransferableVector::TransferIn(CPersistContext* context, CStringParser* parser, long index)
++#define FABLE_RETAIL_CPARSEDITEM
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_NINVENTORY_CITEM_TRANSFERIN
++#define FABLE_RETAIL_NINVENTORY_CITEM_DEFAULT_CTOR
++#include "engine/CStringParser.h"
++#include "engine/CPersistContext.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistTraits.h"
++#include "engine/CPersistContext_TransferableVector.h"
++#include "engine/NInventory_CTCInventoryBase.h"
++template <> void CPersistTraits<NInventory::CItem>::TransferIn(CPersistContext& context, CStringParser& parser, NInventory::CItem& value);   // 0x005C2118
++template <class T>
++void CPersistContext_TransferableVector<T>::TransferIn(CPersistContext& context, CStringParser& parser, long index)
+ {
+-    CPersistTraits<NInventory::CItem> traits;
+-    traits.TransferIn(*context, *parser, (*TransVector)[index]);
+-}
+\ No newline at end of file
++    CPersistTraits<T> traits;
++    traits.TransferIn(context, parser, (*TransVector)[index]);
++}
++template void CPersistContext_TransferableVector<NInventory::CItem>::TransferIn(CPersistContext&, CStringParser&, long);
+diff --git a/rebuild/src/compiled/00/5c/CPersistContextTransferableVectorNInventoryCItem_TransferOut_005c0e41.cpp b/rebuild/src/compiled/00/5c/CPersistContextTransferableVectorNInventoryCItem_TransferOut_005c0e41.cpp
+index c25744d9c6..3095af2120 100644
+--- a/rebuild/src/compiled/00/5c/CPersistContextTransferableVectorNInventoryCItem_TransferOut_005c0e41.cpp
++++ b/rebuild/src/compiled/00/5c/CPersistContextTransferableVectorNInventoryCItem_TransferOut_005c0e41.cpp
+@@ -1,63 +1,37 @@
+-// CPersistContext_TransferableVector<NInventory::CItem>::TransferOut(CPersistContext* context, CCharString* out, long index) -- writes inventory item `index` as text through a default CPersistTraits<NInventory::CItem>
+-// Leaf: TransferOut
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005C0E41, 64 bytes, `leave ; ret 0Ch`.
+-// Callees: 0x005C0E81 CPersistTraits<NInventory::CItem>::TransferOut(CPersistContext*, CCharString*, CItem*)
+-// (thiscall, `ret 0Ch`); 0x005C04BF ~CCountedPointer<NInventory::CPerItemData> (manifest label `_Dest_val<...>` is
+-// propagated; the landed 0x005C2A5C uses it as the counted-pointer destructor too).
+-// Persist WRITE hook (vtable 0x01253CA4 slot 2; slot 3 is TransferIn 0x005C20D8, slot 1 Resize 0x005C2A5C, slot 0
+-// the count 0x005C0923 with its 20-byte divide) of CPersistContext_TransferableVector<NInventory::CItem>
+-// { vptr; vector<CItem>* TransVector; }. The traits object (PDB { CItem DefaultVal; }, 0x14 bytes at [ebp-14h]) is
+-// zeroed through one register by CItem's inline default constructor (ItemType, NumberOfItems, the counted pointer's
+-// Data/Info, AverageBoughtPrice); the element address is first + index*20 (`lea ; lea`), and the implicit traits
+-// destructor only runs the counted pointer's destructor at +8 ([ebp-0Ch]).
+-// Model: engine/CItem.h flattens PPerItemData into two raw words (no destructor), so CItem stays row-local with the shared
+-// counted pointer as its +8 member; offsets agree with the header (Ego_r.pdb CItem 0x14 bytes).
+-// EBP frame + size TU (optimize("s", on)), as the landed 0x005C2A5C next to it.
+-// NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+-//   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
++// void CPersistContext_TransferableVector<NInventory::CItem>::TransferOut(CPersistContext&, CCharString&, long) -- writes element `index` of the vector through a CPersistTraits<NInventory::CItem> (0x005C0E81)
++// Leaf: ?TransferOut@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005C0E41, 64 bytes, slot 2 of the vftable of CPersistContext_TransferableVector<NInventory::CItem>.
++// Name evidence: Ego_r.pdb 0x0062369C + FableWin.pdb 0x02375503; retail symbol map P1 (vt,cdx). Was the shared stand-in
++//   ?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z (group-1 collision).
++//   Form: the private TransferOut override of engine/CPersistContext_TransferableVector.h, template member definition + explicit instantiation
++//   (as 0x00615E10 / 0x00614230). Callee CPersistTraits<NInventory::CItem>::TransferOut 0x005C0E81, declared as an explicit specialization.
++// Size TU, as the HEAD row (retail `leave ; ret 0Ch`).
+ #pragma optimize("s", on)
+-class CPersistContext;
+-class CStringParser;
+-class CCharString;
+-// NF158 (q5208): the counted pointer is the shared engine/CCountedPointer.h CCountedPointer<NInventory::CPerItemData>; its inline
+-//   destructor is the out-of-line COMDAT 0x005C04BF here (Ego_r.pdb / FableWin.pdb ??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ,
+-//   the self row's leaf; same as the landed size-TU siblings 0x005C19A3 / 0x005C2AD8); was the local stand-in CCountedPointer_CPerItemData.
+-#include "engine/CCountedPointer.h"
+-
+-namespace NInventory {
+-class CPerItemData;
+-class CItem { public:                              // 0x14 bytes
+-    long                         ItemType;            // +0x00
+-    long                         NumberOfItems;       // +0x04
+-    CCountedPointer<CPerItemData> PPerItemData;       // +0x08
+-    long                         AverageBoughtPrice;  // +0x10
+-    CItem() : ItemType(0), NumberOfItems(0), PPerItemData(), AverageBoughtPrice(0) { }
+-};
+-}
+-
+-template <class T> struct CRetailVector {
+-    T* m_pFirst;
+-    T* m_pLast;
+-    T* m_pEnd;
+-    T& operator[](long index) { return *(m_pFirst + index); }
+-};
+-
+-template <class T> struct CPersistTraits {
+-    T DefaultVal;
+-    void TransferOut(CPersistContext& context, CCharString& out, const T& value); // 0x005C0E81 for CItem
+-    void TransferIn(CPersistContext& context, CStringParser& parser, T& value);   // 0x005C2118 for CItem
+-};
+-
+-struct CPersistContext_TransferableVector {
+-    virtual long GetCount();
+-    virtual void Resize(long count);
+-    virtual void TransferOut(CPersistContext* context, CCharString* out, long index);
+-    virtual void TransferIn(CPersistContext* context, CStringParser* parser, long index);
+-    CRetailVector<NInventory::CItem>* TransVector;     // +0x4
+-};
+-
+-void CPersistContext_TransferableVector::TransferOut(CPersistContext* context, CCharString* out, long index)
++#define FABLE_RETAIL_CPARSEDITEM
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_NINVENTORY_CITEM_TRANSFERIN
++#define FABLE_RETAIL_NINVENTORY_CITEM_DEFAULT_CTOR
++#include "engine/CStringParser.h"
++#include "engine/CPersistContext.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistTraits.h"
++#include "engine/CPersistContext_TransferableVector.h"
++#include "engine/NInventory_CTCInventoryBase.h"
++template <> void CPersistTraits<NInventory::CItem>::TransferOut(CPersistContext& context, CCharString& out, const NInventory::CItem& value);   // 0x005C0E81
++template <class T>
++void CPersistContext_TransferableVector<T>::TransferOut(CPersistContext& context, CCharString& out, long index)
+ {
+-    CPersistTraits<NInventory::CItem> traits;
+-    traits.TransferOut(*context, *out, (*TransVector)[index]);
+-}
+\ No newline at end of file
++    CPersistTraits<T> traits;
++    traits.TransferOut(context, out, (*TransVector)[index]);
++}
++template void CPersistContext_TransferableVector<NInventory::CItem>::TransferOut(CPersistContext&, CCharString&, long);
+diff --git a/rebuild/src/compiled/00/61/CPersistContextTransferableVectorCTCInventoryMapCUIMiniMapMarker_TransferOut_00614000.cpp b/rebuild/src/compiled/00/61/CPersistContextTransferableVectorCTCInventoryMapCUIMiniMapMarker_TransferOut_00614000.cpp
+index 24b4d8f47f..bbf63e4dc4 100644
+--- a/rebuild/src/compiled/00/61/CPersistContextTransferableVectorCTCInventoryMapCUIMiniMapMarker_TransferOut_00614000.cpp
++++ b/rebuild/src/compiled/00/61/CPersistContextTransferableVectorCTCInventoryMapCUIMiniMapMarker_TransferOut_00614000.cpp
+@@ -1,66 +1,32 @@
+-// CPersistContext_TransferableVector<CTCInventoryMap::CUIMiniMapMarker>::TransferOut(CPersistContext* context, CCharString* out, long index) -- writes mini-map marker `index` as text through a default CPersistTraits<CUIMiniMapMarker>
+-// Leaf: TransferOut
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00614000, 120 bytes (+8 int3 padding), `ret 0Ch`.
+-// Callees: 0x0099EBF0 CCharString::CCharString(const char*, long) with "" @ 0x0122D70E; 0x00614080
+-// CPersistTraits<CTCInventoryMap::CUIMiniMapMarker>::TransferOut(CPersistContext*, CCharString*, CUIMiniMapMarker*)
+-// (thiscall, `ret 0Ch`); 0x0099EAE0 CCharString::~CCharString.
+-// Persist WRITE hook (vtable 0x01257164 slot 2; slot 3 is TransferIn 0x00615920, slot 1 Resize 0x006193B0, slot 0 the
+-// count 0x00613FE0) of CPersistContext_TransferableVector<CTCInventoryMap::CUIMiniMapMarker>. The manifest's
+-// `std::pair<CCharString,...>` is propagated: the 28-byte stride (`imul ecx,ecx,1Ch`) and the traits callee name the
+-// type (Ego_r.pdb CUIMiniMapMarker 0x1c bytes: Region, CCharString UIDefName, C2DVector Position, DefNameLength,
+-// GraphicIndex, float Angle). The record's inline default constructor stores Region = 0, builds UIDefName("") in
+-// place (`lea ecx,[esp+10h]` = traits+4) and then zeroes Position..Angle with immediates; `this` is parked in esi
+-// across the string constructor. The implicit traits destructor destroys only the string (traits+4).
+-// The module is built without C++ exceptions (no EH frame around the string).
+-class CPersistContext;
+-class CStringParser;
+-
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                                    // 0x0099EAE0
+-};
+-
+-class C2DVector {
+-public:
+-    float X;
+-    float Y;
+-    C2DVector() : X(0.0f), Y(0.0f) { }
+-};
+-
+-struct CUIMiniMapMarker {                          // CTCInventoryMap::CUIMiniMapMarker, 0x1c bytes
+-    long        Region;                            // +0x00
+-    CCharString UIDefName;                         // +0x04
+-    C2DVector   Position;                          // +0x08
+-    long        DefNameLength;                     // +0x10
+-    long        GraphicIndex;                      // +0x14
+-    float       Angle;                             // +0x18
+-    CUIMiniMapMarker() : Region(0), UIDefName(""), Position(), DefNameLength(0), GraphicIndex(0), Angle(0.0f) { }
+-};
+-
+-template <class T> struct CRetailVector {
+-    T* m_pFirst;
+-    T* m_pLast;
+-    T* m_pEnd;
+-    T& operator[](long index) { return *(m_pFirst + index); }
+-};
+-
+-template <class T> struct CPersistTraits {
+-    T DefaultVal;
+-    void TransferOut(CPersistContext* context, CCharString* out, T* value);       // 0x00614080 for CUIMiniMapMarker
+-    void TransferIn(CPersistContext* context, CStringParser* parser, T* value);   // 0x006159A0 for CUIMiniMapMarker
+-};
+-
+-struct CPersistContext_TransferableVector {
+-    virtual long GetCount();
+-    virtual void Resize(long count);
+-    virtual void TransferOut(CPersistContext* context, CCharString* out, long index);
+-    virtual void TransferIn(CPersistContext* context, CStringParser* parser, long index);
+-    CRetailVector<CUIMiniMapMarker>* TransVector;      // +0x4
+-};
+-
+-void CPersistContext_TransferableVector::TransferOut(CPersistContext* context, CCharString* out, long index)
++// void CPersistContext_TransferableVector<CTCInventoryMap::CUIMiniMapMarker>::TransferOut(CPersistContext&, CCharString&, long) -- writes element `index` of the vector through a CPersistTraits<CTCInventoryMap::CUIMiniMapMarker> (0x00614080)
++// Leaf: ?TransferOut@?$CPersistContext_TransferableVector@VCUIMiniMapMarker@CTCInventoryMap@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00614000, 120 bytes, slot 2 of the vftable of CPersistContext_TransferableVector<CTCInventoryMap::CUIMiniMapMarker>.
++// Name evidence: Ego_r.pdb 0x00665400 + FableWin.pdb 0x020C65E0; retail symbol map P1 (vt,cdx). Was the shared stand-in
++//   ?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z (group-1 collision).
++//   Form: the private TransferOut override of engine/CPersistContext_TransferableVector.h, template member definition + explicit instantiation
++//   (as 0x00615E10 / 0x00614230). Callee CPersistTraits<CTCInventoryMap::CUIMiniMapMarker>::TransferOut 0x00614080, declared as an explicit specialization.
++#define FABLE_RETAIL_CPARSEDITEM
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
++#include "engine/CStringParser.h"
++#include "engine/CPersistContext.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistTraits.h"
++#include "engine/CPersistContext_TransferableVector.h"
++#include "engine/CTCInventoryMap.h"
++template <> void CPersistTraits<CTCInventoryMap::CUIMiniMapMarker>::TransferOut(CPersistContext& context, CCharString& out, const CTCInventoryMap::CUIMiniMapMarker& value);   // 0x00614080
++template <class T>
++void CPersistContext_TransferableVector<T>::TransferOut(CPersistContext& context, CCharString& out, long index)
+ {
+-    CPersistTraits<CUIMiniMapMarker> traits;
+-    traits.TransferOut(context, out, &(*TransVector)[index]);
+-}
+\ No newline at end of file
++    CPersistTraits<T> traits;
++    traits.TransferOut(context, out, (*TransVector)[index]);
++}
++template void CPersistContext_TransferableVector<CTCInventoryMap::CUIMiniMapMarker>::TransferOut(CPersistContext&, CCharString&, long);
+diff --git a/rebuild/src/compiled/00/6d/CPersistContextTransferableVectorstdpairCCharStringlong_Resize_006d4aa0.cpp b/rebuild/src/compiled/00/6d/CPersistContextTransferableVectorstdpairCCharStringlong_Resize_006d4aa0.cpp
+index c3ef159048..d09a251f2c 100644
+--- a/rebuild/src/compiled/00/6d/CPersistContextTransferableVectorstdpairCCharStringlong_Resize_006d4aa0.cpp
++++ b/rebuild/src/compiled/00/6d/CPersistContextTransferableVectorstdpairCCharStringlong_Resize_006d4aa0.cpp
+@@ -1,74 +1,32 @@
+-// CPersistContext_TransferableVector<std::pair<CCharString,long> >::Resize(unsigned long count) -- resize the transferred vector of (CCharString, long) pairs to `count`, new elements copied from the traits default ("", 0) (STLport resize(n, x) inlined)
+-// Leaf: ?Resize@CPersistContext_TransferableVector@@UAEXK@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006D4AA0, 143 bytes (+17 int3 padding), `ret 4`.
+-// Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0 with "" @ 0x0122D70E, CCharString::CCharString(const
+-// CCharString&) @ 0x0099EC30, ~CCharString @ 0x0099EAE0 (temporary + one per arm), vector<pair<CCharString,long>>::
+-// erase(first, last) @ 0x006D44F0 and _M_fill_insert(pos, n, x) @ 0x006D4850 (manifest names are guesses; thiscall).
+-// Slot 1 of the transferable-vector vtable 0x0125ED48 (slot 2 TransferOut 0x006D3810, slot 3 the landed TransferIn
+-// 0x006D4180). Shape: the traits object is built first exactly as in the two transfer hooks (DefaultVal("", 0): the
+-// implicit "" temporary copied into `first`, destroyed after `second = 0`; `this` parked in esi), THEN TransVector is
+-// read into ecx and STLport's resize(n, x) runs inline on traits.DefaultVal: size `(finish - start) >> 3`, the shrink
+-// arm passes `start + n` and the cached finish, the grow arm reloads finish and passes (finish, n - size, &x); each arm
+-// destroys the traits string and returns on its own (`ret 4`).
+-#include "fable_compiler.h"
+-class CPersistContext;
+-class CStringParser;
+-
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    CCharString(const CCharString& other);             // 0x0099EC30
+-    ~CCharString();                                    // 0x0099EAE0
+-};
+-
+-namespace std {
+-template <class T1, class T2>
+-struct pair {
+-    T1 first;
+-    T2 second;
+-    pair(const T1& a, const T2& b) : first(a), second(b) { }
+-};
+-template <class _Tp> class allocator { };
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class vector {                                     // STLport vector (12 bytes)
+-public:
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _Tp* _M_end_of_storage;
+-    _Tp* begin() { return _M_start; }
+-    _Tp* end() { return _M_finish; }
+-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
+-    _Tp* erase(_Tp* first, _Tp* last);                                    // 0x006D44F0
+-    void _M_fill_insert(_Tp* position, unsigned int n, const _Tp& x);     // 0x006D4850
+-    void insert(_Tp* position, unsigned int n, const _Tp& x) { _M_fill_insert(position, n, x); }
+-    FABLE_FORCEINLINE void resize(unsigned int newSize, const _Tp& x)
+-    {
+-        if (newSize < size())
+-            erase(begin() + newSize, end());
+-        else
+-            insert(end(), newSize - size(), x);
+-    }
+-};
+-}
+-
+-typedef std::pair<CCharString, long> SNamedLong;
+-
+-template <class T> struct CPersistTraits;
+-template <> struct CPersistTraits<SNamedLong> {
+-    SNamedLong DefaultVal;
+-    CPersistTraits() : DefaultVal("", 0) { }
+-};
+-
+-struct CPersistContext_TransferableVector {
+-    virtual long GetCount();
+-    virtual void Resize(unsigned long count);
+-    virtual void TransferOut(CPersistContext* context, CCharString* out, long index);
+-    virtual void TransferIn(CPersistContext* context, CStringParser* parser, long index);
+-    std::vector<SNamedLong>* TransVector;          // +0x4
+-};
+-
+-void CPersistContext_TransferableVector::Resize(unsigned long count)
++// void CPersistContext_TransferableVector<std::pair<CCharString, long> >::Resize(long) -- resizes the transferred vector to `size`, new elements copied from the traits default (the pair ("", 0))
++// Leaf: ?Resize@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXJ@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006D4AA0, 143 bytes, slot 1 of the vftable of CPersistContext_TransferableVector<std::pair<CCharString, long> >.
++// Name evidence: Ego_r.pdb 0x00709840 + FableWin.pdb 0x02490D50; retail symbol map P1 (vt,cdx). Was the shared stand-in ?Resize@CPersistContext_TransferableVector@@UAEXK@Z
++//   (group-1 collision). Form: the private Resize override of engine/CPersistContext_TransferableVector.h, template member definition +
++//   explicit instantiation. STLport resize(n, x) inline on the traits default: erase(first, last) 0x006D44F0 out of line
++//   (FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE), _M_fill_insert 0x006D4850 declaration only; the traits are the header opt-in
++//   FABLE_RETAIL_CPERSISTTRAITS_PAIR_CCHARSTRING_LONG.
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_CPARSEDITEM
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CPERSISTTRAITS_PAIR_CCHARSTRING_LONG
++#include "engine/CStringParser.h"
++#include "engine/CPersistContext.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistTraits.h"
++#include "engine/CPersistContext_TransferableVector.h"
++template <class T>
++void CPersistContext_TransferableVector<T>::Resize(long size)
+ {
+-    CPersistTraits<SNamedLong> traits;
+-    TransVector->resize(count, traits.DefaultVal);
+-}
+\ No newline at end of file
++    CPersistTraits<T> traits;
++    TransVector->resize(size, traits.DefaultVal);
++}
++template void CPersistContext_TransferableVector<std::pair<CCharString, long> >::Resize(long);

@@ -1,0 +1,6 @@
+old_symbol	target
+?Resize@CPersistContext_TransferableVector@@UAEXK@Z	0049b860
+?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z	005c0e41
+?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z	005c20d8
+?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z	00614000
+?Resize@CPersistContext_TransferableVector@@UAEXK@Z	006d4aa0
