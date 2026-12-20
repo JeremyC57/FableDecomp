@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?ReleaseCur_00429230@CCPtr@@QAEXXZ	00429230	0042943a	respell_batch LF11_SHAREDATA_1: every binder of this spelling is respelt (0042943a)
+delete	?ReleaseCur_00578a8d@CCPtr@@QAEXXZ	00578a8d	00578c2a	respell_batch LF11_SHAREDATA_1: every binder of this spelling is respelt (00578c2a)
+delete	?ReleaseCur_005c0511@CCPtr@@QAEXXZ	005c0511	005c053d	respell_batch LF11_SHAREDATA_1: every binder of this spelling is respelt (005c053d)
+delete	?ReleaseCur_005c0563@CCPtr@@QAEXXZ	005c0563	005c058f	respell_batch LF11_SHAREDATA_1: every binder of this spelling is respelt (005c058f)
