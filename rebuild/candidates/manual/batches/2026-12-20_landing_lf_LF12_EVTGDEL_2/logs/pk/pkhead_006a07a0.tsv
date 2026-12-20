@@ -1,0 +1,8 @@
+# leaf ??_GCEventBase_Derived_006a07a0@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CEventBase@@UAE@XZ
+EQ_AMBIG	EQ	00811ec0	c	pickany	31	31	n	y	??_GCEventBase@@UAEPAXI@Z
+EQ_AMBIG	EQ	00811ef0	c	pickany	31	31	n	y	??_GCEventBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CEventBase@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	15	-	n	n	?Destroy_CEventBase_Derived_006a07a0@@YAXPAUCEventBase_Derived_006a07a0@@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CEventBase_Derived_006a07a0@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	39	-	n	n	?Create_CEventBase_Derived_006a07a0@@YAPAUCEventBase_Derived_006a07a0@@XZ

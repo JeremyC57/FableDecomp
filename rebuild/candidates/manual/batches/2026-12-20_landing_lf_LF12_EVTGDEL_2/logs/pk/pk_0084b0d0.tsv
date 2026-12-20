@@ -1,0 +1,7 @@
+# leaf ??_GCEventOpenedChest@NEntityEvents@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CEventBase@NEntityEvents@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CEventBase@NEntityEvents@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ	EQ	0057a502	c	pickany	29	29	n	y	??_GCEventBase@NEntityEvents@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??0CEventOpenedChest@NEntityEvents@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	strong	59	-	n	n	?MakeOne@?A0x3ec8b3cc@@YAPAXABVCEventOpenedChest@NEntityEvents@@@Z

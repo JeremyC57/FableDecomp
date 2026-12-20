@@ -1,0 +1,11 @@
+orphan check: 7 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15662 live self addresses added)
+orphan check: 7 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ??_GCEventBase_Derived_006a07a0@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEventBase_Derived_00811d10@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEventBase_Derived_0083cf70@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEventBase_Derived_0084ae50@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEventBase_Derived_0084afe0@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEventBase_Derived_0084b0d0@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEventBase_Derived_0087ff30@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared

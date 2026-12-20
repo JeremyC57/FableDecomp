@@ -1,0 +1,7 @@
+??_GCEventHitThing@NEntityEvents@@UAEPAXI@Z
+??_GCEventItemUsed@NEntityEvents@@UAEPAXI@Z
+??_GCEventKillLocked@NEntityEvents@@UAEPAXI@Z
+??_GCEventOpenedChest@NEntityEvents@@UAEPAXI@Z
+??_GCEventReceivedMoney@NEntityEvents@@UAEPAXI@Z
+??_GCEventTalkedTo@NEntityEvents@@UAEPAXI@Z
+??_GCEventTriggered@NEntityEvents@@UAEPAXI@Z

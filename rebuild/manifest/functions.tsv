@@ -16065,7 +16065,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006a0730	`scalar deleting destructor'	CTCParamsPhysicsBase	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6a\CLandscapeBackgroundPatch_vectordeletingdestructor_006a0730.cpp
 006a0750	CEventItemUsed	NEntityEvents::CEventItemUsed	__thiscall	undefined	2	CEventFiredShot *,CThing *	0	yes	accepted									
 006a0790	GetType	NEntityEvents::CEventItemUsed	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-006a07a0	ScalarDeletingDestructor_CEventBase_Derived_006a07a0	_unattributed	__thiscall	void *	2	CLandscapeBackgroundSubNodeSplitBranch *,uint	1	yes	accepted									
+006a07a0	`scalar deleting destructor'	NEntityEvents::CEventItemUsed	__thiscall	void *	2	CLandscapeBackgroundSubNodeSplitBranch *,uint	1	yes	accepted									
 006a07d0	IsToEvadeAllHits	CCreatureAction_SheatheItemToInventory_ForEnflame	__thiscall	bool	1	CCreatureAction_SheatheItemToInventory_ForEnflame *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6a\CCreatureActionSheatheItemToInventoryForEnflame_IsToEvadeAllHits_006a07d0.cpp
 006a07e0	IsAbleToBeAttacked	CCreatureAction_SheatheItemToInventory_ForEnflame	__thiscall	bool	1	CCreatureAction_SheatheItemToInventory_ForEnflame *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6a\CCreatureActionSheatheItemToInventoryForEnflame_IsAbleToBeAttacked_006a07e0.cpp
 006a07f0	IsToEvadeAllHits	CCreatureAction_SheatheItemToInventory_ForDivineWrath	__thiscall	bool	1	CCreatureAction_SheatheItemToInventory_ForDivineWrath *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6a\CCreatureActionSheatheItemToInventoryForDivineWrath_IsToEvadeAllHits_006a07f0.cpp
@@ -24035,7 +24035,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00811ce0	GetType	NEntityEvents::CEventReceivedItem	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00811cf0	GetType	NEntityEvents::CEventSoldItem	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00811d00	GetType	NEntityEvents::CEventHitThing	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00811d10	ScalarDeletingDestructor_CEventBase_Derived_00811d10	_unattributed	__thiscall	void *	2	CLandscapeBackgroundSubNodeSplitBranch *,uint	1	yes	accepted									
+00811d10	`scalar deleting destructor'	NEntityEvents::CEventHitThing	__thiscall	void *	2	CLandscapeBackgroundSubNodeSplitBranch *,uint	1	yes	accepted									
 00811d40	vector	std::vector<EObjectAugmentationType, std::allocator<EObjectAugmentationType>>	unknown	undefined	0		0	yes	accepted									
 00811e20	find_if	std	__fastcall	_List_unchecked_const_iterator<std::_List_val<CCountedPointer<NEntityEvents::CEventBase>,std::allocator<CCountedPointer<NEntityEvents::CEventBase>_>_>,std::_Iterator_base0>	3	_List_unchecked_const_iterator<class_std::_List_val<class_CCountedPointer<class_NEntityEvents::CEventBase>,class_std::allocator<class_CCountedPointer<class_NEntityEvents::CEventBase>_>_>,struct_std::_Iterator_base0>,_List_unchecked_const_iterator<class_std::_List_val<class_CCountedPointer<class_NEntityEvents::CEventBase>,class_std::allocator<class_CCountedPointer<class_NEntityEvents::CEventBase>_>_>,struct_std::_Iterator_base0>,CIsEventOfTypeAfterFrame	1	yes	accepted									
 00811e70	`scalar_deleting_destructor'	NEntityEvents::CEventReceivedItem	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\81\CLandscapeBackgroundPatch_vectordeletingdestructor_00811e70.cpp
@@ -24925,7 +24925,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0083cec0	~CDefPointer	CDefPointer<const CThingSwitchDef>	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\83\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0083cec0.cpp
 0083cf20	CEventTriggered	NEntityEvents::CEventTriggered	__thiscall	undefined	2	CEventFiredShot *,CThing *	0	yes	accepted									
 0083cf60	GetType	NEntityEvents::CEventTriggered	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0083cf70	ScalarDeletingDestructor_CEventBase_Derived_0083cf70	_unattributed	__thiscall	void *	2	CLandscapeBackgroundSubNodeSplitBranch *,uint	1	yes	accepted									
+0083cf70	`scalar deleting destructor'	NEntityEvents::CEventTriggered	__thiscall	void *	2	CLandscapeBackgroundSubNodeSplitBranch *,uint	1	yes	accepted									
 0083cfa0	GetDef_0083cfa0	CDefinitionManager	__thiscall	bool	3	CDefinitionManager *,long,CDefPointer<CThingPhysicalSwitchDef_const_> *	1	yes	accepted									
 0083d060	WorldUpdate	CThingMarker	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0083d070	DrawGetEditDrawInfo	CThingMarker	__thiscall	bool	3	CThingMarker *,float,CEditEngineDrawInfo *	1	yes	accepted									
@@ -25170,18 +25170,18 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0084adc0	~CCreatureAction_PerformExpressionExtended	CCreatureAction_PerformExpressionExtended	__thiscall	void	1	CCreatureAction_PerformExpressionExtended *	1	yes	accepted									
 0084ae00	CEventReceivedMoney	NEntityEvents::CEventReceivedMoney	__thiscall	undefined	3	CEventReceivedMoney *,CThing *,long	0	yes	accepted									
 0084ae40	GetType	NEntityEvents::CEventReceivedMoney	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0084ae50	ScalarDeletingDestructor_CEventBase_Derived_0084ae50	_unattributed	__thiscall	void *	2	CLandscapeBackgroundSubNodeSplitBranch *,uint	1	yes	accepted									
+0084ae50	`scalar deleting destructor'	NEntityEvents::CEventReceivedMoney	__thiscall	void *	2	CLandscapeBackgroundSubNodeSplitBranch *,uint	1	yes	accepted									
 0084ae80	CEventReceivedItem	NEntityEvents::CEventReceivedItem	__thiscall	undefined	4	CEventReceivedItem *,CThing *,CThing *,bool	0	yes	accepted									
 0084aee0	CEventShownItem	NEntityEvents::CEventShownItem	__thiscall	undefined	3	CEventDied *,CThing *,CThing *	0	yes	accepted									
 0084af30	CEventSoldItem	NEntityEvents::CEventSoldItem	__thiscall	undefined	4	CEventReceivedItem *,CThing *,CThing *,bool	0	yes	accepted									
 0084af90	CEventTalkedTo	NEntityEvents::CEventTalkedTo	__thiscall	undefined	2	CEventFiredShot *,CThing *	0	yes	accepted									
 0084afd0	GetType	NEntityEvents::CEventTalkedTo	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0084afe0	ScalarDeletingDestructor_CEventBase_Derived_0084afe0	_unattributed	__thiscall	void *	2	CLandscapeBackgroundSubNodeSplitBranch *,uint	1	yes	accepted									
+0084afe0	`scalar deleting destructor'	NEntityEvents::CEventTalkedTo	__thiscall	void *	2	CLandscapeBackgroundSubNodeSplitBranch *,uint	1	yes	accepted									
 0084b010	CEventExpressionPerformedTo	NEntityEvents::CEventExpressionPerformedTo	__thiscall	undefined	6	CEventExpressionPerformedTo *,CThingCreatureBase *,long,CDefPointer<CExpressionDef_const_> *,long,long	0	yes	accepted									
 0084b070	GetType	NEntityEvents::CEventExpressionPerformedTo	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0084b080	CEventOpenedChest	NEntityEvents::CEventOpenedChest	__thiscall	undefined	2	CEventFiredShot *,CThing *	0	yes	accepted									
 0084b0c0	GetType	NEntityEvents::CEventOpenedChest	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0084b0d0	ScalarDeletingDestructor_CEventBase_Derived_0084b0d0	_unattributed	__thiscall	void *	2	CLandscapeBackgroundSubNodeSplitBranch *,uint	1	yes	accepted									
+0084b0d0	`scalar deleting destructor'	NEntityEvents::CEventOpenedChest	__thiscall	void *	2	CLandscapeBackgroundSubNodeSplitBranch *,uint	1	yes	accepted									
 0084b100	CEventTalkedToAnyone	NEntityEvents::CEventTalkedToAnyone	__thiscall	undefined	2	CEventFiredShot *,CThing *	0	yes	accepted									
 0084b140	GetType	NEntityEvents::CEventTalkedToAnyone	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0084b150	`scalar deleting destructor'	NEntityEvents::CEventTalkedToAnyone	__thiscall	void *	2	CLandscapeBackgroundSubNodeSplitBranch *,uint	1	yes	accepted									
@@ -26320,7 +26320,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0087fed0	CEventKillLocked	NEntityEvents::CEventKillLocked	__thiscall	undefined	2	CEventFiredShot *,CThing *	0	yes	accepted									
 0087ff10	GetType	NEntityEvents::CEventKillLocked	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0087ff20	GetLifeTime	NEntityEvents::CEventKillLocked	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0087ff30	ScalarDeletingDestructor_CEventBase_Derived_0087ff30	_unattributed	__thiscall	void *	2	CLandscapeBackgroundSubNodeSplitBranch *,uint	1	yes	accepted									
+0087ff30	`scalar deleting destructor'	NEntityEvents::CEventKillLocked	__thiscall	void *	2	CLandscapeBackgroundSubNodeSplitBranch *,uint	1	yes	accepted									
 0087ff60	CHitParameters	CHitParameters	__thiscall	undefined	4	CHitParameters *,CHitLocation *,CThing *,CThing *	0	yes	accepted									
 00880020	IsToPerformActionOnStrike	CCombatAction_KickThingOnGround	__thiscall	bool	1	CCombatAction_KickThingOnGround *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\88\CCombatActionKickThingOnGround_IsToPerformActionOnStrike_00880020.cpp
 00880030	IsToHitProneThings	CCombatAction_KickThingOnGround	__thiscall	bool	1	CCombatAction_KickThingOnGround *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\88\CCombatActionKickThingOnGround_IsToHitProneThings_00880030.cpp

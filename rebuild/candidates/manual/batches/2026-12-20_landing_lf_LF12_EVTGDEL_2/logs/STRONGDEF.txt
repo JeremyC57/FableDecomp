@@ -1,0 +1,5 @@
+SAME	0x006A07A0 new self (pickany) v 0x006A0750 (pickany): ??_GCEventItemUsed@NEntityEvents@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0083CF70 new self (pickany) v 0x0083CF20 (pickany): ??_GCEventTriggered@NEntityEvents@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0084AFE0 new self (pickany) v 0x0084AF90 (pickany): ??_GCEventTalkedTo@NEntityEvents@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0084B0D0 new self (pickany) v 0x0084B080 (pickany): ??_GCEventOpenedChest@NEntityEvents@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0087FF30 new self (pickany) v 0x0087FED0 (pickany): ??_GCEventKillLocked@NEntityEvents@@UAEPAXI@Z [comdat_cmp IDENTICAL]

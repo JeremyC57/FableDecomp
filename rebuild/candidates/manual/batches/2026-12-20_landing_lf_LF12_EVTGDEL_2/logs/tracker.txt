@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	006a07a0	standin	->	agree_pdb	1	??_GCEventItemUsed@NEntityEvents@@UAEPAXI@Z
+MOVE	00811d10	standin	->	agree_pdb	1	??_GCEventHitThing@NEntityEvents@@UAEPAXI@Z
+MOVE	0083cf70	standin	->	agree_pdb	1	??_GCEventTriggered@NEntityEvents@@UAEPAXI@Z
+MOVE	0084ae50	standin	->	agree_pdb	1	??_GCEventReceivedMoney@NEntityEvents@@UAEPAXI@Z
+MOVE	0084afe0	standin	->	agree_pdb	1	??_GCEventTalkedTo@NEntityEvents@@UAEPAXI@Z
+MOVE	0084b0d0	standin	->	agree_pdb	1	??_GCEventOpenedChest@NEntityEvents@@UAEPAXI@Z
+MOVE	0087ff30	standin	->	agree_pdb	1	??_GCEventKillLocked@NEntityEvents@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -176270,7 +176270,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006a07a0'
-        Module = '_unattributed'
+        Module = 'NEntityEvents::CEventItemUsed'
         Source = '00/6a/unattributed_ScalarDeletingDestructorCEventBaseDerived006a07a_006a07a0.cpp'
         TestSource = '00/6a/unattributed_ScalarDeletingDestructorCEventBaseDerived006a07a_006a07a0_test.cpp'
         PassPattern = '006a07a0_TEST PASS'
@@ -176284,42 +176284,42 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00811d10'
-        Module = '_unattributed'
+        Module = 'NEntityEvents::CEventHitThing'
         Source = '00/81/unattributed_ScalarDeletingDestructorCEventBaseDerived00811d1_00811d10.cpp'
         TestSource = '00/81/unattributed_ScalarDeletingDestructorCEventBaseDerived00811d1_00811d10_test.cpp'
         PassPattern = '00811d10_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0083cf70'
-        Module = '_unattributed'
+        Module = 'NEntityEvents::CEventTriggered'
         Source = '00/83/unattributed_ScalarDeletingDestructorCEventBaseDerived0083cf7_0083cf70.cpp'
         TestSource = '00/83/unattributed_ScalarDeletingDestructorCEventBaseDerived0083cf7_0083cf70_test.cpp'
         PassPattern = '0083cf70_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0084ae50'
-        Module = '_unattributed'
+        Module = 'NEntityEvents::CEventReceivedMoney'
         Source = '00/84/unattributed_ScalarDeletingDestructorCEventBaseDerived0084ae5_0084ae50.cpp'
         TestSource = '00/84/unattributed_ScalarDeletingDestructorCEventBaseDerived0084ae5_0084ae50_test.cpp'
         PassPattern = '0084ae50_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0084afe0'
-        Module = '_unattributed'
+        Module = 'NEntityEvents::CEventTalkedTo'
         Source = '00/84/unattributed_ScalarDeletingDestructorCEventBaseDerived0084afe_0084afe0.cpp'
         TestSource = '00/84/unattributed_ScalarDeletingDestructorCEventBaseDerived0084afe_0084afe0_test.cpp'
         PassPattern = '0084afe0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0084b0d0'
-        Module = '_unattributed'
+        Module = 'NEntityEvents::CEventOpenedChest'
         Source = '00/84/unattributed_ScalarDeletingDestructorCEventBaseDerived0084b0d_0084b0d0.cpp'
         TestSource = '00/84/unattributed_ScalarDeletingDestructorCEventBaseDerived0084b0d_0084b0d0_test.cpp'
         PassPattern = '0084b0d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0087ff30'
-        Module = '_unattributed'
+        Module = 'NEntityEvents::CEventKillLocked'
         Source = '00/87/unattributed_ScalarDeletingDestructorCEventBaseDerived0087ff3_0087ff30.cpp'
         TestSource = '00/87/unattributed_ScalarDeletingDestructorCEventBaseDerived0087ff3_0087ff30_test.cpp'
         PassPattern = '0087ff30_TEST PASS'
