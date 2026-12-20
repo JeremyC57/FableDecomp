@@ -3919,7 +3919,7 @@ address	name	length	bytes
 00697070	CAIGameCameraBase::IsLineOfSightToPos	5	32c0c20400
 006970b0	CAIGameCameraBase::GetCameraManager	5	32c0c20400
 006970c0	CAIGameCameraBase::GetCameraManager	5	32c0c20400
-006a73e0	_global::ReturnFalse_ret4_006a73e0	5	32c0c20400
+006a73e0	CThingFilter_IsUnconscious::operator()	5	32c0c20400
 00856190	CCombatActionBase::IsActionReadyForInterruptionByMovement	5	32c0c20400
 00907fa0	CCreatureAction_TrollWhackGroundBase::GetEffectName	5	32c0c20400
 00993ba0	CDataInputStream::NeedsBufferedRead	5	32c0c20400
@@ -3940,7 +3940,7 @@ address	name	length	bytes
 00bc5fa0	CEngineInternalPrimitiveGroup::GetWorldPosition	5	32c0c20400
 00bd9b30	CEngineLandscapeMemoryManager::HandleFailedAllocation	5	32c0c20400
 004aa8a0	CScriptThing::IsEqualTo	5	32c0c20400
-004af280	_global::ReturnFalse_ret4_004af280	5	32c0c20400
+004af280	CQuestManager::IsQuestFailed	5	32c0c20400
 004c7460	CThing::RenderUpdate	5	32c0c20400
 00cdd680	CSpawnedFunc<NScript::CGlobal_TeleportToHeroGuildScript>::SuspendableProcess	15	568bf18b4e38ff5634c64605015ec3
 00cddc80	CSpawnedFunc<NScript::CPersonalScriptMainScript>::SuspendableProcess	15	568bf18b4e38ff5634c64605015ec3

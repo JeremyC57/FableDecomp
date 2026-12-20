@@ -764,6 +764,13 @@ public:
 public:
     bool OnQuestFinishScreenDisplayed(const CCharString& questName);     // 0x004B0160
 #endif
+#ifdef FABLE_RETAIL_CQUESTMANAGER_ISQUESTFAILED
+    // LF1 opt-in (link-first, row 0x004AF280): Ego_r.pdb 0x004B4600 + FableWin.pdb 0x01C53A50 ?IsQuestFailed@CQuestManager@@QBE_NABVCCharString@@@Z,
+    // out of line in retail at 0x004AF280 (`xor al,al ; ret 4`); called by CGameScriptInterface::IsQuestFailed 0x00892F70. Declaration
+    // only, no layout change. Last in the class, so the access specifier reaches nothing after the block.
+public:
+    bool IsQuestFailed(const CCharString& quest_name) const;             // 0x004AF280
+#endif
 };
 FABLE_STATIC_ASSERT_AT(527, sizeof(CQuestManager) == 0xb4);
 #ifdef FABLE_RETAIL_CARD_ACTIVATION_PASS33

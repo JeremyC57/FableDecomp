@@ -1,0 +1,1 @@
+006a73e0.obj : error LNK2005: "bool __fastcall fn_operator(void *,int,int)" (?fn_operator@@YI_NPAXHH@Z) already defined in 004af280.obj

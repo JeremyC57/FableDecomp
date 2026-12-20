@@ -1,0 +1,5 @@
+NOTE	rebuild/tests/00/4a/CThingFilterIsUnconscious_operator_004af280_test.cpp: new local class CCharString (no shared header)
+NOTE	rebuild/tests/00/4a/CThingFilterIsUnconscious_operator_004af280_test.cpp: new local class CQuestManagerModel (no shared header)
+NOTE	rebuild/src/compiled/00/6a/CThingFilterIsUnconscious_operator_006a73e0.cpp: new local class CThingFilter_IsUnconscious (no shared header)
+NOTE	rebuild/tests/00/6a/CThingFilterIsUnconscious_operator_006a73e0_test.cpp: new local class CThingFilter_IsUnconscious (no shared header)
+NOTE	rebuild/tests/00/6a/CThingFilterIsUnconscious_operator_006a73e0_test.cpp: new local class CThingModel (no shared header)

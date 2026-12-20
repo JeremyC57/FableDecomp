@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	004af280	split_fixable	->	agree_pdb	1	?IsQuestFailed@CQuestManager@@QBE_NABVCCharString@@@Z
+MOVE	006a73e0	split_fixable	->	agree_pdb	1	??RCThingFilter_IsUnconscious@@QBE_NABVCThing@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

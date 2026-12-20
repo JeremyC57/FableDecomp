@@ -1,0 +1,2 @@
+??RCThingFilter_IsUnconscious@@QBE_NABVCThing@@@Z
+?IsQuestFailed@CQuestManager@@QBE_NABVCCharString@@@Z

@@ -31552,3 +31552,5 @@ address	symbol	status	leaf_given
 0055a3d0	?Initialise@CDraggable@NUISystem@@UAEXXZ	RELOCATION_MATCH	?Initialise@CDraggable@NUISystem@@UAEXXZ
 007331e0	?IsBlocking@CTCCombat@@QBE_NXZ	RELOCATION_MATCH	?IsBlocking@CTCCombat@@QBE_NXZ
 004349e0	?IsInitialFadeActive@CDisplayEngine@@QBE_NXZ	RELOCATION_MATCH	?IsInitialFadeActive@CDisplayEngine@@QBE_NXZ
+004af280	?IsQuestFailed@CQuestManager@@QBE_NABVCCharString@@@Z	RELOCATION_MATCH	?IsQuestFailed@CQuestManager@@QBE_NABVCCharString@@@Z
+006a73e0	??RCThingFilter_IsUnconscious@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsUnconscious@@QBE_NABVCThing@@@Z

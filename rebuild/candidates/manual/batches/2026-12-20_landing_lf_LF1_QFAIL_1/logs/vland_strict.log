@@ -1,0 +1,7 @@
+addr       parity           behav  name
+004af280   MATCH            PASS   IsQuestFailed
+006a73e0   MATCH            PASS   operator()
+
+WINS: 2
+  004af280 MATCH CQuestManager::?IsQuestFailed@CQuestManager@@QBE_NABVCCharString@@@Z
+  006a73e0 MATCH CThingFilter_IsUnconscious::??RCThingFilter_IsUnconscious@@QBE_NABVCThing@@@Z

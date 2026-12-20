@@ -1,0 +1,6 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: operator ??RCThingFilter_IsUnconscious@@QBE_NABVCThing@@@Z: 14 class-token rows, 9 define or spell it (preprocessed text)
+orphan check: 2254 landed candidate objects
+orphan check: symbol cache 2254 hits, 0 compiled ($S/orphan_cache)
+  ??RCThingFilter_IsUnconscious@@QBE_NABVCThing@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ?IsQuestFailed@CQuestManager@@QBE_NABVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared

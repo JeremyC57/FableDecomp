@@ -27629,7 +27629,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006a73e0'
-        Module = '_global'
+        Module = 'CThingFilter_IsUnconscious'
         Source = '00/6a/CThingFilterIsUnconscious_operator_006a73e0.cpp'
         TestSource = '00/6a/CThingFilterIsUnconscious_operator_006a73e0_test.cpp'
         PassPattern = 'AUTO_TINY_006a73e0_TEST PASS'
@@ -27776,7 +27776,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004af280'
-        Module = '_global'
+        Module = 'CQuestManager'
         Source = '00/4a/CThingFilterIsUnconscious_operator_004af280.cpp'
         TestSource = '00/4a/CThingFilterIsUnconscious_operator_004af280_test.cpp'
         PassPattern = 'AUTO_TINY_004af280_TEST PASS'
