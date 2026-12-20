@@ -1,0 +1,7 @@
+orphan check: 3 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15630 live self addresses added)
+orphan check: 3 symbols lose their last address
+orphan check: 23913 landed candidate objects
+orphan check: symbol cache 23909 hits, 4 compiled ($S/orphan_cache)
+  ?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@@@QAEXPAUCMemoryDataInputStreamReader@@PAVCBrainUpdateZone@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@@@QAEXPAVCMemoryDataInputStream@@PAVCBrainUpdateZone@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@VCMusicSetEntry@@@@QBEXAAUCMemoryDataInputStreamReader@@PAVCMusicSetEntry@@@Z: 0 landed objects define or reference it, 0 not cleared

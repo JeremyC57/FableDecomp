@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00466beb   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00466beb   WARN SHARED_HEADER_AVAILABLE CBrainUpdateZone (engine/CBrainUpdateZone.h)
+00466beb   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryIn<CBrainUpdateZone>
+00466c8e   RELOCATION_MATCH PASS   TransferBinaryIn
+0046b9b0   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+0046b9b0   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+0046b9b0   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryIn
+0046ba4b   RELOCATION_MATCH PASS   TransferBinaryIn
+
+WINS: 4
+  00466beb RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryIn@VCBrainUpdateZone@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCBrainUpdateZone@@@std@@@Z
+  00466c8e RELOCATION_MATCH CPersistTraits<CBrainUpdateZone>::?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@@@QAEXAAVCMemoryDataInputStream@@AAVCBrainUpdateZone@@@Z
+  0046b9b0 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryIn@VCMusicSetEntry@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCMusicSetEntry@@@std@@@Z
+  0046ba4b RELOCATION_MATCH CPersistTraits<CBrainUpdateZone>::?TransferBinaryIn@?$CPersistTraits@VCMusicSetEntry@@@@QAEXAAVCMemoryDataInputStream@@AAVCMusicSetEntry@@@Z

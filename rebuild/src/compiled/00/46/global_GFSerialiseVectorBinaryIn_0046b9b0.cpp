@@ -1,5 +1,5 @@
 // GFSerialiseVectorBinaryIn(CMemoryDataInputStream& stream, vector<CMusicSetEntry>& out) -- read the element count, resize the music-set vector, then read every entry in place through its traits
-// Leaf: GFSerialiseVectorBinaryIn
+// Leaf: ??$GFSerialiseVectorBinaryIn@VCMusicSetEntry@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCMusicSetEntry@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0046B9B0, 155 bytes, `ret` (__fastcall: the stream in ecx, the vector in edx).
 // Identity: the catalog's <CBrainUpdateZone> is propagated. Load half of CPersistContext::TransferBinary @ 0x0046B92A, the
 //   MusicSetEntries (+0x60) transfer of the landed CSoundDef::Transfer 0x0046A9CE (save half 0x0046B958); Ego_r.pdb
@@ -62,7 +62,7 @@ public:
 template <class T> struct CPersistTraits {
     T DefaultVal;
     CPersistTraits() : DefaultVal() { }
-    void TransferBinaryIn(CMemoryDataInputStreamReader& stream, T* out) const;   // 0x0046BA4B
+    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value);   // 0x0046BA4B (FableWin.pdb / Ego_d: ?TransferBinaryIn@?$CPersistTraits@VCMusicSetEntry@@@@QAEXAAVCMemoryDataInputStream@@AAVCMusicSetEntry@@@Z)
 };
 FABLE_FORCEINLINE void ReadCount(CMemoryDataInputStreamReader& stream, long* out)
 {
@@ -78,6 +78,6 @@ void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStreamReader& stream, 
     ReadCount(stream, &count);
     out.resize(count);
     for (long i = 0; i < count; ++i)
-        traits.TransferBinaryIn(stream, &out[i]);
+        traits.TransferBinaryIn(stream, out[i]);
 }
 template void __fastcall GFSerialiseVectorBinaryIn<CMusicSetEntry>(CMemoryDataInputStreamReader& stream, std::vector<CMusicSetEntry>& out);

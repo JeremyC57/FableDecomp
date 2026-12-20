@@ -1,0 +1,5 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 23913 landed candidate objects
+orphan check: symbol cache 23913 hits, 0 compiled ($S/orphan_cache)
+  ?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@@@QAEXAAVCMemoryDataInputStream@@AAVCBrainUpdateZone@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@VCMusicSetEntry@@@@QAEXAAVCMemoryDataInputStream@@AAVCMusicSetEntry@@@Z: 0 landed objects define or reference it, 0 not cleared

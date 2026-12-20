@@ -1,0 +1,1 @@
+$S/land_lf_LF18_PTRAITS_1/own_head/00466beb.obj $S/land_lf_LF18_PTRAITS_1/own_head/00466c8e.obj $S/land_lf_LF18_PTRAITS_1/own_head/0046b9b0.obj $S/land_lf_LF18_PTRAITS_1/own_head/0046ba4b.obj

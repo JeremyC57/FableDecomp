@@ -1,0 +1,1 @@
+0046ba4b.obj : error LNK2005: "public: void __thiscall CPersistTraits<class CBrainUpdateZone>::TransferBinaryIn(class CMemoryDataInputStream *,class CBrainUpdateZone *)" (?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@@@QAEXPAVCMemoryDataInputStream@@PAVCBrainUpdateZone@@@Z) already defined in 00466c8e.obj

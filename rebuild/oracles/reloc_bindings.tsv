@@ -7724,7 +7724,6 @@ __imp__OpenMutexW@12	0143fe24	00403480
 ??$insert@U?$_List_iterator@VCStringParserCommentBoundaries@@U?$_Const_traits@VCStringParserCommentBoundaries@@@std@@@std@@@?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAEXU?$_List_iterator@VCStringParserCommentBoundaries@@U?$_Nonconst_traits@VCStringParserCommentBoundaries@@@std@@@1@U?$_List_iterator@VCStringParserCommentBoundaries@@U?$_Const_traits@VCStringParserCommentBoundaries@@@std@@@1@1@Z	004638a1	00463871
 ??0?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@ABV?$allocator@VCStringParserCommentBoundaries@@@1@@Z	00404690	00463871
 ?resize@?$vector@VCDefString@@@std@@QAEXIABVCDefString@@@Z	004658df	00465852
-?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@@@QAEXPAUCMemoryDataInputStreamReader@@PAVCBrainUpdateZone@@@Z	00466c8e	00466beb
 ?resize@?$vector@VCBrainUpdateZone@@@std@@QAEXIABVCBrainUpdateZone@@@Z	00466d9c	00466beb
 ??0?$CPersistTraits@VCBrainBehaviour@@@@QAE@XZ	004670f5	00467090
 ?TransferBinaryIn@?$CPersistTraits@VCBrainBehaviour@@@@QAEXPAUCMemoryDataInputStreamReader@@PAVCBrainBehaviour@@@Z	004671ca	0046712b
@@ -11730,7 +11729,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GFSerialiseVectorBinaryOut_CMusicEntry_0046b422@@YIXPAVCDataOutputStream@@PAUSValue@@@Z	0046b422	0046b3f4
 ?GFSerialiseVectorBinaryIn_CBrainUpdateZo_0046b9b0@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z	0046b9b0	0046b92a
 ?GFSerialiseVectorBinaryOut_CActionInputC_0046b958@@YIXPAVCDataOutputStream@@PAUSValue@@@Z	0046b958	0046b92a
-?TransferBinaryIn@?$CPersistTraits@VCMusicSetEntry@@@@QBEXAAUCMemoryDataInputStreamReader@@PAVCMusicSetEntry@@@Z	0046ba4b	0046b9b0
 ?resize@?$vector@VCMusicSetEntry@@@std@@QAEXIABVCMusicSetEntry@@@Z	0046bb59	0046b9b0
 ?GFSerialiseVectorBinaryIn_CBrainUpdateZo_0046be89@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z	0046be89	0046be1f
 ?GFSerialiseVectorBinaryOut_CReverbEnviro_0046be4d@@YIXPAVCDataOutputStream@@PAUSValue@@@Z	0046be4d	0046be1f
@@ -46332,3 +46330,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@2@@Z	0071f8f0	0071f8f0
 ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@@std@@QAE@XZ	007208e0	007208e0
 ??1?$map@VCCharString@@U?$pair@JVCDateAndTime@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@@std@@QAE@XZ	00720e80	00720e80
+?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@@@QAEXAAVCMemoryDataInputStream@@AAVCBrainUpdateZone@@@Z	00466c8e	00466beb
+?TransferBinaryIn@?$CPersistTraits@VCMusicSetEntry@@@@QAEXAAVCMemoryDataInputStream@@AAVCMusicSetEntry@@@Z	0046ba4b	0046b9b0

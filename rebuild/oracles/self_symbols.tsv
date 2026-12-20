@@ -1546,7 +1546,7 @@ address	symbol	status	leaf_given
 00466b65	?TransferBinary_00466b65@CPersistContext@@QAEXPAUSValue@@@Z	RELOCATION_MATCH	TransferBinary_00466b65
 00466b93	??$GFSerialiseVectorBinaryOut@VCBrainUpdateZone@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCBrainUpdateZone@@@std@@@Z	RELOCATION_MATCH	??$GFSerialiseVectorBinaryOut@VCBrainUpdateZone@@@@
 00466beb	??$GFSerialiseVectorBinaryIn@VCBrainUpdateZone@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCBrainUpdateZone@@@std@@@Z	RELOCATION_MATCH	??$GFSerialiseVectorBinaryIn@VCBrainUpdateZone@@@@
-00466c8e	?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@@@QAEXPAVCMemoryDataInputStream@@PAVCBrainUpdateZone@@@Z	RELOCATION_MATCH	?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@
+00466c8e	?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@@@QAEXAAVCMemoryDataInputStream@@AAVCBrainUpdateZone@@@Z	RELOCATION_MATCH	?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@@@QAEXAAVCMemoryDataInputStream@@AAVCBrainUpdateZone@@@Z
 00466d9c	?resize@CRetailVector_elem12@@QAEXKABUSElement12@@@Z	RELOCATION_MATCH	resize
 00466de5	?erase@?$vector@VCBrainUpdateZone@@V?$allocator@VCBrainUpdateZone@@@std@@@std@@QAEPAVCBrainUpdateZone@@PAV3@0@Z	MATCH	?erase@?$vector@VCBrainUpdateZone@@
 00466f54	?_Fill_n_v12@@YIPAUV12@@PAU1@IPBU1@@Z	MATCH	_Fill_n<unsigned_long*,unsigned_int,unsigned_long>
@@ -1608,7 +1608,7 @@ address	symbol	status	leaf_given
 0046b92a	?TransferBinary_0046b92a@CPersistContext@@QAEXPAUSValue@@@Z	RELOCATION_MATCH	TransferBinary_0046b92a
 0046b958	??$GFSerialiseVectorBinaryOut@VCMusicSetEntry@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCMusicSetEntry@@@std@@@Z	RELOCATION_MATCH	GFSerialiseVectorBinaryOut
 0046b9b0	??$GFSerialiseVectorBinaryIn@VCMusicSetEntry@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCMusicSetEntry@@@std@@@Z	RELOCATION_MATCH	GFSerialiseVectorBinaryIn
-0046ba4b	?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@@@QAEXPAVCMemoryDataInputStream@@PAVCBrainUpdateZone@@@Z	RELOCATION_MATCH	?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@
+0046ba4b	?TransferBinaryIn@?$CPersistTraits@VCMusicSetEntry@@@@QAEXAAVCMemoryDataInputStream@@AAVCMusicSetEntry@@@Z	RELOCATION_MATCH	?TransferBinaryIn@?$CPersistTraits@VCMusicSetEntry@@@@QAEXAAVCMemoryDataInputStream@@AAVCMusicSetEntry@@@Z
 0046bb59	?resize@CRetailVector_elem12@@QAEXKABUSElement12@@@Z	RELOCATION_MATCH	resize
 0046bba2	?erase@?$vector@VCMusicSetEntry@@V?$allocator@VCMusicSetEntry@@@std@@@std@@QAEPAVCMusicSetEntry@@PAV3@0@Z	MATCH	?erase@?$vector@VCMusicSetEntry@@
 0046bd11	?Fill_n@@YIPAUV12@@PAU1@IPBU1@@Z	MATCH	_Fill_n<unsigned_long*,unsigned_int,unsigned_long>

@@ -1,0 +1,3 @@
+?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@@@QAEXPAUCMemoryDataInputStreamReader@@PAVCBrainUpdateZone@@@Z	00466c8e
+?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@@@QAEXPAVCMemoryDataInputStream@@PAVCBrainUpdateZone@@@Z	00466c8e,0046ba4b
+?TransferBinaryIn@?$CPersistTraits@VCMusicSetEntry@@@@QBEXAAUCMemoryDataInputStreamReader@@PAVCMusicSetEntry@@@Z	0046ba4b

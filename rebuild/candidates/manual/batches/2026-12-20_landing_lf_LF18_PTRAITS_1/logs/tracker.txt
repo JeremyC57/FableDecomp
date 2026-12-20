@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00466c8e	split_unknown	->	agree_pdb	1	?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@@@QAEXAAVCMemoryDataInputStream@@AAVCBrainUpdateZone@@@Z
+MOVE	0046ba4b	split_unknown	->	agree_pdb	1	?TransferBinaryIn@?$CPersistTraits@VCMusicSetEntry@@@@QAEXAAVCMemoryDataInputStream@@AAVCMusicSetEntry@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

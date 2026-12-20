@@ -1,5 +1,5 @@
 // GFSerialiseVectorBinaryIn<CBrainUpdateZone>(CMemoryDataInputStream& stream, vector<CBrainUpdateZone>& out) -- read the element count, resize the vector to it (new elements zeroed zones), then read every zone in place through CPersistTraits<CBrainUpdateZone>
-// Leaf: ??$GFSerialiseVectorBinaryIn@VCBrainUpdateZone@@@@
+// Leaf: ??$GFSerialiseVectorBinaryIn@VCBrainUpdateZone@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCBrainUpdateZone@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00466BEB, 163 bytes, __fastcall (stream in ecx, out in edx), plain `ret`; y-off + size TU
 //         (EBP frame, `leave`), like the landed GFSerialiseVectorBinaryIn<NInventory::CItem> 0x005C2AD8.
 // Callees: CDataInputStream::ReadWithSrcChunkOverflow @ 0x00993CA0 (the count read's slow path),
@@ -67,7 +67,7 @@ public:
 template <class T> struct CPersistTraits;
 template <> struct CPersistTraits<CBrainUpdateZone> {
     CBrainUpdateZone DefaultVal;
-    void TransferBinaryIn(CMemoryDataInputStreamReader* stream, CBrainUpdateZone* value);  // 0x00466C8E
+    void TransferBinaryIn(CMemoryDataInputStream& stream, CBrainUpdateZone& value);  // 0x00466C8E (Ego_r / FableWin ?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@@@QAEXAAVCMemoryDataInputStream@@AAVCBrainUpdateZone@@@Z)
 };
 
 FABLE_FORCEINLINE void ReadCount(CMemoryDataInputStreamReader& stream, long* out)
@@ -85,7 +85,7 @@ void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStreamReader& stream, 
     ReadCount(stream, &count);
     out.resize(count);
     for (long i = 0; i < count; ++i)
-        traits.TransferBinaryIn(&stream, &out[i]);
+        traits.TransferBinaryIn(stream, out[i]);
 }
 
 template void __fastcall GFSerialiseVectorBinaryIn<CBrainUpdateZone>(CMemoryDataInputStreamReader& stream, std::vector<CBrainUpdateZone>& out);
