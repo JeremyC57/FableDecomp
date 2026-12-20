@@ -83,3 +83,12 @@ B needs, besides a clone of `FullDecomp` merged into `FullDecomp-B`:
   kit that fails A's re-gate goes back to B through the log with the gate's stop line.
 - **Retail check after merging:** once a batch of B's kits has landed, A runs a census refresh. The grade counts (RELOCATION_MATCH /
   MATCH / LIBRARY) must not drop, and DIFFER must stay at 1 (0x007E2A60, known). A posts the result in the log.
+
+## When the list is done: ask for more (owner, 2026-12-20)
+
+Owner: "if B finishes all its work correctly, it may request in the coordination log to get more assigned." "Correctly" means:
+- every address in B_LIST.tsv is landed, or B has written down why it stays open (a held row, a ruling it waits on);
+- every kit B sent has landed through A's queue, or B has fixed and resent the ones that came back;
+- A's census refresh after B's last batch shows no grade dropped and DIFFER still 1.
+Then B writes one `B->A:` line in `docs/journal/2026-11/COORDINATION_LOG.md` asking for more. A answers there with a new list file under
+`agents/B/` (a new band or group), a claim line, and the matching addresses added to A's pause list. B starts nothing new before that answer.
