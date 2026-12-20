@@ -1,0 +1,9 @@
+old	new	address	note
+?Run@T@@QAEXXZ	?UpdateStaticMeshAlpha@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitiveHandle@@J@Z	00b31ff0	the self (respell_batch)
+?Run_00b9d650@Sub@@QAEXXZ	?UpdateStaticMeshAlpha@CEnginePrimitiveManagerStaticMeshesBase@@QAEXABVCEnginePrimitiveHandle@@J@Z	00b31ff0	the call / reference to 0x00B9D650 (respell_batch)
+?Run@T@@QAEXXZ	?UpdateRepeatedZSprite@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z	00b32000	the self (respell_batch)
+?Run_00baa780@Sub@@QAEXXZ	?UpdateRepeatedZSprite@CEnginePrimitiveManagerRepeatedZSprites@@QAEXABVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z	00b32000	the call / reference to 0x00BAA780 (respell_batch)
+?M@S@@QAEXPAUA@@D@Z	?UpdateStaticMeshAlpha@CEnginePrimitiveManagerStaticMeshesBase@@QAEXABVCEnginePrimitiveHandle@@J@Z	00b9d650	the self (respell_batch)
+?UpdateRepeatedZSprite@CEnginePrimitiveManagerRepeatedZSprites_Methods@@QAEXABVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z	?UpdateRepeatedZSprite@CEnginePrimitiveManagerRepeatedZSprites@@QAEXABVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z	00baa780	the self (respell_batch)
+?UpdatePrimitive@CEngine_01436e80@@QAEXPAVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@@@Z	?UpdateRepeatedZSprite@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z	00bfa8a0	the call / reference to 0x00B32000 (respell_batch)
+?SetupPrimitiveDesc@CLocalDetailPrimitiveMeshZSpriteBatch@@QAE?AUCAddPrimitiveDesc@@XZ	?SetupPrimitiveDesc@CLocalDetailPrimitiveMeshZSpriteBatch@@AAE?AUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@XZ	00bfa8a0	the call / reference to 0x00BF9FA0 (respell_batch)
