@@ -3981,7 +3981,6 @@ __chkstk	00bfea30	00ab6060
 ??0C3DMeshFileEngineMaterialChunk@@QAE@XZ	00ac56f0	00ac6180
 ??_7C3DMeshFileClothChunk@@6B@	0129f008	00ac66a0
 ??_7C3DOptimisedMeshBase@@6B@	0129f048	00ac6ae0
-?Erase@CRetailTree_erase00ad14e0@@QAEXPAUnode@1@@Z	00ad14e0	00ad2f60
 ?helper2@CTCLook@@QAE_NPAULoc@@PAUArg@@@Z	00514c10	00ad3940
 ?Insert@CRetailTree_00ad4480@@QAEPAUSIterator@N_00ad1800@@PAU23@PAUSNode@@1ABUSValue@@1@Z	00ad42c0	00ad4480
 ?Erase@CRetailTree_erase00ad3300@@QAEXPAUnode@1@@Z	00ad3300	00ad4f30
@@ -46286,3 +46285,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ??1?$map@JUCFileBlock@CEngineStaticMapFileBlockManager@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@4@@std@@QAE@XZ	00b44320	00b44320
 ??1?$_Rb_tree@DU?$pair@$$CBDVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBDVCCharString@@@std@@@2@U?$less@D@2@V?$allocator@U?$pair@$$CBDVCCharString@@@std@@@2@@std@@QAE@XZ	009ef430	009ef430
 ??1?$map@DVCCharString@@U?$less@D@std@@V?$allocator@U?$pair@$$CBDVCCharString@@@std@@@3@@std@@QAE@XZ	009ef8b0	009ef8b0
+??1?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAE@XZ	00ad2f60	00ad2f60
+??1?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAE@XZ	00ad39a0	00ad39a0
