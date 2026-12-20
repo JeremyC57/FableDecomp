@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00af3f30	split_unknown	->	split_fixable	2	?GetNoActiveParticles@CParticleSystem@NParticleEngine@@QBEJXZ
+MOVE	00af3f70	split_unknown	->	split_fixable	2	?GetNoActiveDecals@CParticleSystem@NParticleEngine@@QBEJXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

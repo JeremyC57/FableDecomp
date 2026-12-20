@@ -1,0 +1,2 @@
+?GetNoActiveDecals@CParticleSystem@NParticleEngine@@QBEJXZ
+?GetNoActiveParticles@CParticleSystem@NParticleEngine@@QBEJXZ

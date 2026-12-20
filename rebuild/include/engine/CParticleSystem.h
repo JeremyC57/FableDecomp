@@ -154,6 +154,13 @@ public:CParticleSystem();virtual ~CParticleSystem();
  // 0x00AED623). Declaration only: no layout change.
  void InterpolateTo(const CParticleSystem& other, float t);
 #endif
+#ifdef FABLE_RETAIL_CPARTICLESYSTEM_GETNOACTIVE
+ // B1 opt-in (kit B_PSYSNOACTIVE_1, rows 0x00AF3F30 / 0x00AF3F70): Ego_r.pdb / FableWin.pdb ?GetNoActiveParticles@CParticleSystem@NParticleEngine@@QBEJXZ
+ // and ?GetNoActiveDecals@...@QBEJXZ (public const, out of line; callers CParticleEmitter::GetNoParticles 0x00AEDCA0 / GetNoDecals 0x00AEDCD0).
+ // Declarations only: no layout change.
+ long GetNoActiveParticles() const;
+ long GetNoActiveDecals() const;
+#endif
 #ifdef FABLE_RETAIL_CPARTICLESYSTEM_UPDATE
  // PDB accessors, donor02F3F4C0 and native AF5330/AF5380/AF22C0.
  const CParticleEmitter& GetParentEmitter()const{return *PParentEmitter;}

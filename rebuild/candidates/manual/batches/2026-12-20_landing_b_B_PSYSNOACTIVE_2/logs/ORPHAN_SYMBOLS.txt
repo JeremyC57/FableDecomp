@@ -1,0 +1,3 @@
+?CParticleSystem_GetNoActiveDecals@@YIJPAUCParticleSystem@@@Z	00af3f30,00af3f70
+?GetNoActiveDecals@CParticleSystem@@QAEJXZ	00af3f70
+?GetNoActiveParticles@CParticleSystem@@QAEJXZ	00af3f30

@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00aedca0   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00aedca0   WARN RELOC_NAME: ?GetNoActiveParticles@CParticleSystem@NParticleEngine@@QBEJXZ -> 00af3f30 labelled 'NParticleEngine::CParticleSystem::GetNoActiveDecals'
+00aedca0   RELOCATION_MATCH PASS   GetNoParticles
+00aedcd0   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00aedcd0   RELOCATION_MATCH PASS   GetNoDecals
+00af3f30   WARN STANDIN_LEAF ?GetNoActiveParticles@CParticleSystem@NParticleEngine@@QBEJXZ (catalog NParticleEngine::CParticleSystem::GetNoActiveDecals; names another function)
+00af3f30   MATCH            PASS   GetNoActiveDecals
+00af3f70   MATCH            PASS   GetNoActiveDecals
+
+WINS: 4
+  00aedca0 RELOCATION_MATCH CParticleEmitter::?GetNoParticles@CParticleEmitter@@QAEJXZ
+  00aedcd0 RELOCATION_MATCH CParticleEmitter::?GetNoDecals@CParticleEmitter@@QAEJXZ
+  00af3f30 MATCH CParticleSystem::?GetNoActiveParticles@CParticleSystem@NParticleEngine@@QBEJXZ
+  00af3f70 MATCH CParticleSystem::?GetNoActiveDecals@CParticleSystem@NParticleEngine@@QBEJXZ

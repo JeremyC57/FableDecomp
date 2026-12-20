@@ -1,0 +1,1 @@
+00af3f70.obj : error LNK2005: "long __fastcall CParticleSystem_GetNoActiveDecals(struct CParticleSystem *)" (?CParticleSystem_GetNoActiveDecals@@YIJPAUCParticleSystem@@@Z) already defined in 00af3f30.obj

@@ -4010,8 +4010,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ?GetCount@CDecalGroup@@QBEHXZ	00af3f70	00aed220
 ?EnterTimelineEnd@CParticleSystem@@QAEXXZ	00af4070	00aed250
 ?GetParticleStats@CParticleSystem@@QAEXPAUCParticleStats@@@Z	00af43b0	00aed290
-?GetNoActiveParticles@CParticleSystem@@QAEJXZ	00af3f30	00aedca0
-?GetNoActiveDecals@CParticleSystem@@QAEJXZ	00af3f70	00aedcd0
 ??0CParticleEmitter@@QAE@XZ	00af0380	00af0650
 ?DatabaseCopy@CParticleEmitter@@QAEXABU1@@Z	00aeefe0	00af0650
 ??1CBankSecondaryBase@@UAE@XZ	009fc690	00af1600
@@ -46311,3 +46309,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ?clear@?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@@std@@QAEXXZ	00b2f020	00b2f020
 ?clear@?$_Rb_tree@JU?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Select1st@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@QAEXXZ	00b44250	00b44250
 ?clear@?$_Rb_tree@KU?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@2@@std@@QAEXXZ	00bce510	00bce510
+?GetNoActiveParticles@CParticleSystem@NParticleEngine@@QBEJXZ	00af3f30	00aedca0
+?GetNoActiveDecals@CParticleSystem@NParticleEngine@@QBEJXZ	00af3f70	00aedcd0

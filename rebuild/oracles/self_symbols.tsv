@@ -20428,8 +20428,8 @@ address	symbol	status	leaf_given
 00af3da0	?M@C00af3da0@@QAEJXZ	MATCH	DoSizeof
 00af3dc0	?GetSystemCost@CParticleSystem@NParticleEngine@@QAEXAAVCParticleSystemCost@2@@Z	RELOCATION_MATCH	GetSystemCost
 00af3ee0	?GetApproximateTotalSplineLength@CParticleSystem@@QAEMXZ	MATCH	GetApproximateTotalSplineLength
-00af3f30	?CParticleSystem_GetNoActiveDecals@@YIJPAUCParticleSystem@@@Z	MATCH	GetNoActiveDecals
-00af3f70	?CParticleSystem_GetNoActiveDecals@@YIJPAUCParticleSystem@@@Z	MATCH	GetNoActiveDecals
+00af3f30	?GetNoActiveParticles@CParticleSystem@NParticleEngine@@QBEJXZ	MATCH	?GetNoActiveParticles@CParticleSystem@NParticleEngine@@QBEJXZ
+00af3f70	?GetNoActiveDecals@CParticleSystem@NParticleEngine@@QBEJXZ	MATCH	?GetNoActiveDecals@CParticleSystem@NParticleEngine@@QBEJXZ
 00af3fb0	?GetBoundingSphereWorldSpace@CParticleSystem@@QAE_NPAVC3DBoundingSphere@@MPAUCParticleUpdateParameters@@@Z	MATCH	GetBoundingSphereWorldSpace
 00af4010	?Initialise@CParticleSystem@@QAE_NPAVCIEngine@@PAUCParticleUpdateParameters@@PAVCEnginePrimitiveHandle@@@Z	MATCH	Initialise
 00af4070	?EnterTimelineEnd@CParticleSystem@@QAEXXZ	MATCH	EnterTimelineEnd
