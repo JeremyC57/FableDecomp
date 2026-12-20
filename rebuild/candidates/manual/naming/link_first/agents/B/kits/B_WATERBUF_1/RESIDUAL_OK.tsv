@@ -1,0 +1,5 @@
+symbol	reason
+??1A@@QAE@XZ	respell_batch: the text census greps `A::~A`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0099EAE0
+??1A@@QAE@XZ	respell_batch: the text census greps `A::~A`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00AC1EE0
+??1B@@QAE@XZ	respell_batch: the text census greps `B::~B`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0099B510
+??1B@@QAE@XZ	respell_batch: the text census greps `B::~B`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A63200
