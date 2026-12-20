@@ -1,0 +1,11 @@
+--- $S/p9_lf4/tools/mk_lf4.sh	2026-12-20 00:15:12.661523518 +0000
++++ mk_lf11.sh	2026-12-20 09:32:15.456942306 +0000
+@@ -13,7 +13,7 @@
+ for f in $K/src/*.cpp; do a=$(basename $f .cpp); [[ $a == *_test ]] && continue; d=$(ls rebuild/src/compiled/*/*/*_$a.cpp 2>/dev/null | head -1); [ -n "$d" ] || { echo "no landed file for $a"; exit 1; }; cp $f $d; done
+ for f in $K/src/*_test.cpp; do [ -e "$f" ] || continue; a=$(basename $f _test.cpp); d=$(ls rebuild/tests/*/*/*_${a}_test.cpp 2>/dev/null | head -1); [ -n "$d" ] || { echo "no landed test for $a"; exit 1; }; cp $f $d; done
+ git status --short | wc -l; git diff > $K/edits.patch
+-R4BARG=""; [ -s $K/R4B.tsv ] && R4BARG="--r4b $K/R4B.tsv"; [ -s $K/ICOPY.tsv ] && R4BARG="$R4BARG --icopy $K/ICOPY.tsv"
++R4BARG=""; [ -s $K/R4B.tsv ] && R4BARG="--r4b $K/R4B.tsv"; [ -s $K/ICOPY.tsv ] && R4BARG="$R4BARG --icopy $K/ICOPY.tsv"; [ -s $K/DROPDEF.tsv ] && R4BARG="$R4BARG --dropdef $K/DROPDEF.tsv"
+ nice -n 5 python3 $RB build $K/KIT.tsv $OUT --hand $K/HAND.tsv --kit-id $KIT --headers $R4BARG --cache "$FABLE_CENSUS_CACHE" 2>&1 | tail -14
+ echo BUILD_END
+ [ -d $OUT ] || exit 2
