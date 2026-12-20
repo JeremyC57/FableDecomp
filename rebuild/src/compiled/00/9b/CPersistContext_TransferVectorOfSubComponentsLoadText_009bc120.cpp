@@ -35,7 +35,7 @@ template<class T> inline long __fastcall CBasicString<T>::Compare(const T* a,con
 template<class T> inline bool CBasicString<T>::operator==(const T* text) const
 { return Compare(PData,text)==0; }
 CCharString __fastcall operator+(const char*,const CCharString&);
-CPersistContext::CPersistContext(CStringParser& parser,void (__fastcall *error_handler)(const CCharString&),bool use_defaults,const CDefinitionManager* pdef_manager,const CSymbolMap* psymbols,CCharString* pstring_to_clear)
+inline CPersistContext::CPersistContext(CStringParser& parser,void (__fastcall *error_handler)(const CCharString&),bool use_defaults,const CDefinitionManager* pdef_manager,const CSymbolMap* psymbols,CCharString* pstring_to_clear)
 {
     Mode=MODE_LOAD_TEXT;
     PDefinitionManager=pdef_manager;

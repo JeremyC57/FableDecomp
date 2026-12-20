@@ -17444,7 +17444,7 @@ address	symbol	status	leaf_given
 009bac80	?TransferVectorSaveText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableVectorGenericType@@@Z	RELOCATION_MATCH	TransferVectorSaveText
 009bad60	?TransferObjectSaveText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableComponentGenericType@@@Z	RELOCATION_MATCH	TransferObjectSaveText
 009bada0	?TransferSubComponentSaveText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableSubComponentGenericType@@@Z	RELOCATION_MATCH	?TransferSubComponentSaveText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableSubComponentGenericType@@@Z
-009badd0	??0CPersistContext@@QAE@PAVCStringParser@@P6AXPAVCCharString@@@Z_NPAVCDefinitionManager@@PAVCSymbolMap@@1@Z	MATCH	??0CPersistContext
+009badd0	??0CPersistContext@@QAE@AAVCStringParser@@P6IXABVCCharString@@@Z_NPBVCDefinitionManager@@PBVCSymbolMap@@PAV2@@Z	MATCH	??0CPersistContext@@QAE@AAVCStringParser@@P6IXABVCCharString@@@Z_NPBVCDefinitionManager@@PBVCSymbolMap@@PAV2@@Z
 009bae10	??0CPersistContext@@QAE@AAVCCharString@@@Z	MATCH	??0CPersistContext@@QAE@AAVCCharString@@@Z
 009bae30	??0CPersistContext@@QAE@AAVCMemoryDataInputStream@@_N@Z	MATCH	??0CPersistContext@@QAE@AAVCMemoryDataInputStream@@_N@Z
 009bae50	??0CPersistContext@@QAE@AAVCDataOutputStream@@_N@Z	MATCH	??0CPersistContext@@QAE@AAVCDataOutputStream@@_N@Z

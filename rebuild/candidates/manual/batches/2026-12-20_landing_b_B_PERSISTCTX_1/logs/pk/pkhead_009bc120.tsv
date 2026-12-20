@@ -1,0 +1,21 @@
+# leaf ?TransferVectorOfSubComponentsLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableVectorOfSubComponentsGenericType@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetStringPos@CStringParser@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetFilename@CStringParser@@QBEABVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetErrorCallback@CStringParser@@QBEP6IXABVCCharString@@@ZXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1CPersistContext@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetAsSingleTransfer@CPersistContext@@QAEXXZ
+EQ	EQ	009badd0	b,c	strong	60	60	n	n	??0CPersistContext@@QAE@AAVCStringParser@@P6IXABVCCharString@@@Z_NPBVCDefinitionManager@@PBVCSymbolMap@@PAV2@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?PeekData@?$CBasicString@D@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@std@@QAEXPAU?$_List_node@VCStringParserCommentBoundaries@@@2@I@Z
+EQ	EQ	00411570	b,c	pickany	40	40	n	n	?Compare@?$CBasicString@D@@KIJPBD0@Z
+EQ	EQ	004115a0	a,b	pickany	88	88	y	y	??8?$CBasicString@D@@QBE_NPBD@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?TransferIn@?$CPersistTraits@J@@QAEXAAVCPersistContext@@AAVCStringParser@@AAJ@Z
+NEQ	NEQ	00403a10	b,c	pickany	14	15	n	n	?GetAsCharArray@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??8CCharString@@QBE_NPBD@Z
+NEQ	NEQ	009bb0d0	a,b	strong	50	50	y	y	?CleanOutLine@CPersistContext@@IAEXJJ@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@VCStringParserCommentBoundaries@@@std@@U12@V?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAEXXZ
+EQ	EQ	004046b0	a,a2,b	pickany	62	62	y	y	??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+NEQ	NEQ	004046b0	b	pickany	5	62	n	n	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+EQ	EQ	004047a0	b	pickany	35	35	n	n	??1CStringParser@@UAE@XZ

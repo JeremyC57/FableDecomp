@@ -1,0 +1,7 @@
+addr       parity           behav  name
+009bbcc0   RELOCATION_MATCH PASS   TransferSubComponentLoadText
+009bc120   RELOCATION_MATCH PASS   TransferVectorOfSubComponentsLoadText
+
+WINS: 2
+  009bbcc0 RELOCATION_MATCH CPersistContext::?TransferSubComponentLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableSubComponentGenericType@@@Z
+  009bc120 RELOCATION_MATCH CPersistContext::?TransferVectorOfSubComponentsLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableVectorOfSubComponentsGenericType@@@Z

@@ -32,7 +32,7 @@ public:
     virtual bool AreDefaultValsApplied()=0;
     virtual void SetDefaulValsApplied(bool)=0;
 };
-CPersistContext::CPersistContext(CStringParser& parser,void (__fastcall *error_handler)(const CCharString&),bool use_defaults,const CDefinitionManager* pdef_manager,const CSymbolMap* psymbols,CCharString* pstring_to_clear)
+inline CPersistContext::CPersistContext(CStringParser& parser,void (__fastcall *error_handler)(const CCharString&),bool use_defaults,const CDefinitionManager* pdef_manager,const CSymbolMap* psymbols,CCharString* pstring_to_clear)
 {
     Mode=MODE_LOAD_TEXT;
     PDefinitionManager=pdef_manager;

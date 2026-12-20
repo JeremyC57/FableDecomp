@@ -1,0 +1,5 @@
+addr       parity           behav  name
+009badd0   MATCH            PASS   CPersistContext
+
+WINS: 1
+  009badd0 MATCH CPersistContext::??0CPersistContext@@QAE@AAVCStringParser@@P6IXABVCCharString@@@Z_NPBVCDefinitionManager@@PBVCSymbolMap@@PAV2@@Z

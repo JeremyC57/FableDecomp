@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	009badd0	split_fixable	->	agree_pdb	1	??0CPersistContext@@QAE@AAVCStringParser@@P6IXABVCCharString@@@Z_NPBVCDefinitionManager@@PBVCSymbolMap@@PAV2@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

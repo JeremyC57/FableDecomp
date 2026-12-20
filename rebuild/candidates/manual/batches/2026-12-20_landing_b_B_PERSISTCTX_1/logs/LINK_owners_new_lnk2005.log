@@ -1,0 +1,1 @@
+009bc120.obj : error LNK2005: "protected: void __thiscall CPersistContext::CleanOutLine(long,long)" (?CleanOutLine@CPersistContext@@IAEXJJ@Z) already defined in 009bbcc0.obj

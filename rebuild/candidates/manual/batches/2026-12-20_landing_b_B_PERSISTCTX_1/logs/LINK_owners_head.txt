@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+009bc120.obj : error LNK2005: "public: __thiscall CPersistContext::CPersistContext(class CStringParser &,void (__fastcall*)(class CCharString const &),bool,class CDefinitionManager const *,class CSymbolMap const *,class CCharString *)" (??0CPersistContext@@QAE@AAVCStringParser@@P6IXABVCCharString@@@Z_NPBVCDefinitionManager@@PBVCSymbolMap@@PAV2@@Z) already defined in 009bbcc0.obj
+009bc120.obj : error LNK2005: "protected: void __thiscall CPersistContext::CleanOutLine(long,long)" (?CleanOutLine@CPersistContext@@IAEXJJ@Z) already defined in 009bbcc0.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_b_B_PERSISTCTX_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found
