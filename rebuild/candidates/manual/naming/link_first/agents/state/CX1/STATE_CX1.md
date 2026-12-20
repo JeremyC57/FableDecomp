@@ -471,3 +471,81 @@ Trial: 0x00C098C0 as `template PKCTRKeyedList<CListItem, unsigned long, &CListIt
   kit (~7-9 rows) or keep AM_MEDIA_TYPE owners via HAND callee renames; decide after re-reading 00cac4a0 / 00ca8370.
 - Also open and cheap-looking: 00cb1900 CBaseList::RemoveHeadI (binder 00cb1030 stand-in), 00ca7200 ~CRendererInputPin (jmp 0x00CA8940 whose self is the
   stand-in ??1CVolume_00ca8940; that is ~CBaseInputPin), CGenericList dtors 00ca7a10 / 00caeea0 (parents' funclet spellings first; DSPIN_1 notes).
+
+## CX1e (Opus, fifth producer) took over 2026-12-20 04:2x
+- PPBASE_1 landed 70572202b1. wt_cx1 reset to tip (it held the PPBASE_1 build). In-flight $S/p7_inflight/CX1.txt = CODASRC/CODADTOR + MTYPE addresses.
+- 0x00C3CF40 = ~CCodaSource (NAME_FIXES.tsv, contested line + 0x00C44170 = ?Release@CCodaSource@@UAEXXZ). Evidence: CODAApi.lib CodaContext.obj
+  ??1CCodaSource sequence (vptr, Release, [esi+54h] queue Release, ~CCodaObject) = retail under /EHsc (NOT byte-equal: retail is an older native
+  build; 0x00C44170 182 v 186 bytes, IsCreated at [eax+8] v [eax+0Ch]); vftable 0x012B5A88 per engine/CCodaSource.h; real ~CAIStateGroup_
+  CreatureUseCoverBase is 0x00902F71 (MAE, landed, ??_G 0x00902F9D in RTTI 0x0128D31C; class 80 bytes v the +0x54 member). Main: correction, not contest.
+- CODASRC_1 as first scoped is blocked by a cascade: ~CCodaSource on CCodaSource.h emits ?Release@CCodaBufferQueue@@AAEXXZ (0x00C44550, landed
+  ?Release@CircularQueue@@QAEXXZ; SDK CodaBufferQueue.obj body byte-identical, 48 bytes) and ??1CCodaBufferQueue@@QAE@XZ (0x00C3CF30, landed
+  ??1CircularQueue). Their binders 0x00C43810 / 0x00C43EC0 are CCodaSource members on local CircularQueue models -> the whole CircularQueue family.
+  Main ruled: (C) now = CX1_CODADTOR_1; (A) later = planned family kit CX1_CODAQ_1 (CircularQueue -> CCodaBufferQueue on the shared header, SDK names
+  checked one by one: only Release proven byte-identical), then CX1_CODASRC_1 (0x00C3CF40 + funclets 01214f80/88 + ??_7 012b5a88 + 0x00C42D60),
+  then CX1_CODASRC_2 (0x00C44170 port). Keep the NAME_FIXES lines until then. Do CODAQ_1 after the cheaper link clears.
+  CircularQueue family: selves 00c3cf30 00c442c0 00c442d0 00c442f0 00c44360 00c443d0 00c44430 00c44460 00c44550; rows naming it: 00c432f0 00c43370
+  00c437c0 00c43810 00c43910 00c43a10 00c43b30 00c43de0 00c43e20 00c43ec0 00c43f80 00c44270 00c44320 00c5b300 00c72c40 00c73050 (+ 00c3cf40).
+- CX1_CODADTOR_1 (kits/CX1_CODADTOR_1): 0x00C3D0D0 ~CCoda2DSource, 0x00C3D0E0 ~CCoda3DSource, implicit form (DEFDTOR harness) via guarded add-only
+  opt-ins FABLE_RETAIL_CCODA{2D,3D}SOURCE_IMPLICIT_DTOR (hdr.patch; the user-declared empty dtor stores its vptr: DIFFER 11 v 5). Callee
+  ??1CCodaSource@@UAE@XZ unresolved until CODASRC_1 (ruled). LEFT_ADD (b): 00c3d8b0 / 00c3d910 (slot ??_E placeholder rows), 00c449a0 (noslot ??_G).
+  proot_s = proot_c + that patch (tries). Started bg.sh 04:44 (kits/codadtor.out).
+- CX1_MTYPE_1 (kits/CX1_MTYPE_1): 7 X_self (00cb1bd0 00cb1d60 00cb1f70 00cb1e50 00cb2020 00ca8370 00cac4a0) + X_binder 00cab990 (owner 00cac4a0);
+  local-model tag fix `typedef struct _AMMediaType {..} AM_MEDIA_TYPE`; 00cb1e50 param -> const AM_MEDIA_TYPE&; 00cb2020 new body (class CMediaType,
+  Set(const CMediaType&) -> Set((AM_MEDIA_TYPE&)rt)); 00cac4a0 -> CDynamicOutputPin::ChangeOutputFormat(const AM_MEDIA_TYPE*, __int64, __int64, double).
+  orig/ = HEAD sources. Open question: funclet rows 01216c60 (parent 00ca8370) and 012170e0 (parent 00cac4a0) keep the old parent self in
+  self_symbols.tsv unless the tool updates them; watch the tracker step. Queued by qrun.sh after CODADTOR (kits/qrun.out).
+- 05:0x MTYPE_1 first build: 00ca8370 objeq FAIL (a typedef shifts EH $L/$T numbering -> 00ca8370 names the tag _AMMediaType directly, no typedef:
+  objeq PASS); 00cb2020 / 00cac4a0 header-policy gains (local CMediaType / CDynamicOutputPin where shared headers exist) -> moved onto
+  engine/CMediaType.h (opt-in FABLE_RETAIL_CMEDIATYPE_SET) and engine/CDynamicOutputPin.h (FABLE_RETAIL_CDYNAMICOUTPUTPIN_CHANGEOUTPUTFORMAT);
+  both asserts pinned with FABLE_STATIC_ASSERT_AT(27 / 42) (hdr.patch; roots proot_m). Rows on those headers need #include "rebuild_abi.h"
+  (CMediaType.h does not include it). META evidence needs a key per KIT address (finish_cx1 KeyError otherwise).
+- Tests link the row object only for symbols they reference (unresolved row externals are tolerated): a test that calls the row's old
+  spelling LINK_FAILs (00cb1900); standalone tests (most mtype ones) need no change.
+- Census residual entries refreshed for 00c554e0 00c55510 00c55540 00c55570 00c555a0 00c555d0 00ca85e0 (drv.py, w/resid1.txt).
+- CX1_BLIST_1 (kits/CX1_BLIST_1): 00cb1900 -> ?RemoveHeadI@CBaseList@@IAEPAXXZ (list item), 00cb13f0 RemoveI QAE->IAE, binder 00cb1030 via
+  CGenericList<CMsg>::RemoveHead (pick-any copy; retail out-of-line at 0x00CB0CC0, no row); LEFT (b) 00caff70; new test src/00cb1900_test.cpp.
+- CX1_RIPIN_1 (kits/CX1_RIPIN_1): 00ca8940 -> ??1CBaseInputPin@@UAE@XZ on engine/CBasePin.h (local novtable CBaseInputPin), 00ca7200 implicit
+  ~CRendererInputPin, X_binder 00ca7c80; LEFT (b) 00ca71e0.
+- Queue (kits/QUEUE.txt, qrun2.out): CODADTOR_1 (gating 05:08), BLIST_1, MTYPE_1, RIPIN_1.
+- Open-list survey outside libpk: w/open_nonlib.tsv (239 open: 150 std, 45 no-proposal collisions, rest pdb/one-pdb/sdk). Looked at 00bfc410
+  (self right; binders 00be6090 real fn on Native::EdgeStrip local model + 00bfc860 slot ??_G): needs a 00be6090 port.
+- 05:12 CODADTOR_1 GATES_PASS 01d78d3928, reported; main queued it 57d821bb97. Main: 3d "1 symbol loses its last address" for a retired
+  stand-in no landed object defines/references is a clean retirement (say so in README).
+- Main: placeholder ??1CUnprovenObject_00c3d8b0/_00c3d910 binders = slot-0 ??_E of the 2D/3D vftables -> NAME_FIXES lines written
+  (??_ECCoda2DSource@@UAEPAXI@Z / ??_ECCoda3DSource@@UAEPAXI@Z; gthin shape, under the slot hold).
+- Gotchas: (1) EH-framed self respell: the tool's leafmap lacks the __ehhandler$<self> pair -> add a map-only HAND line
+  (owner, __ehhandler$OLD, __ehhandler$NEW, target `-`). (2) Behaviour test pass string is the catalog PassPattern (00cb1900:
+  PERSISTTRAITS_DTOR_OK), not always "<addr>_TEST PASS". (3) A local typedef in an EH row shifts $L/$T numbering (objeq).
+- 05:2x queue qrun3.out: BLIST_1 (test fixed), RIPIN_1 (+ehhandler HAND), MTYPE_1 (+2 ehhandler HAND lines, hdr opt-ins).
+- 05:3x main stopped BLIST_1 at ship check (CBaseList modelled locally twice) -> new shared header engine/CBaseList.h (hdr.patch, new file;
+  vendor wxlist.h model incl. CGenericList<T>); 00cb13f0 / 00cb1900 / 00cb1030 + the new 00cb1900 test on it (test uses a probe on raw storage).
+  Local CBaseList models elsewhere at tip: 38 rows (class CBaseList), CGenericList: 29 (main's follow-up list). proot_b = proot_c + the header.
+- RIPIN_1 cut to 0x00CA8940 (+X_binder 00ca7c80): 0x00CA7200's new self ??1CRendererInputPin@@UAE@XZ clashes with strong stand-in
+  definitions in the adjustor-thunk rows 0x00CA6170/80/90 (empty ~CRendererInputPin written to emit the vftables) -> 00ca7200 held
+  (kits/CX1_RIPIN_1/held/), needs those rows' emission changed first.
+- MTYPE_1: --headers stop "012170e0: HEAD text does not compile" (funclet row including the parent) -> funclet rows 012170e0 / 01216c60 added
+  as X_self owners + ehhandler map-only HAND lines. Queue qrun4.out: BLIST_1, RIPIN_1, MTYPE_1.
+- 05:3x RIPIN_1 GATES_PASS 87e184094c (reported); BLIST_1 regated GATES_PASS 5c187df471 on engine/CBaseList.h (main committed it alone ef067316bb).
+- MTYPE_1 header problem: --headers recompiles the funclet row 012170e0 (includes 00cac4a0's source) against HEAD headers -> fails. Main ruling (c):
+  header-only kit CX1_MTYPEHDR_1 (no rows; hdr.patch = the two opt-ins + pinned asserts) GATES_PASS f0d734b444 (4b 3 includers 0 differ), reported.
+  MTYPE_1's hdr.patch moved away; tools/wait_mtypehdr.sh (kits/qrun8.out) waits for the opt-ins at tip, then queues MTYPE_1. Report on pass.
+- Wrapper fixes: mk_cx1.sh cleans untracked rebuild/include too; skips an empty src/ glob.
+- Main follow-up list (not mine): 38 CBaseList / 29 CGenericList local models; adjustor rows 00ca6170/80/90 strong ~CRendererInputPin (blocks 00ca7200);
+  respell_batch gap (including row compiled against HEAD headers with parent's new text).
+- CODAQ_1 evidence (CX1e, w/coda/cmp.py: CODAApi.lib Release objects v retail, relocations masked): byte-IDENTICAL: 00c44360 ?Create@CCodaBufferQueue@@AAE_NI@Z
+  (100), 00c442f0 ?GetDesc@CCodaBufferQueue@@QAEXPAU_CQUEUEDESC@@@Z (35), 00c442c0 ?GetBuffer@CCodaBufferQueue@@QBEAAVCSalBuffer@@I@Z (12),
+  00c442d0 ?GetBufferTime@CCodaBufferQueue@@QBE_JI@Z (17), 00c44430 ?IsBufferValid@CCodaBufferQueue@@QBE_NI@Z (39), 00c3cf30 ??1CCodaBufferQueue@@QAE@XZ
+  (5, CodaSource.obj), 00c44550 ?Release@CCodaBufferQueue@@AAEXXZ (48). Native fork (structure only, like RemoveBuffer): 00c443d0 Flush (86 bytes, 39 diffs),
+  00c44460 AddBuffer (229, 69 diffs). Landed names today: CircularQueue::Allocate/GetInfo/GetItem/GetTime/GetItemAtIndex/~/Release/Clear/Enqueue.
+  Note access: Create/Flush/AddBuffer/Release are private (AAE) in the SDK -> CCodaSource (and the queue's other users) need friendship as the SDK header has.
+
+## CX1e resume point (2026-12-20 ~07:3x, context nearly full)
+- Landed: CODADTOR_1 (db1b06b0ce), RIPIN_1 (205a86557c), BLIST_1 (1e9915a525). MTYPEHDR_1 queued by main (6690f11cfe), not landed at hand-back.
+- CX1_MTYPE_1: built, no hdr.patch (moved to MTYPEHDR_1). tools/wait_mtypehdr.sh (still running, output kits/qrun8.out) polls every 5 min; when
+  the opt-ins are at tip it queues MTYPE_1 through qrun.sh (build_only + gate). Successor: read kits/qrun8.out + gate/CX1_MTYPE_1.log;
+  on GATES_PASS report to main (7 X_self + 2 funclet X_self + X_binder 00cab990; cleared 00cb2020, 00cb1f70 split, 00cab990 binding); on a
+  stop, check the funclet owners 012170e0 / 01216c60 first (first time funclet rows are X_self owners) and the 2 ehhandler HAND lines.
+- In-flight: the 10 MTYPE_1 addresses only.
+- Next by order: CX1_CODAQ_1 (family plan + evidence above) -> CODASRC_1 -> CODASRC_2; then the open list (w/open_nonlib.tsv).
+- Holds added: 00ca7200 (adjustor-thunk clash), 00c3cf40 (behind CODAQ). NAME_FIXES: 00c3cf40, 00c44170, 00c3d8b0, 00c3d910 (all contested, sent).
