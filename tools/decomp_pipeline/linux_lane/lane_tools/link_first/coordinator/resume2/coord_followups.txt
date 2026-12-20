@@ -8,3 +8,10 @@ LF4_DELDATA_1 (queued 1ea15af7ca) added 11 row-local COldFileFormat* class model
 VSTUB_1 (landed 7549b6539d) models CTCForcePushPower locally in two rows (0x007A5440, 0x007A6160); fold into one shared model / guarded opt-in later
 libpk hierarchy: 40 ??1T dtors storing CTypedListBase vftable 0x012B1AB0 belong to derived keyed-list classes (two derivation levels), not PKCTRList<T>; never use Codex's ??1?$PKCTRList names for them (would give a second address one name). Needs libpk class hierarchy recovery first (CX1d finding 2026-12-20; trial 00c098c0 ??1?$PKCTRKeyedList@UCListItem... RELOCATION_MATCH, not built).
 NTCMessages message classes (CMessageOnSetThingOwner modelled locally in 0x007E8310, 0x007E8590 and now 0x007E8330; CMessageOnPickup / OnMorphChanged / OnMeshReplaced / ClearPrimitives local in their rows): create engine/NTCMessages_<Class>.h shared models when respell_batch can add new headers (LF5_TCMSG_1).
+
+2026-12-20 contested libpk destructor names (CX1d, advisor ruling in EXTRA_RULES):
+- 0x00C2CD90 has landed as ??1?$PKCTRList@UCEvent@@@@UAE@XZ, but its ??_G 0x00C2CFC0 sits in the derived table 0x012B4670 (ctor 0x00C2CDA0, not landed). The real ~PKCTRList<CEvent> is 0x00C15150 (abstract table 0x012B2848).
+- 0x00C2DDE0 has landed as ??1?$PKCTRList@UCSegment@@@@UAE@XZ, but its ??_G 0x00C2DFC0 sits in the derived table 0x012B4788. The real ~PKCTRList<CSegment> is 0x00C2DCC0 (abstract table 0x012B4740).
+- Both are on the libpk hold list (41 entries) and in agents/state/CX1/NAME_FIXES_CX1d.tsv.
+- To do: the census/tracker needs a "contested" mark so these two stop counting as agree_pdb. No such field exists yet; add one before the next census commit.
+- Then respell both in the libpk hierarchy pass, together with the CEvent / CSegment instances.
