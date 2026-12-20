@@ -1,0 +1,4 @@
+address	leaf
+005c0754	??_GCEventReceivedItemInInventory@NEntityEvents@@UAEPAXI@Z
+00864e00	??_GCEventHeroHasBeenSpokenToByVillagers@NEntityEvents@@UAEPAXI@Z
+0087dd70	??_GCEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z
