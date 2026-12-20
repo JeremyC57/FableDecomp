@@ -1011,7 +1011,6 @@ __stricmp	00bfeba8	004fb880
 ?_Erase@CRetailDeadEntityMap@NThingManager@@QAEXPAUSDeadEntityNode@2@@Z	00527860	005236f0
 ?FreeTree_CTreeOwner_00527860@CTreeOwner_00527860@@QAEXPAUSNode@@@Z	00527860	00527860
 ?Erase@CRetailTree_erase00527860@@QAEXPAUnode@1@@Z	00527860	00528ca0
-?Erase@CRetailTree_erase00527910@@QAEXPAUnode@1@@Z	00527910	00528e00
 ?Erase@CRetailTree_erase00527950@@QAEXPAUnode@1@@Z	00527950	00528e90
 ??_7CThingPhysical@@6B@	01244e84	005296b0
 ?DeleteHelper@CThingBuilding@@QAEXXZ	004c73b0	005299a0
@@ -1408,7 +1407,6 @@ _MAX_ABILITY_LEVEL	01256188	005edea3
 ?h_005fa0d5@@YGHHHH@Z	005f9da3	005fa0d5
 ??$sort@PAU?$pair@JW4EHeroAbility@@@std@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@std@@YIXPAU?$pair@JW4EHeroAbility@@@0@0V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@Z	005fa3dd	005fa47d
 ?TeleportHero@CTCTeleporter@@QAEXXZ	007dfcf0	005fbd20
-?Erase@CRetailTree_erase00613ae0@@QAEXPAUnode@1@@Z	00613ae0	00616970
 ?DeleteData@?$CCountedPointer@V?$vector@_KV?$allocator@_K@std@@@std@@@@SIXPAX@Z	006174f0	00618660
 ?_M_insert_overflow@CRegionExitMarkerVector@@QAEXPAUSRegionExitMarker@@ABU2@ABU__false_type@@K_N@Z	006182f0	00618ca0
 ?InsertN@CRetailVector_00618ef0@@QAEXPAUSElement8@@KABU2@@Z	00617fd0	00618ef0
@@ -2560,7 +2558,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ?clear@list_T_00883320@std@@QAEXXZ	00882c00	00883320
 ?clear@list_T_00883c00@std@@QAEXXZ	00882b80	00883c00
 ?clear@list_T_00883c80@std@@QAEXXZ	00882c00	00883c80
-?Erase@CRetailTree_erase00882bc0@@QAEXPAUnode@1@@Z	00882bc0	00883d60
 ??0CIDrawEnvironmentRadialBlurParameters@@QAE@ABU0@@Z	00885a80	008857e0
 ?InterpolateRadialBlurParams@CEnvironmentSpellEffectInterface@@SI?AUCRadialBlurParams@1@MABU21@0@Z	008854a0	008857e0
 ?InterpolateRadialBlurPositionParams@CEnvironmentSpellEffectInterface@@SI?AUCRadialBlurPositionParams@1@MABU21@0@Z	00885680	008857e0
@@ -46319,3 +46316,9 @@ __real@40c90fdb	0128f608	00b4ac10
 ??1?$map@W4EOpinionReactionType@@W4EOpinionAttitudeType@@U?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionAttitudeType@@@std@@@4@@std@@QAE@XZ	0067bd70	0067bd70
 ??1?$map@W4EOpinionReactionType@@W4EOpinionTargetingConditionType@@U?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionTargetingConditionType@@@std@@@4@@std@@QAE@XZ	0067be00	0067be00
 ??1?$map@W4EOpinionReactionType@@MU?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@M@std@@@3@@std@@QAE@XZ	0067be90	0067be90
+??1?$_Rb_tree@W4EGameAction@@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@U?$_Select1st@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@@3@U?$less@W4EGameAction@@@3@V?$allocator@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@@3@@std@@QAE@XZ	00528e00	00528e00
+??1?$map@W4EGameAction@@U?$pair@VC3DVector@@J@std@@U?$less@W4EGameAction@@@3@V?$allocator@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@@3@@std@@QAE@XZ	00529e50	00529e50
+??1?$_Rb_tree@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@PAVCComponent@NUISystem@@@std@@@5@U?$less@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@5@V?$allocator@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE@XZ	00616970	00616970
+??1?$map@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@PAVCComponent@NUISystem@@U?$less@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@std@@V?$allocator@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@PAVCComponent@NUISystem@@@std@@@7@@std@@QAE@XZ	00617180	00617180
+??1?$_Rb_tree@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@PAU123@U?$_Identity@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@U?$less@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@5@V?$allocator@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@5@@std@@QAE@XZ	00883d60	00883d60
+??1?$set@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@U?$less@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@V?$allocator@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@5@@std@@QAE@XZ	00884220	00884220

@@ -1,0 +1,6 @@
+??$_Destroy@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@YAXPAPAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@Z
+??1?$_Rb_tree_base@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@U12@V?$allocator@U?$_Rb_tree_node@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAE@XZ
+?clear@?$_Rb_tree@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@PAU123@U?$_Identity@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@U?$less@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@5@V?$allocator@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@5@@std@@QAEXXZ
+?deallocate@?$allocator@U?$_Rb_tree_node@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAEXPAU?$_Rb_tree_node@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@2@I@Z
