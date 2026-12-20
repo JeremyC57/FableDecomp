@@ -1276,3 +1276,10 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   - 0x004AB170's row-text `inline ~CScriptThing() {}` moves into a guarded, off-by-default header opt-in, so every ??_GCScriptThing / ~CScriptThing copy compiles from one text.
   - 0x004AB170's object stays objeq.
   - If a 5th row or another new opt-in is needed, the kit is held rather than grown.
+- **Compare family A held (coordinator, LF7).** With the approved LESS_VIA_COMPARE opt-in, the 7 _Rb_tree rows grade RELOCATION_MATCH. But their `#pragma optimize("s")` TUs emit /Os pick-any copies of proven spellings that differ from the homes:
+  - Compare: 37 bytes against the home's 40;
+  - ??M?$CBasicString@D@@QBE_NABV0@@Z;
+  - ??MCCharString;
+  - less<CCharString>;
+  - _M_create_node.
+  Compare's copy is reached from the leaf, so this is R4b's differing-copy case and stops the family. The opt-in patch is not landed for them. HEAD avoided it only through made-up local names.
