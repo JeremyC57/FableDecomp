@@ -1932,9 +1932,7 @@ __CIfmod	00bfeb28	006f99b0
 ??_7CMessageOnMorphChanged@@6B@	01265bb0	0071b800
 ??4CDefPointerVector@@QAEAAU0@ABU0@@Z	00721150	0071cd90
 ?SendMessage@CThing@@QAEXPAUCBase@@@Z	004c7820	0071e130
-?FreeTree_CTreeOwner_0071f8f0@CTreeOwner_0071f8f0@@QAEXPAUSNode@@@Z	0071f8f0	0071f8f0
 ?copy_sgi@@YIPAUCDefPointer@@PAU1@00ABUrandom_access_iterator_tag@@PAJ@Z	0071fa60	00720810
-?Erase@CRetailTree_erase0071f8f0@@QAEXPAUnode@1@@Z	0071f8f0	007208e0
 ?InsertionSort_007212d0@@YIXPAUSElement12@@0USCompare@@@Z	007212d0	00721890
 ?UnguardedInsertionSortAux_0071f570@@YIXPAUSElement12@@00USCompare@@@Z	0071f570	00721890
 ?InsertionSort_00721360@@YIXPAUSElement24@@0USCompare@@@Z	00721360	007218e0
@@ -46331,3 +46329,6 @@ __real@40c90fdb	0128f608	00b4ac10
 ??1?$_Rb_tree@_KU?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@U?$_Select1st@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@std@@QAE@XZ	00528ca0	00528ca0
 ??1?$map@_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@5@@std@@QAE@XZ	00529d20	00529d20
 ?Reset@?$CCountedPointer@VCOptimisedMesh@QuadricOptimiserInternals@@@@QAEXPAVCOptimisedMesh@QuadricOptimiserInternals@@@Z	00aa4460	00aa4210
+?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@2@@Z	0071f8f0	0071f8f0
+??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@@std@@QAE@XZ	007208e0	007208e0
+??1?$map@VCCharString@@U?$pair@JVCDateAndTime@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@@std@@QAE@XZ	00720e80	00720e80

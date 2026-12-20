@@ -1,0 +1,9 @@
+addr       parity           behav  name
+007223d0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007223d0   WARN SHARED_HEADER_AVAILABLE CTCHeroMorph (engine/CTCHeroMorph.h)
+007223d0   WARN RELOC_NAME: ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@2@@Z -> 0071f8f0 labelled '_unattributed::FreeTree_CTreeOwner_0071f8f0'
+007223d0   WARN RELOC_NAME: ?_Destroy_range_CFlash@@YIXPAUCFlash@@0PAUAlloc@@@Z -> 005b26e9 labelled '_global::ForEachElem0x4__scalar_deleting_destruct_005b26e9'
+007223d0   RELOCATION_MATCH PASS   ~CTCHeroMorph
+
+WINS: 1
+  007223d0 RELOCATION_MATCH CTCHeroMorph::??1CTCHeroMorph@@UAE@XZ
