@@ -590,7 +590,7 @@ mv = {x: (st(b.get(x)), st(a.get(x))) for x in set(b) | set(a) if st(b.get(x)) !
 exp = {r['address'].lower(): (r['from'], r['to']) for r in csv.DictReader(open(sys.argv[3]), delimiter='\t')}
 bad = [f'UNEXPECTED {x} {v}' for x, v in mv.items() if exp.get(x) != v] + [f'MISSING {x} {v}' for x, v in exp.items() if x not in mv]
 print(f'moves {len(mv)} expected {len(exp)}'); print(*bad, sep='\n')
-for x, v in sorted(mv.items()): print('MOVE', x, v[0], '->', v[1], a[x].get('n_spellings'), a[x].get('self_leaf'), sep='\t')
+for x, v in sorted(mv.items()): print('MOVE', x, v[0], '->', v[1], (a.get(x) or {}).get('n_spellings'), (a.get(x) or {}).get('self_leaf'), sep='\t')
 g = [x for x in a if x in b and (a[x].get('n_spellings') or 0) > (b[x].get('n_spellings') or 0) and x not in exp]
 print('addresses that gain a spelling outside EXPECTED_MOVES:', len(g), *g)
 sys.exit(1 if bad or g else 0)
