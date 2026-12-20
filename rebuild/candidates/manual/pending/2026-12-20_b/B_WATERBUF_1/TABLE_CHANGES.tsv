@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	??1A@@QAE@XZ	0099eae0	00564870	respell_batch B_WATERBUF_1: every binder of this spelling is respelt (00564870)
+delete	??1A@@QAE@XZ	00ac1ee0	00b6d4b0	respell_batch B_WATERBUF_1: every binder of this spelling is respelt (00b6d4b0)
+delete	??1B@@QAE@XZ	0099b510	00564870	respell_batch B_WATERBUF_1: every binder of this spelling is respelt (00564870)
+delete	??1B@@QAE@XZ	00a63200	00b6d4b0	respell_batch B_WATERBUF_1: every binder of this spelling is respelt (00b6d4b0)
+add	?DeleteConstantBuffers@CEngineWaterRenderer@@AAEXXZ	00b6d4b0	00b6d4b0	respell_batch B_WATERBUF_1: the PDB spelling, bound by 00b6d4b0

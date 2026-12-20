@@ -1,0 +1,6 @@
+address	new_symbol	basis	evidence	lane
+00b6d4b0	?DeleteConstantBuffers@CEngineWaterRenderer@@AAEXXZ	pdb	FableWin.pdb + Ego_r.pdb (private member); retail symbol map tier P2 (bytes + control flow); Ego_r members ForegroundIndexBuffers +0x0c / ForegroundTextureIndexBuffers +0x20 / ForegroundTextureVertexBuffers +0x34 are the offsets the three calls use; self respell of the landed row	TRUTH
+00ac1ee0	?Uninitialise@CIndexBuffer@@QAEXXZ	pdb	the landed self of 0x00AC1EE0 (Ego_r.pdb); binder 0x00B6D4B0 respelt from the stand-in ??1A@@QAE@XZ	C
+00a63200	?Uninitialise@CVertexBufferWin32@@QAEXXZ	pdb	the landed self of 0x00A63200 (Ego_r.pdb); binder 0x00B6D4B0 respelt from the stand-in ??1B@@QAE@XZ	C
+0099eae0	??1CCharString@@QAE@XZ	pdb	the landed self of 0x0099EAE0; binder 0x00564870 respelt from the stand-in ??1A@@QAE@XZ	B
+0099b510	??1CWideString@@QAE@XZ	pdb	the landed self of 0x0099B510; binder 0x00564870 respelt from the stand-in ??1B@@QAE@XZ	B
