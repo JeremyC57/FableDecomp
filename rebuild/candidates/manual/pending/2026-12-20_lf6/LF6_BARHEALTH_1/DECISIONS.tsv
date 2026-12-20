@@ -1,0 +1,6 @@
+address	new_symbol	basis	evidence	lane
+0065707e	??0?$CCountedPointer@VCQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@@@QAE@PAVCQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@@Z	pdb	counted-pointer ctor, Ego_r.pdb spelling; its retail caller 0x0064F885 now binds this row instead of a local-model pick-any copy	C
+00654b36	??$?0VCQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@ABV?$CCountedPointer@VCQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@@@@Z	pdb	converting counted-pointer copy ctor, Ego_r.pdb spelling; 0x0064F885 now binds this row instead of a local-model pick-any copy	C
+00654b0a	?ReleaseData@?$CCountedPointer@VCQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@@@QAEXXZ	pdb	CCountedPointer<CQuestInfoElementBar>::ReleaseData, Ego_r.pdb spelling; 0x0064F885 now binds this row instead of a local-model pick-any copy	C
+0064a450	??0CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@QAE@ABVCThingPhysical@@ABVCRGBColour@@JM@Z	pdb	CQuestInfoElementBar thing-bar ctor, Ego_r.pdb + FableWin.pdb spelling (declared by the header opt-in); 0x0064F885 binds it	C
+0064a3ed	?AddElement@CDrawQuestInfo@NPlayerGui@@AAEXV?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@Z	pdb	CDrawQuestInfo::AddElement, Ego_r.pdb spelling; 0x0064F885 binds it through the shared header	C

@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+delete	??$?0UCQuestInfoElementBar@NPlayerGui@@@?$CCountedPointer@UCQuestInfoElement@NPlayerGui@@@NPlayerGui@@QAE@ABV?$CCountedPointer@UCQuestInfoElementBar@NPlayerGui@@@1@@Z	00654b36	0064f885	respell_batch LF6_BARHEALTH_1: every binder of this spelling is respelt (0064f885)
+delete	??0?$CCountedPointer@UCQuestInfoElementBar@NPlayerGui@@@NPlayerGui@@QAE@PAUCQuestInfoElementBar@1@@Z	0065707e	0064f885	respell_batch LF6_BARHEALTH_1: every binder of this spelling is respelt (0064f885)
+delete	??0CQuestInfoElementBar@NPlayerGui@@QAE@PBVCThingPhysical@@ABVCRGBColour@@JM@Z	0064a450	0064f885	respell_batch LF6_BARHEALTH_1: every binder of this spelling is respelt (0064f885)
+delete	??1?$CCountedPointer@UCQuestInfoElementBar@NPlayerGui@@@NPlayerGui@@QAE@XZ	00654b0a	0064f885	respell_batch LF6_BARHEALTH_1: every binder of this spelling is respelt (0064f885)
+delete	?AddElement@CDrawQuestInfo@NPlayerGui@@QAEXV?$CCountedPointer@UCQuestInfoElement@NPlayerGui@@@2@@Z	0064a3ed	0064f885	respell_batch LF6_BARHEALTH_1: every binder of this spelling is respelt (0064f885)
+add	??0CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@QAE@ABVCThingPhysical@@ABVCRGBColour@@JM@Z	0064a450	0064f885	respell_batch LF6_BARHEALTH_1: the PDB spelling, bound by 0064f885
