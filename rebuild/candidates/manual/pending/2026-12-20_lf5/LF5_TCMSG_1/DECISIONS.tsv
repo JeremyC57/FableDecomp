@@ -1,0 +1,6 @@
+address	new_symbol	basis	evidence	lane
+004cb770	?GetType@CMessageClearPrimitives@NTCMessages@@UBEKXZ	pdb	FableWin.pdb 0x01CF9120 (one PDB) ?GetType@CMessageClearPrimitives@NTCMessages@@UBEKXZ; retail symbol map P1 (vt, cdx)	A
+005d8cb0	?GetType@CMessageOnPickup@NTCMessages@@UBEKXZ	pdb	FableWin.pdb 0x01E00560 (one PDB) ?GetType@CMessageOnPickup@NTCMessages@@UBEKXZ; retail symbol map P1 (vt, cdx)	A
+0071b820	?GetType@CMessageOnMorphChanged@NTCMessages@@UBEKXZ	pdb	FableWin.pdb 0x01E43B00 (one PDB) ?GetType@CMessageOnMorphChanged@NTCMessages@@UBEKXZ; retail symbol map P1 (vt, cdx)	A
+007a6670	?GetType@CMessageOnMeshReplaced@NTCMessages@@UBEKXZ	pdb	FableWin.pdb 0x026C5000 (one PDB) ?GetType@CMessageOnMeshReplaced@NTCMessages@@UBEKXZ; retail symbol map P1 (vt, cdx)	A
+007e8330	?GetType@CMessageOnSetThingOwner@NTCMessages@@UBEKXZ	pdb	FableWin.pdb 0x0258AB30 (one PDB) ?GetType@CMessageOnSetThingOwner@NTCMessages@@UBEKXZ; retail symbol map P1 (vt, cdx)	A

@@ -1,0 +1,19 @@
+action	symbol	target	witness	note
+delete	?CLandscapeBackgroundPatch_dtor_00c475f0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c475f0	00c47800	respell_batch CX1_PKLIST_5: every binder of this spelling is respelt (00c47800)
+delete	?Dtor_00c475e0@T@@QAEXXZ	00c475e0	00c476f0	respell_batch CX1_PKLIST_5: every binder of this spelling is respelt (00c476f0)
+add	??1?$PKCTRList@VCAmbientTrigger@@@@UAE@XZ	00c475e0	00c475e0	respell_batch CX1_PKLIST_5: the PDB spelling, bound by 00c475e0
+add	??1?$PKCTRList@VCAmbientChannel@@@@UAE@XZ	00c475f0	00c475f0	respell_batch CX1_PKLIST_5: the PDB spelling, bound by 00c475f0
+add	?MorphToArray@?$PKCTRList@VCAmbientTrigger@@@@UAEXXZ	00c47620	00c47620	respell_batch CX1_PKLIST_5: the PDB spelling, bound by 00c47620
+add	?MorphToTree@?$PKCTRList@VCAmbientTrigger@@@@UAEXXZ	00c47630	00c47630	respell_batch CX1_PKLIST_5: the PDB spelling, bound by 00c47630
+add	?Find@?$PKCTRList@VCAmbientTrigger@@@@UAEPAVCAmbientTrigger@@PBV2@@Z	00c47640	00c47640	respell_batch CX1_PKLIST_5: the PDB spelling, bound by 00c47640
+add	?Remove@?$PKCTRList@VCAmbientTrigger@@@@UAEXPAVCAmbientTrigger@@@Z	00c47660	00c47660	respell_batch CX1_PKLIST_5: the PDB spelling, bound by 00c47660
+add	?Add@?$PKCTRList@VCAmbientTrigger@@@@UAEXPAVCAmbientTrigger@@@Z	00c47680	00c47680	respell_batch CX1_PKLIST_5: the PDB spelling, bound by 00c47680
+add	??_G?$PKCTRList@VCAmbientTrigger@@@@UAEPAXI@Z	00c476f0	00c476f0	respell_batch CX1_PKLIST_5: the PDB spelling, bound by 00c476f0
+add	?MorphToArray@?$PKCTRList@VCAmbientChannel@@@@UAEXXZ	00c47730	00c47730	respell_batch CX1_PKLIST_5: the PDB spelling, bound by 00c47730
+add	?MorphToTree@?$PKCTRList@VCAmbientChannel@@@@UAEXXZ	00c47740	00c47740	respell_batch CX1_PKLIST_5: the PDB spelling, bound by 00c47740
+add	?Find@?$PKCTRList@VCAmbientChannel@@@@UAEPAVCAmbientChannel@@PBV2@@Z	00c47750	00c47750	respell_batch CX1_PKLIST_5: the PDB spelling, bound by 00c47750
+add	?Remove@?$PKCTRList@VCAmbientChannel@@@@UAEXPAVCAmbientChannel@@@Z	00c47770	00c47770	respell_batch CX1_PKLIST_5: the PDB spelling, bound by 00c47770
+add	?Add@?$PKCTRList@VCAmbientChannel@@@@UAEXPAVCAmbientChannel@@@Z	00c47790	00c47790	respell_batch CX1_PKLIST_5: the PDB spelling, bound by 00c47790
+add	??_G?$PKCTRList@VCAmbientChannel@@@@UAEPAXI@Z	00c47800	00c47800	respell_batch CX1_PKLIST_5: the PDB spelling, bound by 00c47800
+add	??_7?$PKCTRList@VCAmbientTrigger@@@@6B@	012b7e68	00c47600	CX1_PKLIST_5: the vftable PKCTRList<CAmbientTrigger>'s constructor 0x00C47600 stores (its only code reference); slot 4 = 0x00C476F0, slots 5-15 = the list forwarders (logs/vt_012b7e68_hand.txt)
+add	??_7?$PKCTRList@VCAmbientChannel@@@@6B@	012b7ea8	00c47710	CX1_PKLIST_5: the vftable PKCTRList<CAmbientChannel>'s constructor 0x00C47710 stores (its only code reference); slot 4 = 0x00C47800, slots 5-15 = the list forwarders (logs/vt_012b7ea8_hand.txt)

@@ -1,0 +1,1394 @@
+diff --git a/rebuild/src/compiled/00/c4/CBase_CBase_00c475e0.cpp b/rebuild/src/compiled/00/c4/CBase_CBase_00c475e0.cpp
+index 0193c2d991..ec8d6288b9 100644
+--- a/rebuild/src/compiled/00/c4/CBase_CBase_00c475e0.cpp
++++ b/rebuild/src/compiled/00/c4/CBase_CBase_00c475e0.cpp
+@@ -1,9 +1,17 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// PKCTRList<CAmbientTrigger>::~PKCTRList() -- the per-instance list destructor: nothing to release; the base CTypedListBase destructor's vtable
++//   store (root vtable 0x012B1AB0) is all that remains (`mov dword ptr [ecx],12B1AB0h ; ret`: the list's own vptr store is dead)
++// Leaf: ??1?$PKCTRList@VCAmbientTrigger@@@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C475E0, 7 bytes. Called by PKCTRList<CAmbientTrigger>'s scalar deleting destructor 0x00C476F0 (slot 4 of the
++//   list's abstract vtable 0x012B7E68, stored by its constructor 0x00C47600; slot 11 is the landed PKCTRList<CAmbientTrigger>::GetFirst 0x00C476A0).
++// Identity: DESCRIPTIVE-by-library (libpk has no PDB; the trace path names libpk\PKCTRList.h), as the landed PKCTRList<CListItem> row
++//   0x00C098B0: libpk/PKCTRList.h FABLE_RETAIL_PKCTRLIST_DTOR declares the out-of-line virtual destructor; its body is empty, defined
++//   here for the CAmbientTrigger instance.
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
++
++class CAmbientTrigger;           // the item type of this list instance (as the landed PKCTRList<CAmbientTrigger>::GetFirst 0x00C476A0)
++
++template <class T> PKCTRList<T>::~PKCTRList()
++{
++}
++template PKCTRList<CAmbientTrigger>::~PKCTRList();
+diff --git a/rebuild/src/compiled/00/c4/CBase_CBase_00c475f0.cpp b/rebuild/src/compiled/00/c4/CBase_CBase_00c475f0.cpp
+index 0193c2d991..a54f1f4c45 100644
+--- a/rebuild/src/compiled/00/c4/CBase_CBase_00c475f0.cpp
++++ b/rebuild/src/compiled/00/c4/CBase_CBase_00c475f0.cpp
+@@ -1,9 +1,17 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// PKCTRList<CAmbientChannel>::~PKCTRList() -- the per-instance list destructor: nothing to release; the base CTypedListBase destructor's vtable
++//   store (root vtable 0x012B1AB0) is all that remains (`mov dword ptr [ecx],12B1AB0h ; ret`: the list's own vptr store is dead)
++// Leaf: ??1?$PKCTRList@VCAmbientChannel@@@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C475F0, 7 bytes. Called by PKCTRList<CAmbientChannel>'s scalar deleting destructor 0x00C47800 (slot 4 of the
++//   list's abstract vtable 0x012B7EA8, stored by its constructor 0x00C47710; slot 11 is the landed PKCTRList<CAmbientChannel>::GetFirst 0x00C477B0).
++// Identity: DESCRIPTIVE-by-library (libpk has no PDB; the trace path names libpk\PKCTRList.h), as the landed PKCTRList<CListItem> row
++//   0x00C098B0: libpk/PKCTRList.h FABLE_RETAIL_PKCTRLIST_DTOR declares the out-of-line virtual destructor; its body is empty, defined
++//   here for the CAmbientChannel instance.
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
++
++class CAmbientChannel;           // the item type of this list instance (as the landed PKCTRList<CAmbientChannel>::GetFirst 0x00C477B0)
++
++template <class T> PKCTRList<T>::~PKCTRList()
++{
++}
++template PKCTRList<CAmbientChannel>::~PKCTRList();
+diff --git a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c476f0.cpp b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c476f0.cpp
+index d4fc18af16..a58d7ff6c5 100644
+--- a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c476f0.cpp
++++ b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c476f0.cpp
+@@ -1,9 +1,12 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?VecDel@T@@QAEPAXI@Z
+-struct T { void Dtor_00c475e0(); void* VecDel(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::VecDel(unsigned flags) {
+-    this->Dtor_00c475e0();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// PKCTRList<CAmbientTrigger>::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor of libpk's typed list front over CAmbientTrigger (vtable 0x012B7E68 slot 4): runs ~PKCTRList<CAmbientTrigger> (0x00C475E0) and frees the object when bit 0 of the flags is set
++// Leaf: ??_G?$PKCTRList@VCAmbientTrigger@@@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C476F0, 30 bytes. Default flags (no /EHsc).
++// It is the deleting destructor VC7.1 generates for the shared libpk/PKCTRList.h template instance (the explicit instantiation emits the
++// class's vtable and with it this function; the destructor is declared out of line (overlay FABLE_RETAIL_PKCTRLIST_DTOR), as retail calls it),
++// as the landed PKCTRList<CListItem> row 0x00C09E00.
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
++
++class CAmbientTrigger;           // the item type of this list instance (as the landed PKCTRList<CAmbientTrigger>::GetFirst 0x00C476A0)
++
++template class PKCTRList<CAmbientTrigger>;
+diff --git a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c47800.cpp b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c47800.cpp
+index 3dfeec5430..4ef70ac55e 100644
+--- a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c47800.cpp
++++ b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c47800.cpp
+@@ -1,15 +1,12 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
++// PKCTRList<CAmbientChannel>::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor of libpk's typed list front over CAmbientChannel (vtable 0x012B7EA8 slot 4): runs ~PKCTRList<CAmbientChannel> (0x00C475F0) and frees the object when bit 0 of the flags is set
++// Leaf: ??_G?$PKCTRList@VCAmbientChannel@@@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C47800, 30 bytes. Default flags (no /EHsc).
++// It is the deleting destructor VC7.1 generates for the shared libpk/PKCTRList.h template instance (the explicit instantiation emits the
++// class's vtable and with it this function; the destructor is declared out of line (overlay FABLE_RETAIL_PKCTRLIST_DTOR), as retail calls it),
++// as the landed PKCTRList<CListItem> row 0x00C09E00.
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c475f0(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
++class CAmbientChannel;           // the item type of this list instance (as the landed PKCTRList<CAmbientChannel>::GetFirst 0x00C477B0)
+ 
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c475f0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++template class PKCTRList<CAmbientChannel>;
+diff --git a/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47640.cpp b/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47640.cpp
+index 2410528500..11f806584a 100644
+--- a/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47640.cpp
++++ b/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47640.cpp
+@@ -1,25 +1,16 @@
+-#include "engine/C3DVector.h"
+-// Leaf: IsNewDestinationGoingToResetNavigation
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
+-class CTCCreatureNavigation;
++// PKCTRList<CAmbientTrigger>::Find -- the list forwards to its container implementation (+4): container slot 7 (+0x1C), the list itself first
++// Leaf: ?Find@?$PKCTRList@VCAmbientTrigger@@@@UAEPAVCAmbientTrigger@@PBV2@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C47640.
++// Identity (descriptive; libpk has no PDB or RTTI): slot 7 of PKCTRList<CAmbientTrigger>'s abstract vtable 0x012B7E68 (stored by its
++//   constructor 0x00C47600; slot 4 its deleting destructor 0x00C476F0, slot 11 the landed GetFirst 0x00C476A0). The member is the libpk/PKCTRList.h slot-7 forwarder (slot map
++//   there); body as the landed PKCTRList<CListItem> instance of the same member. Was a shared stand-in.
++#include "libpk/PKCTRList.h"
+ 
+-struct NavSub {
+-    virtual void v0();
+-    virtual void v1();
+-    virtual void v2();
+-    virtual void v3();
+-    virtual void v4();
+-    virtual void v5();
+-    virtual void v6();
+-    virtual bool IsReset(CTCCreatureNavigation* nav, C3DVector* dest);  // slot 7 = +0x1c
+-};
++class CAmbientTrigger;           // the item type of this list instance (as the landed PKCTRList<CAmbientTrigger>::GetFirst 0x00C476A0)
+ 
+-class CTCCreatureNavigation { public:
+-    void* f0;
+-    NavSub* ParentThing;
+-};
+-
+-bool __fastcall IsNewDestinationGoingToResetNavigation(CTCCreatureNavigation* self, int /*edx*/, C3DVector* dest)
++template<class T> T* PKCTRList<T>::Find(const T* item)
+ {
+-    return self->ParentThing->IsReset(self, dest);
+-}
+\ No newline at end of file
++    return static_cast<T*>(m_pImpl->Find(this, item));
++}
++
++template CAmbientTrigger* PKCTRList<CAmbientTrigger>::Find(const CAmbientTrigger* item);
+diff --git a/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47660.cpp b/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47660.cpp
+index e8c2ab551d..90ee689191 100644
+--- a/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47660.cpp
++++ b/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47660.cpp
+@@ -1,24 +1,16 @@
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
+-#include "engine/C3DVector.h"
+-class CTCCreatureNavigation;
++// PKCTRList<CAmbientTrigger>::Remove -- the list forwards to its container implementation (+4): container slot 6 (+0x18), the list itself first
++// Leaf: ?Remove@?$PKCTRList@VCAmbientTrigger@@@@UAEXPAVCAmbientTrigger@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C47660.
++// Identity (descriptive; libpk has no PDB or RTTI): slot 8 of PKCTRList<CAmbientTrigger>'s abstract vtable 0x012B7E68 (stored by its
++//   constructor 0x00C47600; slot 4 its deleting destructor 0x00C476F0, slot 11 the landed GetFirst 0x00C476A0). The member is the libpk/PKCTRList.h slot-8 forwarder (slot map
++//   there); body as the landed PKCTRList<CListItem> instance of the same member. Was a shared stand-in.
++#include "libpk/PKCTRList.h"
+ 
+-struct Helper {
+-    virtual void v0();
+-    virtual void v1();
+-    virtual void v2();
+-    virtual void v3();
+-    virtual void v4();
+-    virtual void v5();
+-    virtual bool v6(CTCCreatureNavigation* nav, C3DVector* dest);
+-};
++class CAmbientTrigger;           // the item type of this list instance (as the landed PKCTRList<CAmbientTrigger>::GetFirst 0x00C476A0)
+ 
+-class CTCCreatureNavigation { public:
+-    void* field_0;
+-    Helper* ParentThing;
+-    bool IsNewDestinationGoingToResetNavigation(C3DVector* dest);
+-};
+-
+-bool CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation(C3DVector* dest)
++template<class T> void PKCTRList<T>::Remove(T* item)
+ {
+-    return this->ParentThing->v6(this, dest);
+-}
+\ No newline at end of file
++    m_pImpl->Remove(this, item);
++}
++
++template void PKCTRList<CAmbientTrigger>::Remove(CAmbientTrigger* item);
+diff --git a/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47680.cpp b/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47680.cpp
+index ffb3cc7c5e..ac44891b67 100644
+--- a/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47680.cpp
++++ b/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47680.cpp
+@@ -1,20 +1,16 @@
+-// Forward to vtable slot 5 of the sub-object pointer at this+0x4, passing
+-// Leaf: ?Run@T@@QAEXH@Z
+-// `this` and the stack argument. __fastcall this=ecx (ret 4).
+-#pragma pack(push,1)
+-struct T;
+-struct Sub {
+-    virtual void slot0();
+-    virtual void slot1();
+-    virtual void slot2();
+-    virtual void slot3();
+-    virtual void slot4();
+-    virtual void Do(T* p, int a);
+-};
+-struct T {
+-    char pad_0[0x4];
+-    Sub* sub;
+-    void Run(int a);
+-};
+-#pragma pack(pop)
+-void T::Run(int a) { this->sub->Do(this, a); }
+\ No newline at end of file
++// PKCTRList<CAmbientTrigger>::Add -- the list forwards to its container implementation (+4): container slot 5 (+0x14), the list itself first
++// Leaf: ?Add@?$PKCTRList@VCAmbientTrigger@@@@UAEXPAVCAmbientTrigger@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C47680.
++// Identity (descriptive; libpk has no PDB or RTTI): slot 9 of PKCTRList<CAmbientTrigger>'s abstract vtable 0x012B7E68 (stored by its
++//   constructor 0x00C47600; slot 4 its deleting destructor 0x00C476F0, slot 11 the landed GetFirst 0x00C476A0). The member is the libpk/PKCTRList.h slot-9 forwarder (slot map
++//   there); body as the landed PKCTRList<CListItem> instance of the same member. Was a shared stand-in.
++#include "libpk/PKCTRList.h"
++
++class CAmbientTrigger;           // the item type of this list instance (as the landed PKCTRList<CAmbientTrigger>::GetFirst 0x00C476A0)
++
++template<class T> void PKCTRList<T>::Add(T* item)
++{
++    m_pImpl->Add(this, item);
++}
++
++template void PKCTRList<CAmbientTrigger>::Add(CAmbientTrigger* item);
+diff --git a/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47750.cpp b/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47750.cpp
+index 3b187fc872..0767ccb106 100644
+--- a/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47750.cpp
++++ b/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47750.cpp
+@@ -1,16 +1,16 @@
+-// Forward to a virtual (vtable slot 7) on the sub-object at this+4, passing `this`
+-// through as the first argument. __fastcall this=ecx, arg=stack (ret 4).
+-struct T;
+-struct Sub {
+-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+-    virtual void v4(); virtual void v5(); virtual void v6();
+-    virtual bool Check(T* owner, void* arg);   // slot 7 -> call [edx+0x1c]
+-};
+-struct T {
+-    void* pad0;
+-    Sub* sub;
+-    bool IsNewDestinationGoingToResetNavigation(void* arg);
+-};
+-bool T::IsNewDestinationGoingToResetNavigation(void* arg) {
+-    return this->sub->Check(this, arg);
+-}
+\ No newline at end of file
++// PKCTRList<CAmbientChannel>::Find -- the list forwards to its container implementation (+4): container slot 7 (+0x1C), the list itself first
++// Leaf: ?Find@?$PKCTRList@VCAmbientChannel@@@@UAEPAVCAmbientChannel@@PBV2@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C47750.
++// Identity (descriptive; libpk has no PDB or RTTI): slot 7 of PKCTRList<CAmbientChannel>'s abstract vtable 0x012B7EA8 (stored by its
++//   constructor 0x00C47710; slot 4 its deleting destructor 0x00C47800, slot 11 the landed GetFirst 0x00C477B0). The member is the libpk/PKCTRList.h slot-7 forwarder (slot map
++//   there); body as the landed PKCTRList<CListItem> instance of the same member. Was a shared stand-in.
++#include "libpk/PKCTRList.h"
++
++class CAmbientChannel;           // the item type of this list instance (as the landed PKCTRList<CAmbientChannel>::GetFirst 0x00C477B0)
++
++template<class T> T* PKCTRList<T>::Find(const T* item)
++{
++    return static_cast<T*>(m_pImpl->Find(this, item));
++}
++
++template CAmbientChannel* PKCTRList<CAmbientChannel>::Find(const CAmbientChannel* item);
+diff --git a/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47770.cpp b/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47770.cpp
+index a020ea6aaf..b57b899cc1 100644
+--- a/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47770.cpp
++++ b/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47770.cpp
+@@ -1,21 +1,16 @@
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
+-#include "engine/C3DVector.h"
+-class CTCCreatureNavigation;
+-struct IHelper {
+-    virtual int v0();
+-    virtual int v1();
+-    virtual int v2();
+-    virtual int v3();
+-    virtual int v4();
+-    virtual int v5();
+-    virtual bool v6(CTCCreatureNavigation* nav, C3DVector* dest);
+-};
+-class CTCCreatureNavigation { public:
+-    void* f0;
+-    IHelper* ParentThing;
+-    bool IsNewDestinationGoingToResetNavigation(C3DVector* dest);
+-};
+-bool CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation(C3DVector* dest)
++// PKCTRList<CAmbientChannel>::Remove -- the list forwards to its container implementation (+4): container slot 6 (+0x18), the list itself first
++// Leaf: ?Remove@?$PKCTRList@VCAmbientChannel@@@@UAEXPAVCAmbientChannel@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C47770.
++// Identity (descriptive; libpk has no PDB or RTTI): slot 8 of PKCTRList<CAmbientChannel>'s abstract vtable 0x012B7EA8 (stored by its
++//   constructor 0x00C47710; slot 4 its deleting destructor 0x00C47800, slot 11 the landed GetFirst 0x00C477B0). The member is the libpk/PKCTRList.h slot-8 forwarder (slot map
++//   there); body as the landed PKCTRList<CListItem> instance of the same member. Was a shared stand-in.
++#include "libpk/PKCTRList.h"
++
++class CAmbientChannel;           // the item type of this list instance (as the landed PKCTRList<CAmbientChannel>::GetFirst 0x00C477B0)
++
++template<class T> void PKCTRList<T>::Remove(T* item)
+ {
+-    return this->ParentThing->v6(this, dest);
+-}
+\ No newline at end of file
++    m_pImpl->Remove(this, item);
++}
++
++template void PKCTRList<CAmbientChannel>::Remove(CAmbientChannel* item);
+diff --git a/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47790.cpp b/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47790.cpp
+index ffb3cc7c5e..46cd27457d 100644
+--- a/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47790.cpp
++++ b/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47790.cpp
+@@ -1,20 +1,16 @@
+-// Forward to vtable slot 5 of the sub-object pointer at this+0x4, passing
+-// Leaf: ?Run@T@@QAEXH@Z
+-// `this` and the stack argument. __fastcall this=ecx (ret 4).
+-#pragma pack(push,1)
+-struct T;
+-struct Sub {
+-    virtual void slot0();
+-    virtual void slot1();
+-    virtual void slot2();
+-    virtual void slot3();
+-    virtual void slot4();
+-    virtual void Do(T* p, int a);
+-};
+-struct T {
+-    char pad_0[0x4];
+-    Sub* sub;
+-    void Run(int a);
+-};
+-#pragma pack(pop)
+-void T::Run(int a) { this->sub->Do(this, a); }
+\ No newline at end of file
++// PKCTRList<CAmbientChannel>::Add -- the list forwards to its container implementation (+4): container slot 5 (+0x14), the list itself first
++// Leaf: ?Add@?$PKCTRList@VCAmbientChannel@@@@UAEXPAVCAmbientChannel@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C47790.
++// Identity (descriptive; libpk has no PDB or RTTI): slot 9 of PKCTRList<CAmbientChannel>'s abstract vtable 0x012B7EA8 (stored by its
++//   constructor 0x00C47710; slot 4 its deleting destructor 0x00C47800, slot 11 the landed GetFirst 0x00C477B0). The member is the libpk/PKCTRList.h slot-9 forwarder (slot map
++//   there); body as the landed PKCTRList<CListItem> instance of the same member. Was a shared stand-in.
++#include "libpk/PKCTRList.h"
++
++class CAmbientChannel;           // the item type of this list instance (as the landed PKCTRList<CAmbientChannel>::GetFirst 0x00C477B0)
++
++template<class T> void PKCTRList<T>::Add(T* item)
++{
++    m_pImpl->Add(this, item);
++}
++
++template void PKCTRList<CAmbientChannel>::Add(CAmbientChannel* item);
+diff --git a/rebuild/src/compiled/00/c4/gapscan_sub00c47620_00c47620.cpp b/rebuild/src/compiled/00/c4/gapscan_sub00c47620_00c47620.cpp
+index f056ed36de..1d9bf4b985 100644
+--- a/rebuild/src/compiled/00/c4/gapscan_sub00c47620_00c47620.cpp
++++ b/rebuild/src/compiled/00/c4/gapscan_sub00c47620_00c47620.cpp
+@@ -1,16 +1,16 @@
+-// Forward to vtable slot 2 of the sub-object pointer at this+0x4, passing
+-// `this` as the argument. __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct T;
+-struct Sub {
+-    virtual void slot0();
+-    virtual void slot1();
+-    virtual void Do(T* p);
+-};
+-struct T {
+-    char pad_0[0x4];
+-    Sub* sub;
+-    void Run();
+-};
+-#pragma pack(pop)
+-void T::Run() { this->sub->Do(this); }
+\ No newline at end of file
++// PKCTRList<CAmbientTrigger>::MorphToArray -- the list forwards to its container implementation (+4): container slot 2 (+0x08), the list itself first
++// Leaf: ?MorphToArray@?$PKCTRList@VCAmbientTrigger@@@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C47620.
++// Identity (descriptive; libpk has no PDB or RTTI): slot 5 of PKCTRList<CAmbientTrigger>'s abstract vtable 0x012B7E68 (stored by its
++//   constructor 0x00C47600; slot 4 its deleting destructor 0x00C476F0, slot 11 the landed GetFirst 0x00C476A0). The member is the libpk/PKCTRList.h slot-5 forwarder (slot map
++//   there); body as the landed PKCTRList<CListItem> instance of the same member. Was a shared stand-in.
++#include "libpk/PKCTRList.h"
++
++class CAmbientTrigger;           // the item type of this list instance (as the landed PKCTRList<CAmbientTrigger>::GetFirst 0x00C476A0)
++
++template<class T> void PKCTRList<T>::MorphToArray()
++{
++    m_pImpl->MorphToArray(this);
++}
++
++template void PKCTRList<CAmbientTrigger>::MorphToArray();
+diff --git a/rebuild/src/compiled/00/c4/gapscan_sub00c47630_00c47630.cpp b/rebuild/src/compiled/00/c4/gapscan_sub00c47630_00c47630.cpp
+index 82a9d18d0a..3dde25278d 100644
+--- a/rebuild/src/compiled/00/c4/gapscan_sub00c47630_00c47630.cpp
++++ b/rebuild/src/compiled/00/c4/gapscan_sub00c47630_00c47630.cpp
+@@ -1,17 +1,16 @@
+-// Forward to vtable slot 3 of the sub-object pointer at this+0x4, passing
+-// `this` as the argument. __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct T;
+-struct Sub {
+-    virtual void slot0();
+-    virtual void slot1();
+-    virtual void slot2();
+-    virtual void Do(T* p);
+-};
+-struct T {
+-    char pad_0[0x4];
+-    Sub* sub;
+-    void Run();
+-};
+-#pragma pack(pop)
+-void T::Run() { this->sub->Do(this); }
+\ No newline at end of file
++// PKCTRList<CAmbientTrigger>::MorphToTree -- the list forwards to its container implementation (+4): container slot 3 (+0x0C), the list itself first
++// Leaf: ?MorphToTree@?$PKCTRList@VCAmbientTrigger@@@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C47630.
++// Identity (descriptive; libpk has no PDB or RTTI): slot 6 of PKCTRList<CAmbientTrigger>'s abstract vtable 0x012B7E68 (stored by its
++//   constructor 0x00C47600; slot 4 its deleting destructor 0x00C476F0, slot 11 the landed GetFirst 0x00C476A0). The member is the libpk/PKCTRList.h slot-6 forwarder (slot map
++//   there); body as the landed PKCTRList<CListItem> instance of the same member. Was a shared stand-in.
++#include "libpk/PKCTRList.h"
++
++class CAmbientTrigger;           // the item type of this list instance (as the landed PKCTRList<CAmbientTrigger>::GetFirst 0x00C476A0)
++
++template<class T> void PKCTRList<T>::MorphToTree()
++{
++    m_pImpl->MorphToTree(this);
++}
++
++template void PKCTRList<CAmbientTrigger>::MorphToTree();
+diff --git a/rebuild/src/compiled/00/c4/gapscan_sub00c47730_00c47730.cpp b/rebuild/src/compiled/00/c4/gapscan_sub00c47730_00c47730.cpp
+index f056ed36de..b8864344a4 100644
+--- a/rebuild/src/compiled/00/c4/gapscan_sub00c47730_00c47730.cpp
++++ b/rebuild/src/compiled/00/c4/gapscan_sub00c47730_00c47730.cpp
+@@ -1,16 +1,16 @@
+-// Forward to vtable slot 2 of the sub-object pointer at this+0x4, passing
+-// `this` as the argument. __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct T;
+-struct Sub {
+-    virtual void slot0();
+-    virtual void slot1();
+-    virtual void Do(T* p);
+-};
+-struct T {
+-    char pad_0[0x4];
+-    Sub* sub;
+-    void Run();
+-};
+-#pragma pack(pop)
+-void T::Run() { this->sub->Do(this); }
+\ No newline at end of file
++// PKCTRList<CAmbientChannel>::MorphToArray -- the list forwards to its container implementation (+4): container slot 2 (+0x08), the list itself first
++// Leaf: ?MorphToArray@?$PKCTRList@VCAmbientChannel@@@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C47730.
++// Identity (descriptive; libpk has no PDB or RTTI): slot 5 of PKCTRList<CAmbientChannel>'s abstract vtable 0x012B7EA8 (stored by its
++//   constructor 0x00C47710; slot 4 its deleting destructor 0x00C47800, slot 11 the landed GetFirst 0x00C477B0). The member is the libpk/PKCTRList.h slot-5 forwarder (slot map
++//   there); body as the landed PKCTRList<CListItem> instance of the same member. Was a shared stand-in.
++#include "libpk/PKCTRList.h"
++
++class CAmbientChannel;           // the item type of this list instance (as the landed PKCTRList<CAmbientChannel>::GetFirst 0x00C477B0)
++
++template<class T> void PKCTRList<T>::MorphToArray()
++{
++    m_pImpl->MorphToArray(this);
++}
++
++template void PKCTRList<CAmbientChannel>::MorphToArray();
+diff --git a/rebuild/src/compiled/00/c4/gapscan_sub00c47740_00c47740.cpp b/rebuild/src/compiled/00/c4/gapscan_sub00c47740_00c47740.cpp
+index 82a9d18d0a..bd00b151dd 100644
+--- a/rebuild/src/compiled/00/c4/gapscan_sub00c47740_00c47740.cpp
++++ b/rebuild/src/compiled/00/c4/gapscan_sub00c47740_00c47740.cpp
+@@ -1,17 +1,16 @@
+-// Forward to vtable slot 3 of the sub-object pointer at this+0x4, passing
+-// `this` as the argument. __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct T;
+-struct Sub {
+-    virtual void slot0();
+-    virtual void slot1();
+-    virtual void slot2();
+-    virtual void Do(T* p);
+-};
+-struct T {
+-    char pad_0[0x4];
+-    Sub* sub;
+-    void Run();
+-};
+-#pragma pack(pop)
+-void T::Run() { this->sub->Do(this); }
+\ No newline at end of file
++// PKCTRList<CAmbientChannel>::MorphToTree -- the list forwards to its container implementation (+4): container slot 3 (+0x0C), the list itself first
++// Leaf: ?MorphToTree@?$PKCTRList@VCAmbientChannel@@@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C47740.
++// Identity (descriptive; libpk has no PDB or RTTI): slot 6 of PKCTRList<CAmbientChannel>'s abstract vtable 0x012B7EA8 (stored by its
++//   constructor 0x00C47710; slot 4 its deleting destructor 0x00C47800, slot 11 the landed GetFirst 0x00C477B0). The member is the libpk/PKCTRList.h slot-6 forwarder (slot map
++//   there); body as the landed PKCTRList<CListItem> instance of the same member. Was a shared stand-in.
++#include "libpk/PKCTRList.h"
++
++class CAmbientChannel;           // the item type of this list instance (as the landed PKCTRList<CAmbientChannel>::GetFirst 0x00C477B0)
++
++template<class T> void PKCTRList<T>::MorphToTree()
++{
++    m_pImpl->MorphToTree(this);
++}
++
++template void PKCTRList<CAmbientChannel>::MorphToTree();
+diff --git a/rebuild/tests/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47640_test.cpp b/rebuild/tests/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47640_test.cpp
+index 765a88e724..9022f25bae 100644
+--- a/rebuild/tests/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47640_test.cpp
++++ b/rebuild/tests/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47640_test.cpp
+@@ -1,66 +1,71 @@
++// Behaviour test for 0x00C47640 PKCTRList<CAmbientTrigger>::Find (list vtable 0x012B7E68 slot 7): links the row object and checks that the
++// list forwards to its container implementation (+4), container slot 7, passing the list itself as the first argument.
++// The libpk/PKCTRList.h members other than Find get stub bodies here (the list's vtable names them); Find comes from the row.
+ #include <cstdio>
+-
+-class C3DVector { public: float x, y, z; };
+-class CTCCreatureNavigation;
+-
+-struct NavSub {
+-    virtual void v0() = 0;
+-    virtual void v1() = 0;
+-    virtual void v2() = 0;
+-    virtual void v3() = 0;
+-    virtual void v4() = 0;
+-    virtual void v5() = 0;
+-    virtual void v6() = 0;
+-    virtual bool IsReset(CTCCreatureNavigation* nav, C3DVector* dest) = 0;
++#define FABLE_RETAIL_LIBPK_CONTAINER_DTOR_INLINE
++#include "libpk/PKCTRList.h"
++class CAmbientTrigger { public: long Key; };
++static int g_slot = -1;
++static const void* g_a = 0;
++static const void* g_b = 0;
++static CAmbientTrigger found = { 7 };
++int PKCContainer_00c17b70::IsArray() { return 0; }          // the interface's own bodies (the list test needs only the overrides)
++int PKCContainer_00c17b70::IsTree() { return 0; }
++void PKCContainer_00c17b70::MorphToArray(void*) { }
++void PKCContainer_00c17b70::MorphToTree(void*) { }
++void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }
++void PKCContainer_00c17b70::Remove(void*, void*) { }
++void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }
++long PKCContainer_00c17b70::GetCount() { return 0; }
++void* PKCContainer_00c17b70::GetFirst() { return 0; }
++void* PKCContainer_00c17b70::GetLast() { return 0; }
++void PKCContainer_00c17b70::ForEach(void*) { }
++struct CRecordingContainer : PKCContainer_00c17b70 {
++    virtual int IsArray() { return 0; }
++    virtual int IsTree() { return 0; }
++    virtual void MorphToArray(void* c) { g_slot = 2; g_a = c; g_b = 0; }
++    virtual void MorphToTree(void* c) { g_slot = 3; g_a = c; g_b = 0; }
++    virtual void Reserve(long) { g_slot = 4; }
++    virtual void Add(void* o, void* i) { g_slot = 5; g_a = o; g_b = i; }
++    virtual void Remove(void* o, void* i) { g_slot = 6; g_a = o; g_b = i; }
++    virtual void* Find(void* c, const void* i) { g_slot = 7; g_a = c; g_b = i; return &found; }
++    virtual void* FindByKey(void*, const void*) { g_slot = 8; return 0; }
++    virtual void* GetItemByIndex(long) { g_slot = 9; return 0; }
++    virtual long GetCount() { g_slot = 10; return 0; }
++    virtual void* GetFirst() { g_slot = 11; return 0; }
++    virtual void* GetLast() { g_slot = 12; return 0; }
++    virtual void ForEach(void*) { g_slot = 13; }
+ };
+-
+-class CTCCreatureNavigation { public:
+-    void* f0;
+-    NavSub* ParentThing;
++template <class T> void PKCTRList<T>::MorphToArray() { std::printf("FAIL stub MorphToArray\n"); }
++template <class T> void PKCTRList<T>::MorphToTree() { std::printf("FAIL stub MorphToTree\n"); }
++template <class T> void PKCTRList<T>::Remove(T*) { std::printf("FAIL stub Remove\n"); }
++template <class T> void PKCTRList<T>::Add(T*) { std::printf("FAIL stub Add\n"); }
++template <class T> void PKCTRList<T>::ForEach(void*) { }
++template <class T> T* PKCTRList<T>::GetFirst() { return 0; }
++template <class T> T* PKCTRList<T>::GetLast() { return 0; }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long) { return 0; }
++template <class T> void PKCTRList<T>::Reserve(long) { }
++template <class T> long PKCTRList<T>::GetCount() { return 0; }
++struct CTestList : PKCTRList<CAmbientTrigger> {
++    explicit CTestList(PKCContainer_00c17b70* impl) : PKCTRList<CAmbientTrigger>(impl) { }
++    virtual int IsEqual(const void*, const void*) const { return 0; }
++    virtual int IsLess(const void*, const void*) const { return 0; }
++    virtual int IsKeyEqual(const void*, const void*) const { return 0; }
++    virtual int IsKeyLess(const void*, const void*) const { return 0; }
+ };
+-
+-bool __fastcall IsNewDestinationGoingToResetNavigation(CTCCreatureNavigation* self, int /*edx*/, C3DVector* dest)
+-{
+-    return self->ParentThing->IsReset(self, dest);
+-}
+-
+-static CTCCreatureNavigation* g_expectedNav;
+-static C3DVector* g_expectedDest;
+-static bool g_ret;
+-
+-struct NavSubImpl : public NavSub {
+-    void v0() {} void v1() {} void v2() {} void v3() {}
+-    void v4() {} void v5() {} void v6() {}
+-    bool IsReset(CTCCreatureNavigation* nav, C3DVector* dest) {
+-        if (nav != g_expectedNav) { printf("bad nav\n"); return false; }
+-        if (dest != g_expectedDest) { printf("bad dest\n"); return false; }
+-        return g_ret;
+-    }
+-};
+-
+ int main()
+ {
+-    NavSubImpl navSubObj;
+-    NavSubImpl* pNavSub = &navSubObj;
+-    CTCCreatureNavigation nav;
+-    nav.f0 = 0;
+-    nav.ParentThing = pNavSub;
+-
+-    C3DVector dest = {1.0f, 2.0f, 3.0f};
+-
+-    g_expectedNav = &nav;
+-    g_expectedDest = &dest;
+-
+-    g_ret = true;
+-    bool r1 = IsNewDestinationGoingToResetNavigation(&nav, 0, &dest);
+-
+-    g_ret = false;
+-    bool r2 = IsNewDestinationGoingToResetNavigation(&nav, 0, &dest);
+-
+-    if (r1 == true && r2 == false) {
+-        printf("OK_00c47640\n");
+-        return 0;
+-    }
+-    printf("FAIL\n");
+-    return 1;
+-}
+\ No newline at end of file
++    CRecordingContainer impl;
++    CTestList obj(&impl);
++    PKCTRList<CAmbientTrigger>* list = &obj;
++    const void* base = static_cast<const void*>(list);
++    CAmbientTrigger item = { 3 };
++    (void)item;
++    CAmbientTrigger* r = list->Find(&item);
++    if (!(g_slot == 7 && g_a == base && g_b == &item && r == (void*)&found)) { std::printf("FAIL slot %d\n", g_slot); return 1; }
++    std::printf("OK_00c47640\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47660_test.cpp b/rebuild/tests/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47660_test.cpp
+index e6a51cb4b9..854a74d079 100644
+--- a/rebuild/tests/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47660_test.cpp
++++ b/rebuild/tests/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47660_test.cpp
+@@ -1,2 +1,71 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c47660\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x00C47660 PKCTRList<CAmbientTrigger>::Remove (list vtable 0x012B7E68 slot 8): links the row object and checks that the
++// list forwards to its container implementation (+4), container slot 6, passing the list itself as the first argument.
++// The libpk/PKCTRList.h members other than Remove get stub bodies here (the list's vtable names them); Remove comes from the row.
++#include <cstdio>
++#define FABLE_RETAIL_LIBPK_CONTAINER_DTOR_INLINE
++#include "libpk/PKCTRList.h"
++class CAmbientTrigger { public: long Key; };
++static int g_slot = -1;
++static const void* g_a = 0;
++static const void* g_b = 0;
++static CAmbientTrigger found = { 7 };
++int PKCContainer_00c17b70::IsArray() { return 0; }          // the interface's own bodies (the list test needs only the overrides)
++int PKCContainer_00c17b70::IsTree() { return 0; }
++void PKCContainer_00c17b70::MorphToArray(void*) { }
++void PKCContainer_00c17b70::MorphToTree(void*) { }
++void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }
++void PKCContainer_00c17b70::Remove(void*, void*) { }
++void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }
++long PKCContainer_00c17b70::GetCount() { return 0; }
++void* PKCContainer_00c17b70::GetFirst() { return 0; }
++void* PKCContainer_00c17b70::GetLast() { return 0; }
++void PKCContainer_00c17b70::ForEach(void*) { }
++struct CRecordingContainer : PKCContainer_00c17b70 {
++    virtual int IsArray() { return 0; }
++    virtual int IsTree() { return 0; }
++    virtual void MorphToArray(void* c) { g_slot = 2; g_a = c; g_b = 0; }
++    virtual void MorphToTree(void* c) { g_slot = 3; g_a = c; g_b = 0; }
++    virtual void Reserve(long) { g_slot = 4; }
++    virtual void Add(void* o, void* i) { g_slot = 5; g_a = o; g_b = i; }
++    virtual void Remove(void* o, void* i) { g_slot = 6; g_a = o; g_b = i; }
++    virtual void* Find(void* c, const void* i) { g_slot = 7; g_a = c; g_b = i; return &found; }
++    virtual void* FindByKey(void*, const void*) { g_slot = 8; return 0; }
++    virtual void* GetItemByIndex(long) { g_slot = 9; return 0; }
++    virtual long GetCount() { g_slot = 10; return 0; }
++    virtual void* GetFirst() { g_slot = 11; return 0; }
++    virtual void* GetLast() { g_slot = 12; return 0; }
++    virtual void ForEach(void*) { g_slot = 13; }
++};
++template <class T> void PKCTRList<T>::MorphToArray() { std::printf("FAIL stub MorphToArray\n"); }
++template <class T> void PKCTRList<T>::MorphToTree() { std::printf("FAIL stub MorphToTree\n"); }
++template <class T> T* PKCTRList<T>::Find(const T*) { std::printf("FAIL stub Find\n"); return 0; }
++template <class T> void PKCTRList<T>::Add(T*) { std::printf("FAIL stub Add\n"); }
++template <class T> void PKCTRList<T>::ForEach(void*) { }
++template <class T> T* PKCTRList<T>::GetFirst() { return 0; }
++template <class T> T* PKCTRList<T>::GetLast() { return 0; }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long) { return 0; }
++template <class T> void PKCTRList<T>::Reserve(long) { }
++template <class T> long PKCTRList<T>::GetCount() { return 0; }
++struct CTestList : PKCTRList<CAmbientTrigger> {
++    explicit CTestList(PKCContainer_00c17b70* impl) : PKCTRList<CAmbientTrigger>(impl) { }
++    virtual int IsEqual(const void*, const void*) const { return 0; }
++    virtual int IsLess(const void*, const void*) const { return 0; }
++    virtual int IsKeyEqual(const void*, const void*) const { return 0; }
++    virtual int IsKeyLess(const void*, const void*) const { return 0; }
++};
++int main()
++{
++    CRecordingContainer impl;
++    CTestList obj(&impl);
++    PKCTRList<CAmbientTrigger>* list = &obj;
++    const void* base = static_cast<const void*>(list);
++    CAmbientTrigger item = { 3 };
++    (void)item;
++    list->Remove(&item);
++    if (!(g_slot == 6 && g_a == base && g_b == &item)) { std::printf("FAIL slot %d\n", g_slot); return 1; }
++    std::printf("PASS_00c47660\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47680_test.cpp b/rebuild/tests/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47680_test.cpp
+index ed390483d9..5c5e636e87 100644
+--- a/rebuild/tests/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47680_test.cpp
++++ b/rebuild/tests/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47680_test.cpp
+@@ -1,2 +1,71 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c47680\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x00C47680 PKCTRList<CAmbientTrigger>::Add (list vtable 0x012B7E68 slot 9): links the row object and checks that the
++// list forwards to its container implementation (+4), container slot 5, passing the list itself as the first argument.
++// The libpk/PKCTRList.h members other than Add get stub bodies here (the list's vtable names them); Add comes from the row.
++#include <cstdio>
++#define FABLE_RETAIL_LIBPK_CONTAINER_DTOR_INLINE
++#include "libpk/PKCTRList.h"
++class CAmbientTrigger { public: long Key; };
++static int g_slot = -1;
++static const void* g_a = 0;
++static const void* g_b = 0;
++static CAmbientTrigger found = { 7 };
++int PKCContainer_00c17b70::IsArray() { return 0; }          // the interface's own bodies (the list test needs only the overrides)
++int PKCContainer_00c17b70::IsTree() { return 0; }
++void PKCContainer_00c17b70::MorphToArray(void*) { }
++void PKCContainer_00c17b70::MorphToTree(void*) { }
++void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }
++void PKCContainer_00c17b70::Remove(void*, void*) { }
++void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }
++long PKCContainer_00c17b70::GetCount() { return 0; }
++void* PKCContainer_00c17b70::GetFirst() { return 0; }
++void* PKCContainer_00c17b70::GetLast() { return 0; }
++void PKCContainer_00c17b70::ForEach(void*) { }
++struct CRecordingContainer : PKCContainer_00c17b70 {
++    virtual int IsArray() { return 0; }
++    virtual int IsTree() { return 0; }
++    virtual void MorphToArray(void* c) { g_slot = 2; g_a = c; g_b = 0; }
++    virtual void MorphToTree(void* c) { g_slot = 3; g_a = c; g_b = 0; }
++    virtual void Reserve(long) { g_slot = 4; }
++    virtual void Add(void* o, void* i) { g_slot = 5; g_a = o; g_b = i; }
++    virtual void Remove(void* o, void* i) { g_slot = 6; g_a = o; g_b = i; }
++    virtual void* Find(void* c, const void* i) { g_slot = 7; g_a = c; g_b = i; return &found; }
++    virtual void* FindByKey(void*, const void*) { g_slot = 8; return 0; }
++    virtual void* GetItemByIndex(long) { g_slot = 9; return 0; }
++    virtual long GetCount() { g_slot = 10; return 0; }
++    virtual void* GetFirst() { g_slot = 11; return 0; }
++    virtual void* GetLast() { g_slot = 12; return 0; }
++    virtual void ForEach(void*) { g_slot = 13; }
++};
++template <class T> void PKCTRList<T>::MorphToArray() { std::printf("FAIL stub MorphToArray\n"); }
++template <class T> void PKCTRList<T>::MorphToTree() { std::printf("FAIL stub MorphToTree\n"); }
++template <class T> T* PKCTRList<T>::Find(const T*) { std::printf("FAIL stub Find\n"); return 0; }
++template <class T> void PKCTRList<T>::Remove(T*) { std::printf("FAIL stub Remove\n"); }
++template <class T> void PKCTRList<T>::ForEach(void*) { }
++template <class T> T* PKCTRList<T>::GetFirst() { return 0; }
++template <class T> T* PKCTRList<T>::GetLast() { return 0; }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long) { return 0; }
++template <class T> void PKCTRList<T>::Reserve(long) { }
++template <class T> long PKCTRList<T>::GetCount() { return 0; }
++struct CTestList : PKCTRList<CAmbientTrigger> {
++    explicit CTestList(PKCContainer_00c17b70* impl) : PKCTRList<CAmbientTrigger>(impl) { }
++    virtual int IsEqual(const void*, const void*) const { return 0; }
++    virtual int IsLess(const void*, const void*) const { return 0; }
++    virtual int IsKeyEqual(const void*, const void*) const { return 0; }
++    virtual int IsKeyLess(const void*, const void*) const { return 0; }
++};
++int main()
++{
++    CRecordingContainer impl;
++    CTestList obj(&impl);
++    PKCTRList<CAmbientTrigger>* list = &obj;
++    const void* base = static_cast<const void*>(list);
++    CAmbientTrigger item = { 3 };
++    (void)item;
++    list->Add(&item);
++    if (!(g_slot == 5 && g_a == base && g_b == &item)) { std::printf("FAIL slot %d\n", g_slot); return 1; }
++    std::printf("PASS_00c47680\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47750_test.cpp b/rebuild/tests/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47750_test.cpp
+index ef560e478f..448fcd97a0 100644
+--- a/rebuild/tests/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47750_test.cpp
++++ b/rebuild/tests/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47750_test.cpp
+@@ -1,2 +1,71 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c47750\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x00C47750 PKCTRList<CAmbientChannel>::Find (list vtable 0x012B7EA8 slot 7): links the row object and checks that the
++// list forwards to its container implementation (+4), container slot 7, passing the list itself as the first argument.
++// The libpk/PKCTRList.h members other than Find get stub bodies here (the list's vtable names them); Find comes from the row.
++#include <cstdio>
++#define FABLE_RETAIL_LIBPK_CONTAINER_DTOR_INLINE
++#include "libpk/PKCTRList.h"
++class CAmbientChannel { public: long Key; };
++static int g_slot = -1;
++static const void* g_a = 0;
++static const void* g_b = 0;
++static CAmbientChannel found = { 7 };
++int PKCContainer_00c17b70::IsArray() { return 0; }          // the interface's own bodies (the list test needs only the overrides)
++int PKCContainer_00c17b70::IsTree() { return 0; }
++void PKCContainer_00c17b70::MorphToArray(void*) { }
++void PKCContainer_00c17b70::MorphToTree(void*) { }
++void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }
++void PKCContainer_00c17b70::Remove(void*, void*) { }
++void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }
++long PKCContainer_00c17b70::GetCount() { return 0; }
++void* PKCContainer_00c17b70::GetFirst() { return 0; }
++void* PKCContainer_00c17b70::GetLast() { return 0; }
++void PKCContainer_00c17b70::ForEach(void*) { }
++struct CRecordingContainer : PKCContainer_00c17b70 {
++    virtual int IsArray() { return 0; }
++    virtual int IsTree() { return 0; }
++    virtual void MorphToArray(void* c) { g_slot = 2; g_a = c; g_b = 0; }
++    virtual void MorphToTree(void* c) { g_slot = 3; g_a = c; g_b = 0; }
++    virtual void Reserve(long) { g_slot = 4; }
++    virtual void Add(void* o, void* i) { g_slot = 5; g_a = o; g_b = i; }
++    virtual void Remove(void* o, void* i) { g_slot = 6; g_a = o; g_b = i; }
++    virtual void* Find(void* c, const void* i) { g_slot = 7; g_a = c; g_b = i; return &found; }
++    virtual void* FindByKey(void*, const void*) { g_slot = 8; return 0; }
++    virtual void* GetItemByIndex(long) { g_slot = 9; return 0; }
++    virtual long GetCount() { g_slot = 10; return 0; }
++    virtual void* GetFirst() { g_slot = 11; return 0; }
++    virtual void* GetLast() { g_slot = 12; return 0; }
++    virtual void ForEach(void*) { g_slot = 13; }
++};
++template <class T> void PKCTRList<T>::MorphToArray() { std::printf("FAIL stub MorphToArray\n"); }
++template <class T> void PKCTRList<T>::MorphToTree() { std::printf("FAIL stub MorphToTree\n"); }
++template <class T> void PKCTRList<T>::Remove(T*) { std::printf("FAIL stub Remove\n"); }
++template <class T> void PKCTRList<T>::Add(T*) { std::printf("FAIL stub Add\n"); }
++template <class T> void PKCTRList<T>::ForEach(void*) { }
++template <class T> T* PKCTRList<T>::GetFirst() { return 0; }
++template <class T> T* PKCTRList<T>::GetLast() { return 0; }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long) { return 0; }
++template <class T> void PKCTRList<T>::Reserve(long) { }
++template <class T> long PKCTRList<T>::GetCount() { return 0; }
++struct CTestList : PKCTRList<CAmbientChannel> {
++    explicit CTestList(PKCContainer_00c17b70* impl) : PKCTRList<CAmbientChannel>(impl) { }
++    virtual int IsEqual(const void*, const void*) const { return 0; }
++    virtual int IsLess(const void*, const void*) const { return 0; }
++    virtual int IsKeyEqual(const void*, const void*) const { return 0; }
++    virtual int IsKeyLess(const void*, const void*) const { return 0; }
++};
++int main()
++{
++    CRecordingContainer impl;
++    CTestList obj(&impl);
++    PKCTRList<CAmbientChannel>* list = &obj;
++    const void* base = static_cast<const void*>(list);
++    CAmbientChannel item = { 3 };
++    (void)item;
++    CAmbientChannel* r = list->Find(&item);
++    if (!(g_slot == 7 && g_a == base && g_b == &item && r == (void*)&found)) { std::printf("FAIL slot %d\n", g_slot); return 1; }
++    std::printf("PASS_00c47750\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47770_test.cpp b/rebuild/tests/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47770_test.cpp
+index d83de86114..3dff65e025 100644
+--- a/rebuild/tests/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47770_test.cpp
++++ b/rebuild/tests/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47770_test.cpp
+@@ -1,23 +1,71 @@
++// Behaviour test for 0x00C47770 PKCTRList<CAmbientChannel>::Remove (list vtable 0x012B7EA8 slot 8): links the row object and checks that the
++// list forwards to its container implementation (+4), container slot 6, passing the list itself as the first argument.
++// The libpk/PKCTRList.h members other than Remove get stub bodies here (the list's vtable names them); Remove comes from the row.
+ #include <cstdio>
+-class C3DVector { public: float x,y,z; };
+-class CTCCreatureNavigation;
+-struct IHelper {
+-    virtual bool v6(CTCCreatureNavigation* nav, C3DVector* dest) { return dest->x > 0.0f; }
++#define FABLE_RETAIL_LIBPK_CONTAINER_DTOR_INLINE
++#include "libpk/PKCTRList.h"
++class CAmbientChannel { public: long Key; };
++static int g_slot = -1;
++static const void* g_a = 0;
++static const void* g_b = 0;
++static CAmbientChannel found = { 7 };
++int PKCContainer_00c17b70::IsArray() { return 0; }          // the interface's own bodies (the list test needs only the overrides)
++int PKCContainer_00c17b70::IsTree() { return 0; }
++void PKCContainer_00c17b70::MorphToArray(void*) { }
++void PKCContainer_00c17b70::MorphToTree(void*) { }
++void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }
++void PKCContainer_00c17b70::Remove(void*, void*) { }
++void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }
++long PKCContainer_00c17b70::GetCount() { return 0; }
++void* PKCContainer_00c17b70::GetFirst() { return 0; }
++void* PKCContainer_00c17b70::GetLast() { return 0; }
++void PKCContainer_00c17b70::ForEach(void*) { }
++struct CRecordingContainer : PKCContainer_00c17b70 {
++    virtual int IsArray() { return 0; }
++    virtual int IsTree() { return 0; }
++    virtual void MorphToArray(void* c) { g_slot = 2; g_a = c; g_b = 0; }
++    virtual void MorphToTree(void* c) { g_slot = 3; g_a = c; g_b = 0; }
++    virtual void Reserve(long) { g_slot = 4; }
++    virtual void Add(void* o, void* i) { g_slot = 5; g_a = o; g_b = i; }
++    virtual void Remove(void* o, void* i) { g_slot = 6; g_a = o; g_b = i; }
++    virtual void* Find(void* c, const void* i) { g_slot = 7; g_a = c; g_b = i; return &found; }
++    virtual void* FindByKey(void*, const void*) { g_slot = 8; return 0; }
++    virtual void* GetItemByIndex(long) { g_slot = 9; return 0; }
++    virtual long GetCount() { g_slot = 10; return 0; }
++    virtual void* GetFirst() { g_slot = 11; return 0; }
++    virtual void* GetLast() { g_slot = 12; return 0; }
++    virtual void ForEach(void*) { g_slot = 13; }
+ };
+-class CTCCreatureNavigation { public:
+-    void* f0;
+-    IHelper* ParentThing;
+-    bool IsNewDestinationGoingToResetNavigation(C3DVector* dest) {
+-        return this->ParentThing->v6(this, dest);
+-    }
++template <class T> void PKCTRList<T>::MorphToArray() { std::printf("FAIL stub MorphToArray\n"); }
++template <class T> void PKCTRList<T>::MorphToTree() { std::printf("FAIL stub MorphToTree\n"); }
++template <class T> T* PKCTRList<T>::Find(const T*) { std::printf("FAIL stub Find\n"); return 0; }
++template <class T> void PKCTRList<T>::Add(T*) { std::printf("FAIL stub Add\n"); }
++template <class T> void PKCTRList<T>::ForEach(void*) { }
++template <class T> T* PKCTRList<T>::GetFirst() { return 0; }
++template <class T> T* PKCTRList<T>::GetLast() { return 0; }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long) { return 0; }
++template <class T> void PKCTRList<T>::Reserve(long) { }
++template <class T> long PKCTRList<T>::GetCount() { return 0; }
++struct CTestList : PKCTRList<CAmbientChannel> {
++    explicit CTestList(PKCContainer_00c17b70* impl) : PKCTRList<CAmbientChannel>(impl) { }
++    virtual int IsEqual(const void*, const void*) const { return 0; }
++    virtual int IsLess(const void*, const void*) const { return 0; }
++    virtual int IsKeyEqual(const void*, const void*) const { return 0; }
++    virtual int IsKeyLess(const void*, const void*) const { return 0; }
+ };
+-int main(){
+-    IHelper h;
+-    CTCCreatureNavigation n; n.f0=0; n.ParentThing=&h;
+-    C3DVector pos; pos.x=1.0f; pos.y=0; pos.z=0;
+-    C3DVector neg; neg.x=-1.0f; neg.y=0; neg.z=0;
+-    bool a = n.IsNewDestinationGoingToResetNavigation(&pos);
+-    bool b = n.IsNewDestinationGoingToResetNavigation(&neg);
+-    if (a && !b) { printf("OK_00c47770\n"); return 0; }
+-    printf("FAIL\n"); return 1;
+-}
+\ No newline at end of file
++int main()
++{
++    CRecordingContainer impl;
++    CTestList obj(&impl);
++    PKCTRList<CAmbientChannel>* list = &obj;
++    const void* base = static_cast<const void*>(list);
++    CAmbientChannel item = { 3 };
++    (void)item;
++    list->Remove(&item);
++    if (!(g_slot == 6 && g_a == base && g_b == &item)) { std::printf("FAIL slot %d\n", g_slot); return 1; }
++    std::printf("OK_00c47770\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47790_test.cpp b/rebuild/tests/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47790_test.cpp
+index 7d7d1ec757..e93925a6ec 100644
+--- a/rebuild/tests/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47790_test.cpp
++++ b/rebuild/tests/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47790_test.cpp
+@@ -1,2 +1,71 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c47790\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x00C47790 PKCTRList<CAmbientChannel>::Add (list vtable 0x012B7EA8 slot 9): links the row object and checks that the
++// list forwards to its container implementation (+4), container slot 5, passing the list itself as the first argument.
++// The libpk/PKCTRList.h members other than Add get stub bodies here (the list's vtable names them); Add comes from the row.
++#include <cstdio>
++#define FABLE_RETAIL_LIBPK_CONTAINER_DTOR_INLINE
++#include "libpk/PKCTRList.h"
++class CAmbientChannel { public: long Key; };
++static int g_slot = -1;
++static const void* g_a = 0;
++static const void* g_b = 0;
++static CAmbientChannel found = { 7 };
++int PKCContainer_00c17b70::IsArray() { return 0; }          // the interface's own bodies (the list test needs only the overrides)
++int PKCContainer_00c17b70::IsTree() { return 0; }
++void PKCContainer_00c17b70::MorphToArray(void*) { }
++void PKCContainer_00c17b70::MorphToTree(void*) { }
++void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }
++void PKCContainer_00c17b70::Remove(void*, void*) { }
++void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }
++long PKCContainer_00c17b70::GetCount() { return 0; }
++void* PKCContainer_00c17b70::GetFirst() { return 0; }
++void* PKCContainer_00c17b70::GetLast() { return 0; }
++void PKCContainer_00c17b70::ForEach(void*) { }
++struct CRecordingContainer : PKCContainer_00c17b70 {
++    virtual int IsArray() { return 0; }
++    virtual int IsTree() { return 0; }
++    virtual void MorphToArray(void* c) { g_slot = 2; g_a = c; g_b = 0; }
++    virtual void MorphToTree(void* c) { g_slot = 3; g_a = c; g_b = 0; }
++    virtual void Reserve(long) { g_slot = 4; }
++    virtual void Add(void* o, void* i) { g_slot = 5; g_a = o; g_b = i; }
++    virtual void Remove(void* o, void* i) { g_slot = 6; g_a = o; g_b = i; }
++    virtual void* Find(void* c, const void* i) { g_slot = 7; g_a = c; g_b = i; return &found; }
++    virtual void* FindByKey(void*, const void*) { g_slot = 8; return 0; }
++    virtual void* GetItemByIndex(long) { g_slot = 9; return 0; }
++    virtual long GetCount() { g_slot = 10; return 0; }
++    virtual void* GetFirst() { g_slot = 11; return 0; }
++    virtual void* GetLast() { g_slot = 12; return 0; }
++    virtual void ForEach(void*) { g_slot = 13; }
++};
++template <class T> void PKCTRList<T>::MorphToArray() { std::printf("FAIL stub MorphToArray\n"); }
++template <class T> void PKCTRList<T>::MorphToTree() { std::printf("FAIL stub MorphToTree\n"); }
++template <class T> T* PKCTRList<T>::Find(const T*) { std::printf("FAIL stub Find\n"); return 0; }
++template <class T> void PKCTRList<T>::Remove(T*) { std::printf("FAIL stub Remove\n"); }
++template <class T> void PKCTRList<T>::ForEach(void*) { }
++template <class T> T* PKCTRList<T>::GetFirst() { return 0; }
++template <class T> T* PKCTRList<T>::GetLast() { return 0; }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long) { return 0; }
++template <class T> void PKCTRList<T>::Reserve(long) { }
++template <class T> long PKCTRList<T>::GetCount() { return 0; }
++struct CTestList : PKCTRList<CAmbientChannel> {
++    explicit CTestList(PKCContainer_00c17b70* impl) : PKCTRList<CAmbientChannel>(impl) { }
++    virtual int IsEqual(const void*, const void*) const { return 0; }
++    virtual int IsLess(const void*, const void*) const { return 0; }
++    virtual int IsKeyEqual(const void*, const void*) const { return 0; }
++    virtual int IsKeyLess(const void*, const void*) const { return 0; }
++};
++int main()
++{
++    CRecordingContainer impl;
++    CTestList obj(&impl);
++    PKCTRList<CAmbientChannel>* list = &obj;
++    const void* base = static_cast<const void*>(list);
++    CAmbientChannel item = { 3 };
++    (void)item;
++    list->Add(&item);
++    if (!(g_slot == 5 && g_a == base && g_b == &item)) { std::printf("FAIL slot %d\n", g_slot); return 1; }
++    std::printf("PASS_00c47790\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c4/gapscan_sub00c47620_00c47620_test.cpp b/rebuild/tests/00/c4/gapscan_sub00c47620_00c47620_test.cpp
+index 797a14cd97..3d36c7526c 100644
+--- a/rebuild/tests/00/c4/gapscan_sub00c47620_00c47620_test.cpp
++++ b/rebuild/tests/00/c4/gapscan_sub00c47620_00c47620_test.cpp
+@@ -1,2 +1,71 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c47620\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x00C47620 PKCTRList<CAmbientTrigger>::MorphToArray (list vtable 0x012B7E68 slot 5): links the row object and checks that the
++// list forwards to its container implementation (+4), container slot 2, passing the list itself as the first argument.
++// The libpk/PKCTRList.h members other than MorphToArray get stub bodies here (the list's vtable names them); MorphToArray comes from the row.
++#include <cstdio>
++#define FABLE_RETAIL_LIBPK_CONTAINER_DTOR_INLINE
++#include "libpk/PKCTRList.h"
++class CAmbientTrigger { public: long Key; };
++static int g_slot = -1;
++static const void* g_a = 0;
++static const void* g_b = 0;
++static CAmbientTrigger found = { 7 };
++int PKCContainer_00c17b70::IsArray() { return 0; }          // the interface's own bodies (the list test needs only the overrides)
++int PKCContainer_00c17b70::IsTree() { return 0; }
++void PKCContainer_00c17b70::MorphToArray(void*) { }
++void PKCContainer_00c17b70::MorphToTree(void*) { }
++void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }
++void PKCContainer_00c17b70::Remove(void*, void*) { }
++void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }
++long PKCContainer_00c17b70::GetCount() { return 0; }
++void* PKCContainer_00c17b70::GetFirst() { return 0; }
++void* PKCContainer_00c17b70::GetLast() { return 0; }
++void PKCContainer_00c17b70::ForEach(void*) { }
++struct CRecordingContainer : PKCContainer_00c17b70 {
++    virtual int IsArray() { return 0; }
++    virtual int IsTree() { return 0; }
++    virtual void MorphToArray(void* c) { g_slot = 2; g_a = c; g_b = 0; }
++    virtual void MorphToTree(void* c) { g_slot = 3; g_a = c; g_b = 0; }
++    virtual void Reserve(long) { g_slot = 4; }
++    virtual void Add(void* o, void* i) { g_slot = 5; g_a = o; g_b = i; }
++    virtual void Remove(void* o, void* i) { g_slot = 6; g_a = o; g_b = i; }
++    virtual void* Find(void* c, const void* i) { g_slot = 7; g_a = c; g_b = i; return &found; }
++    virtual void* FindByKey(void*, const void*) { g_slot = 8; return 0; }
++    virtual void* GetItemByIndex(long) { g_slot = 9; return 0; }
++    virtual long GetCount() { g_slot = 10; return 0; }
++    virtual void* GetFirst() { g_slot = 11; return 0; }
++    virtual void* GetLast() { g_slot = 12; return 0; }
++    virtual void ForEach(void*) { g_slot = 13; }
++};
++template <class T> void PKCTRList<T>::MorphToTree() { std::printf("FAIL stub MorphToTree\n"); }
++template <class T> T* PKCTRList<T>::Find(const T*) { std::printf("FAIL stub Find\n"); return 0; }
++template <class T> void PKCTRList<T>::Remove(T*) { std::printf("FAIL stub Remove\n"); }
++template <class T> void PKCTRList<T>::Add(T*) { std::printf("FAIL stub Add\n"); }
++template <class T> void PKCTRList<T>::ForEach(void*) { }
++template <class T> T* PKCTRList<T>::GetFirst() { return 0; }
++template <class T> T* PKCTRList<T>::GetLast() { return 0; }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long) { return 0; }
++template <class T> void PKCTRList<T>::Reserve(long) { }
++template <class T> long PKCTRList<T>::GetCount() { return 0; }
++struct CTestList : PKCTRList<CAmbientTrigger> {
++    explicit CTestList(PKCContainer_00c17b70* impl) : PKCTRList<CAmbientTrigger>(impl) { }
++    virtual int IsEqual(const void*, const void*) const { return 0; }
++    virtual int IsLess(const void*, const void*) const { return 0; }
++    virtual int IsKeyEqual(const void*, const void*) const { return 0; }
++    virtual int IsKeyLess(const void*, const void*) const { return 0; }
++};
++int main()
++{
++    CRecordingContainer impl;
++    CTestList obj(&impl);
++    PKCTRList<CAmbientTrigger>* list = &obj;
++    const void* base = static_cast<const void*>(list);
++    CAmbientTrigger item = { 3 };
++    (void)item;
++    list->MorphToArray();
++    if (!(g_slot == 2 && g_a == base && g_b == 0)) { std::printf("FAIL slot %d\n", g_slot); return 1; }
++    std::printf("PASS_00c47620\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c4/gapscan_sub00c47630_00c47630_test.cpp b/rebuild/tests/00/c4/gapscan_sub00c47630_00c47630_test.cpp
+index 6bf04340ad..a435bb6956 100644
+--- a/rebuild/tests/00/c4/gapscan_sub00c47630_00c47630_test.cpp
++++ b/rebuild/tests/00/c4/gapscan_sub00c47630_00c47630_test.cpp
+@@ -1,2 +1,71 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c47630\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x00C47630 PKCTRList<CAmbientTrigger>::MorphToTree (list vtable 0x012B7E68 slot 6): links the row object and checks that the
++// list forwards to its container implementation (+4), container slot 3, passing the list itself as the first argument.
++// The libpk/PKCTRList.h members other than MorphToTree get stub bodies here (the list's vtable names them); MorphToTree comes from the row.
++#include <cstdio>
++#define FABLE_RETAIL_LIBPK_CONTAINER_DTOR_INLINE
++#include "libpk/PKCTRList.h"
++class CAmbientTrigger { public: long Key; };
++static int g_slot = -1;
++static const void* g_a = 0;
++static const void* g_b = 0;
++static CAmbientTrigger found = { 7 };
++int PKCContainer_00c17b70::IsArray() { return 0; }          // the interface's own bodies (the list test needs only the overrides)
++int PKCContainer_00c17b70::IsTree() { return 0; }
++void PKCContainer_00c17b70::MorphToArray(void*) { }
++void PKCContainer_00c17b70::MorphToTree(void*) { }
++void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }
++void PKCContainer_00c17b70::Remove(void*, void*) { }
++void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }
++long PKCContainer_00c17b70::GetCount() { return 0; }
++void* PKCContainer_00c17b70::GetFirst() { return 0; }
++void* PKCContainer_00c17b70::GetLast() { return 0; }
++void PKCContainer_00c17b70::ForEach(void*) { }
++struct CRecordingContainer : PKCContainer_00c17b70 {
++    virtual int IsArray() { return 0; }
++    virtual int IsTree() { return 0; }
++    virtual void MorphToArray(void* c) { g_slot = 2; g_a = c; g_b = 0; }
++    virtual void MorphToTree(void* c) { g_slot = 3; g_a = c; g_b = 0; }
++    virtual void Reserve(long) { g_slot = 4; }
++    virtual void Add(void* o, void* i) { g_slot = 5; g_a = o; g_b = i; }
++    virtual void Remove(void* o, void* i) { g_slot = 6; g_a = o; g_b = i; }
++    virtual void* Find(void* c, const void* i) { g_slot = 7; g_a = c; g_b = i; return &found; }
++    virtual void* FindByKey(void*, const void*) { g_slot = 8; return 0; }
++    virtual void* GetItemByIndex(long) { g_slot = 9; return 0; }
++    virtual long GetCount() { g_slot = 10; return 0; }
++    virtual void* GetFirst() { g_slot = 11; return 0; }
++    virtual void* GetLast() { g_slot = 12; return 0; }
++    virtual void ForEach(void*) { g_slot = 13; }
++};
++template <class T> void PKCTRList<T>::MorphToArray() { std::printf("FAIL stub MorphToArray\n"); }
++template <class T> T* PKCTRList<T>::Find(const T*) { std::printf("FAIL stub Find\n"); return 0; }
++template <class T> void PKCTRList<T>::Remove(T*) { std::printf("FAIL stub Remove\n"); }
++template <class T> void PKCTRList<T>::Add(T*) { std::printf("FAIL stub Add\n"); }
++template <class T> void PKCTRList<T>::ForEach(void*) { }
++template <class T> T* PKCTRList<T>::GetFirst() { return 0; }
++template <class T> T* PKCTRList<T>::GetLast() { return 0; }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long) { return 0; }
++template <class T> void PKCTRList<T>::Reserve(long) { }
++template <class T> long PKCTRList<T>::GetCount() { return 0; }
++struct CTestList : PKCTRList<CAmbientTrigger> {
++    explicit CTestList(PKCContainer_00c17b70* impl) : PKCTRList<CAmbientTrigger>(impl) { }
++    virtual int IsEqual(const void*, const void*) const { return 0; }
++    virtual int IsLess(const void*, const void*) const { return 0; }
++    virtual int IsKeyEqual(const void*, const void*) const { return 0; }
++    virtual int IsKeyLess(const void*, const void*) const { return 0; }
++};
++int main()
++{
++    CRecordingContainer impl;
++    CTestList obj(&impl);
++    PKCTRList<CAmbientTrigger>* list = &obj;
++    const void* base = static_cast<const void*>(list);
++    CAmbientTrigger item = { 3 };
++    (void)item;
++    list->MorphToTree();
++    if (!(g_slot == 3 && g_a == base && g_b == 0)) { std::printf("FAIL slot %d\n", g_slot); return 1; }
++    std::printf("PASS_00c47630\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c4/gapscan_sub00c47730_00c47730_test.cpp b/rebuild/tests/00/c4/gapscan_sub00c47730_00c47730_test.cpp
+index c2d24859d5..a043da90a8 100644
+--- a/rebuild/tests/00/c4/gapscan_sub00c47730_00c47730_test.cpp
++++ b/rebuild/tests/00/c4/gapscan_sub00c47730_00c47730_test.cpp
+@@ -1,2 +1,71 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c47730\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x00C47730 PKCTRList<CAmbientChannel>::MorphToArray (list vtable 0x012B7EA8 slot 5): links the row object and checks that the
++// list forwards to its container implementation (+4), container slot 2, passing the list itself as the first argument.
++// The libpk/PKCTRList.h members other than MorphToArray get stub bodies here (the list's vtable names them); MorphToArray comes from the row.
++#include <cstdio>
++#define FABLE_RETAIL_LIBPK_CONTAINER_DTOR_INLINE
++#include "libpk/PKCTRList.h"
++class CAmbientChannel { public: long Key; };
++static int g_slot = -1;
++static const void* g_a = 0;
++static const void* g_b = 0;
++static CAmbientChannel found = { 7 };
++int PKCContainer_00c17b70::IsArray() { return 0; }          // the interface's own bodies (the list test needs only the overrides)
++int PKCContainer_00c17b70::IsTree() { return 0; }
++void PKCContainer_00c17b70::MorphToArray(void*) { }
++void PKCContainer_00c17b70::MorphToTree(void*) { }
++void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }
++void PKCContainer_00c17b70::Remove(void*, void*) { }
++void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }
++long PKCContainer_00c17b70::GetCount() { return 0; }
++void* PKCContainer_00c17b70::GetFirst() { return 0; }
++void* PKCContainer_00c17b70::GetLast() { return 0; }
++void PKCContainer_00c17b70::ForEach(void*) { }
++struct CRecordingContainer : PKCContainer_00c17b70 {
++    virtual int IsArray() { return 0; }
++    virtual int IsTree() { return 0; }
++    virtual void MorphToArray(void* c) { g_slot = 2; g_a = c; g_b = 0; }
++    virtual void MorphToTree(void* c) { g_slot = 3; g_a = c; g_b = 0; }
++    virtual void Reserve(long) { g_slot = 4; }
++    virtual void Add(void* o, void* i) { g_slot = 5; g_a = o; g_b = i; }
++    virtual void Remove(void* o, void* i) { g_slot = 6; g_a = o; g_b = i; }
++    virtual void* Find(void* c, const void* i) { g_slot = 7; g_a = c; g_b = i; return &found; }
++    virtual void* FindByKey(void*, const void*) { g_slot = 8; return 0; }
++    virtual void* GetItemByIndex(long) { g_slot = 9; return 0; }
++    virtual long GetCount() { g_slot = 10; return 0; }
++    virtual void* GetFirst() { g_slot = 11; return 0; }
++    virtual void* GetLast() { g_slot = 12; return 0; }
++    virtual void ForEach(void*) { g_slot = 13; }
++};
++template <class T> void PKCTRList<T>::MorphToTree() { std::printf("FAIL stub MorphToTree\n"); }
++template <class T> T* PKCTRList<T>::Find(const T*) { std::printf("FAIL stub Find\n"); return 0; }
++template <class T> void PKCTRList<T>::Remove(T*) { std::printf("FAIL stub Remove\n"); }
++template <class T> void PKCTRList<T>::Add(T*) { std::printf("FAIL stub Add\n"); }
++template <class T> void PKCTRList<T>::ForEach(void*) { }
++template <class T> T* PKCTRList<T>::GetFirst() { return 0; }
++template <class T> T* PKCTRList<T>::GetLast() { return 0; }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long) { return 0; }
++template <class T> void PKCTRList<T>::Reserve(long) { }
++template <class T> long PKCTRList<T>::GetCount() { return 0; }
++struct CTestList : PKCTRList<CAmbientChannel> {
++    explicit CTestList(PKCContainer_00c17b70* impl) : PKCTRList<CAmbientChannel>(impl) { }
++    virtual int IsEqual(const void*, const void*) const { return 0; }
++    virtual int IsLess(const void*, const void*) const { return 0; }
++    virtual int IsKeyEqual(const void*, const void*) const { return 0; }
++    virtual int IsKeyLess(const void*, const void*) const { return 0; }
++};
++int main()
++{
++    CRecordingContainer impl;
++    CTestList obj(&impl);
++    PKCTRList<CAmbientChannel>* list = &obj;
++    const void* base = static_cast<const void*>(list);
++    CAmbientChannel item = { 3 };
++    (void)item;
++    list->MorphToArray();
++    if (!(g_slot == 2 && g_a == base && g_b == 0)) { std::printf("FAIL slot %d\n", g_slot); return 1; }
++    std::printf("PASS_00c47730\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c4/gapscan_sub00c47740_00c47740_test.cpp b/rebuild/tests/00/c4/gapscan_sub00c47740_00c47740_test.cpp
+index 031d083970..000041bc65 100644
+--- a/rebuild/tests/00/c4/gapscan_sub00c47740_00c47740_test.cpp
++++ b/rebuild/tests/00/c4/gapscan_sub00c47740_00c47740_test.cpp
+@@ -1,2 +1,71 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c47740\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x00C47740 PKCTRList<CAmbientChannel>::MorphToTree (list vtable 0x012B7EA8 slot 6): links the row object and checks that the
++// list forwards to its container implementation (+4), container slot 3, passing the list itself as the first argument.
++// The libpk/PKCTRList.h members other than MorphToTree get stub bodies here (the list's vtable names them); MorphToTree comes from the row.
++#include <cstdio>
++#define FABLE_RETAIL_LIBPK_CONTAINER_DTOR_INLINE
++#include "libpk/PKCTRList.h"
++class CAmbientChannel { public: long Key; };
++static int g_slot = -1;
++static const void* g_a = 0;
++static const void* g_b = 0;
++static CAmbientChannel found = { 7 };
++int PKCContainer_00c17b70::IsArray() { return 0; }          // the interface's own bodies (the list test needs only the overrides)
++int PKCContainer_00c17b70::IsTree() { return 0; }
++void PKCContainer_00c17b70::MorphToArray(void*) { }
++void PKCContainer_00c17b70::MorphToTree(void*) { }
++void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }
++void PKCContainer_00c17b70::Remove(void*, void*) { }
++void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }
++long PKCContainer_00c17b70::GetCount() { return 0; }
++void* PKCContainer_00c17b70::GetFirst() { return 0; }
++void* PKCContainer_00c17b70::GetLast() { return 0; }
++void PKCContainer_00c17b70::ForEach(void*) { }
++struct CRecordingContainer : PKCContainer_00c17b70 {
++    virtual int IsArray() { return 0; }
++    virtual int IsTree() { return 0; }
++    virtual void MorphToArray(void* c) { g_slot = 2; g_a = c; g_b = 0; }
++    virtual void MorphToTree(void* c) { g_slot = 3; g_a = c; g_b = 0; }
++    virtual void Reserve(long) { g_slot = 4; }
++    virtual void Add(void* o, void* i) { g_slot = 5; g_a = o; g_b = i; }
++    virtual void Remove(void* o, void* i) { g_slot = 6; g_a = o; g_b = i; }
++    virtual void* Find(void* c, const void* i) { g_slot = 7; g_a = c; g_b = i; return &found; }
++    virtual void* FindByKey(void*, const void*) { g_slot = 8; return 0; }
++    virtual void* GetItemByIndex(long) { g_slot = 9; return 0; }
++    virtual long GetCount() { g_slot = 10; return 0; }
++    virtual void* GetFirst() { g_slot = 11; return 0; }
++    virtual void* GetLast() { g_slot = 12; return 0; }
++    virtual void ForEach(void*) { g_slot = 13; }
++};
++template <class T> void PKCTRList<T>::MorphToArray() { std::printf("FAIL stub MorphToArray\n"); }
++template <class T> T* PKCTRList<T>::Find(const T*) { std::printf("FAIL stub Find\n"); return 0; }
++template <class T> void PKCTRList<T>::Remove(T*) { std::printf("FAIL stub Remove\n"); }
++template <class T> void PKCTRList<T>::Add(T*) { std::printf("FAIL stub Add\n"); }
++template <class T> void PKCTRList<T>::ForEach(void*) { }
++template <class T> T* PKCTRList<T>::GetFirst() { return 0; }
++template <class T> T* PKCTRList<T>::GetLast() { return 0; }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long) { return 0; }
++template <class T> void PKCTRList<T>::Reserve(long) { }
++template <class T> long PKCTRList<T>::GetCount() { return 0; }
++struct CTestList : PKCTRList<CAmbientChannel> {
++    explicit CTestList(PKCContainer_00c17b70* impl) : PKCTRList<CAmbientChannel>(impl) { }
++    virtual int IsEqual(const void*, const void*) const { return 0; }
++    virtual int IsLess(const void*, const void*) const { return 0; }
++    virtual int IsKeyEqual(const void*, const void*) const { return 0; }
++    virtual int IsKeyLess(const void*, const void*) const { return 0; }
++};
++int main()
++{
++    CRecordingContainer impl;
++    CTestList obj(&impl);
++    PKCTRList<CAmbientChannel>* list = &obj;
++    const void* base = static_cast<const void*>(list);
++    CAmbientChannel item = { 3 };
++    (void)item;
++    list->MorphToTree();
++    if (!(g_slot == 3 && g_a == base && g_b == 0)) { std::printf("FAIL slot %d\n", g_slot); return 1; }
++    std::printf("PASS_00c47740\n");
++    return 0;
++}

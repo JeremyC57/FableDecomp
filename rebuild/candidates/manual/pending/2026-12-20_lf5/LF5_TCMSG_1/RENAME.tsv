@@ -1,0 +1,8 @@
+old	new	address	note
+?Get@T@@QAEHXZ	?GetType@CMessageClearPrimitives@NTCMessages@@UBEKXZ	004cb770	the self (respell_batch)
+?Get@T@@QAEHXZ	?GetType@CMessageOnPickup@NTCMessages@@UBEKXZ	005d8cb0	the self (respell_batch)
+?Get@T@@QAEHXZ	?GetType@CMessageOnMorphChanged@NTCMessages@@UBEKXZ	0071b820	the self (respell_batch)
+?Get@T@@QAEHXZ	?GetType@CMessageOnMeshReplaced@NTCMessages@@UBEKXZ	007a6670	the self (respell_batch)
+?GetType@CMessageOnSetThingOwner@NTCMessages@@UBEKXZ	?GetType@CMessageOnSetThingOwner@NTCMessages@@UBEKXZ	007e8310	the call / reference to 0x007E8330 (respell_batch)
+?Get@T@@QAEHXZ	?GetType@CMessageOnSetThingOwner@NTCMessages@@UBEKXZ	007e8330	the self (respell_batch)
+?GetType@CMessageOnSetThingOwner@NTCMessages@@UBEKXZ	?GetType@CMessageOnSetThingOwner@NTCMessages@@UBEKXZ	007e8590	the call / reference to 0x007E8330 (respell_batch)

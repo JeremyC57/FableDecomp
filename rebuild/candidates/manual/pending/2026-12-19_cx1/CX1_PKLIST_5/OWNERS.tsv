@@ -1,0 +1,15 @@
+address	leaf
+00c475e0	??1?$PKCTRList@VCAmbientTrigger@@@@UAE@XZ
+00c475f0	??1?$PKCTRList@VCAmbientChannel@@@@UAE@XZ
+00c47620	?MorphToArray@?$PKCTRList@VCAmbientTrigger@@@@UAEXXZ
+00c47630	?MorphToTree@?$PKCTRList@VCAmbientTrigger@@@@UAEXXZ
+00c47640	?Find@?$PKCTRList@VCAmbientTrigger@@@@UAEPAVCAmbientTrigger@@PBV2@@Z
+00c47660	?Remove@?$PKCTRList@VCAmbientTrigger@@@@UAEXPAVCAmbientTrigger@@@Z
+00c47680	?Add@?$PKCTRList@VCAmbientTrigger@@@@UAEXPAVCAmbientTrigger@@@Z
+00c476f0	??_G?$PKCTRList@VCAmbientTrigger@@@@UAEPAXI@Z
+00c47730	?MorphToArray@?$PKCTRList@VCAmbientChannel@@@@UAEXXZ
+00c47740	?MorphToTree@?$PKCTRList@VCAmbientChannel@@@@UAEXXZ
+00c47750	?Find@?$PKCTRList@VCAmbientChannel@@@@UAEPAVCAmbientChannel@@PBV2@@Z
+00c47770	?Remove@?$PKCTRList@VCAmbientChannel@@@@UAEXPAVCAmbientChannel@@@Z
+00c47790	?Add@?$PKCTRList@VCAmbientChannel@@@@UAEXPAVCAmbientChannel@@@Z
+00c47800	??_G?$PKCTRList@VCAmbientChannel@@@@UAEPAXI@Z

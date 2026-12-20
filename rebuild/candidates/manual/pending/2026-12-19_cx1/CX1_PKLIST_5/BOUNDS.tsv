@@ -1,0 +1,3 @@
+start	length	name	evidence
+00c47600	18	PKCTRList<CAmbientTrigger>::PKCTRList	CX1_PKLIST_5: the only code reference to vftable 0x012B7E68 (PKCTRList<CAmbientTrigger>); 18 bytes to `ret 4` at 0x00C47610; the preceding 0x00C475F0 ends at 0x00C475F7, int3 padding to the next start 0x00C47620
+00c47710	18	PKCTRList<CAmbientChannel>::PKCTRList	CX1_PKLIST_5: the only code reference to vftable 0x012B7EA8 (PKCTRList<CAmbientChannel>); 18 bytes to `ret 4` at 0x00C47720; the preceding 0x00C476F0 ends at 0x00C4770E, int3 padding to the next start 0x00C47730

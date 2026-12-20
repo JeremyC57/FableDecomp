@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+delete	?Run_00b9d650@Sub@@QAEXXZ	00b9d650	00b31ff0	respell_batch LF3_RENDER_2: every binder of this spelling is respelt (00b31ff0)
+delete	?Run_00baa780@Sub@@QAEXXZ	00baa780	00b32000	respell_batch LF3_RENDER_2: every binder of this spelling is respelt (00b32000)
+rewitness	?SetupPrimitiveDesc@CLocalDetailPrimitiveMeshZSpriteBatch@@QAE?AUCAddPrimitiveDesc@@XZ	00bf9fa0	00bfacc0	respell_batch LF3_RENDER_2: the witness is respelt; 1 binders remain
+delete	?UpdatePrimitive@CEngine_01436e80@@QAEXPAVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@@@Z	00b32000	00bfa8a0	respell_batch LF3_RENDER_2: every binder of this spelling is respelt (00bfa8a0)
+add	?UpdateStaticMeshAlpha@CEnginePrimitiveManagerStaticMeshesBase@@QAEXABVCEnginePrimitiveHandle@@J@Z	00b9d650	00b31ff0	respell_batch LF3_RENDER_2: the PDB spelling, bound by 00b31ff0
+add	?UpdateRepeatedZSprite@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z	00b32000	00b32000	respell_batch LF3_RENDER_2: the PDB spelling, bound by 00b32000
+add	?UpdateRepeatedZSprite@CEnginePrimitiveManagerRepeatedZSprites@@QAEXABVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z	00baa780	00b32000	respell_batch LF3_RENDER_2: the PDB spelling, bound by 00b32000
+add	?SetupPrimitiveDesc@CLocalDetailPrimitiveMeshZSpriteBatch@@AAE?AUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@XZ	00bf9fa0	00bfa8a0	respell_batch LF3_RENDER_2: the PDB spelling, bound by 00bfa8a0

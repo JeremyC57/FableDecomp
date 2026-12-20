@@ -1,0 +1,8 @@
+address	leaf
+004cb770	?GetType@CMessageClearPrimitives@NTCMessages@@UBEKXZ
+005d8cb0	?GetType@CMessageOnPickup@NTCMessages@@UBEKXZ
+0071b820	?GetType@CMessageOnMorphChanged@NTCMessages@@UBEKXZ
+007a6670	?GetType@CMessageOnMeshReplaced@NTCMessages@@UBEKXZ
+007e8310	??0CMessageOnSetThingOwner@NTCMessages@@QAE@PAVCThing@@@Z
+007e8330	?GetType@CMessageOnSetThingOwner@NTCMessages@@UBEKXZ
+007e8590	?SetPOwner@CTCOwnedEntity@@QAEXPAVCThing@@@Z

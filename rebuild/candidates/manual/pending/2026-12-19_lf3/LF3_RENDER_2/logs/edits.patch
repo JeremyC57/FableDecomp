@@ -1,0 +1,283 @@
+diff --git a/rebuild/include/engine/CEnginePrimitiveManagerRepeatedZSprites.h b/rebuild/include/engine/CEnginePrimitiveManagerRepeatedZSprites.h
+index c3117be3f3..4159098761 100644
+--- a/rebuild/include/engine/CEnginePrimitiveManagerRepeatedZSprites.h
++++ b/rebuild/include/engine/CEnginePrimitiveManagerRepeatedZSprites.h
+@@ -1,5 +1,9 @@
+ #ifndef FABLE_ENGINE_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_H
+ #define FABLE_ENGINE_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_H
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_UPDATEREPEATEDZSPRITE
++class CEnginePrimitiveHandle;
++namespace NEnginePrimitiveManagerRepeatedZSprites { struct CAddPrimitiveDesc; }
++#endif
+ #ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_TYPED_PASS26
+ // Overlay opt-in (row 0x00BAA870 RenderFromSortList): the class on its retail base CEnginePrimitiveManagerOcclusionBase (0x20 bytes;
+ // needs FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS) with the members typed at the generated offsets, and CEngineBillboard (Ego_r.pdb,
+@@ -120,6 +124,13 @@ public:
+     unsigned char _pad_0xb5[0x3];                            // +0xb5
+     float         VerticalControlPointWeightingFactor;       // +0xb8
+     float         ControlPointWeightingPower;                // +0xbc
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_UPDATEREPEATEDZSPRITE
++    // Opt-in (LF3 link-first, 2026-12-19, row 0x00B32000 CEnginePrimitiveRenderer::UpdateRepeatedZSprite, its tail-jump target):
++    // Ego_r.pdb + FableWin.pdb ?UpdateRepeatedZSprite@CEnginePrimitiveManagerRepeatedZSprites@@QAEXABVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z
++    // (public, retail 0x00BAA780). Declaration only: no layout change.
++    void UpdateRepeatedZSprite(const CEnginePrimitiveHandle& handle,
++                               const NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc& desc);     // 0x00BAA780
++#endif
+     C3DMeshInfo*  CurrentRenderedMesh;                       // +0xc0
+ };
+ #pragma pack(pop)
+diff --git a/rebuild/include/engine/CEnginePrimitiveManagerStaticMeshesBase.h b/rebuild/include/engine/CEnginePrimitiveManagerStaticMeshesBase.h
+index 00b6bb83d3..b81dfb654e 100644
+--- a/rebuild/include/engine/CEnginePrimitiveManagerStaticMeshesBase.h
++++ b/rebuild/include/engine/CEnginePrimitiveManagerStaticMeshesBase.h
+@@ -27,6 +27,12 @@ private:
+ public:
+     virtual ~CEnginePrimitiveManagerStaticMeshesBase();
+ public:
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERSTATICMESHESBASE_UPDATESTATICMESHALPHA
++    // Opt-in (LF3 link-first, 2026-12-19, row 0x00B31FF0 CEnginePrimitiveRenderer::UpdateStaticMeshAlpha): Ego_r.pdb + FableWin.pdb
++    // ?UpdateStaticMeshAlpha@CEnginePrimitiveManagerStaticMeshesBase@@QAEXABVCEnginePrimitiveHandle@@J@Z (public; retail 0x00B9D650, its
++    // tail-jump target). Declaration only: no layout change.
++    void UpdateStaticMeshAlpha(const class CEnginePrimitiveHandle& handle, long alpha);   // 0x00B9D650
++#endif
+ #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH
+     CEnginePrimitiveHandle AddStaticMesh(const C3DMeshInfo*,const C3DMeshInfo*,const CMatrix3x4&,float,const CEngineFadeDistance&,long,const CRGBColour&,long,float,bool,unsigned long);
+ #endif
+diff --git a/rebuild/include/engine/CEnginePrimitiveRenderer.h b/rebuild/include/engine/CEnginePrimitiveRenderer.h
+index 967bfa05cb..415f01791e 100644
+--- a/rebuild/include/engine/CEnginePrimitiveRenderer.h
++++ b/rebuild/include/engine/CEnginePrimitiveRenderer.h
+@@ -1,5 +1,12 @@
+ #ifndef FABLE_ENGINE_CENGINEPRIMITIVERENDERER_H
+ #define FABLE_ENGINE_CENGINEPRIMITIVERENDERER_H
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERER_UPDATEREPEATED
++// Opt-in (LF3 link-first, 2026-12-19, rows 0x00B31FE0 / 0x00B32000 and their callers 0x00BF9CC0 / 0x00BFA8A0): the two primitive
++// descriptions of the Ego_r.pdb / FableWin.pdb update members, in their PDB namespaces (forward declarations only; both branches below).
++class CEnginePrimitiveHandle;
++namespace NEnginePrimitiveManagerRepeatedStaticMeshes { struct CAddMeshDesc; }
++namespace NEnginePrimitiveManagerRepeatedZSprites { struct CAddPrimitiveDesc; }
++#endif
+ #ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERER
+ // Retail branch (chunk 731, 2026-11-03): RTTI .?AVCEnginePrimitiveRenderer@@ (vtable 0x012A1348) : CEnginePrimitiveRendererSharedData (+0x0), CEngineComponent (+0x268); sizeof 0x350 from
+ // CEngine::Initialise 0x00B26360 (`new` of 0x350 bytes before the constructor call). Constructor ??0CEnginePrimitiveRenderer@@QAE@XZ 0x00B33B50 and
+@@ -89,6 +96,16 @@ public:
+     // Declaration only: no layout change.
+     virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams& params);   // 0x00B328C0
+ #endif
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERER_UPDATEREPEATED
++    // Opt-in (LF3 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb publics
++    // ?UpdateRepeatedStaticMesh@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z
++    // and ?UpdateRepeatedZSprite@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z
++    // (forwarders to the repeated-mesh / repeated-z-sprite managers). Declarations only: no layout change.
++    void UpdateRepeatedStaticMesh(const CEnginePrimitiveHandle& handle,
++                                  const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc& desc);      // 0x00B31FE0
++    void UpdateRepeatedZSprite(const CEnginePrimitiveHandle& handle,
++                               const NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc& desc);        // 0x00B32000
++#endif
+ #ifdef FABLE_RETAIL_LOCAL_DETAIL_RENDER_PASS29
+     void UpdateStaticMeshAlpha(const class CEnginePrimitiveHandle&, long);
+ #endif
+@@ -307,6 +324,16 @@ class CEnginePrimitiveOcclusionGroupManager;
+ #pragma pack(push, 1)
+ class CEnginePrimitiveRenderer {
+ public:
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERER_UPDATEREPEATED
++    // Opt-in (LF3 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb publics
++    // ?UpdateRepeatedStaticMesh@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z
++    // and ?UpdateRepeatedZSprite@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z
++    // (forwarders to the repeated-mesh / repeated-z-sprite managers). Declarations only: no layout change.
++    void UpdateRepeatedStaticMesh(const CEnginePrimitiveHandle& handle,
++                                  const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc& desc);      // 0x00B31FE0
++    void UpdateRepeatedZSprite(const CEnginePrimitiveHandle& handle,
++                               const NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc& desc);        // 0x00B32000
++#endif
+ #ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERER_ADDSTATICMESH
+     // Opt-in (wf1 row 0x00BFA920): Ego_r.pdb / FableWin.pdb
+     // ?AddStaticMesh@CEnginePrimitiveRenderer@@QAE?AVCEnginePrimitiveHandle@@PBVC3DMeshInfo@@0ABVCMatrix3x4@@MABVCEngineFadeDistance@@JABVCRGBColour@@JM_NK@Z
+diff --git a/rebuild/src/compiled/00/b3/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00b31ff0.cpp b/rebuild/src/compiled/00/b3/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00b31ff0.cpp
+index 6618810eaa..18ea0912d6 100644
+--- a/rebuild/src/compiled/00/b3/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00b31ff0.cpp
++++ b/rebuild/src/compiled/00/b3/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00b31ff0.cpp
+@@ -1,12 +1,20 @@
+-// Forwarder to a member of the sub-object pointer at this+0x280. VC7.1 tail-calls
+-// Leaf: ?Run@T@@QAEXXZ
+-// a void member->void member forward, so retail is `mov ecx,[ecx+d]; jmp rel32`.
+-#pragma pack(push,1)
+-struct Sub { void Run_00b9d650(); };
+-struct T {
+-    char pad[0x280];
+-    Sub* sub;
+-    void Run();
+-};
+-#pragma pack(pop)
+-void T::Run() { this->sub->Run_00b9d650(); }
+\ No newline at end of file
++// CEnginePrimitiveRenderer::UpdateStaticMeshAlpha(const CEnginePrimitiveHandle& handle, long alpha) -- hand a static mesh's new alpha to the static-mesh manager
++// Leaf: ?UpdateStaticMeshAlpha@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitiveHandle@@J@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B31FF0, 11 bytes: mov ecx,[ecx+280h] ; jmp 0x00B9D650.
++// Name (LF3 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ?UpdateStaticMeshAlpha@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitiveHandle@@J@Z
++//   (public), declared by the shared header; the landed caller 0x00BFAD90 binds this spelling here. The callee is the base-class member
++//   ?UpdateStaticMeshAlpha@CEnginePrimitiveManagerStaticMeshesBase@@QAEXABVCEnginePrimitiveHandle@@J@Z (Ego_r.pdb + FableWin.pdb, retail
++//   0x00B9D650) reached through StaticMeshManager (+0x280, CCountedPointer<CEnginePrimitiveManagerStaticMeshes>, Data first).
++//   Was the shared stand-in ?Run@T@@QAEXXZ (89 rows, a strong duplicate).
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER_MEMBERS
++#define FABLE_RETAIL_LOCAL_DETAIL_RENDER_PASS29
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERSTATICMESHESBASE_UPDATESTATICMESHALPHA
++#include "engine/CEnginePrimitiveRenderer.h"
++#include "engine/CEnginePrimitiveManagerStaticMeshes.h"
++
++void CEnginePrimitiveRenderer::UpdateStaticMeshAlpha(const CEnginePrimitiveHandle& handle, long alpha)
++{
++    StaticMeshManager->UpdateStaticMeshAlpha(handle, alpha);
++}
+diff --git a/rebuild/src/compiled/00/b3/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00b32000.cpp b/rebuild/src/compiled/00/b3/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00b32000.cpp
+index 8a8f35605c..0adf701907 100644
+--- a/rebuild/src/compiled/00/b3/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00b32000.cpp
++++ b/rebuild/src/compiled/00/b3/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00b32000.cpp
+@@ -1,12 +1,20 @@
+-// Forwarder to a member of the sub-object pointer at this+0x298. VC7.1 tail-calls
+-// Leaf: ?Run@T@@QAEXXZ
+-// a void member->void member forward, so retail is `mov ecx,[ecx+d]; jmp rel32`.
+-#pragma pack(push,1)
+-struct Sub { void Run_00baa780(); };
+-struct T {
+-    char pad[0x298];
+-    Sub* sub;
+-    void Run();
+-};
+-#pragma pack(pop)
+-void T::Run() { this->sub->Run_00baa780(); }
+\ No newline at end of file
++// CEnginePrimitiveRenderer::UpdateRepeatedZSprite(const CEnginePrimitiveHandle& handle, const CAddPrimitiveDesc& desc) -- hand a repeated z-sprite batch's new description to the repeated-z-sprite manager
++// Leaf: ?UpdateRepeatedZSprite@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B32000, 11 bytes: mov ecx,[ecx+298h] ; jmp 0x00BAA780.
++// Name (LF3 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb (public), MAP P1; the landed caller 0x00BFA8A0
++//   CLocalDetailPrimitiveMeshZSpriteBatch::RelocateData calls it (respelt in this kit from a local CEngine_01436e80 view). The callee is
++//   ?UpdateRepeatedZSprite@CEnginePrimitiveManagerRepeatedZSprites@@QAEXABVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z
++//   (Ego_r.pdb + FableWin.pdb, retail 0x00BAA780) through RepeatedZSpriteManager (+0x298, CCountedPointer, Data first).
++//   Was the shared stand-in ?Run@T@@QAEXXZ (89 rows, a strong duplicate).
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER_MEMBERS
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER_UPDATEREPEATED
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_UPDATEREPEATEDZSPRITE
++#include "engine/CEnginePrimitiveRenderer.h"
++#include "engine/CEnginePrimitiveManagerRepeatedZSprites.h"
++
++void CEnginePrimitiveRenderer::UpdateRepeatedZSprite(const CEnginePrimitiveHandle& handle,
++                                                     const NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc& desc)
++{
++    RepeatedZSpriteManager->UpdateRepeatedZSprite(handle, desc);
++}
+diff --git a/rebuild/src/compiled/00/b9/CGameScriptInterface_SetGuildMasterMessages_00b9d650.cpp b/rebuild/src/compiled/00/b9/CGameScriptInterface_SetGuildMasterMessages_00b9d650.cpp
+index db5c498abe..a2a4338978 100644
+--- a/rebuild/src/compiled/00/b9/CGameScriptInterface_SetGuildMasterMessages_00b9d650.cpp
++++ b/rebuild/src/compiled/00/b9/CGameScriptInterface_SetGuildMasterMessages_00b9d650.cpp
+@@ -1,4 +1,29 @@
+-struct P { char pad[0x27]; unsigned char b27; };
+-struct A { char pad[4]; P* f4; };
+-struct S { void M(A* a0, char b); };
+-void S::M(A* a0, char b){ a0->f4->b27 = b; }
+\ No newline at end of file
++// CEnginePrimitiveManagerStaticMeshesBase::UpdateStaticMeshAlpha(const CEnginePrimitiveHandle& handle, long alpha) -- store the alpha byte
++// in the handle's internal primitive (Alpha, +0x27)
++// Leaf: ?UpdateStaticMeshAlpha@CEnginePrimitiveManagerStaticMeshesBase@@QAEXABVCEnginePrimitiveHandle@@J@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B9D650, 17 bytes: mov eax,[esp+4] ; mov ecx,[eax+4] ; mov dl,[esp+8] ; mov [ecx+27h],dl ;
++//   ret 8 (`this` unused).
++// Name (LF3 link-first, 2026-12-19, kit LF3_RENDER_2): Ego_r.pdb + FableWin.pdb
++//   ?UpdateStaticMeshAlpha@CEnginePrimitiveManagerStaticMeshesBase@@QAEXABVCEnginePrimitiveHandle@@J@Z (public), the tail-jump target of
++//   CEnginePrimitiveRenderer::UpdateStaticMeshAlpha 0x00B31FF0. Was the address-local stand-in `S::M(A*, char)` (catalog label
++//   CGameScriptInterface::SetGuildMasterMessages, propagated). Declared by the guarded opt-in
++//   FABLE_RETAIL_CENGINEPRIMITIVEMANAGERSTATICMESHESBASE_UPDATESTATICMESHALPHA; the primitive is the shared CEngineInternalPrimitiveBase.
++//   The handle is the shared engine/CEnginePrimitiveHandle.h class (Data +4, the internal primitive behind the persistent base;
++//   FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DATA accessor; FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CLASS: the derived primitive class, Alpha +0x27).
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERSTATICMESHESBASE_UPDATESTATICMESHALPHA
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_CONVERT
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DATA
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CLASS
++#include "engine/CEnginePrimitiveManagerStaticMeshesBase.h"
++#include "engine/CEnginePrimitiveHandle.h"
++#include "engine/CEngineInternalPrimitiveBase.h"
++
++void CEnginePrimitiveManagerStaticMeshesBase::UpdateStaticMeshAlpha(const CEnginePrimitiveHandle& handle, long alpha)
++{
++    static_cast<CEngineInternalPrimitiveBase&>(handle.GetData()).Alpha = (unsigned char)alpha;
++}
+diff --git a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_UpdateRepeatedZSprite_00baa780.cpp b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_UpdateRepeatedZSprite_00baa780.cpp
+index 98c4fe17fb..243c974476 100644
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_UpdateRepeatedZSprite_00baa780.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_UpdateRepeatedZSprite_00baa780.cpp
+@@ -12,6 +12,9 @@
+ // Shape: plain statement-order assignments; the 8-byte fade distance copies as two dword moves, the alpha
+ // reference narrows to a byte, the sphere and box are POD records copied through re-based pointers (`lea` of
+ // both ends, esi/edi/edx), as implicit struct assignments do in this module.
++// Name (LF3 link-first, 2026-12-19, kit LF3_RENDER_2): the row now defines the Ego_r.pdb + FableWin.pdb public member (guarded opt-in
++//   FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_UPDATEREPEATEDZSPRITE), the tail-jump target of CEnginePrimitiveRenderer::UpdateRepeatedZSprite 0x00B32000; was the CEnginePrimitiveManagerRepeatedZSprites_Methods stand-in.
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_UPDATEREPEATEDZSPRITE
+ #include "engine/CEnginePrimitiveManagerRepeatedZSprites.h"
+ 
+ #include "engine/C3DVector.h"
+@@ -62,12 +65,7 @@ class CEnginePrimitiveHandle { public:
+     CEngineInternalPrimitiveRepeatedZSprite* Data;       // +0x04 (CIVCountedPointer object)
+ };
+ 
+-struct CEnginePrimitiveManagerRepeatedZSprites_Methods : CEnginePrimitiveManagerRepeatedZSprites {
+-    void UpdateRepeatedZSprite(const CEnginePrimitiveHandle& handle,
+-                               const NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc& desc);
+-};
+-
+-void CEnginePrimitiveManagerRepeatedZSprites_Methods::UpdateRepeatedZSprite(
++void CEnginePrimitiveManagerRepeatedZSprites::UpdateRepeatedZSprite(
+     const CEnginePrimitiveHandle& handle, const NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc& desc)
+ {
+     CEngineInternalPrimitiveRepeatedZSprite* sprite = handle.Data;
+diff --git a/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveMeshZSpriteBatch_RelocateData_00bfa8a0.cpp b/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveMeshZSpriteBatch_RelocateData_00bfa8a0.cpp
+index 5e048923cd..24611d976a 100644
+--- a/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveMeshZSpriteBatch_RelocateData_00bfa8a0.cpp
++++ b/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveMeshZSpriteBatch_RelocateData_00bfa8a0.cpp
+@@ -12,15 +12,14 @@
+ //   ?RelocateData@CLocalDetailPrimitiveMeshZSpriteBatch@@UAEXJPAX0J@Z; anchor 0x00BDF700 ?RelocateData@CLocalDetailPrimitiveBase@@UAEXJPAX0J@Z):
+ //   the PDB's (long, void*, void*, long), as the landed CWaterPatchMesh override (was void*, char*, char*, unsigned long); the range test and the
+ //   rebase read the two bases as char*.
+-struct CAddPrimitiveDesc { unsigned char _body[0x50]; };
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER_UPDATEREPEATED
++#include "engine/CEnginePrimitiveRenderer.h"                // UpdateRepeatedZSprite 0x00B32000 (Ego_r.pdb + FableWin.pdb; LF3 2026-12-19)
++namespace NEnginePrimitiveManagerRepeatedZSprites { struct CAddPrimitiveDesc { unsigned char _body[0x50]; }; }
++using NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc;
+ class CEnginePrimitiveHandle { public: void* __vftable; void* Data; };
+-struct CEngine_01436e80 {
+-    void UpdatePrimitive(CEnginePrimitiveHandle* handle, const CAddPrimitiveDesc& desc);   // 0x00B32000
+-};
+-class CEnginePrimitiveRenderer;
+ namespace NEngineInternal { extern CEnginePrimitiveRenderer* GPPrimitiveRenderer; }   // 0x01436E80 (the engine's primitive-renderer component; Codex name fix 2026-11-10)
+-// The members read here are modelled by the local CEngine_01436e80 view of that object (name debt: the shared
+-// engine/CEnginePrimitiveRenderer.h retail branch).
++// LF3 link-first (2026-12-19): the update call spells the shared header's CEnginePrimitiveRenderer::UpdateRepeatedZSprite (was a local
++// CEngine_01436e80::UpdatePrimitive view), and SetupPrimitiveDesc its private PDB spelling with the namespaced CAddPrimitiveDesc.
+ inline bool IsInBlock(const char* p, const char* base, unsigned long size)
+ {
+     return p && p >= base && p < base + size;
+@@ -38,7 +37,8 @@ struct CLocalDetailPrimitiveMeshZSpriteBatch {
+     char*                  m_pIndexBlock;          // +0x3c
+     unsigned char          _pad40[8];
+     CEnginePrimitiveHandle m_handle;               // +0x48
+-    CAddPrimitiveDesc SetupPrimitiveDesc();        // 0x00BF9FA0
++private:
++    CAddPrimitiveDesc SetupPrimitiveDesc();        // 0x00BF9FA0 ?SetupPrimitiveDesc@CLocalDetailPrimitiveMeshZSpriteBatch@@AAE?AUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@XZ
+ };
+ 
+ void CLocalDetailPrimitiveMeshZSpriteBatch::RelocateData(long, void* oldData, void* newData, long size)
+@@ -49,5 +49,5 @@ void CLocalDetailPrimitiveMeshZSpriteBatch::RelocateData(long, void* oldData, vo
+         Rebase(m_pVertexBlock, oldBase, newBase);
+     else if (IsInBlock(m_pIndexBlock, oldBase, size))
+         Rebase(m_pIndexBlock, oldBase, newBase);
+-    ((CEngine_01436e80*)NEngineInternal::GPPrimitiveRenderer)->UpdatePrimitive(&m_handle, SetupPrimitiveDesc());
++    NEngineInternal::GPPrimitiveRenderer->UpdateRepeatedZSprite(m_handle, SetupPrimitiveDesc());
+ }
+\ No newline at end of file

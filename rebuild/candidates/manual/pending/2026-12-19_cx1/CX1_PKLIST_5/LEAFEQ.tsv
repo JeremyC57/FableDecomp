@@ -1,0 +1,5 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c475e0	??1T@@QAE@XZ	??1?$PKCTRList@VCAmbientTrigger@@@@UAE@XZ	??_7T@@6B@	??_7CTypedListBase@@6B@
+00c475f0	??1T@@QAE@XZ	??1?$PKCTRList@VCAmbientChannel@@@@UAE@XZ	??_7T@@6B@	??_7CTypedListBase@@6B@
+00c476f0	?VecDel@T@@QAEPAXI@Z	??_G?$PKCTRList@VCAmbientTrigger@@@@UAEPAXI@Z	?Dtor_00c475e0@T@@QAEXXZ	??1?$PKCTRList@VCAmbientTrigger@@@@UAE@XZ
+00c47800	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_G?$PKCTRList@VCAmbientChannel@@@@UAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c475f0@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1?$PKCTRList@VCAmbientChannel@@@@UAE@XZ

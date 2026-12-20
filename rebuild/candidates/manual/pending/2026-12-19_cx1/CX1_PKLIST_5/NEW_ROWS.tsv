@@ -1,0 +1,3 @@
+address	module	name	length	bytes	source	test	pass	flags	compiler	manifest
+00c47600	PKCTRList<CAmbientTrigger>	PKCTRList	18	8bc18b4c2404c700687e2b01894804c20400	00/c4/PKCTRListCAmbientTrigger_PKCTRList_00c47600.cpp	00/c4/PKCTRListCAmbientTrigger_PKCTRList_00c47600_test.cpp	00c47600_TEST PASS			add
+00c47710	PKCTRList<CAmbientChannel>	PKCTRList	18	8bc18b4c2404c700a87e2b01894804c20400	00/c4/PKCTRListCAmbientChannel_PKCTRList_00c47710.cpp	00/c4/PKCTRListCAmbientChannel_PKCTRList_00c47710_test.cpp	00c47710_TEST PASS			add
