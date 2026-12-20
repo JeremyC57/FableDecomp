@@ -1,0 +1,3 @@
+old	new	address	note
+??0CRightHandedSet@@QAE@ABV0@@Z	??0CRightHandedSet@@QAE@ABV0@@Z	0049cf80	the self (respell_batch)
+??0CRightHandedSet@@QAE@ABV0@@Z	??0CRightHandedSet@@QAE@ABV0@@Z	007bd2d1	the call / reference to 0x0049CF80 (respell_batch)
