@@ -1,0 +1,5 @@
+address	head_leaf	new_leaf	map_old	map_new
+009c7ef0	?ConvertNarratorNameToIndex@CDataBank@NGameText@@QBEJABVCCharString@@@Z	?ConvertNarratorNameToIndex@CDataBank@NGameText@@QBEJABVCCharString@@@Z	?Compare_00411570@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z
+009e50c0	?FindFirstSymbolWithVal@CSymbolMap@@QBEPBVCSymbolInfo@1@ABVCCharString@@J@Z	?FindFirstSymbolWithVal@CSymbolMap@@QBEPBVCSymbolInfo@1@ABVCCharString@@J@Z	?Compare_00411570@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z
+00aee180	?GetPParticleSystemFromName@CParticleEmitter@@QAEPAUCParticleSystem@@ABVCCharString@@@Z	?GetPParticleSystemFromName@CParticleEmitter@@QAEPAUCParticleSystem@@ABVCCharString@@@Z	?Compare_00411570@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z
+00aee1e0	?GetPParticleSystemFromName@CParticleEmitter@@QBEPBUCParticleSystem@@ABVCCharString@@@Z	?GetPParticleSystemFromName@CParticleEmitter@@QBEPBUCParticleSystem@@ABVCCharString@@@Z	?Compare_00411570@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z
