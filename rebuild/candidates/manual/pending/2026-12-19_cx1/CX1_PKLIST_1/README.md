@@ -15,7 +15,7 @@ CX1 link-first hand kit (libpk PKCTRList pilot (coordinator rulings 2026-12-19: 
 
 **Oracle names (7).** ORACLE_EDITS.tsv sets the auto-re-candidates name of 0x00C098B0 (`_global::SetMemberConst_00c098b0` -> `PKCTRList<CListItem>::~PKCTRList`), 0x00C09E00 (`CVtable_012b1bc0::`scalar deleting destructor'` -> `PKCTRList<CListItem>::`scalar deleting destructor'`), 0x00C09BC0 (`sub_00c09bc0` -> `PKCTRList<CListItem>::MorphToArray`), 0x00C09BD0 (`sub_00c09bd0` -> `PKCTRList<CListItem>::MorphToTree`), 0x00C09BE0 (`CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation` -> `PKCTRList<CListItem>::Find`), 0x00C09C00 (`CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation` -> `PKCTRList<CListItem>::Remove`), 0x00C09C20 (`CVtable_012b1b78::vfunc_9` -> `PKCTRList<CListItem>::Add`).
 
-**Link items cleared (8).** each row now defines the template-member spelling its vftable slot names (each vftable bound by its new constructor row); the stand-ins the rows defined (shared gap-scan names such as ?Run@T@@QAEXXZ) are gone.
+**Link items cleared (2).** the CX1 list items 0x00C098B0, 0x00C09E00: each destructor (split_unknown) and deleting destructor (standin) row now defines the template-member spelling its vftable slot names (each vftable bound by its new constructor row). The other 5 respelt rows (the list forwarders, not CX1 list items) also stop defining the shared gap-scan stand-ins (such as ?Run@T@@QAEXXZ).
 
 **Reservation check.** `reserved.py --kit` (stock): RESERVED_OK.
 
