@@ -1,0 +1,3 @@
+008302c0	??C?$CCountedPointer@VCAIBrain@@@@QBEPAVCAIBrain@@XZ	listed: unbooked, unreached
+008302d0	??C?$CCountedPointer@VCAIBrain@@@@QBEPAVCAIBrain@@XZ	listed: unbooked, unreached
+008302e0	??C?$CCountedPointer@VCAIBrain@@@@QBEPAVCAIBrain@@XZ	listed: unbooked, unreached

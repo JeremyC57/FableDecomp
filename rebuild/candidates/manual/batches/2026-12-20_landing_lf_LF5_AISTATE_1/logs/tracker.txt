@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	008302c0	split_unknown	->	split_fixable	2	?IsStateGroupPresentAndEnabled@CThingAICreature@@QBE_NABVCCharString@@@Z
+MOVE	008302d0	split_fixable	->	agree_pdb	1	?SetStateGroupEnabled@CThingAICreature@@QAEXABVCCharString@@_N@Z
+MOVE	008302e0	split_fixable	->	agree_pdb	1	?SetAllStateGroupsEnabled@CThingAICreature@@QAEX_N@Z
+MOVE	0088b8c0	split_fixable	->	agree_pdb	1	?SetAllStateGroupsEnabled@CAIBrain@@QAEX_N@Z
+MOVE	0088b980	split_fixable	->	agree_pdb	1	?IsStateGroupPresentAndEnabled@CAIBrain@@QBE_NABVCCharString@@@Z
+MOVE	0088b9e0	split_fixable	->	agree_pdb	1	?SetStateGroupEnabled@CAIBrain@@QAEXABVCCharString@@_N@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

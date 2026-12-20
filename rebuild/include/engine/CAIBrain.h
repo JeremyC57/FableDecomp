@@ -89,6 +89,13 @@ public:
 // layout change. Needs an EScriptAIPriority declaration first (engine/CThingAICreature.h FABLE_RETAIL_CTHINGAICREATURE_SCRIPTPRIORITY).
     EScriptAIPriority GetCurrentStateGroupScriptPriority() const;        // 0x0088B760
 #endif
+#ifdef FABLE_RETAIL_CAIBRAIN_STATEGROUPENABLED
+    // LF5 opt-in (link-first, rows 0x008302C0 / 0x008302D0, the CThingAICreature PBrain forwarders): Ego_r.pdb / FableWin.pdb
+    // ?IsStateGroupPresentAndEnabled@CAIBrain@@QBE_NABVCCharString@@@Z (landed 0x0088B980) and ?SetStateGroupEnabled@CAIBrain@@QAEXABVCCharString@@_N@Z
+    // (landed 0x0088B9E0), both public. Declarations only: no layout change. Needs a CCharString declaration first.
+    bool IsStateGroupPresentAndEnabled(const CCharString& name) const;  // 0x0088B980
+    void SetStateGroupEnabled(const CCharString& name, bool enabled);   // 0x0088B9E0
+#endif
 #ifdef FABLE_RETAIL_CAIBRAIN_SETALLSTATEGROUPSENABLED
     // NF378 add-only opt-in (row 0x0088B8C0): Ego_r.pdb / FableWin.pdb ?SetAllStateGroupsEnabled@CAIBrain@@QAEX_N@Z (public).
     void SetAllStateGroupsEnabled(bool enabled);                         // 0x0088B8C0

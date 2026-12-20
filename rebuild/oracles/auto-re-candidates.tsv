@@ -10818,8 +10818,8 @@ address	name	length	bytes
 00733180	_global::Forward_IsCombatant_via0x24_00733180	8	8b4924e9a8f2f2ff
 00733190	CTCCombat::IsInMelee	8	8b4924e9e8ecf2ff
 008201d0	_global::Forward_SetSizeZAt_via0x1a7c_008201d0	11	8b897c1a0000e965520000
-008302c0	_global::Forward_IsStateGroupPresentAndEnabled_via0x1a8_008302c0	11	8b89a8010000e9b5b60500
-008302d0	_global::Forward_SetStateGroupEnabled_via0x1a8_008302d0	11	8b89a8010000e905b70500
+008302c0	CThingAICreature::IsStateGroupPresentAndEnabled	11	8b89a8010000e9b5b60500
+008302d0	CThingAICreature::SetStateGroupEnabled	11	8b89a8010000e905b70500
 00838930	CThingGameObject::ConstructFromLevelScript	5	e95bd4e6ff
 00842140	CCreatureAction_UseWallMount::Initialise	5	e9cb2be5ff
 0085b890	CCreatureActionHero180RunningTurn::FinishAction	5	e98be1ffff
@@ -11017,7 +11017,7 @@ address	name	length	bytes
 0081e920	CMap::GetNavigationLayerAt	8	8b4908e938c32300
 0082c060	CMiniMapDisplay::DrawPreparePrimitivesForEngine	5	e9fbfdffff
 00830130	CThingAICreature::IsBrainUpdateZoneActiveThisFrame	11	8b89a8010000e9d5b60500
-008302e0	_global::Forward_SetAllStateGroupsEnabled_via0x1a8_008302e0	11	8b89a8010000e9d5b50500
+008302e0	CThingAICreature::SetAllStateGroupsEnabled	11	8b89a8010000e9d5b50500
 008e8c20	CCreatureAction_BriarRoseConcentrateInto::~CCreatureAction_BriarRoseConcentrateInto	22	568bf18d8e15010000e8e28f11008bce5ee9ca5cd4ff
 008fd3dc	CAIStateGroup_MinionGossip::IsTimingCritical	4	8a4118c3
 008fda24	_global::TailJmp__Dest_val_std__allocator_std__pair_long__008fda24	5	e95ff8ffff

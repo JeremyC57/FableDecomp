@@ -76168,14 +76168,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008302c0'
-        Module = '_global'
+        Module = 'CThingAICreature'
         Source = '00/83/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_008302c0.cpp'
         TestSource = '00/83/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_008302c0_test.cpp'
         PassPattern = 'PASS_008302c0'
     }
     [pscustomobject]@{
         Address = '008302d0'
-        Module = '_global'
+        Module = 'CThingAICreature'
         Source = '00/83/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_008302d0.cpp'
         TestSource = '00/83/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_008302d0_test.cpp'
         PassPattern = 'PASS_008302d0'
@@ -77565,7 +77565,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008302e0'
-        Module = '_global'
+        Module = 'CThingAICreature'
         Source = '00/83/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_008302e0.cpp'
         TestSource = '00/83/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_008302e0_test.cpp'
         PassPattern = 'PASS_008302e0'

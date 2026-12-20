@@ -109,6 +109,12 @@ public:
 #endif
     // Header wave 2026-11-03 (row 0x00522A20): Ego_r.pdb ?Alloc@CThingAICreature@@SIPAVCClass@@XZ.
     static CClass* __fastcall Alloc();
+#ifdef FABLE_RETAIL_CTHINGAICREATURE_ISSTATEGROUPPRESENTANDENABLED
+    // LF5 opt-in (link-first, row 0x008302C0): Ego_r.pdb 0x005370E0 + FableWin.pdb 0x01D763A0
+    // ?IsStateGroupPresentAndEnabled@CThingAICreature@@QBE_NABVCCharString@@@Z, out of line in retail at 0x008302C0 (`mov ecx,[ecx+1A8h] ;
+    // jmp CAIBrain::IsStateGroupPresentAndEnabled 0x0088B980`, the PBrain forwarder before SetStateGroupEnabled 0x008302D0). Declaration only.
+    bool IsStateGroupPresentAndEnabled(const CCharString& name) const;  // 0x008302C0
+#endif
 #ifdef FABLE_RETAIL_CTHINGAICREATURE_STATEGROUPENABLED
     // Retail opt-in (w22 agent2007, row 0x006DE8C0 CTCTrophy::OnShowTrophyPerformAction): Ego_r.pdb / FableWin.pdb
     // ?SetStateGroupEnabled@CThingAICreature@@QAEXABVCCharString@@_N@Z, out of line in retail at 0x008302D0 (`mov ecx,[ecx+1A8h] ; jmp

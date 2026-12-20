@@ -1,0 +1,9 @@
+addr       parity           behav  name
+008302c0   RELOCATION_MATCH PASS   IsStateGroupPresentAndEnabled
+008302d0   RELOCATION_MATCH PASS   SetStateGroupEnabled
+008302e0   RELOCATION_MATCH PASS   SetAllStateGroupsEnabled
+
+WINS: 3
+  008302c0 RELOCATION_MATCH CThingAICreature::?IsStateGroupPresentAndEnabled@CThingAICreature@@QBE_NABVCCharString@@@Z
+  008302d0 RELOCATION_MATCH CThingAICreature::?SetStateGroupEnabled@CThingAICreature@@QAEXABVCCharString@@_N@Z
+  008302e0 RELOCATION_MATCH CThingAICreature::?SetAllStateGroupsEnabled@CThingAICreature@@QAEX_N@Z

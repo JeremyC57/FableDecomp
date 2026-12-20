@@ -43640,9 +43640,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Run_00825440@Sub@@QAEXXZ	00825440	008201d0
 ?Run_0082d000@Sub@@QAEXXZ	0082d000	007ffd40
 ?Run_0084cf60@Sub@@QAEXXZ	0084cf60	00697b60
-?Run_0088b8c0@Sub@@QAEXXZ	0088b8c0	008302e0
-?Run_0088b980@Sub@@QAEXXZ	0088b980	008302c0
-?Run_0088b9e0@Sub@@QAEXXZ	0088b9e0	008302d0
 ?Run_0088bbb0@Sub@@QAEXXZ	0088bbb0	006d5ac0
 ?Run_00a1b470@Sub@@QAEXXZ	00a1b470	00a1bfc0
 ?Run_00a6d090@Sub@@QAEXXZ	00a6d090	00a11810
@@ -46237,3 +46234,7 @@ __real@40c90fdb	0128f608	00b4ac10
 ?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z	00a51190	00a51190
 ?DeleteData@?$CCountedPointer@VC3DAnimationSequenceData@@@@SIXPAX@Z	00a511a0	00a511a0
 ??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z	00810f60	00810f60
+?IsStateGroupPresentAndEnabled@CThingAICreature@@QBE_NABVCCharString@@@Z	008302c0	008302c0
+?IsStateGroupPresentAndEnabled@CAIBrain@@QBE_NABVCCharString@@@Z	0088b980	008302c0
+?SetStateGroupEnabled@CAIBrain@@QAEXABVCCharString@@_N@Z	0088b9e0	008302d0
+?SetAllStateGroupsEnabled@CAIBrain@@QAEX_N@Z	0088b8c0	008302e0

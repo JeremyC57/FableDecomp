@@ -1,0 +1,2 @@
+008302d0.obj : error LNK2005: "public: void __thiscall T::Run(void)" (?Run@T@@QAEXXZ) already defined in 008302c0.obj
+008302e0.obj : error LNK2005: "public: void __thiscall T::Run(void)" (?Run@T@@QAEXXZ) already defined in 008302c0.obj

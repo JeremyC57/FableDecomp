@@ -1,0 +1,3 @@
+?IsStateGroupPresentAndEnabled@CThingAICreature@@QBE_NABVCCharString@@@Z
+?SetAllStateGroupsEnabled@CThingAICreature@@QAEX_N@Z
+?SetStateGroupEnabled@CThingAICreature@@QAEXABVCCharString@@_N@Z

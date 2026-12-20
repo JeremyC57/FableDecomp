@@ -1,0 +1,6 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 824 landed candidate objects
+orphan check: symbol cache 824 hits, 0 compiled ($S/orphan_cache)
+  ?IsStateGroupPresentAndEnabled@CThingAICreature@@QBE_NABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetAllStateGroupsEnabled@CThingAICreature@@QAEX_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetStateGroupEnabled@CThingAICreature@@QAEXABVCCharString@@_N@Z: 4 landed objects define or reference it, 4 not cleared
