@@ -1,0 +1,5 @@
+owner	old	new	target
+0093dde0	?SetAsLookAtThing@CBrainOutput@@QAEXPBVCThing@@J@Z	?SetAsLookAtThing@CBrainOutput@@QAEXABVCThing@@J@Z	-
+0097dcb0	?SetAsLookAtThing@CBrainOutput@@QAEXPBVCThing@@J@Z	?SetAsLookAtThing@CBrainOutput@@QAEXABVCThing@@J@Z	-
+0097df60	?SetAsLookAtThing@CBrainOutput@@QAEXPBVCThing@@J@Z	?SetAsLookAtThing@CBrainOutput@@QAEXABVCThing@@J@Z	-
+0093dde0	??_7CIntelligentPointer@@6B@	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	-
