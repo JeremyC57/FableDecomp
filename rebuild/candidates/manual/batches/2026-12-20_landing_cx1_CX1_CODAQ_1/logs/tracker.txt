@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00c443d0	split_unknown	->	agree_descriptive	1	?Flush@CCodaBufferQueue@@AAEXXZ
+MOVE	00c44460	agree_unverified	->	agree_descriptive	1	?AddBuffer@CCodaBufferQueue@@AAE_NPAVCSalBuffer@@_J@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

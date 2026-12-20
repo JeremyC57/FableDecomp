@@ -1,0 +1,39 @@
+addr       parity           behav  name
+00c3cf30   WARN STANDIN_LEAF ??1CCodaBufferQueue@@QAE@XZ (catalog CircularQueue::~CircularQueue; names another function)
+00c3cf30   RELOCATION_MATCH PASS   ~CircularQueue
+00c432f0   WARN RELOC_NAME: ?GetDesc@CCodaBufferQueue@@QAEXPAU_CQUEUEDESC@@@Z -> 00c442f0 labelled 'CircularQueue::GetInfo'
+00c432f0   RELOCATION_MATCH PASS   QueueCallback
+00c437c0   WARN RELOC_NAME: ?Flush@CCodaBufferQueue@@AAEXXZ -> 00c443d0 labelled 'CMarkedItemTable_00c443d0::ClearMarkedItems'
+00c437c0   WARN RELOC_NAME: ?GetDesc@CCodaBufferQueue@@QAEXPAU_CQUEUEDESC@@@Z -> 00c442f0 labelled 'CircularQueue::GetInfo'
+00c437c0   RELOCATION_MATCH PASS   FlushQueue
+00c43810   WARN RELOC_NAME: ?Flush@CCodaBufferQueue@@AAEXXZ -> 00c443d0 labelled 'CMarkedItemTable_00c443d0::ClearMarkedItems'
+00c43810   WARN RELOC_NAME: ?GetDesc@CCodaBufferQueue@@QAEXPAU_CQUEUEDESC@@@Z -> 00c442f0 labelled 'CircularQueue::GetInfo'
+00c43810   RELOCATION_MATCH PASS   ReleaseQueue
+00c442c0   WARN STANDIN_LEAF ?GetBuffer@CCodaBufferQueue@@QBEAAVCSalBuffer@@I@Z (catalog CircularQueue::GetItem; names another function)
+00c442c0   MATCH            PASS   GetItem
+00c442d0   WARN STANDIN_LEAF ?GetBufferTime@CCodaBufferQueue@@QBE_JI@Z (catalog CircularQueue::GetTime; names another function)
+00c442d0   MATCH            PASS   GetTime
+00c442f0   WARN STANDIN_LEAF ?GetDesc@CCodaBufferQueue@@QAEXPAU_CQUEUEDESC@@@Z (catalog CircularQueue::GetInfo; names another function)
+00c442f0   MATCH            PASS   GetInfo
+00c443d0   WARN STANDIN_LEAF ?Flush@CCodaBufferQueue@@AAEXXZ (catalog CMarkedItemTable_00c443d0::ClearMarkedItems; names another function)
+00c443d0   RELOCATION_MATCH PASS   ClearMarkedItems
+00c44550   WARN RELOC_NAME: ?Flush@CCodaBufferQueue@@AAEXXZ -> 00c443d0 labelled 'CMarkedItemTable_00c443d0::ClearMarkedItems'
+00c44550   WARN STANDIN_LEAF ?Release@CCodaBufferQueue@@AAEXXZ (catalog CircularQueue::Release; names another function)
+00c44550   RELOCATION_MATCH PASS   Release
+00c72c40   WARN RELOC_NAME: ?IsBufferValid@CCodaBufferQueue@@QBE_NI@Z -> 00c44430 labelled 'CircularQueue::GetItemAtIndex'
+00c72c40   WARN RELOC_NAME: ?GetBuffer@CCodaBufferQueue@@QBEAAVCSalBuffer@@I@Z -> 00c442c0 labelled 'CircularQueue::GetItem'
+00c72c40   WARN RELOC_NAME: ?GetBufferTime@CCodaBufferQueue@@QBE_JI@Z -> 00c442d0 labelled 'CircularQueue::GetTime'
+00c72c40   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c72c40   RELOCATION_MATCH PASS   UpdateQueue
+
+WINS: 10
+  00c3cf30 RELOCATION_MATCH CircularQueue::??1CCodaBufferQueue@@QAE@XZ
+  00c432f0 RELOCATION_MATCH CCodaSource::?QueueCallback@CCodaSource@@QAEXXZ
+  00c437c0 RELOCATION_MATCH CAudioObject::?FlushQueue@CCodaSource@@QAEXXZ
+  00c43810 RELOCATION_MATCH CAudioObject::?ReleaseQueue@CCodaSource@@QAEXXZ
+  00c442c0 MATCH CircularQueue::?GetBuffer@CCodaBufferQueue@@QBEAAVCSalBuffer@@I@Z
+  00c442d0 MATCH CircularQueue::?GetBufferTime@CCodaBufferQueue@@QBE_JI@Z
+  00c442f0 MATCH CircularQueue::?GetDesc@CCodaBufferQueue@@QAEXPAU_CQUEUEDESC@@@Z
+  00c443d0 RELOCATION_MATCH CMarkedItemTable_00c443d0::?Flush@CCodaBufferQueue@@AAEXXZ
+  00c44550 RELOCATION_MATCH CircularQueue::?Release@CCodaBufferQueue@@AAEXXZ
+  00c72c40 RELOCATION_MATCH CSalOpenALVoice::?UpdateQueue@CSalOpenALVoice@@AAEHABVCCodaBufferQueue@@_J_N@Z

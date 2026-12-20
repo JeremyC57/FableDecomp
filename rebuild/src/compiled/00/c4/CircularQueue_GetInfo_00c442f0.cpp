@@ -1,45 +1,23 @@
-// CircularQueue::GetInfo(SQueueInfo& info) -- copy the audio queue's state (capacity, items, times, tail, last item) into the caller's 20-byte record and return it
-// Leaf: ?GetInfo@CircularQueue@@QAEAAUSQueueInfo@@AAU2@@Z
+// CCodaBufferQueue::GetDesc(_CQUEUEDESC* pDesc) -- copy the queue's state (buffer count, buffer list, play times, play index, last removed buffer) into the caller's 20-byte descriptor
+// Leaf: ?GetDesc@CCodaBufferQueue@@QAEXPAU_CQUEUEDESC@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C442F0, length 35 bytes, thiscall `ret 4`; callers 0x00C35AAC, 0x00C43308
-//   (CAudioObject::ReportQueueInfo 0x00C432F0), 0x00C437E7 (CAudioObject::FlushQueue 0x00C437C0), 0x00C43837
-//   (CAudioObject::ReleaseQueue 0x00C43810).
-// Identity (NF218, 2026-11-21, q12385; descriptive: no PDB covers libpk): the +0x54 CircularQueue of libpk's CAudioObject
-//   (agent439 layout: items +0, 64-bit times +4, capacity +8, head +0xc, tail +0x10, last item +0x14, stats +0x18). The body
-//   copies {capacity, items, times, tail, last item} into the record the landed callers declare as SQueueInfo and pass to the
-//   queue callback; eax still holds the record at `ret 4`, so the reference is returned (the spelling the landed callers bind).
-//   Was CMarkedBuffer_00c44550::GetMark over a placeholder SBufferMark model (the chunk label
-//   "CTCPhysicsRigidBody::GetFacingVector" is a propagated BSim name). Model: the landed sibling 0x00C437C0's, token for token.
+//   (CCodaSource::QueueCallback 0x00C432F0), 0x00C437E7 (CCodaSource::FlushQueue 0x00C437C0), 0x00C43837
+//   (CCodaSource::ReleaseQueue 0x00C43810).
+// Identity (CX1_CODAQ_1): GameCODA SDK 2.10 CODAApi.lib CodaBufferQueue.obj ?GetDesc@CCodaBufferQueue@@QAEXPAU_CQUEUEDESC@@@Z
+//   (strong, 35 bytes) is byte-identical to retail; the descriptor is CODA.h's CQUEUEDESC (nBuffers, pcBuffers, pcrtPlays,
+//   nPlayBuffer, hLastBuffer). One source (the SDK): descriptive_names line. Was the descriptive stand-in CircularQueue::GetInfo
+//   returning its SQueueInfo record by reference (NF218).
 // Callees: none.
-// Shape: five word copies through edx with the record pointer in eax, in source statement order (+8, +0x14, +0x10, +0, +4);
-//   a by-value return of a named local makes VC7.1 load all five words into callee-saved registers first (46 v 35).
-struct SQueueInfo {                                 // 20 bytes, filled by CircularQueue::GetInfo 0x00C442F0
-    unsigned long m_capacity;                       // +0x00 (queue +0x08)
-    void*         m_items;                          // +0x04 (queue +0x00)
-    void*         m_times;                          // +0x08 (queue +0x04)
-    unsigned long m_tail;                           // +0x0c (queue +0x10)
-    void*         m_lastItem;                       // +0x10 (queue +0x14)
-};
+// Shape: five word copies through edx with the descriptor pointer in eax, in source statement order (+8, +0x14, +0x10, +0, +4).
+// Model: engine/CCodaBufferQueue.h with the add-only opt-in FABLE_RETAIL_CCODABUFFERQUEUE_SDK (declares the member and _CQUEUEDESC).
+#define FABLE_RETAIL_CCODABUFFERQUEUE_SDK
+#include "engine/CCodaBufferQueue.h"
 
-class CSoundBuffer;
-
-class CircularQueue {                               // the audio object's buffer queue (+0x54)
-public:
-    SQueueInfo& GetInfo(SQueueInfo& info);
-    CSoundBuffer**    m_items;                      // +0x00
-    unsigned __int64* m_times;                      // +0x04
-    unsigned long     m_capacity;                   // +0x08
-    unsigned long     m_head;                       // +0x0c
-    unsigned long     m_tail;                       // +0x10
-    CSoundBuffer*     m_lastItem;                   // +0x14
-    unsigned long     m_stats[3];                   // +0x18
-};
-
-SQueueInfo& CircularQueue::GetInfo(SQueueInfo& info)
+void CCodaBufferQueue::GetDesc(_CQUEUEDESC* pDesc)
 {
-    info.m_capacity = m_capacity;
-    info.m_lastItem = m_lastItem;
-    info.m_tail = m_tail;
-    info.m_items = m_items;
-    info.m_times = m_times;
-    return info;
+    pDesc->nBuffers = m_nBuffers;
+    pDesc->hLastBuffer = m_hLastBuffer;
+    pDesc->nPlayBuffer = m_nPlay;
+    pDesc->pcBuffers = (const CHANDLE*)m_ppBuffer;
+    pDesc->pcrtPlays = m_pPlayTime;
 }

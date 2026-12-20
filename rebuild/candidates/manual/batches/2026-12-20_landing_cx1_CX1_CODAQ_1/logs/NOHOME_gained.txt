@@ -1,0 +1,2 @@
+00c44430	?GetSize@CCodaBufferQueue@@QBEIXZ	listed: unbooked, unreached
+00c44430	?IsCreated@CCodaBufferQueue@@QBE_NXZ	listed: unbooked, unreached

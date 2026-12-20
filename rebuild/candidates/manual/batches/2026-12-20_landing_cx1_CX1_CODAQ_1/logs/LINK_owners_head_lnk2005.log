@@ -1,0 +1,1 @@
+00c3cf40.obj : error LNK2005: "public: __thiscall CircularQueue::~CircularQueue(void)" (??1CircularQueue@@QAE@XZ) already defined in 00c3cf30.obj

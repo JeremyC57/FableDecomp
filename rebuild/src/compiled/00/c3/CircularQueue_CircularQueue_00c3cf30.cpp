@@ -1,28 +1,16 @@
-// CircularQueue::~CircularQueue() -- the queue's out-of-line destructor: Release the queue (VC7.1 tail-calls it, `jmp`)
-// Leaf: ??1CircularQueue@@QAE@XZ
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3CF30, 5 bytes (`jmp 00C44550`).
-// Identity: the owner's destructor 0x00C3CF40 (CAudioObject vtable 0x012B5A88) destroys its +0x54 CircularQueue by calling
-//   CircularQueue::Release 0x00C44550 directly (the inline destructor expanded), while its unwind funclet 0x01214F88
-//   (`mov ecx,[ebp-10h] ; add ecx,54h ; jmp 00C3CF30`) calls this out-of-line copy; 0x00C3CF40's object built on the
-//   sibling model emits exactly this 5-byte body as its pick-any ??1CircularQueue@@QAE@XZ and binds the funclet to it.
-//   Class name descriptive (libpk, no PDB), as the siblings 0x00C437C0 / 0x00C43810 / 0x00C442F0.
-// Label correction: was the free-function forwarder _Forward -> ForwardTarget_00c44550 (catalog TailJmp_Release_00c3cf30).
-class CSoundBuffer;
+// CCodaBufferQueue::~CCodaBufferQueue() -- the queue's inline destructor, out of line: Release the queue (VC7.1 tail-calls it, `jmp`)
+// Leaf: ??1CCodaBufferQueue@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3CF30, 5 bytes (`jmp 00C44550`).
+// Identity (CX1_CODAQ_1): GameCODA SDK 2.10 CODAApi.lib emits ??1CCodaBufferQueue@@QAE@XZ as a pick-any COMDAT (selection 2) in
+//   CodaSource.obj, CodaContext.obj and Coda2DSource.obj, each `jmp ?Release@CCodaBufferQueue@@AAEXXZ`, byte-identical to retail:
+//   the SDK header defines it inline. Retail evidence that it is inline: the source destructor 0x00C3CF40 expands it (a direct call
+//   of CCodaBufferQueue::Release 0x00C44550 at +0x54) while its unwind funclet 0x01214F88 calls this out-of-line copy.
+//   One source (the SDK): descriptive_names line. Was the descriptive stand-in ??1CircularQueue@@QAE@XZ.
+// Model: engine/CCodaBufferQueue.h with the add-only opt-in FABLE_RETAIL_CCODABUFFERQUEUE_SDK (the inline destructor).
+#define FABLE_RETAIL_CCODABUFFERQUEUE_SDK
+#include "engine/CCodaBufferQueue.h"
 
-class CircularQueue {                               // the audio object's buffer queue (+0x54)
-public:
-    ~CircularQueue();
-    void Release();                                 // 0x00C44550
-    CSoundBuffer**    m_items;                      // +0x00
-    unsigned __int64* m_times;                      // +0x04
-    unsigned long     m_capacity;                   // +0x08
-    unsigned long     m_head;                       // +0x0c
-    unsigned long     m_tail;                       // +0x10
-    CSoundBuffer*     m_lastItem;                   // +0x14
-    unsigned long     m_stats[3];                   // +0x18
-};
-
-CircularQueue::~CircularQueue()
-{
-    Release();
+namespace {   // Emission harness (not a retail function): a qualified call makes VC7.1 emit the inline destructor's pick-any
+              // COMDAT, as the unwind funclet's call does in retail. It references only the home.
+void DestroyQueue(CCodaBufferQueue* queue) { queue->CCodaBufferQueue::~CCodaBufferQueue(); }
 }

@@ -1,0 +1,9 @@
+??1CCodaBufferQueue@@QAE@XZ
+?AddBuffer@CCodaBufferQueue@@AAE_NPAVCSalBuffer@@_J@Z
+?Create@CCodaBufferQueue@@AAE_NI@Z
+?Flush@CCodaBufferQueue@@AAEXXZ
+?GetBuffer@CCodaBufferQueue@@QBEAAVCSalBuffer@@I@Z
+?GetBufferTime@CCodaBufferQueue@@QBE_JI@Z
+?GetDesc@CCodaBufferQueue@@QAEXPAU_CQUEUEDESC@@@Z
+?IsBufferValid@CCodaBufferQueue@@QBE_NI@Z
+?Release@CCodaBufferQueue@@AAEXXZ

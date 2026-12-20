@@ -1,0 +1,2 @@
+SAME	0x00C3CF30 new self (pickany) v 0x00C3CF40 (pickany): ??1CCodaBufferQueue@@QAE@XZ [comdat_cmp IDENTICAL]
+HEAD	00c72c40 (pickany) v 0x00C4DBE0 (strong): ?CheckError@CSalOpenAL@@QAEHXZ

@@ -1,0 +1,2 @@
+# leaf ?GetItemAtIndex@CircularQueue@@QAE_NK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?IsValidIndex@CircularQueue@@QBE_NK@Z

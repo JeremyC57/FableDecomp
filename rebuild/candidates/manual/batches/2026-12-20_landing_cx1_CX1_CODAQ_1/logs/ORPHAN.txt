@@ -1,0 +1,14 @@
+orphan check: 10 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15664 live self addresses added)
+orphan check: 10 symbols lose their last address
+orphan check: 10 landed candidate objects
+orphan check: symbol cache 10 hits, 0 compiled ($S/orphan_cache)
+  ??1CircularQueue@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Allocate@CircularQueue@@QAE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Clear@CircularQueue@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ClearMarkedItems@CMarkedItemTable_00c443d0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Enqueue@CircularQueue@@QAE_NPAUCSoundBuffer@@_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetInfo@CircularQueue@@QAEAAUSQueueInfo@@AAU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetItem@CircularQueue@@QAEPAUCItem@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetItemAtIndex@CircularQueue@@QAE_NK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetTime@CircularQueue@@QAE_JK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Release@CircularQueue@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

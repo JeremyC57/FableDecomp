@@ -23378,8 +23378,8 @@ address	symbol	status	leaf_given
 00c44170	?Close@CMarkedBufferOwner@@UAEXXZ	RELOCATION_MATCH	Destructor_Extended
 00c44250	??0CCoverMember_00c42d60@@QAE@XZ	MATCH	??0CDisplayEngineInit@
 00c44270	?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z	RELOCATION_MATCH	?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z
-00c443d0	?ClearMarkedItems@CMarkedItemTable_00c443d0@@QAEXXZ	RELOCATION_MATCH	ClearMarkedItems
-00c44430	?GetItemAtIndex@CircularQueue@@QAE_NK@Z	MATCH	GetItemAtIndex
+00c443d0	?Flush@CCodaBufferQueue@@AAEXXZ	RELOCATION_MATCH	?Flush@CCodaBufferQueue@@AAEXXZ
+00c44430	?IsBufferValid@CCodaBufferQueue@@QBE_NI@Z	MATCH	?IsBufferValid@CCodaBufferQueue@@QBE_NI@Z
 00c44580	??0CAIStateGroup_Derived_00c44580@@QAE@XZ	RELOCATION_MATCH	??0CEnvironmentCombatAction@
 00c445b0	?Get@T@@QAEMXZ	MATCH	sub_00c445b0
 00c445c0	?SetValue@CRenderSetting_00c445c0@@QAEXM@Z	MATCH	SetValue
@@ -31669,3 +31669,10 @@ address	symbol	status	leaf_given
 0049cf80	??0CRightHandedSet@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CRightHandedSet@@QAE@ABV0@@Z
 00403e40	?Reset@?$CCountedPointer@VCDataBank@NGameText@@@@QAEXPAVCDataBank@NGameText@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCDataBank@NGameText@@@@QAEXPAVCDataBank@NGameText@@@Z
 008ab230	?Reset@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXPAVCScriptGameResourceObjectScriptedThingBase@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXPAVCScriptGameResourceObjectScriptedThingBase@@@Z
+00c3cf30	??1CCodaBufferQueue@@QAE@XZ	RELOCATION_MATCH	??1CCodaBufferQueue@@QAE@XZ
+00c442c0	?GetBuffer@CCodaBufferQueue@@QBEAAVCSalBuffer@@I@Z	RELOCATION_MATCH	?GetBuffer@CCodaBufferQueue@@QBEAAVCSalBuffer@@I@Z
+00c442d0	?GetBufferTime@CCodaBufferQueue@@QBE_JI@Z	RELOCATION_MATCH	?GetBufferTime@CCodaBufferQueue@@QBE_JI@Z
+00c442f0	?GetDesc@CCodaBufferQueue@@QAEXPAU_CQUEUEDESC@@@Z	RELOCATION_MATCH	?GetDesc@CCodaBufferQueue@@QAEXPAU_CQUEUEDESC@@@Z
+00c44360	?Create@CCodaBufferQueue@@AAE_NI@Z	RELOCATION_MATCH	?Create@CCodaBufferQueue@@AAE_NI@Z
+00c44460	?AddBuffer@CCodaBufferQueue@@AAE_NPAVCSalBuffer@@_J@Z	RELOCATION_MATCH	?AddBuffer@CCodaBufferQueue@@AAE_NPAVCSalBuffer@@_J@Z
+00c44550	?Release@CCodaBufferQueue@@AAEXXZ	RELOCATION_MATCH	?Release@CCodaBufferQueue@@AAEXXZ

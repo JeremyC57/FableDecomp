@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/c4/CAudioObject_ReportQueueInfo_00c432f0_test.cpp: new local class SQueueMirror (no shared header)
+NOTE	rebuild/tests/00/c4/CircularQueue_GetInfo_00c442f0_test.cpp: new local class QueueProbe (no shared header)

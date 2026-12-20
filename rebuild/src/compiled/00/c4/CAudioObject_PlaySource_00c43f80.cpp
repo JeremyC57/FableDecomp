@@ -8,10 +8,11 @@
 //   is the API forwarder _CODA_SourceQueueBuffer@16 0x00C35A10 (respelt in this kit).
 // Callees: 0x00C43D30 (the SDK's private CCodaSource::CanPlayBuffer; landed ?CanUseBuffer@CAudioObject@@QAE_NPAUCSoundBuffer@@@Z),
 //   0x00C3C750 (CSalBuffer::Use in the SDK; landed caller spelling ?CreateHardwareBuffer@CSoundBuffer@@QAEJXZ), CCodaContext::SetError
-//   0x00C3D090 on the context 0x0143BB58, the +0x54 queue's AddBuffer 0x00C44460 (landed stand-in spelling CircularQueue::Enqueue,
-//   respelt by CX1_CODAQ_1). Every callee keeps its landed spelling through stand-in casts until its own kit.
+//   0x00C3D090 on the context 0x0143BB58, the +0x54 queue's CCodaBufferQueue::AddBuffer 0x00C44460 (CX1_CODAQ_1, friend
+//   CCodaSource). Every callee keeps its landed spelling through stand-in casts until its own kit.
 // Model: engine/CCodaSource.h with the add-only opt-in FABLE_RETAIL_CCODASOURCE_QUEUE_API.
 #define FABLE_RETAIL_CCODASOURCE_QUEUE_API
+#define FABLE_RETAIL_CCODABUFFERQUEUE_SDK
 #include "engine/CCodaSource.h"
 
 struct CSoundBuffer {                           // landed stand-in spelling of the buffer (CSalBuffer)
@@ -25,10 +26,6 @@ class CAudioSystem {
 };
 extern CAudioSystem g_audioSystem;              // 0x0143BB58
 
-class CircularQueue {                           // landed stand-in of CCodaBufferQueue (CX1_CODAQ_1 respells it)
-public:
-    bool Enqueue(CSoundBuffer* buffer, unsigned __int64 startTime);   // 0x00C44460
-};
 class CAudioObject {                            // landed stand-in spelling of 0x00C43D30 (CCodaSource::CanPlayBuffer)
 public:
     bool CanUseBuffer(CSoundBuffer* buffer);    // 0x00C43D30
@@ -43,7 +40,7 @@ bool CCodaSource::QueueBuffer(CSalBuffer* pBuffer, CREFTIME rtPlay)
             ((CCodaContext*)&g_audioSystem)->SetError(hr);
             return false;
         }
-        return reinterpret_cast<CircularQueue&>(m_Queue).Enqueue(buffer, (unsigned __int64)rtPlay);
+        return m_Queue.AddBuffer(pBuffer, rtPlay);
     }
     return false;
 }

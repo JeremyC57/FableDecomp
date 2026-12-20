@@ -1,0 +1,34 @@
+addr       parity           behav  name
+00c3cf40   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_CreatureUseCoverBase (engine/CAIStateGroup_CreatureUseCoverBase.h)
+00c3cf40   WARN RELOC_NAME: ?Cleanup@CAIStateGroup_CreatureUseCoverBase@@QAEXXZ -> 00c44170 labelled 'CExclusiveAssert::CExclusiveAssert::Destructor_Extended'
+00c3cf40   WARN RELOC_NAME: ??1CAIStateGroupBase_00c3cf40@@QAE@XZ -> 00c4cf40 labelled 'CCodaObject::~CCodaObject'
+00c3cf40   RELOCATION_MATCH PASS   ~CAIStateGroup_CreatureUseCoverBase
+00c43ec0   WARN SHARED_HEADER_AVAILABLE CCodaContext (engine/CCodaContext.h)
+00c43ec0   WARN RELOC_NAME: ?Cleanup@CMarkedBufferOwner@@QAEXXZ -> 00c436c0 labelled 'CAudioObject::Reset'
+00c43ec0   WARN RELOC_NAME: ?Create@CCodaBufferQueue@@AAE_NI@Z -> 00c44360 labelled 'CircularQueue::Allocate'
+00c43ec0   RELOCATION_MATCH PASS   CreateQueue
+00c43f80   WARN SHARED_HEADER_AVAILABLE CCodaContext (engine/CCodaContext.h)
+00c43f80   WARN RELOC_NAME: ?AddBuffer@CCodaBufferQueue@@AAE_NPAVCSalBuffer@@_J@Z -> 00c44460 labelled 'CircularQueue::Enqueue'
+00c43f80   RELOCATION_MATCH PASS   QueueBuffer
+00c44360   WARN SHARED_HEADER_AVAILABLE CCodaContext (engine/CCodaContext.h)
+00c44360   WARN STANDIN_LEAF ?Create@CCodaBufferQueue@@AAE_NI@Z (catalog CircularQueue::Allocate; names another function)
+00c44360   RELOCATION_MATCH PASS   Allocate
+00c44430   WARN STANDIN_LEAF ?IsBufferValid@CCodaBufferQueue@@QBE_NI@Z (catalog CircularQueue::GetItemAtIndex; names another function)
+00c44430   MATCH            PASS   GetItemAtIndex
+00c44460   WARN SHARED_HEADER_AVAILABLE CCodaContext (engine/CCodaContext.h)
+00c44460   WARN RELOC_NAME: ?GetDesc@CSoundBuffer@@QBEPBUSBufferDesc@@XZ -> 00c3c4a0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+00c44460   WARN RELOC_NAME: ?AddRef@CSoundBuffer@@QAE_NXZ -> 00c3c5d0 labelled 'CCreatureAction_FireMissileWeapon::FrameUpdate'
+00c44460   WARN STANDIN_LEAF ?AddBuffer@CCodaBufferQueue@@AAE_NPAVCSalBuffer@@_J@Z (catalog CircularQueue::Enqueue; names another function)
+00c44460   RELOCATION_MATCH PASS   Enqueue
+01214f80   RELOCATION_MATCH PASS   Unwind@01214f80
+01214f88   RELOCATION_MATCH PASS   Unwind@01214f88
+
+WINS: 8
+  00c3cf40 RELOCATION_MATCH CAIStateGroup_CreatureUseCoverBase::??1CAIStateGroup_CreatureUseCoverBase@@QAE@XZ
+  00c43ec0 RELOCATION_MATCH CMarkedBufferOwner::?CreateQueue@CCodaSource@@QAE_NIP6GXPAXPBU_CQUEUEDESC@@I@ZI@Z
+  00c43f80 RELOCATION_MATCH CAudioObject::?QueueBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@_J@Z
+  00c44360 RELOCATION_MATCH CircularQueue::?Create@CCodaBufferQueue@@AAE_NI@Z
+  00c44430 MATCH CircularQueue::?IsBufferValid@CCodaBufferQueue@@QBE_NI@Z
+  00c44460 RELOCATION_MATCH CircularQueue::?AddBuffer@CCodaBufferQueue@@AAE_NPAVCSalBuffer@@_J@Z
+  01214f80 RELOCATION_MATCH _global::Unwind@01214f80
+  01214f88 RELOCATION_MATCH _global::Unwind@01214f88
