@@ -1,0 +1,5 @@
+address	new_symbol	basis	evidence	lane
+00810f60	??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z	pdb	Ego_r.pdb 0x00807080 + FableWin.pdb 0x025A7730 ??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z; retail symbol map P1	A
+00810f70	??RCIsHitEventHitByShot@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z	pdb	Ego_r.pdb 0x00807090 + FableWin.pdb 0x025A7760 ??RCIsHitEventHitByShot@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z; landed callers 0x007DE2E0 / 0x0096BAC0 bind it	A
+00810f00	?IsKnockDown@CEventHitBase@NEntityEvents@@QBE_NXZ	pdb	Ego_r.pdb 0x00807020 + FableWin.pdb 0x025A7CE0 ?IsKnockDown@CEventHitBase@NEntityEvents@@QBE_NXZ; landed callers 0x0094E480 / 0x00970190 bind it	A
+00810f10	?IsDecapitate@CEventHitBase@NEntityEvents@@QBE_NXZ	pdb	Ego_r.pdb 0x00807030 + FableWin.pdb 0x025A7D10 ?IsDecapitate@CEventHitBase@NEntityEvents@@QBE_NXZ; retail symbol map P1 (ref)	A

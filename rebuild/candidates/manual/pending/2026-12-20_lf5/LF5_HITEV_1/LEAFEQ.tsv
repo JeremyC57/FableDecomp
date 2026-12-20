@@ -1,0 +1,6 @@
+address	head_leaf	new_leaf	map_old	map_new
+00810f00	?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@UAEEXZ	?IsKnockDown@CEventHitBase@NEntityEvents@@QBE_NXZ
+00810f10	?CanBeHitByMeleeStrike@@YI_NPAUCTCShotDefinitionBase@@@Z	?IsDecapitate@CEventHitBase@NEntityEvents@@QBE_NXZ
+00810f60	?Cons_val@@YIXPAUAlloc@@PAUPair@@PAD@Z	??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z
+00810f70	?Cons_val@@YIXPAUAlloc@@PAUPair@@PAD@Z	??RCIsHitEventHitByShot@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z	?cons_helper_008688c0@@YIXPAX@Z	?IsShotStrike@CHitParameters@@QBE_NXZ
+0094e530	??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitByExplosion@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitByExplosion@2@@@@Z	??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitByExplosion@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitByExplosion@2@@@@Z	??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NABUCEventBase@@@Z	??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z

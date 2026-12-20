@@ -1,0 +1,6 @@
+address	leaf
+00810f00	?IsKnockDown@CEventHitBase@NEntityEvents@@QBE_NXZ
+00810f10	?IsDecapitate@CEventHitBase@NEntityEvents@@QBE_NXZ
+00810f60	??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z
+00810f70	??RCIsHitEventHitByShot@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z
+0094e530	??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitByExplosion@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitByExplosion@2@@@@Z

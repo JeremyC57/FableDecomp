@@ -1,0 +1,5 @@
+old_symbol	target
+?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@UAEEXZ	00810f00
+?CanBeHitByMeleeStrike@@YI_NPAUCTCShotDefinitionBase@@@Z	00810f10
+?Cons_val@@YIXPAUAlloc@@PAUPair@@PAD@Z	00810f60
+?Cons_val@@YIXPAUAlloc@@PAUPair@@PAD@Z	00810f70
