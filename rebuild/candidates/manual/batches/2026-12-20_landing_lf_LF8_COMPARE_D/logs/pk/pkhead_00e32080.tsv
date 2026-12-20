@@ -1,0 +1,9 @@
+# leaf ?WatchForExpressions@CV_AmbushScamScript@NScript@@QAEXVCScriptThing@@@Z  source_a=yes  
+EQ	EQ	00411570	a,b	strong	40	40	y	y	?Compare_00411570@@YIJPBD0@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??8CBasicStringChar@@QBE_NPBD@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??8CCharString@@QBE_NPBD@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ
+EQ	EQ	004aa840	a,b,c	pickany	66	66	y	y	??1CScriptThing@@UAE@XZ
+EQ	EQ	004ab170	c	pickany	87	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+EQ	EQ	004aabf0	b,c	pickany	17	17	n	y	?MsgExpressionPerformedTo@CScriptThing@@UBE_NAAVCCharString@@@Z

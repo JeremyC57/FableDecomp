@@ -1,3 +1,4 @@
+// Leaf: ?ProcessAlbionPopulationSim@CV_RandomPopulationSimScript@NScript@@QAEXXZ
 // CV_RandomPopulationSimScript::ProcessAlbionPopulationSim() -- each time a region loads (outside the Greatwood/Fisherman regions while Q_BountyHunt runs) look up its REGION_<NAME> def, set the current population region and copy the def's three population maxima; the high-detail sim is active unless all three are zero
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00EC2240, 0x2DF bytes, plain `ret`.
 // Callees: CCharString() 0x0099E4B0 / (const char*, long) 0x0099EBF0 / (const CCharString&) 0x0099EC30 / ToUpper 0x0099EE20 /
@@ -15,53 +16,20 @@
 #include "fable_compiler.h"
 #include <string.h>
 #pragma intrinsic(strcmp)
-#pragma auto_inline(off)
-long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570 (the landed body)
-{
-    for (;;) {
-        char ca = *a;
-        if (ca == 0 && *b == 0)
-            return 0;
-        char cb = *b;
-        if (ca < cb)
-            return -1;
-        if (ca > cb)
-            return 1;
-        ++a;
-        ++b;
-    }
-}
-#pragma auto_inline(on)
-#pragma pack(push, 1)
-struct CBasicStringChar {                       // CBasicString<char>, 13 bytes
-    char*         PData;                        // +0x00
-    unsigned long StringLength;                 // +0x04
-    unsigned long DataLength : 31;              // +0x08
-    bool          UseFastExtend : 1;            // +0x0c
-    FABLE_FORCEINLINE bool operator==(const char* text) const { return Compare_00411570(PData, text) ? false : true; }
-};
-class CCharStringData { public:                        // 17 bytes
-    CBasicStringChar Data;                      // +0x00
-    long             NoRefs;                    // +0x0d
-};
-#pragma pack(pop)
-class CCharString { public:
-    CCharStringData* PStringData;
-    CCharString();                                          // 0x0099E4B0
-    CCharString(const char* text, long length = -1);        // 0x0099EBF0
-    CCharString(const CCharString& other);                  // 0x0099EC30
-    ~CCharString();                                         // 0x0099EAE0
-    CCharString GetAsUpperCase() const;                                  // 0x0099EE20 NF35: Ego_r + FableWin ?GetAsUpperCase@CCharString@@QBE?AV1@XZ (was ToUpper)
-    FABLE_FORCEINLINE bool operator==(const char* text) const
-    {
-        if (PStringData == 0) {
-            if (strcmp(text, "") == 0)
-                return true;
-            return false;
-        }
-        return PStringData->Data == text;
-    }
-};
+// LF8 (link-first, Compare_00411570 family D): the local CBasicString / CCharStringData / CCharString model and the made-up same-TU strong stand-in
+//   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the comparison calls
+//   ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY (the 0x00D21B40 form) as a pick-any copy identical to the home.
+//   The text equality uses the existing forced-inline CBasicString<char>::operator==(const char*) (FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO
+//   with FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27, the 0x00E4FB8F form): the plain inline body is called out of line here, where
+//   retail expands it (`call Compare ; neg ; sbb ; inc`). The object's pick-any copies of Compare and of ??8?$CBasicString@D@@QBE_NPBD@Z
+//   (0x004115A0) are comdat_cmp IDENTICAL to their homes.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_GETASUPPERCASE
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+#define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO
+#define FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
+#include "fable_string.h"
 CCharString __fastcall operator+(const CCharString& a, const CCharString& b);   // 0x0099F570
 struct CDefVirtual {
     virtual void v00();

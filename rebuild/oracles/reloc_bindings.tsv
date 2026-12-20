@@ -30312,7 +30312,7 @@ __wcsicmp	00f3fb84	00599e3f
 ?erase@?$list@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@QAE?AU?$_List_iterator@VCVertexGroupBlock@@U?$_Nonconst_traits@VCVertexGroupBlock@@@std@@@2@U32@0@Z	00adc4e0	00add020
 ??4CCounter@@QAEAAV0@M@Z	00d90550	00e5f2b0
 ??OCCounter@@QBE_NM@Z	00d90670	00e5f2b0
-?Compare_00411570@@YIJPBD0@Z	00411570	00e5f2b0
+?Compare_00411570@@YIJPBD0@Z	00411570	0047547d
 ?MakeHenchmanComment@CV_BodyGuardScript@NScript@@QAE_NABVCCharString@@JW4EHENCHMAN_COMMENT@12@ABVCScriptThing@@@Z	00e5ebd0	00e5f2b0
 ?LowerBound@?$CVectorMap@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@V?$CKeyPairCompareLess@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@@@@QBEPBU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@ABVCCharString@@@Z	004b97d0	004b27f0
 ??0CActiveQuest@CQuestManager@@QAE@JABVCCharString@@ABVCScriptInfo@@PAVCScriptBase@@PAVCScriptDataBase@@_N@Z	004b0310	004b3ce0

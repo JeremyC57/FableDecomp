@@ -1,7 +1,7 @@
 // CV_AmbushScamScript::WatchForExpressions(CScriptThing buddy) -- every script frame until the thread ends: when the hero performs EXPRESSION_FOLLOW at the buddy flag ExpressionDetectedFollow and BuddyHelped, else when he performs EXPRESSION_WAIT flag ExpressionDetectedWait
 // Revisit: inline-depth -- byte-exact, but reached with #pragma inline_depth regions retail most likely never wrote; redo pragma-free once the retail mechanism is found (owner 2026-11-02; docs/pipeline/INLINE_DEPTH_REVISIT.md).
 // Levers: ~CScriptThing __forceinline; in-body `#pragma inline_depth(0)` around both in-loop terminating returns; inline MsgExpressionPerformedTo in `if (!PImp.Data) return false; return PImp.Data->...;` form (the `&&` form tipped VC7.1 into caching constants, mov bl,1)
-// Leaf: WatchForExpressions
+// Leaf: ?WatchForExpressions@CV_AmbushScamScript@NScript@@QAEXVCScriptThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00E32080, 384 bytes, `ret 0Ch` (the 12-byte CScriptThing by value).
 // Callees: CCharString() @ 0x0099E4B0 / ~ @ 0x0099EAE0, CScriptBase::IsActiveThreadTerminating @ 0x00CB7940, the inlined
 //          CBasicString<char>::operator== calling Compare @ 0x00411570 (`__fastcall`; same-TU stand-in as the landed
@@ -17,52 +17,19 @@
 //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
 #include "fable_compiler.h"
 #include <string.h>
-#pragma auto_inline(off)
-long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570 (same-TU stand-in of the landed body)
-{
-    for (;;) {
-        char ca = *a;
-        if (ca == 0 && *b == 0)
-            return 0;
-        char cb = *b;
-        if (ca < cb)
-            return -1;
-        if (ca > cb)
-            return 1;
-        ++a;
-        ++b;
-    }
-}
-#pragma auto_inline(on)
+// LF8 (link-first, Compare_00411570 family D): the local CBasicString / CCharStringData / CCharString model and the made-up same-TU strong stand-in
+//   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the comparison calls
+//   ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY (the 0x00D21B40 form) as a pick-any copy identical to the home.
+//   The text equality uses the existing forced-inline CBasicString<char>::operator==(const char*) (FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO
+//   with FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27, the 0x00E4FB8F form): the plain inline body is called out of line here, where
+//   retail expands it (`call Compare ; neg ; sbb ; inc`). The object's pick-any copies of Compare and of ??8?$CBasicString@D@@QBE_NPBD@Z
+//   (0x004115A0) are comdat_cmp IDENTICAL to their homes.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+#define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO
+#define FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27
+#include "fable_string.h"
 
-#pragma pack(push, 1)
-struct CBasicStringChar {                       // CBasicString<char>, 13 bytes
-    char*         PData;                        // +0x00
-    unsigned long StringLength;                 // +0x04
-    unsigned long DataLength : 31;              // +0x08
-    bool          UseFastExtend : 1;            // +0x0c
-    bool operator==(const char* text) const { return Compare_00411570(PData, text) ? false : true; }
-};
-class CCharStringData { public:                        // 17 bytes
-    CBasicStringChar Data;                      // +0x00
-    long             NoRefs;                    // +0x0d
-};
-#pragma pack(pop)
-class CCharString { public:
-    CCharStringData* PStringData;
-    CCharString();                                          // 0x0099E4B0
-    CCharString(const char* text, long length = -1);        // 0x0099EBF0
-    ~CCharString();                                         // 0x0099EAE0
-    bool operator==(const char* text) const
-    {
-        if (PStringData == 0) {
-            if (strcmp(text, "") == 0)
-                return true;
-            return false;
-        }
-        return PStringData->Data == text;
-    }
-};
 void operator delete(void* p);                           // 0x00BFE9BC (MSVCR71)
 
 #include "engine/CCountedPointer.h"

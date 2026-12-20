@@ -27,50 +27,19 @@
 //   `xor esi,esi` that retail threads away. The two by-value thing sources share the frame temporary and one
 //   assignment + destructor tail; no NRVO, the local is copied into the hidden result and destroyed.
 #include <string.h>
-#pragma auto_inline(off)
-long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570 (the landed body)
-{
-    for (;;) {
-        char ca = *a;
-        if (ca == 0 && *b == 0)
-            return 0;
-        char cb = *b;
-        if (ca < cb)
-            return -1;
-        if (ca > cb)
-            return 1;
-        ++a;
-        ++b;
-    }
-}
-#pragma auto_inline(on)
+// LF8 (link-first, Compare_00411570 family D, size-TU pilot): the local CBasicString / CCharStringData / CCharString model and the made-up same-TU strong stand-in
+//   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the comparison calls
+//   ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY (the 0x00D21B40 form) as a pick-any copy identical to the home.
+//   The text equality uses the existing forced-inline CBasicString<char>::operator==(const char*) (FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO
+//   with FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27, the 0x00E4FB8F form). The object's pick-any copies of Compare and of
+//   ??8?$CBasicString@D@@QBE_NPBD@Z (0x004115A0) are comdat_cmp IDENTICAL to their homes (see the size-TU note at the end).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+#define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO
+#define FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
+#include "fable_string.h"
 
-#pragma pack(push, 1)
-struct CBasicStringChar {                       // CBasicString<char>, 13 bytes
-    char*         PData;                        // +0x00
-    unsigned long StringLength;                 // +0x04
-    unsigned long DataLength : 31;              // +0x08
-    bool          UseFastExtend : 1;            // +0x0c
-    FABLE_FORCEINLINE bool operator==(const char* text) const { return Compare_00411570(PData, text) ? false : true; }
-};
-class CCharStringData { public:                        // 17 bytes
-    CBasicStringChar Data;                      // +0x00
-    long             NoRefs;                    // +0x0d
-};
-#pragma pack(pop)
-class CCharString {
-public:
-    CCharStringData* PStringData;
-    FABLE_FORCEINLINE bool operator==(const char* text) const
-    {
-        if (PStringData == 0) {
-            if (strcmp(text, "") == 0)
-                return true;
-            return false;
-        }
-        return PStringData->Data == text;
-    }
-};
 #include "engine/CCountedPointer.h"                     // CCountedPointer<T> for CScriptThing::PImp (header contract)
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CScriptThing.h"                         // : CBaseClass, vtable 0x01238C8C; virtual ~CScriptThing 0x004AA840
@@ -161,3 +130,10 @@ CScriptThing __fastcall CSFindThing(const CCharString& name, CActorMap& actors)
     }
     return thing;
 }
+
+// LF8 size-TU pilot (coordinator ruling 2026-12-20, one row): scaffolding, not retail text. VC7.1 compiles a TU's implicit template
+// instantiations in the optimize state in force at the END of the TU, so under the row-head `#pragma optimize("s", on)` the pick-any
+// copies of CBasicString<char>::Compare (0x00411570) and operator==(const char*) (0x004115A0) came out size-built and differed from their
+// homes (37 v 40 and 22 v 88 bytes). Restoring the command-line state here leaves the leaf at /Os (non-template functions take the state
+// at their definition) and builds those copies as their homes are built.
+#pragma optimize("", on)

@@ -1,0 +1,34 @@
+addr       parity           behav  name
+00cbf9de   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00cbf9de   RELOCATION_MATCH PASS   CSFindThing
+00e32080   WARN SHARED_HEADER_AVAILABLE CV_AmbushScamScript (engine/CV_AmbushScamScript.h)
+00e32080   RELOCATION_MATCH PASS   WatchForExpressions
+00e569d0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00e569d0   WARN SHARED_HEADER_AVAILABLE CConversation (engine/CConversation.h)
+00e569d0   WARN SHARED_HEADER_AVAILABLE CV_BookCollectingScript (engine/CV_BookCollectingScript.h)
+00e569d0   RELOCATION_MATCH PASS   DoConversation
+00e5f2b0   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00e5f2b0   WARN SHARED_HEADER_AVAILABLE CPredicateBase (engine/CPredicateBase.h)
+00e5f2b0   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00e5f2b0   WARN SHARED_HEADER_AVAILABLE CV_BodyGuardScript (engine/CV_BodyGuardScript.h)
+00e5f2b0   WARN SHARED_HEADER_AVAILABLE CCounter (engine/CCounter.h)
+00e5f2b0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00e5f2b0   RELOCATION_MATCH PASS   Main
+00e6a000   WARN SHARED_HEADER_AVAILABLE CV_ChapelOfEvilScript (engine/CV_ChapelOfEvilScript.h)
+00e6a000   RELOCATION_MATCH PASS   WatchForExpressions
+00ec2240   WARN SHARED_HEADER_AVAILABLE CRegionDef (engine/CRegionDef.h)
+00ec2240   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00ec2240   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00ec2240   WARN RELOC_NAME: ?GFGetPDefinitionManager@@YAPAVCDefinitionManager@@XZ -> 00cd3ef0 labelled '_global::GetGlobal_0143e920_00cd3ef0'
+00ec2240   RELOCATION_MATCH PASS   ProcessAlbionPopulationSim
+00ee07e0   WARN SHARED_HEADER_AVAILABLE CV_TravellingHeroesScript (engine/CV_TravellingHeroesScript.h)
+00ee07e0   RELOCATION_MATCH PASS   GossipSetup
+
+WINS: 7
+  00cbf9de RELOCATION_MATCH _global::?CSFindThing@@YI?AVCScriptThing@@ABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@@Z
+  00e32080 RELOCATION_MATCH NScript::CV_AmbushScamScript::?WatchForExpressions@CV_AmbushScamScript@NScript@@QAEXVCScriptThing@@@Z
+  00e569d0 RELOCATION_MATCH NScript::CV_BookCollectingScript::?DoConversation@CV_BookCollectingScript@NScript@@QAEXJJ@Z
+  00e5f2b0 RELOCATION_MATCH NScript::CV_BodyGuardScript::CHenchmanComment::?Main@CHenchmanComment@CV_BodyGuardScript@NScript@@EAEXXZ
+  00e6a000 RELOCATION_MATCH NScript::CV_ChapelOfEvilScript::?WatchForExpressions@CV_ChapelOfEvilScript@NScript@@QAEXXZ
+  00ec2240 RELOCATION_MATCH NScript::CV_RandomPopulationSimScript::?ProcessAlbionPopulationSim@CV_RandomPopulationSimScript@NScript@@QAEXXZ
+  00ee07e0 RELOCATION_MATCH NScript::CV_TravellingHeroesScript::?GossipSetup@CV_TravellingHeroesScript@NScript@@QAEXVCCharString@@000@Z

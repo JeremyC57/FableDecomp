@@ -1,0 +1,8 @@
+# leaf ?DoConversation@CV_BookCollectingScript@NScript@@QAEXJJ@Z  source_a=yes  
+EQ	EQ	00411570	a,b,c	pickany	40	40	y	y	?Compare@?$CBasicString@D@@KIJPBD0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCCharString@@@@QAEPAVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCConversation@@@@QAEPAVCConversation@@XZ
+EQ	EQ	004115a0	b	pickany	88	88	n	n	??8?$CBasicString@D@@QBE_NPBD@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@VCCharString@@@@QAEAAVCCharString@@I@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$vector@VCConversation@@@@QAEAAVCConversation@@I@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??8CCharString@@QBE_NPBD@Z

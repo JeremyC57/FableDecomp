@@ -1,0 +1,4 @@
+# leaf ?GossipSetup@CV_TravellingHeroesScript@NScript@@QAEXVCCharString@@000@Z  source_a=yes  
+EQ	EQ	00411570	a,b,c	pickany	40	40	y	y	?Compare@?$CBasicString@D@@KIJPBD0@Z
+EQ	EQ	004115a0	b	pickany	88	88	n	n	??8?$CBasicString@D@@QBE_NPBD@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??8CCharString@@QBE_NPBD@Z
