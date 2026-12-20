@@ -6551,7 +6551,7 @@ address	symbol	status	leaf_given
 006334f0	?UninitModeClickPastText@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	RELOCATION_MATCH	?UninitModeClickPastText@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
 00633510	?UninitModeCutScene@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	RELOCATION_MATCH	?UninitModeCutScene@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
 006335e0	?InitModeControlFreeCamera@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	MATCH	?InitModeControlFreeCamera@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
-00633670	?UninitModeClickPastText@CPlayer_Methods@@QAEXJPAVCProcessedInput@@@Z	RELOCATION_MATCH	UninitModeClickPastText
+00633670	?UninitModeYesNoQuestion@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	RELOCATION_MATCH	?UninitModeYesNoQuestion@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
 00633700	?InitModeChargeQuickAccess@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	MATCH	?InitModeChargeQuickAccess@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
 006337c0	?InitModeParalysed@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	MATCH	?InitModeParalysed@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
 006338d0	?InitModeBerserk@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	MATCH	?InitModeBerserk@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z

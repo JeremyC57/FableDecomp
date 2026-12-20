@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00633670   RELOCATION_MATCH PASS   UninitModeYesNoQuestion
+
+WINS: 1
+  00633670 RELOCATION_MATCH CPlayer::?UninitModeYesNoQuestion@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z

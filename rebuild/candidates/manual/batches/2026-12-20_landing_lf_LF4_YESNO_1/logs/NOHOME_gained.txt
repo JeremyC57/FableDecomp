@@ -1,0 +1,2 @@
+00633670	??C?$scoped_ptr@VCInputProcessCameraLookAround@@@boost@@QBEPAVCInputProcessCameraLookAround@@XZ	listed: unbooked, unreached
+00633670	??C?$scoped_ptr@VCInputProcessYesNoQuestion@@@boost@@QBEPAVCInputProcessYesNoQuestion@@XZ	listed: unbooked, unreached

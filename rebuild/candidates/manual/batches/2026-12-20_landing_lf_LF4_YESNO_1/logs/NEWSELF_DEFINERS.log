@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 619 landed candidate objects
+orphan check: symbol cache 619 hits, 0 compiled ($S/orphan_cache)
+  ?UninitModeYesNoQuestion@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z: 1 landed objects define or reference it, 1 not cleared
