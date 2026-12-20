@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	?Detach_009b40f0@CTCCarryable@@QAEXI@Z	009b40f0	009b4d20	respell_batch B_RTREEDTOR_17: every binder of this spelling is respelt (009b4d20)
+delete	?Erase@CRetailTree_erase009b40f0@@QAEXPAUnode@1@@Z	009b40f0	009b6010	respell_batch B_RTREEDTOR_17: every binder of this spelling is respelt (009b6010,009b6f80)
+add	?clear@?$_Rb_tree@KU?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@2@@std@@QAEXXZ	009b4d20	009b4d20	respell_batch B_RTREEDTOR_17: the PDB spelling, bound by 009b4d20
+add	??1?$_Rb_tree@KU?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@2@@std@@QAE@XZ	009b6010	009b6010	respell_batch B_RTREEDTOR_17: the PDB spelling, bound by 009b6010
+add	??1?$map@KV?$CDefPointer@VCDefClassBase@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@3@@std@@QAE@XZ	009b6f80	009b6f80	respell_batch B_RTREEDTOR_17: the PDB spelling, bound by 009b6f80
