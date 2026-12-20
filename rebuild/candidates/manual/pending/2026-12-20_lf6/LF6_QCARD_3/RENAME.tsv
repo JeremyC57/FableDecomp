@@ -1,0 +1,2 @@
+old	new	address	note
+?CTCQuestCard_IsCore@@YI_NPAVCTCQuestCard@@@Z	?IsCore@CTCQuestCard@@QBE_NXZ	00702280	the self (respell_batch)
