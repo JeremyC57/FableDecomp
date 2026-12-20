@@ -1,0 +1,7 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 211 landed candidate objects
+orphan check: symbol cache 211 hits, 0 compiled ($S/orphan_cache)
+  ?IsContainingPartOfSphere@C3DMeshVolume@@QBE_NABVC3DVector@@M@Z: 1 landed objects define or reference it, 1 not cleared
+  ?IsContainingPartOfSphere@CContainmentVolume@@QBE_NABVC3DVector@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PeekRoughProportionOfSphereContained@C3DMeshVolume@@QBEMABVC3DVector@@M@Z: 1 landed objects define or reference it, 1 not cleared
+  ?PeekRoughProportionOfSphereContained@CContainmentVolume@@QBEMABVC3DVector@@M@Z: 0 landed objects define or reference it, 0 not cleared

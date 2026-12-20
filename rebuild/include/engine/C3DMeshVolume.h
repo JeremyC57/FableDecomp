@@ -19,6 +19,12 @@ public:
 #ifdef FABLE_RETAIL_MESH_VOLUME_POINT_PASS33
     bool IsContainingPoint(const class C3DVector& point) const;
 #endif
+#ifdef FABLE_RETAIL_C3DMESHVOLUME_SPHERETESTS
+    // Opt-in (LF3 link-first, 2026-12-19, rows 0x00A2E700 / 0x00A2E730): Ego_r.pdb + FableWin.pdb public const forwarders to the convex
+    // volume (retail `mov ecx,[ecx+4] ; jmp` into CContainmentVolume 0x00A75340 / 0x00A754A0). Declarations only.
+    float PeekRoughProportionOfSphereContained(const class C3DVector& centre, float radius) const;   // 0x00A2E700
+    bool IsContainingPartOfSphere(const class C3DVector& centre, float radius) const;                // 0x00A2E730
+#endif
     const CContainmentVolume* GetConvexVolume() const { return ConvexVolume.Get(); }
 private:
     CCharString                         Name;           // +0x00

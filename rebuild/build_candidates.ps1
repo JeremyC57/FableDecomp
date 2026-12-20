@@ -76490,7 +76490,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a2e700'
-        Module = '_global'
+        Module = 'C3DMeshVolume'
         Source = '00/a2/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00a2e700.cpp'
         TestSource = '00/a2/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00a2e700_test.cpp'
         PassPattern = 'PASS_00a2e700'
@@ -77719,7 +77719,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a2e730'
-        Module = '_global'
+        Module = 'C3DMeshVolume'
         Source = '00/a2/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00a2e730.cpp'
         TestSource = '00/a2/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00a2e730_test.cpp'
         PassPattern = 'PASS_00a2e730'

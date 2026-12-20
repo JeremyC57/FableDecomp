@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00a2e700   RELOCATION_MATCH PASS   PeekRoughProportionOfSphereContained
+00a2e730   RELOCATION_MATCH PASS   IsContainingPartOfSphere
+00a754a0   RELOCATION_MATCH PASS   IsContainingPartOfSphere
+
+WINS: 3
+  00a2e700 RELOCATION_MATCH C3DMeshVolume::?PeekRoughProportionOfSphereContained@C3DMeshVolume@@QBEMABVC3DVector@@M@Z
+  00a2e730 RELOCATION_MATCH C3DMeshVolume::?IsContainingPartOfSphere@C3DMeshVolume@@QBE_NABVC3DVector@@M@Z
+  00a754a0 RELOCATION_MATCH CContainmentVolume::?IsContainingPartOfSphere@CContainmentVolume@@QBE_NABVC3DVector@@M@Z

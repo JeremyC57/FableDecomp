@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00a75340   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00a75340   WARN SHARED_HEADER_AVAILABLE CPlane (engine/CPlane.h)
+00a75340   RELOCATION_MATCH PASS   PeekRoughProportionOfSphereContained
+
+WINS: 1
+  00a75340 RELOCATION_MATCH CContainmentVolume::?PeekRoughProportionOfSphereContained@CContainmentVolume@@QBEMABVC3DVector@@M@Z

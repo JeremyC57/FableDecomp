@@ -19351,11 +19351,11 @@ address	symbol	status	leaf_given
 00a74ea0	?DeallocateUnusedMemory@?$CArray@VC2DLineF@@@@QAEXXZ	RELOCATION_MATCH	?DeallocateUnusedMemory@
 00a74fb0	?erase@?$vector@V?$CArray@VC2DLineF@@@@V?$allocator@V?$CArray@VC2DLineF@@@@@std@@@std@@QAEPAV?$CArray@VC2DLineF@@@@PAV3@0@Z	RELOCATION_MATCH	?erase@?$vector@V?$CArray@VC2DLineF@@@@
 00a752f0	??1CContainmentVolume@@QAE@XZ	RELOCATION_MATCH	??1CContainmentVolume@
-00a75340	?PeekRoughProportionOfSphereContained@CContainmentVolume_Methods@@QBEMABVC3DVector@@M@Z	RELOCATION_MATCH	PeekRoughProportionOfSphereContained
+00a75340	?PeekRoughProportionOfSphereContained@CContainmentVolume@@QBEMABVC3DVector@@M@Z	RELOCATION_MATCH	?PeekRoughProportionOfSphereContained@CContainmentVolume@@QBEMABVC3DVector@@M@Z
 00a753f0	?CheckDebug@CContainmentVolume@@QBEXXZ	MATCH	?CheckDebug@CContainmentVolume@@QBEXXZ
 00a75400	?SaveBinary@CContainmentVolume_Methods@@QBEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	SaveBinary
 00a75460	?IsContainingSphere@CContainmentVolume_Methods@@QBE_NABVC3DVector@@M@Z	RELOCATION_MATCH	IsContainingSphere
-00a754a0	?IsContainingPartOfSphere@CContainmentVolume_Methods@@QBE_NABVC3DVector@@M@Z	RELOCATION_MATCH	IsContainingPartOfSphere
+00a754a0	?IsContainingPartOfSphere@CContainmentVolume@@QBE_NABVC3DVector@@M@Z	RELOCATION_MATCH	?IsContainingPartOfSphere@CContainmentVolume@@QBE_NABVC3DVector@@M@Z
 00a754e0	?LoadBinary@CContainmentVolume@@QAE_NAAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z	RELOCATION_MATCH	?LoadBinary@CContainmentVolume@@QAE_NAAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z
 00a755c0	?Initialise@CContainmentVolume@@QAE_NPBVCPlane@@KPAVCMovableResourceMemoryPool@@@Z	RELOCATION_MATCH	?Initialise@CContainmentVolume@@QAE_NPBVCPlane@@KPAVCMovableResourceMemoryPool@@@Z
 00a75790	??$IsContaining@VCIsContainingSphere@@@CContainmentVolume_Methods@@QBE_NABVCIsContainingSphere@@@Z	MATCH	IsContaining<CIsContainingSphere>
@@ -31556,3 +31556,5 @@ address	symbol	status	leaf_given
 006a73e0	??RCThingFilter_IsUnconscious@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsUnconscious@@QBE_NABVCThing@@@Z
 005c077f	??4?$CCountedPointer@VCPerItemData@NInventory@@@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4?$CCountedPointer@VCPerItemData@NInventory@@@@QAEAAV0@ABV0@@Z
 00b94a30	?FrameEnd@CEngineScene@@QAEXXZ	RELOCATION_MATCH	?FrameEnd@CEngineScene@@QAEXXZ
+00a2e700	?PeekRoughProportionOfSphereContained@C3DMeshVolume@@QBEMABVC3DVector@@M@Z	RELOCATION_MATCH	?PeekRoughProportionOfSphereContained@C3DMeshVolume@@QBEMABVC3DVector@@M@Z
+00a2e730	?IsContainingPartOfSphere@C3DMeshVolume@@QBE_NABVC3DVector@@M@Z	RELOCATION_MATCH	?IsContainingPartOfSphere@C3DMeshVolume@@QBE_NABVC3DVector@@M@Z

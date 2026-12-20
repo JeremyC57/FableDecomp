@@ -1,0 +1,4 @@
+?IsContainingPartOfSphere@CContainmentVolume_Methods@@QBE_NABVC3DVector@@M@Z	00a754a0
+?PeekRoughProportionOfSphereContained@CContainmentVolume_Methods@@QBEMABVC3DVector@@M@Z	00a75340
+?Run_00a75340@Sub@@QAEXXZ	00a75340
+?Run_00a754a0@Sub@@QAEXXZ	00a754a0

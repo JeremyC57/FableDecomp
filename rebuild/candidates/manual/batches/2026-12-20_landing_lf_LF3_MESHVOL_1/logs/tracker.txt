@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	00a2e700	split_fixable	->	agree_pdb	1	?PeekRoughProportionOfSphereContained@C3DMeshVolume@@QBEMABVC3DVector@@M@Z
+MOVE	00a2e730	split_fixable	->	agree_pdb	1	?IsContainingPartOfSphere@C3DMeshVolume@@QBE_NABVC3DVector@@M@Z
+MOVE	00a75340	split_unknown	->	agree_pdb	1	?PeekRoughProportionOfSphereContained@CContainmentVolume@@QBEMABVC3DVector@@M@Z
+MOVE	00a754a0	split_unknown	->	agree_pdb	1	?IsContainingPartOfSphere@CContainmentVolume@@QBE_NABVC3DVector@@M@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

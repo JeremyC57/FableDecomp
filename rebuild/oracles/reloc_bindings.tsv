@@ -43682,8 +43682,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Run_00a6c5a0@Sub@@QAEXXZ	00a6c5a0	00a11750
 ?Run_00a6c5f0@Sub@@QAEXXZ	00a6c5f0	00a11800
 ?Run_00a6d090@Sub@@QAEXXZ	00a6d090	00a11810
-?Run_00a75340@Sub@@QAEXXZ	00a75340	00a2e700
-?Run_00a754a0@Sub@@QAEXXZ	00a754a0	00a2e730
 ?Run_00ae15d0@Sub@@QAEXXZ	00ae15d0	00ac3ae0
 ?Run_00b991d0@Sub@@QAEXXZ	00b991d0	00b31fe0
 ?Run_00b9d650@Sub@@QAEXXZ	00b9d650	00b31ff0
@@ -46132,3 +46130,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ?Reset@?$CCountedPointer@VCBankFileAsyncEntry@@@@QAEXPAVCBankFileAsyncEntry@@@Z	00b433c0	00b433c0
 ?ForEachUpdate@CEngineScene@@QAEXXZ	00b948e0	00b94a30
 ?ClearNonPersistent@CEngineScene@@AAEXXZ	00b91980	00b94a30
+?PeekRoughProportionOfSphereContained@CContainmentVolume@@QBEMABVC3DVector@@M@Z	00a75340	00a2e700
+?IsContainingPartOfSphere@CContainmentVolume@@QBE_NABVC3DVector@@M@Z	00a754a0	00a2e730

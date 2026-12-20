@@ -1,0 +1,2 @@
+00a2e700	??C?$CCountedPointer@VCContainmentVolume@@@@QBEPAVCContainmentVolume@@XZ	listed: unbooked, unreached
+00a2e730	??C?$CCountedPointer@VCContainmentVolume@@@@QBEPAVCContainmentVolume@@XZ	listed: unbooked, unreached

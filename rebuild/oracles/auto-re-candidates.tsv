@@ -10864,7 +10864,7 @@ address	name	length	bytes
 00a127c0	CPhysicsMeshObject::GetNumberOfNavigationLineLevels	8	8b4904e928150600
 00a155c0	std::list<std::pair<long,const CNavigatorBase*> >::remove_if<CIsNavigator>	5	e9eb180000
 00a17590	CNavigatorManager::AddNewClassType	5	e9fbf90100
-00a2e700	_global::Forward_PeekRoughProportionOfSphereContained_via0x4_00a2e700	8	8b4904e9386c0400
+00a2e700	C3DMeshVolume::PeekRoughProportionOfSphereContained	8	8b4904e9386c0400
 00a39c70	CWADFile::GetAlignment	8	8b4904e9081ff9ff
 00a39dc0	CWADFile::Open	5	e9fbfeffff
 00ac3ae0	_global::Forward_GetUsedBones_via0x4_00ac3ae0	8	8b4904e9e8da0100
@@ -11039,7 +11039,7 @@ address	name	length	bytes
 009ffb20	CGraphicInfo::GetVolumeTexture	8	8b4928e9e8fbffff
 00a11820	CPhysicsMeshObject::GetAllHelperPointNames	8	8b4904e928b80500
 00a1bfc0	CNavigatorAStar::CreateLineList	8	8b4920e9a8f4ffff
-00a2e730	_global::Forward_IsContainingPartOfSphere_via0x4_00a2e730	8	8b4904e9686d0400
+00a2e730	C3DMeshVolume::IsContainingPartOfSphere	8	8b4904e9686d0400
 00a377a0	_global::Dtor_SortTreeRecursivelyBase_00a377a0	19	568bf18d4e10e83573f6ff8bce5ee9edfeffff
 00a3f470	_global::Dtor_CCharStringBase_00a3f470	19	568bf18d4e04e865f6f5ff8bce5ee95df6f5ff
 00a62ed0	CMovableResourceMemoryPool::FreeResource	5	e95bfcf9ff
