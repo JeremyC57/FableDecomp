@@ -1,0 +1,6 @@
+old_symbol	target
+??0CThingBoundingSphere@@QAE@PBVCThing@@@Z	00942230
+??$GetPBestLeafThing@V?$CFilter_Bind2@V?$unary_negate@VCThingFilter_HasScriptedControl@@@std@@VCThingFilter_AICreatureHasProperty@@@@VCThingCompare_Nearest@@VCThingAICreature@@@CThingSearchToolsMethods@@QAE_NABV?$CFilter_Bind2@V?$unary_negate@VCThingFilter_HasScriptedControl@@@std@@VCThingFilter_AICreatureHasProperty@@@@ABVCThingCompare_Nearest@@PAPAVCThingAICreature@@@Z	00982450
+??0COptimisedFace@@QAE@ABU0@@Z	00ad0100
+??0?$vector@V?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@V?$allocator@V?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@@2@@std@@QAE@I@Z	00ae7880
+?Destroy_CRetailVector_00baa1d0@CRetailVector_00baa1d0@@QAEXXZ	00baa1d0
