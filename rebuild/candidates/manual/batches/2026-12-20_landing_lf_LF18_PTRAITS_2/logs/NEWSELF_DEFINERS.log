@@ -1,0 +1,8 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: 27051 landed candidate objects
+orphan check: symbol cache 27051 hits, 0 compiled ($S/orphan_cache)
+  ??$GFSerialiseVectorBinaryIn@VCParticleAttachmentInfo@NParticleAttachment@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GFSerialiseVectorBinaryOut@VCParticleAttachmentInfo@NParticleAttachment@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@VCParticleAttachmentInfo@NParticleAttachment@@@@QAEXAAVCMemoryDataInputStream@@AAVCParticleAttachmentInfo@NParticleAttachment@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryOut@?$CPersistTraits@VCParticleAttachmentInfo@NParticleAttachment@@@@QAEXAAVCDataOutputStream@@ABVCParticleAttachmentInfo@NParticleAttachment@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared

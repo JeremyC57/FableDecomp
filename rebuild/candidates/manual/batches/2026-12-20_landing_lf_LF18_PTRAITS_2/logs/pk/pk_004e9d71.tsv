@@ -1,0 +1,9 @@
+# leaf ??$GFSerialiseVectorBinaryIn@VCParticleAttachmentInfo@NParticleAttachment@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+EQ	EQ	0042d9d0	b	pickany	9	9	n	n	??0CDefString@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0CParticleAttachmentInfo@NParticleAttachment@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	90	-	n	n	??$ReadType@J@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0?$CPersistTraits@VCParticleAttachmentInfo@NParticleAttachment@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QAEPAVCParticleAttachmentInfo@NParticleAttachment@@XZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadSLONG@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QAEAAVCParticleAttachmentInfo@NParticleAttachment@@I@Z

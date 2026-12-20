@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	004e9ce8	split_unknown	->	split_fixable	2	??$GFSerialiseVectorBinaryOut@VCParticleAttachmentInfo@NParticleAttachment@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@@Z
+MOVE	004e9d34	split_unknown	->	split_fixable	2	?TransferBinaryOut@?$CPersistTraits@VCParticleAttachmentInfo@NParticleAttachment@@@@QAEXAAVCDataOutputStream@@ABVCParticleAttachmentInfo@NParticleAttachment@@@Z
+MOVE	004e9d71	split_unknown	->	split_fixable	2	??$GFSerialiseVectorBinaryIn@VCParticleAttachmentInfo@NParticleAttachment@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@@Z
+MOVE	004e9e0b	split_unknown	->	split_fixable	2	?TransferBinaryIn@?$CPersistTraits@VCParticleAttachmentInfo@NParticleAttachment@@@@QAEXAAVCMemoryDataInputStream@@AAVCParticleAttachmentInfo@NParticleAttachment@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

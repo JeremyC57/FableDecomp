@@ -7773,9 +7773,9 @@ __imp__OpenMutexW@12	0143fe24	00403480
 ?__push_heap@std@@YIXPAUSCameraTagEntry@1@HHU21@UCKeyPairCompareLess@1@@Z	004cfeb0	004d0660
 ?__unguarded_linear_insert@std@@YIXPAU?$pair@MW4EConversationAttitude@std@@@1@U21@UCKeyPairCompareLess@1@@Z	004cfcb0	004d0f10
 ??1CCharString@std@@QAE@XZ	0099eae0	004d0f80
-?TransferBinaryOut@?$CPersistTraits@VCMusicEntry@@@@QBEXAAUCDataOutputStreamWriter@@PBVCMusicEntry@@@Z	004e9d34	004e9ce8
-?TransferBinaryIn@?$CPersistTraits@VCMusicEntry@@@@QBEXAAUCMemoryDataInputStreamReader@@PAVCMusicEntry@@@Z	004e9e0b	004e9d71
-?resize@?$vector@VCMusicEntry@@@std@@QAEXI@Z	004e9f20	004e9d71
+?TransferBinaryOut@?$CPersistTraits@VCMusicEntry@@@@QBEXAAUCDataOutputStreamWriter@@PBVCMusicEntry@@@Z	004e9d34	0046b422
+?TransferBinaryIn@?$CPersistTraits@VCMusicEntry@@@@QBEXAAUCMemoryDataInputStreamReader@@PAVCMusicEntry@@@Z	004e9e0b	0046b4ab
+?resize@?$vector@VCMusicEntry@@@std@@QAEXI@Z	004e9f20	0046b4ab
 ?TransferBinaryIn@CExplosionRing@@QAEXAAUCMemoryDataInputStreamReader@@@Z	004eb2b8	004eb219
 ?resize@?$vector@VCExplosionRing@@@std@@QAEXIABVCExplosionRing@@@Z	004eb41f	004eb219
 ??$_Construct@VCCardPositionsDef@@@std@@YIXPAVCCardPositionsDef@@ABV1@@Z	004ebdf1	004ebca9
@@ -46327,3 +46327,9 @@ __real@40c90fdb	0128f608	00b4ac10
 ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@@std@@QAEXXZ	00720130	00720130
 ?clear@?$_Rb_tree@PAVCThing@@PAV1@U?$_Identity@PAVCThing@@@std@@U?$less@PAVCThing@@@3@V?$allocator@PAVCThing@@@3@@std@@QAEXXZ	0079f070	0079f070
 ?Create@CSalOpenALBuffer@@QAEHABU_CBUFFERDESC@@@Z	00c4dc40	00c3c750
+??$GFSerialiseVectorBinaryOut@VCParticleAttachmentInfo@NParticleAttachment@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@@Z	004e9ce8	004e9ce8
+?TransferBinaryOut@?$CPersistTraits@VCParticleAttachmentInfo@NParticleAttachment@@@@QAEXAAVCDataOutputStream@@ABVCParticleAttachmentInfo@NParticleAttachment@@@Z	004e9d34	004e9ce8
+??$GFSerialiseVectorBinaryIn@VCParticleAttachmentInfo@NParticleAttachment@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@@Z	004e9d71	004e9d71
+?TransferBinaryIn@?$CPersistTraits@VCParticleAttachmentInfo@NParticleAttachment@@@@QAEXAAVCMemoryDataInputStream@@AAVCParticleAttachmentInfo@NParticleAttachment@@@Z	004e9e0b	004e9d71
+?resize@?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QAEXI@Z	004e9f20	004e9d71
+?resize@?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QAEXIABVCParticleAttachmentInfo@NParticleAttachment@@@Z	004e9f47	004e9f20

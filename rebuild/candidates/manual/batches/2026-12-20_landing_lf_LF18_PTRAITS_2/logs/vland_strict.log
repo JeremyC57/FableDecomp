@@ -1,0 +1,5 @@
+addr       parity           behav  name
+004e9d34   RELOCATION_MATCH PASS   TransferBinaryOut
+
+WINS: 1
+  004e9d34 RELOCATION_MATCH CPersistTraits<CMusicEntry>::?TransferBinaryOut@?$CPersistTraits@VCParticleAttachmentInfo@NParticleAttachment@@@@QAEXAAVCDataOutputStream@@ABVCParticleAttachmentInfo@NParticleAttachment@@@Z

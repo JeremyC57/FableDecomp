@@ -17,9 +17,16 @@ public:
     CDefString AttachmentObjectName;                                    // +0x04
     float GenerationCutoffDistance;                                     // +0x08
     bool DummyObject;                                                   // +0x0c
+#ifdef FABLE_RETAIL_CPARTICLEATTACHMENTINFO_CTOR
+    // Opt-in (LF18_PTRAITS_2, rows 0x004E9CE8 / 0x004E9D71 / 0x004E9F20): declaration-and-body of the user default ctor, no layout change.
+    // FableWin.pdb ??0CParticleAttachmentInfo@NParticleAttachment@@QAE@XZ (0x01BFFB98); inline in retail: the CPersistTraits DefaultVal of
+    // 0x004E9CE8 / 0x004E9D71 and resize(n)'s _Tp() temporary in 0x004E9F20 store 0, -1 (CDefString), 0.0f and false
+    // (`and [ebp-10h],0 ; fldz ; or [ebp-0Ch],-1 ; fstp [ebp-8] ; ... mov byte [ebp-4],0`).
+    CParticleAttachmentInfo() : ParticleIndex(0), GenerationCutoffDistance(0.0f), DummyObject(false) {}
+#endif
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NParticleAttachment::CParticleAttachmentInfo) == 0x10);
+FABLE_STATIC_ASSERT_AT(22, sizeof(NParticleAttachment::CParticleAttachmentInfo) == 0x10);   // pinned at its pre-opt-in line (LF18_PTRAITS_2)
 class CParticleAttacherDef : public CSubDefClassBase {
 public:
     std::vector<NParticleAttachment::CParticleAttachmentInfo> ParticlesToAttach;   // +0x28

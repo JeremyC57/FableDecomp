@@ -1,53 +1,28 @@
-// std::vector::resize(size_type new_size) -- forward to resize(new_size, value_type()) for the music entries
-// Leaf: ?resize@?$vector@VCMusicEntry@@V?$allocator@VCMusicEntry@@@std@@@std@@QAEXI@Z
+// std::vector<NParticleAttachment::CParticleAttachmentInfo>::resize(size_type new_size) -- forward to resize(new_size, value_type()) for the particle attachments
+// Leaf: ?resize@?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QAEXI@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004E9F20, 39 bytes, thiscall, `ret 4`; size-optimised TU.
-// Identity: vector<CMusicEntry> (second TU): the only caller is the CMusicEntry vector transfer at 0x004E9DE4 (inside the landed CMusicEntry GFSerialiseVectorBinaryIn 0x004E9D71); the
-//   callee 0x004E9F47 is the two-argument resize. Ego_r.pdb members: ID, Filename (CDefString), Gain, CacheToHD.
-//   Byte twin of 0x0046B65A (the same template instantiated in a second TU). Catalog "vector<EWeaponClass>::_Umove<EWeaponClass*>" is propagated.
-// Callees: vector::resize(size_type, const value_type&) @ 0x004E9F47.
-// Pragma: `#pragma optimize("y", off)` + `#pragma optimize("s", on)`.
-// Shape: STLport 4.6 `resize(n) { resize(n, _Tp()); }`; CMusicEntry() : ID(0), Gain(0.0f), CacheToHD(false) with the
-//   CDefString's -1: `and [ebp-10h],0 ; fldz ; or [ebp-0Ch],-1 ; fstp [ebp-8] ; ... mov byte [ebp-4],0`.
-#pragma optimize("y", off)
+// Identity: Ego_r.pdb (0x004651D5) and FableWin.pdb (0x01C1C44F) ?resize@?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@...@std@@@std@@QAEXI@Z
+//   (kit LF18_PTRAITS_2; HEAD spelled it vector<CMusicEntry>, shared with the twin 0x0046B65A). Its only caller is
+//   GFSerialiseVectorBinaryIn<NParticleAttachment::CParticleAttachmentInfo> 0x004E9D71 (call at 0x004E9DE4), the load arm of
+//   CPersistContext::TransferVector 0x004E9CBA on CParticleAttacherDef::ParticlesToAttach (+0x28; CParticleAttacherDef::Transfer 0x004E9CAA,
+//   slot 18 of vftable 0x01242364). The callee is the two-argument resize 0x004E9F47 (landed, the same instantiation), so the call now
+//   binds its own retail address (HEAD's vector<CMusicEntry> model named the CMusicEntry overload, whose home is 0x0046B681).
+// Callees: vector<CParticleAttachmentInfo>::resize(size_type, const value_type&) @ 0x004E9F47.
+// Shape: STLport `resize(n) { resize(n, _Tp()); }` out of line (FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_OUTOFLINE), the two-argument overload declared
+//   only (FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY); the CParticleAttachmentInfo() temporary from the FableWin user ctor (header opt-in
+//   FABLE_RETAIL_CPARTICLEATTACHMENTINFO_CTOR): `and [ebp-10h],0 ; fldz ; or [ebp-0Ch],-1 ; fstp [ebp-8] ; ... mov byte [ebp-4],0`.
+// Pragma: `#pragma optimize("y", off)` + `#pragma optimize("s", on)`, after the includes (GOTCHAS F519-3: above them the header inlines
+//   ??0CDefString / ??0CParticleAttachmentInfo are emitted as /Os pick-any copies, NEQ at 0x0042D9D0).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CPARTICLEATTACHMENTINFO_CTOR
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_OUTOFLINE
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CParticleAttacherDef.h"
+#pragma optimize("y", off)                       // after the includes (GOTCHAS F519-3)
 #pragma optimize("s", on)
-class CDefString {
-public:
-    long Index;
-    CDefString() : Index(-1) { }
-};
 
-class CMusicEntry {
-public:
-    unsigned long ID;
-    CDefString Filename;
-    float Gain;
-    bool CacheToHD;
-    CMusicEntry() : ID(0), Gain(0.0f), CacheToHD(false) { }
-};
-
-namespace std {
-template <class _Tp> class allocator { public: allocator() { } };
-
-template <class _Value, class _Tp, class _MaybeReboundAlloc>
-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
-public:
-    _Value _M_data;
-};
-
-template <class _Tp, class _Alloc> class _Vector_base {
-public:
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
-};
-
-template <class _Tp, class _Alloc = allocator<_Tp> >
-class vector : protected _Vector_base<_Tp, _Alloc> {
-public:
-    typedef unsigned int size_type;
-    void resize(size_type __new_size, const _Tp& __x);                    // out of line (0x004E9F47)
-    void resize(size_type __new_size) { resize(__new_size, _Tp()); }
-};
-
-template void vector<CMusicEntry>::resize(size_type);
-}
+template void std::vector<NParticleAttachment::CParticleAttachmentInfo>::resize(std::vector<NParticleAttachment::CParticleAttachmentInfo>::size_type);

@@ -1,32 +1,40 @@
-// CPersistTraits<CMusicEntry>::TransferBinaryOut(CDataOutputStream*, const CMusicEntry*) -- write ID, Filename index, Gain and CacheToHD
-// Retail: Fable.exe (TLC, VC7.1) @ 0x004E9D34, 61 bytes, `ret 8` (__fastcall, the empty traits `this` is unused).
-// Callees: CDataOutputStream::WriteLong @ 0x00993EB0 (the ID), WriteLong @ 0x00993EB0 (Filename), WriteFloat @ 0x00993EE0
-//   (`fld ; push ecx ; fstp [esp]`), WriteEBOOL @ 0x00993E30. The ID goes through a different overload in the two
-//   instantiation TUs (0x0046B46E writes it unsigned, 0x004E9D34 signed).
-// Layout (PDB CMusicEntry, 0x10 bytes): ID +0, Filename (CDefString: a 4-byte def-string index) +4, Gain +8, CacheToHD +0xC.
-//   No engine header exists for CMusicEntry; local model with the PDB member names.
-// Size-optimised TU: #pragma optimize("s", on) (the `push dword ptr [esi+N]` argument form).
-#pragma optimize("s", on)
+// CPersistTraits<NParticleAttachment::CParticleAttachmentInfo>::TransferBinaryOut(CDataOutputStream& stream, const CParticleAttachmentInfo& value) -- write ParticleIndex, the AttachmentObjectName index, GenerationCutoffDistance and DummyObject
+// Leaf: ?TransferBinaryOut@?$CPersistTraits@VCParticleAttachmentInfo@NParticleAttachment@@@@QAEXAAVCDataOutputStream@@ABVCParticleAttachmentInfo@NParticleAttachment@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004E9D34, 61 bytes, `ret 8` (the empty traits `this` is unused).
+// Identity: Ego_r.pdb (0x004FB62A, tc_register.obj) and FableWin.pdb (0x01C123D3) name this instance (kit LF18_PTRAITS_2; HEAD spelled it
+//   CPersistTraits<CMusicEntry>, shared with 0x0046B46E). Basis: the element run and the caller chain (EXTRA_RULES "Template-instance twins
+//   split by their element run"): the only caller is GFSerialiseVectorBinaryOut<CParticleAttachmentInfo> 0x004E9CE8 (call at 0x004E9D24), the
+//   save arm of CPersistContext::TransferVector 0x004E9CBA, which CParticleAttacherDef::Transfer 0x004E9CAA (slot 18 of vftable 0x01242364) calls
+//   on this+0x28 = CParticleAttacherDef::ParticlesToAttach (Ego_r vector<NParticleAttachment::CParticleAttachmentInfo>). The bytes agree: the
+//   first field goes through WriteSLONG 0x00993EB0 (Ego_r long ParticleIndex), where the CMusicEntry writer 0x0046B46E calls WriteULONG
+//   0x00993EA0 (Ego_r unsigned long CMusicEntry::ID).
+// Callees: CDataOutputStream::WriteSLONG @ 0x00993EB0 (ParticleIndex; AttachmentObjectName through the inline CDefString::TransferBinaryOut,
+//   Ego_r/FableWin ?TransferBinaryOut@CDefString@@QBEXAAVCDataOutputStream@@@Z), WriteFloat @ 0x00993EE0, WriteEBOOL @ 0x00993E30.
+// Linkage: Ego_r's line records put the body in tc_particle_attacher.hpp (lines 89-94), a header body (pick-any in retail); this row keeps the
+//   landed family form (a strong explicit specialisation of the shared CPersistTraits<T> member, 0x0046AAF0 / 0x004E959D), family-wide follow-up.
+// Size-optimised TU: #pragma optimize("s", on) after the includes (the `push dword ptr [esi+N]` argument form).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CCREATUREDEF_TRANSFER           // engine/CDefString.h: the inline CDefString::TransferBinaryOut (WriteSLONG(TablePos))
+#define FABLE_RETAIL_CDEFSTRING_TRANSFER             // CDefString::TransferBinaryIn, which the CCREATUREDEF_TRANSFER traits block of engine/CPersistTraits.h names
+#define FABLE_RETAIL_CPERSISTTRAITS_BINARYOUT_CONSTREF
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CMemoryDataInputStream.h"
 #include "engine/CDataOutputStream.h"
+#include "engine/CPersistTraits.h"
+#include "engine/CParticleAttacherDef.h"
+#pragma optimize("s", on)                         // after the includes (GOTCHAS F519-3)
 
-
-class CMusicEntry { public:
-    long          ID;               // +0x00
-    long          Filename;         // +0x04 CDefString index
-    float         Gain;             // +0x08
-    bool          CacheToHD;        // +0x0C
-};
-
-template<class T> struct CPersistTraits;
-template<> struct CPersistTraits<CMusicEntry> {
-    void TransferBinaryOut(CDataOutputStream* stream, const CMusicEntry* value);
-};
-
-void CPersistTraits<CMusicEntry>::TransferBinaryOut(CDataOutputStream* stream, const CMusicEntry* value)
+template<> void CPersistTraits<NParticleAttachment::CParticleAttachmentInfo>::TransferBinaryOut(CDataOutputStream& stream, const NParticleAttachment::CParticleAttachmentInfo& value)
 {
-    CDataOutputStream* out = (CDataOutputStream*)stream;
-    out->WriteSLONG(value->ID);
-    out->WriteSLONG(value->Filename);
-    out->WriteFloat(value->Gain);
-    out->WriteEBOOL(value->CacheToHD);
+    stream.WriteSLONG(value.ParticleIndex);
+    value.AttachmentObjectName.TransferBinaryOut(stream);
+    stream.WriteFloat(value.GenerationCutoffDistance);
+    stream.WriteEBOOL(value.DummyObject);
 }

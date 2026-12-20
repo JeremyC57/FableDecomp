@@ -1,0 +1,5 @@
+# leaf ?TransferBinaryIn@?$CPersistTraits@VCMusicEntry@@@@QAEXPAVCMemoryDataInputStream@@PAVCMusicEntry@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	97	-	n	n	?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z
+NEQ	NEQ	0040f8a0	b	pickany	98	129	n	n	?TransferBinaryIn@?$CPersistTraits@K@@QAEXPAVCMemoryDataInputStream@@PAK@Z
+NOADDR	NOADDR	-	-	pickany	98	-	n	n	?TransferBinaryIn@?$CPersistTraits@M@@QAEXPAVCMemoryDataInputStream@@PAM@Z
+NOADDR	NOADDR	-	-	pickany	96	-	n	n	?TransferBinaryIn@?$CPersistTraits@_N@@QAEXPAVCMemoryDataInputStream@@PA_N@Z

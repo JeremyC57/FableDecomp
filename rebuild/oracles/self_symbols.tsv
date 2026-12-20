@@ -3913,10 +3913,10 @@ address	symbol	status	leaf_given
 004e9c39	?Construct_ShopItemDef_004e9c39@@YIXPAVCShopItemDef@@ABV1@@Z	RELOCATION_MATCH	Construct_ShopItemDef_004e9c39
 004e9c63	?_M_allocate_and_copy@?$vector@VCShopItemDef@@@std@@QAEPAVCShopItemDef@@IPBV3@0@Z	RELOCATION_MATCH	?_M_allocate_and_copy@?$vector@VCShopItemDef@@@std@@
 004e9cba	?TransferBinary_004e9cba@CPersistContext@@QAEXPAUSValue@@@Z	RELOCATION_MATCH	TransferBinary_004e9cba
-004e9ce8	??$GFSerialiseVectorBinaryOut@VCMusicEntry@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCMusicEntry@@@std@@@Z	RELOCATION_MATCH	GFSerialiseVectorBinaryOut
-004e9d34	?TransferBinaryOut@?$CPersistTraits@VCMusicEntry@@@@QAEXPAVCDataOutputStream@@PBVCMusicEntry@@@Z	RELOCATION_MATCH	TransferBinaryOut
-004e9d71	??$GFSerialiseVectorBinaryIn@VCMusicEntry@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCMusicEntry@@@std@@@Z	RELOCATION_MATCH	GFSerialiseVectorBinaryIn
-004e9e0b	?TransferBinaryIn@?$CPersistTraits@VCMusicEntry@@@@QAEXPAVCMemoryDataInputStream@@PAVCMusicEntry@@@Z	RELOCATION_MATCH	?TransferBinaryIn@?$CPersistTraits@VCMusicEntry@@
+004e9ce8	??$GFSerialiseVectorBinaryOut@VCParticleAttachmentInfo@NParticleAttachment@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@@Z	RELOCATION_MATCH	??$GFSerialiseVectorBinaryOut@VCParticleAttachmentInfo@NParticleAttachment@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@@Z
+004e9d34	?TransferBinaryOut@?$CPersistTraits@VCParticleAttachmentInfo@NParticleAttachment@@@@QAEXAAVCDataOutputStream@@ABVCParticleAttachmentInfo@NParticleAttachment@@@Z	RELOCATION_MATCH	?TransferBinaryOut@?$CPersistTraits@VCParticleAttachmentInfo@NParticleAttachment@@@@QAEXAAVCDataOutputStream@@ABVCParticleAttachmentInfo@NParticleAttachment@@@Z
+004e9d71	??$GFSerialiseVectorBinaryIn@VCParticleAttachmentInfo@NParticleAttachment@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@@Z	RELOCATION_MATCH	??$GFSerialiseVectorBinaryIn@VCParticleAttachmentInfo@NParticleAttachment@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@@Z
+004e9e0b	?TransferBinaryIn@?$CPersistTraits@VCParticleAttachmentInfo@NParticleAttachment@@@@QAEXAAVCMemoryDataInputStream@@AAVCParticleAttachmentInfo@NParticleAttachment@@@Z	RELOCATION_MATCH	?TransferBinaryIn@?$CPersistTraits@VCParticleAttachmentInfo@NParticleAttachment@@@@QAEXAAVCMemoryDataInputStream@@AAVCParticleAttachmentInfo@NParticleAttachment@@@Z
 004e9f47	?resize@?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QAEXIABVCParticleAttachmentInfo@NParticleAttachment@@@Z	RELOCATION_MATCH	?resize@?$vector@VCParticleAttachmentInfo@NParticleAttachment@@
 004ea0e3	@fill_C3DClothQuad@12	MATCH	fill<C3DClothQuad*,C3DClothQuad>
 004ea1f0	??0CAnimatingObjectDef@@QAE@XZ	RELOCATION_MATCH	??0CAnimatingObjectDef@
@@ -31737,3 +31737,4 @@ address	symbol	status	leaf_given
 00c43d30	?CanPlayBuffer@CCodaSource@@AAE_NPAVCSalBuffer@@@Z	RELOCATION_MATCH	?CanPlayBuffer@CCodaSource@@AAE_NPAVCSalBuffer@@@Z
 00c436c0	?SetNotPlaying@CCodaSource@@AAEXXZ	RELOCATION_MATCH	?SetNotPlaying@CCodaSource@@AAEXXZ
 00c43e20	?SetBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@@Z	RELOCATION_MATCH	?SetBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@@Z
+004e9f20	?resize@?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QAEXI@Z	RELOCATION_MATCH	?resize@?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QAEXI@Z
