@@ -1,0 +1,4 @@
+00741fd0	?IsRemoveOnDeactivate@CModeBriarRoseConcentrate@NCreatureMode@@UBE_NXZ	MATCH	?IsRemoveOnDeactivate@CModeBriarRoseConcentrate@NCreatureMode@@UBE_NXZ
+008c36a0	?IsRemoveOnDeactivate@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UBE_NXZ	MATCH	?IsRemoveOnDeactivate@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UBE_NXZ
+008c37b0	?IsRemoveOnDeactivate@CModeBriarRoseTeleportIntangible@NCreatureMode@@UBE_NXZ	MATCH	?IsRemoveOnDeactivate@CModeBriarRoseTeleportIntangible@NCreatureMode@@UBE_NXZ
+008e3600	?GetHoldingAnimIndex@CModeCarryingWeaponStand@NCreatureMode@@MBEJXZ	MATCH	?GetHoldingAnimIndex@CModeCarryingWeaponStand@NCreatureMode@@MBEJXZ

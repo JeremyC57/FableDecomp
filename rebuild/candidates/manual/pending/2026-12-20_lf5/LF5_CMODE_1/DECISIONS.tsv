@@ -1,0 +1,5 @@
+address	new_symbol	basis	evidence	lane
+00741fd0	?IsRemoveOnDeactivate@CModeBriarRoseConcentrate@NCreatureMode@@UBE_NXZ	pdb	FableWin.pdb 0x024C1080 (one PDB) ?IsRemoveOnDeactivate@CModeBriarRoseConcentrate@NCreatureMode@@UBE_NXZ; retail symbol map P1 (vt, cdx/cdxr)	A
+008c36a0	?IsRemoveOnDeactivate@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UBE_NXZ	pdb	FableWin.pdb 0x02A13B50 (one PDB) ?IsRemoveOnDeactivate@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UBE_NXZ; retail symbol map P1 (vt, cdx/cdxr)	A
+008c37b0	?IsRemoveOnDeactivate@CModeBriarRoseTeleportIntangible@NCreatureMode@@UBE_NXZ	pdb	FableWin.pdb 0x02A141D0 (one PDB) ?IsRemoveOnDeactivate@CModeBriarRoseTeleportIntangible@NCreatureMode@@UBE_NXZ; retail symbol map P1 (vt, cdx/cdxr)	A
+008e3600	?GetHoldingAnimIndex@CModeCarryingWeaponStand@NCreatureMode@@MBEJXZ	pdb	Ego_r.pdb 0x00753040 + FableWin.pdb 0x02841410 ?GetHoldingAnimIndex@CModeCarryingWeaponStand@NCreatureMode@@MBEJXZ; retail symbol map P1 (vt, cdx/cdxr)	A

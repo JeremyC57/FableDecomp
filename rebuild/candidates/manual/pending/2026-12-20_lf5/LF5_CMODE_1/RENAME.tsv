@@ -1,0 +1,5 @@
+old	new	address	note
+?Get@T@@QAE_NXZ	?IsRemoveOnDeactivate@CModeBriarRoseConcentrate@NCreatureMode@@UBE_NXZ	00741fd0	the self (respell_batch)
+?Get@T@@QAE_NXZ	?IsRemoveOnDeactivate@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UBE_NXZ	008c36a0	the self (respell_batch)
+?Get@T@@QAE_NXZ	?IsRemoveOnDeactivate@CModeBriarRoseTeleportIntangible@NCreatureMode@@UBE_NXZ	008c37b0	the self (respell_batch)
+?Get@T@@QAEHXZ	?GetHoldingAnimIndex@CModeCarryingWeaponStand@NCreatureMode@@MBEJXZ	008e3600	the self (respell_batch)
