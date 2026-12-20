@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+00533cc0	?AddChildDynamically@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	pdb	Ego_r.pdb 0x005AEBD0 + FableWin.pdb 0x0229F530 ?AddChildDynamically@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z; RTTI vftable 0x0124608C slot 60 (AddChild = slot 59 = 0x00533B50)	A
+00a62960	?Release@CCriticalSectionLock@@QAEXXZ	pdb	Ego_r.pdb 0x00C014F0 + FableWin.pdb 0x033B7230 ?Release@CCriticalSectionLock@@QAEXXZ (the destructor is 0x00A629A0)	A
