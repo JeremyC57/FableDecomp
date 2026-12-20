@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+0065b854	?AddThingToVillage@CTCVillage@@QAEXAAVCThing@@@Z	?AddThingToVillage@CTCVillage@@QAEXAAVCThing@@@Z	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z
+00664d00	?IsBlocking@CThingCreatureBase@@QBE_NXZ	?IsBlocking@CThingCreatureBase@@QBE_NXZ

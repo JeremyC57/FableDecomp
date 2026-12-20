@@ -1,0 +1,2 @@
+symbol	reason
+?IsBlocking@CThingCreatureBase@@QBE_NXZ	self spelling unchanged at 0x00664D00 (identity line old = new, the rule 3 (a) home's leafeq proof; only its COMDAT selection changes to pick-any). The census binders (0x00629C40 0x0062A050 0x0062D190 0x0064B8B3 0x006A9690 0x006AB5D0 0x007249C0) bind this same spelling at 0x00664D00 and keep resolving to it; 0x0085BD70 keeps its identical pick-any copy. Text hits outside the kit are those binders and CTCCombat::IsBlocking users

@@ -1,0 +1,7 @@
+address	new_symbol	basis	evidence	lane
+00664d00	?IsBlocking@CThingCreatureBase@@QBE_NXZ	pdb	self unchanged: Ego_r.pdb ?IsBlocking@CThingCreatureBase@@QBE_NXZ (landed); the selection becomes pick-any (rule 3 (a))	A
+004cc340	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z	pdb	home unchanged: ?$IS_THING_ALIVE<CIntelligentPointer<CThing>> at 0x004CC340 (landed explicit instantiation of engine/ThingAlive.h); 0x0065B854's census reference targets 0x004CC340	A
+00d16bb0	?Init@CBH_Hostage2@CQ_BountyHuntScript@NScript@@EAEXXZ	pdb	self unchanged (census ?Init@CBH_Hostage2@CQ_BountyHuntScript@NScript@@EAEXXZ); only the local constructor of the made-up spawned-function class changes selection (strong -> pick-any)	A
+00d167c0	?Init@CBH_Hostage1@CQ_BountyHuntScript@NScript@@EAEXXZ	pdb	self unchanged (census ?Init@CBH_Hostage1@CQ_BountyHuntScript@NScript@@EAEXXZ); only the local constructor of the made-up spawned-function class changes selection (strong -> pick-any)	A
+00f08c30	?Init@CAT_ConvoyMember@CQ_AmbushTradersScript@NScript@@EAEXXZ	pdb	self unchanged (census ?Init@CAT_ConvoyMember@CQ_AmbushTradersScript@NScript@@EAEXXZ); only the local constructor of the made-up spawned-function class changes selection (strong -> pick-any)	A
+00f08a30	?Init@CAT_Phase1Archer@CQ_AmbushTradersScript@NScript@@EAEXXZ	pdb	self unchanged (census ?Init@CAT_Phase1Archer@CQ_AmbushTradersScript@NScript@@EAEXXZ); only the local constructor of the made-up spawned-function class changes selection (strong -> pick-any)	A
