@@ -1,0 +1,7 @@
+selection	2	2	same
+size	43	43	same
+value	0	0	same
+bytes	97b3958c0cb96bc7bd01879cb6bef10d61826770	97b3958c0cb96bc7bd01879cb6bef10d61826770	same
+relocs	1	1	same
+  reloc	+24	type 20	?UpdateParentChainVisibilityFlag@CLandscapeBackgroundTreeNode@@AAEXXZ
+IDENTICAL

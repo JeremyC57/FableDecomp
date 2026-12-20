@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00bf6130   MATCH            PASS   GetPatch
+00bf6160   MATCH            PASS   GetSplitBranch
+
+WINS: 2
+  00bf6130 MATCH CLandscapeBackgroundTreeNode::?GetPatch@CLandscapeBackgroundTreeNode@@QAEPAVCLandscapeBackgroundPatch@@XZ
+  00bf6160 MATCH CLandscapeBackgroundTreeNode::?GetSplitBranch@CLandscapeBackgroundTreeNode@@QAEPAVCLandscapeBackgroundSubNodeSplitBranch@@XZ

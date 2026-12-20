@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00bf7370   RELOCATION_MATCH PASS   SetVisibilityFlagAndUpdateParentChain
+
+WINS: 1
+  00bf7370 RELOCATION_MATCH CLandscapeBackgroundTreeNode::?SetVisibilityFlagAndUpdateParentChain@CLandscapeBackgroundTreeNode@@QAEX_N@Z

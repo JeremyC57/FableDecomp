@@ -1,0 +1,6 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 29 landed candidate objects
+orphan check: symbol cache 28 hits, 1 compiled ($S/orphan_cache)
+  ?GetPatch@CLandscapeBackgroundTreeNode@@QAEPAVCLandscapeBackgroundPatch@@XZ: 7 landed objects define or reference it, 7 not cleared
+  ?GetSplitBranch@CLandscapeBackgroundTreeNode@@QAEPAVCLandscapeBackgroundSubNodeSplitBranch@@XZ: 9 landed objects define or reference it, 9 not cleared
+  ?SetVisibilityFlagAndUpdateParentChain@CLandscapeBackgroundTreeNode@@QAEX_N@Z: 2 landed objects define or reference it, 2 not cleared

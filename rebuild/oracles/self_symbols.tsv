@@ -21855,8 +21855,8 @@ address	symbol	status	leaf_given
 00bf5d30	??_GCEngineLandscapePatch@@UAEPAXI@Z	RELOCATION_MATCH	??_G
 00bf5ea0	?PushBack_dword_00bf5ea0@CRetailVector_dword@@QAEXABJ@Z	RELOCATION_MATCH	PushBack_dword_00bf5ea0
 00bf5fe0	?PushBack_SRecord28_00bf5fe0@CRetailVector_SRecord28@@QAEXABUSRecord28@@@Z	RELOCATION_MATCH	PushBack_SRecord28_00bf5fe0
-00bf6130	?GetPatch@CLandscapeBackgroundTreeNode_Retail@@QAEPAUCLandscapeBackgroundSubNodeVirtuals@@XZ	MATCH	GetPatch
-00bf6160	?GetSplitBranch@CLandscapeBackgroundTreeNode_Retail@@QAEPAUCLandscapeBackgroundSubNodeVirtuals@@XZ	MATCH	GetSplitBranch
+00bf6130	?GetPatch@CLandscapeBackgroundTreeNode@@QAEPAVCLandscapeBackgroundPatch@@XZ	MATCH	?GetPatch@CLandscapeBackgroundTreeNode@@QAEPAVCLandscapeBackgroundPatch@@XZ
+00bf6160	?GetSplitBranch@CLandscapeBackgroundTreeNode@@QAEPAVCLandscapeBackgroundSubNodeSplitBranch@@XZ	MATCH	?GetSplitBranch@CLandscapeBackgroundTreeNode@@QAEPAVCLandscapeBackgroundSubNodeSplitBranch@@XZ
 00bf6260	??2CLandscapeBackgroundSubNodeSplitBranch@@SIPAXIPAVCMovableResource@@@Z	RELOCATION_MATCH	??2CLandscapeBackgroundSubNodeSplitBranch
 00bf62e0	??2CLandscapeBackgroundTreeNode@@SIPAXIPAVCMovableResource@@@Z	RELOCATION_MATCH	??2CLandscapeBackgroundTreeNode
 00bf63e0	??1CLandscapeBackgroundLoadTask@@QAE@XZ	RELOCATION_MATCH	??1CLandscapeBackgroundLoadTask@
@@ -21882,7 +21882,7 @@ address	symbol	status	leaf_given
 00bf6f80	?BuildDefaultSection@CLandscapeBackgroundTreeNode@@QAEXGGGG@Z	RELOCATION_MATCH	BuildDefaultSection
 00bf7100	?RenderOcclusionBox@Tree@Native@@QAEXAAJ@Z	RELOCATION_MATCH	?RenderOcclusionBox@Tree@Native
 00bf71d0	?Render@CLandscapeBackgroundTreeNode@@QAEXK@Z	RELOCATION_MATCH	Render@CLandscapeBackgroundTreeNode
-00bf7370	?SetVisibilityFlagAndUpdateParentChain@CLandscapeBackgroundTreeNode_Retail@@QAEX_N@Z	RELOCATION_MATCH	SetVisibilityFlagAndUpdateParentChain
+00bf7370	?SetVisibilityFlagAndUpdateParentChain@CLandscapeBackgroundTreeNode@@QAEX_N@Z	RELOCATION_MATCH	?SetVisibilityFlagAndUpdateParentChain@CLandscapeBackgroundTreeNode@@QAEX_N@Z
 00bf7400	?LoadHeader@CLandscapeBackgroundTreeNode@@QAEXAAVCDataInputStream@@@Z	RELOCATION_MATCH	?LoadHeader@CLandscapeBackgroundTreeNode@@QAEXAAVCDataInputStream@@@Z
 00bf7b90	?Load@CLandscapeBackgroundSubNodeSplitBranch@@QAEXAAVCMemoryDataInputStream@@@Z	RELOCATION_MATCH	?Load@CLandscapeBackgroundSubNodeSplitBranch@@QAEXAAVCMemoryDataInputStream@@@Z
 00bf8030	?ProcessBackgroundLoading@CLandscapeBackgroundTreeNode@@QAE?AW4LS_LOADING_STATUS@@N_NPAVCEngineStaticMapFileBlockManager@@00@Z	RELOCATION_MATCH	ProcessBackgroundLoading

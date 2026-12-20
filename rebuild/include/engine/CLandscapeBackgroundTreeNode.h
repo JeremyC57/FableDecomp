@@ -49,6 +49,16 @@ public:
     CLandscapeBackgroundPatch* GetPatch() {
         return SubNode && SubNode->IsPatch() ? static_cast<CLandscapeBackgroundPatch*>(SubNode) : 0;
     }
+#ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_VISIBILITY
+    // Opt-in (B2 link-first, row 0x00BF7370): Ego_r.pdb 0x00A3EBA0 / FableWin.pdb 0x02DE6100
+    // ?SetVisibilityFlagAndUpdateParentChain@CLandscapeBackgroundTreeNode@@QAEX_N@Z and the private
+    // ?UpdateParentChainVisibilityFlag@CLandscapeBackgroundTreeNode@@AAEXXZ (Ego_r 0x00A3DCC0 / FableWin 0x02DE6290; retail 0x00BF6AC0).
+    // Declarations only, no layout change.
+    void SetVisibilityFlagAndUpdateParentChain(bool visible);                 // 0x00BF7370
+private:
+    void UpdateParentChainVisibilityFlag();                                   // 0x00BF6AC0
+public:
+#endif
 #ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_GETEDGESTRIP
     // NF188 opt-in (row 0x00BF6930): Ego_r.pdb 0x00A3DB20 / FableWin.pdb 0x02DE5700
     // ?GetEdgeStrip@CLandscapeBackgroundTreeNode@@QAEPAVCPatchTesselationEdgeStrip@@JJW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z, Ego_r.pdb

@@ -1,0 +1,3 @@
+NOTE	rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_GetPatch_00bf6130.cpp: new local class CAddressOfGetPatch (no shared header)
+NOTE	rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_GetSplitBranch_00bf6160.cpp: new local class CAddressOfGetSplitBranch (no shared header)
+NOTE	rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_SetVisibilityFlagAndUpdateParentChain_00bf7370.cpp: new local class CAddressOfSetVisibilityFlagAndUpdateParentChain (no shared header)
