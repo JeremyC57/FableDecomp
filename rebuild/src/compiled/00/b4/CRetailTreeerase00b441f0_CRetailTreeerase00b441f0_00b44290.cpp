@@ -1,33 +1,19 @@
-// CRetailTree_erase00b441f0::~CRetailTree_erase00b441f0() -- std::map/set destructor: erase all nodes through 0x00B441F0, reset the head, free it
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B44290, oracle length 66 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
-// Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
-// erase @ 0x00B441F0 (a __fastcall member taking the root, head->parent) frees them, then the
-// head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
-// distinguishes the instantiations, so the class is named by it. One of 119 bodies.
-extern "C" void __cdecl free(void* block);
+// std::_Rb_tree<long, std::pair<long const, CEngineStaticMapFileBlockManager::CFileBlock>, ...>::~_Rb_tree() -- STLport 4.6 _tree.h destructor:
+//   clear() inline (when the tree holds nodes, _M_erase 0x00B441F0 on the root, then the header's left / parent / right reset and the count
+//   zeroed), then the inline _Rb_tree_base destructor frees the header node (free 0x00BFEA14)
+// Leaf: ??1?$_Rb_tree@JU?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Select1st@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B44290, 66 bytes, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
+// Identity (B1, B_RTREEDTOR_1, ruling R-B1-2): the tree type is the proven callee's: 0x00B441F0 is _M_erase of
+//   map<long, CEngineStaticMapFileBlockManager::CFileBlock> (CEngineStaticMapFileBlockManager::Blocks, Ego_r.pdb; the landed manager
+//   destructor 0x00B443B0 calls it). Retail holds two byte-identical bodies over that callee, 0x00B44290 and 0x00B44320 (no identical-code
+//   folding): STLport's ~_Rb_tree and the map's destructor (map holds the tree as its member _M_t, so ~map inlines this whole body).
+// Order (R-B1-2 step 2): (a) the PDB name sets hold no STL instance names, and the FableWin.pdb compiland (Engine_World_Map.obj, a Dinkumware
+//   debug build) lists the manager destructor before ~map and ~_Tree, unlike retail, so its order does not carry over; (b) $MAP has no name
+//   at either address; (c) retail neighbours decide it: this body follows the same tree's clear() at 0x00B44250 (calls 0x00B441F0; landed
+//   under the stand-in CTCCarryable_OnKill), while 0x00B44320 directly follows map<long, CFileBlock>::map() 0x00B442E0 (agree_pdb): VC7.1
+//   emitted the container's constructor and destructor together (likewise map<CCharString, CBankInfo>::map 0x009AC1C0 / 0x009AC200).
+//   Lower = ~_Rb_tree, higher = ~map (descriptive_names.tsv lines: STL instance names are descriptive-by-library).
+// Was the stand-in ??1CRetailTree_erase00b441f0@@QAE@XZ over a local node model, shared with 0x00B44320 (group-1 collision).
+#include "engine/CEngineStaticMapFileBlockManager.h"
 
-struct CRetailTree_erase00b441f0 {
-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
-    node* head;
-    unsigned long size;
-    void Erase(node* root);                // 0x00B441F0
-    ~CRetailTree_erase00b441f0();
-};
-
-CRetailTree_erase00b441f0::~CRetailTree_erase00b441f0()
-{
-    if (size) {
-        Erase(head->parent);
-        head->left = head;
-        head->parent = 0;
-        head->right = head;
-        size = 0;
-    }
-    if (head)
-        free(head);
-}
+template std::_Rb_tree<long, std::pair<long const, CEngineStaticMapFileBlockManager::CFileBlock>, std::_Select1st<std::pair<long const, CEngineStaticMapFileBlockManager::CFileBlock> >, std::less<long>, std::allocator<std::pair<long const, CEngineStaticMapFileBlockManager::CFileBlock> > >::~_Rb_tree();

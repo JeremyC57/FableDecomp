@@ -4143,7 +4143,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ?gStaticMapEngineState@@3PAUCStaticMapEngineState@@A	01436ea8	00b428e0
 ?DeleteMap@CEngineWorldMap@@QAEXJ@Z	00b42b10	00b42c70
 ?InsertN@CRetailVector_00b44170@@QAEXPAJKABJ@Z	00b43f80	00b44170
-?Erase@CRetailTree_erase00b441f0@@QAEXPAUnode@1@@Z	00b441f0	00b44290
 ?_Erase@CResourceTree@@QAEXPAUSResourceNode@@@Z	00b441f0	00b443b0
 ??0CEngineInternalPrimitiveBase@@QAE@JK@Z	00b8ff00	00b44eb0
 ??_7CEngineInternalPrimitiveLight@@6B@	012a212c	00b44eb0
@@ -46284,3 +46283,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ??_GCStaticMapBankStateBlock@@UAEPAXI@Z	00b43b30	00b43b30
 ?DeleteConstantBuffers@CEngineWaterRenderer@@AAEXXZ	00b6d4b0	00b6d4b0
 ?StopLoading@CFrameData@CGraphicInfoFrame@@QAE_NXZ	009fdc20	009fdc20
+??1?$_Rb_tree@JU?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Select1st@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@QAE@XZ	00b44290	00b44290
+??1?$map@JUCFileBlock@CEngineStaticMapFileBlockManager@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@4@@std@@QAE@XZ	00b44320	00b44320

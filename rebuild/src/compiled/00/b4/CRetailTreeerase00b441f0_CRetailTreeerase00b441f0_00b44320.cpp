@@ -1,33 +1,22 @@
-// CRetailTree_erase00b441f0::~CRetailTree_erase00b441f0() -- std::map/set destructor: erase all nodes through 0x00B441F0, reset the head, free it
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B44320, oracle length 66 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
-// Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
-// erase @ 0x00B441F0 (a __fastcall member taking the root, head->parent) frees them, then the
-// head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
-// distinguishes the instantiations, so the class is named by it. One of 119 bodies.
-extern "C" void __cdecl free(void* block);
+// std::map<long, CEngineStaticMapFileBlockManager::CFileBlock>::~map() -- STLport 4.6 container destructor: the member tree's ~_Rb_tree
+//   inline (clear(): _M_erase 0x00B441F0 on the root when the tree holds nodes, header reset, count zeroed; then the header node freed,
+//   free 0x00BFEA14)
+// Leaf: ??1?$map@JUCFileBlock@CEngineStaticMapFileBlockManager@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@4@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B44320, 66 bytes, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
+// Identity (B1, B_RTREEDTOR_1, ruling R-B1-2): the container is CEngineStaticMapFileBlockManager::Blocks, map<long, CFileBlock> (Ego_r.pdb;
+//   engine/CEngineStaticMapFileBlockManager.h), whose tree's _M_erase is the proven callee 0x00B441F0. Byte-identical twin of 0x00B44290 (the
+//   tree destructor); see that row for the order checks: this body directly follows the map's
+//   constructor 0x00B442E0 (VC7.1 emits a container's constructor and destructor together), so it is the map destructor (descriptive_names.tsv).
+// Form: STLport's map has no user-declared destructor; the header's FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY declares it and this row supplies the
+//   same empty body (the member tree's destructor does the work), explicitly instantiated so VC7.1 emits the out-of-line copy retail keeps.
+// Was the stand-in ??1CRetailTree_erase00b441f0@@QAE@XZ over a local node model, shared with 0x00B44290 (group-1 collision).
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
+#include "engine/CEngineStaticMapFileBlockManager.h"
 
-struct CRetailTree_erase00b441f0 {
-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
-    node* head;
-    unsigned long size;
-    void Erase(node* root);                // 0x00B441F0
-    ~CRetailTree_erase00b441f0();
-};
-
-CRetailTree_erase00b441f0::~CRetailTree_erase00b441f0()
+template <class K, class V, class Compare, class A>
+std::map<K, V, Compare, A>::~map()
 {
-    if (size) {
-        Erase(head->parent);
-        head->left = head;
-        head->parent = 0;
-        head->right = head;
-        size = 0;
-    }
-    if (head)
-        free(head);
 }
+
+template std::map<long, CEngineStaticMapFileBlockManager::CFileBlock>::~map();

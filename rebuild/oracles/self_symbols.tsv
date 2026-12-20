@@ -20908,8 +20908,8 @@ address	symbol	status	leaf_given
 00b44160	?PeekSceneFilterFlags@CEngineWorldMap@@UBEKXZ	MATCH	?PeekSceneFilterFlags@CEngineWorldMap@@UBEKXZ
 00b44170	?Resize_CRetailVector_00b44170@CRetailVector_00b44170@@QAEXKABJ@Z	RELOCATION_MATCH	Resize_CRetailVector_00b44170
 00b44250	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
-00b44290	??1CRetailTree_erase00b441f0@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase00b441f0@
-00b44320	??1CRetailTree_erase00b441f0@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase00b441f0@
+00b44290	??1?$_Rb_tree@JU?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Select1st@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_Rb_tree@JU?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Select1st@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@QAE@XZ
+00b44320	??1?$map@JUCFileBlock@CEngineStaticMapFileBlockManager@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@4@@std@@QAE@XZ	RELOCATION_MATCH	??1?$map@JUCFileBlock@CEngineStaticMapFileBlockManager@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@4@@std@@QAE@XZ
 00b44440	?ScalarDeletingDestructor@CEngineWorldMap@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00b444d0	?GetRenderLayerMask@CEngineInternalPrimitiveLight@@UBEKXZ	MATCH	?GetRenderLayerMask@CEngineInternalPrimitiveLight@@UBEKXZ
 00b444e0	?GetRenderLayerMask@CEngineInternalPrimitiveShadowedSpotLight@@UBEKXZ	MATCH	?GetRenderLayerMask@CEngineInternalPrimitiveShadowedSpotLight@@UBEKXZ
