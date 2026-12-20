@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c48750.cpp: new local class CPKDecompressedStream (no shared header)

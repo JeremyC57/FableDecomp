@@ -1,0 +1,4 @@
+??_GCDriver@@QAEPAXI@Z
+??_GCPKDecompressedStream@@QAEPAXI@Z
+??_GCPooledResource@@QAEPAXI@Z
+??_GCRegionSnapshot@@QAEPAXI@Z

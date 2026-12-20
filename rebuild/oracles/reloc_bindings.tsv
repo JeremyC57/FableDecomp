@@ -42620,7 +42620,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CLandscapeBackgroundPatch_dtor_00c1b990@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c1b990	00c1b970
 ?CLandscapeBackgroundPatch_dtor_00c1d8b0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c1d8b0	00c1dd30
 ?CLandscapeBackgroundPatch_dtor_00c1e080@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c1e080	00c1e0f0
-?CLandscapeBackgroundPatch_dtor_00c1e260@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c1e260	00c0eef0
 ?CLandscapeBackgroundPatch_dtor_00c1f540@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c1f540	00c35190
 ?CLandscapeBackgroundPatch_dtor_00c1f550@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c1f550	00c20050
 ?CLandscapeBackgroundPatch_dtor_00c1f5a0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c1f5a0	00c20070
@@ -42654,7 +42653,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CLandscapeBackgroundPatch_dtor_00c25320@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c25320	00c25660
 ?CLandscapeBackgroundPatch_dtor_00c253c0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c253c0	00c25680
 ?CLandscapeBackgroundPatch_dtor_00c26400@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c26400	00c135e0
-?CLandscapeBackgroundPatch_dtor_00c26550@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c26550	00c13600
 ?CLandscapeBackgroundPatch_dtor_00c26aa0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c26aa0	00c26a80
 ?CLandscapeBackgroundPatch_dtor_00c26f00@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c26f00	00c26ee0
 ?CLandscapeBackgroundPatch_dtor_00c2a2d0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c2a2d0	00c2a2e0
@@ -42723,7 +42721,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CLandscapeBackgroundPatch_dtor_00c452c0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c452c0	00c45640
 ?CLandscapeBackgroundPatch_dtor_00c456b0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c456b0	00c457a0
 ?CLandscapeBackgroundPatch_dtor_00c45750@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c45750	00c457c0
-?CLandscapeBackgroundPatch_dtor_00c463a0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c463a0	00c36b70
 ?CLandscapeBackgroundPatch_dtor_00c469c0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c469c0	00c46ac0
 ?CLandscapeBackgroundPatch_dtor_00c46ae0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c46ae0	00c46cc0
 ?CLandscapeBackgroundPatch_dtor_00c46d30@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c46d30	00c46d80
@@ -42741,7 +42738,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CLandscapeBackgroundPatch_dtor_00c555d0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c555d0	00c555b0
 ?CLandscapeBackgroundPatch_dtor_00c56370@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c56370	00c565d0
 ?CLandscapeBackgroundPatch_dtor_00c62340@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c62340	00c474b0
-?CLandscapeBackgroundPatch_dtor_00c62750@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c62750	00c48750
 ?CLandscapeBackgroundPatch_dtor_00c62bb0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c62bb0	00c62df0
 ?CLandscapeBackgroundPatch_dtor_00c698a0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c698a0	00c699f0
 ?CLandscapeBackgroundPatch_dtor_00c69990@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c69990	00c75590
@@ -46263,3 +46259,7 @@ __real@40c90fdb	0128f608	00b4ac10
 ??_7?$PKCTRList@UCLoadMessage@@@@6B@	012b4c30	00c30ac0
 ?GetUsedBones@C3DClothPrimitive@@QBEXAAV?$CArray@_N@@@Z	00ac3ae0	00ac3ae0
 ?GetUsedBones@CParticleProgram@@QBEXAAV?$CArray@_N@@@Z	00ae15d0	00ac3ae0
+??_GCDriver@@QAEPAXI@Z	00c0eef0	00c0eef0
+??_GCPooledResource@@QAEPAXI@Z	00c13600	00c13600
+??_GCRegionSnapshot@@QAEPAXI@Z	00c36b70	00c36b70
+??_GCPKDecompressedStream@@QAEPAXI@Z	00c48750	00c48750

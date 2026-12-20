@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00c0eef0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c13600   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c36b70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c48750   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 4
+  00c0eef0 RELOCATION_MATCH _global::??_GCDriver@@QAEPAXI@Z
+  00c13600 RELOCATION_MATCH _global::??_GCPooledResource@@QAEPAXI@Z
+  00c36b70 RELOCATION_MATCH _global::??_GCRegionSnapshot@@QAEPAXI@Z
+  00c48750 RELOCATION_MATCH _global::??_GCPKDecompressedStream@@QAEPAXI@Z

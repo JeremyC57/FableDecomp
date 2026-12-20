@@ -1,0 +1,6 @@
+SAME	0x00C0EEF0 new self (pickany) v 0x00C0EAD0 (pickany): ??_GCDriver@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C13600 new self (pickany) v 0x00C12E50 (pickany): ??_GCPooledResource@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C13600 new self (pickany) v 0x00C267E0 (pickany): ??_GCPooledResource@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C13600 new self (pickany) v 0x012117AD (pickany): ??_GCPooledResource@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C36B70 new self (pickany) v 0x00C37050 (pickany): ??_GCRegionSnapshot@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C48750 new self (pickany) v 0x00C47F10 (pickany): ??_GCPKDecompressedStream@@QAEPAXI@Z [comdat_cmp IDENTICAL]

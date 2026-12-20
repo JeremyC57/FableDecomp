@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	00c0eef0	standin	->	agree_descriptive	1	??_GCDriver@@QAEPAXI@Z
+MOVE	00c13600	standin	->	agree_descriptive	1	??_GCPooledResource@@QAEPAXI@Z
+MOVE	00c1e260	split_unknown	->	agree_descriptive	1	??1CDriver@@QAE@XZ
+MOVE	00c26550	split_unknown	->	agree_descriptive	1	??1CPooledResource@@QAE@XZ
+MOVE	00c36b70	standin	->	agree_descriptive	1	??_GCRegionSnapshot@@QAEPAXI@Z
+MOVE	00c48750	standin	->	agree_descriptive	1	??_GCPKDecompressedStream@@QAEPAXI@Z
+MOVE	00c62750	split_unknown	->	agree_descriptive	1	??1CPKDecompressedStream@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0
