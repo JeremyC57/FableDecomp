@@ -1,0 +1,107 @@
+--- a/rebuild/include/engine/CSalOpenAL.h
++++ b/rebuild/include/engine/CSalOpenAL.h
+@@ -19,6 +19,20 @@
+ extern const GUID SAL_EAX30_ListenerProperties;
+ class CSalHw:public CCodaObjectBase {
+ public:virtual ~CSalHw();
++#ifdef FABLE_RETAIL_CSALHW_VIRTUALS
++// Retail opt-in (CX1_CODASALVTHDR_1 for CX1_CODASALVT_1; default off, add-only): the first five virtuals after the destructor, in GameCODA
++// SDK 2.10 order (CODAApiDbg.lib CodeView field list of CSalHw: ~CSalHw, Create, Release, SetCaps, Create2DVoice, Create3DVoice, ...;
++// CODAApi.lib SalOpenAL.obj ??_7CSalHw@@6B@ holds __purecall in slots 1-9). The signatures are those of the landed CSalOpenAL overrides
++// (FABLE_RETAIL_CSALOPENAL_CREATE_VOICE, SalOpenAL.obj spellings). CSalPlatform calls them through m_pHw (+0x1D4): Release slot 2
++// (0x00C3E633 `call [eax+8]`), Create2DVoice / Create3DVoice slots 4 / 5 (0x00C3EC10 / 0x00C3EC20 `jmp [eax+10h]` / `jmp [eax+14h]`).
++// Slots 6-11 are not declared. Define FABLE_RETAIL_CSALOPENAL_CREATE_VOICE with it (CSalOpenAL, whose g_OpenAL is declared below, must
++// override the five, or it is abstract).
++ virtual int Create(const struct _CRESOURCEDESC*, const struct CPLATFORMDESC*)=0;
++ virtual void Release()=0;
++ virtual void SetCaps()=0;
++ virtual class CSalVoice* Create2DVoice()=0;
++ virtual class CSalVoice* Create3DVoice()=0;
++#endif
+ };
+ // Layout: SDK CSalOpenAL members; native resolver and global object prove +e8/+f0.
+ // This retail library version has one extra pointer before those SDK slots.
+--- a/rebuild/include/engine/CSalPlatform.h
++++ b/rebuild/include/engine/CSalPlatform.h
+@@ -16,7 +16,57 @@
+ #ifdef FABLE_RETAIL_CSALCONTEXT_VOICES
+ class CCodaSource;class CSalVoice;
+ #endif
++#ifdef FABLE_RETAIL_CSALCONTEXT_VTABLE
++class CCodaSource;class CSalVoice;class CSalBuffer;
++#endif
++#ifdef FABLE_RETAIL_CSALCONTEXT_ALLOCATE
++// Retail opt-in (CX1_CODASALVTHDR_1 for CX1_CODAALLOC_1; default off, declarations only): the SDK 2.10 voice type of CSalContext::AllocateVoice
++// (CODAApiDbg.lib CodeView enum SAL_VOICETYPE: HW2DVOICE 0, HW3DVOICE 1, SW2DVOICE 2, SW3DVOICE 3).
++class CCodaSource;class CSalVoice;
++enum SAL_VOICETYPE {HW2DVOICE,HW3DVOICE,SW2DVOICE,SW3DVOICE};
++#endif
+ class CSalContext:public CCodaObjectBase {
++#ifdef FABLE_RETAIL_CSALCONTEXT_VTABLE
++// Retail opt-in (CX1_CODASALVTHDR_1 for CX1_CODASALVT_1; default off): the CSalContext vftable of the native GameCODA fork, retail 0x012B5B80
++// (8 slots, no RTTI; stored by the constructor 0x00C4D000 and the destructor 0x00C3E2A0). Names, access letters and inline/out-of-line
++// form from GameCODA SDK 2.10 CODAApi.lib (SalContext.obj / SalPlatform.obj symbols and COMDAT selections; CODAApiDbg.lib CodeView order):
++//   slot 0 ??_GCSalContext@@UAEPAXI@Z 0x00C3E380 around ??1CSalContext@@UAE@XZ 0x00C3E2A0 (pick-any in the SDK: inline, body Release());
++//   slot 1 ?ReleaseBufferStream@CSalContext@@UAEXPAVCSalBuffer@@@Z 0x00C3E320 (pick-any, empty, `ret 4`);
++//   slot 2 ?AllocateHw2DStreamVoice@CSalContext@@UAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z 0x00C3E330: NOT in SDK 2.10 (fork slot; made-up
++//     name, EXTRA_RULES "CSalContext slot 2 name"): a tail call `jmp 0x00C4D440` (= SDK ?AllocateHw2DVoice@CSalContext@@QAEH... 110
++//     bytes), called only from the remote-streaming branch of CCodaSource::AllocateVoice 0x00C43B30;
++//   slot 3 ?Release@CSalContext@@MAEXXZ 0x00C4D1F0 (nodup: out of line);
++//   slots 4-7 ?CreateHw2DVoice / CreateHw3DVoice / CreateSw2DVoice / CreateSw3DVoice@CSalContext@@MAEPAVCSalVoice@@XZ 0x00C3E340..0x00C3E370
++//     (pick-any, `xor eax,eax ; ret`);
++//   ??0CSalContext@@IAE@XZ 0x00C4D000 (nodup: out of line).
++// SDK 2.10 has 7 slots (no slot 2); the fork's slot 2 sits between ReleaseBufferStream and Release.
++public:
++ virtual ~CSalContext(){Release();}
++ virtual void ReleaseBufferStream(CSalBuffer*){}
++ virtual int AllocateHw2DStreamVoice(const CCodaSource* pSource,CSalVoice** ppVoice){return AllocateHw2DVoice(pSource,ppVoice);}
++ int AllocateHw2DVoice(const CCodaSource* pSource,CSalVoice** ppVoice);
++#ifdef FABLE_RETAIL_CSALCONTEXT_ALLOCATE
++ // FABLE_RETAIL_CSALCONTEXT_ALLOCATE (with this block): the other three public allocators and the private worker, SDK 2.10 CODAApi.lib
++ // SalContext.obj ?AllocateHw3DVoice / ?AllocateSw2DVoice / ?AllocateSw3DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z (retail
++ // 0x00C4D4B0 / 0x00C4D520 / 0x00C4D5F0) and ?AllocateVoice@CSalContext@@AAEHPBVCCodaSource@@AAVCCodaObjectList@@AAH2W4SAL_VOICETYPE@@PAPAVCSalVoice@@@Z
++ // (0x00C4D240). AllocateSw3DVoice is already declared by FABLE_RETAIL_PASS22_CCODA3D_CREATE.
++ int AllocateHw3DVoice(const CCodaSource* pSource,CSalVoice** ppVoice);
++ int AllocateSw2DVoice(const CCodaSource* pSource,CSalVoice** ppVoice);
++#ifndef FABLE_RETAIL_PASS22_CCODA3D_CREATE
++ int AllocateSw3DVoice(const CCodaSource* pSource,CSalVoice** ppVoice);
++#endif
++private:
++ int AllocateVoice(const CCodaSource* pSource,CCodaObjectList& voices,int& nPreallocated,int& nVoices,SAL_VOICETYPE type,CSalVoice** ppVoice);
++#endif
++protected:
++ CSalContext();
++ virtual void Release();
++ virtual CSalVoice* CreateHw2DVoice(){return 0;}
++ virtual CSalVoice* CreateHw3DVoice(){return 0;}
++ virtual CSalVoice* CreateSw2DVoice(){return 0;}
++ virtual CSalVoice* CreateSw3DVoice(){return 0;}
++private:
++#endif
+ #ifdef FABLE_RETAIL_CSALCONTEXT_VOICES
+ // Retail opt-in (CX1_CODAVOICE_1): SDK 2.10 ?ReleaseVoice@CSalContext@@QAEXPAVCSalVoice@@@Z (SalContext.obj; native fork 0x00C4D070).
+ public: void ReleaseVoice(CSalVoice* pVoice);
+@@ -45,6 +95,23 @@
+ // Layout: original complete SDK472-byte platform; native timerStart400 exactly.
+ class CSalPlatform:public CSalContext {
+ public:
++#ifdef FABLE_RETAIL_CSALCONTEXT_VTABLE
++// Retail opt-in (CX1_CODASALVTHDR_1, with the CSalContext block above): the CSalPlatform vftable of the native fork, retail 0x012B5BC0 (8 slots,
++// no RTTI; stored by the constructor 0x00C3E520 and the destructor 0x00C3F380): slot 0 ??_GCSalPlatform@@UAEPAXI@Z 0x00C3F360 around
++// ??1CSalPlatform@@UAE@XZ 0x00C3F380 (no out-of-line COMDAT in CODAApi.lib: the SDK inlines it into its pick-any ??_G; the native ??_G
++// calls it), slots 1-2 inherited (0x00C3E320 / 0x00C3E330), slot 3 ?Release@CSalPlatform@@UAEXXZ 0x00C3E580, slots 4-7
++// ?CreateHw2DVoice / CreateHw3DVoice / CreateSw2DVoice / CreateSw3DVoice@CSalPlatform@@MAEPAVCSalVoice@@XZ 0x00C3EC10 / 0x00C3EC20 /
++// 0x00C3F970 / 0x00C3EBB0 (all nodup in SalPlatform.obj: out of line). ??0CSalPlatform@@QAE@XZ 0x00C3E520 (nodup).
++ CSalPlatform();
++ virtual ~CSalPlatform(){Release();}
++ virtual void Release();
++protected:
++ virtual CSalVoice* CreateHw2DVoice();
++ virtual CSalVoice* CreateHw3DVoice();
++ virtual CSalVoice* CreateSw2DVoice();
++ virtual CSalVoice* CreateSw3DVoice();
++public:
++#endif
+ #ifdef FABLE_RETAIL_CSALCONTEXT_VOICES
+  // Retail opt-in (CX1_CODAVOICE_1): SDK 2.10 ?DecPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z (SalPlatform.obj; 0x00C3EB00).
+  void DecPlayingVoices(const CSalVoice* pVoice);
