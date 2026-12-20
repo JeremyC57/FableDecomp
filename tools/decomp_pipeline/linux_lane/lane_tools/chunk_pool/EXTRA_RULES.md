@@ -1483,3 +1483,10 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   LEFT lines; the name CODAVOICE_1 retires) and drops 0x00C3C930 Release + its binder 0x00C4D1F0; CX1_CODALISTCD_1 takes 0x00C3C930 and the
   0x00C4D1F0 retype, and 0x00C3D7D0 (binds ??0CNodePool@@QAE@XZ, the exact old self of 0x00C3C8A0) becomes a binder-only retype there, not
   LEFT. Order: CODALIST, CODALISTCD, CODASALVT, CODAALLOC, CODASNP, CODAREL.
+- **Neighbour order against a landed caller's ~_Rb_tree binding (advisor, LF15 note on 0x004AE200).** When neighbour order and a landed
+  caller's binding disagree on which byte-identical body is ~map and which ~_Rb_tree, the pair is held, not decided by lean. The producer
+  checks (i) both neighbour witnesses (the twin follows the tree ctor, the container dtor follows the container ctor); (ii) which kit landed the
+  caller's spelling and on what basis (no PDB set holds a ~_Rb_tree name, so it is never proven); (iii) a probe compiling the caller against the
+  STLport header without a declaration-only opt-in, reading which dtor symbol the object references. Order stands when both witnesses hold and
+  the probe does not contradict them; the caller is then retyped in the same kit (exact-spelling-binder rule) with a NAME_FIXES line. If the
+  probe sides with the caller, it comes back to main. Where order and binding agree (0x007ADB50), the pair builds with its caller.
