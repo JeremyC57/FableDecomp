@@ -31641,3 +31641,4 @@ address	symbol	status	leaf_given
 00c13600	??_GCPooledResource@@QAEPAXI@Z	RELOCATION_MATCH	??_GCPooledResource@@QAEPAXI@Z
 00c36b70	??_GCRegionSnapshot@@QAEPAXI@Z	RELOCATION_MATCH	??_GCRegionSnapshot@@QAEPAXI@Z
 00c48750	??_GCPKDecompressedStream@@QAEPAXI@Z	RELOCATION_MATCH	??_GCPKDecompressedStream@@QAEPAXI@Z
+00ca85e0	??1CBaseOutputPin@@UAE@XZ	RELOCATION_MATCH	??1CBaseOutputPin@@UAE@XZ

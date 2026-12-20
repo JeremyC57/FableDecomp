@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00ca85e0	standin	->	agree_descriptive	1	??1CBaseOutputPin@@UAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

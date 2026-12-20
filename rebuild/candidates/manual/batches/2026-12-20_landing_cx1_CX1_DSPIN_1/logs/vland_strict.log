@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00ca85e0   RELOCATION_MATCH PASS   ~CBaseOutputPin
+
+WINS: 1
+  00ca85e0 RELOCATION_MATCH _global::??1CBaseOutputPin@@UAE@XZ
