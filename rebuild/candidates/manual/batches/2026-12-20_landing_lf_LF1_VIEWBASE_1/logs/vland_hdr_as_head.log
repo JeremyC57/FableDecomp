@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00640000   RELOCATION_MATCH PASS   GetWorld
+00640010   RELOCATION_MATCH PASS   PeekWorld
+00640020   RELOCATION_MATCH PASS   PeekDisplayEngine
+00640030   RELOCATION_MATCH PASS   GetDisplayEngine
+0069e8f0   RELOCATION_MATCH PASS   GetCamera
+
+WINS: 5
+  00640000 RELOCATION_MATCH CViewBase::?GetWorld@CViewBase@NDisplayView@@IAEAAVCWorld@@XZ
+  00640010 RELOCATION_MATCH CViewBase::?PeekWorld@CViewBase@NDisplayView@@IBEABVCWorld@@XZ
+  00640020 RELOCATION_MATCH CViewBase::?PeekDisplayEngine@CViewBase@NDisplayView@@IBEABVCDisplayEngine@@XZ
+  00640030 RELOCATION_MATCH CViewBase::?GetDisplayEngine@CViewBase@NDisplayView@@IAEAAVCDisplayEngine@@XZ
+  0069e8f0 RELOCATION_MATCH NDisplayView::CView3DThirdPerson::?GetCamera@CView3DThirdPerson@NDisplayView@@UAE?AVCCamera@@ABVCInterpolationInfo@@@Z

@@ -21221,10 +21221,10 @@ address	name	length	bytes
 0083be20	CThingSwitch::OnCreate	11	e81bccffff84c00f95c0c3
 0083d6f0	CThingPhysicalSwitch::OnCreate	11	e84bb3ffff84c00f95c0c3
 00945610	CAIStateGroup_SitForMeal::IsStateGroupStillValid	11	e89bffffff84c00f95c0c3
-00640000	CViewBase::GetDisplayEngine	9	a1a0863b018b4024c3
-00640010	CViewBase::GetDisplayEngine	9	a1a0863b018b4024c3
-00640020	CViewBase::GetDisplayEngine	9	a1a0863b018b4028c3
-00640030	CViewBase::GetDisplayEngine	9	a1a0863b018b4028c3
+00640000	NDisplayView::CViewBase::GetWorld	9	a1a0863b018b4024c3
+00640010	NDisplayView::CViewBase::PeekWorld	9	a1a0863b018b4024c3
+00640020	NDisplayView::CViewBase::PeekDisplayEngine	9	a1a0863b018b4028c3
+00640030	NDisplayView::CViewBase::GetDisplayEngine	9	a1a0863b018b4028c3
 00686da0	CTCBase::GetPWorldSeed	9	a11c8a3b018b402cc3
 00b806c0	CEngineSimulationBase::GetMaximumIterations	9	a1686e43018b4020c3
 005df610	CAnimComponentTransitionInTime::Alloc	31	6a0ce803f4610083c40485c0740ec7400401000000c70070562501c333c0c3

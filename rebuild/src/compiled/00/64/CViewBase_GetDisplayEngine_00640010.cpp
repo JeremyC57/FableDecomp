@@ -1,30 +1,29 @@
-// CViewBase::GetDisplayEngine() -- returns the dword at +0x24 of the object the global @ 0x013B86A0 points to
-// Naming wave 18: the global stand-in g_object_013b86a0 (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
-//   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00640010, oracle length 9 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov eax,[0x13b86a0] ; mov eax,[eax+0x24] ; ret
-// Static-style getter: reads the global object pointer at 0x013B86A0 and returns its dword member
-// at +0x24; `this` is not used (`ret` with no arguments). Names are descriptive beyond the
-// manifest label. One of 6 bodies of this shape.
-class CMainGameComponent {
+// NDisplayView::CViewBase::PeekWorld() -- the protected view accessor: returns the main game component's PeekWorld (CMainGameComponent::PMainGameComponent 0x013B86A0).
+// Leaf: ?PeekWorld@CViewBase@NDisplayView@@IBEABVCWorld@@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00640010, 9 bytes: `mov eax,[0x13b86a0] ; mov eax,[eax+24h] ; ret` (`this` unused).
+// Name evidence: Ego_r.pdb 0x006793b0 + FableWin.pdb 0x0220F000 (debug\view_manager.obj) ?PeekWorld@CViewBase@NDisplayView@@IBEABVCWorld@@XZ; the four
+//   protected CViewBase accessors sit in the same order (GetWorld, PeekWorld, PeekDisplayEngine, GetDisplayEngine) in both PDBs and in retail
+//   0x00640000..0x00640030. Was the stand-in `GetDisplayEngine` (a made-up CViewBase view).
+// Class: no shared NDisplayView::CViewBase header yet; local view with the PDB access (protected) and signatures. The body is the
+//   shared CMainGameComponent inline accessor (FableWin ?PeekWorld@CMainGameComponent, inline in retail).
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_WORLD
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_GETWORLD
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_DISPLAYENGINE
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_PEEKDISPLAYENGINE
+#include "engine/CMainGameComponent.h"
+
+namespace NDisplayView {
+class CViewBase {
 protected:
-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
-public:
-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
-private: public:
-    unsigned char _pad[0x24];
-    void* m_field;                         // +0x24
+    CWorld& GetWorld();
+    const CWorld& PeekWorld() const;
+    const CDisplayEngine& PeekDisplayEngine() const;
+    CDisplayEngine& GetDisplayEngine();
 };
+}
 
-
-struct CViewBase {
-    void* GetDisplayEngine();
-};
-
-void* CViewBase::GetDisplayEngine()
+const CWorld& NDisplayView::CViewBase::PeekWorld() const
 {
-    return CMainGameComponent::Get()->m_field;
+    return CMainGameComponent::Get()->PeekWorld();
 }

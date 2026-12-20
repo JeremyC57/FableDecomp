@@ -7518,7 +7518,6 @@ __imp__accept@12	01440524	008f8ea0
 ??_7CPhysicalPrimitiveMesh@NHitLocations@@6B@	0125b9b0	0067f790
 ??_7CPhysicalPrimitiveSphere@NHitLocations@@6B@	0125b9fc	0067fdb0
 ??_7CPhysicalPrimitiveCylinder@NHitLocations@@6B@	0125ba4c	0067fdd0
-?GetDisplayEngine@CViewBase@@QAEPAXXZ	00640010	0069e8f0
 ??$GetSubDef@VCReplaceableMeshDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCReplaceableMeshDef@@@@@Z	007a6ca0	007a6740
 ??$GetSubDef@VCMultiStaticMeshDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCMultiStaticMeshDef@@@@@Z	007e1400	007e1570
 ?OnDeactivate@CModeOutOfActionBase@NCreatureMode@@UAEXXZ	008d8f30	008d9060
@@ -46132,3 +46131,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?GetDamageEffect@CThingCreatureBase@@QBEKXZ	00661ee0	00661ee0
 ?IsVulnerableToMelee@CThingGameObject@@QBE_NXZ	00838a30	00838a30
 ?FakeClosingScreenPC@CTCInventoryMap@@QAEXXZ	005fad30	00584fe3
+?PeekWorld@CViewBase@NDisplayView@@IBEABVCWorld@@XZ	00640010	00640010

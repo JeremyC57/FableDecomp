@@ -12,45 +12,46 @@
 #endif
 static int g_ok = 1;
 #define CHECK(c) do { if (!(c)) { g_ok = 0; std::printf("check failed line %d\n", __LINE__); } } while (0)
-// ---- the candidate model (copied from src/0069e8f0.cpp) ----
-// NDisplayView::CView3DThirdPerson::GetCamera(const CInterpolationInfo& info) -- vtable slot 4: the third-person view's camera is whatever the display-side camera source (slot 5) returns
-// Leaf: ?GetCamera@CView3DThirdPerson@
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0069E8F0, 29 bytes.
-// Name: FableWin.pdb ?GetCamera@CView3DThirdPerson@NDisplayView@@UAE?AVCCamera@@ABVCInterpolationInfo@@@Z; slot 4 of
-// the vtable 0x0125C7F8 (rtti-vtables.tsv).
-// Callees: CViewBase::GetDisplayEngine() @ 0x00640010 (landed: returns the main component's +0x24 object as void*),
-// that object's vtable slot 5 (`call [edx+14h]`, a CCamera by hidden pointer taking the interpolation info).
-// Shape: the CCamera result is returned straight through the caller's hidden pointer (esi, reused as
-// the callee's hidden pointer); `info` is reloaded after the call. The object behind GetDisplayEngine
-// is modelled as a descriptive camera-source interface (its class is not recovered). `ret 8`.
+// ---- the candidate model (local portable copy of src/0069e8f0.cpp; the world is modelled by the stand-in CRenderWorldStandIn, which has the same slot 5) ----
+// NDisplayView::CView3DThirdPerson::GetCamera(const CInterpolationInfo& info) -- vtable slot 4: the third-person view's camera is the
+// world's current render camera for the interpolation info (PeekWorld() @ 0x00640010, then CWorld slot 5 GetCurrentRenderCamera).
 class C3DVector { public: float X, Y, Z; C3DVector() {} C3DVector(const C3DVector&); };
 class CRightHandedSet { public: C3DVector Up, Forward; CRightHandedSet() {} CRightHandedSet(const CRightHandedSet&); };
 class CInterpolationInfo;
+class CDisplayEngine;
 class CCamera { public:
     C3DVector WorldPosition; CRightHandedSet RHSet; bool HeightLocked, ViewVecZLocked;
     unsigned char _pad26[2]; unsigned long FOVFlags; float HorizontalFOV, VerticalFOV, Zoom;
     CCamera() {} CCamera(const CCamera&);
 };
 
-struct CCameraSource {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual CCamera GetCamera(const CInterpolationInfo& info);   // slot 5
-};
-
-struct CViewBase {
-    virtual void v00();
-    void* GetDisplayEngine();                                      // 0x00640010
+class CRenderWorldStandIn {
+public:
+    virtual ~CRenderWorldStandIn();                                                       // slot 0
+    virtual void PostLoadInit();                                             // slot 1
+    virtual void LoadWorldFromFile();                                        // slot 2
+    virtual void GetThingManager();                                          // slot 3
+    virtual void PeekThingManager() const;                                   // slot 4
+    virtual CCamera GetCurrentRenderCamera(const CInterpolationInfo& info) const;   // slot 5
 };
 
 namespace NDisplayView {
 
-struct CView3DThirdPerson : CViewBase {
-    CCamera GetCamera(const CInterpolationInfo& info);
+class CViewBase {
+public:
+    virtual ~CViewBase();
+protected:
+    const CRenderWorldStandIn& PeekWorld() const;                                         // 0x00640010
+};
+
+class CView3DThirdPerson : public CViewBase {
+public:
+    virtual CCamera GetCamera(const CInterpolationInfo& info);
 };
 
 CCamera CView3DThirdPerson::GetCamera(const CInterpolationInfo& info)
 {
-    return static_cast<CCameraSource*>(GetDisplayEngine())->GetCamera(info);
+    return PeekWorld().GetCurrentRenderCamera(info);
 }
 
 } // namespace NDisplayView
@@ -62,11 +63,12 @@ CRightHandedSet::CRightHandedSet(const CRightHandedSet& o) : Up(o.Up), Forward(o
 CCamera::CCamera(const CCamera& o)
     : WorldPosition(o.WorldPosition), RHSet(o.RHSet), HeightLocked(o.HeightLocked), ViewVecZLocked(o.ViewVecZLocked),
       FOVFlags(o.FOVFlags), HorizontalFOV(o.HorizontalFOV), VerticalFOV(o.VerticalFOV), Zoom(o.Zoom) {}
-void CCameraSource::v00() {} void CCameraSource::v01() {} void CCameraSource::v02() {} void CCameraSource::v03() {} void CCameraSource::v04() {}
-CCamera CCameraSource::GetCamera(const CInterpolationInfo&) { CCamera c; c.Zoom = 0.0f; return c; }
+CRenderWorldStandIn::~CRenderWorldStandIn() {}
+void CRenderWorldStandIn::PostLoadInit() {} void CRenderWorldStandIn::LoadWorldFromFile() {} void CRenderWorldStandIn::GetThingManager() {} void CRenderWorldStandIn::PeekThingManager() const {}
+CCamera CRenderWorldStandIn::GetCurrentRenderCamera(const CInterpolationInfo&) const { CCamera c; c.Zoom = 0.0f; return c; }
 static const CInterpolationInfo* g_info = 0;
-struct STestSource : CCameraSource {
-    virtual CCamera GetCamera(const CInterpolationInfo& info)
+struct STestWorld : CRenderWorldStandIn {
+    virtual CCamera GetCurrentRenderCamera(const CInterpolationInfo& info) const
     {
         g_info = &info;
         CCamera c;
@@ -77,9 +79,9 @@ struct STestSource : CCameraSource {
         return c;
     }
 };
-static STestSource g_source;
-void CViewBase::v00() {}
-void* CViewBase::GetDisplayEngine() { return static_cast<CCameraSource*>(&g_source); }
+static STestWorld g_world;
+NDisplayView::CViewBase::~CViewBase() {}
+const CRenderWorldStandIn& NDisplayView::CViewBase::PeekWorld() const { return g_world; }
 
 static void run()
 {

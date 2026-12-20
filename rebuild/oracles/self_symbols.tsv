@@ -6631,10 +6631,10 @@ address	symbol	status	leaf_given
 0063f2c0	??$?RVCThing@@@?$CFilter_Bind2@VCThingFilter_OverlappingCircle@@VCThingFilterBase@CWorldMap@@@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??$?RVCThing@@@?$CFilter_Bind2@VCThingFilter_OverlappingCircle@@VCThingFilterBase@CWorldMap@@@@
 0063f340	?StdList_InitEmpty_0063f340@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	StdList_InitEmpty_0063f340
 0063f450	?StdList_InitEmpty_0063f450@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	StdList_InitEmpty_0063f450
-00640000	?GetDisplayEngine@CViewBase@@QAEPAXXZ	RELOCATION_MATCH	GetDisplayEngine
-00640010	?GetDisplayEngine@CViewBase@@QAEPAXXZ	RELOCATION_MATCH	GetDisplayEngine
-00640020	?GetDisplayEngine@CViewBase@@QAEPAXXZ	RELOCATION_MATCH	GetDisplayEngine
-00640030	?GetDisplayEngine@CViewBase@@QAEPAXXZ	RELOCATION_MATCH	GetDisplayEngine
+00640000	?GetWorld@CViewBase@NDisplayView@@IAEAAVCWorld@@XZ	RELOCATION_MATCH	?GetWorld@CViewBase@NDisplayView@@IAEAAVCWorld@@XZ
+00640010	?PeekWorld@CViewBase@NDisplayView@@IBEABVCWorld@@XZ	RELOCATION_MATCH	?PeekWorld@CViewBase@NDisplayView@@IBEABVCWorld@@XZ
+00640020	?PeekDisplayEngine@CViewBase@NDisplayView@@IBEABVCDisplayEngine@@XZ	RELOCATION_MATCH	?PeekDisplayEngine@CViewBase@NDisplayView@@IBEABVCDisplayEngine@@XZ
+00640030	?GetDisplayEngine@CViewBase@NDisplayView@@IAEAAVCDisplayEngine@@XZ	RELOCATION_MATCH	?GetDisplayEngine@CViewBase@NDisplayView@@IAEAAVCDisplayEngine@@XZ
 00640040	?Init@T@@QAEPAU1@XZ	MATCH	??0CBaseIntelligentPointer@
 00640050	?SetView@CDisplayViewManager@@QAEXPAUCViewBase@@@Z	RELOCATION_MATCH	SetView
 006400a0	?FreeSelf_006400a0@CClass_006400a0@@QAEXXZ	RELOCATION_MATCH	FreeSelf_006400a0

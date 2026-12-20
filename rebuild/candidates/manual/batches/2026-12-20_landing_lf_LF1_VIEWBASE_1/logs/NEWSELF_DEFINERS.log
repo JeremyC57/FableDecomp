@@ -1,0 +1,7 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 8 landed candidate objects
+orphan check: symbol cache 8 hits, 0 compiled ($S/orphan_cache)
+  ?GetDisplayEngine@CViewBase@NDisplayView@@IAEAAVCDisplayEngine@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetWorld@CViewBase@NDisplayView@@IAEAAVCWorld@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?PeekDisplayEngine@CViewBase@NDisplayView@@IBEABVCDisplayEngine@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?PeekWorld@CViewBase@NDisplayView@@IBEABVCWorld@@XZ: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,4 @@
+?GetDisplayEngine@CViewBase@NDisplayView@@IAEAAVCDisplayEngine@@XZ
+?GetWorld@CViewBase@NDisplayView@@IAEAAVCWorld@@XZ
+?PeekDisplayEngine@CViewBase@NDisplayView@@IBEABVCDisplayEngine@@XZ
+?PeekWorld@CViewBase@NDisplayView@@IBEABVCWorld@@XZ

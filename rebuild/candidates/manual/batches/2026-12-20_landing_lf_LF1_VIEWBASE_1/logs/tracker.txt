@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	00640000	split_fixable	->	agree_pdb	1	?GetWorld@CViewBase@NDisplayView@@IAEAAVCWorld@@XZ
+MOVE	00640010	agree_unverified	->	agree_pdb	1	?PeekWorld@CViewBase@NDisplayView@@IBEABVCWorld@@XZ
+MOVE	00640020	split_fixable	->	agree_pdb	1	?PeekDisplayEngine@CViewBase@NDisplayView@@IBEABVCDisplayEngine@@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

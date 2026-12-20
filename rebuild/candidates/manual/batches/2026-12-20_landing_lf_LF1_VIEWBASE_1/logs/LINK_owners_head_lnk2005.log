@@ -1,0 +1,3 @@
+00640010.obj : error LNK2005: "public: void * __thiscall CViewBase::GetDisplayEngine(void)" (?GetDisplayEngine@CViewBase@@QAEPAXXZ) already defined in 00640000.obj
+00640020.obj : error LNK2005: "public: void * __thiscall CViewBase::GetDisplayEngine(void)" (?GetDisplayEngine@CViewBase@@QAEPAXXZ) already defined in 00640000.obj
+00640030.obj : error LNK2005: "public: void * __thiscall CViewBase::GetDisplayEngine(void)" (?GetDisplayEngine@CViewBase@@QAEPAXXZ) already defined in 00640000.obj

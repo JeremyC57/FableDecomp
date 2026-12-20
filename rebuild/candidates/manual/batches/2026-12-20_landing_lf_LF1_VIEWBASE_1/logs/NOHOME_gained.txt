@@ -1,0 +1,4 @@
+00640000	?GetWorld@CMainGameComponent@@QAEAAVCWorld@@XZ	listed: unbooked, unreached
+00640010	?PeekWorld@CMainGameComponent@@QBEABVCWorld@@XZ	listed: unbooked, unreached
+00640020	?PeekDisplayEngine@CMainGameComponent@@QBEABVCDisplayEngine@@XZ	listed: unbooked, unreached
+00640030	?GetDisplayEngine@CMainGameComponent@@QAEAAVCDisplayEngine@@XZ	listed: unbooked, unreached

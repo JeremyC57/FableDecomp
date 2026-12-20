@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/69/NDisplayViewCView3DThirdPerson_GetCamera_0069e8f0_test.cpp: new local class CRenderWorldStandIn (no shared header)
+NOTE	rebuild/tests/00/69/NDisplayViewCView3DThirdPerson_GetCamera_0069e8f0_test.cpp: new local class STestWorld (no shared header)

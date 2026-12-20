@@ -1,0 +1,3 @@
+# leaf ?GetWorld@CViewBase@NDisplayView@@IAEAAVCWorld@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetWorld@CMainGameComponent@@QAEAAVCWorld@@XZ
