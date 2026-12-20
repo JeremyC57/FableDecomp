@@ -1,0 +1,5 @@
+old	new	address	note
+??1CRetailTree_erase009c1dc0@@QAE@XZ	??1?$_Rb_tree@VCDisplayModeDesc@@V1@U?$_Identity@VCDisplayModeDesc@@@std@@U?$less@VCDisplayModeDesc@@@3@V?$allocator@VCDisplayModeDesc@@@3@@std@@QAE@XZ	009c2630	the self (respell_batch)
+?Erase@CRetailTree_erase009c1dc0@@QAEXPAUnode@1@@Z	?_M_erase@?$_Rb_tree@VCDisplayModeDesc@@V1@U?$_Identity@VCDisplayModeDesc@@@std@@U?$less@VCDisplayModeDesc@@@3@V?$allocator@VCDisplayModeDesc@@@3@@std@@AAEXPAU?$_Rb_tree_node@VCDisplayModeDesc@@@2@@Z	009c2630	the call / reference to 0x009C1DC0 (respell_batch)
+??1CRetailTree_erase009c1dc0@@QAE@XZ	??1?$set@VCDisplayModeDesc@@U?$less@VCDisplayModeDesc@@@std@@V?$allocator@VCDisplayModeDesc@@@3@@std@@QAE@XZ	009c2b40	the self (respell_batch)
+?Erase@CRetailTree_erase009c1dc0@@QAEXPAUnode@1@@Z	?_M_erase@?$_Rb_tree@VCDisplayModeDesc@@V1@U?$_Identity@VCDisplayModeDesc@@@std@@U?$less@VCDisplayModeDesc@@@3@V?$allocator@VCDisplayModeDesc@@@3@@std@@AAEXPAU?$_Rb_tree_node@VCDisplayModeDesc@@@2@@Z	009c2b40	the call / reference to 0x009C1DC0 (respell_batch)
