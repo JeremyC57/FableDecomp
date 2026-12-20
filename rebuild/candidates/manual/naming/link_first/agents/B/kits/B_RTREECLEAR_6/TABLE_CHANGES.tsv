@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?Detach_00b95ee0@CTCCarryable@@QAEXI@Z	00b95ee0	00b964c0	respell_batch B_RTREECLEAR_6: every binder of this spelling is respelt (00b964c0,00b96a10)
+add	?clear@?$map@W4EEngineRenderLayer@@VCEngineSceneRenderStats@@U?$less@W4EEngineRenderLayer@@@std@@V?$allocator@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@4@@std@@QAEXXZ	00b964c0	00b964c0	respell_batch B_RTREECLEAR_6: the PDB spelling, bound by 00b964c0
+add	?clear@?$_Rb_tree@W4EEngineRenderLayer@@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@U?$_Select1st@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@3@U?$less@W4EEngineRenderLayer@@@3@V?$allocator@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@3@@std@@QAEXXZ	00b96a10	00b96a10	respell_batch B_RTREECLEAR_6: the PDB spelling, bound by 00b96a10
