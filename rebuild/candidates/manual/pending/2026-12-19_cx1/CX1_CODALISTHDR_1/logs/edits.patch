@@ -1,0 +1,59 @@
+--- a/rebuild/include/engine/CCodaObject.h	2026-12-20 12:48:12.168046301 +0000
++++ b/rebuild/include/engine/CCodaObject.h	2026-12-20 12:48:12.182273802 +0000
+@@ -26,6 +26,16 @@
+ #elif defined(FABLE_RETAIL_CCODACONTEXT_PROCESS)
+  CCodaObject* GetNext()const{return m_pNext;}
+ #endif
++#ifdef FABLE_RETAIL_CCODAOBJECT_LINKS
++ // Retail opt-in (CX1_CODALIST_1; add-only, default off): the SDK 2.10 list-link members ?Insert@CCodaObject@@QAEXPAV1@0@Z
++ // (0x00C4CED0) and ?Remove@CCodaObject@@QAEXXZ (0x00C4CEF0), byte-identical to CODAApi.lib Object.obj, and the public inline
++ // GetNext (CodeView ?GetNext@CCodaObject@@QBEPAV1@XZ) that CCodaObjectList's members read.
++ void Insert(CCodaObject* pPrev, CCodaObject* pNext);
++ void Remove();
++#if !defined(FABLE_RETAIL_CCODACONTEXT_PROCESS) && !defined(FABLE_RETAIL_CCODA3DSOURCE_COMMIT)
++ CCodaObject* GetNext()const{return m_pNext;}
++#endif
++#endif
+ #if defined(FABLE_RETAIL_CCODA3DSOURCE_COMMIT) && !defined(FABLE_RETAIL_CCODACONTEXT_PROCESS)
+  // Retail opt-in (hand3c, row 0x00C41FB0 CCoda3DSource::Commit): SDK 2.10 CodeView ?GetNext@CCodaObject@@QBEPAV1@XZ (Dbg COMDAT:
+  // return m_pNext); the same body as the PROCESS branch above.
+--- a/rebuild/include/engine/CCodaContext.h	2026-12-20 12:48:12.169549259 +0000
++++ b/rebuild/include/engine/CCodaContext.h	2026-12-20 12:48:12.182386845 +0000
+@@ -47,6 +47,23 @@
+ #ifdef FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE
+     void CreateStatic(CCodaObject*,unsigned int,unsigned int);
+ #endif
++#ifdef FABLE_RETAIL_CCODAOBJECTLIST_API
++    // Retail opt-in (CX1_CODALIST_1; add-only, default off): the SDK 2.10 CCodaObjectList members, each byte-identical to
++    // CODAApi.lib ObjectList.obj: CreateStatic 0x00C3C8C0, Release 0x00C3C930, GetFree 0x00C3C9A0, Add 0x00C3C9B0, Remove 0x00C3C9E0,
++    // AddFree 0x00C3CA00, RemoveFree 0x00C3CA30, RemoveFreeObject 0x00C3CA50 (the profiles above declare some of them already).
++#ifndef FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE
++    void CreateStatic(CCodaObject*,unsigned int,unsigned int);
++#endif
++    void Release();
++#ifndef FABLE_RETAIL_CCODACONTEXT_CREATE3D
++    CCodaObject* GetFree() const;
++    void RemoveFree();
++    void Add(CCodaObject*);
++#endif
++    void Remove(CCodaObject*);
++    void AddFree(CCodaObject*);
++    void RemoveFreeObject(CCodaObject*);
++#endif
+     int GetNumFree() const { return m_nFree; }
+ private:
+     CCodaObject* m_pObjects;                             // +0x04
+@@ -54,11 +71,11 @@
+     int m_nFree;                                         // +0x0c
+     unsigned int m_nObjects;                             // +0x10
+ };
+-#if !defined(FABLE_RETAIL_CCODACONTEXT_SETERROR) && !defined(FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS) && !defined(FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE) && !defined(FABLE_RETAIL_PASS22_CCODA3D_CREATE)
++#if !defined(FABLE_RETAIL_CCODACONTEXT_SETERROR) && !defined(FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS) && !defined(FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE) && !defined(FABLE_RETAIL_PASS22_CCODA3D_CREATE) && !defined(FABLE_RETAIL_CCODAOBJECTLIST_API)
+ class CCodaObject : public CCodaObjectBase { };
+ #endif // Original context base has no object-list links in native
+ //          // release layout: vptr only (debug adds m_DebugTest/links)
+-#if defined(FABLE_RETAIL_CCODACONTEXT_SETERROR) || defined(FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS) || (defined(FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE) || defined(FABLE_RETAIL_PASS22_CCODA3D_CREATE))
++#if defined(FABLE_RETAIL_CCODACONTEXT_SETERROR) || defined(FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS) || (defined(FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE) || defined(FABLE_RETAIL_PASS22_CCODA3D_CREATE)) || defined(FABLE_RETAIL_CCODAOBJECTLIST_API)
+ class CCodaContext : public CCodaObjectBase { public:
+ #else
+ class CCodaContext : public CCodaObject { public:
