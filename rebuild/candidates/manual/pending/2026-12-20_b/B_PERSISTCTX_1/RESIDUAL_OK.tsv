@@ -1,0 +1,2 @@
+symbol	reason
+??0CPersistContext@@QAE@PAVCStringParser@@P6AXPAVCCharString@@@Z_NPAVCDefinitionManager@@PAVCSymbolMap@@1@Z	respell_batch: the text census greps `CPersistContext::CPersistContext`, which also matches 14 other landed rows and 9 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x009BADD0
