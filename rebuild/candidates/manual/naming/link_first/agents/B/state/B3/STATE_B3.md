@@ -61,3 +61,24 @@ Re-check at HEAD 0da6dfa284: 85 rows -> 4 agree_pdb (done earlier), 29 already i
   Method that worked twice: port the binder onto shared headers; if the caller DIFFERs only in scheduling, put the callee chain bodies in the TU
   (FINDING 2/3/4) and, when both PDBs list them in one object, make an Option S unit owned by the lowest address.
   W is clean at 4294e9d769 (gate reset). INFLIGHT B3.txt holds my addresses incl. 009395f0 00939a50 00939af0.
+
+## B3c (from ~17:50Z)
+- INFLIGHT reset to held TRACKROUGH (0093cc60 0093cdb0) + current kits.
+- B_UNCONSCIOUS_1 (k12) PASS at 4294e9d769: binders 00937b10 / 00937c20 ported onto shared headers (template rows' define set + GFFilter_Bind4/3);
+  2 moves 00937420 00937690 split_fixable->agree_pdb. No Option S needed (template body visible as pick-any matched). INFLIGHT holds the 4.
+- tools/odis.sh OBJ SYM: disassemble one function of our object.
+- In progress: k13 = binder 00934920 (KidGroupTag IsRunnable) port for 00935040 + 0090e090 (+ 00934e50 binding).
+- k13 B_KIDTAGRUN_1 READY BUT HELD (R-B3-2): binder 00934920 port matches (RELOCATION_MATCH at /d2inlT107, NEQ 0, copies identical); needs
+  B_WAITMSG_2's ORIGINATED_CTOR_DECL on the tip. See k13/NOTE_REBUILD.txt, full.patch, final_00934920.cpp. INFLIGHT holds 00934920 00935040 0090e090 00934e50.
+- R-B3-2 answered (a): hold k13 until B_WAITMSG_2 has landed_as in SHIPPED.tsv; README cites same-compiland (both PDBs), 0x00934E50 // Flags line,
+  pk_all NEQ 1->0; REVIEW. Recorded in k13/NOTE_REBUILD.txt.
+- k14 B_ACQSELLER_1: binder 0091a9b0 AcquireSeller ported (RELOCATION_MATCH, NEQ 2->0, pa 39/0 vs 0091a750). Headers: CThingCreatureBase.h
+  INTERACTION_JOIN (NewCreatureInteraction / AddToCreatureInteraction decls), GFRandom.h RESULT_ARMS (two-arm result). Moves 00662550 0091a750.
+  PASS: KIT_B_ACQSELLER_1_GATES_PASS gated at 4133d56178 (stale 0), handed back REVIEW. INFLIGHT adds 0091a750 0091a9b0 00662550.
+  FINDING 5: the arm shape of an inlined helper's named result (if/else vs init+if) changes the caller's register for the result.
+- At 4133d56178: B_WAITMSG_2 not in SHIPPED.tsv (k13 still held); TRACKROUGH headers not on the tip (k10 + 0x00978250 still held).
+- Scope 3 scouting (not started): 009d1bb0 (binder 009d3a20 = fake-namespace STLport vector<pair<ulong,CSoundPair>>::_M_fill_insert with noinline
+  helper stand-ins; retail STLport spellings for _M_fill_insert / helpers are in no PDB set (PDBs are Dinkumware): needs a real STLport vector port +
+  descriptive names). 0098ccc0 (binder 0098b420 AllocateLights: local CLight/CLightVector/C4DVectorVector models with strong same-TU ctor + __copy
+  0x0098C2F0 stand-ins; needs CShaderRenderManager header port + real vector<CLightInfo>, callees 0098CF70 / 0098D360 too). Both are multi-row units.
+- B3c stopping (context). W clean at 4133d56178 (gate reset).
