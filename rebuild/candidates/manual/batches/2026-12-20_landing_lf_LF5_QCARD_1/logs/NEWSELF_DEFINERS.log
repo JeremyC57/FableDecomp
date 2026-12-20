@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 45 landed candidate objects
+orphan check: symbol cache 45 hits, 0 compiled ($S/orphan_cache)
+  ?IsVignette@CTCQuestCard@@QBE_NXZ: 9 landed objects define or reference it, 9 not cleared

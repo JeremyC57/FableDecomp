@@ -1,25 +1,23 @@
-// CTCShotDefinitionBase::CanBeHitByMeleeStrike() -- returns the byte at +0x59 of the object pointed to by +0xc
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007022E0, oracle length 7 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov eax,[ecx+0xc] ; mov al,[eax+0x59] ; ret
-// Virtual getter through one pointer member: loads the object at +0xc and returns its byte at
-// +0x59 in al. Classes and member names are descriptive (vtable-slot label for the class).
-// One of 11 bodies of this shape.
-struct CTarget {
-    unsigned char _pad[0x59];
-    unsigned char m_value;                 // +0x59
-};
+// CTCQuestCard::IsVignette() const -- the quest card's def IsVignette flag
+// Leaf: ?IsVignette@CTCQuestCard@@QBE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007022E0, thiscall: `mov eax,[ecx+0xc] ; mov al,[eax+0x59] ; ret`
+//   (PDef +0x0C, CDefPointer<const CQuestCardDef>::operator->, then CQuestCardDef::IsVignette +0x59).
+// Name evidence: Ego_r.pdb 0x00723E00 and FableWin.pdb 0x02554AA0 ?IsVignette@CTCQuestCard@@QBE_NXZ; retail symbol map tier P1 (ref);
+//   Ego_r order IsCore < IsExclusive < IsOptional < IsVignette = retail 0x00702280 / 0x007022A0 / 0x007022C0 / 0x007022E0. Seven landed
+//   callers (0x004B0F10, 0x004B1110, 0x004B1270, 0x004B1340, 0x005FF190, 0x008968C0, 0x00896A30) bind this spelling at 0x007022E0.
+//   Was the made-up `?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@UAEEXZ` view (group-1 collision with the real 0x00810F00).
+// Defines as the sibling 0x007022F0 IsRouteToAppearOnMinimap row (same TU shape, the same PDef->IsVignette read).
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCQUESTCARD
+#define FABLE_RETAIL_CTCQUESTCARD_ACCESSORS
+#define FABLE_RETAIL_CTCQUESTCARD_ISVIGNETTE
+#define FABLE_RETAIL_CDEFPOINTER_ORIGINAL_DIRECT_DEREF_PASS26
+#include "engine/CTCQuestCard.h"
 
-struct CTCShotDefinitionBase {
-    virtual void v00();
-    virtual unsigned char CanBeHitByMeleeStrike();
-    unsigned char _pad[0x8];
-    CTarget* m_target;                     // +0xc
-};
-
-unsigned char CTCShotDefinitionBase::CanBeHitByMeleeStrike()
+bool CTCQuestCard::IsVignette() const
 {
-    return m_target->m_value;
+    return PDef->IsVignette;
 }

@@ -1,0 +1,6 @@
+addr       parity           behav  name
+007022e0   WARN STANDIN_LEAF ?IsVignette@CTCQuestCard@@QBE_NXZ (catalog CTCShotDefinitionBase::CanBeHitByMeleeStrike; names another function)
+007022e0   MATCH            PASS   CanBeHitByMeleeStrike
+
+WINS: 1
+  007022e0 MATCH CTCShotDefinitionBase::?IsVignette@CTCQuestCard@@QBE_NXZ
