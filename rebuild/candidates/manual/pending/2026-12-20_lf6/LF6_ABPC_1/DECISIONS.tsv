@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+006571f0	?Draw@CDrawAbilityButtonsPC@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	pdb	Ego_r.pdb 0x006993D0 + FableWin.pdb 0x02112730; retail symbol map tier P1 (the Draw slot of NPlayerGui::CDrawAbilityButtonsPC's RTTI vftable 0x0125A7D8); retail body `jmp 0x00651B04`	C
