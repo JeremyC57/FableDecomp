@@ -22,6 +22,8 @@ of the same account. **The repo is the channel.** Everything in this file is how
 > then ships each new kit through A's normal gates, which re-gate it against retail at A's HEAD; a census refresh after each batch confirms no
 > grade dropped and DIFFER stays 1. COORDINATION_CLAIMS.tsv and COORDINATION_LOG.md merge with `merge=union` (`.gitattributes`). Full brief:
 > `agents/B/README.md`.
+> When B has finished its list correctly (every address landed or explained, every kit landed, the census refresh clean), it may ask
+> for more in the coordination log (owner, 2026-12-20); A assigns the next list there.
 
 Owner order (2026-11-19): "save their authoring work for the second account. so we can do naming queue work on this account while the other account does
 authoring". Only the owner merges into `main`.
