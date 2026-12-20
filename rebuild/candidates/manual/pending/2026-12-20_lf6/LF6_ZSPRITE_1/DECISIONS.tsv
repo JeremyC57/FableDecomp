@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+00baa780	?UpdateRepeatedZSprite@CEnginePrimitiveManagerRepeatedZSprites@@QAEXABVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z	pdb	Ego_r.pdb + FableWin.pdb ?UpdateRepeatedZSprite@CEnginePrimitiveManagerRepeatedZSprites@@QAEXABVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z, defined by the landed row 0x00BAA780 (LF3_RENDER_2)	C

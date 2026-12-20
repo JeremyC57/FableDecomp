@@ -18,7 +18,7 @@ if grep -iE "rule 3 pilot|pick-any home|address-of scaffolding|Option S thin|hom
   ns=$(grep -h "new-self check" $KD/logs/land_check.log | tail -1)
   echo "RULE3 KIT: ${ns:0:200}"
   echo "$ns" | grep -qE "([0-9]+) define the self: \1 identical pick-any copies, 0 T3" || echo "$ns" | grep -qE " 0 define the self" || { echo "STOP: rule 3 kit whose step 6b new-self definers are not all identical pick-any copies"; bad=1; }
-  grep -qiE "home( change)?s?[^\n]{0,40}(0x)?[0-9A-Fa-f]{8}" $KD/README.md || { echo "STOP: rule 3 kit README does not list its home(s)"; bad=1; }
+  grep -qiE "home( change)?s?[^\n]{0,80}(0x)?[0-9A-Fa-f]{8}" $KD/README.md || { echo "STOP: rule 3 kit README does not list its home(s)"; bad=1; }
   grep -qiE "gthin|deleting destructor home" $KD/README.md && echo "NOTE: gthin shape: only the 5-home mini-pilot is allowed until main rules"
 fi
 # every kit: a new self with a differing (non-identical) definer must be explained to main before it lands

@@ -1,0 +1,3 @@
+old	new	address	note
+?IsShowingTargetingStatus@CUserProfileManager_Retail@@QAE_NXZ	?GetShowTargetingStatus@CUserProfileManager@@QBE_NXZ	00548740	the self (respell_batch)
+?GetNumAssignedReceivedAbilities@CTCInventoryAbilities_Retail@@QBEJXZ	?GetNumAssignedReceivedAbilities@CTCInventoryAbilities@@QBEJXZ	005ee146	the self (respell_batch)

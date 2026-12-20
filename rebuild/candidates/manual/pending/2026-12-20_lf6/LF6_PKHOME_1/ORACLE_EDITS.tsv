@@ -1,0 +1,2 @@
+address	field	old	new
+00548740	name	IsCameraResetting	CUserProfileManager::GetShowTargetingStatus

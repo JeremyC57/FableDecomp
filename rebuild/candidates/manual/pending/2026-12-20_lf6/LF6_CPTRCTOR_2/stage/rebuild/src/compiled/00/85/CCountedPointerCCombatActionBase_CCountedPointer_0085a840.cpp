@@ -1,0 +1,13 @@
+// CCountedPointer<CCombatActionBase>::CCountedPointer(CCombatActionBase* data) -- adopt data: a fresh count block (count 1, the per-type deleter, the object) when data is set
+// Leaf: ??0?$CCountedPointer@VCCombatActionBase@@@@QAE@PAVCCombatActionBase@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0085A840, oracle length 78 bytes, thiscall `ret 4`.
+// Retail bytes:  mov eax,[esp+4] ; test eax,eax ; push esi ; mov esi,ecx ; mov [esi],eax ; je Z ; push 0Ch ; call operator new ; add esp,4 ; test eax,eax ; je N ; mov ecx,[esi] ; mov dword ptr [eax],1 ; mov dword ptr [eax+4],offset DeleteData ; mov [eax+8],ecx ; mov [esi+4],eax ; mov eax,esi ; pop esi ; ret 4 ; N: xor eax,eax ; mov [esi+4],eax ; mov eax,esi ; pop esi ; ret 4 ; Z: mov dword ptr [esi+4],0 ; mov eax,esi ; pop esi ; ret 4
+// Name (LF6 link-first, 2026-12-19): FableWin.pdb 0x0282C940 (one PDB set) ??0?$CCountedPointer@VCCombatActionBase@@@@QAE@PAVCCombatActionBase@@@Z; the retail callers bind 0x0085A840 under it
+//   (link probe wrong binding: they bound the pick-any copy in 0x00857430). Was a local {object, count block} stand-in constructor.
+// Form: the in-class (T*) constructor of the shared engine/CCountedPointer.h, explicitly instantiated (pick-any like every other instance of the
+//   template), as the LF2_CPTRCTOR_1 rows. FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY leaves the stored deleter DeleteData (0x0085A5A0, a landed
+//   row under its PDB spelling) an external; T is only declared.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+#include "engine/CCountedPointer.h"
+class CCombatActionBase;
+template CCountedPointer<CCombatActionBase>::CCountedPointer(CCombatActionBase* data);

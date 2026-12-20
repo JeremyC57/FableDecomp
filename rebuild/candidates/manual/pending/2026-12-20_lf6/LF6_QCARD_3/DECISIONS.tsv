@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+00702280	?IsCore@CTCQuestCard@@QBE_NXZ	pdb	Ego_r.pdb 0x00723DA0 + FableWin.pdb 0x025546A0 ?IsCore@CTCQuestCard@@QBE_NXZ; Ego_r order IsCore / IsExclusive / IsOptional / IsVignette = retail 0x00702280 / 0x007022A0 / 0x007022C0 / 0x007022E0; eight landed rows call the spelling at this address	C

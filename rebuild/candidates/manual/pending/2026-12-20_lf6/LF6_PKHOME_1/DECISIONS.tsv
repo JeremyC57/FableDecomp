@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+00548740	?GetShowTargetingStatus@CUserProfileManager@@QBE_NXZ	pdb	FableWin.pdb ?GetShowTargetingStatus@CUserProfileManager@@QBE_NXZ (one PDB set); the retail caller 0x0064BFBA binds it at this address	C
+005ee146	?GetNumAssignedReceivedAbilities@CTCInventoryAbilities@@QBEJXZ	pdb	Ego_r.pdb + FableWin.pdb ?GetNumAssignedReceivedAbilities@CTCInventoryAbilities@@QBEJXZ; the retail callers bind it at this address	C

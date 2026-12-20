@@ -1,0 +1,117 @@
+diff --git a/rebuild/src/compiled/00/54/CUserProfileManager_IsShowingTargetingStatus_00548740.cpp b/rebuild/src/compiled/00/54/CUserProfileManager_IsShowingTargetingStatus_00548740.cpp
+index 703bd7738e..3c788e7fad 100644
+--- a/rebuild/src/compiled/00/54/CUserProfileManager_IsShowingTargetingStatus_00548740.cpp
++++ b/rebuild/src/compiled/00/54/CUserProfileManager_IsShowingTargetingStatus_00548740.cpp
+@@ -1,26 +1,19 @@
+-// CUserProfileManager::IsShowingTargetingStatus()
++// CUserProfileManager::GetShowTargetingStatus() const -- the show-targeting-status option, from the new profile values when they are in use
++// Leaf: ?GetShowTargetingStatus@CUserProfileManager@@QBE_NXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00548740, oracle length 18 bytes.
+-// Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
+-//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
+-//
+ // Retail bytes:  mov al,[ecx+0Ch] ; test al,al ; je C ; mov al,[ecx+134h] ; ret ; C: mov al,[ecx+6Ch] ; ret
+-// Same template as the landed profile getters (0x0054A530 etc.): UseNewProfileValues (+0x0C) picks
+-// the pending new-profile copy, else the current value. PDB +0x74 ShowTargetingStatus is +0x6C in
+-// retail (two 4-byte-smaller vectors before it); its NewProfile twin sits at retail +0x134. The
+-// manifest leaf `IsCameraResetting` is the propagated label this family carries.
+-struct CUserProfileManager_Retail {
+-    unsigned char _pad_0x00[0x0C];
+-    bool          UseNewProfileValues;              // +0x0C (PDB)
+-    unsigned char _pad_0x0D[0x6C - 0x0D];
+-    bool          ShowTargetingStatus;              // +0x6C (PDB +0x74)
+-    unsigned char _pad_0x6D[0x134 - 0x6D];
+-    bool          ShowTargetingStatusNewProfile;    // +0x134
+-    bool IsShowingTargetingStatus();
+-};
+-
+-bool CUserProfileManager_Retail::IsShowingTargetingStatus()
+-{
+-    if (this->UseNewProfileValues)
+-        return this->ShowTargetingStatusNewProfile;
+-    return this->ShowTargetingStatus;
+-}
+\ No newline at end of file
++// engine/CUserProfileManager.h (FABLE_RETAIL_CUSERPROFILEMANAGER_ORIGINAL_TARGETING_QUERY + _TARGETINGSTATUS): UseNewProfileValues
++//   +0x0C, ShowTargetingStatus +0x6C, ShowTargetingStatusNewProfile +0x134.
++// Name (LF6 link-first, 2026-12-20): ?GetShowTargetingStatus@CUserProfileManager@@QBE_NXZ (FableWin.pdb, one PDB set), the spelling the retail caller
++//   0x0064BFBA binds at 0x00548740; was the made-up CUserProfileManager_Retail::IsShowingTargetingStatus on a local view.
++// Form (owner rule 3, RULE 3 CONFIRMED, form (a)): the in-class body of engine/CUserProfileManager.h, emitted here as a pick-any COMDAT by the
++//   address-taking scaffolding helper (the r16 / 0x008C3510 form, as the sibling 0x00548690). 0x0064BFBA emits the same copy (comdat_cmp IDENTICAL).
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_ORIGINAL_TARGETING_QUERY
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_TARGETINGSTATUS
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "engine/CUserProfileManager.h"
++namespace {   // Fidelity: scaffolding, not retail (emits the inline member's pick-any COMDAT, as its caller's copy; never called; r16's form)
++typedef bool (CUserProfileManager::*GetShowTargetingStatusPtr)() const;
++GetShowTargetingStatusPtr AddressOfGetShowTargetingStatus() { return &CUserProfileManager::GetShowTargetingStatus; }
++}
+diff --git a/rebuild/src/compiled/00/5e/CTCInventoryAbilities_GetNumAssignedReceivedAbilities_005ee146.cpp b/rebuild/src/compiled/00/5e/CTCInventoryAbilities_GetNumAssignedReceivedAbilities_005ee146.cpp
+index 4000c69e84..22449d9771 100644
+--- a/rebuild/src/compiled/00/5e/CTCInventoryAbilities_GetNumAssignedReceivedAbilities_005ee146.cpp
++++ b/rebuild/src/compiled/00/5e/CTCInventoryAbilities_GetNumAssignedReceivedAbilities_005ee146.cpp
+@@ -1,36 +1,34 @@
+-// CTCInventoryAbilities::GetNumAssignedReceivedAbilities() const -- how many entries of the received-ability order are set (non-zero)
++// CTCInventoryAbilities::GetNumAssignedReceivedAbilities() const -- the number of received-ability slots that hold an ability (not HERO_ABILITY_NULL)
++// Leaf: ?GetNumAssignedReceivedAbilities@CTCInventoryAbilities@@QBEJXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005EE146, 61 bytes, frame-pointer size TU (as its neighbours 0x005F6BD6 / 0x005F64DD).
++// Name: Ego_r.pdb + FableWin.pdb ?GetNumAssignedReceivedAbilities@CTCInventoryAbilities@@QBEJXZ (engine/CTCInventoryAbilities.h, AVAILABILITY
++//   opt-in); the retail callers bind it at 0x005EE146. Was the made-up CTCInventoryAbilities_Retail view (ReceivedAbilityOrder +0x154).
++// Form (owner rule 3, RULE 3 CONFIRMED, form (a)): SetAbilityAsAvailable 0x005F6BD6 defines the same member inline (retail expands it there) and
++//   emits a pick-any copy of it, so this row is the inline member's pick-any COMDAT, emitted by the address-taking scaffolding helper below
++//   (the r16 / 0x008C3510 form); the 0x005F6BD6 copy is comdat_cmp IDENTICAL.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYABILITIES
++#define FABLE_RETAIL_CTCINVENTORYABILITIES_AVAILABILITY
++#include "fable_string.h"
++#include "engine/CTCInventoryAbilities.h"
++#pragma optimize("y", off)
+ #pragma optimize("s", on)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005EE146, length 61 bytes.
+-// Callers: 0x00652D14.
+-// Layout: engine/CTCInventoryAbilities.h is the Ego_r.pdb layout (16-byte vectors). In the shipped class the
+-//         base is 0x14 bytes narrower and every vector is 12 bytes: SpellToAssign +0x134, ExperienceSpentOnAbilities
+-//         +0x148, ReceivedAbilityOrder +0x154, Abilities +0x160, AbilityButtons +0x16C, ... ReceivedExpressionOrder
+-//         +0x1BC (all confirmed by the sibling bodies in this chunk), so a local view names the member.
+-// Pragma: optimize("s", on) -- size TU (unaligned loop head, `first` re-read after the entry test).
+-// Shape: `i < size()` with an unsigned index (`sar edx,2 ; je` entry test, `jb` back edge), size() re-evaluated
+-//        per iteration, the element pointer strength-reduced.
+ 
+-struct CAbilityVector {                           // vector<EHeroAbility>
+-    long* first;                                  // +0x00
+-    long* last;                                   // +0x04
+-    long* end_of_storage;                         // +0x08
+-    unsigned long size() const { return (unsigned long)(last - first); }
+-    const long& operator[](unsigned long n) const { return first[n]; }
+-};
+-
+-struct CTCInventoryAbilities_Retail {
+-    unsigned char  _pad_0x000[0x154];
+-    CAbilityVector ReceivedAbilityOrder;          // +0x154 (PDB +0x170)
+-
+-    long GetNumAssignedReceivedAbilities() const;
+-};
+-
+-long CTCInventoryAbilities_Retail::GetNumAssignedReceivedAbilities() const
++inline long CTCInventoryAbilities::GetNumAssignedReceivedAbilities() const
+ {
+     long assigned = 0;
+     for (unsigned long i = 0; i < ReceivedAbilityOrder.size(); ++i) {
+-        if (ReceivedAbilityOrder[i] != 0)
++        if (ReceivedAbilityOrder[i] != HERO_ABILITY_NULL)
+             ++assigned;
+     }
+     return assigned;
+-}
+\ No newline at end of file
++}
++namespace {   // Fidelity: scaffolding, not retail (emits the inline member's pick-any COMDAT, as its caller's copy; never called; r16's form)
++typedef long (CTCInventoryAbilities::*GetNumAssignedReceivedAbilitiesPtr)() const;
++GetNumAssignedReceivedAbilitiesPtr AddressOfGetNumAssignedReceivedAbilities() { return &CTCInventoryAbilities::GetNumAssignedReceivedAbilities; }
++}
