@@ -1,0 +1,8 @@
+??$fill_n@PAPBVCANavQuadTreeNode@@IPBV1@@std@@YAPAPBVCANavQuadTreeNode@@PAPBV1@IABQBV1@@Z
+??$max@I@std@@YAABIABI0@Z
+?_M_clear@?$vector@PBVCANavQuadTreeNode@@V?$allocator@PBVCANavQuadTreeNode@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@PBVCANavQuadTreeNode@@V?$allocator@PBVCANavQuadTreeNode@@@std@@@std@@IAEXPAPBVCANavQuadTreeNode@@00@Z
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?allocate@?$allocator@PBVCANavQuadTreeNode@@@std@@QAEPAPBVCANavQuadTreeNode@@I@Z
+?deallocate@?$allocator@PBVCANavQuadTreeNode@@@std@@QAEXPAPBVCANavQuadTreeNode@@I@Z
+?size@?$vector@PBVCANavQuadTreeNode@@V?$allocator@PBVCANavQuadTreeNode@@@std@@@std@@QBEIXZ

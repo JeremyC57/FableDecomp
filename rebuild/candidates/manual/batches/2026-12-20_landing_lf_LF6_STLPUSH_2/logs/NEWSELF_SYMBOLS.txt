@@ -1,0 +1,11 @@
+?_M_insert_overflow@?$vector@PAULHHttpDocumentParts@LHNetworkLib@@V?$allocator@PAULHHttpDocumentParts@LHNetworkLib@@@std@@@std@@IAEXPAPAULHHttpDocumentParts@LHNetworkLib@@ABQAU34@ABU__true_type@2@I_N@Z
+?_M_insert_overflow@?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@IAEXPAPAVCMenuEntry@NUISystem@@ABQAV34@ABU__true_type@2@I_N@Z
+?_M_insert_overflow@?$vector@PAVCNavBlockedQuadTreeNode@@V?$allocator@PAVCNavBlockedQuadTreeNode@@@std@@@std@@IAEXPAPAVCNavBlockedQuadTreeNode@@ABQAV3@ABU__true_type@2@I_N@Z
+?_M_insert_overflow@?$vector@PBVCANavQuadTreeNode@@V?$allocator@PBVCANavQuadTreeNode@@@std@@@std@@IAEXPAPBVCANavQuadTreeNode@@ABQBV3@ABU__true_type@2@I_N@Z
+?push_back@?$vector@PAULHHttpDocumentParts@LHNetworkLib@@V?$allocator@PAULHHttpDocumentParts@LHNetworkLib@@@std@@@std@@QAEXABQAULHHttpDocumentParts@LHNetworkLib@@@Z
+?push_back@?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QAEXABQAVCAnimSet@@@Z
+?push_back@?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@QAEXABQAVCMenuEntry@NUISystem@@@Z
+?push_back@?$vector@PAVCNavBlockedQuadTreeNode@@V?$allocator@PAVCNavBlockedQuadTreeNode@@@std@@@std@@QAEXABQAVCNavBlockedQuadTreeNode@@@Z
+?push_back@?$vector@PBVCANavQuadTreeNode@@V?$allocator@PBVCANavQuadTreeNode@@@std@@@std@@QAEXABQBVCANavQuadTreeNode@@@Z
+?push_back@?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@QAEXABQBVCAnimationEntry@@@Z
+?push_back@?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEXABW4ETutorialCategory@@@Z

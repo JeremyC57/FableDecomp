@@ -1,32 +1,12 @@
-// CRetailVector_dword::push_back(const long&) -- store at `last` when there is room, else InsertGrow @ 0x0066C3F0 for one element
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0066C4D0, oracle length 50 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov eax,[ecx+4] ; cmp eax,[ecx+8] ; je G ; test eax,eax ; je S ; mov edx,[esp+4] ; mov edx,[edx] ; mov [eax],edx ; S: add dword ptr [ecx+4],4 ; ret 4 ; G: push 1 ; push 1 ; lea edx,[esp+0Ch] ; push edx ; mov edx,[esp+10h] ; push edx ; push eax ; call InsertGrow ; ret 4
-// Retail vector push_back for 4-byte scalar elements {first, last, end}: with spare capacity the
-// value is placement-copied at `last` (hence the null test) and `last` advances; when full, the
-// reallocating insert @ 0x0066C3F0 is called for one element with `noTail` set, its third
-// argument the address of a 1-byte empty-tag temporary homed in the dead argument slot. `this`
-// stays in ecx for the call. One of 10 bodies of this shape.
-#include <new>
+// std::vector<CAnimSet*>::push_back(CAnimSet* const& x) -- STLport append of a pointer: copy into the spare slot, else grow through _M_insert_overflow
+// Leaf: ?push_back@?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QAEXABQAVCAnimSet@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0066C4D0, 50 bytes, `ret 4`.
+// Name (LF6 link-first, 2026-12-20): the spelling above; the retail caller 0x0066B370 binds this address under it (census; link probe
+//   wrong binding: it bound the pick-any copy in 0x0066B370). Was a CRetailVector_dword stand-in with a made-up member name.
+// Form: an explicit instantiation of the shared stlport/fable_containers.h member (route A, as the landed 0x00ADCE10), pick-any like every
+//   other instance; FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY keeps _M_insert_overflow (its own row 0x0066C3F0) a call, as retail.
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // the overflow path 0x0066C3F0 is its own row (retail calls it)
+#include "stlport/fable_containers.h"
+class CAnimSet;
 
-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
-
-struct CRetailVector_dword {
-    long* first;
-    long* last;
-    long* end;
-    void InsertGrow_0066c3f0(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x0066C3F0
-    void PushBack_dword_0066c4d0(const long& value);
-};
-
-void CRetailVector_dword::PushBack_dword_0066c4d0(const long& value)
-{
-    if (last != end) {
-        new (last) long(value);
-        ++last;
-    }
-    else
-        InsertGrow_0066c3f0(last, value, SScalarTag(), 1, true);
-}
+template void std::vector<CAnimSet*>::push_back(CAnimSet* const&);

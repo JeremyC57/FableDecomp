@@ -1,7 +1,7 @@
-// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len, bool atend) -- (vector<CUnprovenElement_0056d850*>) STLport POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, write fill_len copies of x, memmove the tail unless atend, free the old block, adopt the new one
-// Leaf: ?_M_insert_overflow@?$vector@PAVCUnprovenElement_0056d850@@V?$allocator@PAVCUnprovenElement_0056d850@@@std@@@std@@IAEX
+// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len, bool atend) -- (vector<NUISystem::CMenuEntry*>) STLport POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, write fill_len copies of x, memmove the tail unless atend, free the old block, adopt the new one
+// Leaf: ?_M_insert_overflow@?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@IAEXPAPAVCMenuEntry@NUISystem@@ABQAV34@ABU__true_type@2@I_N@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0056D850, 216 bytes (+ int3 padding), thiscall, `ret 14h` (five arguments).
-// Identity: element `CUnprovenElement_0056d850*` -- DESCRIPTIVE element type: `CUnprovenElement_0056d850*` is a placeholder for an unidentified 4-byte pointer element; evidence: its only caller is the out-of-line push_back 0x0056DCE0 (called from CQuestManager::UpdateUI_QuestMenu); the element type is not named anywhere.
+// Identity: element `NUISystem::CMenuEntry*` (LF6 link-first, 2026-12-20): the only caller is the out-of-line push_back 0x0056DCE0, which the retail caller 0x0056AD40 binds as std::vector<NUISystem::CMenuEntry*>::push_back (census; Ego_r.pdb spelling), so this is that vector's overflow (Ego_r.pdb ?_M_insert_overflow@?$vector@PAVCMenuEntry@NUISystem@@...). Was the placeholder element CUnprovenElement_0056d850.
 //   Family F005 (40 byte-identical bodies, each its own COMDAT next to the TU that first instantiated it): the manifest
 //   label "Vector_InsertN" is propagated and behavioural. STLport 4.6 `vector<_Tp>::_M_insert_overflow(pos, x,
 //   const __true_type&, fill_len, atend)` (the protected POD overload, defined in the class body) verbatim.
@@ -14,7 +14,7 @@ extern "C" void* __cdecl malloc(unsigned int size);                             
 extern "C" void __cdecl free(void* block);                                       // 0x00BFEA14
 extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size); // 0x00BFEAE6
 
-class CUnprovenElement_0056d850;
+namespace NUISystem { class CMenuEntry; }
 
 namespace std {
 
@@ -89,6 +89,6 @@ protected:
     }
 };
 
-template void vector<CUnprovenElement_0056d850* >::_M_insert_overflow(CUnprovenElement_0056d850**, CUnprovenElement_0056d850* const&, const __true_type&, unsigned int, bool);
+template void vector<NUISystem::CMenuEntry* >::_M_insert_overflow(NUISystem::CMenuEntry**, NUISystem::CMenuEntry* const&, const __true_type&, unsigned int, bool);
 
 } // namespace std

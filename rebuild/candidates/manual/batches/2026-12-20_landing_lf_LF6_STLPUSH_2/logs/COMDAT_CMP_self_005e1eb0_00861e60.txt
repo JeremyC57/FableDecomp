@@ -1,0 +1,7 @@
+selection	2	2	same
+size	50	52	DIFF
+value	0	0	same
+bytes	aedf356b08b2703bdddd35c1b7327000283c4a65	79bfb987923281c3ebadfea45f21645ff97f2314	DIFF
+relocs	1	1	DIFF
+  reloc	+2b	type 20	?_M_insert_overflow@?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@IAEXPAPBVCAnimationEntry@@ABQBV3@ABU__true_type@2@I_N@Z
+DIFFERENT

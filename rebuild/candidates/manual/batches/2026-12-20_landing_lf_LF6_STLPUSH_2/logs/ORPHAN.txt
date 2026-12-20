@@ -1,0 +1,18 @@
+orphan check: 14 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15656 live self addresses added)
+orphan check: 14 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ?InsertGrow_00411a10@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow_0056d850@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow_005e1420@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow_0066c3f0@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow_00841820@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow_00a17190@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow_00a17270@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_dword_004121d0@CRetailVector_dword@@QAEXABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_dword_0056dce0@CRetailVector_dword@@QAEXABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_dword_005e1eb0@CRetailVector_dword@@QAEXABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_dword_0066c4d0@CRetailVector_dword@@QAEXABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_dword_00841a70@CRetailVector_dword@@QAEXABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_dword_00a17400@CRetailVector_dword@@QAEXABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_dword_00a17440@CRetailVector_dword@@QAEXABJ@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,14 @@
+orphan check: 11 symbols to census (--symbols)
+orphan check: 29282 landed candidate objects
+orphan check: symbol cache 29275 hits, 7 compiled ($S/orphan_cache)
+  ?_M_insert_overflow@?$vector@PAULHHttpDocumentParts@LHNetworkLib@@V?$allocator@PAULHHttpDocumentParts@LHNetworkLib@@@std@@@std@@IAEXPAPAULHHttpDocumentParts@LHNetworkLib@@ABQAU34@ABU__true_type@2@I_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_insert_overflow@?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@IAEXPAPAVCMenuEntry@NUISystem@@ABQAV34@ABU__true_type@2@I_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_insert_overflow@?$vector@PAVCNavBlockedQuadTreeNode@@V?$allocator@PAVCNavBlockedQuadTreeNode@@@std@@@std@@IAEXPAPAVCNavBlockedQuadTreeNode@@ABQAV3@ABU__true_type@2@I_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_insert_overflow@?$vector@PBVCANavQuadTreeNode@@V?$allocator@PBVCANavQuadTreeNode@@@std@@@std@@IAEXPAPBVCANavQuadTreeNode@@ABQBV3@ABU__true_type@2@I_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?push_back@?$vector@PAULHHttpDocumentParts@LHNetworkLib@@V?$allocator@PAULHHttpDocumentParts@LHNetworkLib@@@std@@@std@@QAEXABQAULHHttpDocumentParts@LHNetworkLib@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?push_back@?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QAEXABQAVCAnimSet@@@Z: 5 landed objects define or reference it, 5 not cleared
+  ?push_back@?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@QAEXABQAVCMenuEntry@NUISystem@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?push_back@?$vector@PAVCNavBlockedQuadTreeNode@@V?$allocator@PAVCNavBlockedQuadTreeNode@@@std@@@std@@QAEXABQAVCNavBlockedQuadTreeNode@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?push_back@?$vector@PBVCANavQuadTreeNode@@V?$allocator@PBVCANavQuadTreeNode@@@std@@@std@@QAEXABQBVCANavQuadTreeNode@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?push_back@?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@QAEXABQBVCAnimationEntry@@@Z: 8 landed objects define or reference it, 8 not cleared
+  ?push_back@?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEXABW4ETutorialCategory@@@Z: 1 landed objects define or reference it, 1 not cleared

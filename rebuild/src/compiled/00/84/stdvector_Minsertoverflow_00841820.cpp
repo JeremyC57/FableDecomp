@@ -1,7 +1,7 @@
-// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len, bool atend) -- (vector<CUnprovenElement_00841820*>) STLport POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, write fill_len copies of x, memmove the tail unless atend, free the old block, adopt the new one
-// Leaf: ?_M_insert_overflow@?$vector@PAVCUnprovenElement_00841820@@V?$allocator@PAVCUnprovenElement_00841820@@@std@@@std@@IAEX
+// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len, bool atend) -- (vector<LHNetworkLib::LHHttpDocumentParts*>) STLport POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, write fill_len copies of x, memmove the tail unless atend, free the old block, adopt the new one
+// Leaf: ?_M_insert_overflow@?$vector@PAULHHttpDocumentParts@LHNetworkLib@@V?$allocator@PAULHHttpDocumentParts@LHNetworkLib@@@std@@@std@@IAEXPAPAULHHttpDocumentParts@LHNetworkLib@@ABQAU34@ABU__true_type@2@I_N@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00841820, 216 bytes (+ int3 padding), thiscall, `ret 14h` (five arguments).
-// Identity: element `CUnprovenElement_00841820*` -- DESCRIPTIVE element type: `CUnprovenElement_00841820*` is a placeholder for an unidentified 4-byte pointer element; evidence: its only caller is the push_back 0x00841A70 (from LHHttp2::ReceiveDocumentAsync); the element is not named.
+// Identity: element `LHNetworkLib::LHHttpDocumentParts*` (LF6 link-first, 2026-12-20): its only caller is the push_back 0x00841A70, which the retail caller 0x0083EFE0 (LHHttp2::ReceiveDocumentAsync) binds as std::vector<LHNetworkLib::LHHttpDocumentParts*>::push_back (census; FableWin.pdb spelling), so this is that vector's overflow. Was the placeholder element CUnprovenElement_00841820.
 //   Family F005 (40 byte-identical bodies, each its own COMDAT next to the TU that first instantiated it): the manifest
 //   label "Vector_InsertN" is propagated and behavioural. STLport 4.6 `vector<_Tp>::_M_insert_overflow(pos, x,
 //   const __true_type&, fill_len, atend)` (the protected POD overload, defined in the class body) verbatim.
@@ -14,7 +14,7 @@ extern "C" void* __cdecl malloc(unsigned int size);                             
 extern "C" void __cdecl free(void* block);                                       // 0x00BFEA14
 extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size); // 0x00BFEAE6
 
-class CUnprovenElement_00841820;
+namespace LHNetworkLib { struct LHHttpDocumentParts; }
 
 namespace std {
 
@@ -89,6 +89,6 @@ protected:
     }
 };
 
-template void vector<CUnprovenElement_00841820* >::_M_insert_overflow(CUnprovenElement_00841820**, CUnprovenElement_00841820* const&, const __true_type&, unsigned int, bool);
+template void vector<LHNetworkLib::LHHttpDocumentParts* >::_M_insert_overflow(LHNetworkLib::LHHttpDocumentParts**, LHNetworkLib::LHHttpDocumentParts* const&, const __true_type&, unsigned int, bool);
 
 } // namespace std

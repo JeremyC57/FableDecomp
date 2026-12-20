@@ -1,0 +1,6 @@
+??$fill_n@PAPAVCMenuEntry@NUISystem@@IPAV12@@std@@YAPAPAVCMenuEntry@NUISystem@@PAPAV12@IABQAV12@@Z
+?_M_clear@?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@IAEXPAPAVCMenuEntry@NUISystem@@00@Z
+?allocate@?$allocator@PAVCMenuEntry@NUISystem@@@std@@QAEPAPAVCMenuEntry@NUISystem@@I@Z
+?deallocate@?$allocator@PAVCMenuEntry@NUISystem@@@std@@QAEXPAPAVCMenuEntry@NUISystem@@I@Z
+?size@?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@QBEIXZ

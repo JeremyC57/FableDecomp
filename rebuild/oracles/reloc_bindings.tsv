@@ -32,7 +32,6 @@ __ftol2	00bfea70	00405f40
 ??0CDateAndTime@@QAE@XZ	009e9ab0	00412090
 ?BaseDtor_588240@@YIXPAX@Z	0099a300	004120c0
 ?Cleanup_5d72d0@@YIXPAX@Z	009e9390	004120c0
-?InsertGrow_00411a10@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	00411a10	004121d0
 ?InsertGrow@CRetailVector_00412970@@QAEXPAUSInputRecord_00412970@@ABU2@ABUSScalarTag@@K_N@Z	004125a0	00412970
 ??0CInitBaseClass@@QAE@XZ	0099a310	00413200
 ??_7CGame@@6B@	0122e59c	00413200
@@ -43462,16 +43461,10 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Inner_008aeac0@@YIXVCCharString@@@Z	008aeac0	008aa590
 ?Insert@CSectionSet@@QAE?AUCSectionInsertResult@@ABVCCharString@@@Z	004ac380	004b3060
 ?InsertGrow@?$CRetailVector@PAVCThing@@@@QAEXPAPAVCThing@@ABQAV2@ABUSScalarTag@@K_N@Z	00436ac0	006aee40
-?InsertGrow_0056d850@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	0056d850	0056dce0
-?InsertGrow_005e1420@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	005e1420	005e1eb0
-?InsertGrow_0066c3f0@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	0066c3f0	0066c4d0
 ?InsertGrow_0074f900@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	0074f900	0074fae0
-?InsertGrow_00841820@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	00841820	00841a70
 ?InsertGrow_00916d50@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	00916d50	00916ef0
 ?InsertGrow_009ef900@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	009ef900	009ebd90
 ?InsertGrow_00a03780@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	00a03780	00a038c0
-?InsertGrow_00a17190@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	00a17190	00a17400
-?InsertGrow_00a17270@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	00a17270	00a17440
 ?InsertGrow_00a44b40@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	00a44b40	00a44c20
 ?InsertGrow_00bf5db0@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	00bf5db0	00bf5ea0
 ?InsertGrow_00bf5ee0@CRetailVector_SRecord28@@QAEXPAUSRecord28@@ABU2@ABUSScalarTag@@K_N@Z	00bf5ee0	00bf5fe0
@@ -46272,3 +46265,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ?TransferIn@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@VCCharString@@J@std@@@Z	006d41f0	006d4180
 ?TransferIn@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	0074cda0	0074cda0
 ?TransferOut@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	0074cdd0	0074cdd0
+?_M_insert_overflow@?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@IAEXPAPAVCMenuEntry@NUISystem@@ABQAV34@ABU__true_type@2@I_N@Z	0056d850	0056d850
+?_M_insert_overflow@?$vector@PAULHHttpDocumentParts@LHNetworkLib@@V?$allocator@PAULHHttpDocumentParts@LHNetworkLib@@@std@@@std@@IAEXPAPAULHHttpDocumentParts@LHNetworkLib@@ABQAU34@ABU__true_type@2@I_N@Z	00841820	00841820
