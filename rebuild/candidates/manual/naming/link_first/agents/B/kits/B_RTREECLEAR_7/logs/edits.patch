@@ -1,0 +1,114 @@
+diff --git a/rebuild/src/compiled/00/ad/CTCCarryable_OnKill_00ad5e90.cpp b/rebuild/src/compiled/00/ad/CTCCarryable_OnKill_00ad5e90.cpp
+index d178c60b23..459581cb12 100644
+--- a/rebuild/src/compiled/00/ad/CTCCarryable_OnKill_00ad5e90.cpp
++++ b/rebuild/src/compiled/00/ad/CTCCarryable_OnKill_00ad5e90.cpp
+@@ -1,37 +1,16 @@
+-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
+-// Leaf: OnKill
+-// __fastcall, void, modeled as __fastcall(this in ecx).
+-//
+-// Retail idiom:
+-//   esi = this
+-//   if (this->m4 != 0) {
+-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
+-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
+-//       this->m0->f4 = 0;
+-//       this->m0->fc = this->m0;
+-//       this->m4 = 0;
+-//   }
++// std::map<unsigned long, QuadricOptimiserInternals::CContractionReference>::clear() -- STLport 4.6 map.h clear(): _M_t.clear() inline (when the tree holds nodes, _M_erase 0x00AD5240 on the root,
++//   then the header's left / parent / right reset and the count zeroed)
++// Leaf: ?clear@?$map@KVCContractionReference@QuadricOptimiserInternals@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@4@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AD5E90, 51-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
++// Identity (B1b, B_RTREECLEAR_7, ruling R-B1-4): the tree type is the proven callee's: 0x00AD5240 is STLport _M_erase of map<unsigned long, QuadricOptimiserInternals::CContractionReference> (COptimisedVertex::PairContractions, Ego_r.pdb; see that
++//   row). Retail holds two byte-identical clear bodies over that callee, 0x00AD5E90 and 0x00AD6560 (no identical-code folding): the container's
++//   clear (STLport's inline forwarder to _M_t.clear(), emitted out of line with the tree's body) and the tree's own _Rb_tree::clear.
++// Order (R-B1-4): nothing orders the pair (no binding, $MAP OPEN, no PDB set holds STLport clears, no constructor adjacency); pair order is a best guess from the one bound clear pair (0x009AACE0 map::clear < 0x009EF320 _Rb_tree::clear); bytes identical; correct if a binding appears:
++//   lower = map::clear, higher = _Rb_tree::clear. Best-guess name (descriptive_names.tsv line).
++// Was the stand-in free function CTCCarryable_OnKill over a local model (group-1 collision, 38 bodies on B_LIST).
++#define FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION
++#define FABLE_RETAIL_STLP_MAP
++#include "engine/QuadricOptimiserTypes.h"
+ 
+-struct CTCCarryableNode {
+-    void*        f0;   /* +0x0 */
+-    unsigned int f4;   /* +0x4 */
+-    void*        f8;   /* +0x8 */
+-    void*        fc;   /* +0xc */
+-};
++template void std::map<unsigned long, QuadricOptimiserInternals::CContractionReference>::clear();
+ 
+-class CTCCarryable { public:
+-    CTCCarryableNode* m0;   /* +0x0 */
+-    unsigned int      ParentThing;   /* +0x4 */
+-    void Detach_00ad5240(unsigned int a);   /* masked __fastcall callee */
+-};
+-
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->ParentThing != 0) {
+-        self->Detach_00ad5240(self->m0->f4);
+-        self->m0->f8 = self->m0;
+-        self->m0->f4 = 0;
+-        self->m0->fc = self->m0;
+-        self->ParentThing = 0;
+-    }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/ad/CTCCarryable_OnKill_00ad6560.cpp b/rebuild/src/compiled/00/ad/CTCCarryable_OnKill_00ad6560.cpp
+index d178c60b23..e73bbb1784 100644
+--- a/rebuild/src/compiled/00/ad/CTCCarryable_OnKill_00ad6560.cpp
++++ b/rebuild/src/compiled/00/ad/CTCCarryable_OnKill_00ad6560.cpp
+@@ -1,37 +1,16 @@
+-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
+-// Leaf: OnKill
+-// __fastcall, void, modeled as __fastcall(this in ecx).
+-//
+-// Retail idiom:
+-//   esi = this
+-//   if (this->m4 != 0) {
+-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
+-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
+-//       this->m0->f4 = 0;
+-//       this->m0->fc = this->m0;
+-//       this->m4 = 0;
+-//   }
++// std::_Rb_tree<...>::clear() of the map<unsigned long, QuadricOptimiserInternals::CContractionReference> tree -- STLport 4.6 _tree.h clear(): when the tree holds nodes, _M_erase 0x00AD5240 on
++//   the root, then the header's left / parent / right reset and the count zeroed
++// Leaf: ?clear@?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AD6560, 51-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
++// Identity (B1b, B_RTREECLEAR_7, ruling R-B1-4): the tree type is the proven callee's: 0x00AD5240 is STLport _M_erase of map<unsigned long, QuadricOptimiserInternals::CContractionReference> (COptimisedVertex::PairContractions, Ego_r.pdb; see that
++//   row). Retail holds two byte-identical clear bodies over that callee, 0x00AD5E90 and 0x00AD6560 (no identical-code folding): the container's
++//   clear (STLport's inline forwarder to _M_t.clear(), emitted out of line with the tree's body) and the tree's own _Rb_tree::clear.
++// Order (R-B1-4): nothing orders the pair (no binding, $MAP OPEN, no PDB set holds STLport clears, no constructor adjacency); pair order is a best guess from the one bound clear pair (0x009AACE0 map::clear < 0x009EF320 _Rb_tree::clear); bytes identical; correct if a binding appears:
++//   lower = map::clear, higher = _Rb_tree::clear. Best-guess name (descriptive_names.tsv line).
++// Was the stand-in free function CTCCarryable_OnKill over a local model (group-1 collision, 38 bodies on B_LIST).
++#define FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION
++#define FABLE_RETAIL_STLP_MAP
++#include "engine/QuadricOptimiserTypes.h"
+ 
+-struct CTCCarryableNode {
+-    void*        f0;   /* +0x0 */
+-    unsigned int f4;   /* +0x4 */
+-    void*        f8;   /* +0x8 */
+-    void*        fc;   /* +0xc */
+-};
++template void std::_Rb_tree<unsigned long, std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>, std::_Select1st<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference> >, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference> > >::clear();
+ 
+-class CTCCarryable { public:
+-    CTCCarryableNode* m0;   /* +0x0 */
+-    unsigned int      ParentThing;   /* +0x4 */
+-    void Detach_00ad5240(unsigned int a);   /* masked __fastcall callee */
+-};
+-
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->ParentThing != 0) {
+-        self->Detach_00ad5240(self->m0->f4);
+-        self->m0->f8 = self->m0;
+-        self->m0->f4 = 0;
+-        self->m0->fc = self->m0;
+-        self->ParentThing = 0;
+-    }
+-}
+\ No newline at end of file
