@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0075d2b0   WARN SHARED_HEADER_AVAILABLE CTCCameraPointScriptedSpline (engine/CTCCameraPointScriptedSpline.h)
+0075d2b0   RELOCATION_MATCH PASS   HasMessage
+
+WINS: 1
+  0075d2b0 RELOCATION_MATCH CTCCameraPointScriptedSpline::?HasMessage@CTCCameraPointScriptedSpline@@QAE_NABVCCharString@@@Z
