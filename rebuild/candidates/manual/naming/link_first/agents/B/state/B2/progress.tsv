@@ -1,0 +1,38 @@
+addr	status	kit_or_reason
+00925920	done	B_ANONNS_1
+00961ab0	done	B_ANONNS_1
+00961b90	done	B_ANONNS_1
+00ac1ee0	done	B_WATERBUF_1
+00a63200	done	B_WATERBUF_1
+0099b510	done	B_WATERBUF_1
+0098eff0	dropped	not group 3 at HEAD
+009fe440	done	B_FRAMEDATA_1
+009cbb90	done	B_PICKHOME_1
+009cc6f0	done	B_PICKHOME_1
+009c3330	done	B_PICKHOME_1
+009c6020	done	B_PICKHOME_1
+00a02c00	done	B_PICKHOME_1
+00993c10	done	B_PICKHOME_1
+00b98a50	done	B_PICKHOME_1
+009fdbe0	done	B_FRAMEDATA_2
+00bf6130	done	B_LANDTREE_1
+00bf6160	done	B_LANDTREE_1
+00bf7370	done	B_LANDTREE_1
+0093e760	done	B_LOOKAT_1
+009e3800	held	R-B2-1 addend (ADDEND_HOLDS.tsv)
+00a9b030	held	same-TU IPA binder models
+00a9b0c0	held	same-TU IPA binder models
+00939a50	skip	needs CThingObject headers
+00941be0	skip	needs CThingObject headers
+00b99d90	skip	big ctor, strong copy owner unknown
+00bc34d0	skip	big ctor, strong copy owner unknown
+00aa7590	skip	protected ctor abstract class, strong copy same-TU 00aa8830
+00a059e0	held	same-TU IPA: binder 0x00A07900 needs the callee body in view (declaration only DIFFER 117v115)
+00ac0e50	defer	binder 0x00AC1160 needs wrappers in view (IPA, DIFFER 325v263 without); needs a port onto the retail C3DMeshFileMaterialChunk branch with noinline-inline wrappers + pick-any homes
+00ac0ee0	defer	same as 00ac0e50
+009fc5c0	defer	virtual-dtor respell makes the TU emit the CResourceList vtable/??_G; local base model has the wrong slot order (v00 slot 0); copies in 0x009FC700 / 0x009FC690 are strong; needs a CResourceList family port (3 rows)
+00929e60	defer	self is a raw-offset stand-in (DestVal_A8_E); the CCreatureAction_ReloadMissileWeapon family (0x00718790, 0x00718710, ...) is modelled by offsets; needs a class port
+0095d4c0	defer	self correct (FableWin IAE vector); binder 0x0095D590 has a same-TU stand-in body (IPA) with a CThingVector model
+00aa8490	defer	self on a CChunkedFileSuperChunk_Retail local model (raw arrays, placeholder virtuals); virtual dtor respell pulls vtable copies; needs class port onto engine/CChunkedFileSuperChunk.h
+009c6d60	parked	R-B2-2: B_DESTROYAUX_1 hand kit after A lands B_PICKHOME_1 (src in k13)
+009f33e0	done	B_SURFLOCK_1
