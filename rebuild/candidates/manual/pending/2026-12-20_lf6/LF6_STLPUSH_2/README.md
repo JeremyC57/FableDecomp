@@ -25,6 +25,13 @@ LF6 link-first hand kit (group 2, wrong bindings). Built with `respell_batch.py 
 
 **Left.** 0 lines (LEFT.tsv).
 
+**Outside copy (pre-existing, listed by 6b; read by main).** The landed row 0x00861E60 emits a differing pick-any copy of
+`?push_back@?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@QAEXABQBVCAnimationEntry@@@Z` from its local
+STLport model: 52 bytes against the home 0x005E1EB0's 50, differing only in how the finish pointer is bumped (`add eax,4; mov [ecx+4],eax`
+against retail's `add dword ptr [ecx+4],4`), with the same overflow call to 0x005E1420. It is unreferenced and outside the kit's include
+closure, and before this kit it was the only definer of that spelling, so the link gets no worse (EXTRA_RULES, differing pre-existing
+definer extension). Follow-up: port 0x00861E60 off its local model, as LF6_CPPLAYER_1 did for 0x00636E90.
+
 ## Landing
 - Queue subject: `land: Seven STLport vector push_back rows become explicit instantiations of the shared header, and four of their overflow rows lose their placeholder element types, 11 rows, 12 tracker moves (LF6 kit LF6_STLPUSH_2)`
 - Body: `Link-first group 2: seven vector push_back rows were CRetailVector_dword stand-ins, so their retail callers bound pick-any copies. They are now explicit instantiations of the shared STLport header under their FableWin.pdb spellings, and four overflow rows they call lose their placeholder element types. Built at 151bb00e6d: 12 moves expected (split_fixable -> agree_pdb, split_unknown -> agree_descriptive, split_unknown -> agree_std).`
