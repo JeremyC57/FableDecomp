@@ -1,6 +1,6 @@
 // NScript::CQ_RansomVictimScript::CVictim::Main() -- the ransom victim: under parent scripted control, mark him, spawn the parent's CheckVictimHit watch on him and, until he is rescued, answer the hero's talk with the help line; then (the thanks cut-scene when the ransommer died) follow the hero with a health bar and, frame by frame: note leaving the cave, answer talks (cave thanks / waiting-for-way-cleared bandits or creatures / random nagging), run to the hero when hit by others, ally with the hero on a hero hit, say the on-hit lines near the hero, wait while enemies are near and resume following when they are gone, and stop under parent control for the thanks cut-scene
 // Grade: RELOCATION_MATCH -- actual COFF operands checked against their native targets.
-// Inline-budget: predicate/spawn nested depth0; actual timer constructor/destructor remain calls under guarded auto_inline(off); no extra flags.
+// Inline-budget: predicate/spawn nested depth0; actual timer constructor/destructor remain calls (no auto_inline bracket, below); no extra flags.
 // Leaf: ?Main@CVictim@CQ_RansomVictimScript@NScript@@EAEXXZ
 // Retail: 0x00DE6C20, 5511 bytes, thiscall.
 // Identity (proven, two sources): the Ego_r.pdb / FableWin.pdb name sets hold ?Main@CVictim@CQ_RansomVictimScript@NScript@@EAEXXZ
@@ -57,14 +57,11 @@ template <> FABLE_FORCEINLINE CSpawnedFunc1<NScript::CQ_RansomVictimScript,CScri
 #pragma inline_depth()
 #endif
 template <> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();   // 0x006E7AB0
-#ifdef _MSC_VER
-#pragma auto_inline(off)
-#endif
+// No auto_inline(off) bracket here (LF15_RANSOMGCOPY_1): with one, this unit's ??_G?$CSpawnedFunc1<CQ_RansomVictimScript,CScriptThing> copy
+//   called an out-of-line implicit ~CSpawnedFunc1 (30 bytes, no retail home); without it the copy expands that dtor and is
+//   identical to its home 0x00DE8340 (40 bytes), and Main's bytes and the two CTimer calls are unchanged.
 CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) {}
 CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
-#ifdef _MSC_VER
-#pragma auto_inline(on)
-#endif
 FABLE_FORCEINLINE CTimer& CTimer::operator=(long time) { pDSTGame->SetTimer(TimerIndex, time); return *this; }
 FABLE_FORCEINLINE long CTimer::GetTime() const { return pDSTGame->GetTimer(TimerIndex); }
 

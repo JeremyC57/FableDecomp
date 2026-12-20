@@ -1,0 +1,2 @@
+HEAD	00de6c20 (strong) v 0x00CD4450 (pickany): ??0CTimer@@QAE@XZ
+HEAD	00de6c20 (strong) v 0x00CD4470 (pickany): ??1CTimer@@QAE@XZ

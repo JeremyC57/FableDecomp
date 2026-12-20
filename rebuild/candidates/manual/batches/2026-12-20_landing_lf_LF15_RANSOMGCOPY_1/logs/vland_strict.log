@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00de6c20   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00de6c20 RELOCATION_MATCH NScript::CQ_RansomVictimScript::CVictim::?Main@CVictim@CQ_RansomVictimScript@NScript@@EAEXXZ

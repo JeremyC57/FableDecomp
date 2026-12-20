@@ -1,0 +1,1 @@
+00de6c20	??_G?$CSpawnedFunc1@VCQ_RansomVictimScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	booked addr EQ (00de8340, reached)

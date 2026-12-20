@@ -1,0 +1,11 @@
+??0?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+??0?$CSpawnedFunc1@VCQ_RansomVictimScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_RansomVictimScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z
+??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+??0CPredicateBase@NScript@@QAE@XZ
+??0CRGBColour@@QAE@EEEE@Z
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+??1CPredicateBase@NScript@@UAE@XZ
+??1CScriptGameResourceObjectBase@@UAE@XZ
+??4CTimer@@QAEAAV0@J@Z
+??_G?$CSpawnedFunc1@VCQ_RansomVictimScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+?GetTime@CTimer@@QBEJXZ
