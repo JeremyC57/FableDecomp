@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+00cb8d30	?DeleteData@?$CCountedPointer@VCEntityScriptBindingBase@@@@SIXPAX@Z	pdb	?DeleteData@?$CCountedPointer@VCEntityScriptBindingBase@@@@SIXPAX@Z, the landed row 0x00CB8D30's self (explicit instantiation of the shared header; Ego_r.pdb DeleteData name form); its only binder is 0x00CB8230 (census)	C

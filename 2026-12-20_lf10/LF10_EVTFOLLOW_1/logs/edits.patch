@@ -1,0 +1,60 @@
+diff --git a/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_OnItemAdded_005be028.cpp b/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_OnItemAdded_005be028.cpp
+index f46f863ad5..76ffb0a627 100644
+--- a/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_OnItemAdded_005be028.cpp
++++ b/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_OnItemAdded_005be028.cpp
+@@ -59,20 +59,15 @@ class CThing { public:
+     }
+ };
+ 
+-namespace NEntityEvents {
+-class __declspec(novtable) CEventBase { public:
+-    virtual void v00();
+-    long WorldFrame;                                 // +0x04
+-    CEventBase() : WorldFrame(0) {}
+-};
+-}
+-namespace NEntityEvents {
+-struct CEventReceivedItemInInventory : NEntityEvents::CEventBase {  // vtable 0x01253C8C
+-    long ItemDefIndex;                               // +0x08
+-    CEventReceivedItemInInventory(long itemDefIndex) : ItemDefIndex(itemDefIndex) {}
+-    virtual void v00();
+-};
+-}
++// The event (kit LF10_EVTFOLLOW_1): the shared class model on the canonical NEntityEvents::CEventBase with its inline empty destructor (was
++//   a local __declspec(novtable) model with a placeholder virtual, whose vtable copy differed from retail's 0x01253C8C).
++#define FABLE_RETAIL_CEVENTCREATURECHARGING_INLINE_DTOR
++#include "engine/NEntityEvents_CEventCreatureCharging.h"
++// Fidelity: row device, not retail (kit LF2_CHARGING_1 precedent): the canonical header's region ends with optimize("", on), so the
++//   size-mode unit restates its pragma before the class header (VC7.1 compiles the implicit deleting destructor under the state at the
++//   class definition; retail 0x005C0754 is the size form) and for the leaf below.
++#pragma optimize("s", on)
++#include "engine/NEntityEvents_CEventReceivedItemInInventory.h"
+ class CTCEntityEvents { public:                             // interface type 0x42
+     void AddEvent(NEntityEvents::CEventBase* event);                // 0x008113C0
+ };
+diff --git a/rebuild/src/compiled/00/87/CCreatureActionInterruptableMidAttackAutoTurn_FrameUpdate_0087cb10.cpp b/rebuild/src/compiled/00/87/CCreatureActionInterruptableMidAttackAutoTurn_FrameUpdate_0087cb10.cpp
+index ed7c8b625c..057d260443 100644
+--- a/rebuild/src/compiled/00/87/CCreatureActionInterruptableMidAttackAutoTurn_FrameUpdate_0087cb10.cpp
++++ b/rebuild/src/compiled/00/87/CCreatureActionInterruptableMidAttackAutoTurn_FrameUpdate_0087cb10.cpp
+@@ -14,18 +14,9 @@
+ // Shape: the 0x68 component's def is a by-value CDefPointer temporary inside an `&&` (its destruction flag is the frame
+ //   word zeroed on entry); the flourish flag is a bool initialised false at the top and set in the hit arm.
+ #include "fable_compiler.h"
+-namespace NEntityEvents {
+-class CEventBase { public:
+-    virtual void v00();
+-    long Data;                                               // +4
+-    CEventBase() : Data(0) { }
+-};
+-}
+-namespace NEntityEvents {
+-class CEventAttackedWithFlourishWithoutHittingAnything : public CEventBase { public:   // RTTI (vtable 0x01277874); Ego_r.pdb, 8 bytes
+-    virtual void v00();
+-};
+-}
++// The event (kit LF10_EVTFOLLOW_1): the shared class model on the canonical NEntityEvents::CEventBase with its inline empty destructor (was a
++//   local model with a placeholder virtual and a made-up member name, whose vtable copy differed from retail's 0x01277874).
++#include "engine/NEntityEvents_CEventAttackedWithFlourishWithoutHittingAnything.h"
+ class CTCEntityEvents { public:
+     void AddEvent(NEntityEvents::CEventBase* event);                        // 0x008113C0
+ };

@@ -1,0 +1,2 @@
+old	new	address	note
+?DeleteData@CEntityScriptBindingBase@@QAEXXZ	?DeleteData@?$CCountedPointer@VCEntityScriptBindingBase@@@@SIXPAX@Z	00cb8230	the call / reference to 0x00CB8D30 (respell_batch)

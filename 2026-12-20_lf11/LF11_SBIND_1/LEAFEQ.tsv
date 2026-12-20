@@ -1,0 +1,2 @@
+address	head_leaf	new_leaf	map_old	map_new
+00cb8230	?AddEntityScriptBinding@CScriptBase@@QAEXPAVCEntityScriptBindingBase@@@Z	?AddEntityScriptBinding@CScriptBase@@QAEXPAVCEntityScriptBindingBase@@@Z	?DeleteData@CEntityScriptBindingBase@@QAEXXZ	?DeleteData@?$CCountedPointer@VCEntityScriptBindingBase@@@@SIXPAX@Z
