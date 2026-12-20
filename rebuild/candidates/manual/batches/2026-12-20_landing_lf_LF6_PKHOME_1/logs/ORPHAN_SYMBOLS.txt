@@ -1,0 +1,2 @@
+?GetNumAssignedReceivedAbilities@CTCInventoryAbilities_Retail@@QBEJXZ	005ee146
+?IsShowingTargetingStatus@CUserProfileManager_Retail@@QAE_NXZ	00548740

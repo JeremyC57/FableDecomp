@@ -1,0 +1,5 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 211 landed candidate objects
+orphan check: symbol cache 211 hits, 0 compiled ($S/orphan_cache)
+  ?GetNumAssignedReceivedAbilities@CTCInventoryAbilities@@QBEJXZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetShowTargetingStatus@CUserProfileManager@@QBE_NXZ: 3 landed objects define or reference it, 3 not cleared

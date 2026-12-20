@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00548740   MATCH            PASS   GetShowTargetingStatus
+005ee146   MATCH            PASS   GetNumAssignedReceivedAbilities
+
+WINS: 2
+  00548740 MATCH CUserProfileManager::?GetShowTargetingStatus@CUserProfileManager@@QBE_NXZ
+  005ee146 MATCH CTCInventoryAbilities::?GetNumAssignedReceivedAbilities@CTCInventoryAbilities@@QBEJXZ

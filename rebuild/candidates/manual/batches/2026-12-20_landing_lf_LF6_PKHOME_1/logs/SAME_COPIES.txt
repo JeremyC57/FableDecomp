@@ -1,0 +1,2 @@
+SAME	0x00548740 new self (pickany) v 0x0064BFBA (pickany): ?GetShowTargetingStatus@CUserProfileManager@@QBE_NXZ [comdat_cmp IDENTICAL]
+SAME	0x005EE146 new self (pickany) v 0x005F6BD6 (pickany): ?GetNumAssignedReceivedAbilities@CTCInventoryAbilities@@QBEJXZ [comdat_cmp IDENTICAL]
