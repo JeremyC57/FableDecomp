@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+0093cc60	?IsRunnable@CAIStateGroup_NonVillageGuardPatrol@@UAE_NXZ	?IsRunnable@CAIStateGroup_NonVillageGuardPatrol@@UAE_NXZ	?GetPBestThingInRoughArea@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_HasTrackName@@ABVCThingCompare_Nearest@@PAPAVCThingTrackNode@@@Z	??$GetPBestThingInRoughArea@VCThingFilter_HasTrackName@@VCThingCompare_Nearest@@VCThingTrackNode@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_HasTrackName@@ABVCThingCompare_Nearest@@PAPAVCThingTrackNode@@@Z
+0093cc60	?IsRunnable@CAIStateGroup_NonVillageGuardPatrol@@UAE_NXZ	?IsRunnable@CAIStateGroup_NonVillageGuardPatrol@@UAE_NXZ	??_7CIntelligentPointerTrackNode@@6B@	??_7?$CIntelligentPointer@$$CBVCThingTrackNode@@@@6B@

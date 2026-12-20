@@ -160,3 +160,14 @@ addr	status	kit_or_reason
 00a6ee30	kit	B_MESHHELP_1
 00a6fe70	kit	B_MESHHELP_1
 00a3fcd0	kit	B_MESHHELP_1
+00a004d0	kit	B_GIFRAME_2 (k80)
+00a00750	kit	B_GIFRAME_2 (k80)
+00a00840	kit	B_GIFRAME_2 (k80)
+00a00a90	kit	B_GIFRAME_2 (k80)
+00a00b20	kit	B_GIFRAME_2 (k80)
+00a00c80	kit	B_GIFRAME_2 copy row (ported onto header + harness)
+00a00ed0	kit	B_GIFRAME_2 copy row (erase onto header)
+009fdb80	kit	B_GIFRAME_2 copy row (ctor onto header)
+00b833f0	defer	binders 0x00B83D30 (CArray DeallocateMemory local std model, global __false_type) + cloth dtors 0x00B81E60 / 0x00B84030 (local class models, _Destroy_range stand-in) need class ports (CEngineClothSimulationMeshBase.h has an out-of-line virtual dtor; retail inlines it)
+00af0d80	defer	two pointee spellings: 0x00AF0FA0 (itself split: CGuiVarTransferStruct::Add 0x00AEEF40 binds it as CGuiVarTransferBase, emitter rows 0x00AEF1F0 / 0x00AEFAA0 as CParticleSystem); bytes are pointee-independent, no proof which
+009b61f0	defer	binder 0x00A385A0 AddSymbolDirty has a same-TU IPA stand-in body spelling __true_type/QAE (3 other binders IAE __false_type): needs header noinline body

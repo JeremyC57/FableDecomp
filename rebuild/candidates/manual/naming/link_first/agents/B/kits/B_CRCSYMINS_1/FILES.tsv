@@ -1,0 +1,3 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/9b/CVectorMap_Insert_009b7a50.cpp	b82b0cad5bcc39aec521beb075b08ad5e3047cd4	24	stage/rebuild/src/compiled/00/9b/CVectorMap_Insert_009b7a50.cpp	replace	dfa58b996488f0c295f0745a60acd1daa4a1101c
+rebuild/src/compiled/00/a3/CCRCSymbolMap_AddSymbolDirty_00a385a0.cpp	4d0b9d8e9336849566ce831137ad6cb7e55aa176	34	stage/rebuild/src/compiled/00/a3/CCRCSymbolMap_AddSymbolDirty_00a385a0.cpp	replace	9ecc956c6356f4284b7bb10c9b3353db15294837

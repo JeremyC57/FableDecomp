@@ -28,3 +28,21 @@ public for such TUs (precedent: engine/CDefinitionManager.h FABLE_RETAIL_CDEFINI
 nested CInstantiatedDefInfo under public: for TUs without its layout; access does not change mangling or bytes; gate 4b proves includers
 unchanged); (b) a `friend` line in the header under an opt-in; (c) hold such rows. Recommendation: (a), one opt-in per class, used only
 by the row. Both rows held until answered; no header touched.
+
+## R-B2-4 (2026-12-20, B2h) CGraphicInfoFrame cluster: the ??_G copy depends on TU order, not on a header body
+Case: split_unknown selves 0x00A004D0 / 0x00A00750 / 0x00A00840 / 0x00A00A90 / 0x00A00B20 (STLport helpers over CGraphicInfoFrame) grade
+RELOCATION_MATCH on engine/CGraphicInfoFrame.h (STATICBLOCKS_TEXTURE_HELPERS branch), but each object that copy-constructs a frame emits
+??_GCGraphicInfoFrame@@UAEPAXI@Z. Retail 0x00A009A0 (= binder 0x00A00F50's HEAD copy, comdat_cmp-equal to retail) inlines the member
+CIVCountedPointer release; the header copy (and binder 0x00A00C80's HEAD copy: HEAD already has both variants) calls
+??1?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAE@XZ out of line. Measured (k80/src/x*.cpp): no header body fixes it.
+Default dtor, DTOR_DIRECT, DTOR_DIRECT_CLEAR (forceinline member: then ~CGraphicInfoFrame itself goes out of line), RELEASE_MEMBER +
+RELEASE_DELETES, and a binder-shaped one-level dtor all give the out-of-line call; a user-declared (forceinline) ~CGraphicInfoFrame inlines
+everything but stores the vptr (retail does not: compiler-generated dtor). What does work, with the UNCHANGED default header: any
+emitted non-inline function earlier in the TU that destroys a CGraphicInfoFrame directly (`void f(const CGraphicInfoFrame& x) {
+CGraphicInfoFrame c(x); }`); then ??_G is byte-identical to 0x00A00F50's / retail. An unused inline or static function does not work. So
+VC7.1 inlines the member dtor into the generated ??_G only when the dtor's template instantiation was queued before ??_G's; retail's
+TU (the vector<CGraphicInfoFrame> TU, _M_fill_insert's x_copy) had that. Options: (a) an "inline-order harness" in each self row,
+modelled on the landed emission harnesses (0x00458111 / 0x00A009A0: a non-retail strong function, unique name per row, e.g.
+`DestroyGraphicInfoFrameCopy_00A004D0`), stated in the row and README; (b) hold the cluster (adding header-form selves would add more
+copies of the wrong ??_G variant: a differing same-spelling copy is a link breaker, R4b); (c) also fix 0x00A00C80's HEAD copy the same
+way in the same kit. Recommendation: (a)+(c) if harnesses are acceptable for an inlining-order effect, else (b). Held; nothing staged.

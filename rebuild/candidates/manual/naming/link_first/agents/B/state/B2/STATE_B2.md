@@ -209,3 +209,29 @@ back for a descriptive line (ANSWERS.md, last section): resend as B_DEQUEAUX_2 f
 - Lesson: the build predicts agree_std for std:: spellings; MOVES.tsv overrides to agree_descriptive (ruling).
 - Waiting: PEMITTER (B_PSYSNOACTIVE_2 landed_as still '-'), CEngineSceneGrid (no ANSWERS line on 0x00B95F60).
 - B2g handing back at 19:25Z; INFLIGHT holds the 4 passed kits' addresses + aedca0/aedcd0 (PEMITTER reserve) until main collects.
+
+## B2h (from ~19:35Z)
+- INFLIGHT cleared of the 4 kits main committed (CIVCPHELP, VERTEXVEC, STDHELP_2, MESHHELP); kept 00aedca0 00aedcd0 (PEMITTER: B_PSYSNOACTIVE_2 still '-' at b5f19df312).
+- R-B2-4 (CGraphicInfoFrame ??_G depends on TU instantiation order) asked and answered (harness form, REVIEW). Measurements k80/src/x*.cpp.
+- B_GIFRAME_1 (k80): selves 00a004d0 00a00750 00a00840 00a00a90 00a00b20 + copy rows 00a00c80 (harness), 00a00ed0 (erase onto header),
+  009fdb80 (ctor onto header via new FABLE_RETAIL_CGRAPHICINFOFRAME_CTOR_DECL + harness). build 8 proven, 5 moves. Gate running (k80/gate.out).
+  k80/scan/res.tsv: rows that emit ??_GCGraphicInfoFrame (009fdb80 00a00c80 00a00f50 00a016f0). 00a016f0 has HEAD debts (2-slot vtable, pick-any ??0): listed for A.
+- Tool: tools/gh2.sh (gh.sh with OUTD= output dir + rebuild_abi.h include).
+- B_GIFRAME_1 PASS at 6fd5cdd2bb, handed back, then SENT BACK by main (0x00A00C80 kept its local model). B_GIFRAME_2 (same k80): 0x00A00C80
+  ported onto the header (explicit instantiation of the protected _M_insert_overflow + harness, RELOCATION_MATCH, all ??_G IDENTICAL),
+  DESCRIPTIVE +2 (c80, ed0 leaf spellings), MOVES +1 (c80 agree_std -> agree_descriptive, to confirm at gate step 8). Gate: k80/gate2.out.
+- GOTCHA: python `open(p,'w').write(open(p).read()...)` truncates first (lost k80/README.md once; rebuilt from the kit copy).
+- Deferred with reasons (progress.tsv): 00b833f0, 00af0d80, 009b61f0. Studied: 009E6600 family needs 009E7C70 CArray port + a header
+  opt-in in fable_containers.h _M_range_insert (random-access __copy instead of input_iterator __copy) + 009E72C0 reserve + 009E6270 + 009E77E0.
+- B_GIFRAME_2 PASS at 865693f0c3 (6 moves), handed back REVIEW. B_GIFRAME_1 superseded. Keep k80 until collected.
+- 009E6600 family probe (k81/src/r_009e73f0.cpp, temp header opt-in FABLE_XRA = random-access __copy in _M_range_insert, reverted):
+  needs no position_algorithms.h (C2373 std::distance clash with RANGE_INSERT); grades DIFFER(439v412): the header's distance()
+  is an out-of-line call taking iterator addresses, retail computes `last-first` inline. Next step: a guarded random-access
+  distance/__copy path for the forward-iterator _M_range_insert (header opt-in, gate 4b), then 009E72C0 reserve, 009E6270, 009E77E0
+  (binder 009E7AB0), 009E6600, binder port 009E7C70 (CArray<pair<CCharString,CSymbolMap::CSymbolInfo> >::DeallocateUnusedMemory,
+  header decl under FABLE_RETAIL_CARRAY_DEALLOCATEUNUSEDMEMORY; body in the row). Only 009E6270 / 009E6600 are on B_LIST.
+
+## Stop point (B2h, ~20:25Z)
+- Handed back: B_GIFRAME_2 (k80, REVIEW, PASS at 865693f0c3; replaces B_GIFRAME_1). INFLIGHT holds its 8 rows + 00a009a0 + 00aedca0/00aedcd0 (PEMITTER).
+- W clean at origin/FullDecomp. Next: the 009E6600 family above; PEMITTER once B_PSYSNOACTIVE_2 lands; remaining split_unknown rows
+  mostly need binder / class ports (see progress.tsv defer lines).

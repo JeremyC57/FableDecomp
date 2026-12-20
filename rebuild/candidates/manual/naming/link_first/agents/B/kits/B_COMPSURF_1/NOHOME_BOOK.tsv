@@ -1,0 +1,2 @@
+symbol	shape	source	note
+??_GCCompositeSurfaceInfo@@UAEPAXI@Z	addr:00beda30	B_COMPSURF_1	slot 0 of the CCompositeSurfaceInfo vftable 0x012A8154 (??_7CCompositeSurfaceInfo@@6B@) that the header-inline ctor stores (reached by the leaf of the Option S thin row 0x00BED440 and inlined in 0x00BECBA0); the scalar body grades EQ at 0x00BEDA30, the landed agree_pdb row whose self is this spelling (Ego_d + FableWin)
