@@ -1,0 +1,5 @@
+addr       parity           behav  name
+007ffd40   RELOCATION_MATCH PASS   IsPointInside
+
+WINS: 1
+  007ffd40 RELOCATION_MATCH CTCGatherPointBuilding::?IsPointInside@CTCGatherPointBuilding@@MBE_NABVC3DVector@@@Z

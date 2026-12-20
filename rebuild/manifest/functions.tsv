@@ -23737,7 +23737,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007ffc70	Activate	CTCActivationReceptorChest	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007ffcd0	Deactivate	CTCActivationReceptorChest	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007ffd30	FrameUpdate	CTCGatherPointBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-007ffd40	vfunc_28	CTCGatherPointBuilding	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+007ffd40	IsPointInside	CTCGatherPointBuilding	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007ffd50	vfunc_29	CTCGatherPointBuilding	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007ffd60	vfunc_28	CTCGatherPointRadialArea	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007ffdb0	RemoveAsUser	CTCGatherPointBase	unknown	undefined	0		0	yes	accepted									
