@@ -1,0 +1,60 @@
+[step 0] 10:14:49 +0s
+[step 0b] 10:14:57 +8s
+[step 0e] 10:14:59 +10s
+header snapshot: 0 staged sources / tests (0 new); HDR_AS_HEAD 0 rows
+[step 1] 10:14:59 +10s
+include_gate: 0 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 1 file(s)
+placeholder_gate: 1 staged files, 0 new placeholder identifiers
+[step 1e] 10:15:00 +11s
+header policy: 0 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 10:15:00 +11s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 0
+[step 2] 10:15:01 +12s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 10:15:01 +12s
+table lines 0 to apply; 0 adds already in the table
+self_symbols lines added 0 replaced (in-place rows) 0
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 992, now 992; widened or new 0
+respelt selves 0; descriptive lines left on an old spelling 0
+[step 3d] 10:15:02 +13s
+orphan check: 0 symbols lose their last address
+[step 3b] 10:15:02 +13s
+# residual binders: 0
+[step 4] 10:15:02 +13s
+regrade 0 / 0 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 10:15:03 +14s
+header includers to check 97 via 6 headers
+header equivalence: 97 includers, 0 differ (kit rows only: yes)
+[step 4w] 10:15:06 +17s
+datum witnesses: none
+[step 4p] 10:15:06 +17s
+einit proc anchors: none; einit thunks: none
+[step 5] 10:15:06 +17s
+pk_all EQ 0 NOADDR 0 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 0 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 10:15:06 +17s
+vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 10:15:06 +17s
+[step 7] 10:15:06 +17s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 10:15:06 +17s
+[step 7d] 10:15:06 +17s
+[step 7b] 10:15:06 +17s
+[step 8] 10:15:06 +17s
+moves 0 expected 0
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 10:15:15 +26s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 10:15:15 +26s
+[step end] 10:15:15 +26s
+steps (s): 0=8 0b=2 0e=0 1=1 1e=0 1b=1 2=0 3=1 3d=0 3b=0 4=1 4b=3 4w=0 4p=0 5=0 6=0 6b=0 7=0 7c=0 7d=0 7b=0 8=9 9=0 10=0 total=26
+KIT_CX1_CODAQHDR_1_GATES_PASS
