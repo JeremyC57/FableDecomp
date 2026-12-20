@@ -1325,8 +1325,8 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   still carries a made-up free-function name (0x007223B0 ?CTCHeroMorph_scalar_deleting_destructor@@...), hold the port. Its predecessor is a
   separate kit that respells that slot to the derived ??_G / ??1 names under the mis-named-??_G ruling. Never book against the made-up name.
 - **Anonymous-namespace filter types (advisor, LF10_GETEVENT_1; corrected the same day).** The 2026-11-20 rule stands: per-TU `?A0x<hash>`
-  parts are one spelling, compared with the hash stripped. A filter type declared `struct` where both PDBs record `class` is a real
-  misspelling; use `class`. The six GetEvent rows (008d48f0 / 49b0 / 4a90 / 4b50 / 4c10 / 4e30; callers 0x008D1130 / 1330 / 1440 / 17B0)
+  parts are one spelling, compared with the hash stripped. A filter type's class key comes from its PDB mangled letter (U = struct,
+  V = class), per type; a mismatch is a real misspelling. The six GetEvent rows (008d48f0 / 49b0 / 4a90 / 4b50 / 4c10 / 4e30; callers 0x008D1130 / 1330 / 1440 / 17B0)
   do not land with caller retypes: a home and its caller get different per-unit hashes, so they would define different symbols in a real
   link. They wait for the body-visible form and their own proposal.
 - **Body-visible member template (advisor, LF12_GETEVENT_2 one-kit pilot).** Where a caller's leaf matches retail only with the callee body
@@ -1401,3 +1401,7 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   and the landed buffer header's +0xC. No cast views; if the checks disagree, it comes back to main. Binders are recounted from
   current-sha census entries after FINAL_OK. Net unresolved names never rise, and LEFT (b) is only for a binder that needs a full
   CAudioObject port. The data aliases 0x0143BB5C / 0x0143BB70 stay out, and no kit adds a spelling for them.
+- **Differing-definer rule, referenced copies (advisor, LF14_FIRESPAWN_1).** Pre-existing outside copies that are referenced from their own
+  unit's .rdata (each unit's vtable copy names its own pick-any COMDAT) may stay when: they were the only definers of the spelling at HEAD;
+  the kit adds the correct home; main reads OUTSIDE_COPIES and a COMDAT_CMP first; the README names every copy; and the kit that makes them
+  identical is next in the producer's order. The linker keeps one pick-any copy either way, so the link is no worse.
