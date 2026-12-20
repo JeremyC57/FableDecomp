@@ -30,3 +30,34 @@ Re-check at HEAD 0da6dfa284: 85 rows -> 4 agree_pdb (done earlier), 29 already i
 - 009b4d80 009b5af0 009d1bb0 00a95b00 0098ccc0 00beeb80: binders with row-local models (header ports needed first).
 - alias families (big): 0099a2f0 0099a300 0099a380 0099eae0 0099ebf0 0099ec30 00a01b50 009d49b0 0099f2e0 00ab3b10 00ad3a10 00a2b970
   0090dee0 00956590 00af5090 00af5430 00ae9450 00ae94a0 00aeb060.
+
+## B3b (from ~17:00Z)
+- B_WAITMSG_2 (k8) PASS at ad98352e96: 0091a670 (agree_pdb) + 0091a5b0 (agree_pdb, table line) + binders 00968460 00968510 00947e20.
+  INFLIGHT holds 0091a670 00968460 00968510 00947e20.
+- FINDING 2 (extends B3a's finding 1): a template member defined after the class WITHOUT `inline` is visible to the TU but /O2 (/Ob1)
+  does not inline it. That reproduces retail TUs where the callee body was in a header but called out of line: the caller keeps the
+  retail registers (same-TU body) AND the emitted copies are retail's. Use FINDRECENT_OUTOFLINE-style opt-ins before inline+noinline.
+- Gate 6b: a binder newly emitting a pick-any copy of a function whose home is strong (NODUPLICATES) stops (S2_SUBDEF-4) even when
+  identical; declare it only in that binder (ORIGINATED_CTOR_DECL).
+- tools/rdis.sh ADDR LEN: retail disassembly.
+- B_HASVERTEX_1 (k9) PASS at 4294e9d769: 00ac7990 (agree_pdb) Option S owner + thin 00ac7a90. INFLIGHT holds both.
+- FINDING 3: VC7.1 uses a same-TU callee's register use only for a NON-inline (strong) body; pick-any inline+noinline bodies are not
+  trusted (B_TREEAREA's match was luck of the allocation). Where the caller relies on it and both PDBs put caller+callee in one object,
+  use an Option S unit (owner = lowest address, newly authored; thin row = #include "../src/compiled/...").
+- B_TRACKROUGH_1 (k10) HELD on R-B3-1: binder 0x0093CC60 port MATCHES (src: k10/src/full.patch incl. 2 new headers, k10/newheaders/);
+  needs main to commit the two brand-new headers first (respell_batch refuses untracked files). INFLIGHT holds 0093cc60 0093cdb0.
+- tools/rb.sh now stages untracked files into edits.patch (git add -A / diff --cached / reset).
+
+### B3b update (2026-12-20 17:43Z)
+- R-B3-1 answered: handed back header-only kit B_HDR_TRACKROUGH_1 (REVIEW:), $FABLE_KITS_OUT/B_HDR_TRACKROUGH_1. NonVillageGuardPatrol header now guarded by
+  opt-in FABLE_RETAIL_CAISTATEGROUP_NONVILLAGEGUARDPATROL (default compile was failing via CThingTrackNode.h). k10/newheaders updated; k10/NOTE_REBUILD.txt:
+  row 0x0093CC60 must add that define when B_TRACKROUGH_1 is rebuilt after A commits the headers.
+- Next: 0x00939AF0 / binder 0x009395F0 (CIsNearCampfireWithSpace BESTLEAF stand-in).
+- k11 B_CAMPFIRELEAF_1 PASS at 4294e9d769, handed back (REVIEW Option S). 2 moves.
+  FINDING 4: caller arg-copy scheduling needed same-TU bodies of the search template + filter op() + comparator op() (pick-any OK).
+- B3b stopping (context). Next for a successor: 0091a750 (binder 0091a9b0 AcquireSeller: 209-line local std::list model, full port needed);
+  00978250 (binder 00977c40 uses local CThingFilter_HasTrackName -> wait for B_HDR_TRACKROUGH_1 headers on A's tip);
+  00937420/00937690 (binders 00937b10/00937c20); 00935040 + 0090e090 (binder 00934920; 0090e090 also bound by 0090cc40).
+  Method that worked twice: port the binder onto shared headers; if the caller DIFFERs only in scheduling, put the callee chain bodies in the TU
+  (FINDING 2/3/4) and, when both PDBs list them in one object, make an Option S unit owned by the lowest address.
+  W is clean at 4294e9d769 (gate reset). INFLIGHT B3.txt holds my addresses incl. 009395f0 00939a50 00939af0.
