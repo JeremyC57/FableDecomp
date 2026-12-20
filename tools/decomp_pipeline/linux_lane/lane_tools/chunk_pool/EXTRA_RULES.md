@@ -1359,3 +1359,6 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   - New class headers only where no definition exists under any filename. Members come from the PDB layouts, and main commits them alone.
   - No row binds a CEventBase_Derived_<addr> spelling afterwards.
   - A row whose retail ??_G is not the trivial shape gets its own kit or is held, with no fitting.
+  - Scope of "every definer and binder" (advisor, LF13 on EVTGDEL_2): it means every row tied to the retail address whose last home leaves
+    (here 0x0124F2C4), not every user of the same spelling at another address. Rows binding the spelling elsewhere (eight FireCDispatcher
+    rows at 0x01231710) become a named follow-up. The binder count uses current-sha census entries only, after FINAL_OK.
