@@ -1,0 +1,6 @@
+address	new_symbol	basis	evidence	lane
+00c3c8a0	??0CCodaObjectList@@QAE@XZ	pdb	CODAApi.lib ObjectList.obj ??0CCodaObjectList@@QAE@XZ, strong COMDAT, 27 bytes, 0 non-relocation differences; vftable store ??_7CCodaObjectList@@6B@ = 0x012B586C; was ??0CNodePool@@QAE@XZ.	CODEX
+00c3caa0	??1CCodaObjectList@@UAE@XZ	pdb	CODAApi.lib ObjectList.obj ??1CCodaObjectList@@UAE@XZ, strong COMDAT, 38 bytes: the same test and Release call; retail (86 bytes) is the /EHsc build with an EH frame; grade RELOCATION_MATCH; was ??1CNodePool@@UAE@XZ.	CODEX
+01214ee0	??1CCodaObjectList@@UAE@XZ	pdb	unwind funclet of 0x00C3CAA0 (FuncInfo 0x0136F09C); thin row including the destructor's source; its object is the destructor unit, so it carries the new spelling with its parent.	CODEX
+00c3cb00	??_GCCodaObjectList@@UAEPAXI@Z	pdb	CODAApi.lib ObjectList.obj ??_GCCodaObjectList@@UAEPAXI@Z, pick-any COMDAT; the copy the destructor unit emits equals retail (30 bytes, 0 non-relocation differences); was the collision spelling ?VecDel@T@@QAEPAXI@Z.	CODEX
+00c3c930	?Release@CCodaObjectList@@QAEXXZ	pdb	CODAApi.lib ObjectList.obj ?Release@CCodaObjectList@@QAEXXZ, strong, 79 bytes, 0 non-relocation differences against retail (grade MATCH); was ?Clear@CNodePool@@QAEXXZ. Moved here from CX1_CODALIST_1 (regroup): its exact-spelling binders are the list destructor 0x00C3CAA0 and 0x00C4D1F0.	CODEX

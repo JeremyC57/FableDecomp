@@ -1,0 +1,4 @@
+address	field	old	new
+00c3c8a0	name	CNodePool::CNodePool	CCodaObjectList::CCodaObjectList
+00c3caa0	name	CNodePool::~CNodePool	CCodaObjectList::~CCodaObjectList
+00c3c930	name	CNodePool::Clear	CCodaObjectList::Release

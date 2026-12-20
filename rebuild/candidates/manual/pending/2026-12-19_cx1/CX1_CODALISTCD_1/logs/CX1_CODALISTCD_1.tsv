@@ -1,0 +1,6 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00c3c8a0	CX1	respell	X_self	self_other	??0CCodaObjectList@@QAE@XZ	00c3c8a0,00c4d000,01216060,01216068,01216073,0121607e,00c3d7d0,01214fa0,01214fa8,01214fb3,01214fbe	
+00c3caa0	CX1	respell	X_self	self_other	??1CCodaObjectList@@UAE@XZ	00c3caa0,01214ee0,00c3cb00,00c3e2a0,012150c0,012150c8,012150d3,012150de,012150e9,00c4d000,01216060,01216068,01216073,0121607e,00c3d7d0,01214fa0,01214fa8,01214fb3,01214fbe	
+01214ee0	CX1	respell	X_self	self_other	??1CCodaObjectList@@UAE@XZ	01214ee0	
+00c3cb00	CX1	respell	X_self	self_other	??_GCCodaObjectList@@UAEPAXI@Z	00c3cb00	
+00c3c930	CX1	respell	X_self	self_other	?Release@CCodaObjectList@@QAEXXZ	00c3c930,00c3caa0,01214ee0,00c3cb00,00c4d1f0	

@@ -1,0 +1,13 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c3c8a0	??0CNodePool@@QAE@XZ	??0CCodaObjectList@@QAE@XZ	??_7CNodePool@@6B@	??_7CCodaObjectList@@6B@
+00c3c930	?Clear@CNodePool@@QAEXXZ	?Release@CCodaObjectList@@QAEXXZ
+00c3caa0	??1CNodePool@@UAE@XZ	??1CCodaObjectList@@UAE@XZ	?Clear@CNodePool@@QAEXXZ	?Release@CCodaObjectList@@QAEXXZ
+00c3caa0	??1CNodePool@@UAE@XZ	??1CCodaObjectList@@UAE@XZ	??_7CNodePool@@6B@	??_7CCodaObjectList@@6B@
+00c3caa0	??1CNodePool@@UAE@XZ	??1CCodaObjectList@@UAE@XZ	__ehhandler$??1CNodePool@@UAE@XZ	__ehhandler$??1CCodaObjectList@@UAE@XZ
+00c3cb00	?VecDel@T@@QAEPAXI@Z	??_GCCodaObjectList@@UAEPAXI@Z	?Dtor_00c3caa0@T@@QAEXXZ	??1CCodaObjectList@@UAE@XZ
+00c3cb00	?VecDel@T@@QAEPAXI@Z	??_GCCodaObjectList@@UAEPAXI@Z	??_7CNodePool@@6B@	??_7CCodaObjectList@@6B@
+00c3cb00	?VecDel@T@@QAEPAXI@Z	??_GCCodaObjectList@@UAEPAXI@Z	__ehhandler$??1CNodePool@@UAE@XZ	__ehhandler$??1CCodaObjectList@@UAE@XZ
+00c3d7d0	??0SExpSpendUndo_00c3d7d0@@QAE@XZ	??0SExpSpendUndo_00c3d7d0@@QAE@XZ	??0CNodePool@@QAE@XZ	??0CCodaObjectList@@QAE@XZ
+00c3d7d0	??0SExpSpendUndo_00c3d7d0@@QAE@XZ	??0SExpSpendUndo_00c3d7d0@@QAE@XZ	??1CNodePool@@QAE@XZ	??1CCodaObjectList@@UAE@XZ
+00c3e2a0	??1CAudioPlatform@@UAE@XZ	??1CAudioPlatform@@UAE@XZ	??1CNodePool@@UAE@XZ	??1CCodaObjectList@@UAE@XZ
+00c4d000	??0CAudioPlatform@@QAE@XZ	??0CAudioPlatform@@QAE@XZ	??0CNodePool@@QAE@XZ	??0CCodaObjectList@@QAE@XZ
