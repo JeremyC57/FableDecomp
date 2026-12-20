@@ -1,0 +1,3 @@
+owner	old	new	target
+008953a0	??8CDefString@N_006aeb10@@QBE_NABVCCharString@@@Z	?EqualsCaseInsensitive@CDefString@@QBE_NABVCCharString@@@Z	006aeb10
+006aeb10	?g_emptyLiteral_0129aaf4@@3QBDB	?NullChar@CCharString@@1DB	0129aaf4
