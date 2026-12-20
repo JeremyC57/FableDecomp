@@ -1,0 +1,5 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 28133 landed candidate objects
+orphan check: symbol cache 28133 hits, 0 compiled ($S/orphan_cache)
+  ??$__uninitialized_copy@PAV?$CCountedPointer@VC3DGroup2@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DGroup2@@@@PAV1@00ABU__false_type@0@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?_M_fill_insert@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DGroup2@@@@IABV3@@Z: 1 landed objects define or reference it, 1 not cleared

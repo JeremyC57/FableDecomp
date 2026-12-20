@@ -7158,11 +7158,6 @@ _s_BlockCornerOffsets	01385818	0063aee0
 ??_7Element@N009efa50@@6B@	0129c3e4	009efa50
 ?__uninitialized_copy@N009efa50@@YIPAUElement@1@PAU21@00ABU__false_type@1@@Z	009ee0a0	009efa50
 ?__uninitialized_fill_n@N009efa50@@YIPAUElement@1@PAU21@IABU21@ABU__false_type@1@@Z	009ee100	009efa50
-??$__copy_backward@UElement@N00a97f70@@@N00a97f70@@YIPAUElement@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	00a95e10	00a97f70
-??$fill@UElement@N00a97f70@@@N00a97f70@@YIXPAUElement@0@0ABU10@@Z	00a95b00	00a97f70
-??$__uninitialized_copy@UElement@N00a97f70@@@N00a97f70@@YIPAUElement@0@PAU10@00ABU__false_type@0@@Z	00a95820	00a97f70
-??$__uninitialized_fill_n@UElement@N00a97f70@@@N00a97f70@@YIPAUElement@0@PAU10@IABU10@@Z	00a95890	00a97f70
-?_M_insert_overflow@?$vector@UElement@N00a97f70@@@N00a97f70@@QAEXPAUElement@2@ABU32@ABU__false_type@2@I_N@Z	00a97ce0	00a97f70
 ??$__copy_backward@UElement@N00ad54f0@@@N00ad54f0@@YIPAUElement@0@PAU10@00ABUrandom_access_iterator_tag@0@@Z	00ad19c0	00ad54f0
 ??$fill@UElement@N00ad54f0@@@N00ad54f0@@YIXPAUElement@0@0ABU10@@Z	00ad04a0	00ad54f0
 ??$_M_insert_overflow@U__false_type@N00ad54f0@@@?$vector@UElement@N00ad54f0@@@N00ad54f0@@QAEXPAUElement@1@ABU21@ABU__false_type@1@I_N@Z	00ad4100	00ad54f0
@@ -14438,7 +14433,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??$__copy@PAV?$CCountedPointer@VC3DClothPrimitive@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VC3DClothPrimitive@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00a96430	00a98540
 ?_M_fill_insert@?$vector@V?$CCountedPointer@VC3DClothPrimitive@@@@V?$allocator@V?$CCountedPointer@VC3DClothPrimitive@@@@@std@@@std@@QAEXPAV?$CCountedPointer@VC3DClothPrimitive@@@@IABV3@@Z	00a97e40	00a98540
 ??$__copy@PAV?$CCountedPointer@VC3DGroup2@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VC3DGroup2@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00a95c00	00a985a0
-?_M_fill_insert@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@QAEXPAV?$CCountedPointer@VC3DGroup2@@@@IABV3@@Z	00a97f70	00a985a0
 ??$__copy@PAV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00aa8f40	00aa91f0
 ??_7C3DMeshFileSmoothingGroupsChunk@@6B@	0129ec28	00abc4a0
 ??_7C3DMeshFileVerticesChunk@@6B@	0129ecf8	00abc7b0
@@ -46333,3 +46327,7 @@ __real@40c90fdb	0128f608	00b4ac10
 ?TransferBinaryIn@?$CPersistTraits@VCMusicSetEntry@@@@QAEXAAVCMemoryDataInputStream@@AAVCMusicSetEntry@@@Z	0046ba4b	0046b9b0
 ?FinishAction@CCreatureAction_StabbedToDeath@@UAEXXZ	0087e840	0087e840
 ?_M_reallocate_map@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXI_N@Z	00913a80	00913d60
+??$uninitialized_fill_n@PAV?$CCountedPointer@VC3DGroup2@@@@IV1@@std@@YIPAV?$CCountedPointer@VC3DGroup2@@@@PAV1@IABV1@@Z	00a95890	00a97f70
+??$fill@PAV?$CCountedPointer@VC3DGroup2@@@@V1@@std@@YIXPAV?$CCountedPointer@VC3DGroup2@@@@0ABV1@@Z	00a95b00	00a97f70
+??$__copy_backward@PAV?$CCountedPointer@VC3DGroup2@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VC3DGroup2@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00a95e10	00a97f70
+?_M_insert_overflow@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DGroup2@@@@ABV3@ABU__false_type@2@I_N@Z	00a97ce0	00a97f70

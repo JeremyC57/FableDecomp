@@ -1,0 +1,11 @@
+??$_Destroy@PAV?$CCountedPointer@VC3DGroup2@@@@@std@@YAXPAV?$CCountedPointer@VC3DGroup2@@@@0@Z
+??$_Destroy@V?$CCountedPointer@VC3DGroup2@@@@@std@@YAXPAV?$CCountedPointer@VC3DGroup2@@@@@Z
+??$__copy_ptrs@PAV?$CCountedPointer@VC3DGroup2@@@@PAV1@@std@@YAPAV?$CCountedPointer@VC3DGroup2@@@@PAV1@00ABU__false_type@0@@Z
+??$__destroy@PAV?$CCountedPointer@VC3DGroup2@@@@V1@@std@@YAXPAV?$CCountedPointer@VC3DGroup2@@@@00@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??1?$CCountedPointer@VC3DGroup2@@@@QAE@XZ
+??4?$CCountedPointer@VC3DGroup2@@@@QAEAAV0@ABV0@@Z
+??_G?$CCountedPointer@VC3DGroup2@@@@QAEPAXI@Z
+?ReleaseData@?$CCountedPointer@VC3DGroup2@@@@QAEXXZ
+?ShareData@?$CCountedPointer@VC3DGroup2@@@@QAEXPAVC3DGroup2@@PAVCCPPointerInfo@@@Z

@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	00a95820	split_unknown	->	agree_descriptive	1	??$__uninitialized_copy@PAV?$CCountedPointer@VC3DGroup2@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DGroup2@@@@PAV1@00ABU__false_type@0@@Z
+MOVE	00a95890	split_unknown	->	agree_std	1	??$uninitialized_fill_n@PAV?$CCountedPointer@VC3DGroup2@@@@IV1@@std@@YIPAV?$CCountedPointer@VC3DGroup2@@@@PAV1@IABV1@@Z
+MOVE	00a95b00	split_fixable	->	agree_pdb	1	??$fill@PAV?$CCountedPointer@VC3DGroup2@@@@V1@@std@@YIXPAV?$CCountedPointer@VC3DGroup2@@@@0ABV1@@Z
+MOVE	00a95e10	split_unknown	->	agree_std	1	??$__copy_backward@PAV?$CCountedPointer@VC3DGroup2@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VC3DGroup2@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	00a97ce0	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DGroup2@@@@ABV3@ABU__false_type@2@I_N@Z
+MOVE	00a97f70	split_unknown	->	agree_descriptive	1	?_M_fill_insert@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DGroup2@@@@IABV3@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

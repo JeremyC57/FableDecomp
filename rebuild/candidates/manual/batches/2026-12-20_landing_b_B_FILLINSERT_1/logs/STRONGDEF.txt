@@ -1,0 +1,4 @@
+SAME	0x00A95820 new self (pickany) v 0x00A90D60 (pickany): ??$__uninitialized_copy@PAV?$CCountedPointer@VC3DGroup2@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DGroup2@@@@PAV [comdat_cmp IDENTICAL]
+SAME	0x00A95820 new self (pickany) v 0x00A97CE0 (pickany): ??$__uninitialized_copy@PAV?$CCountedPointer@VC3DGroup2@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DGroup2@@@@PAV [comdat_cmp IDENTICAL]
+SAME	0x00A95820 new self (pickany) v 0x00A97F70 (pickany): ??$__uninitialized_copy@PAV?$CCountedPointer@VC3DGroup2@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DGroup2@@@@PAV [comdat_cmp IDENTICAL]
+SAME	0x00A97F70 new self (pickany) v 0x00A90D60 (pickany): ?_M_fill_insert@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@ [comdat_cmp IDENTICAL]

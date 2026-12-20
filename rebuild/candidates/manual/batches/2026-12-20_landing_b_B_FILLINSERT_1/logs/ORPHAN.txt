@@ -1,0 +1,11 @@
+orphan check: 7 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15626 live self addresses added)
+orphan check: 7 symbols lose their last address
+orphan check: 31077 landed candidate objects
+orphan check: symbol cache 30881 hits, 196 compiled ($S/orphan_cache)
+  ??$__copy_backward@UElement@N00a97f70@@@N00a97f70@@YIPAUElement@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@UElement@N00a97f70@@@N00a97f70@@YIPAUElement@0@PAU10@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@UElement@N00a97f70@@@N00a97f70@@YIPAUElement@0@PAU10@IABU10@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$fill@UElement@N00a97f70@@@N00a97f70@@YIXPAUElement@0@0ABU10@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@UElement@N00a97f70@@@N00a97f70@@QAEXPAUElement@2@IABU32@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@QAEXPAV?$CCountedPointer@VC3DGroup2@@@@IABV3@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@UElement@N00a97f70@@@N00a97f70@@QAEXPAUElement@2@ABU32@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared

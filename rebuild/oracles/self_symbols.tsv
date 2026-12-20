@@ -19588,7 +19588,7 @@ address	symbol	status	leaf_given
 00a94950	??$__uninitialized_fill_n@PAUSKeyRecord32@@IU1@@std@@YIPAUSKeyRecord32@@PAU1@IABU1@ABU__false_type@0@@Z	MATCH	??$__uninitialized_fill_n@
 00a95750	??$__uninitialized_copy@PAV?$CCountedPointer@VC3DClothPrimitive@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DClothPrimitive@@@@PAV1@00ABU__false_type@0@@Z	MATCH	??$__uninitialized_copy@PAV?$CCountedPointer@VC3DClothPrimitive@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DClothPrimitive@@@@PAV1@00ABU__false_type@0@@Z
 00a957c0	?UninitCopy_00a957c0@@YIPAUSElement@@PBU1@0PAU1@UCRetailAllocator@@@Z	MATCH	UninitCopy_00a957c0
-00a95820	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	MATCH	pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>
+00a95820	??$__uninitialized_copy@PAV?$CCountedPointer@VC3DGroup2@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DGroup2@@@@PAV1@00ABU__false_type@0@@Z	MATCH	??$__uninitialized_copy@PAV?$CCountedPointer@VC3DGroup2@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DGroup2@@@@PAV1@00ABU__false_type@0@@Z
 00a95970	??$uninitialized_fill_n@PAVC3DTriangle2@@IV1@@std@@YIPAVC3DTriangle2@@PAV1@IABV1@@Z	MATCH	??$uninitialized_fill_n@
 00a95a10	?UninitCopy_Record32_00a95a10@@YIPAUSRecord32@@PBU1@0PAU1@ABU__false_type@@@Z	MATCH	UninitCopy_Record32_00a95a10
 00a95a70	?CopyBackwardPtrs_Element32_00a95a70@@YIPAUSElement32@@PAU1@00ABU__false_type@@@Z	MATCH	CopyBackwardPtrs_Element32_00a95a70
@@ -19614,7 +19614,7 @@ address	symbol	status	leaf_given
 00a97ab0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VC3DClothPrimitive@@@@V?$allocator@V?$CCountedPointer@VC3DClothPrimitive@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DClothPrimitive@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@
 00a97ce0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DGroup2@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@
 00a97e10	??_GCBufferOwner_00a97e10@@QAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_CBufferOwner_00a97e10
-00a97f70	?_M_fill_insert@?$vector@UElement@N00a97f70@@@N00a97f70@@QAEXPAUElement@2@IABU32@@Z	RELOCATION_MATCH	_M_fill_insert
+00a97f70	?_M_fill_insert@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DGroup2@@@@IABV3@@Z	RELOCATION_MATCH	?_M_fill_insert@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DGroup2@@@@IABV3@@Z
 00a98100	??0CDeviceIndependent@N3DPrimitive@@QAE@XZ	RELOCATION_MATCH	??0CDeviceIndependent@
 00a98430	??_GC3DPrimitive2@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00a98450	?CDeviceIndependent_scalar_deleting_destructor@@YIPAXPAUCDeviceIndependent@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
