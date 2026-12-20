@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00416832   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00416832   RELOCATION_MATCH PASS   InitialiseText
+0042e98f   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0042e98f   WARN SHARED_HEADER_AVAILABLE CStartupDefinitionManager (engine/CStartupDefinitionManager.h)
+0042e98f   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+0042e98f   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+0042e98f   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0042e98f   WARN SHARED_HEADER_AVAILABLE CFrontEndManager (engine/CFrontEndManager.h)
+0042e98f   WARN SHARED_HEADER_AVAILABLE CNewFrontendGameComponent (engine/CNewFrontendGameComponent.h)
+0042e98f   RELOCATION_MATCH PASS   Init2
+
+WINS: 2
+  00416832 RELOCATION_MATCH CMainGameComponent::?InitialiseText@CMainGameComponent@@IAEXXZ
+  0042e98f RELOCATION_MATCH CNewFrontendGameComponent::?Init2@CNewFrontendGameComponent@@AAEXXZ

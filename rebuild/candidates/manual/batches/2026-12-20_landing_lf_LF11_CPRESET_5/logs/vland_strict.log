@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00403e40   RELOCATION_MATCH PASS   Reset
+008ab230   RELOCATION_MATCH PASS   Reset
+
+WINS: 2
+  00403e40 RELOCATION_MATCH CCountedPointer_CIPhysicsFacesSegmentBase_const::?Reset@?$CCountedPointer@VCDataBank@NGameText@@@@QAEXPAVCDataBank@NGameText@@@Z
+  008ab230 RELOCATION_MATCH CCountedPointer<CScriptGameResourceObjectScriptedThingBase>::?Reset@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXPAVCScriptGameResourceObjectScriptedThingBase@@@Z

@@ -1,0 +1,11 @@
+# leaf ?Init2@CNewFrontendGameComponent@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0C2DExtentsI@@QAE@JJ@Z
+NEQ	NEQ	0041ba30	a,b	pickany	28	25	y	y	??0?$CCountedPointer@VCGraphicDataBank@@@@QAE@ABV0@@Z
+NEQ	NEQ	004194b5	b	pickany	44	5	n	n	??1?$CCountedPointer@VCGraphicDataBank@@@@QAE@XZ
+NEQ	NEQ	00428905	a,b	pickany	28	25	y	y	??0?$CCountedPointer@VCMeshDataBank@@@@QAE@ABV0@@Z
+NEQ	NEQ	00429bf9	b	pickany	44	5	n	n	??1?$CCountedPointer@VCMeshDataBank@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCDataBank@NGameText@@@@QBEPAVCDataBank@NGameText@@XZ
+NEQ	NEQ	00403750	b	pickany	44	53	n	y	?ReleaseData@?$CCountedPointer@VCDataBank@NGameText@@@@QAEXXZ
+EQ	EQ	00403650	b	pickany	11	11	n	y	?DeleteData@?$CCountedPointer@VCDataBank@NGameText@@@@SIXPAX@Z
+NEQ	NEQ	00403e40	a,b,c	pickany	62	103	y	y	?Reset@?$CCountedPointer@VCDataBank@NGameText@@@@QAEXPAVCDataBank@NGameText@@@Z

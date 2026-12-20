@@ -17,6 +17,7 @@ class CCharString { public: CCharStringData* Data; CCharString(const char*,long)
 #define CDataBank CDataBankDonor
 #include "fable_game_text_bank.h"
 #undef CDataBank
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY        // R4b (LF11): retail calls the Reset home 0x00403E40; no differing size-TU copy
 #include "engine/CCountedPointer.h"
 namespace NGameText {
 class CDataBank {

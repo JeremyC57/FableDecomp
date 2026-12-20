@@ -1,0 +1,2 @@
+SAME	0x00403E40 new self (pickany) v 0x00402510 (pickany): ?Reset@?$CCountedPointer@VCDataBank@NGameText@@@@QAEXPAVCDataBank@NGameText@@@Z [comdat_cmp IDENTICAL]
+SAME	0x008AB230 new self (pickany) v 0x008AB960 (pickany): ?Reset@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXPAVCScriptGameResourceObjectScript [comdat_cmp IDENTICAL]

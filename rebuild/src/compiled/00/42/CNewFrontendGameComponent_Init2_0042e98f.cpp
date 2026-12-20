@@ -36,6 +36,7 @@ public:
 namespace NLocalisation {
 CCharString __fastcall GetTextBankName();                // 0x00415260
 }
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY        // R4b (LF11): retail calls the Reset home 0x00403E40; no differing size-TU copy
 #include "engine/CCountedPointer.h"
 class CGraphicDataBank;
 class CMeshDataBank;

@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00403e40	split_fixable	->	agree_pdb	1	?Reset@?$CCountedPointer@VCDataBank@NGameText@@@@QAEXPAVCDataBank@NGameText@@@Z
+MOVE	008ab230	split_fixable	->	agree_pdb	1	?Reset@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXPAVCScriptGameResourceObjectScriptedThingBase@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
