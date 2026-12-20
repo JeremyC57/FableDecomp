@@ -1227,3 +1227,11 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   fitted and that retail most likely wrote the plain call. No other includer's object may change. Before a second use, the count of Resets with
   this shape goes to main. A same-TU form with ReleaseData in size mode and Reset at speed is tried first; if both grade EQ it replaces the
   fitted text.
+- **Contested PKCTRList<CEvent> destructor (advisor, CX1_PKLIST_2).** Two addresses claim `??1?$PKCTRList@UCEvent@@@@UAE@XZ`.
+  - **0x00C15150 has the evidence.** The abstract vftable 0x012B2848 holds it: slot 4 is 0x00C15270, which calls it; slot 11 is the landed GetFirst 0x00C15220; and the ctor 0x00C15180 stores the table.
+  - **0x00C2CD90 is the weaker claim.** It landed 2026-12-08 under that spelling on the evidence of one unwind funclet (0x012139E3, in the CEventScript ctor 0x00C2CBD0). Its body is byte-identical to ~CTypedListBase.
+  - **Ruling (a): hold the CEvent instance until the libpk hierarchy pass.** No made-up derived-list name goes on 0x00C2CD90.
+  - **0x00C2CD90 is contested.** It joins the libpk hold family as the 41st destructor, gets a NAME_FIXES line leaving the spelling, and never counts as agree_pdb.
+  - **Check before the hierarchy pass.** Report which vftable 0x00C15150 and 0x00C2CD90 each store, and which ctor stores the same table. Look the spelling up in the PDB name sets and the symbol map.
+    - If 0x00C2CD90 stores a distinct table that has a ctor, the derived class is proven from evidence. The CEvent kit then lands with 0x00C2CD90, its funclet and the CEventScript ctor respelt in the same kit.
+  - **Sweep.** Every landed `??1?$PKCTRList@` row whose name rests only on a funclet (PKLIST_1/3/4/5 and the trimmed PKLIST_2) gets the same hold and contested mark, unless a vftable slot backs it.

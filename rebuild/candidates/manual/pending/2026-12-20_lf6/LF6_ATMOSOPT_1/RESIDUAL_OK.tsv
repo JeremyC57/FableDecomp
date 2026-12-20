@@ -1,0 +1,2 @@
+symbol	reason
+?Init@T@@QAEPAU1@XZ	respell_batch: the text census greps `T::Init`, which also matches 37 other landed rows and 12 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C087B0

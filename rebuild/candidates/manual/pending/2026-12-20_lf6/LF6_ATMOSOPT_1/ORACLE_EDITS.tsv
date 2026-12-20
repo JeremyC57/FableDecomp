@@ -1,0 +1,2 @@
+address	field	old	new
+00c087b0	name	NHeroInformationScreens::CBase::CBase	LHA::CInitialiseAtmosOptions::CInitialiseAtmosOptions

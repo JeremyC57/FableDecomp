@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+add	00c087b0	??0CInitialiseAtmosOptions@LHA@@QAE@XZ	one-source:fablewin-tpi-ctor	FableWin TPI 0x70B76 / 0x70B7B declares LHA::CInitialiseAtmosOptions's default constructor out of line (0x00C087B0: GameMap = 0); the landed callers 0x00A3E850 / 0x00A3E920 bind it; no public-symbol set lists it (LF6_ATMOSOPT_1)

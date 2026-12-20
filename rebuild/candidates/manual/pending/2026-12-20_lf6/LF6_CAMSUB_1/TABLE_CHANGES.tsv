@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	?Reset@CSubComponentBase@NCameraModes@@UAEXXZ	0084fbf0	0084fbf0	respell_batch LF6_CAMSUB_1: the PDB spelling, bound by 0084fbf0
+add	?GetType@CPhysicsTargetModelGoTo@NCameraModes@@UBE?AW4ESubComponentType@2@XZ	0084fd10	0084fd10	respell_batch LF6_CAMSUB_1: the PDB spelling, bound by 0084fd10

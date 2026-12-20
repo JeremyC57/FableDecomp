@@ -1,0 +1,3 @@
+address	field	old	new
+0084fd10	name	NCameraModes::CPhysicsTargetModelGoTo::vfunc_2	NCameraModes::CPhysicsTargetModelGoTo::GetType
+0084fbf0	name	NCameraModes::CSubComponentBase::vfunc_1	NCameraModes::CSubComponentBase::Reset
