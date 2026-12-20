@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?Destroy_007222b0@@YIXPAX@Z	007222b0	007222f0	respell_batch LF6_MMSRESET_1: every binder of this spelling is respelt (007222f0)
+add	?DeleteData@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@SIXPAX@Z	007222b0	007222f0	respell_batch LF6_MMSRESET_1: the PDB spelling, bound by 007222f0
