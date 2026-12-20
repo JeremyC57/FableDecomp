@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+add	00913d60	?_M_push_back_aux_v@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXABVCBezierCurve@@@Z	one-source:caller-binding	STLport 4.6 _deque.c deque::_M_push_back_aux_v (protected), spelt as its binders 0x00912840 / 0x00912BA0 / 0x00913E70 bind it (reloc_bindings), and 0x009130D0's pick-any copy carries the same spelling; in no PDB name set (egor / fablewin / egod_carved)
