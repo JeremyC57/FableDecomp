@@ -1,0 +1,6 @@
+00c475f0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c475e0.obj
+00c47630.obj : error LNK2005: "public: void __thiscall T::Run(void)" (?Run@T@@QAEXXZ) already defined in 00c47620.obj
+00c47730.obj : error LNK2005: "public: void __thiscall T::Run(void)" (?Run@T@@QAEXXZ) already defined in 00c47620.obj
+00c47740.obj : error LNK2005: "public: void __thiscall T::Run(void)" (?Run@T@@QAEXXZ) already defined in 00c47620.obj
+00c47770.obj : error LNK2005: "public: bool __thiscall CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation(class C3DVector *)" (?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z) already defined in 00c47660.obj
+00c47790.obj : error LNK2005: "public: void __thiscall T::Run(int)" (?Run@T@@QAEXH@Z) already defined in 00c47680.obj

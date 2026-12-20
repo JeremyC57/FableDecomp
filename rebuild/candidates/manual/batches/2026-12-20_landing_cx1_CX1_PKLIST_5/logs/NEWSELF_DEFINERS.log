@@ -1,0 +1,19 @@
+orphan check: 16 symbols to census (--symbols)
+orphan check: 693 landed candidate objects
+orphan check: symbol cache 677 hits, 16 compiled ($S/orphan_cache)
+  ??0?$PKCTRList@VCAmbientChannel@@@@QAE@PAVPKCContainer_00c17b70@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$PKCTRList@VCAmbientTrigger@@@@QAE@PAVPKCContainer_00c17b70@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCTRList@VCAmbientChannel@@@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCTRList@VCAmbientTrigger@@@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$PKCTRList@VCAmbientChannel@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$PKCTRList@VCAmbientTrigger@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add@?$PKCTRList@VCAmbientChannel@@@@UAEXPAVCAmbientChannel@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add@?$PKCTRList@VCAmbientTrigger@@@@UAEXPAVCAmbientTrigger@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find@?$PKCTRList@VCAmbientChannel@@@@UAEPAVCAmbientChannel@@PBV2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find@?$PKCTRList@VCAmbientTrigger@@@@UAEPAVCAmbientTrigger@@PBV2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToArray@?$PKCTRList@VCAmbientChannel@@@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToArray@?$PKCTRList@VCAmbientTrigger@@@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToTree@?$PKCTRList@VCAmbientChannel@@@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToTree@?$PKCTRList@VCAmbientTrigger@@@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Remove@?$PKCTRList@VCAmbientChannel@@@@UAEXPAVCAmbientChannel@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Remove@?$PKCTRList@VCAmbientTrigger@@@@UAEXPAVCAmbientTrigger@@@Z: 0 landed objects define or reference it, 0 not cleared

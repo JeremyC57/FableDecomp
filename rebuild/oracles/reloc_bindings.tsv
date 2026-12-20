@@ -42742,7 +42742,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CLandscapeBackgroundPatch_dtor_00c46ae0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c46ae0	00c46cc0
 ?CLandscapeBackgroundPatch_dtor_00c46d30@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c46d30	00c46d80
 ?CLandscapeBackgroundPatch_dtor_00c475b0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c475b0	00c475c0
-?CLandscapeBackgroundPatch_dtor_00c475f0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c475f0	00c47800
 ?CLandscapeBackgroundPatch_dtor_00c47880@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c47880	00c478b0
 ?CLandscapeBackgroundPatch_dtor_00c478d0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c478d0	00c47cf0
 ?CLandscapeBackgroundPatch_dtor_00c47d60@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c47d60	00c47e50
@@ -43346,7 +43345,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor_00c473f0@T@@QAEXXZ	00c473f0	00c37e80
 ?Dtor_00c47510@T@@QAEXXZ	00c47510	00c47520
 ?Dtor_00c47560@T@@QAEXXZ	00c47560	00c47570
-?Dtor_00c475e0@T@@QAEXXZ	00c475e0	00c476f0
 ?Dtor_00c47820@T@@QAEXXZ	00c47820	00c47ab0
 ?Dtor_00c47930@T@@QAEXXZ	00c47930	00c47960
 ?Dtor_00c47e00@T@@QAEXXZ	00c47e00	00c47e70
@@ -46170,3 +46168,19 @@ __real@40c90fdb	0128f608	00b4ac10
 ??_G?$PKCTRList@USSampleIndexNode@@@@UAEPAXI@Z	00c3b350	00c3b350
 ??_7?$PKCTRList@USDriverIndexNode@@@@6B@	012b54e8	00c3acd0
 ??_7?$PKCTRList@USSampleIndexNode@@@@6B@	012b55c0	00c3b260
+??1?$PKCTRList@VCAmbientTrigger@@@@UAE@XZ	00c475e0	00c475e0
+??1?$PKCTRList@VCAmbientChannel@@@@UAE@XZ	00c475f0	00c475f0
+?MorphToArray@?$PKCTRList@VCAmbientTrigger@@@@UAEXXZ	00c47620	00c47620
+?MorphToTree@?$PKCTRList@VCAmbientTrigger@@@@UAEXXZ	00c47630	00c47630
+?Find@?$PKCTRList@VCAmbientTrigger@@@@UAEPAVCAmbientTrigger@@PBV2@@Z	00c47640	00c47640
+?Remove@?$PKCTRList@VCAmbientTrigger@@@@UAEXPAVCAmbientTrigger@@@Z	00c47660	00c47660
+?Add@?$PKCTRList@VCAmbientTrigger@@@@UAEXPAVCAmbientTrigger@@@Z	00c47680	00c47680
+??_G?$PKCTRList@VCAmbientTrigger@@@@UAEPAXI@Z	00c476f0	00c476f0
+?MorphToArray@?$PKCTRList@VCAmbientChannel@@@@UAEXXZ	00c47730	00c47730
+?MorphToTree@?$PKCTRList@VCAmbientChannel@@@@UAEXXZ	00c47740	00c47740
+?Find@?$PKCTRList@VCAmbientChannel@@@@UAEPAVCAmbientChannel@@PBV2@@Z	00c47750	00c47750
+?Remove@?$PKCTRList@VCAmbientChannel@@@@UAEXPAVCAmbientChannel@@@Z	00c47770	00c47770
+?Add@?$PKCTRList@VCAmbientChannel@@@@UAEXPAVCAmbientChannel@@@Z	00c47790	00c47790
+??_G?$PKCTRList@VCAmbientChannel@@@@UAEPAXI@Z	00c47800	00c47800
+??_7?$PKCTRList@VCAmbientTrigger@@@@6B@	012b7e68	00c47600
+??_7?$PKCTRList@VCAmbientChannel@@@@6B@	012b7ea8	00c47710

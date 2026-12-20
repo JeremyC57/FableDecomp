@@ -1,0 +1,25 @@
+addr       parity           behav  name
+00c47600   RELOCATION_MATCH PASS   PKCTRList
+00c47710   RELOCATION_MATCH PASS   PKCTRList
+00c475e0   RELOCATION_MATCH PASS   ~PKCTRList
+00c475f0   RELOCATION_MATCH PASS   ~PKCTRList
+00c47620   MATCH            PASS   MorphToArray
+00c47630   MATCH            PASS   MorphToTree
+00c47680   MATCH            PASS   Add
+00c476f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c47730   MATCH            PASS   MorphToArray
+00c47740   MATCH            PASS   MorphToTree
+00c47790   MATCH            PASS   Add
+
+WINS: 11
+  00c47600 RELOCATION_MATCH PKCTRList<CAmbientTrigger>::??0?$PKCTRList@VCAmbientTrigger@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+  00c47710 RELOCATION_MATCH PKCTRList<CAmbientChannel>::??0?$PKCTRList@VCAmbientChannel@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+  00c475e0 RELOCATION_MATCH _global::??1?$PKCTRList@VCAmbientTrigger@@@@UAE@XZ
+  00c475f0 RELOCATION_MATCH _global::??1?$PKCTRList@VCAmbientChannel@@@@UAE@XZ
+  00c47620 MATCH _gapscan::?MorphToArray@?$PKCTRList@VCAmbientTrigger@@@@UAEXXZ
+  00c47630 MATCH _gapscan::?MorphToTree@?$PKCTRList@VCAmbientTrigger@@@@UAEXXZ
+  00c47680 MATCH CVtable_012b7e68::?Add@?$PKCTRList@VCAmbientTrigger@@@@UAEXPAVCAmbientTrigger@@@Z
+  00c476f0 RELOCATION_MATCH CVtable_012b7e68::??_G?$PKCTRList@VCAmbientTrigger@@@@UAEPAXI@Z
+  00c47730 MATCH _gapscan::?MorphToArray@?$PKCTRList@VCAmbientChannel@@@@UAEXXZ
+  00c47740 MATCH _gapscan::?MorphToTree@?$PKCTRList@VCAmbientChannel@@@@UAEXXZ
+  00c47790 MATCH CVtable_012b7ea8::?Add@?$PKCTRList@VCAmbientChannel@@@@UAEXPAVCAmbientChannel@@@Z

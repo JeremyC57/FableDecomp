@@ -1,0 +1,16 @@
+??0?$PKCTRList@VCAmbientChannel@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+??0?$PKCTRList@VCAmbientTrigger@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+??1?$PKCTRList@VCAmbientChannel@@@@UAE@XZ
+??1?$PKCTRList@VCAmbientTrigger@@@@UAE@XZ
+??_G?$PKCTRList@VCAmbientChannel@@@@UAEPAXI@Z
+??_G?$PKCTRList@VCAmbientTrigger@@@@UAEPAXI@Z
+?Add@?$PKCTRList@VCAmbientChannel@@@@UAEXPAVCAmbientChannel@@@Z
+?Add@?$PKCTRList@VCAmbientTrigger@@@@UAEXPAVCAmbientTrigger@@@Z
+?Find@?$PKCTRList@VCAmbientChannel@@@@UAEPAVCAmbientChannel@@PBV2@@Z
+?Find@?$PKCTRList@VCAmbientTrigger@@@@UAEPAVCAmbientTrigger@@PBV2@@Z
+?MorphToArray@?$PKCTRList@VCAmbientChannel@@@@UAEXXZ
+?MorphToArray@?$PKCTRList@VCAmbientTrigger@@@@UAEXXZ
+?MorphToTree@?$PKCTRList@VCAmbientChannel@@@@UAEXXZ
+?MorphToTree@?$PKCTRList@VCAmbientTrigger@@@@UAEXXZ
+?Remove@?$PKCTRList@VCAmbientChannel@@@@UAEXPAVCAmbientChannel@@@Z
+?Remove@?$PKCTRList@VCAmbientTrigger@@@@UAEXPAVCAmbientTrigger@@@Z

@@ -1,25 +1,16 @@
-#include "engine/C3DVector.h"
-// Leaf: IsNewDestinationGoingToResetNavigation
-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
-class CTCCreatureNavigation;
+// PKCTRList<CAmbientTrigger>::Find -- the list forwards to its container implementation (+4): container slot 7 (+0x1C), the list itself first
+// Leaf: ?Find@?$PKCTRList@VCAmbientTrigger@@@@UAEPAVCAmbientTrigger@@PBV2@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C47640.
+// Identity (descriptive; libpk has no PDB or RTTI): slot 7 of PKCTRList<CAmbientTrigger>'s abstract vtable 0x012B7E68 (stored by its
+//   constructor 0x00C47600; slot 4 its deleting destructor 0x00C476F0, slot 11 the landed GetFirst 0x00C476A0). The member is the libpk/PKCTRList.h slot-7 forwarder (slot map
+//   there); body as the landed PKCTRList<CListItem> instance of the same member. Was a shared stand-in.
+#include "libpk/PKCTRList.h"
 
-struct NavSub {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual bool IsReset(CTCCreatureNavigation* nav, C3DVector* dest);  // slot 7 = +0x1c
-};
+class CAmbientTrigger;           // the item type of this list instance (as the landed PKCTRList<CAmbientTrigger>::GetFirst 0x00C476A0)
 
-class CTCCreatureNavigation { public:
-    void* f0;
-    NavSub* ParentThing;
-};
-
-bool __fastcall IsNewDestinationGoingToResetNavigation(CTCCreatureNavigation* self, int /*edx*/, C3DVector* dest)
+template<class T> T* PKCTRList<T>::Find(const T* item)
 {
-    return self->ParentThing->IsReset(self, dest);
+    return static_cast<T*>(m_pImpl->Find(this, item));
 }
+
+template CAmbientTrigger* PKCTRList<CAmbientTrigger>::Find(const CAmbientTrigger* item);

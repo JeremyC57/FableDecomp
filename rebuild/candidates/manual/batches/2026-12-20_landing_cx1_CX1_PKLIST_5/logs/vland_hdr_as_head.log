@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00c47640   MATCH            PASS   Find
+00c47660   MATCH            PASS   Remove
+00c47750   MATCH            PASS   Find
+00c47770   MATCH            PASS   Remove
+00c47800   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 5
+  00c47640 MATCH CVtable_012b7e68::?Find@?$PKCTRList@VCAmbientTrigger@@@@UAEPAVCAmbientTrigger@@PBV2@@Z
+  00c47660 MATCH CTCCreatureNavigation::?Remove@?$PKCTRList@VCAmbientTrigger@@@@UAEXPAVCAmbientTrigger@@@Z
+  00c47750 MATCH CTCCreatureNavigation::?Find@?$PKCTRList@VCAmbientChannel@@@@UAEPAVCAmbientChannel@@PBV2@@Z
+  00c47770 MATCH CTCCreatureNavigation::?Remove@?$PKCTRList@VCAmbientChannel@@@@UAEXPAVCAmbientChannel@@@Z
+  00c47800 RELOCATION_MATCH CVtable_012b7ea8::??_G?$PKCTRList@VCAmbientChannel@@@@UAEPAXI@Z

@@ -416903,6 +416903,20 @@ $catalog = @(
         TestSource = '00/c3/PKCTRListSSampleIndexNode_PKCTRList_00c3b260_test.cpp'
         PassPattern = '00c3b260_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00c47600'
+        Module = 'PKCTRList<CAmbientTrigger>'
+        Source = '00/c4/PKCTRListCAmbientTrigger_PKCTRList_00c47600.cpp'
+        TestSource = '00/c4/PKCTRListCAmbientTrigger_PKCTRList_00c47600_test.cpp'
+        PassPattern = '00c47600_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c47710'
+        Module = 'PKCTRList<CAmbientChannel>'
+        Source = '00/c4/PKCTRListCAmbientChannel_PKCTRList_00c47710.cpp'
+        TestSource = '00/c4/PKCTRListCAmbientChannel_PKCTRList_00c47710_test.cpp'
+        PassPattern = '00c47710_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

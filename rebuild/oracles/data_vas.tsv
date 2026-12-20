@@ -3103,6 +3103,8 @@ va	section	kind	evidence
 0x012B7E50	.rdata	bound	??_7CVtable_012b7e50@@6B@ (witness 00c46ff0)
 0x012B7E58	.rdata	bound	??_7CVtable_012b7e58@@6B@ (witness 00c47010)
 0x012B7E60	.rdata	bound	??_7CVtable_012b7e60@@6B@ (witness 00c47030)
+0x012B7E68	.rdata	bound	??_7?$PKCTRList@VCAmbientTrigger@@@@6B@ (witness 00c47600)
+0x012B7EA8	.rdata	bound	??_7?$PKCTRList@VCAmbientChannel@@@@6B@ (witness 00c47710)
 0x012B7EE8	.rdata	bound	??_7CParam_012b7ee8@@6B@ (witness 00c47830)
 0x012B7EF0	.rdata	bound	??_7CParam_012b7ef0@@6B@ (witness 00c478e0)
 0x012B7F88	.rdata	bound	??_7CContainerA_00c47340@@6B@ (witness 00c47340)
