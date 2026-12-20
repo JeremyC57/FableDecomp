@@ -1,17 +1,21 @@
+// Behaviour test for 0x009E3800 CPixelFormat::GetByteColourDepth (the header inline under FABLE_RETAIL_CPIXELFORMAT_CONVERT): the
+// format's GD3DFormats BitDepth divided by 8. FormatIndex (+0x00) is protected, so the test sets it through the object's bytes.
+#define FABLE_RETAIL_CPIXELFORMAT
+#define FABLE_RETAIL_CPIXELFORMAT_CONVERT
 #include "engine/CPixelFormat.h"
 #include <cstdio>
-struct PixFmtEntry { int bits; int pad[8]; };
-PixFmtEntry g_pixFmtTable[4] = { {8}, {16}, {24}, {32} };
-unsigned long model(CPixelFormat* format)
+#include <cstring>
+
+const CD3DFormatInfo GD3DFormats[4] = {
+    { (_D3DFORMAT)0, PF_TYPE_RGBA, 8 }, { (_D3DFORMAT)0, PF_TYPE_RGBA, 16 },
+    { (_D3DFORMAT)0, PF_TYPE_RGBA, 24 }, { (_D3DFORMAT)0, PF_TYPE_RGBA, 32 } };
+
+int main()
 {
-    int bits = g_pixFmtTable[format->FormatIndex].bits;
-    return (unsigned long)(bits / 8);
-}
-int main(){
-    CPixelFormat a; a.FormatIndex=0; if(model(&a)!=1) return 1;
-    CPixelFormat b; b.FormatIndex=1; if(model(&b)!=2) return 2;
-    CPixelFormat c; c.FormatIndex=2; if(model(&c)!=3) return 3;
-    CPixelFormat d; d.FormatIndex=3; if(model(&d)!=4) return 4;
-    printf("OK_009e3800\n");
+    for (long i = 0; i < 4; ++i) {
+        CPixelFormat format; std::memcpy(&format, &i, 4);
+        if (format.GetByteColourDepth() != (unsigned long)(i + 1)) { std::printf("FAIL %ld\n", i); return 1; }
+    }
+    std::printf("OK_009e3800\n");
     return 0;
 }

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+009e3800   RELOCATION_MATCH PASS   GetByteColourDepth
+
+WINS: 1
+  009e3800 RELOCATION_MATCH CPixelFormat::?GetByteColourDepth@CPixelFormat@@QBEKXZ

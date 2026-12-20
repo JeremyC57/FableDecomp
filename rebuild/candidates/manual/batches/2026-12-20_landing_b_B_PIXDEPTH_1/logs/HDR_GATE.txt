@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/9e/CPixelFormat_GetByteColourDepth_009e3800.cpp: new local class CAddressOfGetByteColourDepth (no shared header)

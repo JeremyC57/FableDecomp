@@ -1,0 +1,1 @@
+?GetByteColourDepth@CPixelFormat@@QBEKXZ

@@ -1,0 +1,7 @@
+selection	2	2	same
+size	22	22	same
+value	0	0	same
+bytes	3b27487f8b897de1aa002c93152ffd329a5d4737	3b27487f8b897de1aa002c93152ffd329a5d4737	same
+relocs	1	1	same
+  reloc	+8	type 6	?GD3DFormats@@3QBVCD3DFormatInfo@@B
+IDENTICAL

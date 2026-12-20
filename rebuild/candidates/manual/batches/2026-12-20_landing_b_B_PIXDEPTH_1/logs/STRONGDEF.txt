@@ -1,0 +1,2 @@
+SAME	0x009E3800 new self (pickany) v 0x009E3DF0 (pickany): ?GetByteColourDepth@CPixelFormat@@QBEKXZ [comdat_cmp IDENTICAL]
+SAME	0x009E3800 new self (pickany) v 0x009E3F60 (pickany): ?GetByteColourDepth@CPixelFormat@@QBEKXZ [comdat_cmp IDENTICAL]

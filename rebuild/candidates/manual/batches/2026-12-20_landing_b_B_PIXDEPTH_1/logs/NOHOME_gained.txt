@@ -1,0 +1,1 @@
+009e3800	?Get@?$CAddressOfGetByteColourDepth@$1?GetByteColourDepth@CPixelFormat@@QBEKXZ@?A0x6d9eba88@@SAP8CPixelFormat@@BEKXZXZ	listed: unbooked, unreached
