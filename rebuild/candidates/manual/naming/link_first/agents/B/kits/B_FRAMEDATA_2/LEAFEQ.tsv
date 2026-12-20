@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+009fdbe0	?Sizeof@CFrameData@@QAEJXZ	?Sizeof@CFrameData@CGraphicInfoFrame@@QBEKXZ
+009fdc20	?StopLoading@CFrameData@@QAE_NXZ	?StopLoading@CFrameData@CGraphicInfoFrame@@QAE_NXZ
