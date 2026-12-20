@@ -1,0 +1,3 @@
+old	new	address	note
+?Run@T@@QAEXXZ	?IsPointInside@CTCGatherPointBuilding@@MBE_NABVC3DVector@@@Z	007ffd40	the self (respell_batch)
+?Run_0082d000@Sub@@QAEXXZ	?IsPointInside@CThingBuilding@@QBE_NABVC3DVector@@@Z	007ffd40	the call / reference to 0x0082D000 (respell_batch)
