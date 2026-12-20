@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@@@QAEXPAUCMemoryDataInputStreamReader@@PAVCBrainUpdateZone@@@Z	00466c8e	00466beb	respell_batch LF18_PTRAITS_1: every binder of this spelling is respelt (00466beb)
+delete	?TransferBinaryIn@?$CPersistTraits@VCMusicSetEntry@@@@QBEXAAUCMemoryDataInputStreamReader@@PAVCMusicSetEntry@@@Z	0046ba4b	0046b9b0	respell_batch LF18_PTRAITS_1: every binder of this spelling is respelt (0046b9b0)
+add	?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@@@QAEXAAVCMemoryDataInputStream@@AAVCBrainUpdateZone@@@Z	00466c8e	00466beb	respell_batch LF18_PTRAITS_1: the PDB spelling, bound by 00466beb
+add	?TransferBinaryIn@?$CPersistTraits@VCMusicSetEntry@@@@QAEXAAVCMemoryDataInputStream@@AAVCMusicSetEntry@@@Z	0046ba4b	0046b9b0	respell_batch LF18_PTRAITS_1: the PDB spelling, bound by 0046b9b0
