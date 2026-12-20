@@ -1,0 +1,2 @@
+00533cc0	??$_Construct@V?$CCountedPointer@VCComponent@NUISystem@@@@V1@@std@@YAXPAV?$CCountedPointer@VCComponent@NUISystem@@@@ABV1@@Z	listed: unbooked, unreached
+00533cc0	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached

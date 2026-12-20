@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00533cc0	split_pdb_multi	->	agree_pdb	1	?AddChildDynamically@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+MOVE	00a62960	split_pdb_multi	->	split_fixable	2	?Release@CCriticalSectionLock@@QAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

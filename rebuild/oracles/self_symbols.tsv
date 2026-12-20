@@ -19105,7 +19105,7 @@ address	symbol	status	leaf_given
 00a62580	?CreateCRC@CShaderBankStateBlock@@UAEKXZ	RELOCATION_MATCH	?CreateCRC@CShaderBankStateBlock@@UAEKXZ
 00a62860	??_GCShaderDataBank@@UAEPAXI@Z	RELOCATION_MATCH	??_GCShaderDataBank
 00a628b0	??_GCShaderBankEntry@@UAEPAXI@Z	RELOCATION_MATCH	??_GCShaderBankEntry@@UAEPAXI@Z
-00a62960	??1CCriticalSectionLock@@QAE@XZ	RELOCATION_MATCH	Release
+00a62960	?Release@CCriticalSectionLock@@QAEXXZ	RELOCATION_MATCH	?Release@CCriticalSectionLock@@QAEXXZ
 00a62980	?Lock@CCriticalSectionLock_Methods@@QAEXXZ	RELOCATION_MATCH	Lock
 00a629a0	??1CCriticalSectionLock@@QAE@XZ	RELOCATION_MATCH	??1CCriticalSectionLock@
 00a629d0	?Clear@CPackedUIntArray@@QAEXXZ	RELOCATION_MATCH	?Clear@CPackedUIntArray@@QAEXXZ
@@ -31565,3 +31565,4 @@ address	symbol	status	leaf_given
 004378e0	?ForceMiniMapToBeNotCentered@CPlayerGui@@QAEXXZ	RELOCATION_MATCH	?ForceMiniMapToBeNotCentered@CPlayerGui@@QAEXXZ
 00437ff0	?ClearTargetingHighlight@CPlayerGui@@QAEXXZ	RELOCATION_MATCH	?ClearTargetingHighlight@CPlayerGui@@QAEXXZ
 00aa7580	??1CChunkedFileSaver@@UAE@XZ	RELOCATION_MATCH	??1CChunkedFileSaver@@UAE@XZ
+00533cc0	?AddChildDynamically@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	RELOCATION_MATCH	?AddChildDynamically@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z

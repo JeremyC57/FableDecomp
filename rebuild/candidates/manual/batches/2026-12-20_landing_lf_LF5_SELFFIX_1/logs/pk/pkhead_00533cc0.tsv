@@ -1,0 +1,6 @@
+# leaf ?AddChild@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCComponent@NUISystem@@@@QBEPAVCComponent@NUISystem@@XZ
+EQ	EQ	00428928	b	pickany	25	25	n	n	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	?push_back@?$CCountedVector@VCComponent@NUISystem@@@@QAEXABV?$CCountedPointer@VCComponent@NUISystem@@@@@Z

@@ -8025,7 +8025,6 @@ _ceil	00bfeb9c	0057a2d0
 ??4?$vector@EV?$allocator@E@std@@@std@@QAEAAV01@ABV01@@Z	005295b0	0052b5e0
 ?_M_lower_bound@CNPCNameTree@@QBEPAU_Rb_tree_node_base@@AB_K@Z	00528610	0052b8b0
 ?insert_unique@CNPCNameTree@@QAE?AU_Rb_tree_iterator@@U2@ABU?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@@@@@Z	0052a2d0	0052b8b0
-?_M_insert_overflow@?$CCountedVector@VCComponent@NUISystem@@@@QAEXPAV?$CCountedPointer@VCComponent@NUISystem@@@@ABV2@ABU__false_type@@K_N@Z	005359d0	00533cc0
 ??$__copy@PAUCEmbeddedIcon@CIconText@NUISystem@@PAU123@H@std@@YIPAUCEmbeddedIcon@CIconText@NUISystem@@PAU123@00ABUrandom_access_iterator_tag@0@PAH@Z	00543700	00542730
 ??$for_each@PAVCEnginePrimitiveHandle@@V?$mem_fun_ref_t@XVCEnginePrimitiveHandle@@@std@@@std@@YI?AV?$mem_fun_ref_t@XVCEnginePrimitiveHandle@@@0@PAVCEnginePrimitiveHandle@@0V10@@Z	0043f360	00542730
 __imp__OutputDebugStringW@4	0143fe14	005472a0

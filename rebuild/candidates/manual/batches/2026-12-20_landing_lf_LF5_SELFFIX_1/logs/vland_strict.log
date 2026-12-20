@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00533cc0   WARN STANDIN_LEAF ?AddChildDynamically@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z (catalog NUISystem::CComponent::AddChild; names another function)
+00533cc0   RELOCATION_MATCH PASS   AddChild
+
+WINS: 1
+  00533cc0 RELOCATION_MATCH NUISystem::CComponent::?AddChildDynamically@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z

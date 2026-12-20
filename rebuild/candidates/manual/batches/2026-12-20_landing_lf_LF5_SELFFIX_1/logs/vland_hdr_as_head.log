@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00a62960   RELOCATION_MATCH PASS   Release
+
+WINS: 1
+  00a62960 RELOCATION_MATCH CCriticalSectionLock::?Release@CCriticalSectionLock@@QAEXXZ

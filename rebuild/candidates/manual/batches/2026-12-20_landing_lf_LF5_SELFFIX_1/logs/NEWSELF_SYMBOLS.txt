@@ -1,0 +1,2 @@
+?AddChildDynamically@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+?Release@CCriticalSectionLock@@QAEXXZ
