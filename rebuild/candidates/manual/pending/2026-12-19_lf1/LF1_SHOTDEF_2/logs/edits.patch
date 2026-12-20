@@ -1,0 +1,147 @@
+diff --git a/rebuild/include/engine/NThingShot_CTCShotDefinitionBase.h b/rebuild/include/engine/NThingShot_CTCShotDefinitionBase.h
+index f877a7504a..1368776f70 100644
+--- a/rebuild/include/engine/NThingShot_CTCShotDefinitionBase.h
++++ b/rebuild/include/engine/NThingShot_CTCShotDefinitionBase.h
+@@ -79,6 +79,13 @@ public:
+ public:
+     bool IsBlockable() const;                                           // 0x007BEE20
+ #endif
++#ifdef FABLE_RETAIL_CTCSHOTDEFINITIONBASE_CANBEHITBYMELEESTRIKE
++    // LF1 opt-in (link-first, row 0x007BEFA0): Ego_r.pdb 0x007BDE80 / FableWin.pdb 0x02703400
++    // ?CanBeHitByMeleeStrike@CTCShotDefinitionBase@NThingShot@@QBE_NXZ (`mov ecx,[ecx+38h] ; mov al,[ecx+81h] ; ret`: the CThingShotDef
++    // IsHittableByMelee +0x81 behind PShotDef +0x38); called out of line by 0x00857250. Declaration only: no layout change.
++public:
++    bool CanBeHitByMeleeStrike() const;                                 // 0x007BEFA0
++#endif
+ #ifdef FABLE_RETAIL_PREDICTIVE_SUBSHOT_PASS26
+     CThing* GetPShooter() const { return PShooter.Get(); }
+ #endif
+diff --git a/rebuild/src/compiled/00/7b/CTCShotDefinitionBase_CanBeHitByMeleeStrike_007befa0.cpp b/rebuild/src/compiled/00/7b/CTCShotDefinitionBase_CanBeHitByMeleeStrike_007befa0.cpp
+index 8c413e3b79..435e639743 100644
+--- a/rebuild/src/compiled/00/7b/CTCShotDefinitionBase_CanBeHitByMeleeStrike_007befa0.cpp
++++ b/rebuild/src/compiled/00/7b/CTCShotDefinitionBase_CanBeHitByMeleeStrike_007befa0.cpp
+@@ -1,24 +1,26 @@
+-// CTCShotDefinitionBase::CanBeHitByMeleeStrike() -- returns the byte at +0x81 of the object at +0x38
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007BEFA0, oracle length 10 bytes.
+-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); the batch README records the lane verdict.
+-//
+-// Retail bytes:  mov eax, dword ptr [ecx + 0x38] ; mov al, byte ptr [eax + 0x81] ; ret 
+-// Tiny-body shape `GetByteThrough` synthesised from the instruction pattern (the class comes from the
+-// manifest label when it is a plain class name, else the method is landed under a descriptive
+-// placeholder); member names are descriptive. 
+-struct CTarget {
+-    unsigned char _pad[0x81];
+-    unsigned char m_value;                 // +0x81
+-};
++// NThingShot::CTCShotDefinitionBase::CanBeHitByMeleeStrike() const -- whether melee strikes can hit this shot: the shot def's IsHittableByMelee.
++// Leaf: ?CanBeHitByMeleeStrike@CTCShotDefinitionBase@NThingShot@@QBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007BEFA0, 10 bytes: `mov ecx,[ecx+38h] ; mov al,[ecx+81h] ; ret`.
++// Name evidence: Ego_r.pdb 0x007BDE80 + FableWin.pdb 0x02703400 (debug\tc_shot_definition_base.obj) ?CanBeHitByMeleeStrike@CTCShotDefinitionBase@NThingShot@@QBE_NXZ;
++//   Ego_r donor order CanBeHitByMeleeStrike / GetInitialVelocity / GetPWeapon = retail 0x007BEFA0 / 0x007BEFB0 / 0x007BEFF0.
++//   PShotDef +0x38 -> CThingShotDef::IsHittableByMelee +0x81. Was a stand-in on a made-up CTCShotDefinitionBase view.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_MOVEMENT
++#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_CANBEHITBYMELEESTRIKE
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/NThingShot_CTCShotDefinitionBase.h"
++#include "engine/CThingShotDef.h"
+ 
+-struct CTCShotDefinitionBase {
+-    unsigned char _pad[0x38];
+-    CTarget* m_object;                     // +0x38
+-    unsigned char CanBeHitByMeleeStrike();
+-};
+-
+-unsigned char CTCShotDefinitionBase::CanBeHitByMeleeStrike()
++bool NThingShot::CTCShotDefinitionBase::CanBeHitByMeleeStrike() const
+ {
+-    return m_object->m_value;
+-}
+\ No newline at end of file
++    return PShotDef->IsHittableByMelee;
++}
+diff --git a/rebuild/src/compiled/00/85/CThingFilterCombatCanCollideOrInteractWithThing_operator_00857250.cpp b/rebuild/src/compiled/00/85/CThingFilterCombatCanCollideOrInteractWithThing_operator_00857250.cpp
+index 6f4dd1d923..05ced38668 100644
+--- a/rebuild/src/compiled/00/85/CThingFilterCombatCanCollideOrInteractWithThing_operator_00857250.cpp
++++ b/rebuild/src/compiled/00/85/CThingFilterCombatCanCollideOrInteractWithThing_operator_00857250.cpp
+@@ -7,7 +7,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00857250, 312 bytes (+2 int3), `ret 4`, bool in al.
+ // Callees: CInterfaceMap::LowerBound const @ 0x004365B0 (TC 0x4d twice, TC 0x77), CTCSolidToThing::IsSolidToThing(const
+ //   CThing*) const @ 0x00770DE0, CTCPhysicsBase::GetCollidesWithThings (slot 57, +0xe4) / GetInteractsWithThings (slot 60,
+-//   +0xf0), the type-0x77 component's CanBeHitByMeleeStrike @ 0x007BEFA0 (manifest class CTCShotDefinitionBase).
++//   +0xf0), NThingShot::CTCShotDefinitionBase::CanBeHitByMeleeStrike @ 0x007BEFA0 (interface type 0x77).
+ // Layout: Ego_r.pdb CThingFilter_CombatCanCollideOrInteractWithThing (8 bytes): TCPhysics +0, ExcludeCreatures +4,
+ //   ExcludeDeadCreatures +5; CTCBase ParentThing +4; retail CThing interface bitset +0x20 (TC 0x4d = word +0x28 bit 13,
+ //   TC 0x77 = word +0x2c bit 23), map +0x44, PhysicsTC +0x60, ThingTypeFlags +0x6c (bit 3 creature, bit 7 dead).
+@@ -39,9 +39,10 @@ class CTCPhysicsBase { public:
+ class CTCSolidToThing { public:
+     bool IsSolidToThing(const CThing* thing) const;     // 0x00770DE0
+ };
+-struct CTCMeleeHittable {                       // interface type 0x77 (class name not pinned)
+-    bool CanBeHitByMeleeStrike() const;         // 0x007BEFA0
+-};
++// LF1 (link-first, 2026-12-19): interface type 0x77 is NThingShot::CTCShotDefinitionBase and 0x007BEFA0 is its Ego_r.pdb / FableWin.pdb
++//   ?CanBeHitByMeleeStrike@CTCShotDefinitionBase@NThingShot@@QBE_NXZ (engine/NThingShot_CTCShotDefinitionBase.h declaration).
++#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_CANBEHITBYMELEESTRIKE
++#include "engine/NThingShot_CTCShotDefinitionBase.h"
+ 
+ class CThing {
+ public:
+@@ -99,7 +100,7 @@ bool CThingFilter_CombatCanCollideOrInteractWithThing::operator()(const CThing&
+     }
+     if (thing.ThingTypeFlags & 0x80)
+         return true;
+-    if (thing.HasTC(0x77) && thing.GetTC<CTCMeleeHittable>(0x77)->CanBeHitByMeleeStrike())
++    if (thing.HasTC(0x77) && thing.GetTC<NThingShot::CTCShotDefinitionBase>(0x77)->CanBeHitByMeleeStrike())
+         return true;
+     return false;
+ }
+diff --git a/rebuild/tests/00/85/CThingFilterCombatCanCollideOrInteractWithThing_operator_00857250_test.cpp b/rebuild/tests/00/85/CThingFilterCombatCanCollideOrInteractWithThing_operator_00857250_test.cpp
+index 3a847af33f..f156fdb839 100644
+--- a/rebuild/tests/00/85/CThingFilterCombatCanCollideOrInteractWithThing_operator_00857250_test.cpp
++++ b/rebuild/tests/00/85/CThingFilterCombatCanCollideOrInteractWithThing_operator_00857250_test.cpp
+@@ -32,7 +32,7 @@ class CTCPhysicsBase { public:
+ class CTCSolidToThing { public:
+     bool IsSolidToThing(const CThing* thing) const;     // 0x00770DE0
+ };
+-struct CTCMeleeHittable {                       // interface type 0x77 (class name not pinned)
++struct CMeleeHittableStub {                       // interface type 0x77 (class name not pinned)
+     bool CanBeHitByMeleeStrike() const;         // 0x007BEFA0
+ };
+ 
+@@ -90,7 +90,7 @@ bool CThingFilter_CombatCanCollideOrInteractWithThing::operator()(CThing* thing)
+     }
+     if (thing->ThingTypeFlags & 0x80)
+         return true;
+-    if (thing->HasTC(0x77) && thing->GetTC<CTCMeleeHittable>(0x77)->CanBeHitByMeleeStrike())
++    if (thing->HasTC(0x77) && thing->GetTC<CMeleeHittableStub>(0x77)->CanBeHitByMeleeStrike())
+         return true;
+     return false;
+ }// ---- test doubles ----
+@@ -116,14 +116,14 @@ static int g_solidCalls = 0; static const CThing* g_solidArg = 0; static bool g_
+ static CTCSolidToThing g_solids[2];
+ bool CTCSolidToThing::IsSolidToThing(const CThing* t) const { ++g_solidCalls; g_solidArg = t; return this == &g_solids[0] ? g_mySolid : g_otherSolid; }
+ static bool g_meleeHit = false;
+-bool CTCMeleeHittable::CanBeHitByMeleeStrike() const { return g_meleeHit; }
++bool CMeleeHittableStub::CanBeHitByMeleeStrike() const { return g_meleeHit; }
+ int main()
+ {
+     CThing me, other; std::memset(&me, 0, sizeof(me)); std::memset(&other, 0, sizeof(other));
+     CTestPhysics myPhys, otherPhys; myPhys.ParentThing = &me; otherPhys.ParentThing = &other;
+     myPhys.collides = myPhys.interacts = false; otherPhys.collides = true; otherPhys.interacts = false;
+     me.PhysicsTC = &myPhys; other.PhysicsTC = &otherPhys;
+-    CTCMeleeHittable hittable;
++    CMeleeHittableStub hittable;
+     CInterfaceMap::SEntry e1[2] = { { 0x10, (CTCBase*)0 }, { 0x4d, (CTCBase*)&g_solids[0] } };
+     CInterfaceMap::SEntry e2[3] = { { 0x10, (CTCBase*)0 }, { 0x4d, (CTCBase*)&g_solids[1] }, { 0x77, (CTCBase*)&hittable } };
+     me.Components.first = e1; me.Components.last = e1 + 2; other.Components.first = e2; other.Components.last = e2 + 3;
