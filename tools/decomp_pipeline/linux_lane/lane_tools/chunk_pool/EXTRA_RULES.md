@@ -1473,3 +1473,13 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   descriptive_names line. The placement doubt lives on the twin's descriptive line (~_Rb_tree), whose basis names both addresses and the order
   evidence. Existing lines of the old form (204 in descriptive_names.tsv, counted against FableWin + Ego_r + Ego_d carved without @std@@; B's
   map rows are agree_descriptive) are removed through the tracker tools after B's batch has landed, never by hand.
+- **A self respell ships with every exact-spelling binder (advisor, CX1i CODALIST_1 step-8 stop).** Gate step 8 refuses an address that
+  keeps its old spelling because a LEFT binder still references it (two names on one address; an EXPECTED_MOVES line with no status move
+  reads MISSING). So a kit that respells a self carries every binder of that self's exact HEAD spelling, as a full row or a binder-only
+  retype. LEFT is only for binders on a different spelling that is already unresolved at HEAD. Before gating, the producer lists the binders
+  of every respelled self's exact HEAD spelling (curbind.py) and shows each is a kit row. RESIDUAL_OK lines written by the producer are read
+  by main at ship; any address still carrying two spellings is listed in the README with the kit that retires it.
+  Applied to the CODA slice (amends "one callee per kit"): CX1_CODALIST_1 absorbs CODAVOICE_1 (0x00C4D070, 0x00C3EB00, its hdr.patch and
+  LEFT lines; the name CODAVOICE_1 retires) and drops 0x00C3C930 Release + its binder 0x00C4D1F0; CX1_CODALISTCD_1 takes 0x00C3C930 and the
+  0x00C4D1F0 retype, and 0x00C3D7D0 (binds ??0CNodePool@@QAE@XZ, the exact old self of 0x00C3C8A0) becomes a binder-only retype there, not
+  LEFT. Order: CODALIST, CODALISTCD, CODASALVT, CODAALLOC, CODASNP, CODAREL.
