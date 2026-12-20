@@ -1,0 +1,2 @@
+symbol	reason
+?GetPBestThingInRoughArea@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_HasTrackName@@ABVCThingCompare_Nearest@@PAPAVCThingTrackNode@@@Z	respell_batch: the text census greps `CThingSearchTools::GetPBestThingInRoughArea`, which also matches 19 other landed rows and 13 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0093CDB0
