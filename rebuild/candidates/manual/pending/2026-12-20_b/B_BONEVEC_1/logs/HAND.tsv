@@ -1,0 +1,4 @@
+owner	old	new	target
+00a8ddc0	??$__uninitialized_copy@PAV?$CCountedPointer@VCUnprovenPointee_00a8ddc0@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCUnprovenPointee_00a8ddc0@@@@PAV1@00ABU__false_type@0@@Z	??$__uninitialized_copy@PAV?$CCountedPointer@VC3DBone2@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DBone2@@@@PAV1@00ABU__false_type@0@@Z	00a8d580
+00a8ddc0	??$__uninitialized_fill_n@PAV?$CCountedPointer@VCUnprovenPointee_00a8ddc0@@@@IV1@@std@@YIPAV?$CCountedPointer@VCUnprovenPointee_00a8ddc0@@@@PAV1@IABV1@ABU__false_type@0@@Z	??$__uninitialized_fill_n@PAV?$CCountedPointer@VC3DBone2@@@@IV1@@std@@YIPAV?$CCountedPointer@VC3DBone2@@@@PAV1@IABV1@ABU__false_type@0@@Z	00a8d5c0
+00a8ddc0	??$__destroy_aux@PAV?$CCountedPointer@VCUnprovenPointee_00a8ddc0@@@@@std@@YIXPAV?$CCountedPointer@VCUnprovenPointee_00a8ddc0@@@@0ABU__false_type@0@@Z	??$__destroy_aux@PAV?$CCountedPointer@VC3DBone2@@@@@std@@YIXPAV?$CCountedPointer@VC3DBone2@@@@0ABU__false_type@0@@Z	00a8db30

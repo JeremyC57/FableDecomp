@@ -1,0 +1,5 @@
+address	leaf
+00a8d580	??$__uninitialized_copy@PAV?$CCountedPointer@VC3DBone2@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DBone2@@@@PAV1@00ABU__false_type@0@@Z
+00a8d5c0	??$__uninitialized_fill_n@PAV?$CCountedPointer@VC3DBone2@@@@IV1@@std@@YIPAV?$CCountedPointer@VC3DBone2@@@@PAV1@IABV1@ABU__false_type@0@@Z
+00a8db30	??$__destroy_aux@PAV?$CCountedPointer@VC3DBone2@@@@@std@@YIXPAV?$CCountedPointer@VC3DBone2@@@@0ABU__false_type@0@@Z
+00a8ddc0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VC3DBone2@@@@V?$allocator@V?$CCountedPointer@VC3DBone2@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DBone2@@@@ABV3@ABU__false_type@2@I_N@Z

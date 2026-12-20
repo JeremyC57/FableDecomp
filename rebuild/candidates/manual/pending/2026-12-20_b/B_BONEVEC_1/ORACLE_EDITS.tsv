@@ -1,0 +1,4 @@
+address	field	old	new
+00a8db30	name	_global::DestroyRange_CountedPointer_00a8db30	std::__destroy_aux
+00a8d5c0	name	_global::UninitFillN_CPairCountedRef8_00a8d5c0	std::__uninitialized_fill_n
+00a8d580	name	std::__uninitialized_copy<CCountedPointer<CUnprovenPointee_00a8ddc0> *, CCountedPointer<CUnprovenPointee_00a8ddc0> *>	std::__uninitialized_copy<CCountedPointer<C3DBone2> *, CCountedPointer<C3DBone2> *>
