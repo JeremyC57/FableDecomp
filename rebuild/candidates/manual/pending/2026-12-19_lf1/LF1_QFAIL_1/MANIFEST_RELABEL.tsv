@@ -1,0 +1,3 @@
+address	module	name	manifest_name_now	manifest_module_now
+004af280	CQuestManager	IsQuestFailed	ReturnFalse_ret4_004af280	_global
+006a73e0	CThingFilter_IsUnconscious	operator()	ReturnFalse_ret4_006a73e0	_global

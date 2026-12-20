@@ -1,0 +1,3 @@
+address	field	old	new
+004af280	name	_global::ReturnFalse_ret4_004af280	CQuestManager::IsQuestFailed
+006a73e0	name	_global::ReturnFalse_ret4_006a73e0	CThingFilter_IsUnconscious::operator

@@ -1,0 +1,3 @@
+old	new	address	note
+?fn_operator@@YI_NPAXHH@Z	?IsQuestFailed@CQuestManager@@QBE_NABVCCharString@@@Z	004af280	the self (respell_batch)
+?fn_operator@@YI_NPAXHH@Z	??RCThingFilter_IsUnconscious@@QBE_NABVCThing@@@Z	006a73e0	the self (respell_batch)

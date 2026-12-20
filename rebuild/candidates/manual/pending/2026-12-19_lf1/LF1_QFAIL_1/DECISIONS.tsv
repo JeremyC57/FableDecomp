@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+004af280	?IsQuestFailed@CQuestManager@@QBE_NABVCCharString@@@Z	pdb	Ego_r.pdb 0x004B4600 + FableWin.pdb 0x01C53A50 ?IsQuestFailed@CQuestManager@@QBE_NABVCCharString@@@Z	A
+006a73e0	??RCThingFilter_IsUnconscious@@QBE_NABVCThing@@@Z	pdb	Ego_r.pdb 0x005A2E50 + FableWin.pdb 0x01F93D10 ??RCThingFilter_IsUnconscious@@QBE_NABVCThing@@@Z	A
