@@ -55856,6 +55856,7 @@ $catalog = @(
         Module = 'CVtable_012b5bc0'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f360.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f360_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c3f360_TEST PASS'
     }
     [pscustomobject]@{
@@ -82410,6 +82411,7 @@ $catalog = @(
         Module = 'CVtable_012b5b80'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3e380.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3e380_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c3e380'
     }
     [pscustomobject]@{
@@ -107282,6 +107284,7 @@ $catalog = @(
         Module = '_gapscan'
         Source = '00/c3/gapscan_sub00c3e320_00c3e320.cpp'
         TestSource = '00/c3/gapscan_sub00c3e320_00c3e320_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c3e320'
     }
     [pscustomobject]@{
@@ -107289,6 +107292,7 @@ $catalog = @(
         Module = '_gapscan'
         Source = '00/c3/gapscan_sub00c3e330_00c3e330.cpp'
         TestSource = '00/c3/gapscan_sub00c3e330_00c3e330_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c3e330'
     }
     [pscustomobject]@{
@@ -107296,6 +107300,7 @@ $catalog = @(
         Module = '_gapscan'
         Source = '00/c3/gapscan_sub00c3e340_00c3e340.cpp'
         TestSource = '00/c3/gapscan_sub00c3e340_00c3e340_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c3e340'
     }
     [pscustomobject]@{
@@ -107303,6 +107308,7 @@ $catalog = @(
         Module = '_gapscan'
         Source = '00/c3/gapscan_sub00c3e350_00c3e350.cpp'
         TestSource = '00/c3/gapscan_sub00c3e350_00c3e350_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c3e350'
     }
     [pscustomobject]@{
@@ -107310,6 +107316,7 @@ $catalog = @(
         Module = '_gapscan'
         Source = '00/c3/gapscan_sub00c3e360_00c3e360.cpp'
         TestSource = '00/c3/gapscan_sub00c3e360_00c3e360_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c3e360'
     }
     [pscustomobject]@{
@@ -107317,6 +107324,7 @@ $catalog = @(
         Module = '_gapscan'
         Source = '00/c3/gapscan_sub00c3e370_00c3e370.cpp'
         TestSource = '00/c3/gapscan_sub00c3e370_00c3e370_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c3e370'
     }
     [pscustomobject]@{
@@ -198961,6 +198969,7 @@ $catalog = @(
         Module = 'CTeleportState_00c3e520'
         Source = '00/c3/CTeleportState00c3e520_CTeleportState00c3e520_00c3e520.cpp'
         TestSource = '00/c3/CTeleportState00c3e520_CTeleportState00c3e520_00c3e520_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c3e520_TEST PASS'
     }
     [pscustomobject]@{

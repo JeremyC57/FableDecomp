@@ -1,0 +1,4 @@
+??_7CCodaObjectBase@@6B@ retail vftable not found
+??_7CSalContext@@6B@ retail vftable not found
+??_7CSalPlatform@@6B@ retail vftable not found
+GATE2 BAD

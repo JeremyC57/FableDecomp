@@ -1,0 +1,30 @@
+orphan check: 26 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15623 live self addresses added)
+orphan check: 26 symbols lose their last address
+orphan check: 29 landed candidate objects
+orphan check: symbol cache 29 hits, 0 compiled ($S/orphan_cache)
+  ??0CTeleportState_00c3e520@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CScriptDefinitionManagerBase@N_00c3e2a0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CAudioPlatform@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CTeleportState_00c3e520@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?AcquireVoiceA@CAudioPlatform@@QAEJPAUCSoundDesc@@PAPAUCPooledVoice@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AcquireVoiceB@CAudioPlatform@@QAEJPAUCSoundDesc@@PAPAUCPooledVoice@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ApplySlotA@CRenderLayerWin32@@QAEJJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ApplySlotB@CRenderLayerWin32@@QAEJJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c3f380@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Cleanup@CScriptDefinitionManager@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreatePooledEvent@CRenderLayerWin32@@QAEJJPAUCNodePool@@PAJ1JPAPAUCPooledEvent@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c3e2a0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetFree@CNodePool@@QAEPAUCPooledNode@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetFreeHead@CVoicePool@@QAEPAUCPooledVoice@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?PopFree@CNodePool@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?PopFree@CVoicePool@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?PushActive@CNodePool@@QAEXPAUCPooledNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushActive@CVoicePool@@QAEXPAUCPooledVoice@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Shutdown@CAudioPlatform@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Shutdown@CScriptDefinitionManager@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateSlot@CRenderLayerWin32@@QAEJJPAUSStateSlot@@PAJ1JJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_audioConfig@@3USAudioConfig@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_sharedSlotState@@3JA: 0 landed objects define or reference it, 0 not cleared
+  ?g_slotStateA@@3JA: 0 landed objects define or reference it, 0 not cleared
+  ?g_slotStateB@@3JA: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_00c4d440: 0 landed objects define or reference it, 0 not cleared

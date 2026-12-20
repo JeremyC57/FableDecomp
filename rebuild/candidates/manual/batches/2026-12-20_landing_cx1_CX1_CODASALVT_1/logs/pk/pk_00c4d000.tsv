@@ -1,0 +1,23 @@
+# leaf ??0CSalContext@@IAE@XZ  source_a=yes  
+EQ	EQ	00c3c830	b,c	pickany	7	7	n	n	??1CCodaObjectBase@@UAE@XZ
+EQ	EQ	00c3c840	c	pickany	31	31	n	y	??_GCCodaObjectBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CCodaObjectBase@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L763
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L764
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L765
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L766
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CSalContext@@IAE@XZ
+EQ	EQ	00c3e320	b,c	pickany	3	3	n	y	?ReleaseBufferStream@CSalContext@@UAEXPAVCSalBuffer@@@Z
+EQ	EQ	00c3e330	b,c	pickany	5	5	n	y	?AllocateHw2DStreamVoice@CSalContext@@UAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z
+EQ	EQ	00c3e340	b,c	pickany	3	3	n	y	?CreateHw2DVoice@CSalContext@@MAEPAVCSalVoice@@XZ
+EQ	EQ	00c3e350	b,c	pickany	3	3	n	y	?CreateHw3DVoice@CSalContext@@MAEPAVCSalVoice@@XZ
+EQ	EQ	00c3e360	b,c	pickany	3	3	n	y	?CreateSw2DVoice@CSalContext@@MAEPAVCSalVoice@@XZ
+EQ	EQ	00c3e370	b,c	pickany	3	3	n	y	?CreateSw3DVoice@CSalContext@@MAEPAVCSalVoice@@XZ
+EQ	EQ	00c3e380	b,c	pickany	30	30	n	y	??_GCSalContext@@UAEPAXI@Z
+EQ	EQ	00c3e2a0	a2,b,c	pickany	122	122	n	y	??1CSalContext@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L802
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L803
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L804
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L805
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L806
+EQ	EQ	012150f4	a2	static	10	-	n	y	__ehhandler$??1CSalContext@@UAE@XZ

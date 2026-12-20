@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00c3e580   WARN RELOC_NAME: ?Release@CSalContext@@MAEXXZ -> 00c4d1f0 labelled 'CAudioPlatform::Shutdown'
+00c3e580   WARN STANDIN_LEAF ?Release@CSalPlatform@@UAEXXZ (catalog CQuadTreeElement::~CQuadTreeElement; names another function)
+00c3e580   RELOCATION_MATCH PASS   ~CQuadTreeElement
+00c3f360   WARN RELOC_NAME: ??1CSalPlatform@@UAE@XZ -> 00c3f380 labelled 'CScriptDefinitionManager::~CScriptDefinitionManager'
+00c3f360   RELOCATION_MATCH PASS   vfunc_0
+00c3f380   WARN RELOC_NAME: ?Release@CSalPlatform@@UAEXXZ -> 00c3e580 labelled 'CQuadTreeElement::~CQuadTreeElement'
+00c3f380   WARN RELOC_NAME: ??1CSalContext@@UAE@XZ -> 00c3e2a0 labelled 'CAudioPlatform::~CAudioPlatform'
+00c3f380   WARN STANDIN_LEAF ??1CSalPlatform@@UAE@XZ (catalog CScriptDefinitionManager::~CScriptDefinitionManager; names another function)
+00c3f380   RELOCATION_MATCH PASS   ~CScriptDefinitionManager
+012151c0   RELOCATION_MATCH PASS   Unwind@012151c0
+
+WINS: 4
+  00c3e580 RELOCATION_MATCH CScriptDefinitionManager::?Release@CSalPlatform@@UAEXXZ
+  00c3f360 RELOCATION_MATCH CVtable_012b5bc0::??_GCSalPlatform@@UAEPAXI@Z
+  00c3f380 RELOCATION_MATCH CScriptDefinitionManager::??1CSalPlatform@@UAE@XZ
+  012151c0 RELOCATION_MATCH _global::Unwind@012151c0

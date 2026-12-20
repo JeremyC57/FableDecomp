@@ -1,0 +1,6 @@
+00c4d440	??4CCodaObjectBase@@QAEAAV0@ABV0@@Z	listed: unbooked, unreached
+00c4d440	??4CCodaObjectList@@QAEAAV0@ABV0@@Z	listed: unbooked, unreached
+00c4d440	??8CCodaObjectList@@QBE_NABV0@@Z	listed: unbooked, unreached
+00c4d4b0	??4CCodaObjectBase@@QAEAAV0@ABV0@@Z	listed: unbooked, unreached
+00c4d4b0	??4CCodaObjectList@@QAEAAV0@ABV0@@Z	listed: unbooked, unreached
+00c4d4b0	??8CCodaObjectList@@QBE_NABV0@@Z	listed: unbooked, unreached

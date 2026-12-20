@@ -1,0 +1,13 @@
+selection	2	2	same
+size	79	79	same
+value	0	0	same
+bytes	7e3dbeefaa254ca6a1fd26c895c106f48684a0e1	7e3dbeefaa254ca6a1fd26c895c106f48684a0e1	same
+relocs	7	7	same
+  reloc	+3	type 6	__ehhandler$??1CSalPlatform@@UAE@XZ
+  reloc	+9	type 6	__except_list
+  reloc	+11	type 6	__except_list
+  reloc	+1f	type 6	??_7CSalPlatform@@6B@
+  reloc	+2c	type 20	?Release@CSalPlatform@@UAEXXZ
+  reloc	+3b	type 20	??1CSalContext@@UAE@XZ
+  reloc	+47	type 6	__except_list
+IDENTICAL

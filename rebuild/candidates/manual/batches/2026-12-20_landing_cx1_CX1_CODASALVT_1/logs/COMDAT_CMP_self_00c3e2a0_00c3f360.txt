@@ -1,0 +1,17 @@
+selection	2	2	same
+size	122	122	same
+value	0	0	same
+bytes	6cb5dbea7cb1030ba8491be522af466bf138e4e4	6cb5dbea7cb1030ba8491be522af466bf138e4e4	same
+relocs	11	11	same
+  reloc	+3	type 6	__ehhandler$??1CSalContext@@UAE@XZ
+  reloc	+9	type 6	__except_list
+  reloc	+11	type 6	__except_list
+  reloc	+1f	type 6	??_7CSalContext@@6B@
+  reloc	+2c	type 20	?Release@CSalContext@@MAEXXZ
+  reloc	+39	type 20	??1CCodaObjectList@@UAE@XZ
+  reloc	+46	type 20	??1CCodaObjectList@@UAE@XZ
+  reloc	+53	type 20	??1CCodaObjectList@@UAE@XZ
+  reloc	+60	type 20	??1CCodaObjectList@@UAE@XZ
+  reloc	+6a	type 6	??_7CCodaObjectBase@@6B@
+  reloc	+72	type 6	__except_list
+IDENTICAL

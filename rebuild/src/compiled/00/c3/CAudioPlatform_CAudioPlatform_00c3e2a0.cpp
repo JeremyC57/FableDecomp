@@ -1,46 +1,26 @@
-// CAudioPlatform::~CAudioPlatform() -- EH-framed destructor of the libpk platform layer: its own vtable (0x012B5B80), Shutdown on `this` (0x00C4D1F0, called directly, EH state 4), the four 0x14-byte node pools at +0x40, +0x2c, +0x18 and +4 destroyed out of line in reverse order (CNodePool::~CNodePool 0x00C3CAA0, states 3..0), then the CCodaObjectBase root vtable (0x012B5868) from its inlined empty destructor
-// Leaf: ??1CAudioPlatform@@UAE@XZ
-// Flags: /EHsc
+// CSalContext::~CSalContext() -- the GameCODA SAL context's inline virtual destructor, out-of-line copy: own vtable (0x012B5B80), Release
+//   (0x00C4D1F0, called directly), the four voice lists at +0x40, +0x2C, +0x18 and +4 destroyed out of line in reverse order
+//   (??1CCodaObjectList 0x00C3CAA0, EH states 3..0), then the CCodaObjectBase root vtable (0x012B5868) from its inline empty destructor
+// Leaf: ??1CSalContext@@UAE@XZ
+// Flags: /O2 /Oy /W3 /EHsc
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3E2A0, 122 bytes, thiscall, plain `ret`.
-// Identity (sweep1, 2026-10-25; FINDINGS chunk 440 "0xC3E2A0 "CTCFishingSpot" dtor = CAudioPlatform dtor"):
-//   - the vtable it stores, 0x012B5B80, is agent440's CAudioPlatform vtable: slot 3 is the landed CAudioPlatform::Shutdown
-//     0x00C4D1F0, the function this destructor calls directly (a virtual called on `this` in a destructor is bound
-//     statically), and slot 0 is the scalar deleting destructor 0x00C3E380 (`call 0x00C3E2A0 ; test [esp+8],1 ;
-//     call 0x00C3C370`, CCodaObjectBase::operator delete);
-//   - the four 0x14-byte members are the node pools Shutdown clears (CNodePool::Clear 0x00C3C930 on +4, +0x18, +0x2c,
-//     +0x40; AcquireVoiceA 0x00C4D520 uses +0x2c and AcquireVoiceB 0x00C4D5F0 +0x40). Their destructor 0x00C3CAA0 stores
-//     the pool vtable 0x012B586C, calls Clear 0x00C3C930 when the pool is still in use, and restores 0x012B5868;
-//   - 0x012B5868 is the library root CCodaObjectBase (landed CEAXListener rows: virtual destructor, operator new 0x00C3C360 /
-//     delete 0x00C3C370).
-//   The landed CTCFishingSpot_00c3e2a0 / catalog CVtable_012b5868 names are propagated labels (no PDB/RTTI covers libpk);
-//   descriptive names, agent440's class name, the pool named as in the CNodePool renames (agent440: CVoicePool).
-// Shape: four separate members (an array would go through `__ehvec_dtor`), so each has its own EH state; the root's
-//   destructor is inline and empty but its vtable store survives.
-// Binder retype (CX1_CODALISTCD_1): the four members are the shared engine/CCodaContext.h CCodaObjectList (SDK 2.10 names: ctor
-//   ??0CCodaObjectList@@QAE@XZ 0x00C3C8A0, dtor ??1CCodaObjectList@@UAE@XZ 0x00C3CAA0) on the shared CCodaObjectBase root, in place of the
-//   row-local CNodePool / CCodaObjectBase models. The CAudioPlatform class itself (= the SDK CSalContext) stays row-local for this
-//   one kit; CX1_CODASALVT_1 moves it onto engine/CSalPlatform.h and respells this row's self.
+// Names (CX1 CX1_CODASALVT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib emits ??1CSalContext@@UAE@XZ only as
+//   pick-any COMDATs (selection 2) in SalContext.obj (115 bytes) / SalPlatform.obj (54 bytes), i.e. the SDK header's inline destructor
+//   (Release, the four CCodaObjectList members m_Hw2DVoices..m_Sw3DVoices of the CodeView layout); retail is the native /EHsc build.
+//   Was ??1CAudioPlatform@@UAE@XZ on a row-local model (sweep1 identity: the vtable 0x012B5B80 it stores, slot 3 = CSalContext::Release).
+// Form (inline-dtor header opt-in + DEFDTOR harness home): engine/CSalPlatform.h FABLE_RETAIL_CSALCONTEXT_VTABLE (CX1_CODASALVTHDR_1)
+//   declares `virtual ~CSalContext() { Release(); }` and the whole native vftable; the harness below makes VC7.1 emit the destructor's
+//   pick-any COMDAT. The same unit emits ??_7CSalContext@@6B@ (slots as retail 0x012B5B80) and with it the slot functions the Option S
+//   include rows 0x00C3E320 (ReleaseBufferStream), 0x00C3E330 (AllocateHw2DStreamVoice), 0x00C3E340..0x00C3E370 (Create*Voice) and
+//   0x00C3E380 (??_G) take as their leaves; the unwind funclets 0x012150C0..0x012150E9 include this source as well.
+// Retail evidence the destructor is inline: no out-of-line ??1CSalContext in the SDK; the deleting destructor 0x00C3E380 and
+//   ~CSalPlatform 0x00C3F380 call this copy.
 #define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
 #define FABLE_RETAIL_CCODAOBJECTLIST_CDTOR
-#include "engine/CCodaContext.h"
-
-class CAudioPlatform : public CCodaObjectBase {           // vtable 0x012B5B80
-public:
-    ~CAudioPlatform();                              // slot 0 (scalar deleting destructor 0x00C3E380)
-    virtual void v01(long);                         // slot 1: 0x00C3E320 (`ret 4`)
-    virtual void v02();                             // slot 2: 0x00C3E330 (jmp 0x00C4D440)
-    virtual void Shutdown();                        // slot 3: 0x00C4D1F0
-    virtual long v04();                             // slot 4: 0x00C3E340 (return 0)
-    virtual long v05();                             // slot 5: 0x00C3E350 (return 0)
-    virtual long v06();                             // slot 6: 0x00C3E360 (return 0)
-    virtual long v07();                             // slot 7: 0x00C3E370 (return 0)
-    CCodaObjectList m_pool04;                       // +0x04
-    CCodaObjectList m_pool18;                       // +0x18
-    CCodaObjectList m_poolA;                        // +0x2c (AcquireVoiceA)
-    CCodaObjectList m_poolB;                        // +0x40 (AcquireVoiceB)
-};
-
-CAudioPlatform::~CAudioPlatform()
-{
-    Shutdown();
+#define FABLE_RETAIL_CCODAOBJECTLIST_API
+#define FABLE_RETAIL_CSALCONTEXT_VTABLE
+#include "engine/CSalPlatform.h"
+namespace {   // Emission harness (not a retail function): a qualified call makes VC7.1 emit the inline destructor's pick-any
+              // COMDAT, as the deleting destructor's call does in retail. It references only the home.
+void DestroyContext(CSalContext* context) { context->CSalContext::~CSalContext(); }
 }

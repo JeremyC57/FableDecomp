@@ -1,0 +1,38 @@
+moves 35 expected 35
+
+MOVE	00c3e2a0	split_unknown	->	agree_descriptive	1	??1CSalContext@@UAE@XZ
+MOVE	00c3e320	standin	->	agree_descriptive	1	?ReleaseBufferStream@CSalContext@@UAEXPAVCSalBuffer@@@Z
+MOVE	00c3e330	standin	->	agree_descriptive	1	?AllocateHw2DStreamVoice@CSalContext@@UAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z
+MOVE	00c3e340	standin	->	agree_descriptive	1	?CreateHw2DVoice@CSalContext@@MAEPAVCSalVoice@@XZ
+MOVE	00c3e350	standin	->	agree_descriptive	1	?CreateHw3DVoice@CSalContext@@MAEPAVCSalVoice@@XZ
+MOVE	00c3e360	standin	->	agree_descriptive	1	?CreateSw2DVoice@CSalContext@@MAEPAVCSalVoice@@XZ
+MOVE	00c3e370	standin	->	agree_descriptive	1	?CreateSw3DVoice@CSalContext@@MAEPAVCSalVoice@@XZ
+MOVE	00c3e380	standin	->	agree_descriptive	1	??_GCSalContext@@UAEPAXI@Z
+MOVE	00c3e580	agree_unverified	->	agree_descriptive	1	?Release@CSalPlatform@@UAEXXZ
+MOVE	00c3ebb0	standin	->	agree_descriptive	1	?CreateSw3DVoice@CSalPlatform@@MAEPAVCSalVoice@@XZ
+MOVE	00c3ec10	agree_unverified	->	agree_descriptive	1	?CreateHw2DVoice@CSalPlatform@@MAEPAVCSalVoice@@XZ
+MOVE	00c3ec20	agree_unverified	->	agree_descriptive	1	?CreateHw3DVoice@CSalPlatform@@MAEPAVCSalVoice@@XZ
+MOVE	00c3f360	standin	->	agree_descriptive	1	??_GCSalPlatform@@UAEPAXI@Z
+MOVE	00c3f380	split_unknown	->	agree_descriptive	1	??1CSalPlatform@@UAE@XZ
+MOVE	00c3f970	standin	->	agree_descriptive	1	?CreateSw2DVoice@CSalPlatform@@MAEPAVCSalVoice@@XZ
+MOVE	00c4d000	agree_unverified	->	agree_descriptive	1	??0CSalContext@@IAE@XZ
+MOVE	00c4d1f0	split_unknown	->	agree_descriptive	1	?Release@CSalContext@@MAEXXZ
+MOVE	00c4d240	split_unknown	->	agree_descriptive	1	?AllocateVoice@CSalContext@@AAEHPBVCCodaSource@@AAVCCodaObjectList@@AAH2W4SAL_VOICETYPE@@PAPAVCSalVoice@@@Z
+MOVE	012150c0	agree_unverified	->	agree_std	1	??1CAudioPlatform@@UAE@XZ
+MOVE	012150c8	agree_unverified	->	agree_std	1	??1CAudioPlatform@@UAE@XZ
+MOVE	012150d3	agree_unverified	->	agree_std	1	??1CAudioPlatform@@UAE@XZ
+MOVE	012150de	agree_unverified	->	agree_std	1	??1CAudioPlatform@@UAE@XZ
+MOVE	012150e9	agree_unverified	->	agree_std	1	??1CAudioPlatform@@UAE@XZ
+MOVE	01215120	standin	->	agree_std	1	?Create_CObject_00c3ebb0_00c3ebb0@@YAPAUCObject_00c3ebb0_00c3ebb0@@XZ
+MOVE	012151c0	agree_unverified	->	agree_std	1	??1CScriptDefinitionManager@@QAE@XZ
+MOVE	01215260	standin	->	agree_std	1	?Create_CAIStateGroupBase_00c3f970@@YAPAUCAIStateGroupBase_00c3f970@@XZ
+MOVE	01216060	agree_unverified	->	agree_std	1	??0CAudioPlatform@@QAE@XZ
+MOVE	01216068	agree_unverified	->	agree_std	1	??0CAudioPlatform@@QAE@XZ
+MOVE	01216073	agree_unverified	->	agree_std	1	??0CAudioPlatform@@QAE@XZ
+MOVE	0121607e	agree_unverified	->	agree_std	1	??0CAudioPlatform@@QAE@XZ
+MOVE	012b5b80	agree_unverified	->	agree_descriptive	1	
+MOVE	012b5bc0	standin	->	agree_descriptive	1	
+MOVE	0139c98c	agree_unverified	->	-	None	None
+MOVE	0139c9a4	agree_unverified	->	-	None	None
+MOVE	0139ca10	agree_unverified	->	-	None	None
+addresses that gain a spelling outside EXPECTED_MOVES: 0

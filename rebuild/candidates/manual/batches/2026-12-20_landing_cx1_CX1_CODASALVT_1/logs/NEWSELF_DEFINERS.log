@@ -1,0 +1,26 @@
+orphan check: 23 symbols to census (--symbols)
+orphan check: 177 landed candidate objects
+orphan check: symbol cache 177 hits, 0 compiled ($S/orphan_cache)
+  ??0CSalContext@@IAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CSalPlatform@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSalContext@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSalPlatform@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSalContext@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSalPlatform@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AllocateHw2DStreamVoice@CSalContext@@UAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AllocateHw2DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AllocateHw3DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AllocateSw2DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AllocateSw3DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?AllocateVoice@CSalContext@@AAEHPBVCCodaSource@@AAVCCodaObjectList@@AAH2W4SAL_VOICETYPE@@PAPAVCSalVoice@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateHw2DVoice@CSalContext@@MAEPAVCSalVoice@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateHw2DVoice@CSalPlatform@@MAEPAVCSalVoice@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateHw3DVoice@CSalContext@@MAEPAVCSalVoice@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateHw3DVoice@CSalPlatform@@MAEPAVCSalVoice@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateSw2DVoice@CSalContext@@MAEPAVCSalVoice@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateSw2DVoice@CSalPlatform@@MAEPAVCSalVoice@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateSw3DVoice@CSalContext@@MAEPAVCSalVoice@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateSw3DVoice@CSalPlatform@@MAEPAVCSalVoice@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release@CSalContext@@MAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release@CSalPlatform@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseBufferStream@CSalContext@@UAEXPAVCSalBuffer@@@Z: 0 landed objects define or reference it, 0 not cleared

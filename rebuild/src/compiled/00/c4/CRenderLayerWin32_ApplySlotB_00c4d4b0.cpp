@@ -1,45 +1,25 @@
-// CRenderLayerWin32::ApplySlotB(long a, long b) -- update slot set 1 from m_slotB; when it succeeds and m_slotB already matched m_slotA in x/y, mirror m_slotB into m_slotA and the set-1 state word into set 0's
-// Leaf: ApplySlotB
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4D4B0, length 110 bytes.
-// Label correction: the catalog "CShaderConstantRange::operator!=" is propagated and wrong. The body is a
-// member of the Win32 render layer class whose vtable sits at 0x012B5B80 (no RTTI; "Win32" tag string just
-// before it): 0x00C4D440 is reached from its slot 2 through the tail-jump stub 0x00C3E330, 0x00C4D4B0 is
-// called directly (0x00C43BDD). The class name and member names are descriptive.
-// Callee: the shared slot-update helper @ 0x00C4D240 (returns 0 on success; its third argument points at
-// a global counter, the fourth at a shared global, the fifth selects the slot set).
-// Globals: 0x0139C98C / 0x0139C9A4 (the two slot sets' current-state words), 0x0139CA10 (shared state).
-// Shape: returns the helper's result (left in eax, which is why the copies rotate through ecx/edx
-// only); the slot is a reference local held in edi; `bool same = a.x == b.x && a.y == b.y;` (the `mov bl,1` / `xor bl,bl` pair) computed before the
-// call; `if (Update(...) == 0 && same)` then four field copies and one global word copy.
-struct SStateSlot {                                  // 20 bytes
-    long id;                                         // +0x00
-    long x, y, z, w;                                 // +0x04 .. +0x10
-};
+// CSalContext::AllocateHw3DVoice(const CCodaSource*, CSalVoice**) -- AllocateVoice on the hardware 3D list with the caps counters
+//   HW3DVoice.nFreeVoices / nHWFreeVoices; when the 2D and 3D lists are one shared pool (equal chains), the 2D list and counter follow
+// Leaf: ?AllocateHw3DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4D4B0, 112 bytes, `ret 8`.
+// Names (CX1 CX1_CODASALVT_1): GameCODA 2.10 SDK, one source (descriptive_names line): CODAApi.lib SalContext.obj (strong, 112 bytes,
+//   0 non-relocation differences). Was ?ApplySlotB@CRenderLayerWin32@@QAEJJJ@Z on a row-local model.
+// Data: the caps record g_SalCaps (0x0139C988; fields +4, +0x1C, +0x88) in place of three made-up globals ?g_slotStateA@@3JA (0x0139C98C),
+//   ?g_slotStateB@@3JA (0x0139C9A4), ?g_sharedSlotState@@3JA (0x0139CA10): spelling and addend change together (DATA_ADDEND.tsv).
+#define FABLE_RETAIL_CCODAOBJECTLIST_API
+#define FABLE_RETAIL_CCODAOBJECTLIST_EQ
+#define FABLE_RETAIL_CSALCONTEXT_VTABLE
+#define FABLE_RETAIL_CSALCONTEXT_ALLOCATE
+#include "engine/CSalPlatform.h"
+#include "engine/CodaCaps.h"
 
-extern long g_slotStateA;                            // 0x0139C98C
-extern long g_slotStateB;                            // 0x0139C9A4
-extern long g_sharedSlotState;                       // 0x0139CA10
-
-struct CRenderLayerWin32 {
-    virtual void v00();
-    SStateSlot m_slotA;                              // +0x04
-    SStateSlot m_slotB;                              // +0x18
-    long UpdateSlot(long a, SStateSlot* slot, long* state, long* shared, long set, long b);   // 0x00C4D240
-    long ApplySlotA(long a, long b);
-    long ApplySlotB(long a, long b);
-};
-
-long CRenderLayerWin32::ApplySlotB(long a, long b)
+int CSalContext::AllocateHw3DVoice(const CCodaSource* pSource, CSalVoice** ppVoice)
 {
-    SStateSlot& src = m_slotB;
-    bool same = m_slotA.x == src.x && m_slotA.y == src.y;
-    long result = UpdateSlot(a, &src, &g_slotStateB, &g_sharedSlotState, 1, b);
-    if (result == 0 && same) {
-        m_slotA.x = src.x;
-        m_slotA.y = src.y;
-        m_slotA.z = src.z;
-        m_slotA.w = src.w;
-        g_slotStateA = g_slotStateB;
+    bool bShared = (m_Hw2DVoices == m_Hw3DVoices);
+    int result = AllocateVoice(pSource, m_Hw3DVoices, g_SalCaps.HW3DVoice.nFreeVoices, g_SalCaps.nHWFreeVoices, HW3DVOICE, ppVoice);
+    if (result == 0 && bShared) {
+        m_Hw2DVoices = m_Hw3DVoices;
+        g_SalCaps.HW2DVoice.nFreeVoices = g_SalCaps.HW3DVoice.nFreeVoices;
     }
     return result;
 }

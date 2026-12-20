@@ -1,0 +1,82 @@
+addr       parity           behav  name
+00c3e2a0   WARN RELOC_NAME: ?Release@CSalContext@@MAEXXZ -> 00c4d1f0 labelled 'CAudioPlatform::Shutdown'
+00c3e2a0   WARN STANDIN_LEAF ??1CSalContext@@UAE@XZ (catalog CAudioPlatform::~CAudioPlatform; names another function)
+00c3e2a0   RELOCATION_MATCH PASS   ~CAudioPlatform
+00c3e320   MATCH            PASS   sub_00c3e320
+00c3e330   WARN RELOC_NAME: ?AllocateHw2DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z -> 00c4d440 labelled 'CRenderLayerWin32::ApplySlotA'
+00c3e330   RELOCATION_MATCH PASS   sub_00c3e330
+00c3e340   MATCH            PASS   sub_00c3e340
+00c3e350   MATCH            PASS   sub_00c3e350
+00c3e360   MATCH            PASS   sub_00c3e360
+00c3e370   MATCH            PASS   sub_00c3e370
+00c3e380   WARN RELOC_NAME: ??1CSalContext@@UAE@XZ -> 00c3e2a0 labelled 'CAudioPlatform::~CAudioPlatform'
+00c3e380   RELOCATION_MATCH PASS   vfunc_0
+00c3e520   WARN RELOC_NAME: ??0CSalContext@@IAE@XZ -> 00c4d000 labelled 'CAudioPlatform::CAudioPlatform'
+00c3e520   WARN STANDIN_LEAF ??0CSalPlatform@@QAE@XZ (catalog CTeleportState_00c3e520::CTeleportState_00c3e520; names another function)
+00c3e520   RELOCATION_MATCH PASS   CTeleportState_00c3e520
+00c3ebb0   RELOCATION_MATCH PASS   Create_CObject_00c3ebb0_00c3ebb0
+00c3ec10   WARN STANDIN_LEAF ?CreateHw2DVoice@CSalPlatform@@MAEPAVCSalVoice@@XZ (catalog CCodaSystem::CreateHardwareVoiceA; names another function)
+00c3ec10   MATCH            PASS   CreateHardwareVoiceA
+00c3ec20   WARN STANDIN_LEAF ?CreateHw3DVoice@CSalPlatform@@MAEPAVCSalVoice@@XZ (catalog CCodaSystem::CreateHardwareVoiceB; names another function)
+00c3ec20   MATCH            PASS   CreateHardwareVoiceB
+00c3f970   RELOCATION_MATCH PASS   Create_CAIStateGroupBase_00c3f970
+00c4d000   WARN STANDIN_LEAF ??0CSalContext@@IAE@XZ (catalog CAudioPlatform::CAudioPlatform; names another function)
+00c4d000   RELOCATION_MATCH PASS   CAudioPlatform
+00c4d1f0   WARN STANDIN_LEAF ?Release@CSalContext@@MAEXXZ (catalog CAudioPlatform::Shutdown; names another function)
+00c4d1f0   RELOCATION_MATCH PASS   Shutdown
+00c4d240   WARN STANDIN_LEAF ?AllocateVoice@CSalContext@@AAEHPBVCCodaSource@@AAVCCodaObjectList@@AAH2W4SAL_VOICETYPE@@PAPAVCSalVoice@@@Z (catalog CRenderLayerWin32::CreatePooledEvent; names another function)
+00c4d240   RELOCATION_MATCH PASS   CreatePooledEvent
+00c4d520   WARN STANDIN_LEAF ?AllocateSw2DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z (catalog CAudioPlatform::AcquireVoiceA; names another function)
+00c4d520   RELOCATION_MATCH PASS   AcquireVoiceA
+00c4d5f0   WARN STANDIN_LEAF ?AllocateSw3DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z (catalog CAudioPlatform::AcquireVoiceB; names another function)
+00c4d5f0   RELOCATION_MATCH PASS   AcquireVoiceB
+00c4d440   WARN RELOC_NAME: ?AllocateVoice@CSalContext@@AAEHPBVCCodaSource@@AAVCCodaObjectList@@AAH2W4SAL_VOICETYPE@@PAPAVCSalVoice@@@Z -> 00c4d240 labelled 'CRenderLayerWin32::CreatePooledEvent'
+00c4d440   WARN STANDIN_LEAF ?AllocateHw2DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z (catalog CRenderLayerWin32::ApplySlotA; names another function)
+00c4d440   RELOCATION_MATCH PASS   ApplySlotA
+00c4d4b0   WARN RELOC_NAME: ?AllocateVoice@CSalContext@@AAEHPBVCCodaSource@@AAVCCodaObjectList@@AAH2W4SAL_VOICETYPE@@PAPAVCSalVoice@@@Z -> 00c4d240 labelled 'CRenderLayerWin32::CreatePooledEvent'
+00c4d4b0   WARN STANDIN_LEAF ?AllocateHw3DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z (catalog CRenderLayerWin32::ApplySlotB; names another function)
+00c4d4b0   RELOCATION_MATCH PASS   ApplySlotB
+012150c0   RELOCATION_MATCH PASS   Unwind@012150c0
+012150c8   RELOCATION_MATCH PASS   Unwind@012150c8
+012150d3   RELOCATION_MATCH PASS   Unwind@012150d3
+012150de   RELOCATION_MATCH PASS   Unwind@012150de
+012150e9   RELOCATION_MATCH PASS   Unwind@012150e9
+01215120   RELOCATION_MATCH PASS   Unwind@01215120
+01215260   RELOCATION_MATCH PASS   Unwind@01215260
+01216060   RELOCATION_MATCH PASS   Unwind@01216060
+01216068   RELOCATION_MATCH PASS   Unwind@01216068
+01216073   RELOCATION_MATCH PASS   Unwind@01216073
+0121607e   RELOCATION_MATCH PASS   Unwind@0121607e
+
+WINS: 31
+  00c3e2a0 RELOCATION_MATCH CAudioPlatform::??1CSalContext@@UAE@XZ
+  00c3e320 MATCH _gapscan::?ReleaseBufferStream@CSalContext@@UAEXPAVCSalBuffer@@@Z
+  00c3e330 RELOCATION_MATCH _gapscan::?AllocateHw2DStreamVoice@CSalContext@@UAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z
+  00c3e340 MATCH _gapscan::?CreateHw2DVoice@CSalContext@@MAEPAVCSalVoice@@XZ
+  00c3e350 MATCH _gapscan::?CreateHw3DVoice@CSalContext@@MAEPAVCSalVoice@@XZ
+  00c3e360 MATCH _gapscan::?CreateSw2DVoice@CSalContext@@MAEPAVCSalVoice@@XZ
+  00c3e370 MATCH _gapscan::?CreateSw3DVoice@CSalContext@@MAEPAVCSalVoice@@XZ
+  00c3e380 RELOCATION_MATCH CVtable_012b5b80::??_GCSalContext@@UAEPAXI@Z
+  00c3e520 RELOCATION_MATCH CTeleportState_00c3e520::??0CSalPlatform@@QAE@XZ
+  00c3ebb0 RELOCATION_MATCH _global::?CreateSw3DVoice@CSalPlatform@@MAEPAVCSalVoice@@XZ
+  00c3ec10 MATCH CCodaSystem::?CreateHw2DVoice@CSalPlatform@@MAEPAVCSalVoice@@XZ
+  00c3ec20 MATCH CCodaSystem::?CreateHw3DVoice@CSalPlatform@@MAEPAVCSalVoice@@XZ
+  00c3f970 RELOCATION_MATCH _global::?CreateSw2DVoice@CSalPlatform@@MAEPAVCSalVoice@@XZ
+  00c4d000 RELOCATION_MATCH CAudioPlatform::??0CSalContext@@IAE@XZ
+  00c4d1f0 RELOCATION_MATCH CAudioPlatform::?Release@CSalContext@@MAEXXZ
+  00c4d240 RELOCATION_MATCH CRenderLayerWin32::?AllocateVoice@CSalContext@@AAEHPBVCCodaSource@@AAVCCodaObjectList@@AAH2W4SAL_VOICETYPE@@PAPAVCSalVoice@@@Z
+  00c4d520 RELOCATION_MATCH CAudioPlatform::?AllocateSw2DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z
+  00c4d5f0 RELOCATION_MATCH CAudioPlatform::?AllocateSw3DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z
+  00c4d440 RELOCATION_MATCH CRenderLayerWin32::?AllocateHw2DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z
+  00c4d4b0 RELOCATION_MATCH CRenderLayerWin32::?AllocateHw3DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z
+  012150c0 RELOCATION_MATCH _global::Unwind@012150c0
+  012150c8 RELOCATION_MATCH _global::Unwind@012150c8
+  012150d3 RELOCATION_MATCH _global::Unwind@012150d3
+  012150de RELOCATION_MATCH _global::Unwind@012150de
+  012150e9 RELOCATION_MATCH _global::Unwind@012150e9
+  01215120 RELOCATION_MATCH _global::Unwind@01215120
+  01215260 RELOCATION_MATCH _global::Unwind@01215260
+  01216060 RELOCATION_MATCH _global::Unwind@01216060
+  01216068 RELOCATION_MATCH _global::Unwind@01216068
+  01216073 RELOCATION_MATCH _global::Unwind@01216073
+  0121607e RELOCATION_MATCH _global::Unwind@0121607e
