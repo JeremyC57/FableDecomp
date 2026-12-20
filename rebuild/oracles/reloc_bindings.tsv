@@ -5284,7 +5284,7 @@ __imp__lstrcpynW@12	0143ff08	00ca77f0
 ??1CMember_00ca7a20@@QAE@XZ	00cb1890	00ca7a20
 ??_7CTCGraphicAppearanceAnimatedMesh_00ca7a20@@6B@	012bf69c	00ca7a20
 ?Set@CMediaType@@QAEJABV1@@Z	00cb2020	00ca80a0
-??1CVolumeData_00ca8940@@QAE@XZ	00ca7c80	00ca8940
+??1CVolumeData_00ca8940@@QAE@XZ	00ca7c80	01216c80
 ?LastErrorToHResult_00ca98e0@@YAJXZ	00cb0bc0	00ca98e0
 __imp__WaitForMultipleObjects@16	0143fec8	00ca98e0
 __imp__ReleaseSemaphore@12	0143feb0	00caa080
@@ -46270,3 +46270,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ??0CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@QAE@ABVCThingPhysical@@ABVCRGBColour@@JM@Z	0064a450	0064f885
 ?DeleteData@?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@SIXPAX@Z	0085b090	0085b090
 ??1CCodaSource@@UAE@XZ	00c3cf40	00c3d0d0
+??1CBaseInputPin@@UAE@XZ	00ca8940	00ca8940

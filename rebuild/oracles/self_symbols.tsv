@@ -24058,7 +24058,7 @@ address	symbol	status	leaf_given
 00ca8890	?Get@T@@QAEHH@Z	MATCH	sub_00ca8890
 00ca88a0	?Get@T@@QAEHH@Z	MATCH	sub_00ca88a0
 00ca88f0	?DeliverNewSegment@CBaseOutputPin@@UAEJ_J0N@Z	MATCH	?DeliverNewSegment@CBaseOutputPin
-00ca8940	??1CVolume_00ca8940@@QAE@XZ	RELOCATION_MATCH	??1CVolume_00ca8940@
+00ca8940	??1CBaseInputPin@@UAE@XZ	RELOCATION_MATCH	??1CBaseInputPin@@UAE@XZ
 00ca89a0	?NonDelegatingQueryInterface@CBaseInputPin@@UAGJABU_GUID@@PAPAX@Z	RELOCATION_MATCH	?NonDelegatingQueryInterface@CBaseInputPin
 00ca8b50	?BreakConnect@CBaseInputPin@@UAEJXZ	MATCH	?BreakConnect@CBaseInputPin@@UAEJXZ
 00ca8cf0	?ReceiveMultiple@CBaseInputPin@@UAGJPAPAUIMediaSample@@JPAJ@Z	MATCH	?ReceiveMultiple@CBaseInputPin

@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/ca/unattributed_CVolume00ca8940_00ca8940.cpp: new local class IMemAllocator (no shared header)
+NOTE	rebuild/src/compiled/00/ca/unattributed_CVolume00ca8940_00ca8940.cpp: new local class IMemInputPin (no shared header)
