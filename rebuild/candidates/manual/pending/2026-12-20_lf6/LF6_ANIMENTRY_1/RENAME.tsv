@@ -1,0 +1,6 @@
+old	new	address	note
+?FreeSelf_0073cc90@CClass_0073cc90@@QAEXXZ	?DeleteData@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@SIXPAX@Z	0073cc90	the self (respell_batch)
+??0CCountedPointer_0073cc90@@QAE@PAX@Z	??0?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAE@PAVCAnimEntryLite@NAnimationEntryBodge@@@Z	0073d180	the self (respell_batch)
+?Destroy_0073cc90@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@SIXPAX@Z	0073d180	the call / reference to 0x0073CC90 (respell_batch)
+?Reset@CCountedPointer_0073cc90@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAEXPAVCAnimEntryLite@NAnimationEntryBodge@@@Z	00863090	the self (respell_batch)
+?Destroy_0073cc90@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@SIXPAX@Z	00863090	the call / reference to 0x0073CC90 (respell_batch)

@@ -1,0 +1,4 @@
+00810f00	?IsKnockDown@CEventHitBase@NEntityEvents@@QBE_NXZ	MATCH	?IsKnockDown@CEventHitBase@NEntityEvents@@QBE_NXZ
+00810f10	?IsDecapitate@CEventHitBase@NEntityEvents@@QBE_NXZ	MATCH	?IsDecapitate@CEventHitBase@NEntityEvents@@QBE_NXZ
+00810f60	??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z	RELOCATION_MATCH	??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z
+00810f70	??RCIsHitEventHitByShot@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z	RELOCATION_MATCH	??RCIsHitEventHitByShot@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z

@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+delete	?Run_0088b8c0@Sub@@QAEXXZ	0088b8c0	008302e0	respell_batch LF5_AISTATE_1: every binder of this spelling is respelt (008302e0)
+delete	?Run_0088b980@Sub@@QAEXXZ	0088b980	008302c0	respell_batch LF5_AISTATE_1: every binder of this spelling is respelt (008302c0)
+delete	?Run_0088b9e0@Sub@@QAEXXZ	0088b9e0	008302d0	respell_batch LF5_AISTATE_1: every binder of this spelling is respelt (008302d0)
+add	?IsStateGroupPresentAndEnabled@CThingAICreature@@QBE_NABVCCharString@@@Z	008302c0	008302c0	respell_batch LF5_AISTATE_1: the PDB spelling, bound by 008302c0
+add	?IsStateGroupPresentAndEnabled@CAIBrain@@QBE_NABVCCharString@@@Z	0088b980	008302c0	respell_batch LF5_AISTATE_1: the PDB spelling, bound by 008302c0
+add	?SetStateGroupEnabled@CAIBrain@@QAEXABVCCharString@@_N@Z	0088b9e0	008302d0	respell_batch LF5_AISTATE_1: the PDB spelling, bound by 008302d0
+add	?SetAllStateGroupsEnabled@CAIBrain@@QAEX_N@Z	0088b8c0	008302e0	respell_batch LF5_AISTATE_1: the PDB spelling, bound by 008302e0

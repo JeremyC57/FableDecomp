@@ -1,0 +1,3 @@
+address	field	old	new
+00a51190	name	_unattributed::FreeSelf_00a51190	CCountedPointer<C3DAnimationSequence>::DeleteData
+00a511a0	name	_unattributed::FreeSelf_00a511a0	CCountedPointer<C3DAnimationSequenceData>::DeleteData

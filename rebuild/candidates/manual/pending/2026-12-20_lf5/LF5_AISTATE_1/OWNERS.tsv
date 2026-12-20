@@ -1,0 +1,4 @@
+address	leaf
+008302c0	?IsStateGroupPresentAndEnabled@CThingAICreature@@QBE_NABVCCharString@@@Z
+008302d0	?SetStateGroupEnabled@CThingAICreature@@QAEXABVCCharString@@_N@Z
+008302e0	?SetAllStateGroupsEnabled@CThingAICreature@@QAEX_N@Z

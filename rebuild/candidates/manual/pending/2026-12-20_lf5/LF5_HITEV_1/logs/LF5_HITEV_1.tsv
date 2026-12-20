@@ -1,0 +1,5 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00810f60	LF5	respell	X_self	self_other	??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z	00810f60,0094e530	
+00810f70	LF5	respell	X_self	self_other	??RCIsHitEventHitByShot@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z	00810f70	
+00810f00	LF5	respell	X_self	self_other	?IsKnockDown@CEventHitBase@NEntityEvents@@QBE_NXZ	00810f00	
+00810f10	LF5	respell	X_self	self_other	?IsDecapitate@CEventHitBase@NEntityEvents@@QBE_NXZ	00810f10	

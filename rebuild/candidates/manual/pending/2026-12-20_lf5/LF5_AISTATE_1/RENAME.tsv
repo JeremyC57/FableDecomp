@@ -1,0 +1,7 @@
+old	new	address	note
+?Run@T@@QAEXXZ	?IsStateGroupPresentAndEnabled@CThingAICreature@@QBE_NABVCCharString@@@Z	008302c0	the self (respell_batch)
+?Run_0088b980@Sub@@QAEXXZ	?IsStateGroupPresentAndEnabled@CAIBrain@@QBE_NABVCCharString@@@Z	008302c0	the call / reference to 0x0088B980 (respell_batch)
+?Run@T@@QAEXXZ	?SetStateGroupEnabled@CThingAICreature@@QAEXABVCCharString@@_N@Z	008302d0	the self (respell_batch)
+?Run_0088b9e0@Sub@@QAEXXZ	?SetStateGroupEnabled@CAIBrain@@QAEXABVCCharString@@_N@Z	008302d0	the call / reference to 0x0088B9E0 (respell_batch)
+?Run@T@@QAEXXZ	?SetAllStateGroupsEnabled@CThingAICreature@@QAEX_N@Z	008302e0	the self (respell_batch)
+?Run_0088b8c0@Sub@@QAEXXZ	?SetAllStateGroupsEnabled@CAIBrain@@QAEX_N@Z	008302e0	the call / reference to 0x0088B8C0 (respell_batch)

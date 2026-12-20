@@ -1,0 +1,5 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00a51190	LF6	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z	00a51190	
+00a511a0	LF6	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VC3DAnimationSequenceData@@@@SIXPAX@Z	00a511a0	
+00a52ce0	LF6	respell	X_self	self_other	?Reset@?$CCountedPointer@VC3DAnimationSequence@@@@QAEXPAVC3DAnimationSequence@@@Z	00a52ce0	
+00a52d90	LF6	respell	X_self	self_other	?Reset@?$CCountedPointer@VC3DAnimationSequenceData@@@@QAEXPAVC3DAnimationSequenceData@@@Z	00a52d90	

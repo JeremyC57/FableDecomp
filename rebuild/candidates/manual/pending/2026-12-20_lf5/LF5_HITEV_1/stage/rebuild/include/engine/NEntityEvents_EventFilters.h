@@ -1,0 +1,60 @@
+#ifndef FABLE_ENTITY_EVENT_FILTERS_H
+#define FABLE_ENTITY_EVENT_FILTERS_H
+#include "stlport/fable_containers.h"
+// Original Ego_r types acfe/ad38/ad79/af43; donor02c4bd00 constructors and argument types.
+namespace NEntityEvents {
+class CEventBase;class CEventHitBase;class CEventHitBy;class CEventHitBySpecialAbility;
+#ifdef FABLE_RETAIL_VILLAGER_INTERACTION_EVENT
+template<class F> class CConvFilterToCP {                    // Ego_r.pdb: F* Filter +0
+public:
+    CConvFilterToCP(const F& filter) : Filter(&filter) {}
+    bool operator()(const CCountedPointer<CEventBase>& event) const { return (*Filter)(event.Get()); }
+private:
+    const F* Filter;
+};
+class CIsEventOfType {
+public:
+    explicit CIsEventOfType(EEventType type) : Type(type) {}
+    bool operator()(const CEventBase* event) const { return event->GetType() == Type; }
+private:
+    EEventType Type;
+};
+#endif
+class CIsEventCreatedAfter {
+public:explicit CIsEventCreatedAfter(long frame):WorldFrame(frame){} bool operator()(const CEventBase*)const;
+private:long WorldFrame;
+};
+class CIsHitEventHitByShot {public:CIsHitEventHitByShot(){} bool operator()(const CEventHitBase*)const;};
+class CIsHitEventHitByMelee {public:CIsHitEventHitByMelee(){} bool operator()(const CEventHitBase*)const;};
+#ifdef FABLE_RETAIL_NENTITYEVENTS_CISHITEVENTHITBYEXPLOSION
+// LF5 opt-in (link-first, row 0x00810F60): Ego_r.pdb 0x00807080 + FableWin.pdb 0x025A7730
+// ??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z, out of line in retail at 0x00810F60, 0x10 before the
+// CIsHitEventHitByShot operator 0x00810F70 (Ego_r 0x00807090), as declared above. Declaration only.
+class CIsHitEventHitByExplosion {public:CIsHitEventHitByExplosion(){} bool operator()(const CEventHitBase*)const;};
+#endif
+#ifdef FABLE_RETAIL_NENTITYEVENTS_CISHITEVENTHITBY
+// chunk Q15 (row 0x00738A80): Ego_r.pdb CIsHitEventHitBy (4 bytes: CThing* HitBy +0); operator() inline in retail
+// (GetPHitBy 0x00810FC0, then `cmp eax,[HitBy]`). FableWin.pdb name set: CFilter_Bind2/3 instances with CIsHitEventHitBy@2.
+}
+class CThing;
+namespace NEntityEvents {
+// Ctor ??0CIsHitEventHitBy@NEntityEvents@@QAE@ABVCThing@@@Z; the PDB layout dump drops const, so HitBy's const is the ctor's.
+class CIsHitEventHitBy {public:explicit CIsHitEventHitBy(const CThing& thing):HitBy(&thing){} bool operator()(const CEventHitBase* event)const;
+private:const CThing* HitBy;
+};
+#endif
+class CIsHitEventBlocked:public std::unary_function<const CEventHitBase*,bool> {public:CIsHitEventBlocked(){} bool operator()(const CEventHitBase*)const;};
+}
+#ifdef FABLE_RETAIL_NENTITYEVENTS_CISHITEVENTHITBY
+#include "engine/NEntityEvents_CEventHitBase.h"
+#ifdef FABLE_RETAIL_NENTITYEVENTS_CISHITEVENTHITBY_LOCAL
+// Nested opt-in (hand3a w24, row 0x00738A80 GetEvent<const CEventHitBy, CFilter_Bind3<Melee, unary_negate<Blocked>, HitBy> >): the original
+// body with its named local -- Ego_d.pdb ??RCIsHitEventHitBy locals pevent, phit_by (CThing*) and FableWin.pdb 0x0250E970 (GetPHitBy result
+// stored to [ebp-4], then compared with HitBy). Same instructions; the local is one more candidate in the caller's block (c2 K), which
+// gives retail's esi = event data / edi = count block there. Body only: default path unchanged.
+inline bool NEntityEvents::CIsHitEventHitBy::operator()(const CEventHitBase* pevent)const{CThing* phit_by=pevent->GetPHitBy();return phit_by==HitBy;}
+#else
+inline bool NEntityEvents::CIsHitEventHitBy::operator()(const CEventHitBase* event)const{return event->GetPHitBy()==HitBy;}
+#endif
+#endif
+#endif

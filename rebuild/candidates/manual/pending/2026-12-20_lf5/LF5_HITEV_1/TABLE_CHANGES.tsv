@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NABUCEventBase@@@Z	00810f60	0094e530	respell_batch LF5_HITEV_1: every binder of this spelling is respelt (0094e530)
+delete	?cons_helper_008688c0@@YIXPAX@Z	008688c0	00810f70	respell_batch LF5_HITEV_1: every binder of this spelling is respelt (00810f70)
+add	??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z	00810f60	00810f60	respell_batch LF5_HITEV_1: the PDB spelling, bound by 00810f60

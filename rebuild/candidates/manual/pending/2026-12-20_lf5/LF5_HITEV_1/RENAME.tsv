@@ -1,0 +1,7 @@
+old	new	address	note
+?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@UAEEXZ	?IsKnockDown@CEventHitBase@NEntityEvents@@QBE_NXZ	00810f00	the self (respell_batch)
+?CanBeHitByMeleeStrike@@YI_NPAUCTCShotDefinitionBase@@@Z	?IsDecapitate@CEventHitBase@NEntityEvents@@QBE_NXZ	00810f10	the self (respell_batch)
+?Cons_val@@YIXPAUAlloc@@PAUPair@@PAD@Z	??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z	00810f60	the self (respell_batch)
+?Cons_val@@YIXPAUAlloc@@PAUPair@@PAD@Z	??RCIsHitEventHitByShot@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z	00810f70	the self (respell_batch)
+?cons_helper_008688c0@@YIXPAX@Z	?IsShotStrike@CHitParameters@@QBE_NXZ	00810f70	the call / reference to 0x008688C0 (respell_batch)
+??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NABUCEventBase@@@Z	??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z	0094e530	the call / reference to 0x00810F60 (respell_batch)

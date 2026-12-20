@@ -1,0 +1,4 @@
+address	field	old	new
+0073cc90	name	_unattributed::FreeSelf_0073cc90	CCountedPointer<NAnimationEntryBodge::CAnimEntryLite>::DeleteData
+0073d180	name	CCountedPointer_0073cc90::CCountedPointer_0073cc90	CCountedPointer<NAnimationEntryBodge::CAnimEntryLite>::CCountedPointer
+00863090	name	CCountedPointer_0073cc90::Reset	CCountedPointer<NAnimationEntryBodge::CAnimEntryLite>::Reset
