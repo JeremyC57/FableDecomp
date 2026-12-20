@@ -26079,7 +26079,7 @@ address	name	length	bytes
 0073cc90	_unattributed::FreeSelf_0073cc90	8	51e8261d4c0059c3
 00834970	_unattributed::FreeSelf_00834970	8	51e846a03c0059c3
 00a511a0	_unattributed::FreeSelf_00a511a0	8	51e816d81a0059c3
-00a8cb70	_unattributed::FreeSelf_00a8cb70	8	51e8461e170059c3
+00a8cb70	CCountedPointer<C3DBone2>::DeleteData	8	51e8461e170059c3
 00658e90	CTCVillage::GetBestPatrolTaskForThing	16	8d415450ff742408e8b9690000c20400
 006590c4	CTCVillage::GetBestTorchTaskForThing	16	8d414c50ff742408e8636f0000c20400
 006590d4	CTCVillage::GetBestHornTaskForThing	16	8d415050ff742408e8816f0000c20400

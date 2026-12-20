@@ -1,0 +1,4 @@
+?DeleteData@?$CCountedPointer@VC3DBone2@@@@SIXPAX@Z
+?DeleteData@?$CCountedPointer@VCNavRegionConnection@@@@SIXPAX@Z
+?Reset@?$CCountedPointer@VC3DAnimFileRootChunk@@@@QAEXPAVC3DAnimFileRootChunk@@@Z
+?Reset@?$CCountedPointer@VC3DMeshFileRootChunk@@@@QAEXPAVC3DMeshFileRootChunk@@@Z

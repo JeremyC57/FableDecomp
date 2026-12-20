@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00a7c0a0   RELOCATION_MATCH PASS   DeleteData
+00a8cb70   RELOCATION_MATCH PASS   DeleteData
+00a9a420   RELOCATION_MATCH PASS   Reset
+00a9ced0   RELOCATION_MATCH PASS   Reset
+
+WINS: 4
+  00a7c0a0 RELOCATION_MATCH CCountedPointer<CNavRegionConnection>::?DeleteData@?$CCountedPointer@VCNavRegionConnection@@@@SIXPAX@Z
+  00a8cb70 RELOCATION_MATCH _unattributed::?DeleteData@?$CCountedPointer@VC3DBone2@@@@SIXPAX@Z
+  00a9a420 RELOCATION_MATCH CCountedPointer<C3DAnimFileRootChunk>::?Reset@?$CCountedPointer@VC3DAnimFileRootChunk@@@@QAEXPAVC3DAnimFileRootChunk@@@Z
+  00a9ced0 RELOCATION_MATCH CCountedPointer_00a9cb20::?Reset@?$CCountedPointer@VC3DMeshFileRootChunk@@@@QAEXPAVC3DMeshFileRootChunk@@@Z

@@ -1,0 +1,4 @@
+SAME	0x00A7C0A0 new self (pickany) v 0x00A786C0 (pickany): ?DeleteData@?$CCountedPointer@VCNavRegionConnection@@@@SIXPAX@Z [comdat_cmp IDENTICAL]
+SAME	0x00A8CB70 new self (pickany) v 0x00A8B990 (pickany): ?DeleteData@?$CCountedPointer@VC3DBone2@@@@SIXPAX@Z [comdat_cmp IDENTICAL]
+SAME	0x00A9A420 new self (pickany) v 0x00A999B0 (pickany): ?Reset@?$CCountedPointer@VC3DAnimFileRootChunk@@@@QAEXPAVC3DAnimFileRootChunk@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00A9CED0 new self (pickany) v 0x00A9BBE0 (pickany): ?Reset@?$CCountedPointer@VC3DMeshFileRootChunk@@@@QAEXPAVC3DMeshFileRootChunk@@@Z [comdat_cmp IDENTICAL]

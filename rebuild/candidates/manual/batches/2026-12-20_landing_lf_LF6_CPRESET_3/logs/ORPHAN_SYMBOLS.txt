@@ -1,0 +1,2 @@
+?FreeSelf_00a8cb70@CClass_00a8cb70@@QAEXXZ	00a8cb70
+?OperatorDelete_thunk_00a7c0a0@@YIXPAX@Z	00a7c0a0

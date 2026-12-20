@@ -19405,7 +19405,7 @@ address	symbol	status	leaf_given
 00a7b940	?GetRegionID@CNavQuadTreeNode@@UBEJXZ	MATCH	?GetRegionID@CNavQuadTreeNode@@UBEJXZ
 00a7b950	?GetNodeType@CNavQuadTreeNode@@UBE?AW4ENavQuadTreeNodeType@@XZ	MATCH	?GetNodeType@CNavQuadTreeNode@@UBE?AW4ENavQuadTreeNodeType@@XZ
 00a7bf70	?CThingComponentSet_dtor@@YIXPAVCThingComponentSet@@@Z	RELOCATION_MATCH	??1CThingComponentSet@
-00a7c0a0	?OperatorDelete_thunk_00a7c0a0@@YIXPAX@Z	RELOCATION_MATCH	OperatorDelete_thunk_00a7c0a0
+00a7c0a0	?DeleteData@?$CCountedPointer@VCNavRegionConnection@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCNavRegionConnection@@@@SIXPAX@Z
 00a7cb50	??$for_each@PAPAVCANavQuadTreeNode@@VCDeleteNavNode@@@std@@YI?AVCDeleteNavNode@@PAPAVCANavQuadTreeNode@@0V1@@Z	RELOCATION_MATCH	??$for_each@
 00a7d050	?Find_00a7d050@@YIPAJPAJ0ABJUCIteratorTag@@@Z	MATCH	Find_00a7d050
 00a7d0e0	??$__find@PAJJ@std@@YIPAJPAJ0ABJABUrandom_access_iterator_tag@0@@Z	MATCH	__find
@@ -19546,7 +19546,7 @@ address	symbol	status	leaf_given
 00a8b4c0	?RelocateData@C3DMesh2@@UAEXJPAX0J@Z	RELOCATION_MATCH	RelocateData
 00a8b5f0	?GetUsedBones@C3DMesh2@@QAEXAAUCBoolArray@@@Z	RELOCATION_MATCH	GetUsedBones
 00a8ca00	?CanRelocateData@C3DMesh2@@UBE_NJ@Z	RELOCATION_MATCH	?CanRelocateData@C3DMesh2@@UBE_NJ@Z
-00a8cb70	?FreeSelf_00a8cb70@CClass_00a8cb70@@QAEXXZ	RELOCATION_MATCH	FreeSelf_00a8cb70
+00a8cb70	?DeleteData@?$CCountedPointer@VC3DBone2@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VC3DBone2@@@@SIXPAX@Z
 00a8d5c0	?UninitFillN_CPairCountedRef8_00a8d5c0@@YIPAUCPairCountedRef8@@PAU1@KABU1@UCRetailAllocator@@@Z	MATCH	UninitFillN_CPairCountedRef8_00a8d5c0
 00a8d750	??0?$vector@GV?$allocator@G@std@@@std@@QAE@I@Z	RELOCATION_MATCH	??0?$vector@G
 00a8d7c0	?DeleteData@?$CCountedPointer@VCScopedMemoryHandle@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@
@@ -31618,3 +31618,5 @@ address	symbol	status	leaf_given
 00566320	?Size@?$CPersistContext_TransferableVector@H@@EAEJXZ	RELOCATION_MATCH	?Size@?$CPersistContext_TransferableVector@H@@EAEJXZ
 006144b0	?Size@?$CPersistContext_TransferableVector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@EAEJXZ	RELOCATION_MATCH	?Size@?$CPersistContext_TransferableVector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@EAEJXZ
 0074cd90	?Size@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEJXZ	RELOCATION_MATCH	?Size@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEJXZ
+00a9a420	?Reset@?$CCountedPointer@VC3DAnimFileRootChunk@@@@QAEXPAVC3DAnimFileRootChunk@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VC3DAnimFileRootChunk@@@@QAEXPAVC3DAnimFileRootChunk@@@Z
+00a9ced0	?Reset@?$CCountedPointer@VC3DMeshFileRootChunk@@@@QAEXPAVC3DMeshFileRootChunk@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VC3DMeshFileRootChunk@@@@QAEXPAVC3DMeshFileRootChunk@@@Z

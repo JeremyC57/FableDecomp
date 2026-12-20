@@ -1,17 +1,12 @@
-// CClass_00a8cb70::FreeSelf_00a8cb70() -- releases the object's own block through operator delete @ 0x00BFE9BC (no destructor runs)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A8CB70, oracle length 8 bytes.
-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); the batch README records the lane verdict.
-//
-// Retail bytes:  push ecx ; call 0xbfe9bc ; pop ecx ; ret 
-// Tiny-body shape `FreeSelf` synthesised from the instruction pattern (the class comes from the
-// manifest label when it is a plain class name, else the method is landed under a descriptive
-// placeholder); member names are descriptive. The one-slot cleanup is `pop ecx`, which the lander's size-pragma sweep reproduces.
-struct CClass_00a8cb70 {
-    void FreeSelf_00a8cb70();
-};
-
-void CClass_00a8cb70::FreeSelf_00a8cb70()
-{
-    ::operator delete(this);
-}
+// CCountedPointer<C3DBone2>::DeleteData(void* data) -- the count block's per-type deleter: deletes the trivially destructible bone record
+// Leaf: ?DeleteData@?$CCountedPointer@VC3DBone2@@@@SIXPAX@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A8CB70, oracle length 8 bytes, static __fastcall (pointer in ecx).
+// Retail bytes:  push ecx ; call operator delete 0x00BFE9BC ; pop ecx ; ret
+// Name (LF6 link-first, 2026-12-19): FableWin.pdb 0x033698A0 (one PDB set) ?DeleteData@?$CCountedPointer@VC3DBone2@@@@SIXPAX@Z; the count
+//   blocks built for this T store 0x00A8CB70 under it (link probe wrong binding: they bound the pick-any copy in C3DMesh2::InitialiseBones
+//   0x00A8B990). Was a free FreeSelf member stand-in on an empty class.
+// Form: an explicit instantiation of the shared engine/CCountedPointer.h DeleteData (the in-class `delete static_cast<T*>(data)` body), pick-any
+//   like every other instance of the template; T from the shared engine/C3DBone2.h (no destructor).
+#include "engine/CCountedPointer.h"
+#include "engine/C3DBone2.h"
+template void CCountedPointer<C3DBone2>::DeleteData(void* data);
