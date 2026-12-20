@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0056c880   RELOCATION_MATCH PASS   CCountedPointer
+
+WINS: 1
+  0056c880 RELOCATION_MATCH CCountedPointer_0056c0f0::??0?$CCountedPointer@VCBase@NCameraModes@@@@QAE@PAVCBase@NCameraModes@@@Z

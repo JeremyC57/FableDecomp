@@ -74,6 +74,11 @@ public:
 };
 
 class CGameCameraManager;
+// Caller edit (LF6_CPCALL_2): the StandInSink stand-in body of CCountedPointer<NCameraModes::CBase>::CCountedPointer(CBase*) retires. The
+//   shared header's own body, kept visible but out of line (VISIBLE_CALLED_CTOR), gives the same leaf, and this TU's pick-any copy is now
+//   comdat_cmp IDENTICAL to the home 0x0056C880 (78 bytes; the stand-in copy was 29), as is the DeleteData copy it adds (row 0x0056C0F0).
+#define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
+#define FABLE_RETAIL_CCOUNTEDPOINTER_VISIBLE_CALLED_CTOR
 #include "engine/CCountedPointer.h"
 namespace NCameraModes {
     class CBase { public:
@@ -190,11 +195,6 @@ template <> bool CThingSearchTools::GetPFirstThing<CThingFilter_HasScriptName, C
 {
     *out = (CThing*)StandInSink((int)this, *(const int*)&filter);
     return *out != 0;
-}
-template <> CCountedPointer<NCameraModes::CBase>::CCountedPointer(NCameraModes::CBase* data)
-{
-    Data = data;
-    Info = (CCPPointerInfo*)StandInSink((int)data, 0);
 }
 template <> CCountedPointer<NCameraModes::CBase>::~CCountedPointer()
 {

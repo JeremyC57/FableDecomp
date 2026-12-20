@@ -1,0 +1,7 @@
+SAME	0x0056C880 new self (pickany) v 0x0056BE00 (pickany): ??0?$CCountedPointer@VCBase@NCameraModes@@@@QAE@PAVCBase@NCameraModes@@@Z [comdat_cmp IDENTICAL]
+SAME	0x0056C880 new self (pickany) v 0x00698D10 (pickany): ??0?$CCountedPointer@VCBase@NCameraModes@@@@QAE@PAVCBase@NCameraModes@@@Z [comdat_cmp IDENTICAL]
+SAME	0x0056C880 new self (pickany) v 0x00699970 (pickany): ??0?$CCountedPointer@VCBase@NCameraModes@@@@QAE@PAVCBase@NCameraModes@@@Z [comdat_cmp IDENTICAL]
+SAME	0x0056C880 new self (pickany) v 0x00699A50 (pickany): ??0?$CCountedPointer@VCBase@NCameraModes@@@@QAE@PAVCBase@NCameraModes@@@Z [comdat_cmp IDENTICAL]
+SAME	0x0056C880 new self (pickany) v 0x0069A2A0 (pickany): ??0?$CCountedPointer@VCBase@NCameraModes@@@@QAE@PAVCBase@NCameraModes@@@Z [comdat_cmp IDENTICAL]
+SAME	0x0056C880 new self (pickany) v 0x0069E460 (pickany): ??0?$CCountedPointer@VCBase@NCameraModes@@@@QAE@PAVCBase@NCameraModes@@@Z [comdat_cmp IDENTICAL]
+SAME	0x0056C880 new self (pickany) v 0x0069E5D0 (pickany): ??0?$CCountedPointer@VCBase@NCameraModes@@@@QAE@PAVCBase@NCameraModes@@@Z [comdat_cmp IDENTICAL]

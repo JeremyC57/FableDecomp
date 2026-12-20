@@ -1,0 +1,1 @@
+OUTSIDE	0x0056C880 new self (pickany) v 0x00636E90 (pickany): ??0?$CCountedPointer@VCBase@NCameraModes@@@@QAE@PAVCBase@NCameraModes@@@Z [comdat_cmp DIFFERENT from the home; 0x00636E90's include closure holds no kit file, so the copy is HEAD's: pre-existing, listed; unreferenced]

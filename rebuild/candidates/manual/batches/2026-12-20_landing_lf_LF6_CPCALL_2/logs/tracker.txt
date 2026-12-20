@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	0056c880	split_fixable	->	agree_pdb	1	??0?$CCountedPointer@VCBase@NCameraModes@@@@QAE@PAVCBase@NCameraModes@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

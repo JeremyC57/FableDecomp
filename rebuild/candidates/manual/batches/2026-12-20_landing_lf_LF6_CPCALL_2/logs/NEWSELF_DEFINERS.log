@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 29644 landed candidate objects
+orphan check: symbol cache 29643 hits, 1 compiled ($S/orphan_cache)
+  ??0?$CCountedPointer@VCBase@NCameraModes@@@@QAE@PAVCBase@NCameraModes@@@Z: 7 landed objects define or reference it, 7 not cleared
