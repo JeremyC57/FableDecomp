@@ -1,0 +1,7 @@
+old	new	address	note
+??1A@@QAE@XZ	??1CCharString@@QAE@XZ	00564870	the call / reference to 0x0099EAE0 (respell_batch)
+??1B@@QAE@XZ	??1CWideString@@QAE@XZ	00564870	the call / reference to 0x0099B510 (respell_batch)
+?Dest_val_CSymbolInfo___@@YIXPAUDestPair@@@Z	?DeleteConstantBuffers@CEngineWaterRenderer@@AAEXXZ	00b6d4b0	the self (respell_batch)
+??1A@@QAE@XZ	?Uninitialise@CIndexBuffer@@QAEXXZ	00b6d4b0	the call / reference to 0x00AC1EE0 (respell_batch)
+??1B@@QAE@XZ	?Uninitialise@CVertexBufferWin32@@QAEXXZ	00b6d4b0	the call / reference to 0x00A63200 (respell_batch)
+?DeleteConstantBuffers@CEngineWaterRenderer@@AAEXXZ	?DeleteConstantBuffers@CEngineWaterRenderer@@AAEXXZ	00b71880	a definition inside the object with no retail target (HAND, map only) (respell_batch)
