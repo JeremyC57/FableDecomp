@@ -1,0 +1,15 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00c3acc0	CX1	respell	X_self	self_other	??1?$PKCTRList@USDriverIndexNode@@@@UAE@XZ	00c3acc0,00c3adc0	
+00c3adc0	CX1	respell	X_self	self_other	??_G?$PKCTRList@USDriverIndexNode@@@@UAEPAXI@Z	00c3adc0	
+00c3acf0	CX1	respell	X_self	self_other	?MorphToArray@?$PKCTRList@USDriverIndexNode@@@@UAEXXZ	00c3acf0	
+00c3ad00	CX1	respell	X_self	self_other	?MorphToTree@?$PKCTRList@USDriverIndexNode@@@@UAEXXZ	00c3ad00	
+00c3ad10	CX1	respell	X_self	self_other	?Find@?$PKCTRList@USDriverIndexNode@@@@UAEPAUSDriverIndexNode@@PBU2@@Z	00c3ad10	
+00c3ad30	CX1	respell	X_self	self_other	?Remove@?$PKCTRList@USDriverIndexNode@@@@UAEXPAUSDriverIndexNode@@@Z	00c3ad30	
+00c3ad50	CX1	respell	X_self	self_other	?Add@?$PKCTRList@USDriverIndexNode@@@@UAEXPAUSDriverIndexNode@@@Z	00c3ad50	
+00c3b250	CX1	respell	X_self	self_other	??1?$PKCTRList@USSampleIndexNode@@@@UAE@XZ	00c3b250,00c3b350	
+00c3b350	CX1	respell	X_self	self_other	??_G?$PKCTRList@USSampleIndexNode@@@@UAEPAXI@Z	00c3b350	
+00c3b280	CX1	respell	X_self	self_other	?MorphToArray@?$PKCTRList@USSampleIndexNode@@@@UAEXXZ	00c3b280	
+00c3b290	CX1	respell	X_self	self_other	?MorphToTree@?$PKCTRList@USSampleIndexNode@@@@UAEXXZ	00c3b290	
+00c3b2a0	CX1	respell	X_self	self_other	?Find@?$PKCTRList@USSampleIndexNode@@@@UAEPAUSSampleIndexNode@@PBU2@@Z	00c3b2a0	
+00c3b2c0	CX1	respell	X_self	self_other	?Remove@?$PKCTRList@USSampleIndexNode@@@@UAEXPAUSSampleIndexNode@@@Z	00c3b2c0	
+00c3b2e0	CX1	respell	X_self	self_other	?Add@?$PKCTRList@USSampleIndexNode@@@@UAEXPAUSSampleIndexNode@@@Z	00c3b2e0	

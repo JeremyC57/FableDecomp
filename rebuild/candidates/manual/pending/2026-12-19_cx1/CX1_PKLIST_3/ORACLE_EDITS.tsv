@@ -1,0 +1,15 @@
+address	field	old	new
+00c3acc0	name	_global::SetMemberConst_00c3acc0	PKCTRList<SDriverIndexNode>::~PKCTRList
+00c3adc0	name	CVtable_012b54e8::`scalar deleting destructor'	PKCTRList<SDriverIndexNode>::`scalar deleting destructor'
+00c3acf0	name	sub_00c3acf0	PKCTRList<SDriverIndexNode>::MorphToArray
+00c3ad00	name	sub_00c3ad00	PKCTRList<SDriverIndexNode>::MorphToTree
+00c3ad10	name	CVtable_012b54e8::vfunc_7	PKCTRList<SDriverIndexNode>::Find
+00c3ad30	name	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	PKCTRList<SDriverIndexNode>::Remove
+00c3ad50	name	CVtable_012b54e8::vfunc_9	PKCTRList<SDriverIndexNode>::Add
+00c3b250	name	_global::SetMemberConst_00c3b250	PKCTRList<SSampleIndexNode>::~PKCTRList
+00c3b350	name	CVtable_012b55c0::`scalar deleting destructor'	PKCTRList<SSampleIndexNode>::`scalar deleting destructor'
+00c3b280	name	sub_00c3b280	PKCTRList<SSampleIndexNode>::MorphToArray
+00c3b290	name	sub_00c3b290	PKCTRList<SSampleIndexNode>::MorphToTree
+00c3b2a0	name	CVtable_012b55c0::vfunc_7	PKCTRList<SSampleIndexNode>::Find
+00c3b2c0	name	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	PKCTRList<SSampleIndexNode>::Remove
+00c3b2e0	name	CVtable_012b55c0::vfunc_9	PKCTRList<SSampleIndexNode>::Add
