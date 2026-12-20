@@ -94,3 +94,4 @@ order	unit	route	addresses_or_count	est_moves	depends_on	notes
 93	addr:LF-LF5:LDCACHE_1	D	00bddd90	1		coordinator 2026-12-19 night: link-first LF5 may edit these 1 parked D6 rows (PDB respells off shared made-up stand-ins; no home change)
 94	addr:LF-LF5:PERSISTVEC_1	D	0040f9d0 00411250 0049b060 0049b070 0049b0b0 004aa410 004cbd30 00566320 00614420 00614430 00614450 006144b0 0074cd90 007b4010 007b41a0 00614230 00615e10	17		coordinator 2026-12-19 night: link-first LF5 may edit these 17 parked D6 rows (PDB respells off shared made-up stand-ins; no home change)
 95	addr:LF-LF5:TCUNLOAD_1	D	00744f80 007fb230	2		coordinator 2026-12-19: link-first LF5 may edit these 2 parked rows (D6_shared_other.part1.tsv)
+96	addr:LF-LF5:PERSISTVEC_2	D	0049b860 0057f754 00580159 005c0e41 005c20d8 00614000 006c9de0 006d3810 006d4180 006d4aa0 0074cda0 0074cdd0 007b5310	13		coordinator 2026-12-20: link-first LF5 may edit these 13 parked rows (D6_shared_other.part1.tsv)
