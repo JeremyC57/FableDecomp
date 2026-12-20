@@ -1,0 +1,5 @@
+00c55510.obj : error LNK2005: _Forward already defined in 00c554e0.obj
+00c55540.obj : error LNK2005: _Forward already defined in 00c554e0.obj
+00c55570.obj : error LNK2005: _Forward already defined in 00c554e0.obj
+00c555a0.obj : error LNK2005: _Forward already defined in 00c554e0.obj
+00c555d0.obj : error LNK2005: _Forward already defined in 00c554e0.obj

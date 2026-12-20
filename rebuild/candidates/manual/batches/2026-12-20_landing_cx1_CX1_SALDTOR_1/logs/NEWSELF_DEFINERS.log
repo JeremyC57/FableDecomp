@@ -1,0 +1,9 @@
+orphan check: 6 symbols to census (--symbols)
+orphan check: 15 landed candidate objects
+orphan check: symbol cache 15 hits, 0 compiled ($S/orphan_cache)
+  ??1CSalRenderDisableMMX@@UAE@XZ: 7 landed objects define or reference it, 7 not cleared
+  ??1CSalRenderDisableSSE2@@UAE@XZ: 7 landed objects define or reference it, 7 not cleared
+  ??1CSalRenderPanDelayMMX@@UAE@XZ: 7 landed objects define or reference it, 7 not cleared
+  ??1CSalRenderPanDelaySSE2@@UAE@XZ: 7 landed objects define or reference it, 7 not cleared
+  ??1CSalRenderPanMMX@@UAE@XZ: 7 landed objects define or reference it, 7 not cleared
+  ??1CSalRenderPanSSE2@@UAE@XZ: 7 landed objects define or reference it, 7 not cleared

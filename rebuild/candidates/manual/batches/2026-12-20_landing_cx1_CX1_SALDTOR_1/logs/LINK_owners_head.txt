@@ -1,0 +1,7 @@
+rc=145 LNK2005/LNK1169 lines=6
+00c55510.obj : error LNK2005: _Forward already defined in 00c554e0.obj
+00c55540.obj : error LNK2005: _Forward already defined in 00c554e0.obj
+00c55570.obj : error LNK2005: _Forward already defined in 00c554e0.obj
+00c555a0.obj : error LNK2005: _Forward already defined in 00c554e0.obj
+00c555d0.obj : error LNK2005: _Forward already defined in 00c554e0.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_cx1_CX1_SALDTOR_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

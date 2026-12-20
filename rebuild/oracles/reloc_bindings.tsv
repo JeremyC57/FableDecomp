@@ -44287,9 +44287,6 @@ _ForwardTarget_00c46dc0	00c46dc0	00c466b0
 _ForwardTarget_00c4aa30	00c4aa30	00c3aa30
 _ForwardTarget_00c4b270	00c4b270	00c3a9d0
 _ForwardTarget_00c4d440	00c4d440	00c3e330
-_ForwardTarget_00c6cac0	00c6cac0	00c554e0
-_ForwardTarget_00c6da30	00c6da30	00c55510
-_ForwardTarget_00c6e780	00c6e780	00c55540
 _ForwardTarget_00c715d0	00c715d0	00c716c0
 _ForwardTarget_00ca8940	00ca8940	00ca7200
 _ForwardTarget_00cb1890	00cb1890	00ca7a10
@@ -46263,3 +46260,12 @@ __real@40c90fdb	0128f608	00b4ac10
 ??_GCPKDecompressedStream@@QAEPAXI@Z	00c48750	00c48750
 ?IsPointInside@CTCGatherPointBuilding@@MBE_NABVC3DVector@@@Z	007ffd40	007ffd40
 ??1CBaseOutputPin@@UAE@XZ	00ca85e0	00ca85e0
+??1CSalRenderPanDelaySSE2@@UAE@XZ	00c554e0	00c554e0
+??1CSalRenderPanDelay@@UAE@XZ	00c6cac0	00c554e0
+??1CSalRenderPanSSE2@@UAE@XZ	00c55510	00c55510
+??1CSalRenderPan@@UAE@XZ	00c6da30	00c55510
+??1CSalRenderDisableSSE2@@UAE@XZ	00c55540	00c55540
+??1CSalRenderDisable@@UAE@XZ	00c6e780	00c55540
+??1CSalRenderPanDelayMMX@@UAE@XZ	00c55570	00c55570
+??1CSalRenderPanMMX@@UAE@XZ	00c555a0	00c555a0
+??1CSalRenderDisableMMX@@UAE@XZ	00c555d0	00c555d0

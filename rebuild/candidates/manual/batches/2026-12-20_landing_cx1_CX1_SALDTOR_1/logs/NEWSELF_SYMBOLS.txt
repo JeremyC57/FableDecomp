@@ -1,0 +1,6 @@
+??1CSalRenderDisableMMX@@UAE@XZ
+??1CSalRenderDisableSSE2@@UAE@XZ
+??1CSalRenderPanDelayMMX@@UAE@XZ
+??1CSalRenderPanDelaySSE2@@UAE@XZ
+??1CSalRenderPanMMX@@UAE@XZ
+??1CSalRenderPanSSE2@@UAE@XZ
