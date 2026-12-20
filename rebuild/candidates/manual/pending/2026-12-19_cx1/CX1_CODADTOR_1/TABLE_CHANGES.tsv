@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	_ForwardTarget_00c3cf40	00c3cf40	00c3d0d0	respell_batch CX1_CODADTOR_1: every binder of this spelling is respelt (00c3d0d0,00c3d0e0)
+add	??1CCodaSource@@UAE@XZ	00c3cf40	00c3d0d0	respell_batch CX1_CODADTOR_1: the PDB spelling, bound by 00c3d0d0

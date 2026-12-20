@@ -1,0 +1,3 @@
+address	field	old	new
+00c3d0d0	name	_global::TailJmp__CAIStateGroup_CreatureUseCoverBase_00c3d0d0	CCoda2DSource::~CCoda2DSource
+00c3d0e0	name	_global::TailJmp__CAIStateGroup_CreatureUseCoverBase_00c3d0e0	CCoda3DSource::~CCoda3DSource

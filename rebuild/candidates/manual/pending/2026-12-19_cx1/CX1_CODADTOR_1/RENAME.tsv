@@ -1,0 +1,5 @@
+old	new	address	note
+_Forward	??1CCoda2DSource@@UAE@XZ	00c3d0d0	the self (respell_batch)
+_ForwardTarget_00c3cf40	??1CCodaSource@@UAE@XZ	00c3d0d0	the call / reference to 0x00C3CF40 (respell_batch)
+_Forward	??1CCoda3DSource@@UAE@XZ	00c3d0e0	the self (respell_batch)
+_ForwardTarget_00c3cf40	??1CCodaSource@@UAE@XZ	00c3d0e0	the call / reference to 0x00C3CF40 (respell_batch)
