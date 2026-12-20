@@ -1,0 +1,11 @@
+action	symbol	target	witness	note
+delete	?Erase@CRetailVector_elem20@@QAEPAUSElement20@@PAU2@0@Z	0046ad17	0046acce	respell_batch LF19_ELEM20RESIZE_1: every binder of this spelling is respelt (0046acce)
+delete	?Erase_005c1ecc@CRetailVector_elem20@@QAEPAUSElement20@@PAU2@0@Z	005c1ecc	005c2a13	respell_batch LF19_ELEM20RESIZE_1: every binder of this spelling is respelt (005c2a13)
+delete	?Insert@CRetailVector_elem20@@QAEXPAUSElement20@@KABU2@@Z	0046ad59	0046acce	respell_batch LF19_ELEM20RESIZE_1: every binder of this spelling is respelt (0046acce)
+delete	?Insert_005c2831@CRetailVector_elem20@@QAEXPAUSElement20@@KABU2@@Z	005c2831	005c2a13	respell_batch LF19_ELEM20RESIZE_1: every binder of this spelling is respelt (005c2a13)
+delete	?SetAt@CSoundPairArray@@QAEXJABUSSoundPairEntry@@@Z	005c2a13	005c2a5c	respell_batch LF19_ELEM20RESIZE_1: every binder of this spelling is respelt (005c2a5c)
+add	?erase@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@QAEPAVCSoundBankEntry@@PAV3@0@Z	0046ad17	0046acce	respell_batch LF19_ELEM20RESIZE_1: the PDB spelling, bound by 0046acce
+add	?_M_fill_insert@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@QAEXPAVCSoundBankEntry@@IABV3@@Z	0046ad59	0046acce	respell_batch LF19_ELEM20RESIZE_1: the PDB spelling, bound by 0046acce
+add	?resize@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXIABVCItem@NInventory@@@Z	005c2a13	005c2a13	respell_batch LF19_ELEM20RESIZE_1: the PDB spelling, bound by 005c2a13
+add	?_M_fill_insert@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXPAVCItem@NInventory@@IABV34@@Z	005c2831	005c2a13	respell_batch LF19_ELEM20RESIZE_1: the PDB spelling, bound by 005c2a13
+add	?Resize@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXJ@Z	005c2a5c	005c2a5c	respell_batch LF19_ELEM20RESIZE_1: the PDB spelling, bound by 005c2a5c
