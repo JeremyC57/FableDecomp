@@ -1,0 +1,2 @@
+address	head_leaf	new_leaf	map_old	map_new
+00778210	?push_back@CGoodsPlaceVector@@QAEXABUSGoodsPlace@@@Z	?push_back@?$vector@UGoodsPlace@CTCShop@@V?$allocator@UGoodsPlace@CTCShop@@@std@@@std@@QAEXABUGoodsPlace@CTCShop@@@Z	?_M_insert_overflow@CGoodsPlaceVector@@QAEXPAUSGoodsPlace@@ABU2@ABU__true_type@@K_N@Z	?_M_insert_overflow@?$vector@UGoodsPlace@CTCShop@@V?$allocator@UGoodsPlace@CTCShop@@@std@@@std@@IAEXPAUGoodsPlace@CTCShop@@ABU34@ABU__false_type@2@I_N@Z

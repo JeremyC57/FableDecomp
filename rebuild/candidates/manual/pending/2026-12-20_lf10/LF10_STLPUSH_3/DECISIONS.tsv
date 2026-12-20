@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+00778210	?push_back@?$vector@UGoodsPlace@CTCShop@@V?$allocator@UGoodsPlace@CTCShop@@@std@@@std@@QAEXABUGoodsPlace@CTCShop@@@Z	pdb	Ego_r.pdb + FableWin.pdb; caller 0x00774B40 (the second binding at 0x00778210, CTCShop::CGoodsPlaceVector::push_back from 0x007748E0, stays an alias line)	A
