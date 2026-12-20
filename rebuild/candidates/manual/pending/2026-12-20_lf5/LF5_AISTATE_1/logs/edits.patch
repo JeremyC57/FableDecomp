@@ -1,0 +1,218 @@
+diff --git a/rebuild/include/engine/CAIBrain.h b/rebuild/include/engine/CAIBrain.h
+index 563e27342d..6ba08e936c 100644
+--- a/rebuild/include/engine/CAIBrain.h
++++ b/rebuild/include/engine/CAIBrain.h
+@@ -89,6 +89,13 @@ public:
+ // layout change. Needs an EScriptAIPriority declaration first (engine/CThingAICreature.h FABLE_RETAIL_CTHINGAICREATURE_SCRIPTPRIORITY).
+     EScriptAIPriority GetCurrentStateGroupScriptPriority() const;        // 0x0088B760
+ #endif
++#ifdef FABLE_RETAIL_CAIBRAIN_STATEGROUPENABLED
++    // LF5 opt-in (link-first, rows 0x008302C0 / 0x008302D0, the CThingAICreature PBrain forwarders): Ego_r.pdb / FableWin.pdb
++    // ?IsStateGroupPresentAndEnabled@CAIBrain@@QBE_NABVCCharString@@@Z (landed 0x0088B980) and ?SetStateGroupEnabled@CAIBrain@@QAEXABVCCharString@@_N@Z
++    // (landed 0x0088B9E0), both public. Declarations only: no layout change. Needs a CCharString declaration first.
++    bool IsStateGroupPresentAndEnabled(const CCharString& name) const;  // 0x0088B980
++    void SetStateGroupEnabled(const CCharString& name, bool enabled);   // 0x0088B9E0
++#endif
+ #ifdef FABLE_RETAIL_CAIBRAIN_SETALLSTATEGROUPSENABLED
+     // NF378 add-only opt-in (row 0x0088B8C0): Ego_r.pdb / FableWin.pdb ?SetAllStateGroupsEnabled@CAIBrain@@QAEX_N@Z (public).
+     void SetAllStateGroupsEnabled(bool enabled);                         // 0x0088B8C0
+diff --git a/rebuild/include/engine/CThingAICreature.h b/rebuild/include/engine/CThingAICreature.h
+index 602cbfbc1e..c10259b21a 100644
+--- a/rebuild/include/engine/CThingAICreature.h
++++ b/rebuild/include/engine/CThingAICreature.h
+@@ -109,6 +109,12 @@ public:
+ #endif
+     // Header wave 2026-11-03 (row 0x00522A20): Ego_r.pdb ?Alloc@CThingAICreature@@SIPAVCClass@@XZ.
+     static CClass* __fastcall Alloc();
++#ifdef FABLE_RETAIL_CTHINGAICREATURE_ISSTATEGROUPPRESENTANDENABLED
++    // LF5 opt-in (link-first, row 0x008302C0): Ego_r.pdb 0x005370E0 + FableWin.pdb 0x01D763A0
++    // ?IsStateGroupPresentAndEnabled@CThingAICreature@@QBE_NABVCCharString@@@Z, out of line in retail at 0x008302C0 (`mov ecx,[ecx+1A8h] ;
++    // jmp CAIBrain::IsStateGroupPresentAndEnabled 0x0088B980`, the PBrain forwarder before SetStateGroupEnabled 0x008302D0). Declaration only.
++    bool IsStateGroupPresentAndEnabled(const CCharString& name) const;  // 0x008302C0
++#endif
+ #ifdef FABLE_RETAIL_CTHINGAICREATURE_STATEGROUPENABLED
+     // Retail opt-in (w22 agent2007, row 0x006DE8C0 CTCTrophy::OnShowTrophyPerformAction): Ego_r.pdb / FableWin.pdb
+     // ?SetStateGroupEnabled@CThingAICreature@@QAEXABVCCharString@@_N@Z, out of line in retail at 0x008302D0 (`mov ecx,[ecx+1A8h] ; jmp
+diff --git a/rebuild/src/compiled/00/83/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_008302c0.cpp b/rebuild/src/compiled/00/83/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_008302c0.cpp
+index 21bea8589b..46ac8c2156 100644
+--- a/rebuild/src/compiled/00/83/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_008302c0.cpp
++++ b/rebuild/src/compiled/00/83/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_008302c0.cpp
+@@ -1,12 +1,43 @@
+-// Forwarder to a member of the sub-object pointer at this+0x1a8. VC7.1 tail-calls
+-// Leaf: ?Run@T@@QAEXXZ
+-// a void member->void member forward, so retail is `mov ecx,[ecx+d]; jmp rel32`.
+-#pragma pack(push,1)
+-struct Sub { void Run_0088b980(); };
+-struct T {
+-    char pad[0x1a8];
+-    Sub* sub;
+-    void Run();
+-};
+-#pragma pack(pop)
+-void T::Run() { this->sub->Run_0088b980(); }
+\ No newline at end of file
++// bool CThingAICreature::IsStateGroupPresentAndEnabled(const CCharString&) const -- whether the brain has the named state group and it is enabled (asks PBrain)
++// Leaf: ?IsStateGroupPresentAndEnabled@CThingAICreature@@QBE_NABVCCharString@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008302C0, `mov ecx,[ecx+1A8h] ; jmp 0x0088B980` (PBrain's object, then CAIBrain::IsStateGroupPresentAndEnabled).
++// Name evidence: Ego_r.pdb 0x005370E0 + FableWin.pdb 0x01D763A0 ?IsStateGroupPresentAndEnabled@CThingAICreature@@QBE_NABVCCharString@@@Z; Ego_r donor order IsStateGroupPresentAndEnabled 0x005370E0 / SetStateGroupEnabled
++//   0x005370F0 / SetAllStateGroupsEnabled 0x00537100 = retail 0x008302C0 / 0x008302D0 / 0x008302E0 (0x10 apart). Was the shared stand-in
++//   ?Run@T@@QAEXXZ (local T / Sub models, 44 definers: group-1 collision). Form and include set: the landed sibling forwarder 0x00830130
++//   CThingAICreature::IsBrainUpdateZoneActiveThisFrame (PBrain is declared by DEBUGRENDER).
++#define FABLE_RETAIL_CTHINGAICREATURE_ISSTATEGROUPPRESENTANDENABLED
++#define FABLE_RETAIL_CAIBRAIN_STATEGROUPENABLED
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CTHINGAICREATURE_VSLOTS2
++#define FABLE_RETAIL_CTHINGAICREATURE_DRAINED
++#define FABLE_RETAIL_CTHINGAICREATURE_HOMEBUILDING
++#define FABLE_RETAIL_CTHINGAICREATURE_SAVE
++#define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
++#define FABLE_RETAIL_CTHINGAICREATURE_DEBUGRENDER
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#include "fable_string.h"
++#include "engine/CDefClassBase.h"
++#include "engine/CThing.h"
++#include "engine/CDefPointer.h"
++#include "stlport/fable_containers.h"
++#include "engine/EMovementType.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingCreatureDef.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CAIBrain.h"
++
++bool CThingAICreature::IsStateGroupPresentAndEnabled(const CCharString& name) const
++{
++    return PBrain->IsStateGroupPresentAndEnabled(name);
++}
+diff --git a/rebuild/src/compiled/00/83/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_008302d0.cpp b/rebuild/src/compiled/00/83/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_008302d0.cpp
+index 41fca4e68b..6bca28d506 100644
+--- a/rebuild/src/compiled/00/83/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_008302d0.cpp
++++ b/rebuild/src/compiled/00/83/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_008302d0.cpp
+@@ -1,12 +1,43 @@
+-// Forwarder to a member of the sub-object pointer at this+0x1a8. VC7.1 tail-calls
+-// Leaf: ?Run@T@@QAEXXZ
+-// a void member->void member forward, so retail is `mov ecx,[ecx+d]; jmp rel32`.
+-#pragma pack(push,1)
+-struct Sub { void Run_0088b9e0(); };
+-struct T {
+-    char pad[0x1a8];
+-    Sub* sub;
+-    void Run();
+-};
+-#pragma pack(pop)
+-void T::Run() { this->sub->Run_0088b9e0(); }
+\ No newline at end of file
++// void CThingAICreature::SetStateGroupEnabled(const CCharString&, bool) -- enables or disables the named state group of the creature's brain (PBrain)
++// Leaf: ?SetStateGroupEnabled@CThingAICreature@@QAEXABVCCharString@@_N@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008302D0, `mov ecx,[ecx+1A8h] ; jmp 0x0088B9E0` (PBrain's object, then CAIBrain::SetStateGroupEnabled).
++// Name evidence: Ego_r.pdb 0x005370F0 + FableWin.pdb 0x01D763D0 ?SetStateGroupEnabled@CThingAICreature@@QAEXABVCCharString@@_N@Z; Ego_r donor order IsStateGroupPresentAndEnabled 0x005370E0 / SetStateGroupEnabled
++//   0x005370F0 / SetAllStateGroupsEnabled 0x00537100 = retail 0x008302C0 / 0x008302D0 / 0x008302E0 (0x10 apart). Was the shared stand-in
++//   ?Run@T@@QAEXXZ (local T / Sub models, 44 definers: group-1 collision). Form and include set: the landed sibling forwarder 0x00830130
++//   CThingAICreature::IsBrainUpdateZoneActiveThisFrame (PBrain is declared by DEBUGRENDER).
++#define FABLE_RETAIL_CTHINGAICREATURE_STATEGROUPENABLED
++#define FABLE_RETAIL_CAIBRAIN_STATEGROUPENABLED
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CTHINGAICREATURE_VSLOTS2
++#define FABLE_RETAIL_CTHINGAICREATURE_DRAINED
++#define FABLE_RETAIL_CTHINGAICREATURE_HOMEBUILDING
++#define FABLE_RETAIL_CTHINGAICREATURE_SAVE
++#define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
++#define FABLE_RETAIL_CTHINGAICREATURE_DEBUGRENDER
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#include "fable_string.h"
++#include "engine/CDefClassBase.h"
++#include "engine/CThing.h"
++#include "engine/CDefPointer.h"
++#include "stlport/fable_containers.h"
++#include "engine/EMovementType.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingCreatureDef.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CAIBrain.h"
++
++void CThingAICreature::SetStateGroupEnabled(const CCharString& name, bool enabled)
++{
++    PBrain->SetStateGroupEnabled(name, enabled);
++}
+diff --git a/rebuild/src/compiled/00/83/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_008302e0.cpp b/rebuild/src/compiled/00/83/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_008302e0.cpp
+index 14e9d0cb2f..10cbe39741 100644
+--- a/rebuild/src/compiled/00/83/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_008302e0.cpp
++++ b/rebuild/src/compiled/00/83/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_008302e0.cpp
+@@ -1,12 +1,43 @@
+-// Forwarder to a member of the sub-object pointer at this+0x1a8. VC7.1 tail-calls
+-// Leaf: ?Run@T@@QAEXXZ
+-// a void member->void member forward, so retail is `mov ecx,[ecx+d]; jmp rel32`.
+-#pragma pack(push,1)
+-struct Sub { void Run_0088b8c0(); };
+-struct T {
+-    char pad[0x1a8];
+-    Sub* sub;
+-    void Run();
+-};
+-#pragma pack(pop)
+-void T::Run() { this->sub->Run_0088b8c0(); }
+\ No newline at end of file
++// void CThingAICreature::SetAllStateGroupsEnabled(bool) -- enables or disables every state group of the creature's brain (PBrain)
++// Leaf: ?SetAllStateGroupsEnabled@CThingAICreature@@QAEX_N@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008302E0, `mov ecx,[ecx+1A8h] ; jmp 0x0088B8C0` (PBrain's object, then CAIBrain::SetAllStateGroupsEnabled).
++// Name evidence: Ego_r.pdb 0x00537100 + FableWin.pdb 0x01D76410 ?SetAllStateGroupsEnabled@CThingAICreature@@QAEX_N@Z; Ego_r donor order IsStateGroupPresentAndEnabled 0x005370E0 / SetStateGroupEnabled
++//   0x005370F0 / SetAllStateGroupsEnabled 0x00537100 = retail 0x008302C0 / 0x008302D0 / 0x008302E0 (0x10 apart). Was the shared stand-in
++//   ?Run@T@@QAEXXZ (local T / Sub models, 44 definers: group-1 collision). Form and include set: the landed sibling forwarder 0x00830130
++//   CThingAICreature::IsBrainUpdateZoneActiveThisFrame (PBrain is declared by DEBUGRENDER).
++#define FABLE_RETAIL_CTHINGAICREATURE_SETALLSTATEGROUPSENABLED
++#define FABLE_RETAIL_CAIBRAIN_SETALLSTATEGROUPSENABLED
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CTHINGAICREATURE_VSLOTS2
++#define FABLE_RETAIL_CTHINGAICREATURE_DRAINED
++#define FABLE_RETAIL_CTHINGAICREATURE_HOMEBUILDING
++#define FABLE_RETAIL_CTHINGAICREATURE_SAVE
++#define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
++#define FABLE_RETAIL_CTHINGAICREATURE_DEBUGRENDER
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#include "fable_string.h"
++#include "engine/CDefClassBase.h"
++#include "engine/CThing.h"
++#include "engine/CDefPointer.h"
++#include "stlport/fable_containers.h"
++#include "engine/EMovementType.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingCreatureDef.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CAIBrain.h"
++
++void CThingAICreature::SetAllStateGroupsEnabled(bool enabled)
++{
++    PBrain->SetAllStateGroupsEnabled(enabled);
++}

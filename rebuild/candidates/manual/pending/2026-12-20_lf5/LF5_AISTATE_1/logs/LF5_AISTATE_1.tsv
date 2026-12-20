@@ -1,0 +1,4 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+008302c0	LF5	respell	X_self	self_other	?IsStateGroupPresentAndEnabled@CThingAICreature@@QBE_NABVCCharString@@@Z	008302c0	
+008302d0	LF5	respell	X_self	self_other	?SetStateGroupEnabled@CThingAICreature@@QAEXABVCCharString@@_N@Z	008302d0	
+008302e0	LF5	respell	X_self	self_other	?SetAllStateGroupsEnabled@CThingAICreature@@QAEX_N@Z	008302e0	

@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+008302c0	?Run@T@@QAEXXZ	?IsStateGroupPresentAndEnabled@CThingAICreature@@QBE_NABVCCharString@@@Z	?Run_0088b980@Sub@@QAEXXZ	?IsStateGroupPresentAndEnabled@CAIBrain@@QBE_NABVCCharString@@@Z
+008302d0	?Run@T@@QAEXXZ	?SetStateGroupEnabled@CThingAICreature@@QAEXABVCCharString@@_N@Z	?Run_0088b9e0@Sub@@QAEXXZ	?SetStateGroupEnabled@CAIBrain@@QAEXABVCCharString@@_N@Z
+008302e0	?Run@T@@QAEXXZ	?SetAllStateGroupsEnabled@CThingAICreature@@QAEX_N@Z	?Run_0088b8c0@Sub@@QAEXXZ	?SetAllStateGroupsEnabled@CAIBrain@@QAEX_N@Z

@@ -1,0 +1,4 @@
+address	new_symbol	basis	evidence	lane
+008302c0	?IsStateGroupPresentAndEnabled@CThingAICreature@@QBE_NABVCCharString@@@Z	pdb	Ego_r.pdb 0x005370E0 + FableWin.pdb 0x01D763A0 ?IsStateGroupPresentAndEnabled@CThingAICreature@@QBE_NABVCCharString@@@Z; retail symbol map CAND (fw); Ego_r donor order (0x005370E0 / 0x005370F0 / 0x00537100 = retail 0x008302C0 / D0 / E0)	A
+008302d0	?SetStateGroupEnabled@CThingAICreature@@QAEXABVCCharString@@_N@Z	pdb	Ego_r.pdb 0x005370F0 + FableWin.pdb 0x01D763D0 ?SetStateGroupEnabled@CThingAICreature@@QAEXABVCCharString@@_N@Z; retail symbol map P1; the header opt-in STATEGROUPENABLED already names 0x008302D0	A
+008302e0	?SetAllStateGroupsEnabled@CThingAICreature@@QAEX_N@Z	pdb	Ego_r.pdb 0x00537100 + FableWin.pdb 0x01D76410 ?SetAllStateGroupsEnabled@CThingAICreature@@QAEX_N@Z; retail symbol map P1; the header opt-in SETALLSTATEGROUPSENABLED already names 0x008302E0	A

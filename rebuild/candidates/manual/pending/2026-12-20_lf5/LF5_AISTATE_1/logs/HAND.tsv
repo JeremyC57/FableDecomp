@@ -1,0 +1,4 @@
+owner	old	new	target
+008302c0	?Run_0088b980@Sub@@QAEXXZ	?IsStateGroupPresentAndEnabled@CAIBrain@@QBE_NABVCCharString@@@Z	0088b980
+008302d0	?Run_0088b9e0@Sub@@QAEXXZ	?SetStateGroupEnabled@CAIBrain@@QAEXABVCCharString@@_N@Z	0088b9e0
+008302e0	?Run_0088b8c0@Sub@@QAEXXZ	?SetAllStateGroupsEnabled@CAIBrain@@QAEX_N@Z	0088b8c0
