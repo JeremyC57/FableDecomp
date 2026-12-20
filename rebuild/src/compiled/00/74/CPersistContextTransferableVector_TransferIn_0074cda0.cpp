@@ -1,43 +1,32 @@
-// CPersistContext_TransferableVector::TransferIn(CPersistContext*, CStringParser*, long) -- parses element `index` of the CDefIndex vector through a default-constructed CPersistTraits<CDefIndex> (0x00A3E0D0)
-// Leaf: TransferIn
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0074CDA0, 44 bytes (+4 int3 padding).
-// Callee: 0x00A3E0D0 CPersistTraits<CDefIndex>::TransferIn(CPersistContext*, CStringParser*, CDefIndex*) (__fastcall).
-//
-// Persist READ hook (vtable slot 3) of CPersistContext_TransferableVector<CDefIndex> (PDB: { vptr;
-// vector<CDefIndex>* TransVector; }). A CPersistTraits<CDefIndex> (PDB: { CDefIndex DefaultVal; }, CDefIndex = { long Val; }) lives in the
-// `push ecx` frame slot; its constructor value-initialises DefaultVal (`mov dword ptr [esp],0`,
-// scheduled early because the object's address escapes) and the traits reader parses into
-// &TransVector->first[index] (`lea eax,[ecx+edx*4]`). Retail std::vector is three pointers.
-class CPersistContext;
-class CStringParser;
-
-class CDefIndex { public:
-    long Val;
-};
-
-template <class T> struct CRetailVector {
-    T* m_pFirst;
-    T* m_pLast;
-    T* m_pEnd;
-    T& operator[](long index) { return m_pFirst[index]; }
-};
-
-template <class T> struct CPersistTraits {
-    T DefaultVal;
-    CPersistTraits() : DefaultVal() {}
-    void TransferIn(CPersistContext* context, CStringParser* parser, T* value);   // 0x00A3E0D0 for CDefIndex
-};
-
-struct CPersistContext_TransferableVector {
-    virtual long GetCount();
-    virtual void Resize(long count);
-    virtual void TransferOut(CPersistContext* context, class CCharString* out, long index);
-    virtual void TransferIn(CPersistContext* context, CStringParser* parser, long index);
-    CRetailVector<CDefIndex>* TransVector;     // +0x4
-};
-
-void CPersistContext_TransferableVector::TransferIn(CPersistContext* context, CStringParser* parser, long index)
+// void CPersistContext_TransferableVector<class CDefIndex>::TransferIn(class CPersistContext &, class CStringParser &, long) -- parses element `index` of the vector through a CPersistTraits<CDefIndex> (0x00A3E0D0)
+// Leaf: ?TransferIn@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0074CDA0, 44 bytes, slot 3 of the vftable of CPersistContext_TransferableVector<CDefIndex>.
+// Name evidence: Ego_r.pdb 0x004FE01F + FableWin.pdb 0x01BFF757; retail symbol map P1 (vt,cdx). Was the shared stand-in
+//   ?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z (group-1 collision).
+//   Form: the private TransferIn override of engine/CPersistContext_TransferableVector.h, template member definition + explicit instantiation
+//   (as 0x00615E10). Callee CPersistTraits<CDefIndex>::TransferIn 0x00A3E0D0.
+#define FABLE_RETAIL_CPARSEDITEM
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CSTRINGPARSER
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CDEFINDEX_INLINE_DEFAULT_CTOR
+#include "engine/CStringParser.h"
+#include "engine/CPersistContext.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistTraits.h"
+#include "engine/CPersistContext_TransferableVector.h"
+#include "engine/CDefIndex.h"
+template <> void CPersistTraits<CDefIndex>::TransferIn(CPersistContext& context, CStringParser& parser, CDefIndex& value);   // 0x00A3E0D0
+template <class T>
+void CPersistContext_TransferableVector<T>::TransferIn(CPersistContext& context, CStringParser& parser, long index)
 {
-    CPersistTraits<CDefIndex> traits;
-    traits.TransferIn(context, parser, &(*TransVector)[index]);
+    CPersistTraits<T> traits;
+    traits.TransferIn(context, parser, (*TransVector)[index]);
 }
+template void CPersistContext_TransferableVector<CDefIndex>::TransferIn(CPersistContext&, CStringParser&, long);

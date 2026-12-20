@@ -1,0 +1,12 @@
+?TransferIn@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+?TransferIn@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+?TransferIn@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+?TransferIn@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@VCCharString@@J@std@@@Z
+?TransferIn@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCDefIndex@@@Z
+?TransferIn@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCHeroMarriageInfo@@@Z
+?TransferOut@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+?TransferOut@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+?TransferOut@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+?TransferOut@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAU?$pair@VCCharString@@J@std@@@Z
+?TransferOut@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCDefIndex@@@Z
+?TransferOut@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCHeroMarriageInfo@@@Z

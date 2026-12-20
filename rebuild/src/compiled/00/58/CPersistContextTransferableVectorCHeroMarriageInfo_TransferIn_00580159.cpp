@@ -1,54 +1,35 @@
-// CPersistContext_TransferableVector<CHeroMarriageInfo>::TransferIn(CPersistContext* context, CStringParser* parser, long index) -- parses marriage record `index` through a default CPersistTraits<CHeroMarriageInfo>
-// Leaf: TransferIn
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00580159, 59 bytes, `leave ; ret 0Ch`.
-// Callee: 0x00580194 CPersistTraits<CHeroMarriageInfo>::TransferIn(CPersistContext*, CStringParser*, CHeroMarriageInfo*)
-// (thiscall, `ret 0Ch`).
-// Persist READ hook (vtable 0x0124F350 slot 3; slot 2 is TransferOut 0x0057F754, slot 0 the count 0x0057F745) of
-// CPersistContext_TransferableVector<CHeroMarriageInfo> { vptr; vector<CHeroMarriageInfo>* TransVector; }. The
-// manifest's `<long>` is propagated: the 24-byte element stride (`lea eax,[eax+eax*2] ; lea eax,[ecx+eax*8]`) and the
-// traits frame name CHeroMarriageInfo (Ego_r.pdb 0x18 bytes: WifeUID, MaritalHomeUID (u64), State, bool GayMarriage).
-// The traits constructor zeroes the default record member by member through one register: five dwords then the
-// GayMarriage byte (`mov byte ptr [ebp-4],al`; the 3 pad bytes are untouched). No destructor runs.
-// EBP frame + size TU (optimize("y", off), optimize("s", on)).
+// void CPersistContext_TransferableVector<CHeroMarriageInfo>::TransferIn(CPersistContext&, CStringParser&, long) -- parses element `index` of the vector through a CPersistTraits<CHeroMarriageInfo> (0x00580194)
+// Leaf: ?TransferIn@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00580159, 59 bytes, slot 3 of the vftable of CPersistContext_TransferableVector<CHeroMarriageInfo>.
+// Name evidence: Ego_r.pdb 0x005730E4 + FableWin.pdb 0x01E77D51; retail symbol map P1 (vt,cdx). Was the shared stand-in
+//   ?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z (group-1 collision).
+//   Form: the private TransferIn override of engine/CPersistContext_TransferableVector.h, template member definition + explicit instantiation
+//   (as 0x00615E10 / 0x00614230). Callee CPersistTraits<CHeroMarriageInfo>::TransferIn 0x00580194, declared as an explicit specialization.
+// EBP frame + size TU, as the HEAD row (retail `leave ; ret 0Ch`).
 #pragma optimize("y", off)
 #pragma optimize("s", on)
+#define FABLE_RETAIL_CPARSEDITEM
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CSTRINGPARSER
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CHEROMARRIAGEINFO_CTOR
+#include "engine/CStringParser.h"
+#include "engine/CPersistContext.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistTraits.h"
+#include "engine/CPersistContext_TransferableVector.h"
 #include "engine/CHeroMarriageInfo.h"
-
-class CPersistContext;
-class CStringParser;
-class CCharString;
-
-template <class T> struct CRetailVector {
-    T* m_pFirst;
-    T* m_pLast;
-    T* m_pEnd;
-    T& operator[](long index) { return *(m_pFirst + index); }
-};
-
-template <class T> struct CPersistTraits;
-template <> struct CPersistTraits<CHeroMarriageInfo> {
-    CHeroMarriageInfo DefaultVal;
-    CPersistTraits()
-    {
-        DefaultVal.WifeUID = 0;
-        DefaultVal.MaritalHomeUID = 0;
-        *(long*)DefaultVal.State = 0;                   // EMarriageState (opaque 4 bytes in the header)
-        DefaultVal.GayMarriage = false;
-    }
-    void TransferOut(CPersistContext* context, CCharString* out, CHeroMarriageInfo* value);       // 0x0057F78F
-    void TransferIn(CPersistContext* context, CStringParser* parser, CHeroMarriageInfo* value);   // 0x00580194
-};
-
-struct CPersistContext_TransferableVector {
-    virtual long GetCount();
-    virtual void Resize(long count);
-    virtual void TransferOut(CPersistContext* context, CCharString* out, long index);
-    virtual void TransferIn(CPersistContext* context, CStringParser* parser, long index);
-    CRetailVector<CHeroMarriageInfo>* TransVector;     // +0x4
-};
-
-void CPersistContext_TransferableVector::TransferIn(CPersistContext* context, CStringParser* parser, long index)
+template <> void CPersistTraits<CHeroMarriageInfo>::TransferIn(CPersistContext& context, CStringParser& parser, CHeroMarriageInfo& value);   // 0x00580194
+template <class T>
+void CPersistContext_TransferableVector<T>::TransferIn(CPersistContext& context, CStringParser& parser, long index)
 {
-    CPersistTraits<CHeroMarriageInfo> traits;
-    traits.TransferIn(context, parser, &(*TransVector)[index]);
+    CPersistTraits<T> traits;
+    traits.TransferIn(context, parser, (*TransVector)[index]);
 }
+template void CPersistContext_TransferableVector<CHeroMarriageInfo>::TransferIn(CPersistContext&, CStringParser&, long);

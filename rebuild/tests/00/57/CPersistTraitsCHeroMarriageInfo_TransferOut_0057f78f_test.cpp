@@ -8,7 +8,7 @@
 extern "C" void __cdecl NF420TrapHit(const char* sym) { printf("FAIL unexpected call %s\n", sym); exit(3); }
 extern "C" char NF420TrapData[4096] = { 0 };
 // ---- row declarations (copied from the row source; its function definition left out) ----
-// CPersistTraits<CHeroMarriageInfo>::TransferOut(CPersistContext& context, CCharString& out, const CHeroMarriageInfo* value) const -- text persist write of a marriage record as "(wifeUID,homeUID,state,TRUE|FALSE)"
+// CPersistTraits<CHeroMarriageInfo>::TransferOut(CPersistContext& context, CCharString& out, const CHeroMarriageInfo& value) -- text persist write of a marriage record as "(wifeUID,homeUID,state,TRUE|FALSE)"
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0057F78F, 178 bytes, thiscall `ret 0Ch` (the traits `this` is unused). Called by
 //   the CHeroMarriageInfo vector's text transfer (0x0057F770 passes element i = begin + 18h*i and a 0x18-byte traits
 //   local); the binary twin is the landed TransferBinaryOut 0x0057A3CD. Label correction: the catalog
@@ -72,7 +72,7 @@ template <> struct CPersistTraits<bool> {
 
 template <> struct CPersistTraits<CHeroMarriageInfo> {
     CHeroMarriageInfo DefaultVal;
-    void TransferOut(CPersistContext& context, CCharString& out, const CHeroMarriageInfo* value) const;
+    void TransferOut(CPersistContext& context, CCharString& out, const CHeroMarriageInfo& value);   // the row's PDB spelling (kit LF10_PERSISTVEC_3)
 };
 
 // ---- end of row declarations ----
@@ -93,10 +93,10 @@ int main()
     CHeroMarriageInfo info; memset(&info, 0, sizeof(info));
     info.WifeUID = 12345678901ull; info.MaritalHomeUID = 7; *(long*)info.State = -3; info.GayMarriage = true;
     CCharString out; out.m_pBlock = (SBlock*)g_out;
-    traits.TransferOut(ctx, out, &info);
+    traits.TransferOut(ctx, out, info);
     bool ok = strcmp(g_out, "(12345678901,7,-3,TRUE)") == 0;
     info.GayMarriage = false; g_out[0] = 0;
-    traits.TransferOut(ctx, out, &info);
+    traits.TransferOut(ctx, out, info);
     ok = ok && strcmp(g_out, "(12345678901,7,-3,FALSE)") == 0 && g_ctxOk;
     if (ok) printf("0057f78f_TEST PASS\n");
     else printf("FAIL out=%s\n", g_out);

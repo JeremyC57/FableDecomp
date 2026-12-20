@@ -1,0 +1,5 @@
+# leaf ?TransferOut@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QBEXAAVCPersistContext@@AAVCCharString@@PBU?$pair@VCCharString@@J@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?TransferOut@?$CPersistTraits@J@@QBEXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??0?$CPersistTraits@VCCharString@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CPersistTraits@VCCharString@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CPersistTraits@J@@QAE@XZ

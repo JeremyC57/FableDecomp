@@ -1,0 +1,41 @@
+addr       parity           behav  name
+0057f754   RELOCATION_MATCH PASS   TransferOut
+00580159   RELOCATION_MATCH PASS   TransferIn
+00580194   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+00580194   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00580194   WARN SHARED_HEADER_AVAILABLE CHeroMarriageInfo (engine/CHeroMarriageInfo.h)
+00580194   RELOCATION_MATCH PASS   TransferIn
+006d3810   RELOCATION_MATCH PASS   TransferOut
+006d3880   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+006d3880   RELOCATION_MATCH PASS   TransferOut
+006d4180   RELOCATION_MATCH PASS   TransferIn
+006d41f0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+006d41f0   WARN RELOC_NAME: ?ReadAsString@Parser@N006d41f0@@QAE?AUCCharString@2@XZ -> 009ba790 labelled 'CStringParser::ReadAsSymbol'
+006d41f0   WARN RELOC_NAME: ?Equal@CBasicString@N006d41f0@@QBE_NPBD@Z -> 004115a0 labelled 'CBasicString<char>::operator=='
+006d41f0   RELOCATION_MATCH PASS   TransferIn
+0074cda0   RELOCATION_MATCH PASS   TransferIn
+0074cdd0   RELOCATION_MATCH PASS   TransferOut
+00a3e0d0   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00a3e0d0   WARN SHARED_HEADER_AVAILABLE CDefIndex (engine/CDefIndex.h)
+00a3e0d0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00a3e0d0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00a3e0d0   RELOCATION_MATCH PASS   TransferIn
+00a3e180   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+00a3e180   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00a3e180   WARN SHARED_HEADER_AVAILABLE CDefIndex (engine/CDefIndex.h)
+00a3e180   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00a3e180   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00a3e180   RELOCATION_MATCH PASS   TransferOut
+
+WINS: 11
+  0057f754 RELOCATION_MATCH CPersistContext_TransferableVector<CHeroMarriageInfo>::?TransferOut@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+  00580159 RELOCATION_MATCH CPersistContext_TransferableVector<CHeroMarriageInfo>::?TransferIn@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+  00580194 RELOCATION_MATCH CPersistTraits<CHeroMarriageInfo>::?TransferIn@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCHeroMarriageInfo@@@Z
+  006d3810 RELOCATION_MATCH CPersistContext_TransferableVector<std::pair<CCharString,long> >::?TransferOut@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+  006d3880 RELOCATION_MATCH CPersistTraits<std::pair<CCharString,long> >::?TransferOut@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAU?$pair@VCCharString@@J@std@@@Z
+  006d4180 RELOCATION_MATCH CPersistContext_TransferableVector<std::pair<CCharString,long>>::?TransferIn@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+  006d41f0 RELOCATION_MATCH CPersistTraits<CSimVoice>::?TransferIn@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@VCCharString@@J@std@@@Z
+  0074cda0 RELOCATION_MATCH CPersistContext_TransferableVector::?TransferIn@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+  0074cdd0 RELOCATION_MATCH CPersistContext_TransferableVector<CDefIndex>::?TransferOut@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+  00a3e0d0 RELOCATION_MATCH CPersistTraits<CDefIndex>::?TransferIn@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCDefIndex@@@Z
+  00a3e180 RELOCATION_MATCH CPersistTraits<CDefIndex>::?TransferOut@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCDefIndex@@@Z

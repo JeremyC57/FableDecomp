@@ -1,44 +1,34 @@
-// CPersistContext_TransferableVector<CDefIndex>::TransferOut(CPersistContext*, CCharString*, long) -- writes element `index` of the CDefIndex vector through a default-constructed CPersistTraits<CDefIndex> (0x00A3E180)
-// Leaf: TransferOut
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0074CDD0, 44 bytes.
-// Callee: 0x00A3E180 CPersistTraits<CDefIndex>::TransferOut(CPersistContext*, CCharString*, CDefIndex*) (__fastcall).
-//
-// Persist WRITE hook (vtable slot 2) of CPersistContext_TransferableVector<CDefIndex> (PDB: { vptr;
-// vector<CDefIndex>* TransVector; }). A CPersistTraits<CDefIndex> (PDB: { CDefIndex DefaultVal; }, CDefIndex = { long Val; }) lives in the
-// `push ecx` frame slot; its constructor value-initialises DefaultVal (`mov dword ptr [esp],0`,
-// scheduled early because the object's address escapes) and the traits writer formats
-// &TransVector->first[index] (`lea eax,[ecx+edx*4]`). Retail std::vector is three pointers.
-class CPersistContext;
-class CStringParser;
-class CCharString;
-
-class CDefIndex { public:
-    long Val;
-};
-
-template <class T> struct CRetailVector {
-    T* m_pFirst;
-    T* m_pLast;
-    T* m_pEnd;
-    T& operator[](long index) { return m_pFirst[index]; }
-};
-
-template <class T> struct CPersistTraits {
-    T DefaultVal;
-    CPersistTraits() : DefaultVal() {}
-    void TransferOut(CPersistContext* context, CCharString* out, T* value);   // 0x00A3E180 for CDefIndex
-};
-
-struct CPersistContext_TransferableVector {
-    virtual long GetCount();
-    virtual void Resize(long count);
-    virtual void TransferOut(CPersistContext* context, CCharString* out, long index);
-    virtual void TransferIn(CPersistContext* context, CStringParser* parser, long index);
-    CRetailVector<CDefIndex>* TransVector;     // +0x4
-};
-
-void CPersistContext_TransferableVector::TransferOut(CPersistContext* context, CCharString* out, long index)
+// void CPersistContext_TransferableVector<class CDefIndex>::TransferOut(class CPersistContext &, class CCharString &, long) -- writes element `index` of the vector through a CPersistTraits<CDefIndex> (0x00A3E180)
+// Leaf: ?TransferOut@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0074CDD0, 44 bytes, slot 2 of the vftable of CPersistContext_TransferableVector<CDefIndex>.
+// Name evidence: Ego_r.pdb 0x004FE04E + FableWin.pdb 0x01BFF7DB; retail symbol map P1 (vt,cdx). Was the shared stand-in
+//   ?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z (group-1 collision).
+//   Form: the private TransferOut override of engine/CPersistContext_TransferableVector.h, template member definition + explicit instantiation
+//   (as 0x0040F9D0). The traits writer takes a non-const reference for T = CDefIndex (retail symbol map P1 for 0x00A3E180:
+//   ?TransferOut@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCDefIndex@@@Z), the NONCONST opt-in.
+#define FABLE_RETAIL_CPARSEDITEM
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CSTRINGPARSER
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CDEFINDEX_INLINE_DEFAULT_CTOR
+#define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT_NONCONST
+#include "engine/CStringParser.h"
+#include "engine/CPersistContext.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistTraits.h"
+#include "engine/CPersistContext_TransferableVector.h"
+#include "engine/CDefIndex.h"
+template <> void CPersistTraits<CDefIndex>::TransferOut(CPersistContext& context, CCharString& out, CDefIndex& value);   // 0x00A3E180
+template <class T>
+void CPersistContext_TransferableVector<T>::TransferOut(CPersistContext& context, CCharString& out, long index)
 {
-    CPersistTraits<CDefIndex> traits;
-    traits.TransferOut(context, out, &(*TransVector)[index]);
+    CPersistTraits<T> traits;
+    traits.TransferOut(context, out, (*TransVector)[index]);
 }
+template void CPersistContext_TransferableVector<CDefIndex>::TransferOut(CPersistContext&, CCharString&, long);

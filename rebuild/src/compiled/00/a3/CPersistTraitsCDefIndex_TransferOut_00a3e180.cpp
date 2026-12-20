@@ -1,7 +1,9 @@
-// CPersistTraits<CDefIndex>::TransferOut(CPersistContext*, CCharString*, const CDefIndex*) -- write the definition's name for a positive index, "NULL" when the name is empty, through the CCharString traits
+// Leaf: ?TransferOut@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCDefIndex@@@Z
+// CPersistTraits<CDefIndex>::TransferOut(CPersistContext&, CCharString&, CDefIndex&) -- write the definition's name for a positive index, "NULL" when the name is empty, through the CCharString traits
+// Name (kit LF10_PERSISTVEC_3, link-first): self respelt to ?TransferOut@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCDefIndex@@@Z (Ego_r.pdb + FableWin.pdb; was pointer parameters with a const value). Reference parameters: the same ABI and bytes.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A3E180, 195 bytes, `ret 0Ch` (__fastcall, the empty traits `this` is unused).
 // Callees: CCharString::CCharString() @ 0x0099E4B0 (x2), CDefinitionManager::GetDefNameFromGlobalIndex(long) @ 0x009ACCC0
-//   (CDefString by hidden pointer) on context->PDefinitionManager (+0), CDefStringTable::GetString(long) @ 0x009D49B0 on
+//   (CDefString by hidden pointer) on context.PDefinitionManager (+0), CDefStringTable::GetString(long) @ 0x009D49B0 on
 //   GDefStringTable 0x013CA828, CCharString::operator=(const CCharString&) @ 0x0099EFB0, CBasicString<char>::operator==
 //   (const char*) @ 0x004115A0 (on the string data), CCharString::operator=(const char*) @ 0x0099EFE0,
 //   CPersistTraits<CCharString>::TransferOut(CPersistContext&, CCharString&, const CCharString&) @ 0x0040E630, ~CCharString @ 0x0099EAE0. Strings: "" 0x0122D70E,
@@ -66,18 +68,18 @@ template<> struct CPersistTraits<CCharString> {
     void TransferOut(CPersistContext& context, CCharString& out, const CCharString& value);   // 0x0040E630
 };
 template<> struct CPersistTraits<CDefIndex> {
-    void TransferOut(CPersistContext* context, CCharString* out, const CDefIndex* value);
+    void TransferOut(CPersistContext& context, CCharString& out, CDefIndex& value);
 };
 
-void CPersistTraits<CDefIndex>::TransferOut(CPersistContext* context, CCharString* out, const CDefIndex* value)
+void CPersistTraits<CDefIndex>::TransferOut(CPersistContext& context, CCharString& out, CDefIndex& value)
 {
     CPersistTraits<CCharString> traits;
     CCharString name;
-    if (value->Val > 0) {
-        CDefinitionManager* manager = context->PDefinitionManager;
-        name = manager->GetDefNameFromGlobalIndex(value->Val).GetString();
+    if (value.Val > 0) {
+        CDefinitionManager* manager = context.PDefinitionManager;
+        name = manager->GetDefNameFromGlobalIndex(value.Val).GetString();
     }
     if (name == "")
         name = "NULL";
-    traits.TransferOut(*context, *out, name);
+    traits.TransferOut(context, out, name);
 }

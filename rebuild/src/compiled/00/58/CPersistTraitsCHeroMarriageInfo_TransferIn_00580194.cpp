@@ -1,5 +1,6 @@
-// CPersistTraits<CHeroMarriageInfo>::TransferIn(CPersistContext* context, CStringParser* parser, CHeroMarriageInfo* value) -- text load of the hero's marriage record "(wifeUID,homeUID,state,gay)" into a defaulted record
-// Leaf: ?TransferIn@?$CPersistTraits@VCHeroMarriageInfo@@
+// CPersistTraits<CHeroMarriageInfo>::TransferIn(CPersistContext& context, CStringParser& parser, CHeroMarriageInfo& value) -- text load of the hero's marriage record "(wifeUID,homeUID,state,gay)" into a defaulted record
+// Name (kit LF10_PERSISTVEC_3, link-first): self respelt to ?TransferIn@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCHeroMarriageInfo@@@Z (Ego_r.pdb + FableWin.pdb; was pointer parameters). Reference parameters: the same ABI and bytes.
+// Leaf: ?TransferIn@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCHeroMarriageInfo@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00580194, 440 bytes, `ret 0Ch` (traits `this` unused).
 // Ego_r.pdb: CHeroMarriageInfo (0x18) = { unsigned __int64 WifeUID +0, unsigned __int64 MaritalHomeUID +8, EMarriageState
 //   State +0x10, bool GayMarriage +0x14 }; the binary twin is 0x0057F9E9.
@@ -78,24 +79,24 @@ __declspec(noinline) void CPersistTraits<bool>::TransferIn(CPersistContext* cont
 }
 #pragma auto_inline(on)
 template <> struct CPersistTraits<CHeroMarriageInfo> {
-    void TransferIn(CPersistContext* context, CStringParser* parser, CHeroMarriageInfo* value);
+    void TransferIn(CPersistContext& context, CStringParser& parser, CHeroMarriageInfo& value);
 };
 
-void CPersistTraits<CHeroMarriageInfo>::TransferIn(CPersistContext* context, CStringParser* parser, CHeroMarriageInfo* value)
+void CPersistTraits<CHeroMarriageInfo>::TransferIn(CPersistContext& context, CStringParser& parser, CHeroMarriageInfo& value)
 {
-    *value = CHeroMarriageInfo();
-    if (parser->ReadAsSymbol() == "(") {
-        value->WifeUID = ((CStringParser*)parser)->ReadAsUHUGE();
-        if (parser->ReadAsSymbol() == ",") {
-            value->MaritalHomeUID = ((CStringParser*)parser)->ReadAsUHUGE();
-            if (parser->ReadAsSymbol() == ",") {
-                value->State = (EMarriageState)CPersistTraitsSLONG::TransferIn(*context, *parser);
-                if (parser->ReadAsSymbol() == ",") {
+    value = CHeroMarriageInfo();
+    if (parser.ReadAsSymbol() == "(") {
+        value.WifeUID = parser.ReadAsUHUGE();
+        if (parser.ReadAsSymbol() == ",") {
+            value.MaritalHomeUID = parser.ReadAsUHUGE();
+            if (parser.ReadAsSymbol() == ",") {
+                value.State = (EMarriageState)CPersistTraitsSLONG::TransferIn(context, parser);
+                if (parser.ReadAsSymbol() == ",") {
                     {
                         CPersistTraits<bool> boolTraits;
-                        boolTraits.TransferIn(context, parser, &value->GayMarriage);
+                        boolTraits.TransferIn(&context, &parser, &value.GayMarriage);
                     }
-                    parser->ReadAsSymbol();
+                    parser.ReadAsSymbol();
                 }
             }
         }

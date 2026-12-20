@@ -1,0 +1,5 @@
+# leaf ?TransferIn@?$CPersistTraits@UElement@N006d41f0@@@N006d41f0@@QAEXPAUCPersistContext@2@PAUParser@2@PAUElement@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	?Equal@CCharString@N006d41f0@@QBE_NPBD@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?CompareEqual@CCharString@N006d41f0@@QBE_NPBD@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??0?$CPersistTraits@VCCharString@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CPersistTraits@VCCharString@@@@QAE@XZ

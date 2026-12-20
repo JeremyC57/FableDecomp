@@ -1,0 +1,5 @@
+# leaf ?TransferIn@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0CHeroMarriageInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0?$CPersistTraits@VCHeroMarriageInfo@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAEPAVCHeroMarriageInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??A?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAEAAVCHeroMarriageInfo@@I@Z

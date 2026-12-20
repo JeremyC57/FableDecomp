@@ -1,0 +1,6 @@
+# leaf ?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$pair@VCCharString@@J@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CPersistTraits@U?$pair@VCCharString@@J@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0?$pair@VCCharString@@J@@QAE@ABVCCharString@@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CRetailVector@U?$pair@VCCharString@@J@@@@QAEAAU?$pair@VCCharString@@J@@J@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??0?$CPersistTraits@U?$pair@VCCharString@@J@@@@QAE@XZ

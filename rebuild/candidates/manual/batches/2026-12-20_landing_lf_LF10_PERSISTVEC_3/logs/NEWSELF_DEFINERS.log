@@ -1,0 +1,15 @@
+orphan check: 12 symbols to census (--symbols)
+orphan check: 23673 landed candidate objects
+orphan check: symbol cache 23673 hits, 0 compiled ($S/orphan_cache)
+  ?TransferIn@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z: 1 landed objects define or reference it, 1 not cleared
+  ?TransferIn@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferIn@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z: 1 landed objects define or reference it, 1 not cleared
+  ?TransferIn@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@VCCharString@@J@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferIn@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCDefIndex@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferIn@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCHeroMarriageInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferOut@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z: 1 landed objects define or reference it, 1 not cleared
+  ?TransferOut@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferOut@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z: 1 landed objects define or reference it, 1 not cleared
+  ?TransferOut@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAU?$pair@VCCharString@@J@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferOut@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCDefIndex@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferOut@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCHeroMarriageInfo@@@Z: 0 landed objects define or reference it, 0 not cleared

@@ -15,7 +15,7 @@ template <class T> struct CPersistTraits;
 template <> struct CPersistTraits<CCharString> { CCharString DefaultVal; void TransferOut(CPersistContext& context, CCharString& out, const CCharString& value); };
 template <class T1, class T2> struct CPersistTraits<std::pair<T1, T2> > {   // the row's member, declared only: the test calls the row's copy
     std::pair<T1, T2> DefaultVal;
-    void TransferOut(CPersistContext& context, CCharString& out, const std::pair<T1, T2>* value) const;
+    void TransferOut(CPersistContext& context, CCharString& out, std::pair<T1, T2>& value);   // the row's PDB spelling (kit LF10_PERSISTVEC_3)
 };
 static char g_out[256]; static CPersistContext* g_ctx = 0; static int g_ctxOk = 1; static int g_live = 0;
 CCharString::CCharString() { PStringData = 0; ++g_live; }
@@ -36,7 +36,7 @@ int main()
     static char name[] = "HERO"; static double vraw[4]; std::pair<CCharString, long>& v = *(std::pair<CCharString, long>*)vraw;
     v.first.PStringData = name; v.second = -9;
     static double oraw[2]; CCharString& out = *(CCharString*)oraw; out.PStringData = g_out;
-    traits.TransferOut(ctx, out, &v);
+    traits.TransferOut(ctx, out, v);
     bool ok = strcmp(g_out, "('HERO',-9)") == 0 && g_ctxOk && g_live == 0;
     if (ok) printf("006d3880_TEST PASS\n");
     else printf("FAIL out=%s live=%d\n", g_out, g_live);

@@ -1,56 +1,31 @@
-// CPersistContext_TransferableVector::TransferIn(CPersistContext* context, CStringParser* parser, long index) -- parse element `index` of a vector of (CCharString, long) pairs through a CPersistTraits whose default value is ("", 0)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006D4180, length 101 bytes (+ int3 padding).
-// Leaf: ?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z
-// Slot 3 of the CPersistContext_TransferableVector vtable 0x0125ED48 (catalogued "vfunc_3"; slot 3 is the persist READ
-// hook, as the landed TransferIn 0x0049B070). The element type is 8 bytes {CCharString, long}: the traits reader
-// @ 0x006D41F0 (catalogued as the propagated CPersistTraits<CSimVoice>::TransferIn; Ego_r.pdb CSimVoice is 28 bytes)
-// parses a "(name, number)" pair into it.
-// Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0 with "" @ 0x0122D70E, CCharString::CCharString(const
-// CCharString&) @ 0x0099EC30, ~CCharString @ 0x0099EAE0 (x2), CPersistTraits<pair<CCharString,long>>::TransferIn @ 0x006D41F0.
-// Shape: the traits object (esp+8: the pair) is built inline as `DefaultVal("", 0)`: the IMPLICIT CCharString("") conversion
-// temporary (esp+4; an explicit `CCharString("")` argument reuses the constructor's eax for the copy) is copied into
-// `first` and destroyed right after `second = 0`; the element address is `first + index*8`; `ret 0Ch`.
-class CPersistContext;
-class CStringParser;
+// void CPersistContext_TransferableVector<std::pair<CCharString, long> >::TransferIn(CPersistContext&, CStringParser&, long) -- parses element `index` of the vector through a CPersistTraits<std::pair<CCharString, long> > (0x006D41F0)
+// Leaf: ?TransferIn@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006D4180, 0 bytes, slot 3 of the vftable of CPersistContext_TransferableVector<std::pair<CCharString, long> >.
+// Name evidence: Ego_r.pdb 0x00709010 + FableWin.pdb 0x02490E40; retail symbol map P1 (vt,cdx). Was the shared stand-in
+//   ?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z (group-1 collision).
+//   Form: the private TransferIn override of engine/CPersistContext_TransferableVector.h, template member definition + explicit instantiation
+//   (as 0x00615E10 / 0x00614230). Callee CPersistTraits<std::pair<CCharString, long> >::TransferIn 0x006D41F0, declared by the header opt-in PAIR_CCHARSTRING_LONG.
+#define FABLE_RETAIL_CPARSEDITEM
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CSTRINGPARSER
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CPERSISTTRAITS_PAIR_CCHARSTRING_LONG
+#include "engine/CStringParser.h"
+#include "engine/CPersistContext.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistTraits.h"
+#include "engine/CPersistContext_TransferableVector.h"
 
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    CCharString(const CCharString& other);             // 0x0099EC30
-    ~CCharString();                                    // 0x0099EAE0
-};
-
-template <class T1, class T2>
-struct pair {
-    T1 first;
-    T2 second;
-    pair(const T1& a, const T2& b) : first(a), second(b) { }
-};
-
-template <class T> struct CRetailVector {
-    T* m_pFirst;
-    T* m_pLast;
-    T* m_pEnd;
-    T& operator[](long index) { return *(m_pFirst + index); }
-};
-
-template <class T> struct CPersistTraits;
-template <> struct CPersistTraits<pair<CCharString, long> > {
-    pair<CCharString, long> DefaultVal;
-    CPersistTraits() : DefaultVal("", 0) { }
-    void TransferIn(CPersistContext* context, CStringParser* parser, pair<CCharString, long>* value);   // 0x006D41F0
-};
-
-struct CPersistContext_TransferableVector {
-    virtual long GetCount();
-    virtual void Resize(long count);
-    virtual void TransferOut(CPersistContext* context, CCharString* out, long index);
-    virtual void TransferIn(CPersistContext* context, CStringParser* parser, long index);
-    CRetailVector<pair<CCharString, long> >* TransVector;   // +0x4
-};
-
-void CPersistContext_TransferableVector::TransferIn(CPersistContext* context, CStringParser* parser, long index)
+template <class T>
+void CPersistContext_TransferableVector<T>::TransferIn(CPersistContext& context, CStringParser& parser, long index)
 {
-    CPersistTraits<pair<CCharString, long> > traits;
-    traits.TransferIn(context, parser, &(*TransVector)[index]);
+    CPersistTraits<T> traits;
+    traits.TransferIn(context, parser, (*TransVector)[index]);
 }
+template void CPersistContext_TransferableVector<std::pair<CCharString, long> >::TransferIn(CPersistContext&, CStringParser&, long);

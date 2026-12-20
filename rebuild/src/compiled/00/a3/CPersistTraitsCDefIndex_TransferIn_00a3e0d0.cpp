@@ -1,8 +1,10 @@
-// CPersistTraits<CDefIndex>::TransferIn(CPersistContext*, CStringParser*, CDefIndex*) -- parse a definition name and store its global index; "" and "NULL" leave the index alone, an unknown name is reported
+// Leaf: ?TransferIn@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCDefIndex@@@Z
+// CPersistTraits<CDefIndex>::TransferIn(CPersistContext&, CStringParser&, CDefIndex&) -- parse a definition name and store its global index; "" and "NULL" leave the index alone, an unknown name is reported
+// Name (kit LF10_PERSISTVEC_3, link-first): self respelt to ?TransferIn@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCDefIndex@@@Z (Ego_r.pdb + FableWin.pdb; was pointer parameters). Reference parameters: the same ABI and bytes.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A3E0D0, 168 bytes (+ int3 padding), `ret 0Ch` (__fastcall, the empty traits `this` is unused).
 // Callees: CCharString::CCharString() @ 0x0099E4B0 (x2), CPersistTraits<CCharString>::TransferIn(CPersistContext&, CStringParser&, CCharString&) @ 0x0040E510,
 //   CCharString::operator!=(const char*) @ 0x0099E960, CDefinitionManager::GetDefGlobalIndexFromName(const CCharString&)
-//   @ 0x009AD410 on context->PDefinitionManager (+0), operator+(const char*, const CCharString&) @ 0x0099F690 (__fastcall),
+//   @ 0x009AD410 on context.PDefinitionManager (+0), operator+(const char*, const CCharString&) @ 0x0099F690 (__fastcall),
 //   CPersistContext::PersistError(const CStringParser&, const CCharString&) @ 0x009BAA90, ~CCharString @ 0x0099EAE0.
 //   Strings: "" 0x0122D70E, "NULL" 0x012393E4, "Unknown definition symbol " 0x0129D240.
 // Layout: PDB CDefIndex { long Val; }; CPersistContext +0 PDefinitionManager (as the landed 0x00463334 model); the
@@ -46,19 +48,19 @@ template<> struct CPersistTraits<CCharString> {
     void TransferOut(CPersistContext* context, CCharString* out, CCharString* value);       // 0x0040E630
 };
 template<> struct CPersistTraits<CDefIndex> {
-    void TransferIn(CPersistContext* context, CStringParser* parser, CDefIndex* value);
+    void TransferIn(CPersistContext& context, CStringParser& parser, CDefIndex& value);
 };
 
-void CPersistTraits<CDefIndex>::TransferIn(CPersistContext* context, CStringParser* parser, CDefIndex* value)
+void CPersistTraits<CDefIndex>::TransferIn(CPersistContext& context, CStringParser& parser, CDefIndex& value)
 {
     CPersistTraits<CCharString> traits;
     CCharString name;
-    traits.TransferIn(*context, *parser, name);
+    traits.TransferIn(context, parser, name);
     if (name != "" && name != "NULL") {
-        CDefinitionManager* manager = context->PDefinitionManager;
+        CDefinitionManager* manager = context.PDefinitionManager;
         long index = manager->GetDefGlobalIndexFromName(name);
-        value->Val = index;
+        value.Val = index;
         if (index == 0)
-            context->PersistError(*parser, "Unknown definition symbol " + name);
+            context.PersistError(parser, "Unknown definition symbol " + name);
     }
 }

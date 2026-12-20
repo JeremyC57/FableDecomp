@@ -1,0 +1,15 @@
+moves 12 expected 12
+
+MOVE	0057f754	standin	->	agree_pdb	1	?TransferOut@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+MOVE	0057f78f	split_unknown	->	agree_pdb	1	?TransferOut@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCHeroMarriageInfo@@@Z
+MOVE	00580159	standin	->	agree_pdb	1	?TransferIn@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+MOVE	00580194	agree_unverified	->	agree_pdb	1	?TransferIn@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCHeroMarriageInfo@@@Z
+MOVE	006d3810	standin	->	agree_pdb	1	?TransferOut@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+MOVE	006d3880	split_unknown	->	agree_pdb	1	?TransferOut@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAU?$pair@VCCharString@@J@std@@@Z
+MOVE	006d4180	standin	->	agree_pdb	1	?TransferIn@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+MOVE	006d41f0	split_unknown	->	agree_pdb	1	?TransferIn@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@VCCharString@@J@std@@@Z
+MOVE	0074cda0	standin	->	agree_pdb	1	?TransferIn@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+MOVE	0074cdd0	standin	->	agree_pdb	1	?TransferOut@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+MOVE	00a3e0d0	split_unknown	->	agree_pdb	1	?TransferIn@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCDefIndex@@@Z
+MOVE	00a3e180	split_unknown	->	agree_pdb	1	?TransferOut@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCDefIndex@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

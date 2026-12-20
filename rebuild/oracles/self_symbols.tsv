@@ -5245,8 +5245,8 @@ address	symbol	status	leaf_given
 0057f6ba	?RBTree_GetMaxNode_3@@YIPAPAXPAPAX@Z	RELOCATION_MATCH	RBTree_GetMaxNode_3
 0057f6e9	?TransferIn@?$CPersistContext_TransferableVector@J@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	RELOCATION_MATCH	?TransferIn@?$CPersistContext_TransferableVector@J@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
 0057f745	?Size@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEJXZ	MATCH	?Size@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEJXZ
-0057f754	?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z	RELOCATION_MATCH	TransferOut
-0057f78f	?TransferOut@?$CPersistTraits@VCHeroMarriageInfo@@@@QBEXAAVCPersistContext@@AAVCCharString@@PBVCHeroMarriageInfo@@@Z	RELOCATION_MATCH	?TransferOut@?$CPersistTraits@VCHeroMarriageInfo@@@@
+0057f754	?TransferOut@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	RELOCATION_MATCH	?TransferOut@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+0057f78f	?TransferOut@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCHeroMarriageInfo@@@Z	RELOCATION_MATCH	?TransferOut@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCHeroMarriageInfo@@@Z
 0057f906	?Distance_0057f906@@YAJABUSIterator@@0@Z	RELOCATION_MATCH	Distance_0057f906
 0057f929	?Forward_CForwarder_0057f929@CForwarder_0057f929@@QAEPAXPAX0@Z	RELOCATION_MATCH	Forward_CForwarder_0057f929
 0057f97d	?Forward_CForwarder_0057f97d@CForwarder_0057f97d@@QAEPAXPAX0@Z	RELOCATION_MATCH	Forward_CForwarder_0057f97d
@@ -5264,8 +5264,8 @@ address	symbol	status	leaf_given
 0057fefb	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@2@@Z	RELOCATION_MATCH	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@2@@Z
 0057ff30	??$GetDef@VCSpecialAbilitiesDrunkennessDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesDrunkennessDef@@@@@Z	RELOCATION_MATCH	??$GetDef@VCSpecialAbilitiesDrunkennessDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesDrunkennessDef@@@@@Z
 00580133	?GetCellBoundingBox@@YADKK@Z	RELOCATION_MATCH	GetCellBoundingBox
-00580159	?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z	RELOCATION_MATCH	TransferIn
-00580194	?TransferIn@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXPAVCPersistContext@@PAVCStringParser@@PAVCHeroMarriageInfo@@@Z	RELOCATION_MATCH	?TransferIn@?$CPersistTraits@VCHeroMarriageInfo@@
+00580159	?TransferIn@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	RELOCATION_MATCH	?TransferIn@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+00580194	?TransferIn@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCHeroMarriageInfo@@@Z	RELOCATION_MATCH	?TransferIn@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCHeroMarriageInfo@@@Z
 00580371	??$Transfer@W4EHeroTrainingStatus@@@CPersistContext@@QAEXPBDAAW4EHeroTrainingStatus@@ABW41@@Z	RELOCATION_MATCH	??$Transfer@W4EHeroTrainingStatus@@@CPersistContext@@QAEXPBDAAW4EHeroTrainingStatus@@ABW41@@Z
 00580407	?Buynode@CRetailList_node0x58@@QAEPAUnode@1@ABUvalue_type@1@@Z	RELOCATION_MATCH	Buynode
 0058044a	?_M_insert_overflow@?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@IAEXPAVCHeroMarriageInfo@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@
@@ -8360,14 +8360,14 @@ address	symbol	status	leaf_given
 006d1de0	?ReceivedConfirmation@CTCWife@@QAEX_N@Z	RELOCATION_MATCH	ReceivedConfirmation
 006d37b0	?UninitFillN_SPairCSecond_0099ec30Long_006d37b0@@YIPAUSPairCSecond_0099ec30Long@@PAU1@KABU1@UCRetailAllocator@@@Z	RELOCATION_MATCH	UninitFillN_SPairCSecond_0099ec30Long_006d37b0
 006d3800	?Size@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEJXZ	MATCH	?Size@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEJXZ
-006d3880	?TransferOut@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QBEXAAVCPersistContext@@AAVCCharString@@PBU?$pair@VCCharString@@J@std@@@Z	RELOCATION_MATCH	TransferOut
+006d3880	?TransferOut@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAU?$pair@VCCharString@@J@std@@@Z	RELOCATION_MATCH	?TransferOut@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAU?$pair@VCCharString@@J@std@@@Z
 006d3a30	??$GFSerialiseVectorBinaryOut@U?$pair@VCCharString@@J@std@@@@YIXAAVCDataOutputStream@@AAV?$vector@U?$pair@VCCharString@@J@std@@@std@@@Z	RELOCATION_MATCH	GFSerialiseVectorBinaryOut
 006d3b90	?TransferBinaryIn@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QBEXPAVCMemoryDataInputStream@@PAU?$pair@VCCharString@@J@std@@@Z	RELOCATION_MATCH	TransferBinaryIn
 006d3ca0	?Remove_006d3ca0@CRemovalTable_006d3ca0@@QAEXPAX@Z	RELOCATION_MATCH	Remove_006d3ca0
 006d3ef0	??$GetSubDef@VCGiftDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCGiftDef@@@@@Z	RELOCATION_MATCH	??$GetSubDef@VCGiftDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCGiftDef@@@@@Z
 006d3fb0	??$GetPFirstThing@VCThingFilter_HasTC@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasTC@@PAPAVCThing@@@Z	RELOCATION_MATCH	??$GetPFirstThing@VCThingFilter_HasTC@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasTC@@PAPAVCThing@@@Z
 006d4110	?Remove_006d4110@CRemovalTable_006d4110@@QAEXPAX@Z	RELOCATION_MATCH	Remove_006d4110
-006d41f0	?TransferIn@?$CPersistTraits@UElement@N006d41f0@@@N006d41f0@@QAEXPAUCPersistContext@2@PAUParser@2@PAUElement@2@@Z	RELOCATION_MATCH	TransferIn
+006d41f0	?TransferIn@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@VCCharString@@J@std@@@Z	RELOCATION_MATCH	?TransferIn@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@VCCharString@@J@std@@@Z
 006d4550	?GetClassTypeName@CTCWife@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCWife@@UBE?AVCCharString@@XZ
 006d4600	??$GetAllLeafThings@VCThingVillage@@V?$vector@PAVCThingVillage@@V?$allocator@PAVCThingVillage@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$vector@PAVCThingVillage@@V?$allocator@PAVCThingVillage@@@std@@@std@@@Z	RELOCATION_MATCH	??$GetAllLeafThings@VCThingVillage@@V?$vector@PAVCThingVillage@@V?$allocator@PAVCThingVillage@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$vector@PAVCThingVillage@@V?$allocator@PAVCThingVillage@@@std@@@std@@@Z
 006d4680	?reserve@?$vector@U?$pair@VCCharString@@J@std@@U?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXI@Z	RELOCATION_MATCH	?reserve@
@@ -9846,8 +9846,8 @@ address	symbol	status	leaf_given
 0074c9b0	?Find_0074c9b0@@YIPAJPAJ0ABJUCIteratorTag@@@Z	MATCH	Find_0074c9b0
 0074ca20	??$__copy@PAVC3DVector@@PAV1@H@std@@YIPAVC3DVector@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	MATCH	Copy_SElement12_0074ca20
 0074cb00	?thingbuilding_ip_equal@@YI_NPAUCIntelligentPointer@@0@Z	RELOCATION_MATCH	operator==<CThingBuilding>
-0074cda0	?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z	RELOCATION_MATCH	TransferIn
-0074cdd0	?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z	RELOCATION_MATCH	TransferOut
+0074cda0	?TransferIn@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	RELOCATION_MATCH	?TransferIn@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+0074cdd0	?TransferOut@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	RELOCATION_MATCH	?TransferOut@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
 0074d0d0	?AssignTarget_0074d0d0@CClass_0074d0d0@@QAEXPAVCBaseObject@@@Z	RELOCATION_MATCH	SetGenerator
 0074d120	?at@CRetailVector_dword_0074d120@@QAEAAKK@Z	RELOCATION_MATCH	at
 0074d3e0	?erase@?$vector@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$allocator@V?$CIntelligentPointer@VCThingCreatureBase@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThingCreatureBase@@@@PAV3@0@Z	RELOCATION_MATCH	?erase@?$vector@
@@ -18768,8 +18768,8 @@ address	symbol	status	leaf_given
 00a3d440	?CSharedData_scalar_deleting_destructor@@YIPAXPAUCSharedData@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00a3d460	??1CSharedData@C3DAnimationBlendState@@UAE@XZ	RELOCATION_MATCH	??1CSharedData
 00a3e010	@md5_finish@8	RELOCATION_MATCH	@md5_finish@
-00a3e0d0	?TransferIn@?$CPersistTraits@VCDefIndex@@@@QAEXPAVCPersistContext@@PAVCStringParser@@PAVCDefIndex@@@Z	RELOCATION_MATCH	TransferIn
-00a3e180	?TransferOut@?$CPersistTraits@VCDefIndex@@@@QAEXPAVCPersistContext@@PAVCCharString@@PBVCDefIndex@@@Z	RELOCATION_MATCH	TransferOut
+00a3e0d0	?TransferIn@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCDefIndex@@@Z	RELOCATION_MATCH	?TransferIn@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCDefIndex@@@Z
+00a3e180	?TransferOut@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCDefIndex@@@Z	RELOCATION_MATCH	?TransferOut@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCDefIndex@@@Z
 00a3e330	?SetHeadroomBits@CSoundManagerLH@@QAEXJ@Z	MATCH	SetHeadroomBits
 00a3e350	?SetOutputConfigurationToHeadphones@CSoundManagerLH@@QAEX_N@Z	MATCH	SetOutputConfigurationToHeadphones
 00a3e380	?IsOutputConfigurationSetToHeadphones@CSoundManagerLH@@QAE_NXZ	MATCH	IsOutputConfigurationSetToHeadphones
@@ -31653,3 +31653,5 @@ address	symbol	status	leaf_given
 00704430	??0?$CCountedPointer@VCScriptThing@@@@QAE@ABV0@@Z	RELOCATION_MATCH	??0?$CCountedPointer@VCScriptThing@@@@QAE@ABV0@@Z
 00702280	?IsCore@CTCQuestCard@@QBE_NXZ	RELOCATION_MATCH	?IsCore@CTCQuestCard@@QBE_NXZ
 00cb13f0	?RemoveI@CBaseList@@IAEPAXPAU__POSITION@@@Z	RELOCATION_MATCH	?RemoveI@CBaseList@@IAEPAXPAU__POSITION@@@Z
+006d3810	?TransferOut@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	RELOCATION_MATCH	?TransferOut@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+006d4180	?TransferIn@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	RELOCATION_MATCH	?TransferIn@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z

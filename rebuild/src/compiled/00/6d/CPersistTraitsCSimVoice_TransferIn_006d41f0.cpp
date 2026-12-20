@@ -1,6 +1,7 @@
-// 006d41f0 N006d41f0::CPersistTraits<Element>::TransferIn (Element is a pair<CCharString,long>-shaped 8B record; catalog CPersistTraits<CSimVoice> is wrong, PDB CSimVoice is 28B)
+// CPersistTraits<std::pair<CCharString,long> >::TransferIn(CPersistContext&, CStringParser&, std::pair<CCharString,long>&) -- text load of a {string, long} pair "(first,second)" (catalog CPersistTraits<CSimVoice> is wrong, PDB CSimVoice is 28B)
+// Name (kit LF10_PERSISTVEC_3, link-first): self respelt to ?TransferIn@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@VCCharString@@J@std@@@Z (Ego_r.pdb 0x00708E10 + FableWin.pdb, as engine/CPersistTraits.h declares it; the caller 0x006D4180 (CPersistContext_TransferableVector<pair<CCharString,long> >::TransferIn) calls it; was the local N006d41f0::CPersistTraits<Element> template with pointer parameters. The row's string models stay local (reinterpret casts at the boundary, as before)). Reference parameters: the same ABI and bytes.
 // Flags: /O2 /Oy /W3
-// Leaf: TransferIn
+// Leaf: ?TransferIn@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@VCCharString@@J@std@@@Z
 // Layout:40e510 ret12 with ECX pointing at local CCharString default proves StringTraits member; CStringParser shared header; parenthesis/comma token literals and output +0/+4 assignments are retail evidence.
 // Name (2026-10-31, hand621 NAME_FIXES): the element-string reader 0x0040E510 is the global
 //   ?TransferIn@?$CPersistTraits@VCCharString@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCCharString@@@Z (Ego_r.pdb
@@ -28,21 +29,20 @@ class CCharString;
 class CPersistContext;
 template<class T> struct CPersistTraits;
 template<> struct CPersistTraits<CCharString> {N006d41f0::CCharString Default;void TransferIn(CPersistContext& context,CStringParser& parser,CCharString& value);};   // 0x0040E510
+namespace std { template <class T1, class T2> struct pair; }
 namespace N006d41f0 {
 typedef ::CPersistTraits< ::CCharString> StringTraits;
-struct SubValue {unsigned int Value;};
-struct SubTraits {unsigned int Default;void TransferIn(CPersistContext*,Parser*,SubValue*);};
-struct Element {CCharString first;unsigned int second;};
-template<class T> struct CPersistTraits { void TransferIn(CPersistContext*,Parser*,T*);};
-template<class T> void CPersistTraits<T>::TransferIn(CPersistContext* ctx,Parser* parser,T* out) {
- StringTraits tag;
- if(!parser->ReadAsString().CompareEqual("(")) return;
- tag.TransferIn(reinterpret_cast< ::CPersistContext&>(*ctx),*parser,reinterpret_cast< ::CCharString&>(out->first));
- if(parser->ReadAsString().Equal(",")) {
-  { long second;CPersistTraitsSLONG::TransferIn(reinterpret_cast< ::CPersistContext&>(*ctx),*parser,second);out->second=second; }
-  if(parser->ReadAsString().Equal(")")) return;
- }
+struct Element {CCharString first;unsigned int second;};   // the std::pair<CCharString,long> element (8 bytes) as the row's string model sees it
 }
-template void CPersistTraits<Element>::TransferIn(CPersistContext*,Parser*,Element*);
-
+template<> struct CPersistTraits<std::pair< ::CCharString,long> > {void TransferIn(::CPersistContext& context,CStringParser& parser,std::pair< ::CCharString,long>& value);};
+void CPersistTraits<std::pair< ::CCharString,long> >::TransferIn(::CPersistContext& context,CStringParser& parser,std::pair< ::CCharString,long>& value) {
+ N006d41f0::Parser& p=static_cast<N006d41f0::Parser&>(parser);
+ N006d41f0::Element& out=reinterpret_cast<N006d41f0::Element&>(value);
+ N006d41f0::StringTraits tag;
+ if(!p.ReadAsString().CompareEqual("(")) return;
+ tag.TransferIn(context,p,reinterpret_cast< ::CCharString&>(out.first));
+ if(p.ReadAsString().Equal(",")) {
+  { long second;CPersistTraitsSLONG::TransferIn(context,p,second);out.second=second; }
+  if(p.ReadAsString().Equal(")")) return;
+ }
 }

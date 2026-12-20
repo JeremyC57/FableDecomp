@@ -1,0 +1,10 @@
+addr       parity           behav  name
+0057f78f   RELOCATION_MATCH PASS   TransferOut
+005cbe9d   RELOCATION_MATCH PASS   TransferIn
+005cbeba   WARN STANDIN_LEAF ?TransferOut@?$CPersistContext_TransferableComponent@VCDefIndex@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z (catalog CPersistContext_TransferableComponent<float>::TransferIn; names another function)
+005cbeba   RELOCATION_MATCH PASS   TransferIn
+
+WINS: 3
+  0057f78f RELOCATION_MATCH CPersistTraits<CHeroMarriageInfo>::?TransferOut@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCHeroMarriageInfo@@@Z
+  005cbe9d RELOCATION_MATCH CPersistContext_TransferableComponent<CDefIndex>::?TransferIn@?$CPersistContext_TransferableComponent@VCDefIndex@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
+  005cbeba RELOCATION_MATCH CPersistContext_TransferableComponent<float>::?TransferOut@?$CPersistContext_TransferableComponent@VCDefIndex@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z

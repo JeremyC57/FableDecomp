@@ -1,5 +1,6 @@
-// CPersistTraits<CHeroMarriageInfo>::TransferOut(CPersistContext& context, CCharString& out, const CHeroMarriageInfo* value) const -- text persist write of a marriage record as "(wifeUID,homeUID,state,TRUE|FALSE)"
-// Leaf: ?TransferOut@?$CPersistTraits@VCHeroMarriageInfo@@@@
+// CPersistTraits<CHeroMarriageInfo>::TransferOut(CPersistContext& context, CCharString& out, const CHeroMarriageInfo& value) -- text persist write of a marriage record as "(wifeUID,homeUID,state,TRUE|FALSE)"
+// Name (kit LF10_PERSISTVEC_3, link-first): self respelt to ?TransferOut@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCHeroMarriageInfo@@@Z (Ego_r.pdb + FableWin.pdb; was QBE with a const pointer value). Reference parameters: the same ABI and bytes.
+// Leaf: ?TransferOut@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCHeroMarriageInfo@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0057F78F, 178 bytes, thiscall `ret 0Ch` (the traits `this` is unused). Called by
 //   the CHeroMarriageInfo vector's text transfer (0x0057F770 passes element i = begin + 18h*i and a 0x18-byte traits
 //   local); the binary twin is the landed TransferBinaryOut 0x0057A3CD. Label correction: the catalog
@@ -73,22 +74,22 @@ template <> struct CPersistTraits<bool> {
 
 template <> struct CPersistTraits<CHeroMarriageInfo> {
     CHeroMarriageInfo DefaultVal;
-    void TransferOut(CPersistContext& context, CCharString& out, const CHeroMarriageInfo* value) const;
+    void TransferOut(CPersistContext& context, CCharString& out, const CHeroMarriageInfo& value);
 };
 
 void CPersistTraits<CHeroMarriageInfo>::TransferOut(CPersistContext& context, CCharString& out,
-                                                    const CHeroMarriageInfo* value) const
+                                                    const CHeroMarriageInfo& value)
 {
     CPersistTraits<unsigned __int64> uidTraits;
     CPersistTraits<long> stateTraits;
     CPersistTraits<bool> flagTraits;
     out += "(";
-    uidTraits.TransferOut(context, out, &value->WifeUID);
+    uidTraits.TransferOut(context, out, &value.WifeUID);
     out += ",";
-    uidTraits.TransferOut(context, out, &value->MaritalHomeUID);
+    uidTraits.TransferOut(context, out, &value.MaritalHomeUID);
     out += ",";
-    stateTraits.TransferOut(context, out, (const long*)value->State);
+    stateTraits.TransferOut(context, out, (const long*)value.State);
     out += ",";
-    flagTraits.TransferOut(context, out, &value->GayMarriage);
+    flagTraits.TransferOut(context, out, &value.GayMarriage);
     out += ")";
 }
