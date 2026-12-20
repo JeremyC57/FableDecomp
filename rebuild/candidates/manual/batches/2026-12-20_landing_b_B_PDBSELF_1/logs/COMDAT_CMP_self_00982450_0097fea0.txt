@@ -1,0 +1,10 @@
+selection	2	2	same
+size	135	135	same
+value	0	0	same
+bytes	2c8490e8b2d75813c6189ae5be7ab7ce8c425fd5	2c8490e8b2d75813c6189ae5be7ab7ce8c425fd5	same
+relocs	4	4	same
+  reloc	+8	type 20	?PeekTypeList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@J@Z
+  reloc	+46	type 20	??RCThingFilter_HasScriptedControl@@QBE_NABVCThing@@@Z
+  reloc	+57	type 20	??RCThingFilter_AICreatureHasProperty@@QBE_NABVCThingAICreature@@@Z
+  reloc	+66	type 20	??$?RVCThingAICreature@@@CThingCompare_Nearest@@QBEPAVCThingAICreature@@PAV1@0@Z
+IDENTICAL

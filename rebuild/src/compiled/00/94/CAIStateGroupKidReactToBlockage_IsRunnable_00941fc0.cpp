@@ -51,7 +51,7 @@
 #include "engine/CTCMapwho.h"
 #include "engine/NThingMap_CThingMap.h"
 #include "engine/CThingSearchTools.h"
-CIsVeryCloseMotionlessCreature::CIsVeryCloseMotionlessCreature(CThingAICreature& creature):MyPos(creature.GetPos()),MyRadius(creature.GetPhysicsTC()->GetRadius()){}
+// CIsVeryCloseMotionlessCreature::CIsVeryCloseMotionlessCreature(CThingAICreature&) is row 0x00942230 (called out of line, as retail).
 bool CAIStateGroup_KidReactToBlockage::IsRunnable(){
  if(PeekWorld().GetFrame()-LastEndState<CurrentActivationMinInterval)return false;
  CTCCreatureModeManager* tc_mode_manager;

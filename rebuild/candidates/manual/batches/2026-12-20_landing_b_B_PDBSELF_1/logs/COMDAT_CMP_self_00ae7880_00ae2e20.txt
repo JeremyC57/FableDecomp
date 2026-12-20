@@ -1,0 +1,11 @@
+selection	2	2	same
+size	214	214	same
+value	0	0	same
+bytes	5518ef6853af926ce31c4994526a6d61ad93e8ff	5518ef6853af926ce31c4994526a6d61ad93e8ff	same
+relocs	5	5	same
+  reloc	+22	type 20	_malloc
+  reloc	+43	type 20	_malloc
+  reloc	+7c	type 20	??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z
+  reloc	+9d	type 20	?_M_erase@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@AAEXPAU?$_Rb_tree_node@K@2@@Z
+  reloc	+c4	type 20	_free
+IDENTICAL

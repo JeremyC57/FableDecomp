@@ -1,0 +1,4 @@
+SAME	0x00982450 new self (pickany) v 0x0097FEA0 (pickany): ??$GetPBestLeafThing@V?$CFilter_Bind2@V?$unary_negate@VCThingFilter_HasScriptedControl@@@std@@VCThingFilter_AI [comdat_cmp IDENTICAL]
+SAME	0x00AD0100 new self (pickany) v 0x00ACDB80 (pickany): ??0COptimisedFace@QuadricOptimiserInternals@@QAE@ABV01@@Z [comdat_cmp IDENTICAL]
+SAME	0x00AE7880 new self (pickany) v 0x00AE2E20 (pickany): ??0?$vector@V?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@V?$allocator@V?$set@KU?$less@K@std@@V?$allocator@K@2 [comdat_cmp IDENTICAL]
+SAME	0x00BAA1D0 new self (pickany) v 0x00BEF580 (pickany): ??1?$vector@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@V?$allocator@U?$pair@U?$pair@JJ@std@@VCEngineT [comdat_cmp IDENTICAL]

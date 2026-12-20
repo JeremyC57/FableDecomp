@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00941fc0   WARN RELOC_NAME: ??0CIsVeryCloseMotionlessCreature@@QAE@AAVCThingAICreature@@@Z -> 00942230 labelled 'CTCCameraPointDefinitionBase::GetActiveCameraPosition'
+00941fc0   RELOCATION_MATCH PASS   IsRunnable
+00ad0100   MATCH            PASS   COptimisedFace
+00ae7880   WARN RELOC_NAME: ??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z -> 00ad3a10 labelled 'std::_Rb_tree<unsigned long,unsigned long,std::_Identity<unsigned long>,std::less<unsigned long>,std::allocator<unsigned long> >::_Rb_tree'
+00ae7880   RELOCATION_MATCH PASS   vector
+00baa1d0   RELOCATION_MATCH PASS   ~vector
+
+WINS: 4
+  00941fc0 RELOCATION_MATCH CAIStateGroup_KidReactToBlockage::?IsRunnable@CAIStateGroup_KidReactToBlockage@@UAE_NXZ
+  00ad0100 MATCH COptimisedFace::??0COptimisedFace@QuadricOptimiserInternals@@QAE@ABV01@@Z
+  00ae7880 RELOCATION_MATCH std::vector::??0?$vector@V?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@V?$allocator@V?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@2@@std@@QAE@I@Z
+  00baa1d0 RELOCATION_MATCH _unattributed::??1?$vector@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@V?$allocator@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@@2@@std@@QAE@XZ

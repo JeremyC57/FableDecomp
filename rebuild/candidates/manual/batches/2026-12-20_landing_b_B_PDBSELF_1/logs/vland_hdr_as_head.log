@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00942230   WARN STANDIN_LEAF ??0CIsVeryCloseMotionlessCreature@@QAE@AAVCThingAICreature@@@Z (catalog CTCCameraPointDefinitionBase::GetActiveCameraPosition; names another function)
+00942230   RELOCATION_MATCH PASS   GetActiveCameraPosition
+00982450   WARN RELOC_NAME: ??$?RVCThingAICreature@@@CThingCompare_Nearest@@QBEPAVCThingAICreature@@PAV1@0@Z -> 0065da97 labelled 'CThingCompare_Nearest::operator'
+00982450   RELOCATION_MATCH PASS   GetPBestLeafThing
+
+WINS: 2
+  00942230 RELOCATION_MATCH CTCCameraPointDefinitionBase::??0CIsVeryCloseMotionlessCreature@@QAE@AAVCThingAICreature@@@Z
+  00982450 RELOCATION_MATCH CThingSearchTools::??$GetPBestLeafThing@V?$CFilter_Bind2@V?$unary_negate@VCThingFilter_HasScriptedControl@@@std@@VCThingFilter_AICreatureHasProperty@@@@VCThingCompare_Nearest@@VCThingAICreature@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@V?$unary_negate@VCThingFilter_HasScriptedControl@@@std@@VCThingFilter_AICreatureHasProperty@@@@ABVCThingCompare_Nearest@@PAPAVCThingAICreature@@@Z

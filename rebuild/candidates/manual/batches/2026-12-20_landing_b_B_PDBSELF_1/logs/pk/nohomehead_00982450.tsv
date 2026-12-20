@@ -1,0 +1,8 @@
+??$?RVCThingAICreature@@@?$CFilter_Bind2@V?$unary_negate@VCThingFilter_HasScriptedControl@@@std@@VCThingFilter_AICreatureHasProperty@@@@QBE_NABVCThingAICreature@@@Z
+??$?RVCThingAICreature@@@?$unary_negate@VCThingFilter_HasScriptedControl@@@std@@QBE_NABVCThingAICreature@@@Z
+??0iterator@CThingList@@QAE@PAUSNode@1@@Z
+??9iterator@CThingList@@QBE_NABU01@@Z
+??Diterator@CThingList@@QBEPAVCThing@@XZ
+??Eiterator@CThingList@@QAEAAU01@XZ
+?begin@CThingList@@QAE?AUiterator@1@XZ
+?end@CThingList@@QAE?AUiterator@1@XZ

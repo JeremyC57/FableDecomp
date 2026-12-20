@@ -1,0 +1,11 @@
+orphan check: 6 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15621 live self addresses added)
+orphan check: 6 symbols lose their last address
+orphan check: operator ??RCThingFilter_AICreatureHasProperty@@QBE_NABVCThing@@@Z: 416 class-token rows, 404 define or spell it (preprocessed text)
+orphan check: 34751 landed candidate objects
+orphan check: symbol cache 34733 hits, 18 compiled ($S/orphan_cache)
+  ??$GetPBestLeafThing@V?$CFilter_Bind2@V?$unary_negate@VCThingFilter_HasScriptedControl@@@std@@VCThingFilter_AICreatureHasProperty@@@@VCThingCompare_Nearest@@VCThingAICreature@@@CThingSearchToolsMethods@@QAE_NABV?$CFilter_Bind2@V?$unary_negate@VCThingFilter_HasScriptedControl@@@std@@VCThingFilter_AICreatureHasProperty@@@@ABVCThingCompare_Nearest@@PAPAVCThingAICreature@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$vector@V?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@V?$allocator@V?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@@2@@std@@QAE@I@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0COptimisedFace@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CThingBoundingSphere@@QAE@PBVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??RCThingFilter_AICreatureHasProperty@@QBE_NABVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Destroy_CRetailVector_00baa1d0@CRetailVector_00baa1d0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

@@ -8789,7 +8789,7 @@ __imp__LocalFree@4	0143fe78	00a5ed60
 ??$__adjust_heap@PAU?$pair@JK@std@@HU12@U?$less@U?$pair@JK@std@@@2@@std@@YIXPAU?$pair@JK@0@HHU10@U?$less@U?$pair@JK@std@@@0@@Z	00ae5fb0	00ae7760
 ??$__make_heap@PAU?$pair@JK@std@@U?$less@U?$pair@JK@std@@@2@U12@H@std@@YIXPAU?$pair@JK@0@0U?$less@U?$pair@JK@std@@@0@0PAH@Z	00ae62f0	00ae7760
 ??$sort_heap@PAU?$pair@JK@std@@U?$less@U?$pair@JK@std@@@2@@std@@YIXPAU?$pair@JK@0@0U?$less@U?$pair@JK@std@@@0@@Z	00ae71a0	00ae7760
-??0?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@ABV01@@Z	00ad3a10	00ae7880
+??0?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@ABV01@@Z	00ad3a10	00513700
 ??$__copy@PBU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@PAU12@H@std@@YIPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@PBU10@0PAU10@ABUrandom_access_iterator_tag@0@PAH@Z	00ae9cb0	00ae8b50
 ??$__destroy_aux@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@0ABU__false_type@0@@Z	00ae9d50	00ae8b50
 ?PEnvironmentInteraction@NParticleEngine@@3V?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@A	013d2e2c	00aeab20
@@ -41642,7 +41642,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??F?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Nonconst_traits@W4EEvent@NUISystem@@@std@@@std@@QAEAAU01@XZ	0052dd10	0052e230
 ??R?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@QBE_NAAVCThing@@@Z	00518dc0	005198b0
 ??RCInsertNameInSet@@QBEXPBVCThing@@@Z	004ad3d0	004ad890
-??RCThingFilter_AICreatureHasProperty@@QBE_NABVCThing@@@Z	006a75d0	00982450
 ??RCThingFilter_HasTCOfLeafType_CTCActionUseScriptedHook@@QBE_NABVCThing@@@Z	00518dc0	00618e60
 ??_7?$CIntelligentPointer@$$CBVCThingPhysical@@@@6B@	0125a294	00655145
 ??_7?$CIntelligentPointer@VCThingTrackNode@@@@6B@	0125a89c	0065e15d
