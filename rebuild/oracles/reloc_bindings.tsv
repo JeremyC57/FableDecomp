@@ -4985,8 +4985,6 @@ __imp__CreateSemaphoreA@16	0143fea8	00c36120
 ??_7CTCFishingSpotBase_00c3cb30@@6B@	012b5868	00c3cb30
 ?Cleanup@CTCFishingSpot@@QAEXXZ	00c3d160	00c3cb30
 ??_7CVtable_012b5a84@@6B@	012b5a84	00c3cea0
-??1CAIStateGroupBase_00c3cf40@@QAE@XZ	00c4cf40	00c3cf40
-?Cleanup@CAIStateGroup_CreatureUseCoverBase@@QAEXXZ	00c44170	00c3cf40
 ??_7SExpSpendUndo_00c3d7d0@@6B@	012b5870	00c3d7d0
 ??0CIcicleData@@QAE@XZ	00c42d60	00c3d970
 ??_7C3DAnimationUtil@@6B@	012b5ab0	00c3d970
@@ -5031,15 +5029,12 @@ __imp__CreateSemaphoreA@16	0143fea8	00c36120
 ?g_pManager_0143bb5c@@3PAUCManager_00c3e730@@A	0143bb5c	00c40800
 ?g_renderFlags_0143bc28@@3KA	0143bc28	00c40830
 __CIpow	00bfeb40	00c40e50
-??0CCoverMember_00c42d60@@QAE@XZ	00c44250	00c42d60
-??_7CAIStateGroup_CreatureUseCoverBase_00c42d60@@6B@	012b5a88	00c42d60
 ?Cleanup@CMarkedBufferOwner@@QAEXXZ	00c436c0	00c43ec0
 ?Release@CReferenceLease@@QAEXXZ	00c3c5f0	00c43ec0
 ?Release@CResourceManager@@QAEXPAUCResourceLink@@@Z	00c4d070	00c43ec0
 ?gErrorState@@3UCErrorState@@A	0143bb58	00c43ec0
 ?gResourceManager@@3PAUCResourceManager@@A	0143bb5c	00c43ec0
 ?g_ErrorState@@3UCErrorState@@A	0143bb58	00c44360
-??0CAIStateGroup_CreatureUseCoverBase_00c42d60@@QAE@XZ	00c42d60	00c44580
 ??_7CAIStateGroup_Derived_00c44580@@6B@	012b7b88	00c44580
 ??_7CVtable_012b7bbc@@6B@	012b7bbc	00c44da0
 ??0CDamageVisitor_00c44dc0@@QAE@M@Z	00c44d80	00c44dc0
@@ -35914,7 +35909,6 @@ _vorbis_ftoi@8	00c89be0	00c8bb20
 ??_7CFailedAllocationHandler@@6B@	012b37fc	00c28ae0
 ??_7CActionParamString@@6B@	012b4e80	00c32ba0
 ??_7CNodePool@@6B@	012b586c	00c3c8a0
-??_7CAIStateGroup_CreatureUseCoverBase@@6B@	012b5a88	00c3cf40
 ??_7C3DAnimationUtil@@6B@	012b5d40	00c3f660
 ??_7CCreatureAction_SummonerFlameSlice@@6B@	012b8fcc	00c5d790
 ??_7PKRASlaveObject@@6B@	012b93d4	00c62e20
@@ -42661,7 +42655,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CLandscapeBackgroundPatch_dtor_00c3ade0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c3ade0	00c3afd0
 ?CLandscapeBackgroundPatch_dtor_00c3b040@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c3b040	00c3b090
 ?CLandscapeBackgroundPatch_dtor_00c3b370@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c3b370	00c3b560
-?CLandscapeBackgroundPatch_dtor_00c3cf40@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c3cf40	00c3cfc0
 ?CLandscapeBackgroundPatch_dtor_00c3d0d0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c3d0d0	00c449a0
 ?CLandscapeBackgroundPatch_dtor_00c3e510@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c3e510	00c3e4f0
 ?CLandscapeBackgroundPatch_dtor_00c3f380@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c3f380	00c3f360
@@ -46278,3 +46271,9 @@ __real@40c90fdb	0128f608	00b4ac10
 ?GetBuffer@CCodaBufferQueue@@QBEAAVCSalBuffer@@I@Z	00c442c0	00c442c0
 ?GetBufferTime@CCodaBufferQueue@@QBE_JI@Z	00c442d0	00c442d0
 ?IsBufferValid@CCodaBufferQueue@@QBE_NI@Z	00c44430	00c44430
+??_7CCodaSource@@6B@	012b5a88	00c3cf40
+?Release@CCodaSource@@UAEXXZ	00c44170	00c3cf40
+?Is3D@CCodaSource@@UBE_NXZ	00c3cfa0	00c3cfa0
+?IsCreated@CCodaSource@@UBE_NXZ	00c3cfb0	00c3cfb0
+??_GCCodaSource@@UAEPAXI@Z	00c3cfc0	00c3cfc0
+??0CCodaBufferQueue@@QAE@XZ	00c44250	00c42d60

@@ -1,0 +1,18 @@
+addr       parity           behav  name
+00c3cf40   WARN RELOC_NAME: ?Release@CCodaSource@@UAEXXZ -> 00c44170 labelled 'CExclusiveAssert::CExclusiveAssert::Destructor_Extended'
+00c3cf40   RELOCATION_MATCH PASS   ~CCodaSource
+00c3cfc0   RELOCATION_MATCH PASS   vfunc_0
+00c44250   MATCH            PASS   CCodaBufferQueue
+00c3cfa0   MATCH            PASS   Is3D
+00c3cfb0   MATCH            PASS   IsCreated
+01214f80   RELOCATION_MATCH PASS   Unwind@01214f80
+01214f88   RELOCATION_MATCH PASS   Unwind@01214f88
+
+WINS: 7
+  00c3cf40 RELOCATION_MATCH CAIStateGroup_CreatureUseCoverBase::??1CCodaSource@@UAE@XZ
+  00c3cfc0 RELOCATION_MATCH CVtable_012b5a88::??_GCCodaSource@@UAEPAXI@Z
+  00c44250 MATCH CDisplayEngineInit::??0CCodaBufferQueue@@QAE@XZ
+  00c3cfa0 MATCH _gapscan::?Is3D@CCodaSource@@UBE_NXZ
+  00c3cfb0 MATCH _unattributed::?IsCreated@CCodaSource@@UBE_NXZ
+  01214f80 RELOCATION_MATCH _global::Unwind@01214f80
+  01214f88 RELOCATION_MATCH _global::Unwind@01214f88

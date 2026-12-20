@@ -1,0 +1,11 @@
+moves 8 expected 8
+
+MOVE	00c3cf40	split_unknown	->	agree_descriptive	1	??1CCodaSource@@UAE@XZ
+MOVE	00c3cfa0	standin	->	agree_descriptive	1	?Is3D@CCodaSource@@UBE_NXZ
+MOVE	00c3cfb0	standin	->	agree_descriptive	1	?IsCreated@CCodaSource@@UBE_NXZ
+MOVE	00c3cfc0	standin	->	agree_descriptive	1	??_GCCodaSource@@UAEPAXI@Z
+MOVE	00c44250	standin	->	agree_descriptive	1	??0CCodaBufferQueue@@QAE@XZ
+MOVE	01214f80	agree_unverified	->	agree_std	1	??1CAIStateGroup_CreatureUseCoverBase@@QAE@XZ
+MOVE	01214f88	agree_unverified	->	agree_std	1	??1CAIStateGroup_CreatureUseCoverBase@@QAE@XZ
+MOVE	012b5a88	split_fixable	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,9 @@
+# leaf ??_GCCodaSource@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00c3cf30	b,c	pickany	5	5	n	n	??1CCodaBufferQueue@@QAE@XZ
+EQ	EQ	00c3cf40	a,b,c	pickany	92	92	y	y	??1CCodaSource@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L611
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L612
+EQ	EQ	01214f93	a2	static	10	-	n	y	__ehhandler$??1CCodaSource@@UAE@XZ
+EQ	EQ	00c3cfa0	b,c	pickany	3	3	n	y	?Is3D@CCodaSource@@UBE_NXZ
+EQ	EQ	00c3cfb0	b,c	pickany	8	8	n	y	?IsCreated@CCodaSource@@UBE_NXZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?DestroySource@?A0xfeb206ea@@YAXPAVCCodaSource@@@Z

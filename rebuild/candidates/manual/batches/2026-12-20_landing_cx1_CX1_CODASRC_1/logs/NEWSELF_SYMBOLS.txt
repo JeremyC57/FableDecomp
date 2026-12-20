@@ -1,0 +1,6 @@
+??0CCodaBufferQueue@@QAE@XZ
+??0CCodaSource@@QAE@XZ
+??1CCodaSource@@UAE@XZ
+??_GCCodaSource@@UAEPAXI@Z
+?Is3D@CCodaSource@@UBE_NXZ
+?IsCreated@CCodaSource@@UBE_NXZ

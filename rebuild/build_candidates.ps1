@@ -55841,6 +55841,7 @@ $catalog = @(
         Module = 'CVtable_012b5a88'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3cfc0.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3cfc0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c3cfc0_TEST PASS'
     }
     [pscustomobject]@{
@@ -107258,6 +107259,7 @@ $catalog = @(
         Module = '_gapscan'
         Source = '00/c3/gapscan_sub00c3cfa0_00c3cfa0.cpp'
         TestSource = '00/c3/gapscan_sub00c3cfa0_00c3cfa0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c3cfa0'
     }
     [pscustomobject]@{
@@ -184091,6 +184093,7 @@ $catalog = @(
         Module = '_unattributed'
         Source = '00/c3/unattributed_HasIndex00c3cfb0_00c3cfb0.cpp'
         TestSource = '00/c3/unattributed_HasIndex00c3cfb0_00c3cfb0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c3cfb0_TEST PASS'
     }
     [pscustomobject]@{

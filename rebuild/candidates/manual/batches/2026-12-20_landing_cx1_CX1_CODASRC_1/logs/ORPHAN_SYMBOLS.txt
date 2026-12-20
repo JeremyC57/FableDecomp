@@ -1,0 +1,6 @@
+??0CCoverMember_00c42d60@@QAE@XZ	00c44250
+??1CAIStateGroupBase_00c3cf40@@QAE@XZ	00c4cf40
+??_7CAIStateGroup_CreatureUseCoverBase_00c42d60@@6B@	012b5a88
+?CLandscapeBackgroundPatch_dtor_00c3cf40@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c3cf40
+?Cleanup@CAIStateGroup_CreatureUseCoverBase@@QAEXXZ	00c44170
+?HasIndex_00c3cfb0@CClass_00c3cfb0@@QAEEXZ	00c3cfb0

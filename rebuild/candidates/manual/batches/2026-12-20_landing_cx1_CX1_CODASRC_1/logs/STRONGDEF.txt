@@ -1,0 +1,4 @@
+SAME	0x00C3CF40 new self (pickany) v 0x00C42D60 (pickany): ??1CCodaSource@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00C3CFA0 new self (pickany) v 0x00C42D60 (pickany): ?Is3D@CCodaSource@@UBE_NXZ [comdat_cmp IDENTICAL]
+SAME	0x00C3CFB0 new self (pickany) v 0x00C42D60 (pickany): ?IsCreated@CCodaSource@@UBE_NXZ [comdat_cmp IDENTICAL]
+SAME	0x00C3CFC0 new self (pickany) v 0x00C42D60 (pickany): ??_GCCodaSource@@UAEPAXI@Z [comdat_cmp IDENTICAL]

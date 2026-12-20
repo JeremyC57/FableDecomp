@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00c3cfa0   MATCH            PASS   Is3D
+00c3cfb0   MATCH            PASS   IsCreated
+00c42d60   RELOCATION_MATCH PASS   CCodaSource
+012152f0   RELOCATION_MATCH PASS   Unwind@012152f0
+
+WINS: 4
+  00c3cfa0 MATCH _gapscan::?Is3D@CCodaSource@@UBE_NXZ
+  00c3cfb0 MATCH _unattributed::?IsCreated@CCodaSource@@UBE_NXZ
+  00c42d60 RELOCATION_MATCH _unattributed::??0CCodaSource@@QAE@XZ
+  012152f0 RELOCATION_MATCH _global::Unwind@012152f0

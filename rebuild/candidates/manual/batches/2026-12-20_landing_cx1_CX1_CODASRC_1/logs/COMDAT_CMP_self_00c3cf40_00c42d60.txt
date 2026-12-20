@@ -1,0 +1,14 @@
+selection	2	2	same
+size	92	92	same
+value	0	0	same
+bytes	247a2b07843621feb0f99ceae6382edfcd872f02	247a2b07843621feb0f99ceae6382edfcd872f02	same
+relocs	8	8	same
+  reloc	+3	type 6	__ehhandler$??1CCodaSource@@UAE@XZ
+  reloc	+9	type 6	__except_list
+  reloc	+11	type 6	__except_list
+  reloc	+1f	type 6	??_7CCodaSource@@6B@
+  reloc	+2c	type 20	?Release@CCodaSource@@UAEXXZ
+  reloc	+39	type 20	?Release@CCodaBufferQueue@@AAEXXZ
+  reloc	+48	type 20	??1CCodaObject@@UAE@XZ
+  reloc	+54	type 6	__except_list
+IDENTICAL

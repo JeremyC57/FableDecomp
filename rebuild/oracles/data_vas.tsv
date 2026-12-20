@@ -3078,7 +3078,7 @@ va	section	kind	evidence
 0x012B5870	.rdata	bound	??_7SExpSpendUndo_00c3d7d0@@6B@ (witness 00c3d7d0)
 0x012B5A80	.rdata	bound	??_7CMorphAction_00c3dcd0@@6B@ (witness 00c3dcd0)
 0x012B5A84	.rdata	bound	??_7CVtable_012b5a84@@6B@ (witness 00c3cea0)
-0x012B5A88	.rdata	bound	??_7CAIStateGroup_CreatureUseCoverBase_00c42d60@@6B@ (witness 00c42d60)
+0x012B5A88	.rdata	bound	??_7CCodaSource@@6B@ (witness 00c3cf40)
 0x012B5AB0	.rdata	bound	??_7C3DAnimationUtil@@6B@ (witness 00c3d970)
 0x012B5AD8	.rdata	bound	?k_defaults_012b5ad8@@3USRecord_00c4d340@@B (witness 00c4d340)
 0x012B5B80	.rdata	bound	??_7CAudioPlatform@@6B@ (witness 00c3e2a0)
