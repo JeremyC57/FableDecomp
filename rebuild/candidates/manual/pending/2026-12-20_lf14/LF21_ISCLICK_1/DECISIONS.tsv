@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+0055a370	?IsClickable@CDraggable@NUISystem@@UBE_NXZ	pdb	Slot 132 (CClickable::IsClickable) of retail vftables CDraggable 0x0124BA94 and CScrollBar 0x0124B7E4 both hold 0x0055A370 (RTTI COLs checked), so it is CDraggable's override and CScrollBar inherits it. Spelling ?IsClickable@CDraggable@NUISystem@@UBE_NXZ is in FableWin.pdb (one PDB, used as proven). Body mov al,1; ret. Was ?Get@T@@QAE_NXZ.	A

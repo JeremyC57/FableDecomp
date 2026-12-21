@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+00415830	?Release@?$CDefPointer@$$CBVCUILocaleGraphicsDef@NUISystem@@@@QAEXXZ	descriptive	Best-evidence CDefPointer<const NUISystem::CUILocaleGraphicsDef>::Release: T-independent 27-byte body; both neighbours are landed NLocalisation-unit members using this T (0x00415640 GetUIGraphics, 0x00415890 GetDef<CUILocaleGraphicsDef>); the T's ~CDefPointer has its home at 0x004854C7, Release none. Was ?Release@CIVCP@@QAEXXZ. Spelling also in FableWin.pdb; address placement by the same-compiland neighbours (descriptive line kept).	A
