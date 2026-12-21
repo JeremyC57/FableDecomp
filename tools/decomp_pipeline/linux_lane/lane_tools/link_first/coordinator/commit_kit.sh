@@ -15,7 +15,7 @@ cd $R
 pgrep -f "land_followon.sh|coordinator/kit/land_check.sh|/fin.sh" >/dev/null && { echo "REFUSED: a kit is landing"; exit 1; }
 cp -r "$K" "$D/"
 git add "$D/$KIT"
-git commit -q -m "$SUBJ" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+git commit -q -m "$SUBJ" -m "Co-Authored-By: Claude Code <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01BuaLu9xVTMM9F5GsEcYsw2"
 git push -q origin FullDecomp
 git log --oneline -1

@@ -6,7 +6,7 @@ set -o pipefail
 S=/tmp/claude-0/s/998039617953/scratchpad; W=$S/wt_coord; L=$1; K=$2
 P=rebuild/candidates/manual/pending/2026-12-15_plan3/$K; SRC=$S/$L/kits/$K
 SUBJ=${3:-"docs: PLAN5 kit $K, gated by agent lane $L, ready for the landing queue"}
-TR="Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+TR="Co-Authored-By: Claude Code <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01BuaLu9xVTMM9F5GsEcYsw2"
 [ -f $SRC/README.md ] || { echo "no kit $SRC"; exit 1; }
 for lg in $SRC/logs/*.log; do tail -2 $lg; done | grep "KIT_${K}_GATES_PASS" >/dev/null || { echo "gate log not PASS"; exit 1; }
