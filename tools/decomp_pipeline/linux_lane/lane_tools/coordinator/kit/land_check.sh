@@ -304,7 +304,7 @@ step 4
 # 4. regrade
 hp=$(cat $NR/HDR_AS_HEAD.txt 2>/dev/null); st=$(grep -v -x -F -f <(grep . $NR/HDR_AS_HEAD.txt 2>/dev/null || echo NONE) $L/rows.txt | tr '\n' ' ')
 mkdir -p $L/rs; python3 $LT/recheck.py $L/rs --with-includers $st > $L/recheck.txt 2>&1 || stop recheck
-LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1 timeout 9000 python3 -u $LT/vland.py $L/rs/payload.json $L/rs/oracle.tsv --recheck-landed > $L/vland_strict.log 2>&1 </dev/null
+LANDVERIFY_CLEANUP_DIR=$NR LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1 timeout 9000 python3 -u $LT/vland.py $L/rs/payload.json $L/rs/oracle.tsv --recheck-landed > $L/vland_strict.log 2>&1 </dev/null
 n=$(python3 -c "import json;print(len(json.load(open('$L/rs/payload.json'))['result']['authored']))"); logs=$L/vland_strict.log
 if [ -n "$hp" ]; then mkdir -p $L/rp; python3 $LT/recheck.py $L/rp --with-includers $hp >> $L/recheck.txt 2>&1 || stop recheck_hp
   LANDVERIFY_STRICT_LEAF=1 timeout 6000 python3 -u $LT/vland.py $L/rp/payload.json $L/rp/oracle.tsv --recheck-landed > $L/vland_hdr_as_head.log 2>&1 </dev/null
