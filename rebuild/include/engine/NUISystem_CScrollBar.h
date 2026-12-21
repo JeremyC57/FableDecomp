@@ -30,6 +30,11 @@ public:
     virtual bool IsDragged();                                       // slot 150
     virtual void SetPositionBeforeDrag(C2DVector&);                 // slot 151
     virtual void SetSnapBackIfDroppedNowhere(bool);                 // slot 152
+#ifdef FABLE_RETAIL_CDRAGGABLE_ISCLICKABLE
+    // Opt-in (LF21_ISCLICK_1, row 0x0055A370): FableWin.pdb ?IsClickable@CDraggable@NUISystem@@UBE_NXZ, the slot-132 override in both
+    // retail vftables (CDraggable 0x0124BA94, CScrollBar 0x0124B7E4: CScrollBar inherits it). Additive: other includers keep CClickable's.
+    virtual bool IsClickable() const;
+#endif
 protected:
     virtual void OnHovered();
     virtual void OnUnhovered();

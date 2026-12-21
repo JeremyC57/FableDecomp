@@ -1,0 +1,9 @@
+0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+004118c0	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+0041c7a0	?_M_incr@_List_iterator_base@std@@QAEXXZ
+0041c7c0	??9_List_iterator_base@std@@QBE_NABU01@@Z
+0041c830	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+0053fd00	??1CAction@NUISystem@@QAE@XZ
+005f9495	?_M_insert_overflow@?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@IAEXPAW4EHeroAbility@@ABW43@ABU__false_type@2@I_N@Z
+005f9e60	??A?$map@W4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@U?$less@W4EUISpellCategory@CTCInventoryAbilities@@@std@@V?$allocator@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@6@@std@@QAEAAPAVCComponent@NUISystem@@ABW4EUISpellCategory@CTCInventoryAbilities@@@Z
+005f9ea5	??A?$map@W4EHeroAbility@@PAVCComponent@NUISystem@@U?$less@W4EHeroAbility@@@std@@V?$allocator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAEAAPAVCComponent@NUISystem@@ABW4EHeroAbility@@@Z

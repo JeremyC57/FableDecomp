@@ -1,0 +1,15 @@
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??0?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QAE@W4ENullDef@@@Z
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QBEPBVCUIDef@NUISystem@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Assign@?$CDefPointer@$$CBVCUIDef@NUISystem@@@@AAEXPAVCDefPointeeBase@@@Z
+?Get3DEngine@CDisplayEngine@@QAEAAVCIEngine@@XZ
+?Get@?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QBEPBVCUIDef@NUISystem@@XZ
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetDisplayEngine@CMainGameComponent@@QAEAAVCDisplayEngine@@XZ
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?IsNull@?$CDefPointer@$$CBVCDefClassBase@@@@QBE_NXZ
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+?Release@?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QAEXXZ

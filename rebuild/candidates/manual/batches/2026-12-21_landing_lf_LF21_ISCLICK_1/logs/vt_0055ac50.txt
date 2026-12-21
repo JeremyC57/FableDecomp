@@ -1,0 +1,4 @@
+??_7CDraggable@NUISystem@@6BCActionParam@1@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+??_7CDraggable@NUISystem@@6BCObserver@1@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+??_7CDraggable@NUISystem@@6BCUIInterface@1@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+GATE2 BAD

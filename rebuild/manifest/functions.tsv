@@ -10007,7 +10007,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0055a330	vfunc_150	NUISystem::CScrollBar	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0055a340	SetPositionBeforeDrag	NUISystem::CDraggable	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0055a360	vfunc_152	NUISystem::CScrollBar	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0055a370	vfunc_132	NUISystem::CScrollBar	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+0055a370	IsClickable	NUISystem::CDraggable	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0055a380	`vector deleting destructor'`adjustor{4}'	NUISystem::CScrollBar	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0055a390	`vector deleting destructor'`adjustor{24}'	NUISystem::CScrollBar	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0055a3a0	`scalar deleting destructor'	NUISystem::CScrollBar	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\55\CLandscapeBackgroundPatch_vectordeletingdestructor_0055a3a0.cpp

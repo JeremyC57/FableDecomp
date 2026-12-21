@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+0055a390.obj : error LNK2005: "public: virtual __thiscall NUISystem::CScrollBar::~CScrollBar(void)" (??1CScrollBar@NUISystem@@UAE@XZ) already defined in 0055a380.obj
+0055a3a0.obj : error LNK2005: "public: virtual __thiscall NUISystem::CScrollBar::~CScrollBar(void)" (??1CScrollBar@NUISystem@@UAE@XZ) already defined in 0055a380.obj
+0055ac60.obj : error LNK2005: "public: virtual __thiscall NUISystem::CDraggable::~CDraggable(void)" (??1CDraggable@NUISystem@@UAE@XZ) already defined in 0055ac50.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_lf_LF21_ISCLICK_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

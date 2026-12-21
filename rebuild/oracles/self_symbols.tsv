@@ -4859,7 +4859,7 @@ address	symbol	status	leaf_given
 00559830	??0CScrollBar@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CScrollBar
 0055a330	?Get@T@@QAEDXZ	MATCH	vfunc_150
 0055a360	?Set@T@@QAEXD@Z	MATCH	vfunc_152
-0055a370	?Get@T@@QAE_NXZ	MATCH	vfunc_132
+0055a370	?IsClickable@CDraggable@NUISystem@@UBE_NXZ	MATCH	?IsClickable@CDraggable@NUISystem@@UBE_NXZ
 0055a510	?ProcessEvent@CDraggable@NUISystem@@UAEXW4EEvent@2@@Z	RELOCATION_MATCH	ProcessEvent
 0055a5b0	?OnHovered@CScrollBar@NUISystem@@UAEXXZ	RELOCATION_MATCH	OnHovered
 0055a9c0	??0CDraggable@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CDraggable@

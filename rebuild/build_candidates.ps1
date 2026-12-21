@@ -97864,7 +97864,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0055a370'
-        Module = '_gapscan'
+        Module = 'NUISystem::CDraggable'
         Source = '00/55/gapscan_sub0055a370_0055a370.cpp'
         TestSource = '00/55/gapscan_sub0055a370_0055a370_test.cpp'
         PassPattern = 'PASS_0055a370'

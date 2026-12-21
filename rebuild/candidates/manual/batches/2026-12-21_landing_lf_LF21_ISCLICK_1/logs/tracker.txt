@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	0055a370	standin	->	agree_pdb	1	?IsClickable@CDraggable@NUISystem@@UBE_NXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

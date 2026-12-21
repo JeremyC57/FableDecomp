@@ -1,0 +1,11 @@
+HEAD	0055a380 (strong) v 0x00559A10 (strong): ??1CScrollBar@NUISystem@@UAE@XZ
+HEAD	0055a390 (strong) v 0x00559A10 (strong): ??1CScrollBar@NUISystem@@UAE@XZ
+HEAD	0055a3a0 (strong) v 0x00559A10 (strong): ??1CScrollBar@NUISystem@@UAE@XZ
+HEAD	0055ac50 (strong) v 0x0055ABA0 (strong): ??1CDraggable@NUISystem@@UAE@XZ
+HEAD	0055ac60 (strong) v 0x0055ABA0 (strong): ??1CDraggable@NUISystem@@UAE@XZ
+HEAD	005f1b10 (pickany) v 0x0053FD00 (strong): ??1CAction@NUISystem@@QAE@XZ
+HEAD	005f1b10 (pickany) v 0x00428B10 (strong): ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+HEAD	005f1b10 (strong) v 0x005EDE93 (strong): ?GetAbilityLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z
+HEAD	005f1b10 (strong) v 0x005EDFD9 (strong): ?GetAbilityPDef@CTCInventoryAbilities@@QBE?AV?$CDefPointer@$$CBVCHeroAbilityDef@@@@W4EHeroAbility@@@Z
+HEAD	005f1b10 (strong) v 0x005EDE37 (strong): ?GetCategory@CTCInventoryAbilities@@QAE?AW4EUISpellCategory@1@W4EHeroAbility@@@Z
+HEAD	005f1b10 (strong) v 0x005EE3B3 (strong): ?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ

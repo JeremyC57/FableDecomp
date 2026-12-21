@@ -46594,3 +46594,4 @@ _OffsetPointer_006d9e70	006d9e70	006d9e70
 ??1?$list@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@V?$allocator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAE@XZ	004bae00	004bae00
 ??0?$_List_base@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCList@NUISystem@@@1@@Z	0053c9a1	0053c9a1
 ?Release@?$CDefPointer@$$CBVCUILocaleGraphicsDef@NUISystem@@@@QAEXXZ	00415830	00415830
+?IsClickable@CDraggable@NUISystem@@UBE_NXZ	0055a370	0055a370

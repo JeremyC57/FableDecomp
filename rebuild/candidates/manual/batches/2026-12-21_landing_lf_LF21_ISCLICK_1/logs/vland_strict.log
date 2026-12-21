@@ -1,0 +1,45 @@
+addr       parity           behav  name
+0041d21b   RELOCATION_MATCH PASS   CreateComponent
+0041da2d   RELOCATION_MATCH PASS   ScrollMenu
+0053eda0   RELOCATION_MATCH PASS   ScrollChildren
+0053f1c0   RELOCATION_MATCH PASS   Update
+005595f0   RELOCATION_MATCH PASS   Initialise
+00559a90   RELOCATION_MATCH PASS   ProcessEvent
+0055a370   MATCH            PASS   IsClickable
+0055a380   WARN RELOC_NAME: ??_ECScrollBar@NUISystem@@UAEPAXI@Z -> 0055a3a0 labelled 'NUISystem::CScrollBar::`scalar deleting destructor''
+0055a380   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{4}'
+0055a390   WARN RELOC_NAME: ??_ECScrollBar@NUISystem@@UAEPAXI@Z -> 0055a3a0 labelled 'NUISystem::CScrollBar::`scalar deleting destructor''
+0055a390   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{24}'
+0055a3a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0055a3d0   RELOCATION_MATCH PASS   Initialise
+0055a630   RELOCATION_MATCH PASS   ChangePosition
+0055a660   RELOCATION_MATCH PASS   OnLeftUnclicked
+0055a740   RELOCATION_MATCH PASS   OnUnhovered
+0055a7c0   RELOCATION_MATCH PASS   UpdateMouseCursor
+0055ac50   WARN RELOC_NAME: ??_ECDraggable@NUISystem@@UAEPAXI@Z -> 0055ac70 labelled 'NUISystem::CDraggable::`scalar_deleting_destructor''
+0055ac50   RELOCATION_MATCH PASS   `vector deleting destructor'
+0055ac60   WARN RELOC_NAME: ??_ECDraggable@NUISystem@@UAEPAXI@Z -> 0055ac70 labelled 'NUISystem::CDraggable::`scalar_deleting_destructor''
+0055ac60   RELOCATION_MATCH PASS   `vector deleting destructor'
+005f1b10   WARN RELOC_NAME: ??0?$_List_base@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAE@ABV?$allocator@W4EHeroAbility@@@1@@Z -> 005f88ed labelled 'std_CircularList_Construct'
+005f1b10   WARN RELOC_NAME: ??1?$_List_base@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAE@XZ -> 005f8908 labelled '_global::StdList_Dtor_005f8908'
+005f1b10   RELOCATION_MATCH PASS   ConstructPCMagicList
+
+WINS: 18
+  0041d21b RELOCATION_MATCH NUISystem::CManager::?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@J@Z
+  0041da2d RELOCATION_MATCH NUISystem_CManager::?ScrollMenu@CManager@NUISystem@@QAEXJ@Z
+  0053eda0 RELOCATION_MATCH NUISystem::CScrollingViewport::?ScrollChildren@CScrollingViewport@NUISystem@@UAEX_N@Z
+  0053f1c0 RELOCATION_MATCH NUISystem::CScrollingViewport::?Update@CScrollingViewport@NUISystem@@UAEXM@Z
+  005595f0 RELOCATION_MATCH NUISystem::CScrollBar::?Initialise@CScrollBar@NUISystem@@UAEXXZ
+  00559a90 RELOCATION_MATCH NUISystem::CScrollBar::?ProcessEvent@CScrollBar@NUISystem@@UAEXW4EEvent@2@@Z
+  0055a370 MATCH NUISystem::CDraggable::?IsClickable@CDraggable@NUISystem@@UBE_NXZ
+  0055a380 RELOCATION_MATCH NUISystem::CScrollBar::??_ECScrollBar@NUISystem@@W3AEPAXI@Z
+  0055a390 RELOCATION_MATCH NUISystem::CScrollBar::??_ECScrollBar@NUISystem@@WBI@AEPAXI@Z
+  0055a3a0 RELOCATION_MATCH NUISystem::CScrollBar::??_GCScrollBar@NUISystem@@UAEPAXI@Z
+  0055a3d0 RELOCATION_MATCH NUISystem::CDraggable::?Initialise@CDraggable@NUISystem@@UAEXXZ
+  0055a630 RELOCATION_MATCH NUISystem::CDraggable::?ChangePosition@CDraggable@NUISystem@@UAEXABVC2DVector@@M_N@Z
+  0055a660 RELOCATION_MATCH NUISystem::CDraggable::?OnLeftUnclicked@CDraggable@NUISystem@@UAEXXZ
+  0055a740 RELOCATION_MATCH NUISystem::CDraggable::?OnUnhovered@CDraggable@NUISystem@@MAEXXZ
+  0055a7c0 RELOCATION_MATCH NUISystem::CDraggable::?UpdateMouseCursor@CDraggable@NUISystem@@MAEXXZ
+  0055ac50 RELOCATION_MATCH NUISystem::CDraggable::??_ECDraggable@NUISystem@@W3AEPAXI@Z
+  0055ac60 RELOCATION_MATCH NUISystem::CDraggable::??_ECDraggable@NUISystem@@WBI@AEPAXI@Z
+  005f1b10 RELOCATION_MATCH CTCInventoryAbilities::?ConstructPCMagicList@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@PAV23@@Z

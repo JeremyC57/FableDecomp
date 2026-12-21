@@ -1,0 +1,10 @@
+??$GFDebugPDynamicCast@PAVCComponent@NUISystem@@PAVCDraggable@2@@@YIPAVCDraggable@NUISystem@@PAVCComponent@1@PAV01@@Z
+??0?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0C2DVector@@QAE@MM@Z
+??D?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@std@@QBEAAPAVCList@NUISystem@@XZ
+?GetPScrollBar@CScrollingViewport@NUISystem@@QAEPAVCComponent@2@XZ
+?GetPViewportListeningToMouse@CScrollingViewport@NUISystem@@SIPAV12@XZ
+?GetPreviousSelected@CList@NUISystem@@SIAAV?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@XZ
+?begin@?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@2@XZ
+?end@?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@2@XZ
+?front@?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAEAAPAVCList@NUISystem@@XZ

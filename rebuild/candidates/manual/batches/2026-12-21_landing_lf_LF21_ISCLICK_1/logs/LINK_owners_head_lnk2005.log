@@ -1,0 +1,3 @@
+0055a390.obj : error LNK2005: "public: virtual __thiscall NUISystem::CScrollBar::~CScrollBar(void)" (??1CScrollBar@NUISystem@@UAE@XZ) already defined in 0055a380.obj
+0055a3a0.obj : error LNK2005: "public: virtual __thiscall NUISystem::CScrollBar::~CScrollBar(void)" (??1CScrollBar@NUISystem@@UAE@XZ) already defined in 0055a380.obj
+0055ac60.obj : error LNK2005: "public: virtual __thiscall NUISystem::CDraggable::~CDraggable(void)" (??1CDraggable@NUISystem@@UAE@XZ) already defined in 0055ac50.obj
