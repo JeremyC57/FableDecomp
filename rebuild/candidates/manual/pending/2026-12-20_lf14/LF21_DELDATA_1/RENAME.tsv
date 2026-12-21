@@ -1,0 +1,7 @@
+old	new	address	note
+?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	?DeleteData@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@SIXPAX@Z	0067f650	the self (respell_batch)
+?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	?DeleteData@?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@SIXPAX@Z	00694ef0	the self (respell_batch)
+?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	?DeleteData@?$CCountedPointer@VCCombatSequenceBase@@@@SIXPAX@Z	006ee3d0	the self (respell_batch)
+?DeleteData@?$CCountedPointer@VCCombatSequenceBase@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCCombatSequenceBase@@@@SIXPAX@Z	006ef6f0	the call / reference to 0x006EE3D0 (respell_batch)
+?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	?DeleteData@?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@SIXPAX@Z	007180c0	the self (respell_batch)
+?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	?DeleteData@?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@SIXPAX@Z	00763a20	the self (respell_batch)
