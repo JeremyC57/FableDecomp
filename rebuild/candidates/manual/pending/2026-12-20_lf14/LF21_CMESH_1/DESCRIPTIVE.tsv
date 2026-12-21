@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+delete	00550b80	?GetMeshIndex@CMesh@NUISystem@@UAEKXZ	pdb	proven PDB name (Ego_r + FableWin, CMesh vftable 0x01249F9C slot 142) replaces the generated link-only stand-in; was:?NUISystem_CMesh_GetIntMember_00550b80@T@@QAEHXZ

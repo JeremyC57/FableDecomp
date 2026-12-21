@@ -1,0 +1,204 @@
+diff --git a/rebuild/src/compiled/00/55/gapscan_sub00550b80_00550b80.cpp b/rebuild/src/compiled/00/55/gapscan_sub00550b80_00550b80.cpp
+index 91275bd6f0..6018fedfda 100644
+--- a/rebuild/src/compiled/00/55/gapscan_sub00550b80_00550b80.cpp
++++ b/rebuild/src/compiled/00/55/gapscan_sub00550b80_00550b80.cpp
+@@ -1,15 +1,18 @@
+-// Leaf: ?NUISystem_CMesh_GetIntMember_00550b80@T@@QAEHXZ
+-// Name: NUISystem_CMesh_GetIntMember_00550b80 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (NUISystem_CMesh_GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Member getter at this+0x15c. __fastcall this=ecx. pack(1) keeps the field at
+-// the retail byte offset (natural alignment would shift an odd one).
+-#pragma pack(push,1)
+-struct T {
+-    char pad[0x15c];
+-    int field;
+-    int NUISystem_CMesh_GetIntMember_00550b80();
+-};
+-#pragma pack(pop)
+-int T::NUISystem_CMesh_GetIntMember_00550b80() { return this->field; }
+\ No newline at end of file
++// NUISystem::CMesh::GetMeshIndex -- return MeshIndex (+0x15C)
++// Leaf: ?GetMeshIndex@CMesh@NUISystem@@UAEKXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00550B80, 7 bytes, virtual (thiscall); reached only through the vftable.
++// Identity (LF21, LF21_CMESH_1; GEN3 vftable_slot route): retail vftable 0x01249F9C (RTTI .?AVCMesh@NUISystem@@, COL offset 0) slot 142 holds
++//   this body; Ego_r.pdb and FableWin.pdb both put ?GetMeshIndex@CMesh@NUISystem@@UAEKXZ at that slot of CMesh's vftable (two PDB name sets).
++//   Layout: engine/NUISystem_CMesh.h (the setter twin 0x00550B90 SetMeshIndex stores the same field).
++// Was the generated link-only stand-in ?NUISystem_CMesh_GetIntMember_00550b80@T@@QAEHXZ (GEN_B02; its descriptive_names line is deleted).
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#include "engine/NUISystem_CMesh.h"
++namespace NUISystem {
++unsigned long CMesh::GetMeshIndex()
++{
++    return MeshIndex;
++}
++}
+diff --git a/rebuild/src/compiled/00/55/gapscan_sub00550b90_00550b90.cpp b/rebuild/src/compiled/00/55/gapscan_sub00550b90_00550b90.cpp
+index 7e8783e3cb..d8e95256c6 100644
+--- a/rebuild/src/compiled/00/55/gapscan_sub00550b90_00550b90.cpp
++++ b/rebuild/src/compiled/00/55/gapscan_sub00550b90_00550b90.cpp
+@@ -1,9 +1,18 @@
+-// Member setter at this+0x15c: one stack arg, `ret 4`. __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct T {
+-    char pad[0x15c];
+-    int field;
+-    void Set(int value);
+-};
+-#pragma pack(pop)
+-void T::Set(int value) { this->field = value; }
+\ No newline at end of file
++// NUISystem::CMesh::SetMeshIndex -- store the argument in MeshIndex (+0x15C); `ret 4`
++// Leaf: ?SetMeshIndex@CMesh@NUISystem@@UAEXK@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00550B90, 11 bytes, virtual (thiscall); reached only through the vftable.
++// Identity (LF21, LF21_CMESH_1; GEN3 vftable_slot route): retail vftable 0x01249F9C (RTTI .?AVCMesh@NUISystem@@, COL offset 0) slot 143 holds
++//   this body; Ego_r.pdb and FableWin.pdb both put ?SetMeshIndex@CMesh@NUISystem@@ at that slot of CMesh's vftable (two PDB name sets).
++//   Layout: engine/NUISystem_CMesh.h (Ego_r.pdb minus 0x30, the landed ctor 0x00550190 / Update 0x00550070 / SetOrientation 0x00550BE0).
++// Was the shared stand-in ?Set@T@@QAEXH@Z over a local model (group-1 collision).
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#include "engine/NUISystem_CMesh.h"
++namespace NUISystem {
++void CMesh::SetMeshIndex(unsigned long index)
++{
++    MeshIndex = index;
++}
++}
+diff --git a/rebuild/src/compiled/00/55/gapscan_sub00550ba0_00550ba0.cpp b/rebuild/src/compiled/00/55/gapscan_sub00550ba0_00550ba0.cpp
+index 4cdc37b744..c18ffb9b0f 100644
+--- a/rebuild/src/compiled/00/55/gapscan_sub00550ba0_00550ba0.cpp
++++ b/rebuild/src/compiled/00/55/gapscan_sub00550ba0_00550ba0.cpp
+@@ -1,9 +1,18 @@
+-// Member setter at this+0x16c: one stack arg, `ret 4`. __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct T {
+-    char pad[0x16c];
+-    int field;
+-    void Set(int value);
+-};
+-#pragma pack(pop)
+-void T::Set(int value) { this->field = value; }
+\ No newline at end of file
++// NUISystem::CMesh::SetHeight -- store the argument in Height (+0x16C); `ret 4`
++// Leaf: ?SetHeight@CMesh@NUISystem@@UAEXK@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00550BA0, 11 bytes, virtual (thiscall); reached only through the vftable.
++// Identity (LF21, LF21_CMESH_1; GEN3 vftable_slot route): retail vftable 0x01249F9C (RTTI .?AVCMesh@NUISystem@@, COL offset 0) slot 144 holds
++//   this body; Ego_r.pdb and FableWin.pdb both put ?SetHeight@CMesh@NUISystem@@ at that slot of CMesh's vftable (two PDB name sets).
++//   Layout: engine/NUISystem_CMesh.h (Ego_r.pdb minus 0x30, the landed ctor 0x00550190 / Update 0x00550070 / SetOrientation 0x00550BE0).
++// Was the shared stand-in ?Set@T@@QAEXH@Z over a local model (group-1 collision).
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#include "engine/NUISystem_CMesh.h"
++namespace NUISystem {
++void CMesh::SetHeight(unsigned long value)
++{
++    Height = value;
++}
++}
+diff --git a/rebuild/src/compiled/00/55/gapscan_sub00550bb0_00550bb0.cpp b/rebuild/src/compiled/00/55/gapscan_sub00550bb0_00550bb0.cpp
+index 0309d4ed92..21bcdb2cce 100644
+--- a/rebuild/src/compiled/00/55/gapscan_sub00550bb0_00550bb0.cpp
++++ b/rebuild/src/compiled/00/55/gapscan_sub00550bb0_00550bb0.cpp
+@@ -1,9 +1,18 @@
+-// Member setter at this+0x170: one stack arg, `ret 4`. __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct T {
+-    char pad[0x170];
+-    int field;
+-    void Set(int value);
+-};
+-#pragma pack(pop)
+-void T::Set(int value) { this->field = value; }
+\ No newline at end of file
++// NUISystem::CMesh::SetWidth -- store the argument in Width (+0x170); `ret 4`
++// Leaf: ?SetWidth@CMesh@NUISystem@@UAEXK@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00550BB0, 11 bytes, virtual (thiscall); reached only through the vftable.
++// Identity (LF21, LF21_CMESH_1; GEN3 vftable_slot route): retail vftable 0x01249F9C (RTTI .?AVCMesh@NUISystem@@, COL offset 0) slot 145 holds
++//   this body; Ego_r.pdb and FableWin.pdb both put ?SetWidth@CMesh@NUISystem@@ at that slot of CMesh's vftable (two PDB name sets).
++//   Layout: engine/NUISystem_CMesh.h (Ego_r.pdb minus 0x30, the landed ctor 0x00550190 / Update 0x00550070 / SetOrientation 0x00550BE0).
++// Was the shared stand-in ?Set@T@@QAEXH@Z over a local model (group-1 collision).
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#include "engine/NUISystem_CMesh.h"
++namespace NUISystem {
++void CMesh::SetWidth(unsigned long value)
++{
++    Width = value;
++}
++}
+diff --git a/rebuild/src/compiled/00/55/gapscan_sub00550bc0_00550bc0.cpp b/rebuild/src/compiled/00/55/gapscan_sub00550bc0_00550bc0.cpp
+index 5f60bf00c2..12881f35f8 100644
+--- a/rebuild/src/compiled/00/55/gapscan_sub00550bc0_00550bc0.cpp
++++ b/rebuild/src/compiled/00/55/gapscan_sub00550bc0_00550bc0.cpp
+@@ -1,9 +1,18 @@
+-// Member setter at this+0x19c: one stack arg, `ret 4`. __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct T {
+-    char pad[0x19c];
+-    int field;
+-    void Set(int value);
+-};
+-#pragma pack(pop)
+-void T::Set(int value) { this->field = value; }
+\ No newline at end of file
++// NUISystem::CMesh::SetAnimationIndex -- store the argument in AnimationIndex (+0x19C); `ret 4`
++// Leaf: ?SetAnimationIndex@CMesh@NUISystem@@UAEXK@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00550BC0, 11 bytes, virtual (thiscall); reached only through the vftable.
++// Identity (LF21, LF21_CMESH_1; GEN3 vftable_slot route): retail vftable 0x01249F9C (RTTI .?AVCMesh@NUISystem@@, COL offset 0) slot 146 holds
++//   this body; Ego_r.pdb and FableWin.pdb both put ?SetAnimationIndex@CMesh@NUISystem@@ at that slot of CMesh's vftable (two PDB name sets).
++//   Layout: engine/NUISystem_CMesh.h (Ego_r.pdb minus 0x30, the landed ctor 0x00550190 / Update 0x00550070 / SetOrientation 0x00550BE0).
++// Was the shared stand-in ?Set@T@@QAEXH@Z over a local model (group-1 collision).
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#include "engine/NUISystem_CMesh.h"
++namespace NUISystem {
++void CMesh::SetAnimationIndex(unsigned long value)
++{
++    AnimationIndex = value;
++}
++}
+diff --git a/rebuild/src/compiled/00/55/gapscan_sub00550bd0_00550bd0.cpp b/rebuild/src/compiled/00/55/gapscan_sub00550bd0_00550bd0.cpp
+index 2a5e57ac66..608c62a193 100644
+--- a/rebuild/src/compiled/00/55/gapscan_sub00550bd0_00550bd0.cpp
++++ b/rebuild/src/compiled/00/55/gapscan_sub00550bd0_00550bd0.cpp
+@@ -1,9 +1,18 @@
+-// Member setter at this+0x160: one stack arg, `ret 4`. __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct T {
+-    char pad[0x160];
+-    int field;
+-    void Set(int value);
+-};
+-#pragma pack(pop)
+-void T::Set(int value) { this->field = value; }
+\ No newline at end of file
++// NUISystem::CMesh::SetMeshType -- store the argument in MeshType (+0x160); `ret 4`
++// Leaf: ?SetMeshType@CMesh@NUISystem@@UAEXW4EEngineGraphicType@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00550BD0, 11 bytes, virtual (thiscall); reached only through the vftable.
++// Identity (LF21, LF21_CMESH_1; GEN3 vftable_slot route): retail vftable 0x01249F9C (RTTI .?AVCMesh@NUISystem@@, COL offset 0) slot 147 holds
++//   this body; Ego_r.pdb and FableWin.pdb both put ?SetMeshType@CMesh@NUISystem@@ at that slot of CMesh's vftable (two PDB name sets).
++//   Layout: engine/NUISystem_CMesh.h (Ego_r.pdb minus 0x30, the landed ctor 0x00550190 / Update 0x00550070 / SetOrientation 0x00550BE0).
++// Was the shared stand-in ?Set@T@@QAEXH@Z over a local model (group-1 collision).
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#include "engine/NUISystem_CMesh.h"
++namespace NUISystem {
++void CMesh::SetMeshType(EEngineGraphicType value)
++{
++    MeshType = value;
++}
++}

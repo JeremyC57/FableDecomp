@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+delete	?NUISystem_CMesh_GetIntMember_00550b80@T@@QAEHXZ	00550b80	00550b80	respell_batch LF21_CMESH_1: every binder of this spelling is respelt (00550b80)
+add	?GetMeshIndex@CMesh@NUISystem@@UAEKXZ	00550b80	00550b80	respell_batch LF21_CMESH_1: the PDB spelling, bound by 00550b80
+add	?SetMeshIndex@CMesh@NUISystem@@UAEXK@Z	00550b90	00550b90	respell_batch LF21_CMESH_1: the PDB spelling, bound by 00550b90
+add	?SetHeight@CMesh@NUISystem@@UAEXK@Z	00550ba0	00550ba0	respell_batch LF21_CMESH_1: the PDB spelling, bound by 00550ba0
+add	?SetWidth@CMesh@NUISystem@@UAEXK@Z	00550bb0	00550bb0	respell_batch LF21_CMESH_1: the PDB spelling, bound by 00550bb0
+add	?SetAnimationIndex@CMesh@NUISystem@@UAEXK@Z	00550bc0	00550bc0	respell_batch LF21_CMESH_1: the PDB spelling, bound by 00550bc0
+add	?SetMeshType@CMesh@NUISystem@@UAEXW4EEngineGraphicType@@@Z	00550bd0	00550bd0	respell_batch LF21_CMESH_1: the PDB spelling, bound by 00550bd0

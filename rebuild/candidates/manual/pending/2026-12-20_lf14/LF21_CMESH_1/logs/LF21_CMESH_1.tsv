@@ -1,0 +1,7 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00550b90	LF21	respell	X_self	self_other	?SetMeshIndex@CMesh@NUISystem@@UAEXK@Z	00550b90	
+00550ba0	LF21	respell	X_self	self_other	?SetHeight@CMesh@NUISystem@@UAEXK@Z	00550ba0	
+00550bb0	LF21	respell	X_self	self_other	?SetWidth@CMesh@NUISystem@@UAEXK@Z	00550bb0	
+00550bc0	LF21	respell	X_self	self_other	?SetAnimationIndex@CMesh@NUISystem@@UAEXK@Z	00550bc0	
+00550bd0	LF21	respell	X_self	self_other	?SetMeshType@CMesh@NUISystem@@UAEXW4EEngineGraphicType@@@Z	00550bd0	
+00550b80	LF21	respell	X_self	self_other	?GetMeshIndex@CMesh@NUISystem@@UAEKXZ	00550b80	
