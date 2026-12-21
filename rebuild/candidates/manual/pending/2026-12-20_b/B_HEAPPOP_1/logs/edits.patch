@@ -1,0 +1,142 @@
+diff --git a/rebuild/src/compiled/00/a4/global_popheap_00a462a0.cpp b/rebuild/src/compiled/00/a4/global_popheap_00a462a0.cpp
+index 63b4115315..15e0d4413b 100644
+--- a/rebuild/src/compiled/00/a4/global_popheap_00a462a0.cpp
++++ b/rebuild/src/compiled/00/a4/global_popheap_00a462a0.cpp
+@@ -1,42 +1,21 @@
+-// _global::__pop_heap(C3DSkeletalBoneMorph* first, C3DSkeletalBoneMorph* last, C3DSkeletalBoneMorph* result, C3DSkeletalBoneMorph value, compare fn, long*) -- SGI pop_heap core for a heap of bone morphs ordered by a __fastcall compare function: *result = *first, then sift `value` down from the root
+-// Leaf: __pop_heap
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A462A0, length 141 bytes (`ret 20h`: result, the 0x14-byte value, the comparator
+-// function pointer and the distance pointer on the stack; first/last in ecx/edx -- the SGI algorithm TUs are /Gr).
+-// Label correction: the manifest's "CFlammableDef::operator=" is propagated and wrong; the callee 0x00A46040 carries the manifest name
+-// `_Adjust_heap<C3DSkeletalBoneMorph*,int,C3DSkeletalBoneMorph,bool (__fastcall*)(const C3DSkeletalBoneMorph&,const C3DSkeletalBoneMorph&)>`,
+-// so this is the matching __pop_heap of that instantiation (twin of the pair<CCharString, C3DHelperPoint> heap 0x00A701D0).
+-// Callees: CCharString::operator=(const CCharString&) @ 0x0099EFB0, CCharString::CCharString(const CCharString&) @ 0x0099EC30,
+-// __adjust_heap @ 0x00A46040, CCharString::~CCharString @ 0x0099EAE0.
+-// Element: Ego_r.pdb C3DSkeletalBoneMorph (0x14 bytes): BoneName +0, BoneNameCRC +4, C3DVector Scaling +8.
+-// Shape: the IMPLICIT assignment and copy constructor are inlined: C3DVector has a memberwise user copy constructor but no operator=,
+-// so the assignment copies Scaling as a trivial 3-dword block through re-based pointers while the copy into the argument area goes
+-// member by member; the count is the reciprocal multiply by 0x66666667 with `sar edx,3` (divide by 20); the by-value `value` is
+-// destroyed by this callee at the end.
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString(const CCharString& other);              // 0x0099EC30
+-    ~CCharString();                                     // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
++// std::__pop_heap(C3DSkeletalBoneMorph* first, C3DSkeletalBoneMorph* last, C3DSkeletalBoneMorph* result, C3DSkeletalBoneMorph val, bool (__fastcall* comp)(const C3DSkeletalBoneMorph&, const C3DSkeletalBoneMorph&), int*) -- SGI pop_heap core for a heap of bone morphs: *result = *first, then sift `val` down from the root
++// Leaf: ??$__pop_heap@PAVC3DSkeletalBoneMorph@@V1@P6I_NABV1@0@ZH@std@@YIXPAVC3DSkeletalBoneMorph@@00V1@P6I_NABV1@2@ZPAH@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A462A0, length 141 bytes, `__fastcall` (first/last in ecx/edx, `ret 20h`: result, the
++//   0x14-byte value, the comparator function pointer and the distance pointer on the stack).
++// Identity: STLport 4.6 _heap.c __pop_heap over C3DSkeletalBoneMorph* with the CompareCRCs-shaped `__fastcall` comparator pointer, spelt as
++//   its callers __partial_sort 0x00A46940 and sort_heap 0x00A466F0 bind it. Callee: __adjust_heap 0x00A46040 (out of line, the spelling
++//   __make_heap 0x00A46350 binds). The manifest's "CFlammableDef::operator=" is propagated and wrong.
++// Layout: engine/C3DSkeletalMorph.h C3DSkeletalBoneMorph (FABLE_RETAIL_SKELETAL_MORPH_FILE_PASS30; Ego_r.pdb / FableWin.pdb, 20 bytes:
++//   BoneName CCharString +0, BoneNameCRC +4, Scaling C3DVector +8) with its implicit copy / assignment (CCharString copy 0x0099EC30,
++//   operator= 0x0099EFB0, dtor 0x0099EAE0 from fable_string.h); stlport/fable_containers.h FABLE_RETAIL_STLP_HEAP body (out-of-line
++//   __fastcall __pop_heap over the declared __adjust_heap), the form of the landed CAnimationEntry instance 0x005E21F0.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_SKELETAL_MORPH_FILE_PASS30
++#define FABLE_RETAIL_STLP_HEAP
++#include "rebuild_abi.h"
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DSkeletalMorph.h"
+ 
+-#include "engine/C3DVector.h"
+-
+-class C3DSkeletalBoneMorph { public:                 // 0x14 bytes
+-    CCharString   BoneName;                   // +0x00
+-    unsigned long BoneNameCRC;                // +0x04
+-    C3DVector     Scaling;                    // +0x08
+-};
+-
+-typedef bool (__fastcall* TBoneMorphCompare)(const C3DSkeletalBoneMorph& a, const C3DSkeletalBoneMorph& b);
+-
+-void __fastcall __adjust_heap(C3DSkeletalBoneMorph* first, long holeIndex, long len, C3DSkeletalBoneMorph value,
+-                              TBoneMorphCompare comp);   // 0x00A46040
+-
+-void __fastcall __pop_heap(C3DSkeletalBoneMorph* first, C3DSkeletalBoneMorph* last, C3DSkeletalBoneMorph* result,
+-                           C3DSkeletalBoneMorph value, TBoneMorphCompare comp, long*)
+-{
+-    *result = *first;
+-    __adjust_heap(first, 0, long(last - first), value, comp);
+-}
+\ No newline at end of file
++template void std::__pop_heap(C3DSkeletalBoneMorph*, C3DSkeletalBoneMorph*, C3DSkeletalBoneMorph*, C3DSkeletalBoneMorph,
++    bool (__fastcall*)(const C3DSkeletalBoneMorph&, const C3DSkeletalBoneMorph&), int*);
+diff --git a/rebuild/src/compiled/00/a4/std_sortheap_00a466f0.cpp b/rebuild/src/compiled/00/a4/std_sortheap_00a466f0.cpp
+index e29876f0e8..bf4314dd8e 100644
+--- a/rebuild/src/compiled/00/a4/std_sortheap_00a466f0.cpp
++++ b/rebuild/src/compiled/00/a4/std_sortheap_00a466f0.cpp
+@@ -1,49 +1,20 @@
+-// std::sort_heap(C3DSkeletalBoneMorph* first, C3DSkeletalBoneMorph* last, TBoneMorphCompare comp) -- SGI sort_heap over bone morphs ordered by a __fastcall compare function: pop the root to the back until one element remains
+-// Leaf: sort_heap
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A466F0, length 145 bytes (+ int3 padding), `ret 4`.
+-// Identity: the catalog label `_Sort_heap<pair<unsigned long,CRandomAppearanceMorph::CTextureMorph>*,...>` is propagated
+-// over the byte-identical skeleton (twin shape of 0x00A719A0). The callee is the landed SGI `__pop_heap` @ 0x00A462A0 of
+-// C3DSkeletalBoneMorph under a `bool (__fastcall*)(const C3DSkeletalBoneMorph&, const C3DSkeletalBoneMorph&)` comparator
+-// (stride 0x14: 0x66666667 / sar 3); element model reused (Ego_r.pdb: BoneName, BoneNameCRC, C3DVector Scaling).
+-// Callees: __pop_heap @ 0x00A462A0 (out of line, __fastcall, `ret 20h`), CCharString copy constructor @ 0x0099EC30.
+-// Shape: /Gr SGI algorithm TU -- `while (last - first > 1) pop_heap(first, last--, comp)` with pop_heap and
+-// __pop_heap_aux inline; the comparator is the function pointer re-read from the stack per pass. The value copy in the
+-// argument area is the implicit copy constructor: the BoneName string, the CRC, then C3DVector's memberwise user copy
+-// (three dword moves).
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString(const CCharString& other);              // 0x0099EC30
+-    ~CCharString();                                     // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
++// std::sort_heap(C3DSkeletalBoneMorph* first, C3DSkeletalBoneMorph* last, bool (__fastcall* comp)(const C3DSkeletalBoneMorph&, const C3DSkeletalBoneMorph&)) -- SGI sort_heap over bone morphs ordered by a __fastcall compare function: pop the root to the back until one element remains
++// Leaf: ??$sort_heap@PAVC3DSkeletalBoneMorph@@P6I_NABV1@0@Z@std@@YIXPAVC3DSkeletalBoneMorph@@0P6I_NABV1@1@Z@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A466F0, length 145 bytes (+ int3 padding), `__fastcall` (first/last in ecx/edx, `ret 4`).
++// Identity: STLport 4.6 _heap.c sort_heap over C3DSkeletalBoneMorph*, spelt as FableWin.pdb names it
++//   (??$sort_heap@PAVC3DSkeletalBoneMorph@@P6I_NABV1@0@Z@std@@...) and as its caller __partial_sort 0x00A46940 binds it. The catalog label
++//   `_Sort_heap<pair<unsigned long,CRandomAppearanceMorph::CTextureMorph>*,...>` is propagated over the byte-identical skeleton.
++// Callees: __pop_heap 0x00A462A0 (out of line, `ret 20h`), CCharString copy constructor 0x0099EC30 (the by-value element).
++// Layout: engine/C3DSkeletalMorph.h C3DSkeletalBoneMorph (FABLE_RETAIL_SKELETAL_MORPH_FILE_PASS30) + fable_string.h; the body is
++//   stlport/fable_containers.h FABLE_RETAIL_STLP_SORT_HEAP_BODY (pop_heap / __pop_heap_aux inline) with FABLE_RETAIL_STLP_HEAP's
++//   out-of-line __fastcall __pop_heap, the form of the landed CAnimationEntry instance 0x005E2FB0.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_SKELETAL_MORPH_FILE_PASS30
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
++#include "rebuild_abi.h"
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DSkeletalMorph.h"
+ 
+-#include "engine/C3DVector.h"
+-
+-class C3DSkeletalBoneMorph { public:                 // 0x14 bytes
+-    CCharString   BoneName;                   // +0x00
+-    unsigned long BoneNameCRC;                // +0x04
+-    C3DVector     Scaling;                    // +0x08
+-};
+-
+-typedef bool (__fastcall* TBoneMorphCompare)(const C3DSkeletalBoneMorph& a, const C3DSkeletalBoneMorph& b);
+-
+-void __fastcall __pop_heap(C3DSkeletalBoneMorph* first, C3DSkeletalBoneMorph* last, C3DSkeletalBoneMorph* result,
+-                           C3DSkeletalBoneMorph value, TBoneMorphCompare comp, long*);   // 0x00A462A0
+-
+-inline void __pop_heap_aux(C3DSkeletalBoneMorph* first, C3DSkeletalBoneMorph* last, C3DSkeletalBoneMorph*, TBoneMorphCompare comp)
+-{
+-    __pop_heap(first, last - 1, last - 1, C3DSkeletalBoneMorph(*(last - 1)), comp, (long*)0);
+-}
+-
+-inline void pop_heap(C3DSkeletalBoneMorph* first, C3DSkeletalBoneMorph* last, TBoneMorphCompare comp)
+-{
+-    __pop_heap_aux(first, last, (C3DSkeletalBoneMorph*)0, comp);
+-}
+-
+-void __fastcall sort_heap(C3DSkeletalBoneMorph* first, C3DSkeletalBoneMorph* last, TBoneMorphCompare comp)
+-{
+-    while (last - first > 1)
+-        pop_heap(first, last--, comp);
+-}
+\ No newline at end of file
++template void std::sort_heap(C3DSkeletalBoneMorph*, C3DSkeletalBoneMorph*, bool (__fastcall*)(const C3DSkeletalBoneMorph&, const C3DSkeletalBoneMorph&));
