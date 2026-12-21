@@ -1,0 +1,13 @@
+address	module	name	manifest_name_now	manifest_module_now
+00441670	std::list<CMiniMapDisplay::CMarkerInfo, std::allocator<CMiniMapDisplay::CMarkerInfo> >	~list	StdList_Dtor_00441670	_global
+004ac250	std::list<CMessageEvent, std::allocator<CMessageEvent> >	~list	StdList_Dtor_004ac250	_global
+004ad5a0	std::list<CAtmosCopyInfo, std::allocator<CAtmosCopyInfo> >	~list	~list	std::list<T_004ad5a0>
+004ba460	std::list<std::pair<CCharString, unsigned long>, std::allocator<std::pair<CCharString, unsigned long> > >	~list	StdList_Dtor_004ba460	_global
+004ba4c0	std::list<CQuestManager::CQuestCard, std::allocator<CQuestManager::CQuestCard> >	~list	StdList_Dtor_004ba4c0	_global
+004c5c60	std::list<NGraphicAppearance::CPrimitive, std::allocator<NGraphicAppearance::CPrimitive> >	~list	StdList_Dtor_004c5c60	_global
+00568010	std::list<CTCHeroOnlineScoreboard::CClanMember, std::allocator<CTCHeroOnlineScoreboard::CClanMember> >	~list	~list	std::list<T_00568010>
+006c2d20	std::list<CCountedPointer<CLevelLoader::CObject>, std::allocator<CCountedPointer<CLevelLoader::CObject> > >	~list	StdList_Dtor_006c2d20	_global
+006c82e0	std::list<CWitnessesSearchingDeed, std::allocator<CWitnessesSearchingDeed> >	~list	~list	std::list<T_006c82e0>
+00743b10	std::list<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim>, std::allocator<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim> > >	~list	StdList_Dtor_00743b10	_global
+00835390	std::list<CEnginePrimitiveHandle, std::allocator<CEnginePrimitiveHandle> >	~list	StdList_Dtor_00835390	_global
+00883c00	std::list<NScreenEffect::CScreenEffectPriorityStack::CRadialBlurEntry, std::allocator<NScreenEffect::CScreenEffectPriorityStack::CRadialBlurEntry> >	~list	~list	std::list<T_00883c00>
