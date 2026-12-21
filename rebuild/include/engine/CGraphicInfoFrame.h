@@ -132,6 +132,11 @@ class CGraphicInfo;class CGraphicDataBank;class CBankFileAsyncData;
 class CGraphicInfoFrame : public CBaseClass {
 public:
     class CFrameData;
+#ifdef FABLE_RETAIL_CGRAPHICINFOFRAME_CTOR_DECL
+    // Opt-in (kit B_GIFRAME_1, row 0x009FDB80): Ego_r.pdb / FableWin.pdb ??0CGraphicInfoFrame@@QAE@XZ, defined out of line by that row
+    // (CBaseClass(), the vftable store, Data's null pointer). Declaration only: no layout or other member changes.
+    CGraphicInfoFrame();
+#endif
 #ifdef FABLE_RETAIL_CGRAPHICINFO_SPRITE
     unsigned long GetWidth()const;
     unsigned long GetHeight()const;

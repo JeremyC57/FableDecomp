@@ -1,0 +1,7 @@
+selection	2	2	same
+size	69	69	same
+value	0	0	same
+bytes	6d92fd7d6809e1ad9b752520aaec79a26e7bf013	6d92fd7d6809e1ad9b752520aaec79a26e7bf013	same
+relocs	1	1	same
+  reloc	+16	type 6	??_7CGraphicInfoFrame@@6B@
+IDENTICAL

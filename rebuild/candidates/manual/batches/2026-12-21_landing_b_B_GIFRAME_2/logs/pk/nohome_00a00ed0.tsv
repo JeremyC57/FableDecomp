@@ -1,0 +1,15 @@
+??$_Destroy@PAVCGraphicInfoFrame@@@std@@YAXPAVCGraphicInfoFrame@@0@Z
+??$_Destroy@VCGraphicInfoFrame@@@std@@YAXPAVCGraphicInfoFrame@@@Z
+??$__copy_ptrs@PAVCGraphicInfoFrame@@PAV1@@std@@YAPAVCGraphicInfoFrame@@PAV1@00ABU__false_type@0@@Z
+??$__destroy@PAVCGraphicInfoFrame@@V1@@std@@YAXPAVCGraphicInfoFrame@@00@Z
+??$__destroy_aux@PAVCGraphicInfoFrame@@@std@@YAXPAVCGraphicInfoFrame@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??4?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAEAAV0@ABV0@@Z
+??4CBaseClass@@QAEAAV0@ABV0@@Z
+??4CGraphicInfoFrame@@QAEAAV0@ABV0@@Z
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Release@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ

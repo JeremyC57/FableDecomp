@@ -1,0 +1,1 @@
+$S/land_b_B_GIFRAME_2/own_head/009fdb80.obj $S/land_b_B_GIFRAME_2/own_head/00a004d0.obj $S/land_b_B_GIFRAME_2/own_head/00a00750.obj $S/land_b_B_GIFRAME_2/own_head/00a00840.obj $S/land_b_B_GIFRAME_2/own_head/00a00a90.obj $S/land_b_B_GIFRAME_2/own_head/00a00b20.obj $S/land_b_B_GIFRAME_2/own_head/00a00c80.obj $S/land_b_B_GIFRAME_2/own_head/00a00ed0.obj

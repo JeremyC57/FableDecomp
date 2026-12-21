@@ -1,0 +1,5 @@
+?__copy@std@@YIPAVCGraphicInfoFrame@@PAV2@00ABUrandom_access_iterator_tag@1@PAH@Z	00a00b20
+?__copy_backward@std@@YIPAVCGraphicInfoFrame@@PAV2@00ABUrandom_access_iterator_tag@1@PAH@Z	00a00840
+?__uninitialized_copy@std@@YIPAVCGraphicInfoFrame@@PAV2@00ABU__false_type@1@@Z	00a00750
+?__uninitialized_fill_n@std@@YIPAVCGraphicInfoFrame@@PAV2@IABV2@ABU__false_type@1@@Z	00a004d0
+?fill@std@@YIXPAVCGraphicInfoFrame@@0ABV2@@Z	00a00a90

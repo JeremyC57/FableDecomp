@@ -1,0 +1,10 @@
+??0?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAE@ABV0@@Z
+??0?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAE@XZ
+??0CBaseClass@@QAE@ABV0@@Z
+??0CGraphicInfoFrame@@QAE@ABV0@@Z
+??1?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAE@XZ
+??1CGraphicInfoFrame@@UAE@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Release@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+??_GCGraphicInfoFrame@@UAEPAXI@Z

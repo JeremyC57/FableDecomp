@@ -1,0 +1,49 @@
+009fdb80	??0?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAE@ABV0@@Z	listed: unbooked, unreached
+009fdb80	??0?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAE@XZ	listed: unbooked, unreached
+009fdb80	??0CBaseClass@@QAE@ABV0@@Z	listed: unbooked, unreached
+009fdb80	??0CGraphicInfoFrame@@QAE@ABV0@@Z	listed: unbooked, unreached
+009fdb80	??1?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAE@XZ	listed: unbooked, unreached
+009fdb80	??1CGraphicInfoFrame@@UAE@XZ	listed: unbooked, unreached
+009fdb80	?AddRef@CIVCountedPointeeBase@@QBEXXZ	listed: unbooked, unreached
+009fdb80	?Release@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAEXXZ	listed: unbooked, unreached
+009fdb80	?Release@CIVCountedPointeeBase@@QBEJXZ	listed: unbooked, unreached
+009fdb80	??_GCGraphicInfoFrame@@UAEPAXI@Z	booked addr EQ (00a009a0, reached)
+00a004d0	??1?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAE@XZ	listed: unbooked, unreached
+00a004d0	??1CGraphicInfoFrame@@UAE@XZ	listed: unbooked, unreached
+00a004d0	?AddRef@CIVCountedPointeeBase@@QBEXXZ	listed: unbooked, unreached
+00a004d0	?Release@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAEXXZ	listed: unbooked, unreached
+00a004d0	?Release@CIVCountedPointeeBase@@QBEJXZ	listed: unbooked, unreached
+00a004d0	??_GCGraphicInfoFrame@@UAEPAXI@Z	booked addr EQ (00a009a0, reached)
+00a00750	??1?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAE@XZ	listed: unbooked, unreached
+00a00750	??1CGraphicInfoFrame@@UAE@XZ	listed: unbooked, unreached
+00a00750	?AddRef@CIVCountedPointeeBase@@QBEXXZ	listed: unbooked, unreached
+00a00750	?Release@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAEXXZ	listed: unbooked, unreached
+00a00750	?Release@CIVCountedPointeeBase@@QBEJXZ	listed: unbooked, unreached
+00a00750	??_GCGraphicInfoFrame@@UAEPAXI@Z	booked addr EQ (00a009a0, reached)
+00a00840	?AddRef@CIVCountedPointeeBase@@QBEXXZ	listed: unbooked, unreached
+00a00840	?Release@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAEXXZ	listed: unbooked, unreached
+00a00840	?Release@CIVCountedPointeeBase@@QBEJXZ	listed: unbooked, unreached
+00a00a90	?AddRef@CIVCountedPointeeBase@@QBEXXZ	listed: unbooked, unreached
+00a00a90	?Release@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAEXXZ	listed: unbooked, unreached
+00a00a90	?Release@CIVCountedPointeeBase@@QBEJXZ	listed: unbooked, unreached
+00a00b20	?AddRef@CIVCountedPointeeBase@@QBEXXZ	listed: unbooked, unreached
+00a00b20	?Release@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAEXXZ	listed: unbooked, unreached
+00a00b20	?Release@CIVCountedPointeeBase@@QBEJXZ	listed: unbooked, unreached
+00a00c80	??$__destroy@PAVCGraphicInfoFrame@@V1@@std@@YAXPAVCGraphicInfoFrame@@00@Z	listed: unbooked, unreached
+00a00c80	??1CGraphicInfoFrame@@UAE@XZ	listed: unbooked, unreached
+00a00c80	?AddRef@CIVCountedPointeeBase@@QBEXXZ	listed: unbooked, unreached
+00a00c80	?Release@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAEXXZ	listed: unbooked, unreached
+00a00c80	?Release@CIVCountedPointeeBase@@QBEJXZ	listed: unbooked, unreached
+00a00c80	?allocate@?$allocator@VCGraphicInfoFrame@@@std@@QAEPAVCGraphicInfoFrame@@IPBX@Z	listed: unbooked, unreached
+00a00c80	??_GCGraphicInfoFrame@@UAEPAXI@Z	booked addr EQ (00a009a0, reached)
+00a00ed0	??$_Destroy@PAVCGraphicInfoFrame@@@std@@YAXPAVCGraphicInfoFrame@@0@Z	listed: unbooked, unreached
+00a00ed0	??$__copy_ptrs@PAVCGraphicInfoFrame@@PAV1@@std@@YAPAVCGraphicInfoFrame@@PAV1@00ABU__false_type@0@@Z	listed: unbooked, unreached
+00a00ed0	??$__destroy@PAVCGraphicInfoFrame@@V1@@std@@YAXPAVCGraphicInfoFrame@@00@Z	listed: unbooked, unreached
+00a00ed0	??0bidirectional_iterator_tag@std@@QAE@XZ	listed: unbooked, unreached
+00a00ed0	??0forward_iterator_tag@std@@QAE@XZ	listed: unbooked, unreached
+00a00ed0	??4?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAEAAV0@ABV0@@Z	listed: unbooked, unreached
+00a00ed0	??4CBaseClass@@QAEAAV0@ABV0@@Z	listed: unbooked, unreached
+00a00ed0	??4CGraphicInfoFrame@@QAEAAV0@ABV0@@Z	listed: unbooked, unreached
+00a00ed0	?AddRef@CIVCountedPointeeBase@@QBEXXZ	listed: unbooked, unreached
+00a00ed0	?Release@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAEXXZ	listed: unbooked, unreached
+00a00ed0	?Release@CIVCountedPointeeBase@@QBEJXZ	listed: unbooked, unreached

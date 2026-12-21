@@ -1,0 +1,7 @@
+??$__destroy@PAVCGraphicInfoFrame@@V1@@std@@YAXPAVCGraphicInfoFrame@@00@Z
+??1CGraphicInfoFrame@@UAE@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Release@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+?allocate@?$allocator@VCGraphicInfoFrame@@@std@@QAEPAVCGraphicInfoFrame@@IPBX@Z
+??_GCGraphicInfoFrame@@UAEPAXI@Z
