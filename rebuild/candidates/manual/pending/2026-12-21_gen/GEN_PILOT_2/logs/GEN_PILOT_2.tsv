@@ -1,0 +1,21 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0040d850	GEN	self	self	respell_existing_model	?Release_0040d850@CIVCP@@QAEXXZ	0040d850	
+0041bcd0	GEN	self	self	respell_existing_model	?Reset_0041bcd0@CIVCP@@QAEXPAUObj@@@Z	0041bcd0	
+004293db	GEN	self	self	respell_existing_model	?Increment_004293db@T@@QAEPAU1@XZ	004293db	
+0042a6c3	GEN	self	self	respell_existing_model	?SetDynamicCast_0042a6c3@CIVCP@@QAEXPBU1@@Z	0042a6c3	
+0043e0a0	GEN	self	self	respell_existing_model	_ForwardCall_0043e0a0	0043e0a0	
+00441670	GEN	self	self	respell_existing_model	?dtor_00441670@@YIXPAUCActiveFile@@@Z	00441670	
+004853d8	GEN	self	self	respell_existing_model	?ReturnZeroChar_004853d8@T@@QAEDXZ	004853d8	
+004a7ee0	GEN	self	self	respell_existing_model	?GetIntMember_004a7ee0@T@@QAEHXZ	004a7ee0	
+004ab570	GEN	self	self	respell_existing_model	?clear_004ab570@@YIXPAVCTCCarryable@@@Z	004ab570	
+004c3530	GEN	self	self	respell_existing_model	?Construct_004c3530@@YIPAPAXPAPAXPAX1@Z	004c3530	
+00685300	GEN	self	self	respell_existing_model	?DoNothing_00685300@T@@QAEXXZ	00685300	
+00696710	GEN	self	self	respell_existing_model	?DestroyCountedPairValue_00696710@@YIXPAUPair@@@Z	00696710	
+006d36f0	GEN	self	self	respell_existing_model	?Release_006d36f0@AutoTinyCountedHandle@@QAEXXZ	006d36f0	
+006d9e70	GEN	self	self	respell_existing_model	_OffsetPointer_006d9e70	006d9e70	
+0072e630	GEN	self	self	respell_existing_model	?Release_0072e630@AutoTinyCountedHandle@@QAEXXZ	0072e630	
+007be66a	GEN	self	self	respell_existing_model	?Release_007be66a@CIVCP@@QAEXXZ	007be66a	
+007e6ca0	GEN	self	self	respell_existing_model	?clear_007e6ca0@List@@QAEXXZ	007e6ca0	
+00cdcc00	GEN	self	self	respell_existing_model	?TransferOut_00cdcc00@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z	00cdcc00	
+00d34ef0	GEN	self	self	respell_existing_model	?ReturnConstant_00d34ef0@T@@QAEHXZ	00d34ef0	
+00e1e920	GEN	self	self	respell_existing_model	?GetIntMember_00e1e920@T@@QAEHXZ	00e1e920	

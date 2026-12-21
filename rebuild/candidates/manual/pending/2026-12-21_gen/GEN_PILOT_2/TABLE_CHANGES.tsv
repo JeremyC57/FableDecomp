@@ -1,0 +1,21 @@
+action	symbol	target	witness	note
+add	?Release_0040d850@CIVCP@@QAEXXZ	0040d850	0040d850	respell_batch GEN_PILOT_2: the PDB spelling, bound by 0040d850
+add	?Reset_0041bcd0@CIVCP@@QAEXPAUObj@@@Z	0041bcd0	0041bcd0	respell_batch GEN_PILOT_2: the PDB spelling, bound by 0041bcd0
+add	?Increment_004293db@T@@QAEPAU1@XZ	004293db	004293db	respell_batch GEN_PILOT_2: the PDB spelling, bound by 004293db
+add	?SetDynamicCast_0042a6c3@CIVCP@@QAEXPBU1@@Z	0042a6c3	0042a6c3	respell_batch GEN_PILOT_2: the PDB spelling, bound by 0042a6c3
+add	_ForwardCall_0043e0a0	0043e0a0	0043e0a0	respell_batch GEN_PILOT_2: the PDB spelling, bound by 0043e0a0
+add	?dtor_00441670@@YIXPAUCActiveFile@@@Z	00441670	00441670	respell_batch GEN_PILOT_2: the PDB spelling, bound by 00441670
+add	?ReturnZeroChar_004853d8@T@@QAEDXZ	004853d8	004853d8	respell_batch GEN_PILOT_2: the PDB spelling, bound by 004853d8
+add	?GetIntMember_004a7ee0@T@@QAEHXZ	004a7ee0	004a7ee0	respell_batch GEN_PILOT_2: the PDB spelling, bound by 004a7ee0
+add	?clear_004ab570@@YIXPAVCTCCarryable@@@Z	004ab570	004ab570	respell_batch GEN_PILOT_2: the PDB spelling, bound by 004ab570
+add	?Construct_004c3530@@YIPAPAXPAPAXPAX1@Z	004c3530	004c3530	respell_batch GEN_PILOT_2: the PDB spelling, bound by 004c3530
+add	?DoNothing_00685300@T@@QAEXXZ	00685300	00685300	respell_batch GEN_PILOT_2: the PDB spelling, bound by 00685300
+add	?DestroyCountedPairValue_00696710@@YIXPAUPair@@@Z	00696710	00696710	respell_batch GEN_PILOT_2: the PDB spelling, bound by 00696710
+add	?Release_006d36f0@AutoTinyCountedHandle@@QAEXXZ	006d36f0	006d36f0	respell_batch GEN_PILOT_2: the PDB spelling, bound by 006d36f0
+add	_OffsetPointer_006d9e70	006d9e70	006d9e70	respell_batch GEN_PILOT_2: the PDB spelling, bound by 006d9e70
+add	?Release_0072e630@AutoTinyCountedHandle@@QAEXXZ	0072e630	0072e630	respell_batch GEN_PILOT_2: the PDB spelling, bound by 0072e630
+add	?Release_007be66a@CIVCP@@QAEXXZ	007be66a	007be66a	respell_batch GEN_PILOT_2: the PDB spelling, bound by 007be66a
+add	?clear_007e6ca0@List@@QAEXXZ	007e6ca0	007e6ca0	respell_batch GEN_PILOT_2: the PDB spelling, bound by 007e6ca0
+add	?TransferOut_00cdcc00@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z	00cdcc00	00cdcc00	respell_batch GEN_PILOT_2: the PDB spelling, bound by 00cdcc00
+add	?ReturnConstant_00d34ef0@T@@QAEHXZ	00d34ef0	00d34ef0	respell_batch GEN_PILOT_2: the PDB spelling, bound by 00d34ef0
+add	?GetIntMember_00e1e920@T@@QAEHXZ	00e1e920	00e1e920	respell_batch GEN_PILOT_2: the PDB spelling, bound by 00e1e920
