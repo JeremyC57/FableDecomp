@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0040f110   MATCH            PASS   operator[]
+0040f220   MATCH            PASS   operator[]
+
+WINS: 2
+  0040f110 MATCH CSmallVector<CANavQuadTreeNode_const*::??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEABVCCharString@@I@Z
+  0040f220 MATCH CSmallVector<CANavQuadTreeNode_const*::??A?$vector@JV?$allocator@J@std@@@std@@QBEABJI@Z

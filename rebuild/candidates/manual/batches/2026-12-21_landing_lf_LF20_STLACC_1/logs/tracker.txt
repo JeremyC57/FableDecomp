@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	0040f110	split_fixable	->	agree_pdb	1	??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEABVCCharString@@I@Z
+MOVE	0040f220	split_fixable	->	agree_pdb	1	??A?$vector@JV?$allocator@J@std@@@std@@QBEABJI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

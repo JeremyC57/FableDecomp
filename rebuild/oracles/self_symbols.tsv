@@ -116,8 +116,8 @@ address	symbol	status	leaf_given
 0040ec50	??_GCWideString@@QAEPAXI@Z	RELOCATION_MATCH	`vector_deleting_destructor'
 0040ed10	?GetDirection@CActionInputControl@@QBEJXZ	RELOCATION_MATCH	GetDirection
 0040efb0	?TransferBinaryIn@?$CPersistTraits@M@@QBEXPAUCMemoryDataInputStreamReader@@PAM@Z	RELOCATION_MATCH	TransferBinaryIn
-0040f110	?CSmallVector_operator_index@@YIPAPAVCANavQuadTreeNode@@PAUCSmallVector_Nav@@PAXH@Z	MATCH	??A?$CSmallVector@
-0040f220	?CSmallVector_operator_index@@YIPAPAVCANavQuadTreeNode@@PAUCSmallVector_Nav@@PAXH@Z	MATCH	??A?$CSmallVector@
+0040f110	??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEABVCCharString@@I@Z	MATCH	??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEABVCCharString@@I@Z
+0040f220	??A?$vector@JV?$allocator@J@std@@@std@@QBEABJI@Z	MATCH	??A?$vector@JV?$allocator@J@std@@@std@@QBEABJI@Z
 0040f2c0	?ReleaseFirstMember_0040f2c0@CFirstMemberOwner_0040f2c0@@QAEXXZ	RELOCATION_MATCH	?ReleaseFirstMember_0040f2c0@CFirstMemberOwner_0040f2c0@
 0040f390	?Buffer_RellocateAndUpdateWritePointer@@YIPAXPAUBufferRelocateOverlay@@PAX11@Z	RELOCATION_MATCH	Buffer_RellocateAndUpdateWritePointer
 0040f470	?CBankFileAsyncData_FreeBuffer@@YIXPAVCBankFileAsyncData@@@Z	RELOCATION_MATCH	FreeBuffer

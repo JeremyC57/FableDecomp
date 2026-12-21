@@ -1,0 +1,1 @@
+0040f220.obj : error LNK2005: "class CANavQuadTreeNode * * __fastcall CSmallVector_operator_index(struct CSmallVector_Nav *,void *,int)" (?CSmallVector_operator_index@@YIPAPAVCANavQuadTreeNode@@PAUCSmallVector_Nav@@PAXH@Z) already defined in 0040f110.obj

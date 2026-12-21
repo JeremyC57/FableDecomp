@@ -1,0 +1,7 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: operator ??A?$vector@JV?$allocator@J@std@@@std@@QBEABJI@Z: 34805 class-token rows, 16883 define or spell it (preprocessed text)
+orphan check: operator ??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEABVCCharString@@I@Z: 34805 class-token rows, 16883 define or spell it (preprocessed text)
+orphan check: 16881 landed candidate objects
+orphan check: symbol cache 16877 hits, 4 compiled ($S/orphan_cache)
+  ??A?$vector@JV?$allocator@J@std@@@std@@QBEABJI@Z: 90 landed objects define or reference it, 90 not cleared
+  ??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEABVCCharString@@I@Z: 22 landed objects define or reference it, 22 not cleared

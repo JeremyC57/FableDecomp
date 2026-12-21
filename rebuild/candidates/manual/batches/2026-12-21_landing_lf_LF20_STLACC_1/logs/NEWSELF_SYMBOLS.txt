@@ -1,0 +1,2 @@
+??A?$vector@JV?$allocator@J@std@@@std@@QBEABJI@Z
+??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEABVCCharString@@I@Z
