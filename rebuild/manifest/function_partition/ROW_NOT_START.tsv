@@ -1,5 +1,4 @@
 address	module	name	source	landed	where	host_name	host_status	dropped_as
-004199c0	_global	HeroAbility_StringToID		no	inside 00419880 (function)		MISSING	
 0041a980	CSprite	DrawWithRenderManager		yes	unexplained bytes after 0041a8d0	NUISystem::CSprite::Initialise	COMPLETE	
 0042bec0	std	_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager::CRegisteredMusicEntry>_>		yes	unexplained bytes after 0042bead	CTCInventoryWeapons::AddComponentToAvailableWeaponsEntries	COMPLETE	
 004a1c41	_global	Catch@004a1c41		no	inside 004a1840 (function)	CWorld::Load	COMPLETE	
@@ -24,7 +23,6 @@ address	module	name	source	landed	where	host_name	host_status	dropped_as
 0074bc30	CTCCreatureGenerator	DrawDebugInfo		no	inside 0074bc20 (function)	CTCCreatureGenerator::DrawDebugInfo	COMPLETE	
 00778c00	std::vector	operator=		yes	unexplained bytes after 00778be0	CTCFamilyMember::GetClassTypeName	COMPLETE	
 007c977c	CTCCreatureGeneratorCreator	OnSerialise		no	inside 007c9770 (function)	CTCCreatureGeneratorCreator::OnSerialise	COMPLETE	
-007fa26c	CTCActionUseBuyHouse	OnCreate		no	inside 007fa230 (function)		MISSING	
 007fae34	CPersistContext_TransferableVector<CHeroMarriageInfo>	Resize		no	inside 007fac80 (function)	std::__introsort_loop	COMPLETE	
 0080aad1	CTCActionUseBuyHouse	OnCreate		no	inside 0080aa60 (function)	__linear_insert<CTargetPoint*, CTargetPoint, CThingCompare_BestForTargeting2>	COMPLETE	
 0080bfec	CPersistContext_TransferableVector<CHeroMarriageInfo>	Resize		no	inside 0080bd30 (function)	std::__introsort_loop	COMPLETE	
@@ -37,17 +35,16 @@ address	module	name	source	landed	where	host_name	host_status	dropped_as
 00919a40	CAIStateGroup_BuyFromSeller	CAIStateGroup_BuyFromSeller		yes	unexplained bytes after 00919a30	CAIStateGroup_BuyFromSeller::BoughtSomething	COMPLETE	
 009277cb	_Tree<std::_Tmap_traits<long,CCharString,std::less<long>,std::allocator<std	_Tree<std::_Tmap_traits<long,CCharString,std::less<long>,std::allocator<std::pair<long_const_,CCharString>_>,0>_>		no	inside 00927740 (function)	std::__linear_insert	COMPLETE	
 00997330	std::vector<char>	reserve		yes	unexplained bytes after 009972e0	CArray<char>::DeallocateMemory	COMPLETE	
-009f5de9	_global	Catch@009f5de9		yes	inside 009f5d70 (function)	CInputManager::LoadAllEventPackages	COMPLETE	
-00a43e30	_global	CVertexBufferWin32_SizeofElements		no	inside 00a43df0 (function)		MISSING	
+009f5de9	_global	Catch@009f5de9		no	inside 009f5d70 (function)	CInputManager::LoadAllEventPackages	COMPLETE	
 00a446ce	_global	NScript_CIngredientOwner_RunThread		no	inside 00a446a0 (function)	CSuspendableProcessMicrothread::ThreadEntry	COMPLETE	
-00a446f4	_global	Catch@00a446f4		yes	inside 00a446a0 (function)	CSuspendableProcessMicrothread::ThreadEntry	COMPLETE	
+00a446f4	_global	Catch@00a446f4		no	inside 00a446a0 (function)	CSuspendableProcessMicrothread::ThreadEntry	COMPLETE	
 00a446fa	CIngredientOwner	Init		no	inside 00a446a0 (function)	CSuspendableProcessMicrothread::ThreadEntry	COMPLETE	
 00a44719	_global	NScript_MicroThread_Idle		no	inside 00a446a0 (function)	CSuspendableProcessMicrothread::ThreadEntry	COMPLETE	
 00a46594	_global	GetDefaultVal<CObjectAugmentationParticleSet>		no	inside 00a46530 (function)	std::__linear_insert	COMPLETE	
 00a99840	C3DAnimFileSaver	SaveAnimFileCompressed		yes	inside 00a996d0 (function)	C3DAnimFileLoader::~C3DAnimFileLoader	PARTIAL	
 00aa7540	CChunkedFileLoader	~CChunkedFileLoader		yes	unexplained bytes after 00aa7510	CChunkedFileLoader::CChunkedFileLoader	COMPLETE	
 00abed70	std::vector<C3DVertex2>	push_back		yes	unexplained bytes after 00abed30		MISSING	
-00afb7c0	NParticleEngine::CPSCRenderSprite	CPSCRenderSprite		yes	unexplained bytes after 00afae50	NParticleEngine::CPSCRenderSprite::AddToBoundingSphere	MISSING	
+00afb7c0	NParticleEngine::CPSCRenderSprite	CPSCRenderSprite		yes	unexplained bytes after 00afae50	NParticleEngine::CPSCRenderSprite::AddToBoundingSphere	COMPLETE	
 00b012e0	NParticleEngine::CPSCRenderMesh	CPSCRenderMesh		yes	unexplained bytes after 00b01250	NParticleEngine::CPSCRenderMesh::ClearAllPrimitives	COMPLETE	
 00b09360	NParticleEngine::CPSCSingleSprite	CPSCSingleSprite		yes	unexplained bytes after 00b087c0	NParticleEngine::CPSCSingleSprite::PreparePrimitives	COMPLETE	
 00b0c9c0	NParticleEngine::CPSCUpdateNormal	CPSCUpdateNormal		yes	unexplained bytes after 00b0c910	NParticleEngine::CPSCUpdateNormal::PreparePrimitives	COMPLETE	
@@ -84,8 +81,8 @@ address	module	name	source	landed	where	host_name	host_status	dropped_as
 00c0bf9b	_global	CCharString_CopyRange_FromOffset		no	inside 00c0bf90 (function)	CString::AllocCopy	COMPLETE	
 00c120a0	CSoundEventManager	StopEventsWithField18		yes	inside 00c12040 (function)	CV_BordelloScript::HeroWorksInBrothel	PARTIAL	
 00c25e00	CBankFileAsyncData	FreeBuffer		yes	unexplained bytes after 00c25de0	CTCOnHeroPush::IsAngry	COMPLETE	
-00c29a30	_global	Catch@00c29a30		no	inside 00c298d0 (function)	std::vector<CHandleBasedMemoryPool::CHandleInfo>::_Insert_n	MISSING	
-00c29a3c	_global	Catch@00c29a3c		no	inside 00c298d0 (function)	std::vector<CHandleBasedMemoryPool::CHandleInfo>::_Insert_n	MISSING	
+00c29a30	_global	Catch@00c29a30		no	inside 00c298d0 (function)	std::vector<CHandleBasedMemoryPool::CHandleInfo>::_Insert_n	COMPLETE	
+00c29a3c	_global	Catch@00c29a3c		no	inside 00c298d0 (function)	std::vector<CHandleBasedMemoryPool::CHandleInfo>::_Insert_n	COMPLETE	
 00c336b0	CRenderTargetOwner_00c336b0	SetTarget		yes	inside 00c336a0 (function)	Static_UpdateRenderState_on_0143bb58_00c336a0	PARTIAL	
 00c36140	_unattributed	~CClass_00c36140		yes	unexplained bytes after 00c36120	CSemaphore::CSemaphore	COMPLETE	
 00c36180	CResourceWorld	AllocateFor		yes	unexplained bytes after 00c36170	CSemaphore::Release	COMPLETE	
@@ -105,11 +102,11 @@ address	module	name	source	landed	where	host_name	host_status	dropped_as
 00c8f050	libvorbis	vorbis_synthesis_halfrate_p		yes	unexplained bytes after 00c8f030	libvorbis::vorbis_synthesis_halfrate	COMPLETE	
 00ca7500	CBaseFilter	NonDelegatingQueryInterface		yes	unexplained bytes after 00ca74e0		MISSING	
 00ca8b50	CBaseInputPin	BreakConnect		yes	unexplained bytes after 00ca8ac0	CBaseInputPin::NotifyAllocator	COMPLETE	
-00caa860	CBaseMediaFilter	SetSyncSource	boundary	yes	inside 00caa7f0 (function)		PARTIAL	
-00caa8d0	CBaseMediaFilter	GetSyncSource	boundary	yes	inside 00caa7f0 (function)		PARTIAL	
-00caa9c0	CBaseMediaFilter	Run	boundary	yes	inside 00caa7f0 (function)		PARTIAL	
+00caa860	CBaseMediaFilter	SetSyncSource	boundary	yes	inside 00caa7f0 (function)	CBaseMediaFilter::CBaseMediaFilter::NonDelegatingQueryInterface	PARTIAL	
+00caa8d0	CBaseMediaFilter	GetSyncSource	boundary	yes	inside 00caa7f0 (function)	CBaseMediaFilter::CBaseMediaFilter::NonDelegatingQueryInterface	PARTIAL	
+00caa9c0	CBaseMediaFilter	Run	boundary	yes	inside 00caa7f0 (function)	CBaseMediaFilter::CBaseMediaFilter::NonDelegatingQueryInterface	PARTIAL	
 00caccb0	CUnknown	NonDelegatingQueryInterface		yes	unexplained bytes after 00cacc80	CUnknown::CUnknown	COMPLETE	
-00cafcc0	_global	ScalarDeletingDtor_00cafcc0		yes	inside 00cafcb0 (function)		PARTIAL	
+00cafcc0	_global	ScalarDeletingDtor_00cafcc0		yes	inside 00cafcb0 (function)	CPosPassThru::CPosPassThru::`vector deleting destructor'`adjustor{8}'	PARTIAL	
 00cafd70	CLockedAudioObject00cafd90	`scalar deleting destructor'		yes	inside 00cafd60 (function)	CRendererPosPassThru::`scalar deleting destructor'	PARTIAL	
 00cb0940	_global	AMGetWideString		yes	unexplained bytes after 00cb0920		MISSING	
 00ce6d00	NScript::CGameflowScript	DeclareGossipCategories	boundary	yes	inside 00ce6cf0 (function)	NScript::CGameflowScript::Init	COMPLETE	
@@ -120,4 +117,3 @@ address	module	name	source	landed	where	host_name	host_status	dropped_as
 00d9f200	NScript::CQ_MinionCampScript	StartMinionSpawnTimer	gapscan	yes	inside 00d9f1a0 (function)	NScript::CQ_MinionCampScript::CMC_Minion::OnPredicateFail	PARTIAL	
 00dd1af0	NScript::CQ_OrchardFarmRaidScript	DoMultiplierCutscene		yes	inside 00dd1ac0 (function)	NScript::CQ_OrchardFarmRaidScript::CM_WhisperFarmRaidIntro::Main	COMPLETE	
 00f3fbe0	CFrameData	ReleaseTexture		no	inside 00f3fb96 (function)	`eh_vector_constructor_iterator'	COMPLETE	reached
-0132d470	_global	InvalidDecode_HaltStub		no	outside .text			

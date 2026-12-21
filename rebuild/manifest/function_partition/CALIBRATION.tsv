@@ -1,6 +1,7 @@
 start	catalog_len	span	diff	kind	status	name
 00404c00	69	80	-11	function	PARTIAL	NUISystem::CIME::Render
 0041e6d3	35651	25677	9974	function	COMPLETE	NUISystem::CManager::Action
+0045006b	36	32	4	function	COMPLETE	CGuildMasterDef::CGuildMasterDef::Alloc
 0045fee3	458	354	104	function	COMPLETE	CSpecialAbilitiesPhysicalShieldDef::operator=
 0047fe83	1627	497	1130	function	COMPLETE	CTCInGameMenu::GetFileNameList
 004b00c0	154	48	106	function	COMPLETE	CQuestManager::IsQuestRegistered
@@ -47,6 +48,7 @@ start	catalog_len	span	diff	kind	status	name
 0070b450	8	16	-8	function	PARTIAL	CTCAnimationComplex::GetMeshAnims
 00720050	28	25	3	function	COMPLETE	CCompositeBlendEntry::CCompositeBlendEntry
 00722570	25	32	-7	function	PARTIAL	CTCSmokeGenerator::Copy
+0072fb70	1278	1269	9	function	COMPLETE	CTCDummyVillager::FrameUpdate
 00740040	116	35	81	function	COMPLETE	NCreatureMode::CModeSitBench::CModeSitBench
 00778b10	19	32	-13	function	PARTIAL	CTCFamilyMember::Copy
 0081fec0	433	421	12	function	COMPLETE	CMap::GetWaterSizeZOffsetAt
@@ -56,10 +58,9 @@ start	catalog_len	span	diff	kind	status	name
 0083ff80	236	125	111	function	COMPLETE	LHNetworkLib::LHHttp2::Reset
 00874770	29	32	-3	function	PARTIAL	NCameraModes::CPCMouseLook::CPCMouseLookInit::Alloc
 008902e0	137	93	44	function	COMPLETE	CGameScriptInterface::GiveHeroObject
-00988a50	975	978	-3	function	PARTIAL	CShaderRenderManager::UpdateCombinedProjectionTransform
 00994b10	46	45	1	function	COMPLETE	CMemoryDataOutputStream::SetPosition
 00996bc0	8	32	-24	function	PARTIAL	CMemoryDataOutputStream::ReserveSize
-0099c670	98	97	1	function	COMPLETE	std::basic_string<unsigned short>::_M_range_initialize
+0099c670	98	97	1	function	COMPLETE	std::basic_string<unsigned_short,_class_std::char_traits<unsigned_short>,_class_std::allocator<unsigned_short>>::_M_range_initialize<unsigned_short_const_*>
 0099c7e0	306	305	1	function	COMPLETE	std::basic_string<unsigned short, std::char_traits<unsigned short>, std::allocator<unsigned short>>::append<unsigned short const *>
 0099ca70	118	117	1	function	COMPLETE	std::basic_string<unsigned short, std::char_traits<unsigned short>, std::allocator<unsigned short>>::basic_string
 0099cb00	145	144	1	function	COMPLETE	std::basic_string<unsigned short, std::char_traits<unsigned short>, std::allocator<unsigned short>>::append
@@ -72,10 +73,12 @@ start	catalog_len	span	diff	kind	status	name
 00a0d140	88	87	1	function	COMPLETE	CWStringParser::ReadAsFloat
 00a0d1a0	96	95	1	function	COMPLETE	CWStringParser::ReadAsString
 00a0d200	96	95	1	function	COMPLETE	CWStringParser::ReadAsSymbol
+00a2f740	3051	2607	444	function	COMPLETE	C3DMeshStats::InitialiseFromFileData
 00a5afb0	97	96	1	function	COMPLETE	CCachedFile::Write
 00a5b190	97	96	1	function	COMPLETE	CCachedFile::SetLength
 00a5b260	265	264	1	function	COMPLETE	CCachedFile::Open
 00a90040	403	152	251	function	COMPLETE	CAnimatedBlock::ConvertToVBFormatBump
+00a90260	496	85	411	function	COMPLETE	C3DPrimitive2::CreateDegenerateTriangleIndexBuffer
 00a996d0	357	736	-379	function	PARTIAL	C3DAnimFileLoader::~C3DAnimFileLoader
 00a9a900	1021	1024	-3	function	PARTIAL	C3DMeshFileLoader::~C3DMeshFileLoader
 00aa0090	2390	123	2267	function	COMPLETE	C3DAnimationManager::CalcBlendedMeshTransformations
@@ -109,13 +112,10 @@ start	catalog_len	span	diff	kind	status	name
 00b23f40	11	16	-5	function	PARTIAL	CEngine::AllocateTextureFromEngineResourcePools
 00b23f50	11	16	-5	function	PARTIAL	CEngine::FreeTextureFromEngineResourcePools
 00b5fab0	5302	1507	3795	function	COMPLETE	CEngineScreenEffectGlowRenderer::CaptureBackBuffer
-00b687d0	1476	1483	-7	function	PARTIAL	CEngineLandscapeRenderer::BuildThemes
 00b6fa40	2019	1535	484	function	COMPLETE	CEngineWaterRenderer::RenderSeaMidground
 00b900b0	446	428	18	function	COMPLETE	CEnginePrimitiveManagerOcclusionBase::IsClippedByNearPlane
 00b9ece0	8921	5259	3662	function	COMPLETE	CEnginePrimitiveManagerStaticMeshesBase::CEnginePrimitiveManagerStaticMeshesBase
-00bdc510	1131	1134	-3	function	PARTIAL	CEngineLandscapeMap::UpdateForeground
 00befd90	1100	571	529	function	COMPLETE	CEnginePrimitiveRenderUtil::SetupOutlineSmoothStencilStates
-00bf4570	4431	4880	-449	function	PARTIAL	CEngineLandscapePatch::RenderForeground
 00bfe9c8	49	48	1	function	COMPLETE	_report_failure
 00bfee7a	94	93	1	function	COMPLETE	__ArrayUnwind
 00c12040	82	256	-174	function	PARTIAL	CV_BordelloScript::HeroWorksInBrothel
@@ -146,6 +146,8 @@ start	catalog_len	span	diff	kind	status	name
 00ca5170	31	32	-1	function	PARTIAL	CRendererInputPin::BreakConnect
 00ca7ce0	125	128	-3	function	PARTIAL	CBasePin::NonDelegatingQueryInterface
 00ca9d70	111	336	-225	function	PARTIAL	CBaseAllocator::NonDelegatingQueryInterface
+00caa7f0	98	720	-622	function	PARTIAL	CBaseMediaFilter::CBaseMediaFilter::NonDelegatingQueryInterface
+00cafcb0	8	46	-38	function	PARTIAL	CPosPassThru::CPosPassThru::`vector deleting destructor'`adjustor{8}'
 00cafd60	8	46	-38	function	PARTIAL	CRendererPosPassThru::`scalar deleting destructor'
 00cdff50	317	230	87	function	COMPLETE	NScript::CPersonalScript_GlobalThingsScript::CEndGameBarrier::OnPredicateFail
 00ce0090	145	83	62	function	COMPLETE	NScript::CPersonalScript_GlobalThingsScript::CLadyGreysBed::Alloc

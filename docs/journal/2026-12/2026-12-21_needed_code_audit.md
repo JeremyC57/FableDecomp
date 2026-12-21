@@ -22,8 +22,8 @@ would define `CV_TrophyDealerScript::Alloc` twice. Fourteen landed string getter
 - `rebuild/manifest/function_partition/` regenerated (it was from 2026-12-04, with 1,336 needed functions still listed as missing).
 
 ## What the scan still lists as incomplete, and why it is not missing code
-- 0x004D0055, 0x004FFF1A, 0x00534B4E, 0x00710137, 0x008B00AE, 0x0099FF80, 0x00B20090, 0x00BFF000: constants or table bytes that look like
-  code pointers.
+- 0x004D0055, 0x004FFF1A, 0x00534B4E, 0x00710137, 0x008B00AE, 0x0099FF80, 0x00B20090, 0x00BFF000: text and table numbers in data whose bytes look like a
+  code pointer; each lands in the middle of an unreferenced function (or, for 0x00BFF000, in a data table).
 - 66 PARTIAL functions: the uncovered bytes are padding, or (12 of them) small unreferenced functions the scan joined to the one before. No
   call, jump or pointer anywhere in the image reaches a start of one.
 - 811 `__ehhandler` thunks (10 bytes, no row of their own): all have the standard form and a landed parent.

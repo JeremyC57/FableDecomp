@@ -1,6 +1,7 @@
 start	tier	evidence	landed_row	row_len	row_name
 00424b20	strong	data	0041e6d3	35651	NUISystem::CManager::Action
 00424f4a	strong	data	0041e6d3	35651	NUISystem::CManager::Action
+0045008b	strong	data	0045006b	36	CGuildMasterDef::CGuildMasterDef::Alloc
 00460045	strong	data	0045fee3	458	CSpecialAbilitiesPhysicalShieldDef::operator=
 00480074	strong	data	0047fe83	1627	CTCInGameMenu::GetFileNameList
 004b00f0	strong	data	004b00c0	154	CQuestManager::IsQuestRegistered
@@ -41,13 +42,17 @@ start	tier	evidence	landed_row	row_len	row_name
 0070009e	strong	data	006fff00	535	CReactionFrequencyTraits_ControlledCount::TransferBinaryIn
 0070614d	strong	data	00706040	582	CTCHeroAttachableAppearanceModifiers::UpdateHiddenModifiers
 00720069	strong	data	00720050	28	CCompositeBlendEntry::CCompositeBlendEntry
+00730065	strong	data	0072fb70	1278	CTCDummyVillager::FrameUpdate
 00740063	strong	data	00740040	116	NCreatureMode::CModeSitBench::CModeSitBench
 00820065	strong	data	0081fec0	433	CMap::GetWaterSizeZOffsetAt
 0083fffd	strong	data	0083ff80	236	LHNetworkLib::LHHttp2::Reset
 0089033d	strong	data	008902e0	137	CGameScriptInterface::GiveHeroObject
 00a0001d	strong	data	009ffff0	68	Copy_SElement44_009ffff0
+00a3016f	strong	data	00a2f740	3051	C3DMeshStats::InitialiseFromFileData
+00a30188	medium	padding	00a2f740	3051	C3DMeshStats::InitialiseFromFileData
 00a900d8	strong	data	00a90040	403	CAnimatedBlock::ConvertToVBFormatBump
 00a900f8	strong	data	00a90040	403	CAnimatedBlock::ConvertToVBFormatBump
+00a902b5	strong	data	00a90260	496	C3DPrimitive2::CreateDegenerateTriangleIndexBuffer
 00aa010b	strong	data	00aa0090	2390	C3DAnimationManager::CalcBlendedMeshTransformations
 00b60093	strong	data	00b5fab0	5302	CEngineScreenEffectGlowRenderer::CaptureBackBuffer
 00b7003f	strong	data	00b6fa40	2019	CEngineWaterRenderer::RenderSeaMidground
