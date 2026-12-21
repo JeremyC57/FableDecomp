@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00a3fcd0   RELOCATION_MATCH PASS   __copy
+
+WINS: 1
+  00a3fcd0 RELOCATION_MATCH std::??$__copy@PAU?$pair@VCCharString@@PAVCSoundBankLH@@@std@@PAU12@H@std@@YIPAU?$pair@VCCharString@@PAVCSoundBankLH@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z

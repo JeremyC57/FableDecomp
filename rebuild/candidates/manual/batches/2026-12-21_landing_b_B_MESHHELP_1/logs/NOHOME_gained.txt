@@ -1,0 +1,15 @@
+00a31f20	??$_Construct@VC3DGeneratorObject@@V1@@std@@YIXPAVC3DGeneratorObject@@ABV1@@Z	listed: unbooked, unreached
+00a31f20	??0C3DGeneratorObject@@QAE@ABV0@@Z	listed: unbooked, unreached
+00a32fb0	??$_Construct@U?$pair@KVC3DMeshVolume@@@std@@U12@@std@@YAXPAU?$pair@KVC3DMeshVolume@@@0@ABU10@@Z	listed: unbooked, unreached
+00a32fb0	??0?$CCountedPointer@VCContainmentVolume@@@@QAE@ABV0@@Z	listed: unbooked, unreached
+00a32fb0	??0?$pair@KVC3DMeshVolume@@@std@@QAE@ABU01@@Z	listed: unbooked, unreached
+00a32fb0	??0C3DMeshVolume@@QAE@ABV0@@Z	listed: unbooked, unreached
+00a32fb0	??1C3DMeshVolume@@QAE@XZ	listed: unbooked, unreached
+00a3fcd0	??4?$pair@VCCharString@@PAVCSoundBankLH@@@std@@QAEAAU01@ABU01@@Z	listed: unbooked, unreached
+00a6ee30	??$_Construct@U?$pair@VCCharString@@VC3DDummyObject@@@std@@U12@@std@@YAXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@ABU10@@Z	listed: unbooked, unreached
+00a6ee30	??0?$pair@VCCharString@@VC3DDummyObject@@@std@@QAE@ABU01@@Z	listed: unbooked, unreached
+00a6fe70	??$_Construct@U?$pair@JVC3DMeshVolume@@@std@@U12@@std@@YAXPAU?$pair@JVC3DMeshVolume@@@0@ABU10@@Z	listed: unbooked, unreached
+00a6fe70	??0?$CCountedPointer@VCContainmentVolume@@@@QAE@ABV0@@Z	listed: unbooked, unreached
+00a6fe70	??0?$pair@JVC3DMeshVolume@@@std@@QAE@ABU01@@Z	listed: unbooked, unreached
+00a6fe70	??0C3DMeshVolume@@QAE@ABV0@@Z	listed: unbooked, unreached
+00a6fe70	??1C3DMeshVolume@@QAE@XZ	listed: unbooked, unreached

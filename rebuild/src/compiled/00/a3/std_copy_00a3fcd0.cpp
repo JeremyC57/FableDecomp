@@ -1,12 +1,10 @@
-// std::__copy(iterator first, iterator last, iterator result, const random_access_iterator_tag&, int*) -- assign the range forward and return the output end.
-// Leaf: ??$__copy@PAVCUnprovenSoundNameEntry_00A3FCD0@@PAV1@H@std@@YIPAVCUnprovenSoundNameEntry_00A3FCD0@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
-// Identity: descriptive; own erase00A40CB0/clear00A41360 are unreferenced; first-word CCharString assignment0099EFB0 proven, value word type/owner unproved (hand952H009). Descriptive record exposes opaque second word without claiming CSoundBankLH pointer.
-// Layout: no matching nested flash header; shared CCharString data header lacks assignment/destructor APIs, so actual four-byte PStringData view declares real methods. Flash uses actual namespace, node-list4+CreationFrame4; unknown sound value remains explicitly opaque.
-class CCharStringData;class CCharString{public:CCharStringData* PStringData;CCharString():PStringData(0){}~CCharString();const CCharString& operator=(const CCharString&);};namespace std{template<class A,class B>struct pair{A first;B second;};}
-class CUnprovenSoundNameEntry_00A3FCD0{public:CCharString Name;unsigned long UnprovenValue;};
-#ifndef _MSC_VER
-#define __fastcall
-#endif
-namespace std{struct random_access_iterator_tag{};template<class Iter,class Out,class Distance>Out __fastcall __copy(Iter first,Iter last,Out result,const random_access_iterator_tag&,Distance*){for(Distance n=last-first;n>0;--n){*result=*first;++first;++result;}return result;}}
-typedef CUnprovenSoundNameEntry_00A3FCD0 Element;
-template Element* __fastcall std::__copy<Element*,Element*,int>(Element*,Element*,Element*,const std::random_access_iterator_tag&,int*);
+// std::__copy<pair<CCharString, CSoundBankLH*>*, pair<CCharString, CSoundBankLH*>*, int>(.., const random_access_iterator_tag&, int*) -- STLport 4.6 _algobase.h counted random-access copy of (bank name, sound bank) pairs, return the advanced result.
+// Leaf: ??$__copy@PAU?$pair@VCCharString@@PAVCSoundBankLH@@@std@@PAU12@H@std@@YIPAU?$pair@VCCharString@@PAVCSoundBankLH@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A3FCD0, __fastcall (first ecx, last edx), ret 0Ch. RELOCATION_MATCH; the header's random-access __copy is __fastcall (no opt-in, no per-row flag).
+// Identity: spelt as its caller vector<pair<CCharString, CSoundBankLH*> >::erase 0x00A40CB0 binds it (reloc_bindings); 2 / 2 shared COMDATs comdat_cmp IDENTICAL to 0x00A40CB0. The catalog's CUnprovenSoundNameEntry element was a stand-in for the pair.
+#define FABLE_RETAIL_CCHARSTRING
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/CSoundBankLH.h"
+template std::pair<CCharString, CSoundBankLH *> * FABLE_FASTCALL std::__copy<std::pair<CCharString, CSoundBankLH *> *, std::pair<CCharString, CSoundBankLH *> *, int>(std::pair<CCharString, CSoundBankLH *> *, std::pair<CCharString, CSoundBankLH *> *, std::pair<CCharString, CSoundBankLH *> *, std::random_access_iterator_tag const &, int *);
