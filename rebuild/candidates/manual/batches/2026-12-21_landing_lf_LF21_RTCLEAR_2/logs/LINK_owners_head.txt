@@ -1,0 +1,13 @@
+rc=145 LNK2005/LNK1169 lines=12
+005537b0.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 005284e0.obj
+00553ba0.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 005284e0.obj
+005680b0.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 005284e0.obj
+00568890.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 005284e0.obj
+0067af20.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 005284e0.obj
+0067af90.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 005284e0.obj
+0067b000.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 005284e0.obj
+0067b1c0.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 005284e0.obj
+0067b220.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 005284e0.obj
+0067b280.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 005284e0.obj
+006ae460.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 005284e0.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_lf_LF21_RTCLEAR_2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found
