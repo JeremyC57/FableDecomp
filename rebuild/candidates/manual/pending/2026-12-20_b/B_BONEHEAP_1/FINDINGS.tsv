@@ -1,0 +1,2 @@
+address	source	move	note
+00a46040	B_BONEHEAP_1	-	still split: __pop_heap 0x00A462A0 (row-local model) binds it as the non-template ?__adjust_heap@@YIXPAVC3DSkeletalBoneMorph@@JJV1@P6I_NABV1@2@Z@Z; next step ports 0x00A462A0 and its caller sort_heap 0x00A466F0 (same shape) onto the headers
