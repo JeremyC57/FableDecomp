@@ -1733,3 +1733,12 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   - An unproven hint (PDB object-order neighbour, an unproven callee name, a layout guess) no longer blocks a created name. The hint goes in the note.
   - Where the fix direction is undecidable by rule (FZ1's "unify to self"), an agent takes the cheaper edit with a generated or best-guess descriptive name, and notes the other candidate.
   - A proven name (two sources, or one PDB set) still always wins.
+
+## 2026-12-21 advisor ruling: deleting destructors with no RTTI class (amends Q3)
+Under the owner's standing instruction, the advisor answered this one. The AP_GD_1 route (vtable xref -> RTTI locator -> class) reached 0 of the 450 held deleting-destructor rows. 192 have no reference found by gtable.py. 258 sit only in RTTI-less vtables: 245 vendor (GameCODA / libpk is built without RTTI) and 13 game. The Q3 hold is released as follows:
+1. Rows with no reference found by gtable.py take a generated link-only name. The stem follows the body shape: `ScalarDeletingDestructor` for the ??_G shape, `VectorDeletingDestructor` for the ??_E shape. The name is `<stem>_<addr>` with basis `generated:link-only:dtor-shape`. Note: "deleting destructor; no reference found by gtable.py; class not determinable".
+2. A row held only in RTTI-less vtables takes the same treatment, judged per vtable, only if (a) no landed row or census symbol gives that vtable's class a name (a ctor or dtor that stores the vtable, or a `??_7` spelling) and (b) the SDK has no class name for it (owner rule for vendor rows). If either check finds a name, the class can be determined and the row goes to agents. Each note cites the holding vtable address.
+3. A new spelling must not keep a propagated real class token. If dropping it needs the class-rename path (off), the row stays held.
+4. Rename-only: the object is bit-identical apart from the symbol.
+5. Each stand-in family stays inside one kit, so the last-definer move is predicted in-kit. No family drops to zero definers while a landed row still references its spelling.
+Check before building: raw-scan the image for about 10 of the game rows in pool 1 (the address as a dword and as a rel32 target). Any hit stops the pool split.

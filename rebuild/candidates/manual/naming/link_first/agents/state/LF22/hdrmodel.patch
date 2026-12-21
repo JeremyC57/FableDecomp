@@ -1,0 +1,102 @@
+diff -ruN a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/hdr_gate.py b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/hdr_gate.py
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/hdr_gate.py	2026-12-21 09:45:20.122193149 +0000
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/hdr_gate.py	2026-12-21 09:45:37.248616128 +0000
+@@ -12,7 +12,10 @@
+ `class C<Sub>BankStateBlock : public CBankStateBlock { };` on six HDR_AS_HEAD rows and passed). A new row (NEW_ROWS.tsv) listed in
+ HDR_AS_HEAD.txt stops the run too: it has no HEAD state to keep.
+ Notes (HDR_GATE.txt, no stop): a new local class that has no shared header, and members added to a local model of a class that has one
+-(counted as declarations inside its braces). The header test of PLAN3 section 1 is the place for those."""
++(counted as declarations inside its braces). The header test of PLAN3 section 1 is the place for those.
++Owner cleanup exception (EXTRA_RULES 2026-12-21, FZ2 template-instance generator rows): a gained `SHARED_HEADER_AVAILABLE <class>` on a row
++source is allowed only when that exact (address, class) pair is a line of the kit's LOCAL_MODEL_CLEANUP.tsv (address, class, header); it is
++printed and written to HDR_GATE.txt as "owner cleanup exception", never silently. Every other gained warning still stops."""
+ import csv, json, os, re, subprocess, sys
+ 
+ R = os.getcwd()
+@@ -70,6 +73,27 @@
+     roots = V.shared_header_roots()
+     return any((r / ('%s/%s.h' % (d, cls))).exists() for r in roots for d in V.SHARED_HEADER_DIRS)
+ 
++def cleanup_pairs(*dirs):
++    """(address, class) pairs of LOCAL_MODEL_CLEANUP.tsv (columns address, class, header) in the first of dirs that has one"""
++    for d in dirs:
++        p = os.path.join(d, 'LOCAL_MODEL_CLEANUP.tsv')
++        if d and os.path.exists(p):
++            out = set()
++            for l in open(p, encoding='utf-8').read().splitlines()[1:]:
++                q = l.split('\t')
++                if len(q) >= 3 and re.fullmatch(r'(0x)?[0-9a-fA-F]{8}', q[0].strip()): out.add((q[0].strip().lower().replace('0x', ''), q[1].strip()))
++            return out
++    return set()
++
++def cleanup_exception(w, addr, pairs):
++    """True when gained warning w is the owner cleanup exception for row addr: SHARED_HEADER_AVAILABLE of a class listed for addr"""
++    m = re.match(r'SHARED_HEADER_AVAILABLE (\S+) ', w)
++    return bool(m and addr and (addr.lower(), m.group(1)) in pairs)
++
++def path_addr(p):
++    m = re.search(r'_([0-9a-f]{8})(_test)?\.cpp$', p)
++    return m.group(1) if m else ''
++
+ def head_text(p):
+     r = subprocess.run(['git', 'show', 'HEAD:' + p], capture_output=True)
+     return r.stdout.decode('utf-8', 'replace') if r.returncode == 0 else None
+@@ -104,7 +128,7 @@
+         if bad:
+             print('HDR_GATE STOP: new rows listed in HDR_AS_HEAD.txt (a new row has no HEAD header state to keep):', *bad); sys.exit(1)
+         return
+-    snap = json.load(open(out)); stops = []; notes = []
++    snap = json.load(open(out)); stops = []; notes = []; pairs = cleanup_pairs(kit)
+     for p, kind in kit_files(kit):
+         new = open(p, encoding='utf-8', errors='replace').read()
+         h = snap.get(p)
+@@ -112,6 +136,8 @@
+         nw = warnings(new, p, module_of(p, cat)); nc = local_classes(new)
+         for w in sorted(nw - hw):
+             # the verifier's policy covers the row source; a test may model a fixture locally, so a test's gained warning is a note
++            if p.startswith('rebuild/src/compiled/') and cleanup_exception(w, path_addr(p), pairs):
++                notes.append('%s: gains %s: owner cleanup exception (LOCAL_MODEL_CLEANUP.tsv)' % (p, w)); print('owner cleanup exception: %s: %s' % (p, w)); continue
+             (stops if p.startswith('rebuild/src/compiled/') else notes).append('%s: gains %s' % (p, w))
+         for c, n in sorted(nc.items()):
+             if c not in hc and not has_header(c): notes.append('%s: new local class %s (no shared header)' % (p, c))
+diff -ruN a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/tests/hdrmodel_test.sh b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/tests/hdrmodel_test.sh
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/tests/hdrmodel_test.sh	1970-01-01 00:00:00.000000000 +0000
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/tests/hdrmodel_test.sh	2026-12-21 09:46:41.171268290 +0000
+@@ -0,0 +1,22 @@
++#!/bin/bash
++# hdrmodel_test.sh [REPO_ROOT] (default: this checkout) : hdr_gate.py check on a one-row synthetic kit whose row gains SHARED_HEADER_AVAILABLE CManager.
++# Case 1: the kit's LOCAL_MODEL_CLEANUP.tsv lists (00400010, CManager) -> exit 0 and "owner cleanup exception" printed.
++# Case 2: same kit without that line -> exit 1 (HDR_GATE STOP). Uses a throwaway git repo whose HEAD holds the row's old text.
++set -u
++ROOT=${1:-$(git -C "$(dirname "$0")" rev-parse --show-toplevel)}; HG=$ROOT/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/hdr_gate.py
++R=$(mktemp -d); cd $R; git init -q .; git config user.email t@t; git config user.name t
++mkdir -p tools rebuild/src/compiled/00/40 kit; ln -s $ROOT/tools/decomp_pipeline tools/decomp_pipeline; ln -s $ROOT/rebuild/include rebuild/include
++printf "\$entries = @(\n    [pscustomobject]@{\n        Address = '0x00400010'\n        Source = '00/40/t_00400010.cpp'\n        Module = 'NUISystem_CManager'\n    }\n)\n" > rebuild/build_candidates.ps1
++P=rebuild/src/compiled/00/40/t_00400010.cpp
++printf '// Leaf: f\nint f() { return 0; }\n' > $P; git add -A >/dev/null; git commit -qm head
++printf '// Leaf: f\nclass CManager { public: int a; };\nint f() { CManager m; m.a = 0; return m.a; }\n' > $P
++printf 'staged_path\tsha1\tlines\tscratch_location\tkind\thead_sha1\n%s\t-\t3\t-\tadd\t-\n' $P > kit/FILES.tsv
++python3 $HG snap kit snap.json >/dev/null || { echo "TEST ERROR: snap failed"; exit 2; }
++printf 'address\tclass\theader\n00400010\tCManager\tengine/NUISystem_CManager.h\n' > kit/LOCAL_MODEL_CLEANUP.tsv
++out1=$(python3 $HG check kit snap.json); rc1=$?
++printf 'address\tclass\theader\n' > kit/LOCAL_MODEL_CLEANUP.tsv
++out2=$(python3 $HG check kit snap.json); rc2=$?
++ok=1
++[ $rc1 = 0 ] && echo "$out1" | grep -q "owner cleanup exception" && echo "PASS case 1 (listed class allowed, printed)" || { echo "FAIL case 1 rc=$rc1"; echo "$out1"; ok=0; }
++[ $rc2 = 1 ] && echo "$out2" | grep -q "HDR_GATE STOP" && echo "PASS case 2 (unlisted class stops)" || { echo "FAIL case 2 rc=$rc2"; echo "$out2"; ok=0; }
++cd /; rm -rf $R; [ $ok = 1 ]
+diff -ruN a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py	2026-12-21 09:45:20.178193153 +0000
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py	2026-12-21 09:45:46.158556829 +0000
+@@ -379,6 +379,11 @@
+             if p not in changed: continue
+             hb = head_bytes(p).decode('utf-8', 'replace'); nt = open(p, encoding='utf-8', errors='replace').read()
+             gained += sorted(HG.warnings(nt, p, HG.module_of(p, cat)) - HG.warnings(hb, p, HG.module_of(p, cat)))
++        # owner cleanup exception (EXTRA_RULES 2026-12-21, generator rows; hdr_gate.cleanup_exception, one implementation with the gate): a
++        # gained SHARED_HEADER_AVAILABLE for a class the kit's LOCAL_MODEL_CLEANUP.tsv lists for this address is allowed and printed
++        _hm = HG.cleanup_pairs(os.path.dirname(os.path.abspath(a.kit)), a.out)
++        for g_ in [g for g in gained if HG.cleanup_exception(g, o, _hm)]:
++            print('owner cleanup exception: %s: %s' % (o, g_)); gained.remove(g_)
+         if gained: revert('header policy: gains ' + '; '.join(gained)); continue
+         # 2. compile HEAD and new at the row's path
+         new_txt = open(sp, 'rb').read(); h_txt = head_bytes(sp); ho, no = O + '/%s.head.obj' % o, O + '/%s.new.obj' % o

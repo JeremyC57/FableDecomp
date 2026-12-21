@@ -1,0 +1,25 @@
+action	symbol	target	witness	note
+add	_ForwardCall_00616870	00616870	00616870	respell_batch GEN_B05: the PDB spelling, bound by 00616870
+add	?resize_00618f80@@YIPAHPAXHH@Z	00618f80	00618f80	respell_batch GEN_B05: the PDB spelling, bound by 00618f80
+add	?Construct_008ebe80@T@@QAEPAU1@H@Z	008ebe80	008ebe80	respell_batch GEN_B05: the PDB spelling, bound by 008ebe80
+add	?CCreatureAction_KrakenRiseUp_ReturnFalse_00925390@T@@QAE_NXZ	00925390	00925390	respell_batch GEN_B05: the PDB spelling, bound by 00925390
+add	?CCreatureAction_KrakenRiseUp_ReturnTrue_009253a0@T@@QAE_NXZ	009253a0	009253a0	respell_batch GEN_B05: the PDB spelling, bound by 009253a0
+add	?CCreatureAction_KrakenReturnToWater_ReturnFalse_00925420@T@@QAE_NXZ	00925420	00925420	respell_batch GEN_B05: the PDB spelling, bound by 00925420
+add	?CCreatureAction_KrakenLowPoseInto_ReturnFalse_009254a0@T@@QAE_NXZ	009254a0	009254a0	respell_batch GEN_B05: the PDB spelling, bound by 009254a0
+add	?CCreatureAction_KrakenLowChargeLoop_ReturnFalse_00925540@T@@QAE_NXZ	00925540	00925540	respell_batch GEN_B05: the PDB spelling, bound by 00925540
+add	?CCreatureAction_KrakenLowAttackInto_ReturnFalse_009255c0@T@@QAE_NXZ	009255c0	009255c0	respell_batch GEN_B05: the PDB spelling, bound by 009255c0
+add	?CCreatureAction_KrakenLowAttackLoop_ReturnFalse_00925660@T@@QAE_NXZ	00925660	00925660	respell_batch GEN_B05: the PDB spelling, bound by 00925660
+add	?CCreatureAction_KrakenLowAttackOutOf_ReturnFalse_009256e0@T@@QAE_NXZ	009256e0	009256e0	respell_batch GEN_B05: the PDB spelling, bound by 009256e0
+add	?CCreatureAction_KrakenHighAttackInto_ReturnFalse_00925760@T@@QAE_NXZ	00925760	00925760	respell_batch GEN_B05: the PDB spelling, bound by 00925760
+add	?CCreatureAction_KrakenHighAttackLoop_ReturnFalse_00925800@T@@QAE_NXZ	00925800	00925800	respell_batch GEN_B05: the PDB spelling, bound by 00925800
+add	?CCreatureAction_KrakenHighAttackOutOf_ReturnFalse_00925880@T@@QAE_NXZ	00925880	00925880	respell_batch GEN_B05: the PDB spelling, bound by 00925880
+add	?CCreatureAction_KrakenRoarInto_ReturnFalse_00925900@T@@QAE_NXZ	00925900	00925900	respell_batch GEN_B05: the PDB spelling, bound by 00925900
+add	?CCreatureAction_KrakenRoarLoop_ReturnFalse_00925990@T@@QAE_NXZ	00925990	00925990	respell_batch GEN_B05: the PDB spelling, bound by 00925990
+add	?CCreatureAction_KrakenRoarOutOf_ReturnFalse_00925a10@T@@QAE_NXZ	00925a10	00925a10	respell_batch GEN_B05: the PDB spelling, bound by 00925a10
+add	@CallPredicate_0094b330@8	0094b330	0094b330	respell_batch GEN_B05: the PDB spelling, bound by 0094b330
+add	?CCreatureAction_SummonerCharge_ReturnTrue_00970310@T@@QAE_NXZ	00970310	00970310	respell_batch GEN_B05: the PDB spelling, bound by 00970310
+add	?CCreatureAction_SummonerChargeSuccess_ReturnTrue_009703b0@T@@QAE_NXZ	009703b0	009703b0	respell_batch GEN_B05: the PDB spelling, bound by 009703b0
+add	?CCreatureAction_SummonerChargeSuccess_ReturnFalse_009703c0@T@@QAE_NXZ	009703c0	009703c0	respell_batch GEN_B05: the PDB spelling, bound by 009703c0
+add	?CCreatureAction_SummonerChargeSuccess_ReturnTrue_00970410@T@@QAE_NXZ	00970410	00970410	respell_batch GEN_B05: the PDB spelling, bound by 00970410
+add	?SetCharMember_009fd130@T@@QAEXD@Z	009fd130	009fd130	respell_batch GEN_B05: the PDB spelling, bound by 009fd130
+add	?DoNothing_00a8dee0@T@@QAEXH@Z	00a8dee0	00a8dee0	respell_batch GEN_B05: the PDB spelling, bound by 00a8dee0

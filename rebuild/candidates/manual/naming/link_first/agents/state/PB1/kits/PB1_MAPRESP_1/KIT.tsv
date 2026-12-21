@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+006af1e0	PB1	respell	X_self	self_other	??RCMessageEventFilter_IsTargettedAtThing@@QBE_NABVCMessageEvent@@@Z	006af1e0	
+007e3930	PB1	respell	X_self	self_other	?TransferOut@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCDefString@@@Z	007e3930	

@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+delete	?AutoTinyFreeListAllocation_005ba7cc@@YGXPAX@Z	005ba7cc	005bac05	respell_batch LF22_RBTREE_1: every binder of this spelling is respelt (005bac05)
+delete	?BuildTreeArray_004e35d4@T@@QAEXPAX@Z	004e35d4	004e4108	respell_batch LF22_RBTREE_1: every binder of this spelling is respelt (004e4108)
+delete	?helper_read@@YIXPAUCActiveFile@@@Z	004e4108	004e6df5	respell_batch LF22_RBTREE_1: every binder of this spelling is respelt (004e6df5)
+delete	@CActiveFile_Helper_005bac05@4	005bac05	005bb090	respell_batch LF22_RBTREE_1: every binder of this spelling is respelt (005bb090)
+add	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@Z	004e35d4	004e4108	respell_batch LF22_RBTREE_1: the PDB spelling, bound by 004e4108
+add	?clear@?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@QAEXXZ	005bac05	005bac05	respell_batch LF22_RBTREE_1: the PDB spelling, bound by 005bac05
+add	?_M_erase@?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@2@@Z	005ba7cc	005bac05	respell_batch LF22_RBTREE_1: the PDB spelling, bound by 005bac05

@@ -1,0 +1,4 @@
+symbol	reason
+?UnloadBoneConfigs@CSkeletalMorphResourceManager@@QAEXXZ	respell_batch: the text census greps `CSkeletalMorphResourceManager::UnloadBoneConfigs`, which also matches 2 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00B93DF0
+?ReleaseFileBlockLoad@CLandscapeBackgroundLoadTask@@QAEXXZ	respell_batch: the text census greps `CLandscapeBackgroundLoadTask::ReleaseFileBlockLoad`, which also matches 1 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00BDC000
+??0CEnginePrimitiveOcclusionManager@@QAE@XZ	respell_batch: the text census greps `CEnginePrimitiveOcclusionManager::CEnginePrimitiveOcclusionManager`, which also matches 1 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C34320

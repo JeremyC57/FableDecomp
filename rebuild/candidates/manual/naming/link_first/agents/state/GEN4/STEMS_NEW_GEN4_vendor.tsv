@@ -1,0 +1,60 @@
+# GEN4 2026-12-21: proposed vendor (GameCODA / libpk span, COggVorbisStream block) stem lines; SDK searched, no name
+family	body_hash	size	rows	classes	template_key	stem	basis	example	signature
+?AtLeast@T@@QAEHXZ	30a23adf330f54bd	10	4	i=4	-	CompareMembersGreaterEqual	generated:link-only	00c1afc0	mov eax, dword ptr [ecx + 0xc]; cmp eax, dword ptr [ecx + 4]; sbb eax, eax; inc eax; ret
+?Do@T@@QAEXPAH@Z	9c311e8eb3c8cbc5	17	30	i=30	-	ForwardToMemberVirtual	generated:link-only	00c0a120	mov edx, dword ptr [esp + 4]; mov ecx, dword ptr [ecx + 4]; mov edx, dword ptr [edx]; mov eax, dword ptr [ecx]; mov dword ptr [esp + 4], edx; jmp dword ptr [eax]
+?DrawGetEnvironment@@YIHPBE@Z	78e4fbf1d9d96d3d	4	1	i=1	-	GetIntMember	generated:link-only	00c2d900	mov eax, dword ptr [ecx + 4]; ret
+?FindLargestFreeArea@PKCHandleBasedMemoryPool@@QAEPAUSFreeArea_00c28050@@XZ	6c9b70ecc88856e5	47	1	i=1	-	FindLargestFreeArea	generated:link-only	00c28050	mov edx, dword ptr [ecx + 0x1c]; mov eax, edx; shr eax, 9; cmp eax, 0xff; jb 0xc28064; mov eax, 0xff; mov eax, dword ptr [ecx + eax*4 + 0x3c]; test eax, eax; je 0xc2807c; lea esp, [esp]; cmp dword ptr [eax + 8], edx; ...
+?Get@T@@QAEHH@Z	316575fc186edf1a	6	1	i=1	-	ReturnConstant	generated:link-only	00c1e210	or eax, 0xffffffff; ret 4
+?Get@T@@QAEHH@Z	7941d5780665b7d6	5	1	i=1	-	ReturnZero	generated:link-only	00c266d0	xor eax, eax; ret 4
+?Get@T@@QAEHH@Z	2eaf40a016da1678	8	1	i=1	-	ReturnConstant	generated:link-only	00c34b20	mov eax, 1; ret 4
+?Get@T@@QAEHH@Z	cf655498bc916106	6	1	i=1	-	GetIntMember	generated:link-only	00c35150	mov eax, dword ptr [ecx + 4]; ret 4
+?Get@T@@QAEHH@Z	739f70d5c2868ecd	8	1	i=1	-	ReturnConstant	generated:link-only	00c37ac0	mov eax, 2; ret 4
+?Get@T@@QAEHHH@Z	cf4393d5a0fa5d1f	6	1	i=1	-	GetIntMember	generated:link-only	00c35140	mov eax, dword ptr [ecx + 4]; ret 8
+?Get@T@@QAEHHH@Z	18cd569bf1107466	6	2	i=2	-	ReturnConstant	generated:link-only	00c888b0	or eax, 0xffffffff; ret 8
+?Get@T@@QAEHXZ	2421859fc3f1c4f8	6	9	i=9	-	GetIntMember	generated:link-only	00c18a50	mov eax, 1; ret
+?Get@T@@QAEHXZ	96acfa69671b1374	4	8	i=8	-	GetIntMember	generated:link-only	00c1afb0	mov eax, dword ptr [ecx + 0xc]; ret
+?Get@T@@QAEHXZ	58e9191d7de6fa10	4	2	i=2	-	GetIntMember	generated:link-only	00c1d9b0	mov eax, dword ptr [ecx + 0x20]; ret
+?Get@T@@QAEHXZ	4132993da5082df5	4	1	i=1	-	GetIntMember	generated:link-only	00c1e220	mov eax, dword ptr [ecx + 0x28]; ret
+?Get@T@@QAEHXZ	8b5a3b7dbc891bdf	6	2	i=2	-	ReturnConstant	generated:link-only	00c1ec60	mov eax, 0x143bb3c; ret
+?Get@T@@QAEHXZ	c60a64f68b82375d	4	4	i=4	-	GetIntMember	generated:link-only	00c1edc0	or eax, 0xffffffff; ret
+?Get@T@@QAEHXZ	7843cd265c4852a6	6	5	i=5	-	GetIntMember	generated:link-only	00c1f6c0	mov eax, 2; ret
+?Get@T@@QAEHXZ	fe7c7b43089a3376	6	4	i=4	-	GetIntMember	generated:link-only	00c1fd30	mov eax, 3; ret
+?Get@T@@QAEHXZ	a5cb1c14fb405f91	6	1	i=1	-	ReturnConstant	generated:link-only	00c34af0	mov eax, 0x20100; ret
+?Get@T@@QAEHXZ	03c4f2a7f6092955	6	1	i=1	-	ReturnConstant	generated:link-only	00c34ca0	mov eax, 0x10200; ret
+?Get@T@@QAEHXZ	55d6542526212808	6	1	i=1	-	ReturnConstant	generated:link-only	00c35040	mov eax, 0x20200; ret
+?Get@T@@QAEHXZ	04065fd2a0fa2ef8	6	1	i=1	-	ReturnConstant	generated:link-only	00c35180	mov eax, 0x10100; ret
+?Get@T@@QAEHXZ	dbc10ce76e7d8efa	4	2	i=2	-	GetIntMember	generated:link-only	00c39f00	mov eax, dword ptr [ecx + 8]; ret
+?Get@T@@QAEHXZ	0ebf5f24c0ac3096	4	2	i=2	-	GetIntMember	generated:link-only	00c3a100	mov eax, dword ptr [ecx + 0x10]; ret
+?Get@T@@QAEHXZ	84449fef877c7b2c	4	1	i=1	-	GetIntMember	generated:link-only	00c49410	mov eax, dword ptr [ecx + 0x40]; ret
+?Get@T@@QAEHXZ	619683f1779c7e83	6	2	i=2	-	ReturnConstant	generated:link-only	00c57400	mov eax, 0x1180; ret
+?Get@T@@QAEHXZ	915ed34ccbdc504c	6	1	i=1	-	ReturnConstant	generated:link-only	00c5ed80	mov eax, 0x200; ret
+?Get@T@@QAEHXZ	a22657b8c31e8a9a	6	1	i=1	-	ReturnConstant	generated:link-only	00c5eee0	mov eax, 0x80; ret
+?Get@T@@QAE_NH@Z	2727bae5f3a56a3c	5	2	i=2	-	ReturnTrue	generated:link-only	00c26610	mov al, 1; ret 4
+?GetAddr@T@@QAEPAUSub@@XZ	c1753a7a980d1784	4	1	i=1	-	GetMemberAddress	generated:link-only	00c147f0	lea eax, [ecx + 0x78]; ret
+?GetAddr@T@@QAEPAUSub@@XZ	9e2c6863c0220df4	7	1	i=1	-	GetMemberAddress	generated:link-only	00c14810	lea eax, [ecx + 0x90]; ret
+?GetAddr@T@@QAEPAUSub@@XZ	ac38132482d10229	4	17	i=17	-	GetMemberAddress	generated:link-only	00c1f690	lea eax, [ecx + 4]; ret
+?GetAddr@T@@QAEPAUSub@@XZ	302647c1882679d1	4	3	i=3	-	GetMemberAddress	generated:link-only	00c1fd40	lea eax, [ecx + 0x18]; ret
+?GetAddr@T@@QAEPAUSub@@XZ	203c9df50801fcf1	4	1	i=1	-	GetMemberAddress	generated:link-only	00c202b0	lea eax, [ecx + 0x10]; ret
+?GetAddr@T@@QAEPAUSub@@XZ	6f3401ddf1c6fd38	4	1	i=1	-	GetMemberAddress	generated:link-only	00c2c730	lea eax, [ecx + 0x38]; ret
+?GetAddr@T@@QAEPAUSub@@XZ	9f1a2e0e9a5f0d81	4	1	i=1	-	GetMemberAddress	generated:link-only	00c38320	lea eax, [ecx + 0x58]; ret
+?GetAddr@T@@QAEPAUSub@@XZ	631fba76b6a1650e	4	1	i=1	-	GetMemberAddress	generated:link-only	00c38400	lea eax, [ecx + 0x40]; ret
+?Hook@T@@QAEXHH@Z	a4f5248d9b7df8d5	3	2	i=2	-	DoNothing	generated:link-only	00c37a20	ret 8
+?IsNewDestinationGoingToResetNavigation@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z	8835e4ad88045da5	21	6	T/iii=6	PKCTRList::Remove	Remove	generated:link-only:template=PKCTRList::Remove	00c09e80	push esi; mov esi, dword ptr [esp + 8]; mov eax, ecx; mov ecx, dword ptr [eax + 4]; mov edx, dword ptr [ecx]; push esi; push eax; call dword ptr [edx + 0x18]; pop esi; ret 4
+?IsNewDestinationGoingToResetNavigation@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z	f9bfaf0207d8b487	21	3	T/iii=3	PKCTRList::Find	Find	generated:link-only:template=PKCTRList::Find	00c0f3e0	push esi; mov esi, dword ptr [esp + 8]; mov eax, ecx; mov ecx, dword ptr [eax + 4]; mov edx, dword ptr [ecx]; push esi; push eax; call dword ptr [edx + 0x1c]; pop esi; ret 4
+?IsNewDestinationGoingToResetNavigation@T@@QAE_NPAX@Z	f9bfaf0207d8b487	21	11	T/iii=11	PKCTRList::Find	Find	generated:link-only:template=PKCTRList::Find	00c09e60	push esi; mov esi, dword ptr [esp + 8]; mov eax, ecx; mov ecx, dword ptr [eax + 4]; mov edx, dword ptr [ecx]; push esi; push eax; call dword ptr [edx + 0x1c]; pop esi; ret 4
+?IsSet@T@@QAE_NXZ	c8098060c0ff5fcf	11	1	i=1	-	IsMemberNotNull	generated:link-only	00c35130	mov edx, dword ptr [ecx + 4]; xor eax, eax; test edx, edx; setne al; ret
+?IsSet@T@@QAE_NXZ	ed816d09b03bb6dc	11	2	i=2	-	IsMemberNotNull	generated:link-only	00c39ef0	mov edx, dword ptr [ecx + 8]; xor eax, eax; test edx, edx; setne al; ret
+?IsSet@T@@QAE_NXZ	2149e1f551e4f269	11	2	i=2	-	IsMemberNotNull	generated:link-only	00c3a0f0	mov edx, dword ptr [ecx + 0x10]; xor eax, eax; test edx, edx; setne al; ret
+?IsSet@T@@QAE_NXZ	f9a310bcf71b3bd3	11	1	i=1	-	IsMemberNotNull	generated:link-only	00c3a500	mov edx, dword ptr [ecx + 0x14]; xor eax, eax; test edx, edx; setne al; ret
+?M@S@@QAEXXZ	5206139bf2275d9f	16	1	i=1	-	CallMemberAndCount	generated:link-only	00c49640	push esi; mov esi, ecx; lea ecx, [esi + 0x1c]; call {?GetResult@CMailbox_00c49ff0@@QAEPAXXZ}; inc dword ptr [esi + 0x70]; pop esi; ret
+?ResizeArea@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@J@Z	97ebee7a3585a62e	71	1	i=1	-	ResizeArea	generated:link-only	00c28290	push ebx; push esi; mov esi, dword ptr [esp + 0xc]; mov eax, dword ptr [esi + 8]; push edi; mov edi, dword ptr [esp + 0x14]; sub eax, edi; cmp eax, 0x20; mov ebx, ecx; jle 0xc282ca; mov ecx, dword ptr [esi + 0x1c]; pu...
+?RotateLeft@PKCTRRedblackTree_00c18a80@@QAEXPAUPKCTRRedblackNode_00c18a80@@@Z	11e8d6b59dd93cf6	73	1	i=1	-	RotateLeft	generated:link-only	00c18a80	mov edx, dword ptr [esp + 4]; mov eax, dword ptr [edx + 4]; push esi; mov esi, dword ptr [eax]; push edi; mov dword ptr [edx + 4], esi; mov esi, dword ptr [eax]; lea edi, [ecx + 0xc]; cmp esi, edi; je 0xc18a9a; mov dw...
+?RotateRight@PKCTRRedblackTree_00c18ad0@@QAEXPAUPKCTRRedblackNode_00c18ad0@@@Z	c7f5eeebb4822247	75	1	i=1	-	RotateRight	generated:link-only	00c18ad0	mov edx, dword ptr [esp + 4]; mov eax, dword ptr [edx]; push esi; mov esi, dword ptr [eax + 4]; push edi; mov dword ptr [edx], esi; mov esi, dword ptr [eax + 4]; lea edi, [ecx + 0xc]; cmp esi, edi; je 0xc18aea; mov dw...
+?Run@T@@QAEXH@Z	c5a2628ddfe1d518	21	32	i=32	-	ForwardToMemberVirtual	generated:link-only	00c09d00	push esi; mov esi, dword ptr [esp + 8]; mov eax, ecx; mov ecx, dword ptr [eax + 4]; mov edx, dword ptr [ecx]; push esi; push eax; call dword ptr [edx + 0x20]; pop esi; ret 4
+?Run@T@@QAEXH@Z	abe80ee5dab97e6f	21	17	T/iii=17	PKCTRList::Add	Add	generated:link-only:template=PKCTRList::Add	00c09ea0	push esi; mov esi, dword ptr [esp + 8]; mov eax, ecx; mov ecx, dword ptr [eax + 4]; mov edx, dword ptr [ecx]; push esi; push eax; call dword ptr [edx + 0x14]; pop esi; ret 4
+?Run@T@@QAEXXZ	46f5f7491896eb8c	12	17	T/iii=17	PKCTRList::MorphToArray	MorphToArray	generated:link-only:template=PKCTRList::MorphToArray	00c09e40	mov eax, ecx; mov ecx, dword ptr [eax + 4]; mov edx, dword ptr [ecx]; push eax; call dword ptr [edx + 8]; ret
+?Run@T@@QAEXXZ	b15abb4f044f776a	12	17	T/iii=17	PKCTRList::MorphToTree	MorphToTree	generated:link-only:template=PKCTRList::MorphToTree	00c09e50	mov eax, ecx; mov ecx, dword ptr [eax + 4]; mov edx, dword ptr [ecx]; push eax; call dword ptr [edx + 0xc]; ret
+?Run@T@@QAEXXZ	5ae0d6637cc11a12	8	4	i=4	-	ForwardToMember	generated:link-only	00c14c30	mov ecx, dword ptr [ecx + 4]; jmp {?ReleaseDevice@CInputManagerDX_00c088d0@}
+?Run@T@@QAEXXZ	d1a1dfa5dd8ba6f7	5	1	i=1	-	ForwardToVirtual	generated:link-only	00c5d600	mov eax, dword ptr [ecx]; jmp dword ptr [eax + 0x14]
+?Set@T@@QAEXH@Z	4b6d46e3f42b9347	13	1	GX=1	-	SetIntMember	generated:link-only	00c41310	mov eax, dword ptr [esp + 4]; mov dword ptr [ecx + 0x1cc], eax; ret 4
+?op_call@@YI_NPAUS@@PAX@Z	dcca8e97de8c53ad	14	1	i=1	-	IsMemberNull	generated:link-only	00c38840	mov edx, dword ptr [ecx + 0xf8]; xor eax, eax; test edx, edx; sete al; ret

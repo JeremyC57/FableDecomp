@@ -1,0 +1,24 @@
+{
+ "title": "Two self rows take their symbol-map / PDB spellings (both PDB sets), which their landed callers already bind",
+ "header": "none.",
+ "evidence": {
+  "006af1e0": "symbol map P2 ??RCMessageEventFilter_IsTargettedAtThing@@QBE_NABVCMessageEvent@@@Z (egor+fablewin); was ??RCMessageEventFilter_IsOriginatedByThing@@QAE_NPAVCMessageEvent@@@Z",
+  "007e3930": "symbol map P2 ?TransferOut@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCDefString@@@Z (egor+fablewin); was ?TransferOut@?$CPersistTraits@VCDefString@@@@QAEXPAVCPersistContext@@PAVCCharString@@PBVCDefString@@@Z"
+ },
+ "basis": {
+  "006af1e0": "pdb",
+  "007e3930": "pdb"
+ },
+ "rows_count": 2,
+ "notes": [
+  "**Source of the names.** GEN3's map check (P1/P2 tier, both PDB sets, no twin, no Dinkumware, not ??_G, not owned) at HEAD; each spelling is also what the landed callers bind (curbind).",
+  "**Edits.** 0x007E3930: pointer parameters become the PDB's references (same code). 0x006AF1E0: ported onto the shared engine/CMessageEventFilters.h class (both PDB complete types; operator() declared out of line under FABLE_RETAIL_MINION_SINGLE_TARGET_PREDICATE_PASS29 and defined by the row as `event.TargetUID == UID`, grade MATCH); the row-local model is retired. Ego_r.pdb's CMessageEvent layout (TargetUID at +0x28) matches the compared words.",
+  "**Row-local models.** LOCAL_MODEL_CLEANUP.tsv lists any model of a shared-header class the decls-only row carries (owner decision b8b2bf130d).",
+  "**Held after gating (residue):** 0x005CC6C0 (gate 3d: its old TransferOut spelling is still defined by 0x0057F78F, 0x006C78F0 and 0x00755A30), 0x0040E1E0 (gate 3c: CPersistContext::GetDefaultVal<CCharString> copies in 0x0047F58B and 0x00597228 differ), 0x0064CC11 (gate 3c: 0x0065431D strongly defines CStatBase's constructor).",
+  "**Not in this kit from the map list:** 0x007461C0 / 0x008ABDF0 (LF22 claims), the anonymous-namespace rows 0x0055ECB0, 0x006D7640, 0x008D48F0..0x008D4C10 (the held filter-type family), and 0x00477428, 0x0049B8D0, 0x004AC2C0, 0x004D7A76, 0x00560BB0, 0x00594A08, 0x00617BB0, 0x006698D0, 0x0066E5A0, 0x0073D860, 0x00762440, 0x00783090, 0x00783110, 0x0084B010 (ports: STLport arity, binder copies that differ, virtual dtor, signature models), still claimed for PB1's next kits."
+ ],
+ "link_count": 2,
+ "link": "each self now defines the spelling its callers bind (wrong bindings fixed).",
+ "body": "Two functions (a stat bar constructor, two persist-trait writers, a persist default value, a message-event target filter) take their PDB names, which their callers already use.",
+ "gate": "Gated at 0fa794a277: `KIT_PB1_MAPRESP_1_GATES_PASS` (`logs/land_check.log`)."
+}
