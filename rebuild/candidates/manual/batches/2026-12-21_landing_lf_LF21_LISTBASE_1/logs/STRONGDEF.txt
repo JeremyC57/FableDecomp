@@ -1,0 +1,2 @@
+SAME	0x0059326D new self (pickany) v 0x0058AF10 (pickany): ??0?$_List_base@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@QAE@ABV?$a [comdat_cmp IDENTICAL]
+SAME	0x00593288 new self (pickany) v 0x0058AF10 (pickany): ??0?$_List_base@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@V?$allocator@U?$pair@PAVCComponent@NUISystem@@PAV [comdat_cmp IDENTICAL]

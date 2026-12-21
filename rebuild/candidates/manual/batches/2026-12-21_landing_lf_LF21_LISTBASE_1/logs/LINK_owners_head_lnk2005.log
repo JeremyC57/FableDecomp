@@ -1,0 +1,1 @@
+00593288.obj : error LNK2005: "void * * __fastcall ListHead_InitLarge(void * *,void *,void *)" (?ListHead_InitLarge@@YIPAPAXPAPAXPAX1@Z) already defined in 0059326d.obj

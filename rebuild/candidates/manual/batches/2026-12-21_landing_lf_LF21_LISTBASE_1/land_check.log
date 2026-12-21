@@ -1,0 +1,71 @@
+[step 0] 03:36:11 +0s
+[step 0b] 03:36:23 +12s
+[step 0e] 03:36:24 +13s
+header snapshot: 2 staged sources / tests (0 new); HDR_AS_HEAD 0 rows
+[step 1] 03:36:25 +14s
+include_gate: 2 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 4 file(s)
+placeholder_gate: 2 staged files, 0 new placeholder identifiers
+[step 1e] 03:36:26 +15s
+header policy: 2 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 03:36:27 +16s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 2
+[step 2] 03:36:27 +16s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 03:36:28 +17s
+table lines 0 to apply; 0 adds already in the table
+self_symbols lines added 0 replaced (in-place rows) 2
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 931, now 930; widened or new 0
+respelt selves 2; descriptive lines left on an old spelling 0
+[step 3d] 03:36:29 +18s
+orphan check: 1 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15585 live self addresses added)
+orphan check: 1 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ?ListHead_InitLarge@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 03:36:32 +21s
+# residual binders: 0
+[step 4] 03:36:34 +23s
+regrade 2 / 2 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 03:36:39 +28s
+[step 4w] 03:36:39 +28s
+datum witnesses: none
+[step 4p] 03:36:39 +28s
+einit proc anchors: none; einit thunks: none
+[step 5] 03:36:39 +28s
+0059326d no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 0)
+00593288 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 0 NOADDR 12 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 12 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 03:36:44 +33s
+vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 03:36:44 +33s
+new-self definers (N4_TOOLS3): 1 landed objects outside the kit define 2 of the 2 new selves (orphan cache census)
+strong-definition pre-check: 2 row objects, 0 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 2 new selves (0 homes define no copy, 0 anonymous-namespace), 4 candidate objects read (2 landed compiled, 0 not compilable), 2 define the self: 2 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 03:39:20 +189s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 03:39:20 +189s
+[step 7d] 03:39:21 +190s
+leaf equality 0059326d: LEAFEQ PASS (27 bytes, 1 relocations, map 1 lines)
+leaf equality 00593288: LEAFEQ PASS (27 bytes, 1 relocations, map 1 lines)
+[step 7b] 03:39:23 +192s
+owner link: 2 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=2; LNK2005 symbols or definers gained 0
+[step 8] 03:39:23 +192s
+moves 2 expected 2
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 03:39:35 +204s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 03:39:35 +204s
+[step end] 03:39:35 +204s
+steps (s): 0=12 0b=1 0e=1 1=1 1e=1 1b=0 2=1 3=1 3d=3 3b=2 4=5 4b=0 4w=0 4p=0 5=5 6=0 6b=156 7=0 7c=1 7d=2 7b=0 8=12 9=0 10=0 total=204
+KIT_LF21_LISTBASE_1_GATES_PASS
