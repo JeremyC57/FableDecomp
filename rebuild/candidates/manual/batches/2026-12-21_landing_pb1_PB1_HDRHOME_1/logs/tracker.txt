@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	0040ed10	split_fixable	->	agree_pdb	1	?GetDirection@CActionInputControl@@QBE?AW4EActionDirection@1@XZ
+MOVE	0066c6a0	split_fixable	->	agree_pdb	1	?GetRegionMapExtents@CRegionMinimap@@QBEXAAVC2DCoordI@@AAVC2DExtentsI@@@Z
+MOVE	006afcb0	split_fixable	->	agree_pdb	1	?GetMapwhoPosition@CTCPhysicsBase@@QBE?AVC3DVector@@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

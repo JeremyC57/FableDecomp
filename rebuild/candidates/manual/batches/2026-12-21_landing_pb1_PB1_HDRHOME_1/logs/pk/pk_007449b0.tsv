@@ -1,0 +1,4 @@
+# leaf ?SetAsDirectlyAwareOfPerceivedThing@CTCPerceiveThing@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+EQ	EQ	007446a0	b	pickany	8	8	n	n	?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceSetAsDirectlyAwareOfPerceivedThing@?A0x89f766ae@@YAP8CTCPerceiveThing@@AEXXZXZ

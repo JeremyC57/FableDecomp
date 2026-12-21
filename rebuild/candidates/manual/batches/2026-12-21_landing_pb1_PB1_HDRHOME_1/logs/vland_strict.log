@@ -1,0 +1,5 @@
+addr       parity           behav  name
+007449b0   RELOCATION_MATCH PASS   SetAsDirectlyAwareOfPerceivedThing
+
+WINS: 1
+  007449b0 RELOCATION_MATCH CTCPerceiveThing::?SetAsDirectlyAwareOfPerceivedThing@CTCPerceiveThing@@QAEXXZ

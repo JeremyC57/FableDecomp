@@ -1,0 +1,6 @@
+# leaf ?GetRegionMapExtents@CRegionMinimap@@QBEXAAVC2DCoordI@@AAVC2DExtentsI@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DCoordI@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DExtentsI@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?GetTLPos@C2DBoxI@@QBE?AVC2DCoordI@@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?GetExtents@C2DBoxI@@QBE?AVC2DExtentsI@@XZ
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceGetRegionMapExtents@?A0x455e8d50@@YAP8CRegionMinimap@@BEXAAVC2DCoordI@@AAVC2DExtentsI@@@ZXZ

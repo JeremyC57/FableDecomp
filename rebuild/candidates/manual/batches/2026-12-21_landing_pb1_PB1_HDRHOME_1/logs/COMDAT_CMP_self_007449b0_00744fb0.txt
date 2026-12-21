@@ -1,0 +1,8 @@
+selection	2	2	same
+size	36	36	same
+value	0	0	same
+bytes	acdc09012e2b9f07efd749cbfaf24e3c6d7b1c21	acdc09012e2b9f07efd749cbfaf24e3c6d7b1c21	same
+relocs	2	2	same
+  reloc	+7	type 20	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+  reloc	+1e	type 20	?SetLastAwareInfo@CTCPerceiveThing@@AAEXXZ
+IDENTICAL

@@ -1,0 +1,12 @@
+selection	2	2	same
+size	144	144	same
+value	0	0	same
+bytes	aebcdafa5193292e957dee708d182d3638c8ad3d	aebcdafa5193292e957dee708d182d3638c8ad3d	same
+relocs	6	6	same
+  reloc	+12	type 6	?DELTA_NOTIONAL_ZERO@@3MB
+  reloc	+18	type 6	?DELTA_NOTIONAL_ZERO@@3MB
+  reloc	+3a	type 6	__real@00000000
+  reloc	+50	type 6	__real@00000000
+  reloc	+66	type 6	__real@00000000
+  reloc	+7c	type 6	__real@00000000
+IDENTICAL

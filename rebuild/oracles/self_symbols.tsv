@@ -114,7 +114,7 @@ address	symbol	status	leaf_given
 0040ea70	??$uninitialized_fill_n@PAW4ETutorialCategory@@IW41@@std@@YIPAW4ETutorialCategory@@PAW41@IABW41@@Z	MATCH	??$uninitialized_fill_n@
 0040eac0	??$__uninitialized_fill_n@PAUSCameraTagEntry@@IU1@@std@@YIPAUSCameraTagEntry@@PAU1@IABU1@ABU__false_type@@@Z	MATCH	__uninitialized_fill_n
 0040ec50	??_GCWideString@@QAEPAXI@Z	RELOCATION_MATCH	`vector_deleting_destructor'
-0040ed10	?GetDirection@CActionInputControl@@QBEJXZ	RELOCATION_MATCH	GetDirection
+0040ed10	?GetDirection@CActionInputControl@@QBE?AW4EActionDirection@1@XZ	RELOCATION_MATCH	?GetDirection@CActionInputControl@@QBE?AW4EActionDirection@1@XZ
 0040efb0	?TransferBinaryIn@?$CPersistTraits@M@@QBEXPAUCMemoryDataInputStreamReader@@PAM@Z	RELOCATION_MATCH	TransferBinaryIn
 0040f110	??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEABVCCharString@@I@Z	MATCH	??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEABVCCharString@@I@Z
 0040f220	??A?$vector@JV?$allocator@J@std@@@std@@QBEABJI@Z	MATCH	??A?$vector@JV?$allocator@J@std@@@std@@QBEABJI@Z
@@ -7172,7 +7172,7 @@ address	symbol	status	leaf_given
 0066c560	?ClipTo@C2DBoxF@@QAEXABV1@@Z	MATCH	ClipTo
 0066c610	?IsValid@CRegionMinimap@@QBE_NXZ	MATCH	
 0066c630	?SetRegionMapExtents@CRegionMinimap_SetRegionMapExtents@@QAEXABVCMap@@@Z	MATCH	SetRegionMapExtents
-0066c6a0	?GetRegionMapExtents@CRegionMinimap_GetRegionMapExtents@@QBEXAAUC2DVectorI@@AAVC2DExtentsI@@@Z	MATCH	GetRegionMapExtents
+0066c6a0	?GetRegionMapExtents@CRegionMinimap@@QBEXAAVC2DCoordI@@AAVC2DExtentsI@@@Z	MATCH	?GetRegionMapExtents@CRegionMinimap@@QBEXAAVC2DCoordI@@AAVC2DExtentsI@@@Z
 0066caf0	?M@C_0066caf0@@QAEPAXXZ	MATCH	GetAnimFilter
 0066cb00	?InitialiseTexture@CRegionMinimap_Methods@@QAEXXZ	RELOCATION_MATCH	InitialiseTexture
 0066cc40	?InitialiseRegionMinimapSize@CRegionMinimap_Methods@@QAEXPAVCWorldMap@@PAVCRegion@@@Z	RELOCATION_MATCH	InitialiseRegionMinimapSize
@@ -8024,7 +8024,7 @@ address	symbol	status	leaf_given
 006af740	?UpdateOldPosition@CTCPhysicsBase@@UAEXXZ	RELOCATION_MATCH	UpdateOldPosition
 006af790	?ResetInterpolation@CTCPhysicsBase_Methods@@QAEXXZ	RELOCATION_MATCH	ResetInterpolation
 006afbf0	?GetPhysicsStateFlags@CTCPhysicsBase@@UAE_NPAUSPhysicsStateFlags@@@Z	RELOCATION_MATCH	GetPhysicsStateFlags
-006afcb0	?GetMapwhoPosition@CTCPhysicsBase_Methods@@QAE?AVC3DVector@@XZ	MATCH	GetMapwhoPosition
+006afcb0	?GetMapwhoPosition@CTCPhysicsBase@@QBE?AVC3DVector@@XZ	MATCH	?GetMapwhoPosition@CTCPhysicsBase@@QBE?AVC3DVector@@XZ
 006afd30	?IsInterruptable@@YI_NPAUS@@@Z	MATCH	IsPhysicsMeshTypeMesh
 006afd60	?FrameUpdate@CTCPhysicsBase@@UAEXXZ	RELOCATION_MATCH	FrameUpdate
 006afde0	?GetAirResistance@CTCPhysicsBase@@QBEMXZ	MATCH	?GetAirResistance@CTCPhysicsBase@@QBEMXZ
@@ -9758,7 +9758,7 @@ address	symbol	status	leaf_given
 00744870	?IsPlayerExtendedLineOfSight@CTCPerceiveThing@@QBE_NXZ	RELOCATION_MATCH	?IsPlayerExtendedLineOfSight@CTCPerceiveThing@@QBE_NXZ
 007448b0	?IsPlayerIgnoreFOVLineOfSight@CTCPerceiveThing@@QBE_NXZ	RELOCATION_MATCH	?IsPlayerIgnoreFOVLineOfSight@CTCPerceiveThing@@QBE_NXZ
 00744950	?GetExtendedSightRadius@CTCPerceiveThing@@QBEMXZ	RELOCATION_MATCH	?GetExtendedSightRadius@CTCPerceiveThing@@QBEMXZ
-007449b0	?SetAsDirectlyAwareOfPerceivedThing@CTCPerceiveThing_Methods@@QAEXXZ	RELOCATION_MATCH	SetAsDirectlyAwareOfPerceivedThing
+007449b0	?SetAsDirectlyAwareOfPerceivedThing@CTCPerceiveThing@@QAEXXZ	RELOCATION_MATCH	?SetAsDirectlyAwareOfPerceivedThing@CTCPerceiveThing@@QAEXXZ
 007449e0	?CTCPerceiveThing_SetAsIndirectlyAwareOfPerceivedThing@@YIXPAVCTCPerceiveThing@@@Z	RELOCATION_MATCH	SetAsIndirectlyAwareOfPerceivedThing
 00744a00	?SetThingLineOfSight@CTCPerceiveThing@@QAEX_N@Z	RELOCATION_MATCH	SetThingLineOfSight
 00744a70	?SetThingExtendedLineOfSight@CTCPerceiveThing@@QAEX_N@Z	RELOCATION_MATCH	SetThingExtendedLineOfSight

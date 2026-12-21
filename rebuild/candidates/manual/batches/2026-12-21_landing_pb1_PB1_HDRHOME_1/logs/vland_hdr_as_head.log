@@ -1,0 +1,11 @@
+addr       parity           behav  name
+0040ed10   RELOCATION_MATCH PASS   GetDirection
+00557ca0   RELOCATION_MATCH PASS   GetSubTypeForAction
+0066c6a0   MATCH            PASS   GetRegionMapExtents
+006afcb0   MATCH            PASS   GetMapwhoPosition
+
+WINS: 4
+  0040ed10 RELOCATION_MATCH CActionInputControl::?GetDirection@CActionInputControl@@QBE?AW4EActionDirection@1@XZ
+  00557ca0 RELOCATION_MATCH CKeyRedefiner::?GetSubTypeForAction@CKeyRedefiner@@QAEJABVCActionInputControl@@@Z
+  0066c6a0 MATCH CRegionMinimap::?GetRegionMapExtents@CRegionMinimap@@QBEXAAVC2DCoordI@@AAVC2DExtentsI@@@Z
+  006afcb0 MATCH CTCPhysicsBase::?GetMapwhoPosition@CTCPhysicsBase@@QBE?AVC3DVector@@XZ

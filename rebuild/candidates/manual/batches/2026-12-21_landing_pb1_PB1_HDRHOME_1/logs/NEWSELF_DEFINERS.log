@@ -1,0 +1,7 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 1687 landed candidate objects
+orphan check: symbol cache 1687 hits, 0 compiled ($S/orphan_cache)
+  ?GetDirection@CActionInputControl@@QBE?AW4EActionDirection@1@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetMapwhoPosition@CTCPhysicsBase@@QBE?AVC3DVector@@XZ: 11 landed objects define or reference it, 11 not cleared
+  ?GetRegionMapExtents@CRegionMinimap@@QBEXAAVC2DCoordI@@AAVC2DExtentsI@@@Z: 6 landed objects define or reference it, 6 not cleared
+  ?SetAsDirectlyAwareOfPerceivedThing@CTCPerceiveThing@@QAEXXZ: 7 landed objects define or reference it, 7 not cleared

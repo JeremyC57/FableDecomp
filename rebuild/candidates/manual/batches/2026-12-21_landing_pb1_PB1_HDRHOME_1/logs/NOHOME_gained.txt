@@ -1,0 +1,6 @@
+0066c6a0	??0C2DCoordI@@QAE@JJ@Z	listed: unbooked, unreached
+0066c6a0	?GetExtents@C2DBoxI@@QBE?AVC2DExtentsI@@XZ	listed: unbooked, unreached
+0066c6a0	?GetTLPos@C2DBoxI@@QBE?AVC2DCoordI@@XZ	listed: unbooked, unreached
+006afcb0	??0C3DVector@@QAE@MMM@Z	listed: unbooked, unreached
+006afcb0	??HC3DVector@@QBE?AV0@ABVC2DVector@@@Z	listed: unbooked, unreached
+007449b0	?Get@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ	listed: unbooked, unreached

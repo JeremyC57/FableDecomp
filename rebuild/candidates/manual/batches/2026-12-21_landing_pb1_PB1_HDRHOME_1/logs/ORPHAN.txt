@@ -1,0 +1,10 @@
+orphan check: 6 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15203 live self addresses added)
+orphan check: 6 symbols lose their last address
+orphan check: 243 landed candidate objects
+orphan check: symbol cache 243 hits, 0 compiled ($S/orphan_cache)
+  ?GetDirection@CActionInputControl@@QBE?AW4EActionDirection@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetDirection@CActionInputControl@@QBEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetMapwhoPosition@CTCPhysicsBase_Methods@@QAE?AVC3DVector@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetRegionMapExtents@CRegionMinimap_GetRegionMapExtents@@QBEXAAUC2DVectorI@@AAVC2DExtentsI@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnDirectlyAwareOfPerceivedThing@CTCPerceiveThing_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetAsDirectlyAwareOfPerceivedThing@CTCPerceiveThing_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

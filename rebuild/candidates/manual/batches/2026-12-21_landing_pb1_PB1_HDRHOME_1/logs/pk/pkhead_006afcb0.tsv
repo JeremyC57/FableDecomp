@@ -1,0 +1,4 @@
+# leaf ?GetMapwhoPosition@CTCPhysicsBase_Methods@@QAE?AVC3DVector@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?OffsetBy2D@C3DVector@@QBE?AV1@ABVC2DVector@@@Z

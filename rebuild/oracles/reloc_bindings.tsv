@@ -2009,7 +2009,6 @@ __CIfmod	00bfeb28	006f99b0
 ?IntrosortLoop_00743ec0@@YIXPAUSElement8@@00JUSCompare@@@Z	00743ec0	007441d0
 ?UnguardedInsertionSortAux_0073d720@@YIXPAUSElement8@@00USCompare@@@Z	0073d720	007441d0
 ?CGuiVarTransferBool_helper@@YIXPAUCGuiVarTarget@@H_N@Z	007441d0	007442d0
-?OnDirectlyAwareOfPerceivedThing@CTCPerceiveThing_Methods@@QAEXXZ	00744730	007449b0
 ??_7CTCBed@@6B@	01268964	00746820
 ?EnableDangerMusic@CMusicManager@@QAEX_N@Z	006bde50	00747090
 ?IsMainPlayer@CPlayer@@QBE_NXZ	00487520	00747090
@@ -42926,7 +42925,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?GetComposedSurface@CEngineSurfaceCompositionManager@@QAE_NAAVCGraphicFrame@@AAVCCompositeSurfaceInfo@@K_N@Z	00b2b9b0	00bebed0
 ?GetDef@CDefinitionManager@@QAEXJPAV?$CDefPointer@VCCarrySlotDef@@@@@Z	006a3060	006a1270
 ?GetDef@CGameDefinitionManager@@QAE_NJPAUCCameraDefPointer@@@Z	0056d0c0	00698e40
-?GetDirection@CActionInputControl@@QBE?AW4EActionDirection@@XZ	0040ed10	00557ca0
 ?GetInstance_00595582@CFrontEndManager@NUISystem@@SIPAV12@XZ	00595582	0042e98f
 ?GetInstantiationFromEnum@CTCShapeManager@@QAE?AV?$CCountedPointer@VCShape@NShape@@@@W4EShape@NShape@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z	007624e0	00762d80
 ?GetItem@CSequenceList@@QBEPAUCSequenceItem@@K@Z	00c463c0	00c36c70

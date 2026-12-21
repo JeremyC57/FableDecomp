@@ -1,0 +1,5 @@
+# leaf ?GetMapwhoPosition@CTCPhysicsBase@@QBE?AVC3DVector@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??HC3DVector@@QBE?AV0@ABVC2DVector@@@Z
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceGetMapwhoPosition@?A0x777f9997@@YAP8CTCPhysicsBase@@BE?AVC3DVector@@XZXZ

@@ -1,0 +1,6 @@
+?GetDirection@CActionInputControl@@QBE?AW4EActionDirection@@XZ	0040ed10
+?GetDirection@CActionInputControl@@QBEJXZ	0040ed10
+?GetMapwhoPosition@CTCPhysicsBase_Methods@@QAE?AVC3DVector@@XZ	006afcb0
+?GetRegionMapExtents@CRegionMinimap_GetRegionMapExtents@@QBEXAAUC2DVectorI@@AAVC2DExtentsI@@@Z	0066c6a0
+?OnDirectlyAwareOfPerceivedThing@CTCPerceiveThing_Methods@@QAEXXZ	00744730
+?SetAsDirectlyAwareOfPerceivedThing@CTCPerceiveThing_Methods@@QAEXXZ	007449b0
