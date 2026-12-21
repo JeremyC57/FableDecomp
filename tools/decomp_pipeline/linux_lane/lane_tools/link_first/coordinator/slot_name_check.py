@@ -4,8 +4,9 @@
 A generated link-only name (descriptive basis `generated:link-only...`) is allowed only with no name evidence anywhere. This check reads the
 RTTI vftables straight from the retail exe ($FABLE_EXE), so it does not depend on a lane's own evidence tables (GEN_B05, 2026-12-21: 18 rows of
 anonymous-namespace CCreatureAction_* classes were taken as evidence-free although FableWin.pdb names all 18).
-A row fails when its address sits in a class's primary RTTI vftable at slot k, some PDB name set lists a method of that class, and the method
-name is the one PDB-named landed rows hold at slot k of tables that share a function pointer with this one at the same index.
+A row fails (SLOT_NAME) when its address sits in a class's primary RTTI vftable at slot k, some PDB name set lists a method of that class, and the
+method name is the one PDB-named landed rows hold at slot k of tables that share a function pointer with this one at the same index.
+It also fails (SLOT_REVIEW) when a PDB lists methods of the class but no landed row settles slot k: read the class's PDB virtual-method list first.
 Run from the repo root. Exit 1 when a row fails, 2 when the check cannot run. PDB names are printed only, never written."""
 import sys, os, re, csv, struct, collections
 sys.path.insert(0, 'tools/decomp_pipeline')
@@ -66,8 +67,10 @@ def main():
             kin = {t for j, f in enumerate(fn[v]) for t in share[j, f]} - {v}
             vote = collections.Counter(s.split('@')[0][1:] for t in kin if k < len(fn[t]) for s in [self_.get('%08x' % fn[t][k], '')] if s in ps and s[:2] != '??')
             hit = [x for x in meth[cls] if x.split('@')[0][1:] in vote]
+            if not hit and any(x[:2] != '??' for x in meth[cls]):
+                bad += 1; print('SLOT_REVIEW %s %s: slot %d of %s; a PDB lists %d methods of the class' % (a, rows[a][:60], k, cls, len(meth[cls])))
             if hit: bad += 1; print('SLOT_NAME %s %s: slot %d of %s is %s' % (a, rows[a][:60], k, cls, ' or '.join(sorted(hit))))
-    print('SLOT_CHECK %s: %d generated rows, %d in RTTI vftable slots, %d with a real name' % ('STOP' if bad else 'OK', len(rows), seen, bad))
+    print('SLOT_CHECK %s: %d generated rows, %d in RTTI vftable slots, %d with a real or possible name' % ('STOP' if bad else 'OK', len(rows), seen, bad))
     return 1 if bad else 0
 
 if __name__ == '__main__': sys.exit(main())
