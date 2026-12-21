@@ -1,5 +1,9 @@
 // Retail 0x009b20b0: destroy helper for
-// Leaf: ?_Dest_val@DestPair@@QAEXXZ
+// Leaf: ?DestroyCountedPairValue_005e0160@DestPair@@QAEXXZ
+// Name: DestroyCountedPairValue_005e0160 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+//   <stem>_<address>; the stem (DestroyCountedPairValue) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+//   The class token DestPair is a pre-existing stand-in, kept because renaming it would move other symbols.
 // pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase>>.
 // ecx = self; [self+4] holds a counted-pointer. On non-null: decrement
 // the pointee's refcount at [p+4]; if it reaches zero, virtual-call
@@ -17,10 +21,10 @@ struct DestPair
     int          m_first;       // +0  EAnimComponent
     CAnimComponentBase* m_ptr;  // +4  CIVCountedPointer payload
 
-    void _Dest_val();
+    void DestroyCountedPairValue_005e0160();
 };
 
-void DestPair::_Dest_val()
+void DestPair::DestroyCountedPairValue_005e0160()
 {
     CAnimComponentBase* p = m_ptr;
     if (p != 0)

@@ -9,7 +9,10 @@
 // ; mov ebx,esi` into esi/edi/ebx with ebx spilled to the frame), then the implicit assignment copies the whole
 // 16-byte record through ebx/ebp and the temporary is stored back. A POD record (no user copy constructor) copies the
 // key with the value as one block.
-// Leaf: SwapKeyedRecord
+// Leaf: ?SwapRecords_0086a690@@YIXAAUSKeyedRecord@@0@Z
+// Name: SwapRecords_0086a690 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+//   <stem>_<address>; the stem (SwapRecords) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
 struct SValue12 {                    // 12-byte POD value
     unsigned long m_a;
     unsigned long m_b;
@@ -23,7 +26,7 @@ struct SKeyedRecord {
     SKeyedRecord(const SKeyedRecord& other) : first(other.first), second(other.second) {}
 };
 
-void __fastcall SwapKeyedRecord(SKeyedRecord& left, SKeyedRecord& right)
+void __fastcall SwapRecords_0086a690(SKeyedRecord& left, SKeyedRecord& right)
 {
     SKeyedRecord temp = left;
     left = right;

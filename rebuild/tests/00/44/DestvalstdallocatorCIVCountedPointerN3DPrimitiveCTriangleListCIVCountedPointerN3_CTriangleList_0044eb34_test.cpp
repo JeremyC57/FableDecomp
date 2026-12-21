@@ -6,7 +6,7 @@ struct CIVCountedPointer { CountedObj* obj; };
 static int g_freed = 0;
 static void __fastcall freefn(CountedObj* o) { g_freed = 1; }
 
-void __fastcall Dest_val(CIVCountedPointer* self, void* alloc)
+void __fastcall Release_0044eb34(CIVCountedPointer* self, void* alloc)
 {
     CountedObj* o = self->obj;
     if (o) {
@@ -26,7 +26,7 @@ int main()
     CIVCountedPointer p; p.obj = &o;
 
     /* refcount 2 -> 1, not freed, pointer cleared */
-    Dest_val(&p, 0);
+    Release_0044eb34(&p, 0);
     if (o.refcount != 1) { std::printf("FAIL refcount\n"); return 1; }
     if (g_freed != 0) { std::printf("FAIL freed early\n"); return 1; }
     if (p.obj != 0) { std::printf("FAIL not cleared\n"); return 1; }
@@ -34,13 +34,13 @@ int main()
     /* now refcount 1 -> 0, freed */
     o.refcount = 1;
     p.obj = &o;
-    Dest_val(&p, 0);
+    Release_0044eb34(&p, 0);
     if (g_freed != 1) { std::printf("FAIL not freed\n"); return 1; }
     if (p.obj != 0) { std::printf("FAIL not cleared2\n"); return 1; }
 
     /* null obj: no-op */
     CIVCountedPointer n; n.obj = 0;
-    Dest_val(&n, 0);
+    Release_0044eb34(&n, 0);
 
     std::printf("_Dest_val_0044eb34_TEST PASS\n");
     return 0;

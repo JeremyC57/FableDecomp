@@ -6,7 +6,11 @@
 // Shape: the result built straight through the C3DVector value constructor inside a MEMBER OffsetBy2D(offset) of the
 // position (this = Position, the 2D offset by reference: the offset operand is loaded first, `fld [eax+4] ; fadd [esi+10h]`);
 // a free helper taking both by reference loads the position first. Arguments evaluated right to left (Z, then Y, then X).
-// Leaf: GetMapwhoPosition
+// Leaf: ?GetOffsetPosition_004cb6e0@CTCPhysicsBase_Methods@@QAE?AVC3DVector@@XZ
+// Name: GetOffsetPosition_004cb6e0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+//   <stem>_<address>; the stem (GetOffsetPosition) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+//   The class token CTCPhysicsBase_Methods is a pre-existing stand-in, kept because renaming it would move other symbols.
 #include "engine/CTCPhysicsBase.h"
 
 class C2DVector { public:
@@ -35,10 +39,10 @@ struct CTCPhysicsBaseVirtuals {                    // vtable-shaped view of `thi
 // read through the returned pointer (eax), not from the frame temporary, and the offset operand is loaded first.
 
 struct CTCPhysicsBase_Methods : CTCPhysicsBase {
-    C3DVector GetMapwhoPosition();
+    C3DVector GetOffsetPosition_004cb6e0();
 };
 
-C3DVector CTCPhysicsBase_Methods::GetMapwhoPosition()
+C3DVector CTCPhysicsBase_Methods::GetOffsetPosition_004cb6e0()
 {
     CTCPhysicsBaseVirtuals* self = reinterpret_cast<CTCPhysicsBaseVirtuals*>(this);
     return reinterpret_cast<const C3DVector*>(&Position_X)->OffsetBy2D(self->GetOffset2D());

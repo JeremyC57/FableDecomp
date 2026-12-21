@@ -1,0 +1,140 @@
+addr       parity           behav  name
+0040d8b0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+0040d8b0   WARN STANDIN_LEAF ?Release_0040d8b0@@YIXPAUCIVCountedPointer@@PAX@Z (catalog _global::CIVCountedPointer_Release_0040d8b0; address-only name)
+0040d8b0   MATCH            PASS   CIVCountedPointer_Release_0040d8b0
+0042a0ce   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+0042a0ce   WARN STANDIN_LEAF ?AdvanceIteratorReturnOld_0042a0ce@@YIXPAVCRegion@@HPAHH@Z (catalog _global::RbTreeIterator_PostIncrement_0042a0ce; address-only name)
+0042a0ce   RELOCATION_MATCH PASS   RbTreeIterator_PostIncrement_0042a0ce
+0043fdc0   WARN GENERIC_STRUCT module=CBankFileAsyncData (use engine/CBankFileAsyncData.h)
+0043fdc0   WARN RELOC_NAME: ?Release@T@@QAEXPAX0@Z -> 0043f510 labelled 'FreePointerArray'
+0043fdc0   WARN STANDIN_LEAF ?dtor_0043fdc0@T@@QAEXXZ (catalog CBankFileAsyncData::FreeBuffer; generic placeholder)
+0043fdc0   RELOCATION_MATCH PASS   FreeBuffer
+0043fe80   WARN GENERIC_STRUCT module=CBankFileAsyncData (use engine/CBankFileAsyncData.h)
+0043fe80   WARN RELOC_NAME: ?Release_0043f560@T@@QAEXPAX0@Z -> 0043f560 labelled 'Vector_FreeElementPointers'
+0043fe80   WARN STANDIN_LEAF ?dtor_0043fe80@T@@QAEXXZ (catalog CBankFileAsyncData::FreeBuffer; generic placeholder)
+0043fe80   RELOCATION_MATCH PASS   FreeBuffer
+0044eb34   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+0044eb34   WARN STANDIN_LEAF ?Release_0044eb34@@YIXPAUCIVCountedPointer@@PAX@Z (catalog _global::CIVCountedPointer_Release_0044eb34; address-only name)
+0044eb34   MATCH            PASS   CIVCountedPointer_Release_0044eb34
+0044f700   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+0044f700   WARN STANDIN_LEAF ?Release_0044f700@@YIXPAUCIVCountedPointer@@PAX@Z (catalog _global::CIVCountedPointer_Release_0044f700; address-only name)
+0044f700   MATCH            PASS   CIVCountedPointer_Release_0044f700
+0045185f   WARN SHARED_HEADER_AVAILABLE CActiveFile (engine/CActiveFile.h)
+0045185f   WARN RELOC_NAME: ?CActiveFile_Notify@@YIXPAUCActiveFile@@@Z -> 00450fac labelled '_global::RbTree_Clear_00450fac'
+0045185f   WARN STANDIN_LEAF ?dtor_0045185f@@YIXPAUCActiveFile@@@Z (catalog _global::StdList_Dtor_0045185f; address-only name)
+0045185f   RELOCATION_MATCH PASS   StdList_Dtor_0045185f
+00451a44   WARN SHARED_HEADER_AVAILABLE CActiveFile (engine/CActiveFile.h)
+00451a44   WARN RELOC_NAME: ?CActiveFile_Notify_004511f3@@YIXPAUCActiveFile@@@Z -> 004511f3 labelled '_global::RbTree_Clear_004511f3'
+00451a44   WARN STANDIN_LEAF ?dtor_00451a44@@YIXPAUCActiveFile@@@Z (catalog _global::StdList_Dtor_00451a44; address-only name)
+00451a44   RELOCATION_MATCH PASS   StdList_Dtor_00451a44
+004ba590   WARN SHARED_HEADER_AVAILABLE CActiveFile (engine/CActiveFile.h)
+004ba590   WARN RELOC_NAME: ?BaseReadDone@@YIXPAUCActiveFile@@@Z -> 004b8c00 labelled 'list::clear'
+004ba590   WARN STANDIN_LEAF ?dtor_004ba590@@YIXPAUCActiveFile@@@Z (catalog _global::StdList_Dtor_004ba590; address-only name)
+004ba590   RELOCATION_MATCH PASS   StdList_Dtor_004ba590
+004c34a0   WARN SHARED_HEADER_AVAILABLE CAnimComponentBase (engine/CAnimComponentBase.h)
+004c34a0   WARN STANDIN_LEAF ?DestroyCountedPairValue_004c34a0@DestPair@@QAEXXZ (catalog _global::CIVCountedPointer_Release_004c34a0; address-only name)
+004c34a0   MATCH            PASS   CIVCountedPointer_Release_004c34a0
+004c4110   WARN SHARED_HEADER_AVAILABLE CAnimComponentBase (engine/CAnimComponentBase.h)
+004c4110   WARN STANDIN_LEAF ?DestroyCountedPairValue_004c4110@DestPair@@QAEXXZ (catalog _global::CIVCountedPointer_Release_004c4110; address-only name)
+004c4110   MATCH            PASS   CIVCountedPointer_Release_004c4110
+004cb6e0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+004cb6e0   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+004cb6e0   WARN STANDIN_LEAF ?GetOffsetPosition_004cb6e0@CTCPhysicsBase_Methods@@QAE?AVC3DVector@@XZ (catalog CTCPhysicsBase::GetMapwhoPosition; address-only name)
+004cb6e0   MATCH            PASS   GetMapwhoPosition
+00512aa0   WARN SHARED_HEADER_AVAILABLE CTCCarryable (engine/CTCCarryable.h)
+00512aa0   WARN RELOC_NAME: ?Detach_00510da0@CTCCarryable@@QAEXI@Z -> 00510da0 labelled '_unattributed::FreeTree_CTreeOwner_00510da0'
+00512aa0   WARN STANDIN_LEAF ?clear_00512aa0@@YIXPAVCTCCarryable@@@Z (catalog _global::RbTree_Clear_00512aa0; address-only name)
+00512aa0   RELOCATION_MATCH PASS   RbTree_Clear_00512aa0
+00567f80   WARN SHARED_HEADER_AVAILABLE CActiveFile (engine/CActiveFile.h)
+00567f80   WARN RELOC_NAME: ?CActiveFile_FrameUpdate_566dc0@@YIXPAUCActiveFile@@@Z -> 00566dc0 labelled 'std::_List_base<CTCHeroOnlineScoreboard::CClanInfo, std::allocator<CTCHeroOnlineScoreboard::CClanInfo>>::clear'
+00567f80   WARN STANDIN_LEAF ?dtor_00567f80@@YIXPAUCActiveFile@@@Z (catalog _global::StdList_Dtor_00567f80; address-only name)
+00567f80   RELOCATION_MATCH PASS   StdList_Dtor_00567f80
+00569df0   WARN SHARED_HEADER_AVAILABLE CTCCarryable (engine/CTCCarryable.h)
+00569df0   WARN RELOC_NAME: ?Detach_00569a80@CTCCarryable@@QAEXI@Z -> 00569a80 labelled 'CRetailTree_erase00569a80::Erase'
+00569df0   WARN STANDIN_LEAF ?clear_00569df0@@YIXPAVCTCCarryable@@@Z (catalog _global::RbTree_Clear_00569df0; address-only name)
+00569df0   RELOCATION_MATCH PASS   RbTree_Clear_00569df0
+0056a290   WARN SHARED_HEADER_AVAILABLE CTCCarryable (engine/CTCCarryable.h)
+0056a290   WARN RELOC_NAME: ?Detach_00569a80@CTCCarryable@@QAEXI@Z -> 00569a80 labelled 'CRetailTree_erase00569a80::Erase'
+0056a290   WARN STANDIN_LEAF ?clear_0056a290@@YIXPAVCTCCarryable@@@Z (catalog _global::RbTree_Clear_0056a290; address-only name)
+0056a290   RELOCATION_MATCH PASS   RbTree_Clear_0056a290
+0057f564   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+0057f564   WARN RELOC_NAME: _RegionExitTextHelper -> 004292c0 labelled 'std::_Rb_global<bool>::_M_increment'
+0057f564   WARN STANDIN_LEAF ?AdvanceIteratorReturnOld_0057f564@@YIXPAVCRegion@@HPAHH@Z (catalog _global::RbTreeIterator_PostIncrement_0057f564; address-only name)
+0057f564   RELOCATION_MATCH PASS   RbTreeIterator_PostIncrement_0057f564
+005ba723   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+005ba723   WARN RELOC_NAME: _RegionExitTextHelper -> 004292c0 labelled 'std::_Rb_global<bool>::_M_increment'
+005ba723   WARN STANDIN_LEAF ?AdvanceIteratorReturnOld_005ba723@@YIXPAVCRegion@@HPAHH@Z (catalog _global::RbTreeIterator_PostIncrement_005ba723; address-only name)
+005ba723   RELOCATION_MATCH PASS   RbTreeIterator_PostIncrement_005ba723
+005d81b9   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+005d81b9   WARN RELOC_NAME: _RegionExitTextHelper -> 004292c0 labelled 'std::_Rb_global<bool>::_M_increment'
+005d81b9   WARN STANDIN_LEAF ?AdvanceIteratorReturnOld_005d81b9@@YIXPAVCRegion@@HPAHH@Z (catalog _global::RbTreeIterator_PostIncrement_005d81b9; address-only name)
+005d81b9   RELOCATION_MATCH PASS   RbTreeIterator_PostIncrement_005d81b9
+005e0160   WARN SHARED_HEADER_AVAILABLE CAnimComponentBase (engine/CAnimComponentBase.h)
+005e0160   WARN STANDIN_LEAF ?DestroyCountedPairValue_005e0160@DestPair@@QAEXXZ (catalog _global::CIVCountedPointer_Release_005e0160; address-only name)
+005e0160   MATCH            PASS   CIVCountedPointer_Release_005e0160
+005e0c00   WARN SHARED_HEADER_AVAILABLE CAnimComponentBase (engine/CAnimComponentBase.h)
+005e0c00   WARN STANDIN_LEAF ?DestroyCountedPairValue_005e0c00@DestPair@@QAEXXZ (catalog _global::CIVCountedPointer_Release_005e0c00; address-only name)
+005e0c00   MATCH            PASS   CIVCountedPointer_Release_005e0c00
+00673dd0   WARN SHARED_HEADER_AVAILABLE CTCCarryable (engine/CTCCarryable.h)
+00673dd0   WARN RELOC_NAME: ?Detach_004506ed@CTCCarryable@@QAEXI@Z -> 004506ed labelled 'LTextBinTree<LTextGroup*>::LTextTreeWalkThrough::BuildTreeArray'
+00673dd0   WARN STANDIN_LEAF ?clear_00673dd0@@YIXPAVCTCCarryable@@@Z (catalog _global::RbTree_Clear_00673dd0; address-only name)
+00673dd0   RELOCATION_MATCH PASS   RbTree_Clear_00673dd0
+006a28a0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+006a28a0   WARN STANDIN_LEAF ?Equal_006a28a0@@YI_NPAUCIntelligentPointer@@0@Z (catalog operator==<CThingBuilding>; address-only name)
+006a28a0   RELOCATION_MATCH PASS   operator==<CThingBuilding>
+0070b910   WARN SHARED_HEADER_AVAILABLE CActiveFile (engine/CActiveFile.h)
+0070b910   WARN RELOC_NAME: ?CActiveFile_base@@YIXPAUCActiveFile@@@Z -> 0070b8a0 labelled 'CRetailList_0070b8a0::Clear'
+0070b910   WARN STANDIN_LEAF ?dtor_0070b910@@YIXPAUCActiveFile@@@Z (catalog _global::StdList_Dtor_0070b910; address-only name)
+0070b910   RELOCATION_MATCH PASS   StdList_Dtor_0070b910
+0070ba70   WARN SHARED_HEADER_AVAILABLE CActiveFile (engine/CActiveFile.h)
+0070ba70   WARN STANDIN_LEAF ?dtor_0070ba70@@YIXPAUCActiveFile@@@Z (catalog _global::StdList_Dtor_0070ba70; address-only name)
+0070ba70   RELOCATION_MATCH PASS   StdList_Dtor_0070ba70
+00737310   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00737310   WARN STANDIN_LEAF ?Equal_00737310@@YI_NPAUCIntelligentPointer@@0@Z (catalog operator==<CThingBuilding>; address-only name)
+00737310   RELOCATION_MATCH PASS   operator==<CThingBuilding>
+0074cb00   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0074cb00   WARN STANDIN_LEAF ?Equal_0074cb00@@YI_NPAUCIntelligentPointer@@0@Z (catalog operator==<CThingBuilding>; address-only name)
+0074cb00   RELOCATION_MATCH PASS   operator==<CThingBuilding>
+0075f7a0   WARN SHARED_HEADER_AVAILABLE CActiveFile (engine/CActiveFile.h)
+0075f7a0   WARN RELOC_NAME: ?CActiveFile_Base_0075f580@@YIXPAUCActiveFile@@@Z -> 0075f580 labelled 'std::list<CCharString>::clear'
+0075f7a0   WARN STANDIN_LEAF ?dtor_0075f7a0@@YIXPAUCActiveFile@@@Z (catalog _global::StdList_Dtor_0075f7a0; address-only name)
+0075f7a0   RELOCATION_MATCH PASS   StdList_Dtor_0075f7a0
+007c2880   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007c2880   WARN STANDIN_LEAF ?Equal_007c2880@@YI_NPAUCIntelligentPointer@@0@Z (catalog operator==<CThingBuilding>; address-only name)
+007c2880   RELOCATION_MATCH PASS   operator==<CThingBuilding>
+00824eb0   WARN SHARED_HEADER_AVAILABLE CTCCarryable (engine/CTCCarryable.h)
+00824eb0   WARN RELOC_NAME: ?Detach_00824870@CTCCarryable@@QAEXI@Z -> 00824870 labelled 'std::_Rb_tree<unsigned __int64,pair<const unsigned __int64,CScriptedMapBrush::CThingPosAndOrientation>,...>::_M_erase'
+00824eb0   WARN STANDIN_LEAF ?clear_00824eb0@@YIXPAVCTCCarryable@@@Z (catalog _global::RbTree_Clear_00824eb0; address-only name)
+00824eb0   RELOCATION_MATCH PASS   RbTree_Clear_00824eb0
+
+WINS: 30
+  0040d8b0 MATCH _global::?Release_0040d8b0@@YIXPAUCIVCountedPointer@@PAX@Z
+  0042a0ce RELOCATION_MATCH _global::?AdvanceIteratorReturnOld_0042a0ce@@YIXPAVCRegion@@HPAHH@Z
+  0043fdc0 RELOCATION_MATCH CBankFileAsyncData::?dtor_0043fdc0@T@@QAEXXZ
+  0043fe80 RELOCATION_MATCH CBankFileAsyncData::?dtor_0043fe80@T@@QAEXXZ
+  0044eb34 MATCH _global::?Release_0044eb34@@YIXPAUCIVCountedPointer@@PAX@Z
+  0044f700 MATCH _global::?Release_0044f700@@YIXPAUCIVCountedPointer@@PAX@Z
+  0045185f RELOCATION_MATCH _global::?dtor_0045185f@@YIXPAUCActiveFile@@@Z
+  00451a44 RELOCATION_MATCH _global::?dtor_00451a44@@YIXPAUCActiveFile@@@Z
+  004ba590 RELOCATION_MATCH _global::?dtor_004ba590@@YIXPAUCActiveFile@@@Z
+  004c34a0 MATCH _global::?DestroyCountedPairValue_004c34a0@DestPair@@QAEXXZ
+  004c4110 MATCH _global::?DestroyCountedPairValue_004c4110@DestPair@@QAEXXZ
+  004cb6e0 MATCH CTCPhysicsBase::?GetOffsetPosition_004cb6e0@CTCPhysicsBase_Methods@@QAE?AVC3DVector@@XZ
+  00512aa0 RELOCATION_MATCH _global::?clear_00512aa0@@YIXPAVCTCCarryable@@@Z
+  00567f80 RELOCATION_MATCH _global::?dtor_00567f80@@YIXPAUCActiveFile@@@Z
+  00569df0 RELOCATION_MATCH _global::?clear_00569df0@@YIXPAVCTCCarryable@@@Z
+  0056a290 RELOCATION_MATCH _global::?clear_0056a290@@YIXPAVCTCCarryable@@@Z
+  0057f564 RELOCATION_MATCH _global::?AdvanceIteratorReturnOld_0057f564@@YIXPAVCRegion@@HPAHH@Z
+  005ba723 RELOCATION_MATCH _global::?AdvanceIteratorReturnOld_005ba723@@YIXPAVCRegion@@HPAHH@Z
+  005d81b9 RELOCATION_MATCH _global::?AdvanceIteratorReturnOld_005d81b9@@YIXPAVCRegion@@HPAHH@Z
+  005e0160 MATCH _global::?DestroyCountedPairValue_005e0160@DestPair@@QAEXXZ
+  005e0c00 MATCH _global::?DestroyCountedPairValue_005e0c00@DestPair@@QAEXXZ
+  00673dd0 RELOCATION_MATCH _global::?clear_00673dd0@@YIXPAVCTCCarryable@@@Z
+  006a28a0 RELOCATION_MATCH _global::?Equal_006a28a0@@YI_NPAUCIntelligentPointer@@0@Z
+  0070b910 RELOCATION_MATCH _global::?dtor_0070b910@@YIXPAUCActiveFile@@@Z
+  0070ba70 RELOCATION_MATCH _global::?dtor_0070ba70@@YIXPAUCActiveFile@@@Z
+  00737310 RELOCATION_MATCH _global::?Equal_00737310@@YI_NPAUCIntelligentPointer@@0@Z
+  0074cb00 RELOCATION_MATCH _global::?Equal_0074cb00@@YI_NPAUCIntelligentPointer@@0@Z
+  0075f7a0 RELOCATION_MATCH _global::?dtor_0075f7a0@@YIXPAUCActiveFile@@@Z
+  007c2880 RELOCATION_MATCH _global::?Equal_007c2880@@YI_NPAUCIntelligentPointer@@0@Z
+  00824eb0 RELOCATION_MATCH _global::?clear_00824eb0@@YIXPAVCTCCarryable@@@Z

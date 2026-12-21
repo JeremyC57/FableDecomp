@@ -12,7 +12,7 @@ extern "C" void __cdecl free(void* p)
 {
     if (!g_free_hook) return; g_freed = p; g_freeCalls++; }
 
-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self);
+void __fastcall dtor_004ba590(CActiveFile* self);
 
 int main() {
     g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
@@ -21,7 +21,7 @@ int main() {
     int dummy = 42;
     a.firstMember = &dummy;
     g_baseCalls = 0; g_freeCalls = 0; g_freed = (void*)0;
-    CActiveFile_OnReadFinished(&a);
+    dtor_004ba590(&a);
     if (g_baseCalls != 1) { printf("FAIL base1\n"); return 1; }
     if (g_freeCalls != 1) { printf("FAIL free1\n"); return 1; }
     if (g_freed != &dummy) { printf("FAIL freed1\n"); return 1; }
@@ -30,7 +30,7 @@ int main() {
     CActiveFile b;
     b.firstMember = (void*)0;
     g_baseCalls = 0; g_freeCalls = 0;
-    CActiveFile_OnReadFinished(&b);
+    dtor_004ba590(&b);
     if (g_baseCalls != 1) { printf("FAIL base2\n"); return 1; }
     if (g_freeCalls != 0) { printf("FAIL free2\n"); return 1; }
 

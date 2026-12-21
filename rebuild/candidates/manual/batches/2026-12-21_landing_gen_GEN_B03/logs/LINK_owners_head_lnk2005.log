@@ -1,0 +1,115 @@
+0042a721.obj : error LNK2005: "public: void __thiscall CIVCP::Assign(struct CIVCP const *)" (?Assign@CIVCP@@QAEXPBU1@@Z) already defined in 0042a6f2.obj
+0042a750.obj : error LNK2005: "public: void __thiscall CIVCP::Assign(struct CIVCP const *)" (?Assign@CIVCP@@QAEXPBU1@@Z) already defined in 0042a6f2.obj
+0042a7a1.obj : error LNK2005: "public: void __thiscall CIVCP::Assign(struct CIVCP const *)" (?Assign@CIVCP@@QAEXPBU1@@Z) already defined in 0042a6f2.obj
+0042a7d0.obj : error LNK2005: "public: void __thiscall CIVCP::Assign(struct CIVCP const *)" (?Assign@CIVCP@@QAEXPBU1@@Z) already defined in 0042a6f2.obj
+0042fe4e.obj : error LNK2005: "public: void __thiscall CIVCP::Assign(struct CIVCP const *)" (?Assign@CIVCP@@QAEXPBU1@@Z) already defined in 0042a6f2.obj
+0042fe7d.obj : error LNK2005: "public: void __thiscall CIVCP::Assign(struct CIVCP const *)" (?Assign@CIVCP@@QAEXPBU1@@Z) already defined in 0042a6f2.obj
+00436170.obj : error LNK2005: "public: void __thiscall T::Hook(void)" (?Hook@T@@QAEXXZ) already defined in 004036a0.obj
+0043c560.obj : error LNK2005: "public: struct T * __thiscall T::Init(void)" (?Init@T@@QAEPAU1@XZ) already defined in 0040e010.obj
+0043c620.obj : error LNK2005: "public: struct T * __thiscall T::Init(void)" (?Init@T@@QAEPAU1@XZ) already defined in 0040e010.obj
+0043c660.obj : error LNK2005: "public: struct T * __thiscall T::Init(void)" (?Init@T@@QAEPAU1@XZ) already defined in 0040e010.obj
+0043c7d0.obj : error LNK2005: "public: struct T * __thiscall T::Init(void)" (?Init@T@@QAEPAU1@XZ) already defined in 0040e010.obj
+0043c850.obj : error LNK2005: "public: struct T * __thiscall T::Init(void)" (?Init@T@@QAEPAU1@XZ) already defined in 0040e010.obj
+0043d0c0.obj : error LNK2005: "public: void __thiscall T::Hook(void)" (?Hook@T@@QAEXXZ) already defined in 004036a0.obj
+0043eec0.obj : error LNK2005: "public: void __thiscall CIVCP::Adopt(struct Obj *)" (?Adopt@CIVCP@@QAEXPAUObj@@@Z) already defined in 0041bd20.obj
+0043fe80.obj : error LNK2005: "public: void __thiscall T::FreeBuffer(void)" (?FreeBuffer@T@@QAEXXZ) already defined in 0043fdc0.obj
+00440020.obj : error LNK2005: "public: void __thiscall T::Hook(void)" (?Hook@T@@QAEXXZ) already defined in 004036a0.obj
+0044b880.obj : error LNK2005: "public: void __thiscall T::Hook(int)" (?Hook@T@@QAEXH@Z) already defined in 00410090.obj
+0044c1a0.obj : error LNK2005: "void __fastcall Dest_val(struct CountedPtr *)" (?Dest_val@@YIXPAUCountedPtr@@@Z) already defined in 0040fbd0.obj
+0044eb34.obj : error LNK2005: "void __fastcall Dest_val(struct CIVCountedPointer *,void *)" (?Dest_val@@YIXPAUCIVCountedPointer@@PAX@Z) already defined in 0040d8b0.obj
+0044f700.obj : error LNK2005: "void __fastcall Dest_val(struct CIVCountedPointer *,void *)" (?Dest_val@@YIXPAUCIVCountedPointer@@PAX@Z) already defined in 0040d8b0.obj
+0045098c.obj : error LNK2005: "public: void __thiscall CIVCP::Assign(struct CIVCP const *)" (?Assign@CIVCP@@QAEXPBU1@@Z) already defined in 0042a6f2.obj
+00451a44.obj : error LNK2005: "void __fastcall CActiveFile_OnReadFinished(struct CActiveFile *)" (?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 0045185f.obj
+0049ac60.obj : error LNK2005: "public: void __thiscall T::Hook(void)" (?Hook@T@@QAEXXZ) already defined in 004036a0.obj
+004a8490.obj : error LNK2005: "public: struct T * __thiscall T::Self(int)" (?Self@T@@QAEPAU1@H@Z) already defined in 00428ef4.obj
+004a9090.obj : error LNK2005: "public: void __thiscall T::Hook(int)" (?Hook@T@@QAEXH@Z) already defined in 00410090.obj
+004ba590.obj : error LNK2005: "void __fastcall CActiveFile_OnReadFinished(struct CActiveFile *)" (?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 0045185f.obj
+004c3830.obj : error LNK2005: "public: struct T * __thiscall T::Init(int)" (?Init@T@@QAEPAU1@H@Z) already defined in 0047b970.obj
+004c4110.obj : error LNK2005: "public: void __thiscall DestPair::_Dest_val(void)" (?_Dest_val@DestPair@@QAEXXZ) already defined in 004c34a0.obj
+004c75a0.obj : error LNK2005: "public: void __thiscall T::Hook(void)" (?Hook@T@@QAEXXZ) already defined in 004036a0.obj
+004cc3b0.obj : error LNK2005: "public: void __thiscall T::Hook(void)" (?Hook@T@@QAEXXZ) already defined in 004036a0.obj
+004d744a.obj : error LNK2005: "public: struct T * __thiscall T::Self(int)" (?Self@T@@QAEPAU1@H@Z) already defined in 00428ef4.obj
+004db70f.obj : error LNK2005: "public: struct T * __thiscall T::Init(int)" (?Init@T@@QAEPAU1@H@Z) already defined in 0047b970.obj
+0050ed10.obj : error LNK2005: "public: bool __thiscall T::Get(void)" (?Get@T@@QAE_NXZ) already defined in 0043e170.obj
+00514300.obj : error LNK2005: "void * * __fastcall DList_Init_0xc(void * *,void *,void *)" (?DList_Init_0xc@@YIPAPAXPAPAXPAX1@Z) already defined in 005128f0.obj
+00554fc0.obj : error LNK2005: "void __fastcall SortTreeRecursively_00436900(struct TreeList *)" (?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) already defined in 00512910.obj
+00555040.obj : error LNK2005: "void * * __fastcall CircularLinkedList_InitializeSmall(void * *,void *,void *)" (?CircularLinkedList_InitializeSmall@@YIPAPAXPAPAXPAX1@Z) already defined in 00554fa0.obj
+00557660.obj : error LNK2005: "void * * __fastcall CircularLinkedList_InitializeSmall(void * *,void *,void *)" (?CircularLinkedList_InitializeSmall@@YIPAPAXPAPAXPAX1@Z) already defined in 00554fa0.obj
+00557680.obj : error LNK2005: "void __fastcall SortTreeRecursively_00436900(struct TreeList *)" (?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) already defined in 00512910.obj
+00557740.obj : error LNK2005: "void * * __fastcall CircularLinkedList_InitializeSmall(void * *,void *,void *)" (?CircularLinkedList_InitializeSmall@@YIPAPAXPAPAXPAX1@Z) already defined in 00554fa0.obj
+00558a80.obj : error LNK2005: "void * * __fastcall CircularLinkedList_InitializeSmall(void * *,void *,void *)" (?CircularLinkedList_InitializeSmall@@YIPAPAXPAPAXPAX1@Z) already defined in 00554fa0.obj
+00558ae0.obj : error LNK2005: "void * * __fastcall CircularLinkedList_InitializeSmall(void * *,void *,void *)" (?CircularLinkedList_InitializeSmall@@YIPAPAXPAPAXPAX1@Z) already defined in 00554fa0.obj
+0055c2e0.obj : error LNK2005: "void * * __fastcall CircularLinkedList_InitializeSmall(void * *,void *,void *)" (?CircularLinkedList_InitializeSmall@@YIPAPAXPAPAXPAX1@Z) already defined in 00554fa0.obj
+0055c390.obj : error LNK2005: "void * * __fastcall CircularLinkedList_InitializeSmall(void * *,void *,void *)" (?CircularLinkedList_InitializeSmall@@YIPAPAXPAPAXPAX1@Z) already defined in 00554fa0.obj
+00564bb0.obj : error LNK2005: "public: struct T * __thiscall T::Self(void)" (?Self@T@@QAEPAU1@XZ) already defined in 00436140.obj
+00565f90.obj : error LNK2005: "public: struct T * __thiscall T::Init(int,int)" (?Init@T@@QAEPAU1@HH@Z) already defined in 004195f8.obj
+00567f80.obj : error LNK2005: "void __fastcall CActiveFile_OnReadFinished(struct CActiveFile *)" (?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 0045185f.obj
+00569df0.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 00512aa0.obj
+0056a290.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 00512aa0.obj
+0056c7a0.obj : error LNK2005: "public: bool __thiscall T::Get(void)" (?Get@T@@QAE_NXZ) already defined in 0043e170.obj
+00578e1c.obj : error LNK2005: "public: char * __thiscall T::Advance(void)" (?Advance@T@@QAEPADXZ) already defined in 004a8430.obj
+0057f504.obj : error LNK2005: "public: struct T * __thiscall T::Init(int,int)" (?Init@T@@QAEPAU1@HH@Z) already defined in 004195f8.obj
+0057f564.obj : error LNK2005: "void __fastcall CRegion_SetMiniMapRegionExitTextOffsetX(class CRegion *,int,int *,int)" (?CRegion_SetMiniMapRegionExitTextOffsetX@@YIXPAVCRegion@@HPAHH@Z) already defined in 0042a0ce.obj
+00592424.obj : error LNK2005: "public: struct T & __thiscall T::Assign(int)" (?Assign@T@@QAEAAU1@H@Z) already defined in 004a78f0.obj
+005925ca.obj : error LNK2005: "public: struct S * __thiscall S::M(void)" (?M@S@@QAEPAU1@XZ) already defined in 00578df1.obj
+005925db.obj : error LNK2005: "public: struct S * __thiscall S::M(void)" (?M@S@@QAEPAU1@XZ) already defined in 00578df1.obj
+005929df.obj : error LNK2005: "public: struct S * __thiscall S::M(void)" (?M@S@@QAEPAU1@XZ) already defined in 00578df1.obj
+0059aa21.obj : error LNK2005: "public: struct S * __thiscall S::M(void)" (?M@S@@QAEPAU1@XZ) already defined in 00578df1.obj
+005b1255.obj : error LNK2005: "public: char * __thiscall T::Advance(void)" (?Advance@T@@QAEPADXZ) already defined in 004a8430.obj
+005b1424.obj : error LNK2005: _Advance already defined in 004a8aa0.obj
+005ba50e.obj : error LNK2005: "public: struct S * __thiscall S::M(void)" (?M@S@@QAEPAU1@XZ) already defined in 00578df1.obj
+005ba539.obj : error LNK2005: "public: struct S * __thiscall S::M(void)" (?M@S@@QAEPAU1@XZ) already defined in 00578df1.obj
+005ba723.obj : error LNK2005: "void __fastcall CRegion_SetMiniMapRegionExitTextOffsetX(class CRegion *,int,int *,int)" (?CRegion_SetMiniMapRegionExitTextOffsetX@@YIXPAVCRegion@@HPAHH@Z) already defined in 0042a0ce.obj
+005cc010.obj : error LNK2005: "public: void __thiscall CIVCP::Assign(struct CIVCP const *)" (?Assign@CIVCP@@QAEXPBU1@@Z) already defined in 0042a6f2.obj
+005d81b9.obj : error LNK2005: "void __fastcall CRegion_SetMiniMapRegionExitTextOffsetX(class CRegion *,int,int *,int)" (?CRegion_SetMiniMapRegionExitTextOffsetX@@YIXPAVCRegion@@HPAHH@Z) already defined in 0042a0ce.obj
+005d9ff0.obj : error LNK2005: "public: void __thiscall CIVCP::Adopt(struct Obj *)" (?Adopt@CIVCP@@QAEXPAUObj@@@Z) already defined in 0041bd20.obj
+005df4b0.obj : error LNK2005: "public: bool __thiscall T::Get(void)" (?Get@T@@QAE_NXZ) already defined in 0043e170.obj
+005dfc70.obj : error LNK2005: "public: struct T * __thiscall T::Init(int,int)" (?Init@T@@QAEPAU1@HH@Z) already defined in 004195f8.obj
+005e0160.obj : error LNK2005: "public: void __thiscall DestPair::_Dest_val(void)" (?_Dest_val@DestPair@@QAEXXZ) already defined in 004c34a0.obj
+005e0c00.obj : error LNK2005: "public: void __thiscall DestPair::_Dest_val(void)" (?_Dest_val@DestPair@@QAEXXZ) already defined in 004c34a0.obj
+005e8ad0.obj : error LNK2005: "public: void __thiscall CIVCP::Adopt(struct Obj *)" (?Adopt@CIVCP@@QAEXPAUObj@@@Z) already defined in 0041bd20.obj
+006152e0.obj : error LNK2005: "void __fastcall SortTreeRecursively_00436900(struct TreeList *)" (?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) already defined in 00512910.obj
+00615480.obj : error LNK2005: "void __fastcall SortTreeRecursively_00436900(struct TreeList *)" (?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) already defined in 00512910.obj
+006154e0.obj : error LNK2005: "void __fastcall SortTreeRecursively_00436900(struct TreeList *)" (?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) already defined in 00512910.obj
+0065e5b7.obj : error LNK2005: "public: void __thiscall CIVCP::Assign(struct CIVCP const *)" (?Assign@CIVCP@@QAEXPBU1@@Z) already defined in 0042a6f2.obj
+00673dd0.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 00512aa0.obj
+00680440.obj : error LNK2005: "public: bool __thiscall T::Get(void)" (?Get@T@@QAE_NXZ) already defined in 0043e170.obj
+00680450.obj : error LNK2005: "public: bool __thiscall T::Get(void)" (?Get@T@@QAE_NXZ) already defined in 0043e170.obj
+00685150.obj : error LNK2005: "public: struct T & __thiscall T::Assign(int)" (?Assign@T@@QAEAAU1@H@Z) already defined in 004a78f0.obj
+00685230.obj : error LNK2005: "public: bool __thiscall T::IsNull(void)" (?IsNull@T@@QAE_NXZ) already defined in 0049ac80.obj
+00685240.obj : error LNK2005: "public: struct T * __thiscall T::Init(int)" (?Init@T@@QAEPAU1@H@Z) already defined in 0047b970.obj
+00685310.obj : error LNK2005: "public: char * __thiscall T::Advance(void)" (?Advance@T@@QAEPADXZ) already defined in 004a8430.obj
+00697200.obj : error LNK2005: "public: char __thiscall T::Get(void)" (?Get@T@@QAEDXZ) already defined in 00556330.obj
+0069c5c0.obj : error LNK2005: "public: void __thiscall CIVCP::Adopt(struct Obj *)" (?Adopt@CIVCP@@QAEXPAUObj@@@Z) already defined in 0041bd20.obj
+006e4650.obj : error LNK2005: "public: void __thiscall T::Hook(void)" (?Hook@T@@QAEXXZ) already defined in 004036a0.obj
+006ef4c0.obj : error LNK2005: "public: void __thiscall CIVCP::Adopt(struct Obj *)" (?Adopt@CIVCP@@QAEXPAUObj@@@Z) already defined in 0041bd20.obj
+006fe6e0.obj : error LNK2005: "void * * __fastcall std_list_ctor(void * *,void *,void *)" (?std_list_ctor@@YIPAPAXPAPAXPAX1@Z) already defined in 006fe640.obj
+0070ba70.obj : error LNK2005: "void __fastcall CActiveFile_OnReadFinished(struct CActiveFile *)" (?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 0045185f.obj
+00710040.obj : error LNK2005: "void * * __fastcall std_list_ctor(void * *,void *,void *)" (?std_list_ctor@@YIPAPAXPAPAXPAX1@Z) already defined in 006fe640.obj
+00711f00.obj : error LNK2005: "void * * __fastcall std_list_ctor(void * *,void *,void *)" (?std_list_ctor@@YIPAPAXPAPAXPAX1@Z) already defined in 006fe640.obj
+0071f0c0.obj : error LNK2005: _Advance already defined in 004a8aa0.obj
+00720070.obj : error LNK2005: "public: struct T * __thiscall T::Init(int)" (?Init@T@@QAEPAU1@H@Z) already defined in 0047b970.obj
+00737310.obj : error LNK2005: "bool __fastcall thingbuilding_ip_equal(struct CIntelligentPointer *,struct CIntelligentPointer *)" (?thingbuilding_ip_equal@@YI_NPAUCIntelligentPointer@@0@Z) already defined in 006a28a0.obj
+007443e0.obj : error LNK2005: "public: struct T & __thiscall T::Assign(int)" (?Assign@T@@QAEAAU1@H@Z) already defined in 004a78f0.obj
+0074cb00.obj : error LNK2005: "bool __fastcall thingbuilding_ip_equal(struct CIntelligentPointer *,struct CIntelligentPointer *)" (?thingbuilding_ip_equal@@YI_NPAUCIntelligentPointer@@0@Z) already defined in 006a28a0.obj
+00750b30.obj : error LNK2005: "public: struct T * __thiscall T::Init(int)" (?Init@T@@QAEPAU1@H@Z) already defined in 0047b970.obj
+0075f7a0.obj : error LNK2005: "void __fastcall CActiveFile_OnReadFinished(struct CActiveFile *)" (?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 0045185f.obj
+00779b10.obj : error LNK2005: "public: void __thiscall CIVCP::Adopt(struct Obj *)" (?Adopt@CIVCP@@QAEXPAUObj@@@Z) already defined in 0041bd20.obj
+00784fd0.obj : error LNK2005: "void __fastcall SortTreeRecursively_00436900(struct TreeList *)" (?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) already defined in 00512910.obj
+007be798.obj : error LNK2005: "public: void __thiscall CIVCP::Assign(struct CIVCP const *)" (?Assign@CIVCP@@QAEXPBU1@@Z) already defined in 0042a6f2.obj
+007c2880.obj : error LNK2005: "bool __fastcall thingbuilding_ip_equal(struct CIntelligentPointer *,struct CIntelligentPointer *)" (?thingbuilding_ip_equal@@YI_NPAUCIntelligentPointer@@0@Z) already defined in 006a28a0.obj
+007ca070.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 006aded0.obj
+007e6f50.obj : error LNK2005: "void * * __fastcall std_list_InitEmpty(void * *,void *,void *)" (?std_list_InitEmpty@@YIPAPAXPAPAXPAX1@Z) already defined in 007e6da0.obj
+00800080.obj : error LNK2005: "public: char * __thiscall T::Advance(void)" (?Advance@T@@QAEPADXZ) already defined in 004a8430.obj
+00814880.obj : error LNK2005: "void __fastcall SortTreeRecursively_00436900(struct TreeList *)" (?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) already defined in 00512910.obj
+00814980.obj : error LNK2005: "void * * __fastcall std_list_Allocate_Node(void * *,void *,void *)" (?std_list_Allocate_Node@@YIPAPAXPAPAXPAX1@Z) already defined in 00814860.obj
+00824be0.obj : error LNK2005: "void __fastcall SortTreeRecursively_00436900(struct TreeList *)" (?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) already defined in 00512910.obj
+00824eb0.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 00512aa0.obj
+0086af10.obj : error LNK2005: "void __fastcall SwapKeyedRecord(struct SKeyedRecord &,struct SKeyedRecord &)" (?SwapKeyedRecord@@YIXAAUSKeyedRecord@@0@Z) already defined in 0086a690.obj
+008aecb0.obj : error LNK2005: "public: char * __thiscall T::Advance(void)" (?Advance@T@@QAEPADXZ) already defined in 004a8430.obj
+00cd264a.obj : error LNK2005: "void * * __fastcall RBTree_GetMaxNodePtr(void * *)" (?RBTree_GetMaxNodePtr@@YIPAPAXPAPAX@Z) already defined in 00cd2639.obj
+00cd265b.obj : error LNK2005: "void * * __fastcall RBTree_GetMaxNodePtr(void * *)" (?RBTree_GetMaxNodePtr@@YIPAPAXPAPAX@Z) already defined in 00cd2639.obj
+00e95660.obj : error LNK2005: "public: void __thiscall T::Hook(void)" (?Hook@T@@QAEXXZ) already defined in 004036a0.obj
+00ee0030.obj : error LNK2005: "public: void __thiscall T::Hook(void)" (?Hook@T@@QAEXXZ) already defined in 004036a0.obj
+01229e60.obj : error LNK2005: "void __fastcall RenderMeshPrimitiveBlocks(void)" (?RenderMeshPrimitiveBlocks@@YIXXZ) already defined in 01229e40.obj
+01229ef0.obj : error LNK2005: "void __fastcall RenderMeshPrimitiveBlocks(void)" (?RenderMeshPrimitiveBlocks@@YIXXZ) already defined in 01229e40.obj

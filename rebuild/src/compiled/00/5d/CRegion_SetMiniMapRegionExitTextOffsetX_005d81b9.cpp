@@ -1,8 +1,11 @@
 #pragma optimize("s",on)
-// Leaf: SetMiniMapRegionExitTextOffsetX
+// Leaf: ?AdvanceIteratorReturnOld_005d81b9@@YIXPAVCRegion@@HPAHH@Z
+// Name: AdvanceIteratorReturnOld_005d81b9 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+//   <stem>_<address>; the stem (AdvanceIteratorReturnOld) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
 class CRegion { public: int field0; };
 extern "C" int __cdecl RegionExitTextHelper(int v);
-void __fastcall CRegion_SetMiniMapRegionExitTextOffsetX(CRegion* self, int edx_dummy, int* out, int unused)
+void __fastcall AdvanceIteratorReturnOld_005d81b9(CRegion* self, int edx_dummy, int* out, int unused)
 {
     int old = self->field0;
     self->field0 = RegionExitTextHelper(old);

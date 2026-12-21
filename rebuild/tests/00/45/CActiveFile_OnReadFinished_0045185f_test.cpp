@@ -19,7 +19,7 @@ void __cdecl CActiveFile_Free(void* p)
     g_freed = p;
 }
 
-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
+void __fastcall dtor_0045185f(CActiveFile* self)
 {
     CActiveFile_Notify(self);
     void* p = self->buf;
@@ -32,14 +32,14 @@ int main()
     int dummy = 42;
     CActiveFile a;
     a.buf = &dummy;
-    CActiveFile_OnReadFinished(&a);
+    dtor_0045185f(&a);
     if (g_notify_calls != 1) { std::printf("FAIL notify\n"); return 1; }
     if (g_free_calls != 1)   { std::printf("FAIL free1\n"); return 1; }
     if (g_freed != &dummy)   { std::printf("FAIL freed ptr\n"); return 1; }
 
     CActiveFile b;
     b.buf = 0;
-    CActiveFile_OnReadFinished(&b);
+    dtor_0045185f(&b);
     if (g_notify_calls != 2) { std::printf("FAIL notify2\n"); return 1; }
     if (g_free_calls != 1)   { std::printf("FAIL free_extra\n"); return 1; }
 

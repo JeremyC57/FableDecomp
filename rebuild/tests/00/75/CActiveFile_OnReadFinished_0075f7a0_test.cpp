@@ -13,7 +13,7 @@ void __fastcall CActiveFile_Base_0075f580(CActiveFile* self) { g_baseCalled++; (
 extern "C" void my_free(void* p) { g_freed++; g_freedPtr = p; }
 #define free my_free
 
-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
+void __fastcall dtor_0075f7a0(CActiveFile* self)
 {
     CActiveFile_Base_0075f580(self);
     void* p = self->buffer;
@@ -27,13 +27,13 @@ int main()
     int dummy = 0;
     CActiveFile a; a.buffer = &dummy;
     g_baseCalled = g_freed = 0; g_freedPtr = 0;
-    CActiveFile_OnReadFinished(&a);
+    dtor_0075f7a0(&a);
     if (g_baseCalled != 1) { printf("FAIL base\n"); return 1; }
     if (g_freed != 1 || g_freedPtr != &dummy) { printf("FAIL free\n"); return 1; }
 
     CActiveFile b; b.buffer = 0;
     g_baseCalled = g_freed = 0; g_freedPtr = 0;
-    CActiveFile_OnReadFinished(&b);
+    dtor_0075f7a0(&b);
     if (g_baseCalled != 1) { printf("FAIL base2\n"); return 1; }
     if (g_freed != 0) { printf("FAIL free2\n"); return 1; }
 

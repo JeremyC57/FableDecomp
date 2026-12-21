@@ -9,7 +9,7 @@ struct CIVCountedPointer {
     CCountedObj* p;
 };
 
-void __fastcall Dest_val(CIVCountedPointer* self, void* unused)
+void __fastcall Release_0040d8b0(CIVCountedPointer* self, void* unused)
 {
     CCountedObj* c = self->p;
     if (c != 0) {
@@ -34,7 +34,7 @@ int main() {
     obj.refcount = 2;
     CIVCountedPointer cp;
     cp.p = &obj;
-    Dest_val(&cp, 0);
+    Release_0040d8b0(&cp, 0);
     if (g_freed != 0) { std::printf("FAIL: freed early\n"); return 1; }
     if (obj.refcount != 1) { std::printf("FAIL: refcount %ld\n", obj.refcount); return 1; }
     if (cp.p != 0) { std::printf("FAIL: not nulled\n"); return 1; }
@@ -42,13 +42,13 @@ int main() {
     /* Case 2: refcount 1 -> becomes 0, freed */
     obj.refcount = 1;
     cp.p = &obj;
-    Dest_val(&cp, 0);
+    Release_0040d8b0(&cp, 0);
     if (g_freed != 1) { std::printf("FAIL: not freed\n"); return 1; }
     if (cp.p != 0) { std::printf("FAIL: not nulled 2\n"); return 1; }
 
     /* Case 3: null pointer -> no-op, stays null */
     cp.p = 0;
-    Dest_val(&cp, 0);
+    Release_0040d8b0(&cp, 0);
     if (g_freed != 1) { std::printf("FAIL: freed on null\n"); return 1; }
     if (cp.p != 0) { std::printf("FAIL: null case\n"); return 1; }
 

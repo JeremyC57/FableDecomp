@@ -36,9 +36,9 @@ struct CTCPhysicsBaseVirtuals {                    // vtable-shaped view of `thi
     virtual C2DVector GetOffset2D();   // slot 28 (+0x70)
 };
 struct CTCPhysicsBase_Methods : CTCPhysicsBase {
-    C3DVector GetMapwhoPosition();
+    C3DVector GetOffsetPosition_004cb6e0();
 };
-C3DVector CTCPhysicsBase_Methods::GetMapwhoPosition()
+C3DVector CTCPhysicsBase_Methods::GetOffsetPosition_004cb6e0()
 {
     CTCPhysicsBaseVirtuals* self = reinterpret_cast<CTCPhysicsBaseVirtuals*>(this);
     return reinterpret_cast<const C3DVector*>(&Position_X)->OffsetBy2D(self->GetOffset2D());
@@ -51,10 +51,10 @@ int main()
 {
     CHECK((char*)&((CTCPhysicsBase*)0)->Position_X == (char*)0 + 0x0c);
     CTCPhysicsBase_Methods base; base.Position_X = 1.0f; base.Position_Y = 2.0f; base.Position_Z = 3.0f;
-    C3DVector r = base.GetMapwhoPosition();
+    C3DVector r = base.GetOffsetPosition_004cb6e0();
     CHECK(g_offsetCalls == 1); CHECK(feq(r.X, 1.0f) && feq(r.Y, 2.0f) && feq(r.Z, 3.0f));
     CTestStandard std; std.Position_X = 1.0f; std.Position_Y = 2.0f; std.Position_Z = 3.0f; std.OX = 0.5f; std.OY = -4.0f;
-    r = std.GetMapwhoPosition();
+    r = std.GetOffsetPosition_004cb6e0();
     CHECK(g_offsetCalls == 2); CHECK(feq(r.X, 1.5f) && feq(r.Y, -2.0f) && feq(r.Z, 3.0f));
     CHECK(feq(std.Position_X, 1.0f) && feq(std.Position_Y, 2.0f));   // the position itself is untouched
     if (fails == 0) printf("004cb6e0_TEST PASS\n"); else printf("004cb6e0_TEST FAIL\n");

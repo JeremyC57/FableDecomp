@@ -13,7 +13,7 @@ extern "C" void __cdecl free(void* p)
 {
     if (!g_free_hook) return; g_freed = p; }
 
-void __fastcall CActiveFile__OnReadFinished(CActiveFile *self);
+void __fastcall dtor_0070b910(CActiveFile *self);
 
 int main()
 {
@@ -21,13 +21,13 @@ int main()
     // case 1: f0 nonzero -> base called, freeThing gets f0
     CActiveFile a; a.f0 = (void*)0x1234;
     g_baseCalled = 0; g_freed = (void*)0;
-    CActiveFile__OnReadFinished(&a);
+    dtor_0070b910(&a);
     bool ok1 = (g_baseCalled == 1) && (g_freed == (void*)0x1234);
 
     // case 2: f0 zero -> base called, freeThing NOT called
     CActiveFile b; b.f0 = (void*)0;
     g_baseCalled = 0; g_freed = (void*)0xDEAD;
-    CActiveFile__OnReadFinished(&b);
+    dtor_0070b910(&b);
     bool ok2 = (g_baseCalled == 1) && (g_freed == (void*)0xDEAD);
 
     if (ok1 && ok2) printf("0070b910_TEST PASS\n");

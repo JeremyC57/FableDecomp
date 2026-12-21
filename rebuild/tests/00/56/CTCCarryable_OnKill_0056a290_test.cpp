@@ -21,7 +21,7 @@ void CTCCarryable::Detach_00569a80(unsigned int a) {
     g_detach_arg = a;
 }
 
-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+void __fastcall clear_0056a290(CTCCarryable* self)
 {
     if (self->ParentThing != 0) {
         self->Detach_00569a80(self->m0->f4);
@@ -44,7 +44,7 @@ int main() {
     o.m0 = &node;
     o.ParentThing = 5;
 
-    CTCCarryable_OnKill(&o);
+    clear_0056a290(&o);
 
     if (g_detach_called != 1) { std::printf("FAIL detach_called\n"); return 1; }
     if (g_detach_arg != 77)   { std::printf("FAIL detach_arg\n"); return 1; }
@@ -61,7 +61,7 @@ int main() {
     o.m0 = &node;
     o.ParentThing = 0;
 
-    CTCCarryable_OnKill(&o);
+    clear_0056a290(&o);
 
     if (g_detach_called != 0)   { std::printf("FAIL null detach\n"); return 1; }
     if (node.f4 != 123)         { std::printf("FAIL null f4\n"); return 1; }

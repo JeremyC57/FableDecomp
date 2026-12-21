@@ -5,7 +5,7 @@ struct CountedPtr { RefTarget* p; };
 
 static int g_released = 0;
 
-void __fastcall Dest_val(CountedPtr* self)
+void __fastcall Release_0040fbd0(CountedPtr* self)
 {
     RefTarget* obj = self->p;
     if (obj != 0) {
@@ -30,7 +30,7 @@ int main()
     CountedPtr cp;
     cp.p = &t;
 
-    Dest_val(&cp);
+    Release_0040fbd0(&cp);
     if (cp.p != 0) { std::printf("FAIL: ptr not cleared\n"); return 1; }
     if (g_released != 1) { std::printf("FAIL: release not called\n"); return 1; }
 
@@ -40,7 +40,7 @@ int main()
     t2.refcount = 2;
     CountedPtr cp2;
     cp2.p = &t2;
-    Dest_val(&cp2);
+    Release_0040fbd0(&cp2);
     if (cp2.p != 0) { std::printf("FAIL: ptr2 not cleared\n"); return 1; }
     if (g_released != 1) { std::printf("FAIL: release wrongly called\n"); return 1; }
     if (t2.refcount != 1) { std::printf("FAIL: refcount not dec\n"); return 1; }
@@ -48,7 +48,7 @@ int main()
     /* null path */
     CountedPtr cp3;
     cp3.p = 0;
-    Dest_val(&cp3);
+    Release_0040fbd0(&cp3);
     if (cp3.p != 0) { std::printf("FAIL: null path\n"); return 1; }
 
     std::printf("Dest_val_0040fbd0_TEST PASS\n");

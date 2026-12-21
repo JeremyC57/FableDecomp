@@ -14,7 +14,7 @@ static char g_sentinel[12];
 CRetailList_004b8050 g_List_013baefc = { g_sentinel };
 void CRetailList_004b8050::clear() { ++g_clearCalls; g_clearThis = this; }
 extern "C" void __cdecl free(void* p) { if (g_armed) { ++g_freeCalls; g_freed = p; } }
-void __fastcall RenderMeshPrimitiveBlocks()
+void __fastcall ClearGlobalList_01229e60()
 {
     g_List_013baefc.clear();
     if (g_List_013baefc._M_node != 0)
@@ -22,10 +22,10 @@ void __fastcall RenderMeshPrimitiveBlocks()
 }
 int main()
 {
-    g_armed = 1; RenderMeshPrimitiveBlocks(); g_armed = 0;
+    g_armed = 1; ClearGlobalList_01229e60(); g_armed = 0;
     bool ok = g_clearCalls == 1 && g_clearThis == &g_List_013baefc && g_freeCalls == 1 && g_freed == g_sentinel;
     g_List_013baefc._M_node = 0; g_freeCalls = 0;
-    g_armed = 1; RenderMeshPrimitiveBlocks(); g_armed = 0;
+    g_armed = 1; ClearGlobalList_01229e60(); g_armed = 0;
     ok = ok && g_clearCalls == 2 && g_freeCalls == 0;
     if (ok) { std::printf("AUTO_TINY_01229e60_TEST PASS\n"); return 0; }
     std::printf("FAIL\n");

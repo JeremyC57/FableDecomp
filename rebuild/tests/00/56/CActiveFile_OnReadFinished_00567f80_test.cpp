@@ -11,19 +11,19 @@ extern "C" void __cdecl free(void* p)
 {
     if (!g_free_hook) return; g_freed = p; }
 
-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self);
+void __fastcall dtor_00567f80(CActiveFile* self);
 
 int main()
 {
     g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
     int dummy = 0;
     CActiveFile a; a.m0 = &dummy;
-    CActiveFile_OnReadFinished(&a);
+    dtor_00567f80(&a);
     bool ok1 = (g_frame_called == 1) && (g_freed == &dummy);
 
     g_frame_called = 0; g_freed = (void*)0;
     CActiveFile b; b.m0 = (void*)0;
-    CActiveFile_OnReadFinished(&b);
+    dtor_00567f80(&b);
     bool ok2 = (g_frame_called == 1) && (g_freed == (void*)0);
 
     if (ok1 && ok2) printf("00567f80_TEST PASS\n");
