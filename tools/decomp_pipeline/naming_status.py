@@ -22,6 +22,8 @@ Status of an address (measured, not "done"):
   agree_unverified one spelling, not a PDB name, no stand-in marker          -> check later (often a cross-build signature difference)
   agree_descriptive one spelling, not a PDB name, listed in rebuild/oracles/descriptive_names.tsv (best-guess name, owner 2026-11-25)
                     or a PDB name whose placement on this copy is a best guess, listed in rebuild/oracles/placement_guesses.tsv
+  generated_linkonly one spelling, a generated link-only stand-in `<stem>_<addr>` listed in descriptive_names.tsv with basis
+                    `generated:link-only` (owner 2026-12-21 "Allow generated names": no name evidence anywhere) -> links, not named; counted apart
   agree_proc       one spelling, an anonymous-namespace static whose initializer both PDBs place (R10, einit_anchors `P` line) -> done, counted apart
   standin          one spelling with a stand-in marker (struct T, _<addr>, Native::, DAT_, ...) -> open
   split_fixable    2+ spellings, exactly one a PDB name                      -> open, the target spelling is known
@@ -726,6 +728,13 @@ def history(out):
 
 
 AGREED = ("agree_pdb", "agree_std", "agree_descriptive", "agree_proc")
+GEN_BASIS = "generated:link-only"   # owner 2026-12-21 (EXTRA_RULES "generated link-only stand-in names"): its own status, never agree_descriptive
+
+
+def generated_ok(sym, addr):
+    """a generated link-only name carries its own address as the `_<addr>` suffix of one identifier (the `<stem>_<addr>` form)"""
+    a = addr.lower().replace("0x", "").zfill(8)
+    return bool(re.search(r"_%s(?![0-9a-fA-F])" % a, sym, re.I))
 
 
 def _basis_table(*parts):
@@ -756,6 +765,7 @@ def write_names(out, rec, cat):
             elif st == "agree_std": b = "funclet" if r.get("kind") == "funclet" else "std"
             elif st == "agree_proc": b = "proc"
             elif st == "agree_descriptive": b = dsc.get(t) or ("placement:" + plc[t] if t in plc else "descriptive")
+            elif st == "generated_linkonly": b = GEN_BASIS
             else: b = "open"
             nm = ""
             if sym:
@@ -786,6 +796,7 @@ def main():
         for _l in open(_pg, encoding="utf-8").read().splitlines()[1:]:
             _f = _l.split("\t")
             if len(_f) > 1 and _f[0].strip(): descr.setdefault(_f[0].strip().lower().replace("0x", "").zfill(8), _f[1].strip())
+    genb = {k for k, v in _basis_table("rebuild", "oracles", "descriptive_names.tsv").items() if v.startswith(GEN_BASIS)}
     ent = landed_rows()
     cat = {r[0].lower(): r[1] for r in read_tsv(P("rebuild", "oracles", "auto-re-candidates.tsv"))[1:] if len(r) > 1}
     by = table_spellings(open(P("rebuild", "oracles", "reloc_bindings.tsv"), encoding="utf-8", errors="replace").read())
@@ -862,7 +873,9 @@ def main():
         if len(names) == 1:
             s = names[0]
             vb = vft_basis(s, t) if s not in pdb else None
-            if descr.get(t.lower().replace("0x", "").zfill(8)) == s and not STANDIN.search(s):
+            if t.lower().replace("0x", "").zfill(8) in genb and descr.get(t.lower().replace("0x", "").zfill(8)) == s and generated_ok(s, t) and s not in pdb:
+                st = "generated_linkonly"  # owner 2026-12-21: before the stand-in test (the form ends in _<addr>), apart from agree_descriptive
+            elif descr.get(t.lower().replace("0x", "").zfill(8)) == s and not STANDIN.search(s):
                 st = "agree_descriptive"   # registry first: a guessed PDB name must not count as proven (R-NF440-1)
             elif vb == "rtti_other":
                 st = "rtti_conflict"       # one vftable spelling, and retail RTTI at this address names another class
@@ -1118,7 +1131,7 @@ def main():
         if rn[:4] in ("??_G", "??_E") and any(x[:4] in ("??_G", "??_E") and x[4:] == rn[4:] for x in r2.get("names", ())): continue
         if r2["status"] in ("agree_pdb", "agree_std"):
             r2.update(status="rtti_conflict", tier="T3", fix="RTTI names " + rn[:80]); status[t2] = "rtti_conflict"
-        elif r2["status"] in ("agree_unverified", "agree_descriptive", "standin", "split_unknown"):
+        elif r2["status"] in ("agree_unverified", "agree_descriptive", "generated_linkonly", "standin", "split_unknown"):
             r2.update(status="rtti_identified", tier="T3", fix="emit " + rn[:80]); status[t2] = "rtti_identified"
     # RP-1 (PLAN2, coordinator via the advisor, 2026-11-30): an EH unwind funclet or __ehhandler thin row has no public symbol of its own
     # (0 `__ehhandler$` / `__unwindfunclet$` names in the three PDB sets); VC7.1 emits it in the parent's TU and the row only includes
@@ -1227,10 +1240,12 @@ def main():
                     split_pdb_multi="2+ PDB names at one address: ruling", split_unknown="2+ spellings, no PDB name: open, research")
         mean["agree_proc"] = ("one spelling, an anonymous-namespace static whose initializer both PDBs place by object and order (R10, "
                               "einit_anchors `P` line, `AGREE_PROC.tsv`): done, counted apart")
+        mean["generated_linkonly"] = ("one spelling, a generated link-only stand-in `<stem>_<addr>` (descriptive_names.tsv basis `generated:link-only`, "
+                                      "owner 2026-12-21): links, no name evidence; not named, not done, counted apart")
         mean["unmeasured"] = "landed row, no caller binding and no usable mangled Leaf line: not measured"
         mean["rtti_conflict"] = "one spelling, but the retail RTTI vftable placement names another symbol: open, identity"
         mean["rtti_identified"] = "the retail RTTI placement names it; the code does not define that name yet: identified, emission open"
-        for k in ["agree_pdb", "agree_std", "agree_proc", "agree_descriptive", "agree_unverified", "catalog_standin", "standin", "split_fixable", "split_pdb_multi", "split_unknown",
+        for k in ["agree_pdb", "agree_std", "agree_proc", "agree_descriptive", "generated_linkonly", "agree_unverified", "catalog_standin", "standin", "split_fixable", "split_pdb_multi", "split_unknown",
                   "rtti_conflict", "rtti_identified", "unmeasured"]:
             o.write("| %s | %d | %.2f%% | %s |\n" % (k, c[k], 100.0 * c[k] / max(total, 1), mean[k]))
         o.write("| **total** | **%d** | | done (agree_pdb + agree_std + agree_proc): **%d (%.2f%%)**; named incl. best-guess (+ agree_descriptive): **%d (%.2f%%)** |\n\n" % (total, done, 100.0 * done / max(total, 1), done + c["agree_descriptive"], 100.0 * (done + c["agree_descriptive"]) / max(total, 1)))
