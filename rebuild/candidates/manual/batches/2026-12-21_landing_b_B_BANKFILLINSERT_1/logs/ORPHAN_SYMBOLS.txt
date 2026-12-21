@@ -1,0 +1,9 @@
+??$__copy_backward@UElement@N009d3a20@@@N009d3a20@@YIPAUElement@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	009d1d40
+??$__uninitialized_copy@UElement@N009d3a20@@@N009d3a20@@YIPAUElement@0@PAU10@00ABU__false_type@0@@Z	009d23f0
+??$__uninitialized_fill_n@UElement@N009d3a20@@@N009d3a20@@YIPAUElement@0@PAU10@IABU10@@Z	009d2450
+??$fill@PAU?$pair@KVCSoundPair@@@std@@U12@@std@@YIXPAU?$pair@KVCSoundPair@@@0@0ABU10@@Z	009d1bb0
+??$fill@UElement@N009d3a20@@@N009d3a20@@YIXPAUElement@0@0ABU10@@Z	009d1bb0
+?CopyBackward_SElement12_009d1d40@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	009d1d40
+?UninitFillN_009d2450@@YIPAUSElement@@PAU1@KABU1@@Z	009d2450
+?_M_fill_insert@?$vector@UElement@N009d3a20@@@N009d3a20@@QAEXPAUElement@2@IABU32@@Z	009d3a20
+?_M_insert_overflow@?$vector@UElement@N009d3a20@@@N009d3a20@@QAEXPAUElement@2@ABU32@ABU__false_type@2@I_N@Z	009d3580

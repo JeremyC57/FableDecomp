@@ -17630,15 +17630,15 @@ address	symbol	status	leaf_given
 009d0ef0	?FindEmptyBlockOffset@CBankFile_Retail@@QAEKK@Z	RELOCATION_MATCH	FindEmptyBlockOffset
 009d0fc0	?GetAllocatedBlockSize@CBankFile_Retail@@QAEKK@Z	RELOCATION_MATCH	GetAllocatedBlockSize
 009d1260	?InternalResizeEntryData@CBankFile@@QAEXKK@Z	RELOCATION_MATCH	InternalResizeEntryData
-009d1bb0	??$fill@PAU?$pair@KVCSoundPair@@@std@@U12@@std@@YIXPAU?$pair@KVCSoundPair@@@0@0ABU10@@Z	MATCH	fill
-009d1d40	?CopyBackward_SElement12_009d1d40@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	MATCH	CopyBackward_SElement12_009d1d40
+009d1bb0	??$fill@PAVCRuntimeData@CBankFile@@V12@@std@@YIXPAVCRuntimeData@CBankFile@@0ABV12@@Z	MATCH	??$fill@PAVCRuntimeData@CBankFile@@V12@@std@@YIXPAVCRuntimeData@CBankFile@@0ABV12@@Z
+009d1d40	??$__copy_backward@PAVCRuntimeData@CBankFile@@PAV12@H@std@@YIPAVCRuntimeData@CBankFile@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	MATCH	??$__copy_backward@PAVCRuntimeData@CBankFile@@PAV12@H@std@@YIPAVCRuntimeData@CBankFile@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
 009d1e70	??0CBankFileException@@QAE@VCCharString@@W4EBankFileExceptionType@0@@Z	RELOCATION_MATCH	??0CBankFileException@@QAE@VCCharString@@W4EBankFileExceptionType@0@@Z
 009d1f90	??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$vector@KV?$allocator@K@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$vector@KV?$allocator@K@std@@@std@@@std@@@2@@std@@QAEAAU01@XZ	MATCH	??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$vector@KV?$allocator@K@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$vector@KV?$allocator@K@std@@@std@@@std@@@2@@std@@QAEAAU01@XZ
 009d2160	?Allocate@?$CSmallVector@VCCharString@@$07@@IAEXK@Z	RELOCATION_MATCH	?Allocate@?$CSmallVector@VCCharString@@$07@@IAEXK@Z
 009d21d0	?Copy@?$CSmallVector@VCCharString@@$07@@IAEXABV1@@Z	RELOCATION_MATCH	?Copy@?$CSmallVector@VCCharString@@$07@@IAEXABV1@@Z
 009d23a0	??F?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$vector@KV?$allocator@K@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$vector@KV?$allocator@K@std@@@std@@@std@@@2@@std@@QAEAAU01@XZ	MATCH	??F?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$vector@KV?$allocator@K@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$vector@KV?$allocator@K@std@@@std@@@std@@@2@@std@@QAEAAU01@XZ
 009d23f0	??$__uninitialized_copy@PAVCRuntimeData@CBankFile@@PAV12@@std@@YIPAVCRuntimeData@CBankFile@@PAV12@00ABU__false_type@0@@Z	MATCH	??$__uninitialized_copy@PAVCRuntimeData@CBankFile@@
-009d2450	?UninitFillN_009d2450@@YIPAUSElement@@PAU1@KABU1@@Z	MATCH	UninitFillN_009d2450
+009d2450	??$uninitialized_fill_n@PAVCRuntimeData@CBankFile@@IV12@@std@@YIPAVCRuntimeData@CBankFile@@PAV12@IABV12@@Z	MATCH	??$uninitialized_fill_n@PAVCRuntimeData@CBankFile@@IV12@@std@@YIPAVCRuntimeData@CBankFile@@PAV12@IABV12@@Z
 009d2660	?resize@?$CSmallVector@VCCharString@@$07@@QAEXJABVCCharString@@@Z	RELOCATION_MATCH	?resize@
 009d2840	??0_Rb_tree_base_node0x20_009d2840@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0_Rb_tree_base_node0x20_009d2840@std@@
 009d2a40	??0?$vector@EV?$allocator@E@std@@@std@@QAE@IABEABV?$allocator@E@1@@Z	RELOCATION_MATCH	??0?$vector@E
@@ -17656,7 +17656,7 @@ address	symbol	status	leaf_given
 009d34e0	?insert_equal@CCharStringMultimap_009d34e0@@QAE?AUiterator@1@ABU?$pair@$$CBVCCharString@@J@std@@@Z	RELOCATION_MATCH	insert_equal
 009d3750	?_Adjust_heap@FableHeap_009d3750@@YIXPAKJJKUCompareDataOffset@1@@Z	RELOCATION_MATCH	_Adjust_heap
 009d38d0	??1CRetailTree_erase00579435@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase00579435@
-009d3a20	?_M_fill_insert@?$vector@UElement@N009d3a20@@@N009d3a20@@QAEXPAUElement@2@IABU32@@Z	RELOCATION_MATCH	_M_fill_insert
+009d3a20	?_M_fill_insert@?$vector@VCRuntimeData@CBankFile@@V?$allocator@VCRuntimeData@CBankFile@@@std@@@std@@IAEXPAVCRuntimeData@CBankFile@@IABV34@@Z	RELOCATION_MATCH	?_M_fill_insert@?$vector@VCRuntimeData@CBankFile@@V?$allocator@VCRuntimeData@CBankFile@@@std@@@std@@IAEXPAVCRuntimeData@CBankFile@@IABV34@@Z
 009d3b70	?OnDie@CTCInventoryItem@@QAEXXZ	RELOCATION_MATCH	OnDie
 009d3b90	?__insertion_sort@@YIXPAK0UCompareDataOffset@@@Z	RELOCATION_MATCH	__insertion_sort
 009d3cf0	??$__make_heap@PAKVCompareDataOffset@CBankFile@@KH@std@@YIXPAK0VCompareDataOffset@CBankFile@@0PAH@Z	RELOCATION_MATCH	??$__make_heap@

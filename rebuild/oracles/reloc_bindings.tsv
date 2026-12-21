@@ -7125,11 +7125,6 @@ _s_BlockCornerOffsets	01385818	0063aee0
 ?GetLength@CWideString@@QBEJXZ	0099b220	009979e0
 ?SetAsSubString@CWideString@@QAEXPBGJ@Z	0099b770	009979e0
 ?GetAsCharArray@CWideString@@QBEPBGXZ	0099af10	009979e0
-??$__copy_backward@UElement@N009d3a20@@@N009d3a20@@YIPAUElement@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	009d1d40	009d3a20
-??$fill@UElement@N009d3a20@@@N009d3a20@@YIXPAUElement@0@0ABU10@@Z	009d1bb0	009d3a20
-??$__uninitialized_copy@UElement@N009d3a20@@@N009d3a20@@YIPAUElement@0@PAU10@00ABU__false_type@0@@Z	009d23f0	009d3a20
-??$__uninitialized_fill_n@UElement@N009d3a20@@@N009d3a20@@YIPAUElement@0@PAU10@IABU10@@Z	009d2450	009d3a20
-?_M_insert_overflow@?$vector@UElement@N009d3a20@@@N009d3a20@@QAEXPAUElement@2@ABU32@ABU__false_type@2@I_N@Z	009d3580	009d3a20
 ??0CCharString@N009efa50@@QAE@ABU01@@Z	0099ec30	009efa50
 ??_7Element@N009efa50@@6B@	0129c3e4	009efa50
 ?__uninitialized_copy@N009efa50@@YIPAUElement@1@PAU21@00ABU__false_type@1@@Z	009ee0a0	009efa50
@@ -46330,3 +46325,7 @@ __real@40c90fdb	0128f608	00b4ac10
 ?_M_destroy_nodes@?$_Deque_base@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXPAPAVCBezierCurve@@0@Z	00913690	00913cc0
 ??$__make_heap@PAU?$pair@JW4EHeroAbility@@@std@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@U12@H@std@@YIXPAU?$pair@JW4EHeroAbility@@@0@0V?$CKeyPairCompareLess@JW4EHeroAbility@@@@0PAH@Z	005f8db7	005f93c1
 ??$__make_heap@PAU?$pair@JJ@std@@V?$CKeyPairCompareLess@JJ@@U12@H@std@@YIXPAU?$pair@JJ@0@0V?$CKeyPairCompareLess@JJ@@0PAH@Z	005f8e12	005f93e6
+??$fill@PAVCRuntimeData@CBankFile@@V12@@std@@YIXPAVCRuntimeData@CBankFile@@0ABV12@@Z	009d1bb0	009d1bb0
+??$__copy_backward@PAVCRuntimeData@CBankFile@@PAV12@H@std@@YIPAVCRuntimeData@CBankFile@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	009d1d40	009d1d40
+??$uninitialized_fill_n@PAVCRuntimeData@CBankFile@@IV12@@std@@YIPAVCRuntimeData@CBankFile@@PAV12@IABV12@@Z	009d2450	009d2450
+?_M_insert_overflow@?$vector@VCRuntimeData@CBankFile@@V?$allocator@VCRuntimeData@CBankFile@@@std@@@std@@IAEXPAVCRuntimeData@CBankFile@@ABV34@ABU__false_type@2@I_N@Z	009d3580	009d3a20

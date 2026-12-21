@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	009d1bb0	split_fixable	->	agree_descriptive	1	??$fill@PAVCRuntimeData@CBankFile@@V12@@std@@YIXPAVCRuntimeData@CBankFile@@0ABV12@@Z
+MOVE	009d1d40	split_unknown	->	agree_descriptive	1	??$__copy_backward@PAVCRuntimeData@CBankFile@@PAV12@H@std@@YIPAVCRuntimeData@CBankFile@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	009d23f0	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAVCRuntimeData@CBankFile@@PAV12@@std@@YIPAVCRuntimeData@CBankFile@@PAV12@00ABU__false_type@0@@Z
+MOVE	009d2450	split_unknown	->	agree_descriptive	1	??$uninitialized_fill_n@PAVCRuntimeData@CBankFile@@IV12@@std@@YIPAVCRuntimeData@CBankFile@@PAV12@IABV12@@Z
+MOVE	009d3580	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@VCRuntimeData@CBankFile@@V?$allocator@VCRuntimeData@CBankFile@@@std@@@std@@IAEXPAVCRuntimeData@CBankFile@@ABV34@ABU__false_type@2@I_N@Z
+MOVE	009d3a20	split_unknown	->	agree_descriptive	1	?_M_fill_insert@?$vector@VCRuntimeData@CBankFile@@V?$allocator@VCRuntimeData@CBankFile@@@std@@@std@@IAEXPAVCRuntimeData@CBankFile@@IABV34@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
