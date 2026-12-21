@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	00550b80	generated_linkonly	->	agree_pdb	1	?GetMeshIndex@CMesh@NUISystem@@UAEKXZ
+MOVE	00550b90	standin	->	agree_pdb	1	?SetMeshIndex@CMesh@NUISystem@@UAEXK@Z
+MOVE	00550ba0	standin	->	agree_pdb	1	?SetHeight@CMesh@NUISystem@@UAEXK@Z
+MOVE	00550bb0	standin	->	agree_pdb	1	?SetWidth@CMesh@NUISystem@@UAEXK@Z
+MOVE	00550bc0	standin	->	agree_pdb	1	?SetAnimationIndex@CMesh@NUISystem@@UAEXK@Z
+MOVE	00550bd0	standin	->	agree_pdb	1	?SetMeshType@CMesh@NUISystem@@UAEXW4EEngineGraphicType@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,4 @@
+00550ba0.obj : error LNK2005: "public: void __thiscall T::Set(int)" (?Set@T@@QAEXH@Z) already defined in 00550b90.obj
+00550bb0.obj : error LNK2005: "public: void __thiscall T::Set(int)" (?Set@T@@QAEXH@Z) already defined in 00550b90.obj
+00550bc0.obj : error LNK2005: "public: void __thiscall T::Set(int)" (?Set@T@@QAEXH@Z) already defined in 00550b90.obj
+00550bd0.obj : error LNK2005: "public: void __thiscall T::Set(int)" (?Set@T@@QAEXH@Z) already defined in 00550b90.obj

@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00550b80   MATCH            PASS   GetMeshIndex
+00550b90   MATCH            PASS   SetMeshIndex
+00550ba0   MATCH            PASS   SetHeight
+00550bb0   MATCH            PASS   SetWidth
+00550bc0   MATCH            PASS   SetAnimationIndex
+00550bd0   MATCH            PASS   SetMeshType
+
+WINS: 6
+  00550b80 MATCH _gapscan::?GetMeshIndex@CMesh@NUISystem@@UAEKXZ
+  00550b90 MATCH _gapscan::?SetMeshIndex@CMesh@NUISystem@@UAEXK@Z
+  00550ba0 MATCH _gapscan::?SetHeight@CMesh@NUISystem@@UAEXK@Z
+  00550bb0 MATCH _gapscan::?SetWidth@CMesh@NUISystem@@UAEXK@Z
+  00550bc0 MATCH _gapscan::?SetAnimationIndex@CMesh@NUISystem@@UAEXK@Z
+  00550bd0 MATCH _gapscan::?SetMeshType@CMesh@NUISystem@@UAEXW4EEngineGraphicType@@@Z

@@ -1,0 +1,6 @@
+?GetMeshIndex@CMesh@NUISystem@@UAEKXZ
+?SetAnimationIndex@CMesh@NUISystem@@UAEXK@Z
+?SetHeight@CMesh@NUISystem@@UAEXK@Z
+?SetMeshIndex@CMesh@NUISystem@@UAEXK@Z
+?SetMeshType@CMesh@NUISystem@@UAEXW4EEngineGraphicType@@@Z
+?SetWidth@CMesh@NUISystem@@UAEXK@Z

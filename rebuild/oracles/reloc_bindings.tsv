@@ -46437,7 +46437,6 @@ _OffsetPointer_006d9e70	006d9e70	006d9e70
 ?GetIntMember_0050bd80@T@@QAEHXZ	0050bd80	0050bd80
 ?DestroyCountedPairValue_00513ff0@@YIXPAUPair@@@Z	00513ff0	00513ff0
 ?DestroyCountedPairValue_005175e0@@YIXPAUPair@@@Z	005175e0	005175e0
-?NUISystem_CMesh_GetIntMember_00550b80@T@@QAEHXZ	00550b80	00550b80
 ?DestroyCountedPairValue_005531c0@@YIXPAUPair@@@Z	005531c0	005531c0
 ?DestroyCountedPairValue_00553570@@YIXPAUPair@@@Z	00553570	00553570
 ?DestroyCountedPairValue_00565d90@@YIXPAUPair@@@Z	00565d90	00565d90
@@ -46595,3 +46594,9 @@ _OffsetPointer_006d9e70	006d9e70	006d9e70
 ??0?$_List_base@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCList@NUISystem@@@1@@Z	0053c9a1	0053c9a1
 ?Release@?$CDefPointer@$$CBVCUILocaleGraphicsDef@NUISystem@@@@QAEXXZ	00415830	00415830
 ?IsClickable@CDraggable@NUISystem@@UBE_NXZ	0055a370	0055a370
+?GetMeshIndex@CMesh@NUISystem@@UAEKXZ	00550b80	00550b80
+?SetMeshIndex@CMesh@NUISystem@@UAEXK@Z	00550b90	00550b90
+?SetHeight@CMesh@NUISystem@@UAEXK@Z	00550ba0	00550ba0
+?SetWidth@CMesh@NUISystem@@UAEXK@Z	00550bb0	00550bb0
+?SetAnimationIndex@CMesh@NUISystem@@UAEXK@Z	00550bc0	00550bc0
+?SetMeshType@CMesh@NUISystem@@UAEXW4EEngineGraphicType@@@Z	00550bd0	00550bd0
