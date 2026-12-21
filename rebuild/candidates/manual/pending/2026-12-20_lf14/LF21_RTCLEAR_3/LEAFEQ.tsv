@@ -1,0 +1,2 @@
+address	head_leaf	new_leaf	map_old	map_new
+008ac500	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	?clear@?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAEXXZ	?Detach@CTCCarryable@@QAEXI@Z	?_M_erase@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@AAEXPAU?$_Rb_tree_node@K@2@@Z
