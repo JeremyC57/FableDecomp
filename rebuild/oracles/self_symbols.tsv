@@ -24731,7 +24731,7 @@ address	symbol	status	leaf_given
 00d26a50	?JackTaunts@CQ_DragonBossFightScript@NScript@@QAEXXZ	RELOCATION_MATCH	JackTaunts
 00d26cc0	?SpawnMinions@CQ_DragonBossFightScript@NScript@@QAEXXZ	RELOCATION_MATCH	SpawnMinions
 00d26e60	?SpawnSummoners@CQ_DragonBossFightScript@NScript@@QAEXXZ	RELOCATION_MATCH	SpawnSummoners
-00d27c00	?EndMission@CV_ChapelOfEvilScript@@QAEXXZ	RELOCATION_MATCH	?EndMission@CV_ChapelOfEvilScript@@
+00d27c00	?CheckGuildEntering@CQ_EndGameScript@NScript@@QAEXXZ	RELOCATION_MATCH	?CheckGuildEntering@CQ_EndGameScript@NScript@@QAEXXZ
 00d29680	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_EndGameScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	RELOCATION_MATCH	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_EndGameScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
 00d29800	??_G?$CActiveEntityScript@VCQ_EndGameScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CActiveEntityScript@VCQ_EndGameScript@NScript@@@@UAEPAXI@Z
 00d2a820	??0CQ_EndGameFocalSitesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	??0CQ_EndGameFocalSitesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
@@ -24926,7 +24926,7 @@ address	symbol	status	leaf_given
 00dde230	?WardenKeyMiniGame@CQ_PrisonWardenGameScript@NScript@@QAEXXZ	RELOCATION_MATCH	WardenKeyMiniGame
 00de1280	?GossipSetup@CQ_RansomVictimScript@NScript@@QAEXXZ	RELOCATION_MATCH	GossipSetup
 00de14a0	?WatchForTermination@CQ_RansomVictimScript@NScript@@QAEXXZ	RELOCATION_MATCH	WatchForTermination
-00de1770	?EndMission@CV_ChapelOfEvilScript@@QAEXXZ	RELOCATION_MATCH	EndMission
+00de1770	?WatchForNewRegion@CQ_RansomVictimScript@NScript@@QAEXXZ	RELOCATION_MATCH	?WatchForNewRegion@CQ_RansomVictimScript@NScript@@QAEXXZ
 00de1990	?OnPredicateFail@CVictimsFather@CQ_RansomVictimScript@NScript@@EAEXXZ	RELOCATION_MATCH	?OnPredicateFail@CVictimsFather@CQ_RansomVictimScript@NScript@@EAEXXZ
 00de1b00	?OnPredicateFail@CVictim@CQ_RansomVictimScript@NScript@@EAEXXZ	RELOCATION_MATCH	?OnPredicateFail@CVictim@CQ_RansomVictimScript@NScript@@EAEXXZ
 00de3f90	?MakeNPCComment@CQ_RansomVictimScript@NScript@@QAE_NABVCCharString@@ABVCScriptThing@@W4ENPCComment@@@Z	RELOCATION_MATCH	?MakeNPCComment@CQ_RansomVictimScript@NScript@@QAE_NABVCCharString@@ABVCScriptThing@@W4ENPCComment@@@Z

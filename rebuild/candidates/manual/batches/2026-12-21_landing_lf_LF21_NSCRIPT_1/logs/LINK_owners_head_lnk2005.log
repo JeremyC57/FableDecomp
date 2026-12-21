@@ -1,0 +1,1 @@
+00de1770.obj : error LNK2005: "public: void __thiscall CV_ChapelOfEvilScript::EndMission(void)" (?EndMission@CV_ChapelOfEvilScript@@QAEXXZ) already defined in 00d27c00.obj

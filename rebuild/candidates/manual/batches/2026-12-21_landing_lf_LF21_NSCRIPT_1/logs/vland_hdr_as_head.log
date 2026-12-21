@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00d27c00   WARN STANDIN_LEAF ?CheckGuildEntering@CQ_EndGameScript@NScript@@QAEXXZ (catalog CV_ChapelOfEvilScript::EndMission; names another function)
+00d27c00   RELOCATION_MATCH PASS   EndMission
+00de1770   WARN STANDIN_LEAF ?WatchForNewRegion@CQ_RansomVictimScript@NScript@@QAEXXZ (catalog CV_ChapelOfEvilScript::EndMission; names another function)
+00de1770   RELOCATION_MATCH PASS   EndMission
+
+WINS: 2
+  00d27c00 RELOCATION_MATCH CV_ChapelOfEvilScript::?CheckGuildEntering@CQ_EndGameScript@NScript@@QAEXXZ
+  00de1770 RELOCATION_MATCH CV_ChapelOfEvilScript::?WatchForNewRegion@CQ_RansomVictimScript@NScript@@QAEXXZ

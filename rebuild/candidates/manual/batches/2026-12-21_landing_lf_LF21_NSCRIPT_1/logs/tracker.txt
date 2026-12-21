@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00d27c00	split_fixable	->	agree_pdb	1	?CheckGuildEntering@CQ_EndGameScript@NScript@@QAEXXZ
+MOVE	00de1770	split_fixable	->	agree_pdb	1	?WatchForNewRegion@CQ_RansomVictimScript@NScript@@QAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,2 @@
+?CheckGuildEntering@CQ_EndGameScript@NScript@@QAEXXZ
+?WatchForNewRegion@CQ_RansomVictimScript@NScript@@QAEXXZ

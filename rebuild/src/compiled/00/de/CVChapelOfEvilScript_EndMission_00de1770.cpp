@@ -1,53 +1,35 @@
-// CV_ChapelOfEvilScript::EndMission() [propagated label; the body is a Knothole Glade house step] -- script thread:
-// wait for the go flag (+0x4b), then on every region-loaded message flag it (+0x52) and, while KnotholeGlade is
-// loaded, make the ChiefsHut house scripted and override its automatic locking
-// Leaf: EndMission
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00DE1770, 363 bytes (padded to 368).
-// Callees: CCharString() @ 0x0099E4B0, CCharString(const char*, long) @ 0x0099EBF0 / ~ @ 0x0099EAE0,
-//          CScriptBase::IsActiveThreadTerminating @ 0x00CB7940, ~CScriptThing @ 0x004AA840; CGameScriptInterface
-//          slots 7 NewScriptFrame (+0x1c), 12 IsRegionLoaded (+0x30), 22 MsgOnRegionLoaded (+0x58), 72
-//          GetThingWithScriptName (+0x120), 431 OverrideAutomaticHouseLocking (+0x6bc), 433 SetBuyableHouseAsScripted
-//          (+0x6c4).
-// Layout: interface at +0x40; script bools +0x4b (go) and +0x52 (region seen), names unknown (propagated label).
-class CCharString { public:                                     // 4 bytes: the shared string block pointer
-    void* PStringData;
-    CCharString();                                       // 0x0099E4B0
-    CCharString(const char* text, long length = -1);     // 0x0099EBF0
-    ~CCharString();                                      // 0x0099EAE0
-};
-void operator delete(void* p);                           // 0x00BFE9BC (MSVCR71)
-
+// NScript::CQ_RansomVictimScript::WatchForNewRegion() -- quest thread: wait until the victim is rescued, then on every region-loaded message
+//   mark EnteredNewRegion and, in Knothole Glade, make the chief's hut a scripted buyable house with automatic locking overridden
+// Leaf: ?WatchForNewRegion@CQ_RansomVictimScript@NScript@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00DE1770, plain `ret`.
+// Callees: CScriptBase::IsActiveThreadTerminating, CCharString() 0x0099E4B0 / (const char*, long) 0x0099EBF0 / ~ 0x0099EAE0, ~CScriptThing;
+//   through Game (+0x40) NewScriptFrame, MsgOnRegionLoaded, IsRegionLoaded, GetThingWithScriptName, SetBuyableHouseAsScripted,
+//   OverrideAutomaticHouseLocking. Strings: "KnotholeGlade", "ChiefsHut".
+// Identity (LF21; was ?EndMission@CV_ChapelOfEvilScript@@QAEXXZ, a made-up name shared with 0x00D27C00): Ego_r.pdb + FableWin.pdb
+//   ?WatchForNewRegion@CQ_RansomVictimScript@NScript@@QAEXXZ. The landed CQ_RansomVictimScript::Main 0x00DE0850 spawns this thread (the
+//   function address at 0x00DE0D2D) and binds this exact spelling here (curbind, current sha); engine/CQ_RansomVictimScript.h already
+//   declares WatchForNewRegion at 0x00DE1770; the flags it reads and writes are retail +0x4B / +0x52, the Ego_r.pdb members RescuedVictim
+//   and EnteredNewRegion. Symbol map: the same name (CAND, cdxr).
+// Shape: a script wait loop, then the region-message loop. Class model: the shared engine/CQ_RansomVictimScript.h
+//   (FABLE_RETAIL_CQ_RANSOMVICTIMSCRIPT_METHODS) over engine/CLevelScriptBase.h.
+#include "fable_compiler.h"
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CQ_RANSOMVICTIMSCRIPT_METHODS
+#include "fable_string.h"
 #include "engine/CCountedPointer.h"
-
-
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
-#define FABLE_RETAIL_NSCRIPT
+#include "engine/C3DVector.h"
 #include "engine/CScriptThing.h"
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
+#include "engine/CQ_SunnyvaleMasterData.h"
+#include "engine/CQ_RansomVictimScript.h"
 #include "engine/CGameScriptInterface.h"
-// CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
-#include "engine/CScriptBase.h"
 
-struct CQuestScriptBase : CScriptBase {                  // retail 0x48 bytes
-    CGameScriptInterface* GSI;                           // +0x40
-    void*                 Owner;                         // +0x44
-};
-struct CV_ChapelOfEvilScript : CQuestScriptBase {
-    unsigned char _pad48[0x4b - 0x48];
-    bool          Go;                                    // +0x4b
-    unsigned char _pad4c[0x52 - 0x4c];
-    bool          RegionSeen;                            // +0x52
-    void EndMission();
-};
-
-void CV_ChapelOfEvilScript::EndMission()
+void NScript::CQ_RansomVictimScript::WatchForNewRegion()
 {
-    while (!Go) {
-        GSI->NewScriptFrame();
+    while (!RescuedVictim) {
+        Game->NewScriptFrame();
         if (IsActiveThreadTerminating())
             return;
     }
@@ -55,17 +37,17 @@ void CV_ChapelOfEvilScript::EndMission()
         return;
     CCharString region;
     while (!IsActiveThreadTerminating()) {
-        if (GSI->MsgOnRegionLoaded(region)) {
+        if (Game->MsgOnRegionLoaded(region)) {
             if (IsActiveThreadTerminating())
                 return;
-            RegionSeen = true;
-            if (GSI->IsRegionLoaded("KnotholeGlade")) {
+            EnteredNewRegion = true;
+            if (Game->IsRegionLoaded("KnotholeGlade")) {
                 if (IsActiveThreadTerminating())
                     return;
-                GSI->SetBuyableHouseAsScripted(GSI->GetThingWithScriptName("ChiefsHut"), true);
-                GSI->OverrideAutomaticHouseLocking(GSI->GetThingWithScriptName("ChiefsHut"), true);
+                Game->SetBuyableHouseAsScripted(Game->GetThingWithScriptName("ChiefsHut"), true);
+                Game->OverrideAutomaticHouseLocking(Game->GetThingWithScriptName("ChiefsHut"), true);
             }
         }
-        GSI->NewScriptFrame();
+        Game->NewScriptFrame();
     }
 }
