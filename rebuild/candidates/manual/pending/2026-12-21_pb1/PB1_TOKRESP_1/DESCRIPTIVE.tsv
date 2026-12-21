@@ -1,0 +1,5 @@
+action	address	symbol	basis	note
+add	0044b770	?clear@CModeList@@QAEXXZ	one-source:caller-binding	the landed caller 0x006345C0 binds this address under this spelling (census); no PDB set or symbol map names it; token rename of the self (PB1_TOKRESP_1); was the shared stand-in ?Clear@List@@QAEXXZ
+add	0057f5e1	?clear_0057f5e1@CThingList@@QAEXXZ	one-source:caller-binding	the landed caller 0x0057AE53 binds this address under this spelling (census); no PDB set or symbol map names it; token rename of the self (PB1_TOKRESP_1); was the shared stand-in ?Clear@List@@QAEXXZ
+add	00bcdad0	??1CTrailArray@@QAE@XZ	one-source:caller-binding	the landed caller 0x00BCDE40 binds this address under this spelling (census); no PDB set or symbol map names it; token rename of the self (PB1_TOKRESP_1); was the shared stand-in ??1CRetailVector_SBufferEntry12@@QAE@XZ
+add	00c1beb0	?SetSteeringWorld@@YIXPAX@Z	one-source:caller-binding	the landed caller 0x00C094A0 binds this address under this spelling (census); no PDB set or symbol map names it; token rename of the self (PB1_TOKRESP_1); was the shared stand-in ?SetCurrentThingManager@@YIXPAX@Z

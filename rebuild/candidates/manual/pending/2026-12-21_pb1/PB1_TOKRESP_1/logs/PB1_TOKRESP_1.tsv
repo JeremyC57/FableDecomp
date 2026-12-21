@@ -1,0 +1,7 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0044b770	PB1	respell	X_self	self_other	?clear@CModeList@@QAEXXZ	0044b770	
+004e78d4	PB1	respell	X_self	self_other	??0CSkeletalMorphs@@QAE@XZ	004e78d4	
+004e793c	PB1	respell	X_self	self_other	??0CParticleMorphs@@QAE@XZ	004e793c	
+0057f5e1	PB1	respell	X_self	self_other	?clear_0057f5e1@CThingList@@QAEXXZ	0057f5e1	
+00bcdad0	PB1	respell	X_self	self_other	??1CTrailArray@@QAE@XZ	00bcdad0	
+00c1beb0	PB1	respell	X_self	self_other	?SetSteeringWorld@@YIXPAX@Z	00c1beb0	

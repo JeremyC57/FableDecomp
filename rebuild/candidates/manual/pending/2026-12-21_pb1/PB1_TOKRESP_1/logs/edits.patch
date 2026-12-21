@@ -1,0 +1,171 @@
+diff --git a/rebuild/src/compiled/00/44/CGuiControlTreePane_SortTreeRecursively_0044b770.cpp b/rebuild/src/compiled/00/44/CGuiControlTreePane_SortTreeRecursively_0044b770.cpp
+index c7936dabb7..e6e9520f2e 100644
+--- a/rebuild/src/compiled/00/44/CGuiControlTreePane_SortTreeRecursively_0044b770.cpp
++++ b/rebuild/src/compiled/00/44/CGuiControlTreePane_SortTreeRecursively_0044b770.cpp
+@@ -1,11 +1,14 @@
+ // Circular doubly-linked list clear (mislabelled `SortTreeRecursively` in the manifest).
+-// Leaf: ?Clear@List@@QAEXXZ
++// Leaf: ?clear@CModeList@@QAEXXZ
++// Name fix (PB1, kit PB1_TOKRESP_1): self respelt by token rename from the shared stand-in ?Clear@List@@QAEXXZ to
++//   ?clear@CModeList@@QAEXXZ, the spelling the landed caller 0x006345C0 already binds here (descriptive, one source: caller binding; no PDB,
++//   map or header name). Rename-only: the object is bit-identical apart from the symbol name.
+ // __fastcall this=ecx. this+0 = sentinel node; node[0]=next, node[4]=prev.
+ // The head re-reads are faithful: the free helper may alias, so the loop test reloads it.
+ struct Node { Node* next; Node* prev; };
+-struct List { Node* head; void Clear(); };
++struct CModeList { Node* head; void clear(); };
+ extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-void List::Clear() {
++void CModeList::clear() {
+     Node* n = this->head->next;
+     while (n != this->head) {
+         Node* cur = n;
+diff --git a/rebuild/src/compiled/00/4e/CNavigationLayer_CNavigationLayer_004e78d4.cpp b/rebuild/src/compiled/00/4e/CNavigationLayer_CNavigationLayer_004e78d4.cpp
+index abe896e04b..4454bcf6c4 100644
+--- a/rebuild/src/compiled/00/4e/CNavigationLayer_CNavigationLayer_004e78d4.cpp
++++ b/rebuild/src/compiled/00/4e/CNavigationLayer_CNavigationLayer_004e78d4.cpp
+@@ -1,4 +1,8 @@
+-// CNavigationLayer::CNavigationLayer() -- zeroes three pointer members and the flag byte at +0xd
++// CSkeletalMorphs::CSkeletalMorphs() -- zeroes three pointer members and the flag byte at +0xd
++// Leaf: ??0CSkeletalMorphs@@QAE@XZ
++// Name fix (PB1, kit PB1_TOKRESP_1): self respelt by token rename from ??0CNavigationLayer@@QAE@XZ to the PDB spelling
++//   ??0CSkeletalMorphs@@QAE@XZ that the landed caller 0x004E788A already binds (the binder only references it; no copy). Rename-only: the
++//   object is bit-identical apart from the symbol name.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E78D4, oracle length 16 bytes.
+ // Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); the batch README records the lane verdict.
+@@ -7,16 +11,16 @@
+ // Tiny-body shape `CtorZeroThreeAndByte`: a default constructor over three dword members and one
+ // byte flag (the dword members are initialised in declaration order from a zeroed ecx; `this` is
+ // returned). The class comes from the manifest label; member names are descriptive.
+-struct CNavigationLayer {
++struct CSkeletalMorphs {
+     void* m_pFirst;                        // +0
+     void* m_pSecond;                       // +4
+     void* m_pThird;                        // +8
+     unsigned char _pad[0x1];
+     unsigned char m_flag;                  // +0xd
+-    CNavigationLayer();
++    CSkeletalMorphs();
+ };
+ 
+-CNavigationLayer::CNavigationLayer()
++CSkeletalMorphs::CSkeletalMorphs()
+     : m_pFirst(0), m_pSecond(0), m_pThird(0), m_flag(0)
+ {
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/4e/CNavigationLayer_CNavigationLayer_004e793c.cpp b/rebuild/src/compiled/00/4e/CNavigationLayer_CNavigationLayer_004e793c.cpp
+index d304eabbda..887d6642ef 100644
+--- a/rebuild/src/compiled/00/4e/CNavigationLayer_CNavigationLayer_004e793c.cpp
++++ b/rebuild/src/compiled/00/4e/CNavigationLayer_CNavigationLayer_004e793c.cpp
+@@ -1,4 +1,8 @@
+-// CNavigationLayer::CNavigationLayer() -- zeroes three pointer members and the flag byte at +0xd
++// CParticleMorphs::CParticleMorphs() -- zeroes three pointer members and the flag byte at +0xd
++// Leaf: ??0CParticleMorphs@@QAE@XZ
++// Name fix (PB1, kit PB1_TOKRESP_1): self respelt by token rename from ??0CNavigationLayer@@QAE@XZ to the PDB spelling
++//   ??0CParticleMorphs@@QAE@XZ that the landed caller 0x004E78F2 already binds (the binder only references it; no copy). Rename-only: the
++//   object is bit-identical apart from the symbol name.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E793C, oracle length 16 bytes.
+ // Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); the batch README records the lane verdict.
+@@ -7,16 +11,16 @@
+ // Tiny-body shape `CtorZeroThreeAndByte`: a default constructor over three dword members and one
+ // byte flag (the dword members are initialised in declaration order from a zeroed ecx; `this` is
+ // returned). The class comes from the manifest label; member names are descriptive.
+-struct CNavigationLayer {
++struct CParticleMorphs {
+     void* m_pFirst;                        // +0
+     void* m_pSecond;                       // +4
+     void* m_pThird;                        // +8
+     unsigned char _pad[0x1];
+     unsigned char m_flag;                  // +0xd
+-    CNavigationLayer();
++    CParticleMorphs();
+ };
+ 
+-CNavigationLayer::CNavigationLayer()
++CParticleMorphs::CParticleMorphs()
+     : m_pFirst(0), m_pSecond(0), m_pThird(0), m_flag(0)
+ {
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/57/CGuiControlTreePane_SortTreeRecursively_0057f5e1.cpp b/rebuild/src/compiled/00/57/CGuiControlTreePane_SortTreeRecursively_0057f5e1.cpp
+index a238e08293..fa2e59641f 100644
+--- a/rebuild/src/compiled/00/57/CGuiControlTreePane_SortTreeRecursively_0057f5e1.cpp
++++ b/rebuild/src/compiled/00/57/CGuiControlTreePane_SortTreeRecursively_0057f5e1.cpp
+@@ -1,12 +1,15 @@
++// Leaf: ?clear_0057f5e1@CThingList@@QAEXXZ
++// Name fix (PB1, kit PB1_TOKRESP_1): self respelt by token rename from the shared stand-in ?Clear@List@@QAEXXZ to
++//   ?clear_0057f5e1@CThingList@@QAEXXZ, the spelling the landed caller 0x0057AE53 already binds here (descriptive, one source: caller
++//   binding; no PDB, map or header name). Rename-only: the object is bit-identical apart from the symbol name.
+ #pragma optimize("s",on)
+-// Leaf: ?Clear@List@@QAEXXZ
+ // Circular doubly-linked list clear (mislabelled `SortTreeRecursively` in the manifest).
+ // __fastcall this=ecx. this+0 = sentinel node; node[0]=next, node[4]=prev.
+ // The head re-reads are faithful: the free helper may alias, so the loop test reloads it.
+ struct Node { Node* next; Node* prev; };
+-struct List { Node* head; void Clear(); };
++struct CThingList { Node* head; void clear_0057f5e1(); };
+ extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-void List::Clear() {
++void CThingList::clear_0057f5e1() {
+     Node* n = this->head->next;
+     while (n != this->head) {
+         Node* cur = n;
+diff --git a/rebuild/src/compiled/00/bc/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00bcdad0.cpp b/rebuild/src/compiled/00/bc/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00bcdad0.cpp
+index b626314981..de4b7cd514 100644
+--- a/rebuild/src/compiled/00/bc/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00bcdad0.cpp
++++ b/rebuild/src/compiled/00/bc/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00bcdad0.cpp
+@@ -1,4 +1,8 @@
+-// CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12() -- destroy each 12-byte element (free its buffer when set), then free the element array
++// CTrailArray::~CTrailArray() -- destroy each 12-byte element (free its buffer when set), then free the element array
++// Leaf: ??1CTrailArray@@QAE@XZ
++// Name fix (PB1, kit PB1_TOKRESP_1): self respelt by token rename from the shared stand-in ??1CRetailVector_SBufferEntry12@@QAE@XZ to
++//   ??1CTrailArray@@QAE@XZ, the spelling the landed caller 0x00BCDE40 already binds here (descriptive, one source: caller binding; no PDB,
++//   map or header name). Rename-only: the object is bit-identical apart from the symbol name.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BCDAD0, oracle length 57 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -17,14 +21,14 @@ struct SBufferEntry12 {
+     ~SBufferEntry12() { if (m_pBuffer) free(m_pBuffer); }
+ };
+ 
+-struct CRetailVector_SBufferEntry12 {
++struct CTrailArray {
+     SBufferEntry12* first;
+     SBufferEntry12* last;
+     SBufferEntry12* end;
+-    ~CRetailVector_SBufferEntry12();
++    ~CTrailArray();
+ };
+ 
+-CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12()
++CTrailArray::~CTrailArray()
+ {
+     SBufferEntry12* l = last;
+     for (SBufferEntry12* p = first; p != l; ++p)
+diff --git a/rebuild/src/compiled/00/c1/global_SetCurrentThingManager_00c1beb0.cpp b/rebuild/src/compiled/00/c1/global_SetCurrentThingManager_00c1beb0.cpp
+index 0862e81180..18994eca8e 100644
+--- a/rebuild/src/compiled/00/c1/global_SetCurrentThingManager_00c1beb0.cpp
++++ b/rebuild/src/compiled/00/c1/global_SetCurrentThingManager_00c1beb0.cpp
+@@ -1,4 +1,8 @@
+-// SetCurrentThingManager(void*) -- stores the argument into the global @ 0x0143BB38 (fastcall)
++// SetSteeringWorld(void*) -- stores the argument into the global @ 0x0143BB38 (fastcall)
++// Leaf: ?SetSteeringWorld@@YIXPAX@Z
++// Name fix (PB1, kit PB1_TOKRESP_1): self respelt by token rename from the shared stand-in ?SetCurrentThingManager@@YIXPAX@Z to
++//   ?SetSteeringWorld@@YIXPAX@Z, the spelling the landed caller 0x00C094A0 already binds here (descriptive, one source: caller binding; no
++//   PDB, map or header name). Rename-only: the object is bit-identical apart from the symbol name.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1BEB0, oracle length 7 bytes.
+ // Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); the batch README records the lane verdict.
+@@ -8,7 +12,7 @@
+ // is a relocation). The manifest label is propagated; the name is descriptive.
+ extern void* g_value_0143bb38;                      // 0x0143BB38
+ 
+-void __fastcall SetCurrentThingManager(void* value)
++void __fastcall SetSteeringWorld(void* value)
+ {
+     g_value_0143bb38 = value;
+ }
+\ No newline at end of file

@@ -1,0 +1,6 @@
+0044b770	?clear@CModeList@@QAEXXZ	RELOCATION_MATCH	?clear@CModeList@@QAEXXZ
+004e78d4	??0CSkeletalMorphs@@QAE@XZ	MATCH	??0CSkeletalMorphs@@QAE@XZ
+004e793c	??0CParticleMorphs@@QAE@XZ	MATCH	??0CParticleMorphs@@QAE@XZ
+0057f5e1	?clear_0057f5e1@CThingList@@QAEXXZ	RELOCATION_MATCH	?clear_0057f5e1@CThingList@@QAEXXZ
+00bcdad0	??1CTrailArray@@QAE@XZ	RELOCATION_MATCH	??1CTrailArray@@QAE@XZ
+00c1beb0	?SetSteeringWorld@@YIXPAX@Z	RELOCATION_MATCH	?SetSteeringWorld@@YIXPAX@Z

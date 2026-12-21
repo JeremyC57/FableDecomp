@@ -1,0 +1,6 @@
+symbol	reason
+?Clear@List@@QAEXXZ	respell_batch: the text census greps `List::Clear`, which also matches 40 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0044B770
+??0CNavigationLayer@@QAE@XZ	respell_batch: the text census greps `CNavigationLayer::CNavigationLayer`, which also matches 9 other landed rows and 4 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004E78D4
+??0CNavigationLayer@@QAE@XZ	respell_batch: the text census greps `CNavigationLayer::CNavigationLayer`, which also matches 9 other landed rows and 4 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004E793C
+?Clear@List@@QAEXXZ	respell_batch: the text census greps `List::Clear`, which also matches 40 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0057F5E1
+??1CRetailVector_SBufferEntry12@@QAE@XZ	respell_batch: the text census greps `CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12`, which also matches 10 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00BCDAD0
