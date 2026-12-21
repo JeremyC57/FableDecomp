@@ -78120,7 +78120,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00415830'
-        Module = '_global'
+        Module = 'CDefPointer<const NUISystem::CUILocaleGraphicsDef>'
         Source = '00/41/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00415830.cpp'
         TestSource = '00/41/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00415830_test.cpp'
         PassPattern = 'PASS_00415830'

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00415830   MATCH            PASS   Release
+
+WINS: 1
+  00415830 MATCH CDefPointer<const NUISystem::CUILocaleGraphicsDef>::?Release@?$CDefPointer@$$CBVCUILocaleGraphicsDef@NUISystem@@@@QAEXXZ

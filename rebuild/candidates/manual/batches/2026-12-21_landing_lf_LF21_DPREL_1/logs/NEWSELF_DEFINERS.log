@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 14134 landed candidate objects
+orphan check: symbol cache 14131 hits, 3 compiled ($S/orphan_cache)
+  ?Release@?$CDefPointer@$$CBVCUILocaleGraphicsDef@NUISystem@@@@QAEXXZ: 3 landed objects define or reference it, 3 not cleared
