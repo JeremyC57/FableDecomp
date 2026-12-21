@@ -3277,7 +3277,6 @@ __imp__GlobalFree@4	0143fdf8	0098eb20
 ?erase@CObjectMap@@QAEKABK@Z	00990d60	0098ebc0
 ?Invoke@AutoTinyThunkTarget@@QAEXXZ	0098eff0	0098f0e0
 ?g_AutoTinyThunkObject@@3UAutoTinyThunkTarget@@A	013bc870	0098f0e0
-?Erase@CRetailTree_erase0098fd40@@QAEXPAUnode@1@@Z	0098fd40	009904f0
 ??_7CThreadedFile@@6B@	0129a158	00991450
 ?DeleteData@?$CCountedPointer@VCLipSyncDataBank@@@@SIXPAX@Z	00991e10	00992220
 ?InsertionSort_00993420@@YIXPAUSElement36@@0USCompare@@@Z	00993420	00993730
@@ -42779,7 +42778,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Detach_008b1d80@CTCCarryable@@QAEXI@Z	008b1d80	008b2300
 ?Detach_008b1dc0@CTCCarryable@@QAEXI@Z	008b1dc0	008b2370
 ?Detach_0098d120@CTCCarryable@@QAEXI@Z	0098d120	0098d320
-?Detach_0098fd40@CTCCarryable@@QAEXI@Z	0098fd40	009900b0
 ?Detach_00999e50@CTCCarryable@@QAEXI@Z	00999e50	00999f50
 ?Detach_009aa7c0@CTCCarryable@@QAEXI@Z	009aa7c0	009aabe0
 ?Detach_009aa880@CTCCarryable@@QAEXI@Z	009aa880	009aad20
@@ -46322,3 +46320,7 @@ __real@40c90fdb	0128f608	00b4ac10
 ??$__copy_backward@PAVCRuntimeData@CBankFile@@PAV12@H@std@@YIPAVCRuntimeData@CBankFile@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	009d1d40	009d1d40
 ??$uninitialized_fill_n@PAVCRuntimeData@CBankFile@@IV12@@std@@YIPAVCRuntimeData@CBankFile@@PAV12@IABV12@@Z	009d2450	009d2450
 ?_M_insert_overflow@?$vector@VCRuntimeData@CBankFile@@V?$allocator@VCRuntimeData@CBankFile@@@std@@@std@@IAEXPAVCRuntimeData@CBankFile@@ABV34@ABU__false_type@2@I_N@Z	009d3580	009d3a20
+?clear@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Select1st@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@4@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@@std@@QAEXXZ	009900b0	009900b0
+??1?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Select1st@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@4@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@@std@@QAE@XZ	009904f0	009904f0
+??1?$map@VCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@std@@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@5@@std@@QAE@XZ	00990bd0	00990bd0
+??1CPendingObjectMap@CThreadedFileManager@@QAE@XZ	00991280	00991280

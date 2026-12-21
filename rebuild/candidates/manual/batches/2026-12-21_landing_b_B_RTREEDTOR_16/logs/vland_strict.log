@@ -1,0 +1,12 @@
+addr       parity           behav  name
+009904f0   WARN STANDIN_LEAF ??1?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Select1st@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@4@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@@std@@QAE@XZ (catalog CRetailTree_erase0098fd40::~CRetailTree_erase0098fd40; names another function)
+009904f0   RELOCATION_MATCH PASS   ~CRetailTree_erase0098fd40
+00990bd0   WARN STANDIN_LEAF ??1?$map@VCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@std@@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@5@@std@@QAE@XZ (catalog CRetailTree_erase0098fd40::~CRetailTree_erase0098fd40; names another function)
+00990bd0   RELOCATION_MATCH PASS   ~CRetailTree_erase0098fd40
+00991280   WARN STANDIN_LEAF ??1CPendingObjectMap@CThreadedFileManager@@QAE@XZ (catalog CRetailTree_erase0098fd40::~CRetailTree_erase0098fd40; names another function)
+00991280   RELOCATION_MATCH PASS   ~CRetailTree_erase0098fd40
+
+WINS: 3
+  009904f0 RELOCATION_MATCH CRetailTree_erase0098fd40::??1?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Select1st@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@4@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@@std@@QAE@XZ
+  00990bd0 RELOCATION_MATCH CRetailTree_erase0098fd40::??1?$map@VCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@std@@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@5@@std@@QAE@XZ
+  00991280 RELOCATION_MATCH CRetailTree_erase0098fd40::??1CPendingObjectMap@CThreadedFileManager@@QAE@XZ

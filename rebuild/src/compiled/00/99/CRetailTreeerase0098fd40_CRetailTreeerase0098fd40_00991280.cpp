@@ -1,33 +1,31 @@
-// CRetailTree_erase0098fd40::~CRetailTree_erase0098fd40() -- std::map/set destructor: erase all nodes through 0x0098FD40, reset the head, free it
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00991280, oracle length 66 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
-// Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
-// erase @ 0x0098FD40 (a __fastcall member taking the root, head->parent) frees them, then the
-// head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
-// distinguishes the instantiations, so the class is named by it. One of 108 bodies.
-extern "C" void __cdecl free(void* block);
+// CThreadedFileManager::CPendingObjectMap::~CPendingObjectMap() -- the compiler-generated destructor: CurrentPosition (trivial), then the
+//   Objects map's ~map / ~_Rb_tree inline (clear(): _M_erase 0x0098FD40 on the root when the tree holds nodes, header reset, count zeroed;
+//   then the header node freed, free 0x00BFEA14); no vtable store (the class has no virtual functions)
+// Leaf: ??1CPendingObjectMap@CThreadedFileManager@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00991280, 66-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
+// PDB: FableWin.pdb ??1CPendingObjectMap@CThreadedFileManager@@QAE@XZ (0x0300CE00, directly after its ??0 0x0300CD90); the type record lists
+//   ~CPendingObjectMap compiler-generated in both PDBs (FableWin TPI 0xD52B, Ego_r TPI 0xD72A: onemethod attr=103 compgen=1). Layout Objects
+//   (map) +0x00, CurrentPosition (map iterator) +0x0C (engine/CThreadedFileManager.h).
+// Identity (B1b, B_RTREEDTOR_16, ruling R-B1-2 step 4, the triple's third member): byte-identical twin of 0x009904F0 (~_Rb_tree) and
+//   0x00990BD0 (~map) over the proven callee 0x0098FD40; this body directly follows CPendingObjectMap::CPendingObjectMap() 0x00991240
+//   (agree_pdb), as FableWin's ??1 follows its ??0 (FableWin.pdb spelling: no descriptive line, A log 2643).
+// Form (owner 2026-12-19, compiler-generated destructors land in their implicit form, CX1_DEFDTOR_1): the class declares no destructor; the
+//   emission harness below (not a retail function; anonymous namespace, so no global symbol) makes VC7.1 emit the implicit destructor's
+//   pick-any COMDAT, identical to the copies landed objects already emit (0x0098E690 ~CThreadedFileManager's object among them). The
+//   harness is a class template explicitly instantiated over the private nested type (explicit instantiation skips the access check;
+//   VC7.1 refuses a function template there), and calls the destructor qualified, as the landed harness 0x004554C6 does.
+// Was the stand-in ??1CRetailTree_erase0098fd40@@QAE@XZ over a local node model, shared with 0x009904F0 / 0x00990BD0 (group-1 collision).
+#define FABLE_RETAIL_CTHREADEDFILE
+#define FABLE_RETAIL_CTHREADEDFILE_PROCESS_PASS27
+#define FABLE_RETAIL_CTHREADEDFILE_CLOSE_STREAMS_PASS30
+#define FABLE_RETAIL_CTHREADEDFILE_REMOVE_FROM_PENDING_DECL
+#define FABLE_RETAIL_STLP_MAP
+#include "engine/CThreadedFileManager.h"
 
-struct CRetailTree_erase0098fd40 {
-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
-    node* head;
-    unsigned long size;
-    void Erase(node* root);                // 0x0098FD40
-    ~CRetailTree_erase0098fd40();
+namespace {
+template <class T>
+struct CImplicitDestructorEmission {
+    static void Destroy(T* object) { object->T::~T(); }
 };
-
-CRetailTree_erase0098fd40::~CRetailTree_erase0098fd40()
-{
-    if (size) {
-        Erase(head->parent);
-        head->left = head;
-        head->parent = 0;
-        head->right = head;
-        size = 0;
-    }
-    if (head)
-        free(head);
+template struct CImplicitDestructorEmission<CThreadedFileManager::CPendingObjectMap>;
 }

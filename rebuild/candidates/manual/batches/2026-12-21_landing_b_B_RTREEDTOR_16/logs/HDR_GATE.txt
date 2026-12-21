@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/99/CRetailTreeerase0098fd40_CRetailTreeerase0098fd40_00991280.cpp: new local class CImplicitDestructorEmission (no shared header)
