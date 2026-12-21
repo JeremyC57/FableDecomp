@@ -1652,3 +1652,21 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   - if nothing can fix T, a generated name is still allowed. Its stem is the real member name (`Release`, `clear`, ...), the row note says "instance of X<T>::m, T not determinable", and the descriptive basis is `generated:link-only:template=X::m` so these rows can be found later.
 - FAMILY_STEMS is keyed on spelling plus masked-body hash; the generator refuses a row whose body hash is not in the reviewed table (RP1: 95 body shapes under `Release@CIVCP` alone).
 - The class-rename path stays off until it has run on real rows.
+
+## 2026-12-21 advisor rulings: GEN2 template-member classes (Q1-Q4) and TU-flag copies
+- Q1, rows matching both CDefPointer<T> and CIVCountedPointer<T> (Release / destructor; Adopt rows on Reset):
+  - First, scan raw retail .text for E8/E9 rel32 references to each address, bucketed by call vs jmp and by whether the source is an unwind funclet.
+  - Referenced only from unwind funclets: the member is the destructor, and the funclet's parent may fix T. If it does, the row is agent work.
+  - Truly unreferenced or mixed: a generated name is allowed. The stem is class-less: Destructor where funclet-only, else Release, or Reset for the Adopt rows.
+  - The note and basis list every matching key (both templates, both members) and mark which keys are proven and which are descriptive-only. GEN2 reconciles its "descriptive-only" reading of CIVCountedPointer with the 30 PDB CIVCountedPointer<T>::Release instances.
+  - Before any kit, confirm `generated_ok` in naming_status.py accepts a multi-key `template=A::m|B::m` basis.
+- Q2, neighbour-run evidence:
+  - Rows sandwiched between two neighbours of the same instance go to agents. They must show both neighbours come from the same compiland. A name landed this way is descriptive one-source (layout predictor), never proven.
+  - Rows with a neighbour on one side only, or with neighbours of different instances, become iii generated rows with the neighbour named in the note. The B batch 3 ruling stands: parallel adjacency is not a witness.
+- Q3, scalar / vector deleting destructors (??_G / ??_E bodies shared by many classes): held, no generated stem. A deleting destructor is reached from a vtable slot whose RTTI gives the class, so emit vtable xref -> RTTI class per row and route the rows to the AP_GD_1 recipe.
+- Q4, stems for special members:
+  - Take the spelling already used by landed rows and descriptive_names.tsv for constructor, destructor and increment stand-ins; do not invent a second convention.
+  - Otherwise the stem is the member's own name.
+  - No stem may start with an underscore (`_M_clear_<addr>` is reserved at global scope): drop the leading `_M_`/`_`.
+- Before kitting tree-clear rows, check each against CX1_owned.txt, the other in-flight lists and B's RTREECLEAR claims.
+- TU-flag copies (LF21, CDefPointer vector family): a referenced pick-any copy that differs from its home only because its TU uses other flags (/Oy- frame pointers, 37 vs 35 bytes) still fails 6b. No new gate rule (same as B_OPTFACEVEC_1): the final link would depend on object order. A partial kit that leaves those callers untouched may ship if it passes 6b and clears the collision; otherwise the family is held.

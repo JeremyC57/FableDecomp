@@ -1,0 +1,6 @@
+symbol	reason
+?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	respell_batch: the text census greps `?::?`, which also matches 5 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004533E3
+?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	respell_batch: the text census greps `?::?`, which also matches 5 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00453406
+?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	respell_batch: the text census greps `?::?`, which also matches 5 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0045359E
+?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	respell_batch: the text census greps `?::?`, which also matches 9 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004DFA12
+?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	respell_batch: the text census greps `?::?`, which also matches 5 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004DFA35

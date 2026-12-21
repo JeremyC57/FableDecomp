@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	?AutoTinyFinishRead_004da61a@@YIXPAX0PAD@Z	004da61a	004dfa12	respell_batch LF21_VECDTOR_1: every binder of this spelling is respelt (004dfa12)
+delete	?Consume_00450ab2@@YIXPAX0PAD@Z	00450ab2	004533e3	respell_batch LF21_VECDTOR_1: every binder of this spelling is respelt (004533e3)
+delete	?Consume_00450b1b@@YIXPAX0PAD@Z	00450b1b	0045359e	respell_batch LF21_VECDTOR_1: every binder of this spelling is respelt (0045359e)
+delete	?Consume_004da636@@YIXPAX0PAD@Z	004da636	004dfa35	respell_batch LF21_VECDTOR_1: every binder of this spelling is respelt (004dfa35)
+delete	?Reader_Read@@YIXPAX0PAE@Z	00450ace	00453406	respell_batch LF21_VECDTOR_1: every binder of this spelling is respelt (00453406)
