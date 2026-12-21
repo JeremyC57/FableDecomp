@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+delete	??0CLightVector@@QAE@K@Z	0098ccc0	0098b420	respell_batch B_ALLOCLIGHTS_1: every binder of this spelling is respelt (0098b420)
+delete	?LightCopy@@YIPAUCLight@@PBU1@0PAU1@ABUrandom_access_iterator_tag@@PAH@Z	0098c2f0	0098b420	respell_batch B_ALLOCLIGHTS_1: every binder of this spelling is respelt (0098b420)
+delete	?_M_fill_insert@C4DVectorVector@@QAEXPAVC4DVector@@KABV2@@Z	0098d360	0098b420	respell_batch B_ALLOCLIGHTS_1: every binder of this spelling is respelt (0098b420)
+delete	?erase@C4DVectorVector@@QAEPAVC4DVector@@PAV2@0@Z	0098cf70	0098b420	respell_batch B_ALLOCLIGHTS_1: every binder of this spelling is respelt (0098b420)
+add	??$__copy@PAVCLightInfo@CShaderRenderManager@@PAV12@H@std@@YIPAVCLightInfo@CShaderRenderManager@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	0098c2f0	0098b420	respell_batch B_ALLOCLIGHTS_1: the PDB spelling, bound by 0098b420
+add	??0?$vector@VCLightInfo@CShaderRenderManager@@V?$allocator@VCLightInfo@CShaderRenderManager@@@std@@@std@@QAE@I@Z	0098ccc0	0098b420	respell_batch B_ALLOCLIGHTS_1: the PDB spelling, bound by 0098b420

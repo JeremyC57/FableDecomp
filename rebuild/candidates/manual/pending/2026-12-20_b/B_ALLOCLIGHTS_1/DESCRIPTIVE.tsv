@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+add	0098c2f0	??$__copy@PAVCLightInfo@CShaderRenderManager@@PAV12@H@std@@YIPAVCLightInfo@CShaderRenderManager@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	one-source:caller-binding	STLport 4.6 _algobase.h random-access __copy<CShaderRenderManager::CLightInfo*, CLightInfo*, int>: both copies of the only caller CShaderRenderManager::AllocateLights 0x0098B420 (Ego_r + FableWin name; FableWin body copy(Lights, .., old.begin()) and copy(old.begin(), old.end(), Lights)) call it (/OPT:NOICF); PDBs are Dinkumware

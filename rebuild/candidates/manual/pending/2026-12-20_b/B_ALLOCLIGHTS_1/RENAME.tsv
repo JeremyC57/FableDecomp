@@ -1,0 +1,6 @@
+old	new	address	note
+?LightCopy@@YIPAUCLight@@PBU1@0PAU1@ABUrandom_access_iterator_tag@@PAH@Z	??$__copy@PAVCLightInfo@CShaderRenderManager@@PAV12@H@std@@YIPAVCLightInfo@CShaderRenderManager@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	0098b420	the call / reference to 0x0098C2F0 (respell_batch)
+??0CLightVector@@QAE@K@Z	??0?$vector@VCLightInfo@CShaderRenderManager@@V?$allocator@VCLightInfo@CShaderRenderManager@@@std@@@std@@QAE@I@Z	0098b420	the call / reference to 0x0098CCC0 (respell_batch)
+?erase@C4DVectorVector@@QAEPAVC4DVector@@PAV2@0@Z	?erase@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QAEPAVC4DVector@@PAV3@0@Z	0098b420	the call / reference to 0x0098CF70 (respell_batch)
+?_M_fill_insert@C4DVectorVector@@QAEXPAVC4DVector@@KABV2@@Z	?_M_fill_insert@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QAEXPAVC4DVector@@IABV3@@Z	0098b420	the call / reference to 0x0098D360 (respell_batch)
+?Copy_SElement56_0098c2f0@@YIPAUSElement56@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	??$__copy@PAVCLightInfo@CShaderRenderManager@@PAV12@H@std@@YIPAVCLightInfo@CShaderRenderManager@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	0098c2f0	the self (respell_batch)
