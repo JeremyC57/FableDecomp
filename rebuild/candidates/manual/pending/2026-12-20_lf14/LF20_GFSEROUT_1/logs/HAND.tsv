@@ -1,0 +1,4 @@
+owner	old	new	target
+00468ee2	?WriteCount@GFSerialiser@@QAEXH@Z	?WriteSLONG@CDataOutputStream@@QAEXJ@Z	00993eb0
+00475dc7	?WriteCount@GFSerialiser@@QAEXH@Z	?WriteSLONG@CDataOutputStream@@QAEXJ@Z	00993eb0
+00475dc7	?WriteElem_00993f90@GFSerialiser@@QAEXPAVC2DVector@@@Z	?Write2DVector@CDataOutputStream@@QAEXABVC2DVector@@@Z	00993f90

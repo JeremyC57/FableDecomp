@@ -1,0 +1,10 @@
+old	new	address	note
+?GFSerialiseVectorBinaryOut_float@@YIXPAVCDataOutputStream@@PAX@Z	??$GFSerialiseVectorBinaryOut@K@@YIXAAVCDataOutputStream@@AAV?$vector@KV?$allocator@K@std@@@std@@@Z	0046486f	the self (respell_batch)
+?GFSerialiseVectorBinaryOut_float@@YIXPAVCDataOutputStream@@PAX@Z	??$GFSerialiseVectorBinaryOut@VCDefString@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@@Z	00465820	the self (respell_batch)
+?GFSerialiseVectorBinaryOut_C2DVector@@YIXPAUGFSerialiser@@PAX@Z	??$GFSerialiseVectorBinaryOut@VCRGBColour@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@@Z	00468ee2	the self (respell_batch)
+?WriteCount@GFSerialiser@@QAEXH@Z	?WriteSLONG@CDataOutputStream@@QAEXJ@Z	00468ee2	the call / reference to 0x00993EB0 (respell_batch)
+?GFSerialiseVectorBinaryOut_float@@YIXPAVCDataOutputStream@@PAX@Z	??$GFSerialiseVectorBinaryOut@W4ECreatureGeneratorGenerateType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4ECreatureGeneratorGenerateType@@V?$allocator@W4ECreatureGeneratorGenerateType@@@std@@@std@@@Z	00469728	the self (respell_batch)
+?GFSerialiseVectorBinaryOut_C2DVector@@YIXPAUGFSerialiser@@PAX@Z	??$GFSerialiseVectorBinaryOut@VC2DVector@@@@YIXAAVCDataOutputStream@@AAV?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@@Z	00475dc7	the self (respell_batch)
+?WriteCount@GFSerialiser@@QAEXH@Z	?WriteSLONG@CDataOutputStream@@QAEXJ@Z	00475dc7	the call / reference to 0x00993EB0 (respell_batch)
+?WriteElem_00993f90@GFSerialiser@@QAEXPAVC2DVector@@@Z	?Write2DVector@CDataOutputStream@@QAEXABVC2DVector@@@Z	00475dc7	the call / reference to 0x00993F90 (respell_batch)
+?GFSerialiseVectorBinaryOut_float@@YIXPAVCDataOutputStream@@PAX@Z	??$GFSerialiseVectorBinaryOut@W4EVillageTaskType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EVillageTaskType@@V?$allocator@W4EVillageTaskType@@@std@@@std@@@Z	004e85dc	the self (respell_batch)
