@@ -1,0 +1,13 @@
+??$_Construct@JJ@std@@YAXPAJABJ@Z
+??$_Destroy@PAJ@std@@YAXPAJ0@Z
+??$__destroy@PAJJ@std@@YAXPAJ00@Z
+??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z
+??$fill_n@PAJIJ@std@@YAPAJPAJIABJ@Z
+??$max@I@std@@YAABIABI0@Z
+?_M_set@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJ00@Z
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?allocate@?$allocator@J@std@@QAEPAJIPBX@Z
+?begin@?$vector@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QBEPBU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@2@XZ
+?deallocate@?$allocator@J@std@@QAEXPAJI@Z
+?end@?$vector@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QBEPBU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@2@XZ
+?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ

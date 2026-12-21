@@ -1,35 +1,40 @@
-// CRetailVector_pod8::erase(_pod8*, _pod8*) -- move the tail down with the inlined SGI counted copy, set `last`, return the first iterator
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00529F50, oracle length 59 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov eax,[f] ; push esi ; mov esi,[ecx+4] ; push edi ; mov edi,[l] ; sub esi,edi ; sar esi,3 ; test esi,esi ; mov edx,eax ; jle E ; sub edi,eax ; push ebx ; L: (copy 8 bytes from [edi+edx] to [edx]) ; add edx,0x8 ; dec esi ; jne L ; pop ebx ; E: pop edi ; mov [ecx+4],edx ; pop esi ; ret 8
-// Retail vector erase for 8-byte trivially-copyable elements: `last = copy(l, last, f)` with the
-// SGI counted `__copy` inlined (the compiler folds the source pointer into an offset from the
-// destination), then the first iterator is returned. One of 12 bodies of this shape.
-struct SElement8 {
-    unsigned char _body[0x8];
-};
-
-struct CRetailVector_pod8 {
-    SElement8* first;
-    SElement8* last;
-    SElement8* end;
-    static SElement8* Copy(SElement8* f, SElement8* l, SElement8* result)
-    {
-        for (long n = l - f; n > 0; --n) {
-            *result = *f;
-            ++f;
-            ++result;
-        }
-        return result;
-    }
-    SElement8* erase(SElement8* f, SElement8* l);
-};
-
-SElement8* CRetailVector_pod8::erase(SElement8* f, SElement8* l)
-{
-    SElement8* s = Copy(l, last, f);
-    last = s;
-    return f;
+// public: struct ThingLList * __thiscall std::vector<struct ThingLList, class std::allocator<struct ThingLList>>::erase(struct ThingLList *, struct ThingLList *)
+// Leaf: ?erase@?$vector@UThingLList@@V?$allocator@UThingLList@@@std@@@std@@QAEPAUThingLList@@PAU3@0@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00529F50; MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
+// Identity (LF22, LF22_TINST_A1; best evidence, one source): the retail caller 0x00522A20 (CThingManager::InitThingTypes) binds this address under
+//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
+//   set lists this instance (descriptive_names basis one-source:caller-binding).
+//   Was the stand-in spelling ?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z.
+// Model: the caller 0x00522A20's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
+//   explicit instantiation of the member (FZ2 template-instance generator, LF22 kit tool; generated at 6a7ea7844d).
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CCLASSFACTORY
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
+#define FABLE_RETAIL_CTHINGBUILDING
+#define FABLE_RETAIL_CTHINGMARKER
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CCHARSTRING
+#include "rebuild_abi.h"
+#include "engine/CThingManager.h"
+#include "engine/CThingPlayerCreature.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CThingVillage.h"
+#include "engine/CThingBuilding.h"
+#include "engine/CThingObject.h"
+#include "engine/CThingSoundEmitter.h"
+#include "engine/CThingHolySite.h"
+#include "engine/CThingSwitch.h"
+#include "engine/CThingTrackNode.h"
+#include "engine/CThingMarker.h"
+#include "engine/CThingPhysicalSwitch.h"
+#include "engine/CThingDeadCreature.h"
+#include "engine/CThingNoise.h"
+#include "engine/CThing.h"
+namespace std {
+template<> void vector<CThingTypeInfo>::resize(size_type,const CThingTypeInfo&);
 }
+template ThingLList * std::vector<ThingLList, std::allocator<ThingLList> >::erase(ThingLList *, ThingLList *);

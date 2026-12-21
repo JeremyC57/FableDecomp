@@ -1,0 +1,9 @@
+selection	2	2	same
+size	42	42	same
+value	0	0	same
+bytes	3c4bc670cf768269c9764c80af617f598541dbd9	3c4bc670cf768269c9764c80af617f598541dbd9	same
+relocs	3	3	same
+  reloc	+13	type 6	??_C@_06NBFPPGEG@vector?$AA@
+  reloc	+18	type 20	_puts
+  reloc	+20	type 20	_abort
+IDENTICAL

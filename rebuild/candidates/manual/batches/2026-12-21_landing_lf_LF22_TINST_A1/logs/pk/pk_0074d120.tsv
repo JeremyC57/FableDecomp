@@ -1,0 +1,4 @@
+# leaf ?at@?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@QAEAAVCDefIndex@@I@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	?_M_range_check@?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@QBEXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@QAEPAVCDefIndex@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@QAEAAVCDefIndex@@I@Z

@@ -1,0 +1,10 @@
+??$_Destroy@PAUThingLList@@@std@@YAXPAUThingLList@@0@Z
+??$_Destroy@UThingLList@@@std@@YAXPAUThingLList@@@Z
+??$__copy@PAUThingLList@@PAU1@H@std@@YIPAUThingLList@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_ptrs@PAUThingLList@@PAU1@@std@@YAPAUThingLList@@PAU1@00ABU__false_type@0@@Z
+??$__destroy@PAUThingLList@@U1@@std@@YAXPAUThingLList@@00@Z
+??$__destroy_aux@PAUThingLList@@@std@@YAXPAUThingLList@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ

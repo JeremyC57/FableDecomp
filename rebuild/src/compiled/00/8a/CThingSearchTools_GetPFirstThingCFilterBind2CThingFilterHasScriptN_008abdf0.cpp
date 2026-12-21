@@ -1,167 +1,55 @@
-// CThingSearchTools::GetPFirstThing<CFilter_Bind2<CThingFilter_HasScriptName, CThingFilter_InMap >, CThingGameObject>(const CFilter_Bind2<CThingFilter_HasScriptName, CThingFilter_InMap >&, CThingGameObject**) -- first scan-visible game object passing both bound filters
-// Leaf: GetPFirstThing
-// Naming (NF448, 2026-11-25): callee-only rebind of the list getter 0x0049C770 from the stand-in CThingSearchToolsMethods::PeekAllThings
-// to its PDB spelling (Ego_r.pdb / FableWin.pdb) CThingSearchTools::PeekClassList() const (protected; this row's caller derives from
-// CThingSearchTools), declared by the engine/CThingSearchTools.h add-only opt-in FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKCLASSLIST; the row
-// keeps its CThingList view of the returned std::list<CClass*>. Leaf bytes and relocation offsets unchanged.
-// Naming (naming wave 23): the search templates call the filter on a reference (`filter(*p)`); CFilter_Bind2/3 hold their filters by pointer (Ego_r.pdb F1/F2/F3) and forward the reference; each CThingFilter_X::operator() takes its PDB `const T&` (DECISIONS_W22_RESOLVED item 2).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008ABDF0, length 128 bytes (`ret 8`).
-// Callees: PeekClassList() 0x0049C770, CThingFilter_HasScriptName::operator() 0x006A7E30, CThingFilter_InMap::operator() 0x006A7930.
-// Model: CThingSearchTools from engine/CThingSearchTools.h (this is only passed through to the list
-// getter); CThing is a local retail-layout model (see below; retail sits 0x10 below Ego_r.pdb from
-// ThingTypeFlags on). The thing type is selected by its THING_TYPE mask (TThing::ThingTypeMask).
-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKCLASSLIST
+// public: bool __thiscall CThingSearchTools::GetPFirstThing<class CFilter_Bind2<class CThingFilter_HasScriptName, class CThingFilter_InMap>, class CThingGameObject>(class CFilter_Bind2<class CThingFilte
+// Leaf: ??$GetPFirstThing@V?$CFilter_Bind2@VCThingFilter_HasScriptName@@VCThingFilter_InMap@@@@VCThingGameObject@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_HasScriptName@@VCThingFilter_InMap@@@@PAPAVCThingGameObject@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x008ABDF0; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
+// Name (PDB, pdb): the retail caller 0x008930F0 (CGameScriptInterface::GetThingWithScriptName) binds this address under this spelling (census) and the
+//   tracker's PDB name set spells it so.
+//   Was the stand-in spelling ??$GetPFirstThing@V?$CFilter_Bind2@VCThingFilter_HasScriptName@@VCThingFilter_InMap@@@@VCThingGameObject@@@CTh....
+// Model: the caller 0x008930F0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
+//   explicit instantiation of the member (FZ2 template-instance generator, LF22 kit tool; generated at 6a7ea7844d).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCLASSFACTORY
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLDMAP
+#define FABLE_RETAIL_CWORLDMAP_MAPNUMBERFROMSCRIPTNAME
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_FIRSTTHING
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_FIRSTTHING_BODY
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGGAMEOBJECT_STATTYPEFLAGS
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CGAMESCRIPTTHING
+#define FABLE_RETAIL_CGAMESCRIPTTHING_CREATENULLTHING
+#define FABLE_RETAIL_SCOPED_PTR
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CThing.h"
+#include "engine/CWorld.h"
+#include "engine/CWorldMap.h"
+#include "engine/CThingGameObject.h"
 #include "engine/CThingSearchTools.h"
-
-// ---- CThing (retail layout; Ego_r.pdb offsets in brackets) -------------------------------------
-// Retail CThing sits 0x10 below the PDB from ThingTypeFlags on (the PDB bitset<274> and vector map
-// carry debug padding): UsingComponents +0x20 [PDB +0x20], ThingTypeFlags +0x6c [PDB +0x7c],
-// the state bit byte +0x91 [PDB +0xa1] = Dead 0x01, IncludeInThingScans 0x04, Activated 0x08, InLimbo 0x20.
-class CThing { public:
-    enum { ThingTypeMask = 0 };                       // every thing matches the CThing type mask
-    unsigned char _pad_0x00[0x20];
-    unsigned long UsingComponents[9];                 // +0x20 bitset of present thing components
-    unsigned char _pad_0x44[0x6c - 0x44];
-    unsigned long ThingTypeFlags;                     // +0x6c THING_TYPE_* inheritance bits
-    unsigned char _pad_0x70[0x91 - 0x70];
-    unsigned char StateBits;                          // +0x91 Dead / IncludeInThingScans / Activated / InLimbo
-
-    // CThing::IsIncludedInThingScans (out of line at 0x0048BC40), inlined here.
-    bool IsIncludedInThingScans() const
-    {
-        unsigned char f = StateBits;
-        unsigned char nf = ~f;
-        if ((f & 0x04) && (f & 0x08) && (nf & 0x01) && !(f & 0x20))
-            return true;
-        return false;
-    }
-};
-
-// The type test: the mask is copied into a local first, so VC7.1 folds `x & 0` for CThing late
-// and keeps retail's `xor al,al ; jne` (a constant enum operand folds the whole test away).
-template <class T> inline bool IsThingOfType(const CThing* thing)
+#include "engine/CFilter_Bind2.h"
+#include "engine/CThingFilter_InMap.h"
+#include "engine/CThingFilter_HasScriptName.h"
+#include "engine/CGameScriptInterface.h"
+#include "engine/CScriptThing.h"
+#include "engine/C3DVector.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CGameScriptThing.h"
+template <class T> inline bool __fastcall IS_THING_ALIVE(const T& thing)
 {
-    unsigned long mask = T::ThingTypeMask;
-    return (thing->ThingTypeFlags & mask) == mask;
-}
-// std::list<CThing*> (STLport: the node pointer at +0, node = next, prev, value).
-struct CThingList {
-    struct SNode { SNode* m_pNext; SNode* m_pPrev; CThing* m_value; };
-    SNode* m_pHead;
-    struct iterator {
-        SNode* m_pNode;
-        iterator(SNode* node) : m_pNode(node) {}
-        CThing* operator*() const { return m_pNode->m_value; }
-        iterator& operator++() { m_pNode = m_pNode->m_pNext; return *this; }
-        bool operator!=(const iterator& o) const { return m_pNode != o.m_pNode; }
-    };
-    iterator begin() { return iterator(m_pHead->m_pNext); }
-    iterator end() { return iterator(m_pHead); }
-};
-
-class CThingGameObject : public CThing { public:
-    enum { ThingTypeMask = 0x7 };
-};
-
-class CThingFilter_HasScriptName { public:
-    const char* ScriptName;
-    bool operator()(const CThing& thing) const;      // 0x006A7E30
-};
-class CThingFilter_InMap { public:
-    long MapNumber;
-    bool operator()(const CThing& thing) const;      // 0x006A7930
-};
-template <class A, class B> class CFilter_Bind2 { public:     // Ego_r.pdb: both filters held by pointer
-    const A* F1;
-    const B* F2;
-    CFilter_Bind2(const A& f1, const B& f2) : F1(&f1), F2(&f2) {}
-    template <class T> bool operator()(const T& thing) const { return (*F1)(thing) && (*F2)(thing); }
-};
-template <class A, class B, class C> class CFilter_Bind3 { public:     // Ego_r.pdb: the filters held by pointer
-    const A* F1;
-    const B* F2;
-    const C* F3;
-    CFilter_Bind3(const A& f1, const B& f2, const C& f3) : F1(&f1), F2(&f2), F3(&f3) {}
-    template <class T> bool operator()(const T& thing) const { return (*F1)(thing) && (*F2)(thing) && (*F3)(thing); }
-};
-
-struct CThingSearchToolsMethods : CThingSearchTools {
-    CThingList* PeekTypeList(long type);              // 0x0049C780: the per-type thing list
-    template <class TFilter, class TThing> bool GetPFirstThing(const TFilter& filter, TThing** out);
-    template <class TFilter, class TThing> bool GetPFirstLeafThing(const TFilter& filter, TThing** out);
-    template <class TFilter, class TCompare, class TThing> bool GetPBestThing(const TFilter& filter, const TCompare& compare, TThing** out);
-    template <class TFilter, class TCompare, class TThing> bool GetPBestLeafThing(const TFilter& filter, const TCompare& compare, TThing** out);
-};
-
-// First thing of the whole thing list that is of type TThing, scan-visible and passes the filter.
-template <class TFilter, class TThing>
-bool CThingSearchToolsMethods::GetPFirstThing(const TFilter& filter, TThing** out)
-{
-    CThingList* things = const_cast<CThingList*>(reinterpret_cast<const CThingList*>(&PeekClassList()));
-    for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
-    {
-        CThing* thing = *it;
-        if (IsThingOfType<TThing>(thing) && thing->IsIncludedInThingScans() && filter(*(TThing*)thing))
-        {
-            *out = (TThing*)thing;
+    if (thing) {
+        if (!thing->IsDead())
             return true;
-        }
     }
     return false;
 }
-
-// First scan-visible thing of TThing's own type list that passes the filter.
-template <class TFilter, class TThing>
-bool CThingSearchToolsMethods::GetPFirstLeafThing(const TFilter& filter, TThing** out)
-{
-    CThingList* things = PeekTypeList(TThing::ThingListType);
-    for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
-    {
-        CThing* thing = *it;
-        if (thing->IsIncludedInThingScans() && filter(*(TThing*)thing))
-        {
-            *out = (TThing*)thing;
-            return true;
-        }
-    }
-    return false;
-}
-
-// Best (by the comparator) scan-visible TThing of the whole thing list that passes the filter.
-template <class TFilter, class TCompare, class TThing>
-bool CThingSearchToolsMethods::GetPBestThing(const TFilter& filter, const TCompare& compare, TThing** out)
-{
-    TThing* best = 0;
-    CThingList* things = const_cast<CThingList*>(reinterpret_cast<const CThingList*>(&PeekClassList()));
-    for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
-    {
-        // `*it` is re-read for each use: VC7.1 drops a null test on a pointer it has seen dereferenced,
-        // and only a fresh `*it` keeps retail's `test esi,esi` after the type test.
-        if ((*it)->IsIncludedInThingScans() && IsThingOfType<TThing>(*it))
-        {
-            TThing* candidate = (TThing*)*it;
-            if (candidate && filter(*candidate))
-                best = compare(best, candidate);
-        }
-    }
-    *out = best;
-    return best != 0;
-}
-
-// Best scan-visible thing of TThing's own type list that passes the filter.
-template <class TFilter, class TCompare, class TThing>
-bool CThingSearchToolsMethods::GetPBestLeafThing(const TFilter& filter, const TCompare& compare, TThing** out)
-{
-    TThing* best = 0;
-    CThingList* things = PeekTypeList(TThing::ThingListType);
-    for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
-    {
-        CThing* thing = *it;
-        if (thing->IsIncludedInThingScans() && filter(*(TThing*)thing))
-            best = compare(best, (TThing*)thing);
-    }
-    *out = best;
-    return best != 0;
-}
-
-template bool CThingSearchToolsMethods::GetPFirstThing<CFilter_Bind2<CThingFilter_HasScriptName, CThingFilter_InMap >, CThingGameObject >(const CFilter_Bind2<CThingFilter_HasScriptName, CThingFilter_InMap >&, CThingGameObject**);
+template bool CThingSearchTools::GetPFirstThing<CFilter_Bind2<CThingFilter_HasScriptName, CThingFilter_InMap>, CThingGameObject>(CFilter_Bind2<CThingFilter_HasScriptName, CThingFilter_InMap> const &, CThingGameObject **) const;

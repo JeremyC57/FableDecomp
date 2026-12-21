@@ -1,0 +1,7 @@
+selection	2	2	same
+size	97	97	same
+value	0	0	same
+bytes	b7b456b1f31e960e3fa9e724b809b1bfb46a9eeb	b7b456b1f31e960e3fa9e724b809b1bfb46a9eeb	same
+relocs	1	1	same
+  reloc	+44	type 20	??4?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAEAAV01@ABV01@@Z
+IDENTICAL

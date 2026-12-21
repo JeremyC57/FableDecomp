@@ -1,0 +1,10 @@
+??$_Destroy@PAPAVCPrimitive@NGraphicAppearance@@@std@@YAXPAPAVCPrimitive@NGraphicAppearance@@0@Z
+??$__copy_ptrs@PAPAVCPrimitive@NGraphicAppearance@@PAPAV12@@std@@YAPAPAVCPrimitive@NGraphicAppearance@@PAPAV12@00ABU__true_type@0@@Z
+??$__destroy@PAPAVCPrimitive@NGraphicAppearance@@PAV12@@std@@YAXPAPAVCPrimitive@NGraphicAppearance@@00@Z
+??$__destroy_aux@PAPAVCPrimitive@NGraphicAppearance@@@std@@YAXPAPAVCPrimitive@NGraphicAppearance@@0ABU__true_type@0@@Z
+??0__true_type@std@@QAE@XZ
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?begin@?$vector@PAVCPrimitive@NGraphicAppearance@@V?$allocator@PAVCPrimitive@NGraphicAppearance@@@std@@@std@@QAEPAPAVCPrimitive@NGraphicAppearance@@XZ
+?end@?$vector@PAVCPrimitive@NGraphicAppearance@@V?$allocator@PAVCPrimitive@NGraphicAppearance@@@std@@@std@@QAEPAPAVCPrimitive@NGraphicAppearance@@XZ
+?erase@?$vector@PAVCPrimitive@NGraphicAppearance@@V?$allocator@PAVCPrimitive@NGraphicAppearance@@@std@@@std@@QAEPAPAVCPrimitive@NGraphicAppearance@@PAPAV34@0@Z
+?size@?$vector@PAVCPrimitive@NGraphicAppearance@@V?$allocator@PAVCPrimitive@NGraphicAppearance@@@std@@@std@@QBEIXZ

@@ -1,41 +1,82 @@
-// std::find<long*> -- Dinkumware `_Find`: four-way unrolled scan with a switch on the remainder (4-byte elements)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0080D9E0, oracle length 112 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov eax,ecx ; mov ecx,edx ; push ebx ; sub ecx,eax ; push esi ; sar ecx,4 ; test ecx,ecx ; push edi ; mov edi,[esp+10h] ; jle T ; mov esi,[edi] ; L: cmp [eax],esi ; je F ; (three more compare/advance steps) ; add eax,4 ; dec ecx ; test ecx,ecx ; jg L ; T: mov ecx,edx ; sub ecx,eax ; sar ecx,2 ; dec ecx ; je C1 ; dec ecx ; je C2 ; dec ecx ; jne D ; (case 3, 2, 1 compares) ; D: mov eax,edx ; F: pop edi ; pop esi ; pop ebx ; ret 8
-// The retail Dinkumware `find` for 4-byte scalar elements (__fastcall: first in ecx, last in
-// edx, the value by reference on the stack; `ret 8` also pops an unused tag): a loop over groups
-// of four comparisons (the value cached in a register) followed by a `switch` on the 0..3
-// remaining elements. Written out by hand because the DDK headers are a different revision.
-// One of 23 bodies of this shape.
-struct CIteratorTag { };
-
-long* __fastcall Find_0080d9e0(long* first, long* last, const long& value, CIteratorTag tag)
-{
-    long count;
-    for (count = (last - first) >> 2; 0 < count; --count) {
-        if (*first == value) return first;
-        ++first;
-        if (*first == value) return first;
-        ++first;
-        if (*first == value) return first;
-        ++first;
-        if (*first == value) return first;
-        ++first;
-    }
-    switch (last - first) {
-    case 3:
-        if (*first == value) return first;
-        ++first;
-    case 2:
-        if (*first == value) return first;
-        ++first;
-    case 1:
-        if (*first == value) return first;
-    case 0:
-    default:
-        break;
-    }
-    return last;
+// class CThing const ** __fastcall std::__find<class CThing const **, class CThing *>(class CThing const **, class CThing const **, class CThing *const &, struct std::random_access_iterator_tag const &)
+// Leaf: ??$__find@PAPBVCThing@@PAV1@@std@@YIPAPBVCThing@@PAPBV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0080D9E0; MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
+// Identity (LF22, LF22_TINST_A1; best evidence, one source): the retail caller 0x0080CD40 (CTCDExplosion::UpdateHitThings) binds this address under
+//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
+//   set lists this instance (descriptive_names basis one-source:caller-binding).
+//   Was the stand-in spelling ?Find_0080d9e0@@YIPAJPAJ0ABJUCIteratorTag@@@Z.
+// Model: the caller 0x0080CD40's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
+//   explicit instantiation of the member (FZ2 template-instance generator, LF22 kit tool; generated at 6a7ea7844d).
+#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHINGCREATUREBASE_STATTYPEFLAGS
+#define FABLE_RETAIL_CTCMAPWHO
+#define FABLE_RETAIL_CTCMAPWHO_SEARCHID
+#define FABLE_RETAIL_CTHINGMAP_PEEKCELL_INLINE
+#define FABLE_RETAIL_C2DBOXI
+#define FABLE_RETAIL_C2DBOXI_COPY
+#define FABLE_RETAIL_C2DBOXI_GETWIDTH
+#define FABLE_RETAIL_C2DBOXI_GETHEIGHT
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_EGOD
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_CLIPAREA
+#define FABLE_RETAIL_EXPLOSION_HITS_PASS29
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBASE_COMPONENT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCEXPLODINGOBJECT_PASS22
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CVECTORMAP_INLINE_LOWERBOUND
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22
+#define FABLE_RETAIL_STLP_BACK_INSERTER
+#define FABLE_RETAIL_STLP_REMOVE_COPY_IF
+#define FABLE_RETAIL_STLP_NOT1
+#define FABLE_RETAIL_FILTER_BIND3_FUNCTION
+#define FABLE_RETAIL_THINGFILTER_ISNOTLIST_INLINE_CTOR
+#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
+#define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
+#include "engine/CThingCreatureBase.h"
+#include "engine/C3DVector.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/C2DBoxI.h"
+#include "engine/CTCDExplosion.h"
+#include "engine/CTCExplodingObject.h"
+#include "engine/CTCSmashableBase.h"
+#include "engine/CMainGameComponent.h"
+class CTCMapwho;
+#include "engine/CTCMapwho.h"
+#include "engine/NThingMap_CThingMap.h"
+#include "engine/CThingSearchTools.h"
+#include "engine/CFilter_Bind3.h"
+#include "engine/CFilter_Bind4.h"
+#include "engine/CThingFilter_IsNot.h"
+#include "engine/CThingFilter_IsNotList.h"
+#include "engine/CThingFilter_IsWithinArea.h"
+#include "engine/tcd_explosion_filters.h"
+#include "stlport/fable_algorithm.h"
+namespace NPhysicsHelpers{
+C2DBoxI FABLE_FASTCALL GetLineThingSearchArea(const C3DVector&,const C3DVector&,float);
+float FABLE_FASTCALL GetPerpendicularDistanceFromFiniteLine(const C3DVector&,const C3DVector&,const C3DVector&);
 }
+namespace std {
+template<class I,class O,class F> inline O FABLE_FASTCALL transform(I first,I last,O dest,F fn){
+    for(;first!=last;++first,++dest)*dest=fn(*first);
+    return dest;
+}
+}
+inline float CTCDExplosion::GetDistanceFromMeAsRatioOfDamageRadius(const CThing& t)const{
+ return NPhysicsHelpers::GetPerpendicularDistanceFromFiniteLine(StartPos,EndPos,t.GetPos())/DamageRadius;
+}
+template CThing const ** __fastcall std::__find<CThing const **, CThing *>(CThing const **, CThing const **, CThing *const &, std::random_access_iterator_tag const &);

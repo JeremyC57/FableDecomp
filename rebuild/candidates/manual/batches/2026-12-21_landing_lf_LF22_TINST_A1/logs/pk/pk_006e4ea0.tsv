@@ -1,0 +1,11 @@
+# leaf ?erase@?$vector@VCResponseTimes@NSpeechGainManager@@V?$allocator@VCResponseTimes@NSpeechGainManager@@@std@@@std@@QAEPAVCResponseTimes@NSpeechGainManager@@PAV34@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??$__copy@PAVCResponseTimes@NSpeechGainManager@@PAV12@H@std@@YIPAVCResponseTimes@NSpeechGainManager@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCResponseTimes@NSpeechGainManager@@@std@@YAXPAVCResponseTimes@NSpeechGainManager@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$__copy_ptrs@PAVCResponseTimes@NSpeechGainManager@@PAV12@@std@@YAPAVCResponseTimes@NSpeechGainManager@@PAV12@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCResponseTimes@NSpeechGainManager@@@std@@YAXPAVCResponseTimes@NSpeechGainManager@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCResponseTimes@NSpeechGainManager@@V12@@std@@YAXPAVCResponseTimes@NSpeechGainManager@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCResponseTimes@NSpeechGainManager@@@std@@YAXPAVCResponseTimes@NSpeechGainManager@@0@Z

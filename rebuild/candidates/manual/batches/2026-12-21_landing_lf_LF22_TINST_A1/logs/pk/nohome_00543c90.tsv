@@ -1,0 +1,14 @@
+??$_Construct@UCEmbeddedIcon@CIconText@NUISystem@@U123@@std@@YAXPAUCEmbeddedIcon@CIconText@NUISystem@@ABU123@@Z
+??$_Destroy@PAUCEmbeddedIcon@CIconText@NUISystem@@@std@@YAXPAUCEmbeddedIcon@CIconText@NUISystem@@0@Z
+??$_Destroy@UCEmbeddedIcon@CIconText@NUISystem@@@std@@YAXPAUCEmbeddedIcon@CIconText@NUISystem@@@Z
+??$__destroy@PAUCEmbeddedIcon@CIconText@NUISystem@@U123@@std@@YAXPAUCEmbeddedIcon@CIconText@NUISystem@@00@Z
+??$__destroy_aux@PAUCEmbeddedIcon@CIconText@NUISystem@@@std@@YAXPAUCEmbeddedIcon@CIconText@NUISystem@@0ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+??0C2DVector@@QAE@ABV0@@Z
+??0CEmbeddedIcon@CIconText@NUISystem@@QAE@ABU012@@Z
+??0__false_type@std@@QAE@XZ
+?_M_clear@?$vector@UCEmbeddedIcon@CIconText@NUISystem@@V?$allocator@UCEmbeddedIcon@CIconText@NUISystem@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@UCEmbeddedIcon@CIconText@NUISystem@@V?$allocator@UCEmbeddedIcon@CIconText@NUISystem@@@std@@@std@@IAEXPAUCEmbeddedIcon@CIconText@NUISystem@@00@Z
+?allocate@?$allocator@UCEmbeddedIcon@CIconText@NUISystem@@@std@@QAEPAUCEmbeddedIcon@CIconText@NUISystem@@IPBX@Z
+?deallocate@?$allocator@UCEmbeddedIcon@CIconText@NUISystem@@@std@@QAEXPAUCEmbeddedIcon@CIconText@NUISystem@@I@Z
+?size@?$vector@UCEmbeddedIcon@CIconText@NUISystem@@V?$allocator@UCEmbeddedIcon@CIconText@NUISystem@@@std@@@std@@QBEIXZ

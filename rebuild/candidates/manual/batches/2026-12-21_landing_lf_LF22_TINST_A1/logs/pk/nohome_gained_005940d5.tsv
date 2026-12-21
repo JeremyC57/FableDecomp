@@ -1,0 +1,6 @@
+??$_Destroy@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@std@@YAXPAU?$pair@$$CBVCDateAndTime@@VCWideString@@@0@@Z
+??1?$_Rb_tree_base@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@V?$allocator@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@std@@@std@@QAE@XZ
+??1?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@QAE@XZ
+?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@2@I@Z

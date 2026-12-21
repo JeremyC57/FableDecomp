@@ -1,30 +1,29 @@
-// std::_Construct(CGameCameraManager::CQuake*, const CGameCameraManager::CQuake&) -- placement copy of a camera quake: a trivially copyable 0x30-byte record (eleven dwords and the Global flag)
-// Retail: Fable.exe @ 0x0069C860, 75 bytes; __fastcall-shaped STLport helper (ecx = element slot, edx = source element).
-// Callees: none (inline trivial copy).
-// Leaf: _Construct
-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
-#include "fable_compiler.h"
-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
-namespace N0069c860 {
-#include "engine/C3DVector.h"
-struct CQuake {                                  // CGameCameraManager::CQuake (PDB, sizeof 0x30)
-    C3DVector Position;                          // +0x00
-    C3DVector Axis;                              // +0x0C
-    long      Frame;                             // +0x18
-    float     Amplitude;                         // +0x1C
-    float     Duration;                          // +0x20
-    float     Frequency;                         // +0x24
-    float     Phase;                             // +0x28
-    bool      Global;                            // +0x2C
-    FABLE_FORCEINLINE CQuake(const CQuake& o)        // the implicit memberwise copy, spelled out so VC7.1 inlines it into _Construct
-        : Position(o.Position), Axis(o.Axis), Frame(o.Frame), Amplitude(o.Amplitude), Duration(o.Duration),
-          Frequency(o.Frequency), Phase(o.Phase), Global(o.Global) { }
-};
-
-// STLport _Construct: placement-copy one element (null-checked placement new, then the implicit copy constructor)
-void __fastcall _Construct(CQuake* p, const CQuake& value)
-{
-    if (p != 0)
-        new (p) CQuake(value);
-}
-}
+// void __fastcall std::_Construct<class CGameCameraManager::CQuake, class CGameCameraManager::CQuake>(class CGameCameraManager::CQuake *, class CGameCameraManager::CQuake const &)
+// Leaf: ??$_Construct@VCQuake@CGameCameraManager@@V12@@std@@YIXPAVCQuake@CGameCameraManager@@ABV12@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0069C860; MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
+// Identity (LF22, LF22_TINST_A1; best evidence, one source): the retail caller 0x00699560 (CGameCameraManager::SetEarthquakeAt) binds this address under
+//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
+//   set lists this instance (descriptive_names basis one-source:caller-binding).
+//   Was the stand-in spelling ?_Construct@N0069c860@@YIXPAUCQuake@1@ABU21@@Z.
+// Model: the caller 0x00699560's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
+//   explicit instantiation of the member (FZ2 template-instance generator, LF22 kit tool; generated at 6a7ea7844d).
+#define FABLE_RETAIL_EARTHQUAKE_PASS33
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_FULL
+#define FABLE_RETAIL_CAIGAMECAMERABASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCAMERA_CTORS
+#define FABLE_RETAIL_CRIGHTHANDEDSET
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_CONST_ACCESSORS
+#define FABLE_RETAIL_CCAMERA_FOV
+#define FABLE_RETAIL_CCAMERA_UP_DIRECTION
+#define FABLE_RETAIL_NCAMERAMODES_CTOOLS_CTOR
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
+#include "engine/CGameCameraManager.h"
+#include "engine/CWorld.h"
+#include "engine/GFFloatRandom.h"
+long FABLE_FASTCALL GFROR13(unsigned long);
+template void __fastcall std::_Construct<CGameCameraManager::CQuake, CGameCameraManager::CQuake>(CGameCameraManager::CQuake *, CGameCameraManager::CQuake const &);

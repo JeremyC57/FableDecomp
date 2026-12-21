@@ -1,0 +1,6 @@
+# leaf ??1?$vector@VCUnprovenElement_00cdb960@@V?$allocator@VCUnprovenElement_00cdb960@@@std@@@std@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCUnprovenElement_00cdb960@@@std@@QAEXPAVCUnprovenElement_00cdb960@@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@VCUnprovenElement_00cdb960@@@std@@YAXPAVCUnprovenElement_00cdb960@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCUnprovenElement_00cdb960@@V?$allocator@VCUnprovenElement_00cdb960@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy_aux@PAVCUnprovenElement_00cdb960@@@std@@YAXPAVCUnprovenElement_00cdb960@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@VCUnprovenElement_00cdb960@@@std@@YAXPAVCUnprovenElement_00cdb960@@0@Z

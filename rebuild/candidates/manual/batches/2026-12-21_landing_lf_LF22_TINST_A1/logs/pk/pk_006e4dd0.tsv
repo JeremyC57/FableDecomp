@@ -1,0 +1,10 @@
+# leaf ??1?$vector@VCActiveSoundInfo@@V?$allocator@VCActiveSoundInfo@@@std@@@std@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCActiveSoundInfo@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCActiveSoundInfo@@@std@@QAEXPAVCActiveSoundInfo@@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@VCActiveSoundInfo@@@std@@YAXPAVCActiveSoundInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCActiveSoundInfo@@V1@V?$allocator@VCActiveSoundInfo@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy_aux@PAVCActiveSoundInfo@@@std@@YAXPAVCActiveSoundInfo@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCActiveSoundInfo@@V?$allocator@VCActiveSoundInfo@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy@PAVCActiveSoundInfo@@V1@@std@@YAXPAVCActiveSoundInfo@@00@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@PAVCActiveSoundInfo@@@std@@YAXPAVCActiveSoundInfo@@0@Z

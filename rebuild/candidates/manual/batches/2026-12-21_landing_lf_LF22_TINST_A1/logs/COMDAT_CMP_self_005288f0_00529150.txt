@@ -1,0 +1,7 @@
+selection	2	2	same
+size	64	64	same
+value	0	0	same
+bytes	f4d825db9b15f9d17aeab6f37ae2b3acd7903008	f4d825db9b15f9d17aeab6f37ae2b3acd7903008	same
+relocs	1	1	same
+  reloc	+3	type 20	_malloc
+IDENTICAL

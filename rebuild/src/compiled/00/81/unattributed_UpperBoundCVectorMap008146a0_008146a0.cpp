@@ -1,39 +1,54 @@
-// CVectorMap_008146a0::UpperBound(const long&) -- binary search for the first 12-byte entry whose signed dword key at +0 is greater than the key
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008146A0, oracle length 82 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,[ecx] ; mov ecx,[ecx+4] ; sub ecx,esi ; mov eax,magic ; imul ecx ; sar edx,k ; mov ecx,edx ; shr ecx,1Fh ; add ecx,edx ; test ecx,ecx ; jle R ; mov eax,[key] ; push ebx ; push edi ; mov edi,[eax] ; L: mov eax,ecx ; cdq ; sub eax,edx ; sar eax,1 ; lea edx,[eax*N] ; mov ebx,[esi+edx*4] ; cmp edi,ebx ; lea edx,[esi+edx*4] ; jl H ; lea esi,[edx+0xc] ; or edx,-1 ; sub edx,eax ; add ecx,edx ; jmp T ; H: mov ecx,eax ; T: test ecx,ecx ; jg L ; pop edi ; pop ebx ; R: mov eax,esi ; pop esi ; ret 4
-// Dinkumware `upper_bound` over the map's contiguous 12-byte entries (count = byte span divided
-// by 12 through the multiply-by-reciprocal idiom): halve the count, and unless the key is less
-// than the middle entry's key step past the middle (`count -= half + 1`), else keep the lower
-// half; the key reference is read once. The negated comparison puts the advance in the
-// fall-through block. The manifest label is propagated; the entry's payload is opaque. One of
-// 8 bodies of this shape.
-struct SEntry {
-    long m_key;                            // +0 signed key
-    unsigned char _payload[0xc - 4];
-};
-
-struct CVectorMap_008146a0 {
-    SEntry* m_begin;
-    SEntry* m_end;
-    SEntry* UpperBound_CVectorMap_008146a0(const long& key);
-};
-
-SEntry* CVectorMap_008146a0::UpperBound_CVectorMap_008146a0(const long& key)
+// public: struct std::pair<long, class CIntelligentPointer<class CThing>> * __thiscall CVectorMap<long, class CIntelligentPointer<class CThing>, class CKeyPairCompareLess<long, class CIntelligentPointer
+// Leaf: ?UpperBound@?$CVectorMap@JV?$CIntelligentPointer@VCThing@@@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@@QAEPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@ABJ@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x008146A0; MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
+// Identity (LF22, LF22_TINST_A1; best evidence, one source): the retail caller 0x00813D00 (CTCBoastingPodium::FrameUpdate) binds this address under
+//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
+//   set lists this instance (descriptive_names basis one-source:caller-binding).
+//   Was the stand-in spelling ?UpperBound_CVectorMap_008146a0@CVectorMap_008146a0@@QAEPAUSEntry@@ABJ@Z.
+// Model: the caller 0x00813D00's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
+//   explicit instantiation of the member (FZ2 template-instance generator, LF22 kit tool; generated at 6a7ea7844d).
+#include "fable_compiler.h"
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHING_MOREACCESS
+#define FABLE_RETAIL_CQUESTMANAGER
+#define FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST
+#define FABLE_RETAIL_CQUESTMANAGER_POSTBOAST
+#define FABLE_RETAIL_CQUESTMANAGER_PODIUM
+#define FABLE_RETAIL_CTCBOASTINGPOSITION_PODIUM
+#define FABLE_RETAIL_CVECTORMAP_INLINE_LOWERBOUND
+#define FABLE_RETAIL_CVECTORMAP_PODIUM_UPPERBOUND
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_SIZE_DISTANCE
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_NOINLINE
+#define FABLE_RETAIL_CWORLD
+#include "fable_string.h"
+#include "engine/CDefPointer.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CThing.h"
+#include "engine/CTCBoastingPosition.h"
+#include "engine/CTCBoastingPodium.h"
+#include "engine/CQuestManager.h"
+#include "engine/CWorld.h"
+#ifdef _MSC_VER
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+#endif
+namespace std {
+template<> void vector<long>::push_back(const long& x)
 {
-    SEntry* first = m_begin;
-    long count = m_end - m_begin;
-    while (0 < count) {
-        long half = count / 2;
-        SEntry* mid = first + half;
-        if (!(key < mid->m_key)) {
-            first = ++mid;
-            count -= half + 1;
-        }
-        else
-            count = half;
-    }
-    return first;
+    if(this->_M_finish!=this->_M_end_of_storage._M_data){
+        _Construct(this->_M_finish,x);++this->_M_finish;
+    }else _M_insert_overflow(this->_M_finish,x,_IsPODType(),1,true);
 }
+}
+#ifdef _MSC_VER
+#pragma optimize("",on)
+#endif
+template std::pair<long, CIntelligentPointer<CThing> > * CVectorMap<long, CIntelligentPointer<CThing>, CKeyPairCompareLess<long, CIntelligentPointer<CThing> > >::UpperBound(long const &);
