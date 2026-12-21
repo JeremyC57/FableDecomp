@@ -1,0 +1,17 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0042a1e3	GEN	self	self	respell_existing_model	?clear_0042a1e3@List@@QAEXXZ	0042a1e3	
+004da3e7	GEN	self	self	respell_existing_model	?clear_004da3e7@List@@QAEXXZ	004da3e7	
+00592ccd	GEN	self	self	respell_existing_model	?clear_00592ccd@List@@QAEXXZ	00592ccd	
+00c22820	GEN	self	self	respell_existing_model	?ReleaseAndClearArgument_00c22820@@YIJPAVCTexture@@HPAX@Z	00c22820	
+00c22a20	GEN	self	self	respell_existing_model	?ReleaseAndClearArgument_00c22a20@@YIJPAVCTexture@@HPAX@Z	00c22a20	
+00c22b20	GEN	self	self	respell_existing_model	?ReleaseAndClearArgument_00c22b20@@YIJPAVCTexture@@HPAX@Z	00c22b20	
+00c2d8e0	GEN	self	self	respell_existing_model	?IsAnyMemberNonZero_00c2d8e0@@YI_NPAVCTCTavernGame@@@Z	00c2d8e0	
+00c31b60	GEN	self	self	respell_existing_model	?ForwardWithConstant_00c31b60@CMainGameComponent@@QAEXPAX@Z	00c31b60	
+00c31b70	GEN	self	self	respell_existing_model	?ForwardWithConstant_00c31b70@CMainGameComponent@@QAEXPAX@Z	00c31b70	
+00c31b80	GEN	self	self	respell_existing_model	?ForwardWithConstant_00c31b80@CMainGameComponent@@QAEXPAX@Z	00c31b80	
+00c62780	GEN	self	self	respell_existing_model	?GetMemberIfSet_00c62780@@YIPAXPAUS@@@Z	00c62780	
+00c628a0	GEN	self	self	respell_existing_model	?ForwardToMemberVirtualIfSet_00c628a0@CAIBrain@@QAEHXZ	00c628a0	
+00c628c0	GEN	self	self	respell_existing_model	?GetMemberIfSet_00c628c0@@YIPAXPAUS@@@Z	00c628c0	
+00c628d0	GEN	self	self	respell_existing_model	?ForwardToMemberVirtualIfSet_00c628d0@CAIBrain@@QAEHXZ	00c628d0	
+00c70040	GEN	self	self	respell_existing_model	?CopyBlock_00c70040@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z	00c70040	
+00c70a60	GEN	self	self	respell_existing_model	?CopyBlock_00c70a60@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z	00c70a60	

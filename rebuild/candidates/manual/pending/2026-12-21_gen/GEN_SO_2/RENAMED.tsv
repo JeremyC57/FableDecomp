@@ -1,0 +1,17 @@
+old_symbol	target
+?Clear@List@@QAEXXZ	0042a1e3
+?Clear@List@@QAEXXZ	004da3e7
+?Clear@List@@QAEXXZ	00592ccd
+?GetNoLevels@@YIJPAVCTexture@@HPAX@Z	00c22820
+?GetNoLevels@@YIJPAVCTexture@@HPAX@Z	00c22a20
+?GetNoLevels@@YIJPAVCTexture@@HPAX@Z	00c22b20
+?IsBetting@@YI_NPAVCTCTavernGame@@@Z	00c2d8e0
+?BeginInputLoading@CMainGameComponent@@QAEXPAX@Z	00c31b60
+?BeginInputLoading@CMainGameComponent@@QAEXPAX@Z	00c31b70
+?BeginInputLoading@CMainGameComponent@@QAEXPAX@Z	00c31b80
+?DrawGetWorldMap@@YIPAXPAUS@@@Z	00c62780
+?GetCurrentStateGroupDebugText@CAIBrain@@QAEHXZ	00c628a0
+?DrawGetWorldMap@@YIPAXPAUS@@@Z	00c628c0
+?GetCurrentStateGroupDebugText@CAIBrain@@QAEHXZ	00c628d0
+?Set@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z	00c70040
+?Set@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z	00c70a60

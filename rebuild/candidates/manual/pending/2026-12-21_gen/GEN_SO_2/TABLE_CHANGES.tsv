@@ -1,0 +1,17 @@
+action	symbol	target	witness	note
+add	?clear_0042a1e3@List@@QAEXXZ	0042a1e3	0042a1e3	respell_batch GEN_SO_2: the PDB spelling, bound by 0042a1e3
+add	?clear_004da3e7@List@@QAEXXZ	004da3e7	004da3e7	respell_batch GEN_SO_2: the PDB spelling, bound by 004da3e7
+add	?clear_00592ccd@List@@QAEXXZ	00592ccd	00592ccd	respell_batch GEN_SO_2: the PDB spelling, bound by 00592ccd
+add	?ReleaseAndClearArgument_00c22820@@YIJPAVCTexture@@HPAX@Z	00c22820	00c22820	respell_batch GEN_SO_2: the PDB spelling, bound by 00c22820
+add	?ReleaseAndClearArgument_00c22a20@@YIJPAVCTexture@@HPAX@Z	00c22a20	00c22a20	respell_batch GEN_SO_2: the PDB spelling, bound by 00c22a20
+add	?ReleaseAndClearArgument_00c22b20@@YIJPAVCTexture@@HPAX@Z	00c22b20	00c22b20	respell_batch GEN_SO_2: the PDB spelling, bound by 00c22b20
+add	?IsAnyMemberNonZero_00c2d8e0@@YI_NPAVCTCTavernGame@@@Z	00c2d8e0	00c2d8e0	respell_batch GEN_SO_2: the PDB spelling, bound by 00c2d8e0
+add	?ForwardWithConstant_00c31b60@CMainGameComponent@@QAEXPAX@Z	00c31b60	00c31b60	respell_batch GEN_SO_2: the PDB spelling, bound by 00c31b60
+add	?ForwardWithConstant_00c31b70@CMainGameComponent@@QAEXPAX@Z	00c31b70	00c31b70	respell_batch GEN_SO_2: the PDB spelling, bound by 00c31b70
+add	?ForwardWithConstant_00c31b80@CMainGameComponent@@QAEXPAX@Z	00c31b80	00c31b80	respell_batch GEN_SO_2: the PDB spelling, bound by 00c31b80
+add	?GetMemberIfSet_00c62780@@YIPAXPAUS@@@Z	00c62780	00c62780	respell_batch GEN_SO_2: the PDB spelling, bound by 00c62780
+add	?ForwardToMemberVirtualIfSet_00c628a0@CAIBrain@@QAEHXZ	00c628a0	00c628a0	respell_batch GEN_SO_2: the PDB spelling, bound by 00c628a0
+add	?GetMemberIfSet_00c628c0@@YIPAXPAUS@@@Z	00c628c0	00c628c0	respell_batch GEN_SO_2: the PDB spelling, bound by 00c628c0
+add	?ForwardToMemberVirtualIfSet_00c628d0@CAIBrain@@QAEHXZ	00c628d0	00c628d0	respell_batch GEN_SO_2: the PDB spelling, bound by 00c628d0
+add	?CopyBlock_00c70040@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z	00c70040	00c70040	respell_batch GEN_SO_2: the PDB spelling, bound by 00c70040
+add	?CopyBlock_00c70a60@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z	00c70a60	00c70a60	respell_batch GEN_SO_2: the PDB spelling, bound by 00c70a60
