@@ -1,0 +1,4 @@
+00694ef0.obj : error LNK2005: "void __fastcall DeleteData(struct AutoTinyVirtualObject *)" (?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z) already defined in 0067f650.obj
+006ee3d0.obj : error LNK2005: "void __fastcall DeleteData(struct AutoTinyVirtualObject *)" (?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z) already defined in 0067f650.obj
+007180c0.obj : error LNK2005: "void __fastcall DeleteData(struct AutoTinyVirtualObject *)" (?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z) already defined in 0067f650.obj
+00763a20.obj : error LNK2005: "void __fastcall DeleteData(struct AutoTinyVirtualObject *)" (?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z) already defined in 0067f650.obj

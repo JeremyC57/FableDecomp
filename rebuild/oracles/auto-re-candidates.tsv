@@ -4081,7 +4081,7 @@ address	name	length	bytes
 00f01450	CSpawnedFunc<NScript::CCS_PlayCutsceneScript>::SuspendableProcess	15	568bf18b4e38ff5634c64605015ec3
 00f01880	CSpawnedFunc<NScript::CQ_CinemaTestScript>::SuspendableProcess	15	568bf18b4e38ff5634c64605015ec3
 00668610	CCountedPointer<CCreatureActionBase>::DeleteData	11	85c974068b016a01ff10c3
-0067f650	_global::DeleteViaVtable0_0067f650	11	85c974068b016a01ff10c3
+0067f650	CCountedPointer<NHitLocations::CPhysicalPrimitiveBase>::DeleteData	11	85c974068b016a01ff10c3
 007044b0	CCountedPointer<CScriptThing>::DeleteData	11	85c974068b016a01ff10c3
 007180c0	CCountedPointer<CTCScriptedControl::CActionBase>::DeleteData	11	85c974068b016a01ff10c3
 00763a20	CCountedPointer<NShape::CSubdivisionTriangle>::DeleteData	11	85c974068b016a01ff10c3

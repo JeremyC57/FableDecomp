@@ -1,0 +1,1 @@
+$S/land_lf_LF21_DELDATA_1/own_head/0067f650.obj $S/land_lf_LF21_DELDATA_1/own_head/00694ef0.obj $S/land_lf_LF21_DELDATA_1/own_head/006ee3d0.obj $S/land_lf_LF21_DELDATA_1/own_head/006ef6f0.obj $S/land_lf_LF21_DELDATA_1/own_head/007180c0.obj $S/land_lf_LF21_DELDATA_1/own_head/00763a20.obj
