@@ -1,0 +1,2 @@
+00990430	??$_Destroy@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@std@@YAXPAU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@0@@Z	listed: unbooked, unreached
+00990430	?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@I@Z	listed: unbooked, unreached

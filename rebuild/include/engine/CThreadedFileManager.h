@@ -65,6 +65,12 @@ private:
         FILE_LOADING_STATUS_READ_COMPLETED, FILE_LOADING_STATUS_FINISHED
     };
 #endif
+#ifdef FABLE_RETAIL_CTHREADEDFILEMANAGER_CFILEOBJECT_PUBLIC
+    // Per-TU opt-in (B_PRIVNEST_1, row 0x00990430 _Rb_tree<unsigned long, pair<const unsigned long, CFileObject*>, ..>::erase(iterator)):
+    // re-exposes only the nested CFileObject name to the row's explicit instantiation (VC7.1 RTM 3077 applies access checking there,
+    // C2248). Access does not enter the mangled name or the bytes; no member, layout or other access change. Default off.
+public:
+#endif
     class CFileObject {
     public:
 #ifdef FABLE_RETAIL_CTHREADEDFILE_CLOSE_STREAMS_PASS30
@@ -80,6 +86,9 @@ private:
         double ReadStartTimeStamp;
         double RequestTimeStamp;
     };
+#ifdef FABLE_RETAIL_CTHREADEDFILEMANAGER_CFILEOBJECT_PUBLIC
+private:
+#endif
     class CPendingObjectSortKey {
     public:
         CFileObject* Object;
