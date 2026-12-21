@@ -1,0 +1,2 @@
+includer	00ac7a90	rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCVertexPairContraction_ContainsAllVertices_00ac7a90.cpp	../src/compiled/00/ac/QuadricOptimiserInternalsCVertexPairContraction_HasVertex_00ac7990.cpp	rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCVertexPairContraction_HasVertex_00ac7990.cpp	carried
+include_gate: 2 changed path(s), 1 includer line(s) (0 not carried, 0 flags_differ); 1 src/compiled include(s) checked in 5 file(s)

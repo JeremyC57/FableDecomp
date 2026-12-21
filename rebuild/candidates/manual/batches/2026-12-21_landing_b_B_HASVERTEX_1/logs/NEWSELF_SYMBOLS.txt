@@ -1,0 +1,1 @@
+?HasVertex@CVertexPairContraction@QuadricOptimiserInternals@@QAE_NK@Z

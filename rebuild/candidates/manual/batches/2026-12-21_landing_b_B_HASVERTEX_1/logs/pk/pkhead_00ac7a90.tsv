@@ -1,0 +1,13 @@
+# leaf ?ContainsAllVertices@CVertexPairContraction@QuadricOptimiserInternals@@QAE_NABVCIndexList@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CIndexConstIterator@@QAE@PAUSIndexNode@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??DCIndexConstIterator@@QBEABKXZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9CIndexConstIterator@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?_M_increment@CIndexConstIterator@@SAPAUSIndexNode@@PAU2@@Z
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??ECIndexConstIterator@@QAEAAU0@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@CIndexSet@@QBE?AUCIndexConstIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CIndexSet@@QBE?AUCIndexConstIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?Begin@CIndexList@QuadricOptimiserInternals@@QBE?AUCIndexConstIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?End@CIndexList@QuadricOptimiserInternals@@QBE?AUCIndexConstIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?Size@?$CArray@UCSubContraction@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@UCSubContraction@@@@QBEABUCSubContraction@@K@Z
+EQ	EQ	00ac7990	a,b,c	strong	72	72	y	y	?HasVertex@CVertexPairContraction@QuadricOptimiserInternals@@QAE_NK@Z

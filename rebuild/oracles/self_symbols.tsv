@@ -20093,7 +20093,7 @@ address	symbol	status	leaf_given
 00ac7030	?IsDegenerate@COptimisedFace@QuadricOptimiserInternals@@QBE_NXZ	MATCH	
 00ac7050	?Initialise@CQuadric@QuadricOptimiserInternals@@QAEXABVC3DVector@@0M@Z	MATCH	Initialise
 00ac7940	?RemapIndex@CVertexPairContraction@QuadricOptimiserInternals@@QAEXKK@Z	MATCH	?RemapIndex@CVertexPairContraction@QuadricOptimiserInternals@@QAEXKK@Z
-00ac7990	?Contains@CPairList_00ac7990@@QAE_NPAX@Z	MATCH	Contains
+00ac7990	?HasVertex@CVertexPairContraction@QuadricOptimiserInternals@@QAE_NK@Z	MATCH	?HasVertex@CVertexPairContraction@QuadricOptimiserInternals@@QAE_NK@Z
 00ac7b00	?CleanUp@CVertexPairContraction@QuadricOptimiserInternals@@QAEXXZ	MATCH	CleanUp
 00ac7e10	?FindFaceTextureTangents@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXAAVCOptimisedFace@2@@Z	RELOCATION_MATCH	?FindFaceTextureTangents@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXAAVCOptimisedFace@2@@Z
 00ac7fc0	?HasPairContraction@COptimisedVertex@QuadricOptimiserInternals@@QBE_NK@Z	RELOCATION_MATCH	?HasPairContraction@COptimisedVertex@QuadricOptimiserInternals@@QBE_NK@Z

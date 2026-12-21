@@ -1,0 +1,16 @@
+# leaf ?HasVertex@CVertexPairContraction@QuadricOptimiserInternals@@QAE_NK@Z  source_a=yes  
+EQ	EQ	004292c0	b,c	pickany	44	44	n	n	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+EQ	EQ	0041c830	b	pickany	22	22	n	n	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@std@@QBEABKXZ
+EQ	EQ	00ad0a30	b,c	pickany	62	62	n	n	??E?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCSubContraction@QuadricOptimiserInternals@@V?$allocator@VCSubContraction@QuadricOptimiserInternals@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCSubContraction@QuadricOptimiserInternals@@V?$allocator@VCSubContraction@QuadricOptimiserInternals@@@std@@@std@@QAEPAVCSubContraction@QuadricOptimiserInternals@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@std@@QAE@PAU?$_Rb_tree_node@K@1@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@VCSubContraction@QuadricOptimiserInternals@@@@QAEAAVCSubContraction@QuadricOptimiserInternals@@I@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QBE?AU?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QBE?AU?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QBE?AU?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QBE?AU?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?Begin@CIndexList@QuadricOptimiserInternals@@QBE?AU?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@std@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?End@CIndexList@QuadricOptimiserInternals@@QBE?AU?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@std@@XZ
+EQ	EQ	00ac7a90	b	strong	104	104	n	n	?ContainsAllVertices@CVertexPairContraction@QuadricOptimiserInternals@@QAE_NABVCIndexList@2@@Z

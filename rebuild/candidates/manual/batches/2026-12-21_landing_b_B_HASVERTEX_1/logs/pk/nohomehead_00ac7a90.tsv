@@ -1,0 +1,11 @@
+??0CIndexConstIterator@@QAE@PAUSIndexNode@@@Z
+??9CIndexConstIterator@@QBE_NABU0@@Z
+??A?$CArray@UCSubContraction@@@@QBEABUCSubContraction@@K@Z
+??DCIndexConstIterator@@QBEABKXZ
+??ECIndexConstIterator@@QAEAAU0@XZ
+?Begin@CIndexList@QuadricOptimiserInternals@@QBE?AUCIndexConstIterator@@XZ
+?End@CIndexList@QuadricOptimiserInternals@@QBE?AUCIndexConstIterator@@XZ
+?Size@?$CArray@UCSubContraction@@@@QBEKXZ
+?_M_increment@CIndexConstIterator@@SAPAUSIndexNode@@PAU2@@Z
+?begin@CIndexSet@@QBE?AUCIndexConstIterator@@XZ
+?end@CIndexSet@@QBE?AUCIndexConstIterator@@XZ

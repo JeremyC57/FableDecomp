@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00ac7a90   RELOCATION_MATCH PASS   ContainsAllVertices
+
+WINS: 1
+  00ac7a90 RELOCATION_MATCH QuadricOptimiserInternals::CVertexPairContraction::?ContainsAllVertices@CVertexPairContraction@QuadricOptimiserInternals@@QAE_NABVCIndexList@2@@Z

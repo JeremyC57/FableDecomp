@@ -139,6 +139,13 @@ class CVertexPairContraction {public:
  // (right after CleanUp 0x00C61090; retail 0x00AC8360 calls CleanUp 0x00AC7B00 first). Out of line in retail; declaration only.
  bool IsIllegal();                                                                                  // 0x00AC8360
 #endif
+#ifdef FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION_HASVERTEX
+ // Opt-in (B3, rows 0x00AC7990 / 0x00AC7A90): Ego_r.pdb / FableWin.pdb ?HasVertex@CVertexPairContraction@QuadricOptimiserInternals@@QAE_NK@Z
+ // (0x00AC7990: is the index either end of a sub-contraction) and ?ContainsAllVertices@CVertexPairContraction@QuadricOptimiserInternals@@QAE_NABVCIndexList@2@@Z
+ // (0x00AC7A90, its caller). Declarations only: both bodies are in the unit of row 0x00AC7990 (one retail compiland, Option S).
+ bool HasVertex(unsigned long index);                                                               // 0x00AC7990
+ bool ContainsAllVertices(const CIndexList& vertices);                                              // 0x00AC7A90
+#endif
 };
 class CContractionReference {public:
  CCountedPointer<CVertexPairContraction> Contraction;unsigned long SubIndex;

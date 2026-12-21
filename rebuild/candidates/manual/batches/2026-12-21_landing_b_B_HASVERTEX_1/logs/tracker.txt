@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00ac7990	split_fixable	->	agree_pdb	1	?HasVertex@CVertexPairContraction@QuadricOptimiserInternals@@QAE_NK@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
