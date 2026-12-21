@@ -6,7 +6,8 @@ considered: scripts, changes to our existing generators, and new custom tools or
 the symbol map, the census, the row files and the link probe, then decides by itself which name each address should carry,
 which callers and callees must change to match, and what edit makes that happen. It then emits kits that pass our gates.
 
-You plan and pilot. You do not land. Report to main (SendMessage to "main").
+You plan and pilot. You do not land. Your final message is your report to main (the coordinator). Keep a running log in
+`$S/auto1/PROGRESS.md` (one line per finished step, with the time) so main can follow you.
 `$S` = /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad.
 
 ## 1. What "link-breaking" means
@@ -38,7 +39,10 @@ Groups (rebuild/candidates/manual/naming/link_first/README.md; each address take
 | 2 | 1,453 |
 | 3 | 71 |
 
-Refresh 40 was stopped at the pause; run a fresh census first.
+**Census refresh 40 is running now (main started it 2026-12-21 17:11 UTC at 70ffef6094; about 4 h, 2 workers).** Do not run
+the census yourself. Build your tools against `$S/census/NAMES_r39.tsv`; when `$S/census/final_refresh40.log` ends with
+`FINAL_OK <sha>`, re-join every pool on `$S/census/out/trk/real/NAMES.tsv` and report the r39 -> r40 change. Until then
+`$S/census/out` is partial (being rebuilt): do not read it.
 
 **Shipped and queued to land (about 594 rows; treat as done, but check them at the next census):** LF22_TINST_A1, LF22_LIST_1, GEN_SO_P1 and GEN_SO_2 (link-only), GEN_B04, GEN_V01, GEN_V02, LF21_VECOVF_1, PB1_TINST_2 (`agents/coordinator/landq/landq.paused.txt`).
 
@@ -185,11 +189,13 @@ short:
 - **Prior research (read in full):**
   - `research/fz2/PLAN.md` and `FZ1_FEASIBILITY.md`; FZ2 tools in `research/fz2/tools` (tinst.py, tokresp.py, analyze.py,
     coff.py, build_some.py);
-  - `$S/fz2/work/targets.json`, `TINST_PASS.tsv`, `breb_A.jsonl`.
+  - `$S/fz2/work/targets.json`, `$S/fz2/work/breb_A.jsonl`, `$S/fz2/TINST_PASS.tsv`.
 - **Agent states and tools:**
-  - `$S/gen4/` (gen_kit2, gtable.py, AGENT_ROWS.tsv, PID_FOR_LF22.tsv);
-  - `$S/p9_lf22/` (tchain3.sh, relpair.py, HELD_ROWS.tsv);
-  - `$S/p9_pb1/` (gen_tok.py, tokresp_pb1.py, STATE);
+  - `$S/gen4/` (`tools/gen_kit2.py`, `tools/gtable.py`, `AGENT_ROWS.tsv`, `PID_FOR_LF22.tsv`; committed state in
+    `rebuild/candidates/manual/naming/link_first/agents/state/GEN4/`);
+  - `$S/p9_lf22/` (tchain3.sh, relpair.py, HELD_ROWS.tsv; committed state `agents/state/LF22/`);
+  - `$S/p9_pb1/` (`tools/gen_tok.py`, `tools/tokresp_pb1.py`; committed state `agents/state/PB1/`). `$S/wt_mc1` is PB1's
+    dirty worktree: read it, never edit it;
   - `$S/lb1/` (link-probe prep).
 - **Pipeline:** tools/decomp_pipeline (verify_and_land.py, respell_batch.py, hdr_gate.py, pipeline5/pl_decledit.py,
   decl_check.py); landing runner `$S/landq3.sh`; ship `$S/lfc/ship.sh`.
@@ -197,7 +203,16 @@ short:
 ## 5. How to work
 
 - Build a pinned scratch tree with `git archive <sha>` (about 1 GB), not a worktree of the repo.
-- Use the FIFO gate slot (`$S/lfc/gate_slot.sh`) for compiles. Two agents are already compiling, so keep to 2 workers.
+- Use the FIFO gate slot (`$S/gate_slot.sh`) for gate runs. The census holds 2 of the 4 cores until it finishes, so keep to
+  2 workers of your own.
+- Wine: the prefix is warm. Never run `wineserver -k` or a bare `pkill cl.exe` (shared prefix: it kills the census). A
+  compile can spin forever after an error: run every compile under `timeout`, preflight new sources at /Od, and stop a
+  stuck one by its own PID.
+- **Disk is the hard limit: 5.1 GB free at the start, floor 4 GB, and the census cache grows.** Do not make a full
+  `git archive` tree; archive only the subset FZ2 used (`rebuild/{src,include,sdk,oracles,manifest}
+  rebuild/build_candidates.ps1 tools/decomp_pipeline tools/artifact_layout.py`, about 581 MB), delete your own objects as
+  you go, run `df -h /` before every large step, and stop and report if free space falls below 4.3 GB. Do not delete
+  anything you did not create.
 - Measure before you recommend. Any number you didn't measure is marked "estimate" with its source.
 - You may write new tools in `$S/auto1/tools`. A tool that works and is general enough to keep goes in
   `research/auto1/tools`, and main commits it.
@@ -209,3 +224,23 @@ short:
   - a short report to main with the ranked table and the decisions needed.
 
   Keep PDB-derived names out of anything meant for the repo.
+
+## 6. What the measurements must show (added by main, 2026-12-21)
+
+The last two research passes were too optimistic: FZ2's lab rates did not survive the real pools (the generator's 83 % became
+48 % on LF22's first pass; the self-only rename pool of 403 was 123). So:
+- For every method you rank, take **at least one pilot kit through the full gate in scratch, unshipped**: `land_check.sh`
+  including step 6b, and the tracker-move simulation. Report the **gate-surviving rate separately from the compile-pass
+  rate**. A method with no gated pilot is ranked below every method with one, and its rate is marked "estimate".
+- Deliver **address lists, not only counts**: one TSV (`$S/auto1/ASSIGN.tsv`: address, group, status, bucket, method, reason)
+  in which every open address is assigned to exactly one method (or `hand` / `blocked`, with the reason).
+- Subtract from every pool the 8 parked kits in `$S/landq.txt.paused_1244` and the paused built-not-shipped kits
+  (`agents/state/{GEN4,LF22,PB1}`, `docs/journal/2026-12/2026-12-21_link_first_pause.md` "Built or gated, not shipped").
+  Those are assigned to their kit, not to a new method.
+- Gate pilots: the gate chains are the agents' own (LF22 `$S/p9_lf22/tchain3.sh`, GEN4 `$S/gen4/tools/gen_kit2.py` and its
+  gate, PB1 `kchain2.sh` / `tools/gchain.sh` in `$S/p9_pb1`); read them to see which worktree each one uses. There is no disk
+  for a new 4 GB worktree. You may borrow **`$S/wt_gen4` only** (GEN4 is paused; it is clean at d99125f207): write its HEAD
+  and `git status` to PROGRESS.md first, run your pilot gates there (copy a chain and point it at wt_gen4; never edit the
+  agents' own scripts), and when you finish leave it clean at d99125f207 again (`git -C $S/wt_gen4 status` empty). Never
+  use `$S/wt_coord`, `wt_census`, `wt_gen1`, `wt_p3_root`, `wt_mc1` or `/home/user/FableDecomp`, and never ship, queue or
+  commit a pilot kit.
