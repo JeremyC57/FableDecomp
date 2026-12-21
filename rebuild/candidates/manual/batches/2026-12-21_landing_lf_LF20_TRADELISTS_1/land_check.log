@@ -1,0 +1,82 @@
+[step 0] 01:15:25 +1s
+[step 0b] 01:15:39 +15s
+[step 0e] 01:15:44 +20s
+header snapshot: 4 staged sources / tests (0 new); HDR_AS_HEAD 0 rows
+[step 1] 01:15:45 +21s
+include_gate: 4 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 9 file(s)
+placeholder_gate: 5 staged files, 0 new placeholder identifiers
+[step 1e] 01:15:47 +23s
+header policy: 4 staged sources / tests, 0 gained warnings, 4 notes (HDR_GATE.txt)
+[step 1b] 01:15:48 +24s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 4
+[step 2] 01:15:48 +24s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+relabel 2 rows
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 01:15:50 +26s
+table lines 4 to apply; 0 adds already in the table
+{'delete': 2, 'add': 2} misses 0
+multi-target before 39 after 39 new []
+self_symbols lines added 2 replaced (in-place rows) 2
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 943, now 942; widened or new 0
+respelt selves 4; descriptive lines left on an old spelling 0
+[step 3d] 01:15:51 +27s
+orphan check: 3 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15598 live self addresses added)
+orphan check: 3 symbols lose their last address
+orphan check: 279 landed candidate objects
+orphan check: symbol cache 279 hits, 0 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ?Add@Sub@@QAEXPAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FID_conflict_max_size@@YIKPAUFID_conflict_max_size_Overlay@@PAXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindLessOrEqual_Copy@BinarySearchTreeOverlay@@QAEPAXPBK@Z: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 01:16:25 +61s
+# residual binders: 0
+[step 4] 01:16:31 +67s
+regrade 4 / 4 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 01:16:37 +73s
+header includers to check 94 via 1 headers
+header equivalence: 94 includers, 4 differ (kit rows only: yes)
+[step 4w] 01:16:46 +82s
+datum witnesses: none
+[step 4p] 01:16:46 +82s
+einit proc anchors: none; einit thunks: none
+[step 5] 01:16:46 +82s
+0042cd3e no-home pick-any copies gained 8: booked and graded EQ 0, listed (unbooked, unreached) 8, stopping 0 (static / strong copies with no address, not graded: 0)
+0042cd61 no-home pick-any copies gained 8: booked and graded EQ 0, listed (unbooked, unreached) 8, stopping 0 (static / strong copies with no address, not graded: 0)
+0042d437 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+0042d44a no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 2 NOADDR 20 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 20 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 01:16:57 +93s
+vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 01:16:57 +93s
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 4 new selves (orphan cache census)
+strong-definition pre-check: 4 row objects, 0 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 4 new selves (0 homes define no copy, 0 anonymous-namespace), 16 candidate objects read (4 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 01:18:06 +162s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 01:18:06 +162s
+[step 7d] 01:18:07 +163s
+leaf equality 0042cd3e: LEAFEQ PASS (35 bytes, 1 relocations, map 2 lines)
+leaf equality 0042cd61: LEAFEQ PASS (35 bytes, 1 relocations, map 2 lines)
+leaf equality 0042d437: LEAFEQ PASS (19 bytes, 1 relocations, map 2 lines)
+leaf equality 0042d44a: LEAFEQ PASS (19 bytes, 1 relocations, map 2 lines)
+[step 7b] 01:18:10 +166s
+owner link: 4 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=3; LNK2005 symbols or definers gained 0
+[step 8] 01:18:11 +167s
+moves 6 expected 6
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 01:18:25 +181s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 01:18:25 +181s
+[step end] 01:18:25 +181s
+steps (s): 0=14 0b=5 0e=1 1=2 1e=1 1b=0 2=2 3=1 3d=34 3b=6 4=6 4b=9 4w=0 4p=0 5=11 6=0 6b=69 7=0 7c=1 7d=3 7b=1 8=14 9=0 10=0 total=181
+KIT_LF20_TRADELISTS_1_GATES_PASS

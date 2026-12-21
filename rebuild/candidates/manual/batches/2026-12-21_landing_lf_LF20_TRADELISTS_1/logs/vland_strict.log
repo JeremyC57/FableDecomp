@@ -1,0 +1,13 @@
+addr       parity           behav  name
+0042cd3e   WARN STANDIN_LEAF ?GetNumberOfSellItems@CTCInventoryTrade@@QBEJPAVCComponent@NUISystem@@@Z (catalog FID_conflict:max_size; names another function)
+0042cd3e   RELOCATION_MATCH PASS   FID_conflict:max_size
+0042cd61   WARN STANDIN_LEAF ?GetNumberOfBuyItems@CTCInventoryTrade@@QBEJPAVCComponent@NUISystem@@@Z (catalog FID_conflict:max_size; names another function)
+0042cd61   RELOCATION_MATCH PASS   FID_conflict:max_size
+0042d437   RELOCATION_MATCH PASS   RemoveFromItemSellList
+0042d44a   RELOCATION_MATCH PASS   RemoveFromItemBuyList
+
+WINS: 4
+  0042cd3e RELOCATION_MATCH _global::?GetNumberOfSellItems@CTCInventoryTrade@@QBEJPAVCComponent@NUISystem@@@Z
+  0042cd61 RELOCATION_MATCH _global::?GetNumberOfBuyItems@CTCInventoryTrade@@QBEJPAVCComponent@NUISystem@@@Z
+  0042d437 RELOCATION_MATCH CTCInventoryTrade::?RemoveFromItemSellList@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@@Z
+  0042d44a RELOCATION_MATCH CTCInventoryTrade::?RemoveFromItemBuyList@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@@Z

@@ -372,8 +372,8 @@ address	symbol	status	leaf_given
 0042c8a8	?CTCBase_FindInterfaceType_0xd0@CTCd0@@QAE_NPAH@Z	RELOCATION_MATCH	CTCBase_FindInterfaceType_0xd0
 0042c8f4	?CTCBase_FindInterfaceType_0xfc@CTCfc@@QAE_NPAH@Z	RELOCATION_MATCH	CTCBase_FindInterfaceType_0xfc
 0042cb90	?_M_copy@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@AAEPAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@PAU32@0@Z	RELOCATION_MATCH	?_M_copy@
-0042cd3e	?FID_conflict_max_size@@YIKPAUFID_conflict_max_size_Overlay@@PAXK@Z	RELOCATION_MATCH	FID_conflict:max_size
-0042cd61	?FID_conflict_max_size@@YIKPAUFID_conflict_max_size_Overlay@@PAXK@Z	RELOCATION_MATCH	FID_conflict:max_size
+0042cd3e	?GetNumberOfSellItems@CTCInventoryTrade@@QBEJPAVCComponent@NUISystem@@@Z	RELOCATION_MATCH	?GetNumberOfSellItems@CTCInventoryTrade@@QBEJPAVCComponent@NUISystem@@@Z
+0042cd61	?GetNumberOfBuyItems@CTCInventoryTrade@@QBEJPAVCComponent@NUISystem@@@Z	RELOCATION_MATCH	?GetNumberOfBuyItems@CTCInventoryTrade@@QBEJPAVCComponent@NUISystem@@@Z
 0042cda6	?Forward_CForwarder_0042cda6@CForwarder_0042cda6@@QAE?AUSResult@@USHandle@@PAX@Z	RELOCATION_MATCH	Forward_CForwarder_0042cda6
 0042cde0	?erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@@std@@QAEIABQAVCComponent@NUISystem@@@Z	RELOCATION_MATCH	?erase@?$_Rb_tree@
 0042ce29	?Forward_CForwarder_0042ce29@CForwarder_0042ce29@@QAE?AUSResult@@USHandle@@PAX@Z	RELOCATION_MATCH	Forward_CForwarder_0042ce29
@@ -31750,3 +31750,5 @@ address	symbol	status	leaf_given
 0091ffe0	?_M_insert_overflow@?$vector@PBVCThingObject@@V?$allocator@PBVCThingObject@@@std@@@std@@IAEXPAPBVCThingObject@@ABQBV3@ABU__true_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@PBVCThingObject@@V?$allocator@PBVCThingObject@@@std@@@std@@IAEXPAPBVCThingObject@@ABQBV3@ABU__true_type@2@I_N@Z
 00b389d0	?_M_insert_overflow@?$vector@PAVCEngineScene@@V?$allocator@PAVCEngineScene@@@std@@@std@@IAEXPAPAVCEngineScene@@ABQAV3@ABU__true_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@PAVCEngineScene@@V?$allocator@PAVCEngineScene@@@std@@@std@@IAEXPAPAVCEngineScene@@ABQAV3@ABU__true_type@2@I_N@Z
 00ad0a30	??E?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@std@@QAEAAU01@XZ	RELOCATION_MATCH	??E?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@std@@QAEAAU01@XZ
+0042d437	?RemoveFromItemSellList@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@@Z	RELOCATION_MATCH	?RemoveFromItemSellList@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@@Z
+0042d44a	?RemoveFromItemBuyList@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@@Z	RELOCATION_MATCH	?RemoveFromItemBuyList@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@@Z

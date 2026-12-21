@@ -351,6 +351,29 @@ public:
     NUISystem::CComponent* PTop_Level_List;                                        // +0x220
     NUISystem::CComponent* PCurrentOpenTradeMenu;                                  // +0x224
     float AccumFadeTime;                                                           // +0x228
+#ifdef FABLE_RETAIL_CTCINVENTORYTRADE_ITEMLISTS_INLINE
+    // Opt-in (LF20, rows 0x0042CD3E / 0x0042CD61 / 0x0042D437 / 0x0042D44A): Ego_r.pdb + FableWin.pdb
+    // ?GetNumberOfSellItems / ?GetNumberOfBuyItems@CTCInventoryTrade@@QBEJPAVCComponent@NUISystem@@@Z and ?RemoveFromItemSellList /
+    // ?RemoveFromItemBuyList@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@@Z, defined in the class header (Ego_r C13 line records:
+    // tc_inventory_trade.hpp lines 151-178, emitted in ui_manager.obj), so retail emits them as pick-any COMDATs in the UI manager's TU
+    // (0x0042CD3E / 0x0042CD61 / 0x0042D437 / 0x0042D44A, called by NUISystem::CManager::Action 0x0041E6D3). The map members' find /
+    // erase(const key&) are STLport's inline wrappers over the out-of-line tree _M_find 0x0042B4F3 / erase 0x0042CDE0, so an includer
+    // also defines FABLE_RETAIL_STLP_TREE_CONSTFIND (const find over _M_find), FABLE_RETAIL_CUTSCENE_SOUND_KEY_LOOKUP_PASS32 (the
+    // non-template _M_find declaration) and FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY before fable_map.h. Default off.
+public:
+    long GetNumberOfSellItems(NUISystem::CComponent* item) const {
+        std::map<NUISystem::CComponent*,std::pair<long,long> >::const_iterator it = ItemsToSell.find(item);
+        if (it != ItemsToSell.end()) return it->second.second;
+        return -1;
+    }
+    long GetNumberOfBuyItems(NUISystem::CComponent* item) const {
+        std::map<NUISystem::CComponent*,std::pair<long,long> >::const_iterator it = ItemsToBuy.find(item);
+        if (it != ItemsToBuy.end()) return it->second.second;
+        return -1;
+    }
+    void RemoveFromItemSellList(NUISystem::CComponent* item) { ItemSellLists.erase(item); }
+    void RemoveFromItemBuyList(NUISystem::CComponent* item) { ItemBuyLists.erase(item); }
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYTRADE_SHOWWARNINGIFNEEDED
 // Opt-in (agent DEF2, 2026-12-06; row 0x0059DABB): Ego_r.pdb 0x00609C4D / FableWin.pdb 0x0231C570 ?ShowWarningIfNeeded@CTCInventoryTrade@@QAEXXZ
 // (public, non-virtual; out of line at 0x0059DABB, called by CWorld::EACloseHeroInformationScreen 0x0062B3F0). Declaration only (no layout change).

@@ -1,0 +1,2 @@
+0042cd61.obj : error LNK2005: "unsigned long __fastcall FID_conflict_max_size(struct FID_conflict_max_size_Overlay *,void *,unsigned long)" (?FID_conflict_max_size@@YIKPAUFID_conflict_max_size_Overlay@@PAXK@Z) already defined in 0042cd3e.obj
+0042d44a.obj : error LNK2005: "public: void __thiscall T::Add(int)" (?Add@T@@QAEXH@Z) already defined in 0042d437.obj

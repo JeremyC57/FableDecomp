@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	0042b4f3	split_unknown	->	agree_std	1	?_M_find@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@ABQAVCComponent@NUISystem@@@Z
+MOVE	0042cd3e	split_fixable	->	agree_pdb	1	?GetNumberOfSellItems@CTCInventoryTrade@@QBEJPAVCComponent@NUISystem@@@Z
+MOVE	0042cd61	split_fixable	->	agree_pdb	1	?GetNumberOfBuyItems@CTCInventoryTrade@@QBEJPAVCComponent@NUISystem@@@Z
+MOVE	0042cde0	split_unknown	->	agree_std	1	?erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@@std@@QAEIABQAVCComponent@NUISystem@@@Z
+MOVE	0042d437	split_fixable	->	agree_pdb	1	?RemoveFromItemSellList@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@@Z
+MOVE	0042d44a	split_fixable	->	agree_pdb	1	?RemoveFromItemBuyList@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

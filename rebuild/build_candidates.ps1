@@ -76833,14 +76833,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0042d437'
-        Module = '_global'
+        Module = 'CTCInventoryTrade'
         Source = '00/42/CTCInventoryAbilities_AddLearnedExpression_0042d437.cpp'
         TestSource = '00/42/CTCInventoryAbilities_AddLearnedExpression_0042d437_test.cpp'
         PassPattern = 'PASS_0042d437'
     }
     [pscustomobject]@{
         Address = '0042d44a'
-        Module = '_global'
+        Module = 'CTCInventoryTrade'
         Source = '00/42/CTCInventoryAbilities_AddLearnedExpression_0042d44a.cpp'
         TestSource = '00/42/CTCInventoryAbilities_AddLearnedExpression_0042d44a_test.cpp'
         PassPattern = 'PASS_0042d44a'

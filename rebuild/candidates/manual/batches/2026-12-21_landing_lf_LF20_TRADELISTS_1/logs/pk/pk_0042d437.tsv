@@ -1,0 +1,3 @@
+# leaf ?RemoveFromItemSellList@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?erase@?$map@PAVCComponent@NUISystem@@PAV12@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@@std@@QAEIABQAVCComponent@NUISystem@@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Get@?$CAddressOfRemoveFromItemSellList@$H?RemoveFromItemSellList@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@@ZA@@?A0x21aa2e4e@@SAP8CTCInventoryTrade@@AEXPAVCComponent@NUISystem@@@ZXZ

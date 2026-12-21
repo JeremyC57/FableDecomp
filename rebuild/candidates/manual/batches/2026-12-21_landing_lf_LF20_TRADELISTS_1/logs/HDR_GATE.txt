@@ -1,0 +1,4 @@
+NOTE	rebuild/src/compiled/00/42/global_FIDconflictmaxsize_0042cd3e.cpp: new local class CAddressOfGetNumberOfSellItems (no shared header)
+NOTE	rebuild/src/compiled/00/42/global_FIDconflictmaxsize_0042cd61.cpp: new local class CAddressOfGetNumberOfBuyItems (no shared header)
+NOTE	rebuild/src/compiled/00/42/CTCInventoryAbilities_AddLearnedExpression_0042d437.cpp: new local class CAddressOfRemoveFromItemSellList (no shared header)
+NOTE	rebuild/src/compiled/00/42/CTCInventoryAbilities_AddLearnedExpression_0042d44a.cpp: new local class CAddressOfRemoveFromItemBuyList (no shared header)
