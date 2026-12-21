@@ -2356,7 +2356,7 @@ address	symbol	status	leaf_given
 004ad930	??_GCBufferOwner_004ad930@@QAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_CBufferOwner_004ad930
 004ad960	??1CRetailTree_erase004aa650@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase004aa650@
 004adb50	?_M_insert_overflow@CTestQuestVector@@QAEXPAVCTestQuest@@ABV2@ABU__false_type@std@@I_N@Z	RELOCATION_MATCH	_M_insert_overflow
-004adc70	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
+004adc70	?clear@?$map@VCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@4@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$map@VCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@4@@std@@QAEXXZ
 004adcb0	??$CopyIfFlagSet@U_ThingListIterator@@U_ThingBackInsertIterator@@@@YI?AU_ThingBackInsertIterator@@U_ThingListIterator@@0U0@@Z	RELOCATION_MATCH	CopyIfFlagSet
 004adf40	?PushBack_CElement28_004a89d0_004adf40@CRetailVector_CElement28_004a89d0@@QAEXABUCElement28_004a89d0@@@Z	RELOCATION_MATCH	PushBack_CElement28_004a89d0_004adf40
 004adff0	??1CRetailTree_erase004ad690@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase004ad690@
@@ -8230,7 +8230,7 @@ address	symbol	status	leaf_given
 006c3090	?Decrement@CRetailTreeIterator@@QAEAAU1@XZ	MATCH	Decrement
 006c3410	?insert_unique@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@2@@Z	RELOCATION_MATCH	?insert_unique@?$_Rb_tree@
 006c3510	?_Destroy_StringRecord14@@YIXPAUSStringRecord14@@0@Z	RELOCATION_MATCH	_Destroy_StringRecord14
-006c3560	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
+006c3560	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@3@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@3@@std@@QAEXXZ
 006c3a70	?Destroy_006c3a70@@YIXPAUCNamedEntryList_006c3a70@@@Z	RELOCATION_MATCH	Destroy_006c3a70
 006c3ac0	?Reset@CCountedPointer_006c3a70@@QAEXPAX@Z	RELOCATION_MATCH	Reset
 006c3b50	?OnRemove@CTCFadeOutAndIn@@UAEXXZ	MATCH	?OnRemove@CTCFadeOutAndIn@@UAEXXZ
@@ -31961,3 +31961,4 @@ address	symbol	status	leaf_given
 008f9de0	?clear_008f9de0@List@@QAEXXZ	RELOCATION_MATCH	?clear_008f9de0@List@@QAEXXZ
 00cd2247	?Increment_00cd2247@T@@QAEPAU1@XZ	RELOCATION_MATCH	?Increment_00cd2247@T@@QAEPAU1@XZ
 00cd2290	?Increment_00cd2290@T@@QAEPAU1@XZ	RELOCATION_MATCH	?Increment_00cd2290@T@@QAEPAU1@XZ
+004ad690	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@2@@Z	RELOCATION_MATCH	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@2@@Z

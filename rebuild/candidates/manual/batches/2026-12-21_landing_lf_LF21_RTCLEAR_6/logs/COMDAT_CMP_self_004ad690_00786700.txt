@@ -1,0 +1,10 @@
+selection	2	2	same
+size	108	108	same
+value	0	0	same
+bytes	311cd1217094c3ad18cd2ce440b218f8d222772d	311cd1217094c3ad18cd2ce440b218f8d222772d	same
+relocs	4	4	same
+  reloc	+1c	type 20	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@2@@Z
+  reloc	+41	type 20	??3@YAXPAX@Z
+  reloc	+51	type 20	??1CCharString@@QAE@XZ
+  reloc	+57	type 20	_free
+IDENTICAL

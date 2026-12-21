@@ -1,0 +1,10 @@
+addr       parity           behav  name
+004adc70   RELOCATION_MATCH PASS   RbTree_Clear_004adc70
+006c3560   RELOCATION_MATCH PASS   RbTree_Clear_006c3560
+006c35e0   WARN SHARED_HEADER_AVAILABLE CSkeletalMorphResourceManager (engine/CSkeletalMorphResourceManager.h)
+006c35e0   RELOCATION_MATCH PASS   UnloadBoneConfigs
+
+WINS: 3
+  004adc70 RELOCATION_MATCH _global::?clear@?$map@VCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@4@@std@@QAEXXZ
+  006c3560 RELOCATION_MATCH _global::?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@3@@std@@QAEXXZ
+  006c35e0 RELOCATION_MATCH CSkeletalMorphResourceManager::?UnloadBoneConfigs@CSkeletalMorphResourceManager@@QAEXXZ

@@ -29,7 +29,10 @@ public:
     _Base_ptr& _M_root() const { return _M_header._M_data->_M_parent; }
     _Base_ptr& _M_leftmost() const { return _M_header._M_data->_M_left; }
     _Base_ptr& _M_rightmost() const { return _M_header._M_data->_M_right; }
+    // NAME_FIXES (LF21_RTCLEAR_6): _M_erase is private in STLport 4.6 (the 0x004AD690 self is respelt AAE in the same kit); clear() is a member.
+private:
     void _M_erase(_Link_type __x);
+public:
     void clear()
     {
         if (_M_node_count != 0) {
