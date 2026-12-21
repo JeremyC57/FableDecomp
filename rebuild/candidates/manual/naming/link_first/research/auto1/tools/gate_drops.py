@@ -20,8 +20,13 @@ for l in L[hdr:stop]:   # step 8: a side address that gains a spelling -> the ki
                 if len(q) > 3 and q[3] in side and q[0] in rows: out.setdefault(q[0], ('8', 'callee pair gives %s a second spelling' % q[3]))
         continue
     if l.startswith('MOVE\t') and not re.search(r'MISSING|WRONG|UNEXPECTED', l): continue
+    if re.search(r'no-home pick-any copies gained \d+:.* stopping 0 \(', l): continue   # AUTO1 run 2: a step-5 line with 'stopping 0' is a row that did not stop (the 20:26 P1 gate dropped all 23 rows on it)
     m = re.match(r'\s*(?:0x)?([0-9a-fA-F]{8})\b', l)
     if m and m.group(1).lower() in rows: out.setdefault(m.group(1).lower(), (step, l[:160]))
+if not out:   # AUTO1 run 2: a kit row named on the CHAIN_STOP line itself (step 6: "vtgate2 owner 00c15100 differs from its HEAD verdict")
+    for l in L[stop:stop + 2]:
+        for a in re.findall(r'\b(?:0x)?([0-9a-fA-F]{8})\b', l):
+            if a.lower() in rows: out.setdefault(a.lower(), (step, l[:160]))
 if not out:   # a kit row named anywhere inside the failing step (e.g. step 3c "... gained 005cbdbd")
     for l in L[hdr:stop]:
         for a in re.findall(r'\b(?:0x)?([0-9a-fA-F]{8})\b', l):
@@ -34,8 +39,9 @@ if not out:
 if not out:   # step 4 regrade: rows the strict header policy or the regrade itself refused (the gate dir's vland_strict.log)
     import os
     v = os.path.join(os.path.splitext(sys.argv[1])[0], 'vland_strict.log') if len(sys.argv) < 4 else sys.argv[3]
-    if os.path.exists(v):
+    for v in (v, v.replace('vland_strict.log', 'vland_hdr_as_head.log')):   # AUTO1 run 2: HDR_AS_HEAD rows are regraded into a second log (P4: 005bb5ae LINK_FAIL was only there)
+      if os.path.exists(v):
         for l in open(v, errors='replace'):
-            q = l.split()
-            if len(q) > 1 and q[0].lower() in rows and q[1] not in ('MATCH', 'RELOCATION_MATCH', 'WARN', 'LIBRARY_MATCH'): out.setdefault(q[0].lower(), ('4', l[:160].rstrip()))
+              q = l.split()
+              if len(q) > 2 and q[0].lower() in rows and q[1] != 'WARN' and not (q[1] in ('MATCH', 'RELOCATION_MATCH', 'LIBRARY_MATCH') and q[2] == 'PASS'): out.setdefault(q[0].lower(), ('4', l[:160].rstrip()))   # the gate counts `<addr> MATCH|RELOCATION_MATCH PASS` lines only: a LINK_FAIL after RELOCATION_MATCH is a refusal too
 for a, (s, l) in sorted(out.items()): print('%s\t%s\t%s' % (a, s, l))

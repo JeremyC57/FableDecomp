@@ -19,7 +19,7 @@ $1
 
 $2
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude Code <noreply@anthropic.com>
 Claude-Session: ${CLAUDE_SESSION_URL:?set CLAUDE_SESSION_URL to the session link}
 EOM
 # FullDecomp-B is merged only when every path the merge would change is inside account B's allowlist (owner hand-off 2026-12-20,
