@@ -379,6 +379,11 @@ def build(a):
             if p not in changed: continue
             hb = head_bytes(p).decode('utf-8', 'replace'); nt = open(p, encoding='utf-8', errors='replace').read()
             gained += sorted(HG.warnings(nt, p, HG.module_of(p, cat)) - HG.warnings(hb, p, HG.module_of(p, cat)))
+        # owner cleanup exception (EXTRA_RULES 2026-12-21, generator rows; hdr_gate.cleanup_exception, one implementation with the gate): a
+        # gained SHARED_HEADER_AVAILABLE for a class the kit's LOCAL_MODEL_CLEANUP.tsv lists for this address is allowed and printed
+        _hm = HG.cleanup_pairs(os.path.dirname(os.path.abspath(a.kit)), a.out)
+        for g_ in [g for g in gained if HG.cleanup_exception(g, o, _hm)]:
+            print('owner cleanup exception: %s: %s' % (o, g_)); gained.remove(g_)
         if gained: revert('header policy: gains ' + '; '.join(gained)); continue
         # 2. compile HEAD and new at the row's path
         new_txt = open(sp, 'rb').read(); h_txt = head_bytes(sp); ho, no = O + '/%s.head.obj' % o, O + '/%s.new.obj' % o
