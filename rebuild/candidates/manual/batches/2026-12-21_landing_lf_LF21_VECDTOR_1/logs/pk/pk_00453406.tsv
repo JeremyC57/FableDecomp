@@ -1,0 +1,8 @@
+# leaf ??1?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCAbilityTrackDef@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@VCAbilityTrackDef@@@std@@QAEXPAVCAbilityTrackDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAVCAbilityTrackDef@@V1@@std@@YAXPAVCAbilityTrackDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCAbilityTrackDef@@V1@V?$allocator@VCAbilityTrackDef@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAVCAbilityTrackDef@@@std@@YAXPAVCAbilityTrackDef@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@QAE@XZ

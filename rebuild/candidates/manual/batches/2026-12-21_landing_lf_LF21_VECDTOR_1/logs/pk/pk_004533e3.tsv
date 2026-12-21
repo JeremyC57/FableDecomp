@@ -1,0 +1,8 @@
+# leaf ??1?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCAppearanceModifierScalingDef@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@VCAppearanceModifierScalingDef@@@std@@QAEXPAVCAppearanceModifierScalingDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAVCAppearanceModifierScalingDef@@V1@@std@@YAXPAVCAppearanceModifierScalingDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCAppearanceModifierScalingDef@@V1@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAVCAppearanceModifierScalingDef@@@std@@YAXPAVCAppearanceModifierScalingDef@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QAE@XZ

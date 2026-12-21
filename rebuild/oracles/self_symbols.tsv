@@ -884,7 +884,7 @@ address	symbol	status	leaf_given
 004509f8	??_GCCharString@@QAEPAXI@Z	RELOCATION_MATCH	`vector_deleting_destructor'
 00450a14	?_Destroy@@YIXPAUElement450a14@@0PAX@Z	MATCH	_Destroy
 00450a3c	?vec_Destroy@@YIXPAUElem@@0H@Z	MATCH	_Destroy
-00450ace	?vec__Destroy@@YIXPAUElem@@0H@Z	MATCH	_Destroy
+00450ace	??$__destroy_aux@PAVCAbilityTrackDef@@@std@@YIXPAVCAbilityTrackDef@@0ABU__false_type@0@@Z	MATCH	??$__destroy_aux@PAVCAbilityTrackDef@@@std@@YIXPAVCAbilityTrackDef@@0ABU__false_type@0@@Z
 00450b79	??_GCThingMultiArrowShotDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCThingMultiArrowShotDef@@UAEPAXI@Z
 00450ba0	??1CThingComponentSet@@QAE@XZ	RELOCATION_MATCH	??1CThingComponentSet
 00450be3	?CGameDefinitionManager_scalar_deleting_destructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -983,8 +983,8 @@ address	symbol	status	leaf_given
 0045336d	?map@map_T_0045336d@std@@QAEPAU12@XZ	RELOCATION_MATCH	?map@map_T_0045336d@std@@
 0045338b	?map@map_T_0045338b@std@@QAEPAU12@XZ	RELOCATION_MATCH	?map@map_T_0045338b@std@@
 004533c5	??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@XZ	RELOCATION_MATCH	??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@XZ
-004533e3	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
-00453406	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
+004533e3	??1?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QAE@XZ
+00453406	??1?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@QAE@XZ
 00453429	?map@map_T_00453429@std@@QAEPAU12@XZ	RELOCATION_MATCH	?map@map_T_00453429@std@@
 00453447	?map@map_T_00453447@std@@QAEPAU12@XZ	RELOCATION_MATCH	?map@map_T_00453447@std@@
 00453465	?map@map_T_00453465@std@@QAEPAU12@XZ	RELOCATION_MATCH	?map@map_T_00453465@std@@
@@ -994,7 +994,7 @@ address	symbol	status	leaf_given
 00453536	?map@map_T_00453536@std@@QAEPAU12@XZ	RELOCATION_MATCH	?map@map_T_00453536@std@@
 00453554	?CopyBackBufferToTexture@CDisplayManager@@QAEPAVCTexture@@XZ	RELOCATION_MATCH	??0?$map@
 00453572	?map@map_T_00453572@std@@QAEPAU12@XZ	RELOCATION_MATCH	?map@map_T_00453572@std@@
-0045359e	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
+0045359e	??1?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAE@XZ
 00453607	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
 00453630	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
 0045368c	??0CStringOwner_0045368c@@QAE@XZ	RELOCATION_MATCH	CStringOwner_0045368c
@@ -3512,8 +3512,8 @@ address	symbol	status	leaf_given
 004df9a0	?map@map_T_004df9a0@std@@QAEPAU12@XZ	RELOCATION_MATCH	?map@map_T_004df9a0@std@@
 004df9cc	??1?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAE@XZ
 004df9ef	??1?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@QAE@XZ
-004dfa12	?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
-004dfa35	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
+004dfa12	??1?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAE@XZ
+004dfa35	??1?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QAE@XZ
 004dfa58	??1CClass_004dfa58@@QAE@XZ	RELOCATION_MATCH	CClass_004dfa58
 004dfa66	?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
 004dfa89	??0?$map@W4EIdleStateGroup@@JU?$less@W4EIdleStateGroup@@@std@@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@QAE@XZ	RELOCATION_MATCH	??0?$map@W4EIdleStateGroup@@JU?$less@W4EIdleStateGroup@@@std@@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@QAE@XZ

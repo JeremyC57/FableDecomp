@@ -1,0 +1,6 @@
+??$__destroy_aux@PAVCAbilityTrackDef@@@std@@YIXPAVCAbilityTrackDef@@0ABU__false_type@0@@Z
+??1?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@QAE@XZ
+??1?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QAE@XZ
+??1?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QAE@XZ
+??1?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAE@XZ
+??1?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAE@XZ

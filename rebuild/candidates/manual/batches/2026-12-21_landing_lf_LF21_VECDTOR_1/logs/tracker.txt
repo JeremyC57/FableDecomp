@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	004533e3	split_fixable	->	agree_pdb	1	??1?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QAE@XZ
+MOVE	00453406	split_fixable	->	agree_pdb	1	??1?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@QAE@XZ
+MOVE	0045359e	split_fixable	->	agree_pdb	1	??1?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAE@XZ
+MOVE	004dfa12	split_fixable	->	agree_pdb	1	??1?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAE@XZ
+MOVE	004dfa35	split_fixable	->	agree_pdb	1	??1?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,16 @@
+??$_Destroy@PAVCEnvironmentThemeDef@@@std@@YAXPAVCEnvironmentThemeDef@@0@Z
+??$_Destroy@VCEnvironmentThemeDef@@@std@@YAXPAVCEnvironmentThemeDef@@@Z
+??$__destroy@PAVCEnvironmentThemeDef@@V1@@std@@YAXPAVCEnvironmentThemeDef@@00@Z
+??$__destroy_aux@PAVCEnvironmentThemeDef@@@std@@YAXPAVCEnvironmentThemeDef@@0ABU__false_type@0@@Z
+??0?$CArray@VCEnvironmentThemeDef@@@@QAE@XZ
+??0?$_STLP_alloc_proxy@PAVCEnvironmentThemeDef@@V1@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAE@ABV?$allocator@VCEnvironmentThemeDef@@@1@PAVCEnvironmentThemeDef@@@Z
+??0?$_Vector_base@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAE@ABV?$allocator@VCEnvironmentThemeDef@@@1@@Z
+??0?$allocator@VCEnvironmentThemeDef@@@std@@QAE@ABV01@@Z
+??0?$allocator@VCEnvironmentThemeDef@@@std@@QAE@XZ
+??0?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAE@ABV?$allocator@VCEnvironmentThemeDef@@@1@@Z
+??0__false_type@std@@QAE@XZ
+??1?$CArray@VCEnvironmentThemeDef@@@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCEnvironmentThemeDef@@V1@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAE@XZ
+??1?$allocator@VCEnvironmentThemeDef@@@std@@QAE@XZ
+?deallocate@?$allocator@VCEnvironmentThemeDef@@@std@@QAEXPAVCEnvironmentThemeDef@@I@Z

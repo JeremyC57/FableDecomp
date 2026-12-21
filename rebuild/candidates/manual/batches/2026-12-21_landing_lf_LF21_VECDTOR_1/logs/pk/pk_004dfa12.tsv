@@ -1,0 +1,8 @@
+# leaf ??1?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCCardPositionsDef@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@VCCardPositionsDef@@@std@@QAEXPAVCCardPositionsDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAVCCardPositionsDef@@V1@@std@@YAXPAVCCardPositionsDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCCardPositionsDef@@V1@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAVCCardPositionsDef@@@std@@YAXPAVCCardPositionsDef@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAE@XZ

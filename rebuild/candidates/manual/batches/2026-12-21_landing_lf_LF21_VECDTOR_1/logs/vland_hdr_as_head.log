@@ -1,0 +1,15 @@
+addr       parity           behav  name
+004533e3   RELOCATION_MATCH PASS   ~vector
+00453406   WARN RELOC_NAME: ??$__destroy_aux@PAVCAbilityTrackDef@@@std@@YIXPAVCAbilityTrackDef@@0ABU__false_type@0@@Z -> 00450ace labelled '_global::DestroyRange_Elem0x50_00450ace'
+00453406   RELOCATION_MATCH PASS   ~vector
+0045359e   RELOCATION_MATCH PASS   ~vector
+0045619e   WARN SHARED_HEADER_AVAILABLE CHeroStatsDef (engine/CHeroStatsDef.h)
+0045619e   RELOCATION_MATCH PASS   ~CHeroStatsDef
+004dfa35   RELOCATION_MATCH PASS   ~vector
+
+WINS: 5
+  004533e3 RELOCATION_MATCH std::vector<CAppearanceModifierScalingDef,std::allocator<CAppearanceModifierScalingDef>>::??1?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QAE@XZ
+  00453406 RELOCATION_MATCH std::vector<CAbilityTrackDef,std::allocator<CAbilityTrackDef>>::??1?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@QAE@XZ
+  0045359e RELOCATION_MATCH std::vector<CEnvironmentThemeDef,std::allocator<CEnvironmentThemeDef>>::??1?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAE@XZ
+  0045619e RELOCATION_MATCH CHeroStatsDef::??1CHeroStatsDef@@UAE@XZ
+  004dfa35 RELOCATION_MATCH std::vector<CCardDef,std::allocator<CCardDef>>::??1?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QAE@XZ

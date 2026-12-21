@@ -1,0 +1,7 @@
+??$_Destroy@PAVCCardPositionsDef@@@std@@YAXPAVCCardPositionsDef@@0@Z
+??$__destroy@PAVCCardPositionsDef@@V1@@std@@YAXPAVCCardPositionsDef@@00@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCCardPositionsDef@@V1@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAE@XZ
+??1?$allocator@VCCardPositionsDef@@@std@@QAE@XZ
+?deallocate@?$allocator@VCCardPositionsDef@@@std@@QAEXPAVCCardPositionsDef@@I@Z

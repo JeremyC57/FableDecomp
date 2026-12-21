@@ -1,0 +1,6 @@
+OUTSIDE	0x0045359E new self (pickany) v 0x00455C43 (pickany): ??1?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAE@XZ [comdat_cmp DIFFERENT from the home; 0x00455C43's include closure holds no kit file, so the copy is HEAD's: pre-existing, listed; unreferenced]
+SAME	0x00450ACE new self (pickany) v 0x0047A452 (pickany): ??$__destroy_aux@PAVCAbilityTrackDef@@@std@@YIXPAVCAbilityTrackDef@@0ABU__false_type@0@@Z [comdat_cmp IDENTICAL]
+SAME	0x004533E3 new self (pickany) v 0x0045619E (pickany): ??1?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00453406 new self (pickany) v 0x0045619E (pickany): ??1?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0045359E new self (pickany) v 0x00455C64 (pickany): ??1?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAE@XZ [comdat_cmp IDENTICAL]
+HEAD	00455c64 (strong) v 0x00455C43 (strong): ??0CEnvironmentThemeDaySetDef@@QAE@XZ

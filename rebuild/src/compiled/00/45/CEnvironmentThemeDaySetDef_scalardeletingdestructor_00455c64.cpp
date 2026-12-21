@@ -8,7 +8,13 @@
 // Model: the shared engine/CEnvironmentThemeDaySetDef.h (hdr overlay opt-in FABLE_RETAIL_CENVIRONMENTTHEMEDAYSETDEF) over
 //   engine/CParentDefClassBase.h. The TU's constructor (0x00455C43, the landed row) is defined here too, so the vtable and its
 //   deleting destructor are emitted as in retail.
+// Vector copy (LF21_VECDTOR_1, identical-copy edit): the existing opt-ins FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE +
+//   FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL make this unit's pick-any ~vector<CEnvironmentThemeDef> copy call the out-of-line /Gr
+//   __destroy_aux as retail does, so it equals its home 0x0045359E (HEAD: a 30-byte copy with the destroy loop expanded). The leaf calls it
+//   out of line and is unchanged.
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
 #define FABLE_RETAIL_CENVIRONMENTTHEMEDAYSETDEF
 #include "engine/CEnvironmentThemeDaySetDef.h"
 

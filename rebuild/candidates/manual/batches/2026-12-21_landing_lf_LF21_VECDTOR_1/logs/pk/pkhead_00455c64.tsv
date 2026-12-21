@@ -1,0 +1,20 @@
+# leaf ??_GCEnvironmentThemeDaySetDef@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+EQ	EQ	004048e0	b	pickany	3	3	n	n	??0CRGBColour@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCEnvironmentThemeDef@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCEnvironmentThemeDef@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCEnvironmentThemeDef@@V1@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@VCEnvironmentThemeDef@@@std@@QAEXPAVCEnvironmentThemeDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@VCEnvironmentThemeDef@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@VCEnvironmentThemeDef@@@std@@YAXPAVCEnvironmentThemeDef@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAVCEnvironmentThemeDef@@V1@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAE@ABV?$allocator@VCEnvironmentThemeDef@@@1@PAVCEnvironmentThemeDef@@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	y	??$__destroy_aux@PAVCEnvironmentThemeDef@@@std@@YAXPAVCEnvironmentThemeDef@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAE@ABV?$allocator@VCEnvironmentThemeDef@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??$__destroy@PAVCEnvironmentThemeDef@@V1@@std@@YAXPAVCEnvironmentThemeDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAE@ABV?$allocator@VCEnvironmentThemeDef@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	y	??$_Destroy@PAVCEnvironmentThemeDef@@@std@@YAXPAVCEnvironmentThemeDef@@0@Z
+NEQ	NEQ	0045359e	a,b,c	pickany	30	35	y	y	??1?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CArray@VCEnvironmentThemeDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@VCEnvironmentThemeDef@@@@QAE@XZ
+EQ	EQ	00455c43	b	strong	29	29	n	n	??0CEnvironmentThemeDaySetDef@@QAE@XZ

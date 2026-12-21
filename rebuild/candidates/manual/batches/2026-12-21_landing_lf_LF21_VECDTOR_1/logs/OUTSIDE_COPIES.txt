@@ -1,0 +1,1 @@
+OUTSIDE	0x0045359E new self (pickany) v 0x00455C43 (pickany): ??1?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAE@XZ [comdat_cmp DIFFERENT from the home; 0x00455C43's include closure holds no kit file, so the copy is HEAD's: pre-existing, listed; unreferenced]

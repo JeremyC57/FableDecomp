@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00450ace   MATCH            PASS   DestroyRange_Elem0x50_00450ace
+00455c64   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004dfa12   RELOCATION_MATCH PASS   ~vector
+
+WINS: 3
+  00450ace MATCH _global::??$__destroy_aux@PAVCAbilityTrackDef@@@std@@YIXPAVCAbilityTrackDef@@0ABU__false_type@0@@Z
+  00455c64 RELOCATION_MATCH CEnvironmentThemeDaySetDef::??_GCEnvironmentThemeDaySetDef@@UAEPAXI@Z
+  004dfa12 RELOCATION_MATCH std::vector<CCardPositionsDef,std::allocator<CCardPositionsDef>>::??1?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAE@XZ

@@ -7,7 +7,13 @@
 //   engine/CParentDefClassBase.h retail model.
 // Layout: Ego_r.pdb CHeroStatsDef members, at the retail offsets (the retail CParentDefClassBase is 0x39 bytes and STLport containers
 //   are smaller than the Ego_r Dinkumware ones). No engine header models CHeroStatsDef, so it is declared here.
+// Vector copies (LF21_VECDTOR_1, identical-copy edit): the existing opt-ins FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE +
+//   FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL make this unit's pick-any ~vector<CAppearanceModifierScalingDef> / ~vector<CAbilityTrackDef>
+//   copies call the out-of-line /Gr __destroy_aux as retail does, so they equal their homes 0x004533E3 / 0x00453406 (HEAD: 30-byte copies
+//   with the destroy loop expanded). The leaf calls both out of line and is unchanged.
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
 #include "engine/CParentDefClassBase.h"
 #include "stlport/fable_containers.h"
 #include "engine/CAbilityTrackDef.h"
