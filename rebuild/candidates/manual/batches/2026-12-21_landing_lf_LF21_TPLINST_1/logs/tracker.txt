@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	004110b0	split_fixable	->	agree_pdb	1	??$Transfer@J@CPersistContext@@QAEXPBDAAJ@Z
+MOVE	00742210	split_fixable	->	agree_pdb	1	??1?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

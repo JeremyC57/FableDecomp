@@ -1,0 +1,10 @@
+004110b0	??0?$CPersistTraits@J@@QAE@XZ	listed: unbooked, unreached
+00742210	??$_Destroy@PAV?$CIntelligentPointer@VCThingAICreature@@@@@std@@YAXPAV?$CIntelligentPointer@VCThingAICreature@@@@0@Z	listed: unbooked, unreached
+00742210	??$_Destroy@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@YAXPAV?$CIntelligentPointer@VCThingAICreature@@@@@Z	listed: unbooked, unreached
+00742210	??$__destroy@PAV?$CIntelligentPointer@VCThingAICreature@@@@V1@@std@@YAXPAV?$CIntelligentPointer@VCThingAICreature@@@@00@Z	listed: unbooked, unreached
+00742210	??$__destroy_aux@PAV?$CIntelligentPointer@VCThingAICreature@@@@@std@@YAXPAV?$CIntelligentPointer@VCThingAICreature@@@@0ABU__false_type@0@@Z	listed: unbooked, unreached
+00742210	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached
+00742210	??1?$_STLP_alloc_proxy@PAV?$CIntelligentPointer@VCThingAICreature@@@@V1@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00742210	??1?$_Vector_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00742210	??1?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@QAE@XZ	listed: unbooked, unreached
+00742210	?deallocate@?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@QAEXPAV?$CIntelligentPointer@VCThingAICreature@@@@I@Z	listed: unbooked, unreached

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00742210   RELOCATION_MATCH PASS   allocator<CConversation>_>
+
+WINS: 1
+  00742210 RELOCATION_MATCH ~vector<CConversation,std::??1?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ

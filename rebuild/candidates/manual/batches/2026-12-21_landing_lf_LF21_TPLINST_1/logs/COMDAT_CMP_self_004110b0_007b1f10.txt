@@ -1,0 +1,7 @@
+selection	2	2	same
+size	32	65	DIFF
+value	0	0	same
+bytes	d5bc03887faadb73be07b8e32039faefd3e262ce	0df9a31f448a211aef0cd32140db80c6ae264aa7	DIFF
+relocs	1	3	DIFF
+  reloc	+18	type 20	??$Transfer@J@CPersistContext@@QAEXPBDAAJABJ@Z
+DIFFERENT

@@ -143,7 +143,7 @@ address	symbol	status	leaf_given
 00410d60	?CopyTrivialBackward@@YIPADPBD0PAD@Z	RELOCATION_MATCH	CopyTrivialBackward
 00410de0	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	RELOCATION_MATCH	?test@?$bitset@$0BBC@
 00411010	??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z	RELOCATION_MATCH	??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z
-004110b0	?Transfer_long_@CPersistContext@@QAEXPADPAJ@Z	RELOCATION_MATCH	Transfer<long>
+004110b0	??$Transfer@J@CPersistContext@@QAEXPBDAAJ@Z	RELOCATION_MATCH	??$Transfer@J@CPersistContext@@QAEXPBDAAJ@Z
 00411250	?TransferIn@?$CPersistContext_TransferableVector@VCActionInputControl@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	RELOCATION_MATCH	?TransferIn@?$CPersistContext_TransferableVector@VCActionInputControl@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
 004117c0	?_M_insert_overflow@?$vector@USCameraTagEntry@@@std@@QAEXPAUSCameraTagEntry@@ABU3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@USCameraTagEntry@@
 00411980	?CComponent_SetParentColour@@YIXPAUCComponent@@@Z	MATCH	clear
@@ -9692,7 +9692,7 @@ address	symbol	status	leaf_given
 007420c0	?CModeStrafe_scalar_deleting_destructor@@YIPAXPAVCModeStrafe@NCreatureMode@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 007420e0	??1CModeStrafe@NCreatureMode@@UAE@XZ	RELOCATION_MATCH	??1CModeStrafe
 007421c0	?push_front@?$list@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@QAEXABV?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@Z	RELOCATION_MATCH	?push_front@
-00742210	?Destroy@Vec@@QAEXXZ	RELOCATION_MATCH	allocator<CConversation>_>
+00742210	??1?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ
 00742260	??1list_T_00742260@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_00742260@std@@
 00742290	?clear@?$_List_base@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_List_base@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAEXXZ
 00742360	?__linear_insert@std@@YIXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@1@0U21@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@Z	RELOCATION_MATCH	__linear_insert

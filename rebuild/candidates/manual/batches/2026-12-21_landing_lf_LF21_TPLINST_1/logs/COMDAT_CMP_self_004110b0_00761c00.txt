@@ -1,0 +1,7 @@
+selection	2	2	same
+size	32	32	same
+value	0	0	same
+bytes	d5bc03887faadb73be07b8e32039faefd3e262ce	d5bc03887faadb73be07b8e32039faefd3e262ce	same
+relocs	1	1	same
+  reloc	+18	type 20	??$Transfer@J@CPersistContext@@QAEXPBDAAJABJ@Z
+IDENTICAL

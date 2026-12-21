@@ -1,0 +1,2 @@
+??$Transfer@J@CPersistContext@@QAEXPBDAAJ@Z
+??1?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ
