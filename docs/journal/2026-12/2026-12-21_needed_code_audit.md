@@ -33,5 +33,11 @@ would define `CV_TrophyDealerScript::Alloc` twice. Fourteen landed string getter
 All 498 `toolchain_library` rows are accounted for: 407 prove with `lib_verify.py`, once the WinDDK `wnet` headers, the vendor trees of
 `fetch_vendor_libs.py` and the GameCODA 2.10 library are present; the other 91 are import thunks, checked against the exe's import table.
 
+## Full regrade
+All 58,953 rows landed at 976fe95012 were compiled and compared with the retail bytes again (`census/drv.py`, four workers, 67 minutes):
+46,259 RELOCATION_MATCH, 12,186 MATCH, 498 library stubs (proved as above), 1 DIFFER (0x007E2A60, fixed here) and 9 that need the VS 2003
+headers (`FABLE_VC71_VS2003`). Those 9 were graded afterwards with the headers fetched: all match and pass their tests. The rows changed or
+added here were graded separately with their tests: all match and pass. The regrade compares bytes; it does not rerun every row's test.
+
 ## Not needed, not done
 44,948 unreferenced functions (922 KB) have no matching source: deferred by the owner on 2026-12-18 (ROADMAP).
