@@ -1,0 +1,13 @@
+# GEN4 2026-12-21: self-only vendor rows (GameCODA span, SDK searched)
+family	body_hash	size	rows	classes	template_key	stem	basis	example	signature
+?DrawGetEnvironment@@YIHPBE@Z	65df31fe9264ab6c	7	1	i=1	-	GetIntMember	generated:link-only	00c38870	mov eax, dword ptr [ecx + 0x178]; ret
+?DrawGetEnvironment@@YIHPBE@Z	d697a70eaacaa881	7	1	i=1	-	GetIntMember	generated:link-only	00c38880	mov eax, dword ptr [ecx + 0x174]; ret
+?DrawGetEnvironment@@YIHPBE@Z	f8bda102f794a771	7	1	i=1	-	GetIntMember	generated:link-only	00c38890	mov eax, dword ptr [ecx + 0x170]; ret
+?DrawGetEnvironment@@YIHPBE@Z	0ebf5f24c0ac3096	4	1	i=1	-	GetIntMember	generated:link-only	00c4c010	mov eax, dword ptr [ecx + 0x10]; ret
+?Dtor@@YIXPAUT@@@Z	c9f3fdf744a1c737	15	1	i=1	-	ForwardToGlobalVirtual	generated:link-only	00c16670	mov eax, ecx; mov ecx, dword ptr [0x139c960]; mov edx, dword ptr [ecx]; push eax; call dword ptr [edx + 4]; ret
+?Dtor@@YIXPAUT@@@Z	68397a01458d1d38	15	1	i=1	-	ForwardToGlobalVirtual	generated:link-only	00c16680	mov eax, ecx; mov ecx, dword ptr [0x139c960]; mov edx, dword ptr [ecx]; push eax; call dword ptr [edx + 8]; ret
+?Init@T@@QAEPAU1@HH@Z	0fa16c2a81608354	18	3	GX=3	-	StoreMembersReturnThis	generated:link-only	00c1ee00	mov edx, dword ptr [esp + 8]; mov eax, ecx; mov ecx, dword ptr [esp + 4]; mov dword ptr [eax], ecx; mov dword ptr [eax + 4], edx; ret 8
+?Init@T@@QAEPAU1@XZ	fd2dc41a70f41fee	13	1	GX=1	-	ZeroMembers	generated:link-only	00c42a60	mov eax, ecx; xor ecx, ecx; mov dword ptr [eax], ecx; mov dword ptr [eax + 4], ecx; mov dword ptr [eax + 8], ecx; ret
+?Op@C@@QAEXXZ	7e82dfc73370c03a	15	1	i=1	-	ForwardToMemberVirtual	generated:link-only	00c21e90	mov eax, dword ptr [ecx + 0x228]; add ecx, 0x228; jmp dword ptr [eax + 0x24]
+?Op@C@@QAEXXZ	44966723654dad61	15	1	i=1	-	ForwardToMemberVirtual	generated:link-only	00c21ea0	mov eax, dword ptr [ecx + 0x228]; add ecx, 0x228; jmp dword ptr [eax + 0x20]
+?op_call@@YI_NPAUS@@PAX@Z	323b57c2c1bff386	15	1	i=1	-	IsMemberEqualConstant	generated:link-only	00c38830	mov edx, dword ptr [ecx + 0xf8]; xor eax, eax; cmp edx, 6; sete al; ret
