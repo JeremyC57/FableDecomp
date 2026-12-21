@@ -1,0 +1,5 @@
+# leaf ??$GFSerialiseVectorBinaryOut@W4ECreatureGeneratorGenerateType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4ECreatureGeneratorGenerateType@@V?$allocator@W4ECreatureGeneratorGenerateType@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@W4ECreatureGeneratorGenerateType@@V?$allocator@W4ECreatureGeneratorGenerateType@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?TransferBinaryOut@?$CPersistTraits@W4ECreatureGeneratorGenerateType@@@@QAEXAAVCDataOutputStream@@W4ECreatureGeneratorGenerateType@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@W4ECreatureGeneratorGenerateType@@V?$allocator@W4ECreatureGeneratorGenerateType@@@std@@@std@@QAEPAW4ECreatureGeneratorGenerateType@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@W4ECreatureGeneratorGenerateType@@V?$allocator@W4ECreatureGeneratorGenerateType@@@std@@@std@@QAEAAW4ECreatureGeneratorGenerateType@@I@Z

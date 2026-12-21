@@ -1,0 +1,6 @@
+??0?$CPersistTraits@VCRGBColour@@@@QAE@XZ
+??1?$CPersistTraits@VCRGBColour@@@@QAE@XZ
+??A?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QAEAAVCRGBColour@@I@Z
+?TransferBinaryOut@?$CPersistTraits@VCRGBColour@@@@QAEXAAVCDataOutputStream@@ABVCRGBColour@@@Z
+?begin@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QAEPAVCRGBColour@@XZ
+?size@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QBEIXZ

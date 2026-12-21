@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00468ee2   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryOut<C2DVector>
+00475dc7   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryOut<C2DVector>
+
+WINS: 2
+  00468ee2 RELOCATION_MATCH ::??$GFSerialiseVectorBinaryOut@VCRGBColour@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@@Z
+  00475dc7 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryOut@VC2DVector@@@@YIXAAVCDataOutputStream@@AAV?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@@Z

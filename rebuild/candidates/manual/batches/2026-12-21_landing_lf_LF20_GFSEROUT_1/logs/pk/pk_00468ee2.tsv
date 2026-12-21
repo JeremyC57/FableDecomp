@@ -1,0 +1,8 @@
+# leaf ??$GFSerialiseVectorBinaryOut@VCRGBColour@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@@Z  source_a=yes  
+EQ	EQ	004048e0	b	pickany	3	3	n	n	??0CRGBColour@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CPersistTraits@VCRGBColour@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$CPersistTraits@VCRGBColour@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?TransferBinaryOut@?$CPersistTraits@VCRGBColour@@@@QAEXAAVCDataOutputStream@@ABVCRGBColour@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QAEPAVCRGBColour@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QAEAAVCRGBColour@@I@Z

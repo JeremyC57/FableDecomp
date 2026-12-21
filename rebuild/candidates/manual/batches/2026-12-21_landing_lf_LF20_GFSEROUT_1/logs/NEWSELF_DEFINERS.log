@@ -1,0 +1,9 @@
+orphan check: 6 symbols to census (--symbols)
+orphan check: 926 landed candidate objects
+orphan check: symbol cache 926 hits, 0 compiled ($S/orphan_cache)
+  ??$GFSerialiseVectorBinaryOut@K@@YIXAAVCDataOutputStream@@AAV?$vector@KV?$allocator@K@std@@@std@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$GFSerialiseVectorBinaryOut@VC2DVector@@@@YIXAAVCDataOutputStream@@AAV?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$GFSerialiseVectorBinaryOut@VCDefString@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ??$GFSerialiseVectorBinaryOut@VCRGBColour@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$GFSerialiseVectorBinaryOut@W4ECreatureGeneratorGenerateType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4ECreatureGeneratorGenerateType@@V?$allocator@W4ECreatureGeneratorGenerateType@@@std@@@std@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$GFSerialiseVectorBinaryOut@W4EVillageTaskType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EVillageTaskType@@V?$allocator@W4EVillageTaskType@@@std@@@std@@@Z: 1 landed objects define or reference it, 1 not cleared

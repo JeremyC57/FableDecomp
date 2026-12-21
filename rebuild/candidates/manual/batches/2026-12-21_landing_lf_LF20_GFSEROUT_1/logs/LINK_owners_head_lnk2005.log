@@ -1,0 +1,4 @@
+00465820.obj : error LNK2005: "void __fastcall GFSerialiseVectorBinaryOut_float(class CDataOutputStream *,void *)" (?GFSerialiseVectorBinaryOut_float@@YIXPAVCDataOutputStream@@PAX@Z) already defined in 0046486f.obj
+00469728.obj : error LNK2005: "void __fastcall GFSerialiseVectorBinaryOut_float(class CDataOutputStream *,void *)" (?GFSerialiseVectorBinaryOut_float@@YIXPAVCDataOutputStream@@PAX@Z) already defined in 0046486f.obj
+00475dc7.obj : error LNK2005: "void __fastcall GFSerialiseVectorBinaryOut_C2DVector(struct GFSerialiser *,void *)" (?GFSerialiseVectorBinaryOut_C2DVector@@YIXPAUGFSerialiser@@PAX@Z) already defined in 00468ee2.obj
+004e85dc.obj : error LNK2005: "void __fastcall GFSerialiseVectorBinaryOut_float(class CDataOutputStream *,void *)" (?GFSerialiseVectorBinaryOut_float@@YIXPAVCDataOutputStream@@PAX@Z) already defined in 0046486f.obj

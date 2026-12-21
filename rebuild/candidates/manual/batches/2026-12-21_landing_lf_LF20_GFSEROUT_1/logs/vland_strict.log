@@ -1,0 +1,11 @@
+addr       parity           behav  name
+0046486f   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryOut<float>
+00465820   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryOut<float>
+00469728   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryOut<float>
+004e85dc   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryOut<float>
+
+WINS: 4
+  0046486f RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryOut@K@@YIXAAVCDataOutputStream@@AAV?$vector@KV?$allocator@K@std@@@std@@@Z
+  00465820 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryOut@VCDefString@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@@Z
+  00469728 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryOut@W4ECreatureGeneratorGenerateType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4ECreatureGeneratorGenerateType@@V?$allocator@W4ECreatureGeneratorGenerateType@@@std@@@std@@@Z
+  004e85dc RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryOut@W4EVillageTaskType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EVillageTaskType@@V?$allocator@W4EVillageTaskType@@@std@@@std@@@Z

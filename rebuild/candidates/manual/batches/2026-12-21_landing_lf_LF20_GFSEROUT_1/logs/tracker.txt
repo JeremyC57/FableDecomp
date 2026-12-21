@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	0046486f	split_fixable	->	agree_pdb	1	??$GFSerialiseVectorBinaryOut@K@@YIXAAVCDataOutputStream@@AAV?$vector@KV?$allocator@K@std@@@std@@@Z
+MOVE	00465820	split_fixable	->	agree_pdb	1	??$GFSerialiseVectorBinaryOut@VCDefString@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@@Z
+MOVE	00468ee2	split_fixable	->	agree_pdb	1	??$GFSerialiseVectorBinaryOut@VCRGBColour@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@@Z
+MOVE	00469728	split_fixable	->	agree_pdb	1	??$GFSerialiseVectorBinaryOut@W4ECreatureGeneratorGenerateType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4ECreatureGeneratorGenerateType@@V?$allocator@W4ECreatureGeneratorGenerateType@@@std@@@std@@@Z
+MOVE	00475dc7	split_fixable	->	agree_pdb	1	??$GFSerialiseVectorBinaryOut@VC2DVector@@@@YIXAAVCDataOutputStream@@AAV?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@@Z
+MOVE	004e85dc	split_fixable	->	agree_pdb	1	??$GFSerialiseVectorBinaryOut@W4EVillageTaskType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EVillageTaskType@@V?$allocator@W4EVillageTaskType@@@std@@@std@@@Z
+MOVE	00993f90	split_fixable	->	agree_pdb	1	?Write2DVector@CDataOutputStream@@QAEXABVC2DVector@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

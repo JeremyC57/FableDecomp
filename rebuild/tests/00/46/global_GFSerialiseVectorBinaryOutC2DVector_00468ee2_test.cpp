@@ -1,49 +1,25 @@
-#include <cstdio>
-#include "rebuild_abi.h"
-
-/* Retail advances the range in 4-byte strides (ebx*4, span>>2), so the
-   effective element unit is 4 bytes; model the test container to match. */
-class C2DVector { public: float x; };
-
-struct VecRange {
-    C2DVector* first;
-    C2DVector* last;
-};
-
-struct GFSerialiser {
-    int seenCount;
-    int elemSum;
-    void WriteCount(int count);
-};
-
-void GFSerialiser::WriteCount(int count) { seenCount = count; }
-// Naming (NF443, 2026-11-25; NF438 q2): the callee stub is renamed with the row to its PDB spelling ?WriteColour@CDataOutputStream@@QAEXABVCRGBColour@@@Z (was ?WriteElem@GFSerialiser@@QAEXPAVC2DVector@@@Z).
-class CRGBColour;
-class CDataOutputStream { public: void WriteColour(const CRGBColour& c); };
-void CDataOutputStream::WriteColour(const CRGBColour& c) { reinterpret_cast<GFSerialiser*>(this)->elemSum += (int)((const C2DVector*)&c)->x; }
-
-void __fastcall GFSerialiseVectorBinaryOut_C2DVector(GFSerialiser* thisptr, void* vec);
-
+// Test for 0x00468EE2: GFSerialiseVectorBinaryOut<CRGBColour> writes the element count (WriteSLONG), then each colour (WriteColour).
+// LF20_GFSEROUT_1: the row is now the template instance (was the free stand-in GFSerialiseVectorBinaryOut_C2DVector); same pass line.
+// Shared headers: engine/CDataOutputStream.h (the spy defines its two writers) and engine/CRGBColour.h.
+#include <stdio.h>
+#include "engine/CDataOutputStream.h"
+#include "engine/CRGBColour.h"
+static int g_seenCount, g_elemSum;
+void CDataOutputStream::WriteSLONG(long value) { g_seenCount = value; }
+void CDataOutputStream::WriteColour(const CRGBColour& c) { g_elemSum += ((const unsigned char*)&c)[0]; }
+namespace std { template<class T> class allocator; template<class T, class A> class vector; }
+template<class T> void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, std::vector<T, std::allocator<T> >& value);
+struct SRetailVector { unsigned long* first; unsigned long* last; unsigned long* end; };   // 4-byte colours
 int main()
 {
-    C2DVector data[3];
-    data[0].x = 10;
-    data[1].x = 20;
-    data[2].x = 30;
-
-    VecRange r;
-    r.first = &data[0];
-    r.last  = &data[3];
-
-    GFSerialiser s;
-    s.seenCount = -1;
-    s.elemSum = 0;
-
-    GFSerialiseVectorBinaryOut_C2DVector(&s, &r);
-
-    if (s.seenCount == 3 && s.elemSum == 60)
+    unsigned long data[3] = { 10, 20, 30 };   // low byte of each colour
+    SRetailVector v = { &data[0], &data[3], &data[3] };
+    static char streamBytes[sizeof(CDataOutputStream)];
+    g_seenCount = -1; g_elemSum = 0;
+    GFSerialiseVectorBinaryOut<CRGBColour>(*(CDataOutputStream*)streamBytes, *(std::vector<CRGBColour, std::allocator<CRGBColour> >*)&v);
+    if (g_seenCount == 3 && g_elemSum == 60)
         printf("OK_468ee2_60\n");
     else
-        printf("FAIL count=%d sum=%d\n", s.seenCount, s.elemSum);
+        printf("FAIL count=%d sum=%d\n", g_seenCount, g_elemSum);
     return 0;
 }

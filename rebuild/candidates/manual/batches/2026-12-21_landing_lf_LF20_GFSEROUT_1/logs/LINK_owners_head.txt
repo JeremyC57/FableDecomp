@@ -1,0 +1,6 @@
+rc=145 LNK2005/LNK1169 lines=5
+00465820.obj : error LNK2005: "void __fastcall GFSerialiseVectorBinaryOut_float(class CDataOutputStream *,void *)" (?GFSerialiseVectorBinaryOut_float@@YIXPAVCDataOutputStream@@PAX@Z) already defined in 0046486f.obj
+00469728.obj : error LNK2005: "void __fastcall GFSerialiseVectorBinaryOut_float(class CDataOutputStream *,void *)" (?GFSerialiseVectorBinaryOut_float@@YIXPAVCDataOutputStream@@PAX@Z) already defined in 0046486f.obj
+00475dc7.obj : error LNK2005: "void __fastcall GFSerialiseVectorBinaryOut_C2DVector(struct GFSerialiser *,void *)" (?GFSerialiseVectorBinaryOut_C2DVector@@YIXPAUGFSerialiser@@PAX@Z) already defined in 00468ee2.obj
+004e85dc.obj : error LNK2005: "void __fastcall GFSerialiseVectorBinaryOut_float(class CDataOutputStream *,void *)" (?GFSerialiseVectorBinaryOut_float@@YIXPAVCDataOutputStream@@PAX@Z) already defined in 0046486f.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_lf_LF20_GFSEROUT_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

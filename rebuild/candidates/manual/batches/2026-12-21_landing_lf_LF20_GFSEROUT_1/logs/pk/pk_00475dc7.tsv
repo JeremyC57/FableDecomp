@@ -1,0 +1,8 @@
+# leaf ??$GFSerialiseVectorBinaryOut@VC2DVector@@@@YIXAAVCDataOutputStream@@AAV?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CPersistTraits@VC2DVector@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$CPersistTraits@VC2DVector@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?TransferBinaryOut@?$CPersistTraits@VC2DVector@@@@QAEXAAVCDataOutputStream@@ABVC2DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEPAVC2DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEAAVC2DVector@@I@Z

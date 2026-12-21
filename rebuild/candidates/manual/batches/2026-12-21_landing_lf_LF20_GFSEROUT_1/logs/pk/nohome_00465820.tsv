@@ -1,0 +1,6 @@
+??0?$CPersistTraits@VCDefString@@@@QAE@XZ
+??A?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@QAEAAVCDefString@@I@Z
+?TransferBinaryOut@?$CPersistTraits@VCDefString@@@@QAEXAAVCDataOutputStream@@ABVCDefString@@@Z
+?TransferBinaryOut@CDefString@@QBEXAAVCDataOutputStream@@@Z
+?begin@?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@QAEPAVCDefString@@XZ
+?size@?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@QBEIXZ
