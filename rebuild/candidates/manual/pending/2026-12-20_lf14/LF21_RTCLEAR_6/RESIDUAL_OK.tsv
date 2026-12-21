@@ -1,0 +1,4 @@
+symbol	reason
+?Detach_004ad690@CTCCarryable@@QAEXI@Z	respell_batch: the text census greps `CTCCarryable::Detach_004ad690`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004AD690
+?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	respell_batch: the text census greps `?::?`, which also matches 20 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004ADC70
+?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	respell_batch: the text census greps `?::?`, which also matches 20 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x006C3560

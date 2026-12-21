@@ -1,0 +1,171 @@
+diff --git a/rebuild/src/compiled/00/4a/CTCCarryable_OnKill_004adc70.cpp b/rebuild/src/compiled/00/4a/CTCCarryable_OnKill_004adc70.cpp
+index 6bf04fce7d..46fb66fc4c 100644
+--- a/rebuild/src/compiled/00/4a/CTCCarryable_OnKill_004adc70.cpp
++++ b/rebuild/src/compiled/00/4a/CTCCarryable_OnKill_004adc70.cpp
+@@ -1,37 +1,26 @@
+-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
+-// Leaf: OnKill
+-// __fastcall, void, modeled as __fastcall(this in ecx).
+-//
+-// Retail idiom:
+-//   esi = this
+-//   if (this->m4 != 0) {
+-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
+-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
+-//       this->m0->f4 = 0;
+-//       this->m0->fc = this->m0;
+-//       this->m4 = 0;
+-//   }
++// std::map<CCharString, CCountedPointer<C3DSkeletalMorphTarget> >::clear() -- STLport 4.6 _map.h clear(): _M_t.clear() inline (when the tree holds nodes, _M_erase 0x004AD690 on the root,
++//   then the header's left / parent / right reset and the count zeroed)
++// Leaf: ?clear@?$map@VCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@4@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004ADC70, 51-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
++// Identity (LF21, LF21_RTCLEAR_6, ruling R-B1-4): the tree type is the proven callee's: 0x004AD690 is STLport _M_erase of map<CCharString, CCountedPointer<C3DSkeletalMorphTarget> > (landed, see
++//   that row; GEN3 AGENT_ROWS callee_fixes_T). An exe scan of every rel32 call to it finds exactly two bodies of the 51-byte clear shape (all
++//   bytes but the call displacement), 0x004ADC70 and 0x006C3560 (no identical-code folding): the container's clear (STLport's inline forwarder
++//   to _M_t.clear(), emitted out of line with the tree's body) and the tree's own _Rb_tree::clear.
++// Order (R-B1-4): nothing orders the pair (no binding: both unreferenced; $MAP OPEN; no PDB set holds STLport clears); pair order is the
++//   best guess from the one bound clear pair (0x009AACE0 map::clear < 0x009EF320 _Rb_tree::clear): lower = map::clear, higher =
++//   _Rb_tree::clear; correct if a binding appears. Best-guess name (descriptive_names.tsv line, basis one-source:callee-tree + R-B1-4 pair order).
++// Form note: FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves _M_erase declared only, so the unit calls the owner row 0x004AD690 instead of emitting
++//   a pick-any copy.
++// Declarations: classes the row names only by pointer or as a template argument are forward-declared.
++// Was the stand-in free function CTCCarryable_OnKill over a local model (group-1 collision).
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
++#define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
++#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++#include "engine/CCountedPointer.h"
++class C3DSkeletalMorphTarget;
+ 
+-struct CTCCarryableNode {
+-    void*        f0;   /* +0x0 */
+-    unsigned int f4;   /* +0x4 */
+-    void*        f8;   /* +0x8 */
+-    void*        fc;   /* +0xc */
+-};
+-
+-class CTCCarryable { public:
+-    CTCCarryableNode* m0;   /* +0x0 */
+-    unsigned int      ParentThing;   /* +0x4 */
+-    void Detach_004ad690(unsigned int a);   /* masked __fastcall callee */
+-};
+-
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->ParentThing != 0) {
+-        self->Detach_004ad690(self->m0->f4);
+-        self->m0->f8 = self->m0;
+-        self->m0->f4 = 0;
+-        self->m0->fc = self->m0;
+-        self->ParentThing = 0;
+-    }
+-}
+\ No newline at end of file
++template void std::map<CCharString, CCountedPointer<C3DSkeletalMorphTarget> >::clear();
+diff --git a/rebuild/src/compiled/00/4a/stdRbtree_Merase_004ad690.cpp b/rebuild/src/compiled/00/4a/stdRbtree_Merase_004ad690.cpp
+index 088f48b780..564cdc04e6 100644
+--- a/rebuild/src/compiled/00/4a/stdRbtree_Merase_004ad690.cpp
++++ b/rebuild/src/compiled/00/4a/stdRbtree_Merase_004ad690.cpp
+@@ -1,5 +1,5 @@
+ // std::_Rb_tree::_M_erase(_Rb_tree_node<value_type>* x) -- (std::map<CCharString, CCountedPointer<C3DSkeletalMorphTarget> >) STLport 4.6 recursive subtree release: erase the right subtree, release the value (counted pointer, then key), free the node, continue left
+-// Leaf: ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@3@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@2@@Z
++// Leaf: ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@2@@Z
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004AD690, 108 bytes, thiscall `ret 4`; recursive; speed-optimised TU.
+ // Identity (proven): the map destructor 0x004AE200 that calls it is CSkeletalMorphResourceManager's CachedMorphs (the landed scalar deleting destructor 0x004AE3B0: Ego_r.pdb map<CCharString, CCountedPointer<C3DSkeletalMorphTarget> > CachedMorphs +4); the clear 0x004ADC70 and the second destructor 0x004ADFF0 of the same tree call it too.
+@@ -75,6 +75,8 @@ public:
+ 
+     static _Link_type& _S_left(_Base_ptr __x) { return (_Link_type&)(__x->_M_left); }
+     static _Link_type& _S_right(_Base_ptr __x) { return (_Link_type&)(__x->_M_right); }
++// NAME_FIXES (LF21_RTCLEAR_6): STLport 4.6 declares _M_erase private (`_tree.h`), as every other landed _M_erase self spells it (AAE); was public (QAE).
++private:
+     void _M_erase(_Link_type __x);
+ };
+ 
+diff --git a/rebuild/src/compiled/00/6c/CSkeletalMorphResourceManager_UnloadBoneConfigs_006c35e0.cpp b/rebuild/src/compiled/00/6c/CSkeletalMorphResourceManager_UnloadBoneConfigs_006c35e0.cpp
+index 7a9472638c..38f91fe0a8 100644
+--- a/rebuild/src/compiled/00/6c/CSkeletalMorphResourceManager_UnloadBoneConfigs_006c35e0.cpp
++++ b/rebuild/src/compiled/00/6c/CSkeletalMorphResourceManager_UnloadBoneConfigs_006c35e0.cpp
+@@ -29,7 +29,10 @@ public:
+     _Base_ptr& _M_root() const { return _M_header._M_data->_M_parent; }
+     _Base_ptr& _M_leftmost() const { return _M_header._M_data->_M_left; }
+     _Base_ptr& _M_rightmost() const { return _M_header._M_data->_M_right; }
++    // NAME_FIXES (LF21_RTCLEAR_6): _M_erase is private in STLport 4.6 (the 0x004AD690 self is respelt AAE in the same kit); clear() is a member.
++private:
+     void _M_erase(_Link_type __x);
++public:
+     void clear()
+     {
+         if (_M_node_count != 0) {
+diff --git a/rebuild/src/compiled/00/6c/CTCCarryable_OnKill_006c3560.cpp b/rebuild/src/compiled/00/6c/CTCCarryable_OnKill_006c3560.cpp
+index 6bf04fce7d..527fb0273f 100644
+--- a/rebuild/src/compiled/00/6c/CTCCarryable_OnKill_006c3560.cpp
++++ b/rebuild/src/compiled/00/6c/CTCCarryable_OnKill_006c3560.cpp
+@@ -1,37 +1,26 @@
+-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
+-// Leaf: OnKill
+-// __fastcall, void, modeled as __fastcall(this in ecx).
+-//
+-// Retail idiom:
+-//   esi = this
+-//   if (this->m4 != 0) {
+-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
+-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
+-//       this->m0->f4 = 0;
+-//       this->m0->fc = this->m0;
+-//       this->m4 = 0;
+-//   }
++// std::_Rb_tree<...>::clear() of the map<CCharString, CCountedPointer<C3DSkeletalMorphTarget> > tree -- STLport 4.6 _tree.h clear(): when the tree holds nodes, _M_erase 0x004AD690 on
++//   the root, then the header's left / parent / right reset and the count zeroed
++// Leaf: ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@3@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006C3560, 51-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
++// Identity (LF21, LF21_RTCLEAR_6, ruling R-B1-4): the tree type is the proven callee's: 0x004AD690 is STLport _M_erase of map<CCharString, CCountedPointer<C3DSkeletalMorphTarget> > (landed, see
++//   that row; GEN3 AGENT_ROWS callee_fixes_T). An exe scan of every rel32 call to it finds exactly two bodies of the 51-byte clear shape (all
++//   bytes but the call displacement), 0x004ADC70 and 0x006C3560 (no identical-code folding): the container's clear (STLport's inline forwarder
++//   to _M_t.clear(), emitted out of line with the tree's body) and the tree's own _Rb_tree::clear.
++// Order (R-B1-4): nothing orders the pair (no binding: both unreferenced; $MAP OPEN; no PDB set holds STLport clears); pair order is the
++//   best guess from the one bound clear pair (0x009AACE0 map::clear < 0x009EF320 _Rb_tree::clear): lower = map::clear, higher =
++//   _Rb_tree::clear; correct if a binding appears. Best-guess name (descriptive_names.tsv line, basis one-source:callee-tree + R-B1-4 pair order).
++// Form note: FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves _M_erase declared only, so the unit calls the owner row 0x004AD690 instead of emitting
++//   a pick-any copy.
++// Declarations: classes the row names only by pointer or as a template argument are forward-declared.
++// Was the stand-in free function CTCCarryable_OnKill over a local model (group-1 collision).
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
++#define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
++#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++#include "engine/CCountedPointer.h"
++class C3DSkeletalMorphTarget;
+ 
+-struct CTCCarryableNode {
+-    void*        f0;   /* +0x0 */
+-    unsigned int f4;   /* +0x4 */
+-    void*        f8;   /* +0x8 */
+-    void*        fc;   /* +0xc */
+-};
+-
+-class CTCCarryable { public:
+-    CTCCarryableNode* m0;   /* +0x0 */
+-    unsigned int      ParentThing;   /* +0x4 */
+-    void Detach_004ad690(unsigned int a);   /* masked __fastcall callee */
+-};
+-
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->ParentThing != 0) {
+-        self->Detach_004ad690(self->m0->f4);
+-        self->m0->f8 = self->m0;
+-        self->m0->f4 = 0;
+-        self->m0->fc = self->m0;
+-        self->ParentThing = 0;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<CCharString, std::pair<CCharString const, CCountedPointer<C3DSkeletalMorphTarget> >, std::_Select1st<std::pair<CCharString const, CCountedPointer<C3DSkeletalMorphTarget> > >, std::less<CCharString>, std::allocator<std::pair<CCharString const, CCountedPointer<C3DSkeletalMorphTarget> > > >::clear();
