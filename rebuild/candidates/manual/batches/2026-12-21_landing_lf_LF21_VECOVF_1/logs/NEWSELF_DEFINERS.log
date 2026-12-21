@@ -1,0 +1,7 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 29313 landed candidate objects
+orphan check: symbol cache 29313 hits, 0 compiled ($S/orphan_cache)
+  ?_M_insert_overflow@?$vector@PAVC3DVector@@V?$allocator@PAVC3DVector@@@std@@@std@@IAEXPAPAVC3DVector@@ABQAV3@ABU__true_type@2@I_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_insert_overflow@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@IAEXPAPAVCPlayer@@ABQAV3@ABU__true_type@2@I_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_insert_overflow@?$vector@PAVCPrimitive@NGraphicAppearance@@V?$allocator@PAVCPrimitive@NGraphicAppearance@@@std@@@std@@IAEXPAPAVCPrimitive@NGraphicAppearance@@ABQAV34@ABU__true_type@2@I_N@Z: 3 landed objects define or reference it, 3 not cleared
+  ?_M_insert_overflow@?$vector@PBVCTCCreatureGenerator@@V?$allocator@PBVCTCCreatureGenerator@@@std@@@std@@IAEXPAPBVCTCCreatureGenerator@@ABQBV3@ABU__true_type@2@I_N@Z: 2 landed objects define or reference it, 2 not cleared
