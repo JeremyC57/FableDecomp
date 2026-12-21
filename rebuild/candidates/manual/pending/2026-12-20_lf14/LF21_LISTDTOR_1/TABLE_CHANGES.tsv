@@ -1,0 +1,55 @@
+action	symbol	target	witness	note
+delete	?BaseOnReadFinished_006c2c00@@YIXPAUCActiveFile@@@Z	006c2c00	006c2ce0	respell_batch LF21_LISTDTOR_1: every binder of this spelling is respelt (006c2ce0)
+delete	?CActiveFileBase_OnReadFinished@@YIXPAUCActiveFile@@@Z	004b8b70	004ba460	respell_batch LF21_LISTDTOR_1: every binder of this spelling is respelt (004ba460)
+delete	?CActiveFile_Base@@YIXPAUCActiveFile@@@Z	004ac270	004aca50	respell_batch LF21_LISTDTOR_1: every binder of this spelling is respelt (004aca50)
+delete	?CActiveFile_BaseOnReadFinished@@YIXPAX@Z	00834f90	00835390	respell_batch LF21_LISTDTOR_1: every binder of this spelling is respelt (00835390)
+delete	?CActiveFile_BaseReadDone@@YIXPAX@Z	004c5690	004c5c60	respell_batch LF21_LISTDTOR_1: every binder of this spelling is respelt (004c5c60)
+delete	?CActiveFile_Base_006c7670@@YIXPAUCActiveFile@@@Z	006c7670	006c7dc0	respell_batch LF21_LISTDTOR_1: every binder of this spelling is respelt (006c7dc0)
+delete	?CActiveFile_Base_00742290@@YIXPAUCActiveFile@@@Z	00742290	00743250	respell_batch LF21_LISTDTOR_1: every binder of this spelling is respelt (00743250)
+delete	?CActiveFile_Base_OnReadFinished@@YIXPAUCActiveFile@@@Z	00440730	00441670	respell_batch LF21_LISTDTOR_1: every binder of this spelling is respelt (00441670)
+delete	?CActiveFile_Helper@@YIXPAX@Z	00882b80	008832a0	respell_batch LF21_LISTDTOR_1: every binder of this spelling is respelt (008832a0)
+delete	?CActiveFile_baseHandler@@YIXPAUCActiveFile@@@Z	004b8b70	004b99c0	respell_batch LF21_LISTDTOR_1: every binder of this spelling is respelt (004b99c0)
+delete	?CActiveFile_base_004c5690@@YIXPAUCActiveFile@@@Z	004c5690	004c5990	respell_batch LF21_LISTDTOR_1: every binder of this spelling is respelt (004c5990)
+delete	?CActiveFile_base_00566e10@@YIXPAUCActiveFile@@@Z	00566e10	00567880	respell_batch LF21_LISTDTOR_1: every binder of this spelling is respelt (00567880)
+delete	?CActiveFile_base_006c2c00@@YIXPAUCActiveFile@@@Z	006c2c00	006c2d20	respell_batch LF21_LISTDTOR_1: every binder of this spelling is respelt (006c2d20)
+delete	?CActiveFile_base_handler@@YIXPAUCActiveFile@@@Z	004b8bb0	004ba4c0	respell_batch LF21_LISTDTOR_1: every binder of this spelling is respelt (004ba4c0)
+delete	?CActiveFile_sub_834F90@@YIXPAUCActiveFile@@@Z	00834f90	00835120	respell_batch LF21_LISTDTOR_1: every binder of this spelling is respelt (00835120)
+delete	?DestructMember_006c2d20@@YIXPAX@Z	006c2d20	006c2e90	respell_batch LF21_LISTDTOR_1: every binder of this spelling is respelt (006c2e90)
+delete	?clear@list_T_004ab610@std@@QAEXXZ	004a9cf0	004ab610	respell_batch LF21_LISTDTOR_1: every binder of this spelling is respelt (004ab610)
+delete	?clear@list_T_004ad5a0@std@@QAEXXZ	004ac270	004ad5a0	respell_batch LF21_LISTDTOR_1: every binder of this spelling is respelt (004ad5a0)
+delete	?clear@list_T_004b9a40@std@@QAEXXZ	004b8bb0	004b9a40	respell_batch LF21_LISTDTOR_1: every binder of this spelling is respelt (004b9a40)
+delete	?clear@list_T_00568010@std@@QAEXXZ	00566e10	00568010	respell_batch LF21_LISTDTOR_1: every binder of this spelling is respelt (00568010)
+delete	?clear@list_T_006c82e0@std@@QAEXXZ	006c7670	006c82e0	respell_batch LF21_LISTDTOR_1: every binder of this spelling is respelt (006c82e0)
+delete	?clear@list_T_00883c00@std@@QAEXXZ	00882b80	00883c00	respell_batch LF21_LISTDTOR_1: every binder of this spelling is respelt (00883c00)
+delete	?dtor_00441670@@YIXPAUCActiveFile@@@Z	00441670	00441670	respell_batch LF21_LISTDTOR_1: every binder of this spelling is respelt (00441670)
+delete	@CActiveFile_Helper_00440730@4	00440730	00440e40	respell_batch LF21_LISTDTOR_1: every binder of this spelling is respelt (00440e40)
+delete	@CActiveFile_base_00742290@4	00742290	00743b10	respell_batch LF21_LISTDTOR_1: every binder of this spelling is respelt (00743b10)
+delete	@base_helper@4	004a9cf0	004ac250	respell_batch LF21_LISTDTOR_1: every binder of this spelling is respelt (004ac250)
+add	??1?$_List_base@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAE@XZ	00440e40	00440e40	respell_batch LF21_LISTDTOR_1: the PDB spelling, bound by 00440e40
+add	??1?$list@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAE@XZ	00441670	00441670	respell_batch LF21_LISTDTOR_1: the PDB spelling, bound by 00441670
+add	??1?$_List_base@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QAE@XZ	004ab610	004ab610	respell_batch LF21_LISTDTOR_1: the PDB spelling, bound by 004ab610
+add	??1?$list@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QAE@XZ	004ac250	004ac250	respell_batch LF21_LISTDTOR_1: the PDB spelling, bound by 004ac250
+add	??1?$_List_base@VCAtmosCopyInfo@@V?$allocator@VCAtmosCopyInfo@@@std@@@std@@QAE@XZ	004aca50	004aca50	respell_batch LF21_LISTDTOR_1: the PDB spelling, bound by 004aca50
+add	?clear@?$_List_base@VCAtmosCopyInfo@@V?$allocator@VCAtmosCopyInfo@@@std@@@std@@QAEXXZ	004ac270	004aca50	respell_batch LF21_LISTDTOR_1: the PDB spelling, bound by 004aca50
+add	??1?$list@VCAtmosCopyInfo@@V?$allocator@VCAtmosCopyInfo@@@std@@@std@@QAE@XZ	004ad5a0	004ad5a0	respell_batch LF21_LISTDTOR_1: the PDB spelling, bound by 004ad5a0
+add	??1?$_List_base@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@QAE@XZ	004b99c0	004b99c0	respell_batch LF21_LISTDTOR_1: the PDB spelling, bound by 004b99c0
+add	??1?$_List_base@VCQuestCard@CQuestManager@@V?$allocator@VCQuestCard@CQuestManager@@@std@@@std@@QAE@XZ	004b9a40	004b9a40	respell_batch LF21_LISTDTOR_1: the PDB spelling, bound by 004b9a40
+add	??1?$list@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@QAE@XZ	004ba460	004ba460	respell_batch LF21_LISTDTOR_1: the PDB spelling, bound by 004ba460
+add	??1?$list@VCQuestCard@CQuestManager@@V?$allocator@VCQuestCard@CQuestManager@@@std@@@std@@QAE@XZ	004ba4c0	004ba4c0	respell_batch LF21_LISTDTOR_1: the PDB spelling, bound by 004ba4c0
+add	??1?$_List_base@VCPrimitive@NGraphicAppearance@@V?$allocator@VCPrimitive@NGraphicAppearance@@@std@@@std@@QAE@XZ	004c5990	004c5990	respell_batch LF21_LISTDTOR_1: the PDB spelling, bound by 004c5990
+add	??1?$list@VCPrimitive@NGraphicAppearance@@V?$allocator@VCPrimitive@NGraphicAppearance@@@std@@@std@@QAE@XZ	004c5c60	004c5c60	respell_batch LF21_LISTDTOR_1: the PDB spelling, bound by 004c5c60
+add	??1?$_List_base@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAE@XZ	00567880	00567880	respell_batch LF21_LISTDTOR_1: the PDB spelling, bound by 00567880
+add	??1?$list@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAE@XZ	00568010	00568010	respell_batch LF21_LISTDTOR_1: the PDB spelling, bound by 00568010
+add	??1?$_List_base@V?$CCountedPointer@VCObject@CLevelLoader@@@@V?$allocator@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAE@XZ	006c2ce0	006c2ce0	respell_batch LF21_LISTDTOR_1: the PDB spelling, bound by 006c2ce0
+add	?clear@?$_List_base@V?$CCountedPointer@VCObject@CLevelLoader@@@@V?$allocator@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAEXXZ	006c2c00	006c2ce0	respell_batch LF21_LISTDTOR_1: the PDB spelling, bound by 006c2ce0
+add	??1?$list@V?$CCountedPointer@VCObject@CLevelLoader@@@@V?$allocator@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAE@XZ	006c2d20	006c2d20	respell_batch LF21_LISTDTOR_1: the PDB spelling, bound by 006c2d20
+add	??1?$_List_base@VCWitnessesSearchingDeed@@V?$allocator@VCWitnessesSearchingDeed@@@std@@@std@@QAE@XZ	006c7dc0	006c7dc0	respell_batch LF21_LISTDTOR_1: the PDB spelling, bound by 006c7dc0
+add	?clear@?$_List_base@VCWitnessesSearchingDeed@@V?$allocator@VCWitnessesSearchingDeed@@@std@@@std@@QAEXXZ	006c7670	006c7dc0	respell_batch LF21_LISTDTOR_1: the PDB spelling, bound by 006c7dc0
+add	??1?$list@VCWitnessesSearchingDeed@@V?$allocator@VCWitnessesSearchingDeed@@@std@@@std@@QAE@XZ	006c82e0	006c82e0	respell_batch LF21_LISTDTOR_1: the PDB spelling, bound by 006c82e0
+add	??1?$_List_base@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAE@XZ	00743250	00743250	respell_batch LF21_LISTDTOR_1: the PDB spelling, bound by 00743250
+add	??1?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAE@XZ	00743b10	00743b10	respell_batch LF21_LISTDTOR_1: the PDB spelling, bound by 00743b10
+add	??1?$_List_base@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ	00835120	00835120	respell_batch LF21_LISTDTOR_1: the PDB spelling, bound by 00835120
+add	??1?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ	00835390	00835390	respell_batch LF21_LISTDTOR_1: the PDB spelling, bound by 00835390
+add	??1?$_List_base@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAE@XZ	008832a0	008832a0	respell_batch LF21_LISTDTOR_1: the PDB spelling, bound by 008832a0
+add	?clear@?$_List_base@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAEXXZ	00882b80	008832a0	respell_batch LF21_LISTDTOR_1: the PDB spelling, bound by 008832a0
+add	??1?$list@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAE@XZ	00883c00	00883c00	respell_batch LF21_LISTDTOR_1: the PDB spelling, bound by 00883c00

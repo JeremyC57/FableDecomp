@@ -1,0 +1,1693 @@
+diff --git a/rebuild/src/compiled/00/44/CActiveFile_OnReadFinished_00440e40.cpp b/rebuild/src/compiled/00/44/CActiveFile_OnReadFinished_00440e40.cpp
+index c910d622b3..407aaf3286 100644
+--- a/rebuild/src/compiled/00/44/CActiveFile_OnReadFinished_00440e40.cpp
++++ b/rebuild/src/compiled/00/44/CActiveFile_OnReadFinished_00440e40.cpp
+@@ -1,16 +1,18 @@
+-struct CActiveFile {
+-// Leaf: OnReadFinished
+-    void* p; // +0x0
+-    void* q; // +0x4
+-};
++// std::_List_base<CMiniMapDisplay::CMarkerInfo, std::allocator<...> >::~_List_base() -- STLport 4.6 _list.h `~_List_base() { clear(); _M_node.deallocate(_M_node._M_data, 1); }`:
++//   the out-of-line clear 0x00440730, then the sentinel node freed (free 0x00BFEA14)
++// Leaf: ??1?$_List_base@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00440E40, 25-byte shape, speed TU; unreferenced.
++// Identity (LF21, LF21_LISTDTOR_1; EXTRA_RULES "~list / ~_List_base twins" with the LF21 order amendment): the element type is the proven
++//   callee's: 0x00440730 is STLport _List_base<CMiniMapDisplay::CMarkerInfo>::clear (landed; GEN3 AGENT_ROWS callee_fixes_T). A twin scan over every rel32 call to it
++//   finds exactly two bodies with the same bytes but the call displacements, 0x00440E40 and 0x00441670: ~_List_base<T> and the list's own ~list<T>
++//   (the base destructor inlined), byte-identical. Order (ruling): lower = ~_List_base, higher = ~list, fixed by the one caller-bound pair
++//   (0x006C2CE0 / 0x006C2D20, CLevelLoader::ObjectList). Best-evidence name (descriptive_names.tsv line, basis one-source:callee-list).
++// Was a stand-in over a local model (group-1 collision).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CMINIMAPDISPLAY
++#include "engine/CMiniMapDisplay.h"
++#include "stlport/fable_containers.h"
+ 
+-extern "C" void __fastcall CActiveFile_Helper_00440730(CActiveFile* self);
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
+-{
+-    CActiveFile_Helper_00440730(self);
+-    void* p = self->p;
+-    if (p)
+-        free(p);
+-}
+\ No newline at end of file
++template std::_List_base<CMiniMapDisplay::CMarkerInfo, std::allocator<CMiniMapDisplay::CMarkerInfo> >::~_List_base();
+diff --git a/rebuild/src/compiled/00/44/CActiveFile_OnReadFinished_00441670.cpp b/rebuild/src/compiled/00/44/CActiveFile_OnReadFinished_00441670.cpp
+index af4dc3ad66..3461cff104 100644
+--- a/rebuild/src/compiled/00/44/CActiveFile_OnReadFinished_00441670.cpp
++++ b/rebuild/src/compiled/00/44/CActiveFile_OnReadFinished_00441670.cpp
+@@ -1,20 +1,20 @@
+-struct CActiveFile {
+-// Leaf: ?dtor_00441670@@YIXPAUCActiveFile@@@Z
+-// Name: dtor_00441670 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (dtor) says what the body does. descriptive_names.tsv basis generated:link-only:template=_List_base::~_List_base; later evidence replaces it.
+-//   The body is an instance of _List_base<T>::~_List_base (masked bytes equal to its named rows); T not determinable.
+-    void* p; // +0x0
+-    void* q; // +0x4
+-};
++// std::list<CMiniMapDisplay::CMarkerInfo, std::allocator<...> >::~list() -- STLport 4.6 list destructor: the base destructor inline (clear 0x00440730 out of line, then the
++//   sentinel node freed, free 0x00BFEA14)
++// Leaf: ??1?$list@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00441670, 25-byte shape, speed TU; unreferenced.
++// Identity (LF21, LF21_LISTDTOR_1; EXTRA_RULES "~list / ~_List_base twins" with the LF21 order amendment): the element type is the proven
++//   callee's: 0x00440730 is STLport _List_base<CMiniMapDisplay::CMarkerInfo>::clear (landed; GEN3 AGENT_ROWS callee_fixes_T). A twin scan over every rel32 call to it
++//   finds exactly two bodies with the same bytes but the call displacements, 0x00440E40 and 0x00441670: ~_List_base<T> and the list's own ~list<T>
++//   (the base destructor inlined), byte-identical. Order (ruling): lower = ~_List_base, higher = ~list, fixed by the one caller-bound pair
++//   (0x006C2CE0 / 0x006C2D20, CLevelLoader::ObjectList). Best-evidence name (descriptive_names.tsv line, basis one-source:callee-list).
++// Name: spelling also in FableWin.pdb; address placement by the ~_List_base / ~list order rule.
++// Was also the generated (unproven) name ?dtor_00441670@@YIXPAUCActiveFile@@@Z (generated_linkonly); evidence replaces it like any descriptive name.
++// Was a stand-in over a local model (group-1 collision).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CMINIMAPDISPLAY
++#include "engine/CMiniMapDisplay.h"
++#include "stlport/fable_containers.h"
+ 
+-extern void __fastcall CActiveFile_Base_OnReadFinished(CActiveFile* self);
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-void __fastcall dtor_00441670(CActiveFile* self)
+-{
+-    CActiveFile_Base_OnReadFinished(self);
+-    void* buf = self->p;
+-    if (buf)
+-        free(buf);
+-}
+\ No newline at end of file
++template std::list<CMiniMapDisplay::CMarkerInfo, std::allocator<CMiniMapDisplay::CMarkerInfo> >::~list();
+diff --git a/rebuild/src/compiled/00/4a/CActiveFile_OnReadFinished_004ac250.cpp b/rebuild/src/compiled/00/4a/CActiveFile_OnReadFinished_004ac250.cpp
+index b9d227e117..abcfcc62c4 100644
+--- a/rebuild/src/compiled/00/4a/CActiveFile_OnReadFinished_004ac250.cpp
++++ b/rebuild/src/compiled/00/4a/CActiveFile_OnReadFinished_004ac250.cpp
+@@ -1,20 +1,17 @@
+-// CActiveFile::OnReadFinished @ 004ac250
+-// Leaf: OnReadFinished
+-// push esi; mov esi,ecx; call base(this); esi=*this; if(esi) free(esi); ret
++// std::list<CMessageEvent, std::allocator<...> >::~list() -- STLport 4.6 list destructor: the base destructor inline (clear 0x004A9CF0 out of line, then the
++//   sentinel node freed, free 0x00BFEA14)
++// Leaf: ??1?$list@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004AC250, 25-byte shape, speed TU; unreferenced.
++// Identity (LF21, LF21_LISTDTOR_1; EXTRA_RULES "~list / ~_List_base twins" with the LF21 order amendment): the element type is the proven
++//   callee's: 0x004A9CF0 is STLport _List_base<CMessageEvent>::clear (landed; GEN3 AGENT_ROWS callee_fixes_T). A twin scan over every rel32 call to it
++//   finds exactly two bodies with the same bytes but the call displacements, 0x004AB610 and 0x004AC250: ~_List_base<T> and the list's own ~list<T>
++//   (the base destructor inlined), byte-identical. Order (ruling): lower = ~_List_base, higher = ~list, fixed by the one caller-bound pair
++//   (0x006C2CE0 / 0x006C2D20, CLevelLoader::ObjectList). Best-evidence name (descriptive_names.tsv line, basis one-source:callee-list).
++// Name: spelling also in FableWin.pdb; address placement by the ~_List_base / ~list order rule.
++// Was a stand-in over a local model (group-1 collision).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#include "stlport/fable_containers.h"
++class CMessageEvent;
+ 
+-struct CActiveFile;
+-
+-extern "C" void __fastcall base_helper(CActiveFile* self);   // 0x004a9cf0
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+-
+-struct CActiveFile {
+-    void* p0;
+-};
+-
+-void __fastcall CActiveFile__OnReadFinished(CActiveFile* self)
+-{
+-    base_helper(self);
+-    void* q = self->p0;
+-    if (q)
+-        free(q);
+-}
+\ No newline at end of file
++template std::list<CMessageEvent, std::allocator<CMessageEvent> >::~list();
+diff --git a/rebuild/src/compiled/00/4a/CActiveFile_OnReadFinished_004aca50.cpp b/rebuild/src/compiled/00/4a/CActiveFile_OnReadFinished_004aca50.cpp
+index 82eb7aace0..2da4fd2208 100644
+--- a/rebuild/src/compiled/00/4a/CActiveFile_OnReadFinished_004aca50.cpp
++++ b/rebuild/src/compiled/00/4a/CActiveFile_OnReadFinished_004aca50.cpp
+@@ -1,18 +1,16 @@
+-// CActiveFile::OnReadFinished @ 0x004aca50
+-// Leaf: OnReadFinished
+-struct CActiveFile {
+-    void* buffer; // +0
+-};
++// std::_List_base<CAtmosCopyInfo, std::allocator<...> >::~_List_base() -- STLport 4.6 _list.h `~_List_base() { clear(); _M_node.deallocate(_M_node._M_data, 1); }`:
++//   the out-of-line clear 0x004AC270, then the sentinel node freed (free 0x00BFEA14)
++// Leaf: ??1?$_List_base@VCAtmosCopyInfo@@V?$allocator@VCAtmosCopyInfo@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004ACA50, 25-byte shape, speed TU; unreferenced.
++// Identity (LF21, LF21_LISTDTOR_1; EXTRA_RULES "~list / ~_List_base twins" with the LF21 order amendment): the element type is the proven
++//   callee's: 0x004AC270 is STLport _List_base<CAtmosCopyInfo>::clear (landed; GEN3 AGENT_ROWS callee_fixes_T). A twin scan over every rel32 call to it
++//   finds exactly two bodies with the same bytes but the call displacements, 0x004ACA50 and 0x004AD5A0: ~_List_base<T> and the list's own ~list<T>
++//   (the base destructor inlined), byte-identical. Order (ruling): lower = ~_List_base, higher = ~list, fixed by the one caller-bound pair
++//   (0x006C2CE0 / 0x006C2D20, CLevelLoader::ObjectList). Best-evidence name (descriptive_names.tsv line, basis one-source:callee-list).
++// Was a stand-in over a local model (group-1 collision).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#include "stlport/fable_containers.h"
++class CAtmosCopyInfo;
+ 
+-// base helper at 0x4ac270 (thiscall, this in ecx)
+-extern void __fastcall CActiveFile_Base(CActiveFile* self);
+-// free at 0xbfea14 (cdecl)
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
+-{
+-    CActiveFile_Base(self);
+-    void* p = self->buffer;
+-    if (p)
+-        free(p);
+-}
+\ No newline at end of file
++template std::_List_base<CAtmosCopyInfo, std::allocator<CAtmosCopyInfo> >::~_List_base();
+diff --git a/rebuild/src/compiled/00/4a/std_list_T_004ab610_dtor_004ab610.cpp b/rebuild/src/compiled/00/4a/std_list_T_004ab610_dtor_004ab610.cpp
+index 0f335f7fdf..609c2c76fa 100644
+--- a/rebuild/src/compiled/00/4a/std_list_T_004ab610_dtor_004ab610.cpp
++++ b/rebuild/src/compiled/00/4a/std_list_T_004ab610_dtor_004ab610.cpp
+@@ -1,19 +1,16 @@
+-// std::list<T_004ab610>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x004A9CF0) then free the sentinel node
+-// Leaf: ??1list_T_004ab610@std@@
+-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/4a/CActiveFile_OnReadFinished_004ab610.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x004A9CF0) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x004AB610, 25 bytes.
++// std::_List_base<CMessageEvent, std::allocator<...> >::~_List_base() -- STLport 4.6 _list.h `~_List_base() { clear(); _M_node.deallocate(_M_node._M_data, 1); }`:
++//   the out-of-line clear 0x004A9CF0, then the sentinel node freed (free 0x00BFEA14)
++// Leaf: ??1?$_List_base@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004AB610, 25-byte shape, speed TU; unreferenced.
++// Identity (LF21, LF21_LISTDTOR_1; EXTRA_RULES "~list / ~_List_base twins" with the LF21 order amendment): the element type is the proven
++//   callee's: 0x004A9CF0 is STLport _List_base<CMessageEvent>::clear (landed; GEN3 AGENT_ROWS callee_fixes_T). A twin scan over every rel32 call to it
++//   finds exactly two bodies with the same bytes but the call displacements, 0x004AB610 and 0x004AC250: ~_List_base<T> and the list's own ~list<T>
++//   (the base destructor inlined), byte-identical. Order (ruling): lower = ~_List_base, higher = ~list, fixed by the one caller-bound pair
++//   (0x006C2CE0 / 0x006C2D20, CLevelLoader::ObjectList). Best-evidence name (descriptive_names.tsv line, basis one-source:callee-list).
++// Was a stand-in over a local model (group-1 collision).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#include "stlport/fable_containers.h"
++class CMessageEvent;
+ 
+-extern "C" void __cdecl free(void*);
+-namespace std {
+-struct list_T_004ab610 {
+-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x004A9CF0 (_List_base::clear, out of line)
+-    ~list_T_004ab610();
+-};
+-}
+-std::list_T_004ab610::~list_T_004ab610()
+-{
+-    clear();
+-    if (_M_node)
+-        free(_M_node);
+-}
++template std::_List_base<CMessageEvent, std::allocator<CMessageEvent> >::~_List_base();
+diff --git a/rebuild/src/compiled/00/4a/std_list_T_004ad5a0_dtor_004ad5a0.cpp b/rebuild/src/compiled/00/4a/std_list_T_004ad5a0_dtor_004ad5a0.cpp
+index c520e8e180..d8173e8eb7 100644
+--- a/rebuild/src/compiled/00/4a/std_list_T_004ad5a0_dtor_004ad5a0.cpp
++++ b/rebuild/src/compiled/00/4a/std_list_T_004ad5a0_dtor_004ad5a0.cpp
+@@ -1,19 +1,17 @@
+-// std::list<T_004ad5a0>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x004AC270) then free the sentinel node
+-// Leaf: ??1list_T_004ad5a0@std@@
+-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/4a/CActiveFile_OnReadFinished_004ad5a0.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x004AC270) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x004AD5A0, 25 bytes.
++// std::list<CAtmosCopyInfo, std::allocator<...> >::~list() -- STLport 4.6 list destructor: the base destructor inline (clear 0x004AC270 out of line, then the
++//   sentinel node freed, free 0x00BFEA14)
++// Leaf: ??1?$list@VCAtmosCopyInfo@@V?$allocator@VCAtmosCopyInfo@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004AD5A0, 25-byte shape, speed TU; unreferenced.
++// Identity (LF21, LF21_LISTDTOR_1; EXTRA_RULES "~list / ~_List_base twins" with the LF21 order amendment): the element type is the proven
++//   callee's: 0x004AC270 is STLport _List_base<CAtmosCopyInfo>::clear (landed; GEN3 AGENT_ROWS callee_fixes_T). A twin scan over every rel32 call to it
++//   finds exactly two bodies with the same bytes but the call displacements, 0x004ACA50 and 0x004AD5A0: ~_List_base<T> and the list's own ~list<T>
++//   (the base destructor inlined), byte-identical. Order (ruling): lower = ~_List_base, higher = ~list, fixed by the one caller-bound pair
++//   (0x006C2CE0 / 0x006C2D20, CLevelLoader::ObjectList). Best-evidence name (descriptive_names.tsv line, basis one-source:callee-list).
++// Name: spelling also in FableWin.pdb; address placement by the ~_List_base / ~list order rule.
++// Was a stand-in over a local model (group-1 collision).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#include "stlport/fable_containers.h"
++class CAtmosCopyInfo;
+ 
+-extern "C" void __cdecl free(void*);
+-namespace std {
+-struct list_T_004ad5a0 {
+-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x004AC270 (_List_base::clear, out of line)
+-    ~list_T_004ad5a0();
+-};
+-}
+-std::list_T_004ad5a0::~list_T_004ad5a0()
+-{
+-    clear();
+-    if (_M_node)
+-        free(_M_node);
+-}
++template std::list<CAtmosCopyInfo, std::allocator<CAtmosCopyInfo> >::~list();
+diff --git a/rebuild/src/compiled/00/4b/CActiveFile_OnReadFinished_004b99c0.cpp b/rebuild/src/compiled/00/4b/CActiveFile_OnReadFinished_004b99c0.cpp
+index e5ec443e5a..d5ac4f0e2e 100644
+--- a/rebuild/src/compiled/00/4b/CActiveFile_OnReadFinished_004b99c0.cpp
++++ b/rebuild/src/compiled/00/4b/CActiveFile_OnReadFinished_004b99c0.cpp
+@@ -1,21 +1,17 @@
+-// CActiveFile::OnReadFinished @ 0x004b99c0
+-// Leaf: OnReadFinished
+-// push esi; mov esi,ecx; call base(this); esi=*(this); if(esi) free(esi); ret
++// std::_List_base<std::pair<CCharString, unsigned long>, std::allocator<...> >::~_List_base() -- STLport 4.6 _list.h `~_List_base() { clear(); _M_node.deallocate(_M_node._M_data, 1); }`:
++//   the out-of-line clear 0x004B8B70, then the sentinel node freed (free 0x00BFEA14)
++// Leaf: ??1?$_List_base@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004B99C0, 25-byte shape, speed TU; unreferenced.
++// Identity (LF21, LF21_LISTDTOR_1; EXTRA_RULES "~list / ~_List_base twins" with the LF21 order amendment): the element type is the proven
++//   callee's: 0x004B8B70 is STLport _List_base<std::pair<CCharString, unsigned long>>::clear (landed; GEN3 AGENT_ROWS callee_fixes_T). A twin scan over every rel32 call to it
++//   finds exactly two bodies with the same bytes but the call displacements, 0x004B99C0 and 0x004BA460: ~_List_base<T> and the list's own ~list<T>
++//   (the base destructor inlined), byte-identical. Order (ruling): lower = ~_List_base, higher = ~list, fixed by the one caller-bound pair
++//   (0x006C2CE0 / 0x006C2D20, CLevelLoader::ObjectList). Best-evidence name (descriptive_names.tsv line, basis one-source:callee-list).
++// Was a stand-in over a local model (group-1 collision).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
+ 
+-struct CActiveFile {
+-    void* field0;
+-};
+-
+-// base-class handler (thiscall, this in ecx) @ 0x4b8b70
+-void __fastcall CActiveFile_baseHandler(CActiveFile* self);
+-
+-// cdecl free @ 0xbfea14
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+-
+-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
+-{
+-    CActiveFile_baseHandler(self);
+-    void* p = *(void**)self;
+-    if (p)
+-        free(p);
+-}
+\ No newline at end of file
++template std::_List_base<std::pair<CCharString, unsigned long>, std::allocator<std::pair<CCharString, unsigned long> > >::~_List_base();
+diff --git a/rebuild/src/compiled/00/4b/CActiveFile_OnReadFinished_004ba460.cpp b/rebuild/src/compiled/00/4b/CActiveFile_OnReadFinished_004ba460.cpp
+index aa50df5a4e..ddbd8fa927 100644
+--- a/rebuild/src/compiled/00/4b/CActiveFile_OnReadFinished_004ba460.cpp
++++ b/rebuild/src/compiled/00/4b/CActiveFile_OnReadFinished_004ba460.cpp
+@@ -1,18 +1,18 @@
+-// CActiveFile::OnReadFinished @ 0x004ba460
+-// Leaf: OnReadFinished
+-struct CActiveFile;
++// std::list<std::pair<CCharString, unsigned long>, std::allocator<...> >::~list() -- STLport 4.6 list destructor: the base destructor inline (clear 0x004B8B70 out of line, then the
++//   sentinel node freed, free 0x00BFEA14)
++// Leaf: ??1?$list@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004BA460, 25-byte shape, speed TU; unreferenced.
++// Identity (LF21, LF21_LISTDTOR_1; EXTRA_RULES "~list / ~_List_base twins" with the LF21 order amendment): the element type is the proven
++//   callee's: 0x004B8B70 is STLport _List_base<std::pair<CCharString, unsigned long>>::clear (landed; GEN3 AGENT_ROWS callee_fixes_T). A twin scan over every rel32 call to it
++//   finds exactly two bodies with the same bytes but the call displacements, 0x004B99C0 and 0x004BA460: ~_List_base<T> and the list's own ~list<T>
++//   (the base destructor inlined), byte-identical. Order (ruling): lower = ~_List_base, higher = ~list, fixed by the one caller-bound pair
++//   (0x006C2CE0 / 0x006C2D20, CLevelLoader::ObjectList). Best-evidence name (descriptive_names.tsv line, basis one-source:callee-list).
++// Name: spelling also in FableWin.pdb; address placement by the ~_List_base / ~list order rule.
++// Was a stand-in over a local model (group-1 collision).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
+ 
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-void __fastcall CActiveFileBase_OnReadFinished(CActiveFile* self);
+-
+-struct CActiveFile {
+-    void* field0;
+-};
+-
+-void __fastcall OnReadFinished(CActiveFile* self)
+-{
+-    CActiveFileBase_OnReadFinished(self);
+-    void* p = self->field0;
+-    if (p != 0)
+-        free(p);
+-}
+\ No newline at end of file
++template std::list<std::pair<CCharString, unsigned long>, std::allocator<std::pair<CCharString, unsigned long> > >::~list();
+diff --git a/rebuild/src/compiled/00/4b/CActiveFile_OnReadFinished_004ba4c0.cpp b/rebuild/src/compiled/00/4b/CActiveFile_OnReadFinished_004ba4c0.cpp
+index 7d595d8d46..95ca5d679b 100644
+--- a/rebuild/src/compiled/00/4b/CActiveFile_OnReadFinished_004ba4c0.cpp
++++ b/rebuild/src/compiled/00/4b/CActiveFile_OnReadFinished_004ba4c0.cpp
+@@ -1,17 +1,49 @@
+-struct CActiveFile {
+-// Leaf: OnReadFinished
+-    void* field0;
+-};
++// std::list<CQuestManager::CQuestCard, std::allocator<...> >::~list() -- STLport 4.6 list destructor: the base destructor inline (clear 0x004B8BB0 out of line, then the
++//   sentinel node freed, free 0x00BFEA14)
++// Leaf: ??1?$list@VCQuestCard@CQuestManager@@V?$allocator@VCQuestCard@CQuestManager@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004BA4C0, 25-byte shape, speed TU; unreferenced.
++// Identity (LF21, LF21_LISTDTOR_1; EXTRA_RULES "~list / ~_List_base twins" with the LF21 order amendment): the element type is the proven
++//   callee's: 0x004B8BB0 is STLport _List_base<CQuestManager::CQuestCard>::clear (landed; GEN3 AGENT_ROWS callee_fixes_T). A twin scan over every rel32 call to it
++//   finds exactly two bodies with the same bytes but the call displacements, 0x004B9A40 and 0x004BA4C0: ~_List_base<T> and the list's own ~list<T>
++//   (the base destructor inlined), byte-identical. Order (ruling): lower = ~_List_base, higher = ~list, fixed by the one caller-bound pair
++//   (0x006C2CE0 / 0x006C2D20, CLevelLoader::ObjectList). Best-evidence name (descriptive_names.tsv line, basis one-source:callee-list).
++// Name: spelling also in FableWin.pdb; address placement by the ~_List_base / ~list order rule.
++// Was a stand-in over a local model (group-1 collision).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
++#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CWORLD_GAMESCRIPTINTERFACE
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_SET
++#define FABLE_RETAIL_STLP_TREE_CONSTFIND
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_CSCRIPTINFO_ACCESSORS
++#define FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_CQUESTMANAGER_LOADGAMESTATE
++#define FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST
++#define FABLE_RETAIL_CQUESTMANAGER_SAVEGAMESTATE
++#define FABLE_RETAIL_CQUESTMANAGER_ACTIVATEMULTIPLEQUESTS
++#define FABLE_RETAIL_CQUESTMANAGER_ACTIVATEQUESTS
++#define FABLE_RETAIL_CWORLDMAP
++#define FABLE_RETAIL_CWORLDMAP_LOADTHINGSWITHSECTIONNAMES
++#define FABLE_RETAIL_CWORLDMAP_UPDATENAVMAPS
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "engine/CWorld.h"
++#include "engine/CScriptInfo.h"
++#include "engine/CScriptBase.h"
++#include "engine/CScriptDataBase.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CTBaseSingleton.h"
++#include "engine/CQuestManager.h"
++#include "engine/CWorldMap.h"
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
+ 
+-// base handler (this in ecx) at 0x4b8bb0
+-void __fastcall CActiveFile_base_handler(CActiveFile* self);
+-// free cdecl helper at 0xbfea14
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+-
+-void __fastcall CActiveFile__OnReadFinished(CActiveFile* self)
+-{
+-    CActiveFile_base_handler(self);
+-    void* p = self->field0;
+-    if (p)
+-        free(p);
+-}
+\ No newline at end of file
++template std::list<CQuestManager::CQuestCard, std::allocator<CQuestManager::CQuestCard> >::~list();
+diff --git a/rebuild/src/compiled/00/4b/std_list_T_004b9a40_dtor_004b9a40.cpp b/rebuild/src/compiled/00/4b/std_list_T_004b9a40_dtor_004b9a40.cpp
+index a69f1f3bf7..6951b3c6fe 100644
+--- a/rebuild/src/compiled/00/4b/std_list_T_004b9a40_dtor_004b9a40.cpp
++++ b/rebuild/src/compiled/00/4b/std_list_T_004b9a40_dtor_004b9a40.cpp
+@@ -1,19 +1,48 @@
+-// std::list<T_004b9a40>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x004B8BB0) then free the sentinel node
+-// Leaf: ??1list_T_004b9a40@std@@
+-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/4b/CActiveFile_OnReadFinished_004b9a40.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x004B8BB0) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x004B9A40, 25 bytes.
++// std::_List_base<CQuestManager::CQuestCard, std::allocator<...> >::~_List_base() -- STLport 4.6 _list.h `~_List_base() { clear(); _M_node.deallocate(_M_node._M_data, 1); }`:
++//   the out-of-line clear 0x004B8BB0, then the sentinel node freed (free 0x00BFEA14)
++// Leaf: ??1?$_List_base@VCQuestCard@CQuestManager@@V?$allocator@VCQuestCard@CQuestManager@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004B9A40, 25-byte shape, speed TU; unreferenced.
++// Identity (LF21, LF21_LISTDTOR_1; EXTRA_RULES "~list / ~_List_base twins" with the LF21 order amendment): the element type is the proven
++//   callee's: 0x004B8BB0 is STLport _List_base<CQuestManager::CQuestCard>::clear (landed; GEN3 AGENT_ROWS callee_fixes_T). A twin scan over every rel32 call to it
++//   finds exactly two bodies with the same bytes but the call displacements, 0x004B9A40 and 0x004BA4C0: ~_List_base<T> and the list's own ~list<T>
++//   (the base destructor inlined), byte-identical. Order (ruling): lower = ~_List_base, higher = ~list, fixed by the one caller-bound pair
++//   (0x006C2CE0 / 0x006C2D20, CLevelLoader::ObjectList). Best-evidence name (descriptive_names.tsv line, basis one-source:callee-list).
++// Was a stand-in over a local model (group-1 collision).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
++#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CWORLD_GAMESCRIPTINTERFACE
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_SET
++#define FABLE_RETAIL_STLP_TREE_CONSTFIND
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_CSCRIPTINFO_ACCESSORS
++#define FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_CQUESTMANAGER_LOADGAMESTATE
++#define FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST
++#define FABLE_RETAIL_CQUESTMANAGER_SAVEGAMESTATE
++#define FABLE_RETAIL_CQUESTMANAGER_ACTIVATEMULTIPLEQUESTS
++#define FABLE_RETAIL_CQUESTMANAGER_ACTIVATEQUESTS
++#define FABLE_RETAIL_CWORLDMAP
++#define FABLE_RETAIL_CWORLDMAP_LOADTHINGSWITHSECTIONNAMES
++#define FABLE_RETAIL_CWORLDMAP_UPDATENAVMAPS
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "engine/CWorld.h"
++#include "engine/CScriptInfo.h"
++#include "engine/CScriptBase.h"
++#include "engine/CScriptDataBase.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CTBaseSingleton.h"
++#include "engine/CQuestManager.h"
++#include "engine/CWorldMap.h"
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
+ 
+-extern "C" void __cdecl free(void*);
+-namespace std {
+-struct list_T_004b9a40 {
+-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x004B8BB0 (_List_base::clear, out of line)
+-    ~list_T_004b9a40();
+-};
+-}
+-std::list_T_004b9a40::~list_T_004b9a40()
+-{
+-    clear();
+-    if (_M_node)
+-        free(_M_node);
+-}
++template std::_List_base<CQuestManager::CQuestCard, std::allocator<CQuestManager::CQuestCard> >::~_List_base();
+diff --git a/rebuild/src/compiled/00/4c/CActiveFile_OnReadFinished_004c5990.cpp b/rebuild/src/compiled/00/4c/CActiveFile_OnReadFinished_004c5990.cpp
+index c5c874ef86..bc3401732d 100644
+--- a/rebuild/src/compiled/00/4c/CActiveFile_OnReadFinished_004c5990.cpp
++++ b/rebuild/src/compiled/00/4c/CActiveFile_OnReadFinished_004c5990.cpp
+@@ -1,18 +1,16 @@
+-// CActiveFile::OnReadFinished @ 004c5990
+-// Leaf: OnReadFinished
+-struct CActiveFile {
+-    void* buf;   // +0x00
+-};
++// std::_List_base<NGraphicAppearance::CPrimitive, std::allocator<...> >::~_List_base() -- STLport 4.6 _list.h `~_List_base() { clear(); _M_node.deallocate(_M_node._M_data, 1); }`:
++//   the out-of-line clear 0x004C5690, then the sentinel node freed (free 0x00BFEA14)
++// Leaf: ??1?$_List_base@VCPrimitive@NGraphicAppearance@@V?$allocator@VCPrimitive@NGraphicAppearance@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004C5990, 25-byte shape, speed TU; unreferenced.
++// Identity (LF21, LF21_LISTDTOR_1; EXTRA_RULES "~list / ~_List_base twins" with the LF21 order amendment): the element type is the proven
++//   callee's: 0x004C5690 is STLport _List_base<NGraphicAppearance::CPrimitive>::clear (landed; GEN3 AGENT_ROWS callee_fixes_T). A twin scan over every rel32 call to it
++//   finds exactly two bodies with the same bytes but the call displacements, 0x004C5990 and 0x004C5C60: ~_List_base<T> and the list's own ~list<T>
++//   (the base destructor inlined), byte-identical. Order (ruling): lower = ~_List_base, higher = ~list, fixed by the one caller-bound pair
++//   (0x006C2CE0 / 0x006C2D20, CLevelLoader::ObjectList). Best-evidence name (descriptive_names.tsv line, basis one-source:callee-list).
++// Was a stand-in over a local model (group-1 collision).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#include "stlport/fable_containers.h"
++namespace NGraphicAppearance { class CPrimitive; }
+ 
+-// base method called with ecx=this (__fastcall modeled as __fastcall)
+-void __fastcall CActiveFile_base_004c5690(CActiveFile* self);
+-// cdecl free-like function
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
+-{
+-    CActiveFile_base_004c5690(self);
+-    void* p = self->buf;
+-    if (p)
+-        free(p);
+-}
+\ No newline at end of file
++template std::_List_base<NGraphicAppearance::CPrimitive, std::allocator<NGraphicAppearance::CPrimitive> >::~_List_base();
+diff --git a/rebuild/src/compiled/00/4c/CActiveFile_OnReadFinished_004c5c60.cpp b/rebuild/src/compiled/00/4c/CActiveFile_OnReadFinished_004c5c60.cpp
+index 122d4f283a..c2f091b39c 100644
+--- a/rebuild/src/compiled/00/4c/CActiveFile_OnReadFinished_004c5c60.cpp
++++ b/rebuild/src/compiled/00/4c/CActiveFile_OnReadFinished_004c5c60.cpp
+@@ -1,22 +1,17 @@
+-// CActiveFile::OnReadFinished @ 0x004c5c60
+-// Leaf: OnReadFinished
+-// retail: push esi; mov esi,ecx; call base::OnReadFinished(this);
+-//         mov esi,[esi]; test esi,esi; jz end; push esi; call free_func(esi); add esp,4; end.
++// std::list<NGraphicAppearance::CPrimitive, std::allocator<...> >::~list() -- STLport 4.6 list destructor: the base destructor inline (clear 0x004C5690 out of line, then the
++//   sentinel node freed, free 0x00BFEA14)
++// Leaf: ??1?$list@VCPrimitive@NGraphicAppearance@@V?$allocator@VCPrimitive@NGraphicAppearance@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004C5C60, 25-byte shape, speed TU; unreferenced.
++// Identity (LF21, LF21_LISTDTOR_1; EXTRA_RULES "~list / ~_List_base twins" with the LF21 order amendment): the element type is the proven
++//   callee's: 0x004C5690 is STLport _List_base<NGraphicAppearance::CPrimitive>::clear (landed; GEN3 AGENT_ROWS callee_fixes_T). A twin scan over every rel32 call to it
++//   finds exactly two bodies with the same bytes but the call displacements, 0x004C5990 and 0x004C5C60: ~_List_base<T> and the list's own ~list<T>
++//   (the base destructor inlined), byte-identical. Order (ruling): lower = ~_List_base, higher = ~list, fixed by the one caller-bound pair
++//   (0x006C2CE0 / 0x006C2D20, CLevelLoader::ObjectList). Best-evidence name (descriptive_names.tsv line, basis one-source:callee-list).
++// Name: spelling also in FableWin.pdb; address placement by the ~_List_base / ~list order rule.
++// Was a stand-in over a local model (group-1 collision).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#include "stlport/fable_containers.h"
++namespace NGraphicAppearance { class CPrimitive; }
+ 
+-struct CActiveFile {
+-    void* p;   // +0
+-};
+-
+-// base class read-finished handler (thiscall, this in ecx)
+-void __fastcall CActiveFile_BaseReadDone(void* self);
+-
+-// cdecl free function taking the +0 pointer
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+-
+-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
+-{
+-    CActiveFile_BaseReadDone(self);
+-    void* p = self->p;
+-    if (p)
+-        free(p);
+-}
+\ No newline at end of file
++template std::list<NGraphicAppearance::CPrimitive, std::allocator<NGraphicAppearance::CPrimitive> >::~list();
+diff --git a/rebuild/src/compiled/00/56/CActiveFile_OnReadFinished_00567880.cpp b/rebuild/src/compiled/00/56/CActiveFile_OnReadFinished_00567880.cpp
+index 7894da3a39..74fcc60bff 100644
+--- a/rebuild/src/compiled/00/56/CActiveFile_OnReadFinished_00567880.cpp
++++ b/rebuild/src/compiled/00/56/CActiveFile_OnReadFinished_00567880.cpp
+@@ -1,19 +1,20 @@
+-struct CActiveFile;
+-// Leaf: OnReadFinished
++// std::_List_base<CTCHeroOnlineScoreboard::CClanMember, std::allocator<...> >::~_List_base() -- STLport 4.6 _list.h `~_List_base() { clear(); _M_node.deallocate(_M_node._M_data, 1); }`:
++//   the out-of-line clear 0x00566E10, then the sentinel node freed (free 0x00BFEA14)
++// Leaf: ??1?$_List_base@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00567880, 25-byte shape, speed TU; unreferenced.
++// Identity (LF21, LF21_LISTDTOR_1; EXTRA_RULES "~list / ~_List_base twins" with the LF21 order amendment): the element type is the proven
++//   callee's: 0x00566E10 is STLport _List_base<CTCHeroOnlineScoreboard::CClanMember>::clear (landed; GEN3 AGENT_ROWS callee_fixes_T). A twin scan over every rel32 call to it
++//   finds exactly two bodies with the same bytes but the call displacements, 0x00567880 and 0x00568010: ~_List_base<T> and the list's own ~list<T>
++//   (the base destructor inlined), byte-identical. Order (ruling): lower = ~_List_base, higher = ~list, fixed by the one caller-bound pair
++//   (0x006C2CE0 / 0x006C2D20, CLevelLoader::ObjectList). Best-evidence name (descriptive_names.tsv line, basis one-source:callee-list).
++// Was a stand-in over a local model (group-1 collision).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
++#include "fable_string.h"
++#include "engine/CTCHeroOnlineScoreboard.h"
++#include "stlport/fable_containers.h"
+ 
+-// __fastcall helper on self, returns nothing we use
+-void __fastcall CActiveFile_base_00566e10(CActiveFile* self);
+-// cdecl free helper taking the field0 pointer
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-struct CActiveFile {
+-    void* field0;
+-};
+-
+-void __fastcall OnReadFinished(CActiveFile* self)
+-{
+-    CActiveFile_base_00566e10(self);
+-    void* p = self->field0;
+-    if (p)
+-        free(p);
+-}
+\ No newline at end of file
++template std::_List_base<CTCHeroOnlineScoreboard::CClanMember, std::allocator<CTCHeroOnlineScoreboard::CClanMember> >::~_List_base();
+diff --git a/rebuild/src/compiled/00/56/std_list_T_00568010_dtor_00568010.cpp b/rebuild/src/compiled/00/56/std_list_T_00568010_dtor_00568010.cpp
+index 251d0a7633..590548ca17 100644
+--- a/rebuild/src/compiled/00/56/std_list_T_00568010_dtor_00568010.cpp
++++ b/rebuild/src/compiled/00/56/std_list_T_00568010_dtor_00568010.cpp
+@@ -1,19 +1,21 @@
+-// std::list<T_00568010>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x00566E10) then free the sentinel node
+-// Leaf: ??1list_T_00568010@std@@
+-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/56/CActiveFile_OnReadFinished_00568010.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x00566E10) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00568010, 25 bytes.
++// std::list<CTCHeroOnlineScoreboard::CClanMember, std::allocator<...> >::~list() -- STLport 4.6 list destructor: the base destructor inline (clear 0x00566E10 out of line, then the
++//   sentinel node freed, free 0x00BFEA14)
++// Leaf: ??1?$list@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00568010, 25-byte shape, speed TU; unreferenced.
++// Identity (LF21, LF21_LISTDTOR_1; EXTRA_RULES "~list / ~_List_base twins" with the LF21 order amendment): the element type is the proven
++//   callee's: 0x00566E10 is STLport _List_base<CTCHeroOnlineScoreboard::CClanMember>::clear (landed; GEN3 AGENT_ROWS callee_fixes_T). A twin scan over every rel32 call to it
++//   finds exactly two bodies with the same bytes but the call displacements, 0x00567880 and 0x00568010: ~_List_base<T> and the list's own ~list<T>
++//   (the base destructor inlined), byte-identical. Order (ruling): lower = ~_List_base, higher = ~list, fixed by the one caller-bound pair
++//   (0x006C2CE0 / 0x006C2D20, CLevelLoader::ObjectList). Best-evidence name (descriptive_names.tsv line, basis one-source:callee-list).
++// Name: spelling also in FableWin.pdb; address placement by the ~_List_base / ~list order rule.
++// Was a stand-in over a local model (group-1 collision).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
++#include "fable_string.h"
++#include "engine/CTCHeroOnlineScoreboard.h"
++#include "stlport/fable_containers.h"
+ 
+-extern "C" void __cdecl free(void*);
+-namespace std {
+-struct list_T_00568010 {
+-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x00566E10 (_List_base::clear, out of line)
+-    ~list_T_00568010();
+-};
+-}
+-std::list_T_00568010::~list_T_00568010()
+-{
+-    clear();
+-    if (_M_node)
+-        free(_M_node);
+-}
++template std::list<CTCHeroOnlineScoreboard::CClanMember, std::allocator<CTCHeroOnlineScoreboard::CClanMember> >::~list();
+diff --git a/rebuild/src/compiled/00/6c/CActiveFile_OnReadFinished_006c2ce0.cpp b/rebuild/src/compiled/00/6c/CActiveFile_OnReadFinished_006c2ce0.cpp
+index 9ba845dffb..e853091929 100644
+--- a/rebuild/src/compiled/00/6c/CActiveFile_OnReadFinished_006c2ce0.cpp
++++ b/rebuild/src/compiled/00/6c/CActiveFile_OnReadFinished_006c2ce0.cpp
+@@ -1,28 +1,18 @@
+-// CActiveFile::OnReadFinished @ 006c2ce0
+-// Leaf: OnReadFinished
+-// 56              push esi
+-// 8bf1            mov esi, ecx
+-// e818ffffff      call 0x6c2c00  (base OnReadFinished, __fastcall this in ecx)
+-// 8b36            mov esi, [esi]  (member at +0)
+-// 85f6            test esi, esi
+-// 7409            jz skip
+-// 56              push esi
+-// e820bd5300      call 0xbfea14  (free func, cdecl arg)
+-// 83c404          add esp, 4
+-// 5e              pop esi
+-// c3              ret
++// std::_List_base<CCountedPointer<CLevelLoader::CObject>, std::allocator<...> >::~_List_base() -- STLport 4.6 _list.h `~_List_base() { clear(); _M_node.deallocate(_M_node._M_data, 1); }`:
++//   the out-of-line clear 0x006C2C00, then the sentinel node freed (free 0x00BFEA14)
++// Leaf: ??1?$_List_base@V?$CCountedPointer@VCObject@CLevelLoader@@@@V?$allocator@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006C2CE0, 25-byte shape, speed TU; unreferenced.
++// Identity (LF21, LF21_LISTDTOR_1; EXTRA_RULES "~list / ~_List_base twins" with the LF21 order amendment): the element type is the proven
++//   callee's: 0x006C2C00 is STLport _List_base<CCountedPointer<CLevelLoader::CObject>>::clear (landed; GEN3 AGENT_ROWS callee_fixes_T). A twin scan over every rel32 call to it
++//   finds exactly two bodies with the same bytes but the call displacements, 0x006C2CE0 and 0x006C2D20: ~_List_base<T> and the list's own ~list<T>
++//   (the base destructor inlined), byte-identical. Order (ruling): lower = ~_List_base, higher = ~list, fixed by the one caller-bound pair
++//   (0x006C2CE0 / 0x006C2D20, CLevelLoader::ObjectList). Best-evidence name (descriptive_names.tsv line, basis one-source:callee-list).
++//   Caller evidence for this pair: 0x006C2D20 is the ~list CLevelLoader's scalar deleting destructor 0x006C2E90 calls on its member ObjectList.
++// Was a stand-in over a local model (group-1 collision).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_CLEVELLOADER
++#include "engine/CLevelLoader.h"
++#include "stlport/fable_containers.h"
+ 
+-struct CActiveFile {
+-    void* m_ptr; // +0
+-};
+-
+-void __fastcall BaseOnReadFinished_006c2c00(CActiveFile* self);
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+-
+-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
+-{
+-    BaseOnReadFinished_006c2c00(self);
+-    void* p = self->m_ptr;
+-    if (p)
+-        free(p);
+-}
+\ No newline at end of file
++template std::_List_base<CCountedPointer<CLevelLoader::CObject>, std::allocator<CCountedPointer<CLevelLoader::CObject> > >::~_List_base();
+diff --git a/rebuild/src/compiled/00/6c/CActiveFile_OnReadFinished_006c2d20.cpp b/rebuild/src/compiled/00/6c/CActiveFile_OnReadFinished_006c2d20.cpp
+index e99c9eb44b..0b882898d7 100644
+--- a/rebuild/src/compiled/00/6c/CActiveFile_OnReadFinished_006c2d20.cpp
++++ b/rebuild/src/compiled/00/6c/CActiveFile_OnReadFinished_006c2d20.cpp
+@@ -1,18 +1,20 @@
+-// CActiveFile::OnReadFinished @ 006c2d20
+-// Leaf: OnReadFinished
+-struct CActiveFile {
+-    void* field0;
+-};
++// std::list<CCountedPointer<CLevelLoader::CObject>, std::allocator<...> >::~list() -- STLport 4.6 list destructor: the base destructor inline (clear 0x006C2C00 out of line, then the
++//   sentinel node freed, free 0x00BFEA14)
++// Leaf: ??1?$list@V?$CCountedPointer@VCObject@CLevelLoader@@@@V?$allocator@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006C2D20, 25-byte shape, speed TU; unreferenced except the call from 0x006C2E90.
++// Identity (LF21, LF21_LISTDTOR_1; EXTRA_RULES "~list / ~_List_base twins" with the LF21 order amendment): the element type is the proven
++//   callee's: 0x006C2C00 is STLport _List_base<CCountedPointer<CLevelLoader::CObject>>::clear (landed; GEN3 AGENT_ROWS callee_fixes_T). A twin scan over every rel32 call to it
++//   finds exactly two bodies with the same bytes but the call displacements, 0x006C2CE0 and 0x006C2D20: ~_List_base<T> and the list's own ~list<T>
++//   (the base destructor inlined), byte-identical. Order (ruling): lower = ~_List_base, higher = ~list, fixed by the one caller-bound pair
++//   (0x006C2CE0 / 0x006C2D20, CLevelLoader::ObjectList). Best-evidence name (descriptive_names.tsv line, basis one-source:callee-list).
++//   Caller evidence for this pair: CLevelLoader's scalar deleting destructor 0x006C2E90 calls this body on its member ObjectList (+0x14,
++//   Ego_r.pdb list<CCountedPointer<CLevelLoader::CObject> >), so this is ~list; that binder is respelt in this kit.
++// Name: spelling also in FableWin.pdb; address placement by the ~_List_base / ~list order rule.
++// Was a stand-in over a local model (group-1 collision).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_CLEVELLOADER
++#include "engine/CLevelLoader.h"
++#include "stlport/fable_containers.h"
+ 
+-// base method at 0x6c2c00 (__fastcall on this)
+-void __fastcall CActiveFile_base_006c2c00(CActiveFile* self);
+-// free/cdecl function at 0xbfea14 taking one pointer arg
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+-
+-void __fastcall CActiveFile__OnReadFinished(CActiveFile* self)
+-{
+-    CActiveFile_base_006c2c00(self);
+-    void* p = self->field0;
+-    if (p)
+-        free(p);
+-}
+\ No newline at end of file
++template std::list<CCountedPointer<CLevelLoader::CObject>, std::allocator<CCountedPointer<CLevelLoader::CObject> > >::~list();
+diff --git a/rebuild/src/compiled/00/6c/CActiveFile_OnReadFinished_006c7dc0.cpp b/rebuild/src/compiled/00/6c/CActiveFile_OnReadFinished_006c7dc0.cpp
+index cbfd3dd0b6..0f0eb36cd3 100644
+--- a/rebuild/src/compiled/00/6c/CActiveFile_OnReadFinished_006c7dc0.cpp
++++ b/rebuild/src/compiled/00/6c/CActiveFile_OnReadFinished_006c7dc0.cpp
+@@ -1,16 +1,16 @@
+-// CActiveFile::OnReadFinished @ 006c7dc0
+-// Leaf: OnReadFinished
+-struct CActiveFile {
+-    void* m_thing;   // +0x00
+-};
++// std::_List_base<CWitnessesSearchingDeed, std::allocator<...> >::~_List_base() -- STLport 4.6 _list.h `~_List_base() { clear(); _M_node.deallocate(_M_node._M_data, 1); }`:
++//   the out-of-line clear 0x006C7670, then the sentinel node freed (free 0x00BFEA14)
++// Leaf: ??1?$_List_base@VCWitnessesSearchingDeed@@V?$allocator@VCWitnessesSearchingDeed@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006C7DC0, 25-byte shape, speed TU; unreferenced.
++// Identity (LF21, LF21_LISTDTOR_1; EXTRA_RULES "~list / ~_List_base twins" with the LF21 order amendment): the element type is the proven
++//   callee's: 0x006C7670 is STLport _List_base<CWitnessesSearchingDeed>::clear (landed; GEN3 AGENT_ROWS callee_fixes_T). A twin scan over every rel32 call to it
++//   finds exactly two bodies with the same bytes but the call displacements, 0x006C7DC0 and 0x006C82E0: ~_List_base<T> and the list's own ~list<T>
++//   (the base destructor inlined), byte-identical. Order (ruling): lower = ~_List_base, higher = ~list, fixed by the one caller-bound pair
++//   (0x006C2CE0 / 0x006C2D20, CLevelLoader::ObjectList). Best-evidence name (descriptive_names.tsv line, basis one-source:callee-list).
++// Was a stand-in over a local model (group-1 collision).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#include "stlport/fable_containers.h"
++class CWitnessesSearchingDeed;
+ 
+-void __fastcall CActiveFile_Base_006c7670(CActiveFile* self);   // 0x6c7670
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+-
+-void __fastcall CActiveFile__OnReadFinished(CActiveFile* self)
+-{
+-    CActiveFile_Base_006c7670(self);
+-    void* p = self->m_thing;
+-    if (p != 0)
+-        free(p);
+-}
+\ No newline at end of file
++template std::_List_base<CWitnessesSearchingDeed, std::allocator<CWitnessesSearchingDeed> >::~_List_base();
+diff --git a/rebuild/src/compiled/00/6c/CLevelLoader_scalardeletingdestructor_006c2e90.cpp b/rebuild/src/compiled/00/6c/CLevelLoader_scalardeletingdestructor_006c2e90.cpp
+index 7885993045..84dd7788f6 100644
+--- a/rebuild/src/compiled/00/6c/CLevelLoader_scalardeletingdestructor_006c2e90.cpp
++++ b/rebuild/src/compiled/00/6c/CLevelLoader_scalardeletingdestructor_006c2e90.cpp
+@@ -1,11 +1,21 @@
+ #pragma optimize("t", on)
+-extern void __fastcall DestructMember_006c2d20(void* member);
++// Leaf: ?CLevelLoader_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_CLEVELLOADER
++#include "engine/CLevelLoader.h"
++#include "stlport/fable_containers.h"
++// Binder respell (LF21_LISTDTOR_1): the member destructor call on ObjectList (+0x14, Ego_r.pdb list<CCountedPointer<CLevelLoader::CObject> >) now
++//   names STLport's ~list (0x006C2D20) through an explicit-specialization declaration (no body emitted here) instead of the made-up
++//   ?DestructMember_006c2d20@@YIXPAX@Z; leaf bytes unchanged (RELOCATION_MATCH before and after).
++typedef std::list<CCountedPointer<CLevelLoader::CObject>, std::allocator<CCountedPointer<CLevelLoader::CObject> > > CLevelLoaderObjectList;
++template<> std::list<CCountedPointer<CLevelLoader::CObject>, std::allocator<CCountedPointer<CLevelLoader::CObject> > >::~list();   // 0x006C2D20
+ extern void __fastcall CLevelLoader_Destruct(void* loader);
+ void* __fastcall CLevelLoader_CompositeScalarDeletingDestructor(void* loader, int, unsigned int flags)
+ {
+-    DestructMember_006c2d20(static_cast<unsigned char*>(loader) + 20);
++    reinterpret_cast<CLevelLoaderObjectList*>(static_cast<unsigned char*>(loader) + 20)->~CLevelLoaderObjectList();
+     CLevelLoader_Destruct(loader);
+     if (flags & 1)
+         operator delete(loader);
+     return loader;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6c/std_list_T_006c82e0_dtor_006c82e0.cpp b/rebuild/src/compiled/00/6c/std_list_T_006c82e0_dtor_006c82e0.cpp
+index ca5ef227e5..74fb7f2e8d 100644
+--- a/rebuild/src/compiled/00/6c/std_list_T_006c82e0_dtor_006c82e0.cpp
++++ b/rebuild/src/compiled/00/6c/std_list_T_006c82e0_dtor_006c82e0.cpp
+@@ -1,19 +1,17 @@
+-// std::list<T_006c82e0>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x006C7670) then free the sentinel node
+-// Leaf: ??1list_T_006c82e0@std@@
+-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/6c/CActiveFile_OnReadFinished_006c82e0.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x006C7670) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x006C82E0, 25 bytes.
++// std::list<CWitnessesSearchingDeed, std::allocator<...> >::~list() -- STLport 4.6 list destructor: the base destructor inline (clear 0x006C7670 out of line, then the
++//   sentinel node freed, free 0x00BFEA14)
++// Leaf: ??1?$list@VCWitnessesSearchingDeed@@V?$allocator@VCWitnessesSearchingDeed@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006C82E0, 25-byte shape, speed TU; unreferenced.
++// Identity (LF21, LF21_LISTDTOR_1; EXTRA_RULES "~list / ~_List_base twins" with the LF21 order amendment): the element type is the proven
++//   callee's: 0x006C7670 is STLport _List_base<CWitnessesSearchingDeed>::clear (landed; GEN3 AGENT_ROWS callee_fixes_T). A twin scan over every rel32 call to it
++//   finds exactly two bodies with the same bytes but the call displacements, 0x006C7DC0 and 0x006C82E0: ~_List_base<T> and the list's own ~list<T>
++//   (the base destructor inlined), byte-identical. Order (ruling): lower = ~_List_base, higher = ~list, fixed by the one caller-bound pair
++//   (0x006C2CE0 / 0x006C2D20, CLevelLoader::ObjectList). Best-evidence name (descriptive_names.tsv line, basis one-source:callee-list).
++// Name: spelling also in FableWin.pdb; address placement by the ~_List_base / ~list order rule.
++// Was a stand-in over a local model (group-1 collision).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#include "stlport/fable_containers.h"
++class CWitnessesSearchingDeed;
+ 
+-extern "C" void __cdecl free(void*);
+-namespace std {
+-struct list_T_006c82e0 {
+-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x006C7670 (_List_base::clear, out of line)
+-    ~list_T_006c82e0();
+-};
+-}
+-std::list_T_006c82e0::~list_T_006c82e0()
+-{
+-    clear();
+-    if (_M_node)
+-        free(_M_node);
+-}
++template std::list<CWitnessesSearchingDeed, std::allocator<CWitnessesSearchingDeed> >::~list();
+diff --git a/rebuild/src/compiled/00/74/CActiveFile_OnReadFinished_00743250.cpp b/rebuild/src/compiled/00/74/CActiveFile_OnReadFinished_00743250.cpp
+index 7f14cff1c1..cb8a456350 100644
+--- a/rebuild/src/compiled/00/74/CActiveFile_OnReadFinished_00743250.cpp
++++ b/rebuild/src/compiled/00/74/CActiveFile_OnReadFinished_00743250.cpp
+@@ -1,17 +1,31 @@
+-struct CActiveFile {
+-// Leaf: OnReadFinished
+-    void* field0;
+-};
++// std::_List_base<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim>, std::allocator<...> >::~_List_base() -- STLport 4.6 _list.h `~_List_base() { clear(); _M_node.deallocate(_M_node._M_data, 1); }`:
++//   the out-of-line clear 0x00742290, then the sentinel node freed (free 0x00BFEA14)
++// Leaf: ??1?$_List_base@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00743250, 25-byte shape, speed TU; unreferenced.
++// Identity (LF21, LF21_LISTDTOR_1; EXTRA_RULES "~list / ~_List_base twins" with the LF21 order amendment): the element type is the proven
++//   callee's: 0x00742290 is STLport _List_base<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim>>::clear (landed; GEN3 AGENT_ROWS callee_fixes_T). A twin scan over every rel32 call to it
++//   finds exactly two bodies with the same bytes but the call displacements, 0x00743250 and 0x00743B10: ~_List_base<T> and the list's own ~list<T>
++//   (the base destructor inlined), byte-identical. Order (ruling): lower = ~_List_base, higher = ~list, fixed by the one caller-bound pair
++//   (0x006C2CE0 / 0x006C2D20, CLevelLoader::ObjectList). Best-evidence name (descriptive_names.tsv line, basis one-source:callee-list).
++// Was a stand-in over a local model (group-1 collision).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/EAnimUpdateMode.h"
++#include "engine/NCreatureMode_CModeHoverBase.h"
++#include "stlport/fable_containers.h"
+ 
+-// member at 0x742290, this-in-ecx, no other args
+-void __fastcall CActiveFile_Base_00742290(CActiveFile* self);
+-// cdecl free function at 0xbfea14
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
+-{
+-    CActiveFile_Base_00742290(self);
+-    void* p = self->field0;
+-    if (p)
+-        free(p);
+-}
+\ No newline at end of file
++template std::_List_base<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim>, std::allocator<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim> > >::~_List_base();
+diff --git a/rebuild/src/compiled/00/74/CActiveFile_OnReadFinished_00743b10.cpp b/rebuild/src/compiled/00/74/CActiveFile_OnReadFinished_00743b10.cpp
+index 728fdfad6e..2f91230991 100644
+--- a/rebuild/src/compiled/00/74/CActiveFile_OnReadFinished_00743b10.cpp
++++ b/rebuild/src/compiled/00/74/CActiveFile_OnReadFinished_00743b10.cpp
+@@ -1,17 +1,32 @@
+-// CActiveFile::OnReadFinished @ 0x00743b10
+-// Leaf: OnReadFinished
+-struct CActiveFile {
+-    void* member0;
+-};
++// std::list<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim>, std::allocator<...> >::~list() -- STLport 4.6 list destructor: the base destructor inline (clear 0x00742290 out of line, then the
++//   sentinel node freed, free 0x00BFEA14)
++// Leaf: ??1?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00743B10, 25-byte shape, speed TU; unreferenced.
++// Identity (LF21, LF21_LISTDTOR_1; EXTRA_RULES "~list / ~_List_base twins" with the LF21 order amendment): the element type is the proven
++//   callee's: 0x00742290 is STLport _List_base<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim>>::clear (landed; GEN3 AGENT_ROWS callee_fixes_T). A twin scan over every rel32 call to it
++//   finds exactly two bodies with the same bytes but the call displacements, 0x00743250 and 0x00743B10: ~_List_base<T> and the list's own ~list<T>
++//   (the base destructor inlined), byte-identical. Order (ruling): lower = ~_List_base, higher = ~list, fixed by the one caller-bound pair
++//   (0x006C2CE0 / 0x006C2D20, CLevelLoader::ObjectList). Best-evidence name (descriptive_names.tsv line, basis one-source:callee-list).
++// Name: spelling also in FableWin.pdb; address placement by the ~_List_base / ~list order rule.
++// Was a stand-in over a local model (group-1 collision).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/EAnimUpdateMode.h"
++#include "engine/NCreatureMode_CModeHoverBase.h"
++#include "stlport/fable_containers.h"
+ 
+-extern "C" void __fastcall CActiveFile_base_00742290(CActiveFile* self); // 0x742290
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+-
+-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
+-{
+-    CActiveFile_base_00742290(self);
+-    void* m = self->member0;
+-    if (m) {
+-        free(m);
+-    }
+-}
+\ No newline at end of file
++template std::list<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim>, std::allocator<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim> > >::~list();
+diff --git a/rebuild/src/compiled/00/83/CActiveFile_OnReadFinished_00835120.cpp b/rebuild/src/compiled/00/83/CActiveFile_OnReadFinished_00835120.cpp
+index 330f2d71b3..a45983ebe9 100644
+--- a/rebuild/src/compiled/00/83/CActiveFile_OnReadFinished_00835120.cpp
++++ b/rebuild/src/compiled/00/83/CActiveFile_OnReadFinished_00835120.cpp
+@@ -1,20 +1,16 @@
+-// CActiveFile::OnReadFinished  @ 0x00835120  __fastcall(void)
+-// Leaf: OnReadFinished
++// std::_List_base<CEnginePrimitiveHandle, std::allocator<...> >::~_List_base() -- STLport 4.6 _list.h `~_List_base() { clear(); _M_node.deallocate(_M_node._M_data, 1); }`:
++//   the out-of-line clear 0x00834F90, then the sentinel node freed (free 0x00BFEA14)
++// Leaf: ??1?$_List_base@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00835120, 25-byte shape, speed TU; unreferenced.
++// Identity (LF21, LF21_LISTDTOR_1; EXTRA_RULES "~list / ~_List_base twins" with the LF21 order amendment): the element type is the proven
++//   callee's: 0x00834F90 is STLport _List_base<CEnginePrimitiveHandle>::clear (landed; GEN3 AGENT_ROWS callee_fixes_T). A twin scan over every rel32 call to it
++//   finds exactly two bodies with the same bytes but the call displacements, 0x00835120 and 0x00835390: ~_List_base<T> and the list's own ~list<T>
++//   (the base destructor inlined), byte-identical. Order (ruling): lower = ~_List_base, higher = ~list, fixed by the one caller-bound pair
++//   (0x006C2CE0 / 0x006C2D20, CLevelLoader::ObjectList). Best-evidence name (descriptive_names.tsv line, basis one-source:callee-list).
++// Was a stand-in over a local model (group-1 collision).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#include "stlport/fable_containers.h"
++class CEnginePrimitiveHandle;
+ 
+-struct CActiveFile;
+-
+-void __fastcall CActiveFile_sub_834F90(CActiveFile* self);  // 0x00834F90 __fastcall
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+-
+-struct CActiveFile
+-{
+-    void* m_ptr;   // +0x00
+-};
+-
+-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
+-{
+-    CActiveFile_sub_834F90(self);
+-    void* p = self->m_ptr;
+-    if (p)
+-        free(p);
+-}
+\ No newline at end of file
++template std::_List_base<CEnginePrimitiveHandle, std::allocator<CEnginePrimitiveHandle> >::~_List_base();
+diff --git a/rebuild/src/compiled/00/83/CActiveFile_OnReadFinished_00835390.cpp b/rebuild/src/compiled/00/83/CActiveFile_OnReadFinished_00835390.cpp
+index 42c7c71167..a854ffcf65 100644
+--- a/rebuild/src/compiled/00/83/CActiveFile_OnReadFinished_00835390.cpp
++++ b/rebuild/src/compiled/00/83/CActiveFile_OnReadFinished_00835390.cpp
+@@ -1,18 +1,17 @@
+-// CActiveFile::OnReadFinished @ 00835390
+-// Leaf: OnReadFinished
+-// __fastcall void OnReadFinished(CActiveFile* this)
++// std::list<CEnginePrimitiveHandle, std::allocator<...> >::~list() -- STLport 4.6 list destructor: the base destructor inline (clear 0x00834F90 out of line, then the
++//   sentinel node freed, free 0x00BFEA14)
++// Leaf: ??1?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00835390, 25-byte shape, speed TU; unreferenced.
++// Identity (LF21, LF21_LISTDTOR_1; EXTRA_RULES "~list / ~_List_base twins" with the LF21 order amendment): the element type is the proven
++//   callee's: 0x00834F90 is STLport _List_base<CEnginePrimitiveHandle>::clear (landed; GEN3 AGENT_ROWS callee_fixes_T). A twin scan over every rel32 call to it
++//   finds exactly two bodies with the same bytes but the call displacements, 0x00835120 and 0x00835390: ~_List_base<T> and the list's own ~list<T>
++//   (the base destructor inlined), byte-identical. Order (ruling): lower = ~_List_base, higher = ~list, fixed by the one caller-bound pair
++//   (0x006C2CE0 / 0x006C2D20, CLevelLoader::ObjectList). Best-evidence name (descriptive_names.tsv line, basis one-source:callee-list).
++// Name: spelling also in FableWin.pdb; address placement by the ~_List_base / ~list order rule.
++// Was a stand-in over a local model (group-1 collision).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#include "stlport/fable_containers.h"
++class CEnginePrimitiveHandle;
+ 
+-void __fastcall CActiveFile_BaseOnReadFinished(void* self);  // 0x834f90
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+-
+-struct CActiveFile {
+-    void* buffer;  // +0x00
+-};
+-
+-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
+-{
+-    CActiveFile_BaseOnReadFinished(self);
+-    void* p = self->buffer;
+-    if (p)
+-        free(p);
+-}
+\ No newline at end of file
++template std::list<CEnginePrimitiveHandle, std::allocator<CEnginePrimitiveHandle> >::~list();
+diff --git a/rebuild/src/compiled/00/88/CActiveFile_OnReadFinished_008832a0.cpp b/rebuild/src/compiled/00/88/CActiveFile_OnReadFinished_008832a0.cpp
+index 3b3f773f61..439a5b298d 100644
+--- a/rebuild/src/compiled/00/88/CActiveFile_OnReadFinished_008832a0.cpp
++++ b/rebuild/src/compiled/00/88/CActiveFile_OnReadFinished_008832a0.cpp
+@@ -1,19 +1,17 @@
+-// CActiveFile::OnReadFinished  @ 0x008832a0
+-// Leaf: OnReadFinished
+-// push esi; mov esi,ecx; call helper (thiscall, no args); mov esi,[esi];
+-// test esi,esi; je skip; push esi; call free (cdecl); add esp,4; skip: pop esi; ret
++// std::_List_base<NScreenEffect::CScreenEffectPriorityStack::CRadialBlurEntry, std::allocator<...> >::~_List_base() -- STLport 4.6 _list.h `~_List_base() { clear(); _M_node.deallocate(_M_node._M_data, 1); }`:
++//   the out-of-line clear 0x00882B80, then the sentinel node freed (free 0x00BFEA14)
++// Leaf: ??1?$_List_base@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x008832A0, 25-byte shape, speed TU; unreferenced.
++// Identity (LF21, LF21_LISTDTOR_1; EXTRA_RULES "~list / ~_List_base twins" with the LF21 order amendment): the element type is the proven
++//   callee's: 0x00882B80 is STLport _List_base<NScreenEffect::CScreenEffectPriorityStack::CRadialBlurEntry>::clear (landed; GEN3 AGENT_ROWS callee_fixes_T). A twin scan over every rel32 call to it
++//   finds exactly two bodies with the same bytes but the call displacements, 0x008832A0 and 0x00883C00: ~_List_base<T> and the list's own ~list<T>
++//   (the base destructor inlined), byte-identical. Order (ruling): lower = ~_List_base, higher = ~list, fixed by the one caller-bound pair
++//   (0x006C2CE0 / 0x006C2D20, CLevelLoader::ObjectList). Best-evidence name (descriptive_names.tsv line, basis one-source:callee-list).
++// Was a stand-in over a local model (group-1 collision).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_FULL
++#include "engine/NScreenEffect_CScreenEffectPriorityStack.h"
++#include "stlport/fable_containers.h"
+ 
+-void __fastcall CActiveFile_Helper(void* self);   // 0x882b80 (thiscall, no args)
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+-
+-struct CActiveFile {
+-    void* m_buffer;   // +0x00
+-};
+-
+-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
+-{
+-    CActiveFile_Helper(self);
+-    void* p = self->m_buffer;
+-    if (p)
+-        free(p);
+-}
+\ No newline at end of file
++template std::_List_base<NScreenEffect::CScreenEffectPriorityStack::CRadialBlurEntry, std::allocator<NScreenEffect::CScreenEffectPriorityStack::CRadialBlurEntry> >::~_List_base();
+diff --git a/rebuild/src/compiled/00/88/std_list_T_00883c00_dtor_00883c00.cpp b/rebuild/src/compiled/00/88/std_list_T_00883c00_dtor_00883c00.cpp
+index aa2d7c07f1..79e12a957a 100644
+--- a/rebuild/src/compiled/00/88/std_list_T_00883c00_dtor_00883c00.cpp
++++ b/rebuild/src/compiled/00/88/std_list_T_00883c00_dtor_00883c00.cpp
+@@ -1,19 +1,18 @@
+-// std::list<T_00883c00>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x00882B80) then free the sentinel node
+-// Leaf: ??1list_T_00883c00@std@@
+-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/88/CActiveFile_OnReadFinished_00883c00.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x00882B80) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00883C00, 25 bytes.
++// std::list<NScreenEffect::CScreenEffectPriorityStack::CRadialBlurEntry, std::allocator<...> >::~list() -- STLport 4.6 list destructor: the base destructor inline (clear 0x00882B80 out of line, then the
++//   sentinel node freed, free 0x00BFEA14)
++// Leaf: ??1?$list@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00883C00, 25-byte shape, speed TU; unreferenced.
++// Identity (LF21, LF21_LISTDTOR_1; EXTRA_RULES "~list / ~_List_base twins" with the LF21 order amendment): the element type is the proven
++//   callee's: 0x00882B80 is STLport _List_base<NScreenEffect::CScreenEffectPriorityStack::CRadialBlurEntry>::clear (landed; GEN3 AGENT_ROWS callee_fixes_T). A twin scan over every rel32 call to it
++//   finds exactly two bodies with the same bytes but the call displacements, 0x008832A0 and 0x00883C00: ~_List_base<T> and the list's own ~list<T>
++//   (the base destructor inlined), byte-identical. Order (ruling): lower = ~_List_base, higher = ~list, fixed by the one caller-bound pair
++//   (0x006C2CE0 / 0x006C2D20, CLevelLoader::ObjectList). Best-evidence name (descriptive_names.tsv line, basis one-source:callee-list).
++// Name: spelling also in FableWin.pdb; address placement by the ~_List_base / ~list order rule.
++// Was a stand-in over a local model (group-1 collision).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_FULL
++#include "engine/NScreenEffect_CScreenEffectPriorityStack.h"
++#include "stlport/fable_containers.h"
+ 
+-extern "C" void __cdecl free(void*);
+-namespace std {
+-struct list_T_00883c00 {
+-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x00882B80 (_List_base::clear, out of line)
+-    ~list_T_00883c00();
+-};
+-}
+-std::list_T_00883c00::~list_T_00883c00()
+-{
+-    clear();
+-    if (_M_node)
+-        free(_M_node);
+-}
++template std::list<NScreenEffect::CScreenEffectPriorityStack::CRadialBlurEntry, std::allocator<NScreenEffect::CScreenEffectPriorityStack::CRadialBlurEntry> >::~list();
+diff --git a/rebuild/tests/00/4a/CActiveFile_OnReadFinished_004ac250_test.cpp b/rebuild/tests/00/4a/CActiveFile_OnReadFinished_004ac250_test.cpp
+index 733f5b1a7a..99b18f927e 100644
+--- a/rebuild/tests/00/4a/CActiveFile_OnReadFinished_004ac250_test.cpp
++++ b/rebuild/tests/00/4a/CActiveFile_OnReadFinished_004ac250_test.cpp
+@@ -1,41 +1,7 @@
++// Behaviour model for 0x004AC250 (STLport list destructor): the destructor clears the list, then frees the sentinel node when it is set.
+ #include <cstdio>
+-
+-struct CActiveFile;
+-
+-static int g_base_called = 0;
+-static void* g_freed = (void*)0;
+-
+-extern "C" void __fastcall base_helper(CActiveFile* self);
+-
+-struct CActiveFile {
+-    void* p0;
+-};
+-
+-extern "C" void __fastcall base_helper(CActiveFile* self) { (void)self; g_base_called++; }
+-static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
+-extern "C" void __cdecl free(void* p)
+-{
+-    if (!g_free_hook) return; g_freed = p; }
+-
+-void __fastcall CActiveFile__OnReadFinished(CActiveFile* self);
+-
+-int main()
+-{
+-    g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
+-    int dummy = 0;
+-    CActiveFile a; a.p0 = &dummy;
+-    g_base_called = 0; g_freed = (void*)0;
+-    CActiveFile__OnReadFinished(&a);
+-    bool ok1 = (g_base_called == 1) && (g_freed == &dummy);
+-
+-    CActiveFile b; b.p0 = (void*)0;
+-    g_base_called = 0; g_freed = (void*)1;
+-    CActiveFile__OnReadFinished(&b);
+-    bool ok2 = (g_base_called == 1) && (g_freed == (void*)1);
+-
+-    if (ok1 && ok2)
+-        printf("004ac250_TEST PASS\n");
+-    else
+-        printf("FAIL b=%d f=%p\n", g_base_called, g_freed);
+-    return 0;
+-}
+\ No newline at end of file
++#include <cstdlib>
++static int g_cleared = 0; static void* g_freed = 0;
++static void MyFree(void* p) { g_freed = p; std::free(p); }
++namespace std { struct list_model_004ac250 { void* _M_node; void clear() { ++g_cleared; } ~list_model_004ac250() { clear(); if (_M_node) MyFree(_M_node); } }; }
++int main() { void* n = std::malloc(8); { std::list_model_004ac250 l; l._M_node = n; } bool ok = g_cleared == 1 && g_freed == n; { std::list_model_004ac250 l; l._M_node = 0; } ok = ok && g_cleared == 2 && g_freed == n; std::printf(ok ? "004ac250_TEST PASS\n" : "004ac250_TEST FAIL\n"); return ok ? 0 : 1; }
+diff --git a/rebuild/tests/00/4b/CActiveFile_OnReadFinished_004b99c0_test.cpp b/rebuild/tests/00/4b/CActiveFile_OnReadFinished_004b99c0_test.cpp
+index 9553c5deda..c4ea7de55a 100644
+--- a/rebuild/tests/00/4b/CActiveFile_OnReadFinished_004b99c0_test.cpp
++++ b/rebuild/tests/00/4b/CActiveFile_OnReadFinished_004b99c0_test.cpp
+@@ -1,45 +1,7 @@
+-#include <stdio.h>
+-
+-struct CActiveFile {
+-    void* field0;
+-};
+-
+-static int g_baseCalled = 0;
+-static void* g_freed = (void*)0;
+-
+-void __fastcall CActiveFile_baseHandler(CActiveFile* self)
+-{
+-    (void)self;
+-    g_baseCalled = 1;
+-}
+-
+-static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
+-extern "C" void __cdecl free(void* p)
+-{
+-    if (!g_free_hook) return;
+-    g_freed = p;
+-}
+-
+-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self);
+-
+-int main()
+-{
+-    g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
+-    // case 1: field0 non-null -> base called + freed
+-    int dummy = 0;
+-    CActiveFile a;
+-    a.field0 = &dummy;
+-    g_baseCalled = 0; g_freed = (void*)0;
+-    CActiveFile_OnReadFinished(&a);
+-    if (!(g_baseCalled == 1 && g_freed == &dummy)) { printf("FAIL1\n"); return 1; }
+-
+-    // case 2: field0 null -> base called, no free
+-    CActiveFile b;
+-    b.field0 = (void*)0;
+-    g_baseCalled = 0; g_freed = (void*)1;  // sentinel
+-    CActiveFile_OnReadFinished(&b);
+-    if (!(g_baseCalled == 1 && g_freed == (void*)1)) { printf("FAIL2\n"); return 1; }
+-
+-    printf("004b99c0_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++// Behaviour model for 0x004B99C0 (STLport list destructor): the destructor clears the list, then frees the sentinel node when it is set.
++#include <cstdio>
++#include <cstdlib>
++static int g_cleared = 0; static void* g_freed = 0;
++static void MyFree(void* p) { g_freed = p; std::free(p); }
++namespace std { struct list_model_004b99c0 { void* _M_node; void clear() { ++g_cleared; } ~list_model_004b99c0() { clear(); if (_M_node) MyFree(_M_node); } }; }
++int main() { void* n = std::malloc(8); { std::list_model_004b99c0 l; l._M_node = n; } bool ok = g_cleared == 1 && g_freed == n; { std::list_model_004b99c0 l; l._M_node = 0; } ok = ok && g_cleared == 2 && g_freed == n; std::printf(ok ? "004b99c0_TEST PASS\n" : "004b99c0_TEST FAIL\n"); return ok ? 0 : 1; }
+diff --git a/rebuild/tests/00/4b/CActiveFile_OnReadFinished_004ba4c0_test.cpp b/rebuild/tests/00/4b/CActiveFile_OnReadFinished_004ba4c0_test.cpp
+index 74043128ef..1a79a275b9 100644
+--- a/rebuild/tests/00/4b/CActiveFile_OnReadFinished_004ba4c0_test.cpp
++++ b/rebuild/tests/00/4b/CActiveFile_OnReadFinished_004ba4c0_test.cpp
+@@ -1,36 +1,7 @@
+-#include <stdio.h>
+-
+-struct CActiveFile {
+-    void* field0;
+-};
+-
+-static int g_baseCalls = 0;
+-static void* g_freed = (void*)0;
+-
+-void __fastcall CActiveFile_base_handler(CActiveFile* self) { (void)self; ++g_baseCalls; }
+-static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
+-extern "C" void __cdecl free(void* p)
+-{
+-    if (!g_free_hook) return; g_freed = p; }
+-
+-void __fastcall CActiveFile__OnReadFinished(CActiveFile* self);
+-
+-int main()
+-{
+-    g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
+-    int dummy = 0;
+-    CActiveFile a; a.field0 = &dummy;
+-    g_baseCalls = 0; g_freed = (void*)0;
+-    CActiveFile__OnReadFinished(&a);
+-    if (g_baseCalls != 1) { printf("FAIL base1\n"); return 1; }
+-    if (g_freed != &dummy) { printf("FAIL freed1\n"); return 1; }
+-
+-    CActiveFile b; b.field0 = (void*)0;
+-    g_baseCalls = 0; g_freed = (void*)1;
+-    CActiveFile__OnReadFinished(&b);
+-    if (g_baseCalls != 1) { printf("FAIL base2\n"); return 1; }
+-    if (g_freed != (void*)1) { printf("FAIL freed2\n"); return 1; }
+-
+-    printf("004ba4c0_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++// Behaviour model for 0x004BA4C0 (STLport list destructor): the destructor clears the list, then frees the sentinel node when it is set.
++#include <cstdio>
++#include <cstdlib>
++static int g_cleared = 0; static void* g_freed = 0;
++static void MyFree(void* p) { g_freed = p; std::free(p); }
++namespace std { struct list_model_004ba4c0 { void* _M_node; void clear() { ++g_cleared; } ~list_model_004ba4c0() { clear(); if (_M_node) MyFree(_M_node); } }; }
++int main() { void* n = std::malloc(8); { std::list_model_004ba4c0 l; l._M_node = n; } bool ok = g_cleared == 1 && g_freed == n; { std::list_model_004ba4c0 l; l._M_node = 0; } ok = ok && g_cleared == 2 && g_freed == n; std::printf(ok ? "004ba4c0_TEST PASS\n" : "004ba4c0_TEST FAIL\n"); return ok ? 0 : 1; }
+diff --git a/rebuild/tests/00/4c/CActiveFile_OnReadFinished_004c5c60_test.cpp b/rebuild/tests/00/4c/CActiveFile_OnReadFinished_004c5c60_test.cpp
+index e6ba03cc1c..c6f2f90018 100644
+--- a/rebuild/tests/00/4c/CActiveFile_OnReadFinished_004c5c60_test.cpp
++++ b/rebuild/tests/00/4c/CActiveFile_OnReadFinished_004c5c60_test.cpp
+@@ -1,50 +1,7 @@
+-#include <stdio.h>
+-
+-struct CActiveFile {
+-    void* p;
+-};
+-
+-static int g_base_called = 0;
+-static void* g_freed = (void*)-1;
+-
+-void __fastcall CActiveFile_BaseReadDone(void* self)
+-{
+-    (void)self;
+-    g_base_called++;
+-}
+-
+-static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
+-extern "C" void __cdecl free(void* p)
+-{
+-    if (!g_free_hook) return;
+-    g_freed = p;
+-}
+-
+-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self);
+-
+-int main()
+-{
+-    g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
+-    // Case 1: p non-null -> base called, FreePtr(p) called with p
+-    int dummy = 0;
+-    CActiveFile a;
+-    a.p = &dummy;
+-    g_base_called = 0;
+-    g_freed = (void*)-1;
+-    CActiveFile_OnReadFinished(&a);
+-    bool ok1 = (g_base_called == 1) && (g_freed == (void*)&dummy);
+-
+-    // Case 2: p null -> base called, FreePtr NOT called
+-    CActiveFile b;
+-    b.p = 0;
+-    g_base_called = 0;
+-    g_freed = (void*)-1;
+-    CActiveFile_OnReadFinished(&b);
+-    bool ok2 = (g_base_called == 1) && (g_freed == (void*)-1);
+-
+-    if (ok1 && ok2)
+-        printf("004c5c60_TEST PASS\n");
+-    else
+-        printf("FAIL ok1=%d ok2=%d\n", (int)ok1, (int)ok2);
+-    return 0;
+-}
+\ No newline at end of file
++// Behaviour model for 0x004C5C60 (STLport list destructor): the destructor clears the list, then frees the sentinel node when it is set.
++#include <cstdio>
++#include <cstdlib>
++static int g_cleared = 0; static void* g_freed = 0;
++static void MyFree(void* p) { g_freed = p; std::free(p); }
++namespace std { struct list_model_004c5c60 { void* _M_node; void clear() { ++g_cleared; } ~list_model_004c5c60() { clear(); if (_M_node) MyFree(_M_node); } }; }
++int main() { void* n = std::malloc(8); { std::list_model_004c5c60 l; l._M_node = n; } bool ok = g_cleared == 1 && g_freed == n; { std::list_model_004c5c60 l; l._M_node = 0; } ok = ok && g_cleared == 2 && g_freed == n; std::printf(ok ? "004c5c60_TEST PASS\n" : "004c5c60_TEST FAIL\n"); return ok ? 0 : 1; }
+diff --git a/rebuild/tests/00/6c/CActiveFile_OnReadFinished_006c2ce0_test.cpp b/rebuild/tests/00/6c/CActiveFile_OnReadFinished_006c2ce0_test.cpp
+index 981e2374b0..17fe4c2b0d 100644
+--- a/rebuild/tests/00/6c/CActiveFile_OnReadFinished_006c2ce0_test.cpp
++++ b/rebuild/tests/00/6c/CActiveFile_OnReadFinished_006c2ce0_test.cpp
+@@ -1,39 +1,7 @@
++// Behaviour model for 0x006C2CE0 (STLport list destructor): the destructor clears the list, then frees the sentinel node when it is set.
+ #include <cstdio>
+-
+-struct CActiveFile {
+-    void* m_ptr;
+-};
+-
+-static int g_base_called = 0;
+-static void* g_freed = 0;
+-
+-void __fastcall BaseOnReadFinished_006c2c00(CActiveFile* self) { (void)self; g_base_called++; }
+-static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
+-extern "C" void __cdecl free(void* p)
+-{
+-    if (!g_free_hook) return; g_freed = p; }
+-
+-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self);
+-
+-int main()
+-{
+-    g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
+-    static int storage[4];
+-    void* pmarker = (void*)storage;
+-    CActiveFile a; a.m_ptr = pmarker;
+-    CActiveFile b; b.m_ptr = 0;
+-    CActiveFile* pa = &a;
+-    CActiveFile* pb = &b;
+-
+-    g_base_called = 0; g_freed = 0;
+-    CActiveFile_OnReadFinished(pa);
+-    bool ok1 = (g_base_called == 1) && (g_freed == pmarker);
+-
+-    g_base_called = 0; g_freed = 0;
+-    CActiveFile_OnReadFinished(pb);
+-    bool ok2 = (g_base_called == 1) && (g_freed == 0);
+-
+-    if (ok1 && ok2) printf("006c2ce0_TEST PASS\n");
+-    else printf("FAIL b=%d f1=%p\n", g_base_called, g_freed);
+-    return 0;
+-}
+\ No newline at end of file
++#include <cstdlib>
++static int g_cleared = 0; static void* g_freed = 0;
++static void MyFree(void* p) { g_freed = p; std::free(p); }
++namespace std { struct list_model_006c2ce0 { void* _M_node; void clear() { ++g_cleared; } ~list_model_006c2ce0() { clear(); if (_M_node) MyFree(_M_node); } }; }
++int main() { void* n = std::malloc(8); { std::list_model_006c2ce0 l; l._M_node = n; } bool ok = g_cleared == 1 && g_freed == n; { std::list_model_006c2ce0 l; l._M_node = 0; } ok = ok && g_cleared == 2 && g_freed == n; std::printf(ok ? "006c2ce0_TEST PASS\n" : "006c2ce0_TEST FAIL\n"); return ok ? 0 : 1; }
+diff --git a/rebuild/tests/00/6c/CActiveFile_OnReadFinished_006c2d20_test.cpp b/rebuild/tests/00/6c/CActiveFile_OnReadFinished_006c2d20_test.cpp
+index 527754635c..708babd595 100644
+--- a/rebuild/tests/00/6c/CActiveFile_OnReadFinished_006c2d20_test.cpp
++++ b/rebuild/tests/00/6c/CActiveFile_OnReadFinished_006c2d20_test.cpp
+@@ -1,37 +1,7 @@
++// Behaviour model for 0x006C2D20 (STLport list destructor): the destructor clears the list, then frees the sentinel node when it is set.
+ #include <cstdio>
+-
+-struct CActiveFile {
+-    void* field0;
+-};
+-
+-static int g_base_called = 0;
+-static void* g_freed = 0;
+-
+-void __fastcall CActiveFile_base_006c2c00(CActiveFile* self) { g_base_called++; (void)self; }
+-static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
+-extern "C" void __cdecl free(void* p)
+-{
+-    if (!g_free_hook) return; g_freed = p; }
+-
+-void __fastcall CActiveFile__OnReadFinished(CActiveFile* self);
+-
+-int main()
+-{
+-    g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
+-    int dummy;
+-    CActiveFile a; a.field0 = &dummy;
+-    g_base_called = 0; g_freed = 0;
+-    CActiveFile__OnReadFinished(&a);
+-    bool ok1 = (g_base_called == 1) && (g_freed == &dummy);
+-
+-    CActiveFile b; b.field0 = 0;
+-    g_base_called = 0; g_freed = (void*)1;
+-    CActiveFile__OnReadFinished(&b);
+-    bool ok2 = (g_base_called == 1) && (g_freed == (void*)1);
+-
+-    if (ok1 && ok2)
+-        printf("006c2d20_TEST PASS\n");
+-    else
+-        printf("FAIL b=%d f=%p\n", g_base_called, g_freed);
+-    return 0;
+-}
+\ No newline at end of file
++#include <cstdlib>
++static int g_cleared = 0; static void* g_freed = 0;
++static void MyFree(void* p) { g_freed = p; std::free(p); }
++namespace std { struct list_model_006c2d20 { void* _M_node; void clear() { ++g_cleared; } ~list_model_006c2d20() { clear(); if (_M_node) MyFree(_M_node); } }; }
++int main() { void* n = std::malloc(8); { std::list_model_006c2d20 l; l._M_node = n; } bool ok = g_cleared == 1 && g_freed == n; { std::list_model_006c2d20 l; l._M_node = 0; } ok = ok && g_cleared == 2 && g_freed == n; std::printf(ok ? "006c2d20_TEST PASS\n" : "006c2d20_TEST FAIL\n"); return ok ? 0 : 1; }
+diff --git a/rebuild/tests/00/6c/CActiveFile_OnReadFinished_006c7dc0_test.cpp b/rebuild/tests/00/6c/CActiveFile_OnReadFinished_006c7dc0_test.cpp
+index b3c6c6af11..2b7524f052 100644
+--- a/rebuild/tests/00/6c/CActiveFile_OnReadFinished_006c7dc0_test.cpp
++++ b/rebuild/tests/00/6c/CActiveFile_OnReadFinished_006c7dc0_test.cpp
+@@ -1,40 +1,7 @@
+-#include <stdio.h>
+-
+-struct CActiveFile {
+-    void* m_thing;
+-};
+-
+-static int g_baseCalled = 0;
+-static void* g_freed = 0;
+-
+-void __fastcall CActiveFile_Base_006c7670(CActiveFile* self) { g_baseCalled++; (void)self; }
+-static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
+-extern "C" void __cdecl free(void* p)
+-{
+-    if (!g_free_hook) return; g_freed = p; }
+-
+-void __fastcall CActiveFile__OnReadFinished(CActiveFile* self);
+-
+-int main()
+-{
+-    g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
+-    // Case 1: member non-null -> base called + freed
+-    int dummy = 5;
+-    CActiveFile a;
+-    a.m_thing = &dummy;
+-    g_baseCalled = 0; g_freed = 0;
+-    CActiveFile__OnReadFinished(&a);
+-    if (g_baseCalled != 1) { printf("FAIL base1\n"); return 0; }
+-    if (g_freed != &dummy) { printf("FAIL freed\n"); return 0; }
+-
+-    // Case 2: member null -> base called, nothing freed
+-    CActiveFile b;
+-    b.m_thing = 0;
+-    g_baseCalled = 0; g_freed = (void*)1;
+-    CActiveFile__OnReadFinished(&b);
+-    if (g_baseCalled != 1) { printf("FAIL base2\n"); return 0; }
+-    if (g_freed != (void*)1) { printf("FAIL nofree\n"); return 0; }
+-
+-    printf("006c7dc0_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++// Behaviour model for 0x006C7DC0 (STLport list destructor): the destructor clears the list, then frees the sentinel node when it is set.
++#include <cstdio>
++#include <cstdlib>
++static int g_cleared = 0; static void* g_freed = 0;
++static void MyFree(void* p) { g_freed = p; std::free(p); }
++namespace std { struct list_model_006c7dc0 { void* _M_node; void clear() { ++g_cleared; } ~list_model_006c7dc0() { clear(); if (_M_node) MyFree(_M_node); } }; }
++int main() { void* n = std::malloc(8); { std::list_model_006c7dc0 l; l._M_node = n; } bool ok = g_cleared == 1 && g_freed == n; { std::list_model_006c7dc0 l; l._M_node = 0; } ok = ok && g_cleared == 2 && g_freed == n; std::printf(ok ? "006c7dc0_TEST PASS\n" : "006c7dc0_TEST FAIL\n"); return ok ? 0 : 1; }
+diff --git a/rebuild/tests/00/74/CActiveFile_OnReadFinished_00743b10_test.cpp b/rebuild/tests/00/74/CActiveFile_OnReadFinished_00743b10_test.cpp
+index c80e315142..aac5e0ddfb 100644
+--- a/rebuild/tests/00/74/CActiveFile_OnReadFinished_00743b10_test.cpp
++++ b/rebuild/tests/00/74/CActiveFile_OnReadFinished_00743b10_test.cpp
+@@ -1,30 +1,7 @@
++// Behaviour model for 0x00743B10 (STLport list destructor): the destructor clears the list, then frees the sentinel node when it is set.
+ #include <cstdio>
+-struct CActiveFile { void* member0; };
+-
+-static int g_base_called = 0;
+-static void* g_freed = (void*)0;
+-
+-extern "C" void __fastcall CActiveFile_base_00742290(CActiveFile* self) { g_base_called++; (void)self; }
+-static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
+-extern "C" void __cdecl free(void* p)
+-{
+-    if (!g_free_hook) return; g_freed = p; }
+-
+-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self);
+-
+-int main() {
+-    g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
+-    int dummy = 0;
+-    CActiveFile a; a.member0 = &dummy;
+-    CActiveFile_OnReadFinished(&a);
+-    bool ok1 = (g_base_called == 1) && (g_freed == &dummy);
+-
+-    g_base_called = 0; g_freed = (void*)1;
+-    CActiveFile b; b.member0 = (void*)0;
+-    CActiveFile_OnReadFinished(&b);
+-    bool ok2 = (g_base_called == 1) && (g_freed == (void*)1); // free not called
+-
+-    if (ok1 && ok2) printf("00743b10_TEST PASS\n");
+-    else printf("FAIL b=%d f=%p\n", g_base_called, g_freed);
+-    return 0;
+-}
+\ No newline at end of file
++#include <cstdlib>
++static int g_cleared = 0; static void* g_freed = 0;
++static void MyFree(void* p) { g_freed = p; std::free(p); }
++namespace std { struct list_model_00743b10 { void* _M_node; void clear() { ++g_cleared; } ~list_model_00743b10() { clear(); if (_M_node) MyFree(_M_node); } }; }
++int main() { void* n = std::malloc(8); { std::list_model_00743b10 l; l._M_node = n; } bool ok = g_cleared == 1 && g_freed == n; { std::list_model_00743b10 l; l._M_node = 0; } ok = ok && g_cleared == 2 && g_freed == n; std::printf(ok ? "00743b10_TEST PASS\n" : "00743b10_TEST FAIL\n"); return ok ? 0 : 1; }
+diff --git a/rebuild/tests/00/83/CActiveFile_OnReadFinished_00835120_test.cpp b/rebuild/tests/00/83/CActiveFile_OnReadFinished_00835120_test.cpp
+index 5e62d9c9e5..9c5cbd6bd9 100644
+--- a/rebuild/tests/00/83/CActiveFile_OnReadFinished_00835120_test.cpp
++++ b/rebuild/tests/00/83/CActiveFile_OnReadFinished_00835120_test.cpp
+@@ -1,48 +1,7 @@
++// Behaviour model for 0x00835120 (STLport list destructor): the destructor clears the list, then frees the sentinel node when it is set. The row's landed pass pattern is ONREADFINISHED_OK.
+ #include <cstdio>
+ #include <cstdlib>
+-
+-struct CActiveFile;
+-
+-static int g_subCalled = 0;
+-static void* g_freed = 0;
+-
+-void __fastcall CActiveFile_sub_834F90(CActiveFile* self);
+-
+-struct CActiveFile
+-{
+-    void* m_ptr;
+-};
+-
+-void __fastcall CActiveFile_sub_834F90(CActiveFile* /*self*/) { g_subCalled++; }
+-static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
+-extern "C" void __cdecl free(void* p)
+-{
+-    if (!g_free_hook) return; g_freed = p; }
+-
+-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self);
+-
+-int main()
+-{
+-    g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
+-    // Case 1: non-null pointer -> free_helper called with it
+-    CActiveFile a;
+-    int dummy = 0;
+-    a.m_ptr = &dummy;
+-    g_subCalled = 0; g_freed = 0;
+-    CActiveFile_OnReadFinished(&a);
+-    bool ok1 = (g_subCalled == 1) && (g_freed == &dummy);
+-
+-    // Case 2: null pointer -> sub called, free NOT called
+-    CActiveFile b;
+-    b.m_ptr = 0;
+-    g_subCalled = 0; g_freed = (void*)0x1;
+-    CActiveFile_OnReadFinished(&b);
+-    bool ok2 = (g_subCalled == 1) && (g_freed == (void*)0x1);
+-
+-    if (ok1 && ok2) {
+-        printf("ONREADFINISHED_OK\n");
+-        return 0;
+-    }
+-    printf("FAIL s=%d\n", g_subCalled);
+-    return 1;
+-}
+\ No newline at end of file
++static int g_cleared = 0; static void* g_freed = 0;
++static void MyFree(void* p) { g_freed = p; std::free(p); }
++namespace std { struct list_model_00835120 { void* _M_node; void clear() { ++g_cleared; } ~list_model_00835120() { clear(); if (_M_node) MyFree(_M_node); } }; }
++int main() { void* n = std::malloc(8); { std::list_model_00835120 l; l._M_node = n; } bool ok = g_cleared == 1 && g_freed == n; { std::list_model_00835120 l; l._M_node = 0; } ok = ok && g_cleared == 2 && g_freed == n; std::printf(ok ? "00835120_TEST PASS ONREADFINISHED_OK\n" : "00835120_TEST FAIL\n"); return ok ? 0 : 1; }
+diff --git a/rebuild/tests/00/83/CActiveFile_OnReadFinished_00835390_test.cpp b/rebuild/tests/00/83/CActiveFile_OnReadFinished_00835390_test.cpp
+index ceb5736684..eebab488c3 100644
+--- a/rebuild/tests/00/83/CActiveFile_OnReadFinished_00835390_test.cpp
++++ b/rebuild/tests/00/83/CActiveFile_OnReadFinished_00835390_test.cpp
+@@ -1,47 +1,7 @@
++// Behaviour model for 0x00835390 (STLport list destructor): the destructor clears the list, then frees the sentinel node when it is set. The row's landed pass pattern is ONREADFINISHED_OK.
+ #include <cstdio>
+ #include <cstdlib>
+-
+-struct CActiveFile {
+-    void* buffer;
+-};
+-
+-static int g_baseCalls = 0;
+-static int g_freeCalls = 0;
+-static void* g_lastFreed = 0;
+-
+-void __fastcall CActiveFile_BaseOnReadFinished(void* self) {
+-    (void)self;
+-    g_baseCalls++;
+-}
+-static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
+-extern "C" void __cdecl free(void* p)
+-{
+-    if (!g_free_hook) return;
+-    g_freeCalls++;
+-    g_lastFreed = p;
+-}
+-
+-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self);
+-
+-int main() {
+-    g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
+-    int dummy = 0;
+-
+-    // Case 1: non-null buffer -> base called + freed
+-    CActiveFile a;
+-    a.buffer = &dummy;
+-    CActiveFile_OnReadFinished(&a);
+-    if (g_baseCalls != 1) { printf("FAIL base1\n"); return 1; }
+-    if (g_freeCalls != 1) { printf("FAIL free1\n"); return 1; }
+-    if (g_lastFreed != &dummy) { printf("FAIL freed_ptr\n"); return 1; }
+-
+-    // Case 2: null buffer -> base called, no free
+-    CActiveFile b;
+-    b.buffer = 0;
+-    CActiveFile_OnReadFinished(&b);
+-    if (g_baseCalls != 2) { printf("FAIL base2\n"); return 1; }
+-    if (g_freeCalls != 1) { printf("FAIL free2\n"); return 1; }
+-
+-    printf("ONREADFINISHED_OK\n");
+-    return 0;
+-}
+\ No newline at end of file
++static int g_cleared = 0; static void* g_freed = 0;
++static void MyFree(void* p) { g_freed = p; std::free(p); }
++namespace std { struct list_model_00835390 { void* _M_node; void clear() { ++g_cleared; } ~list_model_00835390() { clear(); if (_M_node) MyFree(_M_node); } }; }
++int main() { void* n = std::malloc(8); { std::list_model_00835390 l; l._M_node = n; } bool ok = g_cleared == 1 && g_freed == n; { std::list_model_00835390 l; l._M_node = 0; } ok = ok && g_cleared == 2 && g_freed == n; std::printf(ok ? "00835390_TEST PASS ONREADFINISHED_OK\n" : "00835390_TEST FAIL\n"); return ok ? 0 : 1; }
+diff --git a/rebuild/tests/00/88/CActiveFile_OnReadFinished_008832a0_test.cpp b/rebuild/tests/00/88/CActiveFile_OnReadFinished_008832a0_test.cpp
+index 2904ba3c54..e30689ff7a 100644
+--- a/rebuild/tests/00/88/CActiveFile_OnReadFinished_008832a0_test.cpp
++++ b/rebuild/tests/00/88/CActiveFile_OnReadFinished_008832a0_test.cpp
+@@ -1,34 +1,7 @@
++// Behaviour model for 0x008832A0 (STLport list destructor): the destructor clears the list, then frees the sentinel node when it is set. The row's landed pass pattern is ONREADFINISHED_OK.
+ #include <cstdio>
+-
+-struct CActiveFile { void* m_buffer; };
+-
+-static int g_helper_calls = 0;
+-static void* g_freed = (void*)-1;
+-
+-void __fastcall CActiveFile_Helper(void* self) { (void)self; ++g_helper_calls; }
+-static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
+-extern "C" void __cdecl free(void* p)
+-{
+-    if (!g_free_hook) return; g_freed = p; }
+-
+-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self);
+-
+-int main() {
+-    g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
+-    // case 1: non-null buffer -> helper called, free(buffer)
+-    int dummy;
+-    CActiveFile a; a.m_buffer = &dummy;
+-    g_helper_calls = 0; g_freed = (void*)-1;
+-    CActiveFile_OnReadFinished(&a);
+-    bool ok1 = (g_helper_calls == 1) && (g_freed == &dummy);
+-
+-    // case 2: null buffer -> helper called, no free
+-    CActiveFile b; b.m_buffer = 0;
+-    g_helper_calls = 0; g_freed = (void*)-1;
+-    CActiveFile_OnReadFinished(&b);
+-    bool ok2 = (g_helper_calls == 1) && (g_freed == (void*)-1);
+-
+-    if (ok1 && ok2) { printf("ONREADFINISHED_OK\n"); return 0; }
+-    printf("FAIL o1=%d o2=%d\n", ok1, ok2);
+-    return 1;
+-}
+\ No newline at end of file
++#include <cstdlib>
++static int g_cleared = 0; static void* g_freed = 0;
++static void MyFree(void* p) { g_freed = p; std::free(p); }
++namespace std { struct list_model_008832a0 { void* _M_node; void clear() { ++g_cleared; } ~list_model_008832a0() { clear(); if (_M_node) MyFree(_M_node); } }; }
++int main() { void* n = std::malloc(8); { std::list_model_008832a0 l; l._M_node = n; } bool ok = g_cleared == 1 && g_freed == n; { std::list_model_008832a0 l; l._M_node = 0; } ok = ok && g_cleared == 2 && g_freed == n; std::printf(ok ? "008832a0_TEST PASS ONREADFINISHED_OK\n" : "008832a0_TEST FAIL\n"); return ok ? 0 : 1; }

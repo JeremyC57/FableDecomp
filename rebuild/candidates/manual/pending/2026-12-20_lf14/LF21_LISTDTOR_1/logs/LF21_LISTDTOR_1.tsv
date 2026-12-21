@@ -1,0 +1,25 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00440e40	LF21	respell	X_self	self_other	??1?$_List_base@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAE@XZ	00440e40	
+00441670	LF21	respell	X_self	self_other	??1?$list@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAE@XZ	00441670	
+004ab610	LF21	respell	X_self	self_other	??1?$_List_base@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QAE@XZ	004ab610	
+004ac250	LF21	respell	X_self	self_other	??1?$list@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QAE@XZ	004ac250	
+004aca50	LF21	respell	X_self	self_other	??1?$_List_base@VCAtmosCopyInfo@@V?$allocator@VCAtmosCopyInfo@@@std@@@std@@QAE@XZ	004aca50	
+004ad5a0	LF21	respell	X_self	self_other	??1?$list@VCAtmosCopyInfo@@V?$allocator@VCAtmosCopyInfo@@@std@@@std@@QAE@XZ	004ad5a0	
+004b99c0	LF21	respell	X_self	self_other	??1?$_List_base@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@QAE@XZ	004b99c0	
+004ba460	LF21	respell	X_self	self_other	??1?$list@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@QAE@XZ	004ba460	
+004b9a40	LF21	respell	X_self	self_other	??1?$_List_base@VCQuestCard@CQuestManager@@V?$allocator@VCQuestCard@CQuestManager@@@std@@@std@@QAE@XZ	004b9a40	
+004ba4c0	LF21	respell	X_self	self_other	??1?$list@VCQuestCard@CQuestManager@@V?$allocator@VCQuestCard@CQuestManager@@@std@@@std@@QAE@XZ	004ba4c0	
+004c5990	LF21	respell	X_self	self_other	??1?$_List_base@VCPrimitive@NGraphicAppearance@@V?$allocator@VCPrimitive@NGraphicAppearance@@@std@@@std@@QAE@XZ	004c5990	
+004c5c60	LF21	respell	X_self	self_other	??1?$list@VCPrimitive@NGraphicAppearance@@V?$allocator@VCPrimitive@NGraphicAppearance@@@std@@@std@@QAE@XZ	004c5c60	
+00567880	LF21	respell	X_self	self_other	??1?$_List_base@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAE@XZ	00567880	
+00568010	LF21	respell	X_self	self_other	??1?$list@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAE@XZ	00568010	
+006c2ce0	LF21	respell	X_self	self_other	??1?$_List_base@V?$CCountedPointer@VCObject@CLevelLoader@@@@V?$allocator@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAE@XZ	006c2ce0	
+006c2d20	LF21	respell	X_self	self_other	??1?$list@V?$CCountedPointer@VCObject@CLevelLoader@@@@V?$allocator@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAE@XZ	006c2d20,006c2e90	
+006c7dc0	LF21	respell	X_self	self_other	??1?$_List_base@VCWitnessesSearchingDeed@@V?$allocator@VCWitnessesSearchingDeed@@@std@@@std@@QAE@XZ	006c7dc0	
+006c82e0	LF21	respell	X_self	self_other	??1?$list@VCWitnessesSearchingDeed@@V?$allocator@VCWitnessesSearchingDeed@@@std@@@std@@QAE@XZ	006c82e0	
+00743250	LF21	respell	X_self	self_other	??1?$_List_base@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAE@XZ	00743250	
+00743b10	LF21	respell	X_self	self_other	??1?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAE@XZ	00743b10	
+00835120	LF21	respell	X_self	self_other	??1?$_List_base@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ	00835120	
+00835390	LF21	respell	X_self	self_other	??1?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ	00835390	
+008832a0	LF21	respell	X_self	self_other	??1?$_List_base@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAE@XZ	008832a0	
+00883c00	LF21	respell	X_self	self_other	??1?$list@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAE@XZ	00883c00	
