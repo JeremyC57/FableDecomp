@@ -1,0 +1,5 @@
+address	leaf
+00b2c460	?AddSurface@CEngineSurfaceCompositionManager@@QAEXAAVCCompositeSurfaceInfo@@@Z
+00becba0	?InitialiseCompositeSurfaces@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@@Z
+00bed2a0	?LowerBound@?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@QAEPAU?$pair@JVCCompositeSurfaceInfo@@@std@@ABJ@Z
+00bed440	??0CCompositeSurfaceInfo@@QAE@XZ
