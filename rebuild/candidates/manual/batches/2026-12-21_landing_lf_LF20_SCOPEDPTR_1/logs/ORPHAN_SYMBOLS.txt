@@ -1,0 +1,3 @@
+?SetData@T@@QAEXPAUObj@@@Z	004193a0,0041940c
+?reset@?$scoped_ptr@VCDisplayEngine@@@@QAEXPAVCDisplayEngine@@@Z	0041940c
+?reset@?$scoped_ptr@VCPlayerManager@@@@QAEXPAVCPlayerManager@@@Z	004193a0

@@ -1,0 +1,5 @@
+# leaf ?reset@?$scoped_ptr@VCDisplayEngine@@@boost@@QAEXPAVCDisplayEngine@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$scoped_ptr@VCDisplayEngine@@@boost@@QAE@PAVCDisplayEngine@@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?swap@?$scoped_ptr@VCDisplayEngine@@@boost@@QAEXAAV12@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??$checked_delete@VCDisplayEngine@@@boost@@YAXPAVCDisplayEngine@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??1?$scoped_ptr@VCDisplayEngine@@@boost@@QAE@XZ

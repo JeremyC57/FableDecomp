@@ -1,0 +1,15 @@
+addr       parity           behav  name
+0041732a   WARN RELOC_NAME: ?reset@?$scoped_ptr@VCPlayerManager@@@boost@@QAEXPAVCPlayerManager@@@Z -> 004193a0 labelled 'CCountedPointer<CEditTransactionBase>::DeleteData'
+0041732a   RELOCATION_MATCH PASS   InitPlayerManager
+00417418   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+00417418   WARN SHARED_HEADER_AVAILABLE CSurface (engine/CSurface.h)
+00417418   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00417418   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+00417418   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00417418   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+00417418   WARN RELOC_NAME: ?reset@?$scoped_ptr@VCDisplayEngine@@@boost@@QAEXPAVCDisplayEngine@@@Z -> 0041940c labelled 'CCountedPointer<CEditTransactionBase>::DeleteData'
+00417418   RELOCATION_MATCH PASS   InitDisplayEngine
+
+WINS: 2
+  0041732a RELOCATION_MATCH CMainGameComponent::?InitPlayerManager@CMainGameComponent@@IAEXXZ
+  00417418 RELOCATION_MATCH CMainGameComponent::?InitDisplayEngine@CMainGameComponent@@IAEXXZ

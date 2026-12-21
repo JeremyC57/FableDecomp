@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	004193a0	split_unknown	->	agree_pdb	1	?reset@?$scoped_ptr@VCPlayerManager@@@boost@@QAEXPAVCPlayerManager@@@Z
+MOVE	0041940c	split_unknown	->	agree_pdb	1	?reset@?$scoped_ptr@VCDisplayEngine@@@boost@@QAEXPAVCDisplayEngine@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

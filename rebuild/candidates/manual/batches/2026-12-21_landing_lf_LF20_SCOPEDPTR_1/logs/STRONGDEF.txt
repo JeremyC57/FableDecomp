@@ -1,0 +1,1 @@
+HEAD	00417418 (pickany) v 0x00415BD0 (strong): ?GetWidth@CSurface@@QBEKXZ

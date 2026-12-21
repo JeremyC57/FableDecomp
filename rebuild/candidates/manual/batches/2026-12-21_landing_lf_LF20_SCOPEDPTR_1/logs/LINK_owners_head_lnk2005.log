@@ -1,0 +1,1 @@
+0041940c.obj : error LNK2005: "public: void __thiscall T::SetData(struct Obj *)" (?SetData@T@@QAEXPAUObj@@@Z) already defined in 004193a0.obj

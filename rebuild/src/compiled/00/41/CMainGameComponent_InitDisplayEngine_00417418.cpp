@@ -3,6 +3,10 @@
 // Naming wave 18: PDisplayManager is GPDisplayManager (?GPDisplayManager@@3PAVCDisplayManager@@A); ChatGPT pass 10 audit, raw Ego_r public.
 // Native00417418 length217. Actual flattened headers retained; native CMainGameComponent header absent.
 // CMain late PMainGraphicBank native161c8 vs donor161d0. Native new size100 matches donor DisplayEngine.
+// LF20_SCOPEDPTR_1: PDisplayEngine is boost::scoped_ptr<CDisplayEngine> from boost/scoped_ptr.h (was a row-local global-namespace
+// scoped_ptr whose reset bound the unresolved ?reset@?$scoped_ptr@VCDisplayEngine@@@@...); reset 0x0041940C is FableWin's
+// ?reset@?$scoped_ptr@VCDisplayEngine@@@boost@@QAEXPAVCDisplayEngine@@@Z. The local CMainGameComponent / CDisplayEngine models below are
+// pre-existing; follow-up: port them onto engine/CMainGameComponent.h (PDisplayEngine is typed there only under EVENTPACKAGES).
 // Calls419270 init ctor;415bf0 height;9f2f90 dimensions;9f2f60 pixel;44c6b0 definition;
 // BFEA1A scalar new;434e10 display ctor;41940c scoped reset;99ebf0/99eae0 string;9e9f40 progress;4350d0 Init.
 #pragma optimize("s", on)
@@ -45,6 +49,9 @@ struct CDisplayDevice { unsigned char DisplayState[0x2c]; CSurface BackSurface; 
 class CDisplayManager;
 extern CDisplayManager* GPDisplayManager; //013b8390
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_INIT_PASS30
+#include "boost/scoped_ptr.h"                       // boost::scoped_ptr<CDisplayEngine>::reset declared, out of line at 0x0041940C
 struct CBaseClassNonCopyable : CBaseClass { CBaseClassNonCopyable(); private: CBaseClassNonCopyable(const CBaseClassNonCopyable&); CBaseClassNonCopyable&operator=(const CBaseClassNonCopyable&); };
 class CMainGameComponent; class CGamePlayerInterface;
 class CDisplayEngineInit { public:
@@ -60,10 +67,9 @@ class CDisplayEngine : public CBaseClassNonCopyable { public:
  CDisplayEngine(const CDisplayEngineInit&); //00434e10 signature confirmed PDB
  void Init(); //004350d0
 };
-template<class T> struct scoped_ptr { T* ptr; void reset(T*); }; //0041940c
 class CMainGameComponent { public:
  unsigned char BaseAndBanks[0x1c]; CPlayerManager* PPlayerManager; CGamePlayerInterface* PPlayerInterface;
- CWorld* PWorld; scoped_ptr<CDisplayEngine> PDisplayEngine;
+ CWorld* PWorld; boost::scoped_ptr<CDisplayEngine> PDisplayEngine;
  unsigned char LUAAndWorldState[0x1619c]; CGraphicDataBank* PMainGraphicBank; void* PMainGraphicBankInfo;
  protected:
  void InitDisplayEngine();
@@ -94,5 +100,5 @@ void CMainGameComponent::InitDisplayEngine(){
  init.MeshBank=PWorld->PMainMeshBank_Data;
  PDisplayEngine.reset(new CDisplayEngine(init));
  {CCharString text("Init Display Engine: Calling Init",-1);NProgressDisplay::DisplayProgress(text,-1.0f,false,false);}
- PDisplayEngine.ptr->Init();
+ PDisplayEngine->Init();
 }

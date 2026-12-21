@@ -1,0 +1,1 @@
+$S/land_lf_LF20_SCOPEDPTR_1/own_head/0041732a.obj $S/land_lf_LF20_SCOPEDPTR_1/own_head/00417418.obj $S/land_lf_LF20_SCOPEDPTR_1/own_head/004193a0.obj $S/land_lf_LF20_SCOPEDPTR_1/own_head/0041940c.obj

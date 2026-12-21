@@ -1,0 +1,9 @@
+addr       parity           behav  name
+004193a0   WARN STANDIN_LEAF ?reset@?$scoped_ptr@VCPlayerManager@@@boost@@QAEXPAVCPlayerManager@@@Z (catalog CCountedPointer<CEditTransactionBase>::DeleteData; names another function)
+004193a0   MATCH            PASS   DeleteData
+0041940c   WARN STANDIN_LEAF ?reset@?$scoped_ptr@VCDisplayEngine@@@boost@@QAEXPAVCDisplayEngine@@@Z (catalog CCountedPointer<CEditTransactionBase>::DeleteData; names another function)
+0041940c   MATCH            PASS   DeleteData
+
+WINS: 2
+  004193a0 MATCH _global::?reset@?$scoped_ptr@VCPlayerManager@@@boost@@QAEXPAVCPlayerManager@@@Z
+  0041940c MATCH _global::?reset@?$scoped_ptr@VCDisplayEngine@@@boost@@QAEXPAVCDisplayEngine@@@Z

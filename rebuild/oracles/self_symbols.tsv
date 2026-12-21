@@ -223,8 +223,8 @@ address	symbol	status	leaf_given
 00419300	??_GCAEnvironmentInteraction@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
 00419323	??0CNetworkClient@@QAE@XZ	RELOCATION_MATCH	??0CNetworkClient@
 00419365	?ScalarDeletingDestructor@CNetworkClient@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-004193a0	?SetData@T@@QAEXPAUObj@@@Z	MATCH	DeleteData
-0041940c	?SetData@T@@QAEXPAUObj@@@Z	MATCH	DeleteData
+004193a0	?reset@?$scoped_ptr@VCPlayerManager@@@boost@@QAEXPAVCPlayerManager@@@Z	MATCH	?reset@?$scoped_ptr@VCPlayerManager@@@boost@@QAEXPAVCPlayerManager@@@Z
+0041940c	?reset@?$scoped_ptr@VCDisplayEngine@@@boost@@QAEXPAVCDisplayEngine@@@Z	MATCH	?reset@?$scoped_ptr@VCDisplayEngine@@@boost@@QAEXPAVCDisplayEngine@@@Z
 004195f8	?Init@T@@QAEPAU1@HH@Z	MATCH	sub_004195f8
 00419650	?GetPRegionDef@CRegion@@QBE?AV?$CDefPointer@$$CBVCRegionDef@@@@XZ	MATCH	GetPRegionDef@CRegion
 00419680	?IsBulletTimeActive@CBulletTimeManager@@QBE_NXZ	MATCH	IsBulletTimeActive@CBulletTimeManager

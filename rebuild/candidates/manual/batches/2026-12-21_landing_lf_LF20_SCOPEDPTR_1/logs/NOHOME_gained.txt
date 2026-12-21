@@ -1,0 +1,9 @@
+00417418	??C?$scoped_ptr@VCDisplayEngine@@@boost@@QBEPAVCDisplayEngine@@XZ	listed: unbooked, unreached
+004193a0	??$checked_delete@VCPlayerManager@@@boost@@YAXPAVCPlayerManager@@@Z	listed: unbooked, unreached
+004193a0	??0?$scoped_ptr@VCPlayerManager@@@boost@@QAE@PAVCPlayerManager@@@Z	listed: unbooked, unreached
+004193a0	??1?$scoped_ptr@VCPlayerManager@@@boost@@QAE@XZ	listed: unbooked, unreached
+004193a0	?swap@?$scoped_ptr@VCPlayerManager@@@boost@@QAEXAAV12@@Z	listed: unbooked, unreached
+0041940c	??$checked_delete@VCDisplayEngine@@@boost@@YAXPAVCDisplayEngine@@@Z	listed: unbooked, unreached
+0041940c	??0?$scoped_ptr@VCDisplayEngine@@@boost@@QAE@PAVCDisplayEngine@@@Z	listed: unbooked, unreached
+0041940c	??1?$scoped_ptr@VCDisplayEngine@@@boost@@QAE@XZ	listed: unbooked, unreached
+0041940c	?swap@?$scoped_ptr@VCDisplayEngine@@@boost@@QAEXAAV12@@Z	listed: unbooked, unreached

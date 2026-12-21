@@ -6311,7 +6311,6 @@ _D3DXLoadSurfaceFromSurface@32	00bfefc2	009f37e0
 ?GetEvent@CGameEventPackage@@QBEPBVCGameEvent@@K@Z	009f16d0	00416670
 ?ProcessEvent@CMainGameComponent@@IAEXPBVCGameEvent@@@Z	00415fe0	00416670
 ??0CPlayerManager@@QAE@AAVCMainGameComponent@@ABVCGameDefinitionManager@@@Z	0044a3b0	0041732a
-?reset@?$scoped_ptr@VCPlayerManager@@@@QAEXPAVCPlayerManager@@@Z	004193a0	0041732a
 ?InitialiseFonts@CMainGameComponent@@IAEXXZ	004168dc	004175da
 ?ChangeTextureColourDepth@CDisplayEngine@@QAEXJ@Z	00434dc0	0041799b
 ?ChangeTextureColourDepth@CWorld@@QAEXJ@Z	0049d830	0041799b
@@ -11551,7 +11550,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?TransferOut@?$CPersistTraits@VC2DVector@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAVC2DVector@@@Z	009e7f00	0040fa20
 ?TransferIn@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCActionInputControl@@@Z	004112a0	00411250
 ??0CDisplayEngine@@QAE@ABVCDisplayEngineInit@@@Z	00434e10	00417418
-?reset@?$scoped_ptr@VCDisplayEngine@@@@QAEXPAVCDisplayEngine@@@Z	0041940c	00417418
 ??0?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@QAE@ABV0@@Z	00418fbc	004174f1
 ??0?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@QAE@PAVCAEnvironmentInteraction@NParticleEngine@@@Z	0041956c	004174f1
 ??1?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@QAE@XZ	004191c1	004174f1
@@ -46332,3 +46330,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ?_M_fill_insert@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QAEXPAPAVCInstantiatedDefInfo@CDefinitionManager@@IABQAV34@@Z	009b4ff0	009b70d0
 ?insert_unique@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@2@U32@ABU?$pair@$$CBKV?$CArray@VC3DVector@@@@@2@@Z	00bd8dc0	00bd9110
 ?_M_fill_insert@?$vector@PBVCTexture@@V?$allocator@PBVCTexture@@@std@@@std@@QAEXPAPBVCTexture@@IABQBV3@@Z	00bedec0	00bee5d0
+?reset@?$scoped_ptr@VCPlayerManager@@@boost@@QAEXPAVCPlayerManager@@@Z	004193a0	0041732a
+?reset@?$scoped_ptr@VCDisplayEngine@@@boost@@QAEXPAVCDisplayEngine@@@Z	0041940c	00417418
