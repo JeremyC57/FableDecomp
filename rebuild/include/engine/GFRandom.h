@@ -25,6 +25,16 @@ inline unsigned long FABLE_FASTCALL GFRandom(unsigned long range, unsigned long*
     if (range)
         result = *seed % range;
     return result;
+#elif defined(FABLE_RETAIL_GFRANDOM_RESULT_ARMS)
+    // Opt-in (B3 link-first, row 0x0091A9B0 CAIStateGroup_WorkBase<CAIStateGroupBase>::AcquireSeller): the remainder assigned to a
+    // result in two arms; inlined there, VC7.1 then moves it into the caller's index register in its own arm (`xor edx,edx ; div ebx ;
+    // mov ecx,edx ; jmp` / `xor ecx,ecx`, 0x0091AAD0..0x0091AAD8) instead of keeping the index in edx.
+    unsigned long result;
+    if (range)
+        result = *seed % range;
+    else
+        result = 0;
+    return result;
 #else
     if (range)
         return *seed % range;

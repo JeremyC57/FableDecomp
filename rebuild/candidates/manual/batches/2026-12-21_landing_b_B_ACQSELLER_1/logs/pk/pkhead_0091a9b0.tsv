@@ -1,0 +1,20 @@
+# leaf ?AcquireSeller@?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0C2DBoxI@@QAE@JJJJ@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CThingFilter_HasTC@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CThingFilter_In2DRange@@QAE@ABVC3DVector@@M@Z
+NEQ	NEQ	0091a750	a	strong	42	596	y	y	?FindThingsInRoughArea@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_In2DRange@@@@AAV?$list@PAVCThingCreatureBase@@@std@@@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?GetRandomIndex@CAIStateGroupBase@@QAEKK@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??0?$list@PAVCThingCreatureBase@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$list@PAVCThingCreatureBase@@@std@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_iterator@PAVCThingCreatureBase@@@std@@QBEAAPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$_List_iterator@PAVCThingCreatureBase@@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9?$_List_iterator@PAVCThingCreatureBase@@@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@?$list@PAVCThingCreatureBase@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@PAVCThingCreatureBase@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_In2DRange@@@@QAE@ABVCThingFilter_HasTC@@ABVCThingFilter_In2DRange@@@Z
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	??1?$list@PAVCThingCreatureBase@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$list@PAVCThingCreatureBase@@@std@@QBE?AU?$_List_iterator@PAVCThingCreatureBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@PAVCThingCreatureBase@@@std@@QBE?AU?$_List_iterator@PAVCThingCreatureBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?erase@?$list@PAVCThingCreatureBase@@@std@@QAE?AU?$_List_iterator@PAVCThingCreatureBase@@@2@U32@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??$?VVCThingFilter_HasTC@@VCThingFilter_In2DRange@@@@YA?AV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_In2DRange@@@@ABVCThingFilter_HasTC@@ABVCThingFilter_In2DRange@@@Z

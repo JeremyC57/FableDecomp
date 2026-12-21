@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00662550	split_fixable	->	agree_pdb	1	?AddToCreatureInteraction@CThingCreatureBase@@QAEXAAV?$CCountedPointer@VCCreatureInteraction@@@@@Z
+MOVE	0091a750	split_fixable	->	agree_pdb	1	??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$list@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_In2DRange@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_In2DRange@@@@AAV?$list@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0091a9b0   RELOCATION_MATCH PASS   AcquireSeller
+
+WINS: 1
+  0091a9b0 RELOCATION_MATCH CAIStateGroup_WorkBase<CAIStateGroupBase>::?AcquireSeller@?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@IAEXXZ

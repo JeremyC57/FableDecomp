@@ -690,6 +690,14 @@ public:
     CCountedPointer<CCreatureInteraction>& GetPCreatureInteraction() { return PCreatureInteraction; }
     const CCountedPointer<CCreatureInteraction>& GetPCreatureInteraction() const { return PCreatureInteraction; }
     void RemoveFromCreatureInteraction();                                // 0x006629B0
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_INTERACTION_JOIN
+    // Nested opt-in (B3 link-first, row 0x0091A9B0 CAIStateGroup_WorkBase<CAIStateGroupBase>::AcquireSeller): Ego_r.pdb / FableWin.pdb
+    // ?NewCreatureInteraction@CThingCreatureBase@@QAEXW4ECreatureInteractionType@@@Z (retail 0x00662970) and
+    // ?AddToCreatureInteraction@CThingCreatureBase@@QAEXAAV?$CCountedPointer@VCCreatureInteraction@@@@@Z (retail 0x00662550), out of line.
+    // Declarations only. ECreatureInteractionType: engine/CCreatureInteraction.h (MS forward enum).
+    void NewCreatureInteraction(ECreatureInteractionType type);          // 0x00662970
+    void AddToCreatureInteraction(CCountedPointer<CCreatureInteraction>& interaction);   // 0x00662550
+#endif
 #endif
 #ifdef FABLE_RETAIL_CTHINGCREATUREBASE_SAVE
     // Nested opt-in (chunk 794, row 0x008304A0 CThingAICreature::Save): Ego_r.pdb ?Save@CThingCreatureBase@@UAEXAAVCCharString@@@Z (public
