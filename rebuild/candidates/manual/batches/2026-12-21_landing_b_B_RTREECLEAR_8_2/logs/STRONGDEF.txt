@@ -1,0 +1,4 @@
+SAME	0x00A61210 new self (pickany) v 0x00A60D40 (pickany): ?clear@?$map@VCWideString@@UCEntry@CChecksumCacheFile@@U?$less@VCWideString@@@std@@V?$allocator@U?$pair@$$CBVC [comdat_cmp IDENTICAL]
+SAME	0x00A61400 new self (pickany) v 0x00A60CE0 (pickany): ?clear@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@U?$_Select1st@U?$p [comdat_cmp IDENTICAL]
+SAME	0x00A61400 new self (pickany) v 0x00A60D40 (pickany): ?clear@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@U?$_Select1st@U?$p [comdat_cmp IDENTICAL]
+SAME	0x00A61400 new self (pickany) v 0x00A61210 (pickany): ?clear@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@U?$_Select1st@U?$p [comdat_cmp IDENTICAL]

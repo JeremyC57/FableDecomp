@@ -42537,7 +42537,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Detach_009d8460@CTCCarryable@@QAEXI@Z	009d8460	009d84a0
 ?Detach_009eecc0@CTCCarryable@@QAEXI@Z	009eecc0	009eef90
 ?Detach_009ef6e0@CTCCarryable@@QAEXI@Z	009ef6e0	009efa10
-?Detach_00a60a00@CTCCarryable@@QAEXI@Z	00a60a00	00a61210
 ?Detach_00ad14e0@CTCCarryable@@QAEXI@Z	00ad14e0	00ad22c0
 ?Detach_00ad5240@CTCCarryable@@QAEXI@Z	00ad5240	00ad5e90
 ?Detach_00b95ee0@CTCCarryable@@QAEXI@Z	00b95ee0	00b964c0
@@ -46745,3 +46744,5 @@ _OffsetPointer_0071f0c0	0071f0c0	0071f0c0
 ??$sort@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@std@@YIXPAU?$pair@JVCCompositeSurfaceInfo@@@0@0V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@Z	00bef5c0	00becba0
 ??$__copy@PAVCLightInfo@CShaderRenderManager@@PAV12@H@std@@YIPAVCLightInfo@CShaderRenderManager@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	0098c2f0	0098b420
 ??0?$vector@VCLightInfo@CShaderRenderManager@@V?$allocator@VCLightInfo@CShaderRenderManager@@@std@@@std@@QAE@I@Z	0098ccc0	0098b420
+?clear@?$map@VCWideString@@UCEntry@CChecksumCacheFile@@U?$less@VCWideString@@@std@@V?$allocator@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@5@@std@@QAEXXZ	00a61210	00a61210
+?clear@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@@std@@QAEXXZ	00a61400	00a61400
