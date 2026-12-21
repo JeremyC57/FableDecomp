@@ -1,0 +1,3 @@
+address	module	name	manifest_name_now	manifest_module_now
+00cdb960	std::vector<CHeroSoulsRoundDef, std::allocator<CHeroSoulsRoundDef> >	~vector	~vector	std::vector<CUnprovenElement_00cdb960, std::allocator<CUnprovenElement_00cdb960>>
+0074d120	std::vector<CDefIndex, std::allocator<CDefIndex> >	at	at	CRetailVector_dword_0074d120

@@ -1,6 +1,6 @@
 #!/bin/bash
 # ship.sh KIT PENDING_DIR TAG "queue commit subject" [force]: kitcheck + new-local-model check, then commit_kit_wt + queue (QK_PLAN=LF).
-S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; K=$1; D=$2; T=$3; SUBJ=$4; KD=$S/codex_review/kits/$K
+S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; K=$1; D=$2; T=$3; SUBJ=$4; MODE=$5; KD=$S/codex_review/kits/$K
 case "$D" in rebuild/candidates/manual/pending/*) ;; *) echo "REFUSED: PENDING_DIR must start with rebuild/candidates/manual/pending/ (got $D)"; exit 1;; esac
 out=$(bash $S/kitcheck.sh $K 2>&1); echo "$out" | grep -v '^[<>]' | grep -vE '^[0-9a-f]+[acd][0-9,]+$' | head -12 | cut -c1-180
 bad=0
@@ -31,6 +31,6 @@ fi
 dup=$(echo "$NEWMODELS" | tr ' ' '\n' | grep -v '^$' | sort | uniq -d)
 [ -n "$dup" ] && { echo "STOP: the same class is modelled locally in two or more files: $(echo $dup) (one shared model, or a guarded opt-in)"; bad=1; }
 [ -n "$(echo $NEWMODELS)" ] && [ -z "$SHIP_LOCALMODEL_OK" ] && { echo "STOP: new row-local class models ($(echo $NEWMODELS)); check each against rebuild/include (a view of a class that has a header, e.g. XNative over CX, is not allowed) then override SHIP_LOCALMODEL_OK=1"; bad=1; }
-[ $bad = 1 ] && [ "$5" != force ] && exit 1
-[ "$5" = dry ] && exit 0
+[ $bad = 1 ] && [ "$MODE" != force ] && exit 1
+[ "$MODE" = dry ] && exit 0
 export QK_PLAN=LF; bash $S/commit_kit_wt.sh $K $D $T "$SUBJ" 2>&1 | tail -2
