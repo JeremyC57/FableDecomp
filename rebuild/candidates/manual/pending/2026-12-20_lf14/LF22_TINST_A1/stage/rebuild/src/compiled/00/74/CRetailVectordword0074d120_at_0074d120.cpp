@@ -1,0 +1,100 @@
+// public: class CDefIndex & __thiscall std::vector<class CDefIndex, class std::allocator<class CDefIndex>>::at(unsigned int)
+// Leaf: ?at@?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@QAEAAVCDefIndex@@I@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0074D120; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
+// Name (PDB, pdb): the retail caller 0x0074B2B0 (CTCCreatureGenerator::CreateCreatures) binds this address under this spelling (census) and the
+//   tracker's PDB name set spells it so.
+//   Was the stand-in spelling ?at@CRetailVector_dword_0074d120@@QAEAAKK@Z.
+// Model: the caller 0x0074B2B0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
+//   explicit instantiation of the member (FZ2 template-instance generator, LF22 kit tool; generated at 6a7ea7844d).
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_CCREATUREACTIONBASE_PRECEEDING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CCREATUREDEF_SIZE_BODY
+#define FABLE_RETAIL_GENERATOR_CREATE_PASS29
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CTHING_ISDEAD_DIRECT
+#define FABLE_RETAIL_CTHING_LEVELPERSISTENCE
+#define FABLE_RETAIL_CTHING_GETTC_DONOR_NAMES_PASS23
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_CTCCREATURENAVIGATION
+#define FABLE_RETAIL_CTCCREATURENAVIGATION_NAVIGABLE
+#define FABLE_RETAIL_CCREATUREACTION_AMBUSH_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCREATUREACTION_ONGENERATE
+#define FABLE_RETAIL_CCREATUREACTION_ONGENERATE_RTTI_DECLS
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_NOINLINE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLD_ISCREATUREGENERATIONENABLEDFORGROUP
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD    
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CCREATUREDEF_DIALOGUEVOICES
+#define FABLE_RETAIL_CCREATUREDEF_SCREENINVENTORIES
+#define FABLE_RETAIL_CCREATUREDEF_RESPAWNWAIT
+#define FABLE_RETAIL_CTHING_MOREACCESS
+#define FABLE_RETAIL_CTHINGAICREATUREINIT_DTOR
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_STLP_VECTOR_AT_INLINE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+#define FABLE_RETAIL_CTCSHAPEMANAGER
+#define FABLE_RETAIL_CTCCREATUREGENERATOR
+#define FABLE_RETAIL_CTCCREATUREGENERATOR_UNDEAD
+#define FABLE_RETAIL_CTCCREATUREGENERATOR_REGIONCREATIONCOUNT
+#include "rebuild_abi.h"
+#include "engine/CSoundPair.h"
+class CAnimationEntry;
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/C3DVector.h"
+#include "engine/CThing.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CThingAICreatureInit.h"
+#include "engine/ThingAlive.h"
+#include "engine/CArray.h"
+#include "engine/CDefIndex.h"
+#include "engine/CWorld.h"
+#include "engine/GFRandom.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CCreatureGenerationFamilyDef.h"
+#include "engine/CThingCreatureDef.h"
+#include "engine/CCreatureDef.h"
+#include "engine/CCreatureActionBase.h"
+#define FABLE_RETAIL_KRAKEN_ROAR
+#include "engine/CCombatActionBase.h"
+#undef FABLE_RETAIL_KRAKEN_ROAR
+#include "engine/CCreatureAction_UndeadIdleUnderground.h"
+#include "engine/CTCShapeManager.h"
+#include "engine/CTCGeneratedCreature.h"
+#include "engine/CTCCreatureGenerator.h"
+#include "engine/CPlayer.h"
+#include "engine/CThingPlayerCreature.h"
+#include "engine/CTCCreatureNavigation.h"
+#include "engine/CTCCreatureHive.h"
+#include "engine/CCreatureAction_Ambush.h"
+#include "rebuild_abi.h"
+#include "engine/CSoundPair.h"
+#include "engine/CCreatureAction_OnGenerate.h"
+template CDefIndex & std::vector<CDefIndex, std::allocator<CDefIndex> >::at(unsigned int);

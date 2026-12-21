@@ -1,0 +1,4 @@
+symbol	reason
+?GetDirection@CActionInputControl@@QBE?AW4EActionDirection@@XZ	respell_batch: the text census greps `CActionInputControl::GetDirection`, which also matches 1 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0040ED10
+?GetDirection@CActionInputControl@@QBEJXZ	respell_batch: the text census greps `CActionInputControl::GetDirection`, which also matches 1 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0040ED10
+?GetMapwhoPosition@CTCPhysicsBase_Methods@@QAE?AVC3DVector@@XZ	respell_batch: the text census greps `CTCPhysicsBase_Methods::GetMapwhoPosition`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x006AFCB0

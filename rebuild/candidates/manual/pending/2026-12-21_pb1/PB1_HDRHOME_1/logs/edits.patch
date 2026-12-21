@@ -1,0 +1,278 @@
+diff --git a/rebuild/src/compiled/00/40/CActionInputControl_GetDirection_0040ed10.cpp b/rebuild/src/compiled/00/40/CActionInputControl_GetDirection_0040ed10.cpp
+index 259e7327ca..c8335b2287 100644
+--- a/rebuild/src/compiled/00/40/CActionInputControl_GetDirection_0040ed10.cpp
++++ b/rebuild/src/compiled/00/40/CActionInputControl_GetDirection_0040ed10.cpp
+@@ -1,4 +1,11 @@
+ // CActionInputControl::GetDirection() -- quantise the control direction of a movement action into 4 directions
++// Leaf: ?GetDirection@CActionInputControl@@QBE?AW4EActionDirection@1@XZ
++// Name fix (PB1, kit PB1_HDRHOME_1): self respelt from ?GetDirection@CActionInputControl@@QBEJXZ (long return) to the Ego_r.pdb /
++//   FableWin.pdb spelling ?GetDirection@CActionInputControl@@QBE?AW4EActionDirection@1@XZ (nested enum) that the landed 0x00407CD0 binds;
++//   the binder 0x00557CA0 moves onto the same header in this kit. Ego_r line records put the body in defs/controls_def.hpp (lines 48-63), a
++//   header inline: the row emits engine/CActionInputControl.h's GETDIRECTION_BODY (noinline inline) as the pick-any COMDAT through the
++//   address-of helper (rule-3 inline + address-of home); the copy in the landed 0x00407CD0 object is comdat_cmp IDENTICAL. The row-local
++//   model (the 'no engine header exists' note above is stale) is gone.
+ // Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0040ED10, length 144 bytes.
+ // Globals: the shared float epsilon @ 0x0129BA3C (1e-4f) and the 0.0f constant @ 0x0122DEDC.
+@@ -8,36 +15,14 @@
+ // squares -- and only for game actions 0x3C and 0x72. Then +X -> 4, -X -> 3, +Y -> 1, -Y -> 2 (each
+ // component re-read per test: `> 0` is `test ah,41h ; jne`, `< 0` is `test ah,5 ; jp`), else 0. No engine
+ // header exists; members carry the PDB names (GameAction +0x00 .. ControlDirection +0x14).
++#define FABLE_RETAIL_CACTIONINPUTCONTROL_GETDIRECTION_BODY
++#include "engine/CActionInputControl.h"
+ 
+-extern const float DELTA_NOTIONAL_ZERO;       // 0x0129BA3C (1e-4f)
+-
+-class C2DVector { public:
+-    float X, Y;
+-};
+-
+-class CActionInputControl { public:
+-    long GameAction;                            // +0x00 EGameAction
+-    long ControllerType;                        // +0x04 EControllerType
+-    long KeyboardKey;                           // +0x08 EInputKey
+-    long XboxButton;                            // +0x0c EXboxControllerButton
+-    long MouseButton;                           // +0x10 EMouseButtonControl
+-    C2DVector ControlDirection;                 // +0x14
+-    long GetDirection() const;
+-};
+-
+-long CActionInputControl::GetDirection() const
++namespace {
++// Fidelity: scaffolding, not retail: takes the address of the shared header's inline CActionInputControl::GetDirection so this object emits it out of
++// line as a pick-any COMDAT (retail 0x0040ED10 is that out-of-line copy). Internal to this TU; never called.
++enum CActionInputControl::EActionDirection (CActionInputControl::* ReferenceGetDirection())(void) const
+ {
+-    if (ControlDirection.X * ControlDirection.X + ControlDirection.Y * ControlDirection.Y
+-            > DELTA_NOTIONAL_ZERO * DELTA_NOTIONAL_ZERO
+-        && (GameAction == 0x3C || GameAction == 0x72)) {
+-        if (ControlDirection.X > 0.0f)
+-            return 4;
+-        if (ControlDirection.X < 0.0f)
+-            return 3;
+-        if (ControlDirection.Y > 0.0f)
+-            return 1;
+-        if (ControlDirection.Y < 0.0f)
+-            return 2;
+-    }
+-    return 0;
++    return &CActionInputControl::GetDirection;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/55/CKeyRedefiner_GetSubTypeForAction_00557ca0.cpp b/rebuild/src/compiled/00/55/CKeyRedefiner_GetSubTypeForAction_00557ca0.cpp
+index df880cfa5e..684cc0519d 100644
+--- a/rebuild/src/compiled/00/55/CKeyRedefiner_GetSubTypeForAction_00557ca0.cpp
++++ b/rebuild/src/compiled/00/55/CKeyRedefiner_GetSubTypeForAction_00557ca0.cpp
+@@ -1,17 +1,16 @@
+ // CKeyRedefiner::GetSubTypeForAction(const CActionInputControl& control) -- the sub-type of an action input: a fresh counter value for kinds 0x37 / 0x38, sub-types 10..13 for the four directions of a kind-0x3c (directional) input, else 0
+ // Leaf: GetSubTypeForAction
++// Binder edit (PB1, kit PB1_HDRHOME_1): the call to 0x0040ED10 now binds ?GetDirection@CActionInputControl@@QBE?AW4EActionDirection@1@XZ
++//   through engine/CActionInputControl.h (was the made-up global-enum spelling
++//   ?GetDirection@CActionInputControl@@QBE?AW4EActionDirection@@XZ). Leaf bytes unchanged (RELOCATION_MATCH); the inner switch tests the
++//   enum values 1..4 (enumerators not modelled in the header).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00557CA0, length 120 bytes (including the four-entry jump table).
+ // Callees: CActionInputControl::GetDirection() @ 0x0040ED10 (EActionDirection 1..4). Globals 0x013B8ACC / 0x013B8AD0: the
+ // running sub-type counters handed out for kinds 0x38 / 0x37 (pre-incremented).
+ // Model: `this` is never read (the control reference replaces ecx; thiscall, `ret 4`); the control's first word is its
+ // input kind. Shape: the outer switch compiles to the `sub ; je ; dec ; je ; sub ; jne` chain, the inner dense
+ // switch to the `dec ; cmp 3 ; ja ; jmp [table]` form.
+-enum EActionDirection { DIRECTION_NONE, DIRECTION_UP, DIRECTION_DOWN, DIRECTION_LEFT, DIRECTION_RIGHT };
+-class CActionInputControl {
+-public:
+-    long GameAction;                               // +0x00 EGameAction (Ego_r.pdb)
+-    EActionDirection GetDirection() const;         // 0x0040ED10
+-};
++#include "engine/CActionInputControl.h"
+ extern long g_nextSubType38;                       // 0x013B8ACC
+ extern long g_nextSubType37;                       // 0x013B8AD0
+ class CKeyRedefiner {
+@@ -27,11 +26,11 @@ long CKeyRedefiner::GetSubTypeForAction(const CActionInputControl& control)
+     case 0x38:
+         return ++g_nextSubType38;
+     case 0x3c:
+-        switch (control.GetDirection()) {
+-        case DIRECTION_UP:    return 10;
+-        case DIRECTION_DOWN:  return 11;
+-        case DIRECTION_LEFT:  return 12;
+-        case DIRECTION_RIGHT: return 13;
++        switch (control.GetDirection()) {      // CActionInputControl::EActionDirection 1..4 (enumerators not modelled)
++        case 1: return 10;
++        case 2: return 11;
++        case 3: return 12;
++        case 4: return 13;
+         }
+         break;
+     }
+diff --git a/rebuild/src/compiled/00/66/CRegionMinimap_GetRegionMapExtents_0066c6a0.cpp b/rebuild/src/compiled/00/66/CRegionMinimap_GetRegionMapExtents_0066c6a0.cpp
+index cc39fc98fa..6de20fa1d5 100644
+--- a/rebuild/src/compiled/00/66/CRegionMinimap_GetRegionMapExtents_0066c6a0.cpp
++++ b/rebuild/src/compiled/00/66/CRegionMinimap_GetRegionMapExtents_0066c6a0.cpp
+@@ -1,29 +1,26 @@
+ // CRegionMinimap::GetRegionMapExtents(C2DVectorI& topLeft, C2DExtentsI& extents) const -- report the region map box as its top-left corner and its width/height
++// Leaf: ?GetRegionMapExtents@CRegionMinimap@@QBEXAAVC2DCoordI@@AAVC2DExtentsI@@@Z
++// Name fix (PB1, kit PB1_HDRHOME_1): self respelt from the row-local stand-in ?GetRegionMapExtents@CRegionMinimap_GetRegionMapExtents@@..
++//   to the Ego_r.pdb / FableWin.pdb spelling ?GetRegionMapExtents@CRegionMinimap@@QBEXAAVC2DCoordI@@AAVC2DExtentsI@@@Z that the landed
++//   callers 0x00829C70, 0x00829CE0 and 0x0082A020 already bind. The body is engine/CRegionMinimap.h's inline GetRegionMapExtents, emitted as
++//   the pick-any COMDAT through the address-of helper (rule-3 inline + address-of home); the copy in the landed 0x0066C7B0 object is
++//   comdat_cmp IDENTICAL. Divergence: Ego_r C13 line records put the body in mini_map_region.cpp (lines 113-116); this tree's shared header
++//   defines it inline, so the home is pick-any (identical copies).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0066C6A0, length 45 bytes (`ret 8`). No callees.
+ // Layout: engine/CRegionMinimap.h (PDB names; the leading members agree with retail): RegionMapBox (C2DBoxI) TLX +0x04,
+ // TLY +0x08, BRX +0x0c, BRY +0x10.
+ // Shape: each result is a two-long value object assigned whole -- both words are loaded before either is stored, and
+ // the box is re-read for the extents because the first store may alias it (`mov edx,[ecx+4] ; ... mov esi,[ecx+8]`).
+ // The method is attached through a derived shell because the generated header is a plain layout struct.
+-// Leaf: GetRegionMapExtents
++#define FABLE_RETAIL_C2DBOXI
++#define FABLE_RETAIL_CREGIONMINIMAP
+ #include "engine/CRegionMinimap.h"
+ 
+-struct C2DVectorI {
+-    long X, Y;
+-    C2DVectorI(long x, long y) : X(x), Y(y) {}
+-};
+-
+-class C2DExtentsI { public:
+-    long Width, Height;
+-    C2DExtentsI(long width, long height) : Width(width), Height(height) {}
+-};
+-
+-struct CRegionMinimap_GetRegionMapExtents : CRegionMinimap {
+-    void GetRegionMapExtents(C2DVectorI& topLeft, C2DExtentsI& extents) const;
+-};
+-
+-void CRegionMinimap_GetRegionMapExtents::GetRegionMapExtents(C2DVectorI& topLeft, C2DExtentsI& extents) const
++namespace {
++// Fidelity: scaffolding, not retail: takes the address of the shared header's inline CRegionMinimap::GetRegionMapExtents so this object emits it out of
++// line as a pick-any COMDAT (retail 0x0066C6A0 is that out-of-line copy). Internal to this TU; never called.
++void (CRegionMinimap::* ReferenceGetRegionMapExtents())(C2DCoordI&, C2DExtentsI&) const
+ {
+-    topLeft = C2DVectorI(RegionMapBox_TLX, RegionMapBox_TLY);
+-    extents = C2DExtentsI(RegionMapBox_BRX - RegionMapBox_TLX, RegionMapBox_BRY - RegionMapBox_TLY);
++    return &CRegionMinimap::GetRegionMapExtents;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/6a/CTCPhysicsBase_GetMapwhoPosition_006afcb0.cpp b/rebuild/src/compiled/00/6a/CTCPhysicsBase_GetMapwhoPosition_006afcb0.cpp
+index 7729182c8d..138492ee62 100644
+--- a/rebuild/src/compiled/00/6a/CTCPhysicsBase_GetMapwhoPosition_006afcb0.cpp
++++ b/rebuild/src/compiled/00/6a/CTCPhysicsBase_GetMapwhoPosition_006afcb0.cpp
+@@ -1,43 +1,29 @@
+ // CTCPhysicsBase::GetMapwhoPosition() -- the map-who (spatial index) position: Position shifted in X/Y by the virtual 2D offset (slot 28), Z unchanged
++// Leaf: ?GetMapwhoPosition@CTCPhysicsBase@@QBE?AVC3DVector@@XZ
++// Name fix (PB1, kit PB1_HDRHOME_1): self respelt from the row-local stand-in
++//   ?GetMapwhoPosition@CTCPhysicsBase_Methods@@QAE?AVC3DVector@@XZ (also defined by 0x004CB6E0, the group-1 collision; that row keeps it) to
++//   the Ego_r.pdb / FableWin.pdb spelling ?GetMapwhoPosition@CTCPhysicsBase@@QBE?AVC3DVector@@XZ that nine landed callers (0x004C8C00,
++//   0x0063EF50, 0x0063F2C0, 0x0063FD40, 0x00669040, 0x0066A1E0, 0x00724630, 0x007512E0, 0x0075A530) already bind. The body is
++//   engine/CTCPhysicsBase.h's inline GetMapwhoPosition (FABLE_RETAIL_CTCPHYSICSBASE_MAPWHOPOSITION), emitted as the pick-any COMDAT through
++//   the address-of helper (rule-3 inline + address-of home); the copy in the landed 0x006B0B30 object is comdat_cmp IDENTICAL. The vtable-
++//   shaped view and local vector models are gone. Divergence: Ego_r C13 line records put the body in tc_physics_base.cpp (lines 535-538);
++//   this tree's shared header defines it inline, so the home is pick-any (identical copies).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006AFCB0, 53 bytes (non-virtual; nine callers).
+ // Callees: CTCPhysicsBase virtual slot 28 (+0x70) = the 2D offset (C2DVector by hidden pointer; base 0x006B13D0 returns (0,0),
+ //   CTCPhysicsStandard 0x00724D30 returns OffsetVector3D.X/Y).
+ // Layout: engine/CTCPhysicsBase.h (Position +0x0c); the virtual is reached through a vtable-shaped view of `this`.
+ // Shape: the result built field by field in a NAMED local and returned through the memberwise copy (X, Y, Z order, `fxch st(2)` then three fstp).
+-// Leaf: GetMapwhoPosition
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CTCPHYSICSBASE_MAPWHOPOSITION
++#define FABLE_RETAIL_C3DVECTOR_ADD2D
+ #include "engine/CTCPhysicsBase.h"
+ 
+-class C2DVector { public:
+-    float X, Y;
+-    C2DVector() { }
+-};
+-
+-class C3DVector { public:
+-    float X, Y, Z;
+-    C3DVector() { }
+-    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) { }
+-    C3DVector(const C3DVector& v) : X(v.X), Y(v.Y), Z(v.Z) { }
+-    C3DVector OffsetBy2D(const C2DVector& o) const { C3DVector result; result.X = X + o.X; result.Y = Y + o.Y; result.Z = Z; return result; }
+-};
+-
+-struct CTCPhysicsBaseVirtuals {                    // vtable-shaped view of `this` (slot = offset / 4)
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005();
+-    virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011();
+-    virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016(); virtual void v017();
+-    virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023();
+-    virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027();
+-    virtual C2DVector GetOffset2D();   // slot 28 (+0x70)
+-};
+-
+-// The offset is applied by an inline MEMBER helper of the position taking the call result by reference: the fields are
+-// read through the returned pointer (eax), not from the frame temporary, and the offset operand is loaded first.
+-
+-struct CTCPhysicsBase_Methods : CTCPhysicsBase {
+-    C3DVector GetMapwhoPosition();
+-};
+-
+-C3DVector CTCPhysicsBase_Methods::GetMapwhoPosition()
++namespace {
++// Fidelity: scaffolding, not retail: takes the address of the shared header's inline CTCPhysicsBase::GetMapwhoPosition so this object emits it out of
++// line as a pick-any COMDAT (retail 0x006AFCB0 is that out-of-line copy). Internal to this TU; never called.
++C3DVector (CTCPhysicsBase::* ReferenceGetMapwhoPosition())() const
+ {
+-    CTCPhysicsBaseVirtuals* self = reinterpret_cast<CTCPhysicsBaseVirtuals*>(this);
+-    return reinterpret_cast<const C3DVector*>(&Position_X)->OffsetBy2D(self->GetOffset2D());
++    return &CTCPhysicsBase::GetMapwhoPosition;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/74/CTCPerceiveThing_SetAsDirectlyAwareOfPerceivedThing_007449b0.cpp b/rebuild/src/compiled/00/74/CTCPerceiveThing_SetAsDirectlyAwareOfPerceivedThing_007449b0.cpp
+index fa40a18ae4..8ce825bde3 100644
+--- a/rebuild/src/compiled/00/74/CTCPerceiveThing_SetAsDirectlyAwareOfPerceivedThing_007449b0.cpp
++++ b/rebuild/src/compiled/00/74/CTCPerceiveThing_SetAsDirectlyAwareOfPerceivedThing_007449b0.cpp
+@@ -1,4 +1,13 @@
+ // CTCPerceiveThing::SetAsDirectlyAwareOfPerceivedThing()
++// Leaf: ?SetAsDirectlyAwareOfPerceivedThing@CTCPerceiveThing@@QAEXXZ
++// Name fix (PB1, kit PB1_HDRHOME_1): self respelt from the row-local stand-in
++//   ?SetAsDirectlyAwareOfPerceivedThing@CTCPerceiveThing_Methods@@QAEXXZ to the Ego_r.pdb / FableWin.pdb spelling
++//   ?SetAsDirectlyAwareOfPerceivedThing@CTCPerceiveThing@@QAEXXZ that five landed callers (0x00832840, 0x00849320, 0x0089D0E0, 0x0097A630,
++//   0x0097CCD0) already bind; 0x00744D00 still binds a made-up ?..@CTCPerceiveAlert@@ spelling (unchanged, unresolved at HEAD). The body is
++//   engine/CTCPerceiveThing.h's inline SetAsDirectlyAwareOfPerceivedThing (FABLE_RETAIL_CTCPERCEIVETHING_SMELL), emitted as the pick-any
++//   COMDAT through the address-of helper (rule-3 inline + address-of home); the copy in the landed 0x00744B50 object is comdat_cmp
++//   IDENTICAL. Divergence: Ego_r C13 line records put the body in tc_perceive_thing.cpp (lines 160-167); this tree's shared header defines
++//   it inline, so the home is pick-any (identical copies).
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007449B0, oracle length 36 bytes.
+ // Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
+@@ -8,25 +17,16 @@
+ // engine/CTCPerceiveThing.h (PDB): +0x0C CIntelligentPointer<CThing const> PerceivedThing, +0x1C
+ // FramesSinceDirectlyPerceivedThing, +0x30 DirectAwareness. If the perceived thing still exists,
+ // flag direct awareness, reset the staleness counter and tail-call the reaction at 0x00744730.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCPERCEIVETHING_SMELL
+ #include "engine/CTCPerceiveThing.h"
+ 
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CThing;
+-// CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (ecx = the CIntelligentPointer object).
+-
+-struct CTCPerceiveThing_Methods : CTCPerceiveThing {
+-    void OnDirectlyAwareOfPerceivedThing();     // 0x00744730
+-    void SetAsDirectlyAwareOfPerceivedThing();
+-};
+-
+-void CTCPerceiveThing_Methods::SetAsDirectlyAwareOfPerceivedThing()
++namespace {
++// Fidelity: scaffolding, not retail: takes the address of the shared header's inline CTCPerceiveThing::SetAsDirectlyAwareOfPerceivedThing so this object emits it out of
++// line as a pick-any COMDAT (retail 0x007449B0 is that out-of-line copy). Internal to this TU; never called.
++void (CTCPerceiveThing::* ReferenceSetAsDirectlyAwareOfPerceivedThing())()
+ {
+-    if (((CThing*)(((CBaseIntelligentPointer*)(&this->PerceivedThing[0]))->GetPItem()))) {
+-        this->DirectAwareness = true;
+-        this->FramesSinceDirectlyPerceivedThing = 0;
+-        OnDirectlyAwareOfPerceivedThing();
+-    }
++    return &CTCPerceiveThing::SetAsDirectlyAwareOfPerceivedThing;
++}
+ }
+\ No newline at end of file

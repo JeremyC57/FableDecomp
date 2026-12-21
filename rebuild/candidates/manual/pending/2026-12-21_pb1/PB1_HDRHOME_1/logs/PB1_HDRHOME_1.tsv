@@ -1,0 +1,5 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0040ed10	PB1	respell	X_self	self_other	?GetDirection@CActionInputControl@@QBE?AW4EActionDirection@1@XZ	0040ed10,00557ca0	
+0066c6a0	PB1	respell	X_self	self_other	?GetRegionMapExtents@CRegionMinimap@@QBEXAAVC2DCoordI@@AAVC2DExtentsI@@@Z	0066c6a0	
+006afcb0	PB1	respell	X_self	self_other	?GetMapwhoPosition@CTCPhysicsBase@@QBE?AVC3DVector@@XZ	006afcb0	
+007449b0	PB1	respell	X_self	self_other	?SetAsDirectlyAwareOfPerceivedThing@CTCPerceiveThing@@QAEXXZ	007449b0	

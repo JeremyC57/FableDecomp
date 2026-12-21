@@ -1,0 +1,5 @@
+address	head_leaf	new_leaf	map_old	map_new
+0040ed10	?GetDirection@CActionInputControl@@QBEJXZ	?GetDirection@CActionInputControl@@QBE?AW4EActionDirection@1@XZ
+0066c6a0	?GetRegionMapExtents@CRegionMinimap_GetRegionMapExtents@@QBEXAAUC2DVectorI@@AAVC2DExtentsI@@@Z	?GetRegionMapExtents@CRegionMinimap@@QBEXAAVC2DCoordI@@AAVC2DExtentsI@@@Z
+006afcb0	?GetMapwhoPosition@CTCPhysicsBase_Methods@@QAE?AVC3DVector@@XZ	?GetMapwhoPosition@CTCPhysicsBase@@QBE?AVC3DVector@@XZ
+007449b0	?SetAsDirectlyAwareOfPerceivedThing@CTCPerceiveThing_Methods@@QAEXXZ	?SetAsDirectlyAwareOfPerceivedThing@CTCPerceiveThing@@QAEXXZ	?OnDirectlyAwareOfPerceivedThing@CTCPerceiveThing_Methods@@QAEXXZ	?SetLastAwareInfo@CTCPerceiveThing@@AAEXXZ
