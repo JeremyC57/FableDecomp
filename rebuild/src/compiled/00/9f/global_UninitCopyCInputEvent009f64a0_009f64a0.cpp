@@ -1,27 +1,16 @@
-// _Uninit_copy<CInputEvent*> -- placement-copy [first, last) to dest (52-byte elements, copy ctor @ 0x009E4850)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009F64A0, oracle length 46 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebx ; push esi ; mov ebx,edx ; mov esi,ecx ; cmp esi,ebx ; push edi ; mov edi,[esp+10h] ; je E ; L: test edi,edi ; je S ; push esi ; mov ecx,edi ; call CInputEvent::CInputEvent(const CInputEvent&) ; S: add esi,52 ; add edi,52 ; cmp esi,ebx ; jne L ; E: mov eax,edi ; pop edi ; pop esi ; pop ebx ; ret 8
-// Retail std::vector helper (Dinkumware `_Uninit_copy`, __fastcall: first in ecx, last in edx,
-// dest on the stack): copy-constructs every element in place with placement new (hence the null
-// test on the destination) through the out-of-line copy constructor @ 0x009E4850 and returns
-// the advanced destination. `ret 8` pops dest and the unused allocator argument. The element
-// type is named from the copy constructor's label when unique. One of 21 bodies.
-#include <new>
-
-class CInputEvent { public:
-    unsigned char _body[0x34];
-    CInputEvent(const CInputEvent& other);           // 0x009E4850
-};
-
-struct CRetailAllocator { };
-
-CInputEvent* __fastcall UninitCopy_CInputEvent_009f64a0(CInputEvent* first, CInputEvent* last, CInputEvent* dest, CRetailAllocator allocator)
-{
-    CInputEvent* d = dest;                      // named local: retail loads dest before the loop test (GOTCHAS)
-    for (; first != last; ++first, ++d)   // increment order = retail `add esi ; add edi` under /O1-style "s"
-        new (d) CInputEvent(*first);
-    return d;
-}
+// std::__uninitialized_copy<CInputEvent*, CInputEvent*>(first, last, result, const __false_type&) -- STLport 4.6 _uninitialized.h: placement copy-construct [first, last) of 52-byte input events into raw storage at result (out-of-line copy constructor), return the end.
+// Leaf: ??$__uninitialized_copy@PAVCInputEvent@@PAV1@@std@@YIPAVCInputEvent@@PAV1@00ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009F64A0, 46 bytes, __fastcall (first ecx, last edx), ret 8. RELOCATION_MATCH; out of line through the header's existing
+//   FABLE_STLP_OUTOFLINE_UNINIT_COPY opt-in (no per-row flag). Opt-ins as the sibling landed row 0x009F65B0 (the const-first instance of the same TU).
+// Identity: spelt as its caller vector<CInputEvent>::_M_insert_overflow 0x009F6AC0 binds it (reloc_bindings); 3 / 3 shared COMDATs comdat_cmp IDENTICAL to
+//   0x009F6AC0. Element engine/CInputEvent.h (FABLE_RETAIL_CINPUTEVENT_COPY: the out-of-line copy constructor 0x009E4850). Self respell onto the shared headers.
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
+#define FABLE_RETAIL_STLP_VECTOR_CLEAR_DECL
+#define FABLE_RETAIL_STLP_COPY_PTRS_FALSE_NOINLINE
+#define FABLE_RETAIL_STLP_DESTROY_RANGE_NOINLINE
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_RETAIL_CINPUTEVENT_COPY
+#include "stlport/fable_containers.h"
+#include "engine/CInputEvent.h"
+template CInputEvent * __fastcall std::__uninitialized_copy<CInputEvent *, CInputEvent *>(CInputEvent *, CInputEvent *, CInputEvent *, std::__false_type const &);

@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	009f64a0	split_unknown	->	agree_descriptive	1	??$__uninitialized_copy@PAVCInputEvent@@PAV1@@std@@YIPAVCInputEvent@@PAV1@00ABU__false_type@0@@Z
+MOVE	00a48670	split_unknown	->	agree_descriptive	1	??$__uninitialized_copy@PAVCLipSyncPhoneme@@PAV1@@std@@YIPAVCLipSyncPhoneme@@PAV1@00ABU__false_type@0@@Z
+MOVE	00afe530	split_unknown	->	agree_descriptive	1	??$__copy_backward@PAV?$CArray@J@@PAV1@H@std@@YIPAV?$CArray@J@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

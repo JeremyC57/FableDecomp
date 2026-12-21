@@ -1,24 +1,10 @@
-// SGI __copy_backward<CElement12_00454886*> (12-byte elements, out-of-line operator= @ 0x00454886) -- counted backward copy, returns the moved-back result
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AFE530, oracle length 66 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,edx ; sub edx,ecx ; (divide by 12) ; test eax,eax ; jle Z ; push ebx ; push edi ; mov edi,[result] ; mov ebx,eax ; L: sub esi,0xc ; sub edi,0xc ; push esi ; mov ecx,edi ; call operator= ; dec ebx ; jne L ; mov eax,edi ; pop edi ; pop ebx ; pop esi ; ret 0Ch ; Z: mov eax,[result] ; pop esi ; ret 0Ch
-// SGI-STL `__copy_backward(first, last, result, random_access_iterator_tag, Distance*)` for
-// 12-byte elements: `for (n = last - first; n > 0; --n) *--result = *--last;` and the moved-back
-// result is returned. /Gr TU (__fastcall: first in ecx, last in edx, result + two tags on the
-// stack, `ret 0Ch`). Each element is assigned through the out-of-line operator= @ 0x00454886. The manifest
-// label (`_Move_backward` / `_Copy_backward`) is propagated from Dinkumware. One of 9 bodies.
-struct CElement12_00454886 {
-    unsigned char _body[0xc];
-    CElement12_00454886& operator=(const CElement12_00454886& other);   // 0x00454886
-};
-
-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
-
-CElement12_00454886* __fastcall CopyBackward_CElement12_00454886_00afe530(CElement12_00454886* first, CElement12_00454886* last, CElement12_00454886* result, SRandomAccessIteratorTag category, long* distance)
-{
-    for (long n = last - first; n > 0; --n)
-        *--result = *--last;
-    return result;
-}
+// std::__copy_backward<CArray<long>*, CArray<long>*, int>(.., const random_access_iterator_tag&, int*) -- STLport 4.6 _algobase.h counted random-access copy_backward over 12-byte CArray<long> elements (assignment through the out-of-line vector<long>::operator=), return result.
+// Leaf: ??$__copy_backward@PAV?$CArray@J@@PAV1@H@std@@YIPAV?$CArray@J@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AFE530, 66 bytes, __fastcall (first ecx, last edx), ret 0Ch. RELOCATION_MATCH; __fastcall through the header's existing FABLE_RETAIL_STLP_PASS22_COPY_BACKWARD_FASTCALL opt-in (no per-row flag).
+// Identity: spelt as its caller 0x00AFE7C0 binds it (reloc_bindings); 2 / 2 shared COMDATs comdat_cmp IDENTICAL to 0x00AFE7C0. Form of the landed sibling __copy<CArray<long>*> 0x00AF72D0 (engine/CArray.h, FABLE_RETAIL_STLP_VECTOR_ASSIGN).
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_PASS22_COPY_BACKWARD_FASTCALL
+#include "rebuild_abi.h"
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#include "engine/CArray.h"
+template CArray<long> * FABLE_FASTCALL std::__copy_backward<CArray<long> *, CArray<long> *, int>(CArray<long> *, CArray<long> *, CArray<long> *, std::random_access_iterator_tag const &, int *);

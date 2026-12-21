@@ -1,0 +1,7 @@
+addr       parity           behav  name
+009f64a0   RELOCATION_MATCH PASS   __uninitialized_copy
+00a48670   RELOCATION_MATCH PASS   __uninitialized_copy
+
+WINS: 2
+  009f64a0 RELOCATION_MATCH _global::??$__uninitialized_copy@PAVCInputEvent@@PAV1@@std@@YIPAVCInputEvent@@PAV1@00ABU__false_type@0@@Z
+  00a48670 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCLipSyncPhoneme@@PAV1@@std@@YIPAVCLipSyncPhoneme@@PAV1@00ABU__false_type@0@@Z

@@ -1,0 +1,6 @@
+SAME	0x009F64A0 new self (pickany) v 0x009F57A0 (pickany): ??$__uninitialized_copy@PAVCInputEvent@@PAV1@@std@@YIPAVCInputEvent@@PAV1@00ABU__false_type@0@@Z [comdat_cmp IDENTICAL]
+SAME	0x009F64A0 new self (pickany) v 0x009F6AC0 (pickany): ??$__uninitialized_copy@PAVCInputEvent@@PAV1@@std@@YIPAVCInputEvent@@PAV1@00ABU__false_type@0@@Z [comdat_cmp IDENTICAL]
+SAME	0x00A48670 new self (pickany) v 0x00A495F0 (pickany): ??$__uninitialized_copy@PAVCLipSyncPhoneme@@PAV1@@std@@YIPAVCLipSyncPhoneme@@PAV1@00ABU__false_type@0@@Z [comdat_cmp IDENTICAL]
+SAME	0x00A48670 new self (pickany) v 0x00A4A710 (pickany): ??$__uninitialized_copy@PAVCLipSyncPhoneme@@PAV1@@std@@YIPAVCLipSyncPhoneme@@PAV1@00ABU__false_type@0@@Z [comdat_cmp IDENTICAL]
+SAME	0x00AFE530 new self (pickany) v 0x00AFE7C0 (pickany): ??$__copy_backward@PAV?$CArray@J@@PAV1@H@std@@YIPAV?$CArray@J@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z [comdat_cmp IDENTICAL]
+SAME	0x00AFE530 new self (pickany) v 0x00F3E6B0 (pickany): ??$__copy_backward@PAV?$CArray@J@@PAV1@H@std@@YIPAV?$CArray@J@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z [comdat_cmp IDENTICAL]

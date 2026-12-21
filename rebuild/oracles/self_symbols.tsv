@@ -18000,7 +18000,7 @@ address	symbol	status	leaf_given
 009f5c80	??1CInputManager@@UAE@XZ	RELOCATION_MATCH	??1CInputManager
 009f5d70	?LoadAllEventPackages@CInputManager@@IAEXABVCVersion@@AAVCAFile@@@Z	RELOCATION_MATCH	?LoadAllEventPackages@CInputManager@@IAEXABVCVersion@@AAVCAFile@@@Z
 009f5e10	?StreamInputsFromFile@CInputManager@@QAEXABVCVersion@@ABVCWideString@@@Z	RELOCATION_MATCH	StreamInputsFromFile
-009f64a0	?UninitCopy_CInputEvent_009f64a0@@YIPAVCInputEvent@@PAV1@00UCRetailAllocator@@@Z	RELOCATION_MATCH	UninitCopy_CInputEvent_009f64a0
+009f64a0	??$__uninitialized_copy@PAVCInputEvent@@PAV1@@std@@YIPAVCInputEvent@@PAV1@00ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_copy@PAVCInputEvent@@PAV1@@std@@YIPAVCInputEvent@@PAV1@00ABU__false_type@0@@Z
 009f66a0	??0?$vector@VCInputEvent@@@std@@QAE@ABV01@@Z	RELOCATION_MATCH	??0?$vector@
 009f67e0	?erase@?$vector@VCInputEvent@@@std@@QAEPAVCInputEvent@@PAV3@0@Z	RELOCATION_MATCH	?erase@?$vector@
 009f6c00	?UninitCopy_Record48_009f6c00@@YIPAUSRecord48@@PBU1@0PAU1@ABU__false_type@@@Z	RELOCATION_MATCH	UninitCopy_Record48_009f6c00
@@ -18910,7 +18910,7 @@ address	symbol	status	leaf_given
 00a47ef0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	RELOCATION_MATCH	SortTreeRecursively
 00a47f30	?StdList_DefaultCtor_a47f30@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	StdList_DefaultCtor_a47f30
 00a48650	?Cons_val@@YIXPAUPair@@0@Z	RELOCATION_MATCH	??0?$pair@
-00a48670	??$__uninitialized_copy@PBVCLipSyncPhoneme@@PAV1@@std@@YIPAVCLipSyncPhoneme@@PBV1@0PAV1@ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_copy@
+00a48670	??$__uninitialized_copy@PAVCLipSyncPhoneme@@PAV1@@std@@YIPAVCLipSyncPhoneme@@PAV1@00ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_copy@PAVCLipSyncPhoneme@@PAV1@@std@@YIPAVCLipSyncPhoneme@@PAV1@00ABU__false_type@0@@Z
 00a486b0	??$__uninitialized_fill_n@PAVCLipSyncPhoneme@@IV1@@std@@YIPAVCLipSyncPhoneme@@PAV1@IABV1@ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_fill_n@
 00a48870	??$__copy@PAVCLipSyncPhoneme@@PAV1@H@std@@YIPAVCLipSyncPhoneme@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	RELOCATION_MATCH	??$__copy@
 00a488c0	??$__uninitialized_copy@PBVCLipSyncPhoneme@@PAV1@@std@@YIPAVCLipSyncPhoneme@@PBV1@0PAV1@ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_copy@
@@ -20501,7 +20501,7 @@ address	symbol	status	leaf_given
 00afe440	?GetClassTypeName@CPSCRenderSprite@NParticleEngine@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CPSCRenderSprite@NParticleEngine@@UBE?AVCCharString@@XZ
 00afe480	?GetName_SpriteRenderer@global_Methods@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	GetName_SpriteRenderer
 00afe4b0	??$__uninitialized_fill_n@PAV?$CArray@J@@IV1@@std@@YIPAV?$CArray@J@@PAV1@IABV1@ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_fill_n@PAV?$CArray@J@@
-00afe530	?CopyBackward_CElement12_00454886_00afe530@@YIPAUCElement12_00454886@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	RELOCATION_MATCH	CopyBackward_CElement12_00454886_00afe530
+00afe530	??$__copy_backward@PAV?$CArray@J@@PAV1@H@std@@YIPAV?$CArray@J@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	RELOCATION_MATCH	??$__copy_backward@PAV?$CArray@J@@PAV1@H@std@@YIPAV?$CArray@J@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
 00afe580	?DatabaseClone@CPSCRenderSprite@NParticleEngine@@UBEPAVCPSCBase@2@XZ	RELOCATION_MATCH	?DatabaseClone@CPSCRenderSprite@NParticleEngine@@
 00afe5a0	?CPSCRenderSprite_scalar_deleting_destructor@@YIPAXPAUCPSCRenderSprite@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00afe5c0	??$__uninitialized_copy@PAV?$CArray@J@@PAV1@@std@@YIPAV?$CArray@J@@PAV1@00ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_copy@PAV?$CArray@J@@
