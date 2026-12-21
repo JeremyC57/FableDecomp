@@ -1,0 +1,7 @@
+??$_Construct@VCEngineLocalDetailLayerDef@@V1@@std@@YAXPAVCEngineLocalDetailLayerDef@@ABV1@@Z
+??$__uninitialized_copy@VCEngineLocalDetailLayerDef@@@std@@YAPAVCEngineLocalDetailLayerDef@@PAV1@00ABU__false_type@0@@Z
+??$__uninitialized_fill_n@VCEngineLocalDetailLayerDef@@@std@@YAPAVCEngineLocalDetailLayerDef@@PAV1@IABV1@ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+?_M_set@?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@QAEXPAVCEngineLocalDetailLayerDef@@00@Z
+?allocate@?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@SAPAVCEngineLocalDetailLayerDef@@I@Z
+?size@?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@QBEIXZ

@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00479bb2   WARN SHARED_HEADER_AVAILABLE CEngineLocalDetailLayerDef (engine/CEngineLocalDetailLayerDef.h)
+00479bb2   WARN RELOC_NAME: ?_M_clear@?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@IAEXXZ -> 004773ce labelled '_global::StdList_Dtor_004773ce'
+00479bb2   WARN STANDIN_LEAF ?_M_insert_overflow@?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@IAEXPAVCEngineLocalDetailLayerDef@@ABV3@ABU__false_type@2@I_N@Z (catalog _global::CEngineLocalDetailLayerDef_vector_Reallocate; names another function)
+00479bb2   RELOCATION_MATCH PASS   CEngineLocalDetailLayerDef_vector_Reallocate
+004ee137   WARN SHARED_HEADER_AVAILABLE CMultiStaticMeshEntryDef (engine/CMultiStaticMeshEntryDef.h)
+004ee137   WARN RELOC_NAME: ?_M_clear@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@IAEXXZ -> 004eb80e labelled '_global::StdList_Dtor_004eb80e'
+004ee137   WARN STANDIN_LEAF ?_M_insert_overflow@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@IAEXPAVCMultiStaticMeshEntryDef@@ABV3@ABU__false_type@2@I_N@Z (catalog _global::Vector_ReallocateAndCopy; names another function)
+004ee137   RELOCATION_MATCH PASS   Vector_ReallocateAndCopy
+
+WINS: 2
+  00479bb2 RELOCATION_MATCH std::vector<CEngineLocalDetailLayerDef>::?_M_insert_overflow@?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@IAEXPAVCEngineLocalDetailLayerDef@@ABV3@ABU__false_type@2@I_N@Z
+  004ee137 RELOCATION_MATCH std::vector<CMultiStaticMeshEntryDef>::?_M_insert_overflow@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@IAEXPAVCMultiStaticMeshEntryDef@@ABV3@ABU__false_type@2@I_N@Z

@@ -1,0 +1,7 @@
+??$_Construct@VCMultiStaticMeshEntryDef@@V1@@std@@YAXPAVCMultiStaticMeshEntryDef@@ABV1@@Z
+??$__uninitialized_copy@VCMultiStaticMeshEntryDef@@@std@@YAPAVCMultiStaticMeshEntryDef@@PAV1@00ABU__false_type@0@@Z
+??$__uninitialized_fill_n@VCMultiStaticMeshEntryDef@@@std@@YAPAVCMultiStaticMeshEntryDef@@PAV1@IABV1@ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+?_M_set@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAEXPAVCMultiStaticMeshEntryDef@@00@Z
+?allocate@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@SAPAVCMultiStaticMeshEntryDef@@I@Z
+?size@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QBEIXZ

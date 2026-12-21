@@ -14001,7 +14001,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 @CActiveFile_Helper_00453607@4	00453607	004543af
 ?Consume_00454404@@YIXPAX0PAD@Z	00454404	00461f3b
 ?AutoTinyFinishRead_00450b1b@@YIXPAX0PAD@Z	00450b1b	00473023
-?AutoTinyFinishRead_00450a90@@YIXPAX0PAD@Z	00450a90	004773ce
 ?AutoTinyFinishRead_00450ab2@@YIXPAX0PAD@Z	00450ab2	00478469
 ?AutoTinyFinishRead_00450ace@@YIXPAX0PAD@Z	00450ace	004786ac
 ?AutoTinyFinishRead_00440ba0@@YIXPAX0PAD@Z	00440ba0	004940e3
@@ -43437,9 +43436,7 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?_Insert_n_006568f2@CArrayPair@@QAEXPAUPair@@IABU2@@Z	006568f2	00656f6d
 ?_Insert_n_00656a40@CArrayPair@@QAEXPAUPair@@IABU2@@Z	00656a40	00656fab
 ?_M_clear@?$vector@VCDialogueLayerDef@NSpeechGainManager@@@std@@QAEXXZ	0046638b	00472d79
-?_M_clear@?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@QAEXXZ	004773ce	00479bb2
 ?_M_clear@?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@QAEXXZ	0046f68c	00476cbb
-?_M_clear@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAEXXZ	004eb80e	004ee137
 ?_M_clone_node@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@PAU32@@Z	0042be11	0042cb90
 ?_M_clone_node@?$_Rb_tree@_KU?$pair@$$CB_KUCThingPosAndOrientation@@@std@@U?$less@_K@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CB_KUCThingPosAndOrientation@@@std@@@2@PAU32@@Z	00825a80	008260c0
 ?_M_copy@?$_Rb_tree@JU?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@U?$_Select1st@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@@std@@AAEPAU?$_Rb_tree_node@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@PAU32@0@Z	00b97980	00b97980

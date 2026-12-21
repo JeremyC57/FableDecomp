@@ -1,5 +1,5 @@
 // std::vector<CMultiStaticMeshEntryDef>::_M_insert_overflow(CMultiStaticMeshEntryDef* position, const CMultiStaticMeshEntryDef& x, const __false_type&, unsigned int fillLength, bool atEnd) -- STLport growth path: allocate old+max(old,n), copy-construct the head, n copies of x and the tail unless inserting at the end, clear the old block, adopt the new one
-// Leaf: ?_M_insert_overflow@?$vector@VCMultiStaticMeshEntryDef@@
+// Leaf: ?_M_insert_overflow@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@IAEXPAVCMultiStaticMeshEntryDef@@ABV3@ABU__false_type@2@I_N@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004EE137, 226 bytes, thiscall `ret 14h`; size TU with a frame pointer.
 // Identity (proven): every placement copy calls 0x004EB864, bound ??0CMultiStaticMeshEntryDef@@QAE@ABV0@@Z (the CMultiStaticMeshEntryDef copy constructor, 0x38-byte
 //   stride); the old block goes through _M_clear 0x004EB80E; its only caller is the vector's _M_fill_insert 0x004EDFDC (resize -).
@@ -45,9 +45,10 @@ public:
     T* _M_end_of_storage;           // +0x08
     unsigned int size() const { return _M_finish - _M_start; }
     static FABLE_FORCEINLINE T* allocate(unsigned int n) { return n != 0 ? (T*)malloc(n * sizeof(T)) : 0; }
-    void _M_clear();                                    // 0x004EB80E
+    // _M_clear is protected in STLport 4.6 (stlport/fable_containers.h): declared under protected below (LF21_MCLEAR_1 binder respell).
     FABLE_FORCEINLINE void _M_set(T* s, T* f, T* e) { _M_start = s; _M_finish = f; _M_end_of_storage = e; }
 protected:
+    void _M_clear();                                    // 0x004EB80E
     void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fillLength, bool atEnd);
 };
 template <class T, class A> void vector<T, A>::_M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fillLength, bool atEnd)

@@ -1,0 +1,3 @@
+?AutoTinyFinishRead_00450a90@@YIXPAX0PAD@Z	00450a90
+?_M_clear@?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@QAEXXZ	004773ce
+?_M_clear@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAEXXZ	004eb80e

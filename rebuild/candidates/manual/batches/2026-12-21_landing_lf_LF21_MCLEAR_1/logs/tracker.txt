@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	004773ce	split_unknown	->	agree_std	1	?_M_clear@?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@IAEXXZ
+MOVE	004eb80e	split_unknown	->	agree_std	1	?_M_clear@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@IAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

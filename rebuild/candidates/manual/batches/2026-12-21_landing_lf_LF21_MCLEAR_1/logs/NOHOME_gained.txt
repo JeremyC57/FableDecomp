@@ -1,0 +1,8 @@
+004773ce	??$_Destroy@PAVCEngineLocalDetailLayerDef@@@std@@YAXPAVCEngineLocalDetailLayerDef@@0@Z	listed: unbooked, unreached
+004773ce	??$__destroy@PAVCEngineLocalDetailLayerDef@@V1@@std@@YAXPAVCEngineLocalDetailLayerDef@@00@Z	listed: unbooked, unreached
+004773ce	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached
+004773ce	?deallocate@?$allocator@VCEngineLocalDetailLayerDef@@@std@@QAEXPAVCEngineLocalDetailLayerDef@@I@Z	listed: unbooked, unreached
+004eb80e	??$_Destroy@PAVCMultiStaticMeshEntryDef@@@std@@YAXPAVCMultiStaticMeshEntryDef@@0@Z	listed: unbooked, unreached
+004eb80e	??$__destroy@PAVCMultiStaticMeshEntryDef@@V1@@std@@YAXPAVCMultiStaticMeshEntryDef@@00@Z	listed: unbooked, unreached
+004eb80e	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached
+004eb80e	?deallocate@?$allocator@VCMultiStaticMeshEntryDef@@@std@@QAEXPAVCMultiStaticMeshEntryDef@@I@Z	listed: unbooked, unreached
