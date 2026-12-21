@@ -1,0 +1,5 @@
+address	leaf
+0044be80	?_M_insert_overflow@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@IAEXPAPAVCPlayer@@ABQAV3@ABU__true_type@2@I_N@Z
+00514f40	?_M_insert_overflow@?$vector@PBVCTCCreatureGenerator@@V?$allocator@PBVCTCCreatureGenerator@@@std@@@std@@IAEXPAPBVCTCCreatureGenerator@@ABQBV3@ABU__true_type@2@I_N@Z
+006422b0	?_M_insert_overflow@?$vector@PAVCPrimitive@NGraphicAppearance@@V?$allocator@PAVCPrimitive@NGraphicAppearance@@@std@@@std@@IAEXPAPAVCPrimitive@NGraphicAppearance@@ABQAV34@ABU__true_type@2@I_N@Z
+00765130	?_M_insert_overflow@?$vector@PAVC3DVector@@V?$allocator@PAVC3DVector@@@std@@@std@@IAEXPAPAVC3DVector@@ABQAV3@ABU__true_type@2@I_N@Z
