@@ -1,0 +1,6 @@
+??$?8VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@0@Z
+??$?8VCThingAICreature@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@0@Z
+??$?8VCThingBuilding@@@@YI_NABV?$CIntelligentPointer@VCThingBuilding@@@@0@Z
+??$?8VCThingMarker@@@@YI_NABV?$CIntelligentPointer@VCThingMarker@@@@0@Z
+??$?8VCThingObject@@@@YI_NABV?$CIntelligentPointer@VCThingObject@@@@0@Z
+??$?8VCThingTrackNode@@@@YI_NABV?$CIntelligentPointer@VCThingTrackNode@@@@0@Z

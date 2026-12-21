@@ -1,0 +1,13 @@
+addr       parity           behav  name
+0065d655   RELOCATION_MATCH PASS   operator==<CThingBuilding>
+0065d691   RELOCATION_MATCH PASS   operator==<CThingBuilding>
+0065d6b6   RELOCATION_MATCH PASS   operator==<CThingBuilding>
+0065d6db   RELOCATION_MATCH PASS   operator==<CThingBuilding>
+0065d700   RELOCATION_MATCH PASS   operator==<CThingBuilding>
+
+WINS: 5
+  0065d655 RELOCATION_MATCH _global::??$?8VCThingBuilding@@@@YI_NABV?$CIntelligentPointer@VCThingBuilding@@@@0@Z
+  0065d691 RELOCATION_MATCH _global::??$?8VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@0@Z
+  0065d6b6 RELOCATION_MATCH _global::??$?8VCThingObject@@@@YI_NABV?$CIntelligentPointer@VCThingObject@@@@0@Z
+  0065d6db RELOCATION_MATCH _global::??$?8VCThingTrackNode@@@@YI_NABV?$CIntelligentPointer@VCThingTrackNode@@@@0@Z
+  0065d700 RELOCATION_MATCH _global::??$?8VCThingMarker@@@@YI_NABV?$CIntelligentPointer@VCThingMarker@@@@0@Z

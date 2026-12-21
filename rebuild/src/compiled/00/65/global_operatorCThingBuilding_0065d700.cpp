@@ -1,16 +1,16 @@
-class CThingBuilding;
-
-struct CIntelligentPointer {
-    CThingBuilding* p;
-};
-
-// callee at 0xa01b50: CIntelligentPointer<CThingBuilding>::Get / dereference
-class CBaseObject;
-class CBaseIntelligentPointer { public:
-    CBaseObject* GetPItem() const;   // 0x00A01B50 (Ego_r.pdb ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ)
-};
-
-bool __fastcall thingbuilding_ip_equal(CIntelligentPointer* a, CIntelligentPointer* b)
-{
-    return ((CBaseIntelligentPointer*)a)->GetPItem() == ((CBaseIntelligentPointer*)b)->GetPItem();
-}
+// operator==(const CIntelligentPointer<CThingMarker>& first, const CIntelligentPointer<CThingMarker>& second) -- the two pointers' items are equal
+// Leaf: ??$?8VCThingMarker@@@@YI_NABV?$CIntelligentPointer@VCThingMarker@@@@0@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0065D700, 30 bytes, __fastcall (ecx = first, edx = second): CBaseIntelligentPointer::GetPItem 0x00A01B50 on
+//   each, then `sub ; neg ; sbb ; inc` to a bool.
+// Identity (LF21; was the stand-in free function ?thingbuilding_ip_equal@@YI_NPAUCIntelligentPointer@@0@Z, shared by nine rows): Ego_r.pdb + FableWin.pdb ??$?8VCThingMarker@@@@YI_NABV?$CIntelligentPointer@VCThingMarker@@@@0@Z.
+//   Ten byte-identical bodies (0x0065D655 .. 0x007C2880) differ only in their element type, so each address takes its name from its caller:
+//   the landed list<CIntelligentPointer<CThingMarker> >::remove 0x0065E09E (call 0x0065E0B9) binds this exact spelling here (curbind,
+//   current sha). Symbol map: OPEN.
+// Shape: engine/CIntelligentPointer.h's CIntelligentPointer<T> == CIntelligentPointer<T> (the FableWin02179d3e body, under its existing opt-in
+//   FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST; this unit uses only that operator), explicitly instantiated.
+#include "rebuild_abi.h"
+class CThingMarker;
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
+#include "engine/CIntelligentPointer.h"
+template bool FABLE_FASTCALL operator==(const CIntelligentPointer<CThingMarker>& first, const CIntelligentPointer<CThingMarker>& second);

@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	0065d655	split_fixable	->	agree_pdb	1	??$?8VCThingBuilding@@@@YI_NABV?$CIntelligentPointer@VCThingBuilding@@@@0@Z
+MOVE	0065d673	split_fixable	->	agree_pdb	1	??$?8VCThingAICreature@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@0@Z
+MOVE	0065d691	split_fixable	->	agree_pdb	1	??$?8VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@0@Z
+MOVE	0065d6b6	split_fixable	->	agree_pdb	1	??$?8VCThingObject@@@@YI_NABV?$CIntelligentPointer@VCThingObject@@@@0@Z
+MOVE	0065d6db	split_fixable	->	agree_pdb	1	??$?8VCThingTrackNode@@@@YI_NABV?$CIntelligentPointer@VCThingTrackNode@@@@0@Z
+MOVE	0065d700	split_fixable	->	agree_pdb	1	??$?8VCThingMarker@@@@YI_NABV?$CIntelligentPointer@VCThingMarker@@@@0@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

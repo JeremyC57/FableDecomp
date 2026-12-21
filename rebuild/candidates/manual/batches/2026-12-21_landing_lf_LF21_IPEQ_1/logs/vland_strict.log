@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0065d673   RELOCATION_MATCH PASS   operator==<CThingBuilding>
+
+WINS: 1
+  0065d673 RELOCATION_MATCH _global::??$?8VCThingAICreature@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@0@Z

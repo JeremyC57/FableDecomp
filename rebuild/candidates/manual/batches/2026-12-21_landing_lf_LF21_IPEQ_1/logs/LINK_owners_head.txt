@@ -1,0 +1,6 @@
+rc=145 LNK2005/LNK1169 lines=5
+0065d691.obj : error LNK2005: "bool __fastcall thingbuilding_ip_equal(struct CIntelligentPointer *,struct CIntelligentPointer *)" (?thingbuilding_ip_equal@@YI_NPAUCIntelligentPointer@@0@Z) already defined in 0065d655.obj
+0065d6b6.obj : error LNK2005: "bool __fastcall thingbuilding_ip_equal(struct CIntelligentPointer *,struct CIntelligentPointer *)" (?thingbuilding_ip_equal@@YI_NPAUCIntelligentPointer@@0@Z) already defined in 0065d655.obj
+0065d6db.obj : error LNK2005: "bool __fastcall thingbuilding_ip_equal(struct CIntelligentPointer *,struct CIntelligentPointer *)" (?thingbuilding_ip_equal@@YI_NPAUCIntelligentPointer@@0@Z) already defined in 0065d655.obj
+0065d700.obj : error LNK2005: "bool __fastcall thingbuilding_ip_equal(struct CIntelligentPointer *,struct CIntelligentPointer *)" (?thingbuilding_ip_equal@@YI_NPAUCIntelligentPointer@@0@Z) already defined in 0065d655.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_lf_LF21_IPEQ_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found
