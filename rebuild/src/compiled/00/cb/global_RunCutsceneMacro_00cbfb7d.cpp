@@ -93,6 +93,10 @@
 #include "engine/CCutsceneDef.h"                                                // CCutsceneDef (shared header: def->Macro / SkipCond / SetupCond / Sound)
 
 typedef std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> CCutsceneActorMap;
+// R4b declaration (LF21_VECDTOR_2): retail calls ~vector<CScriptGameResourceObjectScriptedThingBase> out of line (0x00CD319B); the header
+//   body would emit a differing 38-byte pick-any copy (destroy loop expanded; retail 35 bytes calls __destroy_aux 0x00CD2725), so this unit
+//   declares it, as the landed 0x00D67890 does.
+template<> std::vector<CScriptGameResourceObjectScriptedThingBase>::~vector();   // 0x00CD319B
 
 CDefinitionManager* GFGetPDefinitionManager();                                   // 0x00CD3EF0
 extern CGameScriptInterfaceBase* pDSTGame;                                        // 0x0143E8F8

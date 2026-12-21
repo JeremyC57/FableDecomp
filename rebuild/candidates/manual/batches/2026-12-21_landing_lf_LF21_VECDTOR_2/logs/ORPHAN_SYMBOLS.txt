@@ -1,0 +1,2 @@
+??$__destroy_aux@PAVCScriptRecord16@@@std@@YIXPAVCScriptRecord16@@0ABU__false_type@0@@Z	00cd2725
+?Consume_00cd2725@@YIXPAX0PAD@Z	00cd2725

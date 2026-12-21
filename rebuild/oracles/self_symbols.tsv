@@ -24566,7 +24566,7 @@ address	symbol	status	leaf_given
 00cd265b	?RBTree_GetMaxNodePtr@@YIPAPAXPAPAX@Z	RELOCATION_MATCH	RBTree_GetMaxNodePtr
 00cd26d7	?_Umove_EWeaponClass@@YIPAUEWeaponClass@@PAUAllocT@@HPAU1@@Z	RELOCATION_MATCH	_Umove<EWeaponClass*>
 00cd26ea	?_M_find@?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBHVCCharString@@@std@@@2@ABH@Z	MATCH	?_M_find@?$_Rb_tree@
-00cd2725	??$__destroy_aux@PAVCScriptRecord16@@@std@@YIXPAVCScriptRecord16@@0ABU__false_type@0@@Z	MATCH	??$__destroy_aux@
+00cd2725	??$__destroy_aux@PAVCScriptGameResourceObjectScriptedThingBase@@@std@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@0ABU__false_type@0@@Z	MATCH	??$__destroy_aux@PAVCScriptGameResourceObjectScriptedThingBase@@@std@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@0ABU__false_type@0@@Z
 00cd2790	?GetPredecessorIterator@_List_const_iterator_CPendingQuery@@QBE?AU1@XZ	MATCH	operator--
 00cd27b4	@FableDestVal_00cd27b4@4	RELOCATION_MATCH	@FableDestVal_00cd27b4@4
 00cd283c	?CList_AllocateNode@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	CList_AllocateNode
@@ -24586,7 +24586,7 @@ address	symbol	status	leaf_given
 00cd3119	?Forward_CForwarder_00cd3119@CForwarder_00cd3119@@QAEPAXPAX0@Z	RELOCATION_MATCH	Forward_CForwarder_00cd3119
 00cd3152	?erase@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@PAV3@@Z	RELOCATION_MATCH	?erase@?$vector@VCScriptThing@@
 00cd3187	_SetMiniMapRegionExitTextOffsetX@8	RELOCATION_MATCH	SetMiniMapRegionExitTextOffsetX
-00cd319b	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
+00cd319b	??1?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAE@XZ
 00cd3228	?erase@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAEPAVCScriptGameResourceObjectScriptedThingBase@@PAV3@0@Z	RELOCATION_MATCH	?erase@?$vector@VCScriptGameResourceObjectScriptedThingBase@@
 00cd325f	?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
 00cd344a	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@Z	RELOCATION_MATCH	?_M_erase@

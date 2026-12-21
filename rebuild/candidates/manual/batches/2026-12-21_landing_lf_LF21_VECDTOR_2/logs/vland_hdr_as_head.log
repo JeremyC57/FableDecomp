@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00cd319b   RELOCATION_MATCH PASS   ~vector
+
+WINS: 1
+  00cd319b RELOCATION_MATCH _global::??1?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAE@XZ

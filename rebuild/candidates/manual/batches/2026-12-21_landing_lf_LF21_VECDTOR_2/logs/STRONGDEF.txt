@@ -1,0 +1,16 @@
+OUTSIDE	0x00CD2725 new self (pickany) v 0x00D3B010 (pickany): ??$__destroy_aux@PAVCScriptGameResourceObjectScriptedThingBase@@@std@@YIXPAVCScriptGameResourceObjectScriptedT [comdat_cmp DIFFERENT from the home; 0x00D3B010's include closure holds no kit file, so the copy is HEAD's: pre-existing, listed; unreferenced]
+OUTSIDE	0x00CD319B new self (pickany) v 0x00D3B010 (pickany): ??1?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingB [comdat_cmp DIFFERENT from the home; 0x00D3B010's include closure holds no kit file, so the copy is HEAD's: pre-existing, listed; unreferenced]
+OUTSIDE	0x00CD319B new self (pickany) v 0x00D6D080 (pickany): ??1?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingB [comdat_cmp DIFFERENT from the home; 0x00D6D080's include closure holds no kit file, so the copy is HEAD's: pre-existing, listed; unreferenced]
+OUTSIDE	0x00CD319B new self (pickany) v 0x00EB6AB0 (pickany): ??1?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingB [comdat_cmp DIFFERENT from the home; 0x00EB6AB0's include closure holds no kit file, so the copy is HEAD's: pre-existing, listed; unreferenced]
+SAME	0x00CD2725 new self (pickany) v 0x00CD3228 (pickany): ??$__destroy_aux@PAVCScriptGameResourceObjectScriptedThingBase@@@std@@YIXPAVCScriptGameResourceObjectScriptedT [comdat_cmp IDENTICAL]
+SAME	0x00CD2725 new self (pickany) v 0x00DE4710 (pickany): ??$__destroy_aux@PAVCScriptGameResourceObjectScriptedThingBase@@@std@@YIXPAVCScriptGameResourceObjectScriptedT [comdat_cmp IDENTICAL]
+SAME	0x00CD319B new self (pickany) v 0x00DE4710 (pickany): ??1?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingB [comdat_cmp IDENTICAL]
+HEAD	00cbfb7d (pickany) v 0x00CD2AE2 (strong): ??0CScreenFilterSThingByPass@@QAE@ABU0@@Z
+HEAD	00cbfb7d (pickany) v 0x00905330 (strong): ??0CScriptGameResourceObjectScriptedThingBase@@QAE@ABV0@@Z
+HEAD	00cbfb7d (strong) v 0x00CBFACA (strong): ?CSExtractParameterList@@YIHAAVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@
+HEAD	00cbfb7d (strong) v 0x00CBF9DE (strong): ?CSFindThing@@YI?AVCScriptThing@@ABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThin
+HEAD	00cbfb7d (strong) v 0x00CBF050 (strong): ?CutsceneMacro_ReadLightScene@@YIXAAVCCharString@@0PAE11@Z
+HEAD	00cbfb7d (strong) v 0x00CBEB7E (strong): ?IsCutsceneSkipped@@YI_NXZ
+HEAD	00cbfb7d (strong) v 0x00CBEE0C (strong): ?IsFalse@@YI_NABVCCharString@@@Z
+HEAD	00cbfb7d (strong) v 0x00CBEE5E (strong): ?IsNull@@YI_NABVCCharString@@@Z
+HEAD	00cbfb7d (strong) v 0x00CBEDBA (strong): ?IsTrue@@YI_NABVCCharString@@@Z

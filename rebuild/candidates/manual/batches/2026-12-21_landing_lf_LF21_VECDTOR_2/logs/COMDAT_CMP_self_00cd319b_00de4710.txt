@@ -1,0 +1,8 @@
+selection	2	2	same
+size	35	35	same
+value	0	0	same
+bytes	45a1b7a2fe5c9f11b40420221b6d6d245d017154	45a1b7a2fe5c9f11b40420221b6d6d245d017154	same
+relocs	2	2	same
+  reloc	+f	type 20	??$__destroy_aux@PAVCScriptGameResourceObjectScriptedThingBase@@@std@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@0ABU__false_type@0@@Z
+  reloc	+1b	type 20	_free
+IDENTICAL
