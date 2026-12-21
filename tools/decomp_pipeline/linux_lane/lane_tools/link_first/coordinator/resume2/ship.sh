@@ -31,6 +31,10 @@ fi
 dup=$(echo "$NEWMODELS" | tr ' ' '\n' | grep -v '^$' | sort | uniq -d)
 [ -n "$dup" ] && { echo "STOP: the same class is modelled locally in two or more files: $(echo $dup) (one shared model, or a guarded opt-in)"; bad=1; }
 [ -n "$(echo $NEWMODELS)" ] && [ -z "$SHIP_LOCALMODEL_OK" ] && { echo "STOP: new row-local class models ($(echo $NEWMODELS)); check each against rebuild/include (a view of a class that has a header, e.g. XNative over CX, is not allowed) then override SHIP_LOCALMODEL_OK=1"; bad=1; }
+# a generated link-only name is refused where the retail class table and a PDB give the real one (slot_name_check.py; no force)
+if grep -q 'generated:link-only' $KD/DESCRIPTIVE.tsv 2>/dev/null; then
+  FABLE_EXE="$S/dl/game/Fable The Lost Chapters/Fable.exe" python3 $S/lfc/slot_name_check.py $KD | cut -c1-240; [ ${PIPESTATUS[0]} = 0 ] || { echo "STOP: slot_name_check"; exit 1; }
+fi
 [ $bad = 1 ] && [ "$MODE" != force ] && exit 1
 [ "$MODE" = dry ] && exit 0
 export QK_PLAN=LF; bash $S/commit_kit_wt.sh $K $D $T "$SUBJ" 2>&1 | tail -2
