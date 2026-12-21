@@ -1,0 +1,10 @@
+??$_M_range_insert@PBU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@1@PBU21@1ABUforward_iterator_tag@1@@Z	009b5310
+??$__copy@PAUSElement12@@PAU1@H@std@@YIPAUSElement12@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z	009b1620
+??$__copy@PBU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@PAU12@H@std@@YIPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@PBU10@0PAU10@ABUrandom_access_iterator_tag@0@PAH@Z	009b1620
+??$__uninitialized_copy@PBU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@PAU12@@std@@YIPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@PBU10@0PAU10@ABU__false_type@0@@Z	009b2550
+?CopyBackward_SElement12_009b18e0@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	009b18e0
+?Copy_SElement12_009b1620@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	009b1620
+?DeallocateMemory@?$CArray@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAEXXZ	009b5f30
+?DeallocateUnusedMemory@?$CArray@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAEXXZ	009b79b0
+?_M_range_insert@?$vector@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEXPAV?$pair@KVCSubDefInfo@CDefClassBase@@@2@PBV32@1ABUforward_iterator_tag@2@@Z	009b5310
+?reserve@?$vector@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEXI@Z	009b4d80

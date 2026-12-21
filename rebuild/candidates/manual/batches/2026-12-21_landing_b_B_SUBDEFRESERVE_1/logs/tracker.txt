@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	009b2550	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@PAU12@@std@@YIPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@PAU10@00ABU__false_type@0@@Z
+MOVE	009b4d80	split_fixable	->	agree_pdb	1	?reserve@?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEXI@Z
+MOVE	009b5310	split_unknown	->	agree_descriptive	1	??$_M_range_insert@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@1@00ABUforward_iterator_tag@1@@Z
+MOVE	009b5f30	split_unknown	->	agree_pdb	1	?DeallocateMemory@?$CArray@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAEXXZ
+MOVE	009b79b0	split_unknown	->	split_fixable	2	?DeallocateUnusedMemory@?$CArray@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

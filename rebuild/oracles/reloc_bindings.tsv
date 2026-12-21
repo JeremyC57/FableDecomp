@@ -3345,7 +3345,6 @@ __imp__GetForegroundWindow@0	01440378	009a57b0
 ?LowerBound@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QBEPBU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@ABK@Z	009b2130	009ad4a0
 ?LowerBound@CSubDefInfoMap@@QAEPAUCSubDefPair@@PBK@Z	009b20d0	009b0170
 ?LinearInsert_009b46b0@@YIXPAUSElement8@@0U1@USCompare@@@Z	009b46b0	009b56f0
-??$__copy@PAUSElement12@@PAU1@H@std@@YIPAUSElement12@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z	009b1620	009b5f30
 ?Erase@CRetailTree_erase009b40f0@@QAEXPAUnode@1@@Z	009b40f0	009b6010
 ?InsertionSort_009b5670@@YIXPAUSElement12@@0USCompare@@@Z	009b5670	009b6830
 ?UnguardedInsertionSortAux_009b2cb0@@YIXPAUSElement12@@00USCompare@@@Z	009b2cb0	009b6830
@@ -8958,9 +8957,6 @@ __imp_??0exception@@QAE@XZ	0143fff8	00c13840
 ?DeallocateMemory@?$CArray@PAVCInstantiatedDefInfo@@@@QAEXXZ	009b4b80	009b6eb0
 ?_M_range_insert@?$vector@PAVCInstantiatedDefInfo@@V?$allocator@PAVCInstantiatedDefInfo@@@std@@@std@@QAEXPAPAVCInstantiatedDefInfo@@PBQAV3@1ABUforward_iterator_tag@2@@Z	009b4430	009b6eb0
 ?reserve@?$vector@PAVCInstantiatedDefInfo@@V?$allocator@PAVCInstantiatedDefInfo@@@std@@@std@@QAEXI@Z	009b4f30	009b6eb0
-?DeallocateMemory@?$CArray@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAEXXZ	009b5f30	009b79b0
-?_M_range_insert@?$vector@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEXPAV?$pair@KVCSubDefInfo@CDefClassBase@@@2@PBV32@1ABUforward_iterator_tag@2@@Z	009b5310	009b79b0
-?reserve@?$vector@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEXI@Z	009b4d80	009b79b0
 ?insert_unique@?$map@KV?$CCountedPointer@VC3DAnimation2@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@3@@std@@QAE?AUiterator@12@U312@ABU?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@2@@Z	00a2ccf0	00a2d810
 ?_M_insert_overflow@?$vector@U?$pair@KJ@std@@V?$allocator@U?$pair@KJ@std@@@2@@std@@QAEXPAU?$pair@KJ@2@ABU32@ABU__true_type@2@I_N@Z	009b61f0	00a385a0
 ?insert@?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE?AU?$pair@U_Rb_tree_iterator@std@@_N@2@ABK@Z	00514c10	00a385a0
@@ -11096,10 +11092,8 @@ __imp__GetDiskFreeSpaceExW@16	0143fdb0	00999ab0
 ?g_SystemExceptionMessage@@3PADA	013cb0c8	009a5020
 ?Init@CStringParser@@QAEXPBDP6IXABVCCharString@@@Z1J@Z	009b9530	009af1e0
 ?SkipPastWholeString@CStringParser@@QAE_NABVCCharString@@@Z	009b9c00	009af1e0
-??$__copy@PBU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@PAU12@H@std@@YIPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@PBU10@0PAU10@ABUrandom_access_iterator_tag@0@PAH@Z	009b1620	009b5310
 ??$__copy_backward@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@PAU12@H@std@@YIPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	009b18e0	009b5310
 ??$__uninitialized_copy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@PAU12@@std@@YIPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@PAU10@00ABU__false_type@0@@Z	009b2550	009b5310
-??$__uninitialized_copy@PBU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@PAU12@@std@@YIPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@PBU10@0PAU10@ABU__false_type@0@@Z	009b2550	009b5310
 ??$__uninitialized_copy@PBU?$pair@KK@std@@PAU12@@std@@YIPAU?$pair@KK@0@PBU10@0PAU10@ABU__false_type@0@@Z	009b2620	009b54e0
 ??$copy@PBU?$pair@KK@std@@PAU12@@std@@YIPAU?$pair@KK@0@PBU10@0PAU10@@Z	009b3a10	009b54e0
 ??$__destroy_aux@PAU?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@@std@@YIXPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@0@0ABU__false_type@0@@Z	009b8070	009b8dd0
@@ -46336,3 +46330,7 @@ _OffsetPointer_006d9e70	006d9e70	006d9e70
 ?clear@?$_Rb_tree@PAVCThingCreatureBase@@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@U?$_Select1st@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@3@U?$less@PAVCThingCreatureBase@@@3@V?$allocator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@3@@std@@QAEXXZ	00797b20	00797b20
 ?clear@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@U?$_Select1st@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@3@@std@@QAEXXZ	00883db0	00883db0
 ??$GetPBestThingInRoughArea@VCThingFilter_HasTrackName@@VCThingCompare_Nearest@@VCThingTrackNode@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_HasTrackName@@ABVCThingCompare_Nearest@@PAPAVCThingTrackNode@@@Z	0093cdb0	0093cc60
+??$__copy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@PAU12@H@std@@YIPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	009b1620	009b1620
+??$_M_range_insert@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@1@00ABUforward_iterator_tag@1@@Z	009b5310	009b5310
+?DeallocateMemory@?$CArray@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAEXXZ	009b5f30	009b5f30
+?DeallocateUnusedMemory@?$CArray@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAEXXZ	009b79b0	009b79b0

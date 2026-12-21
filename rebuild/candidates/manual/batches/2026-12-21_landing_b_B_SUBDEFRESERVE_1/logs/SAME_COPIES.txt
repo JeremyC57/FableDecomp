@@ -1,0 +1,8 @@
+SAME	0x009B1620 new self (pickany) v 0x009B5310 (pickany): ??$__copy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@PAU12@H@std@@YIPAU?$pair@KVCSubDefInfo@CDefClassBase@@@ [comdat_cmp IDENTICAL]
+SAME	0x009B1620 new self (pickany) v 0x009B5F30 (pickany): ??$__copy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@PAU12@H@std@@YIPAU?$pair@KVCSubDefInfo@CDefClassBase@@@ [comdat_cmp IDENTICAL]
+SAME	0x009B1620 new self (pickany) v 0x009B79B0 (pickany): ??$__copy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@PAU12@H@std@@YIPAU?$pair@KVCSubDefInfo@CDefClassBase@@@ [comdat_cmp IDENTICAL]
+SAME	0x009B18E0 new self (pickany) v 0x009B5310 (pickany): ??$__copy_backward@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@PAU12@H@std@@YIPAU?$pair@KVCSubDefInfo@CDefCla [comdat_cmp IDENTICAL]
+SAME	0x009B18E0 new self (pickany) v 0x009B5670 (pickany): ??$__copy_backward@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@PAU12@H@std@@YIPAU?$pair@KVCSubDefInfo@CDefCla [comdat_cmp IDENTICAL]
+SAME	0x009B18E0 new self (pickany) v 0x009B79B0 (pickany): ??$__copy_backward@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@PAU12@H@std@@YIPAU?$pair@KVCSubDefInfo@CDefCla [comdat_cmp IDENTICAL]
+SAME	0x009B5310 new self (pickany) v 0x009B79B0 (pickany): ??$_M_range_insert@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@ [comdat_cmp IDENTICAL]
+SAME	0x009B5F30 new self (pickany) v 0x009B79B0 (pickany): ?DeallocateMemory@?$CArray@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAEXXZ [comdat_cmp IDENTICAL]

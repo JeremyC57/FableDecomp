@@ -1,0 +1,24 @@
+# leaf ?DeallocateUnusedMemory@?$CArray@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAEXXZ  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEPAV?$pair@KVCSubDefInfo@CDefClassBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEPAV?$pair@KVCSubDefInfo@CDefClassBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$vector@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?capacity@?$vector@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAEXPAV?$pair@KVCSubDefInfo@CDefClassBase@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAE@ABV01@@Z
+NEQ	NEQ	009b5310	a	pickany	63	461	y	y	?_M_range_insert@?$vector@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEXPAV?$pair@KVCSubDefInfo@CDefClassBase@@@2@PBV32@1ABUforward_iterator_tag@2@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$swap@PAV?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@YAXAAPAV?$pair@KVCSubDefInfo@CDefClassBase@@@0@0@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAEPAV?$pair@KVCSubDefInfo@CDefClassBase@@@2@I@Z
+NEQ	NEQ	009b5f30	a	pickany	51	90	y	y	?DeallocateMemory@?$CArray@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?insert@?$vector@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEXPAV?$pair@KVCSubDefInfo@CDefClassBase@@@2@PBV32@1@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?swap@?$vector@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEXAAV12@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAV?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V12@V?$allocator@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@ABV?$allocator@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@1@PAV?$pair@KVCSubDefInfo@CDefClassBase@@@1@@Z
+NEQ	NEQ	009b4d80	a	pickany	191	147	y	y	?reserve@?$vector@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEXI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@ABV?$allocator@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@ABV?$allocator@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAE@XZ

@@ -1,23 +1,21 @@
-// SGI __copy_backward<SElement12*> (12-byte elements) -- counted backward copy, returns the moved-back result
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009B18E0, oracle length 76 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,edx ; sub edx,ecx ; (divide by 12) ; test eax,eax ; jle Z ; push ebx ; mov ecx,eax ; mov eax,[result] ; push edi ; L: sub esi,0xc ; sub eax,0xc ; dec ecx ; (block copy of 12 bytes from [esi] to [eax]) ; jne L ; pop edi ; pop ebx ; pop esi ; ret 0Ch ; Z: mov eax,[result] ; pop esi ; ret 0Ch
-// SGI-STL `__copy_backward(first, last, result, random_access_iterator_tag, Distance*)` for
-// 12-byte elements: `for (n = last - first; n > 0; --n) *--result = *--last;` and the moved-back
-// result is returned. /Gr TU (__fastcall: first in ecx, last in edx, result + two tags on the
-// stack, `ret 0Ch`). The POD copy is a block move through pointer registers. The manifest
-// label (`_Move_backward` / `_Copy_backward`) is propagated from Dinkumware. One of 9 bodies.
-struct SElement12 {
-    unsigned char _body[0xc];
-};
-
-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
-
-SElement12* __fastcall CopyBackward_SElement12_009b18e0(SElement12* first, SElement12* last, SElement12* result, SRandomAccessIteratorTag category, long* distance)
-{
-    for (long n = last - first; n > 0; --n)
-        *--result = *--last;
-    return result;
-}
+// std::__copy_backward<pair<unsigned long, CDefClassBase::CSubDefInfo>*, pair<...>*, int>(first, last, result, const random_access_iterator_tag&, int*) -- STLport counted backward copy of 12-byte sub-def pairs, returns the moved-back result
+// Leaf: ??$__copy_backward@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@PAU12@H@std@@YIPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009B18E0, oracle length 76 bytes, /Gr `__fastcall` (first in ecx, last in edx, result + the
+//   tag reference + the (int*)0 distance on the stack, `ret 0Ch`).
+// Identity: called by vector<pair<unsigned long, CDefClassBase::CSubDefInfo> >::_M_range_insert<pair*> 0x009B5310 (the in-place tail
+//   shift, 0x009B53AD) and by the sub-def map sort's insertion sort 0x009B5670 / heap adjust 0x009B2F30 (pair<unsigned long, CSubDefInfo>
+//   under CKeyPairCompareLess); /OPT:NOICF keeps one function per instance, so this is the pair<.., CSubDefInfo> instance (the old
+//   SElement12 element was descriptive). STLport 4.6 _algobase.h names it __copy_backward (random-access overload).
+// Body: `for (_Distance n = last - first; n > 0; --n) *--result = *--last; return result;` (stlport/fable_containers.h,
+//   FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD + FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE).
+#include "rebuild_abi.h"
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+#include "stlport/fable_containers.h"
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CDefClassBase.h"
+typedef std::pair<unsigned long, CDefClassBase::CSubDefInfo> TSubDefPair;
+template TSubDefPair* __fastcall std::__copy_backward<TSubDefPair*, TSubDefPair*, int>(TSubDefPair*, TSubDefPair*, TSubDefPair*, const std::random_access_iterator_tag&, int*);

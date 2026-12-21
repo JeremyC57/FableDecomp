@@ -1,0 +1,9 @@
+addr       parity           behav  name
+009b5310   RELOCATION_MATCH PASS   _M_range_insert
+009b5f30   RELOCATION_MATCH PASS   DeallocateMemory
+009b79b0   RELOCATION_MATCH PASS   DeallocateUnusedMemory
+
+WINS: 3
+  009b5310 RELOCATION_MATCH std::vector::??$_M_range_insert@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@1@00ABUforward_iterator_tag@1@@Z
+  009b5f30 RELOCATION_MATCH CArray<SElement12>::?DeallocateMemory@?$CArray@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAEXXZ
+  009b79b0 RELOCATION_MATCH CArray::?DeallocateUnusedMemory@?$CArray@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAEXXZ

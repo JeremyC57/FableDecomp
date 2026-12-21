@@ -1,0 +1,7 @@
+addr       parity           behav  name
+009b1620   MATCH            PASS   Copy_SElement12_009b1620
+009b18e0   MATCH            PASS   CopyBackward_SElement12_009b18e0
+
+WINS: 2
+  009b1620 MATCH _global::??$__copy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@PAU12@H@std@@YIPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  009b18e0 MATCH _global::??$__copy_backward@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@PAU12@H@std@@YIPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z

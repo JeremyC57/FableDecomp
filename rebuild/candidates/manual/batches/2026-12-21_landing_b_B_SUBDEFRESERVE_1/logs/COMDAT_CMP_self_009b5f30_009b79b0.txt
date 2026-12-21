@@ -1,0 +1,8 @@
+selection	2	2	same
+size	90	90	same
+value	0	0	same
+bytes	8b8c73e99175ecccf8489899fe677d280396b471	8b8c73e99175ecccf8489899fe677d280396b471	same
+relocs	2	2	same
+  reloc	+2c	type 20	??$__copy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@PAU12@H@std@@YIPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  reloc	+4f	type 20	_free
+IDENTICAL

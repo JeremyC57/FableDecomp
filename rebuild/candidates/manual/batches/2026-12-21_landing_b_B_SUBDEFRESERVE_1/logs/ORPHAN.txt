@@ -1,0 +1,14 @@
+orphan check: 10 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15583 live self addresses added)
+orphan check: 10 symbols lose their last address
+orphan check: 28027 landed candidate objects
+orphan check: symbol cache 28025 hits, 2 compiled ($S/orphan_cache)
+  ??$_M_range_insert@PBU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@1@PBU21@1ABUforward_iterator_tag@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__copy@PAUSElement12@@PAU1@H@std@@YIPAUSElement12@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__copy@PBU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@PAU12@H@std@@YIPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@PBU10@0PAU10@ABUrandom_access_iterator_tag@0@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@PBU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@PAU12@@std@@YIPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@PBU10@0PAU10@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CopyBackward_SElement12_009b18e0@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy_SElement12_009b1620@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeallocateMemory@?$CArray@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DeallocateUnusedMemory@?$CArray@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_range_insert@?$vector@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEXPAV?$pair@KVCSubDefInfo@CDefClassBase@@@2@PBV32@1ABUforward_iterator_tag@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?reserve@?$vector@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared

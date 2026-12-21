@@ -1398,7 +1398,17 @@ public:
     template<class _ForwardIterator> __declspec(noinline) void _M_range_insert(iterator position,_ForwardIterator first,_ForwardIterator last,const forward_iterator_tag&) {
 #endif
         if(first!=last) {
+#ifdef FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_POINTER_RANGE
+            // Add-only nested opt-in (row 0x009B5310, vector<pair<unsigned long, CDefClassBase::CSubDefInfo> >::_M_range_insert<pair*>,
+            // and its caller CArray<..>::DeallocateUnusedMemory 0x009B79B0): a pointer range, so STLport's distance() / advance()
+            // dispatch to the random-access forms, expanded inline (`sub ; imul 2AAAAAABh ; sar` at 0x009B5323, `lea ; shl 2 ; add` at
+            // 0x009B53DF), and copy(first, last, position) of a type without trivial assignment ends in the random-access __copy
+            // (0x009B1620, called at 0x009B53C2 / 0x009B5435 with the tag reference and the (int*)0 distance pushed). Pair with
+            // FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD + FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE + FABLE_RETAIL_STLP_COPY_NOINLINE.
+            size_type n=last-first;
+#else
             size_type n=distance(first,last);
+#endif
             if(size_type(this->_M_end_of_storage._M_data-this->_M_finish)>=n) {
                 const size_type elemsAfter=this->_M_finish-position;
                 iterator oldFinish=this->_M_finish;
@@ -1406,15 +1416,27 @@ public:
                     __uninitialized_copy(this->_M_finish-n,this->_M_finish,this->_M_finish,_IsPODType());
                     this->_M_finish+=n;
                     __copy_backward_ptrs(position,oldFinish-n,oldFinish,_IsPODType());
+#ifdef FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_POINTER_RANGE
+                    __copy(first,last,position,random_access_iterator_tag(),(ptrdiff_t*)0);
+#else
                     __copy(first,last,position,input_iterator_tag(),(ptrdiff_t*)0);
+#endif
                 } else {
                     _ForwardIterator mid=first;
+#ifdef FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_POINTER_RANGE
+                    mid+=elemsAfter;
+#else
                     advance(mid,elemsAfter);
+#endif
                     __uninitialized_copy(mid,last,this->_M_finish,_IsPODType());
                     this->_M_finish+=n-elemsAfter;
                     __uninitialized_copy(position,oldFinish,this->_M_finish,_IsPODType());
                     this->_M_finish+=elemsAfter;
+#ifdef FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_POINTER_RANGE
+                    __copy(first,mid,position,random_access_iterator_tag(),(ptrdiff_t*)0);
+#else
                     __copy(first,mid,position,input_iterator_tag(),(ptrdiff_t*)0);
+#endif
                 }
             } else {
                 const size_type oldSize=size();
@@ -1468,6 +1490,16 @@ protected:
 #endif
 };
 // _vector.c: the growth paths are out-of-class, non-inline template members.
+#if defined(FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_OUTOFLINE_BODY) && defined(FABLE_RETAIL_STLP_VECTOR_C) && defined(FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL) && !defined(FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22)
+// Add-only opt-in (row 0x009B79B0 CArray<pair<unsigned long, CDefClassBase::CSubDefInfo> >::DeallocateUnusedMemory): the STLport 4.6
+// _vector.h _M_allocate_and_copy body for the FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL declaration, defined out of class and not
+// inline, so the TU sees it but VC7.1 (/Ob1) keeps the call (reserve 0x009B4D80 calls _M_allocate_and_copy<const pair*> 0x009B2780).
+template<class _Tp,class _Alloc> template<class _ForwardIter> _Tp* vector<_Tp,_Alloc>::_M_allocate_and_copy(size_type n,_ForwardIter first,_ForwardIter last) {
+    _Tp* result=this->_M_end_of_storage.allocate(n);
+    __uninitialized_copy(first,last,result,_IsPODType());
+    return result;
+}
+#endif
 #ifdef FABLE_RETAIL_STLP_VECTOR_C
 // STLport 4.6 stl/_vector.c operator= (see the in-class note): grow (allocate-and-copy, clear, new storage), shrink (copy, destroy
 // the tail) or extend (copy over size(), uninitialized-copy the rest), then _M_finish = _M_start + xlen.

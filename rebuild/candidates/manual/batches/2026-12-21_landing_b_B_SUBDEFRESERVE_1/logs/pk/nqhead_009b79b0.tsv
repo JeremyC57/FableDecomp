@@ -1,0 +1,3 @@
+009b4d80	?reserve@?$vector@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEXI@Z
+009b5310	?_M_range_insert@?$vector@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEXPAV?$pair@KVCSubDefInfo@CDefClassBase@@@2@PBV32@1ABUforward_iterator_tag@2@@Z
+009b5f30	?DeallocateMemory@?$CArray@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAEXXZ
