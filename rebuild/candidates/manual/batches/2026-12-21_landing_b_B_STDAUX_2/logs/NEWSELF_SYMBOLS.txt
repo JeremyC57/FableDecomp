@@ -1,0 +1,2 @@
+??$__destroy_aux@PAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@@std@@YIXPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@0ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAVCOptimisedBone@QuadricOptimiserInternals@@IV12@@std@@YIPAVCOptimisedBone@QuadricOptimiserInternals@@PAV12@IABV12@ABU__false_type@0@@Z

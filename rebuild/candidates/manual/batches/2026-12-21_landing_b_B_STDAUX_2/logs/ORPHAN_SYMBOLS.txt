@@ -1,0 +1,2 @@
+??$__uninitialized_fill_n@PAVCOptimisedBone@@IV1@@std@@YIPAVCOptimisedBone@@PAV1@IABV1@ABU__false_type@0@@Z	00ad1700
+?DestroyRange_CountedPointer_00ab2c20@@YIXPAUCCountedPointer@@0UCRetailAllocator@@@Z	00ab2c20

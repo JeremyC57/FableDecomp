@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00ab2c20	split_unknown	->	agree_descriptive	1	??$__destroy_aux@PAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@@std@@YIXPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@0ABU__false_type@0@@Z
+MOVE	00ad1700	split_unknown	->	agree_descriptive	1	??$__uninitialized_fill_n@PAVCOptimisedBone@QuadricOptimiserInternals@@IV12@@std@@YIPAVCOptimisedBone@QuadricOptimiserInternals@@PAV12@IABV12@ABU__false_type@0@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

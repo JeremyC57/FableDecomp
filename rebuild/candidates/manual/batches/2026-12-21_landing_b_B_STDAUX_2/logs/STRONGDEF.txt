@@ -1,0 +1,5 @@
+SAME	0x00AB2C20 new self (pickany) v 0x00AB2160 (pickany): ??$__destroy_aux@PAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@@std@@YIXPAV?$CCountedPointer@VC3DAnimFileS [comdat_cmp IDENTICAL]
+SAME	0x00AB2C20 new self (pickany) v 0x00AB30A0 (pickany): ??$__destroy_aux@PAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@@std@@YIXPAV?$CCountedPointer@VC3DAnimFileS [comdat_cmp IDENTICAL]
+SAME	0x00AB2C20 new self (pickany) v 0x00AB33E0 (pickany): ??$__destroy_aux@PAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@@std@@YIXPAV?$CCountedPointer@VC3DAnimFileS [comdat_cmp IDENTICAL]
+SAME	0x00AD1700 new self (pickany) v 0x00ACE600 (pickany): ??$__uninitialized_fill_n@PAVCOptimisedBone@QuadricOptimiserInternals@@IV12@@std@@YIPAVCOptimisedBone@QuadricO [comdat_cmp IDENTICAL]
+SAME	0x00AD1700 new self (pickany) v 0x00AD5F80 (pickany): ??$__uninitialized_fill_n@PAVCOptimisedBone@QuadricOptimiserInternals@@IV12@@std@@YIPAVCOptimisedBone@QuadricO [comdat_cmp IDENTICAL]
