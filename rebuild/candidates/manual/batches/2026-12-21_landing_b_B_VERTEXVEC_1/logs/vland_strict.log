@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00a95a70   MATCH            PASS   __copy_backward_ptrs
+
+WINS: 1
+  00a95a70 MATCH _global::??$__copy_backward_ptrs@PAVC3DVertex2@@PAV1@@std@@YIPAVC3DVertex2@@PAV1@00ABU__false_type@0@@Z

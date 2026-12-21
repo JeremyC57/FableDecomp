@@ -1,0 +1,9 @@
+??$_Construct@VC3DVertex2@@V1@@std@@YAXPAVC3DVertex2@@ABV1@@Z
+??$__copy_backward@PAVC3DVertex2@@PAV1@H@std@@YAPAVC3DVertex2@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$uninitialized_fill_n@PAVC3DVertex2@@IV1@@std@@YAPAVC3DVertex2@@PAV1@IABV1@@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVertex2@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ

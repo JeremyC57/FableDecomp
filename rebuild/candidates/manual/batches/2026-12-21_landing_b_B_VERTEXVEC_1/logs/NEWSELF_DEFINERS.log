@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 26411 landed candidate objects
+orphan check: symbol cache 26407 hits, 4 compiled ($S/orphan_cache)
+  ??$__copy_backward_ptrs@PAVC3DVertex2@@PAV1@@std@@YIPAVC3DVertex2@@PAV1@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared

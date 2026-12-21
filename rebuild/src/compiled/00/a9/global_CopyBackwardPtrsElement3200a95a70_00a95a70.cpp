@@ -1,30 +1,10 @@
-// _global::CopyBackwardPtrs_Element32_00a95a70(SElement32*, SElement32*, SElement32*, const __false_type&) -- STLport __copy_backward_ptrs: counted backward copy of 0x20-byte POD elements (the SGI __copy_backward inlined)
-// Leaf: CopyBackwardPtrs_Element32_00a95a70
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A95A70, length 46 bytes.
-// Shape: `ret 8` -- result and ONE reference argument on the stack (the caller 0x00A970E1 pushes `lea eax,[esp+34h]`
-// then the result). This is STLport's `__copy_backward_ptrs(first, last, result, const __false_type&)` with the SGI
-// `__copy_backward(first, last, result, random_access_iterator_tag(), (ptrdiff_t*)0)` inlined: the inlined loop loads
-// result first (`mov eax,[esp+4]`), counts in esi/ebx and forms the source as (last - result) + result (`lea
-// esi,[edx+eax]`) for the 8-dword `rep movsd` of the implicit POD operator=. The out-of-line 4/5-argument
-// __copy_backward form keeps two pointer registers instead (tried: plain, /Oa, /Ow, tag by reference, /Os).
-// Element: 0x20-byte POD (sar 5). The manifest's `pair<unsigned long,C3DDummyObject>` label is propagated (that pair
-// is 0x38 bytes, see 0x00A314E0); the caller belongs to the animation key-frame vector assign (0x00A97040), so the
-// element stays a descriptive 32-byte record.
-struct SElement32 {
-    unsigned long d[8];
-};
-
-struct random_access_iterator_tag { random_access_iterator_tag() { } };
-struct __false_type { __false_type() { } };
-
-inline SElement32* __copy_backward(SElement32* first, SElement32* last, SElement32* result, const random_access_iterator_tag&, int*)
-{
-    for (int n = last - first; n > 0; --n)
-        *--result = *--last;
-    return result;
-}
-
-SElement32* __fastcall CopyBackwardPtrs_Element32_00a95a70(SElement32* first, SElement32* last, SElement32* result, const __false_type&)
-{
-    return __copy_backward(first, last, result, random_access_iterator_tag(), (int*)0);
-}
+// std::__copy_backward_ptrs<C3DVertex2*, C3DVertex2*>(.., const __false_type&) -- STLport 4.6 _algobase.h: the non-trivial-assignment dispatch to the counted random-access __copy_backward (inlined), assigning the 32-byte mesh vertices backwards onto the range ending at result.
+// Leaf: ??$__copy_backward_ptrs@PAVC3DVertex2@@PAV1@@std@@YIPAVC3DVertex2@@PAV1@00ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A95A70, __fastcall (first ecx, last edx), ret 8. MATCH; out of line and __fastcall through the header's existing FABLE_RETAIL_THEME_FILL_HELPERS_PASS30 opt-in (no per-row flag).
+// Identity: spelt as its caller vector<C3DVertex2>::_M_fill_insert 0x00A97040 binds it (reloc_bindings); element engine/C3DVertex2.h (Ego_r.pdb, 0x20 bytes). Self respell onto the shared headers (pick-any COMDAT).
+#define FABLE_RETAIL_THEME_FILL_HELPERS_PASS30
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/C3DVertex2.h"
+template C3DVertex2* FABLE_FASTCALL std::__copy_backward_ptrs<C3DVertex2*, C3DVertex2*>(C3DVertex2*, C3DVertex2*, C3DVertex2*, const std::__false_type&);
