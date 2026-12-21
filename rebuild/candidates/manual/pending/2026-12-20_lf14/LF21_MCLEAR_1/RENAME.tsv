@@ -1,0 +1,7 @@
+old	new	address	note
+?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	?_M_clear@?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@IAEXXZ	004773ce	the self (respell_batch)
+?AutoTinyFinishRead_00450a90@@YIXPAX0PAD@Z	??$__destroy_aux@PAVCEngineLocalDetailLayerDef@@@std@@YIXPAVCEngineLocalDetailLayerDef@@0ABU__false_type@0@@Z	004773ce	the call / reference to 0x00450A90 (respell_batch)
+?_M_clear@?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@QAEXXZ	?_M_clear@?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@IAEXXZ	00479bb2	the call / reference to 0x004773CE (respell_batch)
+?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	?_M_clear@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@IAEXXZ	004eb80e	the self (respell_batch)
+?AutoTinyFinishRead_004da655@@YIXPAX0PAD@Z	??$__destroy_aux@PAVCMultiStaticMeshEntryDef@@@std@@YIXPAVCMultiStaticMeshEntryDef@@0ABU__false_type@0@@Z	004eb80e	the call / reference to 0x004DA655 (respell_batch)
+?_M_clear@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAEXXZ	?_M_clear@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@IAEXXZ	004ee137	the call / reference to 0x004EB80E (respell_batch)
