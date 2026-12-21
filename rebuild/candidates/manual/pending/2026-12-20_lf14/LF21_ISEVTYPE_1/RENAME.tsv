@@ -1,0 +1,2 @@
+old	new	address	note
+??RCThingFilter_AICreatureHasProperty@@QBE_NABVCThingAICreature@@@Z	??RCIsEventOfType@NEntityEvents@@QBE_NPBVCEventBase@1@@Z	006c4560	the self (respell_batch)

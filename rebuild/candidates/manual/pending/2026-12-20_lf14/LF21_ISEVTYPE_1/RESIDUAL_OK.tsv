@@ -1,0 +1,2 @@
+symbol	reason
+??RCThingFilter_AICreatureHasProperty@@QBE_NABVCThingAICreature@@@Z	respell_batch: the text census greps `CThingFilter_AICreatureHasProperty::operator`, which also matches 3 other landed rows and 3 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x006C4560
