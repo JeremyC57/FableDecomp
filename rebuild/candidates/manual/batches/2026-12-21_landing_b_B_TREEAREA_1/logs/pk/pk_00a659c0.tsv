@@ -1,0 +1,9 @@
+# leaf ?Allocate@CMemoryAllocatorVariableSize@@UAEPAXK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFAlignShift@@YIKKKK@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?SetCurrentAlignment@CMemoryAllocatorBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?StaticAlign@CMemoryAllocatorBase@@SIKK@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?Align@CMemoryAllocatorBase@@QBEKK@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?GetHeaderSize@CMemoryArea@CMemoryAllocatorVariableSize@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?GetDataStart@CMemoryArea@CMemoryAllocatorVariableSize@@QBEPAXXZ
+EQ	EQ	00a64c10	a,a2,b,c	pickany	55	55	y	y	?GetTreeAreaWithSizeGreaterThanOrEqualTo@CMemoryAllocatorVariableSize@@IBEPAVCMemoryArea@1@J@Z
+EQ	EQ	00a656e0	a,b,c	pickany	59	59	y	y	?AllocateMemoryFromExistingChunks@CMemoryAllocatorVariableSize@@QAEPAVCMemoryArea@1@K@Z

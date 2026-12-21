@@ -3,24 +3,9 @@
 // Retail: 0x00a659c0, 140 bytes, virtual thiscall.
 #define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE
 #define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOCATE
+#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_TREEAREA_BODY
 #include "engine/CMemoryAllocatorVariableSize.h"
-// Original best-fit tree walk is visible to this translation unit.
-CMemoryAllocatorVariableSize::CMemoryArea*
-CMemoryAllocatorVariableSize::GetTreeAreaWithSizeGreaterThanOrEqualTo(long size) const
-{
-    CMemoryArea* best = 0;
-    CMemoryArea* area = PTreeRoot;
-    while (area) {
-        if (area->DataSize == size) return area;
-        if (area->DataSize > size) {
-            if (!best || area->DataSize < best->DataSize) best = area;
-            area = area->PLeftChild;
-        } else {
-            area = area->PRightChild;
-        }
-    }
-    return best;
-}
+// GetTreeAreaWithSizeGreaterThanOrEqualTo (0x00A64C10): the header body (TREEAREA_BODY opt-in), one pick-any copy shared with its row.
 void* CMemoryAllocatorVariableSize::Allocate(unsigned long size)
 {
     SetCurrentAlignment();

@@ -1,0 +1,3 @@
+# leaf ?GetTreeAreaWithSizeGreaterThanOrEqualTo@CMemoryAllocatorVariableSize@@IBEPAVCMemoryArea@1@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Find@CTreeAreaUser@?A0xb7c28191@@QBEPAVCMemoryArea@CMemoryAllocatorVariableSize@@J@Z
+NOADDR	NOADDR	-	-	strong	15	-	n	n	?ReferenceGetTreeArea@?A0xb7c28191@@YAPAVCMemoryArea@CMemoryAllocatorVariableSize@@ABUCTreeAreaUser@1@J@Z

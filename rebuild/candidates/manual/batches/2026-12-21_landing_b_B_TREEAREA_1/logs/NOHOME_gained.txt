@@ -1,0 +1,1 @@
+00a64c10	?Find@CTreeAreaUser@?A0xb7c28191@@QBEPAVCMemoryArea@CMemoryAllocatorVariableSize@@J@Z	listed: unbooked, unreached

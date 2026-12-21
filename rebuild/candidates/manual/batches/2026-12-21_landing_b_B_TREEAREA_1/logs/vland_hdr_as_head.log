@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00a64c10   MATCH            PASS   GetTreeAreaWithSizeGreaterThanOrEqualTo
+
+WINS: 1
+  00a64c10 MATCH CMemoryAllocatorVariableSize::?GetTreeAreaWithSizeGreaterThanOrEqualTo@CMemoryAllocatorVariableSize@@IBEPAVCMemoryArea@1@J@Z

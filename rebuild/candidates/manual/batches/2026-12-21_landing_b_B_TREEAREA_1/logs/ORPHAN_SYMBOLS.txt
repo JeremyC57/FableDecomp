@@ -1,0 +1,1 @@
+?AllocateMemoryFromExistingChunks@CMemoryAllocatorVariableSize@@QAEPAUSVarChunk_00a64c10@@J@Z	00a64c10

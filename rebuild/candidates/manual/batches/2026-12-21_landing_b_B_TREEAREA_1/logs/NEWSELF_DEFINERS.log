@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 5 landed candidate objects
+orphan check: symbol cache 5 hits, 0 compiled ($S/orphan_cache)
+  ?GetTreeAreaWithSizeGreaterThanOrEqualTo@CMemoryAllocatorVariableSize@@IBEPAVCMemoryArea@1@J@Z: 1 landed objects define or reference it, 1 not cleared

@@ -153,4 +153,31 @@ inline void CMemoryAllocatorVariableSize::CMemoryAreaChunk::InsertAreaIntoAlloca
 }
 #endif
 
+#if defined(FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOCATE) && defined(FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_TREEAREA_BODY)
+// Opt-in (B3, row 0x00A64C10): the body of FableWin.pdb / Ego_r.pdb
+// ?GetTreeAreaWithSizeGreaterThanOrEqualTo@CMemoryAllocatorVariableSize@@IBEPAVCMemoryArea@1@J@Z, the best-fit walk from PTreeRoot
+// (+0xc34): an exact DataSize (+0x18) match returns at once, else the smallest larger area (left child +0x10 when larger, right
+// child +0x04 when smaller). Retail keeps one out-of-line copy at 0x00A64C10 that Allocate 0x00A659C0 and
+// AllocateMemoryFromExistingChunks 0x00A656E0 call. Inline (pick-any) and not inlined, so the row and its callers emit one
+// identical COMDAT copy instead of a strong same-TU definition.
+#if defined(_MSC_VER)
+__declspec(noinline)
+#endif
+inline CMemoryAllocatorVariableSize::CMemoryArea* CMemoryAllocatorVariableSize::GetTreeAreaWithSizeGreaterThanOrEqualTo(long size) const
+{
+    CMemoryArea* best = 0;
+    CMemoryArea* area = PTreeRoot;
+    while (area) {
+        if (area->DataSize == size) return area;
+        if (area->DataSize > size) {
+            if (!best || area->DataSize < best->DataSize) best = area;
+            area = area->PLeftChild;
+        } else {
+            area = area->PRightChild;
+        }
+    }
+    return best;
+}
+#endif
+
 #endif

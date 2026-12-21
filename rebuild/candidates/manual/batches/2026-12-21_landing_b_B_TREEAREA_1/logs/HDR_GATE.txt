@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_AllocateMemoryFromExistingChunks_00a64c10.cpp: new local class CTreeAreaUser (no shared header)

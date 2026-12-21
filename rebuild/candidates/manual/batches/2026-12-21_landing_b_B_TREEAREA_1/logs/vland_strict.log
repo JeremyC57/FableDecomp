@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00a659c0   RELOCATION_MATCH PASS   Allocate
+
+WINS: 1
+  00a659c0 RELOCATION_MATCH CMemoryAllocatorVariableSize::?Allocate@CMemoryAllocatorVariableSize@@UAEPAXK@Z
