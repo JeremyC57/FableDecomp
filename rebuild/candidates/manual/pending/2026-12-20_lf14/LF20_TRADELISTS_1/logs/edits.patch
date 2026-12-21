@@ -1,0 +1,274 @@
+diff --git a/rebuild/include/engine/CTCInventoryTrade.h b/rebuild/include/engine/CTCInventoryTrade.h
+index dd13e026ff..1987aad148 100644
+--- a/rebuild/include/engine/CTCInventoryTrade.h
++++ b/rebuild/include/engine/CTCInventoryTrade.h
+@@ -351,6 +351,29 @@ public:
+     NUISystem::CComponent* PTop_Level_List;                                        // +0x220
+     NUISystem::CComponent* PCurrentOpenTradeMenu;                                  // +0x224
+     float AccumFadeTime;                                                           // +0x228
++#ifdef FABLE_RETAIL_CTCINVENTORYTRADE_ITEMLISTS_INLINE
++    // Opt-in (LF20, rows 0x0042CD3E / 0x0042CD61 / 0x0042D437 / 0x0042D44A): Ego_r.pdb + FableWin.pdb
++    // ?GetNumberOfSellItems / ?GetNumberOfBuyItems@CTCInventoryTrade@@QBEJPAVCComponent@NUISystem@@@Z and ?RemoveFromItemSellList /
++    // ?RemoveFromItemBuyList@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@@Z, defined in the class header (Ego_r C13 line records:
++    // tc_inventory_trade.hpp lines 151-178, emitted in ui_manager.obj), so retail emits them as pick-any COMDATs in the UI manager's TU
++    // (0x0042CD3E / 0x0042CD61 / 0x0042D437 / 0x0042D44A, called by NUISystem::CManager::Action 0x0041E6D3). The map members' find /
++    // erase(const key&) are STLport's inline wrappers over the out-of-line tree _M_find 0x0042B4F3 / erase 0x0042CDE0, so an includer
++    // also defines FABLE_RETAIL_STLP_TREE_CONSTFIND (const find over _M_find), FABLE_RETAIL_CUTSCENE_SOUND_KEY_LOOKUP_PASS32 (the
++    // non-template _M_find declaration) and FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY before fable_map.h. Default off.
++public:
++    long GetNumberOfSellItems(NUISystem::CComponent* item) const {
++        std::map<NUISystem::CComponent*,std::pair<long,long> >::const_iterator it = ItemsToSell.find(item);
++        if (it != ItemsToSell.end()) return it->second.second;
++        return -1;
++    }
++    long GetNumberOfBuyItems(NUISystem::CComponent* item) const {
++        std::map<NUISystem::CComponent*,std::pair<long,long> >::const_iterator it = ItemsToBuy.find(item);
++        if (it != ItemsToBuy.end()) return it->second.second;
++        return -1;
++    }
++    void RemoveFromItemSellList(NUISystem::CComponent* item) { ItemSellLists.erase(item); }
++    void RemoveFromItemBuyList(NUISystem::CComponent* item) { ItemBuyLists.erase(item); }
++#endif
+ #ifdef FABLE_RETAIL_CTCINVENTORYTRADE_SHOWWARNINGIFNEEDED
+ // Opt-in (agent DEF2, 2026-12-06; row 0x0059DABB): Ego_r.pdb 0x00609C4D / FableWin.pdb 0x0231C570 ?ShowWarningIfNeeded@CTCInventoryTrade@@QAEXXZ
+ // (public, non-virtual; out of line at 0x0059DABB, called by CWorld::EACloseHeroInformationScreen 0x0062B3F0). Declaration only (no layout change).
+diff --git a/rebuild/src/compiled/00/42/CTCInventoryAbilities_AddLearnedExpression_0042d437.cpp b/rebuild/src/compiled/00/42/CTCInventoryAbilities_AddLearnedExpression_0042d437.cpp
+index c53b5f75cf..5148b50217 100644
+--- a/rebuild/src/compiled/00/42/CTCInventoryAbilities_AddLearnedExpression_0042d437.cpp
++++ b/rebuild/src/compiled/00/42/CTCInventoryAbilities_AddLearnedExpression_0042d437.cpp
+@@ -1,12 +1,35 @@
+-// Forward the ADDRESS of the stack argument to a member of the sub-object at
+-// Leaf: ?Add@T@@QAEXH@Z
+-// this+0x20c. __fastcall this=ecx, value=stack (ret 4).
+-#pragma pack(push,1)
+-struct Sub { void Add(int* value); };
+-struct T {
+-    char pad[0x20c];
+-    Sub sub;
+-    void Add(int value);
+-};
+-#pragma pack(pop)
+-void T::Add(int value) { this->sub.Add(&value); }
+\ No newline at end of file
++// CTCInventoryTrade::RemoveFromItemSellList -- the trade screen's item list entry removal: ItemSellLists (+0x20C)
++// Leaf: ?RemoveFromItemSellList@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@@Z
++// Name: Ego_r.pdb (0x0043A79F, release\ui_manager.obj) + FableWin.pdb (0x01B0A853, debug\ui_manager.obj), same spelling; both list the four
++//   trade helpers in this order (GetNumberOfSellItems, GetNumberOfBuyItems, ..., RemoveFromItemSellList, RemoveFromItemBuyList).
++// Retail: Fable.exe @ 0x0042D437, unaligned (size TU), thiscall; called by NUISystem::CManager::Action 0x0041E6D3, which binds this spelling.
++// Body: map::erase(const key&) -> _Rb_tree::erase 0x0042CDE0 (key by reference: `lea eax,[esp+4] ; push eax`), on ItemSellLists (+0x20C) (Ego_r.pdb CTCInventoryTrade member; retail offset in engine/CTCInventoryTrade.h).
++//   The twin 0x0042D44A (ItemBuyLists +0x200) differs only in the member offset.
++// Home linkage: Ego_r C13 line records put the body in tc_inventory_trade.hpp lines 172-174 (the class header), so retail's copy is a
++//   pick-any COMDAT of the UI manager's TU: the body is the header's FABLE_RETAIL_CTCINVENTORYTRADE_ITEMLISTS_INLINE inline, and this
++//   row emits it as the pick-any home through the address-of scaffolding helper (rule-3 home form (b)).
++// No size pragma, as at HEAD: the 19 bytes are the same at /O2, and the build's leafeq has no alignment accept (HEAD align 16 ->
++//   align 1 would need R1c), so the row keeps HEAD's alignment (alignment debt: retail 0x0042D437 / 0x0042D44A are unaligned).
++// Was the made-up ?Add@T@@QAEXH@Z (shared with the twin).
++#define FABLE_RETAIL_CTCINVENTORYTRADE
++#define FABLE_RETAIL_CTCINVENTORYTRADE_CLOSEINVENTORY
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCINVENTORYTRADE_ITEMLISTS_INLINE
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_CONSTFIND
++#define FABLE_RETAIL_CUTSCENE_SOUND_KEY_LOOKUP_PASS32
++#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "engine/NInventory_CTCInventoryBase.h"
++#include "engine/NHeroInformationScreens_CBase.h"
++#include "engine/CEnginePrimitiveHandle.h"
++#include "engine/CTCInventoryTrade.h"
++namespace {   // Fidelity: scaffolding, not retail (emits the inline member as this row's COMDAT; EXTRA_RULES 2026-11-20 form)
++typedef void (CTCInventoryTrade::*RemoveFromItemListPtr)(NUISystem::CComponent*);
++template<RemoveFromItemListPtr F> struct CAddressOfRemoveFromItemSellList { static RemoveFromItemListPtr Get() { return F; } };
++template struct CAddressOfRemoveFromItemSellList<&CTCInventoryTrade::RemoveFromItemSellList>;
++}
+diff --git a/rebuild/src/compiled/00/42/CTCInventoryAbilities_AddLearnedExpression_0042d44a.cpp b/rebuild/src/compiled/00/42/CTCInventoryAbilities_AddLearnedExpression_0042d44a.cpp
+index bf60236acf..1ea6bcb142 100644
+--- a/rebuild/src/compiled/00/42/CTCInventoryAbilities_AddLearnedExpression_0042d44a.cpp
++++ b/rebuild/src/compiled/00/42/CTCInventoryAbilities_AddLearnedExpression_0042d44a.cpp
+@@ -1,12 +1,35 @@
+-// Forward the ADDRESS of the stack argument to a member of the sub-object at
+-// Leaf: ?Add@T@@QAEXH@Z
+-// this+0x200. __fastcall this=ecx, value=stack (ret 4).
+-#pragma pack(push,1)
+-struct Sub { void Add(int* value); };
+-struct T {
+-    char pad[0x200];
+-    Sub sub;
+-    void Add(int value);
+-};
+-#pragma pack(pop)
+-void T::Add(int value) { this->sub.Add(&value); }
+\ No newline at end of file
++// CTCInventoryTrade::RemoveFromItemBuyList -- the trade screen's item list entry removal: ItemBuyLists (+0x200)
++// Leaf: ?RemoveFromItemBuyList@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@@Z
++// Name: Ego_r.pdb (0x0043A7B2, release\ui_manager.obj) + FableWin.pdb (0x01B0A877, debug\ui_manager.obj), same spelling; both list the four
++//   trade helpers in this order (GetNumberOfSellItems, GetNumberOfBuyItems, ..., RemoveFromItemSellList, RemoveFromItemBuyList).
++// Retail: Fable.exe @ 0x0042D44A, unaligned (size TU), thiscall; called by NUISystem::CManager::Action 0x0041E6D3, which binds this spelling.
++// Body: map::erase(const key&) -> _Rb_tree::erase 0x0042CDE0 (key by reference: `lea eax,[esp+4] ; push eax`), on ItemBuyLists (+0x200) (Ego_r.pdb CTCInventoryTrade member; retail offset in engine/CTCInventoryTrade.h).
++//   The twin 0x0042D437 (ItemSellLists +0x20C) differs only in the member offset.
++// Home linkage: Ego_r C13 line records put the body in tc_inventory_trade.hpp lines 176-178 (the class header), so retail's copy is a
++//   pick-any COMDAT of the UI manager's TU: the body is the header's FABLE_RETAIL_CTCINVENTORYTRADE_ITEMLISTS_INLINE inline, and this
++//   row emits it as the pick-any home through the address-of scaffolding helper (rule-3 home form (b)).
++// No size pragma, as at HEAD: the 19 bytes are the same at /O2, and the build's leafeq has no alignment accept (HEAD align 16 ->
++//   align 1 would need R1c), so the row keeps HEAD's alignment (alignment debt: retail 0x0042D437 / 0x0042D44A are unaligned).
++// Was the made-up ?Add@T@@QAEXH@Z (shared with the twin).
++#define FABLE_RETAIL_CTCINVENTORYTRADE
++#define FABLE_RETAIL_CTCINVENTORYTRADE_CLOSEINVENTORY
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCINVENTORYTRADE_ITEMLISTS_INLINE
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_CONSTFIND
++#define FABLE_RETAIL_CUTSCENE_SOUND_KEY_LOOKUP_PASS32
++#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "engine/NInventory_CTCInventoryBase.h"
++#include "engine/NHeroInformationScreens_CBase.h"
++#include "engine/CEnginePrimitiveHandle.h"
++#include "engine/CTCInventoryTrade.h"
++namespace {   // Fidelity: scaffolding, not retail (emits the inline member as this row's COMDAT; EXTRA_RULES 2026-11-20 form)
++typedef void (CTCInventoryTrade::*RemoveFromItemListPtr)(NUISystem::CComponent*);
++template<RemoveFromItemListPtr F> struct CAddressOfRemoveFromItemBuyList { static RemoveFromItemListPtr Get() { return F; } };
++template struct CAddressOfRemoveFromItemBuyList<&CTCInventoryTrade::RemoveFromItemBuyList>;
++}
+diff --git a/rebuild/src/compiled/00/42/global_FIDconflictmaxsize_0042cd3e.cpp b/rebuild/src/compiled/00/42/global_FIDconflictmaxsize_0042cd3e.cpp
+index 3425eeb017..a361dff9c4 100644
+--- a/rebuild/src/compiled/00/42/global_FIDconflictmaxsize_0042cd3e.cpp
++++ b/rebuild/src/compiled/00/42/global_FIDconflictmaxsize_0042cd3e.cpp
+@@ -1,25 +1,36 @@
+-#pragma optimize("s",on)
+-struct BinarySearchTreeOverlay
+-{
+-    void* header;
+-    void* FindLessOrEqual_Copy(const unsigned long* key);
+-};
+-
+-struct FID_conflict_max_size_Overlay
+-{
+-    unsigned char unused[0x150];
+-    BinarySearchTreeOverlay tree;
+-};
+-
+-unsigned long __fastcall FID_conflict_max_size(
+-    FID_conflict_max_size_Overlay* self,
+-    void*,
+-    unsigned long key)
+-{
+-    BinarySearchTreeOverlay* tree = &self->tree;
+-    void* node = tree->FindLessOrEqual_Copy(&key);
+-    if (node != tree->header) {
+-        return *(unsigned long*)((unsigned char*)node + 0x18);
+-    }
+-    return 0xffffffffUL;
+-}
+\ No newline at end of file
++// CTCInventoryTrade::GetNumberOfSellItems -- the trade screen's count for an item component: ItemsToSell (+0x150)
++// Leaf: ?GetNumberOfSellItems@CTCInventoryTrade@@QBEJPAVCComponent@NUISystem@@@Z
++// Name: Ego_r.pdb (0x00439F38, release\ui_manager.obj) + FableWin.pdb (0x01B0A685, debug\ui_manager.obj), same spelling; both list the four
++//   trade helpers in this order (GetNumberOfSellItems, GetNumberOfBuyItems, ..., RemoveFromItemSellList, RemoveFromItemBuyList).
++// Retail: Fable.exe @ 0x0042CD3E, unaligned (size TU), thiscall; called by NUISystem::CManager::Action 0x0041E6D3, which binds this spelling.
++// Body: find -> _M_find 0x0042B4F3; `it->second.second` (node +0x18), else -1, on ItemsToSell (+0x150) (Ego_r.pdb CTCInventoryTrade member; retail offset in engine/CTCInventoryTrade.h).
++//   The twin 0x0042CD61 (ItemsToBuy +0x144) differs only in the member offset.
++// Home linkage: Ego_r C13 line records put the body in tc_inventory_trade.hpp lines 151-158 (the class header), so retail's copy is a
++//   pick-any COMDAT of the UI manager's TU: the body is the header's FABLE_RETAIL_CTCINVENTORYTRADE_ITEMLISTS_INLINE inline, and this
++//   row emits it as the pick-any home through the address-of scaffolding helper (rule-3 home form (b)).
++// Size TU: the pragma sits after the shared headers the class header includes and before the class header, so this inline member is
++//   compiled for size as in retail while the STLport / string inlines keep their homes' state (??9_Rb_tree_base_iterator EQ 0x0041C830).
++// Was the made-up ?FID_conflict_max_size@@YIKPAUFID_conflict_max_size_Overlay@@PAXK@Z (shared with the twin).
++#define FABLE_RETAIL_CTCINVENTORYTRADE
++#define FABLE_RETAIL_CTCINVENTORYTRADE_CLOSEINVENTORY
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCINVENTORYTRADE_ITEMLISTS_INLINE
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_CONSTFIND
++#define FABLE_RETAIL_CUTSCENE_SOUND_KEY_LOOKUP_PASS32
++#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "engine/NInventory_CTCInventoryBase.h"
++#include "engine/NHeroInformationScreens_CBase.h"
++#include "engine/CEnginePrimitiveHandle.h"
++#pragma optimize("s", on)   // size TU (unaligned entry); after the shared headers so their inline copies keep their homes' state
++#include "engine/CTCInventoryTrade.h"
++namespace {   // Fidelity: scaffolding, not retail (emits the inline member as this row's COMDAT; EXTRA_RULES 2026-11-20 form)
++typedef long (CTCInventoryTrade::*GetNumberOfItemsPtr)(NUISystem::CComponent*) const;
++template<GetNumberOfItemsPtr F> struct CAddressOfGetNumberOfSellItems { static GetNumberOfItemsPtr Get() { return F; } };
++template struct CAddressOfGetNumberOfSellItems<&CTCInventoryTrade::GetNumberOfSellItems>;
++}
+diff --git a/rebuild/src/compiled/00/42/global_FIDconflictmaxsize_0042cd61.cpp b/rebuild/src/compiled/00/42/global_FIDconflictmaxsize_0042cd61.cpp
+index 50c4922163..5b119f64ac 100644
+--- a/rebuild/src/compiled/00/42/global_FIDconflictmaxsize_0042cd61.cpp
++++ b/rebuild/src/compiled/00/42/global_FIDconflictmaxsize_0042cd61.cpp
+@@ -1,25 +1,36 @@
+-#pragma optimize("s",on)
+-struct BinarySearchTreeOverlay
+-{
+-    void* header;
+-    void* FindLessOrEqual_Copy(const unsigned long* key);
+-};
+-
+-struct FID_conflict_max_size_Overlay
+-{
+-    unsigned char unused[0x144];
+-    BinarySearchTreeOverlay tree;
+-};
+-
+-unsigned long __fastcall FID_conflict_max_size(
+-    FID_conflict_max_size_Overlay* self,
+-    void*,
+-    unsigned long key)
+-{
+-    BinarySearchTreeOverlay* tree = &self->tree;
+-    void* node = tree->FindLessOrEqual_Copy(&key);
+-    if (node != tree->header) {
+-        return *(unsigned long*)((unsigned char*)node + 0x18);
+-    }
+-    return 0xffffffffUL;
+-}
+\ No newline at end of file
++// CTCInventoryTrade::GetNumberOfBuyItems -- the trade screen's count for an item component: ItemsToBuy (+0x144)
++// Leaf: ?GetNumberOfBuyItems@CTCInventoryTrade@@QBEJPAVCComponent@NUISystem@@@Z
++// Name: Ego_r.pdb (0x00439F6A, release\ui_manager.obj) + FableWin.pdb (0x01B0A76C, debug\ui_manager.obj), same spelling; both list the four
++//   trade helpers in this order (GetNumberOfSellItems, GetNumberOfBuyItems, ..., RemoveFromItemSellList, RemoveFromItemBuyList).
++// Retail: Fable.exe @ 0x0042CD61, unaligned (size TU), thiscall; called by NUISystem::CManager::Action 0x0041E6D3, which binds this spelling.
++// Body: find -> _M_find 0x0042B4F3; `it->second.second` (node +0x18), else -1, on ItemsToBuy (+0x144) (Ego_r.pdb CTCInventoryTrade member; retail offset in engine/CTCInventoryTrade.h).
++//   The twin 0x0042CD3E (ItemsToSell +0x150) differs only in the member offset.
++// Home linkage: Ego_r C13 line records put the body in tc_inventory_trade.hpp lines 160-167 (the class header), so retail's copy is a
++//   pick-any COMDAT of the UI manager's TU: the body is the header's FABLE_RETAIL_CTCINVENTORYTRADE_ITEMLISTS_INLINE inline, and this
++//   row emits it as the pick-any home through the address-of scaffolding helper (rule-3 home form (b)).
++// Size TU: the pragma sits after the shared headers the class header includes and before the class header, so this inline member is
++//   compiled for size as in retail while the STLport / string inlines keep their homes' state (??9_Rb_tree_base_iterator EQ 0x0041C830).
++// Was the made-up ?FID_conflict_max_size@@YIKPAUFID_conflict_max_size_Overlay@@PAXK@Z (shared with the twin).
++#define FABLE_RETAIL_CTCINVENTORYTRADE
++#define FABLE_RETAIL_CTCINVENTORYTRADE_CLOSEINVENTORY
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCINVENTORYTRADE_ITEMLISTS_INLINE
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_CONSTFIND
++#define FABLE_RETAIL_CUTSCENE_SOUND_KEY_LOOKUP_PASS32
++#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "engine/NInventory_CTCInventoryBase.h"
++#include "engine/NHeroInformationScreens_CBase.h"
++#include "engine/CEnginePrimitiveHandle.h"
++#pragma optimize("s", on)   // size TU (unaligned entry); after the shared headers so their inline copies keep their homes' state
++#include "engine/CTCInventoryTrade.h"
++namespace {   // Fidelity: scaffolding, not retail (emits the inline member as this row's COMDAT; EXTRA_RULES 2026-11-20 form)
++typedef long (CTCInventoryTrade::*GetNumberOfItemsPtr)(NUISystem::CComponent*) const;
++template<GetNumberOfItemsPtr F> struct CAddressOfGetNumberOfBuyItems { static GetNumberOfItemsPtr Get() { return F; } };
++template struct CAddressOfGetNumberOfBuyItems<&CTCInventoryTrade::GetNumberOfBuyItems>;
++}

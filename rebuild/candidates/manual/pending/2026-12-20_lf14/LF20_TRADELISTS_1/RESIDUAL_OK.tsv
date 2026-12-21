@@ -1,0 +1,4 @@
+symbol	reason
+?Add@Sub@@QAEXPAH@Z	respell_batch: the text census greps `Sub::Add`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0042CDE0
+?Add@T@@QAEXH@Z	respell_batch: the text census greps `T::Add`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0042D437
+?Add@T@@QAEXH@Z	respell_batch: the text census greps `T::Add`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0042D44A
