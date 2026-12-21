@@ -1,0 +1,6 @@
+SAME	0x00A6B0E0 new self (pickany) v 0x00A6A670 (pickany): ??$__copy_backward@PAV?$CIVCountedPointer@VCManagedTextureData@@@@PAV1@H@std@@YIPAV?$CIVCountedPointer@VCManag [comdat_cmp IDENTICAL]
+SAME	0x00A6B0E0 new self (pickany) v 0x00A6BCD0 (pickany): ??$__copy_backward@PAV?$CIVCountedPointer@VCManagedTextureData@@@@PAV1@H@std@@YIPAV?$CIVCountedPointer@VCManag [comdat_cmp IDENTICAL]
+SAME	0x00A6B340 new self (pickany) v 0x00A6A670 (pickany): ??$uninitialized_fill_n@PAV?$CIVCountedPointer@VCManagedTextureData@@@@IV1@@std@@YIPAV?$CIVCountedPointer@VCMa [comdat_cmp IDENTICAL]
+SAME	0x00A6B340 new self (pickany) v 0x00A6BCD0 (pickany): ??$uninitialized_fill_n@PAV?$CIVCountedPointer@VCManagedTextureData@@@@IV1@@std@@YIPAV?$CIVCountedPointer@VCMa [comdat_cmp IDENTICAL]
+SAME	0x00A6B700 new self (pickany) v 0x00A6A670 (pickany): ??$__destroy_aux@PAV?$CIVCountedPointer@VCManagedTextureData@@@@@std@@YIXPAV?$CIVCountedPointer@VCManagedTextu [comdat_cmp IDENTICAL]
+SAME	0x00A957C0 new self (pickany) v 0x00A97BE0 (pickany): ??$__uninitialized_copy@PAV?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@PAV1@@std@@YIPAV?$CIVCountedPoin [comdat_cmp IDENTICAL]

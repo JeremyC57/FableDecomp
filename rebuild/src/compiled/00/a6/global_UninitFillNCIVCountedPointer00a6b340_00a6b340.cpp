@@ -1,30 +1,15 @@
-// _global::UninitFillN_CIVCountedPointer_00a6b340(CIVCountedPointer* first, unsigned long count, const CIVCountedPointer& value) -- placement-copy `count` intrusive counted pointers (pointee IVRefCount bumped), return the advanced pointer
-// Leaf: UninitFillN_CIVCountedPointer_00a6b340
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6B340, 41 bytes. No callees.
-//
-// Retail bytes:  test edx,edx ; mov eax,ecx ; jbe E ; mov ecx,[value] ; push esi ; mov esi,edx ;
-//   L: test eax,eax ; je S ; mov edx,[ecx] ; test edx,edx ; mov [eax],edx ; je S ; inc [edx+4] ;
-//   S: add eax,4 ; dec esi ; jne L ; pop esi ; E: ret 4
-// Dinkumware `_Uninit_fill_n` (__fastcall: first in ecx, count in edx, the value reference the
-// only stack argument -> `ret 4`: this instantiation's caller passes no allocator). The manifest
-// label is propagated; the bytes copy a 4-byte CIVCountedPointer whose pointee keeps its
-// intrusive count at +4 (engine/CIVCountedPointeeBase.h: vptr +0, IVRefCount +4). The only caller
-// is the manifest's Vector_InsertN_DetailPlacementGrid (0x00A6BCD0).
-#include <new>
+// std::uninitialized_fill_n<CIVCountedPointer<CManagedTextureData>*, unsigned int, CIVCountedPointer<CManagedTextureData> > -- STLport 4.6 _uninitialized.h: copy-construct n intrusive texture-data pointers at first (AddRef each pointee), return the end.
+// Leaf: ??$uninitialized_fill_n@PAV?$CIVCountedPointer@VCManagedTextureData@@@@IV1@@std@@YIPAV?$CIVCountedPointer@VCManagedTextureData@@@@PAV1@IABV1@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6B340, 41 bytes, __fastcall (first ecx, n edx), ret 4. MATCH; out of line and __fastcall through the header's existing
+//   FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE opt-in (no per-row flag). Self respell onto the shared headers (pick-any COMDAT, one explicit instantiation).
+// Identity: spelt as its caller vector<CIVCountedPointer<CManagedTextureData> >::_M_fill_insert 0x00A6BCD0 binds it (reloc_bindings); every shared COMDAT
+//   comdat_cmp IDENTICAL to 0x00A6BCD0 (HEAD and ported). Element type as the sibling landed __uninitialized_copy 0x00A6AFD0 (CPreallocTexturePool::Textures).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
 #include "engine/CIVCountedPointeeBase.h"
-
-struct CIVCountedPointer {
-    CIVCountedPointeeBase* Object;
-    CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object)
-    {
-        if (Object)
-            ++Object->IVRefCount;
-    }
-};
-
-CIVCountedPointer* __fastcall UninitFillN_CIVCountedPointer_00a6b340(CIVCountedPointer* first, unsigned long count, const CIVCountedPointer& value)
-{
-    for (; 0 < count; --count, ++first)
-        new (first) CIVCountedPointer(value);
-    return first;
-}
+#include "engine/CIVCountedPointer.h"
+class CManagedTextureData;
+template CIVCountedPointer<CManagedTextureData>* FABLE_FASTCALL std::uninitialized_fill_n<CIVCountedPointer<CManagedTextureData>*, unsigned int, CIVCountedPointer<CManagedTextureData> >(CIVCountedPointer<CManagedTextureData>*, unsigned int, const CIVCountedPointer<CManagedTextureData>&);

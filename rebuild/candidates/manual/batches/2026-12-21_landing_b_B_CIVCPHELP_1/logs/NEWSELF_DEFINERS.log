@@ -1,0 +1,7 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 28172 landed candidate objects
+orphan check: symbol cache 28172 hits, 0 compiled ($S/orphan_cache)
+  ??$__copy_backward@PAV?$CIVCountedPointer@VCManagedTextureData@@@@PAV1@H@std@@YIPAV?$CIVCountedPointer@VCManagedTextureData@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__destroy_aux@PAV?$CIVCountedPointer@VCManagedTextureData@@@@@std@@YIXPAV?$CIVCountedPointer@VCManagedTextureData@@@@0ABU__false_type@0@@Z: 4 landed objects define or reference it, 4 not cleared
+  ??$__uninitialized_copy@PAV?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@PAV1@@std@@YIPAV?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@PAV1@00ABU__false_type@0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$uninitialized_fill_n@PAV?$CIVCountedPointer@VCManagedTextureData@@@@IV1@@std@@YIPAV?$CIVCountedPointer@VCManagedTextureData@@@@PAV1@IABV1@@Z: 1 landed objects define or reference it, 1 not cleared

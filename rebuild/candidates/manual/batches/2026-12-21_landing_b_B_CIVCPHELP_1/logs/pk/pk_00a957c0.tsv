@@ -1,0 +1,5 @@
+# leaf ??$__uninitialized_copy@PAV?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@PAV1@@std@@YIPAV?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@PAV1@00ABU__false_type@0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??$_Construct@V?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@V1@@std@@YAXPAV?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@ABV1@@Z

@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00a6b0e0   MATCH            PASS   __copy_backward
+00a6b340   MATCH            PASS   uninitialized_fill_n
+00a6b700   MATCH            PASS   __destroy_aux
+00a6bcd0   RELOCATION_MATCH PASS   _M_fill_insert
+
+WINS: 4
+  00a6b0e0 MATCH std::??$__copy_backward@PAV?$CIVCountedPointer@VCManagedTextureData@@@@PAV1@H@std@@YIPAV?$CIVCountedPointer@VCManagedTextureData@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00a6b340 MATCH _global::??$uninitialized_fill_n@PAV?$CIVCountedPointer@VCManagedTextureData@@@@IV1@@std@@YIPAV?$CIVCountedPointer@VCManagedTextureData@@@@PAV1@IABV1@@Z
+  00a6b700 MATCH _global::??$__destroy_aux@PAV?$CIVCountedPointer@VCManagedTextureData@@@@@std@@YIXPAV?$CIVCountedPointer@VCManagedTextureData@@@@0ABU__false_type@0@@Z
+  00a6bcd0 RELOCATION_MATCH std::vector::?_M_fill_insert@?$vector@V?$CIVCountedPointer@VCManagedTextureData@@@@V?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@@std@@QAEXPAV?$CIVCountedPointer@VCManagedTextureData@@@@IABV3@@Z

@@ -1,0 +1,2 @@
+00a6bcd0 no-home debt copy changed: ??1?$CIVCountedPointer@VCManagedTextureData@@@@QAE@XZ
+00a6bcd0 no-home debt copy changed: ??4?$CIVCountedPointer@VCManagedTextureData@@@@QAEAAV0@ABV0@@Z

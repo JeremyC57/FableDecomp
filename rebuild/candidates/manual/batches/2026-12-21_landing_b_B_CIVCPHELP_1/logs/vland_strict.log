@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00a957c0   MATCH            PASS   __uninitialized_copy
+
+WINS: 1
+  00a957c0 MATCH _global::??$__uninitialized_copy@PAV?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@PAV1@@std@@YIPAV?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@PAV1@00ABU__false_type@0@@Z

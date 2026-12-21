@@ -1,0 +1,9 @@
+??$_Construct@V?$CIVCountedPointer@VCManagedTextureData@@@@V1@@std@@YAXPAV?$CIVCountedPointer@VCManagedTextureData@@@@ABV1@@Z
+??$__copy_backward_ptrs@PAV?$CIVCountedPointer@VCManagedTextureData@@@@PAV1@@std@@YAPAV?$CIVCountedPointer@VCManagedTextureData@@@@PAV1@00ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAV?$CIVCountedPointer@VCManagedTextureData@@@@IV1@@std@@YAPAV?$CIVCountedPointer@VCManagedTextureData@@@@PAV1@IABV1@ABU__false_type@0@@Z
+??0?$CIVCountedPointer@VCManagedTextureData@@@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+??1?$CIVCountedPointer@VCManagedTextureData@@@@QAE@XZ
+??4?$CIVCountedPointer@VCManagedTextureData@@@@QAEAAV0@ABV0@@Z
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ

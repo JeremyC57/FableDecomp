@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	00a6b0e0	split_unknown	->	agree_descriptive	1	??$__copy_backward@PAV?$CIVCountedPointer@VCManagedTextureData@@@@PAV1@H@std@@YIPAV?$CIVCountedPointer@VCManagedTextureData@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	00a6b340	split_unknown	->	agree_descriptive	1	??$uninitialized_fill_n@PAV?$CIVCountedPointer@VCManagedTextureData@@@@IV1@@std@@YIPAV?$CIVCountedPointer@VCManagedTextureData@@@@PAV1@IABV1@@Z
+MOVE	00a957c0	split_unknown	->	agree_descriptive	1	??$__uninitialized_copy@PAV?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@PAV1@@std@@YIPAV?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@PAV1@00ABU__false_type@0@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

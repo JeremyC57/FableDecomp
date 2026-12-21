@@ -1,25 +1,15 @@
-// _Destroy_range<CCountedPointer*> -- release every counted pointer in [first, last) (count at +4, virtual slot 1 destroys at zero, field nulled)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6B700, oracle length 50 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; push edi ; mov edi,edx ; mov esi,ecx ; cmp esi,edi ; je R ; (pad) ; L: mov ecx,[esi] ; test ecx,ecx ; je N ; dec dword ptr [ecx+4] ; jne Z ; mov eax,[ecx] ; call [eax+4] ; Z: mov dword ptr [esi],0 ; N: ; add esi,0x4 ; cmp esi,edi ; jne L ; R: pop edi ; pop esi ; ret 4
-// Dinkumware `_Destroy_range` over 4-byte elements: each counted pointer releases its object through CObject::Release (the count at +4, virtual slot 1 at zero) and nulls its field. Fastcall: first in ecx, last in edx; a trailing stack argument (the allocator) is unused. The manifest label is
-// propagated; the element type is opaque. One of 8 bodies of this shape.
-struct CObject {
-    virtual void v00();
-    virtual void Destroy();                // slot 1
-    long m_references;                     // +4
-    void Release() { if (--m_references == 0) Destroy(); }
-};
-
-struct CCountedPointer {
-    CObject* m_p;
-    ~CCountedPointer() { if (m_p) { m_p->Release(); m_p = 0; } }
-};
-
-void __fastcall Destroy_00a6b700(CCountedPointer* first, CCountedPointer* last, long unused)
-{
-    for (; first != last; ++first)
-        first->~CCountedPointer();
-}
+// std::__destroy_aux<CIVCountedPointer<CManagedTextureData>*> -- STLport 4.6 _construct.h: destroy [first, last), each CIVCountedPointer destructor inlined (release the pointee, null the field).
+// Leaf: ??$__destroy_aux@PAV?$CIVCountedPointer@VCManagedTextureData@@@@@std@@YIXPAV?$CIVCountedPointer@VCManagedTextureData@@@@0ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6B700, 50 bytes, __fastcall (first ecx, last edx), ret 4. MATCH; __fastcall through the header's existing
+//   FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL opt-in (no per-row flag). Self respell onto the shared headers (pick-any COMDAT, one explicit instantiation).
+// Identity: spelt as its callers vector<CIVCountedPointer<CManagedTextureData> >::_M_insert_overflow 0x00A6BA60, CArray<..>::DeallocateMemory 0x00A6BE40
+//   and resize 0x00A6C020 bind it (reloc_bindings; none emits a copy). ~CPreallocTexturePool 0x00A6BFC0 binds it as `V__false_type` from its row-local std model.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/CIVCountedPointeeBase.h"
+#include "engine/CIVCountedPointer.h"
+class CManagedTextureData;
+template void FABLE_FASTCALL std::__destroy_aux<CIVCountedPointer<CManagedTextureData>*>(CIVCountedPointer<CManagedTextureData>*, CIVCountedPointer<CManagedTextureData>*, const std::__false_type&);
