@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00937b10   RELOCATION_MATCH PASS   FindUndiscoveredUnconsciousPerson
+00937c20   RELOCATION_MATCH PASS   FindUnconsciousPerson
+
+WINS: 2
+  00937b10 RELOCATION_MATCH CAIStateGroup_MinionReactToUnconsciousPerson::?FindUndiscoveredUnconsciousPerson@CAIStateGroup_MinionReactToUnconsciousPerson@@ABEPAVCThingCreatureBase@@XZ
+  00937c20 RELOCATION_MATCH CAIStateGroup_MinionReactToUnconsciousPerson::?FindUnconsciousPerson@CAIStateGroup_MinionReactToUnconsciousPerson@@ABEPAVCThingCreatureBase@@XZ

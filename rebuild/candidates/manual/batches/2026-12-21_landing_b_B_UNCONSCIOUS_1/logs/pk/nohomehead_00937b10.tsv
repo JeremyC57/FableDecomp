@@ -1,0 +1,16 @@
+??$?VVCThingFilter_IsAICreatureAwareOf@@VCThingFilter_IsUnconscious@@@@YA?AV?$CFilter_Bind2@VCThingFilter_IsAICreatureAwareOf@@VCThingFilter_IsUnconscious@@@@ABVCThingFilter_IsAICreatureAwareOf@@ABVCThingFilter_IsUnconscious@@@Z
+??$?VVCThingFilter_IsAICreatureAwareOf@@VCThingFilter_IsUnconscious@@VCThingFilter_IsAnAlly@@@@YA?AV?$CFilter_Bind3@VCThingFilter_IsAICreatureAwareOf@@VCThingFilter_IsUnconscious@@VCThingFilter_IsAnAlly@@@@ABV?$CFilter_Bind2@VCThingFilter_IsAICreatureAwareOf@@VCThingFilter_IsUnconscious@@@@ABVCThingFilter_IsAnAlly@@@Z
+??$?VVCThingFilter_IsAICreatureAwareOf@@VCThingFilter_IsUnconscious@@VCThingFilter_IsAnAlly@@U?$unary_negate_@VCThingFilter_HasBeenDiscovered@@@@@@YA?AV?$CFilter_Bind4@VCThingFilter_IsAICreatureAwareOf@@VCThingFilter_IsUnconscious@@VCThingFilter_IsAnAlly@@U?$unary_negate_@VCThingFilter_HasBeenDiscovered@@@@@@ABV?$CFilter_Bind3@VCThingFilter_IsAICreatureAwareOf@@VCThingFilter_IsUnconscious@@VCThingFilter_IsAnAlly@@@@ABU?$unary_negate_@VCThingFilter_HasBeenDiscovered@@@@@Z
+??$not1_@VCThingFilter_HasBeenDiscovered@@@@YA?AU?$unary_negate_@VCThingFilter_HasBeenDiscovered@@@@ABVCThingFilter_HasBeenDiscovered@@@Z
+??0?$CFilter_Bind2@VCThingFilter_IsAICreatureAwareOf@@VCThingFilter_IsUnconscious@@@@QAE@ABVCThingFilter_IsAICreatureAwareOf@@ABVCThingFilter_IsUnconscious@@@Z
+??0?$CFilter_Bind3@VCThingFilter_IsAICreatureAwareOf@@VCThingFilter_IsUnconscious@@VCThingFilter_IsAnAlly@@@@QAE@ABV?$CFilter_Bind2@VCThingFilter_IsAICreatureAwareOf@@VCThingFilter_IsUnconscious@@@@ABVCThingFilter_IsAnAlly@@@Z
+??0?$CFilter_Bind4@VCThingFilter_IsAICreatureAwareOf@@VCThingFilter_IsUnconscious@@VCThingFilter_IsAnAlly@@U?$unary_negate_@VCThingFilter_HasBeenDiscovered@@@@@@QAE@ABV?$CFilter_Bind3@VCThingFilter_IsAICreatureAwareOf@@VCThingFilter_IsUnconscious@@VCThingFilter_IsAnAlly@@@@ABU?$unary_negate_@VCThingFilter_HasBeenDiscovered@@@@@Z
+??0?$unary_negate_@VCThingFilter_HasBeenDiscovered@@@@QAE@ABVCThingFilter_HasBeenDiscovered@@@Z
+??0C2DBoxI@@QAE@JJJJ@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0CThingCompare_Nearest@@QAE@ABVC3DVector@@@Z
+??0CThingFilter_HasBeenDiscovered@@QAE@XZ
+??0CThingFilter_IsAICreatureAwareOf@@QAE@PBVCThing@@@Z
+??0CThingFilter_IsAnAlly@@QAE@PBVCThing@@@Z
+??0CThingFilter_IsUnconscious@@QAE@XZ
+?GetConstantFPS@CMainGameComponent@@SIJXZ
