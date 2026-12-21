@@ -1,0 +1,5 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0042cd3e	LF20	respell	X_self	self_other	?GetNumberOfSellItems@CTCInventoryTrade@@QBEJPAVCComponent@NUISystem@@@Z	0042cd3e	
+0042cd61	LF20	respell	X_self	self_other	?GetNumberOfBuyItems@CTCInventoryTrade@@QBEJPAVCComponent@NUISystem@@@Z	0042cd61	
+0042d437	LF20	respell	X_self	self_other	?RemoveFromItemSellList@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@@Z	0042d437	
+0042d44a	LF20	respell	X_self	self_other	?RemoveFromItemBuyList@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@@Z	0042d44a	
