@@ -1705,3 +1705,15 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   - A new shared-header declaration-only opt-in needs the same evidence; it is not a way round the check.
 - Held rows stay claimed (LF1.txt or a held list that owned.py reads), so GEN batches never generate a name for a row whose T is fixed.
 - A sandwich whose T contradicts itself is no evidence: the T already has that member at another address. Those rows go back to GEN as Q/iii, with the contradiction in the note.
+
+## 2026-12-21 owner decisions: vendor rows, B's band, CX1's claims (after the FZ1 feasibility review)
+- Vendor rows (GameCODA / libpk, DirectShow, vorbis and the like). Owner, verbatim: "You can generate, but double check that there isnt a name available in the sdk."
+  - Before a generated name, search the vendor SDK / source tree for that function: headers, sources, .def / .map / .lib exports, debug strings.
+  - Any SDK name found wins, as a one-source descriptive name (or proven if a PDB set agrees).
+  - Otherwise a generated <stem>_<addr> name under the generated-names rules, and the note says the SDK was searched.
+- Account B's band while B is paused. Owner: "Take it while paused". A's agents may work rows in B's band (B_LIST.tsv) except rows in a B kit that is shipped but not landed, or in B's own in-flight state. Each release is logged in the coordination log so B skips those rows when it resumes.
+- CX1's claims. Owner: release them. $S/p7_inflight/CX1_owned.txt (952 addresses; last CX1 kit 12-20 22:50) is released. CX1's saved state stays in the repo; a restarted CX1 takes a fresh claim list.
+- Plan (FZ1 feasibility, $S/fz1/FEASIBILITY.md):
+  - Run the full link probe once, after GEN_B03 lands and a FINAL_OK refresh, at a pinned sha. Until then the tracker is the proxy.
+  - No new caller-respell tool: the existing respell_batch / brebind path gets one counted dry run.
+  - Three agents: GEN (B03, then vendor and B-band stand-ins), STLport family ports (groups 1 and 2 together), and PDB-named self-side rows.
