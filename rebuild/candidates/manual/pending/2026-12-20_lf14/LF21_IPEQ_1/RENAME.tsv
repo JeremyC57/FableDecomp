@@ -1,0 +1,7 @@
+old	new	address	note
+?thingbuilding_ip_equal@@YI_NPAUCIntelligentPointer@@0@Z	??$?8VCThingBuilding@@@@YI_NABV?$CIntelligentPointer@VCThingBuilding@@@@0@Z	0065d655	the self (respell_batch)
+?operator_eq_CThingBuilding_@@YI_NPAUCIntelligentPointer_CThingBuilding_@@0@Z	??$?8VCThingAICreature@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@0@Z	0065d673	the self (respell_batch)
+?thingbuilding_ip_equal@@YI_NPAUCIntelligentPointer@@0@Z	??$?8VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@0@Z	0065d691	the self (respell_batch)
+?thingbuilding_ip_equal@@YI_NPAUCIntelligentPointer@@0@Z	??$?8VCThingObject@@@@YI_NABV?$CIntelligentPointer@VCThingObject@@@@0@Z	0065d6b6	the self (respell_batch)
+?thingbuilding_ip_equal@@YI_NPAUCIntelligentPointer@@0@Z	??$?8VCThingTrackNode@@@@YI_NABV?$CIntelligentPointer@VCThingTrackNode@@@@0@Z	0065d6db	the self (respell_batch)
+?thingbuilding_ip_equal@@YI_NPAUCIntelligentPointer@@0@Z	??$?8VCThingMarker@@@@YI_NABV?$CIntelligentPointer@VCThingMarker@@@@0@Z	0065d700	the self (respell_batch)

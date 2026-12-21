@@ -1,0 +1,7 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0065d655	LF21	respell	X_self	self_other	??$?8VCThingBuilding@@@@YI_NABV?$CIntelligentPointer@VCThingBuilding@@@@0@Z	0065d655	
+0065d673	LF21	respell	X_self	self_other	??$?8VCThingAICreature@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@0@Z	0065d673	
+0065d691	LF21	respell	X_self	self_other	??$?8VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@0@Z	0065d691	
+0065d6b6	LF21	respell	X_self	self_other	??$?8VCThingObject@@@@YI_NABV?$CIntelligentPointer@VCThingObject@@@@0@Z	0065d6b6	
+0065d6db	LF21	respell	X_self	self_other	??$?8VCThingTrackNode@@@@YI_NABV?$CIntelligentPointer@VCThingTrackNode@@@@0@Z	0065d6db	
+0065d700	LF21	respell	X_self	self_other	??$?8VCThingMarker@@@@YI_NABV?$CIntelligentPointer@VCThingMarker@@@@0@Z	0065d700	

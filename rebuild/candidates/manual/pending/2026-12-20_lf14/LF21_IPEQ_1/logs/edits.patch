@@ -1,0 +1,229 @@
+diff --git a/rebuild/src/compiled/00/65/global_operatorCThingBuilding_0065d655.cpp b/rebuild/src/compiled/00/65/global_operatorCThingBuilding_0065d655.cpp
+index bf2b7773d8..e7957dcde2 100644
+--- a/rebuild/src/compiled/00/65/global_operatorCThingBuilding_0065d655.cpp
++++ b/rebuild/src/compiled/00/65/global_operatorCThingBuilding_0065d655.cpp
+@@ -1,16 +1,16 @@
++// operator==(const CIntelligentPointer<CThingBuilding>& first, const CIntelligentPointer<CThingBuilding>& second) -- the two pointers' items are equal
++// Leaf: ??$?8VCThingBuilding@@@@YI_NABV?$CIntelligentPointer@VCThingBuilding@@@@0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0065D655, 30 bytes, __fastcall (ecx = first, edx = second): CBaseIntelligentPointer::GetPItem 0x00A01B50 on
++//   each, then `sub ; neg ; sbb ; inc` to a bool.
++// Identity (LF21; was the stand-in free function ?thingbuilding_ip_equal@@YI_NPAUCIntelligentPointer@@0@Z, shared by nine rows): Ego_r.pdb + FableWin.pdb ??$?8VCThingBuilding@@@@YI_NABV?$CIntelligentPointer@VCThingBuilding@@@@0@Z.
++//   Ten byte-identical bodies (0x0065D655 .. 0x007C2880) differ only in their element type, so each address takes its name from its caller:
++//   the landed list<CIntelligentPointer<CThingBuilding> >::remove 0x0065DDDB (call 0x0065DDF6) binds this exact spelling here (curbind,
++//   current sha). Symbol map: OPEN.
++// Shape: engine/CIntelligentPointer.h's CIntelligentPointer<T> == CIntelligentPointer<T> (the FableWin02179d3e body, under its existing opt-in
++//   FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST; this unit uses only that operator), explicitly instantiated.
++#include "rebuild_abi.h"
+ class CThingBuilding;
+-
+-struct CIntelligentPointer {
+-    CThingBuilding* p;
+-};
+-
+-// callee at 0xa01b50: CIntelligentPointer<CThingBuilding>::Get / dereference
+-class CBaseObject;
+-class CBaseIntelligentPointer { public:
+-    CBaseObject* GetPItem() const;   // 0x00A01B50 (Ego_r.pdb ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ)
+-};
+-
+-bool __fastcall thingbuilding_ip_equal(CIntelligentPointer* a, CIntelligentPointer* b)
+-{
+-    return ((CBaseIntelligentPointer*)a)->GetPItem() == ((CBaseIntelligentPointer*)b)->GetPItem();
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
++#include "engine/CIntelligentPointer.h"
++template bool FABLE_FASTCALL operator==(const CIntelligentPointer<CThingBuilding>& first, const CIntelligentPointer<CThingBuilding>& second);
+diff --git a/rebuild/src/compiled/00/65/global_operatorCThingBuilding_0065d673.cpp b/rebuild/src/compiled/00/65/global_operatorCThingBuilding_0065d673.cpp
+index fb6de4f8f2..723f113cad 100644
+--- a/rebuild/src/compiled/00/65/global_operatorCThingBuilding_0065d673.cpp
++++ b/rebuild/src/compiled/00/65/global_operatorCThingBuilding_0065d673.cpp
+@@ -1,20 +1,16 @@
+-// Byte-exact reconstruction of operator==(CIntelligentPointer<CThingBuilding>&, CIntelligentPointer<CThingBuilding>&) @ 0x0065d673
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-class CBaseObject;
+-class CBaseObjectPointer;
++// operator==(const CIntelligentPointer<CThingAICreature>& first, const CIntelligentPointer<CThingAICreature>& second) -- the two pointers' items are equal
++// Leaf: ??$?8VCThingAICreature@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0065D673, 30 bytes, __fastcall (ecx = first, edx = second): CBaseIntelligentPointer::GetPItem 0x00A01B50 on
++//   each, then `sub ; neg ; sbb ; inc` to a bool.
++// Identity (LF21; was the made-up ?operator_eq_CThingBuilding_@@YI_NPAUCIntelligentPointer_CThingBuilding_@@0@Z, a wrong element type): FableWin.pdb (one PDB) ??$?8VCThingAICreature@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@0@Z.
++//   Ten byte-identical bodies (0x0065D655 .. 0x007C2880) differ only in their element type, so each address takes its name from its caller:
++//   the landed list<CIntelligentPointer<CThingAICreature> >::remove 0x0065DE48 (call 0x0065DE63) binds this exact spelling here (curbind,
++//   current sha). Symbol map: OPEN.
++// Shape: engine/CIntelligentPointer.h's CIntelligentPointer<T> == CIntelligentPointer<T> (the FableWin02179d3e body, under its existing opt-in
++//   FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST; this unit uses only that operator), explicitly instantiated.
++#include "rebuild_abi.h"
++class CThingAICreature;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
+ #include "engine/CIntelligentPointer.h"
+-class CThingBuilding;
+-
+-struct CIntelligentPointer_CThingBuilding_ {
+-    CThingBuilding* Get();
+-};
+-
+-// retail 0xa01b50 = CIntelligentPointer<CThingBuilding>::Get, this-in-ecx.
+-// modeled as __fastcall free fn (self in ecx). extern so a real call is emitted.
+-
+-bool __fastcall operator_eq_CThingBuilding_(CIntelligentPointer_CThingBuilding_* lhs,
+-                                            CIntelligentPointer_CThingBuilding_* rhs)
+-{
+-    return ((CThingBuilding*)(((CBaseIntelligentPointer*)(lhs))->GetPItem())) == ((CThingBuilding*)(((CBaseIntelligentPointer*)(rhs))->GetPItem()));
+-}
+\ No newline at end of file
++template bool FABLE_FASTCALL operator==(const CIntelligentPointer<CThingAICreature>& first, const CIntelligentPointer<CThingAICreature>& second);
+diff --git a/rebuild/src/compiled/00/65/global_operatorCThingBuilding_0065d691.cpp b/rebuild/src/compiled/00/65/global_operatorCThingBuilding_0065d691.cpp
+index bf2b7773d8..6cc168cd85 100644
+--- a/rebuild/src/compiled/00/65/global_operatorCThingBuilding_0065d691.cpp
++++ b/rebuild/src/compiled/00/65/global_operatorCThingBuilding_0065d691.cpp
+@@ -1,16 +1,16 @@
+-class CThingBuilding;
+-
+-struct CIntelligentPointer {
+-    CThingBuilding* p;
+-};
+-
+-// callee at 0xa01b50: CIntelligentPointer<CThingBuilding>::Get / dereference
+-class CBaseObject;
+-class CBaseIntelligentPointer { public:
+-    CBaseObject* GetPItem() const;   // 0x00A01B50 (Ego_r.pdb ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ)
+-};
+-
+-bool __fastcall thingbuilding_ip_equal(CIntelligentPointer* a, CIntelligentPointer* b)
+-{
+-    return ((CBaseIntelligentPointer*)a)->GetPItem() == ((CBaseIntelligentPointer*)b)->GetPItem();
+-}
+\ No newline at end of file
++// operator==(const CIntelligentPointer<CThing>& first, const CIntelligentPointer<CThing>& second) -- the two pointers' items are equal
++// Leaf: ??$?8VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0065D691, 30 bytes, __fastcall (ecx = first, edx = second): CBaseIntelligentPointer::GetPItem 0x00A01B50 on
++//   each, then `sub ; neg ; sbb ; inc` to a bool.
++// Identity (LF21; was the stand-in free function ?thingbuilding_ip_equal@@YI_NPAUCIntelligentPointer@@0@Z, shared by nine rows): FableWin.pdb (one PDB) ??$?8VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@0@Z.
++//   Ten byte-identical bodies (0x0065D655 .. 0x007C2880) differ only in their element type, so each address takes its name from its caller:
++//   the landed list<CIntelligentPointer<CThing> >::remove 0x0065DE8A (call 0x0065DEA5) binds this exact spelling here (curbind,
++//   current sha). Symbol map: OPEN.
++// Shape: engine/CIntelligentPointer.h's CIntelligentPointer<T> == CIntelligentPointer<T> (the FableWin02179d3e body, under its existing opt-in
++//   FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST; this unit uses only that operator), explicitly instantiated.
++#include "rebuild_abi.h"
++class CThing;
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
++#include "engine/CIntelligentPointer.h"
++template bool FABLE_FASTCALL operator==(const CIntelligentPointer<CThing>& first, const CIntelligentPointer<CThing>& second);
+diff --git a/rebuild/src/compiled/00/65/global_operatorCThingBuilding_0065d6b6.cpp b/rebuild/src/compiled/00/65/global_operatorCThingBuilding_0065d6b6.cpp
+index bf2b7773d8..612fccf198 100644
+--- a/rebuild/src/compiled/00/65/global_operatorCThingBuilding_0065d6b6.cpp
++++ b/rebuild/src/compiled/00/65/global_operatorCThingBuilding_0065d6b6.cpp
+@@ -1,16 +1,16 @@
+-class CThingBuilding;
+-
+-struct CIntelligentPointer {
+-    CThingBuilding* p;
+-};
+-
+-// callee at 0xa01b50: CIntelligentPointer<CThingBuilding>::Get / dereference
+-class CBaseObject;
+-class CBaseIntelligentPointer { public:
+-    CBaseObject* GetPItem() const;   // 0x00A01B50 (Ego_r.pdb ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ)
+-};
+-
+-bool __fastcall thingbuilding_ip_equal(CIntelligentPointer* a, CIntelligentPointer* b)
+-{
+-    return ((CBaseIntelligentPointer*)a)->GetPItem() == ((CBaseIntelligentPointer*)b)->GetPItem();
+-}
+\ No newline at end of file
++// operator==(const CIntelligentPointer<CThingObject>& first, const CIntelligentPointer<CThingObject>& second) -- the two pointers' items are equal
++// Leaf: ??$?8VCThingObject@@@@YI_NABV?$CIntelligentPointer@VCThingObject@@@@0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0065D6B6, 30 bytes, __fastcall (ecx = first, edx = second): CBaseIntelligentPointer::GetPItem 0x00A01B50 on
++//   each, then `sub ; neg ; sbb ; inc` to a bool.
++// Identity (LF21; was the stand-in free function ?thingbuilding_ip_equal@@YI_NPAUCIntelligentPointer@@0@Z, shared by nine rows): FableWin.pdb (one PDB) ??$?8VCThingObject@@@@YI_NABV?$CIntelligentPointer@VCThingObject@@@@0@Z.
++//   Ten byte-identical bodies (0x0065D655 .. 0x007C2880) differ only in their element type, so each address takes its name from its caller:
++//   the landed list<CIntelligentPointer<CThingObject> >::remove 0x0065DF0F (call 0x0065DF2A) binds this exact spelling here (curbind,
++//   current sha). Symbol map: OPEN.
++// Shape: engine/CIntelligentPointer.h's CIntelligentPointer<T> == CIntelligentPointer<T> (the FableWin02179d3e body, under its existing opt-in
++//   FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST; this unit uses only that operator), explicitly instantiated.
++#include "rebuild_abi.h"
++class CThingObject;
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
++#include "engine/CIntelligentPointer.h"
++template bool FABLE_FASTCALL operator==(const CIntelligentPointer<CThingObject>& first, const CIntelligentPointer<CThingObject>& second);
+diff --git a/rebuild/src/compiled/00/65/global_operatorCThingBuilding_0065d6db.cpp b/rebuild/src/compiled/00/65/global_operatorCThingBuilding_0065d6db.cpp
+index bf2b7773d8..03b42c1baa 100644
+--- a/rebuild/src/compiled/00/65/global_operatorCThingBuilding_0065d6db.cpp
++++ b/rebuild/src/compiled/00/65/global_operatorCThingBuilding_0065d6db.cpp
+@@ -1,16 +1,16 @@
+-class CThingBuilding;
+-
+-struct CIntelligentPointer {
+-    CThingBuilding* p;
+-};
+-
+-// callee at 0xa01b50: CIntelligentPointer<CThingBuilding>::Get / dereference
+-class CBaseObject;
+-class CBaseIntelligentPointer { public:
+-    CBaseObject* GetPItem() const;   // 0x00A01B50 (Ego_r.pdb ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ)
+-};
+-
+-bool __fastcall thingbuilding_ip_equal(CIntelligentPointer* a, CIntelligentPointer* b)
+-{
+-    return ((CBaseIntelligentPointer*)a)->GetPItem() == ((CBaseIntelligentPointer*)b)->GetPItem();
+-}
+\ No newline at end of file
++// operator==(const CIntelligentPointer<CThingTrackNode>& first, const CIntelligentPointer<CThingTrackNode>& second) -- the two pointers' items are equal
++// Leaf: ??$?8VCThingTrackNode@@@@YI_NABV?$CIntelligentPointer@VCThingTrackNode@@@@0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0065D6DB, 30 bytes, __fastcall (ecx = first, edx = second): CBaseIntelligentPointer::GetPItem 0x00A01B50 on
++//   each, then `sub ; neg ; sbb ; inc` to a bool.
++// Identity (LF21; was the stand-in free function ?thingbuilding_ip_equal@@YI_NPAUCIntelligentPointer@@0@Z, shared by nine rows): Ego_r.pdb + FableWin.pdb ??$?8VCThingTrackNode@@@@YI_NABV?$CIntelligentPointer@VCThingTrackNode@@@@0@Z.
++//   Ten byte-identical bodies (0x0065D655 .. 0x007C2880) differ only in their element type, so each address takes its name from its caller:
++//   the landed list<CIntelligentPointer<CThingTrackNode> >::remove 0x0065DF94 (call 0x0065DFAF) binds this exact spelling here (curbind,
++//   current sha). Symbol map: OPEN.
++// Shape: engine/CIntelligentPointer.h's CIntelligentPointer<T> == CIntelligentPointer<T> (the FableWin02179d3e body, under its existing opt-in
++//   FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST; this unit uses only that operator), explicitly instantiated.
++#include "rebuild_abi.h"
++class CThingTrackNode;
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
++#include "engine/CIntelligentPointer.h"
++template bool FABLE_FASTCALL operator==(const CIntelligentPointer<CThingTrackNode>& first, const CIntelligentPointer<CThingTrackNode>& second);
+diff --git a/rebuild/src/compiled/00/65/global_operatorCThingBuilding_0065d700.cpp b/rebuild/src/compiled/00/65/global_operatorCThingBuilding_0065d700.cpp
+index bf2b7773d8..1c657c1b42 100644
+--- a/rebuild/src/compiled/00/65/global_operatorCThingBuilding_0065d700.cpp
++++ b/rebuild/src/compiled/00/65/global_operatorCThingBuilding_0065d700.cpp
+@@ -1,16 +1,16 @@
+-class CThingBuilding;
+-
+-struct CIntelligentPointer {
+-    CThingBuilding* p;
+-};
+-
+-// callee at 0xa01b50: CIntelligentPointer<CThingBuilding>::Get / dereference
+-class CBaseObject;
+-class CBaseIntelligentPointer { public:
+-    CBaseObject* GetPItem() const;   // 0x00A01B50 (Ego_r.pdb ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ)
+-};
+-
+-bool __fastcall thingbuilding_ip_equal(CIntelligentPointer* a, CIntelligentPointer* b)
+-{
+-    return ((CBaseIntelligentPointer*)a)->GetPItem() == ((CBaseIntelligentPointer*)b)->GetPItem();
+-}
+\ No newline at end of file
++// operator==(const CIntelligentPointer<CThingMarker>& first, const CIntelligentPointer<CThingMarker>& second) -- the two pointers' items are equal
++// Leaf: ??$?8VCThingMarker@@@@YI_NABV?$CIntelligentPointer@VCThingMarker@@@@0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0065D700, 30 bytes, __fastcall (ecx = first, edx = second): CBaseIntelligentPointer::GetPItem 0x00A01B50 on
++//   each, then `sub ; neg ; sbb ; inc` to a bool.
++// Identity (LF21; was the stand-in free function ?thingbuilding_ip_equal@@YI_NPAUCIntelligentPointer@@0@Z, shared by nine rows): Ego_r.pdb + FableWin.pdb ??$?8VCThingMarker@@@@YI_NABV?$CIntelligentPointer@VCThingMarker@@@@0@Z.
++//   Ten byte-identical bodies (0x0065D655 .. 0x007C2880) differ only in their element type, so each address takes its name from its caller:
++//   the landed list<CIntelligentPointer<CThingMarker> >::remove 0x0065E09E (call 0x0065E0B9) binds this exact spelling here (curbind,
++//   current sha). Symbol map: OPEN.
++// Shape: engine/CIntelligentPointer.h's CIntelligentPointer<T> == CIntelligentPointer<T> (the FableWin02179d3e body, under its existing opt-in
++//   FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST; this unit uses only that operator), explicitly instantiated.
++#include "rebuild_abi.h"
++class CThingMarker;
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
++#include "engine/CIntelligentPointer.h"
++template bool FABLE_FASTCALL operator==(const CIntelligentPointer<CThingMarker>& first, const CIntelligentPointer<CThingMarker>& second);
