@@ -1,0 +1,3 @@
+symbol	reason
+?EndMission@CV_ChapelOfEvilScript@@QAEXXZ	respell_batch: the text census greps `CV_ChapelOfEvilScript::EndMission`, which also matches 4 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00D27C00
+?EndMission@CV_ChapelOfEvilScript@@QAEXXZ	respell_batch: the text census greps `CV_ChapelOfEvilScript::EndMission`, which also matches 4 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00DE1770
