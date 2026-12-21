@@ -11018,9 +11018,6 @@ _fclose	00bfea20	00402130
 ??$__uninitialized_copy@PAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@PAU12@@std@@YIPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@0@PAU10@00ABU__false_type@0@@Z	00a7f920	00a838f0
 ??$__uninitialized_fill_n@PAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@IU12@@std@@YIPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@0@PAU10@IABU10@ABU__false_type@0@@Z	00a7f960	00a838f0
 ??$__uninitialized_copy@PBU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@PAU12@@std@@YIPAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@PBU10@0PAU10@ABU__false_type@0@@Z	00a83340	00a83a30
-??$__destroy_aux@PAV?$CCountedPointer@VCUnprovenPointee_00a8ddc0@@@@@std@@YIXPAV?$CCountedPointer@VCUnprovenPointee_00a8ddc0@@@@0ABU__false_type@0@@Z	00a8db30	00a8ddc0
-??$__uninitialized_copy@PAV?$CCountedPointer@VCUnprovenPointee_00a8ddc0@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCUnprovenPointee_00a8ddc0@@@@PAV1@00ABU__false_type@0@@Z	00a8d580	00a8ddc0
-??$__uninitialized_fill_n@PAV?$CCountedPointer@VCUnprovenPointee_00a8ddc0@@@@IV1@@std@@YIPAV?$CCountedPointer@VCUnprovenPointee_00a8ddc0@@@@PAV1@IABV1@ABU__false_type@0@@Z	00a8d5c0	00a8ddc0
 ??$__copy_backward_ptrs@PAVC3DIndexedBoneWeight@@PAV1@@std@@YIPAVC3DIndexedBoneWeight@@PAV1@00ABU__false_type@0@@Z	00a95b90	00a97180
 ??$__uninitialized_copy@PAVC3DIndexedBoneWeight@@PAV1@@std@@YIPAVC3DIndexedBoneWeight@@PAV1@00ABU__false_type@0@@Z	00a95b60	00a97180
 ??$fill@PAVC3DIndexedBoneWeight@@V1@@std@@YIXPAVC3DIndexedBoneWeight@@0ABV1@@Z	00a94630	00a97180
@@ -46334,3 +46331,6 @@ __real@40c90fdb	0128f608	00b4ac10
 ??$__partial_sort@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@000V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z	009b6ad0	009b7dd0
 ??$GetPBestThingInRoughArea@V?$CFilter_Bind4@VCThingFilter_IsAICreatureAwareOf@@VCThingFilter_IsUnconscious@@VCThingFilter_IsAnAlly@@V?$unary_negate@VCThingFilter_HasBeenDiscovered@@@std@@@@VCThingCompare_Nearest@@VCThingCreatureBase@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABV?$CFilter_Bind4@VCThingFilter_IsAICreatureAwareOf@@VCThingFilter_IsUnconscious@@VCThingFilter_IsAnAlly@@V?$unary_negate@VCThingFilter_HasBeenDiscovered@@@std@@@@ABVCThingCompare_Nearest@@PAPAVCThingCreatureBase@@@Z	00937420	00937b10
 ??$GetPBestThingInRoughArea@V?$CFilter_Bind3@VCThingFilter_IsAICreatureAwareOf@@VCThingFilter_IsUnconscious@@VCThingFilter_IsAnAlly@@@@VCThingCompare_Nearest@@VCThingCreatureBase@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_IsAICreatureAwareOf@@VCThingFilter_IsUnconscious@@VCThingFilter_IsAnAlly@@@@ABVCThingCompare_Nearest@@PAPAVCThingCreatureBase@@@Z	00937690	00937c20
+??$__uninitialized_copy@PAV?$CCountedPointer@VC3DBone2@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DBone2@@@@PAV1@00ABU__false_type@0@@Z	00a8d580	00a8d580
+??$__uninitialized_fill_n@PAV?$CCountedPointer@VC3DBone2@@@@IV1@@std@@YIPAV?$CCountedPointer@VC3DBone2@@@@PAV1@IABV1@ABU__false_type@0@@Z	00a8d5c0	00a8d5c0
+?_M_insert_overflow@?$vector@V?$CCountedPointer@VC3DBone2@@@@V?$allocator@V?$CCountedPointer@VC3DBone2@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DBone2@@@@ABV3@ABU__false_type@2@I_N@Z	00a8ddc0	00a8ddc0

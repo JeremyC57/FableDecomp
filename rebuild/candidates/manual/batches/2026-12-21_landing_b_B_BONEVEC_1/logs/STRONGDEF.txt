@@ -1,0 +1,7 @@
+SAME	0x00A8D580 new self (pickany) v 0x00A8B990 (pickany): ??$__uninitialized_copy@PAV?$CCountedPointer@VC3DBone2@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DBone2@@@@PAV1@ [comdat_cmp IDENTICAL]
+SAME	0x00A8D580 new self (pickany) v 0x00A8DDC0 (pickany): ??$__uninitialized_copy@PAV?$CCountedPointer@VC3DBone2@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DBone2@@@@PAV1@ [comdat_cmp IDENTICAL]
+SAME	0x00A8D5C0 new self (pickany) v 0x00A8B990 (pickany): ??$__uninitialized_fill_n@PAV?$CCountedPointer@VC3DBone2@@@@IV1@@std@@YIPAV?$CCountedPointer@VC3DBone2@@@@PAV1 [comdat_cmp IDENTICAL]
+SAME	0x00A8D5C0 new self (pickany) v 0x00A8DDC0 (pickany): ??$__uninitialized_fill_n@PAV?$CCountedPointer@VC3DBone2@@@@IV1@@std@@YIPAV?$CCountedPointer@VC3DBone2@@@@PAV1 [comdat_cmp IDENTICAL]
+SAME	0x00A8DB30 new self (pickany) v 0x00A8B990 (pickany): ??$__destroy_aux@PAV?$CCountedPointer@VC3DBone2@@@@@std@@YIXPAV?$CCountedPointer@VC3DBone2@@@@0ABU__false_type [comdat_cmp IDENTICAL]
+SAME	0x00A8DB30 new self (pickany) v 0x00A8DDC0 (pickany): ??$__destroy_aux@PAV?$CCountedPointer@VC3DBone2@@@@@std@@YIXPAV?$CCountedPointer@VC3DBone2@@@@0ABU__false_type [comdat_cmp IDENTICAL]
+SAME	0x00A8DDC0 new self (pickany) v 0x00A8B990 (pickany): ?_M_insert_overflow@?$vector@V?$CCountedPointer@VC3DBone2@@@@V?$allocator@V?$CCountedPointer@VC3DBone2@@@@@std [comdat_cmp IDENTICAL]

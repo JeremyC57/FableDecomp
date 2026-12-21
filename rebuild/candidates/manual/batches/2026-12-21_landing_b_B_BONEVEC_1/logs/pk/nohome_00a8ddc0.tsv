@@ -1,0 +1,14 @@
+??$_Construct@V?$CCountedPointer@VC3DBone2@@@@V1@@std@@YIXPAV?$CCountedPointer@VC3DBone2@@@@ABV1@@Z
+??$_Destroy@PAV?$CCountedPointer@VC3DBone2@@@@@std@@YIXPAV?$CCountedPointer@VC3DBone2@@@@0@Z
+??$_Destroy@V?$CCountedPointer@VC3DBone2@@@@@std@@YIXPAV?$CCountedPointer@VC3DBone2@@@@@Z
+??$__destroy@PAV?$CCountedPointer@VC3DBone2@@@@V1@@std@@YIXPAV?$CCountedPointer@VC3DBone2@@@@00@Z
+??$max@I@std@@YIABIABI0@Z
+??0?$CCountedPointer@VC3DBone2@@@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+??1?$CCountedPointer@VC3DBone2@@@@QAE@XZ
+??_G?$CCountedPointer@VC3DBone2@@@@QAEPAXI@Z
+?_M_clear@?$vector@V?$CCountedPointer@VC3DBone2@@@@V?$allocator@V?$CCountedPointer@VC3DBone2@@@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@V?$CCountedPointer@VC3DBone2@@@@V?$allocator@V?$CCountedPointer@VC3DBone2@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DBone2@@@@00@Z
+?allocate@?$allocator@V?$CCountedPointer@VC3DBone2@@@@@std@@QAEPAV?$CCountedPointer@VC3DBone2@@@@IPBX@Z
+?deallocate@?$allocator@V?$CCountedPointer@VC3DBone2@@@@@std@@QAEXPAV?$CCountedPointer@VC3DBone2@@@@I@Z
+?size@?$vector@V?$CCountedPointer@VC3DBone2@@@@V?$allocator@V?$CCountedPointer@VC3DBone2@@@@@std@@@std@@QBEIXZ

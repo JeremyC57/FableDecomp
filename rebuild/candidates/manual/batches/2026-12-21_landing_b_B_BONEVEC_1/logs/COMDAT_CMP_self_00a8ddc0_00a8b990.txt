@@ -1,0 +1,12 @@
+selection	2	2	same
+size	218	218	same
+value	0	0	same
+bytes	6b45c72a646b123390af3c271c4cef7ece830783	6b45c72a646b123390af3c271c4cef7ece830783	same
+relocs	6	6	same
+  reloc	+34	type 20	_malloc
+  reloc	+4e	type 20	??$__uninitialized_copy@PAV?$CCountedPointer@VC3DBone2@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DBone2@@@@PAV1@00ABU__false_type@0@@Z
+  reloc	+87	type 20	??$__uninitialized_fill_n@PAV?$CCountedPointer@VC3DBone2@@@@IV1@@std@@YIPAV?$CCountedPointer@VC3DBone2@@@@PAV1@IABV1@ABU__false_type@0@@Z
+  reloc	+a3	type 20	??$__uninitialized_copy@PAV?$CCountedPointer@VC3DBone2@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DBone2@@@@PAV1@00ABU__false_type@0@@Z
+  reloc	+b4	type 20	??$__destroy_aux@PAV?$CCountedPointer@VC3DBone2@@@@@std@@YIXPAV?$CCountedPointer@VC3DBone2@@@@0ABU__false_type@0@@Z
+  reloc	+c0	type 20	_free
+IDENTICAL

@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00a8d580   MATCH            PASS   __uninitialized_copy<CCountedPointer<C3DBone2> *, CCountedPointer<C3DBone2> *>
+00a8db30   RELOCATION_MATCH PASS   __destroy_aux
+
+WINS: 2
+  00a8d580 MATCH std::??$__uninitialized_copy@PAV?$CCountedPointer@VC3DBone2@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DBone2@@@@PAV1@00ABU__false_type@0@@Z
+  00a8db30 RELOCATION_MATCH _global::??$__destroy_aux@PAV?$CCountedPointer@VC3DBone2@@@@@std@@YIXPAV?$CCountedPointer@VC3DBone2@@@@0ABU__false_type@0@@Z

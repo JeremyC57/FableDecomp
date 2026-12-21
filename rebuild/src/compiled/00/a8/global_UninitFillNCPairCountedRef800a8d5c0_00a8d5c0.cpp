@@ -1,30 +1,20 @@
-// _Uninit_fill_n<CPairCountedRef8*> -- placement-copy `count` 8-byte {key, counted ref} pairs (count bump inlined)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A8D5C0, oracle length 46 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  test edx,edx ; mov eax,ecx ; jbe E ; push esi ; mov esi,edx ; mov edx,[esp+8] ; L: test eax,eax ; je N ; mov ecx,[edx] ; mov [eax],ecx ; mov ecx,[edx+4] ; test ecx,ecx ; mov [eax+4],ecx ; je N ; inc dword ptr [ecx] ; N: add eax,8 ; dec esi ; jne L ; pop esi ; E: ret 8
-// Dinkumware `_Uninit_fill_n` (__fastcall: dest in ecx, count in edx, the value and the
-// allocator on the stack): every slot is copy-constructed in place with placement new (null test
-// on the slot) from the value, whose second member is an intrusive counted reference (copying
-// it bumps the count block's first dword); the advanced destination is returned. The element
-// type is named by its shape. One of
-// 20 bodies.
-#include <new>
+// std::__uninitialized_fill_n<CCountedPointer<C3DBone2>*, unsigned int, CCountedPointer<C3DBone2> >(first, n, x, __false_type) --
+//   STLport 4.6 placement-copy x into n raw slots (count bump inlined), return the advanced destination.
+// Leaf: ??$__uninitialized_fill_n@PAV?$CCountedPointer@VC3DBone2@@@@IV1@@std@@YIPAV?$CCountedPointer@VC3DBone2@@@@PAV1@IABV1@ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A8D5C0, 46 bytes, __fastcall (first ecx, n edx), ret 8. MATCH.
+//   __fastcall through the header's existing FABLE_RETAIL_GROUP_REMAP_PASS29 opt-in (no per-row flag).
+// Identity: element CCountedPointer<C3DBone2>. Its own pick-any family: C3DMesh2::InitialiseBones 0x00A8B990 (agree_pdb) fills a local
+//   vector<CCountedPointer<C3DBone2> > bone list with push_back and binds the shared out-of-line destroy 0x00A8DB30 as
+//   std::__destroy_aux<CCountedPointer<C3DBone2>*> (reloc_bindings); 0x00A8DDC0 (the growth insert) calls the same 0x00A8DB30 and
+//   0x00A8D580 / 0x00A8D5C0, and retail links /OPT:NOICF, so one address is one element type. Ego_d carries
+//   vector<CCountedPointer<C3DBone2> >::size and CArray<CCountedPointer<C3DBone2> >::push_back (egod_carved_names.tsv).
+//   All shared COMDATs comdat_cmp IDENTICAL to the 0x00A8B990 object.
+#define FABLE_RETAIL_GROUP_REMAP_PASS29
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
+#define FABLE_RETAIL_STLP_VECTOR
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+class C3DBone2;
 
-struct SCountBlock { long m_references; };
-
-struct CPairCountedRef8 {
-    unsigned long m_key;
-    SCountBlock* m_pCount;
-    CPairCountedRef8(const CPairCountedRef8& other) : m_key(other.m_key), m_pCount(other.m_pCount) { if (m_pCount) ++m_pCount->m_references; }
-};
-
-struct CRetailAllocator { };
-
-CPairCountedRef8* __fastcall UninitFillN_CPairCountedRef8_00a8d5c0(CPairCountedRef8* dest, unsigned long count, const CPairCountedRef8& value, CRetailAllocator allocator)
-{
-    for (; 0 < count; --count, ++dest)
-        new (dest) CPairCountedRef8(value);
-    return dest;                           // the advanced pointer is returned (retail keeps dest in eax from the start)
-}
+template CCountedPointer<C3DBone2> * FABLE_FASTCALL std::__uninitialized_fill_n<CCountedPointer<C3DBone2> *, unsigned int, CCountedPointer<C3DBone2> >(CCountedPointer<C3DBone2> *, unsigned int, CCountedPointer<C3DBone2> const &, std::__false_type const &);

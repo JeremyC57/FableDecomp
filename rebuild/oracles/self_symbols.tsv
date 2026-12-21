@@ -19547,13 +19547,13 @@ address	symbol	status	leaf_given
 00a8b5f0	?GetUsedBones@C3DMesh2@@QAEXAAUCBoolArray@@@Z	RELOCATION_MATCH	GetUsedBones
 00a8ca00	?CanRelocateData@C3DMesh2@@UBE_NJ@Z	RELOCATION_MATCH	?CanRelocateData@C3DMesh2@@UBE_NJ@Z
 00a8cb70	?DeleteData@?$CCountedPointer@VC3DBone2@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VC3DBone2@@@@SIXPAX@Z
-00a8d5c0	?UninitFillN_CPairCountedRef8_00a8d5c0@@YIPAUCPairCountedRef8@@PAU1@KABU1@UCRetailAllocator@@@Z	MATCH	UninitFillN_CPairCountedRef8_00a8d5c0
+00a8d5c0	??$__uninitialized_fill_n@PAV?$CCountedPointer@VC3DBone2@@@@IV1@@std@@YIPAV?$CCountedPointer@VC3DBone2@@@@PAV1@IABV1@ABU__false_type@0@@Z	MATCH	??$__uninitialized_fill_n@PAV?$CCountedPointer@VC3DBone2@@@@IV1@@std@@YIPAV?$CCountedPointer@VC3DBone2@@@@PAV1@IABV1@ABU__false_type@0@@Z
 00a8d750	??0?$vector@GV?$allocator@G@std@@@std@@QAE@I@Z	RELOCATION_MATCH	??0?$vector@G
 00a8d7c0	?DeleteData@?$CCountedPointer@VCScopedMemoryHandle@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@
 00a8d8c0	?Move_CountedPointer_00a8d8c0@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	RELOCATION_MATCH	Move_CountedPointer_00a8d8c0
 00a8d9f0	?Reset@CCountedPointer_00a8d7c0@@QAEXPAX@Z	RELOCATION_MATCH	?Reset@CCountedPointer_00a8d7c0@@QAEXPAX@Z
-00a8db30	?DestroyRange_CountedPointer_00a8db30@@YIXPAUCCountedPointer@@0UCRetailAllocator@@@Z	RELOCATION_MATCH	DestroyRange_CountedPointer_00a8db30
-00a8ddc0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCUnprovenPointee_00a8ddc0@@@@V?$allocator@V?$CCountedPointer@VCUnprovenPointee_00a8ddc0@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCUnprovenPointee_00a8ddc0@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@
+00a8db30	??$__destroy_aux@PAV?$CCountedPointer@VC3DBone2@@@@@std@@YIXPAV?$CCountedPointer@VC3DBone2@@@@0ABU__false_type@0@@Z	RELOCATION_MATCH	??$__destroy_aux@PAV?$CCountedPointer@VC3DBone2@@@@@std@@YIXPAV?$CCountedPointer@VC3DBone2@@@@0ABU__false_type@0@@Z
+00a8ddc0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VC3DBone2@@@@V?$allocator@V?$CCountedPointer@VC3DBone2@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DBone2@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@VC3DBone2@@@@V?$allocator@V?$CCountedPointer@VC3DBone2@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DBone2@@@@ABV3@ABU__false_type@2@I_N@Z
 00a8dee0	?Hook@T@@QAEXH@Z	MATCH	sub_00a8dee0
 00a8e040	?C3DMeshStripifier_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00a8e5c0	?CalculateTextureChangeFlags@C3DPrimitive2@@QAEXABVC3DMesh2@@@Z	MATCH	CalculateTextureChangeFlags
@@ -31743,3 +31743,4 @@ address	symbol	status	leaf_given
 00b84290	?SetMaxSortDistance@CEngineSubPrimitiveRenderer@@QAEXM@Z	RELOCATION_MATCH	?SetMaxSortDistance@CEngineSubPrimitiveRenderer@@QAEXM@Z
 009b3c00	??$__make_heap@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@U12@H@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@0PAH@Z	RELOCATION_MATCH	??$__make_heap@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@U12@H@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@0PAH@Z
 00919040	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingMarker@@@@@@YI_NABV?$CIntelligentPointer@VCThingMarker@@@@@Z	RELOCATION_MATCH	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingMarker@@@@@@YI_NABV?$CIntelligentPointer@VCThingMarker@@@@@Z
+00a8d580	??$__uninitialized_copy@PAV?$CCountedPointer@VC3DBone2@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DBone2@@@@PAV1@00ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_copy@PAV?$CCountedPointer@VC3DBone2@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DBone2@@@@PAV1@00ABU__false_type@0@@Z

@@ -1,41 +1,20 @@
-// _Destroy_range<CCountedPointer*> -- run the inlined CCountedPointer destructor on [first, last)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A8DB30, oracle length 76 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; push edi ; mov edi,edx ; mov esi,ecx ; cmp esi,edi ; je E ; L: mov eax,[esi+4] ; test eax,eax ; je N ; dec dword ptr [eax] ; mov eax,[esi+4] ; cmp dword ptr [eax],0 ; jne N ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[esi+4] ; push eax ; call operator delete ; add esp,4 ; N: mov dword ptr [esi],0 ; mov dword ptr [esi+4],0 ; add esi,8 ; cmp esi,edi ; jne L ; E: pop edi ; pop esi ; ret 4
-// Dinkumware `_Destroy_range` (`__fastcall`: first in ecx, last in edx, the by-value allocator
-// on the stack) for CCountedPointer elements {object, count block}: each element's destructor is
-// inlined -- decrement the block's count, at zero call its destroy function (slot +4, object in
-// ecx) and delete the block through the flag-tested operator delete @ 0x00BFE9BC, then null
-// both fields. One of 14 bodies of this shape.
-struct SCountBlock {
-    long m_references;                     // +0
-    void (__fastcall* m_pfnDestroy)(void*);// +4
-    void* m_pObject;                       // +8
-};
+// std::__destroy_aux<CCountedPointer<C3DBone2>*>(first, last, __false_type) -- STLport 4.6 _Destroy over [first, last): each
+//   CCountedPointer destructor inlined (release the count block: dec, at zero DeleteFunc(Data) and delete the block; null both words).
+// Leaf: ??$__destroy_aux@PAV?$CCountedPointer@VC3DBone2@@@@@std@@YIXPAV?$CCountedPointer@VC3DBone2@@@@0ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A8DB30, 76 bytes, __fastcall (first ecx, last edx), ret 4. RELOCATION_MATCH.
+//   __fastcall through the header's existing FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL opt-in (no per-row flag).
+// Identity: element CCountedPointer<C3DBone2>. Its own pick-any family: C3DMesh2::InitialiseBones 0x00A8B990 (agree_pdb) fills a local
+//   vector<CCountedPointer<C3DBone2> > bone list with push_back and binds the shared out-of-line destroy 0x00A8DB30 as
+//   std::__destroy_aux<CCountedPointer<C3DBone2>*> (reloc_bindings); 0x00A8DDC0 (the growth insert) calls the same 0x00A8DB30 and
+//   0x00A8D580 / 0x00A8D5C0, and retail links /OPT:NOICF, so one address is one element type. Ego_d carries
+//   vector<CCountedPointer<C3DBone2> >::size and CArray<CCountedPointer<C3DBone2> >::push_back (egod_carved_names.tsv).
+//   All shared COMDATs comdat_cmp IDENTICAL to the 0x00A8B990 object.
+#define FABLE_RETAIL_GROUP_REMAP_PASS29
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
+#define FABLE_RETAIL_STLP_VECTOR
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+class C3DBone2;
 
-struct CCountedPointer {
-    void* m_pObject;                       // +0
-    SCountBlock* m_pCount;                 // +4
-    ~CCountedPointer()
-    {
-        if (m_pCount) {
-            --m_pCount->m_references;
-            if (m_pCount->m_references == 0) {
-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-                delete m_pCount;
-            }
-        }
-        m_pObject = 0;
-        m_pCount = 0;
-    }
-};
-
-struct CRetailAllocator { };
-
-void __fastcall DestroyRange_CountedPointer_00a8db30(CCountedPointer* first, CCountedPointer* last, CRetailAllocator allocator)
-{
-    for (; first != last; ++first)
-        first->~CCountedPointer();
-}
+template void FABLE_FASTCALL std::__destroy_aux<CCountedPointer<C3DBone2> *>(CCountedPointer<C3DBone2> *, CCountedPointer<C3DBone2> *, std::__false_type const &);
