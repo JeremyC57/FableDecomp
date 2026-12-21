@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	00a46040	split_unknown	->	agree_descriptive	1	??$__adjust_heap@PAVC3DSkeletalBoneMorph@@HV1@P6I_NABV1@0@Z@std@@YIXPAVC3DSkeletalBoneMorph@@HHV1@P6I_NABV1@2@Z@Z
+MOVE	00a462a0	split_unknown	->	agree_descriptive	1	??$__pop_heap@PAVC3DSkeletalBoneMorph@@V1@P6I_NABV1@0@ZH@std@@YIXPAVC3DSkeletalBoneMorph@@00V1@P6I_NABV1@2@ZPAH@Z
+MOVE	00a466f0	split_fixable	->	agree_pdb	1	??$sort_heap@PAVC3DSkeletalBoneMorph@@P6I_NABV1@0@Z@std@@YIXPAVC3DSkeletalBoneMorph@@0P6I_NABV1@1@Z@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

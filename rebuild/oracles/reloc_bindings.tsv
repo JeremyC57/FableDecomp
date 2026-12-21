@@ -12974,8 +12974,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?Reset@?$CCountedPointer@VC3DSkeletalMorphTarget@@@@QAEXPAVC3DSkeletalMorphTarget@@@Z	006c3ac0	00a45260
 ?Reset@?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAEXPAVCShared@C3DSkeletalMorphParameter@@@Z	00a47060	00a454f0
 ??4?$CArray@VC3DSkeletalBoneMorph@@@@QAEAAV0@ABV0@@Z	00a46790	00a455a0
-?__adjust_heap@@YIXPAVC3DSkeletalBoneMorph@@JJV1@P6I_NABV1@2@Z@Z	00a46040	00a462a0
-?__pop_heap@@YIXPAVC3DSkeletalBoneMorph@@00V1@P6I_NABV1@2@ZPAJ@Z	00a462a0	00a466f0
 ??0CClass@@QAE@AAVCClassFactory@@K_N@Z	00a372d0	00a47110
 ??0CSteeringAgent@@QAE@PBVCNavigatorExternalInterface@@_N@Z	00a1c700	00a47110
 ?_M_fill_insert@?$CArray@VCComplexNumber@@@@QAEXPAVCComplexNumber@@KABV2@@Z	00a4a3d0	00a49240

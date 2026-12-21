@@ -18886,13 +18886,13 @@ address	symbol	status	leaf_given
 00a45f90	??$__unguarded_insertion_sort_aux@PAVC3DSkeletalBoneMorph@@V1@P6I_NABV1@0@Z@std@@YIXPAVC3DSkeletalBoneMorph@@00P6I_NABV1@1@Z@Z	RELOCATION_MATCH	??$__unguarded_insertion_sort_aux@
 00a46040	??$__adjust_heap@PAVC3DSkeletalBoneMorph@@HV1@P6I_NABV1@0@Z@std@@YIXPAVC3DSkeletalBoneMorph@@HHV1@P6I_NABV1@2@Z@Z	RELOCATION_MATCH	??$__adjust_heap@PAVC3DSkeletalBoneMorph@@HV1@P6I_NABV1@0@Z@std@@YIXPAVC3DSkeletalBoneMorph@@HHV1@P6I_NABV1@2@Z@Z
 00a461d0	??$__unguarded_partition@PAVC3DSkeletalBoneMorph@@V1@P6I_NABV1@0@Z@std@@YIPAVC3DSkeletalBoneMorph@@PAV1@0V1@P6I_NABV1@2@Z@Z	RELOCATION_MATCH	??$__unguarded_partition@
-00a462a0	?__pop_heap@@YIXPAVC3DSkeletalBoneMorph@@00V1@P6I_NABV1@2@ZPAJ@Z	RELOCATION_MATCH	__pop_heap
+00a462a0	??$__pop_heap@PAVC3DSkeletalBoneMorph@@V1@P6I_NABV1@0@ZH@std@@YIXPAVC3DSkeletalBoneMorph@@00V1@P6I_NABV1@2@ZPAH@Z	RELOCATION_MATCH	??$__pop_heap@PAVC3DSkeletalBoneMorph@@V1@P6I_NABV1@0@ZH@std@@YIXPAVC3DSkeletalBoneMorph@@00V1@P6I_NABV1@2@ZPAH@Z
 00a46350	??$__make_heap@PAVC3DSkeletalBoneMorph@@P6I_NABV1@0@ZV1@H@std@@YIXPAVC3DSkeletalBoneMorph@@0P6I_NABV1@1@Z0PAH@Z	RELOCATION_MATCH	??$__make_heap@
 00a46420	?C3DSkeletalMorphParameter_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00a46460	?Move_CountedPointer_00a46460@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	RELOCATION_MATCH	Move_CountedPointer_00a46460
 00a46530	??$__linear_insert@PAVC3DSkeletalBoneMorph@@V1@P6I_NABV1@0@Z@std@@YIXPAVC3DSkeletalBoneMorph@@0V1@P6I_NABV1@2@Z@Z	RELOCATION_MATCH	??$__linear_insert@
 00a46680	?InsertionSort_SNamedRecord14_00a46680@@YIXPAUSNamedRecord14@@0P6I_NABU1@1@Z@Z	RELOCATION_MATCH	InsertionSort_SNamedRecord14_00a46680
-00a466f0	?sort_heap@@YIXPAVC3DSkeletalBoneMorph@@0P6I_NABV1@1@Z@Z	RELOCATION_MATCH	sort_heap
+00a466f0	??$sort_heap@PAVC3DSkeletalBoneMorph@@P6I_NABV1@0@Z@std@@YIXPAVC3DSkeletalBoneMorph@@0P6I_NABV1@1@Z@Z	RELOCATION_MATCH	??$sort_heap@PAVC3DSkeletalBoneMorph@@P6I_NABV1@0@Z@std@@YIXPAVC3DSkeletalBoneMorph@@0P6I_NABV1@1@Z@Z
 00a46940	??$__partial_sort@PAVC3DSkeletalBoneMorph@@V1@P6I_NABV1@0@Z@std@@YIXPAVC3DSkeletalBoneMorph@@000P6I_NABV1@1@Z@Z	RELOCATION_MATCH	??$__partial_sort@
 00a46b50	?insert@?$vector@VC3DSkeletalBoneMorph@@V?$allocator@VC3DSkeletalBoneMorph@@@std@@@std@@QAEPAVC3DSkeletalBoneMorph@@PAV3@ABV3@@Z	RELOCATION_MATCH	?insert@?$vector@VC3DSkeletalBoneMorph@@
 00a46cb0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@V?$allocator@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@V?$allocator@

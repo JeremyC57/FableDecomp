@@ -1,0 +1,10 @@
+selection	2	2	same
+size	141	141	same
+value	0	0	same
+bytes	74aea7163ba7cf296452a1e9c612450c9a360810	74aea7163ba7cf296452a1e9c612450c9a360810	same
+relocs	4	4	same
+  reloc	+f	type 20	??4CCharString@@QAEABV0@ABV0@@Z
+  reloc	+41	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+7a	type 20	??$__adjust_heap@PAVC3DSkeletalBoneMorph@@HV1@P6I_NABV1@0@Z@std@@YIXPAVC3DSkeletalBoneMorph@@HHV1@P6I_NABV1@2@Z@Z
+  reloc	+83	type 20	??1CCharString@@QAE@XZ
+IDENTICAL

@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00a462a0   RELOCATION_MATCH PASS   __pop_heap
+00a466f0   RELOCATION_MATCH PASS   sort_heap
+
+WINS: 2
+  00a462a0 RELOCATION_MATCH _global::??$__pop_heap@PAVC3DSkeletalBoneMorph@@V1@P6I_NABV1@0@ZH@std@@YIXPAVC3DSkeletalBoneMorph@@00V1@P6I_NABV1@2@ZPAH@Z
+  00a466f0 RELOCATION_MATCH std::??$sort_heap@PAVC3DSkeletalBoneMorph@@P6I_NABV1@0@Z@std@@YIXPAVC3DSkeletalBoneMorph@@0P6I_NABV1@1@Z@Z
