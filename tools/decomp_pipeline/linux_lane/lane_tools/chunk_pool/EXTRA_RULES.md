@@ -1602,3 +1602,21 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
     - the owner's NEQ count and LNK2005 do not rise;
     - a follow-up line names the port, with the fix kit next (S2_SUBDEF-4 form).
   - The step-5 reader for that line is built only when B reports the port failed.
+
+## 2026-12-21 owner decision: generated link-only stand-in names for addresses with no name evidence (RP1 tier B)
+- Owner, verbatim: "Allow generated names". This answers RP1's report (rebuild/candidates/manual/naming/link_first/research/pilot/REPORT.md, section 4, option iii).
+- Scope:
+  - Addresses in link-first groups 1-3 with no name evidence anywhere (RP1 recipe R9, about 2,159): no PDB set, symbol map, RTTI, string or SDK name.
+  - The R8b / R8c rows where callers agree on one made-up spelling of the same form (89).
+  - Each one breaks the link today only because several rows share one stand-in spelling.
+- Form: `<stem>_<addr>`.
+  - The stem says what the function does, in the class / module style of its family, e.g. `CTCCarryable_TreeClear_0079eec0`.
+  - Stems come from one reviewed table, FAMILY_STEMS.tsv (one line per stand-in family or shape). Main reviews it before any kit, and it lives in the repo.
+  - A stem may name a class only when the class is evidenced (vftable owner, RTTI, a ctor/dtor table store, a typed caller member). Propagated catalog labels are not evidence for a class.
+  - No VirtualNN_<addr> / Unproven / bare-address placeholders.
+- Never over a proven name: tier A / C names (PDB, map, RTTI, SDK) always win, and a generated name never replaces a name with any evidence.
+- One address = one name: the same generated name everywhere for that address. A rename-only edit must not change bytes, and the gates check every kit as usual.
+- Visibility:
+  - Each generated name gets a descriptive_names.tsv line with basis `generated:link-only`.
+  - The tracker counts it apart from proven and from hand descriptive names, as its own status, so the real-name work stays visible.
+  - Later evidence replaces it like any other descriptive name.
