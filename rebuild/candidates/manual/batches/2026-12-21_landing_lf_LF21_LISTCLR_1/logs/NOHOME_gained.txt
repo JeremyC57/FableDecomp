@@ -1,0 +1,15 @@
+004b9da0	??1?$CCountedPointer@VCActiveQuest@CQuestManager@@@@QAE@XZ	listed: unbooked, unreached
+004b9da0	??_G?$CCountedPointer@VCActiveQuest@CQuestManager@@@@QAEPAXI@Z	listed: unbooked, unreached
+004b9da0	?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@2@I@Z	listed: unbooked, unreached
+004ba720	??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@2@@std@@QAE@XZ	listed: unbooked, unreached
+004ba720	??1?$allocator@U?$_List_node@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+004ba720	?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@2@I@Z	listed: unbooked, unreached
+004bae00	??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@2@@std@@QAE@XZ	listed: unbooked, unreached
+004bae00	??1?$allocator@U?$_List_node@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+004bae00	?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@2@I@Z	listed: unbooked, unreached
+0053c9a1	??0?$_STLP_alloc_proxy@PAU?$_List_node@PAVCList@NUISystem@@@std@@U12@V?$allocator@U?$_List_node@PAVCList@NUISystem@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@PAVCList@NUISystem@@@std@@@1@PAU?$_List_node@PAVCList@NUISystem@@@1@@Z	listed: unbooked, unreached
+0053c9a1	??0?$allocator@U?$_List_node@PAVCList@NUISystem@@@std@@@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+0053c9a1	??0?$allocator@U?$_List_node@PAVCList@NUISystem@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+0053c9a1	??1?$_STLP_alloc_proxy@PAU?$_List_node@PAVCList@NUISystem@@@std@@U12@V?$allocator@U?$_List_node@PAVCList@NUISystem@@@std@@@2@@std@@QAE@XZ	listed: unbooked, unreached
+0053c9a1	??1?$allocator@U?$_List_node@PAVCList@NUISystem@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+0053c9a1	?allocate@?$allocator@U?$_List_node@PAVCList@NUISystem@@@std@@@std@@QAEPAU?$_List_node@PAVCList@NUISystem@@@2@IPBX@Z	listed: unbooked, unreached

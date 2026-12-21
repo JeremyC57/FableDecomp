@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	004b9da0	split_unknown	->	agree_std	1	?clear@?$_List_base@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@V?$allocator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAEXXZ
+MOVE	004ba720	standin	->	agree_descriptive	1	??1?$_List_base@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@V?$allocator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAE@XZ
+MOVE	004bae00	standin	->	agree_descriptive	1	??1?$list@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@V?$allocator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAE@XZ
+MOVE	0053c9a1	standin	->	agree_descriptive	1	??0?$_List_base@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCList@NUISystem@@@1@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

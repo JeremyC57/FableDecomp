@@ -1,0 +1,7 @@
+addr       parity           behav  name
+004bae00   RELOCATION_MATCH PASS   ~list
+0053c9a1   RELOCATION_MATCH PASS   StdList_Ctor_0053c9a1
+
+WINS: 2
+  004bae00 RELOCATION_MATCH std::list<CCountedPointer<CQuestManager::CActiveQuest>, std::allocator<CCountedPointer<CQuestManager::CActiveQuest> > >::??1?$list@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@V?$allocator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAE@XZ
+  0053c9a1 RELOCATION_MATCH _global::??0?$_List_base@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCList@NUISystem@@@1@@Z

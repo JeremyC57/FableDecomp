@@ -87168,7 +87168,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004bae00'
-        Module = 'std'
+        Module = 'std::list<CCountedPointer<CQuestManager::CActiveQuest>, std::allocator<CCountedPointer<CQuestManager::CActiveQuest> > >'
         Source = '00/4b/std_list_T_004bae00_dtor_004bae00.cpp'
         TestSource = '00/4b/std_list_T_004bae00_dtor_004bae00_test.cpp'
         PassPattern = '004bae00_TEST PASS'

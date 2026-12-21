@@ -12387,7 +12387,7 @@ address	name	length	bytes
 004b9a40	std::list<T_004b9a40>::~list	25	568bf1e868f1ffff8b3685f6740956e8c04f740083c4045ec3
 004b9af0	std::list<T_004b9af0>::~list	25	568bf1e808f1ffff8b3685f6740956e8104f740083c4045ec3
 004b9b60	std::list<T_004b9b60>::~list	25	568bf1e8e8f0ffff8b3685f6740956e8a04e740083c4045ec3
-004bae00	std::list<T_004bae00>::~list	25	568bf1e898efffff8b3685f6740956e8003c740083c4045ec3
+004bae00	std::list<CCountedPointer<CQuestManager::CActiveQuest>, std::allocator<CCountedPointer<CQuestManager::CActiveQuest> > >::~list	25	568bf1e898efffff8b3685f6740956e8003c740083c4045ec3
 004bae90	std::list<T_004bae90>::~list	25	568bf1e878f9ffff8b3685f6740956e8703b740083c4045ec3
 004bb140	std::list<T_004bb140>::~list	25	568bf1e8c8f6ffff8b3685f6740956e8c038740083c4045ec3
 004cc8b0	std::list<T_004cc8b0>::~list	25	568bf1e8b8faffff8b3685f6740956e85021730083c4045ec3

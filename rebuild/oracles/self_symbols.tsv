@@ -2499,7 +2499,7 @@ address	symbol	status	leaf_given
 004b9af0	??1list_T_004b9af0@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_004b9af0@std@@
 004b9b60	??1list_T_004b9b60@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_004b9b60@std@@
 004b9b90	??1CActiveQuest@CQuestManager@@QAE@XZ	RELOCATION_MATCH	??1CActiveQuest@CQuestManager@@QAE@XZ
-004b9da0	?clear@CRetailList_CountedPointer@@QAEXXZ	RELOCATION_MATCH	clear
+004b9da0	?clear@?$_List_base@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@V?$allocator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_List_base@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@V?$allocator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAEXXZ
 004b9e20	??$find@PAVCCharString@@V1@@std@@YIPAVCCharString@@PAV1@0ABV1@@Z	RELOCATION_MATCH	??$find@PAVCCharString@@V1@@std@@
 004b9ed0	?DestroyValue_004b9ed0@@YIXPAUSValue@@@Z	RELOCATION_MATCH	DestroyValue_004b9ed0
 004b9f10	??$insert_unique@PBVCCharString@@@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAEXPBVCCharString@@0@Z	RELOCATION_MATCH	??$insert_unique@PBV
@@ -2514,14 +2514,14 @@ address	symbol	status	leaf_given
 004ba590	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
 004ba5b0	??0list_T_0xc_004ba5b0@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0xc_004ba5b0@std@@
 004ba620	??1list_T_004ba620@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_004ba620@std@@
-004ba720	?OnReadFinished@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
+004ba720	??1?$_List_base@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@V?$allocator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_List_base@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@V?$allocator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAE@XZ
 004ba7a0	?reserve@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXI@Z	RELOCATION_MATCH	reserve
 004baa50	??$GetAllThings@VCThing@@U?$CResultList@PAVCThing@@@@VCThingFilter_HasAnyScriptName@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_HasAnyScriptName@@AAU?$CResultList@PAVCThing@@@@@Z	RELOCATION_MATCH	GetAllThings
 004bab30	??$__linear_insert@PAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@U12@V?$CKeyPairCompareLess@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@@@std@@YIXPAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@0@0U10@V?$CKeyPairCompareLess@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@@@Z	RELOCATION_MATCH	??$__linear_insert@PAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@U12@V?$CKeyPairCompareLess@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@@@std@@
 004bac90	??$__make_heap@PAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@V?$CKeyPairCompareLess@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@@U12@H@std@@YIXPAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@0@0V?$CKeyPairCompareLess@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@@0PAH@Z	RELOCATION_MATCH	??$__make_heap@PAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@V?$CKeyPairCompareLess@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@@U12@H@std@@
 004bada0	??0list_T_0x8_004bada0@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x8_004bada0@std@@
 004badc0	??0?$list@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@V?$allocator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAE@ABV01@@Z	RELOCATION_MATCH	??0?$list@
-004bae00	??1list_T_004bae00@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_004bae00@std@@
+004bae00	??1?$list@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@V?$allocator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$list@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@V?$allocator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAE@XZ
 004bae90	??1list_T_004bae90@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_004bae90@std@@
 004bafb0	??$__insertion_sort@PAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@V?$CKeyPairCompareLess@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@@@std@@YIXPAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@0@0V?$CKeyPairCompareLess@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@@@Z	RELOCATION_MATCH	??$__insertion_sort@
 004bb140	??1list_T_004bb140@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_004bb140@std@@
@@ -4561,7 +4561,7 @@ address	symbol	status	leaf_given
 0053c8d0	??$find@U?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@std@@PAVCList@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@0@U10@0ABQAVCList@NUISystem@@@Z	RELOCATION_MATCH	??$find@U?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@std@@PAVCList@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@0@U10@0ABQAVCList@NUISystem@@@Z
 0053c94a	??0?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JJ@std@@@1@@Z	RELOCATION_MATCH	??0?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JJ@std@@@1@@Z
 0053c965	??1?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@XZ
-0053c9a1	?StdList_Initialize@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	StdList_Initialize
+0053c9a1	??0?$_List_base@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCList@NUISystem@@@1@@Z	RELOCATION_MATCH	??0?$_List_base@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCList@NUISystem@@@1@@Z
 0053ca7b	?std_list_node_insert@@YGPAPAUInsertNode_0053ca7b@@PAPAU1@PAU1@K@Z	RELOCATION_MATCH	std_list_node_insert
 0053caa0	??$_Insert@V?$CListIterator@PAVCClass@@@@@?$CList@PAVCClass@@@@QAEXV?$CListIterator@PAVCClass@@@@00Uinput_iterator_tag@std@@@Z	RELOCATION_MATCH	_Insert
 0053cae8	?ListPushFrontWrapper_0053cae8@ListWrapper_0053cae8@@QAEXK@Z	RELOCATION_MATCH	StdList_InsertNode

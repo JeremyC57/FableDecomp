@@ -1,59 +1,48 @@
-// CRetailList_CountedPointer::clear() -- release every node's CCountedPointer (count block destroy + delete at zero), free the node, re-link the head to itself
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004B9DA0, oracle length 89 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebx ; mov ebx,ecx ; mov eax,[ebx] ; push edi ; mov edi,[eax] ; cmp edi,eax ; je E ; push ebp ; push esi ; xor ebp,ebp ; L: mov esi,edi ; mov eax,[esi+0xc] ; cmp eax,ebp ; mov edi,[edi] ; je F ; dec dword ptr [eax] ; mov eax,[esi+0xc] ; cmp [eax],ebp ; jne F ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[esi+0xc] ; push eax ; call operator delete ; add esp,4 ; F: push esi ; mov [esi+0x8],ebp ; mov [esi+0xc],ebp ; call free ; mov eax,[ebx] ; add esp,4 ; cmp edi,eax ; jne L ; pop esi ; pop ebp ; E: mov eax,[ebx] ; mov [eax],eax ; mov ebx,[ebx] ; mov [ebx+4],ebx ; pop ebx ; ret
-// Retail std::list::clear for CCountedPointer values: walks from head->next to the head,
-// remembering each node's successor, runs the inlined CCountedPointer destructor (decrement the
-// count block; at zero call its destroy function @ slot +4 with the object in ecx and delete the
-// block through the flag-tested operator delete @ 0x00BFE9BC; then null both fields), frees
-// the node (free @ 0x00BFEA14) and finally links the head to itself. The head is re-read from
-// `this` on every iteration (retail reloads [ebx]). One of 14 bodies of this shape.
-extern "C" void __cdecl free(void* block);
+// std::_List_base<CCountedPointer<CQuestManager::CActiveQuest>, std::allocator<...> >::clear() -- STLport 4.6 _list.c clear: walk head->next .. head,
+//   destroy each node's CCountedPointer (inlined: count block decrement, destroy + delete at zero), free the node, then link the head to itself.
+// Leaf: ?clear@?$_List_base@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@V?$allocator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004B9DA0, 89 bytes, thiscall, speed TU.
+// Identity (LF21, GEN3 AGENT_ROWS): the landed callers 0x004B2AD0 (CQuestManager::FailAllActiveQuests) and 0x004B4770 call this address and bind this
+//   exact spelling (curbind, current sha); CQuestManager::ActiveQuests is list<CCountedPointer<CQuestManager::CActiveQuest> > (Ego_r.pdb). Every
+//   CCountedPointer list clear is byte-identical whatever T (the destroy goes through the count block), so the type comes from the binders. The
+//   landed precedent 0x00742290 (_List_base<CCountedPointer<CHoverAnim> >::clear) is the same body and form. Two other landed objects bind this
+//   address under made-up spellings (0x004BA720 ?BaseReadDone@@YIXPAUCActiveFileBase@@@Z, 0x004BAE00 ?clear@list_T_004bae00@std@@QAEXXZ); they are
+//   left as they are.
+// Model: stlport/fable_containers.h's default _List_base::clear over the shared engine/CQuestManager.h (the landed 0x004BB200 opt-in set).
+// Was the stand-in ?clear@CRetailList_CountedPointer@@QAEXXZ over a row-local node / CCountedPointer model (group-1 collision).
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
+#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CWORLD_GAMESCRIPTINTERFACE
+#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_SET
+#define FABLE_RETAIL_STLP_TREE_CONSTFIND
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+#define FABLE_RETAIL_STLP_LIST_SIZE_DISTANCE
+#define FABLE_RETAIL_CSCRIPTINFO_ACCESSORS
+#define FABLE_RETAIL_CQUESTMANAGER
+#define FABLE_RETAIL_CQUESTMANAGER_LOADGAMESTATE
+#define FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST
+#define FABLE_RETAIL_CQUESTMANAGER_SAVEGAMESTATE
+#define FABLE_RETAIL_CQUESTMANAGER_ACTIVATEMULTIPLEQUESTS
+#define FABLE_RETAIL_CQUESTMANAGER_ACTIVATEQUESTS
+#define FABLE_RETAIL_CWORLDMAP
+#define FABLE_RETAIL_CWORLDMAP_LOADTHINGSWITHSECTIONNAMES
+#define FABLE_RETAIL_CWORLDMAP_UPDATENAVMAPS
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/CWorld.h"
+#include "engine/CScriptInfo.h"
+#include "engine/CScriptBase.h"
+#include "engine/CScriptDataBase.h"
+#include "engine/CMessageEventManager.h"
+#include "engine/CTBaseSingleton.h"
+#include "engine/CQuestManager.h"
+#include "engine/CWorldMap.h"
+#include "engine/CCountedPointer.h"
 
-struct SCountBlock {
-    long m_references;                     // +0
-    void (__fastcall* m_pfnDestroy)(void*);// +4
-    void* m_pObject;                       // +8
-};
-
-struct CCountedPointer {
-    void* m_pObject;                       // +0
-    SCountBlock* m_pCount;                 // +4
-    ~CCountedPointer()
-    {
-        if (m_pCount) {
-            --m_pCount->m_references;
-            if (m_pCount->m_references == 0) {
-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-                delete m_pCount;
-            }
-        }
-        m_pObject = 0;
-        m_pCount = 0;
-    }
-};
-
-struct CRetailList_CountedPointer {
-    struct node {
-        node* next;                        // +0
-        node* prev;                        // +4
-        CCountedPointer value;             // +0x8
-    };
-    node* head;
-    void clear();
-};
-
-void CRetailList_CountedPointer::clear()
-{
-    node* n = head->next;
-    while (n != head) {
-        node* victim = n;                  // retail advances the cursor first, then destroys the old node
-        n = n->next;
-        victim->value.~CCountedPointer();
-        free(victim);
-    }
-    head->next = head;
-    head->prev = head;
-}
+template void std::_List_base<CCountedPointer<CQuestManager::CActiveQuest>, std::allocator<CCountedPointer<CQuestManager::CActiveQuest> > >::clear();

@@ -1,0 +1,8 @@
+addr       parity           behav  name
+004b9da0   WARN STANDIN_LEAF ?clear@?$_List_base@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@V?$allocator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAEXXZ (catalog CRetailList_CountedPointer::clear; names another function)
+004b9da0   RELOCATION_MATCH PASS   clear
+004ba720   RELOCATION_MATCH PASS   StdList_Dtor_004ba720
+
+WINS: 2
+  004b9da0 RELOCATION_MATCH CRetailList_CountedPointer::?clear@?$_List_base@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@V?$allocator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAEXXZ
+  004ba720 RELOCATION_MATCH _global::??1?$_List_base@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@V?$allocator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAE@XZ

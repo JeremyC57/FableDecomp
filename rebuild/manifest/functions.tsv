@@ -4961,7 +4961,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004bac90	__make_heap	std	unknown	undefined	0		0	yes	accepted									
 004bada0	list	std::list<T_0x8_004bada0>	unknown	undefined	0		0	yes	accepted									
 004badc0	list	std::list	unknown	undefined	0		0	yes	accepted									
-004bae00	~list	std::list<T_004bae00>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4b\CActiveFile_OnReadFinished_004bae00.cpp
+004bae00	~list	std::list<CCountedPointer<CQuestManager::CActiveQuest>, std::allocator<CCountedPointer<CQuestManager::CActiveQuest> > >	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4b\CActiveFile_OnReadFinished_004bae00.cpp
 004bae90	~list	std::list<T_004bae90>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4b\CActiveFile_OnReadFinished_004bae90.cpp
 004baef0	DeleteData	CCountedPointer<CQuestManager::CActiveQuest>	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4b\CTCMapwho_OnDie_004baef0.cpp
 004baf10	equal_range	std::_Rb_tree<CCharString, CCharString, std::_Identity<CCharString>, std::less<CCharString>, std::allocator<CCharString>>	unknown	undefined	0		0	yes	accepted									
