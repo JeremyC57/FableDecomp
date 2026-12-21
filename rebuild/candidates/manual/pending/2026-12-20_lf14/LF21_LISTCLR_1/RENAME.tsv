@@ -1,0 +1,7 @@
+old	new	address	note
+?clear@CRetailList_CountedPointer@@QAEXXZ	?clear@?$_List_base@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@V?$allocator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAEXXZ	004b9da0	the self (respell_batch)
+?OnReadFinished@@YIXPAUCActiveFile@@@Z	??1?$_List_base@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@V?$allocator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAE@XZ	004ba720	the self (respell_batch)
+?BaseReadDone@@YIXPAUCActiveFileBase@@@Z	?clear@?$_List_base@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@V?$allocator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAEXXZ	004ba720	the call / reference to 0x004B9DA0 (respell_batch)
+??1list_T_004bae00@std@@QAE@XZ	??1?$list@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@V?$allocator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAE@XZ	004bae00	the self (respell_batch)
+?clear@list_T_004bae00@std@@QAEXXZ	?clear@?$_List_base@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@V?$allocator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAEXXZ	004bae00	the call / reference to 0x004B9DA0 (respell_batch)
+?StdList_Initialize@@YIPAPAXPAPAXPAX1@Z	??0?$_List_base@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCList@NUISystem@@@1@@Z	0053c9a1	the self (respell_batch)

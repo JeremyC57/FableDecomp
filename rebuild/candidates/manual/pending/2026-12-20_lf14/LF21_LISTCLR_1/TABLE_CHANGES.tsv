@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	?BaseReadDone@@YIXPAUCActiveFileBase@@@Z	004b9da0	004ba720	respell_batch LF21_LISTCLR_1: every binder of this spelling is respelt (004ba720)
+delete	?clear@list_T_004bae00@std@@QAEXXZ	004b9da0	004bae00	respell_batch LF21_LISTCLR_1: every binder of this spelling is respelt (004bae00)
+add	??1?$_List_base@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@V?$allocator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAE@XZ	004ba720	004ba720	respell_batch LF21_LISTCLR_1: the PDB spelling, bound by 004ba720
+add	??1?$list@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@V?$allocator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAE@XZ	004bae00	004bae00	respell_batch LF21_LISTCLR_1: the PDB spelling, bound by 004bae00
+add	??0?$_List_base@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCList@NUISystem@@@1@@Z	0053c9a1	0053c9a1	respell_batch LF21_LISTCLR_1: the PDB spelling, bound by 0053c9a1

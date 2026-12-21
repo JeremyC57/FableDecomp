@@ -1,0 +1,3 @@
+owner	old	new	target
+004ba720	?BaseReadDone@@YIXPAUCActiveFileBase@@@Z	?clear@?$_List_base@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@V?$allocator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAEXXZ	004b9da0
+004bae00	?clear@list_T_004bae00@std@@QAEXXZ	?clear@?$_List_base@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@V?$allocator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAEXXZ	004b9da0
