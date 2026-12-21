@@ -46602,3 +46602,4 @@ _OffsetPointer_006d9e70	006d9e70	006d9e70
 ??1?$_List_base@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAE@XZ	008832a0	008832a0
 ?clear@?$_List_base@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAEXXZ	00882b80	008832a0
 ??1?$list@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAE@XZ	00883c00	00883c00
+??RCIsEventOfType@NEntityEvents@@QBE_NPBVCEventBase@1@@Z	006c4560	006c4560

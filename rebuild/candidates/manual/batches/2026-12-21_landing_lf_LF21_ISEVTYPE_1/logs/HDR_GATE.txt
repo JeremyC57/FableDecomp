@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/6c/CThingFilterAICreatureHasProperty_operator_006c4560_test.cpp: new local class CEventBaseModel (no shared header)
+NOTE	rebuild/tests/00/6c/CThingFilterAICreatureHasProperty_operator_006c4560_test.cpp: new local class CIsEventOfTypeModel (no shared header)

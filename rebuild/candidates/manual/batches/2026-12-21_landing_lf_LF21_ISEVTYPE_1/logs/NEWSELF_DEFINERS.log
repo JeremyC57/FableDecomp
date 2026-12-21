@@ -1,0 +1,5 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: operator ??RCIsEventOfType@NEntityEvents@@QBE_NPBVCEventBase@1@@Z: 7067 class-token rows, 2101 define or spell it (preprocessed text)
+orphan check: 2100 landed candidate objects
+orphan check: symbol cache 2098 hits, 2 compiled ($S/orphan_cache)
+  ??RCIsEventOfType@NEntityEvents@@QBE_NPBVCEventBase@1@@Z: 11 landed objects define or reference it, 11 not cleared

@@ -1,0 +1,6 @@
+addr       parity           behav  name
+006c4560   WARN STANDIN_LEAF ??RCIsEventOfType@NEntityEvents@@QBE_NPBVCEventBase@1@@Z (catalog CThingFilter_AICreatureHasProperty::operator(); names another function)
+006c4560   MATCH            PASS   operator()
+
+WINS: 1
+  006c4560 MATCH CThingFilter_AICreatureHasProperty::??RCIsEventOfType@NEntityEvents@@QBE_NPBVCEventBase@1@@Z

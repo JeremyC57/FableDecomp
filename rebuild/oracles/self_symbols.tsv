@@ -8239,7 +8239,7 @@ address	symbol	status	leaf_given
 006c4210	??$remove_copy_if@PAV?$CIntelligentPointer@VCThing@@@@PAV1@VCIsThingDead@@@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@00VCIsThingDead@@@Z	RELOCATION_MATCH	??$remove_copy_if@
 006c4270	??$__find_if@PAV?$CIntelligentPointer@VCThing@@@@VCIsThingDead@@@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@0VCIsThingDead@@ABUrandom_access_iterator_tag@0@@Z	RELOCATION_MATCH	??$__find_if@
 006c4400	?GetClassTypeName@CTCFadeOutAndIn@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCFadeOutAndIn@@UBE?AVCCharString@@XZ
-006c4560	??RCThingFilter_AICreatureHasProperty@@QBE_NABVCThingAICreature@@@Z	MATCH	??RCThingFilter_AICreatureHasProperty
+006c4560	??RCIsEventOfType@NEntityEvents@@QBE_NPBVCEventBase@1@@Z	MATCH	??RCIsEventOfType@NEntityEvents@@QBE_NPBVCEventBase@1@@Z
 006c4a00	??_GCOwner_006c4a00@@QAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_COwner_006c4a00
 006c4ce0	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ	RELOCATION_MATCH	??0?$CIntelligentPointer@
 006c4d70	??_GCOwner_006c4d70@@QAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_COwner_006c4d70
