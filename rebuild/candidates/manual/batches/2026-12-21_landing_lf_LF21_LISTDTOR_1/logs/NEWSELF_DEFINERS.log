@@ -1,0 +1,27 @@
+orphan check: 24 symbols to census (--symbols)
+orphan check: 34151 landed candidate objects
+orphan check: symbol cache 34144 hits, 7 compiled ($S/orphan_cache)
+  ??1?$_List_base@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1?$_List_base@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1?$_List_base@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAE@XZ: 4 landed objects define or reference it, 4 not cleared
+  ??1?$_List_base@V?$CCountedPointer@VCObject@CLevelLoader@@@@V?$allocator@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$_List_base@VCAtmosCopyInfo@@V?$allocator@VCAtmosCopyInfo@@@std@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$_List_base@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$_List_base@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$_List_base@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$_List_base@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$_List_base@VCPrimitive@NGraphicAppearance@@V?$allocator@VCPrimitive@NGraphicAppearance@@@std@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$_List_base@VCQuestCard@CQuestManager@@V?$allocator@VCQuestCard@CQuestManager@@@std@@@std@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1?$_List_base@VCWitnessesSearchingDeed@@V?$allocator@VCWitnessesSearchingDeed@@@std@@@std@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1?$list@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1?$list@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAE@XZ: 4 landed objects define or reference it, 4 not cleared
+  ??1?$list@V?$CCountedPointer@VCObject@CLevelLoader@@@@V?$allocator@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$list@VCAtmosCopyInfo@@V?$allocator@VCAtmosCopyInfo@@@std@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$list@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ: 5 landed objects define or reference it, 5 not cleared
+  ??1?$list@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$list@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$list@VCPrimitive@NGraphicAppearance@@V?$allocator@VCPrimitive@NGraphicAppearance@@@std@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$list@VCQuestCard@CQuestManager@@V?$allocator@VCQuestCard@CQuestManager@@@std@@@std@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1?$list@VCWitnessesSearchingDeed@@V?$allocator@VCWitnessesSearchingDeed@@@std@@@std@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared

@@ -1,0 +1,36 @@
+orphan check: 32 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15242 live self addresses added)
+orphan check: 32 symbols lose their last address
+orphan check: 3 landed candidate objects
+orphan check: symbol cache 3 hits, 0 compiled ($S/orphan_cache)
+  ??1list_T_004ab610@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1list_T_004ad5a0@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1list_T_004b9a40@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1list_T_00568010@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1list_T_006c82e0@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1list_T_00883c00@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?BaseOnReadFinished_006c2c00@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveFileBase_OnReadFinished@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveFile_Base@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveFile_BaseOnReadFinished@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveFile_BaseReadDone@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveFile_Base_006c7670@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveFile_Base_00742290@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveFile_Base_OnReadFinished@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveFile_Helper@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveFile_baseHandler@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveFile_base_004c5690@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveFile_base_00566e10@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveFile_base_006c2c00@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveFile_base_handler@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveFile_sub_834F90@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestructMember_006c2d20@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear@list_T_004ab610@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear@list_T_004ad5a0@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear@list_T_004b9a40@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear@list_T_00568010@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear@list_T_006c82e0@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear@list_T_00883c00@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?dtor_00441670@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  @CActiveFile_Helper_00440730@4: 0 landed objects define or reference it, 0 not cleared
+  @CActiveFile_base_00742290@4: 0 landed objects define or reference it, 0 not cleared
+  @base_helper@4: 0 landed objects define or reference it, 0 not cleared

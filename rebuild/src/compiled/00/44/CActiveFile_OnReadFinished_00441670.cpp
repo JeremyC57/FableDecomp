@@ -1,20 +1,20 @@
-struct CActiveFile {
-// Leaf: ?dtor_00441670@@YIXPAUCActiveFile@@@Z
-// Name: dtor_00441670 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (dtor) says what the body does. descriptive_names.tsv basis generated:link-only:template=_List_base::~_List_base; later evidence replaces it.
-//   The body is an instance of _List_base<T>::~_List_base (masked bytes equal to its named rows); T not determinable.
-    void* p; // +0x0
-    void* q; // +0x4
-};
+// std::list<CMiniMapDisplay::CMarkerInfo, std::allocator<...> >::~list() -- STLport 4.6 list destructor: the base destructor inline (clear 0x00440730 out of line, then the
+//   sentinel node freed, free 0x00BFEA14)
+// Leaf: ??1?$list@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00441670, 25-byte shape, speed TU; unreferenced.
+// Identity (LF21, LF21_LISTDTOR_1; EXTRA_RULES "~list / ~_List_base twins" with the LF21 order amendment): the element type is the proven
+//   callee's: 0x00440730 is STLport _List_base<CMiniMapDisplay::CMarkerInfo>::clear (landed; GEN3 AGENT_ROWS callee_fixes_T). A twin scan over every rel32 call to it
+//   finds exactly two bodies with the same bytes but the call displacements, 0x00440E40 and 0x00441670: ~_List_base<T> and the list's own ~list<T>
+//   (the base destructor inlined), byte-identical. Order (ruling): lower = ~_List_base, higher = ~list, fixed by the one caller-bound pair
+//   (0x006C2CE0 / 0x006C2D20, CLevelLoader::ObjectList). Best-evidence name (descriptive_names.tsv line, basis one-source:callee-list).
+// Name: spelling also in FableWin.pdb; address placement by the ~_List_base / ~list order rule.
+// Was also the generated (unproven) name ?dtor_00441670@@YIXPAUCActiveFile@@@Z (generated_linkonly); evidence replaces it like any descriptive name.
+// Was a stand-in over a local model (group-1 collision).
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CMINIMAPDISPLAY
+#include "engine/CMiniMapDisplay.h"
+#include "stlport/fable_containers.h"
 
-extern void __fastcall CActiveFile_Base_OnReadFinished(CActiveFile* self);
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-
-void __fastcall dtor_00441670(CActiveFile* self)
-{
-    CActiveFile_Base_OnReadFinished(self);
-    void* buf = self->p;
-    if (buf)
-        free(buf);
-}
+template std::list<CMiniMapDisplay::CMarkerInfo, std::allocator<CMiniMapDisplay::CMarkerInfo> >::~list();

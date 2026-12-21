@@ -1,0 +1,8 @@
+selection	2	2	same
+size	25	10	DIFF
+value	0	0	same
+bytes	84a36bc39a68a14cf179fb164621b464d436ef62	4e8336c8515fd136783a79e597060324cf826894	DIFF
+relocs	2	1	DIFF
+  reloc	+4	type 20	?clear@?$_List_base@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXXZ
+  reloc	+10	type 20	_free
+DIFFERENT

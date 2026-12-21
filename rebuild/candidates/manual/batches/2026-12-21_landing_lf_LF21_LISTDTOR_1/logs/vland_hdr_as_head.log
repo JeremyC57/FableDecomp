@@ -1,0 +1,39 @@
+addr       parity           behav  name
+00440e40   RELOCATION_MATCH PASS   StdList_Dtor_00440e40
+00441670   RELOCATION_MATCH PASS   ~list
+004ac250   RELOCATION_MATCH PASS   ~list
+004aca50   RELOCATION_MATCH PASS   StdList_Dtor_004aca50
+004b99c0   RELOCATION_MATCH PASS   StdList_Dtor_004b99c0
+004ba460   RELOCATION_MATCH PASS   ~list
+004ba4c0   RELOCATION_MATCH PASS   ~list
+004c5990   RELOCATION_MATCH PASS   StdList_Dtor_004c5990
+004c5c60   RELOCATION_MATCH PASS   ~list
+00567880   RELOCATION_MATCH PASS   StdList_Dtor_00567880
+006c2ce0   RELOCATION_MATCH PASS   StdList_Dtor_006c2ce0
+006c2d20   RELOCATION_MATCH PASS   ~list
+006c7dc0   RELOCATION_MATCH PASS   StdList_Dtor_006c7dc0
+00743250   RELOCATION_MATCH PASS   StdList_Dtor_00743250
+00743b10   RELOCATION_MATCH PASS   ~list
+00835120   RELOCATION_MATCH PASS   StdList_Dtor_00835120
+00835390   RELOCATION_MATCH PASS   ~list
+008832a0   RELOCATION_MATCH PASS   StdList_Dtor_008832a0
+
+WINS: 18
+  00440e40 RELOCATION_MATCH _global::??1?$_List_base@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAE@XZ
+  00441670 RELOCATION_MATCH std::list<CMiniMapDisplay::CMarkerInfo, std::allocator<CMiniMapDisplay::CMarkerInfo> >::??1?$list@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAE@XZ
+  004ac250 RELOCATION_MATCH std::list<CMessageEvent, std::allocator<CMessageEvent> >::??1?$list@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QAE@XZ
+  004aca50 RELOCATION_MATCH _global::??1?$_List_base@VCAtmosCopyInfo@@V?$allocator@VCAtmosCopyInfo@@@std@@@std@@QAE@XZ
+  004b99c0 RELOCATION_MATCH _global::??1?$_List_base@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@QAE@XZ
+  004ba460 RELOCATION_MATCH std::list<std::pair<CCharString, unsigned long>, std::allocator<std::pair<CCharString, unsigned long> > >::??1?$list@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@QAE@XZ
+  004ba4c0 RELOCATION_MATCH std::list<CQuestManager::CQuestCard, std::allocator<CQuestManager::CQuestCard> >::??1?$list@VCQuestCard@CQuestManager@@V?$allocator@VCQuestCard@CQuestManager@@@std@@@std@@QAE@XZ
+  004c5990 RELOCATION_MATCH _global::??1?$_List_base@VCPrimitive@NGraphicAppearance@@V?$allocator@VCPrimitive@NGraphicAppearance@@@std@@@std@@QAE@XZ
+  004c5c60 RELOCATION_MATCH std::list<NGraphicAppearance::CPrimitive, std::allocator<NGraphicAppearance::CPrimitive> >::??1?$list@VCPrimitive@NGraphicAppearance@@V?$allocator@VCPrimitive@NGraphicAppearance@@@std@@@std@@QAE@XZ
+  00567880 RELOCATION_MATCH _global::??1?$_List_base@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAE@XZ
+  006c2ce0 RELOCATION_MATCH _global::??1?$_List_base@V?$CCountedPointer@VCObject@CLevelLoader@@@@V?$allocator@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAE@XZ
+  006c2d20 RELOCATION_MATCH std::list<CCountedPointer<CLevelLoader::CObject>, std::allocator<CCountedPointer<CLevelLoader::CObject> > >::??1?$list@V?$CCountedPointer@VCObject@CLevelLoader@@@@V?$allocator@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAE@XZ
+  006c7dc0 RELOCATION_MATCH _global::??1?$_List_base@VCWitnessesSearchingDeed@@V?$allocator@VCWitnessesSearchingDeed@@@std@@@std@@QAE@XZ
+  00743250 RELOCATION_MATCH _global::??1?$_List_base@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAE@XZ
+  00743b10 RELOCATION_MATCH std::list<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim>, std::allocator<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim> > >::??1?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAE@XZ
+  00835120 RELOCATION_MATCH _global::??1?$_List_base@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ
+  00835390 RELOCATION_MATCH std::list<CEnginePrimitiveHandle, std::allocator<CEnginePrimitiveHandle> >::??1?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ
+  008832a0 RELOCATION_MATCH _global::??1?$_List_base@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAE@XZ

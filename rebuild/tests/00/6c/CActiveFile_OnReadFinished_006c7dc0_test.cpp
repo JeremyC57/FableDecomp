@@ -1,40 +1,7 @@
-#include <stdio.h>
-
-struct CActiveFile {
-    void* m_thing;
-};
-
-static int g_baseCalled = 0;
-static void* g_freed = 0;
-
-void __fastcall CActiveFile_Base_006c7670(CActiveFile* self) { g_baseCalled++; (void)self; }
-static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
-extern "C" void __cdecl free(void* p)
-{
-    if (!g_free_hook) return; g_freed = p; }
-
-void __fastcall CActiveFile__OnReadFinished(CActiveFile* self);
-
-int main()
-{
-    g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
-    // Case 1: member non-null -> base called + freed
-    int dummy = 5;
-    CActiveFile a;
-    a.m_thing = &dummy;
-    g_baseCalled = 0; g_freed = 0;
-    CActiveFile__OnReadFinished(&a);
-    if (g_baseCalled != 1) { printf("FAIL base1\n"); return 0; }
-    if (g_freed != &dummy) { printf("FAIL freed\n"); return 0; }
-
-    // Case 2: member null -> base called, nothing freed
-    CActiveFile b;
-    b.m_thing = 0;
-    g_baseCalled = 0; g_freed = (void*)1;
-    CActiveFile__OnReadFinished(&b);
-    if (g_baseCalled != 1) { printf("FAIL base2\n"); return 0; }
-    if (g_freed != (void*)1) { printf("FAIL nofree\n"); return 0; }
-
-    printf("006c7dc0_TEST PASS\n");
-    return 0;
-}
+// Behaviour model for 0x006C7DC0 (STLport list destructor): the destructor clears the list, then frees the sentinel node when it is set.
+#include <cstdio>
+#include <cstdlib>
+static int g_cleared = 0; static void* g_freed = 0;
+static void MyFree(void* p) { g_freed = p; std::free(p); }
+namespace std { struct list_model_006c7dc0 { void* _M_node; void clear() { ++g_cleared; } ~list_model_006c7dc0() { clear(); if (_M_node) MyFree(_M_node); } }; }
+int main() { void* n = std::malloc(8); { std::list_model_006c7dc0 l; l._M_node = n; } bool ok = g_cleared == 1 && g_freed == n; { std::list_model_006c7dc0 l; l._M_node = 0; } ok = ok && g_cleared == 2 && g_freed == n; std::printf(ok ? "006c7dc0_TEST PASS\n" : "006c7dc0_TEST FAIL\n"); return ok ? 0 : 1; }

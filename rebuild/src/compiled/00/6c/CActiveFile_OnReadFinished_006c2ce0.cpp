@@ -1,28 +1,18 @@
-// CActiveFile::OnReadFinished @ 006c2ce0
-// Leaf: OnReadFinished
-// 56              push esi
-// 8bf1            mov esi, ecx
-// e818ffffff      call 0x6c2c00  (base OnReadFinished, __fastcall this in ecx)
-// 8b36            mov esi, [esi]  (member at +0)
-// 85f6            test esi, esi
-// 7409            jz skip
-// 56              push esi
-// e820bd5300      call 0xbfea14  (free func, cdecl arg)
-// 83c404          add esp, 4
-// 5e              pop esi
-// c3              ret
+// std::_List_base<CCountedPointer<CLevelLoader::CObject>, std::allocator<...> >::~_List_base() -- STLport 4.6 _list.h `~_List_base() { clear(); _M_node.deallocate(_M_node._M_data, 1); }`:
+//   the out-of-line clear 0x006C2C00, then the sentinel node freed (free 0x00BFEA14)
+// Leaf: ??1?$_List_base@V?$CCountedPointer@VCObject@CLevelLoader@@@@V?$allocator@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006C2CE0, 25-byte shape, speed TU; unreferenced.
+// Identity (LF21, LF21_LISTDTOR_1; EXTRA_RULES "~list / ~_List_base twins" with the LF21 order amendment): the element type is the proven
+//   callee's: 0x006C2C00 is STLport _List_base<CCountedPointer<CLevelLoader::CObject>>::clear (landed; GEN3 AGENT_ROWS callee_fixes_T). A twin scan over every rel32 call to it
+//   finds exactly two bodies with the same bytes but the call displacements, 0x006C2CE0 and 0x006C2D20: ~_List_base<T> and the list's own ~list<T>
+//   (the base destructor inlined), byte-identical. Order (ruling): lower = ~_List_base, higher = ~list, fixed by the one caller-bound pair
+//   (0x006C2CE0 / 0x006C2D20, CLevelLoader::ObjectList). Best-evidence name (descriptive_names.tsv line, basis one-source:callee-list).
+//   Caller evidence for this pair: 0x006C2D20 is the ~list CLevelLoader's scalar deleting destructor 0x006C2E90 calls on its member ObjectList.
+// Was a stand-in over a local model (group-1 collision).
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#define FABLE_RETAIL_CLEVELLOADER
+#include "engine/CLevelLoader.h"
+#include "stlport/fable_containers.h"
 
-struct CActiveFile {
-    void* m_ptr; // +0
-};
-
-void __fastcall BaseOnReadFinished_006c2c00(CActiveFile* self);
-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
-
-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
-{
-    BaseOnReadFinished_006c2c00(self);
-    void* p = self->m_ptr;
-    if (p)
-        free(p);
-}
+template std::_List_base<CCountedPointer<CLevelLoader::CObject>, std::allocator<CCountedPointer<CLevelLoader::CObject> > >::~_List_base();

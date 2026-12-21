@@ -1,0 +1,34 @@
+moves 31 expected 31
+
+MOVE	00440730	split_unknown	->	agree_std	1	?clear@?$_List_base@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAEXXZ
+MOVE	00440e40	standin	->	agree_descriptive	1	??1?$_List_base@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAE@XZ
+MOVE	00441670	generated_linkonly	->	agree_descriptive	1	??1?$list@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAE@XZ
+MOVE	004ab610	standin	->	agree_descriptive	1	??1?$_List_base@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QAE@XZ
+MOVE	004ac250	standin	->	agree_descriptive	1	??1?$list@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QAE@XZ
+MOVE	004aca50	standin	->	agree_descriptive	1	??1?$_List_base@VCAtmosCopyInfo@@V?$allocator@VCAtmosCopyInfo@@@std@@@std@@QAE@XZ
+MOVE	004ad5a0	standin	->	agree_descriptive	1	??1?$list@VCAtmosCopyInfo@@V?$allocator@VCAtmosCopyInfo@@@std@@@std@@QAE@XZ
+MOVE	004b8b70	split_unknown	->	agree_std	1	?clear@?$_List_base@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@QAEXXZ
+MOVE	004b99c0	standin	->	agree_descriptive	1	??1?$_List_base@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@QAE@XZ
+MOVE	004b9a40	standin	->	agree_descriptive	1	??1?$_List_base@VCQuestCard@CQuestManager@@V?$allocator@VCQuestCard@CQuestManager@@@std@@@std@@QAE@XZ
+MOVE	004ba460	standin	->	agree_descriptive	1	??1?$list@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@QAE@XZ
+MOVE	004ba4c0	standin	->	agree_descriptive	1	??1?$list@VCQuestCard@CQuestManager@@V?$allocator@VCQuestCard@CQuestManager@@@std@@@std@@QAE@XZ
+MOVE	004c5990	standin	->	agree_descriptive	1	??1?$_List_base@VCPrimitive@NGraphicAppearance@@V?$allocator@VCPrimitive@NGraphicAppearance@@@std@@@std@@QAE@XZ
+MOVE	004c5c60	standin	->	agree_descriptive	1	??1?$list@VCPrimitive@NGraphicAppearance@@V?$allocator@VCPrimitive@NGraphicAppearance@@@std@@@std@@QAE@XZ
+MOVE	00567880	standin	->	agree_descriptive	1	??1?$_List_base@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAE@XZ
+MOVE	00568010	standin	->	agree_descriptive	1	??1?$list@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAE@XZ
+MOVE	006c2c00	split_unknown	->	agree_std	1	?clear@?$_List_base@V?$CCountedPointer@VCObject@CLevelLoader@@@@V?$allocator@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAEXXZ
+MOVE	006c2ce0	standin	->	agree_descriptive	1	??1?$_List_base@V?$CCountedPointer@VCObject@CLevelLoader@@@@V?$allocator@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAE@XZ
+MOVE	006c2d20	split_unknown	->	agree_descriptive	1	??1?$list@V?$CCountedPointer@VCObject@CLevelLoader@@@@V?$allocator@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAE@XZ
+MOVE	006c7670	split_unknown	->	agree_std	1	?clear@?$_List_base@VCWitnessesSearchingDeed@@V?$allocator@VCWitnessesSearchingDeed@@@std@@@std@@QAEXXZ
+MOVE	006c7dc0	standin	->	agree_descriptive	1	??1?$_List_base@VCWitnessesSearchingDeed@@V?$allocator@VCWitnessesSearchingDeed@@@std@@@std@@QAE@XZ
+MOVE	006c82e0	standin	->	agree_descriptive	1	??1?$list@VCWitnessesSearchingDeed@@V?$allocator@VCWitnessesSearchingDeed@@@std@@@std@@QAE@XZ
+MOVE	0070b910	standin	->	agree_unverified	1	?CActiveFile__OnReadFinished@@YIXPAUCActiveFile@@@Z
+MOVE	00742290	split_unknown	->	agree_std	1	?clear@?$_List_base@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAEXXZ
+MOVE	00743250	standin	->	agree_descriptive	1	??1?$_List_base@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAE@XZ
+MOVE	00743b10	standin	->	agree_descriptive	1	??1?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAE@XZ
+MOVE	00835120	standin	->	agree_descriptive	1	??1?$_List_base@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ
+MOVE	00835390	standin	->	agree_descriptive	1	??1?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ
+MOVE	00882b80	split_unknown	->	agree_std	1	?clear@?$_List_base@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAEXXZ
+MOVE	008832a0	standin	->	agree_descriptive	1	??1?$_List_base@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAE@XZ
+MOVE	00883c00	standin	->	agree_descriptive	1	??1?$list@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

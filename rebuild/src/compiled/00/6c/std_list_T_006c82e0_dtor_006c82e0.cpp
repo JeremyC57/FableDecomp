@@ -1,19 +1,17 @@
-// std::list<T_006c82e0>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x006C7670) then free the sentinel node
-// Leaf: ??1list_T_006c82e0@std@@
-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/6c/CActiveFile_OnReadFinished_006c82e0.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x006C7670) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
-// Retail: Fable.exe (TLC, VC7.1) @ 0x006C82E0, 25 bytes.
+// std::list<CWitnessesSearchingDeed, std::allocator<...> >::~list() -- STLport 4.6 list destructor: the base destructor inline (clear 0x006C7670 out of line, then the
+//   sentinel node freed, free 0x00BFEA14)
+// Leaf: ??1?$list@VCWitnessesSearchingDeed@@V?$allocator@VCWitnessesSearchingDeed@@@std@@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006C82E0, 25-byte shape, speed TU; unreferenced.
+// Identity (LF21, LF21_LISTDTOR_1; EXTRA_RULES "~list / ~_List_base twins" with the LF21 order amendment): the element type is the proven
+//   callee's: 0x006C7670 is STLport _List_base<CWitnessesSearchingDeed>::clear (landed; GEN3 AGENT_ROWS callee_fixes_T). A twin scan over every rel32 call to it
+//   finds exactly two bodies with the same bytes but the call displacements, 0x006C7DC0 and 0x006C82E0: ~_List_base<T> and the list's own ~list<T>
+//   (the base destructor inlined), byte-identical. Order (ruling): lower = ~_List_base, higher = ~list, fixed by the one caller-bound pair
+//   (0x006C2CE0 / 0x006C2D20, CLevelLoader::ObjectList). Best-evidence name (descriptive_names.tsv line, basis one-source:callee-list).
+// Name: spelling also in FableWin.pdb; address placement by the ~_List_base / ~list order rule.
+// Was a stand-in over a local model (group-1 collision).
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#include "stlport/fable_containers.h"
+class CWitnessesSearchingDeed;
 
-extern "C" void __cdecl free(void*);
-namespace std {
-struct list_T_006c82e0 {
-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
-    void clear();                                    // 0x006C7670 (_List_base::clear, out of line)
-    ~list_T_006c82e0();
-};
-}
-std::list_T_006c82e0::~list_T_006c82e0()
-{
-    clear();
-    if (_M_node)
-        free(_M_node);
-}
+template std::list<CWitnessesSearchingDeed, std::allocator<CWitnessesSearchingDeed> >::~list();

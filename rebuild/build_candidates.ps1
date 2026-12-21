@@ -5281,7 +5281,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00441670'
-        Module = '_global'
+        Module = 'std::list<CMiniMapDisplay::CMarkerInfo, std::allocator<CMiniMapDisplay::CMarkerInfo> >'
         Source = '00/44/CActiveFile_OnReadFinished_00441670.cpp'
         TestSource = '00/44/CActiveFile_OnReadFinished_00441670_test.cpp'
         PassPattern = 'CActiveFile_00441670_TEST PASS'
@@ -44438,14 +44438,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004ba460'
-        Module = '_global'
+        Module = 'std::list<std::pair<CCharString, unsigned long>, std::allocator<std::pair<CCharString, unsigned long> > >'
         Source = '00/4b/CActiveFile_OnReadFinished_004ba460.cpp'
         TestSource = '00/4b/CActiveFile_OnReadFinished_004ba460_test.cpp'
         PassPattern = '004ba460_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004ba4c0'
-        Module = '_global'
+        Module = 'std::list<CQuestManager::CQuestCard, std::allocator<CQuestManager::CQuestCard> >'
         Source = '00/4b/CActiveFile_OnReadFinished_004ba4c0.cpp'
         TestSource = '00/4b/CActiveFile_OnReadFinished_004ba4c0_test.cpp'
         PassPattern = '004ba4c0_TEST PASS'
@@ -44480,7 +44480,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004ac250'
-        Module = '_global'
+        Module = 'std::list<CMessageEvent, std::allocator<CMessageEvent> >'
         Source = '00/4a/CActiveFile_OnReadFinished_004ac250.cpp'
         TestSource = '00/4a/CActiveFile_OnReadFinished_004ac250_test.cpp'
         PassPattern = '004ac250_TEST PASS'
@@ -44501,7 +44501,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004c5c60'
-        Module = '_global'
+        Module = 'std::list<NGraphicAppearance::CPrimitive, std::allocator<NGraphicAppearance::CPrimitive> >'
         Source = '00/4c/CActiveFile_OnReadFinished_004c5c60.cpp'
         TestSource = '00/4c/CActiveFile_OnReadFinished_004c5c60_test.cpp'
         PassPattern = '004c5c60_TEST PASS'
@@ -44879,7 +44879,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006c2d20'
-        Module = '_global'
+        Module = 'std::list<CCountedPointer<CLevelLoader::CObject>, std::allocator<CCountedPointer<CLevelLoader::CObject> > >'
         Source = '00/6c/CActiveFile_OnReadFinished_006c2d20.cpp'
         TestSource = '00/6c/CActiveFile_OnReadFinished_006c2d20_test.cpp'
         PassPattern = '006c2d20_TEST PASS'
@@ -45089,7 +45089,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00743b10'
-        Module = '_global'
+        Module = 'std::list<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim>, std::allocator<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim> > >'
         Source = '00/74/CActiveFile_OnReadFinished_00743b10.cpp'
         TestSource = '00/74/CActiveFile_OnReadFinished_00743b10_test.cpp'
         PassPattern = '00743b10_TEST PASS'
@@ -45573,7 +45573,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00835390'
-        Module = '_global'
+        Module = 'std::list<CEnginePrimitiveHandle, std::allocator<CEnginePrimitiveHandle> >'
         Source = '00/83/CActiveFile_OnReadFinished_00835390.cpp'
         TestSource = '00/83/CActiveFile_OnReadFinished_00835390_test.cpp'
         PassPattern = 'ONREADFINISHED_OK'
@@ -45636,7 +45636,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00883c00'
-        Module = 'std'
+        Module = 'std::list<NScreenEffect::CScreenEffectPriorityStack::CRadialBlurEntry, std::allocator<NScreenEffect::CScreenEffectPriorityStack::CRadialBlurEntry> >'
         Source = '00/88/std_list_T_00883c00_dtor_00883c00.cpp'
         TestSource = '00/88/std_list_T_00883c00_dtor_00883c00_test.cpp'
         PassPattern = '00883c00_TEST PASS'
@@ -87133,7 +87133,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004ad5a0'
-        Module = 'std'
+        Module = 'std::list<CAtmosCopyInfo, std::allocator<CAtmosCopyInfo> >'
         Source = '00/4a/std_list_T_004ad5a0_dtor_004ad5a0.cpp'
         TestSource = '00/4a/std_list_T_004ad5a0_dtor_004ad5a0_test.cpp'
         PassPattern = '004ad5a0_TEST PASS'
@@ -87217,7 +87217,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00568010'
-        Module = 'std'
+        Module = 'std::list<CTCHeroOnlineScoreboard::CClanMember, std::allocator<CTCHeroOnlineScoreboard::CClanMember> >'
         Source = '00/56/std_list_T_00568010_dtor_00568010.cpp'
         TestSource = '00/56/std_list_T_00568010_dtor_00568010_test.cpp'
         PassPattern = '00568010_TEST PASS'
@@ -87231,7 +87231,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006c82e0'
-        Module = 'std'
+        Module = 'std::list<CWitnessesSearchingDeed, std::allocator<CWitnessesSearchingDeed> >'
         Source = '00/6c/std_list_T_006c82e0_dtor_006c82e0.cpp'
         TestSource = '00/6c/std_list_T_006c82e0_dtor_006c82e0_test.cpp'
         PassPattern = '006c82e0_TEST PASS'

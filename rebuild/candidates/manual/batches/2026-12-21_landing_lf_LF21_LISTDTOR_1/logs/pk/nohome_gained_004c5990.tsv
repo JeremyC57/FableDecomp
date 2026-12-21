@@ -1,0 +1,3 @@
+??1?$_STLP_alloc_proxy@PAU?$_List_node@VCPrimitive@NGraphicAppearance@@@std@@U12@V?$allocator@U?$_List_node@VCPrimitive@NGraphicAppearance@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@VCPrimitive@NGraphicAppearance@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@U?$_List_node@VCPrimitive@NGraphicAppearance@@@std@@@std@@QAEXPAU?$_List_node@VCPrimitive@NGraphicAppearance@@@2@I@Z

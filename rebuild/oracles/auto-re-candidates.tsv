@@ -745,7 +745,7 @@ address	name	length	bytes
 00428cbf	_global::CIVCountedPointer_Release_00428cbf	24	568bf18b0e85c9740dff490475058b01ff50048326005ec3
 0044eb34	_global::CIVCountedPointer_Release_0044eb34	24	568bf18b0e85c9740dff490475058b01ff50048326005ec3
 004405d0	_global::StdList_Dtor_004405d0	25	568bf1e818f8ffff8b3685f6740956e830e47b0083c4045ec3
-00441670	_global::StdList_Dtor_00441670	25	568bf1e8b8f0ffff8b3685f6740956e890d37b0083c4045ec3
+00441670	std::list<CMiniMapDisplay::CMarkerInfo, std::allocator<CMiniMapDisplay::CMarkerInfo> >::~list	25	568bf1e8b8f0ffff8b3685f6740956e890d37b0083c4045ec3
 00457b72	CSpecialAbilitiesFireballSpellDef::~CSpecialAbilitiesFireballSpellDef	25	568bf18b464485c0740750e8926e7a00598bce5ee97587fdff
 00457e77	CSpecialAbilitiesBurntEffectDef::~CSpecialAbilitiesBurntEffectDef	25	568bf18b464885c0740750e88d6b7a00598bce5ee97084fdff
 0042a0ce	_global::RbTreeIterator_PostIncrement_0042a0ce	26	568bf1578b3e57e8e6f1ffff89068b4424105989385f5ec20800
@@ -6292,16 +6292,16 @@ address	name	length	bytes
 004aca50	_global::StdList_Dtor_004aca50	25	568bf1e818f8ffff8b3685f6740956e8b01f750083c4045ec3
 004b8940	std::list<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing>>>::~list	25	568bf1e808f7ffff8b3685f6740956e8c060740083c4045ec3
 004b99c0	_global::StdList_Dtor_004b99c0	25	568bf1e8a8f1ffff8b3685f6740956e84050740083c4045ec3
-004ba460	_global::StdList_Dtor_004ba460	25	568bf1e808e7ffff8b3685f6740956e8a045740083c4045ec3
-004ba4c0	_global::StdList_Dtor_004ba4c0	25	568bf1e8e8e6ffff8b3685f6740956e84045740083c4045ec3
+004ba460	std::list<std::pair<CCharString, unsigned long>, std::allocator<std::pair<CCharString, unsigned long> > >::~list	25	568bf1e808e7ffff8b3685f6740956e8a045740083c4045ec3
+004ba4c0	std::list<CQuestManager::CQuestCard, std::allocator<CQuestManager::CQuestCard> >::~list	25	568bf1e8e8e6ffff8b3685f6740956e84045740083c4045ec3
 004ba590	_global::StdList_Dtor_004ba590	25	568bf1e868e6ffff8b3685f6740956e87044740083c4045ec3
 004ba620	std::list<T_004ba620>::~list	25	568bf1e828e6ffff8b3685f6740956e8e043740083c4045ec3
 004ba720	_global::StdList_Dtor_004ba720	25	568bf1e878f6ffff8b3685f6740956e8e042740083c4045ec3
 00458504	CTCInventoryItem::OnDie	25	568bf18b463c85c0740750e800657a00598bce5ee9e37dfdff
-004ac250	_global::StdList_Dtor_004ac250	25	568bf1e898daffff8b3685f6740956e8b027750083c4045ec3
+004ac250	std::list<CMessageEvent, std::allocator<CMessageEvent> >::~list	25	568bf1e898daffff8b3685f6740956e8b027750083c4045ec3
 004bbbc0	CVectorMap<CCharString,NQuestManager::CRuntimeQuestPersistence::CPersistInfo,CKeyPairCompareLess<CCharString,NQuestManager::CRuntimeQuestPersistence::CPersistInfo> >::Sort	25	568bf18b56048b0e33c08a460c50e86dffffffc6460d005ec3
 004c5990	_global::StdList_Dtor_004c5990	25	568bf1e8f8fcffff8b3685f6740956e87090730083c4045ec3
-004c5c60	_global::StdList_Dtor_004c5c60	25	568bf1e828faffff8b3685f6740956e8a08d730083c4045ec3
+004c5c60	std::list<NGraphicAppearance::CPrimitive, std::allocator<NGraphicAppearance::CPrimitive> >::~list	25	568bf1e828faffff8b3685f6740956e8a08d730083c4045ec3
 004cd650	CVectorMap<ETCInterfaceType, CTCBase *, CKeyPairCompareLess<ETCInterfaceType, CTCBase *>>::Sort	25	568bf18b56048b0e33c08a460c50e86dffffffc6460d005ec3
 004d2620	CVectorMap<T_8_004d2620>::Sort	25	568bf18b56048b0e33c08a460c50e8bdfeffffc6460d005ec3
 004de60a	CTCActivationReceptorBase::~CTCActivationReceptorBase	25	568bf18b461085c0740750e8fa037200598bce5ee90d821a00
@@ -6355,7 +6355,7 @@ address	name	length	bytes
 006bf700	_global::CVectorMap_Sort_006bf700	25	568bf18b56048b0e33c08a460c50e88dffffffc6460d005ec3
 006c1ae0	CTCBuyableHouse::GetClassTypeName	25	568b7424086aff68eca523018bcee8fdd02d008bc65ec20400
 006c2ce0	_global::StdList_Dtor_006c2ce0	25	568bf1e818ffffff8b3685f6740956e820bd530083c4045ec3
-006c2d20	_global::StdList_Dtor_006c2d20	25	568bf1e8d8feffff8b3685f6740956e8e0bc530083c4045ec3
+006c2d20	std::list<CCountedPointer<CLevelLoader::CObject>, std::allocator<CCountedPointer<CLevelLoader::CObject> > >::~list	25	568bf1e8d8feffff8b3685f6740956e8e0bc530083c4045ec3
 006c7dc0	_global::StdList_Dtor_006c7dc0	25	568bf1e8a8f8ffff8b3685f6740956e8406c530083c4045ec3
 006d8770	CTCHeroExperience::ResetExperiencePickUpMultiplier	25	568bf16a00c7463000000000e89ff7ffff8bce5ee9e7f6ffff
 006faf00	std::_Dest_val<std::allocator<std::pair<unsigned_long,CSmallVector<NAnimationEvents::CEvent,32>_>_>,std::pair<unsigned_long,CSmallVector<NAnimationEvents::CEvent,32>_>_>	25	568bf18b460450e8103c500033c083c4048946048946085ec3
@@ -6385,7 +6385,7 @@ address	name	length	bytes
 00730400	CTCDummyVillager::GetClassTypeName	25	568b7424086aff6880a623018bcee8dde726008bc65ec20400
 00731a30	CTCJackShield::GetClassTypeName	25	568b7424086aff6884a723018bcee8add126008bc65ec20400
 00743250	_global::StdList_Dtor_00743250	25	568bf1e838f0ffff8b3685f6740956e8b0b74b0083c4045ec3
-00743b10	_global::StdList_Dtor_00743b10	25	568bf1e878e7ffff8b3685f6740956e8f0ae4b0083c4045ec3
+00743b10	std::list<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim>, std::allocator<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim> > >::~list	25	568bf1e878e7ffff8b3685f6740956e8f0ae4b0083c4045ec3
 00743dd0	NCreatureMode::CModeHoverBase::GetEffectName	25	568b7424086aff680ed722018bcee80dae25008bc65ec20400
 00744110	NCreatureMode::CModeHoverNormal::GetEffectName	25	568b7424086aff68488826018bcee8cdaa25008bc65ec20400
 007442d0	_global::CVectorMap_Sort_007442d0	25	568bf18b56048b0e33c08a460c50e8edfeffffc6460d005ec3
@@ -6454,7 +6454,7 @@ address	name	length	bytes
 00827830	CVectorMap<T_00827830>::Sort	25	568bf18b56048b0e33c08a460c50e8cdfeffffc6460d005ec3
 00829950	CVectorMap<long, CCountedPointer<CRegionConnectionNode>, CKeyPairCompareLess<long, CCountedPointer<CRegionConnectionNode>>>::Sort	25	568bf18b56048b0e33c08a460c50e88dffffffc6460d005ec3
 00835120	_global::StdList_Dtor_00835120	25	568bf1e868feffff8b3685f6740956e8e0983c0083c4045ec3
-00835390	_global::StdList_Dtor_00835390	25	568bf1e8f8fbffff8b3685f6740956e870963c0083c4045ec3
+00835390	std::list<CEnginePrimitiveHandle, std::allocator<CEnginePrimitiveHandle> >::~list	25	568bf1e8f8fbffff8b3685f6740956e870963c0083c4045ec3
 008502f0	std::list<T_008502f0>::~list	25	568bf1e888ffffff8b3685f6740956e810e73a0083c4045ec3
 00850310	_global::StdList_Dtor_00850310	25	568bf1e868ffffff8b3685f6740956e8f0e63a0083c4045ec3
 008561a0	CCombatActionBase::GetSoundPair	25	8b02568bf18b4c240851568bcaff90640100008bc65ec20400
@@ -6463,7 +6463,7 @@ address	name	length	bytes
 00870230	CVectorMap<T_00870230>::Sort	25	568bf18b56048b0e33c08a460c50e88dffffffc6460d005ec3
 008832a0	_global::StdList_Dtor_008832a0	25	568bf1e8d8f8ffff8b3685f6740956e860b7370083c4045ec3
 00883320	std::list<T_00883320>::~list	25	568bf1e8d8f8ffff8b3685f6740956e8e0b6370083c4045ec3
-00883c00	std::list<T_00883c00>::~list	25	568bf1e878efffff8b3685f6740956e800ae370083c4045ec3
+00883c00	std::list<NScreenEffect::CScreenEffectPriorityStack::CRadialBlurEntry, std::allocator<NScreenEffect::CScreenEffectPriorityStack::CRadialBlurEntry> >::~list	25	568bf1e878efffff8b3685f6740956e800ae370083c4045ec3
 00883c80	std::list<T_00883c80>::~list	25	568bf1e878efffff8b3685f6740956e880ad370083c4045ec3
 00883cc0	std::list<T_00883cc0>::~list	25	568bf1e878efffff8b3685f6740956e840ad370083c4045ec3
 0088d1b0	CVectorMap<T_8_0088d1b0>::Sort	25	568bf18b56048b0e33c08a460c50e86dffffffc6460d005ec3
@@ -12382,7 +12382,7 @@ address	name	length	bytes
 00440650	std::list<T_00440650>::~list	25	568bf1e8e8f7ffff8b3685f6740956e8b0e37b0083c4045ec3
 004406a0	std::list<T_004406a0>::~list	25	568bf1e888ebffff8b3685f6740956e860e37b0083c4045ec3
 004ab610	std::list<T_004ab610>::~list	25	568bf1e8d8e6ffff8b3685f6740956e8f033750083c4045ec3
-004ad5a0	std::list<T_004ad5a0>::~list	25	568bf1e8c8ecffff8b3685f6740956e86014750083c4045ec3
+004ad5a0	std::list<CAtmosCopyInfo, std::allocator<CAtmosCopyInfo> >::~list	25	568bf1e8c8ecffff8b3685f6740956e86014750083c4045ec3
 004b96f0	std::list<T_004b96f0>::~list	25	568bf1e858e9ffff8b3685f6740956e81053740083c4045ec3
 004b9a40	std::list<T_004b9a40>::~list	25	568bf1e868f1ffff8b3685f6740956e8c04f740083c4045ec3
 004b9af0	std::list<T_004b9af0>::~list	25	568bf1e808f1ffff8b3685f6740956e8104f740083c4045ec3
@@ -12394,9 +12394,9 @@ address	name	length	bytes
 004ccc30	std::list<T_004ccc30>::~list	25	568bf1e838f7ffff8b3685f6740956e8d01d730083c4045ec3
 00535950	std::list<T_00535950>::~list	25	568bf1e848fdffff8b3685f6740956e8b0906c0083c4045ec3
 00567800	std::list<T_00567800>::~list	25	568bf1e8b8f5ffff8b3685f6740956e80072690083c4045ec3
-00568010	std::list<T_00568010>::~list	25	568bf1e8f8edffff8b3685f6740956e8f069690083c4045ec3
+00568010	std::list<CTCHeroOnlineScoreboard::CClanMember, std::allocator<CTCHeroOnlineScoreboard::CClanMember> >::~list	25	568bf1e8f8edffff8b3685f6740956e8f069690083c4045ec3
 00669df0	std::list<T_00669df0>::~list	25	568bf1e858fdffff8b3685f6740956e8104c590083c4045ec3
-006c82e0	std::list<T_006c82e0>::~list	25	568bf1e888f3ffff8b3685f6740956e82067530083c4045ec3
+006c82e0	std::list<CWitnessesSearchingDeed, std::allocator<CWitnessesSearchingDeed> >::~list	25	568bf1e888f3ffff8b3685f6740956e82067530083c4045ec3
 006e4d10	std::list<T_006e4d10>::~list	25	568bf1e878feffff8b3685f6740956e8f09c510083c4045ec3
 006e4e60	std::list<T_006e4e60>::~list	25	568bf1e828fdffff8b3685f6740956e8a09b510083c4045ec3
 007193a0	std::list<T_007193a0>::~list	25	568bf1e8d8feffff8b3685f6740956e860564e0083c4045ec3

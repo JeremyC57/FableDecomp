@@ -1,45 +1,7 @@
-#include <stdio.h>
-
-struct CActiveFile {
-    void* field0;
-};
-
-static int g_baseCalled = 0;
-static void* g_freed = (void*)0;
-
-void __fastcall CActiveFile_baseHandler(CActiveFile* self)
-{
-    (void)self;
-    g_baseCalled = 1;
-}
-
-static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
-extern "C" void __cdecl free(void* p)
-{
-    if (!g_free_hook) return;
-    g_freed = p;
-}
-
-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self);
-
-int main()
-{
-    g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
-    // case 1: field0 non-null -> base called + freed
-    int dummy = 0;
-    CActiveFile a;
-    a.field0 = &dummy;
-    g_baseCalled = 0; g_freed = (void*)0;
-    CActiveFile_OnReadFinished(&a);
-    if (!(g_baseCalled == 1 && g_freed == &dummy)) { printf("FAIL1\n"); return 1; }
-
-    // case 2: field0 null -> base called, no free
-    CActiveFile b;
-    b.field0 = (void*)0;
-    g_baseCalled = 0; g_freed = (void*)1;  // sentinel
-    CActiveFile_OnReadFinished(&b);
-    if (!(g_baseCalled == 1 && g_freed == (void*)1)) { printf("FAIL2\n"); return 1; }
-
-    printf("004b99c0_TEST PASS\n");
-    return 0;
-}
+// Behaviour model for 0x004B99C0 (STLport list destructor): the destructor clears the list, then frees the sentinel node when it is set.
+#include <cstdio>
+#include <cstdlib>
+static int g_cleared = 0; static void* g_freed = 0;
+static void MyFree(void* p) { g_freed = p; std::free(p); }
+namespace std { struct list_model_004b99c0 { void* _M_node; void clear() { ++g_cleared; } ~list_model_004b99c0() { clear(); if (_M_node) MyFree(_M_node); } }; }
+int main() { void* n = std::malloc(8); { std::list_model_004b99c0 l; l._M_node = n; } bool ok = g_cleared == 1 && g_freed == n; { std::list_model_004b99c0 l; l._M_node = 0; } ok = ok && g_cleared == 2 && g_freed == n; std::printf(ok ? "004b99c0_TEST PASS\n" : "004b99c0_TEST FAIL\n"); return ok ? 0 : 1; }

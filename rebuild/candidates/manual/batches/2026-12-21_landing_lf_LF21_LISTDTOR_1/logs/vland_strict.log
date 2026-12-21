@@ -1,0 +1,20 @@
+addr       parity           behav  name
+004ab610   WARN STANDIN_LEAF ??1?$_List_base@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QAE@XZ (catalog std::list<T_004ab610>::~list; names another function)
+004ab610   RELOCATION_MATCH PASS   ~list
+004ad5a0   RELOCATION_MATCH PASS   ~list
+004b9a40   WARN STANDIN_LEAF ??1?$_List_base@VCQuestCard@CQuestManager@@V?$allocator@VCQuestCard@CQuestManager@@@std@@@std@@QAE@XZ (catalog std::list<T_004b9a40>::~list; names another function)
+004b9a40   RELOCATION_MATCH PASS   ~list
+00568010   RELOCATION_MATCH PASS   ~list
+006c2e90   WARN RELOC_NAME: ?CLevelLoader_Destruct@@YIXPAX@Z -> 00a44620 labelled 'CSuspendableProcessMicrothread::~CSuspendableProcessMicrothread'
+006c2e90   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+006c82e0   RELOCATION_MATCH PASS   ~list
+00883c00   RELOCATION_MATCH PASS   ~list
+
+WINS: 7
+  004ab610 RELOCATION_MATCH std::??1?$_List_base@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QAE@XZ
+  004ad5a0 RELOCATION_MATCH std::list<CAtmosCopyInfo, std::allocator<CAtmosCopyInfo> >::??1?$list@VCAtmosCopyInfo@@V?$allocator@VCAtmosCopyInfo@@@std@@@std@@QAE@XZ
+  004b9a40 RELOCATION_MATCH std::??1?$_List_base@VCQuestCard@CQuestManager@@V?$allocator@VCQuestCard@CQuestManager@@@std@@@std@@QAE@XZ
+  00568010 RELOCATION_MATCH std::list<CTCHeroOnlineScoreboard::CClanMember, std::allocator<CTCHeroOnlineScoreboard::CClanMember> >::??1?$list@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAE@XZ
+  006c2e90 RELOCATION_MATCH CLevelLoader::?CLevelLoader_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+  006c82e0 RELOCATION_MATCH std::list<CWitnessesSearchingDeed, std::allocator<CWitnessesSearchingDeed> >::??1?$list@VCWitnessesSearchingDeed@@V?$allocator@VCWitnessesSearchingDeed@@@std@@@std@@QAE@XZ
+  00883c00 RELOCATION_MATCH std::list<NScreenEffect::CScreenEffectPriorityStack::CRadialBlurEntry, std::allocator<NScreenEffect::CScreenEffectPriorityStack::CRadialBlurEntry> >::??1?$list@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAE@XZ

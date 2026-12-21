@@ -1,0 +1,14 @@
+004aca50.obj : error LNK2005: "void __fastcall CActiveFile_OnReadFinished(struct CActiveFile *)" (?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 00440e40.obj
+004b99c0.obj : error LNK2005: "void __fastcall CActiveFile_OnReadFinished(struct CActiveFile *)" (?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 00440e40.obj
+004ba4c0.obj : error LNK2005: "void __fastcall CActiveFile__OnReadFinished(struct CActiveFile *)" (?CActiveFile__OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 004ac250.obj
+004c5990.obj : error LNK2005: "void __fastcall CActiveFile_OnReadFinished(struct CActiveFile *)" (?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 00440e40.obj
+004c5c60.obj : error LNK2005: "void __fastcall CActiveFile_OnReadFinished(struct CActiveFile *)" (?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 00440e40.obj
+00567880.obj : error LNK2005: "void __fastcall OnReadFinished(struct CActiveFile *)" (?OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 004ba460.obj
+006c2ce0.obj : error LNK2005: "void __fastcall CActiveFile_OnReadFinished(struct CActiveFile *)" (?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 00440e40.obj
+006c2d20.obj : error LNK2005: "void __fastcall CActiveFile__OnReadFinished(struct CActiveFile *)" (?CActiveFile__OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 004ac250.obj
+006c7dc0.obj : error LNK2005: "void __fastcall CActiveFile__OnReadFinished(struct CActiveFile *)" (?CActiveFile__OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 004ac250.obj
+00743250.obj : error LNK2005: "void __fastcall CActiveFile_OnReadFinished(struct CActiveFile *)" (?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 00440e40.obj
+00743b10.obj : error LNK2005: "void __fastcall CActiveFile_OnReadFinished(struct CActiveFile *)" (?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 00440e40.obj
+00835120.obj : error LNK2005: "void __fastcall CActiveFile_OnReadFinished(struct CActiveFile *)" (?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 00440e40.obj
+00835390.obj : error LNK2005: "void __fastcall CActiveFile_OnReadFinished(struct CActiveFile *)" (?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 00440e40.obj
+008832a0.obj : error LNK2005: "void __fastcall CActiveFile_OnReadFinished(struct CActiveFile *)" (?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 00440e40.obj
