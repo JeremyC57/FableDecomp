@@ -1,0 +1,17 @@
+rc=145 LNK2005/LNK1169 lines=16
+0051a560.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 00515dd0.obj
+00528550.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 00515dd0.obj
+00528fb0.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 00515dd0.obj
+005351d0.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 00515dd0.obj
+006f0ab0.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 00515dd0.obj
+0070ae60.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 00515dd0.obj
+00792730.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 00515dd0.obj
+007ae190.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 00515dd0.obj
+007e90f0.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 00515dd0.obj
+008176d0.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 00515dd0.obj
+00869db0.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 00515dd0.obj
+008ac500.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 00515dd0.obj
+008b2290.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 00515dd0.obj
+008b2300.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 00515dd0.obj
+008b2370.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 00515dd0.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_lf_LF21_RTCLEAR_3\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

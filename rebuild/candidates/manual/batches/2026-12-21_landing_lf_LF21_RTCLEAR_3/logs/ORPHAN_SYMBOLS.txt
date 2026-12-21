@@ -1,0 +1,16 @@
+?Detach@CTCCarryable@@QAEXI@Z	004cf810
+?Detach_005149b0@CTCCarryable@@QAEXI@Z	005149b0
+?Detach_00519970@CTCCarryable@@QAEXI@Z	00519970
+?Detach_00527950@CTCCarryable@@QAEXI@Z	00527950
+?Detach_005286d0@CTCCarryable@@QAEXI@Z	005286d0
+?Detach_00534c60@CTCCarryable@@QAEXI@Z	00534c60
+?Detach_006efc70@CTCCarryable@@QAEXI@Z	006efc70
+?Detach_0070adb0@CTCCarryable@@QAEXI@Z	0070adb0
+?Detach_00792300@CTCCarryable@@QAEXI@Z	00792300
+?Detach_007ae0e0@CTCCarryable@@QAEXI@Z	007ae0e0
+?Detach_007e8fe0@CTCCarryable@@QAEXI@Z	007e8fe0
+?Detach_00817280@CTCCarryable@@QAEXI@Z	00817280
+?Detach_00869bb0@CTCCarryable@@QAEXI@Z	00869bb0
+?Detach_008b1d40@CTCCarryable@@QAEXI@Z	008b1d40
+?Detach_008b1d80@CTCCarryable@@QAEXI@Z	008b1d80
+?Detach_008b1dc0@CTCCarryable@@QAEXI@Z	008b1dc0
