@@ -1,0 +1,36 @@
+#include <stdio.h>
+
+struct CActiveFile {
+    void *f0;
+};
+
+static int g_baseCalled = 0;
+static void *g_freed = (void*)0;
+
+void __fastcall CActiveFile_base(CActiveFile *self) { g_baseCalled++; (void)self; }
+static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
+extern "C" void __cdecl free(void* p)
+{
+    if (!g_free_hook) return; g_freed = p; }
+
+void __fastcall dtor_0070b910(CActiveFile *self);
+
+int main()
+{
+    g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
+    // case 1: f0 nonzero -> base called, freeThing gets f0
+    CActiveFile a; a.f0 = (void*)0x1234;
+    g_baseCalled = 0; g_freed = (void*)0;
+    dtor_0070b910(&a);
+    bool ok1 = (g_baseCalled == 1) && (g_freed == (void*)0x1234);
+
+    // case 2: f0 zero -> base called, freeThing NOT called
+    CActiveFile b; b.f0 = (void*)0;
+    g_baseCalled = 0; g_freed = (void*)0xDEAD;
+    dtor_0070b910(&b);
+    bool ok2 = (g_baseCalled == 1) && (g_freed == (void*)0xDEAD);
+
+    if (ok1 && ok2) printf("0070b910_TEST PASS\n");
+    else printf("FAIL b=%d f=%p\n", g_baseCalled, g_freed);
+    return 0;
+}

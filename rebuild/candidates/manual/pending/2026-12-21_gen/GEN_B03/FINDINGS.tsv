@@ -1,0 +1,12 @@
+address	source	move	note
+0041cc70	tracker	standin->agree_unverified	predicted no move
+0072a430	tracker	standin->agree_unverified	predicted no move
+004c3e10	GEN2	left out	land_check 3b would stop: residual text hit with no census proof (rebuild/src/compiled/00/53/global_StdListInitialize_0053c9a1.cpp): table line kept (self ?StdList_Initialize@@YIPAPAXPAPAXPAX1@Z)
+0052d5a0	GEN2	left out	land_check 3b would stop: residual text hit with no census proof (rebuild/src/compiled/00/53/global_StdListInitialize_0053c9a1.cpp): table line kept (self ?StdList_Initialize@@YIPAPAXPAPAXPAX1@Z)
+0052d620	GEN2	left out	land_check 3b would stop: residual text hit with no census proof (rebuild/src/compiled/00/53/global_StdListInitialize_0053c9a1.cpp): table line kept (self ?StdList_Initialize@@YIPAPAXPAPAXPAX1@Z)
+0062e820	GEN2	left out	land_check 3b would stop: residual text hit with no census proof (rebuild/src/compiled/00/4b/CActiveFile_OnReadFinished_004ba720.cpp): table line kept (self ?OnReadFinished@@YIXPAUCActiveFile@@@Z)
+0070b8f0	GEN2	left out	land_check 3b would stop: residual text hit with no census proof (rebuild/src/compiled/00/4b/CActiveFile_OnReadFinished_004ba720.cpp): table line kept (self ?OnReadFinished@@YIXPAUCActiveFile@@@Z)
+0070b990	GEN2	left out	land_check 3b would stop: residual text hit with no census proof (rebuild/src/compiled/00/4b/CActiveFile_OnReadFinished_004ba720.cpp): table line kept (self ?OnReadFinished@@YIXPAUCActiveFile@@@Z)
+0070b9e0	GEN2	left out	land_check 3b would stop: residual text hit with no census proof (rebuild/src/compiled/00/4b/CActiveFile_OnReadFinished_004ba720.cpp): table line kept (self ?OnReadFinished@@YIXPAUCActiveFile@@@Z)
+0070ba50	GEN2	left out	land_check 3b would stop: residual text hit with no census proof (rebuild/src/compiled/00/4b/CActiveFile_OnReadFinished_004ba720.cpp): table line kept (self ?OnReadFinished@@YIXPAUCActiveFile@@@Z)
+007a3c80	GEN2	left out	land_check 3b would stop: residual text hit with no census proof (rebuild/src/compiled/00/4b/CActiveFile_OnReadFinished_004ba720.cpp): table line kept (self ?OnReadFinished@@YIXPAUCActiveFile@@@Z)
