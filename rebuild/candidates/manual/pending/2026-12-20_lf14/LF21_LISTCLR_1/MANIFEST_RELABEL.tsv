@@ -1,0 +1,2 @@
+address	module	name	manifest_name_now	manifest_module_now
+004bae00	std::list<CCountedPointer<CQuestManager::CActiveQuest>, std::allocator<CCountedPointer<CQuestManager::CActiveQuest> > >	~list	~list	std::list<T_004bae00>
