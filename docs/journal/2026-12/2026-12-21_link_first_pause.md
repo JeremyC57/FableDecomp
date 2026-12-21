@@ -1,0 +1,126 @@
+# 2026-12-21: link-first naming paused for a chat reset (Account A)
+
+The owner paused all work so the coordinator could reset its chat:
+- GEN4, LF22 and PB1 are stopped, and their states and tools are committed.
+- The landing runner finishes the kit it is on (LF22_TINST_A1), then exits.
+- Nine shipped kits are parked in the queue, ready to restart.
+
+**Owner goal (unchanged):** finish the naming that blocks linking as fast and efficiently as possible, using automated work.
+- A name proven from retail or a PDB is used.
+- Otherwise a name is created and marked descriptive or `generated:link-only`.
+- Everything must still match retail and link.
+
+The owner's next step is a **full recheck of what can be automated** (brief:
+`rebuild/candidates/manual/naming/link_first/research/auto1/PROMPT.md`). It is to be done with **two agents at most**, and PB1's
+released work goes to one of them.
+
+`$S` = `/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad` (this container only).
+
+## Count
+
+Census refresh 39 (87823cd6ef), groups 1-3 of the link-breaking lists:
+
+| group | baseline | fixed | open |
+|---|---:|---:|---:|
+| 1 collision | 3,518 | 1,108 | 2,410 |
+| 2 wrong binding | 1,651 | 198 | 1,453 |
+| 3 unresolved | 84 | 13 | 71 |
+| total | 5,253 | 1,319 | 3,934 |
+
+- Fixed means one of `agree_pdb`, `agree_std`, `agree_descriptive`, `generated_linkonly`.
+- Counted by joining `LINK_BREAKING_OPEN.part*.tsv`, groups 1-3, with the tracker `NAMES.tsv`.
+- Refresh 40 was started at d048d8914c (`$S/census/final_refresh40.log`); read it if it says FINAL_OK.
+
+## Landing queue: parked
+
+Landed today after the summary point (selection):
+- B_HEAPPOP_1 2b17c08e2c (EXPECTED_MOVES fix e0dcc7eda5)
+- B_STDCOPY_1 18d07ff13b
+- B_RTREECLEAR_8_2 fc00269b05
+- B_GIFRAME_2 2299a9b225
+- PB1_TOKRESP_1 7dc9d7723f
+- PB1_HDRHOME_1 5dbcc47216
+
+LF22_TINST_A1 was landing at the pause; check `$S/landq.log`. All of B's queued kits have landed.
+
+Shipped and queued but not landed, in queue order:
+
+| kit | dir, tag | ship commit | rows |
+|---|---|---|---:|
+| LF22_TINST_A1 | 2026-12-20_lf14, lf | a420d3eea3 | 48 |
+| LF22_LIST_1 | 2026-12-20_lf14, lf | f9c9e27dc2 | 7 |
+| GEN_SO_P1 | 2026-12-21_gen, gen | df873d4ad6 | 53 (link-only) |
+| GEN_B04 | 2026-12-21_gen, gen | cec6a23ffc | 180 |
+| LF21_VECOVF_1 | 2026-12-20_lf14, lf | 2e84bfafd5 | 4 |
+| GEN_V02 | 2026-12-21_gen, gen | 5d3aa64a0d | 76 |
+| GEN_V01 | 2026-12-21_gen, gen | 919f848454 | 199 |
+| PB1_TINST_2 | 2026-12-21_pb1, pb1 | a2002f16b3 | 10 |
+| GEN_SO_2 | 2026-12-21_gen, gen | 171932b45f | 16 (link-only) |
+
+The full queue lines are in `$S/landq.txt.paused_1244`; a copy is at `agents/coordinator/landq/landq.paused.txt`.
+
+To restart:
+```
+cp $S/landq.txt.paused_1244 $S/landq.txt; rm -f $S/landq.end $S/landq.stop
+cd /home/user/FableDecomp; nohup setsid bash $S/landq3.sh >> $S/landq.log 2>&1 < /dev/null &
+```
+- `landq3.sh` skips kits already in `landq.done`.
+- A FAILED landing on a positive unexpected move (split -> agree) means another landing made it agree. Add the line to the kit's
+  `EXPECTED_MOVES.tsv` in the pending dir (commit from `$S/wt_coord`), copy it into `$S/codex_review/kits/<KIT>`, move
+  `landq.stop` aside and restart.
+- GEN4 warns that B04, V01 and V02 were each built at their own base, so a family's last-definer move may surface that way.
+
+## Built or gated, not shipped
+
+| kit | rows | state | resume |
+|---|---:|---|---|
+| PB1_TOKRESP_2 | 3 | gated; comment in 00b93df0 fixed after the gate, needs a re-gate | `bash tools/gchain.sh PB1_TOKRESP_2 t4h` in `$S/p9_pb1` (HEAD_MOVED: `kchain2.sh PB1_TOKRESP_2 3 t4h rl`); ship with `SHIP_HDRMODEL_OK=1` |
+| PB1_MAPRESP_1 | 2 | 006af1e0 ported onto `engine/CMessageEventFilters.h` (MATCH); rebuild + gate | `kchain2.sh PB1_MAPRESP_1 2 m5` |
+| PB1_HDRHOME_2 / _3, PB1_TINST_1 | 11 / 7 / 19 | ready to build | `kchain2.sh PB1_HDRHOME_2 11 h3f`, `... HDRHOME_3 7 h5f`, `... PB1_TINST_1 19 ti1d rl` |
+| GEN_B05 | 24 | built at 2299a9b225; gate stopped at 6b | `agents/state/GEN4/STATE_GEN4.md` |
+| GEN_G01 | 332 deleting destructors (ruling 443fa539d0) | planned; build stopped | same |
+| LF22_TINST_B1 | 103 | built; gate rerun | `agents/state/LF22/STATE_LF22.md` "PAUSE RESUME STATE (12:48)" |
+| LF22_TINST_X1 / R4B1 / RBDEBT_1 | 27 / 5 / 11 | rebuild / never built / never built | same |
+| LF22_RBTREE_1 / PUSHHEAP_1 | 4 / 3 | built; gate | same |
+
+## Automated pools measured but not started
+
+- **PID pool** (FZ2's binder probe: every binder copy is pick-any and identical): 722 rows (`agents/state/GEN4/PID_FOR_LF22.tsv`).
+  LF22's first generator pass: 166 of 348 free rows pass. 128 fail with C2945 (a member of a non-template class needs another
+  emit form), which is a generator change to size.
+- **split_fixable token respell:** 49 candidates, about 20 expected.
+- **Probe re-run:** 56 rows FZ2's probe never covered.
+- **SID/SDF declaration route** (`respell_batch --decl`): 123 rows; the pass rate has not been measured.
+- **Deleting destructors:** G01 takes 332; 118 go to agents (a named class owns the vtable).
+- **PB1 residue:** 52 cheaper-edit rows for GEN4, 12 hand ports, 84 tinst residue (address lists in `agents/state/PB1/lists`).
+
+## Rulings and decisions today (all in EXTRA_RULES)
+
+- Owner: vendor rows are generated after an SDK check; B's band is open while B is paused; CX1's claims are released.
+- Owner: cleanup-marked local models are allowed; self-only renames are link-fix only; weak hints don't block a created name;
+  undecidable direction takes the cheaper edit.
+- Advisor (443fa539d0): deleting destructors no RTTI class reaches take `ScalarDeletingDestructor_<addr>`, judged per pool.
+- 133 rows of B's band were used by GEN_B04 and GEN_SO_P1; logged in COORDINATION_LOG and `agents/A/BBAND_RELEASES.tsv`.
+- Follow-up: verify_and_land's strict-header path ignores LOCAL_MODEL_CLEANUP. Seen on one row (0063ec80), so it was not
+  patched.
+
+## Where state lives
+
+- **Committed:**
+  - `agents/state/{GEN4,LF22,PB1}/` (tools, env, STATE);
+  - coordinator tools: `tools/decomp_pipeline/linux_lane/lane_tools/link_first/coordinator/` (landq3.sh, resume2/ship.sh,
+    ship_b.sh, qfront.py, gate_slot.sh, census/final.sh);
+  - claim snapshot: `agents/coordinator/inflight/`.
+- **Scratch only** (PDB-derived, never commit):
+  - `$S/gen4` (AGENT_ROWS, ROW_NOTES);
+  - `$S/p9_lf22/HELD_ROWS.tsv`, `PKD.tsv`;
+  - `$S/p9_pb1/g4/*.tsv`;
+  - the symbol map `$S/codex_review/symbol_map/out_d1bddab846`.
+- **Worktrees:**
+  - `$S/wt_coord`: coordinator commits;
+  - `$S/wt_census`: census;
+  - `$S/wt_gen1`, `$S/wt_gen4` (`--shared` clone, 4.1 GB): GEN4;
+  - `$S/wt_p3_root` (= `wt_lf3`): LF22, dirty from a killed gate, which the next gate resets;
+  - `$S/wt_mc1`: PB1.
+
+Disk was about 5 GB free; keep at least 4 GB.
