@@ -10,6 +10,11 @@ public:
     EParameterType Types[MAXIMUM_SIZE];
     float Attenuation2,AttenuationBase;
     unsigned long Size;
+#ifdef FABLE_RETAIL_CSHADERGENERICLIGHT_CTOR
+    // B3 opt-in (row 0x0098B420): FableWin.pdb ??0CShaderGenericLight@@QAE@XZ (inline in retail: `Size = 0`, the only store of the
+    // default CLightInfo's light part in 0x0098CCC0).
+    CShaderGenericLight() : Size(0) { }
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CShaderGenericLight)==0x34);
+FABLE_STATIC_ASSERT_AT(14, sizeof(CShaderGenericLight)==0x34);
 #endif

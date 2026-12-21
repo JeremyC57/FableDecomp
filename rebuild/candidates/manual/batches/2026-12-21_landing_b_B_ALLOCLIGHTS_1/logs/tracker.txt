@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	0098c2f0	split_unknown	->	agree_descriptive	1	??$__copy@PAVCLightInfo@CShaderRenderManager@@PAV12@H@std@@YIPAVCLightInfo@CShaderRenderManager@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	0098ccc0	split_fixable	->	agree_pdb	1	??0?$vector@VCLightInfo@CShaderRenderManager@@V?$allocator@VCLightInfo@CShaderRenderManager@@@std@@@std@@QAE@I@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

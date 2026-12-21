@@ -472,7 +472,13 @@ static CShaderRenderManager SingletonInstance;
 class CShaderRenderManager : public CBaseClassNonCopyable {
 public:
     // ?CLightInfo@CShaderRenderManager: the light record (0x38 bytes: CShaderGenericLight 0x34, IsEnabled +0x34, UpdateFlag +0x35).
+#ifdef FABLE_RETAIL_CSHADERRENDERMANAGER_CLIGHTINFO_CTOR
+    // B3 opt-in (row 0x0098B420 AllocateLights): FableWin.pdb ??0CLightInfo@CShaderRenderManager@@QAE@XZ (inline in retail: the default
+    // light of 0x0098CCC0 / 0x0098B420 zeroes Light.Size and stores IsEnabled = false, UpdateFlag = true). Needs FABLE_RETAIL_CSHADERGENERICLIGHT_CTOR.
+    class CLightInfo { public: CShaderGenericLight Light; bool IsEnabled; bool UpdateFlag; CLightInfo() : IsEnabled(false), UpdateFlag(true) { } };
+#else
     class CLightInfo { public: CShaderGenericLight Light; bool IsEnabled; bool UpdateFlag; };
+#endif
     CShaderRenderManager();                                              // 0x0098AB00 ??0CShaderRenderManager@@QAE@XZ
     virtual ~CShaderRenderManager();                                     // ??1CShaderRenderManager@@UAE@XZ
     static CShaderRenderManager& __fastcall Get() { return SingletonInstance; }   // ?Get@CShaderRenderManager@@SIAAV1@XZ

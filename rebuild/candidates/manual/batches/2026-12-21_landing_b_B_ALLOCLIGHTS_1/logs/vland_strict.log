@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0098c2f0   MATCH            PASS   Copy_SElement56_0098c2f0
+
+WINS: 1
+  0098c2f0 MATCH _global::??$__copy@PAVCLightInfo@CShaderRenderManager@@PAV12@H@std@@YIPAVCLightInfo@CShaderRenderManager@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z

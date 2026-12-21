@@ -16950,7 +16950,7 @@ address	symbol	status	leaf_given
 0098ba10	?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	MATCH	DeleteData
 0098bff0	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	MATCH	pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>
 0098c240	??$__copy_backward@PAVC4DVector@@PAV1@H@std@@YIPAVC4DVector@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	MATCH	??$__copy_backward@PAVC4DVector@@PAV1@H@std@@
-0098c2f0	?Copy_SElement56_0098c2f0@@YIPAUSElement56@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	MATCH	Copy_SElement56_0098c2f0
+0098c2f0	??$__copy@PAVCLightInfo@CShaderRenderManager@@PAV12@H@std@@YIPAVCLightInfo@CShaderRenderManager@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	MATCH	??$__copy@PAVCLightInfo@CShaderRenderManager@@PAV12@H@std@@YIPAVCLightInfo@CShaderRenderManager@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
 0098c390	??_GCShaderConstantRange@@UAEPAXI@Z	RELOCATION_MATCH	??_GCShaderConstantRange@@UAEPAXI@Z
 0098c3d0	??_GCPixelShader@@UAEPAXI@Z	RELOCATION_MATCH	??_GCPixelShader
 0098c470	?SetXBoxUserVertexShaderConstant@CShaderRenderManager@@QAEXHPAVCRGBFloatColour@@H@Z	MATCH	SetXBoxUserVertexShaderConstant

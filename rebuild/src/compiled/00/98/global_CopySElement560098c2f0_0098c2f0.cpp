@@ -1,29 +1,20 @@
-// SGI __copy<SElement56*> (random-access, 56-byte POD elements) -- counted forward copy, returns the advanced result
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0098C2F0, oracle length 72 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  sub edx,ecx ; (divide by 56) ; test eax,eax ; jle Z ; push ebx ; push esi ; mov edx,eax ; mov eax,[result] ; push edi ; L: (copy 56 bytes from [ecx] to [eax]) ; add ecx,0x38 ; add eax,0x38 ; dec edx ; jne L ; pop edi ; pop esi ; pop ebx ; ret 0Ch ; Z: mov eax,[result] ; ret 0Ch
-// SGI-STL `__copy(first, last, result, random_access_iterator_tag, Distance*)` for 56-byte
-// trivially-copyable elements: the signed element count is computed once (the compiler's
-// reciprocal multiply for the division by 56), the loop copies one element per iteration
-// (`*result = *first; ++first; ++result;`) and the advanced result is returned (the untouched
-// result for an empty range). The TU is compiled with /Gr (all free functions __fastcall):
-// first in ecx, last in edx, result + the two tag arguments on the stack (`ret 0Ch`). The
-// manifest label (`_Copy_impl<...>`) is propagated from Dinkumware; the body is SGI's.
-// One of 12 bodies of this shape.
-struct SElement56 {
-    unsigned char _body[0x38];
-};
+// std::__copy<CShaderRenderManager::CLightInfo*, CShaderRenderManager::CLightInfo*, int>(first, last, result, random_access_iterator_tag, int*) -- counted forward copy of 56-byte light infos, returns the advanced result
+// Leaf: ??$__copy@PAVCLightInfo@CShaderRenderManager@@PAV12@H@std@@YIPAVCLightInfo@CShaderRenderManager@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0098C2F0, 72 bytes, __fastcall (first ecx, last edx, result + tag + distance pointer on the stack, `ret 0Ch`).
+// Identity (B3, carried under A's batch-3 ruling (3)): retail's only caller is CShaderRenderManager::AllocateLights 0x0098B420 (Ego_r +
+//   FableWin name), whose two copies are FableWin's copy(Lights, .., old.begin()) and copy(old.begin(), old.end(), Lights): with the
+//   STLport vector both are CLightInfo* -> CLightInfo* ranges, and /OPT:NOICF keeps one body per instance, so both calls (0x0098B45A,
+//   0x0098B4D5) are this <CLightInfo*, CLightInfo*, int> instance (STLport 4.6 _algobase.h random-access __copy, ptrdiff_t distance).
+//   The PDBs are Dinkumware (no __copy): descriptive one-source:caller-binding. Was ?Copy_SElement56_0098c2f0@@... over a local 56-byte POD.
+// Body: explicit instantiation of fable_containers.h's random-access __copy, kept out of line (STLP_COPY_NOINLINE), on the shared
+//   CShaderRenderManager::CLightInfo (the binder's define set).
+#define FABLE_RETAIL_STLP_COPY_NOINLINE
+#define FABLE_RETAIL_CSHADERGENERICLIGHT_CTOR
+#define FABLE_RETAIL_CSHADERRENDERMANAGER_CLIGHTINFO_CTOR
+#include "fable_compiler.h"
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CShaderRenderManager.h"
 
-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
-
-SElement56* __fastcall Copy_SElement56_0098c2f0(SElement56* first, SElement56* last, SElement56* result, SRandomAccessIteratorTag category, long* distance)
-{
-    for (long n = last - first; n > 0; --n) {
-        *result = *first;
-        ++first;
-        ++result;
-    }
-    return result;
-}
+template CShaderRenderManager::CLightInfo* __fastcall std::__copy(CShaderRenderManager::CLightInfo*, CShaderRenderManager::CLightInfo*,
+    CShaderRenderManager::CLightInfo*, const std::random_access_iterator_tag&, int*);

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0098b420   RELOCATION_MATCH PASS   AllocateLights
+
+WINS: 1
+  0098b420 RELOCATION_MATCH CShaderRenderManager::?AllocateLights@CShaderRenderManager@@AAEXKK@Z

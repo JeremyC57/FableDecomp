@@ -1,0 +1,5 @@
+??0CLightVector@@QAE@K@Z	0098ccc0
+?Copy_SElement56_0098c2f0@@YIPAUSElement56@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	0098c2f0
+?LightCopy@@YIPAUCLight@@PBU1@0PAU1@ABUrandom_access_iterator_tag@@PAH@Z	0098c2f0
+?_M_fill_insert@C4DVectorVector@@QAEXPAVC4DVector@@KABV2@@Z	0098d360
+?erase@C4DVectorVector@@QAEPAVC4DVector@@PAV2@0@Z	0098cf70

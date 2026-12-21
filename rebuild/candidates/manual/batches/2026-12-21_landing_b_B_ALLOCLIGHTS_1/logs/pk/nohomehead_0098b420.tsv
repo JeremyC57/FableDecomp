@@ -1,0 +1,10 @@
+??$PoolNewArray@UC4DFloat@@@@YAPAUC4DFloat@@AAVCSimpleMemoryPool@@K@Z
+??$PoolNewArray@UCLight@@@@YAPAUCLight@@AAVCSimpleMemoryPool@@K@Z
+??0C4DVector@@QAE@MMMM@Z
+??0CLight@@QAE@XZ
+??0random_access_iterator_tag@@QAE@XZ
+??1CLightVector@@QAE@XZ
+?Copy@@YAPAUCLight@@PBU1@0PAU1@@Z
+?IteratorCategory@@YA?AUrandom_access_iterator_tag@@PBUCLight@@@Z
+?resize@C4DVectorVector@@QAEXKABVC4DVector@@@Z
+?size@C4DVectorVector@@QBEKXZ

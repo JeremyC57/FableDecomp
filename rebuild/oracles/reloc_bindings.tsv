@@ -32003,11 +32003,7 @@ _D3DXLoadSurfaceFromFileW@32	00bfefbc	009f2dd0
 ?AllocateVertexBuffer@CEngineLandscapeMemoryManager@@QAEPAVCVertexBufferWin32@@PAVCMovableResource@@W4EVertexType@@JJK@Z	00bda3d0	00be3660
 ?g_pEngine_01436ea8@@3PAVCEngine@@A	01436ea8	00be3660
 ?SetPersistentPrimitive@CEnginePrimitiveRenderer@@QAEXAAVCEnginePrimitiveHandle@@ABVCEnginePrimitive@@K_N@Z	00b324a0	00b32e90
-??0CLightVector@@QAE@K@Z	0098ccc0	0098b420
 ?FreeAll@CSimpleMemoryPool@@QAEXXZ	00a5c720	0098b420
-?LightCopy@@YIPAUCLight@@PBU1@0PAU1@ABUrandom_access_iterator_tag@@PAH@Z	0098c2f0	0098b420
-?_M_fill_insert@C4DVectorVector@@QAEXPAVC4DVector@@KABV2@@Z	0098d360	0098b420
-?erase@C4DVectorVector@@QAEPAVC4DVector@@PAV2@0@Z	0098cf70	0098b420
 ?ResetWorldTransform@CShaderRenderManager@@QAEXXZ	00988290	009e1280
 ?UpdateBoneTransform@CShaderRenderManager@@AAEXXZ	0098a8e0	009e1280
 ?UpdateLocalisedSphereMapping@CShaderRenderManager@@AAEXXZ	00988e80	009e1280
@@ -46751,3 +46747,5 @@ _OffsetPointer_0071f0c0	0071f0c0	0071f0c0
 ?InitialiseCompositeSurfaces@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@@Z	00becba0	00becba0
 ?reserve@?$vector@U?$pair@JVCCompositeSurfaceInfo@@@std@@V?$allocator@U?$pair@JVCCompositeSurfaceInfo@@@std@@@2@@std@@QAEXI@Z	00beeb80	00becba0
 ??$sort@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@std@@YIXPAU?$pair@JVCCompositeSurfaceInfo@@@0@0V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@Z	00bef5c0	00becba0
+??$__copy@PAVCLightInfo@CShaderRenderManager@@PAV12@H@std@@YIPAVCLightInfo@CShaderRenderManager@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	0098c2f0	0098b420
+??0?$vector@VCLightInfo@CShaderRenderManager@@V?$allocator@VCLightInfo@CShaderRenderManager@@@std@@@std@@QAE@I@Z	0098ccc0	0098b420

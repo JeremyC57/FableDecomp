@@ -1,0 +1,13 @@
+# leaf ?AllocateLights@CShaderRenderManager@@AAEXKK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0CLight@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?IteratorCategory@@YA?AUrandom_access_iterator_tag@@PBUCLight@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CLightVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0C4DVector@@QAE@MMMM@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@C4DVectorVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	68	-	n	n	?resize@C4DVectorVector@@QAEXKABVC4DVector@@@Z
+NEQ	NEQ	0098ccc0	a	strong	137	119	y	y	??0CLightVector@@QAE@K@Z
+EQ	EQ	0098c2f0	a	strong	72	72	y	y	?LightCopy@@YIPAUCLight@@PBU1@0PAU1@ABUrandom_access_iterator_tag@@PAH@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??$PoolNewArray@UCLight@@@@YAPAUCLight@@AAVCSimpleMemoryPool@@K@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??$PoolNewArray@UC4DFloat@@@@YAPAUC4DFloat@@AAVCSimpleMemoryPool@@K@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?Copy@@YAPAUCLight@@PBU1@0PAU1@@Z

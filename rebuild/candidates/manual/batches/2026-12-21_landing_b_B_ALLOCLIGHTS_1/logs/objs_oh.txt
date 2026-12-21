@@ -1,0 +1,1 @@
+$S/land_b_B_ALLOCLIGHTS_1/own_head/0098b420.obj $S/land_b_B_ALLOCLIGHTS_1/own_head/0098c2f0.obj
