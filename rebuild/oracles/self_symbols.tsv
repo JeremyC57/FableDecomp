@@ -18878,7 +18878,7 @@ address	symbol	status	leaf_given
 00a45470	?AddMorphParameter@C3DSkeletalMorph@@QAEXABV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@Z	RELOCATION_MATCH	AddMorphParameter
 00a454f0	??0C3DSkeletalMorphParameter@@QAE@ABVC3DSkeletalMorphTarget@@0@Z	RELOCATION_MATCH	??0C3DSkeletalMorphParameter
 00a455a0	??0C3DSkeletalMorphParameter@@QAE@ABVC3DSkeletalMorphTarget@@@Z	RELOCATION_MATCH	??0C3DSkeletalMorphParameter
-00a45990	?Copy_NamedRecord20_00a45990@@YIPAUSNamedRecord20@@PBU1@0PAU1@ABUrandom_access_iterator_tag@@PAH@Z	RELOCATION_MATCH	Copy_NamedRecord20_00a45990
+00a45990	??$__copy@PBVC3DSkeletalBoneMorph@@PAV1@H@std@@YIPAVC3DSkeletalBoneMorph@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	RELOCATION_MATCH	??$__copy@PBVC3DSkeletalBoneMorph@@PAV1@H@std@@YIPAVC3DSkeletalBoneMorph@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
 00a45a70	??$swap@VC3DSkeletalBoneMorph@@@std@@YIXAAVC3DSkeletalBoneMorph@@0@Z	RELOCATION_MATCH	??$swap@
 00a45b00	??$__unguarded_linear_insert@PAVC3DSkeletalBoneMorph@@V1@P6I_NABV1@0@Z@std@@YIXPAVC3DSkeletalBoneMorph@@V1@P6I_NABV1@2@Z@Z	RELOCATION_MATCH	??$__unguarded_linear_insert@
 00a45bc0	??$__push_heap@PAVC3DSkeletalBoneMorph@@HV1@P6I_NABV1@0@Z@std@@YIXPAVC3DSkeletalBoneMorph@@HHV1@P6I_NABV1@2@Z@Z	RELOCATION_MATCH	??$__push_heap@

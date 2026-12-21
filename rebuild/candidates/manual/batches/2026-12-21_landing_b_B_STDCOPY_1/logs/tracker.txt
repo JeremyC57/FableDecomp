@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00a45990	split_unknown	->	agree_descriptive	1	??$__copy@PBVC3DSkeletalBoneMorph@@PAV1@H@std@@YIPAVC3DSkeletalBoneMorph@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

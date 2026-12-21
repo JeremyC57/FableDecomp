@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 26954 landed candidate objects
+orphan check: symbol cache 26952 hits, 2 compiled ($S/orphan_cache)
+  ??$__copy@PBVC3DSkeletalBoneMorph@@PAV1@H@std@@YIPAVC3DSkeletalBoneMorph@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z: 1 landed objects define or reference it, 1 not cleared
