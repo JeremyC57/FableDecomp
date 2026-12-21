@@ -1610,7 +1610,13 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   - The R8b / R8c rows where callers agree on one made-up spelling of the same form (89).
   - Each one breaks the link today only because several rows share one stand-in spelling.
 - Form: `<stem>_<addr>`.
-  - The stem says what the function does, in the class / module style of its family, e.g. `CTCCarryable_TreeClear_0079eec0`.
+  - The stem says what the function does, in the class / module style of its family. With an evidenced class: `CTCHeroMorph_ReleaseBankIndex_007223d0`-style. With no evidenced class: a module or behaviour stem such as `BankLoader_ReleaseEntry_00c17910`. (These are illustrations of the form, not names to use.)
+  - If no class is evidenced, the stem names no class. It uses the module (the retail source run / neighbours' landed class, stated as such) or the behaviour alone.
+  - Constructor / destructor / operator selves (`??1T` and kin) can't take a name without renaming their class. The class rename follows the same stem rule, and must be a 1:1 rename of the HEAD struct with an identical body (no new local model).
+  - Each row source carries the owner's note that there was insufficient naming evidence, as well as the descriptive line.
+- Before the first kit:
+  - a probe of about 30 rows across every symbol shape must show the rename leaves the object identical (0x007E2A60 shows codegen can depend on a typedef name);
+  - R9 rows whose body calls a callee with a proven template name go to agents, not the generator.
   - Stems come from one reviewed table, FAMILY_STEMS.tsv (one line per stand-in family or shape). Main reviews it before any kit, and it lives in the repo.
   - A stem may name a class only when the class is evidenced (vftable owner, RTTI, a ctor/dtor table store, a typed caller member). Propagated catalog labels are not evidence for a class.
   - No VirtualNN_<addr> / Unproven / bare-address placeholders.
