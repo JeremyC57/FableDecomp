@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	005f8db7	split_unknown	->	agree_std	1	??$__make_heap@PAU?$pair@JW4EHeroAbility@@@std@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@U12@H@std@@YIXPAU?$pair@JW4EHeroAbility@@@0@0V?$CKeyPairCompareLess@JW4EHeroAbility@@@@0PAH@Z
+MOVE	005f8e12	split_unknown	->	agree_std	1	??$__make_heap@PAU?$pair@JJ@std@@V?$CKeyPairCompareLess@JJ@@U12@H@std@@YIXPAU?$pair@JJ@0@0V?$CKeyPairCompareLess@JJ@@0PAH@Z
+MOVE	005f93c1	split_fixable	->	agree_pdb	1	??$make_heap@PAU?$pair@JW4EHeroAbility@@@std@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@std@@YIXPAU?$pair@JW4EHeroAbility@@@0@0V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@Z
+MOVE	005f93e6	split_fixable	->	agree_pdb	1	??$make_heap@PAU?$pair@JJ@std@@V?$CKeyPairCompareLess@JJ@@@std@@YIXPAU?$pair@JJ@0@0V?$CKeyPairCompareLess@JJ@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

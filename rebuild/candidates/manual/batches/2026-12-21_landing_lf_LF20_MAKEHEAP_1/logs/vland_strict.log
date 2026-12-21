@@ -1,0 +1,9 @@
+addr       parity           behav  name
+005f93c1   WARN STANDIN_LEAF ??$make_heap@PAU?$pair@JW4EHeroAbility@@@std@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@std@@YIXPAU?$pair@JW4EHeroAbility@@@0@0V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@Z (catalog CMemoryAllocator::operator_delete; names another function)
+005f93c1   RELOCATION_MATCH PASS   operator_delete
+005f93e6   WARN STANDIN_LEAF ??$make_heap@PAU?$pair@JJ@std@@V?$CKeyPairCompareLess@JJ@@@std@@YIXPAU?$pair@JJ@0@0V?$CKeyPairCompareLess@JJ@@@Z (catalog CMemoryAllocator::operator_delete; names another function)
+005f93e6   RELOCATION_MATCH PASS   operator_delete
+
+WINS: 2
+  005f93c1 RELOCATION_MATCH _global::??$make_heap@PAU?$pair@JW4EHeroAbility@@@std@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@std@@YIXPAU?$pair@JW4EHeroAbility@@@0@0V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@Z
+  005f93e6 RELOCATION_MATCH _global::??$make_heap@PAU?$pair@JJ@std@@V?$CKeyPairCompareLess@JJ@@@std@@YIXPAU?$pair@JJ@0@0V?$CKeyPairCompareLess@JJ@@@Z

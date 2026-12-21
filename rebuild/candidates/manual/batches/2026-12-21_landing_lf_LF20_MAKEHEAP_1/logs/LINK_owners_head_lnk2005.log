@@ -1,0 +1,1 @@
+005f93e6.obj : error LNK2005: "void __stdcall operator_delete(void *)" (?operator_delete@@YGXPAX@Z) already defined in 005f93c1.obj

@@ -1393,7 +1393,6 @@ _MAX_ABILITY_LEVEL	01256188	005edea3
 ?InsertBefore@ListWrapper_005f8f50@@QAEXPAKUListIterator_005f8f50@@K@Z	005f88c8	005f8f50
 ?InsertBefore@ListWrapper_005f8f6f@@QAEXPAKUListIterator_005f8f6f@@K@Z	005f891f	005f8f6f
 ?Helper@CForwarder_005f911d@@QAEPAXPAXABUSScalarTag@@J@Z	005f8c63	005f911d
-?del_helper@@YGXPAXHH@Z	005f8db7	005f93c1
 ?FableUmove_construct_005f9a29@@YGXPAUFableUmoveElem_005f9a29@@PAD@Z	005f9379	005f9a29
 ?Helper@CForwarder_005f9c88@@QAE?AUSResult@@USHandle@@PAX@Z	005f9714	005f9c88
 ?h_005fa0c3@@YGHHHH@Z	005f9d4e	005fa0c3
@@ -43754,7 +43753,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?copy@CArrayUL@@QAEXPBU1@@Z	00514160	00518b60
 ?ctorFirst@Alloc@@QAEXPAVCCharString@@@Z	0099ec30	00a2daf0
 ?ctor_99ebf0@CCharString@@QAEPAV1@PBDH@Z	0099ebf0	00aa49d0
-?del_helper_005f8e12@@YGXPAXHH@Z	005f8e12	005f93e6
 ?destroy@CEngineSubPrimitive2DClockSprite@@QAEXXZ	0099a300	00bb17b0
 ?destroy@CThingPlayerCreature@@QAEXXZ	006aa230	0052abf0
 ?destroy@Pair@@QAEXXZ	004db5bb	004e366b
@@ -46332,3 +46330,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ?erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@@std@@QAEIABQAVCComponent@NUISystem@@@Z	0042cde0	0042d437
 ??$__destroy_aux@U?$_Deque_iterator@VCBezierCurve@@U?$_Nonconst_traits@VCBezierCurve@@@std@@@std@@@std@@YIXU?$_Deque_iterator@VCBezierCurve@@U?$_Nonconst_traits@VCBezierCurve@@@std@@@0@0ABU__false_type@0@@Z	00913930	00913cc0
 ?_M_destroy_nodes@?$_Deque_base@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXPAPAVCBezierCurve@@0@Z	00913690	00913cc0
+??$__make_heap@PAU?$pair@JW4EHeroAbility@@@std@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@U12@H@std@@YIXPAU?$pair@JW4EHeroAbility@@@0@0V?$CKeyPairCompareLess@JW4EHeroAbility@@@@0PAH@Z	005f8db7	005f93c1
+??$__make_heap@PAU?$pair@JJ@std@@V?$CKeyPairCompareLess@JJ@@U12@H@std@@YIXPAU?$pair@JJ@0@0V?$CKeyPairCompareLess@JJ@@0PAH@Z	005f8e12	005f93e6
