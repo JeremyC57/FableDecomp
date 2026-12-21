@@ -1,0 +1,7 @@
+old	new	address	note
+?NUISystem_CMesh_GetIntMember_00550b80@T@@QAEHXZ	?GetMeshIndex@CMesh@NUISystem@@UAEKXZ	00550b80	the self (respell_batch)
+?Set@T@@QAEXH@Z	?SetMeshIndex@CMesh@NUISystem@@UAEXK@Z	00550b90	the self (respell_batch)
+?Set@T@@QAEXH@Z	?SetHeight@CMesh@NUISystem@@UAEXK@Z	00550ba0	the self (respell_batch)
+?Set@T@@QAEXH@Z	?SetWidth@CMesh@NUISystem@@UAEXK@Z	00550bb0	the self (respell_batch)
+?Set@T@@QAEXH@Z	?SetAnimationIndex@CMesh@NUISystem@@UAEXK@Z	00550bc0	the self (respell_batch)
+?Set@T@@QAEXH@Z	?SetMeshType@CMesh@NUISystem@@UAEXW4EEngineGraphicType@@@Z	00550bd0	the self (respell_batch)
