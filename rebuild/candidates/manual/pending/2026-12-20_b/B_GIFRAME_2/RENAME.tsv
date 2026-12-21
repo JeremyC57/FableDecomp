@@ -1,0 +1,9 @@
+old	new	address	note
+??0CBaseClass@@QAE@XZ	??0CBaseClass@@QAE@XZ	009fdb80	a definition inside the object with no retail target (HAND, map only) (respell_batch)
+?__uninitialized_fill_n@std@@YIPAVCGraphicInfoFrame@@PAV2@IABV2@ABU__false_type@1@@Z	??$__uninitialized_fill_n@PAVCGraphicInfoFrame@@IV1@@std@@YIPAVCGraphicInfoFrame@@PAV1@IABV1@ABU__false_type@0@@Z	00a004d0	the self (respell_batch)
+?__uninitialized_copy@std@@YIPAVCGraphicInfoFrame@@PAV2@00ABU__false_type@1@@Z	??$__uninitialized_copy@PAVCGraphicInfoFrame@@PAV1@@std@@YIPAVCGraphicInfoFrame@@PAV1@00ABU__false_type@0@@Z	00a00750	the self (respell_batch)
+?__copy_backward@std@@YIPAVCGraphicInfoFrame@@PAV2@00ABUrandom_access_iterator_tag@1@PAH@Z	??$__copy_backward@PAVCGraphicInfoFrame@@PAV1@H@std@@YIPAVCGraphicInfoFrame@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00a00840	the self (respell_batch)
+?fill@std@@YIXPAVCGraphicInfoFrame@@0ABV2@@Z	??$fill@PAVCGraphicInfoFrame@@V1@@std@@YIXPAVCGraphicInfoFrame@@0ABV1@@Z	00a00a90	the self (respell_batch)
+?__copy@std@@YIPAVCGraphicInfoFrame@@PAV2@00ABUrandom_access_iterator_tag@1@PAH@Z	??$__copy@PAVCGraphicInfoFrame@@PAV1@H@std@@YIPAVCGraphicInfoFrame@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00a00b20	the self (respell_batch)
+??$__uninitialized_copy@PAVCGraphicInfoFrame@@PAV1@@std@@YIPAVCGraphicInfoFrame@@PAV1@00ABU__false_type@0@@Z	??$__uninitialized_copy@PAVCGraphicInfoFrame@@PAV1@@std@@YIPAVCGraphicInfoFrame@@PAV1@00ABU__false_type@0@@Z	00a00c80	a definition inside the object with no retail target (HAND, map only) (respell_batch)
+??$__copy@PAVCGraphicInfoFrame@@PAV1@H@std@@YIPAVCGraphicInfoFrame@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	??$__copy@PAVCGraphicInfoFrame@@PAV1@H@std@@YIPAVCGraphicInfoFrame@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00a00ed0	a definition inside the object with no retail target (HAND, map only) (respell_batch)

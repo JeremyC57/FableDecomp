@@ -1,0 +1,895 @@
+diff --git a/rebuild/include/engine/CGraphicInfoFrame.h b/rebuild/include/engine/CGraphicInfoFrame.h
+index 8e869bdae0..bf8e4083c5 100644
+--- a/rebuild/include/engine/CGraphicInfoFrame.h
++++ b/rebuild/include/engine/CGraphicInfoFrame.h
+@@ -132,6 +132,11 @@ class CGraphicInfo;class CGraphicDataBank;class CBankFileAsyncData;
+ class CGraphicInfoFrame : public CBaseClass {
+ public:
+     class CFrameData;
++#ifdef FABLE_RETAIL_CGRAPHICINFOFRAME_CTOR_DECL
++    // Opt-in (kit B_GIFRAME_1, row 0x009FDB80): Ego_r.pdb / FableWin.pdb ??0CGraphicInfoFrame@@QAE@XZ, defined out of line by that row
++    // (CBaseClass(), the vftable store, Data's null pointer). Declaration only: no layout or other member changes.
++    CGraphicInfoFrame();
++#endif
+ #ifdef FABLE_RETAIL_CGRAPHICINFO_SPRITE
+     unsigned long GetWidth()const;
+     unsigned long GetHeight()const;
+diff --git a/rebuild/src/compiled/00/9f/CGraphicInfoFrame_CGraphicInfoFrame_009fdb80.cpp b/rebuild/src/compiled/00/9f/CGraphicInfoFrame_CGraphicInfoFrame_009fdb80.cpp
+index 2f0ef1bab4..5c75de6ea1 100644
+--- a/rebuild/src/compiled/00/9f/CGraphicInfoFrame_CGraphicInfoFrame_009fdb80.cpp
++++ b/rebuild/src/compiled/00/9f/CGraphicInfoFrame_CGraphicInfoFrame_009fdb80.cpp
+@@ -1,31 +1,26 @@
+-// CGraphicInfoFrame::CGraphicInfoFrame() -- base CBase_0099a2d0(), this vtable, then 1 members zeroed
+-// Leaf: ??0CGraphicInfoFrame@
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009FDB80, oracle length 25 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; call CBaseClass::CBaseClass ; mov dword ptr [esi],offset CGraphicInfoFrame::`vftable' ; mov [esi+0x8],0 ; mov eax,esi ; pop esi ; ret
+-// Default constructor: base CBaseClass() @ 0x0099A2D0, this class's vtable (0x0129C878, named
+-// through rtti-vtables.tsv), then the 1 consecutive dword members at +0x8..+0x8
+-// are zeroed. The vtable store comes BEFORE the stores only when the zeroed
+-// members belong to an embedded member object whose inline constructor is inlined here (a plain
+-// init list or body assignment sinks the vtable store below them). Member types are not recoverable from the
+-// body (any 4-byte scalar or pointer); `long` models them. One of 10 bodies.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
++// CGraphicInfoFrame::CGraphicInfoFrame() -- default constructor: CBaseClass(), the CGraphicInfoFrame vftable, Data's null CIVCountedPointer (FrameNum / SmallMipmapLevel / GraphicInfo left as they are)
++// Leaf: ??0CGraphicInfoFrame@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009FDB80, 25 bytes: push esi ; mov esi,ecx ; call CBaseClass::CBaseClass 0x0099A2D0 ;
++//   mov [esi],offset ??_7CGraphicInfoFrame@@6B@ (0x0129C878) ; mov [esi+8],0 ; mov eax,esi ; pop esi ; ret. RELOCATION_MATCH.
++// Name: Ego_r.pdb / FableWin.pdb ??0CGraphicInfoFrame@@QAE@XZ. Class: engine/CGraphicInfoFrame.h (Ego_r.pdb layout, STATICBLOCKS_TEXTURE_HELPERS
++//   branch) through the new declaration-only opt-in FABLE_RETAIL_CGRAPHICINFOFRAME_CTOR_DECL; replaces the HEAD placeholder model (pad +
++//   SZeroed), whose generated ??_GCGraphicInfoFrame@@UAEPAXI@Z had no member release (a differing copy of the same spelling). The
++//   destructor stays compiler-generated (Ego_r / FableWin compgen=1). B_GIFRAME_1 copy row (spelling unchanged).
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CGRAPHICINFOFRAME_CTOR_DECL
++#include "engine/CGraphicInfoFrame.h"
+ 
+-struct SZeroed {                        // the zeroed block is one embedded member object
+-    long m_00;                          // +0x8
+-    SZeroed() : m_00(0) { }           // inlined into every constructor that embeds it
+-};
+-
+-class CGraphicInfoFrame : public CBaseClass { public:
+-    unsigned char _pad[0x4];
+-    SZeroed m_data;                        // +0x8
+-    CGraphicInfoFrame();
+-};
++// Fidelity: scaffolding, not retail. Inline-order harness (R-B2-4, under the owner's 2026-12-19 DEFDTOR emission-harness form): a
++// non-inline function that copies and destroys a frame ahead of the constructor, so VC7.1 expands the compiler-generated
++// ~CGraphicInfoFrame with its CIVCountedPointer release inside the generated ??_GCGraphicInfoFrame@@UAEPAXI@Z, as retail 0x00A009A0 does.
++void DestroyGraphicInfoFrameCopy_009FDB80(const CGraphicInfoFrame& frame)
++{
++    CGraphicInfoFrame copy(frame);
++}
+ 
+ CGraphicInfoFrame::CGraphicInfoFrame()
+-    : CBaseClass()
+-    , m_data()
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a0/STL_copy_00a00b20.cpp b/rebuild/src/compiled/00/a0/STL_copy_00a00b20.cpp
+index a686015b37..87a08754d6 100644
+--- a/rebuild/src/compiled/00/a0/STL_copy_00a00b20.cpp
++++ b/rebuild/src/compiled/00/a0/STL_copy_00a00b20.cpp
+@@ -1,86 +1,13 @@
+-// std::__copy(CGraphicInfoFrame*, CGraphicInfoFrame*, CGraphicInfoFrame*, const random_access_iterator_tag&, int*) -- assign [first, last) forwards onto result and return the end of the destination
+-// Leaf: __copy
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A00B20, 112 bytes, __fastcall (first/last in ecx/edx), `ret 0Ch` (result,
+-//   tag, distance pointer).
+-// Callers: 0x00A00C6C, 0x00A00EE9 (vector<CGraphicInfoFrame>::operator= / erase). The chunk label
+-//   "_Move<CGraphicInfoFrame*,CGraphicInfoFrame*>" has the right element.
+-// Shape: STLport 4.x `for (_Distance __n = __last - __first; __n > 0; --__n) { *__result = *__first; ++__first; ++__result; }
+-//   return __result;` through the implicit CGraphicInfoFrame::operator=.
+-// Element: CGraphicInfoFrame (Ego_r.pdb, 0x10 bytes = retail; vtable 0x0129C878 from rtti-vtables.tsv): base CBaseClass
+-//   (ctor 0x0099A2D0 / dtor 0x0099A2E0), FrameNum ushort +0x04, SmallMipmapLevel schar +0x06, Data
+-//   CIVCountedPointer<CGraphicInfoFrame::CFrameData> +0x08 (intrusive RefCount at +4, virtual slot 1 frees), GraphicInfo +0x0C.
+-//   The implicit copy constructor stores only the derived vtable; the implicit assignment copies FrameNum, SmallMipmapLevel,
+-//   Data through CIVCountedPointer::operator= (self test, release + zero, assign, AddRef) and GraphicInfo.
+-inline void* __cdecl operator new(unsigned int, void* __p) { return __p; }
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-template <class T>
+-class CIVCountedPointer {                           // intrusive: the object's RefCount at +4, virtual slot 1 frees it
+-public:
+-    T* Object;
+-    CIVCountedPointer() : Object(0) {}
+-    CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object)
+-    {
+-        if (Object)
+-            Object->AddRef();
+-    }
+-    CIVCountedPointer& operator=(const CIVCountedPointer& other)
+-    {
+-        if (Object != other.Object) {
+-            if (Object) {
+-                Object->Release();
+-                Object = 0;
+-            }
+-            Object = other.Object;
+-            if (Object)
+-                Object->AddRef();
+-        }
+-        return *this;
+-    }
+-};
+-
+-class CGraphicInfo;
+-
+-class CGraphicInfoFrame : public CBaseClass {       // vtable 0x0129C878, 0x10 bytes
+-public:
+-    class CFrameData {
+-    public:
+-        virtual void v000();
+-        virtual void DeleteThis();                  // slot 1 (+0x04)
+-        long RefCount;                              // +0x04
+-        void AddRef() { ++RefCount; }
+-        void Release()
+-        {
+-            if (--RefCount == 0)
+-                DeleteThis();
+-        }
+-    };
+-    unsigned short FrameNum;                        // +0x04
+-    signed char SmallMipmapLevel;                   // +0x06
+-    CIVCountedPointer<CFrameData> Data;             // +0x08
+-    CGraphicInfo* GraphicInfo;                      // +0x0C
+-    virtual void v001();
+-};
+-
+-namespace std {
+-struct __false_type { __false_type() {} };
+-struct input_iterator_tag { input_iterator_tag() {} };
+-struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() {} };
+-struct bidirectional_iterator_tag : public forward_iterator_tag { bidirectional_iterator_tag() {} };
+-struct random_access_iterator_tag : public bidirectional_iterator_tag { random_access_iterator_tag() {} };
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-}
+-
+-namespace std {
+-CGraphicInfoFrame* __fastcall __copy(CGraphicInfoFrame* __first, CGraphicInfoFrame* __last, CGraphicInfoFrame* __result,
+-                                    const random_access_iterator_tag&, int*)
+-{
+-    for (int __n = __last - __first; __n > 0; --__n) {
+-        *__result = *__first;
+-        ++__first;
+-        ++__result;
+-    }
+-    return __result;
+-}
+-}
+\ No newline at end of file
++// std::__copy<CGraphicInfoFrame*, CGraphicInfoFrame*, int>(first, last, result, const random_access_iterator_tag&, int*) -- STLport 4.6 _algobase.h: assign [first, last) forwards onto result and return the end
++// Leaf: ??$__copy@PAVCGraphicInfoFrame@@PAV1@H@std@@YIPAVCGraphicInfoFrame@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A00B20, 112 bytes, __fastcall (first ecx, last edx), ret 0Ch. MATCH. Caller vector<CGraphicInfoFrame>::erase 0x00A00ED0 (ported in this kit). Assignment through FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN (existing opt-in).
++// Identity: STLport 4.6 explicit instantiation on engine/CGraphicInfoFrame.h (Ego_r.pdb layout, STATICBLOCKS_TEXTURE_HELPERS branch) + stlport/fable_containers.h, spelt as its callers bind it (reloc_bindings); every shared pick-any COMDAT comdat_cmp IDENTICAL to each caller (B_GIFRAME_1).
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
++#define FABLE_RETAIL_STLP_VECTOR
++#include "stlport/fable_containers.h"
++#include "engine/CGraphicInfoFrame.h"
++template CGraphicInfoFrame * FABLE_FASTCALL std::__copy<CGraphicInfoFrame *, CGraphicInfoFrame *, int>(CGraphicInfoFrame *, CGraphicInfoFrame *, CGraphicInfoFrame *, std::random_access_iterator_tag const &, int *);
+diff --git a/rebuild/src/compiled/00/a0/STL_copybackward_00a00840.cpp b/rebuild/src/compiled/00/a0/STL_copybackward_00a00840.cpp
+index 5d5a686b54..c7a6acb73a 100644
+--- a/rebuild/src/compiled/00/a0/STL_copybackward_00a00840.cpp
++++ b/rebuild/src/compiled/00/a0/STL_copybackward_00a00840.cpp
+@@ -1,83 +1,15 @@
+-// std::__copy_backward(CGraphicInfoFrame*, CGraphicInfoFrame*, CGraphicInfoFrame*, const random_access_iterator_tag&, int*) -- assign [first, last) backwards onto the range ending at result and return its new start
+-// Leaf: __copy_backward
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A00840, 116 bytes, __fastcall (first/last in ecx/edx), `ret 0Ch` (result,
+-//   tag, distance pointer).
+-// Callers: 0x00A00A7C, 0x00A00FE5 (vector<CGraphicInfoFrame> insert paths). The chunk label
+-//   "_Copy_backward<CPhysicsMeshInfo*,CPhysicsMeshInfo*>" is propagated and wrong.
+-// Shape: STLport 4.x `for (_Distance __n = __last - __first; __n > 0; --__n) *--__result = *--__last; return __result;`
+-//   (signed count, `sar eax,4 ; jle`) through the implicit CGraphicInfoFrame::operator=.
+-// Element: CGraphicInfoFrame (Ego_r.pdb, 0x10 bytes = retail; vtable 0x0129C878 from rtti-vtables.tsv): base CBaseClass
+-//   (ctor 0x0099A2D0 / dtor 0x0099A2E0), FrameNum ushort +0x04, SmallMipmapLevel schar +0x06, Data
+-//   CIVCountedPointer<CGraphicInfoFrame::CFrameData> +0x08 (intrusive RefCount at +4, virtual slot 1 frees), GraphicInfo +0x0C.
+-//   The implicit copy constructor stores only the derived vtable; the implicit assignment copies FrameNum, SmallMipmapLevel,
+-//   Data through CIVCountedPointer::operator= (self test, release + zero, assign, AddRef) and GraphicInfo.
+-inline void* __cdecl operator new(unsigned int, void* __p) { return __p; }
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-template <class T>
+-class CIVCountedPointer {                           // intrusive: the object's RefCount at +4, virtual slot 1 frees it
+-public:
+-    T* Object;
+-    CIVCountedPointer() : Object(0) {}
+-    CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object)
+-    {
+-        if (Object)
+-            Object->AddRef();
+-    }
+-    CIVCountedPointer& operator=(const CIVCountedPointer& other)
+-    {
+-        if (Object != other.Object) {
+-            if (Object) {
+-                Object->Release();
+-                Object = 0;
+-            }
+-            Object = other.Object;
+-            if (Object)
+-                Object->AddRef();
+-        }
+-        return *this;
+-    }
+-};
+-
+-class CGraphicInfo;
+-
+-class CGraphicInfoFrame : public CBaseClass {       // vtable 0x0129C878, 0x10 bytes
+-public:
+-    class CFrameData {
+-    public:
+-        virtual void v000();
+-        virtual void DeleteThis();                  // slot 1 (+0x04)
+-        long RefCount;                              // +0x04
+-        void AddRef() { ++RefCount; }
+-        void Release()
+-        {
+-            if (--RefCount == 0)
+-                DeleteThis();
+-        }
+-    };
+-    unsigned short FrameNum;                        // +0x04
+-    signed char SmallMipmapLevel;                   // +0x06
+-    CIVCountedPointer<CFrameData> Data;             // +0x08
+-    CGraphicInfo* GraphicInfo;                      // +0x0C
+-    virtual void v001();
+-};
+-
+-namespace std {
+-struct __false_type { __false_type() {} };
+-struct input_iterator_tag { input_iterator_tag() {} };
+-struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() {} };
+-struct bidirectional_iterator_tag : public forward_iterator_tag { bidirectional_iterator_tag() {} };
+-struct random_access_iterator_tag : public bidirectional_iterator_tag { random_access_iterator_tag() {} };
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-}
+-
+-namespace std {
+-CGraphicInfoFrame* __fastcall __copy_backward(CGraphicInfoFrame* __first, CGraphicInfoFrame* __last, CGraphicInfoFrame* __result,
+-                                             const random_access_iterator_tag&, int*)
+-{
+-    for (int __n = __last - __first; __n > 0; --__n)
+-        *--__result = *--__last;
+-    return __result;
+-}
+-}
+\ No newline at end of file
++// std::__copy_backward<CGraphicInfoFrame*, CGraphicInfoFrame*, int>(first, last, result, const random_access_iterator_tag&, int*) -- STLport 4.6 _algobase.h: assign [first, last) backwards onto the range ending at result
++// Leaf: ??$__copy_backward@PAVCGraphicInfoFrame@@PAV1@H@std@@YIPAVCGraphicInfoFrame@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A00840, 116 bytes, __fastcall (first ecx, last edx), ret 0Ch. MATCH. Caller vector<CGraphicInfoFrame>::_M_fill_insert 0x00A00F50. The frame assignment is CIVCountedPointer operator= (FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN, existing opt-in).
++// Identity: STLport 4.6 explicit instantiation on engine/CGraphicInfoFrame.h (Ego_r.pdb layout, STATICBLOCKS_TEXTURE_HELPERS branch) + stlport/fable_containers.h, spelt as its callers bind it (reloc_bindings); every shared pick-any COMDAT comdat_cmp IDENTICAL to each caller (B_GIFRAME_1).
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_PASS22_COPY_BACKWARD_FASTCALL
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
++#define FABLE_RETAIL_STLP_VECTOR
++#include "stlport/fable_containers.h"
++#include "engine/CGraphicInfoFrame.h"
++template CGraphicInfoFrame * FABLE_FASTCALL std::__copy_backward<CGraphicInfoFrame *, CGraphicInfoFrame *, int>(CGraphicInfoFrame *, CGraphicInfoFrame *, CGraphicInfoFrame *, std::random_access_iterator_tag const &, int *);
+diff --git a/rebuild/src/compiled/00/a0/STL_fill_00a00a90.cpp b/rebuild/src/compiled/00/a0/STL_fill_00a00a90.cpp
+index b0e7111855..7c9a5f0ea8 100644
+--- a/rebuild/src/compiled/00/a0/STL_fill_00a00a90.cpp
++++ b/rebuild/src/compiled/00/a0/STL_fill_00a00a90.cpp
+@@ -1,79 +1,14 @@
+-// std::fill(CGraphicInfoFrame*, CGraphicInfoFrame*, const CGraphicInfoFrame&) -- assign val to every element of [first, last)
+-// Leaf: fill
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A00A90, 91 bytes, __fastcall (first/last in ecx/edx), `ret 4` (val).
+-// Caller: 0x00A0103A (vector<CGraphicInfoFrame>::_M_fill_insert). The chunk label
+-//   "_Copy_backward<CDefPointer<CThingBaseDef const>*,...>" is propagated and wrong.
+-// Shape: STLport 4.x `for (; __first != __last; ++__first) *__first = __val;` through the implicit CGraphicInfoFrame::operator=.
+-// Element: CGraphicInfoFrame (Ego_r.pdb, 0x10 bytes = retail; vtable 0x0129C878 from rtti-vtables.tsv): base CBaseClass
+-//   (ctor 0x0099A2D0 / dtor 0x0099A2E0), FrameNum ushort +0x04, SmallMipmapLevel schar +0x06, Data
+-//   CIVCountedPointer<CGraphicInfoFrame::CFrameData> +0x08 (intrusive RefCount at +4, virtual slot 1 frees), GraphicInfo +0x0C.
+-//   The implicit copy constructor stores only the derived vtable; the implicit assignment copies FrameNum, SmallMipmapLevel,
+-//   Data through CIVCountedPointer::operator= (self test, release + zero, assign, AddRef) and GraphicInfo.
+-inline void* __cdecl operator new(unsigned int, void* __p) { return __p; }
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-template <class T>
+-class CIVCountedPointer {                           // intrusive: the object's RefCount at +4, virtual slot 1 frees it
+-public:
+-    T* Object;
+-    CIVCountedPointer() : Object(0) {}
+-    CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object)
+-    {
+-        if (Object)
+-            Object->AddRef();
+-    }
+-    CIVCountedPointer& operator=(const CIVCountedPointer& other)
+-    {
+-        if (Object != other.Object) {
+-            if (Object) {
+-                Object->Release();
+-                Object = 0;
+-            }
+-            Object = other.Object;
+-            if (Object)
+-                Object->AddRef();
+-        }
+-        return *this;
+-    }
+-};
+-
+-class CGraphicInfo;
+-
+-class CGraphicInfoFrame : public CBaseClass {       // vtable 0x0129C878, 0x10 bytes
+-public:
+-    class CFrameData {
+-    public:
+-        virtual void v000();
+-        virtual void DeleteThis();                  // slot 1 (+0x04)
+-        long RefCount;                              // +0x04
+-        void AddRef() { ++RefCount; }
+-        void Release()
+-        {
+-            if (--RefCount == 0)
+-                DeleteThis();
+-        }
+-    };
+-    unsigned short FrameNum;                        // +0x04
+-    signed char SmallMipmapLevel;                   // +0x06
+-    CIVCountedPointer<CFrameData> Data;             // +0x08
+-    CGraphicInfo* GraphicInfo;                      // +0x0C
+-    virtual void v001();
+-};
+-
+-namespace std {
+-struct __false_type { __false_type() {} };
+-struct input_iterator_tag { input_iterator_tag() {} };
+-struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() {} };
+-struct bidirectional_iterator_tag : public forward_iterator_tag { bidirectional_iterator_tag() {} };
+-struct random_access_iterator_tag : public bidirectional_iterator_tag { random_access_iterator_tag() {} };
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-}
+-
+-namespace std {
+-void __fastcall fill(CGraphicInfoFrame* __first, CGraphicInfoFrame* __last, const CGraphicInfoFrame& __val)
+-{
+-    for ( ; __first != __last; ++__first)
+-        *__first = __val;
+-}
+-}
+\ No newline at end of file
++// std::fill<CGraphicInfoFrame*, CGraphicInfoFrame>(first, last, val) -- STLport 4.6 _algobase.h: assign val to every element of [first, last)
++// Leaf: ??$fill@PAVCGraphicInfoFrame@@V1@@std@@YIXPAVCGraphicInfoFrame@@0ABV1@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A00A90, 91 bytes, __fastcall (first ecx, last edx), ret 4. MATCH. Caller vector<CGraphicInfoFrame>::_M_fill_insert 0x00A00F50. Assignment through FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN (existing opt-in).
++// Identity: STLport 4.6 explicit instantiation on engine/CGraphicInfoFrame.h (Ego_r.pdb layout, STATICBLOCKS_TEXTURE_HELPERS branch) + stlport/fable_containers.h, spelt as its callers bind it (reloc_bindings); every shared pick-any COMDAT comdat_cmp IDENTICAL to each caller (B_GIFRAME_1).
++#define FABLE_RETAIL_STLP_FILL_FASTCALL
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
++#define FABLE_RETAIL_STLP_VECTOR
++#include "stlport/fable_containers.h"
++#include "engine/CGraphicInfoFrame.h"
++template void FABLE_FASTCALL std::fill<CGraphicInfoFrame *, CGraphicInfoFrame>(CGraphicInfoFrame *, CGraphicInfoFrame *, CGraphicInfoFrame const &);
+diff --git a/rebuild/src/compiled/00/a0/STL_uninitializedcopy_00a00750.cpp b/rebuild/src/compiled/00/a0/STL_uninitializedcopy_00a00750.cpp
+index ee87c98cdb..fdacb8b437 100644
+--- a/rebuild/src/compiled/00/a0/STL_uninitializedcopy_00a00750.cpp
++++ b/rebuild/src/compiled/00/a0/STL_uninitializedcopy_00a00750.cpp
+@@ -1,82 +1,21 @@
+-// std::__uninitialized_copy(CGraphicInfoFrame*, CGraphicInfoFrame*, CGraphicInfoFrame*, const __false_type&) -- copy-construct [first, last) into raw storage at result and return the end
+-// Leaf: __uninitialized_copy
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A00750, 74 bytes, __fastcall (first/last in ecx/edx), `ret 8` (result + tag).
+-// Callers: 0x00A00CD9, 0x00A00D41, 0x00A00FCD, 0x00A01021 (vector<CGraphicInfoFrame> copy/insert paths). The chunk label
+-//   "_Copy_impl<CGameMapCell*,CGameMapCell*>" is propagated and wrong.
+-// Shape: STLport 4.x `for (; __first != __last; ++__first, ++__cur) _Construct(&*__cur, *__first); return __cur;`.
+-// Element: CGraphicInfoFrame (Ego_r.pdb, 0x10 bytes = retail; vtable 0x0129C878 from rtti-vtables.tsv): base CBaseClass
+-//   (ctor 0x0099A2D0 / dtor 0x0099A2E0), FrameNum ushort +0x04, SmallMipmapLevel schar +0x06, Data
+-//   CIVCountedPointer<CGraphicInfoFrame::CFrameData> +0x08 (intrusive RefCount at +4, virtual slot 1 frees), GraphicInfo +0x0C.
+-//   The implicit copy constructor stores only the derived vtable; the implicit assignment copies FrameNum, SmallMipmapLevel,
+-//   Data through CIVCountedPointer::operator= (self test, release + zero, assign, AddRef) and GraphicInfo.
+-inline void* __cdecl operator new(unsigned int, void* __p) { return __p; }
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-template <class T>
+-class CIVCountedPointer {                           // intrusive: the object's RefCount at +4, virtual slot 1 frees it
+-public:
+-    T* Object;
+-    CIVCountedPointer() : Object(0) {}
+-    CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object)
+-    {
+-        if (Object)
+-            Object->AddRef();
+-    }
+-    CIVCountedPointer& operator=(const CIVCountedPointer& other)
+-    {
+-        if (Object != other.Object) {
+-            if (Object) {
+-                Object->Release();
+-                Object = 0;
+-            }
+-            Object = other.Object;
+-            if (Object)
+-                Object->AddRef();
+-        }
+-        return *this;
+-    }
+-};
+-
+-class CGraphicInfo;
+-
+-class CGraphicInfoFrame : public CBaseClass {       // vtable 0x0129C878, 0x10 bytes
+-public:
+-    class CFrameData {
+-    public:
+-        virtual void v000();
+-        virtual void DeleteThis();                  // slot 1 (+0x04)
+-        long RefCount;                              // +0x04
+-        void AddRef() { ++RefCount; }
+-        void Release()
+-        {
+-            if (--RefCount == 0)
+-                DeleteThis();
+-        }
+-    };
+-    unsigned short FrameNum;                        // +0x04
+-    signed char SmallMipmapLevel;                   // +0x06
+-    CIVCountedPointer<CFrameData> Data;             // +0x08
+-    CGraphicInfo* GraphicInfo;                      // +0x0C
+-    virtual void v001();
+-};
+-
+-namespace std {
+-struct __false_type { __false_type() {} };
+-struct input_iterator_tag { input_iterator_tag() {} };
+-struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() {} };
+-struct bidirectional_iterator_tag : public forward_iterator_tag { bidirectional_iterator_tag() {} };
+-struct random_access_iterator_tag : public bidirectional_iterator_tag { random_access_iterator_tag() {} };
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-}
+-
+-namespace std {
+-CGraphicInfoFrame* __fastcall __uninitialized_copy(CGraphicInfoFrame* __first, CGraphicInfoFrame* __last, CGraphicInfoFrame* __result,
+-                                                  const __false_type&)
++// std::__uninitialized_copy<CGraphicInfoFrame*, CGraphicInfoFrame*>(first, last, result, const __false_type&) -- STLport 4.6 _uninitialized.h: copy-construct [first, last) into raw storage at result and return the end
++// Leaf: ??$__uninitialized_copy@PAVCGraphicInfoFrame@@PAV1@@std@@YIPAVCGraphicInfoFrame@@PAV1@00ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A00750, 74 bytes, __fastcall (first ecx, last edx), ret 8. RELOCATION_MATCH. Callers vector<CGraphicInfoFrame>::_M_insert_overflow 0x00A00C80 / ::_M_fill_insert 0x00A00F50.
++// Identity: STLport 4.6 explicit instantiation on engine/CGraphicInfoFrame.h (Ego_r.pdb layout, STATICBLOCKS_TEXTURE_HELPERS branch) + stlport/fable_containers.h, spelt as its callers bind it (reloc_bindings); every shared pick-any COMDAT comdat_cmp IDENTICAL to each caller (B_GIFRAME_1).
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_STLP_VECTOR
++#include "stlport/fable_containers.h"
++#include "engine/CGraphicInfoFrame.h"
++// Fidelity: scaffolding, not retail. Inline-order harness (R-B2-4, under the owner's 2026-12-19 DEFDTOR emission-harness form): a
++// non-inline function that copies and destroys a frame ahead of the instantiation, so VC7.1 expands the compiler-generated
++// ~CGraphicInfoFrame (Ego_r / FableWin compgen=1) with its CIVCountedPointer release inside the generated
++// ??_GCGraphicInfoFrame@@UAEPAXI@Z, as retail 0x00A009A0 does; without it this object's copy calls the member destructor out of line.
++void DestroyGraphicInfoFrameCopy_00A00750(const CGraphicInfoFrame& frame)
+ {
+-    CGraphicInfoFrame* __cur = __result;
+-    for ( ; __first != __last; ++__first, ++__cur)
+-        _Construct(&*__cur, *__first);
+-    return __cur;
++    CGraphicInfoFrame copy(frame);
+ }
+-}
+\ No newline at end of file
++template CGraphicInfoFrame * FABLE_FASTCALL std::__uninitialized_copy<CGraphicInfoFrame *, CGraphicInfoFrame *>(CGraphicInfoFrame *, CGraphicInfoFrame *, CGraphicInfoFrame *, std::__false_type const &);
+diff --git a/rebuild/src/compiled/00/a0/STL_uninitializedfilln_00a004d0.cpp b/rebuild/src/compiled/00/a0/STL_uninitializedfilln_00a004d0.cpp
+index ad26131880..ffed9a4df1 100644
+--- a/rebuild/src/compiled/00/a0/STL_uninitializedfilln_00a004d0.cpp
++++ b/rebuild/src/compiled/00/a0/STL_uninitializedfilln_00a004d0.cpp
+@@ -1,83 +1,21 @@
+-// std::__uninitialized_fill_n(CGraphicInfoFrame*, unsigned int, const CGraphicInfoFrame&, const __false_type&) -- copy-construct n CGraphicInfoFrames from x into raw storage and return the end
+-// Leaf: __uninitialized_fill_n
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A004D0, 69 bytes, __fastcall (first/n in ecx/edx), `ret 8` (x + tag).
+-// Callers: 0x00A007AA, 0x00A00D27, 0x00A01003 (the vector<CGraphicInfoFrame> fill/insert paths). The chunk label
+-//   "EntityArray_CopyInit" is descriptive.
+-// Shape: STLport 4.x `for (; __n > 0; --__n, ++__cur) _Construct(&*__cur, __x); return __cur;` with the placement-new null
+-//   test; unsigned count (`jbe`).
+-// Element: CGraphicInfoFrame (Ego_r.pdb, 0x10 bytes = retail; vtable 0x0129C878 from rtti-vtables.tsv): base CBaseClass
+-//   (ctor 0x0099A2D0 / dtor 0x0099A2E0), FrameNum ushort +0x04, SmallMipmapLevel schar +0x06, Data
+-//   CIVCountedPointer<CGraphicInfoFrame::CFrameData> +0x08 (intrusive RefCount at +4, virtual slot 1 frees), GraphicInfo +0x0C.
+-//   The implicit copy constructor stores only the derived vtable; the implicit assignment copies FrameNum, SmallMipmapLevel,
+-//   Data through CIVCountedPointer::operator= (self test, release + zero, assign, AddRef) and GraphicInfo.
+-inline void* __cdecl operator new(unsigned int, void* __p) { return __p; }
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-template <class T>
+-class CIVCountedPointer {                           // intrusive: the object's RefCount at +4, virtual slot 1 frees it
+-public:
+-    T* Object;
+-    CIVCountedPointer() : Object(0) {}
+-    CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object)
+-    {
+-        if (Object)
+-            Object->AddRef();
+-    }
+-    CIVCountedPointer& operator=(const CIVCountedPointer& other)
+-    {
+-        if (Object != other.Object) {
+-            if (Object) {
+-                Object->Release();
+-                Object = 0;
+-            }
+-            Object = other.Object;
+-            if (Object)
+-                Object->AddRef();
+-        }
+-        return *this;
+-    }
+-};
+-
+-class CGraphicInfo;
+-
+-class CGraphicInfoFrame : public CBaseClass {       // vtable 0x0129C878, 0x10 bytes
+-public:
+-    class CFrameData {
+-    public:
+-        virtual void v000();
+-        virtual void DeleteThis();                  // slot 1 (+0x04)
+-        long RefCount;                              // +0x04
+-        void AddRef() { ++RefCount; }
+-        void Release()
+-        {
+-            if (--RefCount == 0)
+-                DeleteThis();
+-        }
+-    };
+-    unsigned short FrameNum;                        // +0x04
+-    signed char SmallMipmapLevel;                   // +0x06
+-    CIVCountedPointer<CFrameData> Data;             // +0x08
+-    CGraphicInfo* GraphicInfo;                      // +0x0C
+-    virtual void v001();
+-};
+-
+-namespace std {
+-struct __false_type { __false_type() {} };
+-struct input_iterator_tag { input_iterator_tag() {} };
+-struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() {} };
+-struct bidirectional_iterator_tag : public forward_iterator_tag { bidirectional_iterator_tag() {} };
+-struct random_access_iterator_tag : public bidirectional_iterator_tag { random_access_iterator_tag() {} };
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-}
+-
+-namespace std {
+-CGraphicInfoFrame* __fastcall __uninitialized_fill_n(CGraphicInfoFrame* __first, unsigned int __n, const CGraphicInfoFrame& __x,
+-                                                    const __false_type&)
++// std::__uninitialized_fill_n<CGraphicInfoFrame*, unsigned int, CGraphicInfoFrame>(first, n, x, const __false_type&) -- STLport 4.6 _uninitialized.h: copy-construct n frames from x into raw storage and return the end
++// Leaf: ??$__uninitialized_fill_n@PAVCGraphicInfoFrame@@IV1@@std@@YIPAVCGraphicInfoFrame@@PAV1@IABV1@ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A004D0, 69 bytes, __fastcall (first ecx, n edx), ret 8. RELOCATION_MATCH. Callers vector<CGraphicInfoFrame>::_M_insert_overflow 0x00A00C80 / ::_M_fill_insert 0x00A00F50.
++// Identity: STLport 4.6 explicit instantiation on engine/CGraphicInfoFrame.h (Ego_r.pdb layout, STATICBLOCKS_TEXTURE_HELPERS branch) + stlport/fable_containers.h, spelt as its callers bind it (reloc_bindings); every shared pick-any COMDAT comdat_cmp IDENTICAL to each caller (B_GIFRAME_1).
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_STLP_VECTOR
++#include "stlport/fable_containers.h"
++#include "engine/CGraphicInfoFrame.h"
++// Fidelity: scaffolding, not retail. Inline-order harness (R-B2-4, under the owner's 2026-12-19 DEFDTOR emission-harness form): a
++// non-inline function that copies and destroys a frame ahead of the instantiation, so VC7.1 expands the compiler-generated
++// ~CGraphicInfoFrame (Ego_r / FableWin compgen=1) with its CIVCountedPointer release inside the generated
++// ??_GCGraphicInfoFrame@@UAEPAXI@Z, as retail 0x00A009A0 does; without it this object's copy calls the member destructor out of line.
++void DestroyGraphicInfoFrameCopy_00A004D0(const CGraphicInfoFrame& frame)
+ {
+-    CGraphicInfoFrame* __cur = __first;
+-    for ( ; __n > 0; --__n, ++__cur)
+-        _Construct(&*__cur, __x);
+-    return __cur;
++    CGraphicInfoFrame copy(frame);
+ }
+-}
+\ No newline at end of file
++template CGraphicInfoFrame * FABLE_FASTCALL std::__uninitialized_fill_n<CGraphicInfoFrame *, unsigned int, CGraphicInfoFrame>(CGraphicInfoFrame *, unsigned int, CGraphicInfoFrame const &, std::__false_type const &);
+diff --git a/rebuild/src/compiled/00/a0/stdvectorCGraphicInfoFrame_Minsertoverflow_00a00c80.cpp b/rebuild/src/compiled/00/a0/stdvectorCGraphicInfoFrame_Minsertoverflow_00a00c80.cpp
+index a0ef4e21fd..d797d920c3 100644
+--- a/rebuild/src/compiled/00/a0/stdvectorCGraphicInfoFrame_Minsertoverflow_00a00c80.cpp
++++ b/rebuild/src/compiled/00/a0/stdvectorCGraphicInfoFrame_Minsertoverflow_00a00c80.cpp
+@@ -1,176 +1,22 @@
+-// std::vector<CGraphicInfoFrame>::_M_insert_overflow(CGraphicInfoFrame* pos, const CGraphicInfoFrame& x, const __false_type&, unsigned int fill_len, bool atend) -- STLport grow path of a graphic's frame vector: allocate size + max(size, fill_len), copy the prefix, construct fill_len copies of x, copy the suffix unless atend, destroy (virtually) and free the old block, adopt the new one
+-// Leaf: ?_M_insert_overflow@
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00A00C80, 272 bytes, thiscall `ret 14h` (pos, &x, the tag reference, fill_len,
+-//   atend). Single caller 0x00A0108C (the vector's _M_fill_insert 0x00A00F50). The catalog label
+-//   "CGameMapCellArray_InsertElements" is a guess: the element is CGraphicInfoFrame (vtable 0x0129C878 stored by the
+-//   inline copy, as the landed __uninitialized_fill_n 0x00A004D0 and resize 0x00A016F0 say).
+-// Callees: __uninitialized_copy(first, last, result, const __false_type&) @ 0x00A00750 (`__fastcall`, `ret 8`),
+-//   __uninitialized_fill_n(first, n, x, const __false_type&) @ 0x00A004D0 (landed), the element's virtual destructor
+-//   (vtable slot 0, `??_G` 0x00A009A0, called with 0), malloc @ 0x00BFEA0E, free @ 0x00BFEA14.
+-// Layout: CGraphicInfoFrame (Ego_r.pdb, 0x10 bytes): CBaseClass vptr +0x00, FrameNum +0x04, SmallMipmapLevel +0x06,
+-//   Data CIVCountedPointer<CFrameData> +0x08 (copy = AddRef of RefCount +4), GraphicInfo +0x0C. The implicit copy
+-//   constructor stores only the derived vtable. CBaseClass's destructor is virtual (slot 0), so _Destroy's
+-//   `__pointer->~_Tp()` is a virtual call with a zero flag.
+-// Shape: STLport 4.6 `_M_insert_overflow(pos, x, const __false_type&, fill_len, atend)` verbatim (the 0x009B8DD0
+-//   sibling): max() takes the address of the fill_len argument, placement new keeps its null test, _M_clear = the
+-//   inline _Destroy loop + deallocate. The copy helpers are same-TU noinline bodies that never touch their tag, so
+-//   VC7.1 homes the __false_type temporaries on the atend argument slot.
+-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);            // 0x00BFEA14
+-inline void* operator new(unsigned int, void* where) { return where; }
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-
+-template <class T>
+-class CIVCountedPointer {                           // intrusive: the object's RefCount at +4, virtual slot 1 frees it
+-public:
+-    T* Object;
+-    CIVCountedPointer() : Object(0) {}
+-    CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object)
+-    {
+-        if (Object)
+-            Object->AddRef();
+-    }
+-    ~CIVCountedPointer()
+-    {
+-        if (Object) {
+-            Object->Release();
+-            Object = 0;
+-        }
+-    }
+-};
+-
+-class CGraphicInfo;
+-
+-class CGraphicInfoFrame : public CBaseClass {       // vtable 0x0129C878, 0x10 bytes
+-public:
+-    class CFrameData {
+-    public:
+-        virtual void v000();
+-        virtual void DeleteThis();                  // slot 1 (+0x04)
+-        long RefCount;                              // +0x04
+-        void AddRef() { ++RefCount; }
+-        void Release()
+-        {
+-            if (--RefCount == 0)
+-                DeleteThis();
+-        }
+-    };
+-    unsigned short FrameNum;                        // +0x04
+-    signed char SmallMipmapLevel;                   // +0x06
+-    CIVCountedPointer<CFrameData> Data;             // +0x08
+-    CGraphicInfo* GraphicInfo;                      // +0x0C
+-};
+-
+-namespace std {
+-struct __false_type { __false_type() {} };
+-
+-template <class _Tp> class allocator {
+-public:
+-    allocator() {}
+-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-
+-template <class _Value, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _Alloc& __a, _Value __p) : _Alloc(__a), _M_data(__p) {}
+-};
+-
+-template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+-
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-
+-#pragma auto_inline(off)
+-template <class _InputIter, class _ForwardIter>
+-__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last,
+-                                                                  _ForwardIter __result, const __false_type&)
+-{                                                                                 // 0x00A00750
+-    _ForwardIter __cur = __result;
+-    for (; __first != __last; ++__first, ++__cur)
+-        _Construct(&*__cur, *__first);
+-    return __cur;
+-}
+-
+-template <class _ForwardIter, class _Size, class _Tp>
+-__declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x,
+-                                                                    const __false_type&)
+-{                                                                                 // 0x00A004D0
+-    _ForwardIter __cur = __first;
+-    for (; __n > 0; --__n, ++__cur)
+-        _Construct(&*__cur, __x);
+-    return __cur;
+-}
+-#pragma auto_inline(on)
+-
+-template <class _ForwardIterator>
+-inline void __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
+-{
+-    for (; __first != __last; ++__first)
+-        _Destroy(&*__first);
+-}
+-
+-template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+-{
+-    __destroy_aux(__first, __last, __false_type());
+-}
+-
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Tp* _M_start;                                          // +0x00
+-    _Tp* _M_finish;                                         // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;      // +0x08
+-};
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef unsigned int size_type;
+-    typedef _Tp* pointer;
+-    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+-    protected:
+-    void _M_clear()
+-    {
+-        _Destroy(this->_M_start, this->_M_finish);
+-        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+-    }
+-    public:
+-    protected:
+-    void _M_set(pointer __s, pointer __f, pointer __e)
+-    {
+-        this->_M_start = __s;
+-        this->_M_finish = __f;
+-        this->_M_end_of_storage._M_data = __e;
+-    }
+-    public:
+-    protected:
+-    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
+-                            bool __atend = false);
+-    public:
+-};
+-
+-template <class _Tp, class _Alloc>
+-void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
+-                                             size_type __fill_len, bool __atend)
++// std::vector<CGraphicInfoFrame>::_M_insert_overflow(pos, x, const __false_type&, fill_len, atend) -- STLport 4.6 grow path of a graphic's frame vector: allocate size + max(size, fill_len), copy the prefix, construct fill_len copies of x, copy the suffix unless atend, destroy (virtually) and free the old block, adopt the new one
++// Leaf: ?_M_insert_overflow@?$vector@VCGraphicInfoFrame@@V?$allocator@VCGraphicInfoFrame@@@std@@@std@@IAEXPAVCGraphicInfoFrame@@ABV3@ABU__false_type@2@I_N@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A00C80, 272 bytes, thiscall ret 14h. RELOCATION_MATCH. Single caller vector<CGraphicInfoFrame>::_M_fill_insert 0x00A00F50.
++// Identity: the header vector<CGraphicInfoFrame>::_M_insert_overflow (stlport/fable_containers.h + engine/CGraphicInfoFrame.h, existing fastcall opt-ins for its __uninitialized_copy 0x00A00750 / __uninitialized_fill_n 0x00A004D0 callees) replacing the row-local CGraphicInfoFrame / CIVCountedPointer / std models; spelling unchanged (B_GIFRAME_2 copy row). Its ??_GCGraphicInfoFrame@@UAEPAXI@Z copy is now IDENTICAL to retail 0x00A009A0 (HEAD called the member destructor out of line).
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_STLP_VECTOR
++#include "stlport/fable_containers.h"
++#include "engine/CGraphicInfoFrame.h"
++// Fidelity: scaffolding, not retail. Inline-order harness (R-B2-4, under the owner's 2026-12-19 DEFDTOR emission-harness form): a
++// non-inline function that copies and destroys a frame ahead of the instantiation, so VC7.1 expands the compiler-generated
++// ~CGraphicInfoFrame (Ego_r / FableWin compgen=1) with its CIVCountedPointer release inside the generated
++// ??_GCGraphicInfoFrame@@UAEPAXI@Z, as retail 0x00A009A0 does; without it this object's copy calls the member destructor out of line.
++void DestroyGraphicInfoFrameCopy_00A00C80(const CGraphicInfoFrame& frame)
+ {
+-    const size_type __old_size = size();
+-    const size_type __len = __old_size + (max)(__old_size, __fill_len);
+-
+-    pointer __new_start = this->_M_end_of_storage.allocate(__len);
+-    pointer __new_finish = __new_start;
+-    __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, __false_type());
+-    if (__fill_len == 1) {
+-        _Construct(__new_finish, __x);
+-        ++__new_finish;
+-    } else
+-        __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
+-    if (!__atend)
+-        __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, __false_type());
+-    _M_clear();
+-    _M_set(__new_start, __new_finish, __new_start + __len);
++    CGraphicInfoFrame copy(frame);
+ }
+-
+-template void vector<CGraphicInfoFrame>::_M_insert_overflow(CGraphicInfoFrame*, const CGraphicInfoFrame&,
+-                                                            const __false_type&, unsigned int, bool);
+-}
+\ No newline at end of file
++template void std::vector<CGraphicInfoFrame>::_M_insert_overflow(CGraphicInfoFrame*, const CGraphicInfoFrame&, const std::__false_type&, unsigned int, bool);
+diff --git a/rebuild/src/compiled/00/a0/stdvector_erase_00a00ed0.cpp b/rebuild/src/compiled/00/a0/stdvector_erase_00a00ed0.cpp
+index 312464c5ab..0fad503023 100644
+--- a/rebuild/src/compiled/00/a0/stdvector_erase_00a00ed0.cpp
++++ b/rebuild/src/compiled/00/a0/stdvector_erase_00a00ed0.cpp
+@@ -1,76 +1,13 @@
+-// std::vector::erase(iterator first, iterator last) -- (vector<CGraphicInfoFrame >) STLport range erase: assign the tail [last, finish) down onto first through the out-of-line __copy, run each vacated element's virtual destructor, set finish to the copy's end, return first
+-// Leaf: ?erase@?$vector@
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A00ED0, 77 bytes, thiscall, `ret 8`, returns first.
+-// Identity: vector<CGraphicInfoFrame > -- proven; evidence: its callers are CGraphicDataBank::Close / ~CGraphicDataBank (0x009FEBC0 landed) and the vector<CGraphicInfoFrame>::resize 0x00A016F0; its __copy 0x00A00B20 copies FrameNum (+4 word), SmallMipmapLevel (+6 byte), the counted Data (+8) and GraphicInfo (+0xC) = Ego_r.pdb CGraphicInfoFrame (16 bytes, `add esi,10h`); RTTI vtable 0x0129C878 .?AVCGraphicInfoFrame@@.
+-// Label: the manifest's "Vector_MoveAndDestroyElements" is propagated across byte-identical bodies; this is STLport 4.6
+-//   `vector::erase(iterator, iterator)` (16-byte elements: `add esi,10h`).
+-// Callees: std::__copy<CGraphicInfoFrame*, CGraphicInfoFrame*, int> @ 0x00A00B20 (`__fastcall`: last in ecx, finish in edx; first, the
+-//   `random_access_iterator_tag` reference and `(int*)0` on the stack; retail homes the empty tag in the LIVE `first`
+-//   slot, which VC7.1 does only when it sees the same-TU __copy body never touches the tag, so the body is given here), then CGraphicInfoFrame's virtual destructor (vtable slot 0, `push 0 ; call [edx]`) per destroyed element.
+-// Body: STLport 4.6 `pointer __i = __copy_ptrs(__last, _M_finish, __first, _TrivialAss()); _Destroy(__i, _M_finish);
+-//   _M_finish = __i; return __first;` with __copy_ptrs(__false_type) = `__copy(first, last, result,
+-//   random_access_iterator_tag(), (ptrdiff_t*)0)` and _Destroy = the __destroy_aux(__false_type) loop of `p->~T()`.
+-#include <stddef.h>
+-class CGraphicInfoFrame {                                  // 16 bytes, vtable 0x0129C878 (RTTI .?AVCGraphicInfoFrame@@)
+-public:
+-    virtual ~CGraphicInfoFrame();                       // slot 0
+-    CGraphicInfoFrame& operator=(const CGraphicInfoFrame& other);
+-    char _data[12];
+-};
+-namespace std {
+-struct __false_type { __false_type() { } };
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };
+-template <class _Tp> class allocator { public: allocator() { } };
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-template <class _Tp, class _Alloc>
+-class _Vector_base {
+-public:
+-    _Tp* _M_start;                                              // +0x00
+-    _Tp* _M_finish;                                             // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;     // +0x08
+-};
+-template <class _RandomAccessIter, class _OutputIter, class _Distance>                  // 0x00A00B20 (same-TU body)
+-__declspec(noinline) _OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last,
+-                                                   _OutputIter __result, const random_access_iterator_tag&, _Distance*)
+-{
+-    for (_Distance __n = __last - __first; __n > 0; --__n) {
+-        *__result = *__first;
+-        ++__first;
+-        ++__result;
+-    }
+-    return __result;
+-}
+-template <class _Tp>
+-inline _Tp* __copy_ptrs(_Tp* __first, _Tp* __last, _Tp* __result, const __false_type&)
+-{
+-    return __copy(__first, __last, __result, random_access_iterator_tag(), (ptrdiff_t*)0);
+-}
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-template <class _ForwardIterator>
+-inline void __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
+-{
+-    for ( ; __first != __last; ++__first)
+-        _Destroy(&*__first);
+-}
+-template <class _Tp> inline void _Destroy(_Tp* __first, _Tp* __last) { __destroy_aux(__first, __last, __false_type()); }
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class vector : protected _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef _Tp* pointer;
+-    typedef _Tp* iterator;
+-    typedef __false_type _TrivialAss;
+-    iterator erase(iterator __first, iterator __last)
+-    {
+-        pointer __i = __copy_ptrs(__last, this->_M_finish, __first, _TrivialAss());
+-        _Destroy(__i, this->_M_finish);
+-        this->_M_finish = __i;
+-        return __first;
+-    }
+-};
+-typedef CGraphicInfoFrame _Elem;
+-template vector<_Elem>::iterator vector<_Elem>::erase(vector<_Elem>::iterator, vector<_Elem>::iterator);
+-}
+\ No newline at end of file
++// std::vector<CGraphicInfoFrame>::erase(iterator first, iterator last) -- STLport 4.6 range erase: __copy_ptrs the tail [last, finish) down onto first, _Destroy the vacated tail (virtual destructor), set finish, return first
++// Leaf: ?erase@?$vector@VCGraphicInfoFrame@@V?$allocator@VCGraphicInfoFrame@@@std@@@std@@QAEPAVCGraphicInfoFrame@@PAV3@0@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A00ED0, 77 bytes, thiscall, ret 8. RELOCATION_MATCH. Callers CGraphicDataBank::Close 0x009FEB80 / 0x009FECE0, vector<CGraphicInfoFrame>::resize 0x00A016F0 (0x009FEBC0 binds a local FrameArray spelling: unchanged).
++// Identity: the header vector<CGraphicInfoFrame>::erase (engine/CGraphicInfoFrame.h, stlport/fable_containers.h) replacing the row-local CGraphicInfoFrame / std models; its __copy pick-any copy is now IDENTICAL to retail 0x00A00B20 (the HEAD copy called an undefined operator=, a differing copy of the same spelling). Spelling unchanged (B_GIFRAME_1 copy row).
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
++#define FABLE_RETAIL_STLP_VECTOR
++#include "stlport/fable_containers.h"
++#include "engine/CGraphicInfoFrame.h"
++template CGraphicInfoFrame* std::vector<CGraphicInfoFrame>::erase(CGraphicInfoFrame*, CGraphicInfoFrame*);
