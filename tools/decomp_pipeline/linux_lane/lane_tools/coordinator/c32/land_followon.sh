@@ -22,6 +22,11 @@ KG=$C/../kit; if [ -d $KG ] && [ "${ALLOW_KIT_FORK:-0}" != 1 ] && ! cmp -s $N/la
 [ -z "$(git status --porcelain -- $TOUCH $BOOK)" ] || { echo "CHAIN_STOP dirty tree under the landing paths"; exit 1; }
 bash $N/land_check.sh $L > $S/land_${T}_$G.log 2>&1 || { tail -15 $S/land_${T}_$G.log; stop "land_check"; }
 grep -qE '_GATES_PASS$' $S/land_${T}_$G.log || { tail -15 $S/land_${T}_$G.log; stop "land_check did not report its gates passed"; }
+# a ONE_GATE kit (owner 2026-12-21: the full gate runs once, here) has had no 6b reading before: ship.sh's test on it moves here
+if [ -f $N/ONE_GATE ]; then ns=$(grep -h "new-self check" $S/land_${T}_$G.log | tail -1); echo "ONE_GATE ${ns:0:240}"
+  if [[ "$ns" =~ ([0-9]+)\ define\ the\ self:\ ([0-9]+)\ identical ]]; then [ "${BASH_REMATCH[1]}" = "${BASH_REMATCH[2]}" ] || [ -f $N/DIFFCOPY_OK.txt ] || stop "land_check: 6b reads ${BASH_REMATCH[1]} definers of a new self, only ${BASH_REMATCH[2]} identical (review, then DIFFCOPY_OK.txt)"
+  elif [ -s $N/SELF_SYMBOLS.tsv ] && [ "$(grep -c . $N/SELF_SYMBOLS.tsv)" -gt 1 ]; then stop "land_check: no 6b new-self reading"; fi
+fi
 if [ -f $N/LABELS.tsv ] && [ "$(grep -vc '^address' $N/LABELS.tsv)" -gt 0 ] && ! grep -q 'ghidra_out/labels' $N/land_check.sh; then   # skip when the kit writes its own labels file LF=ghidra_out/labels_naming_followon_$DAY.tsv
   [ -f $LF ] || printf 'address\tname\tevidence\n' > $LF; grep -v '^address' $N/LABELS.tsv | grep . >> $LF; git add $LF; fi
 if [ -f $N/BOUNDARY_RESPELL.tsv ]; then python3 - $N/BOUNDARY_RESPELL.tsv <<'PY' || stop boundary
