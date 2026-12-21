@@ -6174,8 +6174,8 @@ address	symbol	status	leaf_given
 005f8c0a	?Forward_CForwarder_005f8c0a@CForwarder_005f8c0a@@QAEPAXPAX0@Z	RELOCATION_MATCH	Forward_CForwarder_005f8c0a
 005f8c9b	??$__unguarded_partition@PAU?$pair@JW4EHeroAbility@@@std@@U12@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@std@@YIPAU?$pair@JW4EHeroAbility@@@0@PAU10@0U10@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@Z	MATCH	??$__unguarded_partition@
 005f8ce2	??$__unguarded_partition@PAU?$pair@JJ@std@@U12@V?$CKeyPairCompareLess@JJ@@@std@@YIPAU?$pair@JJ@0@PAU10@0U10@V?$CKeyPairCompareLess@JJ@@@Z	MATCH	??$__unguarded_partition@
-005f8d4d	?__pop_heap@@YIXPAUSKeyedLong@@00U1@UCKeyPairCompareLess@@PAJ@Z	RELOCATION_MATCH	__pop_heap
-005f8d82	?__pop_heap@@YIXPAUSKeyedLong@@00U1@UCKeyPairCompareLess@@PAJ@Z	RELOCATION_MATCH	__pop_heap
+005f8d4d	??$__pop_heap@PAU?$pair@JW4EHeroAbility@@@std@@U12@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@H@std@@YIXPAU?$pair@JW4EHeroAbility@@@0@00U10@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@PAH@Z	RELOCATION_MATCH	??$__pop_heap@PAU?$pair@JW4EHeroAbility@@@std@@U12@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@H@std@@YIXPAU?$pair@JW4EHeroAbility@@@0@00U10@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@PAH@Z
+005f8d82	??$__pop_heap@PAU?$pair@JJ@std@@U12@V?$CKeyPairCompareLess@JJ@@H@std@@YIXPAU?$pair@JJ@0@00U10@V?$CKeyPairCompareLess@JJ@@PAH@Z	RELOCATION_MATCH	??$__pop_heap@PAU?$pair@JJ@std@@U12@V?$CKeyPairCompareLess@JJ@@H@std@@YIXPAU?$pair@JJ@0@00U10@V?$CKeyPairCompareLess@JJ@@PAH@Z
 005f8dfd	?Forward_CForwarder_005f8dfd@CForwarder_005f8dfd@@QAEPAXPAX0@Z	RELOCATION_MATCH	Forward_CForwarder_005f8dfd
 005f8e58	?Forward_CForwarder_005f8e58@CForwarder_005f8e58@@QAEPAXPAX0@Z	RELOCATION_MATCH	Forward_CForwarder_005f8e58
 005f8ec0	??0?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAE@I@Z	RELOCATION_MATCH	??0?$vector@

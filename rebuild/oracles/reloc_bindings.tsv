@@ -7578,7 +7578,6 @@ __imp__SHGetFolderPathW@20	01440280	0041a430
 ?__adjust_heap@@YIXPAUPairLongHeroAbility@@JJU1@UCKeyPairCompareLess@@@Z	004714ae	00471576
 ?__adjust_heap@@YIXPAUSKeyedRecord24@@JJU1@UCKeyPairCompareLess@@@Z	004d0660	004d0b50
 ?__adjust_heap@@YIXPAUPairFloatCharString@@JJU1@UCKeyPairCompareLess@@@Z	004d0590	004d0d60
-?__adjust_heap@@YIXPAUSKeyedLong@@JJU1@UCKeyPairCompareLess@@@Z	005f8648	005f8d4d
 ?Copy@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAEXABV1@@Z	006fb5c0	006fb830
 ??_7?$CParticleUpdateParamDesc@KK@NParticleEngine@@6B@	0125fee4	0076ac70
 ??$__adjust_heap@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@HU12@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@HHU10@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z	0076a4e0	0076ac70

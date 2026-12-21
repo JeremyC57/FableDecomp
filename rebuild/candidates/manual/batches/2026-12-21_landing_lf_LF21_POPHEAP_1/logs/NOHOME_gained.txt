@@ -1,0 +1,2 @@
+005f8d4d	??0?$pair@JW4EHeroAbility@@@std@@QAE@ABU01@@Z	listed: unbooked, unreached
+005f8d82	??0?$pair@JJ@std@@QAE@ABU01@@Z	listed: unbooked, unreached

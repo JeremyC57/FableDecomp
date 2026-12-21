@@ -1,0 +1,1 @@
+005f8d82.obj : error LNK2005: "void __fastcall __pop_heap(struct SKeyedLong *,struct SKeyedLong *,struct SKeyedLong *,struct SKeyedLong,struct CKeyPairCompareLess,long *)" (?__pop_heap@@YIXPAUSKeyedLong@@00U1@UCKeyPairCompareLess@@PAJ@Z) already defined in 005f8d4d.obj
