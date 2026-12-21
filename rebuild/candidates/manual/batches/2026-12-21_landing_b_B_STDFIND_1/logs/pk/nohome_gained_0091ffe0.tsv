@@ -1,0 +1,10 @@
+??$_Destroy@PAPBVCThingObject@@@std@@YAXPAPBVCThingObject@@0@Z
+??$__destroy@PAPBVCThingObject@@PBV1@@std@@YAXPAPBVCThingObject@@00@Z
+??$__destroy_aux@PAPBVCThingObject@@@std@@YAXPAPBVCThingObject@@0ABU__true_type@0@@Z
+??$fill_n@PAPBVCThingObject@@IPBV1@@std@@YAPAPBVCThingObject@@PAPBV1@IABQBV1@@Z
+??0__true_type@std@@QAE@XZ
+?_M_clear@?$vector@PBVCThingObject@@V?$allocator@PBVCThingObject@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@PBVCThingObject@@V?$allocator@PBVCThingObject@@@std@@@std@@IAEXPAPBVCThingObject@@00@Z
+?allocate@?$allocator@PBVCThingObject@@@std@@QAEPAPBVCThingObject@@IPBX@Z
+?deallocate@?$allocator@PBVCThingObject@@@std@@QAEXPAPBVCThingObject@@I@Z
+?size@?$vector@PBVCThingObject@@V?$allocator@PBVCThingObject@@@std@@@std@@QBEIXZ

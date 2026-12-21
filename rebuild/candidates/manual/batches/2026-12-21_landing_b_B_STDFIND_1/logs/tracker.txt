@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	0091f680	split_unknown	->	agree_descriptive	1	??$__find@PBQBVCThingObject@@PBV1@@std@@YIPBQBVCThingObject@@PBQBV1@0ABQBV1@ABUrandom_access_iterator_tag@0@@Z
+MOVE	0091ffe0	split_unknown	->	agree_descriptive	1	?_M_insert_overflow@?$vector@PBVCThingObject@@V?$allocator@PBVCThingObject@@@std@@@std@@IAEXPAPBVCThingObject@@ABQBV3@ABU__true_type@2@I_N@Z
+MOVE	00a7d0e0	split_unknown	->	agree_descriptive	1	??$__find@PBQBVCANavQuadTreeNode@@PBV1@@std@@YIPBQBVCANavQuadTreeNode@@PBQBV1@0ABQBV1@ABUrandom_access_iterator_tag@0@@Z
+MOVE	00b389d0	split_unknown	->	agree_descriptive	1	?_M_insert_overflow@?$vector@PAVCEngineScene@@V?$allocator@PAVCEngineScene@@@std@@@std@@IAEXPAPAVCEngineScene@@ABQAV3@ABU__true_type@2@I_N@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
