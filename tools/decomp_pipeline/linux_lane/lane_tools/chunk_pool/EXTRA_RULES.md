@@ -1677,3 +1677,19 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   - Pairs sharing one callee (the map::clear / _Rb_tree::clear pattern) are named by hand, as in B_RTREECLEAR_5.
 - Rows whose only shape hits conflict on their callees are held until an agent checks one of them. An example is Destroy@Pair: pair<..>::~pair with differing ~CWideString / ~CCharString / ~CBaseIntelligentPointer callees.
 - A stem-table line may be withdrawn (stem -> AGENT / HELD) without approval. Adding or changing a stem still needs main's approval.
+
+## 2026-12-21 advisor rulings (LF21): ~list / ~_List_base twins, vector::_M_clear access
+- ~list<T> and ~_List_base<T> compile to identical bytes (clear call, then free). For an unreferenced body of that shape whose T is fixed by its callee:
+  - a lone row takes ~_List_base<T>;
+  - a byte-twin pair over one callee follows the R-B1-4 order: the lower address takes ~list<T>, the higher ~_List_base<T>;
+  - all are descriptive (one-source:callee-list), and the note says the two members are byte-identical.
+  - Before each row, check the spelling is not already defined at another address for the same T. If it is, the row takes the other member.
+  - If a landed same-T pair whose order a caller fixed contradicts this order, flip it and report.
+- vector<T>::_M_clear is protected in STLport (stlport/fable_containers.h), so its self is the IAE spelling. Decide access from the header, never from binder counts. Respell binders spelt QAE (row-local) in the same kit where their leaf is unchanged, so no made-up binder keeps the row split_fixable.
+- A NAME_FIXES access respell (public QAE -> private AAE for an STLport _M_erase self) goes into the kit that needs it, covering the self and every binder, with rename equality.
+- A row is never held because its family is held for another reason. Build one row as a probe and hold only what 6b stops.
+- A set<K>::clear name found by elimination among a callee's clear bodies says in its note that a wrapper member inlining the clear has the same bytes.
+- Amendment, the same day (LF21 order check): the ~list / ~_List_base pair order is flipped. The lower address takes ~_List_base<T> and the higher ~list<T>.
+  - Evidence: CLevelLoader's scalar deleting destructor 0x006C2E90 destroys member +0x14, which Ego_r.pdb types as ObjectList, list<CCountedPointer<CLevelLoader::CObject> >. So the higher twin 0x006C2D20 is ~list, and the lower 0x006C2CE0 is ~_List_base.
+  - The landed 0x00742290 comment orders 0x00743250 / 0x00743B10 the same way.
+  - Every apparently lone row turned out to have a byte twin over its callee (twin scan with call displacements masked), so lone rows are re-checked for a twin first.
