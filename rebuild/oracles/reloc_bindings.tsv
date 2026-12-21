@@ -12982,7 +12982,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?Reset@?$CCountedPointer@VC3DSkeletalMorphTarget@@@@QAEXPAVC3DSkeletalMorphTarget@@@Z	006c3ac0	00a45260
 ?Reset@?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAEXPAVCShared@C3DSkeletalMorphParameter@@@Z	00a47060	00a454f0
 ??4?$CArray@VC3DSkeletalBoneMorph@@@@QAEAAV0@ABV0@@Z	00a46790	00a455a0
-??$_Push_heap@VC3DSkeletalBoneMorph@@P6I_NABV1@0@Z@@YIXPAVC3DSkeletalBoneMorph@@HHV0@P6I_NABV0@2@Z@Z	00a45bc0	00a46040
 ?__adjust_heap@@YIXPAVC3DSkeletalBoneMorph@@JJV1@P6I_NABV1@2@Z@Z	00a46040	00a462a0
 ?__pop_heap@@YIXPAVC3DSkeletalBoneMorph@@00V1@P6I_NABV1@2@ZPAJ@Z	00a462a0	00a466f0
 ??0CClass@@QAE@AAVCClassFactory@@K_N@Z	00a372d0	00a47110
@@ -46755,3 +46754,4 @@ _OffsetPointer_0071f0c0	0071f0c0	0071f0c0
 ?ClearGlobalList_01229e40@@YIXXZ	01229e40	01229e40
 ?ClearGlobalList_01229e60@@YIXXZ	01229e60	01229e60
 ?ClearGlobalList_01229ef0@@YIXXZ	01229ef0	01229ef0
+??$__push_heap@PAVC3DSkeletalBoneMorph@@HV1@P6I_NABV1@0@Z@std@@YIXPAVC3DSkeletalBoneMorph@@HHV1@P6I_NABV1@2@Z@Z	00a45bc0	00a46040

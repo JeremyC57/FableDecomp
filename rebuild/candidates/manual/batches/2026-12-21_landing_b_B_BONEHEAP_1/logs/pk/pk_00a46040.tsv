@@ -1,0 +1,6 @@
+# leaf ??$__adjust_heap@PAVC3DSkeletalBoneMorph@@HV1@P6I_NABV1@0@Z@std@@YIXPAVC3DSkeletalBoneMorph@@HHV1@P6I_NABV1@2@Z@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1C3DSkeletalBoneMorph@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??4C3DSkeletalBoneMorph@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??0C3DSkeletalBoneMorph@@QAE@ABV0@@Z
+EQ	EQ	00a45bc0	a,b,c	pickany	179	179	y	y	??$__push_heap@PAVC3DSkeletalBoneMorph@@HV1@P6I_NABV1@0@Z@std@@YIXPAVC3DSkeletalBoneMorph@@HHV1@P6I_NABV1@2@Z@Z

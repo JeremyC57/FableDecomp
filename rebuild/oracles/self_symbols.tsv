@@ -18884,7 +18884,7 @@ address	symbol	status	leaf_given
 00a45bc0	??$__push_heap@PAVC3DSkeletalBoneMorph@@HV1@P6I_NABV1@0@Z@std@@YIXPAVC3DSkeletalBoneMorph@@HHV1@P6I_NABV1@2@Z@Z	RELOCATION_MATCH	??$__push_heap@
 00a45e60	??$__uninitialized_copy@PAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@PAV1@00ABU__false_type@0@@Z	MATCH	??$__uninitialized_copy@PAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@PAV1@00ABU__false_type@0@@Z
 00a45f90	??$__unguarded_insertion_sort_aux@PAVC3DSkeletalBoneMorph@@V1@P6I_NABV1@0@Z@std@@YIXPAVC3DSkeletalBoneMorph@@00P6I_NABV1@1@Z@Z	RELOCATION_MATCH	??$__unguarded_insertion_sort_aux@
-00a46040	??$_Adjust_heap@VC3DSkeletalBoneMorph@@P6I_NABV1@0@Z@@YIXPAVC3DSkeletalBoneMorph@@HHV0@P6I_NABV0@2@Z@Z	RELOCATION_MATCH	_Adjust_heap
+00a46040	??$__adjust_heap@PAVC3DSkeletalBoneMorph@@HV1@P6I_NABV1@0@Z@std@@YIXPAVC3DSkeletalBoneMorph@@HHV1@P6I_NABV1@2@Z@Z	RELOCATION_MATCH	??$__adjust_heap@PAVC3DSkeletalBoneMorph@@HV1@P6I_NABV1@0@Z@std@@YIXPAVC3DSkeletalBoneMorph@@HHV1@P6I_NABV1@2@Z@Z
 00a461d0	??$__unguarded_partition@PAVC3DSkeletalBoneMorph@@V1@P6I_NABV1@0@Z@std@@YIPAVC3DSkeletalBoneMorph@@PAV1@0V1@P6I_NABV1@2@Z@Z	RELOCATION_MATCH	??$__unguarded_partition@
 00a462a0	?__pop_heap@@YIXPAVC3DSkeletalBoneMorph@@00V1@P6I_NABV1@2@ZPAJ@Z	RELOCATION_MATCH	__pop_heap
 00a46350	??$__make_heap@PAVC3DSkeletalBoneMorph@@P6I_NABV1@0@ZV1@H@std@@YIXPAVC3DSkeletalBoneMorph@@0P6I_NABV1@1@Z0PAH@Z	RELOCATION_MATCH	??$__make_heap@
