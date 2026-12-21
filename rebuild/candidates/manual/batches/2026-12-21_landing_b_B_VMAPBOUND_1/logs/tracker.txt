@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00a7dcc0	split_unknown	->	agree_descriptive	1	?UpperBound@?$CVectorMap@_KPAVCANavQuadTreeNode@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@@QAEPAU?$pair@_KPAVCANavQuadTreeNode@@@std@@AB_K@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

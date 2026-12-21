@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 16158 landed candidate objects
+orphan check: symbol cache 16157 hits, 1 compiled ($S/orphan_cache)
+  ?UpperBound@?$CVectorMap@_KPAVCANavQuadTreeNode@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@@QAEPAU?$pair@_KPAVCANavQuadTreeNode@@@std@@AB_K@Z: 1 landed objects define or reference it, 1 not cleared

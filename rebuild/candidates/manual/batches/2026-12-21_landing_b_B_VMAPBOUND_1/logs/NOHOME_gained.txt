@@ -1,0 +1,2 @@
+00a7dcc0	?begin@?$vector@U?$pair@_KPAVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@_KPAVCANavQuadTreeNode@@@std@@@2@@std@@QAEPAU?$pair@_KPAVCANavQuadTreeNode@@@2@XZ	listed: unbooked, unreached
+00a7dcc0	?end@?$vector@U?$pair@_KPAVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@_KPAVCANavQuadTreeNode@@@std@@@2@@std@@QAEPAU?$pair@_KPAVCANavQuadTreeNode@@@2@XZ	listed: unbooked, unreached

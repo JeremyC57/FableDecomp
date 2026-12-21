@@ -19427,7 +19427,7 @@ address	symbol	status	leaf_given
 00a7daf0	??1CThingComponentSet@@QAE@XZ	RELOCATION_MATCH	??1CThingComponentSet@
 00a7db10	?resize@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAEXJABQBVCANavQuadTreeNode@@@Z	RELOCATION_MATCH	?resize@
 00a7dbf0	?push_back@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAEXABQBVCANavQuadTreeNode@@@Z	RELOCATION_MATCH	?push_back@
-00a7dcc0	?UpperBound@?$CVectorMap@_KPAVCANavQuadTreeNode@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@@QAEPAU?$pair@_KPAVCANavQuadTreeNode@@@@AB_K@Z	MATCH	UpperBound
+00a7dcc0	?UpperBound@?$CVectorMap@_KPAVCANavQuadTreeNode@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@@QAEPAU?$pair@_KPAVCANavQuadTreeNode@@@std@@AB_K@Z	MATCH	?UpperBound@?$CVectorMap@_KPAVCANavQuadTreeNode@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@@QAEPAU?$pair@_KPAVCANavQuadTreeNode@@@std@@AB_K@Z
 00a7dda0	?UpperBound_CVectorMap_00a7dda0@CVectorMap_00a7dda0@@QAEPAUSEntry@@ABJ@Z	MATCH	UpperBound_CVectorMap_00a7dda0
 00a7df60	?LowerBound@?$CVectorMap@_KPAVCANavQuadTreeNode@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@@QAEPAU?$pair@_KPAVCANavQuadTreeNode@@@@AB_K@Z	MATCH	LowerBound
 00a7e440	??$for_each@PBVCNavigationPosition@@VCSaveNavigationPositionToFile@@@std@@YI?AVCSaveNavigationPositionToFile@@PBVCNavigationPosition@@0V1@@Z	MATCH	??$for_each@
