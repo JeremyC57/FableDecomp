@@ -1,0 +1,15 @@
+??0?$CDefPointer@VCCombatSequenceDef@@@@QAE@ABV0@@Z
+??0?$CDefPointer@VCCombatSequenceDef@@@@QAE@XZ
+??0CCombatSequenceGeneric@@QAE@AAVCThingCreatureBase@@0ABV?$CDefPointer@VCCombatSequenceDef@@@@@Z
+??0CSequencePointer@@QAE@ABU0@@Z
+??0CSequencePointer@@QAE@PAVCCombatSequenceBase@@@Z
+??0SCountBlock@@QAE@PAX@Z
+??0__false_type@@QAE@XZ
+??1?$CDefPointer@VCCombatSequenceDef@@@@QAE@XZ
+??1CSequencePointer@@QAE@XZ
+??8CCharString@@QBE_NPBD@Z
+??CCSequencePointer@@QBEPAVCCombatSequenceBase@@XZ
+?CombatTrace@@YAXABVCCharString@@@Z
+?back@CSequenceVector@@QAEAAUCSequencePointer@@XZ
+?end@CRegisteredSequenceMap@@QAEPAUSSequenceNode@@XZ
+?push_back@CSequenceVector@@QAEXABUCSequencePointer@@@Z

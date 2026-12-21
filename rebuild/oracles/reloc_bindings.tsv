@@ -22096,7 +22096,6 @@ __imp__VirtualQuery@12	0143fe80	00a65720
 ??F?$_Rb_tree_iterator@JVCDefString@@@std@@QAEAAU01@XZ	006da140	006d75c0
 ??0CCombatSequenceBase@@QAE@AAVCThingCreatureBase@@0@Z	008b0ab0	006ec4f0
 ??_7CCombatSequenceGeneric@@6B@	01261d74	006ec4f0
-?DestroyCombatSequence@@YIXPAX@Z	006ee3d0	006ec4f0
 ?GetDef@CDefManager@@QAEXJPAV?$CDefPointer@VCCombatSequenceDef@@@@@Z	006f0ef0	006ec4f0
 ?_M_insert_overflow@CSequenceVector@@QAEXPAUCSequencePointer@@ABU2@ABU__false_type@@K_N@Z	006f42e0	006ec4f0
 ?find@CRegisteredSequenceMap@@QAEPAUSSequenceNode@@ABVCCharString@@@Z	006f1360	006ec4f0

@@ -67083,7 +67083,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006ee3d0'
-        Module = '_global'
+        Module = 'CCountedPointer<CCombatSequenceBase>'
         Source = '00/6e/DeleteData_DeleteData_006ee3d0.cpp'
         TestSource = '00/6e/DeleteData_DeleteData_006ee3d0_test.cpp'
         PassPattern = 'AUTO_TINY_006ee3d0_TEST PASS'

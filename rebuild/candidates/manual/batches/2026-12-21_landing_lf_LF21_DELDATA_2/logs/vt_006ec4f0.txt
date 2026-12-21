@@ -1,0 +1,22 @@
+006ec4f0.obj ??_7CCombatSequenceGeneric@@6B@ retail 01261d74 slots 20 BAD notes 0
+  0 BAD 006f1750 ?v00@CCombatSequenceGeneric@@UAEXXZ want ?CCombatSequenceGeneric_scalar_deleting_destructor@@YIPAXPAUCCombatSequenceGeneric@@HI@Z
+  1 BAD 006f0750 ?OnCreate@CCombatSequenceBase@@UAEXXZ want ?CCombatSequenceGeneric_OnCreate@@YIXXZ
+  2 BAD 008b0700 ?v02@CCombatSequenceBase@@UAEXXZ want ?GetName@CCombatSequenceGeneric@@UBE?AVCCharString@@XZ
+  3 BAD 008b0670 ?v03@CCombatSequenceBase@@UAEXXZ want ?GetCombatSequenceType@CCombatSequenceGeneric@@UBE?AW4ECombatSequenceType@@XZ
+  4 BAD 008b0680 ?v04@CCombatSequenceBase@@UAEXXZ want ?GetCombatSequenceInterruptionType@CCombatSequenceGeneric@@UBE?AW4ECombatSequenceInterruptionType@@XZ
+  5 BAD 006f06e0 ?v05@CCombatSequenceBase@@UAEXXZ want ?IsInterruptable@CCombatSequenceBase@@UBE_NXZ
+  6 BAD 006f06f0 ?v06@CCombatSequenceBase@@UAEXXZ want ?IsInterruptableDueToZoneChange@CCombatSequenceBase@@UBE_NXZ
+  7 BAD 006f0700 ?v07@CCombatSequenceBase@@UAEXXZ want ?IsMeleeSequence@CCombatSequenceBase@@UBE_NXZ
+  8 BAD 006f0710 ?v08@CCombatSequenceBase@@UAEXXZ want ?IsBreakIntoMeleeSequence@CCombatSequenceBase@@UBE_NXZ
+  9 BAD 006f0720 ?v09@CCombatSequenceBase@@UAEXXZ want ?IsBoastSequence@CCombatSequenceBase@@UBE_NXZ
+  10 BAD 006f0730 ?v10@CCombatSequenceBase@@UAEXXZ want ?IsOuterRingSequence@CCombatSequenceBase@@UBE_NXZ
+  11 BAD 006f0740 ?v11@CCombatSequenceBase@@UAEXXZ want ?IsAllowedOnOuterRing@CCombatSequenceBase@@UBE_NXZ
+  12 BAD 008b07e0 ?v12@CCombatSequenceBase@@UAEXXZ want ?IsValid@CCombatSequenceGeneric@@UBE_NXZ
+  13 BAD 008b0690 ?v13@CCombatSequenceBase@@UAEXXZ want ?IsToPreferSequenceWhenValid@CCombatSequenceGeneric@@UBE_NXZ
+  14 BAD 008b06b0 ?v14@CCombatSequenceBase@@UAEXXZ want ?IsSequenceWithActions@CCombatSequenceGeneric@@UBE_NXZ
+  15 BAD 008b0660 ?v15@CCombatSequenceBase@@UAEXXZ want ?GetZone@CCombatSequenceGeneric@@MBEKXZ
+  16 BAD 008b06e0 ?v16@CCombatSequenceBase@@UAEXXZ want ?GetFramesToPredictTargetPosition@CCombatSequenceGeneric@@MBEJXZ
+  17 BAD 008b0830 ?v17@CCombatSequenceBase@@UAEXXZ want ?OnStart@CCombatSequenceGeneric@@MAEXXZ
+  18 BAD 008b0870 ?v18@CCombatSequenceBase@@UAEXXZ want ?OnStop@CCombatSequenceGeneric@@MAEXXZ
+  19 BAD 008b0b60 ?Register@CCombatSequenceBase@@UAEXPAUCRegisteredSequenceMap@@@Z want ?OnCreateSpecial@CCombatSequenceGeneric@@UAEXABV?$map@VCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@ZU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@P6IPAVCComba
+GATE2 BAD

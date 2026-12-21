@@ -9521,7 +9521,7 @@ address	name	length	bytes
 0067c320	CReactionMatch_Sphere::GetMatchType	6	b804000000c3
 0067c3b0	COpinionReactionManagerDef::GetSizeofClass	6	b82c030000c3
 00694ef0	CCountedPointer<NCreatureAction::CActionEventBase>::DeleteData	11	85c974068b016a01ff10c3
-006ee3d0	_global::DeleteViaVtable0_006ee3d0	11	85c974068b016a01ff10c3
+006ee3d0	CCountedPointer<CCombatSequenceBase>::DeleteData	11	85c974068b016a01ff10c3
 006f0750	CCombatSequenceGeneric::OnCreate	1	c3
 00701a20	CReactionFrequencyTraits_LinearTime::GetType	6	b801000000c3
 00701a30	CReactionFrequencyTraits_PeriodicFrequency::GetType	6	b802000000c3

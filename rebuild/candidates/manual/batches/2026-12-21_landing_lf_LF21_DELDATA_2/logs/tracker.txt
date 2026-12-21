@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	006ee3d0	split_fixable	->	agree_pdb	1	?DeleteData@?$CCountedPointer@VCCombatSequenceBase@@@@SIXPAX@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

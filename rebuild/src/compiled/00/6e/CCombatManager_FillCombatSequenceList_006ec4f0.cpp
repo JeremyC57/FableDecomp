@@ -1,5 +1,5 @@
 // CCombatManager::FillCombatSequenceList(CThingCreatureBase& attacker, CThingCreatureBase& defender, vector<CCountedPointer<CCombatSequenceBase>>& list) -- build the attacker's combat sequences against the defender: one CCombatSequenceGeneric per CombatSequenceDef index (registered via slot 19), then one per registered CombatSequence name (made by the name's creator, slot 1 called on the stored pointer); stops at the first empty name
-// Leaf: FillCombatSequenceList
+// Leaf: ?FillCombatSequenceList@CCombatManager@@QAEXAAVCThingCreatureBase@@0AAUCSequenceVector@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006EC4F0, 697 bytes (`ret 0Ch`).
 // Callees: CThingCreatureBase::GetCombatTypeDef 0x00666D10, CThing::GetDefName 0x004C7CC0, CDefStringTable::GetString
 //          0x009D49B0 (table 0x013CA828), `__fastcall` operator+(const char*, const CCharString&) 0x0099F690 (literal
@@ -138,12 +138,15 @@ struct CRegisteredSequenceMap {
     SSequenceNode* end() { return _M_header; }
 };
 
-void __fastcall DestroyCombatSequence(void* object);   // 0x006EE3D0
+// The count block's deleter is CCountedPointer<CCombatSequenceBase>::DeleteData 0x006EE3D0 (FableWin.pdb; LF21: was the made-up
+//   DestroyCombatSequence): the shared template's static member, declared as a specialization so this unit only references it.
+#include "engine/CCountedPointer.h"
+template<> void FABLE_FASTCALL CCountedPointer<CCombatSequenceBase>::DeleteData(void* data);   // 0x006EE3D0
 struct SCountBlock {
     long m_references;
     void (__fastcall* m_pfnDestroy)(void*);
     void* m_pObject;
-    SCountBlock(void* object) : m_references(1), m_pfnDestroy(DestroyCombatSequence), m_pObject(object) {}
+    SCountBlock(void* object) : m_references(1), m_pfnDestroy(CCountedPointer<CCombatSequenceBase>::DeleteData), m_pObject(object) {}
 };
 struct CSequencePointer {
     CCombatSequenceBase* Data;
