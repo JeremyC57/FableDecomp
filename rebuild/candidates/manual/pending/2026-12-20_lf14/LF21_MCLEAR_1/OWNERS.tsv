@@ -1,0 +1,5 @@
+address	leaf
+004773ce	?_M_clear@?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@IAEXXZ
+00479bb2	?_M_insert_overflow@?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@IAEXPAVCEngineLocalDetailLayerDef@@ABV3@ABU__false_type@2@I_N@Z
+004eb80e	?_M_clear@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@IAEXXZ
+004ee137	?_M_insert_overflow@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@IAEXPAVCMultiStaticMeshEntryDef@@ABV3@ABU__false_type@2@I_N@Z

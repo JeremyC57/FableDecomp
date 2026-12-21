@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+004773ce	?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	?_M_clear@?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@IAEXXZ	?AutoTinyFinishRead_00450a90@@YIXPAX0PAD@Z	??$__destroy_aux@PAVCEngineLocalDetailLayerDef@@@std@@YIXPAVCEngineLocalDetailLayerDef@@0ABU__false_type@0@@Z
+004eb80e	?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	?_M_clear@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@IAEXXZ	?AutoTinyFinishRead_004da655@@YIXPAX0PAD@Z	??$__destroy_aux@PAVCMultiStaticMeshEntryDef@@@std@@YIXPAVCMultiStaticMeshEntryDef@@0ABU__false_type@0@@Z

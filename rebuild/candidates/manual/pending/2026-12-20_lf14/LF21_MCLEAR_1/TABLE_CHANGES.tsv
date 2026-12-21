@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?AutoTinyFinishRead_00450a90@@YIXPAX0PAD@Z	00450a90	004773ce	respell_batch LF21_MCLEAR_1: every binder of this spelling is respelt (004773ce)
+delete	?_M_clear@?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@QAEXXZ	004773ce	00479bb2	respell_batch LF21_MCLEAR_1: every binder of this spelling is respelt (00479bb2)
+delete	?_M_clear@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAEXXZ	004eb80e	004ee137	respell_batch LF21_MCLEAR_1: every binder of this spelling is respelt (004ee137)
