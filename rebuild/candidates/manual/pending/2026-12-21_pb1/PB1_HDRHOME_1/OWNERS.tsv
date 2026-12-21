@@ -1,0 +1,6 @@
+address	leaf
+0040ed10	?GetDirection@CActionInputControl@@QBE?AW4EActionDirection@1@XZ
+00557ca0	?GetSubTypeForAction@CKeyRedefiner@@QAEJABVCActionInputControl@@@Z
+0066c6a0	?GetRegionMapExtents@CRegionMinimap@@QBEXAAVC2DCoordI@@AAVC2DExtentsI@@@Z
+006afcb0	?GetMapwhoPosition@CTCPhysicsBase@@QBE?AVC3DVector@@XZ
+007449b0	?SetAsDirectlyAwareOfPerceivedThing@CTCPerceiveThing@@QAEXXZ

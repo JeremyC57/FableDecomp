@@ -1,0 +1,7 @@
+old	new	address	note
+?GetDirection@CActionInputControl@@QBEJXZ	?GetDirection@CActionInputControl@@QBE?AW4EActionDirection@1@XZ	0040ed10	the self (respell_batch)
+?GetDirection@CActionInputControl@@QBE?AW4EActionDirection@@XZ	?GetDirection@CActionInputControl@@QBE?AW4EActionDirection@1@XZ	00557ca0	the call / reference to 0x0040ED10 (respell_batch)
+?GetRegionMapExtents@CRegionMinimap_GetRegionMapExtents@@QBEXAAUC2DVectorI@@AAVC2DExtentsI@@@Z	?GetRegionMapExtents@CRegionMinimap@@QBEXAAVC2DCoordI@@AAVC2DExtentsI@@@Z	0066c6a0	the self (respell_batch)
+?GetMapwhoPosition@CTCPhysicsBase_Methods@@QAE?AVC3DVector@@XZ	?GetMapwhoPosition@CTCPhysicsBase@@QBE?AVC3DVector@@XZ	006afcb0	the self (respell_batch)
+?SetAsDirectlyAwareOfPerceivedThing@CTCPerceiveThing_Methods@@QAEXXZ	?SetAsDirectlyAwareOfPerceivedThing@CTCPerceiveThing@@QAEXXZ	007449b0	the self (respell_batch)
+?OnDirectlyAwareOfPerceivedThing@CTCPerceiveThing_Methods@@QAEXXZ	?SetLastAwareInfo@CTCPerceiveThing@@AAEXXZ	007449b0	the call / reference to 0x00744730 (respell_batch)

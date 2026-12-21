@@ -1,0 +1,5 @@
+old_symbol	target
+?GetDirection@CActionInputControl@@QBEJXZ	0040ed10
+?GetRegionMapExtents@CRegionMinimap_GetRegionMapExtents@@QBEXAAUC2DVectorI@@AAVC2DExtentsI@@@Z	0066c6a0
+?GetMapwhoPosition@CTCPhysicsBase_Methods@@QAE?AVC3DVector@@XZ	006afcb0
+?SetAsDirectlyAwareOfPerceivedThing@CTCPerceiveThing_Methods@@QAEXXZ	007449b0

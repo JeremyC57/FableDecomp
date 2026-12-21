@@ -1,0 +1,4 @@
+0040ed10	?GetDirection@CActionInputControl@@QBE?AW4EActionDirection@1@XZ	RELOCATION_MATCH	?GetDirection@CActionInputControl@@QBE?AW4EActionDirection@1@XZ
+0066c6a0	?GetRegionMapExtents@CRegionMinimap@@QBEXAAVC2DCoordI@@AAVC2DExtentsI@@@Z	MATCH	?GetRegionMapExtents@CRegionMinimap@@QBEXAAVC2DCoordI@@AAVC2DExtentsI@@@Z
+006afcb0	?GetMapwhoPosition@CTCPhysicsBase@@QBE?AVC3DVector@@XZ	MATCH	?GetMapwhoPosition@CTCPhysicsBase@@QBE?AVC3DVector@@XZ
+007449b0	?SetAsDirectlyAwareOfPerceivedThing@CTCPerceiveThing@@QAEXXZ	RELOCATION_MATCH	?SetAsDirectlyAwareOfPerceivedThing@CTCPerceiveThing@@QAEXXZ
