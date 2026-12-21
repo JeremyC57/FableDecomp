@@ -1,37 +1,22 @@
-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
-// Leaf: OnKill
-// __fastcall, void, modeled as __fastcall(this in ecx).
-//
-// Retail idiom:
-//   esi = this
-//   if (this->m4 != 0) {
-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
-//       this->m0->f4 = 0;
-//       this->m0->fc = this->m0;
-//       this->m4 = 0;
-//   }
+// std::_Rb_tree<...>::clear() of the map<CThing *, NUISystem::CComponent *> tree -- STLport 4.6 _tree.h clear(): when the tree holds nodes, _M_erase 0x00623560 on
+//   the root, then the header's left / parent / right reset and the count zeroed
+// Leaf: ?clear@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006240C0, 51-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
+// Identity (LF21, LF21_RTCLEAR_5, ruling R-B1-4): the tree type is the proven callee's: 0x00623560 is STLport _M_erase of map<CThing *, NUISystem::CComponent *> (landed, see
+//   that row; GEN3 AGENT_ROWS callee_fixes_T). An exe scan of every rel32 call to it finds exactly two bodies of the 51-byte clear shape (all
+//   bytes but the call displacement), 0x00623A40 and 0x006240C0 (no identical-code folding): the container's clear (STLport's inline forwarder
+//   to _M_t.clear(), emitted out of line with the tree's body) and the tree's own _Rb_tree::clear.
+// Order (R-B1-4): nothing orders the pair (no binding: both unreferenced; $MAP OPEN; no PDB set holds STLport clears); pair order is the
+//   best guess from the one bound clear pair (0x009AACE0 map::clear < 0x009EF320 _Rb_tree::clear): lower = map::clear, higher =
+//   _Rb_tree::clear; correct if a binding appears. Best-guess name (descriptive_names.tsv line, basis one-source:callee-tree + R-B1-4 pair order).
+// Form note: FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves _M_erase declared only, so the unit calls the owner row 0x00623560 instead of emitting
+//   a pick-any copy.
+// Declarations: classes the row names only by pointer or as a template argument are forward-declared.
+// Was the stand-in free function CTCCarryable_OnKill over a local model (group-1 collision).
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+#define FABLE_RETAIL_STLP_MAP
+#include "stlport/fable_map.h"
+class CThing;
+namespace NUISystem { class CComponent; }
 
-struct CTCCarryableNode {
-    void*        f0;   /* +0x0 */
-    unsigned int f4;   /* +0x4 */
-    void*        f8;   /* +0x8 */
-    void*        fc;   /* +0xc */
-};
-
-class CTCCarryable { public:
-    CTCCarryableNode* m0;   /* +0x0 */
-    unsigned int      ParentThing;   /* +0x4 */
-    void Detach_00623560(unsigned int a);   /* masked __fastcall callee */
-};
-
-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
-{
-    if (self->ParentThing != 0) {
-        self->Detach_00623560(self->m0->f4);
-        self->m0->f8 = self->m0;
-        self->m0->f4 = 0;
-        self->m0->fc = self->m0;
-        self->ParentThing = 0;
-    }
-}
+template void std::_Rb_tree<CThing *, std::pair<CThing *const, NUISystem::CComponent *>, std::_Select1st<std::pair<CThing *const, NUISystem::CComponent *> >, std::less<CThing *>, std::allocator<std::pair<CThing *const, NUISystem::CComponent *> > >::clear();
