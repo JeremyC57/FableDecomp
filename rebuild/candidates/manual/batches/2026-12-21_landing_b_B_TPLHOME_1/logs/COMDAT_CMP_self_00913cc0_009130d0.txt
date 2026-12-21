@@ -1,0 +1,9 @@
+selection	2	2	same
+size	150	150	same
+value	0	0	same
+bytes	7beaecfc54cbee0749dc353d1a1c657289a84c57	7beaecfc54cbee0749dc353d1a1c657289a84c57	same
+relocs	3	3	same
+  reloc	+61	type 20	??$__destroy_aux@U?$_Deque_iterator@VCBezierCurve@@U?$_Nonconst_traits@VCBezierCurve@@@std@@@std@@@std@@YIXU?$_Deque_iterator@VCBezierCurve@@U?$_Nonconst_traits@VCBezierCurve@@@std@@@0@0ABU__false_type@0@@Z
+  reloc	+7a	type 20	?_M_destroy_nodes@?$_Deque_base@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXPAPAVCBezierCurve@@0@Z
+  reloc	+87	type 20	_free
+IDENTICAL

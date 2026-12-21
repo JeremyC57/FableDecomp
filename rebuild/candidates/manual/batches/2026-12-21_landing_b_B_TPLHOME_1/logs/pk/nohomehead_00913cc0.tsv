@@ -1,0 +1,5 @@
+??$_Destroy_range@VCUnprovenElement_00913cc0@@U?$_Deque_iterator@VCUnprovenElement_00913cc0@@U?$_Nonconst_traits@VCUnprovenElement_00913cc0@@@std@@@std@@@std@@YAXU?$_Deque_iterator@VCUnprovenElement_00913cc0@@U?$_Nonconst_traits@VCUnprovenElement_00913cc0@@@std@@@0@0PAVCUnprovenElement_00913cc0@@@Z
+??0?$_Deque_iterator@VCUnprovenElement_00913cc0@@U?$_Nonconst_traits@VCUnprovenElement_00913cc0@@@std@@@std@@QAE@ABU01@@Z
+??0__false_type@std@@QAE@XZ
+??1?$_Deque_base@VCUnprovenElement_00913cc0@@V?$allocator@VCUnprovenElement_00913cc0@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@PAVCUnprovenElement_00913cc0@@@std@@QAEXPAPAVCUnprovenElement_00913cc0@@I@Z

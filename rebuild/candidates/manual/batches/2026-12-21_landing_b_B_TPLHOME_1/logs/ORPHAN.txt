@@ -1,0 +1,10 @@
+orphan check: 6 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15598 live self addresses added)
+orphan check: 6 symbols lose their last address
+orphan check: 28124 landed candidate objects
+orphan check: symbol cache 28100 hits, 24 compiled ($S/orphan_cache)
+  ??$__destroy_aux@U?$_Deque_iterator@VCUnprovenElement_00913cc0@@U?$_Nonconst_traits@VCUnprovenElement_00913cc0@@@std@@@std@@@std@@YIXU?$_Deque_iterator@VCUnprovenElement_00913cc0@@U?$_Nonconst_traits@VCUnprovenElement_00913cc0@@@std@@@0@0ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$CSTLportVector@USPair@@@@QAE@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1?$deque@VCUnprovenElement_00913cc0@@V?$allocator@VCUnprovenElement_00913cc0@@@std@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Fill_SElement44_009fff90@@YIXPAUSElement44@@0ABU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_destroy_nodes@?$_Deque_base@VCUnprovenElement_00913cc0@@V?$allocator@VCUnprovenElement_00913cc0@@@std@@@std@@IAEXPAPAVCUnprovenElement_00913cc0@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?fill@std@@YIXPAVC3DGeneratorObject@@0ABV2@@Z: 0 landed objects define or reference it, 0 not cleared

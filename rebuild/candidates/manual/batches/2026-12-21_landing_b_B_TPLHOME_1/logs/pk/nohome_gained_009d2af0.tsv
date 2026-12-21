@@ -1,0 +1,13 @@
+??$_Construct@VCBankFileDataTypeCount@@V1@@std@@YAXPAVCBankFileDataTypeCount@@ABV1@@Z
+??$__uninitialized_fill_n@PAVCBankFileDataTypeCount@@IV1@@std@@YAPAVCBankFileDataTypeCount@@PAV1@IABV1@ABU__false_type@0@@Z
+??$uninitialized_fill_n@PAVCBankFileDataTypeCount@@IV1@@std@@YAPAVCBankFileDataTypeCount@@PAV1@IABV1@@Z
+??0?$_STLP_alloc_proxy@PAVCBankFileDataTypeCount@@V1@V?$allocator@VCBankFileDataTypeCount@@@std@@@std@@QAE@ABV?$allocator@VCBankFileDataTypeCount@@@1@PAVCBankFileDataTypeCount@@@Z
+??0?$_Vector_base@VCBankFileDataTypeCount@@V?$allocator@VCBankFileDataTypeCount@@@std@@@std@@QAE@IABV?$allocator@VCBankFileDataTypeCount@@@1@@Z
+??0?$allocator@VCBankFileDataTypeCount@@@std@@QAE@ABV01@@Z
+??0?$allocator@VCBankFileDataTypeCount@@@std@@QAE@XZ
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCBankFileDataTypeCount@@V1@V?$allocator@VCBankFileDataTypeCount@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCBankFileDataTypeCount@@V?$allocator@VCBankFileDataTypeCount@@@std@@@std@@QAE@XZ
+??1?$allocator@VCBankFileDataTypeCount@@@std@@QAE@XZ
+?allocate@?$allocator@VCBankFileDataTypeCount@@@std@@QAEPAVCBankFileDataTypeCount@@IPBX@Z
+?deallocate@?$allocator@VCBankFileDataTypeCount@@@std@@QAEXPAVCBankFileDataTypeCount@@I@Z

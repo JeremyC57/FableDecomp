@@ -1,0 +1,6 @@
+# leaf ??1?$deque@VCUnprovenElement_00913cc0@@V?$allocator@VCUnprovenElement_00913cc0@@@std@@@std@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0?$_Deque_iterator@VCUnprovenElement_00913cc0@@U?$_Nonconst_traits@VCUnprovenElement_00913cc0@@@std@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	76	-	n	n	??$_Destroy_range@VCUnprovenElement_00913cc0@@U?$_Deque_iterator@VCUnprovenElement_00913cc0@@U?$_Nonconst_traits@VCUnprovenElement_00913cc0@@@std@@@std@@@std@@YAXU?$_Deque_iterator@VCUnprovenElement_00913cc0@@U?$_Nonconst_traits@VCUnprovenElement_00913cc0@@@std@@@0@0PAVCUnprovenElement_00913cc0@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAVCUnprovenElement_00913cc0@@@std@@QAEXPAPAVCUnprovenElement_00913cc0@@I@Z
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??1?$_Deque_base@VCUnprovenElement_00913cc0@@V?$allocator@VCUnprovenElement_00913cc0@@@std@@@std@@QAE@XZ

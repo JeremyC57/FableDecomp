@@ -1,0 +1,21 @@
+# leaf ??1?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0?$_Deque_iterator@VCBezierCurve@@U?$_Nonconst_traits@VCBezierCurve@@@std@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@PAVCBezierCurve@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAVCBezierCurve@@@std@@QAEXPAPAVCBezierCurve@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCBezierCurve@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?buffer_size@?$_Deque_base@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@SAIXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCBezierCurve@@@std@@QAEXPAVCBezierCurve@@I@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$_Deque_iterator@VCBezierCurve@@U?$_Nonconst_traits@VCBezierCurve@@@std@@@std@@QBEAAVCBezierCurve@@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9?$_Deque_iterator@VCBezierCurve@@U?$_Nonconst_traits@VCBezierCurve@@@std@@@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?_M_set_node@?$_Deque_iterator_base@VCBezierCurve@@@std@@QAEXPAPAVCBezierCurve@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCBezierCurve@@@std@@YAXPAVCBezierCurve@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAPAVCBezierCurve@@PAV1@V?$allocator@PAVCBezierCurve@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@IVCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@QAE@XZ
+EQ	EQ	00913690	a,b	pickany	43	43	y	y	?_M_destroy_nodes@?$_Deque_base@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXPAPAVCBezierCurve@@0@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?_M_increment@?$_Deque_iterator_base@VCBezierCurve@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??1?$_Deque_base@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??E?$_Deque_iterator@VCBezierCurve@@U?$_Nonconst_traits@VCBezierCurve@@@std@@@std@@QAEAAU01@XZ
+EQ	EQ	00913930	a,b,c	pickany	45	45	y	y	??$__destroy_aux@U?$_Deque_iterator@VCBezierCurve@@U?$_Nonconst_traits@VCBezierCurve@@@std@@@std@@@std@@YIXU?$_Deque_iterator@VCBezierCurve@@U?$_Nonconst_traits@VCBezierCurve@@@std@@@0@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	74	-	n	n	??$__destroy@U?$_Deque_iterator@VCBezierCurve@@U?$_Nonconst_traits@VCBezierCurve@@@std@@@std@@VCBezierCurve@@@std@@YAXU?$_Deque_iterator@VCBezierCurve@@U?$_Nonconst_traits@VCBezierCurve@@@std@@@0@0PAVCBezierCurve@@@Z
+NOADDR	NOADDR	-	-	pickany	74	-	n	n	??$_Destroy@U?$_Deque_iterator@VCBezierCurve@@U?$_Nonconst_traits@VCBezierCurve@@@std@@@std@@@std@@YAXU?$_Deque_iterator@VCBezierCurve@@U?$_Nonconst_traits@VCBezierCurve@@@std@@@0@0@Z
