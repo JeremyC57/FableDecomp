@@ -1,0 +1,22 @@
+addr       parity           behav  name
+0057929a   RELOCATION_MATCH PASS   StdList_Insert_0057929a
+005932a3   WARN STANDIN_LEAF ??1?$_List_base@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@V?$allocator@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@QAE@XZ (catalog std::list<T_005932a3>::~list; names another function)
+005932a3   RELOCATION_MATCH PASS   ~list
+00593b03   WARN STANDIN_LEAF ??1?$_List_base@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@QAE@XZ (catalog std::list<T_00593b03>::~list; names another function)
+00593b03   RELOCATION_MATCH PASS   ~list
+005d864b   WARN STANDIN_LEAF ??1?$_List_base@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAE@XZ (catalog std::list<T_005d864b>::~list; names another function)
+005d864b   RELOCATION_MATCH PASS   ~list
+0065fdcd   WARN RELOC_NAME: ?_M_create_node@?$list@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@IAEPAU?$_List_node@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@2@ABV?$CCountedPointer@VCVillageTaskCarryCrate@@@@@Z -> 0065f3fe labelled '_global::StdList_CreateNode_sz0x10_0065f3fe'
+0065fdcd   RELOCATION_MATCH PASS   StdList_Insert_0065fdcd
+00660539   WARN STANDIN_LEAF ?push_back@?$list@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCVillageTaskHorn@@@@@Z (catalog UpdateHornTasks_LuaClosure; names another function)
+00660539   RELOCATION_MATCH PASS   UpdateHornTasks_LuaClosure
+00660587   RELOCATION_MATCH PASS   push_back
+
+WINS: 7
+  0057929a RELOCATION_MATCH _global::?insert@?$list@VCSliderAnimator@@V?$allocator@VCSliderAnimator@@@std@@@std@@QAE?AU?$_List_iterator@VCSliderAnimator@@U?$_Nonconst_traits@VCSliderAnimator@@@std@@@2@U32@ABVCSliderAnimator@@@Z
+  005932a3 RELOCATION_MATCH std::??1?$_List_base@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@V?$allocator@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@QAE@XZ
+  00593b03 RELOCATION_MATCH std::??1?$_List_base@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@QAE@XZ
+  005d864b RELOCATION_MATCH std::??1?$_List_base@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAE@XZ
+  0065fdcd RELOCATION_MATCH _global::?insert@?$list@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@2@U32@ABV?$CCountedPointer@VCVillageTaskCarryCrate@@@@@Z
+  00660539 RELOCATION_MATCH _global::?push_back@?$list@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCVillageTaskHorn@@@@@Z
+  00660587 RELOCATION_MATCH _global::?push_back@?$list@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@Z

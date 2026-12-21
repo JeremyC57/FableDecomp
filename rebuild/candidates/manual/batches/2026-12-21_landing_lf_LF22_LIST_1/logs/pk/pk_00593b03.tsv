@@ -1,0 +1,7 @@
+# leaf ??1?$_List_base@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@U?$pair@VCCharString@@V1@@std@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@U?$_List_node@U?$pair@VCCharString@@V1@@std@@@std@@@std@@QAEXPAU?$_List_node@U?$pair@VCCharString@@V1@@std@@@2@I@Z
+EQ	EQ	00591f62	a2	pickany	19	19	n	y	??1?$pair@VCCharString@@V1@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@U?$pair@VCCharString@@V1@@std@@@std@@U12@V?$allocator@U?$_List_node@U?$pair@VCCharString@@V1@@std@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_G?$pair@VCCharString@@V1@@std@@QAEPAXI@Z
+EQ	EQ	00593764	a,b	pickany	49	49	y	y	?clear@?$_List_base@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@QAEXXZ

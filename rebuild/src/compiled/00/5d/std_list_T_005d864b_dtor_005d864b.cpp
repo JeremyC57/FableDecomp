@@ -1,19 +1,16 @@
-// std::list<T_005d864b>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x005D8517) then free the sentinel node
-// Leaf: ??1list_T_005d864b@std@@
-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/5d/CActiveFile_OnReadFinished_005d864b.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x005D8517) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder (size-optimised TU: pop ecx)
-// Retail: Fable.exe (TLC, VC7.1) @ 0x005D864B, 23 bytes.
+// std::_List_base<pair<CWideString, long> >::~_List_base() -- STLport 4.6 (stlport/fable_containers.h), explicit instantiation
+// Leaf: ??1?$_List_base@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x005D864B, 43 bytes; RELOCATION_MATCH at HEAD of this kit.
+// Identity (LF22, LF22_LIST_1; best evidence, one source): the retail caller(s) 0x005CE0E6 (CTCInventoryStats::ConstructPersonalityList) bind this
+//   address under exactly this spelling (census); no PDB name set lists STL instances, so the instance types are the callers'
+//   (descriptive_names basis one-source:caller-binding).
+//   Was the stand-in spelling ??1list_T_005d864b@std@@QAE@XZ.
+//   The body is the shared header's STLport member; the explicit instantiation emits it as its own COMDAT.
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#define FABLE_RETAIL_CWIDESTRING
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
 #pragma optimize("s", on)
-extern "C" void __cdecl free(void*);
-namespace std {
-struct list_T_005d864b {
-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
-    void clear();                                    // 0x005D8517 (_List_base::clear, out of line)
-    ~list_T_005d864b();
-};
-}
-std::list_T_005d864b::~list_T_005d864b()
-{
-    clear();
-    if (_M_node)
-        free(_M_node);
-}
+
+template std::_List_base<std::pair<CWideString, long>, std::allocator<std::pair<CWideString, long> > >::~_List_base<std::pair<CWideString, long>, std::allocator<std::pair<CWideString, long> > >(void);
