@@ -1,0 +1,9 @@
+selection	2	2	same
+size	160	160	same
+value	0	0	same
+bytes	0615b937f489c4ec40b128ee881c5d9dad1d6ce9	0615b937f489c4ec40b128ee881c5d9dad1d6ce9	same
+relocs	3	3	same
+  reloc	+19	type 20	??$__make_heap@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@U12@H@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@0V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@0PAH@Z
+  reloc	+7d	type 20	??$__adjust_heap@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@HU12@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@HHU10@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z
+  reloc	+92	type 20	??$sort_heap@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@0V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z
+IDENTICAL

@@ -1,0 +1,7 @@
+selection	2	2	same
+size	172	172	same
+value	0	0	same
+bytes	a6bcb6df2f3261016712acc89052179d2b386832	a6bcb6df2f3261016712acc89052179d2b386832	same
+relocs	1	1	same
+  reloc	+a1	type 20	??$__push_heap@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@HU12@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@HHU10@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z
+IDENTICAL

@@ -1,0 +1,27 @@
+addr       parity           behav  name
+00a7d6f0   WARN STANDIN_LEAF ??$__push_heap@PAU?$pair@_K_N@std@@HU12@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAU?$pair@_K_N@0@HHU10@V?$CKeyPairCompareLess@_K_N@@@Z (catalog std::_Push_heap; names another function)
+00a7d6f0   MATCH            PASS   _Push_heap
+00a7d7a0   WARN STANDIN_LEAF ??$__push_heap@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@HU12@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@HHU10@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z (catalog std::_Push_heap; names another function)
+00a7d7a0   MATCH            PASS   _Push_heap
+00a7f0f0   WARN STANDIN_LEAF ??$__adjust_heap@PAU?$pair@_K_N@std@@HU12@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAU?$pair@_K_N@0@HHU10@V?$CKeyPairCompareLess@_K_N@@@Z (catalog _global::_Adjust_heap; names another function)
+00a7f0f0   RELOCATION_MATCH PASS   _Adjust_heap
+00a7f1a0   WARN STANDIN_LEAF ??$__adjust_heap@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@HU12@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@HHU10@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z (catalog _global::_Adjust_heap; names another function)
+00a7f1a0   RELOCATION_MATCH PASS   _Adjust_heap
+00a7fba0   MATCH            PASS   __unguarded_partition
+00a7fcb0   MATCH            PASS   __unguarded_partition
+00a80000   RELOCATION_MATCH PASS   __make_heap
+00a80080   RELOCATION_MATCH PASS   __make_heap
+00a828c0   RELOCATION_MATCH PASS   __partial_sort
+00a829e0   RELOCATION_MATCH PASS   __partial_sort
+
+WINS: 10
+  00a7d6f0 MATCH std::??$__push_heap@PAU?$pair@_K_N@std@@HU12@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAU?$pair@_K_N@0@HHU10@V?$CKeyPairCompareLess@_K_N@@@Z
+  00a7d7a0 MATCH std::??$__push_heap@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@HU12@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@HHU10@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z
+  00a7f0f0 RELOCATION_MATCH _global::??$__adjust_heap@PAU?$pair@_K_N@std@@HU12@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAU?$pair@_K_N@0@HHU10@V?$CKeyPairCompareLess@_K_N@@@Z
+  00a7f1a0 RELOCATION_MATCH _global::??$__adjust_heap@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@HU12@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@HHU10@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z
+  00a7fba0 MATCH std::??$__unguarded_partition@PAU?$pair@_K_N@std@@U12@V?$CKeyPairCompareLess@_K_N@@@std@@YIPAU?$pair@_K_N@0@PAU10@0U10@V?$CKeyPairCompareLess@_K_N@@@Z
+  00a7fcb0 MATCH std::??$__unguarded_partition@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@U12@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIPAU?$pair@_KPAVCANavQuadTreeNode@@@0@PAU10@0U10@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z
+  00a80000 RELOCATION_MATCH std::??$__make_heap@PAU?$pair@_K_N@std@@V?$CKeyPairCompareLess@_K_N@@U12@H@std@@YIXPAU?$pair@_K_N@0@0V?$CKeyPairCompareLess@_K_N@@0PAH@Z
+  00a80080 RELOCATION_MATCH std::??$__make_heap@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@U12@H@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@0V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@0PAH@Z
+  00a828c0 RELOCATION_MATCH std::??$__partial_sort@PAU?$pair@_K_N@std@@U12@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAU?$pair@_K_N@0@000V?$CKeyPairCompareLess@_K_N@@@Z
+  00a829e0 RELOCATION_MATCH std::??$__partial_sort@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@U12@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@000V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z

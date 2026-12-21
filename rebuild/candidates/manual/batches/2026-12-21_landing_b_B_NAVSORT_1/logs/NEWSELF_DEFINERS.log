@@ -1,0 +1,13 @@
+orphan check: 10 symbols to census (--symbols)
+orphan check: 26682 landed candidate objects
+orphan check: symbol cache 26681 hits, 1 compiled ($S/orphan_cache)
+  ??$__adjust_heap@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@HU12@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@HHU10@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$__adjust_heap@PAU?$pair@_K_N@std@@HU12@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAU?$pair@_K_N@0@HHU10@V?$CKeyPairCompareLess@_K_N@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??$__make_heap@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@U12@H@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@0V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@0PAH@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__make_heap@PAU?$pair@_K_N@std@@V?$CKeyPairCompareLess@_K_N@@U12@H@std@@YIXPAU?$pair@_K_N@0@0V?$CKeyPairCompareLess@_K_N@@0PAH@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__partial_sort@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@U12@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@000V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__partial_sort@PAU?$pair@_K_N@std@@U12@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAU?$pair@_K_N@0@000V?$CKeyPairCompareLess@_K_N@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__push_heap@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@HU12@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@HHU10@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__push_heap@PAU?$pair@_K_N@std@@HU12@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAU?$pair@_K_N@0@HHU10@V?$CKeyPairCompareLess@_K_N@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__unguarded_partition@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@U12@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIPAU?$pair@_KPAVCANavQuadTreeNode@@@0@PAU10@0U10@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__unguarded_partition@PAU?$pair@_K_N@std@@U12@V?$CKeyPairCompareLess@_K_N@@@std@@YIPAU?$pair@_K_N@0@PAU10@0U10@V?$CKeyPairCompareLess@_K_N@@@Z: 1 landed objects define or reference it, 1 not cleared

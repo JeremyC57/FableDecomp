@@ -1,0 +1,9 @@
+selection	2	2	same
+size	160	160	same
+value	0	0	same
+bytes	07341cbcef07ab3eff986555b0097d7fb9c476c5	07341cbcef07ab3eff986555b0097d7fb9c476c5	same
+relocs	3	3	same
+  reloc	+19	type 20	??$__make_heap@PAU?$pair@_K_N@std@@V?$CKeyPairCompareLess@_K_N@@U12@H@std@@YIXPAU?$pair@_K_N@0@0V?$CKeyPairCompareLess@_K_N@@0PAH@Z
+  reloc	+7d	type 20	??$__adjust_heap@PAU?$pair@_K_N@std@@HU12@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAU?$pair@_K_N@0@HHU10@V?$CKeyPairCompareLess@_K_N@@@Z
+  reloc	+92	type 20	??$sort_heap@PAU?$pair@_K_N@std@@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAU?$pair@_K_N@0@0V?$CKeyPairCompareLess@_K_N@@@Z
+IDENTICAL

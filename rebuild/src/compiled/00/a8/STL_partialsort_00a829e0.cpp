@@ -1,66 +1,16 @@
-// std::__partial_sort(SSwitchableNode* first, SSwitchableNode* middle, SSwitchableNode* last, SSwitchableNode*, CSwitchableNodeLess comp) -- STLport partial sort of the 16-byte (unsigned __int64 node ID, switchable node pointer) entries: heap [first, middle), pop every later entry with a smaller 64-bit key into it, then sort the heap
-// Leaf: ??$__partial_sort@
+// std::__partial_sort(std::pair<unsigned __int64, CANavQuadTreeNode*>* first, std::pair<unsigned __int64, CANavQuadTreeNode*>* middle, std::pair<unsigned __int64, CANavQuadTreeNode*>* last, std::pair<unsigned __int64, CANavQuadTreeNode*>*, CKeyPairCompareLess<unsigned __int64, CANavQuadTreeNode*> comp) -- STLport partial sort of the 16-byte (unsigned __int64 node ID, switchable node pointer) entries: heap [first, middle), pop every later entry with a smaller 64-bit key into it, then sort the heap
+// Leaf: ??$__partial_sort@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@U12@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@000V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A829E0, 160 bytes, `ret 0Ch` (/Gr: first in ecx, middle in
 //   edx; last, the null value-type pointer and the empty comparator's slot on the stack).
-// Callees: __make_heap 0x00A80080 (this chunk; behind the inline make_heap: comp, (T*)0, (int*)0 pushed), __adjust_heap
-//   0x00A7F1A0 (landed; `ret 18h`: hole 0 in edx, len, the 16-byte value, comp), sort_heap 0x00A81E80 (landed).
-// Identity: a829e00 Twin: 0x00A828C0 (only the value-word copy differs). Catalog "Heap_Merge_*ByteElements" is descriptive.
-// Shape: STLport 4.6 verbatim -- `make_heap(first, middle, comp); for (i = middle; i < last; ++i) if (comp(*i, *first))
-//   __pop_heap(first, middle, i, _Tp(*i), comp, __distance_type(first)); sort_heap(first, middle, comp);` with the
-//   comparator inline (unsigned 64-bit key: high word `ja`/`jb`, then the low word) and __pop_heap INLINE here
-//   (`*result = *first` = the pair's trivial four-dword assignment, then __adjust_heap(first, 0, middle - first, val,
-//   comp)); the value copy keeps the key in ecx:edx and spills the second member, the pair's memberwise copy ctor
-//   copies only that member (no padding) into the argument area.
-namespace std {
-template <class _T1, class _T2> class pair {
-public:
-    _T1 first;
-    _T2 second;
-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
-    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
-};
-}
-
-template <class K, class V> class CKeyPairCompareLess {
-public:
-    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
-};
-
+// Identity: STLport 4.6 _algo.c __partial_sort for pair<unsigned __int64, CANavQuadTreeNode*> under CKeyPairCompareLess (CVectorMap's sort), the /Gr
+//   __fastcall instance its caller std::__introsort_loop 0x00A83BC0 binds and emits as a pick-any COMDAT. The HEAD row spelt pair as a
+//   class (V); STLport's pair is a struct (U), as the caller binds it.
+// Port (B_NAVSORT_1): the row-local std / pair / comparator model is gone; stlport/fable_containers.h + engine/CVectorMap.h with
+//   FABLE_RETAIL_STLP_PARTIAL_SORT_BODY + _INLINE_MAKE_HEAP + FABLE_RETAIL_STLP_HEAP (the existing opt-ins: make_heap the inline front end over the out-of-line __make_heap, __pop_heap visible and expanded over the out-of-line __adjust_heap, sort_heap out of line). One explicit instantiation (pick-any); every COMDAT it shares with 0x00A83BC0 is comdat_cmp IDENTICAL.
+#define FABLE_RETAIL_STLP_PARTIAL_SORT_BODY
+#define FABLE_RETAIL_STLP_PARTIAL_SORT_INLINE_MAKE_HEAP
+#define FABLE_RETAIL_STLP_HEAP
+#include "stlport/fable_containers.h"
+#include "engine/CVectorMap.h"
 class CANavQuadTreeNode;
-typedef std::pair<unsigned __int64, CANavQuadTreeNode*>          SSwitchableNode;    // 16 bytes
-typedef CKeyPairCompareLess<unsigned __int64, CANavQuadTreeNode*> CSwitchableNodeLess;
-
-namespace std {
-template <class _Tp> inline _Tp* __value_type_of(_Tp*) { return (_Tp*)0; }
-template <class _Tp> inline int* __distance_type_of(_Tp*) { return (int*)0; }
-
-template <class _RandomAccessIterator, class _Compare, class _Tp, class _Distance>
-void __fastcall __make_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp, _Tp*, _Distance*);   // 0x00A80080
-template <class _RandomAccessIterator, class _Compare>
-inline void make_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp)
-{
-    __make_heap(__first, __last, __comp, __value_type_of(__first), __distance_type_of(__first));
-}
-template <class _RandomAccessIterator, class _Distance, class _Tp, class _Compare>
-void __fastcall __adjust_heap(_RandomAccessIterator __first, _Distance __holeIndex, _Distance __len, _Tp __val, _Compare __comp);   // 0x00A7F1A0
-template <class _RandomAccessIterator, class _Tp, class _Compare, class _Distance>
-inline void __pop_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _RandomAccessIterator __result,
-                       _Tp __val, _Compare __comp, _Distance*)
-{
-    *__result = *__first;
-    __adjust_heap(__first, _Distance(0), _Distance(__last - __first), __val, __comp);
-}
-template <class _RandomAccessIterator, class _Compare>
-void __fastcall sort_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp);   // 0x00A81E80
-
-template <class _RandomAccessIter, class _Tp, class _Compare>
-void __fastcall __partial_sort(_RandomAccessIter __first, _RandomAccessIter __middle, _RandomAccessIter __last, _Tp*, _Compare __comp)
-{
-    make_heap(__first, __middle, __comp);
-    for (_RandomAccessIter __i = __middle; __i < __last; ++__i)
-        if (__comp(*__i, *__first))
-            __pop_heap(__first, __middle, __i, _Tp(*__i), __comp, __distance_type_of(__first));
-    sort_heap(__first, __middle, __comp);
-}
-template void __fastcall __partial_sort(SSwitchableNode*, SSwitchableNode*, SSwitchableNode*, SSwitchableNode*, CSwitchableNodeLess);
-}
+template void FABLE_STLP_FASTCALL std::__partial_sort(std::pair<unsigned __int64,CANavQuadTreeNode*>*,std::pair<unsigned __int64,CANavQuadTreeNode*>*,std::pair<unsigned __int64,CANavQuadTreeNode*>*,std::pair<unsigned __int64,CANavQuadTreeNode*>*,CKeyPairCompareLess<unsigned __int64,CANavQuadTreeNode*>);

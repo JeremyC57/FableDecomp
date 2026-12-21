@@ -1,0 +1,6 @@
+??$__distance_type_of@V?$pair@_KPAVCANavQuadTreeNode@@@std@@@std@@YAPAHPAV?$pair@_KPAVCANavQuadTreeNode@@@0@@Z
+??$__pop_heap@PAV?$pair@_KPAVCANavQuadTreeNode@@@std@@V12@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@H@std@@YAXPAV?$pair@_KPAVCANavQuadTreeNode@@@0@00V10@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@PAH@Z
+??$__value_type_of@V?$pair@_KPAVCANavQuadTreeNode@@@std@@@std@@YAPAV?$pair@_KPAVCANavQuadTreeNode@@@0@PAV10@@Z
+??$make_heap@PAV?$pair@_KPAVCANavQuadTreeNode@@@std@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YAXPAV?$pair@_KPAVCANavQuadTreeNode@@@0@0V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z
+??0?$pair@_KPAVCANavQuadTreeNode@@@std@@QAE@ABV01@@Z
+??R?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@QBE_NABV?$pair@_KPAVCANavQuadTreeNode@@@std@@0@Z

@@ -1,0 +1,7 @@
+selection	2	2	same
+size	172	172	same
+value	0	0	same
+bytes	5a9b9575c8a33c1be5773c43cfa5932f07f7c71d	5a9b9575c8a33c1be5773c43cfa5932f07f7c71d	same
+relocs	1	1	same
+  reloc	+a1	type 20	??$__push_heap@PAU?$pair@_K_N@std@@HU12@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAU?$pair@_K_N@0@HHU10@V?$CKeyPairCompareLess@_K_N@@@Z
+IDENTICAL

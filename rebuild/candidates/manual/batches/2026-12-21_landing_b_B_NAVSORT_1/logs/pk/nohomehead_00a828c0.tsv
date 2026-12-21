@@ -1,0 +1,6 @@
+??$__distance_type_of@V?$pair@_K_N@std@@@std@@YAPAHPAV?$pair@_K_N@0@@Z
+??$__pop_heap@PAV?$pair@_K_N@std@@V12@V?$CKeyPairCompareLess@_K_N@@H@std@@YAXPAV?$pair@_K_N@0@00V10@V?$CKeyPairCompareLess@_K_N@@PAH@Z
+??$__value_type_of@V?$pair@_K_N@std@@@std@@YAPAV?$pair@_K_N@0@PAV10@@Z
+??$make_heap@PAV?$pair@_K_N@std@@V?$CKeyPairCompareLess@_K_N@@@std@@YAXPAV?$pair@_K_N@0@0V?$CKeyPairCompareLess@_K_N@@@Z
+??0?$pair@_K_N@std@@QAE@ABV01@@Z
+??R?$CKeyPairCompareLess@_K_N@@QBE_NABV?$pair@_K_N@std@@0@Z

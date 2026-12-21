@@ -7510,8 +7510,6 @@ __imp__SHGetFolderPathW@20	01440280	0041a430
 ?_Push_heap@FableHeap_00a32440@@YIXPAU?$pair@KUC3DHelperPoint@FableHeap_00a32440@@@1@JJU21@UCKeyPairCompareLess@1@@Z	00a31380	00a32440
 ??0CCharString@FableCons_00a49b70@@QAE@ABV01@@Z	0099ec30	00a49b70
 ?_Push_heap@FableHeap_00a6b4f0@@YIXPAU?$pair@KK@1@JJU21@U?$less@U?$pair@KK@FableHeap_00a6b4f0@@@1@@Z	00a6b1e0	00a6b4f0
-?_Push_heap@FableHeap_00a7f0f0@@YIXPAUSKeyedFlag@1@JJU21@USKeyLess@1@@Z	00a7d6f0	00a7f0f0
-?_Push_heap@FableHeap_00a7f1a0@@YIXPAUSKeyedValue@1@JJU21@USKeyLess@1@@Z	00a7d7a0	00a7f1a0
 ??$__push_heap@PAU?$pair@JK@std@@HU12@U?$less@U?$pair@JK@std@@@2@@std@@YIXPAU?$pair@JK@0@HHU10@U?$less@U?$pair@JK@std@@@0@@Z	00ae5af0	00ae5fb0
 ?_Push_heap@FableHeap_00b852f0@@YIXPAUSKeyedPair@1@JJU21@USKeyLess@1@@Z	00b84fd0	00b852f0
 ?resize@?$vector@VCDialogueLayerDef@NSpeechGainManager@@@@QAEXJ@Z	00472b63	00472a8d
@@ -8709,17 +8707,11 @@ __imp__LocalFree@4	0143fe78	00a5ed60
 ?reserve@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXI@Z	00a74940	00a74ea0
 ??$__unguarded_linear_insert@PAV?$pair@_K_N@std@@V12@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAV?$pair@_K_N@0@V10@V?$CKeyPairCompareLess@_K_N@@@Z	00a7d570	00a7efe0
 ??$__unguarded_linear_insert@PAV?$pair@_KPAVCANavQuadTreeNode@@@std@@V12@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAV?$pair@_KPAVCANavQuadTreeNode@@@0@V10@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z	00a7d610	00a7f060
-??$__adjust_heap@PAV?$pair@_K_N@std@@HV12@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAV?$pair@_K_N@0@HHV10@V?$CKeyPairCompareLess@_K_N@@@Z	00a7f0f0	00a80000
-??$__adjust_heap@PAV?$pair@_KPAVCANavQuadTreeNode@@@std@@HV12@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAV?$pair@_KPAVCANavQuadTreeNode@@@0@HHV10@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z	00a7f1a0	00a80080
 ??$_M_allocate_and_copy@PAVCNavigationPosition@@@?$vector@VCNavigationPosition@@V?$allocator@VCNavigationPosition@@@std@@@std@@IAEPAVCNavigationPosition@@IPAV2@0@Z	00a7e9d0	00a80980
 ??$__copy_backward@PAV?$pair@_K_N@std@@PAV12@H@std@@YIPAV?$pair@_K_N@0@PAV10@00ABVrandom_access_iterator_tag@0@PAH@Z	00a7d850	00a81c50
 ??$__copy_backward@PAV?$pair@_KPAVCANavQuadTreeNode@@@std@@PAV12@H@std@@YIPAV?$pair@_KPAVCANavQuadTreeNode@@@0@PAV10@00ABVrandom_access_iterator_tag@0@PAH@Z	00a7d8a0	00a81cc0
 ??1?$_List_base@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@XZ	005127a0	00a81e20
 ??4?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEAAV01@ABV01@@Z	00517720	00a81e20
-??$__make_heap@PAV?$pair@_K_N@std@@V?$CKeyPairCompareLess@_K_N@@V12@H@std@@YIXPAV?$pair@_K_N@0@0V?$CKeyPairCompareLess@_K_N@@0PAH@Z	00a80000	00a828c0
-??$sort_heap@PAV?$pair@_K_N@std@@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAV?$pair@_K_N@0@0V?$CKeyPairCompareLess@_K_N@@@Z	00a81d90	00a828c0
-??$__make_heap@PAV?$pair@_KPAVCANavQuadTreeNode@@@std@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@V12@H@std@@YIXPAV?$pair@_KPAVCANavQuadTreeNode@@@0@0V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@0PAH@Z	00a80080	00a829e0
-??$sort_heap@PAV?$pair@_KPAVCANavQuadTreeNode@@@std@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAV?$pair@_KPAVCANavQuadTreeNode@@@0@0V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z	00a81e80	00a829e0
 ?_M_insert_overflow@?$vector@U?$pair@_KPAVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@_KPAVCANavQuadTreeNode@@@std@@@2@@std@@IAEXPAU?$pair@_KPAVCANavQuadTreeNode@@@2@ABU32@ABU__false_type@2@I_N@Z	00a82480	00a837e0
 ??0?$vector@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@QAE@ABV01@@Z	00a80b80	00a85e40
 ?_M_insert_overflow@?$vector@VCNavigationLayer@CNavQuadTree@@V?$allocator@VCNavigationLayer@CNavQuadTree@@@std@@@std@@IAEXPAVCNavigationLayer@CNavQuadTree@@ABV34@ABU__false_type@2@I_N@Z	00a85b90	00a85e40
@@ -46334,3 +46326,9 @@ __real@40c90fdb	0128f608	00b4ac10
 ??$__uninitialized_fill_n@PAV?$CCountedPointer@VC3DBone2@@@@IV1@@std@@YIPAV?$CCountedPointer@VC3DBone2@@@@PAV1@IABV1@ABU__false_type@0@@Z	00a8d5c0	00a8d5c0
 ?_M_insert_overflow@?$vector@V?$CCountedPointer@VC3DBone2@@@@V?$allocator@V?$CCountedPointer@VC3DBone2@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DBone2@@@@ABV3@ABU__false_type@2@I_N@Z	00a8ddc0	00a8ddc0
 ?_M_insert_overflow@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@IAEXPAPAVCSuspendableProcessMicrothread@@ABQAV3@ABU__true_type@2@I_N@Z	00a44b40	00a44b40
+??$__push_heap@PAU?$pair@_K_N@std@@HU12@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAU?$pair@_K_N@0@HHU10@V?$CKeyPairCompareLess@_K_N@@@Z	00a7d6f0	00a7d6f0
+??$__push_heap@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@HU12@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@HHU10@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z	00a7d7a0	00a7d7a0
+??$__make_heap@PAU?$pair@_K_N@std@@V?$CKeyPairCompareLess@_K_N@@U12@H@std@@YIXPAU?$pair@_K_N@0@0V?$CKeyPairCompareLess@_K_N@@0PAH@Z	00a80000	00a80000
+??$__make_heap@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@U12@H@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@0V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@0PAH@Z	00a80080	00a80080
+??$sort_heap@PAU?$pair@_K_N@std@@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAU?$pair@_K_N@0@0V?$CKeyPairCompareLess@_K_N@@@Z	00a81d90	00a828c0
+??$sort_heap@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@0V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z	00a81e80	00a829e0
