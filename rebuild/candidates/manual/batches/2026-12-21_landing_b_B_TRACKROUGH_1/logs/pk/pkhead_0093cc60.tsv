@@ -1,0 +1,12 @@
+# leaf ?IsRunnable@CAIStateGroup_NonVillageGuardPatrol@@UAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0C2DBoxI@@QAE@JJJJ@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CThingFilter_HasTrackName@@QAE@ABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CThingCompare_Nearest@@QAE@ABVC3DVector@@@Z
+NEQ	NEQ	0093cdb0	a	strong	62	560	y	y	?GetPBestThingInRoughArea@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_HasTrackName@@ABVCThingCompare_Nearest@@PAPAVCThingTrackNode@@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??0CIntelligentPointerTrackNode@@QAE@ABQAVCThingTrackNode@@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??4CIntelligentPointerTrackNode@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointerTrackNode@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroupBase@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CThingFilter_HasTrackName@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCIntelligentPointerTrackNode@@UAEPAXI@Z

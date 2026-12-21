@@ -1,0 +1,2 @@
+??_7CIntelligentPointerTrackNode@@6B@	0125a894
+?GetPBestThingInRoughArea@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_HasTrackName@@ABVCThingCompare_Nearest@@PAPAVCThingTrackNode@@@Z	0093cdb0

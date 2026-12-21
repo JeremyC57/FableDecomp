@@ -1,0 +1,8 @@
+addr       parity           behav  name
+0093cc60   RELOCATION_MATCH PASS   IsRunnable
+0093cdb0   WARN RELOC_NAME: ??$?RVCThingTrackNode@@@CThingCompare_Nearest@@QBEPAVCThingTrackNode@@PAV1@0@Z -> 0093c9a0 labelled 'CThingCompare_Nearest::operator()<CThingTrackNode>'
+0093cdb0   RELOCATION_MATCH PASS   GetPBestThingInRoughArea
+
+WINS: 2
+  0093cc60 RELOCATION_MATCH CAIStateGroup_NonVillageGuardPatrol::?IsRunnable@CAIStateGroup_NonVillageGuardPatrol@@UAE_NXZ
+  0093cdb0 RELOCATION_MATCH CThingSearchTools::??$GetPBestThingInRoughArea@VCThingFilter_HasTrackName@@VCThingCompare_Nearest@@VCThingTrackNode@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_HasTrackName@@ABVCThingCompare_Nearest@@PAPAVCThingTrackNode@@@Z

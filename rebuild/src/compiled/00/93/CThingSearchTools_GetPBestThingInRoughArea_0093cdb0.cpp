@@ -39,9 +39,7 @@ class CTCMapwho;
 #include "engine/CThingSearchTools.h"
 #include "engine/CThingCompare_Nearest.h"
 #include "engine/CThingTrackNode.h"
-// Respelled in place (NF110) from the landed row's local `bool operator()(const CThing*) const` (no shared header defines this filter; class key V,
-//   operator() out of line at 0x006A7F30, Ego_r.pdb / FableWin.pdb ??RCThingFilter_HasTrackName@@QBE_NABVCThingTrackNode@@@Z):
-class CThingFilter_HasTrackName { public:
-    bool operator()(const CThingTrackNode& node) const;   // 0x006A7F30
-};
+// The filter is engine/CThingFilter_HasTrackName.h (B3: it replaced this row's local declaration; Ego_r.pdb layout, operator() out of line at
+//   0x006A7F30, Ego_r.pdb / FableWin.pdb ??RCThingFilter_HasTrackName@@QBE_NABVCThingTrackNode@@@Z).
+#include "engine/CThingFilter_HasTrackName.h"
 template bool CThingSearchTools::GetPBestThingInRoughArea<CThingFilter_HasTrackName,CThingCompare_Nearest,CThingTrackNode>(const C2DBoxI&,const CThingFilter_HasTrackName&,const CThingCompare_Nearest&,CThingTrackNode**) const;

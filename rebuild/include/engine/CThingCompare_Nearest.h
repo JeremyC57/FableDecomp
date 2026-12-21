@@ -14,6 +14,13 @@ public:
  template<class T> T* operator()(T* first,T* second)const{if(!first)return second;if(!second)return first;return (first->GetPos()-Pos).GetSquaredMagnitude()<(second->GetPos()-Pos).GetSquaredMagnitude()?first:second;}
 #endif
 };
+#if defined(FABLE_RETAIL_CTHINGCOMPARE_NEAREST_OUTOFLINE) && defined(FABLE_RETAIL_CTHINGCOMPARE_NEAREST_OUTOFLINE_BODY)
+// Opt-in (B3, row 0x0093CC60 CAIStateGroup_NonVillageGuardPatrol::IsRunnable): the operator() template defined after the class, NOT
+// inline. The TU sees the body (with it VC7.1 knows the comparator temporary is only read and loads Pos's three words before storing
+// them, 0x0093CD1A..; declared only it interleaves them) while /O2 (/Ob1) keeps it out of line, so the TU's GetPBestThingInRoughArea copy
+// calls the instance as retail does (0x0093C9A0) and the TU emits an identical pick-any copy of it. Same body as the in-class template.
+template<class T> T* CThingCompare_Nearest::operator()(T* first,T* second)const{if(!first)return second;if(!second)return first;return (first->GetPos()-Pos).GetSquaredMagnitude()<(second->GetPos()-Pos).GetSquaredMagnitude()?first:second;}
+#endif
 #if defined(FABLE_RETAIL_CTHINGCOMPARE_NEAREST_AICREATURE_SIZE_BODY) && !defined(FABLE_RETAIL_CTHINGCOMPARE_NEAREST_OUTOFLINE)
 // Opt-in (b1208 run 20, row 0x00914D80 CAIStateGroup_KidWanderNearKids::Update). Fidelity: scaffolding, not retail. That TU's
 // GetPBestThing<CFilter_Bind2<IsNot,IsChild>,CThingCompare_Nearest,CThingAICreature> COMDAT (0x00914B20) calls operator()<CThingAICreature>

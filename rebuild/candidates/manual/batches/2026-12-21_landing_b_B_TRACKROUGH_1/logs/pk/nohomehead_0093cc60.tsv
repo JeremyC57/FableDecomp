@@ -1,0 +1,10 @@
+??0C2DBoxI@@QAE@JJJJ@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0CIntelligentPointerTrackNode@@QAE@ABQAVCThingTrackNode@@@Z
+??0CThingCompare_Nearest@@QAE@ABVC3DVector@@@Z
+??0CThingFilter_HasTrackName@@QAE@ABVCCharString@@@Z
+??1CIntelligentPointerTrackNode@@UAE@XZ
+??1CThingFilter_HasTrackName@@QAE@XZ
+??4CIntelligentPointerTrackNode@@QAEAAU0@ABU0@@Z
+??_GCIntelligentPointerTrackNode@@UAEPAXI@Z
+?GetCreature@CAIStateGroupBase@@QBEPAVCThing@@XZ
