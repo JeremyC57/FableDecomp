@@ -1626,3 +1626,18 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   - Each generated name gets a descriptive_names.tsv line with basis `generated:link-only`.
   - The tracker counts it apart from proven and from hand descriptive names, as its own status, so the real-name work stays visible.
   - Later evidence replaces it like any other descriptive name.
+
+## 2026-12-21 owner decision: the symbol map outranks the old catalog labels
+- Owner, verbatim: "Yes, we want to use our symbol map since that is newer than the old catalog".
+- The symbol map is $S/codex_review/symbol_map/out_7eefa5473e (PDB-derived; never committed). Its generator is lane_tools/symbol_map/.
+- Where the symbol map and a catalog label (build_candidates.ps1 / manifest) disagree, the map wins.
+  - Catalog labels are propagated across byte-identical bodies and are often wrong (RP1); they are never evidence by themselves.
+- Names:
+  - A map name of tier P1-P3 is accepted as a source by itself (RP1 recipe R4: backtest 704 right / 28 wrong). This answers RP1's "needs a new ruling".
+  - If the exact spelling is also in a PDB name set, it is one-PDB proven as before. Otherwise it gets a descriptive_names.tsv line with basis `symbol-map:<tier>`.
+  - It goes before any generated name.
+- Limits:
+  - An address with a byte-identical twin body is never named from the map alone. The map cannot split twins (17 of R4's 28 misses); the element-run / caller-member rules decide those.
+  - Dinkumware-flavoured map names (`_List_val`, `_Buynode` and the like, from FableWin / Ego_d) are never used for retail's STLport code.
+  - CAND-tier map names (RP1 R6) are evidence for an agent to weigh, never applied by a tool.
+- Classes: a map name's class counts as class evidence for a generated stem, under the same twin limit.
