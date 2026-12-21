@@ -1,0 +1,7 @@
+old_symbol	target
+?GFSerialiseVectorBinaryOut_float@@YIXPAVCDataOutputStream@@PAX@Z	0046486f
+?GFSerialiseVectorBinaryOut_float@@YIXPAVCDataOutputStream@@PAX@Z	00465820
+?GFSerialiseVectorBinaryOut_C2DVector@@YIXPAUGFSerialiser@@PAX@Z	00468ee2
+?GFSerialiseVectorBinaryOut_float@@YIXPAVCDataOutputStream@@PAX@Z	00469728
+?GFSerialiseVectorBinaryOut_C2DVector@@YIXPAUGFSerialiser@@PAX@Z	00475dc7
+?GFSerialiseVectorBinaryOut_float@@YIXPAVCDataOutputStream@@PAX@Z	004e85dc
