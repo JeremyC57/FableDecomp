@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?reset@?$scoped_ptr@VCDisplayEngine@@@@QAEXPAVCDisplayEngine@@@Z	0041940c	00417418	respell_batch LF20_SCOPEDPTR_1: every binder of this spelling is respelt (00417418)
+delete	?reset@?$scoped_ptr@VCPlayerManager@@@@QAEXPAVCPlayerManager@@@Z	004193a0	0041732a	respell_batch LF20_SCOPEDPTR_1: every binder of this spelling is respelt (0041732a)
+add	?reset@?$scoped_ptr@VCPlayerManager@@@boost@@QAEXPAVCPlayerManager@@@Z	004193a0	0041732a	respell_batch LF20_SCOPEDPTR_1: the PDB spelling, bound by 0041732a
+add	?reset@?$scoped_ptr@VCDisplayEngine@@@boost@@QAEXPAVCDisplayEngine@@@Z	0041940c	00417418	respell_batch LF20_SCOPEDPTR_1: the PDB spelling, bound by 00417418
