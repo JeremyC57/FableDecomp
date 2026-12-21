@@ -12,7 +12,7 @@ bad=${bad:-0}
 for f in $(cd $KD/stage && find rebuild/src -name '*.cpp' 2>/dev/null); do
   new=$(grep -oE '^\s*(struct|class) [A-Za-z_][A-Za-z0-9_]*\s*(:[^{;]*)?\{' $KD/stage/$f | sed -E 's/^\s*(struct|class) ([A-Za-z0-9_]+).*/\2/' | sort -u)
   old=$(git show FETCH_HEAD:$f 2>/dev/null | grep -oE '^\s*(struct|class) [A-Za-z_][A-Za-z0-9_]*\s*(:[^{;]*)?\{' | sed -E 's/^\s*(struct|class) ([A-Za-z0-9_]+).*/\2/' | sort -u)
-  add=$(comm -23 <(echo "$new") <(echo "$old") | grep -v '^$'); [ -n "$add" ] && { echo "NEW LOCAL MODEL in $f: $(echo $add)"; NEWMODELS="$NEWMODELS $add"; for c in $add; do h=$(ls rebuild/include/engine/$c.h rebuild/include/engine/*_$c.h 2>/dev/null | head -1); [ -n "$h" ] && { echo "  ^ STOP: shared header $h exists for $c"; bad=1; }; done; }
+  add=$(comm -23 <(echo "$new") <(echo "$old") | grep -v '^$'); [ -n "$add" ] && { echo "NEW LOCAL MODEL in $f: $(echo $add)"; NEWMODELS="$NEWMODELS $add"; for c in $add; do h=$(ls rebuild/include/engine/$c.h rebuild/include/engine/*_$c.h 2>/dev/null | head -1); [ -n "$h" ] && { if [ -n "$SHIP_HDRMODEL_OK" ] && grep -qP "^[0-9a-fA-Fx]+\t$c\t" $KD/LOCAL_MODEL_CLEANUP.tsv 2>/dev/null; then echo "  ^ owner cleanup exception (LOCAL_MODEL_CLEANUP.tsv lists $c)"; else echo "  ^ STOP: shared header $h exists for $c"; bad=1; fi; }; done; }
 done
 # rule 3 home-change kits: every new-self definer must be an identical pick-any copy, and the README lists the homes
 if grep -iE "rule 3 pilot|pick-any home|address-of scaffolding|Option S thin|home change" $KD/README.md | grep -viqE "not rule 3|not a home change|no home change|not a rule 3|home changes?[.:]?\*{0,2} *none"; then

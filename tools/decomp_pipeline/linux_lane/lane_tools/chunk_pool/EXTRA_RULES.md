@@ -1717,3 +1717,19 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   - Run the full link probe once, after GEN_B03 lands and a FINAL_OK refresh, at a pinned sha. Until then the tracker is the proxy.
   - No new caller-respell tool: the existing respell_batch / brebind path gets one counted dry run.
   - Three agents: GEN (B03, then vendor and B-band stand-ins), STLport family ports (groups 1 and 2 together), and PDB-named self-side rows.
+
+## 2026-12-21 owner decisions after the FZ2 automation review (speed first)
+- Template-instance generator rows (FZ2 tinst.py) may carry their binder's row-local template or class model, marked for cleanup (owner: "Allow, mark for cleanup").
+  - This includes models of a class that has a shared header. That is an exception to the shared-header rule, so:
+    - every such row lists the class in its kit's LOCAL_MODEL_CLEANUP.tsv (address, class, header) and in its README;
+    - the line goes into rebuild/candidates/manual/naming/LOCAL_MODEL_CLEANUP.tsv at landing;
+    - ship.sh accepts the model only with SHIP_HDRMODEL_OK=1 and that file present.
+  - Bytes and link must still pass the full gate. The cleanup (porting the model onto the shared header) is later work, never skipped.
+- Self-only generated rename for collision rows (FZ2's 403; owner: "Allow, link-fix only"):
+  - A collision row whose self is a shared catalog label may take a generated <stem>_<addr> self while its callers keep their spelling. The caller spelling then has one target and the generated alias table maps it (group 4).
+  - The row note says "callers resolve through the alias table". The tracker may still count it open until the callers are respelt.
+  - Allowed only where the caller spelling has exactly one target after the rename (checked against the binder table). Never where evidence fixes the real name.
+- Weak hints (owner: "Yes to both"):
+  - An unproven hint (PDB object-order neighbour, an unproven callee name, a layout guess) no longer blocks a created name. The hint goes in the note.
+  - Where the fix direction is undecidable by rule (FZ1's "unify to self"), an agent takes the cheaper edit with a generated or best-guess descriptive name, and notes the other candidate.
+  - A proven name (two sources, or one PDB set) still always wins.
