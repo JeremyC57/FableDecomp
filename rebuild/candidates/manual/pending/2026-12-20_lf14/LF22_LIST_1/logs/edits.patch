@@ -1,0 +1,455 @@
+diff --git a/rebuild/src/compiled/00/57/global_ListNodeInsertBefore0057929a_0057929a.cpp b/rebuild/src/compiled/00/57/global_ListNodeInsertBefore0057929a_0057929a.cpp
+index 023a090dae..7597d978a3 100644
+--- a/rebuild/src/compiled/00/57/global_ListNodeInsertBefore0057929a_0057929a.cpp
++++ b/rebuild/src/compiled/00/57/global_ListNodeInsertBefore0057929a_0057929a.cpp
+@@ -1,5 +1,15 @@
+-#pragma optimize("s",on)
+-// Leaf: ?ListNode_InsertBefore_0057929a@@YGPAPAUInsertNode_0057929a@@PAPAU1@PAU1@K@Z
+-struct InsertNode_0057929a{InsertNode_0057929a* next;InsertNode_0057929a* prev;unsigned long value;};
+-InsertNode_0057929a* __stdcall AllocateInsertNode_0057929a(unsigned long value);
+-InsertNode_0057929a** __stdcall ListNode_InsertBefore_0057929a(InsertNode_0057929a** output,InsertNode_0057929a* before,unsigned long value){InsertNode_0057929a* inserted=AllocateInsertNode_0057929a(value);InsertNode_0057929a* previous=before->prev;inserted->next=before;inserted->prev=previous;previous->next=inserted;before->prev=inserted;*output=inserted;return output;}
+\ No newline at end of file
++// std::list<CSliderAnimator>::insert(iterator, CSliderAnimator const&) -- STLport 4.6 (stlport/fable_containers.h), explicit instantiation
++// Leaf: ?insert@?$list@VCSliderAnimator@@V?$allocator@VCSliderAnimator@@@std@@@std@@QAE?AU?$_List_iterator@VCSliderAnimator@@U?$_Nonconst_traits@VCSliderAnimator@@@std@@@2@U32@ABVCSliderAnimator@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0057929A, 37 bytes; RELOCATION_MATCH at HEAD of this kit.
++// Identity (LF22, LF22_LIST_1; best evidence, one source): the retail caller(s) 0x0057953E (std::list<CSliderAnimator>::push_front) bind this
++//   address under exactly this spelling (census); no PDB name set lists STL instances, so the instance types are the callers'
++//   (descriptive_names basis one-source:caller-binding (row-local model)).
++//   Support: binder model row-local (0x0057953E is the same list's push_front); CSliderAnimator is an Ego_r.pdb type (28 bytes, engine/CSliderAnimator.h), the slider animations of the UI list it belongs to.
++//   Was the stand-in spelling ?ListNode_InsertBefore_0057929a@@YGPAPAUInsertNode_0057929a@@PAPAU1@PAU1@K@Z.
++//   The body is the shared header's STLport member; the explicit instantiation emits it as its own COMDAT.
++#define FABLE_RETAIL_STLP_LIST
++#include "engine/CSliderAnimator.h"
++#include "stlport/fable_containers.h"
++#pragma optimize("s", on)
++
++template std::_List_iterator<CSliderAnimator, std::_Nonconst_traits<CSliderAnimator> > std::list<CSliderAnimator, std::allocator<CSliderAnimator> >::insert(std::_List_iterator<CSliderAnimator, std::_Nonconst_traits<CSliderAnimator> >, CSliderAnimator const&);
+diff --git a/rebuild/src/compiled/00/59/std_list_T_005932a3_dtor_005932a3.cpp b/rebuild/src/compiled/00/59/std_list_T_005932a3_dtor_005932a3.cpp
+index 9de65565b0..ddd7860ef3 100644
+--- a/rebuild/src/compiled/00/59/std_list_T_005932a3_dtor_005932a3.cpp
++++ b/rebuild/src/compiled/00/59/std_list_T_005932a3_dtor_005932a3.cpp
+@@ -1,19 +1,68 @@
+-// std::list<T_005932a3>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x00592CCD) then free the sentinel node
+-// Leaf: ??1list_T_005932a3@std@@
+-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/59/CActiveFile_OnReadFinished_005932a3.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x00592CCD) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder (size-optimised TU: pop ecx)
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x005932A3, 23 bytes.
++// std::_List_base<pair<NUISystem::CComponent*, NUISystem::CComponent*> >::~_List_base() -- STLport 4.6 (stlport/fable_containers.h), explicit instantiation
++// Leaf: ??1?$_List_base@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@V?$allocator@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005932A3, 71 bytes; RELOCATION_MATCH at HEAD of this kit.
++// Identity (LF22, LF22_LIST_1; best evidence, one source): the retail caller(s) 0x0058AF10 (CTCInventory::OpenPCOptionsMenu) bind this
++//   address under exactly this spelling (census); no PDB name set lists STL instances, so the instance types are the callers'
++//   (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ??1list_T_005932a3@std@@QAE@XZ.
++//   The body is the shared header's STLport member; the explicit instantiation emits it as its own COMDAT.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORY
++#define FABLE_RETAIL_CTCINVENTORY_OPTIONSMENU
++#define FABLE_RETAIL_CTCINGAMEMENU
++#define FABLE_RETAIL_CTCINGAMEMENU_OPENPC
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAKE_PAIR_ARRAYS
++#define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
++#define FABLE_RETAIL_CACTIONPARAMSLONG
++#define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27   // DEF53: the class's inline dtor (both PDBs: user-declared public virtual); this TU's ??_G copy expands it
++#define FABLE_RETAIL_CACTIONPARAMULONG
++#define FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR   // DEF53: the class's inline dtor (both PDBs: user-declared public virtual); this TU's ??_G copy expands it
++#define FABLE_RETAIL_CACTIONPARAMEBOOL
++#define FABLE_RETAIL_CACTIONPARAMEBOOL_INLINE_DTOR   // DEF51: the inline ~CActionParamEBOOL; this /Os TU's ??_GCActionParamEBOOL copy is retail's 0x0047CEF3 body
++#define FABLE_RETAIL_CREDEFINERLIST_SETACCEPTBUTTON
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_DISPLAYMODES
++#define FABLE_RETAIL_CDISPLAYMANAGER
++#define FABLE_RETAIL_CDISPLAYMANAGER_ANTIALIASING
++#define FABLE_RETAIL_CTEXTURE
++#define FABLE_RETAIL_CPIXELFORMAT
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
++#include "stlport/fable_containers.h"
++#include "engine/CDisplayManager.h"
++#include "engine/CUserProfileManager.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CTCInventory.h"
++#include "engine/CTCInGameMenu.h"
++#include "engine/CSystemManager.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/NGameText_CDataBank.h"
++#include "engine/NUISystem_CManager.h"
++#include "engine/NUISystem_CComponent.h"
++#include "engine/NUISystem_CViewport.h"
++#include "engine/NUISystem_CText.h"
++#include "engine/NUISystem_CSlider.h"
++#include "engine/NUISystem_CTextSlider.h"
++#include "engine/NUISystem_CRedefinerList.h"
++#include "engine/NUISystem_CUIState.h"
++#include "engine/NUISystem_CAction.h"
++#include "engine/NUISystem_CActionParamSLONG.h"
++#include "engine/NUISystem_CActionParamULONG.h"
++#include "engine/NUISystem_CActionParamEBOOL.h"
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_map.h"
+ #pragma optimize("s", on)
+-extern "C" void __cdecl free(void*);
+-namespace std {
+-struct list_T_005932a3 {
+-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x00592CCD (_List_base::clear, out of line)
+-    ~list_T_005932a3();
+-};
+-}
+-std::list_T_005932a3::~list_T_005932a3()
+-{
+-    clear();
+-    if (_M_node)
+-        free(_M_node);
+-}
++
++template std::_List_base<std::pair<NUISystem::CComponent*, NUISystem::CComponent*>, std::allocator<std::pair<NUISystem::CComponent*, NUISystem::CComponent*> > >::~_List_base<std::pair<NUISystem::CComponent*, NUISystem::CComponent*>, std::allocator<std::pair<NUISystem::CComponent*, NUISystem::CComponent*> > >(void);
+diff --git a/rebuild/src/compiled/00/59/std_list_T_00593b03_dtor_00593b03.cpp b/rebuild/src/compiled/00/59/std_list_T_00593b03_dtor_00593b03.cpp
+index 06430aeda0..ddb3ac5b78 100644
+--- a/rebuild/src/compiled/00/59/std_list_T_00593b03_dtor_00593b03.cpp
++++ b/rebuild/src/compiled/00/59/std_list_T_00593b03_dtor_00593b03.cpp
+@@ -1,19 +1,68 @@
+-// std::list<T_00593b03>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x00593764) then free the sentinel node
+-// Leaf: ??1list_T_00593b03@std@@
+-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/59/CActiveFile_OnReadFinished_00593b03.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x00593764) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder (size-optimised TU: pop ecx)
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00593B03, 23 bytes.
++// std::_List_base<pair<CCharString, CCharString> >::~_List_base() -- STLport 4.6 (stlport/fable_containers.h), explicit instantiation
++// Leaf: ??1?$_List_base@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00593B03, 23 bytes; RELOCATION_MATCH at HEAD of this kit.
++// Identity (LF22, LF22_LIST_1; best evidence, one source): the retail caller(s) 0x0058AF10 (CTCInventory::OpenPCOptionsMenu) bind this
++//   address under exactly this spelling (census); no PDB name set lists STL instances, so the instance types are the callers'
++//   (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ??1list_T_00593b03@std@@QAE@XZ.
++//   The body is the shared header's STLport member; the explicit instantiation emits it as its own COMDAT.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORY
++#define FABLE_RETAIL_CTCINVENTORY_OPTIONSMENU
++#define FABLE_RETAIL_CTCINGAMEMENU
++#define FABLE_RETAIL_CTCINGAMEMENU_OPENPC
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAKE_PAIR_ARRAYS
++#define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
++#define FABLE_RETAIL_CACTIONPARAMSLONG
++#define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27   // DEF53: the class's inline dtor (both PDBs: user-declared public virtual); this TU's ??_G copy expands it
++#define FABLE_RETAIL_CACTIONPARAMULONG
++#define FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR   // DEF53: the class's inline dtor (both PDBs: user-declared public virtual); this TU's ??_G copy expands it
++#define FABLE_RETAIL_CACTIONPARAMEBOOL
++#define FABLE_RETAIL_CACTIONPARAMEBOOL_INLINE_DTOR   // DEF51: the inline ~CActionParamEBOOL; this /Os TU's ??_GCActionParamEBOOL copy is retail's 0x0047CEF3 body
++#define FABLE_RETAIL_CREDEFINERLIST_SETACCEPTBUTTON
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_DISPLAYMODES
++#define FABLE_RETAIL_CDISPLAYMANAGER
++#define FABLE_RETAIL_CDISPLAYMANAGER_ANTIALIASING
++#define FABLE_RETAIL_CTEXTURE
++#define FABLE_RETAIL_CPIXELFORMAT
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
++#include "stlport/fable_containers.h"
++#include "engine/CDisplayManager.h"
++#include "engine/CUserProfileManager.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CTCInventory.h"
++#include "engine/CTCInGameMenu.h"
++#include "engine/CSystemManager.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/NGameText_CDataBank.h"
++#include "engine/NUISystem_CManager.h"
++#include "engine/NUISystem_CComponent.h"
++#include "engine/NUISystem_CViewport.h"
++#include "engine/NUISystem_CText.h"
++#include "engine/NUISystem_CSlider.h"
++#include "engine/NUISystem_CTextSlider.h"
++#include "engine/NUISystem_CRedefinerList.h"
++#include "engine/NUISystem_CUIState.h"
++#include "engine/NUISystem_CAction.h"
++#include "engine/NUISystem_CActionParamSLONG.h"
++#include "engine/NUISystem_CActionParamULONG.h"
++#include "engine/NUISystem_CActionParamEBOOL.h"
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_map.h"
+ #pragma optimize("s", on)
+-extern "C" void __cdecl free(void*);
+-namespace std {
+-struct list_T_00593b03 {
+-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x00593764 (_List_base::clear, out of line)
+-    ~list_T_00593b03();
+-};
+-}
+-std::list_T_00593b03::~list_T_00593b03()
+-{
+-    clear();
+-    if (_M_node)
+-        free(_M_node);
+-}
++
++template std::_List_base<std::pair<CCharString, CCharString>, std::allocator<std::pair<CCharString, CCharString> > >::~_List_base<std::pair<CCharString, CCharString>, std::allocator<std::pair<CCharString, CCharString> > >(void);
+diff --git a/rebuild/src/compiled/00/5d/std_list_T_005d864b_dtor_005d864b.cpp b/rebuild/src/compiled/00/5d/std_list_T_005d864b_dtor_005d864b.cpp
+index a763cacf6d..53d834c4ac 100644
+--- a/rebuild/src/compiled/00/5d/std_list_T_005d864b_dtor_005d864b.cpp
++++ b/rebuild/src/compiled/00/5d/std_list_T_005d864b_dtor_005d864b.cpp
+@@ -1,19 +1,16 @@
+-// std::list<T_005d864b>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x005D8517) then free the sentinel node
+-// Leaf: ??1list_T_005d864b@std@@
+-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/5d/CActiveFile_OnReadFinished_005d864b.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x005D8517) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder (size-optimised TU: pop ecx)
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x005D864B, 23 bytes.
++// std::_List_base<pair<CWideString, long> >::~_List_base() -- STLport 4.6 (stlport/fable_containers.h), explicit instantiation
++// Leaf: ??1?$_List_base@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005D864B, 43 bytes; RELOCATION_MATCH at HEAD of this kit.
++// Identity (LF22, LF22_LIST_1; best evidence, one source): the retail caller(s) 0x005CE0E6 (CTCInventoryStats::ConstructPersonalityList) bind this
++//   address under exactly this spelling (census); no PDB name set lists STL instances, so the instance types are the callers'
++//   (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ??1list_T_005d864b@std@@QAE@XZ.
++//   The body is the shared header's STLport member; the explicit instantiation emits it as its own COMDAT.
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_CWIDESTRING
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
+ #pragma optimize("s", on)
+-extern "C" void __cdecl free(void*);
+-namespace std {
+-struct list_T_005d864b {
+-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x005D8517 (_List_base::clear, out of line)
+-    ~list_T_005d864b();
+-};
+-}
+-std::list_T_005d864b::~list_T_005d864b()
+-{
+-    clear();
+-    if (_M_node)
+-        free(_M_node);
+-}
++
++template std::_List_base<std::pair<CWideString, long>, std::allocator<std::pair<CWideString, long> > >::~_List_base<std::pair<CWideString, long>, std::allocator<std::pair<CWideString, long> > >(void);
+diff --git a/rebuild/src/compiled/00/65/global_ListNodeInsertBefore0065fdcd_0065fdcd.cpp b/rebuild/src/compiled/00/65/global_ListNodeInsertBefore0065fdcd_0065fdcd.cpp
+index 0b61846421..d4c5610649 100644
+--- a/rebuild/src/compiled/00/65/global_ListNodeInsertBefore0065fdcd_0065fdcd.cpp
++++ b/rebuild/src/compiled/00/65/global_ListNodeInsertBefore0065fdcd_0065fdcd.cpp
+@@ -1,5 +1,24 @@
+-#pragma optimize("s",on)
+-// Leaf: ?ListNode_InsertBefore_0065fdcd@@YGPAPAUInsertNode_0065fdcd@@PAPAU1@PAU1@K@Z
+-struct InsertNode_0065fdcd{InsertNode_0065fdcd* next;InsertNode_0065fdcd* prev;unsigned long value;};
+-InsertNode_0065fdcd* __stdcall AllocateInsertNode_0065fdcd(unsigned long value);
+-InsertNode_0065fdcd** __stdcall ListNode_InsertBefore_0065fdcd(InsertNode_0065fdcd** output,InsertNode_0065fdcd* before,unsigned long value){InsertNode_0065fdcd* inserted=AllocateInsertNode_0065fdcd(value);InsertNode_0065fdcd* previous=before->prev;inserted->next=before;inserted->prev=previous;previous->next=inserted;before->prev=inserted;*output=inserted;return output;}
+\ No newline at end of file
++// std::list<CCountedPointer<CVillageTaskCarryCrate> >::insert(iterator, value_type const&) -- STLport 4.6 (stlport/fable_containers.h), explicit instantiation
++// Leaf: ?insert@?$list@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@2@U32@ABV?$CCountedPointer@VCVillageTaskCarryCrate@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065FDCD, 37 bytes; RELOCATION_MATCH at HEAD of this kit.
++// Identity (LF22, LF22_LIST_1; best evidence, one source): the retail caller(s) 0x006605A1 (std::list<CCountedPointer<CVillageTaskCarryCrate> >::push_back) bind this
++//   address under exactly this spelling (census); no PDB name set lists STL instances, so the instance types are the callers'
++//   (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ?ListNode_InsertBefore_0065fdcd@@YGPAPAUInsertNode_0065fdcd@@PAPAU1@PAU1@K@Z.
++//   The body is the shared header's STLport member; the explicit instantiation emits it as its own COMDAT.
++#define FABLE_RETAIL_CVILLAGETASKCARRYCRATE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_INSERT_OUTOFLINE
++#define FABLE_RETAIL_STLP_LIST_CREATE_NODE_NOINLINE
++#include "engine/CThing.h"
++#include "engine/CVillageTaskCarryCrate.h"
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++#pragma optimize("s", on)
++
++template std::_List_iterator<CCountedPointer<CVillageTaskCarryCrate>, std::_Nonconst_traits<CCountedPointer<CVillageTaskCarryCrate> > > std::list<CCountedPointer<CVillageTaskCarryCrate>, std::allocator<CCountedPointer<CVillageTaskCarryCrate> > >::insert(std::_List_iterator<CCountedPointer<CVillageTaskCarryCrate>, std::_Nonconst_traits<CCountedPointer<CVillageTaskCarryCrate> > >, CCountedPointer<CVillageTaskCarryCrate> const&);
+diff --git a/rebuild/src/compiled/00/66/global_ListPushFrontWrapper00660539_00660539.cpp b/rebuild/src/compiled/00/66/global_ListPushFrontWrapper00660539_00660539.cpp
+index 3b5303fe7b..e75e31d5c3 100644
+--- a/rebuild/src/compiled/00/66/global_ListPushFrontWrapper00660539_00660539.cpp
++++ b/rebuild/src/compiled/00/66/global_ListPushFrontWrapper00660539_00660539.cpp
+@@ -1,6 +1,38 @@
+-#include "fable_compiler.h"
+-#pragma optimize("s",on)
+-struct ListIterator_00660539{unsigned long node;FABLE_FORCEINLINE ListIterator_00660539(const ListIterator_00660539& other):node(other.node){}};class ListWrapper_00660539{public:ListIterator_00660539 first;void InsertBefore(unsigned long* valueAddress,ListIterator_00660539 firstNode,unsigned long valueCopy);void ListPushFrontWrapper_00660539(unsigned long value);};
+-#pragma optimize("y",off)
+-void ListWrapper_00660539::ListPushFrontWrapper_00660539(unsigned long value){InsertBefore(&value,first,value);}
+-#pragma optimize("y",on)
+\ No newline at end of file
++// std::list<CCountedPointer<CVillageTaskHorn> >::push_back(value_type const&) -- STLport 4.6 (stlport/fable_containers.h), explicit instantiation
++// Leaf: ?push_back@?$list@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCVillageTaskHorn@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00660539, 26 bytes; RELOCATION_MATCH at HEAD of this kit.
++// Identity (LF22, LF22_LIST_1; best evidence, one source): the retail caller(s) 0x0065BE6C (CTCVillage::UpdateHornTasks) bind this
++//   address under exactly this spelling (census); no PDB name set lists STL instances, so the instance types are the callers'
++//   (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ?ListPushFrontWrapper_00660539@ListWrapper_00660539@@QAEXK@Z.
++//   The body is the shared header's STLport member; the explicit instantiation emits it as its own COMDAT.
++#define FABLE_RETAIL_CGAMETIMEMANAGER_FULL
++#define FABLE_RETAIL_HORN_TASKS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR   // R4b: the (T*) constructor is its own row 0x0065E29D (retail calls it); no copy here
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCVILLAGE
++#define FABLE_RETAIL_CVILLAGETASKHORN
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_STLP_FIND_IF_INPUT
++#include "engine/CThing.h"
++#include "engine/CVillageDef.h"
++#include "engine/CTCVillage.h"
++#include "engine/CGameTimeManager.h"
++#include "engine/CWorld.h"
++#include "engine/CIsHornTaskWithThisHorn.h"
++#include "stlport/fable_algorithm.h"
++#pragma optimize("s", on)
++
++template void std::list<CCountedPointer<CVillageTaskHorn>, std::allocator<CCountedPointer<CVillageTaskHorn> > >::push_back(CCountedPointer<CVillageTaskHorn> const&);
+diff --git a/rebuild/src/compiled/00/66/global_ListPushFrontWrapper00660587_00660587.cpp b/rebuild/src/compiled/00/66/global_ListPushFrontWrapper00660587_00660587.cpp
+index b1668715e8..61398b4182 100644
+--- a/rebuild/src/compiled/00/66/global_ListPushFrontWrapper00660587_00660587.cpp
++++ b/rebuild/src/compiled/00/66/global_ListPushFrontWrapper00660587_00660587.cpp
+@@ -1,6 +1,111 @@
+-#include "fable_compiler.h"
+-#pragma optimize("s",on)
+-struct ListIterator_00660587{unsigned long node;FABLE_FORCEINLINE ListIterator_00660587(const ListIterator_00660587& other):node(other.node){}};class ListWrapper_00660587{public:ListIterator_00660587 first;void InsertBefore(unsigned long* valueAddress,ListIterator_00660587 firstNode,unsigned long valueCopy);void ListPushFrontWrapper_00660587(unsigned long value);};
+-#pragma optimize("y",off)
+-void ListWrapper_00660587::ListPushFrontWrapper_00660587(unsigned long value){InsertBefore(&value,first,value);}
+-#pragma optimize("y",on)
+\ No newline at end of file
++// std::list<CCountedPointer<CVillageTaskSecuritySweep> >::push_back(value_type const&) -- STLport 4.6 (stlport/fable_containers.h), explicit instantiation
++// Leaf: ?push_back@?$list@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00660587, 26 bytes; RELOCATION_MATCH at HEAD of this kit.
++// Identity (LF22, LF22_LIST_1; best evidence, one source): the retail caller(s) 0x00659800 (CTCVillage::CalculateSecuritySweepTasks) bind this
++//   address under exactly this spelling (census); no PDB name set lists STL instances, so the instance types are the callers'
++//   (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ?ListPushFrontWrapper_00660587@ListWrapper_00660587@@QAEXK@Z.
++//   The body is the shared header's STLport member; the explicit instantiation emits it as its own COMDAT.
++#define FABLE_RETAIL_STLP_FIND_IF_GUARD_BODY_PASS23
++#define FABLE_RETAIL_C3DVECTOR_NORMALISE_SQUARE_HELPER
++#define FABLE_RETAIL_CTHING_GETTC_DONOR_NAMES_PASS23
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_MAGNITUDE2D
++#define FABLE_RETAIL_C3DVECTOR_MAGNITUDE2D_ORIGINAL_SUM_PASS23
++#define FABLE_RETAIL_C3DVECTOR_SQUARED2D_ONE_EXPRESSION_PASS23
++#define FABLE_RETAIL_STLP_BINARY_COMPOSE
++#define FABLE_RETAIL_STLP_FIND_IF_INPUT
++#define FABLE_RETAIL_STLP_COUNT_IF_CALLED_FASTCALL_PASS23
++#define FABLE_RETAIL_STLP_FIND_IF_CALLED_PASS23
++#define FABLE_RETAIL_SECURITY_SWEEP_LIFETIMES_PASS23
++#define FABLE_RETAIL_KID_EVADE_LIFETIMES_PASS23
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ORIGINAL_SETPTR_PASS22
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
++#define FABLE_RETAIL_SCOPED_PTR_RESET
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CBASICSTRING_EQ_OUTOFLINE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_GETSTRING
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR   // R4b: the (T*) constructor is its own row 0x0065E2E0 (retail calls it); no copy here
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_VILLAGE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR
++#define FABLE_RETAIL_CVECTORMAP_FORCEINLINE_FIND
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_PROPERTY
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CTHINGBUILDING
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CTCTHINGOWNER
++#define FABLE_RETAIL_CTCVILLAGE
++#define FABLE_RETAIL_CTCVILLAGE_MEMBERS
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CWORLD_TYPED_MEMBERS
++#define FABLE_RETAIL_CWORLD_DEFINITION_REFERENCE_PASS23
++#define FABLE_RETAIL_CWORLD_GAMETIME
++#define FABLE_RETAIL_CTCBASE_GETWORLD
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTTHING_BODY
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTTHING_BODY_NULLTEST   // NF115: the same-TU GetPBestThing<HasTC,Nearest,CThingAICreature> COMDAT = the 0x0065F744 owner body
++#define FABLE_RETAIL_CTHINGFILTER_HASTC_OUTOFLINE                // NF115: retail 0x0065F744 calls ??RCThingFilter_HasTC@@QBE_NABVCThing@@@Z 0x006A80A0
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
++#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
++#define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
++#define FABLE_RETAIL_CTCCREATURENAVIGATION
++#define FABLE_RETAIL_CTCCREATURENAVIGATION_NAVIGABLE
++#define FABLE_RETAIL_C3DVECTOR_NORMALISE
++#define FABLE_RETAIL_CPLAYERMANAGER
++#define FABLE_RETAIL_PLAYER
++#define FABLE_RETAIL_CGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_SMART_POINTER_ACCESSORS
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_GETWORLD
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CVILLAGETASKPATROL_CTOR
++#define FABLE_RETAIL_CVILLAGETASKPICKCROPS_CTOR
++#define FABLE_RETAIL_CVILLAGETASKSECURITYSWEEP
++#include "fable_string.h"
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
++#include "engine/CCountedPointer.h"
++#include "engine/CTCBase.h"
++#include "engine/CThing.h"
++#include "engine/CDefClassBase.h"
++#include "engine/CSubDefClassBase.h"
++#include "engine/CDefString.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CThingBuilding.h"
++#include "engine/CThingMarker.h"
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CTCThingOwner.h"
++#include "engine/CTCVillageMember.h"
++#include "engine/CTCVillage.h"
++#include "engine/CWorld.h"
++#include "engine/CThingPlayerCreature.h"
++#include "engine/CPlayerManager.h"
++#include "engine/CPlayer.h"
++#include "engine/CThingSearchTools.h"
++#include "engine/CThingFilter_HasTC.h"
++#include "engine/CTCCreatureNavigation.h"
++#include "engine/CVillageTaskSecuritySweep.h"
++#include "engine/CMainGameComponent.h"
++#include <math.h>
++#include "engine/CThingCompare_Nearest.h"
++#include "engine/HasGuardProperty.h"
++#include "stlport/fable_count_if.h"
++#include "stlport/fable_algorithm.h"
++#pragma optimize("s", on)
++
++template void std::list<CCountedPointer<CVillageTaskSecuritySweep>, std::allocator<CCountedPointer<CVillageTaskSecuritySweep> > >::push_back(CCountedPointer<CVillageTaskSecuritySweep> const&);
