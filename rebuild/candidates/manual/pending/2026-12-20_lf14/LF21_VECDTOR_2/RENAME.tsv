@@ -1,0 +1,4 @@
+old	new	address	note
+??$__destroy_aux@PAVCScriptRecord16@@@std@@YIXPAVCScriptRecord16@@0ABU__false_type@0@@Z	??$__destroy_aux@PAVCScriptGameResourceObjectScriptedThingBase@@@std@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@0ABU__false_type@0@@Z	00cd2725	the self (respell_batch)
+?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	??1?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAE@XZ	00cd319b	the self (respell_batch)
+?Consume_00cd2725@@YIXPAX0PAD@Z	??$__destroy_aux@PAVCScriptGameResourceObjectScriptedThingBase@@@std@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@0ABU__false_type@0@@Z	00cd319b	the call / reference to 0x00CD2725 (respell_batch)

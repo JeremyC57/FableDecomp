@@ -1,0 +1,4 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/cb/global_RunCutsceneMacro_00cbfb7d.cpp	c19cc561f5a9837c34836406f23cc347b302e7b1	3267	stage/rebuild/src/compiled/00/cb/global_RunCutsceneMacro_00cbfb7d.cpp	replace	66b235768744bb2fcdfc3b62e6670a96ca8c980a
+rebuild/src/compiled/00/cd/STL_destroyaux_00cd2725.cpp	132c4646e43b5fd2a4242e9ec27babbf01cefdac	20	stage/rebuild/src/compiled/00/cd/STL_destroyaux_00cd2725.cpp	replace	ae5f72fe6ddf6484eab61ee4b71bd6fd6dbe3dc3
+rebuild/src/compiled/00/cd/CActiveFile_OnReadFinished_00cd319b.cpp	b1bb5842fdcfac09374e2fd5d363b879d87495c9	23	stage/rebuild/src/compiled/00/cd/CActiveFile_OnReadFinished_00cd319b.cpp	replace	dd76f3f0efa7b59cf773e7796f53f43229303989
