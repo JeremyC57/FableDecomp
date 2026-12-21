@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00a14ac0   MATCH            PASS   __find
+
+WINS: 1
+  00a14ac0 MATCH _global::??$__find@PAPAVCAsyncLoadingProcessCallback@@PAV1@@std@@YIPAPAVCAsyncLoadingProcessCallback@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z

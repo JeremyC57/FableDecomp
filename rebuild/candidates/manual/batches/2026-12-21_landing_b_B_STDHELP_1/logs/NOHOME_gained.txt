@@ -1,0 +1,6 @@
+00aa8fc0	??4?$CCountedPointer@VCChunkedFileChunk@@@@QAEAAV0@ABV0@@Z	listed: unbooked, unreached
+00aa8fc0	?ReleaseData@?$CCountedPointer@VCChunkedFileChunk@@@@QAEXXZ	listed: unbooked, unreached
+00aa8fc0	?ShareData@?$CCountedPointer@VCChunkedFileChunk@@@@QAEXPAVCChunkedFileChunk@@PAVCCPPointerInfo@@@Z	listed: unbooked, unreached
+00ab2a80	??4?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@QAEAAV0@ABV0@@Z	listed: unbooked, unreached
+00ab2a80	?ReleaseData@?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@QAEXXZ	listed: unbooked, unreached
+00ab2a80	?ShareData@?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@QAEXPAVC3DAnimFileSequenceChunk@@PAVCCPPointerInfo@@@Z	listed: unbooked, unreached

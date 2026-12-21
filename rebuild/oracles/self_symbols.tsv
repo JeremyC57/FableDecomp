@@ -18362,7 +18362,7 @@ address	symbol	status	leaf_given
 00a13ce0	?ToString@C2DVector@@QBE?AVCCharString@@XZ	RELOCATION_MATCH	ToString
 00a13da0	?ToString@C3DVector@@QBE?AVCCharString@@XZ	RELOCATION_MATCH	ToString
 00a14540	?Normalise@C2DVector@@QAEAAV1@XZ	RELOCATION_MATCH	Normalise
-00a14ac0	?Find_00a14ac0@@YIPAJPAJ0ABJUCIteratorTag@@@Z	MATCH	Find_00a14ac0
+00a14ac0	??$__find@PAPAVCAsyncLoadingProcessCallback@@PAV1@@std@@YIPAPAVCAsyncLoadingProcessCallback@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z	MATCH	??$__find@PAPAVCAsyncLoadingProcessCallback@@PAV1@@std@@YIPAPAVCAsyncLoadingProcessCallback@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z
 00a14b40	??_GCAsyncLoadingMemoryPool@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
 00a14e40	?UpdateNavigationMapArea@CNavigatorManager@@QAEXJABVC2DBoxF@@@Z	MATCH	?UpdateNavigationMapArea@CNavigatorManager@@QAEXJABVC2DBoxF@@@Z
 00a14e80	?IsNavigationMapLoaded@CNavigatorManager_Retail@@QAE_NJ@Z	MATCH	IsNavigationMapLoaded
@@ -19772,7 +19772,7 @@ address	symbol	status	leaf_given
 00aa8e40	??$__uninitialized_copy@PAV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@00ABU__false_type@0@@Z	MATCH	??$__uninitialized_copy@PAV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@00ABU__false_type@0@@Z
 00aa8f00	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	MATCH	pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>
 00aa8f40	?Move_CountedPointer_00aa8f40@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	RELOCATION_MATCH	Move_CountedPointer_00aa8f40
-00aa8fc0	?Move_CountedPointer_00aa8fc0@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	RELOCATION_MATCH	Move_CountedPointer_00aa8fc0
+00aa8fc0	??$__copy@PBV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCChunkedFileChunk@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	RELOCATION_MATCH	??$__copy@PBV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCChunkedFileChunk@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
 00aa9190	??_GCChunkedFile@@UAEPAXI@Z	RELOCATION_MATCH	??_GCChunkedFile@@UAEPAXI@Z
 00aa94e0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCChunkedFileChunk@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@
 00aa9600	??_GCChunkedFileSuperChunk@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -19881,7 +19881,7 @@ address	symbol	status	leaf_given
 00ab1120	??$__uninitialized_copy@PBV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PBV1@0PAV1@ABU__false_type@0@@Z	MATCH	??$__uninitialized_copy@PBV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PBV1@0PAV1@ABU__false_type@0@@Z
 00ab1160	?Copy_SElement52_00ab1160@@YIPAUSElement52@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	MATCH	Copy_SElement52_00ab1160
 00ab1660	??0C3DAnimationBuilder@@QAE@XZ	RELOCATION_MATCH	??0C3DAnimationBuilder
-00ab2a80	?Move_CountedPointer_00ab2a80@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	RELOCATION_MATCH	Move_CountedPointer_00ab2a80
+00ab2a80	??$__copy@PBV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	RELOCATION_MATCH	??$__copy@PBV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
 00ab2c20	??$__destroy_aux@PAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@@std@@YIXPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@0ABU__false_type@0@@Z	RELOCATION_MATCH	??$__destroy_aux@PAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@@std@@YIXPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@0ABU__false_type@0@@Z
 00ab3300	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@V?$allocator@V?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@V?$allocator@
 00ab33e0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@V?$allocator@V?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@V?$allocator@

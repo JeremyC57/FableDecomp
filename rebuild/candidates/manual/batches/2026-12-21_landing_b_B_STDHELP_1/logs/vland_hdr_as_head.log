@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00aa8fc0   RELOCATION_MATCH PASS   __copy
+00ab2a80   RELOCATION_MATCH PASS   __copy
+
+WINS: 2
+  00aa8fc0 RELOCATION_MATCH _global::??$__copy@PBV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCChunkedFileChunk@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+  00ab2a80 RELOCATION_MATCH _global::??$__copy@PBV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z

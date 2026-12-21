@@ -1,0 +1,4 @@
+SAME	0x00A14AC0 new self (pickany) v 0x00A14930 (pickany): ??$__find@PAPAVCAsyncLoadingProcessCallback@@PAV1@@std@@YIPAPAVCAsyncLoadingProcessCallback@@PAPAV1@0ABQAV1@AB [comdat_cmp IDENTICAL]
+SAME	0x00AA8FC0 new self (pickany) v 0x00AA9330 (pickany): ??$__copy@PBV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCChunkedFileChunk@@@@ [comdat_cmp IDENTICAL]
+SAME	0x00AB2A80 new self (pickany) v 0x00AB2160 (pickany): ??$__copy@PBV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VC3DAnimFileSeq [comdat_cmp IDENTICAL]
+SAME	0x00AB2A80 new self (pickany) v 0x00AB30A0 (pickany): ??$__copy@PBV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VC3DAnimFileSeq [comdat_cmp IDENTICAL]

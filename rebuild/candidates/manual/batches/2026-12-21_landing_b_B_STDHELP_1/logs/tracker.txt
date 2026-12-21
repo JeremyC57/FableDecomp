@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	00a14ac0	split_unknown	->	agree_descriptive	1	??$__find@PAPAVCAsyncLoadingProcessCallback@@PAV1@@std@@YIPAPAVCAsyncLoadingProcessCallback@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z
+MOVE	00aa8fc0	split_unknown	->	agree_descriptive	1	??$__copy@PBV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCChunkedFileChunk@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	00ab2a80	split_unknown	->	agree_descriptive	1	??$__copy@PBV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
