@@ -1749,7 +1749,10 @@ Check before building: raw-scan the image for about 10 of the game rows in pool 
   - Allowed only where, after the change, that leftover spelling has exactly one target and is nobody's self, and is in no PDB name set.
   - X must not be an invented name. The README lists each leftover caller (address, spelling), the row note says "other callers resolve through the alias table", and the tracker keeps the row open.
 - By hand, after the automatic part:
-  - the 10 rows whose X is itself an invented class name: 0081a650, 0086f090, 009922f0, 00a95a10, 00bbd7b0, 00c10730, 00c10760, 00c10770, 00c22790, 00c2abd0. They need a real name first. Q2 (invented namespaces and classes) is still unanswered, so no tool lands them;
+  - the 10 rows whose X is itself an invented class name: 0081a650, 0086f090, 009922f0, 00a95a10, 00bbd7b0, 00c10730, 00c10760, 00c10770, 00c22790, 00c2abd0. They need a real name first. No tool lands them;
+    research result (GEN5, reviewed): 0081a650, 00a95a10, 00bbd7b0 and 0086f090 have proven element types (Ego_r layouts plus PDB-named callers). 009922f0 takes `CASoundManager::CRegisteredBank`
+    as a one-source descriptive name (Anniversary 360 publics; the TLC record layout agrees). The five 00c1/00c2 rows are libpk vendor code, so the 2026-11-04 vendor ruling covers them, not Q2:
+    a class name that is already landed on the same table (or in the landed caller), listed in descriptive_names.tsv;
   - the leftover callers of the 82 rows, respelt to the row's name, and any row a gate stops.
 
 ## 2026-12-21 rule: class-table slots are name evidence
