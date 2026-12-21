@@ -18865,8 +18865,8 @@ address	symbol	status	leaf_given
 00a44620	??1CSuspendableProcessMicrothread@@MAE@XZ	RELOCATION_MATCH	??1CSuspendableProcessMicrothread
 00a44740	??0CSuspendableProcessMicrothread@@QAE@_NJJ@Z	RELOCATION_MATCH	??0CSuspendableProcessMicrothread
 00a44a20	??_GCASuspendableProcess@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00a44a70	?M@C00a44a70@@QAEJXZ	MATCH	DoSizeof
-00a44c20	?PushBack_dword_00a44c20@CRetailVector_dword@@QAEXABJ@Z	RELOCATION_MATCH	PushBack_dword_00a44c20
+00a44a70	?back@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@QAEAAPAVCSuspendableProcessMicrothread@@XZ	MATCH	?back@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@QAEAAPAVCSuspendableProcessMicrothread@@XZ
+00a44c20	?push_back@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@QAEXABQAVCSuspendableProcessMicrothread@@@Z	RELOCATION_MATCH	?push_back@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@QAEXABQAVCSuspendableProcessMicrothread@@@Z
 00a44cd0	?GetBoneScaling@C3DSkeletalMorphTarget@@QBEXAAVC3DVector@@K@Z	MATCH	GetBoneScaling
 00a44d80	??0C3DSkeletalMorphParameter@@QAE@ABV0@@Z	RELOCATION_MATCH	??0C3DSkeletalMorphParameter
 00a44df0	??0C3DSkeletalBoneMorph@@QAE@ABVCCharString@@ABVC3DVector@@@Z	RELOCATION_MATCH	??0C3DSkeletalBoneMorph@@
@@ -31744,3 +31744,6 @@ address	symbol	status	leaf_given
 009b3c00	??$__make_heap@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@U12@H@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@0PAH@Z	RELOCATION_MATCH	??$__make_heap@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@U12@H@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@0PAH@Z
 00919040	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingMarker@@@@@@YI_NABV?$CIntelligentPointer@VCThingMarker@@@@@Z	RELOCATION_MATCH	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingMarker@@@@@@YI_NABV?$CIntelligentPointer@VCThingMarker@@@@@Z
 00a8d580	??$__uninitialized_copy@PAV?$CCountedPointer@VC3DBone2@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DBone2@@@@PAV1@00ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_copy@PAV?$CCountedPointer@VC3DBone2@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DBone2@@@@PAV1@00ABU__false_type@0@@Z
+00a44930	?empty@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@QBE_NXZ	RELOCATION_MATCH	?empty@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@QBE_NXZ
+00a44a80	?pop_back@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@QAEXXZ	RELOCATION_MATCH	?pop_back@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@QAEXXZ
+00a44b40	?_M_insert_overflow@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@IAEXPAPAVCSuspendableProcessMicrothread@@ABQAV3@ABU__true_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@IAEXPAPAVCSuspendableProcessMicrothread@@ABQAV3@ABU__true_type@2@I_N@Z

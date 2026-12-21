@@ -1,0 +1,5 @@
+?_M_insert_overflow@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@IAEXPAPAVCSuspendableProcessMicrothread@@ABQAV3@ABU__true_type@2@I_N@Z
+?back@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@QAEAAPAVCSuspendableProcessMicrothread@@XZ
+?empty@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@QBE_NXZ
+?pop_back@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@QAEXXZ
+?push_back@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@QAEXABQAVCSuspendableProcessMicrothread@@@Z

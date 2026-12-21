@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	00a44930	split_fixable	->	agree_pdb	1	?empty@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@QBE_NXZ
+MOVE	00a44a70	split_fixable	->	agree_pdb	1	?back@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@QAEAAPAVCSuspendableProcessMicrothread@@XZ
+MOVE	00a44a80	split_fixable	->	agree_pdb	1	?pop_back@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@QAEXXZ
+MOVE	00a44b40	split_unknown	->	agree_descriptive	1	?_M_insert_overflow@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@IAEXPAPAVCSuspendableProcessMicrothread@@ABQAV3@ABU__true_type@2@I_N@Z
+MOVE	00a44c20	split_fixable	->	agree_pdb	1	?push_back@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@QAEXABQAVCSuspendableProcessMicrothread@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

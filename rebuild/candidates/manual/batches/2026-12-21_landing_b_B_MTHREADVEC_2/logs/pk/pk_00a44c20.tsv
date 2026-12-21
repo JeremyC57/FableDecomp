@@ -1,0 +1,17 @@
+# leaf ?push_back@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@QAEXABQAVCSuspendableProcessMicrothread@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@IAEXPAPAVCSuspendableProcessMicrothread@@00@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAVCSuspendableProcessMicrothread@@@std@@QAEXPAPAVCSuspendableProcessMicrothread@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?allocate@?$__malloc_alloc@$0A@@std@@SAPAXI@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$_Construct@PAVCSuspendableProcessMicrothread@@PAV1@@std@@YAXPAPAVCSuspendableProcessMicrothread@@ABQAV1@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$fill_n@PAPAVCSuspendableProcessMicrothread@@IPAV1@@std@@YAPAPAVCSuspendableProcessMicrothread@@PAPAV1@IABQAV1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPAVCSuspendableProcessMicrothread@@@std@@YAXPAPAVCSuspendableProcessMicrothread@@0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@PAVCSuspendableProcessMicrothread@@@std@@QAEPAPAVCSuspendableProcessMicrothread@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPAVCSuspendableProcessMicrothread@@PAV1@@std@@YAXPAPAVCSuspendableProcessMicrothread@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPAVCSuspendableProcessMicrothread@@@std@@YAXPAPAVCSuspendableProcessMicrothread@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@IAEXXZ
+EQ	EQ	00a44b40	a,b,c	pickany	216	216	y	y	?_M_insert_overflow@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@IAEXPAPAVCSuspendableProcessMicrothread@@ABQAV3@ABU__true_type@2@I_N@Z

@@ -1,0 +1,14 @@
+addr       parity           behav  name
+00a44930   MATCH            PASS   empty
+00a44a70   WARN STANDIN_LEAF ?back@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@QAEAAPAVCSuspendableProcessMicrothread@@XZ (catalog CVertexBufferWin32::DoSizeof; names another function)
+00a44a70   MATCH            PASS   DoSizeof
+00a44a80   MATCH            PASS   pop_back
+00a44b40   RELOCATION_MATCH PASS   _M_insert_overflow
+00a44c20   RELOCATION_MATCH PASS   push_back
+
+WINS: 5
+  00a44930 MATCH std::vector::?empty@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@QBE_NXZ
+  00a44a70 MATCH DoSizeof::?back@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@QAEAAPAVCSuspendableProcessMicrothread@@XZ
+  00a44a80 MATCH std::vector::?pop_back@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@QAEXXZ
+  00a44b40 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@IAEXPAPAVCSuspendableProcessMicrothread@@ABQAV3@ABU__true_type@2@I_N@Z
+  00a44c20 RELOCATION_MATCH _global::?push_back@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@QAEXABQAVCSuspendableProcessMicrothread@@@Z

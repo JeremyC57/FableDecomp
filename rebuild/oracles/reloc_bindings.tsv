@@ -43280,7 +43280,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?InsertGrow_00916d50@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	00916d50	00916ef0
 ?InsertGrow_009ef900@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	009ef900	009ebd90
 ?InsertGrow_00a03780@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	00a03780	00a038c0
-?InsertGrow_00a44b40@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	00a44b40	00a44c20
 ?InsertGrow_00bf5db0@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	00bf5db0	00bf5ea0
 ?InsertGrow_00bf5ee0@CRetailVector_SRecord28@@QAEXPAUSRecord28@@ABU2@ABUSScalarTag@@K_N@Z	00bf5ee0	00bf5fe0
 ?Insert_0046730f@CRetailVector_elem12@@QAEXPAUSElement12@@KABU2@@Z	0046730f	0046728d
@@ -46334,3 +46333,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ??$__uninitialized_copy@PAV?$CCountedPointer@VC3DBone2@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DBone2@@@@PAV1@00ABU__false_type@0@@Z	00a8d580	00a8d580
 ??$__uninitialized_fill_n@PAV?$CCountedPointer@VC3DBone2@@@@IV1@@std@@YIPAV?$CCountedPointer@VC3DBone2@@@@PAV1@IABV1@ABU__false_type@0@@Z	00a8d5c0	00a8d5c0
 ?_M_insert_overflow@?$vector@V?$CCountedPointer@VC3DBone2@@@@V?$allocator@V?$CCountedPointer@VC3DBone2@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DBone2@@@@ABV3@ABU__false_type@2@I_N@Z	00a8ddc0	00a8ddc0
+?_M_insert_overflow@?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@IAEXPAPAVCSuspendableProcessMicrothread@@ABQAV3@ABU__true_type@2@I_N@Z	00a44b40	00a44b40
