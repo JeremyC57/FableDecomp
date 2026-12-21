@@ -1,0 +1,5 @@
+old	new	address	note
+?reset@?$scoped_ptr@VCPlayerManager@@@@QAEXPAVCPlayerManager@@@Z	?reset@?$scoped_ptr@VCPlayerManager@@@boost@@QAEXPAVCPlayerManager@@@Z	0041732a	the call / reference to 0x004193A0 (respell_batch)
+?reset@?$scoped_ptr@VCDisplayEngine@@@@QAEXPAVCDisplayEngine@@@Z	?reset@?$scoped_ptr@VCDisplayEngine@@@boost@@QAEXPAVCDisplayEngine@@@Z	00417418	the call / reference to 0x0041940C (respell_batch)
+?SetData@T@@QAEXPAUObj@@@Z	?reset@?$scoped_ptr@VCPlayerManager@@@boost@@QAEXPAVCPlayerManager@@@Z	004193a0	the self (respell_batch)
+?SetData@T@@QAEXPAUObj@@@Z	?reset@?$scoped_ptr@VCDisplayEngine@@@boost@@QAEXPAVCDisplayEngine@@@Z	0041940c	the self (respell_batch)

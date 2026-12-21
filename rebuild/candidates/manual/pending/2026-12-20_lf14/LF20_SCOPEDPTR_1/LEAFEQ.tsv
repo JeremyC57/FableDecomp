@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+00417418	?InitDisplayEngine@CMainGameComponent@@IAEXXZ	?InitDisplayEngine@CMainGameComponent@@IAEXXZ	?reset@?$scoped_ptr@VCDisplayEngine@@@@QAEXPAVCDisplayEngine@@@Z	?reset@?$scoped_ptr@VCDisplayEngine@@@boost@@QAEXPAVCDisplayEngine@@@Z
+004193a0	?SetData@T@@QAEXPAUObj@@@Z	?reset@?$scoped_ptr@VCPlayerManager@@@boost@@QAEXPAVCPlayerManager@@@Z
+0041940c	?SetData@T@@QAEXPAUObj@@@Z	?reset@?$scoped_ptr@VCDisplayEngine@@@boost@@QAEXPAVCDisplayEngine@@@Z

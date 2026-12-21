@@ -1,0 +1,5 @@
+address	leaf
+0041732a	?InitPlayerManager@CMainGameComponent@@IAEXXZ
+00417418	?InitDisplayEngine@CMainGameComponent@@IAEXXZ
+004193a0	?reset@?$scoped_ptr@VCPlayerManager@@@boost@@QAEXPAVCPlayerManager@@@Z
+0041940c	?reset@?$scoped_ptr@VCDisplayEngine@@@boost@@QAEXPAVCDisplayEngine@@@Z
