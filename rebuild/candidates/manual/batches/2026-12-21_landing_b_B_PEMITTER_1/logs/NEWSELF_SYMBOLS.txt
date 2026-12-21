@@ -1,0 +1,2 @@
+?GetNoDecals@CParticleEmitter@NParticleEngine@@QBEJXZ
+?GetNoParticles@CParticleEmitter@NParticleEngine@@QBEJXZ

@@ -1,0 +1,5 @@
+# leaf ?GetNoParticles@CParticleEmitter@NParticleEngine@@QBEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?IsEnabled@CParticleSystem@NParticleEngine@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@@std@@@std@@QBEPBV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@@std@@@std@@QBEPBV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@QBEPAVCParticleSystem@NParticleEngine@@XZ

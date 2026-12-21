@@ -18,6 +18,12 @@ public:
  virtual void UpdateAddParticle(CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&,C3DVector,C3DVector,float);
 #endif
  virtual void Update(CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&,bool&);
+#ifdef FABLE_RETAIL_CPSCUPDATENORMAL_GETCOUNTS
+ // B2 opt-in (B_PEMITTER_1, rows 0x00B0C830 / 0x00B0C8A0): Ego_r.pdb + FableWin.pdb ?GetParticleCount@CPSCUpdateNormal@NParticleEngine@@UAEJXZ /
+ // ?GetDecalCount@CPSCUpdateNormal@NParticleEngine@@UAEJXZ, overrides of the CPSCBase virtuals (same slots: no vtable or layout change).
+ virtual long GetParticleCount();                                     // 0x00B0C830
+ virtual long GetDecalCount();                                        // 0x00B0C8A0
+#endif
 #ifdef FABLE_RETAIL_CPSCUPDATENORMAL_DATABASE_SERIALISE
  // Retail opt-in (Codex pass 24): Ego_r and FableWin give the override in vtable slot 17, 0x00B0D360.
  virtual void DatabaseSerialise(CPersistContext&, const CEmitterDatabaseSerialiseInfo&);

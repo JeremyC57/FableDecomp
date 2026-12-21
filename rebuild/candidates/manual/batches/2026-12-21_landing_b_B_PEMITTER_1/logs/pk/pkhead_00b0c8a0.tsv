@@ -1,0 +1,11 @@
+# leaf ?GetDecalCount@CPSCUpdateNormal@NParticleEngine@@UAEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?IsDead@CParticleEmitter@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?IsInitialised@CParticleEmitter@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Citerator@?$CRetailList@V?$CIntelligentPointer@VCParticleEmitter@@@@@@QBEPAV?$CIntelligentPointer@VCParticleEmitter@@@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??Eiterator@?$CRetailList@V?$CIntelligentPointer@VCParticleEmitter@@@@@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9iterator@?$CRetailList@V?$CIntelligentPointer@VCParticleEmitter@@@@@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@?$CRetailList@V?$CIntelligentPointer@VCParticleEmitter@@@@@@QAE@PAU?$SListNode@V?$CIntelligentPointer@VCParticleEmitter@@@@@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@?$CIntelligentPointer@VCParticleEmitter@@@@QBEPAVCParticleEmitter@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$CRetailList@V?$CIntelligentPointer@VCParticleEmitter@@@@@@QBE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$CRetailList@V?$CIntelligentPointer@VCParticleEmitter@@@@@@QBE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCParticleEmitter@@@@QBEPAVCParticleEmitter@@XZ

@@ -7281,8 +7281,6 @@ __imp__accept@12	01440524	008f8ea0
 ?SetMaximumMemory@CResourceList@@QAEXK@Z	009fc520	009c85a0
 ?__copy@@YIPAVCDataBankGroupEntry@NGameText@@PBV12@0PAV12@ABUrandom_access_iterator_tag@@PAH@Z	009ca6c0	009c8660
 ?__copy@@YIPAVCDataBankTextEntry@NGameText@@PBV12@0PAV12@ABUrandom_access_iterator_tag@@PAH@Z	009ca660	009c8660
-?GetNoParticles@CParticleEmitter@@QAEJXZ	00aedca0	00b0c830
-?GetNoDecals@CParticleEmitter@@QAEJXZ	00aedcd0	00b0c8a0
 ?AddChild@CComponent@NUISystem@@UAEXAAUCComponentPointer@2@@Z	00533b50	0053d150
 ?AddChildDynamically@CChangingStateComponent@NUISystem@@UAEXAAUCComponentPointer@2@@Z	0052cab0	0053d170
 ?Initialise@CClickable@NUISystem@@UAEXXZ	0055ac90	0053d190

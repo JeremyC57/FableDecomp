@@ -1,0 +1,2 @@
+?GetNoDecals@CParticleEmitter@@QAEJXZ	00aedcd0
+?GetNoParticles@CParticleEmitter@@QAEJXZ	00aedca0

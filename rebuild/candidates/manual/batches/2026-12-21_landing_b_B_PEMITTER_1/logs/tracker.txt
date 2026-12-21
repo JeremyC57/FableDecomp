@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00aedca0	split_fixable	->	agree_pdb	1	?GetNoParticles@CParticleEmitter@NParticleEngine@@QBEJXZ
+MOVE	00aedcd0	split_fixable	->	agree_pdb	1	?GetNoDecals@CParticleEmitter@NParticleEngine@@QBEJXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

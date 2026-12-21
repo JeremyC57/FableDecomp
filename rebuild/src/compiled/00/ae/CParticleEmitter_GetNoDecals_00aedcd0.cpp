@@ -1,72 +1,47 @@
-// CParticleEmitter::GetNoDecals() -- sums CParticleSystem::GetNoActiveDecals() over every enabled particle system
-// Leaf: ?GetNoDecals@CParticleEmitter@@QAEJXZ
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AEDCD0, length 48 bytes (`ret`).
-// Callees: CParticleSystem::GetNoActiveDecals() @ 0x00AF3F70 (returns NoActiveDecals (+0x4c) plus the components' virtual counts).
-// Identity: the manifest names both this body and its twin "CParticleEmitter::GetNoDecals"; the
-// callee returns the PDB member NoActiveDecals, so this one is GetNoDecals. The twin is 0x00AEDCA0 GetNoParticles; the
-// callers (0x00AEEBC3/0x00AEEBCE, 0x00B0C879/0x00B0C8E9) call both.
-// Layout: ParticleSystems (retail 12-byte vector of 8-byte CCountedPointer<CParticleSystem>) at
-// +0x08 -- engine/CParticleEmitter.h keeps it opaque and 16 bytes wide (PDB), so the emitter is
-// modelled locally; CParticleSystem is the shared engine/CParticleSystem.h (bool bit-fields at +0x50, Enabled bit 1).
-// Shape: the total lives in ebp (zeroed after both vector words are loaded), top-tested walk with
-// `last` re-read each pass, `add ebp,eax` after each call.
-
-// B2b (kit B_PSYSNOACTIVE_2, replaces B1's B_PSYSNOACTIVE_1): the callee is the shared header's member as the PDB spells it,
-//   NParticleEngine::CParticleSystem::GetNoActiveDecals() const (?GetNoActiveDecals@CParticleSystem@NParticleEngine@@QBEJXZ, Ego_r.pdb + FableWin.pdb,
-//   opt-in FABLE_RETAIL_CPARTICLESYSTEM_GETNOACTIVE); the call bound ?GetNoActiveDecals@CParticleSystem@@QAEJXZ, which no row defines
-//   (unresolved). The Enabled test is the header's inline IsEnabled() (+0x50 bit 1). The leaf is unchanged.
-#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CMATRIX3X4
-#define FABLE_RETAIL_CMATRIX3X4_TRANSFORMVECTOR
-#define FABLE_RETAIL_C3DVECTOR
-#define FABLE_RETAIL_CPARTICLEEMITTER
-#define FABLE_RETAIL_DEF_CLASS_BASE
+// CParticleEmitter::GetNoDecals() const -- sums CParticleSystem::GetNoActiveDecals() over every enabled particle system
+// Leaf: ?GetNoDecals@CParticleEmitter@NParticleEngine@@QBEJXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00AEDCD0, 48 bytes (`ret`). RELOCATION_MATCH.
+// Name: Ego_r.pdb 0x00AB3970 + FableWin.pdb 0x02F0E020 ?GetNoDecals@CParticleEmitter@NParticleEngine@@QBEJXZ (the spelling the landed
+//   caller CParticleEmitter::StartFrame 0x00AEEBA0 binds). Callee 0x00AF3F70.
+// Port (account B link-first, B_PEMITTER_1, after B_PSYSNOACTIVE_2): the row-local CParticleEmitter / CCountedPointer / vector models are
+//   replaced by engine/CParticleEmitter.h (Ego_r layout, ParticleSystems vector<CCountedPointer<CParticleSystem> > +0x08; opt-ins as
+//   StartFrame 0x00AEEBA0) + engine/CParticleSystem.h (IsEnabled, GetNoActiveDecals under FABLE_RETAIL_CPARTICLESYSTEM_GETNOACTIVE).
 #define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CARRAY
-#define FABLE_RETAIL_STLP_VECTOR
-#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CPARTICLEEMITTER
+#define FABLE_RETAIL_CENGINEPRIMITIVEPREPAREINFO
+#define FABLE_RETAIL_CPARTICLEEMITTER_STARTFRAME_PASS23
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CPARTICLE_SPRITE
+#define FABLE_RETAIL_C3DVECTOR_ACCURATE_MAGNITUDE
+#define FABLE_RETAIL_CRIGHTHANDEDSET
+#define FABLE_RETAIL_C3DVECTOR_ORIGINAL_GROUPED_CROSS_PASS22
+#define FABLE_RETAIL_CRIGHTHANDEDSET_INTERPOLATE
+#define FABLE_RETAIL_C3DORIENTATIONINTERPOLATOR_GETINTERPOLATED
+#define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR
+#define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR_BASE
+#define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR_PASS22_GETINTERPOLATED
+#define FABLE_RETAIL_CMATRIX3X4
+#define FABLE_RETAIL_CMATRIX3X4_PLAIN_INLINE_PASS23
+#define FABLE_RETAIL_CMATRIX3X4_PARTICLE_ADD_SET
+#define FABLE_RETAIL_CMATRIX3X4_INVERSE_NO_TRANSLATE_PASS23
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER
-#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_INNER
-#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
-#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_DTOR
-#define FABLE_RETAIL_CIENGINE
-#define FABLE_RETAIL_CDECAL
-#define FABLE_RETAIL_CDECAL_CLEAR
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CVECTORMAP_INSERT
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
 #define FABLE_RETAIL_CPARTICLESYSTEM
-#define FABLE_RETAIL_CPARTICLESYSTEM_UPDATE
 #define FABLE_RETAIL_CPARTICLESYSTEM_GETNOACTIVE
+#include "engine/CParticleEmitter.h"
 #include "engine/CParticleSystem.h"
-
-using NParticleEngine::CParticleSystem;
-
-struct CParticleSystemPtr {                                               // CCountedPointer<CParticleSystem> (8 bytes)
-    CParticleSystem* m_pObject;
-    void*            m_pCount;
-};
-
-struct CParticleSystemPtrVector {                                         // retail vector<CCountedPointer<CParticleSystem> > (12 bytes)
-    CParticleSystemPtr* m_first;
-    CParticleSystemPtr* m_last;
-    CParticleSystemPtr* m_end;
-};
-
-struct CParticleEmitter {
-    virtual void v00();
-    unsigned char            _base4[4];                                   // +0x04
-    CParticleSystemPtrVector ParticleSystems;                             // +0x08
-    long GetNoDecals();
-};
-
-long CParticleEmitter::GetNoDecals()
+namespace NParticleEngine {
+long CParticleEmitter::GetNoDecals() const
 {
     long total = 0;
-    for (CParticleSystemPtr* it = ParticleSystems.m_first; it != ParticleSystems.m_last; ++it) {
-        CParticleSystem* system = it->m_pObject;
-        if (system->IsEnabled())
-            total += system->GetNoActiveDecals();
+    for (std::vector<CCountedPointer<CParticleSystem> >::const_iterator it = ParticleSystems.begin(); it != ParticleSystems.end(); ++it) {
+        if ((*it)->IsEnabled())
+            total += (*it)->GetNoActiveDecals();
     }
     return total;
+}
 }

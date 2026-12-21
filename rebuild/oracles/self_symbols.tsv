@@ -20358,8 +20358,8 @@ address	symbol	status	leaf_given
 00aed290	?GetParticleStats@CParticleEmitter@@QAEXPAUCParticleStats@@@Z	RELOCATION_MATCH	GetParticleStats
 00aed2f0	?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NMPBVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	IsVisible
 00aedaf0	?WriteBinary@CParticleEmitter@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z	RELOCATION_MATCH	WriteBinary
-00aedca0	?GetNoParticles@CParticleEmitter@@QAEJXZ	RELOCATION_MATCH	GetNoParticles
-00aedcd0	?GetNoDecals@CParticleEmitter@@QAEJXZ	RELOCATION_MATCH	GetNoDecals
+00aedca0	?GetNoParticles@CParticleEmitter@NParticleEngine@@QBEJXZ	RELOCATION_MATCH	?GetNoParticles@CParticleEmitter@NParticleEngine@@QBEJXZ
+00aedcd0	?GetNoDecals@CParticleEmitter@NParticleEngine@@QBEJXZ	RELOCATION_MATCH	?GetNoDecals@CParticleEmitter@NParticleEngine@@QBEJXZ
 00aeddc0	?SetPosition@CParticleEmitter@NParticleEngine@@QAEXABVC3DPositionInterpolator@@@Z	MATCH	?SetPosition@CParticleEmitter@NParticleEngine@@QAEXABVC3DPositionInterpolator@@@Z
 00aee180	?GetPParticleSystemFromName@CParticleEmitter@@QAEPAUCParticleSystem@@ABVCCharString@@@Z	RELOCATION_MATCH	GetPParticleSystemFromName
 00aee1e0	?GetPParticleSystemFromName@CParticleEmitter@@QBEPBUCParticleSystem@@ABVCCharString@@@Z	RELOCATION_MATCH	GetPParticleSystemFromName

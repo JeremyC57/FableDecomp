@@ -1,0 +1,5 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 85 landed candidate objects
+orphan check: symbol cache 85 hits, 0 compiled ($S/orphan_cache)
+  ?GetNoDecals@CParticleEmitter@NParticleEngine@@QBEJXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetNoParticles@CParticleEmitter@NParticleEngine@@QBEJXZ: 2 landed objects define or reference it, 2 not cleared

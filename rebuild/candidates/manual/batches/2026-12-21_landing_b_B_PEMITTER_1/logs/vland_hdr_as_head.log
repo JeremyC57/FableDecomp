@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00aedca0   WARN RELOC_NAME: ?GetNoActiveParticles@CParticleSystem@NParticleEngine@@QBEJXZ -> 00af3f30 labelled 'NParticleEngine::CParticleSystem::GetNoActiveDecals'
+00aedca0   RELOCATION_MATCH PASS   GetNoParticles
+00aedcd0   RELOCATION_MATCH PASS   GetNoDecals
+00b0c830   RELOCATION_MATCH PASS   GetParticleCount
+00b0c8a0   RELOCATION_MATCH PASS   GetDecalCount
+
+WINS: 4
+  00aedca0 RELOCATION_MATCH CParticleEmitter::?GetNoParticles@CParticleEmitter@NParticleEngine@@QBEJXZ
+  00aedcd0 RELOCATION_MATCH CParticleEmitter::?GetNoDecals@CParticleEmitter@NParticleEngine@@QBEJXZ
+  00b0c830 RELOCATION_MATCH NParticleEngine::CPSCUpdateNormal::?GetParticleCount@CPSCUpdateNormal@NParticleEngine@@UAEJXZ
+  00b0c8a0 RELOCATION_MATCH NParticleEngine::CPSCUpdateNormal::?GetDecalCount@CPSCUpdateNormal@NParticleEngine@@UAEJXZ
