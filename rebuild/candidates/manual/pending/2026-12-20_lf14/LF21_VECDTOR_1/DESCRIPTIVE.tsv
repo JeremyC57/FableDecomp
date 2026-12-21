@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+add	00450ace	??$__destroy_aux@PAVCAbilityTrackDef@@@std@@YIXPAVCAbilityTrackDef@@0ABU__false_type@0@@Z	one-source:caller-binding	STLport 4.6 __destroy_aux instance (no PDB set: Ego_r / FableWin are Dinkumware); the landed vector<CAbilityTrackDef>::erase 0x0047A452 binds it here and the FableWin-named ~vector<CAbilityTrackDef> 0x00453406 calls it; stride 0x50 = sizeof(CAbilityTrackDef); byte twins 0x00450A3C / 0x00450AEA are other element types by their callers (LF21_VECDTOR_1)
