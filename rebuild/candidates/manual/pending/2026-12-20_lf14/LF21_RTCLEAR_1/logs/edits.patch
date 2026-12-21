@@ -1,0 +1,271 @@
+diff --git a/rebuild/src/compiled/00/69/CTCCarryable_OnKill_00696b30.cpp b/rebuild/src/compiled/00/69/CTCCarryable_OnKill_00696b30.cpp
+index 3b3f49ae67..f58157423c 100644
+--- a/rebuild/src/compiled/00/69/CTCCarryable_OnKill_00696b30.cpp
++++ b/rebuild/src/compiled/00/69/CTCCarryable_OnKill_00696b30.cpp
+@@ -1,37 +1,16 @@
+-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
+-// Leaf: OnKill
+-// __fastcall, void, modeled as __fastcall(this in ecx).
+-//
+-// Retail idiom:
+-//   esi = this
+-//   if (this->m4 != 0) {
+-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
+-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
+-//       this->m0->f4 = 0;
+-//       this->m0->fc = this->m0;
+-//       this->m4 = 0;
+-//   }
++// std::_Rb_tree<...>::clear() of the map<EActionRegisteredType, CCountedPointer<CCreatureActionBase> > tree -- STLport 4.6 _tree.h clear(): when the tree holds nodes, _M_erase 0x00696970 on
++//   the root, then the header's left / parent / right reset and the count zeroed
++// Leaf: ?clear@?$_Rb_tree@W4EActionRegisteredType@@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@U?$_Select1st@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@3@U?$less@W4EActionRegisteredType@@@3@V?$allocator@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@3@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00696B30, 51-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
++// Identity (LF21, CX1_RTREECLEAR_1 / B_RTREECLEAR_2 form): the tree type is the proven callee's: 0x00696970 is STLport _M_erase of map<EActionRegisteredType, CCountedPointer<CCreatureActionBase> >,
++//   the creature action factory registry map (sandwich: the tree members 0x00696900 / 0x006969D0 / 0x00696AF0 around it are landed agree_std). Exe call xrefs of that _M_erase show one 51-byte clear body only (this row), so this is the tree's own clear (a lone
++//   clear body over a proven callee needs no pair order). No PDB name set holds STLport tree instance names: best-evidence name
++//   (descriptive_names.tsv line, basis one-source:callee-tree).
++// Was the stand-in free function CTCCarryable_OnKill over a local model (group-1 collision).
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++#include "engine/CCountedPointer.h"
++#include "engine/EActionRegisteredType.h"
++class CCreatureActionBase;
+ 
+-struct CTCCarryableNode {
+-    void*        f0;   /* +0x0 */
+-    unsigned int f4;   /* +0x4 */
+-    void*        f8;   /* +0x8 */
+-    void*        fc;   /* +0xc */
+-};
+-
+-class CTCCarryable { public:
+-    CTCCarryableNode* m0;   /* +0x0 */
+-    unsigned int      ParentThing;   /* +0x4 */
+-    void Detach_00696970(unsigned int a);   /* masked __fastcall callee */
+-};
+-
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->ParentThing != 0) {
+-        self->Detach_00696970(self->m0->f4);
+-        self->m0->f8 = self->m0;
+-        self->m0->f4 = 0;
+-        self->m0->fc = self->m0;
+-        self->ParentThing = 0;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<EActionRegisteredType, std::pair<EActionRegisteredType const, CCountedPointer<CCreatureActionBase> >, std::_Select1st<std::pair<EActionRegisteredType const, CCountedPointer<CCreatureActionBase> > >, std::less<EActionRegisteredType>, std::allocator<std::pair<EActionRegisteredType const, CCountedPointer<CCreatureActionBase> > > >::clear();
+diff --git a/rebuild/src/compiled/00/69/CTCCarryable_OnKill_0069d8c0.cpp b/rebuild/src/compiled/00/69/CTCCarryable_OnKill_0069d8c0.cpp
+index 35d5dfcadb..82036ba03c 100644
+--- a/rebuild/src/compiled/00/69/CTCCarryable_OnKill_0069d8c0.cpp
++++ b/rebuild/src/compiled/00/69/CTCCarryable_OnKill_0069d8c0.cpp
+@@ -1,37 +1,16 @@
+-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
+-// Leaf: OnKill
+-// __fastcall, void, modeled as __fastcall(this in ecx).
+-//
+-// Retail idiom:
+-//   esi = this
+-//   if (this->m4 != 0) {
+-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
+-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
+-//       this->m0->f4 = 0;
+-//       this->m0->fc = this->m0;
+-//       this->m4 = 0;
+-//   }
++// std::_Rb_tree<...>::clear() of the map<NCameraModes::EMode, CCountedPointer<NCameraModes::CBaseInit> > tree -- STLport 4.6 _tree.h clear(): when the tree holds nodes, _M_erase 0x0069D3D0 on
++//   the root, then the header's left / parent / right reset and the count zeroed
++// Leaf: ?clear@?$_Rb_tree@W4EMode@NCameraModes@@U?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@std@@U?$_Select1st@U?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@std@@@4@U?$less@W4EMode@NCameraModes@@@4@V?$allocator@U?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@std@@@4@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0069D8C0, 51-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
++// Identity (LF21, CX1_RTREECLEAR_1 / B_RTREECLEAR_2 form): the tree type is the proven callee's: 0x0069D3D0 is STLport _M_erase of map<NCameraModes::EMode, CCountedPointer<NCameraModes::CBaseInit> >,
++//   CGameCameraManager::RegisteredModes (Ego_r.pdb; sandwich: the tree members 0x0069D520 / 0x0069D900 are landed agree_std). Exe call xrefs of that _M_erase show one 51-byte clear body only (this row), so this is the tree's own clear (a lone
++//   clear body over a proven callee needs no pair order). No PDB name set holds STLport tree instance names: best-evidence name
++//   (descriptive_names.tsv line, basis one-source:callee-tree).
++// Was the stand-in free function CTCCarryable_OnKill over a local model (group-1 collision).
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++#include "engine/CCountedPointer.h"
++#include "engine/NCameraModes_CBaseInit.h"
++#include "engine/NCameraModes_CBase.h"
+ 
+-struct CTCCarryableNode {
+-    void*        f0;   /* +0x0 */
+-    unsigned int f4;   /* +0x4 */
+-    void*        f8;   /* +0x8 */
+-    void*        fc;   /* +0xc */
+-};
+-
+-class CTCCarryable { public:
+-    CTCCarryableNode* m0;   /* +0x0 */
+-    unsigned int      ParentThing;   /* +0x4 */
+-    void Detach_0069d3d0(unsigned int a);   /* masked __fastcall callee */
+-};
+-
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->ParentThing != 0) {
+-        self->Detach_0069d3d0(self->m0->f4);
+-        self->m0->f8 = self->m0;
+-        self->m0->f4 = 0;
+-        self->m0->fc = self->m0;
+-        self->ParentThing = 0;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<NCameraModes::EMode, std::pair<NCameraModes::EMode const, CCountedPointer<NCameraModes::CBaseInit> >, std::_Select1st<std::pair<NCameraModes::EMode const, CCountedPointer<NCameraModes::CBaseInit> > >, std::less<NCameraModes::EMode>, std::allocator<std::pair<NCameraModes::EMode const, CCountedPointer<NCameraModes::CBaseInit> > > >::clear();
+diff --git a/rebuild/src/compiled/00/79/CTCCarryable_OnKill_00797b20.cpp b/rebuild/src/compiled/00/79/CTCCarryable_OnKill_00797b20.cpp
+index 42d4f5122d..6f207b6cc4 100644
+--- a/rebuild/src/compiled/00/79/CTCCarryable_OnKill_00797b20.cpp
++++ b/rebuild/src/compiled/00/79/CTCCarryable_OnKill_00797b20.cpp
+@@ -1,37 +1,35 @@
+-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
+-// Leaf: OnKill
+-// __fastcall, void, modeled as __fastcall(this in ecx).
+-//
+-// Retail idiom:
+-//   esi = this
+-//   if (this->m4 != 0) {
+-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
+-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
+-//       this->m0->f4 = 0;
+-//       this->m0->fc = this->m0;
+-//       this->m4 = 0;
+-//   }
++// std::_Rb_tree<...>::clear() of the map<CThingCreatureBase*, CTCUnholyPower::PerCreatureInfo> tree -- STLport 4.6 _tree.h clear(): when the tree holds nodes, _M_erase 0x00797840 on
++//   the root, then the header's left / parent / right reset and the count zeroed
++// Leaf: ?clear@?$_Rb_tree@PAVCThingCreatureBase@@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@U?$_Select1st@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@3@U?$less@PAVCThingCreatureBase@@@3@V?$allocator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@3@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00797B20, 51-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
++// Identity (LF21, CX1_RTREECLEAR_1 / B_RTREECLEAR_2 form): the tree type is the proven callee's: 0x00797840 is STLport _M_erase of map<CThingCreatureBase*, CTCUnholyPower::PerCreatureInfo>,
++//   the CTCUnholyPower per-creature map (Ego_r.pdb; sandwich: map::map 0x00797A60 agree_std and 0x00797E30 agree_pdb). Exe call xrefs of that _M_erase show one 51-byte clear body only (this row), so this is the tree's own clear (a lone
++//   clear body over a proven callee needs no pair order). No PDB name set holds STLport tree instance names: best-evidence name
++//   (descriptive_names.tsv line, basis one-source:callee-tree).
++// Form note: FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY (the NF178b opt-in) leaves _M_erase declared only, so the TU calls the owner row 0x00797840
++//   instead of emitting a pick-any copy (without it the copy differs: the PerCreatureInfo destructor is declared out of line here).
++// Was the stand-in free function CTCCarryable_OnKill over a local model (group-1 collision).
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_MOREACCESS
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CTHING_ADDANDCOPYTC
++#define FABLE_RETAIL_CTHING_GETTC_ORIGINAL_CHAIN
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCSOUNDPLAYER
++#define FABLE_RETAIL_CTCUNHOLYPOWER_CANCELFORCUTSCENE
++#include "stlport/fable_map.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CTCUnholyPower.h"
+ 
+-struct CTCCarryableNode {
+-    void*        f0;   /* +0x0 */
+-    unsigned int f4;   /* +0x4 */
+-    void*        f8;   /* +0x8 */
+-    void*        fc;   /* +0xc */
+-};
+-
+-class CTCCarryable { public:
+-    CTCCarryableNode* m0;   /* +0x0 */
+-    unsigned int      ParentThing;   /* +0x4 */
+-    void Detach_00797840(unsigned int a);   /* masked __fastcall callee */
+-};
+-
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->ParentThing != 0) {
+-        self->Detach_00797840(self->m0->f4);
+-        self->m0->f8 = self->m0;
+-        self->m0->f4 = 0;
+-        self->m0->fc = self->m0;
+-        self->ParentThing = 0;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<CThingCreatureBase*, std::pair<CThingCreatureBase* const, CTCUnholyPower::PerCreatureInfo>, std::_Select1st<std::pair<CThingCreatureBase* const, CTCUnholyPower::PerCreatureInfo> >, std::less<CThingCreatureBase*>, std::allocator<std::pair<CThingCreatureBase* const, CTCUnholyPower::PerCreatureInfo> > >::clear();
+diff --git a/rebuild/src/compiled/00/88/CTCCarryable_OnKill_00883db0.cpp b/rebuild/src/compiled/00/88/CTCCarryable_OnKill_00883db0.cpp
+index 2bd82eb0e4..7aadb3e69a 100644
+--- a/rebuild/src/compiled/00/88/CTCCarryable_OnKill_00883db0.cpp
++++ b/rebuild/src/compiled/00/88/CTCCarryable_OnKill_00883db0.cpp
+@@ -1,37 +1,37 @@
+-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
+-// Leaf: OnKill
+-// __fastcall, void, modeled as __fastcall(this in ecx).
+-//
+-// Retail idiom:
+-//   esi = this
+-//   if (this->m4 != 0) {
+-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
+-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
+-//       this->m0->f4 = 0;
+-//       this->m0->fc = this->m0;
+-//       this->m4 = 0;
+-//   }
++// std::_Rb_tree<...>::clear() of the map<CThing*, NScreenEffect::CScreenEffectPriorityStack::CScreenFilterEntry::CThingGraphicByPassFlagState> tree -- STLport 4.6 _tree.h clear(): when the tree holds nodes, _M_erase 0x008834F0 on
++//   the root, then the header's left / parent / right reset and the count zeroed
++// Leaf: ?clear@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@U?$_Select1st@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@3@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00883DB0, 51-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
++// Identity (LF21, CX1_RTREECLEAR_1 / B_RTREECLEAR_2 form): the tree type is the proven callee's: 0x008834F0 is STLport _M_erase of map<CThing*, NScreenEffect::CScreenEffectPriorityStack::CScreenFilterEntry::CThingGraphicByPassFlagState>,
++//   CScreenFilterEntry::reset (Ego_r.pdb struct_layouts; the GEN3 sandwich named the neighbouring set<CStackEntry*> tree, but the call target decides: this body calls the CThing map's _M_erase). Exe call xrefs of that _M_erase show one 51-byte clear body only (this row), so this is the tree's own clear (a lone
++//   clear body over a proven callee needs no pair order). No PDB name set holds STLport tree instance names: best-evidence name
++//   (descriptive_names.tsv line, basis one-source:callee-tree).
++// Was the stand-in free function CTCCarryable_OnKill over a local model (group-1 collision).
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_MOVEMENT
++#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_BYPASSCOLORFILTER
++#define FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_FULL
++#define FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_SCREENFILTERENTRY
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#include "fable_string.h"
++#include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "engine/CThing.h"
++#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
++#include "engine/NScreenEffect_CScreenEffectPriorityStack.h"
+ 
+-struct CTCCarryableNode {
+-    void*        f0;   /* +0x0 */
+-    unsigned int f4;   /* +0x4 */
+-    void*        f8;   /* +0x8 */
+-    void*        fc;   /* +0xc */
+-};
++typedef NScreenEffect::CScreenEffectPriorityStack::CScreenFilterEntry::CThingGraphicByPassFlagState BypassState;
++typedef std::pair<CThing* const, BypassState> BypassValue;
+ 
+-class CTCCarryable { public:
+-    CTCCarryableNode* m0;   /* +0x0 */
+-    unsigned int      ParentThing;   /* +0x4 */
+-    void Detach_008834f0(unsigned int a);   /* masked __fastcall callee */
+-};
+-
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->ParentThing != 0) {
+-        self->Detach_008834f0(self->m0->f4);
+-        self->m0->f8 = self->m0;
+-        self->m0->f4 = 0;
+-        self->m0->fc = self->m0;
+-        self->ParentThing = 0;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<CThing*, BypassValue, std::_Select1st<BypassValue>, std::less<CThing*>, std::allocator<BypassValue> >::clear();
