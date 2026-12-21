@@ -1,0 +1,39 @@
+diff --git a/rebuild/include/engine/NUISystem_CScrollBar.h b/rebuild/include/engine/NUISystem_CScrollBar.h
+index 7c768cead8..529ff994d2 100644
+--- a/rebuild/include/engine/NUISystem_CScrollBar.h
++++ b/rebuild/include/engine/NUISystem_CScrollBar.h
+@@ -30,6 +30,11 @@ public:
+     virtual bool IsDragged();                                       // slot 150
+     virtual void SetPositionBeforeDrag(C2DVector&);                 // slot 151
+     virtual void SetSnapBackIfDroppedNowhere(bool);                 // slot 152
++#ifdef FABLE_RETAIL_CDRAGGABLE_ISCLICKABLE
++    // Opt-in (LF21_ISCLICK_1, row 0x0055A370): FableWin.pdb ?IsClickable@CDraggable@NUISystem@@UBE_NXZ, the slot-132 override in both
++    // retail vftables (CDraggable 0x0124BA94, CScrollBar 0x0124B7E4: CScrollBar inherits it). Additive: other includers keep CClickable's.
++    virtual bool IsClickable() const;
++#endif
+ protected:
+     virtual void OnHovered();
+     virtual void OnUnhovered();
+diff --git a/rebuild/src/compiled/00/55/gapscan_sub0055a370_0055a370.cpp b/rebuild/src/compiled/00/55/gapscan_sub0055a370_0055a370.cpp
+index 37a45cac8d..0c2329422e 100644
+--- a/rebuild/src/compiled/00/55/gapscan_sub0055a370_0055a370.cpp
++++ b/rebuild/src/compiled/00/55/gapscan_sub0055a370_0055a370.cpp
+@@ -1,3 +1,14 @@
+-// Constant-return member: returns true. __fastcall this=ecx.
+-struct T { bool Get(); };
+-bool T::Get() { return true; }
+\ No newline at end of file
++// NUISystem::CDraggable::IsClickable() const -- a draggable is always clickable: returns true
++// Leaf: ?IsClickable@CDraggable@NUISystem@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0055A370, 3 bytes (mov al,1; ret); reached only through the vftables.
++// Identity (LF21, LF21_ISCLICK_1): slot 132 (IsClickable, CClickable's virtual) of both retail vftables holds 0x0055A370:
++//   CDraggable 0x0124BA94 and CScrollBar 0x0124B7E4 (RTTI COLs checked), so it is CDraggable's override and CScrollBar inherits it.
++//   Spelling from FableWin.pdb ?IsClickable@CDraggable@NUISystem@@UBE_NXZ (one PDB, used as proven).
++// Header: engine/NUISystem_CScrollBar.h additive opt-in FABLE_RETAIL_CDRAGGABLE_ISCLICKABLE declares the override (other includers keep
++//   CClickable's slot-132 entry unchanged).
++// Was the stand-in ?Get@T@@QAE_NXZ (gapscan_sub0055a370, group-1 collision).
++#define FABLE_RETAIL_CDRAGGABLE_ISCLICKABLE
++#include "engine/NUISystem_CScrollBar.h"
++namespace NUISystem {
++bool CDraggable::IsClickable() const { return true; }
++}
