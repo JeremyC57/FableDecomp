@@ -1,0 +1,11 @@
+004ac190.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 004abb90.obj
+004c6790.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 004abb90.obj
+0056d810.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 004abb90.obj
+0056dc80.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 004abb90.obj
+005e8e10.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 004abb90.obj
+005e8f90.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 004abb90.obj
+00615250.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 004abb90.obj
+006166e0.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 004abb90.obj
+006199d0.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 004abb90.obj
+00619c10.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 004abb90.obj
+00708dd0.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 004abb90.obj

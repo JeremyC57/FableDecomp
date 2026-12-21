@@ -1,0 +1,6 @@
+?Detach_004aa650@CTCCarryable@@QAEXI@Z	004aa650
+?Detach_004aba70@CTCCarryable@@QAEXI@Z	004aba70
+?Detach_0056d440@CTCCarryable@@QAEXI@Z	0056d440
+?Detach_005e8c00@CTCCarryable@@QAEXI@Z	005e8c00
+?Detach_00613ae0@CTCCarryable@@QAEXI@Z	00613ae0
+?Detach_006196d0@CTCCarryable@@QAEXI@Z	006196d0
