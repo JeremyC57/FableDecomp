@@ -1689,3 +1689,7 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
 - A NAME_FIXES access respell (public QAE -> private AAE for an STLport _M_erase self) goes into the kit that needs it, covering the self and every binder, with rename equality.
 - A row is never held because its family is held for another reason. Build one row as a probe and hold only what 6b stops.
 - A set<K>::clear name found by elimination among a callee's clear bodies says in its note that a wrapper member inlining the clear has the same bytes.
+- Amendment, the same day (LF21 order check): the ~list / ~_List_base pair order is flipped. The lower address takes ~_List_base<T> and the higher ~list<T>.
+  - Evidence: CLevelLoader's scalar deleting destructor 0x006C2E90 destroys member +0x14, which Ego_r.pdb types as ObjectList, list<CCountedPointer<CLevelLoader::CObject> >. So the higher twin 0x006C2D20 is ~list, and the lower 0x006C2CE0 is ~_List_base.
+  - The landed 0x00742290 comment orders 0x00743250 / 0x00743B10 the same way.
+  - Every apparently lone row turned out to have a byte twin over its callee (twin scan with call displacements masked), so lone rows are re-checked for a twin first.
