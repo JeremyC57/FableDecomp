@@ -129,3 +129,8 @@ cd /home/user/FableDecomp; nohup setsid bash $S/landq3.sh >> $S/landq.log 2>&1 <
   - `$S/wt_mc1`: PB1.
 
 Disk was about 5 GB free; keep at least 4 GB.
+
+## Resumed (23:00 UTC)
+- Census refresh 40 finished FINAL_OK at 70ffef6094 (18:55): 3,864 open (group 1 2,397, group 2 1,396, group 3 71); 70 fixed since census 39, none reopened.
+- AUTO1's plan is final: `rebuild/candidates/manual/naming/link_first/research/auto1/PLAN.md`.
+- The coordinator runs census refresh 41 on the merged head, then restarts the landing queue with the 8 parked kits. GEN4, LF22 and PB1 stay stopped until the owner answers.

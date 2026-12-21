@@ -732,6 +732,15 @@ def main():
             if sn in GENERIC_STRUCT_NAMES and (ROOT/"rebuild"/"include"/"engine"/f"{mod}.h").exists():
                 hdr_warn.append(f"GENERIC_STRUCT module={mod} (use engine/{mod}.h)")
         for w_ in hdr_warn: print(f"{addr:10} WARN {w_}")
+        if hdr_warn and os.environ.get("LANDVERIFY_STRICT_HEADERS")=="1" and os.environ.get("LANDVERIFY_CLEANUP_DIR"):
+            # owner cleanup exception (EXTRA_RULES 2026-12-21): the exact (address, class) pairs of the kit's LOCAL_MODEL_CLEANUP.tsv,
+            # through the one implementation the gate's step 1e uses (kit/hdr_gate.py). Every other warning still refuses the row.
+            kd_=str(ROOT/"tools"/"decomp_pipeline"/"linux_lane"/"lane_tools"/"coordinator"/"kit")
+            if kd_ not in sys.path: sys.path.insert(0,kd_)
+            import hdr_gate as HG_
+            pr_=HG_.cleanup_pairs(os.environ["LANDVERIFY_CLEANUP_DIR"]); a_=addr.lower().replace("0x","")
+            for w_ in [w for w in hdr_warn if HG_.cleanup_exception(w,a_,pr_)]:
+                hdr_warn.remove(w_); print(f"{addr:10} CLEANUP_EXCEPTION {w_}")
         if hdr_warn and os.environ.get("LANDVERIFY_STRICT_HEADERS")=="1":
             print(f"{addr:10} {'HEADER_POLICY':16} {'-':6} {name}"); continue
         retail=bytes.fromhex(o["bytes"])

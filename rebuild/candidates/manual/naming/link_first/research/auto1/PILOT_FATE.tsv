@@ -1,0 +1,119 @@
+address	kit	fate	shippable	note
+005cbdbd	AUTO1_TINST_P2	step 3c (the caller spelling is already another address's self)	n	
+00429a79	AUTO1_TINST_P2	step 4 (strict regrade HEADER_POLICY: cleanup model on a row clean at HEAD)	n	
+00429a85	AUTO1_TINST_P2	step 4 (strict regrade HEADER_POLICY: cleanup model on a row clean at HEAD)	n	
+00429b52	AUTO1_TINST_P2	step 4 (strict regrade HEADER_POLICY: cleanup model on a row clean at HEAD)	n	
+00429cfb	AUTO1_TINST_P2	step 4 (strict regrade HEADER_POLICY: cleanup model on a row clean at HEAD)	n	
+0042b6dc	AUTO1_TINST_P2	step 4 (strict regrade HEADER_POLICY: cleanup model on a row clean at HEAD)	n	
+006856c0	AUTO1_TINST_P2	step 4 (strict regrade HEADER_POLICY: cleanup model on a row clean at HEAD)	n	
+006f8aa0	AUTO1_TINST_P2	step 4 (strict regrade HEADER_POLICY: cleanup model on a row clean at HEAD)	n	
+00b31a30	AUTO1_TINST_P2	step 4 (strict regrade HEADER_POLICY: cleanup model on a row clean at HEAD)	n	
+00b85b30	AUTO1_TINST_P2	step 4 (strict regrade HEADER_POLICY: cleanup model on a row clean at HEAD)	n	
+00b85ec0	AUTO1_TINST_P2	step 4 (strict regrade HEADER_POLICY: cleanup model on a row clean at HEAD)	n	
+00f27d10	AUTO1_TINST_P2	step 4 (strict regrade HEADER_POLICY: cleanup model on a row clean at HEAD)	n	
+0042a168	AUTO1_TINST_P2	step 6b (a landed non-binder row emits a differing referenced pick-any copy)	n	
+0085e470	AUTO1_TINST_P2	step 6b (a landed non-binder row emits a differing referenced pick-any copy)	n	
+00bee7b0	AUTO1_TINST_P2	step 6b (a landed non-binder row emits a differing referenced pick-any copy)	n	
+0085e410	AUTO1_TINST_P2	step 8 (a callee outside the kit gains a spelling)	n	
+0085e4c0	AUTO1_TINST_P2	step 8 (a callee outside the kit gains a spelling)	n	
+0086d9d0	AUTO1_TINST_P2	step 8 (a callee outside the kit gains a spelling)	n	
+00527c10	AUTO1_TINST_P2	GATES_PASS	n	gate passes, but the HEAD self is a PDB-set spelling held nowhere else (BAD_self_pdb): wrong direction
+005659d0	AUTO1_TINST_P2	GATES_PASS	Q2	the spelling rests on a made-up scope (address-named namespace / invented class)
+005664b0	AUTO1_TINST_P2	GATES_PASS	Q2	the spelling rests on a made-up scope (address-named namespace / invented class)
+005bab9d	AUTO1_TINST_P2	GATES_PASS	y	
+00613b20	AUTO1_TINST_P2	GATES_PASS	y	
+00615360	AUTO1_TINST_P2	GATES_PASS	y	
+007ca090	AUTO1_TINST_P2	GATES_PASS	y	
+00808470	AUTO1_TINST_P2	GATES_PASS	y	
+00819320	AUTO1_TINST_P2	GATES_PASS	n	gate passes, but the HEAD self is a PDB-set spelling held nowhere else (BAD_twin_self_pdb): wrong direction
+0085d870	AUTO1_TINST_P2	GATES_PASS	Q2	the spelling rests on a made-up scope (address-named namespace / invented class)
+00885d90	AUTO1_TINST_P2	GATES_PASS	Q2	the spelling rests on a made-up scope (address-named namespace / invented class)
+00a6b000	AUTO1_TINST_P2	GATES_PASS	n	gate passes, but the HEAD self is a PDB-set spelling held nowhere else (BAD_self_pdb): wrong direction
+00c7b810	AUTO1_TINST_P2	GATES_PASS	y	
+00c7b840	AUTO1_TINST_P2	GATES_PASS	y	
+00c7b970	AUTO1_TINST_P2	GATES_PASS	y	
+00cd4ea0	AUTO1_TINST_P2	GATES_PASS	y	
+00cdbcc0	AUTO1_TINST_P2	GATES_PASS	y	
+0085db50	AUTO1_TINST_P1	pre-gate tool rule (tier O: a binder still spells the old self)	n	
+005697c0	AUTO1_TINST_P1	step 4 (strict regrade HEADER_POLICY: cleanup model on a row clean at HEAD)	n	
+00c30a40	AUTO1_TINST_P1	step 4 (strict regrade HEADER_POLICY: cleanup model on a row clean at HEAD)	n	
+00c464f0	AUTO1_TINST_P1	step 5 (unbooked no-home ??_G copy reached by the leaf)	n	
+00c15100	AUTO1_TINST_P1	step 6 (vtgate2 BAD: vftable under a made-up class)	n	
+00c2ab40	AUTO1_TINST_P1	step 6 (vtgate2 BAD: vftable under a made-up class)	n	
+00c34780	AUTO1_TINST_P1	step 6 (vtgate2 BAD: vftable under a made-up class)	n	
+00c373d0	AUTO1_TINST_P1	step 6 (vtgate2 BAD: vftable under a made-up class)	n	
+00c37ec0	AUTO1_TINST_P1	step 6 (vtgate2 BAD: vftable under a made-up class)	n	
+0086d5e0	AUTO1_TINST_P1	step 8 (a callee outside the kit gains a spelling)	n	
+00430046	AUTO1_TINST_P1	GATES_PASS 16 rows 1029 s (gate run 5)	Q1	link-fix only: a third caller spelling stays (alias table)
+00450f50	AUTO1_TINST_P1	GATES_PASS 16 rows 1029 s (gate run 5)	Q1	link-fix only: a third caller spelling stays (alias table)
+0049b3b0	AUTO1_TINST_P1	GATES_PASS 16 rows 1029 s (gate run 5)	Q1	link-fix only: a third caller spelling stays (alias table)
+004df8e9	AUTO1_TINST_P1	GATES_PASS 16 rows 1029 s (gate run 5)	Q1	link-fix only: a third caller spelling stays (alias table)
+00526fe0	AUTO1_TINST_P1	GATES_PASS 16 rows 1029 s (gate run 5)	Q2	the spelling rests on a made-up scope (address-named namespace / invented class)
+00528930	AUTO1_TINST_P1	GATES_PASS 16 rows 1029 s (gate run 5)	Q2	the spelling rests on a made-up scope (address-named namespace / invented class)
+007a91a0	AUTO1_TINST_P1	GATES_PASS 16 rows 1029 s (gate run 5)	n	gate passes (the other self is not in self_symbols.tsv), but the spelling is already the self of another row: one name, two addresses
+00828160	AUTO1_TINST_P1	GATES_PASS 16 rows 1029 s (gate run 5)	Q1	link-fix only: the spelling carries a stand-in token (tracker reads standin)
+0085d680	AUTO1_TINST_P1	GATES_PASS 16 rows 1029 s (gate run 5)	n	gate passes, but the HEAD self is a PDB-set spelling held nowhere else (BAD_twin_self_pdb): wrong direction
+00885e60	AUTO1_TINST_P1	GATES_PASS 16 rows 1029 s (gate run 5)	Q2	the spelling rests on a made-up scope (address-named namespace / invented class)
+00ae4ea0	AUTO1_TINST_P1	GATES_PASS 16 rows 1029 s (gate run 5)	Q1	link-fix only: the spelling carries a stand-in token (tracker reads standin)
+00af6f90	AUTO1_TINST_P1	GATES_PASS 16 rows 1029 s (gate run 5)	Q1	link-fix only: a third caller spelling stays (alias table)
+00b85ae0	AUTO1_TINST_P1	GATES_PASS 16 rows 1029 s (gate run 5)	y	
+00b95fa0	AUTO1_TINST_P1	GATES_PASS 16 rows 1029 s (gate run 5)	Q1	link-fix only: the spelling carries a stand-in token (tracker reads standin)
+00b96150	AUTO1_TINST_P1	GATES_PASS 16 rows 1029 s (gate run 5)	Q1	link-fix only: the spelling carries a stand-in token (tracker reads standin)
+00cb93e0	AUTO1_TINST_P1	GATES_PASS 16 rows 1029 s (gate run 5)	Q1	link-fix only: the spelling carries a stand-in token (tracker reads standin)
+0042bec0	AUTO1_HTHIN_P3	build: the --hthin leaf equality fails (the HEAD row and the binder copy name a callee differently; needs tool change F6)	n	
+00476f4f	AUTO1_HTHIN_P3	build: the --hthin leaf equality fails (the HEAD row and the binder copy name a callee differently; needs tool change F6)	n	
+0056c820	AUTO1_HTHIN_P3	build: the --hthin leaf equality fails (the HEAD row and the binder copy name a callee differently; needs tool change F6)	n	
+0056cb60	AUTO1_HTHIN_P3	build: the --hthin leaf equality fails (the HEAD row and the binder copy name a callee differently; needs tool change F6)	n	
+0056dab0	AUTO1_HTHIN_P3	build: the --hthin leaf equality fails (the HEAD row and the binder copy name a callee differently; needs tool change F6)	n	
+00594e15	AUTO1_HTHIN_P3	build: the --hthin leaf equality fails (the HEAD row and the binder copy name a callee differently; needs tool change F6)	n	
+00629060	AUTO1_HTHIN_P3	build: the --hthin leaf equality fails (the HEAD row and the binder copy name a callee differently; needs tool change F6)	n	
+006951a0	AUTO1_HTHIN_P3	build: the --hthin leaf equality fails (the HEAD row and the binder copy name a callee differently; needs tool change F6)	n	
+00709840	AUTO1_HTHIN_P3	build: the --hthin leaf equality fails (the HEAD row and the binder copy name a callee differently; needs tool change F6)	n	
+007934f0	AUTO1_HTHIN_P3	build: the --hthin leaf equality fails (the HEAD row and the binder copy name a callee differently; needs tool change F6)	n	
+00798330	AUTO1_HTHIN_P3	build: the --hthin leaf equality fails (the HEAD row and the binder copy name a callee differently; needs tool change F6)	n	
+008fe93b	AUTO1_HTHIN_P3	build: the --hthin leaf equality fails (the HEAD row and the binder copy name a callee differently; needs tool change F6)	n	
+00b85b30	AUTO1_HTHIN_P3	build: the --hthin leaf equality fails (the HEAD row and the binder copy name a callee differently; needs tool change F6)	n	
+00be0bf0	AUTO1_HTHIN_P3	build: the --hthin leaf equality fails (the HEAD row and the binder copy name a callee differently; needs tool change F6)	n	
+006da140	AUTO1_HTHIN_P3	build: the thin home would inherit a strong data definition of the binder unit	n	
+0056c840	AUTO1_HTHIN_P3	step 4 (LINK_FAIL: the landed test prototypes the old self)	n	
+0083af60	AUTO1_HTHIN_P3	step 6 (vtgate2 BAD: the binder unit has a vftable with a BAD slot; 1 by the gate, 1 by vtgate2.py on the gate objects)	n	
+0083b120	AUTO1_HTHIN_P3	step 6 (vtgate2 BAD: the binder unit has a vftable with a BAD slot; 1 by the gate, 1 by vtgate2.py on the gate objects)	n	
+0043e430	AUTO1_HTHIN_P3	GATES_PASS 15 rows 868 s (gate run 3)	y	
+00592495	AUTO1_HTHIN_P3	GATES_PASS 15 rows 868 s (gate run 3)	y	
+006856c0	AUTO1_HTHIN_P3	GATES_PASS 15 rows 868 s (gate run 3)	y	
+006f2bb0	AUTO1_HTHIN_P3	GATES_PASS 15 rows 868 s (gate run 3)	y	
+006f8aa0	AUTO1_HTHIN_P3	GATES_PASS 15 rows 868 s (gate run 3)	y	
+00708c20	AUTO1_HTHIN_P3	GATES_PASS 15 rows 868 s (gate run 3)	y	
+008132d0	AUTO1_HTHIN_P3	GATES_PASS 15 rows 868 s (gate run 3)	y	
+00929e60	AUTO1_HTHIN_P3	GATES_PASS 15 rows 868 s (gate run 3)	y	
+0093e800	AUTO1_HTHIN_P3	GATES_PASS 15 rows 868 s (gate run 3)	y	
+00a40250	AUTO1_HTHIN_P3	GATES_PASS 15 rows 868 s (gate run 3)	y	
+00b31a30	AUTO1_HTHIN_P3	GATES_PASS 15 rows 868 s (gate run 3)	y	
+00b85ec0	AUTO1_HTHIN_P3	GATES_PASS 15 rows 868 s (gate run 3)	y	
+00b8ec90	AUTO1_HTHIN_P3	GATES_PASS 15 rows 868 s (gate run 3)	y	
+00cb9c20	AUTO1_HTHIN_P3	GATES_PASS 15 rows 868 s (gate run 3)	y	
+00cd22c0	AUTO1_HTHIN_P3	GATES_PASS 15 rows 868 s (gate run 3)	y	
+00534da0	AUTO1_TINST_P4	build: a new NEQ pick-any copy (pk_all; HEAD debt renamed)	n	
+005e3110	AUTO1_TINST_P4	build: a new NEQ pick-any copy (pk_all; HEAD debt renamed)	n	
+005e36b0	AUTO1_TINST_P4	build: a new NEQ pick-any copy (pk_all; HEAD debt renamed)	n	
+00674d80	AUTO1_TINST_P4	build: a new NEQ pick-any copy (pk_all; HEAD debt renamed)	n	
+00766050	AUTO1_TINST_P4	build: a new NEQ pick-any copy (pk_all; HEAD debt renamed)	n	
+007660c0	AUTO1_TINST_P4	build: a new NEQ pick-any copy (pk_all; HEAD debt renamed)	n	
+0079ef30	AUTO1_TINST_P4	build: a new NEQ pick-any copy (pk_all; HEAD debt renamed)	n	
+007ab8a0	AUTO1_TINST_P4	build: a new NEQ pick-any copy (pk_all; HEAD debt renamed)	n	
+0080dff0	AUTO1_TINST_P4	build: a new NEQ pick-any copy (pk_all; HEAD debt renamed)	n	
+00828cd0	AUTO1_TINST_P4	build: a new NEQ pick-any copy (pk_all; HEAD debt renamed)	n	
+00882e50	AUTO1_TINST_P4	build: a new NEQ pick-any copy (pk_all; HEAD debt renamed)	n	
+00b6b700	AUTO1_TINST_P4	build: a new NEQ pick-any copy (pk_all; HEAD debt renamed)	n	
+00b6bab0	AUTO1_TINST_P4	build: a new NEQ pick-any copy (pk_all; HEAD debt renamed)	n	
+00b8ebc0	AUTO1_TINST_P4	build: a new NEQ pick-any copy (pk_all; HEAD debt renamed)	n	
+00ad5ce0	AUTO1_TINST_P4	build: no kit pair is respelt in the new object	n	
+008ac5a0	AUTO1_TINST_P4	build: leaf equality fails with no callee difference	n	
+00cd2d28	AUTO1_TINST_P4	build: leaf equality fails with no callee difference	n	
+00c17850	AUTO1_TINST_P4	step 4 (regrade 7 of 8: a landed thin row includes this row)	n	
+005bb5ae	AUTO1_TINST_P4	step 4 (LINK_FAIL: the landed test prototypes the old self)	n	
+004518a0	AUTO1_TINST_P4	GATES_PASS 5 rows 467 s (gate run 3)	y	
+004942c3	AUTO1_TINST_P4	GATES_PASS 5 rows 467 s (gate run 3)	y	
+0065d639	AUTO1_TINST_P4	GATES_PASS 5 rows 467 s (gate run 3)	y	gate passes; the tracker reads catalog_standin until a MANIFEST_RELABEL line is added (the relabel step writes none for a free function)
+00987700	AUTO1_TINST_P4	GATES_PASS 5 rows 467 s (gate run 3)	y	
+00af40b0	AUTO1_TINST_P4	GATES_PASS 5 rows 467 s (gate run 3)	y	

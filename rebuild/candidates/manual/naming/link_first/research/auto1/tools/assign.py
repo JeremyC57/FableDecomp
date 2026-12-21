@@ -17,6 +17,17 @@ ush = {r['address']: r for r in tsv(A + 'ushape.tsv')}
 icf = {r['address']: r for r in tsv(A + 'icf.tsv')}
 pid = {r['address']: r for r in tsv(A + 'pid3_tier.tsv')}  # tinst3 results with the specialization-drop rerun merged (pid3b.jsonl)
 pidin = set(l.split()[0] for l in open(A + 'pid_in.txt'))
+tier2 = {r['address']: r for r in tsv(A + 'tier2.tsv')}   # AUTO1 run 2: tier + direction + spelling class + pre-gate screens (tools/tier2.py)
+pilot = {}; pilot_gen = {}; pilot_thin = {}   # pilot fates: any (for the note), generator kits (P1, P2, P4), thin-home kit (P3)
+if os.path.exists(A + 'pilot_fate.tsv'):
+    for l in open(A + 'pilot_fate.tsv'):
+        q = l.rstrip('\n').split('\t')
+        if len(q) > 2 and q[0] != 'address':
+            pilot[q[0]] = q[1] + ' ' + q[2]; (pilot_thin if 'HTHIN' in q[1] else pilot_gen)[q[0]] = q[2]
+def stopped(f): return bool(f) and 'GATES_PASS' not in f and 'pending' not in f
+thin = {r['address']: r for r in tsv(A + 'thin_tier.tsv')} if os.path.exists(A + 'thin_tier.tsv') else {}   # tools/thin_tier.py (probe3)
+sidthin = {r['address']: r for r in tsv(A + 'sid_thin_tier.tsv')} if os.path.exists(A + 'sid_thin_tier.tsv') else {}   # tools/sid_thin_tier.py
+PB1_TOK = set('0044c57d 004d4033 006bfb10 006d5ac0 00708a30 0070d510 008fcf30'.split())   # PB1 STATE: token-respell candidates stopped by the header policy, not claimed
 dec = collections.defaultdict(list)
 for l in open(A + 'decl.jsonl'): d = json.loads(l); dec[d['T']].append(d)
 ust = {}
@@ -60,19 +71,44 @@ for r in op:
     if b == 'PID':
         p = pid.get(a)
         if not p: put(r, b, 'hand:pid_no_binder', 'no identical pick-any binder found for the tinst input'); continue
-        t = p['tier']
-        if t == 'A': put(r, b, 'gen_tinst', p['form'] + ' form, tier A (declarations only over shared headers)'); continue
-        if t == 'B': put(r, b, 'gen_tinst_cleanup', p['form'] + ' form, tier B (binder row-local model, LOCAL_MODEL_CLEANUP); blocked at gate step 4 until verify_and_land strict honours LOCAL_MODEL_CLEANUP (P2: 11 of 11 refused)'); continue
-        if t == 'C_multi': put(r, b, 'hand:tinst_third_multitarget', p['form'] + ' form passes; a third caller spelling is bound at several addresses (group 3): those callers need respells'); continue
-        if t == 'A_local': put(r, b, 'gen_tinst_bestguess', p['form'] + ' form, declarations only, but the caller spelling rests on a row-local model (best-guess descriptive name)'); continue
-        if t == 'C': put(r, b, 'gen_tinst_alias', p['form'] + ' form, tier C: a third (made-up) caller spelling is left to the alias table (link-fix)'); continue
-        if t == 'D': put(r, b, 'gen_tinst_standin', p['form'] + ' form passes; the caller spelling carries a stand-in token: consistent and link-fixed, the tracker reads standin'); continue
-        if t == 'X2': put(r, b, 'hand:tinst_X_is_other_self', p['form'] + ' form passes, but the caller spelling is already another address\'s self (one name, one address)'); continue
-        if t == 'O': put(r, b, 'hand:tinst_old_self_binders', p['form'] + ' form passes, but a binder still spells the old self (exact-spelling-binder rule: retype it in the kit)'); continue
-        if t == 'S': put(r, b, 'hand:pid_self_already_X', 'the HEAD self already is the caller spelling; the split comes from another spelling'); continue
-        put(r, b, 'hand:tinst_fail', 'tinst3 %s: %s' % (p['form'], p['status'])); continue
+        t2 = tier2.get(a); th = thin.get(a, {}).get('thin', '')
+        READY = ('ready', 'closure_ready', 'ready_madeup', 'closure_madeup')
+        f6 = th.endswith('_f6'); th = th[:-3] if f6 else th
+        if th in ('thin_ready', 'thin_madeup', 'thin_alias', 'thin_standin') and not (t2 and t2['verdict'] in READY + ('alias', 'standin', 'closure_alias', 'closure_standin')):
+            pg = (' [pilot: %s]' % pilot[a]) if a in pilot else ''
+            was = 'the generator fails here (tinst3 %s)' % p['status'] if not t2 else 'the generated self would need tool fix F1 (strict headers)' if 'needs_verifier' in t2['verdict'] else 'generator verdict %s' % t2['verdict']
+            if stopped(pilot_thin.get(a)) and not f6: put(r, b, 'hand:thin_pilot_stop', 'thin home passes the screens, but the P3 pilot stopped it: ' + pilot_thin[a]); continue
+            m_ = {'thin_ready': 'gen_thin', 'thin_madeup': 'gen_thin_madeup', 'thin_alias': 'gen_thin_alias', 'thin_standin': 'gen_thin_standin'}[th]
+            if f6: m_ += '_f6'
+            q_ = {'thin_ready': '', 'thin_madeup': ' (made-up scope: owner Q2)', 'thin_alias': ' (third caller spelling left to the alias table: owner Q1)', 'thin_standin': ' (stand-in token in the spelling: owner Q1)'}[th]
+            put(r, b, m_, 'thin home: the row becomes an Option S thin row of its binder 0x%s, whose unit already emits the caller spelling as an identical pick-any copy (pl_hthin / respell_batch --hthin, edit none); %s%s%s%s' % (thin[a]['binder'], was, q_, '; the HEAD row and the binder copy name a callee differently, so the stock --hthin proof fails: needs tool change F6 (callee HAND pairs in the thin leaf map)' if f6 else '', pg)); continue
+        if not t2: put(r, b, 'hand:tinst_fail', 'tinst3 %s: %s; thin home: %s' % (p['form'], p['status'], th or 'not probed')); continue
+        v, tr, xc = t2['verdict'], t2['tier'], t2['xclass']; pg = (' [pilot: %s]' % pilot[a]) if a in pilot else ''
+        base = '%s form, tier %s, caller spelling %s' % (p['form'], tr, xc)
+        if v in ('ready', 'closure_ready', 'ready_madeup', 'closure_madeup', 'alias', 'standin') and stopped(pilot_gen.get(a)):
+            put(r, b, 'hand:tinst_pilot_stop', base + ': passes the screens, but a generator pilot stopped it: ' + pilot_gen[a]); continue
+        if v in ('ready', 'closure_ready'): put(r, b, 'gen_tinst', base + ': passes every pre-gate screen (direction, 3c, strict header, 6, 6b, 8)' + (' with its callee row in the same kit' if v.startswith('closure') else '') + pg); continue
+        if v in ('ready_madeup', 'closure_madeup'): put(r, b, 'gen_tinst_madeup', base + ': passes every screen, but the spelling rests on a made-up scope (address-named namespace or invented class): owner Q2' + pg); continue
+        if v in ('needs_verifier', 'closure_needs_verifier'): put(r, b, 'gen_tinst_cleanup', base + ': gains a LOCAL_MODEL_CLEANUP model on a row clean at HEAD: refused by the strict regrade (step 4) until tool fix F1' + (' (third caller spelling left to the alias table: also Q1)' if tr == 'C' else '') + pg); continue
+        if v in ('alias', 'closure_alias'): put(r, b, 'gen_tinst_alias', base + ': a third made-up caller spelling is left to the alias table (link-fix, owner Q1)' + pg); continue
+        if v in ('standin', 'closure_standin'): put(r, b, 'gen_tinst_standin', base + ': the caller spelling carries a stand-in token (link-fix, owner Q1)' + pg); continue
+        if v == 'done_self_is_X': put(r, b, 'hand:pid_self_already_X', 'the HEAD self already is the caller spelling; the split comes from another spelling'); continue
+        why = {'hand:wrong_direction': 'the HEAD self is a PDB-set spelling held nowhere else (or the map names another): the callers are wrong, not the self (%s)' % t2['direction'],
+               'hand:X_is_other_self': 'the caller spelling is already another address\'s self (gate step 3c)',
+               'hand:old_self_binders': 'a binder still spells the old self (exact-spelling-binder rule: retype it in the kit)',
+               'hand:third_multitarget': 'a third caller spelling is bound at several addresses (group 3)',
+               'hand:differing_definer': 'a landed non-binder row emits a differing, referenced pick-any copy of the caller spelling (gate step 6b)',
+               'hand:vftable': 'the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD)',
+               'hand:pk_debt': 'the generated object emits a pick-any copy that differs from retail and that HEAD lacks under that name (respell_batch / gate step 5; P4 14 of 24): needs a PK_DEBT booking (--pk-debt, the LF22_RBDEBT route, not yet gated) or the copy fixed first',
+               'hand:has_includer': 'a landed thin row includes this row\'s source: replacing it breaks the includer (P4 gate step 4, regrade 7 of 8); carry the includer in the kit by hand',
+               'hand:callee_outside_pool': 'the new leaf gives a callee outside the pool a second spelling (gate step 8): respell the callee first',
+               'hand:callee_cycle': 'callee closure cycle', 'hand:probe_fail': 'pre-gate probe failed'}.get(v, v)
+        put(r, b, v.replace('hand:', 'hand:tinst_'), base + ': ' + why + ('; thin home: ' + th if th else '') + pg); continue
     if b in ('SDF', 'SID'):
         l = dec.get(a, [])
+        sc_ = sidthin.get(a, {}).get('class', '')
+        if sc_ == 'ok_AB': put(r, b, 'gen_sid_thin', 'thin home with the inline edit (pl_hthin edit inline): every strong copy becomes pick-any with the rest of its object unchanged, and the row becomes a thin row of binder 0x%s; compile-level dry run only, no gate pilot (estimate)' % sidthin[a]['binders'].split(',')[0]); continue
+        if sc_ == 'ok_C': put(r, b, 'gen_sid_thin_alias', 'thin home with the inline edit passes the compile-level dry run; a third caller spelling stays (alias table): owner Q1; no gate pilot (estimate)'); continue
         dok = l and all(d.get('decl') == 'DECL_OK' for d in l)
         mok = b == 'SID' and l and all(d.get('move') in ('MOVE_MATCH', 'MOVE_RM') and d.get('ident_B') and not d.get('strong_other') for d in l)
         if dok and mok: put(r, b, 'gen_decl_move', 'every strong copy declares cleanly (rest_equal) and the copy moves to the row identical to retail'); continue
@@ -80,6 +116,7 @@ for r in op:
         why = collections.Counter(d.get('decl') for d in l).most_common(1)
         put(r, b, 'hand:strong_copy', 'declaration edit fails: %s (deleting the copy changes other functions of the binder)' % (why[0][0] if why else '-')); continue
     if b == 'PDF': put(r, b, 'hand:R4b_differing_pickany', 'a binder emits a differing pick-any copy (R4b declaration or a port)'); continue
+    if a in PB1_TOK: put(r, b, 'gen_tokresp_cleanup', 'PB1 token-respell candidate stopped by the header policy (STATE_PB1): needs tool fix F1; not re-measured here (estimate)'); continue
     if b == 'U':
         u = ush.get(a, {}); i = icf.get(a, {}); pdbk = i.get('self_pdb', '?') + i.get('caller_pdb', '?')
         if pdbk == 'yy': put(r, b, 'blocked:two_proven_names', 'self and caller spellings are both PDB names (one address, two retail functions)'); continue
