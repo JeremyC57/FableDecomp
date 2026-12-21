@@ -14,7 +14,7 @@ void CTriangleList::slot0() {}
 void CTriangleList::destroy() {}
 
 // Local standalone definition (mirrors the reconstructed logic).
-void __fastcall Dest_val(CIVCountedPointer* self)
+void __fastcall Release_0057ed0b(CIVCountedPointer* self)
 {
     CTriangleList* p = self->ptr;
     if (p != 0) {
@@ -37,18 +37,18 @@ int main()
     // Case 1: refcount 2 -> decremented to 1, not destroyed, ptr cleared.
     TL a; a.refcount = 2;
     CIVCountedPointer h1; h1.ptr = &a;
-    Dest_val(&h1);
+    Release_0057ed0b(&h1);
     bool ok1 = (a.refcount == 1) && (h1.ptr == 0) && (g_destroyed == 0);
 
     // Case 2: refcount 1 -> decremented to 0, destroy() called, ptr cleared.
     TL b; b.refcount = 1;
     CIVCountedPointer h2; h2.ptr = &b;
-    Dest_val(&h2);
+    Release_0057ed0b(&h2);
     bool ok2 = (b.refcount == 0) && (h2.ptr == 0) && (g_destroyed == 1);
 
     // Case 3: null ptr -> nothing happens.
     CIVCountedPointer h3; h3.ptr = 0;
-    Dest_val(&h3);
+    Release_0057ed0b(&h3);
     bool ok3 = (h3.ptr == 0) && (g_destroyed == 1);
 
     if (ok1 && ok2 && ok3) {

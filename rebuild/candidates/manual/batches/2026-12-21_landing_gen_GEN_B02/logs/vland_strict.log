@@ -1,0 +1,476 @@
+addr       parity           behav  name
+004044d0   WARN STANDIN_LEAF ?Release_004044d0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_004044d0; address-only name)
+004044d0   MATCH            PASS   CIVCountedPointer_Release_004044d0
+0040e090   WARN STANDIN_LEAF ?Release_0040e090@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0040e090; address-only name)
+0040e090   MATCH            PASS   CIVCountedPointer_Release_0040e090
+0040e480   MATCH            PASS   sub_0040e480
+0040f230   WARN STANDIN_LEAF ?Release_0040f230@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0040f230; address-only name)
+0040f230   MATCH            PASS   CIVCountedPointer_Release_0040f230
+0040f290   WARN STANDIN_LEAF ?Release_0040f290@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0040f290; address-only name)
+0040f290   MATCH            PASS   CIVCountedPointer_Release_0040f290
+00419047   WARN STANDIN_LEAF ?Release_00419047@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00419047; address-only name)
+00419047   MATCH            PASS   CIVCountedPointer_Release_00419047
+0041906e   WARN STANDIN_LEAF ?Release_0041906e@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0041906e; address-only name)
+0041906e   MATCH            PASS   CIVCountedPointer_Release_0041906e
+00419554   WARN STANDIN_LEAF ?Release_00419554@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00419554; address-only name)
+00419554   MATCH            PASS   CIVCountedPointer_Release_00419554
+0041ba70   WARN STANDIN_LEAF ?Release_0041ba70@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0041ba70; address-only name)
+0041ba70   MATCH            PASS   CIVCountedPointer_Release_0041ba70
+0041baa0   WARN STANDIN_LEAF ?Release_0041baa0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0041baa0; address-only name)
+0041baa0   MATCH            PASS   CIVCountedPointer_Release_0041baa0
+0041bae0   WARN STANDIN_LEAF ?Release_0041bae0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0041bae0; address-only name)
+0041bae0   MATCH            PASS   CIVCountedPointer_Release_0041bae0
+0041bd00   WARN STANDIN_LEAF ?Release_0041bd00@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0041bd00; address-only name)
+0041bd00   MATCH            PASS   CIVCountedPointer_Release_0041bd00
+0041bd60   WARN STANDIN_LEAF ?Release_0041bd60@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0041bd60; address-only name)
+0041bd60   MATCH            PASS   CIVCountedPointer_Release_0041bd60
+00428b1f   WARN STANDIN_LEAF ?Release_00428b1f@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00428b1f; address-only name)
+00428b1f   MATCH            PASS   CIVCountedPointer_Release_00428b1f
+00428b37   WARN STANDIN_LEAF ?Release_00428b37@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00428b37; address-only name)
+00428b37   MATCH            PASS   CIVCountedPointer_Release_00428b37
+00428bd2   WARN STANDIN_LEAF ?Release_00428bd2@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00428bd2; address-only name)
+00428bd2   MATCH            PASS   CIVCountedPointer_Release_00428bd2
+00428bea   WARN STANDIN_LEAF ?Release_00428bea@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00428bea; address-only name)
+00428bea   MATCH            PASS   CIVCountedPointer_Release_00428bea
+00428c02   WARN STANDIN_LEAF ?Release_00428c02@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00428c02; address-only name)
+00428c02   MATCH            PASS   CIVCountedPointer_Release_00428c02
+00428c1a   WARN STANDIN_LEAF ?Release_00428c1a@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00428c1a; address-only name)
+00428c1a   MATCH            PASS   CIVCountedPointer_Release_00428c1a
+00428c8f   WARN STANDIN_LEAF ?Release_00428c8f@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00428c8f; address-only name)
+00428c8f   MATCH            PASS   CIVCountedPointer_Release_00428c8f
+00428ca7   WARN STANDIN_LEAF ?Release_00428ca7@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00428ca7; address-only name)
+00428ca7   MATCH            PASS   CIVCountedPointer_Release_00428ca7
+004299f0   WARN STANDIN_LEAF ?Release_004299f0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_004299f0; address-only name)
+004299f0   MATCH            PASS   CIVCountedPointer_Release_004299f0
+00429a10   WARN STANDIN_LEAF ?Release_00429a10@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00429a10; address-only name)
+00429a10   MATCH            PASS   CIVCountedPointer_Release_00429a10
+00429caf   WARN STANDIN_LEAF ?Release_00429caf@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00429caf; address-only name)
+00429caf   MATCH            PASS   CIVCountedPointer_Release_00429caf
+00429cc7   WARN STANDIN_LEAF ?Release_00429cc7@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00429cc7; address-only name)
+00429cc7   MATCH            PASS   CIVCountedPointer_Release_00429cc7
+00429d3c   WARN STANDIN_LEAF ?Release_00429d3c@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00429d3c; address-only name)
+00429d3c   MATCH            PASS   CIVCountedPointer_Release_00429d3c
+00429d59   WARN STANDIN_LEAF ?Release_00429d59@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00429d59; address-only name)
+00429d59   MATCH            PASS   CIVCountedPointer_Release_00429d59
+00429d71   WARN STANDIN_LEAF ?Release_00429d71@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00429d71; address-only name)
+00429d71   MATCH            PASS   CIVCountedPointer_Release_00429d71
+00429d93   WARN STANDIN_LEAF ?Release_00429d93@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00429d93; address-only name)
+00429d93   MATCH            PASS   CIVCountedPointer_Release_00429d93
+00429dce   WARN STANDIN_LEAF ?Release_00429dce@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00429dce; address-only name)
+00429dce   MATCH            PASS   CIVCountedPointer_Release_00429dce
+00429de6   WARN STANDIN_LEAF ?Release_00429de6@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00429de6; address-only name)
+00429de6   MATCH            PASS   CIVCountedPointer_Release_00429de6
+00429dfe   WARN STANDIN_LEAF ?Release_00429dfe@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00429dfe; address-only name)
+00429dfe   MATCH            PASS   CIVCountedPointer_Release_00429dfe
+0042f804   MATCH            PASS   sub_0042f804
+0042f86f   WARN STANDIN_LEAF ?Release_0042f86f@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0042f86f; address-only name)
+0042f86f   MATCH            PASS   CIVCountedPointer_Release_0042f86f
+0042fb80   WARN STANDIN_LEAF ?Release_0042fb80@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0042fb80; address-only name)
+0042fb80   MATCH            PASS   CIVCountedPointer_Release_0042fb80
+0042fc4e   WARN STANDIN_LEAF ?Release_0042fc4e@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0042fc4e; address-only name)
+0042fc4e   MATCH            PASS   CIVCountedPointer_Release_0042fc4e
+004361b0   MATCH            PASS   sub_004361b0
+0043c440   MATCH            PASS   sub_0043c440
+0043c4d0   MATCH            PASS   sub_0043c4d0
+0043c590   MATCH            PASS   sub_0043c590
+0043c6b0   MATCH            PASS   sub_0043c6b0
+0043c740   MATCH            PASS   sub_0043c740
+0043cc20   WARN STANDIN_LEAF ?Release_0043cc20@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0043cc20; address-only name)
+0043cc20   MATCH            PASS   CIVCountedPointer_Release_0043cc20
+0043ccb0   MATCH            PASS   sub_0043ccb0
+0043e550   WARN STANDIN_LEAF ?Release_0043e550@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0043e550; address-only name)
+0043e550   MATCH            PASS   CIVCountedPointer_Release_0043e550
+0043eea0   WARN STANDIN_LEAF ?Release_0043eea0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0043eea0; address-only name)
+0043eea0   MATCH            PASS   CIVCountedPointer_Release_0043eea0
+0043f050   WARN STANDIN_LEAF ?Release_0043f050@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0043f050; address-only name)
+0043f050   MATCH            PASS   CIVCountedPointer_Release_0043f050
+0043f160   WARN STANDIN_LEAF ?Release_0043f160@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0043f160; address-only name)
+0043f160   MATCH            PASS   CIVCountedPointer_Release_0043f160
+00447e00   WARN STANDIN_LEAF ?DestroyCountedPairValue_00447e00@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_00447e00; address-only name)
+00447e00   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_00447e00
+00448410   WARN STANDIN_LEAF ?DestroyCountedPairValue_00448410@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_00448410; address-only name)
+00448410   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_00448410
+0048544c   MATCH            PASS   sub_0048544c
+0049aca0   MATCH            PASS   sub_0049aca0
+004a9810   WARN STANDIN_LEAF ?Release_004a9810@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_004a9810; address-only name)
+004a9810   MATCH            PASS   CIVCountedPointer_Release_004a9810
+004a9850   WARN STANDIN_LEAF ?Release_004a9850@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_004a9850; address-only name)
+004a9850   MATCH            PASS   CIVCountedPointer_Release_004a9850
+004a9940   WARN STANDIN_LEAF ?Release_004a9940@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_004a9940; address-only name)
+004a9940   MATCH            PASS   CIVCountedPointer_Release_004a9940
+004a99b0   WARN STANDIN_LEAF ?Release_004a99b0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_004a99b0; address-only name)
+004a99b0   MATCH            PASS   CIVCountedPointer_Release_004a99b0
+004abe10   WARN STANDIN_LEAF ?DestroyCountedPairValue_004abe10@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_004abe10; address-only name)
+004abe10   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_004abe10
+004ad310   WARN STANDIN_LEAF ?DestroyCountedPairValue_004ad310@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_004ad310; address-only name)
+004ad310   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_004ad310
+004aefa0   MATCH            PASS   sub_004aefa0
+004c15f0   WARN STANDIN_LEAF ?Release_004c15f0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_004c15f0; address-only name)
+004c15f0   MATCH            PASS   CIVCountedPointer_Release_004c15f0
+004c16d0   WARN STANDIN_LEAF ?Release_004c16d0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_004c16d0; address-only name)
+004c16d0   MATCH            PASS   CIVCountedPointer_Release_004c16d0
+004c2450   WARN STANDIN_LEAF ?Release_004c2450@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_004c2450; address-only name)
+004c2450   MATCH            PASS   CIVCountedPointer_Release_004c2450
+0050bd80   MATCH            PASS   sub_0050bd80
+00513ff0   WARN STANDIN_LEAF ?DestroyCountedPairValue_00513ff0@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_00513ff0; address-only name)
+00513ff0   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_00513ff0
+005175e0   WARN STANDIN_LEAF ?DestroyCountedPairValue_005175e0@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_005175e0; address-only name)
+005175e0   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_005175e0
+00550b80   WARN STANDIN_LEAF ?NUISystem_CMesh_GetIntMember_00550b80@T@@QAEHXZ (catalog NUISystem::CMesh::GetMeshIndex; generic placeholder)
+00550b80   MATCH            PASS   GetMeshIndex
+005531c0   WARN STANDIN_LEAF ?DestroyCountedPairValue_005531c0@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_005531c0; address-only name)
+005531c0   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_005531c0
+00553570   WARN STANDIN_LEAF ?DestroyCountedPairValue_00553570@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_00553570; address-only name)
+00553570   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_00553570
+00565d90   WARN STANDIN_LEAF ?DestroyCountedPairValue_00565d90@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_00565d90; address-only name)
+00565d90   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_00565d90
+005670e0   WARN STANDIN_LEAF ?DestroyCountedPairValue_005670e0@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_005670e0; address-only name)
+005670e0   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_005670e0
+0056a760   MATCH            PASS   sub_0056a760
+0056c100   WARN STANDIN_LEAF ?Release_0056c100@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0056c100; address-only name)
+0056c100   MATCH            PASS   CIVCountedPointer_Release_0056c100
+0056c920   WARN STANDIN_LEAF ?Release_0056c920@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0056c920; address-only name)
+0056c920   MATCH            PASS   CIVCountedPointer_Release_0056c920
+0057f38c   WARN STANDIN_LEAF ?Release_0057f38c@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0057f38c; address-only name)
+0057f38c   MATCH            PASS   CIVCountedPointer_Release_0057f38c
+0057f3e3   WARN STANDIN_LEAF ?Release_0057f3e3@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0057f3e3; address-only name)
+0057f3e3   MATCH            PASS   CIVCountedPointer_Release_0057f3e3
+0057f454   WARN STANDIN_LEAF ?Release_0057f454@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0057f454; address-only name)
+0057f454   MATCH            PASS   CIVCountedPointer_Release_0057f454
+00581928   MATCH            PASS   sub_00581928
+00592099   WARN STANDIN_LEAF ?Release_00592099@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00592099; address-only name)
+00592099   MATCH            PASS   CIVCountedPointer_Release_00592099
+005929ae   WARN STANDIN_LEAF ?Release_005929ae@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_005929ae; address-only name)
+005929ae   MATCH            PASS   CIVCountedPointer_Release_005929ae
+005929f0   WARN STANDIN_LEAF ?Release_005929f0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_005929f0; address-only name)
+005929f0   MATCH            PASS   CIVCountedPointer_Release_005929f0
+005b121d   WARN STANDIN_LEAF ?Release_005b121d@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_005b121d; address-only name)
+005b121d   MATCH            PASS   CIVCountedPointer_Release_005b121d
+005b16be   WARN STANDIN_LEAF ?Release_005b16be@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_005b16be; address-only name)
+005b16be   MATCH            PASS   CIVCountedPointer_Release_005b16be
+005b19d9   WARN STANDIN_LEAF ?SetDynamicCast_005b19d9@AutoTinyCountedHandle@@QAEXPAU1@@Z (catalog _global::CIVCountedPointer_Attach_005b19d9; address-only name)
+005b19d9   MATCH            PASS   CIVCountedPointer_Attach_005b19d9
+005b1a08   WARN STANDIN_LEAF ?SetDynamicCast_005b1a08@AutoTinyCountedHandle@@QAEXPAU1@@Z (catalog _global::CIVCountedPointer_Attach_005b1a08; address-only name)
+005b1a08   MATCH            PASS   CIVCountedPointer_Attach_005b1a08
+005b9d8c   WARN STANDIN_LEAF ?Release_005b9d8c@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_005b9d8c; address-only name)
+005b9d8c   MATCH            PASS   CIVCountedPointer_Release_005b9d8c
+005ba54a   WARN STANDIN_LEAF ?Release_005ba54a@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_005ba54a; address-only name)
+005ba54a   MATCH            PASS   CIVCountedPointer_Release_005ba54a
+005ba957   WARN STANDIN_LEAF ?SetDynamicCast_005ba957@AutoTinyCountedHandle@@QAEXPAU1@@Z (catalog _global::CIVCountedPointer_Attach_005ba957; address-only name)
+005ba957   MATCH            PASS   CIVCountedPointer_Attach_005ba957
+005c03f7   WARN STANDIN_LEAF ?Release_005c03f7@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_005c03f7; address-only name)
+005c03f7   MATCH            PASS   CIVCountedPointer_Release_005c03f7
+005cbd65   WARN STANDIN_LEAF ?Release_005cbd65@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_005cbd65; address-only name)
+005cbd65   MATCH            PASS   CIVCountedPointer_Release_005cbd65
+005cbf0a   WARN STANDIN_LEAF ?Release_005cbf0a@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_005cbf0a; address-only name)
+005cbf0a   MATCH            PASS   CIVCountedPointer_Release_005cbf0a
+005cc5e8   MATCH            PASS   sub_005cc5e8
+005d9ef0   WARN STANDIN_LEAF ?Release_005d9ef0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_005d9ef0; address-only name)
+005d9ef0   MATCH            PASS   CIVCountedPointer_Release_005d9ef0
+005f7efa   WARN STANDIN_LEAF ?Release_005f7efa@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_005f7efa; address-only name)
+005f7efa   MATCH            PASS   CIVCountedPointer_Release_005f7efa
+005f8121   WARN STANDIN_LEAF ?SetDynamicCast_005f8121@AutoTinyCountedHandle@@QAEXPAU1@@Z (catalog _global::CIVCountedPointer_Attach_005f8121; address-only name)
+005f8121   MATCH            PASS   CIVCountedPointer_Attach_005f8121
+005f834a   WARN STANDIN_LEAF ?SetDynamicCast_005f834a@AutoTinyCountedHandle@@QAEXPAU1@@Z (catalog _global::CIVCountedPointer_Attach_005f834a; address-only name)
+005f834a   MATCH            PASS   CIVCountedPointer_Attach_005f834a
+005f8379   WARN STANDIN_LEAF ?SetDynamicCast_005f8379@AutoTinyCountedHandle@@QAEXPAU1@@Z (catalog _global::CIVCountedPointer_Attach_005f8379; address-only name)
+005f8379   MATCH            PASS   CIVCountedPointer_Attach_005f8379
+005f83a8   WARN STANDIN_LEAF ?SetDynamicCast_005f83a8@AutoTinyCountedHandle@@QAEXPAU1@@Z (catalog _global::CIVCountedPointer_Attach_005f83a8; address-only name)
+005f83a8   MATCH            PASS   CIVCountedPointer_Attach_005f83a8
+00637140   MATCH            PASS   sub_00637140
+0063f010   WARN STANDIN_LEAF ?Release_0063f010@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0063f010; address-only name)
+0063f010   MATCH            PASS   CIVCountedPointer_Release_0063f010
+00654871   WARN STANDIN_LEAF ?Release_00654871@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00654871; address-only name)
+00654871   MATCH            PASS   CIVCountedPointer_Release_00654871
+0065d1ce   WARN STANDIN_LEAF ?Release_0065d1ce@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0065d1ce; address-only name)
+0065d1ce   MATCH            PASS   CIVCountedPointer_Release_0065d1ce
+0065d278   WARN STANDIN_LEAF ?Release_0065d278@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0065d278; address-only name)
+0065d278   MATCH            PASS   CIVCountedPointer_Release_0065d278
+0065d2c7   WARN STANDIN_LEAF ?Release_0065d2c7@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0065d2c7; address-only name)
+0065d2c7   MATCH            PASS   CIVCountedPointer_Release_0065d2c7
+0065e689   WARN STANDIN_LEAF ?SetDynamicCast_0065e689@AutoTinyCountedHandle@@QAEXPAU1@@Z (catalog _global::CIVCountedPointer_Attach_0065e689; address-only name)
+0065e689   MATCH            PASS   CIVCountedPointer_Attach_0065e689
+0065e7f6   WARN STANDIN_LEAF ?SetDynamicCast_0065e7f6@AutoTinyCountedHandle@@QAEXPAU1@@Z (catalog _global::CIVCountedPointer_Attach_0065e7f6; address-only name)
+0065e7f6   MATCH            PASS   CIVCountedPointer_Attach_0065e7f6
+0065e825   WARN STANDIN_LEAF ?SetDynamicCast_0065e825@AutoTinyCountedHandle@@QAEXPAU1@@Z (catalog _global::CIVCountedPointer_Attach_0065e825; address-only name)
+0065e825   MATCH            PASS   CIVCountedPointer_Attach_0065e825
+006684e0   WARN STANDIN_LEAF ?Release_006684e0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_006684e0; address-only name)
+006684e0   MATCH            PASS   CIVCountedPointer_Release_006684e0
+00668560   WARN STANDIN_LEAF ?Release_00668560@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00668560; address-only name)
+00668560   MATCH            PASS   CIVCountedPointer_Release_00668560
+0066bfb0   MATCH            PASS   sub_0066bfb0
+00685130   MATCH            PASS   sub_00685130
+00685250   MATCH            PASS   sub_00685250
+006853b0   WARN STANDIN_LEAF ?Release_006853b0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_006853b0; address-only name)
+006853b0   MATCH            PASS   CIVCountedPointer_Release_006853b0
+00685500   MATCH            PASS   sub_00685500
+006855e0   WARN STANDIN_LEAF ?Release_006855e0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_006855e0; address-only name)
+006855e0   MATCH            PASS   CIVCountedPointer_Release_006855e0
+00695980   WARN STANDIN_LEAF ?Release_00695980@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00695980; address-only name)
+00695980   MATCH            PASS   CIVCountedPointer_Release_00695980
+0069bb30   WARN STANDIN_LEAF ?Release_0069bb30@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0069bb30; address-only name)
+0069bb30   MATCH            PASS   CIVCountedPointer_Release_0069bb30
+0069cc70   WARN STANDIN_LEAF ?DestroyCountedPairValue_0069cc70@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_0069cc70; address-only name)
+0069cc70   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_0069cc70
+0069ccb0   WARN STANDIN_LEAF ?DestroyCountedPairValue_0069ccb0@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_0069ccb0; address-only name)
+0069ccb0   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_0069ccb0
+0069d240   WARN STANDIN_LEAF ?DestroyCountedPairValue_0069d240@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_0069d240; address-only name)
+0069d240   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_0069d240
+006c47c0   WARN STANDIN_LEAF ?Release_006c47c0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_006c47c0; address-only name)
+006c47c0   MATCH            PASS   CIVCountedPointer_Release_006c47c0
+006c4e40   WARN STANDIN_LEAF ?Release_006c4e40@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_006c4e40; address-only name)
+006c4e40   MATCH            PASS   CIVCountedPointer_Release_006c4e40
+006d33a0   WARN STANDIN_LEAF ?Release_006d33a0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_006d33a0; address-only name)
+006d33a0   MATCH            PASS   CIVCountedPointer_Release_006d33a0
+006d36a0   WARN STANDIN_LEAF ?Release_006d36a0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_006d36a0; address-only name)
+006d36a0   MATCH            PASS   CIVCountedPointer_Release_006d36a0
+006d3710   WARN STANDIN_LEAF ?Release_006d3710@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_006d3710; address-only name)
+006d3710   MATCH            PASS   CIVCountedPointer_Release_006d3710
+007090f0   WARN STANDIN_LEAF ?Release_007090f0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_007090f0; address-only name)
+007090f0   MATCH            PASS   CIVCountedPointer_Release_007090f0
+0070f740   WARN STANDIN_LEAF ?Release_0070f740@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0070f740; address-only name)
+0070f740   MATCH            PASS   CIVCountedPointer_Release_0070f740
+0070f7d0   WARN STANDIN_LEAF ?Release_0070f7d0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0070f7d0; address-only name)
+0070f7d0   MATCH            PASS   CIVCountedPointer_Release_0070f7d0
+0072e600   WARN STANDIN_LEAF ?Release_0072e600@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0072e600; address-only name)
+0072e600   MATCH            PASS   CIVCountedPointer_Release_0072e600
+00737650   WARN STANDIN_LEAF ?Release_00737650@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00737650; address-only name)
+00737650   MATCH            PASS   CIVCountedPointer_Release_00737650
+00737e20   WARN STANDIN_LEAF ?DestroyCountedPairValue_00737e20@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_00737e20; address-only name)
+00737e20   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_00737e20
+00737e60   WARN STANDIN_LEAF ?DestroyCountedPairValue_00737e60@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_00737e60; address-only name)
+00737e60   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_00737e60
+00738b70   WARN STANDIN_LEAF ?DestroyCountedPairValue_00738b70@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_00738b70; address-only name)
+00738b70   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_00738b70
+00750b40   WARN STANDIN_LEAF ?Release_00750b40@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00750b40; address-only name)
+00750b40   MATCH            PASS   CIVCountedPointer_Release_00750b40
+007799f0   WARN STANDIN_LEAF ?Release_007799f0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_007799f0; address-only name)
+007799f0   MATCH            PASS   CIVCountedPointer_Release_007799f0
+00788b55   WARN STANDIN_LEAF ?Release_00788b55@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00788b55; address-only name)
+00788b55   MATCH            PASS   CIVCountedPointer_Release_00788b55
+00788cba   WARN STANDIN_LEAF ?Release_00788cba@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00788cba; address-only name)
+00788cba   MATCH            PASS   CIVCountedPointer_Release_00788cba
+0078df90   WARN STANDIN_LEAF ?Release_0078df90@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0078df90; address-only name)
+0078df90   MATCH            PASS   CIVCountedPointer_Release_0078df90
+0078e3c0   WARN STANDIN_LEAF ?Release_0078e3c0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0078e3c0; address-only name)
+0078e3c0   MATCH            PASS   CIVCountedPointer_Release_0078e3c0
+007984b0   WARN STANDIN_LEAF ?Release_007984b0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_007984b0; address-only name)
+007984b0   MATCH            PASS   CIVCountedPointer_Release_007984b0
+007a6bc0   MATCH            PASS   sub_007a6bc0
+007b55f0   WARN STANDIN_LEAF ?Release_007b55f0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_007b55f0; address-only name)
+007b55f0   MATCH            PASS   CIVCountedPointer_Release_007b55f0
+007b82f0   WARN STANDIN_LEAF ?Release_007b82f0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_007b82f0; address-only name)
+007b82f0   MATCH            PASS   CIVCountedPointer_Release_007b82f0
+007be70b   WARN STANDIN_LEAF ?SetDynamicCast_007be70b@AutoTinyCountedHandle@@QAEXPAU1@@Z (catalog _global::CIVCountedPointer_Attach_007be70b; address-only name)
+007be70b   MATCH            PASS   CIVCountedPointer_Attach_007be70b
+007be73a   WARN STANDIN_LEAF ?SetDynamicCast_007be73a@AutoTinyCountedHandle@@QAEXPAU1@@Z (catalog _global::CIVCountedPointer_Attach_007be73a; address-only name)
+007be73a   MATCH            PASS   CIVCountedPointer_Attach_007be73a
+007be769   WARN STANDIN_LEAF ?SetDynamicCast_007be769@AutoTinyCountedHandle@@QAEXPAU1@@Z (catalog _global::CIVCountedPointer_Attach_007be769; address-only name)
+007be769   MATCH            PASS   CIVCountedPointer_Attach_007be769
+007cd8c0   WARN STANDIN_LEAF ?Release_007cd8c0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_007cd8c0; address-only name)
+007cd8c0   MATCH            PASS   CIVCountedPointer_Release_007cd8c0
+007ce340   WARN STANDIN_LEAF ?Release_007ce340@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_007ce340; address-only name)
+007ce340   MATCH            PASS   CIVCountedPointer_Release_007ce340
+007d1160   WARN STANDIN_LEAF ?Release_007d1160@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_007d1160; address-only name)
+007d1160   MATCH            PASS   CIVCountedPointer_Release_007d1160
+007e4ce0   WARN STANDIN_LEAF ?Release_007e4ce0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_007e4ce0; address-only name)
+007e4ce0   MATCH            PASS   CIVCountedPointer_Release_007e4ce0
+007ebd40   WARN STANDIN_LEAF ?Release_007ebd40@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_007ebd40; address-only name)
+007ebd40   MATCH            PASS   CIVCountedPointer_Release_007ebd40
+007f9250   WARN STANDIN_LEAF ?Release_007f9250@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_007f9250; address-only name)
+007f9250   MATCH            PASS   CIVCountedPointer_Release_007f9250
+00801290   WARN STANDIN_LEAF ?Release_00801290@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00801290; address-only name)
+00801290   MATCH            PASS   CIVCountedPointer_Release_00801290
+00801460   WARN STANDIN_LEAF ?Release_00801460@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00801460; address-only name)
+00801460   MATCH            PASS   CIVCountedPointer_Release_00801460
+008248b0   WARN STANDIN_LEAF ?DestroyCountedPairValue_008248b0@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_008248b0; address-only name)
+008248b0   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_008248b0
+00825050   WARN STANDIN_LEAF ?DestroyCountedPairValue_00825050@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_00825050; address-only name)
+00825050   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_00825050
+0083e040   WARN STANDIN_LEAF ?Release_0083e040@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0083e040; address-only name)
+0083e040   MATCH            PASS   CIVCountedPointer_Release_0083e040
+008b14c0   MATCH            PASS   sub_008b14c0
+008c57c0   WARN STANDIN_LEAF ?Release_008c57c0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_008c57c0; address-only name)
+008c57c0   MATCH            PASS   CIVCountedPointer_Release_008c57c0
+008e2c70   WARN STANDIN_LEAF ?Release_008e2c70@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_008e2c70; address-only name)
+008e2c70   MATCH            PASS   CIVCountedPointer_Release_008e2c70
+00d9e9c0   WARN STANDIN_LEAF ?GetIntMember_00d9e9c0@T@@QAEHXZ (catalog NScript::CQ_MinionCampScript::CBriarRose::GetParentScript; generic placeholder)
+00d9e9c0   MATCH            PASS   GetParentScript
+00e54d00   MATCH            PASS   sub_00e54d00
+00e95650   MATCH            PASS   sub_00e95650
+00ed7da0   WARN STANDIN_LEAF ?GetIntMember_00ed7da0@T@@QAEHXZ (catalog NScript::CV_TalentlessBardScript::CTB_Bard::GetParentScript; generic placeholder)
+00ed7da0   MATCH            PASS   GetParentScript
+00f25b30   MATCH            PASS   sub_00f25b30
+00f25e10   WARN STANDIN_LEAF ?ReturnConstant_00f25e10@T@@QAEHXZ (catalog CArenaCreatureDef::GetSizeofClass; generic placeholder)
+00f25e10   MATCH            PASS   GetSizeofClass
+00f26de0   MATCH            PASS   sub_00f26de0
+00f26f30   MATCH            PASS   sub_00f26f30
+
+WINS: 167
+  004044d0 MATCH _global::?Release_004044d0@CIVCP@@QAEXXZ
+  0040e090 MATCH _global::?Release_0040e090@CIVCP@@QAEXXZ
+  0040e480 MATCH _gapscan::?GetIntMember_0040e480@T@@QAEHXZ
+  0040f230 MATCH _global::?Release_0040f230@CIVCP@@QAEXXZ
+  0040f290 MATCH _global::?Release_0040f290@CIVCP@@QAEXXZ
+  00419047 MATCH _global::?Release_00419047@CIVCP@@QAEXXZ
+  0041906e MATCH _global::?Release_0041906e@CIVCP@@QAEXXZ
+  00419554 MATCH _global::?Release_00419554@CIVCP@@QAEXXZ
+  0041ba70 MATCH _global::?Release_0041ba70@CIVCP@@QAEXXZ
+  0041baa0 MATCH _global::?Release_0041baa0@CIVCP@@QAEXXZ
+  0041bae0 MATCH _global::?Release_0041bae0@CIVCP@@QAEXXZ
+  0041bd00 MATCH _global::?Release_0041bd00@CIVCP@@QAEXXZ
+  0041bd60 MATCH _global::?Release_0041bd60@CIVCP@@QAEXXZ
+  00428b1f MATCH _global::?Release_00428b1f@CIVCP@@QAEXXZ
+  00428b37 MATCH _global::?Release_00428b37@CIVCP@@QAEXXZ
+  00428bd2 MATCH _global::?Release_00428bd2@CIVCP@@QAEXXZ
+  00428bea MATCH _global::?Release_00428bea@CIVCP@@QAEXXZ
+  00428c02 MATCH _global::?Release_00428c02@CIVCP@@QAEXXZ
+  00428c1a MATCH _global::?Release_00428c1a@CIVCP@@QAEXXZ
+  00428c8f MATCH _global::?Release_00428c8f@CIVCP@@QAEXXZ
+  00428ca7 MATCH _global::?Release_00428ca7@CIVCP@@QAEXXZ
+  004299f0 MATCH _global::?Release_004299f0@CIVCP@@QAEXXZ
+  00429a10 MATCH _global::?Release_00429a10@CIVCP@@QAEXXZ
+  00429caf MATCH _global::?Release_00429caf@CIVCP@@QAEXXZ
+  00429cc7 MATCH _global::?Release_00429cc7@CIVCP@@QAEXXZ
+  00429d3c MATCH _global::?Release_00429d3c@CIVCP@@QAEXXZ
+  00429d59 MATCH _global::?Release_00429d59@CIVCP@@QAEXXZ
+  00429d71 MATCH _global::?Release_00429d71@CIVCP@@QAEXXZ
+  00429d93 MATCH _global::?Release_00429d93@CIVCP@@QAEXXZ
+  00429dce MATCH _global::?Release_00429dce@CIVCP@@QAEXXZ
+  00429de6 MATCH _global::?Release_00429de6@CIVCP@@QAEXXZ
+  00429dfe MATCH _global::?Release_00429dfe@CIVCP@@QAEXXZ
+  0042f804 MATCH _gapscan::?GetIntMember_0042f804@T@@QAEHXZ
+  0042f86f MATCH _global::?Release_0042f86f@CIVCP@@QAEXXZ
+  0042fb80 MATCH _global::?Release_0042fb80@CIVCP@@QAEXXZ
+  0042fc4e MATCH _global::?Release_0042fc4e@CIVCP@@QAEXXZ
+  004361b0 MATCH _gapscan::?GetIntMember_004361b0@T@@QAEHXZ
+  0043c440 MATCH _gapscan::?GetIntMember_0043c440@T@@QAEHXZ
+  0043c4d0 MATCH _gapscan::?GetIntMember_0043c4d0@T@@QAEHXZ
+  0043c590 MATCH _gapscan::?GetIntMember_0043c590@T@@QAEHXZ
+  0043c6b0 MATCH _gapscan::?GetIntMember_0043c6b0@T@@QAEHXZ
+  0043c740 MATCH _gapscan::?GetIntMember_0043c740@T@@QAEHXZ
+  0043cc20 MATCH _global::?Release_0043cc20@CIVCP@@QAEXXZ
+  0043ccb0 MATCH _gapscan::?GetIntMember_0043ccb0@T@@QAEHXZ
+  0043e550 MATCH _global::?Release_0043e550@CIVCP@@QAEXXZ
+  0043eea0 MATCH _global::?Release_0043eea0@CIVCP@@QAEXXZ
+  0043f050 MATCH _global::?Release_0043f050@CIVCP@@QAEXXZ
+  0043f160 MATCH _global::?Release_0043f160@CIVCP@@QAEXXZ
+  00447e00 RELOCATION_MATCH _global::?DestroyCountedPairValue_00447e00@@YIXPAUPair@@@Z
+  00448410 RELOCATION_MATCH _global::?DestroyCountedPairValue_00448410@@YIXPAUPair@@@Z
+  0048544c MATCH _gapscan::?GetIntMember_0048544c@T@@QAEHXZ
+  0049aca0 MATCH _gapscan::?GetIntMember_0049aca0@T@@QAEHXZ
+  004a9810 MATCH _global::?Release_004a9810@CIVCP@@QAEXXZ
+  004a9850 MATCH _global::?Release_004a9850@CIVCP@@QAEXXZ
+  004a9940 MATCH _global::?Release_004a9940@CIVCP@@QAEXXZ
+  004a99b0 MATCH _global::?Release_004a99b0@CIVCP@@QAEXXZ
+  004abe10 RELOCATION_MATCH _global::?DestroyCountedPairValue_004abe10@@YIXPAUPair@@@Z
+  004ad310 RELOCATION_MATCH _global::?DestroyCountedPairValue_004ad310@@YIXPAUPair@@@Z
+  004aefa0 MATCH _gapscan::?GetIntMember_004aefa0@T@@QAEHXZ
+  004c15f0 MATCH _global::?Release_004c15f0@CIVCP@@QAEXXZ
+  004c16d0 MATCH _global::?Release_004c16d0@CIVCP@@QAEXXZ
+  004c2450 MATCH _global::?Release_004c2450@CIVCP@@QAEXXZ
+  0050bd80 MATCH _gapscan::?GetIntMember_0050bd80@T@@QAEHXZ
+  00513ff0 RELOCATION_MATCH _global::?DestroyCountedPairValue_00513ff0@@YIXPAUPair@@@Z
+  005175e0 RELOCATION_MATCH _global::?DestroyCountedPairValue_005175e0@@YIXPAUPair@@@Z
+  00550b80 MATCH _gapscan::?NUISystem_CMesh_GetIntMember_00550b80@T@@QAEHXZ
+  005531c0 RELOCATION_MATCH _global::?DestroyCountedPairValue_005531c0@@YIXPAUPair@@@Z
+  00553570 RELOCATION_MATCH _global::?DestroyCountedPairValue_00553570@@YIXPAUPair@@@Z
+  00565d90 RELOCATION_MATCH _global::?DestroyCountedPairValue_00565d90@@YIXPAUPair@@@Z
+  005670e0 RELOCATION_MATCH _global::?DestroyCountedPairValue_005670e0@@YIXPAUPair@@@Z
+  0056a760 MATCH _gapscan::?GetIntMember_0056a760@T@@QAEHXZ
+  0056c100 MATCH _global::?Release_0056c100@CIVCP@@QAEXXZ
+  0056c920 MATCH _global::?Release_0056c920@CIVCP@@QAEXXZ
+  0057f38c MATCH _global::?Release_0057f38c@CIVCP@@QAEXXZ
+  0057f3e3 MATCH _global::?Release_0057f3e3@CIVCP@@QAEXXZ
+  0057f454 MATCH _global::?Release_0057f454@CIVCP@@QAEXXZ
+  00581928 MATCH _gapscan::?ReturnConstant_00581928@T@@QAEHXZ
+  00592099 MATCH _global::?Release_00592099@CIVCP@@QAEXXZ
+  005929ae MATCH _global::?Release_005929ae@CIVCP@@QAEXXZ
+  005929f0 MATCH _global::?Release_005929f0@CIVCP@@QAEXXZ
+  005b121d MATCH _global::?Release_005b121d@CIVCP@@QAEXXZ
+  005b16be MATCH _global::?Release_005b16be@CIVCP@@QAEXXZ
+  005b19d9 MATCH _global::?SetDynamicCast_005b19d9@AutoTinyCountedHandle@@QAEXPAU1@@Z
+  005b1a08 MATCH _global::?SetDynamicCast_005b1a08@AutoTinyCountedHandle@@QAEXPAU1@@Z
+  005b9d8c MATCH _global::?Release_005b9d8c@CIVCP@@QAEXXZ
+  005ba54a MATCH _global::?Release_005ba54a@CIVCP@@QAEXXZ
+  005ba957 MATCH _global::?SetDynamicCast_005ba957@AutoTinyCountedHandle@@QAEXPAU1@@Z
+  005c03f7 MATCH _global::?Release_005c03f7@CIVCP@@QAEXXZ
+  005cbd65 MATCH _global::?Release_005cbd65@CIVCP@@QAEXXZ
+  005cbf0a MATCH _global::?Release_005cbf0a@CIVCP@@QAEXXZ
+  005cc5e8 MATCH _gapscan::?GetIntMember_005cc5e8@T@@QAEHXZ
+  005d9ef0 MATCH _global::?Release_005d9ef0@CIVCP@@QAEXXZ
+  005f7efa MATCH _global::?Release_005f7efa@CIVCP@@QAEXXZ
+  005f8121 MATCH _global::?SetDynamicCast_005f8121@AutoTinyCountedHandle@@QAEXPAU1@@Z
+  005f834a MATCH _global::?SetDynamicCast_005f834a@AutoTinyCountedHandle@@QAEXPAU1@@Z
+  005f8379 MATCH _global::?SetDynamicCast_005f8379@AutoTinyCountedHandle@@QAEXPAU1@@Z
+  005f83a8 MATCH _global::?SetDynamicCast_005f83a8@AutoTinyCountedHandle@@QAEXPAU1@@Z
+  00637140 MATCH _gapscan::?GetIntMember_00637140@T@@QAEHXZ
+  0063f010 MATCH _global::?Release_0063f010@CIVCP@@QAEXXZ
+  00654871 MATCH _global::?Release_00654871@CIVCP@@QAEXXZ
+  0065d1ce MATCH _global::?Release_0065d1ce@CIVCP@@QAEXXZ
+  0065d278 MATCH _global::?Release_0065d278@CIVCP@@QAEXXZ
+  0065d2c7 MATCH _global::?Release_0065d2c7@CIVCP@@QAEXXZ
+  0065e689 MATCH _global::?SetDynamicCast_0065e689@AutoTinyCountedHandle@@QAEXPAU1@@Z
+  0065e7f6 MATCH _global::?SetDynamicCast_0065e7f6@AutoTinyCountedHandle@@QAEXPAU1@@Z
+  0065e825 MATCH _global::?SetDynamicCast_0065e825@AutoTinyCountedHandle@@QAEXPAU1@@Z
+  006684e0 MATCH _global::?Release_006684e0@CIVCP@@QAEXXZ
+  00668560 MATCH _global::?Release_00668560@CIVCP@@QAEXXZ
+  0066bfb0 MATCH _gapscan::?GetIntMember_0066bfb0@T@@QAEHXZ
+  00685130 MATCH _gapscan::?GetIntMember_00685130@T@@QAEHXZ
+  00685250 MATCH _gapscan::?GetIntMember_00685250@T@@QAEHXZ
+  006853b0 MATCH _global::?Release_006853b0@CIVCP@@QAEXXZ
+  00685500 MATCH _gapscan::?GetIntMember_00685500@T@@QAEHXZ
+  006855e0 MATCH _global::?Release_006855e0@CIVCP@@QAEXXZ
+  00695980 MATCH _global::?Release_00695980@CIVCP@@QAEXXZ
+  0069bb30 MATCH _global::?Release_0069bb30@CIVCP@@QAEXXZ
+  0069cc70 RELOCATION_MATCH _global::?DestroyCountedPairValue_0069cc70@@YIXPAUPair@@@Z
+  0069ccb0 RELOCATION_MATCH _global::?DestroyCountedPairValue_0069ccb0@@YIXPAUPair@@@Z
+  0069d240 RELOCATION_MATCH _global::?DestroyCountedPairValue_0069d240@@YIXPAUPair@@@Z
+  006c47c0 MATCH _global::?Release_006c47c0@CIVCP@@QAEXXZ
+  006c4e40 MATCH _global::?Release_006c4e40@CIVCP@@QAEXXZ
+  006d33a0 MATCH _global::?Release_006d33a0@CIVCP@@QAEXXZ
+  006d36a0 MATCH _global::?Release_006d36a0@CIVCP@@QAEXXZ
+  006d3710 MATCH _global::?Release_006d3710@CIVCP@@QAEXXZ
+  007090f0 MATCH _global::?Release_007090f0@CIVCP@@QAEXXZ
+  0070f740 MATCH _global::?Release_0070f740@CIVCP@@QAEXXZ
+  0070f7d0 MATCH _global::?Release_0070f7d0@CIVCP@@QAEXXZ
+  0072e600 MATCH _global::?Release_0072e600@CIVCP@@QAEXXZ
+  00737650 MATCH _global::?Release_00737650@CIVCP@@QAEXXZ
+  00737e20 RELOCATION_MATCH _global::?DestroyCountedPairValue_00737e20@@YIXPAUPair@@@Z
+  00737e60 RELOCATION_MATCH _global::?DestroyCountedPairValue_00737e60@@YIXPAUPair@@@Z
+  00738b70 RELOCATION_MATCH _global::?DestroyCountedPairValue_00738b70@@YIXPAUPair@@@Z
+  00750b40 MATCH _global::?Release_00750b40@CIVCP@@QAEXXZ
+  007799f0 MATCH _global::?Release_007799f0@CIVCP@@QAEXXZ
+  00788b55 MATCH _global::?Release_00788b55@CIVCP@@QAEXXZ
+  00788cba MATCH _global::?Release_00788cba@CIVCP@@QAEXXZ
+  0078df90 MATCH _global::?Release_0078df90@CIVCP@@QAEXXZ
+  0078e3c0 MATCH _global::?Release_0078e3c0@CIVCP@@QAEXXZ
+  007984b0 MATCH _global::?Release_007984b0@CIVCP@@QAEXXZ
+  007a6bc0 MATCH _gapscan::?GetIntMember_007a6bc0@T@@QAEHXZ
+  007b55f0 MATCH _global::?Release_007b55f0@CIVCP@@QAEXXZ
+  007b82f0 MATCH _global::?Release_007b82f0@CIVCP@@QAEXXZ
+  007be70b MATCH _global::?SetDynamicCast_007be70b@AutoTinyCountedHandle@@QAEXPAU1@@Z
+  007be73a MATCH _global::?SetDynamicCast_007be73a@AutoTinyCountedHandle@@QAEXPAU1@@Z
+  007be769 MATCH _global::?SetDynamicCast_007be769@AutoTinyCountedHandle@@QAEXPAU1@@Z
+  007cd8c0 MATCH _global::?Release_007cd8c0@CIVCP@@QAEXXZ
+  007ce340 MATCH _global::?Release_007ce340@CIVCP@@QAEXXZ
+  007d1160 MATCH _global::?Release_007d1160@CIVCP@@QAEXXZ
+  007e4ce0 MATCH _global::?Release_007e4ce0@CIVCP@@QAEXXZ
+  007ebd40 MATCH _global::?Release_007ebd40@CIVCP@@QAEXXZ
+  007f9250 MATCH _global::?Release_007f9250@CIVCP@@QAEXXZ
+  00801290 MATCH _global::?Release_00801290@CIVCP@@QAEXXZ
+  00801460 MATCH _global::?Release_00801460@CIVCP@@QAEXXZ
+  008248b0 RELOCATION_MATCH _global::?DestroyCountedPairValue_008248b0@@YIXPAUPair@@@Z
+  00825050 RELOCATION_MATCH _global::?DestroyCountedPairValue_00825050@@YIXPAUPair@@@Z
+  0083e040 MATCH _global::?Release_0083e040@CIVCP@@QAEXXZ
+  008b14c0 MATCH _gapscan::?GetIntMember_008b14c0@T@@QAEHXZ
+  008c57c0 MATCH _global::?Release_008c57c0@CIVCP@@QAEXXZ
+  008e2c70 MATCH _global::?Release_008e2c70@CIVCP@@QAEXXZ
+  00d9e9c0 MATCH _gapscan::?GetIntMember_00d9e9c0@T@@QAEHXZ
+  00e54d00 MATCH _gapscan::?ReturnConstant_00e54d00@T@@QAEHXZ
+  00e95650 MATCH _gapscan::?GetIntMember_00e95650@T@@QAEHXZ
+  00ed7da0 MATCH _gapscan::?GetIntMember_00ed7da0@T@@QAEHXZ
+  00f25b30 MATCH _gapscan::?ReturnConstant_00f25b30@T@@QAEHXZ
+  00f25e10 MATCH _gapscan::?ReturnConstant_00f25e10@T@@QAEHXZ
+  00f26de0 MATCH _gapscan::?ReturnConstant_00f26de0@T@@QAEHXZ
+  00f26f30 MATCH _gapscan::?ReturnConstant_00f26f30@T@@QAEHXZ

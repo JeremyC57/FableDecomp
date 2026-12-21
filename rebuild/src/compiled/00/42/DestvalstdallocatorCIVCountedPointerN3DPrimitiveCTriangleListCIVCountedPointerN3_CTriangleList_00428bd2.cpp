@@ -1,5 +1,11 @@
 #pragma optimize("s",on)
-// Leaf: ?Release@CIVCP@@QAEXXZ
+// Leaf: ?Release_00428bd2@CIVCP@@QAEXXZ
+// Name: Release_00428bd2 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+//   <stem>_<address>; the stem (Release) says what the body does. descriptive_names.tsv basis generated:link-only:template=CDefPointer::Release*|CDefPointer::~CDefPointer; later evidence replaces it.
+//   The body equals several template members (CDefPointer::Release*, CDefPointer::~CDefPointer; * = matched only through descriptive rows); the member and
+//   its T are not determinable. No exe reference reaches this address.
+//   The class token CIVCP is a pre-existing stand-in, kept because renaming it would move other symbols.
 // CIVCountedPointer<T>::Release — drop the held ref, then clear the slot.
 // __fastcall this=ecx, no args. this+0 = ctl block; block [0]=vptr, [4]=refcount.
 struct Obj {
@@ -9,9 +15,9 @@ struct Obj {
 };
 struct CIVCP {
     Obj* p;
-    void Release();
+    void Release_00428bd2();
 };
-void CIVCP::Release() {
+void CIVCP::Release_00428bd2() {
     Obj* cur = this->p;
     if (cur) {
         if (--cur->rc == 0) cur->v1();

@@ -1,0 +1,135 @@
+addr       parity           behav  name
+0044c180   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+0044c180   WARN STANDIN_LEAF ?Release_0044c180@@YIXPAUCIVCountedPointer@@@Z (catalog _global::CIVCountedPointer_Release_0044c180; address-only name)
+0044c180   MATCH            PASS   CIVCountedPointer_Release_0044c180
+0044f6e0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+0044f6e0   WARN STANDIN_LEAF ?Release_0044f6e0@@YIXPAUCIVCountedPointer@@@Z (catalog _global::CIVCountedPointer_Release_0044f6e0; address-only name)
+0044f6e0   MATCH            PASS   CIVCountedPointer_Release_0044f6e0
+004852fb   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveBase (use engine/CEngineInternalPrimitiveBase.h)
+004852fb   WARN STANDIN_LEAF ?ReturnZeroChar_004852fb@T@@QAEDXZ (catalog CEngineInternalPrimitiveBase::AddChildPrimitive; generic placeholder)
+004852fb   MATCH            PASS   AddChildPrimitive
+004853e9   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveBase (use engine/CEngineInternalPrimitiveBase.h)
+004853e9   WARN STANDIN_LEAF ?ReturnZeroChar_004853e9@T@@QAEDXZ (catalog CEngineInternalPrimitiveBase::AddChildPrimitive; generic placeholder)
+004853e9   MATCH            PASS   AddChildPrimitive
+0049373e   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveBase (use engine/CEngineInternalPrimitiveBase.h)
+0049373e   WARN STANDIN_LEAF ?ReturnZeroChar_0049373e@T@@QAEDXZ (catalog CEngineInternalPrimitiveBase::AddChildPrimitive; generic placeholder)
+0049373e   MATCH            PASS   AddChildPrimitive
+0049374f   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveBase (use engine/CEngineInternalPrimitiveBase.h)
+0049374f   WARN STANDIN_LEAF ?ReturnZeroChar_0049374f@T@@QAEDXZ (catalog CEngineInternalPrimitiveBase::AddChildPrimitive; generic placeholder)
+0049374f   MATCH            PASS   AddChildPrimitive
+00493760   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveBase (use engine/CEngineInternalPrimitiveBase.h)
+00493760   WARN STANDIN_LEAF ?ReturnZeroChar_00493760@T@@QAEDXZ (catalog CEngineInternalPrimitiveBase::AddChildPrimitive; generic placeholder)
+00493760   MATCH            PASS   AddChildPrimitive
+004d79c6   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveBase (use engine/CEngineInternalPrimitiveBase.h)
+004d79c6   WARN STANDIN_LEAF ?ReturnZeroChar_004d79c6@T@@QAEDXZ (catalog CEngineInternalPrimitiveBase::AddChildPrimitive; generic placeholder)
+004d79c6   MATCH            PASS   AddChildPrimitive
+004d79d7   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveBase (use engine/CEngineInternalPrimitiveBase.h)
+004d79d7   WARN STANDIN_LEAF ?ReturnZeroChar_004d79d7@T@@QAEDXZ (catalog CEngineInternalPrimitiveBase::AddChildPrimitive; generic placeholder)
+004d79d7   MATCH            PASS   AddChildPrimitive
+004d79e8   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveBase (use engine/CEngineInternalPrimitiveBase.h)
+004d79e8   WARN STANDIN_LEAF ?ReturnZeroChar_004d79e8@T@@QAEDXZ (catalog CEngineInternalPrimitiveBase::AddChildPrimitive; generic placeholder)
+004d79e8   MATCH            PASS   AddChildPrimitive
+00578ce6   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveBase (use engine/CEngineInternalPrimitiveBase.h)
+00578ce6   WARN STANDIN_LEAF ?ReturnZeroChar_00578ce6@T@@QAEDXZ (catalog CEngineInternalPrimitiveBase::AddChildPrimitive; generic placeholder)
+00578ce6   MATCH            PASS   AddChildPrimitive
+00578d41   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveBase (use engine/CEngineInternalPrimitiveBase.h)
+00578d41   WARN STANDIN_LEAF ?ReturnZeroChar_00578d41@T@@QAEDXZ (catalog CEngineInternalPrimitiveBase::AddChildPrimitive; generic placeholder)
+00578d41   MATCH            PASS   AddChildPrimitive
+00578d52   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveBase (use engine/CEngineInternalPrimitiveBase.h)
+00578d52   WARN STANDIN_LEAF ?ReturnZeroChar_00578d52@T@@QAEDXZ (catalog CEngineInternalPrimitiveBase::AddChildPrimitive; generic placeholder)
+00578d52   MATCH            PASS   AddChildPrimitive
+0057ed0b   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+0057ed0b   WARN STANDIN_LEAF ?Release_0057ed0b@@YIXPAUCIVCountedPointer@@@Z (catalog _global::CIVCountedPointer_Release_0057ed0b; address-only name)
+0057ed0b   MATCH            PASS   CIVCountedPointer_Release_0057ed0b
+0057f0d7   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveBase (use engine/CEngineInternalPrimitiveBase.h)
+0057f0d7   WARN STANDIN_LEAF ?ReturnZeroChar_0057f0d7@T@@QAEDXZ (catalog CEngineInternalPrimitiveBase::AddChildPrimitive; generic placeholder)
+0057f0d7   MATCH            PASS   AddChildPrimitive
+0057f0e8   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveBase (use engine/CEngineInternalPrimitiveBase.h)
+0057f0e8   WARN STANDIN_LEAF ?ReturnZeroChar_0057f0e8@T@@QAEDXZ (catalog CEngineInternalPrimitiveBase::AddChildPrimitive; generic placeholder)
+0057f0e8   MATCH            PASS   AddChildPrimitive
+00592875   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveBase (use engine/CEngineInternalPrimitiveBase.h)
+00592875   WARN STANDIN_LEAF ?ReturnZeroChar_00592875@T@@QAEDXZ (catalog CEngineInternalPrimitiveBase::AddChildPrimitive; generic placeholder)
+00592875   MATCH            PASS   AddChildPrimitive
+00592886   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveBase (use engine/CEngineInternalPrimitiveBase.h)
+00592886   WARN STANDIN_LEAF ?ReturnZeroChar_00592886@T@@QAEDXZ (catalog CEngineInternalPrimitiveBase::AddChildPrimitive; generic placeholder)
+00592886   MATCH            PASS   AddChildPrimitive
+00592897   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveBase (use engine/CEngineInternalPrimitiveBase.h)
+00592897   WARN STANDIN_LEAF ?ReturnZeroChar_00592897@T@@QAEDXZ (catalog CEngineInternalPrimitiveBase::AddChildPrimitive; generic placeholder)
+00592897   MATCH            PASS   AddChildPrimitive
+0059aa32   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveBase (use engine/CEngineInternalPrimitiveBase.h)
+0059aa32   WARN STANDIN_LEAF ?ReturnZeroChar_0059aa32@T@@QAEDXZ (catalog CEngineInternalPrimitiveBase::AddChildPrimitive; generic placeholder)
+0059aa32   MATCH            PASS   AddChildPrimitive
+0059aae8   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveBase (use engine/CEngineInternalPrimitiveBase.h)
+0059aae8   WARN STANDIN_LEAF ?ReturnZeroChar_0059aae8@T@@QAEDXZ (catalog CEngineInternalPrimitiveBase::AddChildPrimitive; generic placeholder)
+0059aae8   MATCH            PASS   AddChildPrimitive
+0059ab1f   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveBase (use engine/CEngineInternalPrimitiveBase.h)
+0059ab1f   WARN STANDIN_LEAF ?ReturnZeroChar_0059ab1f@T@@QAEDXZ (catalog CEngineInternalPrimitiveBase::AddChildPrimitive; generic placeholder)
+0059ab1f   MATCH            PASS   AddChildPrimitive
+0059ab30   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveBase (use engine/CEngineInternalPrimitiveBase.h)
+0059ab30   WARN STANDIN_LEAF ?ReturnZeroChar_0059ab30@T@@QAEDXZ (catalog CEngineInternalPrimitiveBase::AddChildPrimitive; generic placeholder)
+0059ab30   MATCH            PASS   AddChildPrimitive
+005f7d41   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveBase (use engine/CEngineInternalPrimitiveBase.h)
+005f7d41   WARN STANDIN_LEAF ?ReturnZeroChar_005f7d41@T@@QAEDXZ (catalog CEngineInternalPrimitiveBase::AddChildPrimitive; generic placeholder)
+005f7d41   MATCH            PASS   AddChildPrimitive
+005f7d52   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveBase (use engine/CEngineInternalPrimitiveBase.h)
+005f7d52   WARN STANDIN_LEAF ?ReturnZeroChar_005f7d52@T@@QAEDXZ (catalog CEngineInternalPrimitiveBase::AddChildPrimitive; generic placeholder)
+005f7d52   MATCH            PASS   AddChildPrimitive
+005f7d63   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveBase (use engine/CEngineInternalPrimitiveBase.h)
+005f7d63   WARN STANDIN_LEAF ?ReturnZeroChar_005f7d63@T@@QAEDXZ (catalog CEngineInternalPrimitiveBase::AddChildPrimitive; generic placeholder)
+005f7d63   MATCH            PASS   AddChildPrimitive
+005f7d74   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveBase (use engine/CEngineInternalPrimitiveBase.h)
+005f7d74   WARN STANDIN_LEAF ?ReturnZeroChar_005f7d74@T@@QAEDXZ (catalog CEngineInternalPrimitiveBase::AddChildPrimitive; generic placeholder)
+005f7d74   MATCH            PASS   AddChildPrimitive
+005f7dc3   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveBase (use engine/CEngineInternalPrimitiveBase.h)
+005f7dc3   WARN STANDIN_LEAF ?ReturnZeroChar_005f7dc3@T@@QAEDXZ (catalog CEngineInternalPrimitiveBase::AddChildPrimitive; generic placeholder)
+005f7dc3   MATCH            PASS   AddChildPrimitive
+005f7e12   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveBase (use engine/CEngineInternalPrimitiveBase.h)
+005f7e12   WARN STANDIN_LEAF ?ReturnZeroChar_005f7e12@T@@QAEDXZ (catalog CEngineInternalPrimitiveBase::AddChildPrimitive; generic placeholder)
+005f7e12   MATCH            PASS   AddChildPrimitive
+00654f34   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveBase (use engine/CEngineInternalPrimitiveBase.h)
+00654f34   WARN STANDIN_LEAF ?ReturnZeroChar_00654f34@T@@QAEDXZ (catalog CEngineInternalPrimitiveBase::AddChildPrimitive; generic placeholder)
+00654f34   MATCH            PASS   AddChildPrimitive
+00654f46   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveBase (use engine/CEngineInternalPrimitiveBase.h)
+00654f46   WARN STANDIN_LEAF ?ReturnZeroChar_00654f46@T@@QAEDXZ (catalog CEngineInternalPrimitiveBase::AddChildPrimitive; generic placeholder)
+00654f46   MATCH            PASS   AddChildPrimitive
+00654f57   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveBase (use engine/CEngineInternalPrimitiveBase.h)
+00654f57   WARN STANDIN_LEAF ?ReturnZeroChar_00654f57@T@@QAEDXZ (catalog CEngineInternalPrimitiveBase::AddChildPrimitive; generic placeholder)
+00654f57   MATCH            PASS   AddChildPrimitive
+0065d966   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveBase (use engine/CEngineInternalPrimitiveBase.h)
+0065d966   WARN STANDIN_LEAF ?ReturnZeroChar_0065d966@T@@QAEDXZ (catalog CEngineInternalPrimitiveBase::AddChildPrimitive; generic placeholder)
+0065d966   MATCH            PASS   AddChildPrimitive
+
+WINS: 33
+  0044c180 MATCH _global::?Release_0044c180@@YIXPAUCIVCountedPointer@@@Z
+  0044f6e0 MATCH _global::?Release_0044f6e0@@YIXPAUCIVCountedPointer@@@Z
+  004852fb MATCH CEngineInternalPrimitiveBase::?ReturnZeroChar_004852fb@T@@QAEDXZ
+  004853e9 MATCH CEngineInternalPrimitiveBase::?ReturnZeroChar_004853e9@T@@QAEDXZ
+  0049373e MATCH CEngineInternalPrimitiveBase::?ReturnZeroChar_0049373e@T@@QAEDXZ
+  0049374f MATCH CEngineInternalPrimitiveBase::?ReturnZeroChar_0049374f@T@@QAEDXZ
+  00493760 MATCH CEngineInternalPrimitiveBase::?ReturnZeroChar_00493760@T@@QAEDXZ
+  004d79c6 MATCH CEngineInternalPrimitiveBase::?ReturnZeroChar_004d79c6@T@@QAEDXZ
+  004d79d7 MATCH CEngineInternalPrimitiveBase::?ReturnZeroChar_004d79d7@T@@QAEDXZ
+  004d79e8 MATCH CEngineInternalPrimitiveBase::?ReturnZeroChar_004d79e8@T@@QAEDXZ
+  00578ce6 MATCH CEngineInternalPrimitiveBase::?ReturnZeroChar_00578ce6@T@@QAEDXZ
+  00578d41 MATCH CEngineInternalPrimitiveBase::?ReturnZeroChar_00578d41@T@@QAEDXZ
+  00578d52 MATCH CEngineInternalPrimitiveBase::?ReturnZeroChar_00578d52@T@@QAEDXZ
+  0057ed0b MATCH _global::?Release_0057ed0b@@YIXPAUCIVCountedPointer@@@Z
+  0057f0d7 MATCH CEngineInternalPrimitiveBase::?ReturnZeroChar_0057f0d7@T@@QAEDXZ
+  0057f0e8 MATCH CEngineInternalPrimitiveBase::?ReturnZeroChar_0057f0e8@T@@QAEDXZ
+  00592875 MATCH CEngineInternalPrimitiveBase::?ReturnZeroChar_00592875@T@@QAEDXZ
+  00592886 MATCH CEngineInternalPrimitiveBase::?ReturnZeroChar_00592886@T@@QAEDXZ
+  00592897 MATCH CEngineInternalPrimitiveBase::?ReturnZeroChar_00592897@T@@QAEDXZ
+  0059aa32 MATCH CEngineInternalPrimitiveBase::?ReturnZeroChar_0059aa32@T@@QAEDXZ
+  0059aae8 MATCH CEngineInternalPrimitiveBase::?ReturnZeroChar_0059aae8@T@@QAEDXZ
+  0059ab1f MATCH CEngineInternalPrimitiveBase::?ReturnZeroChar_0059ab1f@T@@QAEDXZ
+  0059ab30 MATCH CEngineInternalPrimitiveBase::?ReturnZeroChar_0059ab30@T@@QAEDXZ
+  005f7d41 MATCH CEngineInternalPrimitiveBase::?ReturnZeroChar_005f7d41@T@@QAEDXZ
+  005f7d52 MATCH CEngineInternalPrimitiveBase::?ReturnZeroChar_005f7d52@T@@QAEDXZ
+  005f7d63 MATCH CEngineInternalPrimitiveBase::?ReturnZeroChar_005f7d63@T@@QAEDXZ
+  005f7d74 MATCH CEngineInternalPrimitiveBase::?ReturnZeroChar_005f7d74@T@@QAEDXZ
+  005f7dc3 MATCH CEngineInternalPrimitiveBase::?ReturnZeroChar_005f7dc3@T@@QAEDXZ
+  005f7e12 MATCH CEngineInternalPrimitiveBase::?ReturnZeroChar_005f7e12@T@@QAEDXZ
+  00654f34 MATCH CEngineInternalPrimitiveBase::?ReturnZeroChar_00654f34@T@@QAEDXZ
+  00654f46 MATCH CEngineInternalPrimitiveBase::?ReturnZeroChar_00654f46@T@@QAEDXZ
+  00654f57 MATCH CEngineInternalPrimitiveBase::?ReturnZeroChar_00654f57@T@@QAEDXZ
+  0065d966 MATCH CEngineInternalPrimitiveBase::?ReturnZeroChar_0065d966@T@@QAEDXZ

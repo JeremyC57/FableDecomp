@@ -1,5 +1,11 @@
 // CIVCountedPointer<T>::Release() -- drop our reference to the intrusively counted object and empty the pointer
-// Leaf: ?Release@CIVCP@@QAEXXZ
+// Leaf: ?Release_004044d0@CIVCP@@QAEXXZ
+// Name: Release_004044d0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+//   <stem>_<address>; the stem (Release) says what the body does. descriptive_names.tsv basis generated:link-only:template=CDefPointer::Release|CDefPointer::~CDefPointer|CIVCountedPointer::Release*|CIVCountedPointer::~CIVCountedPointer*; later evidence replaces it.
+//   The body equals several template members (CDefPointer::Release, CDefPointer::~CDefPointer, CIVCountedPointer::Release*, CIVCountedPointer::~CIVCountedPointer*; * = matched only through descriptive rows); the member and
+//   its T are not determinable. No exe reference reaches this address.
+//   The class token CIVCP is a pre-existing stand-in, kept because renaming it would move other symbols.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004044D0, 27 bytes. Callees: vtable slot 1 of the pointee (its self-delete), indirect.
 //
 // CIVCountedPointer holds a single word: an object that carries its own reference count right after
@@ -18,9 +24,9 @@ struct Obj {
 };
 struct CIVCP {
     Obj* p;                 // the shared object, or null
-    void Release();
+    void Release_004044d0();
 };
-void CIVCP::Release() {
+void CIVCP::Release_004044d0() {
     Obj* cur = this->p;
     if (cur) {
         // Last holder: the object deletes itself.

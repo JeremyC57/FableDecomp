@@ -1,5 +1,10 @@
 #pragma optimize("s",on)
-// Leaf: ?Dest_val@@YIXPAUCIVCountedPointer@@@Z
+// Leaf: ?Release_0057ed0b@@YIXPAUCIVCountedPointer@@@Z
+// Name: Release_0057ed0b is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+//   <stem>_<address>; the stem (Release) says what the body does. descriptive_names.tsv basis generated:link-only:template=CDefPointer::Release*|CDefPointer::~CDefPointer; later evidence replaces it.
+//   The body equals several template members (CDefPointer::Release*, CDefPointer::~CDefPointer; * = matched only through descriptive rows); the member and
+//   its T are not determinable. No exe reference reaches this address.
 // Byte-exact reconstruction of _Dest_val<allocator<CIVCountedPointer<CTriangleList>>, CIVCountedPointer<CTriangleList>*>
 // retail 0x0057ed0b
 //
@@ -18,7 +23,7 @@ struct CIVCountedPointer {
 
 // __fastcall: self (the counted pointer holder) arrives in ecx.
 // (second allocator/edx arg unused by codegen)
-void __fastcall Dest_val(CIVCountedPointer* self)
+void __fastcall Release_0057ed0b(CIVCountedPointer* self)
 {
     CTriangleList* p = self->ptr;
     if (p != 0) {

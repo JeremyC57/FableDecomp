@@ -5,7 +5,7 @@ struct CIVCountedPointer { Counted* p; };
 
 static int g_released = 0;
 
-void __fastcall Dest_val(CIVCountedPointer* self)
+void __fastcall Release_0044f6e0(CIVCountedPointer* self)
 {
     Counted* c = self->p;
     if (c) {
@@ -26,19 +26,19 @@ int main()
 
     /* case 1: null pointer -> no crash, stays null */
     CIVCountedPointer a; a.p = 0;
-    Dest_val(&a);
+    Release_0044f6e0(&a);
     if (a.p != 0) { std::printf("FAIL null\n"); return 1; }
 
     /* case 2: refs=2 -> decremented to 1, no release, cleared */
     Counted c2; c2.vtbl = vt; c2.refs = 2;
     CIVCountedPointer b; b.p = &c2;
-    Dest_val(&b);
+    Release_0044f6e0(&b);
     if (c2.refs != 1 || b.p != 0 || g_released != 0) { std::printf("FAIL refs2\n"); return 1; }
 
     /* case 3: refs=1 -> decremented to 0, release called, cleared */
     Counted c3; c3.vtbl = vt; c3.refs = 1;
     CIVCountedPointer d; d.p = &c3;
-    Dest_val(&d);
+    Release_0044f6e0(&d);
     if (c3.refs != 0 || d.p != 0 || g_released != 1) { std::printf("FAIL refs1\n"); return 1; }
 
     std::printf("DestVal_0044f6e0_TEST PASS\n");

@@ -1,4 +1,7 @@
-// Leaf: ?Dest_val@@YIXPAUPair@@@Z
+// Leaf: ?DestroyCountedPairValue_005175e0@@YIXPAUPair@@@Z
+// Name: DestroyCountedPairValue_005175e0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+//   <stem>_<address>; the stem (DestroyCountedPairValue) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
 
 struct CtrlBlock {
     long refcount;      /* +0x0 */
@@ -12,7 +15,7 @@ struct Pair {
     CtrlBlock* ctrl;     /* +0x8 : CCountedPointer control block */
 };
 
-void __fastcall Dest_val(Pair* self)
+void __fastcall DestroyCountedPairValue_005175e0(Pair* self)
 {
     CtrlBlock* cb = self->ctrl;
     if (cb != 0) {

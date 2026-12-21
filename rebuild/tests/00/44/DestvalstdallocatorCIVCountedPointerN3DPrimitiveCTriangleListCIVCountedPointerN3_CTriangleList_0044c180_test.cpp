@@ -9,7 +9,7 @@ struct CIVCountedPointer {
     CCounted* ptr;
 };
 
-void __fastcall Dest_val(CIVCountedPointer* self)
+void __fastcall Release_0044c180(CIVCountedPointer* self)
 {
     CCounted* c = self->ptr;
     if (c) {
@@ -29,7 +29,7 @@ int main()
     // Case 1: null pointer -> nothing happens
     CIVCountedPointer p1;
     p1.ptr = 0;
-    Dest_val(&p1);
+    Release_0044c180(&p1);
     if (p1.ptr != 0) { std::printf("FAIL null\n"); return 1; }
 
     // Case 2: refcount > 1 -> just decrement, no dtor, clear
@@ -39,7 +39,7 @@ int main()
     CIVCountedPointer p2;
     p2.ptr = &c2;
     g_deleted = 0;
-    Dest_val(&p2);
+    Release_0044c180(&p2);
     if (c2.refcount != 2) { std::printf("FAIL dec\n"); return 1; }
     if (g_deleted != 0) { std::printf("FAIL nodtor\n"); return 1; }
     if (p2.ptr != 0) { std::printf("FAIL clear2\n"); return 1; }
@@ -51,7 +51,7 @@ int main()
     CIVCountedPointer p3;
     p3.ptr = &c3;
     g_deleted = 0;
-    Dest_val(&p3);
+    Release_0044c180(&p3);
     if (c3.refcount != 0) { std::printf("FAIL dec1\n"); return 1; }
     if (g_deleted != 1) { std::printf("FAIL dtor\n"); return 1; }
     if (p3.ptr != 0) { std::printf("FAIL clear3\n"); return 1; }
