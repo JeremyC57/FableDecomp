@@ -1,0 +1,14 @@
+00696b30	??$_Destroy@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@YAXPAU?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@0@@Z	listed: unbooked, unreached
+00696b30	??_G?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@QAEPAXI@Z	listed: unbooked, unreached
+00696b30	?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@2@I@Z	listed: unbooked, unreached
+0069d8c0	??$_Destroy@U?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@std@@@std@@YAXPAU?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@0@@Z	listed: unbooked, unreached
+0069d8c0	??1?$CCountedPointer@VCBaseInit@NCameraModes@@@@QAE@XZ	listed: unbooked, unreached
+0069d8c0	??1?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@std@@QAE@XZ	listed: unbooked, unreached
+0069d8c0	??_G?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@std@@QAEPAXI@Z	listed: unbooked, unreached
+0069d8c0	?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@std@@@2@I@Z	listed: unbooked, unreached
+00883db0	??$_Destroy@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@YAXPAU?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@0@@Z	listed: unbooked, unreached
+00883db0	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ	listed: unbooked, unreached
+00883db0	??1?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@QAE@XZ	listed: unbooked, unreached
+00883db0	??1CThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@QAE@XZ	listed: unbooked, unreached
+00883db0	??_G?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@QAEPAXI@Z	listed: unbooked, unreached
+00883db0	?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@2@I@Z	listed: unbooked, unreached

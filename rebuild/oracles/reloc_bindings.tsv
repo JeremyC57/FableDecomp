@@ -42745,8 +42745,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Detach_0067a7c0@CTCCarryable@@QAEXI@Z	0067a7c0	0067af20
 ?Detach_0067a800@CTCCarryable@@QAEXI@Z	0067a800	0067af90
 ?Detach_0067a840@CTCCarryable@@QAEXI@Z	0067a840	0067b000
-?Detach_00696970@CTCCarryable@@QAEXI@Z	00696970	00696b30
-?Detach_0069d3d0@CTCCarryable@@QAEXI@Z	0069d3d0	0069d8c0
 ?Detach_006efc30@CTCCarryable@@QAEXI@Z	006efc30	006f0a20
 ?Detach_006efc70@CTCCarryable@@QAEXI@Z	006efc70	006f0ab0
 ?Detach_006f4c20@CTCCarryable@@QAEXI@Z	006f4c20	006f4cc0
@@ -42756,7 +42754,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Detach_00776aa0@CTCCarryable@@QAEXI@Z	00776aa0	00776ef0
 ?Detach_00782fe0@CTCCarryable@@QAEXI@Z	00782fe0	00783d90
 ?Detach_00792300@CTCCarryable@@QAEXI@Z	00792300	00792730
-?Detach_00797840@CTCCarryable@@QAEXI@Z	00797840	00797b20
 ?Detach_007acc50@CTCCarryable@@QAEXI@Z	007acc50	007ace20
 ?Detach_007ae0e0@CTCCarryable@@QAEXI@Z	007ae0e0	007ae190
 ?Detach_007e8fe0@CTCCarryable@@QAEXI@Z	007e8fe0	007e90f0
@@ -42765,7 +42762,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Detach_00824870@CTCCarryable@@QAEXI@Z	00824870	00824eb0
 ?Detach_00869bb0@CTCCarryable@@QAEXI@Z	00869bb0	00869db0
 ?Detach_00882bc0@CTCCarryable@@QAEXI@Z	00882bc0	008832c0
-?Detach_008834f0@CTCCarryable@@QAEXI@Z	008834f0	00883db0
 ?Detach_008b1d40@CTCCarryable@@QAEXI@Z	008b1d40	008b2290
 ?Detach_008b1d80@CTCCarryable@@QAEXI@Z	008b1d80	008b2300
 ?Detach_008b1dc0@CTCCarryable@@QAEXI@Z	008b1dc0	008b2370
@@ -46338,3 +46334,7 @@ _OffsetPointer_006d9e70	006d9e70	006d9e70
 ?TransferOut_00cdcc00@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z	00cdcc00	00cdcc00
 ?ReturnConstant_00d34ef0@T@@QAEHXZ	00d34ef0	00d34ef0
 ?GetIntMember_00e1e920@T@@QAEHXZ	00e1e920	00e1e920
+?clear@?$_Rb_tree@W4EActionRegisteredType@@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@U?$_Select1st@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@3@U?$less@W4EActionRegisteredType@@@3@V?$allocator@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@3@@std@@QAEXXZ	00696b30	00696b30
+?clear@?$_Rb_tree@W4EMode@NCameraModes@@U?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@std@@U?$_Select1st@U?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@std@@@4@U?$less@W4EMode@NCameraModes@@@4@V?$allocator@U?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@std@@@4@@std@@QAEXXZ	0069d8c0	0069d8c0
+?clear@?$_Rb_tree@PAVCThingCreatureBase@@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@U?$_Select1st@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@3@U?$less@PAVCThingCreatureBase@@@3@V?$allocator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@3@@std@@QAEXXZ	00797b20	00797b20
+?clear@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@U?$_Select1st@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@3@@std@@QAEXXZ	00883db0	00883db0
