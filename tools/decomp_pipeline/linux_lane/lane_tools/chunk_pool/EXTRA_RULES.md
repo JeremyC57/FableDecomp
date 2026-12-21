@@ -1670,3 +1670,10 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   - No stem may start with an underscore (`_M_clear_<addr>` is reserved at global scope): drop the leading `_M_`/`_`.
 - Before kitting tree-clear rows, check each against CX1_owned.txt, the other in-flight lists and B's RTREECLEAR claims.
 - TU-flag copies (LF21, CDefPointer vector family): a referenced pick-any copy that differs from its home only because its TU uses other flags (/Oy- frame pointers, 37 vs 35 bytes) still fails 6b. No new gate rule (same as B_OPTFACEVEC_1): the final link would depend on object order. A partial kit that leaves those callers untouched may ship if it passes 6b and clears the collision; otherwise the family is held.
+
+## 2026-12-21 clarification (GEN3): a callee can fix T
+- Applies the template-member amendment. If a candidate's callee carries the concrete instance with evidence stated in a landed row source, that callee fixes T. Examples: a named _Rb_tree<..>::_M_erase, _List_base<T>::clear, or __destroy_aux<T*>. The evidence counts even if the callee's tracker status is still split_unknown.
+  - Such rows are agent work, never generated names. Generating them would write "T not determinable" into a source whose callee names T.
+  - Pairs sharing one callee (the map::clear / _Rb_tree::clear pattern) are named by hand, as in B_RTREECLEAR_5.
+- Rows whose only shape hits conflict on their callees are held until an agent checks one of them. An example is Destroy@Pair: pair<..>::~pair with differing ~CWideString / ~CCharString / ~CBaseIntelligentPointer callees.
+- A stem-table line may be withdrawn (stem -> AGENT / HELD) without approval. Adding or changing a stem still needs main's approval.

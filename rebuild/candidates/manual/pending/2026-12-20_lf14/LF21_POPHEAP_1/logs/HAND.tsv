@@ -1,0 +1,3 @@
+owner	old	new	target
+005f8d4d	?__adjust_heap@@YIXPAUSKeyedLong@@JJU1@UCKeyPairCompareLess@@@Z	??$__adjust_heap@PAU?$pair@JW4EHeroAbility@@@std@@HU12@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@std@@YIXPAU?$pair@JW4EHeroAbility@@@0@HHU10@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@Z	005f8648
+005f8d82	?__adjust_heap@@YIXPAUSKeyedLong@@JJU1@UCKeyPairCompareLess@@@Z	??$__adjust_heap@PAU?$pair@JJ@std@@HU12@V?$CKeyPairCompareLess@JJ@@@std@@YIXPAU?$pair@JJ@0@HHU10@V?$CKeyPairCompareLess@JJ@@@Z	005f86aa
