@@ -1,0 +1,9 @@
+address	leaf
+00ee9450	?Alloc@CGlobal_DebugCycleThroughSpeechScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00ee80a0	?Alloc@CV_TrophyDealerScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00ee6d30	??0CV_TrophyDealerScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00ee80e0	??_GCV_TrophyDealerScript@NScript@@UAEPAXI@Z
+00ee6e90	?Main@CV_TrophyDealerScript@NScript@@UAEXXZ
+00ee71a0	?HilightGuildTeleporter@CV_TrophyDealerScript@NScript@@QAEXXZ
+004d0740	??1?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE@XZ
+004d0e20	??1?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@XZ

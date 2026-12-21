@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+add	??1?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE@XZ	004d0740	00ee91e0	call at +0x9A
+add	??1?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@XZ	004d0e20	00ee91e0	call at +0x1F3
+rewitness	?Erase@CRetailTree_erase004cf810@@QAEXPAUnode@1@@Z	004cf810	00ae7150	0x004D0740 now calls the STLport _M_erase; 0x00AE7150 still spells this
+add	??_G?$CSpawnedFunc@VCV_TrophyDealerScript@NScript@@@@UAEPAXI@Z	00ee76a0	00ee6e90	landed self; vftable 0x012F5234 slot 0, stored by Main
+add	?SuspendableProcess@?$CSpawnedFunc@VCV_TrophyDealerScript@NScript@@@@UAEXXZ	00ee6e80	00ee6e90	landed self; vftable 0x012F5234 slot 4
+add	?GetEntityScriptName@?$CEntityScriptBinding@VCV_TrophyDealerScript@NScript@@@@UBEABVCCharString@@XZ	00ee7190	00ee6e90	landed self; vftable 0x012F52A4 slot 0
+add	?Main@CV_TrophyDealerScript@NScript@@UAEXXZ	00ee6e90	00ee80a0	landed self; vftable 0x012F51F4 slot 2, stored by Alloc
+add	??_GCV_TrophyDealerScript@NScript@@UAEPAXI@Z	00ee80e0	00ee80a0	landed self; vftable 0x012F51F4 slot 0, stored by Alloc

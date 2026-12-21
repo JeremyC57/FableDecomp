@@ -1,0 +1,3 @@
+address	module	name	manifest_name_now	manifest_module_now
+004d0740	std::_Rb_tree<unsigned long, unsigned long, std::_Identity<unsigned long>, std::less<unsigned long>, std::allocator<unsigned long> >	~_Rb_tree	~CRetailTree_erase004cf810	CRetailTree_erase004cf810
+004d0e20	std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long> >	~set	~CRetailTree_erase004cf810	CRetailTree_erase004cf810
