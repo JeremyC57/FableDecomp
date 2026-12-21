@@ -1,0 +1,45 @@
+donor publics 116172 addresses 97043
+donor functions 43373
+retail candidate starts 59512 t 1
+retail index [22618, 32872, 42353, 50303] t 74
+ donor 0 t 74
+ donor 0 t 74
+ donor 5000 t 118
+ donor 10000 t 167
+ donor 10000 t 167
+ donor 15000 t 199
+ donor 20000 t 240
+ donor 20000 t 240
+ donor 25000 t 263
+ donor 30000 t 308
+ donor 30000 t 308
+ donor 35000 t 345
+ donor 40000 t 388
+ donor 40000 t 388
+donor masked 43061 with retail candidates 7492 retail starts hit 14610
+B1 1114
+B2 97 votes on 1656 t 420
+{'B1': 1114, 'B2': 97, 'R1': 1195, 'R2': 249, 'RX': 4, 'RD': 2} seconds 420
+features donor 43373 retail 58911 t 34
+seeds {'F1': 1184, 'F2': 20}
+after propagation {'F1': 1184, 'F2': 20, 'P1': 260, 'V2': 193, 'P2': 1} rounds 3 t 34
+{'F1': 1184, 'F2': 20, 'P1': 260, 'V2': 197, 'P2': 1, 'V1': 623, 'W': 144, 'D1': 959, 'D2': 104, 'VD': 13, 'VX': 1} seconds 34
+vsW	49	27	0	1.0000
+vsX	7	3	0	1.0000
+
+voted 18974 seconds 2
+round 0 voted 612 new anchors 95 t 4
+{'too_few_named_refs': 1933, 'ambiguous_or_untestable': 147, 'cfW': 38, 'cf2': 399, 'cfE': 200, 'cf0': 175} rule	agree	disagree	precision
+voted 19349 seconds 1
+round 0 voted 489 new anchors 72 t 4
+{'too_few_named_refs': 1936, 'ambiguous_or_untestable': 150, 'cf2': 29, 'cf0': 181, 'cfW': 6, 'cfE': 13} rule	agree	disagree	precision
+voted 19388 seconds 1
+round 0 voted 479 new anchors 71 t 4
+{'too_few_named_refs': 1936, 'ambiguous_or_untestable': 150, 'cf0': 181, 'cfE': 1, 'cf2': 2} rule	agree	disagree	precision
+{"OPEN": 13220, "LIB": 1100, "P2": 13035, "P1": 36858, "CAND": 5352, "P3": 1517, "DESC": 3124, "STD": 5052, "CONFLICT": 292, "P1a": 55, "P2a": 1, "CANDa": 8} conflicts 292 new 3541
+Counter({'2 best-guess name, 1 proven-tier source gives a PDB name': 124, '5 std / compiler name v a source': 104, '4 settled PDB name, 1 source gives another (often a retail fold / alias)': 42, '9 wchar_t spelling only (G v _W)': 17, '6 sources disagree with each other (no settled name)': 5})
+
+real	8m24.538s
+user	8m13.717s
+sys	0m4.348s
+MAP_DONE

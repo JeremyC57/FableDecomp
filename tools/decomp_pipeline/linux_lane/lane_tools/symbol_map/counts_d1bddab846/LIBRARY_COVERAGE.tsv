@@ -1,0 +1,27 @@
+library	matched	proven	very_likely(second source agrees)	medium_unconfirmed	ambiguous	tracker_agree	tracker_disagree
+(not on disk) d3dx9_25.lib	11	11	0	0	0	1	0
+ddk3790/user32.lib	75	75	0	0	0	75	0
+implib/advapi32.lib	9	9	0	0	0	9	0
+implib/d3d9.lib	1	1	0	0	0	1	0
+implib/dinput8.lib	1	1	0	0	0	1	0
+implib/gdi32.lib	5	5	0	0	0	5	0
+implib/imm32.lib	17	17	0	0	0	17	0
+implib/ole32.lib	7	7	0	0	0	7	0
+implib/oleaut32.lib	2	2	0	0	0	2	0
+implib/shell32.lib	2	2	0	0	0	2	0
+implib/version.lib	3	3	0	0	0	3	0
+implib/winmm.lib	23	23	0	0	0	23	0
+implib/wsock32.lib	21	21	0	0	0	21	0
+vendor/libogg-1.1.1	55	42	11	0	2	37	0
+vendor/libvorbis-1.0.1	142	117	12	9	4	92	0
+vendor/lzo-1.08	25	24	1	0	0	19	0
+vendor/strmbase-dxsdk-sum2004	588	471	36	31	50	242	1
+vendor/zlib-1.2.1	64	52	8	4	0	50	0
+vs2003rtm/kernel32.lib	120	120	0	0	0	120	0
+vs2003rtm/msvcprt.lib	3	3	0	0	0	3	0
+vs2003rtm/msvcrt.lib	148	148	0	0	0	143	0
+
+check against tracker settled names	agree	disagree
+lib	835	0
+libm	36	0
+libx	2	1

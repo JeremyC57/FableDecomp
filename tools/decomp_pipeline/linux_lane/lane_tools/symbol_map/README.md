@@ -274,3 +274,10 @@ evidence, so treat the percentages as estimates. `ref` votes need the referrer p
 
 ## Baseline note (added last)
 Of the 2,260 lane decision leads the map produces, 1,875 restate a name the tracker (`pdb_spelling` / `rtti`) or the assign file's `target_or_best` already carries; 385 are new names (CODEX 153, A 143, C 54, B 35). The map's value for the Claude lanes is the second source and the edit shape; for CODEX it is new names. The same check was not run on the 3,138 NEW_FOR_OPEN rows as a whole: expect most `rtti_identified` and `split_fixable` rows there to be already-known targets too.
+
+## Rebuild 2026-12-21 at d1bddab846 (count-only tables in counts_d1bddab846/, log run_d1bddab846.log)
+- Inputs: the census tracker NAMES.tsv of the day (not the committed 12-18 copy), the debug exes and PDBs, and a retail starts list rebuilt from rebuild/oracles/auto-re-candidates.tsv (58,911 functions). The Codex review-18 starts list and its map / probe sources were not available.
+- **Gotcha:** match_fuzzy.py / confirm.py read STARTS_GZ with `l.split('\t')` and compare `p[2] == 'function'` without stripping the newline. A three-column file therefore gives 0 retail functions, and propagation, confirm and fw name nothing. Give the file a fourth column.
+- Result (code): P3 820, P2 11,284, P1 24,137, CAND 2,102, OPEN 12,509 (out_7eefa5473e: 939 / 13,515 / 22,012 / 2,525 / 12,529).
+  - 30 proven names changed. All 30 were old-map P1a twin-propagation errors (CCountedPointer DeleteData / ShareData, GFSerialise instances), and the tracker agrees with the new map in every case.
+  - 452 newly proven, 610 lost. The losses are mostly the Codex-only sources (cdx / cdxr).
