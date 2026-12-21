@@ -1,0 +1,16 @@
+addr       parity           behav  name
+0067f650   MATCH            PASS   DeleteData
+00694ef0   MATCH            PASS   DeleteData
+006ee3d0   MATCH            PASS   DeleteViaVtable0_006ee3d0
+006ef6f0   WARN RELOC_NAME: ?DeleteData@?$CCountedPointer@VCCombatSequenceBase@@@@SIXPAX@Z -> 006ee3d0 labelled '_global::DeleteViaVtable0_006ee3d0'
+006ef6f0   RELOCATION_MATCH PASS   CCountedPointer
+007180c0   MATCH            PASS   DeleteData
+00763a20   MATCH            PASS   DeleteData
+
+WINS: 6
+  0067f650 MATCH CCountedPointer<NHitLocations::CPhysicalPrimitiveBase>::?DeleteData@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@SIXPAX@Z
+  00694ef0 MATCH _global::?DeleteData@?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@SIXPAX@Z
+  006ee3d0 MATCH _global::?DeleteData@?$CCountedPointer@VCCombatSequenceBase@@@@SIXPAX@Z
+  006ef6f0 RELOCATION_MATCH CCountedPointer<CCombatSequenceBase>::??0?$CCountedPointer@VCCombatSequenceBase@@@@QAE@PAVCCombatSequenceBase@@@Z
+  007180c0 MATCH CCountedPointer<CTCScriptedControl::CActionBase>::?DeleteData@?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@SIXPAX@Z
+  00763a20 MATCH CCountedPointer<NShape::CSubdivisionTriangle>::?DeleteData@?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@SIXPAX@Z

@@ -8,6 +8,10 @@
 //   FableWin.pdb carries the CCountedPointer<CCombatSequenceBase> instantiation (?ShareData@?$CCountedPointer@VCCombatSequenceBase@@@@).
 //   Body: the shared engine/CCountedPointer.h constructor, explicitly instantiated as the landed twin 0x00695880
 //   (CCountedPointer<CCreatureActionBase>) does.
+// DeleteData copy (LF21_DELDATA_1): the class model comes from engine/CCombatSequenceBase.h (FABLE_RETAIL_CCOMBATSEQUENCEBASE), so the
+//   pick-any CCountedPointer<CCombatSequenceBase>::DeleteData copy this unit emits deletes through the virtual destructor as the home
+//   0x006EE3D0 does (HEAD: an 8-byte copy over the incomplete class, a non-virtual delete).
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE
+#include "engine/CCombatSequenceBase.h"
 #include "engine/CCountedPointer.h"
-class CCombatSequenceBase;
 template CCountedPointer<CCombatSequenceBase>::CCountedPointer(CCombatSequenceBase*);

@@ -28763,7 +28763,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0067f650'
-        Module = '_global'
+        Module = 'CCountedPointer<NHitLocations::CPhysicalPrimitiveBase>'
         Source = '00/67/global_DeleteData_0067f650.cpp'
         TestSource = '00/67/global_DeleteData_0067f650_test.cpp'
         PassPattern = 'AUTO_TINY_0067f650_TEST PASS'

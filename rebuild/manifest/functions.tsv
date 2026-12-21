@@ -15244,7 +15244,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0067f570	`scalar deleting destructor'	NHitLocations::CPhysicalPrimitiveBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0067f5b0	GetTypeAsString	CPhysicalPrimitiveMesh	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted									
 0067f5d0	GetType	NHitLocations::CPhysicalPrimitiveMesh	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0067f650	DeleteViaVtable0_0067f650	_global	__fastcall	void	1	void *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\67\global_DeleteData_0067f650.cpp
+0067f650	DeleteData	CCountedPointer<NHitLocations::CPhysicalPrimitiveBase>	__fastcall	void	1	void *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\67\global_DeleteData_0067f650.cpp
 0067f6e0	GetTypeAsString	CPhysicalPrimitiveSphere	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted									
 0067f700	GetType	NHitLocations::CPhysicalPrimitiveSphere	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0067f710	`scalar deleting destructor'	NHitLocations::CPhysicalPrimitiveSphere	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
