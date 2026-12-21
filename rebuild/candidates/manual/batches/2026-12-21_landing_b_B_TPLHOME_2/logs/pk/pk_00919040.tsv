@@ -1,0 +1,5 @@
+# leaf ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingMarker@@@@@@YI_NABV?$CIntelligentPointer@VCThingMarker@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThingMarker@@@@QBEPAVCThingMarker@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$?9VCThingMarker@@@@YI_NABV?$CIntelligentPointer@VCThingMarker@@@@H@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??C?$CIntelligentPointer@VCThingMarker@@@@QBEPAVCThingMarker@@XZ

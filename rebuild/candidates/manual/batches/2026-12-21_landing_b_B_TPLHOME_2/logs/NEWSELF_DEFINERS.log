@@ -1,0 +1,6 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 36548 landed candidate objects
+orphan check: symbol cache 36166 hits, 382 compiled ($S/orphan_cache)
+  ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingMarker@@@@@@YI_NABV?$CIntelligentPointer@VCThingMarker@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CBankFileException@@QAE@VCCharString@@W4EBankFileExceptionType@0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??4?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@QAEAAU01@ABU01@@Z: 9 landed objects define or reference it, 9 not cleared

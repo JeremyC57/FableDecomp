@@ -1,0 +1,2 @@
+??0CNamedHandle_009d1e70@@QAE@VCCharString@@PAX@Z	009d1e70
+??4SCountedRecord_00a7faf0@@QAEAAU0@ABU0@@Z	00a7faf0

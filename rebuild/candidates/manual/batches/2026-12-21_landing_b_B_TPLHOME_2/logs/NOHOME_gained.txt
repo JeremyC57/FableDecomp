@@ -1,0 +1,9 @@
+00919040	??$?9VCThingMarker@@@@YI_NABV?$CIntelligentPointer@VCThingMarker@@@@H@Z	listed: unbooked, unreached
+00919040	??C?$CIntelligentPointer@VCThingMarker@@@@QBEPAVCThingMarker@@XZ	listed: unbooked, unreached
+00919040	?Get@?$CIntelligentPointer@VCThingMarker@@@@QBEPAVCThingMarker@@XZ	listed: unbooked, unreached
+009d1e70	??0CExceptionBase@@QAE@PBD@Z	listed: unbooked, unreached
+009d1e70	?Construct@?$CEmitCBankFileExceptionCtor@$0A@@?A0xd383bc79@@SAXPAXVCCharString@@W4EBankFileExceptionType@CBankFileException@@@Z	listed: unbooked, unreached
+00a7faf0	??4?$CCountedPointer@VCNavConnectorNode@@@@QAEAAV0@ABV0@@Z	listed: unbooked, unreached
+00a7faf0	?Get@?$CAddressOfAssign@$1??4?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@QAEAAU12@ABU12@@Z@?A0x4f5eaab9@@SAP8?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@AEAAU34@ABU34@@ZXZ	listed: unbooked, unreached
+00a7faf0	?ReleaseData@?$CCountedPointer@VCNavConnectorNode@@@@QAEXXZ	listed: unbooked, unreached
+00a7faf0	?ShareData@?$CCountedPointer@VCNavConnectorNode@@@@QAEXPAVCNavConnectorNode@@PAVCCPPointerInfo@@@Z	listed: unbooked, unreached

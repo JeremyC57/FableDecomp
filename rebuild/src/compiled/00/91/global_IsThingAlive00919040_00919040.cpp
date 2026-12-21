@@ -1,28 +1,22 @@
-// IS_THING_ALIVE<CIntelligentPointer<T>>(pointer) -- GetPItem @ 0x00A01B50 twice: null, then the dead bit (+0x91 & 1)
-// Leaf: ?IsThingAlive_00919040@@YI_NAAV?$CIntelligentPointer@VCThing@@@@@Z
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00919040, oracle length 36 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
+// IS_THING_ALIVE<CIntelligentPointer<CThingMarker> >(const CIntelligentPointer<CThingMarker>& thing) -- not null and not dead
+// Leaf: ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingMarker@@@@@@YI_NABV?$CIntelligentPointer@VCThingMarker@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00919040, oracle length 36 bytes, __fastcall (the reference in ecx).
 // Retail bytes:  push esi ; mov esi,ecx ; call GetPItem ; test eax,eax ; je F ; mov ecx,esi ; call GetPItem ; test byte ptr [eax+91h],1 ; jne F ; mov al,1 ; pop esi ; ret ; F: xor al,al ; pop esi ; ret
-// Script-side liveness predicate over an intelligent pointer: the item is
-// fetched twice through CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (null means not alive),
-// and its dead bit (bit 0 of the byte at +0x91) decides; the nested-if form keeps both tests as
-// branches with the shared false tail at the end. Fastcall: the reference in ecx. The manifest
-// label is propagated; the thing class is opaque. One of 7 bodies of this shape.
-#include "engine/CThing.h"
-
-class CBaseObject;
-class CBaseObjectPointer;
+// Identity (FableWin.pdb ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingMarker@@@@@@YI_NABV?$CIntelligentPointer@VCThingMarker@@@@@Z):
+//   its caller CAIStateGroup_Drunk::Update 0x00922860 (the village marker loop) spells this instance and emits the same pick-any copy.
+// Shape: engine/ThingAlive.h's IS_THING_ALIVE<T> kept out of line (FABLE_RETAIL_IS_THING_ALIVE_NOINLINE): GetPItem 0x00A01B50 twice
+//   through the inline Get / operator-> of engine/CIntelligentPointer.h, CThing::IsDead the dead bit (+0x91 & 1). Explicitly
+//   instantiated: the template COMDAT is this row's pick-any home, comdat_cmp IDENTICAL to 0x00922860's copy.
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_NOINLINE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+#include "engine/CThing.h"
+#include "engine/CThingMarker.h"
 #include "engine/CIntelligentPointer.h"
-
-
-bool __fastcall IsThingAlive_00919040(CIntelligentPointer<CThing>& pointer)
-{
-    if (pointer.Get() != 0) {
-        if (!pointer.Get()->IsDead())
-            return true;
-    }
-    return false;
-}
+#include "engine/ThingAlive.h"
+template bool FABLE_FASTCALL IS_THING_ALIVE<CIntelligentPointer<CThingMarker> >(const CIntelligentPointer<CThingMarker>&);

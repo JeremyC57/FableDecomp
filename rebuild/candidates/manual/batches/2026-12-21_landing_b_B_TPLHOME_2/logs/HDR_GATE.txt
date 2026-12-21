@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/9d/unattributed_CNamedHandle009d1e70_009d1e70.cpp: new local class CEmitCBankFileExceptionCtor (no shared header)
+NOTE	rebuild/src/compiled/00/a7/SCountedRecord00a7faf0_operator_00a7faf0.cpp: new local class CAddressOfAssign (no shared header)

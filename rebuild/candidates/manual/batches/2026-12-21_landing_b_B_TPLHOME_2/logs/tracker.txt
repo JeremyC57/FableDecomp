@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	00919040	split_fixable	->	agree_pdb	1	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingMarker@@@@@@YI_NABV?$CIntelligentPointer@VCThingMarker@@@@@Z
+MOVE	009d1e70	split_fixable	->	agree_pdb	1	??0CBankFileException@@QAE@VCCharString@@W4EBankFileExceptionType@0@@Z
+MOVE	00a7faf0	split_fixable	->	agree_pdb	1	??4?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@QAEAAU01@ABU01@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

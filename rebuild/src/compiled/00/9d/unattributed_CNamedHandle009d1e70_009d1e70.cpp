@@ -1,24 +1,23 @@
-// CNamedHandle_009d1e70::CNamedHandle_009d1e70(CCharString name, void* object) -- two-argument constructor: reads the name's C string (result unused), keeps the object pointer, destroys the by-value name
+// CBankFileException::CBankFileException(CCharString message, EBankFileExceptionType type) -- the exception base takes the message
+//   (release build: the text conversion only), Type stored, the by-value message destroyed
+// Leaf: ??0CBankFileException@@QAE@VCCharString@@W4EBankFileExceptionType@0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009D1E70, length 33 bytes.
-// Callees: CCharString::operator const char*() @ 0x0099E4C0 (landed), CCharString::~CCharString
-// @ 0x0099EAE0 (landed-trusted). `ret 8`: the first argument is a BY-VALUE CCharString (one
-// pointer wide; its address is taken with `lea ecx,[esp+8]` for the two member calls, which a
-// reference would not need), the second an opaque pointer stored at +0. The class has no vtable
-// and nothing else is touched, so it cannot be named from the body; the manifest label
-// "CAIStateGroupBase::CAIStateGroupBase" is propagated and rejected. The C-string result is
-// dropped (eax is overwritten by the argument load) -- a stripped debug use of the name; the
-// out-of-line conversion call survives. The by-value parameter's destructor runs before `this`
-// is returned. One of two identical bodies (0x0099AE50).
-#include "fable_string.h"
-
-struct CNamedHandle_009d1e70 {
-    void* m_pObject;                        // +0x00
-    CNamedHandle_009d1e70(CCharString name, void* object);
+// Identity (FableWin.pdb ??0CBankFileException@@QAE@VCCharString@@W4EBankFileExceptionType@0@@Z): its caller
+//   CBankFile::ReadFileInformation 0x009D0880 throws it with a message and emits the same pick-any copy of the header inline.
+// Shape: engine/CBankFileException.h's inline constructor (FABLE_RETAIL_CBANKFILE_READFILEINFORMATION_PASS29; CExceptionBase(const char*)
+//   of engine/CExceptionBase.h, FABLE_RETAIL_CWAVELOADER_PASS22_EXCEPTIONS, the opt-ins 0x009D0880 uses). A constructor has no address,
+//   so it is emitted as this row's pick-any COMDAT by an in-place construction helper under inline_depth(0) (rule-3 home change
+//   form (a)); comdat_cmp IDENTICAL to 0x009D0880's copy.
+#define FABLE_RETAIL_CBANKFILE_READFILEINFORMATION_PASS29
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWAVELOADER_PASS22_EXCEPTIONS
+#include <new>
+#include "engine/CBankFileException.h"
+namespace {   // Fidelity: scaffolding, not retail (emits the header's inline constructor as this row's COMDAT)
+#pragma inline_depth(0)
+template<int N> struct CEmitCBankFileExceptionCtor {
+    static void Construct(void* p, CCharString message, CBankFileException::EBankFileExceptionType type) { ::new(p) CBankFileException(message, type); }
 };
-
-CNamedHandle_009d1e70::CNamedHandle_009d1e70(CCharString name, void* object)
-{
-    const char* text = name;                // stripped debug use: the conversion call is kept, the value dropped
-    m_pObject = object;
-    (void)text;
+template struct CEmitCBankFileExceptionCtor<0>;
+#pragma inline_depth()
 }

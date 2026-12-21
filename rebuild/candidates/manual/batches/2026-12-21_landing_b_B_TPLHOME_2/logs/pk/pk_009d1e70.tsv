@@ -1,0 +1,4 @@
+# leaf ??0CBankFileException@@QAE@VCCharString@@W4EBankFileExceptionType@0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0CExceptionBase@@QAE@PBD@Z
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	?Construct@?$CEmitCBankFileExceptionCtor@$0A@@?A0xd383bc79@@SAXPAXVCCharString@@W4EBankFileExceptionType@CBankFileException@@@Z

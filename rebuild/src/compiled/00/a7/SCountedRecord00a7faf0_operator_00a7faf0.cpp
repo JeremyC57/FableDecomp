@@ -1,36 +1,19 @@
-// SCountedRecord_00a7faf0::operator=(const SCountedRecord_00a7faf0& other) -- copy the word at +0 and, when the count block (+8) differs, release the old one (destroy and delete at zero) and take the other's object (+4) and block (counted up)
+// std::pair<long, CCountedPointer<CNavConnectorNode> >::operator=(const pair&) -- copy first, then the counted pointer's assignment
+//   (release the old count block when it differs, share the other's)
+// Leaf: ??4?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@QAEAAU01@ABU01@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A7FAF0, length 78 bytes.
-// The chunk label "CItem::operator=" is propagated (two byte-identical bodies); named by address. Shape: the other's object in ebx and block in edi, `this` in esi, `mov eax,esi`, `ret 4`.
-void __cdecl operator delete(void* block);         // 0x00BFE9BC
-struct SCountBlock_00a7faf0 {
-    long  m_references;                            // +0x00
-    void (__fastcall* m_pfnDestroy)(void* object); // +0x04
-    void* m_pObject;                               // +0x08
-};
-struct SCountedRecord_00a7faf0 {
-    long               m_0;                        // +0x00
-    void*              m_pObject;                  // +0x04
-    SCountBlock_00a7faf0*  m_pCount;                   // +0x08
-    SCountedRecord_00a7faf0& operator=(const SCountedRecord_00a7faf0& other);
-};
-
-SCountedRecord_00a7faf0& SCountedRecord_00a7faf0::operator=(const SCountedRecord_00a7faf0& other)
-{
-    m_0 = other.m_0;
-    void* object = other.m_pObject;
-    SCountBlock_00a7faf0* count = other.m_pCount;
-    if (m_pCount != count) {
-        if (m_pCount) {
-            --m_pCount->m_references;
-            if (m_pCount->m_references == 0) {
-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-                operator delete(m_pCount);
-            }
-        }
-        m_pObject = object;
-        m_pCount = count;
-        if (count)
-            ++count->m_references;
-    }
-    return *this;
+// Identity (FableWin.pdb ??4?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@QAEAAU01@ABU01@@Z): its callers, the heap helpers
+//   std::__adjust_heap 0x00A81170 and __linear_insert 0x00A834B0 over the CVectorMap<long, CCountedPointer<CNavConnectorNode> > entries,
+//   spell this instance and emit the same pick-any copy.
+// Shape: the implicit operator= of the shared stlport std::pair (stlport/fable_containers.h) over engine/CCountedPointer.h (its
+//   operator= / ReleaseData / ShareData inline). An implicit member has no definition to instantiate, so it is emitted as this row's
+//   pick-any COMDAT through an address-of helper (rule-3 home change form (b)); comdat_cmp IDENTICAL to 0x00A81170's and 0x00A834B0's.
+#include "stlport/fable_containers.h"
+#include "engine/CCountedPointer.h"
+class CNavConnectorNode;
+typedef std::pair<long, CCountedPointer<CNavConnectorNode> > TNavConnectorEntry;
+namespace {   // Fidelity: scaffolding, not retail (emits the implicit operator= as this row's COMDAT; the address-of form of the rule-3 home change)
+typedef TNavConnectorEntry& (TNavConnectorEntry::*AssignPtr)(const TNavConnectorEntry&);
+template<AssignPtr F> struct CAddressOfAssign { static AssignPtr Get() { return F; } };
+template struct CAddressOfAssign<&TNavConnectorEntry::operator=>;
 }

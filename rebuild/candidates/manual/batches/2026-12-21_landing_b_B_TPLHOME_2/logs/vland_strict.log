@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00919040   RELOCATION_MATCH PASS   IS_THING_ALIVE<CIntelligentPointer<CThingMarker> >
+009d1e70   RELOCATION_MATCH PASS   CBankFileException
+00a7faf0   RELOCATION_MATCH PASS   operator=
+
+WINS: 3
+  00919040 RELOCATION_MATCH _global::??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingMarker@@@@@@YI_NABV?$CIntelligentPointer@VCThingMarker@@@@@Z
+  009d1e70 RELOCATION_MATCH _unattributed::??0CBankFileException@@QAE@VCCharString@@W4EBankFileExceptionType@0@@Z
+  00a7faf0 RELOCATION_MATCH SCountedRecord_00a7faf0::??4?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@QAEAAU01@ABU01@@Z
