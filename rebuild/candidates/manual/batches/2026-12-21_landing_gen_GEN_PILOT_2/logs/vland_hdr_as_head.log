@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00441670   WARN SHARED_HEADER_AVAILABLE CActiveFile (engine/CActiveFile.h)
+00441670   WARN RELOC_NAME: ?CActiveFile_Base_OnReadFinished@@YIXPAUCActiveFile@@@Z -> 00440730 labelled 'std::_List_base<CMiniMapDisplay::CMarkerInfo, std::allocator<CMiniMapDisplay::CMarkerInfo>>::clear'
+00441670   WARN STANDIN_LEAF ?dtor_00441670@@YIXPAUCActiveFile@@@Z (catalog _global::StdList_Dtor_00441670; address-only name)
+00441670   RELOCATION_MATCH PASS   StdList_Dtor_00441670
+004853d8   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveBase (use engine/CEngineInternalPrimitiveBase.h)
+004853d8   WARN STANDIN_LEAF ?ReturnZeroChar_004853d8@T@@QAEDXZ (catalog CEngineInternalPrimitiveBase::AddChildPrimitive; generic placeholder)
+004853d8   MATCH            PASS   AddChildPrimitive
+004ab570   WARN SHARED_HEADER_AVAILABLE CTCCarryable (engine/CTCCarryable.h)
+004ab570   WARN RELOC_NAME: ?Detach_004a9cb0@CTCCarryable@@QAEXI@Z -> 004a9cb0 labelled 'std::_Rb_tree<long, long, std::_Identity<long>, std::less<long>, std::allocator<long> >::_M_erase'
+004ab570   WARN STANDIN_LEAF ?clear_004ab570@@YIXPAVCTCCarryable@@@Z (catalog _global::RbTree_Clear_004ab570; address-only name)
+004ab570   RELOCATION_MATCH PASS   RbTree_Clear_004ab570
+
+WINS: 3
+  00441670 RELOCATION_MATCH _global::?dtor_00441670@@YIXPAUCActiveFile@@@Z
+  004853d8 MATCH CEngineInternalPrimitiveBase::?ReturnZeroChar_004853d8@T@@QAEDXZ
+  004ab570 RELOCATION_MATCH _global::?clear_004ab570@@YIXPAVCTCCarryable@@@Z

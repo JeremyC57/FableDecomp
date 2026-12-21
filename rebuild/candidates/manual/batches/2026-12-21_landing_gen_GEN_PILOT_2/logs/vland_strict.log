@@ -1,0 +1,49 @@
+addr       parity           behav  name
+0040d850   WARN STANDIN_LEAF ?Release_0040d850@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0040d850; address-only name)
+0040d850   MATCH            PASS   CIVCountedPointer_Release_0040d850
+0041bcd0   WARN STANDIN_LEAF ?Reset_0041bcd0@CIVCP@@QAEXPAUObj@@@Z (catalog _global::CIVCountedPointer_Attach_0041bcd0; address-only name)
+0041bcd0   MATCH            PASS   CIVCountedPointer_Attach_0041bcd0
+004293db   WARN STANDIN_LEAF ?Increment_004293db@T@@QAEPAU1@XZ (catalog _global::RbTreeIterator_PreIncrement_004293db; generic placeholder)
+004293db   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_004293db
+0042a6c3   WARN STANDIN_LEAF ?SetDynamicCast_0042a6c3@CIVCP@@QAEXPBU1@@Z (catalog _global::CIVCountedPointer_Attach_0042a6c3; address-only name)
+0042a6c3   MATCH            PASS   CIVCountedPointer_Attach_0042a6c3
+0043e0a0   WARN RELOC_NAME: _ForwardTarget_00a01c10 -> 00a01c10 labelled 'CBaseIntelligentPointer::~CBaseIntelligentPointer'
+0043e0a0   RELOCATION_MATCH PASS   sub_0043e0a0
+004a7ee0   MATCH            PASS   sub_004a7ee0
+004c3530   WARN STANDIN_LEAF ?Construct_004c3530@@YIPAPAXPAPAXPAX1@Z (catalog _global::StdList_Ctor_004c3530; address-only name)
+004c3530   RELOCATION_MATCH PASS   StdList_Ctor_004c3530
+00685300   MATCH            PASS   sub_00685300
+00696710   WARN STANDIN_LEAF ?DestroyCountedPairValue_00696710@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_00696710; address-only name)
+00696710   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_00696710
+006d36f0   WARN STANDIN_LEAF ?Release_006d36f0@AutoTinyCountedHandle@@QAEXXZ (catalog _global::CIVCountedPointer_Release_006d36f0; address-only name)
+006d36f0   MATCH            PASS   CIVCountedPointer_Release_006d36f0
+006d9e70   MATCH            PASS   sub_006d9e70
+0072e630   WARN STANDIN_LEAF ?Release_0072e630@AutoTinyCountedHandle@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0072e630; address-only name)
+0072e630   MATCH            PASS   CIVCountedPointer_Release_0072e630
+007be66a   WARN STANDIN_LEAF ?Release_007be66a@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_007be66a; address-only name)
+007be66a   MATCH            PASS   CIVCountedPointer_Release_007be66a
+007e6ca0   WARN STANDIN_LEAF ?clear_007e6ca0@List@@QAEXXZ (catalog _global::StdList_Clear_007e6ca0; generic placeholder)
+007e6ca0   RELOCATION_MATCH PASS   StdList_Clear_007e6ca0
+00cdcc00   WARN STANDIN_LEAF ?TransferOut_00cdcc00@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z (catalog _unattributed::TransferOut_CTransferableLong_009e2560; address-only name)
+00cdcc00   RELOCATION_MATCH PASS   TransferOut_CTransferableLong_009e2560
+00d34ef0   MATCH            PASS   sub_00d34ef0
+00e1e920   MATCH            PASS   sub_00e1e920
+
+WINS: 17
+  0040d850 MATCH _global::?Release_0040d850@CIVCP@@QAEXXZ
+  0041bcd0 MATCH _global::?Reset_0041bcd0@CIVCP@@QAEXPAUObj@@@Z
+  004293db RELOCATION_MATCH _global::?Increment_004293db@T@@QAEPAU1@XZ
+  0042a6c3 MATCH _global::?SetDynamicCast_0042a6c3@CIVCP@@QAEXPBU1@@Z
+  0043e0a0 RELOCATION_MATCH _gapscan::_ForwardCall_0043e0a0
+  004a7ee0 MATCH _gapscan::?GetIntMember_004a7ee0@T@@QAEHXZ
+  004c3530 RELOCATION_MATCH _global::?Construct_004c3530@@YIPAPAXPAPAXPAX1@Z
+  00685300 MATCH _gapscan::?DoNothing_00685300@T@@QAEXXZ
+  00696710 RELOCATION_MATCH _global::?DestroyCountedPairValue_00696710@@YIXPAUPair@@@Z
+  006d36f0 MATCH _global::?Release_006d36f0@AutoTinyCountedHandle@@QAEXXZ
+  006d9e70 MATCH _gapscan::_OffsetPointer_006d9e70
+  0072e630 MATCH _global::?Release_0072e630@AutoTinyCountedHandle@@QAEXXZ
+  007be66a MATCH _global::?Release_007be66a@CIVCP@@QAEXXZ
+  007e6ca0 RELOCATION_MATCH _global::?clear_007e6ca0@List@@QAEXXZ
+  00cdcc00 RELOCATION_MATCH _unattributed::?TransferOut_00cdcc00@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z
+  00d34ef0 MATCH _gapscan::?ReturnConstant_00d34ef0@T@@QAEHXZ
+  00e1e920 MATCH _gapscan::?GetIntMember_00e1e920@T@@QAEHXZ

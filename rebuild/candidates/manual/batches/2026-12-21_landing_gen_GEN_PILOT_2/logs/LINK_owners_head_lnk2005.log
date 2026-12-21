@@ -1,0 +1,4 @@
+0072e630.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 006d36f0.obj
+007be66a.obj : error LNK2005: "public: void __thiscall CIVCP::Release(void)" (?Release@CIVCP@@QAEXXZ) already defined in 0040d850.obj
+00d34ef0.obj : error LNK2005: "public: int __thiscall T::Get(void)" (?Get@T@@QAEHXZ) already defined in 004a7ee0.obj
+00e1e920.obj : error LNK2005: "public: int __thiscall T::Get(void)" (?Get@T@@QAEHXZ) already defined in 004a7ee0.obj

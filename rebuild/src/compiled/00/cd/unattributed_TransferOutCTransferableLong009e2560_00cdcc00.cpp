@@ -1,3 +1,10 @@
+// Leaf: ?TransferOut_00cdcc00@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z
+// Name: TransferOut_00cdcc00 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+//   <stem>_<address>; the stem (TransferOut) says what the body does. descriptive_names.tsv basis generated:link-only:template=CPersistContext_TransferableComponent::TransferOut; later evidence replaces it.
+//   The body is an instance of CPersistContext_TransferableComponent<T>::TransferOut (masked bytes equal to its named rows); T not determinable.
+//   Neighbour (not a witness, B batch 3 / Q2): 00cdcbe0 agree_pdb CPersistContext_TransferableComponent<enum EGameflowPosition>.
+//   The class token CTransferableLong_009e2560 is a pre-existing stand-in, kept because renaming it would move other symbols.
 // CTransferableLong_009e2560::vfunc_0(CPersistContext*, long) -- copies the target dword into a local and hands it to the __fastcall helper 0x009E2560
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CDCC00, oracle length 30 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -19,10 +26,10 @@ class CPersistContext;
 struct CTransferableLong_009e2560 {
     virtual void v00();
     long* m_pValue;                        // +0x4
-    virtual void TransferOut(CPersistContext* context, long name);
+    virtual void TransferOut_00cdcc00(CPersistContext* context, long name);
 };
 
-void CTransferableLong_009e2560::TransferOut(CPersistContext* context, long name)
+void CTransferableLong_009e2560::TransferOut_00cdcc00(CPersistContext* context, long name)
 {
     long value = *m_pValue;
     CPersistTraitsSLONG::TransferOut(*context, *(CCharString*)name, value);

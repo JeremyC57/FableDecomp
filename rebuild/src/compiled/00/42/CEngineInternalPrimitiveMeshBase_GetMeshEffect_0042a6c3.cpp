@@ -1,5 +1,10 @@
 #pragma optimize("s",on)
-// Leaf: ?Assign@CIVCP@@QAEXPBU1@@Z
+// Leaf: ?SetDynamicCast_0042a6c3@CIVCP@@QAEXPBU1@@Z
+// Name: SetDynamicCast_0042a6c3 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+//   <stem>_<address>; the stem (SetDynamicCast) says what the body does. descriptive_names.tsv basis generated:link-only:template=CDefPointer::SetDynamicCast; later evidence replaces it.
+//   The body is an instance of CDefPointer<T>::SetDynamicCast (masked bytes equal to its named rows); T not determinable.
+//   The class token CIVCP is a pre-existing stand-in, kept because renaming it would move other symbols.
 // CIVCountedPointer<T>::Assign (GetMeshEffect family, 47B x7, template 0042a6c3).
 // __fastcall this=ecx, other=stack (ret 4). #pragma optimize("s") (retail size peephole).
 // The `this->p = 0` lives INSIDE the release branch (retail's je skips `and [esi],0`
@@ -11,9 +16,9 @@ struct Obj {
 };
 struct CIVCP {
     Obj* p;
-    void Assign(const CIVCP* o);
+    void SetDynamicCast_0042a6c3(const CIVCP* o);
 };
-void CIVCP::Assign(const CIVCP* o) {
+void CIVCP::SetDynamicCast_0042a6c3(const CIVCP* o) {
     Obj* cur = this->p;
     if (cur != o->p) {
         if (cur) {

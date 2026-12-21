@@ -1,0 +1,23 @@
+orphan check: 20 symbols to census (--symbols)
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ?Construct_004c3530@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyCountedPairValue_00696710@@YIXPAUPair@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DoNothing_00685300@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetIntMember_004a7ee0@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetIntMember_00e1e920@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Increment_004293db@T@@QAEPAU1@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release_0040d850@CIVCP@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release_006d36f0@AutoTinyCountedHandle@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release_0072e630@AutoTinyCountedHandle@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release_007be66a@CIVCP@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Reset_0041bcd0@CIVCP@@QAEXPAUObj@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReturnConstant_00d34ef0@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReturnZeroChar_004853d8@T@@QAEDXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetDynamicCast_0042a6c3@CIVCP@@QAEXPBU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferOut_00cdcc00@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear_004ab570@@YIXPAVCTCCarryable@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear_007e6ca0@List@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?dtor_00441670@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  _ForwardCall_0043e0a0: 0 landed objects define or reference it, 0 not cleared
+  _OffsetPointer_006d9e70: 0 landed objects define or reference it, 0 not cleared

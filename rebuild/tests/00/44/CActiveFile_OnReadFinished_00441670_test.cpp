@@ -18,7 +18,7 @@ void __cdecl FreeBuffer(void* p)
     g_freed = p;
 }
 
-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
+void __fastcall dtor_00441670(CActiveFile* self)
 {
     CActiveFile_Base_OnReadFinished(self);
     void* buf = self->p;
@@ -31,14 +31,14 @@ int main()
     CActiveFile a;
     a.p = (void*)0x1234;
     a.q = (void*)0;
-    CActiveFile_OnReadFinished(&a);
+    dtor_00441670(&a);
     if (g_base_called != 1) { std::printf("FAIL base\n"); return 1; }
     if (g_freed != (void*)0x1234) { std::printf("FAIL free\n"); return 1; }
 
     CActiveFile b;
     b.p = (void*)0;
     g_freed = (void*)0xdead;
-    CActiveFile_OnReadFinished(&b);
+    dtor_00441670(&b);
     if (g_base_called != 2) { std::printf("FAIL base2\n"); return 1; }
     if (g_freed != (void*)0xdead) { std::printf("FAIL nofree\n"); return 1; }
 

@@ -1,0 +1,23 @@
+moves 20 expected 20
+
+MOVE	0040d850	standin	->	generated_linkonly	1	?Release_0040d850@CIVCP@@QAEXXZ
+MOVE	0041bcd0	standin	->	generated_linkonly	1	?Reset_0041bcd0@CIVCP@@QAEXPAUObj@@@Z
+MOVE	004293db	standin	->	generated_linkonly	1	?Increment_004293db@T@@QAEPAU1@XZ
+MOVE	0042a6c3	standin	->	generated_linkonly	1	?SetDynamicCast_0042a6c3@CIVCP@@QAEXPBU1@@Z
+MOVE	0043e0a0	standin	->	generated_linkonly	1	_ForwardCall_0043e0a0
+MOVE	00441670	standin	->	generated_linkonly	1	?dtor_00441670@@YIXPAUCActiveFile@@@Z
+MOVE	004853d8	standin	->	generated_linkonly	1	?ReturnZeroChar_004853d8@T@@QAEDXZ
+MOVE	004a7ee0	standin	->	generated_linkonly	1	?GetIntMember_004a7ee0@T@@QAEHXZ
+MOVE	004ab570	standin	->	generated_linkonly	1	?clear_004ab570@@YIXPAVCTCCarryable@@@Z
+MOVE	004c3530	standin	->	generated_linkonly	1	?Construct_004c3530@@YIPAPAXPAPAXPAX1@Z
+MOVE	00685300	standin	->	generated_linkonly	1	?DoNothing_00685300@T@@QAEXXZ
+MOVE	00696710	standin	->	generated_linkonly	1	?DestroyCountedPairValue_00696710@@YIXPAUPair@@@Z
+MOVE	006d36f0	standin	->	generated_linkonly	1	?Release_006d36f0@AutoTinyCountedHandle@@QAEXXZ
+MOVE	006d9e70	standin	->	generated_linkonly	1	_OffsetPointer_006d9e70
+MOVE	0072e630	standin	->	generated_linkonly	1	?Release_0072e630@AutoTinyCountedHandle@@QAEXXZ
+MOVE	007be66a	standin	->	generated_linkonly	1	?Release_007be66a@CIVCP@@QAEXXZ
+MOVE	007e6ca0	standin	->	generated_linkonly	1	?clear_007e6ca0@List@@QAEXXZ
+MOVE	00cdcc00	standin	->	generated_linkonly	1	?TransferOut_00cdcc00@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z
+MOVE	00d34ef0	standin	->	generated_linkonly	1	?ReturnConstant_00d34ef0@T@@QAEHXZ
+MOVE	00e1e920	standin	->	generated_linkonly	1	?GetIntMember_00e1e920@T@@QAEHXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

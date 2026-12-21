@@ -1,0 +1,6 @@
+rc=145 LNK2005/LNK1169 lines=5
+0072e630.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 006d36f0.obj
+007be66a.obj : error LNK2005: "public: void __thiscall CIVCP::Release(void)" (?Release@CIVCP@@QAEXXZ) already defined in 0040d850.obj
+00d34ef0.obj : error LNK2005: "public: int __thiscall T::Get(void)" (?Get@T@@QAEHXZ) already defined in 004a7ee0.obj
+00e1e920.obj : error LNK2005: "public: int __thiscall T::Get(void)" (?Get@T@@QAEHXZ) already defined in 004a7ee0.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_gen_GEN_PILOT_2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found
