@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	009b61f0	split_unknown	->	agree_descriptive	1	?_M_insert_overflow@?$vector@U?$pair@KJ@std@@V?$allocator@U?$pair@KJ@std@@@2@@std@@IAEXPAU?$pair@KJ@2@ABU32@ABU__false_type@2@I_N@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

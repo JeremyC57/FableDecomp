@@ -8830,8 +8830,6 @@ __imp_??0exception@@QAE@XZ	0143fff8	00c13840
 ?_M_range_insert@?$vector@PAVCInstantiatedDefInfo@@V?$allocator@PAVCInstantiatedDefInfo@@@std@@@std@@QAEXPAPAVCInstantiatedDefInfo@@PBQAV3@1ABUforward_iterator_tag@2@@Z	009b4430	009b6eb0
 ?reserve@?$vector@PAVCInstantiatedDefInfo@@V?$allocator@PAVCInstantiatedDefInfo@@@std@@@std@@QAEXI@Z	009b4f30	009b6eb0
 ?insert_unique@?$map@KV?$CCountedPointer@VC3DAnimation2@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@3@@std@@QAE?AUiterator@12@U312@ABU?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@2@@Z	00a2ccf0	00a2d810
-?_M_insert_overflow@?$vector@U?$pair@KJ@std@@V?$allocator@U?$pair@KJ@std@@@2@@std@@QAEXPAU?$pair@KJ@2@ABU32@ABU__true_type@2@I_N@Z	009b61f0	00a385a0
-?insert@?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE?AU?$pair@U_Rb_tree_iterator@std@@_N@2@ABK@Z	00514c10	00a385a0
 ?DeallocateMemory@?$CArray@VC3DVector@@@@QAEXXZ	00a71f40	00a725d0
 ??$_M_range_insert@PAVC3DVector@@@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXPAVC3DVector@@00ABUforward_iterator_tag@1@@Z	00a70cb0	00a725d0
 ?reserve@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXI@Z	00920ff0	00a725d0

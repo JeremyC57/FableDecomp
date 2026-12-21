@@ -1,0 +1,12 @@
+# leaf ?AddSymbolDirty@CCRCSymbolMap@@QAEXABVCCharString@@J@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetLength@CCharString@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetPString@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0?$pair@KJ@std@@QAE@ABKABJ@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??$_Construct@U?$pair@KJ@std@@U12@@std@@YAXPAU?$pair@KJ@0@ABU10@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0?$pair@U_Rb_tree_iterator@std@@_N@std@@QAE@ABU_Rb_tree_iterator@1@AB_N@Z
+NEQ	NEQ	009b61f0	a	pickany	48	259	y	y	?_M_insert_overflow@?$vector@U?$pair@KJ@std@@V?$allocator@U?$pair@KJ@std@@@2@@std@@QAEXPAU?$pair@KJ@2@ABU32@ABU__true_type@2@I_N@Z
+NEQ	NEQ	00514c10	a	pickany	38	180	y	y	?insert@?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE?AU?$pair@U_Rb_tree_iterator@std@@_N@2@ABK@Z
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	?push_back@?$vector@U?$pair@KJ@std@@V?$allocator@U?$pair@KJ@std@@@2@@std@@QAEXABU?$pair@KJ@2@@Z
+NOADDR	NOADDR	-	-	pickany	96	-	n	n	?Insert@?$CVectorMap@KJV?$CKeyPairCompareLess@KJ@@@@QAEXABKABJ@Z

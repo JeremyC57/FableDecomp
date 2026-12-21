@@ -1,0 +1,7 @@
+addr       parity           behav  name
+009b7a50   RELOCATION_MATCH PASS   Insert
+00a385a0   RELOCATION_MATCH PASS   AddSymbolDirty
+
+WINS: 2
+  009b7a50 RELOCATION_MATCH CVectorMap::?Insert@?$CVectorMap@KJV?$CKeyPairCompareLess@KJ@@@@QAEXABKABJ@Z
+  00a385a0 RELOCATION_MATCH CCRCSymbolMap::?AddSymbolDirty@CCRCSymbolMap@@QAEXABVCCharString@@J@Z
