@@ -1,5 +1,11 @@
 #pragma optimize("s", on)
-// Leaf: ?Reset@AutoTinyCountedHandle@@QAEXXZ
+// Leaf: ?Release_007be63a@AutoTinyCountedHandle@@QAEXXZ
+// Name: Release_007be63a is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+//   <stem>_<address>; the stem (Release) says what the body does. descriptive_names.tsv basis generated:link-only:template=CDefPointer::Release*|CDefPointer::~CDefPointer; later evidence replaces it.
+//   The body equals several template members (CDefPointer::Release*, CDefPointer::~CDefPointer; * = matched only through descriptive rows); the member and
+//   its T are not determinable. No exe reference reaches this address.
+//   The class token AutoTinyCountedHandle is a pre-existing stand-in, kept because renaming it would move other symbols.
 struct AutoTinyCountedObject
 {
     void** vtable;
@@ -8,9 +14,9 @@ struct AutoTinyCountedObject
 struct AutoTinyCountedHandle
 {
     AutoTinyCountedObject* object;
-    void Reset();
+    void Release_007be63a();
 };
-void AutoTinyCountedHandle::Reset()
+void AutoTinyCountedHandle::Release_007be63a()
 {
     AutoTinyCountedObject* current = object;
     if (current != 0)

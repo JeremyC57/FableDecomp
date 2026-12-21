@@ -1,0 +1,198 @@
+rc=145 LNK2005/LNK1169 lines=197
+00429403.obj : error LNK2005: "public: struct T * __thiscall T::Fixup(void)" (?Fixup@T@@QAEPAU1@XZ) already defined in 004293f2.obj
+004295fa.obj : error LNK2005: "public: struct T * __thiscall T::Fixup(void)" (?Fixup@T@@QAEPAU1@XZ) already defined in 004293f2.obj
+00429db7.obj : error LNK2005: "public: struct T * __thiscall T::Fixup(void)" (?Fixup@T@@QAEPAU1@XZ) already defined in 004293f2.obj
+0043f270.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+0043f2a0.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+0043f2d0.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+004a7f20.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+004a7f40.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+004a7f60.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+004a7fc0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+004a8020.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+004a97f0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+004a9d30.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+004a9f70.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+004a9fa0.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+004c2340.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+004c2990.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+004c32f0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+004cbaa0.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+00510d10.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+00510df0.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+005278e0.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+0052d520.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+00554ef0.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+00557520.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+00558a50.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+0055c280.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+00578dda.obj : error LNK2005: "public: struct T * __thiscall T::Fixup(void)" (?Fixup@T@@QAEPAU1@XZ) already defined in 004293f2.obj
+00578e22.obj : error LNK2005: "public: struct T * __thiscall T::Fixup(void)" (?Fixup@T@@QAEPAU1@XZ) already defined in 004293f2.obj
+00578e39.obj : error LNK2005: "public: struct T * __thiscall T::Fixup(void)" (?Fixup@T@@QAEPAU1@XZ) already defined in 004293f2.obj
+0057ed41.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+0057ed9f.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+0057edc2.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+0057f1f6.obj : error LNK2005: "public: struct T * __thiscall T::Fixup(void)" (?Fixup@T@@QAEPAU1@XZ) already defined in 004293f2.obj
+0057f425.obj : error LNK2005: "public: struct T * __thiscall T::Fixup(void)" (?Fixup@T@@QAEPAU1@XZ) already defined in 004293f2.obj
+0057f43c.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+005920c9.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+005920ff.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00592132.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+0059294a.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+005b11ad.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+005b167f.obj : error LNK2005: "public: struct T * __thiscall T::Fixup(void)" (?Fixup@T@@QAEPAU1@XZ) already defined in 004293f2.obj
+005b16e8.obj : error LNK2005: "public: struct T * __thiscall T::Fixup(void)" (?Fixup@T@@QAEPAU1@XZ) already defined in 004293f2.obj
+005b172e.obj : error LNK2005: "public: struct T * __thiscall T::Fixup(void)" (?Fixup@T@@QAEPAU1@XZ) already defined in 004293f2.obj
+005ba1cc.obj : error LNK2005: "public: struct T * __thiscall T::Fixup(void)" (?Fixup@T@@QAEPAU1@XZ) already defined in 004293f2.obj
+005ba3e4.obj : error LNK2005: "public: struct T * __thiscall T::Fixup(void)" (?Fixup@T@@QAEPAU1@XZ) already defined in 004293f2.obj
+005c0796.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+005c0822.obj : error LNK2005: "public: struct T * __thiscall T::Fixup(void)" (?Fixup@T@@QAEPAU1@XZ) already defined in 004293f2.obj
+005cbd4d.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+005cbef2.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+005cbf2e.obj : error LNK2005: "public: struct T * __thiscall T::Fixup(void)" (?Fixup@T@@QAEPAU1@XZ) already defined in 004293f2.obj
+005d80f3.obj : error LNK2005: "public: struct T * __thiscall T::Fixup(void)" (?Fixup@T@@QAEPAU1@XZ) already defined in 004293f2.obj
+005d82bd.obj : error LNK2005: "public: struct T * __thiscall T::Fixup(void)" (?Fixup@T@@QAEPAU1@XZ) already defined in 004293f2.obj
+005d9ed0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+005da020.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+005da040.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+005f7681.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+005f7699.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+005f76b1.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+005f7aa6.obj : error LNK2005: "public: struct T * __thiscall T::Fixup(void)" (?Fixup@T@@QAEPAU1@XZ) already defined in 004293f2.obj
+005f7eca.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+005f7ee2.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00613b50.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+00613b90.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+00613c00.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+00613c40.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+00613c80.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+00613cb0.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+0063ed70.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+0063f0e0.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+00655300.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+0065e323.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00668590.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00668b40.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00668cf0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00668d50.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00668d70.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00685330.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00685350.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00685390.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+006855c0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00685680.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+006856a0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00694f20.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+0069c500.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+0069c800.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+0069d070.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+006adbd0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+006adbf0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+006b8b50.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+006b8d50.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+006d33d0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+006d33f0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+006d3410.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+006d36d0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+006da430.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+006efd40.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+006fe550.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+00708a90.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+0070a2e0.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+0070f7b0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+0070fee0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+0070ffc0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+0070ffe0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+007107b0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00718be0.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+00729860.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+00736e10.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00736e30.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00736e50.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00736e70.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00736e90.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00736eb0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00736ed0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00737590.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+007375b0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+007375d0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+007375f0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00737610.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00737630.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+007388b0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+0073d290.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+0073d2b0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+0073d2d0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+0073d2f0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+0073da80.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+0073daa0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+0073dac0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+0073dae0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+007499f0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00749aa0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00758670.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+00771060.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00771080.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00778880.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+007788e0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00779af0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+0077d000.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+0077d060.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+0077ffb0.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+00784e50.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00784ed0.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+00784f90.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00787a60.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00787ac0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+0078e580.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+00798bb0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+007b5620.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+007b73d0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+007b7430.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+007b95e0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+007bb8a0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+007bb900.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+007be63a.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+007be652.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+007be6c3.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+007be6db.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+007be6f3.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+007cd850.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+007cec30.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+007d0f60.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+007e11b0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+007e1210.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+007e1380.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+007e13e0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+007e1cb0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+007e1d10.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+007e4d10.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+007e70c0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+007e7170.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+007ebd70.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+007f91e0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00814760.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+008245c0.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+00827c80.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+0083d5b0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+0083d610.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+0083e070.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00850190.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+008698c0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+008698e0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00869a70.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+00874bd0.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+0087c330.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+0087c470.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+008c2d80.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+008c2da0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+008c32f0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+008c3310.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+008c58d0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+008e2c50.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+008e2ed0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+008e2ef0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 0040d8d0.obj
+008f9de0.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 004042d0.obj
+00cd2247.obj : error LNK2005: "public: struct T * __thiscall T::Fixup(void)" (?Fixup@T@@QAEPAU1@XZ) already defined in 004293f2.obj
+00cd2290.obj : error LNK2005: "public: struct T * __thiscall T::Fixup(void)" (?Fixup@T@@QAEPAU1@XZ) already defined in 004293f2.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_gen_GEN_B01\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found
