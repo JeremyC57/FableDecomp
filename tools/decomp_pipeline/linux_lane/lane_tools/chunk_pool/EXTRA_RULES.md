@@ -1641,3 +1641,14 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   - Dinkumware-flavoured map names (`_List_val`, `_Buynode` and the like, from FableWin / Ego_d) are never used for retail's STLport code.
   - CAND-tier map names (RP1 R6) are evidence for an agent to weigh, never applied by a tool.
 - Classes: a map name's class counts as class evidence for a generated stem, under the same twin limit.
+
+## 2026-12-21 amendment (advisor): generated names and template-member bodies
+- Found at the GEN_PILOT_1 review. Row 0x0040D850 (`?Release@CIVCP@@`) describes itself as `CIVCountedPointer<T>::Release`, and the PDB sets hold 30 `Release@?$CIVCountedPointer` instances. "No name evidence at this address" is not "no name evidence" when the body is a known template member and only the instance type is unknown.
+- Before a generated name, each row's body is checked against template members:
+  - mask-compare it against every donor function (many-to-many hits kept);
+  - for STLport shapes, compare it against the landed agree_std rows (the donors use Dinkumware).
+- If the body matches one template member X<T>::m:
+  - if a caller, binder, typed member or element run fixes T, the row is agent work (element-run rule), never generated;
+  - if nothing can fix T, a generated name is still allowed. Its stem is the real member name (`Release`, `clear`, ...), the row note says "instance of X<T>::m, T not determinable", and the descriptive basis is `generated:link-only:template=X::m` so these rows can be found later.
+- FAMILY_STEMS is keyed on spelling plus masked-body hash; the generator refuses a row whose body hash is not in the reviewed table (RP1: 95 body shapes under `Release@CIVCP` alone).
+- The class-rename path stays off until it has run on real rows.

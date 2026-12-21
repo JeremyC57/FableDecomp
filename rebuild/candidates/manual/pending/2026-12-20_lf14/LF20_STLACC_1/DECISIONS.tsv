@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+0040f110	??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEABVCCharString@@I@Z	pdb	FableWin.pdb (one PDB) ??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEABVCCharString@@I@Z. All 7 retail calls lie in RunCutsceneMacro 0x00CBFB7D, which binds this spelling here. Was ?CSmallVector_operator_index@@YIPAPAVCANavQuadTreeNode@@PAUCSmallVector_Nav@@PAXH@Z (shared with 0x0040F220).	A
+0040f220	??A?$vector@JV?$allocator@J@std@@@std@@QBEABJI@Z	pdb	FableWin.pdb (one PDB) ??A?$vector@JV?$allocator@J@std@@@std@@QBEABJI@Z. All 3 retail calls lie in 0x0041E6D3, which binds this spelling here. Was ?CSmallVector_operator_index@@... (shared with 0x0040F110).	A

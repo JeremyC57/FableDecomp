@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0040f110	LF20	respell	X_self	self_other	??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEABVCCharString@@I@Z	0040f110	
+0040f220	LF20	respell	X_self	self_other	??A?$vector@JV?$allocator@J@std@@@std@@QBEABJI@Z	0040f220	

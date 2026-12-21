@@ -1,0 +1,83 @@
+# GEN1 draft 2026-12-21 for main. family = current shared stand-in self spelling; rename = which identifier becomes <stem>_<addr>
+# (function: free / C name; member: the member name, class token kept; class: ctor/dtor/op class, 1:1 rename of the HEAD struct).
+# class_evidence: per-row RTTI vftable owner (no shared header); such a row gets <Class>_<stem>_<addr>; none = class-less stem.
+family	shape	rename	old_identifier	stem	class_evidence	members	lane	example_new_identifier	basis
+?Reset@AutoTinyCountedHandle@@QAEXXZ	member	member	Reset	ReleaseCountedObject	none	140	R9	ReleaseCountedObject_0040d8d0	drops one intrusive reference (count after the vptr), deletes through vtable slot 1 at zero, nulls the handle
+?Release@CIVCP@@QAEXXZ	member	member	Release	ReleaseCountedObject	none	108	R9	ReleaseCountedObject_004044d0	same body family as Reset@AutoTinyCountedHandle: intrusive release through vtable slot 1, then null
+?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	free_fastcall	function	CTCCarryable_OnKill	ResetListIfNotEmpty	none	81	R9	ResetListIfNotEmpty_00450ff9	if the count is non-zero: frees the node chain, points the sentinel at itself, zeroes the count
+?Clear@List@@QAEXXZ	member	member	Clear	FreeAllListNodes	none	43	R9	FreeAllListNodes_004042d0	frees every node of a circular list and leaves the sentinel empty
+?Get@T@@QAEHXZ	member:T	member	Get	GetIntMember	rtti_vftable_owner:NUISystem::CMesh x1	35	R9	GetIntMember_0040e480	returns one int member of this
+?AddChildPrimitive@T@@QAEDXZ	member:T	member	AddChildPrimitive	ReturnZeroChar	none	31	R9	ReturnZeroChar_004852fb	returns a zeroed char (memset of one byte)
+?VecDel@T@@QAEPAXI@Z	member:T	member	VecDel	ScalarDeletingDestructor	none	30	R9	ScalarDeletingDestructor_00428d39	runs a destructor on this, frees this when flags & 1, returns this
+?Fixup@T@@QAEPAU1@XZ	member:T	member	Fixup	AdvanceIterator	none	22	R9	AdvanceIterator_004293db	replaces the node pointer with its successor (tree increment helper), returns this
+?VecDel@Slot@@QAEPAXI@Z	member	member	VecDel	CountedSlotDeletingDestructor	none	21	R9	CountedSlotDeletingDestructor_00436a20	releases a counted-pointer slot (count block, release callback), clears it, frees this when flags & 1
+?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	free_fastcall	function	CActiveFile_OnReadFinished	ReleaseAndFreeBuffer	none	19	R9	ReleaseAndFreeBuffer_004405d0	calls a release helper on the object, then frees its buffer pointer if set
+?Dest_val@@YIXPAUPair@@@Z	free_fastcall	function	Dest_val	DestroyCountedPairValue	none	19	R9	DestroyCountedPairValue_00447e00	releases the counted control block held by a pair element
+?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	free_fastcall	function	CLandscapeBackgroundPatch_vector_deleting_destructor	ScalarDeletingDestructor	none	15	R9	ScalarDeletingDestructor_0048d870	destructor call then operator delete when flags & 1 (scalar shape; the class in the old name is a propagated label)
+@VecDelDtor@12	c_fastcall	function	VecDelDtor	ScalarDeletingDestructor	none	14	R9	ScalarDeletingDestructor_0047b300	member destructor then operator delete when flags & 1
+?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z	member	member	Assign	AssignCountedObject	none	13	R9	AssignCountedObject_005b19d9	intrusive counted-pointer assignment: release old, add-ref new
+?Destroy@Pair@@QAEXXZ	member	member	Destroy	DestroyPairMembers	none	13	R9	DestroyPairMembers_004a8fb0	destroys the second then the first member
+?Assign@CIVCP@@QAEXPBU1@@Z	member	member	Assign	AssignCountedObject	none	12	R9	AssignCountedObject_0042a6c3	intrusive counted-pointer assignment: release old, add-ref new
+?Hook@T@@QAEXXZ	member:T	member	Hook	DoNothing	none	11	R9	DoNothing_004036a0	empty body (lone ret)
+?OnReadFinished@@YIXPAUCActiveFile@@@Z	free_fastcall	function	OnReadFinished	ReleaseAndFreeBuffer	none	9	R9	ReleaseAndFreeBuffer_004ba460	calls a release helper on the object, then frees its buffer pointer if set
+?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	free_fastcall	function	SortTreeRecursively_00436900	FreeAllListNodes	none	9	R9	FreeAllListNodes_00512910	frees every node of a circular list (the old name is another address's propagated label)
+?Adopt@CIVCP@@QAEXPAUObj@@@Z	member	member	Adopt	AdoptCountedObject	none	8	R9	AdoptCountedObject_0041bcd0	releases the held intrusive object and takes the new one
+?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	free_fastcall	function	CEngineSubPrimitiveText_CompositeScalarDeletingDestructor	ScalarDeletingDestructor	none	8	R9	ScalarDeletingDestructor_0043dd10	member destructors then operator delete when flags & 1
+?CircularLinkedList_InitializeSmall@@YIPAPAXPAPAXPAX1@Z	free_fastcall	function	CircularLinkedList_InitializeSmall	AllocateListSentinel	none	8	R9	AllocateListSentinel_00554fa0	allocates a list sentinel node and links it to itself
+?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	free_fastcall	function	CThingSwitch_CompositeScalarDeletingDestructor	ScalarDeletingDestructor	none	7	R9	ScalarDeletingDestructor_0047b330	member destructors then operator delete when flags & 1
+?Get@T@@QAE_NXZ	member:T	member	Get	ReturnFalse	none	7	R9	ReturnFalse_0043e170	returns false
+?M@S@@QAEPAU1@XZ	member	member	M	AdvanceIterator	none	7	R9	AdvanceIterator_00578df1	replaces the node pointer with its successor (tree increment), returns this
+?Advance@T@@QAEPADXZ	member:T	member	Advance	GetOffsetPointer	none	6	R9	GetOffsetPointer_004a8430	returns a member pointer plus a constant offset
+?CLandscapeBackgroundPatch_ScalarDeletingDestructor@@YIPAXPAXHI@Z	free_fastcall	function	CLandscapeBackgroundPatch_ScalarDeletingDestructor	ScalarDeletingDestructor	none	6	R9	ScalarDeletingDestructor_004d7952	destructor then operator delete when flags & 1
+?Init@T@@QAEPAU1@H@Z	member:T	member	Init	ZeroMembers	none	6	R9	ZeroMembers_0047b970	zeroes leading members, returns this (one ignored argument)
+?Init@T@@QAEPAU1@XZ	member:T	member	Init	ZeroMembers	none	6	R9	ZeroMembers_0040e010	zeroes leading members, returns this
+?Set@T@@QAEXH@Z	member:T	member	Set	SetIntMember	rtti_vftable_owner:NUISystem::CMesh x5	5	R9	NUISystem_CMesh_SetIntMember_00550b90	stores the argument in one int member
+?StdList_Initialize@@YIPAPAXPAPAXPAX1@Z	free_fastcall	function	StdList_Initialize	AllocateListSentinel	none	5	R9	AllocateListSentinel_004c3530	allocates a list sentinel node and links it to itself
+?Assign@T@@QAEAAU1@H@Z	member:T	member	Assign	StoreMemberReturnThis	none	4	R9	StoreMemberReturnThis_004a78f0	stores the argument in a member, returns *this
+?CActiveFile__OnReadFinished@@YIXPAUCActiveFile@@@Z	free_fastcall	function	CActiveFile__OnReadFinished	ReleaseAndFreeBuffer	none	4	R9	ReleaseAndFreeBuffer_004ac250	calls a release helper on the object, then frees its buffer pointer if set
+?CRegion_SetMiniMapRegionExitTextOffsetX@@YIXPAVCRegion@@HPAHH@Z	free_fastcall	function	CRegion_SetMiniMapRegionExitTextOffsetX	AdvanceIteratorReturnOld	none	4	R9	AdvanceIteratorReturnOld_0042a0ce	advances a tree iterator member (tree increment) and returns the old node through the out argument
+?Init@T@@QAEPAU1@HH@Z	member:T	member	Init	StoreMemberReturnThis	none	4	R9	StoreMemberReturnThis_004195f8	stores the second argument in a member, returns this
+?RenderMeshPrimitiveBlocks@@YIXXZ	free_fastcall	function	RenderMeshPrimitiveBlocks	ClearGlobalList	none	4	R9	ClearGlobalList_01229510	clears a global list and frees its sentinel
+?_Dest_val@DestPair@@QAEXXZ	member	member	_Dest_val	DestroyCountedPairValue	none	4	R9	DestroyCountedPairValue_004c34a0	releases the intrusive counted pointer held by a pair element
+?std_list_ctor@@YIPAPAXPAPAXPAX1@Z	free_fastcall	function	std_list_ctor	AllocateListSentinel	none	4	R9	AllocateListSentinel_006fe640	allocates a list sentinel node and links it to itself
+?thingbuilding_ip_equal@@YI_NPAUCIntelligentPointer@@0@Z	free_fastcall	function	thingbuilding_ip_equal	IntelligentPointersEqual	none	4	R9	IntelligentPointersEqual_006a28a0	compares the items of two intelligent pointers (proven CBaseIntelligentPointer::GetPItem callee)
+_Advance	c_cdecl	function	Advance	OffsetPointer	none	4	R9	OffsetPointer_004a8aa0	returns the argument plus a constant
+?CThingComponentSet_dtor@@YIXPAVCThingComponentSet@@@Z	free_fastcall	function	CThingComponentSet_dtor	FreeArrayMember	none	3	R9	FreeArrayMember_0044c160	delete[] a member array, null it and clear a flag
+?Dest_val@@YIXPAUCIVCountedPointer@@@Z	free_fastcall	function	Dest_val	ReleaseCountedObject	none	3	R9	ReleaseCountedObject_0044c180	intrusive release through vtable slot 1, then null (allocator destroy hook)
+?Dest_val@@YIXPAUCIVCountedPointer@@PAX@Z	free_fastcall	function	Dest_val	ReleaseCountedObject	none	3	R9	ReleaseCountedObject_0040d8b0	intrusive release through vtable slot 1, then null (allocator destroy hook)
+?Hook@T@@QAEXH@Z	member:T	member	Hook	DoNothing	none	3	R9	DoNothing_00410090	empty body, one stack argument
+?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	free_fastcall	function	OnReadFinished	FinishReadAndFreeBuffer	none	3	R9	FinishReadAndFreeBuffer_00473023	passes the resource to a finish helper, then frees it
+?RBTree_GetMaxNodePtr@@YIPAPAXPAPAX@Z	free_fastcall	function	RBTree_GetMaxNodePtr	MoveIteratorToMaximum	none	3	R9	MoveIteratorToMaximum_00cd2639	replaces the node pointer with the subtree maximum, returns the iterator
+?Self@T@@QAEPAU1@H@Z	member:T	member	Self	ReturnThis	none	3	R9	ReturnThis_00428ef4	returns this, one ignored argument
+?_Cons_val@@YIXPAUWPair@@0@Z	free_fastcall	function	_Cons_val	ConstructPairCopy	none	3	R9	ConstructPairCopy_004b82d0	placement copy-construct of a pair element (string first member)
+?_Umove_EWeaponClass@@YIPAUEWeaponClass@@PAUAllocT@@HPAU1@@Z	free_fastcall	function	_Umove_EWeaponClass	ConstructElement	none	3	R9	ConstructElement_005790fc	forwards one element to an allocator construct helper
+_Forward	c_cdecl	function	Forward	ForwardCall	none	3	R9	ForwardCall_0043e0a0	tail call to one fixed function
+??1T@@QAE@XZ	dtor:T	class	T	EmptyPolymorphic	none	2	R9	EmptyPolymorphic_00550800	class rename: an empty destructor of a polymorphic class (re-installs the vptr)
+?DList_Init_0xc@@YIPAPAXPAPAXPAX1@Z	free_fastcall	function	DList_Init_0xc	AllocateListSentinel	none	2	R9	AllocateListSentinel_005128f0	allocates a list sentinel node and links it to itself
+?Dest_val@@YIXPAUCountedPtr@@@Z	free_fastcall	function	Dest_val	ReleaseCountedObject	none	2	R9	ReleaseCountedObject_0040fbd0	intrusive release through vtable slot 1, then null
+?Dest_val@@YIXPAUHost@@@Z	free_fastcall	function	Dest_val	DestroyElementMembers	none	2	R9	DestroyElementMembers_00403510	runs the member destructors of one element (allocator destroy hook)
+?FindInTreeRange@@YI?AUSTreeIterator@@U1@0ABJ@Z	free_fastcall	function	FindInTreeRange	FindKeyInTreeRange	none	2	R9	FindKeyInTreeRange_0052e0a0	searches a red-black tree range for a key
+?FreeBuffer@T@@QAEXXZ	member:T	member	FreeBuffer	ReleaseAndFreeBuffer	none	2	R9	ReleaseAndFreeBuffer_0043fdc0	releases a range, then frees the buffer member
+?Get@T@@QAEDXZ	member:T	member	Get	GetCharMember	none	2	R9	GetCharMember_00556330	returns one char member
+?IsNull@T@@QAE_NXZ	member:T	member	IsNull	IsMemberNull	none	2	R9	IsMemberNull_0049ac80	returns member == 0
+?Self@T@@QAEPAU1@XZ	member:T	member	Self	ReturnThis	none	2	R9	ReturnThis_00436140	returns this
+?SwapKeyedRecord@@YIXAAUSKeyedRecord@@0@Z	free_fastcall	function	SwapKeyedRecord	SwapRecords	none	2	R9	SwapRecords_0086a690	swaps two 16-byte keyed records
+?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z	vmember	member	TransferOut	TransferOutLong	none	2	R9	TransferOutLong_00cdcc00	virtual: transfers the pointed-to long out through CPersistTraitsSLONG::TransferOut
+?clear@CRetailList_CountedPointer@@QAEXXZ	member	member	clear	ClearCountedPointerList	none	2	R9	ClearCountedPointerList_004b9da0	releases every counted-pointer node of a list, frees the nodes
+?pair_long_long_____Cons_val@@YIXPAUMyPair@@0@Z	free_fastcall	function	pair_long_long_____Cons_val	ConstructPairCopy	none	2	R9	ConstructPairCopy_004b8330	placement copy-construct of a pair element (string first member)
+?std_list_Allocate_Node@@YIPAPAXPAPAXPAX1@Z	free_fastcall	function	std_list_Allocate_Node	AllocateListSentinel	none	2	R9	AllocateListSentinel_00814860	allocates a list sentinel node and links it to itself
+?std_list_InitEmpty@@YIPAPAXPAPAXPAX1@Z	free_fastcall	function	std_list_InitEmpty	AllocateListSentinel	none	2	R9	AllocateListSentinel_007e6da0	allocates a list sentinel node and links it to itself
+?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	free_fastcall	function	CActiveFile_OnReadFinished	(callers' spelling)	none	1	R8b	(callers' spelling)_0045185f	R8b: the self takes the callers' spelling ?CMember_dtor_0045185f@@YIXPAUCMember@@@Z; not a generated name; held out of the pilot, needs main
+?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	free_fastcall	function	CActiveFile_OnReadFinished	(callers' spelling)	none	1	R8b	(callers' spelling)_00451a44	R8b: the self takes the callers' spelling ?SubB_dtor@@YIXPAUSubB@@@Z; not a generated name; held out of the pilot, needs main
+?CAssoc_ScalarDeletingDestructor@@YIPAXPAXHI@Z	free_fastcall	function	CAssoc_ScalarDeletingDestructor	ScalarDeletingDestructor	none	1	R9	ScalarDeletingDestructor_00cd2c1e	destructor then operator delete when flags & 1
+?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z	free_fastcall	function	CTCInventoryItem_OnDie	FreeMemberBuffer	none	1	R9	FreeMemberBuffer_004de60a	frees one member buffer
+?Cons_val@@YIXPAUPair@@0@Z	free_fastcall	function	Cons_val	ConstructPairCopy	none	1	R9	ConstructPairCopy_005e0f40	placement copy-construct of a pair element
+?Cons_val_pair@@YIXPAUPairT@@0@Z	free_fastcall	function	Cons_val_pair	ConstructPairCopy	none	1	R9	ConstructPairCopy_00518b60	placement copy-construct of a pair element
+?GetAddr@T@@QAEPAUSub@@XZ	member:T	member	GetAddr	GetMemberAddress	none	1	R9	GetMemberAddress_0056a810	returns the address of a member of this
+?GetMapwhoPosition@CTCPhysicsBase_Methods@@QAE?AVC3DVector@@XZ	member	member	GetMapwhoPosition	GetOffsetPosition	none	1	R9	GetOffsetPosition_004cb6e0	returns a 3D position offset by a 2D vector
+?GetPointType_CTCCameraPointFixedPoint_@@YI_NPAVCTCCameraPointDefinitionBase@@PAXPAPAV1@@Z	free_fastcall	function	GetPointType_CTCCameraPointFixedPoint_	MatchPointType	none	1	R9	MatchPointType_0085a680	type test helper returning bool
+?SetMiniMapRegionExitTextOffsetX@@YIPAVCRegion@@PAV1@@Z	free_fastcall	function	SetMiniMapRegionExitTextOffsetX	AdvanceIterator	none	1	R9	AdvanceIterator_005ba222	advances a tree iterator, returns it
+?allocate@CRetailAllocator_12@@QAEPAUelement@1@KPBX@Z	member	member	allocate	Allocate12ByteElements	none	1	R9	Allocate12ByteElements_00428d80	malloc(count * 12) or null
+?find@CRetailTree_ulongkey@@QAE?AUiterator@1@ABK@Z	member	member	find	FindUnsignedKey	none	1	R9	FindUnsignedKey_00513420	red-black tree find for an unsigned long key
+@DeleteIfSet@4	c_fastcall	function	DeleteIfSet	DeleteIfSet	none	1	R9	DeleteIfSet_0044ac20	deletes the object when the pointer is set
+@Is_94b330@8	c_fastcall	function	Is_94b330	CallPredicate	none	1	R9	CallPredicate_0084a950	returns the result of one predicate call

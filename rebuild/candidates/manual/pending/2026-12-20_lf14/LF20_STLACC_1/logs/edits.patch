@@ -1,0 +1,44 @@
+diff --git a/rebuild/src/compiled/00/40/CSmallVectorCANavQuadTreeNodeconst_operator_0040f110.cpp b/rebuild/src/compiled/00/40/CSmallVectorCANavQuadTreeNodeconst_operator_0040f110.cpp
+index ce3cec9aa9..2cca678d51 100644
+--- a/rebuild/src/compiled/00/40/CSmallVectorCANavQuadTreeNodeconst_operator_0040f110.cpp
++++ b/rebuild/src/compiled/00/40/CSmallVectorCANavQuadTreeNodeconst_operator_0040f110.cpp
+@@ -1,8 +1,9 @@
+-class CANavQuadTreeNode;
+-struct CSmallVector_Nav {
+-    CANavQuadTreeNode** m_data;
+-};
+-CANavQuadTreeNode** __fastcall CSmallVector_operator_index(CSmallVector_Nav* self, void* edx, int index) {
+-    (void)edx;
+-    return self->m_data + index;
+-}
+\ No newline at end of file
++// std::vector<CCharString>::operator[](size_type) const -- *(begin() + n)
++// Leaf: ??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEABVCCharString@@I@Z
++// Name: FableWin.pdb (one PDB), STLport 4.6 spelling. Retail: Fable.exe @ 0x0040F110; byte-identical to 0x0040F220, so the instance comes
++//   from the callers: every retail call into this address lies in RunCutsceneMacro 0x00CBFB7D (7 call sites), whose census binds this exact spelling.
++// Shape: the shared STLport header, explicitly instantiated (no local model). Was the made-up ?CSmallVector_operator_index@@YIPAPAVCANavQuadTreeNode@@PAUCSmallVector_Nav@@PAXH@Z (shared with 0x0040F220).
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++template const CCharString& std::vector<CCharString>::operator[](size_t) const;
+diff --git a/rebuild/src/compiled/00/40/CSmallVectorCANavQuadTreeNodeconst_operator_0040f220.cpp b/rebuild/src/compiled/00/40/CSmallVectorCANavQuadTreeNodeconst_operator_0040f220.cpp
+index ce3cec9aa9..6da0208a5e 100644
+--- a/rebuild/src/compiled/00/40/CSmallVectorCANavQuadTreeNodeconst_operator_0040f220.cpp
++++ b/rebuild/src/compiled/00/40/CSmallVectorCANavQuadTreeNodeconst_operator_0040f220.cpp
+@@ -1,8 +1,7 @@
+-class CANavQuadTreeNode;
+-struct CSmallVector_Nav {
+-    CANavQuadTreeNode** m_data;
+-};
+-CANavQuadTreeNode** __fastcall CSmallVector_operator_index(CSmallVector_Nav* self, void* edx, int index) {
+-    (void)edx;
+-    return self->m_data + index;
+-}
+\ No newline at end of file
++// std::vector<long>::operator[](size_type) const -- *(begin() + n)
++// Leaf: ??A?$vector@JV?$allocator@J@std@@@std@@QBEABJI@Z
++// Name: FableWin.pdb (one PDB), STLport 4.6 spelling. Retail: Fable.exe @ 0x0040F220; byte-identical to 0x0040F110, so the instance comes
++//   from the callers: every retail call into this address lies in NUISystem::CManager::Action 0x0041E6D3 (3 call sites), whose census binds this exact spelling.
++// Shape: the shared STLport header, explicitly instantiated (no local model). Was the made-up ?CSmallVector_operator_index@@YIPAPAVCANavQuadTreeNode@@PAUCSmallVector_Nav@@PAXH@Z (shared with 0x0040F110).
++#include "stlport/fable_containers.h"
++template const long& std::vector<long>::operator[](size_t) const;
