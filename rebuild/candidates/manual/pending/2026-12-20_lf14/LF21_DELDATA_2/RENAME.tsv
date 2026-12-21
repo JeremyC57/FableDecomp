@@ -1,0 +1,2 @@
+old	new	address	note
+?DestroyCombatSequence@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCCombatSequenceBase@@@@SIXPAX@Z	006ec4f0	the call / reference to 0x006EE3D0 (respell_batch)

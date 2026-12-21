@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/6e/CCombatManager_FillCombatSequenceList_006ec4f0.cpp b/rebuild/src/compiled/00/6e/CCombatManager_FillCombatSequenceList_006ec4f0.cpp
+index 91b6b540e1..157c2c28dd 100644
+--- a/rebuild/src/compiled/00/6e/CCombatManager_FillCombatSequenceList_006ec4f0.cpp
++++ b/rebuild/src/compiled/00/6e/CCombatManager_FillCombatSequenceList_006ec4f0.cpp
+@@ -138,12 +138,15 @@ struct CRegisteredSequenceMap {
+     SSequenceNode* end() { return _M_header; }
+ };
+ 
+-void __fastcall DestroyCombatSequence(void* object);   // 0x006EE3D0
++// The count block's deleter is CCountedPointer<CCombatSequenceBase>::DeleteData 0x006EE3D0 (FableWin.pdb; LF21: was the made-up
++//   DestroyCombatSequence): the shared template's static member, declared as a specialization so this unit only references it.
++#include "engine/CCountedPointer.h"
++template<> void FABLE_FASTCALL CCountedPointer<CCombatSequenceBase>::DeleteData(void* data);   // 0x006EE3D0
+ struct SCountBlock {
+     long m_references;
+     void (__fastcall* m_pfnDestroy)(void*);
+     void* m_pObject;
+-    SCountBlock(void* object) : m_references(1), m_pfnDestroy(DestroyCombatSequence), m_pObject(object) {}
++    SCountBlock(void* object) : m_references(1), m_pfnDestroy(CCountedPointer<CCombatSequenceBase>::DeleteData), m_pObject(object) {}
+ };
+ struct CSequencePointer {
+     CCombatSequenceBase* Data;
