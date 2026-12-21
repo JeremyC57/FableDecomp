@@ -6,7 +6,7 @@ S=/tmp/claude-0/s/998039617953/scratchpad; R=/home/user/FableDecomp
 KIT=$1; D=$2; TAG=$3; SUBJ=$4; K=$S/codex_review/kits/$KIT
 [ -d "$K" ] || { echo "no kit $K"; exit 1; }
 big=$(find "$K" -type f -size +400k); [ -z "$big" ] || { echo "REFUSED: files over 400 KB:"; echo "$big"; exit 1; }
-kb=$(du -sk "$K" | cut -f1); [ "$kb" -le 2048 ] || { echo "REFUSED: kit is ${kb} KB"; exit 1; }
+kb=$(du -sk --apparent-size "$K" | cut -f1); [ "$kb" -le 2048 ] || { echo "REFUSED: kit is ${kb} KB"; exit 1; }
 [ -z "$(find "$K" -type d -name _work)" ] || { echo "REFUSED: _work folder in kit"; exit 1; }
 ! grep -rlq "/tmp/claude" "$K/README.md" "$K/stage" 2>/dev/null || { echo "REFUSED: scratch path in README or stage"; exit 1; }
 cd $R
