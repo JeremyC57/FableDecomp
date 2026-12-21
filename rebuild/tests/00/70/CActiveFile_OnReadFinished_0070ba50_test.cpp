@@ -13,7 +13,7 @@ extern "C" void __cdecl free(void* p)
 {
     if (!g_free_hook) return; g_freed = p; }
 
-void __fastcall OnReadFinished(CActiveFile* self);
+void __fastcall dtor_0070ba50(CActiveFile* self);
 
 int main()
 {
@@ -22,14 +22,14 @@ int main()
     CActiveFile a;
     a.ptr = &dummy;
     g_base_called = 0; g_freed = (void*)0;
-    OnReadFinished(&a);
+    dtor_0070ba50(&a);
     if (g_base_called != 1) { std::printf("FAIL base\n"); return 1; }
     if (g_freed != &dummy) { std::printf("FAIL free\n"); return 1; }
 
     CActiveFile b;
     b.ptr = (void*)0;
     g_base_called = 0; g_freed = (void*)0;
-    OnReadFinished(&b);
+    dtor_0070ba50(&b);
     if (g_base_called != 1) { std::printf("FAIL base2\n"); return 1; }
     if (g_freed != (void*)0) { std::printf("FAIL free2\n"); return 1; }
 

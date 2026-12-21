@@ -1,0 +1,463 @@
+addr       parity           behav  name
+00405730   MATCH            PASS   sub_00405730
+00415ae0   MATCH            PASS   sub_00415ae0
+00419518   WARN STANDIN_LEAF ?Release_00419518@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00419518; address-only name)
+00419518   MATCH            PASS   CIVCountedPointer_Release_00419518
+0041cc50   WARN STANDIN_LEAF ?Release_0041cc50@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0041cc50; address-only name)
+0041cc50   MATCH            PASS   CIVCountedPointer_Release_0041cc50
+0042dbb0   WARN STANDIN_LEAF ?Release_0042dbb0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0042dbb0; address-only name)
+0042dbb0   MATCH            PASS   CIVCountedPointer_Release_0042dbb0
+00434950   MATCH            PASS   sub_00434950
+00437300   WARN STANDIN_LEAF ?Release_00437300@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00437300; address-only name)
+00437300   MATCH            PASS   CIVCountedPointer_Release_00437300
+00437460   MATCH            PASS   sub_00437460
+0048db08   MATCH            PASS   sub_0048db08
+0049d210   MATCH            PASS   sub_0049d210
+004c3e10   WARN STANDIN_LEAF ?Construct_004c3e10@@YIPAPAXPAPAXPAX1@Z (catalog _global::StdList_Ctor_004c3e10; address-only name)
+004c3e10   RELOCATION_MATCH PASS   StdList_Ctor_004c3e10
+004fae90   MATCH            PASS   sub_004fae90
+0052d5a0   WARN STANDIN_LEAF ?Construct_0052d5a0@@YIPAPAXPAPAXPAX1@Z (catalog _global::StdList_Ctor_0052d5a0; address-only name)
+0052d5a0   RELOCATION_MATCH PASS   StdList_Ctor_0052d5a0
+0052d620   WARN STANDIN_LEAF ?Construct_0052d620@@YIPAPAXPAPAXPAX1@Z (catalog _global::StdList_Ctor_0052d620; address-only name)
+0052d620   RELOCATION_MATCH PASS   StdList_Ctor_0052d620
+0056d6e0   WARN RELOC_NAME: ?Release_0056cf20@Part@@QAEXXZ -> 0056cf20 labelled '_global::StdList_Clear_0056cf20'
+0056d6e0   WARN STANDIN_LEAF ?DestroyPairMembers_0056d6e0@Pair@@QAEXXZ (catalog std::_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager::CRegisteredMusicEntry>_>; generic placeholder)
+0056d6e0   RELOCATION_MATCH PASS   CRegisteredMusicEntry>_>
+0065e0e0   WARN STANDIN_LEAF ?Release_0065e0e0@AutoTinyCountedHandle@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0065e0e0; address-only name)
+0065e0e0   MATCH            PASS   CIVCountedPointer_Release_0065e0e0
+0065e242   WARN STANDIN_LEAF ?Release_0065e242@AutoTinyCountedHandle@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0065e242; address-only name)
+0065e242   MATCH            PASS   CIVCountedPointer_Release_0065e242
+006685b0   WARN STANDIN_LEAF ?Release_006685b0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_006685b0; address-only name)
+006685b0   MATCH            PASS   CIVCountedPointer_Release_006685b0
+007082c0   WARN STANDIN_LEAF ?Release_007082c0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_007082c0; address-only name)
+007082c0   MATCH            PASS   CIVCountedPointer_Release_007082c0
+007085c0   WARN STANDIN_LEAF ?Release_007085c0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_007085c0; address-only name)
+007085c0   MATCH            PASS   CIVCountedPointer_Release_007085c0
+00751030   WARN STANDIN_LEAF ?Release_00751030@AutoTinyCountedHandle@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00751030; address-only name)
+00751030   MATCH            PASS   CIVCountedPointer_Release_00751030
+007a6090   WARN STANDIN_LEAF ?clear_007a6090@List@@QAEXXZ (catalog _global::StdList_Clear_007a6090; generic placeholder)
+007a6090   RELOCATION_MATCH PASS   StdList_Clear_007a6090
+007a6190   WARN STANDIN_LEAF ?dtor_007a6190@@YIXPAUTreeList@@@Z (catalog _global::StdList_Clear_007a6190; address-only name)
+007a6190   RELOCATION_MATCH PASS   StdList_Clear_007a6190
+007b7e30   WARN STANDIN_LEAF ?Release_007b7e30@AutoTinyCountedHandle@@QAEXXZ (catalog _global::CIVCountedPointer_Release_007b7e30; address-only name)
+007b7e30   MATCH            PASS   CIVCountedPointer_Release_007b7e30
+0083b8f0   WARN STANDIN_LEAF ?Release_0083b8f0@AutoTinyCountedHandle@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0083b8f0; address-only name)
+0083b8f0   MATCH            PASS   CIVCountedPointer_Release_0083b8f0
+0083b950   WARN STANDIN_LEAF ?Release_0083b950@AutoTinyCountedHandle@@QAEXXZ (catalog _global::CIVCountedPointer_Release_0083b950; address-only name)
+0083b950   MATCH            PASS   CIVCountedPointer_Release_0083b950
+0090b5d0   WARN STANDIN_LEAF ?clear_0090b5d0@List@@QAEXXZ (catalog _global::StdList_Clear_0090b5d0; generic placeholder)
+0090b5d0   RELOCATION_MATCH PASS   StdList_Clear_0090b5d0
+0090b600   WARN STANDIN_LEAF ?clear_0090b600@List@@QAEXXZ (catalog _global::StdList_Clear_0090b600; generic placeholder)
+0090b600   RELOCATION_MATCH PASS   StdList_Clear_0090b600
+0090b730   WARN STANDIN_LEAF ?Construct_0090b730@@YIPAPAXPAPAXPAX1@Z (catalog _global::StdList_Ctor_0090b730; address-only name)
+0090b730   RELOCATION_MATCH PASS   StdList_Ctor_0090b730
+0090b7b0   WARN STANDIN_LEAF ?Construct_0090b7b0@@YIPAPAXPAPAXPAX1@Z (catalog _global::StdList_Ctor_0090b7b0; address-only name)
+0090b7b0   RELOCATION_MATCH PASS   StdList_Ctor_0090b7b0
+0090b920   WARN STANDIN_LEAF ?Construct_0090b920@@YIPAPAXPAPAXPAX1@Z (catalog _global::StdList_Ctor_0090b920; address-only name)
+0090b920   RELOCATION_MATCH PASS   StdList_Ctor_0090b920
+0090b950   WARN STANDIN_LEAF ?Construct_0090b950@@YIPAPAXPAPAXPAX1@Z (catalog _global::StdList_Ctor_0090b950; address-only name)
+0090b950   RELOCATION_MATCH PASS   StdList_Ctor_0090b950
+0091b860   WARN STANDIN_LEAF ?clear_0091b860@List@@QAEXXZ (catalog _global::StdList_Clear_0091b860; generic placeholder)
+0091b860   RELOCATION_MATCH PASS   StdList_Clear_0091b860
+0091b8f0   WARN STANDIN_LEAF ?Construct_0091b8f0@@YIPAPAXPAPAXPAX1@Z (catalog _global::StdList_Ctor_0091b8f0; address-only name)
+0091b8f0   RELOCATION_MATCH PASS   StdList_Ctor_0091b8f0
+0091b990   WARN STANDIN_LEAF ?Construct_0091b990@@YIPAPAXPAPAXPAX1@Z (catalog _global::StdList_Ctor_0091b990; address-only name)
+0091b990   RELOCATION_MATCH PASS   StdList_Ctor_0091b990
+00936890   WARN STANDIN_LEAF ?clear_00936890@List@@QAEXXZ (catalog _global::StdList_Clear_00936890; generic placeholder)
+00936890   RELOCATION_MATCH PASS   StdList_Clear_00936890
+009368f0   WARN STANDIN_LEAF ?Construct_009368f0@@YIPAPAXPAPAXPAX1@Z (catalog _global::StdList_Ctor_009368f0; address-only name)
+009368f0   RELOCATION_MATCH PASS   StdList_Ctor_009368f0
+00936a00   WARN STANDIN_LEAF ?Construct_00936a00@@YIPAPAXPAPAXPAX1@Z (catalog _global::StdList_Ctor_00936a00; address-only name)
+00936a00   RELOCATION_MATCH PASS   StdList_Ctor_00936a00
+009b1ed0   WARN STANDIN_LEAF ?Reset_009b1ed0@CIVCP@@QAEXPAUObj@@@Z (catalog _global::CIVCountedPointer_Attach_009b1ed0; address-only name)
+009b1ed0   MATCH            PASS   CIVCountedPointer_Attach_009b1ed0
+009c1d90   WARN STANDIN_LEAF ?clear_009c1d90@List@@QAEXXZ (catalog _global::StdList_Clear_009c1d90; generic placeholder)
+009c1d90   RELOCATION_MATCH PASS   StdList_Clear_009c1d90
+009c63b0   WARN STANDIN_LEAF ?clear_009c63b0@List@@QAEXXZ (catalog _global::StdList_Clear_009c63b0; generic placeholder)
+009c63b0   RELOCATION_MATCH PASS   StdList_Clear_009c63b0
+009c63e0   WARN STANDIN_LEAF ?clear_009c63e0@List@@QAEXXZ (catalog _global::StdList_Clear_009c63e0; generic placeholder)
+009c63e0   RELOCATION_MATCH PASS   StdList_Clear_009c63e0
+009c98c0   WARN STANDIN_LEAF ?Release_009c98c0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_009c98c0; address-only name)
+009c98c0   MATCH            PASS   CIVCountedPointer_Release_009c98c0
+009c98f0   WARN STANDIN_LEAF ?Release_009c98f0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_009c98f0; address-only name)
+009c98f0   MATCH            PASS   CIVCountedPointer_Release_009c98f0
+009c9ec0   WARN STANDIN_LEAF ?Release_009c9ec0@AutoTinyCountedHandle@@QAEXXZ (catalog _global::CIVCountedPointer_Release_009c9ec0; address-only name)
+009c9ec0   MATCH            PASS   CIVCountedPointer_Release_009c9ec0
+009c9ee0   WARN STANDIN_LEAF ?Reset_009c9ee0@CIVCP@@QAEXPAUObj@@@Z (catalog _global::CIVCountedPointer_Attach_009c9ee0; address-only name)
+009c9ee0   MATCH            PASS   CIVCountedPointer_Attach_009c9ee0
+009c9f20   WARN STANDIN_LEAF ?Release_009c9f20@AutoTinyCountedHandle@@QAEXXZ (catalog _global::CIVCountedPointer_Release_009c9f20; address-only name)
+009c9f20   MATCH            PASS   CIVCountedPointer_Release_009c9f20
+009c9f40   WARN STANDIN_LEAF ?Reset_009c9f40@CIVCP@@QAEXPAUObj@@@Z (catalog _global::CIVCountedPointer_Attach_009c9f40; address-only name)
+009c9f40   MATCH            PASS   CIVCountedPointer_Attach_009c9f40
+009ca390   WARN STANDIN_LEAF ?Release_009ca390@AutoTinyCountedHandle@@QAEXXZ (catalog _global::CIVCountedPointer_Release_009ca390; address-only name)
+009ca390   MATCH            PASS   CIVCountedPointer_Release_009ca390
+009ca3b0   WARN STANDIN_LEAF ?Release_009ca3b0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_009ca3b0; address-only name)
+009ca3b0   MATCH            PASS   CIVCountedPointer_Release_009ca3b0
+009ca8c0   WARN STANDIN_LEAF ?Release_009ca8c0@AutoTinyCountedHandle@@QAEXXZ (catalog _global::CIVCountedPointer_Release_009ca8c0; address-only name)
+009ca8c0   MATCH            PASS   CIVCountedPointer_Release_009ca8c0
+009ca8e0   WARN STANDIN_LEAF ?Release_009ca8e0@AutoTinyCountedHandle@@QAEXXZ (catalog _global::CIVCountedPointer_Release_009ca8e0; address-only name)
+009ca8e0   MATCH            PASS   CIVCountedPointer_Release_009ca8e0
+009cb880   MATCH            PASS   sub_009cb880
+009f76b0   WARN STANDIN_LEAF ?DoNothing_009f76b0@T@@QAEXXZ (catalog $E2; generic placeholder)
+009f76b0   MATCH            PASS   $E2
+009f76e0   WARN STANDIN_LEAF ?DoNothing_009f76e0@T@@QAEXXZ (catalog $E2; generic placeholder)
+009f76e0   MATCH            PASS   $E2
+009f7740   WARN STANDIN_LEAF ?DoNothing_009f7740@T@@QAEXXZ (catalog $E2; generic placeholder)
+009f7740   MATCH            PASS   $E2
+009f77a0   WARN STANDIN_LEAF ?DoNothing_009f77a0@T@@QAEXXZ (catalog $E2; generic placeholder)
+009f77a0   MATCH            PASS   $E2
+009f9690   WARN STANDIN_LEAF ?clear_009f9690@List@@QAEXXZ (catalog _global::StdList_Clear_009f9690; generic placeholder)
+009f9690   RELOCATION_MATCH PASS   StdList_Clear_009f9690
+009f97a0   WARN STANDIN_LEAF ?Construct_009f97a0@@YIPAPAXPAPAXPAX1@Z (catalog _global::StdList_Ctor_009f97a0; address-only name)
+009f97a0   RELOCATION_MATCH PASS   StdList_Ctor_009f97a0
+009f97c0   WARN STANDIN_LEAF ?dtor_009f97c0@@YIXPAUTreeList@@@Z (catalog _global::StdList_Clear_009f97c0; address-only name)
+009f97c0   RELOCATION_MATCH PASS   StdList_Clear_009f97c0
+009ffc50   WARN STANDIN_LEAF ?Release_009ffc50@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_009ffc50; address-only name)
+009ffc50   MATCH            PASS   CIVCountedPointer_Release_009ffc50
+00a001e0   WARN STANDIN_LEAF ?Release_00a001e0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00a001e0; address-only name)
+00a001e0   MATCH            PASS   CIVCountedPointer_Release_00a001e0
+00a00350   WARN STANDIN_LEAF ?Release_00a00350@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00a00350; address-only name)
+00a00350   MATCH            PASS   CIVCountedPointer_Release_00a00350
+00a168e0   WARN STANDIN_LEAF ?clear_00a168e0@List@@QAEXXZ (catalog _global::StdList_Clear_00a168e0; generic placeholder)
+00a168e0   RELOCATION_MATCH PASS   StdList_Clear_00a168e0
+00a20e40   WARN STANDIN_LEAF ?clear_00a20e40@List@@QAEXXZ (catalog _global::StdList_Clear_00a20e40; generic placeholder)
+00a20e40   RELOCATION_MATCH PASS   StdList_Clear_00a20e40
+00a20e70   WARN STANDIN_LEAF ?clear_00a20e70@List@@QAEXXZ (catalog _global::StdList_Clear_00a20e70; generic placeholder)
+00a20e70   RELOCATION_MATCH PASS   StdList_Clear_00a20e70
+00a20ea0   WARN STANDIN_LEAF ?clear_00a20ea0@List@@QAEXXZ (catalog _global::StdList_Clear_00a20ea0; generic placeholder)
+00a20ea0   RELOCATION_MATCH PASS   StdList_Clear_00a20ea0
+00a20ed0   WARN STANDIN_LEAF ?clear_00a20ed0@List@@QAEXXZ (catalog _global::StdList_Clear_00a20ed0; generic placeholder)
+00a20ed0   RELOCATION_MATCH PASS   StdList_Clear_00a20ed0
+00a212f0   WARN STANDIN_LEAF ?dtor_00a212f0@@YIXPAUTreeList@@@Z (catalog _global::StdList_Clear_00a212f0; address-only name)
+00a212f0   RELOCATION_MATCH PASS   StdList_Clear_00a212f0
+00a21390   WARN STANDIN_LEAF ?dtor_00a21390@@YIXPAUTreeList@@@Z (catalog _global::StdList_Clear_00a21390; address-only name)
+00a21390   RELOCATION_MATCH PASS   StdList_Clear_00a21390
+00a21430   WARN STANDIN_LEAF ?dtor_00a21430@@YIXPAUTreeList@@@Z (catalog _global::StdList_Clear_00a21430; address-only name)
+00a21430   RELOCATION_MATCH PASS   StdList_Clear_00a21430
+00a21860   WARN STANDIN_LEAF ?Construct_00a21860@@YIPAPAXPAPAXPAX1@Z (catalog _global::StdList_Ctor_00a21860; address-only name)
+00a21860   RELOCATION_MATCH PASS   StdList_Ctor_00a21860
+00a29ae0   WARN STANDIN_LEAF ?Reset_00a29ae0@CIVCP@@QAEXPAUObj@@@Z (catalog _global::CIVCountedPointer_Attach_00a29ae0; address-only name)
+00a29ae0   MATCH            PASS   CIVCountedPointer_Attach_00a29ae0
+00a29b80   WARN STANDIN_LEAF ?Reset_00a29b80@CIVCP@@QAEXPAUObj@@@Z (catalog _global::CIVCountedPointer_Attach_00a29b80; address-only name)
+00a29b80   MATCH            PASS   CIVCountedPointer_Attach_00a29b80
+00a29ef0   WARN STANDIN_LEAF ?DestroyCountedPairValue_00a29ef0@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_00a29ef0; address-only name)
+00a29ef0   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_00a29ef0
+00a2b180   WARN STANDIN_LEAF ?DestroyCountedPairValue_00a2b180@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_00a2b180; address-only name)
+00a2b180   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_00a2b180
+00a375d0   WARN STANDIN_LEAF ?clear_00a375d0@List@@QAEXXZ (catalog _global::StdList_Clear_00a375d0; generic placeholder)
+00a375d0   RELOCATION_MATCH PASS   StdList_Clear_00a375d0
+00a3c990   WARN STANDIN_LEAF ?Reset_00a3c990@CIVCP@@QAEXPAUObj@@@Z (catalog _global::CIVCountedPointer_Attach_00a3c990; address-only name)
+00a3c990   MATCH            PASS   CIVCountedPointer_Attach_00a3c990
+00a3f970   WARN STANDIN_LEAF ?CBBBSoundAllocator_FreeArgument_00a3f970@@YGXPAX@Z (catalog CBBBSoundAllocator::vfunc_2; address-only name)
+00a3f970   RELOCATION_MATCH PASS   vfunc_2
+00a3f9a0   WARN STANDIN_LEAF ?CBBBSoundPhysicalAllocator_FreeArgument_00a3f9a0@@YGXPAX@Z (catalog CBBBSoundPhysicalAllocator::vfunc_2; address-only name)
+00a3f9a0   RELOCATION_MATCH PASS   vfunc_2
+00a3fb30   WARN STANDIN_LEAF ?clear_00a3fb30@List@@QAEXXZ (catalog _global::StdList_Clear_00a3fb30; generic placeholder)
+00a3fb30   RELOCATION_MATCH PASS   StdList_Clear_00a3fb30
+00a42960   WARN STANDIN_LEAF ?Release_00a42960@AutoTinyCountedHandle@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00a42960; address-only name)
+00a42960   MATCH            PASS   CIVCountedPointer_Release_00a42960
+00a43190   WARN STANDIN_LEAF ?Release_00a43190@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00a43190; address-only name)
+00a43190   MATCH            PASS   CIVCountedPointer_Release_00a43190
+00a433d0   WARN STANDIN_LEAF ?Release_00a433d0@AutoTinyCountedHandle@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00a433d0; address-only name)
+00a433d0   MATCH            PASS   CIVCountedPointer_Release_00a433d0
+00a433f0   WARN STANDIN_LEAF ?Reset_00a433f0@CIVCP@@QAEXPAUObj@@@Z (catalog _global::CIVCountedPointer_Attach_00a433f0; address-only name)
+00a433f0   MATCH            PASS   CIVCountedPointer_Attach_00a433f0
+00a43940   WARN STANDIN_LEAF ?Release_00a43940@AutoTinyCountedHandle@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00a43940; address-only name)
+00a43940   MATCH            PASS   CIVCountedPointer_Release_00a43940
+00a47e50   WARN STANDIN_LEAF ?clear_00a47e50@List@@QAEXXZ (catalog _global::StdList_Clear_00a47e50; generic placeholder)
+00a47e50   RELOCATION_MATCH PASS   StdList_Clear_00a47e50
+00a61c40   WARN STANDIN_LEAF ?clear_00a61c40@List@@QAEXXZ (catalog _global::StdList_Clear_00a61c40; generic placeholder)
+00a61c40   RELOCATION_MATCH PASS   StdList_Clear_00a61c40
+00a6b4d0   WARN STANDIN_LEAF ?Release_00a6b4d0@AutoTinyCountedHandle@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00a6b4d0; address-only name)
+00a6b4d0   MATCH            PASS   CIVCountedPointer_Release_00a6b4d0
+00a7df20   WARN STANDIN_LEAF ?DestroyCountedPairValue_00a7df20@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_00a7df20; address-only name)
+00a7df20   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_00a7df20
+00a7e2d0   WARN STANDIN_LEAF ?clear_00a7e2d0@List@@QAEXXZ (catalog _global::StdList_Clear_00a7e2d0; generic placeholder)
+00a7e2d0   RELOCATION_MATCH PASS   StdList_Clear_00a7e2d0
+00a7e3b0   WARN STANDIN_LEAF ?clear_00a7e3b0@List@@QAEXXZ (catalog _global::StdList_Clear_00a7e3b0; generic placeholder)
+00a7e3b0   RELOCATION_MATCH PASS   StdList_Clear_00a7e3b0
+00a7f4d0   WARN STANDIN_LEAF ?dtor_00a7f4d0@@YIXPAUTreeList@@@Z (catalog _global::StdList_Clear_00a7f4d0; address-only name)
+00a7f4d0   RELOCATION_MATCH PASS   StdList_Clear_00a7f4d0
+00a7f570   WARN STANDIN_LEAF ?dtor_00a7f570@@YIXPAUTreeList@@@Z (catalog _global::StdList_Clear_00a7f570; address-only name)
+00a7f570   RELOCATION_MATCH PASS   StdList_Clear_00a7f570
+00a7fd50   WARN STANDIN_LEAF ?DestroyCountedPairValue_00a7fd50@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_00a7fd50; address-only name)
+00a7fd50   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_00a7fd50
+00a93b30   WARN STANDIN_LEAF ?Release_00a93b30@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00a93b30; address-only name)
+00a93b30   MATCH            PASS   CIVCountedPointer_Release_00a93b30
+00a93b90   WARN STANDIN_LEAF ?Release_00a93b90@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00a93b90; address-only name)
+00a93b90   MATCH            PASS   CIVCountedPointer_Release_00a93b90
+00a94ea0   WARN STANDIN_LEAF ?Release_00a94ea0@AutoTinyCountedHandle@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00a94ea0; address-only name)
+00a94ea0   MATCH            PASS   CIVCountedPointer_Release_00a94ea0
+00a94f50   WARN STANDIN_LEAF ?Release_00a94f50@AutoTinyCountedHandle@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00a94f50; address-only name)
+00a94f50   MATCH            PASS   CIVCountedPointer_Release_00a94f50
+00a96580   WARN STANDIN_LEAF ?Release_00a96580@AutoTinyCountedHandle@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00a96580; address-only name)
+00a96580   MATCH            PASS   CIVCountedPointer_Release_00a96580
+00a9cb30   WARN STANDIN_LEAF ?Release_00a9cb30@AutoTinyCountedHandle@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00a9cb30; address-only name)
+00a9cb30   MATCH            PASS   CIVCountedPointer_Release_00a9cb30
+00a9cfb0   WARN STANDIN_LEAF ?Release_00a9cfb0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00a9cfb0; address-only name)
+00a9cfb0   MATCH            PASS   CIVCountedPointer_Release_00a9cfb0
+00abf010   WARN STANDIN_LEAF ?Release_00abf010@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00abf010; address-only name)
+00abf010   MATCH            PASS   CIVCountedPointer_Release_00abf010
+00abfa50   WARN STANDIN_LEAF ?Release_00abfa50@AutoTinyCountedHandle@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00abfa50; address-only name)
+00abfa50   MATCH            PASS   CIVCountedPointer_Release_00abfa50
+00abfa70   WARN STANDIN_LEAF ?Reset_00abfa70@CIVCP@@QAEXPAUObj@@@Z (catalog _global::CIVCountedPointer_Attach_00abfa70; address-only name)
+00abfa70   MATCH            PASS   CIVCountedPointer_Attach_00abfa70
+00ad0900   MATCH            PASS   sub_00ad0900
+00ad2010   WARN STANDIN_LEAF ?DestroyCountedPairValue_00ad2010@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_00ad2010; address-only name)
+00ad2010   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_00ad2010
+00ad2df0   WARN STANDIN_LEAF ?DestroyCountedPairValue_00ad2df0@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_00ad2df0; address-only name)
+00ad2df0   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_00ad2df0
+00ad3370   WARN STANDIN_LEAF ?DestroyCountedPairValue_00ad3370@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_00ad3370; address-only name)
+00ad3370   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_00ad3370
+00ad4090   WARN STANDIN_LEAF ?DestroyCountedPairValue_00ad4090@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_00ad4090; address-only name)
+00ad4090   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_00ad4090
+00ae94e0   WARN STANDIN_LEAF ?DestroyCountedPairValue_00ae94e0@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_00ae94e0; address-only name)
+00ae94e0   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_00ae94e0
+00ae9930   WARN STANDIN_LEAF ?DestroyCountedPairValue_00ae9930@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_00ae9930; address-only name)
+00ae9930   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_00ae9930
+00af18d0   WARN STANDIN_LEAF ?Release_00af18d0@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00af18d0; address-only name)
+00af18d0   MATCH            PASS   CIVCountedPointer_Release_00af18d0
+00af19d0   WARN STANDIN_LEAF ?Release_00af19d0@AutoTinyCountedHandle@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00af19d0; address-only name)
+00af19d0   MATCH            PASS   CIVCountedPointer_Release_00af19d0
+00af19f0   WARN STANDIN_LEAF ?Reset_00af19f0@CIVCP@@QAEXPAUObj@@@Z (catalog _global::CIVCountedPointer_Attach_00af19f0; address-only name)
+00af19f0   MATCH            PASS   CIVCountedPointer_Attach_00af19f0
+00af1a20   WARN STANDIN_LEAF ?Release_00af1a20@AutoTinyCountedHandle@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00af1a20; address-only name)
+00af1a20   MATCH            PASS   CIVCountedPointer_Release_00af1a20
+00af1d50   WARN STANDIN_LEAF ?Release_00af1d50@AutoTinyCountedHandle@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00af1d50; address-only name)
+00af1d50   MATCH            PASS   CIVCountedPointer_Release_00af1d50
+00af63a0   WARN STANDIN_LEAF ?clear_00af63a0@List@@QAEXXZ (catalog _global::StdList_Clear_00af63a0; generic placeholder)
+00af63a0   RELOCATION_MATCH PASS   StdList_Clear_00af63a0
+00af63d0   WARN STANDIN_LEAF ?clear_00af63d0@List@@QAEXXZ (catalog _global::StdList_Clear_00af63d0; generic placeholder)
+00af63d0   RELOCATION_MATCH PASS   StdList_Clear_00af63d0
+00b43620   WARN STANDIN_LEAF ?clear_00b43620@List@@QAEXXZ (catalog _global::StdList_Clear_00b43620; generic placeholder)
+00b43620   RELOCATION_MATCH PASS   StdList_Clear_00b43620
+00b82b30   WARN STANDIN_LEAF ?Release_00b82b30@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00b82b30; address-only name)
+00b82b30   MATCH            PASS   CIVCountedPointer_Release_00b82b30
+00b83110   WARN STANDIN_LEAF ?Release_00b83110@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00b83110; address-only name)
+00b83110   MATCH            PASS   CIVCountedPointer_Release_00b83110
+00b83500   WARN STANDIN_LEAF ?Release_00b83500@AutoTinyCountedHandle@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00b83500; address-only name)
+00b83500   MATCH            PASS   CIVCountedPointer_Release_00b83500
+00b8f070   WARN STANDIN_LEAF ?DestroyCountedPairValue_00b8f070@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_00b8f070; address-only name)
+00b8f070   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_00b8f070
+00b8f2f0   WARN STANDIN_LEAF ?DestroyCountedPairValue_00b8f2f0@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_00b8f2f0; address-only name)
+00b8f2f0   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_00b8f2f0
+00b91430   WARN STANDIN_LEAF ?Release_00b91430@CIVCP@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00b91430; address-only name)
+00b91430   MATCH            PASS   CIVCountedPointer_Release_00b91430
+00b91480   WARN STANDIN_LEAF ?Reset_00b91480@CIVCP@@QAEXPAUObj@@@Z (catalog _global::CIVCountedPointer_Attach_00b91480; address-only name)
+00b91480   MATCH            PASS   CIVCountedPointer_Attach_00b91480
+00b96470   WARN STANDIN_LEAF ?DestroyCountedPairValue_00b96470@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_00b96470; address-only name)
+00b96470   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_00b96470
+00b970a0   WARN STANDIN_LEAF ?DestroyCountedPairValue_00b970a0@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_00b970a0; address-only name)
+00b970a0   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_00b970a0
+00b9c4e0   WARN STANDIN_LEAF ?Release_00b9c4e0@AutoTinyCountedHandle@@QAEXXZ (catalog _global::CIVCountedPointer_Release_00b9c4e0; address-only name)
+00b9c4e0   MATCH            PASS   CIVCountedPointer_Release_00b9c4e0
+00ba7cc0   WARN STANDIN_LEAF ?Reset_00ba7cc0@CIVCP@@QAEXPAUObj@@@Z (catalog _global::CIVCountedPointer_Attach_00ba7cc0; address-only name)
+00ba7cc0   MATCH            PASS   CIVCountedPointer_Attach_00ba7cc0
+00bce3a0   WARN STANDIN_LEAF ?DestroyCountedPairValue_00bce3a0@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_00bce3a0; address-only name)
+00bce3a0   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_00bce3a0
+00bce470   WARN STANDIN_LEAF ?DestroyCountedPairValue_00bce470@@YIXPAUPair@@@Z (catalog _global::Dtor_CountedPtrAt0x8_00bce470; address-only name)
+00bce470   RELOCATION_MATCH PASS   Dtor_CountedPtrAt0x8_00bce470
+00bda8c0   WARN STANDIN_LEAF ?clear_00bda8c0@List@@QAEXXZ (catalog _global::StdList_Clear_00bda8c0; generic placeholder)
+00bda8c0   RELOCATION_MATCH PASS   StdList_Clear_00bda8c0
+00bda8f0   WARN STANDIN_LEAF ?clear_00bda8f0@List@@QAEXXZ (catalog _global::StdList_Clear_00bda8f0; generic placeholder)
+00bda8f0   RELOCATION_MATCH PASS   StdList_Clear_00bda8f0
+00bda920   WARN STANDIN_LEAF ?clear_00bda920@List@@QAEXXZ (catalog _global::StdList_Clear_00bda920; generic placeholder)
+00bda920   RELOCATION_MATCH PASS   StdList_Clear_00bda920
+00bdaa30   WARN STANDIN_LEAF ?dtor_00bdaa30@@YIXPAUTreeList@@@Z (catalog _global::StdList_Clear_00bdaa30; address-only name)
+00bdaa30   RELOCATION_MATCH PASS   StdList_Clear_00bdaa30
+00bdaac0   WARN STANDIN_LEAF ?dtor_00bdaac0@@YIXPAUTreeList@@@Z (catalog _global::StdList_Clear_00bdaac0; address-only name)
+00bdaac0   RELOCATION_MATCH PASS   StdList_Clear_00bdaac0
+00bdab50   WARN STANDIN_LEAF ?dtor_00bdab50@@YIXPAUTreeList@@@Z (catalog _global::StdList_Clear_00bdab50; address-only name)
+00bdab50   RELOCATION_MATCH PASS   StdList_Clear_00bdab50
+00bdae60   WARN STANDIN_LEAF ?InitEmptyList_00bdae60@CRetailList_node0xc@@QAEXXZ (catalog CRetailList_node0xc::Initialise; address-only name)
+00bdae60   RELOCATION_MATCH PASS   Initialise
+00bdae80   WARN STANDIN_LEAF ?InitEmptyList_00bdae80@CRetailList_node0xc@@QAEXXZ (catalog CRetailList_node0xc::Initialise; address-only name)
+00bdae80   RELOCATION_MATCH PASS   Initialise
+00bdaea0   WARN STANDIN_LEAF ?InitEmptyList_00bdaea0@CRetailList_node0xc@@QAEXXZ (catalog CRetailList_node0xc::Initialise; address-only name)
+00bdaea0   RELOCATION_MATCH PASS   Initialise
+00d2d800   WARN STANDIN_LEAF ?GetIntMember_00d2d800@T@@QAEHXZ (catalog NScript::CQ_EndGameFocalSitesScript::CPermanentBarrier::GetParentScript; generic placeholder)
+00d2d800   MATCH            PASS   GetParentScript
+00d721e0   WARN STANDIN_LEAF ?GetIntMember_00d721e0@T@@QAEHXZ (catalog NScript::CQ_HangingTreeGoodScript::CHTG_Audience::GetParentScript; generic placeholder)
+00d721e0   MATCH            PASS   GetParentScript
+00d73270   WARN STANDIN_LEAF ?GetIntMember_00d73270@T@@QAEHXZ (catalog NScript::CQ_HangingTreeGoodScript::CHTG_Executioner::GetParentScript; generic placeholder)
+00d73270   MATCH            PASS   GetParentScript
+00e5de40   WARN STANDIN_LEAF ?GetIntMember_00e5de40@T@@QAEHXZ (catalog NScript::CV_BodyGuardScript::CBodyGuard::GetParentScript; generic placeholder)
+00e5de40   MATCH            PASS   GetParentScript
+00e5f290   WARN STANDIN_LEAF ?GetIntMember_00e5f290@T@@QAEHXZ (catalog NScript::CV_BodyGuardScript::CHenchmanComment::GetParentScript; generic placeholder)
+00e5f290   MATCH            PASS   GetParentScript
+00e5f690   WARN STANDIN_LEAF ?GetIntMember_00e5f690@T@@QAEHXZ (catalog NScript::CV_BodyGuardScript::CHenchmanRegionEntranceComment::GetParentScript; generic placeholder)
+00e5f690   MATCH            PASS   GetParentScript
+00e5f8d0   WARN STANDIN_LEAF ?GetIntMember_00e5f8d0@T@@QAEHXZ (catalog NScript::CV_BodyGuardScript::CHenchmanRegionExitComment::GetParentScript; generic placeholder)
+00e5f8d0   MATCH            PASS   GetParentScript
+00e64de0   WARN STANDIN_LEAF ?GetIntMember_00e64de0@T@@QAEHXZ (catalog NScript::CV_ChickenKickingScript::CChickenSign::GetParentScript; generic placeholder)
+00e64de0   MATCH            PASS   GetParentScript
+00e7f020   WARN STANDIN_LEAF ?GetIntMember_00e7f020@T@@QAEHXZ (catalog NScript::CV_FishingCompetitionScript::CFishCompOrganiser::GetParentScript; generic placeholder)
+00e7f020   MATCH            PASS   GetParentScript
+00e83980   WARN STANDIN_LEAF ?GetIntMember_00e83980@T@@QAEHXZ (catalog NScript::CV_FisticuffsClubScript::CFisticuffsMember::GetParentScript; generic placeholder)
+00e83980   MATCH            PASS   GetParentScript
+00e95730   MATCH            PASS   sub_00e95730
+00e95c90   MATCH            PASS   sub_00e95c90
+00e95ca0   MATCH            PASS   sub_00e95ca0
+00e95d70   MATCH            PASS   sub_00e95d70
+00ee0c00   MATCH            PASS   sub_00ee0c00
+00f29d90   MATCH            PASS   sub_00f29d90
+
+WINS: 158
+  00405730 MATCH _gapscan::?GetIntMember_00405730@T@@QAEHXZ
+  00415ae0 MATCH _gapscan::?GetIntMember_00415ae0@T@@QAEHXZ
+  00419518 MATCH _global::?Release_00419518@CIVCP@@QAEXXZ
+  0041cc50 MATCH _global::?Release_0041cc50@CIVCP@@QAEXXZ
+  0042dbb0 MATCH _global::?Release_0042dbb0@CIVCP@@QAEXXZ
+  00434950 MATCH _gapscan::?ReturnZero_00434950@T@@QAEHXZ
+  00437300 MATCH _global::?Release_00437300@CIVCP@@QAEXXZ
+  00437460 MATCH _gapscan::?ReturnConstant_00437460@T@@QAEHXZ
+  0048db08 MATCH _gapscan::?GetCharMember_0048db08@T@@QAEDXZ
+  0049d210 MATCH _gapscan::?ReturnConstant_0049d210@T@@QAEHXZ
+  004c3e10 RELOCATION_MATCH _global::?Construct_004c3e10@@YIPAPAXPAPAXPAX1@Z
+  004fae90 MATCH _gapscan::?GetIntMember_004fae90@T@@QAEHXZ
+  0052d5a0 RELOCATION_MATCH _global::?Construct_0052d5a0@@YIPAPAXPAPAXPAX1@Z
+  0052d620 RELOCATION_MATCH _global::?Construct_0052d620@@YIPAPAXPAPAXPAX1@Z
+  0056d6e0 RELOCATION_MATCH _Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager::?DestroyPairMembers_0056d6e0@Pair@@QAEXXZ
+  0065e0e0 MATCH _global::?Release_0065e0e0@AutoTinyCountedHandle@@QAEXXZ
+  0065e242 MATCH _global::?Release_0065e242@AutoTinyCountedHandle@@QAEXXZ
+  006685b0 MATCH _global::?Release_006685b0@CIVCP@@QAEXXZ
+  007082c0 MATCH _global::?Release_007082c0@CIVCP@@QAEXXZ
+  007085c0 MATCH _global::?Release_007085c0@CIVCP@@QAEXXZ
+  00751030 MATCH _global::?Release_00751030@AutoTinyCountedHandle@@QAEXXZ
+  007a6090 RELOCATION_MATCH _global::?clear_007a6090@List@@QAEXXZ
+  007a6190 RELOCATION_MATCH _global::?dtor_007a6190@@YIXPAUTreeList@@@Z
+  007b7e30 MATCH _global::?Release_007b7e30@AutoTinyCountedHandle@@QAEXXZ
+  0083b8f0 MATCH _global::?Release_0083b8f0@AutoTinyCountedHandle@@QAEXXZ
+  0083b950 MATCH _global::?Release_0083b950@AutoTinyCountedHandle@@QAEXXZ
+  0090b5d0 RELOCATION_MATCH _global::?clear_0090b5d0@List@@QAEXXZ
+  0090b600 RELOCATION_MATCH _global::?clear_0090b600@List@@QAEXXZ
+  0090b730 RELOCATION_MATCH _global::?Construct_0090b730@@YIPAPAXPAPAXPAX1@Z
+  0090b7b0 RELOCATION_MATCH _global::?Construct_0090b7b0@@YIPAPAXPAPAXPAX1@Z
+  0090b920 RELOCATION_MATCH _global::?Construct_0090b920@@YIPAPAXPAPAXPAX1@Z
+  0090b950 RELOCATION_MATCH _global::?Construct_0090b950@@YIPAPAXPAPAXPAX1@Z
+  0091b860 RELOCATION_MATCH _global::?clear_0091b860@List@@QAEXXZ
+  0091b8f0 RELOCATION_MATCH _global::?Construct_0091b8f0@@YIPAPAXPAPAXPAX1@Z
+  0091b990 RELOCATION_MATCH _global::?Construct_0091b990@@YIPAPAXPAPAXPAX1@Z
+  00936890 RELOCATION_MATCH _global::?clear_00936890@List@@QAEXXZ
+  009368f0 RELOCATION_MATCH _global::?Construct_009368f0@@YIPAPAXPAPAXPAX1@Z
+  00936a00 RELOCATION_MATCH _global::?Construct_00936a00@@YIPAPAXPAPAXPAX1@Z
+  009b1ed0 MATCH _global::?Reset_009b1ed0@CIVCP@@QAEXPAUObj@@@Z
+  009c1d90 RELOCATION_MATCH _global::?clear_009c1d90@List@@QAEXXZ
+  009c63b0 RELOCATION_MATCH _global::?clear_009c63b0@List@@QAEXXZ
+  009c63e0 RELOCATION_MATCH _global::?clear_009c63e0@List@@QAEXXZ
+  009c98c0 MATCH _global::?Release_009c98c0@CIVCP@@QAEXXZ
+  009c98f0 MATCH _global::?Release_009c98f0@CIVCP@@QAEXXZ
+  009c9ec0 MATCH _global::?Release_009c9ec0@AutoTinyCountedHandle@@QAEXXZ
+  009c9ee0 MATCH _global::?Reset_009c9ee0@CIVCP@@QAEXPAUObj@@@Z
+  009c9f20 MATCH _global::?Release_009c9f20@AutoTinyCountedHandle@@QAEXXZ
+  009c9f40 MATCH _global::?Reset_009c9f40@CIVCP@@QAEXPAUObj@@@Z
+  009ca390 MATCH _global::?Release_009ca390@AutoTinyCountedHandle@@QAEXXZ
+  009ca3b0 MATCH _global::?Release_009ca3b0@CIVCP@@QAEXXZ
+  009ca8c0 MATCH _global::?Release_009ca8c0@AutoTinyCountedHandle@@QAEXXZ
+  009ca8e0 MATCH _global::?Release_009ca8e0@AutoTinyCountedHandle@@QAEXXZ
+  009cb880 MATCH _gapscan::?GetMemberAddress_009cb880@T@@QAEPAUSub@@XZ
+  009f76b0 MATCH _global::?DoNothing_009f76b0@T@@QAEXXZ
+  009f76e0 MATCH _global::?DoNothing_009f76e0@T@@QAEXXZ
+  009f7740 MATCH _global::?DoNothing_009f7740@T@@QAEXXZ
+  009f77a0 MATCH _global::?DoNothing_009f77a0@T@@QAEXXZ
+  009f9690 RELOCATION_MATCH _global::?clear_009f9690@List@@QAEXXZ
+  009f97a0 RELOCATION_MATCH _global::?Construct_009f97a0@@YIPAPAXPAPAXPAX1@Z
+  009f97c0 RELOCATION_MATCH _global::?dtor_009f97c0@@YIXPAUTreeList@@@Z
+  009ffc50 MATCH _global::?Release_009ffc50@CIVCP@@QAEXXZ
+  00a001e0 MATCH _global::?Release_00a001e0@CIVCP@@QAEXXZ
+  00a00350 MATCH _global::?Release_00a00350@CIVCP@@QAEXXZ
+  00a168e0 RELOCATION_MATCH _global::?clear_00a168e0@List@@QAEXXZ
+  00a20e40 RELOCATION_MATCH _global::?clear_00a20e40@List@@QAEXXZ
+  00a20e70 RELOCATION_MATCH _global::?clear_00a20e70@List@@QAEXXZ
+  00a20ea0 RELOCATION_MATCH _global::?clear_00a20ea0@List@@QAEXXZ
+  00a20ed0 RELOCATION_MATCH _global::?clear_00a20ed0@List@@QAEXXZ
+  00a212f0 RELOCATION_MATCH _global::?dtor_00a212f0@@YIXPAUTreeList@@@Z
+  00a21390 RELOCATION_MATCH _global::?dtor_00a21390@@YIXPAUTreeList@@@Z
+  00a21430 RELOCATION_MATCH _global::?dtor_00a21430@@YIXPAUTreeList@@@Z
+  00a21860 RELOCATION_MATCH _global::?Construct_00a21860@@YIPAPAXPAPAXPAX1@Z
+  00a29ae0 MATCH _global::?Reset_00a29ae0@CIVCP@@QAEXPAUObj@@@Z
+  00a29b80 MATCH _global::?Reset_00a29b80@CIVCP@@QAEXPAUObj@@@Z
+  00a29ef0 RELOCATION_MATCH _global::?DestroyCountedPairValue_00a29ef0@@YIXPAUPair@@@Z
+  00a2b180 RELOCATION_MATCH _global::?DestroyCountedPairValue_00a2b180@@YIXPAUPair@@@Z
+  00a375d0 RELOCATION_MATCH _global::?clear_00a375d0@List@@QAEXXZ
+  00a3c990 MATCH _global::?Reset_00a3c990@CIVCP@@QAEXPAUObj@@@Z
+  00a3f970 RELOCATION_MATCH CBBBSoundAllocator::?CBBBSoundAllocator_FreeArgument_00a3f970@@YGXPAX@Z
+  00a3f9a0 RELOCATION_MATCH CBBBSoundPhysicalAllocator::?CBBBSoundPhysicalAllocator_FreeArgument_00a3f9a0@@YGXPAX@Z
+  00a3fb30 RELOCATION_MATCH _global::?clear_00a3fb30@List@@QAEXXZ
+  00a42960 MATCH _global::?Release_00a42960@AutoTinyCountedHandle@@QAEXXZ
+  00a43190 MATCH _global::?Release_00a43190@CIVCP@@QAEXXZ
+  00a433d0 MATCH _global::?Release_00a433d0@AutoTinyCountedHandle@@QAEXXZ
+  00a433f0 MATCH _global::?Reset_00a433f0@CIVCP@@QAEXPAUObj@@@Z
+  00a43940 MATCH _global::?Release_00a43940@AutoTinyCountedHandle@@QAEXXZ
+  00a47e50 RELOCATION_MATCH _global::?clear_00a47e50@List@@QAEXXZ
+  00a61c40 RELOCATION_MATCH _global::?clear_00a61c40@List@@QAEXXZ
+  00a6b4d0 MATCH _global::?Release_00a6b4d0@AutoTinyCountedHandle@@QAEXXZ
+  00a7df20 RELOCATION_MATCH _global::?DestroyCountedPairValue_00a7df20@@YIXPAUPair@@@Z
+  00a7e2d0 RELOCATION_MATCH _global::?clear_00a7e2d0@List@@QAEXXZ
+  00a7e3b0 RELOCATION_MATCH _global::?clear_00a7e3b0@List@@QAEXXZ
+  00a7f4d0 RELOCATION_MATCH _global::?dtor_00a7f4d0@@YIXPAUTreeList@@@Z
+  00a7f570 RELOCATION_MATCH _global::?dtor_00a7f570@@YIXPAUTreeList@@@Z
+  00a7fd50 RELOCATION_MATCH _global::?DestroyCountedPairValue_00a7fd50@@YIXPAUPair@@@Z
+  00a93b30 MATCH _global::?Release_00a93b30@CIVCP@@QAEXXZ
+  00a93b90 MATCH _global::?Release_00a93b90@CIVCP@@QAEXXZ
+  00a94ea0 MATCH _global::?Release_00a94ea0@AutoTinyCountedHandle@@QAEXXZ
+  00a94f50 MATCH _global::?Release_00a94f50@AutoTinyCountedHandle@@QAEXXZ
+  00a96580 MATCH _global::?Release_00a96580@AutoTinyCountedHandle@@QAEXXZ
+  00a9cb30 MATCH _global::?Release_00a9cb30@AutoTinyCountedHandle@@QAEXXZ
+  00a9cfb0 MATCH _global::?Release_00a9cfb0@CIVCP@@QAEXXZ
+  00abf010 MATCH _global::?Release_00abf010@CIVCP@@QAEXXZ
+  00abfa50 MATCH _global::?Release_00abfa50@AutoTinyCountedHandle@@QAEXXZ
+  00abfa70 MATCH _global::?Reset_00abfa70@CIVCP@@QAEXPAUObj@@@Z
+  00ad0900 MATCH _gapscan::?ReturnFalse_00ad0900@T@@QAE_NXZ
+  00ad2010 RELOCATION_MATCH _global::?DestroyCountedPairValue_00ad2010@@YIXPAUPair@@@Z
+  00ad2df0 RELOCATION_MATCH _global::?DestroyCountedPairValue_00ad2df0@@YIXPAUPair@@@Z
+  00ad3370 RELOCATION_MATCH _global::?DestroyCountedPairValue_00ad3370@@YIXPAUPair@@@Z
+  00ad4090 RELOCATION_MATCH _global::?DestroyCountedPairValue_00ad4090@@YIXPAUPair@@@Z
+  00ae94e0 RELOCATION_MATCH _global::?DestroyCountedPairValue_00ae94e0@@YIXPAUPair@@@Z
+  00ae9930 RELOCATION_MATCH _global::?DestroyCountedPairValue_00ae9930@@YIXPAUPair@@@Z
+  00af18d0 MATCH _global::?Release_00af18d0@CIVCP@@QAEXXZ
+  00af19d0 MATCH _global::?Release_00af19d0@AutoTinyCountedHandle@@QAEXXZ
+  00af19f0 MATCH _global::?Reset_00af19f0@CIVCP@@QAEXPAUObj@@@Z
+  00af1a20 MATCH _global::?Release_00af1a20@AutoTinyCountedHandle@@QAEXXZ
+  00af1d50 MATCH _global::?Release_00af1d50@AutoTinyCountedHandle@@QAEXXZ
+  00af63a0 RELOCATION_MATCH _global::?clear_00af63a0@List@@QAEXXZ
+  00af63d0 RELOCATION_MATCH _global::?clear_00af63d0@List@@QAEXXZ
+  00b43620 RELOCATION_MATCH _global::?clear_00b43620@List@@QAEXXZ
+  00b82b30 MATCH _global::?Release_00b82b30@CIVCP@@QAEXXZ
+  00b83110 MATCH _global::?Release_00b83110@CIVCP@@QAEXXZ
+  00b83500 MATCH _global::?Release_00b83500@AutoTinyCountedHandle@@QAEXXZ
+  00b8f070 RELOCATION_MATCH _global::?DestroyCountedPairValue_00b8f070@@YIXPAUPair@@@Z
+  00b8f2f0 RELOCATION_MATCH _global::?DestroyCountedPairValue_00b8f2f0@@YIXPAUPair@@@Z
+  00b91430 MATCH _global::?Release_00b91430@CIVCP@@QAEXXZ
+  00b91480 MATCH _global::?Reset_00b91480@CIVCP@@QAEXPAUObj@@@Z
+  00b96470 RELOCATION_MATCH _global::?DestroyCountedPairValue_00b96470@@YIXPAUPair@@@Z
+  00b970a0 RELOCATION_MATCH _global::?DestroyCountedPairValue_00b970a0@@YIXPAUPair@@@Z
+  00b9c4e0 MATCH _global::?Release_00b9c4e0@AutoTinyCountedHandle@@QAEXXZ
+  00ba7cc0 MATCH _global::?Reset_00ba7cc0@CIVCP@@QAEXPAUObj@@@Z
+  00bce3a0 RELOCATION_MATCH _global::?DestroyCountedPairValue_00bce3a0@@YIXPAUPair@@@Z
+  00bce470 RELOCATION_MATCH _global::?DestroyCountedPairValue_00bce470@@YIXPAUPair@@@Z
+  00bda8c0 RELOCATION_MATCH _global::?clear_00bda8c0@List@@QAEXXZ
+  00bda8f0 RELOCATION_MATCH _global::?clear_00bda8f0@List@@QAEXXZ
+  00bda920 RELOCATION_MATCH _global::?clear_00bda920@List@@QAEXXZ
+  00bdaa30 RELOCATION_MATCH _global::?dtor_00bdaa30@@YIXPAUTreeList@@@Z
+  00bdaac0 RELOCATION_MATCH _global::?dtor_00bdaac0@@YIXPAUTreeList@@@Z
+  00bdab50 RELOCATION_MATCH _global::?dtor_00bdab50@@YIXPAUTreeList@@@Z
+  00bdae60 RELOCATION_MATCH CRetailList_node0xc::?InitEmptyList_00bdae60@CRetailList_node0xc@@QAEXXZ
+  00bdae80 RELOCATION_MATCH CRetailList_node0xc::?InitEmptyList_00bdae80@CRetailList_node0xc@@QAEXXZ
+  00bdaea0 RELOCATION_MATCH CRetailList_node0xc::?InitEmptyList_00bdaea0@CRetailList_node0xc@@QAEXXZ
+  00d2d800 MATCH _gapscan::?GetIntMember_00d2d800@T@@QAEHXZ
+  00d721e0 MATCH _gapscan::?GetIntMember_00d721e0@T@@QAEHXZ
+  00d73270 MATCH _gapscan::?GetIntMember_00d73270@T@@QAEHXZ
+  00e5de40 MATCH _gapscan::?GetIntMember_00e5de40@T@@QAEHXZ
+  00e5f290 MATCH _gapscan::?GetIntMember_00e5f290@T@@QAEHXZ
+  00e5f690 MATCH _gapscan::?GetIntMember_00e5f690@T@@QAEHXZ
+  00e5f8d0 MATCH _gapscan::?GetIntMember_00e5f8d0@T@@QAEHXZ
+  00e64de0 MATCH _gapscan::?GetIntMember_00e64de0@T@@QAEHXZ
+  00e7f020 MATCH _gapscan::?GetIntMember_00e7f020@T@@QAEHXZ
+  00e83980 MATCH _gapscan::?GetIntMember_00e83980@T@@QAEHXZ
+  00e95730 MATCH _gapscan::?GetIntMember_00e95730@T@@QAEHXZ
+  00e95c90 MATCH _gapscan::?GetIntMember_00e95c90@T@@QAEHXZ
+  00e95ca0 MATCH _gapscan::?DoNothing_00e95ca0@T@@QAEXXZ
+  00e95d70 MATCH _gapscan::?GetIntMember_00e95d70@T@@QAEHXZ
+  00ee0c00 MATCH _gapscan::?GetIntMember_00ee0c00@T@@QAEHXZ
+  00f29d90 MATCH _gapscan::?ReturnConstant_00f29d90@T@@QAEHXZ

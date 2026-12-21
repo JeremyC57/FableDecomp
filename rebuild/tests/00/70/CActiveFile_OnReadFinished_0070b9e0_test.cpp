@@ -20,7 +20,7 @@ extern "C" void __cdecl free(void* p)
     g_freed = p;
 }
 
-void __fastcall OnReadFinished(CActiveFile* self);
+void __fastcall dtor_0070b9e0(CActiveFile* self);
 
 int main()
 {
@@ -31,7 +31,7 @@ int main()
     a.buffer = &dummy;
     g_base_called = 0;
     g_freed = (void*)-1;
-    OnReadFinished(&a);
+    dtor_0070b9e0(&a);
     if (g_base_called != 1) { printf("FAIL base1\n"); return 1; }
     if (g_freed != &dummy) { printf("FAIL free1\n"); return 1; }
 
@@ -40,7 +40,7 @@ int main()
     b.buffer = 0;
     g_base_called = 0;
     g_freed = (void*)-1;
-    OnReadFinished(&b);
+    dtor_0070b9e0(&b);
     if (g_base_called != 1) { printf("FAIL base2\n"); return 1; }
     if (g_freed != (void*)-1) { printf("FAIL free2\n"); return 1; }
 

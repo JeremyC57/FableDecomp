@@ -1,5 +1,11 @@
 #include "rebuild_abi.h"
-// Leaf: SortTreeRecursively
+// Leaf: ?dtor_007a6190@@YIXPAUTreeList@@@Z
+// Name: dtor_007a6190 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+//   <stem>_<address>; the stem (dtor) says what the body does. descriptive_names.tsv basis generated:link-only:template=_List_base::~_List_base; later evidence replaces it.
+//   The body is an instance of _List_base<T>::~_List_base (masked bytes equal to its named rows); T not determinable.
+//   Neighbour (not a witness, B batch 3 / Q2): 007a63d0 agree_pdb list<class CThingPhysical *, class std::allocator<class CThingPhysi.
+//   Weak hint (unproven, not a witness; owner 2026-12-21 "Yes to both": it no longer blocks a created name): PDB object order: fablewin:pos:??$GFDebugPDynamicCast@PAVCTCBase@@PAVCTCForcePushed@@@@YIPAVCTCForcePushed@@PAVCTCBase@@PAV0@@Z:size_eq=No.
 
 // Target: 0x00436900  CGuiControlTreePane::SortTreeRecursively
 // __fastcall (modeled as __fastcall this-only), void return.
@@ -23,7 +29,7 @@ struct TreeList
 
 extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
 
-void FABLE_FASTCALL SortTreeRecursively_00436900(TreeList* thisptr)
+void FABLE_FASTCALL dtor_007a6190(TreeList* thisptr)
 {
     TreeNode* head = thisptr->head;   // mov eax,[edi]
     TreeNode* cur = head->next;       // mov esi,[eax]
