@@ -1,5 +1,7 @@
 # Account B: link-blocking naming, band 0x00900000-0x00BFFFFF (owner, 2026-12-20)
 
+> **Next work (owner, 2026-12-21): `STRONG_BRIEF.md`**, 347 strong-copy rows at any address (`STRONG_LIST.tsv`), before the rest of B_LIST.tsv.
+
 Owner (2026-12-20): "Hand to B but make sure you find a way to merge conflicts correctly", and "basically the merge should end up still
 matching retail to confirm it was done right".
 

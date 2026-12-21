@@ -134,3 +134,12 @@ Disk was about 5 GB free; keep at least 4 GB.
 - Census refresh 40 finished FINAL_OK at 70ffef6094 (18:55): 3,864 open (group 1 2,397, group 2 1,396, group 3 71); 70 fixed since census 39, none reopened.
 - AUTO1's plan is final: `rebuild/candidates/manual/naming/link_first/research/auto1/PLAN.md`.
 - The coordinator runs census refresh 41 on the merged head, then restarts the landing queue with the 8 parked kits. GEN4, LF22 and PB1 stay stopped until the owner answers.
+
+## Lanes and swarm (23:35 UTC, owner: "Launch six, brief B")
+- **Builders (3):** GEN5 (generated names, then GEN_VSLOT_1 with 18 PDB names), LF23 (template instances), TH1 (thin homes and tool change F6). Briefs: `link_first/agents/prompts/2026-12-21_{AUTO_LANES_common,GEN5,LF23,TH1}.md`. State: `$S/lanes_1221/STATE_<LANE>.md`.
+- **Name research (6, read-only):** NR1 to NR6, 807 rows, brief `prompts/2026-12-21_NR_name_research.md`, output `$S/nr/NR*/PROPOSALS.tsv`, checked by `coordinator/name_proposal_check.py`. Main samples each table before an editor uses it.
+- **Account B:** 347 strong-copy rows, `link_first/agents/B/STRONG_BRIEF.md`.
+- **Owner answers:** the 92 third-spelling rows: automatic ones first, the rest by hand (82 / 10; EXTRA_RULES 2026-12-21). Still open: Q1 tier D (14 placeholder names), Q2 (invented classes, 14 rows plus the 10 above), Q6 (class rename), Q7 (lookalike PDB names), Q8 (TU flags).
+- **Landed since the restart:** LF22_LIST_1 (7), GEN_SO_P1 (53), GEN_B04 (180). Queue: LF21_VECOVF_1, GEN_V02, GEN_V01, PB1_TINST_2, GEN_SO_2, LF22_RBTREE_1, LF22_PUSHHEAP_1.
+- **Refused:** GEN_B05 as built. 18 of its 24 names are in FableWin.pdb (class-table slots); ship.sh now checks this (`slot_name_check.py`).
+- After the queue drains: census refresh 42, clear landed rows from `$S/p7_inflight/*.txt`, plan editor kits of about 60 rows.

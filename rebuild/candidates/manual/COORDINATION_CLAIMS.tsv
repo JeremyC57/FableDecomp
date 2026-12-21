@@ -2523,3 +2523,4 @@ date	account	item	kind	status	note
 2026-12-21	B	00ee71a0	author	claimed	companion row of 0x00EE91E0, re-port on the shared headers; kit B_SPEECH_1, A lands it
 2026-12-21	B	004d0740	author	claimed	companion row of 0x00EE91E0, re-port on the shared headers; kit B_SPEECH_1, A lands it
 2026-12-21	B	004d0e20	author	claimed	companion row of 0x00EE91E0, re-port on the shared headers; kit B_SPEECH_1, A lands it
+2026-12-21	B	link_first/agents/B/STRONG_LIST.tsv (347 addresses)	naming	claimed	assigned by A on the owner's order; brief agents/B/STRONG_BRIEF.md; kits B_STRONG_<n>, A lands them
