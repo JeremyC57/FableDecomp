@@ -10,7 +10,8 @@ Function starts, by evidence (no manifest or catalog row is used as evidence):
   entry       the PE entry point
   call        target of a `call rel32` in code reached by the descent
   data        pointer in .rdata / .data (vtables, callback tables), excluding C++ EH and SEH tables
-  code_ptr    `push imm32` / `mov r/m, imm32` of a .text address in reached code
+  code_ptr    `push imm32` / `mov r/m, imm32` / `test r32, imm32` of a .text address in reached code (the last is
+              boost::scoped_ptr's safe-bool: `neg r ; sbb r,r ; test r, offset get`)
   tailcall    target of a `jmp` the descent classifies as a tail call
   eh          unwind funclet (FuncInfo unwind map) or __ehhandler thunk (`mov eax, FuncInfo ; jmp`)
   padding     first byte after int3 / filler padding, in bytes no descent reached
@@ -158,8 +159,8 @@ class Partition:
                 _, sz, mn, op = ins
                 if mn == "call" and op.startswith("0x"):
                     calls[int(op, 16)].append(a)
-                elif mn in ("push", "mov"):
-                    # the immediate operand only (`push 0x..` / `mov r/m, 0x..`), never a memory address
+                elif mn in ("push", "mov") or (mn == "test" and re.match(r"e[a-z]{2}, ", op)):
+                    # the immediate operand only (`push 0x..` / `mov r/m, 0x..` / `test r32, 0x..`), never a memory address
                     imm = op if mn == "push" else op.rsplit(", ", 1)[-1]
                     if re.fullmatch(r"0x[0-9a-f]+", imm):
                         v = int(imm, 16)
@@ -183,8 +184,8 @@ class Partition:
                 ins = E.cache.get(a)
                 if not ins: continue
                 _, sz, mn, op = ins
-                imm = op if mn in ("call", "push") else (op.rsplit(", ", 1)[-1] if mn == "mov" else "")
-                if mn in ("call", "push", "mov") and re.fullmatch(r"0x[0-9a-f]+", imm):
+                imm = op if mn in ("call", "push") else (op.rsplit(", ", 1)[-1] if mn in ("mov", "test") else "")
+                if (mn in ("call", "push", "mov") or (mn == "test" and re.match(r"e[a-z]{2}, ", op))) and re.fullmatch(r"0x[0-9a-f]+", imm):
                     v = int(imm, 16)
                     if v in S and v != f: tg.add(v)
             for v in r["flags"].get("tailcall", ()):
