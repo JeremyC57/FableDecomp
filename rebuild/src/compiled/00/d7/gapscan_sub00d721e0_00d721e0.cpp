@@ -1,10 +1,16 @@
+// Leaf: ?GetIntMember_00d721e0@T@@QAEHXZ
+// Name: GetIntMember_00d721e0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+//   Weak hint (unproven, not a witness; owner 2026-12-21 "Yes to both": it no longer blocks a created name): PDB object order: egor:pos:?Alloc@CHTG_Audience@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCS.
+//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
 // Member getter at this+0x14. __fastcall this=ecx. pack(1) keeps the field at
 // the retail byte offset (natural alignment would shift an odd one).
 #pragma pack(push,1)
 struct T {
     char pad[0x14];
     int field;
-    int Get();
+    int GetIntMember_00d721e0();
 };
 #pragma pack(pop)
-int T::Get() { return this->field; }
+int T::GetIntMember_00d721e0() { return this->field; }

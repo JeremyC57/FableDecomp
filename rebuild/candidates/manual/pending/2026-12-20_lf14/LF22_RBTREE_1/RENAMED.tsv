@@ -1,0 +1,5 @@
+old_symbol	target
+?OnKill@@YIXPAUAutoTinyOwnedList@@@Z	005bac05
+?OnReadFinished_4@@YIXPAUCActiveFile@@@Z	005bb090
+??E?$_Rb_tree_iterator@UCUnprovenValue_006da040@@U?$CUnprovenTraits_006da040@UCUnprovenValue_006da040@@@@@std@@QAEAAU01@XZ	006da040
+??E?$_Rb_tree_iterator@UCUnprovenValue_006da0b0@@U?$CUnprovenTraits_006da0b0@UCUnprovenValue_006da0b0@@@@@std@@QAEAAU01@XZ	006da0b0

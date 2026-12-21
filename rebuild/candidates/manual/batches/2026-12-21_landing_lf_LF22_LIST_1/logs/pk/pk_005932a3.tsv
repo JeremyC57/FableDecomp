@@ -1,0 +1,5 @@
+# leaf ??1?$_List_base@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@V?$allocator@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@U?$_List_node@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@std@@@std@@QAEXPAU?$_List_node@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@std@@U12@V?$allocator@U?$_List_node@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@std@@@2@@std@@QAE@XZ
+EQ	EQ	00592ccd	a,b	pickany	39	39	y	y	?clear@?$_List_base@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@V?$allocator@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@QAEXXZ

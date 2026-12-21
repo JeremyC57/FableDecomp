@@ -1,5 +1,12 @@
 #pragma optimize("s", on)
-// Leaf: ?Reset@AutoTinyCountedHandle@@QAEXXZ
+// Leaf: ?Release_0065e0e0@AutoTinyCountedHandle@@QAEXXZ
+// Name: Release_0065e0e0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+//   <stem>_<address>; the stem (Release) says what the body does. descriptive_names.tsv basis generated:link-only:template=CDefPointer::Release*|CDefPointer::~CDefPointer; later evidence replaces it.
+//   The body equals several template members (CDefPointer::Release*, CDefPointer::~CDefPointer; * = matched only through descriptive rows); the member and
+//   its T are not determinable. No exe reference reaches this address.
+//   Weak hint (unproven, not a witness; owner 2026-12-21 "Yes to both": it no longer blocks a created name): FableWin.pdb object order (pos match, size equal: None) puts ??0?$CDefPointer@$$CBVCVillageDef@@@@QAE@W4ENullDef@@@Z at this position, tc_village.obj[0065e09e..0065e0f8 gap1.
+//   The class token AutoTinyCountedHandle is a pre-existing stand-in, kept because renaming it would move other symbols.
 struct AutoTinyCountedObject
 {
     void** vtable;
@@ -8,9 +15,9 @@ struct AutoTinyCountedObject
 struct AutoTinyCountedHandle
 {
     AutoTinyCountedObject* object;
-    void Reset();
+    void Release_0065e0e0();
 };
-void AutoTinyCountedHandle::Reset()
+void AutoTinyCountedHandle::Release_0065e0e0()
 {
     AutoTinyCountedObject* current = object;
     if (current != 0)

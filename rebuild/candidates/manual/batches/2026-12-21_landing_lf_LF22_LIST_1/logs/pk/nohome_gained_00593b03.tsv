@@ -1,0 +1,4 @@
+??1?$_STLP_alloc_proxy@PAU?$_List_node@U?$pair@VCCharString@@V1@@std@@@std@@U12@V?$allocator@U?$_List_node@U?$pair@VCCharString@@V1@@std@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@U?$pair@VCCharString@@V1@@std@@@std@@@std@@QAE@XZ
+??_G?$pair@VCCharString@@V1@@std@@QAEPAXI@Z
+?deallocate@?$allocator@U?$_List_node@U?$pair@VCCharString@@V1@@std@@@std@@@std@@QAEXPAU?$_List_node@U?$pair@VCCharString@@V1@@std@@@2@I@Z

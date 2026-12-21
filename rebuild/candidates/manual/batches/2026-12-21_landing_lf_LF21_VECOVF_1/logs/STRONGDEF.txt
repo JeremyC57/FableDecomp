@@ -1,0 +1,6 @@
+SAME	0x0044BE80 new self (pickany) v 0x0044A1A0 (pickany): ?_M_insert_overflow@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@IAEXPAPAVCPlayer@@ABQAV3@ABU__tr [comdat_cmp IDENTICAL]
+SAME	0x00514F40 new self (pickany) v 0x0050A650 (pickany): ?_M_insert_overflow@?$vector@PBVCTCCreatureGenerator@@V?$allocator@PBVCTCCreatureGenerator@@@std@@@std@@IAEXPA [comdat_cmp IDENTICAL]
+SAME	0x00514F40 new self (pickany) v 0x00518340 (pickany): ?_M_insert_overflow@?$vector@PBVCTCCreatureGenerator@@V?$allocator@PBVCTCCreatureGenerator@@@std@@@std@@IAEXPA [comdat_cmp IDENTICAL]
+SAME	0x006422B0 new self (pickany) v 0x00707440 (pickany): ?_M_insert_overflow@?$vector@PAVCPrimitive@NGraphicAppearance@@V?$allocator@PAVCPrimitive@NGraphicAppearance@@ [comdat_cmp IDENTICAL]
+SAME	0x006422B0 new self (pickany) v 0x007E15C0 (pickany): ?_M_insert_overflow@?$vector@PAVCPrimitive@NGraphicAppearance@@V?$allocator@PAVCPrimitive@NGraphicAppearance@@ [comdat_cmp IDENTICAL]
+SAME	0x00765130 new self (pickany) v 0x007621C0 (pickany): ?_M_insert_overflow@?$vector@PAVC3DVector@@V?$allocator@PAVC3DVector@@@std@@@std@@IAEXPAPAVC3DVector@@ABQAV3@A [comdat_cmp IDENTICAL]

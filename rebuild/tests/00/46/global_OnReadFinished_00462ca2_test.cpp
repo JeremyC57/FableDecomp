@@ -15,7 +15,7 @@ extern "C" void __cdecl sub_79bd72(void* p)
     g_arg = p;
 }
 
-void __fastcall CActiveFile_OnReadFinished(CActiveFile* thisptr)
+void __fastcall FreeStorage_00462ca2(CActiveFile* thisptr)
 {
     void* p = thisptr->field_0;
     if (p != 0)
@@ -27,11 +27,11 @@ int main()
     CActiveFile a;
     int dummy = 42;
     a.field_0 = &dummy;
-    CActiveFile_OnReadFinished(&a);
+    FreeStorage_00462ca2(&a);
 
     CActiveFile b;
     b.field_0 = 0;
-    CActiveFile_OnReadFinished(&b);
+    FreeStorage_00462ca2(&b);
 
     if (g_called == 1 && g_arg == &dummy)
         printf("OK_00462ca2\n");

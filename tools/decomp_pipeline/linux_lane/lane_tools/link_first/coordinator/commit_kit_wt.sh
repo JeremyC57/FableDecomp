@@ -14,7 +14,7 @@ git fetch -q origin FullDecomp; git merge-base --is-ancestor HEAD FETCH_HEAD || 
 git checkout -q --detach FETCH_HEAD
 [ ! -e "$D/$KIT" ] || { echo "REFUSED: $D/$KIT already exists"; exit 1; }
 mkdir -p "$D"; cp -r "$K" "$D/"; git add "$D/$KIT"
-git commit -q -m "$SUBJ" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+git commit -q -m "$SUBJ" -m "Co-Authored-By: Claude Code <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01QQZuPZz9HopDchJ6W4b1nu"
 for i in 1 2 3 4; do git push -q origin HEAD:FullDecomp && break; sleep $((i*5)); git fetch -q origin FullDecomp; git merge -q --no-edit FETCH_HEAD; done
 git log --oneline -1

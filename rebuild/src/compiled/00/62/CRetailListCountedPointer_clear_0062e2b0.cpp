@@ -1,3 +1,12 @@
+// Leaf: ?clear_0062e2b0@CRetailList_CountedPointer@@QAEXXZ
+// Name: clear_0062e2b0 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+//   <stem>_<address>; the stem (clear) says what the body does. descriptive_names.tsv basis generated:link-only:self-only:template=_List_base::clear; later evidence replaces it.
+//   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?clear@CRetailList_CountedPointer@@QAEXXZ was a shared catalog label, also
+//   defined at 0x00441140, 0x005356A0, 0x00719280, 0x0073E6A0, 0x007A3910. Callers resolve through the alias table: they keep their spelling (?base_0x62e2b0@@YIXPAUCActiveFile@@@Z; ?base_helper@@YIXPAUCActiveFile@@@Z; ?clear@CStrikeEventList@@QAEXXZ), which only this address
+//   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+//   The body is an instance of _List_base<T>::clear (masked bytes equal to its named rows); T not determinable.
+//   The class token CRetailList_CountedPointer is a pre-existing stand-in, kept because renaming it would move other symbols.
 // CRetailList_CountedPointer::clear() -- release every node's CCountedPointer (count block destroy + delete at zero), free the node, re-link the head to itself
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0062E2B0, oracle length 89 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -42,10 +51,10 @@ struct CRetailList_CountedPointer {
         CCountedPointer value;             // +0x8
     };
     node* head;
-    void clear();
+    void clear_0062e2b0();
 };
 
-void CRetailList_CountedPointer::clear()
+void CRetailList_CountedPointer::clear_0062e2b0()
 {
     node* n = head->next;
     while (n != head) {

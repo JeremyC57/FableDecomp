@@ -18,7 +18,7 @@ extern "C" void __cdecl free(void* p)
     g_freed = p;
 }
 
-void __fastcall OnReadFinished(CActiveFile* self);
+void __fastcall dtor_0070b8f0(CActiveFile* self);
 
 int main() {
     g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
@@ -27,7 +27,7 @@ int main() {
     CActiveFile a;
     a.field0 = &dummy;
     g_base_called = 0; g_freed = (void*)0;
-    OnReadFinished(&a);
+    dtor_0070b8f0(&a);
     if (!g_base_called) { printf("FAIL base\n"); return 1; }
     if (g_freed != &dummy) { printf("FAIL free\n"); return 1; }
 
@@ -35,7 +35,7 @@ int main() {
     CActiveFile b;
     b.field0 = (void*)0;
     g_base_called = 0; g_freed = (void*)0x1;
-    OnReadFinished(&b);
+    dtor_0070b8f0(&b);
     if (!g_base_called) { printf("FAIL base2\n"); return 1; }
     if (g_freed != (void*)0x1) { printf("FAIL free2\n"); return 1; }
 

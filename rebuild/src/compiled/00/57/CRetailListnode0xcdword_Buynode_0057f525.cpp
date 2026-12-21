@@ -1,3 +1,12 @@
+// Leaf: ?create_node_0057f525@CRetailList_node0xc_dword@@QAEPAUSNode@1@ABJ@Z
+// Name: create_node_0057f525 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+//   <stem>_<address>; the stem (create_node) says what the body does. descriptive_names.tsv basis generated:link-only:self-only:template=_List_base::_M_create_node; later evidence replaces it.
+//   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?Buynode@CRetailList_node0xc_dword@@QAEPAUSNode@1@ABJ@Z was a shared catalog label, also
+//   defined at 0x00592AD3. Callers resolve through the alias table: they keep their spelling (?AllocateInsertNode_0057fe01@@YGPAUInsertNode_0057fe01@@K@Z), which only this address
+//   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+//   The body is an instance of _List_base<T>::_M_create_node (masked bytes equal to its named rows); T not determinable.
+//   The class token CRetailList_node0xc_dword is a pre-existing stand-in, kept because renaming it would move other symbols.
 #pragma optimize("s",on)
 // CRetailList_node0xc_dword::Buynode(const long&) -- malloc a 0xc-byte node and placement-copy the dword value at +0x8
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0057F525, oracle length 26 bytes.
@@ -17,10 +26,10 @@ struct CRetailList_node0xc_dword {
         unsigned char _links[0x8];       // prev/next (and any further link) pointers
         long m_value;                      // +0x8
     };
-    SNode* Buynode(const long& value);
+    SNode* create_node_0057f525(const long& value);
 };
 
-CRetailList_node0xc_dword::SNode* CRetailList_node0xc_dword::Buynode(const long& value)
+CRetailList_node0xc_dword::SNode* CRetailList_node0xc_dword::create_node_0057f525(const long& value)
 {
     SNode* node = (SNode*)malloc(sizeof(SNode));
     new (&node->m_value) long(value);

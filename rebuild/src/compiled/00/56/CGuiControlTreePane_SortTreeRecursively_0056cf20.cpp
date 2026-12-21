@@ -1,5 +1,12 @@
 #include "rebuild_abi.h"
-// Leaf: SortTreeRecursively
+// Leaf: ?dtor_0056cf20@@YIXPAUTreeList@@@Z
+// Name: dtor_0056cf20 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+//   <stem>_<address>; the stem (dtor) says what the body does. descriptive_names.tsv basis generated:link-only:self-only:template=_List_base::~_List_base; later evidence replaces it.
+//   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z was a shared catalog label, also
+//   defined at 0x00436900, 0x0044B970, 0x0048CA00, 0x0048CA60, 0x004C3550, 0x004CC220 and 34 more. Callers resolve through the alias table: they keep their spelling (??1CAttractorList@@QAE@XZ; ?Release_0056cf20@Part@@QAEXXZ), which only this address
+//   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+//   The body is an instance of _List_base<T>::~_List_base (masked bytes equal to its named rows); T not determinable.
 
 // Target: 0x00436900  CGuiControlTreePane::SortTreeRecursively
 // __fastcall (modeled as __fastcall this-only), void return.
@@ -23,7 +30,7 @@ struct TreeList
 
 extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
 
-void FABLE_FASTCALL SortTreeRecursively_00436900(TreeList* thisptr)
+void FABLE_FASTCALL dtor_0056cf20(TreeList* thisptr)
 {
     TreeNode* head = thisptr->head;   // mov eax,[edi]
     TreeNode* cur = head->next;       // mov esi,[eax]

@@ -1,5 +1,9 @@
 #include "rebuild_abi.h"
-// Leaf: SortTreeRecursively
+// Leaf: ?dtor_00a21430@@YIXPAUTreeList@@@Z
+// Name: dtor_00a21430 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+//   <stem>_<address>; the stem (dtor) says what the body does. descriptive_names.tsv basis generated:link-only:template=_List_base::~_List_base; later evidence replaces it.
+//   The body is an instance of _List_base<T>::~_List_base (masked bytes equal to its named rows); T not determinable.
 
 // Target: 0x00436900  CGuiControlTreePane::SortTreeRecursively
 // __fastcall (modeled as __fastcall this-only), void return.
@@ -23,7 +27,7 @@ struct TreeList
 
 extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
 
-void FABLE_FASTCALL SortTreeRecursively_00436900(TreeList* thisptr)
+void FABLE_FASTCALL dtor_00a21430(TreeList* thisptr)
 {
     TreeNode* head = thisptr->head;   // mov eax,[edi]
     TreeNode* cur = head->next;       // mov esi,[eax]

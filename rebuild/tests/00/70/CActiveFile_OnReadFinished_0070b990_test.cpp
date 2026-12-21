@@ -11,7 +11,7 @@ extern "C" void __cdecl free(void* p)
 {
     if (!g_free_hook) return; g_freed = p; }
 
-void __fastcall OnReadFinished(CActiveFile* self);
+void __fastcall dtor_0070b990(CActiveFile* self);
 
 int main()
 {
@@ -20,13 +20,13 @@ int main()
     int dummy;
     CActiveFile a; a.ptr = &dummy;
     g_base_called = 0; g_freed = (void*)0;
-    OnReadFinished(&a);
+    dtor_0070b990(&a);
     bool ok1 = (g_base_called == 1) && (g_freed == &dummy);
 
     // Case 2: ptr null -> base called, free NOT called
     CActiveFile b; b.ptr = (void*)0;
     g_base_called = 0; g_freed = (void*)-1;
-    OnReadFinished(&b);
+    dtor_0070b990(&b);
     bool ok2 = (g_base_called == 1) && (g_freed == (void*)-1);
 
     if (ok1 && ok2)

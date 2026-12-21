@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	0044be80	split_unknown	->	agree_descriptive	1	?_M_insert_overflow@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@IAEXPAPAVCPlayer@@ABQAV3@ABU__true_type@2@I_N@Z
+MOVE	00514f40	split_unknown	->	agree_descriptive	1	?_M_insert_overflow@?$vector@PBVCTCCreatureGenerator@@V?$allocator@PBVCTCCreatureGenerator@@@std@@@std@@IAEXPAPBVCTCCreatureGenerator@@ABQBV3@ABU__true_type@2@I_N@Z
+MOVE	006422b0	split_unknown	->	agree_descriptive	1	?_M_insert_overflow@?$vector@PAVCPrimitive@NGraphicAppearance@@V?$allocator@PAVCPrimitive@NGraphicAppearance@@@std@@@std@@IAEXPAPAVCPrimitive@NGraphicAppearance@@ABQAV34@ABU__true_type@2@I_N@Z
+MOVE	00765130	split_unknown	->	agree_descriptive	1	?_M_insert_overflow@?$vector@PAVC3DVector@@V?$allocator@PAVC3DVector@@@std@@@std@@IAEXPAPAVC3DVector@@ABQAV3@ABU__true_type@2@I_N@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

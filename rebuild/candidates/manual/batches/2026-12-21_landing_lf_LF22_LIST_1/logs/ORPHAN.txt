@@ -1,0 +1,16 @@
+orphan check: 12 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15195 live self addresses added)
+orphan check: 12 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ??1list_T_005932a3@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1list_T_00593b03@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1list_T_005d864b@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?AllocateInsertNode_0057929a@@YGPAUInsertNode_0057929a@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AllocateInsertNode_0065fdcd@@YGPAUInsertNode_0065fdcd@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertBefore@ListWrapper_00660539@@QAEXPAKUListIterator_00660539@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertBefore@ListWrapper_00660587@@QAEXPAKUListIterator_00660587@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListPushFrontWrapper_00660539@ListWrapper_00660539@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListPushFrontWrapper_00660587@ListWrapper_00660587@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear@list_T_005932a3@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear@list_T_00593b03@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear@list_T_005d864b@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

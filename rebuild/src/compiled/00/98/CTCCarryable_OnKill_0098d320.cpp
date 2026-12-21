@@ -1,5 +1,9 @@
 // CTCCarryable::OnKill @ 0047c880  (51 bytes)
-// Leaf: OnKill
+// Leaf: ?clear_0098d320@@YIXPAVCTCCarryable@@@Z
+// Name: clear_0098d320 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+//   <stem>_<address>; the stem (clear) says what the body does. descriptive_names.tsv basis generated:link-only:template=_Rb_tree::clear; later evidence replaces it.
+//   The body is an instance of _Rb_tree<T>::clear (masked bytes equal to its named rows); T not determinable.
 // __fastcall, void, modeled as __fastcall(this in ecx).
 //
 // Retail idiom:
@@ -25,7 +29,7 @@ class CTCCarryable { public:
     void Detach_0098d120(unsigned int a);   /* masked __fastcall callee */
 };
 
-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+void __fastcall clear_0098d320(CTCCarryable* self)
 {
     if (self->ParentThing != 0) {
         self->Detach_0098d120(self->m0->f4);

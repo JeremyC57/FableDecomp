@@ -1,0 +1,12 @@
+??$_Destroy@PAPAVCPlayer@@@std@@YAXPAPAVCPlayer@@0@Z
+??$__destroy@PAPAVCPlayer@@PAV1@@std@@YAXPAPAVCPlayer@@00@Z
+??$__destroy_aux@PAPAVCPlayer@@@std@@YAXPAPAVCPlayer@@0ABU__true_type@0@@Z
+??$fill_n@PAPAVCPlayer@@IPAV1@@std@@YAPAPAVCPlayer@@PAPAV1@IABQAV1@@Z
+??$max@I@std@@YAABIABI0@Z
+??0__true_type@std@@QAE@XZ
+?_M_clear@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@IAEXPAPAVCPlayer@@00@Z
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?allocate@?$allocator@PAVCPlayer@@@std@@QAEPAPAVCPlayer@@IPBX@Z
+?deallocate@?$allocator@PAVCPlayer@@@std@@QAEXPAPAVCPlayer@@I@Z
+?size@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QBEIXZ
