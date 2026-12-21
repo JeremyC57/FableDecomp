@@ -1,0 +1,3 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/a6/CTCCarryable_OnKill_00a61210.cpp	261dae88956b284740e80c37c4b80ff72547eb74	21	stage/rebuild/src/compiled/00/a6/CTCCarryable_OnKill_00a61210.cpp	replace	fd106f771cf3d37a0771157d0f805d4cf423814e
+rebuild/src/compiled/00/a6/CTCCarryable_OnKill_00a61400.cpp	6ae8178cfd9c0a0263f526b251836350fe72f501	21	stage/rebuild/src/compiled/00/a6/CTCCarryable_OnKill_00a61400.cpp	replace	fd106f771cf3d37a0771157d0f805d4cf423814e
