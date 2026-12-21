@@ -1,28 +1,17 @@
-// NTCScriptedControl::CActionFollowCreature::GetActionName() -- the scripted action's name for logging: "CActionFollowCreature"
-// Leaf: ?GetActionName@CActionFollowCreature@NTCScriptedControl@@
-// Renamed (fistp pass, 2026-10-24) from NTCScriptedControl::CActionDoCreatureAction::GetActionName @ 00/90/CActionDoCreatureAction_GetActionName_009051d0.cpp: vtable slot 4 of NTCScriptedControl::CActionFollowCreature (the slot CActionDoCreatureAction::GetActionName occupies, Ego_r.pdb); the returned literal is the class name "CActionFollowCreature"
-// (was: NTCScriptedControl::CActionFollowCreature::GetActionName  @ 0x009051d0)
-// Returns a CCharString by value, constructed from a fixed string literal
-// with length -1 (NUL-terminated). 'this' is unused.
+// NTCScriptedControl::CActionFollowCreature::GetActionName() const -- the action's name, "CActionFollowCreature"
+// Leaf: ?GetActionName@CActionFollowCreature@NTCScriptedControl@@UBE?AVCCharString@@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009051D0, 25 bytes, thiscall, `ret 4`.
+// Identity: vtable slot 4 of NTCScriptedControl::CActionFollowCreature (the CActionBase::GetActionName slot, Ego_r.pdb); the
+//   returned literal at 0x0128D850 is the class's own name.
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCScriptedControl.h"
+#include "engine/NTCScriptedControl_CActionFollowCreature.h"
 
-class CCharString {
-public:
-    CCharString(const char* s, long len);
-private:
-    char* m_data;
-};
-
-// The literal at 0x128d850 (content irrelevant to codegen shape).
-extern const char kActionName_0128d850[];
-
-namespace NTCScriptedControl {
-class CActionFollowCreature {
-public:
-    CCharString GetActionName();
-};
-}
-
-CCharString NTCScriptedControl::CActionFollowCreature::GetActionName()
+CCharString NTCScriptedControl::CActionFollowCreature::GetActionName() const
 {
-    return CCharString(kActionName_0128d850, -1);
+    return CCharString("CActionFollowCreature");
 }

@@ -17,10 +17,11 @@
 //   CSubtitleRenderer::SetText @ 0x00492E4B, CMessageEventManager::RemoveMessage @ 0x00493B5B, CTCBase::RemoveFromGlobalTCs @ 0x00686DF0.
 // Shape: the FinePaid / TimesThrownOut stats go through the inline Ego_r accessors Get/SetFinePaid, Get/SetTimesThrownOut (the
 //   value is re-read into a register and spilled for the fild); the hero-stats and scoreboard components are fetched without a
-//   fallback (retail reads the dead `messages` slot when absent); the presence bools are materialised (`const bool&` HasTC, own opt-in FABLE_RETAIL_CTHING_HASTC_MATERIALISED:
+//   fallback (retail reads the dead `manager` slot when absent); the presence bools are materialised (`const bool&` HasTC, own opt-in FABLE_RETAIL_CTHING_HASTC_MATERIALISED:
 //   `and cl,1 ; mov [esp+13h],cl` at 0x007E2AC1 / 0x007E2B9E / 0x007E2C27); the
 //   colour is built in its argument slot by CRGBColour's Initialise copy constructor. FindMostRecentMessage is declaration only
-//   (retail calls the COMDAT). Layout: Ego_r.pdb CTCFineDialogue (28 bytes) over CTCBase. No pragmas or flags.
+//   (retail calls the COMDAT). Local names and their order: Ego_r.pdb. `pevent` is declared ahead of `manager` with a null
+//   initialiser and assigned after it; declared at its call the two slots ([esp+20h] / [esp+24h]) swap. Layout: Ego_r.pdb CTCFineDialogue (28 bytes) over CTCBase. No pragmas or flags.
 #define FABLE_RETAIL_CRGBCOLOUR
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
@@ -82,6 +83,8 @@ public:
     void UpdateScoreForActivity(EOnlineScoreboardActivity activity, float value, bool flag);   // 0x0055F3B0
 };
 
+class CTCHeroRememberCrimes;
+
 class CTCFineDialogue : public CTCBase {
 public:
     virtual void GlobalUpdate(bool paused);
@@ -97,46 +100,48 @@ void CTCFineDialogue::GlobalUpdate(bool paused)
 {
     if (!WaitingForConfirmation)
         return;
-    CMessageEventManager& messages = GetWorld().GetMessageEventManager();
-    const CMessageEvent* message = messages.FindMostRecentMessage(CMessageEventFilter_IsOfType(MESSAGE_EVENT_CONVERSATION_ANSWER_YES_OR_NO));
-    if (!message)
+    const CMessageEvent* pevent = 0;
+    CMessageEventManager& manager = GetWorld().GetMessageEventManager();
+    pevent = manager.FindMostRecentMessage(CMessageEventFilter_IsOfType(MESSAGE_EVENT_CONVERSATION_ANSWER_YES_OR_NO));
+    if (!pevent)
         return;
-    if (message->ExtraData == 1) {
-        bool kicked_out = false;
-        CWideString text;
-        CTCTrespasser* trespasser;
-        if (ParentThing->GetTC(TCI_TRESPASSER, &trespasser) && trespasser->IsCurrentlyTrespassing()) {
-            kicked_out = true;
-            text = CMainGameComponent::Get()->GetTextBank().GetTextBySymbol("TEXT_GUI_CRIME_KICKED_OUT_TRESPASS");
+    if (pevent->ExtraData == 1) {
+        bool kick_hero_anyway = false;
+        CWideString kick_message;
+        CTCTrespasser* tc_trespasser;
+        if (ParentThing->GetTC(TCI_TRESPASSER, &tc_trespasser) && tc_trespasser->IsCurrentlyTrespassing()) {
+            kick_hero_anyway = true;
+            kick_message = CMainGameComponent::Get()->GetTextBank().GetTextBySymbol("TEXT_GUI_CRIME_KICKED_OUT_TRESPASS");
         }
         if (Village->IsHeroMurderer()) {
-            kicked_out = true;
-            text = CMainGameComponent::Get()->GetTextBank().GetTextBySymbol("TEXT_GUI_CRIME_KICKED_OUT_MURDER");
+            kick_hero_anyway = true;
+            kick_message = CMainGameComponent::Get()->GetTextBank().GetTextBySymbol("TEXT_GUI_CRIME_KICKED_OUT_MURDER");
         }
         CThing* thing = ParentThing;
-        CTCHeroStats* stats;
-        thing->GetTC(TCI_HERO_STATS, &stats);
-        if (thing->HasTC(TCI_HERO_REMEMBER_CRIMES)) {
-            stats->AddMoney(-Fine, true);
+        CTCHeroStats* ptc_hero_stats;
+        thing->GetTC(TCI_HERO_STATS, &ptc_hero_stats);
+        CTCHeroRememberCrimes* ptc_hero_remember_crimes;
+        if (thing->GetTC(TCI_HERO_REMEMBER_CRIMES, &ptc_hero_remember_crimes)) {
+            ptc_hero_stats->AddMoney(-Fine, true);
             Village->ClearCrimes();
         }
         GivePlayerChanceToPayFine = true;
-        stats->SetFinePaid(stats->GetFinePaid() + Fine);
+        ptc_hero_stats->SetFinePaid(ptc_hero_stats->GetFinePaid() + Fine);
         CThingPlayerCreature* hero = CMainGameComponent::Get()->PeekPlayerManager().GetMainPlayer().GetPControlledCreature();
-        CTCHeroOnlineScoreboard* scoreboard;
-        hero->GetTC(TCI_HERO_ONLINE_SCOREBOARD, &scoreboard);
-        scoreboard->UpdateScoreForActivity((CTCHeroOnlineScoreboard::EOnlineScoreboardActivity)0x24, (float)stats->GetFinePaid(), false);
+        CTCHeroOnlineScoreboard* ptc_hero_scoreboard;
+        hero->GetTC(TCI_HERO_ONLINE_SCOREBOARD, &ptc_hero_scoreboard);
+        ptc_hero_scoreboard->UpdateScoreForActivity((CTCHeroOnlineScoreboard::EOnlineScoreboardActivity)0x24, (float)ptc_hero_stats->GetFinePaid(), false);
         Village->EndSecuritySweep();
-        if (kicked_out) {
-            stats->KickHeroToMostRecentSafeRegion();
-            stats->SetTimesThrownOut(stats->GetTimesThrownOut() + 1);
+        if (kick_hero_anyway) {
+            ptc_hero_stats->KickHeroToMostRecentSafeRegion();
+            ptc_hero_stats->SetTimesThrownOut(ptc_hero_stats->GetTimesThrownOut() + 1);
             CMainGameComponent::Get()->GetDisplayEngine().StartScreenFadeOut(0.5f, 0.5f, CRGBColour(0, 0, 0, 255), -1.0f);
-            CPlayerGui::Get().GetSubtitleRenderer().SetText(CMainGameComponent::Get()->PeekCutSceneMainFont(), text, 0xa, 0.0f, false, true);
+            CPlayerGui::Get().GetSubtitleRenderer().SetText(CMainGameComponent::Get()->PeekCutSceneMainFont(), kick_message, 0xa, 0.0f, false, true);
         }
     } else {
         GivePlayerChanceToPayFine = false;
     }
-    messages.RemoveMessage(message);
+    manager.RemoveMessage(pevent);
     WaitingForConfirmation = false;
     RemoveFromGlobalTCs();
 }

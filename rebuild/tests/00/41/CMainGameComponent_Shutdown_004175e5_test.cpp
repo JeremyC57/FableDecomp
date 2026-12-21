@@ -19,7 +19,7 @@ struct CCountedPointer {
     void Release() { logs(tag); }
     void Clear() { Release(); Data = 0; }
 };
-struct CNetworkSession : CPolymorphic { void Shutdown() { logs("N"); } };
+struct CWorld : CPolymorphic { void Uninitialise() { logs("N"); } };
 struct CSoundManager {
     void StopAll() { logs("s"); } void SetPaused(bool p) { logs(p ? "?" : "p"); } void StopMusic() { logs("m"); } void Shutdown() { logs("S"); }
 };
@@ -36,7 +36,7 @@ static void* g_defManager = (void*)1;
 class CGameDefinitionManager { public: static void Set(CGameDefinitionManager* m) { g_defManager = m; logs("D"); } };
 
 class CMainGameComponent { public:
-    long m_10; CCountedPointer m_14; scoped_ptr<CPolymorphic> m_1c, m_20; scoped_ptr<CNetworkSession> NetworkSession;
+    long m_10; CCountedPointer m_14; scoped_ptr<CPolymorphic> m_1c, m_20; scoped_ptr<CWorld> PWorld;
     scoped_ptr<CPolymorphic> m_28; CCountedPointer m_2c; CInitBaseClass InputSystem; CCountedPointer ConsoleFont, ConsoleFont2;
     CEditWorld EditWorld; CCountedPointer m_161c8; bool Running; unsigned char Socket[12];
     void UninitEventPackageLoading() { logs("l"); }
@@ -48,7 +48,7 @@ void CMainGameComponent::Shutdown()
 {
     Running = false;
     if (g_pSoundManager) { g_pSoundManager->StopAll(); g_pSoundManager->SetPaused(false); g_pSoundManager->StopMusic(); }
-    if (NetworkSession) NetworkSession->Shutdown();
+    if (PWorld) PWorld->Uninitialise();
     if (g_pSoundManager) g_pSoundManager->Shutdown();
     m_10 = 0;
     g_GlobalCountedPointer.Clear();
@@ -60,7 +60,7 @@ void CMainGameComponent::Shutdown()
     UninitEventPackageSaving();
     UninitialiseParticles();
     CConsole::Get()->Initialise(0x60, 0x29, ConsoleFont.Data);
-    m_14.Clear(); m_1c.reset(); m_20.reset(); NetworkSession.reset(); m_28.reset();
+    m_14.Clear(); m_1c.reset(); m_20.reset(); PWorld.reset(); m_28.reset();
     m_2c.Clear(); ConsoleFont.Clear(); ConsoleFont2.Clear(); m_161c8.Clear();
     CGameDefinitionManager::Set(0);
 }
@@ -71,10 +71,10 @@ int main()
     c.m_10 = 5; c.Running = true; c.InputSystem.init = true;
     CCountedPointer a = { (void*)1, 0, "1" }, b = { (void*)1, 0, "2" }, f = { (void*)1, 0, "3" }, f2 = { (void*)1, 0, "4" }, e = { (void*)1, 0, "5" };
     c.m_14 = a; c.m_2c = b; c.ConsoleFont = f; c.ConsoleFont2 = f2; c.m_161c8 = e;
-    c.m_1c.px = new CPolymorphic; c.m_20.px = 0; c.NetworkSession.px = new CNetworkSession; c.m_28.px = new CPolymorphic;
+    c.m_1c.px = new CPolymorphic; c.m_20.px = 0; c.PWorld.px = new CWorld; c.m_28.px = new CPolymorphic;
     c.Shutdown();
     int ok = std::strcmp(g_log, "spmNSgCEUlvPK1ddd2345D") == 0 && !c.Running && c.m_10 == 0 && g_pGame == 0 && g_defManager == 0
-          && c.m_14.Data == 0 && c.m_161c8.Data == 0 && c.NetworkSession.px == 0 && c.m_1c.px == 0 && !c.InputSystem.init;
+          && c.m_14.Data == 0 && c.m_161c8.Data == 0 && c.PWorld.px == 0 && c.m_1c.px == 0 && !c.InputSystem.init;
     if (!ok) { std::printf("004175e5_TEST FAIL\n"); return 1; }
     std::printf("004175e5_TEST PASS\n");
     return 0;

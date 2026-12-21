@@ -1,18 +1,18 @@
-// CMainGameComponent::Shutdown() -- tear the game component down: stop the sound system, shut the network session, drop the global game/server hooks, uninitialise the event-package machinery and console, then release every owned subsystem pointer and clear the definition manager
+// CMainGameComponent::Shutdown() -- tear the game component down: stop the sound system, uninitialise the world, drop the global game/server hooks, uninitialise the event-package machinery and console, then release every owned subsystem pointer and clear the definition manager
 // Leaf: ?Shutdown@CMainGameComponent@@IAEXXZ
 // Naming wave 18: PDisplayManager is GPDisplayManager (?GPDisplayManager@@3PAVCDisplayManager@@A); ChatGPT pass 10 audit, raw Ego_r public.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004175E5, length 354 bytes (unaligned TU), tail `jmp`.
 // Sound manager (agentSND2, 2026-11-10): PSoundManager of engine/CASoundManager.h -- slot 16 StopAllSounds, slot 18 StopMusic(0),
 //   UnloadAllBanks 0x00991750 / CloseAllBanks 0x009918F0 (FABLE_RETAIL_CASOUNDMANAGER_BANKLOOKUP, Anniversary names); was a local CSoundManager model.
 // Callees (several through ILT thunks): the sound manager @ 0x013B8394 (virtual slots 16 +0x40 and 18 +0x48, then 0x00991750 and
-//   0x009918F0), the network session's (+0x24, a scoped_ptr with the safe-bool idiom: `neg ; sbb ; test edx,offset get` against
-//   scoped_ptr::get 0x00418F47) virtual slot 10 (+0x28), the global counted pointer @ 0x013B8790 (release 0x0041915A), the server
+//   0x009918F0), PWorld (+0x24, boost::scoped_ptr<CWorld> with the safe-bool idiom: `neg ; sbb ; test edx,offset get` against
+//   ?get@?$scoped_ptr@VCWorld@@@boost@@QBEPAVCWorld@@XZ 0x00418F47) virtual slot 10 (+0x28, CWorld::Uninitialise 0x004A2E90), the global counted pointer @ 0x013B8790 (release 0x0041915A), the server
 //   @ 0x013B8390 CloseSocket 0x009BF5A0, 0x0049BA20 on +0x16178, CInitBaseClass IsValid 0x0099A330 / Uninitialise 0x004AE990 on
 //   +0x13AB8, UninitEventPackageLoading 0x004160A6 / UninitEventPackageSaving 0x00416122, the global Uninitialise 0x00AEBEA0,
 //   CConsole::Get 0x00414C90 + Initialise 0x009ED190, the counted-pointer releases 0x00403750 / 0x004190B6 / 0x004057A0 / 0x00419108,
 //   the scoped_ptr resets (virtual scalar deleting dtors), CGameDefinitionManager::Set(0) 0x0044C71F (`__fastcall`, the tail jmp).
 // Globals: game @ 0x013B86A0 (cleared).
-// Layout: local model of the retail component (no engine/ header): owned pointers at +0x10..+0x2c, the session +0x24, the
+// Layout: local model of the retail component (no engine/ header): owned pointers at +0x10..+0x2c, PWorld +0x24 (Ego_r.pdb), the
 //   event-package and console counted pointers +0x16144/+0x1614c/+0x161c8, the running flag +0x161e0.
 // Shape: each counted pointer is cleared by its out-of-line release followed by `Data = 0` (an inline Clear()); the scoped_ptrs
 //   reset with `old = px; px = 0; delete old`; the 1 for the deleting dtors lives in ebp (`xor ebp,ebp ; inc ebp`).
@@ -24,6 +24,8 @@ public:
     virtual ~CPolymorphic();
 };
 
+// The safe-bool subset of Boost 1.30 scoped_ptr in its retail namespace (FableWin.pdb ??B?$scoped_ptr@VCWorld@@@boost@@...).
+namespace boost {
 template <class T> struct scoped_ptr {
     T* px;
     typedef T* (scoped_ptr::*unspecified_bool_type)() const;
@@ -38,6 +40,8 @@ template <class T> struct scoped_ptr {
             delete old;
     }
 };
+}
+using boost::scoped_ptr;
 
 #define COUNTED_POINTER(Name, ReleaseAddr)                                   \
     struct Name {                                                            \
@@ -71,11 +75,13 @@ class CLUA;
 class CFontBank;
 class CGraphicDataBank;
 
-class CNetworkSession : public CPolymorphic {
+// Ego_r.pdb types +0x24 as scoped_ptr<CWorld> PWorld; CWorld vtable 0x012390F0 slot 10 is 0x004A2E90 CWorld::Uninitialise
+// (engine/CWorld.h). Was the made-up CNetworkSession::Shutdown.
+class CWorld : public CPolymorphic {
 public:
     virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06();
     virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void Shutdown();                         // slot 10 (+0x28)
+    virtual void Uninitialise();                     // slot 10 (+0x28)
 };
 
 #define FABLE_RETAIL_CASOUNDMANAGER_BANKLOOKUP
@@ -133,7 +139,7 @@ public:
     CCountedPointer<NGameText::CDataBank> PTextBank;      // +0x14 (Ego_r.pdb: the text bank)
     scoped_ptr<CPolymorphic> m_1c;                   // +0x1c
     scoped_ptr<CPolymorphic> m_20;                   // +0x20
-    scoped_ptr<CNetworkSession> NetworkSession;      // +0x24
+    scoped_ptr<CWorld>     PWorld;                   // +0x24
     scoped_ptr<CPolymorphic> m_28;                   // +0x28
     CCountedPointer<CLUA>  PLUA;                     // +0x2c
     unsigned char          _pad34[0x13ab8 - 0x34];
@@ -161,8 +167,8 @@ void CMainGameComponent::Shutdown()
         PSoundManager->StopMusic(0);
         PSoundManager->UnloadAllBanks();
     }
-    if (NetworkSession)
-        NetworkSession->Shutdown();
+    if (PWorld)
+        PWorld->Uninitialise();
     if (PSoundManager)
         PSoundManager->CloseAllBanks();
     m_10 = 0;
@@ -180,7 +186,7 @@ void CMainGameComponent::Shutdown()
     PTextBank.Data = 0;
     m_1c.reset();
     m_20.reset();
-    NetworkSession.reset();
+    PWorld.reset();
     m_28.reset();
     PLUA.ReleaseData();
     PLUA.Data = 0;

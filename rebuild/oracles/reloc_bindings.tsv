@@ -32531,7 +32531,7 @@ _ScaleGlobalIntToInt64_0066fab0_Scale	0137ea24	0066fab0
 ?Uninitialise@CFrameRateSmoother@@QAEXXZ	0049ba20	004175e5
 ?UnloadAllBanks@CASoundManager@@QAEXXZ	00991750	004175e5
 ?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A	013b8790	004175e5
-?get@?$scoped_ptr@VCNetworkSession@@@@QBEPAVCNetworkSession@@XZ	00418f47	004175e5
+?get@?$scoped_ptr@VCWorld@@@boost@@QBEPAVCWorld@@XZ	00418f47	004175e5
 ?AsyncUpdatePending@CBankFileAsync@@QAEXXZ	009d68b0	009c9070
 ?BuildText@CDataBankTextEntry@NGameText@@ABEXXZ	009c8fb0	009c9070
 ?GetEntryDataType@CBankFile@@QBEKK@Z	009cc210	009c9070
@@ -43657,7 +43657,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@2@@Z	00ad4480	00ad52a0
 ?insert_unique@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@VCCharString@@@std@@_N@2@ABVCCharString@@@Z	004ac380	006b94e0
 ?insert_unique@?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@std@@_N@2@ABW4EClothingSuitPart@@@Z	005bad5b	005baf94
-?kActionName_0128d850@@3QBDB	0128d850	009051d0
 ?nonvirt_dtor@CThingCreatureBase@@QAEXXZ	006661b0	0066a6f0
 ?pop_back@?$deque@PAVCComponent@NUISystem@@@std@@QAEXXZ	0059aee5	0059525d
 ?push_back@?$vector@UCDebugScriptElement@CEngineCamera@@V?$allocator@UCDebugScriptElement@CEngineCamera@@@std@@@std@@QAEXABUCDebugScriptElement@CEngineCamera@@@Z	00b31c10	00b317a0

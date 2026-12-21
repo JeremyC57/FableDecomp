@@ -416980,6 +416980,20 @@ $catalog = @(
         TestSource = '00/c3/PKCTRListCLoadMessage_PKCTRList_00c30ac0_test.cpp'
         PassPattern = '00c30ac0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00418f47'
+        Module = 'boost::scoped_ptr<CWorld>'
+        Source = '00/41/boostscopedptrCWorld_get_00418f47.cpp'
+        TestSource = '00/41/boostscopedptrCWorld_get_00418f47_test.cpp'
+        PassPattern = '00418f47_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00564b80'
+        Module = 'boost::scoped_ptr<LHNetworkLib::LHHttp2>'
+        Source = '00/56/boostscopedptrLHNetworkLibLHHttp2_get_00564b80.cpp'
+        TestSource = '00/56/boostscopedptrLHNetworkLibLHHttp2_get_00564b80_test.cpp'
+        PassPattern = '00564b80_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
