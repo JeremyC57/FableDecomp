@@ -1,0 +1,6 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0067f650	LF21	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@SIXPAX@Z	0067f650	
+00694ef0	LF21	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@SIXPAX@Z	00694ef0	
+006ee3d0	LF21	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCCombatSequenceBase@@@@SIXPAX@Z	006ee3d0,006ef6f0	
+007180c0	LF21	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@SIXPAX@Z	007180c0	
+00763a20	LF21	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@SIXPAX@Z	00763a20	

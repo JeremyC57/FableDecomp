@@ -1,0 +1,171 @@
+diff --git a/rebuild/src/compiled/00/67/global_DeleteData_0067f650.cpp b/rebuild/src/compiled/00/67/global_DeleteData_0067f650.cpp
+index 26388e63b0..35726b8efe 100644
+--- a/rebuild/src/compiled/00/67/global_DeleteData_0067f650.cpp
++++ b/rebuild/src/compiled/00/67/global_DeleteData_0067f650.cpp
+@@ -1,9 +1,14 @@
+-struct AutoTinyVirtualObject
+-// Leaf: DeleteData
+-{
+-    virtual ~AutoTinyVirtualObject();
+-};
+-void __fastcall DeleteData(AutoTinyVirtualObject* object)
+-{
+-    delete object;
+-}
+\ No newline at end of file
++// CCountedPointer<NHitLocations::CPhysicalPrimitiveBase>::DeleteData(void* data) -- the counted pointer's per-type deleter: `delete (T*)data`, null-guarded, through the
++//   object's virtual destructor (vtable slot 0, flag 1)
++// Leaf: ?DeleteData@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@SIXPAX@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0067F650, 11 bytes: `test ecx,ecx; je; mov eax,[ecx]; push 1; call [eax]; ret` -- a static __fastcall member
++//   (data in ecx); only its address is used, stored as the count block's DeleteFunc.
++// Identity (LF21; was the stand-in free function ?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z, shared by six rows): FableWin.pdb (one PDB)
++//   ?DeleteData@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@SIXPAX@Z, the tracker's pdb_spelling. The six stand-in bodies are byte-identical, so each address takes its name from its own binders:
++//   the landed CCountedPointer<NHitLocations::CPhysicalPrimitiveBase> users 0x0067F9B0 and 0x0067FC10 binds (bind) this exact spelling here (curbind, current sha) and no other address. Symbol map: OPEN.
++// Shape: engine/CCountedPointer.h DeleteData (`delete static_cast<T*>(data)`), explicitly instantiated over the shared class header, as the
++//   landed 0x008364B0 / 0x00834A10 do.
++#include "engine/NHitLocations_CPhysicalPrimitiveBase.h"
++#include "engine/CCountedPointer.h"
++
++template void FABLE_FASTCALL CCountedPointer<NHitLocations::CPhysicalPrimitiveBase>::DeleteData(void*);
+diff --git a/rebuild/src/compiled/00/69/DeleteData_DeleteData_00694ef0.cpp b/rebuild/src/compiled/00/69/DeleteData_DeleteData_00694ef0.cpp
+index 26388e63b0..9965f27d4a 100644
+--- a/rebuild/src/compiled/00/69/DeleteData_DeleteData_00694ef0.cpp
++++ b/rebuild/src/compiled/00/69/DeleteData_DeleteData_00694ef0.cpp
+@@ -1,9 +1,17 @@
+-struct AutoTinyVirtualObject
+-// Leaf: DeleteData
+-{
+-    virtual ~AutoTinyVirtualObject();
+-};
+-void __fastcall DeleteData(AutoTinyVirtualObject* object)
+-{
+-    delete object;
+-}
+\ No newline at end of file
++// CCountedPointer<NCreatureAction::CActionEventBase>::DeleteData(void* data) -- the counted pointer's per-type deleter: `delete (T*)data`, null-guarded, through the
++//   object's virtual destructor (vtable slot 0, flag 1)
++// Leaf: ?DeleteData@?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@SIXPAX@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00694EF0, 11 bytes: `test ecx,ecx; je; mov eax,[ecx]; push 1; call [eax]; ret` -- a static __fastcall member
++//   (data in ecx); only its address is used, stored as the count block's DeleteFunc.
++// Identity (LF21; was the stand-in free function ?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z, shared by six rows): FableWin.pdb (one PDB)
++//   ?DeleteData@?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@SIXPAX@Z, the tracker's pdb_spelling. The six stand-in bodies are byte-identical, so each address takes its name from its own binders:
++//   the landed CCountedPointer<NCreatureAction::CActionEventBase> users 0x006932B0 and 0x00695A00 binds (bind) this exact spelling here (curbind, current sha) and no other address. Symbol map: OPEN.
++// Shape: engine/CCountedPointer.h DeleteData (`delete static_cast<T*>(data)`), explicitly instantiated over the shared class header, as the
++//   landed 0x008364B0 / 0x00834A10 do.
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#include "engine/CCreatureActionBase.h"
++#include "engine/NCreatureActionEvents.h"
++#include "engine/CCountedPointer.h"
++
++template void FABLE_FASTCALL CCountedPointer<NCreatureAction::CActionEventBase>::DeleteData(void*);
+diff --git a/rebuild/src/compiled/00/6e/CCountedPointer_CCountedPointer_006ef6f0.cpp b/rebuild/src/compiled/00/6e/CCountedPointer_CCountedPointer_006ef6f0.cpp
+index 694ba48a6e..f52d677b69 100644
+--- a/rebuild/src/compiled/00/6e/CCountedPointer_CCountedPointer_006ef6f0.cpp
++++ b/rebuild/src/compiled/00/6e/CCountedPointer_CCountedPointer_006ef6f0.cpp
+@@ -8,6 +8,10 @@
+ //   FableWin.pdb carries the CCountedPointer<CCombatSequenceBase> instantiation (?ShareData@?$CCountedPointer@VCCombatSequenceBase@@@@).
+ //   Body: the shared engine/CCountedPointer.h constructor, explicitly instantiated as the landed twin 0x00695880
+ //   (CCountedPointer<CCreatureActionBase>) does.
++// DeleteData copy (LF21_DELDATA_1): the class model comes from engine/CCombatSequenceBase.h (FABLE_RETAIL_CCOMBATSEQUENCEBASE), so the
++//   pick-any CCountedPointer<CCombatSequenceBase>::DeleteData copy this unit emits deletes through the virtual destructor as the home
++//   0x006EE3D0 does (HEAD: an 8-byte copy over the incomplete class, a non-virtual delete).
++#define FABLE_RETAIL_CCOMBATSEQUENCEBASE
++#include "engine/CCombatSequenceBase.h"
+ #include "engine/CCountedPointer.h"
+-class CCombatSequenceBase;
+ template CCountedPointer<CCombatSequenceBase>::CCountedPointer(CCombatSequenceBase*);
+diff --git a/rebuild/src/compiled/00/6e/DeleteData_DeleteData_006ee3d0.cpp b/rebuild/src/compiled/00/6e/DeleteData_DeleteData_006ee3d0.cpp
+index 26388e63b0..47aefa3bdf 100644
+--- a/rebuild/src/compiled/00/6e/DeleteData_DeleteData_006ee3d0.cpp
++++ b/rebuild/src/compiled/00/6e/DeleteData_DeleteData_006ee3d0.cpp
+@@ -1,9 +1,15 @@
+-struct AutoTinyVirtualObject
+-// Leaf: DeleteData
+-{
+-    virtual ~AutoTinyVirtualObject();
+-};
+-void __fastcall DeleteData(AutoTinyVirtualObject* object)
+-{
+-    delete object;
+-}
+\ No newline at end of file
++// CCountedPointer<CCombatSequenceBase>::DeleteData(void* data) -- the counted pointer's per-type deleter: `delete (T*)data`, null-guarded, through the
++//   object's virtual destructor (vtable slot 0, flag 1)
++// Leaf: ?DeleteData@?$CCountedPointer@VCCombatSequenceBase@@@@SIXPAX@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006EE3D0, 11 bytes: `test ecx,ecx; je; mov eax,[ecx]; push 1; call [eax]; ret` -- a static __fastcall member
++//   (data in ecx); only its address is used, stored as the count block's DeleteFunc.
++// Identity (LF21; was the stand-in free function ?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z, shared by six rows): FableWin.pdb (one PDB)
++//   ?DeleteData@?$CCountedPointer@VCCombatSequenceBase@@@@SIXPAX@Z, the tracker's pdb_spelling. The six stand-in bodies are byte-identical, so each address takes its name from its own binders:
++//   the landed CCountedPointer<CCombatSequenceBase> constructor 0x006EF6F0 binds (bind) this exact spelling here (curbind, current sha) and no other address. Symbol map: CAND only (Dinkumware ?Delete@CIVCountedPointeeBase, not used).
++// Shape: engine/CCountedPointer.h DeleteData (`delete static_cast<T*>(data)`), explicitly instantiated over the shared class header, as the
++//   landed 0x008364B0 / 0x00834A10 do.
++#define FABLE_RETAIL_CCOMBATSEQUENCEBASE
++#include "engine/CCombatSequenceBase.h"
++#include "engine/CCountedPointer.h"
++
++template void FABLE_FASTCALL CCountedPointer<CCombatSequenceBase>::DeleteData(void*);
+diff --git a/rebuild/src/compiled/00/71/CCountedPointerCTCScriptedControlCActionBase_DeleteData_007180c0.cpp b/rebuild/src/compiled/00/71/CCountedPointerCTCScriptedControlCActionBase_DeleteData_007180c0.cpp
+index 26388e63b0..54eb1ab531 100644
+--- a/rebuild/src/compiled/00/71/CCountedPointerCTCScriptedControlCActionBase_DeleteData_007180c0.cpp
++++ b/rebuild/src/compiled/00/71/CCountedPointerCTCScriptedControlCActionBase_DeleteData_007180c0.cpp
+@@ -1,9 +1,20 @@
+-struct AutoTinyVirtualObject
+-// Leaf: DeleteData
+-{
+-    virtual ~AutoTinyVirtualObject();
+-};
+-void __fastcall DeleteData(AutoTinyVirtualObject* object)
+-{
+-    delete object;
+-}
+\ No newline at end of file
++// CCountedPointer<CTCScriptedControl::CActionBase>::DeleteData(void* data) -- the counted pointer's per-type deleter: `delete (T*)data`, null-guarded, through the
++//   object's virtual destructor (vtable slot 0, flag 1)
++// Leaf: ?DeleteData@?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@SIXPAX@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007180C0, 11 bytes: `test ecx,ecx; je; mov eax,[ecx]; push 1; call [eax]; ret` -- a static __fastcall member
++//   (data in ecx); only its address is used, stored as the count block's DeleteFunc.
++// Identity (LF21; was the stand-in free function ?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z, shared by six rows): FableWin.pdb (one PDB)
++//   ?DeleteData@?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@SIXPAX@Z, the tracker's pdb_spelling. The six stand-in bodies are byte-identical, so each address takes its name from its own binders:
++//   the landed CCountedPointer<CTCScriptedControl::CActionBase> user 0x007137D0 binds (bind) this exact spelling here (curbind, current sha) and no other address. Symbol map: OPEN.
++// Shape: engine/CCountedPointer.h DeleteData (`delete static_cast<T*>(data)`), explicitly instantiated over the shared class header, as the
++//   landed 0x008364B0 / 0x00834A10 do.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCScriptedControl.h"
++#include "engine/CCountedPointer.h"
++
++template void FABLE_FASTCALL CCountedPointer<CTCScriptedControl::CActionBase>::DeleteData(void*);
+diff --git a/rebuild/src/compiled/00/76/CCountedPointerNShapeCSubdivisionTriangle_DeleteData_00763a20.cpp b/rebuild/src/compiled/00/76/CCountedPointerNShapeCSubdivisionTriangle_DeleteData_00763a20.cpp
+index 26388e63b0..8746feb0c2 100644
+--- a/rebuild/src/compiled/00/76/CCountedPointerNShapeCSubdivisionTriangle_DeleteData_00763a20.cpp
++++ b/rebuild/src/compiled/00/76/CCountedPointerNShapeCSubdivisionTriangle_DeleteData_00763a20.cpp
+@@ -1,9 +1,14 @@
+-struct AutoTinyVirtualObject
+-// Leaf: DeleteData
+-{
+-    virtual ~AutoTinyVirtualObject();
+-};
+-void __fastcall DeleteData(AutoTinyVirtualObject* object)
+-{
+-    delete object;
+-}
+\ No newline at end of file
++// CCountedPointer<NShape::CSubdivisionTriangle>::DeleteData(void* data) -- the counted pointer's per-type deleter: `delete (T*)data`, null-guarded, through the
++//   object's virtual destructor (vtable slot 0, flag 1)
++// Leaf: ?DeleteData@?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@SIXPAX@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00763A20, 11 bytes: `test ecx,ecx; je; mov eax,[ecx]; push 1; call [eax]; ret` -- a static __fastcall member
++//   (data in ecx); only its address is used, stored as the count block's DeleteFunc.
++// Identity (LF21; was the stand-in free function ?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z, shared by six rows): FableWin.pdb (one PDB)
++//   ?DeleteData@?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@SIXPAX@Z, the tracker's pdb_spelling. The six stand-in bodies are byte-identical, so each address takes its name from its own binders:
++//   the landed CCountedPointer<NShape::CSubdivisionTriangle> user 0x007634E0 binds (bind) this exact spelling here (curbind, current sha) and no other address. Symbol map: OPEN.
++// Shape: engine/CCountedPointer.h DeleteData (`delete static_cast<T*>(data)`), explicitly instantiated over the shared class header, as the
++//   landed 0x008364B0 / 0x00834A10 do.
++#include "engine/NShape_CSubdivisionTriangle.h"
++#include "engine/CCountedPointer.h"
++
++template void FABLE_FASTCALL CCountedPointer<NShape::CSubdivisionTriangle>::DeleteData(void*);
