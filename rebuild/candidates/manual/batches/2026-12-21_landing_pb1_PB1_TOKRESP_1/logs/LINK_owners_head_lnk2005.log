@@ -1,0 +1,2 @@
+004e793c.obj : error LNK2005: "public: __thiscall CNavigationLayer::CNavigationLayer(void)" (??0CNavigationLayer@@QAE@XZ) already defined in 004e78d4.obj
+0057f5e1.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 0044b770.obj

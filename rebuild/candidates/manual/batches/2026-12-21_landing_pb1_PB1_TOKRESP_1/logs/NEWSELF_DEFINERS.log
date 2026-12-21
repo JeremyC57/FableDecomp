@@ -1,0 +1,9 @@
+orphan check: 6 symbols to census (--symbols)
+orphan check: 16293 landed candidate objects
+orphan check: symbol cache 16293 hits, 0 compiled ($S/orphan_cache)
+  ??0CParticleMorphs@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??0CSkeletalMorphs@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1CTrailArray@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?SetSteeringWorld@@YIXPAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?clear@CModeList@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?clear_0057f5e1@CThingList@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared

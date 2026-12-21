@@ -1,0 +1,6 @@
+??0CParticleMorphs@@QAE@XZ
+??0CSkeletalMorphs@@QAE@XZ
+??1CTrailArray@@QAE@XZ
+?SetSteeringWorld@@YIXPAX@Z
+?clear@CModeList@@QAEXXZ
+?clear_0057f5e1@CThingList@@QAEXXZ

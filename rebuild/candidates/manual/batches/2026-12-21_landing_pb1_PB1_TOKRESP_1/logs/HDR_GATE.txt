@@ -1,0 +1,5 @@
+NOTE	rebuild/src/compiled/00/44/CGuiControlTreePane_SortTreeRecursively_0044b770.cpp: new local class CModeList (no shared header)
+NOTE	rebuild/src/compiled/00/4e/CNavigationLayer_CNavigationLayer_004e78d4.cpp: new local class CSkeletalMorphs (no shared header)
+NOTE	rebuild/src/compiled/00/4e/CNavigationLayer_CNavigationLayer_004e793c.cpp: new local class CParticleMorphs (no shared header)
+NOTE	rebuild/src/compiled/00/57/CGuiControlTreePane_SortTreeRecursively_0057f5e1.cpp: new local class CThingList (no shared header)
+NOTE	rebuild/src/compiled/00/bc/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00bcdad0.cpp: new local class CTrailArray (no shared header)

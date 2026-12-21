@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	0044b770	split_unknown	->	agree_descriptive	1	?clear@CModeList@@QAEXXZ
+MOVE	004e78d4	split_fixable	->	agree_pdb	1	??0CSkeletalMorphs@@QAE@XZ
+MOVE	004e793c	split_fixable	->	agree_pdb	1	??0CParticleMorphs@@QAE@XZ
+MOVE	0057f5e1	split_unknown	->	standin	1	?clear_0057f5e1@CThingList@@QAEXXZ
+MOVE	00bcdad0	split_unknown	->	agree_descriptive	1	??1CTrailArray@@QAE@XZ
+MOVE	00c1beb0	split_unknown	->	agree_descriptive	1	?SetSteeringWorld@@YIXPAX@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

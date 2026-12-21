@@ -1,0 +1,20 @@
+addr       parity           behav  name
+0044b770   RELOCATION_MATCH PASS   StdList_Clear_0044b770
+004e78d4   WARN STANDIN_LEAF ??0CSkeletalMorphs@@QAE@XZ (catalog CNavigationLayer::CNavigationLayer; names another function)
+004e78d4   MATCH            PASS   CNavigationLayer
+004e793c   WARN STANDIN_LEAF ??0CParticleMorphs@@QAE@XZ (catalog CNavigationLayer::CNavigationLayer; names another function)
+004e793c   MATCH            PASS   CNavigationLayer
+0057f5e1   WARN STANDIN_LEAF ?clear_0057f5e1@CThingList@@QAEXXZ (catalog _global::StdList_Clear_0057f5e1; address-only name)
+0057f5e1   RELOCATION_MATCH PASS   StdList_Clear_0057f5e1
+00bcdad0   WARN STANDIN_LEAF ??1CTrailArray@@QAE@XZ (catalog CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12; names another function)
+00bcdad0   RELOCATION_MATCH PASS   ~CRetailVector_SBufferEntry12
+00c1beb0   WARN STANDIN_LEAF ?SetSteeringWorld@@YIXPAX@Z (catalog _global::SetCurrentThingManager; names another function)
+00c1beb0   RELOCATION_MATCH PASS   SetCurrentThingManager
+
+WINS: 6
+  0044b770 RELOCATION_MATCH _global::?clear@CModeList@@QAEXXZ
+  004e78d4 MATCH CNavigationLayer::??0CSkeletalMorphs@@QAE@XZ
+  004e793c MATCH CNavigationLayer::??0CParticleMorphs@@QAE@XZ
+  0057f5e1 RELOCATION_MATCH _global::?clear_0057f5e1@CThingList@@QAEXXZ
+  00bcdad0 RELOCATION_MATCH CRetailVector_SBufferEntry12::??1CTrailArray@@QAE@XZ
+  00c1beb0 RELOCATION_MATCH _global::?SetSteeringWorld@@YIXPAX@Z

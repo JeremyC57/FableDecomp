@@ -3876,9 +3876,9 @@ address	symbol	status	leaf_given
 004e77b6	?fn_00594de2@@YGHHH@Z	RELOCATION_MATCH	ConstructString
 004e786c	?CNavigationLayer@@YIPAUCNavigationLayer_t@@PAU1@@Z	MATCH	??0CNavigationLayer@
 004e787c	?OnReadFinished@@YIXPAUS@@@Z	RELOCATION_MATCH	OnReadFinished
-004e78d4	??0CNavigationLayer@@QAE@XZ	MATCH	??0CNavigationLayer@
+004e78d4	??0CSkeletalMorphs@@QAE@XZ	MATCH	??0CSkeletalMorphs@@QAE@XZ
 004e78e4	?OnReadFinished@@YIXPAUS@@@Z	RELOCATION_MATCH	OnReadFinished
-004e793c	??0CNavigationLayer@@QAE@XZ	MATCH	??0CNavigationLayer@
+004e793c	??0CParticleMorphs@@QAE@XZ	MATCH	??0CParticleMorphs@@QAE@XZ
 004e794c	?OnReadFinished@@YIXPAUS@@@Z	RELOCATION_MATCH	OnReadFinished
 004e7a2d	??$TransferMap@JW4EQuestCardPrerequisite@@@CPersistContext@@QAEXAAV?$map@W4EQuestCardPrerequisite@@JU?$less@W4EQuestCardPrerequisite@@@std@@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@@Z	RELOCATION_MATCH	??$TransferMap@JW4EQuestCardPrerequisite@@@CPersistContext@@QAEXAAV?$map@
 004e7a62	?WriteState_004e7a62@@YIXPAVCDataOutputStream@@PAUSTree@@@Z	RELOCATION_MATCH	less<EQuestCardPrerequisite>>
@@ -21556,7 +21556,7 @@ address	symbol	status	leaf_given
 00bcd950	?Copy_CElement12_0075b8d0_00bcd950@@YIPAUCElement12_0075b8d0@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	RELOCATION_MATCH	Copy_CElement12_0075b8d0_00bcd950
 00bcd9a0	??_GCBufferOwner_00bcd9a0@@QAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_CBufferOwner_00bcd9a0
 00bcda90	??1CRetailVector_SBufferEntry12@@QAE@XZ	RELOCATION_MATCH	??1CRetailVector_SBufferEntry12@
-00bcdad0	??1CRetailVector_SBufferEntry12@@QAE@XZ	RELOCATION_MATCH	??1CRetailVector_SBufferEntry12@
+00bcdad0	??1CTrailArray@@QAE@XZ	RELOCATION_MATCH	??1CTrailArray@@QAE@XZ
 00bcdb10	?erase@?$vector@V?$CArray@VC3DVector@@@@V?$allocator@V?$CArray@VC3DVector@@@@@std@@@std@@QAEPAV?$CArray@VC3DVector@@@@PAV3@0@Z	RELOCATION_MATCH	?erase@?$vector@V?$CArray@VC3DVector@@@@
 00bcde20	?CEngineInternalPrimitiveWeaponTrail_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitiveWeaponTrail@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00bcde40	??1CEngineInternalPrimitiveWeaponTrail@@UAE@XZ	RELOCATION_MATCH	??1CEngineInternalPrimitiveWeaponTrail
@@ -22416,7 +22416,7 @@ address	symbol	status	leaf_given
 00c1bc50	?SetPositional@CSoundPlayParameters@@QAEX_N@Z	MATCH	SetupIdentityFlag
 00c1bc90	?Init@CChickenSign@@QAEXXZ	RELOCATION_MATCH	Init
 00c1bda0	?GetAttenuation@CDistanceFalloff_00c1bda0@@QAEMM@Z	RELOCATION_MATCH	GetAttenuation
-00c1beb0	?SetCurrentThingManager@@YIXPAX@Z	RELOCATION_MATCH	SetCurrentThingManager
+00c1beb0	?SetSteeringWorld@@YIXPAX@Z	RELOCATION_MATCH	?SetSteeringWorld@@YIXPAX@Z
 00c1bec0	?Get@T@@QAEHH@Z	MATCH	AddChildPrimitive
 00c1bed0	?SetHeadroomBits@CAudioResources@@QAEXI@Z	RELOCATION_MATCH	?SetHeadroomBits@CAudioResources@@QAEXI@Z
 00c1bfb0	?SwapYZ@@YI?AVC3DVector@@ABV1@@Z	MATCH	SwapYZ
@@ -32137,3 +32137,5 @@ address	symbol	status	leaf_given
 00779b10	?Reset_00779b10@CIVCP@@QAEXPAUObj@@@Z	RELOCATION_MATCH	?Reset_00779b10@CIVCP@@QAEXPAUObj@@@Z
 007be798	?SetDynamicCast_007be798@CIVCP@@QAEXPBU1@@Z	RELOCATION_MATCH	?SetDynamicCast_007be798@CIVCP@@QAEXPBU1@@Z
 007ca070	?Release_007ca070@AutoTinyCountedHandle@@QAEXXZ	RELOCATION_MATCH	?Release_007ca070@AutoTinyCountedHandle@@QAEXXZ
+0044b770	?clear@CModeList@@QAEXXZ	RELOCATION_MATCH	?clear@CModeList@@QAEXXZ
+0057f5e1	?clear_0057f5e1@CThingList@@QAEXXZ	RELOCATION_MATCH	?clear_0057f5e1@CThingList@@QAEXXZ

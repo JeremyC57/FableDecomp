@@ -1,4 +1,8 @@
-// CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12() -- destroy each 12-byte element (free its buffer when set), then free the element array
+// CTrailArray::~CTrailArray() -- destroy each 12-byte element (free its buffer when set), then free the element array
+// Leaf: ??1CTrailArray@@QAE@XZ
+// Name fix (PB1, kit PB1_TOKRESP_1): self respelt by token rename from the shared stand-in ??1CRetailVector_SBufferEntry12@@QAE@XZ to
+//   ??1CTrailArray@@QAE@XZ, the spelling the landed caller 0x00BCDE40 already binds here (descriptive, one source: caller binding; no PDB,
+//   map or header name). Rename-only: the object is bit-identical apart from the symbol name.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BCDAD0, oracle length 57 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -17,14 +21,14 @@ struct SBufferEntry12 {
     ~SBufferEntry12() { if (m_pBuffer) free(m_pBuffer); }
 };
 
-struct CRetailVector_SBufferEntry12 {
+struct CTrailArray {
     SBufferEntry12* first;
     SBufferEntry12* last;
     SBufferEntry12* end;
-    ~CRetailVector_SBufferEntry12();
+    ~CTrailArray();
 };
 
-CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12()
+CTrailArray::~CTrailArray()
 {
     SBufferEntry12* l = last;
     for (SBufferEntry12* p = first; p != l; ++p)

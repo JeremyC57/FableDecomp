@@ -1,4 +1,8 @@
-// CNavigationLayer::CNavigationLayer() -- zeroes three pointer members and the flag byte at +0xd
+// CParticleMorphs::CParticleMorphs() -- zeroes three pointer members and the flag byte at +0xd
+// Leaf: ??0CParticleMorphs@@QAE@XZ
+// Name fix (PB1, kit PB1_TOKRESP_1): self respelt by token rename from ??0CNavigationLayer@@QAE@XZ to the PDB spelling
+//   ??0CParticleMorphs@@QAE@XZ that the landed caller 0x004E78F2 already binds (the binder only references it; no copy). Rename-only: the
+//   object is bit-identical apart from the symbol name.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E793C, oracle length 16 bytes.
 // Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); the batch README records the lane verdict.
@@ -7,16 +11,16 @@
 // Tiny-body shape `CtorZeroThreeAndByte`: a default constructor over three dword members and one
 // byte flag (the dword members are initialised in declaration order from a zeroed ecx; `this` is
 // returned). The class comes from the manifest label; member names are descriptive.
-struct CNavigationLayer {
+struct CParticleMorphs {
     void* m_pFirst;                        // +0
     void* m_pSecond;                       // +4
     void* m_pThird;                        // +8
     unsigned char _pad[0x1];
     unsigned char m_flag;                  // +0xd
-    CNavigationLayer();
+    CParticleMorphs();
 };
 
-CNavigationLayer::CNavigationLayer()
+CParticleMorphs::CParticleMorphs()
     : m_pFirst(0), m_pSecond(0), m_pThird(0), m_flag(0)
 {
 }
