@@ -1,0 +1,11 @@
+??$DestroySurfacePairs@U__false_type@@@@YIXPAUCSurfacePair@@0ABU__false_type@@@Z	00ba9fd0
+??$SortSurfacePairs@UCKeyPairCompareLess@@@@YIXPAUCSurfacePair@@0UCKeyPairCompareLess@@@Z	00bef5c0
+??$_M_insert_overflow@U__false_type@@@CCompositeSurfaceMap@@QAEXPAUCSurfacePair@@ABU1@ABU__false_type@@K_N@Z	00beef90
+??4CSurfaceList@@QAEAAU0@ABU0@@Z	006cade0
+?AddSurface@CEngineSurfaceCompositionManager_Methods@@QAEXAAVCCompositeSurfaceInfo@@@Z	00b2c460
+?InitialiseCompositeSurface@CResourceBank@@QAEXPAVCCompositeSurfaceInfo@@@Z	00b2c460
+?InitialiseCompositeSurfaces@CEngineInternalPrimitiveMorphInfo@@QAEXABUCDescVector@@@Z	00becba0
+?LowerBound@?$CVectorMap@JUCSkeletalMorph@@V?$CKeyPairCompareLess@JUCSkeletalMorph@@@@@@QBEPAU?$pair@JUCSkeletalMorph@@@@ABJ@Z	00bed2a0
+?LowerBound@CCompositeSurfaceMap@@QAEPAUCSurfacePair@@ABJ@Z	00bed2a0
+?g_pResourceBank_01436eac@@3PAVCResourceBank@@A	01436eac
+?reserve@CCompositeSurfaceMap@@QAEXK@Z	00beeb80

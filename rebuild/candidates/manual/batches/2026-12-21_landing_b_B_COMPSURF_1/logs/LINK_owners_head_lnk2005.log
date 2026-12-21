@@ -1,0 +1,1 @@
+00bed440.obj : error LNK2005: "public: __thiscall CCompositeSurfaceInfo::CCompositeSurfaceInfo(void)" (??0CCompositeSurfaceInfo@@QAE@XZ) already defined in 00becba0.obj

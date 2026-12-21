@@ -1,0 +1,4 @@
+??0CCompositeSurfaceInfo@@QAE@XZ
+?AddSurface@CEngineSurfaceCompositionManager@@QAEXAAVCCompositeSurfaceInfo@@@Z
+?InitialiseCompositeSurfaces@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@@Z
+?LowerBound@?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@QAEPAU?$pair@JVCCompositeSurfaceInfo@@@std@@ABJ@Z

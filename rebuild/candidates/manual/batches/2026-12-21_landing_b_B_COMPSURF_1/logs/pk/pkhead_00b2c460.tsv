@@ -1,0 +1,12 @@
+# leaf ?AddSurface@CEngineSurfaceCompositionManager_Methods@@QAEXAAVCCompositeSurfaceInfo@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?AsResource@CCompositeSurfaceCache@@QAEPAVCResource@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?Surfaces@CEngineSurfaceCompositionManager_Methods@@QAEAAV?$list@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Bank@CEngineSurfaceCompositionManager_Methods@@QAEAAVCResourceBank@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	??B?$CCountedPointer@VCCompositeSurfaceCache@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCCompositeSurfaceCache@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?_M_create_node@?$list@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@QAEPAU?$_List_node@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@2@ABV?$CCountedPointer@VCCompositeSurfaceCache@@@@@Z
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?insert@?$list@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@2@U32@ABV?$CCountedPointer@VCCompositeSurfaceCache@@@@@Z
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	?push_back@?$list@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@QAEXABV?$CCountedPointer@VCCompositeSurfaceCache@@@@@Z

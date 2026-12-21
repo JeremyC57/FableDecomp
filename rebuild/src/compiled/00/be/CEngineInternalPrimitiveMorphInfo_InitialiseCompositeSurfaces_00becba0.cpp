@@ -1,212 +1,76 @@
-// CEngineInternalPrimitiveMorphInfo::InitialiseCompositeSurfaces(const vector<CCompositeSurfaceDesc>& descs) -- rebuild the key -> composite surface map: reuse the existing surface for each key (or create one through the resource bank), refresh its parameters from the description, collect the pairs into a new map, sort it and swap it in (the old pairs are released)
-// Leaf: InitialiseCompositeSurfaces
+// CEngineInternalPrimitiveMorphInfo::InitialiseCompositeSurfaces(const vector<CEngineTextureMorph>& texture_morphs) -- rebuild the
+// original-texture -> composite surface map: for each morph reuse the surface already keyed by its original texture (or have the
+// surface composition manager add one), set the morph as its current one, collect the pairs into a new map, sort it and swap it in
+// (the old pairs are released by the temporary's destructor)
+// Leaf: ?InitialiseCompositeSurfaces@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BECBA0, length 567 bytes (`ret 4`).
-// Callees: CVectorMap::reserve 0x00BEEB80, CBaseClass ctor/dtor 0x0099A2D0 / 0x0099A2E0, CVectorMap::LowerBound 0x00BED2A0,
-//   CResourceBank::InitialiseCompositeSurface 0x00B2C460 (global 0x01436EAC), vector::operator= 0x006CADE0,
-//   _M_insert_overflow 0x00BEEF90, sort 0x00BEF5C0 (__fastcall first/last + comparator), _Destroy_range 0x00BA9FD0, free 0x00BFEA14.
-#include "fable_compiler.h"
-inline void* operator new(unsigned int, void* where) { return where; }
-void __cdecl operator delete(void* block);         // 0x00BFE9BC
-extern "C" void __cdecl free(void* block);             // 0x00BFEA14
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-struct CCPInfo {
-    long  References;
-    void (__fastcall* Destroy)(void* object);
-    void* Object;
-};
-struct CSurfaceList { void* _M_start; void* _M_finish; void* _M_end_of_storage;
-    CSurfaceList& operator=(const CSurfaceList& other);   // 0x006CADE0
-};
-struct CCompositeSurfaceDesc {                     // 0x14 bytes
-    long         Key;
-    long         Value;
-    CSurfaceList Surfaces;
-};
-struct CCompositeSurface {
-    unsigned char         _pad[0x20];
-    CCompositeSurfaceDesc Desc;                    // +0x20 (Key, Value, Surfaces)
-};
-struct CCountedPointer {                           // CCountedPointer<CCompositeSurface>: object + count block
-    CCompositeSurface* Object;
-    CCPInfo*           Info;
-    CCountedPointer() : Object(0), Info(0) { }
-    CCountedPointer(const CCountedPointer& other) : Object(other.Object), Info(other.Info) { if (Info) ++Info->References; }
-    CCountedPointer& operator=(const CCountedPointer& other)
-    {
-        CCPInfo* info = other.Info;             // the source's fields are read first
-        CCompositeSurface* object = other.Object;
-        if (Info != info) {
-            Release();
-            Object = object;
-            Info = info;
-            if (info) ++info->References;
-        }
-        return *this;
-    }
-    void Release()
-    {
-        if (Info) {
-            if (--Info->References == 0) {
-                Info->Destroy(Info->Object);
-                operator delete(Info);
-            }
-        }
-    }
-    ~CCountedPointer() { Release(); Object = 0; Info = 0; }
-};
-class CCompositeSurfaceInfo : public CBaseClass { public:             // vtable 0x012A8154 (implicit virtual dtor)
-    CCountedPointer Ptr;
-};
-struct CDescVector { CCompositeSurfaceDesc* _M_start; CCompositeSurfaceDesc* _M_finish; CCompositeSurfaceDesc* _M_end_of_storage; };
-struct CSurfacePair {                              // pair<long, CCompositeSurfaceInfo>, 0x10 bytes
-    long                  first;
-    CCompositeSurfaceInfo second;
-    CSurfacePair(const long& key, const CCompositeSurfaceInfo& info) : first(key), second(info) { }
-    CSurfacePair(const CSurfacePair& other) : first(other.first), second(other.second) { }
-};
-struct __false_type { };
-struct CKeyPairCompareLess { };
-template <class T> inline void SwapValues(T& a, T& b) { T tmp = a; a = b; b = tmp; }
-// Same-TU body standing in for the STLport sort instantiation 0x00BEF5C0 (comparator unused: keys compared directly).
-template <class Compare> __declspec(noinline) void __fastcall SortSurfacePairs(CSurfacePair* first, CSurfacePair* last, Compare)
-{
-    for (CSurfacePair* i = first; i != last; ++i)
-        for (CSurfacePair* j = i + 1; j != last; ++j)
-            if (j->first < i->first) {
-                long k = i->first; i->first = j->first; j->first = k;
-                CCompositeSurfaceInfo t(i->second); i->second.Ptr = j->second.Ptr; j->second.Ptr = t.Ptr;
-            }
-}
-// Same-TU body of the STLport _Destroy_range instantiation 0x00BA9FD0 (tag unused).
-template <class Tag> __declspec(noinline) void __fastcall DestroySurfacePairs(CSurfacePair* first, CSurfacePair* last, const Tag&)
-{
-    for (; first != last; ++first)
-        first->~CSurfacePair();
-}
-struct CCompositeSurfaceMap {                      // CVectorMap<long, CCompositeSurfaceInfo>
-    CSurfacePair*       _M_start;
-    CSurfacePair*       _M_finish;
-    CSurfacePair*       _M_end_of_storage;
-    CKeyPairCompareLess Compare;                   // +0x0c
-    bool                NeedsSort;                 // +0x0d
-    CCompositeSurfaceMap() : _M_start(0), _M_finish(0), _M_end_of_storage(0), NeedsSort(false) { }
-    ~CCompositeSurfaceMap()
-    {
-        DestroySurfacePairs(_M_start, _M_finish, __false_type());
-        if (_M_start) free(_M_start);
-    }
-    void reserve(unsigned long n);                 // 0x00BEEB80
-    CSurfacePair* LowerBound(const long& key);     // 0x00BED2A0
-    template <class Tag> void _M_insert_overflow(CSurfacePair* pos, const CSurfacePair& x, const Tag&, unsigned long n, bool atend);   // 0x00BEEF90
-    CSurfacePair* find(const long& key)
-    {
-        CSurfacePair* it = LowerBound(key);
-        CSurfacePair* e = _M_finish;
-        if (it == e || key < it->first)
-            return e;
-        return it;
-    }
-    void push_back(const CSurfacePair& x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            new (_M_finish) CSurfacePair(x);
-            ++_M_finish;
-        } else
-            _M_insert_overflow(_M_finish, x, __false_type(), 1, true);
-    }
-    FABLE_FORCEINLINE void Add(const long& key, const CCompositeSurfaceInfo& info) { push_back(CSurfacePair(key, info)); NeedsSort = true; }
-    void Sort()
-    {
-        if (NeedsSort) {
-            SortSurfacePairs(_M_start, _M_finish, Compare);
-            NeedsSort = false;
-        }
-    }
-    void swap(CCompositeSurfaceMap& other)
-    {
-        SwapValues(_M_start, other._M_start);
-        SwapValues(_M_finish, other._M_finish);
-        SwapValues(_M_end_of_storage, other._M_end_of_storage);
-        SwapValues(NeedsSort, other.NeedsSort);
-    }
-};
-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
-// Same-TU body of the STLport CCompositeSurfaceMap::_M_insert_overflow instantiation (tag unused).
-template <class Tag> __declspec(noinline) void CCompositeSurfaceMap::_M_insert_overflow(CSurfacePair* pos, const CSurfacePair& x, const Tag&, unsigned long n, bool atend)
-{
-    unsigned long oldSize = _M_finish - _M_start;
-    unsigned long len = oldSize + (oldSize < n ? n : oldSize);
-    CSurfacePair* ns = len ? (CSurfacePair*)malloc(len * sizeof(CSurfacePair)) : 0;
-    CSurfacePair* nf = ns;
-    CSurfacePair* p;
-    for (p = _M_start; p != pos; ++p) { new (nf) CSurfacePair(*p); ++nf; }
-    for (; n != 0; --n) { new (nf) CSurfacePair(x); ++nf; }
-    if (!atend)
-        for (p = pos; p != _M_finish; ++p) { new (nf) CSurfacePair(*p); ++nf; }
-    for (p = _M_start; p != _M_finish; ++p) p->~CSurfacePair();
-    if (_M_start)
-        free(_M_start);
-    _M_start = ns;
-    _M_finish = nf;
-    _M_end_of_storage = ns + len;
-}
-// Same-TU body of CVectorMap::reserve 0x00BEEB80 (STLport vector::reserve).
-__declspec(noinline) void CCompositeSurfaceMap::reserve(unsigned long n)
-{
-    if ((unsigned long)(_M_end_of_storage - _M_start) < n) {
-        unsigned long oldSize = _M_finish - _M_start;
-        CSurfacePair* ns = (CSurfacePair*)malloc(n * sizeof(CSurfacePair));
-        CSurfacePair* nf = ns;
-        for (CSurfacePair* p = _M_start; p != _M_finish; ++p) { new (nf) CSurfacePair(*p); ++nf; }
-        if (_M_start) {
-            DestroySurfacePairs(_M_start, _M_finish, __false_type());
-            free(_M_start);
-        }
-        _M_start = ns;
-        _M_finish = ns + oldSize;
-        _M_end_of_storage = ns + n;
-    }
-}
-// Same-TU body of CVectorMap::LowerBound 0x00BED2A0 (binary search on the sorted keys).
-__declspec(noinline) CSurfacePair* CCompositeSurfaceMap::LowerBound(const long& key)
-{
-    CSurfacePair* first = _M_start;
-    unsigned long len = _M_finish - _M_start;
-    while (len > 0) {
-        unsigned long half = len >> 1;
-        CSurfacePair* middle = first + half;
-        if (middle->first < key) { first = middle + 1; len = len - half - 1; }
-        else len = half;
-    }
-    return first;
-}
-class CResourceBank { public:
-    void InitialiseCompositeSurface(CCompositeSurfaceInfo* info);   // 0x00B2C460
-};
-extern CResourceBank* g_pResourceBank_01436eac;    // 0x01436EAC
+// Identity: Ego_r.pdb 0x00AA4D20 / FableWin.pdb 0x02EE4220 (same spelling; Engine_Primitive_Manager_Mesh_Base.obj in both). The
+//   landed `?InitialiseCompositeSurfaces@...@@QAEXABUCDescVector@@@Z` row-local spelling is withdrawn (B3, 2026-12-20).
+// Callees: vector<pair<long, CCompositeSurfaceInfo> >::reserve 0x00BEEB80, CBaseClass ctor / dtor 0x0099A2D0 / 0x0099A2E0,
+//   CVectorMap<long, CCompositeSurfaceInfo>::LowerBound 0x00BED2A0 (Find expanded), CEngineSurfaceCompositionManager::AddSurface
+//   0x00B2C460 on NEngineInternal::GPSurfaceCompositionManager 0x01436EAC (Ego_d.pdb public; the 0x00BEBED0 row's declaration),
+//   vector<CCompositeBlendDesc>::operator= 0x006CADE0, _M_insert_overflow 0x00BEEF90, sort 0x00BEF5C0 (__fastcall),
+//   __destroy_aux 0x00BA9FD0 (__fastcall), free 0x00BFEA14.
+// Body (FableWin.pdb 0x02EE4220, /Od, calls in order): size, the CVectorMap ctor, reserve, operator[], the CCompositeSurfaceInfo ctor,
+//   Find / end / !=, CCompositeSurfaceInfo::operator=, AddSurface, CCompositeSurfaceInfo::SetCurrentMorph, CVectorMap::Insert, the info
+//   dtor, Update, CVectorMap::swap, the map dtor. Ego_d.pdb lists the CCompositeSurfaceInfo default ctor and SetCurrentMorph as user
+//   members (the copy ctor, operator= and dtor compiler-generated).
+// Shape: reserve / _M_insert_overflow / __uninitialized_copy / __uninitialized_fill_n bodies visible, kept out of line (the STLport
+//   _vector.c pattern): VC7.1 then keeps the new map's finish in edi across the loop (0x00BECBE3 `mov edi,[esp+28h]`); with any of
+//   them declared only the leaf differs (615v569). The emitted copies of reserve, _M_insert_overflow, LowerBound,
+//   __uninitialized_copy (both const and non-const source) and __uninitialized_fill_n equal retail 0x00BEEB80 / 0x00BEEF90 /
+//   0x00BED2A0 / 0x00BEDB60 / 0x00BEDBB0. vector<CCompositeBlendDesc>::operator= is called (its body would emit a copy that is not
+//   retail's 0x006CADE0 shape in this TU), so it is declared as the explicit specialization, as the landed 0x005BFB96 row does for
+//   vector<long>; the leaf is the same with or without its body.
+// Unit: the CCompositeSurfaceInfo default ctor home 0x00BED440 is this unit's thin row (Option S): FableWin.pdb emits that ctor in
+//   this object right after this function (interleaved at first use), Ego_r.pdb has no out-of-line copy (header-inline), and retail
+//   0x00BED440 sits between this object's template COMDATs 0x00BED2A0 and 0x00BED640.
+#define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER
+#define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER_MEMBERS
+#define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER_ADDSURFACE
+#define FABLE_RETAIL_CCOMPOSITESURFACEINFO_SETCURRENTMORPH
+#define FABLE_RETAIL_CCOMPOSITESURFACECACHE_SETCURRENTMORPH
+#define FABLE_RETAIL_PASS22_STATIC_MESH_RENDER
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_SWAP
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE_CONST_SOURCE_PASS33
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#define FABLE_RETAIL_CVECTORMAP_INSERT
+#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
+#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
+#define FABLE_RETAIL_CVECTORMAP_SWAP
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMORPHINFO_COMPOSITE_SURFACES
+#include "engine/CEngineSurfaceCompositionManager.h"
+#include "engine/CEngineTextureMorph.h"
+namespace std { template<> vector<CCompositeBlendDesc>& vector<CCompositeBlendDesc>::operator=(const vector<CCompositeBlendDesc>&); }   // 0x006CADE0
+#include "engine/CCompositeSurfaceInfo.h"
+#include "engine/CVectorMap.h"
+#include "engine/CEngineInternalPrimitiveMorphInfo.h"
+namespace NEngineInternal { extern CEngineSurfaceCompositionManager* GPSurfaceCompositionManager; }   // 0x01436EAC
 
-class CEngineInternalPrimitiveMorphInfo { public:
-    unsigned char        _pad00[0x10];
-    CCompositeSurfaceMap CompositeSurfaces;        // +0x10
-    void InitialiseCompositeSurfaces(const CDescVector& descs);
-};
-
-void CEngineInternalPrimitiveMorphInfo::InitialiseCompositeSurfaces(const CDescVector& descs)
+void CEngineInternalPrimitiveMorphInfo::InitialiseCompositeSurfaces(const std::vector<CEngineTextureMorph>& texture_morphs)
 {
-    unsigned long count = descs._M_finish - descs._M_start;
-    CCompositeSurfaceMap surfaces;
-    surfaces.reserve(count);
-    for (unsigned long i = 0; i < count; ++i) {
-        const CCompositeSurfaceDesc& desc = descs._M_start[i];
+    unsigned long size = texture_morphs.size();
+    CVectorMap<long, CCompositeSurfaceInfo> new_composite_surfaces;
+    new_composite_surfaces.reserve(size);
+    for (unsigned long c1 = 0; c1 < size; ++c1) {
+        const CEngineTextureMorph& morph = texture_morphs[c1];
         CCompositeSurfaceInfo info;
-        CSurfacePair* it = CompositeSurfaces.find(desc.Key);
-        if (it != CompositeSurfaces._M_finish)
+        CVectorMap<long, CCompositeSurfaceInfo>::iterator it = CompositeSurfaces.Find(morph.OriginalTextureIndex);
+        if (it != CompositeSurfaces.end())
             info = it->second;
         else
-            g_pResourceBank_01436eac->InitialiseCompositeSurface(&info);
-        info.Ptr.Object->Desc = desc;
-        surfaces.Add(desc.Key, info);
+            NEngineInternal::GPSurfaceCompositionManager->AddSurface(info);
+        info.SetCurrentMorph(morph);
+        new_composite_surfaces.Insert(morph.OriginalTextureIndex, info);
     }
-    surfaces.Sort();
-    CompositeSurfaces.swap(surfaces);
+    new_composite_surfaces.Update();
+    CompositeSurfaces.swap(new_composite_surfaces);
 }

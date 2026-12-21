@@ -6653,12 +6653,6 @@ __imp__waveOutPrepareHeader@12	01440484	00c5d7f0
 ?RunFirstWaveControl@CQ_MinionCampScript@NScript@@QAEXXZ	00da0820	00da05d0
 ?RunSpawnPointControl@CQ_MinionCampScript@NScript@@QAEXXZ	00da0c40	00da05d0
 ??$_M_insert_overflow@U__false_type@@@CEntryPairVector@@QAEXPAUCEntryPair@@ABU1@ABU__false_type@@K_N@Z	00cbc850	00cbd5d0
-??$DestroySurfacePairs@U__false_type@@@@YIXPAUCSurfacePair@@0ABU__false_type@@@Z	00ba9fd0	00becba0
-??$SortSurfacePairs@UCKeyPairCompareLess@@@@YIXPAUCSurfacePair@@0UCKeyPairCompareLess@@@Z	00bef5c0	00becba0
-??$_M_insert_overflow@U__false_type@@@CCompositeSurfaceMap@@QAEXPAUCSurfacePair@@ABU1@ABU__false_type@@K_N@Z	00beef90	00becba0
-??4CSurfaceList@@QAEAAU0@ABU0@@Z	006cade0	00becba0
-?LowerBound@CCompositeSurfaceMap@@QAEPAUCSurfacePair@@ABJ@Z	00bed2a0	00becba0
-?reserve@CCompositeSurfaceMap@@QAEXK@Z	00beeb80	00becba0
 ?DoMission@CQ_SummoningTheShipScript@NScript@@QAEXXZ	00df36e0	00df13a0
 ?DoMission@CQ_TentacleKrakenBossFightScript@NScript@@QAEXXZ	00df4e00	00df4240
 ?WatchForTermination@CQ_TentacleKrakenBossFightScript@NScript@@QAEXXZ	00df4490	00df4240
@@ -13228,8 +13222,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?TesselatePatch@CLandscapeTesselatorBase@@QAE_NPAVCTesselationData@@PAVCMovableResource@@@Z	00be3910	00be61b0
 ?Reprioritise@AsyncMgr@@QAEXPAXPAVCBankFileAsyncData@@@Z	00bd9ab0	00beaa30
 ?Inner_CollectStats@@YIXPAVCEngineInternalPrimitiveMeshBase@@AAUStatMap@@W4EEnginePrimitiveStatIndex@@K@Z	00bec680	00bec8b0
-?InitialiseCompositeSurface@CResourceBank@@QAEXPAVCCompositeSurfaceInfo@@@Z	00b2c460	00becba0
-?g_pResourceBank_01436eac@@3PAVCResourceBank@@A	01436eac	00becba0
 ??4?$CRetailVector@VCCompositeBlendDesc@@@@QAEAAU0@ABU0@@Z	006cade0	00bee4e0
 ?__uninitialized_copy@@YIPAVCCompositeBlendDesc@@PBV1@0PAV1@ABU__false_type@@@Z	005baf28	00bef350
 ?_M_insert_overflow@?$CRetailVector@PAVCWaterPatchMesh@@@@QAEXPAPAVCWaterPatchMesh@@ABQAV2@ABU__true_type@@I_N@Z	00bf5db0	00bf44a0
@@ -46755,3 +46747,7 @@ _OffsetPointer_0071f0c0	0071f0c0	0071f0c0
 ?ClearGlobalList_01229e60@@YIXXZ	01229e60	01229e60
 ?ClearGlobalList_01229ef0@@YIXXZ	01229ef0	01229ef0
 ??$__push_heap@PAVC3DSkeletalBoneMorph@@HV1@P6I_NABV1@0@Z@std@@YIXPAVC3DSkeletalBoneMorph@@HHV1@P6I_NABV1@2@Z@Z	00a45bc0	00a46040
+?AddSurface@CEngineSurfaceCompositionManager@@QAEXAAVCCompositeSurfaceInfo@@@Z	00b2c460	00b2c460
+?InitialiseCompositeSurfaces@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@@Z	00becba0	00becba0
+?reserve@?$vector@U?$pair@JVCCompositeSurfaceInfo@@@std@@V?$allocator@U?$pair@JVCCompositeSurfaceInfo@@@std@@@2@@std@@QAEXI@Z	00beeb80	00becba0
+??$sort@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@std@@YIXPAU?$pair@JVCCompositeSurfaceInfo@@@0@0V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@Z	00bef5c0	00becba0

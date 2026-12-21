@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00b2c460   RELOCATION_MATCH PASS   AddSurface
+00becba0   RELOCATION_MATCH PASS   InitialiseCompositeSurfaces
+00bed2a0   MATCH            PASS   LowerBound
+00bed440   RELOCATION_MATCH PASS   CCompositeSurfaceInfo
+
+WINS: 4
+  00b2c460 RELOCATION_MATCH CEngineSurfaceCompositionManager::?AddSurface@CEngineSurfaceCompositionManager@@QAEXAAVCCompositeSurfaceInfo@@@Z
+  00becba0 RELOCATION_MATCH CEngineInternalPrimitiveMorphInfo::?InitialiseCompositeSurfaces@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@@Z
+  00bed2a0 MATCH CVectorMap<long::?LowerBound@?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@QAEPAU?$pair@JVCCompositeSurfaceInfo@@@std@@ABJ@Z
+  00bed440 RELOCATION_MATCH CCompositeSurfaceInfo::??0CCompositeSurfaceInfo@@QAE@XZ

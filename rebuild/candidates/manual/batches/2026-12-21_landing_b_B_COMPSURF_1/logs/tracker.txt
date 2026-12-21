@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	00b2c460	split_unknown	->	agree_pdb	1	?AddSurface@CEngineSurfaceCompositionManager@@QAEXAAVCCompositeSurfaceInfo@@@Z
+MOVE	00ba9fd0	split_unknown	->	agree_std	1	??$__destroy_aux@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@@std@@YIXPAU?$pair@JVCCompositeSurfaceInfo@@@0@0ABU__false_type@0@@Z
+MOVE	00becba0	split_unknown	->	split_fixable	3	?InitialiseCompositeSurfaces@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@@Z
+MOVE	00bed2a0	split_unknown	->	agree_descriptive	1	?LowerBound@?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@QAEPAU?$pair@JVCCompositeSurfaceInfo@@@std@@ABJ@Z
+MOVE	00beeb80	split_fixable	->	agree_pdb	1	?reserve@?$vector@U?$pair@JVCCompositeSurfaceInfo@@@std@@V?$allocator@U?$pair@JVCCompositeSurfaceInfo@@@std@@@2@@std@@QAEXI@Z
+MOVE	00beef90	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@U?$pair@JVCCompositeSurfaceInfo@@@std@@V?$allocator@U?$pair@JVCCompositeSurfaceInfo@@@std@@@2@@std@@IAEXPAU?$pair@JVCCompositeSurfaceInfo@@@2@ABU32@ABU__false_type@2@I_N@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

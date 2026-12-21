@@ -56,6 +56,11 @@ public:
 #if defined(FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER_MEMBERS)
     virtual ~CEngineSurfaceCompositionManager();                         // 0x00B2D1B0 (landed)
     void ChangeSceneForTextureBank();                                    // 0x00B2AD80
+#ifdef FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER_ADDSURFACE
+    // B3 opt-in (rows 0x00B2C460 / 0x00BECBA0): Ego_r.pdb 0x009CD190 / FableWin.pdb 0x02D88F10
+    // ?AddSurface@CEngineSurfaceCompositionManager@@QAEXAAVCCompositeSurfaceInfo@@@Z (public). Declaration only.
+    void AddSurface(class CCompositeSurfaceInfo& info);                  // 0x00B2C460
+#endif
 #ifdef FABLE_RETAIL_CENGINESURFACECOMPOSITION_GETCOMPOSED_PASS26
     // Both donor signatures and retail 0x00B2B9B0.
     bool GetComposedSurface(CGraphicFrame&, class CCompositeSurfaceInfo&, unsigned long, bool);

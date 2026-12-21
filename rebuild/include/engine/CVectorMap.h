@@ -289,6 +289,13 @@ public:
     // (CSkeletalMorph, CSkeletalMorphs::CEntry, CAnimComponentBase instances), inline in retail (`mov byte ptr [map+0Dh],0`).
     void SetDirty(bool dirty) { Dirty=dirty; }
 #endif
+#ifdef FABLE_RETAIL_CVECTORMAP_SWAP
+    // B3 opt-in (row 0x00BECBA0 CEngineInternalPrimitiveMorphInfo::InitialiseCompositeSurfaces): FableWin.pdb
+    // ?swap@?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@QAEXAAV1@@Z (0x02EE5490; five more
+    // FableWin instances), inline in retail: the vector's three words, then Dirty (0x00BECD9C..0x00BECDB3 stores start, finish,
+    // end_of_storage, Dirty into the member map). The empty Compare has no bytes to swap. Needs FABLE_RETAIL_STLP_VECTOR_SWAP.
+    void swap(CVectorMap& other) { std::vector<value_type>::swap(other); std::swap(Dirty,other.Dirty); }
+#endif
 private:
     CompareType Compare;
     bool Dirty;

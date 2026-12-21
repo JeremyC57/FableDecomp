@@ -20751,7 +20751,7 @@ address	symbol	status	leaf_given
 00b2b120	?ReleaseTexture@CCompositeSurfaceCache_Retail@@QAEXXZ	RELOCATION_MATCH	ReleaseTexture
 00b2b790	?GetGraphicInfo@CEngineSurfaceCompositionManager@@AAEPBVCGraphicInfoFrame@@K@Z	RELOCATION_MATCH	GetGraphicInfo
 00b2b820	?FrameEnd@CSurfaceCompositionFrameEnd@@QAEXABVCEngineComponentParams@@@Z	RELOCATION_MATCH	FrameEnd
-00b2c460	?AddSurface@CEngineSurfaceCompositionManager_Methods@@QAEXAAVCCompositeSurfaceInfo@@@Z	RELOCATION_MATCH	?AddSurface@CEngineSurfaceCompositionManager_Methods@@
+00b2c460	?AddSurface@CEngineSurfaceCompositionManager@@QAEXAAVCCompositeSurfaceInfo@@@Z	RELOCATION_MATCH	?AddSurface@CEngineSurfaceCompositionManager@@QAEXAAVCCompositeSurfaceInfo@@@Z
 00b2c4e0	?AddCustomMorphTexture@CEngineSurfaceCompositionManager@@QAEKAAVCTexture@@ABVCCharString@@@Z	RELOCATION_MATCH	AddCustomMorphTexture
 00b2c8e0	?CopyIntermediateBank@CEngineSurfaceCompositionManager@@AAEXXZ	RELOCATION_MATCH	?CopyIntermediateBank@CEngineSurfaceCompositionManager@@AAEXXZ
 00b2e340	??0?$CCountedPointer@VCGraphicBankStateBlock@@@@QAE@PAVCGraphicBankStateBlock@@@Z	RELOCATION_MATCH	??0?$CCountedPointer@VCGraphicBankStateBlock@@@@QAE@PAVCGraphicBankStateBlock@@@Z
@@ -21792,8 +21792,8 @@ address	symbol	status	leaf_given
 00bec470	?PreloadBumpTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@PAVCEngineInternalPrimitiveMorphInfo@@KAA_NPBVCGraphicDataBank@@@Z	RELOCATION_MATCH	?PreloadBumpTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@PAVCEngineInternalPrimitiveMorphInfo@@KAA_NPBVCGraphicDataBank@@@Z
 00bec8b0	?CollectStats@CEngineInternalPrimitiveMeshBase@@QAEXAAUStatMap@@W4EEnginePrimitiveStatIndex@@K@Z	RELOCATION_MATCH	CollectStats
 00bec950	?GetOverlaidTextures@CEnginePrimitiveManagerMeshBase@@KI_NABVCEngineTextureDecal@@AAV?$CArray@PBVCTexture@@@@KPBVCGraphicDataBank@@@Z	RELOCATION_MATCH	?GetOverlaidTextures@CEnginePrimitiveManagerMeshBase@@KI_NABVCEngineTextureDecal@@AAV?$CArray@PBVCTexture@@@@KPBVCGraphicDataBank@@@Z
-00becba0	?InitialiseCompositeSurfaces@CEngineInternalPrimitiveMorphInfo@@QAEXABUCDescVector@@@Z	RELOCATION_MATCH	InitialiseCompositeSurfaces
-00bed2a0	?LowerBound@?$CVectorMap@JUCSkeletalMorph@@V?$CKeyPairCompareLess@JUCSkeletalMorph@@@@@@QBEPAU?$pair@JUCSkeletalMorph@@@@ABJ@Z	MATCH	LowerBound
+00becba0	?InitialiseCompositeSurfaces@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@@Z	RELOCATION_MATCH	?InitialiseCompositeSurfaces@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@@Z
+00bed2a0	?LowerBound@?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@QAEPAU?$pair@JVCCompositeSurfaceInfo@@@std@@ABJ@Z	MATCH	?LowerBound@?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@QAEPAU?$pair@JVCCompositeSurfaceInfo@@@std@@ABJ@Z
 00bed640	??4?$pair@JVCCompositeSurfaceInfo@@@std@@QAEAAU01@ABU01@@Z	RELOCATION_MATCH	??4?$pair@
 00bed790	??$__unguarded_linear_insert@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@U12@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@std@@YIXPAU?$pair@JVCCompositeSurfaceInfo@@@0@U10@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@Z	RELOCATION_MATCH	??$__unguarded_linear_insert@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@
 00bed880	??$__push_heap@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@HU12@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@std@@YIXPAU?$pair@JVCCompositeSurfaceInfo@@@0@HHU10@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@Z	RELOCATION_MATCH	??$__push_heap@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@

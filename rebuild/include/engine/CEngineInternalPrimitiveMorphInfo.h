@@ -20,13 +20,19 @@ public:
  // Both original PDBs; original02ee4700 and native00becde0 are the same three-phase rebuild.
  void InitialiseTextureDecals(const std::vector<CEngineTextureDecal>& texture_decals);
 #endif
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMORPHINFO_COMPOSITE_SURFACES
+ // B3 opt-in (row 0x00BECBA0): Ego_r.pdb 0x00AA4D20 / FableWin.pdb 0x02EE4220
+ // ?InitialiseCompositeSurfaces@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@@Z.
+ // Declaration only. Needs engine/CEngineTextureMorph.h.
+ void InitialiseCompositeSurfaces(const std::vector<CEngineTextureMorph>& texture_morphs);
+#endif
  CVectorMap<std::pair<long,long>,CEngineTextureDecal> TextureDecals;
  CVectorMap<long,CCompositeSurfaceInfo> CompositeSurfaces;
  std::set<CCharString> HiddenMaterialNames;
  CArray<unsigned char> HiddenMaterials;
 };
 #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMORPHINFO_DECALS_PASS26
-FABLE_STATIC_ASSERT(sizeof(CEngineInternalPrimitiveMorphInfo)==0x38);
+FABLE_STATIC_ASSERT_AT(29, sizeof(CEngineInternalPrimitiveMorphInfo)==0x38);
 #endif
 #else
 // CEngineInternalPrimitiveMorphInfo (Ego_r.pdb / FableWin.pdb), moved out of agentC22's engine/CEngineInternalPrimitiveMorphedStaticMesh.h

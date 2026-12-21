@@ -1,0 +1,15 @@
+orphan check: 11 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15205 live self addresses added)
+orphan check: 11 symbols lose their last address
+orphan check: 29453 landed candidate objects
+orphan check: symbol cache 29453 hits, 0 compiled ($S/orphan_cache)
+  ??$DestroySurfacePairs@U__false_type@@@@YIXPAUCSurfacePair@@0ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$SortSurfacePairs@UCKeyPairCompareLess@@@@YIXPAUCSurfacePair@@0UCKeyPairCompareLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_M_insert_overflow@U__false_type@@@CCompositeSurfaceMap@@QAEXPAUCSurfacePair@@ABU1@ABU__false_type@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CSurfaceList@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddSurface@CEngineSurfaceCompositionManager_Methods@@QAEXAAVCCompositeSurfaceInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitialiseCompositeSurface@CResourceBank@@QAEXPAVCCompositeSurfaceInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitialiseCompositeSurfaces@CEngineInternalPrimitiveMorphInfo@@QAEXABUCDescVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LowerBound@?$CVectorMap@JUCSkeletalMorph@@V?$CKeyPairCompareLess@JUCSkeletalMorph@@@@@@QBEPAU?$pair@JUCSkeletalMorph@@@@ABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LowerBound@CCompositeSurfaceMap@@QAEPAUCSurfacePair@@ABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_pResourceBank_01436eac@@3PAVCResourceBank@@A: 0 landed objects define or reference it, 0 not cleared
+  ?reserve@CCompositeSurfaceMap@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,8 @@
+??0?$_List_iterator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??D?$CCountedPointer@VCCompositeSurfaceCache@@@@QBEAAVCCompositeSurfaceCache@@XZ
+?IsNull@?$CCountedPointer@VCCompositeSurfaceCache@@@@QBE_NXZ
+?_M_create_node@?$list@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@IAEPAU?$_List_node@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@2@ABV?$CCountedPointer@VCCompositeSurfaceCache@@@@@Z
+?allocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAEPAU?$_List_node@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@2@IPBX@Z
+?end@?$list@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@2@XZ
+?insert@?$list@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@2@U32@ABV?$CCountedPointer@VCCompositeSurfaceCache@@@@@Z
+?push_back@?$list@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCCompositeSurfaceCache@@@@@Z

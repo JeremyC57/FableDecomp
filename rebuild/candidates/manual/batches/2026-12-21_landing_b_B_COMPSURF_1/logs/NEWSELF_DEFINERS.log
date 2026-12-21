@@ -1,0 +1,7 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 19602 landed candidate objects
+orphan check: symbol cache 19602 hits, 0 compiled ($S/orphan_cache)
+  ??0CCompositeSurfaceInfo@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?AddSurface@CEngineSurfaceCompositionManager@@QAEXAAVCCompositeSurfaceInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitialiseCompositeSurfaces@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LowerBound@?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@QAEPAU?$pair@JVCCompositeSurfaceInfo@@@std@@ABJ@Z: 1 landed objects define or reference it, 1 not cleared

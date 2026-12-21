@@ -20,6 +20,11 @@ public:
     virtual ~CCompositeSurfaceCache();                                   // 0x00B2B910
     CEngineTextureMorph& GetCurrentMorph() { return CurrentMorph; }
     const CEngineTextureMorph& GetCurrentMorph() const { return CurrentMorph; }
+#ifdef FABLE_RETAIL_CCOMPOSITESURFACECACHE_SETCURRENTMORPH
+    // B3 opt-in (row 0x00BECBA0 InitialiseCompositeSurfaces): FableWin.pdb ?SetCurrentMorph@CCompositeSurfaceCache@@QAEXABVCEngineTextureMorph@@@Z
+    // (0x02D8C5F0: `lea ecx,[this+20h] ; push morph ; call CEngineTextureMorph::operator=`), inline in retail (0x00BECC5B..0x00BECC73).
+    void SetCurrentMorph(const CEngineTextureMorph& morph) { CurrentMorph = morph; }
+#endif
 private:
     CEngineSurfaceCompositionManager* Owner;                 // +0x1C
     CEngineTextureMorph               CurrentMorph;          // +0x20
@@ -31,5 +36,5 @@ private:
     unsigned long                     LastUsedFrame;         // +0x5C
     double                            TimeStamp;             // +0x60
 };
-FABLE_STATIC_ASSERT(sizeof(CCompositeSurfaceCache) == 0x68);
+FABLE_STATIC_ASSERT_AT(34, sizeof(CCompositeSurfaceCache) == 0x68);
 #endif // FABLE_ENGINE_CCOMPOSITESURFACECACHE_H
