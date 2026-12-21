@@ -12,7 +12,10 @@ in-place respell may edit a local model the row already carries, never add one w
 `class C<Sub>BankStateBlock : public CBankStateBlock { };` on six HDR_AS_HEAD rows and passed). A new row (NEW_ROWS.tsv) listed in
 HDR_AS_HEAD.txt stops the run too: it has no HEAD state to keep.
 Notes (HDR_GATE.txt, no stop): a new local class that has no shared header, and members added to a local model of a class that has one
-(counted as declarations inside its braces). The header test of PLAN3 section 1 is the place for those."""
+(counted as declarations inside its braces). The header test of PLAN3 section 1 is the place for those.
+Owner cleanup exception (EXTRA_RULES 2026-12-21, FZ2 template-instance generator rows): a gained `SHARED_HEADER_AVAILABLE <class>` on a row
+source is allowed only when that exact (address, class) pair is a line of the kit's LOCAL_MODEL_CLEANUP.tsv (address, class, header); it is
+printed and written to HDR_GATE.txt as "owner cleanup exception", never silently. Every other gained warning still stops."""
 import csv, json, os, re, subprocess, sys
 
 R = os.getcwd()
@@ -70,6 +73,27 @@ def has_header(cls):
     roots = V.shared_header_roots()
     return any((r / ('%s/%s.h' % (d, cls))).exists() for r in roots for d in V.SHARED_HEADER_DIRS)
 
+def cleanup_pairs(*dirs):
+    """(address, class) pairs of LOCAL_MODEL_CLEANUP.tsv (columns address, class, header) in the first of dirs that has one"""
+    for d in dirs:
+        p = os.path.join(d, 'LOCAL_MODEL_CLEANUP.tsv')
+        if d and os.path.exists(p):
+            out = set()
+            for l in open(p, encoding='utf-8').read().splitlines()[1:]:
+                q = l.split('\t')
+                if len(q) >= 3 and re.fullmatch(r'(0x)?[0-9a-fA-F]{8}', q[0].strip()): out.add((q[0].strip().lower().replace('0x', ''), q[1].strip()))
+            return out
+    return set()
+
+def cleanup_exception(w, addr, pairs):
+    """True when gained warning w is the owner cleanup exception for row addr: SHARED_HEADER_AVAILABLE of a class listed for addr"""
+    m = re.match(r'SHARED_HEADER_AVAILABLE (\S+) ', w)
+    return bool(m and addr and (addr.lower(), m.group(1)) in pairs)
+
+def path_addr(p):
+    m = re.search(r'_([0-9a-f]{8})(_test)?\.cpp$', p)
+    return m.group(1) if m else ''
+
 def head_text(p):
     r = subprocess.run(['git', 'show', 'HEAD:' + p], capture_output=True)
     return r.stdout.decode('utf-8', 'replace') if r.returncode == 0 else None
@@ -104,7 +128,7 @@ def main():
         if bad:
             print('HDR_GATE STOP: new rows listed in HDR_AS_HEAD.txt (a new row has no HEAD header state to keep):', *bad); sys.exit(1)
         return
-    snap = json.load(open(out)); stops = []; notes = []
+    snap = json.load(open(out)); stops = []; notes = []; pairs = cleanup_pairs(kit)
     for p, kind in kit_files(kit):
         new = open(p, encoding='utf-8', errors='replace').read()
         h = snap.get(p)
@@ -112,6 +136,8 @@ def main():
         nw = warnings(new, p, module_of(p, cat)); nc = local_classes(new)
         for w in sorted(nw - hw):
             # the verifier's policy covers the row source; a test may model a fixture locally, so a test's gained warning is a note
+            if p.startswith('rebuild/src/compiled/') and cleanup_exception(w, path_addr(p), pairs):
+                notes.append('%s: gains %s: owner cleanup exception (LOCAL_MODEL_CLEANUP.tsv)' % (p, w)); print('owner cleanup exception: %s: %s' % (p, w)); continue
             (stops if p.startswith('rebuild/src/compiled/') else notes).append('%s: gains %s' % (p, w))
         for c, n in sorted(nc.items()):
             if c not in hc and not has_header(c): notes.append('%s: new local class %s (no shared header)' % (p, c))
