@@ -1,0 +1,8 @@
+addr       parity           behav  name
+009b3c00   RELOCATION_MATCH PASS   CSubDefInfo>>
+009b6ad0   WARN RELOC_NAME: ??$__make_heap@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@U12@H@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@0PAH@Z -> 009b3c00 labelled 'std::__make_heap<std::pair<unsigned long, CDefClassBase::CSubDefInfo> *, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo>, int, std::pair<unsigned long, CDefClassBase::CSubDefInfo>>'
+009b6ad0   RELOCATION_MATCH PASS   CSubDefInfo>>
+
+WINS: 2
+  009b3c00 RELOCATION_MATCH std::??$__make_heap@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@U12@H@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@0PAH@Z
+  009b6ad0 RELOCATION_MATCH std::??$__partial_sort@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@000V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z

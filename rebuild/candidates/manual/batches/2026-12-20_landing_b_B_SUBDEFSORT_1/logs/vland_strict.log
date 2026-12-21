@@ -1,0 +1,5 @@
+addr       parity           behav  name
+009b7dd0   RELOCATION_MATCH PASS   __introsort_loop
+
+WINS: 1
+  009b7dd0 RELOCATION_MATCH std::??$__introsort_loop@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@HV?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@00HV?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z

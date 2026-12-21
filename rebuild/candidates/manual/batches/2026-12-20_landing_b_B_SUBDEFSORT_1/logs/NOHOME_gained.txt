@@ -1,0 +1,6 @@
+009b6ad0	??$__pop_heap@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@H@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@00U10@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@PAH@Z	listed: unbooked, unreached
+009b6ad0	??$make_heap@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YAXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z	listed: unbooked, unreached
+009b7dd0	??$__median@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIABU?$pair@KVCSubDefInfo@CDefClassBase@@@0@ABU10@00V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z	listed: unbooked, unreached
+009b7dd0	??$partial_sort@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@00V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z	listed: unbooked, unreached
+009b7dd0	??0?$pair@KVCSubDefInfo@CDefClassBase@@@std@@QAE@ABU01@@Z	listed: unbooked, unreached
+009b7dd0	??R?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@QBE_NABU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@0@Z	listed: unbooked, unreached

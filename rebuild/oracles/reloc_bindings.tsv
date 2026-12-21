@@ -7210,9 +7210,6 @@ _s_BlockCornerOffsets	01385818	0063aee0
 ??$__introsort_loop@U?$pair@IU?$pair@II@FableSort_0086da30@@@FableSort_0086da30@@UCKeyPairCompareLess@2@@FableSort_0086da30@@YIXPAU?$pair@IU?$pair@II@FableSort_0086da30@@@0@00HUCKeyPairCompareLess@0@@Z	0086da30	0086da30
 ?__partial_sort@FableSort_0086da30@@YIXPAU?$pair@IU?$pair@II@FableSort_0086da30@@@1@000UCKeyPairCompareLess@1@@Z	0086d0c0	0086da30
 ?__unguarded_partition@FableSort_0086da30@@YIPAU?$pair@IU?$pair@II@FableSort_0086da30@@@1@PAU21@0U21@UCKeyPairCompareLess@1@@Z	0086b320	0086da30
-??$__introsort_loop@U?$pair@IU?$pair@II@FableSort_009b7dd0@@@FableSort_009b7dd0@@UCKeyPairCompareLess@2@@FableSort_009b7dd0@@YIXPAU?$pair@IU?$pair@II@FableSort_009b7dd0@@@0@00HUCKeyPairCompareLess@0@@Z	009b7dd0	009b7dd0
-?__partial_sort@FableSort_009b7dd0@@YIXPAU?$pair@IU?$pair@II@FableSort_009b7dd0@@@1@000UCKeyPairCompareLess@1@@Z	009b6ad0	009b7dd0
-?__unguarded_partition@FableSort_009b7dd0@@YIPAU?$pair@IU?$pair@II@FableSort_009b7dd0@@@1@PAU21@0U21@UCKeyPairCompareLess@1@@Z	009b3800	009b7dd0
 ??$uninitialized_copy@U__false_type@QuickDraw@@@QuickDraw@@YIPAUCQuickDrawTriInfo@0@PAU10@00ABU__false_type@0@@Z	009e11a0	009e1750
 ??0CQuickDrawTriInfo@QuickDraw@@QAE@ABU01@@Z	009de890	009e1750
 ?_M_clear@?$vector@UCQuickDrawTriInfo@QuickDraw@@@std@QuickDraw@@QAEXXZ	009e1650	009e1750
@@ -15924,8 +15921,6 @@ __setdefaultprecision	0040135c	00401067
 ??$__sort_heap@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@std@@YIXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@0V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@Z	0081c7d0	0081d580
 ??$__make_heap@PAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@HU12@@std@@YIXPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@0@0V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@PAH0@Z	0086b550	0086d0c0
 ??$__sort_heap@PAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@std@@YIXPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@0@0V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@Z	0086c890	0086d0c0
-??$__make_heap@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@HU12@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@PAH0@Z	009b3c00	009b6ad0
-??$__sort_heap@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z	009b5af0	009b6ad0
 ??$__copy@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@PAU12@H@std@@YIPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	00819390	0081d920
 ?_M_fill_insert@?$vector@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@V?$allocator@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@@2@@std@@QAEXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@2@IABU32@@Z	0081cbb0	0081d920
 ??$__copy@PAVCTextureMorphEntry@@PAV1@H@std@@YIPAVCTextureMorphEntry@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	008194c0	0081daa0
@@ -46334,3 +46329,8 @@ __real@40c90fdb	0128f608	00b4ac10
 ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@@std@@QAEXXZ	00a2deb0	00a2deb0
 ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@@std@@QAE@XZ	00a2e1b0	00a2e1b0
 ??1?$map@VCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@4@@std@@QAE@XZ	00a2e240	00a2e240
+??$__make_heap@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@U12@H@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@0PAH@Z	009b3c00	009b3c00
+??$sort_heap@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z	009b5af0	009b6ad0
+??$__introsort_loop@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@HV?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@00HV?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z	009b7dd0	009b7dd0
+??$__unguarded_partition@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@PAU10@0U10@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z	009b3800	009b7dd0
+??$__partial_sort@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@000V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z	009b6ad0	009b7dd0

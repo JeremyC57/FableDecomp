@@ -1,0 +1,5 @@
+# leaf ??$__make_heap@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@HU12@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@PAH0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$pair@KVCSubDefInfo@CDefClassBase@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??R?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@QBE_NABU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@0@Z
+EQ	EQ	009b1ca0	a2,b	pickany	106	106	n	y	??$__push_heap@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@HU12@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@HHU10@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z
+EQ	EQ	009b2f30	a,b	pickany	149	149	y	y	??$__adjust_heap@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@HU12@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@HHU10@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z
