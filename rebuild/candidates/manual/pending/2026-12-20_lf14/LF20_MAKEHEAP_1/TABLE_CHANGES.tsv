@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?del_helper@@YGXPAXHH@Z	005f8db7	005f93c1	respell_batch LF20_MAKEHEAP_1: every binder of this spelling is respelt (005f93c1)
+delete	?del_helper_005f8e12@@YGXPAXHH@Z	005f8e12	005f93e6	respell_batch LF20_MAKEHEAP_1: every binder of this spelling is respelt (005f93e6)
+add	??$__make_heap@PAU?$pair@JW4EHeroAbility@@@std@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@U12@H@std@@YIXPAU?$pair@JW4EHeroAbility@@@0@0V?$CKeyPairCompareLess@JW4EHeroAbility@@@@0PAH@Z	005f8db7	005f93c1	respell_batch LF20_MAKEHEAP_1: the PDB spelling, bound by 005f93c1
+add	??$__make_heap@PAU?$pair@JJ@std@@V?$CKeyPairCompareLess@JJ@@U12@H@std@@YIXPAU?$pair@JJ@0@0V?$CKeyPairCompareLess@JJ@@0PAH@Z	005f8e12	005f93e6	respell_batch LF20_MAKEHEAP_1: the PDB spelling, bound by 005f93e6
