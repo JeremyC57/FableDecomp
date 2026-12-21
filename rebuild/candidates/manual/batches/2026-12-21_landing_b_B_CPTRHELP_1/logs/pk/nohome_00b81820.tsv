@@ -1,0 +1,14 @@
+??0?$_List_iterator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@U?$_Nonconst_traits@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??C?$CCountedPointer@VCEngineSimulationBase@@@@QBEPAVCEngineSimulationBase@@XZ
+??D?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QBEAAVCEnginePrimitiveSimulationInfo@@XZ
+??D?$_List_iterator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@U?$_Nonconst_traits@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QBEAAV?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@XZ
+??E?$_List_iterator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@U?$_Nonconst_traits@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QAEAAU01@XZ
+?GetClothMemoryPool@CMeshDataBank@@QAEPAVCMovableResourceMemoryPool@@XZ
+?GetMeshBank@CEngineResourceManager@@QAEPAVCMeshDataBank@@W4EMeshBankNo@@@Z
+?GetNonInterpolatedWorldTime@CEngine@@QBENXZ
+?IsNull@?$CCountedPointer@VCEngineSimulationBase@@@@QBE_NXZ
+?PeekNonHomogenousViewToViewScaleX@CEngineCamera@@QBEMXZ
+?begin@?$list@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@V?$allocator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@U?$_Nonconst_traits@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@2@XZ
+?begin@?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCEngineSimulationBase@@@@XZ
+?end@?$list@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@V?$allocator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@U?$_Nonconst_traits@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@2@XZ
+?end@?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCEngineSimulationBase@@@@XZ

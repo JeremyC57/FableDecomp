@@ -1,0 +1,16 @@
+??$_Destroy@PAV?$CCountedPointer@VCEngineSimulationBase@@@@@std@@YAXPAV?$CCountedPointer@VCEngineSimulationBase@@@@0@Z
+??$_Destroy@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@YAXPAV?$CCountedPointer@VCEngineSimulationBase@@@@@Z
+??$__copy_ptrs@PAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@@std@@YAPAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@00ABU__false_type@0@@Z
+??$__destroy@PAV?$CCountedPointer@VCEngineSimulationBase@@@@V1@@std@@YAXPAV?$CCountedPointer@VCEngineSimulationBase@@@@00@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??1?$CCountedPointer@VCEngineSimulationBase@@@@QAE@XZ
+??4?$CCountedPointer@VCEngineSimulationBase@@@@QAEAAV0@ABV0@@Z
+??_G?$CCountedPointer@VCEngineSimulationBase@@@@QAEPAXI@Z
+?ReleaseData@?$CCountedPointer@VCEngineSimulationBase@@@@QAEXXZ
+?begin@?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCEngineSimulationBase@@@@XZ
+?clear@?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@QAEXXZ
+?end@?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCEngineSimulationBase@@@@XZ
+?erase@?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV3@0@Z

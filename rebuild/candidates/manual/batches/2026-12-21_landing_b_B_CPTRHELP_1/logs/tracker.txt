@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	00a96430	split_unknown	->	agree_descriptive	1	??$__copy@PAV?$CCountedPointer@VC3DClothPrimitive@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VC3DClothPrimitive@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	00ab1070	split_unknown	->	agree_descriptive	1	??$__uninitialized_fill_n@PAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@IV1@@std@@YIPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@IABV1@ABU__false_type@0@@Z
+MOVE	00b82860	split_unknown	->	agree_descriptive	1	??$__uninitialized_fill_n@PAV?$CCountedPointer@VCEngineSimulationBase@@@@IV1@@std@@YIPAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@IABV1@ABU__false_type@0@@Z
+MOVE	00b82ec0	split_unknown	->	agree_descriptive	1	??$__copy@PAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	00b83580	split_unknown	->	agree_descriptive	1	??$__destroy_aux@PAV?$CCountedPointer@VCEngineSimulationBase@@@@@std@@YIXPAV?$CCountedPointer@VCEngineSimulationBase@@@@0ABU__false_type@0@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,8 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: 27842 landed candidate objects
+orphan check: symbol cache 27834 hits, 8 compiled ($S/orphan_cache)
+  ??$__copy@PAV?$CCountedPointer@VC3DClothPrimitive@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VC3DClothPrimitive@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$__copy@PAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__destroy_aux@PAV?$CCountedPointer@VCEngineSimulationBase@@@@@std@@YIXPAV?$CCountedPointer@VCEngineSimulationBase@@@@0ABU__false_type@0@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??$__uninitialized_fill_n@PAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@IV1@@std@@YIPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@IABV1@ABU__false_type@0@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$__uninitialized_fill_n@PAV?$CCountedPointer@VCEngineSimulationBase@@@@IV1@@std@@YIPAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@IABV1@ABU__false_type@0@@Z: 2 landed objects define or reference it, 2 not cleared

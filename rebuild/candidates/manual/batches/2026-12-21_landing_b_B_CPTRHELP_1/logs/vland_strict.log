@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00ab1070   MATCH            PASS   __uninitialized_fill_n
+00b81820   RELOCATION_MATCH PASS   FrameStart
+00b82860   MATCH            PASS   __uninitialized_fill_n
+
+WINS: 3
+  00ab1070 MATCH _global::??$__uninitialized_fill_n@PAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@IV1@@std@@YIPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@IABV1@ABU__false_type@0@@Z
+  00b81820 RELOCATION_MATCH CEngineSimulationManager::?FrameStart@CEngineSimulationManager@@UAEXABVCEngineComponentParams@@@Z
+  00b82860 MATCH _global::??$__uninitialized_fill_n@PAV?$CCountedPointer@VCEngineSimulationBase@@@@IV1@@std@@YIPAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@IABV1@ABU__false_type@0@@Z

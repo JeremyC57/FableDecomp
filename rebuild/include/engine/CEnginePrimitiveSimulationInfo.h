@@ -12,6 +12,7 @@
 class CEnginePrimitiveSimulationInfo : public CIVCountedPointeeBase {
 public:
     void RunSimulation();                                                // 0x00B80B40
+    void Clear();                                                        // 0x00B81E20
     CArray<CCountedPointer<CEngineSimulationBase> > Simulations;         // +0x08
 };
 #endif

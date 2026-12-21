@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00a96430   RELOCATION_MATCH PASS   __copy
+00b81e20   RELOCATION_MATCH PASS   Clear
+00b82ec0   RELOCATION_MATCH PASS   __copy
+00b83580   RELOCATION_MATCH PASS   __destroy_aux
+
+WINS: 4
+  00a96430 RELOCATION_MATCH _global::??$__copy@PAV?$CCountedPointer@VC3DClothPrimitive@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VC3DClothPrimitive@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00b81e20 RELOCATION_MATCH CEnginePrimitiveSimulationInfo::?Clear@CEnginePrimitiveSimulationInfo@@QAEXXZ
+  00b82ec0 RELOCATION_MATCH _global::??$__copy@PAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00b83580 RELOCATION_MATCH _global::??$__destroy_aux@PAV?$CCountedPointer@VCEngineSimulationBase@@@@@std@@YIXPAV?$CCountedPointer@VCEngineSimulationBase@@@@0ABU__false_type@0@@Z

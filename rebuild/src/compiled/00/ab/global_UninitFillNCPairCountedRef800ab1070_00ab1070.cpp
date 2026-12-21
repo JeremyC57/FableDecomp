@@ -1,30 +1,12 @@
-// _Uninit_fill_n<CPairCountedRef8*> -- placement-copy `count` 8-byte {key, counted ref} pairs (count bump inlined)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AB1070, oracle length 46 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  test edx,edx ; mov eax,ecx ; jbe E ; push esi ; mov esi,edx ; mov edx,[esp+8] ; L: test eax,eax ; je N ; mov ecx,[edx] ; mov [eax],ecx ; mov ecx,[edx+4] ; test ecx,ecx ; mov [eax+4],ecx ; je N ; inc dword ptr [ecx] ; N: add eax,8 ; dec esi ; jne L ; pop esi ; E: ret 8
-// Dinkumware `_Uninit_fill_n` (__fastcall: dest in ecx, count in edx, the value and the
-// allocator on the stack): every slot is copy-constructed in place with placement new (null test
-// on the slot) from the value, whose second member is an intrusive counted reference (copying
-// it bumps the count block's first dword); the advanced destination is returned. The element
-// type is named by its shape. One of
-// 20 bodies.
-#include <new>
+// std::__uninitialized_fill_n<CCountedPointer<C3DAnimFileSequenceChunk>*, unsigned int, CCountedPointer<C3DAnimFileSequenceChunk> > -- STLport 4.6 placement-copy x into n raw slots (count bump inlined).
+// Leaf: ??$__uninitialized_fill_n@PAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@IV1@@std@@YIPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@IABV1@ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AB1070, 46 bytes, __fastcall (first ecx, n edx), ret 8. MATCH; __fastcall through the header's existing FABLE_RETAIL_GROUP_REMAP_PASS29 opt-in (no per-row flag). Self respell onto the shared headers (pick-any COMDAT, one explicit instantiation).
+// Identity: spelt as its caller vector<CCountedPointer<C3DAnimFileSequenceChunk> >::_M_insert_overflow 0x00AB33E0 binds it (reloc_bindings);
+//   4 / 4 shared COMDATs comdat_cmp IDENTICAL to the 0x00AB33E0 object.
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_GROUP_REMAP_PASS29
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+class C3DAnimFileSequenceChunk;
 
-struct SCountBlock { long m_references; };
-
-struct CPairCountedRef8 {
-    unsigned long m_key;
-    SCountBlock* m_pCount;
-    CPairCountedRef8(const CPairCountedRef8& other) : m_key(other.m_key), m_pCount(other.m_pCount) { if (m_pCount) ++m_pCount->m_references; }
-};
-
-struct CRetailAllocator { };
-
-CPairCountedRef8* __fastcall UninitFillN_CPairCountedRef8_00ab1070(CPairCountedRef8* dest, unsigned long count, const CPairCountedRef8& value, CRetailAllocator allocator)
-{
-    for (; 0 < count; --count, ++dest)
-        new (dest) CPairCountedRef8(value);
-    return dest;                           // the advanced pointer is returned (retail keeps dest in eax from the start)
-}
+template CCountedPointer<C3DAnimFileSequenceChunk> * FABLE_FASTCALL std::__uninitialized_fill_n<CCountedPointer<C3DAnimFileSequenceChunk> *, unsigned int, CCountedPointer<C3DAnimFileSequenceChunk> >(CCountedPointer<C3DAnimFileSequenceChunk> *, unsigned int, CCountedPointer<C3DAnimFileSequenceChunk> const &, std::__false_type const &);

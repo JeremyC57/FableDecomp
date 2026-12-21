@@ -4129,8 +4129,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ?GetWindVectorNoise@CEngineSimulationManager@@QBE?AVC3DVector@@ABV2@@Z	00b80b70	00b80fe0
 ?CalculateRunState@CEngineSimulationBase@@QAEJABVC3DVector@@M@Z	00b80940	00b81230
 ??_7CEngineSimulationManager@@6BCEngineComponent@@@	012a394c	00b81cf0
-?DestroyRange_00b83580@@YIXPAUCSimulationPointer@@0ABUSAllocatorTag@@@Z	00b83580	00b81e20
-?Move_00b82ec0@@YIPAUCSimulationPointer@@PAU1@00ABUSMoveTag@@_N@Z	00b82ec0	00b81e20
 ??_7CEngineClothSimulationMeshBase@@6B@	012a3924	00b81e60
 ?ClearParticleSims@CEngineClothSimulationMeshBase@@QAEXXZ	00b81d60	00b81e60
 ?_Destroy_range@@YIXPAUCParticleSimulationPointer@@0ABUSScalarTag@@@Z	00b833f0	00b81e60

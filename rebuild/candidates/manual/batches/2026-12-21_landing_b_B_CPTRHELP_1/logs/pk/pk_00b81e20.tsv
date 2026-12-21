@@ -1,0 +1,20 @@
+# leaf ?Clear@CEnginePrimitiveSimulationInfo@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCEngineSimulationBase@@@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCEngineSimulationBase@@@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCEngineSimulationBase@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCEngineSimulationBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+EQ	EQ	00b82720	c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@VCEngineSimulationBase@@@@QAEXPAVCEngineSimulationBase@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??_G?$CCountedPointer@VCEngineSimulationBase@@@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VCEngineSimulationBase@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??$_Destroy@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@YAXPAV?$CCountedPointer@VCEngineSimulationBase@@@@@Z
+EQ	EQ	00b82ec0	a,b,c	pickany	115	115	y	y	??$__copy@PAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+EQ	EQ	00b83580	a,b,c	pickany	76	76	y	y	??$__destroy_aux@PAV?$CCountedPointer@VCEngineSimulationBase@@@@@std@@YIXPAV?$CCountedPointer@VCEngineSimulationBase@@@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@PAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@@std@@YAPAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAV?$CCountedPointer@VCEngineSimulationBase@@@@V1@@std@@YAXPAV?$CCountedPointer@VCEngineSimulationBase@@@@00@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAV?$CCountedPointer@VCEngineSimulationBase@@@@@std@@YAXPAV?$CCountedPointer@VCEngineSimulationBase@@@@0@Z
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	?erase@?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV3@0@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?clear@?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@QAEXXZ
