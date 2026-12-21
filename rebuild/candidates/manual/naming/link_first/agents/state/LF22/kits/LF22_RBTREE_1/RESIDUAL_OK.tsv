@@ -1,0 +1,4 @@
+symbol	reason
+?OnKill@T@@QAEXXZ	respell_batch: the text census greps `T::OnKill`, which also matches 5 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004E4108
+?OnKill@@YIXPAUAutoTinyOwnedList@@@Z	respell_batch: the text census greps `?::?`, which also matches 6 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x005BAC05
+?OnReadFinished_4@@YIXPAUCActiveFile@@@Z	respell_batch: the text census greps `?::?`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x005BB090

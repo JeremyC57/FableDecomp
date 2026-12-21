@@ -1,0 +1,4 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00b93df0	PB1	respell	X_self	self_other	?ResetRenderLists@CEngineScene@@QAEXXZ	00b93df0	
+00bdc000	PB1	respell	X_self	self_other	?ReleaseFileBlockLoad@CEngineLandscapeMap@@QAEXXZ	00bdc000	
+00c34320	PB1	respell	X_self	self_other	??0COcclusion_00c21ba0@@QAE@XZ	00c34320	

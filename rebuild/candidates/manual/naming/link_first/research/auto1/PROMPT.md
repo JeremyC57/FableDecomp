@@ -38,12 +38,21 @@ Groups (rebuild/candidates/manual/naming/link_first/README.md; each address take
 | 2 | 1,453 |
 | 3 | 71 |
 
-Refresh 40 is running; use it when it says FINAL_OK. About 1,100 more are queued or building:
-- generated names: GEN_B04, V01, V02, SO_P1, SO_2, B05, G01 (deleting destructors);
-- template-instance kits: LF22 TINST_A1 / B1 / X1;
-- PB1's last kits.
+Refresh 40 was stopped at the pause; run a fresh census first.
 
-Treat these as done, but check their final effect against the next census.
+**Shipped and queued to land (about 594 rows; treat as done, but check them at the next census):** LF22_TINST_A1, LF22_LIST_1, GEN_SO_P1 and GEN_SO_2 (link-only), GEN_B04, GEN_V01, GEN_V02, LF21_VECOVF_1, PB1_TINST_2 (`agents/coordinator/landq/landq.paused.txt`).
+
+**Paused and in your scope** (built or planned, not shipped; states in `agents/state/{GEN4,LF22,PB1}`):
+- GEN_B05 (24) and GEN_G01 (332 deleting destructors);
+- LF22_TINST_B1 (103), X1 (27), R4B1 (5), RBDEBT_1 (11), RBTREE_1 (4), PUSHHEAP_1 (3);
+- PB1_TOKRESP_2 (3), MAPRESP_1 (2), HDRHOME_2 / _3 (11 / 7), TINST_1 (19).
+
+**Measurements made just before the pause:**
+- Self-only generated renames: the pool was 123 candidates, not FZ2's estimated 403.
+- split_fixable token respell: 49 candidates of 578, about 20 expected to pass.
+- Deleting destructors: no RTTI class reaches any of the 450; 332 take dtor-shape names (ruling 443fa539d0), 118 go to agents.
+- PID pool at census 39: 722 rows. LF22's first generator pass: 166 of 348 free rows pass (48 %, not FZ2's 83 %); 128 of 144 source failures are C2945 (a member of a non-template class cannot be emitted by an explicit instantiation line).
+- SID/SDF declaration route: 123 split_fixable rows; the pass rate has not been measured. 56 rows were never covered by FZ2's probe.
 
 **Tracker statuses** (`$S/census/out/trk/real/NAMES.tsv`, column `status`):
 - Done: `agree_pdb`, `agree_std`, `agree_descriptive`, `generated_linkonly`.
@@ -57,7 +66,7 @@ split target and every binder, then classified what each binder object does with
 
 | bucket | what the binders do | rows (refresh 37) | route today |
 |---|---|---:|---|
-| PID | every emitted copy is pick-any and identical to retail at the target | 727 (722 still open at r39) | template-instance generator (tinst.py, LF22), 83 % byte-pass |
+| PID | every emitted copy is pick-any and identical to retail at the target | 727 (722 still open at r39) | template-instance generator (tinst.py, LF22): 83 % on FZ2's 509, 48 % on LF22's first pass over the 722 |
 | U | reference only, no copy | 716 | rename one side; token respell passes 40 % of the 78 same-shape rows; brebind 2 % |
 | PDF | a pick-any copy that differs (another size in 672 of 694) | 400 | agents (port, R4b) |
 | SDF | a strong copy that differs | 302 | declaration edit (pl_decl, rules 1 and 4), then a U row |
