@@ -2,8 +2,8 @@
 
 The owner paused all work so the coordinator could reset its chat:
 - GEN4, LF22 and PB1 are stopped, and their states and tools are committed.
-- The landing runner finishes the kit it is on (LF22_TINST_A1), then exits.
-- Nine shipped kits are parked in the queue, ready to restart.
+- The landing runner finished LF22_TINST_A1 (landed 166605ff08) and exited.
+- Eight shipped kits are parked in the queue, ready to restart.
 
 **Owner goal (unchanged):** finish the naming that blocks linking as fast and efficiently as possible, using automated work.
 - A name proven from retail or a PDB is used.
@@ -45,15 +45,14 @@ Landed today after the summary point (selection):
 - PB1_TOKRESP_1 7dc9d7723f
 - PB1_HDRHOME_1 5dbcc47216
 
-LF22_TINST_A1 was landing at the pause; check `$S/landq.log`. It started 12:08:59; at 15:56 it was still in gate step 6b
-(about 13k outside objects compiled into `$S/land_lf_LF22_TINST_A1/sd`, at roughly 100 a minute), slowed by the partial census cache above.
-`$S/landq.end` is set, so the runner exits after this kit. All of B's queued kits have landed.
+LF22_TINST_A1 landed 166605ff08 at 16:34 (48 rows, 52 tracker moves, all gates passed; gate step 6b took 14,898 s
+because the census cache was partial, see above). The runner then exited (`queue drained, end`). Its 48 claim lines
+were removed from `p7_inflight/LF1.txt` (451 lines left) and from the snapshot under `agents/coordinator/inflight/`. All of B's queued kits have landed.
 
 Shipped and queued but not landed, in queue order:
 
 | kit | dir, tag | ship commit | rows |
 |---|---|---|---:|
-| LF22_TINST_A1 | 2026-12-20_lf14, lf | a420d3eea3 | 48 |
 | LF22_LIST_1 | 2026-12-20_lf14, lf | f9c9e27dc2 | 7 |
 | GEN_SO_P1 | 2026-12-21_gen, gen | df873d4ad6 | 53 (link-only) |
 | GEN_B04 | 2026-12-21_gen, gen | cec6a23ffc | 180 |
