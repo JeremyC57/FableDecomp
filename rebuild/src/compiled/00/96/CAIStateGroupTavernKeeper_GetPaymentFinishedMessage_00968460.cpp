@@ -22,6 +22,7 @@
 #define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
 #define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
 #define FABLE_RETAIL_CAISTATEGROUPBASE_WAITMESSAGE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_WAITMESSAGE_BODY
 #define FABLE_RETAIL_CAISTATEGROUP_TAVERNKEEPER
 #define FABLE_RETAIL_CAIBRAIN_GETCREATURE
 #define FABLE_RETAIL_CAIBRAIN_SUSPENDABLE_BASE
@@ -33,8 +34,11 @@
 #define FABLE_RETAIL_CMESSAGEEVENT
 #define FABLE_RETAIL_CMESSAGEEVENTFILTERS
 #define FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT
+#define FABLE_RETAIL_MINION_GOSSIP_PREDICATES_PASS29            // filters IsOfType / IsOriginatedByThing: operator() declared only (0x006AF1C0 / 0x006AF200)
+#define FABLE_RETAIL_MINION_SINGLE_TARGET_PREDICATE_PASS29     // filter IsTargettedAtThing: operator() declared only (0x006AF1E0)
 #define FABLE_RETAIL_CMESSAGEEVENTMANAGER_REMOVE
-#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT
+#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
+#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_OUTOFLINE
 #define FABLE_RETAIL_FILTER_BIND3_FUNCTION
 #define FABLE_RETAIL_IS_THING_ALIVE
 #include "engine/EAIAction.h"
@@ -48,24 +52,10 @@ class CMessageEvent;
 #include "engine/CMessageEventManager.h"
 #include "engine/CFilter_Bind3.h"
 #include "engine/ThingAlive.h"
-// Original donor02bc5110 and native0091a670: the real out-of-line callback loop.
-template<class Filter>
-#ifdef _MSC_VER
-__declspec(noinline)
-#endif
-EAIActionReturn CAIStateGroupBase::AIAction_WaitForMessageCallback(EAIActionRepeat repeat,const Filter& filter,const CMessageEvent** ppevent)
-{
- if(IsStopping())return AI_ACTION_TERMINATE_PROCESS;
- EAIActionReturn result=AI_ACTION_IN_PROGRESS;
- do{
-  *ppevent=PeekWorld().GetMessageEventManager().FindMostRecentMessage(filter);
-  if(*ppevent){result=AI_ACTION_FINISHED;break;}
-  PBrain->SuspendSuspendableProcess();
-  if(IsStopping()){result=AI_ACTION_TERMINATE_PROCESS;break;}
-  result=AI_ACTION_IN_PROGRESS;
- }while(repeat==ACTION_REPEAT_UNTIL_FINISHED && result==AI_ACTION_IN_PROGRESS);
- return result;
-}
+// AIAction_WaitForMessageCallback<CFilter_Bind3<...> > (0x0091A670): the shared header body (WAITMESSAGE_BODY), one pick-any copy identical
+// to its row's. Its callee FindMostRecentMessage<same filter> (0x0091A5B0) is visible but out of line (FINDRECENT_OUTOFLINE, as the retail
+// header's template body under /Ob1) and calls the three filters out of line, as retail does: this TU's copies of both COMDATs are the
+// retail bytes, and the leaf keeps its registers (VC7.1 follows the same-TU callee bodies; with the callee declared only it swaps edi/ebx).
 bool CAIStateGroup_TavernKeeper::GetPaymentFinishedMessage()
 {
  const CMessageEvent* pevent=0;

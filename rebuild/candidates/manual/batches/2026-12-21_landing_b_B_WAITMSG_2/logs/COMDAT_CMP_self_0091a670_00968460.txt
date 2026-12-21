@@ -1,0 +1,10 @@
+selection	2	2	same
+size	120	120	same
+value	0	0	same
+bytes	adf146cedce80d49c802488e4aab45a0c010c8bb	adf146cedce80d49c802488e4aab45a0c010c8bb	same
+relocs	4	4	same
+  reloc	+4	type 20	?IsStopping@CAIStateGroupBase@@IBE_NXZ
+  reloc	+27	type 20	?PeekWorld@CAIStateGroupBase@@IBEABVCWorld@@XZ
+  reloc	+32	type 20	??$FindMostRecentMessage@V?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@VCMessageEventFilter_IsTargettedAtThing@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@VCMessageEventFilter_IsTargettedAtThing@@@@@Z
+  reloc	+47	type 20	?IsStopping@CAIStateGroupBase@@IBE_NXZ
+IDENTICAL

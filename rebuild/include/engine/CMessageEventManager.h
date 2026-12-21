@@ -84,6 +84,22 @@ const long CMessageEventManager::FindAllMessages(const TFilter& filter,
 }
 #endif
 
+#if defined(FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL) && defined(FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_OUTOFLINE) && !defined(FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT)
+// Opt-in (B3, binders 0x00968460 / 0x00968510 of row 0x0091A670): the FINDRECENT body defined after the class, not inline, so a TU sees
+// the member template's body (the retail header held it) but /O2 (/Ob1) does not inline it: its callers call the COMDAT out of line
+// (FindMostRecentMessage<CFilter_Bind3<IsOfType, IsOriginatedByThing, IsTargettedAtThing> > 0x0091A5B0) and the TU emits a pick-any copy.
+// The same walk as FINDRECENT. Needs the complete CMessageEvent (engine/CMessageEvent.h) at instantiation.
+template<class TFilter> const CMessageEvent* CMessageEventManager::FindMostRecentMessage(const TFilter& filter) const
+{
+ for (std::list<CMessageEvent>::const_iterator it = Messages.begin(); it != Messages.end(); ++it) {
+  const CMessageEvent* message = &*it;
+  if (filter(*message))
+   return message;
+ }
+ return 0;
+}
+#endif
+
 #ifdef FABLE_RETAIL_MINION_CONFIRMATION_PASS29
 // Fidelity: scaffolding, not retail. Physical list<CMessageEvent>::erase owner 004937cb uses size optimization.
 // The block ends with optimize("", on). Include before any row-head optimization pragma.

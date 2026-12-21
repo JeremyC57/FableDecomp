@@ -34,6 +34,10 @@ protected:
     bool Drink();
     bool PayAtBar();
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_GOTOPUB_PAYMENTREPLY
+    // Opt-in (B3, row 0x00947E20): Ego_r.pdb / FableWin.pdb ?GetPaymentRequestReplyMessage@CAIStateGroup_GoToPub@@IAE_NXZ (protected).
+    bool GetPaymentRequestReplyMessage();                                   // 0x00947E20
+#endif
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GOTOPUB_WALKTOSEATANDSIT
     // Opt-in (egod e12, row 0x00949580): Ego_r.pdb / FableWin.pdb ?WalktoSeatAndSit@CAIStateGroup_GoToPub@@IAE_N_N@Z (protected;
     // Ego_d parameter name). Declaration only.

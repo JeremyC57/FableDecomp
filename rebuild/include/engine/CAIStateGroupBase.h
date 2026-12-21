@@ -335,6 +335,37 @@ FABLE_STATIC_ASSERT_AT(255, offsetof(CAIStateGroupBase, PBrain) == 0x4);
 FABLE_STATIC_ASSERT_AT(256, offsetof(CAIStateGroupBase, Name) == 0xc);
 FABLE_STATIC_ASSERT_AT(257, offsetof(CAIStateGroupBase, Enabled) == 0x12);
 
+#if defined(FABLE_RETAIL_CAISTATEGROUPBASE_WAITMESSAGE) && defined(FABLE_RETAIL_CAISTATEGROUPBASE_WAITMESSAGE_BODY)
+// Opt-in (B3, row 0x0091A670 and its binders 0x00968460 / 0x00968510): the body of the member template
+// ??$AIAction_WaitForMessageCallback@<filter>@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABV<filter>@@PAPBVCMessageEvent@@@Z
+// (Ego_r.pdb + FableWin.pdb; one COMDAT per filter type, retail 0x0091A670 for CFilter_Bind3<IsOfType, IsOriginatedByThing,
+// IsTargettedAtThing>): stop at once when the group is stopping, else look for a matching message, suspend the brain's process and
+// look again while repeat is ACTION_REPEAT_UNTIL_FINISHED. Defined after the class, not inline: the row and every caller TU emit one
+// identical pick-any copy. MSVC resolves the body at instantiation, so the includer needs CWorld (GetMessageEventManager() const),
+// CAIBrain (SuspendSuspendableProcess) and CMessageEventManager (FindMostRecentMessage) complete before its first call.
+template<class Filter> EAIActionReturn CAIStateGroupBase::AIAction_WaitForMessageCallback(EAIActionRepeat repeat,const Filter& filter,const CMessageEvent** event)
+{
+    if (IsStopping())
+        return AI_ACTION_TERMINATE_PROCESS;
+    EAIActionReturn result;
+    do {
+        const CMessageEventManager& manager = PeekWorld().GetMessageEventManager();
+        *event = manager.FindMostRecentMessage(filter);
+        if (*event) {
+            result = AI_ACTION_FINISHED;
+            break;
+        }
+        PBrain->SuspendSuspendableProcess();
+        if (IsStopping()) {
+            result = AI_ACTION_TERMINATE_PROCESS;
+            break;
+        }
+        result = AI_ACTION_IN_PROGRESS;
+    } while (repeat == ACTION_REPEAT_UNTIL_FINISHED);
+    return result;
+}
+#endif
+
 #else // flattened Ego_r layout (the landed default)
 #include <stddef.h>
 #include "rebuild_abi.h"

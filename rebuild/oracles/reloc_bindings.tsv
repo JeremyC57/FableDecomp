@@ -22896,7 +22896,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?ReleaseControlOfPot@CAIStateGroup_SitForMeal@@AAEXXZ	00945530	00945620
 ?GetPCookingPot@CAIStateGroup_SitForMeal@@ABEPAVCThing@@XZ	00945a90	00945b90
 ??0CMessageEventFilter_IsOriginatedByThing@@QAE@ABVCThing@@@Z	006af2b0	00947e20
-?AIAction_WaitForMessage@CAIStateGroupBase@@QAEJJABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@VCMessageEventFilter_IsTargettedAtThing@@@@PAPAVCMessageEvent@@@Z	0091a670	00947e20
 ?GetPaymentRequestReplyMessage@CAIStateGroup_GoToPub@@IAE_NXZ	00947e20	0094a840
 ?StopCurrentSpeech@CTCTalk@@QAEXXZ	006e2e60	0095f660
 ??$GetSubDef@UCWhisperRetreatDef@@@CDefClassBase@@QAE_NAAV?$CDefPointer@UCWhisperRetreatDef@@@@@Z	00956590	0096a7a0
@@ -24710,7 +24709,6 @@ _s_SpreadShotAngle	013bae7c	007bbe34
 ?Init@CTCShotDefinitionBase@@QAEXU?$CDefPointerByValue@VCThingShotDef@@@@PAVCThing@@11MMMPAV?$CDefPointer@VCMeleeCombatAbilityDef@@@@@Z	007c0690	008c0900
 ?Initialise@CCombatAction_GenericStrikeResponseBase@@UAEXXZ	00865f40	008c4b80
 ?WhackGround@CCreatureAction_TrollWhackGroundBase@@AAEXXZ	008c61c0	008c6390
-?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABUCFilter_Bind3@@@Z	0091a5b0	0091a670
 ??0CCreatureAction_NymphTeleportIntoLimbo@@QAE@AAVCThingCreatureBase@@@Z	008ca800	0091c3d0
 ?CheckIfCanAttack@CTCNymph@@QAEXJ@Z	0080f210	0091c3d0
 ?GetFineAmountForCurrentCrimes@CTCVillage@@QAEJXZ	0065a41c	0093d580

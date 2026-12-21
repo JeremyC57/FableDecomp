@@ -79,10 +79,16 @@ private:
 };
 class CMessageEventFilter_IsOriginatedByThing:public std::unary_function<CMessageEvent,bool> {
 public:
+#ifdef FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINATED_CTOR_DECL
+ // Opt-in (B3, row 0x00947E20): the constructor declared only, for a TU that calls the strong home
+ // ??0CMessageEventFilter_IsOriginatedByThing@@QAE@ABVCThing@@@Z 0x006AF2B0 without emitting a pick-any copy of it.
+ CMessageEventFilter_IsOriginatedByThing(const CThing& thing);                                       // 0x006AF2B0
+#else
 #ifdef _MSC_VER
  __declspec(noinline)
 #endif
  CMessageEventFilter_IsOriginatedByThing(const CThing& thing):UID(thing.GetUniqueID()){}
+#endif
 #ifdef FABLE_RETAIL_MINION_GOSSIP_PREDICATES_PASS29
     bool operator()(const CMessageEvent& event) const;
 #else
