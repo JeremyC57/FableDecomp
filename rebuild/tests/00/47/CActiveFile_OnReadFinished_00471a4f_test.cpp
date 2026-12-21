@@ -19,7 +19,7 @@ void __cdecl AutoTinyReleaseResource(void*)
 {
     ++g_AutoTinyReleaseResourceCalls;
 }
-void __fastcall OnReadFinished(AutoTinyActiveFile* self)
+void __fastcall DestroyElements_00471a4f(AutoTinyActiveFile* self)
 {
     char status;
     AutoTinyFinishRead_00454404(self->resource, self->reader, &status);
@@ -31,14 +31,14 @@ int main()
     int resource = 0;
     int reader = 0;
     AutoTinyActiveFile present = {&resource, &reader};
-    OnReadFinished(&present);
+    DestroyElements_00471a4f(&present);
     if (g_AutoTinyFinishReadCalls != 1 ||
         g_AutoTinyReleaseResourceCalls != 1 ||
         g_AutoTinyFinishedResource != &resource ||
         g_AutoTinyFinishedReader != &reader)
         return 1;
     AutoTinyActiveFile absent = {0, &reader};
-    OnReadFinished(&absent);
+    DestroyElements_00471a4f(&absent);
     if (g_AutoTinyFinishReadCalls != 2 ||
         g_AutoTinyReleaseResourceCalls != 1)
         return 1;

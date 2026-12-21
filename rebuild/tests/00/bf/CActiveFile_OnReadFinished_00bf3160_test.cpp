@@ -9,7 +9,7 @@ static void* g_freed_ptr = 0;
 
 void __stdcall ReleaseBuffer(void* p) { g_freed++; g_freed_ptr = p; }
 
-void __fastcall OnReadFinished(CActiveFile* self)
+void __fastcall ReleaseAndFreeBuffer_00bf3160(CActiveFile* self)
 {
     if (self->buffer)
     {
@@ -23,12 +23,12 @@ int main()
     int dummy = 0;
     CActiveFile a;
     a.buffer = &dummy;
-    OnReadFinished(&a);
+    ReleaseAndFreeBuffer_00bf3160(&a);
     bool ok1 = (g_freed == 1) && (g_freed_ptr == &dummy) && (a.buffer == 0);
 
     CActiveFile b;
     b.buffer = 0;
-    OnReadFinished(&b);
+    ReleaseAndFreeBuffer_00bf3160(&b);
     bool ok2 = (g_freed == 1) && (b.buffer == 0);
 
     if (ok1 && ok2)

@@ -11,7 +11,7 @@ void __fastcall CActiveFile_Helper_004dfb5e(CActiveFile* self)
     self->helper_called = 1;
 }
 
-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
+void __fastcall dtor_004e1bbb(CActiveFile* self)
 {
     CActiveFile_Helper_004dfb5e(self);
     void* p = self->buffer;
@@ -24,13 +24,13 @@ int main()
     CActiveFile a;
     a.buffer = malloc(32);
     a.helper_called = 0;
-    CActiveFile_OnReadFinished(&a);
+    dtor_004e1bbb(&a);
     if (!a.helper_called) { printf("FAIL helper\n"); return 1; }
 
     CActiveFile b;
     b.buffer = 0;
     b.helper_called = 0;
-    CActiveFile_OnReadFinished(&b);
+    dtor_004e1bbb(&b);
     if (!b.helper_called) { printf("FAIL helper2\n"); return 1; }
 
     printf("OK_004e1bbb\n");

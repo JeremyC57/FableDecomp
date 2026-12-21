@@ -10,7 +10,7 @@ extern "C" void __cdecl free(void* p)
 {
     if (!g_free_hook) return; g_freed++; g_last = p; }
 
-void __fastcall CActiveFile_OnReadFinished(CActiveFile* thisptr);
+void __fastcall FreeStorage_00461009(CActiveFile* thisptr);
 
 int main()
 {
@@ -18,11 +18,11 @@ int main()
     // non-null case: callee invoked once with the pointer
     int dummy = 0;
     CActiveFile a; a.ptr = &dummy;
-    CActiveFile_OnReadFinished(&a);
+    FreeStorage_00461009(&a);
 
     // null case: callee not invoked
     CActiveFile b; b.ptr = 0;
-    CActiveFile_OnReadFinished(&b);
+    FreeStorage_00461009(&b);
 
     if (g_freed == 1 && g_last == &dummy)
         printf("OK_461009\n");

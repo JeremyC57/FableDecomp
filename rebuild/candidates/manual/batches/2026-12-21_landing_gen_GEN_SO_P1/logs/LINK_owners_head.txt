@@ -1,0 +1,35 @@
+rc=145 LNK2005/LNK1169 lines=34
+00451a03.obj : error LNK2005: "void __fastcall CActiveFile_OnReadFinished(struct CActiveFile *)" (?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 004519c2.obj
+00460ea7.obj : error LNK2005: "void __fastcall CActiveFile_OnReadFinished(struct CActiveFile *)" (?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 004519c2.obj
+00461009.obj : error LNK2005: "void __fastcall CActiveFile_OnReadFinished(struct CActiveFile *)" (?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 004519c2.obj
+00462ca2.obj : error LNK2005: "void __fastcall CActiveFile_OnReadFinished(struct CActiveFile *)" (?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 004519c2.obj
+004e1bbb.obj : error LNK2005: "void __fastcall CActiveFile_OnReadFinished(struct CActiveFile *)" (?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 004519c2.obj
+004e740f.obj : error LNK2005: "void __fastcall OnReadFinished(struct S *)" (?OnReadFinished@@YIXPAUS@@@Z) already defined in 004e70c1.obj
+0056cf20.obj : error LNK2005: "void __fastcall SortTreeRecursively_00436900(struct TreeList *)" (?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) already defined in 004c3550.obj
+00592ad3.obj : error LNK2005: "public: struct CRetailList_node0xc_dword::SNode * __thiscall CRetailList_node0xc_dword::Buynode(long const &)" (?Buynode@CRetailList_node0xc_dword@@QAEPAUSNode@1@ABJ@Z) already defined in 0057f525.obj
+0070a7f0.obj : error LNK2005: "void __fastcall SortTreeRecursively_00436900(struct TreeList *)" (?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) already defined in 004c3550.obj
+00758b00.obj : error LNK2005: "void __fastcall SortTreeRecursively_00436900(struct TreeList *)" (?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) already defined in 004c3550.obj
+00780000.obj : error LNK2005: "void __fastcall SortTreeRecursively_00436900(struct TreeList *)" (?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) already defined in 004c3550.obj
+007b7e70.obj : error LNK2005: "void __fastcall SortTreeRecursively_00436900(struct TreeList *)" (?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) already defined in 004c3550.obj
+00874cc0.obj : error LNK2005: "void __fastcall SortTreeRecursively_00436900(struct TreeList *)" (?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) already defined in 004c3550.obj
+0090b750.obj : error LNK2005: "void __fastcall SortTreeRecursively_00436900(struct TreeList *)" (?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) already defined in 004c3550.obj
+00a47ef0.obj : error LNK2005: "void __fastcall SortTreeRecursively_00436900(struct TreeList *)" (?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) already defined in 004c3550.obj
+00a61d20.obj : error LNK2005: "void __fastcall SortTreeRecursively_00436900(struct TreeList *)" (?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) already defined in 004c3550.obj
+00c16680.obj : error LNK2005: "void __fastcall Dtor(struct T *)" (?Dtor@@YIXPAUT@@@Z) already defined in 00c16670.obj
+00c167c0.obj : error LNK2005: "void __fastcall CActiveFile_OnReadFinished(struct CActiveFile *)" (?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 004519c2.obj
+00c16890.obj : error LNK2005: _Forward already defined in 00472033.obj
+00c168a0.obj : error LNK2005: _Forward already defined in 00472033.obj
+00c21ea0.obj : error LNK2005: "public: void __thiscall C::Op(void)" (?Op@C@@QAEXXZ) already defined in 00c21e90.obj
+00c27540.obj : error LNK2005: _Forward already defined in 00472033.obj
+00c2d0c0.obj : error LNK2005: "public: struct T * __thiscall T::Init(int,int)" (?Init@T@@QAEPAU1@HH@Z) already defined in 00c1ee00.obj
+00c2d0f0.obj : error LNK2005: "public: int __thiscall T::Get(void)" (?Get@T@@QAEHXZ) already defined in 0040d870.obj
+00c38330.obj : error LNK2005: "public: struct T * __thiscall T::Init(int,int)" (?Init@T@@QAEPAU1@HH@Z) already defined in 00c1ee00.obj
+00c38840.obj : error LNK2005: "bool __fastcall op_call(struct S *,void *)" (?op_call@@YI_NPAUS@@PAX@Z) already defined in 00c38830.obj
+00c38870.obj : error LNK2005: "int __fastcall DrawGetEnvironment(unsigned char const *)" (?DrawGetEnvironment@@YIHPBE@Z) already defined in 00c2d900.obj
+00c38880.obj : error LNK2005: "int __fastcall DrawGetEnvironment(unsigned char const *)" (?DrawGetEnvironment@@YIHPBE@Z) already defined in 00c2d900.obj
+00c38890.obj : error LNK2005: "int __fastcall DrawGetEnvironment(unsigned char const *)" (?DrawGetEnvironment@@YIHPBE@Z) already defined in 00c2d900.obj
+00c4c010.obj : error LNK2005: "int __fastcall DrawGetEnvironment(unsigned char const *)" (?DrawGetEnvironment@@YIHPBE@Z) already defined in 00c2d900.obj
+00c4c020.obj : error LNK2005: "int __fastcall DrawGetEnvironment(unsigned char const *)" (?DrawGetEnvironment@@YIHPBE@Z) already defined in 00c2d900.obj
+00c763c0.obj : error LNK2005: _Forward already defined in 00472033.obj
+00cd283c.obj : error LNK2005: "void * * __fastcall CList_AllocateNode(void * *,void *,void *)" (?CList_AllocateNode@@YIPAPAXPAPAXPAX1@Z) already defined in 00451303.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_gen_GEN_SO_P1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

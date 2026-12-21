@@ -1,0 +1,70 @@
+addr       parity           behav  name
+004519c2   WARN SHARED_HEADER_AVAILABLE CActiveFile (engine/CActiveFile.h)
+004519c2   WARN RELOC_NAME: ?CActiveFile_step@@YIXPAUCActiveFile@@@Z -> 00451159 labelled '_global::RbTree_Clear_00451159'
+004519c2   WARN STANDIN_LEAF ?dtor_004519c2@@YIXPAUCActiveFile@@@Z (catalog _global::StdList_Dtor_004519c2; address-only name)
+004519c2   RELOCATION_MATCH PASS   StdList_Dtor_004519c2
+00451a03   WARN SHARED_HEADER_AVAILABLE CActiveFile (engine/CActiveFile.h)
+00451a03   WARN STANDIN_LEAF ?dtor_00451a03@@YIXPAUCActiveFile@@@Z (catalog _global::StdList_Dtor_00451a03; address-only name)
+00451a03   RELOCATION_MATCH PASS   StdList_Dtor_00451a03
+00460ea7   WARN SHARED_HEADER_AVAILABLE CActiveFile (engine/CActiveFile.h)
+00460ea7   WARN STANDIN_LEAF ?FreeStorage_00460ea7@@YIXPAUCActiveFile@@@Z (catalog _global::FreeMember0_00460ea7; address-only name)
+00460ea7   RELOCATION_MATCH PASS   FreeMember0_00460ea7
+00461009   WARN SHARED_HEADER_AVAILABLE CActiveFile (engine/CActiveFile.h)
+00461009   WARN STANDIN_LEAF ?FreeStorage_00461009@@YIXPAUCActiveFile@@@Z (catalog _global::FreeMember0_00461009; address-only name)
+00461009   RELOCATION_MATCH PASS   FreeMember0_00461009
+00462ca2   WARN SHARED_HEADER_AVAILABLE CActiveFile (engine/CActiveFile.h)
+00462ca2   WARN STANDIN_LEAF ?FreeStorage_00462ca2@@YIXPAUCActiveFile@@@Z (catalog _global::FreeMember0_00462ca2; address-only name)
+00462ca2   RELOCATION_MATCH PASS   FreeMember0_00462ca2
+004e1bbb   WARN SHARED_HEADER_AVAILABLE CActiveFile (engine/CActiveFile.h)
+004e1bbb   WARN RELOC_NAME: ?CActiveFile_Helper_004dfb5e@@YIXPAUCActiveFile@@@Z -> 004dfb5e labelled 'CRetailList_CValue_004d78ed::clear'
+004e1bbb   WARN STANDIN_LEAF ?dtor_004e1bbb@@YIXPAUCActiveFile@@@Z (catalog _global::StdList_Dtor_004e1bbb; address-only name)
+004e1bbb   RELOCATION_MATCH PASS   StdList_Dtor_004e1bbb
+0062e2b0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+0062e2b0   WARN STANDIN_LEAF ?clear_0062e2b0@CRetailList_CountedPointer@@QAEXXZ (catalog CRetailList_CountedPointer::clear; address-only name)
+0062e2b0   RELOCATION_MATCH PASS   clear
+00bf3160   WARN SHARED_HEADER_AVAILABLE CActiveFile (engine/CActiveFile.h)
+00bf3160   WARN RELOC_NAME: ?ReleaseBuffer@@YGXPAX@Z -> 00bf29e0 labelled 'CEngineTreeFilerBase::DeleteTree'
+00bf3160   WARN STANDIN_LEAF ?ReleaseAndFreeBuffer_00bf3160@@YIXPAUCActiveFile@@@Z (catalog CFileInstaller::CActiveFile::OnReadFinished; address-only name)
+00bf3160   RELOCATION_MATCH PASS   OnReadFinished
+00c167c0   WARN SHARED_HEADER_AVAILABLE CActiveFile (engine/CActiveFile.h)
+00c167c0   WARN STANDIN_LEAF ?ReleaseAndFreeBuffer_00c167c0@@YIXPAUCActiveFile@@@Z (catalog CFileInstaller::CActiveFile::OnReadFinished; address-only name)
+00c167c0   RELOCATION_MATCH PASS   OnReadFinished
+00c1bec0   WARN GENERIC_STRUCT module=CEngineInternalPrimitiveBase (use engine/CEngineInternalPrimitiveBase.h)
+00c1bec0   WARN STANDIN_LEAF ?ReturnConstant_00c1bec0@T@@QAEHH@Z (catalog CEngineInternalPrimitiveBase::AddChildPrimitive; generic placeholder)
+00c1bec0   MATCH            PASS   AddChildPrimitive
+00c1ee00   WARN GENERIC_STRUCT module=CDateAndTime (use engine/CDateAndTime.h)
+00c1ee00   WARN STANDIN_LEAF ?StoreMembersReturnThis_00c1ee00@T@@QAEPAU1@HH@Z (catalog CDateAndTime::CDateAndTime; generic placeholder)
+00c1ee00   MATCH            PASS   CDateAndTime
+00c2d0c0   WARN GENERIC_STRUCT module=CDateAndTime (use engine/CDateAndTime.h)
+00c2d0c0   WARN STANDIN_LEAF ?StoreMembersReturnThis_00c2d0c0@T@@QAEPAU1@HH@Z (catalog CDateAndTime::CDateAndTime; generic placeholder)
+00c2d0c0   MATCH            PASS   CDateAndTime
+00c38330   WARN GENERIC_STRUCT module=CDateAndTime (use engine/CDateAndTime.h)
+00c38330   WARN STANDIN_LEAF ?StoreMembersReturnThis_00c38330@T@@QAEPAU1@HH@Z (catalog CDateAndTime::CDateAndTime; generic placeholder)
+00c38330   MATCH            PASS   CDateAndTime
+00c38830   WARN GENERIC_STRUCT module=CAnimFilterNoGroup (use engine/CAnimFilterNoGroup.h)
+00c38830   WARN STANDIN_LEAF ?IsMemberEqualConstant_00c38830@@YI_NPAUS@@PAX@Z (catalog CAnimFilterNoGroup::operator(); address-only name)
+00c38830   MATCH            PASS   operator()
+00c38840   WARN GENERIC_STRUCT module=CAnimFilterNoGroup (use engine/CAnimFilterNoGroup.h)
+00c38840   WARN STANDIN_LEAF ?IsMemberNull_00c38840@@YI_NPAUS@@PAX@Z (catalog CAnimFilterNoGroup::operator(); address-only name)
+00c38840   MATCH            PASS   operator()
+00c42a60   WARN GENERIC_STRUCT module=CIndexBuffer (use engine/CIndexBuffer.h)
+00c42a60   WARN STANDIN_LEAF ?ZeroMembers_00c42a60@T@@QAEPAU1@XZ (catalog CPlaybackEntry::CPlaybackEntry; generic placeholder)
+00c42a60   MATCH            PASS   CPlaybackEntry
+
+WINS: 16
+  004519c2 RELOCATION_MATCH _global::?dtor_004519c2@@YIXPAUCActiveFile@@@Z
+  00451a03 RELOCATION_MATCH _global::?dtor_00451a03@@YIXPAUCActiveFile@@@Z
+  00460ea7 RELOCATION_MATCH _global::?FreeStorage_00460ea7@@YIXPAUCActiveFile@@@Z
+  00461009 RELOCATION_MATCH _global::?FreeStorage_00461009@@YIXPAUCActiveFile@@@Z
+  00462ca2 RELOCATION_MATCH _global::?FreeStorage_00462ca2@@YIXPAUCActiveFile@@@Z
+  004e1bbb RELOCATION_MATCH _global::?dtor_004e1bbb@@YIXPAUCActiveFile@@@Z
+  0062e2b0 RELOCATION_MATCH CRetailList_CountedPointer::?clear_0062e2b0@CRetailList_CountedPointer@@QAEXXZ
+  00bf3160 RELOCATION_MATCH CActiveFile::?ReleaseAndFreeBuffer_00bf3160@@YIXPAUCActiveFile@@@Z
+  00c167c0 RELOCATION_MATCH CActiveFile::?ReleaseAndFreeBuffer_00c167c0@@YIXPAUCActiveFile@@@Z
+  00c1bec0 MATCH CEngineInternalPrimitiveBase::?ReturnConstant_00c1bec0@T@@QAEHH@Z
+  00c1ee00 MATCH CDateAndTime::?StoreMembersReturnThis_00c1ee00@T@@QAEPAU1@HH@Z
+  00c2d0c0 MATCH CDateAndTime::?StoreMembersReturnThis_00c2d0c0@T@@QAEPAU1@HH@Z
+  00c38330 MATCH CDateAndTime::?StoreMembersReturnThis_00c38330@T@@QAEPAU1@HH@Z
+  00c38830 MATCH CAnimFilterNoGroup::?IsMemberEqualConstant_00c38830@@YI_NPAUS@@PAX@Z
+  00c38840 MATCH CAnimFilterNoGroup::?IsMemberNull_00c38840@@YI_NPAUS@@PAX@Z
+  00c42a60 MATCH CIndexBuffer::?ZeroMembers_00c42a60@T@@QAEPAU1@XZ

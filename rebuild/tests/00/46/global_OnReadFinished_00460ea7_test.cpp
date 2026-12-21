@@ -14,7 +14,7 @@ extern "C" void __cdecl EngineFree_460ea7(void* p)
     g_freed_ptr = p;
 }
 
-void __fastcall CActiveFile_OnReadFinished(CActiveFile* thisptr)
+void __fastcall FreeStorage_00460ea7(CActiveFile* thisptr)
 {
     void* p = thisptr->m_ptr;
     if (p != 0) {
@@ -29,14 +29,14 @@ int main()
     CActiveFile a;
     a.m_ptr = &dummy;
     g_freed = 0; g_freed_ptr = 0;
-    CActiveFile_OnReadFinished(&a);
+    FreeStorage_00460ea7(&a);
 
     // Case 2: null ptr -> callee NOT invoked
     CActiveFile b;
     b.m_ptr = 0;
     int freed_on_null_probe = 0;
     g_freed = 0;
-    CActiveFile_OnReadFinished(&b);
+    FreeStorage_00460ea7(&b);
     freed_on_null_probe = g_freed;
 
     if (g_freed_ptr == &dummy && freed_on_null_probe == 0) {

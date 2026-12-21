@@ -10,7 +10,7 @@ static void* g_released = (void*)0;
 extern "C" void __fastcall CActiveFile_helper_004511a6(CActiveFile* self) { (void)self; g_helper_called++; }
 extern "C" void __cdecl CActiveFile_release(void* p) { g_released = p; }
 
-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
+void __fastcall dtor_00451a03(CActiveFile* self)
 {
     CActiveFile_helper_004511a6(self);
     void* p = self->field0;
@@ -25,13 +25,13 @@ int main()
     int dummy = 0;
     a.field0 = &dummy;
     g_helper_called = 0; g_released = (void*)0;
-    CActiveFile_OnReadFinished(&a);
+    dtor_00451a03(&a);
     if (g_helper_called != 1 || g_released != &dummy) { std::printf("FAIL nonnull\n"); return 1; }
 
     CActiveFile b;
     b.field0 = (void*)0;
     g_helper_called = 0; g_released = (void*)0;
-    CActiveFile_OnReadFinished(&b);
+    dtor_00451a03(&b);
     if (g_helper_called != 1 || g_released != (void*)0) { std::printf("FAIL null\n"); return 1; }
 
     std::printf("CActiveFile_00451a03_TEST PASS\n");

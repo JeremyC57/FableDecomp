@@ -8,7 +8,7 @@ static void* g_freed = 0;
 void __fastcall CActiveFile_step(CActiveFile* self) { g_step_calls++; (void)self; }
 void FreeThing(void* p) { g_freed = p; }
 
-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
+void __fastcall dtor_004519c2(CActiveFile* self)
 {
     CActiveFile_step(self);
     void* p = self->field0;
@@ -22,14 +22,14 @@ int main()
     int dummy = 0;
     CActiveFile a;
     a.field0 = &dummy;
-    CActiveFile_OnReadFinished(&a);
+    dtor_004519c2(&a);
     if (g_step_calls != 1) { std::printf("FAIL step not called\n"); return 1; }
     if (g_freed != &dummy) { std::printf("FAIL free not called\n"); return 1; }
 
     CActiveFile b;
     b.field0 = 0;
     g_step_calls = 0; g_freed = 0;
-    CActiveFile_OnReadFinished(&b);
+    dtor_004519c2(&b);
     if (g_step_calls != 1) { std::printf("FAIL step2\n"); return 1; }
     if (g_freed != 0) { std::printf("FAIL freed on null\n"); return 1; }
 
