@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?__adjust_heap@@YIXPAUSKeyedLong@@JJU1@UCKeyPairCompareLess@@@Z	005f8648	005f8d4d	respell_batch LF21_POPHEAP_1: every binder of this spelling is respelt (005f8d4d)
