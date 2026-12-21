@@ -1,0 +1,118 @@
+diff --git a/rebuild/src/compiled/00/cb/global_RunCutsceneMacro_00cbfb7d.cpp b/rebuild/src/compiled/00/cb/global_RunCutsceneMacro_00cbfb7d.cpp
+index a85b7b860b..110a8eca10 100644
+--- a/rebuild/src/compiled/00/cb/global_RunCutsceneMacro_00cbfb7d.cpp
++++ b/rebuild/src/compiled/00/cb/global_RunCutsceneMacro_00cbfb7d.cpp
+@@ -93,6 +93,10 @@
+ #include "engine/CCutsceneDef.h"                                                // CCutsceneDef (shared header: def->Macro / SkipCond / SetupCond / Sound)
+ 
+ typedef std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> CCutsceneActorMap;
++// R4b declaration (LF21_VECDTOR_2): retail calls ~vector<CScriptGameResourceObjectScriptedThingBase> out of line (0x00CD319B); the header
++//   body would emit a differing 38-byte pick-any copy (destroy loop expanded; retail 35 bytes calls __destroy_aux 0x00CD2725), so this unit
++//   declares it, as the landed 0x00D67890 does.
++template<> std::vector<CScriptGameResourceObjectScriptedThingBase>::~vector();   // 0x00CD319B
+ 
+ CDefinitionManager* GFGetPDefinitionManager();                                   // 0x00CD3EF0
+ extern CGameScriptInterfaceBase* pDSTGame;                                        // 0x0143E8F8
+diff --git a/rebuild/src/compiled/00/cd/CActiveFile_OnReadFinished_00cd319b.cpp b/rebuild/src/compiled/00/cd/CActiveFile_OnReadFinished_00cd319b.cpp
+index 2aa0f2db79..0e1e881622 100644
+--- a/rebuild/src/compiled/00/cd/CActiveFile_OnReadFinished_00cd319b.cpp
++++ b/rebuild/src/compiled/00/cd/CActiveFile_OnReadFinished_00cd319b.cpp
+@@ -1,19 +1,23 @@
+-#pragma optimize("s",on)
+-// Leaf: OnReadFinished
+-struct CActiveFile {
+-    void* p;   // +0x0
+-    void* q;   // +0x4
+-};
++// std::vector<CScriptGameResourceObjectScriptedThingBase>::~vector() -- destroy the elements through the out-of-line __destroy_aux, then free the block
++// Leaf: ??1?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CD319B, 35 bytes (size-optimised TU, unaligned start), thiscall.
++// Retail shape: push the tag address, edx = finish, ecx = start, call 0x00CD2725 (the __fastcall range destructor
++//   __destroy_aux<CScriptGameResourceObjectScriptedThingBase*>, respelt in this kit), then `if (start) free(start)` (0x00BFEA14).
++// Identity (LF21; was the stand-in free function ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z, shared by 67 rows): Ego_r.pdb +
++//   FableWin.pdb ??1?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAE@XZ.
++//   Eight call sites (0x00CCC91C .. 0x00DE4C8E: the NScript TUs' local vector<CScriptGameResourceObjectScriptedThingBase>); the landed callers
++//   RunCutsceneMacro 0x00CBFB7D, CQ_GuildTrainingWoodsWillScript::Main 0x00D67890 and 0x00DE4710 bind this spelling here. Its byte twin
++//   0x00CD325F is the vector's _M_clear (its caller 0x00CD36DF binds _M_clear).
++// Shape: the header's STLport ~vector, explicitly instantiated (the landed 0x004DF9CC / 0x005BC0D3 form): the range destructor is the /Gr
++//   out-of-line COMDAT (FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL, declaration only); the _Destroy -> __destroy dispatch above it is
++//   expanded (FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE). Element model: the shared engine/CScriptGameResourceObjectScriptedThingBase.h
++//   (0x10 bytes, virtual destructor in slot 0).
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
++#pragma optimize("s", on)
+ 
+-// first callee: __fastcall(ecx, edx, stack &byte)
+-extern void __fastcall Consume_00cd2725(void* a, void* b, char* out);
+-// second callee: __cdecl free-style, caller pops 1 arg
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
+-{
+-    char status;
+-    Consume_00cd2725(self->p, self->q, &status);
+-    if (self->p)
+-        free(self->p);
+-}
+\ No newline at end of file
++template std::vector<CScriptGameResourceObjectScriptedThingBase>::~vector();
+diff --git a/rebuild/src/compiled/00/cd/STL_destroyaux_00cd2725.cpp b/rebuild/src/compiled/00/cd/STL_destroyaux_00cd2725.cpp
+index a5b4683de0..38d9a021f3 100644
+--- a/rebuild/src/compiled/00/cd/STL_destroyaux_00cd2725.cpp
++++ b/rebuild/src/compiled/00/cd/STL_destroyaux_00cd2725.cpp
+@@ -1,32 +1,20 @@
+-// std::__destroy_aux(CScriptRecord16* first, CScriptRecord16* last, const __false_type&) -- destroy each 16-byte polymorphic script record in [first, last) through its virtual destructor
+-// Leaf: ??$__destroy_aux@
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00CD2725, 28 bytes (a /Os module: unaligned entry, the loop entered at its test),
+-//   /Gr `__fastcall` (first in ecx -> esi, last in edx -> edi), `ret 4` (the tag reference).
+-// Identity: STLport `__destroy_aux(first, last, __false_type)` at a 0x10 stride with a virtual destructor (slot 0, flag
+-//   0). Callers: the `_Destroy(first, last)` forwarders 0x00CD2BE2 / 0x00CD2E4D and the vector destructor 0x00CD319B
+-//   (shared by eight quest-script and libpk-side vectors, 0x00CCC91C..0x00DE4C8E: an ICF-folded body); the TU's element
+-//   copy 0x00CD2AE2 runs CScriptThing's copy constructor 0x004ABE90 and copies a byte at +0xc. No PDB name pins the
+-//   element, so it is a descriptive polymorphic 16-byte record ("descriptive name"). The catalog's
+-//   "vector<CIntelligentPointer<CThing const>>::_Destroy" is propagated (that element is 8 bytes).
+-// Shape: `for (; first != last; ++first) _Destroy(&*first);` in a size TU (`jmp` to the bottom test).
++// std::__destroy_aux<CScriptGameResourceObjectScriptedThingBase*>(first, last, const __false_type&) -- STLport range destructor: run the
++//   virtual destructor of each 0x10-byte scripted-thing handle in [first, last)
++// Leaf: ??$__destroy_aux@PAVCScriptGameResourceObjectScriptedThingBase@@@std@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@0ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CD2725, 28 bytes, size-optimised TU, /Gr `__fastcall` (first in ecx, last in edx, the tag
++//   by reference on the stack), `ret 4`: `mov eax,[esi] ; push 0 ; mov ecx,esi ; call [eax] ; add esi,10h` per element.
++// Identity (LF21; was the row-local ??$__destroy_aux@PAVCScriptRecord16@@@std@@YIXPAVCScriptRecord16@@0ABU__false_type@0@@Z, which nothing else
++//   defines or binds): the landed vector<CScriptGameResourceObjectScriptedThingBase>::erase 0x00CD3228 (compiled from the shared headers) binds
++//   this spelling here, and the ~vector 0x00CD319B (this kit; Ego_r.pdb + FableWin.pdb) calls it. The stride 0x10 and the slot-0 virtual call
++//   are the shared header's class (0x10 bytes, implicit virtual destructor). Body unique in .text (identscan). STLport template instance name:
++//   no PDB set holds it (Ego_r / FableWin are Dinkumware builds), so it is listed in descriptive_names (one-source:caller-binding).
++// Shape: the shared stlport/fable_containers.h body in the /Gr __fastcall convention (FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL, the landed
++//   0x005BBF80 form), explicitly instantiated.
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+ #pragma optimize("s", on)
+-class CScriptRecord16 {                                 // descriptive: vptr + 12 bytes
+-public:
+-    virtual ~CScriptRecord16();
+-    unsigned char _body[0xc];                           // +0x04
+-};
+ 
+-namespace std {
+-struct __false_type { __false_type() { } };
+-
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-
+-template <class _ForwardIterator>
+-void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
+-{
+-    for (; __first != __last; ++__first)
+-        _Destroy(&*__first);
+-}
+-
+-template void __fastcall __destroy_aux<CScriptRecord16*>(CScriptRecord16*, CScriptRecord16*, const __false_type&);
+-}
+\ No newline at end of file
++template void __fastcall std::__destroy_aux<CScriptGameResourceObjectScriptedThingBase*>(CScriptGameResourceObjectScriptedThingBase* first, CScriptGameResourceObjectScriptedThingBase* last, const std::__false_type&);

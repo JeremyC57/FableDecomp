@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+add	00cd2725	??$__destroy_aux@PAVCScriptGameResourceObjectScriptedThingBase@@@std@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@0ABU__false_type@0@@Z	one-source:caller-binding	STLport 4.6 __destroy_aux instance (no PDB set: Ego_r / FableWin are Dinkumware); the landed vector<CScriptGameResourceObjectScriptedThingBase>::erase 0x00CD3228 binds it here and the PDB-named ~vector 0x00CD319B calls it; stride 0x10 + slot-0 virtual call = the shared header class (LF21_VECDTOR_2)
