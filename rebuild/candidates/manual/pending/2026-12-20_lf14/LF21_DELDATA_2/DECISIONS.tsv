@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+006ee3d0	?DeleteData@?$CCountedPointer@VCCombatSequenceBase@@@@SIXPAX@Z	pdb	Caller edit (self unchanged, ?FillCombatSequenceList@CCombatManager@...): its count-block deleter (the address 0x006EE3D0 stored at 0x006EC600 / 0x006EC713) was bound as the made-up ?DestroyCombatSequence@@YIXPAX@Z; it now binds ?DeleteData@?$CCountedPointer@VCCombatSequenceBase@@@@SIXPAX@Z, the FableWin spelling LF21_DELDATA_1 gave 0x006EE3D0 (bound the same way by the landed 0x006EF6F0 / 0x008B0B60).	A
