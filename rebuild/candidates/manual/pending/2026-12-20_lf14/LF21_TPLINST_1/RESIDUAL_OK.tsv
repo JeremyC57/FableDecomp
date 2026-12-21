@@ -1,0 +1,3 @@
+symbol	reason
+?Transfer_long_@CPersistContext@@QAEXPADPAJ@Z	respell_batch: the text census greps `CPersistContext::Transfer_long_`, which also matches 2 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004110B0
+?Destroy@Vec@@QAEXXZ	respell_batch: the text census greps `Vec::Destroy`, which also matches 3 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00742210
