@@ -1,0 +1,12 @@
+orphan check: 7 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15601 live self addresses added)
+orphan check: 7 symbols lose their last address
+orphan check: operator ??A?$map@KV?$CArray@VC3DVector@@@@U?$less@K@std@@@std@@QAEAAV?$CArray@VC3DVector@@@@ABK@Z: 33401 class-token rows, 16483 define or spell it (preprocessed text)
+orphan check: 27379 landed candidate objects
+orphan check: symbol cache 27376 hits, 3 compiled ($S/orphan_cache)
+  ??A?$map@KV?$CArray@VC3DVector@@@@U?$less@K@std@@@std@@QAEAAV?$CArray@VC3DVector@@@@ABK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertN@CRetailVector_009b70d0@@QAEXPAJKABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertN@CRetailVector_00bee5d0@@QAEXPAJKABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Resize_CRetailVector_009b70d0@CRetailVector_009b70d0@@QAEXKABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Resize_CRetailVector_00bee5d0@CRetailVector_00bee5d0@@QAEXKABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$list@VCMaintainedEvent@@@std@@QAE?AU?$_List_iterator@VCMaintainedEvent@@@2@U32@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?insert_unique@?$map@KV?$CArray@VC3DVector@@@@U?$less@K@std@@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U32@ABU?$pair@$$CBKV?$CArray@VC3DVector@@@@@2@@Z: 0 landed objects define or reference it, 0 not cleared

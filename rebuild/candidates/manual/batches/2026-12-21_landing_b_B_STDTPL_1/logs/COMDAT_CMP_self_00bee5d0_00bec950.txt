@@ -1,0 +1,8 @@
+selection	2	2	same
+size	87	87	same
+value	0	0	same
+bytes	f1f3ecf9d054a090c9f143290ae2531143a0555d	f1f3ecf9d054a090c9f143290ae2531143a0555d	same
+relocs	2	2	same
+  reloc	+31	type 20	_memmove
+  reloc	+4e	type 20	?_M_fill_insert@?$vector@PBVCTexture@@V?$allocator@PBVCTexture@@@std@@@std@@QAEXPAPBVCTexture@@IABQBV3@@Z
+IDENTICAL

@@ -1,0 +1,12 @@
+# leaf ?resize@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QAEXIABQAVCInstantiatedDefInfo@CDefinitionManager@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QAEPAPAVCInstantiatedDefInfo@CDefinitionManager@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QAEPAPAVCInstantiatedDefInfo@CDefinitionManager@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?insert@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QAEXPAPAVCInstantiatedDefInfo@CDefinitionManager@@IABQAV34@@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$__copy_ptrs@PAPAVCInstantiatedDefInfo@CDefinitionManager@@PAPAV12@@std@@YAPAPAVCInstantiatedDefInfo@CDefinitionManager@@PAPAV12@00ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPAVCInstantiatedDefInfo@CDefinitionManager@@@std@@YAXPAPAVCInstantiatedDefInfo@CDefinitionManager@@0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPAVCInstantiatedDefInfo@CDefinitionManager@@PAV12@@std@@YAXPAPAVCInstantiatedDefInfo@CDefinitionManager@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPAVCInstantiatedDefInfo@CDefinitionManager@@@std@@YAXPAPAVCInstantiatedDefInfo@CDefinitionManager@@0@Z
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	?erase@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QAEPAPAVCInstantiatedDefInfo@CDefinitionManager@@PAPAV34@0@Z

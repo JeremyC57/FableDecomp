@@ -1,0 +1,7 @@
+addr       parity           behav  name
+009e47e0   RELOCATION_MATCH PASS   erase
+00bd9110   RELOCATION_MATCH PASS   operator[]
+
+WINS: 2
+  009e47e0 RELOCATION_MATCH std::list<CMaintainedEvent>::?erase@?$list@VCMaintainedEvent@@V?$allocator@VCMaintainedEvent@@@std@@@std@@QAE?AU?$_List_iterator@VCMaintainedEvent@@U?$_Nonconst_traits@VCMaintainedEvent@@@std@@@2@U32@@Z
+  00bd9110 RELOCATION_MATCH std::map<unsigned long, CArray<C3DVector> >::??A?$map@KV?$CArray@VC3DVector@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@3@@std@@QAEAAV?$CArray@VC3DVector@@@@ABK@Z

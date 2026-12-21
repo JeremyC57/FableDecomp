@@ -1,0 +1,9 @@
+selection	2	2	same
+size	161	161	same
+value	0	0	same
+bytes	5f691edc9818e3c007389ad618be820fb379ee58	5f691edc9818e3c007389ad618be820fb379ee58	same
+relocs	3	3	same
+  reloc	+66	type 20	??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV01@@Z
+  reloc	+7c	type 20	?insert_unique@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@2@U32@ABU?$pair@$$CBKV?$CArray@VC3DVector@@@@@2@@Z
+  reloc	+8e	type 20	_free
+IDENTICAL

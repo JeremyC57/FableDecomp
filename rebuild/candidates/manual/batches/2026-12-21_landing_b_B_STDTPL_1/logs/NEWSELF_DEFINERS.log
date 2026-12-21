@@ -1,0 +1,10 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: operator ??A?$map@KV?$CArray@VC3DVector@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@3@@std@@QAEAAV?$CArray@VC3DVector@@@@ABK@Z: 33401 class-token rows, 16483 define or spell it (preprocessed text)
+orphan check: operator ??E?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@std@@QAEAAU01@XZ: 14497 class-token rows, 9410 define or spell it (preprocessed text)
+orphan check: 28197 landed candidate objects
+orphan check: symbol cache 28197 hits, 0 compiled ($S/orphan_cache)
+  ??A?$map@KV?$CArray@VC3DVector@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@3@@std@@QAEAAV?$CArray@VC3DVector@@@@ABK@Z: 1 landed objects define or reference it, 1 not cleared
+  ??E?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@std@@QAEAAU01@XZ: 13 landed objects define or reference it, 13 not cleared
+  ?erase@?$list@VCMaintainedEvent@@V?$allocator@VCMaintainedEvent@@@std@@@std@@QAE?AU?$_List_iterator@VCMaintainedEvent@@U?$_Nonconst_traits@VCMaintainedEvent@@@std@@@2@U32@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?resize@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QAEXIABQAVCInstantiatedDefInfo@CDefinitionManager@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?resize@?$vector@PBVCTexture@@V?$allocator@PBVCTexture@@@std@@@std@@QAEXIABQBVCTexture@@@Z: 1 landed objects define or reference it, 1 not cleared

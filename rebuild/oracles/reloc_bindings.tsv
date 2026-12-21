@@ -3354,7 +3354,6 @@ __imp__GetForegroundWindow@0	01440378	009a57b0
 ?InsertionSort_009b5670@@YIXPAUSElement12@@0USCompare@@@Z	009b5670	009b6830
 ?UnguardedInsertionSortAux_009b2cb0@@YIXPAUSElement12@@00USCompare@@@Z	009b2cb0	009b6830
 ?LinearInsert_009b5920@@YIXPAUSElement8@@0U1@USCompare@@@Z	009b5920	009b69a0
-?InsertN@CRetailVector_009b70d0@@QAEXPAJKABJ@Z	009b4ff0	009b70d0
 ?FinalInsertionSort_009b6830@@YIXPAUSElement12@@0USCompare@@@Z	009b6830	009b84c0
 ?IntrosortLoop_009b7dd0@@YIXPAUSElement12@@00JUSCompare@@@Z	009b7dd0	009b84c0
 ?InsertionSort_009b69a0@@YIXPAUSElement8@@0USCompare@@@Z	009b69a0	009b8520
@@ -4267,7 +4266,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ??_7CEnginePrimitiveManagerMeshBase@@6B@	012a815c	00bebc30
 ??4CRetailTree_erase004aba70@@QAEAAU0@ABU0@@Z	006b9e00	00bebe90
 ??_7CCompositeSurfaceInfo@@6B@	012a8154	00bed440
-?InsertN@CRetailVector_00bee5d0@@QAEXPAJKABJ@Z	00bedec0	00bee5d0
 ??$__insertion_sort@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@std@@YIXPAU?$pair@JVCCompositeSurfaceInfo@@@0@0V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@Z	00beecd0	00bef5c0
 ??$__unguarded_insertion_sort_aux@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@U12@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@std@@YIXPAU?$pair@JVCCompositeSurfaceInfo@@@0@00V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@Z	00bedd20	00bef5c0
 ?CGuiTarget_Set@@YIXPAUCGuiTarget@@H_N@Z	00bef5c0	00bef810
@@ -8876,7 +8874,6 @@ __imp___mbschr	0144001c	00c0d740
 ?_M_clear@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@IAEXXZ	00440a70	00bc5e90
 ?LowerBound@?$CVectorMap@U?$pair@JJ@std@@VCEngineTextureDecal@@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@@QAEPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@ABU?$pair@JJ@3@@Z	00bd8480	00bd8800
 ??0?$CArray@VC3DVector@@@@QAE@ABV0@@Z	006f0810	00bd8b30
-?insert_unique@?$map@KV?$CArray@VC3DVector@@@@U?$less@K@std@@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U32@ABU?$pair@$$CBKV?$CArray@VC3DVector@@@@@2@@Z	00bd8dc0	00bd9110
 ??_7CEngineLandscapeMemoryManager@@6BCFailedAllocationHandler@@@	012a7cbc	00bd9fd0
 ??_7CEngineLandscapeMemoryManager@@6BCMovableResource@@@	012a7ca8	00bd9fd0
 ?DiscardAsyncData@CBankFileAsyncData@@SIXAAV?$CCountedPointer@VCBankFileAsyncData@@@@@Z	009d68a0	00be04f0
@@ -46332,3 +46329,6 @@ __real@40c90fdb	0128f608	00b4ac10
 ??$__make_heap@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@U12@H@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@0V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@0PAH@Z	00a80080	00a80080
 ??$sort_heap@PAU?$pair@_K_N@std@@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAU?$pair@_K_N@0@0V?$CKeyPairCompareLess@_K_N@@@Z	00a81d90	00a828c0
 ??$sort_heap@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@0V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z	00a81e80	00a829e0
+?_M_fill_insert@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QAEXPAPAVCInstantiatedDefInfo@CDefinitionManager@@IABQAV34@@Z	009b4ff0	009b70d0
+?insert_unique@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@2@U32@ABU?$pair@$$CBKV?$CArray@VC3DVector@@@@@2@@Z	00bd8dc0	00bd9110
+?_M_fill_insert@?$vector@PBVCTexture@@V?$allocator@PBVCTexture@@@std@@@std@@QAEXPAPBVCTexture@@IABQBV3@@Z	00bedec0	00bee5d0
