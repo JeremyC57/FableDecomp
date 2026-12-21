@@ -29,7 +29,11 @@ Census refresh 39 (87823cd6ef), groups 1-3 of the link-breaking lists:
 
 - Fixed means one of `agree_pdb`, `agree_std`, `agree_descriptive`, `generated_linkonly`.
 - Counted by joining `LINK_BREAKING_OPEN.part*.tsv`, groups 1-3, with the tracker `NAMES.tsv`.
-- Refresh 40 was started at d048d8914c (`$S/census/final_refresh40.log`); read it if it says FINAL_OK.
+- Refresh 40 was started at d048d8914c and then stopped at 12:52 (advisor: pause everything). It ran no further than
+  `inv.py --apply`, so `$S/census/out` is partial and `$S/census/cache` lacks about 11.5k of 58,957 rows
+  (47,447 entries). The latest full tracker is `$S/census/NAMES_r39.tsv`. Run a full refresh
+  (`$S/census/final.sh`) before the next landing: gate step 6b (`strongdef_check.py`) treats every uncached row as a
+  candidate definer and compiles it, which made LF22_TINST_A1's step 6b take more than 3.5 h.
 
 ## Landing queue: parked
 
@@ -41,7 +45,9 @@ Landed today after the summary point (selection):
 - PB1_TOKRESP_1 7dc9d7723f
 - PB1_HDRHOME_1 5dbcc47216
 
-LF22_TINST_A1 was landing at the pause; check `$S/landq.log`. All of B's queued kits have landed.
+LF22_TINST_A1 was landing at the pause; check `$S/landq.log`. It started 12:08:59; at 15:56 it was still in gate step 6b
+(about 13k outside objects compiled into `$S/land_lf_LF22_TINST_A1/sd`, at roughly 100 a minute), slowed by the partial census cache above.
+`$S/landq.end` is set, so the runner exits after this kit. All of B's queued kits have landed.
 
 Shipped and queued but not landed, in queue order:
 
