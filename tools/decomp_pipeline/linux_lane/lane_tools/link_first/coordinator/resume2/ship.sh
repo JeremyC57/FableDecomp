@@ -4,7 +4,8 @@ S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scra
 case "$D" in rebuild/candidates/manual/pending/*) ;; *) echo "REFUSED: PENDING_DIR must start with rebuild/candidates/manual/pending/ (got $D)"; exit 1;; esac
 out=$(bash $S/kitcheck.sh $K 2>&1); echo "$out" | grep -v '^[<>]' | grep -vE '^[0-9a-f]+[acd][0-9,]+$' | head -12 | cut -c1-180
 bad=0
-echo "$out" | grep -q "gates_pass: 1" || { echo "STOP: no GATES_PASS"; bad=1; }
+if echo "$out" | grep -q "gates_pass: 1"; then ONE=; elif grep -q "KIT_${K^^}_PRECHECK_PASS" $KD/logs/precheck.log 2>/dev/null; then ONE=1; echo "ONE_GATE kit: pre-check passed; the full gate runs at landing"   # owner 2026-12-21
+else echo "STOP: neither GATES_PASS nor PRECHECK_PASS"; bad=1; fi
 echo "$out" | grep -qE "STALE|^BAD |^SCRATCH |^ASM\? " && { echo "STOP: stale/bad/scratch/asm"; bad=1; }
 # new local class models (struct/class definitions with a body) not present in HEAD
 cd /home/user/FableDecomp; git fetch -q origin FullDecomp
@@ -18,7 +19,7 @@ done
 if grep -iE "rule 3 pilot|pick-any home|address-of scaffolding|Option S thin|home change" $KD/README.md | grep -viqE "not rule 3|not a home change|no home change|not a rule 3|home changes?[.:]?\*{0,2} *none"; then
   ns=$(grep -h "new-self check" $KD/logs/land_check.log | tail -1)
   echo "RULE3 KIT: ${ns:0:200}"
-  echo "$ns" | grep -qE "([0-9]+) define the self: \1 identical pick-any copies, 0 T3" || echo "$ns" | grep -qE " 0 define the self" || { echo "STOP: rule 3 kit whose step 6b new-self definers are not all identical pick-any copies"; bad=1; }
+  [ -n "$ONE" ] || echo "$ns" | grep -qE "([0-9]+) define the self: \1 identical pick-any copies, 0 T3" || echo "$ns" | grep -qE " 0 define the self" || { echo "STOP: rule 3 kit whose step 6b new-self definers are not all identical pick-any copies"; bad=1; }
   grep -qiE "home( change)?s?.{0,80}(0x)?[0-9A-Fa-f]{8}|(each|the|[a-z]+) (rows?|selfs?|selves) becomes? the pick-any homes?" $KD/README.md || { echo "STOP: rule 3 kit README does not list its home(s)"; bad=1; }
   grep -qiE "gthin|deleting destructor home" $KD/README.md && echo "NOTE: gthin shape: only the 5-home mini-pilot is allowed until main rules"
 fi
@@ -37,4 +38,5 @@ if grep -q 'generated:link-only' $KD/DESCRIPTIVE.tsv 2>/dev/null; then
 fi
 [ $bad = 1 ] && [ "$MODE" != force ] && exit 1
 [ "$MODE" = dry ] && exit 0
+[ -n "$ONE" ] && echo "pre-checked by the builder; full gate at landing" > $KD/ONE_GATE
 export QK_PLAN=LF; bash $S/commit_kit_wt.sh $K $D $T "$SUBJ" 2>&1 | tail -2

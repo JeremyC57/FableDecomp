@@ -1,0 +1,128 @@
+address	group	status	current_self	method	lead	extra	claimed_by
+0041a7c0	1	split_unknown	?GFToScreen@GFScreen@@QAEPAU1@PBUV4@@@Z	hand:map_name	symbol map name for the self: map 7eef		
+0042b402	1	split_unknown	_SetMiniMapRegionExitTextOffsetX@8	hand:map_name	symbol map name for the self: map 7eef		
+004532c3	1	split_unknown	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	hand:map_name	symbol map name for the self: map 7eef		
+004532e6	1	split_unknown	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	hand:map_name	symbol map name for the self: map 7eef		
+00463334	1	split_unknown	?TransferMap@CPersistContext@@QAEXPBDAAUCStringLongMap@@ABJ@Z	hand:map_name	symbol map name for the self: map 7eef		
+00494168	1	split_unknown	?AddUBYTE@CGameEvent@@QAEPAV1@XZ	hand:map_name	symbol map name for the self: map 7eef		
+004ae200	1	split_unknown	??1CRetailTree_erase004ad690@@QAE@XZ	hand:map_name	symbol map name for the self: map 7eef		
+004dac5e	1	standin	?Get@T@@QAE_NXZ	hand:name_evidence	evidence:map_CAND;evidence:map_candidate		
+004dacaa	1	standin	?Get@T@@QAE_NXZ	hand:name_evidence	evidence:map_CAND;evidence:map_candidate		
+004dadca	1	standin	?Get@T@@QAE_NXZ	hand:name_evidence	evidence:map_CAND;evidence:map_candidate		
+004dae1d	1	standin	?Get@T@@QAE_NXZ	hand:name_evidence	evidence:map_CAND;evidence:map_candidate		
+004dd118	1	split_unknown	?OnReadFinished@@YIXPAUCActiveFile@@@Z	hand:map_name	symbol map name for the self: map 7eef		
+004de65d	1	standin	?Get@T@@QAE_NXZ	hand:name_evidence	evidence:map_CAND;evidence:map_candidate		
+004de6b3	1	standin	?Get@T@@QAE_NXZ	hand:name_evidence	evidence:map_CAND;evidence:map_candidate		
+004de73e	1	standin	?Get@T@@QAEHXZ	hand:name_evidence	evidence:map_CAND;evidence:map_candidate		
+004df8cb	1	split_unknown	?CopyBackBufferToTexture@CDisplayManager@@QAEPAVCTexture@@XZ	hand:map_name	symbol map name for the self: map 7eef		
+004e76df	1	split_unknown	?CopyBackBufferToTexture@CDisplayManager@@QAEPAVCTexture@@XZ	hand:map_name	symbol map name for the self: map 7eef		
+00512890	1	split_unknown	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	hand:map_name	symbol map name for the self: map 7eef		
+00529cc0	1	standin	?OnDie@CTCInventoryItem@@QAEXXZ	hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CTCInventoryItem		
+00529f30	1	standin	?OnDie@CTCInventoryItem@@QAEXXZ	hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CTCInventoryItem		
+0052d6b0	1	split_unknown	?find@CRetailTree_ulongkey@@QAE?AUiterator@1@ABK@Z	hand:map_name	symbol map name for the self: map 7eef		
+0052e1e0	1	split_unknown	??1CRetailTree_erase0052dca0@@QAE@XZ	hand:map_name	symbol map name for the self: map 7eef		
+0054e550	1	standin	?Get@T@@QAEHXZ	hand:name_evidence	evidence:rtti_class_header:CFrontEndScreen		
+00554130	1	standin	?Hook@T@@QAEXHH@Z	hand:name_evidence	evidence:rtti_class_header:CMorphingSprite		
+00554140	1	standin	?Hook@T@@QAEXH@Z	hand:name_evidence	evidence:rtti_class_header:CMorphingSprite		
+00555100	1	standin	?Set@T@@QAEXH@Z	hand:name_evidence	evidence:rtti_class_header:CMorphingSprite		
+00555110	1	standin	?GetAddr@T@@QAEPAUSub@@XZ	hand:name_evidence	evidence:rtti_class_header:CMorphingSprite		
+0055ad30	1	standin	?OnRightUnclicked@CClickable@@QAEXXZ	hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CClickable		
+0057f58e	1	split_unknown		hand:map_name	symbol map name for the self: map 7eef		
+00581114	1	split_unknown	?CopyBackBufferToTexture@@YIPAVCTexture@@PAVCDisplayManager@@@Z	hand:map_name	symbol map name for the self: map 7eef		
+0059ab5f	1	standin	?SetMiniMapRegionExitTextOffsetX@CRegion@@QAEPAV1@XZ	hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CRegion		
+0059b310	1	split_unknown	?AddUBYTE@CGameEvent@@QAEPAV1@XZ	hand:map_name	symbol map name for the self: map 7eef		
+005b1546	1	standin	?SetMiniMapRegionExitTextOffsetX@CRegion@@QAEPAV1@XZ	hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CRegion		
+005f939f	1	split_unknown		hand:map_name	symbol map name for the self: map 7eef		
+005fa530	1	standin	??0CUIMiniMapMarker@@QAE@XZ	hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CUIMiniMapMarker		
+005fc610	1	standin	_Forward	hand:name_evidence	evidence:rtti_class_header:CTCInventoryMap;evidence:map_CAND;evidence:map_candidate		
+00613510	1	standin	??0CUIMiniMapMarker@@QAE@XZ	hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CUIMiniMapMarker		
+0061a0c0	1	standin	?Get@T@@QAEDXZ	hand:name_evidence	evidence:rtti_class_header:CTCInventoryQuests;evidence:map_CAND;evidence:map_candidate	slot_name_check: ?GetIsEnabled@CTCInventoryQuests@@UBE_NXZ	
+00655a86	1	split_unknown	?pop_front@@YIXPAUMyList@@@Z	hand:map_name	symbol map name for the self: map 7eef		
+00655aa4	1	split_unknown	?pop_front@@YIXPAUMyList@@@Z	hand:map_name	symbol map name for the self: map 7eef		
+0065f1ad	1	split_unknown	?DoublyLinkedList_InitializeEmpty@@YIPAPAXPAPAXPAX1@Z	hand:map_name	symbol map name for the self: map 7eef		
+0065f1df	1	split_unknown	?DoublyLinkedList_InitializeEmpty@@YIPAPAXPAPAXPAX1@Z	hand:map_name	symbol map name for the self: map 7eef		
+0065f211	1	split_unknown	?DoublyLinkedList_InitializeEmpty@@YIPAPAXPAPAXPAX1@Z	hand:map_name	symbol map name for the self: map 7eef		
+0065f243	1	split_unknown	?DoublyLinkedList_InitializeEmpty@@YIPAPAXPAPAXPAX1@Z	hand:map_name	symbol map name for the self: map 7eef		
+0065f25e	1	split_unknown	?DoublyLinkedList_InitializeEmpty@@YIPAPAXPAPAXPAX1@Z	hand:map_name	symbol map name for the self: map 7eef		
+0065f279	1	split_unknown	?DoublyLinkedList_InitializeEmpty@@YIPAPAXPAPAXPAX1@Z	hand:map_name	symbol map name for the self: map 7eef		
+0065f294	1	split_unknown	?DoublyLinkedList_InitializeEmpty@@YIPAPAXPAPAXPAX1@Z	hand:map_name	symbol map name for the self: map 7eef		
+0065f2af	1	split_unknown	?DoublyLinkedList_InitializeEmpty@@YIPAPAXPAPAXPAX1@Z	hand:map_name	symbol map name for the self: map 7eef		
+0065f2ca	1	split_unknown	?DoublyLinkedList_InitializeEmpty@@YIPAPAXPAPAXPAX1@Z	hand:map_name	symbol map name for the self: map 7eef		
+0065f2e5	1	split_unknown	?DoublyLinkedList_InitializeEmpty@@YIPAPAXPAPAXPAX1@Z	hand:map_name	symbol map name for the self: map 7eef		
+00668c70	1	standin		hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CIntelligentPointer		
+0066c110	1	standin		hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CIntelligentPointer		
+006892c0	1	standin		hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CIntelligentPointer		
+0069c480	1	standin		hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CIntelligentPointer		
+006a6ad0	1	standin		hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CIntelligentPointer		
+006b2550	1	standin		hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CIntelligentPointer		
+006b5aa0	1	split_unknown	?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z	hand:map_name	symbol map name for the self: map 7eef		
+006c9de0	1	standin		hand:map_name	symbol map P1-P3 name (owner: map outranks catalog): rename with the map name		
+00718890	1	standin		hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CIntelligentPointer		
+007223a0	1	standin	?Get@T@@QAEHXZ	hand:name_evidence	evidence:rtti_class_header:CTCHeroMorph;evidence:map_CAND;evidence:map_candidate		
+007275b0	1	standin	?Get@T@@QAEHXZ	hand:name_evidence	evidence:map_CAND;evidence:map_candidate		
+007284f0	1	standin	?Get@T@@QAEHXZ	hand:name_evidence	evidence:rtti_class_header:CTCRandomAppearanceMorph;evidence:map_CAND;evidence:map_candidate		
+0072a610	1	standin	?Hook@T@@QAEXH@Z	hand:name_evidence	evidence:map_CAND;evidence:map_candidate	slot_name_check: ?OnActionUse@CTCActionUseBuyOrSteal@@UAEXAAVCThing@@@Z	
+0074f4b0	1	split_unknown	?Init@T@@QAEPAU1@HH@Z	hand:map_name	symbol map name for the self: map 7eef		
+0075edf0	1	standin	?Get@T@@QAEHXZ	hand:name_evidence	evidence:map_CAND;evidence:map_candidate		
+0075fbf0	1	standin	?Get@T@@QAEHXZ	hand:name_evidence	evidence:rtti_class_header:CTCCameraPointScriptedSpline;evidence:map_CAND;evidence:map_candidate		
+0077c860	1	standin	?Get@T@@QAE_NH@Z	hand:map_name	symbol map P1-P3 name (owner: map outranks catalog): rename with the map name		
+007b5310	1	standin		hand:map_name	symbol map P1-P3 name (owner: map outranks catalog): rename with the map name		
+007d7c30	1	standin	_Forward	hand:name_evidence	evidence:rtti_class_header:CTCTavernGameSpotTheAddition;evidence:map_CAND;evidence:map_candidate	slot_name_check: ?DrawBetAndMoney@CTCTavernGameSpotTheAddition@@UAEXABVCEnginePrimitivePrepareInfo@@MMMMMM@Z	
+007da0a0	1	standin	?Hook@T@@QAEXXZ	hand:name_evidence	evidence:rtti_class_header:CTCTavernGameCardBlackjack;evidence:map_CAND;evidence:map_candidate	slot_name_check: ?UpdateHighlightedCard@CTCTavernGameCardBlackjack@@UAEXXZ	
+007eff70	1	standin	?Hook@T@@QAEXH@Z	hand:name_evidence	evidence:rtti_class_header:CTCCarriedActionUseFishingRod;evidence:map_CAND;evidence:map_candidate		
+007f02f0	1	standin	?Hook@T@@QAEXH@Z	hand:name_evidence	evidence:rtti_class_header:CTCCarriedActionUseSpade;evidence:map_CAND;evidence:map_candidate		
+007f75b0	1	standin	_Forward	hand:name_evidence	evidence:map_CAND;evidence:map_candidate		
+008201d0	1	split_unknown		hand:map_name	symbol map name for the self: map 7eef		
+00861800	1	standin		hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CIntelligentPointer		
+00918fb0	1	standin		hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CIntelligentPointer		
+00936770	1	standin		hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CIntelligentPointer		
+0093e830	1	standin		hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CIntelligentPointer		
+0093ed60	1	standin		hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CIntelligentPointer		
+0093fa50	1	standin		hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CIntelligentPointer		
+00940550	1	standin		hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CIntelligentPointer		
+009407a0	1	standin		hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CIntelligentPointer		
+00943a60	1	standin		hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CIntelligentPointer		
+00945d80	1	standin		hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CIntelligentPointer		
+00946d80	1	standin		hand:map_name	symbol map P1-P3 name (owner: map outranks catalog): rename with the map name		
+009d3b70	1	standin	?OnDie@CTCInventoryItem@@QAEXXZ	hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CTCInventoryItem		
+009efff0	1	standin	?ScalarDeletingDestructor@CConsoleCommand@@QAEPAXI@Z	hand:map_name	symbol map P1-P3 name (owner: map outranks catalog): rename with the map name		
+00a02410	1	split_unknown	?ResizeArea@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@J@Z	hand:map_name	symbol map name for the self: map 7eef		
+00a0b980	1	standin	?Hook@T@@QAEXH@Z	hand:name_evidence	evidence:rtti_class_header:CSoundBankLH		
+00a0bd20	1	standin	?Get@T@@QAE_NH@Z	hand:name_evidence	evidence:rtti_class_header:CASoundBank		
+00a0bd30	1	standin	?Get@T@@QAE_NXZ	hand:name_evidence	evidence:rtti_class_header:CASoundBank		
+00a0bde0	1	standin	?Get@T@@QAEDXZ	hand:name_evidence	evidence:rtti_class_header:CSoundBankLH		
+00a21250	1	split_unknown	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	hand:map_name	symbol map name for the self: map 7eef		
+00a29e70	1	split_unknown	?Increment@CRetailTreeIterator@@QAEAAU1@XZ	hand:map_name	symbol map name for the self: map 7eef		
+00a39550	1	split_unknown	?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z	hand:map_name	symbol map name for the self: map 7eef		
+00a3bcd0	1	standin	?Get@T@@QAEHXZ	hand:name_evidence	evidence:rtti_class_header:CTextureRenderer		
+00a3bce0	1	standin	?Hook@T@@QAEXH@Z	hand:name_evidence	evidence:rtti_class_header:CTextureRenderer		
+00a3bcf0	1	standin	?Hook@T@@QAEXXZ	hand:name_evidence	evidence:rtti_class_header:CTextureRenderer		
+00a5e650	1	standin	?OnDie@CTCInventoryItem@@QAEXXZ	hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CTCInventoryItem		
+00aa71f0	1	standin	?OnDie@CTCInventoryItem@@QAEXXZ	hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CTCInventoryItem		
+00aa7210	1	standin	?OnDie@CTCInventoryItem@@QAEXXZ	hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CTCInventoryItem		
+00ab3fb0	1	split_unknown	?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z	hand:map_name	symbol map name for the self: map 7eef		
+00ae6430	1	split_unknown	?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z	hand:map_name	symbol map name for the self: map 7eef		
+00af70d0	1	standin	?ClearChildPrimitive@CEngineInternalPrimitive2DViewport@@QAEXK@Z	hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CEngineInternalPrimitive2DViewport		
+00af7170	1	standin	?ClearChildPrimitive@CEngineInternalPrimitive2DViewport@@QAEXK@Z	hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CEngineInternalPrimitive2DViewport		
+00c0f400	1	standin	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z	hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CTCCreatureNavigation		
+00c102b0	1	standin	?OnRightUnclicked@CClickable@@QAEXXZ	hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CClickable		
+00c151e0	1	standin	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z	hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CTCCreatureNavigation		
+00c1edb0	1	standin		hand:name_evidence	evidence:map_CAND;evidence:map_candidate		
+00c236a0	1	standin	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z	hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CTCCreatureNavigation		
+00c238c0	1	standin	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z	hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CTCCreatureNavigation		
+00c2ad60	1	standin	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z	hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CTCCreatureNavigation		
+00c2ae70	1	standin	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z	hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CTCCreatureNavigation		
+00c2af60	1	standin	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z	hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CTCCreatureNavigation		
+00c2c010	1	standin	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z	hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CTCCreatureNavigation		
+00c2dd10	1	standin	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z	hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CTCCreatureNavigation		
+00c36800	1	standin	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z	hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CTCCreatureNavigation		
+00c37f90	1	standin	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z	hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CTCCreatureNavigation		
+00c37fb0	1	standin	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z	hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CTCCreatureNavigation		
+00c3a760	1	standin	?Transfer@CThingNoiseDef@@QAIPAV1@PAVCPersistContext@@@Z	hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CThingNoiseDef		
+00c3a780	1	standin	?Transfer@CThingNoiseDef@@QAIPAV1@PAVCPersistContext@@@Z	hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CThingNoiseDef		
+00c3c980	1	split_unknown	?IsBetting@@YI_NPAVCTCTavernGame@@@Z	hand:map_name	symbol map name for the self: map 7eef		
+00c41530	1	split_unknown	?SetHeadTurnState@@YIXPAVCTCLook@@HJ@Z	hand:map_name	symbol map name for the self: map 7eef		
+00c415a0	1	split_unknown	?SetHeadTurnState@@YIXPAVCTCLook@@HJ@Z	hand:map_name	symbol map name for the self: map 7eef		
+00c45160	1	standin	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z	hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CTCCreatureNavigation		
+00c46a30	1	standin	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z	hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CTCCreatureNavigation		
+00f349b0	1	standin	?Resize@CPersistContext_TransferableVector@@UAEXK@Z	hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CPersistContext_TransferableVector		

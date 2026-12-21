@@ -1760,3 +1760,12 @@ Check before building: raw-scan the image for about 10 of the game rows in pool 
 - An anonymous-namespace class counts like any other: match by class name, because the `?A0x` hash differs between builds.
 - Found at the GEN_B05 review: 18 of its 24 rows had such a name (CCreatureAction_Kraken* / SummonerCharge* in FableWin.pdb). No other generated row, landed or queued, did.
 - `link_first/coordinator/slot_name_check.py KIT_DIR` checks it from the retail exe ($FABLE_EXE). ship.sh runs it on every kit with generated names, and force does not skip it. Generator lanes run it before their gate.
+
+## 2026-12-21 owner decision: the full landing gate runs once per kit
+- Owner, asked "Run the full check once per kit, at landing, instead of twice?": "Yes, once per kit". No check is dropped: a kit still lands only after `land_check.sh` prints GATES_PASS.
+- Builder (account A lanes): build as before (every row compiles and matches, copies compared), then run the pre-check on a clean tree and keep its log:
+  `LAND_PRE=1 bash <kit>/land_check.sh $OUT > <kit>/logs/precheck.log 2>&1`, which ends with `KIT_<kit>_PRECHECK_PASS`. It takes about a minute (steps 0 to 3 and the tracker). Reset the tree afterwards.
+  Do not run the full gate, and do not use a gate slot. The source-file check for helper rows (line records), slot_name_check and the pick-any variant screen stay the builder's work.
+- Coordinator: reviews the kit, then `ship.sh`, which marks it ONE_GATE. The landing runs the full gate, and land_followon also stops when step 6b finds a definer of a new self that is not identical, unless the coordinator put DIFFCOPY_OK.txt in the kit.
+- `landq4.sh` sets a refused kit aside ($S/landq.aside, reason included) and goes on. Two refusals in a row, a failed commit or an incomplete restore still stop the queue.
+- Account B builds on its own machine and keeps its own full gate.

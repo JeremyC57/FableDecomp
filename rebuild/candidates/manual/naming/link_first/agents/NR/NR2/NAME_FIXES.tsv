@@ -1,0 +1,61 @@
+address	landed	right_name	evidence
+0048d7c0	??1CKeyedDefStringTable@@QAE@XZ	??1CHeroLogBook@@QAE@XZ	PDB name (listed); see the PROPOSALS.tsv row that calls it
+00642a60	??1CResourceHolder_00642a60@@QAE@XZ	??1CMinimapData@@QAE@XZ	PDB name (listed); see the PROPOSALS.tsv row that calls it
+006b5b80	??1CBufferPairTriple_006b5b80@@QAE@XZ	??1CThemeChannel@CIDrawEnvironmentParams@@QAE@XZ	PDB name (listed); see the PROPOSALS.tsv row that calls it
+00a46d90	?CMiniMapDisplay_ClearPrimitiveHandles@@YIXPAVCMiniMapDisplay@@@Z	??1CShared@C3DSkeletalMorphParameter@@QAE@XZ	PDB name (listed); see the PROPOSALS.tsv row that calls it
+008f9780	??1LSocket@@QAE@XZ	??1LSocket@LHNetworkLib@@QAE@XZ	PDB name (listed); see the PROPOSALS.tsv row that calls it
+0076b0e0	??1CRetailVector_SPairCMember_0099eae020@@QAE@XZ	??1?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@QAE@XZ	PDB name (listed); see the PROPOSALS.tsv row that calls it
+004d6902	@FableDestVal_004d6902@4	??1?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@QAE@XZ	PDB name (listed); see the PROPOSALS.tsv row that calls it
+00cd27b4	@FableDestVal_00cd27b4@4	??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ	PDB name (listed); see the PROPOSALS.tsv row that calls it
+00ca7a20	??1CTCGraphicAppearanceAnimatedMesh_00ca7a20@@QAE@XZ	??1CEnumPins@@UAE@XZ	symbol map LIB tier (strmbase); stores CEnumPins table 012bf69c
+00c109b0	??_GCCardPositionsDef@@UAEPAXI@Z	??_Glogic_error@std@@UAEPAXI@Z	slot 0 of 012b263c, whose slot 1 is ?what@logic_error@std@@; 00c13840 binds ??_7logic_error@std@@6B@ to that table. The PDB name ??_GCCardPositionsDef belongs to a game class with the same shape
+00c108e0	??0CCardPositionsDef@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z	stores 012b263c, copies the string to +0xc
+00c10940	??1CCardPositionsDef_00c10940@@UAE@XZ	??1logic_error@std@@UAE@XZ	stores 012b263c, destroys the string at +0xc, then ~exception
+00c10a10	?Dtor@CChunkedFileChunk@@QAEXXZ	??1length_error@std@@UAE@XZ	stores 012b2644, jmp ~logic_error
+00c331a0	??1CScriptDefinitionManager@@QAE@XZ	??1CSalBuffer@@UAE@XZ	SDK, see row 00c3c810
+00c33330	??_GCUnprovenBackendAudioSource_00C331A0@@UAEPAXI@Z	??_ECSalBuffer@@UAEPAXI@Z	SDK vector form, 0x40-byte elements, slot 0 of 012b4f84
+00c33120	??1CVtable_012b4f74@@UAE@XZ	??1CSalBufferBase@@UAE@XZ	SDK; stores 012b4f74, calls Release 00c3c450
+00c33170	?VecDel@T@@QAEPAXI@Z	??_GCSalBufferBase@@UAEPAXI@Z	SDK; calls 00c33120, slot 0 of 012b4f74
+00c3c720	?Close@CVtable_012b4f84@@UAEXXZ	?Release@CSalBuffer@@UAEXXZ	SDK slot order of ??_7CSalBuffer (after the CCodaObject slots)
+00c3c450	?Close@CVtable_012b4f74@@UAEXXZ	?Release@CSalBufferBase@@UAEXXZ	SDK; slot 1 of 012b4f74
+00c3cb30	??1CTCFishingSpot@@QAE@XZ	??1CCodaContext@@UAE@XZ	SDK, see row 00c3cbb0
+00c3d7d0	??0SExpSpendUndo_00c3d7d0@@QAE@XZ	??0CCodaContext@@QAE@XZ	SDK, see row 00c3cbb0
+00c3d160	?Cleanup@CVtable_012B5870@@QAEXXZ	?Release@CCodaContext@@UAEXXZ	SDK body: four CCodaObjectList::Release, then the four objects at +8.. deleted with flag 3
+00c3efa0	??0CLimitedMixBuffer@@QAE@XZ	??0CSalMixerLimiter@@QAE@XZ	SDK, a caller already binds it
+00c3f660	??0C3DAnimationUtil@@QAE@XZ	??0CSalMixerLimiterMMX@@QAE@XZ	SDK 18-byte ctor, stores 012b5d40
+00c3f7b0	??0C3DAnimationUtil@@QAE@XZ	??0CSalMixerLimiterSSE2@@QAE@XZ	SDK 18-byte ctor, stores 012b5de0
+00c59250	??_GCMixBuffer@@UAEPAXI@Z	??_GCSalMixer@@UAEPAXI@Z	SDK; slot 0 of 012b8f38, slot 10 is landed ?GetFrame@CSalMixer
+00c54090	??0CAIStateGroupBase_00c54090@@QAE@XZ	??0CSalSwReverb@@QAE@XZ	SDK: base ctor, table, reverb engine member at +0x2f8 (ctor 00c6afc0)
+00c54110	??1CScriptDefinitionManager_00c54110@@QAE@XZ	??1CSalSwReverb@@UAE@XZ	SDK pair of 00c54090
+00c6ad70	?SetCapacity@@YIPAVCSimpleMemoryPool@@PAV1@@Z	??0CSalBaseReverb@@QAE@XZ	stores 012b95c4, called by the two concrete reverb ctors only
+00c71710	??0CAudioContextEAX@@QAE@XZ	??0CSalOpenALReverb@@QAE@XZ	SDK, see row 00c71cd0
+00c71cf0	??1CAudioContextEAX@@QAE@XZ	??1CSalOpenALReverb@@UAE@XZ	SDK, see row 00c71cd0
+00c71820	?DisableReverb@CAudioContextEAX@@UAEXXZ	?Release@CSalOpenALReverb@@UAEXXZ	SDK body, instruction for instruction
+00c69660	??0CDspGain@@QAE@XZ	??0CFloatFilter@@QAE@XZ	SDK; table 012b9578, members +0x6c / +0x80 of CFloatReverbDspEngine
+00c69680	??1CDspGain@@UAE@XZ	??1CFloatFilter@@UAE@XZ	same
+00c696a0	??_GCDspGain@@UAEPAXI@Z	??_GCFloatFilter@@UAEPAXI@Z	same
+00c69720	??0CReverbDelay@@QAE@XZ	??0CFloatEcho@@QAE@XZ	SDK; table 012b957c, member +0x248 of CFloatReverbDspEngine
+00c69740	??1CReverbDelay@@UAE@XZ	??1CFloatEcho@@UAE@XZ	same
+00c69780	??_GCReverbDelay@@UAEPAXI@Z	??_GCFloatEcho@@UAEPAXI@Z	same
+00c697a0	??0CReverbPreDelay@@QAE@XZ	??0CFloatPitch@@QAE@XZ	SDK; table 012b9580, member +0x1e0 of CFloatReverbDspEngine
+00c697c0	??1CReverbPreDelay@@UAE@XZ	??1CFloatPitch@@UAE@XZ	same
+00c69800	??_GCReverbPreDelay@@UAEPAXI@Z	??_GCFloatPitch@@UAEPAXI@Z	same
+00c698b0	??_GCVtable_012b9584@@UAEPAXI@Z	??_GCFloatReverbConstants@@UAEPAXI@Z	SDK; table 012b9584, member +0x28 of CFloatReverbDspEngine
+00c69870	??1CVtable_012b9584@@UAE@XZ	??1CFloatReverbConstants@@UAE@XZ	same; stores the base CReverbConstants table 012b89c4
+00c69880	??0CCombFilter@@QAE@XZ	??0CFloatReflection@@QAE@XZ	SDK; table 012b9588, 4 x 0x14 at +0x1f8 of CFloatReverbDspEngine
+00c698a0	??1CCombFilter@@UAE@XZ	??1CFloatReflection@@UAE@XZ	same
+00c698d0	??0CReverbFilterTap@@QAE@XZ	??0CFloatShortReverbModule@@QAE@XZ	SDK, see row 00c69a10
+00c69930	??1CReverbFilterTap@@UAE@XZ	??1CFloatShortReverbModule@@UAE@XZ	same
+00c69990	??1CReverbDiffuserStage@@UAE@XZ	??1CFloatLongReverbModule@@UAE@XZ	SDK, see row 00c75590
+00c75530	??0CReverbDiffuserStage@@QAE@XZ	??0CFloatLongReverbModule@@QAE@XZ	same
+00c6a280	??0CReverbTapBank@@QAE@XZ	??0CFloatShortReverb@@QAE@XZ	SDK, see row 00c6a3b0
+00c6a2e0	??1CReverbTapBank@@UAE@XZ	??1CFloatShortReverb@@UAE@XZ	same
+00c75980	??0CReverbDiffuser@@QAE@XZ	??0CFloatLongReverb@@QAE@XZ	SDK; member +0x144 of CFloatReverbDspEngine, table 012bf080
+00c6a340	??1CReverbDiffuser@@UAE@XZ	??1CFloatLongReverb@@UAE@XZ	same: 2 x 0x28 at +0x40, 3 x 0x14 at +4
+00c75a00	??_GCReverbDiffuser@@UAEPAXI@Z	??_GCFloatLongReverb@@UAEPAXI@Z	same
+00c6a650	??0CReverbProcessor@@QAE@XZ	??0CFloatReverbDspEngine@@QAE@XZ	SDK, all member offsets equal; slots 3 and 4 of its table 012b9594 are already landed under this class
+00c6a780	??1CReverbProcessor@@UAE@XZ	??1CFloatReverbDspEngine@@UAE@XZ	same
+00c6a9f0	??_GCReverbProcessor@@UAEPAXI@Z	??_GCFloatReverbDspEngine@@UAEPAXI@Z	same
+00c74420	??0CVtable_012bf050@@QAE@XZ	??0CReverbDspProcessor@@QAE@XZ	SDK; base ctor of every DSP class above
+00c74450	??1CVtable_012bf050@@UAE@XZ	??1CReverbDspProcessor@@UAE@XZ	same
+00c77440	??0CVtable_012bf0c8@@QAE@XZ	??0CReverbDspEngine@@QAE@XZ	SDK; base ctor of CFloatReverbDspEngine
