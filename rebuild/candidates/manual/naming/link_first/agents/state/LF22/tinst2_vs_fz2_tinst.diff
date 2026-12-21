@@ -1,0 +1,60 @@
+--- /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/fz2/tools/tinst.py	2026-12-21 07:47:04.668982878 +0000
++++ tinst2.py	2026-12-21 08:54:05.600146558 +0000
+@@ -2,7 +2,7 @@
+ byte-identical to retail at T: new T source = B's declarations (directives, forward decls, type definitions; no function bodies) + one explicit
+ instantiation of X. Compile with T's catalog flags, grade X against retail, compare with B's copy (bytes + relocation names)."""
+ import sys,os,re,json,pickle,subprocess,collections,hashlib
+-HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
++HERE='/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/fz2/tools'; sys.path.insert(0,HERE)
+ import coff
+ S='/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad'
+ ROOT=S+'/fz2/tree'
+@@ -113,10 +113,27 @@
+     res,_=chunk(t,0,n)
+     return '\n'.join(res)+'\n'
+ def build(T,B,X,work):
+-    srcB=open(ROOT+'/rebuild/src/compiled/'+rec[PAR.get(B,B)]['src'],errors='replace').read()
++    import glob as _g
++    _bp=_g.glob(ROOT+'/rebuild/src/compiled/*/*/*_%s.cpp'%PAR.get(B,B))
++    if not _bp: return dict(status='NOBINDER')
++    srcB=open(_bp[0],errors='replace').read()
+     line,err=inst_line(X)
+     if not line: return dict(status='NOLINE',why=err)
+-    src=decls_only(srcB)+line+'\n'
++    dec=decls_only(srcB)
++    if os.environ.get('TINST_PRAGMA')=='head':
++        # LF22: the row keeps its HEAD optimize pragma (EXTRA_RULES 2026-12-20 ruling A, alignment): drop the binder's optimize pragmas, add
++        # #pragma optimize("s", on) after the declarations when the HEAD self source carries one
++        dec='\n'.join(l for l in dec.split('\n') if not re.match(r'\s*#\s*pragma\s+optimize',l))+'\n'
++        import glob as _g; _h=_g.glob(ROOT+'/rebuild/src/compiled/*/*/*_%s.cpp'%T); hsrc=open(_h[0],errors='replace').read() if _h else ''
++        if re.search(r'#\s*pragma\s+optimize\s*\(\s*"s"',hsrc): dec+='#pragma optimize("s", on)\n'
++    if os.environ.get('TINST_R4B'):
++        # LF22 (main ruling 2026-12-21): declaration-only R4b lines for debt helpers the leaf calls (stock R4b check in the kit build)
++        for l_ in open(os.environ['TINST_R4B']):
++            q_=l_.rstrip('\n').split('\t')
++            if q_[0]==T:
++                hl,_e=inst_line(q_[1])
++                if hl: dec+='template<> '+hl[len('template '):]+'\n'
++    src=dec+line+'\n'
+     want,flags=flags_of(T)
+     V.use_toolset(want); e=V.toolset_env(V.env())
+     os.makedirs(work,exist_ok=True)
+@@ -135,7 +152,17 @@
+     sf=selfobj.func(rec[T]['self']) if selfobj else None
+     sizeok = (sf is None) or len(sf[1])==n
+     grade='MATCH' if raw==ret and sizeok else ('RELOCATION_MATCH' if coff.mask(raw,rels)==coff.mask(ret,rels) and sizeok else 'DIFFER')
+-    bo=coff.Obj(S+'/fz2/probe/obj/'+PAR.get(B,B)+'.obj'); bf=bo.func(X)
++    bob=S+'/fz2/probe/obj/'+PAR.get(B,B)+'.obj'
++    if not os.path.exists(bob) or os.environ.get('TINST_BINDER_FRESH'):
++        # LF22: compile the binder row at the tree (its own catalog flags) when the FZ2 probe has no object for it
++        bob=f'{work}/{PAR.get(B,B)}.bind.obj'
++        if not os.path.exists(bob):
++            bw,bfl=flags_of(PAR.get(B,B)); V.use_toolset(bw); be=V.toolset_env(V.env())
++            bsp=f'{work}/{PAR.get(B,B)}.bind.cpp'; open(bsp,'w').write(V.vc71(srcB))
++            subprocess.run(([V.WINE] if V.WINE else [])+[str(V.CL_EXE)]+V.tool_args(['/nologo','/c']+bfl+['/Fo'+bob,bsp]),capture_output=True,text=True,errors='replace',env=be,timeout=300)
++            V.use_toolset('')
++        if not os.path.exists(bob): return dict(status='BINDER_FAIL',line=line)
++    bo=coff.Obj(bob); bf=bo.func(X)
+     ident = bf is not None and bf[0]==sel and bf[1]==raw and bf[2]==rels
+     # other shared COMDATs between new object and B
+     shared=[s for s in o.defs if s in bo.defs and s!=X and o.func(s) and o.func(s)[0]==2]
