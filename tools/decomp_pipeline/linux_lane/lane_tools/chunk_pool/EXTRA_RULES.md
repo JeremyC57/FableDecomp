@@ -1693,3 +1693,15 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   - Evidence: CLevelLoader's scalar deleting destructor 0x006C2E90 destroys member +0x14, which Ego_r.pdb types as ObjectList, list<CCountedPointer<CLevelLoader::CObject> >. So the higher twin 0x006C2D20 is ~list, and the lower 0x006C2CE0 is ~_List_base.
   - The landed 0x00742290 comment orders 0x00743250 / 0x00743B10 the same way.
   - Every apparently lone row turned out to have a byte twin over its callee (twin scan with call displacements masked), so lone rows are re-checked for a twin first.
+
+## 2026-12-21 advisor ruling (LF21): R4b declarations need a census binding from the leaf
+- The R4b check stays as it is, with no exception and no flag. Its census-binding condition is the only retail evidence that the declaration points at the right home.
+- Where a differing pick-any copy is referenced only from another pick-any COMDAT in the caller's unit, not from the leaf:
+  - Find the holder: dump the caller object's relocations to see which COMDAT carries the reference.
+  - If the leaf calls the holder and the census binds that call to the holder's home, declare the holder instead. The unit then emits neither copy, and the stock rule passes.
+  - The leaf must be unchanged, and every other COMDAT in the object must be unchanged apart from the dropped ones. LEAFEQ alone misses a sibling that used to inline the member.
+  - If the holder's home has not landed yet, hold and retry after it lands.
+  - If the holder differs from its home because of TU flags, hold under the TU-flag ruling (35870614a5).
+  - A new shared-header declaration-only opt-in needs the same evidence; it is not a way round the check.
+- Held rows stay claimed (LF1.txt or a held list that owned.py reads), so GEN batches never generate a name for a row whose T is fixed.
+- A sandwich whose T contradicts itself is no evidence: the T already has that member at another address. Those rows go back to GEN as Q/iii, with the contradiction in the note.
