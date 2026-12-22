@@ -67,7 +67,10 @@ Per edited row (build):
      coordinator ruling 2026-12-18, P3 tools patch). The `$L` map keys each leaf by its full mangled symbol read through the row's rename
      map (kit/lmap.py MAP), so a self respell of a row with a jump table pairs its labels;
   4. second-target refusal (tools01 A3.4 semantics): an external, non-placeholder P already bound at another target reverts the row;
-     an X the row binds at two targets reverts it (the rename would move both).
+     an X the row binds at two targets reverts it (the rename would move both). (account B, 2026-12-22) The row's own self is not external when
+     its new object defines P as a file static and holds no other symbol of that name: storage class 3 in the object's symbol table, since the
+     decorated name of a file static is the external one's (static_self; the landing's own reading, reloc_identity.second_target). A callee
+     pair keeps the refusal: there P is an external reference;
 A failed row is restored to HEAD (source and test) and each of its lines goes to LEFT.tsv with the reason.
 
 Kit (OUT): FILES.tsv (+ stage/), OWNERS.tsv, RENAME.tsv, LEAFEQ.tsv, SELF_SYMBOLS.tsv / RENAMED.tsv (self respells), TABLE_CHANGES.tsv
@@ -656,6 +659,8 @@ def build(a):
             far = tgt_of.get(p, set()) - {ln['target']}
             if far and not PER_TU.match(p) and not standin(p):   # (account B, B_SH_PLACEMENT_2) a name that changes owner inside this build
                 vac = handed_over(p, far, B, wit, P_, rows, L, hand); far -= set(vac); a._vac += [(o, p, t_, need) for t_, need in sorted(vac.items())]
+            if far and static_self(o, x, p, ln, P_.get(o + '#self') or '', nsy):
+                print('%s: its self %s is a file static in the new object; the name at %s is another function' % (o, p[:60], ','.join(sorted(far)[:3]))); continue
             if far and not PER_TU.match(p) and not standin(p): bad = 'second target: %s is already bound at %s' % (p[:60], ','.join(sorted(far)[:3])); break
         if bad: revert(bad); continue
         # 3. proof
@@ -1087,6 +1092,14 @@ def handed_over(p, far, B, wit, P_, rows, L, hand):
         if P_.get(t + '#self') == p: need.add(t)
         if need and all(gives(w, t) for w in need): out[t] = need
     return out
+
+def static_self(o, x, p, ln, hself, syms):
+    """(account B, 2026-12-22; first case 0x00C5C130, sal_levelToGain, which 0x00C54AE0 has too) True when the pair (x, p) is row o's own self at HEAD
+    (HSELF, at the row's own address) and every symbol named p in the row's new object (SYMS, objsyms) is a file static with a body: storage class 3
+    in a section. One external, weak or undefined entry of that name, or none at all, is False."""
+    if ln.get('self') != 'y' or not hself or x != hself or ln['target'] != o: return False
+    e = [s for s in syms.values() if s['name'] == p]
+    return bool(e) and all(s['cls'] == 3 and s['sec'] > 0 for s in e)
 
 def handover_open(vac, ok, tabset=None, tch=()):
     """The hand-overs (taker, P, T, rows) of the proven takers that did not come about: a row at the old address did not prove, or (TABSET given) the
