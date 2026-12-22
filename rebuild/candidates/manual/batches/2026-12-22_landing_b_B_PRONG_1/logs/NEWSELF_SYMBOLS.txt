@@ -1,0 +1,4 @@
+??$__uninitialized_copy@PAVCProng@CDefendingCombatantInfo@@PAV12@@std@@YIPAVCProng@CDefendingCombatantInfo@@PAV12@00ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAVCProng@CDefendingCombatantInfo@@IV12@@std@@YIPAVCProng@CDefendingCombatantInfo@@PAV12@IABV12@ABU__false_type@0@@Z
+?_M_insert_overflow@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@IAEXPAVCProng@CDefendingCombatantInfo@@ABV34@ABU__false_type@2@I_N@Z
+?push_back@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAEXABVCProng@CDefendingCombatantInfo@@@Z

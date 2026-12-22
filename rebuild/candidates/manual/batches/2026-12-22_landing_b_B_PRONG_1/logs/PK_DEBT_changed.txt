@@ -1,0 +1,3 @@
+006ec380 no-home debt copy changed: ??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+006f10f0 no-home debt copy changed: ??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+006f1180 no-home debt copy changed: ??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z

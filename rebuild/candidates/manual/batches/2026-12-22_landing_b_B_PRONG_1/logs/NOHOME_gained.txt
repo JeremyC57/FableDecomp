@@ -1,0 +1,60 @@
+006ec380	??$_Construct@VCProng@CDefendingCombatantInfo@@V12@@std@@YAXPAVCProng@CDefendingCombatantInfo@@ABV12@@Z	listed: unbooked, unreached
+006ec380	??$_Destroy@PAVCProng@CDefendingCombatantInfo@@@std@@YAXPAVCProng@CDefendingCombatantInfo@@0@Z	listed: unbooked, unreached
+006ec380	??$_Destroy@VCProng@CDefendingCombatantInfo@@@std@@YAXPAVCProng@CDefendingCombatantInfo@@@Z	listed: unbooked, unreached
+006ec380	??$__destroy@PAVCProng@CDefendingCombatantInfo@@V12@@std@@YAXPAVCProng@CDefendingCombatantInfo@@00@Z	listed: unbooked, unreached
+006ec380	??$__destroy_aux@PAVCProng@CDefendingCombatantInfo@@@std@@YAXPAVCProng@CDefendingCombatantInfo@@0ABU__false_type@0@@Z	listed: unbooked, unreached
+006ec380	??$max@I@std@@YAABIABI0@Z	listed: unbooked, unreached
+006ec380	??0?$_STLP_alloc_proxy@PAVCProng@CDefendingCombatantInfo@@V12@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAE@ABV?$allocator@VCProng@CDefendingCombatantInfo@@@1@PAVCProng@CDefendingCombatantInfo@@@Z	listed: unbooked, unreached
+006ec380	??0?$_Vector_base@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAE@ABV?$allocator@VCProng@CDefendingCombatantInfo@@@1@@Z	listed: unbooked, unreached
+006ec380	??0?$allocator@VCProng@CDefendingCombatantInfo@@@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+006ec380	??0?$allocator@VCProng@CDefendingCombatantInfo@@@std@@QAE@XZ	listed: unbooked, unreached
+006ec380	??0?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAE@ABV?$allocator@VCProng@CDefendingCombatantInfo@@@1@@Z	listed: unbooked, unreached
+006ec380	??0CProng@CDefendingCombatantInfo@@QAE@ABVC3DVector@@@Z	listed: unbooked, unreached
+006ec380	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached
+006ec380	??1?$_STLP_alloc_proxy@PAVCProng@CDefendingCombatantInfo@@V12@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+006ec380	??1?$_Vector_base@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+006ec380	??1?$allocator@VCProng@CDefendingCombatantInfo@@@std@@QAE@XZ	listed: unbooked, unreached
+006ec380	??1?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+006ec380	??1CProng@CDefendingCombatantInfo@@QAE@XZ	listed: unbooked, unreached
+006ec380	??_GCProng@CDefendingCombatantInfo@@QAEPAXI@Z	listed: unbooked, unreached
+006ec380	?_M_set@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@IAEXPAVCProng@CDefendingCombatantInfo@@00@Z	listed: unbooked, unreached
+006ec380	?allocate@?$allocator@VCProng@CDefendingCombatantInfo@@@std@@QAEPAVCProng@CDefendingCombatantInfo@@IPBX@Z	listed: unbooked, unreached
+006ec380	?begin@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ	listed: unbooked, unreached
+006ec380	?deallocate@?$allocator@VCProng@CDefendingCombatantInfo@@@std@@QAEXPAVCProng@CDefendingCombatantInfo@@I@Z	listed: unbooked, unreached
+006ec380	?size@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QBEIXZ	listed: unbooked, unreached
+006ec380	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	booked addr EQ (004d6915, reached)
+006f10f0	??$_Construct@VCProng@CDefendingCombatantInfo@@V12@@std@@YAXPAVCProng@CDefendingCombatantInfo@@ABV12@@Z	listed: unbooked, unreached
+006f10f0	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	booked addr EQ (004d6915, reached)
+006f1180	??$_Construct@VCProng@CDefendingCombatantInfo@@V12@@std@@YAXPAVCProng@CDefendingCombatantInfo@@ABV12@@Z	listed: unbooked, unreached
+006f1180	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	booked addr EQ (004d6915, reached)
+006f3f00	??$_Construct@VCProng@CDefendingCombatantInfo@@V12@@std@@YIXPAVCProng@CDefendingCombatantInfo@@ABV12@@Z	listed: unbooked, unreached
+006f3f00	??$_Destroy@VCProng@CDefendingCombatantInfo@@@std@@YIXPAVCProng@CDefendingCombatantInfo@@@Z	listed: unbooked, unreached
+006f3f00	??$__destroy@PAVCProng@CDefendingCombatantInfo@@V12@@std@@YIXPAVCProng@CDefendingCombatantInfo@@00@Z	listed: unbooked, unreached
+006f3f00	??$__destroy_aux@PAVCProng@CDefendingCombatantInfo@@@std@@YIXPAVCProng@CDefendingCombatantInfo@@0ABU__false_type@0@@Z	listed: unbooked, unreached
+006f3f00	??$max@I@std@@YIABIABI0@Z	listed: unbooked, unreached
+006f3f00	??0C3DVector@@QAE@ABV0@@Z	listed: unbooked, unreached
+006f3f00	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached
+006f3f00	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ	listed: unbooked, unreached
+006f3f00	??1CProng@CDefendingCombatantInfo@@QAE@XZ	listed: unbooked, unreached
+006f3f00	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	booked addr EQ (004d6915, reached)
+006f3f00	??_GCProng@CDefendingCombatantInfo@@QAEPAXI@Z	listed: unbooked, unreached
+006f3f00	?_M_set@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@IAEXPAVCProng@CDefendingCombatantInfo@@00@Z	listed: unbooked, unreached
+006f3f00	?allocate@?$allocator@VCProng@CDefendingCombatantInfo@@@std@@QAEPAVCProng@CDefendingCombatantInfo@@IPBX@Z	listed: unbooked, unreached
+006f3f00	?deallocate@?$allocator@VCProng@CDefendingCombatantInfo@@@std@@QAEXPAVCProng@CDefendingCombatantInfo@@I@Z	listed: unbooked, unreached
+006f3f00	?size@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QBEIXZ	listed: unbooked, unreached
+006f42a0	??$_Construct@VCProng@CDefendingCombatantInfo@@V12@@std@@YAXPAVCProng@CDefendingCombatantInfo@@ABV12@@Z	listed: unbooked, unreached
+006f42a0	??$_Destroy@PAVCProng@CDefendingCombatantInfo@@@std@@YAXPAVCProng@CDefendingCombatantInfo@@0@Z	listed: unbooked, unreached
+006f42a0	??$_Destroy@VCProng@CDefendingCombatantInfo@@@std@@YAXPAVCProng@CDefendingCombatantInfo@@@Z	listed: unbooked, unreached
+006f42a0	??$__destroy@PAVCProng@CDefendingCombatantInfo@@V12@@std@@YAXPAVCProng@CDefendingCombatantInfo@@00@Z	listed: unbooked, unreached
+006f42a0	??$__destroy_aux@PAVCProng@CDefendingCombatantInfo@@@std@@YAXPAVCProng@CDefendingCombatantInfo@@0ABU__false_type@0@@Z	listed: unbooked, unreached
+006f42a0	??$max@I@std@@YAABIABI0@Z	listed: unbooked, unreached
+006f42a0	??0C3DVector@@QAE@ABV0@@Z	listed: unbooked, unreached
+006f42a0	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached
+006f42a0	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ	listed: unbooked, unreached
+006f42a0	??1CProng@CDefendingCombatantInfo@@QAE@XZ	listed: unbooked, unreached
+006f42a0	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	booked addr EQ (004d6915, reached)
+006f42a0	??_GCProng@CDefendingCombatantInfo@@QAEPAXI@Z	listed: unbooked, unreached
+006f42a0	?_M_set@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@IAEXPAVCProng@CDefendingCombatantInfo@@00@Z	listed: unbooked, unreached
+006f42a0	?allocate@?$allocator@VCProng@CDefendingCombatantInfo@@@std@@QAEPAVCProng@CDefendingCombatantInfo@@IPBX@Z	listed: unbooked, unreached
+006f42a0	?deallocate@?$allocator@VCProng@CDefendingCombatantInfo@@@std@@QAEXPAVCProng@CDefendingCombatantInfo@@I@Z	listed: unbooked, unreached
+006f42a0	?size@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QBEIXZ	listed: unbooked, unreached

@@ -1729,8 +1729,6 @@ _JR_Helper@8	00687d50	006a40b0
 ?FreeTree_CTreeOwner_006efc30@CTreeOwner_006efc30@@QAEXPAUSNode@@@Z	006efc30	006efc30
 ?Erase@CRetailTree_erase006efc30@@QAEXPAUnode@1@@Z	006efc30	006f19a0
 ?EraseSubtree@CSpeechGroupInfoMap@@QAEXPAUSRbTreeNode@@@Z	006efc30	006f2f60
-??0CElement28_006eff60@@QAE@ABU0@@Z	006eff60	006f42a0
-?InsertGrow@CRetailVector_CElement28_006eff60@@QAEXPAUCElement28_006eff60@@ABU2@ABUSScalarTag@@K_N@Z	006f3f00	006f42a0
 ??0CAttackerMap@@QAE@ABU0@@Z	006f33a0	006f46d0
 ??0CCombatRingVector@@QAE@ABU0@@Z	006f43c0	006f46d0
 ??0CCountedPointerSequenceVector@@QAE@ABU0@@Z	006f19f0	006f4990
@@ -5698,7 +5696,6 @@ _wcsrchr	00bfedb2	009a5340
 ?CullNullFollowers@CTCRegionFollower@@IAEXXZ	006aecf0	006aee40
 ?GetNextExperienceFallbackMultiplier@CTCHeroExperience@@ABEJXZ	006d7430	006d74b0
 ??0CProng@@QAE@ABU0@@Z	006eff60	006ec380
-?_M_insert_overflow@CProngVector@@QAEXPAUCProng@@ABU2@ABU__false_type@@K_N@Z	006f3f00	006ec380
 ??$GetSubDef@VCEntitySoundDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCEntitySoundDef@@@@@Z	0065f604	00730a00
 ?GetPSoundPair@CSoundMap@@QBEPBVCSoundPair@@ABVCCharString@@@Z	0065fba4	00730a00
 ?PlayAttachedSample@CTCSoundPlayer@@QAEKABVCSoundPair@@ABVCSoundInit@@_N22@Z	0066b280	00730a00
@@ -6684,9 +6681,6 @@ _g_FableImeSymbolTranslucence_013B7CF1	013b7cf1	00405350
 ?gPreviousProgress_013b89e0@@3UProgressPointer@@A	013b89e0	0049e7c0
 ?AllocateCopy@?$Vector@URecord40_004e711e@@@@QAEPAURecord40_004e711e@@IPBU2@0@Z	004e7279	004e711e
 ?Dispose@?$Vector@URecord40_004e711e@@@@QAEXXZ	004e726b	004e711e
-??0Element_006f3f00@@QAE@ABU0@@Z	006eff60	006f3f00
-?UninitializedCopy@@YIPAUElement_006f3f00@@PBU1@0PAU1@ABUTag_006f3f00@@@Z	006f10f0	006f3f00
-?UninitializedFill@@YIPAUElement_006f3f00@@PAU1@IABU1@ABUTag_006f3f00@@@Z	006f1180	006f3f00
 ?ClearList@@YIXPAX@Z	004b8050	0074ab00
 ?CreatureCount_013bad54@@3HA	013bad54	0074ab00
 ?GeneratorVtable_01268c24@@3PAIA	01268c24	0074ab00
@@ -47524,3 +47518,8 @@ _CODA_3DSourceSetConeAngles@12	00c34180	00c34180
 ?Match@CReactionMatch_Sphere@@UAEMABVCOpinionSet@@@Z	00700400	00700400
 ?WriteData@CBankFile@@AAEXKAAVCDataInputStream@@KK@Z	009cd330	009cd330
 ??_GCGroundNavigatorExternalInterface@@UAEPAXI@Z	006ce710	006ce710
+?_M_insert_overflow@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@IAEXPAVCProng@CDefendingCombatantInfo@@ABV34@ABU__false_type@2@I_N@Z	006f3f00	006ec380
+??0CProng@CDefendingCombatantInfo@@QAE@ABV01@@Z	006eff60	006ec380
+??$__uninitialized_copy@PAVCProng@CDefendingCombatantInfo@@PAV12@@std@@YIPAVCProng@CDefendingCombatantInfo@@PAV12@00ABU__false_type@0@@Z	006f10f0	006f10f0
+??$__uninitialized_fill_n@PAVCProng@CDefendingCombatantInfo@@IV12@@std@@YIPAVCProng@CDefendingCombatantInfo@@PAV12@IABV12@ABU__false_type@0@@Z	006f1180	006f1180
+?push_back@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAEXABVCProng@CDefendingCombatantInfo@@@Z	006f42a0	006f42a0

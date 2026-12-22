@@ -1,0 +1,15 @@
+addr       parity           behav  name
+006ec380   RELOCATION_MATCH PASS   CCombatRing
+
+WINS: 1
+  006ec380 RELOCATION_MATCH CDefendingCombatantInfo::CCombatRing::??0CCombatRing@CDefendingCombatantInfo@@QAE@JABVCCombatTypeDef@@@Z
+addr       parity           behav  name
+006f10f0   RELOCATION_MATCH PASS   UninitCopy_CProng_006f10f0
+
+WINS: 1
+  006f10f0 RELOCATION_MATCH _global::??$__uninitialized_copy@PAVCProng@CDefendingCombatantInfo@@PAV12@@std@@YIPAVCProng@CDefendingCombatantInfo@@PAV12@00ABU__false_type@0@@Z
+addr       parity           behav  name
+006f1180   RELOCATION_MATCH PASS   __uninitialized_fill_n
+
+WINS: 1
+  006f1180 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAVCProng@CDefendingCombatantInfo@@IV12@@std@@YIPAVCProng@CDefendingCombatantInfo@@PAV12@IABV12@ABU__false_type@0@@Z

@@ -1,0 +1,15 @@
+??$_Construct@VCProng@CDefendingCombatantInfo@@V12@@std@@YIXPAVCProng@CDefendingCombatantInfo@@ABV12@@Z
+??$_Destroy@VCProng@CDefendingCombatantInfo@@@std@@YIXPAVCProng@CDefendingCombatantInfo@@@Z
+??$__destroy@PAVCProng@CDefendingCombatantInfo@@V12@@std@@YIXPAVCProng@CDefendingCombatantInfo@@00@Z
+??$__destroy_aux@PAVCProng@CDefendingCombatantInfo@@@std@@YIXPAVCProng@CDefendingCombatantInfo@@0ABU__false_type@0@@Z
+??$max@I@std@@YIABIABI0@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+??1CProng@CDefendingCombatantInfo@@QAE@XZ
+??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+??_GCProng@CDefendingCombatantInfo@@QAEPAXI@Z
+?_M_set@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@IAEXPAVCProng@CDefendingCombatantInfo@@00@Z
+?allocate@?$allocator@VCProng@CDefendingCombatantInfo@@@std@@QAEPAVCProng@CDefendingCombatantInfo@@IPBX@Z
+?deallocate@?$allocator@VCProng@CDefendingCombatantInfo@@@std@@QAEXPAVCProng@CDefendingCombatantInfo@@I@Z
+?size@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QBEIXZ

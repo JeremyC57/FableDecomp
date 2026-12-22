@@ -1,0 +1,11 @@
+addr       parity           behav  name
+006f3f00   WARN RELOC_NAME: ??$__uninitialized_copy@PAVCProng@CDefendingCombatantInfo@@PAV12@@std@@YIPAVCProng@CDefendingCombatantInfo@@PAV12@00ABU__false_type@0@@Z -> 006f10f0 labelled '_global::UninitCopy_CProng_006f10f0'
+006f3f00   RELOCATION_MATCH PASS   _M_insert_overflow_006f3f00
+
+WINS: 1
+  006f3f00 RELOCATION_MATCH std::vector<PackedRecordWithIntelligentPointer28>::?_M_insert_overflow@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@IAEXPAVCProng@CDefendingCombatantInfo@@ABV34@ABU__false_type@2@I_N@Z
+addr       parity           behav  name
+006f42a0   RELOCATION_MATCH PASS   PushBack_CElement28_006eff60_006f42a0
+
+WINS: 1
+  006f42a0 RELOCATION_MATCH _global::?push_back@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAEXABVCProng@CDefendingCombatantInfo@@@Z

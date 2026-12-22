@@ -1,0 +1,10 @@
+# leaf ?InsertGrow@?$Vector_006f3f00@UElement_006f3f00@@@@QAEXPAUElement_006f3f00@@ABU2@ABUTag_006f3f00@@I_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??2@YIPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0Tag_006f3f00@@QAE@XZ
+NEQ	NEQ	006f10f0	a	strong	55	131	y	y	?UninitializedCopy@@YIPAUElement_006f3f00@@PBU1@0PAU1@ABUTag_006f3f00@@@Z
+NEQ	NEQ	006f1180	a	strong	42	113	y	y	?UninitializedFill@@YIPAUElement_006f3f00@@PAU1@IABU1@ABUTag_006f3f00@@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1Element_006f3f00@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?Size@?$Vector_006f3f00@UElement_006f3f00@@@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??$Max@I@@YIABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GElement_006f3f00@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	37	-	n	n	?DestroyRange@@YIXPAUElement_006f3f00@@0ABUTag_006f3f00@@@Z

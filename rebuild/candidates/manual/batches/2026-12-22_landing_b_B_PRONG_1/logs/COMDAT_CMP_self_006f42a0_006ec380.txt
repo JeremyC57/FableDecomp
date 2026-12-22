@@ -1,0 +1,8 @@
+selection	2	2	same
+size	59	59	same
+value	0	0	same
+bytes	c6f558b48fe4c74477320383f0cf3eb6e2ac3f18	c6f558b48fe4c74477320383f0cf3eb6e2ac3f18	same
+relocs	2	2	same
+  reloc	+15	type 20	??0CProng@CDefendingCombatantInfo@@QAE@ABV01@@Z
+  reloc	+33	type 20	?_M_insert_overflow@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@IAEXPAVCProng@CDefendingCombatantInfo@@ABV34@ABU__false_type@2@I_N@Z
+IDENTICAL

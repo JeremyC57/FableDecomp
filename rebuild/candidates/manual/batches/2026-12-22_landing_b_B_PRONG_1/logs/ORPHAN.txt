@@ -1,0 +1,15 @@
+orphan check: 10 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14597 live self addresses added)
+orphan check: 10 symbols lose their last address
+orphan check: 27714 landed candidate objects
+orphan check: preprocessor cache 27700 hits, 14 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 27703 hits, 11 compiled ($S/orphan_cache)
+  ??$__uninitialized_fill_n@PAUCProng@@IU1@@std@@YIPAUCProng@@PAU1@IABU1@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CElement28_006eff60@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0Element_006f3f00@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow@?$Vector_006f3f00@UElement_006f3f00@@@@QAEXPAUElement_006f3f00@@ABU2@ABUTag_006f3f00@@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow@CRetailVector_CElement28_006eff60@@QAEXPAUCElement28_006eff60@@ABU2@ABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_CElement28_006eff60_006f42a0@CRetailVector_CElement28_006eff60@@QAEXABUCElement28_006eff60@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy_CProng_006f10f0@@YIPAUCProng@@PBU1@0PAU1@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitializedCopy@@YIPAUElement_006f3f00@@PBU1@0PAU1@ABUTag_006f3f00@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitializedFill@@YIPAUElement_006f3f00@@PAU1@IABU1@ABUTag_006f3f00@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@CProngVector@@QAEXPAUCProng@@ABU2@ABU__false_type@@K_N@Z: 0 landed objects define or reference it, 0 not cleared

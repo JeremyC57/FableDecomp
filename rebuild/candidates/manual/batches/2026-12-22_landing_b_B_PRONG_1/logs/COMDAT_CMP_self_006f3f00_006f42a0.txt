@@ -1,0 +1,13 @@
+selection	2	2	same
+size	257	257	same
+value	0	0	same
+bytes	677a1e200172b926b02566eeabc4a8b3f9a120c1	677a1e200172b926b02566eeabc4a8b3f9a120c1	same
+relocs	7	7	same
+  reloc	+42	type 20	_malloc
+  reloc	+68	type 20	??$__uninitialized_copy@PAVCProng@CDefendingCombatantInfo@@PAV12@@std@@YIPAVCProng@CDefendingCombatantInfo@@PAV12@00ABU__false_type@0@@Z
+  reloc	+7f	type 20	??0CProng@CDefendingCombatantInfo@@QAE@ABV01@@Z
+  reloc	+97	type 20	??$__uninitialized_fill_n@PAVCProng@CDefendingCombatantInfo@@IV12@@std@@YIPAVCProng@CDefendingCombatantInfo@@PAV12@IABV12@ABU__false_type@0@@Z
+  reloc	+b3	type 20	??$__uninitialized_copy@PAVCProng@CDefendingCombatantInfo@@PAV12@@std@@YIPAVCProng@CDefendingCombatantInfo@@PAV12@00ABU__false_type@0@@Z
+  reloc	+ca	type 20	??1CBaseIntelligentPointer@@UAE@XZ
+  reloc	+e1	type 20	_free
+IDENTICAL
