@@ -1,5 +1,5 @@
 // std::vector<CReverbEnvironmentEntry>::resize(unsigned int newSize) -- STLport one-argument resize: forward to resize(newSize, T()) with a zero-filled reverb environment
-// Leaf: resize
+// Leaf: ?resize@?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@QAEXI@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0046BF72, 38 bytes, `ret 4` (__fastcall: the vector in ecx, newSize on the stack).
 // Identity: the catalog label "$E1" is a stray; the only caller is GFSerialiseVectorBinaryIn<CReverbEnvironmentEntry>
 //   @ 0x0046BE89 (`out.resize(count)`), and the callee 0x0046BF98 is the two-argument resize(n, const T&) (landed under a
@@ -16,7 +16,8 @@ class CReverbEnvironmentEntry { public:
     float Params[21];                                       // +0x00
 };
 namespace std {
-template <class T> class vector {
+template <class T> class allocator;
+template <class T, class A = allocator<T> > class vector {
 public:
     T* _M_start;                                            // +0x00
     T* _M_finish;                                           // +0x04
@@ -24,7 +25,7 @@ public:
     void resize(unsigned int newSize, const T& x);         // 0x0046BF98
     void resize(unsigned int newSize);
 };
-template <class T> void vector<T>::resize(unsigned int newSize)
+template <class T, class A> void vector<T, A>::resize(unsigned int newSize)
 {
     resize(newSize, T());
 }

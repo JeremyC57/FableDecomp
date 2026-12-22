@@ -1,0 +1,9 @@
+# leaf ??$GFSerialiseVectorBinaryOut@VCAtmosBankEntry@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCAtmosBankEntry@@V?$allocator@VCAtmosBankEntry@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?TransferBinaryOut@CDefString@@QBEXAAVCDataOutputStream@@@Z
+EQ	EQ	0042d9d0	b,c	pickany	9	9	n	n	??0CDefString@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CAtmosBankEntry@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?TransferBinaryOut@?$CPersistTraits@VCAtmosBankEntry@@@@QAEXAAVCDataOutputStream@@ABVCAtmosBankEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCAtmosBankEntry@@V?$allocator@VCAtmosBankEntry@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	??0?$CPersistTraits@VCAtmosBankEntry@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCAtmosBankEntry@@V?$allocator@VCAtmosBankEntry@@@std@@@std@@QAEPAVCAtmosBankEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@VCAtmosBankEntry@@V?$allocator@VCAtmosBankEntry@@@std@@@std@@QAEAAVCAtmosBankEntry@@I@Z

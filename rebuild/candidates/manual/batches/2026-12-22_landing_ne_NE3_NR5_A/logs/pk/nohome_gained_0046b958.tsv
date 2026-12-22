@@ -1,0 +1,6 @@
+??0?$CPersistTraits@VCMusicSetEntry@@@@QAE@XZ
+??0CMusicSetEntry@@QAE@XZ
+??A?$vector@VCMusicSetEntry@@V?$allocator@VCMusicSetEntry@@@std@@@std@@QAEAAVCMusicSetEntry@@I@Z
+?TransferBinaryOut@?$CPersistTraits@VCMusicSetEntry@@@@QAEXAAVCDataOutputStream@@ABVCMusicSetEntry@@@Z
+?begin@?$vector@VCMusicSetEntry@@V?$allocator@VCMusicSetEntry@@@std@@@std@@QAEPAVCMusicSetEntry@@XZ
+?size@?$vector@VCMusicSetEntry@@V?$allocator@VCMusicSetEntry@@@std@@@std@@QBEIXZ

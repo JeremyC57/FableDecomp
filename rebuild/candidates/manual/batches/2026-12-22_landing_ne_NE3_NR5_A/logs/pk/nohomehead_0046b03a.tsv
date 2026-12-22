@@ -1,0 +1,8 @@
+??0?$CPersistTraits@VCAtmosBankEntry@@@@QAE@XZ
+??0CAtmosBankEntry@@QAE@XZ
+??A?$vector@VCAtmosBankEntry@@@std@@QAEAAVCAtmosBankEntry@@I@Z
+?IsValidPosition@CMemoryDataInputStreamReader@@SA_N_J@Z
+?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z
+?ReadCount@@YAXAAUCMemoryDataInputStreamReader@@PAJ@Z
+?begin@?$vector@VCAtmosBankEntry@@@std@@QAEPAVCAtmosBankEntry@@XZ
+?resize@?$vector@VCAtmosBankEntry@@@std@@QAEXI@Z

@@ -95542,7 +95542,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004453e0'
-        Module = '_gapscan'
+        Module = 'CCountedPointer<NPlayerGui::CMultiStatBar>'
         Source = '00/44/gapscan_sub004453e0_004453e0.cpp'
         TestSource = '00/44/gapscan_sub004453e0_004453e0_test.cpp'
         PassPattern = 'PASS_004453e0'

@@ -1,0 +1,8 @@
+??0?$CPersistTraits@VCMusicSetEntry@@@@QAE@XZ
+??0CMusicSetEntry@@QAE@XZ
+??A?$vector@VCMusicSetEntry@@@std@@QAEAAVCMusicSetEntry@@I@Z
+?IsValidPosition@CMemoryDataInputStreamReader@@SA_N_J@Z
+?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z
+?ReadCount@@YAXAAUCMemoryDataInputStreamReader@@PAJ@Z
+?begin@?$vector@VCMusicSetEntry@@@std@@QAEPAVCMusicSetEntry@@XZ
+?resize@?$vector@VCMusicSetEntry@@@std@@QAEXI@Z

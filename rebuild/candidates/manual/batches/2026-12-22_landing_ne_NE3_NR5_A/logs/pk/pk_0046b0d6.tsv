@@ -1,0 +1,4 @@
+# leaf ?TransferBinaryIn@?$CPersistTraits@VCAtmosBankEntry@@@@QAEXAAVCMemoryDataInputStream@@AAVCAtmosBankEntry@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	90	-	n	n	??$ReadType@K@CDataInputStream@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadULONG@CDataInputStream@@QAEKXZ

@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/46/C3DGroup2_C3DGroup2_0046aade.cpp: new local class SEmit (no shared header)

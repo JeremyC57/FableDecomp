@@ -1,58 +1,43 @@
-// GFSerialiseVectorBinaryOut(CDataOutputStream& stream, vector<CReverbEnvironmentEntry>& value) -- write the element count, then every reverb environment's 21 parameters as one raw 0x54-byte block
-// Leaf: GFSerialiseVectorBinaryOut
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0046BE4D, 60 bytes, `ret` (__fastcall: the stream in ecx, the vector in edx).
-// Identity: CSoundDef::Transfer (landed 0x0046A9CE) hands ReverbEnvironmentEntries (+0x6c) to CPersistContext::TransferBinary
-//   @ 0x0046BE1F, whose save half is this body; Ego_r.pdb ??$GFSerialiseVectorBinaryOut@VCReverbEnvironmentEntry@@...;
-//   CReverbEnvironmentEntry (0x54 bytes) = {float Params[21]}.
-// Callees: CDataOutputStream::WriteSLONG @ 0x00993EB0 (the count), the stream's virtual Write(const void*, long) (slot 4,
-//   `call [eax+10h]`; CFileDataOutputStream 0x00994480 / CMemoryDataOutputStream 0x00996CC0).
-// Shape: the generic template (landed 0x005C12A1) with the entry's traits inlined (`__forceinline`) to a single raw
-//   `stream.Write(value, sizeof(CReverbEnvironmentEntry))`; `count = value.size()` (`push 54h ; pop ecx ; idiv`), the byte
-//   offset in ebp, the count run down in ebx. Size TU, no frame pointer: `#pragma optimize("s", on)`.
-// Model: engine/CDataOutputStream.h is data-only (its vptr is a `void*`), so the writer is a local polymorphic view with the
-//   PDB's virtual slots (destructor, SetPosition, GetPosition, Close, Write) over the same {vptr, NewLine} layout;
-//   CReverbEnvironmentEntry is local (no engine header); the vector is STLport's three words.
-#include "fable_compiler.h"
-#pragma optimize("s", on)
+// GFSerialiseVectorBinaryOut<CReverbEnvironmentEntry>(CDataOutputStream& stream, vector<CReverbEnvironmentEntry>& value) -- write the element count, then every entry through its traits
+// Leaf: ??$GFSerialiseVectorBinaryOut@VCReverbEnvironmentEntry@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0046BE4D. 60 bytes, `ret` (__fastcall)
+// Identity: Ego_r.pdb / FableWin.pdb name this instance; the save arm of CPersistContext::TransferVector<CReverbEnvironmentEntry> 0x0046BE1F.
+// Callees: CDataOutputStream::WriteSLONG 0x00993EB0, the virtual CDataOutputStream::Write(const void*, long), slot 4.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRING
+#define FABLE_RETAIL_CDEFSTRING_TRANSFER
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CSOUNDDEF_MUSICSETENTRIES
+#define FABLE_RETAIL_CSOUNDDEF_ENTRY_VECTORS
+#define FABLE_RETAIL_CSOUNDDEF_ENTRY_CTORS            // default constructors of the entry classes
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CPERSISTTRAITS_BINARYOUT_CONSTREF
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CMemoryDataInputStream.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CSoundDef.h"
+#include "engine/CPersistTraits.h"
+#pragma optimize("s", on)                        // after the includes (GOTCHAS F519-3)
 
-class CCharStringData;
-class CDataOutputStream { public:
-    virtual ~CDataOutputStream();                     // slot 0
-    virtual void SetPosition(unsigned long position);       // slot 1
-    virtual unsigned long GetPosition() const;              // slot 2
-    virtual void Close();                                   // slot 3
-    virtual void Write(const void* data, long size);        // slot 4
-    CCharStringData* NewLine_PStringData;                   // +0x04
-    void WriteSLONG(long value);                            // 0x00993EB0
-};
-class CReverbEnvironmentEntry { public:
-    float Params[21];                                       // +0x00
-};
-namespace std {
-template <class T> class vector {
-public:
-    T* _M_start;                                            // +0x00
-    T* _M_finish;                                           // +0x04
-    T* _M_end_of_storage;                                   // +0x08
-    T* begin() { return _M_start; }
-    unsigned int size() const { return _M_finish - _M_start; }
-    T& operator[](unsigned int n) { return *(begin() + n); }
-};
+// The traits' writer is expanded here (`__forceinline`: this size unit would call a plain inline member).
+template<> FABLE_FORCEINLINE void CPersistTraits<CReverbEnvironmentEntry>::TransferBinaryOut(CDataOutputStream& stream, const CReverbEnvironmentEntry& value)
+{
+    stream.Write(&value, sizeof(CReverbEnvironmentEntry));
 }
-template <class T> struct CPersistTraits;
-template <> struct CPersistTraits<CReverbEnvironmentEntry> {
-    FABLE_FORCEINLINE void TransferBinaryOut(CDataOutputStream& stream, const CReverbEnvironmentEntry* value) const
-    {
-        stream.Write(value, sizeof(CReverbEnvironmentEntry));
-    }
-};
-template <class T>
-void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, std::vector<T>& value)
+
+template<class T>
+void FABLE_FASTCALL GFSerialiseVectorBinaryOut(CDataOutputStream& stream,std::vector<T>& value)
 {
     CPersistTraits<T> traits;
-    long count = value.size();
+    long count=value.size();
     stream.WriteSLONG(count);
-    for (long i = 0; i < count; ++i)
-        traits.TransferBinaryOut(stream, &value[i]);
+    for(long i=0;i<count;++i)
+        traits.TransferBinaryOut(stream,value[i]);
 }
-template void __fastcall GFSerialiseVectorBinaryOut<CReverbEnvironmentEntry>(CDataOutputStream& stream, std::vector<CReverbEnvironmentEntry>& value);
+template void FABLE_FASTCALL GFSerialiseVectorBinaryOut(CDataOutputStream&,std::vector<CReverbEnvironmentEntry>&);

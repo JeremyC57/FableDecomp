@@ -1,18 +1,14 @@
-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
-#pragma optimize("y",off)
-#pragma optimize("s",on)
-#include "engine/C3DVector.h"
-class CRightHandedSet { public: float m[9]; };
+// CArray<float>::CArray(unsigned int, const float&) -- the vector<float> fill constructor
+// Leaf: ??0?$CArray@M@@QAE@IABM@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00453210.
+// Identity: FableWin.pdb has the name (definition_manager.obj, the same two arguments, the same single call); the row stands in that compiland in retail too.
+// Callee: std::vector<float>::vector(size_type, const float&, const allocator<float>&) 0x004516E7, not reconstructed yet: declared only.
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+#define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22
+#define FABLE_RETAIL_STLP_VECTOR_FILL_OUTOFLINE
+#include "engine/CArray.h"
 
-void __stdcall GetLookDirHelper(C3DVector* out, CRightHandedSet* rhs, unsigned char* pb);
-
-class CTCCameraPointScripted { public:
-    CTCCameraPointScripted* GetLookDirection(C3DVector* out, CRightHandedSet* rhs);
-};
-
-CTCCameraPointScripted* CTCCameraPointScripted::GetLookDirection(C3DVector* out, CRightHandedSet* rhs)
-{
-    unsigned char local;
-    GetLookDirHelper(out, rhs, &local);
-    return this;
-}
+template CArray<float>::CArray(unsigned int, const float&);

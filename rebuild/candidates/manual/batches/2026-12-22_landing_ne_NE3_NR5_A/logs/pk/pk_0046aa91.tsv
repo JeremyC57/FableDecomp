@@ -1,0 +1,6 @@
+# leaf ??$GFSerialiseVectorBinaryOut@VCSoundBankEntry@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@@Z  source_a=yes  
+EQ	EQ	0042d9d0	b,c	pickany	9	9	n	n	??0CDefString@@QAE@XZ
+EQ	EQ	0046aade	a,b,c	pickany	18	18	y	y	??0CSoundBankEntry@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@QAEPAVCSoundBankEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@QBEIXZ
+EQ	EQ	0046abc4	b,c	pickany	18	18	n	n	??0?$CPersistTraits@VCSoundBankEntry@@@@QAE@XZ

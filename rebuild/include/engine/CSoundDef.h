@@ -6,19 +6,36 @@
 // PDB class keys/member names; native00417a58 strides20 and8, vectors3c/48.
 class CSoundBankEntry {
 public: unsigned long ID; CDefString Filename,SymbolFilename,LipSyncBankHandle; bool DVD;
+#ifdef FABLE_RETAIL_CSOUNDDEF_ENTRY_CTORS
+    // Opt-in (kit NE3_NR5_A, the persist rows of CSoundDef 0x0046AA63..0x0046BE89): the entries' default constructors, which build the DefaultVal of
+    // CPersistTraits<T> and STLport's resize temporary there. No layout change. This one is called out of line (0x0046AADE).
+    CSoundBankEntry();
+#endif
 };
-class CAtmosBankEntry { public: unsigned long ID; CDefString Filename; };
+class CAtmosBankEntry { public: unsigned long ID; CDefString Filename;
+#ifdef FABLE_RETAIL_CSOUNDDEF_ENTRY_CTORS
+    CAtmosBankEntry() : ID(0) {}
+#endif
+};
 #ifdef FABLE_RETAIL_CSOUNDDEF_MUSICSETENTRIES
 // Retail opt-in (chunk 1026, row 0x006BD9B0 CMusicManager::InternalUpdate): MusicSetEntries typed as the Ego_r.pdb
 // vector<CMusicSetEntry> (12-byte element: NormalMusicID +0, DangerMusicID +4, LoopCount +8; struct_layouts_egor.tsv). Retail
 // reads its STLport start / finish at +0x60 / +0x64 and divides the byte span by 12 (`imul 2AAAAAABh ; sar edx,1`). Same offsets.
-class CMusicSetEntry { public: long NormalMusicID; long DangerMusicID; long LoopCount; };
+class CMusicSetEntry { public: long NormalMusicID; long DangerMusicID; long LoopCount;
+#ifdef FABLE_RETAIL_CSOUNDDEF_ENTRY_CTORS
+    CMusicSetEntry() : NormalMusicID(0), DangerMusicID(0) {}         // LoopCount stays unset (retail)
+#endif
+};
 #endif
 #ifdef FABLE_RETAIL_CSOUNDDEF_ENTRY_VECTORS
 // Retail opt-in (CX1, 2026-12-19, row 0x00458476, the compiler-generated ~CSoundDef): all five entry lists typed as the Ego_r.pdb vectors, so the
 // implicit destructor frees each (retail frees +0x6C, +0x60, +0x54, +0x48, +0x3C). Needs FABLE_RETAIL_CSOUNDDEF_MUSICSETENTRIES for CMusicSetEntry.
 // Same offsets and size; element records from Ego_r.pdb (CMusicEntry 16 bytes, CReverbEnvironmentEntry 84 bytes).
-class CMusicEntry { public: unsigned long ID; CDefString Filename; float Gain; bool CacheToHD; };
+class CMusicEntry { public: unsigned long ID; CDefString Filename; float Gain; bool CacheToHD;
+#ifdef FABLE_RETAIL_CSOUNDDEF_ENTRY_CTORS
+    CMusicEntry() : ID(0), Gain(0.0f), CacheToHD(false) {}
+#endif
+};
 class CReverbEnvironmentEntry { public: float Params[21]; };
 #endif
 class CSoundDef : public CParentDefClassBase {

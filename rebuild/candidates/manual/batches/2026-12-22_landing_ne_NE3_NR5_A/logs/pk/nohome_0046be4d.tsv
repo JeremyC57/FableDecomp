@@ -1,0 +1,5 @@
+??0?$CPersistTraits@VCReverbEnvironmentEntry@@@@QAE@XZ
+??A?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@QAEAAVCReverbEnvironmentEntry@@I@Z
+?TransferBinaryOut@?$CPersistTraits@VCReverbEnvironmentEntry@@@@QAEXAAVCDataOutputStream@@ABVCReverbEnvironmentEntry@@@Z
+?begin@?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@QAEPAVCReverbEnvironmentEntry@@XZ
+?size@?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@QBEIXZ

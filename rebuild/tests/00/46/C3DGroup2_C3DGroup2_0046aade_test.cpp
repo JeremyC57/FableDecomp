@@ -1,39 +1,35 @@
-#include <cstdio>
+// Calls the row 0x0046AADE on storage filled with a pattern: the count word becomes 0, the three string handles -1, the last word stays.
+#include <stdio.h>
+#include <new>
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CSOUNDDEF_MUSICSETENTRIES
+#define FABLE_RETAIL_CSOUNDDEF_ENTRY_VECTORS
+#define FABLE_RETAIL_CSOUNDDEF_ENTRY_CTORS
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CDEFSTRING_TRANSFER
+#define FABLE_RETAIL_CPERSISTTRAITS
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CMemoryDataInputStream.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CSoundDef.h"
+#include "engine/CPersistTraits.h"
 
-struct T3DGroup2 {
-    int f0;
-    int f4;
-    int f8;
-    int fc;
-};
-
-T3DGroup2* __fastcall C3DGroup2(T3DGroup2* pThis) {
-    pThis->f0 = 0;
-    pThis->f4 = -1;
-    pThis->f8 = -1;
-    pThis->fc = -1;
-    return pThis;
-}
-
-int main() {
-    T3DGroup2 obj;
-    obj.f0 = 0x11111111;
-    obj.f4 = 0x22222222;
-    obj.f8 = 0x33333333;
-    obj.fc = 0x44444444;
-    T3DGroup2* ret;
-    T3DGroup2* pobj = &obj;
-    // Invoke via __asm shim: this in ecx (__fastcall/__fastcall).
-    __asm {
-        mov ecx, pobj
-        call C3DGroup2
-        mov ret, eax
-    }
-    if (ret != pobj) { printf("FAIL: return not this\n"); return 1; }
-    if (obj.f0 != 0) { printf("FAIL: f0=%d\n", obj.f0); return 1; }
-    if (obj.f4 != -1) { printf("FAIL: f4=%d\n", obj.f4); return 1; }
-    if (obj.f8 != -1) { printf("FAIL: f8=%d\n", obj.f8); return 1; }
-    if (obj.fc != -1) { printf("FAIL: fc=%d\n", obj.fc); return 1; }
-    printf("OK_0x0046aade\n");
-    return 0;
+int main()
+{
+    unsigned long words[6];
+    int i;
+    for (i = 0; i < 6; ++i)
+        words[i] = 0x55555555;
+    void* object = new (words) CSoundBankEntry;
+    int ok = object == words && words[0] == 0 && words[1] == 0xffffffff && words[2] == 0xffffffff && words[3] == 0xffffffff
+        && words[4] == 0x55555555 && words[5] == 0x55555555;
+    printf(ok ? "OK_0x0046aade\n" : "0046aade FAIL\n");
+    return ok ? 0 : 1;
 }

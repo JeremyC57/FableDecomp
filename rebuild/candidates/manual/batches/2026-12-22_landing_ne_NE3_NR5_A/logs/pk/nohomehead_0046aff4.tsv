@@ -1,0 +1,5 @@
+??A?$vector@VCAtmosBankEntry@@@std@@QAEAAVCAtmosBankEntry@@I@Z
+?TransferBinaryOut@?$CPersistTraits@VCAtmosBankEntry@@@@QBEXAAVCDataOutputStream@@PBVCAtmosBankEntry@@@Z
+?TransferBinaryOut@CDefString@@QBEXAAVCDataOutputStream@@@Z
+?begin@?$vector@VCAtmosBankEntry@@@std@@QAEPAVCAtmosBankEntry@@XZ
+?size@?$vector@VCAtmosBankEntry@@@std@@QBEIXZ

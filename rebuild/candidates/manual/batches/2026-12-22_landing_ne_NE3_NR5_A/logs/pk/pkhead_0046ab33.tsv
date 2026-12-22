@@ -1,0 +1,7 @@
+# leaf ??$GFSerialiseVectorBinaryIn@VCSoundBankEntry@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCSoundBankEntry@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?IsValidPosition@CMemoryDataInputStreamReader@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	96	-	n	n	?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	97	-	n	n	?ReadCount@@YAXAAUCMemoryDataInputStreamReader@@PAJ@Z
+NEQ	NEQ	0046abc4	b,c	pickany	12	18	n	n	??0?$CPersistTraits@VCSoundBankEntry@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCSoundBankEntry@@@std@@QAEPAVCSoundBankEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??A?$vector@VCSoundBankEntry@@@std@@QAEAAVCSoundBankEntry@@I@Z

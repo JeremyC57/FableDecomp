@@ -1,0 +1,8 @@
+??$ReadType@J@CDataInputStream@@QAEJXZ
+??0?$CPersistTraits@VCMusicSetEntry@@@@QAE@XZ
+??0CMusicSetEntry@@QAE@XZ
+??A?$vector@VCMusicSetEntry@@V?$allocator@VCMusicSetEntry@@@std@@@std@@QAEAAVCMusicSetEntry@@I@Z
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadSLONG@CDataInputStream@@QAEJXZ
+?begin@?$vector@VCMusicSetEntry@@V?$allocator@VCMusicSetEntry@@@std@@@std@@QAEPAVCMusicSetEntry@@XZ
+?resize@?$vector@VCMusicSetEntry@@V?$allocator@VCMusicSetEntry@@@std@@@std@@QAEXI@Z

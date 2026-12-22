@@ -1,0 +1,5 @@
+# leaf ??$GFSerialiseVectorBinaryOut@VCReverbEnvironmentEntry@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCReverbEnvironmentEntry@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?TransferBinaryOut@?$CPersistTraits@VCReverbEnvironmentEntry@@@@QBEXAAVCDataOutputStream@@PBVCReverbEnvironmentEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@?$vector@VCReverbEnvironmentEntry@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCReverbEnvironmentEntry@@@std@@QAEPAVCReverbEnvironmentEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@VCReverbEnvironmentEntry@@@std@@QAEAAVCReverbEnvironmentEntry@@I@Z

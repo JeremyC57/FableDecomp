@@ -1,0 +1,7 @@
+# leaf ??$GFSerialiseVectorBinaryOut@VCMusicSetEntry@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCMusicSetEntry@@V?$allocator@VCMusicSetEntry@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CMusicSetEntry@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	?TransferBinaryOut@?$CPersistTraits@VCMusicSetEntry@@@@QAEXAAVCDataOutputStream@@ABVCMusicSetEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@?$vector@VCMusicSetEntry@@V?$allocator@VCMusicSetEntry@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	??0?$CPersistTraits@VCMusicSetEntry@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCMusicSetEntry@@V?$allocator@VCMusicSetEntry@@@std@@@std@@QAEPAVCMusicSetEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCMusicSetEntry@@V?$allocator@VCMusicSetEntry@@@std@@@std@@QAEAAVCMusicSetEntry@@I@Z

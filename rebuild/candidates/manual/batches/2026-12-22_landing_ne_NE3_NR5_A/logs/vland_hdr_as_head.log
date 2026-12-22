@@ -1,0 +1,63 @@
+addr       parity           behav  name
+00453210   WARN STANDIN_LEAF ??0?$CArray@M@@QAE@IABM@Z (catalog CTCCameraPointScripted::GetLookDirection; names another function)
+00453210   RELOCATION_MATCH PASS   GetLookDirection
+0046aa91   WARN RELOC_NAME: ??0CSoundBankEntry@@QAE@XZ -> 0046aade labelled 'C3DGroup2::C3DGroup2'
+0046aa91   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryOut
+0046afc6   RELOCATION_MATCH PASS   TransferBinary_0046afc6
+0046b0d6   RELOCATION_MATCH PASS   TransferBinaryIn
+0046b4ab   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryIn
+0046b958   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryOut
+0046be4d   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryOut
+00788da3   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00788da3   RELOCATION_MATCH PASS   pair
+
+WINS: 8
+  00453210 RELOCATION_MATCH CTCCameraPointScripted::??0?$CArray@M@@QAE@IABM@Z
+  0046aa91 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryOut@VCSoundBankEntry@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@@Z
+  0046afc6 RELOCATION_MATCH CPersistContext::??$TransferVector@VCAtmosBankEntry@@@CPersistContext@@QAEXAAV?$vector@VCAtmosBankEntry@@V?$allocator@VCAtmosBankEntry@@@std@@@std@@@Z
+  0046b0d6 RELOCATION_MATCH CPersistTraits<std::pair<CDefIndex,CDefString> >::?TransferBinaryIn@?$CPersistTraits@VCAtmosBankEntry@@@@QAEXAAVCMemoryDataInputStream@@AAVCAtmosBankEntry@@@Z
+  0046b4ab RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryIn@VCMusicEntry@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCMusicEntry@@V?$allocator@VCMusicEntry@@@std@@@std@@@Z
+  0046b958 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryOut@VCMusicSetEntry@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCMusicSetEntry@@V?$allocator@VCMusicSetEntry@@@std@@@std@@@Z
+  0046be4d RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryOut@VCReverbEnvironmentEntry@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@@Z
+  00788da3 RELOCATION_MATCH std::pair::??0?$pair@V?$CIntelligentPointer@VCThing@@@@M@std@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABM@Z
+addr       parity           behav  name
+0046a9ce   WARN RELOC_NAME: ??$TransferVector@VCSoundBankEntry@@@CPersistContext@@QAEXAAV?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@@Z -> 0046aa63 labelled 'CPersistContext::TransferBinary_0046aa63'
+0046a9ce   WARN RELOC_NAME: ??$TransferVector@VCAtmosBankEntry@@@CPersistContext@@QAEXAAV?$vector@VCAtmosBankEntry@@V?$allocator@VCAtmosBankEntry@@@std@@@std@@@Z -> 0046afc6 labelled 'CPersistContext::TransferBinary_0046afc6'
+0046a9ce   WARN RELOC_NAME: ??$TransferVector@VCMusicEntry@@@CPersistContext@@QAEXAAV?$vector@VCMusicEntry@@V?$allocator@VCMusicEntry@@@std@@@std@@@Z -> 0046b3f4 labelled 'CPersistContext::TransferBinary_0046b3f4'
+0046a9ce   WARN RELOC_NAME: ??$TransferVector@VCMusicSetEntry@@@CPersistContext@@QAEXAAV?$vector@VCMusicSetEntry@@V?$allocator@VCMusicSetEntry@@@std@@@std@@@Z -> 0046b92a labelled 'CPersistContext::TransferBinary_0046b92a'
+0046a9ce   WARN RELOC_NAME: ??$TransferVector@VCReverbEnvironmentEntry@@@CPersistContext@@QAEXAAV?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@@Z -> 0046be1f labelled 'CPersistContext::TransferBinary_0046be1f'
+0046a9ce   RELOCATION_MATCH PASS   Transfer
+0046ab33   WARN RELOC_NAME: ??0?$CPersistTraits@VCSoundBankEntry@@@@QAE@XZ -> 0046abc4 labelled 'CIndexTriple_0046abc4::CIndexTriple_0046abc4'
+0046ab33   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryIn
+0046aff4   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryOut
+0046b3f4   RELOCATION_MATCH PASS   TransferBinary_0046b3f4
+0046b545   RELOCATION_MATCH PASS   TransferBinaryIn
+0046b9b0   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryIn
+0046be89   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryIn
+
+WINS: 7
+  0046a9ce RELOCATION_MATCH CSoundDef::?Transfer@CSoundDef@@UAEXAAVCPersistContext@@@Z
+  0046ab33 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryIn@VCSoundBankEntry@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@@Z
+  0046aff4 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryOut@VCAtmosBankEntry@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCAtmosBankEntry@@V?$allocator@VCAtmosBankEntry@@@std@@@std@@@Z
+  0046b3f4 RELOCATION_MATCH CPersistContext::??$TransferVector@VCMusicEntry@@@CPersistContext@@QAEXAAV?$vector@VCMusicEntry@@V?$allocator@VCMusicEntry@@@std@@@std@@@Z
+  0046b545 RELOCATION_MATCH CPersistTraits<CMusicEntry>::?TransferBinaryIn@?$CPersistTraits@VCMusicEntry@@@@QAEXAAVCMemoryDataInputStream@@AAVCMusicEntry@@@Z
+  0046b9b0 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryIn@VCMusicSetEntry@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCMusicSetEntry@@V?$allocator@VCMusicSetEntry@@@std@@@std@@@Z
+  0046be89 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryIn@VCReverbEnvironmentEntry@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@@Z
+addr       parity           behav  name
+0046aa63   RELOCATION_MATCH PASS   TransferBinary_0046aa63
+0046abd6   RELOCATION_MATCH PASS   TransferBinaryIn
+0046b03a   WARN RELOC_NAME: ?resize@?$vector@VCAtmosBankEntry@@V?$allocator@VCAtmosBankEntry@@@std@@@std@@QAEXIABVCAtmosBankEntry@@@Z -> 0046b144 labelled 'CArray<std::pair<long,long>_>::push_back'
+0046b03a   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryIn
+0046b422   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryOut
+0046b92a   RELOCATION_MATCH PASS   TransferBinary_0046b92a
+0046be1f   RELOCATION_MATCH PASS   TransferBinary_0046be1f
+0046bf1c   RELOCATION_MATCH PASS   TransferBinaryIn
+
+WINS: 7
+  0046aa63 RELOCATION_MATCH CPersistContext::??$TransferVector@VCSoundBankEntry@@@CPersistContext@@QAEXAAV?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@@Z
+  0046abd6 RELOCATION_MATCH CPersistTraits<CSoundBankEntry>::?TransferBinaryIn@?$CPersistTraits@VCSoundBankEntry@@@@QAEXAAVCMemoryDataInputStream@@AAVCSoundBankEntry@@@Z
+  0046b03a RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryIn@VCAtmosBankEntry@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCAtmosBankEntry@@V?$allocator@VCAtmosBankEntry@@@std@@@std@@@Z
+  0046b422 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryOut@VCMusicEntry@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCMusicEntry@@V?$allocator@VCMusicEntry@@@std@@@std@@@Z
+  0046b92a RELOCATION_MATCH CPersistContext::??$TransferVector@VCMusicSetEntry@@@CPersistContext@@QAEXAAV?$vector@VCMusicSetEntry@@V?$allocator@VCMusicSetEntry@@@std@@@std@@@Z
+  0046be1f RELOCATION_MATCH CPersistContext::??$TransferVector@VCReverbEnvironmentEntry@@@CPersistContext@@QAEXAAV?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@@Z
+  0046bf1c RELOCATION_MATCH CPersistTraits<SRecord54>::?TransferBinaryIn@?$CPersistTraits@VCReverbEnvironmentEntry@@@@QAEXAAVCMemoryDataInputStream@@AAVCReverbEnvironmentEntry@@@Z

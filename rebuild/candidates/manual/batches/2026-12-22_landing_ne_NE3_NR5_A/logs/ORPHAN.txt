@@ -1,0 +1,55 @@
+orphan check: 50 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14647 live self addresses added)
+orphan check: 50 symbols lose their last address
+orphan check: 27856 landed candidate objects
+orphan check: preprocessor cache 27834 hits, 22 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 27841 hits, 15 compiled ($S/orphan_cache)
+  ??$GFSerialiseVectorBinaryIn@VCAtmosBankEntry@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCAtmosBankEntry@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GFSerialiseVectorBinaryIn@VCMusicEntry@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCMusicEntry@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GFSerialiseVectorBinaryIn@VCMusicSetEntry@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCMusicSetEntry@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GFSerialiseVectorBinaryIn@VCReverbEnvironmentEntry@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCReverbEnvironmentEntry@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GFSerialiseVectorBinaryIn@VCSoundBankEntry@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCSoundBankEntry@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GFSerialiseVectorBinaryOut@VCAtmosBankEntry@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCAtmosBankEntry@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GFSerialiseVectorBinaryOut@VCMusicEntry@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCMusicEntry@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GFSerialiseVectorBinaryOut@VCMusicSetEntry@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCMusicSetEntry@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GFSerialiseVectorBinaryOut@VCReverbEnvironmentEntry@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCReverbEnvironmentEntry@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GFSerialiseVectorBinaryOut@VCSoundBankEntry@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCSoundBankEntry@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CIndexTriple_0046abc4@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?C3DGroup2@@YIPAUT3DGroup2@@PAU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase_0046bba2@CRetailVector_elem12@@QAEPAUSElement12@@PAU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFSerialiseVectorBinaryIn_CBrainBehaviou_0046ab33@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFSerialiseVectorBinaryIn_CBrainUpdateZo_0046b4ab@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFSerialiseVectorBinaryIn_CBrainUpdateZo_0046b9b0@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFSerialiseVectorBinaryIn_CBrainUpdateZo_0046be89@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFSerialiseVectorBinaryIn_CRGBColour_0046b03a@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFSerialiseVectorBinaryOut_CActionInputC_0046b958@@YIXPAVCDataOutputStream@@PAUSValue@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFSerialiseVectorBinaryOut_CAtmosBankEnt_0046aff4@@YIXPAVCDataOutputStream@@PAUSValue@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFSerialiseVectorBinaryOut_CBrainBehavio_0046aa91@@YIXPAVCDataOutputStream@@PAUSValue@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFSerialiseVectorBinaryOut_CMusicEntry_0046b422@@YIXPAVCDataOutputStream@@PAUSValue@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFSerialiseVectorBinaryOut_CReverbEnviro_0046be4d@@YIXPAVCDataOutputStream@@PAUSValue@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetLookDirHelper@@YGXPAVC3DVector@@PAVCRightHandedSet@@PAE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Insert_0046bbdb@CRetailVector_elem12@@QAEXPAUSElement12@@KABU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinary@CPersistContext@@QAEXPAU?$CRetailVector@VCAtmosBankEntry@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinary@CPersistContext@@QAEXPAU?$CRetailVector@VCMusicEntry@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinary@CPersistContext@@QAEXPAU?$CRetailVector@VCMusicSetEntry@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinary@CPersistContext@@QAEXPAU?$CRetailVector@VCReverbEnvironmentEntry@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinary@CPersistContext@@QAEXPAU?$CRetailVector@VCSoundBankEntry@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@U?$pair@VCDefIndex@@VCDefString@@@@@@QAEXPAVCMemoryDataInputStream@@PAU?$pair@VCDefIndex@@VCDefString@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@VCAtmosBankEntry@@@@QBEXAAUCMemoryDataInputStreamReader@@PAVCAtmosBankEntry@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@VCMusicEntry@@@@QAEXPAVCMemoryDataInputStream@@PAVCMusicEntry@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@VCReverbEnvironmentEntry@@@@QBEXAAUCMemoryDataInputStreamReader@@PAVCReverbEnvironmentEntry@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@VCSoundBankEntry@@@@QAEXPAVCDataInputStream@@PAVCSoundBankEntry@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@VCSoundBankEntry@@@@QBEXAAUCMemoryDataInputStreamReader@@PAVCSoundBankEntry@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@CPersistTraitsRecord54@@QAEXPAVCDataInputStream@@PAUSRecord54@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryOut@?$CPersistTraits@VCMusicEntry@@@@QAEXPAVCDataOutputStream@@PBVCMusicEntry@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinary_0046aa63@CPersistContext@@QAEXPAUSValue@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinary_0046afc6@CPersistContext@@QAEXPAUSValue@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinary_0046b3f4@CPersistContext@@QAEXPAUSValue@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinary_0046b92a@CPersistContext@@QAEXPAUSValue@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinary_0046be1f@CPersistContext@@QAEXPAUSValue@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VCAtmosBankEntry@@@std@@QAEXIABVCAtmosBankEntry@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VCMusicSetEntry@@@std@@QAEXIABVCMusicSetEntry@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VCReverbEnvironmentEntry@@@std@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VCReverbEnvironmentEntry@@@std@@QAEXIABVCReverbEnvironmentEntry@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VCSoundBankEntry@@@std@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  @Is_94b330@8: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_00445270: 0 landed objects define or reference it, 0 not cleared

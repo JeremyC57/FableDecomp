@@ -1,0 +1,27 @@
+addr       parity           behav  name
+004453e0   RELOCATION_MATCH PASS   reset
+0046b46e   RELOCATION_MATCH PASS   TransferBinaryOut
+0084a950   WARN STANDIN_LEAF ??$?8VCThingCreatureBase@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z (catalog CVillageTaskCarryCrate::IsCreatureAssignedToTask; names another function)
+0084a950   RELOCATION_MATCH PASS   IsCreatureAssignedToTask
+
+WINS: 3
+  004453e0 RELOCATION_MATCH CCountedPointer<NPlayerGui::CMultiStatBar>::?reset@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@QAEXPAVCMultiStatBar@NPlayerGui@@@Z
+  0046b46e RELOCATION_MATCH CPersistTraits<CMusicEntry>::?TransferBinaryOut@?$CPersistTraits@VCMusicEntry@@@@QAEXAAVCDataOutputStream@@ABVCMusicEntry@@@Z
+  0084a950 RELOCATION_MATCH CVillageTaskCarryCrate::??$?8VCThingCreatureBase@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z
+addr       parity           behav  name
+0046aade   WARN STANDIN_LEAF ??0CSoundBankEntry@@QAE@XZ (catalog C3DGroup2::C3DGroup2; names another function)
+0046aade   MATCH            PASS   C3DGroup2
+0046bb59   RELOCATION_MATCH PASS   resize
+
+WINS: 2
+  0046aade MATCH C3DGroup2::??0CSoundBankEntry@@QAE@XZ
+  0046bb59 RELOCATION_MATCH CRetailVector_elem12::?resize@?$vector@VCMusicSetEntry@@V?$allocator@VCMusicSetEntry@@@std@@@std@@QAEXIABVCMusicSetEntry@@@Z
+addr       parity           behav  name
+0046abc4   WARN STANDIN_LEAF ??0?$CPersistTraits@VCSoundBankEntry@@@@QAE@XZ (catalog CIndexTriple_0046abc4::CIndexTriple_0046abc4; names another function)
+0046abc4   MATCH            PASS   CIndexTriple_0046abc4
+0046bf72   WARN RELOC_NAME: ?resize@?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@QAEXIABVCReverbEnvironmentEntry@@@Z -> 0046bf98 labelled 'CArray<std::pair<unsigned_long,CSoundPair>_>::push_back'
+0046bf72   RELOCATION_MATCH PASS   resize
+
+WINS: 2
+  0046abc4 MATCH CIndexTriple_0046abc4::??0?$CPersistTraits@VCSoundBankEntry@@@@QAE@XZ
+  0046bf72 RELOCATION_MATCH std::vector<CReverbEnvironmentEntry>::?resize@?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@QAEXI@Z

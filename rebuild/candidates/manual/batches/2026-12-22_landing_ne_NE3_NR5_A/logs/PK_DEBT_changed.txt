@@ -1,0 +1,5 @@
+0046aff4 no-home debt copy changed: ?TransferBinaryOut@CDefString@@QBEXAAVCDataOutputStream@@@Z
+0046b03a no-home debt copy changed: ??0CAtmosBankEntry@@QAE@XZ
+0046b422 no-home debt copy changed: ??0CMusicEntry@@QAE@XZ
+0046b4ab no-home debt copy changed: ??0CMusicEntry@@QAE@XZ
+0046b9b0 no-home debt copy changed: ??0CMusicSetEntry@@QAE@XZ

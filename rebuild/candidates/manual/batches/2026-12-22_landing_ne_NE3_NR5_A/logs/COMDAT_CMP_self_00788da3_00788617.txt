@@ -1,0 +1,7 @@
+selection	2	2	same
+size	27	27	same
+value	0	0	same
+bytes	f39fa7cabaf2308ffa036d1b0a76c14037d27f6d	f39fa7cabaf2308ffa036d1b0a76c14037d27f6d	same
+relocs	1	1	same
+  reloc	+8	type 20	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+IDENTICAL

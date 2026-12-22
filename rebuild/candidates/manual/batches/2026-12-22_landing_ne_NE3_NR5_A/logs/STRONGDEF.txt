@@ -1,0 +1,5 @@
+SAME	0x0046AADE new self (pickany) v 0x0046AA91 (pickany): ??0CSoundBankEntry@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0046AADE new self (pickany) v 0x0046ABC4 (pickany): ??0CSoundBankEntry@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0046AADE new self (pickany) v 0x0046ACA8 (pickany): ??0CSoundBankEntry@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0046ABC4 new self (pickany) v 0x0046AA91 (pickany): ??0?$CPersistTraits@VCSoundBankEntry@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00788DA3 new self (pickany) v 0x00788617 (pickany): ??0?$pair@V?$CIntelligentPointer@VCThing@@@@M@std@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABM@Z [comdat_cmp IDENTICAL]

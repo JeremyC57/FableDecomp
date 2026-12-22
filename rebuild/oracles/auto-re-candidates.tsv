@@ -14561,7 +14561,7 @@ address	name	length	bytes
 0043e170	sub_0043e170	3	32c0c3
 00440020	sub_00440020	1	c3
 00442760	NPlayerGui::CDrawBase::ClearPrimitives	1	c3
-004453e0	sub_004453e0	5	e98bfeffff
+004453e0	CCountedPointer<NPlayerGui::CMultiStatBar>::reset	5	e98bfeffff
 00447660	CCountedPointer<const CInputTypeBase>::DeleteData	11	85c974068b016a01ff10c3
 00447a70	CInputTypeMouseButtonEvent::GetType	6	b801000000c3
 00447a80	CInputTypeMouseButtonEvent::IsInputTypeWithButton	5	32c0c20400

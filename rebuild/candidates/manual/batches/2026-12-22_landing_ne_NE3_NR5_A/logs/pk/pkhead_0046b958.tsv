@@ -1,0 +1,5 @@
+# leaf ??$GFSerialiseVectorBinaryOut@VCMusicSetEntry@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCMusicSetEntry@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	?TransferBinaryOut@?$CPersistTraits@VCMusicSetEntry@@@@QBEXAAUCDataOutputStreamWriter@@PBVCMusicSetEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@?$vector@VCMusicSetEntry@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCMusicSetEntry@@@std@@QAEPAVCMusicSetEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCMusicSetEntry@@@std@@QAEAAVCMusicSetEntry@@I@Z

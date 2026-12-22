@@ -1,0 +1,37 @@
+moves 34 expected 34
+
+MOVE	00445270	split_fixable	->	agree_pdb	1	?Reset@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@QAEXPAVCMultiStatBar@NPlayerGui@@@Z
+MOVE	004453e0	standin	->	agree_pdb	1	?reset@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@QAEXPAVCMultiStatBar@NPlayerGui@@@Z
+MOVE	004516e7	split_unknown	->	agree_std	1	??0?$vector@MV?$allocator@M@std@@@std@@QAE@IABMABV?$allocator@M@1@@Z
+MOVE	00453210	agree_unverified	->	agree_pdb	1	??0?$CArray@M@@QAE@IABM@Z
+MOVE	0046aa63	split_unknown	->	agree_descriptive	1	??$TransferVector@VCSoundBankEntry@@@CPersistContext@@QAEXAAV?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@@Z
+MOVE	0046aa91	split_unknown	->	agree_pdb	1	??$GFSerialiseVectorBinaryOut@VCSoundBankEntry@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@@Z
+MOVE	0046aade	split_fixable	->	agree_descriptive	1	??0CSoundBankEntry@@QAE@XZ
+MOVE	0046ab33	split_unknown	->	agree_pdb	1	??$GFSerialiseVectorBinaryIn@VCSoundBankEntry@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@@Z
+MOVE	0046abc4	standin	->	agree_descriptive	1	??0?$CPersistTraits@VCSoundBankEntry@@@@QAE@XZ
+MOVE	0046abd6	split_unknown	->	agree_pdb	1	?TransferBinaryIn@?$CPersistTraits@VCSoundBankEntry@@@@QAEXAAVCMemoryDataInputStream@@AAVCSoundBankEntry@@@Z
+MOVE	0046aca8	split_fixable	->	agree_pdb	1	?resize@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@QAEXI@Z
+MOVE	0046afc6	split_unknown	->	agree_descriptive	1	??$TransferVector@VCAtmosBankEntry@@@CPersistContext@@QAEXAAV?$vector@VCAtmosBankEntry@@V?$allocator@VCAtmosBankEntry@@@std@@@std@@@Z
+MOVE	0046aff4	split_unknown	->	agree_pdb	1	??$GFSerialiseVectorBinaryOut@VCAtmosBankEntry@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCAtmosBankEntry@@V?$allocator@VCAtmosBankEntry@@@std@@@std@@@Z
+MOVE	0046b03a	split_unknown	->	agree_pdb	1	??$GFSerialiseVectorBinaryIn@VCAtmosBankEntry@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCAtmosBankEntry@@V?$allocator@VCAtmosBankEntry@@@std@@@std@@@Z
+MOVE	0046b0d6	split_unknown	->	agree_descriptive	1	?TransferBinaryIn@?$CPersistTraits@VCAtmosBankEntry@@@@QAEXAAVCMemoryDataInputStream@@AAVCAtmosBankEntry@@@Z
+MOVE	0046b3f4	split_unknown	->	agree_descriptive	1	??$TransferVector@VCMusicEntry@@@CPersistContext@@QAEXAAV?$vector@VCMusicEntry@@V?$allocator@VCMusicEntry@@@std@@@std@@@Z
+MOVE	0046b422	split_unknown	->	agree_pdb	1	??$GFSerialiseVectorBinaryOut@VCMusicEntry@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCMusicEntry@@V?$allocator@VCMusicEntry@@@std@@@std@@@Z
+MOVE	0046b46e	agree_unverified	->	agree_pdb	1	?TransferBinaryOut@?$CPersistTraits@VCMusicEntry@@@@QAEXAAVCDataOutputStream@@ABVCMusicEntry@@@Z
+MOVE	0046b4ab	split_unknown	->	agree_pdb	1	??$GFSerialiseVectorBinaryIn@VCMusicEntry@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCMusicEntry@@V?$allocator@VCMusicEntry@@@std@@@std@@@Z
+MOVE	0046b545	agree_unverified	->	agree_pdb	1	?TransferBinaryIn@?$CPersistTraits@VCMusicEntry@@@@QAEXAAVCMemoryDataInputStream@@AAVCMusicEntry@@@Z
+MOVE	0046b92a	split_unknown	->	agree_descriptive	1	??$TransferVector@VCMusicSetEntry@@@CPersistContext@@QAEXAAV?$vector@VCMusicSetEntry@@V?$allocator@VCMusicSetEntry@@@std@@@std@@@Z
+MOVE	0046b958	split_unknown	->	agree_pdb	1	??$GFSerialiseVectorBinaryOut@VCMusicSetEntry@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCMusicSetEntry@@V?$allocator@VCMusicSetEntry@@@std@@@std@@@Z
+MOVE	0046b9b0	split_unknown	->	agree_pdb	1	??$GFSerialiseVectorBinaryIn@VCMusicSetEntry@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCMusicSetEntry@@V?$allocator@VCMusicSetEntry@@@std@@@std@@@Z
+MOVE	0046bb59	split_unknown	->	agree_std	1	?resize@?$vector@VCMusicSetEntry@@V?$allocator@VCMusicSetEntry@@@std@@@std@@QAEXIABVCMusicSetEntry@@@Z
+MOVE	0046bba2	split_unknown	->	agree_std	1	?erase@?$vector@VCMusicSetEntry@@V?$allocator@VCMusicSetEntry@@@std@@@std@@QAEPAVCMusicSetEntry@@PAV3@0@Z
+MOVE	0046bbdb	split_unknown	->	agree_std	1	?_M_fill_insert@?$vector@VCMusicSetEntry@@V?$allocator@VCMusicSetEntry@@@std@@@std@@QAEXPAVCMusicSetEntry@@IABV3@@Z
+MOVE	0046be1f	split_unknown	->	agree_descriptive	1	??$TransferVector@VCReverbEnvironmentEntry@@@CPersistContext@@QAEXAAV?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@@Z
+MOVE	0046be4d	split_unknown	->	agree_pdb	1	??$GFSerialiseVectorBinaryOut@VCReverbEnvironmentEntry@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@@Z
+MOVE	0046be89	split_unknown	->	agree_pdb	1	??$GFSerialiseVectorBinaryIn@VCReverbEnvironmentEntry@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@@Z
+MOVE	0046bf1c	split_unknown	->	agree_pdb	1	?TransferBinaryIn@?$CPersistTraits@VCReverbEnvironmentEntry@@@@QAEXAAVCMemoryDataInputStream@@AAVCReverbEnvironmentEntry@@@Z
+MOVE	0046bf72	agree_std	->	agree_pdb	1	?resize@?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@QAEXI@Z
+MOVE	00788da3	standin	->	agree_descriptive	1	??0?$pair@V?$CIntelligentPointer@VCThing@@@@M@std@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABM@Z
+MOVE	0080df20	standin	->	agree_std	1	??0?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABJ@Z
+MOVE	0084a950	agree_unverified	->	agree_descriptive	1	??$?8VCThingCreatureBase@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
