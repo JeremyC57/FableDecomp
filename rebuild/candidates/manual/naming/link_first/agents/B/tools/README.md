@@ -9,3 +9,5 @@
 
 - Tested on eight rows of DATA_VALUES.tsv: 12 of 12 known wrong references reported (0x00657240, 0x006D72D0, 0x0082FED0, 0x009A25D0 three, 0x00C0AAD0, 0x00C90D40, 0x00CFD6C0 two, 0x00DA4E30 two); their other 30 constants are right and not reported.
 - Control: 24 landed rows with 37 constants, no line.
+
+`respell_batch_witness.patch` (2026-12-22, for tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py): definer_check picks a new witness by the spelling only. In B_OWN_1 it kept `?_Push_heap@@YIXPAUSPair@@JJU1@USLess@@@Z` -> 0x004CB640 with witness 0x004D04F0, which uses that spelling for 0x004CFD80. With the patch such a line goes and the line for the right address is added. `test_witness.py CHECKOUT PATCHED_FILE`: five cases on made-up tables.

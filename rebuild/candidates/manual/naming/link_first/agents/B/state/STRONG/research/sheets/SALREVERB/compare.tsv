@@ -1,0 +1,9 @@
+home	landed definer	spelling	what the source shows
+012bedf4 slot 0	00c71cd0	??_GCSalOpenALReverb@@UAEPAXI@Z	SDK table slot 0
+012bedf4 slot 1	00c71730	?Create@CSalOpenALReverb@@UAEHPAVCSalPlatform@@@Z	SDK table +2C
+012bedf4 slot 2	00c71820	?Release@CSalOpenALReverb@@UAEXXZ	SDK table +28
+012bedf4 slot 3	00c6ac10	?IsSoftware@CSalReverb@@UBE_NXZ	SDK table +30, inherited
+012bedf4 slot 4	00c540e0	?AddSwInput@CSalReverb@@UAEXPBH@Z	SDK table +34, inherited
+012bedf4 slot 5	00c71870	?Update@CSalOpenALReverb@@UAEXPBVCCodaEnvironment@@@Z	SDK table +38, landed
+012bedf4 slot 6	00c71740	?Process@CSalOpenALReverb@@UAEXXZ	SDK table +3C
+012bedf4 slot 7	00c71750	?GetFrame@CSalOpenALReverb@@UAEXPAF@Z	SDK table +54, the last

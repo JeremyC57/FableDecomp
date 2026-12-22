@@ -320,11 +320,11 @@ row	sheet	writer	note
 008d2bb0	TREE_BOUNDS_2	SR24	edited here: strong Compare_00411570 leaves, own name stays
 008d2d90	TREE_BOUNDS_2	SR24	edited here: strong Compare_00411570 leaves, own name stays
 008d2f80	TREE_BOUNDS_2	SR24	edited here: strong Compare_00411570 leaves, own name stays
-00c6ac50	CODA_DTORS	SR29	edited here
-00c71cf0	CODA_DTORS	SR29	edited here
-00c71710	CODA_DTORS	SR29	edited here
-00c71cd0	CODA_DTORS	SR29	edited here
-00c77650	CODA_DTORS	SR29	edited here
+00c6ac50	SALREVERB	SR29	edited here
+00c71cf0	SALREVERB	SR29	edited here
+00c71710	SALREVERB	SR29	edited here
+00c71cd0	SALREVERB	SR29	edited here
+00c77650	REVERB_DSPMODULE	SR29	edited here
 00c73ea0	CODA_DTORS	SR29	edited here
 00c88890	CODA_DTORS	SR29	edited here
 0055a330	SHORT_HOMES_29	SR29	edited here
@@ -350,3 +350,11 @@ row	sheet	writer	note
 00a2adc0	TREE_BOUNDS_2	SR24	edited here: own name
 004bfe20	TREE_BOUNDS_2	SR24	edited here: strong local find leaves
 00a26c60	TREE_BOUNDS_2	SR24	edited here: strong local find leaves
+00c71730	SALREVERB	SR29	edited here: own name
+00c71820	SALREVERB	SR29	edited here: own name
+00c6ac10	SALREVERB	SR29	edited here: own name
+00c540e0	SALREVERB	SR29	edited here: own name
+00c71740	SALREVERB	SR29	edited here: own name
+00c71750	SALREVERB	SR29	edited here: own name
+00c77590	REVERB_DSPMODULE	SR29	edited here: own name
+00c77470	REVERB_DSPMODULE	SR29	edited here: slot 3 spelling

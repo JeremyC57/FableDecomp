@@ -30,3 +30,4 @@ Ten edited rows. Nothing was compiled for this sheet. Drafts for all ten are in 
 
 CHECKED AT 5af3fec296
 STATUS: READY TO TRY (part A: each home with its caller; the six rows of part B are independent)
+NOTE 16:00 (main): for 004c3760 / 004bfe20 the protected struct CMeshEffectPriorityEntry is readable with B4's opt-in FABLE_RETAIL_CTCGRAPHICAPPEARANCE_EFFECT_ENTRY_PUBLIC (kit B_SH_TREEIT_1, engine/NGraphicAppearance_CTCGraphicAppearance.h). Use it instead of a helper class; build after that kit has landed.
