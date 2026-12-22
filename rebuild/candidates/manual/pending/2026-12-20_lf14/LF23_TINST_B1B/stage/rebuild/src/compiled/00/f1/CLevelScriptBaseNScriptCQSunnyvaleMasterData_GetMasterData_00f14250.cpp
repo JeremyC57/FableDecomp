@@ -5,7 +5,7 @@
 //   tracker's PDB name set spells it so.
 //   Was the stand-in spelling ?DrawGetEnvironment@CWorld@@QAEPAXXZ.
 // Model: the caller 0x00F0FB70's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 #define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_NSCRIPT

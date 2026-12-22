@@ -1,44 +1,24 @@
-FABLE_ROOT=$S/wt_lf3 GATED_AT=2fe598928d
-/dev/vda        252G   63G  6.3G  91% /
-[step 0] 01:38:15 +2s
-[step 0b] 01:38:39 +26s
-[step 0e] 01:38:39 +26s
-header snapshot: 47 staged sources / tests (0 new); HDR_AS_HEAD 11 rows
-[step 1] 01:38:40 +27s
-include_gate: 47 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 94 file(s)
-placeholder_gate: 47 staged files, 0 new placeholder identifiers
-[step 1e] 01:39:28 +75s
+FABLE_ROOT=$S/wt_lf3 GATED_AT=4ab317973c
+/dev/vda        252G   64G  5.8G  92% /
+[step 0] 05:11:56 +2s
+[step 0b] 05:12:10 +16s
+[step 0e] 05:12:10 +16s
+header snapshot: 44 staged sources / tests (0 new); HDR_AS_HEAD 8 rows
+[step 1] 05:12:11 +17s
+include_gate: 44 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 88 file(s)
+placeholder_gate: 44 staged files, 0 new placeholder identifiers
+[step 1e] 05:12:40 +46s
 owner cleanup exception: rebuild/src/compiled/00/71/global_CopyBackwardSSortedItemPtr007108a0_007108a0.cpp: SHARED_HEADER_AVAILABLE CAnimSet (engine/CAnimSet.h)
 owner cleanup exception: rebuild/src/compiled/00/71/global_CopyBackwardSSortedItemPtr007108a0_007108a0.cpp: SHARED_HEADER_AVAILABLE CAnimSetItPriorityLessThan (engine/CAnimSetItPriorityLessThan.h)
 owner cleanup exception: rebuild/src/compiled/00/71/std_uninitializedfilln_007183e0.cpp: SHARED_HEADER_AVAILABLE CSubtitledMessage (engine/CSubtitledMessage.h)
 owner cleanup exception: rebuild/src/compiled/00/71/global_CopyBackwardSElement120071ed80_0071ed80.cpp: SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
 owner cleanup exception: rebuild/src/compiled/00/71/global_UninitCopy0071f180_0071f180.cpp: SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
-owner cleanup exception: rebuild/src/compiled/00/73/multimapECombatAbilityDataTypepairCCountedPointerCCombatAbilityDataCCombatAbilit_lowerbound_00738d10.cpp: SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
-owner cleanup exception: rebuild/src/compiled/00/73/multimapECombatAbilityDataTypepairCCountedPointerCCombatAbilityDataCCombatAbilit_lowerbound_00738d10.cpp: SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
-owner cleanup exception: rebuild/src/compiled/00/73/multimapECombatAbilityDataTypepairCCountedPointerCCombatAbilityDataCCombatAbilit_lowerbound_00738d10.cpp: SHARED_HEADER_AVAILABLE CCombatAbilityBlockDefBase (engine/CCombatAbilityBlockDefBase.h)
-owner cleanup exception: rebuild/src/compiled/00/73/multimapECombatAbilityDataTypepairCCountedPointerCCombatAbilityDataCCombatAbilit_lowerbound_00738d10.cpp: SHARED_HEADER_AVAILABLE CCombatAbilityBlockUnarmedAttackDef (engine/CCombatAbilityBlockUnarmedAttackDef.h)
-owner cleanup exception: rebuild/src/compiled/00/73/multimapECombatAbilityDataTypepairCCountedPointerCCombatAbilityDataCCombatAbilit_lowerbound_00738d10.cpp: SHARED_HEADER_AVAILABLE CCombatAbilityBlockingData (engine/CCombatAbilityBlockingData.h)
-owner cleanup exception: rebuild/src/compiled/00/73/multimapECombatAbilityDataTypepairCCountedPointerCCombatAbilityDataCCombatAbilit_lowerbound_00738d10.cpp: SHARED_HEADER_AVAILABLE CCombatTypeDef (engine/CCombatTypeDef.h)
-owner cleanup exception: rebuild/src/compiled/00/73/multimapECombatAbilityDataTypepairCCountedPointerCCombatAbilityDataCCombatAbilit_lowerbound_00738d10.cpp: SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
-owner cleanup exception: rebuild/src/compiled/00/73/multimapECombatAbilityDataTypepairCCountedPointerCCombatAbilityDataCCombatAbilit_lowerbound_00738d10.cpp: SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
-owner cleanup exception: rebuild/src/compiled/00/73/multimapECombatAbilityDataTypepairCCountedPointerCCombatAbilityDataCCombatAbilit_lowerbound_00738d10.cpp: SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
-owner cleanup exception: rebuild/src/compiled/00/73/multimapECombatAbilityDataTypepairCCountedPointerCCombatAbilityDataCCombatAbilit_lowerbound_00738d10.cpp: SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
-owner cleanup exception: rebuild/src/compiled/00/73/multimapECombatAbilityDataTypepairCCountedPointerCCombatAbilityDataCCombatAbilit_lowerbound_00738d10.cpp: SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
-owner cleanup exception: rebuild/src/compiled/00/73/multimapECombatAbilityDataTypepairCCountedPointerCCombatAbilityDataCCombatAbilit_lowerbound_00738d10.cpp: SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
-owner cleanup exception: rebuild/src/compiled/00/73/multimapECombatAbilityDataTypepairCCountedPointerCCombatAbilityDataCCombatAbilit_lowerbound_00738d10.cpp: SHARED_HEADER_AVAILABLE CParentDefClassBase (engine/CParentDefClassBase.h)
-owner cleanup exception: rebuild/src/compiled/00/73/multimapECombatAbilityDataTypepairCCountedPointerCCombatAbilityDataCCombatAbilit_lowerbound_00738d10.cpp: SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
-owner cleanup exception: rebuild/src/compiled/00/73/multimapECombatAbilityDataTypepairCCountedPointerCCombatAbilityDataCCombatAbilit_lowerbound_00738d10.cpp: SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
-owner cleanup exception: rebuild/src/compiled/00/73/multimapECombatAbilityDataTypepairCCountedPointerCCombatAbilityDataCCombatAbilit_lowerbound_00738d10.cpp: SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
-owner cleanup exception: rebuild/src/compiled/00/73/multimapECombatAbilityDataTypepairCCountedPointerCCombatAbilityDataCCombatAbilit_lowerbound_00738d10.cpp: SHARED_HEADER_AVAILABLE CTCCombat (engine/CTCCombat.h)
-owner cleanup exception: rebuild/src/compiled/00/73/multimapECombatAbilityDataTypepairCCountedPointerCCombatAbilityDataCCombatAbilit_lowerbound_00738d10.cpp: SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
 owner cleanup exception: rebuild/src/compiled/00/77/global_UninitCopyKeyCameraRecord3600776b60_00776b60.cpp: SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
 owner cleanup exception: rebuild/src/compiled/00/77/global_UninitCopyKeyCameraRecord3600776b60_00776b60.cpp: SHARED_HEADER_AVAILABLE CTCShop (engine/CTCShop.h)
 owner cleanup exception: rebuild/src/compiled/00/77/std_uninitializedfilln_00776bc0.cpp: SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
 owner cleanup exception: rebuild/src/compiled/00/77/std_uninitializedfilln_00776bc0.cpp: SHARED_HEADER_AVAILABLE CTCShop (engine/CTCShop.h)
 owner cleanup exception: rebuild/src/compiled/00/77/global_Find007789d0_007789d0.cpp: SHARED_HEADER_AVAILABLE CTCFamilyMember (engine/CTCFamilyMember.h)
 owner cleanup exception: rebuild/src/compiled/00/78/STL_uninitializedfilln_00786de0.cpp: SHARED_HEADER_AVAILABLE CTCSkeletalMorph (engine/CTCSkeletalMorph.h)
-owner cleanup exception: rebuild/src/compiled/00/7d/STL_uninitializedcopy_007d22f0.cpp: SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
-owner cleanup exception: rebuild/src/compiled/00/7d/STL_uninitializedcopy_007d22f0.cpp: SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
 owner cleanup exception: rebuild/src/compiled/00/7d/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_007dc890.cpp: SHARED_HEADER_AVAILABLE CTCTavernGameCardBase (engine/CTCTavernGameCardBase.h)
 owner cleanup exception: rebuild/src/compiled/00/7d/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_007dc890.cpp: SHARED_HEADER_AVAILABLE CTCTavernGameCardBlackjack (engine/CTCTavernGameCardBlackjack.h)
 owner cleanup exception: rebuild/src/compiled/00/7f/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_007f37e0.cpp: SHARED_HEADER_AVAILABLE CTCLightningNode (engine/CTCLightningNode.h)
@@ -66,29 +46,29 @@ owner cleanup exception: rebuild/src/compiled/00/cb/CVectorMapunsignedint64_Uppe
 owner cleanup exception: rebuild/src/compiled/00/cb/CVectorMapunsignedint64_UpperBound_00cb98a0.cpp: SHARED_HEADER_AVAILABLE CSpawnedFuncBase (engine/CSpawnedFuncBase.h)
 owner cleanup exception: rebuild/src/compiled/00/cb/global_CopyPairUInt64CountedPointer00cbb120_00cbb120.cpp: SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
 owner cleanup exception: rebuild/src/compiled/00/cd/STL_destroyaux_00cdb640.cpp: SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
-header policy: 47 staged sources / tests, 0 gained warnings, 337 notes (HDR_GATE.txt)
-[step 1b] 01:39:29 +76s
+header policy: 44 staged sources / tests, 0 gained warnings, 292 notes (HDR_GATE.txt)
+[step 1b] 05:12:41 +47s
 catalog edits 0
 oracle edits 0
-rows: 0; owners: 47
-[step 2] 01:39:30 +77s
+rows: 0; owners: 44
+[step 2] 05:12:42 +48s
 catalog 0 manifest 0 oracle 0
 bounds added 0
 manifest gaps added 0 of 0
 flags bad 0
 manifest bad []
-[step 3] 01:39:35 +82s
+[step 3] 05:12:46 +52s
 table lines 2 to apply; 0 adds already in the table
 {'delete': 2} misses 0
 multi-target before 39 after 39 new []
-self_symbols lines added 3 replaced (in-place rows) 44
-descriptive lines added/replaced 40 (already present 0 )
-self_symbols symbols at 2+ addresses: HEAD 880, now 877; widened or new 0
-respelt selves 47; descriptive lines left on an old spelling 0
-[step 3b] 01:39:37 +84s
+self_symbols lines added 3 replaced (in-place rows) 41
+descriptive lines added/replaced 37 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 875, now 872; widened or new 0
+respelt selves 44; descriptive lines left on an old spelling 0
+[step 3b] 05:12:47 +53s
 # residual binders: 0
-[step 8] 01:40:43 +150s
-moves 48 expected 48
+[step 8] 05:13:35 +101s
+moves 45 expected 45
 addresses that gain a spelling outside EXPECTED_MOVES: 0
-[step end] 01:41:11 +178s
+[step end] 05:13:58 +124s
 KIT_LF23_TINST_B1B_PRECHECK_PASS
