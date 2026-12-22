@@ -53,3 +53,8 @@ Its object references only the plain IsOfType instantiation, and no object besid
 **EXPECTED_MOVES (17).** 16 names go to agree_pdb (0x00965F30 from agree_unverified, the others from a split). 0x006153C0 goes from split_unknown to split_fixable and stays open, see above. 0x008E3EB0 does not move yet: 0x008DDD70 still binds its stand-in name.
 
 **Tests.** The rows' landed tests, unchanged.
+
+## Landing
+
+- Queue subject: land: B_STRONG_33, game-class callers of search, message and event templates use the shared engine headers
+- Body: 20 rows. Thirteen callers drop their strong stand-in copies of CThingSearchTools, CMessageEventManager and CTCEntityEvents templates and instantiate them from the shared headers; five homes take their PDB names.
