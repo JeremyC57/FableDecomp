@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+add	00c28120	?TestIfAreaIsGrowable@PKCHandleBasedMemoryPool@@QAEHPAUCHeader@@J@Z	style:libpk-PKC-prefix	libpk pool class (no PDB, no RTTI; PKC prefix by the owner decision of 2026-12-03). The member and its long argument are those of the engine twin in Ego_r.pdb and FableWin.pdb, ?TestIfAreaIsGrowable@CHandleBasedMemoryPool@@AAE_NPAVCHeader@1@J@Z. The landed caller 0x00C28870 already binds this spelling; the self had int.

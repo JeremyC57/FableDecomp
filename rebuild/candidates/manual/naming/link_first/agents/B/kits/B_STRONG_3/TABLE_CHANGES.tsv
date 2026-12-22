@@ -1,0 +1,10 @@
+action	symbol	target	witness	note
+delete	?ContainsCreature@CTCCombatSpeechTargets@@QAE_NABVCThingCreatureBase@@@Z	00747450	008af5f0	respell_batch B_STRONG_3: every binder of this spelling is respelt (008af5f0)
+delete	?FindThingEntry@@YIPAUSThingEntry@@PAU1@0PAVCThing@@ABUSRandomAccessTag@@@Z	00748690	00747450	respell_batch B_STRONG_3: every binder of this spelling is respelt (00747450)
+delete	?_M_insert_overflow@?$vector@PAVCAnimSet@@@@QAEXPAPAVCAnimSet@@ABQAV2@ABU__true_type@@I_N@Z	0066c3f0	0070d0a0	respell_batch B_STRONG_3: every binder of this spelling is respelt (0070d0a0)
+delete	?__find_if@@YIPAUCDangerThing@@PAU1@0UCDangerThingIs@@ABUrandom_access_iterator_tag@@@Z	007485f0	00747b80	respell_batch B_STRONG_3: every binder of this spelling is respelt (00747b80)
+delete	?push_back@CDangerThingVector@@QAEXABUCDangerThing@@@Z	00749620	00747b80	respell_batch B_STRONG_3: every binder of this spelling is respelt (00747b80)
+add	?IsDangerThing@CTCStealth@@QBE_NABVCThing@@@Z	00747450	00747450	respell_batch B_STRONG_3: the PDB spelling, bound by 00747450
+add	??$__find_if@PBU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@VCFindDangerThing@?A0xae0dd725@@@std@@YIPBU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@0@PBU10@0VCFindDangerThing@?A0xae0dd725@@ABUrandom_access_iterator_tag@0@@Z	00748690	00747450	respell_batch B_STRONG_3: the PDB spelling, bound by 00747450
+add	?push_back@?$vector@U?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@@2@@std@@QAEXABU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@2@@Z	00749620	00747b80	respell_batch B_STRONG_3: the PDB spelling, bound by 00747b80
+add	??$__find_if@PAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@VCFindDangerThing@?A0xae0dd725@@@std@@YIPAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@0@PAU10@0VCFindDangerThing@?A0xae0dd725@@ABUrandom_access_iterator_tag@0@@Z	007485f0	00747b80	respell_batch B_STRONG_3: the PDB spelling, bound by 00747b80

@@ -1,0 +1,3 @@
+symbol	reason
+?push_back@CDangerThingVector@@QAEXABUCDangerThing@@@Z	respell_batch: the text census greps `CDangerThingVector::push_back`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00749620
+?GetAllCombinationAnimsFromType@CAnimateThing@@QAEXJAAU?$vector@PAVCAnimSet@@@@@Z	respell_batch: the text census greps `CAnimateThing::GetAllCombinationAnimsFromType`, which also matches 2 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0070D0A0
