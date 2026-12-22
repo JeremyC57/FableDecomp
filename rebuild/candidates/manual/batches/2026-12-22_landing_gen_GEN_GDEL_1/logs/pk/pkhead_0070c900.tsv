@@ -1,0 +1,23 @@
+# leaf ?GetMeshAnim@CAnimSet@@QBE?AV?$CIVCountedPointer@VC3DAnimationStateBase@@@@M@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CIVCountedPointeeBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NEQ	NEQ	004664e0	b	pickany	30	31	n	n	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0C3DAnimationStateBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1C3DAnimationStateBase@@UAE@XZ
+NEQ	NEQ	00550820	b,c	pickany	30	31	n	n	??_GC3DAnimationStateBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VC3DAnimationStateBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?size@?$vector@FV?$allocator@F@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CIVCountedPointer@VC3DAnimationState@@@@QAE@PAVC3DAnimationState@@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VC3DAnimationState@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CIVCountedPointer@VC3DAnimationTransitionState@@@@QAE@PAVC3DAnimationTransitionState@@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VC3DAnimationTransitionState@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@FV?$allocator@F@std@@@std@@QBEPBFXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCTransitionBlendAlpha@@V?$allocator@VCTransitionBlendAlpha@@@std@@@std@@QBEPBVCTransitionBlendAlpha@@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??$?0VC3DAnimationState@@@?$CIVCountedPointer@VC3DAnimationStateBase@@@@QAE@ABV?$CIVCountedPointer@VC3DAnimationState@@@@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??$?0VC3DAnimationTransitionState@@@?$CIVCountedPointer@VC3DAnimationStateBase@@@@QAE@ABV?$CIVCountedPointer@VC3DAnimationTransitionState@@@@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0C3DAnimationState@@QAE@KM@Z
+NEQ	NEQ	005508b0	b,c	pickany	30	31	n	y	??_GC3DAnimationState@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@FV?$allocator@F@std@@@std@@QBEABFI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@VCTransitionBlendAlpha@@V?$allocator@VCTransitionBlendAlpha@@@std@@@std@@QBEABVCTransitionBlendAlpha@@I@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?GetInterpolatedInternalAlpha@CAnimSet@@ABEMMJ@Z

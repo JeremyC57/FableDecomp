@@ -1,0 +1,147 @@
+addr       parity           behav  name
+0044b890   RELOCATION_MATCH PASS   TransferBinaryIn
+0044c72b   WARN SHARED_HEADER_AVAILABLE CTextureReplacementDef (engine/CTextureReplacementDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CPlayerDef (engine/CPlayerDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CEngineThemeDef (engine/CEngineThemeDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CBrainDef (engine/CBrainDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CSoundThemeDef (engine/CSoundThemeDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CThingNoiseDef (engine/CThingNoiseDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CObjectFamilyDef (engine/CObjectFamilyDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CFactionDef (engine/CFactionDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CControlsDef (engine/CControlsDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CCameraModeDef (engine/CCameraModeDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CCameraManagerDef (engine/CCameraManagerDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE COpinionPersonalityDef (engine/COpinionPersonalityDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE COpinionReactionManagerDef (engine/COpinionReactionManagerDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE COpinionReactionMaskDef (engine/COpinionReactionMaskDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesAssassinRushDef (engine/CSpecialAbilitiesAssassinRushDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesDrainLifeDef (engine/CSpecialAbilitiesDrainLifeDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesHealLifeDef (engine/CSpecialAbilitiesHealLifeDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesLightningSpellDef (engine/CSpecialAbilitiesLightningSpellDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CVillagePeopleDef (engine/CVillagePeopleDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CVillagerInteractionsDef (engine/CVillagerInteractionsDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CMeleeCombatAbilityDef (engine/CMeleeCombatAbilityDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CAttackPatternDef (engine/CAttackPatternDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CHitLocationsDef (engine/CHitLocationsDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CCoopSpiritDef (engine/CCoopSpiritDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesDrainLifeDataDef (engine/CSpecialAbilitiesDrainLifeDataDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CConfigOptionsDefaultsDef (engine/CConfigOptionsDefaultsDef.h)
+0044c72b   RELOCATION_MATCH PASS   InitAndCompile
+0044fcba   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00677760   RELOCATION_MATCH PASS   CReactionMatch_MoralityRenownBlob
+0067a470   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0067a4d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006febc0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+006febc0   RELOCATION_MATCH PASS   TransferBinaryOut
+006ff040   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+006ff040   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+006ff040   RELOCATION_MATCH PASS   TransferBinaryIn
+006ff810   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+006ff810   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+006ff810   RELOCATION_MATCH PASS   TransferBinaryIn
+0097ef60   WARN SHARED_HEADER_AVAILABLE CMeleeCombatAbilityDef (engine/CMeleeCombatAbilityDef.h)
+0097ef60   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+0097ef60   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0097ef60   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0097ef60   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0097ef60   WARN SHARED_HEADER_AVAILABLE CCreatureAction_FireMissileWeapon (engine/CCreatureAction_FireMissileWeapon.h)
+0097ef60   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0097ef60   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0097ef60   WARN RELOC_NAME: ?HasMode@CTCCreatureModeManager@@QAE_NK@Z -> 0073a8a0 labelled 'CTCCreatureModeManager::IsModeActive'
+0097ef60   RELOCATION_MATCH PASS   AIAction_ProjectileAttackAndStrafeToThingProximity
+
+WINS: 10
+  0044b890 RELOCATION_MATCH CPersistTraits<unsigned __int64>::?TransferBinaryIn@?$CPersistTraits@_K@@QAEXAAVCMemoryDataInputStream@@AA_K@Z
+  0044c72b RELOCATION_MATCH CGameDefinitionManager::?InitAndCompile@CGameDefinitionManager@@UAEXXZ
+  0044fcba RELOCATION_MATCH CCombatAbilityProjectileAttackData::??_GCCombatAbilityProjectileAttackData@@UAEPAXI@Z
+  00677760 RELOCATION_MATCH CReactionMatch_MoralityRenownBlob::??0CReactionMatch_MoralityRenownBlob@@QAE@W4EOpinionReactionType@@MMMMMMM@Z
+  0067a470 RELOCATION_MATCH CReactionMatch_SecondaryAxisCentredMRShifted::??_GCReactionMatch_SecondaryAxisCentredMRShifted@@UAEPAXI@Z
+  0067a4d0 RELOCATION_MATCH CReactionMatch_MoralityRenownBlob::??_GCReactionMatch_MoralityRenownBlob@@UAEPAXI@Z
+  006febc0 RELOCATION_MATCH CReactionMatch_SecondaryAxisCentredMRShifted::?TransferBinaryOut@CReactionMatch_SecondaryAxisCentredMRShifted@@UBEXAAVCDataOutputStream@@@Z
+  006ff040 RELOCATION_MATCH CReactionMatch_SecondaryAxisMRShifted::?TransferBinaryIn@CReactionMatch_SecondaryAxisMRShifted@@UAEXAAVCMemoryDataInputStream@@@Z
+  006ff810 RELOCATION_MATCH CReactionMatch_MRPyramid::?TransferBinaryIn@CReactionMatch_MRPyramid@@UAEXAAVCMemoryDataInputStream@@@Z
+  0097ef60 RELOCATION_MATCH CAIStateGroupBase::?AIAction_ProjectileAttackAndStrafeToThingProximity@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@$$CBVCThing@@@@1MAA_NW4EMovementType@@_N@Z
+addr       parity           behav  name
+0044c4ab   WARN SHARED_HEADER_AVAILABLE CCombatAbilityData (engine/CCombatAbilityData.h)
+0044c4ab   WARN SHARED_HEADER_AVAILABLE CCombatAbilityStrafingData (engine/CCombatAbilityStrafingData.h)
+0044c4ab   RELOCATION_MATCH PASS   CCombatAbilityStrafingData
+0044fc80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00550820   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006782b0   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+006782b0   WARN SHARED_HEADER_AVAILABLE CReactionMatch (engine/CReactionMatch.h)
+006782b0   WARN SHARED_HEADER_AVAILABLE CReactionMatch_SecondaryAxisMRShifted (engine/CReactionMatch_SecondaryAxisMRShifted.h)
+006782b0   WARN SHARED_HEADER_AVAILABLE CReactionMatch_SecondaryAxisCentredMRShifted (engine/CReactionMatch_SecondaryAxisCentredMRShifted.h)
+006782b0   WARN SHARED_HEADER_AVAILABLE CReactionMatch_AsymmetricPyramid (engine/CReactionMatch_AsymmetricPyramid.h)
+006782b0   WARN SHARED_HEADER_AVAILABLE CReactionMatch_MRPyramid (engine/CReactionMatch_MRPyramid.h)
+006782b0   RELOCATION_MATCH PASS   TransferBinaryIn
+0067a490   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006ea2c0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+006ea2c0   WARN SHARED_HEADER_AVAILABLE CCombatSequenceBase (engine/CCombatSequenceBase.h)
+006ea2c0   WARN SHARED_HEADER_AVAILABLE CAttackingCombatantInfo (engine/CAttackingCombatantInfo.h)
+006ea2c0   WARN SHARED_HEADER_AVAILABLE CCombatantInfo (engine/CCombatantInfo.h)
+006ea2c0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+006ea2c0   WARN SHARED_HEADER_AVAILABLE CCombatManager (engine/CCombatManager.h)
+006ea2c0   RELOCATION_MATCH PASS   PerformSequenceReset
+006fec30   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+006fec30   RELOCATION_MATCH PASS   TransferBinaryOut
+006ff2c0   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+006ff2c0   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+006ff2c0   RELOCATION_MATCH PASS   TransferBinaryIn
+0070c900   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+0070c900   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+0070c900   WARN SHARED_HEADER_AVAILABLE C3DAnimationState (engine/C3DAnimationState.h)
+0070c900   WARN SHARED_HEADER_AVAILABLE C3DAnimationTransitionState (engine/C3DAnimationTransitionState.h)
+0070c900   WARN SHARED_HEADER_AVAILABLE CAnimSet (engine/CAnimSet.h)
+0070c900   RELOCATION_MATCH PASS   GetMeshAnim
+0097f3a0   WARN SHARED_HEADER_AVAILABLE CMeleeCombatAbilityDef (engine/CMeleeCombatAbilityDef.h)
+0097f3a0   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+0097f3a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0097f3a0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0097f3a0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0097f3a0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0097f3a0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_FireMissileWeapon (engine/CCreatureAction_FireMissileWeapon.h)
+0097f3a0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0097f3a0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0097f3a0   WARN RELOC_NAME: ?HasMode@CTCCreatureModeManager@@QAE_NK@Z -> 0073a8a0 labelled 'CTCCreatureModeManager::IsModeActive'
+0097f3a0   RELOCATION_MATCH PASS   AIAction_ProjectileAttackAndStrafeToPos
+
+WINS: 10
+  0044c4ab RELOCATION_MATCH CCombatAbilityStrafingData::??0CCombatAbilityStrafingData@@QAE@W4ECombatAbilityInterfaceType@@@Z
+  0044fc80 RELOCATION_MATCH CCombatAbilityMeleeAttackData::??_GCCombatAbilityMeleeAttackData@@UAEPAXI@Z
+  00550820 RELOCATION_MATCH C3DAnimationStateBase::??_GC3DAnimationStateBase@@UAEPAXI@Z
+  006782b0 RELOCATION_MATCH CPersistTraits<list<CReactionMatch*>>::?TransferBinaryIn@?$CPersistTraits@V?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@@QAEXAAVCMemoryDataInputStream@@AAV?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@Z
+  0067a490 RELOCATION_MATCH CReactionMatch_AsymmetricPyramid::??_GCReactionMatch_AsymmetricPyramid@@UAEPAXI@Z
+  006ea2c0 RELOCATION_MATCH CCombatManager::?PerformSequenceReset@CCombatManager@@AAEXAAVCThingCreatureBase@@@Z
+  006fec30 RELOCATION_MATCH CReactionMatch_AsymmetricPyramid::?TransferBinaryOut@CReactionMatch_AsymmetricPyramid@@UBEXAAVCDataOutputStream@@@Z
+  006ff2c0 RELOCATION_MATCH CReactionMatch_SecondaryAxisCentredMRShifted::?TransferBinaryIn@CReactionMatch_SecondaryAxisCentredMRShifted@@UAEXAAVCMemoryDataInputStream@@@Z
+  0070c900 RELOCATION_MATCH CAnimSet::?GetMeshAnim@CAnimSet@@QBE?AV?$CIVCountedPointer@VC3DAnimationStateBase@@@@M@Z
+  0097f3a0 RELOCATION_MATCH CAIStateGroupBase::?AIAction_ProjectileAttackAndStrafeToPos@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@V?$CIntelligentPointer@$$CBVCThing@@@@AA_NW4EMovementType@@_N@Z
+addr       parity           behav  name
+0044c4d5   WARN SHARED_HEADER_AVAILABLE CCombatAbilityData (engine/CCombatAbilityData.h)
+0044c4d5   WARN SHARED_HEADER_AVAILABLE CCombatAbilityProjectileAttackData (engine/CCombatAbilityProjectileAttackData.h)
+0044c4d5   RELOCATION_MATCH PASS   CCombatAbilityProjectileAttackData
+0044fc9d   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005df5d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0067a450   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0067a4b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006feb50   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+006feb50   RELOCATION_MATCH PASS   TransferBinaryOut
+006feca0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+006feca0   RELOCATION_MATCH PASS   TransferBinaryOut
+006ff540   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+006ff540   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+006ff540   RELOCATION_MATCH PASS   TransferBinaryIn
+00737370   WARN SHARED_HEADER_AVAILABLE CCombatAbilityData (engine/CCombatAbilityData.h)
+00737370   WARN SHARED_HEADER_AVAILABLE CCombatAbilityMeleeAttackData (engine/CCombatAbilityMeleeAttackData.h)
+00737370   RELOCATION_MATCH PASS   CCombatAbilityMeleeAttackData
+
+WINS: 9
+  0044c4d5 RELOCATION_MATCH CCombatAbilityProjectileAttackData::??0CCombatAbilityProjectileAttackData@@QAE@W4ECombatAbilityInterfaceType@@@Z
+  0044fc9d RELOCATION_MATCH CCombatAbilityStrafingData::??_GCCombatAbilityStrafingData@@UAEPAXI@Z
+  005df5d0 RELOCATION_MATCH CAnimComponentBase::??_GCAnimComponentBase@@UAEPAXI@Z
+  0067a450 RELOCATION_MATCH CReactionMatch_SecondaryAxisMRShifted::??_GCReactionMatch_SecondaryAxisMRShifted@@UAEPAXI@Z
+  0067a4b0 RELOCATION_MATCH CReactionMatch_MRPyramid::??_GCReactionMatch_MRPyramid@@UAEPAXI@Z
+  006feb50 RELOCATION_MATCH CReactionMatch_SecondaryAxisMRShifted::?TransferBinaryOut@CReactionMatch_SecondaryAxisMRShifted@@UBEXAAVCDataOutputStream@@@Z
+  006feca0 RELOCATION_MATCH CReactionMatch_MRPyramid::?TransferBinaryOut@CReactionMatch_MRPyramid@@UBEXAAVCDataOutputStream@@@Z
+  006ff540 RELOCATION_MATCH CReactionMatch_AsymmetricPyramid::?TransferBinaryIn@CReactionMatch_AsymmetricPyramid@@UAEXAAVCMemoryDataInputStream@@@Z
+  00737370 RELOCATION_MATCH CCombatAbilityMeleeAttackData::??0CCombatAbilityMeleeAttackData@@QAE@ABV0@@Z

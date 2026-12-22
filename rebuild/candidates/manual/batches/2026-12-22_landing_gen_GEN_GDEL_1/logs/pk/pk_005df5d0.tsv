@@ -1,0 +1,9 @@
+# leaf ??_GCAnimComponentBase@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CIVCountedPointeeBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CIVCountedPointeeBase@@UAE@XZ
+EQ	EQ	004664e0	b	pickany	31	31	n	y	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CAnimComponentBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimComponentBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CAnimComponentStrikeSpeedMultiplier@@QAE@XZ
+EQ	EQ	005e0010	c	pickany	31	31	n	n	??_GCAnimComponentStrikeSpeedMultiplier@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	31	-	n	n	?MakeOne_005e0010@@YAPAXXZ

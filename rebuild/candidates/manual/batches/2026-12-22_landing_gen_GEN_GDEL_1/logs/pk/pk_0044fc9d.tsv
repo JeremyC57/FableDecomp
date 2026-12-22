@@ -1,0 +1,8 @@
+# leaf ??_GCCombatAbilityStrafingData@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??0CCombatAbilityData@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CCombatAbilityData@@UAE@XZ
+EQ	EQ	0044c45b	b,c	pickany	3	3	n	y	?GetCombatAbilityDataType@CCombatAbilityData@@UBE?AW4ECombatAbilityDataType@@XZ
+EQ	EQ	0044c45e	b	pickany	29	29	n	y	??_GCCombatAbilityData@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??0CCombatAbilityStrafingData@@QAE@ABV0@@Z
+EQ	EQ	0044c4ca	b,c	pickany	4	4	n	n	?GetCombatAbilityDataType@CCombatAbilityStrafingData@@UBE?AW4ECombatAbilityDataType@@XZ
+NOADDR	NOADDR	-	-	strong	27	-	n	n	?MakeOne@?A0x9be511f9@@YAPAXABVCCombatAbilityStrafingData@@@Z

@@ -6,12 +6,13 @@
 // Callees: CCombatAbilityData::CCombatAbilityData(ECombatAbilityInterfaceType) 0x0044C3EE.
 // Shape (family K091, representative 0x0044C4D5): the argument forwarded to the base, the vtable store, the two member
 //   initialisers in declaration order; size TU (the pass-through `push dword ptr [esp+8]`).
+// Copies (GEN5, 2026-12-22): the destructors of this unit's local class models are inline, as retail's deleting destructors of CCombatAbilityProjectileAttackData prove; the pick-any copies this unit emits now equal their homes.
 #pragma optimize("s", on)
 enum ECombatAbilityInterfaceType { };                   // enumerators not needed here
 class CCombatAbilityData {                                            // retail 0x18 bytes (members not touched here)
 public:
     CCombatAbilityData(ECombatAbilityInterfaceType arg);                                   // 0x0044C3EE
-    virtual ~CCombatAbilityData();
+    virtual ~CCombatAbilityData() { }
     unsigned char _body[0x18 - 4];
 };
 class CCombatAbilityProjectileAttackData : public CCombatAbilityData {

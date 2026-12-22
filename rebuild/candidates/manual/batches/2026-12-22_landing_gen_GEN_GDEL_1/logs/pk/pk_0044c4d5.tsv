@@ -1,0 +1,4 @@
+# leaf ??0CCombatAbilityProjectileAttackData@@QAE@W4ECombatAbilityInterfaceType@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CCombatAbilityData@@UAE@XZ
+EQ	EQ	0044c45e	b	pickany	29	29	n	y	??_GCCombatAbilityData@@UAEPAXI@Z
+EQ	EQ	0044fcba	b,c	pickany	29	29	n	y	??_GCCombatAbilityProjectileAttackData@@UAEPAXI@Z

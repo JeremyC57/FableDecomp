@@ -5,7 +5,13 @@
 // Original PDB type and retail layout evidence: Codex pass 11 row 0x007355F0 NAMING_EVIDENCE.md.
 #include "engine/CCombatAbilityData.h"
 class CCombatAbilityMeleeAttackData:public CCombatAbilityData {
-public:CCombatAbilityMeleeAttackData(const CCombatAbilityMeleeAttackData&);
+public:
+#ifndef FABLE_RETAIL_CCOMBATABILITYMELEEATTACKDATA_IMPLICIT_COPY
+ CCombatAbilityMeleeAttackData(const CCombatAbilityMeleeAttackData&);
+#else
+ // Retail opt-in (GEN5, GEN_GDEL_1): the copy constructor is the compiler-generated one, as its home 0x00737370 (69 bytes) shows; a unit that expands it
+ // emits this class's vftable 0x01232498 and its deleting destructor 0x0044FC80.
+#endif
  virtual ~CCombatAbilityMeleeAttackData(){}
  bool Blockable;bool Knockdown;float Damage;
  virtual ECombatAbilityDataType GetCombatAbilityDataType()const{return COMBAT_ABILITY_DATA_MELEE_ATTACK;}

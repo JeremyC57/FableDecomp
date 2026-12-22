@@ -6,12 +6,13 @@
 //   "CTCCameraCollision::CTCCameraCollision" is right only for 0x004DCA62).
 // Callees: CCombatAbilityData::CCombatAbilityData(ECombatAbilityInterfaceType) 0x0044C3EE (landed callers bind ??0CCombatAbilityData@@QAE@J@Z; the PDB takes the enum (one dword either way)).
 // Layout: Ego_r.pdb CCombatAbilityStrafingData::RotationSpeed (float) at retail +0x18.
+// Copies (GEN5, 2026-12-22): the destructors of this unit's local class models are inline, as retail's deleting destructors of CCombatAbilityStrafingData prove; the pick-any copies this unit emits now equal their homes.
 #pragma optimize("s", on)
 enum ECombatAbilityInterfaceType { COMBAT_ABILITY_INTERFACE_NULL };
 class CCombatAbilityData {                                 // vtable 0x01232484, 0x18 bytes
 public:
     CCombatAbilityData(ECombatAbilityInterfaceType interfaceType);   // 0x0044C3EE
-    virtual ~CCombatAbilityData();
+    virtual ~CCombatAbilityData() { }
     long  PercentageChance;                                // +0x04
     float SecondsDuration;                                 // +0x08
     float SecondsToWaitBeforeRepeat;                       // +0x0c

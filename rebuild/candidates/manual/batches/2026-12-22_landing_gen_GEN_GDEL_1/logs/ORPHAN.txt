@@ -1,0 +1,13 @@
+orphan check: 8 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14626 live self addresses added)
+orphan check: 8 symbols lose their last address
+orphan check: 24566 landed candidate objects
+orphan check: preprocessor cache 24566 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 24566 hits, 0 compiled ($S/orphan_cache)
+  ??0CReactionMatch_AsymmetricPyramidRetail@@QAE@JJJMMMMMM@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CReactionMatch_AsymmetricPyramidRetail@@QAE@W4EOpinionReactionType@@JJMMMMMM@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CReactionMatch_AsymmetricPyramidRetail@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAbilityData_GetCombatAbilityDataType@@YI?AW4ECombatAbilityDataType@@PAVCCombatAbilityData@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@_K@@QBEXPAUCMemoryDataInputStreamReader@@PA_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@CReactionMatch_SecondaryAxisCentredMRShifted_TransferBinaryIn@@QAEXAAVCMemoryDataInputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@CReactionMatch_SecondaryAxisMRShifted_TransferBinaryIn@@QAEXAAVCMemoryDataInputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@CReactionMatch_TransferBinaryIn@@QAEXAAVCMemoryDataInputStream@@@Z: 0 landed objects define or reference it, 0 not cleared

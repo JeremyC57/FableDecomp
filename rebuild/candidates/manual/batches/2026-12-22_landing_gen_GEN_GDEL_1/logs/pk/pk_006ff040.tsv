@@ -1,0 +1,5 @@
+# leaf ?TransferBinaryIn@CReactionMatch_SecondaryAxisMRShifted@@UAEXAAVCMemoryDataInputStream@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CMemoryDataInputStream@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	108	-	n	n	?Read@CMemoryDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	108	-	n	n	?ReadValue@CMemoryDataInputStream@@QAEXAAM@Z
+NOADDR	NOADDR	-	-	pickany	130	-	n	n	?ReadValue@CMemoryDataInputStream@@QAEXAAJ@Z

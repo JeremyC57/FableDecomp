@@ -1,0 +1,4 @@
+00550820.obj ??_7CIVCountedPointeeBase@@6B@ retail 012354d0 slots 1 BAD notes 0
+  0 OK 004664e0 ??_ECIVCountedPointeeBase@@UAEPAXI@Z ??_G bytes EQ (31)
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+GATE2 BAD

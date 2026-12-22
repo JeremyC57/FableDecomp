@@ -1,6 +1,7 @@
 // CTCCombat::SetCombatType(CDefPointer<CCombatTypeDef const> const &) -- select combat configuration and rebuild the combat ability collections.
 // Leaf: ?SetCombatType@CTCCombat@@QAEXABV?$CDefPointer@$$CBVCCombatTypeDef@@@@@Z
 // Flags: /Gr
+// Copies (GEN5, 2026-12-22): the two headers' inline destructors (opt-in) under the size setting below; the pick-any copies this unit emits now equal their homes.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -24,6 +25,14 @@
 #define FABLE_RETAIL_CCOMBATABILITYFLOURISHCOUNTERATTACKDEF
 #define FABLE_RETAIL_CCOMBATABILITYSTRAFEDEF
 #include <new>
+#define FABLE_RETAIL_CCOMBATABILITY_INLINE_DTORS
+// The size setting covers the class definitions only: VC7.1 compiles the out-of-line copies (the deleting destructors) under the setting where the class is defined, and retail
+//   has these copies size-optimized (0x0044FC80 / 0x0044FC9D / 0x0044FCBA, 29 bytes); this unit's own function stays under /O2.
+#pragma optimize("s", on)
+#include "engine/CCombatAbilityMeleeAttackData.h"
+#include "engine/CCombatAbilityStrafingData.h"
+#include "engine/CCombatAbilityProjectileAttackData.h"
+#pragma optimize("", on)
 #include "engine/CTCCombat.h"
 #include "engine/CThingCreatureBase.h"
 #include "engine/CCombatManager.h"

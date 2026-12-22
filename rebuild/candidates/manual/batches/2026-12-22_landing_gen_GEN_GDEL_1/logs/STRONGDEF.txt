@@ -1,0 +1,73 @@
+OUTSIDE	0x0044B890 new self (pickany) v 0x0057F9E9 (pickany): ?TransferBinaryIn@?$CPersistTraits@_K@@QAEXAAVCMemoryDataInputStream@@AA_K@Z [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x0057F9E9's own copy at HEAD: pre-existing, listed; unreferenced]
+OUTSIDE	0x004C84B0 selection 1 -> 2 (pickany) v 0x0057F9E9 (pickany): ?TransferBinaryIn@?$CPersistTraits@_K@@QAEXAAVCMemoryDataInputStream@@AA_K@Z [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x0057F9E9's own copy at HEAD: pre-existing, listed; unreferenced]
+SAME	0x0044B890 new self (pickany) v 0x004C84B0 (pickany): ?TransferBinaryIn@?$CPersistTraits@_K@@QAEXAAVCMemoryDataInputStream@@AA_K@Z [comdat_cmp IDENTICAL]
+SAME	0x0044B890 new self (pickany) v 0x00521620 (pickany): ?TransferBinaryIn@?$CPersistTraits@_K@@QAEXAAVCMemoryDataInputStream@@AA_K@Z [comdat_cmp IDENTICAL]
+SAME	0x0044B890 new self (pickany) v 0x00524290 (pickany): ?TransferBinaryIn@?$CPersistTraits@_K@@QAEXAAVCMemoryDataInputStream@@AA_K@Z [comdat_cmp IDENTICAL]
+SAME	0x0044B890 new self (pickany) v 0x00524EC0 (pickany): ?TransferBinaryIn@?$CPersistTraits@_K@@QAEXAAVCMemoryDataInputStream@@AA_K@Z [comdat_cmp IDENTICAL]
+SAME	0x0044C45B new self (pickany) v 0x0044C4A0 (pickany): ?GetCombatAbilityDataType@CCombatAbilityData@@UBE?AW4ECombatAbilityDataType@@XZ [comdat_cmp IDENTICAL]
+SAME	0x0044C45B new self (pickany) v 0x0044C4CA (pickany): ?GetCombatAbilityDataType@CCombatAbilityData@@UBE?AW4ECombatAbilityDataType@@XZ [comdat_cmp IDENTICAL]
+SAME	0x0044C45B new self (pickany) v 0x0044C4F8 (pickany): ?GetCombatAbilityDataType@CCombatAbilityData@@UBE?AW4ECombatAbilityDataType@@XZ [comdat_cmp IDENTICAL]
+SAME	0x0044C45B new self (pickany) v 0x0044FC80 (pickany): ?GetCombatAbilityDataType@CCombatAbilityData@@UBE?AW4ECombatAbilityDataType@@XZ [comdat_cmp IDENTICAL]
+SAME	0x0044C45B new self (pickany) v 0x0044FC9D (pickany): ?GetCombatAbilityDataType@CCombatAbilityData@@UBE?AW4ECombatAbilityDataType@@XZ [comdat_cmp IDENTICAL]
+SAME	0x0044C45B new self (pickany) v 0x0044FCBA (pickany): ?GetCombatAbilityDataType@CCombatAbilityData@@UBE?AW4ECombatAbilityDataType@@XZ [comdat_cmp IDENTICAL]
+SAME	0x0044C45B new self (pickany) v 0x007355F0 (pickany): ?GetCombatAbilityDataType@CCombatAbilityData@@UBE?AW4ECombatAbilityDataType@@XZ [comdat_cmp IDENTICAL]
+SAME	0x0044C4A0 new self (pickany) v 0x0044FC80 (pickany): ?GetCombatAbilityDataType@CCombatAbilityMeleeAttackData@@UBE?AW4ECombatAbilityDataType@@XZ [comdat_cmp IDENTICAL]
+SAME	0x0044C4CA new self (pickany) v 0x0044FC9D (pickany): ?GetCombatAbilityDataType@CCombatAbilityStrafingData@@UBE?AW4ECombatAbilityDataType@@XZ [comdat_cmp IDENTICAL]
+SAME	0x0044C4CA new self (pickany) v 0x007355F0 (pickany): ?GetCombatAbilityDataType@CCombatAbilityStrafingData@@UBE?AW4ECombatAbilityDataType@@XZ [comdat_cmp IDENTICAL]
+SAME	0x0044C4F8 new self (pickany) v 0x0044FCBA (pickany): ?GetCombatAbilityDataType@CCombatAbilityProjectileAttackData@@UBE?AW4ECombatAbilityDataType@@XZ [comdat_cmp IDENTICAL]
+SAME	0x0044C4F8 new self (pickany) v 0x007355F0 (pickany): ?GetCombatAbilityDataType@CCombatAbilityProjectileAttackData@@UBE?AW4ECombatAbilityDataType@@XZ [comdat_cmp IDENTICAL]
+SAME	0x0044FC80 new self (pickany) v 0x0044C4A0 (pickany): ??_GCCombatAbilityMeleeAttackData@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0044FC80 new self (pickany) v 0x0044FCD7 (pickany): ??_GCCombatAbilityMeleeAttackData@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0044FC80 new self (pickany) v 0x0044FD16 (pickany): ??_GCCombatAbilityMeleeAttackData@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0044FC80 new self (pickany) v 0x0044FD55 (pickany): ??_GCCombatAbilityMeleeAttackData@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0044FC80 new self (pickany) v 0x0044FD94 (pickany): ??_GCCombatAbilityMeleeAttackData@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0044FC80 new self (pickany) v 0x00737370 (pickany): ??_GCCombatAbilityMeleeAttackData@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0044FC9D new self (pickany) v 0x0044C4AB (pickany): ??_GCCombatAbilityStrafingData@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0044FC9D new self (pickany) v 0x0044C4CA (pickany): ??_GCCombatAbilityStrafingData@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0044FC9D new self (pickany) v 0x0044FDD3 (pickany): ??_GCCombatAbilityStrafingData@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0044FC9D new self (pickany) v 0x007355F0 (pickany): ??_GCCombatAbilityStrafingData@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0044FCBA new self (pickany) v 0x0044C4D5 (pickany): ??_GCCombatAbilityProjectileAttackData@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0044FCBA new self (pickany) v 0x0044C4F8 (pickany): ??_GCCombatAbilityProjectileAttackData@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0044FCBA new self (pickany) v 0x0044FE12 (pickany): ??_GCCombatAbilityProjectileAttackData@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0044FCBA new self (pickany) v 0x007355F0 (pickany): ??_GCCombatAbilityProjectileAttackData@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00550820 new self (pickany) v 0x005502E0 (pickany): ??_GC3DAnimationStateBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00550820 new self (pickany) v 0x0064E978 (pickany): ??_GC3DAnimationStateBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00550820 new self (pickany) v 0x0070C900 (pickany): ??_GC3DAnimationStateBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00550820 new self (pickany) v 0x0070D940 (pickany): ??_GC3DAnimationStateBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00550820 new self (pickany) v 0x00A3BF10 (pickany): ??_GC3DAnimationStateBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00550820 new self (pickany) v 0x00A3C3B0 (pickany): ??_GC3DAnimationStateBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00550820 new self (pickany) v 0x00A3D570 (pickany): ??_GC3DAnimationStateBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00550820 new self (pickany) v 0x00A9F0D0 (pickany): ??_GC3DAnimationStateBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x005DF5D0 new self (pickany) v 0x005DD670 (pickany): ??_GCAnimComponentBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x005DF5D0 new self (pickany) v 0x005DF6B0 (pickany): ??_GCAnimComponentBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x005DF5D0 new self (pickany) v 0x005DF750 (pickany): ??_GCAnimComponentBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x005DF5D0 new self (pickany) v 0x005DF790 (pickany): ??_GCAnimComponentBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x005DF5D0 new self (pickany) v 0x005DF8E0 (pickany): ??_GCAnimComponentBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x005DF5D0 new self (pickany) v 0x005E0030 (pickany): ??_GCAnimComponentBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0067A450 new self (pickany) v 0x006782B0 (pickany): ??_GCReactionMatch_SecondaryAxisMRShifted@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0067A470 new self (pickany) v 0x006782B0 (pickany): ??_GCReactionMatch_SecondaryAxisCentredMRShifted@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0067A490 new self (pickany) v 0x00677620 (pickany): ??_GCReactionMatch_AsymmetricPyramid@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0067A490 new self (pickany) v 0x006782B0 (pickany): ??_GCReactionMatch_AsymmetricPyramid@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0067A490 new self (pickany) v 0x0067A4B0 (pickany): ??_GCReactionMatch_AsymmetricPyramid@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0067A490 new self (pickany) v 0x0067A4D0 (pickany): ??_GCReactionMatch_AsymmetricPyramid@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0067A4B0 new self (pickany) v 0x00677760 (pickany): ??_GCReactionMatch_MRPyramid@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0067A4B0 new self (pickany) v 0x006782B0 (pickany): ??_GCReactionMatch_MRPyramid@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0067A4B0 new self (pickany) v 0x0067A4D0 (pickany): ??_GCReactionMatch_MRPyramid@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0067A4D0 new self (pickany) v 0x00677760 (pickany): ??_GCReactionMatch_MoralityRenownBlob@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x004C84B0 selection 1 -> 2 (pickany) v 0x0044B890 (pickany): ?TransferBinaryIn@?$CPersistTraits@_K@@QAEXAAVCMemoryDataInputStream@@AA_K@Z [comdat_cmp IDENTICAL]
+SAME	0x004C84B0 selection 1 -> 2 (pickany) v 0x00521620 (pickany): ?TransferBinaryIn@?$CPersistTraits@_K@@QAEXAAVCMemoryDataInputStream@@AA_K@Z [comdat_cmp IDENTICAL]
+SAME	0x004C84B0 selection 1 -> 2 (pickany) v 0x00524290 (pickany): ?TransferBinaryIn@?$CPersistTraits@_K@@QAEXAAVCMemoryDataInputStream@@AA_K@Z [comdat_cmp IDENTICAL]
+SAME	0x004C84B0 selection 1 -> 2 (pickany) v 0x00524EC0 (pickany): ?TransferBinaryIn@?$CPersistTraits@_K@@QAEXAAVCMemoryDataInputStream@@AA_K@Z [comdat_cmp IDENTICAL]
+HEAD	004c84b0 (pickany) v 0x0043314A (strong): ??$Transfer@_N@CPersistContext@@QAEXAA_N@Z
+HEAD	004c84b0 (pickany) v 0x004C8280 (strong): ?IsGameStatePersisted@CThing@@QBE_NXZ
+HEAD	00666310 (pickany) v 0x005B33F4 (strong): ??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z
+HEAD	00678760 (pickany) v 0x0067C2F0 (strong): ??0CReactionMatch_Sphere@@QAE@W4EOpinionReactionType@@ABVCOpinionSet@@M@Z
+HEAD	007355f0 (strong) v 0x00738430 (pickany): ??$GetSubDef@VCCombatAbilityBlockCounterAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBl
+HEAD	007355f0 (strong) v 0x007382B0 (strong): ??$GetSubDef@VCCombatAbilityBlockHeavyWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbili
+HEAD	007355f0 (strong) v 0x007381F0 (strong): ??$GetSubDef@VCCombatAbilityBlockLightWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbili
+HEAD	007355f0 (strong) v 0x00738370 (strong): ??$GetSubDef@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombat
+HEAD	007355f0 (strong) v 0x007380D0 (strong): ??$GetSubDef@VCCombatAbilityBlockUnarmedAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBl
+HEAD	007355f0 (strong) v 0x007384F0 (pickany): ??$GetSubDef@VCCombatAbilityFlourishCounterAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilit
+HEAD	007355f0 (strong) v 0x007385B0 (pickany): ??$GetSubDef@VCCombatAbilityGetHitCounterAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityG
+HEAD	007355f0 (strong) v 0x00739670 (pickany): ?_M_insert@?$_Rb_tree@W4ECombatAbilityDataType@@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPoint
+HEAD	007355f0 (strong) v 0x00739B00 (pickany): ?insert_equal@?$_Rb_tree@W4ECombatAbilityDataType@@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPo

@@ -1,0 +1,83 @@
+addr       parity           behav  name
+0044c45b   MATCH            PASS   GetCombatAbilityDataType
+0044c4f8   MATCH            PASS   GetCombatAbilityDataType
+0044fd7e   RELOCATION_MATCH PASS   Alloc
+00453f5e   MATCH            PASS   Copy
+00461ac8   MATCH            PASS   Copy
+006696b0   RELOCATION_MATCH PASS   GetSubDef<CCombatAbilityUseProjectileWeaponDef>
+00677620   RELOCATION_MATCH PASS   CReactionMatch_AsymmetricPyramid
+00678250   RELOCATION_MATCH PASS   TransferBinaryOut
+006f0f60   RELOCATION_MATCH PASS   GetSubDef<CCombatAbilityStrafeDef>
+007002a0   RELOCATION_MATCH PASS   Match
+00701590   RELOCATION_MATCH PASS   GetReactionMatchStrength
+00905690   RELOCATION_MATCH PASS   IsToLoadRangedWeapon
+00905c30   RELOCATION_MATCH PASS   OnStartContinueAiming
+
+WINS: 13
+  0044c45b MATCH CCombatAbilityData::?GetCombatAbilityDataType@CCombatAbilityData@@UBE?AW4ECombatAbilityDataType@@XZ
+  0044c4f8 MATCH CCombatAbilityProjectileAttackData::?GetCombatAbilityDataType@CCombatAbilityProjectileAttackData@@UBE?AW4ECombatAbilityDataType@@XZ
+  0044fd7e RELOCATION_MATCH CCombatAbilityGetHitCounterAttackDef::?Alloc@CCombatAbilityGetHitCounterAttackDef@@SIPAVCDefClassBase@@XZ
+  00453f5e MATCH CCombatAbilityStrafeDef::?Copy@CCombatAbilityStrafeDef@@UAEXPBVCDefClassBase@@@Z
+  00461ac8 MATCH CHitLocationDef::?Copy@CHitLocationDef@@UAEXPBVCDefClassBase@@@Z
+  006696b0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCCombatAbilityUseProjectileWeaponDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityUseProjectileWeaponDef@@@@@Z
+  00677620 RELOCATION_MATCH CReactionMatch_AsymmetricPyramid::??0CReactionMatch_AsymmetricPyramid@@QAE@W4EOpinionReactionType@@W4EOpinion@@1MMMMMM@Z
+  00678250 RELOCATION_MATCH CPersistTraits<std::list<CReactionMatch*> >::?TransferBinaryOut@?$CPersistTraits@V?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@@QAEXAAVCDataOutputStream@@ABV?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@Z
+  006f0f60 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCCombatAbilityStrafeDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityStrafeDef@@@@@Z
+  007002a0 RELOCATION_MATCH CReactionMatch_AsymmetricPyramid::?Match@CReactionMatch_AsymmetricPyramid@@UAEMABVCOpinionSet@@@Z
+  00701590 RELOCATION_MATCH COpinionReactionManager::?GetReactionMatchStrength@COpinionReactionManager@@QBEMW4EOpinionReactionType@@ABVCThingAICreature@@@Z
+  00905690 RELOCATION_MATCH NCombatSequenceIsValidModules::?IsToLoadRangedWeapon@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z
+  00905c30 RELOCATION_MATCH NCombatSequenceOnStartModules::?OnStartContinueAiming@NCombatSequenceOnStartModules@@YIXAAVCThingCreatureBase@@0@Z
+addr       parity           behav  name
+0044c4a0   MATCH            PASS   GetCombatAbilityDataType
+0044fd00   RELOCATION_MATCH PASS   Alloc
+0044fdbd   RELOCATION_MATCH PASS   Alloc
+00453f8e   MATCH            PASS   Copy
+004c84b0   RELOCATION_MATCH PASS   SaveBinary
+006775a0   MATCH            PASS   GetMatchType
+006776b0   MATCH            PASS   GetMatchType
+00678760   RELOCATION_MATCH PASS   TransferIn
+00700180   RELOCATION_MATCH PASS   Match
+00700320   RELOCATION_MATCH PASS   Match
+007355f0   RELOCATION_MATCH PASS   SetCombatType
+009056f0   RELOCATION_MATCH PASS   IsToFireRangedWeaponAtTarget
+
+WINS: 12
+  0044c4a0 MATCH CCombatAbilityMeleeAttackData::?GetCombatAbilityDataType@CCombatAbilityMeleeAttackData@@UBE?AW4ECombatAbilityDataType@@XZ
+  0044fd00 RELOCATION_MATCH CCombatAbilityBlockCounterAttackDef::?Alloc@CCombatAbilityBlockCounterAttackDef@@SIPAVCDefClassBase@@XZ
+  0044fdbd RELOCATION_MATCH CCombatAbilityStrafeDef::?Alloc@CCombatAbilityStrafeDef@@SIPAVCDefClassBase@@XZ
+  00453f8e MATCH CCombatAbilityUseProjectileWeaponDef::?Copy@CCombatAbilityUseProjectileWeaponDef@@UAEXPBVCDefClassBase@@@Z
+  004c84b0 RELOCATION_MATCH CThing::?SaveBinary@CThing@@QAEXAAVCDataOutputStream@@@Z
+  006775a0 MATCH CReactionMatch_SecondaryAxisMRShifted::?GetMatchType@CReactionMatch_SecondaryAxisMRShifted@@UBE?AW4EReactionMatchType@@XZ
+  006776b0 MATCH CReactionMatch_AsymmetricPyramid::?GetMatchType@CReactionMatch_AsymmetricPyramid@@UBE?AW4EReactionMatchType@@XZ
+  00678760 RELOCATION_MATCH CPersistTraits<std::list<CReactionMatch*> >::?TransferIn@?$CPersistTraits@V?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAV?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@Z
+  00700180 RELOCATION_MATCH CReactionMatch_SecondaryAxisMRShifted::?Match@CReactionMatch_SecondaryAxisMRShifted@@UAEMABVCOpinionSet@@@Z
+  00700320 RELOCATION_MATCH CReactionMatch_MRPyramid::?Match@CReactionMatch_MRPyramid@@UAEMABVCOpinionSet@@@Z
+  007355f0 RELOCATION_MATCH CTCCombat::?SetCombatType@CTCCombat@@QAEXABV?$CDefPointer@$$CBVCCombatTypeDef@@@@@Z
+  009056f0 RELOCATION_MATCH NCombatSequenceIsValidModules::?IsToFireRangedWeaponAtTarget@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z
+addr       parity           behav  name
+0044c4ca   MATCH            PASS   GetCombatAbilityDataType
+0044fd3f   RELOCATION_MATCH PASS   Alloc
+0044fdfc   RELOCATION_MATCH PASS   Alloc
+00454dc5   MATCH            PASS   GetSizeofClass
+00666310   RELOCATION_MATCH PASS   OnCreate
+00677610   MATCH            PASS   GetMatchType
+00677740   MATCH            PASS   GetMatchType
+0067c320   MATCH            PASS   GetMatchType
+00700200   RELOCATION_MATCH PASS   Match
+00701010   RELOCATION_MATCH PASS   GetAttitudeOrReactionType
+00905600   RELOCATION_MATCH PASS   GetPRangedWeaponFromCreature
+00905a20   RELOCATION_MATCH PASS   IsTargetInLineOfSight
+
+WINS: 12
+  0044c4ca MATCH CCombatAbilityStrafingData::?GetCombatAbilityDataType@CCombatAbilityStrafingData@@UBE?AW4ECombatAbilityDataType@@XZ
+  0044fd3f RELOCATION_MATCH CCombatAbilityFlourishCounterAttackDef::?Alloc@CCombatAbilityFlourishCounterAttackDef@@SIPAVCDefClassBase@@XZ
+  0044fdfc RELOCATION_MATCH CCombatAbilityUseProjectileWeaponDef::?Alloc@CCombatAbilityUseProjectileWeaponDef@@SIPAVCDefClassBase@@XZ
+  00454dc5 MATCH CThingHolySiteDef::?GetSizeofClass@CThingHolySiteDef@@UAEKXZ
+  00666310 RELOCATION_MATCH CThingCreatureBase::?OnCreate@CThingCreatureBase@@MAE_NXZ
+  00677610 MATCH CReactionMatch_SecondaryAxisCentredMRShifted::?GetMatchType@CReactionMatch_SecondaryAxisCentredMRShifted@@UBE?AW4EReactionMatchType@@XZ
+  00677740 MATCH CReactionMatch_MRPyramid::?GetMatchType@CReactionMatch_MRPyramid@@UBE?AW4EReactionMatchType@@XZ
+  0067c320 MATCH CReactionMatch_Sphere::?GetMatchType@CReactionMatch_Sphere@@UBE?AW4EReactionMatchType@@XZ
+  00700200 RELOCATION_MATCH CReactionMatch_SecondaryAxisCentredMRShifted::?Match@CReactionMatch_SecondaryAxisCentredMRShifted@@UAEMABVCOpinionSet@@@Z
+  00701010 RELOCATION_MATCH COpinionReactionManager::?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z
+  00905600 RELOCATION_MATCH _global::?GetPRangedWeaponFromCreature@?A0x3295c2ae@@YIPAVCThing@@ABVCThingCreatureBase@@@Z
+  00905a20 RELOCATION_MATCH NCombatSequenceIsValidModules::?IsTargetInLineOfSight@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z

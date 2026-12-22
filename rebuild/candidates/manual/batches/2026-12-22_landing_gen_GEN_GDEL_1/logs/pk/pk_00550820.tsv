@@ -1,0 +1,13 @@
+# leaf ??_GC3DAnimationStateBase@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CIVCountedPointeeBase@@UAE@XZ
+EQ	EQ	004664e0	b	pickany	31	31	n	y	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1C3DAnimationStateBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CIVCountedPointeeBase@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??0C3DAnimationStateBase@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??0CConcreteState_00550820@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetType@CConcreteState_00550820@@UBE?AW4EType@C3DAnimationStateBase@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?FindFirstAnimation@CConcreteState_00550820@@UBEABVC3DAnimationState@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?FindDominantAnimation@CConcreteState_00550820@@UBEABVC3DAnimationState@@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	?Validate@CConcreteState_00550820@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCConcreteState_00550820@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	40	-	n	n	?MakeOne@?A0x846ff0c5@@YAPAXABVCConcreteState_00550820@@@Z

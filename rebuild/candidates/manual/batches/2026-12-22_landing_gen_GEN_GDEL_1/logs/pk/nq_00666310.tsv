@@ -1,0 +1,6 @@
+00485015	?Release@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXXZ
+00485033	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ
+004854af	??1?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ
+0048550c	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+00485657	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+005cc447	??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@@Z

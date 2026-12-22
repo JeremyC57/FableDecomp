@@ -1,0 +1,7 @@
+selection	2	2	same
+size	121	121	same
+value	0	0	same
+bytes	6f35d761e2d2557b3b00ab7e4a2cc5be138543aa	6f35d761e2d2557b3b00ab7e4a2cc5be138543aa	same
+relocs	1	1	same
+  reloc	+5d	type 20	?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z
+IDENTICAL

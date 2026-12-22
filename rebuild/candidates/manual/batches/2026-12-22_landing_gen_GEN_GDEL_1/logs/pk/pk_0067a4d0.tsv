@@ -1,0 +1,12 @@
+# leaf ??_GCReactionMatch_MoralityRenownBlob@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CReactionMatch@@UAE@XZ
+EQ	EQ	00677520	b	pickany	31	31	n	y	??_GCReactionMatch@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CReactionMatch_AsymmetricPyramid@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CReactionMatch_MRPyramid@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CReactionMatch@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	75	-	n	n	??0CReactionMatch_AsymmetricPyramid@@QAE@ABV0@@Z
+EQ	EQ	0067a490	b,c	pickany	31	31	n	n	??_GCReactionMatch_AsymmetricPyramid@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	99	-	n	n	??0CReactionMatch_MRPyramid@@QAE@ABV0@@Z
+EQ	EQ	0067a4b0	b,c	pickany	31	31	n	n	??_GCReactionMatch_MRPyramid@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CReactionMatch_MoralityRenownBlob@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	strong	45	-	n	n	?EmitMoralityRenownBlobDeletingDestructor@?A0x299cb821@@YAXPBVCReactionMatch_MoralityRenownBlob@@@Z

@@ -6,6 +6,11 @@
 #include "engine/CCombatAbilityData.h"
 class CCombatAbilityProjectileAttackData:public CCombatAbilityData {
 public:bool AbleToStrafeAndShoot;long ShotAccuracyPercentage;
+#ifdef FABLE_RETAIL_CCOMBATABILITY_INLINE_DTORS
+ // Retail opt-in (GEN5, GEN_GDEL_1): the empty destructor written out, so that the deleting destructor (0x0044FCBA, 29 bytes, size-optimized)
+ // follows the optimize setting in force at this class; an implicit one follows the setting at the end of the unit.
+ virtual ~CCombatAbilityProjectileAttackData(){}
+#endif
  virtual ECombatAbilityDataType GetCombatAbilityDataType()const{return COMBAT_ABILITY_DATA_PROJECTILE_ATTACK;}
 };
 FABLE_STATIC_ASSERT(sizeof(CCombatAbilityProjectileAttackData)==0x20);

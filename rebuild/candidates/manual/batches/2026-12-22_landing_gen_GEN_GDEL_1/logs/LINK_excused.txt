@@ -1,0 +1,1 @@
+moved (first pick-any copy; its unit defined the symbol at HEAD) ??$GetSubDef@VCCombatAbilityUseProjectileWeaponDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityUseProjectileWeaponDef@@@@@Z	+00905600

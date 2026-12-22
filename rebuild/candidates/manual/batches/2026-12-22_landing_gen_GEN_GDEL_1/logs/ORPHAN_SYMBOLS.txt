@@ -1,0 +1,8 @@
+??0CReactionMatch_AsymmetricPyramidRetail@@QAE@JJJMMMMMM@Z	00677620
+??0CReactionMatch_AsymmetricPyramidRetail@@QAE@W4EOpinionReactionType@@JJMMMMMM@Z	00677620
+??_7CReactionMatch_AsymmetricPyramidRetail@@6B@	0125b718
+?CCombatAbilityData_GetCombatAbilityDataType@@YI?AW4ECombatAbilityDataType@@PAVCCombatAbilityData@@@Z	0044c45b
+?TransferBinaryIn@?$CPersistTraits@_K@@QBEXPAUCMemoryDataInputStreamReader@@PA_K@Z	0044b890
+?TransferBinaryIn@CReactionMatch_SecondaryAxisCentredMRShifted_TransferBinaryIn@@QAEXAAVCMemoryDataInputStream@@@Z	006ff2c0
+?TransferBinaryIn@CReactionMatch_SecondaryAxisMRShifted_TransferBinaryIn@@QAEXAAVCMemoryDataInputStream@@@Z	006ff040
+?TransferBinaryIn@CReactionMatch_TransferBinaryIn@@QAEXAAVCMemoryDataInputStream@@@Z	006fefb0

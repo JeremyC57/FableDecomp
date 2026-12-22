@@ -1,0 +1,5 @@
+# leaf ??0CReactionMatch_MoralityRenownBlob@@QAE@W4EOpinionReactionType@@MMMMMMM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CReactionMatch_AsymmetricPyramidRetail@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	82	-	n	n	??0CReactionMatch_MRPyramidRetail@@QAE@W4EOpinionReactionType@@MMMMMMMMM@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCReactionMatch_MRPyramidRetail@@UAEPAXI@Z
+NEQ	NEQ	0067a4d0	b,c	pickany	30	31	n	y	??_GCReactionMatch_MoralityRenownBlob@@UAEPAXI@Z

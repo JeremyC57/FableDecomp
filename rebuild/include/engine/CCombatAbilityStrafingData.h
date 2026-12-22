@@ -6,6 +6,11 @@
 #include "engine/CCombatAbilityData.h"
 class CCombatAbilityStrafingData:public CCombatAbilityData {
 public:float RotationSpeed;
+#ifdef FABLE_RETAIL_CCOMBATABILITY_INLINE_DTORS
+ // Retail opt-in (GEN5, GEN_GDEL_1): the empty destructor written out, so that the deleting destructor (0x0044FC9D, 29 bytes, size-optimized)
+ // follows the optimize setting in force at this class; an implicit one follows the setting at the end of the unit.
+ virtual ~CCombatAbilityStrafingData(){}
+#endif
  virtual ECombatAbilityDataType GetCombatAbilityDataType()const{return COMBAT_ABILITY_DATA_STRAFE;}
 };
 FABLE_STATIC_ASSERT(sizeof(CCombatAbilityStrafingData)==0x1c);

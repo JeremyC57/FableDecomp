@@ -1,0 +1,8 @@
+# leaf ?GetCombatAbilityDataType@CCombatAbilityMeleeAttackData@@UBE?AW4ECombatAbilityDataType@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??0CCombatAbilityData@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CCombatAbilityData@@UAE@XZ
+EQ	EQ	0044c45b	b,c	pickany	3	3	n	n	?GetCombatAbilityDataType@CCombatAbilityData@@UBE?AW4ECombatAbilityDataType@@XZ
+EQ	EQ	0044c45e	b	pickany	29	29	n	n	??_GCCombatAbilityData@@UAEPAXI@Z
+EQ	EQ	00737370	b,c	pickany	69	69	n	n	??0CCombatAbilityMeleeAttackData@@QAE@ABV0@@Z
+EQ	EQ	0044fc80	b,c	pickany	29	29	n	n	??_GCCombatAbilityMeleeAttackData@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	82	-	n	n	?MakeOne@?A0x38647407@@YAPAXABVCCombatAbilityMeleeAttackData@@@Z

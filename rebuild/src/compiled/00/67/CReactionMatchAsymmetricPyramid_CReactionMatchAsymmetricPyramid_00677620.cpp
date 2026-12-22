@@ -5,34 +5,15 @@
 // Layout (Ego_r.pdb, engine/CReactionMatch_AsymmetricPyramid.h): CReactionMatch base {vptr, ReactionType +4},
 // XAxisOpinionType +8, YAxisOpinionType +0xc, XCentre +0x10, NegInvXRadius +0x14, PosInvXRadius +0x18,
 // YCentre +0x1c, NegInvYRadius +0x20, PosInvYRadius +0x24 (polymorphic retail model, same names and size).
-// Shape: the abstract CReactionMatch base is `__declspec(novtable)` (only the derived vtable store survives) and
-// stores ReactionType from its own initialiser; the radii are `1.0f / (centre - min)` and `1.0f / (max - centre)`
+// Shape: the inline CReactionMatch constructor stores ReactionType, and its own vtable store is dead under the derived one; the radii are `1.0f / (centre - min)` and `1.0f / (max - centre)`
 // (`fsub ; fdivr [1.0f]`).
-// Leaf: ??0CReactionMatch_AsymmetricPyramid
+// Leaf: ??0CReactionMatch_AsymmetricPyramid@@QAE@W4EOpinionReactionType@@W4EOpinion@@1MMMMMM@Z
+// Naming (GEN5, 2026-12-22, kit GEN_GDEL_1): the self was ??0CReactionMatch_AsymmetricPyramidRetail@@QAE@JJJMMMMMM@Z.
+#define FABLE_RETAIL_CREACTIONMATCH_RETAIL_VIRTUALS
+#define FABLE_RETAIL_CREACTIONMATCH_ASYMMETRICPYRAMID_CLASS
 #include "engine/CReactionMatch_AsymmetricPyramid.h"
 
-struct __declspec(novtable) CReactionMatch {
-    virtual void v00();
-    long ReactionType;                                  // +0x04 EOpinionReactionType
-    CReactionMatch(long type) : ReactionType(type) {}
-};
-
-struct CReactionMatch_AsymmetricPyramidRetail : CReactionMatch {
-    long  XAxisOpinionType;                             // +0x08 EOpinion
-    long  YAxisOpinionType;                             // +0x0c EOpinion
-    float XCentre;                                      // +0x10
-    float NegInvXRadius;                                // +0x14
-    float PosInvXRadius;                                // +0x18
-    float YCentre;                                      // +0x1c
-    float NegInvYRadius;                                // +0x20
-    float PosInvYRadius;                                // +0x24
-    virtual void v00();
-    CReactionMatch_AsymmetricPyramidRetail(long type, long xAxis, long yAxis, float xMin, float xCentre, float xMax,
-                                           float yMin, float yCentre, float yMax);
-};
-FABLE_STATIC_ASSERT(sizeof(CReactionMatch_AsymmetricPyramidRetail) == sizeof(CReactionMatch_AsymmetricPyramid));
-
-CReactionMatch_AsymmetricPyramidRetail::CReactionMatch_AsymmetricPyramidRetail(long type, long xAxis, long yAxis,
+CReactionMatch_AsymmetricPyramid::CReactionMatch_AsymmetricPyramid(EOpinionReactionType type, EOpinion xAxis, EOpinion yAxis,
         float xMin, float xCentre, float xMax, float yMin, float yCentre, float yMax)
     : CReactionMatch(type),
       XAxisOpinionType(xAxis), YAxisOpinionType(yAxis),

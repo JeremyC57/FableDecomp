@@ -1,0 +1,10 @@
+??0C3DAnimationStateBase@@QAE@ABV0@@Z
+??0CConcreteState_00550820@@QAE@ABV0@@Z
+??0CIVCountedPointeeBase@@QAE@ABV0@@Z
+??1C3DAnimationStateBase@@UAE@XZ
+??1CIVCountedPointeeBase@@UAE@XZ
+??_GCConcreteState_00550820@@UAEPAXI@Z
+?FindDominantAnimation@CConcreteState_00550820@@UBEABVC3DAnimationState@@XZ
+?FindFirstAnimation@CConcreteState_00550820@@UBEABVC3DAnimationState@@XZ
+?GetType@CConcreteState_00550820@@UBE?AW4EType@C3DAnimationStateBase@@XZ
+?Validate@CConcreteState_00550820@@UAEXXZ

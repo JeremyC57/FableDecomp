@@ -1,5 +1,5 @@
 // CPersistTraits<list<CReactionMatch*>>::TransferBinaryIn(CMemoryDataInputStream& stream, list<CReactionMatch*>& value) -- binary read of a reaction-match list: the count, clear the list, then per entry the match type, a new default match of that class reading itself, appended
-// Leaf: ?TransferBinaryIn@?$CPersistTraits@V?$list@PAVCReactionMatch@@
+// Leaf: ?TransferBinaryIn@?$CPersistTraits@V?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@@QAEXAAVCMemoryDataInputStream@@AAV?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006782B0, 412 bytes of code + the 4-entry case table (0x0067844C), `ret 8`
 //   (traits `this` unused).
 // Callees: CDataInputStream::ReadWithSrcChunkOverflow @ 0x00993CA0, free @ 0x00BFEA14 / malloc @ 0x00BFEA0E (STLport's
@@ -13,6 +13,7 @@
 //   type read into the dead stream slot, an inline factory switch (`new` + default constructor: vtable, ReactionType 0,
 //   the null tests merged), the virtual read, then STLport's inline push_back (malloc'd 12-byte node, null-checked
 //   placement copy at +8, linked before the header). No frame pointer.
+// Copies (GEN5, 2026-12-22): the destructors of this unit's local class models are inline, as retail's deleting destructors of the four CReactionMatch classes prove; the pick-any copies this unit emits now equal their homes.
 #include "fable_compiler.h"
 #include "engine/CMemoryDataInputStream.h"
 
@@ -60,7 +61,7 @@ class CReactionMatch {                                 // { vptr, ReactionType +
 public:
     EOpinionReactionType ReactionType;                 // +0x04
     CReactionMatch() : ReactionType(OPINION_REACTION_TYPE_NULL) {}
-    virtual ~CReactionMatch();                         // slot 0
+    virtual ~CReactionMatch() { }                         // slot 0
     virtual float Match(const class COpinionSet& set) = 0;                    // slot 1
     virtual EReactionMatchType GetMatchType() const = 0;                      // slot 2
     virtual void TransferBinaryIn(CMemoryDataInputStream& stream) = 0;        // slot 3
@@ -72,7 +73,6 @@ class CReactionMatch_SecondaryAxisMRShifted : public CReactionMatch {         //
 public:
     long  Axis;                                        // +0x08 EOpinion
     float LowerBoundOnAxis, InvIntervalOnAxis, MShiftZero, MShiftWeight, RShiftZero, RShiftWeight;
-    virtual ~CReactionMatch_SecondaryAxisMRShifted();
     virtual float Match(const class COpinionSet& set);
     virtual EReactionMatchType GetMatchType() const;
     virtual void TransferBinaryIn(CMemoryDataInputStream& stream);
@@ -82,7 +82,6 @@ class CReactionMatch_SecondaryAxisCentredMRShifted : public CReactionMatch {  //
 public:
     long  Axis;                                        // +0x08 EOpinion
     float CentreOnAxis, InvHalfIntervalOnAxis, MShiftZero, MShiftWeight, RShiftZero, RShiftWeight;
-    virtual ~CReactionMatch_SecondaryAxisCentredMRShifted();
     virtual float Match(const class COpinionSet& set);
     virtual EReactionMatchType GetMatchType() const;
     virtual void TransferBinaryIn(CMemoryDataInputStream& stream);
@@ -92,7 +91,6 @@ class CReactionMatch_AsymmetricPyramid : public CReactionMatch {              //
 public:
     long  Axis1, Axis2;                                // +0x08, +0x0C EOpinion
     float Values[6];                                   // +0x10
-    virtual ~CReactionMatch_AsymmetricPyramid();
     virtual float Match(const class COpinionSet& set);
     virtual EReactionMatchType GetMatchType() const;
     virtual void TransferBinaryIn(CMemoryDataInputStream& stream);
@@ -102,7 +100,6 @@ class CReactionMatch_MRPyramid : public CReactionMatch {                      //
 public:
     float Values[8];                                   // +0x08
     float ScarinessShift, AgreeablenessShift, AttractivenessShift;            // +0x28
-    virtual ~CReactionMatch_MRPyramid();
     virtual float Match(const class COpinionSet& set);
     virtual EReactionMatchType GetMatchType() const;
     virtual void TransferBinaryIn(CMemoryDataInputStream& stream);

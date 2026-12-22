@@ -1,48 +1,26 @@
-// CPersistTraits<unsigned __int64>::TransferBinaryIn(CMemoryDataInputStream*, unsigned __int64*) -- binary persist read of one 8-byte value
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0044B890, 121 bytes, `__fastcall` (the empty traits object in ecx is never read), `ret 8`.
-// Callee: CDataInputStream::ReadWithSrcChunkOverflow @ 0x00993CA0.
-// Shape: the inlined CMemoryDataInputStream::Read widens `position + size` to __int64 (zero high dword materialised in
-// eax) and rejects it outside [0, 0x7FFFFFFF]; with enough bytes left in the current chunk it copies from the chunk
-// pointer (+0xC) into the local value, else ReadWithSrcChunkOverflow.
-// The 8-byte value gets its own frame (`sub esp,8`); the fast path copies both dwords into it, and every exit shares
-// one tail that copies the local to the output.
-// The stream uses engine/CMemoryDataInputStream.h with an inline Read (the header's `position` is long; the sum is
-// taken unsigned, matching retail's zero high dword: xor eax,eax, not cdq).
-#include "fable_compiler.h"
+// CPersistTraits<unsigned __int64>::TransferBinaryIn(CMemoryDataInputStream& is, unsigned __int64& val) -- read one 8-byte value
+// Leaf: ?TransferBinaryIn@?$CPersistTraits@_K@@QAEXAAVCMemoryDataInputStream@@AA_K@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0044B890, 121 bytes, thiscall `ret 8` (the traits object in ecx is never read).
+// Identity: in the PDB name sets (Ego_r.pdb, Ego_d.pdb), the spelling its landed callers bind (CPersistContext::Transfer<unsigned __int64> 0x0044BB00,
+//   CEntityRuntimePersistence::LoadFromGameStateBinary 0x00524EC0 and others).
+// Callees: CDataInputStream::ReadWithSrcChunkOverflow 0x00993CA0.
+// Shape: the inline stream Read fills a local, and every exit copies the local to the output.
+// Home: retail's member is a header inline (engine/fable_runtime_persistence_binary.h, FABLE_RETAIL_ENTITY_SAVE_BINARY_U64_READER), whose pick-any copy
+//   0x00521620, 0x00524290, 0x00524EC0 and 0x0057F9E9 emit; this row emits the same pick-any COMDAT through an address-taking scaffolding helper (as 0x00405940).
+// Naming (GEN5, 2026-12-21, hand kit 1): the self was the stand-in ?TransferBinaryIn@?$CPersistTraits@_K@@QBEXPAUCMemoryDataInputStreamReader@@PA_K@Z.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CPERSISTCONTEXT
 #include "engine/CMemoryDataInputStream.h"
-extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
-#pragma intrinsic(memcpy)
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistContext.h"
+#include "engine/CPersistTraits.h"
+#define FABLE_RETAIL_ENTITY_SAVE_BINARY_U64_READER
+#include "engine/fable_runtime_persistence_binary.h"
 
-class CDataInputStream { friend struct CMemoryDataInputStreamReader;
-    void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0 (private: Ego_r ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z)
-};
-struct CMemoryDataInputStreamReader : CMemoryDataInputStream {
-    static FABLE_FORCEINLINE bool IsValidPosition(__int64 newPosition) { return newPosition >= 0 && newPosition <= 0x7fffffff; }
-    FABLE_FORCEINLINE void Read(void* buffer, long size)
-    {
-        __int64 newPosition = (__int64)((unsigned long)position + size);
-        if (!IsValidPosition(newPosition))
-            return;
-        if (chunkLength >= size) {
-            memcpy(buffer, (const void*)chunkBase, size);
-            chunkBase += size;
-            chunkLength -= size;
-            position += size;
-        }
-        else
-            ((CDataInputStream*)this)->ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
-    }
-};
-
-
-template <class T> struct CPersistTraits {
-    T DefaultVal;
-    void TransferBinaryIn(CMemoryDataInputStreamReader* stream, T* out) const;
-};
-
-template <> void CPersistTraits<unsigned __int64>::TransferBinaryIn(CMemoryDataInputStreamReader* stream, unsigned __int64* out) const
-{
-    unsigned __int64 value;
-    stream->Read(&value, sizeof(value));
-    *out = value;
+namespace {   // Fidelity: scaffolding, not retail (emits the inline specialization's pick-any COMDAT, as its callers' copies; never called; r16's form)
+typedef void (CPersistTraits<unsigned __int64>::*TransferBinaryInU64Ptr)(CMemoryDataInputStream&, unsigned __int64&);
+TransferBinaryInU64Ptr AddressOfTransferBinaryInU64() { return &CPersistTraits<unsigned __int64>::TransferBinaryIn; }
 }

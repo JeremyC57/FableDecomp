@@ -1,0 +1,7 @@
+00678760.obj ??_7CReactionMatch@@6B@ retail 0125b6d0 slots 5 BAD notes 1
+  0 BAD 00677520 ??_ECReactionMatch@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  3 BAD 00bfea08 ?TransferBinaryIn@CReactionMatch@@UAEXAAVCMemoryDataInputStream@@@Z want ;__purecall
+  4 BAD 00bfea08 ?TransferBinaryOut@CReactionMatch@@UBEXAAVCDataOutputStream@@@Z want ;__purecall
+00678760.obj ??_7CReactionMatch_Sphere@@6B@ retail 0125b7c4 slots 5 OK notes 0
+  0 OK 0067c330 ??_ECReactionMatch_Sphere@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 BAD

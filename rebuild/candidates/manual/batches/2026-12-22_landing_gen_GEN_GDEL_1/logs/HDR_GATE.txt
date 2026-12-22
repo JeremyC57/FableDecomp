@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/55/CIVCountedPointeeBase_ScalarDeletingDestructor_00550820.cpp: new local class CConcreteState_00550820 (no shared header)

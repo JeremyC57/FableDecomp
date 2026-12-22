@@ -1,0 +1,7 @@
+005df5d0.obj ??_7CAnimComponentBase@@6B@ retail 01255648 slots 9 OK notes 0
+  0 OK 005df5d0 ??_ECAnimComponentBase@@UAEPAXI@Z ??_G bytes EQ (31)
+005df5d0.obj ??_7CAnimComponentStrikeSpeedMultiplier@@6B@ retail 01255800 slots 9 OK notes 0
+  0 OK 005e0010 ??_ECAnimComponentStrikeSpeedMultiplier@@UAEPAXI@Z ??_G bytes EQ (31)
+005df5d0.obj ??_7CIVCountedPointeeBase@@6B@ retail 012354d0 slots 2 OK notes 0
+  0 OK 004664e0 ??_ECIVCountedPointeeBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

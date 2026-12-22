@@ -1,0 +1,6 @@
+# leaf ??_GCReactionMatch_AsymmetricPyramid@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CReactionMatch@@UAE@XZ
+EQ	EQ	00677520	b	pickany	31	31	n	y	??_GCReactionMatch@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CReactionMatch@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	75	-	n	n	??0CReactionMatch_AsymmetricPyramid@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	strong	93	-	n	n	?EmitAsymmetricPyramidDeletingDestructor@?A0xaa8dba6b@@YAXPBVCReactionMatch_AsymmetricPyramid@@@Z

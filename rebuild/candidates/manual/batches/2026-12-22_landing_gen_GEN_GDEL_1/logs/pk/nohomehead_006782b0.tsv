@@ -1,0 +1,13 @@
+??0CReactionMatch@@QAE@XZ
+??0CReactionMatch_AsymmetricPyramid@@QAE@XZ
+??0CReactionMatch_MRPyramid@@QAE@XZ
+??0CReactionMatch_SecondaryAxisCentredMRShifted@@QAE@XZ
+??0CReactionMatch_SecondaryAxisMRShifted@@QAE@XZ
+?CreateFromType@CReactionMatch@@SAPAV1@W4EReactionMatchType@@@Z
+?IsValidPosition@CMemoryDataInputStreamReader@@SA_N_J@Z
+?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z
+?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@PAJ@Z
+?TransferBinaryIn@?$CPersistTraits@W4EReactionMatchType@@@@QAEXAAVCMemoryDataInputStream@@PAW4EReactionMatchType@@@Z
+?_M_create_node@?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QAEPAU?$_List_node@PAVCReactionMatch@@@2@ABQAVCReactionMatch@@@Z
+?clear@?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QAEXXZ
+?insert@?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QAEXPAU_List_node_base@2@ABQAVCReactionMatch@@@Z

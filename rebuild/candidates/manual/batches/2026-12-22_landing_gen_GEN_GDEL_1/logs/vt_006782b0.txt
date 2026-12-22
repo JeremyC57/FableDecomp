@@ -1,0 +1,11 @@
+006782b0.obj ??_7CReactionMatch@@6B@ retail 0125b6d0 slots 5 OK notes 0
+  0 OK 00677520 ??_ECReactionMatch@@UAEPAXI@Z ??_G bytes EQ (31)
+006782b0.obj ??_7CReactionMatch_AsymmetricPyramid@@6B@ retail 0125b718 slots 5 OK notes 0
+  0 OK 0067a490 ??_ECReactionMatch_AsymmetricPyramid@@UAEPAXI@Z ??_G bytes EQ (31)
+006782b0.obj ??_7CReactionMatch_MRPyramid@@6B@ retail 0125b730 slots 5 OK notes 0
+  0 OK 0067a4b0 ??_ECReactionMatch_MRPyramid@@UAEPAXI@Z ??_G bytes EQ (31)
+006782b0.obj ??_7CReactionMatch_SecondaryAxisCentredMRShifted@@6B@ retail 0125b700 slots 5 OK notes 0
+  0 OK 0067a470 ??_ECReactionMatch_SecondaryAxisCentredMRShifted@@UAEPAXI@Z ??_G bytes EQ (31)
+006782b0.obj ??_7CReactionMatch_SecondaryAxisMRShifted@@6B@ retail 0125b6e8 slots 5 OK notes 0
+  0 OK 0067a450 ??_ECReactionMatch_SecondaryAxisMRShifted@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

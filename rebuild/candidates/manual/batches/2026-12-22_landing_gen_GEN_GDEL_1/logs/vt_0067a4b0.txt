@@ -1,0 +1,7 @@
+0067a4b0.obj ??_7CReactionMatch@@6B@ retail 0125b6d0 slots 5 OK notes 0
+  0 OK 00677520 ??_ECReactionMatch@@UAEPAXI@Z ??_G bytes EQ (31)
+0067a4b0.obj ??_7CReactionMatch_AsymmetricPyramid@@6B@ retail 0125b718 slots 5 OK notes 0
+  0 OK 0067a490 ??_ECReactionMatch_AsymmetricPyramid@@UAEPAXI@Z ??_G bytes EQ (31)
+0067a4b0.obj ??_7CReactionMatch_MRPyramid@@6B@ retail 0125b730 slots 5 OK notes 0
+  0 OK 0067a4b0 ??_ECReactionMatch_MRPyramid@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

@@ -67,7 +67,8 @@
 #ifdef _MSC_VER
 #pragma auto_inline(off)
 #endif
-void CPersistTraits<unsigned __int64>::TransferBinaryIn(CMemoryDataInputStream& stream, unsigned __int64& val) { val = stream.ReadType<unsigned __int64>(); }
+#define FABLE_RETAIL_ENTITY_SAVE_BINARY_U64_READER
+#include "engine/fable_runtime_persistence_binary.h"   // CPersistTraits<unsigned __int64>::TransferBinaryIn, the inline body the other units use
 #ifdef _MSC_VER
 #pragma auto_inline(on)
 #endif

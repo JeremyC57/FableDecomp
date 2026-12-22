@@ -1,0 +1,23 @@
+moves 20 expected 20
+
+MOVE	0044b890	split_fixable	->	agree_pdb	1	?TransferBinaryIn@?$CPersistTraits@_K@@QAEXAAVCMemoryDataInputStream@@AA_K@Z
+MOVE	0044c45b	rtti_identified	->	agree_pdb	1	?GetCombatAbilityDataType@CCombatAbilityData@@UBE?AW4ECombatAbilityDataType@@XZ
+MOVE	0044c4a0	rtti_identified	->	agree_pdb	1	?GetCombatAbilityDataType@CCombatAbilityMeleeAttackData@@UBE?AW4ECombatAbilityDataType@@XZ
+MOVE	0044c4ca	rtti_identified	->	agree_pdb	1	?GetCombatAbilityDataType@CCombatAbilityStrafingData@@UBE?AW4ECombatAbilityDataType@@XZ
+MOVE	0044c4f8	rtti_identified	->	agree_pdb	1	?GetCombatAbilityDataType@CCombatAbilityProjectileAttackData@@UBE?AW4ECombatAbilityDataType@@XZ
+MOVE	0044fc80	rtti_conflict	->	agree_pdb	1	??_GCCombatAbilityMeleeAttackData@@UAEPAXI@Z
+MOVE	0044fc9d	rtti_conflict	->	agree_pdb	1	??_GCCombatAbilityStrafingData@@UAEPAXI@Z
+MOVE	0044fcba	rtti_conflict	->	agree_pdb	1	??_GCCombatAbilityProjectileAttackData@@UAEPAXI@Z
+MOVE	00550820	rtti_conflict	->	agree_pdb	1	??_GC3DAnimationStateBase@@UAEPAXI@Z
+MOVE	005df5d0	rtti_conflict	->	agree_pdb	1	??_GCAnimComponentBase@@UAEPAXI@Z
+MOVE	00677620	split_fixable	->	agree_pdb	1	??0CReactionMatch_AsymmetricPyramid@@QAE@W4EOpinionReactionType@@W4EOpinion@@1MMMMMM@Z
+MOVE	0067a450	rtti_conflict	->	agree_pdb	1	??_GCReactionMatch_SecondaryAxisMRShifted@@UAEPAXI@Z
+MOVE	0067a470	rtti_conflict	->	agree_pdb	1	??_GCReactionMatch_SecondaryAxisCentredMRShifted@@UAEPAXI@Z
+MOVE	0067a490	rtti_conflict	->	agree_pdb	1	??_GCReactionMatch_AsymmetricPyramid@@UAEPAXI@Z
+MOVE	0067a4b0	rtti_conflict	->	agree_pdb	1	??_GCReactionMatch_MRPyramid@@UAEPAXI@Z
+MOVE	0067a4d0	rtti_conflict	->	agree_pdb	1	??_GCReactionMatch_MoralityRenownBlob@@UAEPAXI@Z
+MOVE	006fefb0	split_fixable	->	agree_pdb	1	?TransferBinaryIn@CReactionMatch@@UAEXAAVCMemoryDataInputStream@@@Z
+MOVE	006ff040	rtti_identified	->	agree_pdb	1	?TransferBinaryIn@CReactionMatch_SecondaryAxisMRShifted@@UAEXAAVCMemoryDataInputStream@@@Z
+MOVE	006ff2c0	rtti_identified	->	agree_pdb	1	?TransferBinaryIn@CReactionMatch_SecondaryAxisCentredMRShifted@@UAEXAAVCMemoryDataInputStream@@@Z
+MOVE	0125b718	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,6 @@
+00550820.obj ??_7C3DAnimationStateBase@@6B@ retail 01249f34 slots 6 OK notes 0
+  0 OK 00550820 ??_EC3DAnimationStateBase@@UAEPAXI@Z ??_G bytes EQ (31)
+??_7CConcreteState_00550820@@6B@ retail vftable not found
+00550820.obj ??_7CIVCountedPointeeBase@@6B@ retail 012354d0 slots 2 OK notes 0
+  0 OK 004664e0 ??_ECIVCountedPointeeBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 BAD

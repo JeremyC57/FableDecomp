@@ -1,0 +1,21 @@
+# leaf ?TransferBinaryIn@?$CPersistTraits@V?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@@QAEXAAVCMemoryDataInputStream@@AAV?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CMemoryDataInputStreamReader@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	108	-	n	n	?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CReactionMatch@@QAE@XZ
+NEQ	NEQ	00677520	b	pickany	30	31	n	n	??_GCReactionMatch@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CReactionMatch_SecondaryAxisMRShifted@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CReactionMatch_SecondaryAxisCentredMRShifted@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CReactionMatch_AsymmetricPyramid@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CReactionMatch_MRPyramid@@QAE@XZ
+NEQ	NEQ	0067a450	b,c	pickany	30	31	n	y	??_GCReactionMatch_SecondaryAxisMRShifted@@UAEPAXI@Z
+NEQ	NEQ	0067a470	b,c	pickany	30	31	n	y	??_GCReactionMatch_SecondaryAxisCentredMRShifted@@UAEPAXI@Z
+NEQ	NEQ	0067a490	b,c	pickany	30	31	n	y	??_GCReactionMatch_AsymmetricPyramid@@UAEPAXI@Z
+NEQ	NEQ	0067a4b0	b,c	pickany	30	31	n	y	??_GCReactionMatch_MRPyramid@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	129	-	n	n	?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@PAJ@Z
+NOADDR	NOADDR	-	-	pickany	129	-	n	n	?TransferBinaryIn@?$CPersistTraits@W4EReactionMatchType@@@@QAEXAAVCMemoryDataInputStream@@PAW4EReactionMatchType@@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?_M_create_node@?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QAEPAU?$_List_node@PAVCReactionMatch@@@2@ABQAVCReactionMatch@@@Z
+NOADDR	NOADDR	-	-	pickany	148	-	n	n	?CreateFromType@CReactionMatch@@SAPAV1@W4EReactionMatchType@@@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?insert@?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QAEXPAU_List_node_base@2@ABQAVCReactionMatch@@@Z
+EQ	EQ	0067bcc0	b,c	pickany	45	45	n	n	?push_back@?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QAEXABQAVCReactionMatch@@@Z

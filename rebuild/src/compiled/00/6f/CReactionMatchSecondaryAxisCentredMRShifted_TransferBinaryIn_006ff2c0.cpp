@@ -8,8 +8,12 @@
 // the inlined CMemoryDataInputStream::Read of the landed CReactionMatch_MRPyramid::TransferBinaryIn 0x006FF810
 // (64-bit position range check, chunk fast path, overflow reader); the inlined locals share the dead
 // stream-argument slot (two named locals in the body take a second frame word, push ecx). The last read's fast path is tail-duplicated.
-// Leaf: TransferBinaryIn@CReactionMatch_SecondaryAxisCentredMRShifted
+// Leaf: ?TransferBinaryIn@CReactionMatch_SecondaryAxisCentredMRShifted@@UAEXAAVCMemoryDataInputStream@@@Z
+// Identity: slot 3 of the class's vftable (RTTI); Ego_r.pdb and FableWin.pdb have this spelling.
+// Naming (GEN5, 2026-12-22, kit GEN_GDEL_1): the self was ?TransferBinaryIn@CReactionMatch_SecondaryAxisCentredMRShifted_TransferBinaryIn@@QAEXAAVCMemoryDataInputStream@@@Z.
 #include "fable_compiler.h"
+#define FABLE_RETAIL_CREACTIONMATCH_RETAIL_VIRTUALS
+#define FABLE_RETAIL_CREACTIONMATCH_SECONDARYAXISCENTREDMRSHIFTED_CLASS
 #include "engine/CReactionMatch_SecondaryAxisCentredMRShifted.h"
 
 extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
@@ -44,18 +48,10 @@ class CMemoryDataInputStream : public CDataInputStream { public:
     FABLE_FORCEINLINE void ReadValue(long& out) { long value; Read(&value, sizeof(value)); out = value; }
 };
 
-struct CReactionMatch_TransferBinaryIn {
-    void TransferBinaryIn(CMemoryDataInputStream& stream);     // 0x006FEFB0
-};
-
-struct CReactionMatch_SecondaryAxisCentredMRShifted_TransferBinaryIn : CReactionMatch_SecondaryAxisCentredMRShifted {
-    void TransferBinaryIn(CMemoryDataInputStream& stream);
-};
-
-void CReactionMatch_SecondaryAxisCentredMRShifted_TransferBinaryIn::TransferBinaryIn(CMemoryDataInputStream& stream)
+void CReactionMatch_SecondaryAxisCentredMRShifted::TransferBinaryIn(CMemoryDataInputStream& stream)
 {
-    reinterpret_cast<CReactionMatch_TransferBinaryIn*>(this)->TransferBinaryIn(stream);
-    stream.ReadValue(*(long*)Axis);
+    CReactionMatch::TransferBinaryIn(stream);
+    stream.ReadValue(reinterpret_cast<long&>(Axis));
     stream.ReadValue(CentreOnAxis);
     stream.ReadValue(RadiusOnAxis);
     stream.ReadValue(MShiftZero);

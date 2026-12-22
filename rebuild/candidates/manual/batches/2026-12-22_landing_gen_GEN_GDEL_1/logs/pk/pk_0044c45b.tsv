@@ -1,0 +1,4 @@
+# leaf ?GetCombatAbilityDataType@CCombatAbilityData@@UBE?AW4ECombatAbilityDataType@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??0CCombatAbilityData@@QAE@ABV0@@Z
+EQ	EQ	0044c45e	b	pickany	29	29	n	n	??_GCCombatAbilityData@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	27	-	n	n	?MakeOne@?A0x94cfc11f@@YAPAXABVCCombatAbilityData@@@Z

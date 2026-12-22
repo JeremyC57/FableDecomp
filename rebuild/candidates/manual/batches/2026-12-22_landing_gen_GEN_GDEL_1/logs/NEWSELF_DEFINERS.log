@@ -1,0 +1,22 @@
+orphan check: 18 symbols to census (--symbols)
+orphan check: 24799 landed candidate objects
+orphan check: preprocessor cache 24799 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 24799 hits, 0 compiled ($S/orphan_cache)
+  ??0CReactionMatch_AsymmetricPyramid@@QAE@W4EOpinionReactionType@@W4EOpinion@@1MMMMMM@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GC3DAnimationStateBase@@UAEPAXI@Z: 7 landed objects define or reference it, 7 not cleared
+  ??_GCAnimComponentBase@@UAEPAXI@Z: 7 landed objects define or reference it, 7 not cleared
+  ??_GCCombatAbilityMeleeAttackData@@UAEPAXI@Z: 4 landed objects define or reference it, 4 not cleared
+  ??_GCCombatAbilityProjectileAttackData@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCombatAbilityStrafingData@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCReactionMatch_AsymmetricPyramid@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCReactionMatch_MRPyramid@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCReactionMatch_MoralityRenownBlob@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCReactionMatch_SecondaryAxisCentredMRShifted@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCReactionMatch_SecondaryAxisMRShifted@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetCombatAbilityDataType@CCombatAbilityData@@UBE?AW4ECombatAbilityDataType@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetCombatAbilityDataType@CCombatAbilityMeleeAttackData@@UBE?AW4ECombatAbilityDataType@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetCombatAbilityDataType@CCombatAbilityProjectileAttackData@@UBE?AW4ECombatAbilityDataType@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetCombatAbilityDataType@CCombatAbilityStrafingData@@UBE?AW4ECombatAbilityDataType@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@_K@@QAEXAAVCMemoryDataInputStream@@AA_K@Z: 10 landed objects define or reference it, 10 not cleared
+  ?TransferBinaryIn@CReactionMatch_SecondaryAxisCentredMRShifted@@UAEXAAVCMemoryDataInputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@CReactionMatch_SecondaryAxisMRShifted@@UAEXAAVCMemoryDataInputStream@@@Z: 0 landed objects define or reference it, 0 not cleared

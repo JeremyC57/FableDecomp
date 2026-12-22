@@ -1,0 +1,5 @@
+# leaf ??0CReactionMatch_AsymmetricPyramid@@QAE@W4EOpinionReactionType@@W4EOpinion@@1MMMMMM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CReactionMatch@@QAE@W4EOpinionReactionType@@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CReactionMatch@@UAE@XZ
+EQ	EQ	00677520	b	pickany	31	31	n	y	??_GCReactionMatch@@UAEPAXI@Z
+EQ	EQ	0067a490	b,c	pickany	31	31	n	y	??_GCReactionMatch_AsymmetricPyramid@@UAEPAXI@Z

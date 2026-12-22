@@ -1546,7 +1546,6 @@ __imp__QueryPerformanceCounter@4	0143fe00	0062f790
 ??_7CReactionMatch@@6B@	0125b6d0	00677520
 ??_7CReactionMatch_SecondaryAxisMRShifted@@6B@	0125b6e8	00677540
 ??_7CReactionMatch_SecondaryAxisCentredMRShifted@@6B@	0125b700	006775b0
-??_7CReactionMatch_AsymmetricPyramidRetail@@6B@	0125b718	00677620
 ??_7CReactionMatch_Sphere@@6B@	0125b7c4	0067c2f0
 ??4CRetailVector_long@@QAEAAU0@ABU0@@Z	00431f90	0067c980
 ??4CSubObject_00471e44@@QAEAAU0@ABU0@@Z	00471e44	0067c980
@@ -7646,7 +7645,6 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ?TransferBinaryIn@?$CPersistTraits@W4ENavigatorType@@@@QAEXPAUCMemoryDataInputStreamReader@@PAW4ENavigatorType@@@Z	006725d0	00672530
 ?resize@?$vector@W4ENavigatorType@@@std@@QAEXIABW4ENavigatorType@@@Z	00672660	00672530
 ??4?$vector@V?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@std@@QAEAAV01@ABV01@@Z	006741e0	00674d80
-??0CReactionMatch_AsymmetricPyramidRetail@@QAE@W4EOpinionReactionType@@JJMMMMMM@Z	00677620	00677760
 ??_7CReactionMatch_MoralityRenownBlob@@6B@	0125b748	00677760
 ??4?$vector@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAEAAV01@ABV01@@Z	00431f90	0067c7e0
 ??4?$vector@W4EOpinionAttitudeType@@@std@@QAEAAV01@ABV01@@Z	00471e44	0067c7e0
@@ -11925,7 +11923,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??$__destroy_aux@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@0ABU__false_type@@@Z	006fb8a0	006fd330
 ??0CCamera@@QAE@ABVC3DVector@@00MM@Z	00a0c130	006fd8c0
 ?TransferBinaryOut@CReactionMatch_AsymmetricPyramid@@UBEXAAVCDataOutputStream@@@Z	006fec30	006feca0
-?TransferBinaryIn@CReactionMatch_TransferBinaryIn@@QAEXAAVCMemoryDataInputStream@@@Z	006fefb0	006ff040
 ?TransferBinaryIn@CReactionMatch_AsymmetricPyramid@@UAEXAAVCMemoryDataInputStream@@@Z	006ff540	006ff810
 ?Match@CReactionMatch_AsymmetricPyramid@@UAEMABVCOpinionSet@@@Z	007002a0	00700320
 ?GetDef@CDefinitionManager@@QAE_NABVCCharString@@PAUCDefPointerReactionDef@@@Z	00701c90	007004b0
@@ -47511,3 +47508,22 @@ _CODA_3DSourceSetConeAngles@12	00c34180	00c34180
 ?PeekNavigatorMaxSpeed@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z	006cdae0	006cdae0
 ?Clone@CGroundNavigatorExternalInterface@@UBEPAVCNavigatorExternalInterface@@XZ	006ce650	006ce650
 ??0CGroundNavigatorExternalInterface@@QAE@ABV0@@Z	006ce670	006ce650
+?GetCombatAbilityDataType@CCombatAbilityData@@UBE?AW4ECombatAbilityDataType@@XZ	0044c45b	0044c45b
+?GetCombatAbilityDataType@CCombatAbilityMeleeAttackData@@UBE?AW4ECombatAbilityDataType@@XZ	0044c4a0	0044c4a0
+?GetCombatAbilityDataType@CCombatAbilityStrafingData@@UBE?AW4ECombatAbilityDataType@@XZ	0044c4ca	0044c4ca
+?GetCombatAbilityDataType@CCombatAbilityProjectileAttackData@@UBE?AW4ECombatAbilityDataType@@XZ	0044c4f8	0044c4f8
+??_GCCombatAbilityMeleeAttackData@@UAEPAXI@Z	0044fc80	0044fc80
+??_GCCombatAbilityStrafingData@@UAEPAXI@Z	0044fc9d	0044fc9d
+??_GCCombatAbilityProjectileAttackData@@UAEPAXI@Z	0044fcba	0044fcba
+??_GC3DAnimationStateBase@@UAEPAXI@Z	00550820	00550820
+??_GCAnimComponentBase@@UAEPAXI@Z	005df5d0	005df5d0
+??_GCReactionMatch_SecondaryAxisMRShifted@@UAEPAXI@Z	0067a450	0067a450
+??_GCReactionMatch_SecondaryAxisCentredMRShifted@@UAEPAXI@Z	0067a470	0067a470
+??_GCReactionMatch_AsymmetricPyramid@@UAEPAXI@Z	0067a490	0067a490
+??_GCReactionMatch_MRPyramid@@UAEPAXI@Z	0067a4b0	0067a4b0
+??_GCReactionMatch_MoralityRenownBlob@@UAEPAXI@Z	0067a4d0	0067a4d0
+?TransferBinaryIn@CReactionMatch_SecondaryAxisMRShifted@@UAEXAAVCMemoryDataInputStream@@@Z	006ff040	006ff040
+?TransferBinaryIn@CReactionMatch_SecondaryAxisCentredMRShifted@@UAEXAAVCMemoryDataInputStream@@@Z	006ff2c0	006ff2c0
+??_GCCombatAbilityData@@UAEPAXI@Z	0044c45e	0044fc80
+??_GCReactionMatch@@UAEPAXI@Z	00677520	0067a450
+??_GCIVCountedPointeeBase@@UAEPAXI@Z	004664e0	00550820
