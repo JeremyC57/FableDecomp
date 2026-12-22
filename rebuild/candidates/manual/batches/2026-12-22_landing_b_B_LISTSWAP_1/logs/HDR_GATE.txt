@@ -1,0 +1,3 @@
+NOTE	rebuild/tests/00/4b/std_list_T_004b96f0_dtor_004b96f0_test.cpp: new local class _List_base (no shared header)
+NOTE	rebuild/tests/00/4b/std_list_T_004b96f0_dtor_004b96f0_test.cpp: new local class list (no shared header)
+NOTE	rebuild/tests/00/4e/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_004e74f8_test.cpp: new local class _List_base (no shared header)

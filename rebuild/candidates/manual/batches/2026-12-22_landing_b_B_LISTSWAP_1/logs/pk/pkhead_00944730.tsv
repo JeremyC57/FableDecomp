@@ -1,0 +1,27 @@
+# leaf ?IsRunnable@CAIStateGroup_WorkSawingWood@@MAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?GetSquaredMagnitude@C3DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0_List_iterator_base@CThingList@N_004b96f0@@QAE@PAUSNode@12@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?_M_incr@_List_iterator_base@CThingList@N_004b96f0@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9_List_iterator_base@CThingList@N_004b96f0@@QBE_NABU012@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@CThingList@N_004b96f0@@QAE@PAUSNode@12@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Diterator@CThingList@N_004b96f0@@QBEAAV?$CIntelligentPointer@VCThing@@@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??Eiterator@CThingList@N_004b96f0@@QAEAAU012@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@CThingList@N_004b96f0@@QAE?AUiterator@12@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CThingList@N_004b96f0@@QAE?AUiterator@12@XZ
+NEQ	NEQ	00618da0	a	strong	26	63	y	y	??0CThingList@N_004b96f0@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	strong	47	-	n	y	?clear@CThingList@N_004b96f0@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroup_WorkSawingWood@@QBEPAUCThingWorker@@XZ
+NEQ	NEQ	004b96f0	a	strong	21	25	y	y	??1CThingList@N_004b96f0@@QAE@XZ
+NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPItem@?$CIntelligentPointer@VCThing@@@@QAEXPAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+EQ	EQ	004365b0	a,b,c	pickany	60	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+EQ	EQ	0040f020	a,b	pickany	60	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@J@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@VCTCThingOwner@@@CThing@@QBE_NPAPAVCTCThingOwner@@J@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@UCTCUserActionPointBase@@@CThing@@QBE_NPAPAUCTCUserActionPointBase@@J@Z

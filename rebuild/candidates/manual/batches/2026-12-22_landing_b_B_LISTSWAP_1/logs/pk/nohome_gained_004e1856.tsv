@@ -1,0 +1,12 @@
+??0?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@@Z
+??0?$_STLP_alloc_proxy@PAU?$_List_node@V?$CIntelligentPointer@VCThing@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThing@@@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThing@@@@@std@@@1@PAU?$_List_node@V?$CIntelligentPointer@VCThing@@@@@1@@Z
+??0?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV01@@Z
+??0?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+??0?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAE@XZ
+??0?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@@Z
+??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CIntelligentPointer@VCThing@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThing@@@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+??1?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAE@XZ
+?allocate@?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAU?$_List_node@V?$CIntelligentPointer@VCThing@@@@@2@IPBX@Z
+?deallocate@?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CIntelligentPointer@VCThing@@@@@2@I@Z
+??0CTCAISummon@@QAE@XZ

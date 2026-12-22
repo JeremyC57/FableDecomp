@@ -1,0 +1,14 @@
+# leaf ?CTCTargetingAI_ScalarDeletingDestructor@@YIPAXPAXHI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ	EQ	004d6954	b,c	pickany	24	24	n	n	?Release@?$CDefPointer@$$CBVCTargetingDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CIntelligentPointer@VCThing@@@@@2@I@Z
+EQ	EQ	004d9947	b,c	pickany	24	24	n	n	??1?$CDefPointer@$$CBVCTargetingDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CIntelligentPointer@VCThing@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThing@@@@@std@@@2@@std@@QAE@XZ
+NEQ	NEQ	004b8050	b	pickany	50	58	n	y	?clear@?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXXZ
+EQ	EQ	004da8b7	a2,b	pickany	64	64	n	y	??1CTCTargetingBase@@UAE@XZ
+NEQ	NEQ	004b8940	b,c	pickany	23	25	n	y	??1?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+NEQ	NEQ	004b8940	a2	pickany	5	25	n	y	??1?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+NEQ	ADDR_CONFLICT(NEQ)	004b96f0	b,c	pickany	5	25	n	y	??1?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+EQ	EQ	004e0080	a,b	pickany	35	35	y	y	??1CTCTargetingAI@@UAE@XZ

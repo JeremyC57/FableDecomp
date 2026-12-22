@@ -13354,9 +13354,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?g_CMultiStaticMeshEntryDef_vftable@@3QAXA	01230ba0	004eb8a1
 ?CMember_dtor_00461f3b@@YIXPAUCMember@@@Z	00461f3b	004eba84
 ?DestructMember_00440d60@@YIXPAX@Z	00440d60	004ebe96
-?DestructMember_004b96f0@@YIXPAX@Z	004b96f0	006af080
 ?DestructFirstMember_005142e0@@YIXPAX@Z	005142e0	006d58f0
-?DestructSecondMember_004b96f0@@YIXPAX@Z	004b96f0	006d58f0
 ?DestructFirstMember_007099e0@@YIXPAX@Z	007099e0	0070b320
 ?DestructSecondMember_0070a7f0@@YIXPAX@Z	0070a7f0	0070b320
 ?CActionTalkedTo_Destruct@@YIXPAX@Z	0099a300	007190c0
@@ -14204,7 +14202,6 @@ _kOctaveScale	0125a4dc	00c6bdc0
 ??0?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ	004df86c	004e0860
 ??0?$map@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@@std@@QAE@XZ	004df956	004e0860
 ??_7CExperienceDef@@6B@	01242104	004e0860
-??1?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ	004b8940	004e1856
 ??$__uninitialized_copy@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@PAU10@00ABU__false_type@0@@Z	004da4fa	004e3526
 ??$__uninitialized_fill_n@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@IU12@@std@@YIPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@PAU10@IABU10@ABU__false_type@0@@Z	004da525	004e3526
 ?_M_clear@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@QAEXXZ	004e1bfb	004e3526
@@ -31588,8 +31585,6 @@ _time	00bfed22	008405f0
 ?DepopulateLevel@CQ_OakValeBanditRaidScript@NScript@@QAEXXZ	00dc0830	00dc0300
 ?AcquireWorkSpot@CAIStateGroup_HandyMan@@AAE_NXZ	0091b010	0091b170
 ?FindDummy@CAIStateGroupApprenticeHeroMethods@@QAEPAVCThingGameObject@@ABVCCharString@@@Z	00929fc0	0092a0c0
-??0CThingList@N_004b96f0@@QAE@ABU01@@Z	00618da0	00944730
-??1CThingList@N_004b96f0@@QAE@XZ	004b96f0	00944730
 ??0CThingList@@QAE@ABU0@@Z	00618da0	00944e80
 ?clear@CThingList@@QAEXXZ	004b8050	00944e80
 ?FindASimplyDelightfulShop@CAIStateGroup_WanderAroundShops@@AAEPAVCThing@@XZ	00946f90	00947280
@@ -41137,7 +41132,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??1CSystemManager@@UAE@XZ	009a5800	009a75a0
 ??1CTavernGameCardBaseDef@@UAE@XZ	004e2de7	004e2dcb
 ??1CThingManager@@UAE@XZ	00523440	0052c610
-??1CThingPointerList@@QAE@XZ	004b8940	0065b598
 ??1CVar_00c37050@@QAE@XZ	00c463a0	00c37130
 ??1CVector_008ac970@@QAE@XZ	008ac970	00e0e7b0
 ??1CVillageTaskCarryCrate@@UAE@XZ	0065eff4	0065efd8
@@ -41154,7 +41148,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??1ScriptResource@@QAE@XZ	007e74d0	00d408b0
 ??1SubA@@QAE@XZ	00a01c10	00918150
 ??1SubB@@QAE@XZ	0099eae0	00918150
-??1TailObj@@QAE@XZ	004b8940	004e74f8
 ??4CBalverineBattleDef@@QAEAAV0@ABV0@@Z	004e485c	004e4857
 ??4CDoorDef@@QAEAAV0@ABV0@@Z	004e01de	004e01d9
 ??4CFaction@@QAEAAV0@ABV0@@Z	006ba0d0	006babd0
@@ -42275,7 +42268,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?DestroyElement@pair_ulong_anim@@QAEXXZ	004da6c8	004e1c5c
 ?DestroyPair@@YIXPAUAnimPair@@@Z	004aa840	00cd3625
 ?DestructMember_004406d0@@YIXPAX@Z	004406d0	0090348f
-?DestructMember_004b8940@@YIXPAX@Z	004b8940	004e1261
 ?Detach_0043020a@CTCCarryable@@QAEXI@Z	0043020a	00674790
 ?Detach_004506ed@CTCCarryable@@QAEXI@Z	004506ed	00673dd0
 ?Detach_00451b4b@CTCCarryable@@QAEXI@Z	00451b4b	009f9a50
@@ -43130,7 +43122,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?clear@list_T_0045180f@std@@QAEXXZ	00450f50	0045180f
 ?clear@list_T_00451b07@std@@QAEXXZ	004512da	00451b07
 ?clear@list_T_004543c6@std@@QAEXXZ	00453630	004543c6
-?clear@list_T_004b96f0@std@@QAEXXZ	004b8050	004b96f0
 ?clear@list_T_004b9af0@std@@QAEXXZ	004b8c00	004b9af0
 ?clear@list_T_004b9b60@std@@QAEXXZ	004b8c50	004b9b60
 ?clear@list_T_004bae90@std@@QAEXXZ	004ba810	004bae90
@@ -47580,3 +47571,5 @@ _CODA_3DSourceSetConeAngles@12	00c34180	00c34180
 ??$__uninitialized_copy@PAVCGenericVar@@PAV1@@std@@YIPAVCGenericVar@@PAV1@00ABU__false_type@0@@Z	009ee0a0	009ee0a0
 ??$__uninitialized_fill_n@PAVCGenericVar@@IV1@@std@@YIPAVCGenericVar@@PAV1@IABV1@ABU__false_type@0@@Z	009ee100	009ee100
 ?_M_clear@?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@IAEXXZ	006fbe60	00a55500
+??1?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ	004b8940	004e1856
+??1?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ	004b96f0	006af080

@@ -1,0 +1,6 @@
+# leaf ??1CTCAISummon@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefPointeeBase@@QAEXXZ
+EQ	EQ	004d9b3f	b,c	pickany	24	24	n	n	??1?$CDefPointer@$$CBVCSummonDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CTCAISummon@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	36	-	n	n	?Make_004e1856@@YAPAVCTCAISummon@@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_GCTCAISummon@@UAEPAXI@Z

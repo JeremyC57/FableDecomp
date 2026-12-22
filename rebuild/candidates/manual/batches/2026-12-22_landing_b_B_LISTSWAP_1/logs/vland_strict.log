@@ -1,0 +1,19 @@
+addr       parity           behav  name
+004b8940   RELOCATION_MATCH PASS   ~_List_base
+004e0080   RELOCATION_MATCH PASS   ~CTCTargetingAI
+
+WINS: 2
+  004b8940 RELOCATION_MATCH std::_List_base<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing>>>::??1?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+  004e0080 RELOCATION_MATCH CTCTargetingAI::??1CTCTargetingAI@@UAE@XZ
+addr       parity           behav  name
+004b96f0   RELOCATION_MATCH PASS   ~list
+004e0122   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 2
+  004b96f0 RELOCATION_MATCH std::list<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing>>>::??1?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+  004e0122 RELOCATION_MATCH CTCThingOwner::?CTCThingOwner_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+addr       parity           behav  name
+004e0064   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  004e0064 RELOCATION_MATCH CTCTargetingAI::?CTCTargetingAI_ScalarDeletingDestructor@@YIPAXPAXHI@Z

@@ -1,15 +1,14 @@
-// Behaviour test for 0x004B8940 std::list<CIntelligentPointer<CThing> >::~list (NF72 round 7, q10902): the destructor calls the
+// Behaviour test for 0x004B8940 std::_List_base<CIntelligentPointer<CThing> >::~_List_base: the destructor calls the
 // out-of-line _List_base::clear (0x004B8050) on this, then frees the header node behind a null test.
 #include <cstdio>
 class CThing;
 template <class T> class CIntelligentPointer;
 namespace std {
 template <class T> class allocator;
-template <class T, class A> class _List_base { public: void clear(); };
-template <class T, class A> class list { public: void* _M_node; ~list(); };
+template <class T, class A> class _List_base { public: void* _M_node; void clear(); ~_List_base(); };
 }
 typedef CIntelligentPointer<CThing> TPointer;
-typedef std::list<TPointer, std::allocator<TPointer> > TList;
+typedef std::_List_base<TPointer, std::allocator<TPointer> > TList;
 static int g_clears = 0;
 static void* g_clearThis = 0;
 template <> void std::_List_base<TPointer, std::allocator<TPointer> >::clear() { ++g_clears; g_clearThis = this; }

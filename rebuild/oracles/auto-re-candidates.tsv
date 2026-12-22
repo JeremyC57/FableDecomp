@@ -6290,7 +6290,7 @@ address	name	length	bytes
 0047119a	CVectorMap<unsigned long,CDefString,CKeyPairCompareLess<unsigned long,CDefString> >::Sort	25	568bf18b56048b0e33c08a460c50e806000000c6460d005ec3
 0047955b	COpinionDeedReactionDef::~COpinionDeedReactionDef	25	568bf18b463c85c0740750e8a9547800598bce5ee98c6dfbff
 004aca50	_global::StdList_Dtor_004aca50	25	568bf1e818f8ffff8b3685f6740956e8b01f750083c4045ec3
-004b8940	std::list<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing>>>::~list	25	568bf1e808f7ffff8b3685f6740956e8c060740083c4045ec3
+004b8940	std::_List_base<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing>>>::~_List_base	25	568bf1e808f7ffff8b3685f6740956e8c060740083c4045ec3
 004b99c0	_global::StdList_Dtor_004b99c0	25	568bf1e8a8f1ffff8b3685f6740956e84050740083c4045ec3
 004ba460	std::list<std::pair<CCharString, unsigned long>, std::allocator<std::pair<CCharString, unsigned long> > >::~list	25	568bf1e808e7ffff8b3685f6740956e8a045740083c4045ec3
 004ba4c0	std::list<CQuestManager::CQuestCard, std::allocator<CQuestManager::CQuestCard> >::~list	25	568bf1e8e8e6ffff8b3685f6740956e84045740083c4045ec3
@@ -12383,7 +12383,7 @@ address	name	length	bytes
 004406a0	std::list<T_004406a0>::~list	25	568bf1e888ebffff8b3685f6740956e860e37b0083c4045ec3
 004ab610	std::list<T_004ab610>::~list	25	568bf1e8d8e6ffff8b3685f6740956e8f033750083c4045ec3
 004ad5a0	std::list<CAtmosCopyInfo, std::allocator<CAtmosCopyInfo> >::~list	25	568bf1e8c8ecffff8b3685f6740956e86014750083c4045ec3
-004b96f0	std::list<T_004b96f0>::~list	25	568bf1e858e9ffff8b3685f6740956e81053740083c4045ec3
+004b96f0	std::list<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing>>>::~list	25	568bf1e858e9ffff8b3685f6740956e81053740083c4045ec3
 004b9a40	std::list<T_004b9a40>::~list	25	568bf1e868f1ffff8b3685f6740956e8c04f740083c4045ec3
 004b9af0	std::list<T_004b9af0>::~list	25	568bf1e808f1ffff8b3685f6740956e8104f740083c4045ec3
 004b9b60	std::list<T_004b9b60>::~list	25	568bf1e8e8f0ffff8b3685f6740956e8a04e740083c4045ec3

@@ -12,6 +12,18 @@
 // second member (CSymbolInfo, members at +0x0c and +0x24) and tail-calls the
 // CCharString dtor of the first member at +0x0.
 
+// B_LISTSWAP_1 (2026-12-22): TailObj is the shared STLport list. The object is a CTCCarrying: the only caller is its scalar deleting destructor 0x004E74DC,
+//   and Ego_r.pdb has CarrySlots at +0x0C and ThingsInPrimarySlots (list<CIntelligentPointer<CThing> >) as the last member, retail +0x24. The pair
+//   model above is older and wrong; the function's own name and the other two members are left for a kit of their own.
+//   Size-mode like its neighbours 0x004E748A and 0x004E74DC: the call to ~_List_base comes from expanding ~list in that mode.
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE            // clear 0x004B8050 stays a call in the copies
+#define FABLE_RETAIL_STLP_LIST_CTHING_POINTER_DTORS_SPEED_BODY   // speed-mode copies of ~list and ~_List_base, as in their homes (0x004B96F0, 0x004B8940)
+#include "stlport/fable_containers.h"
+#pragma optimize("s", on)   // the opt-in above ends in the command-line mode; this row and its end-of-TU copies are size-mode
+class CThing;
+
 struct HeadStr {          // CCharString-like head at +0x00
     char pad[0x0c];
     ~HeadStr();           // -> 0x686830 (tail-called)
@@ -20,15 +32,12 @@ struct MidObj {           // member at +0x0c
     char pad[0x18];
     ~MidObj();            // -> 0x4e34ec
 };
-struct TailObj {          // member at +0x24
-    char pad[4];
-    ~TailObj();           // -> 0x4b8940
-};
+typedef std::list<CIntelligentPointer<CThing> > TThingPointerList;   // member at +0x24; ~_List_base 0x004B8940
 
 struct PairType {
     HeadStr first;        // +0x00
     MidObj  mid;          // +0x0c
-    TailObj tail;         // +0x24
+    TThingPointerList tail;   // +0x24
 };
 
 // Free fastcall helper: ecx = pointer to the pair to destroy.
@@ -36,7 +45,7 @@ struct PairType {
 // this symbol rather than the compiler's scalar-deleting-destructor thunks.
 void __fastcall _Dest_val_CSymbolInfo___(PairType *self)
 {
-    self->tail.~TailObj();   // +0x24  -> 0x4b8940
+    self->tail.TThingPointerList::~TThingPointerList();   // +0x24  -> 0x4b8940
     self->mid.~MidObj();     // +0x0c  -> 0x4e34ec
     self->first.~HeadStr();  // +0x00  -> 0x686830 (tail-call)
 }

@@ -1,0 +1,6 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 34662 landed candidate objects
+orphan check: preprocessor cache 34627 hits, 35 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 34628 hits, 34 compiled ($S/orphan_cache)
+  ??1?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ: 15 landed objects define or reference it, 15 not cleared
+  ??1?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ: 15 landed objects define or reference it, 15 not cleared

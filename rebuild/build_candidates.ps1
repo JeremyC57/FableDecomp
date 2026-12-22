@@ -44424,7 +44424,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004b8940'
-        Module = 'std::list<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing>>>'
+        Module = 'std::_List_base<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing>>>'
         Source = '00/4b/stdlist_list_004b8940.cpp'
         TestSource = '00/4b/stdlist_list_004b8940_test.cpp'
         PassPattern = '004b8940_TEST PASS'
@@ -87140,7 +87140,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004b96f0'
-        Module = 'std'
+        Module = 'std::list<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing>>>'
         Source = '00/4b/std_list_T_004b96f0_dtor_004b96f0.cpp'
         TestSource = '00/4b/std_list_T_004b96f0_dtor_004b96f0_test.cpp'
         PassPattern = '004b96f0_TEST PASS'

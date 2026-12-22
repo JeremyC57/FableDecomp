@@ -1,5 +1,5 @@
 // CTCKraken::~CTCKraken() -- destroy the tentacle list, the beam/head/target/marker/chamber pointers, the explosion list and the def
-// Leaf: ??1CTCKraken
+// Leaf: ??1CTCKraken@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E1437, length 88 bytes (size-optimised def/factory module -> #pragma
 // optimize("s", on)). Called by the scalar deleting destructor 0x004E141B (CTCKraken vtable 0x01241B94 slot 0); the
 // manifest label "~CTCDExplosion" is propagated.
@@ -11,6 +11,7 @@
 //   ??1?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ (ported this round): the local
 //   CThingPointerList became std::list<CIntelligentPointer<CThing> > from the shared stlport/fable_containers.h (LIST_DTOR_OUTOFLINE, the
 //   0x005A887D form), and the local CIntelligentPointer stand-in the shared engine/CIntelligentPointer.h (retail branch), which the list needs.
+// B_LISTSWAP_1 (2026-12-22): 0x004B8940 is ~_List_base, which this size-mode TU calls after expanding ~list; the NF72 note above has the older ~list spelling.
 #include "fable_compiler.h"
 #pragma optimize("s", on)
 #define FORCEINLINE FABLE_FORCEINLINE
@@ -46,10 +47,11 @@ struct CDefPointer {                        // CDefPointer<T>: the pointee's cou
 
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"   // CIntelligentPointer<CThing>: vptr +0x0, PData +0x4; ~CBaseIntelligentPointer 0x00A01C10
-#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
-#define FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE            // clear 0x004B8050 stays a call in the copies
+#define FABLE_RETAIL_STLP_LIST_CTHING_POINTER_DTORS_SPEED_BODY   // speed-mode copies of ~list and ~_List_base, as in their homes (0x004B96F0, 0x004B8940)
 #include "stlport/fable_containers.h"
-typedef std::list<CIntelligentPointer<CThing> > CThingPointerList;   // STLport list (4 bytes); ~list 0x004B8940
+#pragma optimize("s", on)   // the opt-in above ends in the command-line mode; this row and its end-of-TU copies are size-mode
+typedef std::list<CIntelligentPointer<CThing> > CThingPointerList;   // STLport list (4 bytes); ~_List_base 0x004B8940
 
 class CTCKraken : public CTCBase { public:
     CDefPointer PKrakenDef;                 // +0x0c

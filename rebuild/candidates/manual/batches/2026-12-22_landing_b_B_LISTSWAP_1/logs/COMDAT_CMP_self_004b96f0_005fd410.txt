@@ -1,0 +1,8 @@
+selection	2	2	same
+size	25	21	DIFF
+value	0	0	same
+bytes	84a36bc39a68a14cf179fb164621b464d436ef62	e976b231b71c3913a43102e405e1cebbe9c45d40	DIFF
+relocs	2	2	DIFF
+  reloc	+4	type 20	?clear@?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXXZ
+  reloc	+10	type 20	_free
+DIFFERENT

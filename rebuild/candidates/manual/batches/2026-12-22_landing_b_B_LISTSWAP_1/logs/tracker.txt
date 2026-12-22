@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	004b8940	split_fixable	->	agree_std	1	??1?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+MOVE	004b96f0	split_unknown	->	agree_pdb	1	??1?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0
