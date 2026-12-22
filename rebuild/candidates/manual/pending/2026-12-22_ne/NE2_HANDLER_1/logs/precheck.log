@@ -1,0 +1,39 @@
+pre-check at ec29a3fd27
+[step 0] 04:03:11 +2s
+[step 0b] 04:03:33 +24s
+[step 0e] 04:03:39 +30s
+header snapshot: 22 staged sources / tests (0 new); HDR_AS_HEAD 6 rows
+[step 1] 04:03:40 +31s
+include_gate: 22 changed path(s), 13 includer line(s) (0 not carried, 0 flags_differ); 13 src/compiled include(s) checked in 31 file(s)
+placeholder_gate: 23 staged files, 0 new placeholder identifiers
+[step 1e] 04:03:55 +46s
+header policy: 22 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 04:03:56 +47s
+catalog edits 10
+oracle edits 7
+rows: 0; owners: 15
+[step 2] 04:03:57 +48s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+relabel 7 rows
+manifest gaps added 0 of 0
+flags pre-existing (Flags line as at HEAD, catalog not edited)
+  1
+  ('01212b26', "source '' catalog '/EHsc'")
+flags bad 0
+manifest bad []
+[step 3] 04:04:01 +52s
+table lines 14 to apply; 0 adds already in the table
+{'delete': 5, 'add': 9} misses 0
+multi-target before 39 after 39 new []
+self_symbols lines added 3 replaced (in-place rows) 4
+descriptive lines added/replaced 8 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 877, now 877; widened or new 0
+respelt selves 7; descriptive lines left on an old spelling 0
+[step 3b] 04:04:02 +53s
+# residual binders: 0
+[step 8] 04:04:21 +72s
+moves 6 expected 6
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 04:04:48 +99s
+KIT_NE2_HANDLER_1_PRECHECK_PASS

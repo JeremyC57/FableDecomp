@@ -1,0 +1,7 @@
+00c21d80	??1PKCFailedAllocationHandler@@UAE@XZ	RELOCATION_MATCH	??1PKCFailedAllocationHandler@@UAE@XZ
+00c21d90	?HandleFailedAllocation@PKCFailedAllocationHandler@@UAEHJ@Z	MATCH	?HandleFailedAllocation@PKCFailedAllocationHandler@@UAEHJ@Z
+00c21dc0	??_GPKCFailedAllocationHandler@@UAEPAXI@Z	RELOCATION_MATCH	??_GPKCFailedAllocationHandler@@UAEPAXI@Z
+00c22060	??0CPanelFailedAllocationHandler@@QAE@PAUCSoundEventManager@@J@Z	RELOCATION_MATCH	??0CPanelFailedAllocationHandler@@QAE@PAUCSoundEventManager@@J@Z
+00c22080	?HandleFailedAllocation@CPanelFailedAllocationHandler@@UAEHJ@Z	RELOCATION_MATCH	?HandleFailedAllocation@CPanelFailedAllocationHandler@@UAEHJ@Z
+00c22790	??1CPanelFailedAllocationHandler@@UAE@XZ	RELOCATION_MATCH	??1CPanelFailedAllocationHandler@@UAE@XZ
+00c22e30	??_GCPanelFailedAllocationHandler@@UAEPAXI@Z	RELOCATION_MATCH	??_GCPanelFailedAllocationHandler@@UAEPAXI@Z
