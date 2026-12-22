@@ -1,0 +1,7 @@
+Reviewed 2026-12-22 (coordinator; builder's step 6b scan, STRONGDEF NE3_BODY_1 EXIT 0):
+- ??1CVertexStreamFormat@@UAE@XZ (0x00A5E650): landed 0x00A5E7F0, 0x00AB4450, 0x00AB4490 and 0x00AB4540 emit a copy (11 bytes against retail's 27) at HEAD already; none is referenced
+  in its object.
+- CPersistContext_TransferableVectorOfSubComponents<CFeatDef>::Resize (0x00F349B0): landed 0x00F2D6E0 emits a 45-byte copy (retail 53) at HEAD already; it is referenced from the class
+  table in that object.
+Every copy is IDENTICAL to the row's own copy at HEAD, so the kit changes none of them, and all five homes come first in catalog order: the link keeps the homes' bodies, which are
+retail's. Follow-up: 0x00F2D6E0 can take the opt-in of CFeatDef.h that this kit adds (implicit destructor).
