@@ -1,0 +1,6 @@
+address	source	move	note
+004512da	tracker	split_unknown->agree_descriptive	measured by the build tracker check (the last stand-in binding goes; the self has a descriptive line); listed in EXPECTED_MOVES
+00451b07	tracker	split_fixable->agree_descriptive	measured by the build tracker check (the self and both callers take the tree destructor; it has a descriptive line); listed in EXPECTED_MOVES
+00453572	tracker	split_unknown->split_fixable	measured by the build tracker check (the kit adds the PDB name; another caller still binds a stand-in name); listed in EXPECTED_MOVES
+00453de0	tracker	split_unknown->split_fixable	measured by the build tracker check (the kit adds the PDB name; another caller still binds a stand-in name); listed in EXPECTED_MOVES
+009d8180	tracker	rtti_identified->agree_pdb	measured by the build tracker check (the self line takes the name of both PDBs); listed in EXPECTED_MOVES

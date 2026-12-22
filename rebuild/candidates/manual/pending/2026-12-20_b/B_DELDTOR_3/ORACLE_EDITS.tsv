@@ -1,0 +1,4 @@
+address	field	old	new
+00451b07	name	std::list<T_00451b07>::~list	std::_Rb_tree<EWeaponClass, EWeaponClass, std::_Identity<EWeaponClass>, std::less<EWeaponClass>, std::allocator<EWeaponClass> >::~_Rb_tree
+009d80a0	name	_unattributed::Override_009d8180	CBankFileAsyncData::`vector deleting destructor'`adjustor{4}'
+00be6090	name	~CLandscapeBackgroundPatch	CLandscapeBackgroundPatch::~CLandscapeBackgroundPatch
