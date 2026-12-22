@@ -1,0 +1,109 @@
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
+@@ -67,7 +67,10 @@
+      coordinator ruling 2026-12-18, P3 tools patch). The `$L` map keys each leaf by its full mangled symbol read through the row's rename
+      map (kit/lmap.py MAP), so a self respell of a row with a jump table pairs its labels;
+   4. second-target refusal (tools01 A3.4 semantics): an external, non-placeholder P already bound at another target reverts the row;
+-     an X the row binds at two targets reverts it (the rename would move both).
++     an X the row binds at two targets reverts it (the rename would move both). (account B, 2026-12-22) The row's own self is not external when
++     its new object defines P as a file static and holds no other symbol of that name: storage class 3 in the object's symbol table, since the
++     decorated name of a file static is the external one's (static_self; the landing's own reading, reloc_identity.second_target). A callee
++     pair keeps the refusal: there P is an external reference;
+ A failed row is restored to HEAD (source and test) and each of its lines goes to LEFT.tsv with the reason.
+ 
+ Kit (OUT): FILES.tsv (+ stage/), OWNERS.tsv, RENAME.tsv, LEAFEQ.tsv, SELF_SYMBOLS.tsv / RENAMED.tsv (self respells), TABLE_CHANGES.tsv
+@@ -656,6 +659,8 @@
+             far = tgt_of.get(p, set()) - {ln['target']}
+             if far and not PER_TU.match(p) and not standin(p):   # (account B, B_SH_PLACEMENT_2) a name that changes owner inside this build
+                 vac = handed_over(p, far, B, wit, P_, rows, L, hand); far -= set(vac); a._vac += [(o, p, t_, need) for t_, need in sorted(vac.items())]
++            if far and static_self(o, x, p, ln, P_.get(o + '#self') or '', nsy):
++                print('%s: its self %s is a file static in the new object; the name at %s is another function' % (o, p[:60], ','.join(sorted(far)[:3]))); continue
+             if far and not PER_TU.match(p) and not standin(p): bad = 'second target: %s is already bound at %s' % (p[:60], ','.join(sorted(far)[:3])); break
+         if bad: revert(bad); continue
+         # 3. proof
+@@ -1088,6 +1093,14 @@
+         if need and all(gives(w, t) for w in need): out[t] = need
+     return out
+ 
++def static_self(o, x, p, ln, hself, syms):
++    """(account B, 2026-12-22; first case 0x00C5C130, sal_levelToGain, which 0x00C54AE0 has too) True when the pair (x, p) is row o's own self at HEAD
++    (HSELF, at the row's own address) and every symbol named p in the row's new object (SYMS, objsyms) is a file static with a body: storage class 3
++    in a section. One external, weak or undefined entry of that name, or none at all, is False."""
++    if ln.get('self') != 'y' or not hself or x != hself or ln['target'] != o: return False
++    e = [s for s in syms.values() if s['name'] == p]
++    return bool(e) and all(s['cls'] == 3 and s['sec'] > 0 for s in e)
++
+ def handover_open(vac, ok, tabset=None, tch=()):
+     """The hand-overs (taker, P, T, rows) of the proven takers that did not come about: a row at the old address did not prove, or (TABSET given) the
+     table keeps the line (P, T) because the kit has no delete for it. Any reason stops the build: the name would have two addresses."""
+--- /dev/null
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_static_self.py
+@@ -0,0 +1,68 @@
++#!/usr/bin/env python3
++"""respell_batch.static_self: a row whose own self is a file static in its new object may take a name that another address has
++(first case 0x00C5C130, sal_levelToGain; 0x00C54AE0 is the other file's copy).
++  pass    the self pair, the name defined in the new object with storage class 3 and nothing else of that name
++  refuse  the same row with an external self; an external symbol beside the static; a static without a body; a callee pair onto the name
++The refusal step is the text of build() itself, run on small COFF objects written here. No compiler. Run: python3 test_static_self.py [-v]"""
++import contextlib, io, os, re, struct, sys, tempfile, textwrap, unittest
++HERE = os.path.dirname(os.path.abspath(__file__)); LT = os.path.dirname(HERE)
++sys.path.insert(0, HERE); sys.dont_write_bytecode = True
++os.chdir(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(LT)))))
++import respell_batch as RB   # noqa: E402
++ROW, OTHER, CALLEE = '00c5c130', '00c54ae0', '00c5c200'
++NAME, OLD, OLDCALL = '?sal_levelToGain@@YAMH@Z', '?MillibelsToAmplitude_00c5c130@@YAMJ@Z', '?Gain_00c5c200@@YAMH@Z'
++EXT, STATIC, WEAK = 2, 3, 105
++TEXT = open(RB.__file__, encoding='utf-8').read(); BUILD = TEXT[TEXT.index('\ndef build(a):'):TEXT.index('\ndef assemble(')]
++def coff(path, syms):
++    """an i386 object with one 1-byte .text section and the symbols (name, section, storage class)"""
++    strs = b''; tab = b''
++    for name, sec, cls in syms:
++        tab += struct.pack('<IIIhHBB', 0, 4 + len(strs), 0, sec, 0x20, cls, 0); strs += name.encode() + b'\0'
++    head = struct.pack('<HHIIIHH', 0x14c, 1, 0, 20 + 40 + 1, len(syms), 0, 0)
++    sect = struct.pack('<8sIIIIIIHHI', b'.text', 0, 0, 1, 60, 0, 0, 0, 0, 0x60000020)
++    with open(path, 'wb') as f: f.write(head + sect + b'\xc3' + tab + struct.pack('<I', 4 + len(strs)) + strs)
++def step4():
++    """step 4 of build() (the ordinary path), from its comment to the line that reverts the row"""
++    a = BUILD.index('        # 4. second-target refusal and one-target X\n'); b = BUILD.index('        if bad: revert(bad); continue\n        # 3. proof', a)
++    return compile(textwrap.dedent(BUILD[a:b]), 'step4', 'exec')
++class T(unittest.TestCase):
++    def run4(self, syms, pairs=None):
++        """'' when the row goes on, else the refusal"""
++        pairs = pairs or [(OLD, NAME, dict(owner=ROW, target=ROW, X=OLD, P=NAME, self='y'))]
++        with tempfile.TemporaryDirectory() as d:
++            coff(d + '/new.obj', syms); ns, nsy = RB.objsyms(d + '/new.obj')
++        g = dict(vars(RB)); g.update(o=ROW, mp=pairs, P_={ROW + '#self': OLD, ROW: [(OLDCALL, CALLEE)]}, tgt_of={NAME: {OTHER, ROW}}, nsy=nsy, B={}, wit={},
++                                     rows={ROW: 1}, L=[], hand={}, a=type('A', (), {'_vac': []})())
++        with contextlib.redirect_stdout(io.StringIO()): exec(step4(), g)
++        return g['bad']
++    def refused(self, bad): self.assertEqual(bad, 'second target: %s is already bound at %s' % (NAME, OTHER))
++    # 1. the case
++    def test_static_self_passes(self): self.assertEqual(self.run4([(NAME, 1, STATIC)]), '')
++    # 2. the same row, another symbol table
++    def test_external_self_refused(self): self.refused(self.run4([(NAME, 1, EXT)]))
++    def test_external_beside_static_refused(self):
++        for sec, cls in ((1, EXT), (0, EXT), (0, WEAK)):
++            for syms in ([(NAME, 1, STATIC), (NAME, sec, cls)], [(NAME, sec, cls), (NAME, 1, STATIC)]): self.refused(self.run4(syms))
++    def test_static_without_a_body_refused(self):
++        for sec in (0, -1): self.refused(self.run4([(NAME, sec, STATIC)]))
++    def test_name_not_in_the_object_refused(self): self.refused(self.run4([(OLD, 1, STATIC)]))
++    # 3. a callee pair, whatever the object says about the name
++    def test_callee_refused(self):
++        pair = [(OLDCALL, NAME, dict(owner=ROW, target=CALLEE, X=OLDCALL, P=NAME, self='n'))]
++        with contextlib.redirect_stdout(io.StringIO()):
++            for sec, cls in ((0, EXT), (1, EXT), (1, STATIC)):
++                self.assertEqual(self.run4([(NAME, sec, cls)], pair), 'second target: %s is already bound at %s,%s' % (NAME, OTHER, ROW))
++    def test_callee_after_static_self_refused(self):   # the self pair's pass does not carry over to the next pair of the row
++        pairs = [(OLD, NAME, dict(owner=ROW, target=ROW, X=OLD, P=NAME, self='y')), (OLDCALL, NAME, dict(owner=ROW, target=CALLEE, X=OLDCALL, P=NAME, self='n'))]
++        self.assertTrue(self.run4([(NAME, 1, STATIC)], pairs).startswith('second target: '))
++    def test_only_the_self_at_head(self):   # each part of "the row's own self at its own address" alone is not enough
++        syms = {0: dict(name=NAME, sec=1, cls=STATIC)}; ln = dict(target=ROW, self='y')
++        self.assertTrue(RB.static_self(ROW, OLD, NAME, ln, OLD, syms))
++        self.assertFalse(RB.static_self(ROW, OLDCALL, NAME, ln, OLD, syms)); self.assertFalse(RB.static_self(ROW, OLD, NAME, ln, '', syms))
++        self.assertFalse(RB.static_self(ROW, OLD, NAME, dict(ln, target=CALLEE), OLD, syms)); self.assertFalse(RB.static_self(ROW, OLD, NAME, dict(ln, self='n'), OLD, syms))
++    # 4. the --hthin callee loop has the refusal without the exception: it leaves the self pair out before
++    def test_hthin_loop(self):
++        a = BUILD.index('hcal = []'); b = BUILD.index('hcal.append((old, new, t))', a); s = BUILD[a:b]
++        self.assertLess(s.index('if old == hl or'), s.index("bad = 'second target: ")); self.assertNotIn('static_self', s)
++        self.assertEqual(len(re.findall(r'\bstatic_self\(', BUILD)), 1)
++if __name__ == '__main__': unittest.main()

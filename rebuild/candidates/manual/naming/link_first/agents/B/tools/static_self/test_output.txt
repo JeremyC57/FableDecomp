@@ -1,0 +1,25 @@
+test_callee_after_static_self_refused (__main__.T.test_callee_after_static_self_refused) ... ok
+test_callee_refused (__main__.T.test_callee_refused) ... ok
+test_external_beside_static_refused (__main__.T.test_external_beside_static_refused) ... ok
+test_external_self_refused (__main__.T.test_external_self_refused) ... ok
+test_hthin_loop (__main__.T.test_hthin_loop) ... ok
+test_name_not_in_the_object_refused (__main__.T.test_name_not_in_the_object_refused) ... ok
+test_only_the_self_at_head (__main__.T.test_only_the_self_at_head) ... ok
+test_static_self_passes (__main__.T.test_static_self_passes) ... ok
+test_static_without_a_body_refused (__main__.T.test_static_without_a_body_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.088s
+
+OK
+
+Control: the test against copies of respell_batch.py with one part changed
+class not read                    FAILED (2 tests)
+section not read                  FAILED (1)
+one static entry is enough        FAILED (1)
+no entry of the name passes       FAILED (1)
+self flag not read                FAILED (1)
+target not read                   FAILED (1)
+old name not read                 FAILED (1)
+pair not read (any class 3)       FAILED (5)
+respell_batch.py as at HEAD       FAILED (3)

@@ -1,0 +1,18 @@
+existing tests of naming_batch, respell_batch.py as at HEAD
+test_decl_route.py  rc=0  Ran 37 tests OK (skipped=16)
+test_flags_none.py  rc=0
+test_funclet_comments.py  rc=0
+test_leaf_named.py  rc=0  Ran 7 tests OK
+test_leafeq_cap_lmap.py  rc=0  Ran 7 tests OK
+test_owner_move.py  rc=0  Ran 11 tests OK
+test_pk_debt_flag.py  rc=0  Ran 4 tests OK
+
+the same with static_self.patch
+test_decl_route.py  rc=0  Ran 37 tests OK (skipped=16)
+test_flags_none.py  rc=0
+test_funclet_comments.py  rc=0
+test_leaf_named.py  rc=0  Ran 7 tests OK
+test_leafeq_cap_lmap.py  rc=0  Ran 7 tests OK
+test_owner_move.py  rc=0  Ran 11 tests OK
+test_pk_debt_flag.py  rc=0  Ran 4 tests OK
+test_static_self.py  rc=0  Ran 9 tests OK
