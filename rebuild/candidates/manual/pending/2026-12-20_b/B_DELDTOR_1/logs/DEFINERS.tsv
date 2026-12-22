@@ -1,0 +1,16 @@
+home	definer	in_kit	result	symbol
+00415d10	004174f1	kit	IDENTICAL	??_GCAEnvironmentInteraction@NParticleEngine@@UAEPAXI@Z
+00415d10	00419300	kit	IDENTICAL	??_GCAEnvironmentInteraction@NParticleEngine@@UAEPAXI@Z
+00419300	004174f1	kit	IDENTICAL	??_GCParticleEnvironmentInteraction@@UAEPAXI@Z
+0067c330	00678760	kit	IDENTICAL	??_GCReactionMatch_Sphere@@UAEPAXI@Z
+0067c330	0067c2f0	kit	IDENTICAL	??_GCReactionMatch_Sphere@@UAEPAXI@Z
+0067c350	00678760	kit	IDENTICAL	??1CReactionMatch_Sphere@@UAE@XZ
+0067c350	0067c2f0	kit	IDENTICAL	??1CReactionMatch_Sphere@@UAE@XZ
+0067c350	0067c330	kit	IDENTICAL	??1CReactionMatch_Sphere@@UAE@XZ
+0067f570	0067f560	landed	IDENTICAL	??_GCPhysicalPrimitiveBase@NHitLocations@@UAEPAXI@Z
+0067f570	0067f790	landed	IDENTICAL	??_GCPhysicalPrimitiveBase@NHitLocations@@UAEPAXI@Z
+0067f570	0067f9b0	landed	IDENTICAL	??_GCPhysicalPrimitiveBase@NHitLocations@@UAEPAXI@Z
+0067f570	0067fdb0	landed	IDENTICAL	??_GCPhysicalPrimitiveBase@NHitLocations@@UAEPAXI@Z
+0067f570	0067fdd0	landed	IDENTICAL	??_GCPhysicalPrimitiveBase@NHitLocations@@UAEPAXI@Z
+0067c2f0	00678760	kit	IDENTICAL	??0CReactionMatch_Sphere@@QAE@W4EOpinionReactionType@@ABVCOpinionSet@@M@Z
+0067c2f0	0067c330	kit	IDENTICAL	??0CReactionMatch_Sphere@@QAE@W4EOpinionReactionType@@ABVCOpinionSet@@M@Z

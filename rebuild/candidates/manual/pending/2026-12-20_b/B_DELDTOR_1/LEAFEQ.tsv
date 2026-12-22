@@ -1,0 +1,10 @@
+address	head_leaf	new_leaf	map_old	map_new
+00415d10	??_GCAEnvironmentInteraction@@UAEPAXI@Z	??_GCAEnvironmentInteraction@NParticleEngine@@UAEPAXI@Z	??_7CAEnvironmentInteraction@@6B@	??_7CAEnvironmentInteraction@NParticleEngine@@6B@
+004174f1	?InitParticleEngine@CMainGameComponent@@IAEXXZ	?InitParticleEngine@CMainGameComponent@@IAEXXZ
+00419300	??_GCAEnvironmentInteraction@@UAEPAXI@Z	??_GCParticleEnvironmentInteraction@@UAEPAXI@Z	??_7CAEnvironmentInteraction@@6B@	??_7CAEnvironmentInteraction@NParticleEngine@@6B@
+0044c3ee	??0CCombatAbilityData_Retail@@QAE@J@Z	??0CCombatAbilityData@@QAE@W4ECombatAbilityInterfaceType@@@Z	??_7CCombatAbilityData_Retail@@6B@	??_7CCombatAbilityData@@6B@
+00678760	?TransferIn@?$CPersistTraits@V?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAV?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@Z	?TransferIn@?$CPersistTraits@V?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAV?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@Z
+0067c2f0	??0CReactionMatch_Sphere@@QAE@W4EOpinionReactionType@@ABVCOpinionSet@@M@Z	??0CReactionMatch_Sphere@@QAE@W4EOpinionReactionType@@ABVCOpinionSet@@M@Z	??0COpinionSet@@QAE@ABV0@@Z	??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z
+0067c330	?CReactionMatch_Sphere_scalar_deleting_destructor@@YIPAXPAUCReactionMatch_Sphere@@HI@Z	??_GCReactionMatch_Sphere@@UAEPAXI@Z	?CReactionMatch_Sphere_dtor@@YIXPAUCReactionMatch_Sphere@@@Z	??1CReactionMatch_Sphere@@UAE@XZ
+0067c350	?dtor@CSystemRegistry@@QAEXXZ	??1CReactionMatch_Sphere@@UAE@XZ	?CSystemRegistry_vftable@@3QBQAXB	??_7CReactionMatch@@6B@
+0067f570	??_GCPhysicalPrimitiveBase@@UAEPAXI@Z	??_GCPhysicalPrimitiveBase@NHitLocations@@UAEPAXI@Z	??_7CPhysicalPrimitiveBase@@6B@	??_7CPhysicalPrimitiveBase@NHitLocations@@6B@
