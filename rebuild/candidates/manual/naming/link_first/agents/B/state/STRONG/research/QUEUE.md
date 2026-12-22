@@ -33,10 +33,12 @@ Sheets in sr/sheets/. Rows = edited rows. A kit agent takes his next line; if hi
 | B_DEFDTOR_1 | DEFDTOR_1, DEFDTOR_2 | ~30 | B7 | |
 | B_TREEITER_1 | TREEITER_1 | 26 | B4 | |
 | B_TREE_BOUNDS_1 | TREE_BOUNDS, TREE_BOUNDS_2 (10 rows; the name of 00513420 in TREE_BOUNDS was corrected 15:10, read the sheet again) | 31 | B6 | |
-| B_SCRIPT_SLOTS_1 | SCRIPT_SLOTS (grants given) | 21 | free | |
+| B_SCRIPT_SLOTS_1 | SCRIPT_SLOTS (grants given) | 21 | B7, after VECMEMBERS | |
 | B_OWN_2 | MAPCTOR_3, SHORT_HOMES_29, 2 of CODA_DTORS | 19 | B7 | |
-| B_DATAVALUES_1 | DATA_VALUES_1 (wrong constants, 27 test edits; job from A) | 29 | B4, after VECCLEAR_1 | |
-| B_DATAVALUES_2 | DATA_VALUES_2 (without the 14 text-only rows) + globals | ~16 | free, soon | |
+| B_DATAVALUES_1 | DATA_VALUES_1 without 009a25d0 and 006d7e10 | 27 | B4, after VECCLEAR_1 | |
+| B_SH_TREEIT_2 | eight ++ homes and their eight insert_unique callers | 16 | B4, after DATAVALUES_1 | |
+| B_DATAVALUES_2 | DATA_VALUES_2 (without the 14 text-only rows) + 009a25d0 (needs leafeq_per_offset.patch on FullDecomp) + 006d7e10 with FIND_POINTER_PAIR | ~25 | free, first | |
+| B_CALLTARGETS_1 | CALL_TARGETS_1 (without 005359a0; 0074b770 from alt/, no header edit) + EXPLOSION_2 + HOLYSITE + POINTER_OWNERS | ~27 | free, second | |
 | B_OWN_3 | OWNNAMES_PLAIN, GUILDSEAL_QUEUE, FILTER_SHOTFIRED, ROUGHAREA_BIND3, LIBPK_RETURNEVENT, REPEATEDMESH, VORBIS_PACKCOMMENT | ~27 | free | |
 | B_SOUNDPARAMS_1 | SOUNDPARAMS_GET (12 getters / setters; the 8 callers optional) | 12 | free | |
 | B_SALREVERB_1 | SALREVERB (10 rows, 1 header patch) + CODA_DTORS (2 left); + LIST etc. where room | 12 | B4 | |
@@ -60,3 +62,6 @@ Sheets in sr/sheets/. Rows = edited rows. A kit agent takes his next line; if hi
 - 16:20: after B_VECCLEAR_1 has landed: small kit B_REFPAIRS_1 = 005bc080 005bc0a3 (B6 sources), 004da6f7 with FWD_LIGHTNING (B6), 00440bd0 0053cc6a (B7), with DIFFCOPY_REF.tsv. Six wrong ~list bodies are ours if we want them (after link-breaking rows).
 - Follow-up from A, no hurry: engine/CBaseVideoRenderer.h: give its CAMEvent the destructor behind an opt-in, 00ca6370 and 00cb01b0 use it instead of local models (with the next kit that edits that header).
 - PAIRS_2 (005b26e9 with four rows): A says yes, after B_VECCLEAR_1; joins B_REFPAIRS_1.
+- 17:05: B_DATAVALUES_2 stays open until A has sent the result of calltargets.py over every landed row. 00827e40 is ours now (extern). README shows the new test of 00c36150. respell_batch_witness.patch is on FullDecomp (edb058a67d).
+- 17:05 (22nd): CALL_TARGETS.tsv is settled (sheet CALL_TARGETS_1). 005359a0 goes with STLHOMES_1 (B7). 0056cb40 and 0058301a wait for A's answer (A_INFLIGHT LF23, TH1). Still without a kit, each holds wrong targets: THING_PEEKWORLD (00662410 00662430), CARRAYUSHORT_COPY (00f3f960), QUESTBOAST_COPY (0056cb40), 005794c3 (TREE_BUILDING). 0076aae0 is in B_RESIZE_1. After CALL_TARGETS_1 compare vector<CDataElement>::operator= in 00a5e9c0 with home 00a5e4d0 (STREAMINFO).
+- 0074b770: the sheet's header.patch changes a member type for everyone and is inferred: use the alt/ draft.

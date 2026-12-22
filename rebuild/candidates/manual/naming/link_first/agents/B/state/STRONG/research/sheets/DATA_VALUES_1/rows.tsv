@@ -3,7 +3,7 @@ address	source file	retail	what to edit	old value	new value	test edit	claim
 006d7430	rebuild/src/compiled/00/6d/CTCHeroExperience_GetNextExperienceFallbackMultiplier_006d7430.cpp	006d7440 [01237F00] double 1.0	multiplier formula and its comments	+ 0.5	+ 1.0	yes	B (list)
 006d77c0	rebuild/src/compiled/00/6d/CTCHeroExperience_AddExperience_006d77c0.cpp	006d77da [01237F00] double 1.0	multiplier formula and its comments	+ 0.5	+ 1.0	yes	B (list)
 006d7de0	rebuild/src/compiled/00/6d/CTCHeroExperience_GetExperienceFallbackMultiplier_006d7de0.cpp	006d7dec [01237F00] double 1.0	multiplier formula and its comments	+ 0.5	+ 1.0	yes	B (list)
-006d7e10	rebuild/src/compiled/00/6d/CTCHeroExperience_GetExperienceMultiplierFallbackIndex_006d7e10.cpp	006d7e1f [01237F00] double 1.0	multiplier formula and its comments	+ 0.5	+ 1.0	yes	B (list)
+006d7e10	rebuild/src/compiled/00/6d/CTCHeroExperience_GetExperienceMultiplierFallbackIndex_006d7e10.cpp	006d7e1f [01237F00] double 1.0	multiplier formula and its comments; Find -> std::__find 006bcc10 (with FIND_POINTER_PAIR)	+ 0.5	+ 1.0	yes	B (list)
 006d7f20	rebuild/src/compiled/00/6d/CTCHeroExperience_UpdateComboMultiplier_006d7f20.cpp	006d7f3a 006d7f5c 006d804f [01237F00] double 1.0	multiplier formula and its comments	+ 0.5	+ 1.0	yes	B (list)
 006d80e0	rebuild/src/compiled/00/6d/CTCHeroExperience_SetAsHit_006d80e0.cpp	006d80f3 006d8133 [01237F00] double 1.0	multiplier formula and its comments	+ 0.5	+ 1.0	yes	B (list)
 006d86d0	rebuild/src/compiled/00/6d/CTCHeroExperience_GetOnHitSoundIntensity_006d86d0.cpp	006d86e7 006d8729 [01237F00] double 1.0	multiplier formula and its comments	+ 0.5	+ 1.0	yes	B (list)
@@ -19,7 +19,7 @@ address	source file	retail	what to edit	old value	new value	test edit	claim
 00657240	rebuild/src/compiled/00/65/NPlayerGuiCDrawNPCName_IsShowingScreenshotMessage_00657240.cpp	00657263 [0123003C] float 25.0	frames	10.0f	25.0f	yes	B (list)
 00661d70	rebuild/src/compiled/00/66/CThingCreatureBase_IsThingInFrontCone_00661d70.cpp	00661e41 [0125AAE0] double 0.34906586271325146	cosine angle	cos(0.34906585039886590)	GFCos(20.0f / 360.0f)	yes	B (list)
 0080c140	rebuild/src/compiled/00/80/CThingFilterIsEvadeExplosion_IsTravellingAway_0080c140.cpp	0080c15c [01272318] double 0.43633234594658177	cosine angle	cos(0.43633232f)	GFCos(25.0f / 360.0f)	yes	B (list)
-0080dc90	rebuild/src/compiled/00/80/anonymousnamespaceCThingFilterIsEvadeExplosion_operator_0080dc90.cpp	no load of its own (calls 0080c140)	same-TU copy of 0080c140	cos((double)0.43633232f)	cos(0.43633234594658177)	yes	NOT CLAIMED, not in the list
+0080dc90	rebuild/src/compiled/00/80/anonymousnamespaceCThingFilterIsEvadeExplosion_operator_0080dc90.cpp	no load of its own (calls 0080c140)	same-TU copy of 0080c140	cos((double)0.43633232f)	cos(0.43633234594658177)	yes	B, not in the list
 008c6db0	rebuild/src/compiled/00/8c/CCreatureActionIceTrollIcicleAttack_PerformAction_008c6db0.cpp	008c70be [01281528] double 1.0471975803375246	cosine angle	cos(1.0471976f)	cos(1.0471975803375246)	yes	B (list)
 007e1fc0	rebuild/src/compiled/00/7e/CTCAmbientBird_FrameUpdate_007e1fc0.cpp	007e2159 [012700FC] float 41fae147	squared distance	31.36f	5.6f * 5.6f	yes	B (list)
 0087f3a0	rebuild/src/compiled/00/87/CCombatActionKickThingOnGround_PerformAction_0087f3a0.cpp	0087f3e6 [01277D30] float 3d23d70b	squared distance	0.04f	0.2f * 0.2f	yes	B (list)

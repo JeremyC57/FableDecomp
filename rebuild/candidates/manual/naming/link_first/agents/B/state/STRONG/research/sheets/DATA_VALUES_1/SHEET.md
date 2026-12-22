@@ -25,7 +25,7 @@ All 28 list rows are real errors; the list is right on every line.
 | 00657240 | 00657263 fcomp [0123003C] = 25.0 | 10.0f -> 25.0f | none for bytes; the comment said the value cannot be recovered; the test's frame 120 is now inside |
 | 00661d70 | 00661e41 fld qword [0125AAE0]; fcos | cos(..) -> GFCos(20.0f / 360.0f) | MEDIUM: new include engine/GFCos.h. Fallback, literal only: (float)cos(0.34906586271325146) |
 | 0080c140 | 0080c15c fld qword [01272318]; fcos | cos(0.43633232f) -> GFCos(25.0f / 360.0f) | MEDIUM: GFCos.h brings <math.h>, which this file avoided (float overload adds an fxch). GFCos calls the double cos. Fallback: keep the old two lines and cos(0.43633234594658177) |
-| 0080dc90 | loads nothing itself; carries a copy of 0080c140 | same value as a double literal | low. NOT CLAIMED, not in the list |
+| 0080dc90 | loads nothing itself; carries a copy of 0080c140 | same value as a double literal | low. Not in the list |
 | 008c6db0 | 008c70be fld qword [01281528]; fcos = 1.0471975803375246 | cos(1.0471976f) -> that literal | TRAP: GFCos(60.0f / 360.0f) gives 1.0471976115464443, another pool entry (01261DC8), and is wrong. The original expression is unknown |
 | 007e1fc0 | 007e2159 fcomp [012700FC] = 41fae147 | 31.36f -> 5.6f * 5.6f | low; the square is INFERRED. Fallback 31.359999f |
 | 0087f3a0 | 0087f3e6 fcomp [01277D30] = 3d23d70b | 0.04f -> 0.2f * 0.2f | low; the square is INFERRED. Fallback 0.040000003f |
@@ -35,11 +35,14 @@ All 28 list rows are real errors; the list is right on every line.
 | 00c78150 | [012BF1B4] = 3f666667, [012BF1B0] = 3f169696 | 0.9f -> 0.90000004f, 0.5882353f -> 0.58823526f | none; the SDK library CODAApi.lib holds both constants. The integers of the test stay (python model) |
 | 009a25d0 (3 lines) | 009a2c12 0.01f; 009a2dda 1/1024 (width); 009a2de8 1/512 (height) | 1/64 -> 0.01f; 1/256 -> 1/1024 and 1/512 | MEDIUM for meaning: Scale is a percentage, the cache texture is 1024 x 512 (READ from the stack slots, fits 16 x 8 cells). The row header says FITTED: watch the pool order |
 
+## 006d7e10 has a second fix in the draft
+Its own Find body goes and it calls std::__find 006bcc10 (draft of FIND_POINTER_PAIR, CALL_TARGETS line 006d7e10). Land it with, or after, FIND_POINTER_PAIR, and do not build it there again. Without that sheet undo the Find part only.
+
 ## Tests
 27 tests change; 00cfd6c0 and 00da4e30 do not use the number. New cases fail with the old value: 006d7430 (param 4), 006d7de0 (6), 006d80e0 (8), 0056eb48 (step -1 animates), 00657240 (frames 124 / 125), the three speed rows (0.00005), 009a25d0 (far UVs). A python model checked 00c78150 and 00add920; all others were worked out by hand.
 
 ## Other places
 One row includes an edited file: 01210e2c (unwind funclet) includes 00c0aad0, so rebuild it too; its text needs no edit. No other include of these files in rebuild/src or rebuild/include. No header states a wrong number; the wrong comments in the rows and tests are in the drafts. docs/ was searched for the pool addresses only.
 
-STATUS: ready to build; 28 rows claimed for B, 0080dc90 needs a claim
-CHECKED AT 1b6add0e542aed79429b6f1321fd10a399771201
+STATUS: ready to build; all 29 rows are claimed for B
+CHECKED AT 919b436b3aeabd7fd028a09784a27b6313c26ac2
