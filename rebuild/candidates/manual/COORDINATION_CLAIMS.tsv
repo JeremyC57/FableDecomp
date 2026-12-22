@@ -2597,3 +2597,4 @@ date	account	item	kind	status	note
 2026-12-22	B	007f59c0,008026a0,00a6b620,00a6aaa0,007e1eb0,007edbe0,00847be0,0066fa50	naming	claimed	TARGETING group (binders of 0x007F98E0's base; builder B4) and TEXTUREMANAGER_INIT, plus 0x0066FA50 for B_STRONG_5 (CTCCoopSpirit::SetMasterPlayer, builder B6)
 2026-12-22	B	00655c13,00655f8b,0065617d,0076cc00,0076d270,0076d6f0,00aaf800,006fd170,00623e90,00624c90	naming	claimed	B5 sheets ENEMYLIST, ANIMFILE, ANIMEVENTS, TESTQUEST_SORT (kit agents B4 / B6 / B7)
 2026-12-22	B	008ccbd0,008ccc10,0096af60,0046efb8,0047616e,0047889d,006eda80,006edc50,008c7bb0,00833a10,006e89b0,006f2c00,006f2de0	naming	claimed	SR17 / SR18 sheets: balverine, VECTOR_ASSIGN_DEFS, COMBATMANAGER, troll, GETDEF_CBRAINDEF, RING (kit agents B4 / B6 / B7)
+2026-12-22	B	00965fb0	naming	claimed	caller of 0x00965F30 in B_STRONG_33 (builder B7)
