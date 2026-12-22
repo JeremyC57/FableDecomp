@@ -1,0 +1,4 @@
+HEAD	00734320 (pickany) v 0x007382B0 (strong): ??$GetSubDef@VCCombatAbilityBlockHeavyWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbili
+HEAD	00734320 (pickany) v 0x007381F0 (strong): ??$GetSubDef@VCCombatAbilityBlockLightWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbili
+HEAD	00734320 (pickany) v 0x00738370 (strong): ??$GetSubDef@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombat
+HEAD	00734320 (pickany) v 0x007380D0 (strong): ??$GetSubDef@VCCombatAbilityBlockUnarmedAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBl

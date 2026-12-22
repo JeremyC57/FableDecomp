@@ -17,6 +17,7 @@
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_TREE_ERASE
 #define FABLE_RETAIL_STLP_TREE_ERASE_KEY
+#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_UNUSED   // only equal_range is instantiated: no copy of erase(first, last)
 #include "stlport/fable_map.h"
 
 template std::pair<std::_Rb_tree_iterator<long, std::_Nonconst_traits<long> >, std::_Rb_tree_iterator<long, std::_Nonconst_traits<long> > > std::_Rb_tree<long, long, std::_Identity<long>, std::less<long>, std::allocator<long> >::equal_range(const long&);

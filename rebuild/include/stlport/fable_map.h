@@ -2022,5 +2022,16 @@ _Rb_tree<int, pair<const int, CCharString>, _Select1st<pair<const int, CCharStri
 #pragma optimize("",on)
 #endif
 #endif
+#if defined(FABLE_RETAIL_STLP_TREE_ERASE_KEY) && !defined(FABLE_RETAIL_STLP_TREE_POSTINC) && !defined(FABLE_RETAIL_STLP_TREE_ERASE_KEY_UNUSED)
+// Guard (kit B_ERASEKEY_GUARD): erase(first, last) above steps with `first++`. Without _TREE_POSTINC this header's iterator has no operator++(int) and
+// VC7.1 takes the prefix form (C4620), so the row's copy erases the node after the one meant: wrong code in a pick-any copy, and the row still matches.
+// Cure: define FABLE_RETAIL_STLP_TREE_POSTINC too; or, to call the landed owner, FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY instead of _ERASE_KEY (both
+// together keep the visible body, so that is no way out); or, in a row without any copy of erase(first, last), FABLE_RETAIL_STLP_TREE_ERASE_KEY_UNUSED.
+#ifdef _MSC_VER   // cl 13.10 under Wine hangs on #error and prints nothing; C2065 ends at once and prints the name
+typedef char FableStlpTreeEraseKeyGuard[FABLE_RETAIL_STLP_TREE_ERASE_KEY_needs_TREE_POSTINC_or_ERASE_KEY_UNUSED];
+#else
+#error FABLE_RETAIL_STLP_TREE_ERASE_KEY needs FABLE_RETAIL_STLP_TREE_POSTINC or FABLE_RETAIL_STLP_TREE_ERASE_KEY_UNUSED
+#endif
+#endif
 #endif // full STLport map declarations
 #endif

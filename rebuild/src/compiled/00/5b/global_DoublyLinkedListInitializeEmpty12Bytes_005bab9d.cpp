@@ -31,6 +31,7 @@
 #define FABLE_RETAIL_STLP_SET
 #define FABLE_RETAIL_STLP_TREE_ERASE
 #define FABLE_RETAIL_STLP_TREE_ERASE_KEY
+#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_UNUSED   // no erase(key) call in this row: no copy of erase(first, last)
 #define FABLE_RETAIL_STLP_TREE_CONSTFIND
 #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
 #include "fable_string.h"
