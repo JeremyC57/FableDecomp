@@ -1,0 +1,6 @@
+# leaf ?_M_fill_insert@?$vector@DV?$allocator@D@std@@@std@@QAEXPADIABD@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	?fill@std@@YAXPAD0ABD@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?__copy_trivial_backward@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??$__copy_backward_ptrs@PADPAD@std@@YAPADPAD00ABU__true_type@0@@Z

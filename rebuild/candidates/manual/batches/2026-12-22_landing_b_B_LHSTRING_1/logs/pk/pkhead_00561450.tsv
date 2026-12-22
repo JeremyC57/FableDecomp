@@ -1,0 +1,10 @@
+# leaf ?UploadPlayerScores@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?c_str@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CStringAllocator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	65	-	n	n	??0LHString@@QAE@PBDABUCStringAllocator@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1LHString@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0LHStringVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??ALHStringVector@@QAEAAULHString@@H@Z
+EQ	EQ	00565530	b,c	pickany	30	30	n	n	??_GLHHttp2@LHNetworkLib@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	161	-	n	n	?OpenUploadRequest@CTCHeroOnlineScoreboard@@QAE_NABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?reset@CHttpScopedPtr@@QAEXPAVLHHttp2@LHNetworkLib@@@Z

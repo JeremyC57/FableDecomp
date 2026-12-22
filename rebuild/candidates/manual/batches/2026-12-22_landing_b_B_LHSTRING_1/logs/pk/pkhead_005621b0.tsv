@@ -1,0 +1,21 @@
+# leaf ?DownloadLogosForThisClansMembers@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?c_str@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CStringAllocator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1LHString@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?c_str@LHString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0LHStringVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??ALHStringVector@@QAEAAULHString@@H@Z
+EQ	EQ	00565530	b,c	pickany	30	30	n	n	??_GLHHttp2@LHNetworkLib@@QAEPAXI@Z
+EQ	EQ	00401630	b,c	pickany	30	30	n	n	??1CDiskFileWin32@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	y	??_GCDiskFileWin32@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	55	-	n	n	?IntToWideString@@YA?AVCWideString@@J@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?GetSignedInUserName@CTCHeroOnlineScoreboard@@QAE?AVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?GetHeader@CTCHeroOnlineScoreboard@@SA?AVCCharString@@XZ
+NEQ	NEQ	00560bb0	a,b	strong	42	321	y	y	?GetDecryptedDocument@CTCHeroOnlineScoreboard@@QAEHAAULHStringVector@@ABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	y	??_GLHString@@QAEPAXI@Z
+NEQ	NEQ	00566ea0	a,b	strong	83	79	y	y	??9@YA_NABULHString@@PBD@Z
+NEQ	NEQ	005672d0	a,b	strong	19	90	y	y	?Initialise@LHString@@QAEXPBD0ABUCStringAllocator@@@Z
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??0LHString@@QAE@PBDABUCStringAllocator@@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?reset@CHttpScopedPtr@@QAEXPAVLHHttp2@LHNetworkLib@@@Z
+NOADDR	NOADDR	-	-	pickany	161	-	n	n	?OpenRequest@CTCHeroOnlineScoreboard@@QAE_NABVCCharString@@@Z
+NEQ	NEQ	00569940	a,b	strong	53	57	y	y	??1LHStringVector@@QAE@XZ

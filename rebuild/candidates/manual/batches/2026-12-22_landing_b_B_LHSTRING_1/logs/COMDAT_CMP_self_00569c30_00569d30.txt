@@ -1,0 +1,9 @@
+selection	2	2	same
+size	32	32	same
+value	0	0	same
+bytes	6fcf5969a39fb54faddb0265d42e7b51bd4ec1ac	6fcf5969a39fb54faddb0265d42e7b51bd4ec1ac	same
+relocs	3	3	same
+  reloc	+4	type 20	?Reset@LHHttpHeaders@LHNetworkLib@@QAEXXZ
+  reloc	+11	type 20	_free
+  reloc	+1c	type 20	??1?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ
+IDENTICAL

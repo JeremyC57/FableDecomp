@@ -1,0 +1,8 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 28611 landed candidate objects
+orphan check: preprocessor cache 28611 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 28611 hits, 0 compiled ($S/orphan_cache)
+  ??$?9DV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z: 3 landed objects define or reference it, 3 not cleared
+  ??1LHHttpHeaders@LHNetworkLib@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?_M_fill_insert@?$vector@DV?$allocator@D@std@@@std@@QAEXPADIABD@Z: 17 landed objects define or reference it, 17 not cleared
+  ?insert@?$list@VCClanInfo@CTCHeroOnlineScoreboard@@V?$allocator@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@std@@QAE?AU?$_List_iterator@VCClanInfo@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@2@U32@ABVCClanInfo@CTCHeroOnlineScoreboard@@@Z: 0 landed objects define or reference it, 0 not cleared

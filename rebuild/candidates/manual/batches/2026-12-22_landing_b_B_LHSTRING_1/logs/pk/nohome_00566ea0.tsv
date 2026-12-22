@@ -1,0 +1,5 @@
+??$?8DV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z
+?compare@?$char_traits@D@std@@SAHPBD0I@Z
+?data@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ
+?length@?$char_traits@D@std@@SAIPBD@Z
+?size@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIXZ

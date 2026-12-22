@@ -1,0 +1,5 @@
+# leaf ??1LHHttpHeaders@LHNetworkLib@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@D@std@@QAEXPADI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_deallocate_block@?$_String_base@DV?$allocator@D@std@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_String_base@DV?$allocator@D@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ

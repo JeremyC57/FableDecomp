@@ -7,7 +7,7 @@
 #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
 #include "stlport/fable_containers.h"
 namespace std {
-template<> void vector<char>::_M_fill_insert(iterator pos, size_type n, const char& value) {
+template<> inline void vector<char>::_M_fill_insert(iterator pos, size_type n, const char& value) {
     if (n) {
         if (size_type(this->_M_end_of_storage._M_data - this->_M_finish) >= n) {
             char copy = value;
@@ -28,4 +28,8 @@ template<> void vector<char>::_M_fill_insert(iterator pos, size_type n, const ch
         } else { _M_insert_overflow(pos,value,__true_type(),n,false); }
     }
 }
+}
+// The nf86 / nf88 address helper: it makes the compiler emit the pick-any instance; not part of the retail function.
+namespace {
+void (std::vector<char>::*FillInsertAddress())(std::vector<char>::iterator, std::vector<char>::size_type, const char&) { return &std::vector<char>::_M_fill_insert; }
 }

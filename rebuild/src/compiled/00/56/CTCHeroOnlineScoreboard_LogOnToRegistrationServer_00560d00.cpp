@@ -1,6 +1,8 @@
 // 00560d00 CTCHeroOnlineScoreboard::LogOnToRegistrationServer
 // Leaf: ?LogOnToRegistrationServer@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@AAVCCharString@@@Z
 // Flags: /Gr
+// B_LHSTRING_1 (2026-12-22): the file also holds ReplaceDoubleApostrophes (0x0055ECB0), UploadPlayerScores (0x00561450), DownloadListOfMyClans (0x005615C0), DownloadMyClansLogos (0x00561980), DownloadLogosForThisClansMembers (0x005621B0),
+// DownloadScoreboardForSelectedClan (0x00563480), ResetAndOpenHTTPAndPrepareRequest (0x0055F710) and Close (0x00562E70), functions of the same object in Ego_r.pdb and FableWin.pdb; their rows include it.
 // FableWin and Ego_r name the private member. FableWin's original local scopes put the transaction result after both response branches.
 #define FABLE_RETAIL_STLP_STRING_RANGE_ERASE_PASS28
 #define FABLE_RETAIL_CTCBASE
@@ -29,14 +31,35 @@
 #define FABLE_RETAIL_LHHTTP2_GETHEADER
 #define FABLE_RETAIL_LHHTTP2_RECEIVEDOCUMENT
 #define FABLE_RETAIL_PASS22_CCHARSTRING_GETASCHARARRAY_ORIGINAL_IFELSE
+#define FABLE_RETAIL_CAFILE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CACHEDLOGOS
+#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CLAN_CTORS
+#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CLAN_REQUESTS
+#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_ORIGINAL_ALIASES_PASS22
+#define FABLE_RETAIL_NRESOURCEDIRECTORYNAMES_SCOREBOARDIMAGECACHEDIR
+#define FABLE_RETAIL_PASS22_SCOREBOARD_COPY_BACKWARD_ORIGINAL
+#define FABLE_RETAIL_PASS22_SCOREBOARD_ORIGINAL_OVERFLOW_SCOPE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_STRING_NE_CSTR_NOINLINE
+#define FABLE_RETAIL_STLP_STRING_SCOREBOARD
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_SWAP
+#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CLOSE
+#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CLEARSCOREBOARD
 #include "fable_compiler.h"
 #include "engine/CTCHeroOnlineScoreboard.h"
 #include "stlport/fable_string_bodies.h"
 #include "engine/LHHttpHeaderStatus.h"
+#include "engine/CDiskFileWin32.h"
+#include "engine/GFIntToWideString.h"
+#include "fable_resource_directories.h"
 
 CCharString FABLE_FASTCALL operator+(const CCharString&, const char*);
 CCharString FABLE_FASTCALL operator+(const CCharString&, const CCharString&);
 long FABLE_FASTCALL GFCharStringToInt(const CCharString&);
+float FABLE_FASTCALL GFCharStringToFloat(const CCharString&);
 
 inline CCharString::operator const char*() const { return GetAsCharArray(); }
 
@@ -309,4 +332,256 @@ CTCHeroOnlineScoreboard::ENetworkSuccess CTCHeroOnlineScoreboard::LogOnToRegistr
         error_message_tag = "TEXT_GUI_SCOREBOARD_ERROR_GENERAL_NETWORK";
     }
     return result;
+}
+
+namespace std {
+// STLport4.6.2 _algo.h original declaration; native score-pair instance005671C0.
+template<class I,class J> inline void iter_swap(I a,J b) { swap(*a,*b); }
+template<class R> inline void FABLE_FASTCALL __reverse(R first,R last,const random_access_iterator_tag&) {
+    for(;first<last;++first) iter_swap(first,--last);
+}
+template<class R> inline void reverse(R first,R last) { __reverse(first,last,random_access_iterator_tag()); }
+}
+#pragma auto_inline(off)
+namespace std {
+template<> void vector<pair<float,CWideString> >::push_back(const pair<float,CWideString>& x)
+{
+    if(this->_M_finish != this->_M_end_of_storage._M_data) {
+        _Construct(this->_M_finish,x);
+        ++this->_M_finish;
+    }
+    else
+        _M_insert_overflow(this->_M_finish,x,_IsPODType(),1UL,true);
+}
+}
+#pragma auto_inline(on)
+
+namespace {
+// 0x0055ECB0: every "''" collapsed to "'"
+std::basic_string<char> __fastcall ReplaceDoubleApostrophes(const std::basic_string<char>& in)
+{
+    CCharString text(in.c_str());
+    {
+        CCharString replacement("'");
+        CCharString search("''");
+        CCharString result;
+        char* head = (char*)text.GetAsCharArray();
+        const char* pattern = search.GetAsCharArray();
+        char* found = strstr(head, pattern);
+        while (found) {
+            *found = 0;
+            found += strlen(pattern);
+            result += CCharString(head);
+            result += replacement;
+            head = found;
+            found = strstr(found, pattern);
+        }
+        result += CCharString(head);
+        text = result;
+    }
+    return std::basic_string<char>(text.GetAsCharArray());
+}
+}
+
+// 0x00561450
+CTCHeroOnlineScoreboard::ENetworkSuccess CTCHeroOnlineScoreboard::UploadPlayerScores()
+{
+    if (TaskState == 100 || TaskState == 101) {
+        if (ResetAndOpenHTTPAndPrepareRequest(CreateStringFromMyScores().GetAsCharArray(), GetCDKey(), false) == ENS_FAILURE)
+            return ENS_FAILURE;
+    }
+    ENetworkSuccess result = UpdateTransaction();
+    if (result == ENS_SUCCESS) {
+        std::vector<std::string> lines;
+        int count = GetDecryptedDocument(lines, GetCDKey());
+        if (count > 0) {
+            if (lines[0] != "SID:OK")
+                return ENS_FAILURE;
+        }
+        PHttp.reset();
+    }
+    return result;
+}
+
+// 0x005615C0
+CTCHeroOnlineScoreboard::ENetworkSuccess CTCHeroOnlineScoreboard::DownloadListOfMyClans()
+{
+    if (TaskState == 100 || TaskState == 101) {
+        CCharString req = GetGameIdent() + CCharString("DOWNLOAD_CLAN_LIST\r\n") + GetSignedInUserName() + "\r\n" + SessionID + "\r\n";
+        if (ResetAndOpenHTTPAndPrepareRequest(req.GetAsCharArray(), GetCDKey(), false) == ENS_FAILURE)
+            return ENS_FAILURE;
+    }
+    ENetworkSuccess result = UpdateTransaction();
+    if (result == ENS_SUCCESS) {
+        std::vector<std::string> lines;
+        int count = GetDecryptedDocument(lines, GetCDKey());
+        if (count > 0) {
+            if (lines[0] != "SID:OK")
+                return ENS_FAILURE;
+            for (int i = 1; i < count; ) {
+                std::string name = ReplaceDoubleApostrophes(lines[i++]);
+                long id = GFCharStringToInt(lines[i++].c_str());
+                std::string description = ReplaceDoubleApostrophes(lines[i++]);
+                CClanInfo info;
+                info.Name = CCharString(name.c_str()).ToWideString();
+                info.ClanID = id;
+                if (description != "NO_DESCRIPTION")
+                    info.Description = CCharString(description.c_str()).ToWideString();
+                MyClans.push_back(info);
+            }
+        }
+        PHttp.reset();
+    }
+    return result;
+}
+
+// 0x00561980
+CTCHeroOnlineScoreboard::ENetworkSuccess CTCHeroOnlineScoreboard::DownloadMyClansLogos()
+{
+    if (TaskState == 100 || TaskState == 101) {
+        CCharString req = GetGameIdent() + CCharString("DOWNLOAD_CLAN_LOGOS\r\n") + GetSignedInUserName() + "\r\n" + SessionID + "\r\n" + GetCachedClanLogosAsString();
+        if (ResetAndOpenHTTPAndPrepareRequest(req.GetAsCharArray(), GetCDKey(), false) == ENS_FAILURE)
+            return ENS_FAILURE;
+    }
+    ENetworkSuccess result = UpdateTransaction();
+    if (result == ENS_SUCCESS) {
+        std::vector<std::string> lines;
+        int count = GetDecryptedDocument(lines, GetCDKey());
+        if (count > 0) {
+            if (lines[0] != "SID:OK")
+                return ENS_FAILURE;
+            for (int i = 1; i < count; ) {
+                long owner_id = GFCharStringToInt(lines[i++].c_str());
+                long logo_id = GFCharStringToInt(lines[i++].c_str());
+                long size = GFCharStringToInt(lines[i++].c_str());
+                CWideString path = NResourceDirectoryNames::GetScoreboardImageCacheDir() + L"ClanData\\";
+                path += GFIntToWideString(owner_id);
+                path += L"\\logo.";
+                path += GFIntToWideString(logo_id);
+                path += L".jpg";
+                CDiskFileWin32 file(path, FILE_ACCESS_CREATE, 2);
+                file.Write(lines[i].c_str(), size, 0);
+                i++;
+            }
+        }
+        PHttp.reset();
+    }
+    return result;
+}
+
+// 0x005621B0
+CTCHeroOnlineScoreboard::ENetworkSuccess CTCHeroOnlineScoreboard::DownloadLogosForThisClansMembers()
+{
+    if (TaskState == 100 || TaskState == 101) {
+        CCharString req = GetGameIdent() + CCharString("DOWNLOAD_MEMBER_LOGOS\r\n") + GetSignedInUserName() + "\r\n" + SessionID + "\r\n" + GetCachedMemberLogosAsString();
+        if (ResetAndOpenHTTPAndPrepareRequest(req.GetAsCharArray(), GetCDKey(), false) == ENS_FAILURE)
+            return ENS_FAILURE;
+    }
+    ENetworkSuccess result = UpdateTransaction();
+    if (result == ENS_SUCCESS) {
+        std::vector<std::string> lines;
+        int count = GetDecryptedDocument(lines, GetCDKey());
+        if (count > 0) {
+            if (lines[0] != "SID:OK")
+                return ENS_FAILURE;
+            for (int i = 1; i < count; ) {
+                long owner_id = GFCharStringToInt(lines[i++].c_str());
+                long logo_id = GFCharStringToInt(lines[i++].c_str());
+                long size = GFCharStringToInt(lines[i++].c_str());
+                CWideString path = NResourceDirectoryNames::GetScoreboardImageCacheDir() + L"MemberData\\";
+                path += GFIntToWideString(owner_id);
+                path += L"\\logo.";
+                path += GFIntToWideString(logo_id);
+                path += L".jpg";
+                CDiskFileWin32 file(path, FILE_ACCESS_CREATE, 2);
+                file.Write(lines[i].c_str(), size, 0);
+                i++;
+            }
+        }
+        PHttp.reset();
+    }
+    return result;
+}
+
+// 0x00563480
+CTCHeroOnlineScoreboard::ENetworkSuccess CTCHeroOnlineScoreboard::DownloadScoreboardForSelectedClan()
+{
+    ENetworkSuccess result;
+    if (TaskState == 100 || TaskState == 101) {
+        CCharString req = GetGameIdent() + CCharString("DOWNLOAD_SCOREBOARD\r\n") + GetSignedInUserName() + "\r\n" + SessionID + "\r\n" + SelectedClan.ToCharString() + "\r\n";
+        if(ResetAndOpenHTTPAndPrepareRequest(req.GetAsCharArray(),GetCDKey(),false)==ENS_FAILURE)
+            return ENS_FAILURE;
+    }
+    result = UpdateTransaction();
+    if (result == ENS_SUCCESS) {
+        std::vector<std::string> lines;
+        int count = GetDecryptedDocument(lines, GetCDKey());
+        if (count > 0) {
+            if (lines[0] != "SID:OK")
+                return ENS_FAILURE;
+            TOnlineTopScoresInSingleEvent event_results[OSA_NUM_ACTIVITIES];
+            for (int i = 1; i < count; ) {
+                EOnlineScoreboardActivity activity_enum = static_cast<EOnlineScoreboardActivity>(GFCharStringToInt(lines[i++].c_str()));
+                TActivityScore score = GFCharStringToFloat(lines[i++].c_str());
+                std::string scoring_player = lines[i++];
+                std::string empty_line = lines[i++];
+                TOnlineSingleScore single_score;
+                single_score.first = score;
+                single_score.second = CCharString(scoring_player.c_str()).ToWideString();
+                event_results[activity_enum].push_back(single_score);
+            }
+            for (int act = 0; act < OSA_NUM_ACTIVITIES; ++act) {
+                if (!event_results[act].empty() && ActivityInfo[act].LowerIsBetter)
+                    std::reverse(event_results[act].begin(),event_results[act].end());
+                TOnlineTopScoresInSingleEvent& top_scores_in_this_activity=event_results[act];
+                EOnlineScoreboardActivity act_enum=static_cast<EOnlineScoreboardActivity>(act);
+                DownloadedClanScoreboard[act_enum] = top_scores_in_this_activity;
+            }
+        }
+        PHttp.reset();
+    }
+    return result;
+}
+
+extern CCharString ConsoleVarScoreboardServerIPAddress;                  // 0x013B8AF0
+extern CCharString ConsoleVarServerScoresAgent;                    // 0x013B8AF4
+
+// 0x0055F710
+CTCHeroOnlineScoreboard::ENetworkSuccess CTCHeroOnlineScoreboard::ResetAndOpenHTTPAndPrepareRequest(const std::string& body_text, const CCharString& enc_key, bool login_packet)
+{
+    PHttp.reset(new LHNetworkLib::LHHttp2);
+    PHttp->SetProxySettings(CUserProfileManager::Get().GetScoreboardProxyIp().ToCharString().GetAsCharArray(),
+                            (unsigned short)CUserProfileManager::Get().GetScoreboardProxyPort());
+    if (PHttp->SetConnectionDetails(ConsoleVarScoreboardServerIPAddress.GetAsCharArray(), (unsigned short)CUserProfileManager::Get().GetScoreboardServerPort()) != LHNetworkLib::LH_OK)
+    {
+        return ENS_FAILURE;
+    }
+
+    LHNetworkLib::LHHttpHeaders hdr;
+    hdr.AddHeader("X-LH-Username", GetSignedInUserName().GetAsCharArray());
+    if (login_packet)
+    {
+        hdr.AddHeader("X-LH-Login", "Login");
+    }
+
+    std::vector<char> encrypted_body_text;
+    unsigned int encrypted_buffer_size = body_text.size() + 32;
+    encrypted_body_text.resize(encrypted_buffer_size);
+    int encrypted_data_size = EncryptBuffer(body_text.c_str(), &encrypted_body_text[0], body_text.size(), enc_key.GetAsCharArray());
+    std::string encrypted_string(&encrypted_body_text[0], &encrypted_body_text[0] + encrypted_buffer_size);
+    PHttp->PrepareRequest(LHNetworkLib::POST, ConsoleVarServerScoresAgent.GetAsCharArray(), &hdr, encrypted_string, encrypted_data_size);
+
+    TaskState = 102;
+    return ENS_SUCCESS;
+}
+
+// 0x00562E70
+void CTCHeroOnlineScoreboard::Close()
+{
+    PHttp.reset();
+    ClearScoreboard();
+    ScoreboardState = 0;
+    PConnectingMessage = 0;
+    PConnectingMessage1 = 0;
+    PScoreboardScreen = 0;
 }

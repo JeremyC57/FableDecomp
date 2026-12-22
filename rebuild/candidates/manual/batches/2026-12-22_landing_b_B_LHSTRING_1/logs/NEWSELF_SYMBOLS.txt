@@ -1,0 +1,4 @@
+??$?9DV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z
+??1LHHttpHeaders@LHNetworkLib@@QAE@XZ
+?_M_fill_insert@?$vector@DV?$allocator@D@std@@@std@@QAEXPADIABD@Z
+?insert@?$list@VCClanInfo@CTCHeroOnlineScoreboard@@V?$allocator@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@std@@QAE?AU?$_List_iterator@VCClanInfo@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@2@U32@ABVCClanInfo@CTCHeroOnlineScoreboard@@@Z

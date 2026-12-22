@@ -1,0 +1,6 @@
+# leaf ??9std@@YA_NABVbasic_string@0@PBD@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?length@char_traits_char@std@@SAIPBD@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?compare@char_traits_char@std@@SAHPBD0I@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?size@basic_string@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?data@basic_string@std@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	61	-	n	n	??8std@@YA_NABVbasic_string@0@PBD@Z

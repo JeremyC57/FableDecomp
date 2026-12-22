@@ -1,0 +1,8 @@
+??0CStringAllocator@@QAE@XZ
+??0LHString@@QAE@PBDABUCStringAllocator@@@Z
+??0LHStringVector@@QAE@XZ
+??1LHString@@QAE@XZ
+??ALHStringVector@@QAEAAULHString@@H@Z
+?OpenUploadRequest@CTCHeroOnlineScoreboard@@QAE_NABVCCharString@@@Z
+?c_str@CCharString@@QBEPBDXZ
+?reset@CHttpScopedPtr@@QAEXPAVLHHttp2@LHNetworkLib@@@Z

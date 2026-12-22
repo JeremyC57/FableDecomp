@@ -124,7 +124,9 @@ public:
     unsigned char  _pad44[0x54 - 0x44];
     long           TaskState;                        // +0x54
     ENetworkSuccess ResetAndOpenHTTPAndPrepareRequest(const LHString& request, const CCharString& key, bool flag);   // 0x0055F710
+    private:
     ENetworkSuccess UpdateTransaction();             // 0x0055FB80
+    public:
     int GetDecryptedDocument(LHStringVector& lines, const CCharString& key);   // 0x00560BB0
     CCharString GetSignedInUserName() { CWideString name = CUserProfileManager::Get().SignedInUserName; return ((CWideString*)&name)->ToCharString(); }
     FABLE_FORCEINLINE bool OpenRequest(const CCharString& request)

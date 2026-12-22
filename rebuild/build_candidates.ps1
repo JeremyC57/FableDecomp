@@ -207284,6 +207284,7 @@ $catalog = @(
         Module = 'CTCHeroOnlineScoreboard'
         Source = '00/56/CTCHeroOnlineScoreboard_Close_00562e70.cpp'
         TestSource = '00/56/CTCHeroOnlineScoreboard_Close_00562e70_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00562e70_TEST PASS'
     }
     [pscustomobject]@{
@@ -211595,6 +211596,7 @@ $catalog = @(
         Module = 'LHNetworkLib::LHHttpHeaders'
         Source = '00/56/LHNetworkLibLHHttpHeaders_LHHttpHeaders_00569c30.cpp'
         TestSource = '00/56/LHNetworkLibLHHttpHeaders_LHHttpHeaders_00569c30_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00569c30_TEST PASS'
     }
     [pscustomobject]@{
@@ -255607,6 +255609,7 @@ $catalog = @(
         Module = 'CTCHeroOnlineScoreboard'
         Source = '00/56/CTCHeroOnlineScoreboard_UploadPlayerScores_00561450.cpp'
         TestSource = '00/56/CTCHeroOnlineScoreboard_UploadPlayerScores_00561450_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00561450_TEST PASS'
     }
     [pscustomobject]@{
@@ -271618,6 +271621,7 @@ $catalog = @(
         Module = 'CTCHeroOnlineScoreboard'
         Source = '00/56/CTCHeroOnlineScoreboard_DownloadListOfMyClans_005615c0.cpp'
         TestSource = '00/56/CTCHeroOnlineScoreboard_DownloadListOfMyClans_005615c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '005615c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -275990,6 +275994,7 @@ $catalog = @(
         Module = 'CTCHeroOnlineScoreboard'
         Source = '00/56/CTCHeroOnlineScoreboard_DownloadMyClansLogos_00561980.cpp'
         TestSource = '00/56/CTCHeroOnlineScoreboard_DownloadMyClansLogos_00561980_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00561980_TEST PASS'
     }
     [pscustomobject]@{
@@ -275997,6 +276002,7 @@ $catalog = @(
         Module = 'CTCHeroOnlineScoreboard'
         Source = '00/56/CTCHeroOnlineScoreboard_DownloadLogosForThisClansMembers_005621b0.cpp'
         TestSource = '00/56/CTCHeroOnlineScoreboard_DownloadLogosForThisClansMembers_005621b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '005621b0_TEST PASS'
     }
     [pscustomobject]@{
@@ -315947,6 +315953,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/55/global_ReplaceDoubleApostrophes_0055ecb0.cpp'
         TestSource = '00/55/global_ReplaceDoubleApostrophes_0055ecb0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0055ecb0_TEST PASS'
     }
     [pscustomobject]@{
@@ -402440,6 +402447,7 @@ $catalog = @(
         Module = 'CTCHeroOnlineScoreboard'
         Source = '00/55/CTCHeroOnlineScoreboard_ResetAndOpenHTTPAndPrepareRequest_0055f710.cpp'
         TestSource = '00/55/CTCHeroOnlineScoreboard_ResetAndOpenHTTPAndPrepareRequest_0055f710_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0055f710_TEST PASS'
     }
     [pscustomobject]@{

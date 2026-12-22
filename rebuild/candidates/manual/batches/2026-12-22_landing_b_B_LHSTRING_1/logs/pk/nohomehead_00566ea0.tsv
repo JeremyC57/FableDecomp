@@ -1,0 +1,5 @@
+??8std@@YA_NABVbasic_string@0@PBD@Z
+?compare@char_traits_char@std@@SAHPBD0I@Z
+?data@basic_string@std@@QBEPBDXZ
+?length@char_traits_char@std@@SAIPBD@Z
+?size@basic_string@std@@QBEIXZ

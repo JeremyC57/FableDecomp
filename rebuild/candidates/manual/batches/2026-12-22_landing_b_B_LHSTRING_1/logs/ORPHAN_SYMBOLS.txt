@@ -1,0 +1,6 @@
+??9std@@YA_NABVbasic_string@0@PBD@Z	00566ea0
+?GetSaveDir@@YI?AVCWideString@@XZ	0041a5b0
+?UpdateTransaction@CTCHeroOnlineScoreboard@@QAE?AW4ENetworkSuccess@1@XZ	0055fb80
+?_M_range_initialize@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXPBD0ABUforward_iterator_tag@2@@Z	005672d0
+?insert@?$list@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@QAE?AU?$_List_iterator@VCClanInfo@CTCHeroOnlineScoreboard@@@2@U32@ABVCClanInfo@CTCHeroOnlineScoreboard@@@Z	00567790
+?insert@CClanList@@QAE?AUiterator@1@U21@ABUCClanInfo@@@Z	00567790

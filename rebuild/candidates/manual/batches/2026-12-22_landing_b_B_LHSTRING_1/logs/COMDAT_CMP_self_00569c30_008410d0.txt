@@ -1,0 +1,9 @@
+selection	2	2	same
+size	32	62	DIFF
+value	0	0	same
+bytes	6fcf5969a39fb54faddb0265d42e7b51bd4ec1ac	4a4cb4a8683da1ef67b7434c47146c92695a5f9b	DIFF
+relocs	3	6	DIFF
+  reloc	+4	type 20	?Reset@LHHttpHeaders@LHNetworkLib@@QAEXXZ
+  reloc	+11	type 20	_free
+  reloc	+1c	type 20	??1?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ
+DIFFERENT

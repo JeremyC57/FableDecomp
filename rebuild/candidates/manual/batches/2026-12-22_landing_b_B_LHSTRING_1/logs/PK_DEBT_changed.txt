@@ -1,0 +1,2 @@
+0055f710 no-home debt copy changed: ?_M_allocate_block@?$_String_base@DV?$allocator@D@std@@@std@@QAEXI@Z
+00562e70 no-home debt copy changed: ??1LHHttpHeaders@LHNetworkLib@@QAE@XZ

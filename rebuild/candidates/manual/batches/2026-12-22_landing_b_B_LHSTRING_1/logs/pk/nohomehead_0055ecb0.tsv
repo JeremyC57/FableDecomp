@@ -1,0 +1,7 @@
+??0?$_STLP_alloc_proxy@PADDV?$allocator@D@std@@@std@@QAE@ABV?$allocator@D@1@PAD@Z
+??0?$_String_base@DV?$allocator@D@std@@@std@@QAE@ABV?$allocator@D@1@@Z
+??0?$allocator@D@std@@QAE@ABV01@@Z
+??0?$allocator@D@std@@QAE@XZ
+?c_str@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ
+?c_str@CCharString@@QBEPBDXZ
+?length@?$char_traits@D@std@@SAIPBD@Z

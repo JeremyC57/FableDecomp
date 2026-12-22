@@ -1,0 +1,13 @@
+??0CStringAllocator@@QAE@XZ
+??0LHString@@QAE@PBDABUCStringAllocator@@@Z
+??0LHStringVector@@QAE@XZ
+??1LHString@@QAE@XZ
+??ALHStringVector@@QAEAAULHString@@H@Z
+??_GCDiskFileWin32@@UAEPAXI@Z
+??_GLHString@@QAEPAXI@Z
+?GetHeader@CTCHeroOnlineScoreboard@@SA?AVCCharString@@XZ
+?GetSignedInUserName@CTCHeroOnlineScoreboard@@QAE?AVCCharString@@XZ
+?OpenRequest@CTCHeroOnlineScoreboard@@QAE_NABVCCharString@@@Z
+?c_str@CCharString@@QBEPBDXZ
+?c_str@LHString@@QBEPBDXZ
+?reset@CHttpScopedPtr@@QAEXPAVLHHttp2@LHNetworkLib@@@Z

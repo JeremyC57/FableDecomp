@@ -1,0 +1,5 @@
+# leaf ?insert@?$list@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@QAE?AU?$_List_iterator@VCClanInfo@CTCHeroOnlineScoreboard@@@2@U32@ABVCClanInfo@CTCHeroOnlineScoreboard@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	??0CClanInfo@CTCHeroOnlineScoreboard@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	78	-	n	n	?_M_create_node@?$list@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@QAEPAU?$_List_node@VCClanInfo@CTCHeroOnlineScoreboard@@@2@ABVCClanInfo@CTCHeroOnlineScoreboard@@@Z

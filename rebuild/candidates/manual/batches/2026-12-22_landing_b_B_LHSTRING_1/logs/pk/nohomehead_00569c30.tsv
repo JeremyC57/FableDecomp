@@ -1,0 +1,4 @@
+??1?$_String_base@DV?$allocator@D@std@@@std@@QAE@XZ
+??1?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+?_M_deallocate_block@?$_String_base@DV?$allocator@D@std@@@std@@QAEXXZ
+?deallocate@?$allocator@D@std@@QAEXPADI@Z

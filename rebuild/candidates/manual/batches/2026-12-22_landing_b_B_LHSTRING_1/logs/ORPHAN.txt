@@ -1,0 +1,12 @@
+orphan check: 6 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14600 live self addresses added)
+orphan check: 6 symbols lose their last address
+orphan check: operator ??9std@@YA_NABVbasic_string@0@PBD@Z: 37468 class-token rows, 17938 define or spell it (preprocessed text)
+orphan check: 28443 landed candidate objects
+orphan check: preprocessor cache 1275 hits, 63446 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 28417 hits, 26 compiled ($S/orphan_cache)
+  ??9std@@YA_NABVbasic_string@0@PBD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSaveDir@@YI?AVCWideString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateTransaction@CTCHeroOnlineScoreboard@@QAE?AW4ENetworkSuccess@1@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_range_initialize@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXPBD0ABUforward_iterator_tag@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?insert@?$list@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@QAE?AU?$_List_iterator@VCClanInfo@CTCHeroOnlineScoreboard@@@2@U32@ABVCClanInfo@CTCHeroOnlineScoreboard@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?insert@CClanList@@QAE?AUiterator@1@U21@ABUCClanInfo@@@Z: 0 landed objects define or reference it, 0 not cleared

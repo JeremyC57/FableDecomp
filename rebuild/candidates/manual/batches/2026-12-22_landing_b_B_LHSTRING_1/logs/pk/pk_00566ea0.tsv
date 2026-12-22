@@ -1,0 +1,6 @@
+# leaf ??$?9DV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?length@?$char_traits@D@std@@SAIPBD@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?compare@?$char_traits@D@std@@SAHPBD0I@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?size@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?data@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	61	-	n	n	??$?8DV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z
