@@ -14,6 +14,10 @@ class C2DVector;
 class C2DBoxI;   // hport: types the opt-in declaration names
 #endif
 class C2DBoxF { public: float TLX,TLY,BRX,BRY; C2DBoxF() {}
+#ifdef FABLE_RETAIL_C2DBOXF_COPY_OUTOFLINE
+ // Opt-in (kit NE3_POOL_1, rows 0x0041A7C0 and its caller NPlayerGui::GFToScreen 0x00643BEF): ??0C2DBoxF@@QAE@ABV0@@Z declared only.
+ C2DBoxF(const C2DBoxF& other);                                         // 0x0041A7C0
+#endif
 #ifdef FABLE_RETAIL_C2DBOXF_SETTLPOS
  // Retail opt-in (Codex pass22): both PDBs and donor020DF960..020DF983; original helper expands in0064BFBA.
  void SetTLPos(const C2DVector& pos) { TLX=pos.X; TLY=pos.Y; }

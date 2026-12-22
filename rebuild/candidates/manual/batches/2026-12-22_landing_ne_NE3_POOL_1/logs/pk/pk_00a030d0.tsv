@@ -1,0 +1,3 @@
+# leaf ?InternalAllocate@CHandleBasedMemoryPool@@AAE_NPAJK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?RemoveFreeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@VCHandleInfo@CHandleBasedMemoryPool@@@@QAEAAVCHandleInfo@CHandleBasedMemoryPool@@I@Z

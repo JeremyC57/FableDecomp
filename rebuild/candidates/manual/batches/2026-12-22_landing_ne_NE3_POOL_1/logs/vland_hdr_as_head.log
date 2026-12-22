@@ -1,0 +1,60 @@
+addr       parity           behav  name
+0063a910   RELOCATION_MATCH PASS   SetGroundSizeZAtBlock
+00825440   RELOCATION_MATCH PASS   SetSizeZAt
+00a02370   RELOCATION_MATCH PASS   EndShutdown
+00a02730   RELOCATION_MATCH PASS   Defragment
+00a030d0   RELOCATION_MATCH PASS   InternalAllocate
+
+WINS: 5
+  0063a910 RELOCATION_MATCH CWorldMap::?SetGroundSizeZAtBlock@CWorldMap@@QAEXABVC2DCoordI@@M@Z
+  00825440 RELOCATION_MATCH CHeightMap::?SetSizeZAt@CHeightMap@@AAEXABVC2DCoordI@@M@Z
+  00a02370 RELOCATION_MATCH CHandleBasedMemoryPool::?EndShutdown@CHandleBasedMemoryPool@@QAEXXZ
+  00a02730 RELOCATION_MATCH CHandleBasedMemoryPool::?Defragment@CHandleBasedMemoryPool@@QAEXXZ
+  00a030d0 RELOCATION_MATCH CHandleBasedMemoryPool::?InternalAllocate@CHandleBasedMemoryPool@@AAE_NPAJK@Z
+addr       parity           behav  name
+00643bef   WARN RELOC_NAME: ??0C2DBoxF@@QAE@ABV0@@Z -> 0041a7c0 labelled 'NPlayerGui::GFToScreen'
+00643bef   WARN STANDIN_LEAF ?GFToScreen@NPlayerGui@@YI?AVC2DBoxF@@ABV2@@Z (catalog NScript::operator&&<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>; names another function)
+00643bef   RELOCATION_MATCH PASS   CIsThingAlive>
+0082be60   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0082be60   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+0082be60   WARN SHARED_HEADER_AVAILABLE CEnginePrimitive2DSprite (engine/CEnginePrimitive2DSprite.h)
+0082be60   WARN SHARED_HEADER_AVAILABLE CIEngine (engine/CIEngine.h)
+0082be60   WARN SHARED_HEADER_AVAILABLE CEnginePrimitivePrepareInfo (engine/CEnginePrimitivePrepareInfo.h)
+0082be60   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0082be60   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0082be60   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0082be60   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0082be60   WARN SHARED_HEADER_AVAILABLE CPlayerGuiDef (engine/CPlayerGuiDef.h)
+0082be60   WARN SHARED_HEADER_AVAILABLE CMiniMapDisplay (engine/CMiniMapDisplay.h)
+0082be60   WARN RELOC_NAME: ?GFToScreen@NPlayerGui@@YI?AVC2DBoxF@@ABV2@@Z -> 00643bef labelled 'NScript::operator&&<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>'
+0082be60   RELOCATION_MATCH PASS   DrawMap
+00a02570   RELOCATION_MATCH PASS   Initialise
+00a028f0   RELOCATION_MATCH PASS   MoveArea
+00c46e90   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00c46e90   MATCH            PASS   GetLength
+
+WINS: 5
+  00643bef RELOCATION_MATCH operator&&<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::?GFToScreen@NPlayerGui@@YI?AVC2DBoxF@@ABV2@@Z
+  0082be60 RELOCATION_MATCH CMiniMapDisplay::?DrawMap@CMiniMapDisplay@@IAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@E_N@Z
+  00a02570 RELOCATION_MATCH CHandleBasedMemoryPool::?Initialise@CHandleBasedMemoryPool@@QAEXK_NK@Z
+  00a028f0 RELOCATION_MATCH CHandleBasedMemoryPool::?MoveArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z
+  00c46e90 MATCH C2DVector::?GetLength@C2DVector@@QBEMXZ
+addr       parity           behav  name
+008203a0   WARN SHARED_HEADER_AVAILABLE C2DCoordI (engine/C2DCoordI.h)
+008203a0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+008203a0   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+008203a0   WARN SHARED_HEADER_AVAILABLE CScriptedMapBrush (engine/CScriptedMapBrush.h)
+008203a0   WARN SHARED_HEADER_AVAILABLE CHeightMapCell (engine/CHeightMapCell.h)
+008203a0   WARN SHARED_HEADER_AVAILABLE CHeightMap (engine/CHeightMap.h)
+008203a0   WARN SHARED_HEADER_AVAILABLE CMap (engine/CMap.h)
+008203a0   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+008203a0   RELOCATION_MATCH PASS   ApplyScriptedMapBrushUpdate
+008f60c0   RELOCATION_MATCH PASS   AlterHeightBy
+00a02610   RELOCATION_MATCH PASS   InitialiseFromPreallocatedBuffer
+00a02b30   RELOCATION_MATCH PASS   Free
+
+WINS: 4
+  008203a0 RELOCATION_MATCH CMap::?ApplyScriptedMapBrushUpdate@CMap@@QAEXMPAVCScriptedMapBrush@@@Z
+  008f60c0 RELOCATION_MATCH CHeightMap::?AlterHeightBy@CHeightMap@@AAEXJJM@Z
+  00a02610 RELOCATION_MATCH CHandleBasedMemoryPool::?InitialiseFromPreallocatedBuffer@CHandleBasedMemoryPool@@QAEXPAXK_N@Z
+  00a02b30 RELOCATION_MATCH CHandleBasedMemoryPool::?Free@CHandleBasedMemoryPool@@QAEXJ@Z

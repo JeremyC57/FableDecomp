@@ -1,0 +1,25 @@
+orphan check: 20 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14732 live self addresses added)
+orphan check: 20 symbols lose their last address
+orphan check: 869 landed candidate objects
+orphan check: preprocessor cache 865 hits, 4 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 865 hits, 4 compiled ($S/orphan_cache)
+  ?AlterHeightBy@CHeightMap@@QAEXHHM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CombineAdjacentAreas@CHandleBasedMemoryPool_Methods@@QAEXPAPAUCHeader@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CombineAreas@CHandleBasedMemoryPool@@QAEXPAUCHeader@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CombineAreas@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawMap@CMiniMapDisplay@@QAEXAAVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@E_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindFreeArea@CHandleBasedMemoryPool@@QAEPAUCHeader@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindFreeArea@CHandleBasedMemoryPool_Methods@@QAEPAUCHeader@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CHandleBasedMemoryPool@@QAEXJ_NK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertFreeArea@CHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MoveArea@CHandleBasedMemoryPool@@QAEXPAUCHeader@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ResizeArea@CHandleBasedMemoryPool@@QAEXPAUCHeader@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ResizeArea@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Run_00825440@Sub@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetGroundSizeZAt@CMap@@QAEXABVC2DCoordI@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetSizeZAt@CHeightMap@@QAEXABVC2DCoordI@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetSizeZAt@CHeightMap@@QAEXPBUSCellIndex_00825440@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ToScreenBox@@YI?AVC2DBoxF@@ABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?helper@CPredicate_And@@QAEXPAUCIsThingAlive@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?operator_And@@YIPAUCPredicate_And@@PAU1@PAUCIsThingAlive@@@Z: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_0082be60: 0 landed objects define or reference it, 0 not cleared

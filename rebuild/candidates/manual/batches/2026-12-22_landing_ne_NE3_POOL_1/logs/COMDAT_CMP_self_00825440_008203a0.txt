@@ -1,0 +1,10 @@
+selection	2	2	same
+size	95	95	same
+value	0	0	same
+bytes	3d574572dec741b6ec8b73079de36b8b8b24a256	3d574572dec741b6ec8b73079de36b8b8b24a256	same
+relocs	4	4	same
+  reloc	+6	type 6	__real@00000000
+  reloc	+13	type 6	__real@00000000
+  reloc	+1b	type 6	?g_maxSize_012724c0@@3MB
+  reloc	+21	type 6	?DELTA_NOTIONAL_ZERO@@3MB
+IDENTICAL

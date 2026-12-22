@@ -30,6 +30,9 @@
 #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
 #define FABLE_RETAIL_CGRAPHICDATABANK_ORIGINAL_METHODS_PASS22
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+#pragma optimize("y", on)    // Fidelity: scaffolding, not retail: this unit's copy of C2DBoxF(const C2DBoxF&) is frameless, as its home 0x0041A7C0
+#include "engine/C2DBoxF.h"
+#pragma optimize("", on)
 #include "engine/CEnginePrimitive2DSprite.h"
 #include "engine/CEnginePrimitiveHandle.h"
 #include "engine/NPlayerGui_CDrawQuestInfo.h"

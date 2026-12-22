@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/82/CMap_ApplyScriptedMapBrushUpdate_008203a0.cpp: 1 declarations added to the local model of CHeightMap, which has a shared header
+NOTE	rebuild/src/compiled/00/82/CHeightMap_SetSizeZAt_00825440.cpp: new local class EmitPrivateMember (no shared header)

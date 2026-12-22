@@ -233,7 +233,7 @@ address	symbol	status	leaf_given
 00419764	?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z	RELOCATION_MATCH	OnDie
 0041977d	?ScalarDeletingDestructor@CFrameRateSmoother@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0041a430	?GetMyDocumentsDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	RELOCATION_MATCH	GetMyDocumentsDir
-0041a7c0	?GFToScreen@GFScreen@@QAEPAU1@PBUV4@@@Z	MATCH	GFToScreen
+0041a7c0	??0C2DBoxF@@QAE@ABV0@@Z	MATCH	??0C2DBoxF@@QAE@ABV0@@Z
 0041a850	?GetSize@CSprite@NUISystem@@UBE?AVC2DVector@@XZ	RELOCATION_MATCH	GetSize
 0041a8d0	?Initialise@CSpriteInitialiseView@NUISystem@@QAEXXZ	RELOCATION_MATCH	Initialise@CSpriteInitialiseView
 0041a980	?DrawWithRenderManager@CSprite@@QAEXXZ	RELOCATION_MATCH	DrawWithRenderManager
@@ -6670,7 +6670,7 @@ address	symbol	status	leaf_given
 00642aa0	?PopulateMinimapThemeList@CMinimapData@@QAEXABVCWorldMap@@J@Z	RELOCATION_MATCH	?PopulateMinimapThemeList@CMinimapData@@QAEXABVCWorldMap@@J@Z
 00643a8e	?ScaleByte@CScaledByteOwner_00643a8e@@QAEJE@Z	RELOCATION_MATCH	?ScaleByte@CScaledByteOwner_00643a8e
 00643b9f	?GFGetGraphicFrame@?A0xd789928e@@YIKMKKK@Z	RELOCATION_MATCH	?GFGetGraphicFrame@?A
-00643bef	?operator_And@@YIPAUCPredicate_And@@PAU1@PAUCIsThingAlive@@@Z	RELOCATION_MATCH	CIsThingAlive>
+00643bef	?GFToScreen@NPlayerGui@@YI?AVC2DBoxF@@ABV2@@Z	RELOCATION_MATCH	?GFToScreen@NPlayerGui@@YI?AVC2DBoxF@@ABV2@@Z
 00643de5	?ClearPrimitivesIfNecessary@CDrawMiniMap@NPlayerGui@@UAEXXZ	RELOCATION_MATCH	?ClearPrimitivesIfNecessary@CDrawMiniMap@NPlayerGui@@UAEXXZ
 00643e2e	?SetAsActive@CDrawMiniMap@@QAEX_N@Z	MATCH	SetAsActive
 00643e52	?GetRingAlpha@CDrawMiniMap@NPlayerGui@@QBEEXZ	RELOCATION_MATCH	?GetRingAlpha@CDrawMiniMap@NPlayerGui@@QBEEXZ
@@ -11948,7 +11948,7 @@ address	symbol	status	leaf_given
 00824ef0	??0_Rb_tree_base_node0x30_00824ef0@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0_Rb_tree_base_node0x30_00824ef0@std@@
 00825090	??4?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@QAEAAU01@ABU01@@Z	RELOCATION_MATCH	??4?$pair@
 00825270	??$_Push_heap@U?$pair@HV?$CCountedPointer@UCFaction@FableHeap_00825270@@@FableHeap_00825270@@@FableHeap_00825270@@UCKeyPairCompareLess@2@@FableHeap_00825270@@YIXPAU?$pair@HV?$CCountedPointer@UCFaction@FableHeap_00825270@@@FableHeap_00825270@@@0@HHU10@UCKeyPairCompareLess@0@@Z	RELOCATION_MATCH	_Push_heap
-00825440	?SetSizeZAt@CHeightMap@@QAEXPBUSCellIndex_00825440@@M@Z	RELOCATION_MATCH	SetSizeZAt
+00825440	?SetSizeZAt@CHeightMap@@AAEXABVC2DCoordI@@M@Z	RELOCATION_MATCH	?SetSizeZAt@CHeightMap@@AAEXABVC2DCoordI@@M@Z
 008254a0	??0list_T_0x54_008254a0@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x54_008254a0@std@@
 008254c0	??1list_T_008254c0@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_008254c0@std@@
 00825540	??0list_T_0x8_00825540@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x8_00825540@std@@
@@ -12015,8 +12015,8 @@ address	symbol	status	leaf_given
 0082b750	?UpdateMarkersNow@CMiniMapDisplay@@QAEXXZ	RELOCATION_MATCH	UpdateMarkersNow
 0082b7c0	?UpdateMarkers@CMiniMapDisplay@@QAEX_N@Z	RELOCATION_MATCH	UpdateMarkers
 0082ba00	?InitialiseOnRegionLoad@CMiniMapDisplay@@QAEXABVCRegion@@@Z	RELOCATION_MATCH	?InitialiseOnRegionLoad@CMiniMapDisplay@@QAEXABVCRegion@@@Z
-0082be60	?DrawMap@CMiniMapDisplay@@QAEXAAVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@E_N@Z	RELOCATION_MATCH	DrawMap
-0082c060	_Forward	RELOCATION_MATCH	_Forward
+0082be60	?DrawMap@CMiniMapDisplay@@IAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@E_N@Z	RELOCATION_MATCH	?DrawMap@CMiniMapDisplay@@IAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@E_N@Z
+0082c060	?DrawPreparePrimitivesForEngine@CMiniMapDisplay@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@E_N@Z	RELOCATION_MATCH	?DrawPreparePrimitivesForEngine@CMiniMapDisplay@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@E_N@Z
 0082c4c0	??0CMarkerInfo@CMiniMapDisplay@@QAE@ABVCThing@@J_N@Z	RELOCATION_MATCH	??0CMarkerInfo
 0082c570	??0list_T_0x10_0082c570@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x10_0082c570@std@@
 0082c6e0	??$remove_if@VCIsMarkerAutoMarker@CMiniMapDisplay@@@?$list@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAEXVCIsMarkerAutoMarker@CMiniMapDisplay@@@Z	RELOCATION_MATCH	??$remove_if@VCIsMarkerAutoMarker@CMiniMapDisplay@@@?$list@VCMarkerInfo@CMiniMapDisplay@@
@@ -15148,7 +15148,7 @@ address	symbol	status	leaf_given
 008f5ee0	?GetMemoryFootprint@CHeightMap@@ABEJXZ	MATCH	?GetMemoryFootprint@CHeightMap@@ABEJXZ
 008f5f00	?Update@CHeightMap@@AAEXXZ	MATCH	?Update@CHeightMap@@AAEXXZ
 008f5fa0	?AreaChanged@CHeightMap@@QAEXABVC2DBoxI@@@Z	MATCH	AreaChanged
-008f60c0	?AlterHeightBy@CHeightMap@@QAEXHHM@Z	RELOCATION_MATCH	AlterHeightBy
+008f60c0	?AlterHeightBy@CHeightMap@@AAEXJJM@Z	RELOCATION_MATCH	?AlterHeightBy@CHeightMap@@AAEXJJM@Z
 008f63c0	??0CHeightMap@@QAE@PAVCWorld@@PAVCMap@@ABUSHeightMapSize@@@Z	RELOCATION_MATCH	??0CHeightMap
 008f6800	??$__uninitialized_copy@PAVCHeightMapCell@@PAV1@@std@@YIPAVCHeightMapCell@@PAV1@00ABU__false_type@0@@Z	MATCH	??$__uninitialized_copy@PAVCHeightMapCell@@
 008f6c90	?_M_fill_insert@?$vector@VCHeightMapCell@@V?$allocator@VCHeightMapCell@@@std@@@std@@QAEXPAVCHeightMapCell@@IABV3@@Z	RELOCATION_MATCH	?_M_fill_insert@
@@ -18173,9 +18173,9 @@ address	symbol	status	leaf_given
 00a01800	?CGraphicDataBank_scalar_deleting_destructor@@YIPAXPAVCGraphicDataBank@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00a01920	?GetSoundIndexFromSymbol@CASoundBank@@QBEJABVCCharString@@@Z	RELOCATION_MATCH	GetSoundIndexFromSymbol
 00a01950	?InitSymbols@CASoundBank@@QAEXABVCWideString@@@Z	RELOCATION_MATCH	InitSymbols
-00a01da0	?InsertFreeArea@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@@Z	MATCH	InsertFreeArea
-00a01e40	?CombineAreas@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@0@Z	RELOCATION_MATCH	CombineAreas
-00a01ed0	?FindFreeArea@CHandleBasedMemoryPool_Methods@@QAEPAUCHeader@@J@Z	MATCH	FindFreeArea
+00a01da0	?InsertFreeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z	MATCH	?InsertFreeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z
+00a01e40	?CombineAreas@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z	RELOCATION_MATCH	?CombineAreas@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z
+00a01ed0	?FindFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@J@Z	MATCH	?FindFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@J@Z
 00a01f50	?FindLargestFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@XZ	MATCH	?FindLargestFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@XZ
 00a01f80	?UpdateLargestFreeArea@CHandleBasedMemoryPool@@AAEXXZ	MATCH	?UpdateLargestFreeArea@CHandleBasedMemoryPool@@AAEXXZ
 00a02020	?TestIfAreaIsGrowable@CHandleBasedMemoryPool@@AAE_NPAVCHeader@1@J@Z	MATCH	?TestIfAreaIsGrowable@CHandleBasedMemoryPool@@AAE_NPAVCHeader@1@J@Z
@@ -18184,17 +18184,17 @@ address	symbol	status	leaf_given
 00a02190	?Uninitialise@CHandleBasedMemoryPool@@QAEXXZ	RELOCATION_MATCH	Uninitialise
 00a02220	?BeginShutdown@CHandleBasedMemoryPool@@QAE_NM@Z	RELOCATION_MATCH	BeginShutdown
 00a02370	?EndShutdown@CHandleBasedMemoryPool@@QAEXXZ	RELOCATION_MATCH	EndShutdown
-00a02410	?ResizeArea@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@J@Z	RELOCATION_MATCH	ResizeArea
-00a02470	?CombineAdjacentAreas@CHandleBasedMemoryPool_Methods@@QAEXPAPAUCHeader@@@Z	RELOCATION_MATCH	CombineAdjacentAreas
+00a02410	?ResizeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@J@Z	RELOCATION_MATCH	?ResizeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@J@Z
+00a02470	?CombineAdjacentAreas@CHandleBasedMemoryPool@@AAEXAAPAVCHeader@1@@Z	RELOCATION_MATCH	?CombineAdjacentAreas@CHandleBasedMemoryPool@@AAEXAAPAVCHeader@1@@Z
 00a024c0	?Validate@CHandleBasedMemoryPool@@QAEXXZ	RELOCATION_MATCH	Validate
-00a02570	?Initialise@CHandleBasedMemoryPool@@QAEXJ_NK@Z	RELOCATION_MATCH	Initialise
+00a02570	?Initialise@CHandleBasedMemoryPool@@QAEXK_NK@Z	RELOCATION_MATCH	?Initialise@CHandleBasedMemoryPool@@QAEXK_NK@Z
 00a02610	?InitialiseFromPreallocatedBuffer@CHandleBasedMemoryPool@@QAEXPAXK_N@Z	RELOCATION_MATCH	InitialiseFromPreallocatedBuffer
 00a02680	?ResizePool@CHandleBasedMemoryPool@@QAE_NKM@Z	RELOCATION_MATCH	?ResizePool@CHandleBasedMemoryPool@@QAE_NKM@Z
 00a026b0	?GetPointerFromHandle@CHandleBasedMemoryPool@@QAEPAXJ@Z	MATCH	?GetPointerFromHandle@CHandleBasedMemoryPool@@QAEPAXJ@Z
 00a026d0	?GetDefClassIndexFromGlobalIndex@CDefinitionManager@@QAIJPAXJ@Z	MATCH	GetDefClassIndexFromGlobalIndex
 00a02730	?Defragment@CHandleBasedMemoryPool@@QAEXXZ	RELOCATION_MATCH	Defragment
 00a028b0	?InternalSetResource@CHandleBasedMemoryPool_Methods@@QAEXJPAX@Z	MATCH	InternalSetResource
-00a028f0	?MoveArea@CHandleBasedMemoryPool@@QAEXPAUCHeader@@0@Z	RELOCATION_MATCH	MoveArea
+00a028f0	?MoveArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z	RELOCATION_MATCH	?MoveArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z
 00a02ad0	?ValidateResources@CHandleBasedMemoryPool@@QAEXXZ	MATCH	ValidateResources
 00a02b30	?Free@CHandleBasedMemoryPool@@QAEXJ@Z	RELOCATION_MATCH	Free
 00a02c00	?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@1@@Z	RELOCATION_MATCH	?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@1@@Z
@@ -32623,3 +32623,4 @@ address	symbol	status	leaf_given
 004ccc80	?insert@?$list@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@U?$_Nonconst_traits@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@@2@@2@U32@ABU?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@2@@Z	RELOCATION_MATCH	?insert@?$list@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@U?$_Nonconst_traits@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@@2@@2@U32@ABU?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@2@@Z
 00527d80	??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KPAVCThing@@@std@@U?$_Select1st@U?$pair@$$CB_KPAVCThing@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KPAVCThing@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KPAVCThing@@@std@@@1@AB_K@Z	RELOCATION_MATCH	??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KPAVCThing@@@std@@U?$_Select1st@U?$pair@$$CB_KPAVCThing@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KPAVCThing@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KPAVCThing@@@std@@@1@AB_K@Z
 00593ade	?insert@?$list@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@VCCharString@@V1@@std@@U?$_Nonconst_traits@U?$pair@VCCharString@@V1@@std@@@2@@2@U32@ABU?$pair@VCCharString@@V1@@2@@Z	RELOCATION_MATCH	?insert@?$list@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@VCCharString@@V1@@std@@U?$_Nonconst_traits@U?$pair@VCCharString@@V1@@std@@@2@@2@U32@ABU?$pair@VCCharString@@V1@@2@@Z
+008201d0	?SetGroundSizeZAt@CMap@@IAEXABVC2DCoordI@@M@Z	RELOCATION_MATCH	?SetGroundSizeZAt@CMap@@IAEXABVC2DCoordI@@M@Z

@@ -1,0 +1,4 @@
+# leaf ?Defragment@CHandleBasedMemoryPool@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	?BeginCritical@CHandleBasedMemoryPool@@AAE_N_N@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?EndCritical@CHandleBasedMemoryPool@@AAEXXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@VCHandleInfo@CHandleBasedMemoryPool@@@@QAEAAVCHandleInfo@CHandleBasedMemoryPool@@I@Z

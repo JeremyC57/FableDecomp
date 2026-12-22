@@ -15,7 +15,12 @@ class C2DVector { public:
     float GetLength() const;
 };
 
-float C2DVector::GetLength() const
+inline float C2DVector::GetLength() const
 {
     return (float)sqrt(X * X + Y * Y);
+}
+
+namespace {   // Fidelity: scaffolding, not retail (emits the inline body as the pick-any COMDAT that its users' copies are; never called)
+typedef float (C2DVector::*GetLengthPtr)() const;
+GetLengthPtr AddressOfGetLength() { return &C2DVector::GetLength; }
 }

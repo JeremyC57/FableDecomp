@@ -1,0 +1,19 @@
+orphan check: 15 symbols to census (--symbols)
+orphan check: 28836 landed candidate objects
+orphan check: preprocessor cache 27902 hits, 934 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 28819 hits, 17 compiled ($S/orphan_cache)
+  ??0C2DBoxF@@QAE@ABV0@@Z: 44 landed objects define or reference it, 44 not cleared
+  ?AlterHeightBy@CHeightMap@@AAEXJJM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CombineAdjacentAreas@CHandleBasedMemoryPool@@AAEXAAPAVCHeader@1@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?CombineAreas@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z: 2 landed objects define or reference it, 2 not cleared
+  ?DrawMap@CMiniMapDisplay@@IAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@E_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawPreparePrimitivesForEngine@CMiniMapDisplay@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@E_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?FindFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@J@Z: 2 landed objects define or reference it, 2 not cleared
+  ?GFToScreen@NPlayerGui@@YI?AVC2DBoxF@@ABV2@@Z: 13 landed objects define or reference it, 13 not cleared
+  ?GetLength@C2DVector@@QBEMXZ: 12 landed objects define or reference it, 12 not cleared
+  ?Initialise@CHandleBasedMemoryPool@@QAEXK_NK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertFreeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MoveArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z: 2 landed objects define or reference it, 2 not cleared
+  ?ResizeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetGroundSizeZAt@CMap@@IAEXABVC2DCoordI@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetSizeZAt@CHeightMap@@AAEXABVC2DCoordI@@M@Z: 0 landed objects define or reference it, 0 not cleared

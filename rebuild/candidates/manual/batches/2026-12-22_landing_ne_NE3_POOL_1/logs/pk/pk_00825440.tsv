@@ -1,0 +1,4 @@
+# leaf ?SetSizeZAt@CHeightMap@@AAEXABVC2DCoordI@@M@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCHeightMapCell@@V?$allocator@VCHeightMapCell@@@std@@@std@@QAEPAVCHeightMapCell@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCHeightMapCell@@V?$allocator@VCHeightMapCell@@@std@@@std@@QAEAAVCHeightMapCell@@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Address@?$EmitPrivateMember@$1?SetSizeZAt@CHeightMap@@AAEXABVC2DCoordI@@M@Z@?A0x0e8c951d@@SAXPAP8CHeightMap@@AEXABVC2DCoordI@@M@Z@Z

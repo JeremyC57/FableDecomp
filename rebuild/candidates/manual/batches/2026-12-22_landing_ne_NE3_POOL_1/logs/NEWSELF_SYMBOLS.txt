@@ -1,0 +1,15 @@
+??0C2DBoxF@@QAE@ABV0@@Z
+?AlterHeightBy@CHeightMap@@AAEXJJM@Z
+?CombineAdjacentAreas@CHandleBasedMemoryPool@@AAEXAAPAVCHeader@1@@Z
+?CombineAreas@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z
+?DrawMap@CMiniMapDisplay@@IAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@E_N@Z
+?DrawPreparePrimitivesForEngine@CMiniMapDisplay@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@E_N@Z
+?FindFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@J@Z
+?GFToScreen@NPlayerGui@@YI?AVC2DBoxF@@ABV2@@Z
+?GetLength@C2DVector@@QBEMXZ
+?Initialise@CHandleBasedMemoryPool@@QAEXK_NK@Z
+?InsertFreeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z
+?MoveArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z
+?ResizeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@J@Z
+?SetGroundSizeZAt@CMap@@IAEXABVC2DCoordI@@M@Z
+?SetSizeZAt@CHeightMap@@AAEXABVC2DCoordI@@M@Z

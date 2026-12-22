@@ -44,6 +44,12 @@ private:
         return Cells[GetIndexIntoCells(pos.X, pos.Y, SizeXIncludingExtraCells, SizeYIncludingExtraCells)];
     }
 #endif
+#ifdef FABLE_RETAIL_CHEIGHTMAP_SETSIZEZAT
+    // Nested opt-in (kit NE3_POOL_1, rows 0x00825440 SetSizeZAt, 0x008201D0 CMap::SetGroundSizeZAt): Ego_r.pdb / FableWin.pdb
+    // ?SetSizeZAt@CHeightMap@@AAEXABVC2DCoordI@@M@Z (private; CMap calls it, so CMap is a friend as below). Declaration only.
+    friend class CMap;
+    void SetSizeZAt(const C2DCoordI& pos, float size);          // 0x00825440
+#endif
 #ifdef FABLE_RETAIL_CHEIGHTMAP_GETCELL
     // Chunk Q28 (row 0x008F70F0, whose TU holds the real body of CMap::ZeroAllUnusedThemePaletteEntries 0x008F6FC0): FableWin.pdb
     // ?GetCell@CHeightMap@@QAEAAVCHeightMapCell@@ABVC2DCoordI@@@Z (public; no out-of-line copy in Ego_r.pdb or Fable.exe: 0x008F6FC0
@@ -68,7 +74,7 @@ private:
     long                        SizeYIncludingExtraCells;       // +0x210
 };
 #ifdef _MSC_VER
-FABLE_STATIC_ASSERT(sizeof(CHeightMap) == 0x214);
+FABLE_STATIC_ASSERT_AT(71, sizeof(CHeightMap) == 0x214);
 #endif
 
 #endif // FABLE_ENGINE_CHEIGHTMAP_H

@@ -1,6 +1,6 @@
 // Flags: 
-// Leaf: ?DrawMap@CMiniMapDisplay@@QAEXAAVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@E_N@Z
-// CMiniMapDisplay::DrawMap(CEnginePrimitivePrepareInfo& info, const C2DBoxF& box, unsigned char alpha, bool front) -- draw the minimap sprite (switching the prison-courtyard map on the hero's height and the Headsman's Hill half on its y), then its markers
+// Leaf: ?DrawMap@CMiniMapDisplay@@IAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@E_N@Z
+// CMiniMapDisplay::DrawMap(const CEnginePrimitivePrepareInfo& info, const C2DBoxF& box, unsigned char alpha, bool front) -- draw the minimap sprite (switching the prison-courtyard map on the hero's height and the Headsman's Hill half on its y), then its markers
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -8,8 +8,7 @@
 // Callees: CPlayerManager::GetMainPlayer 0x00449970 (label "Catch" is wrong), GetPControlledCreature 0x00487DC0, __fastcall
 //   PeekGuiDef 0x00438570, the hero's position getter 0x004C73D0 (label "CVertexBufferWin32::DoSizeof" is wrong),
 //   CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, the gui def's minimap-name map find
-//   0x0042B467 (node pointer; value at +0x14), __fastcall ToScreenBox(const C2DBoxF&) 0x00643BEF (a GFToScreen
-//   wrapper; label "operator&&<...>" is wrong), CEnginePrimitive2DSprite ctor 0x0041BEB0, CIEngine slot 23 (+0x5C)
+//   0x0042B467 (node pointer; value at +0x14), __fastcall NPlayerGui::GFToScreen(const C2DBoxF&) 0x00643BEF, CEnginePrimitive2DSprite ctor 0x0041BEB0, CIEngine slot 23 (+0x5C)
 //   SetPersistentPrimitive, DrawMarkers 0x0082B7E0.
 // Constants: 51.0f 0x01272580 (courtyard height), 4740.0f 0x01272584 (hill split). Strings 0x01253D24 / 0x01253D5C.
 // Layout (retail; the PDB-generated engine/CMiniMapDisplay.h has the 16-byte debug vectors and lists):
@@ -34,7 +33,7 @@ class C2DBoxF { public:
     C2DVector TopLeft, BottomRight;
     C2DBoxF(const C2DBoxF& other) : TopLeft(other.TopLeft), BottomRight(other.BottomRight) { }
 };
-C2DBoxF __fastcall ToScreenBox(const C2DBoxF& box);   // 0x00643BEF
+namespace NPlayerGui { C2DBoxF __fastcall GFToScreen(const C2DBoxF& box); }   // 0x00643BEF
 enum EEngine2DLayer;                                  // NF104 q4944: the ctor's enum parameters (Ego_r.pdb / FableWin.pdb spelling of 0x0041BEB0); the
 enum EEnginePrimitiveBlendMode;                       //   forward declarations as engine/CEngineInternalPrimitive2DAnimatedMesh.h writes them
 enum EEngineInterpolationSet;
@@ -106,10 +105,10 @@ class CMiniMapDisplay { public:
     bool                    MiniMapIsHeadsmansHillNorth;  // +0x42
     bool                    MiniMapIsHeadsmansHillSouth;  // +0x43
 protected: void DrawMarkers(const CEnginePrimitivePrepareInfo& info, const C2DBoxF& box, unsigned char alpha, bool front); public:   // 0x0082B7E0
-    void DrawMap(CEnginePrimitivePrepareInfo& info, const C2DBoxF& box, unsigned char alpha, bool front);
+protected: void DrawMap(const CEnginePrimitivePrepareInfo& info, const C2DBoxF& box, unsigned char alpha, bool front);
 };
 
-void CMiniMapDisplay::DrawMap(CEnginePrimitivePrepareInfo& info, const C2DBoxF& box, unsigned char alpha, bool front)
+void CMiniMapDisplay::DrawMap(const CEnginePrimitivePrepareInfo& info, const C2DBoxF& box, unsigned char alpha, bool front)
 {
     CHero* hero = CMainGameComponent::Get()->PPlayerManager->GetMainPlayer().GetPControlledCreature();
     if (!hero || (hero->Flags91 & 1) || MiniMapGraphic <= 0)
@@ -143,7 +142,7 @@ void CMiniMapDisplay::DrawMap(CEnginePrimitivePrepareInfo& info, const C2DBoxF& 
         MiniMapIsHeadsmansHillNorth = true;
         MiniMapIsHeadsmansHillSouth = false;
     }
-    CEnginePrimitive2DSprite sprite(0, ToScreenBox(box), (EEngine2DLayer)layer, MiniMapGraphic, 0, (EEnginePrimitiveBlendMode)2, (EEngineInterpolationSet)0, 0.0f, 0.0f, alpha,
+    CEnginePrimitive2DSprite sprite(0, NPlayerGui::GFToScreen(box), (EEngine2DLayer)layer, MiniMapGraphic, 0, (EEnginePrimitiveBlendMode)2, (EEngineInterpolationSet)0, 0.0f, 0.0f, alpha,
         0x80, 0x80, 0x80, 2);
     info.Engine->SetPersistentPrimitive(*MapPrimitiveHandles[0], sprite, 0xc0);
     DrawMarkers(info, box, alpha, front);

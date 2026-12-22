@@ -71,6 +71,9 @@
 #define FABLE_RETAIL_GFINTTOWIDESTRING_DECL_ONLY_PASS29
 #define FABLE_RETAIL_SUBTITLE_TEXT_DRAW_PASS29
 #define FABLE_RETAIL_DRAW_BUTTON_TEXT_PASS29
+#pragma optimize("y", on)    // Fidelity: scaffolding, not retail: this unit's copy of C2DBoxF(const C2DBoxF&) is frameless, as its home 0x0041A7C0
+#include "engine/C2DBoxF.h"
+#pragma optimize("", on)
 #include "engine/CEnginePrimitive2DSprite.h"
 #include "engine/CEnginePrimitive2DClockSprite.h"
 #include "engine/CEnginePrimitivePrepareInfo.h"

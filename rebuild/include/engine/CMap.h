@@ -236,6 +236,13 @@ protected:
     float GetThemeMinCameraSizeZAt(const C3DVector& pos) const;                    // 0x00820140
 public:
 #endif
+#ifdef FABLE_RETAIL_CMAP_SETGROUNDSIZEZAT
+    // Opt-in (kit NE3_POOL_1, rows 0x008201D0 and its caller CWorldMap::SetGroundSizeZAtBlock 0x0063A910): Ego_r.pdb / FableWin.pdb
+    // ?SetGroundSizeZAt@CMap@@IAEXABVC2DCoordI@@M@Z (protected). Declaration only.
+protected:
+    void SetGroundSizeZAt(const C2DCoordI& pos, float size);                       // 0x008201D0
+public:
+#endif
 #ifdef FABLE_RETAIL_CMAP_ENGINETHEMEAT
     // NF81 opt-in (round 7): Ego_r.pdb 0x00679A70 / 0x00679BD0 / 0x00679CA0 / 0x00679D80 and FableWin.pdb 0x02237B90 / 0x02237F90 /
     // 0x022380B0 / 0x02238200 ?SetEngineThemeAt@CMap@@IAEXJJKKW4EThemePaintType@@@Z, ?SetEngineBlendAt@CMap@@IAEXJJEKW4EThemePaintType@@@Z,

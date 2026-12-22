@@ -1,4 +1,5 @@
 // CHandleBasedMemoryPool::EndShutdown() -- under the pool's lock: when a shutdown is pending, clear it, re-allocate the pool buffer (PoolSize + 16 with the pool's memory flags) from the global allocator, align it to 16 and make the whole pool one free area
+// Leaf: ?EndShutdown@CHandleBasedMemoryPool@@QAEXXZ
 // Inline: the header inlines CMemoryAllocator::Deallocate and Destroy (engine/CMemoryAllocator.h opt-in
 //   FABLE_RETAIL_CMEMORYALLOCATOR_DEALLOCATE) are plain inline; VC7.1 expands both here at its default threshold (NF145 sweep:
 //   MATCH with no inline control; the nf140 FABLE_FORCEINLINE is gone from the header).
@@ -6,9 +7,7 @@
 // Callees: Enter/LeaveCriticalSection (IAT 0x0143FE0C / 0x0143FE10), CMemoryAllocator::Create 0x009F2870, CMemoryAllocator::EnterSynchronisation 0x009F2000,
 // CMemoryAllocator::InternalAllocate 0x009F2A40, CMemoryAllocator::LeaveSynchronisation 0x009F2010, CHandleBasedMemoryPool::InsertFreeArea 0x00A01DA0.
 // Shape: GFAllocateFromGlobalAllocator inlined; the initial free area built by an inline helper (Size = PoolSize - 32, the header fields zeroed, 'N').
-// Layout: engine/CHandleBasedMemoryPool.h puts the critical section at +0x450 behind a 16-byte Handles CArray;
-// retail's CArray is 12 bytes, so the section sits at +0x44c (the local model below, as the landed
-// BeginCritical 0x00A02140). CHeader as landed with InsertFreeArea (0x00A01DA0).
+// Model: the shared engine/CHandleBasedMemoryPool.h (retail layout: Handles 12 bytes, CriticalSection +0x44C).
 // Globals: the global CMemoryAllocator @ 0x013CAA90 and its destroy-when-empty flag @ 0x013CAA94 (as the
 // landed GFFreeFromGlobalAllocator 0x009A4350 / CFileInstaller::InitBuffers 0x009C5310).
 #include "fable_compiler.h"
@@ -20,57 +19,10 @@
 // out of line at 0x009A4350; engine/CMemoryAllocator.h opt-in FABLE_RETAIL_CMEMORYALLOCATOR_DEALLOCATE, the body of the landed 0x009F2B20).
 #define FABLE_RETAIL_CMEMORYALLOCATOR_DEALLOCATE
 #include "engine/CMemoryAllocator.h"
-struct _RTL_CRITICAL_SECTION_Retail { long m_words[6]; };   // 24 bytes
-extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(_RTL_CRITICAL_SECTION_Retail* cs);   // IAT 0x0143FEE4
-extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(_RTL_CRITICAL_SECTION_Retail* cs);       // IAT 0x0143FDE4
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION_Retail* cs);        // IAT 0x0143FE0C
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION_Retail* cs);        // IAT 0x0143FE10
-
-struct CHeader {                                  // CHandleBasedMemoryPool::CHeader, 32 bytes in front of every area
-    long           Handle;                         // +0x00
-    long           _unused04;                      // +0x04
-    long           Size;                           // +0x08
-    short          Padding;                        // +0x0c
-    char           Type;                           // +0x0e ('N' free, 'T' taken)
-    char           Flags;                          // +0x0f
-    CHeader**      PPrevFreeLink;                  // +0x10
-    CHeader*       PNextFree;                      // +0x14
-    CHeader*       PPrevPhysical;                  // +0x18
-    CHeader*       PNextPhysical;                  // +0x1c
-};
-
-class CHandleBasedMemoryPool { public:
-    void*                        __vftable;        // +0x00
-    void*                        Buffer;           // +0x04 (16-byte aligned)
-    void*                        UnalignedBuffer;  // +0x08 (from the global allocator)
-    long                         PoolSize;         // +0x0c
-    long                         AllocatedSize;    // +0x10
-    long                         NumAllocations;   // +0x14
-    long                         LockCount;        // +0x18
-    long                         LargestFreeArea;  // +0x1c
-    unsigned long                MemoryFlags;      // +0x20
-    bool                         MultiThreaded;    // +0x24
-    bool                         ShutdownFlag;     // +0x25
-    unsigned char                _pad26[0x44c - 0x26];
-    _RTL_CRITICAL_SECTION_Retail CriticalSection;  // +0x44c (PDB +0x450)
-    void InsertFreeArea(CHeader* area);            // 0x00A01DA0
-    void Uninitialise();                           // 0x00A02190
-    void EndShutdown();
-    void Initialise(long poolSize, bool multiThreaded, unsigned long memoryFlags);
-    void InitialiseFromPreallocatedBuffer(void* buffer, long size, bool multiThreaded);
-    FABLE_FORCEINLINE void CreateInitialFreeArea()     // the whole pool as one free area
-    {
-        CHeader* area = (CHeader*)Buffer;
-        area->Size = PoolSize - sizeof(CHeader);
-        area->Padding = 0;
-        area->Type = 'N';
-        area->Flags = 0;
-        area->PPrevPhysical = 0;
-        area->PNextPhysical = 0;
-        area->Handle = 0;
-        InsertFreeArea(area);
-    }
-};
+#define FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_DEFRAG
+#define FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_FREELISTS
+#define FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_ENDSHUTDOWN
+#include "engine/CHandleBasedMemoryPool.h"
 
 void CHandleBasedMemoryPool::EndShutdown()
 {
@@ -80,7 +32,16 @@ void CHandleBasedMemoryPool::EndShutdown()
         ShutdownFlag = false;
         UnalignedBuffer = CMemoryAllocator::Allocate(PoolSize + 16, MemoryFlags);
         Buffer = (void*)(((unsigned long)UnalignedBuffer + 15) / 16 * 16);
-        CreateInitialFreeArea();
+        // the whole pool as one free area
+        CHeader* area = (CHeader*)Buffer;
+        area->Size = PoolSize - sizeof(CHeader);
+        area->Padding = 0;
+        area->Status = 'N';
+        area->Locked = 0;
+        area->PrevContiguous = 0;
+        area->NextContiguous = 0;
+        area->Resource = 0;
+        InsertFreeArea(area);
     }
     if (MultiThreaded)
         LeaveCriticalSection(&CriticalSection);

@@ -1,0 +1,32 @@
+addr       parity           behav  name
+0041a7c0   WARN STANDIN_LEAF ??0C2DBoxF@@QAE@ABV0@@Z (catalog NPlayerGui::GFToScreen; names another function)
+0041a7c0   MATCH            PASS   GFToScreen
+00650c1d   RELOCATION_MATCH PASS   DrawAt
+00a01da0   MATCH            PASS   InsertFreeArea
+00a02410   RELOCATION_MATCH PASS   ResizeArea
+
+WINS: 4
+  0041a7c0 MATCH _global::??0C2DBoxF@@QAE@ABV0@@Z
+  00650c1d RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounterList::?DrawAt@CQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z
+  00a01da0 MATCH CHandleBasedMemoryPool::?InsertFreeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z
+  00a02410 RELOCATION_MATCH CHandleBasedMemoryPool::?ResizeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@J@Z
+addr       parity           behav  name
+0064822a   RELOCATION_MATCH PASS   Draw
+008201d0   RELOCATION_MATCH PASS   SetGroundSizeZAt
+00a01e40   RELOCATION_MATCH PASS   CombineAreas
+00a02470   RELOCATION_MATCH PASS   CombineAdjacentAreas
+
+WINS: 4
+  0064822a RELOCATION_MATCH NPlayerGui::CDrawCombatMultiplier::?Draw@CDrawCombatMultiplier@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+  008201d0 RELOCATION_MATCH CMap::?SetGroundSizeZAt@CMap@@IAEXABVC2DCoordI@@M@Z
+  00a01e40 RELOCATION_MATCH CHandleBasedMemoryPool::?CombineAreas@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z
+  00a02470 RELOCATION_MATCH CHandleBasedMemoryPool::?CombineAdjacentAreas@CHandleBasedMemoryPool@@AAEXAAPAVCHeader@1@@Z
+addr       parity           behav  name
+0064ccb3   RELOCATION_MATCH PASS   Draw
+0082c060   RELOCATION_MATCH PASS   DrawPreparePrimitivesForEngine
+00a01ed0   MATCH            PASS   FindFreeArea
+
+WINS: 3
+  0064ccb3 RELOCATION_MATCH NPlayerGui::CDrawStamina::?Draw@CDrawStamina@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+  0082c060 RELOCATION_MATCH CMiniMapDisplay::?DrawPreparePrimitivesForEngine@CMiniMapDisplay@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@E_N@Z
+  00a01ed0 MATCH CHandleBasedMemoryPool::?FindFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@J@Z

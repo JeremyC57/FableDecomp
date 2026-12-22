@@ -1,0 +1,4 @@
+# leaf ?Defragment@CHandleBasedMemoryPool@@QAEXXZ  source_a=yes  
+EQ	EQ	00a02140	b,c	pickany	48	48	n	n	?BeginCritical@CHandleBasedMemoryPool@@QAE_N_N@Z
+EQ	EQ	00a02170	b	pickany	21	21	n	n	?EndCritical@CHandleBasedMemoryPool@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?ClearFreeLists@CHandleBasedMemoryPool@@QAEXXZ

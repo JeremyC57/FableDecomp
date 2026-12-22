@@ -1,0 +1,3 @@
+# leaf ?EndShutdown@CHandleBasedMemoryPool@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?Allocate@CMemoryAllocator@@SIPAXKK@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?CreateInitialFreeArea@CHandleBasedMemoryPool@@QAEXXZ

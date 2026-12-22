@@ -24356,7 +24356,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008200b0	GetThemeSizeZAt	CMap	__thiscall	bool	1	CGameScriptInterface *	1	yes	accepted									
 00820100	GetThemeSizeZAt	CMap	__thiscall	float	2	CMap *,C2DCoordI *	1	yes	accepted									
 00820140	GetThemeMinCameraSizeZAt	CMap	__thiscall	bool	1	CGameScriptInterface *	1	yes	accepted									
-008201d0	Forward_SetSizeZAt_via0x1a7c_008201d0	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\82\ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_008201d0.cpp
+008201d0	SetGroundSizeZAt	CMap	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\82\ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_008201d0.cpp
 008201e0	InitPassabilityFromThemesIfNecessary	CMap	__thiscall	void	2	CMap *,C2DBoxI *	1	yes	accepted									
 008203a0	ApplyScriptedMapBrushUpdate	CMap	__thiscall	void	3	CMap *,float,CScriptedMapBrush *	1	yes	accepted									
 00820790	ScriptedMapBrushAddThings	CMap	__thiscall	void	2	CMap *,CScriptedMapBrush const &	1	yes	accepted									

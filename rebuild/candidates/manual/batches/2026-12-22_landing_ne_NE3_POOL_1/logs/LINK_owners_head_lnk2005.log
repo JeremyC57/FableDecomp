@@ -1,0 +1,1 @@
+00c46e90.obj : error LNK2005: "public: float __thiscall C2DVector::GetLength(void)const " (?GetLength@C2DVector@@QBEMXZ) already defined in 008203a0.obj

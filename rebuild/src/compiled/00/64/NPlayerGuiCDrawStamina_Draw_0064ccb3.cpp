@@ -68,6 +68,9 @@
 #define FABLE_RETAIL_IS_THING_ALIVE
 #define FABLE_RETAIL_IS_THING_ALIVE_NOINLINE
 
+#pragma optimize("y", on)    // Fidelity: scaffolding, not retail: this unit's copy of C2DBoxF(const C2DBoxF&) is frameless, as its home 0x0041A7C0
+#include "engine/C2DBoxF.h"
+#pragma optimize("", on)
 #include "engine/CEnginePrimitive2DSprite.h"
 #include "engine/CEnginePrimitivePrepareInfo.h"
 #include "engine/CIEngine.h"

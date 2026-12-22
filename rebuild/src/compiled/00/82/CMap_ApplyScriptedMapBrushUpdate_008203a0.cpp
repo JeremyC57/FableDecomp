@@ -1,5 +1,5 @@
 // CMap::ApplyScriptedMapBrushUpdate(float amount, CScriptedMapBrush* brush)
-// Leaf: ?ApplyScriptedMapBrushUpdate@CMap@
+// Leaf: ?ApplyScriptedMapBrushUpdate@CMap@@QAEXMPAVCScriptedMapBrush@@@Z
 // Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
 #include "fable_compiler.h"
 extern "C" double __cdecl pow(double x, double y);
@@ -46,6 +46,7 @@ template <class T> struct CRetailVector {
     T* _M_end_of_storage;
     T& operator[](unsigned long n) { return *(_M_start + n); }
 };
+class CMap;
 class CHeightMap { public:
     virtual ~CHeightMap();
     void*                          World;          // +0x04
@@ -56,6 +57,8 @@ class CHeightMap { public:
     long                           SizeX;          // +0x204
     long                           SizeY;          // +0x208
     FABLE_FORCEINLINE CHeightMapCell& GetCellIncludingExtraCells(long x, long y) { return Cells[(SizeY - y) * (SizeX + 1) + x]; }
+private:   // private in both PDBs; CMap is its caller
+    friend class CMap;
     void SetSizeZAt(const C2DCoordI& cell, float size)   // out-of-line copy 0x00825440
     {
         float value;

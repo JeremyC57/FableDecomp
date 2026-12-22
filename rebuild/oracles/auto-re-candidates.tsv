@@ -10817,7 +10817,7 @@ address	name	length	bytes
 007283f0	CTCRandomAppearanceMorph::UpdateMorphSet	5	e9cbfcffff
 00733180	_global::Forward_IsCombatant_via0x24_00733180	8	8b4924e9a8f2f2ff
 00733190	CTCCombat::IsInMelee	8	8b4924e9e8ecf2ff
-008201d0	_global::Forward_SetSizeZAt_via0x1a7c_008201d0	11	8b897c1a0000e965520000
+008201d0	CMap::SetGroundSizeZAt	11	8b897c1a0000e965520000
 008302c0	CThingAICreature::IsStateGroupPresentAndEnabled	11	8b89a8010000e9b5b60500
 008302d0	CThingAICreature::SetStateGroupEnabled	11	8b89a8010000e905b70500
 00838930	CThingGameObject::ConstructFromLevelScript	5	e95bd4e6ff

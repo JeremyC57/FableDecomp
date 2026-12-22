@@ -1,0 +1,14 @@
+0064822a no-home debt copy changed: ??0C2DExtentsF@@QAE@MM@Z
+0064822a no-home debt copy changed: ??0C2DVector@@QAE@ABV0@@Z
+0064822a no-home debt copy changed: ??0C2DVector@@QAE@MM@Z
+0064822a no-home debt copy changed: ??HC2DVector@@QBE?AV0@ABV0@@Z
+0064822a no-home debt copy changed: ??YC2DVector@@QAEABV0@ABV0@@Z
+0064ccb3 no-home debt copy changed: ??0C2DExtentsF@@QAE@MM@Z
+0064ccb3 no-home debt copy changed: ??0C2DVector@@QAE@ABV0@@Z
+0064ccb3 no-home debt copy changed: ??0C2DVector@@QAE@MM@Z
+0064ccb3 no-home debt copy changed: ??HC2DVector@@QBE?AV0@ABV0@@Z
+0064ccb3 no-home debt copy changed: ??YC2DVector@@QAEABV0@ABV0@@Z
+00650c1d no-home debt copy changed: ??0C2DExtentsF@@QAE@MM@Z
+00650c1d no-home debt copy changed: ??0C2DVector@@QAE@ABV0@@Z
+00650c1d no-home debt copy changed: ??0C2DVector@@QAE@MM@Z
+00650c1d no-home debt copy changed: ??HC2DVector@@QBE?AV0@ABV0@@Z

@@ -53,6 +53,23 @@ public:
 #ifdef FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_RESIZEPOOL
     bool ResizePool(unsigned long newPoolSize, float timeBudget);
 #endif
+#ifdef FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_INITIALISE
+    // Nested opt-in (kit NE3_POOL_1, rows 0x00A02570, 0x00A02610, 0x00A02730): Ego_r.pdb / FableWin.pdb ?Initialise@CHandleBasedMemoryPool@@QAEXK_NK@Z,
+    // ?InitialiseFromPreallocatedBuffer@CHandleBasedMemoryPool@@QAEXPAXK_N@Z, ?Uninitialise@CHandleBasedMemoryPool@@QAEXXZ and
+    // ?Defragment@CHandleBasedMemoryPool@@QAEXXZ. Declarations only.
+    void Initialise(unsigned long poolSize, bool multiThreaded, unsigned long memoryFlags);
+    void InitialiseFromPreallocatedBuffer(void* buffer, unsigned long size, bool multiThreaded);
+    void Uninitialise();                                     // 0x00A02190
+    void Defragment();
+#endif
+#ifdef FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_FREE
+    // Nested opt-in (kit NE3_POOL_1, row 0x00A02B30): Ego_r.pdb / FableWin.pdb ?Free@CHandleBasedMemoryPool@@QAEXJ@Z. Declaration only.
+    void Free(long handle);
+#endif
+#ifdef FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_ENDSHUTDOWN
+    // Nested opt-in (kit NE3_POOL_1, row 0x00A02370): Ego_r.pdb / FableWin.pdb ?EndShutdown@CHandleBasedMemoryPool@@QAEXXZ. Declaration only.
+    void EndShutdown();
+#endif
     bool PartialDefragment(long size);                       // 0x00A02DF0 (?PartialDefragment@CHandleBasedMemoryPool@@QAE_NJ@Z)
 protected:
     virtual void MoveResource(void*, long, void*, void*, unsigned long);
@@ -99,6 +116,14 @@ private:
     // ?Unlock@CHandleBasedMemoryPool@@QAEXJ@Z (0x00A02710), ?GetSizeFromHandle@CHandleBasedMemoryPool@@QAEKJ@Z (0x00A026D0) and ?InternalSetResource@CHandleBasedMemoryPool@@IAEXJPAX@Z
     // (0x00A028B0). No layout change.
     void InsertFreeArea(CHeader* area);                      // 0x00A01DA0
+#ifdef FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_RESIZEAREA
+    // Nested opt-in (kit NE3_POOL_1, rows 0x00A02410 ResizeArea, 0x00A028F0 MoveArea, 0x00A030D0 InternalAllocate): Ego_r.pdb / FableWin.pdb
+    // ?ResizeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@J@Z, ?InternalAllocate@CHandleBasedMemoryPool@@AAE_NPAJK@Z and
+    // ?InternalAllocateHandle@CHandleBasedMemoryPool@@AAEJXZ. Declarations only.
+    void ResizeArea(CHeader* area, long newSize);            // 0x00A02410
+    bool InternalAllocate(long* handle, unsigned long size); // 0x00A030D0
+    long InternalAllocateHandle();                           // 0x00A03040
+#endif
     void RemoveFreeArea(CHeader* area)                       // 0x00A01E00
     {
         if (area->RefAvailable && area->Status == 'N') {

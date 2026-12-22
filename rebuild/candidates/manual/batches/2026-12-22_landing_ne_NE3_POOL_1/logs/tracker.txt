@@ -1,0 +1,17 @@
+moves 14 expected 14
+
+MOVE	0041a7c0	split_unknown	->	agree_pdb	1	??0C2DBoxF@@QAE@ABV0@@Z
+MOVE	00643bef	split_fixable	->	agree_pdb	1	?GFToScreen@NPlayerGui@@YI?AVC2DBoxF@@ABV2@@Z
+MOVE	008201d0	split_unknown	->	agree_pdb	1	?SetGroundSizeZAt@CMap@@IAEXABVC2DCoordI@@M@Z
+MOVE	00825440	split_unknown	->	agree_pdb	1	?SetSizeZAt@CHeightMap@@AAEXABVC2DCoordI@@M@Z
+MOVE	0082be60	split_unknown	->	agree_pdb	1	?DrawMap@CMiniMapDisplay@@IAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@E_N@Z
+MOVE	0082c060	split_fixable	->	agree_pdb	1	?DrawPreparePrimitivesForEngine@CMiniMapDisplay@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@E_N@Z
+MOVE	008f60c0	agree_unverified	->	agree_pdb	1	?AlterHeightBy@CHeightMap@@AAEXJJM@Z
+MOVE	00a01da0	split_unknown	->	agree_pdb	1	?InsertFreeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z
+MOVE	00a01e40	split_fixable	->	agree_pdb	1	?CombineAreas@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z
+MOVE	00a01ed0	split_fixable	->	agree_pdb	1	?FindFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@J@Z
+MOVE	00a02410	split_unknown	->	agree_pdb	1	?ResizeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@J@Z
+MOVE	00a02470	split_fixable	->	agree_pdb	1	?CombineAdjacentAreas@CHandleBasedMemoryPool@@AAEXAAPAVCHeader@1@@Z
+MOVE	00a02570	split_unknown	->	split_fixable	2	?Initialise@CHandleBasedMemoryPool@@QAEXK_NK@Z
+MOVE	00a028f0	split_fixable	->	agree_pdb	1	?MoveArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

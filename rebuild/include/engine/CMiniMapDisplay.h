@@ -109,6 +109,13 @@ public:
     void DrawPreparePrimitivesForEngine(const CEnginePrimitivePrepareInfo& info, const C2DBoxF& box, unsigned char alpha, bool front);   // 0x0082C060
     bool IsThingAsPosBeingDrawn(const C3DVector& pos) const;                                       // 0x00829D20
     C2DVector GetDrawPosition(const C3DVector& pos, const C2DBoxF& box) const;                      // 0x0082A020
+#ifdef FABLE_RETAIL_CMINIMAPDISPLAY_DRAWMAP
+    // Nested opt-in (kit NE3_POOL_1, row 0x0082C060, whose whole body is a tail call of it): Ego_r.pdb / FableWin.pdb
+    // ?DrawMap@CMiniMapDisplay@@IAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@E_N@Z (protected). Declaration only.
+protected:
+    void DrawMap(const CEnginePrimitivePrepareInfo& info, const C2DBoxF& box, unsigned char alpha, bool front);                          // 0x0082BE60
+public:
+#endif
 #endif
 #ifdef FABLE_RETAIL_CMINIMAPDISPLAY_SETMARKERGRAPHIC
     // Retail opt-in (row 0x0082A340): Ego_r.pdb / FableWin.pdb ?SetMarkerGraphic@CMiniMapDisplay@@QAEXABVCThing@@J@Z. Declaration only.

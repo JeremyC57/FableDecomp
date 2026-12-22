@@ -1,0 +1,5 @@
+OUTSIDE	0x0041A7C0 new self (pickany) v 0x00646F67 (pickany): ??0C2DBoxF@@QAE@ABV0@@Z [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x00646F67's own copy at HEAD: pre-existing, listed; unreferenced]
+OUTSIDE	0x00643BEF new self (pickany) v 0x00644677 (pickany): ?GFToScreen@NPlayerGui@@YI?AVC2DBoxF@@ABV2@@Z [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x00644677's own copy at HEAD: pre-existing, listed; unreferenced]
+OUTSIDE	0x00643BEF new self (pickany) v 0x00646F67 (pickany): ?GFToScreen@NPlayerGui@@YI?AVC2DBoxF@@ABV2@@Z [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x00646F67's own copy at HEAD: pre-existing, listed; unreferenced]
+OUTSIDE	0x00643BEF new self (pickany) v 0x0064E978 (pickany): ?GFToScreen@NPlayerGui@@YI?AVC2DBoxF@@ABV2@@Z [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x0064E978's own copy at HEAD: pre-existing, listed; unreferenced]
+OUTSIDE	0x00643BEF new self (pickany) v 0x0064FDB4 (pickany): ?GFToScreen@NPlayerGui@@YI?AVC2DBoxF@@ABV2@@Z [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x0064FDB4's own copy at HEAD: pre-existing, listed; unreferenced]

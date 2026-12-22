@@ -76163,7 +76163,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008201d0'
-        Module = '_global'
+        Module = 'CMap'
         Source = '00/82/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_008201d0.cpp'
         TestSource = '00/82/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_008201d0_test.cpp'
         PassPattern = 'PASS_008201d0'
