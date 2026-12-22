@@ -1895,3 +1895,12 @@ The pre-check (`LAND_PRE=1`) skips gate steps 3d to 7b. On 2026-12-22 five kits 
   A record is only for tables whose slots were read and agree; a slot that disagrees is fixed, never recorded.
   This is about tables without RTTI. With RTTI one more record is allowed (GEN_GDEL_2 0x00B3ACD0; account B, 0x006CD890): the slot has the home's name and only the unit's own
   pick-any copy of a base class's `??_G` differs from the home, that copy is IDENTICAL to the one in HEAD's object, it is the only BAD slot line, and a T3 line names it.
+
+## 2026-12-22 coordinator: EH funclet rows in LEAFEQ.tsv are compared with leafeq --eh (written by account B)
+An EH funclet row has no code of its own; its bytes stand in the `.text$x` tied to its parent, which the plain leafeq never read. Since this date step 7d compares such a row with
+`leafeq.py --eh` (`coordinator/kit/leafeq_eh.py`): the parent's section, its COMDAT selection, and every section tied to it. One rule for builder and gate, `funclet_row.py`: the
+parent has its own LEAFEQ.tsv line as a row of the kit, or it stands in the kit's OPTION_S.tsv (thin row or unit) and the kit moves a function into that unit. Any other funclet row
+stays in step 7c; in LEAFEQ.tsv it is a stop. The parent's map lines count for the funclet too; a renamed name that neither gives is a FAIL that names it.
+- `HOME_CHANGE.tsv` (address, from, to, rule) only states a change NODUPLICATES to ANY and is measured; it may hold the five reverb rows of the owner's decision above and nothing else.
+- `LEAFEQ_SITE.tsv` (address, section, offset, head_name, new_name): one relocation of the row's own funclet whose old name stood for two retail functions; the target is decoded from Fable.exe.
+Details: `rebuild/candidates/manual/naming/link_first/agents/B/tools/funclet_eh/README.md`; tests: `naming_batch/test_leafeq_eh.py`.

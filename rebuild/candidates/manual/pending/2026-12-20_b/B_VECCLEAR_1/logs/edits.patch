@@ -1,0 +1,2484 @@
+diff --git a/rebuild/include/engine/CAbilityTrackDef.h b/rebuild/include/engine/CAbilityTrackDef.h
+index fdb0541696..2b76caba04 100644
+--- a/rebuild/include/engine/CAbilityTrackDef.h
++++ b/rebuild/include/engine/CAbilityTrackDef.h
+@@ -27,6 +27,11 @@ public:
+     virtual void Transfer(CPersistContext&);                 // slot 18
+     virtual void Copy(const CDefClassBase*);                 // slot 19
+     virtual unsigned long GetSizeofClass();                  // slot 20
++#endif
++#ifdef FABLE_RETAIL_CABILITYTRACKDEF_COPY_CTOR_DECL
++    // Retail opt-in (B4, row 0x0047857D vector<CAbilityTrackDef>::operator=): the out-of-line copy constructor 0x004786CF and operator= 0x0047889D, landed as ordinary definitions. Declarations only.
++    CAbilityTrackDef(const CAbilityTrackDef&);
++    CAbilityTrackDef& operator=(const CAbilityTrackDef&);
+ #endif
+     EHeroExperienceStatCategory ExperienceStat; std::vector<CAbilityTrackLevelDef> Abilities; long MaxedOutDescription;
+ };
+diff --git a/rebuild/include/engine/CAbilityTrackLevelDef.h b/rebuild/include/engine/CAbilityTrackLevelDef.h
+index dc1f22cbd5..d40c04644f 100644
+--- a/rebuild/include/engine/CAbilityTrackLevelDef.h
++++ b/rebuild/include/engine/CAbilityTrackLevelDef.h
+@@ -16,8 +16,12 @@ public:
+     virtual void Transfer(CPersistContext&);                 // slot 18
+     virtual void Copy(const CDefClassBase*);                 // slot 19
+     virtual unsigned long GetSizeofClass();                  // slot 20
++#endif
++#ifdef FABLE_RETAIL_CABILITYTRACKLEVELDEF_COPY_CTOR_DECL
++    // Retail opt-in (B4, row 0x004788CA vector<CAbilityTrackLevelDef>::operator=): the out-of-line copy constructor 0x004787F6, landed as an ordinary definition. Declaration only.
++    CAbilityTrackLevelDef(const CAbilityTrackLevelDef&);
+ #endif
+     long ExperienceCost; EHeroAbility AbilityUnlocked; long Description;
+ };
+-FABLE_STATIC_ASSERT(sizeof(CAbilityTrackLevelDef)==0x48);
++FABLE_STATIC_ASSERT_AT(22, sizeof(CAbilityTrackLevelDef)==0x48);
+ #endif
+diff --git a/rebuild/include/engine/CAppearanceModifierScalingDef.h b/rebuild/include/engine/CAppearanceModifierScalingDef.h
+index 1b292eb554..26f4bd141c 100644
+--- a/rebuild/include/engine/CAppearanceModifierScalingDef.h
++++ b/rebuild/include/engine/CAppearanceModifierScalingDef.h
+@@ -18,10 +18,14 @@ public:
+     virtual void Transfer(CPersistContext&);                 // slot 18
+     virtual void Copy(const CDefClassBase*);                 // slot 19
+     virtual unsigned long GetSizeofClass();                  // slot 20
++#ifdef FABLE_RETAIL_CAPPEARANCEMODIFIERSCALINGDEF_COPY_CTOR_DECL
++    // Retail opt-in (B4, row 0x0047832D vector<CAppearanceModifierScalingDef>::operator=): the out-of-line copy constructor 0x004784B3, landed as an ordinary definition. Declaration only.
++    CAppearanceModifierScalingDef(const CAppearanceModifierScalingDef&);
++#endif
+     float         Attractiveness;                           // +0x3C
+     float         Scariness;                                // +0x40
+     float         Goodstrength;                             // +0x44
+ };
+-FABLE_STATIC_ASSERT(sizeof(CAppearanceModifierScalingDef) == 0x48);
++FABLE_STATIC_ASSERT_AT(25, sizeof(CAppearanceModifierScalingDef) == 0x48);
+ #endif // FABLE_RETAIL_DEF_CLASS_BASE
+ #endif // FABLE_ENGINE_CAPPEARANCEMODIFIERSCALINGDEF_H
+diff --git a/rebuild/src/compiled/00/42/global_CalcStringLength_0042b636.cpp b/rebuild/src/compiled/00/42/global_CalcStringLength_0042b636.cpp
+index b53c688bba..f11fa42e93 100644
+--- a/rebuild/src/compiled/00/42/global_CalcStringLength_0042b636.cpp
++++ b/rebuild/src/compiled/00/42/global_CalcStringLength_0042b636.cpp
+@@ -1,12 +1,19 @@
++// std::list<NUISystem::CActionParam*>::size() const -- STLport distance(begin(), end()): walk the ring from the sentinel's next node back to the sentinel,
++// counting the nodes
++// Leaf: ?size@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QBEIXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0042B636, 16 bytes, thiscall, plain `ret`; no callees; size TU (unaligned entry).
++// Identity: FableWin.pdb 0x01B11232 ?size@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QBEIXZ; the only retail caller,
++//   NUISystem::CManager::Action 0x0041E6D3, calls it 60 times on CAction::UIActionParams (+0x04)
++//   (Ego_r.pdb layout of NUISystem::CAction; engine/NUISystem_CAction.h) and binds this symbol. The body is STLport's walk, not
++//   Dinkumware's _Mysize read. It was the stand-in List::Count() (manifest label CBasicString<char>::CalcStringLength).
++// Model: the shared stlport/fable_containers.h list (STLport 4.6 stl/_list.h; opt-ins FABLE_RETAIL_STLP_LIST + _SIZE_DISTANCE), as the
++//   landed 0x0042B707 list<NUISystem::CList*>::size; the explicit instantiation emits the member as its own COMDAT.
+ #pragma optimize("s",on)
+-// Circular-list length (manifest name `CalcStringLength`): walk from head->next back
+-// to the sentinel. __fastcall this=ecx, no args.
+-struct Node { Node* next; };
+-struct List { Node* head; int Count() const; };
+-int List::Count() const {
+-    Node* h = this->head;
+-    Node* n = h->next;
+-    int count = 0;
+-    while (n != h) { n = n->next; ++count; }
+-    return count;
+-}
+\ No newline at end of file
++// Pick-any: ?_M_incr@_List_iterator_base@std@@QAEXXZ (home 0x0041C7A0) is emitted here but not referenced; the copy is the one the landed 0x0042B707 emits (PK_DEBT).
++// Pick-any: ??9_List_iterator_base@std@@QBE_NABU01@@Z (home 0x0041C7C0) is emitted here but not referenced; the copy is the one the landed 0x0042B707 emits (PK_DEBT).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_SIZE_DISTANCE
++#include "stlport/fable_map.h"
++namespace NUISystem { class CActionParam; }
++
++template unsigned int std::list<NUISystem::CActionParam*, std::allocator<NUISystem::CActionParam*> >::size() const;
+diff --git a/rebuild/src/compiled/00/42/global_CalcStringLength_0042b677.cpp b/rebuild/src/compiled/00/42/global_CalcStringLength_0042b677.cpp
+index b53c688bba..4321f3b977 100644
+--- a/rebuild/src/compiled/00/42/global_CalcStringLength_0042b677.cpp
++++ b/rebuild/src/compiled/00/42/global_CalcStringLength_0042b677.cpp
+@@ -1,12 +1,18 @@
++// std::list<long>::size() const -- STLport distance(begin(), end()): walk the ring from the sentinel's next node back to the sentinel,
++// counting the nodes
++// Leaf: ?size@?$list@JV?$allocator@J@std@@@std@@QBEIXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0042B677, 16 bytes, thiscall, plain `ret`; no callees; size TU (unaligned entry).
++// Identity: FableWin.pdb 0x01B1156E ?size@?$list@JV?$allocator@J@std@@@std@@QBEIXZ; the only retail caller,
++//   NUISystem::CManager::Action 0x0041E6D3, calls it 15 times on CAction::ThingActionParams (+0x08)
++//   (Ego_r.pdb layout of NUISystem::CAction; engine/NUISystem_CAction.h) and binds this symbol. The body is STLport's walk, not
++//   Dinkumware's _Mysize read. It was the stand-in List::Count() (manifest label CBasicString<char>::CalcStringLength).
++// Model: the shared stlport/fable_containers.h list (STLport 4.6 stl/_list.h; opt-ins FABLE_RETAIL_STLP_LIST + _SIZE_DISTANCE), as the
++//   landed 0x0042B707 list<NUISystem::CList*>::size; the explicit instantiation emits the member as its own COMDAT.
+ #pragma optimize("s",on)
+-// Circular-list length (manifest name `CalcStringLength`): walk from head->next back
+-// to the sentinel. __fastcall this=ecx, no args.
+-struct Node { Node* next; };
+-struct List { Node* head; int Count() const; };
+-int List::Count() const {
+-    Node* h = this->head;
+-    Node* n = h->next;
+-    int count = 0;
+-    while (n != h) { n = n->next; ++count; }
+-    return count;
+-}
+\ No newline at end of file
++// Pick-any: ?_M_incr@_List_iterator_base@std@@QAEXXZ (home 0x0041C7A0) is emitted here but not referenced; the copy is the one the landed 0x0042B707 emits (PK_DEBT).
++// Pick-any: ??9_List_iterator_base@std@@QBE_NABU01@@Z (home 0x0041C7C0) is emitted here but not referenced; the copy is the one the landed 0x0042B707 emits (PK_DEBT).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_SIZE_DISTANCE
++#include "stlport/fable_map.h"
++
++template unsigned int std::list<long, std::allocator<long> >::size() const;
+diff --git a/rebuild/src/compiled/00/46/global_OnReadFinished_00460d67.cpp b/rebuild/src/compiled/00/46/global_OnReadFinished_00460d67.cpp
+index 3dcecc8462..c0540468d9 100644
+--- a/rebuild/src/compiled/00/46/global_OnReadFinished_00460d67.cpp
++++ b/rebuild/src/compiled/00/46/global_OnReadFinished_00460d67.cpp
+@@ -1,18 +1,12 @@
+-#include "rebuild_abi.h"
+-// Leaf: OnReadFinished
+-
+-struct CActiveFile
+-{
+-    void* m_ptr; /* +0x00 */
+-};
+-
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+-
+-void __fastcall CActiveFile_OnReadFinished(CActiveFile* thisptr)
+-{
+-    void* p = thisptr->m_ptr;
+-    if (p != 0)
+-    {
+-        free(p);
+-    }
+-}
+\ No newline at end of file
++// std::vector<CAtmosBankEntry>::_M_clear() -- STLport 4.6 _vector.h: the element needs no destructor, so only the block is freed
++// Leaf: ?_M_clear@?$vector@VCAtmosBankEntry@@V?$allocator@VCAtmosBankEntry@@@std@@@std@@IAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00460D67, 14 bytes, thiscall; size TU
++// Identity: its only caller is the landed vector<CAtmosBankEntry>::operator= 0x00460C41 (CSoundDef::AtmosBankEntries, Ego_r.pdb).
++// Callees: free 0x00BFEA14.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#include "fable_string.h"
++#include "engine/CSoundDef.h"
++#pragma optimize("s", on)
++template void std::vector<CAtmosBankEntry>::_M_clear();
+diff --git a/rebuild/src/compiled/00/46/global_OnReadFinished_0046131b.cpp b/rebuild/src/compiled/00/46/global_OnReadFinished_0046131b.cpp
+index b6571c2557..323288abe9 100644
+--- a/rebuild/src/compiled/00/46/global_OnReadFinished_0046131b.cpp
++++ b/rebuild/src/compiled/00/46/global_OnReadFinished_0046131b.cpp
+@@ -1,21 +1,11 @@
+-#include "rebuild_abi.h"
+-// Leaf: OnReadFinished
+-
+-// 0x0046131b  CActiveFile::OnReadFinished (14 bytes)
+-// this+0x00 holds a pointer; if non-null, pass it to a cdecl free function.
+-
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+-
+-struct CActiveFile
+-{
+-    void* field_0;
+-};
+-
+-void __fastcall CActiveFile_OnReadFinished(CActiveFile* thisptr)
+-{
+-    void* p = thisptr->field_0;
+-    if (p != 0)
+-    {
+-        free(p);
+-    }
+-}
+\ No newline at end of file
++// std::vector<CObjectFamilyEntry>::_M_clear() -- STLport 4.6 _vector.h: the element needs no destructor, so only the block is freed
++// Leaf: ?_M_clear@?$vector@VCObjectFamilyEntry@@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@IAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0046131B, 14 bytes, thiscall; size TU
++// Identity: its only caller is the landed vector<CObjectFamilyEntry>::operator= 0x004611F5 (CObjectFamilyDef::Objects, Ego_r.pdb).
++// Callees: free 0x00BFEA14.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_REWARD_PICKUP_PASS27
++#include "stlport/fable_containers.h"
++#include "engine/CObjectFamilyDef.h"
++#pragma optimize("s", on)
++template void std::vector<CObjectFamilyEntry>::_M_clear();
+diff --git a/rebuild/src/compiled/00/46/global_OnReadFinished_0046f68c.cpp b/rebuild/src/compiled/00/46/global_OnReadFinished_0046f68c.cpp
+index ada4a608a4..cba829db0f 100644
+--- a/rebuild/src/compiled/00/46/global_OnReadFinished_0046f68c.cpp
++++ b/rebuild/src/compiled/00/46/global_OnReadFinished_0046f68c.cpp
+@@ -1,43 +1,12 @@
+-#pragma optimize("s",on)
+-// Leaf: OnReadFinished
+-#include "rebuild_abi.h"
+-
+-// CActiveFile::OnReadFinished @ 0x0046f68c
+-//
+-// thisptr (esi):
+-//   +0x00  Reader*  m_reader   (object with a __fastcall member taking edx + &byte)
+-//   +0x04  fable_i32 m_status   (passed in edx to the member call -> __fastcall 2nd reg)
+-//
+-// Sequence:
+-//   edx = this->m_status;
+-//   ecx = this->m_reader;
+-//   Reader_Notify(ecx, edx, &localByte);      // __fastcall(obj, status, char*)
+-//   r = this->m_reader;
+-//   if (r) ReleaseReader(r);
+-
+-struct CActiveFileReader;
+-
+-struct CActiveFile
+-{
+-    CActiveFileReader* m_reader; // +0x00
+-    fable_i32          m_status; // +0x04
+-};
+-
+-// __fastcall member on the reader, modeled as free __fastcall so edx carries m_status.
+-extern void FABLE_FASTCALL CActiveFileReader_Notify(CActiveFileReader* thisptr,
+-                                                    fable_i32 status,
+-                                                    fable_u8* outByte);
+-
+-// free release helper (single stack arg, __cdecl)
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+-
+-void FABLE_FASTCALL CActiveFile_OnReadFinished(CActiveFile* thisptr)
+-{
+-    fable_u8 localByte;
+-
+-    CActiveFileReader_Notify(thisptr->m_reader, thisptr->m_status, &localByte);
+-
+-    CActiveFileReader* r = thisptr->m_reader;
+-    if (r)
+-        free(r);
+-}
+\ No newline at end of file
++// std::vector<CLensFlareElementDef>::_M_clear() -- STLport 4.6 _vector.h: destroy the elements, then free the block
++// Leaf: ?_M_clear@?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@IAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0046F68C, 35 bytes, thiscall; size TU
++// Identity: called by the landed operator= 0x0046F565 and _M_insert_overflow 0x00476CBB of this vector (CSkyDef). Form of the landed 0x0046EE0A.
++// Callees: __destroy_aux<CLensFlareElementDef*> 0x00450A74, free 0x00BFEA14.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#include "stlport/fable_containers.h"
++#include "engine/CLensFlareElementDef.h"
++#pragma optimize("s", on)
++template void std::vector<CLensFlareElementDef>::_M_clear();
+diff --git a/rebuild/src/compiled/00/47/CAbilityTrackDef_CAbilityTrackDef_004786cf.cpp b/rebuild/src/compiled/00/47/CAbilityTrackDef_CAbilityTrackDef_004786cf.cpp
+index 2039caef09..be10205c97 100644
+--- a/rebuild/src/compiled/00/47/CAbilityTrackDef_CAbilityTrackDef_004786cf.cpp
++++ b/rebuild/src/compiled/00/47/CAbilityTrackDef_CAbilityTrackDef_004786cf.cpp
+@@ -5,34 +5,24 @@
+ // Callees: CParentDefClassBase::CParentDefClassBase(const&) @ 0x0046EE98,
+ //          vector<CAbilityTrackLevelDef>::vector(const vector&) @ 0x0047876B (12-byte retail vector at +0x40).
+ // Vtable 0x0123649C = CAbilityTrackDef (rtti-vtables.tsv). Members copied in declaration order:
+-// the dword before the vector, the vector by its copy constructor (this = &m_levels, the source
++// the dword before the vector, the vector by its copy constructor (this = &Abilities, the source
+ // member's address pushed), then the dword after it. Retail CParentDefClassBase is 0x3c bytes
+-// (local model, see 0046f1b4).
++// (engine/CParentDefClassBase.h).
+ // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+ //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+ //   operator= 0x00431ED0).
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
++#define FABLE_RETAIL_CABILITYTRACKDEF_MEMBERS          // the out-of-line destructor 0x00478722 and slots 18 to 20
++#define FABLE_RETAIL_CABILITYTRACKDEF_COPY_CTOR_DECL
++#include "engine/CAbilityTrackDef.h"
+ 
+-struct CAbilityTrackLevelDefVector {                             // retail std::vector (12 bytes)
+-    void* m_first;
+-    void* m_last;
+-    void* m_end;
+-    CAbilityTrackLevelDefVector(const CAbilityTrackLevelDefVector& other);   // 0x0047876B
+-};
+-
+-class CAbilityTrackDef : public CParentDefClassBase { public:                  // vtable 0x0123649C
+-    long m_abilityType;                                          // +0x3c
+-    CAbilityTrackLevelDefVector m_levels;                        // +0x40
+-    long m_maxLevel;                                             // +0x4c
+-    virtual void v00();
+-    CAbilityTrackDef(const CAbilityTrackDef& other);
+-};
++namespace std { template<> vector<CAbilityTrackLevelDef>::vector(const vector<CAbilityTrackLevelDef>&); }   // 0x0047876B, out of line
+ 
+ CAbilityTrackDef::CAbilityTrackDef(const CAbilityTrackDef& other)
+     : CParentDefClassBase(other)
+-    , m_abilityType(other.m_abilityType)
+-    , m_levels(other.m_levels)
+-    , m_maxLevel(other.m_maxLevel)
++    , ExperienceStat(other.ExperienceStat)
++    , Abilities(other.Abilities)
++    , MaxedOutDescription(other.MaxedOutDescription)
+ {
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/47/CAbilityTrackDef_operator_0047889d.cpp b/rebuild/src/compiled/00/47/CAbilityTrackDef_operator_0047889d.cpp
+index 26662105f7..021807d5df 100644
+--- a/rebuild/src/compiled/00/47/CAbilityTrackDef_operator_0047889d.cpp
++++ b/rebuild/src/compiled/00/47/CAbilityTrackDef_operator_0047889d.cpp
+@@ -1,5 +1,6 @@
+ #pragma optimize("s", on)
+ // CAbilityTrackDef::operator=(const CAbilityTrackDef&) -- assignment: base CParentDefClassBase::operator=, a dword at +0x3c, the vector<CAbilityTrackLevelDef> at +0x40 by its operator=, a dword at +0x4c; returns *this
++// Leaf: ??4CAbilityTrackDef@@QAEAAV0@ABV0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0047889D, length 45 bytes.
+ // Pragma: #pragma optimize("s", on) -- the def module is size-optimised (one register for every copy pair).
+ // Callees: CParentDefClassBase::operator= @ 0x00431ED0, vector<CAbilityTrackLevelDef>::operator= @ 0x004788CA.
+@@ -10,18 +11,15 @@
+ //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+ //   operator= 0x00431ED0).
+ #define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
++#include "stlport/fable_containers.h"
+ #include "engine/CParentDefClassBase.h"
+ 
+-struct CAbilityTrackLevelDefVector {                             // retail std::vector (12 bytes)
+-    void* m_first;
+-    void* m_last;
+-    void* m_end;
+-    CAbilityTrackLevelDefVector& operator=(const CAbilityTrackLevelDefVector& other);   // 0x004788CA
+-};
++class CAbilityTrackLevelDef;
+ 
+ class CAbilityTrackDef : public CParentDefClassBase { public:                  // vtable 0x0123649C
+     long m_abilityType;                                          // +0x3c
+-    CAbilityTrackLevelDefVector m_levels;                        // +0x40
++    std::vector<CAbilityTrackLevelDef> m_levels;                 // +0x40, operator= 0x004788CA
+     long m_maxLevel;                                             // +0x4c
+     virtual void v00();
+     CAbilityTrackDef& operator=(const CAbilityTrackDef& other);
+@@ -34,4 +32,4 @@ CAbilityTrackDef& CAbilityTrackDef::operator=(const CAbilityTrackDef& other)
+     m_levels = other.m_levels;
+     m_maxLevel = other.m_maxLevel;
+     return *this;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/47/CActiveFile_OnReadFinished_00478469.cpp b/rebuild/src/compiled/00/47/CActiveFile_OnReadFinished_00478469.cpp
+index 2a3bb17616..d20560057b 100644
+--- a/rebuild/src/compiled/00/47/CActiveFile_OnReadFinished_00478469.cpp
++++ b/rebuild/src/compiled/00/47/CActiveFile_OnReadFinished_00478469.cpp
+@@ -1,16 +1,12 @@
++// std::vector<CAppearanceModifierScalingDef>::_M_clear() -- STLport 4.6 _vector.h: destroy the elements, then free the block
++// Leaf: ?_M_clear@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@IAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00478469, 35 bytes, thiscall; size TU
++// Identity: called by operator= 0x0047832D and _M_insert_overflow 0x0047A1E9 of this vector; its byte twin 0x004533E3 is ~vector.
++// Callees: __destroy_aux<CAppearanceModifierScalingDef*> 0x00450AB2, free 0x00BFEA14.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#include "stlport/fable_containers.h"
++#include "engine/CAppearanceModifierScalingDef.h"
+ #pragma optimize("s", on)
+-// Leaf: OnReadFinished
+-struct AutoTinyActiveFile
+-{
+-    void* resource;
+-    void* reader;
+-};
+-extern void __fastcall AutoTinyFinishRead_00450ab2(void* resource, void* reader, char* status);
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-void __fastcall OnReadFinished(AutoTinyActiveFile* self)
+-{
+-    char status;
+-    AutoTinyFinishRead_00450ab2(self->resource, self->reader, &status);
+-    if (self->resource != 0)
+-        free(self->resource);
+-}
+\ No newline at end of file
++template void std::vector<CAppearanceModifierScalingDef>::_M_clear();
+diff --git a/rebuild/src/compiled/00/47/CActiveFile_OnReadFinished_004786ac.cpp b/rebuild/src/compiled/00/47/CActiveFile_OnReadFinished_004786ac.cpp
+index 6a2613771b..66c0cac681 100644
+--- a/rebuild/src/compiled/00/47/CActiveFile_OnReadFinished_004786ac.cpp
++++ b/rebuild/src/compiled/00/47/CActiveFile_OnReadFinished_004786ac.cpp
+@@ -1,16 +1,12 @@
++// std::vector<CAbilityTrackDef>::_M_clear() -- STLport 4.6 _vector.h: destroy the elements, then free the block
++// Leaf: ?_M_clear@?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@IAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004786AC, 35 bytes, thiscall; size TU
++// Identity: called by operator= 0x0047857D and _M_insert_overflow 0x0047A5FF of this vector; its byte twin 0x00453406 is ~vector.
++// Callees: __destroy_aux<CAbilityTrackDef*> 0x00450ACE, free 0x00BFEA14.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#include "stlport/fable_containers.h"
++#include "engine/CAbilityTrackDef.h"
+ #pragma optimize("s", on)
+-// Leaf: OnReadFinished
+-struct AutoTinyActiveFile
+-{
+-    void* resource;
+-    void* reader;
+-};
+-extern void __fastcall AutoTinyFinishRead_00450ace(void* resource, void* reader, char* status);
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-void __fastcall OnReadFinished(AutoTinyActiveFile* self)
+-{
+-    char status;
+-    AutoTinyFinishRead_00450ace(self->resource, self->reader, &status);
+-    if (self->resource != 0)
+-        free(self->resource);
+-}
+\ No newline at end of file
++template void std::vector<CAbilityTrackDef>::_M_clear();
+diff --git a/rebuild/src/compiled/00/47/CActiveFile_OnReadFinished_00478a02.cpp b/rebuild/src/compiled/00/47/CActiveFile_OnReadFinished_00478a02.cpp
+index eb9ae803f9..980894c7f5 100644
+--- a/rebuild/src/compiled/00/47/CActiveFile_OnReadFinished_00478a02.cpp
++++ b/rebuild/src/compiled/00/47/CActiveFile_OnReadFinished_00478a02.cpp
+@@ -1,24 +1,13 @@
+-#pragma optimize("s",on)
+-// Leaf: OnReadFinished
+-// CActiveFile::OnReadFinished @ 0x00478a02
+-// __fastcall void OnReadFinished(CActiveFile* this)  (ecx = this)
+-
+-struct CActiveFile
+-{
+-    void* field0; // +0x00
+-    void* DstFileHandle; // +0x04
+-};
+-
+-// __fastcall helper at 0x478751: ecx = obj, edx = arg
+-void __fastcall ActiveFile_Dispatch(void* obj, void* arg);
+-
+-// cdecl free/delete at 0xbfea14
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-// this-in-ecx modeled as __fastcall(self, edx-unused)
+-void __fastcall OnReadFinished(CActiveFile* self)
+-{
+-    ActiveFile_Dispatch(self->field0, self->DstFileHandle);
+-    if (self->field0)
+-        free(self->field0);
+-}
+\ No newline at end of file
++// std::vector<CAbilityTrackLevelDef>::_M_clear() -- STLport 4.6 _vector.h: destroy the elements, then free the block
++// Leaf: ?_M_clear@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@IAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00478A02, 28 bytes, thiscall; size TU
++// Identity: called by operator= 0x004788CA and _M_insert_overflow 0x00478DD6 of this vector (CAbilityTrackDef::Abilities, Ego_r.pdb).
++//   Retail calls the two-argument range _Destroy out of line here (no tag is pushed), as the vector's erase 0x00478C2D does.
++// Callees: std::_Destroy<CAbilityTrackLevelDef*> 0x00478751 (__fastcall), free 0x00BFEA14.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_DESTROY_RANGE_FASTCALL_DECL
++#include "rebuild_abi.h"
++#include "engine/CAbilityTrackLevelDef.h"
++#include "stlport/fable_containers.h"
++#pragma optimize("s", on)
++template void std::vector<CAbilityTrackLevelDef>::_M_clear();
+diff --git a/rebuild/src/compiled/00/47/VectorCAbilityTrackDef_Assign_0047857d.cpp b/rebuild/src/compiled/00/47/VectorCAbilityTrackDef_Assign_0047857d.cpp
+index 0c3140d4d9..b9907d3091 100644
+--- a/rebuild/src/compiled/00/47/VectorCAbilityTrackDef_Assign_0047857d.cpp
++++ b/rebuild/src/compiled/00/47/VectorCAbilityTrackDef_Assign_0047857d.cpp
+@@ -1,51 +1,28 @@
+-// 0047857d Vector<CAbilityTrackDef>::Assign
+-// Flags: /O1 /Oy-
+-// Leaf: Assign
+-// Layout: retail 0047857d reads vector pointers at +0,+4,+8; signed pointer differences divide by 80. Element identity follows the constructor vtable and PDB; donor layout differs.
+-#include "fable_compiler.h"
+-#include <stddef.h>
+-#include <new>
+-// Layout: quarantined donor definition differs from retail; retail element size 80 from idiv and constructor increments.
+-class CAbilityTrackDef {
+-public:
+- virtual ~CAbilityTrackDef();unsigned rest[19];
+- CAbilityTrackDef() {}
+- CAbilityTrackDef(const CAbilityTrackDef&);
+- CAbilityTrackDef& operator=(const CAbilityTrackDef&);
+-};
+-struct EmptyTag {};
+-#pragma auto_inline(off)
+-void __fastcall DestroyRange(CAbilityTrackDef* first,CAbilityTrackDef* last,const EmptyTag&){for(;first!=last;++first)first->~CAbilityTrackDef();}
+-#pragma auto_inline(on)
+-
+-template<class T> class Vector {
+-public:
+- T *begin_, *end_, *limit_;
+- T* AllocateCopy(unsigned n,const T* first,const T* last);
+- void Dispose();
+- static FABLE_FORCEINLINE T* Copy(const T* first,const T* last,T* result) {
+-  for(ptrdiff_t n=last-first;n>0;--n,++first,++result) *result=*first;
+-  return result;
+- }
+- static FABLE_FORCEINLINE T* Construct(const T* first,const T* last,T* result) {
+-  T* current=result;
+-  for(;first!=last;++first,++current) if(current) new(current) T(*first);
+-  return current;
+- }
+- Vector& Assign(const Vector& other) {
+-  if(&other!=this) {
+-   const unsigned n=other.end_-other.begin_;
+-   if(n>unsigned(limit_-begin_)) {
+-    T* fresh=AllocateCopy(n,other.begin_,other.end_); Dispose(); begin_=fresh;limit_=begin_+n;
+-   } else if(unsigned(end_-begin_)>=n) {
+-    T* last=Copy(other.begin_,other.end_,begin_); DestroyRange(last,end_,EmptyTag());
+-   } else {
+-    Copy(other.begin_,other.begin_+(end_-begin_),begin_);
+-    Construct(other.begin_+(end_-begin_),other.end_,end_);
+-   }
+-   end_=begin_+n;
+-  }
+-  return *this;
+- }
+-};
+-template Vector<CAbilityTrackDef>& Vector<CAbilityTrackDef>::Assign(const Vector<CAbilityTrackDef>&);
+\ No newline at end of file
++// std::vector<CAbilityTrackDef>::operator=(const vector&) -- STLport 4.6 _vector.c
++// Leaf: ??4?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@QAEAAV01@ABV01@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0047857D; size TU, thiscall, returns *this. The pointer differences divide by 80, the element size.
++// Callees: the range destroy 0x00450ACE, _M_clear 0x004786AC, _M_allocate_and_copy (declared only), the element's operator= and copy constructor.
++// Identity: the owner's constructor vtable and the PDB member type give the element. STLport spelling, in no PDB name set.
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type; it was a made-up Vector<T>::Assign.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CABILITYTRACKDEF_COPY_CTOR_DECL
++#define FABLE_RETAIL_CABILITYTRACKLEVELDEF_COPY_CTOR_DECL
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
++#define FABLE_RETAIL_STLP_VECTOR_CLEAR_DECL
++#define FABLE_RETAIL_STLP_FALSE_TAG_POD
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
++#define FABLE_RETAIL_STLP_COPY_SIZE_FORCEINLINE
++#define FABLE_RETAIL_CABILITYTRACKDEF_MEMBERS
++#define FABLE_RETAIL_CABILITYTRACKLEVELDEF_VIRTUALS
++#define FABLE_RETAIL_CABILITYTRACKDEF_LEVEL_VECTOR_DECLS
++#include "fable_string.h"
++#include "engine/CAbilityTrackDef.h"
++#include "stlport/fable_containers.h"
++template std::vector<CAbilityTrackDef>& std::vector<CAbilityTrackDef>::operator=(const std::vector<CAbilityTrackDef>&);
+diff --git a/rebuild/src/compiled/00/47/VectorCAbilityTrackLevelDef_Assign_004788ca.cpp b/rebuild/src/compiled/00/47/VectorCAbilityTrackLevelDef_Assign_004788ca.cpp
+index 88cfc00a41..c71153b4aa 100644
+--- a/rebuild/src/compiled/00/47/VectorCAbilityTrackLevelDef_Assign_004788ca.cpp
++++ b/rebuild/src/compiled/00/47/VectorCAbilityTrackLevelDef_Assign_004788ca.cpp
+@@ -1,51 +1,24 @@
+-// 004788ca Vector<CAbilityTrackLevelDef>::Assign
+-// Flags: /O1 /Oy-
+-// Leaf: Assign
+-// Layout: retail 004788ca reads vector pointers at +0,+4,+8; signed pointer differences divide by 72. Element identity follows the constructor vtable and PDB; donor layout differs.
+-#include "fable_compiler.h"
+-#include <stddef.h>
+-#include <new>
+-// Layout: quarantined donor definition differs from retail; retail element size 72 from idiv and constructor increments.
+-class CAbilityTrackLevelDef {
+-public:
+- virtual ~CAbilityTrackLevelDef();unsigned rest[17];
+- CAbilityTrackLevelDef() {}
+- CAbilityTrackLevelDef(const CAbilityTrackLevelDef&);
+- CAbilityTrackLevelDef& operator=(const CAbilityTrackLevelDef&);
+-};
+-struct EmptyTag {};
+-#pragma auto_inline(off)
+-void __fastcall DestroyRange(CAbilityTrackLevelDef* first,CAbilityTrackLevelDef* last){for(;first!=last;++first)first->~CAbilityTrackLevelDef();}
+-#pragma auto_inline(on)
+-
+-template<class T> class Vector {
+-public:
+- T *begin_, *end_, *limit_;
+- T* AllocateCopy(unsigned n,const T* first,const T* last);
+- void Dispose();
+- static FABLE_FORCEINLINE T* Copy(const T* first,const T* last,T* result) {
+-  for(ptrdiff_t n=last-first;n>0;--n,++first,++result) *result=*first;
+-  return result;
+- }
+- static FABLE_FORCEINLINE T* Construct(const T* first,const T* last,T* result) {
+-  T* current=result;
+-  for(;first!=last;++first,++current) if(current) new(current) T(*first);
+-  return current;
+- }
+- Vector& Assign(const Vector& other) {
+-  if(&other!=this) {
+-   const unsigned n=other.end_-other.begin_;
+-   if(n>unsigned(limit_-begin_)) {
+-    T* fresh=AllocateCopy(n,other.begin_,other.end_); Dispose(); begin_=fresh;limit_=begin_+n;
+-   } else if(unsigned(end_-begin_)>=n) {
+-    T* last=Copy(other.begin_,other.end_,begin_); DestroyRange(last,end_);
+-   } else {
+-    Copy(other.begin_,other.begin_+(end_-begin_),begin_);
+-    Construct(other.begin_+(end_-begin_),other.end_,end_);
+-   }
+-   end_=begin_+n;
+-  }
+-  return *this;
+- }
+-};
+-template Vector<CAbilityTrackLevelDef>& Vector<CAbilityTrackLevelDef>::Assign(const Vector<CAbilityTrackLevelDef>&);
+\ No newline at end of file
++// std::vector<CAbilityTrackLevelDef>::operator=(const vector&) -- STLport 4.6 _vector.c
++// Leaf: ??4?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEAAV01@ABV01@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004788CA; size TU, thiscall, returns *this. The pointer differences divide by 72, the element size.
++// Callees: the range destroy 0x00478751, _M_clear 0x00478A02, _M_allocate_and_copy (declared only), the element's operator= and copy constructor.
++// Identity: the owner's constructor vtable and the PDB member type give the element. STLport spelling, in no PDB name set.
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type; it was a made-up Vector<T>::Assign.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CABILITYTRACKLEVELDEF_COPY_CTOR_DECL
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
++#define FABLE_RETAIL_STLP_VECTOR_CLEAR_DECL
++#define FABLE_RETAIL_STLP_FALSE_TAG_POD
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
++#define FABLE_RETAIL_STLP_COPY_SIZE_FORCEINLINE
++#define FABLE_RETAIL_STLP_DESTROY_RANGE_FASTCALL_DECL
++#define FABLE_RETAIL_CABILITYTRACKLEVELDEF_VIRTUALS
++#include "fable_string.h"
++#include "engine/CAbilityTrackLevelDef.h"
++#include "stlport/fable_containers.h"
++template std::vector<CAbilityTrackLevelDef>& std::vector<CAbilityTrackLevelDef>::operator=(const std::vector<CAbilityTrackLevelDef>&);
+diff --git a/rebuild/src/compiled/00/47/VectorCAppearanceModifierScalingDef_Assign_0047832d.cpp b/rebuild/src/compiled/00/47/VectorCAppearanceModifierScalingDef_Assign_0047832d.cpp
+index 2f4045bced..ee8f65c95b 100644
+--- a/rebuild/src/compiled/00/47/VectorCAppearanceModifierScalingDef_Assign_0047832d.cpp
++++ b/rebuild/src/compiled/00/47/VectorCAppearanceModifierScalingDef_Assign_0047832d.cpp
+@@ -1,51 +1,24 @@
+-// 0047832d Vector<CAppearanceModifierScalingDef>::Assign
+-// Flags: /O1 /Oy-
+-// Leaf: Assign
+-// Layout: retail 0047832d reads vector pointers at +0,+4,+8; signed pointer differences divide by 72. Element identity follows the constructor vtable and PDB; donor layout differs.
+-#include "fable_compiler.h"
+-#include <stddef.h>
+-#include <new>
+-// Layout: quarantined donor definition differs from retail; retail element size 72 from idiv and constructor increments.
+-class CAppearanceModifierScalingDef {
+-public:
+- virtual ~CAppearanceModifierScalingDef();unsigned rest[17];
+- CAppearanceModifierScalingDef() {}
+- CAppearanceModifierScalingDef(const CAppearanceModifierScalingDef&);
+- CAppearanceModifierScalingDef& operator=(const CAppearanceModifierScalingDef&);
+-};
+-struct EmptyTag {};
+-#pragma auto_inline(off)
+-void __fastcall DestroyRange(CAppearanceModifierScalingDef* first,CAppearanceModifierScalingDef* last,const EmptyTag&){for(;first!=last;++first)first->~CAppearanceModifierScalingDef();}
+-#pragma auto_inline(on)
+-
+-template<class T> class Vector {
+-public:
+- T *begin_, *end_, *limit_;
+- T* AllocateCopy(unsigned n,const T* first,const T* last);
+- void Dispose();
+- static FABLE_FORCEINLINE T* Copy(const T* first,const T* last,T* result) {
+-  for(ptrdiff_t n=last-first;n>0;--n,++first,++result) *result=*first;
+-  return result;
+- }
+- static FABLE_FORCEINLINE T* Construct(const T* first,const T* last,T* result) {
+-  T* current=result;
+-  for(;first!=last;++first,++current) if(current) new(current) T(*first);
+-  return current;
+- }
+- Vector& Assign(const Vector& other) {
+-  if(&other!=this) {
+-   const unsigned n=other.end_-other.begin_;
+-   if(n>unsigned(limit_-begin_)) {
+-    T* fresh=AllocateCopy(n,other.begin_,other.end_); Dispose(); begin_=fresh;limit_=begin_+n;
+-   } else if(unsigned(end_-begin_)>=n) {
+-    T* last=Copy(other.begin_,other.end_,begin_); DestroyRange(last,end_,EmptyTag());
+-   } else {
+-    Copy(other.begin_,other.begin_+(end_-begin_),begin_);
+-    Construct(other.begin_+(end_-begin_),other.end_,end_);
+-   }
+-   end_=begin_+n;
+-  }
+-  return *this;
+- }
+-};
+-template Vector<CAppearanceModifierScalingDef>& Vector<CAppearanceModifierScalingDef>::Assign(const Vector<CAppearanceModifierScalingDef>&);
+\ No newline at end of file
++// std::vector<CAppearanceModifierScalingDef>::operator=(const vector&) -- STLport 4.6 _vector.c
++// Leaf: ??4?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QAEAAV01@ABV01@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0047832D; size TU, thiscall, returns *this. The pointer differences divide by 72, the element size.
++// Callees: the range destroy 0x00450AB2, _M_clear 0x00478469, _M_allocate_and_copy (declared only), the element's operator= and copy constructor.
++// Identity: the owner's constructor vtable and the PDB member type give the element. STLport spelling, in no PDB name set.
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type; it was a made-up Vector<T>::Assign.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CAPPEARANCEMODIFIERSCALINGDEF_COPY_CTOR_DECL
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
++#define FABLE_RETAIL_STLP_VECTOR_CLEAR_DECL
++#define FABLE_RETAIL_STLP_FALSE_TAG_POD
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
++#define FABLE_RETAIL_STLP_COPY_SIZE_FORCEINLINE
++#include "fable_string.h"
++#include "engine/CAppearanceModifierScalingDef.h"
++#include "stlport/fable_containers.h"
++template std::vector<CAppearanceModifierScalingDef>& std::vector<CAppearanceModifierScalingDef>::operator=(const std::vector<CAppearanceModifierScalingDef>&);
+diff --git a/rebuild/src/compiled/00/47/stdvectorCAbilityTrackLevelDef_Minsertoverflow_00478dd6.cpp b/rebuild/src/compiled/00/47/stdvectorCAbilityTrackLevelDef_Minsertoverflow_00478dd6.cpp
+index 2830bc1508..fa4ad48408 100644
+--- a/rebuild/src/compiled/00/47/stdvectorCAbilityTrackLevelDef_Minsertoverflow_00478dd6.cpp
++++ b/rebuild/src/compiled/00/47/stdvectorCAbilityTrackLevelDef_Minsertoverflow_00478dd6.cpp
+@@ -76,7 +76,6 @@ public:
+     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+ 
+     unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
+-    void _M_clear();                                                            // 0x00478A02
+     FABLE_FORCEINLINE void _M_set(pointer __s, pointer __f, pointer __e)
+     {
+         _M_start = __s;
+@@ -84,6 +83,7 @@ public:
+         _M_end_of_storage._M_data = __e;
+     }
+ protected:
++    void _M_clear();                                                            // 0x00478A02
+     void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
+                             unsigned int __fill_len, bool __atend = false);
+ public:
+diff --git a/rebuild/src/compiled/00/47/stdvectorCAppearanceModifierScalingDef_Minsertoverflow_0047a1e9.cpp b/rebuild/src/compiled/00/47/stdvectorCAppearanceModifierScalingDef_Minsertoverflow_0047a1e9.cpp
+index ad0426723f..4168590096 100644
+--- a/rebuild/src/compiled/00/47/stdvectorCAppearanceModifierScalingDef_Minsertoverflow_0047a1e9.cpp
++++ b/rebuild/src/compiled/00/47/stdvectorCAppearanceModifierScalingDef_Minsertoverflow_0047a1e9.cpp
+@@ -79,7 +79,6 @@ public:
+     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+ 
+     unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
+-    void _M_clear();                                                            // 0x00478469
+     FABLE_FORCEINLINE void _M_set(pointer __s, pointer __f, pointer __e)
+     {
+         _M_start = __s;
+@@ -87,6 +86,7 @@ public:
+         _M_end_of_storage._M_data = __e;
+     }
+ protected:
++    void _M_clear();                                                            // 0x00478469
+     void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
+                             unsigned int __fill_len, bool __atend = false);
+ public:
+diff --git a/rebuild/src/compiled/00/47/stdvectorCLensFlareElementDef_Minsertoverflow_00476cbb.cpp b/rebuild/src/compiled/00/47/stdvectorCLensFlareElementDef_Minsertoverflow_00476cbb.cpp
+index 72b9446189..71e7c4a431 100644
+--- a/rebuild/src/compiled/00/47/stdvectorCLensFlareElementDef_Minsertoverflow_00476cbb.cpp
++++ b/rebuild/src/compiled/00/47/stdvectorCLensFlareElementDef_Minsertoverflow_00476cbb.cpp
+@@ -45,9 +45,9 @@ public:
+     T* _M_end_of_storage;           // +0x08
+     unsigned int size() const { return _M_finish - _M_start; }
+     static FABLE_FORCEINLINE T* allocate(unsigned int n) { return n != 0 ? (T*)malloc(n * sizeof(T)) : 0; }
+-    void _M_clear();                                    // 0x0046F68C
+     FABLE_FORCEINLINE void _M_set(T* s, T* f, T* e) { _M_start = s; _M_finish = f; _M_end_of_storage = e; }
+ protected:
++    void _M_clear();                                    // 0x0046F68C
+     void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fillLength, bool atEnd);
+ };
+ template <class T, class A> void vector<T, A>::_M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fillLength, bool atEnd)
+diff --git a/rebuild/src/compiled/00/4e/CActiveFile_OnReadFinished_004e1bfb.cpp b/rebuild/src/compiled/00/4e/CActiveFile_OnReadFinished_004e1bfb.cpp
+index 46cacd040f..9a264c7a9e 100644
+--- a/rebuild/src/compiled/00/4e/CActiveFile_OnReadFinished_004e1bfb.cpp
++++ b/rebuild/src/compiled/00/4e/CActiveFile_OnReadFinished_004e1bfb.cpp
+@@ -1,19 +1,16 @@
+-#pragma optimize("s",on)
+-// Leaf: OnReadFinished
+-struct CActiveFile {
+-    void* p;   // +0x0
+-    void* q;   // +0x4
+-};
+-
+-// first callee: __fastcall(ecx, edx, stack &byte)
+-extern void __fastcall Consume_004dbe8e(void* a, void* b, char* out);
+-// second callee: __cdecl free-style, caller pops 1 arg
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
+-{
+-    char status;
+-    Consume_004dbe8e(self->p, self->q, &status);
+-    if (self->p)
+-        free(self->p);
+-}
+\ No newline at end of file
++// std::vector<std::pair<CCharString, CTCBase::CRegisteredTCInfo> >::_M_clear() -- STLport 4.6 _vector.h: destroy the elements, then free the block
++// Leaf: ?_M_clear@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@IAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004E1BFB, 35 bytes, thiscall; size TU
++// Identity: its only caller is the landed _M_insert_overflow 0x004E3526 of this vector (CTCBase's registry; FableWin.pdb has the vector).
++// Callees: __destroy_aux<pair<CCharString, CTCBase::CRegisteredTCInfo>*> 0x004DBE8E, free 0x00BFEA14.
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCBASE_REGISTRY
++#define FABLE_RETAIL_CCHARSTRING
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CTCBase.h"
++#pragma optimize("s", on)
++template void std::vector<std::pair<CCharString, CTCBase::CRegisteredTCInfo> >::_M_clear();
+diff --git a/rebuild/src/compiled/00/4e/CTCBase_RegisterTCs_004ee23f.cpp b/rebuild/src/compiled/00/4e/CTCBase_RegisterTCs_004ee23f.cpp
+index d6cc067afc..6cb96617dd 100644
+--- a/rebuild/src/compiled/00/4e/CTCBase_RegisterTCs_004ee23f.cpp
++++ b/rebuild/src/compiled/00/4e/CTCBase_RegisterTCs_004ee23f.cpp
+@@ -46,6 +46,7 @@
+ #define FABLE_RETAIL_CDEFINITIONMANAGER_ADDDEFCLASS
+ #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+ #define FABLE_RETAIL_CHITLOCATION_STATREGISTERCLASS
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // vector<..>::_M_insert_overflow 0x004E3526 is called out of line
+ #include "engine/CTCBase.h"
+ #include "engine/CGameDefinitionManager.h"
+ #include "engine/CDefClassInit.h"
+diff --git a/rebuild/src/compiled/00/4e/stdvectorstdpairCCharStringCTCBaseCRegisteredTCInfo_Minsertoverflow_004e3526.cpp b/rebuild/src/compiled/00/4e/stdvectorstdpairCCharStringCTCBaseCRegisteredTCInfo_Minsertoverflow_004e3526.cpp
+index 805c4b6812..4a6c512d7a 100644
+--- a/rebuild/src/compiled/00/4e/stdvectorstdpairCCharStringCTCBaseCRegisteredTCInfo_Minsertoverflow_004e3526.cpp
++++ b/rebuild/src/compiled/00/4e/stdvectorstdpairCCharStringCTCBaseCRegisteredTCInfo_Minsertoverflow_004e3526.cpp
+@@ -54,9 +54,9 @@ public:
+     T* _M_end_of_storage;           // +0x08
+     unsigned int size() const { return _M_finish - _M_start; }
+     static FABLE_FORCEINLINE T* allocate(unsigned int n) { return n != 0 ? (T*)malloc(n * sizeof(T)) : 0; }
+-    void _M_clear();                                    // 0x004E1BFB
+     FABLE_FORCEINLINE void _M_set(T* s, T* f, T* e) { _M_start = s; _M_finish = f; _M_end_of_storage = e; }
+ protected:
++    void _M_clear();                                    // 0x004E1BFB
+     void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fillLength, bool atEnd);
+ };
+ template <class T, class A> void vector<T, A>::_M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fillLength, bool atEnd)
+diff --git a/rebuild/src/compiled/00/64/NPlayerGuiCDrawMiniMap_UpdateRegionExitNames_0064dd9a.cpp b/rebuild/src/compiled/00/64/NPlayerGuiCDrawMiniMap_UpdateRegionExitNames_0064dd9a.cpp
+index be2b9e9d10..8d397e5264 100644
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCDrawMiniMap_UpdateRegionExitNames_0064dd9a.cpp
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCDrawMiniMap_UpdateRegionExitNames_0064dd9a.cpp
+@@ -53,6 +53,7 @@
+ #define FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_REGIONEXITS
+ #define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_STLP_LIST_BASE_VISIBLE_NOINLINE
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // vector<..>::_M_insert_overflow 0x00656D5E is called out of line
+ #include "stlport/fable_containers.h"
+ #include "stlport/fable_map.h"
+ #include "fable_string.h"
+diff --git a/rebuild/src/compiled/00/65/CActiveFile_OnReadFinished_006568cf.cpp b/rebuild/src/compiled/00/65/CActiveFile_OnReadFinished_006568cf.cpp
+index e8839857db..29930ae983 100644
+--- a/rebuild/src/compiled/00/65/CActiveFile_OnReadFinished_006568cf.cpp
++++ b/rebuild/src/compiled/00/65/CActiveFile_OnReadFinished_006568cf.cpp
+@@ -1,16 +1,14 @@
++// std::vector<std::pair<C3DVector, CCharString> >::_M_clear() -- STLport 4.6 _vector.h: destroy the elements, then free the block
++// Leaf: ?_M_clear@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@IAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006568CF, 35 bytes, thiscall; size TU
++// Identity: its only caller is the landed _M_insert_overflow 0x00656D5E of this vector (FableWin.pdb has the vector, player_gui.obj).
++// Callees: __destroy_aux<pair<C3DVector, CCharString>*> 0x00440BD0, free 0x00BFEA14.
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#define FABLE_RETAIL_CCHARSTRING
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/C3DVector.h"
+ #pragma optimize("s", on)
+-// Leaf: OnReadFinished
+-struct AutoTinyActiveFile
+-{
+-    void* resource;
+-    void* reader;
+-};
+-extern void __fastcall AutoTinyFinishRead_00440bd0(void* resource, void* reader, char* status);
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-void __fastcall OnReadFinished(AutoTinyActiveFile* self)
+-{
+-    char status;
+-    AutoTinyFinishRead_00440bd0(self->resource, self->reader, &status);
+-    if (self->resource != 0)
+-        free(self->resource);
+-}
+\ No newline at end of file
++template void std::vector<std::pair<C3DVector, CCharString> >::_M_clear();
+diff --git a/rebuild/src/compiled/00/65/stdvectorstdpairC3DVectorCCharString_Minsertoverflow_00656d5e.cpp b/rebuild/src/compiled/00/65/stdvectorstdpairC3DVectorCCharString_Minsertoverflow_00656d5e.cpp
+index fc97595120..235d854882 100644
+--- a/rebuild/src/compiled/00/65/stdvectorstdpairC3DVectorCCharString_Minsertoverflow_00656d5e.cpp
++++ b/rebuild/src/compiled/00/65/stdvectorstdpairC3DVectorCCharString_Minsertoverflow_00656d5e.cpp
+@@ -52,9 +52,9 @@ public:
+     T* _M_end_of_storage;           // +0x08
+     unsigned int size() const { return _M_finish - _M_start; }
+     static FABLE_FORCEINLINE T* allocate(unsigned int n) { return n != 0 ? (T*)malloc(n * sizeof(T)) : 0; }
+-    void _M_clear();                                    // 0x006568CF
+     FABLE_FORCEINLINE void _M_set(T* s, T* f, T* e) { _M_start = s; _M_finish = f; _M_end_of_storage = e; }
+ protected:
++    void _M_clear();                                    // 0x006568CF
+     void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fillLength, bool atEnd);
+ };
+ template <class T, class A> void vector<T, A>::_M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fillLength, bool atEnd)
+diff --git a/rebuild/src/compiled/00/78/CActiveFile_OnReadFinished_007890c7.cpp b/rebuild/src/compiled/00/78/CActiveFile_OnReadFinished_007890c7.cpp
+index 19502ccc04..1cac578807 100644
+--- a/rebuild/src/compiled/00/78/CActiveFile_OnReadFinished_007890c7.cpp
++++ b/rebuild/src/compiled/00/78/CActiveFile_OnReadFinished_007890c7.cpp
+@@ -1,16 +1,13 @@
++// std::vector<std::pair<CIntelligentPointer<CThing>, long> >::_M_clear() -- STLport 4.6 _vector.h: destroy the elements, then free the block
++// Leaf: ?_M_clear@?$vector@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@IAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007890C7, 35 bytes, thiscall; size TU
++// Identity: its only caller is the landed _M_insert_overflow 0x007893AE of this vector.
++// Callees: __destroy_aux<pair<CIntelligentPointer<CThing>, long>*> 0x004DBE73, free 0x00BFEA14.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#include "engine/CThing.h"
++#include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
+ #pragma optimize("s", on)
+-// Leaf: OnReadFinished
+-struct AutoTinyActiveFile
+-{
+-    void* resource;
+-    void* reader;
+-};
+-extern void __fastcall AutoTinyFinishRead_004dbe73(void* resource, void* reader, char* status);
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-void __fastcall OnReadFinished(AutoTinyActiveFile* self)
+-{
+-    char status;
+-    AutoTinyFinishRead_004dbe73(self->resource, self->reader, &status);
+-    if (self->resource != 0)
+-        free(self->resource);
+-}
+\ No newline at end of file
++template void std::vector<std::pair<CIntelligentPointer<CThing>, long> >::_M_clear();
+diff --git a/rebuild/tests/00/46/global_OnReadFinished_00460d67_test.cpp b/rebuild/tests/00/46/global_OnReadFinished_00460d67_test.cpp
+index 16528bb861..14125d6d64 100644
+--- a/rebuild/tests/00/46/global_OnReadFinished_00460d67_test.cpp
++++ b/rebuild/tests/00/46/global_OnReadFinished_00460d67_test.cpp
+@@ -1,40 +1,48 @@
+-#include "rebuild_abi.h"
+-#include <cstdio>
++// Behaviour test for 0x00460D67 std::vector<CAtmosBankEntry>::_M_clear(): the block is freed once, and an empty vector frees nothing.
++// Links with the row's object: the member is declared only; free is the hooked stub below.
++#include <stdio.h>
+ 
+-struct CActiveFile
+-{
+-    void* m_ptr;
+-};
+-
+-void __fastcall CActiveFile_OnReadFinished(CActiveFile* thisptr);
++static int g_hook = 0;                       // the run-time library frees blocks of its own before main
++static int g_frees = 0;
++static void* g_freed = 0;
++extern "C" void __cdecl free(void* p) { if (g_hook) { ++g_frees; g_freed = p; } }
+ 
+-static int g_called = 0;
+-static void* g_arg = 0;
+-static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
+-extern "C" void __cdecl free(void* p)
+-{
+-    if (!g_free_hook) return;
+-    g_called++;
+-    g_arg = p;
++class CAtmosBankEntry;
++namespace std {
++template <class _Tp> class allocator;
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
++public:
++    _Tp* _M_start;
++    _Tp* _M_finish;
++    _Tp* _M_end_of_storage;
++protected:
++    void _M_clear();
++};
+ }
++typedef CAtmosBankEntry Element;
++
++class CTestVector : public std::vector<Element> {
++public:
++    void Clear() { _M_clear(); }
++};
+ 
+ int main()
+ {
+-    g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
+-    CActiveFile a;
+-    int dummy = 42;
+-
+-    /* null branch: no call */
+-    a.m_ptr = 0;
+-    CActiveFile_OnReadFinished(&a);
++    static char block[64];
++    CTestVector v;
++    g_hook = 1;
++    v._M_start = (Element*)block;
++    v._M_finish = (Element*)(block + 48);
++    v._M_end_of_storage = (Element*)(block + 64);
++    v.Clear();
++    if (g_frees != 1 || g_freed != block) { printf("FAIL free %d\n", g_frees); return 1; }
+ 
+-    /* non-null branch: call with the pointer */
+-    a.m_ptr = &dummy;
+-    CActiveFile_OnReadFinished(&a);
+-
+-    if (g_called == 1 && g_arg == (void*)&dummy)
+-        printf("PASS_00460d67\n");
+-    else
+-        printf("FAIL_00460d67\n");
++    g_frees = 0;
++    v._M_start = 0;                          // no block
++    v._M_finish = 0;
++    v.Clear();
++    if (g_frees != 0) { printf("FAIL empty %d\n", g_frees); return 1; }
++    g_hook = 0;
++    printf("PASS_00460d67\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/46/global_OnReadFinished_0046131b_test.cpp b/rebuild/tests/00/46/global_OnReadFinished_0046131b_test.cpp
+index 9852a7b690..d8421f80b1 100644
+--- a/rebuild/tests/00/46/global_OnReadFinished_0046131b_test.cpp
++++ b/rebuild/tests/00/46/global_OnReadFinished_0046131b_test.cpp
+@@ -1,34 +1,48 @@
+-#include "rebuild_abi.h"
+-#include <cstdio>
++// Behaviour test for 0x0046131B std::vector<CObjectFamilyEntry>::_M_clear(): the block is freed once, and an empty vector frees nothing.
++// Links with the row's object: the member is declared only; free is the hooked stub below.
++#include <stdio.h>
+ 
+-struct CActiveFile
+-{
+-    void* field_0;
+-};
++static int g_hook = 0;                       // the run-time library frees blocks of its own before main
++static int g_frees = 0;
++static void* g_freed = 0;
++extern "C" void __cdecl free(void* p) { if (g_hook) { ++g_frees; g_freed = p; } }
+ 
+-extern "C" int g_called;
+-int g_called = 0;
+-static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
+-extern "C" void __cdecl free(void* p)
+-{
+-    if (!g_free_hook) return; (void)p; g_called = 1; }
++class CObjectFamilyEntry;
++namespace std {
++template <class _Tp> class allocator;
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
++public:
++    _Tp* _M_start;
++    _Tp* _M_finish;
++    _Tp* _M_end_of_storage;
++protected:
++    void _M_clear();
++};
++}
++typedef CObjectFamilyEntry Element;
+ 
+-void __fastcall CActiveFile_OnReadFinished(CActiveFile* thisptr);
++class CTestVector : public std::vector<Element> {
++public:
++    void Clear() { _M_clear(); }
++};
+ 
+ int main()
+ {
+-    g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
+-    CActiveFile a;
+-    a.field_0 = 0;
+-    CActiveFile_OnReadFinished(&a);
+-    if (g_called != 0) { printf("FAIL_0046131b\n"); return 1; }
+-
+-    int dummy = 7;
+-    CActiveFile b;
+-    b.field_0 = &dummy;
+-    CActiveFile_OnReadFinished(&b);
+-    if (g_called != 1) { printf("FAIL_0046131b\n"); return 1; }
++    static char block[64];
++    CTestVector v;
++    g_hook = 1;
++    v._M_start = (Element*)block;
++    v._M_finish = (Element*)(block + 48);
++    v._M_end_of_storage = (Element*)(block + 64);
++    v.Clear();
++    if (g_frees != 1 || g_freed != block) { printf("FAIL free %d\n", g_frees); return 1; }
+ 
++    g_frees = 0;
++    v._M_start = 0;                          // no block
++    v._M_finish = 0;
++    v.Clear();
++    if (g_frees != 0) { printf("FAIL empty %d\n", g_frees); return 1; }
++    g_hook = 0;
+     printf("OK_0046131b\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/46/global_OnReadFinished_0046f68c_test.cpp b/rebuild/tests/00/46/global_OnReadFinished_0046f68c_test.cpp
+index d3ba72b559..999ed9c2c8 100644
+--- a/rebuild/tests/00/46/global_OnReadFinished_0046f68c_test.cpp
++++ b/rebuild/tests/00/46/global_OnReadFinished_0046f68c_test.cpp
+@@ -1,70 +1,60 @@
+-#include "rebuild_abi.h"
++// Behaviour test for 0x0046F68C std::vector<CLensFlareElementDef>::_M_clear(): the elements are destroyed as one range (first, last), then the block is freed once, and an empty vector frees nothing.
++// Links with the row's object: the member is declared only; the range destroy and free is the hooked stub below.
+ #include <stdio.h>
+ 
+-struct CActiveFileReader;
+-
+-struct CActiveFile
+-{
+-    CActiveFileReader* m_reader; // +0x00
+-    fable_i32          m_status; // +0x04
++static int g_hook = 0;                       // the run-time library frees blocks of its own before main
++static int g_frees = 0;
++static void* g_freed = 0;
++extern "C" void __cdecl free(void* p) { if (g_hook) { ++g_frees; g_freed = p; } }
++
++class CLensFlareElementDef;
++namespace std {
++struct __false_type { };
++template <class _Tp> class allocator;
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
++public:
++    _Tp* _M_start;
++    _Tp* _M_finish;
++    _Tp* _M_end_of_storage;
++protected:
++    void _M_clear();
+ };
+-
+-extern void FABLE_FASTCALL CActiveFile_OnReadFinished(CActiveFile* thisptr);
+-
+-// ---- captured effects ----
+-static int   g_notifyCalls  = 0;
+-static fable_i32 g_seenStatus = 0;
+-static void* g_notifyThis   = 0;
+-static int   g_releaseCalls = 0;
+-static void* g_releasedPtr  = 0;
+-
+-void FABLE_FASTCALL CActiveFileReader_Notify(CActiveFileReader* thisptr,
+-                                             fable_i32 status,
+-                                             fable_u8* outByte)
+-{
+-    g_notifyCalls++;
+-    g_seenStatus = status;
+-    g_notifyThis = (void*)thisptr;
+-    if (outByte)
+-        *outByte = 0xAB;
++template <class _ForwardIterator> void __fastcall __destroy_aux(_ForwardIterator, _ForwardIterator, const __false_type&);
+ }
++typedef CLensFlareElementDef Element;
+ 
+-static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
+-extern "C" void __cdecl free(void* reader_v)
+-{
+-    if (!g_free_hook) return;
+-    CActiveFileReader* reader = (CActiveFileReader*)reader_v;
+-    g_releaseCalls++;
+-    g_releasedPtr = (void*)reader;
++static int g_ranges = 0;
++static void* g_first = 0;
++static void* g_last = 0;
++namespace std {
++template <> void __fastcall __destroy_aux<Element*>(Element* first, Element* last, const __false_type&) { ++g_ranges; g_first = first; g_last = last; if (g_frees) g_ranges = 100; }
+ }
+ 
+-int main(void)
+-{
+-    g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
+-    // Case A: reader non-null -> notify + release both fire.
+-    CActiveFile a;
+-    a.m_reader = (CActiveFileReader*)0x12345678;
+-    a.m_status = 7;
+-    CActiveFile_OnReadFinished(&a);
+-
+-    // Case B: reader null -> notify fires, release does NOT.
+-    CActiveFile b;
+-    b.m_reader = 0;
+-    b.m_status = 99;
+-    CActiveFile_OnReadFinished(&b);
++class CTestVector : public std::vector<Element> {
++public:
++    void Clear() { _M_clear(); }
++};
+ 
+-    if (g_notifyCalls == 2 &&
+-        g_seenStatus == 99 &&
+-        g_notifyThis == (void*)0 &&
+-        g_releaseCalls == 1 &&
+-        g_releasedPtr == (void*)0x12345678)
+-    {
+-        printf("PASS_0046f68c\n");
+-    }
+-    else
+-    {
+-        printf("FAIL_0046f68c calls=%d status=%d rel=%d\n",
+-               g_notifyCalls, (int)g_seenStatus, g_releaseCalls);
+-    }
++int main()
++{
++    static char block[64];
++    CTestVector v;
++    g_hook = 1;
++    v._M_start = (Element*)block;
++    v._M_finish = (Element*)(block + 48);
++    v._M_end_of_storage = (Element*)(block + 64);
++    v.Clear();
++    if (g_ranges != 1 || g_first != block || g_last != block + 48) { printf("FAIL range %d\n", g_ranges); return 1; }   // before the free
++    if (g_frees != 1 || g_freed != block) { printf("FAIL free %d\n", g_frees); return 1; }
++
++    g_frees = 0;
++    g_ranges = 0;
++    v._M_start = 0;                          // no block
++    v._M_finish = 0;
++    v.Clear();
++    if (g_frees != 0) { printf("FAIL empty %d\n", g_frees); return 1; }
++    if (g_ranges != 1 || g_first != 0 || g_last != 0) { printf("FAIL empty range %d\n", g_ranges); return 1; }
++    g_hook = 0;
++    printf("PASS_0046f68c\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/47/CActiveFile_OnReadFinished_00478469_test.cpp b/rebuild/tests/00/47/CActiveFile_OnReadFinished_00478469_test.cpp
+index 3874b08ec7..a6d71326c2 100644
+--- a/rebuild/tests/00/47/CActiveFile_OnReadFinished_00478469_test.cpp
++++ b/rebuild/tests/00/47/CActiveFile_OnReadFinished_00478469_test.cpp
+@@ -1,47 +1,60 @@
+-#include <cstdio>
+-struct AutoTinyActiveFile
+-{
+-    void* resource;
+-    void* reader;
++// Behaviour test for 0x00478469 std::vector<CAppearanceModifierScalingDef>::_M_clear(): the elements are destroyed as one range (first, last), then the block is freed once, and an empty vector frees nothing.
++// Links with the row's object: the member is declared only; the range destroy and free is the hooked stub below.
++#include <stdio.h>
++
++static int g_hook = 0;                       // the run-time library frees blocks of its own before main
++static int g_frees = 0;
++static void* g_freed = 0;
++extern "C" void __cdecl free(void* p) { if (g_hook) { ++g_frees; g_freed = p; } }
++
++class CAppearanceModifierScalingDef;
++namespace std {
++struct __false_type { };
++template <class _Tp> class allocator;
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
++public:
++    _Tp* _M_start;
++    _Tp* _M_finish;
++    _Tp* _M_end_of_storage;
++protected:
++    void _M_clear();
+ };
+-static int g_AutoTinyFinishReadCalls = 0;
+-static int g_AutoTinyReleaseResourceCalls = 0;
+-static void* g_AutoTinyFinishedResource = 0;
+-static void* g_AutoTinyFinishedReader = 0;
+-void __fastcall AutoTinyFinishRead_00450ab2(void* resource, void* reader, char* status)
+-{
+-    ++g_AutoTinyFinishReadCalls;
+-    g_AutoTinyFinishedResource = resource;
+-    g_AutoTinyFinishedReader = reader;
+-    *status = 1;
++template <class _ForwardIterator> void __fastcall __destroy_aux(_ForwardIterator, _ForwardIterator, const __false_type&);
+ }
+-void __cdecl AutoTinyReleaseResource(void*)
+-{
+-    ++g_AutoTinyReleaseResourceCalls;
+-}
+-void __fastcall OnReadFinished(AutoTinyActiveFile* self)
+-{
+-    char status;
+-    AutoTinyFinishRead_00450ab2(self->resource, self->reader, &status);
+-    if (self->resource != 0)
+-        AutoTinyReleaseResource(self->resource);
++typedef CAppearanceModifierScalingDef Element;
++
++static int g_ranges = 0;
++static void* g_first = 0;
++static void* g_last = 0;
++namespace std {
++template <> void __fastcall __destroy_aux<Element*>(Element* first, Element* last, const __false_type&) { ++g_ranges; g_first = first; g_last = last; if (g_frees) g_ranges = 100; }
+ }
++
++class CTestVector : public std::vector<Element> {
++public:
++    void Clear() { _M_clear(); }
++};
++
+ int main()
+ {
+-    int resource = 0;
+-    int reader = 0;
+-    AutoTinyActiveFile present = {&resource, &reader};
+-    OnReadFinished(&present);
+-    if (g_AutoTinyFinishReadCalls != 1 ||
+-        g_AutoTinyReleaseResourceCalls != 1 ||
+-        g_AutoTinyFinishedResource != &resource ||
+-        g_AutoTinyFinishedReader != &reader)
+-        return 1;
+-    AutoTinyActiveFile absent = {0, &reader};
+-    OnReadFinished(&absent);
+-    if (g_AutoTinyFinishReadCalls != 2 ||
+-        g_AutoTinyReleaseResourceCalls != 1)
+-        return 1;
+-    std::printf("AUTO_TINY_00478469_TEST PASS\n");
++    static char block[64];
++    CTestVector v;
++    g_hook = 1;
++    v._M_start = (Element*)block;
++    v._M_finish = (Element*)(block + 48);
++    v._M_end_of_storage = (Element*)(block + 64);
++    v.Clear();
++    if (g_ranges != 1 || g_first != block || g_last != block + 48) { printf("FAIL range %d\n", g_ranges); return 1; }   // before the free
++    if (g_frees != 1 || g_freed != block) { printf("FAIL free %d\n", g_frees); return 1; }
++
++    g_frees = 0;
++    g_ranges = 0;
++    v._M_start = 0;                          // no block
++    v._M_finish = 0;
++    v.Clear();
++    if (g_frees != 0) { printf("FAIL empty %d\n", g_frees); return 1; }
++    if (g_ranges != 1 || g_first != 0 || g_last != 0) { printf("FAIL empty range %d\n", g_ranges); return 1; }
++    g_hook = 0;
++    printf("AUTO_TINY_00478469_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/47/CActiveFile_OnReadFinished_004786ac_test.cpp b/rebuild/tests/00/47/CActiveFile_OnReadFinished_004786ac_test.cpp
+index 29aa36b806..60cf4c10f9 100644
+--- a/rebuild/tests/00/47/CActiveFile_OnReadFinished_004786ac_test.cpp
++++ b/rebuild/tests/00/47/CActiveFile_OnReadFinished_004786ac_test.cpp
+@@ -1,47 +1,60 @@
+-#include <cstdio>
+-struct AutoTinyActiveFile
+-{
+-    void* resource;
+-    void* reader;
++// Behaviour test for 0x004786AC std::vector<CAbilityTrackDef>::_M_clear(): the elements are destroyed as one range (first, last), then the block is freed once, and an empty vector frees nothing.
++// Links with the row's object: the member is declared only; the range destroy and free is the hooked stub below.
++#include <stdio.h>
++
++static int g_hook = 0;                       // the run-time library frees blocks of its own before main
++static int g_frees = 0;
++static void* g_freed = 0;
++extern "C" void __cdecl free(void* p) { if (g_hook) { ++g_frees; g_freed = p; } }
++
++class CAbilityTrackDef;
++namespace std {
++struct __false_type { };
++template <class _Tp> class allocator;
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
++public:
++    _Tp* _M_start;
++    _Tp* _M_finish;
++    _Tp* _M_end_of_storage;
++protected:
++    void _M_clear();
+ };
+-static int g_AutoTinyFinishReadCalls = 0;
+-static int g_AutoTinyReleaseResourceCalls = 0;
+-static void* g_AutoTinyFinishedResource = 0;
+-static void* g_AutoTinyFinishedReader = 0;
+-void __fastcall AutoTinyFinishRead_00450ace(void* resource, void* reader, char* status)
+-{
+-    ++g_AutoTinyFinishReadCalls;
+-    g_AutoTinyFinishedResource = resource;
+-    g_AutoTinyFinishedReader = reader;
+-    *status = 1;
++template <class _ForwardIterator> void __fastcall __destroy_aux(_ForwardIterator, _ForwardIterator, const __false_type&);
+ }
+-void __cdecl AutoTinyReleaseResource(void*)
+-{
+-    ++g_AutoTinyReleaseResourceCalls;
+-}
+-void __fastcall OnReadFinished(AutoTinyActiveFile* self)
+-{
+-    char status;
+-    AutoTinyFinishRead_00450ace(self->resource, self->reader, &status);
+-    if (self->resource != 0)
+-        AutoTinyReleaseResource(self->resource);
++typedef CAbilityTrackDef Element;
++
++static int g_ranges = 0;
++static void* g_first = 0;
++static void* g_last = 0;
++namespace std {
++template <> void __fastcall __destroy_aux<Element*>(Element* first, Element* last, const __false_type&) { ++g_ranges; g_first = first; g_last = last; if (g_frees) g_ranges = 100; }
+ }
++
++class CTestVector : public std::vector<Element> {
++public:
++    void Clear() { _M_clear(); }
++};
++
+ int main()
+ {
+-    int resource = 0;
+-    int reader = 0;
+-    AutoTinyActiveFile present = {&resource, &reader};
+-    OnReadFinished(&present);
+-    if (g_AutoTinyFinishReadCalls != 1 ||
+-        g_AutoTinyReleaseResourceCalls != 1 ||
+-        g_AutoTinyFinishedResource != &resource ||
+-        g_AutoTinyFinishedReader != &reader)
+-        return 1;
+-    AutoTinyActiveFile absent = {0, &reader};
+-    OnReadFinished(&absent);
+-    if (g_AutoTinyFinishReadCalls != 2 ||
+-        g_AutoTinyReleaseResourceCalls != 1)
+-        return 1;
+-    std::printf("AUTO_TINY_004786ac_TEST PASS\n");
++    static char block[64];
++    CTestVector v;
++    g_hook = 1;
++    v._M_start = (Element*)block;
++    v._M_finish = (Element*)(block + 48);
++    v._M_end_of_storage = (Element*)(block + 64);
++    v.Clear();
++    if (g_ranges != 1 || g_first != block || g_last != block + 48) { printf("FAIL range %d\n", g_ranges); return 1; }   // before the free
++    if (g_frees != 1 || g_freed != block) { printf("FAIL free %d\n", g_frees); return 1; }
++
++    g_frees = 0;
++    g_ranges = 0;
++    v._M_start = 0;                          // no block
++    v._M_finish = 0;
++    v.Clear();
++    if (g_frees != 0) { printf("FAIL empty %d\n", g_frees); return 1; }
++    if (g_ranges != 1 || g_first != 0 || g_last != 0) { printf("FAIL empty range %d\n", g_ranges); return 1; }
++    g_hook = 0;
++    printf("AUTO_TINY_004786ac_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/47/CActiveFile_OnReadFinished_00478a02_test.cpp b/rebuild/tests/00/47/CActiveFile_OnReadFinished_00478a02_test.cpp
+index 9c5711606a..e75a2f83ea 100644
+--- a/rebuild/tests/00/47/CActiveFile_OnReadFinished_00478a02_test.cpp
++++ b/rebuild/tests/00/47/CActiveFile_OnReadFinished_00478a02_test.cpp
+@@ -1,71 +1,59 @@
+-#include <cstdio>
++// Behaviour test for 0x00478A02 std::vector<CAbilityTrackLevelDef>::_M_clear(): the elements are destroyed as one range (first, last), then the block is freed once, and an empty vector frees nothing.
++// Links with the row's object: the member is declared only; the range destroy and free is the hooked stub below.
++#include <stdio.h>
+ 
+-static void* g_dispatch_obj = 0;
+-static void* g_dispatch_arg = 0;
+-static int   g_dispatch_calls = 0;
++static int g_hook = 0;                       // the run-time library frees blocks of its own before main
++static int g_frees = 0;
+ static void* g_freed = 0;
+-static int   g_free_calls = 0;
+-
+-void __fastcall ActiveFile_Dispatch(void* obj, void* arg)
+-{
+-    g_dispatch_obj = obj;
+-    g_dispatch_arg = arg;
+-    g_dispatch_calls++;
++extern "C" void __cdecl free(void* p) { if (g_hook) { ++g_frees; g_freed = p; } }
++
++class CAbilityTrackLevelDef;
++namespace std {
++template <class _Tp> class allocator;
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
++public:
++    _Tp* _M_start;
++    _Tp* _M_finish;
++    _Tp* _M_end_of_storage;
++protected:
++    void _M_clear();
++};
++template <class _ForwardIterator> void __fastcall _Destroy(_ForwardIterator, _ForwardIterator);
+ }
++typedef CAbilityTrackLevelDef Element;
+ 
+-void ActiveFile_Free(void* p)
+-{
+-    g_freed = p;
+-    g_free_calls++;
++static int g_ranges = 0;
++static void* g_first = 0;
++static void* g_last = 0;
++namespace std {
++template <> void __fastcall _Destroy<Element*>(Element* first, Element* last) { ++g_ranges; g_first = first; g_last = last; if (g_frees) g_ranges = 100; }
+ }
+ 
+-struct CActiveFile
+-{
+-    void* field0;
+-    void* DstFileHandle;
+-    void OnReadFinished()
+-    {
+-        ActiveFile_Dispatch(this->field0, this->DstFileHandle);
+-        if (this->field0)
+-            ActiveFile_Free(this->field0);
+-    }
++class CTestVector : public std::vector<Element> {
++public:
++    void Clear() { _M_clear(); }
+ };
+ 
+ int main()
+ {
+-    int dummyObj = 111;
+-    int dummyArg = 222;
+-
+-    // Case 1: non-null field0 -> dispatch + free called
+-    CActiveFile a;
+-    a.field0 = &dummyObj;
+-    a.DstFileHandle = &dummyArg;
+-    a.OnReadFinished();
+-
+-    bool ok1 = (g_dispatch_calls == 1) &&
+-               (g_dispatch_obj == &dummyObj) &&
+-               (g_dispatch_arg == &dummyArg) &&
+-               (g_free_calls == 1) &&
+-               (g_freed == &dummyObj);
+-
+-    // Case 2: null field0 -> dispatch called, free NOT called
+-    g_dispatch_calls = 0; g_free_calls = 0;
+-    g_dispatch_obj = 0; g_dispatch_arg = 0; g_freed = 0;
+-    CActiveFile b;
+-    b.field0 = 0;
+-    b.DstFileHandle = &dummyArg;
+-    b.OnReadFinished();
+-
+-    bool ok2 = (g_dispatch_calls == 1) &&
+-               (g_dispatch_obj == 0) &&
+-               (g_dispatch_arg == &dummyArg) &&
+-               (g_free_calls == 0);
+-
+-    if (ok1 && ok2)
+-    {
+-        printf("ONREADFINISHED_OK\n");
+-        return 0;
+-    }
+-    printf("FAIL o1=%d o2=%d\n", (int)ok1, (int)ok2);
+-    return 1;
+-}
+\ No newline at end of file
++    static char block[64];
++    CTestVector v;
++    g_hook = 1;
++    v._M_start = (Element*)block;
++    v._M_finish = (Element*)(block + 48);
++    v._M_end_of_storage = (Element*)(block + 64);
++    v.Clear();
++    if (g_ranges != 1 || g_first != block || g_last != block + 48) { printf("FAIL range %d\n", g_ranges); return 1; }   // before the free
++    if (g_frees != 1 || g_freed != block) { printf("FAIL free %d\n", g_frees); return 1; }
++
++    g_frees = 0;
++    g_ranges = 0;
++    v._M_start = 0;                          // no block
++    v._M_finish = 0;
++    v.Clear();
++    if (g_frees != 0) { printf("FAIL empty %d\n", g_frees); return 1; }
++    if (g_ranges != 1 || g_first != 0 || g_last != 0) { printf("FAIL empty range %d\n", g_ranges); return 1; }
++    g_hook = 0;
++    printf("ONREADFINISHED_OK\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/47/VectorCAbilityTrackDef_Assign_0047857d_test.cpp b/rebuild/tests/00/47/VectorCAbilityTrackDef_Assign_0047857d_test.cpp
+index d0d60396c1..eee9f3c5aa 100644
+--- a/rebuild/tests/00/47/VectorCAbilityTrackDef_Assign_0047857d_test.cpp
++++ b/rebuild/tests/00/47/VectorCAbilityTrackDef_Assign_0047857d_test.cpp
+@@ -1,73 +1,136 @@
+-#include "fable_compiler.h"
+-#include <assert.h>
++// Behaviour test for 0x0047857D std::vector<CAbilityTrackDef>::operator=(const vector&): grow (new block, old one cleared), shrink, fill in place, self assignment.
++// Links with the row's object: operator= is declared only. _M_allocate_and_copy, _M_clear, the Abilities vector's members and the base class are counting stubs.
+ #include <stdio.h>
+-#include <stdlib.h>
+-// BEGIN exact source snapshot SHA256 167414e83bad68ab0b341d9816a53700dfabcc43130ffa1c77917449ea61222a
+-// 0047857d Vector<CAbilityTrackDef>::Assign
+-// Flags: /O1 /Oy-
+-// Leaf: Assign
+-// Layout: retail 0047857d reads vector pointers at +0,+4,+8; signed pointer differences divide by 80. Element identity follows the constructor vtable and PDB; donor layout differs.
+-#include <stddef.h>
+-#include <new>
+-// Layout: quarantined donor definition differs from retail; retail element size 80 from idiv and constructor increments.
+-class CAbilityTrackDef {
+-public:
+- virtual ~CAbilityTrackDef();unsigned rest[19];
+- CAbilityTrackDef() {}
+- CAbilityTrackDef(const CAbilityTrackDef&);
+- CAbilityTrackDef& operator=(const CAbilityTrackDef&);
+-};
+-struct EmptyTag {};
+-#pragma auto_inline(off)
+-void __fastcall DestroyRange(CAbilityTrackDef* first,CAbilityTrackDef* last,const EmptyTag&){for(;first!=last;++first)first->~CAbilityTrackDef();}
+-#pragma auto_inline(on)
++#include <string.h>
++#include <new.h>
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
++#define FABLE_RETAIL_STLP_VECTOR_CLEAR_DECL
++#define FABLE_RETAIL_STLP_FALSE_TAG_POD
++#define FABLE_RETAIL_CABILITYTRACKDEF_MEMBERS
++#define FABLE_RETAIL_CABILITYTRACKLEVELDEF_VIRTUALS
++#define FABLE_RETAIL_CABILITYTRACKDEF_LEVEL_VECTOR_DECLS
++#include "fable_string.h"
++#include "engine/CAbilityTrackDef.h"
++#include "engine/CDefString.h"
++#include "stlport/fable_containers.h"
+ 
+-template<class T> class Vector {
+-public:
+- T *begin_, *end_, *limit_;
+- T* AllocateCopy(unsigned n,const T* first,const T* last);
+- void Dispose();
+- static FABLE_FORCEINLINE T* Copy(const T* first,const T* last,T* result) {
+-  for(ptrdiff_t n=last-first;n>0;--n,++first,++result) *result=*first;
+-  return result;
+- }
+- static FABLE_FORCEINLINE T* Construct(const T* first,const T* last,T* result) {
+-  T* current=result;
+-  for(;first!=last;++first,++current) if(current) new(current) T(*first);
+-  return current;
+- }
+- Vector& Assign(const Vector& other) {
+-  if(&other!=this) {
+-   const unsigned n=other.end_-other.begin_;
+-   if(n>unsigned(limit_-begin_)) {
+-    T* fresh=AllocateCopy(n,other.begin_,other.end_); Dispose(); begin_=fresh;limit_=begin_+n;
+-   } else if(unsigned(end_-begin_)>=n) {
+-    T* last=Copy(other.begin_,other.end_,begin_); DestroyRange(last,end_,EmptyTag());
+-   } else {
+-    Copy(other.begin_,other.begin_+(end_-begin_),begin_);
+-    Construct(other.begin_+(end_-begin_),other.end_,end_);
+-   }
+-   end_=begin_+n;
+-  }
+-  return *this;
+- }
+-};
+-template Vector<CAbilityTrackDef>& Vector<CAbilityTrackDef>::Assign(const Vector<CAbilityTrackDef>&);
++typedef CAbilityTrackDef Element;
++static int g_copied = 0, g_assigned = 0, g_destroyed = 0;
+ 
+-// END exact source snapshot
+-template<class T> T* Vector<T>::AllocateCopy(unsigned n,const T* first,const T* last) { T* out=(T*)malloc(n*sizeof(T)); Construct(first,last,out); return out; }
+-template<class T> void Vector<T>::Dispose() { free(begin_); }
+-CAbilityTrackDef::CAbilityTrackDef(const CAbilityTrackDef& r) {for(int i=0;i<19;++i)rest[i]=r.rest[i];}
+-CAbilityTrackDef& CAbilityTrackDef::operator=(const CAbilityTrackDef& r) {for(int i=0;i<19;++i)rest[i]=r.rest[i];return *this;}
+-static int destroyed;CAbilityTrackDef::~CAbilityTrackDef(){++destroyed;}
+-int main() {
+- CAbilityTrackDef data[3]; for(int i=0;i<3;++i) {for(int j=0;j<19;++j)data[i].rest[j]=100+i+j;}
+- Vector<CAbilityTrackDef> source={data,data+3,data+3};
+- Vector<CAbilityTrackDef> target={(CAbilityTrackDef*)malloc(sizeof(CAbilityTrackDef)),0,0}; target.end_=target.begin_;target.limit_=target.begin_+1;
+- assert(&target.Assign(source)==&target); assert(target.end_-target.begin_==3);assert(target.begin_[2].rest[0]==102);assert(target.begin_[1].rest[0]==101);
+- CAbilityTrackDef* saved=target.begin_; target.Assign(target);assert(target.begin_==saved);
+- source.end_=data+1;target.Assign(source); assert(target.end_-target.begin_==1);assert(destroyed==2);assert(target.begin_[0].rest[0]==100);
+- source.end_=data+3;target.Assign(source); assert(target.end_-target.begin_==3);assert(target.begin_[2].rest[0]==102);
+- source.end_=source.begin_;target.Assign(source);assert(target.end_==target.begin_);assert(destroyed==5);free(target.begin_);
+- puts("0047857d_TEST PASS");return 0;
+-}
+\ No newline at end of file
++// Link stand-ins for the base chain: the objects hold the element's vftable, so its slots need definitions. Only the copies, the assignments
++// and the destructor are called.
++void CIVCountedPointeeBase::Delete() const { }
++CResource::~CResource() { }
++bool CResource::UnloadResource() { return false; }
++unsigned long CResource::GetUnloadableMemory() const { return 0; }
++bool CResource::IsResourceLoaded() const { return false; }
++void CResource::OnResourceLoaded() { }
++bool CResource::CanAbortResourceLoad(long) const { return false; }
++void CResource::OnResourceLoadAborted() { }
++unsigned long CResource::GetDebugMemoryInUse() const { return 0; }
++void CResource::ResetDebugMemoryInUse() { }
++typedef CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> > SubDefMap;
++CDefClassBase::CDefClassBase(const CDefClassBase& other) : CDefPointeeBase(other) { }
++bool CDefClassBase::UnloadResource() { return false; }
++CDefString CDefClassBase::GetInstantiationName() const { return CDefString(); }
++void CDefClassBase::SetInstantiationName(CDefString) { }
++void CDefClassBase::AddSubDef(const CCharString&, long, long) { }
++void CDefClassBase::RemoveSubDef(const CCharString&) { }
++CDefClassBase::CSubDefInfo* CDefClassBase::GetPSubDefInfo(const CCharString&) { return 0; }
++const CDefClassBase::CSubDefInfo* CDefClassBase::GetPSubDefInfo(const CCharString&) const { return 0; }
++bool CDefClassBase::IsParentDef() const { return false; }
++void CDefClassBase::PostTransfer() { }
++void CDefClassBase::InternalSaveBinary(CDataOutputStream&) { }
++void CDefClassBase::InternalLoadBinary(CDataInputStream&) { }
++void CDefClassBase::Validate(const CValidateDefinitionInitBase&, const CCharString&) const { }
++SubDefMap* CDefClassBase::GetPSubDefInfoMap() { return 0; }
++CParentDefClassBase::CParentDefClassBase(const CParentDefClassBase& other) : CDefClassBase(other) { ++g_copied; }
++CParentDefClassBase& CParentDefClassBase::operator=(const CParentDefClassBase&) { ++g_assigned; return *this; }
++CParentDefClassBase::~CParentDefClassBase() { ++g_destroyed; }
++CDefString CParentDefClassBase::GetInstantiationName() const { return CDefString(); }
++void CParentDefClassBase::SetInstantiationName(CDefString) { }
++void CParentDefClassBase::AddSubDef(const CCharString&, long, long) { }
++void CParentDefClassBase::RemoveSubDef(const CCharString&) { }
++CDefClassBase::CSubDefInfo* CParentDefClassBase::GetPSubDefInfo(const CCharString&) { return 0; }
++const CDefClassBase::CSubDefInfo* CParentDefClassBase::GetPSubDefInfo(const CCharString&) const { return 0; }
++bool CParentDefClassBase::IsParentDef() const { return true; }
++void CParentDefClassBase::InternalSaveBinary(CDataOutputStream&) { }
++void CParentDefClassBase::InternalLoadBinary(CDataInputStream&) { }
++SubDefMap* CParentDefClassBase::GetPSubDefInfoMap() { return 0; }
++
++void CAbilityTrackLevelDef::Transfer(CPersistContext&) { }
++void CAbilityTrackLevelDef::Copy(const CDefClassBase*) { }
++unsigned long CAbilityTrackLevelDef::GetSizeofClass() { return 0; }
++void CAbilityTrackDef::Transfer(CPersistContext&) { }
++void CAbilityTrackDef::Copy(const CDefClassBase*) { }
++unsigned long CAbilityTrackDef::GetSizeofClass() { return 0; }
++CAbilityTrackDef::~CAbilityTrackDef() { }
++static int g_levelsAssigned = 0;
++namespace std {
++template <> vector<CAbilityTrackLevelDef>& vector<CAbilityTrackLevelDef>::operator=(const vector<CAbilityTrackLevelDef>&) { ++g_levelsAssigned; return *this; }
++template <> _Vector_base<CAbilityTrackLevelDef, allocator<CAbilityTrackLevelDef> >::_Vector_base(size_t, const allocator<CAbilityTrackLevelDef>& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, (CAbilityTrackLevelDef*)0) { }
++}
++
++static int g_allocated = 0, g_cleared = 0;
++static double g_rawBlock[4 * sizeof(Element) / 8 + 1], g_rawData[3 * sizeof(Element) / 8 + 1], g_rawZero[sizeof(Element) / 8 + 1];
++static Element* const g_block = (Element*)g_rawBlock;
++Element& (Element::*g_elementAssign)(const Element&) = &Element::operator=;     // the row calls it out of line (0x0047889D): this object supplies the generated one
++static void Build(Element* p, int n) { for (int i = 0; i < n; ++i) new (&p[i]) Element(*(const Element*)g_rawZero); }
++namespace std {
++template <> vector<Element>& vector<Element>::operator=(const vector<Element>&);      // the row's object defines it
++template <> template <> Element* vector<Element>::_M_allocate_and_copy<const Element*>(size_type n, const Element* first, const Element* last)
++{
++    ++g_allocated;
++    if (n != 3 || last - first != 3) return 0;
++    for (int i = 0; i < 3; ++i) g_block[i].MaxedOutDescription = first[i].MaxedOutDescription;
++    return g_block;
++}
++template <> void vector<Element>::_M_clear() { ++g_cleared; }
++}
++
++struct Words { Element* start; Element* finish; Element* end; };      // the three pointers of the vector
++static bool Same(const Words& v, const Element* from, int n)
++{
++    if (v.finish - v.start != n) return false;
++    for (int i = 0; i < n; ++i) if (v.start[i].MaxedOutDescription != from[i].MaxedOutDescription) return false;
++    return true;
++}
++static void Reset() { g_copied = g_assigned = g_destroyed = g_allocated = g_cleared = 0; }
++#define CHECK(c) if (!(c)) { printf("FAIL line %d\n", __LINE__); return 1; }
++
++int main()
++{
++    Element* data = (Element*)g_rawData;
++    Build(data, 3); Build(g_block, 3);
++    for (int i = 0; i < 3; ++i) data[i].MaxedOutDescription = 100 + i;
++    Words s = { data, data + 3, data + 3 }, t = { 0, 0, 0 };
++    std::vector<Element>& source = *(std::vector<Element>*)&s;
++    std::vector<Element>& target = *(std::vector<Element>*)&t;
++
++    Reset();                                     // grow: no room for three
++    CHECK(&(target = source) == &target);
++    CHECK(g_allocated == 1 && g_cleared == 1 && t.start == g_block && t.end == g_block + 3 && Same(t, data, 3));
++
++    Reset();                                     // self assignment
++    target = target;
++    CHECK(g_allocated == 0 && g_cleared == 0 && g_assigned == 0 && Same(t, data, 3));
++
++    Reset();                                     // shrink: one assigned, two destroyed
++    data[0].MaxedOutDescription = 7;
++    s.finish = data + 1;
++    target = source;
++    CHECK(g_allocated == 0 && g_assigned == 1 && g_levelsAssigned == 1 && Same(t, data, 1));
++
++    Reset();                                     // fill in place: one assigned, two copy-constructed
++    s.finish = data + 3;
++    target = source;
++    CHECK(g_allocated == 0 && g_assigned == 1 && g_copied == 2 && Same(t, data, 3));
++
++    printf("0047857d_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/47/VectorCAbilityTrackLevelDef_Assign_004788ca_test.cpp b/rebuild/tests/00/47/VectorCAbilityTrackLevelDef_Assign_004788ca_test.cpp
+index 699d1bf637..a6a9c39a07 100644
+--- a/rebuild/tests/00/47/VectorCAbilityTrackLevelDef_Assign_004788ca_test.cpp
++++ b/rebuild/tests/00/47/VectorCAbilityTrackLevelDef_Assign_004788ca_test.cpp
+@@ -1,73 +1,126 @@
+-#include "fable_compiler.h"
+-#include <assert.h>
++// Behaviour test for 0x004788CA std::vector<CAbilityTrackLevelDef>::operator=(const vector&): grow (new block, old one cleared), shrink, fill in place, self assignment.
++// Links with the row's object: operator= is declared only. _M_allocate_and_copy, _M_clear, the range _Destroy and the base class are counting stubs.
+ #include <stdio.h>
+-#include <stdlib.h>
+-// BEGIN exact source snapshot SHA256 1c3d9faa04bfe3fd5123622da8dac8f57c8b89d3ad6a89a9a69b9ba368964fa5
+-// 004788ca Vector<CAbilityTrackLevelDef>::Assign
+-// Flags: /O1 /Oy-
+-// Leaf: Assign
+-// Layout: retail 004788ca reads vector pointers at +0,+4,+8; signed pointer differences divide by 72. Element identity follows the constructor vtable and PDB; donor layout differs.
+-#include <stddef.h>
+-#include <new>
+-// Layout: quarantined donor definition differs from retail; retail element size 72 from idiv and constructor increments.
+-class CAbilityTrackLevelDef {
+-public:
+- virtual ~CAbilityTrackLevelDef();unsigned rest[17];
+- CAbilityTrackLevelDef() {}
+- CAbilityTrackLevelDef(const CAbilityTrackLevelDef&);
+- CAbilityTrackLevelDef& operator=(const CAbilityTrackLevelDef&);
+-};
+-struct EmptyTag {};
+-#pragma auto_inline(off)
+-void __fastcall DestroyRange(CAbilityTrackLevelDef* first,CAbilityTrackLevelDef* last){for(;first!=last;++first)first->~CAbilityTrackLevelDef();}
+-#pragma auto_inline(on)
++#include <string.h>
++#include <new.h>
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
++#define FABLE_RETAIL_STLP_VECTOR_CLEAR_DECL
++#define FABLE_RETAIL_STLP_FALSE_TAG_POD
++#define FABLE_RETAIL_STLP_DESTROY_RANGE_FASTCALL_DECL
++#define FABLE_RETAIL_CABILITYTRACKLEVELDEF_VIRTUALS
++#include "fable_string.h"
++#include "engine/CAbilityTrackLevelDef.h"
++#include "engine/CDefString.h"
++#include "stlport/fable_containers.h"
+ 
+-template<class T> class Vector {
+-public:
+- T *begin_, *end_, *limit_;
+- T* AllocateCopy(unsigned n,const T* first,const T* last);
+- void Dispose();
+- static FABLE_FORCEINLINE T* Copy(const T* first,const T* last,T* result) {
+-  for(ptrdiff_t n=last-first;n>0;--n,++first,++result) *result=*first;
+-  return result;
+- }
+- static FABLE_FORCEINLINE T* Construct(const T* first,const T* last,T* result) {
+-  T* current=result;
+-  for(;first!=last;++first,++current) if(current) new(current) T(*first);
+-  return current;
+- }
+- Vector& Assign(const Vector& other) {
+-  if(&other!=this) {
+-   const unsigned n=other.end_-other.begin_;
+-   if(n>unsigned(limit_-begin_)) {
+-    T* fresh=AllocateCopy(n,other.begin_,other.end_); Dispose(); begin_=fresh;limit_=begin_+n;
+-   } else if(unsigned(end_-begin_)>=n) {
+-    T* last=Copy(other.begin_,other.end_,begin_); DestroyRange(last,end_);
+-   } else {
+-    Copy(other.begin_,other.begin_+(end_-begin_),begin_);
+-    Construct(other.begin_+(end_-begin_),other.end_,end_);
+-   }
+-   end_=begin_+n;
+-  }
+-  return *this;
+- }
+-};
+-template Vector<CAbilityTrackLevelDef>& Vector<CAbilityTrackLevelDef>::Assign(const Vector<CAbilityTrackLevelDef>&);
++typedef CAbilityTrackLevelDef Element;
++static int g_copied = 0, g_assigned = 0, g_destroyed = 0;
+ 
+-// END exact source snapshot
+-template<class T> T* Vector<T>::AllocateCopy(unsigned n,const T* first,const T* last) { T* out=(T*)malloc(n*sizeof(T)); Construct(first,last,out); return out; }
+-template<class T> void Vector<T>::Dispose() { free(begin_); }
+-CAbilityTrackLevelDef::CAbilityTrackLevelDef(const CAbilityTrackLevelDef& r) {for(int i=0;i<17;++i)rest[i]=r.rest[i];}
+-CAbilityTrackLevelDef& CAbilityTrackLevelDef::operator=(const CAbilityTrackLevelDef& r) {for(int i=0;i<17;++i)rest[i]=r.rest[i];return *this;}
+-static int destroyed;CAbilityTrackLevelDef::~CAbilityTrackLevelDef(){++destroyed;}
+-int main() {
+- CAbilityTrackLevelDef data[3]; for(int i=0;i<3;++i) {for(int j=0;j<17;++j)data[i].rest[j]=100+i+j;}
+- Vector<CAbilityTrackLevelDef> source={data,data+3,data+3};
+- Vector<CAbilityTrackLevelDef> target={(CAbilityTrackLevelDef*)malloc(sizeof(CAbilityTrackLevelDef)),0,0}; target.end_=target.begin_;target.limit_=target.begin_+1;
+- assert(&target.Assign(source)==&target); assert(target.end_-target.begin_==3);assert(target.begin_[2].rest[0]==102);assert(target.begin_[1].rest[0]==101);
+- CAbilityTrackLevelDef* saved=target.begin_; target.Assign(target);assert(target.begin_==saved);
+- source.end_=data+1;target.Assign(source); assert(target.end_-target.begin_==1);assert(destroyed==2);assert(target.begin_[0].rest[0]==100);
+- source.end_=data+3;target.Assign(source); assert(target.end_-target.begin_==3);assert(target.begin_[2].rest[0]==102);
+- source.end_=source.begin_;target.Assign(source);assert(target.end_==target.begin_);assert(destroyed==5);free(target.begin_);
+- puts("004788ca_TEST PASS");return 0;
+-}
+\ No newline at end of file
++// Link stand-ins for the base chain: the objects hold the element's vftable, so its slots need definitions. Only the copies, the assignments
++// and the destructor are called.
++void CIVCountedPointeeBase::Delete() const { }
++CResource::~CResource() { }
++bool CResource::UnloadResource() { return false; }
++unsigned long CResource::GetUnloadableMemory() const { return 0; }
++bool CResource::IsResourceLoaded() const { return false; }
++void CResource::OnResourceLoaded() { }
++bool CResource::CanAbortResourceLoad(long) const { return false; }
++void CResource::OnResourceLoadAborted() { }
++unsigned long CResource::GetDebugMemoryInUse() const { return 0; }
++void CResource::ResetDebugMemoryInUse() { }
++typedef CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> > SubDefMap;
++CDefClassBase::CDefClassBase(const CDefClassBase& other) : CDefPointeeBase(other) { }
++bool CDefClassBase::UnloadResource() { return false; }
++CDefString CDefClassBase::GetInstantiationName() const { return CDefString(); }
++void CDefClassBase::SetInstantiationName(CDefString) { }
++void CDefClassBase::AddSubDef(const CCharString&, long, long) { }
++void CDefClassBase::RemoveSubDef(const CCharString&) { }
++CDefClassBase::CSubDefInfo* CDefClassBase::GetPSubDefInfo(const CCharString&) { return 0; }
++const CDefClassBase::CSubDefInfo* CDefClassBase::GetPSubDefInfo(const CCharString&) const { return 0; }
++bool CDefClassBase::IsParentDef() const { return false; }
++void CDefClassBase::PostTransfer() { }
++void CDefClassBase::InternalSaveBinary(CDataOutputStream&) { }
++void CDefClassBase::InternalLoadBinary(CDataInputStream&) { }
++void CDefClassBase::Validate(const CValidateDefinitionInitBase&, const CCharString&) const { }
++SubDefMap* CDefClassBase::GetPSubDefInfoMap() { return 0; }
++CParentDefClassBase::CParentDefClassBase(const CParentDefClassBase& other) : CDefClassBase(other) { ++g_copied; }
++CParentDefClassBase& CParentDefClassBase::operator=(const CParentDefClassBase&) { ++g_assigned; return *this; }
++CParentDefClassBase::~CParentDefClassBase() { ++g_destroyed; }
++CDefString CParentDefClassBase::GetInstantiationName() const { return CDefString(); }
++void CParentDefClassBase::SetInstantiationName(CDefString) { }
++void CParentDefClassBase::AddSubDef(const CCharString&, long, long) { }
++void CParentDefClassBase::RemoveSubDef(const CCharString&) { }
++CDefClassBase::CSubDefInfo* CParentDefClassBase::GetPSubDefInfo(const CCharString&) { return 0; }
++const CDefClassBase::CSubDefInfo* CParentDefClassBase::GetPSubDefInfo(const CCharString&) const { return 0; }
++bool CParentDefClassBase::IsParentDef() const { return true; }
++void CParentDefClassBase::InternalSaveBinary(CDataOutputStream&) { }
++void CParentDefClassBase::InternalLoadBinary(CDataInputStream&) { }
++SubDefMap* CParentDefClassBase::GetPSubDefInfoMap() { return 0; }
++
++void CAbilityTrackLevelDef::Transfer(CPersistContext&) { }
++void CAbilityTrackLevelDef::Copy(const CDefClassBase*) { }
++unsigned long CAbilityTrackLevelDef::GetSizeofClass() { return 0; }
++
++static int g_allocated = 0, g_cleared = 0;
++static double g_rawBlock[4 * sizeof(Element) / 8 + 1], g_rawData[3 * sizeof(Element) / 8 + 1], g_rawZero[sizeof(Element) / 8 + 1];
++static Element* const g_block = (Element*)g_rawBlock;
++static void Build(Element* p, int n) { for (int i = 0; i < n; ++i) new (&p[i]) Element(*(const Element*)g_rawZero); }
++namespace std {
++template <> vector<Element>& vector<Element>::operator=(const vector<Element>&);      // the row's object defines it
++template <> template <> Element* vector<Element>::_M_allocate_and_copy<const Element*>(size_type n, const Element* first, const Element* last)
++{
++    ++g_allocated;
++    if (n != 3 || last - first != 3) return 0;
++    for (int i = 0; i < 3; ++i) g_block[i].ExperienceCost = first[i].ExperienceCost;
++    return g_block;
++}
++template <> void vector<Element>::_M_clear() { ++g_cleared; }
++template <> void FABLE_FASTCALL _Destroy<Element*>(Element* first, Element* last) { g_destroyed += last - first; }
++}
++
++struct Words { Element* start; Element* finish; Element* end; };      // the three pointers of the vector
++static bool Same(const Words& v, const Element* from, int n)
++{
++    if (v.finish - v.start != n) return false;
++    for (int i = 0; i < n; ++i) if (v.start[i].ExperienceCost != from[i].ExperienceCost) return false;
++    return true;
++}
++static void Reset() { g_copied = g_assigned = g_destroyed = g_allocated = g_cleared = 0; }
++#define CHECK(c) if (!(c)) { printf("FAIL line %d\n", __LINE__); return 1; }
++
++int main()
++{
++    Element* data = (Element*)g_rawData;
++    Build(data, 3); Build(g_block, 3);
++    for (int i = 0; i < 3; ++i) data[i].ExperienceCost = 100 + i;
++    Words s = { data, data + 3, data + 3 }, t = { 0, 0, 0 };
++    std::vector<Element>& source = *(std::vector<Element>*)&s;
++    std::vector<Element>& target = *(std::vector<Element>*)&t;
++
++    Reset();                                     // grow: no room for three
++    CHECK(&(target = source) == &target);
++    CHECK(g_allocated == 1 && g_cleared == 1 && t.start == g_block && t.end == g_block + 3 && Same(t, data, 3));
++
++    Reset();                                     // self assignment
++    target = target;
++    CHECK(g_allocated == 0 && g_cleared == 0 && g_assigned == 0 && Same(t, data, 3));
++
++    Reset();                                     // shrink: one assigned, two destroyed
++    data[0].ExperienceCost = 7;
++    s.finish = data + 1;
++    target = source;
++    CHECK(g_allocated == 0 && g_assigned == 1 && g_destroyed == 2 && Same(t, data, 1));
++
++    Reset();                                     // fill in place: one assigned, two copy-constructed
++    s.finish = data + 3;
++    target = source;
++    CHECK(g_allocated == 0 && g_assigned == 1 && g_copied == 2 && Same(t, data, 3));
++
++    printf("004788ca_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/47/VectorCAppearanceModifierScalingDef_Assign_0047832d_test.cpp b/rebuild/tests/00/47/VectorCAppearanceModifierScalingDef_Assign_0047832d_test.cpp
+index f712f71d68..592376ab4c 100644
+--- a/rebuild/tests/00/47/VectorCAppearanceModifierScalingDef_Assign_0047832d_test.cpp
++++ b/rebuild/tests/00/47/VectorCAppearanceModifierScalingDef_Assign_0047832d_test.cpp
+@@ -1,73 +1,123 @@
+-#include "fable_compiler.h"
+-#include <assert.h>
++// Behaviour test for 0x0047832D std::vector<CAppearanceModifierScalingDef>::operator=(const vector&): grow (new block, old one cleared), shrink, fill in place, self assignment.
++// Links with the row's object: operator= is declared only. _M_allocate_and_copy, _M_clear and the base class are counting stubs.
+ #include <stdio.h>
+-#include <stdlib.h>
+-// BEGIN exact source snapshot SHA256 1ddf978b65efd68c9dfd1a1d4be0e4e12b8a9a64b7401623e2da1d313f9bcbca
+-// 0047832d Vector<CAppearanceModifierScalingDef>::Assign
+-// Flags: /O1 /Oy-
+-// Leaf: Assign
+-// Layout: retail 0047832d reads vector pointers at +0,+4,+8; signed pointer differences divide by 72. Element identity follows the constructor vtable and PDB; donor layout differs.
+-#include <stddef.h>
+-#include <new>
+-// Layout: quarantined donor definition differs from retail; retail element size 72 from idiv and constructor increments.
+-class CAppearanceModifierScalingDef {
+-public:
+- virtual ~CAppearanceModifierScalingDef();unsigned rest[17];
+- CAppearanceModifierScalingDef() {}
+- CAppearanceModifierScalingDef(const CAppearanceModifierScalingDef&);
+- CAppearanceModifierScalingDef& operator=(const CAppearanceModifierScalingDef&);
+-};
+-struct EmptyTag {};
+-#pragma auto_inline(off)
+-void __fastcall DestroyRange(CAppearanceModifierScalingDef* first,CAppearanceModifierScalingDef* last,const EmptyTag&){for(;first!=last;++first)first->~CAppearanceModifierScalingDef();}
+-#pragma auto_inline(on)
++#include <string.h>
++#include <new.h>
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
++#define FABLE_RETAIL_STLP_VECTOR_CLEAR_DECL
++#define FABLE_RETAIL_STLP_FALSE_TAG_POD
++#include "fable_string.h"
++#include "engine/CAppearanceModifierScalingDef.h"
++#include "engine/CDefString.h"
++#include "stlport/fable_containers.h"
+ 
+-template<class T> class Vector {
+-public:
+- T *begin_, *end_, *limit_;
+- T* AllocateCopy(unsigned n,const T* first,const T* last);
+- void Dispose();
+- static FABLE_FORCEINLINE T* Copy(const T* first,const T* last,T* result) {
+-  for(ptrdiff_t n=last-first;n>0;--n,++first,++result) *result=*first;
+-  return result;
+- }
+- static FABLE_FORCEINLINE T* Construct(const T* first,const T* last,T* result) {
+-  T* current=result;
+-  for(;first!=last;++first,++current) if(current) new(current) T(*first);
+-  return current;
+- }
+- Vector& Assign(const Vector& other) {
+-  if(&other!=this) {
+-   const unsigned n=other.end_-other.begin_;
+-   if(n>unsigned(limit_-begin_)) {
+-    T* fresh=AllocateCopy(n,other.begin_,other.end_); Dispose(); begin_=fresh;limit_=begin_+n;
+-   } else if(unsigned(end_-begin_)>=n) {
+-    T* last=Copy(other.begin_,other.end_,begin_); DestroyRange(last,end_,EmptyTag());
+-   } else {
+-    Copy(other.begin_,other.begin_+(end_-begin_),begin_);
+-    Construct(other.begin_+(end_-begin_),other.end_,end_);
+-   }
+-   end_=begin_+n;
+-  }
+-  return *this;
+- }
+-};
+-template Vector<CAppearanceModifierScalingDef>& Vector<CAppearanceModifierScalingDef>::Assign(const Vector<CAppearanceModifierScalingDef>&);
++typedef CAppearanceModifierScalingDef Element;
++static int g_copied = 0, g_assigned = 0, g_destroyed = 0;
+ 
+-// END exact source snapshot
+-template<class T> T* Vector<T>::AllocateCopy(unsigned n,const T* first,const T* last) { T* out=(T*)malloc(n*sizeof(T)); Construct(first,last,out); return out; }
+-template<class T> void Vector<T>::Dispose() { free(begin_); }
+-CAppearanceModifierScalingDef::CAppearanceModifierScalingDef(const CAppearanceModifierScalingDef& r) {for(int i=0;i<17;++i)rest[i]=r.rest[i];}
+-CAppearanceModifierScalingDef& CAppearanceModifierScalingDef::operator=(const CAppearanceModifierScalingDef& r) {for(int i=0;i<17;++i)rest[i]=r.rest[i];return *this;}
+-static int destroyed;CAppearanceModifierScalingDef::~CAppearanceModifierScalingDef(){++destroyed;}
+-int main() {
+- CAppearanceModifierScalingDef data[3]; for(int i=0;i<3;++i) {for(int j=0;j<17;++j)data[i].rest[j]=100+i+j;}
+- Vector<CAppearanceModifierScalingDef> source={data,data+3,data+3};
+- Vector<CAppearanceModifierScalingDef> target={(CAppearanceModifierScalingDef*)malloc(sizeof(CAppearanceModifierScalingDef)),0,0}; target.end_=target.begin_;target.limit_=target.begin_+1;
+- assert(&target.Assign(source)==&target); assert(target.end_-target.begin_==3);assert(target.begin_[2].rest[0]==102);assert(target.begin_[1].rest[0]==101);
+- CAppearanceModifierScalingDef* saved=target.begin_; target.Assign(target);assert(target.begin_==saved);
+- source.end_=data+1;target.Assign(source); assert(target.end_-target.begin_==1);assert(destroyed==2);assert(target.begin_[0].rest[0]==100);
+- source.end_=data+3;target.Assign(source); assert(target.end_-target.begin_==3);assert(target.begin_[2].rest[0]==102);
+- source.end_=source.begin_;target.Assign(source);assert(target.end_==target.begin_);assert(destroyed==5);free(target.begin_);
+- puts("0047832d_TEST PASS");return 0;
+-}
+\ No newline at end of file
++// Link stand-ins for the base chain: the objects hold the element's vftable, so its slots need definitions. Only the copies, the assignments
++// and the destructor are called.
++void CIVCountedPointeeBase::Delete() const { }
++CResource::~CResource() { }
++bool CResource::UnloadResource() { return false; }
++unsigned long CResource::GetUnloadableMemory() const { return 0; }
++bool CResource::IsResourceLoaded() const { return false; }
++void CResource::OnResourceLoaded() { }
++bool CResource::CanAbortResourceLoad(long) const { return false; }
++void CResource::OnResourceLoadAborted() { }
++unsigned long CResource::GetDebugMemoryInUse() const { return 0; }
++void CResource::ResetDebugMemoryInUse() { }
++typedef CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> > SubDefMap;
++CDefClassBase::CDefClassBase(const CDefClassBase& other) : CDefPointeeBase(other) { }
++bool CDefClassBase::UnloadResource() { return false; }
++CDefString CDefClassBase::GetInstantiationName() const { return CDefString(); }
++void CDefClassBase::SetInstantiationName(CDefString) { }
++void CDefClassBase::AddSubDef(const CCharString&, long, long) { }
++void CDefClassBase::RemoveSubDef(const CCharString&) { }
++CDefClassBase::CSubDefInfo* CDefClassBase::GetPSubDefInfo(const CCharString&) { return 0; }
++const CDefClassBase::CSubDefInfo* CDefClassBase::GetPSubDefInfo(const CCharString&) const { return 0; }
++bool CDefClassBase::IsParentDef() const { return false; }
++void CDefClassBase::PostTransfer() { }
++void CDefClassBase::InternalSaveBinary(CDataOutputStream&) { }
++void CDefClassBase::InternalLoadBinary(CDataInputStream&) { }
++void CDefClassBase::Validate(const CValidateDefinitionInitBase&, const CCharString&) const { }
++SubDefMap* CDefClassBase::GetPSubDefInfoMap() { return 0; }
++CParentDefClassBase::CParentDefClassBase(const CParentDefClassBase& other) : CDefClassBase(other) { ++g_copied; }
++CParentDefClassBase& CParentDefClassBase::operator=(const CParentDefClassBase&) { ++g_assigned; return *this; }
++CParentDefClassBase::~CParentDefClassBase() { ++g_destroyed; }
++CDefString CParentDefClassBase::GetInstantiationName() const { return CDefString(); }
++void CParentDefClassBase::SetInstantiationName(CDefString) { }
++void CParentDefClassBase::AddSubDef(const CCharString&, long, long) { }
++void CParentDefClassBase::RemoveSubDef(const CCharString&) { }
++CDefClassBase::CSubDefInfo* CParentDefClassBase::GetPSubDefInfo(const CCharString&) { return 0; }
++const CDefClassBase::CSubDefInfo* CParentDefClassBase::GetPSubDefInfo(const CCharString&) const { return 0; }
++bool CParentDefClassBase::IsParentDef() const { return true; }
++void CParentDefClassBase::InternalSaveBinary(CDataOutputStream&) { }
++void CParentDefClassBase::InternalLoadBinary(CDataInputStream&) { }
++SubDefMap* CParentDefClassBase::GetPSubDefInfoMap() { return 0; }
++
++void CAppearanceModifierScalingDef::Transfer(CPersistContext&) { }
++void CAppearanceModifierScalingDef::Copy(const CDefClassBase*) { }
++unsigned long CAppearanceModifierScalingDef::GetSizeofClass() { return 0; }
++
++static int g_allocated = 0, g_cleared = 0;
++static double g_rawBlock[4 * sizeof(Element) / 8 + 1], g_rawData[3 * sizeof(Element) / 8 + 1], g_rawZero[sizeof(Element) / 8 + 1];
++static Element* const g_block = (Element*)g_rawBlock;
++static void Build(Element* p, int n) { for (int i = 0; i < n; ++i) new (&p[i]) Element(*(const Element*)g_rawZero); }
++namespace std {
++template <> vector<Element>& vector<Element>::operator=(const vector<Element>&);      // the row's object defines it
++template <> template <> Element* vector<Element>::_M_allocate_and_copy<const Element*>(size_type n, const Element* first, const Element* last)
++{
++    ++g_allocated;
++    if (n != 3 || last - first != 3) return 0;
++    for (int i = 0; i < 3; ++i) g_block[i].Attractiveness = first[i].Attractiveness;
++    return g_block;
++}
++template <> void vector<Element>::_M_clear() { ++g_cleared; }
++}
++
++struct Words { Element* start; Element* finish; Element* end; };      // the three pointers of the vector
++static bool Same(const Words& v, const Element* from, int n)
++{
++    if (v.finish - v.start != n) return false;
++    for (int i = 0; i < n; ++i) if (v.start[i].Attractiveness != from[i].Attractiveness) return false;
++    return true;
++}
++static void Reset() { g_copied = g_assigned = g_destroyed = g_allocated = g_cleared = 0; }
++#define CHECK(c) if (!(c)) { printf("FAIL line %d\n", __LINE__); return 1; }
++
++int main()
++{
++    Element* data = (Element*)g_rawData;
++    Build(data, 3); Build(g_block, 3);
++    for (int i = 0; i < 3; ++i) data[i].Attractiveness = 100 + i;
++    Words s = { data, data + 3, data + 3 }, t = { 0, 0, 0 };
++    std::vector<Element>& source = *(std::vector<Element>*)&s;
++    std::vector<Element>& target = *(std::vector<Element>*)&t;
++
++    Reset();                                     // grow: no room for three
++    CHECK(&(target = source) == &target);
++    CHECK(g_allocated == 1 && g_cleared == 1 && t.start == g_block && t.end == g_block + 3 && Same(t, data, 3));
++
++    Reset();                                     // self assignment
++    target = target;
++    CHECK(g_allocated == 0 && g_cleared == 0 && g_assigned == 0 && Same(t, data, 3));
++
++    Reset();                                     // shrink: one assigned, two destroyed
++    data[0].Attractiveness = 7;
++    s.finish = data + 1;
++    target = source;
++    CHECK(g_allocated == 0 && g_assigned == 1 && g_destroyed == 2 && Same(t, data, 1));
++
++    Reset();                                     // fill in place: one assigned, two copy-constructed
++    s.finish = data + 3;
++    target = source;
++    CHECK(g_allocated == 0 && g_assigned == 1 && g_copied == 2 && Same(t, data, 3));
++
++    printf("0047832d_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/4e/CActiveFile_OnReadFinished_004e1bfb_test.cpp b/rebuild/tests/00/4e/CActiveFile_OnReadFinished_004e1bfb_test.cpp
+index 5c3d965486..8b0596c7f2 100644
+--- a/rebuild/tests/00/4e/CActiveFile_OnReadFinished_004e1bfb_test.cpp
++++ b/rebuild/tests/00/4e/CActiveFile_OnReadFinished_004e1bfb_test.cpp
+@@ -1,2 +1,53 @@
++// Behaviour test for 0x004E1BFB std::vector<std::pair<CCharString, CTCBase::CRegisteredTCInfo>>::_M_clear(): the elements are destroyed as one range (first, last), then the block is freed once, and an empty vector frees nothing.
++// Links with the row's object: the member is declared only; the range destroy and free is the hooked stub below.
+ #include <stdio.h>
+-int main(void){ printf("PASS_004e1bfb\n"); return 0; }
+\ No newline at end of file
++
++static int g_hook = 0;                       // the run-time library frees blocks of its own before main
++static int g_frees = 0;
++static void* g_freed = 0;
++extern "C" void __cdecl free(void* p) { if (g_hook) { ++g_frees; g_freed = p; } }
++
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#define FABLE_RETAIL_STLP_VECTOR_CLEAR_DECL
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCBASE_REGISTRY
++#define FABLE_RETAIL_CCHARSTRING
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CTCBase.h"
++typedef std::pair<CCharString, CTCBase::CRegisteredTCInfo> Element;
++
++static int g_ranges = 0;
++static void* g_first = 0;
++static void* g_last = 0;
++namespace std {
++template <> void FABLE_FASTCALL __destroy_aux<Element*>(Element* first, Element* last, const __false_type&) { ++g_ranges; g_first = first; g_last = last; if (g_frees) g_ranges = 100; }
++}
++
++class CTestVector : public std::vector<Element> {
++public:
++    void Clear() { _M_clear(); }
++};
++
++int main()
++{
++    static char block[64];
++    static Element* words[3] = { (Element*)block, (Element*)(block + 48), (Element*)(block + 64) };      // the three pointers of the vector
++    CTestVector& v = *(CTestVector*)words;
++    g_hook = 1;
++    v.Clear();
++    if (g_ranges != 1 || g_first != block || g_last != block + 48) { printf("FAIL range %d\n", g_ranges); return 1; }   // before the free
++    if (g_frees != 1 || g_freed != block) { printf("FAIL free %d\n", g_frees); return 1; }
++
++    g_frees = 0;
++    g_ranges = 0;
++    words[0] = words[1] = 0;                 // no block
++    v.Clear();
++    if (g_frees != 0) { printf("FAIL empty %d\n", g_frees); return 1; }
++    if (g_ranges != 1 || g_first != 0 || g_last != 0) { printf("FAIL empty range %d\n", g_ranges); return 1; }
++    g_hook = 0;
++    printf("PASS_004e1bfb\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/64/NPlayerGuiCDrawMiniMap_UpdateRegionExitNames_0064dd9a_test.cpp b/rebuild/tests/00/64/NPlayerGuiCDrawMiniMap_UpdateRegionExitNames_0064dd9a_test.cpp
+index 8aef7225fb..9dab6d0453 100644
+--- a/rebuild/tests/00/64/NPlayerGuiCDrawMiniMap_UpdateRegionExitNames_0064dd9a_test.cpp
++++ b/rebuild/tests/00/64/NPlayerGuiCDrawMiniMap_UpdateRegionExitNames_0064dd9a_test.cpp
+@@ -143,6 +143,22 @@ static union { unsigned char b[0x160]; double align; } minimap;
+ 
+ struct Label { C3DVector pos; CCharString name; };   // pair<C3DVector,CCharString>, 0x10 bytes
+ 
++// vector<pair<C3DVector,CCharString> >::_M_insert_overflow 0x00656D5E, called out of line by the row; the block below has room for every label, so it is never reached
++static int grow_calls;
++namespace std {
++struct __false_type { };
++template<class T1, class T2> struct pair { T1 first; T2 second; };
++template<class T> class allocator { };
++template<class T, class A = allocator<T> > class vector {
++public:
++    T* start; T* finish; T* end;
++protected:
++    void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fill_len, bool at_end);
++};
++template<> void vector<pair<C3DVector, CCharString> >::_M_insert_overflow(pair<C3DVector, CCharString>*, const pair<C3DVector, CCharString>&,
++                                                                         const __false_type&, unsigned int, bool) { ++grow_calls; }
++}
++
+ enum Kind { NONE, EXIT, HOOK };
+ static void MakeThing(int i, Kind kind, long map, bool on, bool connected, const char* ename, const char* dname, bool scan = true, const char* cls = "CTCActionUseScriptedHook")
+ {
+@@ -215,6 +231,7 @@ int main()
+     }
+     check(offset_calls == 4 && name_calls == 4 && display_calls == 4, "one name / offset / display lookup per accepted thing");
+     check(g_strings == strings_before - 2 + 4, "temporaries destroyed, stale labels destroyed");
++    check(grow_calls == 0, "the label block is not grown");
+     printf(failures ? "0064dd9a_TEST FAIL\n" : "0064dd9a_TEST PASS\n");
+     return failures ? 1 : 0;
+ }
+\ No newline at end of file
+diff --git a/rebuild/tests/00/65/CActiveFile_OnReadFinished_006568cf_test.cpp b/rebuild/tests/00/65/CActiveFile_OnReadFinished_006568cf_test.cpp
+index 242b544c2f..da5f055787 100644
+--- a/rebuild/tests/00/65/CActiveFile_OnReadFinished_006568cf_test.cpp
++++ b/rebuild/tests/00/65/CActiveFile_OnReadFinished_006568cf_test.cpp
+@@ -1,47 +1,62 @@
+-#include <cstdio>
+-struct AutoTinyActiveFile
+-{
+-    void* resource;
+-    void* reader;
++// Behaviour test for 0x006568CF std::vector<std::pair<C3DVector, CCharString>>::_M_clear(): the elements are destroyed as one range (first, last), then the block is freed once, and an empty vector frees nothing.
++// Links with the row's object: the member is declared only; the range destroy and free is the hooked stub below.
++#include <stdio.h>
++
++static int g_hook = 0;                       // the run-time library frees blocks of its own before main
++static int g_frees = 0;
++static void* g_freed = 0;
++extern "C" void __cdecl free(void* p) { if (g_hook) { ++g_frees; g_freed = p; } }
++
++class CCharString;
++class C3DVector;
++namespace std {
++struct __false_type { };
++template <class _T1, class _T2> struct pair;
++template <class _Tp> class allocator;
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
++public:
++    _Tp* _M_start;
++    _Tp* _M_finish;
++    _Tp* _M_end_of_storage;
++protected:
++    void _M_clear();
+ };
+-static int g_AutoTinyFinishReadCalls = 0;
+-static int g_AutoTinyReleaseResourceCalls = 0;
+-static void* g_AutoTinyFinishedResource = 0;
+-static void* g_AutoTinyFinishedReader = 0;
+-void __fastcall AutoTinyFinishRead_00440bd0(void* resource, void* reader, char* status)
+-{
+-    ++g_AutoTinyFinishReadCalls;
+-    g_AutoTinyFinishedResource = resource;
+-    g_AutoTinyFinishedReader = reader;
+-    *status = 1;
++template <class _ForwardIterator> void __fastcall __destroy_aux(_ForwardIterator, _ForwardIterator, const __false_type&);
+ }
+-void __cdecl AutoTinyReleaseResource(void*)
+-{
+-    ++g_AutoTinyReleaseResourceCalls;
+-}
+-void __fastcall OnReadFinished(AutoTinyActiveFile* self)
+-{
+-    char status;
+-    AutoTinyFinishRead_00440bd0(self->resource, self->reader, &status);
+-    if (self->resource != 0)
+-        AutoTinyReleaseResource(self->resource);
++typedef std::pair<C3DVector, CCharString> Element;
++
++static int g_ranges = 0;
++static void* g_first = 0;
++static void* g_last = 0;
++namespace std {
++template <> void __fastcall __destroy_aux<Element*>(Element* first, Element* last, const __false_type&) { ++g_ranges; g_first = first; g_last = last; if (g_frees) g_ranges = 100; }
+ }
++
++class CTestVector : public std::vector<Element> {
++public:
++    void Clear() { _M_clear(); }
++};
++
+ int main()
+ {
+-    int resource = 0;
+-    int reader = 0;
+-    AutoTinyActiveFile present = {&resource, &reader};
+-    OnReadFinished(&present);
+-    if (g_AutoTinyFinishReadCalls != 1 ||
+-        g_AutoTinyReleaseResourceCalls != 1 ||
+-        g_AutoTinyFinishedResource != &resource ||
+-        g_AutoTinyFinishedReader != &reader)
+-        return 1;
+-    AutoTinyActiveFile absent = {0, &reader};
+-    OnReadFinished(&absent);
+-    if (g_AutoTinyFinishReadCalls != 2 ||
+-        g_AutoTinyReleaseResourceCalls != 1)
+-        return 1;
+-    std::printf("AUTO_TINY_006568cf_TEST PASS\n");
++    static char block[64];
++    CTestVector v;
++    g_hook = 1;
++    v._M_start = (Element*)block;
++    v._M_finish = (Element*)(block + 48);
++    v._M_end_of_storage = (Element*)(block + 64);
++    v.Clear();
++    if (g_ranges != 1 || g_first != block || g_last != block + 48) { printf("FAIL range %d\n", g_ranges); return 1; }   // before the free
++    if (g_frees != 1 || g_freed != block) { printf("FAIL free %d\n", g_frees); return 1; }
++
++    g_frees = 0;
++    g_ranges = 0;
++    v._M_start = 0;                          // no block
++    v._M_finish = 0;
++    v.Clear();
++    if (g_frees != 0) { printf("FAIL empty %d\n", g_frees); return 1; }
++    if (g_ranges != 1 || g_first != 0 || g_last != 0) { printf("FAIL empty range %d\n", g_ranges); return 1; }
++    g_hook = 0;
++    printf("AUTO_TINY_006568cf_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/78/CActiveFile_OnReadFinished_007890c7_test.cpp b/rebuild/tests/00/78/CActiveFile_OnReadFinished_007890c7_test.cpp
+index 9181bdb8c3..4662ef831f 100644
+--- a/rebuild/tests/00/78/CActiveFile_OnReadFinished_007890c7_test.cpp
++++ b/rebuild/tests/00/78/CActiveFile_OnReadFinished_007890c7_test.cpp
+@@ -1,47 +1,62 @@
+-#include <cstdio>
+-struct AutoTinyActiveFile
+-{
+-    void* resource;
+-    void* reader;
++// Behaviour test for 0x007890C7 std::vector<std::pair<CIntelligentPointer<CThing>, long>>::_M_clear(): the elements are destroyed as one range (first, last), then the block is freed once, and an empty vector frees nothing.
++// Links with the row's object: the member is declared only; the range destroy and free is the hooked stub below.
++#include <stdio.h>
++
++static int g_hook = 0;                       // the run-time library frees blocks of its own before main
++static int g_frees = 0;
++static void* g_freed = 0;
++extern "C" void __cdecl free(void* p) { if (g_hook) { ++g_frees; g_freed = p; } }
++
++class CThing;
++template <class T> class CIntelligentPointer;
++namespace std {
++struct __false_type { };
++template <class _T1, class _T2> struct pair;
++template <class _Tp> class allocator;
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
++public:
++    _Tp* _M_start;
++    _Tp* _M_finish;
++    _Tp* _M_end_of_storage;
++protected:
++    void _M_clear();
+ };
+-static int g_AutoTinyFinishReadCalls = 0;
+-static int g_AutoTinyReleaseResourceCalls = 0;
+-static void* g_AutoTinyFinishedResource = 0;
+-static void* g_AutoTinyFinishedReader = 0;
+-void __fastcall AutoTinyFinishRead_004dbe73(void* resource, void* reader, char* status)
+-{
+-    ++g_AutoTinyFinishReadCalls;
+-    g_AutoTinyFinishedResource = resource;
+-    g_AutoTinyFinishedReader = reader;
+-    *status = 1;
++template <class _ForwardIterator> void __fastcall __destroy_aux(_ForwardIterator, _ForwardIterator, const __false_type&);
+ }
+-void __cdecl AutoTinyReleaseResource(void*)
+-{
+-    ++g_AutoTinyReleaseResourceCalls;
+-}
+-void __fastcall OnReadFinished(AutoTinyActiveFile* self)
+-{
+-    char status;
+-    AutoTinyFinishRead_004dbe73(self->resource, self->reader, &status);
+-    if (self->resource != 0)
+-        AutoTinyReleaseResource(self->resource);
++typedef std::pair<CIntelligentPointer<CThing>, long> Element;
++
++static int g_ranges = 0;
++static void* g_first = 0;
++static void* g_last = 0;
++namespace std {
++template <> void __fastcall __destroy_aux<Element*>(Element* first, Element* last, const __false_type&) { ++g_ranges; g_first = first; g_last = last; if (g_frees) g_ranges = 100; }
+ }
++
++class CTestVector : public std::vector<Element> {
++public:
++    void Clear() { _M_clear(); }
++};
++
+ int main()
+ {
+-    int resource = 0;
+-    int reader = 0;
+-    AutoTinyActiveFile present = {&resource, &reader};
+-    OnReadFinished(&present);
+-    if (g_AutoTinyFinishReadCalls != 1 ||
+-        g_AutoTinyReleaseResourceCalls != 1 ||
+-        g_AutoTinyFinishedResource != &resource ||
+-        g_AutoTinyFinishedReader != &reader)
+-        return 1;
+-    AutoTinyActiveFile absent = {0, &reader};
+-    OnReadFinished(&absent);
+-    if (g_AutoTinyFinishReadCalls != 2 ||
+-        g_AutoTinyReleaseResourceCalls != 1)
+-        return 1;
+-    std::printf("AUTO_TINY_007890c7_TEST PASS\n");
++    static char block[64];
++    CTestVector v;
++    g_hook = 1;
++    v._M_start = (Element*)block;
++    v._M_finish = (Element*)(block + 48);
++    v._M_end_of_storage = (Element*)(block + 64);
++    v.Clear();
++    if (g_ranges != 1 || g_first != block || g_last != block + 48) { printf("FAIL range %d\n", g_ranges); return 1; }   // before the free
++    if (g_frees != 1 || g_freed != block) { printf("FAIL free %d\n", g_frees); return 1; }
++
++    g_frees = 0;
++    g_ranges = 0;
++    v._M_start = 0;                          // no block
++    v._M_finish = 0;
++    v.Clear();
++    if (g_frees != 0) { printf("FAIL empty %d\n", g_frees); return 1; }
++    if (g_ranges != 1 || g_first != 0 || g_last != 0) { printf("FAIL empty range %d\n", g_ranges); return 1; }
++    g_hook = 0;
++    printf("AUTO_TINY_007890c7_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}

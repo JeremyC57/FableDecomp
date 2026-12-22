@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""home_change.py <kit> <measure.tsv> <STRONGDEF.txt> : the kit file HOME_CHANGE.tsv (address, from, to, rule), one line per row whose own COMDAT selection
+changes on purpose from NODUPLICATES (a strong home) to ANY (pick-any), with the rule that allows it.
+The file only states a change; for now it may hold the five reverb rows and nothing else (EXTRA_RULES 2026-12-22: the owner lets these five land in the
+compiler-generated form, and such a function is pick-any).
+land_check runs this before step 7d. measure.tsv: address, HEAD object, new object, head leaf, new leaf, for the rows of the file. It stops when a
+line is malformed, names a row that is not in the kit's rows.txt, does not fit the selections measured in the two objects, or when the
+strong-definition check has a CLASH line for the row. leafeq_eh.py reads the same lines for the parent of an EH funclet row (accept)."""
+import os, re, sys
+sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
+FILE = 'HOME_CHANGE.tsv'
+MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530')   # EXTRA_RULES 2026-12-22, five reverb rows
+NAMES = {0: 'NONE', 1: 'NODUPLICATES', 2: 'ANY', 3: 'SAME_SIZE', 4: 'EXACT_MATCH', 5: 'ASSOCIATIVE', 6: 'LARGEST'}
+def name(sel): return NAMES.get(sel, str(sel))
+def read(d):
+    """({address: (from, to, rule)}, errors) of the file in directory d, against the rows.txt beside it; no file is no line"""
+    p = os.path.join(d, FILE)
+    if not os.path.exists(p): return {}, []
+    L = open(p, encoding='utf-8').read().splitlines(); out, bad = {}, []
+    if not L or L[0].split('\t') != ['address', 'from', 'to', 'rule']: bad.append('%s: the header is not address, from, to, rule' % FILE)
+    r = os.path.join(d, 'rows.txt'); rows = set(open(r, encoding='utf-8').read().split()) if os.path.exists(r) else set()
+    for l in L[1:]:
+        q = [x.strip() for x in l.split('\t')]
+        if len(q) != 4 or not re.fullmatch(r'[0-9a-f]{8}', q[0]) or not q[3]: bad.append('%s: not a line of four filled columns: %s' % (FILE, l[:120])); continue
+        if q[0] in out: bad.append('%s: two lines for %s' % (FILE, q[0]))
+        if q[1:3] != ['NODUPLICATES', 'ANY']: bad.append('%s: %s: only NODUPLICATES to ANY can be stated, not %s to %s' % (FILE, q[0], q[1], q[2]))
+        if q[0] not in MAY: bad.append('%s: %s is none of the five rows the file may hold' % (FILE, q[0]))
+        if q[0] not in rows: bad.append('%s: %s is no row of the kit (rows.txt)' % (FILE, q[0]))
+        out[q[0]] = tuple(q[1:])
+    return out, bad
+def accept(d, row, a, b):
+    """(line to print, '') when the selection change a -> b of the row is stated in the kit directory d, else ('', reason); a and b differ"""
+    lines, bad = read(d)
+    if bad: return '', bad[0]
+    if row not in lines: return '', 'no line for %s in %s' % (row, FILE)
+    f, t, rule = lines[row]
+    if (name(a), name(b)) != (f, t): return '', '%s states %s -> %s for %s' % (FILE, f, t, row)
+    return 'HOME_CHANGE %s %s -> %s (%s)' % (row, f, t, rule), ''
+def selection(path, leaf):
+    from leafeq_eh import defs
+    from objeq_rename import coff, N
+    secs, syms = coff(path); d = [y['sec'] for y in syms.values() if N(y['name']) == N(leaf) and y['sec'] > 0]
+    if len(d) != 1: return None
+    return defs(path).get(d[0], (0, 0))[0] if secs[d[0] - 1]['ch'] & 0x1000 else 0
+def main(kit, measure, strongdef):
+    lines, bad = read(kit); seen = set()
+    for l in open(measure, encoding='utf-8').read().splitlines():
+        q = l.split('\t')
+        if len(q) != 5 or q[0] not in lines: continue
+        seen.add(q[0]); f, t, rule = lines[q[0]]; a, b = (selection(p, x) if os.path.exists(p) else None for p, x in ((q[1], q[3]), (q[2], q[4])))
+        if a is None or b is None: bad.append('%s: %s: its function is not found in the %s object' % (FILE, q[0], 'HEAD' if a is None else 'new')); continue
+        if (name(a), name(b)) != (f, t): bad.append('%s: %s: stated %s -> %s, measured %s -> %s' % (FILE, q[0], f, t, name(a), name(b)))
+        else: print('HOME_CHANGE %s %s -> %s, as measured (%s)' % (q[0], f, t, rule))
+    bad += ['%s: %s: no objects to measure' % (FILE, a) for a in sorted(set(lines) - seen)]
+    if lines and not os.path.exists(strongdef): bad.append('%s: no result of the strong-definition check' % FILE)
+    elif lines:
+        for l in open(strongdef, encoding='utf-8', errors='replace').read().splitlines():
+            bad += ['%s: %s: the strong-definition check is not clean: %s' % (FILE, a, l[:200]) for a in lines if l.startswith('CLASH\t') and a in l.lower()]
+    for x in bad: print(x)
+    return 1 if bad else 0
+if __name__ == '__main__':
+    if len(sys.argv) != 4: sys.exit(__doc__)
+    sys.exit(main(*sys.argv[1:4]))
