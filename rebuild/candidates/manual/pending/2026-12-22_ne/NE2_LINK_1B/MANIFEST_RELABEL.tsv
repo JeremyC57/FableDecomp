@@ -1,0 +1,5 @@
+address	module	name	manifest_name_now	manifest_module_now
+005c297a	NInventory::CCategory	`scalar deleting destructor'	ScalarDeletingDtor_005c297a	_global
+00675770	CArray<CRandomAppearanceMorph::CBodyPartMesh>	`scalar deleting destructor'	ScalarDeletingDtor_00675770	_global
+0076b4d0	std::vector<ParticleAndEndPoints>	`scalar deleting destructor'	ScalarDeletingDtor_0076b4d0	_global
+0086ee50	std::vector<CArray<CRandomAppearanceMorph::CBodyPartMesh>>	resize	resize	CRecordVectorVector_0086ee50

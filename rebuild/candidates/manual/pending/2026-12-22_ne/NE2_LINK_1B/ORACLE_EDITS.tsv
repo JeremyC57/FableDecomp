@@ -1,0 +1,5 @@
+address	field	old	new
+005c297a	name	_global::ScalarDeletingDtor_005c297a	NInventory::CCategory::`scalar deleting destructor'
+00675770	name	_global::ScalarDeletingDtor_00675770	CArray<CRandomAppearanceMorph::CBodyPartMesh>::`scalar deleting destructor'
+0076b4d0	name	_global::ScalarDeletingDtor_0076b4d0	std::vector<ParticleAndEndPoints>::`scalar deleting destructor'
+0086ee50	name	CRecordVectorVector_0086ee50::resize	std::vector<CArray<CRandomAppearanceMorph::CBodyPartMesh>>::resize

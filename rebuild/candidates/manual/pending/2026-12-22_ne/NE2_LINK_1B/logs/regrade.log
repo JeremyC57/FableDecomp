@@ -1,0 +1,13 @@
+NE2_LINK_1B at 209c97e642
+catalog edits 4 oracle edits 4
+regrade 8 / 8, rows 7, strict headers + strict leaf
+0086e740   WARN RELOC_NAME: ??0?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@ABV0@@Z -> 00675230 labelled 'std::vector::vector'
+005c297a   WARN SHARED_HEADER_AVAILABLE CCategory (engine/CCategory.h)
+0086eca0   WARN SHARED_HEADER_AVAILABLE CRandomAppearanceMorph (engine/CRandomAppearanceMorph.h)
+0086eca0   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+0086eca0   WARN RELOC_NAME: ??0?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@ABV0@@Z -> 00675230 labelled 'std::vector::vector'
+0086eca0   WARN RELOC_NAME: ??$__uninitialized_copy@PAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PAV1@@std@@YIPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PAV1@00ABU__false_type@0@@Z -> 0086e710 labelled '_global::UninitCopy
+0086eca0   WARN RELOC_NAME: ??$uninitialized_fill_n@PAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@IV1@@std@@YIPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PAV1@IABV1@@Z -> 0086e740 labelled '_global::UninitFillN_CElement12_00
+0086e740   WARN RELOC_NAME: ??0?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@ABV0@@Z -> 00675230 labelled 'std::vector::vector'
+VT NE2_LINK_1B objects 0 ok 0 same_as_HEAD 0 differ 0
+REGRADE_PASS NE2_LINK_1B 12:30:38

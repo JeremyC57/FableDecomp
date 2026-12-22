@@ -1,0 +1,15 @@
+action	symbol	target	witness	note
+rewitness	??1?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@XZ	006755a0	00675820	respell_batch: 0x00675820 still defines this spelling (gate step 3d census, N4_TOOLS1); the line stays
+delete	??1CRecordVector_0086ee50@@QAE@XZ	006755a0	0086ee50	respell_batch NE2_LINK_1B: every binder of this spelling is respelt (0086ee50)
+delete	?CLandscapeBackgroundPatch_dtor_006755a0@@YIXPAVCLandscapeBackgroundPatch@@@Z	006755a0	00675770	respell_batch NE2_LINK_1B: every binder of this spelling is respelt (00675770)
+delete	?CLandscapeBackgroundPatch_dtor_0076b0e0@@YIXPAVCLandscapeBackgroundPatch@@@Z	0076b0e0	0076b4d0	respell_batch NE2_LINK_1B: every binder of this spelling is respelt (0076b4d0)
+delete	?resize@?$CArray@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@@QAEXKABV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@Z	0086ede0	0086c4d0	respell_batch NE2_LINK_1B: every binder of this spelling is respelt (0086c4d0)
+delete	?resize@?$CArray@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@@@QAEXK@Z	0086ea80	0086c4d0	respell_batch NE2_LINK_1B: every binder of this spelling is respelt (0086c4d0)
+delete	?resize@CRecordVectorVector_0086ee50@@QAEXIABUCRecordVector_0086ee50@@@Z	0086ede0	0086ee50	respell_batch NE2_LINK_1B: every binder of this spelling is respelt (0086ee50)
+add	??_GCCategory@NInventory@@QAEPAXI@Z	005c297a	005c297a	respell_batch NE2_LINK_1B: the PDB spelling, bound by 005c297a
+add	??1?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@XZ	006755a0	00675770	respell_batch NE2_LINK_1B: the PDB spelling, bound by 00675770
+add	??_G?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAEPAXI@Z	00675770	00675770	respell_batch NE2_LINK_1B: the PDB spelling, bound by 00675770
+add	??_G?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@QAEPAXI@Z	0076b4d0	0076b4d0	respell_batch NE2_LINK_1B: the PDB spelling, bound by 0076b4d0
+add	?resize@?$vector@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@V?$allocator@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@@std@@@std@@QAEXI@Z	0086ea80	0086c4d0	respell_batch NE2_LINK_1B: the PDB spelling, bound by 0086c4d0
+add	?resize@?$vector@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@V?$allocator@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@std@@@std@@QAEXIABV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@Z	0086ede0	0086c4d0	respell_batch NE2_LINK_1B: the PDB spelling, bound by 0086c4d0
+add	?resize@?$vector@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@V?$allocator@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@std@@@std@@QAEXI@Z	0086ee50	0086ee50	respell_batch NE2_LINK_1B: the PDB spelling, bound by 0086ee50
