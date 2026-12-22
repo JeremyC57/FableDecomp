@@ -1,0 +1,1390 @@
+diff --git a/rebuild/src/compiled/00/c1/CCardPositionsDef_CCardPositionsDef_00c108e0.cpp b/rebuild/src/compiled/00/c1/CCardPositionsDef_CCardPositionsDef_00c108e0.cpp
+index 01dafe8278..f6ac365506 100644
+--- a/rebuild/src/compiled/00/c1/CCardPositionsDef_CCardPositionsDef_00c108e0.cpp
++++ b/rebuild/src/compiled/00/c1/CCardPositionsDef_CCardPositionsDef_00c108e0.cpp
+@@ -1,41 +1,21 @@
+-// CCardPositionsDef::CCardPositionsDef(void*) -- EH-framed constructor: imported base constructor, own vtable (0x012B263C), the imported member at +0xc built from the argument
+-// Leaf: ??0CCardPositionsDef@
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C108E0, oracle length 83 bytes. Built under /EHsc.
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; call [__imp_CBase::CBase] ; mov eax,[argument] ; push eax ; lea ecx,[esi+0Ch] ; mov dword ptr [esp+14h],0 ; mov dword ptr [esi],offset vtable ; call [__imp_CMember::CMember] ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
+-// The base is MSVCR71's `exception` and the member at +0xc a std::string (MSVCP71), both called through
+-// import-address-table slots: the base is constructed on `this` (EH state 0 once it exists), the derived
+-// vtable is stored and the string member is copy-constructed from the argument. The class comes from the
+-// manifest label.
+-// MSVCR71.dll exports `exception` (VC7.1 <exception>: `class _CRTIMP exception`, global namespace) and MSVCP71.dll the
+-// std::string members; both are called through their IAT slots. Bodies are opaque (only the member offsets matter).
+-class __declspec(dllimport) exception {
+-public:
+-    exception();                           // IAT 0x0143FFF8 = MSVCR71.dll!??0exception@@QAE@XZ
+-    exception(const exception&);           // IAT 0x0143FFFC = MSVCR71.dll!??0exception@@QAE@ABV0@@Z
+-    virtual ~exception();                  // IAT 0x01440028 = MSVCR71.dll!??1exception@@UAE@XZ
+-private:
+-    const char* _m_what;
+-    int _m_doFree;
+-};
+-namespace std {
+-template<class _Elem> struct char_traits;
+-template<class _Ty> class allocator;
+-template<class _Elem, class _Traits, class _Ax> class basic_string;
+-template<> class __declspec(dllimport) basic_string<char, char_traits<char>, allocator<char> > {
+-public:
+-    basic_string(const basic_string&);     // IAT 0x0143FFA0 = MSVCP71.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z
+-    ~basic_string();                       // IAT 0x0143FF9C = MSVCP71.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+-private:
+-    unsigned char _body[28];
+-};
+-}
+-
+-class CCardPositionsDef : public exception { public:   // vtable 0x012B263C
+-    std::basic_string<char, std::char_traits<char>, std::allocator<char> > m_positions;   // +0xc
+-    CCardPositionsDef(const std::basic_string<char, std::char_traits<char>, std::allocator<char> >& source);
+-};
++// std::logic_error::logic_error(const std::string&) -- the exception base, then the message copied into _Str
++// Leaf: ??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z
++// Flags: /EHsc /MD
++// Toolset: rtm-vs2003 (the genuine VS .NET 2003 Vc7/include set, SHA-1 tools/decomp_pipeline/libsig/vs2003_include.sha1), as the landed
++//   libpk rows 0x00C28DC0 and 0x00C28E50. /MD makes `exception` the MSVCR71 import and basic_string<char> the MSVCP71 import.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C108E0, 83 bytes.
++// Identity: vtable 0x012B263C is std::logic_error's: CatchableType 0x0136A9DC (type `.?AVlogic_error@std@@`, 0x28 bytes, copy function
++//   0x00C13A00) in the throw chain of ThrowInfo 0x0136AA24 (length_error : logic_error : exception).
++//   The former label CCardPositionsDef was propagated; the PDB class of that name (a definition class, 0x004EBE96) is unrelated.
++// Layout: exception {vptr, _m_what, _m_doFree} (0x0C bytes), then the message string _Str at +0x0C; 0x28 bytes in all.
++// Form: the body comes from <stdexcept>, so the object holds it as a pick-any copy; the function below only makes the compiler emit it.
++#include <new>
++#include <stdexcept>
+ 
+-CCardPositionsDef::CCardPositionsDef(const std::basic_string<char, std::char_traits<char>, std::allocator<char> >& source)
+-    : m_positions(source)
++namespace {
++// Emits the graded copy; not part of retail.
++std::logic_error* EmitLogicErrorConstructor(void* at, const std::string& message)
+ {
+-}
+\ No newline at end of file
++    return new (at) std::logic_error(message);
++}
++}
+diff --git a/rebuild/src/compiled/00/c1/CCardPositionsDef_scalardeletingdestructor_00c109b0.cpp b/rebuild/src/compiled/00/c1/CCardPositionsDef_scalardeletingdestructor_00c109b0.cpp
+index 13c1e5305c..8fe6184b66 100644
+--- a/rebuild/src/compiled/00/c1/CCardPositionsDef_scalardeletingdestructor_00c109b0.cpp
++++ b/rebuild/src/compiled/00/c1/CCardPositionsDef_scalardeletingdestructor_00c109b0.cpp
+@@ -1,39 +1,21 @@
+-// CCardPositionsDef::`scalar deleting destructor'(unsigned int flags) -- the destructor (expanded), then free the object when bit 0 is set
+-// Leaf: ??_GCCardPositionsDef@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C109B0, 30 bytes, thiscall, `ret 4`; calls 00c10940=_unattributed::~CCardPositionsDef_00c10940 ; 00bfe9bc=MSVCR71.DLL::operator_delete.
+-// Naming wave 33 (family ctorB): slot 0 of vtable 0x012B263C (no RTTI), the vtable the landed constructor 0x00C108E0 stores last
+-//   (??0CCardPositionsDef@@QAE@ABV0@@Z (the ctor row is catalogued as CVtable_012b263c::CVtable_012b263c; its Leaf is the PDB symbol), Ego_r.pdb / FableWin.pdb); FableWin.pdb ??_GCCardPositionsDef@@UAEPAXI@Z; FableWin.pdb ??1CCardPositionsDef@@UAE@XZ.
+-//   Was a free __fastcall stand-in (catalog CVtable_012b263c::`scalar deleting destructor').
+-// Shape: the deleting destructor is emitted with the vtable, i.e. in the constructor's TU: the class model and the PDB constructor of
+-//   the landed row 0x00C108E0 (rebuild/src/compiled/00/c1/CCardPositionsDef_CCardPositionsDef_00c108e0.cpp), its own source unchanged. The constructor body is not part of this graded body.
+-class __declspec(dllimport) exception {
+-public:
+-    exception();                           // IAT 0x0143FFF8 = MSVCR71.dll!??0exception@@QAE@XZ
+-    exception(const exception&);           // IAT 0x0143FFFC = MSVCR71.dll!??0exception@@QAE@ABV0@@Z
+-    virtual ~exception();                  // IAT 0x01440028 = MSVCR71.dll!??1exception@@UAE@XZ
+-private:
+-    const char* _m_what;
+-    int _m_doFree;
+-};
+-namespace std {
+-template<class _Elem> struct char_traits;
+-template<class _Ty> class allocator;
+-template<class _Elem, class _Traits, class _Ax> class basic_string;
+-template<> class __declspec(dllimport) basic_string<char, char_traits<char>, allocator<char> > {
+-public:
+-    basic_string(const basic_string&);     // IAT 0x0143FFA0 = MSVCP71.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z
+-    ~basic_string();                       // IAT 0x0143FF9C = MSVCP71.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+-private:
+-    unsigned char _body[28];
+-};
+-}
+-
+-class CCardPositionsDef : public exception { public:   // vtable 0x012B263C
+-    std::basic_string<char, std::char_traits<char>, std::allocator<char> > m_positions;   // +0xc
+-    CCardPositionsDef(const std::basic_string<char, std::char_traits<char>, std::allocator<char> >& source);
+-};
++// std::logic_error::`scalar deleting destructor'(unsigned int) -- slot 0 of the vtable 0x012B263C
++// Leaf: ??_Glogic_error@std@@UAEPAXI@Z
++// Flags: /EHsc /MD
++// Toolset: rtm-vs2003 (the genuine VS .NET 2003 Vc7/include set, SHA-1 tools/decomp_pipeline/libsig/vs2003_include.sha1), as the landed
++//   libpk rows 0x00C28DC0 and 0x00C28E50. /MD makes `exception` the MSVCR71 import and basic_string<char> the MSVCP71 import.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C109B0, 30 bytes.
++// Identity: vtable 0x012B263C is std::logic_error's: CatchableType 0x0136A9DC (type `.?AVlogic_error@std@@`, 0x28 bytes, copy function
++//   0x00C13A00) in the throw chain of ThrowInfo 0x0136AA24 (length_error : logic_error : exception).
++//   The former label CCardPositionsDef was propagated; the PDB class of that name (a definition class, 0x004EBE96) is unrelated.
++// Layout: exception {vptr, _m_what, _m_doFree} (0x0C bytes), then the message string _Str at +0x0C; 0x28 bytes in all.
++// Form: the body is generated from the class in <stdexcept>, so the object holds it as a pick-any copy; the function below only makes the compiler emit it.
++#include <new>
++#include <stdexcept>
+ 
+-CCardPositionsDef::CCardPositionsDef(const std::basic_string<char, std::char_traits<char>, std::allocator<char> >& source)
+-    : m_positions(source)
++namespace {
++// Emits the graded copy; not part of retail.
++std::logic_error* EmitLogicErrorVtable(void* at, const std::string& message)
+ {
+-}
+\ No newline at end of file
++    return new (at) std::logic_error(message);
++}
++}
+diff --git a/rebuild/src/compiled/00/c1/CChunkedFileChunk_CChunkedFileChunk_00c10a10.cpp b/rebuild/src/compiled/00/c1/CChunkedFileChunk_CChunkedFileChunk_00c10a10.cpp
+index 44fea11f40..5dc45ccfe8 100644
+--- a/rebuild/src/compiled/00/c1/CChunkedFileChunk_CChunkedFileChunk_00c10a10.cpp
++++ b/rebuild/src/compiled/00/c1/CChunkedFileChunk_CChunkedFileChunk_00c10a10.cpp
+@@ -1,12 +1,20 @@
+-#include "rebuild_abi.h"
+-// Leaf: ?Dtor@CChunkedFileChunk@@QAEXXZ
+-// CChunkedFileChunk::~CChunkedFileChunk @ 0x00c10a10
+-// [ecx]=vtbl; jmp base_dtor
+-extern void *FableVtbl_CChunkedFileChunk_c10a10[];
+-class CChunkedFileChunk { public: void *vptr; void Dtor(); };
+-extern "C" void FABLE_FASTCALL FableBaseDtor_c10a10(CChunkedFileChunk *self);
+-void CChunkedFileChunk::Dtor()
++// std::length_error::~length_error() -- its vtable, then a tail call of ~logic_error 0x00C10940
++// Leaf: ??1length_error@std@@UAE@XZ
++// Flags: /EHsc /MD
++// Toolset: rtm-vs2003 (the genuine VS .NET 2003 Vc7/include set, SHA-1 tools/decomp_pipeline/libsig/vs2003_include.sha1), as the landed
++//   libpk rows 0x00C28DC0 and 0x00C28E50. /MD makes `exception` the MSVCR71 import and basic_string<char> the MSVCP71 import.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C10A10, 11 bytes.
++// Identity: vtable 0x012B2644 is std::length_error's: CatchableType 0x0136A9F8 (type `.?AVlength_error@std@@`, 0x28 bytes, copy function
++//   0x00C13D20), the first entry of ThrowInfo 0x0136AA24. Its slots are 0x00C109F0 (deleting destructor) and 0x00C109A0 (logic_error::what).
++// Layout: exception {vptr, _m_what, _m_doFree} (0x0C bytes), then the message string _Str at +0x0C; 0x28 bytes in all.
++// Form: the body comes from <stdexcept>, so the object holds it as a pick-any copy; the function below only makes the compiler emit it.
++#include <new>
++#include <stdexcept>
++
++namespace {
++// Emits the graded copy; not part of retail.
++void EmitLengthErrorDestructor(std::length_error* error)
+ {
+-    vptr = (void*)&FableVtbl_CChunkedFileChunk_c10a10;
+-    FableBaseDtor_c10a10(this);
+-}
+\ No newline at end of file
++    error->std::length_error::~length_error();
++}
++}
+diff --git a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c109f0.cpp b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c109f0.cpp
+index 9a24a73caf..326c5dc7e2 100644
+--- a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c109f0.cpp
++++ b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c109f0.cpp
+@@ -1,15 +1,20 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
++// std::length_error::`scalar deleting destructor'(unsigned int) -- slot 0 of the vtable 0x012B2644
++// Leaf: ??_Glength_error@std@@UAEPAXI@Z
++// Flags: /EHsc /MD
++// Toolset: rtm-vs2003 (the genuine VS .NET 2003 Vc7/include set, SHA-1 tools/decomp_pipeline/libsig/vs2003_include.sha1), as the landed
++//   libpk rows 0x00C28DC0 and 0x00C28E50. /MD makes `exception` the MSVCR71 import and basic_string<char> the MSVCP71 import.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C109F0, 30 bytes.
++// Identity: vtable 0x012B2644 is std::length_error's: CatchableType 0x0136A9F8 (type `.?AVlength_error@std@@`, 0x28 bytes, copy function
++//   0x00C13D20), the first entry of ThrowInfo 0x0136AA24. Its slots are 0x00C109F0 (deleting destructor) and 0x00C109A0 (logic_error::what).
++// Layout: exception {vptr, _m_what, _m_doFree} (0x0C bytes), then the message string _Str at +0x0C; 0x28 bytes in all.
++// Form: the body is generated from the class in <stdexcept>, so the object holds it as a pick-any copy; the function below only makes the compiler emit it.
++#include <new>
++#include <stdexcept>
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c10a10(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
++namespace {
++// Emits the graded copy; not part of retail.
++std::length_error* EmitLengthErrorVtable(void* at, const std::string& message)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c10a10(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++    return new (at) std::length_error(message);
++}
++}
+diff --git a/rebuild/src/compiled/00/c1/CVtable012b2644_CVtable012b2644_00c13d20.cpp b/rebuild/src/compiled/00/c1/CVtable012b2644_CVtable012b2644_00c13d20.cpp
+index 8723d4d210..5d1ee9ec2e 100644
+--- a/rebuild/src/compiled/00/c1/CVtable012b2644_CVtable012b2644_00c13d20.cpp
++++ b/rebuild/src/compiled/00/c1/CVtable012b2644_CVtable012b2644_00c13d20.cpp
+@@ -1,25 +1,23 @@
+-// CVtable_012b2644::CVtable_012b2644(CPlayerGui*) -- base CDrawQuickAccessIconsPC(argument) then this class's vtable
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C13D20, oracle length 25 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; push dword ptr [esp+8] ; mov esi,ecx ; call CDrawQuickAccessIconsPC::CDrawQuickAccessIconsPC ; mov dword ptr [esi],offset CVtable_012b2644::`vftable' ; mov eax,esi ; pop esi ; ret 4
+-// One-argument constructor of a polymorphic class that only forwards the argument to its base
+-// constructor @ 0x00C13A00; the compiler then stores this class's vtable (0x012B2644, named
+-// through rtti-vtables.tsv) and returns `this`. One of 12 bodies of this shape.
+-class CPlayerGui;
++// std::length_error::length_error(const std::length_error&) -- the implicit copy constructor
++// Leaf: ??0length_error@std@@QAE@ABV01@@Z
++// Flags: /EHsc /MD
++// Toolset: rtm-vs2003 (the genuine VS .NET 2003 Vc7/include set, SHA-1 tools/decomp_pipeline/libsig/vs2003_include.sha1), as the landed
++//   libpk rows 0x00C28DC0 and 0x00C28E50. /MD makes `exception` the MSVCR71 import and basic_string<char> the MSVCP71 import.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C13D20, 25 bytes.
++// Identity: vtable 0x012B2644 is std::length_error's: CatchableType 0x0136A9F8 (type `.?AVlength_error@std@@`, 0x28 bytes, copy function
++//   0x00C13D20), the first entry of ThrowInfo 0x0136AA24. Its slots are 0x00C109F0 (deleting destructor) and 0x00C109A0 (logic_error::what).
++// Layout: exception {vptr, _m_what, _m_doFree} (0x0C bytes), then the message string _Str at +0x0C; 0x28 bytes in all.
++// Implicit member: <stdexcept> declares no copy constructor for the class, so the compiler generates this one, and the exe names it as the
++//   copy function of the class's CatchableType (0x0136A9F8). Ego_r.pdb, FableWin.pdb and Ego_d.pdb flag it compiler-generated too, on the
++//   record of a newer Dinkumware (another layout). It copies the base (0x00C13A00) and stores the class's vtable.
++// Form: the body is generated from the class in <stdexcept>, so the object holds it as a pick-any copy; the function below only makes the compiler emit it.
++#include <new>
++#include <stdexcept>
+ 
+-struct CDrawQuickAccessIconsPC {
+-    virtual void v00();
+-    CDrawQuickAccessIconsPC(CPlayerGui* argument);            // 0x00C13A00
+-};
+-
+-struct CVtable_012b2644 : CDrawQuickAccessIconsPC {
+-    virtual void v00();
+-    CVtable_012b2644(CPlayerGui* argument);
+-};
+-
+-CVtable_012b2644::CVtable_012b2644(CPlayerGui* argument)
+-    : CDrawQuickAccessIconsPC(argument)
++namespace {
++// Emits the graded copy; not part of retail.
++std::length_error* EmitLengthErrorCopyConstructor(void* at, const std::length_error& other)
+ {
+-}
+\ No newline at end of file
++    return new (at) std::length_error(other);
++}
++}
+diff --git a/rebuild/src/compiled/00/c1/stdlogicerror_what_00c109a0.cpp b/rebuild/src/compiled/00/c1/stdlogicerror_what_00c109a0.cpp
+index 0dc5367d87..34bb55c7f4 100644
+--- a/rebuild/src/compiled/00/c1/stdlogicerror_what_00c109a0.cpp
++++ b/rebuild/src/compiled/00/c1/stdlogicerror_what_00c109a0.cpp
+@@ -1,51 +1,21 @@
+-// std::logic_error::what() const -- Dinkumware (VC7.1) logic_error::what: the message string's characters (_Str.c_str())
++// std::logic_error::what() const -- slot 1 of the vtable 0x012B263C: `return (_Str.c_str());`
+ // Leaf: ?what@logic_error@std@@UBEPBDXZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C109A0, 14 bytes, thiscall: `cmp [ecx+24h],10h ; jb buf ; mov eax,[ecx+10h] ; ret`
+-//   / `lea eax,[ecx+10h] ; ret` -- the small-string test of basic_string::_Myptr().
+-// Identity (proven): slot 1 of the std::logic_error vtable 0x012B263C (RTTI; the length_error vtable 0x012B2644 shares
+-//   the slot), the throw type chain of ThrowInfo 0x0136AA24 being length_error : logic_error : exception. The VC7.1
+-//   <stdexcept> body is `return (_Str.c_str());`, inlined in the libpk TU that throws length_error.
+-// Layout: exception {vptr, _m_what, _m_doFree} (12 bytes, global namespace in VC7.1), then the Dinkumware string _Str
+-//   at +0x0c: _Alval +0x0c, _Bx (16-byte buffer / pointer) +0x10, _Mysize +0x20, _Myres +0x24. Hand model of the
+-//   VC7.1 headers (the real <stdexcept> drags MSVCP71 imports into the object).
+-class exception {                               // VC7.1 <exception>: global ::exception
+-public:
+-    virtual ~exception();
+-    virtual const char* what() const;
+-private:
+-    const char* _m_what;                        // +0x04
+-    int         _m_doFree;                      // +0x08
+-};
++// Flags: /EHsc /MD
++// Toolset: rtm-vs2003 (the genuine VS .NET 2003 Vc7/include set, SHA-1 tools/decomp_pipeline/libsig/vs2003_include.sha1), as the landed
++//   libpk rows 0x00C28DC0 and 0x00C28E50. /MD makes `exception` the MSVCR71 import and basic_string<char> the MSVCP71 import.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C109A0, 14 bytes.
++// Identity: vtable 0x012B263C is std::logic_error's: CatchableType 0x0136A9DC (type `.?AVlogic_error@std@@`, 0x28 bytes, copy function
++//   0x00C13A00) in the throw chain of ThrowInfo 0x0136AA24 (length_error : logic_error : exception).
++//   The std::length_error vtable 0x012B2644 shares the slot.
++// Layout: exception {vptr, _m_what, _m_doFree} (0x0C bytes), then the message string _Str at +0x0C; 0x28 bytes in all.
++// Form: the body comes from <stdexcept>, so the object holds it as a pick-any copy; the function below only makes the compiler emit it.
++#include <new>
++#include <stdexcept>
+ 
+-namespace std {
+-
+-class allocator_char { };                       // the empty _Alval
+-
+-class string {                                  // basic_string<char> data words (VC7.1 Dinkumware)
+-public:
+-    enum { _BUF_SIZE = 16 };
+-    const char* c_str() const { return _Myptr(); }
+-private:
+-    const char* _Myptr() const { return (_BUF_SIZE <= _Myres ? _Bx._Ptr : _Bx._Buf); }
+-    allocator_char _Alval;                      // +0x00
+-    union _Bxty {
+-        char  _Buf[_BUF_SIZE];
+-        char* _Ptr;
+-    } _Bx;                                      // +0x04
+-    unsigned int _Mysize;                       // +0x14
+-    unsigned int _Myres;                        // +0x18
+-};
+-
+-class logic_error : public exception {
+-public:
+-    virtual const char* what() const;
+-private:
+-    string _Str;                                // +0x0c
+-};
+-
+-const char* logic_error::what() const
++namespace {
++// Emits the graded copy; not part of retail.
++std::logic_error* EmitLogicErrorVtable(void* at, const std::string& message)
+ {
+-    return (_Str.c_str());
++    return new (at) std::logic_error(message);
++}
+ }
+-
+-}   // namespace std
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c1/stdvector_Xlen_00c13840.cpp b/rebuild/src/compiled/00/c1/stdvector_Xlen_00c13840.cpp
+index 9c0c69703f..1a0ca31463 100644
+--- a/rebuild/src/compiled/00/c1/stdvector_Xlen_00c13840.cpp
++++ b/rebuild/src/compiled/00/c1/stdvector_Xlen_00c13840.cpp
+@@ -1,7 +1,9 @@
+ // std::vector::_Xlen() const -- VC7.1 Dinkumware vector's length-overflow thrower: `throw length_error("vector<T> too long")` (the message becomes a std::string temporary, the logic_error base copies it into its _Str)
+ // Bounds: int3-after-noreturn row, landed against the N+1 span: int3-after-noreturn: every instruction matches (relocations masked); VC7.1 emits the 0xCC after the final `call _CxxThrowException` that the chunk cutter stripped, land against the N+1 span
+-// Leaf: ?_Xlen@?$vector@
+-// Flags: /EHsc
++// Leaf: ?_Xlen@?$vector@PAUPKCRequest_00c14560@@V?$allocator@PAUPKCRequest_00c14560@@@std@@@std@@QBEXXZ
++// Flags: /EHsc /MD
++// Toolset: rtm-vs2003 (the genuine VS .NET 2003 Vc7/include set, SHA-1 tools/decomp_pipeline/libsig/vs2003_include.sha1), as the landed
++//   libpk rows 0x00C28DC0 and 0x00C28E50.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C13840, 112 bytes + the int3 after the noreturn call, __fastcall
+ //   (`this` unused), EH-framed (handler 0x01211892).
+ // Identity: the libpk audio library uses VC7.1's own Dinkumware STL (MSVCP71 basic_string imports): the string
+@@ -14,50 +16,9 @@
+ //   the length_error vtable store before the throw; the string temporary lives at esp+0, the 0x28-byte length_error at
+ //   esp+0x1c.
+ // Label correction: the catalog's `StdVector_ThrowTooLongException` is descriptive; the PDB-style name is vector<T>::_Xlen.
+-class exception {
+-public:
+-    __declspec(dllimport) exception();                       // MSVCR71 import 0x0143FFF8
+-    __declspec(dllimport) exception(const exception&);
+-    __declspec(dllimport) virtual ~exception();
+-    __declspec(dllimport) virtual const char* what() const;
+-private:
+-    const char* _m_what;
+-    int _m_doFree;
+-};
++#include <stdexcept>
+ 
+ namespace std {
+-template<class _Elem> struct char_traits { };
+-template<class _Ty> class allocator { };
+-
+-template<class _Elem, class _Traits, class _Ax> class basic_string {     // 0x1c bytes
+-public:
+-    __declspec(dllimport) basic_string(const _Elem* _Ptr);              // MSVCP71 import 0x0143FF98
+-    __declspec(dllimport) basic_string(const basic_string& _Right);     // MSVCP71 import 0x0143FFA0
+-    __declspec(dllimport) ~basic_string();
+-    __declspec(dllimport) const _Elem* c_str() const;
+-private:
+-    _Ax _Alval;
+-    union { _Elem _Buf[16]; _Elem* _Ptr; } _Bx;
+-    unsigned int _Mysize;
+-    unsigned int _Myres;
+-};
+-typedef basic_string<char, char_traits<char>, allocator<char> > string;
+-
+-class logic_error : public exception {                                   // vtable 0x012B263C
+-public:
+-    explicit logic_error(const string& _Message) : _Str(_Message) { }
+-    virtual ~logic_error() throw() { }
+-    virtual const char* what() const throw() { return (_Str.c_str()); }
+-private:
+-    string _Str;
+-};
+-
+-class length_error : public logic_error {                                // vtable 0x012B2644
+-public:
+-    explicit length_error(const string& _Message) : logic_error(_Message) { }
+-    virtual ~length_error() throw() { }
+-};
+-
+ template<class _Ty, class _Ax = allocator<_Ty> > class vector {
+ public:
+     void _Xlen() const;
+@@ -74,4 +35,4 @@ template<class _Ty, class _Ax> void vector<_Ty, _Ax>::_Xlen() const
+ }
+ 
+ struct PKCRequest_00c14560;
+-template class std::vector<PKCRequest_00c14560*>;
+\ No newline at end of file
++template class std::vector<PKCRequest_00c14560*>;
+diff --git a/rebuild/src/compiled/00/c1/stdvector_Xlen_00c138f0.cpp b/rebuild/src/compiled/00/c1/stdvector_Xlen_00c138f0.cpp
+index 101aef92c1..28cfe931b5 100644
+--- a/rebuild/src/compiled/00/c1/stdvector_Xlen_00c138f0.cpp
++++ b/rebuild/src/compiled/00/c1/stdvector_Xlen_00c138f0.cpp
+@@ -1,7 +1,9 @@
+ // std::vector::_Xlen() const -- VC7.1 Dinkumware vector's length-overflow thrower: `throw length_error("vector<T> too long")` (the message becomes a std::string temporary, the logic_error base copies it into its _Str)
+ // Bounds: int3-after-noreturn row, landed against the N+1 span: int3-after-noreturn: every instruction matches (relocations masked); VC7.1 emits the 0xCC after the final `call _CxxThrowException` that the chunk cutter stripped, land against the N+1 span
+-// Leaf: ?_Xlen@?$vector@
+-// Flags: /EHsc
++// Leaf: ?_Xlen@?$vector@PAUPKCRequest_00c14630@@V?$allocator@PAUPKCRequest_00c14630@@@std@@@std@@QBEXXZ
++// Flags: /EHsc /MD
++// Toolset: rtm-vs2003 (the genuine VS .NET 2003 Vc7/include set, SHA-1 tools/decomp_pipeline/libsig/vs2003_include.sha1), as the landed
++//   libpk rows 0x00C28DC0 and 0x00C28E50.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C138F0, 112 bytes + the int3 after the noreturn call, __fastcall
+ //   (`this` unused), EH-framed (handler 0x012118B2).
+ // Identity: the libpk audio library uses VC7.1's own Dinkumware STL (MSVCP71 basic_string imports): the string
+@@ -14,50 +16,9 @@
+ //   the length_error vtable store before the throw; the string temporary lives at esp+0, the 0x28-byte length_error at
+ //   esp+0x1c.
+ // Label correction: the catalog's `StdVector_ThrowTooLongExceptionVariant` is descriptive; the PDB-style name is vector<T>::_Xlen.
+-class exception {
+-public:
+-    __declspec(dllimport) exception();                       // MSVCR71 import 0x0143FFF8
+-    __declspec(dllimport) exception(const exception&);
+-    __declspec(dllimport) virtual ~exception();
+-    __declspec(dllimport) virtual const char* what() const;
+-private:
+-    const char* _m_what;
+-    int _m_doFree;
+-};
++#include <stdexcept>
+ 
+ namespace std {
+-template<class _Elem> struct char_traits { };
+-template<class _Ty> class allocator { };
+-
+-template<class _Elem, class _Traits, class _Ax> class basic_string {     // 0x1c bytes
+-public:
+-    __declspec(dllimport) basic_string(const _Elem* _Ptr);              // MSVCP71 import 0x0143FF98
+-    __declspec(dllimport) basic_string(const basic_string& _Right);     // MSVCP71 import 0x0143FFA0
+-    __declspec(dllimport) ~basic_string();
+-    __declspec(dllimport) const _Elem* c_str() const;
+-private:
+-    _Ax _Alval;
+-    union { _Elem _Buf[16]; _Elem* _Ptr; } _Bx;
+-    unsigned int _Mysize;
+-    unsigned int _Myres;
+-};
+-typedef basic_string<char, char_traits<char>, allocator<char> > string;
+-
+-class logic_error : public exception {                                   // vtable 0x012B263C
+-public:
+-    explicit logic_error(const string& _Message) : _Str(_Message) { }
+-    virtual ~logic_error() throw() { }
+-    virtual const char* what() const throw() { return (_Str.c_str()); }
+-private:
+-    string _Str;
+-};
+-
+-class length_error : public logic_error {                                // vtable 0x012B2644
+-public:
+-    explicit length_error(const string& _Message) : logic_error(_Message) { }
+-    virtual ~length_error() throw() { }
+-};
+-
+ template<class _Ty, class _Ax = allocator<_Ty> > class vector {
+ public:
+     void _Xlen() const;
+@@ -74,4 +35,4 @@ template<class _Ty, class _Ax> void vector<_Ty, _Ax>::_Xlen() const
+ }
+ 
+ struct PKCRequest_00c14630;
+-template class std::vector<PKCRequest_00c14630*>;
+\ No newline at end of file
++template class std::vector<PKCRequest_00c14630*>;
+diff --git a/rebuild/src/compiled/00/c1/unattributed_CCardPositionsDef00c10940_00c10940.cpp b/rebuild/src/compiled/00/c1/unattributed_CCardPositionsDef00c10940_00c10940.cpp
+index 7f34b5d39b..783fe60228 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_CCardPositionsDef00c10940_00c10940.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_CCardPositionsDef00c10940_00c10940.cpp
+@@ -1,39 +1,21 @@
+-// CCardPositionsDef::~CCardPositionsDef() -- EH-framed destructor: own vtable (0x012B263C), the imported member at +0xc destroyed, then the imported base destructor
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C10940, oracle length 84 bytes. Built under /EHsc.
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov dword ptr [esi],offset vtable ; lea ecx,[esi+0Ch] ; mov dword ptr [esp+10h],0 ; call [__imp_CMember::~CMember] ; mov ecx,esi ; mov dword ptr [esp+10h],-1 ; call [__imp_CBase::~CBase] ; mov ecx,[esp+8] ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+-// The destructor of the class constructed at 0x00C108E0: the std::string member (MSVCP71) and the
+-// `exception` base (MSVCR71) are destroyed through import-address-table slots. The member at +0xc
+-// goes first (EH state 0 while the base is alive), then the base (state -1). The manifest label (a
+-// persist-context name) is propagated garbage for this body; the class is the one named by the vtable.
+-// MSVCR71.dll exports `exception` (VC7.1 <exception>: `class _CRTIMP exception`, global namespace) and MSVCP71.dll the
+-// std::string members; both are called through their IAT slots. Bodies are opaque (only the member offsets matter).
+-class __declspec(dllimport) exception {
+-public:
+-    exception();                           // IAT 0x0143FFF8 = MSVCR71.dll!??0exception@@QAE@XZ
+-    exception(const exception&);           // IAT 0x0143FFFC = MSVCR71.dll!??0exception@@QAE@ABV0@@Z
+-    virtual ~exception();                  // IAT 0x01440028 = MSVCR71.dll!??1exception@@UAE@XZ
+-private:
+-    const char* _m_what;
+-    int _m_doFree;
+-};
+-namespace std {
+-template<class _Elem> struct char_traits;
+-template<class _Ty> class allocator;
+-template<class _Elem, class _Traits, class _Ax> class basic_string;
+-template<> class __declspec(dllimport) basic_string<char, char_traits<char>, allocator<char> > {
+-public:
+-    basic_string(const basic_string&);     // IAT 0x0143FFA0 = MSVCP71.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z
+-    ~basic_string();                       // IAT 0x0143FF9C = MSVCP71.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+-private:
+-    unsigned char _body[28];
+-};
+-}
+-
+-struct CCardPositionsDef_00c10940 : exception {   // vtable 0x012B263C
+-    std::basic_string<char, std::char_traits<char>, std::allocator<char> > m_positions;   // +0xc
+-    ~CCardPositionsDef_00c10940();
+-};
++// std::logic_error::~logic_error() -- _Str destroyed, then the exception base
++// Leaf: ??1logic_error@std@@UAE@XZ
++// Flags: /EHsc /MD
++// Toolset: rtm-vs2003 (the genuine VS .NET 2003 Vc7/include set, SHA-1 tools/decomp_pipeline/libsig/vs2003_include.sha1), as the landed
++//   libpk rows 0x00C28DC0 and 0x00C28E50. /MD makes `exception` the MSVCR71 import and basic_string<char> the MSVCP71 import.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C10940, 84 bytes.
++// Identity: vtable 0x012B263C is std::logic_error's: CatchableType 0x0136A9DC (type `.?AVlogic_error@std@@`, 0x28 bytes, copy function
++//   0x00C13A00) in the throw chain of ThrowInfo 0x0136AA24 (length_error : logic_error : exception).
++//   The former label CCardPositionsDef was propagated; the PDB class of that name (a definition class, 0x004EBE96) is unrelated.
++// Layout: exception {vptr, _m_what, _m_doFree} (0x0C bytes), then the message string _Str at +0x0C; 0x28 bytes in all.
++// Form: the body comes from <stdexcept>, so the object holds it as a pick-any copy; the function below only makes the compiler emit it.
++#include <new>
++#include <stdexcept>
+ 
+-CCardPositionsDef_00c10940::~CCardPositionsDef_00c10940()
++namespace {
++// Emits the graded copy; not part of retail.
++void EmitLogicErrorDestructor(std::logic_error* error)
+ {
+-}
+\ No newline at end of file
++    error->std::logic_error::~logic_error();
++}
++}
+diff --git a/rebuild/src/compiled/00/c1/unattributed_CCardPositionsDef00c13a00_00c13a00.cpp b/rebuild/src/compiled/00/c1/unattributed_CCardPositionsDef00c13a00_00c13a00.cpp
+index a40fd9a099..2ad422fa79 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_CCardPositionsDef00c13a00_00c13a00.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_CCardPositionsDef00c13a00_00c13a00.cpp
+@@ -1,39 +1,24 @@
+-// CCardPositionsDef_00c13a00::CCardPositionsDef_00c13a00(const CCardPositionsDef_00c13a00&) -- EH-framed copy constructor: the imported base copied, own vtable (0x012B263C), the imported member at +0xc copied from the other's
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C13A00, oracle length 89 bytes. Built under /EHsc.
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; push edi ; mov edi,[other] ; mov esi,ecx ; push edi ; mov [esp+0Ch],esi ; call [__imp_CBase::CBase(const CBase&)] ; add edi,0Ch ; push edi ; lea ecx,[esi+0Ch] ; mov dword ptr [esp+18h],0 ; mov dword ptr [esi],offset vtable ; call [__imp_CMember::CMember(const CMember&)] ; mov ecx,[esp+0Ch] ; pop edi ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
+-// The copy-constructor counterpart of 0x00C108E0 (same vtable): the `exception` base (MSVCR71) and the
+-// std::string member (MSVCP71) are copied through import-address-table slots. `other` is kept in edi
+-// and advanced to its member. The class is named by address.
+-// MSVCR71.dll exports `exception` (VC7.1 <exception>: `class _CRTIMP exception`, global namespace) and MSVCP71.dll the
+-// std::string members; both are called through their IAT slots. Bodies are opaque (only the member offsets matter).
+-class __declspec(dllimport) exception {
+-public:
+-    exception();                           // IAT 0x0143FFF8 = MSVCR71.dll!??0exception@@QAE@XZ
+-    exception(const exception&);           // IAT 0x0143FFFC = MSVCR71.dll!??0exception@@QAE@ABV0@@Z
+-    virtual ~exception();                  // IAT 0x01440028 = MSVCR71.dll!??1exception@@UAE@XZ
+-private:
+-    const char* _m_what;
+-    int _m_doFree;
+-};
+-namespace std {
+-template<class _Elem> struct char_traits;
+-template<class _Ty> class allocator;
+-template<class _Elem, class _Traits, class _Ax> class basic_string;
+-template<> class __declspec(dllimport) basic_string<char, char_traits<char>, allocator<char> > {
+-public:
+-    basic_string(const basic_string&);     // IAT 0x0143FFA0 = MSVCP71.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z
+-    ~basic_string();                       // IAT 0x0143FF9C = MSVCP71.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+-private:
+-    unsigned char _body[28];
+-};
+-}
+-
+-struct CCardPositionsDef_00c13a00 : exception {   // vtable 0x012B263C
+-    std::basic_string<char, std::char_traits<char>, std::allocator<char> > m_positions;   // +0xc
+-    CCardPositionsDef_00c13a00(const CCardPositionsDef_00c13a00& other);
+-};
++// std::logic_error::logic_error(const std::logic_error&) -- the implicit copy constructor
++// Leaf: ??0logic_error@std@@QAE@ABV01@@Z
++// Flags: /EHsc /MD
++// Toolset: rtm-vs2003 (the genuine VS .NET 2003 Vc7/include set, SHA-1 tools/decomp_pipeline/libsig/vs2003_include.sha1), as the landed
++//   libpk rows 0x00C28DC0 and 0x00C28E50. /MD makes `exception` the MSVCR71 import and basic_string<char> the MSVCP71 import.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C13A00, 89 bytes.
++// Identity: vtable 0x012B263C is std::logic_error's: CatchableType 0x0136A9DC (type `.?AVlogic_error@std@@`, 0x28 bytes, copy function
++//   0x00C13A00) in the throw chain of ThrowInfo 0x0136AA24 (length_error : logic_error : exception).
++//   The former label CCardPositionsDef was propagated; the PDB class of that name (a definition class, 0x004EBE96) is unrelated.
++// Layout: exception {vptr, _m_what, _m_doFree} (0x0C bytes), then the message string _Str at +0x0C; 0x28 bytes in all.
++// Implicit member: <stdexcept> declares no copy constructor for the class, so the compiler generates this one, and the exe names it as the
++//   copy function of the class's CatchableType (0x0136A9DC). Ego_r.pdb, FableWin.pdb and Ego_d.pdb flag it compiler-generated too, on the
++//   record of a newer Dinkumware (another layout). It copies the base and _Str and stores the class's vtable.
++// Form: the body is generated from the class in <stdexcept>, so the object holds it as a pick-any copy; the function below only makes the compiler emit it.
++#include <new>
++#include <stdexcept>
+ 
+-CCardPositionsDef_00c13a00::CCardPositionsDef_00c13a00(const CCardPositionsDef_00c13a00& other)
+-    : exception(other), m_positions(other.m_positions)
++namespace {
++// Emits the graded copy; not part of retail.
++std::logic_error* EmitLogicErrorCopyConstructor(void* at, const std::logic_error& other)
+ {
+-}
+\ No newline at end of file
++    return new (at) std::logic_error(other);
++}
++}
+diff --git a/rebuild/src/compiled/00/c2/PKCHandleBasedMemoryPool_PartialDefragment_00c28870.cpp b/rebuild/src/compiled/00/c2/PKCHandleBasedMemoryPool_PartialDefragment_00c28870.cpp
+index 562ef5bcde..ecb2e377dd 100644
+--- a/rebuild/src/compiled/00/c2/PKCHandleBasedMemoryPool_PartialDefragment_00c28870.cpp
++++ b/rebuild/src/compiled/00/c2/PKCHandleBasedMemoryPool_PartialDefragment_00c28870.cpp
+@@ -1,7 +1,9 @@
+ // PKCHandleBasedMemoryPool::PartialDefragment(long size) -- make room for `size` bytes without a full defragment: first grow the largest free area by moving its movable neighbours away; then walk the free lists from the largest area's bucket down, trying (at most MaxBlocksToTryOnPartialDefrag) small free areas not tried before: grow each until it fits, remembering the ones that would not grow; 1 when a free area of `size` exists
+ // Leaf: ?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z
+ // Link-first (strong-copy rows, 2026-12-22): TestIfAreaIsGrowable 0x00C28120 is declared only; the row's strong second body is gone.
+-// Flags: /EHsc
++// Flags: /EHsc /Gr /MD
++// Toolset: rtm-vs2003 (the genuine VS .NET 2003 Vc7/include set, SHA-1 tools/decomp_pipeline/libsig/vs2003_include.sha1), as the landed
++//   libpk rows 0x00C28DC0 and 0x00C28E50.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C28870, 522 bytes, thiscall `ret 4`, EH-framed (state 0: the vector of tried areas).
+ //   Callers: Allocate 0x00C28C20 (twice; it binds this spelling). The libpk build of the engine's
+ //   CHandleBasedMemoryPool::PartialDefragment (Ego_r.pdb `?PartialDefragment@CHandleBasedMemoryPool@@QAE_NJ@Z`, engine copy
+@@ -10,7 +12,7 @@
+ // Callees: FindLargestFreeArea @ 0x00C28050 (same-TU body: VC7.1 then knows it keeps ecx, so TestIfAreaIsGrowable and the
+ //   first GrowFreeArea run on the ecx it left), TestIfAreaIsGrowable(CHeader*, long) @ 0x00C28120, GrowFreeArea(CHeader*&)
+ //   @ 0x00C286F0 (landed under the catalog's "PartialDefragment" file name), UpdateLargestFreeArea @ 0x00C28080,
+-//   std::vector<CHeader*>::push_back @ 0x00C29B30 (Dinkumware, declared), operator delete 0x00BFE9BC (the vector's _Tidy).
++//   std::vector<CHeader*>::push_back @ 0x00C29B30 (genuine <vector>), operator delete 0x00BFE9BC (the vector's _Tidy).
+ // Layout: this library's pool (landed Allocate 0x00C28C20 / MoveArea 0x00C28580): MaxBlocksToTryOnPartialDefrag at +0x2c,
+ //   free lists at +0x3c; modelled locally.
+ // Shape: one `result` for both halves (1 when the largest free area already fits, else the free-list walk's verdict), returned
+@@ -22,7 +24,7 @@
+ //   being grown lives in the dead `size` argument slot (size stays in ebp) because GrowFreeArea takes it by reference and the
+ //   same-TU bodies show VC7.1 that nothing else writes it; the clamp `cap < 0xff ? cap : 0xff` puts the 0xff arm out of line;
+ //   `blocksTried` is declared before the vector (its zero store comes first).
+-void __cdecl operator delete(void* block) throw();           // 0x00BFE9BC (Dinkumware <new>: _THROW0, so the vector's _Tidy cannot throw)
++#include <vector>
+ 
+ struct CHeader {                                // PKCHandleBasedMemoryPool::CHeader, 32 bytes in front of every area
+     void*          Resource;                    // +0x00
+@@ -37,253 +39,6 @@ struct CHeader {                                // PKCHandleBasedMemoryPool::CHe
+     CHeader*       NextContiguous;              // +0x1c
+ };
+ 
+-typedef unsigned int size_t;
+-extern "C" __declspec(dllimport) void* __cdecl memmove(void* dest, const void* src, size_t count);   // IAT 0x01440144 (MSVCR71)
+-void* __cdecl operator new(size_t size);                                                            // 0x00BFEA1A
+-
+-// VC7.1 Dinkumware <vector> as the landed push_back 0x00C29B30 / _Insert_n 0x00C295B0 / _Xlen 0x00C28E50 model it (the same
+-// translation unit instantiates them, so the tried-area vector's address never leaves this TU: VC7.1 then knows that
+-// TestIfAreaIsGrowable and GrowFreeArea cannot touch it and keeps its _Myfirst in a register across them, reloading it only
+-// after push_back).
+-class exception {
+-public:
+-    __declspec(dllimport) exception();                       // MSVCR71 import 0x0143FFF8
+-    __declspec(dllimport) exception(const exception&);
+-    __declspec(dllimport) virtual ~exception();
+-    __declspec(dllimport) virtual const char* what() const;
+-private:
+-    const char* _m_what;
+-    int _m_doFree;
+-};
+-
+-namespace std {
+-template<class _Elem> struct char_traits { };
+-template<class _Ty> class allocator {
+-public:
+-    typedef _Ty* pointer;
+-    typedef unsigned int size_type;
+-    template<class _Other> struct rebind { typedef allocator<_Other> other; };
+-    allocator() { }
+-    allocator(const allocator<_Ty>&) { }
+-    pointer allocate(size_type _Count) { return ((pointer)operator new(_Count * sizeof (_Ty))); }
+-    void deallocate(pointer _Ptr, size_type) { operator delete(_Ptr); }
+-    size_type max_size() const { size_type _Count = (size_type)(-1) / sizeof (_Ty); return (0 < _Count ? _Count : 1); }
+-};
+-
+-template<class _Elem, class _Traits, class _Ax> class basic_string {     // 0x1c bytes
+-public:
+-    __declspec(dllimport) basic_string(const _Elem* _Ptr);              // MSVCP71 import 0x0143FF98
+-    __declspec(dllimport) basic_string(const basic_string& _Right);     // MSVCP71 import 0x0143FFA0
+-    __declspec(dllimport) ~basic_string();
+-    __declspec(dllimport) const _Elem* c_str() const;
+-private:
+-    _Ax _Alval;
+-    union { _Elem _Buf[16]; _Elem* _Ptr; } _Bx;
+-    unsigned int _Mysize;
+-    unsigned int _Myres;
+-};
+-typedef basic_string<char, char_traits<char>, allocator<char> > string;
+-
+-class logic_error : public exception {                                   // vtable 0x012B263C
+-public:
+-    explicit logic_error(const string& _Message) : _Str(_Message) { }
+-    virtual ~logic_error() throw() { }
+-    virtual const char* what() const throw() { return (_Str.c_str()); }
+-private:
+-    string _Str;
+-};
+-class length_error : public logic_error {                                // vtable 0x012B2644
+-public:
+-    explicit length_error(const string& _Message) : logic_error(_Message) { }
+-    virtual ~length_error() throw() { }
+-};
+-
+-struct _Nonscalar_ptr_iterator_tag { };
+-struct _Scalar_ptr_iterator_tag { };
+-struct random_access_iterator_tag { };
+-template<class _Category, class _Ty, class _Diff, class _Pointer, class _Reference>
+-struct iterator { };
+-template<class _Ty, class _Diff, class _Pointer, class _Reference>
+-struct _Ranit : public iterator<random_access_iterator_tag, _Ty, _Diff, _Pointer, _Reference> { };
+-template<class _T1, class _T2> inline _Nonscalar_ptr_iterator_tag _Ptr_cat(_T1&, _T2&)
+-{
+-    _Nonscalar_ptr_iterator_tag _Cat;
+-    return (_Cat);
+-}
+-template<class _Ty> inline _Scalar_ptr_iterator_tag _Ptr_cat(_Ty**, _Ty**)
+-{
+-    _Scalar_ptr_iterator_tag _Cat;
+-    return (_Cat);
+-}
+-template<class _FwdIt, class _Ty> void fill(_FwdIt _First, _FwdIt _Last, const _Ty& _Val);                // 0x00C28FC0 (out of line)
+-template<class _BidIt1, class _BidIt2> _BidIt2 copy_backward(_BidIt1 _First, _BidIt1 _Last, _BidIt2 _Dest);  // 0x00C29290 (out of line)
+-template<class _OutIt, class _Diff, class _Ty> inline void fill_n(_OutIt _First, _Diff _Count, const _Ty& _Val)
+-{
+-    for (; 0 < _Count; --_Count, ++_First)
+-        *_First = _Val;
+-}
+-template<class _Ty1, class _Ty2, class _Alloc> inline
+-_Ty2 _Uninit_copy(_Ty1 _First, _Ty1 _Last, _Ty2 _Dest, _Alloc&, _Scalar_ptr_iterator_tag)
+-{
+-    size_t _Count = (size_t)(_Last - _First);
+-    return ((_Ty2)memmove(&*_Dest, &*_First, _Count * sizeof (*_First)) + _Count);
+-}
+-template<class _InIt, class _FwdIt, class _Alloc> inline
+-_FwdIt _Uninitialized_copy(_InIt _First, _InIt _Last, _FwdIt _Dest, _Alloc& _Al)
+-{
+-    return (_Uninit_copy(_First, _Last, _Dest, _Al, _Ptr_cat(_First, _Dest)));
+-}
+-template<class _FwdIt, class _Diff, class _Tval, class _Alloc>
+-void __fastcall _Uninit_fill_n(_FwdIt _First, _Diff _Count, const _Tval& _Val, _Alloc& _Al, _Nonscalar_ptr_iterator_tag);
+-template<class _Ty, class _Diff, class _Tval, class _Alloc> inline
+-void _Uninit_fill_n(_Ty** _First, _Diff _Count, const _Tval& _Val, _Alloc&, _Scalar_ptr_iterator_tag)
+-{
+-    fill_n(_First, _Count, _Val);
+-}
+-template<class _FwdIt, class _Diff, class _Tval, class _Alloc> inline
+-void _Uninitialized_fill_n(_FwdIt _First, _Diff _Count, const _Tval& _Val, _Alloc& _Al)
+-{
+-    _Uninit_fill_n(_First, _Count, _Val, _Al, _Ptr_cat(_First, _First));
+-}
+-
+-template<class _Ty, class _Alloc> class _Vector_val {
+-protected:
+-    _Vector_val(_Alloc _Al = _Alloc()) : _Alval(_Al) { }
+-    typedef typename _Alloc::template rebind<_Ty>::other _Alty;
+-    _Alty _Alval;                                                        // +0x00 (empty, padded to a word)
+-};
+-
+-template<class _Ty, class _Ax = allocator<_Ty> > class vector : public _Vector_val<_Ty, _Ax> {
+-public:
+-    typedef unsigned int size_type;
+-    typedef int difference_type;
+-    typedef _Ty* _Tptr;
+-    typedef _Ty& reference;
+-    typedef _Ty* pointer;
+-    typedef const _Ty* _Ctptr;
+-    typedef const _Ty& const_reference;
+-    class const_iterator : public _Ranit<_Ty, difference_type, _Ctptr, const_reference> {
+-    public:                                  // VC7.1: the vector's own iterators wrap one pointer, no user copy constructor
+-        const_iterator() { _Myptr = 0; }
+-        const_iterator(_Tptr _Ptr) { _Myptr = _Ptr; }
+-        reference operator*() const { return (*_Myptr); }
+-        const_iterator& operator+=(difference_type _Off) { _Myptr += _Off; return (*this); }
+-        const_iterator operator+(difference_type _Off) const { const_iterator _Tmp = *this; return (_Tmp += _Off); }
+-        difference_type operator-(const const_iterator& _Right) const { return (_Myptr - _Right._Myptr); }
+-        _Tptr _Myptr;
+-    };
+-    class iterator : public const_iterator {
+-    public:
+-        iterator() { }
+-        iterator(pointer _Ptr) : const_iterator(_Ptr) { }
+-        reference operator*() const { return (*this->_Myptr); }
+-        iterator& operator+=(difference_type _Off) { this->_Myptr += _Off; return (*this); }
+-        iterator operator+(difference_type _Off) const { iterator _Tmp = *this; return (_Tmp += _Off); }
+-    };
+-    vector() : _Vector_val<_Ty, _Ax>() { _Buy(0); }
+-    ~vector() { _Tidy(); }
+-    iterator begin() { return (iterator(_Myfirst)); }
+-    iterator end() { return (iterator(_Mylast)); }
+-    size_type size() const { return (_Myfirst == 0 ? 0 : _Mylast - _Myfirst); }
+-    size_type capacity() const { return (_Myfirst == 0 ? 0 : _Myend - _Myfirst); }
+-    size_type max_size() const { return (this->_Alval.max_size()); }
+-    reference operator[](size_type _Pos) { return (*(begin() + _Pos)); }
+-    void push_back(const _Ty& _Val)                                      // 0x00C29B30
+-    {
+-        if (size() < capacity())
+-            _Mylast = _Ufill(_Mylast, 1, _Val);
+-        else
+-            insert(end(), _Val);
+-    }
+-    iterator insert(iterator _Where, const _Ty& _Val)
+-    {
+-        size_type _Off = size() == 0 ? 0 : _Where - begin();
+-        _Insert_n(_Where, (size_type)1, _Val);
+-        return (begin() + _Off);
+-    }
+-protected:
+-    bool _Buy(size_type _Capacity)
+-    {
+-        _Myfirst = 0, _Mylast = 0, _Myend = 0;
+-        if (_Capacity == 0)
+-            return (false);
+-        else if (max_size() < _Capacity)
+-            _Xlen();
+-        else {
+-            _Myfirst = this->_Alval.allocate(_Capacity);
+-            _Mylast = _Myfirst;
+-            _Myend = _Myfirst + _Capacity;
+-        }
+-        return (true);
+-    }
+-    void _Tidy()
+-    {
+-        if (_Myfirst != 0)
+-            this->_Alval.deallocate(_Myfirst, _Myend - _Myfirst);
+-        _Myfirst = 0, _Mylast = 0, _Myend = 0;
+-    }
+-    void _Insert_n(iterator _Where, size_type _Count, const _Ty& _Val);  // 0x00C295B0 (body below)
+-    template<class _Iter> pointer _Ucopy(_Iter _First, _Iter _Last, pointer _Ptr)
+-    {
+-        return (_Uninitialized_copy(_First, _Last, _Ptr, this->_Alval));
+-    }
+-    pointer _Ufill(pointer _Ptr, size_type _Count, const _Ty& _Val)
+-    {
+-        _Uninitialized_fill_n(_Ptr, _Count, _Val, this->_Alval);
+-        return (_Ptr + _Count);
+-    }
+-    __declspec(noreturn) void _Xlen() const;                             // 0x00C28E50 (body below)
+-    pointer _Myfirst;                                                    // +0x04
+-    pointer _Mylast;                                                     // +0x08
+-    pointer _Myend;                                                      // +0x0c
+-};
+-
+-template<class _Ty, class _Ax> void vector<_Ty, _Ax>::_Xlen() const
+-{
+-    throw length_error("vector<T> too long");
+-}
+-
+-template<class _Ty, class _Ax>
+-void vector<_Ty, _Ax>::_Insert_n(iterator _Where, size_type _Count, const _Ty& _Val)
+-{
+-    _Ty _Tmp = _Val;
+-    size_type _Capacity = capacity();
+-
+-    if (_Count == 0)
+-        ;
+-    else if (max_size() - size() < _Count)
+-        _Xlen();
+-    else if (_Capacity < size() + _Count) {
+-        _Capacity = max_size() - _Capacity / 2 < _Capacity ? 0 : _Capacity + _Capacity / 2;
+-        if (_Capacity < size() + _Count)
+-            _Capacity = size() + _Count;
+-        pointer _Newvec = this->_Alval.allocate(_Capacity);
+-        pointer _Ptr = _Newvec;
+-
+-        _Ptr = _Ucopy(_Myfirst, _Where._Myptr, _Newvec);
+-        _Ptr = _Ufill(_Ptr, _Count, _Tmp);
+-        _Ucopy(_Where._Myptr, _Mylast, _Ptr);
+-
+-        _Count += size();
+-        if (_Myfirst != 0)
+-            this->_Alval.deallocate(_Myfirst, _Myend - _Myfirst);
+-        _Myend = _Newvec + _Capacity;
+-        _Mylast = _Newvec + _Count;
+-        _Myfirst = _Newvec;
+-    } else if ((size_type)(_Mylast - _Where._Myptr) < _Count) {
+-        _Ucopy(_Where._Myptr, _Mylast, _Where._Myptr + _Count);
+-        _Ufill(_Mylast, _Count - (_Mylast - _Where._Myptr), _Tmp);
+-        _Mylast += _Count;
+-        fill(_Where._Myptr, _Mylast - _Count, _Tmp);
+-    } else {
+-        pointer _Oldend = _Mylast;
+-        _Mylast = _Ucopy(_Oldend - _Count, _Oldend, _Mylast);
+-        copy_backward(_Where._Myptr, _Oldend - _Count, _Oldend);
+-        fill(_Where._Myptr, _Where._Myptr + _Count, _Tmp);
+-    }
+-}
+-}
+-
+ class PKCHandleBasedMemoryPool { public:                 // this library's pool variant (see Layout)
+     virtual void MoveResource(void* resource, long handle, void* from, void* to, unsigned long size);   // slot 0
+     virtual int  CanMoveResource(void* resource, long handle);                                        // slot 1
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211400_01211400.cpp b/rebuild/src/compiled/01/21/global_Unwind01211400_01211400.cpp
+index 754fa528d1..80ebf6b174 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01211400_01211400.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211400_01211400.cpp
+@@ -1,8 +1,10 @@
+-// EH unwind funclet @ 0x01211400 of CCardPositionsDef::CCardPositionsDef_CCardPositionsDef_00c108e0 (parent @ 0x00C108E0): VC7.1 emits the
++// EH unwind funclet @ 0x01211400 of std::logic_error::logic_error(const std::string&) (parent @ 0x00C108E0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 9 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01211400, oracle length 9 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+-//        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+-#include "../src/compiled/00/c1/CCardPositionsDef_CCardPositionsDef_00c108e0.cpp"
+\ No newline at end of file
++//        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
++// Flags: /EHsc /MD
++// Toolset: rtm-vs2003 (the parent's: the genuine VS .NET 2003 <stdexcept>)
++#include "../src/compiled/00/c1/CCardPositionsDef_CCardPositionsDef_00c108e0.cpp"
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211420_01211420.cpp b/rebuild/src/compiled/01/21/global_Unwind01211420_01211420.cpp
+index 12c0f7d5b9..2ee95b3297 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01211420_01211420.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211420_01211420.cpp
+@@ -1,8 +1,10 @@
+-// EH unwind funclet @ 0x01211420 of _unattributed::unattributed_CCardPositionsDef00c10940_00c10940 (parent @ 0x00C10940): VC7.1 emits the
++// EH unwind funclet @ 0x01211420 of std::logic_error::~logic_error() (parent @ 0x00C10940): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 9 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01211420, oracle length 9 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+-//        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+-#include "../src/compiled/00/c1/unattributed_CCardPositionsDef00c10940_00c10940.cpp"
+\ No newline at end of file
++//        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
++// Flags: /EHsc /MD
++// Toolset: rtm-vs2003 (the parent's: the genuine VS .NET 2003 <stdexcept>)
++#include "../src/compiled/00/c1/unattributed_CCardPositionsDef00c10940_00c10940.cpp"
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211880_01211880.cpp b/rebuild/src/compiled/01/21/global_Unwind01211880_01211880.cpp
+index dac8d1f6ba..07585c184a 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01211880_01211880.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211880_01211880.cpp
+@@ -7,4 +7,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01211880, oracle length 9 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
+-#include "../src/compiled/00/c1/stdvector_Xlen_00c13840.cpp"
+\ No newline at end of file
++// Flags: /EHsc /MD
++// Toolset: rtm-vs2003 (the parent's: the genuine VS .NET 2003 <stdexcept>)
++#include "../src/compiled/00/c1/stdvector_Xlen_00c13840.cpp"
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211889_01211889.cpp b/rebuild/src/compiled/01/21/global_Unwind01211889_01211889.cpp
+index da8bbf7bb1..a6ef3e7c10 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01211889_01211889.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211889_01211889.cpp
+@@ -7,4 +7,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01211889, oracle length 9 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x9) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
+-#include "../src/compiled/00/c1/stdvector_Xlen_00c13840.cpp"
+\ No newline at end of file
++// Flags: /EHsc /MD
++// Toolset: rtm-vs2003 (the parent's: the genuine VS .NET 2003 <stdexcept>)
++#include "../src/compiled/00/c1/stdvector_Xlen_00c13840.cpp"
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012118a0_012118a0.cpp b/rebuild/src/compiled/01/21/global_Unwind012118a0_012118a0.cpp
+index 0e7a26dfa6..2c6e4e7e93 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind012118a0_012118a0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012118a0_012118a0.cpp
+@@ -7,4 +7,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x012118A0, oracle length 9 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
+-#include "../src/compiled/00/c1/stdvector_Xlen_00c138f0.cpp"
+\ No newline at end of file
++// Flags: /EHsc /MD
++// Toolset: rtm-vs2003 (the parent's: the genuine VS .NET 2003 <stdexcept>)
++#include "../src/compiled/00/c1/stdvector_Xlen_00c138f0.cpp"
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012118a9_012118a9.cpp b/rebuild/src/compiled/01/21/global_Unwind012118a9_012118a9.cpp
+index 278037f29e..2a3c94900e 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind012118a9_012118a9.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012118a9_012118a9.cpp
+@@ -7,4 +7,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x012118A9, oracle length 9 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x9) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
+-#include "../src/compiled/00/c1/stdvector_Xlen_00c138f0.cpp"
+\ No newline at end of file
++// Flags: /EHsc /MD
++// Toolset: rtm-vs2003 (the parent's: the genuine VS .NET 2003 <stdexcept>)
++#include "../src/compiled/00/c1/stdvector_Xlen_00c138f0.cpp"
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012118c0_012118c0.cpp b/rebuild/src/compiled/01/21/global_Unwind012118c0_012118c0.cpp
+index dadeea761a..5b14d5cabd 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind012118c0_012118c0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012118c0_012118c0.cpp
+@@ -1,8 +1,10 @@
+-// EH unwind funclet @ 0x012118C0 of _unattributed::unattributed_CCardPositionsDef00c13a00_00c13a00 (parent @ 0x00C13A00): VC7.1 emits the
++// EH unwind funclet @ 0x012118C0 of std::logic_error::logic_error(const std::logic_error&) (parent @ 0x00C13A00): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 9 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x012118C0, oracle length 9 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+-//        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+-#include "../src/compiled/00/c1/unattributed_CCardPositionsDef00c13a00_00c13a00.cpp"
+\ No newline at end of file
++//        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
++// Flags: /EHsc /MD
++// Toolset: rtm-vs2003 (the parent's: the genuine VS .NET 2003 <stdexcept>)
++#include "../src/compiled/00/c1/unattributed_CCardPositionsDef00c13a00_00c13a00.cpp"
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012134d1_012134d1.cpp b/rebuild/src/compiled/01/21/global_Unwind012134d1_012134d1.cpp
+index b351248255..7957fa5659 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind012134d1_012134d1.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012134d1_012134d1.cpp
+@@ -7,4 +7,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x012134D1, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
+-#include "../src/compiled/00/c2/PKCHandleBasedMemoryPool_PartialDefragment_00c28870.cpp"
+\ No newline at end of file
++// Flags: /EHsc /Gr /MD
++// Toolset: rtm-vs2003 (the parent's: the genuine VS .NET 2003 <vector>)
++#include "../src/compiled/00/c2/PKCHandleBasedMemoryPool_PartialDefragment_00c28870.cpp"
+diff --git a/rebuild/tests/00/c1/CCardPositionsDef_CCardPositionsDef_00c108e0_test.cpp b/rebuild/tests/00/c1/CCardPositionsDef_CCardPositionsDef_00c108e0_test.cpp
+index 07584e2c08..9af56afb81 100644
+--- a/rebuild/tests/00/c1/CCardPositionsDef_CCardPositionsDef_00c108e0_test.cpp
++++ b/rebuild/tests/00/c1/CCardPositionsDef_CCardPositionsDef_00c108e0_test.cpp
+@@ -1,10 +1,18 @@
++// Behaviour test for std::logic_error::logic_error(const std::string&) @ 0x00C108E0: the message is copied, on the class of the genuine <stdexcept>.
+ #include <cstdio>
+-static int g_b = 0, g_m = 0; struct B { virtual void v() {} unsigned char b[8]; B() { ++g_b; } ~B() {} }; struct M { unsigned char b[4]; M(void*) { ++g_m; } ~M() {} }; struct X : B { M m; X(void* s) : m(s) {} };
+-static bool Check() { X x(0); return g_b == 1 && g_m == 1; }
++#include <cstring>
++#include <new>
++#include <stdexcept>
+ 
+ int main()
+ {
+-    if (!Check()) { std::printf("00c108e0_TEST FAIL\n"); return 1; }
++    std::string text("a message that is longer than the small-string buffer");
++    std::logic_error e(text);
++    if (!(std::strcmp(e.what(), text.c_str()) == 0)) { std::printf("00c108e0 FAIL 3\n"); return 1; }
++    if (!(e.what() != text.c_str())) { std::printf("00c108e0 FAIL 4\n"); return 1; }
++    if (!(sizeof(e) == 0x28)) { std::printf("00c108e0 FAIL 5\n"); return 1; }
++    std::logic_error s(std::string("short"));
++    if (!(std::strcmp(s.what(), "short") == 0)) { std::printf("00c108e0 FAIL 7\n"); return 1; }
+     std::printf("00c108e0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/CCardPositionsDef_scalardeletingdestructor_00c109b0_test.cpp b/rebuild/tests/00/c1/CCardPositionsDef_scalardeletingdestructor_00c109b0_test.cpp
+index 9b2466d38b..2f5b391d06 100644
+--- a/rebuild/tests/00/c1/CCardPositionsDef_scalardeletingdestructor_00c109b0_test.cpp
++++ b/rebuild/tests/00/c1/CCardPositionsDef_scalardeletingdestructor_00c109b0_test.cpp
+@@ -1,2 +1,18 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c109b0\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for std::logic_error's deleting destructor @ 0x00C109B0, called through the exception base: object and message are freed, on the class of the genuine <stdexcept>.
++#include <cstdio>
++#include <cstring>
++#include <new>
++#include <stdexcept>
++
++#include <cstdlib>
++static int g_live = 0;
++void* operator new(std::size_t n) { ++g_live; return std::malloc(n); }
++void operator delete(void* p) { if (p) { --g_live; std::free(p); } }
++
++int main()
++{
++    { std::exception* e = new std::logic_error(std::string("a message that is longer than the small-string buffer")); if (g_live < 1) return 1; delete e; }
++    if (!(g_live == 0)) { std::printf("00c109b0 FAIL 2\n"); return 1; }
++    std::printf("PASS_00c109b0\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c1/CChunkedFileChunk_CChunkedFileChunk_00c10a10_test.cpp b/rebuild/tests/00/c1/CChunkedFileChunk_CChunkedFileChunk_00c10a10_test.cpp
+index 1792d8b93a..d011fce248 100644
+--- a/rebuild/tests/00/c1/CChunkedFileChunk_CChunkedFileChunk_00c10a10_test.cpp
++++ b/rebuild/tests/00/c1/CChunkedFileChunk_CChunkedFileChunk_00c10a10_test.cpp
+@@ -1,10 +1,20 @@
+-#include "rebuild_abi.h"
++// Behaviour test for std::length_error::~length_error() @ 0x00C10A10: the base destructor releases the message copy, on the class of the genuine <stdexcept>.
+ #include <cstdio>
+-static int g_base=0;
+-void *FableVtbl_CChunkedFileChunk_c10a10[4];
+-class CChunkedFileChunk { public: void *vptr; void Dtor(); };
+-extern "C" void FABLE_FASTCALL FableBaseDtor_c10a10(CChunkedFileChunk *self){ g_base=1; }
+-void CChunkedFileChunk::Dtor(){ vptr=(void*)&FableVtbl_CChunkedFileChunk_c10a10; FableBaseDtor_c10a10(this); }
+-int main(){ CChunkedFileChunk o; o.Dtor();
+- if(o.vptr!=(void*)&FableVtbl_CChunkedFileChunk_c10a10||g_base!=1){std::printf("B1\n");return 1;}
+- std::printf("DT_c10a10_OK\n"); return 0; }
+\ No newline at end of file
++#include <cstring>
++#include <new>
++#include <stdexcept>
++
++#include <cstdlib>
++static int g_live = 0;
++void* operator new(std::size_t n) { ++g_live; return std::malloc(n); }
++void operator delete(void* p) { if (p) { --g_live; std::free(p); } }
++
++int main()
++{
++    int before;
++    { std::string text("a message that is longer than the small-string buffer"); before = g_live; { std::length_error e(text); if (g_live <= before) before = -1; } if (g_live != before) before = -1; }
++    if (!(before >= 0)) { std::printf("00c10a10 FAIL 3\n"); return 1; }
++    if (!(g_live == 0)) { std::printf("00c10a10 FAIL 4\n"); return 1; }
++    std::printf("DT_c10a10_OK\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c109f0_test.cpp b/rebuild/tests/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c109f0_test.cpp
+index 2095e85994..eabd7800e8 100644
+--- a/rebuild/tests/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c109f0_test.cpp
++++ b/rebuild/tests/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c109f0_test.cpp
+@@ -1,55 +1,18 @@
++// Behaviour test for std::length_error's deleting destructor @ 0x00C109F0, called through the exception base: object and message are freed, on the class of the genuine <stdexcept>.
+ #include <cstdio>
++#include <cstring>
++#include <new>
++#include <stdexcept>
+ 
+-class CLandscapeBackgroundPatch { public:
+-    void* vftable;
+-    int destroyed;
+-};
+-
+-static int g_freed = 0;
+-static CLandscapeBackgroundPatch* g_last_dtor = 0;
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c10a10(CLandscapeBackgroundPatch* self)
+-{
+-    g_last_dtor = self;
+-    self->destroyed = 1;
+-}
+-
+-void operator delete(void* p)
+-{
+-    g_freed = 1;
+-    (void)p;
+-}
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c10a10(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
++#include <cstdlib>
++static int g_live = 0;
++void* operator new(std::size_t n) { ++g_live; return std::malloc(n); }
++void operator delete(void* p) { if (p) { --g_live; std::free(p); } }
+ 
+ int main()
+ {
+-    CLandscapeBackgroundPatch a;
+-    a.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r = CLandscapeBackgroundPatch_vector_deleting_destructor(&a, 0, 0);
+-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
+-        std::printf("FAIL no-free path\n");
+-        return 1;
+-    }
+-
+-    CLandscapeBackgroundPatch b;
+-    b.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r2 = CLandscapeBackgroundPatch_vector_deleting_destructor(&b, 0, 1);
+-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
+-        std::printf("FAIL free path\n");
+-        return 1;
+-    }
+-
++    { std::exception* e = new std::length_error(std::string("a message that is longer than the small-string buffer")); if (g_live < 1) return 1; delete e; }
++    if (!(g_live == 0)) { std::printf("00c109f0 FAIL 2\n"); return 1; }
+     std::printf("CLandscapeBackgroundPatch_00c109f0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/CVtable012b2644_CVtable012b2644_00c13d20_test.cpp b/rebuild/tests/00/c1/CVtable012b2644_CVtable012b2644_00c13d20_test.cpp
+index 1b3e642968..b824f3e3ef 100644
+--- a/rebuild/tests/00/c1/CVtable012b2644_CVtable012b2644_00c13d20_test.cpp
++++ b/rebuild/tests/00/c1/CVtable012b2644_CVtable012b2644_00c13d20_test.cpp
+@@ -1,10 +1,19 @@
++// Behaviour test for std::length_error's copy constructor @ 0x00C13D20: the message is copied and the vtable set, on the class of the genuine <stdexcept>.
+ #include <cstdio>
+-static void* g_a = 0; struct Base { virtual void v00() {} Base(void* a) { g_a = a; } };
+-struct D : Base { virtual void v00() {} D(void* a) : Base(a) {} };
++#include <cstring>
++#include <new>
++#include <stdexcept>
++
+ int main()
+ {
+-    int x; D d(&x); if (g_a != &x) { std::printf("00c13d20_TEST FAIL\n"); return 1; }
+-
++    std::length_error a((std::string("a message that is longer than the small-string buffer")));
++    std::length_error b(a);
++    if (!(std::strcmp(b.what(), a.what()) == 0)) { std::printf("00c13d20 FAIL 3\n"); return 1; }
++    if (!(b.what() != a.what())) { std::printf("00c13d20 FAIL 4\n"); return 1; }
++    if (!(*(void**)&b == *(void**)&a)) { std::printf("00c13d20 FAIL 5\n"); return 1; }
++    if (!(sizeof(b) == 0x28)) { std::printf("00c13d20 FAIL 6\n"); return 1; }
++    std::logic_error o((std::string("x")));
++    if (!(*(void**)&b != *(void**)&o)) { std::printf("00c13d20 FAIL 8\n"); return 1; }
+     std::printf("00c13d20_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/stdlogicerror_what_00c109a0_test.cpp b/rebuild/tests/00/c1/stdlogicerror_what_00c109a0_test.cpp
+index 227af094cc..7df771b7cb 100644
+--- a/rebuild/tests/00/c1/stdlogicerror_what_00c109a0_test.cpp
++++ b/rebuild/tests/00/c1/stdlogicerror_what_00c109a0_test.cpp
+@@ -1,17 +1,19 @@
+-// behaviour test for 00c109a0 (standalone copy of the model)
++// Behaviour test for std::logic_error::what() const @ 0x00C109A0: the short (in-object) and the long (heap) message, on the class of the genuine <stdexcept>.
+ #include <cstdio>
+ #include <cstring>
+-
+-struct Str { char _Alval; union { char _Buf[16]; char* _Ptr; } _Bx; unsigned int _Mysize; unsigned int _Myres;
+-    const char* c_str() const { return (16 <= _Myres ? _Bx._Ptr : _Bx._Buf); } };
+-struct LogicError { virtual ~LogicError() {} virtual const char* what() const { return _Str.c_str(); } Str _Str; };
++#include <new>
++#include <stdexcept>
+ 
+ int main()
+ {
+-    LogicError e; std::strcpy(e._Str._Bx._Buf, "short"); e._Str._Mysize = 5; e._Str._Myres = 15;
+-    if (!(std::strcmp(e.what(), "short") == 0)) { std::printf("00c109a0_TEST FAIL\n"); return 1; }
+-    static char longtext[] = "a much longer message text"; e._Str._Bx._Ptr = longtext; e._Str._Myres = 31;
+-    if (!(e.what() == longtext)) { std::printf("00c109a0_TEST FAIL\n"); return 1; }
++    std::logic_error s(std::string("short"));
++    if (!(std::strcmp(s.what(), "short") == 0)) { std::printf("00c109a0 FAIL 2\n"); return 1; }
++    if (!(s.what() >= (const char*)&s && s.what() < (const char*)(&s + 1))) { std::printf("00c109a0 FAIL 3\n"); return 1; }
++    std::logic_error l(std::string("a message that is longer than the small-string buffer"));
++    if (!(std::strcmp(l.what(), "a message that is longer than the small-string buffer") == 0)) { std::printf("00c109a0 FAIL 5\n"); return 1; }
++    if (!(!(l.what() >= (const char*)&l && l.what() < (const char*)(&l + 1)))) { std::printf("00c109a0 FAIL 6\n"); return 1; }
++    std::length_error n(std::string("base"));
++    if (!(std::strcmp(static_cast<const std::exception&>(n).what(), "base") == 0)) { std::printf("00c109a0 FAIL 8\n"); return 1; }
+     std::printf("00c109a0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/unattributed_CCardPositionsDef00c10940_00c10940_test.cpp b/rebuild/tests/00/c1/unattributed_CCardPositionsDef00c10940_00c10940_test.cpp
+index 5990df9fed..b634e75dd0 100644
+--- a/rebuild/tests/00/c1/unattributed_CCardPositionsDef00c10940_00c10940_test.cpp
++++ b/rebuild/tests/00/c1/unattributed_CCardPositionsDef00c10940_00c10940_test.cpp
+@@ -1,10 +1,20 @@
++// Behaviour test for std::logic_error::~logic_error() @ 0x00C10940: the message copy is released, on the class of the genuine <stdexcept>.
+ #include <cstdio>
+-static int g_b = 0, g_m = 0; struct B { virtual void v() {} unsigned char b[8]; ~B() { ++g_b; } }; struct M { unsigned char b[4]; ~M() { ++g_m; } }; struct X : B { M m; ~X() {} };
+-static bool Check() { { X x; } return g_b == 1 && g_m == 1; }
++#include <cstring>
++#include <new>
++#include <stdexcept>
++
++#include <cstdlib>
++static int g_live = 0;
++void* operator new(std::size_t n) { ++g_live; return std::malloc(n); }
++void operator delete(void* p) { if (p) { --g_live; std::free(p); } }
+ 
+ int main()
+ {
+-    if (!Check()) { std::printf("00c10940_TEST FAIL\n"); return 1; }
++    int before;
++    { std::string text("a message that is longer than the small-string buffer"); before = g_live; { std::logic_error e(text); if (g_live <= before) before = -1; } if (g_live != before) before = -1; }
++    if (!(before >= 0)) { std::printf("00c10940 FAIL 3\n"); return 1; }
++    if (!(g_live == 0)) { std::printf("00c10940 FAIL 4\n"); return 1; }
+     std::printf("00c10940_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/unattributed_CCardPositionsDef00c13a00_00c13a00_test.cpp b/rebuild/tests/00/c1/unattributed_CCardPositionsDef00c13a00_00c13a00_test.cpp
+index 60805c9c3a..edf1ee61aa 100644
+--- a/rebuild/tests/00/c1/unattributed_CCardPositionsDef00c13a00_00c13a00_test.cpp
++++ b/rebuild/tests/00/c1/unattributed_CCardPositionsDef00c13a00_00c13a00_test.cpp
+@@ -1,10 +1,17 @@
++// Behaviour test for std::logic_error's copy constructor @ 0x00C13A00: the message is copied and the vtable set, on the class of the genuine <stdexcept>.
+ #include <cstdio>
+-static int g_b = 0, g_m = 0; struct B { virtual void v() {} unsigned char b[8]; B() {} B(const B&) { ++g_b; } ~B() {} }; struct M { unsigned char b[4]; M() {} M(const M&) { ++g_m; } ~M() {} }; struct X : B { M m; X() {} X(const X& o) : B(o), m(o.m) {} };
+-static bool Check() { X a; X b(a); return g_b == 1 && g_m == 1; }
++#include <cstring>
++#include <new>
++#include <stdexcept>
+ 
+ int main()
+ {
+-    if (!Check()) { std::printf("00c13a00_TEST FAIL\n"); return 1; }
++    std::logic_error a((std::string("a message that is longer than the small-string buffer")));
++    std::logic_error b(a);
++    if (!(std::strcmp(b.what(), a.what()) == 0)) { std::printf("00c13a00 FAIL 3\n"); return 1; }
++    if (!(b.what() != a.what())) { std::printf("00c13a00 FAIL 4\n"); return 1; }
++    if (!(*(void**)&b == *(void**)&a)) { std::printf("00c13a00 FAIL 5\n"); return 1; }
++    if (!(sizeof(b) == 0x28)) { std::printf("00c13a00 FAIL 6\n"); return 1; }
+     std::printf("00c13a00_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/01/21/global_Unwind01211400_01211400_test.cpp b/rebuild/tests/01/21/global_Unwind01211400_01211400_test.cpp
+index 095696947b..b33245487a 100644
+--- a/rebuild/tests/01/21/global_Unwind01211400_01211400_test.cpp
++++ b/rebuild/tests/01/21/global_Unwind01211400_01211400_test.cpp
+@@ -1,10 +1,18 @@
++// Behaviour test for the constructor 0x00C108E0 whose object holds the unwind funclet 0x01211400: the message is copied, on the class of the genuine <stdexcept>.
+ #include <cstdio>
+-static int g_b = 0, g_m = 0; struct B { virtual void v() {} unsigned char b[8]; B() { ++g_b; } ~B() {} }; struct M { unsigned char b[4]; M(void*) { ++g_m; } ~M() {} }; struct X : B { M m; X(void* s) : m(s) {} };
+-static bool Check() { X x(0); return g_b == 1 && g_m == 1; }
++#include <cstring>
++#include <new>
++#include <stdexcept>
+ 
+ int main()
+ {
+-    if (!Check()) { std::printf("00c108e0_TEST FAIL\n"); return 1; }
++    std::string text("a message that is longer than the small-string buffer");
++    std::logic_error e(text);
++    if (!(std::strcmp(e.what(), text.c_str()) == 0)) { std::printf("01211400 FAIL 3\n"); return 1; }
++    if (!(e.what() != text.c_str())) { std::printf("01211400 FAIL 4\n"); return 1; }
++    if (!(sizeof(e) == 0x28)) { std::printf("01211400 FAIL 5\n"); return 1; }
++    std::logic_error s(std::string("short"));
++    if (!(std::strcmp(s.what(), "short") == 0)) { std::printf("01211400 FAIL 7\n"); return 1; }
+     std::printf("01211400_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/01/21/global_Unwind01211420_01211420_test.cpp b/rebuild/tests/01/21/global_Unwind01211420_01211420_test.cpp
+index 6b359f9e15..29c5a8bd5f 100644
+--- a/rebuild/tests/01/21/global_Unwind01211420_01211420_test.cpp
++++ b/rebuild/tests/01/21/global_Unwind01211420_01211420_test.cpp
+@@ -1,10 +1,20 @@
++// Behaviour test for the destructor 0x00C10940 whose object holds the unwind funclet 0x01211420: the message copy is released, on the class of the genuine <stdexcept>.
+ #include <cstdio>
+-static int g_b = 0, g_m = 0; struct B { virtual void v() {} unsigned char b[8]; ~B() { ++g_b; } }; struct M { unsigned char b[4]; ~M() { ++g_m; } }; struct X : B { M m; ~X() {} };
+-static bool Check() { { X x; } return g_b == 1 && g_m == 1; }
++#include <cstring>
++#include <new>
++#include <stdexcept>
++
++#include <cstdlib>
++static int g_live = 0;
++void* operator new(std::size_t n) { ++g_live; return std::malloc(n); }
++void operator delete(void* p) { if (p) { --g_live; std::free(p); } }
+ 
+ int main()
+ {
+-    if (!Check()) { std::printf("00c10940_TEST FAIL\n"); return 1; }
++    int before;
++    { std::string text("a message that is longer than the small-string buffer"); before = g_live; { std::logic_error e(text); if (g_live <= before) before = -1; } if (g_live != before) before = -1; }
++    if (!(before >= 0)) { std::printf("01211420 FAIL 3\n"); return 1; }
++    if (!(g_live == 0)) { std::printf("01211420 FAIL 4\n"); return 1; }
+     std::printf("01211420_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/01/21/global_Unwind012118c0_012118c0_test.cpp b/rebuild/tests/01/21/global_Unwind012118c0_012118c0_test.cpp
+index 51156578ff..b43ff22816 100644
+--- a/rebuild/tests/01/21/global_Unwind012118c0_012118c0_test.cpp
++++ b/rebuild/tests/01/21/global_Unwind012118c0_012118c0_test.cpp
+@@ -1,10 +1,17 @@
++// Behaviour test for the copy constructor 0x00C13A00 whose object holds the unwind funclet 0x012118C0: the message is copied and the vtable set, on the class of the genuine <stdexcept>.
+ #include <cstdio>
+-static int g_b = 0, g_m = 0; struct B { virtual void v() {} unsigned char b[8]; B() {} B(const B&) { ++g_b; } ~B() {} }; struct M { unsigned char b[4]; M() {} M(const M&) { ++g_m; } ~M() {} }; struct X : B { M m; X() {} X(const X& o) : B(o), m(o.m) {} };
+-static bool Check() { X a; X b(a); return g_b == 1 && g_m == 1; }
++#include <cstring>
++#include <new>
++#include <stdexcept>
+ 
+ int main()
+ {
+-    if (!Check()) { std::printf("00c13a00_TEST FAIL\n"); return 1; }
++    std::logic_error a((std::string("a message that is longer than the small-string buffer")));
++    std::logic_error b(a);
++    if (!(std::strcmp(b.what(), a.what()) == 0)) { std::printf("012118c0 FAIL 3\n"); return 1; }
++    if (!(b.what() != a.what())) { std::printf("012118c0 FAIL 4\n"); return 1; }
++    if (!(*(void**)&b == *(void**)&a)) { std::printf("012118c0 FAIL 5\n"); return 1; }
++    if (!(sizeof(b) == 0x28)) { std::printf("012118c0 FAIL 6\n"); return 1; }
+     std::printf("012118c0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}

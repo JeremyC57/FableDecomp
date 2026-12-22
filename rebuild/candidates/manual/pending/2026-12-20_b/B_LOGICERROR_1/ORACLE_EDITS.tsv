@@ -1,0 +1,8 @@
+address	field	old	new
+00c108e0	name	CCardPositionsDef::CCardPositionsDef	std::logic_error::logic_error
+00c10940	name	CCardPositionsDef::~CCardPositionsDef	std::logic_error::~logic_error
+00c13a00	name	_unattributed::CCardPositionsDef_00c13a00	std::logic_error::logic_error
+00c109b0	name	CCardPositionsDef::`scalar deleting destructor'	std::logic_error::`scalar deleting destructor'
+00c109f0	name	CVtable_012b2644::`scalar deleting destructor'	std::length_error::`scalar deleting destructor'
+00c10a10	name	CVtable_012b2644::~CVtable_012b2644	std::length_error::~length_error
+00c13d20	name	CVtable_012b2644::CVtable_012b2644	std::length_error::length_error
