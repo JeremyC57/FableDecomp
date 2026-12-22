@@ -1,0 +1,4 @@
+address	leaf
+00668a50	?SetAsFinished@CAnimSet@@QAEXJ@Z
+0070d100	?GetAllCombinationAnims@CAnimateThing@@QAEXAAV?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@@Z
+0070d580	?SetMainAnim@CAnimateThing@@QAEXABVCAnimInit@@JJ@Z

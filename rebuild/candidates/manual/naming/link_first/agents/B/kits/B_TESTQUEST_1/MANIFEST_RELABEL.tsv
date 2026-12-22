@@ -1,0 +1,2 @@
+address	module	name	manifest_name_now	manifest_module_now
+004adf40	std::vector<CTestQuest, std::allocator<CTestQuest>>	push_back	PushBack_CElement28_004a89d0_004adf40	_global

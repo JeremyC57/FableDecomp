@@ -1,0 +1,27 @@
+action	symbol	target	witness	note
+delete	??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NJAAV?$CDefPointer@VCSoundThemeDef@@@@@Z	00512e60	004fe7f0	respell_batch B_STRONG_20: every binder of this spelling is respelt (004fe7f0)
+delete	??$GetSubDef@UCWhisperRetreatDef@@@CDefClassBase@@QAE_NAAV?$CDefPointer@UCWhisperRetreatDef@@@@@Z	00956590	0096a7a0	respell_batch B_STRONG_20: every binder of this spelling is respelt (0096a7a0)
+delete	??0CComponentVector@@QAE@ABU0@@Z	004cc290	004c9560	respell_batch B_STRONG_20: every binder of this spelling is respelt (004c9560,004c9690)
+delete	??0CInterfaceVector@@QAE@ABU0@@Z	004cc290	004c97b0	respell_batch B_STRONG_20: every binder of this spelling is respelt (004c97b0)
+delete	??0CPairVector@@QAE@ABU0@@Z	004cc290	004cd2b0	respell_batch B_STRONG_20: every binder of this spelling is respelt (004cd2b0)
+delete	?GetCreatureDef@CDefinitionManagerMethods@@QAE_NABVCCharString@@AAV?$CDefPointer@UCThingCreatureDefNative@@@@@Z	008abff0	00894aa0	respell_batch B_STRONG_20: every binder of this spelling is respelt (00894aa0)
+delete	?GetDamageMultiplierDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@UCDamageMultiplierDef@@@@@Z	00696130	00838bc0	respell_batch B_STRONG_20: every binder of this spelling is respelt (00838bc0)
+delete	?GetDef@CDefinitionManager@@QAEXJPAV?$CDefPointer@VCCarrySlotDef@@@@@Z	006a3060	006a1270	respell_batch B_STRONG_20: every binder of this spelling is respelt (006a1270)
+delete	?GetDef@CDefinitionManager@@QAE_NJPAV?$CDefPointer@VCUIIconsDef@NUISystem@@@@@Z	0042b374	0041d98a	respell_batch B_STRONG_20: every binder of this spelling is respelt (0041d98a)
+delete	?GetObjectDef@CDefinitionManagerMethods@@QAE_NABVCCharString@@AAV?$CDefPointer@UCThingObjectDefNative@@@@@Z	008abf80	00894aa0	respell_batch B_STRONG_20: every binder of this spelling is respelt (00894aa0)
+delete	?GetSubDef@CDefClassBase@@QAE_NAAUCDefPointer@@@Z	008e3300	0094fff0	respell_batch B_STRONG_20: every binder of this spelling is respelt (0094fff0,00950a30)
+delete	?GetSubDef@CDefClassBase@@QAE_NAAUCHighlightItemDefPointer@@@Z	0077d080	0077cbe0	respell_batch B_STRONG_20: every binder of this spelling is respelt (0077cbe0)
+delete	?GetSubDef@CDefClassBase@@QAE_NAAV?$CDefPointer@VCCreatureStatsDef@@@@@Z	00696130	00858a20	respell_batch B_STRONG_20: every binder of this spelling is respelt (00858a20)
+delete	?GetSubDef@CDefClassBase@@QAE_NPAPAUCJackOfBladesDeathDef@@@Z	008c33e0	008d99b0	respell_batch B_STRONG_20: every binder of this spelling is respelt (008d99b0)
+delete	?GetSubDef@CDefClassBase@@QAE_NPAPAVCAICreatureWillPowerIndicatorDef@@@Z	008c33e0	00972340	respell_batch B_STRONG_20: every binder of this spelling is respelt (00972340)
+delete	?GetSubDef@CDefClassBase@@QAE_NPAPAVCWifeDef@@@Z	006d3dc0	006cf480	respell_batch B_STRONG_20: every binder of this spelling is respelt (006cf480)
+delete	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCWhisperBattleDef@@@@@Z	00956590	00954cd0	respell_batch B_STRONG_20: every binder of this spelling is respelt (00954cd0)
+delete	?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@$$CBVCHighlightItemDef@@@@@Z	0077d080	0077cb60	respell_batch B_STRONG_20: every binder of this spelling is respelt (0077cb60,0077cca0)
+delete	?GetSubDefRaw@CThingDef@@QBE_NPAV?$CDefPointer@$$CBVCHighlightItemDef@@@@@Z	0077d080	0077cd50	respell_batch B_STRONG_20: every binder of this spelling is respelt (0077cd50)
+delete	?GetSubDef_007b9700@CDefClassBase@@QAE_NPAUCDefPointer@@@Z	007b9700	007b8680	respell_batch B_STRONG_20: every binder of this spelling is respelt (007b8680)
+delete	?__copy_backward@std@@YIPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@1@PAU21@00ABUrandom_access_iterator_tag@1@PAH@Z	005930c4	00594946	respell_batch B_STRONG_20: every binder of this spelling is respelt (00594946)
+add	??$GetDef@VCUIIconsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIIconsDef@NUISystem@@@@@Z	0042b374	0041d98a	respell_batch B_STRONG_20: the PDB spelling, bound by 0041d98a
+add	??0?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAE@ABV01@@Z	004cc290	004c9560	respell_batch B_STRONG_20: the PDB spelling, bound by 004c9560
+add	??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z	00512e60	004fe7f0	respell_batch B_STRONG_20: the PDB spelling, bound by 004fe7f0
+add	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	008abf80	00894aa0	respell_batch B_STRONG_20: the PDB spelling, bound by 00894aa0
+add	??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z	008abff0	00894aa0	respell_batch B_STRONG_20: the PDB spelling, bound by 00894aa0

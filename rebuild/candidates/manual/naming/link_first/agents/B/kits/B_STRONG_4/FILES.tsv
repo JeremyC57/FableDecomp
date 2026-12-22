@@ -1,0 +1,4 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/66/CAnimSet_SetAsFinished_00668a50.cpp	b4d4fc910e4f76218508893d68f06b861b5437b1	14	stage/rebuild/src/compiled/00/66/CAnimSet_SetAsFinished_00668a50.cpp	replace	07827ec7fec082523ab754f725d18af731e6d10b
+rebuild/src/compiled/00/70/CGraphicBankManager_ProcessLoading_0070d100.cpp	565a61ef54a38b278f8d43ec4dad507142489073	8	stage/rebuild/src/compiled/00/70/CGraphicBankManager_ProcessLoading_0070d100.cpp	replace	5515d617c3f1545fc1f1f3fd77960f4b9e09f142
+rebuild/src/compiled/00/70/CAnimateThing_SetMainAnim_0070d580.cpp	4f1f98eb3ca51774dc9a283ebf9decabcbc1ce18	44	stage/rebuild/src/compiled/00/70/CAnimateThing_SetMainAnim_0070d580.cpp	replace	2481c4a4f31447aa05795707c973986e2e19a9f9
