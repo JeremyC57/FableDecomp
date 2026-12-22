@@ -1,0 +1,26 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00529cc0	HAND	self	self	respell_existing_model	??1CACompressor@@UAE@XZ	00529cc0	
+00529f30	HAND	self	self	respell_existing_model	??1CEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@QAE@XZ	00529f30	
+0054e550	HAND	self	self	respell_existing_model	?GetPAcceptButton@CFrontEndScreen@NUISystem@@UBEPAVCComponent@2@XZ	0054e550	
+005ea400	HAND	binding	binding	respell_existing_model	?DrawBetAndMoney@CTCTavernGame@@UAEXABVCEnginePrimitivePrepareInfo@@MMMMMM@Z	007d7c30	
+005fa530	HAND	self	self	respell_existing_model	??0CUIMiniMapMarker@CTCInventoryMap@@QAE@XZ	005fa530	
+005fc510	HAND	binding	binding	respell_existing_model	?ResetPrimitiveHandles@CTCInventoryMap@@QAEXXZ	005fc610	
+005fc610	HAND	self	self	respell_existing_model	?OnChangeCategory@CTCInventoryMap@@UAEXXZ	005fc610	
+0061a0c0	HAND	self	self	respell_existing_model	?GetIsEnabled@CTCInventoryQuests@@UBE_NXZ	0061a0c0	
+0061a160	HAND	self	self	respell_existing_model	?ProcessButtonWhiteReleased@CTCInventoryQuests@@UAEXXZ	0061a160	
+007223a0	HAND	self	self	respell_existing_model	?GetMeshTextureMorphs@CTCHeroMorph@@UBEPAVCMeshMorphSet@CTCAppearanceMorphBase@@XZ	007223a0	
+007284f0	HAND	self	self	respell_existing_model	?GetMeshTextureMorphs@CTCRandomAppearanceMorph@@UBEPAVCMeshMorphSet@CTCAppearanceMorphBase@@XZ	007284f0	
+0075fbf0	HAND	self	self	respell_existing_model	?GetCameraPointType@CTCCameraPointScriptedSpline@@UBE?AW4ECameraPointType@@XZ	0075fbf0	
+0077c860	HAND	self	self	respell_existing_model	??RCThingFilterBase@CWorldMap@@UBE_NABVCThing@@@Z	0077c860	
+007d7c30	HAND	self	self	respell_existing_model	?DrawBetAndMoney@CTCTavernGameSpotTheAddition@@UAEXABVCEnginePrimitivePrepareInfo@@MMMMMM@Z	007d7c30	
+007da0a0	HAND	self	self	respell_existing_model	?UpdateHighlightedCard@CTCTavernGameCardBlackjack@@UAEXXZ	007da0a0	
+007eff70	HAND	self	self	respell_existing_model	?OnActionUseInHand@CTCCarriedActionUseFishingRod@@UAEXAAVCThing@@@Z	007eff70	
+007f02f0	HAND	self	self	respell_existing_model	?OnActionUseInHand@CTCCarriedActionUseSpade@@UAEXAAVCThing@@@Z	007f02f0	
+0099eae0	HAND	binding	binding	respell_existing_model	??1CCharString@@QAE@XZ	00529f30,009d3b70	
+009d3b70	HAND	self	self	respell_existing_model	??1?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@QAE@XZ	009d3b70	
+00a0bd20	HAND	self	self	respell_existing_model	?IsSoundEventValid@CASoundBank@@UAEEABVCCharString@@@Z	00a0bd20	
+00a0bd30	HAND	self	self	respell_existing_model	?IsAtmos@CASoundBank@@UAEEXZ	00a0bd30	
+00a0bde0	HAND	self	self	respell_existing_model	?IsAtmos@CSoundBankLH@@UAEEXZ	00a0bde0	
+00a3bcd0	HAND	self	self	respell_existing_model	?GetSetupData@CBaseFilter@@UAEPAU_AMOVIESETUP_FILTER@@XZ	00a3bcd0	
+00aa71f0	HAND	self	self	respell_existing_model	??1C3DMeshFileXVertexDataChunk@@UAE@XZ	00aa71f0	
+00aa7210	HAND	self	self	respell_existing_model	??1C3DMeshFileXTriangleStripChunk@@UAE@XZ	00aa7210,00aa5a60	

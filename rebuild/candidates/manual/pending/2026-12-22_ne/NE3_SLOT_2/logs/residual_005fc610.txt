@@ -1,0 +1,6 @@
+Old spelling: _Forward
+Dropped by: 0x005FC610 0x007D7C30
+Pattern: _Forward
+Landed rows that match and have no census pairs yet, read from their HEAD objects:
+0x006E2200  neither defines nor references it  matching text lines: 4
+0x007F47F0  neither defines nor references it  matching text lines: 9

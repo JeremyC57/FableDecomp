@@ -1,0 +1,13 @@
+address	head_leaf	new_leaf	map_old	map_new
+00529cc0	?OnDie@CTCInventoryItem@@QAEXXZ	??1CACompressor@@UAE@XZ
+00529f30	?OnDie@CTCInventoryItem@@QAEXXZ	??1CEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@QAE@XZ	?OnDie@CTCInventoryItemBase@@QAEXXZ	??1CCharString@@QAE@XZ
+005fa530	??0CUIMiniMapMarker@@QAE@XZ	??0CUIMiniMapMarker@CTCInventoryMap@@QAE@XZ
+007223a0	?Get@T@@QAEHXZ	?GetMeshTextureMorphs@CTCHeroMorph@@UBEPAVCMeshMorphSet@CTCAppearanceMorphBase@@XZ
+007284f0	?Get@T@@QAEHXZ	?GetMeshTextureMorphs@CTCRandomAppearanceMorph@@UBEPAVCMeshMorphSet@CTCAppearanceMorphBase@@XZ
+0077c860	?Get@T@@QAE_NH@Z	??RCThingFilterBase@CWorldMap@@UBE_NABVCThing@@@Z
+007d7c30	_Forward	?DrawBetAndMoney@CTCTavernGameSpotTheAddition@@UAEXABVCEnginePrimitivePrepareInfo@@MMMMMM@Z	_ForwardTarget_005ea400	?DrawBetAndMoney@CTCTavernGame@@UAEXABVCEnginePrimitivePrepareInfo@@MMMMMM@Z
+007da0a0	?Hook@T@@QAEXXZ	?UpdateHighlightedCard@CTCTavernGameCardBlackjack@@UAEXXZ
+009d3b70	?OnDie@CTCInventoryItem@@QAEXXZ	??1?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@QAE@XZ	?OnDieBase@CTCInventoryItemBase@@QAEXXZ	??1CCharString@@QAE@XZ
+00aa5a60	?CreateNewInstance@C3DMeshFileXTriangleStripChunk@@UBEPAVCChunkedFileChunk@@XZ	?CreateNewInstance@C3DMeshFileXTriangleStripChunk@@UBEPAVCChunkedFileChunk@@XZ	??1CBaseClass@@UAE@XZ	??1CChunkedFileChunk@@UAE@XZ
+00aa71f0	?OnDie@CTCInventoryItem@@QAEXXZ	??1C3DMeshFileXVertexDataChunk@@UAE@XZ
+00aa7210	?OnDie@CTCInventoryItem@@QAEXXZ	??1C3DMeshFileXTriangleStripChunk@@UAE@XZ

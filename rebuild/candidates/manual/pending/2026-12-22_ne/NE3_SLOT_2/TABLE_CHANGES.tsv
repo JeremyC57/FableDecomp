@@ -1,0 +1,27 @@
+action	symbol	target	witness	note
+delete	?OnDie@CTCInventoryItemBase@@QAEXXZ	0099eae0	00529f30	respell_batch NE3_SLOT_2: every binder of this spelling is respelt (00529f30)
+delete	?OnDieBase@CTCInventoryItemBase@@QAEXXZ	0099eae0	009d3b70	respell_batch NE3_SLOT_2: every binder of this spelling is respelt (009d3b70)
+delete	_ForwardTarget_005ea400	005ea400	007d7c30	respell_batch NE3_SLOT_2: every binder of this spelling is respelt (007d7c30)
+delete	_ForwardTarget_005fc510	005fc510	005fc610	respell_batch NE3_SLOT_2: every binder of this spelling is respelt (005fc610)
+add	??1CACompressor@@UAE@XZ	00529cc0	00529cc0	respell_batch NE3_SLOT_2: the PDB spelling, bound by 00529cc0
+add	??1CEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@QAE@XZ	00529f30	00529f30	respell_batch NE3_SLOT_2: the PDB spelling, bound by 00529f30
+add	?GetPAcceptButton@CFrontEndScreen@NUISystem@@UBEPAVCComponent@2@XZ	0054e550	0054e550	respell_batch NE3_SLOT_2: the PDB spelling, bound by 0054e550
+add	??0CUIMiniMapMarker@CTCInventoryMap@@QAE@XZ	005fa530	005fa530	respell_batch NE3_SLOT_2: the PDB spelling, bound by 005fa530
+add	?OnChangeCategory@CTCInventoryMap@@UAEXXZ	005fc610	005fc610	respell_batch NE3_SLOT_2: the PDB spelling, bound by 005fc610
+add	?GetIsEnabled@CTCInventoryQuests@@UBE_NXZ	0061a0c0	0061a0c0	respell_batch NE3_SLOT_2: the PDB spelling, bound by 0061a0c0
+add	?ProcessButtonWhiteReleased@CTCInventoryQuests@@UAEXXZ	0061a160	0061a160	respell_batch NE3_SLOT_2: the PDB spelling, bound by 0061a160
+add	?GetMeshTextureMorphs@CTCHeroMorph@@UBEPAVCMeshMorphSet@CTCAppearanceMorphBase@@XZ	007223a0	007223a0	respell_batch NE3_SLOT_2: the PDB spelling, bound by 007223a0
+add	?GetMeshTextureMorphs@CTCRandomAppearanceMorph@@UBEPAVCMeshMorphSet@CTCAppearanceMorphBase@@XZ	007284f0	007284f0	respell_batch NE3_SLOT_2: the PDB spelling, bound by 007284f0
+add	?GetCameraPointType@CTCCameraPointScriptedSpline@@UBE?AW4ECameraPointType@@XZ	0075fbf0	0075fbf0	respell_batch NE3_SLOT_2: the PDB spelling, bound by 0075fbf0
+add	??RCThingFilterBase@CWorldMap@@UBE_NABVCThing@@@Z	0077c860	0077c860	respell_batch NE3_SLOT_2: the PDB spelling, bound by 0077c860
+add	?DrawBetAndMoney@CTCTavernGameSpotTheAddition@@UAEXABVCEnginePrimitivePrepareInfo@@MMMMMM@Z	007d7c30	007d7c30	respell_batch NE3_SLOT_2: the PDB spelling, bound by 007d7c30
+add	?UpdateHighlightedCard@CTCTavernGameCardBlackjack@@UAEXXZ	007da0a0	007da0a0	respell_batch NE3_SLOT_2: the PDB spelling, bound by 007da0a0
+add	?OnActionUseInHand@CTCCarriedActionUseFishingRod@@UAEXAAVCThing@@@Z	007eff70	007eff70	respell_batch NE3_SLOT_2: the PDB spelling, bound by 007eff70
+add	?OnActionUseInHand@CTCCarriedActionUseSpade@@UAEXAAVCThing@@@Z	007f02f0	007f02f0	respell_batch NE3_SLOT_2: the PDB spelling, bound by 007f02f0
+add	??1?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@QAE@XZ	009d3b70	009d3b70	respell_batch NE3_SLOT_2: the PDB spelling, bound by 009d3b70
+add	?IsSoundEventValid@CASoundBank@@UAEEABVCCharString@@@Z	00a0bd20	00a0bd20	respell_batch NE3_SLOT_2: the PDB spelling, bound by 00a0bd20
+add	?IsAtmos@CASoundBank@@UAEEXZ	00a0bd30	00a0bd30	respell_batch NE3_SLOT_2: the PDB spelling, bound by 00a0bd30
+add	?IsAtmos@CSoundBankLH@@UAEEXZ	00a0bde0	00a0bde0	respell_batch NE3_SLOT_2: the PDB spelling, bound by 00a0bde0
+add	?GetSetupData@CBaseFilter@@UAEPAU_AMOVIESETUP_FILTER@@XZ	00a3bcd0	00a3bcd0	respell_batch NE3_SLOT_2: the PDB spelling, bound by 00a3bcd0
+add	??1C3DMeshFileXVertexDataChunk@@UAE@XZ	00aa71f0	00aa71f0	respell_batch NE3_SLOT_2: the PDB spelling, bound by 00aa71f0
+add	??1C3DMeshFileXTriangleStripChunk@@UAE@XZ	00aa7210	00aa7210	respell_batch NE3_SLOT_2: the PDB spelling, bound by 00aa7210
