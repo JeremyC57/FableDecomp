@@ -1,0 +1,6 @@
+rc=145 LNK2005/LNK1169 lines=5
+00828360.obj : error LNK2005: "long g_RegionSearchID" (?g_RegionSearchID@@3JA) already defined in 00827e40.obj
+00c9dd40.obj : error LNK2005: @todB_caller@8 already defined in 00c90d40.obj
+00c9e280.obj : error LNK2005: @_ve_envelope_search@4 already defined in 00c9dd60.obj
+00c9ef70.obj : error LNK2005: @todB_caller@8 already defined in 00c90d40.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_b_B_DATAVALUES_2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

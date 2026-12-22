@@ -82,7 +82,7 @@ void mdct_forward(mdct_lookup *init, DATA_TYPE *in, DATA_TYPE *out);            
 static __declspec(noinline) float todB(const float *x){                                /* 0x00C9DD40 (scales.h) */
   ogg_int32_t i=*(ogg_int32_t *)x;
   i=i&0x7fffffff;
-  return (float)(i * 7.17711438e-7f -764.6161886f);
+  return (float)(i * 7.17711438e-7f -764.27118f);
 }
 
 /* fairly straight threshhold-by-band based until we need something

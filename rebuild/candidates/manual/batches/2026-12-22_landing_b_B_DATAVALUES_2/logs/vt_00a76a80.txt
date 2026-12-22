@@ -1,0 +1,9 @@
+00a76a80.obj ??_7CANavQuadTreeNode@@6B@ retail 0129cbbc slots 2 BAD notes 0
+  0 OK 00a19c00 ??_ECANavQuadTreeNode@@UAEPAXI@Z ??_G bytes EQ (36)
+  RETAIL_LONGER next dword 00a19b50 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 19, 2 emitted (our table is short)
+00a76a80.obj ??_7CNavNavigableLeafNode@@6B@ retail 0129dda4 slots 2 BAD notes 0
+  0 OK 00a80340 ??_ECNavNavigableLeafNode@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00a7f290 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 22, 2 emitted (our table is short)
+GATE2 BAD

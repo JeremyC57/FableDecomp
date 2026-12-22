@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/c2/PKCThread_Join_00c2a2a0.cpp: 1 declarations added to the local model of PKCThread, which has a shared header
+NOTE	rebuild/tests/00/c3/unattributed_GetDefaults0139c988_00c33400_test.cpp: new local class Caps (no shared header)

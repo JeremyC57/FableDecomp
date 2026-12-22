@@ -1,15 +1,11 @@
-// Flags: 
-// Leaf: ?GetFloatTLX@CGraphicFrameData@@QAEMXZ
-#include "rebuild_abi.h"
-// CGraphicFrameData::GetFloatTLX @ 0x00c1b9e0
-// push ecx; movzx eax,word[ecx+8]; mov [esp],eax; fild [esp]; fmul ds:k; pop ecx; ret
-// Convert unsigned 16-bit texel coord to normalised float via a scale constant.
-class CGraphicFrameData { public:
-    char pad00[8];
-    unsigned short m_tlx; // +0x8
-    float GetFloatTLX();
-};
-float CGraphicFrameData::GetFloatTLX()
+// Leaf: ?GetPitch@CSoundPlayParameters@@QBEMXZ
+// Flags: /O2 /Oy
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+#define FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
+#include "libpk/CSoundPlayParameters.h"
+
+float CSoundPlayParameters::GetPitch() const
 {
-    return (float)m_tlx * 0.01f;
+    return PitchCode * 0.01f;
 }

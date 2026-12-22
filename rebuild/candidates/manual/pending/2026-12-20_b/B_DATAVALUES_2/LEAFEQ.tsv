@@ -1,0 +1,21 @@
+address	head_leaf	new_leaf	map_old	map_new
+006d7e10	?GetExperienceMultiplierFallbackIndex@CTCHeroExperience@@QBEJXZ	?GetExperienceMultiplierFallbackIndex@CTCHeroExperience@@QBEJXZ	?Find@@YIPAJPAJ0ABJABUCIteratorTag@@@Z	??$__find@PBJJ@std@@YIPBJPBJ0ABJABUrandom_access_iterator_tag@0@@Z
+006d7e10	?GetExperienceMultiplierFallbackIndex@CTCHeroExperience@@QBEJXZ	?GetExperienceMultiplierFallbackIndex@CTCHeroExperience@@QBEJXZ	__real@3fe0000000000000	__real@3ff0000000000000
+00827e40	??1?$_List_base@PBVCRegionConnectionNode@@V?$allocator@PBVCRegionConnectionNode@@@std@@@std@@QAE@XZ	??1?$_List_base@PBVCRegionConnectionNode@@V?$allocator@PBVCRegionConnectionNode@@@std@@@std@@QAE@XZ	?clear@?$_List_base@PBVCRegionConnectionNode@@V?$allocator@PBVCRegionConnectionNode@@@std@@@std@@QAEXXZ	?clear@?$_List_base@PBVCRegionConnectionNode@@V?$allocator@PBVCRegionConnectionNode@@@std@@@std@@QAEXXZ
+00828360	?GetNextNodeOnWayToRegion@CRegionConnectionNode@@QBEJJABVCRegionConnectionGraph@@@Z	?GetNextNodeOnWayToRegion@CRegionConnectionNode@@QBEJJABVCRegionConnectionGraph@@@Z	??2@YAPAXIPAX@Z	??2@YAPAXIPAX@Z
+0088fc00	?SetTradingPriceMult@CGameScriptInterface@@UAEXM@Z	?SetTradingPriceMult@CGameScriptInterface@@UAEXM@Z	?TradingPriceMult@CTCAIScratchpad@@2MA	?TradingPriceMult@CTCAIScratchpad@@2MA
+0099e260	@InitExternalStrings@0	@InitExternalStrings@0	??_C@_06EJDNNJKL@LangID?$AA@	??_C@_06EJDNNJKL@LangID?$AA@
+009a25d0	?Render@CStreamingFontBank@@UBEXABVCWideString@@ABVC3DVector@@MABVCRGBColour@@KPBVCTexture@@@Z	?Render@CStreamingFontBank@@UBEXABVCWideString@@ABVC3DVector@@MABVCRGBColour@@KPBVCTexture@@@Z	__real@3c800000	__real@3c23d70a
+009a25d0	?Render@CStreamingFontBank@@UBEXABVCWideString@@ABVC3DVector@@MABVCRGBColour@@KPBVCTexture@@@Z	?Render@CStreamingFontBank@@UBEXABVCWideString@@ABVC3DVector@@MABVCRGBColour@@KPBVCTexture@@@Z	__real@3b800000	__real@3a800000	80c
+009a25d0	?Render@CStreamingFontBank@@UBEXABVCWideString@@ABVC3DVector@@MABVCRGBColour@@KPBVCTexture@@@Z	?Render@CStreamingFontBank@@UBEXABVCWideString@@ABVC3DVector@@MABVCRGBColour@@KPBVCTexture@@@Z	__real@3b800000	__real@3b000000	81a
+00a76a80	??1CNavNavigableLeafNode@@UAE@XZ	??1CNavNavigableLeafNode@@UAE@XZ	?find@@YIPAPBVCANavQuadTreeNode@@PAPBV1@0ABQBV1@ABUrandom_access_iterator_tag@@@Z	??$__find@PAPBVCANavQuadTreeNode@@PAVCNavNavigableLeafNode@@@std@@YIPAPBVCANavQuadTreeNode@@PAPBV1@0ABQAVCNavNavigableLeafNode@@ABUrandom_access_iterator_tag@0@@Z
+00aeaa00	?GetOneOverTickRate@NParticleEngine@@YIMXZ	?GetOneOverTickRate@NParticleEngine@@YIMXZ	?g_maxDrawDistance@@3MA	?OneOverTickRate@NParticleEngine@@3MA
+00c33400	?GetDefaults_0139c988@CDefaultsProvider@@QBEXAAUSBlock160@@@Z	_CODA_GetCaps@4	?g_defaults_0139c988@@3USBlock160@@A	?g_SalCaps@@3U_CCAPS@@A
+00c36150	?StrPtr_operator_ne@@YIHPAVStrPtr@@HPAD@Z	?Wait@CSemaphore@@QAEJK@Z	?g_cmp@@3P6GHPAD0@ZA	__imp__WaitForSingleObject@8
+00c90d40	@todB@4	@todB@4	__real@443f2770	__real@443f115b
+00c90d60	@_analysis_output_always@32	@_analysis_output_always@32	??_C@_01NOFIACDB@w?$AA@	??_C@_01NOFIACDB@w?$AA@
+00c9dd40	@todB@4	@todB@4	__real@443f2770	__real@443f115b
+00c9dd60	@_ve_amp@24	@_ve_amp@24	__alloca_probe	__alloca_probe
+00c9e280	@_ve_envelope_search@4	@_ve_envelope_search@4	__alloca_probe	__alloca_probe
+00c9ef70	@todB@4	@todB@4	__real@443f2770	__real@443f115b
+00c9ef90	@mapping0_forward@4	@mapping0_forward@4	__alloca_probe	__alloca_probe

@@ -1,19 +1,12 @@
-// GetDefaults_0139c988(SBlock160& out) const -- copy the 160-byte default block at 0x0139C988 (40 dwords, rep movsd) into the caller's structure; `this` is unused
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C33400, length 23 bytes.
-// Callees: (none)
-// Propagated manifest label (C3DMeshFileBoneChunk::SetLocalizationMatrix) rejected: ecx is never read, the one
-// stack argument is the destination (ret 4). Modelled as a const member returning the class defaults.
-//
-#include "rebuild_abi.h"
-struct SBlock160 {
-    unsigned long m_words[40];                              // 160 bytes, copied as 0x28 dwords
-};
-extern SBlock160 g_defaults_0139c988;                       // 0x0139C988 (starts ff ff ff ff ff ff ff ff 17 20 00 00 03 00 00 00)
-struct CDefaultsProvider {
-    void GetDefaults_0139c988(SBlock160& out) const;
-};
-void CDefaultsProvider::GetDefaults_0139c988(SBlock160& out) const
+// CODA_GetCaps(_CCAPS* pCaps) -- copy the 160-byte capability record g_SalCaps into the caller's structure
+// Leaf: _CODA_GetCaps@4
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C33400, 23 bytes, `ret 4`; ecx is never read.
+// Identity: GameCODA SDK 2.10 CODAApi.lib _CODA_GetCaps@4 has the same 23 bytes, with its relocation on ?g_SalCaps@@3U_CCAPS@@A
+//   (0x0139C988 here, bound by 0x00C3DB80). One source (the SDK), no PDB name.
+// Label correction: the landed row was CDefaultsProvider::GetDefaults_0139c988 over an own 160-byte block at the same address.
+#include "engine/CodaCaps.h"
+
+extern "C" void __stdcall CODA_GetCaps(_CCAPS* pCaps)
 {
-    out = g_defaults_0139c988;
+    *pCaps = g_SalCaps;
 }
-SBlock160 g_defaults_0139c988;

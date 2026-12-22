@@ -1,0 +1,3 @@
+# leaf ?GetMaxDamageInAnimation@CAnimationTable_00c199a0@@QAEMPAX@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L460
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?GetMaxDamageInAnimation@CAnimationTable_00c199a0@@QAEMPAX@Z

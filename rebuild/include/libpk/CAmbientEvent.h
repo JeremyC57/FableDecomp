@@ -128,6 +128,10 @@ public:
     CAmbientVolumeList Channels;
     unsigned char Unrecovered58[0x80-0x58];
     void UpdateVolume();
+#elif defined(FABLE_RETAIL_AMBIENT_EVENT_RESCHEDULE)
+    unsigned char Unrecovered08[0x18];
+    CDueListView Events;                              // +20, the waiting events; its own container follows
+    unsigned char Unrecovered24[0x80-0x24];
 #else
     unsigned char Unrecovered08[0x78];
 #endif
@@ -164,6 +168,9 @@ public:
 #endif
     CAmbientEvent(void* definition, bool random);
     void Trigger(CAmbientEmitter* emitter);
+#ifdef FABLE_RETAIL_AMBIENT_EVENT_RESCHEDULE
+    void Reschedule(CAmbientEmitter* emitter);       // 00C61CA0
+#endif
 };
 FABLE_STATIC_ASSERT_AT(88,offsetof(CAmbientZone,DistanceRange)==0x44);
 FABLE_STATIC_ASSERT_AT(89,offsetof(CAmbientZone,Cube)==0x4c);

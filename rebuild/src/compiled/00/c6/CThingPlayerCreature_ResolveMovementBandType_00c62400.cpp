@@ -1,66 +1,21 @@
-// Leaf: ?ResolveMovementBandType@CInitialiser@@QAEXPAUSParticle@@@Z
-// CThingPlayerCreature::ResolveMovementBandType(SParticle*) -- picks this initialiser's value from the particle's emitter table at the owner's current time (def found through an out-of-line helper), then hands itself to the particle's slot-9 sink
-// Vendor naming wave V1 (one address, one name): 0x00C2D100 ?PickDelay@CEmitterDelay@@QAEJM@Z (was ?Pick@CRandomTable@@QAEJM@Z)
-// Retail: Fable.exe 0x00C62400, 57 bytes. The class/method label is a propagated manifest name (twin of
-// 0x00C61CA0 in the particle-component code; no creature member is used); the model is descriptive.
-// Callees: 0x00C1BB00 (frame-data time on the owner's member at +8), 0x00C623F0 (this TU's helper,
-// compiled just above: returns particle->[0]->[4]->[0], `this` unused; manifest label is a propagated
-// list-iterator operator--), 0x00C2D100 (the float-argument picker on the def's table at +0x70),
-// slot 9 (+0x24) of the particle's embedded sink at +8.
-// Shape: the helper is defined above the caller and kept out of line (`#pragma auto_inline(off)`); the
-// float argument is pushed before the helper call (right-to-left evaluation), the result stored to +4.
-struct CFrameData {
-    float GetTime() const;                               // 0x00C1BB00
-};
+// CAmbientTrigger::Schedule(CAmbientSource* source) -- picks the trigger's next due time from the bank's delay source at the sound's play probability, then adds the trigger to the source's list of waiting triggers
+// Leaf: ?Schedule@CAmbientTrigger@@QAEXPAVCAmbientSource@@@Z
+// Naming (NE3, 2026-12-22): was CInitialiser::ResolveMovementBandType(SParticle*), a propagated manifest label. The landed callers CAmbientSource::ProcessTriggers
+//   0x00C46F90 and CreateTriggers 0x00C47050 spell it so. The twin of CAmbientEvent::Reschedule 0x00C61CA0. Descriptive (libpk: no PDB, no RTTI).
+// Retail: Fable.exe 0x00C62400, 57 bytes.
+// Callees: CSoundPlayParameters::GetProbability 0x00C1BB00 on the sound's play parameters at +8; GetContext 0x00C623F0; CEmitterDelay::PickDelay 0x00C2D100 on the
+//   member at +0x70 of the bank; slot 9 (+0x24) of the source's list at +8.
+// Shape: the float argument is pushed before the GetContext call (right-to-left evaluation), the result stored to +4.
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+#define FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
+#define FABLE_RETAIL_AMBIENT_TRIGGER_SCHEDULE
+#include "libpk/CAmbientTrigger.h"
+#include "libpk/CCustomDriver.h"
+#include "libpk/CAmbientSource.h"
 
-struct COwner {
-    unsigned char _pad00[0x8];
-    CFrameData    m_frameData;                           // +0x08
-};
-
-struct CEmitterDelay {
-    long PickDelay(float time);                               // 0x00C2D100
-};
-
-struct CEmitterDef {
-    unsigned char _pad00[0x70];
-    CEmitterDelay  m_table;                               // +0x70
-};
-
-struct CEmitterSlot  { CEmitterDef* m_pDef; };
-struct CEmitterLink  { void* m_p00; CEmitterSlot* m_pSlot; };   // +0x04
-
-struct CInitialiser;
-
-struct CParticleSink {
-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003();
-    virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
-    virtual void v008();
-    virtual void Accept(CInitialiser* initialiser);      // slot 9 (+0x24)
-};
-
-struct SParticle {
-    CEmitterLink*  m_pLink;                              // +0x00
-    unsigned char  _pad04[0x4];
-    CParticleSink  m_sink;                               // +0x08
-};
-
-struct CInitialiser {
-    COwner* m_pOwner;                                    // +0x00
-    long    m_value;                                     // +0x04
-    CEmitterDef* GetEmitterDef(SParticle* particle);     // 0x00C623F0
-    void ResolveMovementBandType(SParticle* particle);
-};
-
-#pragma auto_inline(off)
-CEmitterDef* CInitialiser::GetEmitterDef(SParticle* particle)
+void CAmbientTrigger::Schedule(CAmbientSource* source)
 {
-    return particle->m_pLink->m_pSlot->m_pDef;
-}
-#pragma auto_inline(on)
-
-void CInitialiser::ResolveMovementBandType(SParticle* particle)
-{
-    m_value = GetEmitterDef(particle)->m_table.PickDelay(m_pOwner->m_frameData.GetTime());
-    particle->m_sink.Accept(this);
+    m_time = reinterpret_cast<CBankDelayView*>(GetContext(source))->m_delay.PickDelay(reinterpret_cast<CDriver*>(m_soundId)->Params.GetProbability());
+    source->m_triggers.Add(this);
 }

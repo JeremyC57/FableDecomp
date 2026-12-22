@@ -1,3 +1,5 @@
+// Leaf: ?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z
+// Flags: /O2 /Oy /W3 /EHsc
 // CCombatEventSource_00c2c7e0::CreateParryBlockEvent(target, key, data) -- EH-framed under the module's profiling lock (0x0143BB14; @ 0x00C0FFC0 / 0x00C0FFE0, state 0): 0 without a target or when the target's +0x74 map does not know the key (@ 0x00C0E950, `this` = the target); otherwise a 0x4c-byte event is allocated (null-checked `new`, state 1 frees it if the constructor @ 0x00C38570 throws; the pointer homed in the dead target slot) from the source, the resolved key and the data, registered with the world's +8 and +0xc dispatchers (@ 0x00C2A7F0 / 0x00C2BCF0, both reached through the +4 world pointer) and returned
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2C7E0, oracle length 259 bytes. Built under /EHsc.
@@ -10,7 +12,10 @@ extern PKCCriticalSection g_lock_0143bb14;  // 0x0143BB14: the module's critical
 
 struct CCombatEventSource_00c2c7e0;
 struct CResolvedKey_00c2c7e0;
-struct CTarget_00c2c7e0 { CResolvedKey_00c2c7e0* Lookup(void* key); };   // 0x00C0E950: a map lookup on the target's +0x74 map
+struct CTarget_00c2c7e0;                   // the sound bank CScriptHost; the resolved key is its CDriverGroup (NE3, 2026-12-22)
+#define FABLE_RETAIL_CSEGMENTFILE_DEFERRED_BANK_PASS23
+#define FABLE_RETAIL_SCRIPT_HOST_DRIVER_GROUPS
+#include "libpk/CScriptHost.h"             // FindGroup 0x00C0E950
 
 struct CEvent_00c2c7e0 {                   // 0x4c bytes
     unsigned char _body[0x4c];
@@ -37,7 +42,8 @@ CEvent_00c2c7e0* CCombatEventSource_00c2c7e0::CreateParryBlockEvent(CTarget_00c2
     PKCProtectionInstance lock(&g_lock_0143bb14);
     if (!target)
         return 0;
-    CResolvedKey_00c2c7e0* resolved = target->Lookup(key);
+    CResolvedKey_00c2c7e0* resolved = reinterpret_cast<CResolvedKey_00c2c7e0*>(
+        reinterpret_cast<CScriptHost*>(target)->FindGroup(reinterpret_cast<unsigned long>(key)));
     if (!resolved)
         return 0;
     CEvent_00c2c7e0* event = new CEvent_00c2c7e0(this, resolved, data);

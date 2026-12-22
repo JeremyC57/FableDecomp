@@ -1,0 +1,4 @@
+# leaf ?FindEvent@CSoundEventManager@@UAEHIPAVCDriver@LHA@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L827
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L828
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?FindEvent@CSoundEventManager@@UAEHIPAVCDriver@LHA@@@Z

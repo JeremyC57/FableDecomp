@@ -11,7 +11,6 @@
 #include "engine/CGameScriptInterface.h"
 #include "engine/ETCInterfaceType.h"
 #include "engine/CTCAIScratchpad.h"
-float CTCAIScratchpad::TradingPriceMult;
 
 void CGameScriptInterface::SetTradingPriceMult(float mult)
 {

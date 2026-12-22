@@ -1,0 +1,114 @@
+addr       parity           behav  name
+00c0e950   MATCH            PASS   FindGroup
+00c1b9c0   WARN STANDIN_LEAF ?GetGain@CSoundPlayParameters@@QBEMXZ (catalog CSoundPlayParameters::GetVolume; names another function)
+00c1b9c0   RELOCATION_MATCH PASS   GetVolume
+00c1ba70   WARN STANDIN_LEAF ?GetMaxDist@CSoundPlayParameters@@QBEMXZ (catalog CSoundPlayParameters::GetLoopEnd; names another function)
+00c1ba70   RELOCATION_MATCH PASS   GetLoopEnd
+00c1bac0   WARN STANDIN_LEAF ?GetGroup@CSoundPlayParameters@@QBEIXZ (catalog CSoundPlayParameters::GetCategory; names another function)
+00c1bac0   MATCH            PASS   GetCategory
+00c1bba0   WARN STANDIN_LEAF ?SetMaxDist@CSoundPlayParameters@@QAEXM@Z (catalog std::vector<CCharString,std::allocator<CCharString>_>::_Insert<std::_Tree_const_iterator<std::_Tree_val<std::_Tset_traits<CCharString,std::less<CCharString>,std::allocator<CCharString>,0>_>_>_>; names another function)
+00c1bba0   RELOCATION_MATCH PASS   allocator<CCharString>,0>_>_>_>
+00c1bbe0   MATCH            PASS   SetGainSendFaders
+00c1bc10   MATCH            PASS   SetInterruptable
+00c1e800   WARN RELOC_NAME: ?RemoveDriver@CDriverGroup@@QAEXPAUCDriver@@@Z -> 00c1e7d0 labelled 'CBlendOwner::RemoveBlend'
+00c1e800   WARN STANDIN_LEAF ?RemoveAllDrivers@CDriverGroup@@QAEXXZ (catalog CBlendOwner::RemoveAllBlends; names another function)
+00c1e800   RELOCATION_MATCH PASS   RemoveAllBlends
+00c61ca0   WARN RELOC_NAME: ?GetProbability@CSoundPlayParameters@@QBEMXZ -> 00c1bb00 labelled 'CSoundPlayParameters::GetFrequencyScale'
+00c61ca0   WARN STANDIN_LEAF ?Reschedule@CAmbientEvent@@QAEXPAVCAmbientEmitter@@@Z (catalog CThingPlayerCreature::ResolveMovementBandType; names another function)
+00c61ca0   RELOCATION_MATCH PASS   ResolveMovementBandType
+01211046   RELOCATION_MATCH PASS   Unwind@01211046
+0121176f   RELOCATION_MATCH PASS   Unwind@0121176f
+01212640   RELOCATION_MATCH PASS   Unwind@01212640
+0121266b   RELOCATION_MATCH PASS   Unwind@0121266b
+
+WINS: 13
+  00c0e950 MATCH CScriptHost::?FindGroup@CScriptHost@@QAEPAUCDriverGroup@@K@Z
+  00c1b9c0 RELOCATION_MATCH CChickenSign::?GetGain@CSoundPlayParameters@@QBEMXZ
+  00c1ba70 RELOCATION_MATCH CUnprovenPackedParameterRange::?GetMaxDist@CSoundPlayParameters@@QBEMXZ
+  00c1bac0 MATCH GetKeyPressed::?GetGroup@CSoundPlayParameters@@QBEIXZ
+  00c1bba0 RELOCATION_MATCH _Insert<std::_Tree_const_iterator<std::_Tree_val<std::_Tset_traits<CCharString,std::less<CCharString>,std::?SetMaxDist@CSoundPlayParameters@@QAEXM@Z
+  00c1bbe0 MATCH CSoundPlayParameters::?SetGainSendFaders@CSoundPlayParameters@@QAEXG@Z
+  00c1bc10 MATCH CSoundPlayParameters::?SetInterruptable@CSoundPlayParameters@@QAEX_N@Z
+  00c1e800 RELOCATION_MATCH CBlendOwner::?RemoveAllDrivers@CDriverGroup@@QAEXXZ
+  00c61ca0 RELOCATION_MATCH CThingPlayerCreature::?Reschedule@CAmbientEvent@@QAEXPAVCAmbientEmitter@@@Z
+  01211046 RELOCATION_MATCH _global::?CreateGroup@CScriptHost@@QAEPAUCDriverGroup@@K@Z
+  0121176f RELOCATION_MATCH _global::?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCSample@@PBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z
+  01212640 RELOCATION_MATCH _global::??0CDriverGroup@@QAE@PAVCScriptHost@@K@Z
+  0121266b RELOCATION_MATCH _global::??1CDriverGroup@@QAE@XZ
+addr       parity           behav  name
+00c0ef10   WARN RELOC_NAME: ??1CDriverGroup@@QAE@XZ -> 00c1e850 labelled 'CEngineScreenEffectOutlineGlow::FinishWithDynamicTextures'
+00c0ef10   RELOCATION_MATCH PASS   ScalarDeletingDtor_00c0ef10
+00c1b9e0   RELOCATION_MATCH PASS   GetPitch
+00c1ba80   MATCH            PASS   GetPriority
+00c1bb00   WARN STANDIN_LEAF ?GetProbability@CSoundPlayParameters@@QBEMXZ (catalog CSoundPlayParameters::GetFrequencyScale; names another function)
+00c1bb00   RELOCATION_MATCH PASS   GetFrequencyScale
+00c1bbc0   MATCH            PASS   SetPriority
+00c1bbf0   MATCH            PASS   SetPitchSendFaders
+00c1bc90   WARN RELOC_NAME: ?SetMinDist@CSoundPlayParameters@@QAEXM@Z -> 00c1bb80 labelled 'std::vector<CCharString,std::allocator<CCharString>_>::_Insert<std::_Tree_const_iterator<std::_Tree_val<std::_Tset_traits<CCharString,std::less<CCharString>,std::allocator<CCharString>,0>_>_>_>'
+00c1bc90   WARN RELOC_NAME: ?SetMaxDist@CSoundPlayParameters@@QAEXM@Z -> 00c1bba0 labelled 'std::vector<CCharString,std::allocator<CCharString>_>::_Insert<std::_Tree_const_iterator<std::_Tree_val<std::_Tset_traits<CCharString,std::less<CCharString>,std::allocator<CCharString>,0>_>_>_>'
+00c1bc90   WARN STANDIN_LEAF ?Initialise@CSoundPlayParameters@@QAEXXZ (catalog CChickenSign::Init; names another function)
+00c1bc90   RELOCATION_MATCH PASS   Init
+00c1e850   WARN RELOC_NAME: ?RemoveAllDrivers@CDriverGroup@@QAEXXZ -> 00c1e800 labelled 'CBlendOwner::RemoveAllBlends'
+00c1e850   WARN STANDIN_LEAF ??1CDriverGroup@@QAE@XZ (catalog CEngineScreenEffectOutlineGlow::FinishWithDynamicTextures; names another function)
+00c1e850   RELOCATION_MATCH PASS   FinishWithDynamicTextures
+00c623f0   WARN STANDIN_LEAF ?GetContext@CAmbientTrigger@@QAEPAUCGridListenerLink@@PAVCAmbientSource@@@Z (catalog _global::FableRet_c623f0; names another function)
+00c623f0   MATCH            PASS   FableRet_c623f0
+012115f0   RELOCATION_MATCH PASS   Unwind@012115f0
+01211781   RELOCATION_MATCH PASS   Unwind@01211781
+0121264b   RELOCATION_MATCH PASS   Unwind@0121264b
+01213952   RELOCATION_MATCH PASS   Unwind@01213952
+
+WINS: 13
+  00c0ef10 RELOCATION_MATCH _global::??_GCDriverGroup@@QAEPAXI@Z
+  00c1b9e0 RELOCATION_MATCH CGraphicFrameData::?GetPitch@CSoundPlayParameters@@QBEMXZ
+  00c1ba80 MATCH GetKeyPressed::?GetPriority@CSoundPlayParameters@@QBEIXZ
+  00c1bb00 RELOCATION_MATCH CGraphicFrameData::?GetProbability@CSoundPlayParameters@@QBEMXZ
+  00c1bbc0 MATCH CThing::?SetPriority@CSoundPlayParameters@@QAEXI@Z
+  00c1bbf0 MATCH CSoundPlayParameters::?SetPitchSendFaders@CSoundPlayParameters@@QAEXG@Z
+  00c1bc90 RELOCATION_MATCH CChickenSign::?Initialise@CSoundPlayParameters@@QAEXXZ
+  00c1e850 RELOCATION_MATCH _unattributed::??1CDriverGroup@@QAE@XZ
+  00c623f0 MATCH _List_const_iterator<std::_List_val<CVsyncCallbackTimer::CPendingQuery::?GetContext@CAmbientTrigger@@QAEPAUCGridListenerLink@@PAVCAmbientSource@@@Z
+  012115f0 RELOCATION_MATCH _global::?FindEvent@CSoundEventManager@@UAEHIPAVCDriver@LHA@@@Z
+  01211781 RELOCATION_MATCH _global::?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCDriver@@JPBUCPKVoiceParams@@PAJ@Z
+  0121264b RELOCATION_MATCH _global::??0CDriverGroup@@QAE@PAVCScriptHost@@K@Z
+  01213952 RELOCATION_MATCH _global::?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z
+addr       parity           behav  name
+00c199a0   WARN RELOC_NAME: ?GetMaxDist@CSoundPlayParameters@@QBEMXZ -> 00c1ba70 labelled 'CSoundPlayParameters::GetLoopEnd'
+00c199a0   WARN STANDIN_LEAF ?GetMaxDamageInAnimation@CAnimationTable_00c199a0@@QAEMPAX@Z (catalog _global::Weapon_GetMaxDamageInAnimation; address-only name)
+00c199a0   RELOCATION_MATCH PASS   Weapon_GetMaxDamageInAnimation
+00c1ba60   WARN STANDIN_LEAF ?GetMinDist@CSoundPlayParameters@@QBEMXZ (catalog CSoundPlayParameters::GetLoopStart; names another function)
+00c1ba60   RELOCATION_MATCH PASS   GetLoopStart
+00c1ba90   WARN STANDIN_LEAF ?GetLoopCount@CSoundPlayParameters@@QBEHXZ (catalog CSoundPlayParameters::GetDelay; names another function)
+00c1ba90   MATCH            PASS   GetDelay
+00c1bb80   WARN STANDIN_LEAF ?SetMinDist@CSoundPlayParameters@@QAEXM@Z (catalog std::vector<CCharString,std::allocator<CCharString>_>::_Insert<std::_Tree_const_iterator<std::_Tree_val<std::_Tset_traits<CCharString,std::less<CCharString>,std::allocator<CCharString>,0>_>_>_>; names another function)
+00c1bb80   RELOCATION_MATCH PASS   allocator<CCharString>,0>_>_>_>
+00c1bbd0   MATCH            PASS   SetLoopCount
+00c1bc00   MATCH            PASS   SetGroup
+00c1e6d0   WARN STANDIN_LEAF ??0CDriverGroup@@QAE@PAVCScriptHost@@K@Z (catalog CSeaQuadElement::CSeaQuadElement; names another function)
+00c1e6d0   RELOCATION_MATCH PASS   CSeaQuadElement
+00c2c7e0   WARN RELOC_NAME: ??0CEvent_00c2c7e0@@QAE@PAUCCombatEventSource_00c2c7e0@@PAUCResolvedKey_00c2c7e0@@PAX@Z -> 00c38570 labelled 'CConstraintRepeat_00c38470::CConstraintRepeat_00c38470'
+00c2c7e0   WARN RELOC_NAME: ?Register@CDispatcherA_00c2c7e0@@QAEXPAUCEvent_00c2c7e0@@@Z -> 00c2a7f0 labelled 'CUnprovenCollectionOwner_00C2A7F0::ApplyFilter'
+00c2c7e0   RELOCATION_MATCH PASS   CreateParryBlockEvent
+00c62400   WARN RELOC_NAME: ?GetProbability@CSoundPlayParameters@@QBEMXZ -> 00c1bb00 labelled 'CSoundPlayParameters::GetFrequencyScale'
+00c62400   WARN RELOC_NAME: ?GetContext@CAmbientTrigger@@QAEPAUCGridListenerLink@@PAVCAmbientSource@@@Z -> 00c623f0 labelled '_global::FableRet_c623f0'
+00c62400   WARN STANDIN_LEAF ?Schedule@CAmbientTrigger@@QAEXPAVCAmbientSource@@@Z (catalog CThingPlayerCreature::ResolveMovementBandType; names another function)
+00c62400   RELOCATION_MATCH PASS   ResolveMovementBandType
+012115f8   RELOCATION_MATCH PASS   Unwind@012115f8
+01212148   RELOCATION_MATCH PASS   Unwind@01212148
+01212660   RELOCATION_MATCH PASS   Unwind@01212660
+0121395a   RELOCATION_MATCH PASS   Unwind@0121395a
+
+WINS: 13
+  00c199a0 RELOCATION_MATCH CAnimationTable::?GetMaxDamageInAnimation@CAnimationTable_00c199a0@@QAEMPAX@Z
+  00c1ba60 RELOCATION_MATCH CUnprovenPackedParameterRange::?GetMinDist@CSoundPlayParameters@@QBEMXZ
+  00c1ba90 MATCH GetKeyPressed::?GetLoopCount@CSoundPlayParameters@@QBEHXZ
+  00c1bb80 RELOCATION_MATCH _Insert<std::_Tree_const_iterator<std::_Tree_val<std::_Tset_traits<CCharString,std::less<CCharString>,std::?SetMinDist@CSoundPlayParameters@@QAEXM@Z
+  00c1bbd0 MATCH CSoundPlayParameters::?SetLoopCount@CSoundPlayParameters@@QAEXH@Z
+  00c1bc00 MATCH CSoundPlayParameters::?SetGroup@CSoundPlayParameters@@QAEXI@Z
+  00c1e6d0 RELOCATION_MATCH CSeaQuadElement::??0CDriverGroup@@QAE@PAVCScriptHost@@K@Z
+  00c2c7e0 RELOCATION_MATCH _unattributed::?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z
+  00c62400 RELOCATION_MATCH CThingPlayerCreature::?Schedule@CAmbientTrigger@@QAEXPAVCAmbientSource@@@Z
+  012115f8 RELOCATION_MATCH _global::?FindEvent@CSoundEventManager@@UAEHIPAVCDriver@LHA@@@Z
+  01212148 RELOCATION_MATCH _global::?GetMaxDamageInAnimation@CAnimationTable_00c199a0@@QAEMPAX@Z
+  01212660 RELOCATION_MATCH _global::??1CDriverGroup@@QAE@XZ
+  0121395a RELOCATION_MATCH _global::?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z

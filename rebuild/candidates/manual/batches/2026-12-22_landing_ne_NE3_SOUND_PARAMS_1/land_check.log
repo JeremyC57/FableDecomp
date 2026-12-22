@@ -1,0 +1,241 @@
+[step 0] 21:16:29 +0s
+[step 0b] 21:16:39 +10s
+[step 0e] 21:16:50 +21s
+header snapshot: 53 staged sources / tests (0 new); HDR_AS_HEAD 13 rows
+[step 1] 21:16:51 +22s
+include_gate: 53 changed path(s), 19 includer line(s) (0 not carried, 0 flags_differ); 19 src/compiled include(s) checked in 111 file(s)
+placeholder_gate: 60 staged files, 0 new placeholder identifiers
+[step 1e] 21:16:56 +27s
+header policy: 53 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 21:16:57 +28s
+oracle edits 0
+rows: 0; owners: 52
+[step 2] 21:16:57 +28s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 21:16:59 +30s
+table lines 60 to apply; 0 adds already in the table
+{'delete': 46, 'add': 14} misses 0
+multi-target before 32 after 32 new []
+self_symbols lines added 4 replaced (in-place rows) 28
+descriptive lines added/replaced 27 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 792, now 790; widened or new 0
+respelt selves 32; descriptive lines left on an old spelling 0
+[step 3d] 21:16:59 +30s
+orphan check: 64 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14371 live self addresses added)
+orphan check: 64 symbols lose their last address
+orphan check: 3107 landed candidate objects
+orphan check: preprocessor cache 3102 hits, 5 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 3104 hits, 3 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ??0CSeaQuadElement@@QAE@PAUCSeaQuadOwner_00c1e6d0@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CEngineScreenEffectOutlineGlow_00c1e850@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?AddBlend@CBlendOwner@@QAEXPAUCBlendEntry@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CanCollideWithThingsOneWay@CTCPhysicsStandard@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CheckExisting@CSoundEventManager@@QAEJJPAUCDriver@@JJJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Cleanup@Obj@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateGroup@CSoundManager@@QAEPAUCDriverGroup@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeleteAllWatchers@CScriptHost@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DeleteWatcher@CScriptHost@@QAEXPAUCWatcher@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c1e850@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Find@CDriverMap@@QAEPAUCDriver@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindGroup@CSoundManager@@QAEPAUCDriverGroup@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetCategory@CSoundPlayParameters@@QBEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetDamage@CDamageRecord_00c199a0@@QAEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetDelay@CSoundPlayParameters@@QBEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetEmitterDef@CInitialiser@@QAEPAUCEmitterDef@@PAUSParticle@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetFadeIn@CSoundPlayParameters@@QBEGXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetFloatTLX@CGraphicFrameData@@QAEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetFrequencyScale@CSoundPlayParameters@@QBEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetIndex@CBlendKey@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetLevel@CChickenSign@@QAEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetLoopEnd@CSoundPlayParameters@@QBEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetLoopStart@CSoundPlayParameters@@QBEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetLooped@CSoundPlayParameters@@QBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetMaximum@CUnprovenPackedParameterRange@@QBEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetMinimum@CUnprovenPackedParameterRange@@QBEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPan@CSoundPlayParameters@@QBEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPriority@CSoundPlayParameters@@QBEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetTime@CFrameData@@QBEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetU1@CGenericVertex@@QAEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetVolume@CSoundPlayParameters@@QBEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Helper_c1ba20@Node@@QAEGPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Init@CChickenSign@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CSoundEvent@@QAEXPAUCSoundEventManager@@JJJJPAUCDriver@@JJJPBUSPKPlaybackRequest@@PBUSEventKey@@PBUSVoiceLevels@@_N555@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Lookup@CTarget_00c2c7e0@@QAEPAUCResolvedKey_00c2c7e0@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?M@C00c1ba80@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?M@C00c1ba90@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?M@C00c1bac0@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnDie@CTCMapwho@@QAEXPAUObj@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Release@CEngineScreenEffectOutlineGlow_00c1e850@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveAllBlends@CBlendOwner@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveBlend@CBlendOwner@@QAEXPAUCBlendEntry@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ResolveMovementBandType@CInitialiser@@QAEXPAUSParticle@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00c0ef10@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetByteD@CChickenSign@@QAEXE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetFlag0@CChickenSign@@QAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetLevel@CChickenSign@@QAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetMiniMapRegionExitTextOffsetY@CRegion@@QAEJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetOffset@CChickenSign@@QAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPriority@CSoundPlayParameters@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetRangeMax@CChickenSign@@QAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetRangeMin@CChickenSign@@QAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetScale@CChickenSign@@QAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetTime@CChickenSign@@QAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetWordA@CChickenSign@@QAEXG@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetWordB@CChickenSign@@QAEXF@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetWordC@CChickenSign@@QAEXF@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetWordE@CChickenSign@@QAEXG@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@JPBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TreeInsert_A@@YIXPAUSelf@@HPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TreeInsert_A_helper@@YGGPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TreeInsert_B@Node@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?kTexScale_c1bb00@@3MB: 0 landed objects define or reference it, 0 not cleared
+  _FableRet_c623f0@4: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 21:17:07 +38s
+# residual binders: 0
+[step 4] 21:17:29 +60s
+regrade 58 / 58 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 21:17:53 +84s
+CALLTARGETS NE3_SOUND_PARAMS_1: 183 references, 0 BAD, 0 BAD VALUE, 7 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 12 funclet rows left out
+[step 4b] 21:17:54 +85s
+header includers to check 109 via 4 headers
+header equivalence: 109 includers, 12 differ (kit rows only: yes)
+[step 4w] 21:18:01 +92s
+datum witnesses: none
+[step 4p] 21:18:01 +92s
+einit proc anchors: none; einit thunks: none
+[step 5] 21:18:01 +92s
+00c0e8e0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 2)
+00c0e950 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0eb20 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0eb40 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0ef10 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c119d0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 3)
+00c12940 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 2)
+00c12cd0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 2)
+00c199a0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 2)
+00c1b9c0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c1b9e0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c1ba00 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c1ba60 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c1ba70 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c1ba80 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c1ba90 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c1bac0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c1bad0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c1bb00 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c1bb80 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c1bba0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c1bbc0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c1bbd0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c1bbe0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c1bbf0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c1bc00 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c1bc10 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c1bc90 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c1e6d0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 3)
+00c1e780 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c1e7d0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c1e800 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c1e850 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 3)
+00c2c7e0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 3)
+00c2e5a0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c61ca0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c623f0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c62400 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c62440 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c62530 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+01211046 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 2)
+012115f0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 3)
+012115f8 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 3)
+0121176f no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 2)
+01211781 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 2)
+01212148 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 2)
+01212640 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 3)
+0121264b no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 3)
+01212660 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 3)
+0121266b no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 3)
+01213952 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 3)
+0121395a no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 3)
+pk_all EQ 50 NOADDR 65 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 0 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 21:18:47 +138s
+vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 21:18:48 +139s
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 27 new selves (orphan cache census)
+strong-definition pre-check: 52 row objects, 6 self hits compiled, 0 clashes, 1 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 32 new selves (0 homes define no copy, 0 anonymous-namespace), 1637 candidate objects read (27 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 21:19:00 +151s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 21:19:00 +151s
+  00c0e8e0: $L / $T label lines: kit 0, regenerated 3
+rename equality 00c0e8e0: OBJEQ_RENAME PASS (3 map lines, 5 sections, 10 symbols)
+rename equality 00c0e950: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c0eb40: OBJEQ_RENAME PASS (2 map lines, 2 sections, 2 symbols)
+rename equality 00c1b9c0: OBJEQ_RENAME PASS (1 map lines, 3 sections, 3 symbols)
+rename equality 00c1b9e0: OBJEQ_RENAME PASS (1 map lines, 3 sections, 3 symbols)
+rename equality 00c1ba00: OBJEQ_RENAME PASS (1 map lines, 3 sections, 3 symbols)
+rename equality 00c1ba60: OBJEQ_RENAME PASS (1 map lines, 2 sections, 3 symbols)
+rename equality 00c1ba70: OBJEQ_RENAME PASS (1 map lines, 2 sections, 3 symbols)
+rename equality 00c1ba80: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c1ba90: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c1bac0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c1bad0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c1e780: OBJEQ_RENAME PASS (2 map lines, 3 sections, 4 symbols)
+rename equality 00c1e7d0: OBJEQ_RENAME PASS (2 map lines, 2 sections, 3 symbols)
+rename equality 00c1e800: OBJEQ_RENAME PASS (2 map lines, 2 sections, 2 symbols)
+rename equality 00c2e5a0: OBJEQ_RENAME PASS (3 map lines, 3 sections, 9 symbols)
+rename equality 00c61ca0: OBJEQ_RENAME PASS (2 map lines, 2 sections, 4 symbols)
+rename equality 00c623f0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c62440: OBJEQ_RENAME PASS (2 map lines, 2 sections, 2 symbols)
+rename equality 00c62530: OBJEQ_RENAME PASS (2 map lines, 15 sections, 32 symbols)
+[step 7d] 21:19:06 +157s
+leaf equality 00c0eb20: LEAFEQ PASS (29 bytes, 2 relocations, map 2 lines)
+leaf equality 00c0ef10: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 00c119d0: LEAFEQ PASS (238 bytes, 15 relocations, map 4 lines)
+leaf equality 00c12940: LEAFEQ PASS (912 bytes, 48 relocations, map 16 lines)
+leaf equality 00c12cd0: LEAFEQ PASS (123 bytes, 8 relocations, map 3 lines)
+leaf equality 00c199a0: LEAFEQ PASS (289 bytes, 13 relocations, map 3 lines)
+leaf equality 00c1bb00: LEAFEQ PASS (19 bytes, 1 relocations, map 2 lines)
+leaf equality 00c1bb80: LEAFEQ PASS (21 bytes, 1 relocations, map 2 lines)
+leaf equality 00c1bba0: LEAFEQ PASS (21 bytes, 1 relocations, map 2 lines)
+leaf equality 00c1bbc0: LEAFEQ PASS (12 bytes, 0 relocations, map 1 lines)
+leaf equality 00c1bbd0: LEAFEQ PASS (12 bytes, 0 relocations, map 1 lines)
+leaf equality 00c1bbe0: LEAFEQ PASS (12 bytes, 0 relocations, map 1 lines)
+leaf equality 00c1bbf0: LEAFEQ PASS (10 bytes, 0 relocations, map 1 lines)
+leaf equality 00c1bc00: LEAFEQ PASS (12 bytes, 0 relocations, map 1 lines)
+leaf equality 00c1bc10: LEAFEQ PASS (27 bytes, 0 relocations, map 1 lines)
+leaf equality 00c1bc90: LEAFEQ PASS (121 bytes, 14 relocations, map 13 lines)
+leaf equality 00c1e6d0: LEAFEQ PASS (103 bytes, 4 relocations, map 4 lines)
+leaf equality 00c1e850: LEAFEQ PASS (128 bytes, 7 relocations, map 5 lines)
+leaf equality 00c2c7e0: LEAFEQ PASS (259 bytes, 16 relocations, map 4 lines)
+leaf equality 00c62400: LEAFEQ PASS (57 bytes, 3 relocations, map 3 lines)
+leaf equality 01211046: LEAFEQ PASS (102 bytes, 7 relocations, map 2 lines)
+leaf equality 012115f0: LEAFEQ PASS (238 bytes, 15 relocations, map 4 lines)
+leaf equality 012115f8: LEAFEQ PASS (238 bytes, 15 relocations, map 4 lines)
+leaf equality 0121176f: LEAFEQ PASS (912 bytes, 48 relocations, map 16 lines)
+leaf equality 01211781: LEAFEQ PASS (123 bytes, 8 relocations, map 3 lines)
+leaf equality 01212148: LEAFEQ PASS (289 bytes, 13 relocations, map 3 lines)
+leaf equality 01212640: LEAFEQ PASS (103 bytes, 4 relocations, map 4 lines)
+leaf equality 0121264b: LEAFEQ PASS (103 bytes, 4 relocations, map 4 lines)
+leaf equality 01212660: LEAFEQ PASS (128 bytes, 7 relocations, map 5 lines)
+leaf equality 0121266b: LEAFEQ PASS (128 bytes, 7 relocations, map 5 lines)
+leaf equality 01213952: LEAFEQ PASS (259 bytes, 16 relocations, map 4 lines)
+leaf equality 0121395a: LEAFEQ PASS (259 bytes, 16 relocations, map 4 lines)
+[step 7b] 21:19:16 +167s
+owner link: 52 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=15; LNK2005 symbols or definers gained 0
+[step 8] 21:19:17 +168s
+moves 46 expected 46
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 21:19:29 +180s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 21:19:29 +180s
+[step end] 21:19:29 +180s
+steps (s): 0=10 0b=11 0e=1 1=5 1e=1 1b=0 2=2 3=0 3d=8 3b=22 4=24 4c=1 4b=7 4w=0 4p=0 5=46 6=1 6b=12 7=0 7c=6 7d=10 7b=1 8=12 9=0 10=0 total=180
+KIT_NE3_SOUND_PARAMS_1_GATES_PASS

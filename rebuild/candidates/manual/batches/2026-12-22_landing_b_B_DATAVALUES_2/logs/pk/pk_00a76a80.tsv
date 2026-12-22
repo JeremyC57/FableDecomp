@@ -1,0 +1,15 @@
+# leaf ??1CNavNavigableLeafNode@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CANavQuadTreeNode@@UAE@XZ
+EQ	EQ	00a19c00	c	pickany	36	36	n	y	??_GCANavQuadTreeNode@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QBEPAPBVCANavQuadTreeNode@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?end@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QBEPAPBVCANavQuadTreeNode@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?size@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QBEAAPBVCANavQuadTreeNode@@J@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??1?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAE@XZ
+NEQ	NEQ	00a7db10	a,b,c	pickany	127	179	y	y	?resize@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAEXJABQBVCANavQuadTreeNode@@@Z
+EQ	EQ	00a7d050	a,b,c	pickany	112	112	y	y	??$__find@PAPBVCANavQuadTreeNode@@PAVCNavNavigableLeafNode@@@std@@YIPAPBVCANavQuadTreeNode@@PAPBV1@0ABQAVCNavNavigableLeafNode@@ABUrandom_access_iterator_tag@0@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$swap@PBVCANavQuadTreeNode@@@@YAXAAPBVCANavQuadTreeNode@@0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCNavNavigableLeafNode@@UAEPAXI@Z

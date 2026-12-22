@@ -1,0 +1,14 @@
+# leaf ?Init@CChickenSign@@QAEXXZ  source_a=yes  
+NEQ	NEQ	00c1ba20	a2	static	18	24	n	y	?EncodeFixed16@@YGJM@Z
+EQ	EQ	00c1bb20	a	strong	24	24	y	y	?SetLevel@CChickenSign@@QAEXM@Z
+EQ	EQ	00c1bb40	a	strong	26	26	y	y	?SetScale@CChickenSign@@QAEXM@Z
+EQ	EQ	00c1bb60	a	strong	25	25	y	y	?SetOffset@CChickenSign@@QAEXM@Z
+EQ	EQ	00c1bb80	a	strong	21	21	y	y	?SetRangeMin@CChickenSign@@QAEXM@Z
+EQ	EQ	00c1bba0	a	strong	21	21	y	y	?SetRangeMax@CChickenSign@@QAEXM@Z
+EQ	EQ	00c1bbc0	a	strong	12	12	y	y	?SetWordA@CChickenSign@@QAEXG@Z
+EQ	EQ	00c1bbd0	a	strong	12	12	y	y	?SetWordB@CChickenSign@@QAEXF@Z
+EQ	EQ	00c1bbe0	a	strong	12	12	y	y	?SetWordC@CChickenSign@@QAEXF@Z
+EQ	EQ	00c1bbf0	a	strong	10	10	y	y	?SetByteD@CChickenSign@@QAEXE@Z
+EQ	EQ	00c1bc00	a	strong	12	12	y	y	?SetWordE@CChickenSign@@QAEXG@Z
+EQ	EQ	00c1bc10	a	strong	27	27	y	y	?SetFlag0@CChickenSign@@QAEX_N@Z
+EQ	EQ	00c1bc70	a	strong	26	26	y	y	?SetTime@CChickenSign@@QAEXM@Z

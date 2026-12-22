@@ -45766,7 +45766,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c331a0	~CScriptDefinitionManager	CScriptDefinitionManager	__thiscall	void	1	CScriptDefinitionManager *	1	yes	accepted									
 00c33330	`vector deleting destructor'	CUnprovenBackendAudioSource_00C331A0	unknown	undefined	0		0			discovered	gapscan							
 00c333e0	Nop_ret4_00c333e0	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\E2_E2_00c333e0.cpp
-00c33400	GetDefaults_0139c988	_unattributed	__thiscall	void	2	C3DMeshFileBoneChunk *,CMatrix3x4 *	1	yes	accepted									
+00c33400	CODA_GetCaps	_global	__thiscall	void	2	C3DMeshFileBoneChunk *,CMatrix3x4 *	1	yes	accepted									
 00c33470	operator_new	_global	__fastcall	void *	1	uint	1	yes	accepted									
 00c334d0	AudioSystem_Create	_global	unknown	undefined	0		0	yes	review-low									
 00c334f0	operator()	CThingFilter_IsValid	__thiscall	bool	2	CThingFilter_IsValid *,CThing *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\global_operator_00c334f0.cpp
@@ -45889,7 +45889,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c36090	StdcallForward_00c3cde0	_global	__fastcall	void *	1	uint	1	yes	accepted									
 00c36120	CSemaphore	CSemaphore	unknown	undefined	0		0	yes	accepted									
 00c36140	~CClass_00c36140	_unattributed	__thiscall	void	1	CPersistTraits<CReactionFrequencyTraitsArray> *	1	yes	accepted									
-00c36150	operator!=	StrPtr	__thiscall	int	2	StrPtr *,char *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\StrPtr_operator_00c36150.cpp
+00c36150	Wait	CSemaphore	__thiscall	int	2	StrPtr *,char *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\StrPtr_operator_00c36150.cpp
 00c36170	Release	CSemaphore	unknown	undefined	0		0	yes	accepted									
 00c36180	AllocateFor	CResourceWorld	__fastcall	CScriptDataBase *	0		1	yes	accepted									
 00c361e0	GetMember_float0x164_00c361e0	_global	__thiscall	float	2	CMap *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\DrawGetSeaLevel_DrawGetSeaLevel_00c361e0.cpp

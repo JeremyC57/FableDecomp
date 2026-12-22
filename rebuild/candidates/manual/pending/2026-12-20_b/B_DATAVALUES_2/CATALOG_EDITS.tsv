@@ -1,0 +1,4 @@
+address	field	old	new
+00c33400	Module	_unattributed	_global
+00c36150	Module	StrPtr	CSemaphore
+00c36150	PassPattern	STRPTR_NE_OK	00c36150_TEST PASS

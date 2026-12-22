@@ -1,0 +1,4 @@
+action	address	symbol	basis	note
+add	00c33400	_CODA_GetCaps@4	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, equal 23 bytes with the relocation on g_SalCaps; no PDB name
+add	00c36150	?Wait@CSemaphore@@QAEJK@Z	style	WaitForSingleObject on the handle of the landed CSemaphore, 1 on WAIT_TIMEOUT; libpk, no PDB name
+delete	01399508	?g_maxDrawDistance@@3MA	retired	Ego_d.pdb names the variable ?OneOverTickRate@NParticleEngine@@3MA; was:?g_maxDrawDistance@@3MA

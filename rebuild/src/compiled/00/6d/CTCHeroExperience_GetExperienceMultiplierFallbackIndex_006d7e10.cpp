@@ -1,5 +1,5 @@
 // CTCHeroExperience::GetExperienceMultiplierFallbackIndex() const -- the index of the hero's current fallback multiplier in the def's FallbackMultipliers table (std::find, so the size when absent)
-// Leaf: GetExperienceMultiplierFallbackIndex
+// Leaf: ?GetExperienceMultiplierFallbackIndex@CTCHeroExperience@@QBEJXZ
 // Grade: RELOCATION_MATCH with the real same-TU __find body (was 88v86 with an extern find: the std::find call setup: retail pushes the empty tag temporary's address first
 // (`lea ecx,[esp+7] ; push ecx`), stores the value temporary, then loads first/last into ecx/edx and pushes the value's address;
 // ours stores the value and loads last/first before forming the tag and pushes in another order. The inlined pick-up and
@@ -57,38 +57,11 @@ struct CTCCombat_Calls {
     void SetMeleeFlourishValid(bool valid);     // 0x00733E10
 };
 
-struct CIteratorTag { CIteratorTag() { } };
-#pragma auto_inline(off)
-// The out-of-line std::find instantiation @ 0x006BCC10 (STLport __find: four-way unrolled loop + remainder switch,
-// __fastcall), defined in the TU with its real body so VC7.1 sees it reads only the range and the value.
-__declspec(noinline) long* __fastcall Find(long* first, long* last, const long& value, const CIteratorTag&)
-{
-    long tripCount = (last - first) >> 2;
-    for (; tripCount > 0; --tripCount) {
-        if (*first == value) return first;
-        ++first;
-        if (*first == value) return first;
-        ++first;
-        if (*first == value) return first;
-        ++first;
-        if (*first == value) return first;
-        ++first;
-    }
-    switch (last - first) {
-    case 3:
-        if (*first == value) return first;
-        ++first;
-    case 2:
-        if (*first == value) return first;
-        ++first;
-    case 1:
-        if (*first == value) return first;
-    case 0:
-    default:
-        return last;
-    }
-}
-#pragma auto_inline(on)
+// std::__find<const long*, long> 0x006BCC10: the shared body is visible to this TU, so VC7.1 sees it reads only the range and the value.
+#define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
+#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
+#include "stlport/fable_containers.h"
+#include "stlport/fable_algorithm.h"
 float __cdecl FloatLerpDummy();
 
 struct CWorld_Calls {
@@ -257,7 +230,7 @@ public:
     long GetExperienceFallbackMultiplierForMultiplier(long multiplier) const;   // 0x006D73D0
     long GetExperiencePickupMultiplierForParam(float param) const
     {
-        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 0.5);
+        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 1.0);
         if (multiplier < 1)
             multiplier = 1;
         return multiplier;
@@ -273,6 +246,6 @@ public:
 
 long CTCHeroExperience::GetExperienceMultiplierFallbackIndex() const
 {
-    long* found = Find(PDef->FallbackMultipliers.begin(), PDef->FallbackMultipliers.end(), GetExperienceFallbackMultiplier(), CIteratorTag());
+    const long* found = std::__find((const long*)PDef->FallbackMultipliers.begin(), (const long*)PDef->FallbackMultipliers.end(), GetExperienceFallbackMultiplier(), std::random_access_iterator_tag());
     return found - PDef->FallbackMultipliers.begin();
 }

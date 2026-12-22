@@ -203,6 +203,9 @@ struct CBankProcessor{
 #endif
  bool m_bSampleNameTriggers,m_bNamedTriggers;
  void AddSampleNameTriggers();
+#ifdef FABLE_RETAIL_SCRIPT_HOST_DRIVER_GROUPS
+ void AddDriverToGroup(unsigned long number,unsigned long group);     // 00C2E5A0
+#endif
 #ifdef FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
  void AddDriver(const SDriverRecord* record); // 00C2E2B0
 #endif

@@ -49,6 +49,23 @@ struct SBankRequest {
 struct SBankRequest { fable_u32 Unknown0,Unknown4,Chunk; };
 #endif
 struct SLookupEntry { fable_i32 Key,Length,Offset; };
+#ifdef FABLE_RETAIL_SCRIPT_HOST_DRIVER_GROUPS
+// NE3 opt-in (kit NE3_SOUND_PARAMS_1): the bank's driver groups, class table 012B23F0 at host +0x74. A view for the calls through its slots: 8 Remove,
+// 9 Add, 11 GetFirst, 17 FindByKey (takes the address of the group's number, 00C0E950). GEN5's keyed-list kits bring the shared class.
+struct CDriverGroup;
+class CDriverGroupList : public PKCTRList<CDriverGroup> {
+public:
+ CDriverGroupList();
+ virtual ~CDriverGroupList();
+ virtual int IsEqual(const void*,const void*) const;
+ virtual int IsLess(const void*,const void*) const;
+ virtual int IsKeyEqual(const void*,const void*) const;
+ virtual int IsKeyLess(const void*,const void*) const;
+ virtual void TransferAllFrom(PKCTRList<CDriverGroup>*);
+ virtual CDriverGroup* FindByKey(const unsigned long&);
+ unsigned char Unrecovered08[8];
+};
+#endif
 // Existing descriptive CScriptHost spelling is retained consistently. Native
 // type012b25a8 is an audio host/bank with seven slots; owned component interiors
 // outside this function's used fields remain opaque. No invented inheritance.
@@ -110,12 +127,24 @@ public:
  long Deferred,HighestPriority;
 #ifdef FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
  CDriverList Drivers;
+#ifdef FABLE_RETAIL_SCRIPT_HOST_DRIVER_GROUPS
+ unsigned char Unrecovered60[0x14];
+ CDriverGroupList Groups;                       // +74
+ unsigned char Unrecovered84[0x20];
+#else
  unsigned char Unrecovered60[0x44];
+#endif
  void DeleteAllScripts();
  void ClearAll();
  void PurgeUnreferencedOwners();
 #else
+#ifdef FABLE_RETAIL_SCRIPT_HOST_DRIVER_GROUPS
+ unsigned char Unrecovered50[0x24];
+ CDriverGroupList Groups;                       // +74
+ unsigned char Unrecovered84[0x20];
+#else
  unsigned char Unrecovered50[0x54];
+#endif
 #endif
 #ifdef FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
  struct CSample* CreateMemorySample(const struct CAudioFormat&, void*, unsigned int);
@@ -127,6 +156,12 @@ public:
 #endif
  void DeleteDriver(struct CDriver*);
  void DestroyOwner(struct CSample*);
+#endif
+#ifdef FABLE_RETAIL_SCRIPT_HOST_DRIVER_GROUPS
+ CDriverGroup* CreateGroup(unsigned long number);   // 00C0E8E0
+ void DeleteGroup(CDriverGroup* group);             // 00C0EB20
+ void DeleteAllGroups();                            // 00C0EB40
+ CDriverGroup* FindGroup(unsigned long number);     // 00C0E950
 #endif
  void QueueEvent(long key,long offset,long length);
 #ifdef FABLE_RETAIL_CSCRIPTHOST_CREATESAMPLE

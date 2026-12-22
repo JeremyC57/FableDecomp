@@ -1,0 +1,49 @@
+moves 46 expected 46
+
+MOVE	00c0e8e0	split_unknown	->	agree_unverified	1	?CreateGroup@CScriptHost@@QAEPAUCDriverGroup@@K@Z
+MOVE	00c0e950	split_unknown	->	agree_descriptive	1	?FindGroup@CScriptHost@@QAEPAUCDriverGroup@@K@Z
+MOVE	00c0eb20	split_unknown	->	agree_descriptive	1	?DeleteGroup@CScriptHost@@QAEXPAUCDriverGroup@@@Z
+MOVE	00c0ef10	generated_linkonly	->	agree_descriptive	1	??_GCDriverGroup@@QAEPAXI@Z
+MOVE	00c11230	split_unknown	->	agree_unverified	1	?CheckExisting@CSoundEventManager@@QAEHPAVCSoundSample@@JJJJK@Z
+MOVE	00c12940	agree_unverified	->	agree_descriptive	1	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCSample@@PBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z
+MOVE	00c1b9c0	split_unknown	->	agree_descriptive	1	?GetGain@CSoundPlayParameters@@QBEMXZ
+MOVE	00c1b9e0	split_unknown	->	agree_descriptive	1	?GetPitch@CSoundPlayParameters@@QBEMXZ
+MOVE	00c1ba00	split_unknown	->	agree_descriptive	1	?GetPitchVar@CSoundPlayParameters@@QBEMXZ
+MOVE	00c1ba20	split_unknown	->	agree_unverified	1	?EncodeFixed16@@YGJM@Z
+MOVE	00c1ba60	split_unknown	->	agree_descriptive	1	?GetMinDist@CSoundPlayParameters@@QBEMXZ
+MOVE	00c1ba70	split_unknown	->	agree_descriptive	1	?GetMaxDist@CSoundPlayParameters@@QBEMXZ
+MOVE	00c1ba80	split_unknown	->	agree_descriptive	1	?GetPriority@CSoundPlayParameters@@QBEIXZ
+MOVE	00c1ba90	split_unknown	->	agree_descriptive	1	?GetLoopCount@CSoundPlayParameters@@QBEHXZ
+MOVE	00c1baa0	split_unknown	->	agree_descriptive	1	?GetGainSendFaders@CSoundPlayParameters@@QBEGXZ
+MOVE	00c1bac0	split_unknown	->	agree_descriptive	1	?GetGroup@CSoundPlayParameters@@QBEIXZ
+MOVE	00c1bad0	split_unknown	->	agree_descriptive	1	?GetInterruptable@CSoundPlayParameters@@QBE_NXZ
+MOVE	00c1bb00	split_unknown	->	agree_descriptive	1	?GetProbability@CSoundPlayParameters@@QBEMXZ
+MOVE	00c1bb20	split_unknown	->	agree_descriptive	1	?SetGain@CSoundPlayParameters@@QAEXM@Z
+MOVE	00c1bb40	split_unknown	->	agree_descriptive	1	?SetPitch@CSoundPlayParameters@@QAEXM@Z
+MOVE	00c1bb60	split_unknown	->	agree_descriptive	1	?SetPitchVar@CSoundPlayParameters@@QAEXM@Z
+MOVE	00c1bb80	split_unknown	->	agree_descriptive	1	?SetMinDist@CSoundPlayParameters@@QAEXM@Z
+MOVE	00c1bba0	split_unknown	->	agree_descriptive	1	?SetMaxDist@CSoundPlayParameters@@QAEXM@Z
+MOVE	00c1bbc0	split_unknown	->	agree_descriptive	1	?SetPriority@CSoundPlayParameters@@QAEXI@Z
+MOVE	00c1bbd0	split_unknown	->	agree_descriptive	1	?SetLoopCount@CSoundPlayParameters@@QAEXH@Z
+MOVE	00c1bbe0	split_unknown	->	agree_descriptive	1	?SetGainSendFaders@CSoundPlayParameters@@QAEXG@Z
+MOVE	00c1bbf0	split_unknown	->	agree_descriptive	1	?SetPitchSendFaders@CSoundPlayParameters@@QAEXG@Z
+MOVE	00c1bc00	split_unknown	->	agree_descriptive	1	?SetGroup@CSoundPlayParameters@@QAEXI@Z
+MOVE	00c1bc10	split_unknown	->	agree_descriptive	1	?SetInterruptable@CSoundPlayParameters@@QAEX_N@Z
+MOVE	00c1bc70	split_unknown	->	agree_descriptive	1	?SetProbability@CSoundPlayParameters@@QAEXM@Z
+MOVE	00c1bc90	split_unknown	->	agree_descriptive	1	?Initialise@CSoundPlayParameters@@QAEXXZ
+MOVE	00c1e6d0	split_unknown	->	agree_descriptive	1	??0CDriverGroup@@QAE@PAVCScriptHost@@K@Z
+MOVE	00c1e780	split_unknown	->	agree_descriptive	1	?AddDriver@CDriverGroup@@QAEXPAUCDriver@@@Z
+MOVE	00c1e800	split_unknown	->	agree_descriptive	1	?RemoveAllDrivers@CDriverGroup@@QAEXXZ
+MOVE	00c1e850	split_unknown	->	agree_descriptive	1	??1CDriverGroup@@QAE@XZ
+MOVE	00c21c20	split_unknown	->	agree_descriptive	1	?Initialise@CSoundEvent@@QAEXPAUCSoundEventManager@@JJJPAUCSample@@PAUCDriver@@JJJPBUSPKPlaybackRequest@@PBUSEventKey@@PBUSVoiceLevels@@_N666@Z
+MOVE	00c3abd0	split_unknown	->	standin	1	?Get@CIndexMap_00c3abd0@@QAEPAXK@Z
+MOVE	00c61ca0	split_unknown	->	agree_descriptive	1	?Reschedule@CAmbientEvent@@QAEXPAVCAmbientEmitter@@@Z
+MOVE	00c623f0	split_unknown	->	agree_descriptive	1	?GetContext@CAmbientTrigger@@QAEPAUCGridListenerLink@@PAVCAmbientSource@@@Z
+MOVE	00c62400	split_unknown	->	agree_descriptive	1	?Schedule@CAmbientTrigger@@QAEXPAVCAmbientSource@@@Z
+MOVE	0121176f	agree_unverified	->	agree_std	1	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCSample@@PBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z
+MOVE	01212640	standin	->	agree_std	1	??0CDriverGroup@@QAE@PAVCScriptHost@@K@Z
+MOVE	0121264b	standin	->	agree_std	1	??0CDriverGroup@@QAE@PAVCScriptHost@@K@Z
+MOVE	01212660	standin	->	agree_std	1	??1CDriverGroup@@QAE@XZ
+MOVE	0121266b	standin	->	agree_std	1	??1CDriverGroup@@QAE@XZ
+MOVE	012b3230	agree_unverified	->	agree_std	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,15 +1,11 @@
-// Flags: 
-// Leaf: ?GetU1@CGenericVertex@@QAEMXZ
-#include "rebuild_abi.h"
-// CGenericVertex<...>::GetU1 @ 0x00c1ba00
-// push ecx; movzx eax,byte[ecx+1]; mov [esp],eax; fild [esp]; fmul ds:k; pop ecx; ret
-// Convert unsigned 8-bit U coordinate to float via a scale constant.
-struct CGenericVertex {
-    char pad00[1];
-    unsigned char m_u1; // +0x1
-    float GetU1();
-};
-float CGenericVertex::GetU1()
+// Leaf: ?GetPitchVar@CSoundPlayParameters@@QBEMXZ
+// Flags: /O2 /Oy
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+#define FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
+#include "libpk/CSoundPlayParameters.h"
+
+float CSoundPlayParameters::GetPitchVar() const
 {
-    return (float)m_u1 * 0.01f;
+    return PitchVarCode * 0.01f;
 }

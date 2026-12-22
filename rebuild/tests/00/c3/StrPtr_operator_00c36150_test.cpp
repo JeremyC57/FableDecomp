@@ -1,53 +1,22 @@
-#include <stdio.h>
-
-class StrPtr { public:
-    char* p;
-};
-
-typedef int (__stdcall *CmpFn)(char*, char*);
-extern CmpFn g_cmp;
-
-int __fastcall StrPtr_operator_ne(StrPtr* ptr, int edx, char* rhs);
-
-static char* g_seenA;
-static char* g_seenB;
-static int g_ret;
-
-static int __stdcall myCmp(char* a, char* b)
-{
-    g_seenA = a;
-    g_seenB = b;
-    return g_ret;
-}
-
+// Behaviour test for 0x00C36150 CSemaphore::Wait: a real Win32 semaphore. A free count is taken (0), an empty one times out (1).
+#include <cstdio>
+#pragma comment(lib, "kernel32.lib")
+extern "C" __declspec(dllimport) void* __stdcall CreateSemaphoreA(void* attributes, long initialCount, long maximumCount, const char* name);
+extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* semaphore, long releaseCount, long* previousCount);
+#include "libpk/CSemaphore.h"                                    // Wait comes from the source object; the constructor 0x00C36120 is another row
 int main()
 {
-    g_cmp = myCmp;
-
-    char lhs[] = "hello";
-    char rhs[] = "world";
-    StrPtr sp;
-    sp.p = lhs;
-
-    // Case 1: cmp returns 0x102 -> operator!= yields 1 (true)
-    g_ret = 0x102;
-    int r1 = StrPtr_operator_ne(&sp, 0, rhs);
-
-    // Case 2: cmp returns 0 -> yields 0 (false)
-    g_ret = 0;
-    int r2 = StrPtr_operator_ne(&sp, 0, rhs);
-
-    // Case 3: cmp returns some other value -> yields 0
-    g_ret = 5;
-    int r3 = StrPtr_operator_ne(&sp, 0, rhs);
-
-    // verify args forwarded in correct order: *this then rhs
-    int argsok = (g_seenA == lhs) && (g_seenB == rhs);
-
-    if (r1 == 1 && r2 == 0 && r3 == 0 && argsok) {
-        printf("STRPTR_NE_OK\n");
-        return 0;
-    }
-    printf("STRPTR_NE_FAIL r1=%d r2=%d r3=%d argsok=%d\n", r1, r2, r3, argsok);
-    return 1;
+    void* storage = 0;
+    CSemaphore& s = *reinterpret_cast<CSemaphore*>(&storage);
+    s.m_handle = CreateSemaphoreA(0, 1, 1, 0);
+    if (s.m_handle == 0) { std::printf("00c36150_TEST FAIL create\n"); return 1; }
+    if (s.Wait(0) != 0) { std::printf("00c36150_TEST FAIL free count\n"); return 1; }
+    if (s.Wait(0) != 1) { std::printf("00c36150_TEST FAIL empty count\n"); return 1; }
+    ReleaseSemaphore(s.m_handle, 1, 0);
+    if (s.Wait(0xffffffff) != 0) { std::printf("00c36150_TEST FAIL released\n"); return 1; }
+    void* none = 0;
+    CSemaphore& bad = *reinterpret_cast<CSemaphore*>(&none);                                // WAIT_FAILED is not a timeout
+    if (bad.Wait(0) != 0) { std::printf("00c36150_TEST FAIL bad handle\n"); return 1; }
+    std::printf("00c36150_TEST PASS\n");
+    return 0;
 }

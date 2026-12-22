@@ -78,7 +78,7 @@ static void mdct_forward(mdct_lookup*, float* in, float* out) { (void)in; (void)
 static float todB(const float *x){
   ogg_int32_t i=*(ogg_int32_t *)x;
   i=i&0x7fffffff;
-  return (float)(i * 7.17711438e-7f -764.6161886f);
+  return (float)(i * 7.17711438e-7f -764.27118f);
 }
 static int _ve_amp(envelope_lookup *ve,
 		   vorbis_info_psy_global *gi,
