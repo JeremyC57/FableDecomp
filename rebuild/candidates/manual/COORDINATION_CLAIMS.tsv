@@ -2745,3 +2745,4 @@ date	account	item	kind	status	note
 2026-12-22	B	004308f0	naming	claimed	B_TREE_ERASE_3: slot 20 of the table of 004317d0 takes its PDB name
 2026-12-22	B	009c8890,00442350,00485d30,004c5690,004dc9d2,004dd728,004de44d,004e160c,0079d110,00b1ffc0,00b32e90,00bbcf70,00bbdcb0	naming	claimed	PRIMITIVEHANDLE_LOCAL_2: two-slot table copies of CEnginePrimitiveHandle, double Delete
 2026-12-22	B	rebuild/include/engine/CIVCountedPointer.h	naming	claimed	B_PRIMHANDLE_2: add-only opt-in FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_SELFDELETING_POINTEE
+2026-12-22	B	00caefb0	naming	claimed	CMediaPosition destructor, own name (vendor proof line; from A)
