@@ -1,0 +1,16 @@
+old_symbol	target
+?clear@CRetailList_CValue_00a01c10@@QAEXXZ	004dd641
+?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	004dfa66
+?OnReadFinished_15@@YIXPAUCActiveFile@@@Z	004dfb47
+?OnKill@T@@QAEXXZ	0058060d
+?OnReadFinished_12@@YIXPAUCActiveFile@@@Z	00580a64
+??0CUIStateDef@@QAE@ABU0@@Z	006250b0
+?GetSizeofClass@CUIStateDef@@QAEHXZ	00625150
+?OnReadFinished@@YIXPAUCActiveFile@@@Z	0066a1c0
+?__uninitialized_copy@std@@YIPAUCBlurredAttitudesDef@FableCopy_0067c9f0@@PBU23@0PAU23@ABU__false_type@@@Z	0067c9f0
+?UninitFillN_CBlurredAttitudesDef_0067ca70@@YIPAVCBlurredAttitudesDef@@PAV1@KABV1@UCRetailAllocator@@@Z	0067ca70
+?_M_insert_overflow@CBlurredAttitudesDefVector@@QAEXPAVCBlurredAttitudesDef@@ABV2@ABU__false_type@@K_N@Z	0067cb20
+?__linear_insert@@YIXPAUSElement16@@0U1@USKeyLess@@@Z	0086c620
+?InsertionSort_0086c830@@YIXPAUSPair@@0USCompare@@@Z	0086c830
+?Sort_SElement16_0086dd80@@YIXPAUSElement16@@0USCompare@@@Z	0086dd80
+?Sort@CVectorMap_T_16_0086de90@@QAEXXZ	0086de90

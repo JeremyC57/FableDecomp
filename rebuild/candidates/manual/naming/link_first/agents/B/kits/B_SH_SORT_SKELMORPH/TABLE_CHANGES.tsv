@@ -1,0 +1,50 @@
+action	symbol	target	witness	note
+delete	??0CAttitudeVector@@QAE@ABU0@@Z	00471f97	0067c6d0	respell_batch B_SH_SORT_SKELMORPH: every binder of this spelling is respelt (0067c6d0,0067ca70)
+delete	??0CAttitudeVector@FableCopy_0067c9f0@@QAE@ABU01@@Z	00471f97	0067c9f0	respell_batch B_SH_SORT_SKELMORPH: every binder of this spelling is respelt (0067c9f0)
+delete	??0CDefClassBase@FableCopy_0067c9f0@@QAE@ABU01@@Z	0046644c	0067c9f0	respell_batch B_SH_SORT_SKELMORPH: every binder of this spelling is respelt (0067c9f0)
+delete	??0CSubDefInfoVector@@QAE@ABU0@@Z	0046eecf	0046ee98	respell_batch B_SH_SORT_SKELMORPH: every binder of this spelling is respelt (0046ee98,006250b0,0067c6d0,0067ca70)
+delete	??0CSubDefInfoVector@FableCopy_0067c9f0@@QAE@ABU01@@Z	0046eecf	0067c9f0	respell_batch B_SH_SORT_SKELMORPH: every binder of this spelling is respelt (0067c9f0)
+delete	??1CComponentTrapList@@QAE@XZ	004dfb47	004e4045	respell_batch B_SH_SORT_SKELMORPH: every binder of this spelling is respelt (004e4045)
+delete	??1CCriminalStatusMap@@QAE@XZ	00580a64	005814e5	respell_batch B_SH_SORT_SKELMORPH: every binder of this spelling is respelt (005814e5)
+rewitness	??1CValue_00a01c10@@QAE@XZ	00a01c10	00782f60	respell_batch B_SH_SORT_SKELMORPH: the witness is respelt; 3 binders remain
+delete	??4?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAEAAU01@ABU01@@Z	00431f90	0067c720	respell_batch B_SH_SORT_SKELMORPH: every binder of this spelling is respelt (0067c720)
+delete	??4?$vector@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAEAAV01@ABV01@@Z	00431f90	0067c7e0	respell_batch B_SH_SORT_SKELMORPH: every binder of this spelling is respelt (0067c7e0,0067c8b0)
+delete	??4?$vector@W4EOpinionAttitudeType@@@std@@QAEAAU01@ABU01@@Z	00471e44	0067c720	respell_batch B_SH_SORT_SKELMORPH: every binder of this spelling is respelt (0067c720)
+delete	??4?$vector@W4EOpinionAttitudeType@@@std@@QAEAAV01@ABV01@@Z	00471e44	0067c7e0	respell_batch B_SH_SORT_SKELMORPH: every binder of this spelling is respelt (0067c7e0,0067c8b0)
+delete	??_7CBlurredAttitudesDef@FableCopy_0067c9f0@@6B@	0125b8ac	0067c9f0	respell_batch B_SH_SORT_SKELMORPH: every binder of this spelling is respelt (0067c9f0)
+delete	??_7CParentDefClassBase@FableCopy_0067c9f0@@6B@	01230cbc	0067c9f0	respell_batch B_SH_SORT_SKELMORPH: every binder of this spelling is respelt (0067c9f0)
+rewitness	??_7CUIStateDef@@6B@	0125871c	00630350	respell_batch B_SH_SORT_SKELMORPH: the witness is respelt; 1 binders remain
+delete	?AutoTinyFinishRead_004da655@@YIXPAX0PAD@Z	004da655	004dfa66	respell_batch B_SH_SORT_SKELMORPH: every binder of this spelling is respelt (004dfa66)
+delete	?BuildTreeArray_0057fefb@T@@QAEXPAX@Z	0057fefb	0058060d	respell_batch B_SH_SORT_SKELMORPH: every binder of this spelling is respelt (0058060d)
+delete	?CGuiVarTransferBool_setter@@YIXHHE@Z	0086dd80	0086de90	respell_batch B_SH_SORT_SKELMORPH: every binder of this spelling is respelt (0086de90)
+delete	?CMember_dtor_004dfa66@@YIXPAUCMember@@@Z	004dfa66	004e3210	respell_batch B_SH_SORT_SKELMORPH: every binder of this spelling is respelt (004e3210)
+delete	?DestructFirstMember_0066a1c0@@YIXPAX@Z	0066a1c0	00719cb0	respell_batch B_SH_SORT_SKELMORPH: every binder of this spelling is respelt (00719cb0)
+delete	?InsertionSort_0086c830@@YIXPAUSElement16@@0USCompare@@@Z	0086c830	0086dd80	respell_batch B_SH_SORT_SKELMORPH: every binder of this spelling is respelt (0086dd80)
+delete	?IntrosortLoop_0086db30@@YIXPAUSElement16@@00JUSCompare@@@Z	0086db30	0086dd80	respell_batch B_SH_SORT_SKELMORPH: every binder of this spelling is respelt (0086dd80)
+delete	?LinearInsert_0086c620@@YIXPAUSPair@@0U1@USCompare@@@Z	0086c620	0086c830	respell_batch B_SH_SORT_SKELMORPH: every binder of this spelling is respelt (0086c830)
+delete	?UnguardedInsertionSortAux_0086af60@@YIXPAUSElement16@@00USCompare@@@Z	0086af60	0086dd80	respell_batch B_SH_SORT_SKELMORPH: every binder of this spelling is respelt (0086dd80)
+delete	?__copy_backward_0086a4a0@@YIPAUSElement16@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	0086a4a0	0086c620	respell_batch B_SH_SORT_SKELMORPH: every binder of this spelling is respelt (0086c620)
+delete	?__unguarded_linear_insert_0086a6e0@@YIXPAUSElement16@@U1@USKeyLess@@@Z	0086a6e0	0086c620	respell_batch B_SH_SORT_SKELMORPH: every binder of this spelling is respelt (0086c620)
+delete	?__uninitialized_copy@@YIPAVCBlurredAttitudesDef@@PAV1@00ABU__false_type@@@Z	0067c9f0	0067cb20	respell_batch B_SH_SORT_SKELMORPH: every binder of this spelling is respelt (0067cb20)
+delete	?__uninitialized_fill_n@@YIPAVCBlurredAttitudesDef@@PAV1@KABV1@ABU__false_type@@@Z	0067ca70	0067cb20	respell_batch B_SH_SORT_SKELMORPH: every binder of this spelling is respelt (0067cb20)
+delete	?base_read@@YIXPAX@Z	00669b50	0066a1c0	respell_batch B_SH_SORT_SKELMORPH: every binder of this spelling is respelt (0066a1c0)
+delete	@Helper_OnReadFinished_12@4	0058060d	00580a64	respell_batch B_SH_SORT_SKELMORPH: every binder of this spelling is respelt (00580a64)
+delete	@helper_4dd641@4	004dd641	004dfb47	respell_batch B_SH_SORT_SKELMORPH: every binder of this spelling is respelt (004dfb47)
+add	??0?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@ABV01@@Z	0046eecf	0046ee98	respell_batch B_SH_SORT_SKELMORPH: the PDB spelling, bound by 0046ee98
+add	?clear@?$_List_base@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAEXXZ	004dd641	004dd641	respell_batch B_SH_SORT_SKELMORPH: the PDB spelling, bound by 004dd641
+add	??1?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAE@XZ	004dfa66	004dfa66	respell_batch B_SH_SORT_SKELMORPH: the PDB spelling, bound by 004dfa66
+add	??1?$_List_base@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAE@XZ	004dfb47	004dfb47	respell_batch B_SH_SORT_SKELMORPH: the PDB spelling, bound by 004dfb47
+add	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@@std@@QAEXXZ	0058060d	0058060d	respell_batch B_SH_SORT_SKELMORPH: the PDB spelling, bound by 0058060d
+add	??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@@std@@QAE@XZ	00580a64	00580a64	respell_batch B_SH_SORT_SKELMORPH: the PDB spelling, bound by 00580a64
+add	??_7CUIStateDef@NUISystem@@6B@	0125871c	006250b0	respell_batch B_SH_SORT_SKELMORPH: the PDB spelling, bound by 006250b0
+add	?GetSizeofClass@CUIStateDef@NUISystem@@UAEKXZ	00625150	00625150	respell_batch B_SH_SORT_SKELMORPH: the PDB spelling, bound by 00625150
+add	??1?$_List_base@V?$CCountedPointer@VCCreatureActionBase@@@@V?$allocator@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@QAE@XZ	0066a1c0	0066a1c0	respell_batch B_SH_SORT_SKELMORPH: the PDB spelling, bound by 0066a1c0
+add	??0?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@ABV01@@Z	00471f97	0067c6d0	respell_batch B_SH_SORT_SKELMORPH: the PDB spelling, bound by 0067c6d0
+add	??4?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAEAAV01@ABV01@@Z	00471e44	0067c720	respell_batch B_SH_SORT_SKELMORPH: the PDB spelling, bound by 0067c720
+add	??$__uninitialized_copy@PAVCBlurredAttitudesDef@@PAV1@@std@@YIPAVCBlurredAttitudesDef@@PAV1@00ABU__false_type@0@@Z	0067c9f0	0067c9f0	respell_batch B_SH_SORT_SKELMORPH: the PDB spelling, bound by 0067c9f0
+add	??$__uninitialized_fill_n@PAVCBlurredAttitudesDef@@IV1@@std@@YIPAVCBlurredAttitudesDef@@PAV1@IABV1@ABU__false_type@0@@Z	0067ca70	0067ca70	respell_batch B_SH_SORT_SKELMORPH: the PDB spelling, bound by 0067ca70
+add	?_M_insert_overflow@?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@IAEXPAVCBlurredAttitudesDef@@ABV3@ABU__false_type@2@I_N@Z	0067cb20	0067cb20	respell_batch B_SH_SORT_SKELMORPH: the PDB spelling, bound by 0067cb20
+add	??$__linear_insert@PAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@U12@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@std@@YIXPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@0U10@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@Z	0086c620	0086c620	respell_batch B_SH_SORT_SKELMORPH: the PDB spelling, bound by 0086c620
+add	??$__insertion_sort@PAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@std@@YIXPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@0V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@Z	0086c830	0086c830	respell_batch B_SH_SORT_SKELMORPH: the PDB spelling, bound by 0086c830
+add	??$__unguarded_insertion_sort_aux@PAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@U12@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@std@@YIXPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@00V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@Z	0086af60	0086dd80	respell_batch B_SH_SORT_SKELMORPH: the PDB spelling, bound by 0086dd80
+add	?Sort@?$CVectorMap@JVCSkeletalMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@@QAEXXZ	0086de90	0086de90	respell_batch B_SH_SORT_SKELMORPH: the PDB spelling, bound by 0086de90

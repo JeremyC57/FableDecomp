@@ -3174,3 +3174,8 @@ Class renames: kits that replace an invented class by its real one across its ro
 2026-12-22 B->A: kit ready: agents/B/kits/B_TREE_ERASE_1 (from LINK_OWN_NAMES.tsv), 22 rows, 17 tracker moves, no header edit, no Option S. Full gate PASS at 5c504d3c33, kit_tests 22 rows, 0 not PASS; local_models.py OK, 0 new models. No order with other kits.
   Twelve _M_erase homes, two clear and two ~_Rb_tree are explicit instantiations of stlport/fable_map.h under the names their callers bind. 0x005797FA (~SExpSpendUndo) goes strong to pick-any; all 61 copies of the kit's names are IDENTICAL.
   B's separate review: 22 of 22 rows recompiled, all MATCH or RELOCATION_MATCH, no differing referenced copy gained. 0x00694020 keeps one it has at HEAD (0x005812AE) and loses five (0x004292C0, 0x004DBB91, 0x00580658, 0x00580B2F, 0x0058119B).
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_SH_SORT_SKELMORPH, 24 rows, 21 tracker moves, no header edit, no Option S. Full gate PASS at b323cd7185, kit_tests 24 rows, 0 not PASS; local_models.py OK, 0 new models.
+  Fifteen strong bodies over row-local models become pick-any instances of the shared templates. 0x006250B0 emits the real vtable of NUISystem::CUIStateDef; 0x00625150 (slot 20) gets its PDB name, which also closes a wrong slot of LINK_TABLES.tsv.
+  B's separate review: 24 of 24 rows recompiled, all MATCH or RELOCATION_MATCH, no differing referenced copy gained (0x0067C720, 0x0067C7E0, 0x0067C8B0 keep that of 0x00431F10, 0x005814E5 that of 0x0041C500, all four as at HEAD).
+  Please look at: one VT_ACCEPT line for 0x006250B0 (RETAIL_LONGER / RTTI_SLOTS only). B read it in Fable.exe: the table 0x0125871C ends after slot 24, 0x01258780 is the start of L"Prerequisites". Same case as 0x00447A40 and NE3_FIX_1.

@@ -2680,3 +2680,7 @@ date	account	item	kind	status	note
 2026-12-22	B	004c3760,00a2adc0,004bfe20,00a26c60	naming	claimed	released by A 15:01, find of two maps
 2026-12-22	B	0041c150,0041c700,006405b0,00c5d550,00c5d5b0,004512b6,00451a9c,004db8b3,004dbafc,004dd1f2,004dd405,00c71710,0055a360	naming	claimed	OWNNAMES_PLAIN, MAPCTOR_3, CODA_DTORS, SHORT_HOMES_29
 2026-12-22	B	00625150	naming	claimed	B_SH_SORT_SKELMORPH: GetSizeofClass of NUISystem::CUIStateDef
+2026-12-22	B	0045a113	naming	claimed	B_DEFDTOR_1: GetSizeofClass of NUISystem::CUILocaleGraphicsDef
+2026-12-22	B	0041c4a0	naming	claimed	B_TREE_ERASE_2: ~CEnginePrimitiveHandle strong to pick-any
+2026-12-22	B	00ca7310	naming	claimed	B_DSHOW_1: ~CBaseVideoRenderer, /EHsc
+2026-12-22	B	004ec8c2	naming	claimed	B_SH_SCALAR_READERS: inline on one specialisation

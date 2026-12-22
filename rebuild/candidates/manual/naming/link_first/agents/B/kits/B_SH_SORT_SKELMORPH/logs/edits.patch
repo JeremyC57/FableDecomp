@@ -1,0 +1,1717 @@
+diff --git a/rebuild/src/compiled/00/46/CParentDefClassBase_CParentDefClassBase_0046ee98.cpp b/rebuild/src/compiled/00/46/CParentDefClassBase_CParentDefClassBase_0046ee98.cpp
+index fc5c61c824..3f2d6f62a2 100644
+--- a/rebuild/src/compiled/00/46/CParentDefClassBase_CParentDefClassBase_0046ee98.cpp
++++ b/rebuild/src/compiled/00/46/CParentDefClassBase_CParentDefClassBase_0046ee98.cpp
+@@ -1,5 +1,5 @@
+ // CParentDefClassBase::CParentDefClassBase(const CParentDefClassBase&) -- copy constructor: base CDefClassBase(other), own vtable, the InstantiationName table position and the SubDefInfoMap (vector copy constructor + Dirty flag)
+-// Leaf: ??0CParentDefClassBase
++// Leaf: ??0CParentDefClassBase@@QAE@ABV0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0046EE98, length 55 bytes.
+ // Pragma: #pragma optimize("s", on) (the def module is size-optimised).
+ // Callees: CDefClassBase::CDefClassBase(const CDefClassBase&) @ 0x0046644C,
+@@ -16,53 +16,32 @@
+ // out of line otherwise) -- its vector member is copied out of line and
+ // its Dirty byte is copied through the map pointers (`add edi,29h` / `lea ebx,[esi+29h]`, then
+ // `[edi+0Dh]` -> `[ebx+0Dh]`); the empty comparator copies nothing.
+-#include "fable_compiler.h"
+-#pragma optimize("s", on)   // the def module is size-optimised
+-
+-#pragma pack(push, 1)
+-class CDefClassBase { public:
+-    virtual void v00();
+-    unsigned char _body[0x21];                                            // +0x04..+0x25
+-    CDefClassBase(const CDefClassBase& other);                            // 0x0046644C
+-};
+-#pragma pack(pop)
+-
+-class CDefString { public:
+-    long TablePos;
+-};
+-
+-struct CSubDefInfoVector {                                                // retail std::vector (12 bytes)
+-    void* m_first;
+-    void* m_last;
+-    void* m_end;
+-    CSubDefInfoVector(const CSubDefInfoVector& other);                    // 0x0046EECF
+-};
+-
+-struct CKeyPairCompareLess {
+-};
+-
+-struct CSubDefInfoMap {                                                   // CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, ...>
+-    CSubDefInfoVector   Vector;                                           // +0x00
+-    CKeyPairCompareLess Compare;                                          // +0x0c
+-    bool                Dirty;                                            // +0x0d
+-    FABLE_FORCEINLINE CSubDefInfoMap(const CSubDefInfoMap& other)
+-        : Vector(other.Vector), Compare(other.Compare), Dirty(other.Dirty)
+-    {
+-    }
+-};
+-
+-#pragma pack(push, 1)
+-class CParentDefClassBase : public CDefClassBase { public:                              // vtable 0x01230CBC
+-    CDefString     InstantiationName;                                     // +0x25
+-    CSubDefInfoMap SubDefInfoMap;                                         // +0x29
+-    virtual void v00();
+-    CParentDefClassBase(const CParentDefClassBase& other);
+-};
+-#pragma pack(pop)
+-
+-CParentDefClassBase::CParentDefClassBase(const CParentDefClassBase& other)
+-    : CDefClassBase(other)
+-    , InstantiationName(other.InstantiationName)
+-    , SubDefInfoMap(other.SubDefInfoMap)
++// B_SH_SORT_SKELMORPH (2026-12-22): the copy constructor is the shared engine/CDefClassBase.h body. Bytes unchanged.
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CPARENTDEFCLASSBASE
++#define FABLE_PDCB_TYPED_MEMBERS
++#define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_PARENTDEF_ORIGINAL_COPY_BODY_PASS33
++#define FABLE_RETAIL_CPARENTDEFCLASSBASE_SUBDEF_MAP_COPY_PASS33
++#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
++#define FABLE_RETAIL_CLIGHTNINGDEF_RTTI_DECLS
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CDefString.h"
++#include "engine/CVectorMap.h"
++#include "engine/CLightningDef.h"
++#pragma optimize("s", on)
++namespace {
++// Fidelity: scaffolding, not retail: copies one CLightningDef (a real derived class; CParentDefClassBase itself is abstract) so this object
++// emits the header's CParentDefClassBase copy constructor out of line as a pick-any COMDAT (retail 0x0046EE98 is that out-of-line copy).
++// Internal to this TU; never called. Same form as the landed 0x0045896B.
++void CopyDef(const CLightningDef* p)
+ {
+-}
+\ No newline at end of file
++    delete new CLightningDef(*p);
++}
++}
+diff --git a/rebuild/src/compiled/00/4d/CActiveFile_OnReadFinished_004dfa66.cpp b/rebuild/src/compiled/00/4d/CActiveFile_OnReadFinished_004dfa66.cpp
+index e8593fde0a..35eadec469 100644
+--- a/rebuild/src/compiled/00/4d/CActiveFile_OnReadFinished_004dfa66.cpp
++++ b/rebuild/src/compiled/00/4d/CActiveFile_OnReadFinished_004dfa66.cpp
+@@ -1,16 +1,14 @@
++// std::vector<CMultiStaticMeshEntryDef>::~vector() -- destroy the elements through the out-of-line __destroy_aux, then free the block
++// Leaf: ??1?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DFA66, 35 bytes, thiscall; size TU
++// Identity: its only caller is the deleting destructor of CMultiStaticMeshDef 0x004E3210 (+0x28); byte twin of the landed _M_clear 0x004EB80E.
++// Callees: __destroy_aux<CMultiStaticMeshEntryDef*> 0x004DA655 (__fastcall range destructor), free 0x00BFEA14. Form of the landed 0x004533E3.
++// B_SH_SORT_SKELMORPH (2026-12-22): was a cdecl stand-in. Bytes unchanged.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CMULTISTATICMESHENTRYDEF
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#include "stlport/fable_containers.h"
++#include "engine/CMultiStaticMeshEntryDef.h"
+ #pragma optimize("s", on)
+-// Leaf: OnReadFinished
+-struct AutoTinyActiveFile
+-{
+-    void* resource;
+-    void* reader;
+-};
+-extern void __fastcall AutoTinyFinishRead_004da655(void* resource, void* reader, char* status);
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-void __fastcall OnReadFinished(AutoTinyActiveFile* self)
+-{
+-    char status;
+-    AutoTinyFinishRead_004da655(self->resource, self->reader, &status);
+-    if (self->resource != 0)
+-        free(self->resource);
+-}
+\ No newline at end of file
++template std::vector<CMultiStaticMeshEntryDef>::~vector();
+diff --git a/rebuild/src/compiled/00/4d/CActiveFile_OnReadFinished_004dfb47.cpp b/rebuild/src/compiled/00/4d/CActiveFile_OnReadFinished_004dfb47.cpp
+index 65a60810df..07e2419cbb 100644
+--- a/rebuild/src/compiled/00/4d/CActiveFile_OnReadFinished_004dfb47.cpp
++++ b/rebuild/src/compiled/00/4d/CActiveFile_OnReadFinished_004dfb47.cpp
+@@ -1,21 +1,15 @@
+-#pragma optimize("s",on)
+-// Leaf: OnReadFinished
+-struct CActiveFile;
+-
+-// helper called with this in ecx (thiscall modelled as fastcall + dummy edx-less: no stack args)
+-extern "C" void __fastcall helper_4dd641(CActiveFile* self);
+-// cdecl free-style function taking one pointer arg (cleaned by caller)
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-struct CActiveFile {
+-    void* payload;   // offset 0
+-};
+-
+-void __fastcall OnReadFinished_15(CActiveFile* self)
+-{
+-    helper_4dd641(self);
+-    void* p = self->payload;
+-    if (p) {
+-        free(p);
+-    }
+-}
+\ No newline at end of file
++// std::_List_base<std::pair<CIntelligentPointer<CThing>, long>, std::allocator<std::pair<CIntelligentPointer<CThing>, long> > >::~_List_base() -- clear (out of line 0x004DD641), then free the sentinel node
++// Leaf: ??1?$_List_base@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DFB47, 23 bytes, thiscall; size TU
++// Identity: its only call is ~CTCDExplosiveTrail 0x004E4045 at +0x1C = Ego_r.pdb CTCDExplosiveTrail::ComponentTraps, list<pair<CIntelligentPointer<CThing>, long> >. A 5-byte jump to this address stands behind the list constructor: that jump is ~list, the body is ~_List_base (LISTDTOR).
++// B_SH_SORT_SKELMORPH (2026-12-22): was a stand-in helper. Bytes unchanged.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++class CThing;
++class CBaseObject;
++class CBaseObjectPointer;
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
++template std::_List_base<std::pair<CIntelligentPointer<CThing>, long>, std::allocator<std::pair<CIntelligentPointer<CThing>, long> > >::~_List_base();
+diff --git a/rebuild/src/compiled/00/4d/CRetailListCValue00a01c10_clear_004dd641.cpp b/rebuild/src/compiled/00/4d/CRetailListCValue00a01c10_clear_004dd641.cpp
+index d3d5e0a864..b4f2976330 100644
+--- a/rebuild/src/compiled/00/4d/CRetailListCValue00a01c10_clear_004dd641.cpp
++++ b/rebuild/src/compiled/00/4d/CRetailListCValue00a01c10_clear_004dd641.cpp
+@@ -1,40 +1,16 @@
+-#pragma optimize("s",on)
+-// CRetailList_CValue_00a01c10::clear() -- destroy every node's CValue_00a01c10 value (@ 0x00A01C10), free the node, re-link the head to itself
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DD641, oracle length 49 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; push edi ; mov edi,ecx ; mov eax,[edi] ; mov esi,[eax] ; cmp esi,eax ; je E ; push ebx ; L: mov ebx,esi ; mov esi,[esi] ; lea ecx,[ebx+0x8] ; call CValue_00a01c10::~CValue_00a01c10 ; push ebx ; call free ; cmp esi,[edi] ; pop ecx ; jne L ; pop ebx ; E: mov eax,[edi] ; mov [eax],eax ; mov edi,[edi] ; mov [edi+4],edi ; pop edi ; pop esi ; ret
+-// Retail std::list::clear for CValue_00a01c10 values: walks from head->next to the head (re-read from
+-// `this` each iteration), advancing the cursor before the old node's value is destroyed
+-// (@ 0x00A01C10) and the node freed (free @ 0x00BFEA14, the argument popped into ecx: a size
+-// TU), then links the head to itself. The manifest label is propagated. One of 11 bodies.
+-extern "C" void __cdecl free(void* block);
+-
+-struct CValue_00a01c10 {
+-    void* m_data;
+-    ~CValue_00a01c10();                             // 0x00A01C10
+-};
+-
+-struct CRetailList_CValue_00a01c10 {
+-    struct node {
+-        node* next;                        // +0
+-        node* prev;                        // +4
+-        CValue_00a01c10 value;                      // +0x8
+-    };
+-    node* head;
+-    void clear();
+-};
+-
+-void CRetailList_CValue_00a01c10::clear()
+-{
+-    node* n = head->next;
+-    while (n != head) {
+-        node* victim = n;
+-        n = n->next;
+-        victim->value.~CValue_00a01c10();
+-        free(victim);
+-    }
+-    head->next = head;
+-    head->prev = head;
+-}
+\ No newline at end of file
++// std::_List_base<std::pair<CIntelligentPointer<CThing>, long>, std::allocator<std::pair<CIntelligentPointer<CThing>, long> > >::clear() -- destroy every element, free its node, link the sentinel to itself
++// Leaf: ?clear@?$_List_base@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DD641, 49 bytes, thiscall; size TU
++// Identity: called only by ~_List_base 0x004DFB47; the element destructor is ~CBaseIntelligentPointer 0x00A01C10 on the first member of the pair.
++// Shape: the STLport _List_base::clear of the shared header, visible but kept out of line, explicitly instantiated in a size TU.
++// B_SH_SORT_SKELMORPH (2026-12-22): was a made-up CRetailList class. Bytes unchanged.
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_NOINLINE
++class CThing;
++class CBaseObject;
++class CBaseObjectPointer;
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
++#pragma optimize("s", on)
++template void std::_List_base<std::pair<CIntelligentPointer<CThing>, long>, std::allocator<std::pair<CIntelligentPointer<CThing>, long> > >::clear();
+diff --git a/rebuild/src/compiled/00/4e/CMultiStaticMeshDef_scalardeletingdestructor_004e3210.cpp b/rebuild/src/compiled/00/4e/CMultiStaticMeshDef_scalardeletingdestructor_004e3210.cpp
+index 5ea66293f7..f91de49d9a 100644
+--- a/rebuild/src/compiled/00/4e/CMultiStaticMeshDef_scalardeletingdestructor_004e3210.cpp
++++ b/rebuild/src/compiled/00/4e/CMultiStaticMeshDef_scalardeletingdestructor_004e3210.cpp
+@@ -3,23 +3,27 @@
+ //   (??_7CDefPointeeBase@@6B@ 0x01230BA0, already bound by 0x0042D910; ??1CResource@@UAE@XZ 0x009FC550), in place of the made-up
+ //   ?g_vtbl@@3HB, whose only table line landing def49 sm deleted. The rest of the row-local model is unchanged. The /Os pragma follows
+ //   the include so the header's inline ??_GCDefPointeeBase keeps retail's /O2 body (0x0042D9A0).
++// B_SH_SORT_SKELMORPH (2026-12-22): the member is std::vector<CMultiStaticMeshEntryDef>, so the call binds ~vector 0x004DFA66 by its name; the rest of the row-local model is unchanged. Bytes unchanged.
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CDefPointeeBase.h"
++#define FABLE_RETAIL_CMULTISTATICMESHENTRYDEF
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
++#include "stlport/fable_containers.h"
++#include "engine/CMultiStaticMeshEntryDef.h"
+ #pragma optimize("s",on)
+-struct CMember { };
+-extern void __fastcall CMember_dtor_004dfa66(CMember* def);
++typedef std::vector<CMultiStaticMeshEntryDef> CEntryVector;   // ~vector 0x004DFA66 (declared only)
+ 
+ class CMultiStaticMeshDef { public:
+     int f0;
+     int Parent;
+     void* f8;
+     char pad[0x28 - 0xc];
+-    CMember m28;
++    unsigned char m28[0xc];   // CEntryVector (as bytes, so that the class keeps its trivial members)
+ };
+ 
+ void* __fastcall CMultiStaticMeshDef_scalar_deleting_destructor(CMultiStaticMeshDef* def, int edx, unsigned char flags)
+ {
+-    CMember_dtor_004dfa66(&def->m28);
++    ((CEntryVector*)def->m28)->~CEntryVector();
+     reinterpret_cast<CDefPointeeBase*>(def)->CDefPointeeBase::~CDefPointeeBase();
+     if (flags & 1)
+         operator delete(def);
+diff --git a/rebuild/src/compiled/00/4e/CTCDExplosiveTrail_CTCDExplosiveTrail_004e4045.cpp b/rebuild/src/compiled/00/4e/CTCDExplosiveTrail_CTCDExplosiveTrail_004e4045.cpp
+index 634fb17c17..8cd5ed3b17 100644
+--- a/rebuild/src/compiled/00/4e/CTCDExplosiveTrail_CTCDExplosiveTrail_004e4045.cpp
++++ b/rebuild/src/compiled/00/4e/CTCDExplosiveTrail_CTCDExplosiveTrail_004e4045.cpp
+@@ -1,4 +1,5 @@
+ // CTCDExplosiveTrail::~CTCDExplosiveTrail() -- releases the explosive-trail def, destroys the ignore vector, the component-trap list and the target pointer, then ~CTCBase (tail jump)
++// B_SH_SORT_SKELMORPH (2026-12-22): ComponentTraps is std::list<pair<CIntelligentPointer<CThing>, long> >, so the call binds ~_List_base 0x004DFB47 by its name. Bytes unchanged.
+ #include "fable_compiler.h"
+ #pragma optimize("s", on)
+ // Leaf: ??1CTCDExplosiveTrail
+@@ -49,10 +50,10 @@ class CBaseObjectPointer;
+ #include "engine/CIntelligentPointer.h"
+ 
+ 
+-struct CComponentTrapList {                  // retail list<pair<CIntelligentPointer<CThing>,long> >: sentinel pointer
+-    void* head;
+-    ~CComponentTrapList();                   // 0x004DFB47
+-};
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
++#include "stlport/fable_containers.h"
++typedef std::list<std::pair<CIntelligentPointer<CThing>, long> > CComponentTrapList;   // ~_List_base 0x004DFB47; ~list expands
+ 
+ struct CThingPointerVector {                 // retail vector<CIntelligentPointer<CThing> >: first, last, end
+     void* first;
+diff --git a/rebuild/src/compiled/00/58/CActiveFile_OnReadFinished_00580a64.cpp b/rebuild/src/compiled/00/58/CActiveFile_OnReadFinished_00580a64.cpp
+index f0e8dc4605..c0528475eb 100644
+--- a/rebuild/src/compiled/00/58/CActiveFile_OnReadFinished_00580a64.cpp
++++ b/rebuild/src/compiled/00/58/CActiveFile_OnReadFinished_00580a64.cpp
+@@ -1,17 +1,17 @@
+-#pragma optimize("s",on)
+-// Leaf: OnReadFinished
+-#include <stdlib.h>
+-
+-struct CActiveFile {
+-    void* buf;
+-};
+-
+-extern "C" void __fastcall Helper_OnReadFinished_12(CActiveFile* self);
+-
+-void __fastcall OnReadFinished_12(CActiveFile* self)
+-{
+-    Helper_OnReadFinished_12(self);
+-    void* p = self->buf;
+-    if (p)
+-        free(p);
+-}
+\ No newline at end of file
++// std::_Rb_tree<CCharString, pair<const CCharString, CTCHeroStats::MirroredCriminalStatus>, ..>::~_Rb_tree() -- clear (out of line 0x0058060D), then free the header node
++// Leaf: ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00580A64, 23 bytes, thiscall; size TU
++// Identity: ~CTCHeroStats 0x005814E5 destroys OutstandingCrimes (+0x0C, the class's only map) through it.
++// B_SH_SORT_SKELMORPH (2026-12-22): was a cdecl stand-in. Bytes unchanged.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_DESTROY_FASTCALL
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCHEROSTATS
++#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
++#define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE
++#include "stlport/fable_map.h"
++#include "fable_string.h"
++#include "engine/CTCHeroStats.h"
++namespace std {
++template _Rb_tree<CCharString, pair<const CCharString, CTCHeroStats::MirroredCriminalStatus>, _Select1st<pair<const CCharString, CTCHeroStats::MirroredCriminalStatus> >, less<CCharString>, allocator<pair<const CCharString, CTCHeroStats::MirroredCriminalStatus> > >::~_Rb_tree();
++}
+diff --git a/rebuild/src/compiled/00/58/CTCCarryable_OnKill_0058060d.cpp b/rebuild/src/compiled/00/58/CTCCarryable_OnKill_0058060d.cpp
+index 4746d34e95..70c219b700 100644
+--- a/rebuild/src/compiled/00/58/CTCCarryable_OnKill_0058060d.cpp
++++ b/rebuild/src/compiled/00/58/CTCCarryable_OnKill_0058060d.cpp
+@@ -1,13 +1,17 @@
+-#pragma optimize("s",on)
+-// CTCCarryable::OnKill. family len41 x6 (template 0042abe1). Repeated this->m0 reloads are faithful.
+-struct Inner { char pad4[4]; void* m4; void* m8; void* mc; };
+-struct T { Inner* m0; long m4; void OnKill(); void BuildTreeArray_0057fefb(void* n); };
+-void T::OnKill() {
+-    if (this->m4) {
+-        this->BuildTreeArray_0057fefb(this->m0->m4);
+-        this->m0->m8 = this->m0;
+-        this->m0->m4 = 0;
+-        this->m0->mc = this->m0;
+-        this->m4 = 0;
+-    }
+-}
+\ No newline at end of file
++// std::_Rb_tree<CCharString, pair<const CCharString, CTCHeroStats::MirroredCriminalStatus>, ..>::clear() -- erase every node, then reset the header
++// Leaf: ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0058060D, 41 bytes, thiscall; size TU
++// Identity: calls the landed _M_erase 0x0057FEFB (call 0x0058061B); called by the tree destructor 0x00580A64 of CTCHeroStats::OutstandingCrimes.
++// B_SH_SORT_SKELMORPH (2026-12-22): was landed as CTCCarryable::OnKill. Bytes unchanged.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_DESTROY_FASTCALL
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCHEROSTATS
++#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
++#include "stlport/fable_map.h"
++#include "fable_string.h"
++#include "engine/CTCHeroStats.h"
++namespace std {
++template void _Rb_tree<CCharString, pair<const CCharString, CTCHeroStats::MirroredCriminalStatus>, _Select1st<pair<const CCharString, CTCHeroStats::MirroredCriminalStatus> >, less<CCharString>, allocator<pair<const CCharString, CTCHeroStats::MirroredCriminalStatus> > >::clear();
++}
+diff --git a/rebuild/src/compiled/00/58/CTCHeroStats_CTCHeroStats_005814e5.cpp b/rebuild/src/compiled/00/58/CTCHeroStats_CTCHeroStats_005814e5.cpp
+index f10d9229aa..cb915b4cde 100644
+--- a/rebuild/src/compiled/00/58/CTCHeroStats_CTCHeroStats_005814e5.cpp
++++ b/rebuild/src/compiled/00/58/CTCHeroStats_CTCHeroStats_005814e5.cpp
+@@ -20,9 +20,12 @@
+ //   release through a local copy of the pointer -- releasing through the member reloads it and gives the long form -- and
+ //   STLport vector dtors), all `__forceinline` (the size TU otherwise calls them out of line), and the two out-of-line
+ //   container destructors; ~CTCBase is a tail jump.
+-#include "fable_compiler.h"
++// B_SH_SORT_SKELMORPH (2026-12-22): OutstandingCrimes is std::map<CCharString, MirroredCriminalStatus>, so the call binds ~_Rb_tree 0x00580A64 by its name; CCharString is the shared one. Bytes unchanged.
+ #pragma optimize("s", on)
+-extern "C" void __cdecl free(void* block);          // 0x00BFEA14
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#include "stlport/fable_map.h"
++#include "fable_string.h"
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+ class CEnginePrimitiveHandle;
+ class CEnginePersistentPrimitiveBase { public:
+@@ -77,10 +80,6 @@ template <class T> class CDefPointer { public:
+         }
+     }
+ };
+-class CCharString { public:
+-    void* m_pStringData;
+-    ~CCharString();                                 // 0x0099EAE0
+-};
+ template <class T> struct CVectorStorage {          // STLport vector<T> (retail 12 bytes)
+     T* _M_start;
+     T* _M_finish;
+@@ -90,10 +89,6 @@ template <class T> struct CVectorStorage {          // STLport vector<T> (retail
+ class CRegion;
+ #include "engine/C3DVector.h"
+ struct SHousePosition { const CRegion* Region; C3DVector Position; };   // pair<const CRegion*, C3DVector>
+-struct CCriminalStatusMap {                         // map<CCharString, CTCHeroStats::MirroredCriminalStatus>
+-    unsigned char _body[0xc];
+-    ~CCriminalStatusMap();                          // 0x00580A64
+-};
+ struct CMarriageList {                              // list<CHeroMarriageInfo>
+     unsigned char _body[0x8];
+     ~CMarriageList();                               // 0x0057FDBD
+@@ -109,7 +104,8 @@ public:
+ };
+ class __declspec(novtable) CTCHeroStats : public CTCBase {
+ public:
+-    CCriminalStatusMap      OutstandingCrimes;      // +0x0c
++    struct MirroredCriminalStatus;
++    std::map<CCharString, MirroredCriminalStatus> OutstandingCrimes;   // +0x0c
+     CVectorStorage<long>    ExperienceSpentOn;      // +0x18
+     unsigned char           _pad24[0x118 - 0x24];   // NumberOfDecapitations .. TrainingStatus
+     CVectorStorage<long>    HeroStatsExperience;    // +0x118
+diff --git a/rebuild/src/compiled/00/62/NUISystemCUIStateDef_CUIStateDef_006250b0.cpp b/rebuild/src/compiled/00/62/NUISystemCUIStateDef_CUIStateDef_006250b0.cpp
+index 3f6d87c797..ed2f9c41f6 100644
+--- a/rebuild/src/compiled/00/62/NUISystemCUIStateDef_CUIStateDef_006250b0.cpp
++++ b/rebuild/src/compiled/00/62/NUISystemCUIStateDef_CUIStateDef_006250b0.cpp
+@@ -1,5 +1,4 @@
+ // NUISystem::CUIStateDef::CUIStateDef(const CUIStateDef& other) -- copy constructor: the inlined CParentDefClassBase copy (CDefClassBase copy, InstantiationName, SubDefInfoMap vector + Dirty), own vtable, then the graphic index, state-change flag/type, position, zoom, colour, update time, the ChildrenNotAffected vector and the linear-change flag
+-// Leaf: ??0CUIStateDef
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006250B0, length 157 bytes (padded to 160), `ret 4`.
+ // Callees: CDefClassBase::CDefClassBase(const CDefClassBase&) @ 0x0046644C, the SubDefInfo vector copy ctor
+ // @ 0x0046EECF, vector<unsigned long> copy ctor @ 0x00535470.
+@@ -9,67 +8,36 @@
+ // InstantiationName +0x25, SubDefInfoMap +0x29 (Dirty +0x36), GraphicIndex +0x3c, StateChangeFlag +0x40,
+ // StateChangeType +0x44, Position +0x48, Zoom +0x50, Colour (CRGBFloatColour) +0x58, UpdateTime +0x68,
+ // ChildrenNotAffected +0x6c (12-byte vector), LinearChange +0x78.
+-// NF258 (2026-11-22, L37): the CULongVector stand-in is replaced by stlport/fable_containers.h std::vector<unsigned long>; its copy
+-//   constructor is declaration-only (FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY), so the call binds
+-//   ??0?$vector@KV?$allocator@K@std@@@std@@QAE@ABV01@@Z at 0x00535470 (the landed self row's spelling).
++// Leaf: ??0CUIStateDef@NUISystem@@QAE@ABV01@@Z
++// B_SH_SORT_SKELMORPH (2026-12-22): the row-local def-class model is replaced by engine/NUISystem_CUIStateDef.h; its copy of 0x0046EE98 equals the home. Bytes unchanged.
++#define FABLE_RETAIL_STLP_VECTOR
+ #define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
++#define FABLE_RETAIL_CPARENTDEFCLASSBASE
++#define FABLE_PDCB_TYPED_MEMBERS
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_CUISTATEDEF_IMPLICIT_DTOR
++#define FABLE_RETAIL_PARENTDEF_ORIGINAL_COPY_BODY_PASS33
++#define FABLE_RETAIL_CPARENTDEFCLASSBASE_SUBDEF_MAP_COPY_PASS33
++#include "fable_string.h"
+ #include "stlport/fable_containers.h"
+-#pragma pack(push, 1)
+-class CDefClassBase { public:
+-    virtual void v00();
+-    unsigned char _body[0x21];                     // +0x04..+0x25 (CResource, PDefManager, GlobalIndex, flags)
+-    CDefClassBase(const CDefClassBase& other);     // 0x0046644C
+-};
+-#pragma pack(pop)
+-class CDefString { public:
+-    long TablePos;
+-};
+-struct CSubDefInfoVector {                         // retail std::vector (12 bytes)
+-    void* m_first;
+-    void* m_last;
+-    void* m_end;
+-    CSubDefInfoVector(const CSubDefInfoVector& other);   // 0x0046EECF
+-};
+-struct CKeyPairCompareLess {
+-};
+-struct CSubDefInfoMap {                            // CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, ...>
+-    CSubDefInfoVector   Vector;                    // +0x00
+-    CKeyPairCompareLess Compare;                   // +0x0c
+-    bool                Dirty;                     // +0x0d
+-    CSubDefInfoMap(const CSubDefInfoMap& other)
+-        : Vector(other.Vector), Compare(other.Compare), Dirty(other.Dirty)
+-    {
+-    }
+-};
+-#pragma pack(push, 1)
+-class CParentDefClassBase : public CDefClassBase { public:       // vtable 0x01230CBC
+-    CDefString     InstantiationName;              // +0x25
+-    CSubDefInfoMap SubDefInfoMap;                  // +0x29
+-    virtual void v00();
+-    CParentDefClassBase(const CParentDefClassBase& other)
+-        : CDefClassBase(other), InstantiationName(other.InstantiationName), SubDefInfoMap(other.SubDefInfoMap)
+-    {
+-    }
+-};
+-#pragma pack(pop)
+-class C2DVector { public: float X, Y; };
+-class CRGBFloatColour { public: float R, G, B, A; };
+-struct CUIStateDef : CParentDefClassBase {         // vtable 0x0125871C (NUISystem::CUIStateDef)
+-    unsigned long   GraphicIndex;                  // +0x3c
+-    unsigned long   StateChangeFlag;               // +0x40
+-    long            StateChangeType;               // +0x44 EStateChangeType
+-    C2DVector       Position;                      // +0x48
+-    C2DVector       Zoom;                          // +0x50
+-    CRGBFloatColour Colour;                        // +0x58
+-    float           UpdateTime;                    // +0x68
+-    std::vector<unsigned long> ChildrenNotAffected; // +0x6c (STLport vector<unsigned long>, 12 bytes; copy ctor 0x00535470)
+-    bool            LinearChange;                  // +0x78
+-    virtual void v00();
+-    CUIStateDef(const CUIStateDef& other);
+-};
++#include "engine/CDefString.h"
++#include "engine/CVectorMap.h"
++#include "engine/NUISystem_CUIStateDef.h"
++namespace NUISystem {
+ CUIStateDef::CUIStateDef(const CUIStateDef& other)
+     : CParentDefClassBase(other), GraphicIndex(other.GraphicIndex), StateChangeFlag(other.StateChangeFlag),
+       StateChangeType(other.StateChangeType), Position(other.Position), Zoom(other.Zoom), Colour(other.Colour),
+       UpdateTime(other.UpdateTime), ChildrenNotAffected(other.ChildrenNotAffected), LinearChange(other.LinearChange)
+ {
+-}
+\ No newline at end of file
++}
++}
++namespace {
++// Fidelity: scaffolding, not retail: with a local object destroyed in this TU, VC7.1 expands ~CUIStateDef in the pick-any
++// `??_G` copy that the vtable pulls in, as the home 0x00625160 has it (70 bytes; 30 without). Internal to this TU; never called.
++void CopyLocal(const NUISystem::CUIStateDef& other) { NUISystem::CUIStateDef local(other); }
++}
+diff --git a/rebuild/src/compiled/00/62/NUISystemCUIStateDef_GetSizeofClass_00625150.cpp b/rebuild/src/compiled/00/62/NUISystemCUIStateDef_GetSizeofClass_00625150.cpp
+index 79cf687030..e827e4e4cf 100644
+--- a/rebuild/src/compiled/00/62/NUISystemCUIStateDef_GetSizeofClass_00625150.cpp
++++ b/rebuild/src/compiled/00/62/NUISystemCUIStateDef_GetSizeofClass_00625150.cpp
+@@ -1,3 +1,22 @@
+-// Constant-return member: returns 0x7c. __fastcall this=ecx.
+-struct CUIStateDef { int GetSizeofClass(); };
+-int CUIStateDef::GetSizeofClass() { return 0x7c; }
+\ No newline at end of file
++// NUISystem::CUIStateDef::GetSizeofClass() -- the class size, 0x7C (slot 20 of the vtable 0x0125871C)
++// Leaf: ?GetSizeofClass@CUIStateDef@NUISystem@@UAEKXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00625150, 6 bytes. Name: Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
++#define FABLE_RETAIL_CPARENTDEFCLASSBASE
++#define FABLE_PDCB_TYPED_MEMBERS
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_CUISTATEDEF_IMPLICIT_DTOR
++#define FABLE_RETAIL_PARENTDEF_ORIGINAL_COPY_BODY_PASS33
++#define FABLE_RETAIL_CPARENTDEFCLASSBASE_SUBDEF_MAP_COPY_PASS33
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CDefString.h"
++#include "engine/CVectorMap.h"
++#include "engine/NUISystem_CUIStateDef.h"
++unsigned long NUISystem::CUIStateDef::GetSizeofClass() { return sizeof(CUIStateDef); }
+diff --git a/rebuild/src/compiled/00/66/CActiveFile_OnReadFinished_0066a1c0.cpp b/rebuild/src/compiled/00/66/CActiveFile_OnReadFinished_0066a1c0.cpp
+index 30b9d5ed1d..3178a87ec6 100644
+--- a/rebuild/src/compiled/00/66/CActiveFile_OnReadFinished_0066a1c0.cpp
++++ b/rebuild/src/compiled/00/66/CActiveFile_OnReadFinished_0066a1c0.cpp
+@@ -1,18 +1,11 @@
+-// CActiveFile::OnReadFinished @ 0066a1c0
+-// Leaf: OnReadFinished
+-extern "C" void free(void*);
+-
+-void __fastcall base_read(void* self);
+-
+-struct CActiveFile {
+-    void* buf;
+-};
+-
+-void __fastcall OnReadFinished(CActiveFile* self)
+-{
+-    base_read(self);
+-    void* p = self->buf;
+-    if (p) {
+-        free(p);
+-    }
+-}
+\ No newline at end of file
++// std::_List_base<CCountedPointer<CCreatureActionBase>, std::allocator<CCountedPointer<CCreatureActionBase> > >::~_List_base() -- clear (out of line 0x00669B50), then free the sentinel node
++// Leaf: ??1?$_List_base@V?$CCountedPointer@VCCreatureActionBase@@@@V?$allocator@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0066A1C0, 25 bytes, thiscall
++// Identity: its only caller is the deleting destructor of NTCScriptedControl::CActionFireProjectileWeapon 0x00719CB0 (+0x18); the callee is the landed clear of this list. A 5-byte jump to this address stands behind the list constructor: that jump is ~list, the body is ~_List_base (LISTDTOR).
++// B_SH_SORT_SKELMORPH (2026-12-22): was landed as CActiveFile::OnReadFinished. Bytes unchanged.
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++class CCreatureActionBase;
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++template std::_List_base<CCountedPointer<CCreatureActionBase>, std::allocator<CCountedPointer<CCreatureActionBase> > >::~_List_base();
+diff --git a/rebuild/src/compiled/00/67/CBlurredAttitudesDefVector_Minsertoverflow_0067cb20.cpp b/rebuild/src/compiled/00/67/CBlurredAttitudesDefVector_Minsertoverflow_0067cb20.cpp
+index a3af78f04d..16805afc2d 100644
+--- a/rebuild/src/compiled/00/67/CBlurredAttitudesDefVector_Minsertoverflow_0067cb20.cpp
++++ b/rebuild/src/compiled/00/67/CBlurredAttitudesDefVector_Minsertoverflow_0067cb20.cpp
+@@ -1,103 +1,47 @@
+-// CBlurredAttitudesDefVector::_M_insert_overflow(CBlurredAttitudesDef*, const CBlurredAttitudesDef&, const __false_type&, unsigned long, bool) -- STLport vector<CBlurredAttitudesDef> regrowth: allocate max(size, n) more, copy the head, construct the n new elements, copy the tail unless appending, destroy (virtually) and free the old block
+-// Leaf: _M_insert_overflow
++// std::vector<CBlurredAttitudesDef>::_M_insert_overflow(CBlurredAttitudesDef*, const CBlurredAttitudesDef&, const __false_type&, unsigned long, bool) -- STLport vector<CBlurredAttitudesDef> regrowth: allocate max(size, n) more, copy the head, construct the n new elements, copy the tail unless appending, destroy (virtually) and free the old block
++// Leaf: ?_M_insert_overflow@?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@IAEXPAVCBlurredAttitudesDef@@ABV3@ABU__false_type@2@I_N@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0067CB20, 257 bytes, `ret 14h`.
+ // Identity: the manifest row "CVectorBase::resize_realloc" is descriptive; the body is the STLport
+ //   vector<CBlurredAttitudesDef>::_M_insert_overflow (0x48-byte elements, `imul 38E38E39h ; sar 4`; its single-element
+-//   copy is the CBlurredAttitudesDef copy ctor 0x0067C6D0 and its fill helper the landed _Uninit_fill_n<CBlurredAttitudesDef*>
++//   copy is the CBlurredAttitudesDef copy ctor 0x0067C6D0 and its fill helper the landed __uninitialized_fill_n<CBlurredAttitudesDef*>
+ //   0x0067CA70; GOTCHAS chunk 177 lists 0x0067D610 as this vector's resize(n)).
+ // Callees: malloc 0x00BFEA0E / free 0x00BFEA14 (the node allocator), __fastcall __uninitialized_copy 0x0067C9F0 (x2),
+ //   CBlurredAttitudesDef(const CBlurredAttitudesDef&) 0x0067C6D0, __fastcall __uninitialized_fill_n 0x0067CA70, the
+ //   element's virtual destructor (slot 0, flag 0) in the inline _Destroy loop.
+ // Shape: the landed vector<SEntityScriptEntry>::_M_insert_overflow (0x00CBC850) idiom: `(max)(old_size, fill_len)` through
+ //   const references (old size in the push-ecx word), allocate `n != 0 ? malloc(n * 0x48) : 0` homed in the dead
+-//   fill_len slot, the tags in the atend slot; same-TU stand-in bodies for the two fastcall helpers keep the frame.
+-extern "C" void* __cdecl malloc(unsigned int size);    // 0x00BFEA0E
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14
+-struct __false_type { __false_type() {} };
+-inline void* operator new(unsigned int, void* where) { return where; }
+-class CBlurredAttitudesDef { public:                          // 0x48 bytes (vtable 0x0125B8AC)
+-    virtual ~CBlurredAttitudesDef();
+-    unsigned char _body[0x44];
+-    CBlurredAttitudesDef(const CBlurredAttitudesDef& other);   // 0x0067C6D0
+-};
+-void* FindRef_free___uninitialized_copy_2();          // stand-in callee of the stand-in body below
+-void* FindRef_free___uninitialized_fill_n_1();        // stand-in callee of the stand-in body below
+-// Stand-in bodies (the real ones are out of line in retail, 0x0067C9F0 / 0x0067CA70): they only write a word through
+-// their pointer parameters inline, so VC7.1 knows the caller's address-taken locals do not escape the calls (precedent:
+-// the landed vector<SEntityScriptEntry>::_M_insert_overflow 0x00CBC850).
+-#pragma auto_inline(off)
+-__declspec(noinline) CBlurredAttitudesDef* __fastcall __uninitialized_copy(CBlurredAttitudesDef* first, CBlurredAttitudesDef* last,
+-                                                                           CBlurredAttitudesDef* result, const __false_type& p3)   // 0x0067C9F0
+-{
+-    void* p = FindRef_free___uninitialized_copy_2();
+-    if (!p)
+-        return 0;
+-    *(void**)first = p;
+-    *(void**)last = p;
+-    *(void**)result = p;
+-    return 0;
++//   fill_len slot, the tags in the atend slot; the two fastcall helpers must be visible in this TU to keep the frame.
++//   The shared STLport header keeps them out of line with their real bodies (0x0067C9F0 / 0x0067CA70).
++// B_SH_SORT_SKELMORPH (2026-12-22): the row-local models the notes above mention are replaced by the shared headers. Bytes unchanged.
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_RETAIL_STLP_FILL_NOINLINE
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_BLURRED_ATTITUDES_PASS29
++#define FABLE_RETAIL_CBLURREDATTITUDESDEF_IMPLICIT_CTOR
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CPARENTDEFCLASSBASE
++#define FABLE_RETAIL_PDCB_IMPLICIT_ASSIGN
++#define FABLE_RETAIL_CDEFCLASSBASE_IMPLICIT_ASSIGN
++#define FABLE_RETAIL_CVECTORMAP_ASSIGN
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
++#define FABLE_PDCB_TYPED_MEMBERS
++#define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_PARENTDEF_ORIGINAL_COPY_BODY_PASS33
++#define FABLE_RETAIL_CPARENTDEFCLASSBASE_SUBDEF_MAP_COPY_PASS33
++#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CBlurredAttitudesDef.h"
++template void std::vector<CBlurredAttitudesDef >::_M_insert_overflow(CBlurredAttitudesDef*, const CBlurredAttitudesDef&, const std::__false_type&, unsigned int, bool);
++namespace {
++// Fidelity: scaffolding, not retail: with a local object destroyed in this TU, VC7.1 expands ~CBlurredAttitudesDef in the pick-any
++// `??_G` copy that the vtable pulls in, as the home 0x0067C520 has it. Internal to this TU; never called.
++void CopyLocal(const CBlurredAttitudesDef& other) { CBlurredAttitudesDef local(other); }
+ }
+-__declspec(noinline) CBlurredAttitudesDef* __fastcall __uninitialized_fill_n(CBlurredAttitudesDef* first, unsigned long n,
+-                                                                             const CBlurredAttitudesDef& x, const __false_type& p3)   // 0x0067CA70
+-{
+-    void* p = FindRef_free___uninitialized_fill_n_1();
+-    if (!p)
+-        return 0;
+-    *(void**)first = p;
+-    *(void**)&x = p;
+-    return 0;
+-}
+-#pragma auto_inline(on)
+-template <class T> inline const T& (max)(const T& a, const T& b) { return a < b ? b : a; }
+-template <class T> inline void _Construct(T* p, const T& value) { new (p) T(value); }
+-template <class T> inline void _Destroy(T* first, T* last)
+-{
+-    for (; first != last; ++first)
+-        first->~T();
+-}
+-struct CBlurredAttitudesDefVector {                    // STLport vector (12 bytes in retail)
+-    CBlurredAttitudesDef* _M_start;
+-    CBlurredAttitudesDef* _M_finish;
+-    CBlurredAttitudesDef* _M_end_of_storage;
+-    unsigned long size() const { return (unsigned long)(_M_finish - _M_start); }
+-    static CBlurredAttitudesDef* allocate(unsigned long n)
+-    {
+-        return n != 0 ? (CBlurredAttitudesDef*)malloc(n * sizeof(CBlurredAttitudesDef)) : 0;
+-    }
+-    static void deallocate(CBlurredAttitudesDef* p)
+-    {
+-        if (p)
+-            free(p);
+-    }
+-    void _M_clear()
+-    {
+-        _Destroy(_M_start, _M_finish);
+-        deallocate(_M_start);
+-    }
+-    void _M_set(CBlurredAttitudesDef* s, CBlurredAttitudesDef* f, CBlurredAttitudesDef* e)
+-    {
+-        _M_start = s;
+-        _M_finish = f;
+-        _M_end_of_storage = e;
+-    }
+-    void _M_insert_overflow(CBlurredAttitudesDef* position, const CBlurredAttitudesDef& x, const __false_type&,
+-                            unsigned long fill_len, bool atend);
+-};
+-void CBlurredAttitudesDefVector::_M_insert_overflow(CBlurredAttitudesDef* position, const CBlurredAttitudesDef& x,
+-                                                    const __false_type&, unsigned long fill_len, bool atend)
+-{
+-    const unsigned long old_size = size();
+-    const unsigned long len = old_size + (max)(old_size, fill_len);
+-    CBlurredAttitudesDef* new_start = allocate(len);
+-    CBlurredAttitudesDef* new_finish = __uninitialized_copy(_M_start, position, new_start, __false_type());
+-    if (fill_len == 1) {
+-        _Construct(new_finish, x);
+-        ++new_finish;
+-    }
+-    else
+-        new_finish = __uninitialized_fill_n(new_finish, fill_len, x, __false_type());
+-    if (!atend)
+-        new_finish = __uninitialized_copy(position, _M_finish, new_finish, __false_type());
+-    _M_clear();
+-    _M_set(new_start, new_finish, new_start + len);
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/67/CBlurredAttitudesDef_CBlurredAttitudesDef_0067c6d0.cpp b/rebuild/src/compiled/00/67/CBlurredAttitudesDef_CBlurredAttitudesDef_0067c6d0.cpp
+index 7752f34319..c5ee005141 100644
+--- a/rebuild/src/compiled/00/67/CBlurredAttitudesDef_CBlurredAttitudesDef_0067c6d0.cpp
++++ b/rebuild/src/compiled/00/67/CBlurredAttitudesDef_CBlurredAttitudesDef_0067c6d0.cpp
+@@ -1,5 +1,5 @@
+ // CBlurredAttitudesDef::CBlurredAttitudesDef(const CBlurredAttitudesDef&) -- copy constructor: the CParentDefClassBase copy (CDefClassBase(other), InstantiationName, SubDefInfoMap) inlined, own vtable, then the Attitudes vector by its copy constructor
+-// Leaf: ??0CBlurredAttitudesDef
++// Leaf: ??0CBlurredAttitudesDef@@QAE@ABV0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0067C6D0, length 75 bytes.
+ // Callees: CDefClassBase::CDefClassBase(const CDefClassBase&) @ 0x0046644C,
+ //          vector<pair<unsigned long, CDefClassBase::CSubDefInfo> > copy constructor @ 0x0046EECF,
+@@ -16,68 +16,36 @@
+ // Layout: pack(1) def classes (InstantiationName unaligned at +0x25, SubDefInfoMap at +0x29); the
+ // derived member starts at the aligned +0x3c. The generated header engine/CParentDefClassBase.h is
+ // the Ego layout (opaque 0x14-byte map), so the classes are modelled locally.
+-
+-#pragma pack(push, 1)
+-class CDefClassBase { public:
+-    virtual void v00();
+-    unsigned char _body[0x21];                                            // +0x04..+0x25
+-    CDefClassBase(const CDefClassBase& other);                            // 0x0046644C
+-};
+-#pragma pack(pop)
+-
+-class CDefString { public:
+-    long TablePos;
+-};
+-
+-struct CSubDefInfoVector {                                                // retail std::vector (12 bytes)
+-    void* m_first;
+-    void* m_last;
+-    void* m_end;
+-    CSubDefInfoVector(const CSubDefInfoVector& other);                    // 0x0046EECF
+-};
+-
+-struct CKeyPairCompareLess {
+-};
+-
+-struct CSubDefInfoMap {                                                   // CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, ...>
+-    CSubDefInfoVector   Vector;                                           // +0x00
+-    CKeyPairCompareLess Compare;                                          // +0x0c
+-    bool                Dirty;                                            // +0x0d
+-    CSubDefInfoMap(const CSubDefInfoMap& other)
+-        : Vector(other.Vector), Compare(other.Compare), Dirty(other.Dirty)
+-    {
+-    }
+-};
+-
+-#pragma pack(push, 1)
+-class CParentDefClassBase : public CDefClassBase { public:                              // vtable 0x01230CBC
+-    CDefString     InstantiationName;                                     // +0x25
+-    CSubDefInfoMap SubDefInfoMap;                                         // +0x29
+-    virtual void v00();
+-    CParentDefClassBase(const CParentDefClassBase& other)
+-        : CDefClassBase(other)
+-        , InstantiationName(other.InstantiationName)
+-        , SubDefInfoMap(other.SubDefInfoMap)
+-    {
+-    }
+-};
+-#pragma pack(pop)
+-
+-struct CAttitudeVector {                                                  // retail std::vector<EOpinionAttitudeType> (12 bytes)
+-    long* m_first;
+-    long* m_last;
+-    long* m_end;
+-    CAttitudeVector(const CAttitudeVector& other);                        // 0x00471F97
+-};
+-
+-class CBlurredAttitudesDef : public CParentDefClassBase { public:                       // vtable 0x0125B8AC
+-    CAttitudeVector Attitudes;                                            // +0x3c
+-    virtual void v00();
+-    CBlurredAttitudesDef(const CBlurredAttitudesDef& other);
+-};
+-
+-CBlurredAttitudesDef::CBlurredAttitudesDef(const CBlurredAttitudesDef& other)
+-    : CParentDefClassBase(other)
+-    , Attitudes(other.Attitudes)
+-{
+-}
+\ No newline at end of file
++// B_SH_SORT_SKELMORPH (2026-12-22): the row-local models the notes above mention are replaced by the shared headers. Bytes unchanged.
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_RETAIL_STLP_FILL_NOINLINE
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_BLURRED_ATTITUDES_PASS29
++#define FABLE_RETAIL_CBLURREDATTITUDESDEF_IMPLICIT_CTOR
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CPARENTDEFCLASSBASE
++#define FABLE_RETAIL_PDCB_IMPLICIT_ASSIGN
++#define FABLE_RETAIL_CDEFCLASSBASE_IMPLICIT_ASSIGN
++#define FABLE_RETAIL_CVECTORMAP_ASSIGN
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
++#define FABLE_PDCB_TYPED_MEMBERS
++#define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_PARENTDEF_ORIGINAL_COPY_BODY_PASS33
++#define FABLE_RETAIL_CPARENTDEFCLASSBASE_SUBDEF_MAP_COPY_PASS33
++#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CBlurredAttitudesDef.h"
++template void std::vector<CBlurredAttitudesDef >::_M_insert_overflow(CBlurredAttitudesDef*, const CBlurredAttitudesDef&, const std::__false_type&, unsigned int, bool);
++namespace {
++// Fidelity: scaffolding, not retail: with a local object destroyed in this TU, VC7.1 expands ~CBlurredAttitudesDef in the pick-any
++// `??_G` copy that the vtable pulls in, as the home 0x0067C520 has it. Internal to this TU; never called.
++void CopyLocal(const CBlurredAttitudesDef& other) { CBlurredAttitudesDef local(other); }
++}
+diff --git a/rebuild/src/compiled/00/67/global_UninitFillNCBlurredAttitudesDef0067ca70_0067ca70.cpp b/rebuild/src/compiled/00/67/global_UninitFillNCBlurredAttitudesDef0067ca70_0067ca70.cpp
+index 89608aa2ae..45d06f8085 100644
+--- a/rebuild/src/compiled/00/67/global_UninitFillNCBlurredAttitudesDef0067ca70_0067ca70.cpp
++++ b/rebuild/src/compiled/00/67/global_UninitFillNCBlurredAttitudesDef0067ca70_0067ca70.cpp
+@@ -1,62 +1,43 @@
+-// _Uninit_fill_n<CBlurredAttitudesDef*> -- placement-copy `count` CBlurredAttitudesDef (0x48 bytes) from one value, return the advanced pointer
++// std::__uninitialized_fill_n(CBlurredAttitudesDef* first, unsigned int n, const CBlurredAttitudesDef& x, const __false_type&) -- STLport: placement-copy n defs (0x48 bytes) from one value, return the advanced pointer
++// Leaf: ??$__uninitialized_fill_n@PAVCBlurredAttitudesDef@@IV1@@std@@YIPAVCBlurredAttitudesDef@@PAV1@IABV1@ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0067CA70, length 96 bytes.
+ // Callees: CDefClassBase::CDefClassBase(const CDefClassBase&) @ 0x0046644C, the CVectorMap vector copy constructor @ 0x0046EECF
+ // (SubDefInfoMap +0x29), the vector<EOpinionAttitudeType> copy constructor @ 0x00471F97 (Attitudes +0x3c). Vtables 0x01230CBC =
+ // CParentDefClassBase, 0x0125B8AC = CBlurredAttitudesDef (rtti-vtables.tsv). /Gr `__fastcall`: first in ecx, count in edx,
+-// the value reference and the by-value allocator on the stack (`ret 8`).
++// the value reference and the tag reference on the stack (`ret 8`).
+ // PDB: CDefClassBase is 0x25 bytes (packed), CParentDefClassBase 0x3d (InstantiationName CDefString +0x25, SubDefInfoMap
+ // CVectorMap +0x29: a 12-byte retail vector, the empty comparator at +0x35 and the sorted flag at +0x36), CBlurredAttitudesDef 0x48 (Attitudes vector +0x3c).
+-// Shape: the inlined copy constructors under the placement-new null test; the manifest label
+-// "CDefClassBase::CopyConstructRange" names the helper.
+-#include <new>
+-#pragma pack(push, 1)
+-class CDefClassBase { public:
+-    virtual void v00();
+-    unsigned char _body[0x21];                     // +0x04 .. +0x25: CResource links, PDefManager, GlobalIndex, flag bits
+-    CDefClassBase(const CDefClassBase& other);     // 0x0046644C
+-};
+-
+-struct CSubDefInfoVector {                         // retail 12-byte vector of {unsigned long, CSubDefInfo}
+-    void* m_begin; void* m_end; void* m_capacity;
+-    CSubDefInfoVector(const CSubDefInfoVector& other);   // 0x0046EECF
+-};
+-
+-struct CKeyPairCompareLess { };                    // empty comparator (1 byte, nothing copied)
+-
+-struct CSubDefInfoMap {                            // CVectorMap<unsigned long, CDefClassBase::CSubDefInfo>
+-    CSubDefInfoVector   m_entries;                 // +0
+-    CKeyPairCompareLess m_compare;                 // +0xc
+-    unsigned char       m_sorted;                  // +0xd
+-    CSubDefInfoMap(const CSubDefInfoMap& other) : m_entries(other.m_entries), m_compare(other.m_compare), m_sorted(other.m_sorted) { }
+-};
+-
+-class CParentDefClassBase : public CDefClassBase { public:       // vtable 0x01230CBC
+-    virtual void v00();
+-    long           InstantiationName;              // +0x25 CDefString
+-    CSubDefInfoMap SubDefInfoMap;                  // +0x29
+-    CParentDefClassBase(const CParentDefClassBase& other)
+-        : CDefClassBase(other), InstantiationName(other.InstantiationName), SubDefInfoMap(other.SubDefInfoMap) { }
+-};
+-
+-struct CAttitudeVector {                           // retail 12-byte vector<EOpinionAttitudeType>
+-    void* m_begin; void* m_end; void* m_capacity;
+-    CAttitudeVector(const CAttitudeVector& other); // 0x00471F97
+-};
+-
+-class CBlurredAttitudesDef : public CParentDefClassBase { public:   // vtable 0x0125B8AC
+-    virtual void v00();
+-    unsigned char   _pad[0x3c - 0x37];             // +0x37 .. +0x3c
+-    CAttitudeVector Attitudes;                     // +0x3c
+-    CBlurredAttitudesDef(const CBlurredAttitudesDef& other)
+-        : CParentDefClassBase(other), Attitudes(other.Attitudes) { }
+-};
+-#pragma pack(pop)
+-
+-struct CRetailAllocator { };                       // empty allocator passed by value (`ret 8`: value reference + allocator)
+-
+-CBlurredAttitudesDef* __fastcall UninitFillN_CBlurredAttitudesDef_0067ca70(CBlurredAttitudesDef* first, unsigned long count, const CBlurredAttitudesDef& value, CRetailAllocator allocator)
+-{
+-    for (; 0 < count; --count, ++first)
+-        new (first) CBlurredAttitudesDef(value);
+-    return first;
+-}
+\ No newline at end of file
++// Shape: the inlined copy constructors under the placement-new null test.
++// B_SH_SORT_SKELMORPH (2026-12-22): the row-local models the notes above mention are replaced by the shared headers. Bytes unchanged.
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_RETAIL_STLP_FILL_NOINLINE
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_BLURRED_ATTITUDES_PASS29
++#define FABLE_RETAIL_CBLURREDATTITUDESDEF_IMPLICIT_CTOR
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CPARENTDEFCLASSBASE
++#define FABLE_RETAIL_PDCB_IMPLICIT_ASSIGN
++#define FABLE_RETAIL_CDEFCLASSBASE_IMPLICIT_ASSIGN
++#define FABLE_RETAIL_CVECTORMAP_ASSIGN
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
++#define FABLE_PDCB_TYPED_MEMBERS
++#define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_PARENTDEF_ORIGINAL_COPY_BODY_PASS33
++#define FABLE_RETAIL_CPARENTDEFCLASSBASE_SUBDEF_MAP_COPY_PASS33
++#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CBlurredAttitudesDef.h"
++template void std::vector<CBlurredAttitudesDef >::_M_insert_overflow(CBlurredAttitudesDef*, const CBlurredAttitudesDef&, const std::__false_type&, unsigned int, bool);
++namespace {
++// Fidelity: scaffolding, not retail: with a local object destroyed in this TU, VC7.1 expands ~CBlurredAttitudesDef in the pick-any
++// `??_G` copy that the vtable pulls in, as the home 0x0067C520 has it. Internal to this TU; never called.
++void CopyLocal(const CBlurredAttitudesDef& other) { CBlurredAttitudesDef local(other); }
++}
+diff --git a/rebuild/src/compiled/00/67/std_copy_0067c7e0.cpp b/rebuild/src/compiled/00/67/std_copy_0067c7e0.cpp
+index 0129763a0c..9fb9733a4c 100644
+--- a/rebuild/src/compiled/00/67/std_copy_0067c7e0.cpp
++++ b/rebuild/src/compiled/00/67/std_copy_0067c7e0.cpp
+@@ -1,5 +1,5 @@
+ // std::__copy(CBlurredAttitudesDef* first, CBlurredAttitudesDef* last, CBlurredAttitudesDef* result, const random_access_iterator_tag&, int*) -- STLport counted forward copy of blurred-attitudes defs through the def's implicit assignment, returns the end of the output
+-// Leaf: ??$__copy@PAVCBlurredAttitudesDef@@
++// Leaf: ??$__copy@PAVCBlurredAttitudesDef@@PAV1@H@std@@YIPAVCBlurredAttitudesDef@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+ //
+ // Retail 0x0067C7E0, 194 bytes (+ int3 padding to 208), `ret 0Ch` (/Gr: first in ecx, last in edx; result, the tag
+ //   reference and the _Distance* tag on the stack).
+@@ -17,90 +17,32 @@
+ //   return result;` (n = byte span / 0x48 via the 0x38E38E39 multiply) with the implicit def assignment inline: the
+ //   vptr is not copied, the root words, PDefManager, GlobalIndex, each flag bit by read-modify-write, the unaligned
+ //   InstantiationName, the map's vector call, the Dirty byte, then the Attitudes call.  /Gr TU written as __fastcall.
+-namespace std {
+-template <class T>
+-class vector {   // STLport vector: 12 bytes
+-public:
+-    T* _M_start;                                // +0x00
+-    T* _M_finish;                               // +0x04
+-    T* _M_end_of_storage;                       // +0x08
+-    vector<T>& operator=(const vector<T>& x);   // out of line: 0x00431F90 (SubDefInfoMap), 0x00471E44 (Attitudes)
+-};
+-template <class T1, class T2>
+-class pair {
+-public:
+-    T1 first;
+-    T2 second;
+-};
+-}
+-template <class K, class V>
+-class CKeyPairCompareLess {
+-public:
+-    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
+-};
+-template <class K, class V, class Compare>
+-class CVectorMap {   // retail 16 bytes
+-public:
+-    std::vector<std::pair<K, V> > Data;         // +0x00
+-    Compare                       Comparator;   // +0x0C (empty)
+-    bool                          Dirty;        // +0x0D
+-};
+-
+-class CResourceList;
+-class CResource {   // 28 bytes
+-public:
+-    virtual void v00();
+-    long           m_refCount;                  // +0x04
+-    CResourceList* ResourceList;                // +0x08
+-    CResource*     PrevResource;                // +0x0C
+-    CResource*     NextResource;                // +0x10
+-    unsigned long  ResourceSize;                // +0x14
+-    unsigned long  LastUsedFrame;               // +0x18
+-};
+-class CDefinitionManager;
+-class CDefString {   // one word (Ego_r.pdb: TablePos)
+-public:
+-    long TablePos;                              // +0x00
+-};
+-#pragma pack(push, 1)
+-class CDefPointeeBase : public CResource {
+-};
+-class CDefClassBase : public CDefPointeeBase {   // 0x25 bytes
+-public:
+-    class CSubDefInfo { public: long m_0; long m_4; };
+-    CDefinitionManager* PDefManager;            // +0x1C
+-    unsigned long       GlobalIndex;            // +0x20
+-    unsigned char       Setup : 1;              // +0x24 bit 0
+-    unsigned char       Template : 1;           // +0x24 bit 1
+-    unsigned char       DefaultValsApplied : 1; // +0x24 bit 2
+-};
+-class CParentDefClassBase : public CDefClassBase {   // 0x39 bytes in retail
+-public:
+-    CDefString InstantiationName;               // +0x25
+-    CVectorMap<unsigned long, CDefClassBase::CSubDefInfo,
+-               CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> > SubDefInfoMap;   // +0x29
+-};
+-#pragma pack(pop)
+-enum EOpinionAttitudeType { OPINION_ATTITUDE_NONE };
+-class CBlurredAttitudesDef : public CParentDefClassBase {   // 0x48 bytes
+-public:
+-    std::vector<EOpinionAttitudeType> Attitudes; // +0x3C
+-};
+-
+-namespace std {
+-struct random_access_iterator_tag { };
+-
+-template <class _RandomAccessIter, class _OutputIter, class _Distance>
+-_OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
+-                              const random_access_iterator_tag&, _Distance*)
+-{
+-    for (_Distance __n = __last - __first; __n > 0; --__n) {
+-        *__result = *__first;
+-        ++__first;
+-        ++__result;
+-    }
+-    return __result;
+-}
+-template CBlurredAttitudesDef* __fastcall __copy(CBlurredAttitudesDef*, CBlurredAttitudesDef*, CBlurredAttitudesDef*,
+-                                                 const random_access_iterator_tag&, int*);
+-}
+\ No newline at end of file
++// B_SH_SORT_SKELMORPH (2026-12-22): the row-local models the notes above mention are replaced by the shared headers. Bytes unchanged.
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_RETAIL_STLP_FILL_NOINLINE
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_BLURRED_ATTITUDES_PASS29
++#define FABLE_RETAIL_CBLURREDATTITUDESDEF_IMPLICIT_CTOR
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CPARENTDEFCLASSBASE
++#define FABLE_RETAIL_PDCB_IMPLICIT_ASSIGN
++#define FABLE_RETAIL_CDEFCLASSBASE_IMPLICIT_ASSIGN
++#define FABLE_RETAIL_CVECTORMAP_ASSIGN
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
++#define FABLE_PDCB_TYPED_MEMBERS
++#define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_PARENTDEF_ORIGINAL_COPY_BODY_PASS33
++#define FABLE_RETAIL_CPARENTDEFCLASSBASE_SUBDEF_MAP_COPY_PASS33
++#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CBlurredAttitudesDef.h"
++template void std::vector<CBlurredAttitudesDef>::resize(unsigned int);
++template void std::vector<CBlurredAttitudesDef >::_M_insert_overflow(CBlurredAttitudesDef*, const CBlurredAttitudesDef&, const std::__false_type&, unsigned int, bool);
+diff --git a/rebuild/src/compiled/00/67/std_copybackward_0067c8b0.cpp b/rebuild/src/compiled/00/67/std_copybackward_0067c8b0.cpp
+index df09530565..8bfecea236 100644
+--- a/rebuild/src/compiled/00/67/std_copybackward_0067c8b0.cpp
++++ b/rebuild/src/compiled/00/67/std_copybackward_0067c8b0.cpp
+@@ -1,5 +1,5 @@
+ // std::__copy_backward(CBlurredAttitudesDef* first, CBlurredAttitudesDef* last, CBlurredAttitudesDef* result, const random_access_iterator_tag&, int*) -- STLport counted backward copy of blurred-attitudes defs through the def's implicit assignment, returns the moved-back result
+-// Leaf: ??$__copy_backward@PAVCBlurredAttitudesDef@@
++// Leaf: ??$__copy_backward@PAVCBlurredAttitudesDef@@PAV1@H@std@@YIPAVCBlurredAttitudesDef@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+ //
+ // Retail 0x0067C8B0, 205 bytes (+ int3 padding to 208), `ret 0Ch` (/Gr: first in ecx, last in edx; result, the tag
+ //   reference and the _Distance* tag on the stack).
+@@ -17,87 +17,32 @@
+ //   the implicit def assignment inline (as the forward __copy 0x0067C7E0: no vptr copy, the words, the three flag bits
+ //   by read-modify-write, InstantiationName, the map's vector call + Dirty byte, the Attitudes call).  /Gr TU written as
+ //   __fastcall.
+-namespace std {
+-template <class T>
+-class vector {   // STLport vector: 12 bytes
+-public:
+-    T* _M_start;                                // +0x00
+-    T* _M_finish;                               // +0x04
+-    T* _M_end_of_storage;                       // +0x08
+-    vector<T>& operator=(const vector<T>& x);   // out of line: 0x00431F90 (SubDefInfoMap), 0x00471E44 (Attitudes)
+-};
+-template <class T1, class T2>
+-class pair {
+-public:
+-    T1 first;
+-    T2 second;
+-};
+-}
+-template <class K, class V>
+-class CKeyPairCompareLess {
+-public:
+-    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
+-};
+-template <class K, class V, class Compare>
+-class CVectorMap {   // retail 16 bytes
+-public:
+-    std::vector<std::pair<K, V> > Data;         // +0x00
+-    Compare                       Comparator;   // +0x0C (empty)
+-    bool                          Dirty;        // +0x0D
+-};
+-
+-class CResourceList;
+-class CResource {   // 28 bytes
+-public:
+-    virtual void v00();
+-    long           m_refCount;                  // +0x04
+-    CResourceList* ResourceList;                // +0x08
+-    CResource*     PrevResource;                // +0x0C
+-    CResource*     NextResource;                // +0x10
+-    unsigned long  ResourceSize;                // +0x14
+-    unsigned long  LastUsedFrame;               // +0x18
+-};
+-class CDefinitionManager;
+-class CDefString {   // one word (Ego_r.pdb: TablePos)
+-public:
+-    long TablePos;                              // +0x00
+-};
+-#pragma pack(push, 1)
+-class CDefPointeeBase : public CResource {
+-};
+-class CDefClassBase : public CDefPointeeBase {   // 0x25 bytes
+-public:
+-    class CSubDefInfo { public: long m_0; long m_4; };
+-    CDefinitionManager* PDefManager;            // +0x1C
+-    unsigned long       GlobalIndex;            // +0x20
+-    unsigned char       Setup : 1;              // +0x24 bit 0
+-    unsigned char       Template : 1;           // +0x24 bit 1
+-    unsigned char       DefaultValsApplied : 1; // +0x24 bit 2
+-};
+-class CParentDefClassBase : public CDefClassBase {   // 0x39 bytes in retail
+-public:
+-    CDefString InstantiationName;               // +0x25
+-    CVectorMap<unsigned long, CDefClassBase::CSubDefInfo,
+-               CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> > SubDefInfoMap;   // +0x29
+-};
+-#pragma pack(pop)
+-enum EOpinionAttitudeType { OPINION_ATTITUDE_NONE };
+-class CBlurredAttitudesDef : public CParentDefClassBase {   // 0x48 bytes
+-public:
+-    std::vector<EOpinionAttitudeType> Attitudes; // +0x3C
+-};
+-
+-namespace std {
+-struct random_access_iterator_tag { };
+-
+-template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
+-_BidirectionalIter __fastcall __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last,
+-                                              _BidirectionalIter __result, const random_access_iterator_tag&, _Distance*)
+-{
+-    for (_Distance __n = __last - __first; __n > 0; --__n)
+-        *--__result = *--__last;
+-    return __result;
+-}
+-template CBlurredAttitudesDef* __fastcall __copy_backward(CBlurredAttitudesDef*, CBlurredAttitudesDef*, CBlurredAttitudesDef*,
+-                                                          const random_access_iterator_tag&, int*);
+-}
+\ No newline at end of file
++// B_SH_SORT_SKELMORPH (2026-12-22): the row-local models the notes above mention are replaced by the shared headers. Bytes unchanged.
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_RETAIL_STLP_FILL_NOINLINE
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_BLURRED_ATTITUDES_PASS29
++#define FABLE_RETAIL_CBLURREDATTITUDESDEF_IMPLICIT_CTOR
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CPARENTDEFCLASSBASE
++#define FABLE_RETAIL_PDCB_IMPLICIT_ASSIGN
++#define FABLE_RETAIL_CDEFCLASSBASE_IMPLICIT_ASSIGN
++#define FABLE_RETAIL_CVECTORMAP_ASSIGN
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
++#define FABLE_PDCB_TYPED_MEMBERS
++#define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_PARENTDEF_ORIGINAL_COPY_BODY_PASS33
++#define FABLE_RETAIL_CPARENTDEFCLASSBASE_SUBDEF_MAP_COPY_PASS33
++#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CBlurredAttitudesDef.h"
++template void std::vector<CBlurredAttitudesDef>::resize(unsigned int);
++template void std::vector<CBlurredAttitudesDef >::_M_insert_overflow(CBlurredAttitudesDef*, const CBlurredAttitudesDef&, const std::__false_type&, unsigned int, bool);
+diff --git a/rebuild/src/compiled/00/67/std_fill_0067c720.cpp b/rebuild/src/compiled/00/67/std_fill_0067c720.cpp
+index 9e238082ca..51aacdeb55 100644
+--- a/rebuild/src/compiled/00/67/std_fill_0067c720.cpp
++++ b/rebuild/src/compiled/00/67/std_fill_0067c720.cpp
+@@ -1,5 +1,5 @@
+ // std::fill(CBlurredAttitudesDef* first, CBlurredAttitudesDef* last, const CBlurredAttitudesDef& val) -- assign val to every blurred-attitudes def of [first, last)
+-// Leaf: fill
++// Leaf: ??$fill@PAVCBlurredAttitudesDef@@V1@@std@@YIXPAVCBlurredAttitudesDef@@0ABV1@@Z
+ // Retail: Fable.exe @ 0x0067C720, 192 bytes, `ret 4`: __fastcall (first ecx -> esi, last edx -- spilled to the `push ecx`
+ // frame word -- and the value reference on the stack -> edi). Only call site 0x0067CD45 in the landed
+ // CBlurredAttitudesDefVector::_M_fill_insert 0x0067CC50, which names this body as its `fill` callee.
+@@ -19,73 +19,32 @@
+ // the three flag bits by read-modify-write, the unaligned InstantiationName word, the map's vector assignment call
+ // (source address hoisted into ebx), nothing for the empty comparator, the Dirty byte, then the Attitudes assignment
+ // call (source address hoisted into ebp).
+-namespace std {
+-template <class T>
+-struct vector {                                 // STLport vector: 12 bytes
+-    T* _M_start;                                // +0x00
+-    T* _M_finish;                               // +0x04
+-    T* _M_end_of_storage;                       // +0x08
+-    vector<T>& operator=(const vector<T>& x);   // out of line
+-};
+-template <class T1, class T2>
+-struct pair {
+-    T1 first;
+-    T2 second;
+-};
+-}
+-template <class K, class V>
+-class CKeyPairCompareLess { public:
+-    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
+-};
+-template <class K, class V, class Compare>
+-class CVectorMap { public:                             // retail 16 bytes
+-    std::vector<std::pair<K, V> > Data;         // +0x00
+-    Compare                       Comparator;   // +0x0C (empty)
+-    bool                          Dirty;        // +0x0D
+-};
+-
+-class CResourceList;
+-class CResource { public:                              // 28 bytes
+-    virtual void v00();
+-    long           m_refCount;                  // +0x04
+-    CResourceList* ResourceList;                // +0x08
+-    CResource*     PrevResource;                // +0x0C
+-    CResource*     NextResource;                // +0x10
+-    unsigned long  ResourceSize;                // +0x14
+-    unsigned long  LastUsedFrame;               // +0x18
+-};
+-class CDefinitionManager;
+-class CDefString { public:                             // one word (Ego_r.pdb: TablePos)
+-    long TablePos;                              // +0x00
+-};
+-#pragma pack(push, 1)
+-class CDefPointeeBase : public CResource { public:
+-};
+-class CDefClassBase : public CDefPointeeBase { public:        // 0x25 bytes
+-    class CSubDefInfo { public: long m_0; long m_4; };
+-    CDefinitionManager* PDefManager;            // +0x1C
+-    unsigned long       GlobalIndex;            // +0x20
+-    unsigned char       Setup : 1;              // +0x24 bit 0
+-    unsigned char       Template : 1;           // +0x24 bit 1
+-    unsigned char       DefaultValsApplied : 1; // +0x24 bit 2
+-};
+-class CParentDefClassBase : public CDefClassBase { public:    // 0x39 bytes in retail
+-    CDefString InstantiationName;               // +0x25
+-    CVectorMap<unsigned long, CDefClassBase::CSubDefInfo,
+-               CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> > SubDefInfoMap;   // +0x29
+-};
+-#pragma pack(pop)
+-enum EOpinionAttitudeType { OPINION_ATTITUDE_NONE };
+-class CBlurredAttitudesDef : public CParentDefClassBase { public:   // 0x48 bytes
+-    std::vector<EOpinionAttitudeType> Attitudes; // +0x3C
+-};
+-
+-namespace std {
+-template <class ForwardIter, class T>
+-void __fastcall fill(ForwardIter first, ForwardIter last, const T& val)
+-{
+-    for (; first != last; ++first)
+-        *first = val;
+-}
+-template void __fastcall fill(CBlurredAttitudesDef*, CBlurredAttitudesDef*, const CBlurredAttitudesDef&);
+-}
+\ No newline at end of file
++// B_SH_SORT_SKELMORPH (2026-12-22): the row-local models the notes above mention are replaced by the shared headers. Bytes unchanged.
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_RETAIL_STLP_FILL_NOINLINE
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_BLURRED_ATTITUDES_PASS29
++#define FABLE_RETAIL_CBLURREDATTITUDESDEF_IMPLICIT_CTOR
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CPARENTDEFCLASSBASE
++#define FABLE_RETAIL_PDCB_IMPLICIT_ASSIGN
++#define FABLE_RETAIL_CDEFCLASSBASE_IMPLICIT_ASSIGN
++#define FABLE_RETAIL_CVECTORMAP_ASSIGN
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
++#define FABLE_PDCB_TYPED_MEMBERS
++#define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_PARENTDEF_ORIGINAL_COPY_BODY_PASS33
++#define FABLE_RETAIL_CPARENTDEFCLASSBASE_SUBDEF_MAP_COPY_PASS33
++#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CBlurredAttitudesDef.h"
++template void std::vector<CBlurredAttitudesDef>::resize(unsigned int);
++template void std::vector<CBlurredAttitudesDef >::_M_insert_overflow(CBlurredAttitudesDef*, const CBlurredAttitudesDef&, const std::__false_type&, unsigned int, bool);
+diff --git a/rebuild/src/compiled/00/67/std_uninitializedcopy_0067c9f0.cpp b/rebuild/src/compiled/00/67/std_uninitializedcopy_0067c9f0.cpp
+index e583056b14..c361f3196e 100644
+--- a/rebuild/src/compiled/00/67/std_uninitializedcopy_0067c9f0.cpp
++++ b/rebuild/src/compiled/00/67/std_uninitializedcopy_0067c9f0.cpp
+@@ -1,5 +1,5 @@
+ // std::__uninitialized_copy(const CBlurredAttitudesDef* first, const CBlurredAttitudesDef* last, CBlurredAttitudesDef* result, const __false_type&) -- CBlurredAttitudesDef elements: the inline copy-constructor chain of the 0x48-byte def, return the end
+-// Leaf: ?__uninitialized_copy@std@@YIPAUCBlurredAttitudesDef@FableCopy_0067c9f0@@PBU23@0PAU23@ABU__false_type@@@Z
++// Leaf: ??$__uninitialized_copy@PAVCBlurredAttitudesDef@@PAV1@@std@@YIPAVCBlurredAttitudesDef@@PAV1@00ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0067C9F0, length 94 bytes, `ret 8`.
+ // Element: CBlurredAttitudesDef (0x48 bytes, vtable 0x0125B8AC), the element of the landed
+ // vector<CBlurredAttitudesDef>::_M_insert_overflow 0x0067CB20 (its two calls of 0x0067C9F0) and fill-insert
+@@ -15,53 +15,36 @@
+ // Label correction: the catalog's `_Uninit_copy<_Vector_const_iterator<_Vector_val<unsigned int,allocator<unsigned int> > >,
+ // unsigned int*,allocator<unsigned int> >` is a Dinkumware name propagated over all 40 rows of this chunk; retail's STL
+ // is STLport 4.x and the `ret 8`, the element stride and the placement null test name this body.
+-inline void* operator new(unsigned int, void* where) { return where; }
+-struct __false_type { __false_type() { } };
+-namespace FableCopy_0067c9f0 {
+-#pragma pack(push, 1)
+-struct CDefClassBase {
+-    virtual void v00();
+-    unsigned char _body[0x21];                          // +0x04 .. +0x25
+-    CDefClassBase(const CDefClassBase& other);          // 0x0046644C
+-};
+-struct CSubDefInfoVector {                              // retail 12-byte vector of {unsigned long, CSubDefInfo}
+-    void* m_begin; void* m_end; void* m_capacity;
+-    CSubDefInfoVector(const CSubDefInfoVector& other);  // 0x0046EECF
+-};
+-struct CKeyPairCompareLess { };                        // empty comparator (nothing copied)
+-struct CSubDefInfoMap {                                 // CVectorMap<unsigned long, CDefClassBase::CSubDefInfo>
+-    CSubDefInfoVector   m_entries;                      // +0x00
+-    CKeyPairCompareLess m_compare;                      // +0x0C
+-    unsigned char       m_sorted;                       // +0x0D
+-    CSubDefInfoMap(const CSubDefInfoMap& other) : m_entries(other.m_entries), m_compare(other.m_compare), m_sorted(other.m_sorted) { }
+-};
+-struct CParentDefClassBase : CDefClassBase {            // vtable 0x01230CBC
+-    virtual void v00();
+-    long           InstantiationName;                   // +0x25 CDefString
+-    CSubDefInfoMap SubDefInfoMap;                       // +0x29
+-    CParentDefClassBase(const CParentDefClassBase& other)
+-        : CDefClassBase(other), InstantiationName(other.InstantiationName), SubDefInfoMap(other.SubDefInfoMap) { }
+-};
+-struct CAttitudeVector {                                // retail 12-byte vector<EOpinionAttitudeType>
+-    void* m_begin; void* m_end; void* m_capacity;
+-    CAttitudeVector(const CAttitudeVector& other);      // 0x00471F97
+-};
+-struct CBlurredAttitudesDef : CParentDefClassBase {     // vtable 0x0125B8AC, 0x48 bytes
+-    virtual void v00();
+-    unsigned char   _pad[0x3c - 0x37];                  // +0x37 .. +0x3C
+-    CAttitudeVector Attitudes;                          // +0x3C
+-    CBlurredAttitudesDef(const CBlurredAttitudesDef& other)
+-        : CParentDefClassBase(other), Attitudes(other.Attitudes) { }
+-};
+-#pragma pack(pop)
++// B_SH_SORT_SKELMORPH (2026-12-22): the row-local models the notes above mention are replaced by the shared headers. Bytes unchanged.
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_RETAIL_STLP_FILL_NOINLINE
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_BLURRED_ATTITUDES_PASS29
++#define FABLE_RETAIL_CBLURREDATTITUDESDEF_IMPLICIT_CTOR
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CPARENTDEFCLASSBASE
++#define FABLE_RETAIL_PDCB_IMPLICIT_ASSIGN
++#define FABLE_RETAIL_CDEFCLASSBASE_IMPLICIT_ASSIGN
++#define FABLE_RETAIL_CVECTORMAP_ASSIGN
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
++#define FABLE_PDCB_TYPED_MEMBERS
++#define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_PARENTDEF_ORIGINAL_COPY_BODY_PASS33
++#define FABLE_RETAIL_CPARENTDEFCLASSBASE_SUBDEF_MAP_COPY_PASS33
++#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CBlurredAttitudesDef.h"
++template void std::vector<CBlurredAttitudesDef >::_M_insert_overflow(CBlurredAttitudesDef*, const CBlurredAttitudesDef&, const std::__false_type&, unsigned int, bool);
++namespace {
++// Fidelity: scaffolding, not retail: with a local object destroyed in this TU, VC7.1 expands ~CBlurredAttitudesDef in the pick-any
++// `??_G` copy that the vtable pulls in, as the home 0x0067C520 has it. Internal to this TU; never called.
++void CopyLocal(const CBlurredAttitudesDef& other) { CBlurredAttitudesDef local(other); }
+ }
+-namespace std {
+-FableCopy_0067c9f0::CBlurredAttitudesDef* __fastcall __uninitialized_copy(const FableCopy_0067c9f0::CBlurredAttitudesDef* first, const FableCopy_0067c9f0::CBlurredAttitudesDef* last,
+-    FableCopy_0067c9f0::CBlurredAttitudesDef* result, const __false_type&)
+-{
+-    FableCopy_0067c9f0::CBlurredAttitudesDef* cur = result;
+-    for (; first != last; ++first, ++cur)
+-        new ((void*)cur) FableCopy_0067c9f0::CBlurredAttitudesDef(*first);
+-    return cur;
+-}
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/71/NTCScriptedControlCActionFireProjectileWeapon_scalardeletingdestructor_00719cb0.cpp b/rebuild/src/compiled/00/71/NTCScriptedControlCActionFireProjectileWeapon_scalardeletingdestructor_00719cb0.cpp
+index 8747270a72..242faf2411 100644
+--- a/rebuild/src/compiled/00/71/NTCScriptedControlCActionFireProjectileWeapon_scalardeletingdestructor_00719cb0.cpp
++++ b/rebuild/src/compiled/00/71/NTCScriptedControlCActionFireProjectileWeapon_scalardeletingdestructor_00719cb0.cpp
+@@ -1,14 +1,20 @@
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
++// Leaf: ?CActionFireProjectileWeapon_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
++// B_SH_SORT_SKELMORPH (2026-12-22): the member is std::_List_base<CCountedPointer<CCreatureActionBase> >, so the call binds 0x0066A1C0 by its name. Bytes unchanged.
+ #pragma optimize("t", on)
+ #include "engine/CCountedPointer.h"
+ // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CScriptThing.h"
+-extern void __fastcall DestructFirstMember_0066a1c0(void* member);
++class CCreatureActionBase;
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
++#include "stlport/fable_containers.h"
++typedef std::_List_base<CCountedPointer<CCreatureActionBase>, std::allocator<CCountedPointer<CCreatureActionBase> > > CActionListBase;   // ~_List_base 0x0066A1C0
+ extern void __fastcall CActionFireProjectileWeapon_Destruct(void* action);
+ void* __fastcall CActionFireProjectileWeapon_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+ {
+-    DestructFirstMember_0066a1c0(static_cast<unsigned char*>(action) + 24);
++    ((CActionListBase*)(static_cast<unsigned char*>(action) + 24))->~CActionListBase();
+     ((CScriptThing*)(static_cast<unsigned char*>(action) + 12))->CScriptThing::~CScriptThing();
+     CActionFireProjectileWeapon_Destruct(action);
+     if (flags & 1)
+diff --git a/rebuild/src/compiled/00/86/CCompressorZlib_SetupStream_0086c620.cpp b/rebuild/src/compiled/00/86/CCompressorZlib_SetupStream_0086c620.cpp
+index 11d69b5908..45203ada85 100644
+--- a/rebuild/src/compiled/00/86/CCompressorZlib_SetupStream_0086c620.cpp
++++ b/rebuild/src/compiled/00/86/CCompressorZlib_SetupStream_0086c620.cpp
+@@ -1,13 +1,11 @@
+-// CCompressorZlib::SetupStream(SElement16* first, SElement16* last, SElement16 value, SKeyLess comp) -- (label propagated; really the STLport sort helper __linear_insert for 16-byte records keyed by a signed first word) shift [first, last) up one slot and put value at first when it sorts before *first, else run the unguarded insert from last
+-// Leaf: __linear_insert
++// std::__linear_insert(pair<long, CRandomAppearanceMorph::CSkeletalMorph>* first, pair<long, CRandomAppearanceMorph::CSkeletalMorph>* last, pair<long, CRandomAppearanceMorph::CSkeletalMorph> value, CKeyPairCompareLess<long, CRandomAppearanceMorph::CSkeletalMorph> comp) -- STLport sort helper: shift [first, last) up one slot and put value at first when it sorts before *first, else run the unguarded insert
++// Leaf: ??$__linear_insert@PAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@U12@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@std@@YIXPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@0U10@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0086C620, 107 bytes.
+ // Callees: __copy_backward(first, last, result, const random_access_iterator_tag&, ptrdiff_t*) 0x0086A4A0,
+ //          __unguarded_linear_insert(last, value, comp) 0x0086A6E0.
+ // The twin of 0x0076AAE0 for a record {long key; 12-byte POD value}: the key compare is signed (`jge`)
+ // and the element's copy constructor copies the POD member as a unit at +4 (`add eax,4`).
+-//
+-// Shape: the manifest's CCompressorZlib::SetupStream label is propagated over byte-identical bodies;
+-// the code is STLport `__linear_insert(first, last, val, comp)` from a /Gr TU (GOTCHAS: SGI/STLport
++// Shape: the code is STLport `__linear_insert(first, last, val, comp)` from a /Gr TU (GOTCHAS: SGI/STLport
+ // algorithm templates are __fastcall: first in ecx, last in edx, the 16-byte value and the 4-byte
+ // empty comparator on the stack, `ret 14h`). The comparator's operator() is inlined (`cmp edi,[esi] ;
+ // jge` = signed key less-than); copy_backward reaches __copy_backward with the iterator tag bound to
+@@ -15,36 +13,16 @@
+ // eax,[esp+20h]`) -- and a null distance pointer; the record has a user memberwise copy constructor,
+ // so the by-value value for __unguarded_linear_insert is built in the argument area (`sub esp,10h ;
+ // mov eax,esp`) after the comparator push.
+-struct random_access_iterator_tag {
+-    random_access_iterator_tag() { }
+-};
+-
+-struct SValue12 {
+-    long m_value0;                          // +0x00
+-    long m_value1;                          // +0x04
+-    long m_value2;                          // +0x08
+-};
+-
+-struct SElement16 {
+-    long m_key;                             // +0x00 sort key
+-    SValue12 m_value;                       // +0x04
+-    SElement16(const SElement16& o) : m_key(o.m_key), m_value(o.m_value) { }
+-};
+-
+-struct SKeyLess {                           // empty comparator, passed by value (4-byte slot)
+-    bool operator()(const SElement16& a, const SElement16& b) const { return a.m_key < b.m_key; }
+-};
+-
+-SElement16* __fastcall __copy_backward_0086a4a0(SElement16* first, SElement16* last, SElement16* result,
+-                                       const random_access_iterator_tag& tag, int* distance);   // 0x0086A4A0
+-void __fastcall __unguarded_linear_insert_0086a6e0(SElement16* last, SElement16 value, SKeyLess comp);   // 0x0086A6E0
+-
+-void __fastcall __linear_insert(SElement16* first, SElement16* last, SElement16 value, SKeyLess comp)
+-{
+-    if (comp(value, *first)) {
+-        __copy_backward_0086a4a0(first, last, last + 1, random_access_iterator_tag(), (int*)0);
+-        *first = value;
+-    } else {
+-        __unguarded_linear_insert_0086a6e0(last, value, comp);
+-    }
+-}
+\ No newline at end of file
++// B_SH_SORT_SKELMORPH (2026-12-22): the row-local models the notes above mention are replaced by the shared headers. Bytes unchanged.
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CArray.h"
++#include "engine/CRandomAppearanceMorph.h"
++#include "engine/CVectorMap.h"
++typedef std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> TElem;
++typedef CKeyPairCompareLess<long, CRandomAppearanceMorph::CSkeletalMorph> TLess;
++template void __fastcall std::__linear_insert(TElem*, TElem*, TElem, TLess);
+diff --git a/rebuild/src/compiled/00/86/CVectorMap_T_16_0086de90_Sort_0086de90.cpp b/rebuild/src/compiled/00/86/CVectorMap_T_16_0086de90_Sort_0086de90.cpp
+index 640b5906af..4f60b05813 100644
+--- a/rebuild/src/compiled/00/86/CVectorMap_T_16_0086de90_Sort_0086de90.cpp
++++ b/rebuild/src/compiled/00/86/CVectorMap_T_16_0086de90_Sort_0086de90.cpp
+@@ -1,34 +1,15 @@
+-// CVectorMap<T_16_0086de90>::Sort() -- sort the vector map's elements with its Compare and clear the Dirty flag
+-// Leaf: ?Sort@CVectorMap_T_16_0086de90@
+-// Renamed (fistp2, 2026-10-24) from CGuiVarTransferBool::TransferToGui @ 00/86/CGuiVarTransferBool_TransferToGui_0086de90.cpp: body = `sort(begin (+0), end (+4), Compare (+0xC)) ; Dirty (+0xD) = false` on the retail sorted-vector-map layout (GOTCHAS: CVectorMap = 12-byte vector + empty Compare at +0xC + bool Dirty at +0xD); the callee is labelled `_global::Sort_SElement16_0086dd80` (element size 16); the CGuiVarTransferBool::TransferToGui label is propagated nonsense; element type not recoverable, method name descriptive
+-// CVectorMap_T_16_0086de90::Sort  @ 0086de90
+-// Retail disasm:
+-//   push esi; mov esi,ecx
+-//   mov edx,[esi+4]; mov ecx,[esi]
+-//   xor eax,eax; mov al,[esi+0xc]; push eax
+-//   call 0x86dd80
+-//   mov byte [esi+0xd],0
+-//   pop esi; ret
+-//
+-// The callee at 0x86dd80 receives this=[esi] in ecx, [esi+4] in edx and the
+-// zero-extended byte [esi+0xc] as a stack argument -> it is a __fastcall
+-// helper taking (target, value, bool).
+-
+-extern void __fastcall CGuiVarTransferBool_setter(int target, int value, unsigned char flag);
+-
+-struct CVectorMap_T_16_0086de90
+-{
+-    int           m_target;   // +0x00 -> ecx
+-    int           m_value;    // +0x04 -> edx
+-    int           m_pad08;    // +0x08
+-    unsigned char m_flag;     // +0x0c -> pushed byte
+-    unsigned char m_dirty;    // +0x0d -> cleared
+-
+-    void Sort();
+-};
+-
+-void CVectorMap_T_16_0086de90::Sort()
+-{
+-    CGuiVarTransferBool_setter(this->m_target, this->m_value, this->m_flag);
+-    this->m_dirty = 0;
+-}
+\ No newline at end of file
++// CVectorMap<long, CRandomAppearanceMorph::CSkeletalMorph>::Sort() -- sort the entries with the stored Compare, then clear Dirty (+0x0D)
++// Leaf: ?Sort@?$CVectorMap@JVCSkeletalMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0086DE90, thiscall. Callee: std::sort 0x0086DD80 over the same element.
++// Name: FableWin.pdb ?Sort@?$CVectorMap@JVCSkeletalMorph@CRandomAppearanceMorph@@..@@QAEXXZ. Twin of the landed 0x009B89B0.
++// B_SH_SORT_SKELMORPH (2026-12-22): was landed on a made-up class. Bytes unchanged.
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CArray.h"
++#include "engine/CRandomAppearanceMorph.h"
++template void CVectorMap<long, CRandomAppearanceMorph::CSkeletalMorph>::Sort();
+diff --git a/rebuild/src/compiled/00/86/global_InsertionSort0086c830_0086c830.cpp b/rebuild/src/compiled/00/86/global_InsertionSort0086c830_0086c830.cpp
+index 1fea898b87..f67caaeae9 100644
+--- a/rebuild/src/compiled/00/86/global_InsertionSort0086c830_0086c830.cpp
++++ b/rebuild/src/compiled/00/86/global_InsertionSort0086c830_0086c830.cpp
+@@ -1,9 +1,8 @@
+-// _global::InsertionSort_0086c830(SPair* first, SPair* last, SCompare comp) -- insertion-sort [first, last) of 16-byte {key, 3-word POD} elements by linear insertion of each element
+-// Leaf: InsertionSort_0086c830
++// std::__insertion_sort(pair<long, CRandomAppearanceMorph::CSkeletalMorph>* first, pair<long, CRandomAppearanceMorph::CSkeletalMorph>* last, CKeyPairCompareLess<long, CRandomAppearanceMorph::CSkeletalMorph> comp) -- STLport: insertion-sort [first, last) by linear insertion of each element
++// Leaf: ??$__insertion_sort@PAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@std@@YIXPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@0V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0086C830, length 83 bytes (`ret 4`).
+-// Identity: the catalog `_Move<...>` label is propagated; the landed callers (SGI `sort` / `__final_insertion_sort`) name this
+-//   body `__insertion_sort`. Callee: `__linear_insert(first, last, value, comp)` @ 0x0086C620 (`__fastcall`; its manifest
+-//   label is propagated too). The element type stays descriptive (key word first, as the CKeyPairCompareLess callers sort).
++// Identity: the landed callers name this body `__insertion_sort`; the element is the entry of CRandomAppearanceMorph::SkeletalMorphs,
++//   whose map sorts through 0x0086DD80. Callee: `__linear_insert(first, last, value, comp)` @ 0x0086C620 (`__fastcall`).
+ // Callers: the landed __final_insertion_sort 0x0086CFF0 and the landed sort 0x0086DD80 (two calls each).
+ // Shape: SGI/STLport `__insertion_sort(first, last, comp)`, `__fastcall` (first in ecx, last in edx, the 4-byte functor on
+ //   the stack, `ret 4`): an empty range returns at once; for every i in [first + 1, last) the out-of-line
+@@ -12,26 +11,16 @@
+ //   STLport's pair has a USER copy constructor (`first(p.first), second(p.second)`): the key word is stored first, then
+ //   the POD second is block-copied through `add eax,4 ; mov edx,edi` with an induction register at &i->second. With the
+ //   implicit pair copy constructor the whole 16 bytes go as one block (tried).
+-struct SRecord12 {                              // 3-word POD (implicit copy: block copy through pointer registers)
+-    long m_a, m_b, m_c;
+-};
+-
+-struct SPair {                                  // 16-byte {key, POD record} element
+-    long        first;                          // +0x00
+-    SRecord12   second;                         // +0x04
+-    SPair(const SPair& p) : first(p.first), second(p.second) { }   // STLport pair's user copy constructor
+-};
+-
+-struct SCompare {                               // 4-byte comparison functor passed by value (plain dword push)
+-    void* m_context;
+-};
+-
+-void __fastcall LinearInsert_0086c620(SPair* first, SPair* last, SPair value, SCompare comp);   // 0x0086C620
+-
+-void __fastcall InsertionSort_0086c830(SPair* first, SPair* last, SCompare comp)
+-{
+-    if (first == last)
+-        return;
+-    for (SPair* i = first + 1; i != last; ++i)
+-        LinearInsert_0086c620(first, i, *i, comp);
+-}
+\ No newline at end of file
++// B_SH_SORT_SKELMORPH (2026-12-22): the row-local models the notes above mention are replaced by the shared headers. Bytes unchanged.
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CArray.h"
++#include "engine/CRandomAppearanceMorph.h"
++#include "engine/CVectorMap.h"
++typedef std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> TElem;
++typedef CKeyPairCompareLess<long, CRandomAppearanceMorph::CSkeletalMorph> TLess;
++template void __fastcall std::__insertion_sort(TElem*, TElem*, TLess);
+diff --git a/rebuild/src/compiled/00/86/global_SortSElement160086dd80_0086dd80.cpp b/rebuild/src/compiled/00/86/global_SortSElement160086dd80_0086dd80.cpp
+index e3d475f471..a0be647aeb 100644
+--- a/rebuild/src/compiled/00/86/global_SortSElement160086dd80_0086dd80.cpp
++++ b/rebuild/src/compiled/00/86/global_SortSElement160086dd80_0086dd80.cpp
+@@ -1,48 +1,19 @@
+-// SGI sort<SElement16*, Compare>(16-byte elements) -- introsort loop @ 0x0086DB30 to depth 2*lg(n), then the final insertion sort (inlined: threshold 16)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0086DD80, oracle length 115 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; push edi ; mov ebx,edx ; mov edi,ecx ; cmp edi,ebx ; je E ; (n = (last - first) / 16) ; xor ecx,ecx ; cmp eax,1 ; je K ; L: sar eax,1 ; inc ecx ; cmp eax,1 ; jne L ; K: push ebp ; mov ebp,[comp] ; push ebp ; lea eax,[ecx+ecx] ; push eax ; push 0 ; mov edx,ebx ; mov ecx,edi ; call __introsort_loop ; cmp esi,10h ; mov ecx,edi ; push ebp ; jle S ; lea esi,[edi+0x100] ; mov edx,esi ; call __insertion_sort ; push ebp ; push 0 ; mov edx,ebx ; mov ecx,esi ; call __unguarded_insertion_sort_aux ; ... ret 4 ; S: mov edx,ebx ; call __insertion_sort ; ... ret 4
+-// SGI-STL `sort(first, last, comp)`: for a non-empty range run `__introsort_loop(first, last,
+-// (T*)0, __lg(last - first) * 2, comp)` (`__lg` is the shift-count loop) and then
+-// `__final_insertion_sort`: inlined here -- ranges longer than __stl_threshold (16) get `__insertion_sort(first, first + 16, comp)` followed by `__unguarded_insertion_sort_aux(first + 16, last, (T*)0, comp)`, shorter ones a single `__insertion_sort`.
+-// The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
+-// in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
+-// propagated; the body is SGI's `sort`. One of 12 bodies of this shape.
+-#include "fable_compiler.h"
+-struct SElement16 {
+-    unsigned char _body[0x10];
+-};
+-
+-struct SCompare {                        // 4-byte comparison functor passed by value
+-    void* m_context;
+-};
+-
+-template<class Size> inline Size Lg(Size n)
+-{
+-    Size k;
+-    for (k = 0; n != 1; n >>= 1)
+-        ++k;
+-    return k;
+-}
+-
+-void __fastcall IntrosortLoop_0086db30(SElement16* first, SElement16* last, SElement16* valueType, long depthLimit, SCompare comp);   // 0x0086DB30
+-void __fastcall InsertionSort_0086c830(SElement16* first, SElement16* last, SCompare comp);   // 0x0086C830
+-void __fastcall UnguardedInsertionSortAux_0086af60(SElement16* first, SElement16* last, SElement16* valueType, SCompare comp);   // 0x0086AF60
+-FABLE_FORCEINLINE void FinalInsertionSort(SElement16* first, SElement16* last, SCompare comp)
+-{
+-    if (last - first > 16) {
+-        InsertionSort_0086c830(first, first + 16, comp);
+-        UnguardedInsertionSortAux_0086af60(first + 16, last, (SElement16*)0, comp);
+-    }
+-    else
+-        InsertionSort_0086c830(first, last, comp);
+-}
+-void __fastcall Sort_SElement16_0086dd80(SElement16* first, SElement16* last, SCompare comp)
+-{
+-    if (first != last) {
+-        IntrosortLoop_0086db30(first, last, (SElement16*)0, Lg(last - first) * 2, comp);
+-        FinalInsertionSort(first, last, comp);
+-    }
+-}
+\ No newline at end of file
++// std::sort(pair<long, CRandomAppearanceMorph::CSkeletalMorph>* first, pair<long, CRandomAppearanceMorph::CSkeletalMorph>* last, CKeyPairCompareLess<long, CRandomAppearanceMorph::CSkeletalMorph> comp) -- STLport sort: introsort loop 0x0086DB30 to depth 2*lg(n), then the final insertion sort (inlined, threshold 16)
++// Leaf: ??$sort@PAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@std@@YIXPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@0V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0086DD80, 115 bytes, `ret 4`: first in ecx, last in edx, the empty comparator on the stack (/Gr TU).
++// Callees: __introsort_loop 0x0086DB30, __insertion_sort 0x0086C830 and, for more than 16 elements, the unguarded pass behind it.
++// Name: landed 0x0086BB60 (CRandomAppearanceMorph::AddSkeletalMorph) binds it; the element is the entry of CRandomAppearanceMorph::SkeletalMorphs.
++// B_SH_SORT_SKELMORPH (2026-12-22): was a row-local 16-byte element model. Bytes unchanged.
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CArray.h"
++#include "engine/CRandomAppearanceMorph.h"
++#include "engine/CVectorMap.h"
++typedef std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> TElem;
++typedef CKeyPairCompareLess<long, CRandomAppearanceMorph::CSkeletalMorph> TLess;
++template void __fastcall std::sort(TElem*, TElem*, TLess);

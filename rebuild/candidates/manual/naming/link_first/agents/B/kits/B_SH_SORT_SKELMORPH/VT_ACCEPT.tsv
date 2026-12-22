@@ -1,0 +1,2 @@
+address	verdict
+006250b0	RETAIL_LONGER / RTTI_SLOTS on ??_7CUIStateDef@NUISystem@@6B@ (25 slots emitted, every slot OK): the dword after the 25th retail slot (0x01258780 = 0x00720050) is not a slot but the start of the UTF-16 string "Prerequisites" (50 00 72 00 65 00 72 00 65 00 71 00), which code references by its own address; same case as 00447a40 (g44) and NE3_FIX_1
