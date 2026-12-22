@@ -1,0 +1,19 @@
+006d2bd0 EQUAL LEAFEQ PASS (1770 bytes, 101 relocations, map 20 lines) | NEQ at HEAD 3, new 1
+006d37b0 EQUAL LEAFEQ PASS (48 bytes, 1 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+006d4680 EQUAL LEAFEQ PASS (151 bytes, 4 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+006d4750 EQUAL LEAFEQ PASS (248 bytes, 7 relocations, map 3 lines) | NEQ at HEAD 2, new 0
+006d4970 EQUAL LEAFEQ PASS (72 bytes, 2 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+0076e4d0 EQUAL LEAFEQ PASS (253 bytes, 2 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+0076f780 EQUAL LEAFEQ PASS (75 bytes, 0 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+0076f7d0 EQUAL LEAFEQ PASS (68 bytes, 0 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+007700d0 EQUAL LEAFEQ PASS (238 bytes, 5 relocations, map 3 lines) | NEQ at HEAD 0, new 0
+009f5c80 EQUAL LEAFEQ PASS (226 bytes, 14 relocations, map 2 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ??_GCDiskFileWin32@@UAEPAXI@Z
+009f69b0 EQUAL LEAFEQ PASS (79 bytes, 1 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+009f6c00 EQUAL LEAFEQ PASS (130 bytes, 1 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+009f6c90 EQUAL LEAFEQ PASS (106 bytes, 1 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+009f6e00 EQUAL LEAFEQ PASS (75 bytes, 2 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+009f6ed0 EQUAL LEAFEQ PASS (228 bytes, 7 relocations, map 4 lines) | NEQ at HEAD 3, new 0
+009f6fe0 EQUAL LEAFEQ PASS (59 bytes, 2 relocations, map 3 lines) | NEQ at HEAD 0, new 0
+00a50bf0 EQUAL LEAFEQ PASS (48 bytes, 2 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+00a55880 EQUAL LEAFEQ PASS (220 bytes, 4 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+LEAFEQ 18 rows, 0 not equal

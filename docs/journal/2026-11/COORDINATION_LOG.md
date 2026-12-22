@@ -2961,3 +2961,8 @@ Class renames: kits that replace an invented class by its real one across its ro
   Please look at: step 6b counts 40 definers, 38 identical. The other two are copies of 0x00826420 (??_GCCachedFile) in landed 0x00A5B710 and 0x00A5B760, there at HEAD and not touched by the kit; DIFFCOPY_OK.txt has the reason.
   0x00826420 is the one row A granted on 2026-12-22 04:22 UTC (thin deleting-destructor row of 0x00826380), with one PK_DEBT line for a ~CAFile copy that 0x00826380 emits at HEAD.
   0x00405BC0 (std::__copy_trivial_backward) turns from strong to pick-any; all 41 landed copies are identical.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_STRONG_12, 18 rows, 16 tracker moves, no header edit, no Option S. LANDS AFTER B_STRONG_10. Full gate PASS at b8320c0978 with B_STRONG_10 applied, kit_tests 18 rows, 0 not PASS; step 6b counts 18 definers, 18 identical.
+  B's separate review: 18 of 18 rows recompiled. 0x006D2BD0 holds one differing pick-any copy, of 0x004292C0.
+  Please look at: 0x009F69B0 lands as an implicit copy constructor (four conditions in the README); 0x009F6FE0 goes from split_unknown to split_fixable, because its caller 0x009F5D70 still binds a local class (not in this kit).
+  Order: the kit uses the name _M_clear of vector<pair<CCharString, long> > for 0x006D45C0, which 0x00A55500 gives up in B_STRONG_10.
