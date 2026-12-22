@@ -2639,3 +2639,4 @@ date	account	item	kind	status	note
 2026-12-22	B	005e3110,007435e0	naming	claimed	sheet ANIMCOMP_005E29D0 with 005e3620 (A freed it); sheet MODECTORS follow-up, thin row allowed by A
 2026-12-22	B	00569c30	naming	claimed	B_LHSTRING_1, include row of 00560d00
 2026-12-22	B	00cd3625,00820f80	naming	claimed	B_SH_PLACEMENT_2, two callers
+2026-12-22	B	006eff60	naming	claimed	B_CAMERATAG_1, home of CProng's copy constructor
