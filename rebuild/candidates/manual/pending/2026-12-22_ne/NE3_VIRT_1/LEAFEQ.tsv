@@ -1,0 +1,2 @@
+address	head_leaf	new_leaf	map_old	map_new
+00dcf920	?OnPredicateFail@CArtefact@CQ_OrchardFarmRaidScript@NScript@@QAEXXZ	?OnPredicateFail@CArtefact@CQ_OrchardFarmRaidScript@NScript@@EAEXXZ	?erase@CScriptThingVector@@QAEPAVCScriptThing@@PAV2@@Z	?erase@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@PAV3@@Z
