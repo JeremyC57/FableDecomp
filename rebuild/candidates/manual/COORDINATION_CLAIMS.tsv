@@ -2834,3 +2834,4 @@ date	account	item	kind	status	note
 2026-12-22	B	00c77410	naming	claimed	x
 2026-12-22	B	00c54170	naming	claimed	B_REVERB_3A: caller of 00c6a3d0
 2026-12-22	B	rebuild/include/engine/CSalSwReverb.h	naming	claimed	B_REVERB_3A: released by A; member CFloatReverbEngine at +0x2f8
+2026-12-22	B	00c54090,00c54110,00c54780,00c547a0,00c54100,00c540e0,00c54190,00c546e0,00c540f0	naming	claimed	B_REVERB_3A: class CSalSwReverb, released by A
