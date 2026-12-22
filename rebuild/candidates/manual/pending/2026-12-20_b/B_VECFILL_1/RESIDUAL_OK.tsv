@@ -1,0 +1,3 @@
+symbol	reason
+??0CByteArray@@QAE@KABEABUCRetailAllocator@@@Z	respell_batch: the text census greps `CByteArray::CByteArray`, which also matches 0 other landed rows and 3 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x009D2A40
+??0CByteArray@@QAE@KABEABUSAllocator@@@Z	respell_batch: the text census greps `CByteArray::CByteArray`, which also matches 0 other landed rows and 3 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x009D2A40

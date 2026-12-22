@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	??0CByteArray@@QAE@KABEABUCRetailAllocator@@@Z	009d2a40	009ccb20	respell_batch B_VECFILL_1: every binder of this spelling is respelt (009ccb20)
+delete	??0CByteArray@@QAE@KABEABUSAllocator@@@Z	009d2a40	00a5b590	respell_batch B_VECFILL_1: every binder of this spelling is respelt (00a5b590,00ac85d0)
+delete	?Dtor@CCachedFile@@QAEXXZ	00826380	00826420	respell_batch B_VECFILL_1: every binder of this spelling is respelt (00826420)
+add	??_GCCachedFile@@UAEPAXI@Z	00826420	00826420	respell_batch B_VECFILL_1: the PDB spelling, bound by 00826420

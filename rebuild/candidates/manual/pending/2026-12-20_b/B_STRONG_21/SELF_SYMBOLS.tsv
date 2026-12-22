@@ -1,0 +1,5 @@
+0057adb8	?ResetTrainingStatus@CTCHeroStats@@QAEXXZ	RELOCATION_MATCH	?ResetTrainingStatus@CTCHeroStats@@QAEXXZ
+007bd2a7	?GetWeaponTrailGraphic@CTCShotDefinitionMultiArrow@NThingShot@@UBEJXZ	RELOCATION_MATCH	?GetWeaponTrailGraphic@CTCShotDefinitionMultiArrow@NThingShot@@UBEJXZ
+007e1eb0	?OnActionUse@CTCCarriedActionUseRead@@UAEXAAVCThing@@@Z	RELOCATION_MATCH	?OnActionUse@CTCCarriedActionUseRead@@UAEXAAVCThing@@@Z
+00a6aaa0	?Initialise@CTextureManager@@QAEXABV?$CArray@VCTextureManagerPoolInfo@@@@@Z	RELOCATION_MATCH	?Initialise@CTextureManager@@QAEXABV?$CArray@VCTextureManagerPoolInfo@@@@@Z
+00a6b620	??0?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAE@I@Z	RELOCATION_MATCH	??0?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAE@I@Z
