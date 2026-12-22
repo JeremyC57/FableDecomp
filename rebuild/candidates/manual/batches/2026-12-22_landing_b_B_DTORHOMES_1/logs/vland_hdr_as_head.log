@@ -1,0 +1,42 @@
+addr       parity           behav  name
+00450dab   RELOCATION_MATCH PASS   ~_List_base
+0045322c   WARN RELOC_NAME: ??$__destroy_aux@PAVCDialogueLayerDef@NSpeechGainManager@@@std@@YIXPAVCDialogueLayerDef@NSpeechGainManager@@0ABU__false_type@0@@Z -> 00450a14 labelled '_global::DestroyRange_Elem0x40_00450a14'
+0045322c   RELOCATION_MATCH PASS   ~vector
+00460c33   RELOCATION_MATCH PASS   _M_clear
+0065f1c8   RELOCATION_MATCH PASS   ~_List_base
+00660628   RELOCATION_MATCH PASS   ~_List_base
+00cb01b0   RELOCATION_MATCH PASS   ~CAMEvent
+
+WINS: 6
+  00450dab RELOCATION_MATCH std::??1?$_List_base@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAE@XZ
+  0045322c RELOCATION_MATCH std::??1?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@QAE@XZ
+  00460c33 RELOCATION_MATCH std::?_M_clear@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@IAEXXZ
+  0065f1c8 RELOCATION_MATCH std::??1?$_List_base@V?$CIntelligentPointer@VCThingBuilding@@@@V?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@QAE@XZ
+  00660628 RELOCATION_MATCH std::??1?$_List_base@V?$CCountedPointer@VCVillageTaskPatrol@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@QAE@XZ
+  00cb01b0 RELOCATION_MATCH CAMEvent::??1CAMEvent@@QAE@XZ
+addr       parity           behav  name
+00451763   RELOCATION_MATCH PASS   ~_Rb_tree
+00453483   RELOCATION_MATCH PASS   ~vector
+00461f3b   RELOCATION_MATCH PASS   ~vector
+0065f22c   RELOCATION_MATCH PASS   ~_List_base
+0066063f   RELOCATION_MATCH PASS   ~_List_base
+
+WINS: 5
+  00451763 RELOCATION_MATCH std::??1?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@QAE@XZ
+  00453483 RELOCATION_MATCH std::??1?$vector@VCOpinionDeedReactionDef@@V?$allocator@VCOpinionDeedReactionDef@@@std@@@std@@QAE@XZ
+  00461f3b RELOCATION_MATCH std::??1?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAE@XZ
+  0065f22c RELOCATION_MATCH std::??1?$_List_base@V?$CIntelligentPointer@VCThingTrackNode@@@@V?$allocator@V?$CIntelligentPointer@VCThingTrackNode@@@@@std@@@std@@QAE@XZ
+  0066063f RELOCATION_MATCH std::??1?$_List_base@V?$CCountedPointer@VCVillageTaskPickCrops@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@QAE@XZ
+addr       parity           behav  name
+004517a4   RELOCATION_MATCH PASS   ~_Rb_tree
+004543af   RELOCATION_MATCH PASS   ~_Rb_tree
+00472038   RELOCATION_MATCH PASS   ~_Vector_base
+006605fa   RELOCATION_MATCH PASS   ~_List_base
+00660656   RELOCATION_MATCH PASS   ~_List_base
+
+WINS: 5
+  004517a4 RELOCATION_MATCH std::??1?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@@std@@QAE@XZ
+  004543af RELOCATION_MATCH std::??1?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAE@XZ
+  00472038 RELOCATION_MATCH std::??1?$_Vector_base@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+  006605fa RELOCATION_MATCH std::??1?$_List_base@V?$CCountedPointer@VCVillageTaskTorch@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@std@@QAE@XZ
+  00660656 RELOCATION_MATCH std::??1?$_List_base@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@QAE@XZ

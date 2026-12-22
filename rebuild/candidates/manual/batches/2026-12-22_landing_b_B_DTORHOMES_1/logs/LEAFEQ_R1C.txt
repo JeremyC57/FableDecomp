@@ -1,0 +1,7 @@
+leaf equality 0045d175: LEAFEQ_R1C ALIGN_ACCEPT head align 16, new align 1: retail 0x0045D175 mod 1 = 0, mod 16 = 5; step-4 grade RELOCATION_MATCH = HEAD RELOCATION_MATCH (R1c, measured)
+leaf equality 00460c33: LEAFEQ_R1C ALIGN_ACCEPT head align 16, new align 1: retail 0x00460C33 mod 1 = 0, mod 16 = 3; step-4 grade RELOCATION_MATCH = HEAD RELOCATION_MATCH (R1c, measured)
+leaf equality 00472038: LEAFEQ_R1C ALIGN_ACCEPT head align 16, new align 1: retail 0x00472038 mod 1 = 0, mod 16 = 8; step-4 grade RELOCATION_MATCH = HEAD RELOCATION_MATCH (R1c, measured)
+leaf equality 004e726b: LEAFEQ_R1C ALIGN_ACCEPT head align 16, new align 1: retail 0x004E726B mod 1 = 0, mod 16 = 11; step-4 grade RELOCATION_MATCH = HEAD RELOCATION_MATCH (R1c, measured)
+leaf equality 004e787c: LEAFEQ_R1C ALIGN_ACCEPT head align 16, new align 1: retail 0x004E787C mod 1 = 0, mod 16 = 12; step-4 grade RELOCATION_MATCH = HEAD RELOCATION_MATCH (R1c, measured)
+leaf equality 004e78e4: LEAFEQ_R1C ALIGN_ACCEPT head align 16, new align 1: retail 0x004E78E4 mod 1 = 0, mod 16 = 4; step-4 grade RELOCATION_MATCH = HEAD RELOCATION_MATCH (R1c, measured)
+leaf equality 004e794c: LEAFEQ_R1C ALIGN_ACCEPT head align 16, new align 1: retail 0x004E794C mod 1 = 0, mod 16 = 12; step-4 grade RELOCATION_MATCH = HEAD RELOCATION_MATCH (R1c, measured)

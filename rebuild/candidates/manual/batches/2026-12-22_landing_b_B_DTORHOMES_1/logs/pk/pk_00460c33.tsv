@@ -1,0 +1,7 @@
+# leaf ?_M_clear@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@VCSoundBankEntry@@@std@@QAEXPAVCSoundBankEntry@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCSoundBankEntry@@@std@@YAXPAVCSoundBankEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCSoundBankEntry@@@std@@YAXPAVCSoundBankEntry@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCSoundBankEntry@@V1@@std@@YAXPAVCSoundBankEntry@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCSoundBankEntry@@@std@@YAXPAVCSoundBankEntry@@0@Z

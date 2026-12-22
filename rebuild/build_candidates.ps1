@@ -3156,14 +3156,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00451763'
-        Module = '_global'
+        Module = 'std'
         Source = '00/45/CActiveFile_OnReadFinished_00451763.cpp'
         TestSource = '00/45/CActiveFile_OnReadFinished_00451763_test.cpp'
         PassPattern = 'CActiveFile_00451763_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004517a4'
-        Module = 'CHeroAbilityStatWeight'
+        Module = 'std'
         Source = '00/45/CHeroAbilityStatWeight_CHeroAbilityStatWeight_004517a4.cpp'
         TestSource = '00/45/CHeroAbilityStatWeight_CHeroAbilityStatWeight_004517a4_test.cpp'
         PassPattern = 'CActiveFile_004517a4_TEST PASS'
@@ -3880,7 +3880,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004543af'
-        Module = '_global'
+        Module = 'std'
         Source = '00/45/CActiveFile_OnReadFinished_004543af.cpp'
         TestSource = '00/45/CActiveFile_OnReadFinished_004543af_test.cpp'
         PassPattern = 'CActiveFile_004543af_TEST PASS'
@@ -4013,7 +4013,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0045322c'
-        Module = '_global'
+        Module = 'std'
         Source = '00/45/CActiveFile_OnReadFinished_0045322c.cpp'
         TestSource = '00/45/CActiveFile_OnReadFinished_0045322c_test.cpp'
         PassPattern = 'CActiveFile_0045322c_TEST PASS'
@@ -4062,7 +4062,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00453483'
-        Module = '_global'
+        Module = 'std'
         Source = '00/45/CActiveFile_OnReadFinished_00453483.cpp'
         TestSource = '00/45/CActiveFile_OnReadFinished_00453483_test.cpp'
         PassPattern = 'CActiveFile_00453483_TEST PASS'
@@ -5253,7 +5253,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00450dab'
-        Module = '_global'
+        Module = 'std'
         Source = '00/45/CActiveFile_OnReadFinished_00450dab.cpp'
         TestSource = '00/45/CActiveFile_OnReadFinished_00450dab_test.cpp'
         PassPattern = 'CActiveFile_00450dab_TEST PASS'
@@ -7200,7 +7200,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00472038'
-        Module = '_global'
+        Module = 'std'
         Source = '00/47/global_OnReadFinished_00472038.cpp'
         TestSource = '00/47/global_OnReadFinished_00472038_test.cpp'
         PassPattern = 'OK_472038'
@@ -7487,7 +7487,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00460c33'
-        Module = '_global'
+        Module = 'std'
         Source = '00/46/global_OnReadFinished_00460c33.cpp'
         TestSource = '00/46/global_OnReadFinished_00460c33_test.cpp'
         PassPattern = 'PASS_460c33'
@@ -17491,7 +17491,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00473023'
-        Module = 'CEnvironmentThemeDefVector'
+        Module = 'std'
         Source = '00/47/CEnvironmentThemeDefVector_clear_00473023.cpp'
         TestSource = '00/47/CEnvironmentThemeDefVector_clear_00473023_test.cpp'
         PassPattern = 'AUTO_TINY_00473023_TEST PASS'
@@ -17589,7 +17589,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e34ec'
-        Module = 'CVectorMap<long,CIntelligentPointer<CThing>,CKeyPairCompareLess<long,CIntelligentPointer<CThing>>>'
+        Module = 'std'
         Source = '00/4e/CVectorMaplongCIntelligentPointerCThingCKeyPairCompareLesslongCIntelligentPointe_CVectorMap_004e34ec.cpp'
         TestSource = '00/4e/CVectorMaplongCIntelligentPointerCThingCKeyPairCompareLesslongCIntelligentPointe_CVectorMap_004e34ec_test.cpp'
         PassPattern = 'AUTO_TINY_004e34ec_TEST PASS'
@@ -33295,7 +33295,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0045d175'
-        Module = '_global'
+        Module = 'std'
         Source = '00/45/CActiveFile_OnReadFinished_0045d175.cpp'
         TestSource = '00/45/CActiveFile_OnReadFinished_0045d175_test.cpp'
         PassPattern = '0045d175_TEST PASS'
@@ -33330,7 +33330,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e726b'
-        Module = '_global'
+        Module = 'std'
         Source = '00/4e/CActiveFile_OnReadFinished_004e726b.cpp'
         TestSource = '00/4e/CActiveFile_OnReadFinished_004e726b_test.cpp'
         PassPattern = '004e726b_TEST PASS'
@@ -33778,7 +33778,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cb01b0'
-        Module = 'CActiveFile'
+        Module = 'CAMEvent'
         Source = '00/cb/CActiveFile_OnReadFinished_00cb01b0.cpp'
         TestSource = '00/cb/CActiveFile_OnReadFinished_00cb01b0_test.cpp'
         PassPattern = '00cb01b0_TEST PASS'
@@ -43103,7 +43103,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0065f1c8'
-        Module = '_global'
+        Module = 'std'
         Source = '00/65/CActiveFile_OnReadFinished_0065f1c8.cpp'
         TestSource = '00/65/CActiveFile_OnReadFinished_0065f1c8_test.cpp'
         PassPattern = 'OK_0065f1c8'
@@ -43117,7 +43117,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0065f22c'
-        Module = '_global'
+        Module = 'std'
         Source = '00/65/CActiveFile_OnReadFinished_0065f22c.cpp'
         TestSource = '00/65/CActiveFile_OnReadFinished_0065f22c_test.cpp'
         PassPattern = 'OK_0065f22c'
@@ -43131,7 +43131,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006605fa'
-        Module = '_global'
+        Module = 'std'
         Source = '00/66/CActiveFile_OnReadFinished_006605fa.cpp'
         TestSource = '00/66/CActiveFile_OnReadFinished_006605fa_test.cpp'
         PassPattern = 'OK_006605fa'
@@ -43145,21 +43145,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00660628'
-        Module = '_global'
+        Module = 'std'
         Source = '00/66/CActiveFile_OnReadFinished_00660628.cpp'
         TestSource = '00/66/CActiveFile_OnReadFinished_00660628_test.cpp'
         PassPattern = 'OK_00660628'
     }
     [pscustomobject]@{
         Address = '0066063f'
-        Module = '_global'
+        Module = 'std'
         Source = '00/66/CActiveFile_OnReadFinished_0066063f.cpp'
         TestSource = '00/66/CActiveFile_OnReadFinished_0066063f_test.cpp'
         PassPattern = 'OK_0066063f'
     }
     [pscustomobject]@{
         Address = '00660656'
-        Module = '_global'
+        Module = 'std'
         Source = '00/66/CActiveFile_OnReadFinished_00660656.cpp'
         TestSource = '00/66/CActiveFile_OnReadFinished_00660656_test.cpp'
         PassPattern = 'OK_00660656'
@@ -91011,7 +91011,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00461f3b'
-        Module = '_global'
+        Module = 'std'
         Source = '00/46/CActiveFile_OnReadFinished_00461f3b.cpp'
         TestSource = '00/46/CActiveFile_OnReadFinished_00461f3b_test.cpp'
         PassPattern = 'PASS_00461f3b'

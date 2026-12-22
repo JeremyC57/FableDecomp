@@ -1,0 +1,7 @@
+# leaf ?_M_clear@?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@U?$pair@KVCSoundPair@@@std@@@std@@QAEXPAU?$pair@KVCSoundPair@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@U?$pair@KVCSoundPair@@@std@@@std@@YAXPAU?$pair@KVCSoundPair@@@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAU?$pair@KVCSoundPair@@@std@@@std@@YAXPAU?$pair@KVCSoundPair@@@0@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAU?$pair@KVCSoundPair@@@std@@U12@@std@@YAXPAU?$pair@KVCSoundPair@@@0@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAU?$pair@KVCSoundPair@@@std@@@std@@YAXPAU?$pair@KVCSoundPair@@@0@0@Z

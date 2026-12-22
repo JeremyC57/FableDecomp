@@ -1,0 +1,14 @@
+# leaf ??1CSkeletalMorphs@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@@std@@QAEXPAU?$pair@KVCEntry@CSkeletalMorphs@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@@std@@YAXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@U12@V?$allocator@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@@std@@YAXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@V?$allocator@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@U12@@std@@YAXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@@std@@YAXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@V?$allocator@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CVectorMap@KVCEntry@CSkeletalMorphs@@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	18	-	n	n	?EmitCSkeletalMorphsDestructor@?A0x385d9da2@@YAXPAVCSkeletalMorphs@@@Z

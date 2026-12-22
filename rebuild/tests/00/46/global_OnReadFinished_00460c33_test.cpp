@@ -1,36 +1,35 @@
-#include "rebuild_abi.h"
-#include <cstdio>
+// Behaviour test for 0x00460C33 std::vector<CSoundBankEntry>::_M_clear(): frees the block once when there is one, and nothing otherwise.
+#include <stdio.h>
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#include "fable_string.h"
+#include "engine/CSoundDef.h"
+#pragma optimize("s", on)
+// _M_clear is protected: reached through a derived class
+struct CTestVector : public std::vector<CSoundBankEntry> { void Clear() { this->_M_clear(); } };
 
-struct CActiveFile
-{
-    void* m_ptr;
-};
-
-
-void __fastcall CActiveFile_OnReadFinished(CActiveFile* thisptr);
-
-static int g_freed = 0;
-static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
+static int g_armed = 0;
+static int g_frees = 0;
+static void* g_freed = 0;
+// Stands for the C runtime's free (0x00BFEA14): records while armed around the call under test and releases nothing.
 extern "C" void __cdecl free(void* p)
 {
-    if (!g_free_hook) return;
-    if (p != 0) g_freed = 1;
+    if (g_armed) { ++g_frees; g_freed = p; }
 }
 
-int main()
+int main(void)
 {
-    g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
-    CActiveFile a;
-    a.m_ptr = (void*)0x12345678;
-    CActiveFile_OnReadFinished(&a);
-
-    CActiveFile b;
-    b.m_ptr = 0;
-    g_freed = 0;
-    CActiveFile_OnReadFinished(&b);
-    int nullcase_ok = (g_freed == 0);
-
-    if (nullcase_ok)
-        printf("PASS_460c33\n");
+    static int block[4];
+    void* storage[3] = { block, block, block };  // first, last, end of storage: an empty vector that owns a block
+    g_armed = 1;
+    ((CTestVector*)storage)->Clear();
+    bool ok = g_frees == 1 && g_freed == block;
+    storage[0] = storage[1] = storage[2] = 0;
+    ((CTestVector*)storage)->Clear();
+    g_armed = 0;
+    ok = ok && g_frees == 1;
+    if (!ok) { printf("FAIL_00460c33\n"); return 1; }
+    printf("PASS_460c33\n");
     return 0;
 }

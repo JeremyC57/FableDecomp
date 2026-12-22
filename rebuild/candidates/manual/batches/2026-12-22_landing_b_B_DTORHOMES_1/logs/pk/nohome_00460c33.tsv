@@ -1,0 +1,6 @@
+??$_Destroy@PAVCSoundBankEntry@@@std@@YAXPAVCSoundBankEntry@@0@Z
+??$_Destroy@VCSoundBankEntry@@@std@@YAXPAVCSoundBankEntry@@@Z
+??$__destroy@PAVCSoundBankEntry@@V1@@std@@YAXPAVCSoundBankEntry@@00@Z
+??$__destroy_aux@PAVCSoundBankEntry@@@std@@YAXPAVCSoundBankEntry@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+?deallocate@?$allocator@VCSoundBankEntry@@@std@@QAEXPAVCSoundBankEntry@@I@Z

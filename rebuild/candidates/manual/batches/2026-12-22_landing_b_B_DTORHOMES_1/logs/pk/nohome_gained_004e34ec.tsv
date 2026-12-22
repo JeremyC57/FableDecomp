@@ -1,0 +1,7 @@
+??$_Destroy@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@@std@@YAXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@0@Z
+??$__destroy@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@U12@@std@@YAXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@00@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@U12@V?$allocator@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@@2@@std@@QAE@XZ
+??1?$_Vector_base@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@V?$allocator@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@2@I@Z

@@ -1,0 +1,12 @@
+??$_Destroy@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@@std@@YAXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@0@Z
+??$_Destroy@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@@std@@YAXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@@Z
+??$__destroy@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@U12@@std@@YAXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@00@Z
+??$__destroy_aux@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@@std@@YAXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??1?$CArray@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@@@QAE@XZ
+??1?$CVectorMap@W4EHeroMorphType@@VCTextureMorphEntry@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@U12@V?$allocator@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@@2@@std@@QAE@XZ
+??1?$_Vector_base@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@V?$allocator@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@@std@@QAE@XZ
+??1?$vector@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@V?$allocator@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@@2@@std@@QAE@XZ
+?deallocate@?$allocator@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@@std@@QAEXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@2@I@Z
