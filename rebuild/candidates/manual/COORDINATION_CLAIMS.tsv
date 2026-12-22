@@ -2642,3 +2642,5 @@ date	account	item	kind	status	note
 2026-12-22	B	006eff60	naming	claimed	B_CAMERATAG_1, home of CProng's copy constructor
 2026-12-22	B	00562e70	naming	claimed	B_LHSTRING_1, include row of 00560d00 (its copy of 00569c30 differs)
 2026-12-22	B	00560bb0	naming	claimed	B_LHSTRING_1, test file only
+2026-12-22	B	0065dddb,0065de48,0065df0f,0065df94,0065e09e	naming	claimed	B_SH_RANGEHOMES_1, sheet LISTERASE
+2026-12-22	B	00c17940	naming	released	to A for NE3_NR6_C (A asked 2026-12-22 11:35); B changes it again later in sheet PKAUTO

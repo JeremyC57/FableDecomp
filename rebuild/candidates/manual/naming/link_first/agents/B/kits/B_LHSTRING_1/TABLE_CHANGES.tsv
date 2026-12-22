@@ -1,0 +1,14 @@
+action	symbol	target	witness	note
+rewitness	??1CBaseClassNonCopyable@@MAE@XZ	0099a300	00401630	respell_batch B_LHSTRING_1: the witness is respelt; 303 binders remain
+rewitness	??1LHStringVector@@QAE@XZ	00569940	00561dc0	respell_batch B_LHSTRING_1: the witness is respelt; 1 binders remain
+rewitness	??9@YA_NABULHString@@PBD@Z	00566ea0	00561dc0	respell_batch B_LHSTRING_1: the witness is respelt; 1 binders remain
+rewitness	?GetDecryptedDocument@CTCHeroOnlineScoreboard@@QAEHAAULHStringVector@@ABVCCharString@@@Z	00560bb0	00561dc0	respell_batch B_LHSTRING_1: the witness is respelt; 1 binders remain
+delete	?GetSaveDir@@YI?AVCWideString@@XZ	0041a5b0	00561980	respell_batch B_LHSTRING_1: every binder of this spelling is respelt (00561980,005621b0)
+rewitness	?Initialise@LHString@@QAEXPBD0ABUCStringAllocator@@@Z	005672d0	00561dc0	respell_batch B_LHSTRING_1: the witness is respelt; 1 binders remain
+rewitness	?ReplaceDoubleApostrophes@@YI?AULHString@@ABU1@@Z	0055ecb0	00561dc0	respell_batch B_LHSTRING_1: the witness is respelt; 1 binders remain
+rewitness	?ResetAndOpenHTTPAndPrepareRequest@CTCHeroOnlineScoreboard@@QAE?AW4ENetworkSuccess@1@ABULHString@@ABVCCharString@@_N@Z	0055f710	00561dc0	respell_batch B_LHSTRING_1: the witness is respelt; 1 binders remain
+delete	?UpdateTransaction@CTCHeroOnlineScoreboard@@QAE?AW4ENetworkSuccess@1@XZ	0055fb80	00561450	respell_batch B_LHSTRING_1: every binder of this spelling is respelt (00561450,005615c0,00561980,00561dc0,005621b0)
+delete	?_M_range_initialize@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXPBD0ABUforward_iterator_tag@2@@Z	005672d0	0055ecb0	respell_batch B_LHSTRING_1: every binder of this spelling is respelt (0055ecb0)
+delete	?insert@CClanList@@QAE?AUiterator@1@U21@ABUCClanInfo@@@Z	00567790	005615c0	respell_batch B_LHSTRING_1: every binder of this spelling is respelt (005615c0)
+add	?ReplaceDoubleApostrophes@?A0x63660053@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z	0055ecb0	005615c0	respell_batch B_LHSTRING_1: the PDB spelling, bound by 005615c0
+add	?insert@?$list@VCClanInfo@CTCHeroOnlineScoreboard@@V?$allocator@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@std@@QAE?AU?$_List_iterator@VCClanInfo@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@2@U32@ABVCClanInfo@CTCHeroOnlineScoreboard@@@Z	00567790	005615c0	respell_batch B_LHSTRING_1: the PDB spelling, bound by 005615c0
