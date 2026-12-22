@@ -1,0 +1,5 @@
+00c383b0 ??_7CChannel@LHA@@6B@ retail table 012b53a0 (stored by the row at +10)
+00c383b0.n.obj ??_7CChannel@LHA@@6B@ retail 012b53a0 slots 4 BAD notes 0
+  3 OK 00c383b0 ??_ECChannel@LHA@@UAEPAXI@Z ??_G bytes EQ (31)
+  RETAIL_LONGER next dword 00c38410 is a manifest function start
+GATE2 BAD

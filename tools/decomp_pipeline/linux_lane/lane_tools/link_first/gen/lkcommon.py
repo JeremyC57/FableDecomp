@@ -61,7 +61,7 @@ class PE:
         """self.imports = [(dll, [(slot va, name or None, hint or ordinal)])]; self.iat = {slot: (dll, name or '#ordinal')}"""
         self.imports, self.iat = [], {}
         d = self.dirs[1][0] + self.base
-        while True:
+        while self.dirs[1][0]:
             ilt, _ts, _fc, nm, iat = struct.unpack("<IIIII", self.read(d, 20))
             d += 20
             if not nm:

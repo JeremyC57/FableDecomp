@@ -21,6 +21,9 @@ probe's analysis into its own folder (`coffanon/`); give that path.
 | `gen_alias.py` | aliases from a name to the landed row at the address retail holds at every use; the rest listed with its reason |
 | `check_alias.py` | the aliases against the census (a second reading of retail by other code); `--break N` must fail |
 | `link_counts.py` | counts for the reports: differing copies, tables that can be written from landed rows, what a cut of wrong copies removes |
+| `gen_data.py` (`pdbdata.py`) | one object with the global data nobody defines, in retail's layout and with its first values; aliases for the names that mean a variable or table somebody has |
+| `check_data.py` | that object and its aliases against retail, from the files on disk: addresses, first values, addresses or numbers, second copies |
+| `test_data.py` | the real linker on the data object with some hundred rows, and deliberate mistakes in both |
 | `test_slots.py` | deliberate mistakes for the scripts of this step (changed byte, changed slot, second address, wrong alias) |
 | `rtti.py` | retail's virtual tables by class name, from the type information in the exe |
 | `vft_census.py` | counts, per table name, the object copies that equal retail's table (generates nothing) |
@@ -69,6 +72,21 @@ python3 $G/check_link.py $COMMON --objdir $LP/obj --objs $OUT/cut/objs.txt --ali
 python3 $G/test_slots.py $LP $OUT $FABLE_ROOT $CENSUS <work folder>
 python3 $G/test_cut.py ...                                                 # the real linker on a few objects, see its header
 ```
+
+Data, after check_link.py (its `open.tsv` says which names are missing). `$PDB` = `--pdb <Ego_r.pdb> --pdb <FableWin.pdb> --pdb-exe <FableWin.exe>`, the
+exe that belongs to the last PDB (it has a relocation table):
+
+```
+python3 $G/gen_data.py $COMMON --objdir $LP/obj --coff $LP/coff.tsv --uses $OUT/uses_all.tsv --alias $OUT/alias --vft $OUT/vft --cut $OUT/cut \
+  --open $OUT/link/open.tsv --libnames $OUT/check/names.tsv --dropped $OUT/dropped/dropped.txt $LOOSE $PDB --out $OUT/data
+DATA="--objdir $LP/obj --objs $OUT/data/objs.txt --alias $OUT/data/alias.rsp --libnames $OUT/check/names.tsv"
+python3 $G/check_data.py $COMMON $DATA $LOOSE $PDB --data $OUT/data/data.obj --out $OUT/check_data
+python3 $G/test_data.py --link $FABLE_VC71/bin/link.exe --work <work folder> <the arguments of check_data.py>
+python3 $G/check_link.py $COMMON $DATA $LOOSE --dropped $OUT/dropped/dropped.tsv --out $OUT/link_data                     # the new open names
+```
+
+`names.tsv` of gen_data.py has the reason for every name that stays open; `gaps.tsv` the words between the names that are zero in the build although
+retail holds an address (or a number that looks like one) there. A row that indexes past the end of its variable would read them.
 
 What link.exe 7.10 does, tested with small objects: names used only in a copy it throws away are still reported, so the copy must leave the
 object; it does not follow a chain of aliases (`a=b`, `b=c`), so `a` gets `c` itself; an alias on the command line and one inside an

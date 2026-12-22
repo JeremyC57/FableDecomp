@@ -93,3 +93,10 @@ From the played link of snapshot 60702875d4 (`gen/check_link.py`), against the n
 Of the rows that share a name at most one can have it right: that one keeps it, the others take their own. When the row listed here is the
 right one, the row to respell is in `other_rows_with_this_name`. File-private names (`?A0x`) of two retail files stay as they are.
 About 3,400 more rows share a name without blocking anything; they are readability work for later.
+
+## DATA_VALUES.tsv
+
+Landed rows whose object holds a constant or variable with another first value than retail has at that address (`gen/gen_data.py`, 2026-12-22,
+snapshot 60702875d4). The row check compares code bytes and the address of the use, not the value behind it, so these rows count as matching. Eight are
+float constants (`__real@<value in hex>`): the source spells a number that is slightly off; read the right one at the retail address. The others are
+variables that the row's file defines with a value or a type of its own.

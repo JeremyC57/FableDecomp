@@ -121,3 +121,41 @@ def tables(ts):
     at = 60
     h = struct.pack("<8sIIIIIIHHI", b".rdata", 0, 0, len(data), at, at + len(data), 0, 0xFFFF if big else len(rel), 0, 0x40300040 | (0x01000000 if big else 0))
     return struct.pack("<HHIIIHH", 0x14C, 1, 0, at + len(data) + len(r), len(funcs) + len(where), 0, 0) + h + bytes(data) + r + syms + bytes(strs)
+
+
+def image(parts, names):
+    """An object made of whole stretches of data. parts: [(section name, flags, bytes, or a length for a section without bytes,
+    [(offset, name or part number, addend)])]; names: [(name, part number, offset)], external. A relocation against a part number
+    means that section plus the addend."""
+    strs, syms, index, body = bytearray(b"\0\0\0\0"), [], {}, b""
+
+    def sym(nm, v, s, cl):
+        r = nm.encode("latin-1")
+        if len(r) > 8:
+            o = len(strs)
+            strs.extend(r + b"\0")
+            r = struct.pack("<II", 0, o)
+        syms.append(struct.pack("<8sIhHBB", r, v, s, 0, cl, 0))
+        return len(syms) - 1
+    for k, p in enumerate(parts):
+        index[k] = sym(p[0], 0, k + 1, 3)
+    for nm, k, o in names:
+        index[nm] = sym(nm, o, k + 1, 2)
+    head, at = b"", 20 + 40 * len(parts)
+    for nm, flags, data, rel in parts:
+        if isinstance(data, int):
+            head += struct.pack("<8sIIIIIIHHI", nm.encode(), 0, 0, data, 0, 0, 0, 0, 0, flags)
+            continue
+        d, r = bytearray(data), b""
+        for o, to, add in sorted(rel, key=lambda x: x[0]):
+            if to not in index:
+                index[to] = sym(to, 0, 0, 2)
+            struct.pack_into("<I", d, o, add & 0xFFFFFFFF)
+            r += struct.pack("<IIH", o, index[to], 6)
+        if len(rel) > 0xFFFE:
+            raise ValueError("too many relocations")
+        q = at + len(body)
+        head += struct.pack("<8sIIIIIIHHI", nm.encode(), 0, 0, len(d), q, q + len(d) if r else 0, 0, len(rel), 0, flags)
+        body += bytes(d) + r
+    struct.pack_into("<I", strs, 0, len(strs))
+    return struct.pack("<HHIIIHH", 0x14C, len(parts), 0, at + len(body), len(syms), 0, 0) + head + body + b"".join(syms) + bytes(strs)

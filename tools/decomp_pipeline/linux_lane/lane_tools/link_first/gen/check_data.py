@@ -1,0 +1,275 @@
+#!/usr/bin/env python3
+"""check_data.py --exe Fable.exe --root <source root> --rows rows.tsv --self self.tsv --objdir <original objects> --objs <objs.txt> --alias <alias.rsp>
+                --data <data.obj> --libnames names.tsv [--loose <vendor .obj> ...] --pdb <Ego_r.pdb> --pdb <FableWin.pdb> --pdb-exe <FableWin.exe>
+                --out <folder> [--jobs N]
+Checks the data object of gen_data.py against retail. It reads data.obj, objs.txt and alias.rsp as they are on disk, never the lists of the
+generator, and plays the link (check_link.py) to see which definition every name gets.
+  address   every readable use of a name that ends in data.obj: retail's address minus the name's place is one number per section; the use
+            (with its offset) stays inside the section and, where retail's value is not 0, off the words that are zero in the build only
+  object    a use that ends at a variable of another object: the variable has one retail address (a contradiction is an error if an alias of
+            gen_data.py leads there) and retail's first value
+  tables    an alias that leads to a virtual table: the table's own address (its direct uses, the list beside vft.obj, the type information) is
+            the one retail holds at the uses of the alias
+  double    a name of data.obj that another object defines, or that lies on a variable which another object defines
+  bytes     data.obj equals retail outside its relocations and the words set to zero; a relocation ends at retail's address
+  words     a word whose retail value lies inside the image and that belongs to a name (from its start to its size by the PDB or the type in
+            the name, at least to the last offset the code uses): it must be a relocation, or a number with retail's value, and the
+            evidence for that is worked out again (decide() of gen_data.py)
+  gaps      such a word that belongs to no name and to no string must be zero
+Prints one line per check and the first errors; writes errors.tsv and notes.tsv (variables of other objects with several retail addresses or another
+first value, which no alias of gen_data.py leads to). Exit 1 on an error."""
+import argparse
+import bisect
+import collections
+import multiprocessing as mp
+import os
+import struct
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import check_link as C
+import gen_data as D
+import lkcommon as L
+import uses as U
+
+G = U.G
+
+
+def uses(p):
+    """[(name, name of its default if weak, offset, retail address of the name, retail address of the use, this object)] of one object as linked"""
+    o = os.path.basename(p)[:-4]
+    if o in ("vft", "data"):
+        return []
+    ob, out = L.Obj(open(p, "rb").read()), set()
+    got, rel = U.places(o, ob)
+    for (sec, off), ps in got.items():
+        d, code = ob.data(sec), ob.secs[sec - 1][9] & 0x20
+        for end, va, kind, nm, bad in ps:
+            for ra, si, rt in rel[sec] if bad is None and code else ():
+                s = ob.syms[si]
+                if off <= ra < end and rt == 6 and s[3] in (2, 105):
+                    t = U.target(G["pe"], d, ra, rt, va + ra - off)
+                    if t is not None and G["pe"].region(t) not in (None, ".text"):
+                        x = ob.weak.get(si, s[0])
+                        out.add((x, G["weak"].get(o, {}).get(x, ""), struct.unpack_from("<i", d, ra)[0], t, va + ra - off, o))
+    return sorted(out)
+
+
+def arguments(argv):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    for x in ("exe", "root", "rows", "self", "objdir", "objs", "alias", "data", "libnames", "out"):
+        ap.add_argument("--" + x, required=True)
+    ap.add_argument("--loose", action="append", default=[])
+    ap.add_argument("--pdb", action="append", default=[])
+    ap.add_argument("--pdb-exe")
+    ap.add_argument("--jobs", type=int, default=2)
+    return ap.parse_args(argv)
+
+
+def collect(a):
+    """what does not depend on the data object: ({name: [objects that define it]}, first definitions, aliases inside objects, uses, PDB facts)"""
+    U.setup(a.objdir, a.rows, a.self, a.exe, None)
+    pe, ctx = G["pe"], mp.get_context("fork")
+    paths = [p for p in open(a.objs).read().split() if os.path.basename(p) != "data.obj"]
+    G["written"] = {q[0]: {int(q[1], 16)} for p in paths if os.path.basename(p) == "vft.obj"
+                    for q in (l.split("\t") for l in open(os.path.dirname(p) + "/tables_written.tsv").read().splitlines()[1:])}
+    G["path"] = {os.path.basename(p)[:-4]: p for p in paths}
+    G["homeof"] = {r: o for o, rs in G["covers"].items() for r in rs}
+    G["claims"] = {"%08x" % t: c["symbol"] for t, c in L.library_claims(a.root).items()}
+    G["libs"] = {q[0] for q in (l.split("\t") for l in open(a.libnames, encoding="utf-8").read().splitlines()[1:]) if q[2] == "resolved"}
+    G["vendor"] = {s[0] for p in a.loose for s in L.Obj(open(p, "rb").read()).syms.values() if s[1] > 0 and s[3] == 2}
+    G["weak"], defs, inner = {}, collections.defaultdict(list), []
+    with ctx.Pool(a.jobs) as p:
+        for path, (d, u, w, al) in zip(paths, p.imap(C.scan, paths, chunksize=200)):
+            o = os.path.basename(path)[:-4]
+            for nm, _, _ in d:
+                defs[nm].append(o)
+            if w:
+                G["weak"][o] = w
+            inner += al
+    R = []
+    with ctx.Pool(a.jobs) as p:
+        for r in p.imap(uses, paths, chunksize=200):
+            R += r
+    return defs, inner, R, D.Facts(a.pdb, a.pdb_exe, a.root)
+
+
+def judge(state, data, alias):
+    """(errors, counts, notes) for one data object and one alias file"""
+    defs, inner, uses_, facts = state
+    pe, errs, n, notes = G["pe"], [], collections.Counter(), []
+
+    def err(kind, *x):
+        errs.append((kind,) + tuple(str(y) for y in x))
+    ob = L.Obj(open(data, "rb").read())
+    G["al"] = dict(l.strip()[15:].split("=", 1) for l in open(alias, encoding="utf-8") if l.startswith("/ALTERNATENAME:"))
+    led = set(G["al"].values())
+    for x, y in inner:
+        G["al"].setdefault(x, y)
+    mine = {s[0]: (s[1], s[2]) for s in ob.syms.values() if s[1] > 0 and s[3] == 2}
+    for nm in mine:
+        if nm in defs:
+            err("double", nm, "also defined in " + " ".join(defs[nm][:5]))
+    G["first"] = {**{x: v[0] for x, v in defs.items()}, **{x: "data" for x in mine if x not in defs}}
+    R, tables, through = [], collections.defaultdict(set), collections.defaultdict(set)
+    for x, w, add, t, u, o in uses_:
+        by, y = C.bind(x, {x: w} if w else None)
+        R.append((by or "", y, add, t, u, o))
+        if y.startswith("??_7"):
+            (tables if x == y else through)[y].add(t)
+    # one distance per section: the most frequent one is taken, the others are errors
+    votes = collections.defaultdict(collections.Counter)
+    for by, x, add, t, u, o in R:
+        if by == "data":
+            votes[mine[x][0]][t - mine[x][1]] += 1
+    base = {k: votes[k].most_common(1)[0][0] if votes[k] else None for k in range(1, len(ob.secs) + 1)}
+    if None in base.values():
+        sys.exit("a section of the data object without a readable use")
+    size = {k: ob.secs[k - 1][3] for k in base}
+    body = {k: ob.data(k) if ob.secs[k - 1][9] & 0x40 else b"" for k in base}
+    rels = {k: {ra: si for ra, si, rt in ob.relocs(k)} for k in base}
+    word = lambda k, w: struct.unpack_from("<I", body[k], w)[0]
+    most, read, at = collections.defaultdict(int), collections.defaultdict(set), collections.defaultdict(set)
+    for by, x, add, t, u, o in R:
+        if by != "data":
+            at[(by, x)].add(t)
+            continue
+        k, v = mine[x]
+        read[x].add(o)
+        n["uses"] += 1
+        n["of them before the name or 128 KB behind it"] += not 0 <= add < 0x20000
+        w = (v + add) & ~3
+        if t - v != base[k]:
+            err("address", x, "%08x" % u, "retail %08x, in the build %08x" % (t, base[k] + v))
+        elif not 0 <= v + add < size[k]:
+            err("address", x, "%08x" % u, "offset %x leaves the section" % add)
+        elif body[k] and word(k, w) == 0 and w not in rels[k] and pe.u32(base[k] + w):
+            err("address", x, "%08x" % u, "offset %x is zero in the build, not in retail" % add)
+        if 0 <= add < 0x20000:
+            most[x] = max(most[x], add)
+    n["names without a readable use"] = len(set(mine) - set(read))
+    for x, ts in through.items():
+        if x in led:
+            own_ = tables[x] or G["written"].get(x) or {G["rtti"].get(U.rtti.expand(x))} - {None}
+            n["tables behind an alias"] += 1
+            if not own_:
+                err("tables", x, "no address of its own")
+            elif own_ != ts:
+                err("tables", x, "retail " + " ".join("%08x" % t for t in sorted(own_)) + ", through the alias " + " ".join("%08x" % t for t in sorted(ts)))
+    # variables of other objects
+    own, cache = [], {}
+    for (o, x), ts in sorted(at.items()):
+        if o in ("", "library") or x.startswith(("??_7", "??_C@")):
+            continue
+        b = cache[o] = cache.get(o) or L.Obj(open(G["path"][o], "rb").read())
+        s = next(s for s in b.syms.values() if s[0] == x and s[3] == 2 and (s[1] > 0 or s[2]))
+        if s[1] > 0 and b.secs[s[1] - 1][9] & 0x20:
+            continue
+        n["object variables"] += 1
+        w = D.width(b, s)
+        t = min(ts)
+        own += [(y, y + w, x) for y in ts]
+        d = b.data(s[1])[s[2]:s[2] + w] if s[1] > 0 and b.secs[s[1] - 1][9] & 0x40 else b"\0" * w
+        m = {i for ra, _, rt in (b.relocs(s[1]) if s[1] > 0 else ()) for i in range(ra - s[2], ra - s[2] + 4)}
+        r = [(pe.read(t + i, 1) or b"\0")[0] for i in range(w)]
+        bad = "several retail addresses" if len(ts) > 1 else "another first value than retail" if any(i not in m and r[i] != d[i] for i in range(w)) else ""
+        if bad:
+            n["object variables with " + bad] += 1
+            notes.append((o, x, bad, " ".join("%08x" % y for y in sorted(ts))))
+            if x in led:
+                err("object", x, o, bad + " " + " ".join("%08x" % y for y in sorted(ts)))
+    own.sort()
+    for x, (k, v) in mine.items():
+        i = bisect.bisect_right(own, (base[k] + v, 1 << 40, "")) - 1
+        if i >= 0 and own[i][0] <= base[k] + v < own[i][1]:
+            err("double", x, "%08x lies on %s of an object" % (base[k] + v, own[i][2]))
+    # which words belong to which name, and what they must be
+    member, form, known, same = collections.defaultdict(list), {}, {}, collections.defaultdict(int)
+    for x, at_ in mine.items():
+        same[at_] = max(same[at_], facts.size(x) or 0)
+    for x, (k, v) in mine.items():
+        form[x] = facts.form(x, most[x], read[x])
+        ty, z = D.named_type(x)
+        cls = {p.classes[z] for p in facts.pdbs if z in p.classes} if ty == "class" else set()
+        known[x] = facts.size(x) or (z if ty == "number" else 0) or (min(cls) if cls else 0) or same[(k, v)] or (4 if form[x] == "pointer" else 0)
+        for w in range(v & ~3, v + max(known[x], most[x] + 1), 4) if body[k] else ():
+            member[(k, w)].append(x)
+
+    def proof(k, w):
+        """what the evidence says about a word: {True}, {False}, or something else"""
+        ns = member[(k, w)]
+        ns = [x for x in ns if facts.size(x)] or ns if len(ns) > 1 else ns
+        return {D.decide(x, w - mine[x][1], facts, form[x], w - mine[x][1] < max(known[x], most[x] + 1), pe.read(base[k] + w, 4))[0] for x in ns} - {None}
+    strings = set()
+    for k in base:
+        for ra, si in rels[k].items():
+            s, add, v = ob.syms[si], word(k, ra), pe.u32(base[k] + ra)
+            n["relocations"] += 1
+            if s[1] > 0:
+                t = base[s[1]] + s[2] + add
+                if s[3] == 3:                            # section + addend: a string
+                    j = add
+                    while body[s[1]] and j < size[s[1]] and body[s[1]][j]:
+                        j += 1 if body[s[1]][add + 1:add + 2] != b"\0" else 2
+                    strings.update((s[1], w) for w in range(add & ~3, j + 2, 4))
+            else:
+                by, x = C.bind(s[0])
+                y = (v - add) & 0xFFFFFFFF
+                r = "%08x" % y
+                good = by == "library" and x == G["claims"].get(r) or by and by == G["homeof"].get(r) and L.blank(x) == L.blank(G["self"].get(r, "")) or at.get((by, x)) == {y}
+                t = v if good else None
+            if t != v:
+                err("bytes", "%08x" % (base[k] + ra), f"the relocation to {s[0]}+{add:x} does not end where retail's does")
+            if (k, ra) not in member:                    # behind the proven part of a name: an unbroken row of addresses in a table of pointers
+                n["relocations behind the last offset the code uses"] += 1
+                ns = [x for x, (kk, y) in mine.items() if kk == k and y <= ra]
+                y = max((mine[x][1] for x in ns), default=0)
+                if not any(mine[x][1] == y and D.named_type(x)[0] == "pointer" for x in ns) or \
+                        any(w not in rels[k] and pe.u32(base[k] + w) for w in range(y, ra, 4)) or s[3] == 3 and pe.read(v - 1, 1) != b"\0" and pe.read(v, 1) != b"\0":
+                    err("words", "%08x" % (base[k] + ra), "an address in the build that belongs to no name")
+            if (k, ra) in member and proof(k, ra) != {True}:
+                err("words", "%08x" % (base[k] + ra), member[(k, ra)][0], "an address in the build, not proven to be one")
+    END = max(s[1] + max(s[2], s[3]) for s in pe.secs)
+    for k in base:
+        r = pe.read(base[k], len(body[k])) if body[k] else b""
+        if len(r) != len(body[k]):
+            err("bytes", "section %d" % k, "retail has no bytes for it")
+            continue
+        for w in range(0, len(r) - 3, 4):
+            v, x = struct.unpack_from("<I", r, w)[0], word(k, w)
+            if w in rels[k]:
+                continue
+            if pe.base <= v < END and (k, w) in member:
+                n["number words"] += 1
+                if proof(k, w) != {False}:
+                    err("words", "%08x" % (base[k] + w), member[(k, w)][0], "a number in the build, not proven to be one" if x else "zero in the build, not in retail")
+                    continue
+                if not x:
+                    err("words", "%08x" % (base[k] + w), member[(k, w)][0], "zero in the build, not in retail")
+                    continue
+            elif pe.base <= v < END and (k, w) not in strings:
+                n["gap words that are zero"] += 1
+                if x:
+                    err("gaps", "%08x" % (base[k] + w), "a value inside the image that belongs to no name")
+                continue
+            if x != v:
+                err("bytes", "%08x" % (base[k] + w), "differs from retail")
+    print(f"names {len(mine)} in {len(base)} sections; " + ", ".join(f"{k} {v}" for k, v in n.items()))
+    return errs, notes
+
+
+def main():
+    a = arguments(None)
+    errs, notes = judge(collect(a), a.data, a.alias)
+    os.makedirs(a.out, exist_ok=True)
+    for f, x in (("errors.tsv", errs), ("notes.tsv", notes)):
+        open(f"{a.out}/{f}", "w", encoding="utf-8").writelines("\t".join(y) + "\n" for y in x)
+    c = collections.Counter(x[0] for x in errs)
+    print("errors: " + ", ".join(f"{k} {c[k]}" for k in ("address", "object", "tables", "double", "bytes", "words", "gaps")))
+    for x in errs[:8]:
+        print("  ", *x)
+    print("CHECK " + ("FAILED" if errs else "OK"))
+    return 1 if errs else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

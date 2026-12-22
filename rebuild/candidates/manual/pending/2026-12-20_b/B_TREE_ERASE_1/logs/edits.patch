@@ -1,0 +1,755 @@
+diff --git a/rebuild/src/compiled/00/45/LTextTreeWalkThrough_BuildTreeArray_004508a9.cpp b/rebuild/src/compiled/00/45/LTextTreeWalkThrough_BuildTreeArray_004508a9.cpp
+index cd22f30786..dfdef2d255 100644
+--- a/rebuild/src/compiled/00/45/LTextTreeWalkThrough_BuildTreeArray_004508a9.cpp
++++ b/rebuild/src/compiled/00/45/LTextTreeWalkThrough_BuildTreeArray_004508a9.cpp
+@@ -1,22 +1,11 @@
++// std::_Rb_tree<EOpinion, pair<EOpinion const, float> >::_M_erase(node) -- STLport 4.6: erase a subtree without rebalancing (recurse right, destroy and free the node, go left)
++// Leaf: ?_M_erase@?$_Rb_tree@W4EOpinion@@U?$pair@$$CBW4EOpinion@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinion@@M@std@@@3@U?$less@W4EOpinion@@@3@V?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EOpinion@@M@std@@@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004508A9, 45 bytes, compiled for size.
++// Identity (best evidence, one source): the landed clear() 0x004511F3 calls it by this name with the root node.
++//   No PDB name set lists STLport instances. Was the stand-in ?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z.
++// The body is stlport/fable_map.h's; the explicit instantiation emits it as its own COMDAT.
++#include "stlport/fable_map.h"
++#include "engine/EOpinion.h"
++// The size pragma follows the includes, as in the landed siblings: a template member takes the state at the end of the file.
+ #pragma optimize("s", on)
+-struct AutoTinyTreeNode
+-{
+-    char reserved[8];
+-    AutoTinyTreeNode* next;
+-    AutoTinyTreeNode* child;
+-};
+-struct AutoTinyTreeWalker { char unused; };
+-struct AutoTinyTreeNodeArgument { AutoTinyTreeNode* node; };
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-void __fastcall BuildTreeArray(AutoTinyTreeWalker* self, AutoTinyTreeNodeArgument argument)
+-{
+-    AutoTinyTreeNode* node = argument.node;
+-    while (node != 0)
+-    {
+-        AutoTinyTreeNodeArgument child = {node->child};
+-        BuildTreeArray(self, child);
+-        AutoTinyTreeNode* next = node->next;
+-        free(node);
+-        node = next;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<EOpinion, std::pair<EOpinion const, float>, std::_Select1st<std::pair<EOpinion const, float> >, std::less<EOpinion>, std::allocator<std::pair<EOpinion const, float> > >::_M_erase(std::_Rb_tree_node<std::pair<EOpinion const, float> >*);
+diff --git a/rebuild/src/compiled/00/4d/CTCCarryable_OnKill_004dbb91.cpp b/rebuild/src/compiled/00/4d/CTCCarryable_OnKill_004dbb91.cpp
+index aee78c43a6..5607d6f8cf 100644
+--- a/rebuild/src/compiled/00/4d/CTCCarryable_OnKill_004dbb91.cpp
++++ b/rebuild/src/compiled/00/4d/CTCCarryable_OnKill_004dbb91.cpp
+@@ -1,26 +1,10 @@
++// std::_Rb_tree<void*, pair<void* const, float> >::clear() -- STLport 4.6: erase every node from the root and reset the header
++// Leaf: ?clear@?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DBB91, 41 bytes, compiled for size.
++// Identity (best evidence, one source): landed 0x00580658 binds exactly this name; map<void*, float> = CTCHaste::Multipliers (Ego_r.pdb).
++//   No PDB name set lists STLport instances. Was the stand-in ?OnKill@@YIXPAUAutoTinyOwnedList@@@Z.
++// The body is stlport/fable_map.h's; the explicit instantiation emits it as its own COMDAT.
++#include "stlport/fable_map.h"
++// The size pragma follows the includes, as in the landed siblings: a template member takes the state at the end of the file.
+ #pragma optimize("s", on)
+-// Leaf: OnKill
+-struct AutoTinyListNode
+-{
+-    void* reserved;
+-    void* allocation;
+-    AutoTinyListNode* next;
+-    AutoTinyListNode* previous;
+-};
+-struct AutoTinyOwnedList
+-{
+-    AutoTinyListNode* head;
+-    long count;
+-};
+-extern void __stdcall AutoTinyFreeListAllocation_004da40e(void* allocation);
+-void __fastcall OnKill(AutoTinyOwnedList* self)
+-{
+-    if (self->count != 0)
+-    {
+-        AutoTinyFreeListAllocation_004da40e(self->head->allocation);
+-        self->head->next = self->head;
+-        self->head->allocation = 0;
+-        self->head->previous = self->head;
+-        self->count = 0;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<void*, std::pair<void* const, float>, std::_Select1st<std::pair<void* const, float> >, std::less<void*>, std::allocator<std::pair<void* const, float> > >::clear();
+diff --git a/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da1cb.cpp b/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da1cb.cpp
+index cd22f30786..0b5b594211 100644
+--- a/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da1cb.cpp
++++ b/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da1cb.cpp
+@@ -1,22 +1,11 @@
++// std::_Rb_tree<EQuestCardPrerequisite, pair<EQuestCardPrerequisite const, long> >::_M_erase(node) -- STLport 4.6: erase a subtree without rebalancing (recurse right, destroy and free the node, go left)
++// Leaf: ?_M_erase@?$_Rb_tree@W4EQuestCardPrerequisite@@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@U?$_Select1st@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@U?$less@W4EQuestCardPrerequisite@@@3@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DA1CB, 45 bytes, compiled for size.
++// Identity (best evidence, one source): the landed clear() 0x004DB748 calls it by this name with the root node.
++//   No PDB name set lists STLport instances. Was the stand-in ?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z.
++// The body is stlport/fable_map.h's; the explicit instantiation emits it as its own COMDAT.
++#include "stlport/fable_map.h"
++enum EQuestCardPrerequisite;
++// The size pragma follows the includes, as in the landed siblings: a template member takes the state at the end of the file.
+ #pragma optimize("s", on)
+-struct AutoTinyTreeNode
+-{
+-    char reserved[8];
+-    AutoTinyTreeNode* next;
+-    AutoTinyTreeNode* child;
+-};
+-struct AutoTinyTreeWalker { char unused; };
+-struct AutoTinyTreeNodeArgument { AutoTinyTreeNode* node; };
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-void __fastcall BuildTreeArray(AutoTinyTreeWalker* self, AutoTinyTreeNodeArgument argument)
+-{
+-    AutoTinyTreeNode* node = argument.node;
+-    while (node != 0)
+-    {
+-        AutoTinyTreeNodeArgument child = {node->child};
+-        BuildTreeArray(self, child);
+-        AutoTinyTreeNode* next = node->next;
+-        free(node);
+-        node = next;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<EQuestCardPrerequisite, std::pair<EQuestCardPrerequisite const, long>, std::_Select1st<std::pair<EQuestCardPrerequisite const, long> >, std::less<EQuestCardPrerequisite>, std::allocator<std::pair<EQuestCardPrerequisite const, long> > >::_M_erase(std::_Rb_tree_node<std::pair<EQuestCardPrerequisite const, long> >*);
+diff --git a/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da1f8.cpp b/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da1f8.cpp
+index cd22f30786..8969b5ba81 100644
+--- a/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da1f8.cpp
++++ b/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da1f8.cpp
+@@ -1,22 +1,11 @@
++// std::_Rb_tree<EClothingSuitPart, pair<EClothingSuitPart const, long> >::_M_erase(node) -- STLport 4.6: erase a subtree without rebalancing (recurse right, destroy and free the node, go left)
++// Leaf: ?_M_erase@?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@J@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DA1F8, 45 bytes, compiled for size.
++// Identity (best evidence, one source): the landed clear() 0x004DB795 calls it by this name with the root node.
++//   No PDB name set lists STLport instances. Was the stand-in ?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z.
++// The body is stlport/fable_map.h's; the explicit instantiation emits it as its own COMDAT.
++#include "stlport/fable_map.h"
++#include "engine/EClothingSuitPart.h"
++// The size pragma follows the includes, as in the landed siblings: a template member takes the state at the end of the file.
+ #pragma optimize("s", on)
+-struct AutoTinyTreeNode
+-{
+-    char reserved[8];
+-    AutoTinyTreeNode* next;
+-    AutoTinyTreeNode* child;
+-};
+-struct AutoTinyTreeWalker { char unused; };
+-struct AutoTinyTreeNodeArgument { AutoTinyTreeNode* node; };
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-void __fastcall BuildTreeArray(AutoTinyTreeWalker* self, AutoTinyTreeNodeArgument argument)
+-{
+-    AutoTinyTreeNode* node = argument.node;
+-    while (node != 0)
+-    {
+-        AutoTinyTreeNodeArgument child = {node->child};
+-        BuildTreeArray(self, child);
+-        AutoTinyTreeNode* next = node->next;
+-        free(node);
+-        node = next;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<EClothingSuitPart, std::pair<EClothingSuitPart const, long>, std::_Select1st<std::pair<EClothingSuitPart const, long> >, std::less<EClothingSuitPart>, std::allocator<std::pair<EClothingSuitPart const, long> > >::_M_erase(std::_Rb_tree_node<std::pair<EClothingSuitPart const, long> >*);
+diff --git a/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da2d9.cpp b/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da2d9.cpp
+index cd22f30786..f6d50b5f44 100644
+--- a/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da2d9.cpp
++++ b/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da2d9.cpp
+@@ -1,22 +1,14 @@
++// std::_Rb_tree<EObjectAugmentationType, pair<EObjectAugmentationType const, CDefString> >::_M_erase(node) -- STLport 4.6: erase a subtree without rebalancing (recurse right, destroy and free the node, go left)
++// Leaf: ?_M_erase@?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DA2D9, 45 bytes, compiled for size.
++// Identity (best evidence, one source): the landed clear() 0x004DB99F calls it by this name with the root node.
++//   No PDB name set lists STLport instances. Was the stand-in ?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z.
++// The body is stlport/fable_map.h's; the explicit instantiation emits it as its own COMDAT.
++#include "stlport/fable_map.h"
++#include "engine/EObjectAugmentationType.h"
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#include "engine/CDefString.h"
++// The size pragma follows the includes, as in the landed siblings: a template member takes the state at the end of the file.
+ #pragma optimize("s", on)
+-struct AutoTinyTreeNode
+-{
+-    char reserved[8];
+-    AutoTinyTreeNode* next;
+-    AutoTinyTreeNode* child;
+-};
+-struct AutoTinyTreeWalker { char unused; };
+-struct AutoTinyTreeNodeArgument { AutoTinyTreeNode* node; };
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-void __fastcall BuildTreeArray(AutoTinyTreeWalker* self, AutoTinyTreeNodeArgument argument)
+-{
+-    AutoTinyTreeNode* node = argument.node;
+-    while (node != 0)
+-    {
+-        AutoTinyTreeNodeArgument child = {node->child};
+-        BuildTreeArray(self, child);
+-        AutoTinyTreeNode* next = node->next;
+-        free(node);
+-        node = next;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, CDefString>, std::_Select1st<std::pair<EObjectAugmentationType const, CDefString> >, std::less<EObjectAugmentationType>, std::allocator<std::pair<EObjectAugmentationType const, CDefString> > >::_M_erase(std::_Rb_tree_node<std::pair<EObjectAugmentationType const, CDefString> >*);
+diff --git a/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da333.cpp b/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da333.cpp
+index cd22f30786..f43ebc3ea4 100644
+--- a/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da333.cpp
++++ b/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da333.cpp
+@@ -1,22 +1,11 @@
++// std::_Rb_tree<EObjectAugmentationType, pair<EObjectAugmentationType const, long> >::_M_erase(node) -- STLport 4.6: erase a subtree without rebalancing (recurse right, destroy and free the node, go left)
++// Leaf: ?_M_erase@?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DA333, 45 bytes, compiled for size.
++// Identity (best evidence, one source): the landed clear() 0x004DBA39 calls it by this name with the root node.
++//   No PDB name set lists STLport instances. Was the stand-in ?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z.
++// The body is stlport/fable_map.h's; the explicit instantiation emits it as its own COMDAT.
++#include "stlport/fable_map.h"
++#include "engine/EObjectAugmentationType.h"
++// The size pragma follows the includes, as in the landed siblings: a template member takes the state at the end of the file.
+ #pragma optimize("s", on)
+-struct AutoTinyTreeNode
+-{
+-    char reserved[8];
+-    AutoTinyTreeNode* next;
+-    AutoTinyTreeNode* child;
+-};
+-struct AutoTinyTreeWalker { char unused; };
+-struct AutoTinyTreeNodeArgument { AutoTinyTreeNode* node; };
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-void __fastcall BuildTreeArray(AutoTinyTreeWalker* self, AutoTinyTreeNodeArgument argument)
+-{
+-    AutoTinyTreeNode* node = argument.node;
+-    while (node != 0)
+-    {
+-        AutoTinyTreeNodeArgument child = {node->child};
+-        BuildTreeArray(self, child);
+-        AutoTinyTreeNode* next = node->next;
+-        free(node);
+-        node = next;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, long>, std::_Select1st<std::pair<EObjectAugmentationType const, long> >, std::less<EObjectAugmentationType>, std::allocator<std::pair<EObjectAugmentationType const, long> > >::_M_erase(std::_Rb_tree_node<std::pair<EObjectAugmentationType const, long> >*);
+diff --git a/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da38d.cpp b/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da38d.cpp
+index cd22f30786..b156d686b0 100644
+--- a/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da38d.cpp
++++ b/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da38d.cpp
+@@ -1,22 +1,10 @@
++// std::_Rb_tree<long, pair<long const, float> >::_M_erase(node) -- STLport 4.6: erase a subtree without rebalancing (recurse right, destroy and free the node, go left)
++// Leaf: ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJM@std@@U?$_Select1st@U?$pair@$$CBJM@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJM@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJM@std@@@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DA38D, 45 bytes, compiled for size.
++// Identity (best evidence, one source): the landed clear() 0x004DBAD3 calls it by this name with the root node.
++//   No PDB name set lists STLport instances. Was the stand-in ?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z.
++// The body is stlport/fable_map.h's; the explicit instantiation emits it as its own COMDAT.
++#include "stlport/fable_map.h"
++// The size pragma follows the includes, as in the landed siblings: a template member takes the state at the end of the file.
+ #pragma optimize("s", on)
+-struct AutoTinyTreeNode
+-{
+-    char reserved[8];
+-    AutoTinyTreeNode* next;
+-    AutoTinyTreeNode* child;
+-};
+-struct AutoTinyTreeWalker { char unused; };
+-struct AutoTinyTreeNodeArgument { AutoTinyTreeNode* node; };
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-void __fastcall BuildTreeArray(AutoTinyTreeWalker* self, AutoTinyTreeNodeArgument argument)
+-{
+-    AutoTinyTreeNode* node = argument.node;
+-    while (node != 0)
+-    {
+-        AutoTinyTreeNodeArgument child = {node->child};
+-        BuildTreeArray(self, child);
+-        AutoTinyTreeNode* next = node->next;
+-        free(node);
+-        node = next;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<long, std::pair<long const, float>, std::_Select1st<std::pair<long const, float> >, std::less<long>, std::allocator<std::pair<long const, float> > >::_M_erase(std::_Rb_tree_node<std::pair<long const, float> >*);
+diff --git a/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da3ba.cpp b/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da3ba.cpp
+index cd22f30786..972e4529c7 100644
+--- a/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da3ba.cpp
++++ b/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da3ba.cpp
+@@ -1,22 +1,14 @@
++// std::_Rb_tree<CDefString, pair<CDefString const, long> >::_M_erase(node) -- STLport 4.6: erase a subtree without rebalancing (recurse right, destroy and free the node, go left)
++// Leaf: ?_M_erase@?$_Rb_tree@VCDefString@@U?$pair@$$CBVCDefString@@J@std@@U?$_Select1st@U?$pair@$$CBVCDefString@@J@std@@@3@V?$CCompareDefString@J@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCDefString@@J@std@@@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DA3BA, 45 bytes, compiled for size.
++// Identity (best evidence, one source): the landed clear() 0x004DBB20 calls it by this name with the root node; map<CDefString, long, CCompareDefString<long> > = CFireEffectCreationSet::ContainmentMap (Ego_r.pdb).
++//   No PDB name set lists STLport instances. Was the stand-in ?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z.
++// The body is stlport/fable_map.h's; the explicit instantiation emits it as its own COMDAT.
++#include "stlport/fable_map.h"
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_COMPARE_FRIEND
++#include "engine/CFireEffectCreationSet.h"   // CCompareDefString<long> and the map
++// The size pragma follows the includes, as in the landed siblings: a template member takes the state at the end of the file.
+ #pragma optimize("s", on)
+-struct AutoTinyTreeNode
+-{
+-    char reserved[8];
+-    AutoTinyTreeNode* next;
+-    AutoTinyTreeNode* child;
+-};
+-struct AutoTinyTreeWalker { char unused; };
+-struct AutoTinyTreeNodeArgument { AutoTinyTreeNode* node; };
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-void __fastcall BuildTreeArray(AutoTinyTreeWalker* self, AutoTinyTreeNodeArgument argument)
+-{
+-    AutoTinyTreeNode* node = argument.node;
+-    while (node != 0)
+-    {
+-        AutoTinyTreeNodeArgument child = {node->child};
+-        BuildTreeArray(self, child);
+-        AutoTinyTreeNode* next = node->next;
+-        free(node);
+-        node = next;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<CDefString, std::pair<CDefString const, long>, std::_Select1st<std::pair<CDefString const, long> >, CCompareDefString<long>, std::allocator<std::pair<CDefString const, long> > >::_M_erase(std::_Rb_tree_node<std::pair<CDefString const, long> >*);
+diff --git a/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da40e.cpp b/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da40e.cpp
+index cd22f30786..75eabfa53e 100644
+--- a/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da40e.cpp
++++ b/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da40e.cpp
+@@ -1,22 +1,10 @@
++// std::_Rb_tree<void*, pair<void* const, float> >::_M_erase(node) -- STLport 4.6: erase a subtree without rebalancing (recurse right, destroy and free the node, go left)
++// Leaf: ?_M_erase@?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAXM@std@@@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DA40E, 45 bytes, compiled for size.
++// Identity (best evidence, one source): the clear() 0x004DBB91 calls it; landed 0x00580658 binds that clear by this tree's full name; map<void*, float> = CTCHaste::Multipliers (Ego_r.pdb).
++//   No PDB name set lists STLport instances. Was the stand-in ?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z.
++// The body is stlport/fable_map.h's; the explicit instantiation emits it as its own COMDAT.
++#include "stlport/fable_map.h"
++// The size pragma follows the includes, as in the landed siblings: a template member takes the state at the end of the file.
+ #pragma optimize("s", on)
+-struct AutoTinyTreeNode
+-{
+-    char reserved[8];
+-    AutoTinyTreeNode* next;
+-    AutoTinyTreeNode* child;
+-};
+-struct AutoTinyTreeWalker { char unused; };
+-struct AutoTinyTreeNodeArgument { AutoTinyTreeNode* node; };
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-void __fastcall BuildTreeArray(AutoTinyTreeWalker* self, AutoTinyTreeNodeArgument argument)
+-{
+-    AutoTinyTreeNode* node = argument.node;
+-    while (node != 0)
+-    {
+-        AutoTinyTreeNodeArgument child = {node->child};
+-        BuildTreeArray(self, child);
+-        AutoTinyTreeNode* next = node->next;
+-        free(node);
+-        node = next;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<void*, std::pair<void* const, float>, std::_Select1st<std::pair<void* const, float> >, std::less<void*>, std::allocator<std::pair<void* const, float> > >::_M_erase(std::_Rb_tree_node<std::pair<void* const, float> >*);
+diff --git a/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da495.cpp b/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da495.cpp
+index cd22f30786..909511c41e 100644
+--- a/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da495.cpp
++++ b/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da495.cpp
+@@ -1,22 +1,11 @@
++// std::_Rb_tree<EQuakeStrength, pair<EQuakeStrength const, float> >::_M_erase(node) -- STLport 4.6: erase a subtree without rebalancing (recurse right, destroy and free the node, go left)
++// Leaf: ?_M_erase@?$_Rb_tree@W4EQuakeStrength@@U?$pair@$$CBW4EQuakeStrength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@U?$less@W4EQuakeStrength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EQuakeStrength@@M@std@@@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DA495, 45 bytes, compiled for size.
++// Identity (best evidence, one source): the landed clear() 0x004DBC87 calls it by this name with the root node; CRumbleDef::QuakeIntensities (Ego_r.pdb).
++//   No PDB name set lists STLport instances. Was the stand-in ?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z.
++// The body is stlport/fable_map.h's; the explicit instantiation emits it as its own COMDAT.
++#include "stlport/fable_map.h"
++#include "engine/NCreatureActionEvents.h"
++// The size pragma follows the includes, as in the landed siblings: a template member takes the state at the end of the file.
+ #pragma optimize("s", on)
+-struct AutoTinyTreeNode
+-{
+-    char reserved[8];
+-    AutoTinyTreeNode* next;
+-    AutoTinyTreeNode* child;
+-};
+-struct AutoTinyTreeWalker { char unused; };
+-struct AutoTinyTreeNodeArgument { AutoTinyTreeNode* node; };
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-void __fastcall BuildTreeArray(AutoTinyTreeWalker* self, AutoTinyTreeNodeArgument argument)
+-{
+-    AutoTinyTreeNode* node = argument.node;
+-    while (node != 0)
+-    {
+-        AutoTinyTreeNodeArgument child = {node->child};
+-        BuildTreeArray(self, child);
+-        AutoTinyTreeNode* next = node->next;
+-        free(node);
+-        node = next;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<EQuakeStrength, std::pair<EQuakeStrength const, float>, std::_Select1st<std::pair<EQuakeStrength const, float> >, std::less<EQuakeStrength>, std::allocator<std::pair<EQuakeStrength const, float> > >::_M_erase(std::_Rb_tree_node<std::pair<EQuakeStrength const, float> >*);
+diff --git a/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da4c2.cpp b/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da4c2.cpp
+index 830ac2a939..fbd7b09092 100644
+--- a/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da4c2.cpp
++++ b/rebuild/src/compiled/00/4d/LTextTreeWalkThrough_BuildTreeArray_004da4c2.cpp
+@@ -1,13 +1,11 @@
+-#pragma optimize("s",on)
+-// __fastcall this=ecx, node=stack. family len45 x5 (template 0042a1b6). self-recursive tree free.
+-struct Node { char pad[8]; Node* m8; Node* mc; };
+-struct Tree { void BuildTreeArray(Node* node); };
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-void Tree::BuildTreeArray(Node* node) {
+-    while (node) {
+-        this->BuildTreeArray(node->mc);
+-        Node* next = node->m8;
+-        free(node);
+-        node = next;
+-    }
+-}
+\ No newline at end of file
++// std::_Rb_tree<EQuakeLength, pair<EQuakeLength const, float> >::_M_erase(node) -- STLport 4.6: erase a subtree without rebalancing (recurse right, destroy and free the node, go left)
++// Leaf: ?_M_erase@?$_Rb_tree@W4EQuakeLength@@U?$pair@$$CBW4EQuakeLength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@U?$less@W4EQuakeLength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EQuakeLength@@M@std@@@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DA4C2, 45 bytes, compiled for size.
++// Identity (best evidence, one source): the landed clear() 0x004DBCD4 calls it by this name with the root node; CRumbleDef::QuakeDurations (Ego_r.pdb).
++//   No PDB name set lists STLport instances. Was the stand-in ?BuildTreeArray@Tree@@QAEXPAUNode@@@Z.
++// The body is stlport/fable_map.h's; the explicit instantiation emits it as its own COMDAT.
++#include "stlport/fable_map.h"
++#include "engine/NCreatureActionEvents.h"
++// The size pragma follows the includes, as in the landed siblings: a template member takes the state at the end of the file.
++#pragma optimize("s", on)
++template void std::_Rb_tree<EQuakeLength, std::pair<EQuakeLength const, float>, std::_Select1st<std::pair<EQuakeLength const, float> >, std::less<EQuakeLength>, std::allocator<std::pair<EQuakeLength const, float> > >::_M_erase(std::_Rb_tree_node<std::pair<EQuakeLength const, float> >*);
+diff --git a/rebuild/src/compiled/00/4d/std_list_T_004dd4db_dtor_004dd4db.cpp b/rebuild/src/compiled/00/4d/std_list_T_004dd4db_dtor_004dd4db.cpp
+index 003e40635c..444265c0ed 100644
+--- a/rebuild/src/compiled/00/4d/std_list_T_004dd4db_dtor_004dd4db.cpp
++++ b/rebuild/src/compiled/00/4d/std_list_T_004dd4db_dtor_004dd4db.cpp
+@@ -1,19 +1,10 @@
+-// std::list<T_004dd4db>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x004DBB91) then free the sentinel node
+-// Leaf: ??1list_T_004dd4db@std@@
+-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/4d/CActiveFile_OnReadFinished_004dd4db.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x004DBB91) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder (size-optimised TU: pop ecx)
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x004DD4DB, 23 bytes.
++// std::_Rb_tree<void*, pair<void* const, float> >::~_Rb_tree() -- STLport 4.6: clear the tree and free the header node
++// Leaf: ??1?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DD4DB, 23 bytes, compiled for size.
++// Identity (best evidence, one source): calls this tree's clear() 0x004DBB91; CTCHaste's deleting destructor 0x004E2B68 calls it on member +0x18 = Multipliers (Ego_r.pdb).
++//   No PDB name set lists STLport instances. Was the stand-in ??1list_T_004dd4db@std@@QAE@XZ.
++// The body is stlport/fable_map.h's; the explicit instantiation emits it as its own COMDAT.
++#include "stlport/fable_map.h"
++// The size pragma follows the includes, as in the landed siblings: a template member takes the state at the end of the file.
+ #pragma optimize("s", on)
+-extern "C" void __cdecl free(void*);
+-namespace std {
+-struct list_T_004dd4db {
+-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x004DBB91 (_List_base::clear, out of line)
+-    ~list_T_004dd4db();
+-};
+-}
+-std::list_T_004dd4db::~list_T_004dd4db()
+-{
+-    clear();
+-    if (_M_node)
+-        free(_M_node);
+-}
++template std::_Rb_tree<void*, std::pair<void* const, float>, std::_Select1st<std::pair<void* const, float> >, std::less<void*>, std::allocator<std::pair<void* const, float> > >::~_Rb_tree();
+diff --git a/rebuild/src/compiled/00/4e/CTCHaste_scalardeletingdestructor_004e2b68.cpp b/rebuild/src/compiled/00/4e/CTCHaste_scalardeletingdestructor_004e2b68.cpp
+index bb86302406..5a47fedeb9 100644
+--- a/rebuild/src/compiled/00/4e/CTCHaste_scalardeletingdestructor_004e2b68.cpp
++++ b/rebuild/src/compiled/00/4e/CTCHaste_scalardeletingdestructor_004e2b68.cpp
+@@ -1,14 +1,20 @@
++// CTCHaste::`scalar deleting destructor'(unsigned int) -- destroy the Multipliers map at +0x18, then the CTCBase part, and free the block when bit 0 is set
++// Leaf: ?CTCHaste_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004E2B68, slot 0 of the vftable 0x012423CC. Callees: ~_Rb_tree<void*, pair<void* const, float> > 0x004DD4DB,
++//   ~CTCBase 0x00686830.
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#include "stlport/fable_map.h"
+ #pragma optimize("s", on)
+ class CTCBase {
+ public:
+     virtual ~CTCBase();   // 0x00686830
+ };
+-extern void __fastcall DestructMember_004dd4db(void* member);
++typedef std::_Rb_tree<void*, std::pair<void* const, float>, std::_Select1st<std::pair<void* const, float> >, std::less<void*>, std::allocator<std::pair<void* const, float> > > TMultipliersTree;
+ void* __fastcall CTCHaste_CompositeScalarDeletingDestructor(void* haste, int, unsigned int flags)
+ {
+-    DestructMember_004dd4db(static_cast<unsigned char*>(haste) + 24);
++    ((TMultipliersTree*)(static_cast<unsigned char*>(haste) + 24))->~TMultipliersTree();
+     ((CTCBase*)(haste))->CTCBase::~CTCBase();
+     if (flags & 1)
+         operator delete(haste);
+     return haste;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/57/CTCCarryable_OnKill_00579ecc.cpp b/rebuild/src/compiled/00/57/CTCCarryable_OnKill_00579ecc.cpp
+index e4acd0c9f2..e9899d68b7 100644
+--- a/rebuild/src/compiled/00/57/CTCCarryable_OnKill_00579ecc.cpp
++++ b/rebuild/src/compiled/00/57/CTCCarryable_OnKill_00579ecc.cpp
+@@ -1,26 +1,13 @@
++// std::_Rb_tree<EHeroAbility, pair<EHeroAbility const, SExpSpendUndo> >::clear() -- STLport 4.6: erase every node from the root and reset the header
++// Leaf: ?clear@?$_Rb_tree@W4EHeroAbility@@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@3@U?$less@W4EHeroAbility@@@3@V?$allocator@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@3@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00579ECC, 41 bytes, compiled for size.
++// Identity (best evidence, one source): landed 0x00577216, 0x0057770A, 0x005778CA and 0x00577AC0 bind exactly this name; CTCInventoryExperience::UndoableAbilityBuys (Ego_r.pdb).
++//   No PDB name set lists STLport instances. Was the stand-in ?OnKill@@YIXPAUAutoTinyOwnedList@@@Z.
++// The body is stlport/fable_map.h's; the explicit instantiation emits it as its own COMDAT.
++#include "stlport/fable_map.h"
++#define FABLE_RETAIL_SEXPSPENDUNDO_ONLY
++#include "engine/EHeroAbility.h"
++#include "engine/CTCInventoryExperience.h"
++// The size pragma follows the includes, as in the landed siblings: a template member takes the state at the end of the file.
+ #pragma optimize("s", on)
+-// Leaf: OnKill
+-struct AutoTinyListNode
+-{
+-    void* reserved;
+-    void* allocation;
+-    AutoTinyListNode* next;
+-    AutoTinyListNode* previous;
+-};
+-struct AutoTinyOwnedList
+-{
+-    AutoTinyListNode* head;
+-    long count;
+-};
+-extern void __stdcall AutoTinyFreeListAllocation_00579dce(void* allocation);
+-void __fastcall OnKill(AutoTinyOwnedList* self)
+-{
+-    if (self->count != 0)
+-    {
+-        AutoTinyFreeListAllocation_00579dce(self->head->allocation);
+-        self->head->next = self->head;
+-        self->head->allocation = 0;
+-        self->head->previous = self->head;
+-        self->count = 0;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<EHeroAbility, std::pair<EHeroAbility const, SExpSpendUndo>, std::_Select1st<std::pair<EHeroAbility const, SExpSpendUndo> >, std::less<EHeroAbility>, std::allocator<std::pair<EHeroAbility const, SExpSpendUndo> > >::clear();
+diff --git a/rebuild/src/compiled/00/57/LTextTreeWalkThrough_BuildTreeArray_00579dce.cpp b/rebuild/src/compiled/00/57/LTextTreeWalkThrough_BuildTreeArray_00579dce.cpp
+index 437d1d95de..e092d1bdb0 100644
+--- a/rebuild/src/compiled/00/57/LTextTreeWalkThrough_BuildTreeArray_00579dce.cpp
++++ b/rebuild/src/compiled/00/57/LTextTreeWalkThrough_BuildTreeArray_00579dce.cpp
+@@ -1,29 +1,13 @@
+-#pragma optimize("s",on)
+-struct CInner {
+-    void Destroy_005799fd(int flag);  // __fastcall member at node+0x10
+-};
+-
+-struct CTextTreeNode {
+-    char pad0[8];
+-    CTextTreeNode* next;    // +0x8
+-    CTextTreeNode* child;   // +0xc
+-    CInner inner;           // +0x10
+-};
+-
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-class LTextTreeWalkThrough {
+-public:
+-    void BuildTreeArray(CTextTreeNode* node);
+-};
+-
+-void LTextTreeWalkThrough::BuildTreeArray(CTextTreeNode* node)
+-{
+-    while (node) {
+-        this->BuildTreeArray(node->child);
+-        CTextTreeNode* nxt = node->next;
+-        node->inner.Destroy_005799fd(0);
+-        free(node);
+-        node = nxt;
+-    }
+-}
+\ No newline at end of file
++// std::_Rb_tree<EHeroAbility, pair<EHeroAbility const, SExpSpendUndo> >::_M_erase(node) -- STLport 4.6: erase a subtree without rebalancing (recurse right, destroy and free the node, go left)
++// Leaf: ?_M_erase@?$_Rb_tree@W4EHeroAbility@@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@3@U?$less@W4EHeroAbility@@@3@V?$allocator@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00579DCE, 55 bytes, compiled for size.
++// Identity (best evidence, one source): the clear() 0x00579ECC calls it; landed 0x0057846F binds this tree's destructor 0x00579FC1; CTCInventoryExperience::UndoableAbilityBuys (Ego_r.pdb).
++//   No PDB name set lists STLport instances. Was the stand-in ?BuildTreeArray@LTextTreeWalkThrough@@QAEXPAUCTextTreeNode@@@Z.
++// The body is stlport/fable_map.h's; the explicit instantiation emits it as its own COMDAT.
++#include "stlport/fable_map.h"
++#define FABLE_RETAIL_SEXPSPENDUNDO_ONLY
++#include "engine/EHeroAbility.h"
++#include "engine/CTCInventoryExperience.h"
++// The size pragma follows the includes, as in the landed siblings: a template member takes the state at the end of the file.
++#pragma optimize("s", on)
++template void std::_Rb_tree<EHeroAbility, std::pair<EHeroAbility const, SExpSpendUndo>, std::_Select1st<std::pair<EHeroAbility const, SExpSpendUndo> >, std::less<EHeroAbility>, std::allocator<std::pair<EHeroAbility const, SExpSpendUndo> > >::_M_erase(std::_Rb_tree_node<std::pair<EHeroAbility const, SExpSpendUndo> >*);
+diff --git a/rebuild/src/compiled/00/57/SExpSpendUndo_SExpSpendUndo_005797fa.cpp b/rebuild/src/compiled/00/57/SExpSpendUndo_SExpSpendUndo_005797fa.cpp
+index 7632dabbf7..aebcedd339 100644
+--- a/rebuild/src/compiled/00/57/SExpSpendUndo_SExpSpendUndo_005797fa.cpp
++++ b/rebuild/src/compiled/00/57/SExpSpendUndo_SExpSpendUndo_005797fa.cpp
+@@ -1,35 +1,21 @@
+ // SExpSpendUndo::~SExpSpendUndo() -- the experience-spend undo record's destructor: its four list<long> histories (Wills, Skills, Strengths, Generals) destroyed in reverse order, the first by tail call
+ // Leaf: ??1SExpSpendUndo@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x005797FA, 35 bytes.
+-// Identity: Ego_r.pdb ??1SExpSpendUndo@@QAE@XZ; struct_layouts_egor SExpSpendUndo = list<long> Generals / Strengths / Skills /
+-//   Wills (+0/+12/+24/+36 with Dinkumware's 12-byte list; STLport's list is one sentinel pointer, so +0/+4/+8/+0xc here)
+-//   followed by nine longs (Levels, General .. aWill). Callers: CTCInventoryExperience::BuyAbility 0x005785B3 / BuyStat
+-//   0x005786B5 (their SExpSpendUndo locals), the pair<const EHeroTrainableStatType / EHeroAbility, SExpSpendUndo>
+-//   scalar deleting destructors 0x005799DE / 0x005799FD and the four `add ecx,4 ; jmp` pair destructors after this body.
+-//   Each list member's destructor is the inline ~list, which calls _List_base<long, allocator<long> >::~_List_base 0x0042AB73
+-//   out of line (Codex name fix 2026-11-10; it was bound as ~list). The earlier generated CAggregate_005797fa name
+-//   (one of 13 bodies of this shape) and the manifest's "_Dest_val<...CMacro>" were propagated.
++// Identity: Ego_r.pdb ??1SExpSpendUndo@@QAE@XZ. Callers: CTCInventoryExperience::BuyAbility 0x005785B3 / BuyStat 0x005786B5 (their SExpSpendUndo
++//   locals), the pair<const EHeroTrainableStatType / EHeroAbility, SExpSpendUndo> scalar deleting destructors 0x005799DE / 0x005799FD and the four
++//   `add ecx,4 ; jmp` pair destructors after this body. Each list member's destructor is the inline ~list, which calls
++//   _List_base<long, allocator<long> >::~_List_base 0x0042AB73 out of line.
++// Model: the shared record of engine/CTCInventoryExperience.h, whose destructor is the compiler's own; the units that hold the two undo maps emit it as a
++//   pick-any copy, and so does this file (it was a strong definition over a local copy of the record).
+ #define FABLE_RETAIL_STLP_LIST
+ #define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
+-#include "stlport/fable_containers.h"
++#define FABLE_RETAIL_SEXPSPENDUNDO_ONLY
++#include "engine/EHeroAbility.h"
++#include "engine/CTCInventoryExperience.h"
+ 
+-struct SExpSpendUndo {
+-    std::list<long> Generals;                   // +0x00
+-    std::list<long> Strengths;                  // +0x04
+-    std::list<long> Skills;                     // +0x08
+-    std::list<long> Wills;                      // +0x0c
+-    long Levels;                                // +0x10
+-    long General;                               // +0x14
+-    long Strength;                              // +0x18
+-    long Skill;                                 // +0x1c
+-    long Will;                                  // +0x20
+-    long aGeneral;                              // +0x24
+-    long aStrength;                             // +0x28
+-    long aSkill;                                // +0x2c
+-    long aWill;                                 // +0x30
+-    ~SExpSpendUndo();
+-};
+-
+-SExpSpendUndo::~SExpSpendUndo()
+-{
++// A file-local use keeps the compiler-generated destructor in this object.
++namespace {
++void DestroyRecord(SExpSpendUndo* record) { record->~SExpSpendUndo(); }
++typedef void (*DestroyRecordPtr)(SExpSpendUndo*);
++DestroyRecordPtr AddressOfDestroyRecord() { return &DestroyRecord; }
+ }
+diff --git a/rebuild/src/compiled/00/57/std_list_T_00579fc1_dtor_00579fc1.cpp b/rebuild/src/compiled/00/57/std_list_T_00579fc1_dtor_00579fc1.cpp
+index 6c36ce2620..d064d70411 100644
+--- a/rebuild/src/compiled/00/57/std_list_T_00579fc1_dtor_00579fc1.cpp
++++ b/rebuild/src/compiled/00/57/std_list_T_00579fc1_dtor_00579fc1.cpp
+@@ -1,19 +1,13 @@
+-// std::list<T_00579fc1>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x00579ECC) then free the sentinel node
+-// Leaf: ??1list_T_00579fc1@std@@
+-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/57/CActiveFile_OnReadFinished_00579fc1.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x00579ECC) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder (size-optimised TU: pop ecx)
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00579FC1, 23 bytes.
++// std::_Rb_tree<EHeroAbility, pair<EHeroAbility const, SExpSpendUndo> >::~_Rb_tree() -- STLport 4.6: clear the tree and free the header node
++// Leaf: ??1?$_Rb_tree@W4EHeroAbility@@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@3@U?$less@W4EHeroAbility@@@3@V?$allocator@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@3@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00579FC1, 23 bytes, compiled for size.
++// Identity (best evidence, one source): landed 0x0057846F binds exactly this name; CTCInventoryExperience::UndoableAbilityBuys (Ego_r.pdb).
++//   No PDB name set lists STLport instances. Was the stand-in ??1list_T_00579fc1@std@@QAE@XZ.
++// The body is stlport/fable_map.h's; the explicit instantiation emits it as its own COMDAT.
++#include "stlport/fable_map.h"
++#define FABLE_RETAIL_SEXPSPENDUNDO_ONLY
++#include "engine/EHeroAbility.h"
++#include "engine/CTCInventoryExperience.h"
++// The size pragma follows the includes, as in the landed siblings: a template member takes the state at the end of the file.
+ #pragma optimize("s", on)
+-extern "C" void __cdecl free(void*);
+-namespace std {
+-struct list_T_00579fc1 {
+-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x00579ECC (_List_base::clear, out of line)
+-    ~list_T_00579fc1();
+-};
+-}
+-std::list_T_00579fc1::~list_T_00579fc1()
+-{
+-    clear();
+-    if (_M_node)
+-        free(_M_node);
+-}
++template std::_Rb_tree<EHeroAbility, std::pair<EHeroAbility const, SExpSpendUndo>, std::_Select1st<std::pair<EHeroAbility const, SExpSpendUndo> >, std::less<EHeroAbility>, std::allocator<std::pair<EHeroAbility const, SExpSpendUndo> > >::~_Rb_tree();
+diff --git a/rebuild/src/compiled/00/5b/LTextTreeWalkThrough_BuildTreeArray_005ba7cc.cpp b/rebuild/src/compiled/00/5b/LTextTreeWalkThrough_BuildTreeArray_005ba7cc.cpp
+index cd22f30786..bb6aaa06f6 100644
+--- a/rebuild/src/compiled/00/5b/LTextTreeWalkThrough_BuildTreeArray_005ba7cc.cpp
++++ b/rebuild/src/compiled/00/5b/LTextTreeWalkThrough_BuildTreeArray_005ba7cc.cpp
+@@ -1,22 +1,11 @@
++// std::_Rb_tree<EClothingSuitPart, pair<EClothingSuitPart const, bool> >::_M_erase(node) -- STLport 4.6: erase a subtree without rebalancing (recurse right, destroy and free the node, go left)
++// Leaf: ?_M_erase@?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005BA7CC, 45 bytes, compiled for size.
++// Identity (best evidence, one source): the only caller, the landed clear() 0x005BAC05, binds this name.
++//   No PDB name set lists STLport instances. Was the stand-in ?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z.
++// The body is stlport/fable_map.h's; the explicit instantiation emits it as its own COMDAT.
++#include "stlport/fable_map.h"
++#include "engine/EClothingSuitPart.h"
++// The size pragma follows the includes, as in the landed siblings: a template member takes the state at the end of the file.
+ #pragma optimize("s", on)
+-struct AutoTinyTreeNode
+-{
+-    char reserved[8];
+-    AutoTinyTreeNode* next;
+-    AutoTinyTreeNode* child;
+-};
+-struct AutoTinyTreeWalker { char unused; };
+-struct AutoTinyTreeNodeArgument { AutoTinyTreeNode* node; };
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-void __fastcall BuildTreeArray(AutoTinyTreeWalker* self, AutoTinyTreeNodeArgument argument)
+-{
+-    AutoTinyTreeNode* node = argument.node;
+-    while (node != 0)
+-    {
+-        AutoTinyTreeNodeArgument child = {node->child};
+-        BuildTreeArray(self, child);
+-        AutoTinyTreeNode* next = node->next;
+-        free(node);
+-        node = next;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<EClothingSuitPart, std::pair<EClothingSuitPart const, bool>, std::_Select1st<std::pair<EClothingSuitPart const, bool> >, std::less<EClothingSuitPart>, std::allocator<std::pair<EClothingSuitPart const, bool> > >::_M_erase(std::_Rb_tree_node<std::pair<EClothingSuitPart const, bool> >*);
+diff --git a/rebuild/src/compiled/00/69/CCreatureActionBase_FinishAction_00694430.cpp b/rebuild/src/compiled/00/69/CCreatureActionBase_FinishAction_00694430.cpp
+index 8d11c3cb9b..5785f5df2b 100644
+--- a/rebuild/src/compiled/00/69/CCreatureActionBase_FinishAction_00694430.cpp
++++ b/rebuild/src/compiled/00/69/CCreatureActionBase_FinishAction_00694430.cpp
+@@ -48,8 +48,7 @@
+ #define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+ #define FABLE_RETAIL_CTCHASTE
+ #define FABLE_RETAIL_CTCHASTE_UNSET_INLINE
+-#define FABLE_RETAIL_STLP_TREE_ERASE
+-#define FABLE_RETAIL_STLP_TREE_ERASE_KEY
++#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY
+ #define FABLE_RETAIL_CTCCARRYING
+ #define FABLE_RETAIL_CTCCARRYING_REMOVETHING
+ #define FABLE_RETAIL_CTCCARRYING_GETALLCARRIEDTHINGS
+diff --git a/rebuild/src/compiled/00/69/CCreatureActionBase_FrameUpdate_00694020.cpp b/rebuild/src/compiled/00/69/CCreatureActionBase_FrameUpdate_00694020.cpp
+index f2a419db90..258dd16756 100644
+--- a/rebuild/src/compiled/00/69/CCreatureActionBase_FrameUpdate_00694020.cpp
++++ b/rebuild/src/compiled/00/69/CCreatureActionBase_FrameUpdate_00694020.cpp
+@@ -29,8 +29,7 @@
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTCHASTE
+ #define FABLE_RETAIL_CTCHASTE_UNSET_INLINE
+-#define FABLE_RETAIL_STLP_TREE_ERASE
+-#define FABLE_RETAIL_STLP_TREE_ERASE_KEY
++#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY
+ #include "fable_compiler.h"
+ #include "fable_string.h"
+ #include "engine/ETCInterfaceType.h"
+diff --git a/rebuild/src/compiled/00/78/CCreatureActionHeroLoadRangedWeapon_FinishAction_0078b640.cpp b/rebuild/src/compiled/00/78/CCreatureActionHeroLoadRangedWeapon_FinishAction_0078b640.cpp
+index 08a961911f..3fc1f2091f 100644
+--- a/rebuild/src/compiled/00/78/CCreatureActionHeroLoadRangedWeapon_FinishAction_0078b640.cpp
++++ b/rebuild/src/compiled/00/78/CCreatureActionHeroLoadRangedWeapon_FinishAction_0078b640.cpp
+@@ -23,8 +23,7 @@
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTCHASTE
+ #define FABLE_RETAIL_CTCHASTE_UNSET_INLINE
+-#define FABLE_RETAIL_STLP_TREE_ERASE
+-#define FABLE_RETAIL_STLP_TREE_ERASE_KEY
++#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY
+ #include "fable_compiler.h"
+ #include "fable_string.h"
+ #include "engine/ETCInterfaceType.h"
+diff --git a/rebuild/src/compiled/00/8c/CCreatureActionTrollGroundPound_FinishAction_008c7480.cpp b/rebuild/src/compiled/00/8c/CCreatureActionTrollGroundPound_FinishAction_008c7480.cpp
+index b5f499c50d..ca65900a33 100644
+--- a/rebuild/src/compiled/00/8c/CCreatureActionTrollGroundPound_FinishAction_008c7480.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionTrollGroundPound_FinishAction_008c7480.cpp
+@@ -21,8 +21,7 @@
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTCHASTE
+ #define FABLE_RETAIL_CTCHASTE_UNSET_INLINE
+-#define FABLE_RETAIL_STLP_TREE_ERASE
+-#define FABLE_RETAIL_STLP_TREE_ERASE_KEY
++#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY
+ #include "fable_compiler.h"
+ #include "fable_string.h"
+ #include "engine/ETCInterfaceType.h"
