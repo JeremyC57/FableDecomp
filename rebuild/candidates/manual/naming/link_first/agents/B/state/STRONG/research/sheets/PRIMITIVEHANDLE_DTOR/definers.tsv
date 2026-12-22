@@ -1,0 +1,140 @@
+row	copy	length	class text	called by (besides ??_G of the handle)
+0041ab40	equal	93	local model	-
+0041b800	WRONG: releases nothing	5	local model	-
+0041c680	differs	60	shared header	-
+0041c690	differs	60	shared header	-
+0041c6a0	differs	60	shared header	-
+0041c6b0	differs	60	shared header	-
+0041c6c0	differs	60	shared header	-
+0041c6d0	differs	60	shared header	-
+0041c6e0	differs	60	shared header	-
+0041c6f0	differs	60	shared header	-
+0043a570	equal	93	shared header	-
+0043b570	equal	93	shared header	-
+00441cb0	equal	93	shared header	-
+00441ee0	equal	93	shared header	-
+00442350	differs	62	local model	-
+00442da0	equal	93	shared header	-
+00442f00	equal	93	shared header	-
+00443890	equal	93	shared header	-
+004439c0	equal	93	shared header	-
+00443f90	differs	60	shared header	-
+00444f20	equal	93	shared header	-
+00485d30	differs	66	local model	-
+004c0050	WRONG: releases nothing	5	local model	-
+004c4160	equal	93	shared header	-
+004c5690	equal	93	local model	-
+004dc737	WRONG: releases nothing	5	local model	-
+004dc991	WRONG: releases nothing	5	local model	-
+004dc9d2	differs	89	local model	-
+004dd728	differs	89	local model	-
+004de44d	differs	89	local model	-
+004df14b	WRONG: releases nothing	5	local model	-
+004e160c	differs	89	local model	-
+005424b0	equal	93	local model	-
+00543b40	differs	60	shared header	-
+00543c70	differs	60	shared header	-
+005482d0	WRONG: releases nothing	5	local model	-
+00548350	WRONG: releases nothing	5	local model	-
+005483c0	equal	93	local model	-
+00548530	differs	60	shared header	-
+00548540	differs	60	shared header	-
+0054eac0	equal	93	shared header	-
+0054ec50	differs	60	shared header	-
+0054ec60	differs	60	shared header	-
+0054ec70	differs	60	shared header	-
+0054f5c0	WRONG: releases nothing	5	local model	-
+0054f6e0	equal	93	local model	-
+00550010	differs	60	shared header	-
+00550020	differs	60	shared header	-
+00550230	equal	93	local model	-
+00550c10	differs	60	shared header	-
+00550c20	differs	60	shared header	-
+0057cdb5	WRONG: releases nothing	5	local model	-
+005814e5	differs	89	local model	-
+005b6a2d	equal	93	shared header	-
+005b7049	equal	93	shared header	-
+005bb37d	differs	60	shared header	-
+005bbba5	differs	47	shared header	-
+005bbcbe	differs	47	shared header	-
+005bbfd6	equal	93	shared header	-
+005ed940	differs	60	local model	-
+006414a0	differs	60	shared header	-
+00641ae0	differs	60	shared header	-
+00641c30	differs	60	shared header	-
+00642390	equal	93	shared header	-
+00645292	differs	47	shared header	-
+00647575	equal	93	shared header	-
+0064e978	differs	60	shared header	?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimiti
+006507d5	differs	47	shared header	?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimiti
+006509f8	differs	47	shared header	?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimiti
+00650e98	differs	47	shared header	?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimiti
+00651a7e	WRONG: releases nothing	5	local model	-
+00651b04	differs	47	shared header	?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimiti
+00652f0a	equal	93	shared header	-
+00652fa4	differs	47	shared header	-
+00657d60	equal	93	shared header	-
+00707440	equal	93	shared header	-
+0071afe0	WRONG: releases nothing	5	local model	-
+0071b120	equal	93	local model	-
+00727d00	differs	60	shared header	-
+00731ea0	differs	60	shared header	-
+007464a0	differs	60	shared header	-
+0076e620	WRONG: releases nothing	5	local model	-
+00770ac0	equal	93	shared header	-
+0077b350	differs	60	shared header	-
+0077ba40	differs	60	shared header	-
+0077bec0	differs	60	shared header	-
+0077c4d0	differs	60	shared header	-
+0079d110	equal	93	local model	-
+0079d360	differs	60	shared header	-
+007a6760	differs	60	shared header	-
+007ca830	WRONG: releases nothing	5	local model	-
+007ca8e0	equal	93	local model	-
+007e15c0	differs	60	shared header	-
+00839940	differs	71	shared header	-
+00953630	WRONG: releases nothing	5	local model	-
+009536d0	equal	93	local model	-
+00af0380	WRONG: releases nothing	5	local model	-
+00af10e0	equal	93	local model	-
+00af5090	equal	93	shared header	-
+00af5430	equal	93	shared header	-
+00afb7c0	WRONG: releases nothing	5	local model	-
+00afbbd0	equal	93	local model	-
+00b012e0	differs	60	shared header	??_GCPSCRenderMesh@NParticleEngine@@UAEPAXI@Z
+00b017f0	equal	93	local model	-
+00b1a640	WRONG: releases nothing	5	local model	-
+00b1aeb0	equal	93	local model	-
+00b1dfd0	differs	60	shared header	??_GCPSCDecalRenderer@NParticleEngine@@UAEPAXI@Z
+00b1ffc0	equal	93	local model	-
+00b32e90	differs	62	local model	-
+00b32f20	equal	93	shared header	-
+00b3a180	WRONG: releases nothing	5	local model	-
+00b3a910	WRONG: releases nothing	5	local model	-
+00b3aae0	WRONG: releases nothing	5	local model	-
+00b3ab10	equal	93	local model	-
+00b3acd0	differs	60	shared header	-
+00b3acf0	equal	93	local model	-
+00b935c0	equal	93	local model	-
+00b93660	equal	93	local model	-
+00ba0fc0	equal	93	shared header	-
+00bae160	differs	84	local model	-
+00bbcf70	differs	62	local model	-
+00bbdcb0	differs	62	local model	-
+00bdfd80	equal	93	local model	-
+00bf12a0	equal	93	shared header	-
+00bf18b0	equal	93	shared header	-
+00bfa920	equal	93	shared header	-
+00bfaae0	equal	93	local model	-
+00bfaba0	equal	93	local model	-
+00bfacc0	equal	93	local model	-
+00bfad90	equal	93	shared header	-
+00bfb590	equal	93	local model	-
+00bfbbc0	WRONG: releases nothing	5	local model	-
+00bfbbf0	equal	93	local model	-
+00bfbc80	WRONG: releases nothing	5	local model	-
+00bfbd80	WRONG: releases nothing	5	local model	-
+0121f590	differs	60	shared header	-
+0121f5c0	differs	60	shared header	-
+01229fc0	differs	60	shared header	-
+0122a010	differs	60	shared header	-
