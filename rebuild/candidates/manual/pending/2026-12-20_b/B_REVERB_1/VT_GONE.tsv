@@ -1,0 +1,4 @@
+address	head_table	emitter	emitter_table
+00c74360	??_7CDspOps@@6B@	00c74360	??_7CReverbFns@@6B@
+00c88a30	??_7CVtable_012bf1f4@@6B@	00c88a30	??_7CReverbFnsSSE@@6B@
+012167d0	??_7CDspOps@@6B@	00c74360	??_7CReverbFns@@6B@

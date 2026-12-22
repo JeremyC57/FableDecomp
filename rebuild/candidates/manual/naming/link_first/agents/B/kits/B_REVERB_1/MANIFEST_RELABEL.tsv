@@ -1,0 +1,20 @@
+address	module	name	manifest_name_now	manifest_module_now
+00c73fb0	CReverbFns	Type	sub_00c73fb0	_global
+00c74130	CReverbFns	ScaleSamples	ScaleRampCopy	CDspOps
+00c740b0	CReverbFns	ScaleSamples	ScaleRamp	CDspOps
+00c74030	CReverbFns	ScaleSamples	ScaleCopy	CDspOps
+00c73fc0	CReverbFns	ScaleSamples	Scale	CDspOps
+00c741c0	CReverbFns	AddSamples	Add	CDspOps
+00c742c0	CReverbFns	ScaleAddSamples	MixRamp	CDspOps
+00c74230	CReverbFns	ScaleAddSamples	Mix	CDspOps
+00c88a40	CReverbFnsSSE	Type	sub_00c88a40	_global
+00c88bf0	CReverbFnsSSE	ScaleSamples	ScaleCopyRamped	CMixKernelsSSE
+00c88b20	CReverbFnsSSE	ScaleSamples	ScaleRamped	CMixKernelsSSE
+00c88ab0	CReverbFnsSSE	ScaleSamples	ScaleCopy	CMixKernelsSSE
+00c88a50	CReverbFnsSSE	ScaleSamples	Scale	CMixKernelsSSE
+00c88cd0	CReverbFnsSSE	AddSamples	Add	CMixKernelsSSE
+00c88d80	CReverbFnsSSE	ScaleAddSamples	MixRamped	CMixKernelsSSE
+00c88d10	CReverbFnsSSE	ScaleAddSamples	Mix	CMixKernelsSSE
+00c763c0	CReverbFns	operator new	TailJmp_operator_new_00c763c0	_global
+00c763d0	CReverbFns	operator delete	TailJmp_InformOfEvent_00c763d0	_global
+00c88a30	CReverbFnsSSE	CReverbFnsSSE	CVtable_012bf1f4	CVtable_012bf1f4

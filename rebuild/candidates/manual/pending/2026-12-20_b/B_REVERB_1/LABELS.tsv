@@ -1,0 +1,20 @@
+address	name	evidence
+00c73fb0	CReverbFns::Type	GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj: relocation 0 of the table ??_7CReverbFns@@6B@; retail table 0x012BF02C has this address in slot 0
+00c74130	CReverbFns::ScaleSamples	GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj: relocation 1 of the table ??_7CReverbFns@@6B@; retail table 0x012BF02C has this address in slot 1
+00c740b0	CReverbFns::ScaleSamples	GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj: relocation 2 of the table ??_7CReverbFns@@6B@; retail table 0x012BF02C has this address in slot 2
+00c74030	CReverbFns::ScaleSamples	GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj: relocation 3 of the table ??_7CReverbFns@@6B@; retail table 0x012BF02C has this address in slot 3
+00c73fc0	CReverbFns::ScaleSamples	GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj: relocation 4 of the table ??_7CReverbFns@@6B@; retail table 0x012BF02C has this address in slot 4
+00c741c0	CReverbFns::AddSamples	GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj: relocation 5 of the table ??_7CReverbFns@@6B@; retail table 0x012BF02C has this address in slot 5
+00c742c0	CReverbFns::ScaleAddSamples	GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj: relocation 6 of the table ??_7CReverbFns@@6B@; retail table 0x012BF02C has this address in slot 6
+00c74230	CReverbFns::ScaleAddSamples	GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj: relocation 7 of the table ??_7CReverbFns@@6B@; retail table 0x012BF02C has this address in slot 7
+00c88a40	CReverbFnsSSE::Type	GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj: relocation 0 of the table ??_7CReverbFnsSSE@@6B@; retail table 0x012BF1F4 has this address in slot 0
+00c88bf0	CReverbFnsSSE::ScaleSamples	GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj: relocation 1 of the table ??_7CReverbFnsSSE@@6B@; retail table 0x012BF1F4 has this address in slot 1
+00c88b20	CReverbFnsSSE::ScaleSamples	GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj: relocation 2 of the table ??_7CReverbFnsSSE@@6B@; retail table 0x012BF1F4 has this address in slot 2
+00c88ab0	CReverbFnsSSE::ScaleSamples	GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj: relocation 3 of the table ??_7CReverbFnsSSE@@6B@; retail table 0x012BF1F4 has this address in slot 3
+00c88a50	CReverbFnsSSE::ScaleSamples	GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj: relocation 4 of the table ??_7CReverbFnsSSE@@6B@; retail table 0x012BF1F4 has this address in slot 4
+00c88cd0	CReverbFnsSSE::AddSamples	GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj: relocation 5 of the table ??_7CReverbFnsSSE@@6B@; retail table 0x012BF1F4 has this address in slot 5
+00c88d80	CReverbFnsSSE::ScaleAddSamples	GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj: relocation 6 of the table ??_7CReverbFnsSSE@@6B@; retail table 0x012BF1F4 has this address in slot 6
+00c88d10	CReverbFnsSSE::ScaleAddSamples	GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj: relocation 7 of the table ??_7CReverbFnsSSE@@6B@; retail table 0x012BF1F4 has this address in slot 7
+00c763c0	CReverbFns::operator new	GameCODA SDK 2.10 CODAApi.lib ReverbFns.obj defines ??2CReverbFns@@SAPAXI@Z, a jump to CodaMalloc; CreateSharedOps 0x00C74360 calls it for both kernel classes
+00c763d0	CReverbFns::operator delete	GameCODA SDK 2.10 CODAApi.lib ReverbFns.obj defines ??3CReverbFns@@SAXPAX@Z, a jump to CodaFree; the destructor 0x00C74450 calls it for the kernel object
+00c88a30	CReverbFnsSSE::CReverbFnsSSE	GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj defines ??0CReverbFnsSSE@@QAE@XZ: it stores the table 0x012BF1F4; ReverbDspModule.obj calls it from CreateProcessor, as retail 0x00C74360 does
