@@ -1,0 +1,24 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00433227	B7	self	self	hand_port	??$GFSerialiseVectorBinaryOut@VCCharString@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	00433227	
+00595a06	B7	self	self	hand_port	?SetMainMenuDefName@CFrontEndManager@NUISystem@@IAEXABVCCharString@@@Z	00595a06	
+006c3e80	B7	self	self	hand_port	?UpdateFadingThings@CTCFadeOutAndIn@@AAEXXZ	006c3e80	
+006c4270	B7	binder	binder	hand_port	??$__find_if@PAV?$CIntelligentPointer@VCThing@@@@VCIsThingDead@@@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@0VCIsThingDead@@ABUrandom_access_iterator_tag@0@@Z	006c3e80	
+00700400	B7	self	self	hand_port	?Match@CReactionMatch_Sphere@@UAEMABVCOpinionSet@@@Z	00700400	
+0075c280	B7	self	self	hand_port	?TransformVector@CTCCameraPointDefinitionBase@@IBE?AVC3DVector@@ABV2@PBVCRightHandedSet@@@Z	0075c280	
+00770d60	B7	self	self	hand_port	?resize@?$vector@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@V?$allocator@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@@2@@std@@QAEXI@Z	00770d60	
+00770790	B7	binder	binder	hand_port	?erase@?$vector@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@V?$allocator@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@@2@@std@@QAEPAV?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@2@PAV32@0@Z	00770d60	
+004db5bb	B7	binder	binder	hand_port	??1?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAE@XZ	00770d60	
+00770990	B7	binder	binder	hand_port	?_M_fill_insert@?$vector@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@V?$allocator@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@@2@@std@@QAEXPAV?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@2@IABV32@@Z	00770d60	
+009cd330	B7	self	self	hand_port	?WriteData@CBankFile@@AAEXKAAVCDataInputStream@@KK@Z	009cd330	
+009964e0	B7	binder	binder	hand_port	?CopyTo@CDataInputStream@@QAEXAAVCDataOutputStream@@K@Z	009cd330	
+009ccb20	B7	binder	binder	hand_port	?WritePadding@CBankFile@@AAEXK@Z	009cd330	
+009d1320	B7	self	self	hand_port	?UpdateEntry@CBankFile@@QAEXKAAVCDataInputStream@@K0K_N@Z	009d1320	
+009cd330	B7	binder	binder	hand_port	?WriteData@CBankFile@@AAEXKAAVCDataInputStream@@KK@Z	009d1320	
+00a0b320	B7	self	self	hand_port	?SetPerspectiveTransform@CRenderManagerCore@@QAEXMMMM@Z	00a0b320	
+00a62f30	B7	self	self	hand_port	?MoveResource@CMovableResourceMemoryPool@@MAEXPAXJ00K@Z	00a62f30	
+00a75da0	B7	self	self	hand_port	?CalculateChildrenNeighbours@CNavQuadTreeNode@@MAEXXZ	00a75da0	
+00a75fc0	B7	self	self	hand_port	?MakeRegion@CNavQuadTreeNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	00a75fc0	
+00a76010	B7	self	self	hand_port	?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavQuadTreeNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	00a76010	
+00a77d60	B7	self	self	hand_port	?SaveToFile@CNavQuadTreeNode@@MBEXAAVCAFile@@ABV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_NABVC2DVector@@@Z	00a77d60	
+00a778d0	B7	binder	binder	hand_port	?SaveToFile@CANavQuadTreeNode@@MBEXAAVCAFile@@ABV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_NABVC2DVector@@@Z	00a77d60	
+00a7f830	B7	binder	binder	hand_port	??$find@PBVCANavQuadTreeNode@@@?$_Rb_tree@PBVCANavQuadTreeNode@@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Select1st@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@U?$less@PBVCANavQuadTreeNode@@@3@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Const_traits@U?$pair@QBVCANavQuadTreeNode@@J@std@@@2@@1@ABQBVCANavQuadTreeNode@@@Z	00a77d60	

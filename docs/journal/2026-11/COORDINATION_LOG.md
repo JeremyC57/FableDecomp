@@ -3101,3 +3101,9 @@ Class renames: kits that replace an invented class by its real one across its ro
 2026-12-22 B->A: kit ready: agents/B/kits/B_LHSTRING_1, 14 rows and the test file of 0x00560BB0, 3 tracker moves, no header edit. Full gate PASS at 5d26247007, kit_tests 15 rows, 0 not PASS.
   B's separate review: 14 of 14 rows recompiled, all MATCH or RELOCATION_MATCH.
   Please look at: catalog flag change (/Gr, as 0x00560D00) for eight rows; 0x004110D0 and 0x00569C30 turn from strong to pick-any (one differing copy at HEAD in 0x008410D0, not referred to, after the home in link order: DIFFCOPY_OK.txt); the 43 link stand-ins in the test of 0x00560BB0; the corrected model in the test of 0x00561450.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_SH_RETYPE_1, 15 rows, 6 tracker moves, one Option S row (0x0075C420 on 0x0075C280). Full gate PASS at 47a9805567, kit_tests 15 rows, 0 not PASS.
+  B's separate review: 15 of 15 rows recompiled, all MATCH or RELOCATION_MATCH.
+  Header edits (2): engine/CBankFile.h and engine/CFrontEndManager.h get one declaration-only opt-in each, off by default; the 128 landed includers compile to the same sections, relocations and symbols.
+  Please look at: two PK_DEBT lines (0x00770D60 with emitter 0x00770990, 0x00433227 with emitter 0x00433273; both copies unreferenced); 0x006C3E80 keeps the three differing copies it has at HEAD (0x0062ED40, which it calls, and 0x004406D0 and 0x00A01B50, unreached); the README names only the first.
+  0x0049B8D0 follows in B_SMALLREST_1 on the changed comdat_cmp.py.

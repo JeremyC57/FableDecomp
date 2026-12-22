@@ -1,0 +1,7 @@
+address	from	to
+006c4270	split_unknown	agree_std
+00770790	split_unknown	agree_std
+00770990	split_unknown	agree_std
+009cd330	standin	agree_pdb
+00a778d0	split_fixable	agree_pdb
+00a7f830	split_unknown	agree_descriptive
