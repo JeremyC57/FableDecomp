@@ -2788,3 +2788,4 @@ date	account	item	kind	status	note
 2026-12-22	B	rebuild/include/stlport/fable_containers.h	naming	claimed	B_STRONG_31B: add-only opt-in FABLE_RETAIL_STLP_PAIR_LONG_FILL_N_SPEED_OWNER
 2026-12-22	A	stlport/fable_containers.h	header	released	the claim of 2026-12-16 ended with P4B_STL2 (f1567a4cd2); add-only opt-ins, off by default, below the last line of the present text, are free; name them here first
 2026-12-22	B	rebuild/include/engine/ThingAlive.h	naming	claimed	B_THINGALIVE_1: five add-only opt-ins FABLE_RETAIL_IS_THING_ALIVE_{THING,CONSTTHING,CREATUREBASE,PLAYERCREATURE,THINGPTR}_SPEED_OWNER
+2026-12-22	B	009d5df0,00add1c0,00add240,0040dce0,004cc340,0047d9e3,0047e941,00583a92,005be119,005c36c2,005c552c,00788229,008e7040,007a91a0,008258d0	naming	claimed	B_DELDTOR_3 (009d5df0 00add1c0 00add240) and B_THINGALIVE_1 (the others)
