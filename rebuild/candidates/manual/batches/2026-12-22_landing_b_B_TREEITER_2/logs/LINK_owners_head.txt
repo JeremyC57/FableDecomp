@@ -1,0 +1,11 @@
+rc=145 LNK2005/LNK1169 lines=10
+006856c0.obj : error LNK2005: "public: struct CRetailTreeIterator & __thiscall CRetailTreeIterator::Increment(void)" (?Increment@CRetailTreeIterator@@QAEAAU1@XZ) already defined in 00565d50.obj
+006c3090.obj : error LNK2005: "public: struct CRetailTreeIterator & __thiscall CRetailTreeIterator::Decrement(void)" (?Decrement@CRetailTreeIterator@@QAEAAU1@XZ) already defined in 005662b0.obj
+006da140.obj : error LNK2005: "public: struct CRetailTreeIterator & __thiscall CRetailTreeIterator::Decrement(void)" (?Decrement@CRetailTreeIterator@@QAEAAU1@XZ) already defined in 005662b0.obj
+006e6650.obj : error LNK2005: "public: struct CRetailTreeIterator & __thiscall CRetailTreeIterator::Decrement(void)" (?Decrement@CRetailTreeIterator@@QAEAAU1@XZ) already defined in 005662b0.obj
+006f00f0.obj : error LNK2005: "public: struct CRetailTreeIterator & __thiscall CRetailTreeIterator::Decrement(void)" (?Decrement@CRetailTreeIterator@@QAEAAU1@XZ) already defined in 005662b0.obj
+00835010.obj : error LNK2005: "public: struct CRetailTreeIterator & __thiscall CRetailTreeIterator::Decrement(void)" (?Decrement@CRetailTreeIterator@@QAEAAU1@XZ) already defined in 005662b0.obj
+00a20fe0.obj : error LNK2005: "public: struct CRetailTreeIterator & __thiscall CRetailTreeIterator::Decrement(void)" (?Decrement@CRetailTreeIterator@@QAEAAU1@XZ) already defined in 005662b0.obj
+00a7e730.obj : error LNK2005: "public: struct CRetailTreeIterator & __thiscall CRetailTreeIterator::Decrement(void)" (?Decrement@CRetailTreeIterator@@QAEAAU1@XZ) already defined in 005662b0.obj
+00be0310.obj : error LNK2005: "public: struct CRetailTreeIterator & __thiscall CRetailTreeIterator::Decrement(void)" (?Decrement@CRetailTreeIterator@@QAEAAU1@XZ) already defined in 005662b0.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_b_B_TREEITER_2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

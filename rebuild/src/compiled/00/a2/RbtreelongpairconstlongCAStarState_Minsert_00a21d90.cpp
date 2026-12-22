@@ -1,5 +1,5 @@
 // _Rb_tree<long, pair<const long, CAStarState>>::_M_insert(x, y, v, w) -- link a new A* state node under parent y (left or right by the hint and key order), then rebalance
-// Leaf: ?_M_insert@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@2@0@Z
+// Leaf: ?_M_insert@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@2@0@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A21D90, 180 bytes, `ret 14h`. Callers 0x00A22203 / 0x00A2223B (the tree's
 //   insert_unique paths). The catalog label "RBTree_InsertNodeAStar" is descriptive.
 // Identity: the tree under CNavigatorAStar's state map (map<long, CAStarState>, node 0x28; see _M_erase 0x00A21640).
@@ -65,7 +65,8 @@ typedef _Rb_global<bool> _Rb_global_inst;
 struct _Rb_tree_base_iterator {
     _Rb_tree_node_base* _M_node;
 };
-template <class _Value> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
+template <class T> struct _Nonconst_traits;            // defined in stlport/fable_containers.h; only the name is needed here
+template <class _Value, class Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
     _Rb_tree_iterator(_Rb_tree_node_base* __x) { _M_node = __x; }
     _Rb_tree_iterator(const _Rb_tree_iterator& __it) { _M_node = __it._M_node; }
 };
@@ -73,7 +74,7 @@ template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Al
 class _Rb_tree {
 public:
     typedef _Rb_tree_node<_Value>* _Link_type;
-    typedef _Rb_tree_iterator<_Value> iterator;
+    typedef _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> > iterator;
     typedef _Value value_type;
     _STLP_alloc_proxy<_Link_type, allocator<_Rb_tree_node<_Value> > > _M_header;
     unsigned int _M_node_count;

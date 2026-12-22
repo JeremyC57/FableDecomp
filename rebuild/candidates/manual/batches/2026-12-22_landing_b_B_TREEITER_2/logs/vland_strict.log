@@ -1,0 +1,61 @@
+addr       parity           behav  name
+00565d50   WARN STANDIN_LEAF ??E?$_Rb_tree_iterator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@2@@std@@QAEAAU01@XZ (catalog CRetailTreeIterator::Increment; names another function)
+00565d50   MATCH            PASS   Increment
+0056a680   RELOCATION_MATCH PASS   operator[]
+006da140   WARN STANDIN_LEAF ??F?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@QAEAAU01@XZ (catalog CRetailTreeIterator::Decrement; names another function)
+006da140   MATCH            PASS   Decrement
+006f00f0   WARN STANDIN_LEAF ??F?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@@2@@std@@QAEAAU01@XZ (catalog CRetailTreeIterator::Decrement; names another function)
+006f00f0   MATCH            PASS   Decrement
+00835560   WARN RELOC_NAME: ??F?$_Rb_tree_iterator@PAXU?$_Nonconst_traits@PAX@std@@@std@@QAEAAU01@XZ -> 00835010 labelled 'CRetailTreeIterator::Decrement'
+00835560   RELOCATION_MATCH PASS   InsertUnique_CRetailTree_00835560
+00a7e730   WARN STANDIN_LEAF ??F?$_Rb_tree_iterator@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Nonconst_traits@U?$pair@QBVCANavQuadTreeNode@@J@std@@@2@@std@@QAEAAU01@XZ (catalog CRetailTreeIterator::Decrement; names another function)
+00a7e730   MATCH            PASS   Decrement
+
+WINS: 6
+  00565d50 MATCH CRetailTreeIterator::??E?$_Rb_tree_iterator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@2@@std@@QAEAAU01@XZ
+  0056a680 RELOCATION_MATCH std::map<long, vector<pair<long, CWideString> > >::??A?$map@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@U?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@4@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@@std@@QAEAAV?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@1@ABW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@Z
+  006da140 MATCH CRetailTreeIterator::??F?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@QAEAAU01@XZ
+  006f00f0 MATCH CRetailTreeIterator::??F?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@@2@@std@@QAEAAU01@XZ
+  00835560 RELOCATION_MATCH _unattributed::?insert_unique@?$_Rb_tree@PAXPAXU?$_Identity@PAX@std@@U?$less@PAX@2@V?$allocator@PAX@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@PAXU?$_Nonconst_traits@PAX@std@@@std@@_N@2@ABQAX@Z
+  00a7e730 MATCH CRetailTreeIterator::??F?$_Rb_tree_iterator@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Nonconst_traits@U?$pair@QBVCANavQuadTreeNode@@J@std@@@2@@std@@QAEAAU01@XZ
+addr       parity           behav  name
+005662b0   WARN STANDIN_LEAF ??F?$_Rb_tree_iterator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@2@@std@@QAEAAU01@XZ (catalog CRetailTreeIterator::Decrement; names another function)
+005662b0   MATCH            PASS   Decrement
+006856c0   WARN STANDIN_LEAF ??E?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@U?$_Const_traits@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@2@@std@@QAEAAU01@XZ (catalog CRetailTreeIterator::Increment; names another function)
+006856c0   MATCH            PASS   Increment
+006e6650   WARN STANDIN_LEAF ??F?$_Rb_tree_iterator@U?$pair@$$CBJVCScriptConversation@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@QAEAAU01@XZ (catalog CRetailTreeIterator::Decrement; names another function)
+006e6650   MATCH            PASS   Decrement
+00835010   WARN STANDIN_LEAF ??F?$_Rb_tree_iterator@PAXU?$_Nonconst_traits@PAX@std@@@std@@QAEAAU01@XZ (catalog CRetailTreeIterator::Decrement; names another function)
+00835010   MATCH            PASS   Decrement
+00a20fe0   WARN STANDIN_LEAF ??F?$_Rb_tree_iterator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@QAEAAU01@XZ (catalog CRetailTreeIterator::Decrement; names another function)
+00a20fe0   MATCH            PASS   Decrement
+00ad4480   WARN RELOC_NAME: ??F?$_Rb_tree_iterator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@QAEAAU01@XZ -> 00ad1800 labelled 'CRetailTreeIterator::Decrement'
+00ad4480   RELOCATION_MATCH PASS   InsertUnique_CRetailTree_00ad4480
+
+WINS: 6
+  005662b0 MATCH CRetailTreeIterator::??F?$_Rb_tree_iterator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@2@@std@@QAEAAU01@XZ
+  006856c0 MATCH CRetailTreeIterator::??E?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@U?$_Const_traits@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@2@@std@@QAEAAU01@XZ
+  006e6650 MATCH CRetailTreeIterator::??F?$_Rb_tree_iterator@U?$pair@$$CBJVCScriptConversation@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@QAEAAU01@XZ
+  00835010 MATCH CRetailTreeIterator::??F?$_Rb_tree_iterator@PAXU?$_Nonconst_traits@PAX@std@@@std@@QAEAAU01@XZ
+  00a20fe0 MATCH CRetailTreeIterator::??F?$_Rb_tree_iterator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@QAEAAU01@XZ
+  00ad4480 RELOCATION_MATCH _unattributed::?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@2@@Z
+addr       parity           behav  name
+0056a170   WARN RELOC_NAME: ??F?$_Rb_tree_iterator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@2@@std@@QAEAAU01@XZ -> 005662b0 labelled 'CRetailTreeIterator::Decrement'
+0056a170   RELOCATION_MATCH PASS   InsertUnique_CRetailTree_0056a170
+006c3090   WARN STANDIN_LEAF ??F?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@2@@std@@QAEAAU01@XZ (catalog CRetailTreeIterator::Decrement; names another function)
+006c3090   MATCH            PASS   Decrement
+006e6f70   WARN RELOC_NAME: ??F?$_Rb_tree_iterator@U?$pair@$$CBJVCScriptConversation@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@QAEAAU01@XZ -> 006e6650 labelled 'CRetailTreeIterator::Decrement'
+006e6f70   RELOCATION_MATCH PASS   InsertUnique_CRetailTree_006e6f70
+00835270   RELOCATION_MATCH PASS   _M_insert
+00a221b0   WARN RELOC_NAME: ??F?$_Rb_tree_iterator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@QAEAAU01@XZ -> 00a20fe0 labelled 'CRetailTreeIterator::Decrement'
+00a221b0   RELOCATION_MATCH PASS   InsertUnique_CRetailTree_00a221b0
+00be0310   WARN STANDIN_LEAF ??F?$_Rb_tree_iterator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@QAEAAU01@XZ (catalog CRetailTreeIterator::Decrement; names another function)
+00be0310   MATCH            PASS   Decrement
+
+WINS: 6
+  0056a170 RELOCATION_MATCH _unattributed::?insert_unique@?$_Rb_tree@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Select1st@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@U?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@4@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@2@@Z
+  006c3090 MATCH CRetailTreeIterator::??F?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@2@@std@@QAEAAU01@XZ
+  006e6f70 RELOCATION_MATCH _unattributed::?insert_unique@?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@U?$pair@$$CBJVCScriptConversation@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBJVCScriptConversation@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBJVCScriptConversation@@@2@@Z
+  00835270 RELOCATION_MATCH std::_Rb_tree::?_M_insert@?$_Rb_tree@PAXPAXU?$_Identity@PAX@std@@U?$less@PAX@2@V?$allocator@PAX@2@@std@@AAE?AU?$_Rb_tree_iterator@PAXU?$_Nonconst_traits@PAX@std@@@2@PAU_Rb_tree_node_base@2@0ABQAX0@Z
+  00a221b0 RELOCATION_MATCH _unattributed::?insert_unique@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@2@@Z
+  00be0310 MATCH CRetailTreeIterator::??F?$_Rb_tree_iterator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@QAEAAU01@XZ

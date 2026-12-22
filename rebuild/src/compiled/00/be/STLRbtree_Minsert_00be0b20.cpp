@@ -1,5 +1,5 @@
 // std::_Rb_tree::_M_insert(_Rb_tree_node_base* x, _Rb_tree_node_base* y, const value_type& v, _Rb_tree_node_base* w) -- (the static map tree of pair<const long, CEngineStaticMapFileBlockManager::CFileBlock>) link a new file-block node under parent y (left when y is the header, or w is null and x is set or the key is smaller; else right), fix the header's root/leftmost/rightmost, rebalance and count it; returns the iterator through the hidden pointer
-// Leaf: ?_M_insert@?$_Rb_tree@
+// Leaf: ?_M_insert@?$_Rb_tree@JU?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Select1st@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@2@0@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCPPointerInfo members DeleteFunction->DeleteFunc are the header CCPPointerInfo's (same offsets).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BE0B20, 194 bytes (+ int3 padding), `__fastcall`, hidden iterator result + 4
 // arguments (`ret 14h`). The manifest label "predicate_tree_insert_node" is descriptive. Callers: the landed insert_unique
@@ -69,7 +69,8 @@ struct _Rb_tree_base_iterator {
         }
     }
 };
-template <class V> struct _Rb_tree_iterator : _Rb_tree_base_iterator {
+template <class T> struct _Nonconst_traits;            // defined in stlport/fable_containers.h; only the name is needed here
+template <class V, class Traits> struct _Rb_tree_iterator : _Rb_tree_base_iterator {
     _Rb_tree_iterator(_Rb_tree_node_base* x) { _M_node = x; }
     _Rb_tree_iterator(const _Rb_tree_iterator& it) { _M_node = it._M_node; }
     _Rb_tree_iterator& operator++() { _M_increment(); return *this; }
@@ -83,7 +84,7 @@ template <class T1, class T2> inline void _Copy_Construct(T1* p, const T2& value
 template <class K, class V, class KoV, class C, class A> class _Rb_tree {
 public:
     typedef _Rb_tree_node<V>*     _Link_type;
-    typedef _Rb_tree_iterator<V>  iterator;
+    typedef _Rb_tree_iterator<V, _Nonconst_traits<V> >  iterator;
     _Rb_tree_node_base* _M_header;                         // +0 (the alloc proxy's data)
     unsigned int        _M_node_count;                     // +4
     C                   _M_key_compare;                    // +8

@@ -1,39 +1,15 @@
-// CRetailTreeIterator::Decrement() -- red-black tree iterator operator--: predecessor node
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006F00F0, oracle length 79 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov eax,ecx ; push edi ; mov edi,[eax] ; cmp byte ptr [edi],0 ; jne L ; mov ecx,[edi+4] ; cmp [ecx+4],edi ; jne L ; mov edi,[edi+0Ch] ; mov [eax],edi ; pop edi ; ret ; L: push esi ; mov esi,[edi+8] ; test esi,esi ; je P ; (descend right from the left child) ; mov [eax],esi ; pop esi ; pop edi ; ret ; P: (climb while node is its parent's left) ; pop esi ; mov [eax],edx ; pop edi ; ret
-// Dinkumware-shaped `_Dec` on the retail node {flag, parent, left, right, value}: the head node
-// (flag 0 and parent->parent == node) steps to its right child (the maximum); a node with a left
-// child goes to the rightmost node of that subtree; otherwise it climbs while it is its parent's
-// left child. Returns `*this`. Every instantiation emits a byte-identical copy; this file is the
-// copy at this address. One of 72 bodies of this shape.
-struct CRetailTreeIterator {
-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; };
-    node* current;
-    CRetailTreeIterator& Decrement();
-};
-
-CRetailTreeIterator& CRetailTreeIterator::Decrement()
-{
-    node* p = current;
-    if (p->flag == 0 && p->parent->parent == p)
-        p = p->right;
-    else if (p->left) {
-        node* q = p->left;
-        while (q->right)
-            q = q->right;
-        p = q;
-    }
-    else {
-        node* q = p->parent;
-        while (p == q->left) {
-            p = q;
-            q = q->parent;
-        }
-        p = q;
-    }
-    current = p;
-    return *this;
-}
+// std map<CCharString, CCombatSequenceBase* (__fastcall*)(CThingCreatureBase&, CThingCreatureBase&)> tree -- STLport 4.6 _tree.h iterator pre-decrement (_Rb_global::_M_decrement expanded)
+// Leaf: ??F?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@@2@@std@@QAEAAU01@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006F00F0, 79 bytes.
+// Identity: only caller insert_unique 006f2940 (landed, binds this name); Ego_r layout CCombatManager.RegisteredCombatSequences
+// Model: the shared stlport/fable_map.h and the element type's shared header; the explicit instantiation emits the member as its own COMDAT.
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+#include "fable_string.h"
+#include "stlport/fable_map.h"
+class CCombatSequenceBase;
+class CThingCreatureBase;
+template std::_Rb_tree_iterator<std::pair<CCharString const, CCombatSequenceBase* (__fastcall*)(CThingCreatureBase&, CThingCreatureBase&) >, std::_Nonconst_traits<std::pair<CCharString const, CCombatSequenceBase* (__fastcall*)(CThingCreatureBase&, CThingCreatureBase&) > > >& std::_Rb_tree_iterator<std::pair<CCharString const, CCombatSequenceBase* (__fastcall*)(CThingCreatureBase&, CThingCreatureBase&) >, std::_Nonconst_traits<std::pair<CCharString const, CCombatSequenceBase* (__fastcall*)(CThingCreatureBase&, CThingCreatureBase&) > > >::operator--();

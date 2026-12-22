@@ -1,5 +1,5 @@
 // std::_Rb_tree<CCharString, std::pair<const CCharString, CArray<CMeshDataBank::CLipSyncEntry>>, ...>::_M_insert(_Rb_tree_node_base* x, _Rb_tree_node_base* y, const value_type& v, _Rb_tree_node_base* w) -- link a new node for v under y (left or right by key order) and rebalance; returns the new node's iterator
-// Leaf: ?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@2@0@Z
+// Leaf: ?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@2@0@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00a2dc90, 250 bytes, thiscall, iterator result through the hidden pointer, `ret 14h`.
 // Identity (proven): its callers are the tree's insert_unique 0x00A2DD90 (landed) and the hinted insert_unique 0x00A2DEF0 (family L056) of CMeshDataBank::LipSyncAnimations (Ego_r.pdb map<CCharString, CArray<CMeshDataBank::CLipSyncEntry> >).
 // Callees: malloc 0x00BFEA0E, CCharString::CCharString(const CCharString&) 0x0099EC30, std::vector<CMeshDataBank::CLipSyncEntry>::vector(const vector&) 0x00A2B970 (bound; CArray's implicit copy),
@@ -76,7 +76,8 @@ template <class Dummy> struct _Rb_global {
     static void __cdecl _Rebalance(_Rb_tree_node_base* x, _Rb_tree_node_base*& root);   // 0x0042971D
 };
 typedef _Rb_global<bool> _Rb_global_inst;
-template <class V> struct _Rb_tree_iterator {
+template <class T> struct _Nonconst_traits;            // defined in stlport/fable_containers.h; only the name is needed here
+template <class V, class Traits> struct _Rb_tree_iterator {
     _Rb_tree_node_base* _M_node;
     _Rb_tree_iterator(_Rb_tree_node_base* x) : _M_node(x) {}
 };
@@ -85,7 +86,7 @@ template <class K, class V, class KoV, class C, class A> class _Rb_tree {
 public:
     typedef _Rb_tree_node_base* _Base_ptr;
     typedef _Rb_tree_node<V>*   _Link_type;
-    typedef _Rb_tree_iterator<V> iterator;
+    typedef _Rb_tree_iterator<V, _Nonconst_traits<V> > iterator;
     _Base_ptr    _M_header;                              // +0x00
     unsigned int _M_node_count;                          // +0x04
     C            _M_key_compare;

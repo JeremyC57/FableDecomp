@@ -1,0 +1,2 @@
+stand-in 00b2f060 -> 00b2ef70 ?_M_create_node@?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@ | home self ?BuyNode@CRetailTree_00b2ef70@@QAEPAUSNode_00b2ef70@@ABUSValue_00b2ef7
+CALLTARGETS B_TREEITER_2: 71 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

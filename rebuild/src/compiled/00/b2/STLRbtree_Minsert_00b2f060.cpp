@@ -1,5 +1,5 @@
 // std::_Rb_tree::_M_insert(_Rb_tree_node_base* x, _Rb_tree_node_base* y, const pair<const pair<long,long>, CEngineTextureMorph>& v, _Rb_tree_node_base* w) -- STLport node insert of the surface-composition manager's map<pair<long,long>, CEngineTextureMorph>: create the node, link it left or right of y (keeping leftmost/rightmost), rebalance and count
-// Leaf: ?_M_insert@
+// Leaf: ?_M_insert@?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@U?$_Nonconst_traits@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@0@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B2F060, length 206 bytes, `ret 14h` (hidden iterator result + four arguments).
 // Callers: insert_unique @ 0x00B2F130 (two sites) and the hinted insert @ 0x00B2F240 (six sites).
 // Identity: same tree as _M_find 0x00B2E630 / _M_lower_bound 0x00B2E830 / insert_unique 0x00B2F130 (Ego_r.pdb:
@@ -69,7 +69,8 @@ template <class Dummy> struct _Rb_global {
     static void __cdecl _Rebalance(_Rb_tree_node_base* x, _Rb_tree_node_base*& root);   // 0x0042971D
 };
 
-template <class Value> struct _Rb_tree_iterator {
+template <class T> struct _Nonconst_traits;            // defined in stlport/fable_containers.h; only the name is needed here
+template <class Value, class Traits> struct _Rb_tree_iterator {
     _Rb_tree_node_base* _M_node;
     _Rb_tree_iterator(_Rb_tree_node_base* x) : _M_node(x) { }
 };
@@ -77,7 +78,7 @@ template <class Value> struct _Rb_tree_iterator {
 template <class Key, class Value, class KeyOfValue, class Compare, class Alloc> class _Rb_tree {
 public:
     typedef _Rb_tree_node<Value> _Node;
-    typedef _Rb_tree_iterator<Value> iterator;
+    typedef _Rb_tree_iterator<Value, _Nonconst_traits<Value> > iterator;
     _Rb_tree_node_base* _M_header;               // +0x00
     size_t _M_node_count;                        // +0x04
     Compare _M_key_compare;                      // +0x08

@@ -1,5 +1,5 @@
 // std::_Rb_tree::_M_insert(_Rb_tree_node_base* x, _Rb_tree_node_base* y, const value_type& v, _Rb_tree_node_base* w) -- (set<void*>) STLport 4.6 node insert: create a node for v, link it left or right of y, fix root / leftmost / rightmost, rebalance, count, return the iterator
-// Leaf: ?_M_insert@?$_Rb_tree@PAXPAXU?$_Identity@PAX@std@@U?$less@PAX@2@V?$allocator@PAX@2@@std@@QAE?AU?$_Rb_tree_iterator@PAXU?$_Nonconst_traits@PAX@std@@@2@PAU_Rb_tree_node_base@2@0ABQAX0@Z
+// Leaf: ?_M_insert@?$_Rb_tree@PAXPAXU?$_Identity@PAX@std@@U?$less@PAX@2@V?$allocator@PAX@2@@std@@AAE?AU?$_Rb_tree_iterator@PAXU?$_Nonconst_traits@PAX@std@@@2@PAU_Rb_tree_node_base@2@0ABQAX0@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00835270, 179 bytes (+ int3 padding to 192), thiscall `ret 14h` (the hidden
 //   iterator result pointer first, then x, y, &v, w).
 // Identity (proven): set<void*>; evidence: its callers are the set's insert_unique 0x00835560, called by 0x00833A10, a (bool, void*) thiscall that inserts into or erases from the set at this+0x1CC and then sets bit 1 of the byte at +0x1C8 to `size() != 0` -- Ego_r.pdb's CThingAICreature: the bitfield byte at +0x1F8 (bit 1 AISuspended) followed by Suspenders, set<void*> (CThingManager::SetSuspendAllAI 0x0051F980 calls it per creature)
@@ -91,6 +91,7 @@ public:
     }
     static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(((_Link_type)__x)->_M_value_field); }
 
+private:
     iterator _M_insert(_Base_ptr __x, _Base_ptr __y, const value_type& __v, _Base_ptr __w = 0);
 };
 

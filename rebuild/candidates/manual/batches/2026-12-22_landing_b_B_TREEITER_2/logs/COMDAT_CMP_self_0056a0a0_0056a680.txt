@@ -1,0 +1,11 @@
+selection	2	2	same
+size	202	202	same
+value	0	0	same
+bytes	032d9fa7f7912e62b019def4a1a82a1d498b8c91	032d9fa7f7912e62b019def4a1a82a1d498b8c91	same
+relocs	5	5	same
+  reloc	+2d	type 20	_malloc
+  reloc	+4a	type 20	??0?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@QAE@ABV01@@Z
+  reloc	+60	type 20	_malloc
+  reloc	+7d	type 20	??0?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@QAE@ABV01@@Z
+  reloc	+af	type 20	?_Rebalance@?$_Rb_global@_N@std@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+IDENTICAL
