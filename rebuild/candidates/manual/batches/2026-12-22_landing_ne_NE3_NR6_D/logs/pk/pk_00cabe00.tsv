@@ -1,0 +1,5 @@
+# leaf ??0CVsyncCallbackTimer_00cabe00@@QAE@PAUCSource_00cabe00@@PBU0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0?$CGenericList@VCBasePin@@@@QAE@PAG@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?AddTail@?$CGenericList@VCBasePin@@@@QAEHPAV1@@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L546
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CVsyncCallbackTimer_00cabe00@@QAE@PAUCSource_00cabe00@@PBU0@@Z

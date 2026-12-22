@@ -1,0 +1,32 @@
+addr       parity           behav  name
+00c56370   WARN RELOC_NAME: ??1CMixerHandle@@QAE@XZ -> 00c716c0 labelled 'Audio_MixerHandle_Close'
+00c56370   WARN STANDIN_LEAF ??1CSalOpenAL@@UAE@XZ (catalog CAudioContext::~CAudioContext; names another function)
+00c56370   RELOCATION_MATCH PASS   ~CAudioContext
+00c5d790   WARN SHARED_HEADER_AVAILABLE CCreatureAction_SummonerFlameSlice (engine/CCreatureAction_SummonerFlameSlice.h)
+00c5d790   RELOCATION_MATCH PASS   ~CCreatureAction_SummonerFlameSlice
+01216258   RELOCATION_MATCH PASS   Unwind@01216258
+
+WINS: 3
+  00c56370 RELOCATION_MATCH CAudioContext::??1CSalOpenAL@@UAE@XZ
+  00c5d790 RELOCATION_MATCH CCreatureAction_SummonerFlameSlice::??1CCreatureAction_SummonerFlameSlice@@QAE@XZ
+  01216258 RELOCATION_MATCH _global::??1CSalOpenAL@@UAE@XZ
+addr       parity           behav  name
+00c565d0   WARN RELOC_NAME: ??1CSalOpenAL@@UAE@XZ -> 00c56370 labelled 'CAudioContext::~CAudioContext'
+00c565d0   RELOCATION_MATCH PASS   vfunc_0
+00c6d350   RELOCATION_MATCH PASS   vfunc_0
+01216310   RELOCATION_MATCH PASS   Unwind@01216310
+
+WINS: 3
+  00c565d0 RELOCATION_MATCH CVtable_012b8c18::??_GCSalOpenAL@@UAEPAXI@Z
+  00c6d350 RELOCATION_MATCH CVtable_012bed7c::??_GCSalRenderPanDelay@@UAEPAXI@Z
+  01216310 RELOCATION_MATCH _global::Unwind@01216310
+addr       parity           behav  name
+00c5d550   WARN STANDIN_LEAF ??0CSalMutex@@QAE@XZ (catalog CFireEffectCreationSet::CFireEffectCreationSet; names another function)
+00c5d550   RELOCATION_MATCH PASS   CFireEffectCreationSet
+01216250   RELOCATION_MATCH PASS   Unwind@01216250
+01216318   RELOCATION_MATCH PASS   Unwind@01216318
+
+WINS: 3
+  00c5d550 RELOCATION_MATCH CVtable_012b8fc8::??0CSalMutex@@QAE@XZ
+  01216250 RELOCATION_MATCH _global::??1CSalOpenAL@@UAE@XZ
+  01216318 RELOCATION_MATCH _global::??1CCreatureAction_SummonerFlameSlice@@QAE@XZ

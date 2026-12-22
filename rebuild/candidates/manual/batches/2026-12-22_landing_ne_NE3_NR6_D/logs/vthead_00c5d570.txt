@@ -1,0 +1,2 @@
+??_7CCriticalSectionOwner_012B8FC8@@6B@ retail vftable not found
+GATE2 BAD

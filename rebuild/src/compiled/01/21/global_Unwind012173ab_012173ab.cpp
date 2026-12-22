@@ -5,4 +5,6 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x012173AB, oracle length 11 bytes.
 // Grade: landed -- byte-exact (the parent's object, funclet block offset 0xb) and the parent's
 //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+// Leaf: ??1CMsgThread@@QAE@XZ
+// Flags: /O2 /Oy /W3 /EHsc
 #include "../src/compiled/00/cb/unattributed_CAudioWorker00cb0f10dtor_00cb0f10.cpp"

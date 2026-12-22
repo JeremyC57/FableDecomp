@@ -1,0 +1,2 @@
+??_7CVsyncCallbackTimer_00cabe00@@6B@ retail vftable not found
+GATE2 BAD

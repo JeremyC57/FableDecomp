@@ -1,0 +1,25 @@
+moves 22 expected 22
+
+MOVE	00c33110	standin	->	agree_descriptive	1	??_VCCodaObjectBase@@SAXPAX@Z
+MOVE	00c445b0	standin	->	agree_descriptive	1	?GetEffectiveGain@CCoda2DSource@@UBEMXZ
+MOVE	00c4d1d1	agree_descriptive	->	-	None	None
+MOVE	00c53ad0	standin	->	agree_descriptive	1	??1CReverbConstants@@UAE@XZ
+MOVE	00c53ae0	standin	->	agree_descriptive	1	??_GCReverbConstants@@UAEPAXI@Z
+MOVE	00c55f00	standin	->	agree_descriptive	1	?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ
+MOVE	00c56370	split_unknown	->	agree_descriptive	1	??1CSalOpenAL@@UAE@XZ
+MOVE	00c56420	split_unknown	->	agree_unverified	1	?Release@CAudioContext@@QAEXXZ
+MOVE	00c56490	agree_unverified	->	agree_descriptive	1	?Release@CSalOpenAL@@UAEXXZ
+MOVE	00c565d0	standin	->	agree_descriptive	1	??_GCSalOpenAL@@UAEPAXI@Z
+MOVE	00c5d550	agree_pdb	->	agree_descriptive	1	??0CSalMutex@@QAE@XZ
+MOVE	00c5d570	standin	->	agree_descriptive	1	??1CSalMutex@@UAE@XZ
+MOVE	00c5d5b0	standin	->	agree_descriptive	1	??_GCSalMutex@@UAEPAXI@Z
+MOVE	00c6cac0	split_unknown	->	agree_descriptive	1	??1CSalRenderPanDelay@@UAE@XZ
+MOVE	00c6d350	standin	->	agree_descriptive	1	??_GCSalRenderPanDelay@@UAEPAXI@Z
+MOVE	00c71710	split_unknown	->	agree_unverified	1	??0CAudioContextEAX@@QAE@XZ
+MOVE	00ca4870	standin	->	agree_descriptive	1	??1CCritSec@@QAE@XZ
+MOVE	00ca7a10	standin	->	agree_descriptive	1	??1?$CGenericList@VCBasePin@@@@QAE@XZ
+MOVE	00cb1540	split_unknown	->	agree_std	1	?AddTail@CBaseList@@QAEHPAV1@@Z
+MOVE	01216230	standin	->	agree_std	1	?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ
+MOVE	01216250	agree_unverified	->	agree_std	1	??1CSalOpenAL@@UAE@XZ
+MOVE	01216258	agree_unverified	->	agree_std	1	??1CSalOpenAL@@UAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

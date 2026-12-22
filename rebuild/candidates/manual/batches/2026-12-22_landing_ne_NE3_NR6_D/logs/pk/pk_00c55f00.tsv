@@ -1,0 +1,5 @@
+# leaf ?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??2CAudioContextEAX@@SAPAXI@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??3CAudioContextEAX@@SAXPAX@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L812
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ

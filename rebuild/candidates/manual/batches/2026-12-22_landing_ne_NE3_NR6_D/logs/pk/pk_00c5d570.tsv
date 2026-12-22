@@ -1,0 +1,3 @@
+# leaf ??1CSalMutex@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	strong	21	-	n	n	?Destroy@?A0xb89bf445@@YAXPAVCSalMutex@@@Z
+EQ	EQ	00c5d5b0	b,c	pickany	41	41	n	y	??_GCSalMutex@@UAEPAXI@Z

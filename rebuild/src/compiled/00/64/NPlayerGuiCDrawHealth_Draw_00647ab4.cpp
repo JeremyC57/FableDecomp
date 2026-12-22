@@ -3,7 +3,7 @@
 // Naming (NF524, 2026-11-30; T1 pool line 563, R522-1): FABLE_RETAIL_CTCHASTE_HP28_GETACTIONSPEEDMULTIPLIER_CONST (HP28 opt-in in
 //   engine/CTCHaste.h) declares CTCHaste::GetActionSpeedMultiplier const, so the callee is the PDB spelling
 //   ?GetActionSpeedMultiplier@CTCHaste@@QBEMXZ (Ego_r.pdb + FableWin.pdb; retail 0x007FFFB0), was ..QAEMXZ.
-// Flags: default. The original GUI translation unit optimises for size.
+// Compiled with the default flags. The original GUI translation unit optimises for size.
 // Inline-budget: retail calls IS_THING_ALIVE at 0043DBF0. The secondary HasTC and bitset owners use their speed-built bodies.
 // Inline-budget: the retail potion block copies the original colour inline. The original PeekTC lookups expand at all three sites.
 // Fidelity: the two-component GFToScreen copy uses the same size mode as its original GUI owner, 00643BE2.

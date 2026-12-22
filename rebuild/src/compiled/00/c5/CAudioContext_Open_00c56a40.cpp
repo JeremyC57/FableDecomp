@@ -1,5 +1,7 @@
-// CAudioContext::Open(unsigned long reserved, const SAudioDeviceDesc* desc) -- vtable slot 1 of libpk's OpenAL context: refuse any device GUID but GUID_NULL (-9); start OpenAL when no DLL is loaded yet (Initialise, inlined); then set up the listener, select distance exponent 1 through slot 7, clear +0x108, open the system mixer of the chosen OpenAL device at full volume, count the open and return 0 (-9 when no OpenAL DLL could be loaded)
-// Leaf: ?Open@CAudioContext@@UAEJKPBUSAudioDeviceDesc@@@Z
+// CSalOpenAL::Create(const _CRESOURCEDESC* resource, const CPLATFORMDESC* desc) -- vtable slot 1 of libpk's OpenAL context: refuse any device GUID but GUID_NULL (-9); start OpenAL when no DLL is loaded yet (Initialise, inlined); then set up the listener, select distance exponent 1 through slot 7, clear +0x108, open the system mixer of the chosen OpenAL device at full volume, count the open and return 0 (-9 when no OpenAL DLL could be loaded)
+// Leaf: ?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+// Name: descriptive, one source (GameCODA SDK 2.10 CODAApi.lib, SalOpenAL.obj ??_7CSalOpenAL@@6B@): slot 1 of the class table 0x012B8C18.
+//   The helpers keep their landed CAudioContext names, so the body reaches them through a cast of `this`.
 // Flags: /GS
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C56A40, 656 bytes, thiscall `ret 8`, /GS (cookie 0x0139C8A8, check 0x00BFE9F9),
 // frame 0x350 (the inlined Initialise's path, device name and WIN32_FIND_DATAA).
@@ -17,6 +19,11 @@
 // Shape: Initialise is the landed body, defined `inline` in the TU: VC7.1 expands it at this one call (no flag). The two
 // -9 exits share one block at the function end only in the nested form (GUID ok -> load -> module ok -> return 0, then a
 // single `return -9`); two early `return -9`s keep the second one on the fall-through (grade 1).
+#define FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE   // CPLATFORMDESC of engine/CodaPlatformDesc.h
+#define FABLE_RETAIL_CSALOPENAL_CREATE_VOICE
+#define FABLE_RETAIL_CSALOPENAL_VIRTUAL_SLOTS
+#include "engine/CSalOpenAL.h"
+#include "engine/CodaPlatformDesc.h"
 #include <string.h>
 typedef unsigned int size_t;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentDirectoryA(unsigned long length, char* buffer);   // IAT 0x0143FD78
@@ -51,13 +58,8 @@ __inline long StringCchCatA(char* pszDest, unsigned int cchDest, const char* psz
     return hr;
 }
 
-typedef struct _GUID { unsigned long Data1; unsigned short Data2; unsigned short Data3; unsigned char Data4[8]; } GUID;
 extern "C" const GUID GUID_NULL;                    // 0x012C0694 (uuid.lib)
 
-struct SAudioDeviceDesc {
-    unsigned char _pad00[0x10];
-    const GUID*   pDeviceGuid;                      // +0x10 (0 or GUID_NULL = the default OpenAL device)
-};
 
 struct CAudioMixer {                                // the +0x110 member (landed 0x00C71430 / 0x00C71640)
     void*         Mixer;
@@ -68,7 +70,7 @@ struct CAudioMixer {                                // the +0x110 member (landed
 
 struct CAudioContext {                              // vtable 0x012B8C18
     virtual ~CAudioContext();                       // slot 0 (0x00C565D0 deleting)
-    virtual long Open(unsigned long reserved, const SAudioDeviceDesc* desc);    // slot 1
+    virtual void v01();                             // slot 1: CSalOpenAL::Create below
     virtual void v02();
     virtual void v03();
     virtual void v04();
@@ -156,17 +158,18 @@ inline bool CAudioContext::Initialise(bool force)
     }
     return false;
 }
-long CAudioContext::Open(unsigned long reserved, const SAudioDeviceDesc* desc)
+int CSalOpenAL::Create(const _CRESOURCEDESC* resource, const CPLATFORMDESC* desc)
 {
-    if (!desc->pDeviceGuid || memcmp(desc->pDeviceGuid, &GUID_NULL, sizeof(GUID)) == 0) {
-        if (!Module)
-            Initialise(false);
-        if (Module) {
-            InitialiseListener();
-            SetDistanceExponent(1);
-            m_distanceModel = 0;
-            if (DeviceName && m_mixer.EnumerateAndOpenDevice(DeviceName))
-                m_mixer.SetVolume(1.0f);
+    CAudioContext* context = (CAudioContext*)this;
+    if (!desc->pGuid || memcmp(desc->pGuid, &GUID_NULL, sizeof(GUID)) == 0) {
+        if (!context->Module)
+            context->Initialise(false);
+        if (context->Module) {
+            context->InitialiseListener();
+            SetHeadroom(1);
+            context->m_distanceModel = 0;
+            if (context->DeviceName && context->m_mixer.EnumerateAndOpenDevice(context->DeviceName))
+                context->m_mixer.SetVolume(1.0f);
             ++g_AudioContext.RefCount;
             return 0;
         }

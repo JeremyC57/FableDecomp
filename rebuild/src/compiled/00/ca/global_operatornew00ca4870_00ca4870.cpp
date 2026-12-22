@@ -1,15 +1,13 @@
-// operator_new(void*) -- `__fastcall` wrapper over the one-argument `__stdcall` import @ 0x0143FDE4
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CA4870, oracle length 8 bytes.
-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); the batch README records the lane verdict.
-//
-// Retail bytes:  push ecx ; call dword ptr [0x143fde4] ; ret 
-// Tiny-body shape `CallImport`: the register argument is pushed to a `__stdcall` import (callee
-// cleans the slot). The IAT slot 0x0143FDE4 is KERNEL32.dll!DeleteCriticalSection (__imp__DeleteCriticalSection@4),
-// which returns nothing, so the wrapper returns void; the wrapper's own name is descriptive.
-extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void*);   // IAT slot 0x0143FDE4
+// CCritSec::~CCritSec() -- delete the critical section
+// Leaf: ??1CCritSec@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00CA4870.
+// Name: DirectShow base classes, wxutil.h: `~CCritSec() { DeleteCriticalSection(&m_CritSec); }` (inline there, emitted out of line).
 
-void __fastcall operator_new_00ca4870(void* argument)
-{
-    DeleteCriticalSection(argument);
+#define FABLE_RETAIL_CCRITSEC_DTOR
+#include "engine/CBaseVideoRenderer.h"
+
+#pragma inline_depth(0)
+namespace {   // Fidelity: scaffolding, not retail (the smallest use of the inline destructor, so that this object emits it; never called)
+void Destroy(CCritSec* object) { object->CCritSec::~CCritSec(); }
 }
+#pragma inline_depth()

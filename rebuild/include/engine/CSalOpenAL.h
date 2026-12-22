@@ -1,7 +1,7 @@
 #ifndef FABLE_CSAL_OPENAL_H
 #define FABLE_CSAL_OPENAL_H
-#include "CodaEnvironment.h"
-#include "EAX40.h"
+#include "engine/CodaEnvironment.h"
+#include "engine/EAX40.h"
 #ifdef FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
 #include "engine/CodaPCM.h"
 #include "engine/KernelStreaming.h"
@@ -34,6 +34,13 @@ public:virtual ~CSalHw();
  virtual class CSalVoice* Create3DVoice()=0;
 #endif
 };
+#ifdef FABLE_RETAIL_CSALOPENAL_DESTRUCTOR
+inline CSalHw::~CSalHw(){}
+struct CMixerHandle {                                      // the member at +0x110 (catalog Audio_MixerHandle_Close); class not known
+ unsigned char _body[8];
+ ~CMixerHandle();                                          // 0x00C716C0
+};
+#endif
 // Layout: SDK CSalOpenAL members; native resolver and global object prove +e8/+f0.
 // This retail library version has one extra pointer before those SDK slots.
 // Entire 0x1b0 native object is preserved; unmodelled API pointers remain opaque.
@@ -561,7 +568,18 @@ private:
 #endif
 #else
  void* m_hModule;
+#ifdef FABLE_RETAIL_CSALOPENAL_DESTRUCTOR
+// Opt-in (row 0x00C56370 ??1CSalOpenAL@@UAE@XZ; the default layout branch only): the entry points and members the destructor uses, at
+// the offsets of retail's code; the member names follow the SDK's m_p<Function> (descriptive).
+ void* m_pOpenDevice;                                      // +0x08
+ void* m_pCreateContext;                                   // +0x0C
+ unsigned char (__cdecl* m_pMakeContextCurrent)(void*);    // +0x10 "alcMakeContextCurrent"
+ void* m_pCloseDevice;                                     // +0x14
+ void (__cdecl* m_pDestroyContext)(void*);                 // +0x18 "alcDestroyContext"
+ unsigned char Opaque01c[0xcc];
+#else
  unsigned char Opaque008[0xe0];
+#endif
  void* (__cdecl* m_pGetProcAddress)(unsigned char*);
  unsigned char Opaque0ec[4];
  int (__cdecl* m_pEAXSet)(const GUID*,unsigned int,unsigned int,void*,unsigned int);
@@ -569,7 +587,16 @@ private:
  int (__cdecl* m_pEAXGet)(const GUID*,unsigned int,unsigned int,void*,unsigned int);
  unsigned char Opaque0f8[0xb8];
 #else
+#ifdef FABLE_RETAIL_CSALOPENAL_DESTRUCTOR
+ unsigned char Opaque0f4[8];
+ void* m_pDevice;                                          // +0xFC
+ void* m_pContext;                                         // +0x100
+ unsigned char Opaque104[0x0c];
+ CMixerHandle m_mixer;                                     // +0x110
+ unsigned char Opaque118[0x98];
+#else
  unsigned char Opaque0f4[0xbc];
+#endif
 #endif
 #endif
 };

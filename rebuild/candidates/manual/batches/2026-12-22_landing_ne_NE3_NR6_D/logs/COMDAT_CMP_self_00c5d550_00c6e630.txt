@@ -1,0 +1,8 @@
+selection	2	2	same
+size	23	23	same
+value	0	0	same
+bytes	b2a7468a7338ddb4935079fc917f0fb28c3ecfa0	b2a7468a7338ddb4935079fc917f0fb28c3ecfa0	same
+relocs	2	2	same
+  reloc	+9	type 6	??_7CSalMutex@@6B@
+  reloc	+f	type 6	__imp__InitializeCriticalSection@4
+IDENTICAL

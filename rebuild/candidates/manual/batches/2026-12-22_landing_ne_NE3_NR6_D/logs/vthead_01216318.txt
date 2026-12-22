@@ -1,0 +1,12 @@
+??_7CActionBase_00c5d790@@6B@ retail vftable not found
+01216318.obj ??_7CCreatureAction_SummonerFlameSlice@@6B@ retail 01264214 slots 6 BAD notes 0
+  0 BAD 006f81a0 ?v00@CActionBase_00c5d790@@UAEXXZ want ?CCreatureAction_SummonerFlameSlice_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+  1 BAD 0099a400 ?v01@CCreatureAction_SummonerFlameSlice@@UAEXXZ want ?Validate@CBaseObject@@UBEXXZ
+  2 BAD 00692db0 ?v02@CCreatureAction_SummonerFlameSlice@@UAEXXZ want ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+  3 BAD 008cafa0 ?v03@CCreatureAction_SummonerFlameSlice@@UAEXXZ want ?PerformAction@CCreatureAction_SummonerFlameSlice@@UAEXXZ
+  4 BAD 008cad10 ?v04@CCreatureAction_SummonerFlameSlice@@UAEXXZ want ?FinishAction@CCreatureAction_SummonerFlameSlice@@UAEXXZ
+  5 BAD 00692850 ?Release@CCreatureAction_SummonerFlameSlice@@UAEXXZ want ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ
+  RETAIL_LONGER next dword 0062ea00 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 74, 6 emitted (our table is short)
+??_7CSectionHolder_00c5d790@@6B@ retail vftable not found
+GATE2 BAD

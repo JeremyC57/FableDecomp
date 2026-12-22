@@ -1,0 +1,5 @@
+# leaf ?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??2CAudioContextEAX@@SAPAXI@Z
+EQ	EQ	00c33100	a	pickany	5	5	y	y	??3CAudioContextEAX@@SAXPAX@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L813
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ

@@ -1,0 +1,7 @@
+# leaf ??1CAudioContext@@UAE@XZ  source_a=yes  EH funclet slice
+EQ	EQ	00c3c830	b,c	pickany	7	7	n	n	??1CCodaObjectBase@@UAE@XZ
+EQ	EQ	00c3c840	c	pickany	31	31	n	y	??_GCCodaObjectBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L374
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L375
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CAudioContext@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCAudioContext@@UAEPAXI@Z

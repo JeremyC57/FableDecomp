@@ -1,0 +1,10 @@
+00c55f00	??2CAudioContextEAX@@SAPAXI@Z	listed: unbooked, unreached
+00c55f00	??3CAudioContextEAX@@SAXPAX@Z	listed: unbooked, unreached
+00c56370	??1CSalHw@@UAE@XZ	listed: unbooked, unreached
+00c565d0	??1CSalHw@@UAE@XZ	listed: unbooked, unreached
+00cabe00	??0?$CGenericList@VCBasePin@@@@QAE@PAG@Z	listed: unbooked, unreached
+00cabe00	?AddTail@?$CGenericList@VCBasePin@@@@QAEHPAV1@@Z	listed: unbooked, unreached
+01216230	??2CAudioContextEAX@@SAPAXI@Z	listed: unbooked, unreached
+01216258	??1CSalHw@@UAE@XZ	listed: unbooked, unreached
+01217020	??0?$CGenericList@VCBasePin@@@@QAE@PAG@Z	listed: unbooked, unreached
+01217020	?AddTail@?$CGenericList@VCBasePin@@@@QAEHPAV1@@Z	listed: unbooked, unreached

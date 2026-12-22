@@ -1,0 +1,7 @@
+# leaf ??1CCreatureAction_SummonerFlameSlice@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CActionBase_00c5d790@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1CSectionHolder_00c5d790@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?DoRelease@CCreatureAction_SummonerFlameSlice@@QAEXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L356
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L357
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CCreatureAction_SummonerFlameSlice@@QAE@XZ

@@ -1,0 +1,20 @@
+orphan check: 15 symbols to census (--symbols)
+orphan check: operator ??_VCCodaObjectBase@@SAXPAX@Z: 21985 class-token rows, 33 define or spell it (preprocessed text)
+orphan check: 591 landed candidate objects
+orphan check: preprocessor cache 22335 hits, 225 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 591 hits, 0 compiled ($S/orphan_cache)
+  ??0CSalMutex@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CGenericList@VCBasePin@@@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CCritSec@@QAE@XZ: 12 landed objects define or reference it, 12 not cleared
+  ??1CReverbConstants@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1CSalMutex@@UAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??1CSalOpenAL@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCReverbConstants@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCSalMutex@@UAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_GCSalOpenAL@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSalRenderPanDelay@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_VCCodaObjectBase@@SAXPAX@Z: 5 landed objects define or reference it, 5 not cleared
+  ?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetEffectiveGain@CCoda2DSource@@UBEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release@CSalOpenAL@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared

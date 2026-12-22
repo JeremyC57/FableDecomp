@@ -60,6 +60,9 @@ public:
     CBaseList(unsigned short* pName);               // 0x00CB12E0
     ~CBaseList();                                   // 0x00CB1890
     void RemoveAll();                               // 0x00CB1340
+#ifdef FABLE_RETAIL_CBASELIST_ADDTAIL_LIST
+    int AddTail(CBaseList* pList);                  // 0x00CB1540 (wxlist.h: BOOL AddTail(__in CBaseList *pList))
+#endif
     POSITION Next(POSITION pos) const;              // 0x00CB1280
     POSITION Prev(POSITION pos) const;              // 0x00CB12A0
 protected:
@@ -72,13 +75,17 @@ protected:
     void* RemoveHeadI();                            // 0x00CB1900
     void* RemoveTailI();                            // 0x00CB1910
 };
-FABLE_STATIC_ASSERT(sizeof(CBaseList) == 0x18);
+FABLE_STATIC_ASSERT_AT(75, sizeof(CBaseList) == 0x18);
 
 // wxlist.h: the typed list over CBaseList; its members are inline wrappers of the protected internals.
 template <class OBJECT> class CGenericList : public CBaseList {
 public:
     CGenericList(unsigned short* pName, int iItems) : CBaseList(pName, iItems) {}
     CGenericList(unsigned short* pName) : CBaseList(pName) {}
+#ifdef FABLE_RETAIL_CBASELIST_ADDTAIL_LIST
+    ~CGenericList();                                // declared only: 0x00CA7A10 (CGenericList<CBasePin>) is out of line in retail
+    int AddTail(CGenericList<OBJECT>* pList) { return CBaseList::AddTail((CBaseList*)pList); }
+#endif
     OBJECT* GetNext(POSITION& rp) const { return (OBJECT*)GetNextI(rp); }
     OBJECT* Get(POSITION pos) const { return (OBJECT*)GetI(pos); }
     POSITION Find(OBJECT* pObj) const { return FindI(pObj); }

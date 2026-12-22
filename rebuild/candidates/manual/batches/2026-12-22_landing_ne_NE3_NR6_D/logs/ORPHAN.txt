@@ -1,0 +1,24 @@
+orphan check: 19 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14452 live self addresses added)
+orphan check: 19 symbols lose their last address
+orphan check: 30315 landed candidate objects
+orphan check: preprocessor cache 30281 hits, 34 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 30273 hits, 42 compiled ($S/orphan_cache)
+  ??0C3DAnimationUtil_00c55f00@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CVsyncCallbackTimerInfo_00cabe00@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CAudioContext@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??2C3DAnimationUtil_00c55f00@@SAPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CAudioContext@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CCriticalSectionOwner_012B8FC8@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CSectionHolder_00c5d790@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b89c4@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b8fc8@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_GCVtable_012b89c4@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c56370@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c6cac0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CopyFrom@CVsyncCallbackTimerInfo_00cabe00@@QAEXPBU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Create_C3DAnimationUtil_00c55f00@@YAPAUC3DAnimationUtil_00c55f00@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Get@T@@QAEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Invoke_00c56370@AutoTinyThunkTarget@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Sub_Cleanup@@YIXPAUSub@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?T_Base@@YIXPAUT@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?operator_new_00ca4870@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared

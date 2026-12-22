@@ -1,15 +1,5 @@
-class CLandscapeBackgroundPatch { public:
-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
-    void* vftable;
-};
-
-void __fastcall CLandscapeBackgroundPatch_dtor_00c6cac0(CLandscapeBackgroundPatch* self);
-#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
-
-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
-{
-    CLandscapeBackgroundPatch_dtor_00c6cac0(self);
-    if (flags & 1)
-        CodaFree(self);
-    return self;
-}
+// CSalRenderPanDelay::`scalar deleting destructor'(unsigned int) -- run the destructor, then operator delete when bit 0 of the flags is set
+// Leaf: ??_GCSalRenderPanDelay@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C6D350.
+// Name: slot 0 of the class table 0x012BED7C; the class is that of the destructor 0x00C6CAC0. Compiler-generated: the copy of that unit.
+#include "../src/compiled/00/c6/CVtable012bed7c_CVtable012bed7c_00c6cac0.cpp"
