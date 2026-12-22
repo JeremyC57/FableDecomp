@@ -1,0 +1,4 @@
+00c6d350.n.obj ??_7CSalRenderPanDelay@@6B@ retail 012bed7c slots 5 BAD notes 0
+  0 OK 00c6d350 ??_ECSalRenderPanDelay@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00c6e1d0 is a manifest function start
+GATE2 BAD

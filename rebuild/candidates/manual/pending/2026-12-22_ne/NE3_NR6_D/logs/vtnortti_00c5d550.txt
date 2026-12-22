@@ -1,0 +1,5 @@
+00c5d550 ??_7CSalMutex@@6B@ retail table 012b8fc8 (stored by the row at +9)
+??_7CSalMutex@@6B@ retail 012b8fc8 slots 1 BAD notes 0
+  0 OK 00c5d5b0 ??_ECSalMutex@@UAEPAXI@Z ??_G bytes EQ (41)
+  RETAIL_LONGER next dword 00c5da40 is a manifest function start
+GATE2 BAD

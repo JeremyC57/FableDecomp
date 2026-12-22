@@ -1,0 +1,5 @@
+00c53ad0 ??_7CReverbConstants@@6B@ retail table 012b89c4 (stored by the row at +2)
+00c53ad0.n.obj ??_7CReverbConstants@@6B@ retail 012b89c4 slots 1 BAD notes 0
+  0 OK 00c53ae0 ??_ECReverbConstants@@UAEPAXI@Z ??_G bytes EQ (31)
+  RETAIL_LONGER next dword 00c54780 is a manifest function start
+GATE2 BAD

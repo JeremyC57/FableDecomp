@@ -1,0 +1,34 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c33110	_Forward	??_VCCodaObjectBase@@SAXPAX@Z
+00c53ad0	??1T@@QAE@XZ	??1CReverbConstants@@UAE@XZ	??_7T@@6B@	??_7CReverbConstants@@6B@
+00c53ae0	??_GCVtable_012b89c4@@UAEPAXI@Z	??_GCReverbConstants@@UAEPAXI@Z	??_7CVtable_012b89c4@@6B@	??_7CReverbConstants@@6B@
+00c55f00	?Create_C3DAnimationUtil_00c55f00@@YAPAUC3DAnimationUtil_00c55f00@@XZ	?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ	??2C3DAnimationUtil_00c55f00@@SAPAXI@Z	_CodaMalloc
+00c55f00	?Create_C3DAnimationUtil_00c55f00@@YAPAUC3DAnimationUtil_00c55f00@@XZ	?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ	??0C3DAnimationUtil_00c55f00@@QAE@XZ	??0CAudioContextEAX@@QAE@XZ
+00c55f00	?Create_C3DAnimationUtil_00c55f00@@YAPAUC3DAnimationUtil_00c55f00@@XZ	?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ	__ehhandler$?Create_C3DAnimationUtil_00c55f00@@YAPAUC3DAnimationUtil_00c55f00@@XZ	__ehhandler$?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ
+00c56370	??1CAudioContext@@UAE@XZ	??1CSalOpenAL@@UAE@XZ	??_7CAudioContext@@6B@	??_7CSalOpenAL@@6B@
+00c56370	??1CAudioContext@@UAE@XZ	??1CSalOpenAL@@UAE@XZ	__ehhandler$??1CAudioContext@@UAE@XZ	__ehhandler$??1CSalOpenAL@@UAE@XZ
+00c565d0	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCSalOpenAL@@UAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c56370@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CSalOpenAL@@UAE@XZ
+00c5d550	??0CFireEffectCreationSet@@QAE@XZ	??0CSalMutex@@QAE@XZ	??_7CFireEffectCreationSet@@6B@	??_7CSalMutex@@6B@
+00c5d570	??1CCriticalSectionOwner_012B8FC8@@QAE@XZ	??1CSalMutex@@UAE@XZ	??_7CCriticalSectionOwner_012B8FC8@@6B@	??_7CSalMutex@@6B@
+00c5d5b0	??_GCVtable_012b8fc8@@UAEPAXI@Z	??_GCSalMutex@@UAEPAXI@Z	??_7CVtable_012b8fc8@@6B@	??_7CSalMutex@@6B@
+00c5d790	??1CCreatureAction_SummonerFlameSlice@@QAE@XZ	??1CCreatureAction_SummonerFlameSlice@@QAE@XZ	??_7CSectionHolder_00c5d790@@6B@	??_7CSalMutex@@6B@
+00c6d350	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCSalRenderPanDelay@@UAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c6cac0@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CSalRenderPanDelay@@UAE@XZ
+00ca4870	?operator_new_00ca4870@@YIXPAX@Z	??1CCritSec@@QAE@XZ
+00ca7a10	_Forward	??1?$CGenericList@VCBasePin@@@@QAE@XZ	_ForwardTarget_00cb1890	??1CBaseList@@QAE@XZ
+00cabe00	??0CVsyncCallbackTimer_00cabe00@@QAE@PAUCSource_00cabe00@@PBU0@@Z	??0CVsyncCallbackTimer_00cabe00@@QAE@PAUCSource_00cabe00@@PBU0@@Z	??0CVsyncCallbackTimerInfo_00cabe00@@QAE@J@Z	??0CBaseList@@QAE@PAG@Z
+00cabe00	??0CVsyncCallbackTimer_00cabe00@@QAE@PAUCSource_00cabe00@@PBU0@@Z	??0CVsyncCallbackTimer_00cabe00@@QAE@PAUCSource_00cabe00@@PBU0@@Z	?CopyFrom@CVsyncCallbackTimerInfo_00cabe00@@QAEXPBU1@@Z	?AddTail@CBaseList@@QAEHPAV1@@Z
+00cb0f10	??1CMsgThread@@QAE@XZ	??1CMsgThread@@QAE@XZ
+01216230	?Create_C3DAnimationUtil_00c55f00@@YAPAUC3DAnimationUtil_00c55f00@@XZ	?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ	__ehhandler$?Create_C3DAnimationUtil_00c55f00@@YAPAUC3DAnimationUtil_00c55f00@@XZ	__ehhandler$?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ
+01216230	?Create_C3DAnimationUtil_00c55f00@@YAPAUC3DAnimationUtil_00c55f00@@XZ	?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ	??2C3DAnimationUtil_00c55f00@@SAPAXI@Z	_CodaMalloc
+01216230	?Create_C3DAnimationUtil_00c55f00@@YAPAUC3DAnimationUtil_00c55f00@@XZ	?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ	??0C3DAnimationUtil_00c55f00@@QAE@XZ	??0CAudioContextEAX@@QAE@XZ
+01216250	??1CAudioContext@@UAE@XZ	??1CSalOpenAL@@UAE@XZ	__ehhandler$??1CAudioContext@@UAE@XZ	__ehhandler$??1CSalOpenAL@@UAE@XZ
+01216250	??1CAudioContext@@UAE@XZ	??1CSalOpenAL@@UAE@XZ	??_7CAudioContext@@6B@	??_7CSalOpenAL@@6B@
+01216258	??1CAudioContext@@UAE@XZ	??1CSalOpenAL@@UAE@XZ	__ehhandler$??1CAudioContext@@UAE@XZ	__ehhandler$??1CSalOpenAL@@UAE@XZ
+01216258	??1CAudioContext@@UAE@XZ	??1CSalOpenAL@@UAE@XZ	??_7CAudioContext@@6B@	??_7CSalOpenAL@@6B@
+01216318	??1CCreatureAction_SummonerFlameSlice@@QAE@XZ	??1CCreatureAction_SummonerFlameSlice@@QAE@XZ	??1CSectionHolder_00c5d790@@QAE@XZ	??1CSalMutex@@UAE@XZ
+01216318	??1CCreatureAction_SummonerFlameSlice@@QAE@XZ	??1CCreatureAction_SummonerFlameSlice@@QAE@XZ	??_7CSectionHolder_00c5d790@@6B@	??_7CSalMutex@@6B@
+01217020	??0CVsyncCallbackTimer_00cabe00@@QAE@PAUCSource_00cabe00@@PBU0@@Z	??0CVsyncCallbackTimer_00cabe00@@QAE@PAUCSource_00cabe00@@PBU0@@Z	??1CVsyncCallbackTimerInfo_00cabe00@@QAE@XZ	??1?$CGenericList@VCBasePin@@@@QAE@XZ
+01217020	??0CVsyncCallbackTimer_00cabe00@@QAE@PAUCSource_00cabe00@@PBU0@@Z	??0CVsyncCallbackTimer_00cabe00@@QAE@PAUCSource_00cabe00@@PBU0@@Z	??0CVsyncCallbackTimerInfo_00cabe00@@QAE@J@Z	??0CBaseList@@QAE@PAG@Z
+01217020	??0CVsyncCallbackTimer_00cabe00@@QAE@PAUCSource_00cabe00@@PBU0@@Z	??0CVsyncCallbackTimer_00cabe00@@QAE@PAUCSource_00cabe00@@PBU0@@Z	?CopyFrom@CVsyncCallbackTimerInfo_00cabe00@@QAEXPBU1@@Z	?AddTail@CBaseList@@QAEHPAV1@@Z
+012173a0	??1CMsgThread@@QAE@XZ	??1CMsgThread@@QAE@XZ
+012173ab	??1CMsgThread@@QAE@XZ	??1CMsgThread@@QAE@XZ	??1CCriticalSection_00cb0f10@@QAE@XZ	??1CCritSec@@QAE@XZ

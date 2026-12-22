@@ -1,0 +1,2 @@
+address	field	old	new	evidence
+00c565d0	CompilerFlags	-	/O2 /Oy /W3 /EHsc	0x00C565D0 is the deleting destructor of the unit of 0x00C56370, which is compiled with /EHsc; without it the copy of the destructor has no exception frame (122 bytes, retail 177)

@@ -1,0 +1,7 @@
+Spelling: ??1CReverbConstants@@UAE@XZ
+Leaves: 0x00C4D1D1 (no function there; TABLE_CHANGES.tsv deletes the one binding, witness 0x01216140)
+Home after the kit: 0x00C53AD0 (self of the row in this kit)
+No landed row source matches `CReverbConstants::~CReverbConstants`. Tests that match (each is the test's own double, `CReverbConstants::~CReverbConstants() {}`):
+rebuild/tests/00/c6/CFloatReverbDspEngine_CreateReverbBuffers_00c69a70_test.cpp:24
+rebuild/tests/00/c7/CFloatReverbParameterTranslator_UpdateDecayTimes_00c77800_test.cpp:90
+rebuild/tests/00/c7/CFloatReverbParameterTranslator_UpdateReverbDelay_00c77c80_test.cpp:23
