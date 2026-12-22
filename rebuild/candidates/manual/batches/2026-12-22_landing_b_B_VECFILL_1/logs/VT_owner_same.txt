@@ -1,0 +1,1 @@
+00a5b590 (owner) same verdict as its HEAD object

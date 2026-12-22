@@ -1,5 +1,5 @@
 // COptimisedPrimitive::CollapseSegments(float) -- mark every segment no longer than the threshold and, when any is marked, retire the faces that belong to a marked segment
-// Leaf: CollapseSegments
+// Leaf: ?CollapseSegments@COptimisedPrimitive@@QAEXM@Z
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AC85D0, 163 bytes (+ int3 padding; `ret 4`).
@@ -13,25 +13,11 @@
 //   0x009D2A40). Its body sets the three pointers itself and hands the extern only the count and fill value, so the
 //   array's address does not escape. VC7.1 then keeps m_first in ebp for the whole body, free included, and homes the
 //   empty allocator temporary over the live threshold slot (`lea eax,[esp+20h]`), as retail does.
-extern "C" void __cdecl free(void* block);           // 0x00BFEA14
-struct SAllocator { SAllocator() { } };              // empty allocator passed by const reference (no zero-init of the temporary)
-struct CByteArray {                                  // retail CArray<unsigned char>: {first, last, end}
-    unsigned char* m_first;
-    unsigned char* m_last;
-    unsigned char* m_end;
-    CByteArray(unsigned long count, const unsigned char& fill, const SAllocator& al = SAllocator());
-    ~CByteArray() { if (m_first) free(m_first); }
-    unsigned char& operator[](unsigned long n) { return m_first[n]; }
-};
-unsigned char* FillAlloc_009d2a40(unsigned long count, unsigned char fill);
-#pragma auto_inline(off)
-__declspec(noinline) CByteArray::CByteArray(unsigned long count, const unsigned char& fill, const SAllocator& al)   // 0x009D2A40 stand-in
-{
-    m_first = FillAlloc_009d2a40(count, fill);
-    m_last = m_first + count;
-    m_end = m_last;
-}
-#pragma auto_inline(on)
+// B_VECFILL_1 (2026-12-22): the row-local stand-ins the notes above mention are replaced by the shared headers; 0x009D2A40 is called under the home row's own name.
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_FILL_NOINLINE
+#include "stlport/fable_containers.h"
+typedef std::vector<unsigned char> CByteArray;     // CArray<unsigned char>
 #include "engine/C3DVector.h"
 #include "engine/CArray.h"
 namespace QuadricOptimiserInternals {

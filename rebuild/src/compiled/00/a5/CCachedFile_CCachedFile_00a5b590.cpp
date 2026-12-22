@@ -1,5 +1,5 @@
 // CCachedFile::CCachedFile(long bufferSize) -- CBase(), vtable, buffer start 0, a zero-filled byte buffer, empty path, no disk file, flags clear
-// Leaf: ??0CCachedFile@
+// Leaf: ??0CCachedFile@@QAE@J@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5B590, oracle length 76 bytes.
 // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0 (landed), CArray<unsigned char>::CArray(count, const uchar& fill, const allocator&)
 // @ 0x009D2A40 (manifest "Vector_InitFill": allocates count bytes and rep-stos fills them; its third
@@ -17,20 +17,17 @@
 // (CCountedPointer<CAFile>, inline zeroing constructor), +0x24 Opened, +0x25 BufferValid; sizeof 0x28.
 // The fill byte is a one-byte local (esp+0x17) and the allocator temporary is built in the dead
 // argument's home slot (esp+0x10), which is why `&bufferSize` is pushed for the third parameter.
+// B_VECFILL_1 (2026-12-22): the row-local stand-ins the notes above mention are replaced by the shared headers; 0x009D2A40 is called under the home row's own name.
 class CBaseClassNonCopyable {
 protected:
     virtual ~CBaseClassNonCopyable();   // 0x0099A300
     CBaseClassNonCopyable();                               // 0x0099A2F0
 };
 
-struct SAllocator { SAllocator() { } };    // empty allocator passed by const reference (user constructor: no zero-init of the temporary)
-
-struct CByteArray {                        // retail CArray<unsigned char>: {first, last, end}
-    unsigned char* m_pFirst;
-    unsigned char* m_pLast;
-    unsigned char* m_pEnd;
-    CByteArray(unsigned long count, const unsigned char& fill, const SAllocator& al = SAllocator());   // 0x009D2A40
-};
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_FILL_NOINLINE
+#include "stlport/fable_containers.h"
+typedef std::vector<unsigned char> CByteArray;   // retail CArray<unsigned char>; fill constructor 0x009D2A40
 
 typedef unsigned short wchar_t;          // VC7.1 without /Zc:wchar_t: wchar_t is the CRT typedef
 
@@ -54,6 +51,7 @@ class CCachedFile : public CBaseClassNonCopyable { public:
     bool            Opened;                // +0x24
     bool            BufferValid;           // +0x25
     CCachedFile(long bufferSize);
+    virtual ~CCachedFile();                // 0x00826380
 };
 
 CCachedFile::CCachedFile(long bufferSize)

@@ -3626,7 +3626,6 @@ __TI1?AUCFibreException@@	013692f8	00a44740
 ?InsertionSort_00a5a860@@YIXPAUSElement4@@0USCompare@@@Z	00a5a860	00a5aba0
 ?IntrosortLoop_00a5aaa0@@YIXPAUSElement4@@00JUSCompare@@@Z	00a5aaa0	00a5aba0
 ?UnguardedInsertionSortAux_00a5a540@@YIXPAUSElement4@@00USCompare@@@Z	00a5a540	00a5aba0
-??0CByteArray@@QAE@KABEABUSAllocator@@@Z	009d2a40	00a5b590
 ??_7CCachedFile@@6B@	012724d4	00a5b590
 ??_7CMemoryBlock@CSimpleMemoryPool@@6B@	0129d568	00a5c670
 ??_7CMemoryBlock@@6B@	0129d568	00a5c7e0
@@ -6296,7 +6295,6 @@ __imp__ReadFile@20	0143fed0	0099a960
 ?GetPersonalSpaceRadius@CThingCreatureBase@@SIMXZ	00661cc0	0092e950
 ?SkipPastNewline@CStringParser@@QAEJXZ	009b9d70	009ba390
 ?g_bankFileManager@@3UCBankFileManager@@A	013ca79c	009cb960
-??0CByteArray@@QAE@KABEABUCRetailAllocator@@@Z	009d2a40	009ccb20
 ??$__uninitialized_copy@USElement8@@@std@@YI?AU?$_Deque_iterator@USElement8@@@0@U10@00ABU__false_type@0@@Z	00a0e3d0	00a0e680
 ??$__copy_backward@U?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@U12@H@std@@YI?AU?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@0@U10@00ABUrandom_access_iterator_tag@0@PAH@Z	00a0e850	00a0ed80
 ??$__copy_backward_aux@U?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@U12@@std@@YI?AU?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@0@U10@00ABU__false_type@0@@Z	00a0ed80	00a0ef90
@@ -42210,7 +42208,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CBankFileManager@@QAEXXZ	009a7b70	009ac870
 ?Dtor@CBase@@QAEXXZ	0056e0e0	0056e1f0
 ?Dtor@CBasicShape@@QAEXXZ	00762480	00765b10
-?Dtor@CCachedFile@@QAEXXZ	00826380	00826420
 ?Dtor@CCarrySlotDef@@QAEXXZ	009fc550	0044f753
 ?Dtor@CCombatAbilityBlockDefBase@@QAEXXZ	00453e51	004549ce
 ?Dtor@CCombatAbilityBlockHeavyWeaponAttackDef@@QAEXXZ	00453e51	00454a64
@@ -47549,3 +47546,4 @@ _CODA_3DSourceSetConeAngles@12	00c34180	00c34180
 ??0CCreatureAction_ShowItemToThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@1@Z	007ed780	007ed870
 ??0?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAE@I@Z	00a6b620	00a6aaa0
 ??$sort@PAU?$pair@KK@std@@@std@@YIXPAU?$pair@KK@0@0@Z	00a6c080	00a6aaa0
+??_GCCachedFile@@UAEPAXI@Z	00826420	00826420

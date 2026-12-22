@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00405bc0   RELOCATION_MATCH PASS   __copy_trivial_backward
+009ccb20   RELOCATION_MATCH PASS   WritePadding
+
+WINS: 2
+  00405bc0 RELOCATION_MATCH std::?__copy_trivial_backward@std@@YIPAXPBX0PAX@Z
+  009ccb20 RELOCATION_MATCH CBankFile::?WritePadding@CBankFile_Retail@@QAEXK@Z
+addr       parity           behav  name
+00560bb0   RELOCATION_MATCH PASS   GetDecryptedDocument
+
+WINS: 1
+  00560bb0 RELOCATION_MATCH CTCHeroOnlineScoreboard::?GetDecryptedDocument@CTCHeroOnlineScoreboard@@AAEHAAV?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@ABVCCharString@@@Z
+addr       parity           behav  name
+00567560   RELOCATION_MATCH PASS   vector
+
+WINS: 1
+  00567560 RELOCATION_MATCH std::vector<char>::??0?$vector@DV?$allocator@D@std@@@std@@QAE@IABDABV?$allocator@D@1@@Z

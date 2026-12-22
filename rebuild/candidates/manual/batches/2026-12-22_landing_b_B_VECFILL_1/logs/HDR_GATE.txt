@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/a5/CCachedFile_CCachedFile_00a5b590.cpp: 1 declarations added to the local model of CCachedFile, which has a shared header

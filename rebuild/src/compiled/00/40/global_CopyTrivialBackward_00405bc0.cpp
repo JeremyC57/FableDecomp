@@ -15,11 +15,13 @@
 // row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
 // Flags: /Gr
 // Leaf: ?__copy_trivial_backward@std@@YIPAXPBX0PAX@Z
-#include <stddef.h>
-#include <string.h>
-namespace std {
-void* __fastcall __copy_trivial_backward(const void* first,const void* last,void* result) {
-    const ptrdiff_t count=static_cast<const char*>(last)-static_cast<const char*>(first);
-    return count>0 ? memmove(static_cast<char*>(result)-count,first,count) : result;
-}
+// B_VECFILL_1 (2026-12-22): the body is the shared stlport/fable_containers.h one, a pick-any COMDAT like the copies the vector rows emit (rule 3). It was a strong
+//   definition written out here.
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22
+#include "stlport/fable_containers.h"
+// Scaffolding, not retail: taking the address makes this file emit the inline function.
+namespace {
+typedef void* (__fastcall* CopyTrivialBackwardFunction)(const void*, const void*, void*);
+CopyTrivialBackwardFunction AddressOfCopyTrivialBackward() { return &std::__copy_trivial_backward; }
 }

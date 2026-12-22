@@ -1,5 +1,5 @@
 // CBankFile::WritePadding(unsigned long count) -- make the bank file writable (reopen once), then write `count` zero bytes at the current position
-// Leaf: WritePadding (Ego_r.pdb `?WritePadding@CBankFile@@AAEXK@Z`, private; the landed caller 0x009CD330 calls it WriteZeros)
+// Leaf: ?WritePadding@CBankFile_Retail@@QAEXK@Z (Ego_r.pdb `?WritePadding@CBankFile@@AAEXK@Z`, private; the landed caller 0x009CD330 calls it WriteZeros)
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009CCB20, 156 bytes, __fastcall, ret 4.
 // The catalog label (CBankFile::MakeWritable) names the inlined first half: the body of the landed
 // CBankFile::MakeWritable() 0x009CBF90 is repeated here verbatim, followed by the zero fill. Callers:
@@ -16,6 +16,7 @@
 // The two temporaries share the dead slot only with a same-TU noinline stand-in for the fill constructor (the
 // const-ref taker; extern, VC7.1 gives them their own frame words, 26 lines), and the file pointer is a named local
 // read before the accessor (retail loads it into ecx above the empty test).
+// B_VECFILL_1 (2026-12-22): the row-local stand-ins the notes above mention are replaced by the shared headers; 0x009D2A40 is called under the home row's own name.
 #include <stdlib.h>
 
 class CWideString;
@@ -31,30 +32,13 @@ struct CDiskFileCalls {
     virtual unsigned long GetPosition();                                                        // slot 7 (+0x1c)
 };
 
-struct CRetailAllocator { CRetailAllocator() {} };
-
-struct CByteArray {                              // retail vector<unsigned char>: first / last / end of storage
-    unsigned char* m_pFirst;
-    unsigned char* m_pLast;
-    unsigned char* m_pEnd;
-    CByteArray(unsigned long count, const unsigned char& value, const CRetailAllocator& allocator = CRetailAllocator());   // 0x009D2A40
-    ~CByteArray() { if (m_pFirst) free(m_pFirst); }
-    unsigned char* GetData()
-    {
-        if (m_pLast - m_pFirst != 0)
-            return m_pFirst;
-        return reinterpret_cast<unsigned char*>(this);
-    }
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_FILL_NOINLINE
+#include "stlport/fable_containers.h"
+struct CByteArray : public std::vector<unsigned char> {      // CArray<unsigned char>
+    CByteArray(unsigned long count, unsigned char value) : std::vector<unsigned char>(count, value) { }
+    unsigned char* GetData() { return size() != 0 ? _M_start : reinterpret_cast<unsigned char*>(this); }
 };
-
-// Same-TU stand-in for the fill constructor 0x009D2A40 (not the retail body).
-void FillBytes_009d2a40(CByteArray* array, unsigned long count, unsigned char value);
-#pragma auto_inline(off)
-__declspec(noinline) CByteArray::CByteArray(unsigned long count, const unsigned char& value, const CRetailAllocator& allocator)
-{
-    FillBytes_009d2a40(this, count, value);
-}
-#pragma auto_inline(on)
 struct CBankFile_Retail {                        // the retail layout; engine/CBankFile.h (PDB) disagrees with the bytes
     void*                     __vftable;            // +0x00
     unsigned long             Size;                 // +0x04

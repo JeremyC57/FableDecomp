@@ -1,6 +1,6 @@
 // CTCHeroOnlineScoreboard::GetDecryptedDocument(std::vector<std::string>& r_decrypted_lines, const CCharString& key) -- reads the HTTP reply document, decrypts it with the key and splits it into CRLF-separated lines; -1 when there is no document
 // Flags: /Gr
-// Leaf: ?GetDecryptedDocument@CTCHeroOnlineScoreboard@@
+// Leaf: ?GetDecryptedDocument@CTCHeroOnlineScoreboard@@AAEHAAV?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@ABVCCharString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00560BB0, 321 bytes, __fastcall `ret 8`. Grade: RELOCATION_MATCH. NEW row.
 // Identity: Ego_r.pdb / FableWin.pdb ?GetDecryptedDocument@CTCHeroOnlineScoreboard@@AAEHAAV?$vector@..@std@@ABVCCharString@@@Z (private).
 //   Ego_d.pdb locals this, r_decrypted_lines, key, docsize, { encrypted_doc, decrypted_doc, doc_str, decrypted_size, count }.
@@ -16,6 +16,7 @@
 //   __uninitialized_copy 0x00568E70 -- are __fastcall without a spelling; Explode grades DIFFER(472v653) without /Gr).
 // Text: the landed 0x00563480 file's same-TU text with Ego_d.pdb's names; the morsels' declarations split over two lines as Ego_d's
 //   line table has them (lines 83 / 84, 95 / 96). See the batch README.
+// B_VECFILL_1 (2026-12-22): FABLE_RETAIL_STLP_FILL_CHAR and FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22 added: this object's copies of the vector<char> fill constructor and of _M_fill_insert now equal their homes 0x00567560 and 0x004110D0; the graded function does not change.
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
@@ -24,6 +25,8 @@
 #define FABLE_RETAIL_PASS22_SCOREBOARD_ORIGINAL_SEARCH
 #define FABLE_RETAIL_PASS22_SCOREBOARD_ORIGINAL_EXPLODE
 #define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_FILL_CHAR
+#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22
 #define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
 #define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_NETWORK
 #define FABLE_RETAIL_CUSERPROFILEMANAGER_SCOREBOARD

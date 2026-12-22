@@ -1,0 +1,4 @@
+??0CByteArray@@QAE@KABEABUCRetailAllocator@@@Z	009d2a40
+??0CByteArray@@QAE@KABEABUSAllocator@@@Z	009d2a40
+?Dtor@CCachedFile@@QAEXXZ	00826380
+?ScalarDeletingDestructor@CCachedFile@@QAEPAXI@Z	00826420

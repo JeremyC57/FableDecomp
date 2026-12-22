@@ -1,0 +1,20 @@
+addr       parity           behav  name
+00a5b590   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00a5b590   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00a5b590   WARN SHARED_HEADER_AVAILABLE CCachedFile (engine/CCachedFile.h)
+00a5b590   RELOCATION_MATCH PASS   CCachedFile
+
+WINS: 1
+  00a5b590 RELOCATION_MATCH CCachedFile::??0CCachedFile@@QAE@J@Z
+addr       parity           behav  name
+00ac85d0   WARN SHARED_HEADER_AVAILABLE COptimisedPrimitive (engine/COptimisedPrimitive.h)
+00ac85d0   RELOCATION_MATCH PASS   CollapseSegments
+
+WINS: 1
+  00ac85d0 RELOCATION_MATCH COptimisedPrimitive::?CollapseSegments@COptimisedPrimitive@@QAEXM@Z
+addr       parity           behav  name
+00826420   WARN STANDIN_LEAF ??_GCCachedFile@@UAEPAXI@Z (catalog CCachedFile::`scalar_deleting_destructor'; names another function)
+00826420   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  00826420 RELOCATION_MATCH CCachedFile::??_GCCachedFile@@UAEPAXI@Z

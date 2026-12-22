@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	00567560	split_unknown	->	agree_std	1	??0?$vector@DV?$allocator@D@std@@@std@@QAE@IABDABV?$allocator@D@1@@Z
+MOVE	00826380	split_fixable	->	agree_pdb	1	??1CCachedFile@@UAE@XZ
+MOVE	00826420	rtti_identified	->	agree_pdb	1	??_GCCachedFile@@UAEPAXI@Z
+MOVE	009d2a40	split_unknown	->	agree_std	1	??0?$vector@EV?$allocator@E@std@@@std@@QAE@IABEABV?$allocator@E@1@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

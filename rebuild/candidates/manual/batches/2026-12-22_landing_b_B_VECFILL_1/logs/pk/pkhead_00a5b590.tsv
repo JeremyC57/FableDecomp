@@ -1,0 +1,4 @@
+# leaf ??0CCachedFile@@QAE@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SAllocator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CCountedPointer@@QAE@XZ
+EQ	EQ	00826420	b,c	pickany	30	30	n	y	??_GCCachedFile@@UAEPAXI@Z

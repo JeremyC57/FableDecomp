@@ -290304,7 +290304,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00567560'
-        Module = 'std::vector<unsigned char>'
+        Module = 'std::vector<char>'
         Source = '00/56/stdvectorunsignedchar_vector_00567560.cpp'
         TestSource = '00/56/stdvectorunsignedchar_vector_00567560_test.cpp'
         PassPattern = '00567560_TEST PASS'

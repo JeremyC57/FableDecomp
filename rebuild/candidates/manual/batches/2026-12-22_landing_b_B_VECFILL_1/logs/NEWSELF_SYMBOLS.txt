@@ -1,0 +1,3 @@
+??0?$vector@DV?$allocator@D@std@@@std@@QAE@IABDABV?$allocator@D@1@@Z
+??_GCCachedFile@@UAEPAXI@Z
+?__copy_trivial_backward@std@@YIPAXPBX0PAX@Z

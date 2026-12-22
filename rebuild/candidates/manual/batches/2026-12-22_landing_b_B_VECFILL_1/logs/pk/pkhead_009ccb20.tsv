@@ -1,0 +1,6 @@
+# leaf ?WritePadding@CBankFile_Retail@@QAEXK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CRetailAllocator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CByteArray@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?GetData@CByteArray@@QAEPAEXZ
+NEQ	NEQ	009d2a40	a	strong	32	101	y	y	??0CByteArray@@QAE@KABEABUCRetailAllocator@@@Z
+EQ	EQ	009cbf90	c	pickany	70	70	n	n	?MakeWritable@CBankFile_Retail@@QAEXXZ
