@@ -1,0 +1,21 @@
+00441140 EQUAL LEAFEQ PASS (89 bytes, 2 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+00442330 EQUAL LEAFEQ PASS (25 bytes, 2 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00443290 EQUAL LEAFEQ PASS (25 bytes, 2 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00592ba7 EQUAL LEAFEQ PASS (39 bytes, 1 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+005953e2 EQUAL LEAFEQ PASS (203 bytes, 9 relocations, map 2 lines) | NEQ at HEAD 0, new 1, GAINED ??0?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCActionParam@NUISystem@@@1@@Z, reached copy with no address: ??_GCFrontEndManager@NUISystem@@UAEPAXI@Z, DEBT CHANGED ??0?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCActionParam@NUISystem@@@1@@Z
+005f8b7d EQUAL LEAFEQ PASS (49 bytes, 2 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+0073e6a0 EQUAL LEAFEQ PASS (89 bytes, 2 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+00742260 EQUAL LEAFEQ PASS (25 bytes, 2 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00743220 EQUAL LEAFEQ PASS (25 bytes, 2 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00a20e10 EQUAL LEAFEQ PASS (47 bytes, 1 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+00a31280 EQUAL LEAFEQ PASS (93 bytes, 0 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+00a31480 EQUAL LEAFEQ PASS (89 bytes, 0 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+00a33780 EQUAL LEAFEQ PASS (119 bytes, 2 relocations, map 3 lines) | NEQ at HEAD 0, new 0
+00a340f0 EQUAL LEAFEQ PASS (85 bytes, 1 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+012246e0 EQUAL LEAFEQ PASS (72 bytes, 11 relocations, map 2 lines) | NEQ at HEAD 1, new 0, reached copy with no address: ??_G?$CDynamicObjectHeap@$0M@$0BA@@@UAEPAXI@Z
+01224730 EQUAL LEAFEQ PASS (72 bytes, 11 relocations, map 2 lines) | NEQ at HEAD 1, new 0, reached copy with no address: ??_G?$CDynamicObjectHeap@$0EI@$0BA@@@UAEPAXI@Z
+01224780 EQUAL LEAFEQ PASS (72 bytes, 11 relocations, map 2 lines) | NEQ at HEAD 1, new 0, reached copy with no address: ??_G?$CDynamicObjectHeap@$0DI@$0BA@@@UAEPAXI@Z
+0122ad00 EQUAL LEAFEQ PASS (30 bytes, 6 relocations, map 1 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ??_G?$CDynamicObjectHeap@$0M@$0BA@@@UAEPAXI@Z
+0122ad20 EQUAL LEAFEQ PASS (30 bytes, 6 relocations, map 1 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ??_G?$CDynamicObjectHeap@$0EI@$0BA@@@UAEPAXI@Z
+0122ad40 EQUAL LEAFEQ PASS (30 bytes, 6 relocations, map 1 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ??_G?$CDynamicObjectHeap@$0DI@$0BA@@@UAEPAXI@Z
+LEAFEQ 20 rows, 0 not equal

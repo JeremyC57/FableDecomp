@@ -1,0 +1,5 @@
+005953e2 NEQ gained: 0042ab01	??0?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCActionParam@NUISystem@@@1@@Z
+012246e0 no-home (reached) booked EQ: ??_G?$CDynamicObjectHeap@$0M@$0BA@@@UAEPAXI@Z
+01224730 no-home (reached) booked EQ: ??_G?$CDynamicObjectHeap@$0EI@$0BA@@@UAEPAXI@Z
+01224780 no-home (reached) booked EQ: ??_G?$CDynamicObjectHeap@$0DI@$0BA@@@UAEPAXI@Z
+step5 pre-check: 20 owners, 1 stopping, 35 unreached no-home copies only listed ($S/p9_b4/k_lc/step5/nohome_gained.txt)

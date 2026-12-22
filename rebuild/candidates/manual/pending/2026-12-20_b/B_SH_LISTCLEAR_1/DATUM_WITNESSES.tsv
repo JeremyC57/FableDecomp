@@ -1,0 +1,4 @@
+row	datum_target	symbol	row_sha1	note
+0122ad00	01436ed0	?LOCAL_HEAP_CEngineLightingManager__LightElementLink@@3V?$CDynamicObjectHeap@$0M@$0BA@@@A	a649f188913b16bd6493e6d81bd3c5fab7f27ed4	B_SH_LISTCLEAR_1: the _$E2 of this thin row binds this datum; its table line names the initializer 0x012246E0
+0122ad20	01436fb0	?LOCAL_HEAP_CEngineLightingManager__ManagerLocalLight@@3V?$CDynamicObjectHeap@$0EI@$0BA@@@A	ea15e74dd30dd6b31e558c9045ee01fc514a117f	B_SH_LISTCLEAR_1: the _$E2 of this thin row binds this datum; its table line names the initializer 0x01224730
+0122ad40	01437450	?LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight@@3V?$CDynamicObjectHeap@$0DI@$0BA@@@A	923dcc753be35186893ecb7cfdb7cad5b1a7841d	B_SH_LISTCLEAR_1: the _$E2 of this thin row binds this datum; its table line names the initializer 0x01224780
