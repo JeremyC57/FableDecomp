@@ -1,0 +1,4 @@
+Step 6b (gate log, logs/): 20 landed copies of the kit's names outside the kit were compiled and compared with their homes; 10 are identical. The other 10 are in their objects at HEAD already, under exactly these names, and each is identical to HEAD's own copy (step 6b); the kit changes none and adds none.
+- home 0x004512B6 ??0?$_Rb_tree_base@U?$pair@$$CBW4EDamageAttribute@@M@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@ (catalog position 17597): 0x006DBFE0 (19783), 0x006DC350 (44703), 0x006DCFA0 (44705), 0x0078D250 (56897), 0x00854DD0 (56005). Nothing in these objects refers to the copy.
+- home 0x00451A9C ??0?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@M@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAt (catalog position 17668): 0x006DBFE0 (19783), 0x006DC350 (44703), 0x006DCFA0 (44705), 0x0078D250 (56897), 0x00854DD0 (56005). Nothing in these objects refers to the copy.
+Link order: every home comes before these copies in catalog order.

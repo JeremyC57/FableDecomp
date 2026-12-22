@@ -1,0 +1,15 @@
+address	module	name	manifest_name_now	manifest_module_now
+004378b0	CPlayerGui	SetMiniMapRegion	Forward_SetRegion_via0x160_004378b0	_global
+004512b6	std::_Rb_tree_base<std::pair<EDamageAttribute const, float>, std::allocator<std::pair<EDamageAttribute const, float>>>	_Rb_tree_base	ListNode_AllocateNode_Variant_O	_global
+00451a9c	std::_Rb_tree<EDamageAttribute, std::pair<EDamageAttribute const, float>, std::_Select1st<std::pair<EDamageAttribute const, float>>, std::less<EDamageAttribute>, std::allocator<std::pair<EDamageAttribute const, float>>>	_Rb_tree	ListNode_Init_O	_global
+00453554	std::map<EDamageAttribute, float, std::less<EDamageAttribute>, std::allocator<std::pair<EDamageAttribute const, float>>>	map	map	map<EDamageAttribute,float>
+004db8b3	std::_Rb_tree_base<std::pair<long const, CDefString>, std::allocator<std::pair<long const, CDefString>>>	_Rb_tree_base	Alloc_24ByteStruct_4	_global
+004dbafc	std::_Rb_tree_base<std::pair<long const, float>, std::allocator<std::pair<long const, float>>>	_Rb_tree_base	Alloc_24ByteStruct_9	_global
+004dd1f2	std::_Rb_tree<long, std::pair<long const, CDefString>, std::_Select1st<std::pair<long const, CDefString>>, std::less<long>, std::allocator<std::pair<long const, CDefString>>>	_Rb_tree	TextureFormat_Handler_03	_global
+004dd405	std::_Rb_tree<long, std::pair<long const, float>, std::_Select1st<std::pair<long const, float>>, std::less<long>, std::allocator<std::pair<long const, float>>>	_Rb_tree	TextureFormat_Handler_12	_global
+004df84e	std::map<long, CDefString, std::less<long>, std::allocator<std::pair<long const, CDefString>>>	map	CopyBackBufferToTexture	CDisplayManager
+004df956	std::map<long, float, std::less<long>, std::allocator<std::pair<long const, float>>>	map	CopyBackBufferToTexture	CDisplayManager
+004e77b6	std	partial_sort	ConstructString	NGameText
+0055a330	NUISystem::CDraggable	IsDragged	vfunc_150	NUISystem::CScrollBar
+0055a360	NUISystem::CDraggable	SetSnapBackIfDroppedNowhere	vfunc_152	NUISystem::CScrollBar
+00594de2	std	partial_sort	ConstructString	NGameText

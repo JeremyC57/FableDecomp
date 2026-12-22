@@ -1,0 +1,17 @@
+address	name	evidence
+004378b0	CPlayerGui::SetMiniMapRegion	Ego_r.pdb and FableWin.pdb; both callers bind it; it jumps to the landed CDrawMiniMap::SetRegion
+004512b6	std::_Rb_tree_base<std::pair<EDamageAttribute const, float>, std::allocator<std::pair<EDamageAttribute const, float>>>::_Rb_tree_base	its only caller is the tree constructor 0x00451A9C
+00451a9c	std::_Rb_tree<EDamageAttribute, std::pair<EDamageAttribute const, float>, std::_Select1st<std::pair<EDamageAttribute const, float>>, std::less<EDamageAttribute>, std::allocator<std::pair<EDamageAttribute const, float>>>::_Rb_tree	its only caller is the map constructor 0x00453554
+00453554	std::map<EDamageAttribute, float, std::less<EDamageAttribute>, std::allocator<std::pair<EDamageAttribute const, float>>>::map	the landed constructors that build members with it (0x00458573 binds this name) have map<EDamageAttribute,float> there in Ego_r.pdb
+004db8b3	std::_Rb_tree_base<std::pair<long const, CDefString>, std::allocator<std::pair<long const, CDefString>>>::_Rb_tree_base	its only caller is the tree constructor 0x004DD1F2
+004dbafc	std::_Rb_tree_base<std::pair<long const, float>, std::allocator<std::pair<long const, float>>>::_Rb_tree_base	its only caller is the tree constructor 0x004DD405
+004dd1f2	std::_Rb_tree<long, std::pair<long const, CDefString>, std::_Select1st<std::pair<long const, CDefString>>, std::less<long>, std::allocator<std::pair<long const, CDefString>>>::_Rb_tree	its only caller is the map constructor 0x004DF84E
+004dd405	std::_Rb_tree<long, std::pair<long const, float>, std::_Select1st<std::pair<long const, float>>, std::less<long>, std::allocator<std::pair<long const, float>>>::_Rb_tree	its only caller is the map constructor 0x004DF956
+004df84e	std::map<long, CDefString, std::less<long>, std::allocator<std::pair<long const, CDefString>>>::map	the landed constructor 0x004EB9E8 of CHeroExperienceDef builds five members with it, map<long,CDefString> in Ego_r.pdb
+004df956	std::map<long, float, std::less<long>, std::allocator<std::pair<long const, float>>>::map	the landed constructors 0x004E0860 (binds this name) and its neighbours build members with it that are map<long,float> in Ego_r.pdb
+004e77b6	std::partial_sort	std::partial_sort over pair<CCharString, CTCBase::CRegisteredTCInfo>: only caller __introsort_loop 0x004E823B, callee __partial_sort 0x004E6E9E, both of this element
+00543ac0	NUISystem::CIconText::GetValue	both PDBs; slot 142 of the vftable 0x012470CC
+00543ad0	NUISystem::CIconText::GetFont	both PDBs; slot 146 of the vftable 0x012470CC
+0055a330	NUISystem::CDraggable::IsDragged	both PDBs; slot 150 of the vftables 0x0124BA94 (CDraggable) and 0x0124B7E4 (CScrollBar)
+0055a360	NUISystem::CDraggable::SetSnapBackIfDroppedNowhere	both PDBs; slot 152 of the vftables 0x0124BA94 (CDraggable) and 0x0124B7E4 (CScrollBar)
+00594de2	std::partial_sort	std::partial_sort over pair<long, CDefPointer<const CContextSensitiveItemDef>>: only caller __introsort_loop 0x00594E4D, callee __partial_sort 0x00594C77, both of this element
