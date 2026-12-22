@@ -1,0 +1,2 @@
+??_7CActiveEntityScript@EntityScriptBinding_00d844a0@@6B@ retail vftable not found
+GATE2 BAD

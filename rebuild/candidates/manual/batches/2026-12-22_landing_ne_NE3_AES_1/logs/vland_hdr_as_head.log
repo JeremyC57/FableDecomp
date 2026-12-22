@@ -1,0 +1,77 @@
+addr       parity           behav  name
+00ce0ef0   RELOCATION_MATCH PASS   CreateActiveEntityScript
+00d7c440   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d82210   RELOCATION_MATCH PASS   CreateActiveEntityScript
+00d84600   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d8a960   RELOCATION_MATCH PASS   CreateActiveEntityScript
+00d91710   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d9ffd0   RELOCATION_MATCH PASS   CreateActiveEntityScript
+00da84b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00dc0170   RELOCATION_MATCH PASS   CreateActiveEntityScript
+00dc8860   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00dd9300   RELOCATION_MATCH PASS   CreateActiveEntityScript
+00ddc950   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 12
+  00ce0ef0 RELOCATION_MATCH CEntityScriptBinding<NScript::CPersonalScript_GlobalThingsScript>::?CreateActiveEntityScript@?$CEntityScriptBinding@VCPersonalScript_GlobalThingsScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+  00d7c440 RELOCATION_MATCH CActiveEntityScript<NScript::CQ_HeroSoulsThunderScript>::??_G?$CActiveEntityScript@VCQ_HeroSoulsThunderScript@NScript@@@@UAEPAXI@Z
+  00d82210 RELOCATION_MATCH CEntityScriptBinding<NScript::CQ_HeroSoulsBriarScript>::?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HeroSoulsBriarScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+  00d84600 RELOCATION_MATCH CActiveEntityScript<NScript::CQ_HeroSoulsMotherScript>::??_G?$CActiveEntityScript@VCQ_HeroSoulsMotherScript@NScript@@@@UAEPAXI@Z
+  00d8a960 RELOCATION_MATCH CEntityScriptBinding<NScript::CQ_HerosOldHouseScript>::?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HerosOldHouseScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+  00d91710 RELOCATION_MATCH CActiveEntityScript<NScript::CQ_HobbeCaveScript>::??_G?$CActiveEntityScript@VCQ_HobbeCaveScript@NScript@@@@UAEPAXI@Z
+  00d9ffd0 RELOCATION_MATCH CEntityScriptBinding<NScript::CQ_MinionCampScript>::?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_MinionCampScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+  00da84b0 RELOCATION_MATCH CActiveEntityScript<NScript::CQ_MinionClifftopChaseScript>::??_G?$CActiveEntityScript@VCQ_MinionClifftopChaseScript@NScript@@@@UAEPAXI@Z
+  00dc0170 RELOCATION_MATCH CEntityScriptBinding<NScript::CQ_OakValeBanditRaidScript>::?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_OakValeBanditRaidScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+  00dc8860 RELOCATION_MATCH CActiveEntityScript<NScript::CQ_OpeningGraveyardSecretPassageScript>::??_G?$CActiveEntityScript@VCQ_OpeningGraveyardSecretPassageScript@NScript@@@@UAEPAXI@Z
+  00dd9300 RELOCATION_MATCH CEntityScriptBinding<NScript::CQ_PrisonEscapeRescueMotherScript>::?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_PrisonEscapeRescueMotherScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+  00ddc950 RELOCATION_MATCH CActiveEntityScript<NScript::CQ_PrisonRaceScript>::??_G?$CActiveEntityScript@VCQ_PrisonRaceScript@NScript@@@@UAEPAXI@Z
+addr       parity           behav  name
+00ce1250   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d7fab0   RELOCATION_MATCH PASS   CreateActiveEntityScript
+00d82370   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d89580   RELOCATION_MATCH PASS   CreateActiveEntityScript
+00d8aae0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d9d930   RELOCATION_MATCH PASS   CreateActiveEntityScript
+00da0130   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00db8520   RELOCATION_MATCH PASS   CreateActiveEntityScript
+00dc02d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00dcf790   RELOCATION_MATCH PASS   CreateActiveEntityScript
+00dd9460   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 11
+  00ce1250 RELOCATION_MATCH CActiveEntityScript<NScript::CPersonalScript_GlobalThingsScript>::??_G?$CActiveEntityScript@VCPersonalScript_GlobalThingsScript@NScript@@@@UAEPAXI@Z
+  00d7fab0 RELOCATION_MATCH CEntityScriptBinding<NScript::CQ_HeroSoulsArenaScript>::?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HeroSoulsArenaScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+  00d82370 RELOCATION_MATCH CActiveEntityScript<NScript::CQ_HeroSoulsBriarScript>::??_G?$CActiveEntityScript@VCQ_HeroSoulsBriarScript@NScript@@@@UAEPAXI@Z
+  00d89580 RELOCATION_MATCH CEntityScriptBinding<NScript::CQ_HeroSoulsNostroScript>::?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HeroSoulsNostroScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+  00d8aae0 RELOCATION_MATCH CActiveEntityScript<NScript::CQ_HerosOldHouseScript>::??_G?$CActiveEntityScript@VCQ_HerosOldHouseScript@NScript@@@@UAEPAXI@Z
+  00d9d930 RELOCATION_MATCH CEntityScriptBinding<NScript::CQ_HobbeToothContestScript>::?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HobbeToothContestScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+  00da0130 RELOCATION_MATCH CActiveEntityScript<NScript::CQ_MinionCampScript>::??_G?$CActiveEntityScript@VCQ_MinionCampScript@NScript@@@@UAEPAXI@Z
+  00db8520 RELOCATION_MATCH CEntityScriptBinding<NScript::CQ_NewOakValeIntroScript>::?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_NewOakValeIntroScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+  00dc02d0 RELOCATION_MATCH CActiveEntityScript<NScript::CQ_OakValeBanditRaidScript>::??_G?$CActiveEntityScript@VCQ_OakValeBanditRaidScript@NScript@@@@UAEPAXI@Z
+  00dcf790 RELOCATION_MATCH CEntityScriptBinding<NScript::CQ_OrchardFarmRaidScript>::?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_OrchardFarmRaidScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+  00dd9460 RELOCATION_MATCH CActiveEntityScript<NScript::CQ_PrisonEscapeRescueMotherScript>::??_G?$CActiveEntityScript@VCQ_PrisonEscapeRescueMotherScript@NScript@@@@UAEPAXI@Z
+addr       parity           behav  name
+00d7c2e0   RELOCATION_MATCH PASS   CreateActiveEntityScript
+00d7fc10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d844a0   RELOCATION_MATCH PASS   CreateActiveEntityScript
+00d896e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d915b0   RELOCATION_MATCH PASS   CreateActiveEntityScript
+00d9dac0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00da8320   RELOCATION_MATCH PASS   CreateActiveEntityScript
+00db8680   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00dc8700   RELOCATION_MATCH PASS   CreateActiveEntityScript
+00dcf8f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ddc7d0   RELOCATION_MATCH PASS   CreateActiveEntityScript
+
+WINS: 11
+  00d7c2e0 RELOCATION_MATCH CEntityScriptBinding<NScript::CQ_HeroSoulsThunderScript>::?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HeroSoulsThunderScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+  00d7fc10 RELOCATION_MATCH CActiveEntityScript<NScript::CQ_HeroSoulsArenaScript>::??_G?$CActiveEntityScript@VCQ_HeroSoulsArenaScript@NScript@@@@UAEPAXI@Z
+  00d844a0 RELOCATION_MATCH CEntityScriptBinding<NScript::CQ_HeroSoulsMotherScript>::?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HeroSoulsMotherScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+  00d896e0 RELOCATION_MATCH CActiveEntityScript<NScript::CQ_HeroSoulsNostroScript>::??_G?$CActiveEntityScript@VCQ_HeroSoulsNostroScript@NScript@@@@UAEPAXI@Z
+  00d915b0 RELOCATION_MATCH CEntityScriptBinding<NScript::CQ_HobbeCaveScript>::?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HobbeCaveScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+  00d9dac0 RELOCATION_MATCH CActiveEntityScript<NScript::CQ_HobbeToothContestScript>::??_G?$CActiveEntityScript@VCQ_HobbeToothContestScript@NScript@@@@UAEPAXI@Z
+  00da8320 RELOCATION_MATCH CEntityScriptBinding<NScript::CQ_MinionClifftopChaseScript>::?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_MinionClifftopChaseScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+  00db8680 RELOCATION_MATCH CActiveEntityScript<NScript::CQ_NewOakValeIntroScript>::??_G?$CActiveEntityScript@VCQ_NewOakValeIntroScript@NScript@@@@UAEPAXI@Z
+  00dc8700 RELOCATION_MATCH CEntityScriptBinding<NScript::CQ_OpeningGraveyardSecretPassageScript>::?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_OpeningGraveyardSecretPassageScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+  00dcf8f0 RELOCATION_MATCH CActiveEntityScript<NScript::CQ_OrchardFarmRaidScript>::??_G?$CActiveEntityScript@VCQ_OrchardFarmRaidScript@NScript@@@@UAEPAXI@Z
+  00ddc7d0 RELOCATION_MATCH CEntityScriptBinding<NScript::CQ_PrisonRaceScript>::?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_PrisonRaceScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z

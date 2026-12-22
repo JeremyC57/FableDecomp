@@ -1,55 +1,41 @@
-// 00dc8700 CEntityScriptBinding<NScript::CQ_OpeningGraveyardSecretPassageScript>::CreateActiveEntityScript
-// Flags: none
-// Leaf: ?CreateActiveEntityScript@CEntityScriptBinding@EntityScriptBinding_00dc8700@@QAE?AV?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00dc8700@@@@PAVCScriptThing@@II@Z
+// CEntityScriptBinding<NScript::CQ_OpeningGraveyardSecretPassageScript>::CreateActiveEntityScript(const CScriptThing& thing, unsigned __int64 uid) -- start an entity script for a newly bound entity: with a class allocator, allocate the entity script object, Init() it and wrap it in a new CActiveEntityScript; otherwise wrap the parent's member function
+// Leaf: ?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_OpeningGraveyardSecretPassageScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+// Flags: /d2inlS20
+// Inline-budget: /d2inlS20 + FABLE_RETAIL_CSPAWNEDFUNCBASE_DTOR_DECL_ONLY: this unit's ??_G expands the implicit ~CActiveEntityScriptBase (Entity +0x48, PEntityScript +0x34, call ~CSpawnedFuncBase 0x00CDD4C0) as retail does;
+//   the flag and value of the 85 landed siblings (NF424 round 4; measured there: 17 to 19 fail, 20 to 40 match). It stands for an unidentified build setting of the script units.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00DC8700, thiscall, `ret 10h` (hidden result, thing, 64-bit uid).
+// Identity: the body stores 0x012DAA38, the table of CActiveEntityScript<NScript::CQ_OpeningGraveyardSecretPassageScript>: its slot 4 0x00DC8810 is that class's SuspendableProcess. Ego_r.pdb and FableWin.pdb name the function.
+// Callees: ~CCountedPointer<CEntityScriptBase> 0x00CE1000, operator new 0x00BFEA1A (0x60 bytes), CActiveEntityScriptBase constructor 0x00CE1110, CCountedPointer<CEntityScriptBase>::ShareData
+//   0x00CE1040, CCountedPointer<CActiveEntityScriptBase>(CActiveEntityScriptBase*) 0x00CE10B0; the allocator at +0x10 and the entity script's Init (slot 2).
+// Model: the shared retail headers (the row's own copies of these classes are gone).
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_DTOR_DECL_ONLY
 #include "fable_compiler.h"
-#include <new>
-// CCountedPointer<T> / CCPPointerInfo: the retail model from engine/CCountedPointer.h (Naming NF194, 2026-11-20, q5992: replaces the
-//   row's global and namespace-local CCountedPointer / CCPPointerInfo models, so ShareData 0x00CE1040 binds the PDB spelling).
-//   Per-TU opt-ins: (T*) ctor 0x00CE10B0 and ShareData 0x00CE1040 called out of line (declaration only); dtor 0x00CE1000
-//   called but visible (noinline), as the row's models had them.
+#include "fable_string.h"
+// CCountedPointer<T>: the (T*) constructor 0x00CE10B0 and ShareData 0x00CE1040 are called out of line (declaration only); the destructor 0x00CE1000 is called but visible (noinline).
 #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
 #define FABLE_RETAIL_CCOUNTEDPOINTER_VISIBLE_CALLED_DTOR
 #define FABLE_RETAIL_CCOUNTEDPOINTER_SHAREDATA_DECL_ONLY
 #include "engine/CCountedPointer.h"
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_SUSPENDABLE_PROCESS
 #include "engine/CScriptThing.h"
-// CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
 #include "engine/CEntityScriptBase.h"
-namespace EntityScriptBinding_00dc8700 {
-// Layout: donor CActiveEntityScriptBase size 0x58; PEntityScript +0x34, Flags +0x3c, UID +0x40, Entity +0x48.
-struct CActiveEntityScriptBase {
- virtual ~CActiveEntityScriptBase();
- unsigned char State[0x30];
- CCountedPointer<CEntityScriptBase> PEntityScript;
- unsigned Flags;
- unsigned UIDLow,UIDHigh;
- CScriptThing Entity;
- unsigned Last;
- CActiveEntityScriptBase(CScriptThing*,unsigned,unsigned,unsigned);
-};
-// Layout: partial NScript::CQ_OpeningGraveyardSecretPassageScript view; only observed script-data pointer +0x44 is used. ScriptData is a descriptive member label.
-namespace NScript { struct CQ_OpeningGraveyardSecretPassageScript { unsigned char State[0x44]; void* ScriptData; }; }
-typedef NScript::CQ_OpeningGraveyardSecretPassageScript ParentScript;
-// Layout: factory retail reads PParentScript +8, Func +0xc, ClassAllocFunc +0x10, ClassAllocValid +0x14, Flags +0x18.
-struct CActiveEntityScript: CActiveEntityScriptBase {
- void* Func; ParentScript* PParentScript;
- virtual ~CActiveEntityScript();
- FABLE_FORCEINLINE CActiveEntityScript(CScriptThing* entity,unsigned lo,unsigned hi,unsigned flags,ParentScript* script,void* fn):CActiveEntityScriptBase(entity,lo,hi,flags),Func(fn),PParentScript(script) {}
- FABLE_FORCEINLINE CActiveEntityScript(CScriptThing* entity,unsigned lo,unsigned hi,unsigned flags,ParentScript* script,const CCountedPointer<CEntityScriptBase>& object):CActiveEntityScriptBase(entity,lo,hi,flags),PParentScript(script) {PEntityScript.ShareData(object.Data,object.Info);}
-};
-struct CEntityScriptBinding {
- void* VTable; void* EntityScriptName; ParentScript* PParentScript; void* Func;
- typedef CCountedPointer<CEntityScriptBase> (__fastcall *Allocator)(ParentScript*,void*,CScriptThing*);
- Allocator ClassAllocFunc; bool ClassAllocValid; unsigned char Pad[3]; unsigned Flags;
- CCountedPointer<CActiveEntityScriptBase> CreateActiveEntityScript(CScriptThing*,unsigned,unsigned);
-};
-CCountedPointer<CActiveEntityScriptBase> CEntityScriptBinding::CreateActiveEntityScript(CScriptThing* entity,unsigned lo,unsigned hi) {
- if(ClassAllocValid) {
-  CCountedPointer<CEntityScriptBase> object(ClassAllocFunc(PParentScript,PParentScript->ScriptData,entity));
-  object.Data->Init();
-  return CCountedPointer<CActiveEntityScriptBase>(new CActiveEntityScript(entity,lo,hi,Flags,PParentScript,object));
- }
- return CCountedPointer<CActiveEntityScriptBase>(new CActiveEntityScript(entity,lo,hi,Flags,PParentScript,Func));
+#include "engine/CSpawnedFuncBase.h"
+#include "engine/CActiveEntityScript.h"
+class CGameScriptInterfaceBase;
+#include "engine/CLevelScriptBase.h"
+#include "engine/CEntityScriptBinding.h"
+#include "engine/CQ_OpeningGraveyardSecretPassageScript.h"
+#include "engine/CQ_SunnyvaleMasterData.h"
+
+template <class T>
+CCountedPointer<CActiveEntityScriptBase> CEntityScriptBinding<T>::CreateActiveEntityScript(const CScriptThing& thing, unsigned __int64 uid)
+{
+    if (ClassAllocValid) {
+        CCountedPointer<CEntityScriptBase> script(ClassAllocFunc(*PParentScript, PParentScript->MasterScriptData, thing));
+        script->Init();
+        return CCountedPointer<CActiveEntityScriptBase>(new CActiveEntityScript<T>(thing, uid, PParentScript, script, Flags));
+    }
+    return CCountedPointer<CActiveEntityScriptBase>(new CActiveEntityScript<T>(thing, uid, PParentScript, Func, Flags));
 }
-}
+template class CEntityScriptBinding<NScript::CQ_OpeningGraveyardSecretPassageScript>;

@@ -1,0 +1,38 @@
+orphan check: 34 symbols to census (--symbols)
+orphan check: 19094 landed candidate objects
+orphan check: preprocessor cache 19094 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 19094 hits, 0 compiled ($S/orphan_cache)
+  ??_G?$CActiveEntityScript@VCPersonalScript_GlobalThingsScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CActiveEntityScript@VCQ_HeroSoulsArenaScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CActiveEntityScript@VCQ_HeroSoulsBriarScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CActiveEntityScript@VCQ_HeroSoulsMotherScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CActiveEntityScript@VCQ_HeroSoulsNostroScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CActiveEntityScript@VCQ_HeroSoulsThunderScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CActiveEntityScript@VCQ_HerosOldHouseScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CActiveEntityScript@VCQ_HobbeCaveScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CActiveEntityScript@VCQ_HobbeToothContestScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CActiveEntityScript@VCQ_MinionCampScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CActiveEntityScript@VCQ_MinionClifftopChaseScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CActiveEntityScript@VCQ_NewOakValeIntroScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CActiveEntityScript@VCQ_OakValeBanditRaidScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CActiveEntityScript@VCQ_OpeningGraveyardSecretPassageScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CActiveEntityScript@VCQ_OrchardFarmRaidScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CActiveEntityScript@VCQ_PrisonEscapeRescueMotherScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CActiveEntityScript@VCQ_PrisonRaceScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCPersonalScript_GlobalThingsScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HeroSoulsArenaScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HeroSoulsBriarScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HeroSoulsMotherScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HeroSoulsNostroScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HeroSoulsThunderScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HerosOldHouseScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HobbeCaveScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HobbeToothContestScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_MinionCampScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_MinionClifftopChaseScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_NewOakValeIntroScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_OakValeBanditRaidScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_OpeningGraveyardSecretPassageScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_OrchardFarmRaidScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_PrisonEscapeRescueMotherScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_PrisonRaceScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 1 landed objects define or reference it, 1 not cleared

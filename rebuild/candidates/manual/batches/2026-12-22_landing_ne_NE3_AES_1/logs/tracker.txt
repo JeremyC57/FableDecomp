@@ -1,0 +1,54 @@
+moves 51 expected 51
+
+MOVE	00ce0ef0	standin	->	agree_pdb	1	?CreateActiveEntityScript@?$CEntityScriptBinding@VCPersonalScript_GlobalThingsScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+MOVE	00ce1250	standin	->	agree_pdb	1	??_G?$CActiveEntityScript@VCPersonalScript_GlobalThingsScript@NScript@@@@UAEPAXI@Z
+MOVE	00d7c2e0	standin	->	agree_pdb	1	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HeroSoulsThunderScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+MOVE	00d7c440	standin	->	agree_pdb	1	??_G?$CActiveEntityScript@VCQ_HeroSoulsThunderScript@NScript@@@@UAEPAXI@Z
+MOVE	00d7fab0	standin	->	agree_pdb	1	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HeroSoulsArenaScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+MOVE	00d7fc10	standin	->	agree_pdb	1	??_G?$CActiveEntityScript@VCQ_HeroSoulsArenaScript@NScript@@@@UAEPAXI@Z
+MOVE	00d82210	standin	->	agree_pdb	1	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HeroSoulsBriarScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+MOVE	00d82370	standin	->	agree_pdb	1	??_G?$CActiveEntityScript@VCQ_HeroSoulsBriarScript@NScript@@@@UAEPAXI@Z
+MOVE	00d844a0	standin	->	agree_pdb	1	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HeroSoulsMotherScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+MOVE	00d84600	standin	->	agree_pdb	1	??_G?$CActiveEntityScript@VCQ_HeroSoulsMotherScript@NScript@@@@UAEPAXI@Z
+MOVE	00d89580	standin	->	agree_pdb	1	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HeroSoulsNostroScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+MOVE	00d896e0	standin	->	agree_pdb	1	??_G?$CActiveEntityScript@VCQ_HeroSoulsNostroScript@NScript@@@@UAEPAXI@Z
+MOVE	00d8a960	standin	->	agree_pdb	1	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HerosOldHouseScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+MOVE	00d8aae0	standin	->	agree_pdb	1	??_G?$CActiveEntityScript@VCQ_HerosOldHouseScript@NScript@@@@UAEPAXI@Z
+MOVE	00d915b0	standin	->	agree_pdb	1	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HobbeCaveScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+MOVE	00d91710	standin	->	agree_pdb	1	??_G?$CActiveEntityScript@VCQ_HobbeCaveScript@NScript@@@@UAEPAXI@Z
+MOVE	00d9d930	standin	->	agree_pdb	1	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HobbeToothContestScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+MOVE	00d9dac0	standin	->	agree_pdb	1	??_G?$CActiveEntityScript@VCQ_HobbeToothContestScript@NScript@@@@UAEPAXI@Z
+MOVE	00d9ffd0	standin	->	agree_pdb	1	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_MinionCampScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+MOVE	00da0130	standin	->	agree_pdb	1	??_G?$CActiveEntityScript@VCQ_MinionCampScript@NScript@@@@UAEPAXI@Z
+MOVE	00da8320	standin	->	agree_pdb	1	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_MinionClifftopChaseScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+MOVE	00da84b0	standin	->	agree_pdb	1	??_G?$CActiveEntityScript@VCQ_MinionClifftopChaseScript@NScript@@@@UAEPAXI@Z
+MOVE	00db8520	standin	->	agree_pdb	1	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_NewOakValeIntroScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+MOVE	00db8680	standin	->	agree_pdb	1	??_G?$CActiveEntityScript@VCQ_NewOakValeIntroScript@NScript@@@@UAEPAXI@Z
+MOVE	00dc0170	standin	->	agree_pdb	1	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_OakValeBanditRaidScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+MOVE	00dc02d0	standin	->	agree_pdb	1	??_G?$CActiveEntityScript@VCQ_OakValeBanditRaidScript@NScript@@@@UAEPAXI@Z
+MOVE	00dc8700	standin	->	agree_pdb	1	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_OpeningGraveyardSecretPassageScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+MOVE	00dc8860	standin	->	agree_pdb	1	??_G?$CActiveEntityScript@VCQ_OpeningGraveyardSecretPassageScript@NScript@@@@UAEPAXI@Z
+MOVE	00dcf790	standin	->	agree_pdb	1	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_OrchardFarmRaidScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+MOVE	00dcf8f0	standin	->	agree_pdb	1	??_G?$CActiveEntityScript@VCQ_OrchardFarmRaidScript@NScript@@@@UAEPAXI@Z
+MOVE	00dd9300	standin	->	agree_pdb	1	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_PrisonEscapeRescueMotherScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+MOVE	00dd9460	standin	->	agree_pdb	1	??_G?$CActiveEntityScript@VCQ_PrisonEscapeRescueMotherScript@NScript@@@@UAEPAXI@Z
+MOVE	00ddc7d0	standin	->	agree_pdb	1	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_PrisonRaceScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+MOVE	00ddc950	standin	->	agree_pdb	1	??_G?$CActiveEntityScript@VCQ_PrisonRaceScript@NScript@@@@UAEPAXI@Z
+MOVE	012c3578	standin	->	agree_pdb	1	
+MOVE	012d3978	standin	->	agree_pdb	1	
+MOVE	012d3fe0	standin	->	agree_pdb	1	
+MOVE	012d4428	standin	->	agree_pdb	1	
+MOVE	012d47c0	standin	->	agree_pdb	1	
+MOVE	012d4f84	standin	->	agree_pdb	1	
+MOVE	012d5114	standin	->	agree_pdb	1	
+MOVE	012d5b70	standin	->	agree_pdb	1	
+MOVE	012d6c44	standin	->	agree_pdb	1	
+MOVE	012d6e5c	standin	->	agree_pdb	1	
+MOVE	012d7844	standin	->	agree_pdb	1	
+MOVE	012d95b0	standin	->	agree_pdb	1	
+MOVE	012d9f9c	standin	->	agree_pdb	1	
+MOVE	012daa38	standin	->	agree_pdb	1	
+MOVE	012db50c	standin	->	agree_pdb	1	
+MOVE	012dc584	standin	->	agree_pdb	1	
+MOVE	012dca80	standin	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

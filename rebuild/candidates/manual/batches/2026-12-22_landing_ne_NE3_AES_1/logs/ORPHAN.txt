@@ -1,0 +1,56 @@
+orphan check: 51 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14461 live self addresses added)
+orphan check: 51 symbols lose their last address
+orphan check: 31013 landed candidate objects
+orphan check: preprocessor cache 30983 hits, 30 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 30983 hits, 30 compiled ($S/orphan_cache)
+  ??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00d7c2e0@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00d7c2e0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00d7fab0@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00d7fab0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00d82210@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00d82210@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00d844a0@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00d844a0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00d89580@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00d89580@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00d8a960@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00d8a960@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00d915b0@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00d915b0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00d9d930@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00d9d930@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00d9ffd0@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00d9ffd0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00da8320@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00da8320@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00db8520@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00db8520@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00dc0170@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00dc0170@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00dc8700@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00dc8700@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00dcf790@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00dcf790@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00dd9300@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00dd9300@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00ddc7d0@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00ddc7d0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$CCountedPointer@UCActiveEntityScriptBase@ExternalRetry_00ce0ef0@@@@QAE@PAUCActiveEntityScriptBase@ExternalRetry_00ce0ef0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CActiveEntityScriptBase@EntityScriptBinding_00d7c2e0@@QAE@PAVCScriptThing@@III@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CActiveEntityScriptBase@EntityScriptBinding_00d7fab0@@QAE@PAVCScriptThing@@III@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CActiveEntityScriptBase@EntityScriptBinding_00d82210@@QAE@PAVCScriptThing@@III@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CActiveEntityScriptBase@EntityScriptBinding_00d844a0@@QAE@PAVCScriptThing@@III@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CActiveEntityScriptBase@EntityScriptBinding_00d89580@@QAE@PAVCScriptThing@@III@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CActiveEntityScriptBase@EntityScriptBinding_00d8a960@@QAE@PAVCScriptThing@@III@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CActiveEntityScriptBase@EntityScriptBinding_00d915b0@@QAE@PAVCScriptThing@@III@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CActiveEntityScriptBase@EntityScriptBinding_00d9d930@@QAE@PAVCScriptThing@@III@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CActiveEntityScriptBase@EntityScriptBinding_00d9ffd0@@QAE@PAVCScriptThing@@III@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CActiveEntityScriptBase@EntityScriptBinding_00da8320@@QAE@PAVCScriptThing@@III@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CActiveEntityScriptBase@EntityScriptBinding_00db8520@@QAE@PAVCScriptThing@@III@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CActiveEntityScriptBase@EntityScriptBinding_00dc0170@@QAE@PAVCScriptThing@@III@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CActiveEntityScriptBase@EntityScriptBinding_00dc8700@@QAE@PAVCScriptThing@@III@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CActiveEntityScriptBase@EntityScriptBinding_00dcf790@@QAE@PAVCScriptThing@@III@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CActiveEntityScriptBase@EntityScriptBinding_00dd9300@@QAE@PAVCScriptThing@@III@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CActiveEntityScriptBase@EntityScriptBinding_00ddc7d0@@QAE@PAVCScriptThing@@III@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CActiveEntityScriptBase@ExternalRetry_00ce0ef0@@QAE@PAXIII@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CActiveEntityScript@EntityScriptBinding_00d7c2e0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CActiveEntityScript@EntityScriptBinding_00d7fab0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CActiveEntityScript@EntityScriptBinding_00d82210@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CActiveEntityScript@EntityScriptBinding_00d844a0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CActiveEntityScript@EntityScriptBinding_00d89580@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CActiveEntityScript@EntityScriptBinding_00d8a960@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CActiveEntityScript@EntityScriptBinding_00d915b0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CActiveEntityScript@EntityScriptBinding_00d9d930@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CActiveEntityScript@EntityScriptBinding_00d9ffd0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CActiveEntityScript@EntityScriptBinding_00da8320@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CActiveEntityScript@EntityScriptBinding_00db8520@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CActiveEntityScript@EntityScriptBinding_00dc0170@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CActiveEntityScript@EntityScriptBinding_00dc8700@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CActiveEntityScript@EntityScriptBinding_00dcf790@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CActiveEntityScript@EntityScriptBinding_00dd9300@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CActiveEntityScript@EntityScriptBinding_00ddc7d0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CActiveEntityScript@ExternalRetry_00ce0ef0@@6B@: 0 landed objects define or reference it, 0 not cleared

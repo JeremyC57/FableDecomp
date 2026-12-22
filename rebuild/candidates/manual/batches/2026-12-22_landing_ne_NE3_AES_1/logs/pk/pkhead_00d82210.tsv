@@ -1,0 +1,7 @@
+# leaf ?CreateActiveEntityScript@CEntityScriptBinding@EntityScriptBinding_00d82210@@QAE?AV?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00d82210@@@@PAVCScriptThing@@II@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??0CActiveEntityScript@EntityScriptBinding_00d82210@@QAE@PAVCScriptThing@@IIIPAUCQ_HeroSoulsBriarScript@NScript@1@PAX@Z
+NOADDR	NOADDR	-	-	pickany	68	-	n	n	??0CActiveEntityScript@EntityScriptBinding_00d82210@@QAE@PAVCScriptThing@@IIIPAUCQ_HeroSoulsBriarScript@NScript@1@ABV?$CCountedPointer@VCEntityScriptBase@@@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCActiveEntityScript@EntityScriptBinding_00d82210@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCEntityScriptBase@@@@QAE@ABV0@@Z
+EQ	EQ	00ce1000	a,b	pickany	53	53	y	y	??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00d82210@@@@QAE@XZ

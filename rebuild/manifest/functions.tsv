@@ -51120,7 +51120,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00d9ffa0	`scalar deleting destructor'	NScript::CQ_MinionCampScript::CMC_MinionGuard	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\d9\CEngineSubPrimitiveText_scalardeletingdestructor_00d9ffa0.cpp
 00d9ffd0	CreateActiveEntityScript	CEntityScriptBinding<NScript::CQ_MinionCampScript>	unknown	undefined	0		0	yes	accepted									
 00da00e0	SuspendableProcess	CActiveEntityScript<NScript::CQ_MinionCampScript>	__thiscall	void	1	CActiveEntityScript<NScript::CQ_HangingTreeEvilScript> *	1	yes	accepted									
-00da0130	`scalar deleting destructor'	CVtable_012d6e5c	__thiscall	void *	2	CThingSwitch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\da\CThingSwitch_vectordeletingdestructor_00da0130.cpp
+00da0130	`scalar deleting destructor'	CActiveEntityScript<NScript::CQ_MinionCampScript>	__thiscall	void *	2	CThingSwitch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\da\CThingSwitch_vectordeletingdestructor_00da0130.cpp
 00da0160	Init	NScript::CQ_MinionCampScript::CMC_SpawnPoint	unknown	undefined	0		0			discovered	gapscan							
 00da01e0	push_back	std::list<CScriptThing>	unknown	undefined	0		0	yes	accepted									
 00da0200	_M_create_node	std::list<CScriptThing>	__fastcall	CScriptDataBase *	0		1	yes	accepted									

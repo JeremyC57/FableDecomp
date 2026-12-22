@@ -1,37 +1,42 @@
-// 00ce0ef0 CEntityScriptBinding<NScript::CPersonalScript_GlobalThingsScript>::CreateActiveEntityScript
-// Flags: /O2 /Oy /W3 
-// Leaf: ?CreateActiveEntityScript@?$CEntityScriptBinding@UCPersonalScript_GlobalThingsScript@NScript@ExternalRetry_00ce0ef0@@@ExternalRetry_00ce0ef0@@QAE?AV?$CCountedPointer@UCActiveEntityScriptBase@ExternalRetry_00ce0ef0@@@@PAXII@Z
+// CEntityScriptBinding<NScript::CPersonalScript_GlobalThingsScript>::CreateActiveEntityScript(const CScriptThing& thing, unsigned __int64 uid) -- start an entity script for a newly bound entity: with a class allocator, allocate the entity script object, Init() it and wrap it in a new CActiveEntityScript; otherwise wrap the parent's member function
+// Leaf: ?CreateActiveEntityScript@?$CEntityScriptBinding@VCPersonalScript_GlobalThingsScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
+// Flags: /d2inlS20
+// Inline-budget: /d2inlS20 + FABLE_RETAIL_CSPAWNEDFUNCBASE_DTOR_DECL_ONLY: this unit's ??_G expands the implicit ~CActiveEntityScriptBase (Entity +0x48, PEntityScript +0x34, call ~CSpawnedFuncBase 0x00CDD4C0) as retail does;
+//   the flag and value of the 85 landed siblings (NF424 round 4; measured there: 17 to 19 fail, 20 to 40 match). It stands for an unidentified build setting of the script units.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00CE0EF0, thiscall, `ret 10h` (hidden result, thing, 64-bit uid).
+// Identity: the body stores 0x012C3578, the table of CActiveEntityScript<NScript::CPersonalScript_GlobalThingsScript>: its slot 4 0x00CE11B0 is that class's SuspendableProcess. Ego_r.pdb and FableWin.pdb name the function.
+// Callees: ~CCountedPointer<CEntityScriptBase> 0x00CE1000, operator new 0x00BFEA1A (0x60 bytes), CActiveEntityScriptBase constructor 0x00CE1110, CCountedPointer<CEntityScriptBase>::ShareData
+//   0x00CE1040, CCountedPointer<CActiveEntityScriptBase>(CActiveEntityScriptBase*) 0x00CE10B0; the allocator at +0x10 and the entity script's Init (slot 2).
+// Model: the shared retail headers (the row's own copies of these classes are gone).
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_DTOR_DECL_ONLY
 #include "fable_compiler.h"
-// CCountedPointer<T> / CCPPointerInfo / CScriptThing / CEntityScriptBase: the retail models from engine/CCountedPointer.h,
-//   engine/CScriptThing.h and engine/CEntityScriptBase.h (Naming NF194, 2026-11-20, q5992: replace the row's namespace-local
-//   CEntityScriptBase / CCPPointerInfo / CCountedPointer specializations, so ShareData 0x00CE1040 binds the PDB spelling).
-//   Per-TU opt-ins: (T*) ctor 0x00CE10B0 and ShareData 0x00CE1040 called out of line (declaration only); dtor 0x00CE1000 called.
+#include "fable_string.h"
+// CCountedPointer<T>: the (T*) constructor 0x00CE10B0 and ShareData 0x00CE1040 are called out of line (declaration only); so is the destructor 0x00CE1000 (with a visible body
+//   VC7.1 exchanges the two frame slots of the allocator result and the named copy; the other scripts have it visible).
 #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
 #define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY
 #define FABLE_RETAIL_CCOUNTEDPOINTER_SHAREDATA_DECL_ONLY
 #include "engine/CCountedPointer.h"
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_SUSPENDABLE_PROCESS
 #include "engine/CScriptThing.h"
 #include "engine/CEntityScriptBase.h"
-namespace ExternalRetry_00ce0ef0 {
-typedef ::CCountedPointer< ::CEntityScriptBase> Ptr;
-typedef Ptr CCountedPointerShare;
-// Layout: ce1110 constructs CActiveEntityScriptBase: Share34, Flags3c, UID40, Entity48.
-// Layout: pack4 preserves first member4; Entity interval48..58 includes unknown tail54..58.
-// Layout: donor base88 and retail derived Func58/PParentScript5c establish the88-byte base extent.
-#pragma pack(push,4)
-struct CActiveEntityScriptBase{virtual ~CActiveEntityScriptBase();virtual void v1();virtual void v2();virtual void v3();virtual void Step();virtual void v5();virtual void v6();char pad[0x30];CCountedPointerShare share;unsigned flags;unsigned __int64 uid;char entity[16];CActiveEntityScriptBase(void*,unsigned,unsigned,unsigned);};
+#include "engine/CSpawnedFuncBase.h"
+#include "engine/CActiveEntityScript.h"
+class CGameScriptInterfaceBase;
+#include "engine/CLevelScriptBase.h"
+#include "engine/CEntityScriptBinding.h"
+#include "engine/CPersonalScript_GlobalThingsScript.h"
+#include "engine/CQ_SunnyvaleMasterData.h"
 
-#pragma pack(pop)
-struct CActiveEntityScript:CActiveEntityScriptBase{void*Func;void*PParentScript;virtual void Step();FABLE_FORCEINLINE CActiveEntityScript(void*e,unsigned l,unsigned h,unsigned k,void*o,const Ptr&s):CActiveEntityScriptBase(e,l,h,k),PParentScript(o){share.ShareData(s.Data,s.Info);}FABLE_FORCEINLINE CActiveEntityScript(void*e,unsigned l,unsigned h,unsigned k,void*o,void*c):CActiveEntityScriptBase(e,l,h,k),Func(c),PParentScript(o){}};
-typedef ::CCountedPointer<CActiveEntityScriptBase> Result;namespace NScript {struct CPersonalScript_GlobalThingsScript {char state[0x44];void* ScriptData;};}
-typedef NScript::CPersonalScript_GlobalThingsScript ParentScript;
-typedef Ptr(__fastcall*FactoryFn)(ParentScript*,void*,void*);
-// Layout: factory header base+0..c, Func+10,flag+14,kind+18. CActiveEntityScript allocation60 with share+34 Func+58 PParentScript+5c.
-// Layout: CEntityScriptBinding<NScript::CPersonalScript_GlobalThingsScript>, donor struct_layouts_egor.tsv: Name4, PParentScript8, Func+c, ClassAllocFunc10, ClassAllocValid14, Flags18.
-// Layout: cde4a4 registers TeleportPoint through table12c31f0 containing this method. cde457 registers another GlobalThings entity using the same table.
-// Callback returns a counted object through hidden ECX; ParentScript is the second fastcall argument in EDX. ScriptData and Entity follow on the stack.
-template<class T> struct CEntityScriptBinding {void* VTable;void* EntityScriptName;T* PParentScript;void* Func;FactoryFn ClassAllocFunc;bool ClassAllocValid;char gap[3];unsigned Flags;Result CreateActiveEntityScript(void*,unsigned,unsigned);};
-template<class T> Result CEntityScriptBinding<T>::CreateActiveEntityScript(void*entity,unsigned low,unsigned high){if(ClassAllocValid){Ptr source=ClassAllocFunc(PParentScript,PParentScript->ScriptData,entity);source.Data->Init();CActiveEntityScript*p=new CActiveEntityScript(entity,low,high,Flags,PParentScript,source);return Result(p);}CActiveEntityScript*p=new CActiveEntityScript(entity,low,high,Flags,PParentScript,Func);return Result(p);}
-template struct CEntityScriptBinding<ParentScript>;
+template <class T>
+CCountedPointer<CActiveEntityScriptBase> CEntityScriptBinding<T>::CreateActiveEntityScript(const CScriptThing& thing, unsigned __int64 uid)
+{
+    if (ClassAllocValid) {
+        CCountedPointer<CEntityScriptBase> script(ClassAllocFunc(*PParentScript, PParentScript->MasterScriptData, thing));
+        script->Init();
+        return CCountedPointer<CActiveEntityScriptBase>(new CActiveEntityScript<T>(thing, uid, PParentScript, script, Flags));
+    }
+    return CCountedPointer<CActiveEntityScriptBase>(new CActiveEntityScript<T>(thing, uid, PParentScript, Func, Flags));
 }
+template class CEntityScriptBinding<NScript::CPersonalScript_GlobalThingsScript>;
