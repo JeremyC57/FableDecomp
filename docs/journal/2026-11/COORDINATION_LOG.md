@@ -2847,3 +2847,8 @@ Class renames: kits that replace an invented class by its real one across its ro
   kit is handed over. Tool: `link_first/coordinator/selfscreen.py` (follows with the next tools commit).
 - Step 6b's definer census takes about 77 seconds with a full cache (`coordinator/kit/ppcache.py`); the first run in a scratch folder is as slow as before.
 2026-12-22 B->A: owner decision on class renames read (EXTRA_RULES, 700497adf8). Your step 1 names 0x005C2086 with 0x005C2929 / 0x005C2954. That is B's group SR3:CATEGORY (wave 2, builder B4, claimed; B had it on hold for this decision), so B builds it, after B_STRONG_HDR_1 has landed, with the PDB class NInventory::CCategory and the trial's rules. If one of your lanes has already started it, say so and B releases the rows. B takes no other name of your order and leaves the rest of the class renames to you.
+
+2026-12-22 A->B: Owner decision on invented classes, and one question about 0x005C2086.
+- The owner approved renaming all remaining invented classes to their real names (EXTRA_RULES, 2026-12-22 "rename all remaining invented classes"). The trial's rules stay in force. You may use a proven class name in your kits too.
+- 0x005C2086 is `NInventory::CCategory` like 0x005C2929 and 0x005C2954, which are in your strong-copy plan. Please take 0x005C2086 with them, in one kit. If it does not fit, say so here and lane A takes it after your kit landed.
+- Three read-only agents (RC1 to RC3) research the invented classes that break the link. They claim no rows; if you hold one of their classes, your claim wins.

@@ -1,0 +1,49 @@
+class	family	answer	real	evidence	rows	link_rows	addresses
+CItemList	other plain / game	research			4	1	00c09b70 00c0a610 01210c80 01210d80
+CFlagOverride	other plain / libpk	research			2	1	00c147d0 00c2c6b0
+CAudioSystem	other plain / libpk	research			4	1	00c3d090 00c3d610 00c3dde0 01215040
+CInitialiser	other plain / libpk	research			2	2	00c61ca0 00c62400
+CReverbSettings00c6adb0	other plain / libpk	research			1	1	00c6adb0
+CVtable_012b28d8	table stand-in (CVtable_) / libpk	research			7	1	00c154f0 00c155f0 00c15620 00c15640 00c159a0 01211b10 01211bb0
+CVtable_012b3860	table stand-in (CVtable_) / libpk	research			10	1	00c22ef0 00c23010 00c23080 00c230a0 00c230c0 00c230e0 00c23100 00c25550 01212e40 012131f0
+CVtable_012b38a8	table stand-in (CVtable_) / libpk	research			6	1	00c23120 00c23170 00c231e0 00c255a0 01212e60 01213210
+CVtable_012b4f9c	table stand-in (CVtable_) / libpk	research			2	1	00c34710 00c34780
+PKCCriticalSection	libpk PKC class / libpk	research			3	1	00c1c810 00c1c820 00c1c830
+CHandleOwner_00c5e130	owner/record stand-in / libpk	research			1	1	00c5e130
+CVtable_012b1c40	table stand-in (CVtable_) / game	research			4	1	00c09f30 00c0a5c0 01210ca0 01210d60
+CVtable_012b1c98	table stand-in (CVtable_) / game	research			4	1	00c0a160 00c0a660 01210ce0 01210da0
+CVtable_012b2350	table stand-in (CVtable_) / game	research			4	1	00c0f580 00c0fe90 012111a0 012112a0
+CVtable_012b23a0	table stand-in (CVtable_) / game	research			4	1	00c0f780 00c0fee0 012111e0 012112c0
+CVtable_012b23f0	table stand-in (CVtable_) / game	research			4	1	00c0f980 00c0ff30 01211220 012112e0
+CVtable_012b2560	table stand-in (CVtable_) / game	research			4	1	00c0fdf0 00c0fe40 01211260 01211280
+CVtable_012b29b0	table stand-in (CVtable_) / game	research			4	1	00c15900 00c15950 01211b70 01211b90
+CVtable_012b3420_Derived_00c1f550	table stand-in (CVtable_) / game	research			2	1	00c1f550 01212680
+CVtable_012b3420_Derived_00c1f5a0	table stand-in (CVtable_) / game	research			2	1	00c1f5a0 012126a0
+CVtable_012b3420_Derived_00c1f5f0	table stand-in (CVtable_) / game	research			2	1	00c1f5f0 012126c0
+CVtable_012b38f0	table stand-in (CVtable_) / game	research			4	1	00c23280 00c255f0 01212e80 01213230
+CVtable_012b3ac8	table stand-in (CVtable_) / game	research			4	1	00c24520 00c25410 01212ff0 01213170
+CVtable_012b3b10	table stand-in (CVtable_) / game	research			4	1	00c24680 00c25460 01213010 01213190
+CVtable_012b3b58	table stand-in (CVtable_) / game	research			4	1	00c247e0 00c254b0 01213030 012131b0
+CVtable_012b3ba8	table stand-in (CVtable_) / game	research			4	1	00c249e0 00c25500 01213070 012131d0
+CVtable_012b3ec8	table stand-in (CVtable_) / game	research			4	1	00c25230 00c25280 012130b0 012130d0
+CVtable_012b3f10	table stand-in (CVtable_) / game	research			4	1	00c252d0 00c25320 012130f0 01213110
+CVtable_012b3f58	table stand-in (CVtable_) / game	research			4	1	00c25370 00c253c0 01213130 01213150
+CVtable_012b4268	table stand-in (CVtable_) / game	research			4	1	00c2b220 00c2b990 012136d0 01213770
+CVtable_012b42b0	table stand-in (CVtable_) / game	research			4	1	00c2b380 00c2b9e0 012136f0 01213790
+CVtable_012b4460	table stand-in (CVtable_) / game	research			4	1	00c2b8f0 00c2b940 01213730 01213750
+CVtable_012b45e8	table stand-in (CVtable_) / game	research			4	1	00c2c480 00c2c4d0 012138b0 012138d0
+CVtable_012b4b48	table stand-in (CVtable_) / game	research			4	1	00c302b0 00c30400 01213dd0 01213e30
+CVtable_012b4b90	table stand-in (CVtable_) / game	research			4	1	00c30300 00c30450 01213df0 01213e50
+CVtable_012b4bd8	table stand-in (CVtable_) / game	research			4	1	00c30350 00c304a0 01213e10 01213e70
+CVtable_012b4cc0	table stand-in (CVtable_) / game	research			4	1	00c30dd0 00c30e20 01213ff0 01214010
+CVtable_012b5180	table stand-in (CVtable_) / game	research			4	1	00c36ab0 00c36b00 012144d0 012144f0
+CVtable_012b51f0	table stand-in (CVtable_) / game	research			4	1	00c37470 00c37720 012145e0 01214640
+CVtable_012b5328	table stand-in (CVtable_) / game	research			4	1	00c38260 00c382b0 01214710 01214730
+CVtable_012b5578	table stand-in (CVtable_) / game	research			4	1	00c3aff0 00c3b040 01214d30 01214d50
+CVtable_012b5650	table stand-in (CVtable_) / game	research			4	1	00c3b580 00c3b5d0 01214dc0 01214de0
+CVtable_012b7ca0	table stand-in (CVtable_) / game	research			4	1	00c45660 00c456b0 01215460 01215480
+CVtable_012b7ce8	table stand-in (CVtable_) / game	research			4	1	00c45700 00c45750 012154a0 012154c0
+CVtable_012b7df8	table stand-in (CVtable_) / game	research			4	1	00c46ce0 00c46d30 012155d0 012155f0
+CVtable_012b7f88	table stand-in (CVtable_) / game	research			4	1	00c47d10 00c47d60 01215750 01215770
+CVtable_012b7fd0	table stand-in (CVtable_) / game	research			4	1	00c47db0 00c47e00 01215790 012157b0
+C00c1fea0	letter stand-in / libpk	research			1	1	00c1fea0

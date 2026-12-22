@@ -1,0 +1,42 @@
+class	family	answer	real	evidence	rows	link_rows	addresses
+Iter	other plain / game	research			1	1	0041c7b0
+CTextTreeWalkThrough	other plain / game	research			4	4	004506c0 00451b82 004857e0 004e35d4
+CRetailAllocator_20	other plain / game	research			1	1	00493503
+DestPair	other plain / game	research			3	2	007a6dd0 009b20b0 009b3550
+N004cb640	other plain / game	research			1	1	004cb640
+SValue04Vector	other plain / game	research			1	1	005bb4e6
+CDefPointerVector	other plain / game	research			3	1	0071f2e0 00721150 00721600
+CRecordWithWideStringAt10	owner/record stand-in / game	research			1	1	0043f750
+PAUSQuestStringRecord	owner/record stand-in / game	research			1	1	005664b0
+PAPAVCUnprovenElement_00777080	owner/record stand-in / game	research			1	1	00777080
+CDualArrayRecord	owner/record stand-in / game	research			2	2	007f3de0 0090ba20
+PAUSNavContainerRecord	owner/record stand-in / game	research			1	1	00a85810
+CRetailVector_00412970	container stand-in / game	research			1	1	00412970
+ListNodeOwner_00451add	container stand-in / game	research			1	1	00451add
+CRetailList_StringRecord	container stand-in / game	research			1	1	004b8c00
+CRetailList_004b99e0	container stand-in / game	research			1	1	004b99e0
+CRetailList_0053cb02	container stand-in / game	research			1	1	0053cb02
+CRetailList_00579786	container stand-in / game	research			1	1	00579786
+list_T_0057988c	container stand-in / game	research			1	1	0057988c
+list_T_00579fc1	container stand-in / game	research			1	1	00579fc1
+CRetailVector_00709510	container stand-in / game	research			1	1	00709510
+CRetailList_0070b8a0	container stand-in / game	research			1	1	0070b8a0
+CRetailVector_DefPointer	container stand-in / game	research			1	1	00720810
+CRetailVector_CElement12_00788d88	container stand-in / game	research			1	1	00789515
+CRetailVector_0085e9c0	container stand-in / game	research			1	1	0085e9c0
+CRetailVector_poly0xc	container stand-in / game	research			1	1	008aca50
+CRetailList_009ee7b0	container stand-in / game	research			1	1	009ee7b0
+CRetailVector_SRecord28	container stand-in / game	research			1	1	00bf5fe0
+CRetailVector_poly0x34	container stand-in / game	research			1	1	00d34e80
+CRetailVector_poly0x5c	container stand-in / game	research			1	1	00e54c10
+SPairLongCSecond_00579c35	real-looking name + address / game	research			1	1	00579cfb
+CVector_0065f4e2	real-looking name + address / game	research			1	1	0065f4e2
+CVector_0065f50a	real-looking name + address / game	research			1	1	0065f50a
+CVector_0065f532	real-looking name + address / game	research			1	1	0065f532
+CVector_0065f55a	real-looking name + address / game	research			1	1	0065f55a
+CVector_0065f582	real-looking name + address / game	research			1	1	0065f582
+CVector_0065f5aa	real-looking name + address / game	research			1	1	0065f5aa
+CMapBrushList_0081e960	real-looking name + address / game	research			1	1	0081e960
+CSplineData_00b20b60	real-looking name + address / game	research			1	1	00b20b60
+C_007bed30	letter stand-in / game	research			1	1	007bed30
+C_00a5d4d0	letter stand-in / game	research			1	1	00a5d4d0
