@@ -1,0 +1,93 @@
+address	owner	claim_note	address2	status	tier	group	tags
+0040dce0	B	strong-copy kits, builder B7, wave 1 (homes and callers; pla	0040dce0	split_fixable	T1	2_wrong_binding	U_split_alias_fixes,W_nonrow_copy_strong
+00464ace	B	strong-copy kits, builder B7, wave 1 (homes and callers; pla	00464ace	split_unknown	T3	2_wrong_binding	U_split_alias_fixes,W_nonrow_copy_pickany,W_nonrow_copy_strong
+004ad9e0	B	strong-copy kits, builder B5, wave 1 (homes and callers; pla	004ad9e0	split_unknown	T3	2_wrong_binding	U_split_alias_fixes,W_nonrow_copy_strong
+004b8ff0	B	strong-copy kits, builder B5, wave 1 (homes and callers; pla	004b8ff0	split_unknown	T3	2_wrong_binding	U_split_alias_fixes,W_nonrow_copy_strong
+004cc290	B	strong-copy kits, builder B6, wave 1 (homes and callers; pla	004cc290	split_fixable	T1	2_wrong_binding	U_split_alias_fixes,W_nonrow_copy_strong
+004cc340	B	strong-copy kits, builder B7, wave 1 (homes and callers; pla	004cc340	split_fixable	T1	2_wrong_binding	U_split_alias_fixes,W_nonrow_copy_strong
+004da6c8	B	B_STLHOMES_1: ~CHitLocation	004da6c8	split_unknown	T3	4_unresolved_alias_fixes	U_split_alias_fixes
+004eabe5	B	B_SELFLINES_1: corrected self lines only (table kit, no sour	004eabe5	split_unknown	T3	4_unresolved_alias_fixes	U_split_alias_fixes
+00519050	B	strong-copy kits, builder B5, wave 1 (homes and callers; pla	00519050	split_unknown	T3	2_wrong_binding	W_nonrow_copy_strong
+005359d0	B	strong-copy kits, builder B5, wave 1 (homes and callers; pla	005359d0	split_unknown	T3	2_wrong_binding	U_split_alias_fixes,W_nonrow_copy_strong
+005657c0	B	strong-copy kits, builder B4, wave 1 (homes and callers; pla	005657c0	split_unknown	T3	2_wrong_binding	W_nonrow_copy_pickany,W_nonrow_copy_strong
+00567350	B	strong-copy kits, builder B4, wave 1 (homes and callers; pla	00567350	split_unknown	T3	2_wrong_binding	U_split_alias_fixes,W_nonrow_copy_strong
+0057f279	B	strong-copy kits, builder B4, wave 2 (homes and callers; pla	0057f279	split_fixable	T1	2_wrong_binding	W_nonrow_copy_strong
+0057f338	B	strong-copy kits, builder B4, wave 2 (homes and callers; pla	0057f338	split_unknown	T3	2_wrong_binding	U_split_alias_fixes,W_nonrow_copy_strong
+005930c4	B	strong-copy kits, builder B6, wave 1 (homes and callers; pla	005930c4	split_unknown	T3	2_wrong_binding	U_split_alias_fixes,W_nonrow_copy_strong
+005bc450	B	strong-copy kits, builder B7, wave 1 (homes and callers; pla	005bc450	split_fixable	T3	2_wrong_binding	W_nonrow_copy_strong
+005bc99c	B	strong-copy kits, builder B7, wave 1 (homes and callers; pla	005bc99c	split_fixable	T3	2_wrong_binding	U_split_alias_fixes,W_nonrow_copy_strong
+005bca87	B	strong-copy kits, builder B7, wave 1 (homes and callers; pla	005bca87	split_fixable	T3	4_unresolved_alias_fixes	U_split_alias_fixes
+005bdec1	B	strong-copy kits B_STRONG_31 / B_STRONG_32: binders and unit	005bdec1	split_fixable	T3	4_unresolved_alias_fixes	U_split_alias_fixes
+006178f0	B	strong-copy kits, builder B5, wave 1 (homes and callers; pla	006178f0	split_fixable	T1	2_wrong_binding	W_nonrow_copy_strong
+006568f2	B	B_SELFLINES_1: corrected self lines only (table kit, no sour	006568f2	standin	T3	4_unresolved_alias_fixes	U_split_alias_fixes
+00656a40	B	B_SELFLINES_1: corrected self lines only (table kit, no sour	00656a40	standin	T3	4_unresolved_alias_fixes	U_split_alias_fixes
+00662a00	B	B_ANIMFILTER kits: the ??_GCAnimFilterBase copies of 126 lan	00662a00	split_fixable	T1	4_unresolved_alias_fixes	U_split_alias_fixes
+00662ef0	B	B_ANIMFILTER kits: the ??_GCAnimFilterBase copies of 126 lan	00662ef0	split_fixable	T1	4_unresolved_alias_fixes	U_split_alias_fixes
+00662fa0	B	B_ANIMFILTER kits: the ??_GCAnimFilterBase copies of 126 lan	00662fa0	split_fixable	T1	4_unresolved_alias_fixes	U_split_alias_fixes
+006668a0	B	B_ANIMFILTER kits: the ??_GCAnimFilterBase copies of 126 lan	006668a0	split_fixable	T1	4_unresolved_alias_fixes	U_split_alias_fixes
+0066c3f0	B	strong-copy kits, builder B5, wave 1 (homes and callers; pla	0066c3f0	split_unknown	T3	2_wrong_binding	U_split_alias_fixes,W_nonrow_copy_pickany,W_nonrow_copy_strong
+0067cff0	B	B_SELFLINES_1: corrected self lines only (table kit, no sour	0067cff0	split_unknown	T3	4_unresolved_alias_fixes	U_split_alias_fixes
+00696130	B	strong-copy kits, builder B6, wave 1 (homes and callers; pla	00696130	split_fixable	T1	2_wrong_binding	W_nonrow_copy_strong
+00696fe0	B	strong-copy kits, builder B5, wave 1 (homes and callers; pla	00696fe0	split_fixable	T1	2_wrong_binding	W_nonrow_copy_strong
+006a3060	B	strong-copy kits, builder B6, wave 1 (homes and callers; pla	006a3060	split_fixable	T1	2_wrong_binding	W_nonrow_copy_strong
+006b7130	B	strong-copy kits, builder B5, wave 1 (homes and callers; pla	006b7130	split_unknown	T3	2_wrong_binding	U_split_alias_fixes,W_nonrow_copy_strong
+006b8ae0	B	strong-copy kits, builder B5, wave 1 (homes and callers; pla	006b8ae0	split_unknown	T3	2_wrong_binding	U_split_alias_fixes,W_nonrow_copy_strong
+006cd5a0	B	strong-copy kits, builder B5, wave 1 (homes and callers; pla	006cd5a0	split_unknown	T3	2_wrong_binding	W_nonrow_copy_strong
+006d3770	B	strong-copy kits, builder B4, wave 1 (homes and callers; pla	006d3770	split_unknown	T3	2_wrong_binding	W_nonrow_copy_strong
+006d3dc0	B	strong-copy kits, builder B6, wave 1 (homes and callers; pla	006d3dc0	split_fixable	T1	2_wrong_binding	W_nonrow_copy_strong
+006e1c10	B	strong-copy kits, builder B5, wave 2 (homes and callers; pla	006e1c10	split_unknown	T3	2_wrong_binding	W_nonrow_copy_strong
+006e9360	B	open groups MFIND, GETDEF_CREGIONSCRIPTDEF, GETSUBDEF_CAUGME	006e9360	split_fixable	T1	4_unresolved_alias_fixes	U_split_alias_fixes
+006f2680	B	strong-copy kits, builder B5, wave 1 (homes and callers; pla	006f2680	split_unknown	T3	2_wrong_binding	W_nonrow_copy_pickany,W_nonrow_copy_strong
+00739db0	B	B_ANIMFILTER kits: the ??_GCAnimFilterBase copies of 126 lan	00739db0	split_fixable	T1	4_unresolved_alias_fixes	U_split_alias_fixes
+00739e20	B	B_ANIMFILTER kits: the ??_GCAnimFilterBase copies of 126 lan	00739e20	split_fixable	T1	4_unresolved_alias_fixes	U_split_alias_fixes
+00740420	B	B_ANIMFILTER kits: the ??_GCAnimFilterBase copies of 126 lan	00740420	split_fixable	T1	4_unresolved_alias_fixes	U_split_alias_fixes
+00740540	B	B_ANIMFILTER kits: the ??_GCAnimFilterBase copies of 126 lan	00740540	split_fixable	T1	4_unresolved_alias_fixes	U_split_alias_fixes
+00743120	B	B_ANIMFILTER kits: the ??_GCAnimFilterBase copies of 126 lan	00743120	split_fixable	T1	4_unresolved_alias_fixes	U_split_alias_fixes
+00743530	B	B_ANIMFILTER kits: the ??_GCAnimFilterBase copies of 126 lan	00743530	split_fixable	T1	4_unresolved_alias_fixes	U_split_alias_fixes
+007436d0	B	B_ANIMFILTER kits: the ??_GCAnimFilterBase copies of 126 lan	007436d0	split_fixable	T1	4_unresolved_alias_fixes	U_split_alias_fixes
+00743fe0	B	B_ANIMFILTER kits: the ??_GCAnimFilterBase copies of 126 lan	00743fe0	split_fixable	T1	4_unresolved_alias_fixes	U_split_alias_fixes
+00758c50	B	B_SELFLINES_1: corrected self lines only (table kit, no sour	00758c50	split_unknown	T3	4_unresolved_alias_fixes	U_split_alias_fixes
+0076a2a0	B	strong-copy kits, builder B5, wave 1 (homes and callers; pla	0076a2a0	split_unknown	T3	2_wrong_binding	W_nonrow_copy_strong
+0076d2f0	B	strong-copy kits, builder B7, wave 1 (homes and callers; pla	0076d2f0	split_fixable	T1	2_wrong_binding	U_split_alias_fixes,W_nonrow_copy_strong
+0076f740	B	strong-copy kits, builder B4, wave 1 (homes and callers; pla	0076f740	split_unknown	T3	2_wrong_binding	W_nonrow_copy_strong
+00778610	B	strong-copy kits, builder B7, wave 1 (homes and callers; pla	00778610	split_fixable	T1	2_wrong_binding	W_nonrow_copy_strong
+0077d080	B	strong-copy kits, builder B6, wave 1 (homes and callers; pla	0077d080	split_fixable	T1	2_wrong_binding	W_nonrow_copy_strong
+007a91a0	B	B_SELFLINES_1: corrected self lines only (table kit, no sour	007a91a0	split_unknown	T3	1_collision	W_other_row_self
+007b9700	B	strong-copy kits, builder B6, wave 1 (homes and callers; pla	007b9700	split_fixable	T1	2_wrong_binding	W_nonrow_copy_strong
+007d5d60	B	B_SELFLINES_1: corrected self lines only (table kit, no sour	007d5d60	split_unknown	T3	4_unresolved_alias_fixes	U_split_alias_fixes
+007e9ae0	B	strong-copy kits, builder B5, wave 2 (homes and callers; pla	007e9ae0	split_unknown	T3	2_wrong_binding	W_nonrow_copy_strong
+007fda80	B	strong-copy kits, builder B7, wave 1 (homes and callers; pla	007fda80	split_fixable	T1	2_wrong_binding	W_nonrow_copy_strong
+00800da0	B	strong-copy kits, builder B5, wave 1 (homes and callers; pla	00800da0	split_unknown	T3	2_wrong_binding	W_nonrow_copy_strong
+0081fec0	B	B_SELFLINES_1: corrected self lines only (table kit, no sour	0081fec0	split_unknown	T3	4_unresolved_alias_fixes	U_split_alias_fixes
+00825ae0	B	strong-copy kits, builder B5, wave 1 (homes and callers; pla	00825ae0	split_unknown	T3	2_wrong_binding	W_nonrow_copy_pickany,W_nonrow_copy_strong
+00826450	B	strong-copy kits, builder B5, wave 1 (homes and callers; pla	00826450	split_unknown	T3	2_wrong_binding	W_nonrow_copy_strong
+008619c0	B	B_ANIMFILTER kits: the ??_GCAnimFilterBase copies of 126 lan	008619c0	split_fixable	T3	3_unresolved_no_alias	U_split_no_alias
+00877840	B	strong-copy kits, builder B7, wave 1 (homes and callers; pla	00877840	split_fixable	T1	2_wrong_binding	W_nonrow_copy_strong
+008af0a0	B	strong-copy kits, builder B7, wave 2 (homes and callers; pla	008af0a0	split_fixable	T1	2_wrong_binding	W_nonrow_copy_strong
+008c33e0	B	strong-copy kits, builder B6, wave 1 (homes and callers; pla	008c33e0	split_fixable	T1	2_wrong_binding	W_nonrow_copy_strong
+008c36d0	B	B_ANIMFILTER kits: the ??_GCAnimFilterBase copies of 126 lan	008c36d0	split_fixable	T1	4_unresolved_alias_fixes	U_split_alias_fixes
+008e3300	B	strong-copy kits, builder B6, wave 1 (homes and callers; pla	008e3300	split_fixable	T1	2_wrong_binding	W_nonrow_copy_strong
+008e3a20	B	B_ANIMFILTER kits: the ??_GCAnimFilterBase copies of 126 lan	008e3a20	split_fixable	T1	4_unresolved_alias_fixes	U_split_alias_fixes
+0090e090	B	strong-copy kits, builder B7, wave 2 (homes and callers; pla	0090e090	split_fixable	T1	2_wrong_binding	W_nonrow_copy_strong
+0090edc0	B	strong-copy kits, builder B7, wave 2 (homes and callers; pla	0090edc0	split_fixable	T1	2_wrong_binding	W_nonrow_copy_strong
+00915890	B	B_SELFLINES_1: corrected self lines only (table kit, no sour	00915890	split_fixable	T3	4_unresolved_alias_fixes	U_split_alias_fixes
+00956590	B	strong-copy kits, builder B6, wave 1 (homes and callers; pla	00956590	split_fixable	T1	2_wrong_binding	W_nonrow_copy_pickany,W_nonrow_copy_strong
+00978250	B	strong-copy kits, builder B7, wave 2 (homes and callers; pla	00978250	split_fixable	T1	2_wrong_binding	W_nonrow_copy_strong
+0098dc30	B	strong-copy kits, builder B5, wave 1 (homes and callers; pla	0098dc30	split_unknown	T3	2_wrong_binding	W_nonrow_copy_strong
+009b1620	B	strong-copy kits, builder B5, wave 1 (homes and callers; pla	009b1620	split_unknown	T3	2_wrong_binding	U_split_alias_fixes,W_nonrow_copy_pickany,W_nonrow_copy_strong
+009ca190	B	strong-copy kits, builder B4, wave 1 (homes and callers; pla	009ca190	split_unknown	T3	2_wrong_binding	W_nonrow_copy_strong
+009e3330	B	B_SELFLINES_1: corrected self lines only (table kit, no sour	009e3330	split_unknown	T3	4_unresolved_alias_fixes	U_split_alias_fixes
+00a03780	B	B_SELFLINES_1: corrected self lines only (table kit, no sour	00a03780	split_unknown	T3	4_unresolved_alias_fixes	U_split_alias_fixes
+00a759e0	B	B_SELFLINES_1: corrected self lines only (table kit, no sour	00a759e0	split_unknown	T3	4_unresolved_alias_fixes	U_split_alias_fixes
+00abeb40	B	strong-copy kits, builder B5, wave 1 (homes and callers; pla	00abeb40	split_unknown	T3	2_wrong_binding	U_split_alias_fixes,W_nonrow_copy_strong
+00ae1260	B	B_SELFLINES_1: corrected self lines only (table kit, no sour	00ae1260	split_fixable	T3	4_unresolved_alias_fixes	U_split_alias_fixes
+00b292b0	B	strong-copy kits, builder B7, wave 1 (homes and callers; pla	00b292b0	split_unknown	T3	2_wrong_binding	W_nonrow_copy_pickany,W_nonrow_copy_strong
+00b43e10	B	B_SELFLINES_1: corrected self lines only (table kit, no sour	00b43e10	split_unknown	T3	4_unresolved_alias_fixes	U_split_alias_fixes
+00c1bbc0	B	strong-copy kits, builder B7, wave 1 (homes and callers; pla	00c1bbc0	split_unknown	T3	2_wrong_binding	U_split_alias_fixes,W_nonrow_copy_strong
+00c1bbd0	B	strong-copy kits, builder B7, wave 1 (homes and callers; pla	00c1bbd0	split_unknown	T3	2_wrong_binding	W_nonrow_copy_strong
+00c1bbe0	B	strong-copy kits, builder B7, wave 1 (homes and callers; pla	00c1bbe0	split_unknown	T3	2_wrong_binding	W_nonrow_copy_strong
+00c1bbf0	B	strong-copy kits, builder B7, wave 1 (homes and callers; pla	00c1bbf0	split_unknown	T3	2_wrong_binding	W_nonrow_copy_strong
+00c1bc00	B	strong-copy kits, builder B7, wave 1 (homes and callers; pla	00c1bc00	split_unknown	T3	2_wrong_binding	W_nonrow_copy_strong
+00c1bc10	B	strong-copy kits, builder B7, wave 1 (homes and callers; pla	00c1bc10	split_unknown	T3	2_wrong_binding	W_nonrow_copy_strong
+00c265a0	B	strong-copy kits, builder B7, wave 1 (homes and callers; pla	00c265a0	split_unknown	T3	2_wrong_binding	W_nonrow_copy_strong
+00f26f00	B	strong-copy kits, builder B4, wave 2 (homes and callers; pla	00f26f00	split_unknown	T3	2_wrong_binding	U_split_alias_fixes,W_nonrow_copy_strong

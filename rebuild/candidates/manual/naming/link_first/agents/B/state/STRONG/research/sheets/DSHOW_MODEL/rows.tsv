@@ -1,0 +1,30 @@
+address	state	evidence	what	flags	claim
+00ca7340	ready	COMPILED	include row of 00ca6370 (B4 text)	/EHsc	claimed B 2026-12-22
+00ca73d0	ready	COMPILED	include row of 00ca7310 (B4 text)	/EHsc	claimed B 2026-12-22
+00ca7a20	ready	COMPILED	engine/CEnumPins.h; VT_GONE line; binding of the table name	/EHsc	claimed B 2026-12-22
+00caaf90	ready	COMPILED	include row of 00ca7a20; binding of the table name	/EHsc	claimed B 2026-12-22
+00cab750	ready	COMPILED	include row of 00ca9690 (B4 text)	/EHsc	claimed B 2026-12-22
+00cabc60	ready	COMPILED	include row of 00caa410 (B4 text)	/EHsc	claimed B 2026-12-22
+00ca7310	ready	COMPILED	engine/CBaseVideoRenderer.h	/EHsc	claimed B 2026-12-22
+00caa410	ready	COMPILED	engine/CMemAllocator.h	/EHsc	claimed B 2026-12-22
+00a3bd00	ready except one STOP	COMPILED	include row of 00a3b970; table of CUnknown gone, see open point 1	none	claimed B 2026-12-22
+00caaac0	ready	COMPILED	engine/CBaseVideoRenderer.h	/EHsc	claimed B 2026-12-22
+00ca6370	parent to edit	COMPILED	moves to the headers; funclet rows 012169f0 012169f8 01216a03 01216a0e 01216a19 01216a24 01216a32 include it (blocks EQ)	/EHsc	free
+00ca9690	parent to edit	COMPILED	moves to engine/CDynamicOutputPin.h	/EHsc	free
+00a3b970	parent to edit	COMPILED	moves to engine/CTextureRenderer.h	none	free
+00ca6080	slot row, new name	INFERRED (not compiled)	?NonDelegatingQueryInterface@CBaseVideoRenderer@@UAGJABU_GUID@@PAPAX@Z; type spelling and Leaf line only; callers none, bound by nobody	as landed	free
+00a3bdc0	slot row, new name	INFERRED (not compiled)	??_GCTextureRenderer@@UAEPAXI@Z; include row of 00a3b970; the copy in that object equals retail, 30 bytes; callers none, bound by nobody	as landed	free
+00ca6a30	slot row, new name	INFERRED (not compiled)	?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z; GetPin on the headers, local CRendererInputPin; binds ??0CRendererInputPin@@QAE@PAVCBaseRenderer@@PAJPBG@Z at 00ca4f40; funclet rows 01216ad0 01216ad8 include it; callers none, bound by nobody	as landed	free
+00a3bcd0	slot row, new name	INFERRED (not compiled)	?GetSetupData@CBaseFilter@@UAEPAU_AMOVIESETUP_FILTER@@XZ; member definition on the header; callers none, bound by nobody	as landed	on A's in-flight list: ask A
+00a3b5f0	slot row, new name	INFERRED (not compiled)	?SetMediaType@CTextureRenderer@@UAEJPBVCMediaType@@@Z; type spelling and Leaf line only; callers none, bound by nobody	as landed	free (A done 2026-11-20)
+00ca7620	slot row, new name	INFERRED (not compiled)	?GetClassID@CBaseFilter@@UAGJPAU_GUID@@@Z; type spelling and Leaf line only; callers none, bound by nobody	as landed	free
+00ca6620	slot row, new name	INFERRED (not compiled)	?GetState@CBaseRenderer@@UAGJKPAW4_FilterState@@@Z; type spelling and Leaf line only; callers none, bound by nobody	as landed	free
+00ca77f0	slot row, new name	INFERRED (not compiled)	?QueryFilterInfo@CBaseFilter@@UAGJPAU_FilterInfo@@@Z; type spelling and Leaf line only; callers none, bound by nobody	as landed	free
+00ca8420	slot row, new name	INFERRED (not compiled)	?QueryPinInfo@CBasePin@@UAGJPAU_PinInfo@@@Z; type spelling and Leaf line only; callers none, bound by nobody	as landed	free
+00ca8590	slot row, new name	INFERRED (not compiled)	?Notify@CBasePin@@UAGJPAUIBaseFilter@@UtagQuality@@@Z; member definition on the header; callers none, bound by nobody	as landed	free
+00caa290	slot row, new name	INFERRED (not compiled)	?SetProperties@CMemAllocator@@UAGJPAU_AllocatorProperties@@0@Z; type spelling and Leaf line only; callers none, bound by nobody	as landed	free
+00ca9ec0	slot row, new name	INFERRED (not compiled)	?GetProperties@CBaseAllocator@@UAGJPAU_AllocatorProperties@@@Z; type spelling and Leaf line only; callers none, bound by nobody	as landed	free
+00ca8880	slot row, new name	READ (B4 kit, unchanged)	name as in B_DSHOW_1; needed in the same or an earlier kit	as kit	claimed B 2026-12-22
+00ca8890	slot row, new name	READ (B4 kit, unchanged)	name as in B_DSHOW_1; needed in the same or an earlier kit	as kit	claimed B 2026-12-22
+00ca88a0	slot row, new name	READ (B4 kit, unchanged)	name as in B_DSHOW_1; needed in the same or an earlier kit	as kit	claimed B 2026-12-22
+00caa3b0	slot row, new name	READ (B4 kit, unchanged)	name as in B_DSHOW_1; needed in the same or an earlier kit	as kit	claimed B 2026-12-22

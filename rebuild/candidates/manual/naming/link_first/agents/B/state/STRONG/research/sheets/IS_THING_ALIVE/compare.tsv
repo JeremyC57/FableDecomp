@@ -1,0 +1,17 @@
+home	landed definer	spelling	what the source shows
+0040dce0	0047d9e3 0047e941	??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z	strong, 24 bytes, calls ?IsAlive@@ -> pick-any, 21, equal
+0040dce0	00788229	same	strong, 21 bytes, equal -> pick-any, equal
+0040dce0	008e7040	same	strong, 28 bytes, calls ?IsThingAliveImpl@@ -> pick-any, equal
+0040dce0	005c36c2 005c552c	same	pick-any, 22 bytes (size form) -> equal
+0040dce0	00583a92 005be119	same	pick-any, 24 bytes, calls ?IsAlive@@ -> equal
+0040dce0	199 rows incl. the home	same	pick-any, equal: no edit
+0040dce0	007be05c 007be3e0 007be4e0 0056fbed 00570009 005701da 0041e6d3	same	pick-any, 22 bytes (size form): open, optional
+0040dce0	00626e40 006276f0 00667450 00667d30 006aa2e0 006aabe0	same	pick-any, 24 bytes (mov eax,1): open, optional
+0040dce0	00cbfb7d	same	pick-any, 20 bytes: open, optional
+004cc340	005c36c2	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z	strong, 37 bytes -> gone
+004cc340	005c552c	same	strong, 37 bytes -> pick-any, 36, equal
+004cc340	00788229	same	strong, 35 bytes -> pick-any, 36, equal
+004cc340	249 rows incl. the home	same	pick-any, equal: no edit
+004cc340	006061b0 0071a850 00736760 00845b10 008547d0 00859a20 008bf1c0 008d9ca0	same	pick-any, 39 bytes (mov eax,1): open, optional
+004cc340	008d7a90 008d7b20	same	pick-any, 40 bytes: open, optional
+00436380	005b4eba	??$IS_THING_ALIVE@PBVCThing@@@@YI_NABQBVCThing@@@Z	strong, 21 bytes, equal: see for_GETDEF_CTHINGBASEDEF.txt

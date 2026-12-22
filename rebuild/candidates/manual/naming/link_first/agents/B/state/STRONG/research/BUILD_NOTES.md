@@ -283,3 +283,10 @@ All of these, else the row stays as at HEAD:
 - 17:52 (22nd), from A: a kit whose homes change from strong to pick-any names them one by one in the README ("Homes: 0x..., ..."); A's ship script asks for it.
 - 17:52 (22nd): a class-table slot that differs because the landed row there has a stand-in name is repaired by naming that row, not by a VT_ACCEPT line. No VT_ACCEPT line is written in B's kits until the owner has decided.
 - 18:10 (22nd): format of VT_QUESTION.md, one block per class table: table address | constructor or destructor that stores it (address) | per slot: retail address, name in the kit, name of the landed row there, equal or not | verdict line at HEAD and now | why no row can be named instead. Everyone uses it, so the owner can decide per table.
+
+## Class tables (owner approved 2026-12-22; on FullDecomp since 8d2fcbe635: build on that HEAD or later)
+- vtgate2 reads tables of classes with several bases and tables without a type descriptor, slot by slot. The kit's binding must point at an address HEAD already binds to a class table; `<Base>` in `??_7X@@6B<Base>@@@` is the class at the locator's offset.
+- A landed row passes when every table is OK or word for word HEAD's (slot count included). A table that is only less wrong stops: cure it or leave the row out.
+- A table the object no longer emits: a line in the kit's VT_GONE.tsv (address, head_table, emitter, emitter_table). The emitter must emit it OK at the same retail address.
+- Try before the gate: W=<checkout> FABLE_EXE=<exe> python3 -B /opt/fable_lane/sr/vtfix/vtgate2.py OBJ; vtbetter.py ADDR HEAD.txt NOW.txt VT_GONE.tsv DIR.
+- No VT_ACCEPT line in a B kit.
