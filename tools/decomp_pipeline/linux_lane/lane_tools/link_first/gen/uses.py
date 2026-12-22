@@ -15,7 +15,9 @@ its uses are written with target `?differs+<offset>` (they prove nothing). A tab
 rests on the code that points at it or on the type information, and is read once per address if they name several.
 The retail target = retail's field minus the object's addend (REL32: plus the end of the field).
 Columns: symbol, object, row (address the place starts at), kind, use (va of the field), reloc type, target, place (symbol).
-Uses at places without a known address are counted, one line per symbol and object, kind `none`, the count in the last column."""
+Uses at places without a known address are counted, one line per symbol, object and function around them, kind `none`, the count in the
+column `place`. The column `inside` names the external function or table whose section (or whose exception funclets and tables) the use
+sits in. Names the objects define are listed with `none` only if some use can be read."""
 import collections
 import multiprocessing as mp
 import os
@@ -119,7 +121,22 @@ def one(o):
     for (sec, off), v in got.items():
         bysec[sec] += [(off,) + x for x in v]
     out, none = [], collections.Counter()
+    lead = {s[1]: s[0] for s in ob.syms.values() if s[1] > 0 and s[3] == 2 and s[2] == 0}
+    sp = struct.unpack_from("<I", ob.b, 8)[0]
+    assoc = {}                                           # a section that goes with another one (selection 5) -> that section
+    for i, s in ob.syms.items():
+        if s[1] > 0 and s[3] == 3 and s[2] == 0 and s[0] == ob.secs[s[1] - 1][0].rstrip(b"\0").decode("latin-1") and ob.b[sp + 18 * i + 17]:
+            num, sel = struct.unpack_from("<HB", ob.b, sp + 18 * (i + 1) + 12)
+            if sel == 5:
+                assoc[s[1]] = num
+
+    def inside(k):
+        while k not in lead and k in assoc:
+            k = assoc[k]
+        return lead.get(k, "")
     for k in range(1, len(ob.secs) + 1):
+        if ob.secs[k - 1][0].startswith(b".debug"):
+            continue
         data = None
         for ra, si, rt in rel[k] if k in rel else ob.relocs(k):
             if si not in want:
@@ -127,7 +144,7 @@ def one(o):
             nm = ob.syms[si][0]
             f = [x for x in bysec.get(k, ()) if x[0] <= ra < x[1]]
             if not f:
-                none[nm] += names is None or nm in names
+                none[(nm, inside(k))] += 1
                 continue
             b = min(f, key=lambda x: (x[5] is not None, RANK[x[3]]))
             for off, end, va, kind, n, bad in [x for x in f if x[0] == b[0] and x[4] == b[4]]:
@@ -140,8 +157,8 @@ def one(o):
                     data = data or ob.data(k)
                     v = target(pe, data, ra, rt, use)
                     t = "?outside" if v is None else "%08x" % v
-                out.append((nm, o, "%08x" % va, kind, "%08x" % use, "%02x" % rt, t, n))
-    out += [(nm, o, "", "none", "", "", "", str(c)) for nm, c in none.items() if c]
+                out.append((nm, o, "%08x" % va, kind, "%08x" % use, "%02x" % rt, t, n, inside(k)))
+    out += [(nm, o, "", "none", "", "", "", str(c), f) for (nm, f), c in none.items()]
     return out
 
 
@@ -170,10 +187,20 @@ def main(argv):
     objs = setup(*argv[:4], names)
     st = collections.Counter()
     with mp.get_context("fork").Pool(jobs) as pool, open(argv[5], "w", encoding="utf-8") as f:
-        f.write("symbol\tobject\trow\tkind\tuse\treloc\ttarget\tplace\n")
+        f.write("symbol\tobject\trow\tkind\tuse\treloc\ttarget\tplace\tinside\n")
+        read, late = set(), []
         for r in pool.imap(one, objs, chunksize=200):
             for x in r:
+                if x[3] != "none" and not x[6].startswith("?"):
+                    read.add(x[0])
+                elif x[3] == "none" and names is not None and x[0] not in names:
+                    late.append(x)
+                    continue
                 st[x[3] + (" (bytes differ or not readable)" if x[6].startswith("?") else "")] += 1
+                f.write("\t".join(x) + "\n")
+        for x in late:
+            if x[0] in read:
+                st["none"] += 1
                 f.write("\t".join(x) + "\n")
     print(f"{len(objs)} objects, uses: " + ", ".join(f"{k} {v}" for k, v in sorted(st.items())))
 

@@ -16,6 +16,7 @@ names_alias.tsv: symbol, class, result, address, to, readable uses, uses that di
   shifted        used only in table slots, and no such table is good evidence (below)
   differs_only   used only in copies whose bytes differ from the landed row they repeat: goes away with those copies
   no_address     used only in code whose retail address is unknown
+  one_fact       (class `defined` only) one readable address, but a use that cannot be read stays in the link and no second fact agrees
   target         one address, but the row there cannot be named (reason)
 A table slot says only "retail's word at the same index", which is wrong when the object's table is shifted. So a name that no code
 uses is resolved only by a table with retail's number of slots, in which every other slot whose name has a known address (a landed
@@ -23,7 +24,11 @@ row, an alias read in code, a library function, a function of this object with r
 one such slot unless the table has a single slot. slots.tsv: every name that only tables use, with the state of its best table.
 --defined (with a uses.tsv made with '+<names>'): also the external functions that objects define but that are not the self name of a landed
 row (class `defined`): an inline copy or a stand-in for a row that carries another name. gen_cut.py removes the copies of those that
-get an alias.
+get an alias. Such a name has a body of its own, so the alias needs more than readable uses when others cannot be read: either none of
+the unreadable uses stays in the link (they sit in copies that gen_cut.py removes; uses in tables count as staying), or a second fact
+agrees: a copy with retail's bytes at the target (5 or more bytes that are no relocation), or readable uses in two or more objects
+(outside the copies that go: two copies of one function are one fact).
+defined.tsv: these names with both counts and the facts.
 --compare counts the names an older alias table sends elsewhere."""
 import argparse
 import collections
@@ -59,17 +64,21 @@ def main():
         q = l.split("\t")
         libres[q[0]] = q[2]
     claims = L.library_claims(a.root)
+    where = collections.defaultdict(list)
     T, unread = collections.defaultdict(lambda: collections.defaultdict(list)), collections.defaultdict(collections.Counter)
     for l in open(a.uses, encoding="utf-8").read().splitlines()[1:]:
         q = l.split("\t")
         if q[1] in dropped:
             continue
+        if q[3] == "none" or q[6].startswith("?"):
+            where[q[0]].append((q[1], q[8], int(q[7]) if q[3] == "none" else 1))
         if q[3] == "none":
             unread[q[0]]["none"] += int(q[7])
         elif q[6].startswith("?"):
             unread[q[0]]["differs"] += 1
         else:
             T[q[0]][q[6]].append(q)
+    selfs = {}                                           # exact name of a row in its object -> objects that keep it
     targets = {next(iter(u)) for u in T.values() if len(u) == 1}
     need = {home[t] for t in targets if t in home}
     ext, defined = collections.defaultdict(dict), set()      # object -> {blanked name: name}
@@ -117,6 +126,7 @@ def main():
         seen[(o, nm, va)] = r
         return r
 
+    os.makedirs(a.out, exist_ok=True)
     out, slots = [], []
     ORDER = ["good", "single slot", "no other slot has a known address", "another slot is wrong", "wrong length"]
     for s in sorted(cls):
@@ -161,7 +171,48 @@ def main():
                 if best not in ORDER[:2]:
                     res, why = "shifted", best
         out.append((s, cls[s], res, t, to, str(n), str(x["differs"]), str(x["none"]), why))
-    os.makedirs(a.out, exist_ok=True)
+    # defined names: a second fact, or no unreadable use that stays
+    cand = {x[0]: x for x in out if x[1] == "defined" and x[2] == "alias"}
+    copies = collections.defaultdict(list)
+    for l in open(a.coff, encoding="utf-8", errors="replace") if cand else ():
+        q = l.split("\t", 4)
+        if q[1] == "D" and q[0] not in dropped:
+            if q[2] in cand:
+                copies[q[2]].append(q[0])
+            if L.blank(q[2]) in addr:
+                for r in addr[L.blank(q[2])]:
+                    if home.get(r) == q[0]:
+                        selfs.setdefault(q[2], set()).add(q[0])
+
+    def same(o, n, va):
+        ob = L.Obj(open(f"{a.objdir}/{o}.obj", "rb").read())
+        s = next(s for s in ob.syms.values() if s[0] == n and s[1] > 0)
+        d, m = ob.data(s[1])[s[2]:], set()
+        for ra, _, rt in ob.relocs(s[1]):
+            m.update(range(ra - s[2], ra - s[2] + L.REL_SIZE.get(rt, 4)))
+        b = pe.read(int(va, 16), len(d))
+        return len(b) == len(d) and len(d) - len(m) >= 5 and all(i in m or d[i] == b[i] for i in range(len(d)))
+    fact = {s: any(same(o, s, x[3]) for o in copies[s]) for s, x in cand.items()}
+    ok = set(cand)
+    while True:                                          # a name that loses its alias keeps its copies, and the uses inside them stay
+        stays = lambda o, f: f not in ok and not (f in selfs and o not in selfs[f])
+        stay = {s: sum(n for o, f, n in where[s] if stays(o, f)) for s in cand}
+        read = {s: len({q[1] for v in T[s].values() for q in v if stays(q[1], q[8])}) for s in cand}
+        bad = {s for s in ok if stay[s] and not fact[s] and read[s] < 2}
+        if not bad:
+            break
+        ok -= bad
+    if cand:
+        out = [x if x[0] not in cand or x[0] in ok else x[:2] + ("one_fact",) + x[3:8] +
+               (f"{stay[x[0]]} unreadable uses stay, no copy with retail's bytes, read in one object",) for x in out]
+        with open(f"{a.out}/defined.tsv", "w", encoding="utf-8") as f:
+            f.write("symbol\taddress\tto\talias\treadable\tobjects_read\tunreadable\tunreadable_that_stay\tcopy_with_retail_bytes\n")
+            f.writelines("\t".join((s, x[3], x[4], "yes" if s in ok else "no", x[5], str(read[s]), str(sum(n for _, _, n in where[s])), str(stay[s]),
+                                    "yes" if fact[s] else "")) + "\n" for s, x in cand.items())
+        yes = [s for s in cand if fact[s] or read[s] > 1]
+        print(f"defined names with one row: {len(cand)}; a copy with retail's bytes {sum(fact.values())}, read in several objects "
+              f"{sum(v > 1 for v in read.values())}, neither {len(cand) - len(yes)}; with unreadable uses {sum(bool(where[s]) for s in cand)}, "
+              f"where some stay {sum(map(bool, stay.values()))}, of those without a second fact (no alias) {len(cand) - len(ok)}")
     with open(f"{a.out}/names_alias.tsv", "w", encoding="utf-8") as f:
         f.write("symbol\tclass\tresult\taddress\tto\treadable\tdiffer\tno_address\treason\n")
         f.writelines("\t".join(x) + "\n" for x in out)

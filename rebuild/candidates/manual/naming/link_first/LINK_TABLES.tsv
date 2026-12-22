@@ -2443,3 +2443,4 @@ table	address	retail_slots	copies	closest_object	slots_there	verdict	first_wrong
 ??_7CVtable_012fb778@@6B@	012fb778	25	1	00f344c0	1	wrong length	slot 0: ?v00@CVtable_012fb778@@UAEXXZ: name target, retail 00f2d300	object copy (wrong)
 ??_7?$CPersistContext_TransferableComponent@W4EFeatAttackType@@@@6B@	012fb898	2	1	00f2d4d0	1	wrong length	slot 0: ?TransferIn@?$CPersistContext_TransferableComponent@W4EFeatAttackType@@@@UAEXXZ: name shifted, retail 00f2d660	written from the exe
 ??_7?$CPersistContext_TransferableVector@VCDefString@@@@6B@	01301c1c	4	2	00f2d6e0	4	unclear	slot 0: ?Size@?$CPersistContext_TransferableVector@VCDefString@@@@EAEJXZ: name shifted, retail 00f33470	written from the exe
+??_7?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@6B@	01301c40	5	2	00f2d6e0	5	unclear	slot 1: ?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXJ@Z: name one_fact, retail 00f342b0	written from the exe

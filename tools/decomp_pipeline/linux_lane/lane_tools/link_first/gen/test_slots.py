@@ -100,6 +100,14 @@ def main():
     run("gen_alias.py", "--exe", EXE, *common, "--uses", f"{W}/uses.tsv", "--unresolved", UNRES, "--libnames", f"{OUT}/check/names.tsv",
         "--dropped", f"{OUT}/dropped/dropped.txt", "--out", f"{W}/alias")
     say({q[0]: q[2] for q in tsv(f"{W}/alias/names_alias.tsv")[1:]}[two] == "contradiction", "a second address in one use: no alias")
+    # a name with a body of its own and only one fact: one more use that cannot be read must cost it the alias
+    q = next(q for q in tsv(f"{OUT}/alias/defined.tsv")[1:] if q[3] == "yes" and q[5] == "1" and q[7] == "0" and not q[8])
+    for n, want in ((0, "alias"), (1, "one_fact")):
+        open(f"{W}/uses.tsv", "w", encoding="utf-8").write(open(f"{OUT}/uses_all.tsv", encoding="utf-8").read() + f"{q[0]}\t00401067\t\tnone\t\t\t\t1\t\n" * n)
+        run("gen_alias.py", "--exe", EXE, *common, "--uses", f"{W}/uses.tsv", "--defined", "--unresolved", UNRES, "--libnames", f"{OUT}/check/names.tsv",
+            "--dropped", f"{OUT}/dropped/dropped.txt", "--out", f"{W}/alias")
+        got = {x[0]: x[2] for x in tsv(f"{W}/alias/names_alias.tsv")[1:]}[q[0]]
+        say(got == want, f"{q[0][:70]} with {n} unreadable use(s) that stay: {got}")
     # a table with a middle slot taken out: a name behind it reads the wrong word of retail and must get no alias
     uses = tsv(f"{OUT}/uses.tsv")
     good = {q[0] for q in tsv(f"{OUT}/alias/slots.tsv")[1:] if q[3] == "good"}
