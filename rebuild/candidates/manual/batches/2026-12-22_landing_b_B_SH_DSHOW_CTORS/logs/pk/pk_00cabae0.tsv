@@ -1,0 +1,4 @@
+# leaf ??0CBaseAllocator@@QAE@PADPAUIUnknown@@PAJHH@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0CCritSec@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSampleList@CBaseAllocator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0IMemAllocatorCallbackTemp@@QAE@XZ

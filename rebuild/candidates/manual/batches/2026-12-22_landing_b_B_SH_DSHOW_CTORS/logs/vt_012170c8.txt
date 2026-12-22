@@ -1,0 +1,5 @@
+??_7CDynamicOutputPin@@6B@ retail vftable not found
+??_7CDynamicOutputPin@@6BCUnknown@@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+??_7CDynamicOutputPin@@6BIPin@@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+??_7CDynamicOutputPin@@6BIQualityControl@@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+GATE2 BAD

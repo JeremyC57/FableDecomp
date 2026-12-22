@@ -1,0 +1,8 @@
+HEAD	00cac9d0 (pickany) v 0x00CA9D00 (strong): ??1CBaseAllocator@@UAE@XZ
+HEAD	00cac9d0 (pickany) v 0x01216D20 (strong): ??1CBaseAllocator@@UAE@XZ
+HEAD	00cac9d0 (pickany) v 0x01216D28 (strong): ??1CBaseAllocator@@UAE@XZ
+HEAD	00caf230 (pickany) v 0x00CAF480 (strong): ??1CDeferredCommand@@UAE@XZ
+HEAD	00caf230 (pickany) v 0x01217210 (strong): ??1CDeferredCommand@@UAE@XZ
+HEAD	00caf230 (pickany) v 0x01217218 (strong): ??1CDeferredCommand@@UAE@XZ
+HEAD	00caf230 (strong) v 0x00CACD90 (strong): ?GetTypeInfo@CBaseDispatch@@QAGJABU_GUID@@IKPAPAUITypeInfo@@@Z
+HEAD	00caf230 (pickany) v 0x00CAF430 (strong): ?QueryInterface@CDeferredCommand@@UAGJABU_GUID@@PAPAX@Z

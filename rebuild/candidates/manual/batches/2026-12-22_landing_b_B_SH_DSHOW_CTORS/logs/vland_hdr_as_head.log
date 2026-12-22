@@ -1,0 +1,72 @@
+addr       parity           behav  name
+005fd1d0   RELOCATION_MATCH PASS   FindTeleportsForActiveRegion
+00cab770   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+00cab770   WARN SHARED_HEADER_AVAILABLE CMediaType (engine/CMediaType.h)
+00cab770   WARN SHARED_HEADER_AVAILABLE CDynamicOutputPin (engine/CDynamicOutputPin.h)
+00cab770   WARN VENDOR_PROOF_MISMATCH tree dxsdk/dxsdk-sum2004 of strmbase-dxsdk-sum2004 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00cab770   RELOCATION_MATCH PASS   CDynamicOutputPin
+00cac300   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+00cac300   WARN SHARED_HEADER_AVAILABLE CMediaType (engine/CMediaType.h)
+00cac300   WARN SHARED_HEADER_AVAILABLE CDynamicOutputPin (engine/CDynamicOutputPin.h)
+00cac300   WARN VENDOR_PROOF_MISMATCH tree dxsdk/dxsdk-sum2004 of strmbase-dxsdk-sum2004 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00cac300   RELOCATION_MATCH PASS   CDynamicOutputPin
+01216f40   RELOCATION_MATCH PASS   Unwind@01216f40
+01216fa8   RELOCATION_MATCH PASS   Unwind@01216fa8
+012170c0   RELOCATION_MATCH PASS   Unwind@012170c0
+012171e8   RELOCATION_MATCH PASS   Unwind@012171e8
+
+WINS: 7
+  005fd1d0 RELOCATION_MATCH CTCInventoryMap::?FindTeleportsForActiveRegion@CTCInventoryMap@@AAEXXZ
+  00cab770 RELOCATION_MATCH CDynamicOutputPin::??0CDynamicOutputPin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
+  00cac300 RELOCATION_MATCH CDynamicOutputPin::??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
+  01216f40 RELOCATION_MATCH _global::??0CBasePin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z
+  01216fa8 RELOCATION_MATCH _global::??0CDynamicOutputPin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
+  012170c0 RELOCATION_MATCH _global::??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
+  012171e8 RELOCATION_MATCH _global::Unwind@012171e8
+addr       parity           behav  name
+008a80f0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a80f0   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+008a80f0   RELOCATION_MATCH PASS   GetFollowingEntityList
+00cabae0   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+00cabae0   WARN VENDOR_PROOF_MISMATCH tree dxsdk/dxsdk-sum2004 of strmbase-dxsdk-sum2004 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00cabae0   RELOCATION_MATCH PASS   CBaseAllocator
+00cac570   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+00cac570   WARN VENDOR_PROOF_MISMATCH tree dxsdk/dxsdk-sum2004 of strmbase-dxsdk-sum2004 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00cac570   RELOCATION_MATCH PASS   CBaseAllocator
+01216f48   RELOCATION_MATCH PASS   Unwind@01216f48
+01217080   RELOCATION_MATCH PASS   Unwind@01217080
+012170c8   RELOCATION_MATCH PASS   Unwind@012170c8
+012171f3   RELOCATION_MATCH PASS   Unwind@012171f3
+
+WINS: 7
+  008a80f0 RELOCATION_MATCH CGameScriptInterface::?GetFollowingEntityList@CGameScriptInterface@@UBE_NABVCScriptThing@@AAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z
+  00cabae0 RELOCATION_MATCH CBaseAllocator::??0CBaseAllocator@@QAE@PADPAUIUnknown@@PAJHH@Z
+  00cac570 RELOCATION_MATCH CBaseAllocator::??0CBaseAllocator@@QAE@PAGPAUIUnknown@@PAJHH@Z
+  01216f48 RELOCATION_MATCH _global::??0CBasePin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z
+  01217080 RELOCATION_MATCH _global::??0CBasePin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z
+  012170c8 RELOCATION_MATCH _global::??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
+  012171f3 RELOCATION_MATCH _global::Unwind@012171f3
+addr       parity           behav  name
+00cab370   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+00cab370   WARN SHARED_HEADER_AVAILABLE CMediaType (engine/CMediaType.h)
+00cab370   WARN VENDOR_PROOF_MISMATCH tree dxsdk/dxsdk-sum2004 of strmbase-dxsdk-sum2004 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00cab370   RELOCATION_MATCH PASS   CBasePin
+00cac070   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+00cac070   WARN SHARED_HEADER_AVAILABLE CMediaType (engine/CMediaType.h)
+00cac070   WARN VENDOR_PROOF_MISMATCH tree dxsdk/dxsdk-sum2004 of strmbase-dxsdk-sum2004 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00cac070   RELOCATION_MATCH PASS   CBasePin
+00caf230   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+00caf230   WARN SHARED_HEADER_AVAILABLE CBaseList (engine/CBaseList.h)
+00caf230   WARN VENDOR_PROOF_MISMATCH tree dxsdk/dxsdk-sum2004 of strmbase-dxsdk-sum2004 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00caf230   RELOCATION_MATCH PASS   CDeferredCommand
+01216fa0   RELOCATION_MATCH PASS   Unwind@01216fa0
+01217088   RELOCATION_MATCH PASS   Unwind@01217088
+012171e0   RELOCATION_MATCH PASS   Unwind@012171e0
+
+WINS: 6
+  00cab370 RELOCATION_MATCH CBasePin::??0CBasePin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z
+  00cac070 RELOCATION_MATCH CBasePin::??0CBasePin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z
+  00caf230 RELOCATION_MATCH CDeferredCommand::??0CDeferredCommand@@QAE@PAVCCmdQueue@@PAUIUnknown@@PAJ1NPAU_GUID@@JFJPAUtagVARIANT@@4PAFH@Z
+  01216fa0 RELOCATION_MATCH _global::??0CDynamicOutputPin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
+  01217088 RELOCATION_MATCH _global::??0CBasePin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z
+  012171e0 RELOCATION_MATCH _global::Unwind@012171e0
