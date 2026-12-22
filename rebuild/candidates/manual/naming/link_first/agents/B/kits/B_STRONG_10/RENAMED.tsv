@@ -1,0 +1,16 @@
+old_symbol	target
+??$__uninitialized_copy@PBU?$pair@VCCharString@@J@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@J@0@PBU10@0PAU10@ABU__false_type@0@@Z	006fb1c0
+?UninitFillN_SPairCSecond_0099ec30Long_006fb200@@YIPAUSPairCSecond_0099ec30Long@@PAU1@KABU1@UCRetailAllocator@@@Z	006fb200
+?_M_insert_overflow@?$vector@U?$pair@VCCharString@@H@FableVector_006fc130@@@FableVector_006fc130@@QAEXPAU?$pair@VCCharString@@H@2@ABU32@ABU__false_type@2@I_N@Z	006fc130
+?UninitCopy_SPairCSecond_0099ec30Long_0086ab10@@YIPAUSPairCSecond_0099ec30Long@@PAU1@00UCRetailAllocator@@@Z	0086ab10
+?UninitFillN_SPairCSecond_0099ec30Long_0086ab50@@YIPAUSPairCSecond_0099ec30Long@@PAU1@KABU1@UCRetailAllocator@@@Z	0086ab50
+?_M_insert_overflow@?$vector@U?$pair@VCCharString@@H@FableVector_0086d370@@@FableVector_0086d370@@QAEXPAU?$pair@VCCharString@@H@2@ABU32@ABU__false_type@2@I_N@Z	0086d370
+?UninitFillN_SPairLongCSecond_0099ec30_009c9cc0@@YIPAUSPairLongCSecond_0099ec30@@PAU1@KABU1@UCRetailAllocator@@@Z	009c9cc0
+?UninitCopy_009ca530@@YIPAUSElement@@PBU1@0PAU1@UCRetailAllocator@@@Z	009ca530
+?Destroy_009cac00@@YIXPAUCCountedPointer@@0J@Z	009cac00
+?_M_insert_overflow@?$vector@U?$pair@HVCCharString@@@FableVector_009cad20@@@FableVector_009cad20@@QAEXPAU?$pair@HVCCharString@@@2@ABU32@ABU__false_type@2@I_N@Z	009cad20
+?_M_insert_overflow@?$vector@U?$CIVCountedPointer@VCIVCountedPointeeBase@@@FableIVVector_009cb5c0@@@FableIVVector_009cb5c0@@QAEXPAU?$CIVCountedPointer@VCIVCountedPointeeBase@@@2@ABU32@ABU__false_type@2@I_N@Z	009cb5c0
+??$__uninitialized_copy@PBVCGenericVar@@PAV1@@std@@YIPAVCGenericVar@@PBV1@0PAV1@ABU__false_type@0@@Z	009ee0a0
+?UninitFillN_CGenericVar_009ee100@@YIPAVCGenericVar@@PAV1@IABV1@ABU__false_type@@@Z	009ee100
+?_M_insert_overflow@?$vector@UElement@N009efa50@@@N009efa50@@QAEXPAUElement@2@ABU32@ABU__false_type@2@I_N@Z	009efa50
+?reserve@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXI@Z	00a55500

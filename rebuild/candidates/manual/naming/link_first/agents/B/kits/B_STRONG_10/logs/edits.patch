@@ -1,0 +1,1283 @@
+diff --git a/rebuild/src/compiled/00/6f/NAnimationEventsCFillEvents_operator_006fcc80.cpp b/rebuild/src/compiled/00/6f/NAnimationEventsCFillEvents_operator_006fcc80.cpp
+index 995efc211c..230c688454 100644
+--- a/rebuild/src/compiled/00/6f/NAnimationEventsCFillEvents_operator_006fcc80.cpp
++++ b/rebuild/src/compiled/00/6f/NAnimationEventsCFillEvents_operator_006fcc80.cpp
+@@ -8,18 +8,13 @@
+ //   empty tag shares the dead `event` slot).
+ // Shape: a NAMED pair local `entry(name, event.Time)` (built with the two-argument constructor) pushed back, then
+ //   destroyed.
+-inline void* __cdecl operator new(unsigned int, void* where) { return where; }
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
+ 
+-class CCharString {                                       // 4 bytes
+-public:
+-    void* PStringData;                                    // +0x00
+-    CCharString(const CCharString& other);                // 0x0099EC30
+-    ~CCharString();                                       // 0x0099EAE0
+-};
+-
+-// NF176 (2026-11-20, q4797): CSymbolInfo nested in the row's CSymbolMap model in place, as naming wave 35c did for the sibling 0x006FC8E0
+-//   (FableWin.pdb ?FindFirstSymbolWithVal@CSymbolMap@@QBEPBVCSymbolInfo@1@J@Z, class-keyed, const); was the global CSymbolInfo
+-//   (?FindFirstSymbolWithVal@CSymbolMap@@QBEPBVCSymbolInfo@@J@Z).
+ class CSymbolMap {                                        // retail 0x24 bytes
+ public:
+     class CSymbolInfo { public:
+@@ -31,44 +26,6 @@ public:
+     const CSymbolInfo* FindFirstSymbolWithVal(long value) const;   // 0x009E5090
+ };
+ 
+-namespace std {
+-struct __false_type { __false_type() {} };
+-
+-template<class T1, class T2> inline void _Construct(T1* pointer, const T2& value) { new (pointer) T1(value); }
+-
+-template<class T> class allocator { public: allocator() {} };
+-
+-template<class T, class Alloc = allocator<T> > class vector {
+-public:
+-    T* _M_start;                                          // +0x00
+-    T* _M_finish;                                         // +0x04
+-    T* _M_end_of_storage;                                 // +0x08
+-#pragma auto_inline(off)
+-    // 0x006FC130 (separate function; same-TU stand-in so the empty tag can share the dead `event` slot)
+-    __declspec(noinline) void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fill_len, bool atend)
+-    {
+-        if (atend && fill_len == 1 && position == _M_finish)
+-            _Construct(_M_start, x);
+-    }
+-#pragma auto_inline(on)
+-    void push_back(const T& x)
+-    {
+-        if (_M_finish != _M_end_of_storage) {
+-            _Construct(_M_finish, x);
+-            ++_M_finish;
+-        }
+-        else
+-            _M_insert_overflow(_M_finish, x, __false_type(), 1UL, true);
+-    }
+-};
+-
+-template<class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-    pair(const T1& a, const T2& b) : first(a), second(b) {}
+-};
+-}
+-
+ namespace NAnimationEvents {
+ class CEvent {                                            // Ego_r.pdb: 8 bytes
+ public:
+diff --git a/rebuild/src/compiled/00/6f/STLvectorstdpairCCharStringint_Minsertoverflow_006fc130.cpp b/rebuild/src/compiled/00/6f/STLvectorstdpairCCharStringint_Minsertoverflow_006fc130.cpp
+index 6cf63bdea1..a3c6ad3b7c 100644
+--- a/rebuild/src/compiled/00/6f/STLvectorstdpairCCharStringint_Minsertoverflow_006fc130.cpp
++++ b/rebuild/src/compiled/00/6f/STLvectorstdpairCCharStringint_Minsertoverflow_006fc130.cpp
+@@ -1,49 +1,11 @@
+-// 006fc130 std::vector<std::pair<CCharString,int>>::_M_insert_overflow
++// std::vector<std::pair<CCharString, float> >::_M_insert_overflow -- STLport 4.6: grow to size + max(size, n), copy both halves and construct the new elements between them
++// Leaf: ?_M_insert_overflow@?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@M@2@ABU32@ABU__false_type@2@I_N@Z
+ // Flags: /Gr
+-// Leaf: ?_M_insert_overflow@?$vector@U?$pair@VCCharString@@H@FableVector_006fc130@@@FableVector_006fc130@@QAEXPAU?$pair@VCCharString@@H@2@ABU32@ABU__false_type@2@I_N@Z
+ // Layout: vector3 pointers; pair stride8 and CCharString at+0 from ctor99ec30 indexed access.
+-#include "fable_compiler.h"
+-extern "C" void* __cdecl malloc(unsigned int);
+-extern "C" void __cdecl free(void*);
+-inline void* operator new(unsigned int,void* p){return p;}
+-namespace FableVector_006fc130 {
+-struct __false_type {__false_type(){}};
+-// Layout: CCharString header absent; retail ctor0099ec30, dtor0099eae0, single pointer.
+-} // (hoisted to global scope: naming wave 22, the PDB CCharString)
+-class CCharString { public:void* data;CCharString():data(0){} CCharString(const CCharString&);~CCharString();CCharString& operator=(const CCharString&);};
+-namespace FableVector_006fc130 {
+-template<class K,class V> struct pair {K first;V second;pair(){} FABLE_FORCEINLINE pair(const pair& o):first(o.first),second(o.second){}};
+-typedef pair<CCharString,int> CKeyStringPair;
+-// Layout: retail STL vector object uses three contiguous pointer words at+0,+4,+8.
+-template<class T> struct vector {
+- T* start;T* finish;T* end;
+- unsigned int Size()const{return finish-start;}
+- void Clear();
+- void _M_insert_overflow(T*,const T&,const __false_type&,unsigned int,bool);
+-};
+-#pragma auto_inline(off)
+-__declspec(noinline) CKeyStringPair* __fastcall __uninitialized_copy(const CKeyStringPair* first,const CKeyStringPair* last,CKeyStringPair* out,const __false_type&) {
+- for(;first!=last;++first,++out)if(out)new(out)CKeyStringPair(*first);
+- return out;
+-}
+-__declspec(noinline) CKeyStringPair* __fastcall __uninitialized_fill_n(CKeyStringPair* out,unsigned int count,const CKeyStringPair& value,const __false_type&) {
+- for(;count;--count,++out)if(out)new(out)CKeyStringPair(value);
+- return out;
+-}
+-__declspec(noinline) void __fastcall _Destroy(CKeyStringPair* first,CKeyStringPair* last,const __false_type&) {
+- for(;first!=last;++first)first->~CKeyStringPair();
+-}
+-#pragma auto_inline(on)
+-template<class T> FABLE_FORCEINLINE const T& max(const T&a,const T&b){return a<b?b:a;}
+-template<class T> void vector<T>::_M_insert_overflow(T* position,const T& value,const __false_type&,unsigned int count,bool atEnd) {
+- const unsigned int oldSize=Size();const unsigned int length=oldSize+max(oldSize,count);
+- T* newStart=length ? (T*)malloc(length*sizeof(T)):0;
+- T* newFinish=__uninitialized_copy(start,position,newStart,__false_type());
+- if(count==1){new(newFinish)T(value);++newFinish;}
+- else newFinish=__uninitialized_fill_n(newFinish,count,value,__false_type());
+- if(!atEnd)newFinish=__uninitialized_copy(position,finish,newFinish,__false_type());
+- T* oldEnd=finish;for(T* i=start;i!=oldEnd;++i)i->first.~CCharString();if(start)free(start);
+- start=newStart;finish=newFinish;end=newStart+length;
+-}
+-template void vector<CKeyStringPair>::_M_insert_overflow(CKeyStringPair*,const CKeyStringPair&,const __false_type&,unsigned int,bool);
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++template void std::vector<std::pair<CCharString, float> >::_M_insert_overflow(std::pair<CCharString, float>*, const std::pair<CCharString, float>&, const std::__false_type&, unsigned int, bool);
+diff --git a/rebuild/src/compiled/00/6f/global_UninitFillNSPairCSecond0099ec30Long006fb200_006fb200.cpp b/rebuild/src/compiled/00/6f/global_UninitFillNSPairCSecond0099ec30Long006fb200_006fb200.cpp
+index 077dd36e68..374c674db8 100644
+--- a/rebuild/src/compiled/00/6f/global_UninitFillNSPairCSecond0099ec30Long006fb200_006fb200.cpp
++++ b/rebuild/src/compiled/00/6f/global_UninitFillNSPairCSecond0099ec30Long006fb200_006fb200.cpp
+@@ -1,31 +1,10 @@
+-// _Uninit_fill_n<SPairCSecond_0099ec30Long*> -- placement-copy `count` copies of a {CSecond_0099ec30, long} pair (8-byte elements, CSecond_0099ec30 copy ctor @ 0x0099EC30)
++// std::__uninitialized_fill_n for std::pair<CCharString, float> -- STLport 4.6: copy-construct n copies of x into raw storage at first and return the end
++// Leaf: ??$__uninitialized_fill_n@PAU?$pair@VCCharString@@M@std@@IU12@@std@@YIPAU?$pair@VCCharString@@M@0@PAU10@IABU10@ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006FB200, oracle length 48 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test edx,edx ; push esi ; mov esi,ecx ; jbe E ; push ebx ; mov ebx,[value] ; push edi ; mov edi,edx ; L: test esi,esi ; je S ; push ebx ; mov ecx,esi ; call CSecond_0099ec30::CSecond_0099ec30 ; mov eax,[ebx+4] ; mov [esi+4],eax ; S: add esi,0x8 ; dec edi ; jne L ; pop edi ; pop ebx ; E: mov eax,esi ; pop esi ; ret 8
+-// Retail std::vector helper (Dinkumware `_Uninit_fill_n`, __fastcall: first in ecx, count in edx,
+-// value reference and the by-value allocator on the stack) for a pair whose second member is a 4-byte scalar
+-// and whose first member CSecond_0099ec30 has the out-of-line copy constructor @ 0x0099EC30: the pair's
+-// implicit copy constructor is inlined into the placement new (hence the null test), the
+-// advanced destination is returned. One of 12 bodies.
+-#include <new>
+-
+-struct CSecond_0099ec30 {
+-    unsigned char _body[0x4];
+-    CSecond_0099ec30(const CSecond_0099ec30& other);           // 0x0099EC30
+-};
+-
+-struct SPairCSecond_0099ec30Long {
+-    CSecond_0099ec30 first;
+-    long second;
+-};
+-
+-struct CRetailAllocator { };
+-
+-SPairCSecond_0099ec30Long* __fastcall UninitFillN_SPairCSecond_0099ec30Long_006fb200(SPairCSecond_0099ec30Long* first, unsigned long count, const SPairCSecond_0099ec30Long& value, CRetailAllocator allocator)
+-{
+-    for (; 0 < count; --count, ++first)
+-        new (first) SPairCSecond_0099ec30Long(value);
+-    return first;
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++template std::pair<CCharString, float>* __fastcall std::__uninitialized_fill_n(std::pair<CCharString, float>*, unsigned int, const std::pair<CCharString, float>&, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/6f/std_uninitializedcopystdpairCCharStringlongconststdpairCCharStringlong_006fb1c0.cpp b/rebuild/src/compiled/00/6f/std_uninitializedcopystdpairCCharStringlongconststdpairCCharStringlong_006fb1c0.cpp
+index b321c52d80..433277dbe7 100644
+--- a/rebuild/src/compiled/00/6f/std_uninitializedcopystdpairCCharStringlongconststdpairCCharStringlong_006fb1c0.cpp
++++ b/rebuild/src/compiled/00/6f/std_uninitializedcopystdpairCCharStringlongconststdpairCCharStringlong_006fb1c0.cpp
+@@ -1,16 +1,12 @@
+-// std::__uninitialized_copy(std::pair<CCharString,long> const* first, std::pair<CCharString,long> const* last, std::pair<CCharString,long>* result, std::__false_type const&) -- STLport 4.6 _uninitialized.h: copy-construct [first, last) into raw storage at result (placement new per element), return the end
+-// Leaf: ??$__uninitialized_copy@PBU?$pair@VCCharString@@J@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@J@0@PBU10@0PAU10@ABU__false_type@0@@Z
++// std::__uninitialized_copy for std::pair<CCharString, float> -- STLport 4.6: copy-construct [first, last) into raw storage at result and return the end
++// Leaf: ??$__uninitialized_copy@PAU?$pair@VCCharString@@M@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@M@0@PAU10@00ABU__false_type@0@@Z
+ // Flags: /Gr
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006FB1C0, 52 bytes, /Gr `__fastcall` TU (first argument ecx, second edx, the rest on the stack), `ret 8`.
+-// Identity: caller 006fc130 FableVector_006fc130::vector<FableVector_006fc130::pair<FableVector_006fc130::CCharString, int>>::_M_insert_overflow; caller 006fc130 FableVector_006fc130::vector<FableVector_006fc130::pair<FableVector_006fc130::CCharString, int>>::_M_insert_overflow; caller 00a55500 std::vector<pair<CCharString, long> >::reserve; binder spelling ??$__uninitialized_copy@PBV?$pair@VCCharString@@J@std@@PAV12@@std@@YIPAV?$pair@VCCharString@@J@0@PBV10@0PAV10@ABU__false_type@0@@Z names no symbol; the instantiation emits ??$__uninitialized_copy@PBU?$pair@VCCharString@@J@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@J@0@PBU10@0PAU10@ABU__false_type@0@@Z
+-// Body: the STLport 4.6 template from the shared model rebuild/include/stlport/fable_containers.h, explicitly instantiated over std::pair<CCharString,long>.
++// Identity: called by vector<pair<CCharString,float> >::_M_insert_overflow 0x006FC130.
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "fable_string.h"
+ #include "stlport/fable_containers.h"
+-class CCharString {
+-public:
+-    CCharString(const CCharString& other);                       // 0x0099EC30 ??0CCharString@@QAE@ABV0@@Z
+-    ~CCharString();                                              // 0x0099EAE0 ??1CCharString@@QAE@XZ
+-    const CCharString& operator=(const CCharString& other);      // 0x0099EFB0 ??4CCharString@@QAEABV0@ABV0@@Z
+-    class CCharStringData* PStringData;                          // +0x00 (Ego_r.pdb, 4 bytes)
+-};
+-
+-template std::pair<CCharString,long>* std::__uninitialized_copy<std::pair<CCharString,long> const*,std::pair<CCharString,long>* >(std::pair<CCharString,long> const*, std::pair<CCharString,long> const*, std::pair<CCharString,long>*, std::__false_type const&);
++template std::pair<CCharString, float>* __fastcall std::__uninitialized_copy(std::pair<CCharString, float>*, std::pair<CCharString, float>*, std::pair<CCharString, float>*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/6f/stdvectorstdpairCCharStringfloat_pushback_006fc520.cpp b/rebuild/src/compiled/00/6f/stdvectorstdpairCCharStringfloat_pushback_006fc520.cpp
+index 29721c52f3..5c141cb6f0 100644
+--- a/rebuild/src/compiled/00/6f/stdvectorstdpairCCharStringfloat_pushback_006fc520.cpp
++++ b/rebuild/src/compiled/00/6f/stdvectorstdpairCCharStringfloat_pushback_006fc520.cpp
+@@ -1,48 +1,11 @@
+-// std::vector<std::pair<CCharString, float>>::push_back(const std::pair<CCharString, float>& x) -- STLport push_back: copy-construct x at finish (placement new's null test, CCharString's out-of-line copy, then the 4-byte second member) when there is room, else grow through _M_insert_overflow(finish, x, __false_type, 1, true)
++// std::vector<std::pair<CCharString, float> >::push_back -- STLport 4.6: append x, growing through _M_insert_overflow when full
+ // Leaf: ?push_back@?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@QAEXABU?$pair@VCCharString@@M@2@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006fc520, 72 bytes, thiscall, `ret 4`.
+ // Identity (probable): its growth callee 0x006FC130 is bound ?_M_insert_overflow@?$vector@U?$pair@VCCharString@@M@std@@...; an identical pair<CCharString, long> instantiation would have the same bytes; no caller (unreferenced).
+ // Callees: CCharString::CCharString(const CCharString&) 0x0099EC30, vector::_M_insert_overflow 0x006FC130.
+-// Shape (family L043): STLport 4.6 vector::push_back verbatim (family L007's body with an 8-byte record); the empty
+-//   tag of the overflow call is homed on x's argument slot.
+-inline void* operator new(unsigned int, void* p) { return p; }
+-namespace std {
+-struct __false_type { __false_type() { } };
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-template <class _Tp> class allocator { public: allocator() { } };
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector {     // STLport 4.6, 12 bytes
+-public:
+-    _Tp* _M_start;                                         // +0x00
+-    _Tp* _M_finish;                                        // +0x04
+-    _Tp* _M_end_of_storage;                                // +0x08
+-    vector(const vector<_Tp, _Alloc>& __x);                // out of line per element type
+-    void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, unsigned int __fill_len,
+-                            bool __atend);                 // 0x006FC130
+-    void push_back(const _Tp& __x)
+-    {
+-        if (this->_M_finish != this->_M_end_of_storage) {
+-            _Construct(this->_M_finish, __x);
+-            ++this->_M_finish;
+-        }
+-        else
+-            _M_insert_overflow(this->_M_finish, __x, __false_type(), 1UL, true);
+-    }
+-};
+-}
+-template <class T> class CArray : public std::vector<T> {   // retail CArray<T> = the 12-byte STLport vector
+-public:
+-    void push_back(const T& x) { std::vector<T>::push_back(x); }
+-};
+-class CCharString {
+-public:
+-    CCharString(const CCharString& other);                // 0x0099EC30
+-private:
+-    void* PStringData;                                    // +0x00
+-};
+-namespace std {
+-template <class _T1, class _T2> struct pair {
+-    _T1 first;                                            // +0x00
+-    _T2 second;                                           // +0x04
+-};
+-}
+-template void std::vector<std::pair<CCharString, float> >::push_back(const std::pair<CCharString, float>&);
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++template void std::vector<std::pair<CCharString, float> >::push_back(const std::pair<CCharString, float>&);
+diff --git a/rebuild/src/compiled/00/86/CRandomAppearanceMorph_AddSkeletalMorphToMorphSet_0086b900.cpp b/rebuild/src/compiled/00/86/CRandomAppearanceMorph_AddSkeletalMorphToMorphSet_0086b900.cpp
+index d20f5c9347..896d81ae9e 100644
+--- a/rebuild/src/compiled/00/86/CRandomAppearanceMorph_AddSkeletalMorphToMorphSet_0086b900.cpp
++++ b/rebuild/src/compiled/00/86/CRandomAppearanceMorph_AddSkeletalMorphToMorphSet_0086b900.cpp
+@@ -52,14 +52,17 @@ struct __false_type { __false_type() { } };     // user constructor: the tag tem
+ 
+ template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+ 
+-template <class _Tp> class vector                    // STLport vector<_Tp, allocator<_Tp> >, 12 bytes
++template <class _Tp> class allocator { };
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector   // STLport vector, 12 bytes
+ {
+ public:
+     _Tp* _M_start;                                   // +0x00
+     _Tp* _M_finish;                                  // +0x04
+     _Tp* _M_end_of_storage;                          // +0x08
+ 
+-    void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, unsigned int __fill_len, bool __atend);
++protected:
++    void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, unsigned int __fill_len, bool __atend);   // 0x0086D370
++public:
+     void push_back(const _Tp& __x)
+     {
+         if (this->_M_finish != this->_M_end_of_storage) {
+diff --git a/rebuild/src/compiled/00/86/STLvectorstdpairCCharStringint_Minsertoverflow_0086d370.cpp b/rebuild/src/compiled/00/86/STLvectorstdpairCCharStringint_Minsertoverflow_0086d370.cpp
+index b2b2e70115..9144fbd286 100644
+--- a/rebuild/src/compiled/00/86/STLvectorstdpairCCharStringint_Minsertoverflow_0086d370.cpp
++++ b/rebuild/src/compiled/00/86/STLvectorstdpairCCharStringint_Minsertoverflow_0086d370.cpp
+@@ -1,49 +1,13 @@
+-// 0086d370 std::vector<std::pair<CCharString,int>>::_M_insert_overflow
++// std::vector<CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph >::_M_insert_overflow -- STLport 4.6: grow to size + max(size, n), copy both halves and construct the new elements between them
++// Leaf: ?_M_insert_overflow@?$vector@VCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@V?$allocator@VCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@@std@@@std@@IAEXPAVCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@ABV345@ABU__false_type@2@I_N@Z
+ // Flags: /Gr
+-// Leaf: ?_M_insert_overflow@?$vector@U?$pair@VCCharString@@H@FableVector_0086d370@@@FableVector_0086d370@@QAEXPAU?$pair@VCCharString@@H@2@ABU32@ABU__false_type@2@I_N@Z
+ // Layout: vector3 pointers; pair stride8 and CCharString at+0 from ctor99ec30 indexed access.
+-#include "fable_compiler.h"
+-extern "C" void* __cdecl malloc(unsigned int);
+-extern "C" void __cdecl free(void*);
+-inline void* operator new(unsigned int,void* p){return p;}
+-namespace FableVector_0086d370 {
+-struct __false_type {__false_type(){}};
+-// Layout: CCharString header absent; retail ctor0099ec30, dtor0099eae0, single pointer.
+-} // (hoisted to global scope: naming wave 22, the PDB CCharString)
+-class CCharString { public:void* data;CCharString():data(0){} CCharString(const CCharString&);~CCharString();CCharString& operator=(const CCharString&);};
+-namespace FableVector_0086d370 {
+-template<class K,class V> struct pair {K first;V second;pair(){} FABLE_FORCEINLINE pair(const pair& o):first(o.first),second(o.second){}};
+-typedef pair<CCharString,int> CKeyStringPair;
+-// Layout: retail STL vector object uses three contiguous pointer words at+0,+4,+8.
+-template<class T> struct vector {
+- T* start;T* finish;T* end;
+- unsigned int Size()const{return finish-start;}
+- void Clear();
+- void _M_insert_overflow(T*,const T&,const __false_type&,unsigned int,bool);
+-};
+-#pragma auto_inline(off)
+-__declspec(noinline) CKeyStringPair* __fastcall __uninitialized_copy(const CKeyStringPair* first,const CKeyStringPair* last,CKeyStringPair* out,const __false_type&) {
+- for(;first!=last;++first,++out)if(out)new(out)CKeyStringPair(*first);
+- return out;
+-}
+-__declspec(noinline) CKeyStringPair* __fastcall __uninitialized_fill_n(CKeyStringPair* out,unsigned int count,const CKeyStringPair& value,const __false_type&) {
+- for(;count;--count,++out)if(out)new(out)CKeyStringPair(value);
+- return out;
+-}
+-__declspec(noinline) void __fastcall _Destroy(CKeyStringPair* first,CKeyStringPair* last,const __false_type&) {
+- for(;first!=last;++first)first->~CKeyStringPair();
+-}
+-#pragma auto_inline(on)
+-template<class T> FABLE_FORCEINLINE const T& max(const T&a,const T&b){return a<b?b:a;}
+-template<class T> void vector<T>::_M_insert_overflow(T* position,const T& value,const __false_type&,unsigned int count,bool atEnd) {
+- const unsigned int oldSize=Size();const unsigned int length=oldSize+max(oldSize,count);
+- T* newStart=length ? (T*)malloc(length*sizeof(T)):0;
+- T* newFinish=__uninitialized_copy(start,position,newStart,__false_type());
+- if(count==1){new(newFinish)T(value);++newFinish;}
+- else newFinish=__uninitialized_fill_n(newFinish,count,value,__false_type());
+- if(!atEnd)newFinish=__uninitialized_copy(position,finish,newFinish,__false_type());
+- T* oldEnd=finish;for(T* i=start;i!=oldEnd;++i)i->first.~CCharString();if(start)free(start);
+- start=newStart;finish=newFinish;end=newStart+length;
+-}
+-template void vector<CKeyStringPair>::_M_insert_overflow(CKeyStringPair*,const CKeyStringPair&,const __false_type&,unsigned int,bool);
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "engine/CRandomAppearanceMorph.h"
++#include "stlport/fable_containers.h"
++template void std::vector<CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph >::_M_insert_overflow(CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph*, const CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph&, const std::__false_type&, unsigned int, bool);
+diff --git a/rebuild/src/compiled/00/86/global_UninitCopySPairCSecond0099ec30Long0086ab10_0086ab10.cpp b/rebuild/src/compiled/00/86/global_UninitCopySPairCSecond0099ec30Long0086ab10_0086ab10.cpp
+index 2e2570cfda..96b0152415 100644
+--- a/rebuild/src/compiled/00/86/global_UninitCopySPairCSecond0099ec30Long0086ab10_0086ab10.cpp
++++ b/rebuild/src/compiled/00/86/global_UninitCopySPairCSecond0099ec30Long0086ab10_0086ab10.cpp
+@@ -1,32 +1,12 @@
+-// _Uninit_copy<SPairCSecond_0099ec30Long*> -- placement-copy [first, last) to dest (8-byte {CSecond_0099ec30, long} pairs, CSecond_0099ec30 copy ctor @ 0x0099EC30), return the advanced dest
++// std::__uninitialized_copy for CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph -- STLport 4.6: copy-construct [first, last) into raw storage at result and return the end
++// Leaf: ??$__uninitialized_copy@PAVCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@PAV123@@std@@YIPAVCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@PAV123@00ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0086AB10, oracle length 52 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; push esi ; mov ebx,edx ; mov esi,ecx ; cmp esi,ebx ; push edi ; mov edi,[dest] ; je E ; L: test edi,edi ; je S ; push esi ; mov ecx,edi ; call CSecond_0099ec30::CSecond_0099ec30 ; mov eax,[esi+4] ; mov [edi+4],eax ; S: add esi,0x8 ; add edi,0x8 ; cmp esi,ebx ; jne L ; E: mov eax,edi ; pop edi ; pop esi ; pop ebx ; ret 8
+-// Dinkumware `_Uninit_copy` (`__fastcall`: first in ecx, last in edx, dest and the by-value
+-// allocator on the stack) for a pair whose second member is a 4-byte scalar and whose first
+-// member CSecond_0099ec30 has the out-of-line copy constructor @ 0x0099EC30: the pair's implicit copy
+-// constructor is inlined into the placement new (hence the null test) and the advanced
+-// destination is returned. One of 9 bodies of this shape.
+-#include <new>
+-
+-struct CSecond_0099ec30 {
+-    unsigned char _body[0x4];
+-    CSecond_0099ec30(const CSecond_0099ec30& other);           // 0x0099EC30
+-};
+-
+-struct SPairCSecond_0099ec30Long {
+-    CSecond_0099ec30 first;
+-    long second;
+-};
+-
+-struct CRetailAllocator { };
+-
+-SPairCSecond_0099ec30Long* __fastcall UninitCopy_SPairCSecond_0099ec30Long_0086ab10(SPairCSecond_0099ec30Long* first, SPairCSecond_0099ec30Long* last, SPairCSecond_0099ec30Long* dest, CRetailAllocator allocator)
+-{
+-    SPairCSecond_0099ec30Long* d = dest;
+-    for (; first != last; ++first, ++d)
+-        new (d) SPairCSecond_0099ec30Long(*first);
+-    return d;
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "engine/CRandomAppearanceMorph.h"
++#include "stlport/fable_containers.h"
++template CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph* __fastcall std::__uninitialized_copy(CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph*, CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph*, CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/86/global_UninitFillNSPairCSecond0099ec30Long0086ab50_0086ab50.cpp b/rebuild/src/compiled/00/86/global_UninitFillNSPairCSecond0099ec30Long0086ab50_0086ab50.cpp
+index dc24b89f2a..6dbeda900a 100644
+--- a/rebuild/src/compiled/00/86/global_UninitFillNSPairCSecond0099ec30Long0086ab50_0086ab50.cpp
++++ b/rebuild/src/compiled/00/86/global_UninitFillNSPairCSecond0099ec30Long0086ab50_0086ab50.cpp
+@@ -1,31 +1,12 @@
+-// _Uninit_fill_n<SPairCSecond_0099ec30Long*> -- placement-copy `count` copies of a {CSecond_0099ec30, long} pair (8-byte elements, CSecond_0099ec30 copy ctor @ 0x0099EC30)
++// std::__uninitialized_fill_n for CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph -- STLport 4.6: copy-construct n copies of x into raw storage at first and return the end
++// Leaf: ??$__uninitialized_fill_n@PAVCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@IV123@@std@@YIPAVCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@PAV123@IABV123@ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0086AB50, oracle length 48 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test edx,edx ; push esi ; mov esi,ecx ; jbe E ; push ebx ; mov ebx,[value] ; push edi ; mov edi,edx ; L: test esi,esi ; je S ; push ebx ; mov ecx,esi ; call CSecond_0099ec30::CSecond_0099ec30 ; mov eax,[ebx+4] ; mov [esi+4],eax ; S: add esi,0x8 ; dec edi ; jne L ; pop edi ; pop ebx ; E: mov eax,esi ; pop esi ; ret 8
+-// Retail std::vector helper (Dinkumware `_Uninit_fill_n`, __fastcall: first in ecx, count in edx,
+-// value reference and the by-value allocator on the stack) for a pair whose second member is a 4-byte scalar
+-// and whose first member CSecond_0099ec30 has the out-of-line copy constructor @ 0x0099EC30: the pair's
+-// implicit copy constructor is inlined into the placement new (hence the null test), the
+-// advanced destination is returned. One of 12 bodies.
+-#include <new>
+-
+-struct CSecond_0099ec30 {
+-    unsigned char _body[0x4];
+-    CSecond_0099ec30(const CSecond_0099ec30& other);           // 0x0099EC30
+-};
+-
+-struct SPairCSecond_0099ec30Long {
+-    CSecond_0099ec30 first;
+-    long second;
+-};
+-
+-struct CRetailAllocator { };
+-
+-SPairCSecond_0099ec30Long* __fastcall UninitFillN_SPairCSecond_0099ec30Long_0086ab50(SPairCSecond_0099ec30Long* first, unsigned long count, const SPairCSecond_0099ec30Long& value, CRetailAllocator allocator)
+-{
+-    for (; 0 < count; --count, ++first)
+-        new (first) SPairCSecond_0099ec30Long(value);
+-    return first;
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "engine/CRandomAppearanceMorph.h"
++#include "stlport/fable_containers.h"
++template CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph* __fastcall std::__uninitialized_fill_n(CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph*, unsigned int, const CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph&, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/86/stdvectorCRandomAppearanceMorphCMorphSetCMorphSetSkeletalMorph_pushback_0086d7d0.cpp b/rebuild/src/compiled/00/86/stdvectorCRandomAppearanceMorphCMorphSetCMorphSetSkeletalMorph_pushback_0086d7d0.cpp
+index 79cb65da04..eb3da4c6c1 100644
+--- a/rebuild/src/compiled/00/86/stdvectorCRandomAppearanceMorphCMorphSetCMorphSetSkeletalMorph_pushback_0086d7d0.cpp
++++ b/rebuild/src/compiled/00/86/stdvectorCRandomAppearanceMorphCMorphSetCMorphSetSkeletalMorph_pushback_0086d7d0.cpp
+@@ -1,53 +1,13 @@
+-// std::vector<CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph>::push_back(const CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph& x) -- STLport push_back: copy-construct x at finish (placement new's null test, CCharString's out-of-line copy, then the 4-byte second member) when there is room, else grow through _M_insert_overflow(finish, x, __false_type, 1, true)
++// std::vector<CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph >::push_back -- STLport 4.6: append x, growing through _M_insert_overflow when full
+ // Leaf: ?push_back@?$vector@VCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@V?$allocator@VCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@@std@@@std@@QAEXABVCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0086d7d0, 72 bytes, thiscall, `ret 4`.
+ // Identity (probable): its growth callee 0x0086D370 is bound ?_M_insert_overflow@?$vector@VCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@@std@@... (its other caller CreateRandomMorphEntry 0x0086B9B2 builds CMorphSet entries); 8-byte element {CCharString Name; float Strength} = Ego_r.pdb CMorphSetSkeletalMorph; no caller (unreferenced).
+ // Callees: CCharString::CCharString(const CCharString&) 0x0099EC30, vector::_M_insert_overflow 0x0086D370.
+-// Shape (family L043): STLport 4.6 vector::push_back verbatim (family L007's body with an 8-byte record); the empty
+-//   tag of the overflow call is homed on x's argument slot.
+-inline void* operator new(unsigned int, void* p) { return p; }
+-namespace std {
+-struct __false_type { __false_type() { } };
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-template <class _Tp> class allocator { public: allocator() { } };
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector {     // STLport 4.6, 12 bytes
+-public:
+-    _Tp* _M_start;                                         // +0x00
+-    _Tp* _M_finish;                                        // +0x04
+-    _Tp* _M_end_of_storage;                                // +0x08
+-    vector(const vector<_Tp, _Alloc>& __x);                // out of line per element type
+-    void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, unsigned int __fill_len,
+-                            bool __atend);                 // 0x0086D370
+-    void push_back(const _Tp& __x)
+-    {
+-        if (this->_M_finish != this->_M_end_of_storage) {
+-            _Construct(this->_M_finish, __x);
+-            ++this->_M_finish;
+-        }
+-        else
+-            _M_insert_overflow(this->_M_finish, __x, __false_type(), 1UL, true);
+-    }
+-};
+-}
+-template <class T> class CArray : public std::vector<T> {   // retail CArray<T> = the 12-byte STLport vector
+-public:
+-    void push_back(const T& x) { std::vector<T>::push_back(x); }
+-};
+-class CCharString {
+-public:
+-    CCharString(const CCharString& other);                // 0x0099EC30
+-private:
+-    void* PStringData;                                    // +0x00
+-};
+-class CRandomAppearanceMorph {
+-public:
+-    class CMorphSet {
+-    public:
+-        class CMorphSetSkeletalMorph {                     // Ego_r.pdb, 8 bytes
+-        public:
+-            CCharString Name;                             // +0x00
+-            float Strength;                               // +0x04
+-        };
+-    };
+-};
+-template void std::vector<CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph >::push_back(const CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph&);
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
++#include "engine/CRandomAppearanceMorph.h"
++#include "stlport/fable_containers.h"
++template void std::vector<CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph >::push_back(const CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph&);
+diff --git a/rebuild/src/compiled/00/9c/NGameTextCDataBank_CloseTextAndGroups_009c8660.cpp b/rebuild/src/compiled/00/9c/NGameTextCDataBank_CloseTextAndGroups_009c8660.cpp
+index 8cc76c3146..244cc8dccc 100644
+--- a/rebuild/src/compiled/00/9c/NGameTextCDataBank_CloseTextAndGroups_009c8660.cpp
++++ b/rebuild/src/compiled/00/9c/NGameTextCDataBank_CloseTextAndGroups_009c8660.cpp
+@@ -28,6 +28,11 @@ class CDataBankGroupEntry { public: unsigned char m_body[8]; };
+ 
+ struct random_access_iterator_tag { random_access_iterator_tag() { } };
+ struct _Allocator_tag { _Allocator_tag() { } };
++namespace std {
++struct __false_type { __false_type() { } };
++template <class _ForwardIterator>
++void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // 0x009CAC00 for CDataBankGroupEntry*
++}
+ 
+ template<class T> inline T* _Move_scalar(T* first, T* last, T* dest)
+ {
+@@ -43,7 +48,8 @@ NGameText::CDataBankTextEntry* __fastcall __copy(const NGameText::CDataBankTextE
+ NGameText::CDataBankGroupEntry* __fastcall __copy(const NGameText::CDataBankGroupEntry* first, const NGameText::CDataBankGroupEntry* last,
+     NGameText::CDataBankGroupEntry* result, const random_access_iterator_tag&, int*);                                 // 0x009CA6C0
+ void __fastcall _Destroy(NGameText::CDataBankTextEntry* first, NGameText::CDataBankTextEntry* last, const _Allocator_tag& allocator);   // 0x009CABC0
+-void __fastcall _Destroy(NGameText::CDataBankGroupEntry* first, NGameText::CDataBankGroupEntry* last, const _Allocator_tag& allocator); // 0x009CAC00
++inline void _Destroy_range(NGameText::CDataBankTextEntry* first, NGameText::CDataBankTextEntry* last) { _Destroy(first, last, _Allocator_tag()); }
++inline void _Destroy_range(NGameText::CDataBankGroupEntry* first, NGameText::CDataBankGroupEntry* last) { std::__destroy_aux(first, last, std::__false_type()); }
+ 
+ template<class T> class CArray { public:                       // retail CArray: 12 bytes
+     T* First;
+@@ -52,7 +58,7 @@ template<class T> class CArray { public:                       // retail CArray:
+     T* erase(T* first, T* last)
+     {
+         T* kept = __copy(last, Last, first, random_access_iterator_tag(), (int*)0);
+-        _Destroy(kept, Last, _Allocator_tag());
++        _Destroy_range(kept, Last);
+         Last = kept;
+         return first;
+     }
+diff --git a/rebuild/src/compiled/00/9c/STLvector_pushback_009cb790.cpp b/rebuild/src/compiled/00/9c/STLvector_pushback_009cb790.cpp
+index 8931b69608..e844c191e8 100644
+--- a/rebuild/src/compiled/00/9c/STLvector_pushback_009cb790.cpp
++++ b/rebuild/src/compiled/00/9c/STLvector_pushback_009cb790.cpp
+@@ -1,71 +1,26 @@
+-// std::vector::push_back(const NGameText::CDataBankGroupEntry& x) -- vector<NGameText::CDataBankGroupEntry>::push_back: copy-construct x at the end (add-ref the text-bank entry), or grow through _M_insert_overflow when full
+-// Leaf: ?push_back@
++// std::vector<NGameText::CDataBankGroupEntry >::push_back -- STLport 4.6: append x, growing through _M_insert_overflow when full
++// Leaf: ?push_back@?$vector@VCDataBankGroupEntry@NGameText@@V?$allocator@VCDataBankGroupEntry@NGameText@@@std@@@std@@QAEXABVCDataBankGroupEntry@NGameText@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009CB790, 57 bytes (+ int3 padding), thiscall `ret 4`.
+ // Identity: called once by the NGameText::CDataBank virtual at 0x009C8C00 on `lea ecx,[ebx+...]` = CDataBank::GroupEntryBuffer (retail +0x1F8),
+ //   Ego_r.pdb CArray<NGameText::CDataBankGroupEntry> (retail CArray = the 12-byte STLport vector). The catalog label is descriptive.
+ // Callee: _M_insert_overflow(pos, x, __false_type, 1, true) @ 0x009CB5C0 (the __false_type tag lives in x's dead argument
+ //   slot: `lea edx,[esp+0Ch]` after the two constant pushes).
+-// Shape: STLport `if (_M_finish != _M_end_of_storage) { _Construct(_M_finish, x); ++_M_finish; } else
+-//   _M_insert_overflow(_M_finish, x, _IsPODType(), 1UL, true);` -- placement new keeps its null test; the PGroup copy add-refs at +4 of the pointee
+-//   (CIVCountedPointer's user copy constructor `P(x.P) { if (P) ++P->RefCount; }`).
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (the null test on the destination)
+-
+-namespace NGameText {
+-class CGroupEntry { public:                                  // intrusively counted pointee (CIVCountedPointeeBase)
+-    void* __vftable;                                 // +0x00
+-    long  RefCount;                                  // +0x04
+-};
+-}
+-
+-template <class T>
+-class CIVCountedPointer { public:                           // 4 bytes
+-    T* P;                                            // +0x00
+-    CIVCountedPointer(const CIVCountedPointer& x) : P(x.P) { if (P) ++P->RefCount; }
+-    ~CIVCountedPointer();
+-};
+-
+-namespace NGameText {
+-class CDataBankGroupEntry { public:                         // 4 bytes (Ego_r.pdb)
+-    CIVCountedPointer<CGroupEntry> PGroup;           // +0x00
+-};
+-}
+-
+-namespace std {
+-struct __false_type { __false_type() { } };          // user constructor: no zero-initialised tag temporary
+-
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-};
+-
+-template <class _Value, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
+-public:
+-    _Value _M_data;
+-};
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+-public:
+-    typedef __false_type _IsPODType;
+-    void push_back(const _Tp& __x);
+-    void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, unsigned int __fill_len,
+-                            bool __atend = false);   // 0x009CB5C0
+-private:
+-    _Tp* _M_start;                                      // +0x00
+-    _Tp* _M_finish;                                     // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;  // +0x08
+-};
+-
+-template <class _Tp, class _Alloc> void vector<_Tp, _Alloc>::push_back(const _Tp& __x)
+-{
+-    if (this->_M_finish != this->_M_end_of_storage._M_data) {
+-        _Construct(this->_M_finish, __x);
+-        ++this->_M_finish;
+-    }
+-    else
+-        _M_insert_overflow(this->_M_finish, __x, _IsPODType(), 1UL, true);
+-}
+-
+-template void vector<NGameText::CDataBankGroupEntry>::push_back(const NGameText::CDataBankGroupEntry&);
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_CONVERT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_NGAMETEXT_DATABANK_GROUPTEXT
++#define FABLE_RETAIL_NGAMETEXT_GETPGROUPENTRY
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CRESOURCE_TOUCHRESOURCE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCELIST_MAKEFREESPACE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#include "fable_string.h"
++#include "engine/NGameText_CDataBank.h"
++#include "stlport/fable_containers.h"
++template void std::vector<NGameText::CDataBankGroupEntry >::push_back(const NGameText::CDataBankGroupEntry&);
+diff --git a/rebuild/src/compiled/00/9c/STLvectorstdpairintCCharString_Minsertoverflow_009cad20.cpp b/rebuild/src/compiled/00/9c/STLvectorstdpairintCCharString_Minsertoverflow_009cad20.cpp
+index 8fcf8b829e..2d50484db4 100644
+--- a/rebuild/src/compiled/00/9c/STLvectorstdpairintCCharString_Minsertoverflow_009cad20.cpp
++++ b/rebuild/src/compiled/00/9c/STLvectorstdpairintCCharString_Minsertoverflow_009cad20.cpp
+@@ -1,49 +1,22 @@
+-// 009cad20 std::vector<std::pair<int,CCharString>>::_M_insert_overflow
++// std::vector<NGameText::CTextTag >::_M_insert_overflow -- STLport 4.6: grow to size + max(size, n), copy both halves and construct the new elements between them
++// Leaf: ?_M_insert_overflow@?$vector@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@IAEXPAVCTextTag@NGameText@@ABV34@ABU__false_type@2@I_N@Z
+ // Flags: /Gr
+-// Leaf: ?_M_insert_overflow@?$vector@U?$pair@HVCCharString@@@FableVector_009cad20@@@FableVector_009cad20@@QAEXPAU?$pair@HVCCharString@@@2@ABU32@ABU__false_type@2@I_N@Z
+ // Layout: vector3 pointers; pair stride8 and CCharString at+4 from ctor99ec30 indexed access.
+-#include "fable_compiler.h"
+-extern "C" void* __cdecl malloc(unsigned int);
+-extern "C" void __cdecl free(void*);
+-inline void* operator new(unsigned int,void* p){return p;}
+-namespace FableVector_009cad20 {
+-struct __false_type {__false_type(){}};
+-// Layout: CCharString header absent; retail ctor0099ec30, dtor0099eae0, single pointer.
+-} // (hoisted to global scope: naming wave 22, the PDB CCharString)
+-class CCharString { public:void* data;CCharString():data(0){} CCharString(const CCharString&);~CCharString();CCharString& operator=(const CCharString&);};
+-namespace FableVector_009cad20 {
+-template<class K,class V> struct pair {K first;V second;pair(){} FABLE_FORCEINLINE pair(const pair& o):first(o.first),second(o.second){}};
+-typedef pair<int,CCharString> CKeyStringPair;
+-// Layout: retail STL vector object uses three contiguous pointer words at+0,+4,+8.
+-template<class T> struct vector {
+- T* start;T* finish;T* end;
+- unsigned int Size()const{return finish-start;}
+- void Clear();
+- void _M_insert_overflow(T*,const T&,const __false_type&,unsigned int,bool);
+-};
+-#pragma auto_inline(off)
+-__declspec(noinline) CKeyStringPair* __fastcall __uninitialized_copy(const CKeyStringPair* first,const CKeyStringPair* last,CKeyStringPair* out,const __false_type&) {
+- for(;first!=last;++first,++out)if(out)new(out)CKeyStringPair(*first);
+- return out;
+-}
+-__declspec(noinline) CKeyStringPair* __fastcall __uninitialized_fill_n(CKeyStringPair* out,unsigned int count,const CKeyStringPair& value,const __false_type&) {
+- for(;count;--count,++out)if(out)new(out)CKeyStringPair(value);
+- return out;
+-}
+-__declspec(noinline) void __fastcall _Destroy(CKeyStringPair* first,CKeyStringPair* last,const __false_type&) {
+- for(;first!=last;++first)first->~CKeyStringPair();
+-}
+-#pragma auto_inline(on)
+-template<class T> FABLE_FORCEINLINE const T& max(const T&a,const T&b){return a<b?b:a;}
+-template<class T> void vector<T>::_M_insert_overflow(T* position,const T& value,const __false_type&,unsigned int count,bool atEnd) {
+- const unsigned int oldSize=Size();const unsigned int length=oldSize+max(oldSize,count);
+- T* newStart=length ? (T*)malloc(length*sizeof(T)):0;
+- T* newFinish=__uninitialized_copy(start,position,newStart,__false_type());
+- if(count==1){new(newFinish)T(value);++newFinish;}
+- else newFinish=__uninitialized_fill_n(newFinish,count,value,__false_type());
+- if(!atEnd)newFinish=__uninitialized_copy(position,finish,newFinish,__false_type());
+- T* oldEnd=finish;for(T* i=start;i!=oldEnd;++i)i->second.~CCharString();if(start)free(start);
+- start=newStart;finish=newFinish;end=newStart+length;
+-}
+-template void vector<CKeyStringPair>::_M_insert_overflow(CKeyStringPair*,const CKeyStringPair&,const __false_type&,unsigned int,bool);
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_STRING_MEMTRACKING_PASS26
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCE_SETRESOURCESIZE
++#define FABLE_RETAIL_NGAMETEXT_GETPTEXTENTRY
++#define FABLE_RETAIL_NGAMETEXT_DATABANK_GROUPTEXT
++#define FABLE_RETAIL_NGAMETEXT_TEXTENTRY_READ_PASS26
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_VECTOR_CHAIN_PASS22
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "fable_string.h"
++#include "engine/NGameText_CDataBank.h"
++#include "stlport/fable_containers.h"
++template void std::vector<NGameText::CTextTag >::_M_insert_overflow(NGameText::CTextTag*, const NGameText::CTextTag&, const std::__false_type&, unsigned int, bool);
+diff --git a/rebuild/src/compiled/00/9c/global_Destroy009cac00_009cac00.cpp b/rebuild/src/compiled/00/9c/global_Destroy009cac00_009cac00.cpp
+index 235bc95af6..4fe17b309e 100644
+--- a/rebuild/src/compiled/00/9c/global_Destroy009cac00_009cac00.cpp
++++ b/rebuild/src/compiled/00/9c/global_Destroy009cac00_009cac00.cpp
+@@ -1,25 +1,21 @@
+-// _Destroy_range<CCountedPointer*> -- release every counted pointer in [first, last) (count at +4, virtual slot 1 destroys at zero, field nulled)
++// std::__destroy_aux for NGameText::CDataBankGroupEntry -- STLport 4.6: run the destructor of every element of [first, last)
++// Leaf: ??$__destroy_aux@PAVCDataBankGroupEntry@NGameText@@@std@@YIXPAVCDataBankGroupEntry@NGameText@@0ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009CAC00, oracle length 50 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; push edi ; mov edi,edx ; mov esi,ecx ; cmp esi,edi ; je R ; (pad) ; L: mov ecx,[esi] ; test ecx,ecx ; je N ; dec dword ptr [ecx+4] ; jne Z ; mov eax,[ecx] ; call [eax+4] ; Z: mov dword ptr [esi],0 ; N: ; add esi,0x4 ; cmp esi,edi ; jne L ; R: pop edi ; pop esi ; ret 4
+-// Dinkumware `_Destroy_range` over 4-byte elements: each counted pointer releases its object through CObject::Release (the count at +4, virtual slot 1 at zero) and nulls its field. Fastcall: first in ecx, last in edx; a trailing stack argument (the allocator) is unused. The manifest label is
+-// propagated; the element type is opaque. One of 8 bodies of this shape.
+-struct CObject {
+-    virtual void v00();
+-    virtual void Destroy();                // slot 1
+-    long m_references;                     // +4
+-    void Release() { if (--m_references == 0) Destroy(); }
+-};
+-
+-struct CCountedPointer {
+-    CObject* m_p;
+-    ~CCountedPointer() { if (m_p) { m_p->Release(); m_p = 0; } }
+-};
+-
+-void __fastcall Destroy_009cac00(CCountedPointer* first, CCountedPointer* last, long unused)
+-{
+-    for (; first != last; ++first)
+-        first->~CCountedPointer();
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_CONVERT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_NGAMETEXT_DATABANK_GROUPTEXT
++#define FABLE_RETAIL_NGAMETEXT_GETPGROUPENTRY
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CRESOURCE_TOUCHRESOURCE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCELIST_MAKEFREESPACE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#include "fable_string.h"
++#include "engine/NGameText_CDataBank.h"
++#include "stlport/fable_containers.h"
++template void __fastcall std::__destroy_aux(NGameText::CDataBankGroupEntry*, NGameText::CDataBankGroupEntry*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/9c/global_UninitCopy009ca530_009ca530.cpp b/rebuild/src/compiled/00/9c/global_UninitCopy009ca530_009ca530.cpp
+index 4ec6e312ca..403b1ceddf 100644
+--- a/rebuild/src/compiled/00/9c/global_UninitCopy009ca530_009ca530.cpp
++++ b/rebuild/src/compiled/00/9c/global_UninitCopy009ca530_009ca530.cpp
+@@ -1,25 +1,21 @@
+-// _Uninit_copy<T*> -- placement-copy [first, last) to dest (4-byte counted-pointer elements, allocator by value), return the advanced destination
++// std::__uninitialized_copy for NGameText::CDataBankGroupEntry -- STLport 4.6: copy-construct [first, last) into raw storage at result and return the end
++// Leaf: ??$__uninitialized_copy@PAVCDataBankGroupEntry@NGameText@@PAV12@@std@@YIPAVCDataBankGroupEntry@NGameText@@PAV12@00ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009CA530, oracle length 45 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  cmp ecx,edx ; mov eax,[dest] ; je R ; push esi ; (alignment pad) ; L: test eax,eax ; je N ; <copy 4 bytes [ecx] -> [eax] ; addref> ; N: add ecx,0x4 ; add eax,0x4 ; cmp ecx,edx ; jne L ; pop esi ; R: ret 8
+-// Dinkumware `_Uninit_copy` for a 4-byte element: each copy is a placement new -- VC emits the null
+-// check on the placement address -- from the source range; the allocator rides along by value
+-// (a 1-byte class in a 4-byte slot). The element is a counted pointer whose copy constructor bumps the block's reference count when the block is present.
+-// The speed TU pads the loop head. Fastcall: first in ecx, last in edx. The manifest label is propagated; the element type is modelled by size. One of 7 bodies of this shape.
+-#include <new>
+-
+-struct SCountBlock { long m_a; long m_references; };
+-struct SElement {                          // counted pointer: the copy bumps the block's count at +4
+-    SCountBlock* m_pCount;
+-    SElement(const SElement& other) : m_pCount(other.m_pCount) { if (m_pCount) ++m_pCount->m_references; }
+-};
+-struct CRetailAllocator { };
+-
+-SElement* __fastcall UninitCopy_009ca530(const SElement* first, const SElement* last, SElement* dest, CRetailAllocator allocator)
+-{
+-    for (; first != last; ++first, ++dest)
+-        new (dest) SElement(*first);
+-    return dest;
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_CONVERT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_NGAMETEXT_DATABANK_GROUPTEXT
++#define FABLE_RETAIL_NGAMETEXT_GETPGROUPENTRY
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CRESOURCE_TOUCHRESOURCE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCELIST_MAKEFREESPACE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#include "fable_string.h"
++#include "engine/NGameText_CDataBank.h"
++#include "stlport/fable_containers.h"
++template NGameText::CDataBankGroupEntry* __fastcall std::__uninitialized_copy(NGameText::CDataBankGroupEntry*, NGameText::CDataBankGroupEntry*, NGameText::CDataBankGroupEntry*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/9c/global_UninitFillNSPairLongCSecond0099ec30009c9cc0_009c9cc0.cpp b/rebuild/src/compiled/00/9c/global_UninitFillNSPairLongCSecond0099ec30009c9cc0_009c9cc0.cpp
+index 4359e62965..9a8c35b2fa 100644
+--- a/rebuild/src/compiled/00/9c/global_UninitFillNSPairLongCSecond0099ec30009c9cc0_009c9cc0.cpp
++++ b/rebuild/src/compiled/00/9c/global_UninitFillNSPairLongCSecond0099ec30009c9cc0_009c9cc0.cpp
+@@ -1,31 +1,21 @@
+-// _Uninit_fill_n<SPairLongCSecond_0099ec30*> -- placement-copy `count` copies of a {long, CSecond_0099ec30} pair (8-byte elements, CSecond_0099ec30 copy ctor @ 0x0099EC30)
++// std::__uninitialized_fill_n for NGameText::CTextTag -- STLport 4.6: copy-construct n copies of x into raw storage at first and return the end
++// Leaf: ??$__uninitialized_fill_n@PAVCTextTag@NGameText@@IV12@@std@@YIPAVCTextTag@NGameText@@PAV12@IABV12@ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009C9CC0, oracle length 50 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test edx,edx ; push esi ; mov esi,ecx ; jbe E ; push ebx ; mov ebx,[value] ; push edi ; mov edi,edx ; L: test esi,esi ; je S ; mov eax,[ebx] ; lea ecx,[ebx+4] ; push ecx ; lea ecx,[esi+4] ; mov [esi],eax ; call CSecond_0099ec30::CSecond_0099ec30 ; S: add esi,0x8 ; dec edi ; jne L ; pop edi ; pop ebx ; E: mov eax,esi ; pop esi ; ret 8
+-// Retail std::vector helper (Dinkumware `_Uninit_fill_n`, __fastcall: first in ecx, count in edx,
+-// value reference and the by-value allocator on the stack) for a pair whose first member is a 4-byte scalar
+-// and whose second member CSecond_0099ec30 has the out-of-line copy constructor @ 0x0099EC30: the pair's
+-// implicit copy constructor is inlined into the placement new (hence the null test), the
+-// advanced destination is returned. One of 13 bodies.
+-#include <new>
+-
+-struct CSecond_0099ec30 {
+-    unsigned char _body[0x4];
+-    CSecond_0099ec30(const CSecond_0099ec30& other);           // 0x0099EC30
+-};
+-
+-struct SPairLongCSecond_0099ec30 {
+-    long first;
+-    CSecond_0099ec30 second;
+-};
+-
+-struct CRetailAllocator { };
+-
+-SPairLongCSecond_0099ec30* __fastcall UninitFillN_SPairLongCSecond_0099ec30_009c9cc0(SPairLongCSecond_0099ec30* first, unsigned long count, const SPairLongCSecond_0099ec30& value, CRetailAllocator allocator)
+-{
+-    for (; 0 < count; --count, ++first)
+-        new (first) SPairLongCSecond_0099ec30(value);
+-    return first;
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_STRING_MEMTRACKING_PASS26
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCE_SETRESOURCESIZE
++#define FABLE_RETAIL_NGAMETEXT_GETPTEXTENTRY
++#define FABLE_RETAIL_NGAMETEXT_DATABANK_GROUPTEXT
++#define FABLE_RETAIL_NGAMETEXT_TEXTENTRY_READ_PASS26
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_VECTOR_CHAIN_PASS22
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "fable_string.h"
++#include "engine/NGameText_CDataBank.h"
++#include "stlport/fable_containers.h"
++template NGameText::CTextTag* __fastcall std::__uninitialized_fill_n(NGameText::CTextTag*, unsigned int, const NGameText::CTextTag&, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/9c/std_vectorreserve4bytepair_009cb5c0.cpp b/rebuild/src/compiled/00/9c/std_vectorreserve4bytepair_009cb5c0.cpp
+index a8cb1376e2..370850ea66 100644
+--- a/rebuild/src/compiled/00/9c/std_vectorreserve4bytepair_009cb5c0.cpp
++++ b/rebuild/src/compiled/00/9c/std_vectorreserve4bytepair_009cb5c0.cpp
+@@ -1,42 +1,22 @@
+-// 009cb5c0 std::vector<CIVCountedPointer<CIVCountedPointeeBase>>::_M_insert_overflow
++// std::vector<NGameText::CDataBankGroupEntry >::_M_insert_overflow -- STLport 4.6: grow to size + max(size, n), copy both halves and construct the new elements between them
++// Leaf: ?_M_insert_overflow@?$vector@VCDataBankGroupEntry@NGameText@@V?$allocator@VCDataBankGroupEntry@NGameText@@@std@@@std@@IAEXPAVCDataBankGroupEntry@NGameText@@ABV34@ABU__false_type@2@I_N@Z
+ // Flags: /Gr
+-// Leaf: ?_M_insert_overflow@?$vector@U?$CIVCountedPointer@VCIVCountedPointeeBase@@@FableIVVector_009cb5c0@@@FableIVVector_009cb5c0@@QAEXPAU?$CIVCountedPointer@VCIVCountedPointeeBase@@@2@ABU32@ABU__false_type@2@I_N@Z
+ // Layout: vector3 pointers; CIVCountedPointer is one pointer, PDB struct_layouts_egor.tsv12177-12178; IVRefCount+4 and DeleteThis slot1.
+-#include "fable_compiler.h"
+-#include "engine/CIVCountedPointeeBase.h"
+-extern "C" void* __cdecl malloc(unsigned int);
+-extern "C" void __cdecl free(void*);
+-inline void* operator new(unsigned int,void* p){return p;}
+-namespace FableIVVector_009cb5c0 {
+-struct __false_type {__false_type(){}};
+-typedef void (__fastcall *CIVDeleteThis)(CIVCountedPointeeBase*);
+-template<class T> struct CIVCountedPointer {
+- CIVCountedPointeeBase* Object;
+- CIVCountedPointer():Object(0){}
+- FABLE_FORCEINLINE CIVCountedPointer(const CIVCountedPointer& p):Object(p.Object){if(Object)++Object->IVRefCount;}
+- FABLE_FORCEINLINE ~CIVCountedPointer(){if(Object && --Object->IVRefCount==0)((CIVDeleteThis*)Object->__vftable)[1](Object);}
+-};
+-typedef CIVCountedPointer<CIVCountedPointeeBase> CSharedPointee;
+-FABLE_FORCEINLINE CSharedPointee* __uninitialized_copy_aux(CSharedPointee* first,CSharedPointee* last,CSharedPointee* out){for(;first!=last;++first,++out)if(out)new(out)CSharedPointee(*first);return out;}
+-FABLE_FORCEINLINE CSharedPointee* __uninitialized_fill_n_aux(CSharedPointee* out,unsigned int count,const CSharedPointee& value){for(;count>0;--count,++out)if(out)new(out)CSharedPointee(value);return out;}
+-__declspec(noinline) CSharedPointee* __fastcall __uninitialized_copy(const CSharedPointee* first,const CSharedPointee* last,CSharedPointee* out,const __false_type&) {
+- for(;first!=last;++first,++out)if(out)new(out)CSharedPointee(*first);return out;
+-}
+-__declspec(noinline) void __fastcall _Destroy(CSharedPointee* first,CSharedPointee* last,const __false_type&){for(;first!=last;++first)first->~CSharedPointee();}
+-template<class T> FABLE_FORCEINLINE const T& max(const T&a,const T&b){return a<b?b:a;}
+-template<class T> struct vector {
+- T* start;T* finish;T* end;
+- void _M_insert_overflow(T* position,const T& value,const __false_type&,unsigned int count,bool atEnd);
+-};
+-template<class T> void vector<T>::_M_insert_overflow(T* position,const T& value,const __false_type&,unsigned int count,bool atEnd){
+- const unsigned int oldSize=finish-start;const unsigned int length=oldSize+max(oldSize,count);
+- T* newStart=length ? (T*)malloc(length*sizeof(T)):0;
+- T* newFinish=__uninitialized_copy_aux(start,position,newStart);
+- if(count==1){new(newFinish)T(value);++newFinish;}
+- else newFinish=__uninitialized_fill_n_aux(newFinish,count,value);
+- if(!atEnd)newFinish=__uninitialized_copy(position,finish,newFinish,__false_type());
+- _Destroy(start,finish,__false_type());if(start)free(start);
+- start=newStart;finish=newFinish;end=newStart+length;
+-}
+-template void vector<CSharedPointee>::_M_insert_overflow(CSharedPointee*,const CSharedPointee&,const __false_type&,unsigned int,bool);
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_CONVERT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_NGAMETEXT_DATABANK_GROUPTEXT
++#define FABLE_RETAIL_NGAMETEXT_GETPGROUPENTRY
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CRESOURCE_TOUCHRESOURCE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCELIST_MAKEFREESPACE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#include "fable_string.h"
++#include "engine/NGameText_CDataBank.h"
++#include "stlport/fable_containers.h"
++template void std::vector<NGameText::CDataBankGroupEntry >::_M_insert_overflow(NGameText::CDataBankGroupEntry*, const NGameText::CDataBankGroupEntry&, const std::__false_type&, unsigned int, bool);
+diff --git a/rebuild/src/compiled/00/9e/STL_uninitializedcopy_009ee0a0.cpp b/rebuild/src/compiled/00/9e/STL_uninitializedcopy_009ee0a0.cpp
+index 3d83d73f6c..abe7c015cd 100644
+--- a/rebuild/src/compiled/00/9e/STL_uninitializedcopy_009ee0a0.cpp
++++ b/rebuild/src/compiled/00/9e/STL_uninitializedcopy_009ee0a0.cpp
+@@ -1,49 +1,16 @@
+-// std::__uninitialized_copy(const CGenericVar*, const CGenericVar*, CGenericVar*, const __false_type&) -- copy-construct a range of generic variables into raw storage, return the end of the copies
++// std::__uninitialized_copy for CGenericVar -- STLport 4.6: copy-construct [first, last) into raw storage at result and return the end
++// Leaf: ??$__uninitialized_copy@PAVCGenericVar@@PAV1@@std@@YIPAVCGenericVar@@PAV1@00ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009EE0A0, 86 bytes (96 with padding), __fastcall (first in ecx, last in edx, result
+ //   and the tag reference on the stack, `ret 8`). Catalog label "_Copy_backward<CExplosionRing*,CExplosionRing*>" is
+ //   a propagated name: the vtable stored is 0x0129C3E4 = CGenericVar and the walk is forward.
+ // Callee: CCharString copy ctor 0x0099EC30.
+-// Shape: STLport 4.x __uninitialized_copy(first, last, result, const __false_type&): placement-new null test, the implicit
+-//   CGenericVar copy (vtable, Type, string, then the four scalars with the bool as a byte), cur returned in eax. Sibling
+-//   of the landed __uninitialized_fill_n<CGenericVar*> 0x009EE100.
+ // Layout: Ego_r.pdb CGenericVar (0x1C).
+-// Leaf: ??$__uninitialized_copy@PBVCGenericVar@@PAV1@@std@@YIPAVCGenericVar@@PBV1@0PAV1@ABU__false_type@0@@Z
+-inline void* operator new(unsigned int, void* p) { return p; }
+-
+-class CCharString {
+-public:
+-    void* m_pStringData;                        // +0x00
+-    CCharString(const CCharString& other);      // 0x0099EC30
+-};
+-
+-enum EGenericVarType { GENERIC_VAR_TYPE_NONE };
+-
+-class CGenericVar {                             // vtable 0x0129C3E4, 28 bytes
+-public:
+-    EGenericVarType Type;                       // +0x04
+-    CCharString     ValString;                  // +0x08
+-    long            ValSLONG;                   // +0x0C
+-    unsigned long   ValULONG;                   // +0x10
+-    bool            ValBool;                    // +0x14
+-    float           ValFloat;                   // +0x18
+-    virtual ~CGenericVar();
+-};
+-
+-namespace std {
+-
+-struct __false_type { __false_type() {} };
+-
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-
+-template <class _InputIter, class _ForwardIter>
+-_ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
+-{
+-    _ForwardIter __cur = __result;
+-    for (; __first != __last; ++__first, ++__cur)
+-        _Construct(&*__cur, *__first);
+-    return __cur;
+-}
+-
+-template CGenericVar* __fastcall __uninitialized_copy(const CGenericVar*, const CGenericVar*, CGenericVar*, const __false_type&);
+-
+-} // namespace std
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CGENERICVAR_PASS27
++#define FABLE_RETAIL_PROCESS_COMMAND_LINE_PASS29
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "engine/CGenericVar.h"
++#include "stlport/fable_containers.h"
++template CGenericVar* __fastcall std::__uninitialized_copy(CGenericVar*, CGenericVar*, CGenericVar*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/9e/global_UninitFillNCGenericVar009ee100_009ee100.cpp b/rebuild/src/compiled/00/9e/global_UninitFillNCGenericVar009ee100_009ee100.cpp
+index 76bdcec63b..381fa8f755 100644
+--- a/rebuild/src/compiled/00/9e/global_UninitFillNCGenericVar009ee100_009ee100.cpp
++++ b/rebuild/src/compiled/00/9e/global_UninitFillNCGenericVar009ee100_009ee100.cpp
+@@ -1,5 +1,5 @@
+-// _global::UninitFillN_CGenericVar_009ee100(CGenericVar* first, unsigned int n, const CGenericVar& x, const __false_type&) -- STLport __uninitialized_fill_n<CGenericVar*>: copy-construct n generic script variables into raw storage, return first + n
+-// Leaf: UninitFillN_CGenericVar_009ee100
++// std::__uninitialized_fill_n for CGenericVar -- STLport 4.6: copy-construct n copies of x into raw storage at first and return the end
++// Leaf: ??$__uninitialized_fill_n@PAVCGenericVar@@IV1@@std@@YIPAVCGenericVar@@PAV1@IABV1@ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009EE100, length 82 bytes, `ret 8`.
+ // Callers: one site, 0x009EFB12 in the landed vector<Element>::_M_insert_overflow 0x009EFA50 (its same-TU
+ //   `__uninitialized_fill_n` stand-in is this body; the element's word/string/word/word/byte/word copy matches).
+@@ -7,36 +7,12 @@
+ // Identity: the catalog label `_Uninit_fill_n<pair<CCharString, CScriptInfo>*, ...>` is propagated. The vtable stored at +0
+ //   is 0x0129C3E4 = CGenericVar (rtti-vtables.tsv); Ego_r.pdb CGenericVar (28 bytes): vptr +0x00, Type +0x04, ValString
+ //   +0x08, ValSLONG +0x0C, ValULONG +0x10, ValBool +0x14, ValFloat +0x18.
+-// Shape: STLport 4.x `__uninitialized_fill_n(first, n, x, const __false_type&)`, `__fastcall` (first in ecx -> esi as `cur`,
+-//   n in edx -> ebx counted down, &x and the tag reference on the stack). CGenericVar's implicit copy constructor stores
+-//   the vtable, copies Type, calls the out-of-line CCharString copy on `this+8`, then the four scalars (the float through
+-//   an integer register); placement-new null test; cur returned in eax.
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (the null test on the destination)
+-
+-struct __false_type { __false_type() { } };     // STLport empty tag; passed by const reference (one stack slot)
+-
+-class CCharString { public:
+-    void* m_pStringData;                        // +0x00
+-    CCharString(const CCharString& other);      // 0x0099EC30
+-};
+-
+-enum EGenericVarType { GENERIC_VAR_TYPE_NONE };
+-
+-class CGenericVar {                             // vtable 0x0129C3E4, 28 bytes
+-public:
+-    EGenericVarType Type;                       // +0x04
+-    CCharString     ValString;                  // +0x08
+-    long            ValSLONG;                   // +0x0C
+-    unsigned long   ValULONG;                   // +0x10
+-    bool            ValBool;                    // +0x14
+-    float           ValFloat;                   // +0x18
+-    virtual ~CGenericVar();
+-};
+-
+-CGenericVar* __fastcall UninitFillN_CGenericVar_009ee100(CGenericVar* first, unsigned int n, const CGenericVar& x, const __false_type&)
+-{
+-    CGenericVar* cur = first;
+-    for (; n > 0; --n, ++cur)
+-        new (cur) CGenericVar(x);
+-    return cur;
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CGENERICVAR_PASS27
++#define FABLE_RETAIL_PROCESS_COMMAND_LINE_PASS29
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "engine/CGenericVar.h"
++#include "stlport/fable_containers.h"
++template CGenericVar* __fastcall std::__uninitialized_fill_n(CGenericVar*, unsigned int, const CGenericVar&, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/9e/std_vectorinsertfillrange_009efa50.cpp b/rebuild/src/compiled/00/9e/std_vectorinsertfillrange_009efa50.cpp
+index 4aec3e608a..1daa313afe 100644
+--- a/rebuild/src/compiled/00/9e/std_vectorinsertfillrange_009efa50.cpp
++++ b/rebuild/src/compiled/00/9e/std_vectorinsertfillrange_009efa50.cpp
+@@ -1,41 +1,13 @@
+-// 009efa50 N009efa50::vector<Element>::_M_insert_overflow (STLport; catalog: vector_insert_fill_range)
++// std::vector<CGenericVar >::_M_insert_overflow -- STLport 4.6: grow to size + max(size, n), copy both halves and construct the new elements between them
++// Leaf: ?_M_insert_overflow@?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@IAEXPAVCGenericVar@@ABV3@ABU__false_type@2@I_N@Z
+ // Flags: /O2 /Oy /W3
+-// Leaf: _M_insert_overflow
+ // Layout: vector pointers +0,+4,+8; element stride and constructor fields from retail call and copy sequence.
+-#include "fable_compiler.h"
+-#include <new>
+-namespace N009efa50 {
+-
+-extern "C" void* __cdecl malloc(unsigned int);
+-extern "C" void __cdecl free(void*);
+-inline void* __cdecl operator_new_place(unsigned int,void* p) {return p;}
+-struct __false_type { __false_type() {} };
+-struct CCharStringData;struct CCharString {CCharStringData* PStringData;CCharString();CCharString(const CCharString&);~CCharString();CCharString& operator=(const CCharString&);};
+-struct Element {Element(){}virtual void dtor(unsigned int);unsigned int W0;CCharString S;unsigned int A,B;unsigned char Flag;unsigned int C;FABLE_FORCEINLINE Element(const Element& o):W0(o.W0),S(o.S),A(o.A),B(o.B),Flag(o.Flag),C(o.C){}};
+-void* __cdecl Place(unsigned int,void*);
+-FABLE_FORCEINLINE void _Construct(Element* p,const Element& x) {if(p) new(p) Element(x);}
+-FABLE_FORCEINLINE void _Destroy(Element* p) {p->dtor(0);}
+-#pragma auto_inline(off)
+-
+-__declspec(noinline) Element* __fastcall __uninitialized_copy(Element* first,Element* last,Element* out,const __false_type&) {for(;first!=last;++first,++out) _Construct(out,*first);return out;}
+-__declspec(noinline) Element* __fastcall __uninitialized_fill_n(Element* out,unsigned int n,const Element& x,const __false_type&) {for(;n>0;--n,++out) _Construct(out,x);return out;}
+-
+-#pragma auto_inline(on)
+-template<class T> FABLE_FORCEINLINE void DestroyStorage(T* first,T* last){for(;first!=last;++first)_Destroy(first);}
+-template<class T> struct vector { T* _M_start; T* _M_finish; T* _M_end_of_storage; void _M_insert_overflow(T*,const T&,const __false_type&,unsigned int,bool); };
+-template<class T> FABLE_FORCEINLINE const T& Max(const T& a,const T& b) {return a<b?b:a;}
+-template<class T> void vector<T>::_M_insert_overflow(T* pos,const T& x,const __false_type&,unsigned int n,bool atend) {
+- const unsigned int old_size=_M_finish-_M_start;
+- const unsigned int len=old_size+Max(old_size,n);
+- T* new_start=len ? (T*)malloc(len*sizeof(T)) : 0;
+- T* new_finish=__uninitialized_copy(_M_start,pos,new_start,__false_type());
+- if(n==1) { _Construct(new_finish,x); ++new_finish; }
+- else new_finish=__uninitialized_fill_n(new_finish,n,x,__false_type());
+- if(!atend) new_finish=__uninitialized_copy(pos,_M_finish,new_finish,__false_type());
+- DestroyStorage(_M_start,_M_finish);
+- if(_M_start) free(_M_start);
+- _M_finish=new_finish; _M_start=new_start; _M_end_of_storage=new_start+len;
+-}
+-template void vector<Element>::_M_insert_overflow(Element*,const Element&,const __false_type&,unsigned int,bool);
+-
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CGENERICVAR_PASS27
++#define FABLE_RETAIL_PROCESS_COMMAND_LINE_PASS29
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "engine/CGenericVar.h"
++#include "stlport/fable_containers.h"
++template void std::vector<CGenericVar >::_M_insert_overflow(CGenericVar*, const CGenericVar&, const std::__false_type&, unsigned int, bool);
+diff --git a/rebuild/src/compiled/00/a5/STLvectorpairCCharStringlong_reserve_00a55500.cpp b/rebuild/src/compiled/00/a5/STLvectorpairCCharStringlong_reserve_00a55500.cpp
+index eba6faa855..44c66e0e87 100644
+--- a/rebuild/src/compiled/00/a5/STLvectorpairCCharStringlong_reserve_00a55500.cpp
++++ b/rebuild/src/compiled/00/a5/STLvectorpairCCharStringlong_reserve_00a55500.cpp
+@@ -1,115 +1,20 @@
+-// std::vector<pair<CCharString, long> >::reserve(unsigned int n) -- grow the capacity to n: allocate, copy the elements across and release the old block (or just allocate when empty), keeping the size
+-// Leaf: ?reserve@
++// std::vector<std::pair<CCharString,float> >::reserve -- STLport 4.6: grow the capacity to n and move the elements
++// Leaf: ?reserve@?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@QAEXI@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A55500, length 151 bytes (+9 int3 pad), `ret 4`.
+ // Caller: 0x00A50BFE (0x00A50BF0, which reserves the output vector to the size of the CCharString-keyed map at +0x20 /
+ //   count +0x24 and then copies the map's entries into it). Callees: malloc 0x00BFEA0E, 0x006FB1C0
+ //   __uninitialized_copy over 8-byte {CCharString, word} elements (an ICF-shared COMDAT, labelled for CFeatDef), 0x006FBE60
+ //   the vector's out-of-line `_M_clear()` (destroys each string, frees the block).
+ // Identity: catalogued as `CDefendingCombatantInfo_CCombatWheel_Reallocate` (propagated; CCombatRing is 32 bytes). The
+-//   element is an 8-byte pair<CCharString, 4-byte value> (the map's entries; the value type is not recoverable).
+-// Shape: STLport 4.x `reserve` verbatim: `if (capacity() < n) { old_size = size(); if (_M_start) { tmp =
+-//   _M_allocate_and_copy(n, _M_start, _M_finish); _M_clear(); } else tmp = allocate(n); _M_set(tmp, tmp + old_size,
+-//   tmp + n); }` with `_M_allocate_and_copy` inlined; its `__false_type()` tag temporary sits on the still-live `n` slot
+-//   (n is re-read after the calls), which VC7.1 does when the tag-taking callee is a same-TU body that never touches it.
+-extern "C" void* __cdecl malloc(unsigned int);       // 0x00BFEA0E
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (the null test on the destination)
+-
+-class CCharString {
+-public:
+-    void* m_pData;                                   // +0x00
+-    CCharString(const CCharString& other);           // 0x0099EC30
+-    ~CCharString();                                  // 0x0099EAE0
+-};
+-
+-namespace std {
+-struct __false_type { __false_type() { } };          // user constructor: no zero-initialised tag temporary
+-
+-template <class _T1, class _T2>
+-inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-
+-template <class _T1, class _T2>
+-struct pair {
+-public:
+-    _T1 first;
+-    _T2 second;
+-    pair(const pair& __o) : first(__o.first), second(__o.second) { }
+-};
+-
+-#pragma auto_inline(off)
+-// Same-TU stand-in for the STLport COMDAT 0x006FB1C0 (it never touches the tag).
+-template <class _InputIter, class _ForwardIter>
+-__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
+-{
+-    for ( ; __first != __last; ++__first, ++__result)
+-        _Construct(&*__result, *__first);
+-    return __result;
+-}
+-#pragma auto_inline(on)
+-
+-template <class _Tp>
+-class allocator {
+-public:
+-    allocator() { }
+-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-
+-template <class _Tp, class _Alloc>
+-class _Vector_base {
+-public:
+-    _Tp* _M_start;                                   // +0x00
+-    _Tp* _M_finish;                                  // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;   // +0x08
+-};
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    unsigned int size() const { return unsigned int(this->_M_finish - this->_M_start); }
+-    unsigned int capacity() const { return unsigned int(this->_M_end_of_storage._M_data - this->_M_start); }
+-    protected:
+-    void _M_clear();                                 // 0x006FBE60
+-    public:
+-    protected:
+-    void _M_set(_Tp* __s, _Tp* __f, _Tp* __e)
+-    {
+-        this->_M_start = __s;
+-        this->_M_finish = __f;
+-        this->_M_end_of_storage._M_data = __e;
+-    }
+-    public:
+-    protected:
+-    _Tp* _M_allocate_and_copy(unsigned int __n, const _Tp* __first, const _Tp* __last)
+-    {
+-        _Tp* __result = this->_M_end_of_storage.allocate(__n);
+-        __uninitialized_copy(__first, __last, __result, __false_type());
+-        return __result;
+-    }
+-    public:
+-    void reserve(unsigned int __n);
+-};
+-
+-template <class _Tp, class _Alloc>
+-void vector<_Tp, _Alloc>::reserve(unsigned int __n)
+-{
+-    if (capacity() < __n) {
+-        const unsigned int __old_size = size();
+-        _Tp* __tmp;
+-        if (this->_M_start) {
+-            __tmp = _M_allocate_and_copy(__n, this->_M_start, this->_M_finish);
+-            _M_clear();
+-        }
+-        else {
+-            __tmp = this->_M_end_of_storage.allocate(__n);
+-        }
+-        _M_set(__tmp, __tmp + __old_size, __tmp + __n);
+-    }
+-}
+-
+-template void vector<pair<CCharString, long> >::reserve(unsigned int);
+-}
+\ No newline at end of file
++//   element is pair<CCharString, float>: the one caller, 0x00A50BF0, binds this function under that type.
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++template void std::vector<std::pair<CCharString,float> >::reserve(unsigned int);
