@@ -39,7 +39,8 @@ table, because the next dword (0x01258780 = 0x00720050) could be a code address.
 - 0x0067CC50 (`_M_fill_insert` of the blurred attitudes vector) matches on the shared headers, but it would gain a referenced differing copy of 0x00431F10 (102 bytes against 77). It keeps its local model and stand-in callee names.
 - 0x0086CC50, 0x0086BB60 and 0x0086D740 wait for 0x0086BFB0, whose copy of 0x0086CC50 differs (226 bytes against 213).
 - 0x00471F97 keeps a self that spells the allocator of its vector as a struct; the kit binds the right name by a table line.
-- 0x0086E090 keeps a stand-in spelling of 0x0086DD80, 0x0067C980 those of 0x00431F90 and 0x00471E44, and 0x00471F60 and 0x004EBDF1 those of 0x0046EE98.
+- 0x0086E090 keeps a stand-in spelling of 0x0086DD80, 0x0067C980 those of 0x00431F90 and 0x00471E44, 0x00471F60 that of 0x00471F97, and 0x004EBDF1 that of 0x0046EE98.
+- 0x00630350 keeps the spelling of the vtable 0x0125871C without the namespace.
 
 **Moves.** EXPECTED_MOVES.tsv (21).
 
