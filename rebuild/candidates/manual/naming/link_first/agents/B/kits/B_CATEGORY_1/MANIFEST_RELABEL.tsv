@@ -1,0 +1,5 @@
+address	module	name	manifest_name_now	manifest_module_now
+005c2086	NInventory::CCategory	CCategory	CCategory	CCategory
+005c2929	std	__uninitialized_copy	UninitCopy_CElement44_005c2086_005c2929	_global
+005c2954	std	__uninitialized_fill_n	UninitFillN_CElement44_005c2086_005c2954	_global
+005c2c65	std::vector<NInventory::CCategory>	_M_insert_overflow	_M_insert_overflow	std::vector<CCategory>

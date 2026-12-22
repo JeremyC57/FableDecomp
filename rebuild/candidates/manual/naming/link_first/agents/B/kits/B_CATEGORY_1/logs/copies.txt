@@ -1,0 +1,11 @@
+home copy_in verdict symbol
+005c2086 005c2929 IDENTICAL ??0CCategory@NInventory@@QAE@ABV01@@Z
+005c2086 005c2954 IDENTICAL ??0CCategory@NInventory@@QAE@ABV01@@Z
+005c2086 005c2c65 IDENTICAL ??0CCategory@NInventory@@QAE@ABV01@@Z
+005c2086 005c2d32 IDENTICAL ??0CCategory@NInventory@@QAE@ABV01@@Z
+005c2929 005c2c65 IDENTICAL ??$__uninitialized_copy@PAVCCategory@NInventory@@PAV12@@std@@YIPAVCCategory@NInventory@@PAV12@00ABU__false_type@0@@Z
+005c2929 005c2d32 IDENTICAL ??$__uninitialized_copy@PAVCCategory@NInventory@@PAV12@@std@@YIPAVCCategory@NInventory@@PAV12@00ABU__false_type@0@@Z
+005c2954 005c2c65 IDENTICAL ??$__uninitialized_fill_n@PAVCCategory@NInventory@@IV12@@std@@YIPAVCCategory@NInventory@@PAV12@IABV12@ABU__false_type@0@@Z
+005c2954 005c2d32 IDENTICAL ??$__uninitialized_fill_n@PAVCCategory@NInventory@@IV12@@std@@YIPAVCCategory@NInventory@@PAV12@IABV12@ABU__false_type@0@@Z
+005c2c65 005c2d32 IDENTICAL ?_M_insert_overflow@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@IAEXPAVCCategory@NInventory@@ABV34@ABU__false_type@2@I_N@Z
+COPIES 9, 0 not IDENTICAL
