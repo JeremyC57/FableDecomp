@@ -1,33 +1,17 @@
-#pragma optimize("s",on)
-// CRetailVector_elem12::resize(unsigned long, const T&) -- Erase @ 0x00466DE5 of the tail or Insert @ 0x00466E1E of the missing elements (12-byte elements, signed size)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00466D9C, oracle length 73 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebx ; mov ebx,[ecx+4] ; push esi ; push edi ; mov edi,[ecx] ; mov eax,ebx ; sub eax,edi ; push 0xc ; cdq ; pop esi ; idiv esi ; mov esi,[n] ; cmp esi,eax ; jae G ; lea eax,[esi+esi*2] ; push ebx ; lea eax,[edi+eax*4] ; push eax ; call Erase ; jmp R ; G: mov ebx,[ecx+4] ; push [value] ; mov eax,ebx ; sub eax,edi ; push 0xc ; pop edi ; cdq ; idiv edi ; sub esi,eax ; push esi ; push ebx ; call Insert ; R: pop edi ; pop esi ; pop ebx ; ret 8
-// Retail vector resize for 12-byte elements: the size is a signed element count (`cdq / idiv`),
-// `n` below it erases the tail through Erase(first + n, last) @ 0x00466DE5, otherwise
-// Insert(last, n - size, value) @ 0x00466E1E appends the missing elements (the size is
-// re-derived from the re-read `last`). The manifest label (`CArray<...>::push_back`) is
-// propagated. One of 9 bodies of this shape.
-struct SElement12 {
-    unsigned char _body[0xc];
-};
+// std::vector<CBrainUpdateZone>::resize(size_type new_size, const T& x) -- erase the tail or append copies of x
+// Leaf: ?resize@?$vector@VCBrainUpdateZone@@V?$allocator@VCBrainUpdateZone@@@std@@@std@@QAEXIABVCBrainUpdateZone@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00466D9C, thiscall `ret 8`; size-optimised TU.
+// Identity: STLport 4.6 vector<T>::resize(n, const T&), form of the landed 0x0046ACCE. Its caller GFSerialiseVectorBinaryIn<CBrainUpdateZone> 0x00466BEB binds it.
+// Callees: erase(first, last) 0x00466DE5 and _M_fill_insert 0x00466E1E, out of line.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_FLIGHT_PASS29
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CBrainUpdateZone.h"
+#pragma optimize("s", on)                         // after the includes (GOTCHAS F519-3)
 
-struct CRetailVector_elem12 {
-    SElement12* first;
-    SElement12* last;
-    SElement12* end;
-    SElement12* Erase(SElement12* f, SElement12* l);   // 0x00466DE5
-    void Insert(SElement12* where, unsigned long count, const SElement12& value);   // 0x00466E1E
-    long size() const { return last - first; }
-    void resize(unsigned long n, const SElement12& value);
-};
-
-void CRetailVector_elem12::resize(unsigned long n, const SElement12& value)
-{
-    if (n < (unsigned long)size())
-        Erase(first + n, last);
-    else
-        Insert(last, n - size(), value);
-}
+template void std::vector<CBrainUpdateZone>::resize(std::vector<CBrainUpdateZone>::size_type, const CBrainUpdateZone&);

@@ -1,25 +1,12 @@
-#pragma optimize("s",on)
-// CForwarder_004855f1::Forward(void*, void*) -- frame-pointer forwarder to the __fastcall helper @ 0x0048528F with an empty tag (homed in the dead second slot) and a zero; the second argument is unused
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004855F1, oracle length 21 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebp ; mov ebp,esp ; push 0 ; lea eax,[ebp+0Bh] ; push eax ; push [ebp+8] ; call Helper ; pop ebp ; ret 8
-// A two-argument forwarder in a frame-pointer translation unit: the first argument and a zero
-// are passed to the __fastcall helper @ 0x0048528F together with a 1-byte empty tag
-// temporary that VC homes in the high byte of the (dead) second argument's slot; the helper's
-// result rides through eax. The manifest label (`_Copy_impl<CArray<...>>`) is propagated.
-// One of 46 bodies of this shape.
-#pragma optimize("y", off)              // frame pointer kept in this TU
-
-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
-
-struct CForwarder_004855f1 {
-    void* Helper(void* first, const SScalarTag& tag, long zero);   // 0x0048528F
-    void* Forward_CForwarder_004855f1(void* first, void* unused);
-};
-
-void* CForwarder_004855f1::Forward_CForwarder_004855f1(void* first, void* unused)
-{
-    return Helper(first, SScalarTag(), 0);
-}
+// std::__copy_ptrs<const CCharString*, CCharString*>(first, last, result, const __false_type&) -- STLport 4.6 _algobase.h: hand the range to __copy with the random-access tag
+// Leaf: ??$__copy_ptrs@PBVCCharString@@PAV1@@std@@YIPAVCCharString@@PBV1@0PAV1@ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004855F1, 21 bytes, __fastcall, `ret 8`; frame-pointer size TU, the tag temporary is homed at `[ebp+0Bh]`.
+// Name: same body and forwarding as the landed __copy_ptrs instances (0x005C1474, 0x004EAF33); it calls __copy<const CCharString*, CCharString*, int> 0x0048528F, whose
+//   const source is the best guess of the research (descriptive). Unreferenced in retail. Was the forwarder of a made-up class; bytes unchanged.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_COPY_NOINLINE
+#define FABLE_RETAIL_STLP_COPY_PTRS_FALSE_NOINLINE
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+template CCharString* __fastcall std::__copy_ptrs<const CCharString*, CCharString*>(const CCharString*, const CCharString*, CCharString*, const std::__false_type&);

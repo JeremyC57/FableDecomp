@@ -1,0 +1,10 @@
+??$_M_allocate_and_copy@PBVCQuestObjectiveDesc@CHeroLogBook@@@?$vector@VCQuestObjectiveDesc@CHeroLogBook@@V?$allocator@VCQuestObjectiveDesc@CHeroLogBook@@@std@@@std@@QAEPAVCQuestObjectiveDesc@CHeroLogBook@@IPBV23@0@Z
+??$__copy_ptrs@PBVCQuestObjectiveDesc@CHeroLogBook@@PAV12@@std@@YAPAVCQuestObjectiveDesc@CHeroLogBook@@PBV12@0PAV12@ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??4CQuestObjectiveDesc@CHeroLogBook@@QAEAAV01@ABV01@@Z
+?allocate@?$allocator@VCQuestObjectiveDesc@CHeroLogBook@@@std@@QAEPAVCQuestObjectiveDesc@CHeroLogBook@@IPBX@Z
+?capacity@?$vector@VCQuestObjectiveDesc@CHeroLogBook@@V?$allocator@VCQuestObjectiveDesc@CHeroLogBook@@@std@@@std@@QBEIXZ
+?size@?$vector@VCQuestObjectiveDesc@CHeroLogBook@@V?$allocator@VCQuestObjectiveDesc@CHeroLogBook@@@std@@@std@@QBEIXZ

@@ -1,0 +1,6 @@
+# leaf ??$TransferVectorOfSubComponents@VCDialogueLayerDef@NSpeechGainManager@@@CPersistContext@@QAEXAAU?$vector@VCDialogueLayerDef@NSpeechGainManager@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?IsValidPosition@CMemoryDataInputStream@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	96	-	n	n	?Read@CMemoryDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	90	-	n	n	?ReadLong@CMemoryDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCDialogueLayerDef@NSpeechGainManager@@@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCDialogueLayerDef@NSpeechGainManager@@@@QAEAAVCDialogueLayerDef@NSpeechGainManager@@J@Z

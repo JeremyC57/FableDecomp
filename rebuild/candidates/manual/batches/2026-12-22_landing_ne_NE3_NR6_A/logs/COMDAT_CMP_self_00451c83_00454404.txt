@@ -1,0 +1,8 @@
+selection	2	2	same
+size	31	31	same
+value	0	0	same
+bytes	78a35326688b703373eb72a10621ee1d45f822cc	78a35326688b703373eb72a10621ee1d45f822cc	same
+relocs	2	2	same
+  reloc	+7	type 20	??1CAnimationEntry@@QAE@XZ
+  reloc	+14	type 20	??3@YAXPAX@Z
+IDENTICAL

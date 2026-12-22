@@ -1,0 +1,8 @@
+??0?$_List_iterator@JU?$_Nonconst_traits@J@std@@@std@@QAE@ABU01@@Z
+??0?$_List_iterator@JU?$_Nonconst_traits@J@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??D?$_List_iterator@JU?$_Nonconst_traits@J@std@@@std@@QBEAAJXZ
+??E?$_List_iterator@JU?$_Nonconst_traits@J@std@@@std@@QAEAAU01@XZ
+?begin@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@XZ
+?end@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@XZ

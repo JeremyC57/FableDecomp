@@ -1,0 +1,11 @@
+# leaf ?RemoveUIActionParam@CManager@NUISystem@@UAEXPAVCActionParam@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0input_iterator_tag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$_List_iterator@PAVCActionParam@NUISystem@@@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??9?$_List_iterator@PAVCActionParam@NUISystem@@@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0?$_List_iterator@PAVCActionParam@NUISystem@@@@QAE@PAU_List_node_base@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_iterator@PAVCActionParam@NUISystem@@@@QBEAAPAVCActionParam@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$_List_iterator@PAVCActionParam@NUISystem@@@@QAEAAU0@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?begin@?$list@PAVCActionParam@NUISystem@@@@QAE?AU?$_List_iterator@PAVCActionParam@NUISystem@@@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?end@?$list@PAVCActionParam@NUISystem@@@@QAE?AU?$_List_iterator@PAVCActionParam@NUISystem@@@@XZ
+NEQ	NEQ	004294ac	a2	pickany	35	34	n	y	??$__find@U?$_List_iterator@PAVCActionParam@NUISystem@@@@PAVCActionParam@NUISystem@@@@YI?AU?$_List_iterator@PAVCActionParam@NUISystem@@@@U0@0ABQAVCActionParam@NUISystem@@ABUinput_iterator_tag@@@Z
+EQ	EQ	0042a2ec	a	pickany	40	40	y	y	??$find@U?$_List_iterator@PAVCActionParam@NUISystem@@@@PAVCActionParam@NUISystem@@@@YI?AU?$_List_iterator@PAVCActionParam@NUISystem@@@@U0@0ABQAVCActionParam@NUISystem@@@Z

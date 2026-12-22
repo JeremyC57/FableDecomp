@@ -1,0 +1,7 @@
+selection	2	2	same
+size	45	53	DIFF
+value	0	0	same
+bytes	352a77e81285bf2e58c0ae31b084ea454f268959	4ac76f0d6a64bf26d37634327501e72b1b7d7131	DIFF
+relocs	1	1	DIFF
+  reloc	+15	type 20	??4CWideString@@QAEABV0@ABV0@@Z
+DIFFERENT

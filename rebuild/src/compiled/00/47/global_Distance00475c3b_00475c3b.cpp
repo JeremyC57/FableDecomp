@@ -1,30 +1,27 @@
-// Distance(const SIterator&, const SIterator&) -- count the __cdecl successor steps @ 0x004292C0 from first to last (size TU)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00475C3B, oracle length 35 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov eax,[first] ; mov ecx,[last] ; mov eax,[eax] ; push esi ; mov esi,[ecx] ; push edi ; xor edi,edi ; jmp T ; L: push eax ; call Successor ; pop ecx ; inc edi ; T: cmp eax,esi ; jne L ; mov eax,edi ; pop edi ; pop esi ; ret
-// Bidirectional-iterator distance for a tree: both iterators' nodes are loaded first, the end
-// node cached, and the loop advances through the __cdecl successor helper @ 0x004292C0, counting
-// after each step; the size TU cleans the argument with `pop ecx`. The manifest label is
-// propagated; names are descriptive. One of 8 bodies of this shape.
+// std::distance<_Rb_tree_iterator<pair<const CCharString, EGameAction> > >(first, last) -- STLport 4.6 _iterator_base.h
+// Leaf: ??$distance@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@2@@0@0@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00475C3B; size-optimised TU, __cdecl.
+// Identity: counts _Rb_global<bool>::_M_increment 0x004292C0 steps; called only by the tree's erase(const key_type&) 0x00475BF6.
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "stlport/fable_map.h"
 #pragma optimize("s", on)
 
-struct SNode;
-SNode* __cdecl Successor(SNode* node);      // 0x004292C0
+enum EGameAction { EGameAction_Force32 = 0x7fffffff };
 
-struct SIterator {
-    SNode* m_node;
-};
+namespace std {
+typedef _Rb_tree_iterator<pair<const CCharString, EGameAction>, _Nonconst_traits<pair<const CCharString, EGameAction> > > _GameActionIterator;
 
-long __cdecl Distance_00475c3b(const SIterator& first, const SIterator& last)
+// The input-iterator loop of STLport's __distance, expanded here (the two landed bodies of other iterators keep __distance out of line).
+template <class _InputIterator> ptrdiff_t __cdecl distance(const _InputIterator& __first, const _InputIterator& __last)
 {
-    SNode* node = first.m_node;
-    SNode* end = last.m_node;
-    long n = 0;
-    while (node != end) {
-        node = Successor(node);
-        ++n;
+    ptrdiff_t __n = 0;
+    _InputIterator __it(__first);
+    while (__it != __last) {
+        ++__it;
+        ++__n;
     }
-    return n;
+    return __n;
+}
+template ptrdiff_t __cdecl distance<_GameActionIterator>(const _GameActionIterator&, const _GameActionIterator&);
 }

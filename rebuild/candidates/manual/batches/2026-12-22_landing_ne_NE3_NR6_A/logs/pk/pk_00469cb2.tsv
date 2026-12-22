@@ -1,0 +1,10 @@
+# leaf ??$GFSerialiseVectorBinaryIn@VCEntry@CTextureReplacementDef@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CEntry@CTextureReplacementDef@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CEntry@CTextureReplacementDef@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CPersistTraits@VCEntry@CTextureReplacementDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	90	-	n	n	??$ReadType@J@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?resize@?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@QAEXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@QAEPAVCEntry@CTextureReplacementDef@@XZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadSLONG@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@QAEAAVCEntry@CTextureReplacementDef@@I@Z

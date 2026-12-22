@@ -1,0 +1,30 @@
+OUTSIDE	0x00451C83 new self (pickany) v 0x005E36B0 (pickany): ??_G?$pair@KVCAnimationEntry@@@std@@QAEPAXI@Z [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x005E36B0's own copy at HEAD: pre-existing, listed; unreferenced]
+SAME	0x004294AC new self (pickany) v 0x0041D1C8 (pickany): ??$__find@U?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@s [comdat_cmp IDENTICAL]
+SAME	0x0042A291 new self (pickany) v 0x0041E6D3 (pickany): ??$find@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@PA [comdat_cmp IDENTICAL]
+SAME	0x0042A2EC new self (pickany) v 0x0041D1C8 (pickany): ??$find@U?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@std [comdat_cmp IDENTICAL]
+SAME	0x0042A77F new self (pickany) v 0x0041D8A8 (pickany): ??$__find@U?$_List_iterator@JU?$_Nonconst_traits@J@std@@@std@@J@std@@YI?AU?$_List_iterator@JU?$_Nonconst_trait [comdat_cmp IDENTICAL]
+SAME	0x0042B2EA new self (pickany) v 0x0041D8A8 (pickany): ??$find@U?$_List_iterator@JU?$_Nonconst_traits@J@std@@@std@@J@std@@YI?AU?$_List_iterator@JU?$_Nonconst_traits@ [comdat_cmp IDENTICAL]
+SAME	0x0042CDA6 new self (pickany) v 0x0042D131 (pickany): ?insert@?$map@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std [comdat_cmp IDENTICAL]
+SAME	0x00433CEC new self (pickany) v 0x00433D75 (pickany): ??$__copy@PBVCWideString@@PAV1@H@std@@YIPAVCWideString@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z [comdat_cmp IDENTICAL]
+SAME	0x00451C83 new self (pickany) v 0x00454404 (pickany): ??_G?$pair@KVCAnimationEntry@@@std@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00451C83 new self (pickany) v 0x005E2B30 (pickany): ??_G?$pair@KVCAnimationEntry@@@std@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0048528F new self (pickany) v 0x004855F1 (pickany): ??$__copy@PBVCCharString@@PAV1@H@std@@YIPAVCCharString@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z [comdat_cmp IDENTICAL]
+SAME	0x0057F4E3 new self (pickany) v 0x0057FD7D (pickany): ?_M_create_node@?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@IAEPAU?$_List_node@VCH [comdat_cmp IDENTICAL]
+SAME	0x005D8517 new self (pickany) v 0x005CD6B7 (pickany): ?clear@?$_List_base@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAEXXZ [comdat_cmp IDENTICAL]
+SAME	0x005D8517 new self (pickany) v 0x005CE0E6 (pickany): ?clear@?$_List_base@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAEXXZ [comdat_cmp IDENTICAL]
+SAME	0x005D8517 new self (pickany) v 0x005D1F0C (pickany): ?clear@?$_List_base@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAEXXZ [comdat_cmp IDENTICAL]
+SAME	0x0084E900 new self (pickany) v 0x0084DC10 (pickany): ?IsNull@?$CDefPointer@$$CBVCCameraModeDef@@@@QBE_NXZ [comdat_cmp IDENTICAL]
+DEBT	0x0042A291 new self (pickany) v 0x00531EC0 (pickany): ??$find@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@PA [comdat_cmp DIFFERENT, unreferenced; T3 pick-any debt, the home links first]
+DEBT	0x00433CEC new self (pickany) v 0x00433DF0 (pickany): ??$__copy@PBVCWideString@@PAV1@H@std@@YIPAVCWideString@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z [comdat_cmp DIFFERENT, unreferenced; T3 pick-any debt, the home links first]
+DEBT	0x00433D75 new self (pickany) v 0x00433DF0 (pickany): ??$__copy_ptrs@PBVCWideString@@PAV1@@std@@YIPAVCWideString@@PBV1@0PAV1@ABU__false_type@0@@Z [comdat_cmp DIFFERENT, unreferenced; T3 pick-any debt, the home links first]
+DEBT	0x00451C83 new self (pickany) v 0x005E38C0 (pickany): ??_G?$pair@KVCAnimationEntry@@@std@@QAEPAXI@Z [comdat_cmp DIFFERENT, unreferenced; T3 pick-any debt, the home links first]
+HEAD	0041e6d3 (strong) v 0x0042B0A2 (strong): ??$GetSubDef@VCAppearanceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceDef@@@@@Z
+HEAD	0041e6d3 (strong) v 0x0042B248 (strong): ??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z
+HEAD	0041e6d3 (strong) v 0x0042AF9E (pickany): ??$GetSubDef@VCObjectAugmentationsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCObjectAugmentationsDef@@@@@
+HEAD	0041e6d3 (strong) v 0x0042B1A6 (strong): ??$GetSubDef@VCWeaponDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWeaponDef@@@@@Z
+HEAD	0041e6d3 (pickany) v 0x0041C850 (strong): ??0CPixelFormat@@QAE@JJJJ@Z
+HEAD	0041e6d3 (pickany) v 0x0053FD00 (strong): ??1CAction@NUISystem@@QAE@XZ
+HEAD	0041e6d3 (pickany) v 0x00428B10 (strong): ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+HEAD	00577216 (pickany) v 0x005797FA (strong): ??1SExpSpendUndo@@QAE@XZ
+HEAD	00577216 (pickany) v 0x00428B10 (strong): ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+HEAD	00577216 (strong) v 0x0056EA9A (strong): ?GetOriginalExperience@CTCInventoryExperience@@QAEJJ@Z

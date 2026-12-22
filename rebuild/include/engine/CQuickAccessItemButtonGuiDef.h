@@ -20,10 +20,14 @@ public:
     virtual void Transfer(CPersistContext&);                 // slot 18
     virtual void Copy(const CDefClassBase*);                 // slot 19
     virtual unsigned long GetSizeofClass();                  // slot 20
+#ifdef FABLE_RETAIL_CQUICKACCESSITEMBUTTONGUIDEF_COPY_CTOR_DECL
+    // Opt-in (row 0x00476505 uninitialized_fill_n): the implicit copy constructor, out of line in retail at 0x0046EE2D. Declaration only.
+    CQuickAccessItemButtonGuiDef(const CQuickAccessItemButtonGuiDef&);
+#endif
     long          ButtonGraphic;                            // +0x3C
     C2DVector     Position;                                 // +0x40
     C2DVector     Offset;                                   // +0x48
 };
-FABLE_STATIC_ASSERT(sizeof(CQuickAccessItemButtonGuiDef) == 0x50);
+FABLE_STATIC_ASSERT_AT(27, sizeof(CQuickAccessItemButtonGuiDef) == 0x50);   // pinned: the line before the COPY_CTOR_DECL opt-in
 #endif // FABLE_RETAIL_DEF_CLASS_BASE
 #endif // FABLE_ENGINE_CQUICKACCESSITEMBUTTONGUIDEF_H

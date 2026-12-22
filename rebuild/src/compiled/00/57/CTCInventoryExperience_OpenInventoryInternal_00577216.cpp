@@ -66,6 +66,7 @@
 #include "engine/C2DVector.h"
 #include "fable_game_text_bank.h"
 #include "fable_game.h"
+namespace std { template <> unsigned long& map<CCharString, unsigned long>::operator[](const CCharString&); }   // out of line at 0x0042D131: declared, so this unit makes no copy of its own
 CWideString __fastcall GFIntToWideString(long value);                                // 0x00405F00
 using namespace NUISystem;
 // Same retail TU (CTCInventoryExperience.cpp): the landed GetOriginalExperience 0x0056EA9A body.

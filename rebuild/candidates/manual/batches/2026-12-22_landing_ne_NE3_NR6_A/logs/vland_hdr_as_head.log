@@ -1,0 +1,109 @@
+addr       parity           behav  name
+0041d1c8   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0041d1c8   WARN RELOC_NAME: ??$find@U?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@std@@PAVCActionParam@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@0@U10@0ABQAVCActionParam@NUISystem@@@Z -> 0042a2ec labelled '_unattributed::CVector_0042a2ec'
+0041d1c8   WARN RELOC_NAME: ?erase@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@2@U32@@Z -> 00429ab9 labelled 'DoublyLinkedList_Unlink'
+0041d1c8   RELOCATION_MATCH PASS   RemoveUIActionParam
+00451c83   WARN RELOC_NAME: ??1CAnimationEntry@@QAE@XZ -> 00450bba labelled '_global::CIVCountedPointer_Release_00450bba'
+00451c83   RELOCATION_MATCH PASS   ScalarDeletingDtor_00451c83
+00469c3e   RELOCATION_MATCH PASS   TransferBinary_00469c3e
+00472b63   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+00472b63   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+00472b63   WARN RELOC_NAME: ?resize@?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@QAEXIABVCDialogueLayerDef@NSpeechGainManager@@@Z -> 00472b9d labelled 'CArray<std::pair<long,long>_>::push_back'
+00472b63   WARN STANDIN_LEAF ?resize@?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@QAEXI@Z (catalog NScript::CV_TourGuideScript::WaypointData::~WaypointData; names another function)
+00472b63   RELOCATION_MATCH PASS   ~WaypointData
+
+WINS: 4
+  0041d1c8 RELOCATION_MATCH NUISystem::CManager::?RemoveUIActionParam@CManager@NUISystem@@UAEXPAVCActionParam@2@@Z
+  00451c83 RELOCATION_MATCH _global::??_G?$pair@KVCAnimationEntry@@@std@@QAEPAXI@Z
+  00469c3e RELOCATION_MATCH CPersistContext::??$TransferVector@VCEntry@CTextureReplacementDef@@@CPersistContext@@QAEXAAV?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@@Z
+  00472b63 RELOCATION_MATCH WaypointData::?resize@?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@QAEXI@Z
+addr       parity           behav  name
+0041d8a8   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0041d8a8   WARN RELOC_NAME: ??$find@U?$_List_iterator@JU?$_Nonconst_traits@J@std@@@std@@J@std@@YI?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@0@U10@0ABJ@Z -> 0042b2ea labelled '_unattributed::CVector_0042b2ea'
+0041d8a8   WARN RELOC_NAME: ?erase@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@@Z -> 00429b02 labelled 'LinkedList_Unlink_and_Free'
+0041d8a8   RELOCATION_MATCH PASS   RemoveThingActionParam
+00466b65   RELOCATION_MATCH PASS   TransferBinary_00466b65
+00469cb2   WARN SHARED_HEADER_AVAILABLE CTextureReplacementDef (engine/CTextureReplacementDef.h)
+00469cb2   WARN RELOC_NAME: ?resize@?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@QAEXIABVCEntry@CTextureReplacementDef@@@Z -> 00469e00 labelled 'CArray<std::pair<long,long>_>::push_back'
+00469cb2   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryIn
+0047550f   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+0047550f   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+0047550f   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0047550f   RELOCATION_MATCH PASS   TransferMap
+
+WINS: 4
+  0041d8a8 RELOCATION_MATCH NUISystem::CManager::?RemoveThingActionParam@CManager@NUISystem@@UAEXJ@Z
+  00466b65 RELOCATION_MATCH CPersistContext::??$TransferVector@VCBrainUpdateZone@@@CPersistContext@@QAEXAAV?$vector@VCBrainUpdateZone@@V?$allocator@VCBrainUpdateZone@@@std@@@std@@@Z
+  00469cb2 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryIn@VCEntry@CTextureReplacementDef@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@@Z
+  0047550f RELOCATION_MATCH CPersistContext::??$TransferMap@W4EGameAction@@VCCharString@@@CPersistContext@@QAEXPBDAAV?$map@VCCharString@@W4EGameAction@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@4@@std@@ABW4EGameAction@@@Z
+addr       parity           behav  name
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CObjectAugmentationsDef (engine/CObjectAugmentationsDef.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CThingObjectDef (engine/CThingObjectDef.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CAnimFilterBase (engine/CAnimFilterBase.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CAnimFilterNoGroup (engine/CAnimFilterNoGroup.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CAnimationSet (engine/CAnimationSet.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CAppearanceDef (engine/CAppearanceDef.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CWeaponDef (engine/CWeaponDef.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CAugmentationDef (engine/CAugmentationDef.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCInventoryWeapons (engine/CTCInventoryWeapons.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCInventoryQuests (engine/CTCInventoryQuests.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCInventoryClothing (engine/CTCInventoryClothing.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCInventoryStats (engine/CTCInventoryStats.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CHeroAbilityDef (engine/CHeroAbilityDef.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCInventoryAbilities (engine/CTCInventoryAbilities.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCQuickAccessMenu (engine/CTCQuickAccessMenu.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCInventoryTrade (engine/CTCInventoryTrade.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCBoastUI (engine/CTCBoastUI.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCGamePlayer (engine/CTCGamePlayer.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCQuestCompletionUI (engine/CTCQuestCompletionUI.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCInGameMenu (engine/CTCInGameMenu.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CPlayerGuiDef (engine/CPlayerGuiDef.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCWeapon (engine/CTCWeapon.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCPhotojournalCapture (engine/CTCPhotojournalCapture.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCHeroOnlineScoreboard (engine/CTCHeroOnlineScoreboard.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CFrontEndManager (engine/CFrontEndManager.h)
+0041e6d3   WARN RELOC_NAME: ?size@?$list@JV?$allocator@J@std@@@std@@QBEIXZ -> 0042b677 labelled 'CBasicString<char>::CalcStringLength'
+0041e6d3   WARN RELOC_NAME: ?size@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QBEIXZ -> 0042b636 labelled 'CBasicString<char>::CalcStringLength'
+0041e6d3   WARN RELOC_NAME: ??$find@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@PAVCComponent@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@0@U10@0ABQAVCComponent@NUISystem@@@Z -> 0042a291 labelled '_unattributed::CVector_0042a291'
+0041e6d3   WARN RELOC_NAME: ?erase@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@2@U32@@Z -> 00429b52 labelled 'LinkedList_RemoveNode'
+0041e6d3   WARN RELOC_NAME: ?DropQuest@CTCInventoryMap@@QAEXJ@Z -> 005fa900 labelled '_global::SetMember_dword0x1a4_005fa900'
+0041e6d3   WARN RELOC_NAME: ?find@?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@ABK@Z -> 0042b6dc labelled 'CRegion::SetMiniMapRegionExitTextOffsetX'
+0041e6d3   WARN RELOC_NAME: ??E?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAEAAU01@XZ -> 00429cfb labelled '_global::RbTreeIterator_PreIncrement_00429cfb'
+0041e6d3   WARN RELOC_NAME: ?FlashQuickAccessDPadIcon@CPlayerGui@@QAEXJ_N@Z -> 00437a30 labelled '_global::Forward_ToggleFlash_via0x1d8_00437a30'
+0041e6d3   WARN RELOC_NAME: ?SetDefaultValuesGameplay@CUserProfileManager@@QAEXXZ -> 00408360 labelled 'CPlayerGui::ForceClose'
+0041e6d3   WARN RELOC_NAME: ?ConstructStyleCardsScreen@CTCInventory@@QAEXJJJPAVCComponent@NUISystem@@@Z -> 0058a724 labelled 'CTCInventory::GetStyleCardsListUIComponent'
+0041e6d3   WARN RELOC_NAME: ?SetWeaponMappingToMenuEntry@CTCInventoryWeapons@@QAEXPAVCComponent@NUISystem@@J@Z -> 0042d405 labelled 'CTCInventoryClothing::SetClothingMappingToMenuEntry'
+0041e6d3   WARN RELOC_NAME: ?GFStringsAreEqual@@YI_NPBG0@Z -> 00401490 labelled 'CEngineMap::PeekWaterHasType'
+0041e6d3   WARN RELOC_NAME: ?GetNumberOfSellItems@CTCInventoryTrade@@QBEJPAVCComponent@NUISystem@@@Z -> 0042cd3e labelled 'FID_conflict:max_size'
+0041e6d3   WARN RELOC_NAME: ?GetNumberOfBuyItems@CTCInventoryTrade@@QBEJPAVCComponent@NUISystem@@@Z -> 0042cd61 labelled 'FID_conflict:max_size'
+0041e6d3   WARN RELOC_NAME: ?find@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Const_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@2@ABVCCharString@@@Z -> 0042bef2 labelled 'CRegion::SetMiniMapRegionExitTextOffsetX'
+0041e6d3   WARN RELOC_NAME: ??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@K@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@K@std@@@2@@std@@QAEAAU01@XZ -> 00429cea labelled '_global::RbTreeIterator_PreIncrement_00429cea'
+0041e6d3   RELOCATION_MATCH PASS   Action
+00466beb   WARN SHARED_HEADER_AVAILABLE CBrainUpdateZone (engine/CBrainUpdateZone.h)
+00466beb   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryIn<CBrainUpdateZone>
+00472a8d   WARN RELOC_NAME: ?resize@?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@QAEXI@Z -> 00472b63 labelled 'NScript::CV_TourGuideScript::WaypointData::~WaypointData'
+00472a8d   RELOCATION_MATCH PASS   CDialogueLayerDef>
+00476212   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00476212   WARN SHARED_HEADER_AVAILABLE CQuickAccessItemButtonGuiDef (engine/CQuickAccessItemButtonGuiDef.h)
+00476212   WARN RELOC_NAME: ??$uninitialized_fill_n@PAVCQuickAccessItemButtonGuiDef@@IV1@@std@@YIPAVCQuickAccessItemButtonGuiDef@@PAV1@IABV1@@Z -> 00476505 labelled 'std::_Fill_n<unsigned_long*,unsigned_int,unsigned_long>'
+00476212   RELOCATION_MATCH PASS   _M_fill_insert
+
+WINS: 4
+  0041e6d3 RELOCATION_MATCH NUISystem::CManager::?Action@CManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  00466beb RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryIn@VCBrainUpdateZone@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCBrainUpdateZone@@V?$allocator@VCBrainUpdateZone@@@std@@@std@@@Z
+  00472a8d RELOCATION_MATCH CPersistContext::TransferVectorOfSubComponents<NSpeechGainManager::??$TransferVectorOfSubComponents@VCDialogueLayerDef@NSpeechGainManager@@@CPersistContext@@QAEXAAV?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@@Z
+  00476212 RELOCATION_MATCH std::vector<CQuickAccessItemButtonGuiDef>::?_M_fill_insert@?$vector@VCQuickAccessItemButtonGuiDef@@@std@@QAEXPAVCQuickAccessItemButtonGuiDef@@IABV3@@Z

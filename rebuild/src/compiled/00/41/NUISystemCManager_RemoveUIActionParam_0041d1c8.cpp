@@ -22,60 +22,31 @@
 // Model: retail offsets (the STLport map Keys is 12 bytes and the lists 4, so the PDB's +0x70/+0x7C lists sit at
 // +0x5C/+0x60); engine/CManager.h carries the PDB layout and does not fit, hence the local view.
 
-#pragma optimize("y", off)
+#define FABLE_RETAIL_STLP_LIST
+#include "stlport/fable_containers.h"
+#pragma optimize("y", off)              // after the include (GOTCHAS F519-3)
 #pragma optimize("s", on)
 
 namespace NUISystem { class CActionParam; }
 
-struct _List_node_base {
-    _List_node_base* _M_next;                       // +0x00
-    _List_node_base* _M_prev;                       // +0x04
-};
-
-template <class T>
-struct _List_node : public _List_node_base {
-    T _M_data;                                      // +0x08
-};
-
-template <class T>
-struct _List_iterator {
-    _List_node_base* _M_node;
-    _List_iterator(_List_node_base* node) : _M_node(node) {}
-    _List_iterator(const _List_iterator& other) : _M_node(other._M_node) {}
-    T& operator*() const { return ((_List_node<T>*)_M_node)->_M_data; }
-    _List_iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
-    bool operator==(const _List_iterator& other) const { return _M_node == other._M_node; }
-    bool operator!=(const _List_iterator& other) const { return _M_node != other._M_node; }
-};
-
-template <class T>
-class list {
-public:
-    typedef _List_iterator<T> iterator;
-    _List_node_base* _M_node;                       // +0x00 header node (STLport alloc proxy, 4 bytes)
-    iterator begin() { return iterator(_M_node->_M_next); }
-    iterator end() { return iterator(_M_node); }
-    iterator erase(iterator position);              // 0x00429AB9 (list<CActionParam*>)
-};
-
-struct input_iterator_tag { input_iterator_tag() {} };
-
+template <> std::list<NUISystem::CActionParam*>::iterator std::list<NUISystem::CActionParam*>::erase(iterator position);   // 0x00429AB9, out of line
+namespace std {   // STLport 4.6 _algo.h, both kept out of line; the caller sees that they only read `val`
 #pragma auto_inline(off)
 template <class _InputIter, class _Tp>
-__declspec(noinline) _InputIter __fastcall __find(_InputIter __first, _InputIter __last, const _Tp& __val,
-                                                  const input_iterator_tag&)      // 0x004294AC
+__declspec(noinline) _InputIter __fastcall __find(_InputIter __first, _InputIter __last, const _Tp& __val, const input_iterator_tag&)   // 0x004294AC
 {
     while (__first != __last && !(*__first == __val))
         ++__first;
     return __first;
 }
-
-template <class _InputIter, class _Tp>
-__declspec(noinline) _InputIter __fastcall find(_InputIter __first, _InputIter __last, const _Tp& __val)   // 0x0042A2EC
+template <class _InputIter, class _Tp> _InputIter __fastcall find(_InputIter __first, _InputIter __last, const _Tp& __val);   // 0x0042A2EC
+template <> __declspec(noinline) inline list<NUISystem::CActionParam*>::iterator __fastcall find(   // the instance in this place, so that it keeps this TU's frame pointer
+    list<NUISystem::CActionParam*>::iterator __first, list<NUISystem::CActionParam*>::iterator __last, NUISystem::CActionParam* const& __val)
 {
-    return __find(__first, __last, __val, input_iterator_tag());
+    return __find(__first, __last, __val, bidirectional_iterator_tag());
 }
 #pragma auto_inline(on)
+}
 
 namespace NUISystem
 {
@@ -84,14 +55,15 @@ namespace NUISystem
     public:
         virtual void RemoveUIActionParam(CActionParam* param);
         unsigned char _members[0x5c - 4];           // +0x04..+0x5B (banks, input, inventories, player)
-        list<long> ThingActionParams;               // +0x5C
-        list<CActionParam*> UIActionParams;         // +0x60
+        std::list<long> ThingActionParams;               // +0x5C
+        std::list<CActionParam*> UIActionParams;         // +0x60
     };
 
     void CManager::RemoveUIActionParam(CActionParam* param)
     {
-        list<CActionParam*>::iterator it = find(UIActionParams.begin(), UIActionParams.end(), param);
+        std::list<CActionParam*>::iterator it = std::find(UIActionParams.begin(), UIActionParams.end(), param);
         if (it != UIActionParams.end())
             UIActionParams.erase(it);
     }
 }
+#pragma optimize("y", on)               // the other instances of this TU have no frame pointer in retail

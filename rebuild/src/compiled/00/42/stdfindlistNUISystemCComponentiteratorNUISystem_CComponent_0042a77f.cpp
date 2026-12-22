@@ -1,13 +1,8 @@
-// std::__find<list<NUISystem::CComponent*>::iterator, NUISystem::CComponent*>(first, last, const T& val, const input_iterator_tag&) -- linear search of a pointer list
-// Leaf: __find
-// Retail: Fable.exe @ 0x0042A77F, 34 bytes, __fastcall (hidden return slot in ecx, val by reference in edx, first/last/tag on
-// the stack, `ret 0Ch`). STLport __find for input iterators: `while (first != last && !(*first == val)) ++first;` over list
-// nodes (_M_next +0, data +8). Only caller 0x0042B2EA, the STLport find(first, last, val) that copies both iterators and passes
-// the category tag by reference. The three byte-identical copies 0x00429418 / 0x004294AC / 0x0042A77F are separate
-// instantiations (separate TUs or pointer element types); the catalog's NUISystem::CComponent* element is kept.
-// Opt: size TU (`last` compared in memory, `cmp esi,[esp+0Ch]`).
+// std::__find<list<long>::iterator, long>(first, last, val, input_iterator_tag) -- STLport 4.6 _algo.c, input form
+// Leaf: ??$__find@U?$_List_iterator@JU?$_Nonconst_traits@J@std@@@std@@J@std@@YI?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@0@U10@0ABJABUinput_iterator_tag@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0042A77F; size-optimised TU.
+// Name: called only by std::find 0x0042B2EA, whose only caller is CManager::RemoveThingActionParam 0x0041D8A8 (list<long> ThingActionParams).
 #pragma optimize("s", on)
-namespace NUISystem { class CComponent; }
 namespace std {
 struct input_iterator_tag {};
 template <class T> struct _Nonconst_traits {};
@@ -39,7 +34,7 @@ InputIter __fastcall __find(InputIter first, InputIter last, const T& val, const
         ++first;
     return first;
 }
-typedef _List_iterator<NUISystem::CComponent*, _Nonconst_traits<NUISystem::CComponent*> > _ComponentListIter;
-template _ComponentListIter __fastcall __find(_ComponentListIter, _ComponentListIter, NUISystem::CComponent* const&,
+typedef _List_iterator<long, _Nonconst_traits<long> > _ListIter;
+template _ListIter __fastcall __find(_ListIter, _ListIter, long const&,
                                               const input_iterator_tag&);
 }

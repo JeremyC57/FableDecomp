@@ -8,6 +8,23 @@
 class CHeroLogBook {
 public:
     class CQuestDesc;
+#ifdef FABLE_RETAIL_CHEROLOGBOOK_QUEST_DESCS
+    // Opt-in (rows 0x0047BCA0 / 0x0047BE50 / 0x0047C600): the two element classes of GivenQuests, Ego_r.pdb members, 12-byte STLport vector.
+    class CQuestObjectiveDesc {                           // 0x0c bytes
+    public:
+        unsigned long SubObjectiveID;                     // +0x00
+        CCharString   TextDescription;                    // +0x04
+        bool          QuestObjectiveCompleted;            // +0x08
+    };
+    enum EQuestStatus { QUEST_STATUS_NONE };              // the enumerators are not recovered
+    class CQuestDesc {                                    // 0x18 bytes
+    public:
+        unsigned long ScriptID;                           // +0x00
+        CCharString   TextDescription;                    // +0x04
+        EQuestStatus  QuestStatus;                        // +0x08
+        std::vector<CQuestObjectiveDesc> QuestSubObjectives;   // +0x0c
+    };
+#endif
     class CHeroLogBookEntry {
     public:
         enum ECategory {CATEGORY_QUEST,CATEGORY_STORY,CATEGORY_TUTORIAL,CATEGORY_BASICS,CATEGORY_OBJECTS,CATEGORY_TOWNS,CATEGORY_HERO,CATEGORY_COMBAT};

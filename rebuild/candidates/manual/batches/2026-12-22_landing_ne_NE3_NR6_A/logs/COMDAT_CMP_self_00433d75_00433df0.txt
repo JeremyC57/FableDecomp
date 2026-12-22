@@ -1,0 +1,7 @@
+selection	2	2	same
+size	21	47	DIFF
+value	0	0	same
+bytes	478a5ff9fe21770f804e301c1d529df3f542e022	0df357558a3047cb84c1c8c2ece32abe6b90d9a6	DIFF
+relocs	1	1	DIFF
+  reloc	+d	type 20	??$__copy@PBVCWideString@@PAV1@H@std@@YIPAVCWideString@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+DIFFERENT

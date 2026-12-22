@@ -1,0 +1,43 @@
+orphan check: 38 symbols to census (--symbols)
+orphan check: operator ??A?$map@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAEAAKABVCCharString@@@Z: 35469 class-token rows, 17332 define or spell it (preprocessed text)
+orphan check: 41786 landed candidate objects
+orphan check: preprocessor cache 43560 hits, 32921 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 41779 hits, 7 compiled ($S/orphan_cache)
+  ??$GFSerialiseVectorBinaryIn@VCBrainUpdateZone@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCBrainUpdateZone@@V?$allocator@VCBrainUpdateZone@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GFSerialiseVectorBinaryIn@VCEntry@CTextureReplacementDef@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$TransferMap@W4EGameAction@@VCCharString@@@CPersistContext@@QAEXPBDAAV?$map@VCCharString@@W4EGameAction@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@4@@std@@ABW4EGameAction@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$TransferVector@VCBrainUpdateZone@@@CPersistContext@@QAEXAAV?$vector@VCBrainUpdateZone@@V?$allocator@VCBrainUpdateZone@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$TransferVector@VCEntry@CTextureReplacementDef@@@CPersistContext@@QAEXAAV?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$TransferVectorOfSubComponents@VCDialogueLayerDef@NSpeechGainManager@@@CPersistContext@@QAEXAAV?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$_Destroy@PAVCQuestObjectiveDesc@CHeroLogBook@@@std@@YIXPAVCQuestObjectiveDesc@CHeroLogBook@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__copy@PAVCQuestDesc@CHeroLogBook@@PAV12@H@std@@YIPAVCQuestDesc@CHeroLogBook@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__copy@PBVCCharString@@PAV1@H@std@@YIPAVCCharString@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__copy@PBVCWideString@@PAV1@H@std@@YIPAVCWideString@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__copy_ptrs@PBVCCharString@@PAV1@@std@@YIPAVCCharString@@PBV1@0PAV1@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__copy_ptrs@PBVCWideString@@PAV1@@std@@YIPAVCWideString@@PBV1@0PAV1@ABU__false_type@0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__find@U?$_List_iterator@JU?$_Nonconst_traits@J@std@@@std@@J@std@@YI?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@0@U10@0ABJABUinput_iterator_tag@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__find@U?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@std@@PAVCActionParam@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@0@U10@0ABQAVCActionParam@NUISystem@@ABUinput_iterator_tag@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$distance@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@2@@0@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$find@U?$_List_iterator@JU?$_Nonconst_traits@J@std@@@std@@J@std@@YI?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@0@U10@0ABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$find@U?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@std@@PAVCActionParam@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@0@U10@0ABQAVCActionParam@NUISystem@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$find@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@PAVCComponent@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@0@U10@0ABQAVCComponent@NUISystem@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$uninitialized_fill_n@PAVCQuickAccessItemButtonGuiDef@@IV1@@std@@YIPAVCQuickAccessItemButtonGuiDef@@PAV1@IABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4?$vector@VCQuestObjectiveDesc@CHeroLogBook@@V?$allocator@VCQuestObjectiveDesc@CHeroLogBook@@@std@@@std@@QAEAAV01@ABV01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??A?$map@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAEAAKABVCCharString@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_G?$pair@KVCAnimationEntry@@@std@@QAEPAXI@Z: 4 landed objects define or reference it, 4 not cleared
+  ?IsNull@?$CDefPointer@$$CBVCCameraModeDef@@@@QBE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?SetAmountActionsDown@CScrollBar@NUISystem@@UAEXK@Z: 3 landed objects define or reference it, 3 not cleared
+  ?SetAmountActionsUp@CScrollBar@NUISystem@@UAEXK@Z: 3 landed objects define or reference it, 3 not cleared
+  ?SetMaxAmountActionsDown@CScrollBar@NUISystem@@UAEXK@Z: 3 landed objects define or reference it, 3 not cleared
+  ?SetMaxAmountActionsUp@CScrollBar@NUISystem@@UAEXK@Z: 3 landed objects define or reference it, 3 not cleared
+  ?SetScrollBar@CScrollBarOutside@NUISystem@@UAEXPAVCComponent@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_create_node@?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@IAEPAU?$_List_node@VCHeroMarriageInfo@@@2@ABVCHeroMarriageInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear@?$_List_base@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAEXXZ: 4 landed objects define or reference it, 4 not cleared
+  ?erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@@std@@QAEIABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?insert@?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAE?AU?$_List_iterator@VCHeroMarriageInfo@@U?$_Nonconst_traits@VCHeroMarriageInfo@@@std@@@2@U32@ABVCHeroMarriageInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?insert@?$map@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@K@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@K@std@@@2@@2@U32@ABU?$pair@$$CBVCCharString@@K@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAEXABVCHeroMarriageInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VCBrainUpdateZone@@V?$allocator@VCBrainUpdateZone@@@std@@@std@@QAEXIABVCBrainUpdateZone@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@QAEXIABVCDialogueLayerDef@NSpeechGainManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@QAEXIABVCEntry@CTextureReplacementDef@@@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,22 +1,13 @@
-#pragma optimize("s",on)
-// Leaf: Alloc
-// Reconstruction of Alloc @ 0x00471c79
+// std::list<CHeroMarriageInfo>::_M_create_node(const CHeroMarriageInfo& x) -- STLport 4.6 _list.h
+// Leaf: ?_M_create_node@?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@IAEPAU?$_List_node@VCHeroMarriageInfo@@@2@ABVCHeroMarriageInfo@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0057F4E3; size-optimised TU.
+// Identity: a node is 0x20 bytes, 8 + sizeof(CHeroMarriageInfo) (24, Ego_r.pdb); the value at +8 is copied with CHeroMarriageInfo's copy
+//   constructor 0x0057A3A2. Called by list<CHeroMarriageInfo>::insert 0x0057FD7D.
+#define FABLE_RETAIL_CHEROMARRIAGEINFO_COPY_CTOR
+#define FABLE_RETAIL_STLP_LIST
 #include <new>
-extern "C" void* __cdecl malloc(unsigned int size);   // MSVCR71 import thunk 0x00BFEA0E
+#include "engine/CHeroMarriageInfo.h"
+#include "stlport/fable_containers.h"
+#pragma optimize("s", on)
 
-class CScriptDataBase;
-
-// Subobject at +8 whose constructor takes the long arg (native thiscall, value-returning).
-namespace N_0057a3a2 { struct SubObj {
-    SubObj(long a);   // extern ctor
-    int pad[6];
-}; } using N_0057a3a2::SubObj;
-
-CScriptDataBase* __stdcall Alloc(long a) {
-    void* base = malloc(0x20);
-    SubObj* p = (SubObj*)((char*)base + 8);
-    if (p) {
-        new (p) SubObj(a);   // placement construct -> native thiscall, arg on stack
-    }
-    return (CScriptDataBase*)base;
-}
+template std::_List_node<CHeroMarriageInfo>* std::list<CHeroMarriageInfo, std::allocator<CHeroMarriageInfo> >::_M_create_node(const CHeroMarriageInfo&);

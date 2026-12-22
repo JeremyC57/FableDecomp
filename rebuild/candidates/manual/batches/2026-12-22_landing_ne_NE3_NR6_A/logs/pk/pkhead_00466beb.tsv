@@ -1,0 +1,8 @@
+# leaf ??$GFSerialiseVectorBinaryIn@VCBrainUpdateZone@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCBrainUpdateZone@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	96	-	n	n	?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CBrainUpdateZone@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	97	-	n	n	?ReadCount@@YAXAAUCMemoryDataInputStreamReader@@PAJ@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CPersistTraits@VCBrainUpdateZone@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?resize@?$vector@VCBrainUpdateZone@@@std@@QAEXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCBrainUpdateZone@@@std@@QAEPAVCBrainUpdateZone@@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??A?$vector@VCBrainUpdateZone@@@std@@QAEAAVCBrainUpdateZone@@I@Z

@@ -1,5 +1,5 @@
 // std::vector<CQuickAccessItemButtonGuiDef>::_M_fill_insert(CQuickAccessItemButtonGuiDef* position, unsigned int n, const CQuickAccessItemButtonGuiDef& x) -- STLport insert of n copies of a quick-access button def: slide the tail inside the spare capacity, or grow through _M_insert_overflow
-// Leaf: ?_M_fill_insert@?$vector@VCQuickAccessItemButtonGuiDef@@
+// Leaf: ?_M_fill_insert@?$vector@VCQuickAccessItemButtonGuiDef@@@std@@QAEXPAVCQuickAccessItemButtonGuiDef@@IABV3@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00476212, 411 bytes, thiscall `ret 0Ch`; size TU with a frame pointer.
 // Identity: the only caller is vector<CQuickAccessItemButtonGuiDef>::insert(position, n, x) 0x00476163; stride 0x50
 //   with the element copy constructor 0x0046EE2D and the __copy_backward_ptrs instance 0x00476497 (both landed). The
@@ -53,8 +53,8 @@ namespace std {
 
 struct __false_type { };
 
-CQuickAccessItemButtonGuiDef* __fastcall uninitialized_fill_n(CQuickAccessItemButtonGuiDef* first, unsigned int n,
-                                                              const CQuickAccessItemButtonGuiDef& x);       // 0x00476505
+template <class _ForwardIter, class _Size, class _Tp>
+_ForwardIter __fastcall uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x);           // 0x00476505
 
 template <class _Tp> _Tp* __fastcall __copy_backward_ptrs(_Tp* __first, _Tp* __last, _Tp* __result,
                                                          const __false_type&);                             // 0x00476497

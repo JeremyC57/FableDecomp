@@ -1,0 +1,8 @@
+# leaf ??4CQuestObjectiveDescVector@@QAEAAU0@ABU0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@CQuestObjectiveDescVector@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?capacity@CQuestObjectiveDescVector@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@CQuestObjectiveDescVector@@QAEPAUCQuestObjectiveDesc@@I@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	?_M_allocate_and_copy@CQuestObjectiveDescVector@@QAEPAUCQuestObjectiveDesc@@IPBU2@0@Z
+NOADDR	NOADDR	-	-	static	20	-	n	n	?CopyPtrs@@YAPAUCQuestObjectiveDesc@@PBU1@0PAU1@@Z

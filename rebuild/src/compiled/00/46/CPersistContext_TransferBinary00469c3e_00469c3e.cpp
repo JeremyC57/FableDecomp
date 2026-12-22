@@ -1,42 +1,32 @@
-#pragma optimize("s",on)
-// CPersistContext::TransferBinary(T*) -- CheckCRC(\"\"), then GFSerialiseVectorBinaryOut_CAtmosBankEnt @ 0x00469C6C on the save stream in mode 2, else GFSerialiseVectorBinaryIn_CRGBColour @ 0x00469CB2 on the load stream
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00469C3E, oracle length 46 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; push offset "" ; mov esi,ecx ; call CPersistContext::CheckCRC ; mov eax,[esi+18h] ; mov edx,[value] ; dec eax ; dec eax ; je L ; mov ecx,[esi+28h] ; call GFSerialiseVectorBinaryOut_CAtmosBankEnt ; jmp R ; L: mov ecx,[esi+24h] ; call GFSerialiseVectorBinaryIn_CRGBColour ; R: pop esi ; ret 4
-// Persist transfer of one value: after the CRC check with the (empty) key the mode at +0x18
-// selects the direction -- 2 (load) hands the load stream (+0x24) and the value to the
-// `__fastcall` reader @ 0x00469CB2, anything else hands the save stream (+0x28) and the value to
-// the `__fastcall` writer @ 0x00469C6C. The `dec/dec` sequence is the size-optimised lowering of
-// the two-way switch on the mode (the lander's "s" pragma). Labels are propagated; the streams are modelled as opaque
-// pointers. One of 24 bodies of this shape.
-class CDataOutputStream;
-class CMemoryDataInputStream;
-struct SValue;
+// CPersistContext::TransferVector<CTextureReplacementDef::CEntry>(vector<CTextureReplacementDef::CEntry>&) -- CheckCRC(""), then read the vector from the load stream in binary-load mode, else write it to the save stream
+// Leaf: ??$TransferVector@VCEntry@CTextureReplacementDef@@@CPersistContext@@QAEXAAV?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00469C3E. 46 bytes, `ret 4`
+// Identity: descriptive (rebuild/oracles/descriptive_names.tsv): called by CTextureReplacementDef::Transfer 0x00469C2E on its vector<CTextureReplacementDef::CEntry>. Ego_r.pdb and FableWin.pdb
+//   name only the two-argument TransferVector<CTextureReplacementDef::CEntry>(const char*, vector&); retail's takes the vector alone, as the landed 0x00466A47 and 0x004720C3.
+// Callees: CheckCRC 0x00404500, GFSerialiseVectorBinaryOut 0x00469C6C, GFSerialiseVectorBinaryIn 0x00469CB2.
+#include "fable_compiler.h"
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOR_NAMED_BODY
+#include "engine/CPersistContext.h"
+#include "engine/CTextureReplacementDef.h"
+#pragma optimize("s", on)
 
-void __fastcall GFSerialiseVectorBinaryOut_CAtmosBankEnt_00469c6c(CDataOutputStream* stream, SValue* value);        // 0x00469C6C
-void __fastcall GFSerialiseVectorBinaryIn_CRGBColour_00469cb2(CMemoryDataInputStream* stream, SValue* value);   // 0x00469CB2
-
-class CPersistContext { public:
-    unsigned char _pad0[0x18];
-    long m_mode;                           // +0x18 (EMode: 2 = save)
-    unsigned char _pad1[8];
-    CMemoryDataInputStream* m_pLoadStream; // +0x24
-    CDataOutputStream* m_pSaveStream;      // +0x28
-    protected: void CheckCRC(const char* name); public:       // 0x00404500
-    void TransferBinary_00469c3e(SValue* value);
-};
-
-void CPersistContext::TransferBinary_00469c3e(SValue* value)
+template <class T> void CPersistContext::TransferVector(std::vector<T, std::allocator<T> >& vec)
 {
     CheckCRC("");
-    switch (m_mode) {
-    case 2:                                // load: the stream at +0x24
-        GFSerialiseVectorBinaryIn_CRGBColour_00469cb2(m_pLoadStream, value);
+    switch (Mode) {
+    case MODE_LOAD_BINARY:
+        GFSerialiseVectorBinaryIn(*PLoadStream, vec);
         break;
-    default:                               // save: the stream at +0x28
-        GFSerialiseVectorBinaryOut_CAtmosBankEnt_00469c6c(m_pSaveStream, value);
+    default:
+        GFSerialiseVectorBinaryOut(*PSaveStream, vec);
         break;
     }
 }
+
+template void CPersistContext::TransferVector<CTextureReplacementDef::CEntry>(std::vector<CTextureReplacementDef::CEntry, std::allocator<CTextureReplacementDef::CEntry> >& vec);

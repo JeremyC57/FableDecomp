@@ -1,11 +1,11 @@
-// CPersistContext::TransferMap<CCharString, long>(const char* name, map<CCharString, long>& map, const long& defaultValue) -- transfer a string-keyed long map in the context's mode: text load ("name[key] value;" entries parsed from a copy of the parser, inserted, the consumed text cleaned), text save (one "name[key] value;\r\n" line per entry), binary load/save through the stream helpers, or clear
-// Leaf: TransferMap
+// CPersistContext::TransferMap<EGameAction, CCharString>(const char* name, map<CCharString, EGameAction>& map, const EGameAction& defaultValue) -- transfer a string-keyed long map in the context's mode: text load ("name[key] value;" entries parsed from a copy of the parser, inserted, the consumed text cleaned), text save (one "name[key] value;\r\n" line per entry), binary load/save through the stream helpers, or clear
+// Leaf: ??$TransferMap@W4EGameAction@@VCCharString@@@CPersistContext@@QAEXPBDAAV?$map@VCCharString@@W4EGameAction@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@4@@std@@ABW4EGameAction@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0047550F, 850 bytes, `ret 0Ch` (/Os, ebp frame).
 // Callees: CPersistContext::CheckCRC 0x00404500, CCharString() 0x0099E4B0 / (const char*, long) 0x0099EBF0 / copy 0x0099EC30 /
 //   dtor 0x0099EAE0 / operator+=(const char*) 0x0099F100, CStringParser copy 0x0046381B / dtor 0x004047A0 / SkipPastWholeString
 //   0x009B9C00 / ReadAsSymbol 0x009BA790, the CBasicString compare 0x00411570 (__fastcall), CPersistTraits<CCharString>
 //   TransferIn 0x0040E510 / TransferOut 0x0040E630, the long transfer helpers 0x009E2590 / 0x009E2560 (__fastcall),
-//   map<CCharString,long> find 0x00475861 / erase(key) 0x00475BF6 / insert 0x004758E3 / clear 0x00453630, the tree
+//   the map's tree members _M_find 0x00475861 / erase(key) 0x00475BF6 / insert_unique 0x004758E3 / clear 0x00453630, the tree
 //   increment 0x004292C0, the binary map writer 0x00475A51 (mode 2, save stream) and reader 0x00475AA6 (mode 3, load stream) (__fastcall stream, map), CPersistContext::PersistError 0x009BAA90 and
 //   the two context helpers SetAsFoundItem 0x009BAB40 (after an entry) / CleanOutLine 0x009BB0D0 (clean the consumed text, start..end).
 // Names (2026-10-31, hand621 NAME_FIXES): PersistError / SetAsFoundItem / CleanOutLine / SkipPastWholeString and the
@@ -24,6 +24,12 @@
 // Callee (DEF77, as DEF56 did in the sibling 0x00463334): 0x004292C0 is std::_Rb_global<bool>::_M_increment (STLport _tree.c; the table and its self bind
 //   ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z, witness 0x00595222); called through stlport/fable_map.h
 //   (FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29) instead of the made-up, untabled ?_M_increment@@YAPAUSMapNode@@PAU1@@Z. Bytes unchanged.
+// Names (NE3, 2026-12-22): Ego_r.pdb / FableWin.pdb hold TransferMap<EGameAction, CCharString>(name, map, const EGameAction&), the landed self of the writer
+//   0x00475A51 carries the same map; the local map struct and its made-up members are replaced by std::map<CCharString, EGameAction> of
+//   stlport/fable_map.h, the two binary helpers by GFSerialiseMapBinaryIn / Out. Bytes unchanged.
+#define FABLE_RETAIL_CUTSCENE_SOUND_KEY_LOOKUP_PASS32   // _M_find(const K&) const declared only
+#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY      // erase(const K&) declared only
+#define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE          // clear() declared only
 #define FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29   // std::_Rb_global<bool>::_M_increment declared only (0x004292C0's COMDAT)
 #include "fable_compiler.h"
 #pragma optimize("y", off)
@@ -97,36 +103,13 @@ template <class T> struct CPersistTraits {
 // Naming (DEF76): 0x009E2560 ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z (Ego_r.pdb + FableWin.pdb; static __fastcall: context ecx, out edx,
 //   the value pushed by reference). Was the free stand-in `TransferOutLong_009e2560`; bytes unchanged.
 
-struct SMapNode {                                      // STLport _Rb_tree_node<pair<const CCharString, long> >
-    long        _M_color;                              // +0x00
-    SMapNode*   _M_parent;                             // +0x04
-    SMapNode*   _M_left;                               // +0x08 (in the header: leftmost)
-    SMapNode*   _M_right;                              // +0x0c
-    CCharString first;                                 // +0x10
-    long        second;                                // +0x14
-};
 #include "stlport/fable_map.h"
-struct CStringLongPair {
-    CCharString first;
-    long        second;
-    CStringLongPair(const CCharString& key, const long& value) : first(key), second(value) { }
-};
-struct CStringLongInsertResult {                       // pair<iterator, bool> (non-POD: returned through a hidden pointer)
-    SMapNode* _M_node;
-    bool      second;
-    CStringLongInsertResult() { }
-};
-struct CStringLongMap {                                // STLport map<CCharString, long>
-    SMapNode* _M_header;                               // +0x00
-    SMapNode* find_00475861(const CCharString& key);            // 0x00475861
-    unsigned long erase_00475bf6(const CCharString& key);       // 0x00475BF6
-    CStringLongInsertResult insert_004758e3(const CStringLongPair& value);   // 0x004758E3
-    void clear_00453630();                                      // 0x00453630
-};
+enum EGameAction { EGameAction_Force32 = 0x7fffffff };
+typedef std::map<CCharString, EGameAction, std::less<CCharString>, std::allocator<std::pair<const CCharString, EGameAction> > > CGameActionMap;
 class CMemoryDataInputStream;
 class CDataOutputStream;
-void __fastcall TransferMapOut_00475a51(CDataOutputStream* stream, CStringLongMap& map);      // 0x00475A51
-void __fastcall TransferMapIn_00475aa6(CMemoryDataInputStream* stream, CStringLongMap& map);   // 0x00475AA6
+template <class V, class K, class C> void __fastcall GFSerialiseMapBinaryIn(CMemoryDataInputStream& is, std::map<K, V, C, std::allocator<std::pair<const K, V> > >& m);          // 0x00475AA6
+template <class V, class K, class C> void __fastcall GFSerialiseMapBinaryOut(CDataOutputStream& os, const std::map<K, V, C, std::allocator<std::pair<const K, V> > >& m);      // 0x00475A51
 
 class CDefinitionManager;
 class CSymbolMap;
@@ -149,16 +132,16 @@ class CPersistContext { public:
     void PersistError(const CStringParser& parser, const CCharString& message) const;   // 0x009BAA90
     void SetAsFoundItem();                                // 0x009BAB40
     protected: void CleanOutLine(long start, long end); public:   // 0x009BB0D0
-    void TransferMap(const char* name, CStringLongMap& map, const long& defaultValue);
+    template <class V, class K> void TransferMap(const char* name, std::map<K, V, std::less<K>, std::allocator<std::pair<const K, V> > >& map, const V& defaultValue);
 };
 
-void CPersistContext::TransferMap(const char* name, CStringLongMap& map, const long& defaultValue)
+template <> void CPersistContext::TransferMap<EGameAction, CCharString>(const char* name, CGameActionMap& map, const EGameAction& defaultValue)
 {
     CheckCRC(name);
     CPersistTraits<CCharString> keyTraits;
     switch (Mode) {
     case 1:
-        for (SMapNode* it = map._M_header->_M_left; it != map._M_header; it = (SMapNode*)std::_Rb_global<bool>::_M_increment((std::_Rb_tree_node_base*)it)) {
+        for (CGameActionMap::iterator it = map.begin(); it._M_node != map.end()._M_node; ++it) {
             *PStringToSaveTo += name;
             *PStringToSaveTo += "[";
             keyTraits.TransferOut(*this, *PStringToSaveTo, it->first);
@@ -169,13 +152,13 @@ void CPersistContext::TransferMap(const char* name, CStringLongMap& map, const l
         }
         return;
     case 2:
-        TransferMapIn_00475aa6(PLoadStream, map);
+        GFSerialiseMapBinaryIn(*PLoadStream, map);
         return;
     case 3:
-        TransferMapOut_00475a51(PSaveStream, map);
+        GFSerialiseMapBinaryOut(*PSaveStream, map);
         return;
     case 4:
-        map.clear_00453630();
+        map.clear();
         return;
     default: {
         CStringParser parser(*PParser);
@@ -187,12 +170,12 @@ void CPersistContext::TransferMap(const char* name, CStringLongMap& map, const l
                 CCharString key;
                 traits.TransferIn(*this, parser, key);
                 if (parser.ReadAsSymbol() == "]") {
-                    map.find_00475861(key);
+                    map.find(key);
                     long value;
                     CPersistTraitsSLONG::TransferIn(*this, parser, value);
                     SetAsFoundItem();
-                    map.erase_00475bf6(key);
-                    map.insert_004758e3(CStringLongPair(key, value));
+                    map.erase(key);
+                    map.insert(std::pair<const CCharString, EGameAction>(key, (EGameAction&)value));
                     if (parser.ReadAsSymbol() == ";")
                         CleanOutLine(start, parser.CursorPos.StringPos);
                     else

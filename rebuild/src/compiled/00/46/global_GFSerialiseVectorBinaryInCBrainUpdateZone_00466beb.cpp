@@ -1,91 +1,34 @@
-// GFSerialiseVectorBinaryIn<CBrainUpdateZone>(CMemoryDataInputStream& stream, vector<CBrainUpdateZone>& out) -- read the element count, resize the vector to it (new elements zeroed zones), then read every zone in place through CPersistTraits<CBrainUpdateZone>
-// Leaf: ??$GFSerialiseVectorBinaryIn@VCBrainUpdateZone@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCBrainUpdateZone@@@std@@@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00466BEB, 163 bytes, __fastcall (stream in ecx, out in edx), plain `ret`; y-off + size TU
-//         (EBP frame, `leave`), like the landed GFSerialiseVectorBinaryIn<NInventory::CItem> 0x005C2AD8.
-// Callees: CDataInputStream::ReadWithSrcChunkOverflow @ 0x00993CA0 (the count read's slow path),
-//          vector<CBrainUpdateZone>::resize(size_type, const CBrainUpdateZone&) @ 0x00466D9C (landed as CRetailVectorelem12_resize),
-//          CPersistTraits<CBrainUpdateZone>::TransferBinaryIn @ 0x00466C8E (Ego_r name set
-//          ?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@@@...).
-// Identity: Ego_r.pdb name set ??$GFSerialiseVectorBinaryIn@VCBrainUpdateZone@@@@YI...; PDB CBrainUpdateZone (12 bytes) =
-//   { long Distance; long UpdateFrequency; long InterruptionFrequency; } and CPersistTraits<CBrainUpdateZone> = { DefaultVal };
-//   the traits and the resize default are both three zero stores. The only caller is the binary transfer 0x00466B65 (call
-//   site 0x00466B8A), whose save arm calls GFSerialiseVectorBinaryOut<CBrainUpdateZone> 0x00466B93. The catalog label is correct.
-// Layout: engine/CMemoryDataInputStream.h (position +4, chunkBase +0xC = current chunk read pointer, chunkLength +0x14).
-// Shape: the landed 0x005C2AD8 template: traits first (its inline zeroing interleaved with the count read), the inline
-//   4-byte Read (`position += size`), STLport's inline one-argument resize (`resize(n, T())`, the zeroed temporary in
-//   [ebp-14h]), then traits.TransferBinaryIn(stream, &out[i]) with the index strength-reduced to a byte offset and a
-//   down-counter. The size TU keeps the one-argument resize out of line unless __forceinline.
-#include "fable_compiler.h"
-#pragma optimize("y", off)
-#pragma optimize("s", on)
+// GFSerialiseVectorBinaryIn<CBrainUpdateZone>(CMemoryDataInputStream& stream, vector<CBrainUpdateZone>& vec) -- read the element count, resize the vector, then read every entry through its traits
+// Leaf: ??$GFSerialiseVectorBinaryIn@VCBrainUpdateZone@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCBrainUpdateZone@@V?$allocator@VCBrainUpdateZone@@@std@@@std@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00466BEB, 155 bytes, `ret` (__fastcall).
+// Identity: Ego_r.pdb / FableWin.pdb name this instance; called by CPersistContext::TransferVector<CBrainUpdateZone> 0x00466B65.
+// Callees: CDataInputStream::ReadWithSrcChunkOverflow 0x00993CA0, vector<T>::resize 0x00466D9C (two arguments, out of line), CPersistTraits<T>::TransferBinaryIn 0x00466C8E.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRING
+#define FABLE_RETAIL_CDEFSTRING_TRANSFER
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_GFSERIALISEVECTORBINARYIN
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+#define FABLE_RETAIL_PALETTE_BUILD_PASS30             // resize(n) expanded here
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
 #include "engine/CMemoryDataInputStream.h"
-extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
-#pragma intrinsic(memcpy)
-
-class CDataInputStream { friend struct CMemoryDataInputStreamReader;
-    void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0 (private: Ego_r ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z)
-};
-struct CMemoryDataInputStreamReader : CMemoryDataInputStream {
-    FABLE_FORCEINLINE void Read(void* buffer, long size)
-    {
-        __int64 newPosition = (__int64)(unsigned long)(position + size);
-        if (newPosition < 0 || newPosition > 0x7fffffff)
-            return;
-        if (chunkLength >= size) {
-            memcpy(buffer, (const void*)chunkBase, size);
-            chunkBase += size;
-            chunkLength -= size;
-            position += size;
-        }
-        else
-            ((CDataInputStream*)this)->ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
-    }
-};
-
-namespace std {
-template <class _Tp> class vector {
-public:
-    typedef unsigned int size_type;
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _Tp* _M_end_of_storage;
-    void resize(size_type __new_size, const _Tp& __x);                  // 0x00466D9C for CBrainUpdateZone
-    FABLE_FORCEINLINE void resize(size_type __new_size) { resize(__new_size, _Tp()); }
-    _Tp* begin() { return _M_start; }
-    _Tp& operator[](size_type __n) { return *(begin() + __n); }
-};
-}
-
-class CBrainUpdateZone {                                   // 12 bytes
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistTraits.h"
+class CBrainUpdateZone {                                   // 12 bytes (Ego_r.pdb); the constructor is the one resize(n) and the traits run here
 public:
     long Distance;                                          // +0x00
     long UpdateFrequency;                                   // +0x04
     long InterruptionFrequency;                             // +0x08
     CBrainUpdateZone() : Distance(0), UpdateFrequency(0), InterruptionFrequency(0) {}
 };
+#pragma optimize("y", off)                       // after the includes (GOTCHAS F519-3)
+#pragma optimize("s", on)
 
-template <class T> struct CPersistTraits;
-template <> struct CPersistTraits<CBrainUpdateZone> {
-    CBrainUpdateZone DefaultVal;
-    void TransferBinaryIn(CMemoryDataInputStream& stream, CBrainUpdateZone& value);  // 0x00466C8E (Ego_r / FableWin ?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@@@QAEXAAVCMemoryDataInputStream@@AAVCBrainUpdateZone@@@Z)
-};
-
-FABLE_FORCEINLINE void ReadCount(CMemoryDataInputStreamReader& stream, long* out)
-{
-    long value;
-    stream.Read(&value, sizeof(value));
-    *out = value;
-}
-
-template <class T>
-void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStreamReader& stream, std::vector<T>& out)
-{
-    CPersistTraits<T> traits;
-    long count;
-    ReadCount(stream, &count);
-    out.resize(count);
-    for (long i = 0; i < count; ++i)
-        traits.TransferBinaryIn(stream, out[i]);
-}
-
-template void __fastcall GFSerialiseVectorBinaryIn<CBrainUpdateZone>(CMemoryDataInputStreamReader& stream, std::vector<CBrainUpdateZone>& out);
+template void FABLE_FASTCALL GFSerialiseVectorBinaryIn(CMemoryDataInputStream&,std::vector<CBrainUpdateZone>&);

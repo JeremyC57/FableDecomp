@@ -92005,6 +92005,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/47/global_Fillnunsignedlongunsignedintunsignedlong_00476505.cpp'
         TestSource = '00/47/global_Fillnunsignedlongunsignedintunsignedlong_00476505_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'PASS_00476505'
     }
     [pscustomobject]@{

@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/46/CArraystdpairlong_pushback_00469e00_test.cpp: new local class SWords (no shared header)
+NOTE	rebuild/src/compiled/00/47/WaypointData_WaypointData_00472b63.cpp: new local class vector (no shared header)

@@ -1,0 +1,93 @@
+# NE3_NR6_A: STLport instances of the NR6 list take their names with their callers
+
+43 rows, 55 tracker moves: 27 split_unknown -> agree_std, 2 standin -> agree_std, 5 split_fixable -> agree_pdb, 2 split_unknown -> agree_descriptive, 3 standin -> agree_descriptive, 6 split_unknown -> split_fixable, 1 split_fixable -> catalog_standin, 4 split_unknown -> agree_pdb, 5 standin -> agree_pdb (6 descriptive lines, 1 placement lines).
+
+**Problem.** The rows were catalog guesses, forwarders of made-up classes or range helpers with an address in the name, and each caller bound a spelling of its own, so one function had two or three names (split_unknown, standin).
+
+**Names.** From the reviewed research list NR6 (link_first/agents/NR/NR6), checked again for each row.
+- The element type comes from the callers and from the callees that are already named; STLport 4.6 gives the form. Every row says so in its header.
+- 0x00433CEC / 0x0048528F `__copy` with a const source, and their forwarders 0x00433D75 / 0x004855F1 `__copy_ptrs`, are descriptive: retail has two equal bodies per string class, and which one is the const instance is a best guess.
+- 0x00466B65 and 0x00469C3E TransferVector<T>(vector<T>&) are descriptive, as in kit NE3_NR5_A: the PDBs list only the two-argument form (const char*, vector&).
+- 0x0084E900 is a placement: the one IsNull of FableWin.pdb's cm_base.obj, whose block it stands in.
+- 0x0047550F is `TransferMap<EGameAction, CCharString>` (Ego_r.pdb, FableWin.pdb): the landed writer 0x00475A51 carries the same map. Its made-up map struct is gone.
+- The five scroll bar members (0x005590B0, 0x00559690 .. 0x005596C0) stand in the class tables 0x0124B54C and 0x0124B7E4; both PDBs name them.
+- 0x00451C83: its caller 0x00454404 binds the same name since kit 7bce965757 (account B) landed, so all names agree; the tracker shows `catalog_standin`, because the catalog's file name is still the old guess (cosmetic, not changed here).
+- 0x00466B65 and 0x00469C3E stay `split_unknown`: the callers 0x00466B37 and 0x00469C2E keep a made-up spelling.
+- Still bound by a made-up spelling, not in this kit: 0x00453630 from 0x004543C6, 0x0046EBE4 and 0x00475AA6; 0x00475861 from 0x0049124E; 0x004758E3 from 0x00475AA6; 0x00466B65 from 0x00466B37;
+  0x00469C3E from 0x00469C2E; 0x0058056F from 0x0057BB8D and 0x005810DA; 0x0042AD34 from 0x009CCDF0; 0x00429B02 from 0x00655A2E. The alias table covers them.
+- Rows outside the kit that settle, because the kit respells their last wrong caller; their own names were right already: 0x00429418, 0x0042C940, 0x00466DE5, 0x00466E1E, 0x00469E3E, 0x00469E74, 0x0046EE2D, 0x00475A51, 0x00475C5E, 0x00475CDD, 0x0047B830, 0x0047B8E0, 0x0047BD70, 0x0057A3A2.
+- Rows outside the kit whose callers now give the right name while their own is still wrong (`split_fixable`, for a later kit): 0x00450BBA, 0x00466B93, 0x00469C6C, 0x00469D47, 0x00475AA6.
+
+**Edit.** **Headers.** engine/CHeroLogBook.h gets an opt-in for the nested quest description classes (`FABLE_RETAIL_CHEROLOGBOOK_QUEST_DESCS`: CQuestObjectiveDesc, EQuestStatus, CQuestDesc, from Ego_r.pdb), and engine/CQuickAccessItemButtonGuiDef.h one
+for a declared copy constructor (`FABLE_RETAIL_CQUICKACCESSITEMBUTTONGUIDEF_COPY_CTOR_DECL`). Without the macros both headers are what they were. The size assertion of the second is pinned to its old line (`FABLE_STATIC_ASSERT_AT(27, ..)`), so all 177 landed rows whose source or test reaches them preprocess to the same text as at HEAD (equiv_check.py: 0 differ).
+The STLport rows take their types from stlport/fable_containers.h and stlport/fable_map.h, unchanged. 0x00472B63 keeps a declared `vector` with its two `resize` members: the row expands the layer's temporary over a view of the def base, and the header's
+`resize(n)` would construct the temporary itself.
+
+**Compiler flag.** 0x00476505 gets `/Gr` in the catalog (CATALOG_EDITS.tsv): the STLport instance takes its arguments in registers. Without the flag the row is not equal, with it it is (logs/flag_00476505.log); 1,415 landed rows carry the flag.
+
+**Copies in callers.** 0x0041E6D3 (account B's row; the main session agreed and told B) and 0x00577216 (CTCInventoryExperience::OpenInventoryInternal) emitted and called their own, different copies of
+0x0042A291 and 0x0042D131. The operator is now declared as an explicit specialization, so no copy is made; `find` forwards to a visible `__find`, and both copies are identical to 0x0042A291 and 0x00429418. The bytes of both rows and every name they call stay as they are.
+
+**Tests.** Two replaced, because they linked the row under its old name; the others are unchanged. All pass against the new objects.
+
+| row | old checks | new checks |
+|---|---|---|
+| 0x00469E00 | smaller, equal and larger sizes: which branch runs, from which index, how many elements | the same |
+| 0x0047BCA0 | empty range: nothing destroyed; three elements: three destructor calls, the last on element 2 at +4 | the same |
+
+| address | verdict | name | evidence |
+|---|---|---|---|
+| 0x0041D1C8 | caller | `?RemoveUIActionParam@CManager@NUISystem@@UAEXPAVCActionParam@2@@Z` | calls 0x00429AB9, 0x0042A2EC by name |
+| 0x0041D8A8 | caller | `?RemoveThingActionParam@CManager@NUISystem@@UAEXJ@Z` | calls 0x00429B02, 0x0042B2EA by name |
+| 0x0041E6D3 | caller | `?Action@CManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z` | two copies corrected: `std::find` forwards to `__find` 0x00429418 as its home 0x0042A291; `map<CCharString, unsigned long>::operator[]` is declared (home 0x0042D131) |
+| 0x004294AC | proven | `??$__find@U?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@std@@PAVCActionParam@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@0@U10@0ABQAVCActionParam@NUISystem@@ABUinput_iterator_tag@0@@Z` | called only by std::find 0x0042A2EC, whose only caller is CManager::RemoveUIActionParam 0x0041D1C8 (list<CActionParam*> UIActionParams). |
+| 0x0042A291 | proven | `??$find@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@PAVCComponent@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@0@U10@0ABQAVCComponent@NUISystem@@@Z` | its caller NUISystem::CManager::Action 0x0041E6D3 binds this address with it. Callee: __find 0x00429418. |
+| 0x0042A2EC | proven | `??$find@U?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@std@@PAVCActionParam@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@0@U10@0ABQAVCActionParam@NUISystem@@@Z` | its only caller is CManager::RemoveUIActionParam 0x0041D1C8 (list<CActionParam*> UIActionParams). Callee: __find 0x004294AC. |
+| 0x0042A77F | proven | `??$__find@U?$_List_iterator@JU?$_Nonconst_traits@J@std@@@std@@J@std@@YI?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@0@U10@0ABJABUinput_iterator_tag@0@@Z` | called only by std::find 0x0042B2EA, whose only caller is CManager::RemoveThingActionParam 0x0041D8A8 (list<long> ThingActionParams). |
+| 0x0042B2EA | proven | `??$find@U?$_List_iterator@JU?$_Nonconst_traits@J@std@@@std@@J@std@@YI?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@0@U10@0ABJ@Z` | its only caller is CManager::RemoveThingActionParam 0x0041D8A8 (list<long> ThingActionParams). Callee: __find 0x0042A77F. |
+| 0x0042CDA6 | proven | `?insert@?$map@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@K@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@K@std@@@2@@2@U32@ABU?$pair@$$CBVCCharString@@K@2@@Z` | hands (position, value) to _Rb_tree::insert_unique(iterator, const value_type&) 0x0042C940; called by map::operator[] 0x0042D131. |
+| 0x0042D131 | proven | `??A?$map@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAEAAKABVCCharString@@@Z` | CManager::GetReplacementTextureName 0x009CE050 binds this address with it (Ego_r.pdb instance). |
+| 0x00433CEC | descriptive | `??$__copy@PBVCWideString@@PAV1@H@std@@YIPAVCWideString@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z` | STLport 4.6 __copy, random-access form; the element is the class whose operator= 0x0099B7D0 it calls. Retail holds two equal bodies of it |
+| 0x00433D75 | descriptive | `??$__copy_ptrs@PBVCWideString@@PAV1@@std@@YIPAVCWideString@@PBV1@0PAV1@ABU__false_type@0@@Z` | same body and forwarding as the landed __copy_ptrs instances (0x005C1474, 0x004EAF33); it calls __copy<const CWideString*, CWideString*, int> 0x00433CEC, whose |
+| 0x00451C83 | proven | `??_G?$pair@KVCAnimationEntry@@@std@@QAEPAXI@Z` | called with flag 0 by __destroy_aux<pair<unsigned long, CAnimationEntry>*> 0x00454404 (elements 0x14 bytes); the member at +4 goes |
+| 0x00466B65 | descriptive | `??$TransferVector@VCBrainUpdateZone@@@CPersistContext@@QAEXAAV?$vector@VCBrainUpdateZone@@V?$allocator@VCBrainUpdateZone@@@std@@@std@@@Z` | descriptive (rebuild/oracles/descriptive_names.tsv): called by CBrainDef::Transfer 0x00466B37 on its vector<CBrainUpdateZone>. Ego_r.pdb and FableWin.pdb |
+| 0x00466BEB | proven | `??$GFSerialiseVectorBinaryIn@VCBrainUpdateZone@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCBrainUpdateZone@@V?$allocator@VCBrainUpdateZone@@@std@@@std@@@Z` | Ego_r.pdb / FableWin.pdb name this instance; called by CPersistContext::TransferVector<CBrainUpdateZone> 0x00466B65. |
+| 0x00466D9C | proven | `?resize@?$vector@VCBrainUpdateZone@@V?$allocator@VCBrainUpdateZone@@@std@@@std@@QAEXIABVCBrainUpdateZone@@@Z` | STLport 4.6 vector<T>::resize(n, const T&), form of the landed 0x0046ACCE. Its caller GFSerialiseVectorBinaryIn<CBrainUpdateZone> 0x00466BEB binds it. |
+| 0x00469C3E | descriptive | `??$TransferVector@VCEntry@CTextureReplacementDef@@@CPersistContext@@QAEXAAV?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@@Z` | descriptive (rebuild/oracles/descriptive_names.tsv): called by CTextureReplacementDef::Transfer 0x00469C2E on its vector<CTextureReplacementDef::CEntry>. Ego_r.pdb and FableWin.pdb |
+| 0x00469CB2 | proven | `??$GFSerialiseVectorBinaryIn@VCEntry@CTextureReplacementDef@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@@Z` | Ego_r.pdb / FableWin.pdb name this instance; called by CPersistContext::TransferVector<CTextureReplacementDef::CEntry> 0x00469C3E. |
+| 0x00469E00 | proven | `?resize@?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@QAEXIABVCEntry@CTextureReplacementDef@@@Z` | STLport 4.6 vector<T>::resize(n, const T&), form of the landed 0x0046ACCE. Its caller GFSerialiseVectorBinaryIn<CTextureReplacementDef::CEntry> 0x00469CB2 binds it. |
+| 0x00472A8D | proven | `??$TransferVectorOfSubComponents@VCDialogueLayerDef@NSpeechGainManager@@@CPersistContext@@QAEXAAV?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@@Z` | Ego_r.pdb / FableWin.pdb hold the template instance; retail drops the name argument (the body checks the pooled empty key 0x0122D70E). |
+| 0x00472B63 | proven | `?resize@?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@QAEXI@Z` | STLport 4.6 one-argument resize: the temporary stores the vftable 0x0123543C (RTTI NSpeechGainManager::CDialogueLayerDef) and goes to |
+| 0x00472B9D | proven | `?resize@?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@QAEXIABVCDialogueLayerDef@NSpeechGainManager@@@Z` | STLport 4.6 vector<T>::resize(n, const T&), form of the landed 0x0046ACCE. Its caller is resize(n) 0x00472B63 of the same vector. |
+| 0x0047550F | proven | `??$TransferMap@W4EGameAction@@VCCharString@@@CPersistContext@@QAEXPBDAAV?$map@VCCharString@@W4EGameAction@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@4@@std@@ABW4EGameAction@@@Z` | calls 0x00453630, 0x00475861, 0x004758E3, 0x00475A51, 0x00475AA6, 0x00475BF6 by name |
+| 0x00475BF6 | proven | `?erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@@std@@QAEIABVCCharString@@@Z` | the tree is the one whose equal_range 0x00475CDD and range erase 0x00475C5E are landed (value pair<const CCharString, EGameAction>). |
+| 0x00475C3B | proven | `??$distance@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@2@@0@0@Z` | counts _Rb_global<bool>::_M_increment 0x004292C0 steps; called only by the tree's erase(const key_type&) 0x00475BF6. |
+| 0x00476212 | caller | `?_M_fill_insert@?$vector@VCQuickAccessItemButtonGuiDef@@@std@@QAEXPAVCQuickAccessItemButtonGuiDef@@IABV3@@Z` | calls 0x00476505 by name |
+| 0x00476505 | proven | `??$uninitialized_fill_n@PAVCQuickAccessItemButtonGuiDef@@IV1@@std@@YIPAVCQuickAccessItemButtonGuiDef@@PAV1@IABV1@@Z` | STLport 4.6 _uninitialized.h; its only caller is vector<CQuickAccessItemButtonGuiDef>::_M_fill_insert 0x00476212, and it constructs with |
+| 0x0047BCA0 | proven | `??$_Destroy@PAVCQuestObjectiveDesc@CHeroLogBook@@@std@@YIXPAVCQuestObjectiveDesc@CHeroLogBook@@0@Z` | STLport 4.6 _construct.h; its only caller is vector<CQuestObjectiveDesc>::operator= 0x0047BE50, _Destroy(__copy(...), _M_finish). |
+| 0x0047BE50 | proven | `??4?$vector@VCQuestObjectiveDesc@CHeroLogBook@@V?$allocator@VCQuestObjectiveDesc@CHeroLogBook@@@std@@@std@@QAEAAV01@ABV01@@Z` | calls the vector's proven _M_clear 0x0047BD70 and __uninitialized_copy<const CQuestObjectiveDesc*> 0x0047B830; 12-byte elements. |
+| 0x0047C600 | proven | `??$__copy@PAVCQuestDesc@CHeroLogBook@@PAV12@H@std@@YIPAVCQuestDesc@CHeroLogBook@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z` | STLport 4.6 __copy, random-access form; the spelling its caller CHeroLogBook::Clear 0x0047AE50 binds. The 24-byte element assigns a word, a |
+| 0x0048528F | descriptive | `??$__copy@PBVCCharString@@PAV1@H@std@@YIPAVCCharString@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z` | STLport 4.6 __copy, random-access form; the element is the class whose operator= 0x0099EFB0 it calls. Retail holds two equal bodies of it |
+| 0x004855F1 | descriptive | `??$__copy_ptrs@PBVCCharString@@PAV1@@std@@YIPAVCCharString@@PBV1@0PAV1@ABU__false_type@0@@Z` | same body and forwarding as the landed __copy_ptrs instances (0x005C1474, 0x004EAF33); it calls __copy<const CCharString*, CCharString*, int> 0x0048528F, whose |
+| 0x005590B0 | proven | `?SetScrollBar@CScrollBarOutside@NUISystem@@UAEXPAVCComponent@2@@Z` | slot 152 of the class vftable 0x0124B54C (RTTI); both PDBs; PScrollBar +0x194. |
+| 0x00559690 | proven | `?SetAmountActionsUp@CScrollBar@NUISystem@@UAEXK@Z` | slot 156 of the class vftable 0x0124B7E4 (RTTI); both PDBs. |
+| 0x005596A0 | proven | `?SetAmountActionsDown@CScrollBar@NUISystem@@UAEXK@Z` | slot 157 of the class vftable 0x0124B7E4 (RTTI); both PDBs. |
+| 0x005596B0 | proven | `?SetMaxAmountActionsUp@CScrollBar@NUISystem@@UAEXK@Z` | slot 158 of the class vftable 0x0124B7E4 (RTTI); both PDBs. |
+| 0x005596C0 | proven | `?SetMaxAmountActionsDown@CScrollBar@NUISystem@@UAEXK@Z` | slot 159 of the class vftable 0x0124B7E4 (RTTI); both PDBs. |
+| 0x00577216 | caller | `?OpenInventoryInternal@CTCInventoryExperience@@UAEX_N@Z` | `map<CCharString, unsigned long>::operator[]` is declared (home 0x0042D131) |
+| 0x0057F4E3 | proven | `?_M_create_node@?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@IAEPAU?$_List_node@VCHeroMarriageInfo@@@2@ABVCHeroMarriageInfo@@@Z` | a node is 0x20 bytes, 8 + sizeof(CHeroMarriageInfo) (24, Ego_r.pdb); the value at +8 is copied with CHeroMarriageInfo's copy |
+| 0x0057FD7D | proven | `?insert@?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAE?AU?$_List_iterator@VCHeroMarriageInfo@@U?$_Nonconst_traits@VCHeroMarriageInfo@@@std@@@2@U32@ABVCHeroMarriageInfo@@@Z` | creates the node with list<CHeroMarriageInfo>::_M_create_node 0x0057F4E3 and links it before the position; reached from |
+| 0x0058056F | proven | `?push_back@?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAEXABVCHeroMarriageInfo@@@Z` | STLport 4.6 _list.h; calls list<CHeroMarriageInfo>::insert 0x0057FD7D; called by the CHeroMarriageInfo back-inserter copy 0x005810DA. |
+| 0x005D8517 | proven | `?clear@?$_List_base@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAEXXZ` | its only caller is ~_List_base<pair<CWideString, long> > 0x005D864B; it destroys a CWideString at node +8 and frees each node. |
+| 0x0084E900 | placed | `?IsNull@?$CDefPointer@$$CBVCCameraModeDef@@@@QBE_NXZ` | by place: the byte test on the first word sits in the cm_base.obj block, between CBase::AddSubComponent 0x0084E810 and 0x0084EAF0. |
+
+**Copies.** Every draft object was checked for pick-any copies that differ from their retail home, with the corrected check (pk.sh from 2026-12-22 02:40 UTC on, which names the row's own function): 43 rows, none new.
+
+**Definers.** The new selves were compared with every landed object that defines one of them (gate step 6b's reading): four landed objects hold an identical copy; four other objects outside the kit (0x00433DF0, 0x00531EC0, 0x005E2C20, 0x005E38C0) hold a differing, unreferenced copy that is in HEAD already. Each is booked in T3_ADD.tsv, and each home links first (DIFFCOPY_OK.txt).
+
+## Landing
+- Queue subject: `land: STLport instances of the NR6 list take their names with their callers, 55 tracker moves (kit NE3_NR6_A)`
+- Body: `find, __find, __copy, __copy_ptrs, map and list members, GFSerialiseVectorBinaryIn and resize instances of the UI, persist and log-book units; the callers bind them by the same names.`
+
+**Booked copy (PK_DEBT.tsv, 2026-12-22).** 0x0042D131 held a 37-byte copy of `CCharString::operator<` from its local string model. On the shared fable_string.h the copy has 39 bytes. Neither equals 0x009E6530 (108 bytes), the address the tables give for the name.
+comdat_cmp finds the new copy IDENTICAL to the one in landed 0x009A80B0, which uses the same opt-ins.

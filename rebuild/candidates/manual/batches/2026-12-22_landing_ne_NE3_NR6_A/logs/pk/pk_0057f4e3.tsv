@@ -1,0 +1,3 @@
+# leaf ?_M_create_node@?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@IAEPAU?$_List_node@VCHeroMarriageInfo@@@2@ABVCHeroMarriageInfo@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?allocate@?$allocator@U?$_List_node@VCHeroMarriageInfo@@@std@@@std@@QAEPAU?$_List_node@VCHeroMarriageInfo@@@2@IPBX@Z

@@ -1,0 +1,8 @@
+selection	2	2	same
+size	31	49	DIFF
+value	0	0	same
+bytes	78a35326688b703373eb72a10621ee1d45f822cc	f272c63f3368d52c0eb243399485dd13373ad2c2	DIFF
+relocs	2	1	DIFF
+  reloc	+7	type 20	??1CAnimationEntry@@QAE@XZ
+  reloc	+14	type 20	??3@YAXPAX@Z
+DIFFERENT

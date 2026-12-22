@@ -1,0 +1,7 @@
+selection	2	2	same
+size	40	34	DIFF
+value	0	0	same
+bytes	1fe488873068e6fb2dae5f7e29aeedd4e40e2e30	bf1b6ff0dcbe71ce8df053071a38b41ee8e3bcee	DIFF
+relocs	1	0	DIFF
+  reloc	+1d	type 20	??$__find@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@PAVCComponent@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@0@U10@0ABQAVCComponent@NUISystem@@ABUinput_iterator_tag@0@@Z
+DIFFERENT

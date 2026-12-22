@@ -1,0 +1,8 @@
+selection	2	2	same
+size	33	33	same
+value	0	0	same
+bytes	31164917e0eac42c3fc61663c92974cb59505cbc	31164917e0eac42c3fc61663c92974cb59505cbc	same
+relocs	2	2	same
+  reloc	+4	type 20	_malloc
+  reloc	+17	type 20	??0CHeroMarriageInfo@@QAE@ABV0@@Z
+IDENTICAL

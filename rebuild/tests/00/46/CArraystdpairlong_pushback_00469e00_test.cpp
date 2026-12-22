@@ -1,23 +1,18 @@
 #include <stdio.h>
-
-struct Pair {
-    long first;
-    long second;
-};
-
-struct CArrayPair {
-    Pair* _First;
-    Pair* _Last;
-
-    Pair* begin() const { return _First; }
-    Pair* end() const   { return _Last; }
-    unsigned int size() const { return (unsigned int)(_Last - _First); }
-
-    void erase_00469e3e(Pair* _F, Pair* _L);
-    void _Insert_n(Pair* _Where, unsigned int _Count, const Pair& _Val);
-
-    void resize(unsigned int _Newsize, const Pair& _Val);
-};
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CTextureReplacementDef.h"
+typedef CTextureReplacementDef::CEntry Pair;
+typedef std::vector<Pair> CArrayPair;
+struct SWords { Pair* First; Pair* Last; Pair* End; };     // the three words of the vector
+static SWords& Words(CArrayPair& v) { return *(SWords*)&v; }
 
 // Stub definitions of the masked members so the link resolves and the two
 // dispatch branches are exercised.  These record which branch ran and with
@@ -31,39 +26,42 @@ static unsigned int g_insertCount;
 static long         g_insertValFirst;
 static long         g_insertValSecond;
 
-void CArrayPair::erase_00469e3e(Pair* _F, Pair* _L)
+namespace std {
+template <> Pair* vector<Pair>::erase(Pair* _F, Pair* _L)
 {
     g_eraseCalled  = 1;
-    g_eraseFromIdx = (long)(_F - _First);
+    g_eraseFromIdx = (long)(_F - Words(*this).First);
     g_eraseCount   = (long)(_L - _F);
+    return _F;
 }
 
-void CArrayPair::_Insert_n(Pair* _Where, unsigned int _Count, const Pair& _Val)
+template <> void vector<Pair>::_M_fill_insert(Pair* _Where, unsigned int _Count, const Pair& _Val)
 {
     g_insertCalled    = 1;
     g_insertCount     = _Count;
-    g_insertValFirst  = _Val.first;
-    g_insertValSecond = _Val.second;
+    g_insertValFirst  = _Val.OriginalTexture;
+    g_insertValSecond = _Val.NewTexture;
     // _Where should be end().
-    if (_Where != _Last) g_insertCalled = 2;
+    if (_Where != Words(*this).Last) g_insertCalled = 2;
+}
 }
 
 int main()
 {
     Pair buf[5];
     int i;
-    for (i = 0; i < 5; ++i) { buf[i].first = i; buf[i].second = i * 10; }
+    for (i = 0; i < 5; ++i) { buf[i].OriginalTexture = i; buf[i].NewTexture = i * 10; }
 
     Pair val;
-    val.first = 0x1111;
-    val.second = 0x2222;
+    val.OriginalTexture = 0x1111;
+    val.NewTexture = 0x2222;
 
     int ok = 1;
 
     // Case 1: newsize (7) >= size (5) -> INSERT branch, count = 2.
     CArrayPair a;
-    a._First = &buf[0];
-    a._Last  = &buf[5];   // size == 5
+    Words(a).First = &buf[0];
+    Words(a).Last  = &buf[5];   // size == 5
     g_eraseCalled = g_insertCalled = 0;
     g_insertCount = 0;
     a.resize(7u, val);
@@ -75,8 +73,8 @@ int main()
 
     // Case 2: newsize (3) < size (5) -> ERASE branch, from idx 3, count 2.
     CArrayPair b;
-    b._First = &buf[0];
-    b._Last  = &buf[5];   // size == 5
+    Words(b).First = &buf[0];
+    Words(b).Last  = &buf[5];   // size == 5
     g_eraseCalled = g_insertCalled = 0;
     b.resize(3u, val);
     if (g_eraseCalled != 1) ok = 0;
@@ -86,8 +84,8 @@ int main()
 
     // Case 3: newsize == size (5) -> INSERT branch (jae), count 0.
     CArrayPair c;
-    c._First = &buf[0];
-    c._Last  = &buf[5];
+    Words(c).First = &buf[0];
+    Words(c).Last  = &buf[5];
     g_eraseCalled = g_insertCalled = 0;
     g_insertCount = 999u;
     c.resize(5u, val);
@@ -96,6 +94,6 @@ int main()
     if (g_insertCount != 0u) ok = 0;
 
     if (ok) printf("CARRAY_PAIR_RESIZE_00469E00_TEST PASS\n");
-    else    printf("CARRAY_PAIR_RESIZE_00475E92_TEST FAIL\n");
+    else    printf("CARRAY_PAIR_RESIZE_00469E00_TEST FAIL\n");
     return ok ? 0 : 1;
 }

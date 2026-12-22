@@ -16,60 +16,31 @@
 // through its reference (with find declared only, `&param` escapes and the result takes its own frame word, 64v63).
 // Model: retail offsets (STLport lists are 4 bytes; the PDB layout in engine/CManager.h does not fit), local view.
 
-#pragma optimize("y", off)
+#define FABLE_RETAIL_STLP_LIST
+#include "stlport/fable_containers.h"
+#pragma optimize("y", off)              // after the include (GOTCHAS F519-3)
 #pragma optimize("s", on)
 
 namespace NUISystem { class CActionParam; }
 
-struct _List_node_base {
-    _List_node_base* _M_next;                       // +0x00
-    _List_node_base* _M_prev;                       // +0x04
-};
-
-template <class T>
-struct _List_node : public _List_node_base {
-    T _M_data;                                      // +0x08
-};
-
-template <class T>
-struct _List_iterator {
-    _List_node_base* _M_node;
-    _List_iterator(_List_node_base* node) : _M_node(node) {}
-    _List_iterator(const _List_iterator& other) : _M_node(other._M_node) {}
-    T& operator*() const { return ((_List_node<T>*)_M_node)->_M_data; }
-    _List_iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
-    bool operator==(const _List_iterator& other) const { return _M_node == other._M_node; }
-    bool operator!=(const _List_iterator& other) const { return _M_node != other._M_node; }
-};
-
-template <class T>
-class list {
-public:
-    typedef _List_iterator<T> iterator;
-    _List_node_base* _M_node;                       // +0x00 header node (STLport alloc proxy, 4 bytes)
-    iterator begin() { return iterator(_M_node->_M_next); }
-    iterator end() { return iterator(_M_node); }
-    iterator erase(iterator position);              // 0x00429B02 (list<long>)
-};
-
-struct input_iterator_tag { input_iterator_tag() {} };
-
+template <> std::list<long>::iterator std::list<long>::erase(iterator position);   // 0x00429B02, out of line
+namespace std {   // STLport 4.6 _algo.h, both kept out of line; the caller sees that they only read `val`
 #pragma auto_inline(off)
 template <class _InputIter, class _Tp>
-__declspec(noinline) _InputIter __fastcall __find(_InputIter __first, _InputIter __last, const _Tp& __val,
-                                                  const input_iterator_tag&)      // 0x0042A77F (list<long> instantiation)
+__declspec(noinline) _InputIter __fastcall __find(_InputIter __first, _InputIter __last, const _Tp& __val, const input_iterator_tag&)   // 0x0042A77F
 {
     while (__first != __last && !(*__first == __val))
         ++__first;
     return __first;
 }
-
-template <class _InputIter, class _Tp>
-__declspec(noinline) _InputIter __fastcall find(_InputIter __first, _InputIter __last, const _Tp& __val)   // 0x0042B2EA (list<long> instantiation)
+template <class _InputIter, class _Tp> _InputIter __fastcall find(_InputIter __first, _InputIter __last, const _Tp& __val);   // 0x0042B2EA
+template <> __declspec(noinline) inline list<long>::iterator __fastcall find(   // the instance in this place, so that it keeps this TU's frame pointer
+    list<long>::iterator __first, list<long>::iterator __last, long const& __val)
 {
-    return __find(__first, __last, __val, input_iterator_tag());
+    return __find(__first, __last, __val, bidirectional_iterator_tag());
 }
 #pragma auto_inline(on)
+}
 
 namespace NUISystem
 {
@@ -78,14 +49,15 @@ namespace NUISystem
     public:
         virtual void RemoveThingActionParam(long param);
         unsigned char _members[0x5c - 4];           // +0x04..+0x5B (banks, input, inventories, player)
-        list<long> ThingActionParams;               // +0x5C
-        list<CActionParam*> UIActionParams;         // +0x60
+        std::list<long> ThingActionParams;               // +0x5C
+        std::list<CActionParam*> UIActionParams;         // +0x60
     };
 
     void CManager::RemoveThingActionParam(long param)
     {
-        list<long>::iterator it = find(ThingActionParams.begin(), ThingActionParams.end(), param);
+        std::list<long>::iterator it = std::find(ThingActionParams.begin(), ThingActionParams.end(), param);
         if (it != ThingActionParams.end())
             ThingActionParams.erase(it);
     }
 }
+#pragma optimize("y", on)               // the other instances of this TU have no frame pointer in retail

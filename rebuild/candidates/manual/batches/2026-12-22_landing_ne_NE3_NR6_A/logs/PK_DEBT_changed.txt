@@ -1,0 +1,3 @@
+0042d131 debt copy changed: ??MCCharString@@QBE_NABV0@@Z (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_ne_NE3_NR6_A/pk/debtcmp)
+00469cb2 no-home debt copy changed: ??0?$CPersistTraits@VCEntry@CTextureReplacementDef@@@@QAE@XZ
+00469cb2 no-home debt copy changed: ??0CEntry@CTextureReplacementDef@@QAE@JJ@Z

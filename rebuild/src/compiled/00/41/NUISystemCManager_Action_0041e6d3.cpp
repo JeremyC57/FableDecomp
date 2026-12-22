@@ -119,6 +119,7 @@
 #include "engine/CPixelFormat.h"
 #include "engine/CTexture.h"
 #include "engine/CSurface.h"
+namespace std { template <> unsigned long& map<CCharString, unsigned long>::operator[](const CCharString&); }   // out of line at 0x0042D131: declared, so this unit makes no copy of its own
 
 class CObjectAugmentationsDef : public CDefClassBase { };
 
@@ -188,11 +189,15 @@ public:
 
 namespace std {
 // STLport 4.6 _algo.h find() for input iterators (__fastcall in the retail build: Ego_r ??$find@..@std@@YI..).
-template <class _InputIter, class _Tp> _InputIter __fastcall find(_InputIter first, _InputIter last, const _Tp& val)
+template <class _InputIter, class _Tp> __declspec(noinline) _InputIter __fastcall __find(_InputIter first, _InputIter last, const _Tp& val, const input_iterator_tag&)   // 0x00429418
 {
-    while (first != last && !(*first == val))
+    while (first._M_node != last._M_node && !(*first == val))
         ++first;
     return first;
+}
+template <class _InputIter, class _Tp> _InputIter __fastcall find(_InputIter first, _InputIter last, const _Tp& val)                                // 0x0042A291
+{
+    return __find(first, last, val, input_iterator_tag());
 }
 }
 
