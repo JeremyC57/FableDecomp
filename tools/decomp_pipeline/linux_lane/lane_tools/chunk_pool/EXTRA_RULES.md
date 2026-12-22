@@ -1798,6 +1798,10 @@ Check before building: raw-scan the image for about 10 of the game rows in pool 
 - An invented name that several unrelated classes share is not renamed as a whole: only the uses that belong to the class whose evidence is cited.
 - Trial (NE2, kits NE2_CLASS_1 to 3): `CVtable_012b1a54` -> `LHA::CET` (type record in Ego_r and FableWin); `CReverbPreDelay` -> `CFloatPitch` and `CDspGain` -> `CFloatFilter` (SDK 2.10);
   and four destructors landed as `CTCInventoryItem::OnDie`: 00457b72, 00457e77, 00458504, 004de60a. Research found about 45 classes of this kind (NR NAME_FIXES). Whether to rename them all is decided after the trial.
+- What the trial decision holds back (coordinator, 2026-12-22): a kit whose purpose is to replace an invented class by its real one across its rows waits for the owner's decision after the trial, whoever builds it.
+  Waiting: GEN_SDK_1 (GameCODA CSalBuffer family and others, 36 selves; the coordinator had cleared it as a 1:1 rename, which went beyond the owner's answer), family 1 of GEN_HAND_2 (`CSoundBankRecord` -> `CASoundManager::CRegisteredBank`,
+  30 selves), the CCodaFrameStreamer mailbox (`CMailboxQueue` -> `PKCMailbox<CCodaFrame*>`) and 0x005C2086 (`NInventory::CCategory`). They may be built and pre-checked, not shipped.
+  Not held back: single functions from the NR2 and NR3 lists, whose edit the owner approved ("Yes"), even when the proven name puts the function in another class (NE3_CODA_1), and stand-in classes such as `T` or `Slot` that take a proven name.
 
 ## 2026-12-22 owner decision: factory-address helper for 0x00EE91E0 and its companion rows (kit B_SPEECH_1)
 - Owner, asked whether the kit may land with its helper (`TrophyFactoryAddress`, which takes the address of another class's factory): "land with helper if that is the correct decision". The coordinator checked and found it correct:
