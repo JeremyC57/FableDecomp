@@ -1,0 +1,3 @@
+006d5ac0	?InitCreaturePosition@CThingAICreature@@QAEXXZ	RELOCATION_MATCH	?InitCreaturePosition@CThingAICreature@@QAEXXZ
+0070d510	?ClearQueues@CAnimateThing@@QAEXXZ	RELOCATION_MATCH	?ClearQueues@CAnimateThing@@QAEXXZ
+008fcf30	?Process@CAIStateGroupBase@@QAEXXZ	MATCH	?Process@CAIStateGroupBase@@QAEXXZ

@@ -1,0 +1,4 @@
+address	new_symbol	basis	evidence	lane
+006d5ac0	?InitCreaturePosition@CThingAICreature@@QAEXXZ	pdb	self respelt by token rename from ?Run@T@@QAEXXZ to ?InitCreaturePosition@CThingAICreature@@QAEXXZ, the spelling the landed caller binds here and the tracker's PDB name set lists. Rename-only: the object is bit-identical apart from the symbol names.	A
+0070d510	?ClearQueues@CAnimateThing@@QAEXXZ	descriptive	self respelt by token rename from ?Destroy@Pair@@QAEXXZ to ?ClearQueues@CAnimateThing@@QAEXXZ, the spelling the landed caller binds here (no PDB name set lists it: descriptive, one source). Rename-only: the object is bit-identical apart from the symbol names.	A
+008fcf30	?Process@CAIStateGroupBase@@QAEXXZ	descriptive	self respelt by token rename from ?Run@T@@QAEXXZ to ?Process@CAIStateGroupBase@@QAEXXZ, the spelling the landed caller binds here (no PDB name set lists it: descriptive, one source). Rename-only: the object is bit-identical apart from the symbol names.	A
