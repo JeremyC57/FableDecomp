@@ -1,0 +1,5 @@
+Step 6b: the landed definers of the homes that this kit's rows emit pick-any now are identical, but 15. Each is a copy that the row's object holds at HEAD already, byte for byte the same; the kit does not change it, and no code in the object refers to it.
+0040dce0 IS_THING_ALIVE<CThing*>: 00626e40 006276f0 006aa2e0 006aabe0, 24 bytes against the 21 of the home. Catalog order: home 356, copies 52742 to 54014.
+004cc340 IS_THING_ALIVE<CIntelligentPointer<CThing> >: 006061b0 0071a850 00736760 00845b10 008547d0 00859a20 008bf1c0 008d9ca0 (39 bytes) and 008d7a90 008d7b20 (40 bytes), against the 36 of the home. Catalog order: home 25631, copies 51412 to 55445.
+007890ea CThing::GetTCDriver<CTCDPhysicalObstruction>: 0097bda0. Catalog order: home 30907, copy 56156.
+The homes come first in catalog order, so the link keeps the homes' bodies, which are retail's.

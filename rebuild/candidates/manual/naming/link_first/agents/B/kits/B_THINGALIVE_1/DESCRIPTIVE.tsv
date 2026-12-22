@@ -1,0 +1,3 @@
+action	address	symbol	basis	note
+add	007a91a0	?_M_insert_overflow@?$vector@PAVCThingPhysical@@V?$allocator@PAVCThingPhysical@@@std@@@std@@IAEXPAPAVCThingPhysical@@ABQAV3@ABU__true_type@2@I_N@Z	one-source:caller-binding	the member is in no PDB name set; its container std::vector<CThingPhysical*> is in the PDB names of its callers 0x007A7D20, 0x007A9300 and 0x007A9580
+add	008258d0	?_M_insert_overflow@?$vector@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@IAEXPAPBVCThingPhysical@@ABQBV3@ABU__true_type@2@I_N@Z	one-source:caller-binding	the member is in no PDB name set; its container std::vector<const CThingPhysical*> is in the PDB name of its caller 0x008266E0

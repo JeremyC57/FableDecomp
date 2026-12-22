@@ -1,0 +1,55 @@
+// _global::VideoOptionsChangedConfirmed() -- message-box callback: tell the controlled character's in-game menu (interface 0xC6) that the new video options were confirmed
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0047D9E3, 109 bytes, plain `ret`.
+// Callees: CPlayerManager::GetMainPlayer() const @ 0x00449960, CPlayer::GetPPlayerCharacterThing() const @ 0x00487B70,
+// IS_THING_ALIVE<CThing*> @ 0x0040DCE0, std::bitset<>::test @ 0x00410DE0, CVectorMap<ETCInterfaceType,
+// CTCBase*>::LowerBound @ 0x0040F020, CTCInGameMenu::ConfirmedVideoOptionsChanged @ 0x0047D012.
+// Global: CMainGameComponent::Get() @ 0x013B86A0 (player manager at +0x1C).
+// Shape: Ego_r.pdb `?VideoOptionsChangedConfirmed@@YIXXZ` (a `__fastcall` free function, registered by address
+// at 0x0047E6B7). The player character goes through the frame word for IS_THING_ALIVE's `CThing* const&`; the
+// inlined GetInterface(0xC6) keeps the type in edi, its result in ebx (zeroed before the presence test, so an
+// absent menu calls through null) and homes the LowerBound key in the same frame word; the lookup is the
+// `(it == last || type < it->type) ? last : it` select. Size TU with a frame pointer, as the landed
+// sibling SavedConfirmed 0x0047DB73.
+// Leaf: ?VideoOptionsChangedConfirmed@@YIXXZ
+// Plan phase 3 (2026-11-04), CVectorMap wave (stand-in map): the local stand-in map class (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad21[0x44 - 0x21] removed. Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+// Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
+// Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
+//   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
+class CTCBase;
+#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+#include "engine/CVectorMap.h"
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#include "engine/CThing.h"
+typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER     // IS_THING_ALIVE<CThing*> 0x0040DCE0: the owner's body is visible (neither the thing's
+                                                          // address nor the lookup key escapes: thing in esi, the key shares its frame word)
+#include "engine/ThingAlive.h"
+#pragma optimize("s", on)
+
+class CTCInGameMenu {
+public:
+    void ConfirmedVideoOptionsChanged();                    // 0x0047D012
+};
+class CPlayer { public: CThing* GetPPlayerCharacterThing() const; };   // 0x00487B70
+class CPlayerManager { public: const CPlayer& GetMainPlayer() const; };  // 0x00449960 ?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ (Ego_r / FableWin; NF153: was QBEPAV)
+class CMainGameComponent {
+protected:
+    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
+public:
+    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
+private: public:
+    unsigned char   _pad00[0x1c];
+    CPlayerManager* m_pPlayerManager;                       // +0x1C
+};
+
+void __fastcall VideoOptionsChangedConfirmed()
+{
+    CThing* thing = CMainGameComponent::Get()->m_pPlayerManager->GetMainPlayer().GetPPlayerCharacterThing();
+    if (IS_THING_ALIVE(thing)) {
+        CTCInGameMenu* menu = 0;
+        thing->GetTC(TCI_IN_GAME_MENU, &menu);
+        menu->ConfirmedVideoOptionsChanged();
+    }
+}
