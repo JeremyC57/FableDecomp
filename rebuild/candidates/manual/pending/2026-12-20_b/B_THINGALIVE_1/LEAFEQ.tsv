@@ -1,0 +1,21 @@
+address	head_leaf	new_leaf	map_old	map_new
+0041e6d3	?Action@CManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	?Action@CManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+0047d9e3	?VideoOptionsChangedConfirmed@@YIXXZ	?VideoOptionsChangedConfirmed@@YIXXZ
+0047e941	?VideoOptionsNotAcceptedConfirmed@@YIXXZ	?VideoOptionsNotAcceptedConfirmed@@YIXXZ
+0056fbed	?YesCloseInventory@@YIXXZ	?YesCloseInventory@@YIXXZ
+00570009	?EnsureUndoAbility@@YIXXZ	?EnsureUndoAbility@@YIXXZ
+005701da	?EnsureUndoStat@@YIXXZ	?EnsureUndoStat@@YIXXZ
+00583a92	?UseContextSensitiveItem@CTCInventory@@QAEXJ@Z	?UseContextSensitiveItem@CTCInventory@@QAEXJ@Z
+005be119	?GetInventoryShoppingValidity@CTCInventoryBase@@QAE_NXZ	?GetInventoryShoppingValidity@CTCInventoryBase@@QAE_NXZ
+005c36c2	?PutSheatheObjectInCarrySlot@?A0xde72ef2d@@YIXAAVCThing@@0AAM@Z	?PutSheatheObjectInCarrySlot@?A0xde72ef2d@@YIXAAVCThing@@0AAM@Z
+005c552c	?RemoveWeaponsFromSheathes@CTCInventoryWeapons@@QAEXXZ	?RemoveWeaponsFromSheathes@CTCInventoryWeapons@@QAEXXZ
+00667450	?ReactToGenericStrike@CThingCreatureBase@@IAEXABVCHitParameters@@@Z	?ReactToGenericStrike@CThingCreatureBase@@IAEXABVCHitParameters@@@Z
+00667d30	?OnHit@CThingCreatureBase@@UAEXAAVCHitParameters@@@Z	?OnHit@CThingCreatureBase@@UAEXAAVCHitParameters@@@Z
+00788229	?Trigger@CTCTrapBase@@IAEXXZ	?Trigger@CTCTrapBase@@IAEXXZ
+007a91a0	?_M_insert_overflow@?$vector@PAVCUnprovenElement_007a91a0@@V?$allocator@PAVCUnprovenElement_007a91a0@@@std@@@std@@IAEXPAPAVCUnprovenElement_007a91a0@@ABQAV3@ABU__true_type@2@I_N@Z	?_M_insert_overflow@?$vector@PAVCThingPhysical@@V?$allocator@PAVCThingPhysical@@@std@@@std@@IAEXPAPAVCThingPhysical@@ABQAV3@ABU__true_type@2@I_N@Z
+007be05c	?SetSoulEffect@CTCShotDefinitionDrainLife@NThingShot@@QAEXJ@Z	?SetSoulEffect@CTCShotDefinitionDrainLife@NThingShot@@QAEXJ@Z
+007be3e0	?InitAttachedEffects@CTCShotDefinitionForcePushBall@NThingShot@@MAEXXZ	?InitAttachedEffects@CTCShotDefinitionForcePushBall@NThingShot@@MAEXXZ
+007be4e0	?InitAttachedEffects@CTCShotDefinitionDrainLife@NThingShot@@MAEXXZ	?InitAttachedEffects@CTCShotDefinitionDrainLife@NThingShot@@MAEXXZ
+008258d0	?_M_insert_overflow@?$vector@PAVCThingPhysical@@V?$allocator@PAVCThingPhysical@@@std@@@std@@IAEXPAPAVCThingPhysical@@ABQAV3@ABU__true_type@2@I_N@Z	?_M_insert_overflow@?$vector@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@IAEXPAPBVCThingPhysical@@ABQBV3@ABU__true_type@2@I_N@Z
+008e7040	?IsAbilityValid@CMeleeCombatAbilityDef@@QBE_NABVCThing@@@Z	?IsAbilityValid@CMeleeCombatAbilityDef@@QBE_NABVCThing@@@Z
+00cbfb7d	?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z	?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z

@@ -1,0 +1,6 @@
+home	definer	in_kit	result	symbol
+007a91a0	007a7d20	landed	IDENTICAL	?_M_insert_overflow@?$vector@PAVCThingPhysical@@V?$allocator@PAVCThingPhysical@@@std@@@std@@IAEXPAPAVCThingPhysical@@ABQAV3@ABU__true_type@2@I_N@Z
+007a91a0	007a9300	landed	IDENTICAL	?_M_insert_overflow@?$vector@PAVCThingPhysical@@V?$allocator@PAVCThingPhysical@@@std@@@std@@IAEXPAPAVCThingPhysical@@ABQAV3@ABU__true_type@2@I_N@Z
+007a91a0	007a9580	landed	IDENTICAL	?_M_insert_overflow@?$vector@PAVCThingPhysical@@V?$allocator@PAVCThingPhysical@@@std@@@std@@IAEXPAPAVCThingPhysical@@ABQAV3@ABU__true_type@2@I_N@Z
+008258d0	00821850	landed	IDENTICAL	?_M_insert_overflow@?$vector@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@IAEXPAPBVCThingPhysical@@ABQBV3@ABU__true_type@2@I_N@Z
+008258d0	008266e0	landed	IDENTICAL	?_M_insert_overflow@?$vector@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@IAEXPAPBVCThingPhysical@@ABQBV3@ABU__true_type@2@I_N@Z

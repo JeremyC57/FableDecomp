@@ -1,0 +1,3 @@
+old	new	address	note
+?_M_insert_overflow@?$vector@PAVCUnprovenElement_007a91a0@@V?$allocator@PAVCUnprovenElement_007a91a0@@@std@@@std@@IAEXPAPAVCUnprovenElement_007a91a0@@ABQAV3@ABU__true_type@2@I_N@Z	?_M_insert_overflow@?$vector@PAVCThingPhysical@@V?$allocator@PAVCThingPhysical@@@std@@@std@@IAEXPAPAVCThingPhysical@@ABQAV3@ABU__true_type@2@I_N@Z	007a91a0	the self (respell_batch)
+?_M_insert_overflow@?$vector@PAVCThingPhysical@@V?$allocator@PAVCThingPhysical@@@std@@@std@@IAEXPAPAVCThingPhysical@@ABQAV3@ABU__true_type@2@I_N@Z	?_M_insert_overflow@?$vector@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@IAEXPAPBVCThingPhysical@@ABQBV3@ABU__true_type@2@I_N@Z	008258d0	the self (respell_batch)
