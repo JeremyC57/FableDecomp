@@ -1,0 +1,2 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0040fe60	B4SR	self	self	hand_port	?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z	0040fe60	

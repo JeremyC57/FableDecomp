@@ -1,0 +1,23 @@
+0040fe60 EQUAL LEAFEQ PASS (129 bytes, 1 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+0045c95a EQUAL LEAFEQ PASS (175 bytes, 5 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+00463d18 EQUAL LEAFEQ PASS (179 bytes, 5 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+00466aa7 EQUAL LEAFEQ PASS (144 bytes, 3 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+00469381 EQUAL LEAFEQ PASS (180 bytes, 6 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+0046fa94 EQUAL LEAFEQ PASS (175 bytes, 5 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+00472896 EQUAL LEAFEQ PASS (233 bytes, 12 relocations, map 2 lines) | NEQ at HEAD 2, new 1
+004e50c0 EQUAL LEAFEQ PASS (176 bytes, 5 relocations, map 2 lines) | NEQ at HEAD 2, new 0
+004e52f0 EQUAL LEAFEQ PASS (175 bytes, 5 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+004e5673 EQUAL LEAFEQ PASS (179 bytes, 5 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+004e5a76 EQUAL LEAFEQ PASS (171 bytes, 5 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+004e62ca EQUAL LEAFEQ PASS (179 bytes, 5 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+004e7a9f EQUAL LEAFEQ PASS (179 bytes, 5 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+004e9393 EQUAL LEAFEQ PASS (175 bytes, 5 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+004e9642 EQUAL LEAFEQ PASS (460 bytes, 7 relocations, map 2 lines) | NEQ at HEAD 2, new 0
+004ec8c2 EQUAL LEAFEQ PASS (243 bytes, 10 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00520670 EQUAL LEAFEQ PASS (1524 bytes, 65 relocations, map 2 lines) | NEQ at HEAD 2, new 2, reached copy with no address: ??_GCMemoryDataInputStream@@UAEPAXI@Z ?GetPosition@CDataInputStream@@UBEKXZ
+00521620 EQUAL LEAFEQ PASS (1129 bytes, 44 relocations, map 2 lines) | NEQ at HEAD 3, new 3
+00632830 EQUAL LEAFEQ PASS (196 bytes, 5 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+006dcfa0 EQUAL LEAFEQ PASS (536 bytes, 14 relocations, map 2 lines) | NEQ at HEAD 7, new 6
+008008b0 EQUAL LEAFEQ PASS (420 bytes, 21 relocations, map 20 lines) | NEQ at HEAD 1, new 1, reached copy with no address: ??$__uninitialized_copy@PAU?$pair@VC2DVector@@E@std@@PAU12@@std@@YAPAU?$pair@VC2DVector@@E@0@PAU10@00ABU__false_type@0@@Z ??$__uninitialized_fill_n@PAU?$pair@VC2DVector@@E@std@@IU12@@std@@YAPAU?$pair@VC2DVector@@E@0@PAU10@IABU10@ABU__false_type@0@@Z
+00b22670 EQUAL LEAFEQ PASS (1217 bytes, 49 relocations, map 20 lines) | NEQ at HEAD 2, new 2
+LEAFEQ 22 rows, 0 not equal
