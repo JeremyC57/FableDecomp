@@ -1,0 +1,79 @@
+diff --git a/rebuild/src/compiled/00/6a/CMessageEventFilterIsOriginatedByThing_operator_006af1e0.cpp b/rebuild/src/compiled/00/6a/CMessageEventFilterIsOriginatedByThing_operator_006af1e0.cpp
+index cabc43d507..93203329b7 100644
+--- a/rebuild/src/compiled/00/6a/CMessageEventFilterIsOriginatedByThing_operator_006af1e0.cpp
++++ b/rebuild/src/compiled/00/6a/CMessageEventFilterIsOriginatedByThing_operator_006af1e0.cpp
+@@ -1,17 +1,27 @@
+-class CMessageEvent { public:
+-    char pad[0x28];
+-    unsigned int originatorType;   // +0x28
+-    unsigned int originatorId;     // +0x2c
+-};
++// CMessageEventFilter_IsTargettedAtThing::operator()(const CMessageEvent&) const -- true when the event's target UID equals the filter's thing UID
++// Leaf: ??RCMessageEventFilter_IsTargettedAtThing@@QBE_NABVCMessageEvent@@@Z
++// Name fix (PB1, kit PB1_MAPRESP_1): self respelt from the made-up ??RCMessageEventFilter_IsOriginatedByThing@@QAE_NPAVCMessageEvent@@@Z to
++//   the Ego_r.pdb / FableWin.pdb spelling the symbol map gives here (tier P1/P2) and the landed callers 0x008D46D0, 0x00911240 and
++//   0x0091A5B0 already bind. Ego_r.pdb's CMessageEvent layout puts TargetUID (ulong64) at +0x28, the two words this compares, which
++//   confirms the target filter (the old model called them originator fields; OriginatorUID is +0x20).
++// Retail: compares the event's +0x28 / +0x2C words with the filter's two words (low word first, short-circuit).
++// Shared header: engine/CMessageEventFilters.h's CMessageEventFilter_IsTargettedAtThing (both PDB complete types: unary_function base,
++//   UID as unsigned __int64) with operator() declared out of line (FABLE_RETAIL_MINION_SINGLE_TARGET_PREDICATE_PASS29); the row defines it.
++//   `event.TargetUID == UID` keeps retail's operand order (the event's word is loaded first); the 64-bit compare emits the two short-circuit
++//   word compares.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CMESSAGEEVENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT
++#define FABLE_RETAIL_MINION_SINGLE_TARGET_PREDICATE_PASS29
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCBase.h"
++#include "engine/CThing.h"
++#include "engine/CMessageEvent.h"
++#include "engine/CMessageEventFilters.h"
+ 
+-class CMessageEventFilter_IsOriginatedByThing { public:
+-    unsigned int type;   // +0x00
+-    unsigned int id;     // +0x04
+-    bool operator()(CMessageEvent* ev);
+-};
+-
+-bool CMessageEventFilter_IsOriginatedByThing::operator()(CMessageEvent* ev)
++bool CMessageEventFilter_IsTargettedAtThing::operator()(const CMessageEvent& event) const
+ {
+-    return ev->originatorType == this->type
+-        && ev->originatorId == this->id;
+-}
+\ No newline at end of file
++    return event.TargetUID == UID;
++}
+diff --git a/rebuild/src/compiled/00/7e/CPersistTraitsCDefString_TransferOut_007e3930.cpp b/rebuild/src/compiled/00/7e/CPersistTraitsCDefString_TransferOut_007e3930.cpp
+index 6c13a87c25..1a7edab5bc 100644
+--- a/rebuild/src/compiled/00/7e/CPersistTraitsCDefString_TransferOut_007e3930.cpp
++++ b/rebuild/src/compiled/00/7e/CPersistTraitsCDefString_TransferOut_007e3930.cpp
+@@ -1,4 +1,9 @@
+ // CPersistTraits<CDefString>::TransferOut(CPersistContext*, CCharString*, const CDefString*) -- append the def string's text to the text save, quoted
++// Leaf: ?TransferOut@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCDefString@@@Z
++// Name fix (PB1, kit PB1_MAPRESP_1): self respelt from the pointer form
++//   ?TransferOut@?$CPersistTraits@VCDefString@@@@QAEXPAVCPersistContext@@PAVCCharString@@PBVCDefString@@@Z to the Ego_r.pdb / FableWin.pdb
++//   reference form ?TransferOut@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCDefString@@@Z (symbol map P1/P2)
++//   that the landed caller 0x007E3900 already binds (same code). 0x00F334A0 still binds a third made-up spelling (unchanged).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007E3930, 149 bytes (+ int3 padding), `ret 0Ch` (__fastcall, the empty traits `this` is unused).
+ // Callees: CDefStringTable::GetString(long) @ 0x009D49B0 on GDefStringTable 0x013CA828 (hidden CCharString result),
+ //   CCharString::CCharString(const char*, long) @ 0x0099EBF0, operator+(const CCharString&, const char*) @ 0x0099F600,
+@@ -32,11 +37,11 @@ class CDefString { public:
+ 
+ template<class T> struct CPersistTraits;
+ template<> struct CPersistTraits<CDefString> {
+-    void TransferOut(CPersistContext* context, CCharString* out, const CDefString* value);
++    void TransferOut(CPersistContext& context, CCharString& out, const CDefString& value);
+ };
+ 
+-void CPersistTraits<CDefString>::TransferOut(CPersistContext* context, CCharString* out, const CDefString* value)
++void CPersistTraits<CDefString>::TransferOut(CPersistContext& context, CCharString& out, const CDefString& value)
+ {
+-    CCharString text = GDefStringTable.GetString(value->Index);
+-    *out += CCharString("") + "\"" + text + "\"";
++    CCharString text = GDefStringTable.GetString(value.Index);
++    out += CCharString("") + "\"" + text + "\"";
+ }
+\ No newline at end of file

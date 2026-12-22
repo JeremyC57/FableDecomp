@@ -1,0 +1,4 @@
+old	new	address	note
+?UnloadBoneConfigs@CSkeletalMorphResourceManager@@QAEXXZ	?ResetRenderLists@CEngineScene@@QAEXXZ	00b93df0	the self (respell_batch)
+?ReleaseFileBlockLoad@CLandscapeBackgroundLoadTask@@QAEXXZ	?ReleaseFileBlockLoad@CEngineLandscapeMap@@QAEXXZ	00bdc000	the self (respell_batch)
+??0CEnginePrimitiveOcclusionManager@@QAE@XZ	??0COcclusion_00c21ba0@@QAE@XZ	00c34320	the self (respell_batch)

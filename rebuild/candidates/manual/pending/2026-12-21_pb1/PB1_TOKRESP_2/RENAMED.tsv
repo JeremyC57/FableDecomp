@@ -1,0 +1,4 @@
+old_symbol	target
+?UnloadBoneConfigs@CSkeletalMorphResourceManager@@QAEXXZ	00b93df0
+?ReleaseFileBlockLoad@CLandscapeBackgroundLoadTask@@QAEXXZ	00bdc000
+??0CEnginePrimitiveOcclusionManager@@QAE@XZ	00c34320

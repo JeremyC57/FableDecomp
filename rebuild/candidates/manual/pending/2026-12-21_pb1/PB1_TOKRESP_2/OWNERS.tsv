@@ -1,0 +1,4 @@
+address	leaf
+00b93df0	?ResetRenderLists@CEngineScene@@QAEXXZ
+00bdc000	?ReleaseFileBlockLoad@CEngineLandscapeMap@@QAEXXZ
+00c34320	??0COcclusion_00c21ba0@@QAE@XZ
