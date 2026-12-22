@@ -1,0 +1,11 @@
+address	field	old	new	evidence
+00c10820	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte form that calls the destructor; VC7.1 emits it only under /EHsc (without: 31 bytes, destructor expanded)
+00c10840	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte form that calls the destructor; VC7.1 emits it only under /EHsc (without: 31 bytes, destructor expanded)
+00c10860	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte form that calls the destructor; VC7.1 emits it only under /EHsc (without: 31 bytes, destructor expanded)
+00c2a690	CompilerFlags	-	/O2 /Oy /W3 /EHsc	the row is now the unit of 0x00C2A7F0 (Option S), which is built with /EHsc
+00c2a6b0	CompilerFlags	-	/O2 /Oy /W3 /EHsc	the row is now the unit of 0x00C2A840 (Option S), which is built with /EHsc
+00c2ab50	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte form that calls the destructor; VC7.1 emits it only under /EHsc (without: 31 bytes, destructor expanded)
+00c2abb0	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte form that calls the destructor; VC7.1 emits it only under /EHsc (without: 31 bytes, destructor expanded)
+00c2abe0	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte form that calls the destructor; VC7.1 emits it only under /EHsc (without: 31 bytes, destructor expanded)
+00c2ac30	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte form that calls the destructor; VC7.1 emits it only under /EHsc (without: 31 bytes, destructor expanded)
+00c2ac80	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte form that calls the destructor; VC7.1 emits it only under /EHsc (without: 31 bytes, destructor expanded)
