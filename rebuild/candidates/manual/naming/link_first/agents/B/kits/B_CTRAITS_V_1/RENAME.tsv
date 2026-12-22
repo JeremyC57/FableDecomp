@@ -1,0 +1,7 @@
+old	new	address	note
+?push_back@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z	?push_back@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z	007748e0	the call / reference to 0x00777F80 (respell_batch)
+?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD0@Z	?assign@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD0@Z	007748e0	the call / reference to 0x005693B0 (respell_batch)
+?reserve@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z	?reserve@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z	007748e0	the call / reference to 0x00777DB0 (respell_batch)
+?push_back@basic_string@std@@QAEXD@Z	?push_back@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z	00777f80	the self (respell_batch)
+?reserve@basic_string@std@@QAEXI@Z	?reserve@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z	00777f80	the call / reference to 0x00777DB0 (respell_batch)
+?size@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEIXZ	?size@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEIXZ	0099b220	a definition inside the object with no retail target (HAND, map only) (respell_batch)

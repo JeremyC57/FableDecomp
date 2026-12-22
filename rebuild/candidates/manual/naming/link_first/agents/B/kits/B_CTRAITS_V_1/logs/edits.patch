@@ -1,0 +1,617 @@
+diff --git a/rebuild/src/compiled/00/77/CTCShop_AddSaleItemPlacesFromThing_007748e0.cpp b/rebuild/src/compiled/00/77/CTCShop_AddSaleItemPlacesFromThing_007748e0.cpp
+index 3e66571ad3..1fb038f587 100644
+--- a/rebuild/src/compiled/00/77/CTCShop_AddSaleItemPlacesFromThing_007748e0.cpp
++++ b/rebuild/src/compiled/00/77/CTCShop_AddSaleItemPlacesFromThing_007748e0.cpp
+@@ -39,14 +39,30 @@ extern "C" __declspec(noreturn) void __cdecl abort();
+ 
+ namespace std {
+ 
+-template <class _CharT> struct char_traits;
+-template <> struct char_traits<char> {
++template <class _CharT> class char_traits;
++template <> class char_traits<char> {
+ public:
+     typedef char char_type;
+     static void assign(char& __c1, const char& __c2) { __c1 = __c2; }
+     static unsigned int length(const char* __s) { return strlen(__s); }
++    static char* move(char* __s1, const char* __s2, unsigned int __n)
++    {
++        return (__n == 0 ? __s1 : (char*)memmove(__s1, __s2, __n * sizeof(char)));
++    }
+ };
+ 
++// char_traits<char>::copy, file-local here: its home 0x00564D50 is a strong definition, so a member with a body in this file would define it twice.
++static inline char* __traits_copy(char* __s1, const char* __s2, unsigned int __n)
++{
++    return (__n == 0 ? __s1 : (char*)memcpy(__s1, __s2, __n * sizeof(char)));
++}
++template <class _Iter> inline int distance(const _Iter& __first, const _Iter& __last) { return __last - __first; }
++FABLE_FORCEINLINE void* __ucopy_trivial(const void* __first, const void* __last, void* __result)
++{
++    return (__last == __first) ? __result :
++        ((char*)memmove(__result, __first, ((const char*)__last - (const char*)__first))) +
++        ((const char*)__last - (const char*)__first);
++}
+ inline char* uninitialized_copy(const char* __first, const char* __last, char* __result)
+ {
+     return (char*)__copy_trivial(__first, __last, __result);
+@@ -110,6 +126,7 @@ public:
+     const _CharT* c_str() const { return this->_M_start; }
+ 
+     size_type size() const { return this->_M_finish - this->_M_start; }
++    size_type capacity() const { return (this->_M_end_of_storage._M_data - this->_M_start) - 1; }
+     const _CharT& operator[](size_type __n) const { return *(this->_M_start + __n); }
+     void reserve(size_type __res_arg = 0);                                             // 0x00777DB0 (same-TU stand-in below)
+     void push_back(_CharT __c)
+@@ -122,6 +139,28 @@ public:
+     }
+     _Self& operator+=(_CharT __c) { push_back(__c); return *this; }
+ 
++    typedef _CharT* iterator;
++    iterator begin() { return this->_M_start; }
++    iterator end() { return this->_M_finish; }
++    iterator erase(iterator __first, iterator __last)
++    {
++        if (__first != __last) {
++            // The move includes the terminating _CharT().
++            _Traits::move(__first, __last, (this->_M_finish - __last) + 1);
++            _CharT* __new_finish = this->_M_finish - (__last - __first);
++            this->_M_finish = __new_finish;
++        }
++        return __first;
++    }
++private:
++    template <class _ForwardIter>
++    _Self& append(_ForwardIter __first, _ForwardIter __last, const forward_iterator_tag&);   // <const char*> 0x00567D60
++public:
++    template <class _InputIter> _Self& append(_InputIter __first, _InputIter __last)
++    {
++        return append(__first, __last, forward_iterator_tag());
++    }
++
+     template <class _ForwardIter>
+     void _M_range_initialize(_ForwardIter __f, _ForwardIter __l, const forward_iterator_tag&)
+     {
+@@ -160,23 +199,54 @@ void basic_string<_CharT, _Traits, _Alloc>::reserve(size_type __res_arg)
+     this->_M_finish = __new_finish;
+     this->_M_end_of_storage._M_data = __new_start + __n;
+ }
+-// Same-TU stand-in for basic_string<char>::assign(const char*, const char*) 0x005693B0 (STLport: copy over the prefix, then
+-// erase the tail or append the rest): with a body VC7.1 knows the only escape of the string's address is to its own members,
++// basic_string<char>::assign(const char*, const char*) 0x005693B0, STLport's body (the text of the landed row; the emitted copy is
++// identical to it): with a body VC7.1 knows the only escape of the string's address is to its own members,
+ // as retail's LTCG did, so the dead constructor stores go and the storage pointers live in registers.
+ template <class _CharT, class _Traits, class _Alloc>
+ basic_string<_CharT, _Traits, _Alloc>& basic_string<_CharT, _Traits, _Alloc>::assign(const _CharT* __f, const _CharT* __l)
+ {
+-    unsigned int __n = __l - __f;
+-    if (__n <= size()) {
+-        memmove(this->_M_start, __f, __n);
+-        this->_M_finish = this->_M_start + __n;
+-    } else {
+-        if (this->_M_end_of_storage._M_data - this->_M_start <= (int)__n)
+-            reserve(__n);
+-        memmove(this->_M_start, __f, __n);
+-        this->_M_finish = this->_M_start + __n;
++    int __n = __l - __f;
++    if ((size_type)__n <= size()) {
++        __traits_copy(this->_M_start, __f, __n);
++        erase(begin() + __n, end());
++    }
++    else {
++        __traits_copy(this->_M_start, __f, size());
++        append(__f + size(), __l);
++    }
++    return *this;
++}
++// 0x00567D60, STLport's body (the text of the landed row): only a visible body tells VC7.1 that assign's call keeps no pointer.
++template <class _CharT, class _Traits, class _Alloc> template <class _ForwardIter>
++basic_string<_CharT, _Traits, _Alloc>& basic_string<_CharT, _Traits, _Alloc>::append(_ForwardIter __first, _ForwardIter __last,
++                                                                                    const forward_iterator_tag&)
++{
++    if (__first != __last) {
++        const size_type __old_size = size();
++        int __n = distance(__first, __last);
++        if ((size_type)__n > this->max_size() || __old_size > this->max_size() - (size_type)__n)
++            this->_M_throw_length_error();
++        if (__old_size + __n > capacity()) {
++            const size_type __len = __old_size + (max)(__old_size, (size_type)__n) + 1;
++            _CharT* __new_start = this->_M_end_of_storage.allocate(__len);
++            _CharT* __new_finish = __new_start;
++            __new_finish = (_CharT*)__ucopy_trivial(this->_M_start, this->_M_finish, __new_start);
++            __new_finish = (_CharT*)__ucopy_trivial(__first, __last, __new_finish);
++            _M_construct_null(__new_finish);
++            this->_M_deallocate_block();
++            this->_M_start = __new_start;
++            this->_M_finish = __new_finish;
++            this->_M_end_of_storage._M_data = __new_start + __len;
++        }
++        else {
++            _ForwardIter __f1 = __first;
++            ++__f1;
++            __ucopy_trivial(__f1, __last, this->_M_finish + 1);
++            _M_construct_null(this->_M_finish + __n);
++            *this->_M_finish = *__first;
++            this->_M_finish += __n;
++        }
+     }
+-    _M_terminate_string();
+     return *this;
+ }
+ #pragma auto_inline(on)
+@@ -227,7 +297,7 @@ private:
+ };
+ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+ public:
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }          // FableWin: Get
+ };
+ struct CObjectNode {                                    // STLport list node of CIntelligentPointer<CThing>
+     CObjectNode* _M_next;
+@@ -267,7 +337,7 @@ void CTCShop::AddSaleItemPlacesFromThing(const CThing* thing)
+     if (thing->HasTC(0x21)) {
+         const CTCThingOwner* owner = (const CTCThingOwner*)thing->GetTC(0x21);
+         for (CObjectNode* node = owner->ObjectList->_M_next; node != owner->ObjectList; node = node->_M_next)
+-            AddSaleItemPlacesFromThing(node->_M_data.GetPItem());
++            AddSaleItemPlacesFromThing(node->_M_data.Get());
+     }
+     if (thing->HasTC(0x5b)) {
+         const NGraphicAppearance::CTCGraphicAppearance* appearance =
+diff --git a/rebuild/src/compiled/00/77/stdbasicstringchar_pushback_00777f80.cpp b/rebuild/src/compiled/00/77/stdbasicstringchar_pushback_00777f80.cpp
+index 533e84a1aa..6d36c2ddc4 100644
+--- a/rebuild/src/compiled/00/77/stdbasicstringchar_pushback_00777f80.cpp
++++ b/rebuild/src/compiled/00/77/stdbasicstringchar_pushback_00777f80.cpp
+@@ -1,41 +1,14 @@
+ // std::basic_string<char>::push_back(char c) -- STLport string push_back: grow to size + max(size, 1) through reserve when the block is full, then store the character and move the terminator
+-// Leaf: ?push_back@
++// Leaf: ?push_back@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00777F80, 84 bytes (+ int3 padding), thiscall `ret 4`.
+-// Callee: basic_string<char>::reserve(size_type) @ 0x00777DB0 (this chunk).
++// Callee: basic_string<char>::reserve(size_type) @ 0x00777DB0.
+ // Callers: 0x007749F4, 0x00774AAB, 0x00774AB5, 0x00841AD8.
+ // Label correction: catalogued as `CCharString_PushBack_Char`; the body is STLport `basic_string<char>::push_back`.
+ // Layout: STLport _String_base<char> {_M_start, _M_finish, _M_end_of_storage} (12 bytes).
+ // Shape: STLport 4.x verbatim: `if (_M_finish + 1 == _M_end_of_storage._M_data) reserve(size() + (max)(size(),
+ //   size_type(1))); _M_construct_null(_M_finish + 1); _Traits::assign(*_M_finish, c); ++_M_finish;` -- `max` takes both
+ //   arguments by reference, so the constant 1 and the size get the two frame words (`mov [esp+4],1`).
+-namespace std {
++// Form: the member of stlport/fable_string.h, explicitly instantiated, as in 0x005693B0. Its copy is pick-any, like those of its callers.
++#include "stlport/fable_string.h"
+ 
+-template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+-
+-struct char_traits {
+-    static void assign(char& __c1, const char& __c2) { __c1 = __c2; }
+-};
+-
+-class basic_string {
+-public:
+-    typedef unsigned int size_type;
+-    char* _M_start;
+-    char* _M_finish;
+-    char* _M_end_of_storage;
+-
+-    size_type size() const { return _M_finish - _M_start; }
+-    void _M_construct_null(char* __p) { *__p = 0; }
+-    void reserve(size_type __res_arg);                                           // 0x00777DB0
+-    void push_back(char __c);
+-};
+-
+-void basic_string::push_back(char __c)
+-{
+-    if (_M_finish + 1 == _M_end_of_storage)
+-        reserve(size() + (max)(size(), size_type(1)));
+-    _M_construct_null(_M_finish + 1);
+-    char_traits::assign(*_M_finish, __c);
+-    ++_M_finish;
+-}
+-
+-}
+\ No newline at end of file
++template void std::basic_string<char>::push_back(char);
+diff --git a/rebuild/src/compiled/00/99/CWideString_GetLength_0099b220.cpp b/rebuild/src/compiled/00/99/CWideString_GetLength_0099b220.cpp
+index 6ba4b66db7..4dc3d43310 100644
+--- a/rebuild/src/compiled/00/99/CWideString_GetLength_0099b220.cpp
++++ b/rebuild/src/compiled/00/99/CWideString_GetLength_0099b220.cpp
+@@ -13,7 +13,7 @@ typedef unsigned short wchar_t;
+ #define _WCHAR_T_DEFINED
+ #endif
+ namespace std {
+-template <class _CharT> struct char_traits { };
++template <class _CharT> class char_traits { };
+ template <class _Tp> class allocator { };
+ template <class _CharT, class _Traits, class _Alloc>
+ class basic_string {
+diff --git a/rebuild/tests/00/77/CTCShop_AddSaleItemPlacesFromThing_007748e0_test.cpp b/rebuild/tests/00/77/CTCShop_AddSaleItemPlacesFromThing_007748e0_test.cpp
+index 0ac2cc7970..72b7f09662 100644
+--- a/rebuild/tests/00/77/CTCShop_AddSaleItemPlacesFromThing_007748e0_test.cpp
++++ b/rebuild/tests/00/77/CTCShop_AddSaleItemPlacesFromThing_007748e0_test.cpp
+@@ -1,5 +1,6 @@
+ // Test for 0x007748E0 CTCShop::AddSaleItemPlacesFromThing: a shop thing owning a dead thing and a stall whose graphic
+ // appearance answers four of the twenty dummy-object names; checks recursion, the name sequence and the collected places.
++// Links the row's object: the function, its STLport string members and LowerBound come from there.
+ #include "fable_compiler.h"
+ #include <string.h>
+ 
+@@ -11,179 +12,6 @@
+ #define __cdecl
+ #endif
+ 
+-namespace std {
+-
+-template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+-
+-struct input_iterator_tag { input_iterator_tag() { } };
+-struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() { } };
+-
+-template <class _CharT> struct char_traits;
+-template <> struct char_traits<char> {
+-public:
+-    typedef char char_type;
+-    static void assign(char& __c1, const char& __c2) { __c1 = __c2; }
+-    static unsigned int length(const char* __s) { return strlen(__s); }
+-};
+-
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-    allocator(const allocator&) { }
+-    _Tp* allocate(unsigned int __n, const void* = 0) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-};
+-
+-inline void* __copy_trivial(const void* __first, const void* __last, void* __result)
+-{
+-    return (__last == __first) ? __result
+-        : ((char*)memmove(__result, __first, ((const char*)__last - (const char*)__first))) +
+-          ((const char*)__last - (const char*)__first);
+-}
+-inline char* uninitialized_copy(const char* __first, const char* __last, char* __result)
+-{
+-    return (char*)__copy_trivial(__first, __last, __result);
+-}
+-
+-template <class _Tp, class _Alloc> class _String_base {
+-public:
+-    typedef _Alloc allocator_type;
+-    _Tp* _M_start;                                                                     // +0x00
+-    _Tp* _M_finish;                                                                    // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;                            // +0x08
+-    unsigned int max_size() const { return ((unsigned int)-1 / sizeof(_Tp)) - 1; }
+-    void _M_allocate_block(unsigned int __n)
+-    {
+-        if ((__n <= (max_size() + 1)) && (__n > 0)) {
+-            _M_start = _M_end_of_storage.allocate(__n);
+-            _M_finish = _M_start;
+-            _M_end_of_storage._M_data = _M_start + __n;
+-        }
+-        else
+-            _M_throw_length_error();
+-    }
+-    void _M_deallocate_block() { _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start); }
+-    __declspec(noreturn) void _M_throw_length_error() const;                           // 0x00565A30
+-    _String_base(const allocator_type& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, (_Tp*)0) { }
+-    _String_base(const allocator_type& __a, unsigned int __n)
+-        : _M_start(0), _M_finish(0), _M_end_of_storage(__a, (_Tp*)0)
+-    {
+-        _M_allocate_block(__n);
+-    }
+-    ~_String_base() { _M_deallocate_block(); }
+-};
+-
+-template <class _CharT, class _Traits = char_traits<_CharT>, class _Alloc = allocator<_CharT> >
+-class basic_string : protected _String_base<_CharT, _Alloc> {
+-public:
+-    typedef unsigned int size_type;
+-    typedef basic_string<_CharT, _Traits, _Alloc> _Self;
+-    typedef typename _String_base<_CharT, _Alloc>::allocator_type allocator_type;
+-    enum { _DEFAULT_SIZE = 8 };
+-
+-    allocator_type get_allocator() const { return this->_M_end_of_storage; }
+-    basic_string() : _String_base<_CharT, _Alloc>(allocator_type())                   // STLport 4.6 _string.c
+-    {
+-        this->_M_start = this->_M_end_of_storage.allocate(8);
+-        this->_M_finish = this->_M_start;
+-        this->_M_end_of_storage._M_data = this->_M_start + 8;
+-        _M_terminate_string();
+-    }
+-    basic_string(const _Self& __s) : _String_base<_CharT, _Alloc>(__s.get_allocator())
+-    {
+-        _M_range_initialize(__s._M_start, __s._M_finish);
+-    }
+-    basic_string(const _CharT* __s) : _String_base<_CharT, _Alloc>(allocator_type())
+-    {
+-        _M_range_initialize(__s, __s + _Traits::length(__s));
+-    }
+-    ~basic_string() { }
+-    _Self& operator=(const _CharT* __s) { return assign(__s, __s + _Traits::length(__s)); }
+-    _Self& assign(const _CharT* __f, const _CharT* __l);                                   // 0x005693B0
+-    const _CharT* c_str() const { return this->_M_start; }
+-
+-    size_type size() const { return this->_M_finish - this->_M_start; }
+-    const _CharT& operator[](size_type __n) const { return *(this->_M_start + __n); }
+-    void reserve(size_type __res_arg = 0);                                             // 0x00777DB0 (same-TU stand-in below)
+-    void push_back(_CharT __c)
+-    {
+-        if (this->_M_finish + 1 == this->_M_end_of_storage._M_data)
+-            reserve(size() + (max)(size(), (size_type)1));
+-        _M_construct_null(this->_M_finish + 1);
+-        _Traits::assign(*(this->_M_finish), __c);
+-        ++this->_M_finish;
+-    }
+-    _Self& operator+=(_CharT __c) { push_back(__c); return *this; }
+-
+-    template <class _ForwardIter>
+-    void _M_range_initialize(_ForwardIter __f, _ForwardIter __l, const forward_iterator_tag&)
+-    {
+-        int __n = __l - __f;
+-        this->_M_allocate_block(__n + 1);
+-        this->_M_finish = uninitialized_copy(__f, __l, this->_M_start);
+-        _M_terminate_string();
+-    }
+-    template <class _InputIter> void _M_range_initialize(_InputIter __f, _InputIter __l)
+-    {
+-        _M_range_initialize(__f, __l, forward_iterator_tag());
+-    }
+-    void _M_construct_null(_CharT* __p) { *__p = _CharT(); }
+-    void _M_terminate_string() { _M_construct_null(this->_M_finish); }
+-};
+-
+-#pragma auto_inline(off)
+-template <class _Tp, class _Alloc>
+-void _String_base<_Tp, _Alloc>::_M_throw_length_error() const                         // 0x00565A30 (same-TU stand-in)
+-{
+-    puts("basic_string");
+-    abort();
+-}
+-template <class _CharT, class _Traits, class _Alloc>
+-void basic_string<_CharT, _Traits, _Alloc>::reserve(size_type __res_arg)              // 0x00777DB0 (landed body)
+-{
+-    if (__res_arg > this->max_size())
+-        this->_M_throw_length_error();
+-    size_type __n = (max)(__res_arg, size()) + 1;
+-    _CharT* __new_start = this->_M_end_of_storage.allocate(__n);
+-    _CharT* __new_finish = __new_start;
+-    __new_finish = uninitialized_copy(this->_M_start, this->_M_finish, __new_start);
+-    _M_construct_null(__new_finish);
+-    this->_M_deallocate_block();
+-    this->_M_start = __new_start;
+-    this->_M_finish = __new_finish;
+-    this->_M_end_of_storage._M_data = __new_start + __n;
+-}
+-// Same-TU stand-in for basic_string<char>::assign(const char*, const char*) 0x005693B0 (STLport: copy over the prefix, then
+-// erase the tail or append the rest): with a body VC7.1 knows the only escape of the string's address is to its own members,
+-// as retail's LTCG did, so the dead constructor stores go and the storage pointers live in registers.
+-template <class _CharT, class _Traits, class _Alloc>
+-basic_string<_CharT, _Traits, _Alloc>& basic_string<_CharT, _Traits, _Alloc>::assign(const _CharT* __f, const _CharT* __l)
+-{
+-    unsigned int __n = __l - __f;
+-    if (__n <= size()) {
+-        memmove(this->_M_start, __f, __n);
+-        this->_M_finish = this->_M_start + __n;
+-    } else {
+-        if (this->_M_end_of_storage._M_data - this->_M_start <= (int)__n)
+-            reserve(__n);
+-        memmove(this->_M_start, __f, __n);
+-        this->_M_finish = this->_M_start + __n;
+-    }
+-    _M_terminate_string();
+-    return *this;
+-}
+-#pragma auto_inline(on)
+-
+-typedef basic_string<char> string;
+-}
+-
+ class CTCBase;
+ class CCharString {
+ public:
+@@ -205,41 +33,13 @@ struct CInterfaceMap {                                  // CVectorMap<ETCInterfa
+     struct SEntry { long type; CTCBase* component; };
+     SEntry* first;
+     SEntry* last;
+-    const SEntry* LowerBound(const long* type) const;   // 0x004365B0
+ };
+-#pragma auto_inline(off)
+-// Same-TU stand-in for CVectorMap::LowerBound const 0x004365B0 (STLport lower_bound over the 8-byte entries; the landed
+-// 0x00848730 idiom): VC7.1 then knows the key's address does not escape and homes it in the dead argument slot like retail.
+-const CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const long* type) const
+-{
+-    const SEntry* it = first;
+-    int len = int(last - first);
+-    while (len > 0) {
+-        int half = len / 2;
+-        const SEntry* middle = it + half;
+-        if (middle->type < *type) {
+-            it = middle + 1;
+-            len = len - half - 1;
+-        } else
+-            len = half;
+-    }
+-    return it;
+-}
+-#pragma auto_inline(on)
+ class CThing { public:
+     unsigned char _pad00[0x20];
+     unsigned long m_presentBits[9];                     // +0x20 interface-present bitset (bitset<274>)
+     CInterfaceMap m_interfaces;                         // +0x44 Components
+     unsigned char _pad4c[0x91 - 0x4c];
+     unsigned char Dead : 1;                             // +0x91 bit 0
+-    FABLE_FORCEINLINE unsigned long HasTC(long type) const { return m_presentBits[type >> 5] & (1UL << (type & 31)); }
+-    FABLE_FORCEINLINE CTCBase* GetTC(long interfaceType) const
+-    {
+-        long type = interfaceType;
+-        const CInterfaceMap* map = &m_interfaces;
+-        const CInterfaceMap::SEntry* it = map->LowerBound(&type);
+-        return (it == map->last || interfaceType < it->type ? map->last : it)->component;
+-    }
+ };
+ class CBaseObject;
+ class CBaseObjectPointer;
+@@ -252,7 +52,6 @@ public:
+ };
+ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+ public:
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+ };
+ struct CObjectNode {                                    // STLport list node of CIntelligentPointer<CThing>
+     CObjectNode* _M_next;
+@@ -285,40 +84,6 @@ class CTCShop { public:
+     void AddSaleItemPlacesFromThing(const CThing* thing);
+ };
+ 
+-void CTCShop::AddSaleItemPlacesFromThing(const CThing* thing)
+-{
+-    if (thing == 0 || thing->Dead)
+-        return;
+-    if (thing->HasTC(0x21)) {
+-        const CTCThingOwner* owner = (const CTCThingOwner*)thing->GetTC(0x21);
+-        for (CObjectNode* node = owner->ObjectList->_M_next; node != owner->ObjectList; node = node->_M_next)
+-            AddSaleItemPlacesFromThing(node->_M_data.GetPItem());
+-    }
+-    if (thing->HasTC(0x5b)) {
+-        const NGraphicAppearance::CTCGraphicAppearance* appearance =
+-            (const NGraphicAppearance::CTCGraphicAppearance*)thing->GetTC(0x5b);
+-        for (long i = 0; i < 10; i++) {
+-            long number = i + 1;
+-            std::string name("GoodsPlace");
+-            if (number / 10)
+-                name.push_back((char)('0' + (number / 10) % 10));
+-            name.push_back((char)('0' + number % 10));
+-            CCharString placeName(name.c_str(), -1);
+-            GoodsPlace place;
+-            if (appearance->GetDummyObject(placeName, 0, 0, place.pos, place.rhset, 1.0f)) {
+-                GoodsPlaces.push_back(place);
+-            } else {
+-                name = "GOODS_PLACE_";
+-                name.push_back((char)('0' + (number / 10) % 10));
+-                name.push_back((char)('0' + number % 10));
+-                placeName = name.c_str();
+-                if (appearance->GetDummyObject(placeName, 0, 0, place.pos, place.rhset, 1.0f))
+-                    GoodsPlaces.push_back(place);
+-            }
+-        }
+-    }
+-}
+-
+ // ---- test doubles -------------------------------------------------------------------------------------------------------
+ CBaseIntelligentPointer::~CBaseIntelligentPointer() { }
+ CBaseObject* CBaseIntelligentPointer::GetPItem() const { return (CBaseObject*)PData; }
+diff --git a/rebuild/tests/00/77/stdbasicstringchar_pushback_00777f80_test.cpp b/rebuild/tests/00/77/stdbasicstringchar_pushback_00777f80_test.cpp
+index d57e631faa..d3c6c62921 100644
+--- a/rebuild/tests/00/77/stdbasicstringchar_pushback_00777f80_test.cpp
++++ b/rebuild/tests/00/77/stdbasicstringchar_pushback_00777f80_test.cpp
+@@ -1,45 +1,52 @@
+-// Behaviour test for 0x00777F80 STLport basic_string<char>::push_back
+-#include <cstdio>
+-#include <cstdlib>
+-#include <cstring>
+-
+-static int g_lengthErrors = 0;
+-struct CString {
+-    char* _M_start;
+-    char* _M_finish;
+-    char* _M_end_of_storage;
+-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
+-    void _M_throw_length_error() const { ++g_lengthErrors; }
+-    void reserve(unsigned int res)
+-    {
+-        if (res > 0xfffffffeu) { _M_throw_length_error(); return; }
+-        unsigned int sz = size();
+-        unsigned int n = (res < sz ? sz : res) + 1;
+-        char* ns = n != 0 ? (char*)std::malloc(n) : 0;
+-        char* nf = (_M_finish == _M_start) ? ns : (char*)std::memmove(ns, _M_start, _M_finish - _M_start) + (_M_finish - _M_start);
+-        *nf = 0;
+-        if (_M_start) std::free(_M_start);
+-        _M_start = ns; _M_finish = nf; _M_end_of_storage = ns + n;
+-    }
+-    void push_back(char c)
+-    {
+-        if (_M_finish + 1 == _M_end_of_storage) {
+-            unsigned int one = 1, sz = size();
+-            reserve(sz + (sz < one ? one : sz));
+-        }
+-        _M_finish[1] = 0;
+-        *_M_finish = c;
+-        ++_M_finish;
+-    }
+-    void Init() { _M_start = (char*)std::malloc(1); *_M_start = 0; _M_finish = _M_start; _M_end_of_storage = _M_start + 1; }
++// Test for 0x00777F80 std::basic_string<char>::push_back: links the row's object and appends one character at a time. Checks the text,
++// the terminator, each request the row makes of reserve (size + max(size, 1), only when the block is full) and the block that results.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++static int g_requests = 0;
++static unsigned int g_lastRequest = 0;
++namespace std {
++template <class _CharT> class char_traits { };
++template <class _Tp> class allocator { };
++template <class _CharT, class _Traits, class _Alloc> class basic_string {
++public:
++    _CharT* _M_start;
++    _CharT* _M_finish;
++    _CharT* _M_end_of_storage;
++    void push_back(_CharT __c);                                 // from the row's object
++    void reserve(unsigned int __n);                             // the row's callee 0x00777DB0
+ };
++template <class _CharT, class _Traits, class _Alloc> void basic_string<_CharT, _Traits, _Alloc>::reserve(unsigned int __n)
++{
++    ++g_requests; g_lastRequest = __n;
++    unsigned int size = _M_finish - _M_start;
++    _CharT* block = (_CharT*)malloc(__n + 1);
++    memcpy(block, _M_start, size); block[size] = 0; free(_M_start);
++    _M_start = block; _M_finish = block + size; _M_end_of_storage = block + __n + 1;
++}
++template class basic_string<char, char_traits<char>, allocator<char> >;
++}
++typedef std::basic_string<char, std::char_traits<char>, std::allocator<char> > CText;
++
+ int main()
+ {
+-    CString s; s.Init();
++    CText s;
++    s._M_start = (char*)malloc(1); *s._M_start = 0; s._M_finish = s._M_start; s._M_end_of_storage = s._M_start + 1;
+     const char* text = "weapon trail";
+-    for (const char* p = text; *p; ++p) s.push_back(*p);
+-    if (s.size() != 12 || std::strcmp(s._M_start, text) != 0) { std::printf("00777f80_TEST FAIL\n"); return 1; }
+-    if (s._M_end_of_storage - s._M_start != 17) { std::printf("00777f80_TEST FAIL\n"); return 1; }   /* blocks 2,3,5,9,17: size + max(size,1) + 1 */
+-    std::printf("00777f80_TEST PASS\n");
++    const int blocks[12] = { 2, 3, 5, 5, 9, 9, 9, 9, 17, 17, 17, 17 };
++    int ok = 1, requests = 0;
++    for (int i = 0; i < 12; ++i) {
++        char* before = s._M_start;
++        int full = s._M_finish + 1 == s._M_end_of_storage;
++        s.push_back(text[i]);
++        if (full) { ++requests; if (g_lastRequest != (unsigned int)(i + (i < 1 ? 1 : i))) ok = 0; }
++        else if (s._M_start != before) ok = 0;
++        if (g_requests != requests || s._M_finish - s._M_start != i + 1 || *s._M_finish != 0) ok = 0;
++        if (memcmp(s._M_start, text, i + 1) != 0) ok = 0;
++        if (s._M_end_of_storage - s._M_start != blocks[i]) ok = 0;
++    }
++    if (strcmp(s._M_start, text) != 0) ok = 0;
++    free(s._M_start);
++    printf(ok ? "00777f80_TEST PASS\n" : "00777f80_TEST FAIL\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/99/CWideString_GetLength_0099b220_test.cpp b/rebuild/tests/00/99/CWideString_GetLength_0099b220_test.cpp
+index 86d585dc32..4d49beeed8 100644
+--- a/rebuild/tests/00/99/CWideString_GetLength_0099b220_test.cpp
++++ b/rebuild/tests/00/99/CWideString_GetLength_0099b220_test.cpp
+@@ -1,7 +1,7 @@
+ // Link test for 0x0099B220: the source object's CWideString::GetLength counts wide characters (0 for no data).
+ #include <cstdio>
+ namespace std {
+-template <class _CharT> struct char_traits { };
++template <class _CharT> class char_traits { };
+ template <class _Tp> class allocator { };
+ template <class _CharT, class _Traits, class _Alloc>
+ class basic_string {

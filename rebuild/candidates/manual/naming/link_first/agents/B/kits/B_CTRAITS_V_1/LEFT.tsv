@@ -1,0 +1,4 @@
+owner	target	X	P	reason
+0083ebd0	0083ebd0	?toLowerCase@LHNetworkLib@@ (U)	the same under V	seven landed rows define it strongly, five of them differently; B_LHNET_1
+00841790	00841790	?find@?$basic_string@DU (U)	the same under V	four landed rows emit a different pick-any copy; B_LHNET_1. The U line of 00567120 stays with it
+00777db0	00777db0	?reserve@basic_string@std@@QAEXI@Z	?reserve@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z	00840740 emits a different pick-any copy and calls it; B_LHNET_1. The U line with witness 0083ebd0 stays with it
