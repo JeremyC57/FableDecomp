@@ -1,0 +1,3 @@
+symbol	reason
+?GetProgressDisplay@NProgressDisplay@@YI?AUProgressPointer@@XZ	respell_batch: the text census greps `NProgressDisplay::GetProgressDisplay`, which also matches 1 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x009EA060
+?SetProgressDisplay@NProgressDisplay@@YIXABUProgressPointer@@@Z	respell_batch: the text census greps `NProgressDisplay::SetProgressDisplay`, which also matches 2 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x009E9FD0

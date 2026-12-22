@@ -1,0 +1,17 @@
+action	symbol	target	witness	note
+delete	??0CCountedProgressDisplayPointer@@QAE@PAUCProgressDisplay@@@Z	00403d20	00413120	respell_batch NE3_LINK_ROWS_2: every binder of this spelling is respelt (00413120)
+delete	??0ProgressPointer@@QAE@PAVCAProgressDisplay@@@Z	00403d20	0049e7c0	respell_batch NE3_LINK_ROWS_2: every binder of this spelling is respelt (0049e7c0)
+delete	?GOldAutoSaveProgressDisplay@@3UCCountedPointer_CAProgressDisplay@@A	013b89e0	0049e8c0	respell_batch NE3_LINK_ROWS_2: every binder of this spelling is respelt (0049e8c0)
+delete	?GetProgressDisplay@NProgressDisplay@@YI?AUProgressPointer@@XZ	009ea060	0049e7c0	respell_batch NE3_LINK_ROWS_2: every binder of this spelling is respelt (0049e7c0)
+delete	?SetProgressDisplay@@YIXABUCCountedProgressDisplayPointer@@@Z	009e9fd0	00413120	respell_batch NE3_LINK_ROWS_2: every binder of this spelling is respelt (00413120)
+delete	?SetProgressDisplay@@YIXPAUCCountedPointer_CAProgressDisplay@@@Z	009e9fd0	0049e8c0	respell_batch NE3_LINK_ROWS_2: every binder of this spelling is respelt (0049e8c0)
+delete	?SetProgressDisplay@NProgressDisplay@@YIXABUProgressPointer@@@Z	009e9fd0	0049e7c0	respell_batch NE3_LINK_ROWS_2: every binder of this spelling is respelt (0049e7c0)
+delete	?gAutoSaveProgress_013b89c1@@3_NA	013b89c1	0049e7c0	respell_batch NE3_LINK_ROWS_2: every binder of this spelling is respelt (0049e7c0)
+delete	?gPreviousProgress_013b89e0@@3UProgressPointer@@A	013b89e0	0049e7c0	respell_batch NE3_LINK_ROWS_2: every binder of this spelling is respelt (0049e7c0)
+delete	?g_pointer_013b89e0@@3UCCountedPointerStatic@@A	013b89e0	01228c60	respell_batch NE3_LINK_ROWS_2: every binder of this spelling is respelt (01228c60)
+add	??0?$CCountedPointer@VCAProgressDisplay@@@@QAE@PAVCAProgressDisplay@@@Z	00403d20	00413120	respell_batch NE3_LINK_ROWS_2: the PDB spelling, bound by 00413120
+add	?SetProgressDisplay@NProgressDisplay@@YIXAAV?$CCountedPointer@VCAProgressDisplay@@@@@Z	009e9fd0	00413120	respell_batch NE3_LINK_ROWS_2: the PDB spelling, bound by 00413120
+add	?GetProgressDisplay@NProgressDisplay@@YI?AV?$CCountedPointer@VCAProgressDisplay@@@@XZ	009ea060	0049e7c0	respell_batch NE3_LINK_ROWS_2: the PDB spelling, bound by 0049e7c0
+add	?GOldAutoSaveProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A	013b89e0	0049e7c0	respell_batch NE3_LINK_ROWS_2: the PDB spelling, bound by 0049e7c0
+delete	?g_FableProgressDisplayObject_013CAA38@@3PAUCProgressDisplay@@A	013caa38	009e9fd0
+delete	?g_FableProgressDisplayReference_013CAA3C@@3PAUFableReferenceCount@@A	013caa3c	009e9fd0

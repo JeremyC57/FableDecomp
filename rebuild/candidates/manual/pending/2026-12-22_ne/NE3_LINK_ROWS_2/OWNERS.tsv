@@ -1,0 +1,8 @@
+address	leaf
+00413120	?SetupProgressDisplay@CGameInitialiser@@QAE_NXZ
+0049e7c0	?StartAutoSaveProgress@CWorld@@IAEXXZ
+0049e8c0	?StopAutoSaveProgress@CWorld@@IAEXXZ
+0121a420	_$E1
+012241b0	_$E1
+01228c60	_$E2
+0122a890	_$E2

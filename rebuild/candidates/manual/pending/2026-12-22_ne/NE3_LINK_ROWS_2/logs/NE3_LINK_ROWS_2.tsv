@@ -1,0 +1,9 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00403d20	HAND	binding	binding	respell_existing_model	??0?$CCountedPointer@VCAProgressDisplay@@@@QAE@PAVCAProgressDisplay@@@Z	00413120,0049e7c0	
+0049e7c0	HAND	self	self	respell_existing_model	?StartAutoSaveProgress@CWorld@@IAEXXZ	0049e7c0	
+009e9fd0	HAND	binding	binding	respell_existing_model	?SetProgressDisplay@NProgressDisplay@@YIXAAV?$CCountedPointer@VCAProgressDisplay@@@@@Z	00413120,0049e7c0,0049e8c0	
+009ea060	HAND	binding	binding	respell_existing_model	?GetProgressDisplay@NProgressDisplay@@YI?AV?$CCountedPointer@VCAProgressDisplay@@@@XZ	0049e7c0	
+01228c60	HAND	self	self	respell_existing_model	_$E2	01228c60	
+0122a890	HAND	self	self	respell_existing_model	_$E2	0122a890	
+013b89c1	HAND	binding	binding	respell_existing_model	?g_bAutoSaveProgressShown@@3_NA	0049e7c0	
+013b89e0	HAND	binding	binding	respell_existing_model	?GOldAutoSaveProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A	0049e7c0,0049e8c0,01228c60	

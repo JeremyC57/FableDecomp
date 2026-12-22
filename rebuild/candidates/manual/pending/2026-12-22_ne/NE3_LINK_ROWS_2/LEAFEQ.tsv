@@ -1,0 +1,14 @@
+address	head_leaf	new_leaf	map_old	map_new
+00413120	?SetupProgressDisplay@CGameInitialiser@@QAE_NXZ	?SetupProgressDisplay@CGameInitialiser@@QAE_NXZ	??0CCountedProgressDisplayPointer@@QAE@PAUCProgressDisplay@@@Z	??0?$CCountedPointer@VCAProgressDisplay@@@@QAE@PAVCAProgressDisplay@@@Z
+00413120	?SetupProgressDisplay@CGameInitialiser@@QAE_NXZ	?SetupProgressDisplay@CGameInitialiser@@QAE_NXZ	?SetProgressDisplay@@YIXABUCCountedProgressDisplayPointer@@@Z	?SetProgressDisplay@NProgressDisplay@@YIXAAV?$CCountedPointer@VCAProgressDisplay@@@@@Z
+0049e7c0	?AutoSave_StartProgress@@YAXXZ	?StartAutoSaveProgress@CWorld@@IAEXXZ	??0ProgressPointer@@QAE@PAVCAProgressDisplay@@@Z	??0?$CCountedPointer@VCAProgressDisplay@@@@QAE@PAVCAProgressDisplay@@@Z
+0049e7c0	?AutoSave_StartProgress@@YAXXZ	?StartAutoSaveProgress@CWorld@@IAEXXZ	?SetProgressDisplay@NProgressDisplay@@YIXABUProgressPointer@@@Z	?SetProgressDisplay@NProgressDisplay@@YIXAAV?$CCountedPointer@VCAProgressDisplay@@@@@Z
+0049e7c0	?AutoSave_StartProgress@@YAXXZ	?StartAutoSaveProgress@CWorld@@IAEXXZ	?GetProgressDisplay@NProgressDisplay@@YI?AUProgressPointer@@XZ	?GetProgressDisplay@NProgressDisplay@@YI?AV?$CCountedPointer@VCAProgressDisplay@@@@XZ
+0049e7c0	?AutoSave_StartProgress@@YAXXZ	?StartAutoSaveProgress@CWorld@@IAEXXZ	?gAutoSaveProgress_013b89c1@@3_NA	?g_bAutoSaveProgressShown@@3_NA
+0049e7c0	?AutoSave_StartProgress@@YAXXZ	?StartAutoSaveProgress@CWorld@@IAEXXZ	?gPreviousProgress_013b89e0@@3UProgressPointer@@A	?GOldAutoSaveProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A
+0049e8c0	?StopAutoSaveProgress@CWorld@@IAEXXZ	?StopAutoSaveProgress@CWorld@@IAEXXZ	?SetProgressDisplay@@YIXPAUCCountedPointer_CAProgressDisplay@@@Z	?SetProgressDisplay@NProgressDisplay@@YIXAAV?$CCountedPointer@VCAProgressDisplay@@@@@Z
+0049e8c0	?StopAutoSaveProgress@CWorld@@IAEXXZ	?StopAutoSaveProgress@CWorld@@IAEXXZ	?GOldAutoSaveProgressDisplay@@3UCCountedPointer_CAProgressDisplay@@A	?GOldAutoSaveProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A
+0121a420	_$E1	_$E1
+012241b0	_$E1	_$E1
+01228c60	?Release_013b89e0@@YAXXZ	_$E2	?g_pointer_013b89e0@@3UCCountedPointerStatic@@A	?GOldAutoSaveProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A
+0122a890	?Release_013caa38@@YAXXZ	_$E2
