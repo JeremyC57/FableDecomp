@@ -2861,3 +2861,4 @@ date	account	item	kind	status	note
 2026-12-22	B	00c133d0,00c131c0,00c13310	naming	claimed	event follow-up to B_STRONG_31B: CNamedEntry in CSoundEventManager
 2026-12-22	B	rebuild/include/libpk/CSoundEventManager.h	naming	claimed	B_STRONG_31B: block FABLE_RETAIL_EVENT_LIST_PLAY_PASS33 and the two PlaySoundList declarations take CNamedEntry
 2026-12-22	B	012117d4,012117e6	naming	claimed	B_STRONG_31B: funclets and one comment of the event rows
+2026-12-22	B	00c6ad70,00c6ad90,00c6abf0,00c540f0	naming	claimed	B_SALREVERB_1: base classes CSalBaseReverb and CSalReverb
