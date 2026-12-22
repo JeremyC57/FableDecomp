@@ -1,0 +1,134 @@
+[gate_slot] slot 1 06:43:45 nice -n 10 bash tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh $S/wt_b7/rebuild/candidates/manual/pending/2026-12-22_b7/B_STRONG_33 $S/p9_b7/gate/B_STRONG_33
+[step 0] 06:43:45 +0s
+[step 0b] 06:44:17 +32s
+[step 0e] 06:44:37 +52s
+header snapshot: 20 staged sources / tests (0 new); HDR_AS_HEAD 20 rows
+[step 1] 06:44:38 +53s
+include_gate: 20 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 40 file(s)
+placeholder_gate: 20 staged files, 0 new placeholder identifiers
+[step 1e] 06:44:52 +67s
+header policy: 20 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 06:44:53 +68s
+catalog edits 2
+oracle edits 0
+rows: 0; owners: 20
+[step 2] 06:44:53 +68s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 06:44:56 +71s
+table lines 34 to apply; 0 adds already in the table
+{'rewitness': 4, 'delete': 18, 'add': 12} misses 0
+multi-target before 39 after 39 new []
+self_symbols lines added 1 replaced (in-place rows) 6
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 870, now 870; widened or new 0
+respelt selves 7; descriptive lines left on an old spelling 0
+[step 3d] 06:44:57 +72s
+orphan check: 24 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14805 live self addresses added)
+orphan check: 24 symbols lose their last address
+orphan check: 26594 landed candidate objects
+orphan check: preprocessor cache 26587 hits, 7 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 26588 hits, 6 compiled ($S/orphan_cache)
+  ??$GetAllLeafThings@VCThingMarker@@U?$CResultList@PAVCThingMarker@@@@VCThingFilter_HasTC@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_HasTC@@AAU?$CResultList@PAVCThingMarker@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetAllThings@VCThingCreatureBase@@U?$CResultVector@PAVCThingCreatureBase@@@@V?$CFilter_Bind3@VCThingFilter_IsHuman@@VCThingFilter_IsNot@@VCThingFilter_In2DRange@@@@@CThingSearchToolsMethods@@QAEXABV?$CFilter_Bind3@VCThingFilter_IsHuman@@VCThingFilter_IsNot@@VCThingFilter_In2DRange@@@@AAU?$CResultVector@PAVCThingCreatureBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetPBestLeafThing@V?$CFilter_Bind2@VCThingFilter_IsOnFire@@VCThingFilter_In2DRange@@@@VCThingCompare_Nearest@@VCThingBuilding@@@CThingSearchToolsMethods@@QAE_NABV?$CFilter_Bind2@VCThingFilter_IsOnFire@@VCThingFilter_In2DRange@@@@ABVCThingCompare_Nearest@@PAPAVCThingBuilding@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetPBestLeafThing@VCThingFilter_None@@VCThingCompare_Nearest@@VCThingDeadCreature@@@CThingSearchToolsMethods@@QAE_NABVCThingFilter_None@@ABVCThingCompare_Nearest@@PAPAVCThingDeadCreature@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetPBestThing@V?$CFilter_Bind3@VCThingFilter_ObjectHasProperty@@VCThingFilter_HasFreeActionPoint@@VCThingFilter_HasTC@@@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchToolsMethods@@QAE_NABV?$CFilter_Bind3@VCThingFilter_ObjectHasProperty@@VCThingFilter_HasFreeActionPoint@@VCThingFilter_HasTC@@@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CIntelligentPointerDead@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@UCMessageEventFilter_IsForThing@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindMostRecentMessage@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@V?$CMessageEventFilter_ThingSearchFilter@UCThingFilter_IsNotThing@@@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindMostRecentMessage@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindPCrate@CAIStateGroup_CarryCrateAndFollow@@QAEPAVCThingObject@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?FindThings@CThingSearchTools@@QBEXABUCThingFilter_And3@@AAUCThingPtrVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAllThings@CThingSearchTools@@QAEXABVCThingFilter_HasTC@@AAU?$list@PAVCThing@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAllThingsInRoughArea@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_HasTrackName@@AAUCThingPtrVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetEvent_008af0a0@CTCEntityEvents@@QAE_NPAPBVCEventHitBy@NEntityEvents@@ABVCEventFilter_None@3@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPBestLeafThing@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@UCThingFilter_IsBurning@@VCThingFilter_In2DRange@@@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPBestLeafThing@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@UCThingFilter_OnFire@@VCThingFilter_In2DRange@@@@ABVCThingCompare_Nearest@@PAPAVCThingBuilding@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPBestLeafThing@CThingSearchTools@@QBE_NABVCThingFilter_None@@ABVCThingCompare_Nearest@@PAPAVCThingDeadCreature@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPBestThing@CThingSearchTools@@QBE_NABV?$CFilter_Bind3@VCThingFilter_ObjectHasProperty@@VCThingFilter_HasFreeActionPoint@@VCThingFilter_HasTC@@@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPBestThing@CThingSearchTools@@QBE_NABVCThingFilter_HasDefGlobalIndex@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPBestThing@CThingSearchTools@@QBE_NABVCThingFilter_HasTC@@ABVCThingCompare_Nearest@@PAPAVCThingAICreature@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPBestThing_00935040@CThingSearchTools@@QBE_NABVCThingFilter_HasDefGlobalIndex@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StandAndAct@CAIStateGroup_TellStory@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StandAndAct@CAIStateGroup_TellStory@@QAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$CResultVector@PAVCThingCreatureBase@@@@QAEXPAPAVCThingCreatureBase@@ABQAV2@ABU__true_type@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 06:45:15 +90s
+# residual binders: 0
+[step 4] 06:45:33 +108s
+regrade 20 / 20 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 06:46:13 +148s
+[step 4w] 06:46:13 +148s
+datum witnesses: none
+[step 4p] 06:46:13 +148s
+einit proc anchors: none; einit thunks: none
+[step 5] 06:46:13 +148s
+005fbd90 no-home pick-any copies gained 30: booked and graded EQ 0, listed (unbooked, unreached) 30, stopping 0 (static / strong copies with no address, not graded: 0)
+00617860 no-home pick-any copies gained 13: booked and graded EQ 0, listed (unbooked, unreached) 13, stopping 0 (static / strong copies with no address, not graded: 0)
+0090c1a0 no-home pick-any copies gained 28: booked and graded EQ 0, listed (unbooked, unreached) 28, stopping 0 (static / strong copies with no address, not graded: 0)
+0090ee20 no-home pick-any copies gained 16: booked and graded EQ 0, listed (unbooked, unreached) 16, stopping 0 (static / strong copies with no address, not graded: 0)
+00911c20 no-home pick-any copies gained 36: booked and graded EQ 0, listed (unbooked, unreached) 36, stopping 0 (static / strong copies with no address, not graded: 0)
+00934920 no-home pick-any copies gained 47: booked and graded EQ 0, listed (unbooked, unreached) 47, stopping 0 (static / strong copies with no address, not graded: 0)
+00935ad0 no-home pick-any copies gained 26: booked and graded EQ 1, listed (unbooked, unreached) 25, stopping 0 (static / strong copies with no address, not graded: 0)
+00936070 no-home pick-any copies gained 10: booked and graded EQ 0, listed (unbooked, unreached) 10, stopping 0 (static / strong copies with no address, not graded: 0)
+00936210 no-home pick-any copies gained 28: booked and graded EQ 1, listed (unbooked, unreached) 27, stopping 0 (static / strong copies with no address, not graded: 0)
+00936950 no-home pick-any copies gained 11: booked and graded EQ 0, listed (unbooked, unreached) 11, stopping 0 (static / strong copies with no address, not graded: 0)
+00936a60 no-home pick-any copies gained 26: booked and graded EQ 0, listed (unbooked, unreached) 26, stopping 0 (static / strong copies with no address, not graded: 0)
+00942920 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00942d40 no-home pick-any copies gained 30: booked and graded EQ 0, listed (unbooked, unreached) 30, stopping 0 (static / strong copies with no address, not graded: 0)
+00942ee0 no-home pick-any copies gained 56: booked and graded EQ 0, listed (unbooked, unreached) 56, stopping 0 (static / strong copies with no address, not graded: 0)
+00943830 no-home pick-any copies gained 22: booked and graded EQ 0, listed (unbooked, unreached) 22, stopping 0 (static / strong copies with no address, not graded: 0)
+00965e80 no-home pick-any copies gained 11: booked and graded EQ 0, listed (unbooked, unreached) 11, stopping 0 (static / strong copies with no address, not graded: 0)
+00965f30 no-home pick-any copies gained 19: booked and graded EQ 0, listed (unbooked, unreached) 19, stopping 0 (static / strong copies with no address, not graded: 0)
+00965fb0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00977b10 no-home pick-any copies gained 47: booked and graded EQ 0, listed (unbooked, unreached) 47, stopping 0 (static / strong copies with no address, not graded: 0)
+00977c40 no-home pick-any copies gained 47: booked and graded EQ 0, listed (unbooked, unreached) 47, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 170 NOADDR 627 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 501 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 06:47:29 +224s
+vtgate2: 5 objects with a vftable, 5 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 06:47:34 +229s
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 7 new selves (orphan cache census)
+strong-definition pre-check: 20 row objects, 148 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 7 new selves (0 homes define no copy, 0 anonymous-namespace), 135 candidate objects read (2 landed compiled, 0 not compilable), 6 define the self: 6 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 06:48:40 +295s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 06:48:40 +295s
+rename equality 00942920: OBJEQ_RENAME PASS (1 map lines, 5 sections, 11 symbols)
+rename equality 00965fb0: OBJEQ_RENAME PASS (1 map lines, 10 sections, 17 symbols)
+[step 7d] 06:48:43 +298s
+leaf equality 005fbd90: LEAFEQ PASS (258 bytes, 15 relocations, map 3 lines)
+leaf equality 00617860: LEAFEQ PASS (129 bytes, 3 relocations, map 2 lines)
+leaf equality 0090c1a0: LEAFEQ PASS (293 bytes, 13 relocations, map 2 lines)
+leaf equality 0090ee20: LEAFEQ PASS (134 bytes, 5 relocations, map 3 lines)
+leaf equality 00911c20: LEAFEQ PASS (361 bytes, 16 relocations, map 2 lines)
+leaf equality 00934920: LEAFEQ PASS (853 bytes, 39 relocations, map 7 lines)
+leaf equality 00935ad0: LEAFEQ PASS (363 bytes, 20 relocations, map 7 lines)
+leaf equality 00936070: LEAFEQ PASS (135 bytes, 4 relocations, map 2 lines)
+leaf equality 00936210: LEAFEQ PASS (437 bytes, 22 relocations, map 7 lines)
+leaf equality 00936950: LEAFEQ PASS (100 bytes, 2 relocations, map 2 lines)
+leaf equality 00936a60: LEAFEQ PASS (307 bytes, 18 relocations, map 5 lines)
+leaf equality 00942d40: LEAFEQ PASS (415 bytes, 16 relocations, map 3 lines)
+leaf equality 00942ee0: LEAFEQ PASS (767 bytes, 31 relocations, map 4 lines)
+leaf equality 00943830: LEAFEQ PASS (182 bytes, 5 relocations, map 2 lines)
+leaf equality 00965e80: LEAFEQ PASS (166 bytes, 5 relocations, map 1 lines)
+leaf equality 00965f30: LEAFEQ PASS (115 bytes, 3 relocations, map 2 lines)
+leaf equality 00977b10: LEAFEQ PASS (298 bytes, 13 relocations, map 5 lines)
+leaf equality 00977c40: LEAFEQ PASS (443 bytes, 24 relocations, map 5 lines)
+[step 7b] 06:49:04 +319s
+owner link: 20 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=2; LNK2005 symbols or definers gained 0
+[step 8] 06:49:05 +320s
+moves 17 expected 17
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 06:49:20 +335s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 06:49:20 +335s
+[step end] 06:49:20 +335s
+steps (s): 0=32 0b=20 0e=1 1=14 1e=1 1b=0 2=3 3=1 3d=18 3b=18 4=40 4b=0 4w=0 4p=0 5=76 6=5 6b=66 7=0 7c=3 7d=21 7b=1 8=15 9=0 10=0 total=335
+KIT_B_STRONG_33_GATES_PASS
