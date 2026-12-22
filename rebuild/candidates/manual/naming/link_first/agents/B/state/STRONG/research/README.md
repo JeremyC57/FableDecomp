@@ -7,3 +7,4 @@
 - SR4: 37 rows proven, 40 of 42 caller lines tried and matching; the other two (00436ac0, 00440990) have a right self and need only binder respells (6 and 20 callers).
 - SR3: 24 rows named, 27 of 31 caller lines tried and matching; the four lines of caller 0052c300 depend on re-porting 0052bca0 first. Its std spellings say DESCRIPTIVE where the other folders say PROVEN / std: same evidence, treat them alike (account A's NR folders use PROVEN / std).
 - SR8: 26 rows proven, 54 of 56 caller lines tried and matching; HOMEEQ.txt has the home v caller comparisons (17 of 17 IDENTICAL), KITS.tsv the edited rows per kit group.
+- HIDDEN.tsv / hidden_binders.py: landed rows that use a wrong spelling of a STRONG_LIST home outside their graded function (not in the binder index). Read from the object symbol cache; interim while research runs.

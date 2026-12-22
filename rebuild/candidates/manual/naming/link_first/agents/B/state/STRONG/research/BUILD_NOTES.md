@@ -13,3 +13,4 @@
 - SR8 ruling 1, 007363a0 (Option S unit, owner 007355f0): acceptable. Its two differing copies are the ones the landed owner already emits. List both in the README. First kits of the Option S form get a review by main.
 - SR8 ruling 2, nine GetDef<T> homes: allowed. Explicit instantiation of a shared-header template stays outside rule 3 (EXTRA_RULES line 1187; landed precedents 006a3060, 0079bd80).
 - SR8 nine new headers: classes are in the PDB name sets. CTCSmokeGenerator.h and the three without a size assert need the size / member check against struct_layouts before they ship.
+- Before each kit run hidden_binders.py and grep HIDDEN.tsv for the kit's homes: rows that use a wrong spelling outside their graded function are not in bind.tsv (004ae8a0 was found this way).
