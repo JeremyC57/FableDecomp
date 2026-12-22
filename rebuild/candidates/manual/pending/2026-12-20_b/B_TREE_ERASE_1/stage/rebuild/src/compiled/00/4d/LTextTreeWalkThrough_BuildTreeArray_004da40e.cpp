@@ -1,0 +1,10 @@
+// std::_Rb_tree<void*, pair<void* const, float> >::_M_erase(node) -- STLport 4.6: erase a subtree without rebalancing (recurse right, destroy and free the node, go left)
+// Leaf: ?_M_erase@?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAXM@std@@@2@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DA40E, 45 bytes, compiled for size.
+// Identity (best evidence, one source): the clear() 0x004DBB91 calls it; landed 0x00580658 binds that clear by this tree's full name; map<void*, float> = CTCHaste::Multipliers (Ego_r.pdb).
+//   No PDB name set lists STLport instances. Was the stand-in ?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z.
+// The body is stlport/fable_map.h's; the explicit instantiation emits it as its own COMDAT.
+#include "stlport/fable_map.h"
+// The size pragma follows the includes, as in the landed siblings: a template member takes the state at the end of the file.
+#pragma optimize("s", on)
+template void std::_Rb_tree<void*, std::pair<void* const, float>, std::_Select1st<std::pair<void* const, float> >, std::less<void*>, std::allocator<std::pair<void* const, float> > >::_M_erase(std::_Rb_tree_node<std::pair<void* const, float> >*);
