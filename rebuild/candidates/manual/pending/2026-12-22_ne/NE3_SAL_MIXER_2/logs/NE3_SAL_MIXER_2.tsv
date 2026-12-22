@@ -1,0 +1,12 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00c581d0	HAND	self	self	respell_existing_model	?MixFrameMono@CSalMixer@@QAEXPBFQBG@Z	00c581d0,00c5c360	
+00c58210	HAND	self	self	respell_existing_model	?MixFrameMonoFade@CSalMixer@@QAEXPBFQBGQBF@Z	00c58210,00c5c360	
+00c58270	HAND	self	self	respell_existing_model	?MixFrameDiscreteStereo@CSalMixer@@QAEXPBM@Z	00c58270	
+00c582f0	HAND	self	self	respell_existing_model	?MixFrameDiscreteStereo@CSalMixer@@QAEXPBH@Z	00c582f0	
+00c58370	HAND	self	self	respell_existing_model	?MixFrameDiscreteStereo@CSalMixer@@QAEXPBFQBG@Z	00c58370,00c5c360	
+00c58420	HAND	self	self	respell_existing_model	?MixFrameDiscreteStereoFade@CSalMixer@@QAEXPBFQBGQBF@Z	00c58420,00c5c360	
+00c58520	HAND	self	self	respell_existing_model	?MixFrameDiscreteQuad@CSalMixer@@QAEXPBM@Z	00c546e0,00c58520	
+00c58740	HAND	self	self	respell_existing_model	?MixFrameDiscreteQuad@CSalMixer@@QAEXPBFQBG@Z	00c58740,00c5c360	
+00c58880	HAND	self	self	respell_existing_model	?MixFrameDiscreteQuadFade@CSalMixer@@QAEXPBFQBGQBF@Z	00c58880,00c5c360	
+00c58ab0	HAND	self	self	respell_existing_model	?MixFrameDiscrete5Point1@CSalMixer@@QAEXPBFQBG@Z	00c58ab0,00c5c360	
+00c58ce0	HAND	self	self	respell_existing_model	?MixFrameDiscrete5Point1Fade@CSalMixer@@QAEXPBFQBGQBF@Z	00c58ce0,00c5c360	

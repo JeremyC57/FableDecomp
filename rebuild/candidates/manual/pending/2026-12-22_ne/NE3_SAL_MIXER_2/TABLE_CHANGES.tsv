@@ -1,0 +1,21 @@
+action	symbol	target	witness	note
+delete	?MixMono16@CMixBuffer@@QAEXPBFPBG@Z	00c581d0	00c5c360	respell_batch NE3_SAL_MIXER_2: every binder of this spelling is respelt (00c581d0,00c5c360)
+delete	?MixMono16Ramped@CMixBuffer@@QAEXPBFPBG0@Z	00c58210	00c5c360	respell_batch NE3_SAL_MIXER_2: every binder of this spelling is respelt (00c58210,00c5c360)
+delete	?MixQuad16@CMixBuffer@@QAEXPBFPBG@Z	00c58740	00c5c360	respell_batch NE3_SAL_MIXER_2: every binder of this spelling is respelt (00c5c360)
+delete	?MixQuad16Ramped@CMixBuffer@@QAEXPBFPBG1@Z	00c58880	00c5c360	respell_batch NE3_SAL_MIXER_2: every binder of this spelling is respelt (00c58880,00c5c360)
+delete	?MixStereo16@CMixBuffer@@QAEXPBFPBG@Z	00c58370	00c5c360	respell_batch NE3_SAL_MIXER_2: every binder of this spelling is respelt (00c58370,00c5c360)
+delete	?MixStereo16Ramped@CMixBuffer@@QAEXPBFPBG1@Z	00c58420	00c5c360	respell_batch NE3_SAL_MIXER_2: every binder of this spelling is respelt (00c58420,00c5c360)
+delete	?MixSurround16@CMixBuffer@@QAEXPBFPBG@Z	00c58ab0	00c5c360	respell_batch NE3_SAL_MIXER_2: every binder of this spelling is respelt (00c58ab0,00c5c360)
+delete	?MixSurround16Ramped@CMixBuffer@@QAEXPBFPBG1@Z	00c58ce0	00c5c360	respell_batch NE3_SAL_MIXER_2: every binder of this spelling is respelt (00c58ce0,00c5c360)
+delete	?Write@CSampleSink@@QAEXPAM@Z	00c58520	00c546e0	respell_batch NE3_SAL_MIXER_2: every binder of this spelling is respelt (00c546e0)
+add	?MixFrameDiscreteQuad@CSalMixer@@QAEXPBM@Z	00c58520	00c546e0	respell_batch NE3_SAL_MIXER_2: the PDB spelling, bound by 00c546e0
+add	?MixFrameMono@CSalMixer@@QAEXPBFQBG@Z	00c581d0	00c581d0	respell_batch NE3_SAL_MIXER_2: the PDB spelling, bound by 00c581d0
+add	?MixFrameMonoFade@CSalMixer@@QAEXPBFQBGQBF@Z	00c58210	00c58210	respell_batch NE3_SAL_MIXER_2: the PDB spelling, bound by 00c58210
+add	?MixFrameDiscreteStereo@CSalMixer@@QAEXPBM@Z	00c58270	00c58270	respell_batch NE3_SAL_MIXER_2: the PDB spelling, bound by 00c58270
+add	?MixFrameDiscreteStereo@CSalMixer@@QAEXPBH@Z	00c582f0	00c582f0	respell_batch NE3_SAL_MIXER_2: the PDB spelling, bound by 00c582f0
+add	?MixFrameDiscreteStereo@CSalMixer@@QAEXPBFQBG@Z	00c58370	00c58370	respell_batch NE3_SAL_MIXER_2: the PDB spelling, bound by 00c58370
+add	?MixFrameDiscreteStereoFade@CSalMixer@@QAEXPBFQBGQBF@Z	00c58420	00c58420	respell_batch NE3_SAL_MIXER_2: the PDB spelling, bound by 00c58420
+add	?MixFrameDiscreteQuad@CSalMixer@@QAEXPBFQBG@Z	00c58740	00c58740	respell_batch NE3_SAL_MIXER_2: the PDB spelling, bound by 00c58740
+add	?MixFrameDiscreteQuadFade@CSalMixer@@QAEXPBFQBGQBF@Z	00c58880	00c58880	respell_batch NE3_SAL_MIXER_2: the PDB spelling, bound by 00c58880
+add	?MixFrameDiscrete5Point1@CSalMixer@@QAEXPBFQBG@Z	00c58ab0	00c58ab0	respell_batch NE3_SAL_MIXER_2: the PDB spelling, bound by 00c58ab0
+add	?MixFrameDiscrete5Point1Fade@CSalMixer@@QAEXPBFQBGQBF@Z	00c58ce0	00c58ce0	respell_batch NE3_SAL_MIXER_2: the PDB spelling, bound by 00c58ce0

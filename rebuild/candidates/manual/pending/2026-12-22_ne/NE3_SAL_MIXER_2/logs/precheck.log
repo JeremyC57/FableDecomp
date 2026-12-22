@@ -1,0 +1,34 @@
+pre-check at 1754c650a9
+[step 0] 18:39:18 +1s
+[step 0b] 18:39:32 +15s
+[step 0e] 18:39:37 +20s
+header snapshot: 13 staged sources / tests (0 new); HDR_AS_HEAD 0 rows
+[step 1] 18:39:39 +22s
+include_gate: 13 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 27 file(s)
+placeholder_gate: 14 staged files, 0 new placeholder identifiers
+[step 1e] 18:39:44 +27s
+header policy: 13 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 18:39:44 +27s
+oracle edits 0
+rows: 0; owners: 13
+[step 2] 18:39:45 +28s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 18:39:47 +30s
+table lines 20 to apply; 0 adds already in the table
+{'delete': 9, 'add': 11} misses 0
+multi-target before 34 after 34 new []
+self_symbols lines added 7 replaced (in-place rows) 4
+descriptive lines added/replaced 11 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 804, now 804; widened or new 0
+respelt selves 11; descriptive lines left on an old spelling 0
+[step 3b] 18:39:48 +31s
+# residual binders: 0
+[step 8] 18:40:02 +45s
+moves 2 expected 2
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 18:40:26 +69s
+KIT_NE3_SAL_MIXER_2_PRECHECK_PASS

@@ -1,0 +1,14 @@
+address	leaf
+00c546e0	?PumpBlock@CDecodedStream@@QAEXXZ
+00c581d0	?MixFrameMono@CSalMixer@@QAEXPBFQBG@Z
+00c58210	?MixFrameMonoFade@CSalMixer@@QAEXPBFQBGQBF@Z
+00c58270	?MixFrameDiscreteStereo@CSalMixer@@QAEXPBM@Z
+00c582f0	?MixFrameDiscreteStereo@CSalMixer@@QAEXPBH@Z
+00c58370	?MixFrameDiscreteStereo@CSalMixer@@QAEXPBFQBG@Z
+00c58420	?MixFrameDiscreteStereoFade@CSalMixer@@QAEXPBFQBGQBF@Z
+00c58520	?MixFrameDiscreteQuad@CSalMixer@@QAEXPBM@Z
+00c58740	?MixFrameDiscreteQuad@CSalMixer@@QAEXPBFQBG@Z
+00c58880	?MixFrameDiscreteQuadFade@CSalMixer@@QAEXPBFQBGQBF@Z
+00c58ab0	?MixFrameDiscrete5Point1@CSalMixer@@QAEXPBFQBG@Z
+00c58ce0	?MixFrameDiscrete5Point1Fade@CSalMixer@@QAEXPBFQBGQBF@Z
+00c5c360	?MixRingBlock@CSoftwareStreamVoice@@QAEXXZ
