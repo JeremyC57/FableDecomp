@@ -1,0 +1,28 @@
+00427216 EQUAL LEAFEQ PASS (2995 bytes, 170 relocations, map 2 lines) | NEQ at HEAD 5, new 5, reached copy with no address: ?lower_bound@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@ABK@Z
+0056eb48 EQUAL LEAFEQ PASS (305 bytes, 16 relocations, map 2 lines) | NEQ at HEAD 1, new 1
+00657240 EQUAL LEAFEQ PASS (58 bytes, 3 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00661d70 EQUAL LEAFEQ PASS (250 bytes, 6 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+006d72d0 EQUAL LEAFEQ PASS (243 bytes, 3 relocations, map 2 lines) | NEQ at HEAD 2, new 2
+006d7430 EQUAL LEAFEQ PASS (84 bytes, 3 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+006d77c0 EQUAL LEAFEQ PASS (407 bytes, 16 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+006d7de0 EQUAL LEAFEQ PASS (43 bytes, 3 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+006d7f20 EQUAL LEAFEQ PASS (435 bytes, 18 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+006d80e0 EQUAL LEAFEQ PASS (134 bytes, 10 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+006d86d0 EQUAL LEAFEQ PASS (153 bytes, 8 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+007e1fc0 EQUAL LEAFEQ PASS (843 bytes, 35 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+0080c140 EQUAL LEAFEQ PASS (58 bytes, 1 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+0080dc90 EQUAL LEAFEQ PASS (242 bytes, 9 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+0082fed0 EQUAL LEAFEQ PASS (134 bytes, 3 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+0082ff70 EQUAL LEAFEQ PASS (134 bytes, 3 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00830000 EQUAL LEAFEQ PASS (134 bytes, 3 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00875b10 EQUAL LEAFEQ PASS (838 bytes, 16 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+0087f3a0 EQUAL LEAFEQ PASS (2422 bytes, 109 relocations, map 2 lines) | NEQ at HEAD 7, new 7
+008c6db0 EQUAL LEAFEQ PASS (1090 bytes, 41 relocations, map 2 lines) | NEQ at HEAD 2, new 2
+00a57f70 EQUAL LEAFEQ PASS (382 bytes, 5 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00add920 EQUAL LEAFEQ PASS (690 bytes, 5 relocations, map 2 lines) | NEQ at HEAD 1, new 1
+00c0aad0 EQUAL LEAFEQ PASS (129 bytes, 10 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00c599c0 EQUAL LEAFEQ PASS (318 bytes, 17 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00c78150 EQUAL LEAFEQ PASS (561 bytes, 22 relocations, map 3 lines) | NEQ at HEAD 0, new 0
+00cfd6c0 EQUAL LEAFEQ PASS (1499 bytes, 80 relocations, map 2 lines) | NEQ at HEAD 4, new 4
+00da4e30 EQUAL LEAFEQ PASS (1389 bytes, 69 relocations, map 2 lines) | NEQ at HEAD 3, new 3, reached copy with no address: ?GetHeading@CScriptThing@@UBEMXZ
+LEAFEQ 27 rows, 0 not equal
