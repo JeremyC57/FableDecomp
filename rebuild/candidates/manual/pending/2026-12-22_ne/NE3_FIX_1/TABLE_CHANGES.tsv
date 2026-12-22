@@ -1,0 +1,12 @@
+action	symbol	target	witness	note
+delete	?Dtor@CConsoleClasslessCommand@@QAEXXZ	00414f90	00415050	respell_batch NE3_FIX_1: every binder of this spelling is respelt (00415050)
+delete	?Dtor@CConsoleCommand@@QAEXXZ	00414f90	006bbee0	respell_batch NE3_FIX_1: every binder of this spelling is respelt (006bbee0,009efff0)
+delete	?TransferMap@CPersistContext@@QAEXPBDAAUCAtmosGroupMap@@ABJ@Z	00463334	0046329e	respell_batch NE3_FIX_1: every binder of this spelling is respelt (0046329e)
+add	??1CConsoleCommandBase@@UAE@XZ	00414f90	00415050	respell_batch NE3_FIX_1: the PDB spelling, bound by 00415050
+add	??_GCConsoleClasslessCommand@@UAEPAXI@Z	00415050	00415050	respell_batch NE3_FIX_1: the PDB spelling, bound by 00415050
+add	??$TransferMultiMap@JVCCharString@@@CPersistContext@@QAEXPBDAAV?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABJ@Z	00463334	0046329e	respell_batch NE3_FIX_1: the PDB spelling, bound by 0046329e
+add	??_G?$CConsoleCommand@VCGameTimeManager@@@@UAEPAXI@Z	006bbee0	006bbee0	respell_batch NE3_FIX_1: the PDB spelling, bound by 006bbee0
+add	?DropItems@CTCCreatureItemLevitationBase@@UAEXXZ	007f8390	007f8390	respell_batch NE3_FIX_1: the PDB spelling, bound by 007f8390
+add	?LeafUpdate@CTCCreatureItemLevitationNymph@@MAEXXZ	007f84c0	007f84c0	respell_batch NE3_FIX_1: the PDB spelling, bound by 007f84c0
+add	??$__find_if@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCIsCandleNeedingChanging@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@U10@0VCIsCandleNeedingChanging@@ABUinput_iterator_tag@0@@Z	00946d40	00946d40	respell_batch NE3_FIX_1: the PDB spelling, bound by 00946d40
+add	??_G?$CConsoleCommand@VCConsole@@@@UAEPAXI@Z	009efff0	009efff0	respell_batch NE3_FIX_1: the PDB spelling, bound by 009efff0

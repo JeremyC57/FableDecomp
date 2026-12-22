@@ -1,0 +1,14 @@
+scan of NE3_FIX_1 in wt_ne3 at 7162d5ac37 07:55:48
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 8 new selves (orphan cache census)
+strong-definition pre-check: 14 row objects, 28 self hits compiled, 0 clashes, 1 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 2 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 9 new selves (0 homes define no copy, 0 anonymous-namespace), 117 candidate objects read (0 landed compiled, 0 not compilable), 20 define the self: 20 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+00413c50 DIFFERS GATE2 BAD
+00415050 DIFFERS GATE2 BAD
+00419d90 DIFFERS GATE2 BAD
+VT NE3_FIX_1 objects 9 ok 5 same_as_HEAD 1 differ 3
+00415050 REACHED NOADDR ??_GCConsoleCommandBase@@UAEPAXI@Z
+006bbee0 REACHED NOADDR ??_GCConsoleCommandBase@@UAEPAXI@Z
+009efff0 REACHED NOADDR ??_GCConsoleCommandBase@@UAEPAXI@Z
+GATE5 NE3_FIX_1 rows 14 leaf_bad 0 reached_new 3
+STRONGDEF NE3_FIX_1 EXIT 0 07:57:41

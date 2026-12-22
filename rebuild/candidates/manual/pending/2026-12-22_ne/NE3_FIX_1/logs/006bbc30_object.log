@@ -1,0 +1,25 @@
+ONLY_NEW  ??$_Destroy@PAW4EGenericVarType@@@std@@YAXPAW4EGenericVarType@@0@Z 1
+ONLY_NEW  ??$_Destroy@W4EGenericVarType@@@std@@YAXPAW4EGenericVarType@@@Z 1
+ONLY_NEW  ??$__destroy@PAW4EGenericVarType@@W41@@std@@YAXPAW4EGenericVarType@@00@Z 1
+ONLY_NEW  ??$__destroy_aux@PAW4EGenericVarType@@@std@@YAXPAW4EGenericVarType@@0ABU__false_type@0@@Z 1
+ONLY_NEW  ??0__false_type@std@@QAE@XZ 3
+ONLY_NEW  ??1?$_STLP_alloc_proxy@PAW4EGenericVarType@@W41@V?$allocator@W4EGenericVarType@@@std@@@std@@QAE@XZ 1
+ONLY_NEW  ??1?$_Vector_base@W4EGenericVarType@@V?$allocator@W4EGenericVarType@@@std@@@std@@QAE@XZ 14
+ONLY_NEW  ??1?$allocator@W4EGenericVarType@@@std@@QAE@XZ 1
+ONLY_NEW  ??1?$vector@W4EGenericVarType@@V?$allocator@W4EGenericVarType@@@std@@@std@@QAE@XZ 14
+ONLY_NEW  ??1CConsoleCommandBase@@UAE@XZ 40
+ONLY_NEW  ??1CConsoleCommandParameters@@QAE@XZ 14
+ONLY_NEW  ??1CConsoleInputBase@@UAE@XZ 14
+DIFFERENT ??_7?$CConsoleCommand@VCGameTimeManager@@@@6B@ bytes 4 24 differ
+DIFFERENT ??_7CConsoleCommandBase@@6B@ bytes 4 24 differ
+DIFFERENT ??_7CConsoleInputBase@@6B@ bytes 4 20 differ
+DIFFERENT ??_G?$CConsoleCommand@VCGameTimeManager@@@@UAEPAXI@Z bytes 30 30 equal
+    rel (4, 20, '??1?$CConsoleCommand@VCGameTimeManager@@@@UAE@XZ') -> (4, 20, '??1CConsoleCommandBase@@UAE@XZ')
+DIFFERENT ??_GCConsoleCommandBase@@UAEPAXI@Z bytes 30 61 differ
+    rel (4, 20, '??1CConsoleCommandBase@@UAE@XZ') -> (5, 6, '??_7CConsoleCommandBase@@6B@')
+    rel (17, 20, '??3@YAXPAX@Z') -> (18, 20, '_free')
+DIFFERENT ??_GCConsoleInputBase@@UAEPAXI@Z bytes 30 39 differ
+    rel (4, 20, '??1CConsoleInputBase@@UAE@XZ') -> (8, 6, '??_7CConsoleInputBase@@6B@')
+    rel (17, 20, '??3@YAXPAX@Z') -> (13, 20, '??1CCharString@@QAE@XZ')
+ONLY_NEW  ?deallocate@?$allocator@W4EGenericVarType@@@std@@QAEXPAW4EGenericVarType@@I@Z 18
+defined HEAD 23 NEW 36 identical 17

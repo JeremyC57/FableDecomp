@@ -1,0 +1,12 @@
+address	head_leaf	new_leaf	map_old	map_new
+00413c50	?InitialiseConsoleVariables@@YIXXZ	?InitialiseConsoleVariables@@YIXXZ
+00414f90	??1CConsoleCommandBase@@UAE@XZ	??1CConsoleCommandBase@@UAE@XZ
+00414fc0	??_GCConsoleCommandBase@@UAEPAXI@Z	??_GCConsoleCommandBase@@UAEPAXI@Z
+00415050	?ScalarDeletingDestructor@CConsoleClasslessCommand@@QAEPAXI@Z	??_GCConsoleClasslessCommand@@UAEPAXI@Z	?Dtor@CConsoleClasslessCommand@@QAEXXZ	??1CConsoleCommandBase@@UAE@XZ
+00419d90	?Initialise@NGlobalConsole@@YIXXZ	?Initialise@NGlobalConsole@@YIXXZ
+0046329e	?Transfer@CSoundThemeDef@@UAEXAAVCPersistContext@@@Z	?Transfer@CSoundThemeDef@@UAEXAAVCPersistContext@@@Z	?TransferMap@CPersistContext@@QAEXPBDAAUCAtmosGroupMap@@ABJ@Z	??$TransferMultiMap@JVCCharString@@@CPersistContext@@QAEXPBDAAV?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABJ@Z
+006bbc30	??0CGameTimeManager@@QAE@AAVCMainGameComponent@@AAVCWorld@@@Z	??0CGameTimeManager@@QAE@AAVCMainGameComponent@@AAVCWorld@@@Z	??1?$CConsoleCommand@VCGameTimeManager@@@@UAE@XZ	??1CConsoleCommandBase@@UAE@XZ
+006bbee0	?ScalarDeletingDestructor@CConsoleCommand@@QAEPAXI@Z	??_G?$CConsoleCommand@VCGameTimeManager@@@@UAEPAXI@Z	?Dtor@CConsoleCommand@@QAEXXZ	??1CConsoleCommandBase@@UAE@XZ
+007f8390	?DropItems@CTCCreatureItemLevitationBase@@QAEXXZ	?DropItems@CTCCreatureItemLevitationBase@@UAEXXZ
+009ed190	?Initialise@CConsole@@QAEXDW4EInputKey@@PBVCFontBank@@@Z	?Initialise@CConsole@@QAEXDW4EInputKey@@PBVCFontBank@@@Z	??1?$CConsoleCommand@VCConsole@@@@UAE@XZ	??1CConsoleCommandBase@@UAE@XZ
+009efff0	?ScalarDeletingDestructor@CConsoleCommand@@QAEPAXI@Z	??_G?$CConsoleCommand@VCConsole@@@@UAEPAXI@Z	?Dtor@CConsoleCommand@@QAEXXZ	??1CConsoleCommandBase@@UAE@XZ

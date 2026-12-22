@@ -1,0 +1,8 @@
+old_symbol	target
+?ScalarDeletingDestructor@CConsoleClasslessCommand@@QAEPAXI@Z	00415050
+?TransferMap@CPersistContext@@QAEXPBDAAUCStringLongMap@@ABJ@Z	00463334
+?ScalarDeletingDestructor@CConsoleCommand@@QAEPAXI@Z	006bbee0
+?DropItems@CTCCreatureItemLevitationBase@@QAEXXZ	007f8390
+?UpdateLevitationTarget@CTCCreatureItemLevitationNymph@@QAEXXZ	007f84c0
+??$find_if@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCIsCandleNeedingChanging@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@U10@0VCIsCandleNeedingChanging@@@Z	00946d40
+?ScalarDeletingDestructor@CConsoleCommand@@QAEPAXI@Z	009efff0

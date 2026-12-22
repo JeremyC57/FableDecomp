@@ -1,0 +1,9 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00414f90	HAND	binding	binding	respell_existing_model	??1CConsoleCommandBase@@UAE@XZ	00415050,006bbee0,009efff0	
+00415050	HAND	self	self	respell_existing_model	??_GCConsoleClasslessCommand@@UAEPAXI@Z	00415050,00413c50,00419d90	
+00463334	HAND	self	self	respell_existing_model	??$TransferMultiMap@JVCCharString@@@CPersistContext@@QAEXPBDAAV?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABJ@Z	0046329e,00463334	
+006bbee0	HAND	self	self	respell_existing_model	??_G?$CConsoleCommand@VCGameTimeManager@@@@UAEPAXI@Z	006bbee0,006bbc30	
+007f8390	HAND	self	self	respell_existing_model	?DropItems@CTCCreatureItemLevitationBase@@UAEXXZ	007f8390	
+007f84c0	HAND	self	self	respell_existing_model	?LeafUpdate@CTCCreatureItemLevitationNymph@@MAEXXZ	007f84c0	
+00946d40	HAND	self	self	respell_existing_model	??$__find_if@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCIsCandleNeedingChanging@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@U10@0VCIsCandleNeedingChanging@@ABUinput_iterator_tag@0@@Z	00946d40	
+009efff0	HAND	self	self	respell_existing_model	??_G?$CConsoleCommand@VCConsole@@@@UAEPAXI@Z	009efff0,009ed190	
