@@ -1,0 +1,9 @@
+00694020.obj ??_7CEventBase@NEntityEvents@@6B@ retail 0124f2c4 slots 1 BAD notes 0
+  0 BAD 0057a502 ?v00@CEventBase@NEntityEvents@@UAEXXZ want ??_GCEventBase@NEntityEvents@@UAEPAXI@Z
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 4, 1 emitted (our table is short)
+00694020.obj ??_7CEventCutSceneAnimEvent@NEntityEvents@@6B@ retail 0125c1cc slots 1 BAD notes 0
+  0 BAD 006957e0 ?v00@CEventCutSceneAnimEvent@NEntityEvents@@UAEXXZ want ??_GCEventCutSceneAnimEvent@NEntityEvents@@UAEPAXI@Z
+  RETAIL_LONGER next dword 00692370 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 1, 1 emitted (our table is short)
+GATE2 BAD

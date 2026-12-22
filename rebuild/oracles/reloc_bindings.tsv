@@ -173,7 +173,6 @@ _EraseTreeNode	0042a34e	0042adb6
 ?Handle@CTree@@QAEXH@Z	0045071a	0045071a
 ?BuildTreeArray@CTree@@QAEXPAUNode@@@Z	00450828	00450828
 ?LTextTree_BuildTreeArray@@YIXPAULTextTree@@UNodePtr@@@Z	0045087c	0045087c
-?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	004508a9	004508a9
 ?BuildTreeArray@CFoo@@QAEXPAUNode@@@Z	00450930	00450930
 ??1CDefinitionManager@@QAE@XZ	009b02e0	00450bff
 ?CActiveFile_Helper@@YIXPAUCActiveFile@@@Z	00450855	00450dab
@@ -12847,7 +12846,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?g_CBedDef_vftable@@3QAXA	01230ba0	004da809
 ?DestructMember_004db68f@@YIXPAX@Z	004db68f	004e0c3b
 ?CMember_dtor_004dd159@@YIXPAUCMember@@@Z	004dd159	004e281f
-?DestructMember_004dd4db@@YIXPAX@Z	004dd4db	004e2b68
 ?CMember_dtor_004dfa66@@YIXPAUCMember@@@Z	004dfa66	004e3210
 ?CMember_dtor_00414ea0@@YIXPAUCMember@@@Z	00414ea0	004e32f9
 ?CMember_dtor@@YIXPAUCMember@@@Z	004302cd	004e4552
@@ -13223,7 +13221,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??$__destroy_aux@PAVCFlash@NCreatureHitNotification@@@std@@YIXPAVCFlash@NCreatureHitNotification@@0ABU__false_type@0@@Z	004e366b	004e76fd
 ??_G?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@QAEPAXI@Z	004e41a1	004e7772
 ?Consume_0053cc6a@@YIXPAX0PAD@Z	0053cc6a	0053cda0
-?Destroy_005799fd@CInner@@QAEXH@Z	005799fd	00579dce
 ?Destroy_0059271d@CInner@@QAEXH@Z	0059271d	00593795
 ?Consume_00594697@@YIXPAX0PAD@Z	00594697	00594be8
 ?AutoTinyFinishRead_00594697@@YIXPAX0PAD@Z	00594697	00594c10
@@ -41179,8 +41176,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?AttackStuff@CQ_NewOakValeIntroScript@NScript@@QAEXXZ	00dbe3c0	00dbde40
 ?AutoTinyFreeListAllocation_004da306@@YGXPAX@Z	004da306	004db9ec
 ?AutoTinyFreeListAllocation_004da360@@YGXPAX@Z	004da360	004dba86
-?AutoTinyFreeListAllocation_004da40e@@YGXPAX@Z	004da40e	004dbb91
-?AutoTinyFreeListAllocation_00579dce@@YGXPAX@Z	00579dce	00579ecc
 ?AutoTinyFreeListAllocation_00cd344a@@YGXPAX@Z	00cd344a	00cd3699
 ?AutoTinyMemberDestructor_008ac970@@YIXPAX@Z	008ac970	00d732c0
 ?AutoTinySecondMemberDestructor_008ac970@@YIXPAX@Z	008ac970	00def730
@@ -42376,14 +42371,12 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?clear@list_T_004cc8b0@std@@QAEXXZ	004cc370	004cc8b0
 ?clear@list_T_004ccc30@std@@QAEXXZ	004cc370	004ccc30
 ?clear@list_T_004db68f@std@@QAEXXZ	004da3e7	004db68f
-?clear@list_T_004dd4db@std@@QAEXXZ	004dbb91	004dd4db
 ?clear@list_T_004dd5ad@std@@QAEXXZ	004dbc87	004dd5ad
 ?clear@list_T_004dd5ee@std@@QAEXXZ	004dbcd4	004dd5ee
 ?clear@list_T_004eb98f@std@@QAEXXZ	004e8212	004eb98f
 ?clear@list_T_00535950@std@@QAEXXZ	005356a0	00535950
 ?clear@list_T_00567800@std@@QAEXXZ	00566dc0	00567800
 ?clear@list_T_0057988c@std@@QAEXXZ	005795c3	0057988c
-?clear@list_T_00579fc1@std@@QAEXXZ	00579ecc	00579fc1
 ?clear@list_T_00669df0@std@@QAEXXZ	00669b50	00669df0
 ?clear@list_T_006e4d10@std@@QAEXXZ	006e4b90	006e4d10
 ?clear@list_T_006e4e60@std@@QAEXXZ	006e4b90	006e4e60
@@ -42802,16 +42795,7 @@ _sub	004292c0	005925ca
 ??_7T@@6B@	012b93d4	00c62e10
 ??_7T@@6B@	012beffc	00c73e60
 ??_7T@@6B@	01301cd4	00f36c90
-?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	004da1cb	004da1cb
-?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	004da1f8	004da1f8
-?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	004da2d9	004da2d9
 ?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	004da306	004da306
-?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	004da333	004da333
-?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	004da38d	004da38d
-?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	004da3ba	004da3ba
-?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	004da40e	004da40e
-?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	004da495	004da495
-?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	005ba7cc	005ba7cc
 ?GetTargetingRangeForTargetType@?A0x58ed6966@@YIMKABVCTargetingDef@@ABVCThing@@PBV3@@Z	008028d0	00802b60
 ?IsThingInRangeOfPound@?A0x9e6dcc01@@YI_NABVCThing@@0@Z	00961b90	00961c50
 ?JACK_POWERUP_DURATION@?A0xcee9a82c@@3JA	01388a80	008d7f10
@@ -47527,3 +47511,7 @@ __imp___onexit	01440170	00401296
 ?erase@?$list@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingObject@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingObject@@@@@std@@@2@U32@@Z	0065dee4	0065df0f
 ?erase@?$list@V?$CIntelligentPointer@VCThingTrackNode@@@@V?$allocator@V?$CIntelligentPointer@VCThingTrackNode@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingTrackNode@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingTrackNode@@@@@std@@@2@U32@@Z	0065df69	0065df94
 ?erase@?$list@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingMarker@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@2@U32@@Z	0065e073	0065e09e
+?_M_erase@?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAXM@std@@@2@@Z	004da40e	004da40e
+??1?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAE@XZ	004dd4db	004dd4db
+?_M_erase@?$_Rb_tree@W4EHeroAbility@@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@3@U?$less@W4EHeroAbility@@@3@V?$allocator@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@2@@Z	00579dce	00579dce
+?FinishAction@CCreatureAction_HeroLoadRangedWeapon@@UAEXXZ	0078b640	0078b640

@@ -17774,7 +17774,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dbb91'
-        Module = '_global'
+        Module = 'std::_Rb_tree<void*, std::pair<void* const, float>, std::_Select1st<std::pair<void* const, float> >, std::less<void*>, std::allocator<std::pair<void* const, float> > >'
         Source = '00/4d/CTCCarryable_OnKill_004dbb91.cpp'
         TestSource = '00/4d/CTCCarryable_OnKill_004dbb91_test.cpp'
         PassPattern = 'AUTO_TINY_004dbb91_TEST PASS'
@@ -17866,21 +17866,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00579ecc'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EHeroAbility, std::pair<EHeroAbility const, SExpSpendUndo>, std::_Select1st<std::pair<EHeroAbility const, SExpSpendUndo> >, std::less<EHeroAbility>, std::allocator<std::pair<EHeroAbility const, SExpSpendUndo> > >'
         Source = '00/57/CTCCarryable_OnKill_00579ecc.cpp'
         TestSource = '00/57/CTCCarryable_OnKill_00579ecc_test.cpp'
         PassPattern = 'AUTO_TINY_00579ecc_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004da1cb'
-        Module = 'LTextTreeWalkThrough'
+        Module = 'std::_Rb_tree<EQuestCardPrerequisite, std::pair<EQuestCardPrerequisite const, long>, std::_Select1st<std::pair<EQuestCardPrerequisite const, long> >, std::less<EQuestCardPrerequisite>, std::allocator<std::pair<EQuestCardPrerequisite const, long> > >'
         Source = '00/4d/LTextTreeWalkThrough_BuildTreeArray_004da1cb.cpp'
         TestSource = '00/4d/LTextTreeWalkThrough_BuildTreeArray_004da1cb_test.cpp'
         PassPattern = 'AUTO_TINY_004da1cb_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004da1f8'
-        Module = 'LTextTreeWalkThrough'
+        Module = 'std::_Rb_tree<EClothingSuitPart, std::pair<EClothingSuitPart const, long>, std::_Select1st<std::pair<EClothingSuitPart const, long> >, std::less<EClothingSuitPart>, std::allocator<std::pair<EClothingSuitPart const, long> > >'
         Source = '00/4d/LTextTreeWalkThrough_BuildTreeArray_004da1f8.cpp'
         TestSource = '00/4d/LTextTreeWalkThrough_BuildTreeArray_004da1f8_test.cpp'
         PassPattern = 'AUTO_TINY_004da1f8_TEST PASS'
@@ -17917,7 +17917,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004da2d9'
-        Module = 'LTextTreeWalkThrough'
+        Module = 'std::_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, CDefString>, std::_Select1st<std::pair<EObjectAugmentationType const, CDefString> >, std::less<EObjectAugmentationType>, std::allocator<std::pair<EObjectAugmentationType const, CDefString> > >'
         Source = '00/4d/LTextTreeWalkThrough_BuildTreeArray_004da2d9.cpp'
         TestSource = '00/4d/LTextTreeWalkThrough_BuildTreeArray_004da2d9_test.cpp'
         PassPattern = 'AUTO_TINY_004da2d9_TEST PASS'
@@ -17931,7 +17931,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004da333'
-        Module = 'LTextTreeWalkThrough'
+        Module = 'std::_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, long>, std::_Select1st<std::pair<EObjectAugmentationType const, long> >, std::less<EObjectAugmentationType>, std::allocator<std::pair<EObjectAugmentationType const, long> > >'
         Source = '00/4d/LTextTreeWalkThrough_BuildTreeArray_004da333.cpp'
         TestSource = '00/4d/LTextTreeWalkThrough_BuildTreeArray_004da333_test.cpp'
         PassPattern = 'AUTO_TINY_004da333_TEST PASS'
@@ -17945,21 +17945,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004da38d'
-        Module = 'LTextTreeWalkThrough'
+        Module = 'std::_Rb_tree<long, std::pair<long const, float>, std::_Select1st<std::pair<long const, float> >, std::less<long>, std::allocator<std::pair<long const, float> > >'
         Source = '00/4d/LTextTreeWalkThrough_BuildTreeArray_004da38d.cpp'
         TestSource = '00/4d/LTextTreeWalkThrough_BuildTreeArray_004da38d_test.cpp'
         PassPattern = 'AUTO_TINY_004da38d_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004da3ba'
-        Module = 'LTextTreeWalkThrough'
+        Module = 'std::_Rb_tree<CDefString, std::pair<CDefString const, long>, std::_Select1st<std::pair<CDefString const, long> >, CCompareDefString<long>, std::allocator<std::pair<CDefString const, long> > >'
         Source = '00/4d/LTextTreeWalkThrough_BuildTreeArray_004da3ba.cpp'
         TestSource = '00/4d/LTextTreeWalkThrough_BuildTreeArray_004da3ba_test.cpp'
         PassPattern = 'AUTO_TINY_004da3ba_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004da40e'
-        Module = 'LTextTreeWalkThrough'
+        Module = 'std::_Rb_tree<void*, std::pair<void* const, float>, std::_Select1st<std::pair<void* const, float> >, std::less<void*>, std::allocator<std::pair<void* const, float> > >'
         Source = '00/4d/LTextTreeWalkThrough_BuildTreeArray_004da40e.cpp'
         TestSource = '00/4d/LTextTreeWalkThrough_BuildTreeArray_004da40e_test.cpp'
         PassPattern = 'AUTO_TINY_004da40e_TEST PASS'
@@ -17980,7 +17980,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004da495'
-        Module = 'LTextTreeWalkThrough'
+        Module = 'std::_Rb_tree<EQuakeStrength, std::pair<EQuakeStrength const, float>, std::_Select1st<std::pair<EQuakeStrength const, float> >, std::less<EQuakeStrength>, std::allocator<std::pair<EQuakeStrength const, float> > >'
         Source = '00/4d/LTextTreeWalkThrough_BuildTreeArray_004da495.cpp'
         TestSource = '00/4d/LTextTreeWalkThrough_BuildTreeArray_004da495_test.cpp'
         PassPattern = 'AUTO_TINY_004da495_TEST PASS'
@@ -17994,7 +17994,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004508a9'
-        Module = 'LTextTreeWalkThrough'
+        Module = 'std::_Rb_tree<EOpinion, std::pair<EOpinion const, float>, std::_Select1st<std::pair<EOpinion const, float> >, std::less<EOpinion>, std::allocator<std::pair<EOpinion const, float> > >'
         Source = '00/45/LTextTreeWalkThrough_BuildTreeArray_004508a9.cpp'
         TestSource = '00/45/LTextTreeWalkThrough_BuildTreeArray_004508a9_test.cpp'
         PassPattern = 'AUTO_TINY_004508a9_TEST PASS'
@@ -21160,7 +21160,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005ba7cc'
-        Module = 'LTextTreeWalkThrough'
+        Module = 'std::_Rb_tree<EClothingSuitPart, std::pair<EClothingSuitPart const, bool>, std::_Select1st<std::pair<EClothingSuitPart const, bool> >, std::less<EClothingSuitPart>, std::allocator<std::pair<EClothingSuitPart const, bool> > >'
         Source = '00/5b/LTextTreeWalkThrough_BuildTreeArray_005ba7cc.cpp'
         TestSource = '00/5b/LTextTreeWalkThrough_BuildTreeArray_005ba7cc_test.cpp'
         PassPattern = 'AUTO_TINY_005ba7cc_TEST PASS'
@@ -69925,7 +69925,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00579fc1'
-        Module = 'std'
+        Module = 'std::_Rb_tree<EHeroAbility, std::pair<EHeroAbility const, SExpSpendUndo>, std::_Select1st<std::pair<EHeroAbility const, SExpSpendUndo> >, std::less<EHeroAbility>, std::allocator<std::pair<EHeroAbility const, SExpSpendUndo> > >'
         Source = '00/57/std_list_T_00579fc1_dtor_00579fc1.cpp'
         TestSource = '00/57/std_list_T_00579fc1_dtor_00579fc1_test.cpp'
         PassPattern = '00579fc1_TEST PASS'
@@ -84326,7 +84326,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dd4db'
-        Module = 'std'
+        Module = 'std::_Rb_tree<void*, std::pair<void* const, float>, std::_Select1st<std::pair<void* const, float> >, std::less<void*>, std::allocator<std::pair<void* const, float> > >'
         Source = '00/4d/std_list_T_004dd4db_dtor_004dd4db.cpp'
         TestSource = '00/4d/std_list_T_004dd4db_dtor_004dd4db_test.cpp'
         PassPattern = '004dd4db_TEST PASS'
@@ -84425,7 +84425,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004da4c2'
-        Module = 'LTextTreeWalkThrough'
+        Module = 'std::_Rb_tree<EQuakeLength, std::pair<EQuakeLength const, float>, std::_Select1st<std::pair<EQuakeLength const, float> >, std::less<EQuakeLength>, std::allocator<std::pair<EQuakeLength const, float> > >'
         Source = '00/4d/LTextTreeWalkThrough_BuildTreeArray_004da4c2.cpp'
         TestSource = '00/4d/LTextTreeWalkThrough_BuildTreeArray_004da4c2_test.cpp'
         PassPattern = 'PASS_004da4c2'
@@ -91455,7 +91455,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00579dce'
-        Module = 'LTextTreeWalkThrough'
+        Module = 'std::_Rb_tree<EHeroAbility, std::pair<EHeroAbility const, SExpSpendUndo>, std::_Select1st<std::pair<EHeroAbility const, SExpSpendUndo> >, std::less<EHeroAbility>, std::allocator<std::pair<EHeroAbility const, SExpSpendUndo> > >'
         Source = '00/57/LTextTreeWalkThrough_BuildTreeArray_00579dce.cpp'
         TestSource = '00/57/LTextTreeWalkThrough_BuildTreeArray_00579dce_test.cpp'
         PassPattern = 'PASS_00579dce'

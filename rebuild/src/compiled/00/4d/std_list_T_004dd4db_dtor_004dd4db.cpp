@@ -1,19 +1,10 @@
-// std::list<T_004dd4db>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x004DBB91) then free the sentinel node
-// Leaf: ??1list_T_004dd4db@std@@
-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/4d/CActiveFile_OnReadFinished_004dd4db.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x004DBB91) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder (size-optimised TU: pop ecx)
-// Retail: Fable.exe (TLC, VC7.1) @ 0x004DD4DB, 23 bytes.
+// std::_Rb_tree<void*, pair<void* const, float> >::~_Rb_tree() -- STLport 4.6: clear the tree and free the header node
+// Leaf: ??1?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DD4DB, 23 bytes, compiled for size.
+// Identity (best evidence, one source): calls this tree's clear() 0x004DBB91; CTCHaste's deleting destructor 0x004E2B68 calls it on member +0x18 = Multipliers (Ego_r.pdb).
+//   No PDB name set lists STLport instances. Was the stand-in ??1list_T_004dd4db@std@@QAE@XZ.
+// The body is stlport/fable_map.h's; the explicit instantiation emits it as its own COMDAT.
+#include "stlport/fable_map.h"
+// The size pragma follows the includes, as in the landed siblings: a template member takes the state at the end of the file.
 #pragma optimize("s", on)
-extern "C" void __cdecl free(void*);
-namespace std {
-struct list_T_004dd4db {
-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
-    void clear();                                    // 0x004DBB91 (_List_base::clear, out of line)
-    ~list_T_004dd4db();
-};
-}
-std::list_T_004dd4db::~list_T_004dd4db()
-{
-    clear();
-    if (_M_node)
-        free(_M_node);
-}
+template std::_Rb_tree<void*, std::pair<void* const, float>, std::_Select1st<std::pair<void* const, float> >, std::less<void*>, std::allocator<std::pair<void* const, float> > >::~_Rb_tree();

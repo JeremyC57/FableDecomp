@@ -1,0 +1,32 @@
+addr       parity           behav  name
+004e2b68   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+004e2b68   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008c7480   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008c7480   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008c7480   WARN SHARED_HEADER_AVAILABLE CCreatureAction_TrollGroundPound (engine/CCreatureAction_TrollGroundPound.h)
+008c7480   RELOCATION_MATCH PASS   FinishAction
+
+WINS: 2
+  004e2b68 RELOCATION_MATCH CTCHaste::?CTCHaste_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+  008c7480 RELOCATION_MATCH CCreatureAction_TrollGroundPound::?FinishAction@CCreatureAction_TrollGroundPound@@UAEXXZ
+addr       parity           behav  name
+00694020   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00694020   WARN SHARED_HEADER_AVAILABLE CTCEntityEvents (engine/CTCEntityEvents.h)
+00694020   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+00694020   WARN SHARED_HEADER_AVAILABLE CSoundInit (engine/CSoundInit.h)
+00694020   WARN SHARED_HEADER_AVAILABLE CTCSoundPlayer (engine/CTCSoundPlayer.h)
+00694020   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00694020   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00694020   WARN RELOC_NAME: ?Copy@@YIPAUCActionEventPointer@@PAU1@00ABUSRandomTag@@PAJ@Z -> 006962c0 labelled '_global::Move_CountedPointer_006962c0'
+00694020   WARN RELOC_NAME: ?Destroy_range@@YIXPAUCActionEventPointer@@0ABUSRandomTag@@@Z -> 00696790 labelled 'std::__destroy_aux<CCountedPointer<NCreatureAction::CActionEventBase>*>'
+00694020   RELOCATION_MATCH PASS   FrameUpdate
+
+WINS: 1
+  00694020 RELOCATION_MATCH CCreatureActionBase::?FrameUpdate@CCreatureActionBase@@MAEXXZ
+addr       parity           behav  name
+0078b640   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0078b640   WARN SHARED_HEADER_AVAILABLE CCreatureAction_HeroLoadRangedWeapon (engine/CCreatureAction_HeroLoadRangedWeapon.h)
+0078b640   RELOCATION_MATCH PASS   FinishAction
+
+WINS: 1
+  0078b640 RELOCATION_MATCH CCreatureAction_HeroLoadRangedWeapon::?FinishAction@CCreatureAction_HeroLoadRangedWeapon@@UAEXXZ
