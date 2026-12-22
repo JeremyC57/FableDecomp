@@ -1,0 +1,26 @@
+address	name	evidence
+0045110c	std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType const, bool>, std::_Select1st<std::pair<EOpinionReactionType const, bool> >, std::less<EOpinionReactionType>, std::allocator<std::pair<EOpinionReactionType const, bool> > >::clear	the landed callers 0x0045DD2C and 0x0045DF5E bind this address under this spelling
+0045180f	std::_Rb_tree<EWorldMapNameGraphic, std::pair<EWorldMapNameGraphic const, unsigned long>, std::_Select1st<std::pair<EWorldMapNameGraphic const, unsigned long> >, std::less<EWorldMapNameGraphic>, std::allocator<std::pair<EWorldMapNameGraphic const, unsigned long> > >::~_Rb_tree	the map at +0x3C of NUISystem::CUILocaleGraphicsDef: the type is the Ego_r.pdb member type of the calling class; the clear() it calls has the same tree type; the 5-byte jump to it is ~map
+0045185f	std::_Rb_tree<long, std::pair<long const, CBlendedParticleEffectSet>, std::_Select1st<std::pair<long const, CBlendedParticleEffectSet> >, std::less<long>, std::allocator<std::pair<long const, CBlendedParticleEffectSet> > >::~_Rb_tree	CMaterialDef::BlendedSwordHitEffects: the type is the Ego_r.pdb member type of the calling class; the clear() it calls has the same tree type; the 5-byte jump to it is ~map
+00451981	std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType const, bool>, std::_Select1st<std::pair<EOpinionReactionType const, bool> >, std::less<EOpinionReactionType>, std::allocator<std::pair<EOpinionReactionType const, bool> > >::~_Rb_tree	COpinionSourceDef::ReactionFlag and COpinionReactionMaskDef::ReactionEnabled: the type is the Ego_r.pdb member type of the calling class; the clear() it calls has the same tree type; the 5-byte jump to it is ~map
+00451a44	std::_Rb_tree<EOpinion, std::pair<EOpinion const, float>, std::_Select1st<std::pair<EOpinion const, float> >, std::less<EOpinion>, std::allocator<std::pair<EOpinion const, float> > >::~_Rb_tree	COpinionSourceDef::ProducedOpinion: the type is the Ego_r.pdb member type of the calling class; the clear() it calls has the same tree type; the 5-byte jump to it is ~map
+004545ee	CDegradableDef::`scalar deleting destructor'	slot 0 of the vftable 0x01232D1C, whose RTTI names the class; both PDBs hold the class
+0045460a	CDegradableDef::~CDegradableDef	Ego_r.pdb and FableWin.pdb; the only caller is slot 0 of the vftable 0x01232D1C, whose RTTI names the class
+00455d28	CMaterialDef::`scalar deleting destructor'	slot 0 of the vftable 0x012336DC, whose RTTI names the class; both PDBs hold the class
+00455d44	CMaterialDef::~CMaterialDef	Ego_r.pdb and FableWin.pdb; the only caller is slot 0 of the vftable 0x012336DC, whose RTTI names the class
+0045608d	CHeroAbilityDef::`scalar deleting destructor'	slot 0 of the vftable 0x01233974, whose RTTI names the class; both PDBs hold the class
+004560a9	CHeroAbilityDef::~CHeroAbilityDef	Ego_r.pdb and FableWin.pdb; the only caller is slot 0 of the vftable 0x01233974, whose RTTI names the class
+0045702e	COpinionSourceDef::`scalar deleting destructor'	slot 0 of the vftable 0x01233FF4, whose RTTI names the class; both PDBs hold the class
+0045704a	COpinionSourceDef::~COpinionSourceDef	Ego_r.pdb and FableWin.pdb; the only caller is slot 0 of the vftable 0x01233FF4, whose RTTI names the class
+0045709b	CSpecialAbilitiesAssassinRushDef::`scalar deleting destructor'	slot 0 of the vftable 0x0123405C, whose RTTI names the class; both PDBs hold the class
+004570b7	CSpecialAbilitiesAssassinRushDef::~CSpecialAbilitiesAssassinRushDef	Ego_r.pdb and FableWin.pdb; the only caller is slot 0 of the vftable 0x0123405C, whose RTTI names the class
+0045773e	CSpecialAbilitiesEnflameDef::`scalar deleting destructor'	slot 0 of the vftable 0x01234334, whose RTTI names the class; both PDBs hold the class
+0045775a	CSpecialAbilitiesEnflameDef::~CSpecialAbilitiesEnflameDef	Ego_r.pdb and FableWin.pdb; the only caller is slot 0 of the vftable 0x01234334, whose RTTI names the class
+00457eba	CSpecialAbilitiesElectrocutedEffectDef::`scalar deleting destructor'	slot 0 of the vftable 0x01234744, whose RTTI names the class; both PDBs hold the class
+00457ed6	CSpecialAbilitiesElectrocutedEffectDef::~CSpecialAbilitiesElectrocutedEffectDef	Ego_r.pdb and FableWin.pdb; the only caller is slot 0 of the vftable 0x01234744, whose RTTI names the class
+0045853e	CObjectFamilyDef::`scalar deleting destructor'	slot 0 of the vftable 0x01234A84, whose RTTI names the class; both PDBs hold the class
+0045855a	CObjectFamilyDef::~CObjectFamilyDef	Ego_r.pdb and FableWin.pdb; the only caller is slot 0 of the vftable 0x01234A84, whose RTTI names the class
+004588c6	CCombatSequenceDef::`scalar deleting destructor'	slot 0 of the vftable 0x01234BBC, whose RTTI names the class; both PDBs hold the class
+004588e2	CCombatSequenceDef::~CCombatSequenceDef	Ego_r.pdb and FableWin.pdb; the only caller is slot 0 of the vftable 0x01234BBC, whose RTTI names the class
+0045a117	NUISystem::CUILocaleGraphicsDef::`scalar deleting destructor'	slot 0 of the vftable 0x01235344, whose RTTI names the class; both PDBs hold the class
+0045a133	NUISystem::CUILocaleGraphicsDef::~CUILocaleGraphicsDef	Ego_r.pdb and FableWin.pdb; the only caller is slot 0 of the vftable 0x01235344, whose RTTI names the class
