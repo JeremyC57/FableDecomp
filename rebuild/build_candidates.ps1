@@ -76842,14 +76842,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c763c0'
-        Module = '_global'
+        Module = 'CReverbFns'
         Source = '00/c7/CTCHeroStats_InformOfEvent_00c763c0.cpp'
         TestSource = '00/c7/CTCHeroStats_InformOfEvent_00c763c0_test.cpp'
         PassPattern = 'PASS_00c763c0'
     }
     [pscustomobject]@{
         Address = '00c763d0'
-        Module = '_global'
+        Module = 'CReverbFns'
         Source = '00/c7/CTCHeroStats_InformOfEvent_00c763d0.cpp'
         TestSource = '00/c7/CTCHeroStats_InformOfEvent_00c763d0_test.cpp'
         PassPattern = 'PASS_00c763d0'
@@ -107718,7 +107718,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c73fb0'
-        Module = '_gapscan'
+        Module = 'CReverbFns'
         Source = '00/c7/gapscan_sub00c73fb0_00c73fb0.cpp'
         TestSource = '00/c7/gapscan_sub00c73fb0_00c73fb0_test.cpp'
         PassPattern = 'PASS_00c73fb0'
@@ -107739,7 +107739,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c88a40'
-        Module = '_gapscan'
+        Module = 'CReverbFnsSSE'
         Source = '00/c8/gapscan_sub00c88a40_00c88a40.cpp'
         TestSource = '00/c8/gapscan_sub00c88a40_00c88a40_test.cpp'
         PassPattern = 'PASS_00c88a40'
@@ -159602,7 +159602,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c88a30'
-        Module = 'CVtable_012bf1f4'
+        Module = 'CReverbFnsSSE'
         Source = '00/c8/CVtable012bf1f4_CVtable012bf1f4_00c88a30.cpp'
         TestSource = '00/c8/CVtable012bf1f4_CVtable012bf1f4_00c88a30_test.cpp'
         PassPattern = '00c88a30_TEST PASS'
@@ -309019,42 +309019,42 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c88a50'
-        Module = 'CMixKernelsSSE'
+        Module = 'CReverbFnsSSE'
         Source = '00/c8/CMixKernelsSSE_Scale_00c88a50.cpp'
         TestSource = '00/c8/CMixKernelsSSE_Scale_00c88a50_test.cpp'
         PassPattern = '00c88a50_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c88ab0'
-        Module = 'CMixKernelsSSE'
+        Module = 'CReverbFnsSSE'
         Source = '00/c8/CMixKernelsSSE_ScaleCopy_00c88ab0.cpp'
         TestSource = '00/c8/CMixKernelsSSE_ScaleCopy_00c88ab0_test.cpp'
         PassPattern = '00c88ab0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c88b20'
-        Module = 'CMixKernelsSSE'
+        Module = 'CReverbFnsSSE'
         Source = '00/c8/CMixKernelsSSE_ScaleRamped_00c88b20.cpp'
         TestSource = '00/c8/CMixKernelsSSE_ScaleRamped_00c88b20_test.cpp'
         PassPattern = '00c88b20_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c88bf0'
-        Module = 'CMixKernelsSSE'
+        Module = 'CReverbFnsSSE'
         Source = '00/c8/CMixKernelsSSE_ScaleCopyRamped_00c88bf0.cpp'
         TestSource = '00/c8/CMixKernelsSSE_ScaleCopyRamped_00c88bf0_test.cpp'
         PassPattern = '00c88bf0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c88d10'
-        Module = 'CMixKernelsSSE'
+        Module = 'CReverbFnsSSE'
         Source = '00/c8/CMixKernelsSSE_Mix_00c88d10.cpp'
         TestSource = '00/c8/CMixKernelsSSE_Mix_00c88d10_test.cpp'
         PassPattern = '00c88d10_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c88d80'
-        Module = 'CMixKernelsSSE'
+        Module = 'CReverbFnsSSE'
         Source = '00/c8/CMixKernelsSSE_MixRamped_00c88d80.cpp'
         TestSource = '00/c8/CMixKernelsSSE_MixRamped_00c88d80_test.cpp'
         PassPattern = '00c88d80_TEST PASS'
@@ -349904,28 +349904,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c73fc0'
-        Module = 'CDspOps'
+        Module = 'CReverbFns'
         Source = '00/c7/CDspOps_Scale_00c73fc0.cpp'
         TestSource = '00/c7/CDspOps_Scale_00c73fc0_test.cpp'
         PassPattern = '00c73fc0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c74030'
-        Module = 'CDspOps'
+        Module = 'CReverbFns'
         Source = '00/c7/CDspOps_ScaleCopy_00c74030.cpp'
         TestSource = '00/c7/CDspOps_ScaleCopy_00c74030_test.cpp'
         PassPattern = '00c74030_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c740b0'
-        Module = 'CDspOps'
+        Module = 'CReverbFns'
         Source = '00/c7/CDspOps_ScaleRamp_00c740b0.cpp'
         TestSource = '00/c7/CDspOps_ScaleRamp_00c740b0_test.cpp'
         PassPattern = '00c740b0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c741c0'
-        Module = 'CDspOps'
+        Module = 'CReverbFns'
         Source = '00/c7/CDspOps_Add_00c741c0.cpp'
         TestSource = '00/c7/CDspOps_Add_00c741c0_test.cpp'
         PassPattern = '00c741c0_TEST PASS'
@@ -352050,21 +352050,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c74130'
-        Module = 'CDspOps'
+        Module = 'CReverbFns'
         Source = '00/c7/CDspOps_ScaleRampCopy_00c74130.cpp'
         TestSource = '00/c7/CDspOps_ScaleRampCopy_00c74130_test.cpp'
         PassPattern = '00c74130_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c74230'
-        Module = 'CDspOps'
+        Module = 'CReverbFns'
         Source = '00/c7/CDspOps_Mix_00c74230.cpp'
         TestSource = '00/c7/CDspOps_Mix_00c74230_test.cpp'
         PassPattern = '00c74230_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c742c0'
-        Module = 'CDspOps'
+        Module = 'CReverbFns'
         Source = '00/c7/CDspOps_MixRamp_00c742c0.cpp'
         TestSource = '00/c7/CDspOps_MixRamp_00c742c0_test.cpp'
         PassPattern = '00c742c0_TEST PASS'
@@ -371097,7 +371097,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c88cd0'
-        Module = 'CMixKernelsSSE'
+        Module = 'CReverbFnsSSE'
         Source = '00/c8/CMixKernelsSSE_Add_00c88cd0.cpp'
         TestSource = '00/c8/CMixKernelsSSE_Add_00c88cd0_test.cpp'
         PassPattern = '00c88cd0_TEST PASS'

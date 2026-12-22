@@ -47701,14 +47701,14 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c73ef0	CVtable_012bf014	CVtable_012bf014	__thiscall	undefined	1	C3DGroup2 *	0	yes	accepted									
 00c73f10	Read	CVtable_012bf014	unknown	undefined	0		0			discovered	gapscan							
 00c73f80	`scalar deleting destructor'	CVtable_012bf014	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\CLandscapeBackgroundPatch_vectordeletingdestructor_00c73f80.cpp
-00c73fb0	sub_00c73fb0	_global	unknown	undefined	0		0			discovered	gapscan							
-00c73fc0	Scale	CDspOps	unknown	undefined	0		0			discovered	gapscan							
-00c74030	ScaleCopy	CDspOps	unknown	undefined	0		0			discovered	gapscan							
-00c740b0	ScaleRamp	CDspOps	unknown	undefined	0		0			discovered	gapscan							
-00c74130	ScaleRampCopy	CDspOps	unknown	undefined	0		0			discovered	gapscan							
-00c741c0	Add	CDspOps	unknown	undefined	0		0			discovered	gapscan							
-00c74230	Mix	CDspOps	unknown	undefined	0		0			discovered	gapscan							
-00c742c0	MixRamp	CDspOps	unknown	undefined	0		0			discovered	gapscan							
+00c73fb0	Type	CReverbFns	unknown	undefined	0		0			discovered	gapscan							
+00c73fc0	ScaleSamples	CReverbFns	unknown	undefined	0		0			discovered	gapscan							
+00c74030	ScaleSamples	CReverbFns	unknown	undefined	0		0			discovered	gapscan							
+00c740b0	ScaleSamples	CReverbFns	unknown	undefined	0		0			discovered	gapscan							
+00c74130	ScaleSamples	CReverbFns	unknown	undefined	0		0			discovered	gapscan							
+00c741c0	AddSamples	CReverbFns	unknown	undefined	0		0			discovered	gapscan							
+00c74230	ScaleAddSamples	CReverbFns	unknown	undefined	0		0			discovered	gapscan							
+00c742c0	ScaleAddSamples	CReverbFns	unknown	undefined	0		0			discovered	gapscan							
 00c74360	CreateSharedOps	_global	unknown	undefined	0		0	yes	accepted									
 00c74420	CVtable_012bf050	CVtable_012bf050	unknown	undefined	0		0	yes	accepted									
 00c74450	~CVtable_012bf050	CVtable_012bf050	unknown	undefined	0		0	yes	accepted									
@@ -47748,8 +47748,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c75f80	Create	CFloatReflection	unknown	undefined	0		0	yes	accepted									
 00c75ff0	Process	CFloatReflection	unknown	undefined	0		0	yes	accepted									
 00c76120	Process	CFloatReflection	unknown	undefined	0		0	yes	accepted									
-00c763c0	TailJmp_operator_new_00c763c0	_global	__thiscall	void	2	CTCHeroStats *,CBase *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\CTCHeroStats_InformOfEvent_00c763c0.cpp
-00c763d0	TailJmp_InformOfEvent_00c763d0	_global	__thiscall	void	2	CTCHeroStats *,CBase *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\CTCHeroStats_InformOfEvent_00c763d0.cpp
+00c763c0	operator new	CReverbFns	__thiscall	void	2	CTCHeroStats *,CBase *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\CTCHeroStats_InformOfEvent_00c763c0.cpp
+00c763d0	operator delete	CReverbFns	__thiscall	void	2	CTCHeroStats *,CBase *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\CTCHeroStats_InformOfEvent_00c763d0.cpp
 00c763e0	CopySamples	CReverbFns	unknown	undefined	0		0	yes	accepted									
 00c76460	CopySamples	CReverbFns	unknown	undefined	0		0	yes	accepted									
 00c764e0	ScaleSamples	CReverbFns	unknown	undefined	0		0	yes	accepted									
@@ -47855,15 +47855,15 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c889b0	MulPS_00c889b0	_global	__thiscall	C2DVector	1	CMovie *	1	yes	accepted									
 00c889f0	operator+=	QuadricOptimiserInternals::CQuadric	__thiscall	void	2	CQuadric *,CQuadric *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c8\CQuadric_operator_00c889f0.cpp
 00c88a10	GetSize	NUISystem::CMovie	__thiscall	C2DVector	1	CMovie *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c8\CMovie_GetSize_00c88a10.cpp
-00c88a30	CVtable_012bf1f4	CVtable_012bf1f4	__thiscall	undefined	1	CBase *	0	yes	accepted									
-00c88a40	sub_00c88a40	_global	unknown	undefined	0		0			discovered	gapscan							
-00c88a50	Scale	CMixKernelsSSE	unknown	undefined	0		0	yes	accepted									
-00c88ab0	ScaleCopy	CMixKernelsSSE	unknown	undefined	0		0	yes	accepted									
-00c88b20	ScaleRamped	CMixKernelsSSE	unknown	undefined	0		0	yes	accepted									
-00c88bf0	ScaleCopyRamped	CMixKernelsSSE	unknown	undefined	0		0	yes	accepted									
-00c88cd0	Add	CMixKernelsSSE	__fastcall	pair<float,CSubtitledMessage::CCameraTag> *	4	pair<float,class_CSubtitledMessage::CCameraTag> *,pair<float,class_CSubtitledMessage::CCameraTag> *,pair<float,class_CSubtitledMessage::CCameraTag> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
-00c88d10	Mix	CMixKernelsSSE	unknown	undefined	0		0	yes	accepted									
-00c88d80	MixRamped	CMixKernelsSSE	unknown	undefined	0		0	yes	accepted									
+00c88a30	CReverbFnsSSE	CReverbFnsSSE	__thiscall	undefined	1	CBase *	0	yes	accepted									
+00c88a40	Type	CReverbFnsSSE	unknown	undefined	0		0			discovered	gapscan							
+00c88a50	ScaleSamples	CReverbFnsSSE	unknown	undefined	0		0	yes	accepted									
+00c88ab0	ScaleSamples	CReverbFnsSSE	unknown	undefined	0		0	yes	accepted									
+00c88b20	ScaleSamples	CReverbFnsSSE	unknown	undefined	0		0	yes	accepted									
+00c88bf0	ScaleSamples	CReverbFnsSSE	unknown	undefined	0		0	yes	accepted									
+00c88cd0	AddSamples	CReverbFnsSSE	__fastcall	pair<float,CSubtitledMessage::CCameraTag> *	4	pair<float,class_CSubtitledMessage::CCameraTag> *,pair<float,class_CSubtitledMessage::CCameraTag> *,pair<float,class_CSubtitledMessage::CCameraTag> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+00c88d10	ScaleAddSamples	CReverbFnsSSE	unknown	undefined	0		0	yes	accepted									
+00c88d80	ScaleAddSamples	CReverbFnsSSE	unknown	undefined	0		0	yes	accepted									
 00c88e60	FilterGain4	CDspOps	unknown	undefined	0		0	yes	review-low	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\c8\0x00C88E60_global_Audio_ProcessFilter4Channel.cpp				
 00c89110	Create	CFloatLongReverbModule	unknown	undefined	0		0	yes	accepted									
 00c891a0	Process	CFloatLongReverbModule	unknown	undefined	0		0	yes	accepted									

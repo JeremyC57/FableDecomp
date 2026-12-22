@@ -1,0 +1,5 @@
+# leaf ?ScaleSamples@CReverbFnsSSE@@UAEXPAMPBMMI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0F32vec4@@QAE@U__m128@@@Z
+EQ	EQ	00c88930	c	pickany	67	67	n	n	??0F32vec4@@QAE@MMMM@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??BF32vec4@@QBE?AU__m128@@XZ
+EQ	EQ	00c889b0	c	pickany	31	31	n	n	??D@YA?AVF32vec4@@ABV0@0@Z

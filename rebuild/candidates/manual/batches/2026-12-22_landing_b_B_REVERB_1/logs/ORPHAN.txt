@@ -1,0 +1,26 @@
+orphan check: 20 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14364 live self addresses added)
+orphan check: 20 symbols lose their last address
+orphan check: operator ??2CDspOps@@SAPAXI@Z: 18 class-token rows, 1 define or spell it (preprocessed text)
+orphan check: 10 landed candidate objects
+orphan check: preprocessor cache 0 hits, 27 preprocessed, 0 hits repeated in full, 0 differ
+orphan check: symbol cache 10 hits, 0 compiled ($S/orphan_cache)
+  ??0CVtable_012bf1f4@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??2CDspOps@@SAPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CDspOps@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012bf1f4@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?Add@CDspOps@@UAEXPAMPBMI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add@CMixKernelsSSE@@UAEXPAMPBMK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FreeSharedTable@@YAXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetIntMember_00c88a40@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Mix@CMixKernelsSSE@@UAEXPAMPBMMK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MixRamped@CMixKernelsSSE@@UAEXPAMPBMMMK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReturnZero_00c73fb0@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Scale@CDspOps@@UAEXPAMMI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Scale@CMixKernelsSSE@@UAEXPAMMK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScaleCopy@CDspOps@@UAEXPAMPBMMI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScaleCopy@CMixKernelsSSE@@UAEXPAMPBMMK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScaleCopyRamped@CMixKernelsSSE@@UAEXPAMPBMMMK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScaleRamp@CDspOps@@UAEXPAMMMI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScaleRamped@CMixKernelsSSE@@UAEXPAMMMK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?s_pOps@CDspObject@@2PAVCDspOps@@A: 0 landed objects define or reference it, 0 not cleared
+  _ForwardCall_00c763c0: 0 landed objects define or reference it, 0 not cleared

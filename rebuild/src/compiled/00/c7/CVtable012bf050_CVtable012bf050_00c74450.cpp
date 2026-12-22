@@ -4,7 +4,7 @@
 //   0x012BF050, whose slot 0 is the deleting dtor 0x00C74480): ??1CVtable_012bf050@@UAE@XZ, the spelling the reverb rows call (were
 //   ??1CVtable_012BF050@@QAE@XZ over a placeholder slot v00, and ??1CDspObject@@UAE@XZ in the callers)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C74450, length 39 bytes (+ int3 padding).
-// Callee: FreeSharedTable 0x00C763D0 (__cdecl; a `jmp` to the module's free hook 0x00C3C370).
+// Callee: CReverbFns::operator delete 0x00C763D0 (was FreeSharedTable) (__cdecl; a `jmp` to the module's free hook 0x00C3C370).
 // Catalog label "CTCHeroStats::~CTCHeroStats" is propagated (byte-identical bodies). The class is a
 // no-RTTI base (vtable 0x012BF050) whose constructor 0x00C74420 bumps the reference count
 // 0x0143CCE0 or builds the shared table 0x0143CCDC (0x00C74360) for the first instance; 23 derived
@@ -13,7 +13,7 @@
 // Shape: polymorphic class (vptr store first) with a NON-virtual destructor so the TU's largest
 // symbol is `??1` (a virtual destructor adds `??_G`); `if (--s_refCount == 0)` folds into
 // `dec dword ptr [g] ; jne`; the pointer is cleared after the free.
-void __cdecl FreeSharedTable(void* table);     // 0x00C763D0
+#include "engine/CReverbFns.h"                  // operator delete 0x00C763D0
 
 class CVtable_012bf050 { public:                  // vtable 0x012BF050 (slot 0: the deleting dtor 0x00C74480)
     virtual ~CVtable_012bf050();
@@ -24,7 +24,7 @@ class CVtable_012bf050 { public:                  // vtable 0x012BF050 (slot 0: 
 CVtable_012bf050::~CVtable_012bf050()
 {
     if (--s_refCount == 0) {
-        FreeSharedTable(s_pSharedTable);
+        CReverbFns::operator delete(s_pSharedTable);
         s_pSharedTable = 0;
     }
 }

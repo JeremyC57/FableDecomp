@@ -1,0 +1,25 @@
+orphan check: 19 symbols to census (--symbols)
+orphan check: operator ??2CReverbFns@@SAPAXI@Z: 78 class-token rows, 2 define or spell it (preprocessed text)
+orphan check: operator ??3CReverbFns@@SAXPAX@Z: 78 class-token rows, 3 define or spell it (preprocessed text)
+orphan check: 68 landed candidate objects
+orphan check: preprocessor cache 29 hits, 190 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 68 hits, 0 compiled ($S/orphan_cache)
+  ??0CReverbFnsSSE@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??2CReverbFns@@SAPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??3CReverbFns@@SAXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddSamples@CReverbFns@@UAEXPAMPBMI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddSamples@CReverbFnsSSE@@UAEXPAMPBMI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScaleAddSamples@CReverbFns@@UAEXPAMPBMMI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScaleAddSamples@CReverbFns@@UAEXPAMPBMMMI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScaleAddSamples@CReverbFnsSSE@@UAEXPAMPBMMI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScaleAddSamples@CReverbFnsSSE@@UAEXPAMPBMMMI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScaleSamples@CReverbFns@@UAEXPAMMI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScaleSamples@CReverbFns@@UAEXPAMMMI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScaleSamples@CReverbFns@@UAEXPAMPBMMI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScaleSamples@CReverbFns@@UAEXPAMPBMMMI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScaleSamples@CReverbFnsSSE@@UAEXPAMMI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScaleSamples@CReverbFnsSSE@@UAEXPAMMMI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScaleSamples@CReverbFnsSSE@@UAEXPAMPBMMI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScaleSamples@CReverbFnsSSE@@UAEXPAMPBMMMI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Type@CReverbFns@@UAE?AW4eReverbType@1@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Type@CReverbFnsSSE@@UAE?AW4eReverbType@CReverbFns@@XZ: 0 landed objects define or reference it, 0 not cleared

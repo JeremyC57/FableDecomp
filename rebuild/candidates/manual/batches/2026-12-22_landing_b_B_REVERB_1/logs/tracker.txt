@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	00c73fb0	generated_linkonly	->	agree_descriptive	1	?Type@CReverbFns@@UAE?AW4eReverbType@1@XZ
+MOVE	00c763c0	split_unknown	->	agree_descriptive	1	??2CReverbFns@@SAPAXI@Z
+MOVE	00c763d0	split_unknown	->	agree_descriptive	1	??3CReverbFns@@SAXPAX@Z
+MOVE	00c88a30	standin	->	agree_descriptive	1	??0CReverbFnsSSE@@QAE@XZ
+MOVE	00c88a40	generated_linkonly	->	agree_descriptive	1	?Type@CReverbFnsSSE@@UAE?AW4eReverbType@CReverbFns@@XZ
+MOVE	012bf1f4	standin	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

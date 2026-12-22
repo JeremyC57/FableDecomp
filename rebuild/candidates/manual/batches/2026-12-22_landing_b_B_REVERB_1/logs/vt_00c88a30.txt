@@ -1,0 +1,8 @@
+00c88a30.obj ??_7CReverbFns@@6B@ retail 012bf02c slots 9 OK notes 0
+  BINDING_BY_KIT 012bf02c: HEAD binds no such name; HEAD's names of this address: ??_7CDspOps@@6B@
+  BOUND 012bf02c from the landed bindings; stored by the instruction at 00c73fa2, 00c743ad
+  END next table 012bf050 starts here, stored by the instruction at 00c74423
+00c88a30.obj ??_7CReverbFnsSSE@@6B@ retail 012bf1f4 slots 9 OK notes 0
+  BINDING_BY_KIT 012bf1f4: HEAD binds no such name; HEAD's names of this address: ??_7CVtable_012bf1f4@@6B@
+  BOUND 012bf1f4 from the landed bindings; stored by the instruction at 00c88a32
+GATE2 OK

@@ -6,6 +6,10 @@
 class CFloatFilterParams;
 class CReverbFnsSSE : public CReverbFns {
 public:
+#ifdef FABLE_RETAIL_CREVERBFNSSSE_CTOR_DECL
+ // Retail opt-in (row 0x00C74360): the constructor stands out of line at 0x00C88A30 (SDK 2.10 ReverbFns_SSE.obj). Declaration only.
+ CReverbFnsSSE();
+#endif
  virtual eReverbType Type();
  virtual void ScaleSamples(float*,const float*,float,float,unsigned int);
  virtual void ScaleSamples(float*,float,float,unsigned int);

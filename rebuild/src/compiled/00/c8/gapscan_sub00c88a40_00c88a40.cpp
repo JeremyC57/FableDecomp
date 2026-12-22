@@ -1,9 +1,11 @@
-// Leaf: ?GetIntMember_00c88a40@T@@QAEHXZ
-// Name: GetIntMember_00c88a40 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   libvorbis 1.0.1 / libogg 1.1.1 sources searched: C only, no such member (a thiscall member of the COggVorbisStream block).
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Constant-return member: returns 0x1. __fastcall this=ecx.
-struct T { int GetIntMember_00c88a40(); };
-int T::GetIntMember_00c88a40() { return 0x1; }
+// CReverbFnsSSE::Type() -- which kernel set this object is
+// Leaf: ?Type@CReverbFnsSSE@@UAE?AW4eReverbType@CReverbFns@@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C88A40; returns 1. Slot 0 of table 0x012BF1F4.
+// Name: GameCODA SDK 2.10 CODAApi.lib ReverbFns_SSE.obj, relocation 0 of table ??_7CReverbFnsSSE@@6B@ (one source). The value is eReverb_SSE of the debug CodeView
+//   enum CReverbFns::eReverbType. Was the generated link-only stand-in GetIntMember_00c88a40.
+#include "engine/CReverbFnsSSE.h"
+
+CReverbFns::eReverbType CReverbFnsSSE::Type()
+{
+    return eReverb_SSE;
+}

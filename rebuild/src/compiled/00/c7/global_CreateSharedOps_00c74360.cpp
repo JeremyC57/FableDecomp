@@ -2,6 +2,7 @@
 // Leaf: ?CreateSharedOps@@YA_NXZ
 // Vendor naming wave V1 (one address, one name): 0x00C88A30 ??0CVtable_012bf1f4@@QAE@XZ (was ??0CDspOpsSimd@@QAE@XZ)
 // Flags: /EHsc
+// Names (GameCODA SDK 2.10 CODAApi.lib): the two kernel classes are CReverbFns and CReverbFnsSSE of the shared headers (were CDspOps and CVtable_012bf1f4 / CDspOpsSimd).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C74360, 138 bytes, __cdecl, returns bool.
 // Identity (sweep1, 2026-10-25; FINDINGS chunk 444 "0xC74360 CreateHeroStatsListener builds the shared DSP ops table"):
 //   - its only caller is agent444's landed CDspObject::CDspObject 0x00C74420 (`if (!s_pOps) CreateSharedOps(); else
@@ -17,42 +18,25 @@
 //   frees the block through the class operator delete 0x00C763D0).
 extern bool g_bUseSimd;                                 // 0x0143BC7C (CPU-feature byte)
 
-class CDspOps {                                         // vtable 0x012BF02C (x87 kernels)
-public:
-    CDspOps() { }
-    static void* __cdecl operator new(unsigned int size);   // 0x00C763C0 (jumps to the library allocator 0x00C3C360)
-    static void __cdecl operator delete(void* p);           // 0x00C763D0
-    virtual long GetKind();                                                                         // 0x00C73FB0
-    virtual void ScaleRampCopy(float* dst, const float* src, float gain, float step, unsigned int count);   // 0x00C74130
-    virtual void ScaleRamp(float* buffer, float gain, float step, unsigned int count);             // 0x00C740B0
-    virtual void ScaleCopy(float* dst, const float* src, float gain, unsigned int count);          // 0x00C74030
-    virtual void Scale(float* buffer, float gain, unsigned int count);                             // 0x00C73FC0
-    virtual void Add(float* dst, const float* src, unsigned int count);                            // 0x00C741C0
-    virtual void MixRamp(float* dst, const float* src, float gain, float step, unsigned int count); // 0x00C742C0
-    virtual void Mix(float* dst, const float* src, float gain, unsigned int count);                // 0x00C74230
-    virtual void v08();                                                                             // 0x00C76880 (shared)
-};
+#define FABLE_RETAIL_CREVERBFNSSSE_CTOR_DECL
+#include "engine/CReverbFnsSSE.h"                       // CReverbFns (table 0x012BF02C) and CReverbFnsSSE (table 0x012BF1F4)
 
-class CVtable_012bf1f4 : public CDspOps {                    // vtable 0x012BF1F4 (SIMD kernels)
-public:
-    CVtable_012bf1f4();                                      // 0x00C88A30
-};
 
 class CDspObject {                                      // vtable 0x012BF050: the reverb DSP parts' base
 public:
     CDspObject();                                       // 0x00C74420
     virtual ~CDspObject();                              // 0x00C74450
-    static CDspOps* s_pOps;                             // 0x0143CCDC
+    static CReverbFns* s_pOps;                          // 0x0143CCDC
     static long     s_refCount;                         // 0x0143CCE0
 };
 
 bool CreateSharedOps()
 {
-    CDspOps* ops;
+    CReverbFns* ops;
     if (g_bUseSimd)
-        ops = new CVtable_012bf1f4;
+        ops = new CReverbFnsSSE;
     else
-        ops = new CDspOps;
+        ops = new CReverbFns;
     CDspObject::s_pOps = ops;
     if (!ops)
         return false;

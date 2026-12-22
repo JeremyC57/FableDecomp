@@ -1,0 +1,1 @@
+012167d0.obj : error LNK2005: "bool __cdecl CreateSharedOps(void)" (?CreateSharedOps@@YA_NXZ) already defined in 00c74360.obj
