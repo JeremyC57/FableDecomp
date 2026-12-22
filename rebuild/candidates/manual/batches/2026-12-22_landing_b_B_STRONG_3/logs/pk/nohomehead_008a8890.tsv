@@ -1,0 +1,9 @@
+??0?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ
+??0CBaseClass@@QAE@ABV0@@Z
+??0CThingFilter_HasDefGlobalIndex@@QAE@K@Z
+??0__false_type@std@@QAE@XZ
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+??1?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ
+?empty@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QBE_NXZ
+?size@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QBEIXZ
+?size@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBEIXZ

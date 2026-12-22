@@ -1,0 +1,8 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 26598 landed candidate objects
+orphan check: preprocessor cache 26598 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 26598 hits, 0 compiled ($S/orphan_cache)
+  ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasDefGlobalIndex@@@CThingSearchTools@@QBEXABVCThingFilter_HasDefGlobalIndex@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_InMap@@@CThingSearchTools@@QBEXABVCThingFilter_InMap@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAllCombinationAnimsFromType@CAnimateThing@@QAEXJAAV?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ?IsDangerThing@CTCStealth@@QBE_NABVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared

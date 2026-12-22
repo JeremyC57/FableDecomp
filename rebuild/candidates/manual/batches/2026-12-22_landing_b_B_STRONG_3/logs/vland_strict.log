@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00747450   WARN STANDIN_LEAF ?IsDangerThing@CTCStealth@@QBE_NABVCThing@@@Z (catalog CTCBuyableHouse::MovedInNotification; names another function)
+00747450   RELOCATION_MATCH PASS   MovedInNotification
+
+WINS: 1
+  00747450 RELOCATION_MATCH CTCBuyableHouse::?IsDangerThing@CTCStealth@@QBE_NABVCThing@@@Z

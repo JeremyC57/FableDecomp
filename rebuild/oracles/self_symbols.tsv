@@ -9061,7 +9061,7 @@ address	symbol	status	leaf_given
 0070cad0	?GetLastMeshAnim@CAnimSet@@QBE?AU?$CIVTypedPointer@VC3DAnimationStateBase@@@@XZ	RELOCATION_MATCH	GetLastMeshAnim
 0070cc70	?GetStartMeshAnim@CAnimSet@@QBE?AU?$CIVTypedPointer@VC3DAnimationStateBase@@@@XZ	RELOCATION_MATCH	GetStartMeshAnim
 0070d030	?Update@CAnimSet@@QAEXABUCAnimSetUpdateInfo@@@Z	RELOCATION_MATCH	Update
-0070d0a0	?GetAllCombinationAnimsFromType@CAnimateThing@@QAEXJAAU?$vector@PAVCAnimSet@@@@@Z	RELOCATION_MATCH	GetAllCombinationAnimsFromType
+0070d0a0	?GetAllCombinationAnimsFromType@CAnimateThing@@QAEXJAAV?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@@Z	RELOCATION_MATCH	?GetAllCombinationAnimsFromType@CAnimateThing@@QAEXJAAV?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@@Z
 0070d100	?ProcessLoading@CGraphicBankManager@@QAEXAAUCRetailVector_ptr@@@Z	RELOCATION_MATCH	GetAllCombinationAnims
 0070d2f0	?AddAnim@CAnimSet@@QAEXFM@Z	RELOCATION_MATCH	AddAnim
 0070d390	?UpdateCombinationAnimList@CAnimateThing@@QAEXAAUCAnimSetList@@ABUCAnimSetUpdateInfo@@@Z	RELOCATION_MATCH	UpdateCombinationAnimList
@@ -9784,7 +9784,7 @@ address	symbol	status	leaf_given
 00747090	?ClearDangerStatus@CTCStealth@@AAEXXZ	RELOCATION_MATCH	?ClearDangerStatus@CTCStealth@@AAEXXZ
 007470e0	?SetAsRunningAwayFromCombat@CTCStealth@@QAEXXZ	RELOCATION_MATCH	SetAsRunningAwayFromCombat
 007471a0	?IsAbleToFlourishDangerThings@CTCStealth@@QBE_NXZ	RELOCATION_MATCH	IsAbleToFlourishDangerThings
-00747450	?ContainsThing@CTCThingList_00747450@@QBE_NPAVCThing@@@Z	RELOCATION_MATCH	ContainsThing
+00747450	?IsDangerThing@CTCStealth@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	?IsDangerThing@CTCStealth@@QBE_NABVCThing@@@Z
 00747480	?UpdateViewability@CTCStealth@@AAEXXZ	RELOCATION_MATCH	?UpdateViewability@CTCStealth@@AAEXXZ
 00747560	?StartSneaking@CTCStealth@@QAEXXZ	RELOCATION_MATCH	StartSneaking
 007475c0	?GetSoundRadiusWithModifiers@CTCHearabilityManager@@QBEMXZ	RELOCATION_MATCH	GetSoundRadiusWithModifiers
@@ -13591,8 +13591,8 @@ address	symbol	status	leaf_given
 008acd30	?reserve@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXI@Z	RELOCATION_MATCH	?reserve@?$vector@VCScriptThing@@
 008ad050	??$ForEachMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@UCGameScriptInterface_MsgOnLevelLoaded_Callback@@@CMessageEventManager@@QBE?BJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@ABUCGameScriptInterface_MsgOnLevelLoaded_Callback@@@Z	RELOCATION_MATCH	??$ForEachMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@UCGameScriptInterface_MsgOnLevelLoaded_Callback@@@CMessageEventManager@@QBE?BJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@ABUCGameScriptInterface_MsgOnLevelLoaded_Callback@@@Z
 008ad530	??RCOpenDoor@@QBEXPAVCThing@@@Z	RELOCATION_MATCH	??RCOpenDoor
-008adba0	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasDefGlobalIndex@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_HasDefGlobalIndex@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	RELOCATION_MATCH	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@
-008adc30	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_InMap@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_InMap@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	RELOCATION_MATCH	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@
+008adba0	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasDefGlobalIndex@@@CThingSearchTools@@QBEXABVCThingFilter_HasDefGlobalIndex@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	RELOCATION_MATCH	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasDefGlobalIndex@@@CThingSearchTools@@QBEXABVCThingFilter_HasDefGlobalIndex@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+008adc30	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_InMap@@@CThingSearchTools@@QBEXABVCThingFilter_InMap@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	RELOCATION_MATCH	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_InMap@@@CThingSearchTools@@QBEXABVCThingFilter_InMap@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
 008adf90	?push_back@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXABVCScriptThing@@@Z	RELOCATION_MATCH	?push_back@
 008ae260	??_GCCreatureAction_ForcePushInto@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureAction_ForcePushInto@@UAEPAXI@Z
 008ae280	?CCombatAction_RecoverFromStunned_scalar_deleting_destructor@@YIPAXPAVCCombatAction_RecoverFromStunned@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'

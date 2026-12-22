@@ -1,0 +1,12 @@
+# leaf ?GetAllCombinationAnimsFromType@CAnimateThing@@QAEXJAAU?$vector@PAVCAnimSet@@@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0SAnimSetIterator@@QAE@PAUSAnimSetNode@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??DSAnimSetIterator@@QBEAAVCAnimSet@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??CSAnimSetIterator@@QBEPAVCAnimSet@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??ESAnimSetIterator@@QAEAAU0@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9SAnimSetIterator@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@CAnimSetList@@QAE?AUSAnimSetIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CAnimSetList@@QAE?AUSAnimSetIterator@@XZ
+NEQ	NEQ	0066c3f0	a	pickany	163	216	y	y	?_M_insert_overflow@?$vector@PAVCAnimSet@@@@QAEXPAPAVCAnimSet@@ABQAV2@ABU__true_type@@I_N@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?push_back@?$vector@PAVCAnimSet@@@@QAEXABQAVCAnimSet@@@Z

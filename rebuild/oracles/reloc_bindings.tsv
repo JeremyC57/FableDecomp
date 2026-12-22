@@ -7873,7 +7873,6 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ??_7CReactionFrequencyTraits_ControlledCount@@6B@	01264b94	006ff930
 ??_7CReactionFrequencyTraits_LinearTime@@6B@	01264b64	006ff930
 ?clear@CAnimSetList@@QAEXXZ	0070b8a0	0070b9b0
-?_M_insert_overflow@?$vector@PAVCAnimSet@@@@QAEXPAPAVCAnimSet@@ABQAV2@ABU__true_type@@I_N@Z	0066c3f0	0070d0a0
 ?_M_insert_overflow@?$vector@F@@QAEXPAFABFABU__true_type@@I_N@Z	00710980	0070d2f0
 ??$_M_insert_dispatch@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@@@@@?$list@VCAnimSet@@@@QAEXU?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@@@@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@@@@1ABU__false_type@@@Z	007119c0	0070ec30
 ?Clear@CAnimSet@@QAEXXZ	00711520	0070ec30
@@ -12254,7 +12253,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?Do_744730@@YIXPAVCTCPerceiveThing@@@Z	00744730	007449e0
 ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABU?$CFilter_Bind2T@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@@Z	00746260	00744d00
 ?GetPThing@CGameScriptThing@@QAEPAVCThing@@XZ	006af520	00744d00
-?FindThingEntry@@YIPAUSThingEntry@@PAU1@0PAVCThing@@ABUSRandomAccessTag@@@Z	00748690	00747450
 ??RCCompare_FurthestFromInitPos2D@@QBE_NPAVCThing@@0@Z	007483e0	00748760
 ?__push_heap@std@@YIXPAPAVCThing@@HHPAV2@UCCompare_FurthestFromInitPos2D@@@Z	00748880	00748c90
 ?__unguarded_linear_insert@std@@YIXPAPAVCThing@@PAV2@UCCompare_FurthestFromInitPos2D@@@Z	00748810	00749170
@@ -22585,7 +22583,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?IsBlocking@CTCCombat@@QBE_NXZ	007331e0	0085bd70
 ??_7CDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@6B@	01277ff8	00881780
 ??9CCharStringMethods@@QBE_NPBD@Z	0099e960	00897630
-?ContainsCreature@CTCCombatSpeechTargets@@QAE_NABVCThingCreatureBase@@@Z	00747450	008af5f0
 ?GetAnimateThingFlags@CAnimationEntry@@QBEKXZ	005dc390	008d6cb0
 ?SetInternalAlpha@CAnimSet@@QAEXJM_N@Z	0070c280	008d70a0
 ?GetDef@CGameDefinitionManager@@QAE_NJPAUCDefPointerMultiStrike@@@Z	007cd760	008e6690
@@ -30819,8 +30816,6 @@ _D3DXCreateTextureFromFileExW@56	00bfefd4	009fa340
 ?push_back@?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAEXABVCCompositeBlendDesc@@@Z	006cb010	006ca950
 ??$__uninitialized_copy@PAVCEngineTextureMorph@@PAV1@@std@@YIPAVCEngineTextureMorph@@PAV1@00ABU__false_type@0@@Z	006cb0d0	006cb390
 ??$__uninitialized_fill_n@PAVCEngineTextureMorph@@IV1@@std@@YIPAVCEngineTextureMorph@@PAV1@IABV1@ABU__false_type@0@@Z	006cb170	006cb390
-?__find_if@@YIPAUCDangerThing@@PAU1@0UCDangerThingIs@@ABUrandom_access_iterator_tag@@@Z	007485f0	00747b80
-?push_back@CDangerThingVector@@QAEXABUCDangerThing@@@Z	00749620	00747b80
 ??$GetSubDef@VCTavernGameCardBaseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z	008f27a0	008f0b20
 ?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z	008f0b20	008f0b80
 ??$random_shuffle@PAPAVCCard@@@std@@YIXPAPAVCCard@@0@Z	007d7860	008f10b0
@@ -47599,3 +47594,7 @@ _ForwardCall_00616870	00616870	00616870
 ?_M_insert_overflow@?$vector@VCEmbeddedHighlight@CSubtitleRenderer@@V?$allocator@VCEmbeddedHighlight@CSubtitleRenderer@@@std@@@std@@IAEXPAVCEmbeddedHighlight@CSubtitleRenderer@@ABV34@ABU__false_type@2@I_N@Z	004941f2	004942c3
 ?_M_lower_bound@?$_Rb_tree@_KU?$pair@$$CB_KPAVCThing@@@std@@U?$_Select1st@U?$pair@$$CB_KPAVCThing@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KPAVCThing@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KPAVCThing@@@std@@@2@AB_K@Z	00528650	0052a010
 ??$_For_each@PAPAVCThingCreatureBase@@VCKeepOutOffSmearedOutLine@@@std@@YI?AVCKeepOutOffSmearedOutLine@@PAPAVCThingCreatureBase@@0V1@@Z	007fda80	007fd580
+?IsDangerThing@CTCStealth@@QBE_NABVCThing@@@Z	00747450	00747450
+??$__find_if@PBU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@VCFindDangerThing@?A0xae0dd725@@@std@@YIPBU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@0@PBU10@0VCFindDangerThing@?A0xae0dd725@@ABUrandom_access_iterator_tag@0@@Z	00748690	00747450
+?push_back@?$vector@U?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@@2@@std@@QAEXABU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@2@@Z	00749620	00747b80
+??$__find_if@PAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@VCFindDangerThing@?A0xae0dd725@@@std@@YIPAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@0@PAU10@0VCFindDangerThing@?A0xae0dd725@@ABUrandom_access_iterator_tag@0@@Z	007485f0	00747b80

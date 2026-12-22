@@ -1,0 +1,9 @@
+??0SAnimSetIterator@@QAE@PAUSAnimSetNode@@@Z
+??0__true_type@@QAE@XZ
+??9SAnimSetIterator@@QBE_NABU0@@Z
+??CSAnimSetIterator@@QBEPAVCAnimSet@@XZ
+??DSAnimSetIterator@@QBEAAVCAnimSet@@XZ
+??ESAnimSetIterator@@QAEAAU0@XZ
+?begin@CAnimSetList@@QAE?AUSAnimSetIterator@@XZ
+?end@CAnimSetList@@QAE?AUSAnimSetIterator@@XZ
+?push_back@?$vector@PAVCAnimSet@@@@QAEXABQAVCAnimSet@@@Z

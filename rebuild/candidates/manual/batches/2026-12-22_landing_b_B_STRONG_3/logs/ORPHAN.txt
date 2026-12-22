@@ -1,0 +1,14 @@
+orphan check: 9 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14758 live self addresses added)
+orphan check: 9 symbols lose their last address
+orphan check: 29641 landed candidate objects
+orphan check: preprocessor cache 29624 hits, 17 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 29624 hits, 17 compiled ($S/orphan_cache)
+  ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasDefGlobalIndex@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_HasDefGlobalIndex@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_InMap@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_InMap@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ContainsCreature@CTCCombatSpeechTargets@@QAE_NABVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ContainsThing@CTCThingList_00747450@@QBE_NPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindThingEntry@@YIPAUSThingEntry@@PAU1@0PAVCThing@@ABUSRandomAccessTag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAllCombinationAnimsFromType@CAnimateThing@@QAEXJAAU?$vector@PAVCAnimSet@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@PAVCAnimSet@@@@QAEXPAPAVCAnimSet@@ABQAV2@ABU__true_type@@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__find_if@@YIPAUCDangerThing@@PAU1@0UCDangerThingIs@@ABUrandom_access_iterator_tag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@CDangerThingVector@@QAEXABUCDangerThing@@@Z: 0 landed objects define or reference it, 0 not cleared

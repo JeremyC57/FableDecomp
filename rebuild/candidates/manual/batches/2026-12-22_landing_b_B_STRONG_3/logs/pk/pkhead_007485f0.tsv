@@ -1,0 +1,4 @@
+# leaf ??$__find_if@PAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@VCFindDangerThing@?A0x5fda626b@@@std@@YIPAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@0@PAU10@0VCFindDangerThing@?A0x5fda626b@@ABUrandom_access_iterator_tag@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??RCFindDangerThing@?A0x5fda626b@@QBE_NABU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@@Z

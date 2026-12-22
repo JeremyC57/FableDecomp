@@ -1,0 +1,9 @@
+??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasDefGlobalIndex@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_HasDefGlobalIndex@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	008adba0
+??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_InMap@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_InMap@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	008adc30
+?ContainsCreature@CTCCombatSpeechTargets@@QAE_NABVCThingCreatureBase@@@Z	00747450
+?ContainsThing@CTCThingList_00747450@@QBE_NPAVCThing@@@Z	00747450
+?FindThingEntry@@YIPAUSThingEntry@@PAU1@0PAVCThing@@ABUSRandomAccessTag@@@Z	00748690
+?GetAllCombinationAnimsFromType@CAnimateThing@@QAEXJAAU?$vector@PAVCAnimSet@@@@@Z	0070d0a0
+?_M_insert_overflow@?$vector@PAVCAnimSet@@@@QAEXPAPAVCAnimSet@@ABQAV2@ABU__true_type@@I_N@Z	0066c3f0
+?__find_if@@YIPAUCDangerThing@@PAU1@0UCDangerThingIs@@ABUrandom_access_iterator_tag@@@Z	007485f0
+?push_back@CDangerThingVector@@QAEXABUCDangerThing@@@Z	00749620

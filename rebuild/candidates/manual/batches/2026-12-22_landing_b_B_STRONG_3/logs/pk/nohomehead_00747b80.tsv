@@ -1,0 +1,13 @@
+??0CDangerStatus@@QAE@J@Z
+??0CDangerThing@@QAE@PBVCThing@@UCDangerStatus@@@Z
+??0CDangerThingIs@@QAE@PBVCThing@@@Z
+??0random_access_iterator_tag@@QAE@XZ
+??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+??1CDangerThing@@QAE@XZ
+??RCDangerThingIs@@QBE_NABUCDangerThing@@@Z
+??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?GetType@CClass@@QBEKXZ
+?begin@CDangerThingVector@@QAEPAUCDangerThing@@XZ
+?end@CDangerThingVector@@QAEPAUCDangerThing@@XZ
+?find_if@@YAPAUCDangerThing@@PAU1@0UCDangerThingIs@@@Z

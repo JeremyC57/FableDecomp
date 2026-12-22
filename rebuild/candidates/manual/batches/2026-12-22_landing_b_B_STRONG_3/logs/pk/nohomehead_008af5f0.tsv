@@ -1,0 +1,6 @@
+??$GetInterface@VCTCCombatSpeechTargets@@@CThingCreatureBase@@QAE_NPAPAVCTCCombatSpeechTargets@@J@Z
+??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+??CCDefPointerCombatDialogueDef@@QBEPBVCCombatDialogueDef@@XZ
+?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetConstantFPS@CMainGameComponent@@SIJXZ

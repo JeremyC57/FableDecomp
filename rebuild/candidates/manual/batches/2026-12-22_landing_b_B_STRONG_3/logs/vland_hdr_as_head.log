@@ -1,0 +1,31 @@
+addr       parity           behav  name
+0070d0a0   RELOCATION_MATCH PASS   GetAllCombinationAnimsFromType
+00747b80   WARN SHARED_HEADER_AVAILABLE CEnvironment (engine/CEnvironment.h)
+00747b80   RELOCATION_MATCH PASS   SetAsInDanger
+007485f0   RELOCATION_MATCH PASS   __find_if
+00748690   RELOCATION_MATCH PASS   __find_if
+008a8890   WARN RELOC_NAME: ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasDefGlobalIndex@@@CThingSearchTools@@QBEXABVCThingFilter_HasDefGlobalIndex@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z -> 008adba0 labelled 'CThingSearchTools::GetAllThings<CThing, std::vector<CThing*>, CThingFilter_HasDefGlobalIndex>'
+008a8890   RELOCATION_MATCH PASS   GetAllThingsWithDefName
+008a8af0   WARN RELOC_NAME: ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_InMap@@@CThingSearchTools@@QBEXABVCThingFilter_InMap@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z -> 008adc30 labelled 'GetAllThings<CThing,std::vector<CThing*,std::allocator<CThing*>_>,CFilter_Bind2<CThingFilter_InMap,std::GetAllThings<CThing,std::vector<CThing*,std::allocator<CThing*>_>,CFilter_Bind2<CThingFilter_InMap,std::unary_negate<CThingFilter_InArea>_>_>'
+008a8af0   RELOCATION_MATCH PASS   GetAllThingsInLevel
+008a9c40   WARN RELOC_NAME: ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasDefGlobalIndex@@@CThingSearchTools@@QBEXABVCThingFilter_HasDefGlobalIndex@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z -> 008adba0 labelled 'CThingSearchTools::GetAllThings<CThing, std::vector<CThing*>, CThingFilter_HasDefGlobalIndex>'
+008a9c40   RELOCATION_MATCH PASS   GetAllThingsWithDefNameByDistanceFrom
+008adba0   RELOCATION_MATCH PASS   vector<CThing*>, CThingFilter_HasDefGlobalIndex>
+008adc30   RELOCATION_MATCH PASS   unary_negate<CThingFilter_InArea>_>_>
+008af5f0   WARN RELOC_NAME: ?IsDangerThing@CTCStealth@@QBE_NABVCThing@@@Z -> 00747450 labelled 'CTCBuyableHouse::MovedInNotification'
+008af5f0   RELOCATION_MATCH PASS   IsSpeechAllowed
+00747450   WARN STANDIN_LEAF ?IsDangerThing@CTCStealth@@QBE_NABVCThing@@@Z (catalog CTCBuyableHouse::MovedInNotification; names another function)
+00747450   RELOCATION_MATCH PASS   MovedInNotification
+
+WINS: 11
+  0070d0a0 RELOCATION_MATCH CAnimateThing::?GetAllCombinationAnimsFromType@CAnimateThing@@QAEXJAAV?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@@Z
+  00747b80 RELOCATION_MATCH CTCStealth::?SetAsInDanger@CTCStealth@@QAEXABVCThing@@W4EDangerStatus@NStealth@@@Z
+  007485f0 RELOCATION_MATCH std::??$__find_if@PAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@VCFindDangerThing@?A0xae0dd725@@@std@@YIPAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@0@PAU10@0VCFindDangerThing@?A0xae0dd725@@ABUrandom_access_iterator_tag@0@@Z
+  00748690 RELOCATION_MATCH std::??$__find_if@PBU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@VCFindDangerThing@?A0xae0dd725@@@std@@YIPBU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@0@PBU10@0VCFindDangerThing@?A0xae0dd725@@ABUrandom_access_iterator_tag@0@@Z
+  008a8890 RELOCATION_MATCH CGameScriptInterface::?GetAllThingsWithDefName@CGameScriptInterface@@UBEJABVCCharString@@AAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z
+  008a8af0 RELOCATION_MATCH CGameScriptInterface::?GetAllThingsInLevel@CGameScriptInterface@@UBEJABVCCharString@@AAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z
+  008a9c40 RELOCATION_MATCH CGameScriptInterface::?GetAllThingsWithDefNameByDistanceFrom@CGameScriptInterface@@UBEJABVCScriptThing@@ABVCCharString@@AAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z
+  008adba0 RELOCATION_MATCH CThingSearchTools::??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasDefGlobalIndex@@@CThingSearchTools@@QBEXABVCThingFilter_HasDefGlobalIndex@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+  008adc30 RELOCATION_MATCH CThingSearchTools::??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_InMap@@@CThingSearchTools@@QBEXABVCThingFilter_InMap@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+  008af5f0 RELOCATION_MATCH CombatDialogueManager::?IsSpeechAllowed@CombatDialogueManager@@QBE_NABVCThingCreatureBase@@@Z
+  00747450 RELOCATION_MATCH CTCBuyableHouse::?IsDangerThing@CTCStealth@@QBE_NABVCThing@@@Z

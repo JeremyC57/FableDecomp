@@ -1,0 +1,4 @@
+includer	00747450	rebuild/src/compiled/00/74/CTCBuyableHouse_MovedInNotification_00747450.cpp	../src/compiled/00/74/CTCStealth_SetAsInDanger_00747b80.cpp	rebuild/src/compiled/00/74/CTCStealth_SetAsInDanger_00747b80.cpp	carried
+includer	007485f0	rebuild/src/compiled/00/74/STL_findif_007485f0.cpp	../src/compiled/00/74/CTCStealth_SetAsInDanger_00747b80.cpp	rebuild/src/compiled/00/74/CTCStealth_SetAsInDanger_00747b80.cpp	carried
+includer	00748690	rebuild/src/compiled/00/74/STL_findif_00748690.cpp	../src/compiled/00/74/CTCStealth_SetAsInDanger_00747b80.cpp	rebuild/src/compiled/00/74/CTCStealth_SetAsInDanger_00747b80.cpp	carried
+include_gate: 11 changed path(s), 3 includer line(s) (0 not carried, 0 flags_differ); 3 src/compiled include(s) checked in 22 file(s)

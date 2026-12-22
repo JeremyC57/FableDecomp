@@ -1,0 +1,8 @@
+SAME	0x008ADBA0 new self (pickany) v 0x008A8890 (pickany): ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasDefGlobalIn [comdat_cmp IDENTICAL]
+SAME	0x008ADBA0 new self (pickany) v 0x008A9C40 (pickany): ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasDefGlobalIn [comdat_cmp IDENTICAL]
+SAME	0x008ADC30 new self (pickany) v 0x008A8AF0 (pickany): ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_InMap@@@CThing [comdat_cmp IDENTICAL]
+SAME	0x008A8890 selection 1 -> 2 (pickany) v 0x008A9C40 (pickany): ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasDefGlobalIn [comdat_cmp IDENTICAL]
+SAME	0x008A8890 selection 1 -> 2 (pickany) v 0x008ADBA0 (pickany): ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasDefGlobalIn [comdat_cmp IDENTICAL]
+SAME	0x008A8AF0 selection 1 -> 2 (pickany) v 0x008ADC30 (pickany): ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_InMap@@@CThing [comdat_cmp IDENTICAL]
+SAME	0x008A9C40 selection 1 -> 2 (pickany) v 0x008A8890 (pickany): ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasDefGlobalIn [comdat_cmp IDENTICAL]
+SAME	0x008A9C40 selection 1 -> 2 (pickany) v 0x008ADBA0 (pickany): ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasDefGlobalIn [comdat_cmp IDENTICAL]

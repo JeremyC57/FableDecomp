@@ -3,7 +3,7 @@
 // Name fix (NF96 part 2, q11460): Ego_r.pdb 0x0075A860 + FableWin.pdb 0x02592690 ?SetAsInDanger@CTCStealth@@QAEXABVCThing@@W4EDangerStatus@NStealth@@@Z
 //   (engine/CTCStealth.h declares it; the landed 0x00956C00 binds it so). The old row declared (const CThing*, long) and defined
 //   ?SetAsInDanger@CTCStealth@@QAEXPBVCThing@@J@Z; the reference and the enum are the same bytes. The enumerators are Ego_d.pdb's
-//   (LF_ENUM NStealth::EDangerStatus, as engine/CTCStealth.h FABLE_RETAIL_NSTEALTH_EDANGERSTATUS); the class itself stays the row's local model.
+//   (LF_ENUM NStealth::EDangerStatus, engine/CTCStealth.h FABLE_RETAIL_NSTEALTH_EDANGERSTATUS). The class is engine/CTCStealth.h; HEAD had a local model.
 // Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00747B80, 238 bytes (`ret 8`).
@@ -20,152 +20,71 @@
 //        The SGI __find_if instantiation is defined in this TU (noinline, its real unrolled body): with its body visible VC7.1
 //        homes the empty iterator-tag temporary in the still-live `status` argument slot as retail; an extern declaration
 //        puts it in the `thing` slot instead.
-class CThing;
-class CBaseObject;
-namespace NStealth {
-enum EDangerStatus { DANGER_STATUS_NULL=0, DANGER_STATUS_INVESTIGATING=1, DANGER_STATUS_CHASING=2, DANGER_STATUS_COMBAT=3, DANGER_STATUS_RANGED_COMBAT=4 };
-}
-class CMainGameComponent {
-protected:
-    static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
-public:
-    static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
-};
-class CPlayer { public:
-    bool IsMainPlayer() const;                          // 0x00487520
-};
-class CMusicManager { public:
-    void EnableDangerMusic(bool enable);                // 0x006BDE50
-};
+// Thin rows of this unit: the two __find_if instances 0x007485F0 (iterator) and 0x00748690 (const_iterator), and IsDangerThing 0x00747450. Ego_r.pdb and FableWin.pdb place
+//   SetAsInDanger and IsDangerThing in tc_stealth.obj; FableWin.pdb has both find_if instances there on one anonymous-namespace CFindDangerThing, which only one object can share.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_PLAYER_ISMAINPLAYER_OUTOFLINE
+#define FABLE_RETAIL_CINITBASECLASS
+#define FABLE_RETAIL_CGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLD_ENVIRONMENT
+#define FABLE_RETAIL_CWORLD_QUESTCOMPLETIONUI
+#define FABLE_RETAIL_CSTEALTHDEF_SUBDEF
+#define FABLE_RETAIL_NSTEALTH_EDANGERSTATUS
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
+#define FABLE_RETAIL_STLP_FIND_IF_INPUT
+#define FABLE_RETAIL_STLP_FIND_IF_RANDOM_ACCESS
+#define FABLE_RETAIL_STLP_FIND_IF_RANDOM_ACCESS_BODY
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CTCStealth.h"
+#include "engine/CStealthDef.h"
+#include "engine/CPlayer.h"
+#include "engine/CMusicManager.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/CWorld.h"
+#include "stlport/fable_algorithm.h"
+// engine/CEnvironment.h does not declare SetRainEnabled.
 class CEnvironment { public:
     void SetRainEnabled(bool enabled);                  // 0x006B32B0
 };
-class CWorld { public:
-    unsigned char  _pad00[0x18];
-    CEnvironment*  PEnvironment;                        // +0x18 scoped_ptr<CEnvironment>
-    unsigned char  _pad1c[0x6c - 0x1c];
-    CMusicManager* PMusicManager;                       // +0x6c CCountedPointer<CMusicManager> (object word)
-};
-#define FABLE_RETAIL_CTHING
-#include "engine/CThing.h"
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                                    // +0x04
-    CBaseIntelligentPointer();                          // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                         // 0x00A01C10
-    CBaseObject* GetPItem() const;                           // 0x00A01B50
-    void SetPItem(CBaseObject* item);                   // 0x00A01B90
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x01237F1C (const CThing)
-    virtual void v00();
-    CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-};
-struct CDangerStatus {                                  // NStealth::CDangerStatus (PDB, 8 bytes)
-    long DangerStatus;                                  // +0x00 EDangerStatus
-    long Timer;                                         // +0x04
-    CDangerStatus(long status) : DangerStatus(status), Timer(0) { }
-};
-struct CDangerThing {                                   // pair<CIntelligentPointer<const CThing>, NStealth::CDangerStatus>, 16 bytes
-    CIntelligentPointer<const CThing> first;            // +0x00
-    CDangerStatus second;                               // +0x08
-    CDangerThing(const CThing* thing, CDangerStatus status) : first(thing), second(status) { }
-};
-struct CDangerThingIs {                                 // the find predicate: the entry's thing is the given one
+typedef std::pair<CIntelligentPointer<const CThing>, NStealth::CDangerStatus> CDangerEntry;   // an element of CTCStealth::DangerThings
+inline NStealth::CDangerStatus::CDangerStatus(NStealth::EDangerStatus status) : DangerStatus(status), Timer(0) { }
+namespace {
+class CFindDangerThing {                                // FableWin.pdb ??0CFindDangerThing@?A0xae0dd725@@QAE@ABVCThing@@@Z
+public:
     const CThing* Thing;
-    CDangerThingIs(const CThing* thing) : Thing(thing) { }
-    bool operator()(const CDangerThing& entry) const;
+    CFindDangerThing(const CThing& thing) : Thing(&thing) { }
+    bool operator()(const CDangerEntry& entry) const { return entry.first.Get() == Thing; }
 };
-struct random_access_iterator_tag { random_access_iterator_tag() { } };
-struct CDangerThingVector {                             // STLport vector (12 bytes)
-    CDangerThing* _M_start;
-    CDangerThing* _M_finish;
-    CDangerThing* _M_end_of_storage;
-    CDangerThing* begin() { return _M_start; }
-    CDangerThing* end() { return _M_finish; }
-    void push_back(const CDangerThing& value);          // 0x00749620
-};
-inline bool CDangerThingIs::operator()(const CDangerThing& entry) const { return ((CThing*)entry.first.GetPItem()) == Thing; }
-#pragma auto_inline(off)
-__declspec(noinline) CDangerThing* __fastcall __find_if(CDangerThing* first, CDangerThing* last, CDangerThingIs pred,
-                                                        const random_access_iterator_tag&)   // 0x007485F0
-{
-    long tripCount = (last - first) >> 2;
-    for (; tripCount > 0; --tripCount) {
-        if (pred(*first)) return first;
-        ++first;
-        if (pred(*first)) return first;
-        ++first;
-        if (pred(*first)) return first;
-        ++first;
-        if (pred(*first)) return first;
-        ++first;
-    }
-    switch (last - first) {
-    case 3:
-        if (pred(*first)) return first;
-        ++first;
-    case 2:
-        if (pred(*first)) return first;
-        ++first;
-    case 1:
-        if (pred(*first)) return first;
-    case 0:
-    default:
-        return last;
-    }
 }
-#pragma auto_inline(on)
-inline CDangerThing* find_if(CDangerThing* first, CDangerThing* last, CDangerThingIs pred)
-{
-    return __find_if(first, last, pred, random_access_iterator_tag());
-}
-class CStealthDef { public:
-    unsigned char _pad[0x40];
-    float DangerFeedbackHangtimeSeconds;                // +0x40
-};
-class CTCBase
-{
-protected:
-    CWorld& GetWorld() const;   // 0x00686A70
-};
-
-class CTCStealth : public CTCBase { public:
-    void*         __vftable;                            // +0x00
-    CThing*       ParentThing;                          // +0x04
-    bool          ToBeRemoved;                          // +0x08
-    bool          IsInGlobalUpdateTCs;                  // +0x09
-    unsigned char _pad0a[2];
-    bool          Viewable;                             // +0x0c
-    bool          Smellable;                            // +0x0d
-    bool          Hearable;                             // +0x0e
-    bool          Sneaking;                             // +0x0f
-    bool          SneakingToggleSet;                    // +0x10
-    float         DistanceCanBeHeardFrom;               // +0x14
-    float         MaxSneakingSpeed;                     // +0x18
-    CStealthDef*  PDef;                                 // +0x1c CDefPointer<CStealthDef const>
-    long          FrameStartedWalking;                  // +0x20
-    long          FrameStartedSneakingAndMoving;        // +0x24
-    long          SneakingAndMovingDeedHandle;          // +0x28
-    long          ActionPermittedToSneakID;             // +0x2c
-    long          RunningAwayFromCombatTimer;           // +0x30
-    long          InDangerCoolOffTimer;                 // +0x34
-    CDangerThingVector DangerThings;                    // +0x38
-    void SetAsInDanger(const CThing& thing, NStealth::EDangerStatus status);
-};
 
 void CTCStealth::SetAsInDanger(const CThing& thing, NStealth::EDangerStatus status)
 {
-    CDangerThing* entry = find_if(DangerThings.begin(), DangerThings.end(), CDangerThingIs(&thing));
+    std::vector<CDangerEntry>::iterator entry = std::find_if(DangerThings.begin(), DangerThings.end(), CFindDangerThing(thing));
     if (entry == DangerThings.end())
-        DangerThings.push_back(CDangerThing(&thing, CDangerStatus(status)));
+        DangerThings.push_back(std::make_pair(&thing, NStealth::CDangerStatus(status)));
     else {
-        entry->second = CDangerStatus(status);
+        entry->second = NStealth::CDangerStatus(status);
     }
     if (ParentThing->GetPlayer().IsMainPlayer() && ParentThing->GetType() == 2 && InDangerCoolOffTimer < 0) {
-        CWorld* world = (&GetWorld());
-        world->PMusicManager->EnableDangerMusic(true);
-        CWorld* world2 = (&GetWorld());
-        world2->PEnvironment->SetRainEnabled(false);
+        GetWorld().GetMusicManager().EnableDangerMusic(true);
+        GetWorld().GetEnvironment().SetRainEnabled(false);
     }
-    InDangerCoolOffTimer = (long)(PDef ? PDef->DangerFeedbackHangtimeSeconds * CMainGameComponent::GetConstantFPS() : 1.0f);
+    InDangerCoolOffTimer = (long)(PDef.Get() ? PDef->DangerFeedbackHangtimeSeconds * CMainGameComponent::GetConstantFPS() : 1.0f);
+}
+
+bool CTCStealth::IsDangerThing(const CThing& thing) const
+{
+    std::vector<CDangerEntry>::const_iterator it = std::find_if(DangerThings.begin(), DangerThings.end(), CFindDangerThing(thing));
+    return it != DangerThings.end();
 }

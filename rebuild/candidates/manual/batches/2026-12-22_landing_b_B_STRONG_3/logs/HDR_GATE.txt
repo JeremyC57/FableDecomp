@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/74/CTCStealth_SetAsInDanger_00747b80.cpp: new local class CFindDangerThing (no shared header)

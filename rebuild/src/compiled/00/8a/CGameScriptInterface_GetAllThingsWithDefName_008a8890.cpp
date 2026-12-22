@@ -16,18 +16,36 @@
 //   in the dead defName slot is stored before &found is formed (as retail); the parked stand-in read filter.DefIndex by
 //   value and VC7.1 hoisted the `lea ecx,[esp+18h]` above the store.
 void __cdecl operator delete(void* p);                  // 0x00BFE9BC
-inline void* operator new(unsigned int, void* where) { return where; }
 extern "C" void __cdecl free(void* p);                  // 0x00BFEA14
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY_EGOD
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
+#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#include "fable_compiler.h"
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 #include "engine/CCountedPointer.h"                    // CCountedPointer<T> retail model (PImp of CScriptThing)
-#define CThingSearchTools CThingSearchToolsLayout
-#include "engine/CThingSearchTools.h"
-#undef CThingSearchTools
-#define CDefinitionManager CDefinitionManagerLayout
-#include "engine/CDefinitionManager.h"
-#undef CDefinitionManager
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CWORLD
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingSearchTools.h"
+#include "engine/CThingFilter_HasDefGlobalIndex.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CWorld.h"                             // PThingSearchTools_ptr (scoped_ptr<CThingSearchTools>) +0x20
+// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
 #include "engine/CScriptThing.h"
 // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
 inline CScriptThing::CScriptThing() {}
@@ -35,7 +53,6 @@ inline CScriptThing::~CScriptThing() {}
 inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
 inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
 namespace std {
-struct __false_type { __false_type() {} };
 // STLport 4.6 vector<CScriptThing> (12-byte elements): the members and the two out-of-line instantiations this row calls.
 template <> class vector<CScriptThing, allocator<CScriptThing> > {
 public:
@@ -57,67 +74,17 @@ protected:
     void _M_insert_overflow(CScriptThing* position, const CScriptThing& x, const __false_type&,
                             unsigned int fill_len, bool atend);   // 0x008AD5F0
 };
-// STLport 4.6 vector<CThing*> (malloc-backed storage, freed with free()).
-template <> class vector<CThing*, allocator<CThing*> > {
-public:
-    CThing** _M_start;
-    CThing** _M_finish;
-    CThing** _M_end_of_storage;
-    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
-    ~vector() { if (_M_start) free(_M_start); }
-    bool empty() const { return _M_start == _M_finish; }
-    unsigned int size() const { return _M_finish - _M_start; }
-};
 }
-class CCharString { public:
-    void* PStringData;
-};
-class CThingFilter_HasDefGlobalIndex { public:
-    unsigned long DefGlobalIndex;
-    CThingFilter_HasDefGlobalIndex(unsigned long index) : DefGlobalIndex(index) {}
-};
-class CThing { public:
-    CScriptThing GetScriptThing() const;                // 0x004C7E50
-};
-class CDefinitionManager
-{
-public:
-    long GetDefGlobalIndexFromName(const CCharString&) const;   // 0x009AD410
-};
-
-class CGameDefinitionManager : public CDefinitionManager { public:
-
-public:
-    static CGameDefinitionManager& __fastcall Get();   // 0x0044C6B0
-};
-class CThingSearchTools { public:
-    template <class T, class TVector, class TFilter>
-    void GetAllThings(const TFilter& filter, TVector& out) const;   // 0x008ADBA0 for <CThing, vector<CThing*>, CThingFilter_HasDefGlobalIndex>
-};
-CThing** FindThings_GetAllThingsWithDefGlobalIndex(const CThingFilter_HasDefGlobalIndex* filter, CThing** capacity);
-// Same-TU stand-in for the search template (see the siblings): passes the filter's address on (a by-value read lets VC
-// drop or reschedule the filter store into the dead defName slot) and only writes the output vector's words.
-#pragma auto_inline(off)
-template <>
-void CThingSearchTools::GetAllThings<CThing, std::vector<CThing*, std::allocator<CThing*> >, CThingFilter_HasDefGlobalIndex>(
-    const CThingFilter_HasDefGlobalIndex& filter, std::vector<CThing*, std::allocator<CThing*> >& out) const
-{
-    CThing** p = FindThings_GetAllThingsWithDefGlobalIndex(&filter, out._M_end_of_storage);
-    out._M_start = p;
-    out._M_finish = p;
-}
-#pragma auto_inline(on)
-#include "engine/CWorld.h"                             // PThingSearchTools (scoped_ptr<CThingSearchTools>) +0x20
-#include "engine/CGameScriptInterface.h"               // FABLE_RETAIL_NSCRIPT: World +0x04, slot 80 GetAllThingsWithDefName
+#include "engine/CGameScriptInterface.h"               // FABLE_RETAIL_NSCRIPT: World +0x04 and the GetAll* slots
 
 long CGameScriptInterface::GetAllThingsWithDefName(const CCharString& defName, std::vector<CScriptThing, std::allocator<CScriptThing> >& things) const
 {
-    std::vector<CThing*, std::allocator<CThing*> > found;
+    std::vector<CThing*> found;
     World->PThingSearchTools_ptr->GetAllThings<CThing>(CThingFilter_HasDefGlobalIndex(CGameDefinitionManager::Get().GetDefGlobalIndexFromName(defName)), found);
     if (found.empty())
         return 0;
     things.reserve(found.size());
-    for (CThing** it = found._M_start; it != found._M_finish; ++it) {
+    for (std::vector<CThing*>::iterator it = found.begin(); it != found.end(); ++it) {
         CThing* thing = *it;
         things.push_back(thing->GetScriptThing());
     }

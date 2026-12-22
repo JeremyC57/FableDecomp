@@ -1,0 +1,16 @@
+# leaf ?SetAsInDanger@CTCStealth@@QAEXABVCThing@@W4EDangerStatus@NStealth@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetType@CClass@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CDangerStatus@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CDangerThingIs@@QAE@PBVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CDangerThingVector@@QAEPAUCDangerThing@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CDangerThingVector@@QAEPAUCDangerThing@@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??RCDangerThingIs@@QBE_NABUCDangerThing@@@Z
+EQ	EQ	007485f0	a	strong	159	159	y	y	?__find_if@@YIPAUCDangerThing@@PAU1@0UCDangerThingIs@@ABUrandom_access_iterator_tag@@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?find_if@@YAPAUCDangerThing@@PAU1@0UCDangerThingIs@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CDangerThing@@QAE@XZ
+EQ	EQ	0056c860	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@PBVCThing@@@Z
+NOHOME_EQ	NOHOME_EQ	0048a4f0	nohome	pickany	30	30	n	y	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0CDangerThing@@QAE@PBVCThing@@UCDangerStatus@@@Z
