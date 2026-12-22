@@ -1,0 +1,11 @@
+address	field	old	new
+00612d30	name	_global::GFSerialiseVectorBinaryOut<unsigned __int64>	GFSerialiseVectorBinaryOut<unsigned __int64>
+00616870	name	sub_00616870	ForwardCall_00616870
+00616c30	name	SetParentColour	std::vector<unsigned __int64>::clear
+00618ef0	name	_global::Resize_CRetailVector_00618ef0	std::vector<unsigned __int64>::resize
+00618f80	name	std::vector<EWeaponClass,std::allocator<EWeaponClass>_>::_Umove<EWeaponClass*>	std::vector<unsigned __int64>::resize
+00619130	name	_global::GFSerialiseVectorBinaryIn<unsigned __int64>	GFSerialiseVectorBinaryIn<unsigned __int64>
+006192f0	name	CPersistContext::Transfer<CTeleportUIDRecord>	CPersistContext::TransferVector<unsigned __int64>
+0081a650	name	_global::UninitCopy_Record20_0081a650	std::__uninitialized_copy<CTextureMorphEntry>
+0094b330	name	CVillageTaskCarryCrate::IsCreatureAssignedToTask	operator==<CThingBuilding>
+00bbd7b0	name	CRetailVector_pod8::erase	std::vector<CEngineInternalPrimitiveParticleGroup::CPrimitiveIterator>::erase
