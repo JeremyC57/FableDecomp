@@ -2,7 +2,8 @@
 """gen_cut.py --exe Fable.exe --root <source root> --rows rows.tsv --self self.tsv --objdir <objects> --coff coff.tsv --alias <alias folder>
               --vft <census folder> --libnames names.tsv --dropped dropped.txt [--loose <vendor .obj> ...] [--pdb <file.pdb> ...] --out <dir>
               [--only <objects.txt>] [--jobs N]
-One definition per name, so that the order of the objects does not matter. Build-only: objects are copied, never changed in place, and
+A name that has a home keeps only the home's definition, so that the order of the objects does not matter for it. Names without a home keep all
+their copies (the first one counts, as before): check_link.py counts them. Build-only: objects are copied, never changed in place, and
 the tables are read from the user's exe.
 
 The rule: an object keeps a function or a virtual table only if it is the home of that name, or if no object is its home.

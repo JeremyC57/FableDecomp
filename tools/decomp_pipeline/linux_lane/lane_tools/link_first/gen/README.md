@@ -13,7 +13,7 @@ probe's analysis into its own folder (`coffanon/`); give that path.
 | `gen_vendor_objs.py` | vendor objects (CODA, LZO, zlib) behind names no library defines; written only when `lib_verify.py` says MATCH |
 | `check_implibs.py` | imports and C runtime: names in / resolved / refused with the reason, retail's table both ways, a small test link |
 | `test_implibs.py` | eight inputs with one mistake each (seven for the check, one for the generator); each must be caught |
-| `gen_cut.py` | build-only object copies with one definition per name (the home row's), and the tables no object has right, written from the exe |
+| `gen_cut.py` | build-only object copies in which a name with a home row keeps only that row's definition, and the tables no object has right, written from the exe |
 | `coffedit.py`, `pdbslots.py` | its COFF writer; slot counts of class tables from a PDB |
 | `check_link.py` | plays the link from the objects on disk and follows every use to its function; `--map` compares with the real linker |
 | `test_cut.py` | the real linker on a few objects before and after the cut, and two deliberate mistakes |
