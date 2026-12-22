@@ -1,0 +1,2 @@
+??_GCMixBuffer@@UAEPAXI@Z
+?AddDataElement@CVertexStreamFormat@@QAEXKW4EVertexStreamDataType@@@Z

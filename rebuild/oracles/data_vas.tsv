@@ -6190,8 +6190,8 @@ va	section	kind	evidence
 0x0143E97C	.data	bound	?g_RangeCompressBytesOut@@3JA (witness 00f3ae50)
 0x0143E980	.data	bound	?g_RangeCompressBytesIn@@3JA (witness 00f3ae50)
 0x0143E984	.data	bound	__adjust_fdiv (witness 00401067)
-0x0143E990	.data	bound	_DAT_0143e990 (witness 00401296)
-0x0143E9A0	.data	bound	_DAT_0143e9a0 (witness 00401296)
+0x0143E990	.data	bound	___onexitend (witness 00401067)
+0x0143E9A0	.data	bound	___onexitbegin (witness 00401067)
 0x0143FBE8	.idata	iat	IAT ADVAPI32.dll!RegSetValueExW
 0x0143FBEC	.idata	iat	IAT ADVAPI32.dll!RegQueryValueExA
 0x0143FBF0	.idata	iat	IAT ADVAPI32.dll!RegCreateKeyExA

@@ -4,10 +4,7 @@ symbol	target	address
 ?Sprintf@CWideString@@QAAXPBGZZ	0099ba70	004945b0
 ??_7CMeshBankManager@@6BCBaseClassNonCopyable@@@	0129c98c	00a0a110
 ??_7CEngineSimulationManager@@6BCBaseClassNonCopyable@@@	012a3984	00b81cf0
-_DAT_0143e990	0143e990	00401296
-_DAT_0143e9a0	0143e9a0	00401296
 ___dllonexit	004013de	00401296
-__imp__CrtOnExit	01440170	00401296
 ?__imp_free_01440190@@3P6AXPAX@ZA	01440190	00401356
 __controlfp	004013e4	0040135c
 @dtorB@4	0099eae0	00403510
@@ -4849,7 +4846,6 @@ __CIpow	00bfeb40	00c40e50
 ?h@PH@@QAEHH@Z	00c4c1d0	00c4c2d0
 ??_7CCodaObject@@6B@	012b8778	00c4cf40
 ??0CMaster_00c4d340@@QAE@XZ	00c3e520	00c4d340
-??2CMaster_00c4d340@@SAPAXI@Z	00c3c360	00c4d340
 ?Init@CMaster_00c4d340@@QAEJPAX0@Z	00c3fd20	00c4d340
 ?g_pMaster_0143bc2c@@3PAUCMaster_00c4d340@@A	0143bc2c	00c4d340
 ?g_record_0139c988@@3USRecord_00c4d340@@A	0139c988	00c4d340
@@ -17382,7 +17378,6 @@ _crc_table	012af780	00c059d0
 ?DeallocateMemory@?$CVectorMap@KJV?$CKeyPairCompareLess@KJ@@@@QAEXXZ	00a39900	00a39010
 ?DeallocateUnusedMemory@?$CArray@U?$pair@KJ@std@@@@QAEXXZ	00a39a00	00a39010
 ?ParseBuffer@CCRCSymbolMap@@IAE_NPBDABVCCharString@@@Z	00a38e50	00a39010
-__imp__strstr	0143ffdc	00c0ce50
 ?MixSamplesRampSSE2@@YAXGPBFKPAJF@Z	00c6d410	00c6d630
 ?ScaleAccumulate16@@YAXPBFKPAJF@Z	00c6d370	00c6d630
 ??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEAAV01@ABV01@@Z	00433df0	00cd3f50
@@ -24101,7 +24096,6 @@ __imp__CreateFileA@28	0143fd48	009f1d20
 ?IsShowingScreenshotMessage@CPlayerGui@@QAE_NXZ	00437a00	0055d180
 ?ShowScreenshotMessage@CPlayerGui@@QAEXXZ	004379e0	0055d180
 _D3DXSaveSurfaceToFileW@20	00bfefb6	0055d180
-__imp__GetLocalTime@4	0143fe18	0055d180
 _SplineRandomSeed	013999c4	00b206b0
 ??$GetAllThings@VCThingCreatureBase@@V?$list@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@VCThingFilter_IsHuman@@@CThingSearchTools@@QBEXABVCThingFilter_IsHuman@@AAV?$list@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@@Z	007d4ce0	007d46d0
 ?Drink@CAIStateGroup_GoToPub@@IAE_NXZ	00948880	0094a3b0
@@ -47515,3 +47509,4 @@ _CODA_3DSourceSetConeAngles@12	00c34180	00c34180
 ?Main@CTH_MagicBarrier@CV_TravellingHeroesScript@NScript@@EAEXXZ	00ee1500	00ee1500
 ?Main@CTH_Maze@CV_TravellingHeroesScript@NScript@@EAEXXZ	00ee1e40	00ee1e40
 ?Main@CPersonalScript_AardvarkScript@NScript@@UAEXXZ	00efc500	00efc500
+__imp___onexit	01440170	00401296

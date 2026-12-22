@@ -1,0 +1,12 @@
+# leaf ?AddDataElement@CVertexStreamFormat@@QAEXKW4EVertexStreamDataType@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0bad_alloc@std@@QAE@PBD@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	y	??_Gbad_alloc@std@@UAEPAXI@Z
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CDataElement@CVertexStreamFormat@@QAE@KW4EVertexStreamDataType@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??$_Construct@VCDataElement@CVertexStreamFormat@@V12@@std@@YIXPAVCDataElement@CVertexStreamFormat@@ABV12@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	y	?_Doraise@bad_alloc@std@@MBEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	y	??1bad_alloc@std@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	y	??0bad_alloc@std@@QAE@ABV01@@Z
+NEQ	NEQ	00ab4150	a,b,c	pickany	247	259	y	y	?_M_insert_overflow@?$vector@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@IAEXPAVCDataElement@CVertexStreamFormat@@ABV34@ABU__false_type@2@I_N@Z
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	?push_back@?$vector@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QAEXABVCDataElement@CVertexStreamFormat@@@Z

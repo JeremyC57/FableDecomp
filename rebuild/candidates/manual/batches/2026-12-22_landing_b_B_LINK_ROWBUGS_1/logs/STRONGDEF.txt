@@ -1,0 +1,2 @@
+SAME	0x00C59250 new self (pickany) v 0x00C591F0 (pickany): ??_GCMixBuffer@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+HEAD	00c0ce50 (pickany) v 0x00C0B8C0 (strong): ?GetData@CString@@QBEPAUCStringData@@XZ

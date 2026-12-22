@@ -1,0 +1,9 @@
+# leaf ?TakeQuickScreenshot@CTCPhotojournalCapture@@QAEXXZ  source_a=yes  
+NEQ	NEQ	0099a300	b	pickany	5	7	n	n	??1CAFile@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetD3DSurface@CSurface@@QBEPAUIDirect3DSurface9@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetBackBuffer@CDisplayManager@@QAEAAVCSurface@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+EQ	EQ	00401630	b,c	pickany	30	30	n	n	??1CDiskFileWin32@@UAE@XZ
+EQ	EQ	00401670	b,c	pickany	4	4	n	y	?GetLength@CDiskFileWin32@@UBEJXZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	y	??_GCDiskFileWin32@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ

@@ -1,0 +1,24 @@
+addr       parity           behav  name
+0055d180   WARN SHARED_HEADER_AVAILABLE CXBConfig (engine/CXBConfig.h)
+0055d180   WARN SHARED_HEADER_AVAILABLE CTCPhotojournalCapture (engine/CTCPhotojournalCapture.h)
+0055d180   WARN RELOC_ALIAS: _D3DXSaveSurfaceToFileW@20 -> 00bfefb6 is the import thunk 'D3DX9_25.DLL::D3DXSaveSurfaceToFileW'
+0055d180   RELOCATION_MATCH PASS   TakeQuickScreenshot
+00c48f80   WARN SHARED_HEADER_AVAILABLE PKCStaticQueue (libpk/PKCStaticQueue.h)
+00c48f80   RELOCATION_MATCH PASS   PKCStaticQueue
+
+WINS: 2
+  0055d180 RELOCATION_MATCH CTCPhotojournalCapture::?TakeQuickScreenshot@CTCPhotojournalCapture@@QAEXXZ
+  00c48f80 RELOCATION_MATCH PKCStaticQueue::??0?$PKCStaticQueue@USDecoderMessage@@@@QAE@J@Z
+addr       parity           behav  name
+00ab3810   RELOCATION_MATCH PASS   AddDataElement
+01215a30   RELOCATION_MATCH PASS   Unwind@01215a30
+
+WINS: 2
+  00ab3810 RELOCATION_MATCH CVertexStreamFormat::?AddDataElement@CVertexStreamFormat@@QAEXKW4EVertexStreamDataType@@@Z
+  01215a30 RELOCATION_MATCH _global::Unwind@01215a30
+addr       parity           behav  name
+00c0ce50   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c0ce50   RELOCATION_MATCH PASS   Replace
+
+WINS: 1
+  00c0ce50 RELOCATION_MATCH CString::?Replace@CString@@QAEHPBD0@Z

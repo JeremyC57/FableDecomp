@@ -7,7 +7,7 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0055D180, 772 bytes; /GS esp frame (cookie 0x0139C8A8, check 0x00BFE9F9), no EH frame, plain `ret`.
 // Ego_r.pdb / FableWin.pdb ?TakeQuickScreenshot@CTCPhotojournalCapture@@QAEXXZ.
 // Callees: CPlayerGui::IsShowingScreenshotMessage 0x00437A00 / HideScreenshotMessage 0x004379F0 / ShowScreenshotMessage 0x004379E0
-//   (CPlayerGui singleton 0x013B8790, re-read per call), GetLocalTime [0x0143FE18], CDateAndTime(const _SYSTEMTIME&) 0x009E9A30,
+//   (CPlayerGui singleton 0x013B8790, re-read per call), GetSystemTime [0x0143FE18], CDateAndTime(const _SYSTEMTIME&) 0x009E9A30,
 //   CDateAndTime::ToFileTime 0x009E9D40, CXBConfig::FormatDateTime 0x00A0D980, CWideString(const wchar_t*) 0x0099B6B0,
 //   ~CWideString 0x0099B510, CWideString::operator= 0x0099B7D0, operator+(W, const wchar_t*) 0x0099BF30, operator+(W, W) 0x0099BE70,
 //   CWideString::Replace 0x0099C1E0, CUserProfileManager::Get 0x0040D2A0, GetValidProfileName 0x00406350,
@@ -47,7 +47,7 @@
 
 typedef struct _SYSTEMTIME { unsigned short wYear, wMonth, wDayOfWeek, wDay, wHour, wMinute, wSecond, wMilliseconds; } SYSTEMTIME;
 typedef struct _FILETIME { unsigned long dwLowDateTime, dwHighDateTime; } FILETIME;
-extern "C" __declspec(dllimport) void __stdcall GetLocalTime(_SYSTEMTIME* systemTime);   // [0x0143FE18] kernel32
+extern "C" __declspec(dllimport) void __stdcall GetSystemTime(_SYSTEMTIME* systemTime);   // [0x0143FE18] kernel32
 enum D3DXIMAGE_FILEFORMAT { D3DXIFF_BMP = 0, D3DXIFF_JPG = 1, D3DXIFF_FORCE_DWORD = 0x7fffffff };
 struct tagPALETTEENTRY; struct tagRECT;
 extern "C" long __stdcall D3DXSaveSurfaceToFileW(const wchar_t* destFile, D3DXIMAGE_FILEFORMAT destFormat, IDirect3DSurface9* srcSurface,
@@ -91,7 +91,7 @@ void CTCPhotojournalCapture::TakeQuickScreenshot()
         return;
     }
     _SYSTEMTIME now;
-    GetLocalTime(&now);
+    GetSystemTime(&now);
     CDateAndTime dateTime(now);
     wchar_t dateText[128];
     wchar_t timeText[128];

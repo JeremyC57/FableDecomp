@@ -1,5 +1,5 @@
 // CMixBuffer::CMixBuffer() -- constructor of the GameCODA software mixer's block accumulator: vtable, active flag 1, no channels yet, and the six planar 128-sample accumulator pointers carved from the inline store rounded up to 16 bytes
-// Leaf: ??0CMixBuffer@@
+// Leaf: ??0CMixBuffer@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C591F0, length 77 bytes (+ int3 padding); `ret`, returns `this`.
 // Caller: the output device constructor 0x00C3EFA0 (its out-of-line base, then vtable 0x012B5BE0 and six limiters).
 // Label: the manifest's "CArenaRoundDef_InitializeBuffers" is propagated; GameCODA has no PDB/RTTI, names are
@@ -16,8 +16,12 @@
 // samples under a ramped Q15 gain (gain += step per sample).
 // The kernels have distinct names on purpose: VC7.1 lays out OVERLOADED virtuals in reverse declaration order, so
 // `MixAddFloat(src, dst, float)` / `MixAddFloat(src, dst)` overloads swap slots 6 and 8.
+#include "engine/CodaMemory.h"   // CodaFree 0x00C3C370
 class CMixBuffer {
 public:
+    // The class derives from the libpk root CCodaObjectBase (engine/CCodaObjectBase.h, vtable 0x012B5868); of it only the operator delete is
+    // modelled here, because the deleting destructor in slot 0 frees through it.
+    static void __cdecl operator delete(void* block) { CodaFree(block); }
     virtual ~CMixBuffer();                                                            // slot 0 (0x00C59250)
     virtual void Reset();                                                             // slot 1 (0x00C59240)
     virtual void Clear();                                                             // slot 2 (0x00C57F00)

@@ -2,13 +2,13 @@
 #include <stdio.h>
 
 // Links against the real reconstruction. The source tail-jumps through an IMPORT slot,
-// so the test has to supply that slot: a C symbol spelled `_imp__CrtOnExit` is emitted
-// as `__imp__CrtOnExit`, which is exactly the name `__declspec(dllimport) CrtOnExit`
+// so the test has to supply that slot: a C symbol spelled `_imp___onexit` is emitted
+// as `__imp___onexit`, which is exactly the name `__declspec(dllimport) _onexit`
 // resolves to. That lets BOTH branches run here (the old test could only reach one).
 
 extern "C" _onexit_t __cdecl __onexit(_onexit_t function);
-extern "C" _onexit_t* DAT_0143e990 = 0;
-extern "C" _onexit_t* DAT_0143e9a0 = 0;
+extern "C" _onexit_t* __onexitend = 0;
+extern "C" _onexit_t* __onexitbegin = 0;
 
 static int g_dllCalls;
 static int g_crtCalls;
@@ -25,22 +25,22 @@ extern "C" _onexit_t __cdecl __dllonexit(
     return function;
 }
 
-static _onexit_t __cdecl FakeCrtOnExit(_onexit_t function)
+static _onexit_t __cdecl FakeOnExit(_onexit_t function)
 {
     ++g_crtCalls;
     return function;
 }
 
-extern "C" _onexit_t (__cdecl *_imp__CrtOnExit)(_onexit_t) = &FakeCrtOnExit;
+extern "C" _onexit_t (__cdecl *_imp___onexit)(_onexit_t) = &FakeOnExit;
 
 int main()
 {
-    DAT_0143e9a0 = 0;
+    __onexitbegin = 0;
     __onexit(&Callback);
     if (g_dllCalls != 1 || g_seenFunction != &Callback) return 1;
-    if (g_seenFirst != &DAT_0143e9a0 || g_seenLast != &DAT_0143e990) return 2;
+    if (g_seenFirst != &__onexitbegin || g_seenLast != &__onexitend) return 2;
 
-    DAT_0143e9a0 = reinterpret_cast<_onexit_t*>(-1);
+    __onexitbegin = reinterpret_cast<_onexit_t*>(-1);
     if (__onexit(&Callback) != &Callback) return 3;
     if (g_dllCalls != 1 || g_crtCalls != 1) return 4;
 

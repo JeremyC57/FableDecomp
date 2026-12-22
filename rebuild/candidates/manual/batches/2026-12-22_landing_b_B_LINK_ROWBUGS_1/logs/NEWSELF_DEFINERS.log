@@ -1,0 +1,6 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 31 landed candidate objects
+orphan check: preprocessor cache 23 hits, 8 preprocessed, 23 hits repeated in full, 0 differ
+orphan check: symbol cache 19 hits, 12 compiled ($S/orphan_cache)
+  ??_GCMixBuffer@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?AddDataElement@CVertexStreamFormat@@QAEXKW4EVertexStreamDataType@@@Z: 2 landed objects define or reference it, 2 not cleared

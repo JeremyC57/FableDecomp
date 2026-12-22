@@ -1,0 +1,5 @@
+??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+??_GCDiskFileWin32@@UAEPAXI@Z
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ
+?GetBackBuffer@CDisplayManager@@QAEAAVCSurface@@XZ
+?GetD3DSurface@CSurface@@QBEPAUIDirect3DSurface9@@XZ

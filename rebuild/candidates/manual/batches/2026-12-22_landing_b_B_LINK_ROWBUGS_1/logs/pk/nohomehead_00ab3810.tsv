@@ -1,0 +1,9 @@
+??$_Construct@VCDataElement@CVertexStreamFormat@@V12@@std@@YIXPAVCDataElement@CVertexStreamFormat@@ABV12@@Z
+??0CDataElement@CVertexStreamFormat@@QAE@KW4EVertexStreamDataType@@@Z
+??0bad_alloc@std@@QAE@ABV01@@Z
+??0bad_alloc@std@@QAE@PBD@Z
+??1bad_alloc@std@@UAE@XZ
+??_Gbad_alloc@std@@UAEPAXI@Z
+?_Doraise@bad_alloc@std@@MBEXXZ
+?push_back@?$vector@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QAEXABVCDataElement@CVertexStreamFormat@@@Z
+?size@?$vector@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QBEIXZ

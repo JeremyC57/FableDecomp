@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00401296   RELOCATION_MATCH PASS   __onexit
+012160a0   RELOCATION_MATCH PASS   Unwind@012160a0
+
+WINS: 2
+  00401296 RELOCATION_MATCH _global::___onexit
+  012160a0 RELOCATION_MATCH _global::Unwind@012160a0
+addr       parity           behav  name
+00c4d340   WARN RELOC_NAME: ??0CMaster_00c4d340@@QAE@XZ -> 00c3e520 labelled 'CTeleportState_00c3e520::CTeleportState_00c3e520'
+00c4d340   WARN STANDIN_LEAF ?CreateMasterObject_00c4d340@@YAJPAX0PAPAUCMaster_00c4d340@@@Z (catalog _global::CTCHeroStats_LoadFromStream; address-only name)
+00c4d340   RELOCATION_MATCH PASS   CTCHeroStats_LoadFromStream
+
+WINS: 1
+  00c4d340 RELOCATION_MATCH _global::?CreateMasterObject_00c4d340@@YAJPAX0PAPAUCMaster_00c4d340@@@Z
+addr       parity           behav  name
+00c591f0   RELOCATION_MATCH PASS   CMixBuffer
+
+WINS: 1
+  00c591f0 RELOCATION_MATCH CMixBuffer::??0CMixBuffer@@QAE@XZ

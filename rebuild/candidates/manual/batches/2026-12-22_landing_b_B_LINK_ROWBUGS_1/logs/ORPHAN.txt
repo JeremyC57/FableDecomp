@@ -1,0 +1,12 @@
+orphan check: 6 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14552 live self addresses added)
+orphan check: 6 symbols lose their last address
+orphan check: operator ??2CMaster_00c4d340@@SAPAXI@Z: 1 class-token rows, 1 define or spell it (preprocessed text)
+orphan check: 0 landed candidate objects
+orphan check: preprocessor cache 0 hits, 1 preprocessed, 0 hits repeated in full, 0 differ
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ??2CMaster_00c4d340@@SAPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  _DAT_0143e990: 0 landed objects define or reference it, 0 not cleared
+  _DAT_0143e9a0: 0 landed objects define or reference it, 0 not cleared
+  __imp__CrtOnExit: 0 landed objects define or reference it, 0 not cleared
+  __imp__GetLocalTime@4: 0 landed objects define or reference it, 0 not cleared
+  __imp__strstr: 0 landed objects define or reference it, 0 not cleared

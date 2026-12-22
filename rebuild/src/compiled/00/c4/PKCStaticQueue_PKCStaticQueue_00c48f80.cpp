@@ -13,6 +13,7 @@
 //   constructor 0x00C48F30, destructor 0x00C48740 = `add ecx,0x14; jmp 0x00C167C0`). Shape (agent439): the new[] result is homed in
 //   the dead `capacity` slot for the EH state-0 cleanup; a null block yields a null array (`xor ebx,ebx`); `/EHsc` for the frame.
 void* __cdecl operator new[](unsigned int size);   // 0x00BFEB22
+void __cdecl operator delete[](void* block);       // 0x00BFEB1C (the unwind funclet 0x01215A30 frees the array with it)
 
 struct SDecoderMessage {                        // 0x40 bytes: one async-decoder message record
     SDecoderMessage();                          // 0x00C48F30
