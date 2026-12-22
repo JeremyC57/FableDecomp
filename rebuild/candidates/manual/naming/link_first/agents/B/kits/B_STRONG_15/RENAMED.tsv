@@ -1,0 +1,7 @@
+old_symbol	target
+?GetOwnerBuilding@CTCCameraPointBuilding@@QBE_NPAPAVCThing@@@Z	0075d940
+?M@C00c3ab20@@QAEPAXXZ	00c3ab20
+?EqualValue@CDriverIndexComparator@@UAEHPBX0@Z	00c3af40
+?LessValue@CDriverIndexComparator@@UAEHPBX0@Z	00c3af70
+?EqualKey@CDriverIndexComparator@@UAEHPBX0@Z	00c3af90
+?IsKeyLess@?$CUnprovenKeyedList_00c3afb0@VCUnprovenItem_00c3afb0@@K$1?GetKey@1@QBEABKXZ@@UBEHPBKPAVCUnprovenItem_00c3afb0@@@Z	00c3afb0

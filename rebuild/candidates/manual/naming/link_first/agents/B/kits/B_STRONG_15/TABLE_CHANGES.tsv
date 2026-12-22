@@ -1,0 +1,13 @@
+action	symbol	target	witness	note
+delete	?GetFirstSubMesh@C3DMeshFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@XZ	00a9b030	00a9b460	respell_batch B_STRONG_15: every binder of this spelling is respelt (00a9b460,00a9b550)
+delete	?GetKey@CUnprovenItem_00c3afb0@@QBEABKXZ	00c3ab20	00c3afb0	respell_batch B_STRONG_15: every binder of this spelling is respelt (00c3afb0)
+delete	?GetNextSubMesh@C3DMeshFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@ABV2@@Z	00a9b0c0	00a9b460	respell_batch B_STRONG_15: every binder of this spelling is respelt (00a9b460,00a9b550)
+delete	?GetOwnerBuilding@CTCCameraPointBuilding@@QAE_NPAPBVCThing@@@Z	0075d940	0075daa0	respell_batch B_STRONG_15: every binder of this spelling is respelt (0075daa0)
+rewitness	?IsLineOfSightFiltered@CTools@@QAE_NPBVC3DVector@@0PAV2@1PAJAAPBVCThing@@J_N@Z	00877c40	007fbe50	respell_batch B_STRONG_15: the witness is respelt; 1 binders remain
+delete	?KeyAtOffset4@CUnprovenComparisonRecord_00C3AB20@@QAEABKXZ	00c3ab20	00c3af40	respell_batch B_STRONG_15: every binder of this spelling is respelt (00c3af40,00c3af70,00c3af90)
+add	?GetOwnerBuilding@CTCCameraPointBuilding@@ABE_NPAPBVCThingBuilding@@@Z	0075d940	0075d940	respell_batch B_STRONG_15: the PDB spelling, bound by 0075d940
+add	?GetKey@SDriverIndexNode@@QBEABKXZ	00c3ab20	00c3ab20	respell_batch B_STRONG_15: the PDB spelling, bound by 00c3ab20
+add	?IsEqual@CDriverIndexList@@UBEHPBX0@Z	00c3af40	00c3af40	respell_batch B_STRONG_15: the PDB spelling, bound by 00c3af40
+add	?IsLess@CDriverIndexList@@UBEHPBX0@Z	00c3af70	00c3af70	respell_batch B_STRONG_15: the PDB spelling, bound by 00c3af70
+add	?IsKeyEqual@CDriverIndexList@@UBEHPBX0@Z	00c3af90	00c3af90	respell_batch B_STRONG_15: the PDB spelling, bound by 00c3af90
+add	?IsKeyLess@CDriverIndexList@@UBEHPBX0@Z	00c3afb0	00c3afb0	respell_batch B_STRONG_15: the PDB spelling, bound by 00c3afb0
