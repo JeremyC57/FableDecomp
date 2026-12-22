@@ -1,0 +1,7 @@
+old	new	address	note
+??0?$vector@EV?$allocator@E@std@@@std@@QAE@IABEABV?$allocator@E@1@@Z	??0?$vector@DV?$allocator@D@std@@@std@@QAE@IABDABV?$allocator@D@1@@Z	00567560	the self (respell_batch)
+??0CByteArray@@QAE@KABEABUCRetailAllocator@@@Z	??0?$vector@EV?$allocator@E@std@@@std@@QAE@IABEABV?$allocator@E@1@@Z	009ccb20	the call / reference to 0x009D2A40 (respell_batch)
+??0CByteArray@@QAE@KABEABUSAllocator@@@Z	??0?$vector@EV?$allocator@E@std@@@std@@QAE@IABEABV?$allocator@E@1@@Z	00a5b590	the call / reference to 0x009D2A40 (respell_batch)
+??0CByteArray@@QAE@KABEABUSAllocator@@@Z	??0?$vector@EV?$allocator@E@std@@@std@@QAE@IABEABV?$allocator@E@1@@Z	00ac85d0	the call / reference to 0x009D2A40 (respell_batch)
+?ScalarDeletingDestructor@CCachedFile@@QAEPAXI@Z	??_GCCachedFile@@UAEPAXI@Z	00826420	the self (respell_batch)
+?Dtor@CCachedFile@@QAEXXZ	??1CCachedFile@@UAE@XZ	00826420	the call / reference to 0x00826380 (respell_batch)
