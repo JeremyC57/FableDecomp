@@ -1,0 +1,6 @@
+address	from	to
+00430046	split_unknown	agree_descriptive
+004301f3	standin	agree_descriptive
+004308f0	agree_unverified	agree_pdb
+004dd728	split_fixable	agree_pdb
+004e35d4	split_unknown	agree_descriptive

@@ -3258,3 +3258,8 @@ The owner approved both. `agents/B/tools/vtcheck/`: tables of classes with sever
 
 16 rows: three map constructors with their tree constructors, two std::partial_sort front ends and five short functions of CPlayerGui and NUISystem. Gate `KIT_B_OWN_2_GATES_PASS` at b106f17443, 15 expected moves, none worse; one add-only opt-in in engine/CDrawMiniMap.h; `/Gr` for 0x004E77B6 and 0x00594DE2 (proof in the README).
 B's own review: 16 of 16 rows recompiled and match, 12 references with 0 BAD and 0 BAD VALUE, no differing copy. No debt.
+
+## 2026-12-22, B: B_TREE_ERASE_3 handed over
+
+15 rows: five members of two map trees, GetSizeofClass of CUIMiscThingsDef, and nine landed rows that emit copies of the tree members. Gate `KIT_B_TREE_ERASE_3_GATES_PASS` at aa4f1aade2, 5 expected moves, none worse; one add-only opt-in in stlport/fable_map.h.
+B's own review: 15 of 15 rows recompiled and match, 300 references with 0 BAD and 0 BAD VALUE. Seven rows still hold differing copies, all of them at HEAD already; each loses two or three. After the gate only a doubled sentence was taken out of the README.

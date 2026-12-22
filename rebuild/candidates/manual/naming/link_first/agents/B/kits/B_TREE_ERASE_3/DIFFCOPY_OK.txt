@@ -1,0 +1,4 @@
+Step 6b (gate log, logs/): 53 landed copies of the kit's names outside the kit were compiled and compared with their homes; 50 are identical. The other 3 are in their objects at HEAD already, under exactly these names, and each is identical to HEAD's own copy (step 6b); the kit changes none and adds none.
+- home 0x00430046 ?clear@?$_Rb_tree@KU?$pair@$$CBKK@std@@U?$_Select1st@U?$pair@$$CBKK@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$ (catalog position 9941): 0x005541E0 (51330). Nothing in these objects refers to the copy.
+- home 0x004301F3 ??1?$_Rb_tree@KU?$pair@$$CBKK@std@@U?$_Select1st@U?$pair@$$CBKK@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBK (catalog position 9961): 0x005541E0 (51330), 0x0062FE60 (57016). Nothing in these objects refers to the copy.
+Link order: every home comes before these copies in catalog order.
