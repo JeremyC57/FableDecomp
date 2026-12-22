@@ -3249,3 +3249,7 @@ B's own review: 16 of 16 rows recompiled and match, 96 references with 0 BAD and
 
 Nine rows: four deleting destructors that carried a root class's name, ~CReactionMatch_Sphere with its constructor and caller, and a constructor of CCombatAbilityData. Gate `KIT_B_DELDTOR_1_GATES_PASS` at 108d28cdad, 8 expected moves, none worse; two add-only header opt-ins and one new shared header.
 B's own review: 9 of 9 rows recompiled and match, 284 references with 0 BAD and 0 BAD VALUE. 0x0067C2F0 and 0x0067C330 each gain one unreached 19-byte copy of the implicit copy constructor of COpinionSet, equal to the one 0x00678760 has at HEAD: two PK_DEBT lines, reasons in the README.
+
+## 2026-12-22, B: class-table check, two changes for A to test and merge
+
+The owner approved both. `agents/B/tools/vtcheck/`: tables of classes with several bases and tables without a type descriptor are read slot by slot, and a landed row passes when its result only got better, under A's conditions. 37 test cases, a whole gate run and 29 real pairs are done; the README has the details. First result: seven DirectShow rows held back by B have tables that are really wrong, which "check by hand" did not show.
