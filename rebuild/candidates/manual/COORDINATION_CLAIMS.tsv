@@ -2864,3 +2864,6 @@ date	account	item	kind	status	note
 2026-12-22	B	00c6ad70,00c6ad90,00c6abf0,00c540f0	naming	claimed	B_SALREVERB_1: base classes CSalBaseReverb and CSalReverb
 2026-12-22	B	00c6ac00	naming	claimed	B_SALREVERB_1: slot 2 of the base table 012b95c4, released by A
 2026-12-22	B	01216100	naming	claimed	B_SALREVERB_1: funclet that includes 00c54090
+2026-12-22	B	0053cda0	naming	claimed	B_REFPAIRS_1: _M_clear of the vector of state maps
+2026-12-22	B	012117f8	naming	claimed	B_STRONG_31B: funclet of 00c133d0
+2026-12-22	B	0047d21c,0047d78b,0062cf90,0064b668,0064d6a8,0064d92a,00659164,0065ac0e,0065b0b4,0065c781,00689df0,00690480,00896a30	naming	claimed	B_DELDTOR_4: IS_THING_ALIVE copies (the planned B_THINGALIVE_2)

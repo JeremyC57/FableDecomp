@@ -87,6 +87,9 @@ import census_pairs as CP   # noqa: E402
 
 ROOT = os.getcwd(); S = os.environ.get('S', ''); OUTDIR = ['']
 LT = os.path.join(ROOT, 'tools/decomp_pipeline/linux_lane/lane_tools'); CO = os.path.join(LT, 'coordinator'); KT = os.path.join(CO, 'kit')
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'coordinator', 'kit'))
+import funclet_row as FR   # noqa: E402
+import leafeq_site as LS   # noqa: E402
 ACC = re.compile(r'^\?(\w+)@((?:\w+@)+)@([A-Z])([A-E]?)(.*)$')
 LET = {'A': ('private', False), 'B': ('private', False), 'C': ('private', True), 'D': ('private', True), 'I': ('protected', False),
        'J': ('protected', False), 'K': ('protected', True), 'L': ('protected', True), 'Q': ('public', False), 'R': ('public', False),
@@ -248,6 +251,39 @@ def kit_sources(texts, changed, read=None):
             seen.add(p); todo += [read(p), head_bytes(p) or b'']
     return sorted(seen & ch)
 
+AUTHOR_FILES = ('HOME_CHANGE.tsv', 'LEAFEQ_SITE.tsv')   # written by the kit author beside KIT.tsv: a stated selection change; one relocation of a funclet row
+def funclet_kit(d, a, rows, leafeq):
+    """the directory funclet_row.py and leafeq_eh.py read as the kit, before the kit is assembled: the rows of this build, the LEAFEQ.tsv lines proven so
+    far (funclet rows come last, so their parents' lines are there), the OPTION_S.tsv lines assemble() will write, and the author's HOME_CHANGE.tsv and LEAFEQ_SITE.tsv"""
+    os.makedirs(d, exist_ok=True); w = lambda f, h, ls: open(os.path.join(d, f), 'w').write(h + ''.join('\t'.join(l) + '\n' for l in ls))
+    w('rows.txt', '', [(r,) for r in rows]); w('LEAFEQ.tsv', 'address\thead_leaf\tnew_leaf\tmap_old\tmap_new\n', leafeq)
+    w('OPTION_S.tsv', 'thin\tparent\n', [(r, p) for r, p in ((r, FR.address(FR.included(FR.row_text(r)))) for r in rows) if p] + FR.option_s(os.path.join(a.out, 'OPTION_S.tsv')))
+    for f in AUTHOR_FILES:
+        src = next((q for q in (os.path.join(x, f) for x in (os.path.dirname(os.path.abspath(a.kit)), a.out)) if os.path.exists(q)), '')
+        if src: shutil.copy(src, d)
+        elif os.path.exists(os.path.join(d, f)): os.remove(os.path.join(d, f))
+    return d
+def site_options(d, o, pairs):
+    """the --site options of a funclet row when LEAFEQ_SITE.tsv of the kit names it (kit/leafeq_site.py). pairs: (new name, address) of this build so far;
+    the table after the kit is HEAD's with these, as the gate reads the real one"""
+    if not any(x[0] == o for x in LS.read(d)[0]): return []
+    h, n = os.path.join(d, 'bind_head.tsv'), os.path.join(d, 'bind_new.tsv'); t = head_bytes('rebuild/oracles/reloc_bindings.tsv') or b''; open(h, 'wb').write(t)
+    open(n, 'wb').write(t.rstrip(b'\n') + b'\n' + ''.join('%s\t%s\t-\n' % p for p in sorted(set(pairs))).encode()); return ['--site', o, os.environ.get('FABLE_EXE', 'Fable.exe'), h, n]
+def funclet_plan(o, head, new, units, proven, sself, hsy, mp, parent_text, leafeq=()):
+    """step 3 for an EH funclet row whose whole object differs: ((head leaf, new leaf), callee pairs, offset, '') for leafeq --eh, or (None, [], None, why).
+    units, proven: funclet_row.unit_rows and leafeq_rows; hsy: the symbols of the row's HEAD object; mp: (X, P, line) of its respelt names; leafeq: the
+    LEAFEQ.tsv lines so far, from which the parent's new name comes when the row has no line for it"""
+    p, off, why = FR.key(head, new, units, proven)
+    if why: return None, [], None, why
+    hl = FR.leaf_of(o, p, sself, parent_text)
+    if not any(y['name'] == hl and y['sec'] > 0 for y in hsy.values()): return None, [], None, 'the HEAD object does not define the parent 0x%s, %s' % (p, hl[:100] or 'which has no name')
+    own = {x: w for x, w, _ in mp}; par = {l[1]: l[2] for l in leafeq if l[0] == p}
+    return (hl, own.get(hl, par.get(hl, hl))), [(x, w) for x, w, _ in mp if x != hl], off, ''
+def funclet_reason(lines):
+    """what the builder says about a failed leafeq --eh: every name without a map line, else the first reason"""
+    ls = [l for l in lines if l and not l.startswith('LEAFEQ')]; no = [l for l in ls if l.startswith('no map line gives ')]
+    return '; '.join(no)[:900] or (ls or ['?'])[0][:160]
+
 def header_includers(W, hdrs):
     """tools02d: the landed rows whose source or test reaches a changed header (directly or through up to 3 including headers) and whose
     preprocessed text differs between HEAD's include tree and the worktree's (lane_merge/equiv_check.py, as land_check step 4b reads it)"""
@@ -354,7 +390,8 @@ def build(a):
     other = [p for p in git('status', '--porcelain', '--', 'rebuild').splitlines() if p[3:] not in changed and p[3:] not in hdrs and not p[3:].startswith('rebuild/candidates/')]
     if other: sys.exit('build handles in-place respells of landed rows (and, with --headers, shared headers) only; other changes: %s' % ' '.join(x[3:] for x in other[:5]))
     eqd = header_includers(W, hdrs) if hdrs else set()   # tools02d: the rows a changed header reaches (their preprocessed text differs)
-    rows = sorted(set(rows) | (eqd & set(ent)), key=lambda x: (x not in gth_home, x in hth, x)); a._hdrs = hdrs; hard = []   # --gthin: homes first; --hthin: homes after their copies
+    fun_ = {x for x in set(rows) | (eqd & set(ent)) if x in ent and FR.is_funclet(FR.row_text(x))}
+    rows = sorted(set(rows) | (eqd & set(ent)), key=lambda x: (x in fun_, x not in gth_home, x in hth, x)); a._hdrs = hdrs; hard = []   # --gthin: homes first; --hthin: homes after their copies; EH funclet rows last, after their parents
     nol = leafless(rows, P_, self_lines(), ent)
     if nol: sys.exit(NO_LEAF % (len(nol), ' '.join(nol)))
     tab = [l.split('\t') for l in open('rebuild/oracles/reloc_bindings.tsv').read().splitlines()[1:]]
@@ -685,7 +722,18 @@ def build(a):
         # (B, 2026-12-22) with --tables, as land_check step 7c: a changed header renumbers the `$T` labels (EH tables) with the `$L` ones
         open(mf, 'a').write(sh(['python3', os.path.join(KT, 'lmap.py'), '--tables', ho, no, mf]).stdout)
         r = sh(['python3', os.path.join(CO, 'objeq_rename.py'), ho, no, mf]); proof = 'objeq'
-        if r.returncode != 0:
+        head_ = (head_bytes(sp) or b'').decode('utf-8', 'replace')
+        if r.returncode != 0 and FR.is_funclet(head_):   # (B and A, 2026-12-22) never the plain leafeq: it does not read .text$x, where the funclet stands
+            why = 'objeq_rename fails: ' + (r.stdout.strip().splitlines() or ['?'])[-1][:120]
+            fk = funclet_kit(O + '/funclet_kit', a, rows, leafeq); ptx = lambda s: (head_bytes('rebuild/src/compiled/' + s) or b'').decode('utf-8', 'replace')
+            flp, flc, off, w2 = funclet_plan(o, head_, open(sp, encoding='utf-8', errors='replace').read(), FR.unit_rows(FR.option_s(fk + '/OPTION_S.tsv')), FR.leafeq_rows(fk),
+                                             self_lines(), hsy, mp, ptx(FR.included(head_)), leafeq)
+            if w2: revert(why + '; ' + w2); continue
+            lf = O + '/%s.leafmap' % o; open(lf, 'w').write('old\tnew\n' + ''.join('%s\t%s\n' % c for c in flc) + lm)
+            r2 = sh(['python3', os.path.join(KT, 'leafeq.py')] + FR.options(FR.address(FR.included(head_)), off, fk) + site_options(fk, o, [(p, t) for _, p, _, t, _ in renames] + [(p, ln['target']) for _, p, ln in mp]) + [ho, no, flp[0], flp[1], lf])
+            if r2.returncode != 0: revert(why + '; leafeq --eh fails: ' + funclet_reason((r2.stdout or r2.stderr).splitlines())); continue
+            proof = 'leafeq --eh'
+        elif r.returncode != 0:
             selfm, calls = leafeq_plan(mp, P_.get(o + '#self') or '')
             if selfm is not None:   # (N1_TOOLS5, N1_K6P; cap lifted 2026-12-18) any number of callee pairs: gate step 7d reads every LEAFEQ line
                 lf = O + '/%s.leafmap' % o; open(lf, 'w').write('old\tnew\n' + ''.join('%s\t%s\n' % c for c in calls) + lm)
@@ -722,6 +770,8 @@ def build(a):
         ok.append(o)
         for x, p, ln in mp:
             renames.append((x, p, o, ln['target'], ln.get('self') == 'y'))
+        if proof == 'leafeq --eh':
+            for c in (flc or [()]): leafeq.append((o, flp[0], flp[1]) + tuple(c))
         if proof == 'leafeq':
             selfm = [(x, p) for x, p, ln in mp if ln.get('self') == 'y']; calls = [(x, p) for x, p, ln in mp if ln.get('self') != 'y']
             if not selfm: selfm = [(hl, hl)]   # (N1_IDB) binder leafeq: head_leaf = new_leaf = the unchanged self
@@ -807,6 +857,9 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
         files.append((p, sha(d), str(d.count(b'\n') + (0 if d.endswith(b'\n') else 1)), 'stage/' + p, 'replace', sha(head_bytes(p))))
     W = lambda fn, hdr, rows: open(os.path.join(out, fn), 'w').write(hdr + ''.join('\t'.join(r) + '\n' for r in rows))
     W('FILES.tsv', 'staged_path\tsha1\tlines\tscratch_location\tkind\thead_sha1\n', files)
+    for f in AUTHOR_FILES:
+        hf = os.path.join(os.path.dirname(os.path.abspath(a.kit)), f)
+        if os.path.exists(hf) and not os.path.exists(os.path.join(out, f)): shutil.copy(hf, out)
     P_ = json.load(open(os.path.join(out, '_work', 'head_pairs.json')))['pairs']
     sself = self_lines()
     leaf_ = {o: selfs[o][1] if o in selfs else owner_leaf(o, P_, sself, ent, out) for o in ok}
@@ -904,7 +957,7 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
     # the gate the kit lands under
     if a.local_gate:
         shutil.copy(os.path.join(KT, 'land_check.sh'), os.path.join(out, 'land_check.sh')); os.makedirs(os.path.join(out, 'tools'), exist_ok=True)
-        for t in ('apply_new_rows.py', 'catalog_reindent.py', 'comdat_cmp.py', 'leafeq.py', 'lmap.py', 'hdr_gate.py', 'strongdef_check.py'): shutil.copy(os.path.join(KT, t), os.path.join(out, 'tools', t))
+        for t in ('apply_new_rows.py', 'catalog_reindent.py', 'comdat_cmp.py', 'leafeq.py', 'leafeq_eh.py', 'leafeq_site.py', 'funclet_row.py', 'home_change.py', 'lmap.py', 'hdr_gate.py', 'strongdef_check.py'): shutil.copy(os.path.join(KT, t), os.path.join(out, 'tools', t))
         shutil.copy(os.path.join(CO, 'objeq_rename.py'), os.path.join(out, 'tools', 'objeq_rename.py'))
     else: shutil.copy(os.path.join(KT, 'land_check.stub.sh'), os.path.join(out, 'land_check.sh'))
     # check the prediction with the tracker on the worktree, the kit's tables applied (then restored)

@@ -1,0 +1,14 @@
+address	module	name	manifest_name_now	manifest_module_now
+0042b636	std::list<NUISystem::CActionParam*,std::allocator<NUISystem::CActionParam*>_>	size	CalcStringLength	CBasicString<char>
+0042b677	std::list<long,std::allocator<long>_>	size	CalcStringLength	CBasicString<char>
+00460d67	std::vector<CAtmosBankEntry>	_M_clear	FreeMember0_00460d67	_global
+0046131b	std::vector<CObjectFamilyEntry>	_M_clear	FreeMember0_0046131b	_global
+0046f68c	std::vector<CLensFlareElementDef>	_M_clear	StdList_Dtor_0046f68c	_global
+00478469	std::vector<CAppearanceModifierScalingDef>	_M_clear	StdList_Dtor_00478469	_global
+0047857d	std::vector<CAbilityTrackDef>	operator=	Assign	Vector<CAbilityTrackDef>
+004786ac	std::vector<CAbilityTrackDef>	_M_clear	StdList_Dtor_004786ac	_global
+004788ca	std::vector<CAbilityTrackLevelDef>	operator=	Assign	Vector<CAbilityTrackLevelDef>
+00478a02	std::vector<CAbilityTrackLevelDef>	_M_clear	StdList_Dtor_00478a02	_global
+004e1bfb	std::vector<std::pair<CCharString,CTCBase::CRegisteredTCInfo> >	_M_clear	StdList_Dtor_004e1bfb	_global
+006568cf	std::vector<std::pair<C3DVector,CCharString> >	_M_clear	StdList_Dtor_006568cf	_global
+007890c7	std::vector<std::pair<CIntelligentPointer<CThing>,long> >	_M_clear	StdList_Dtor_007890c7	_global

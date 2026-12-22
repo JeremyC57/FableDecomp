@@ -18,11 +18,15 @@ both relocations are DIR32 / DIR32NB at the same offset, each spelling resolves 
 Each accepted relocation prints a `LEAFEQ_DATA_ADDEND ...` line before PASS. Anything else stays a FAIL.
 (B, 2026-12-22) A map line may carry a third column, the hex offset of one relocation: it holds for that relocation only and only between
 two `__real@` constants, for a row where one wrong constant becomes two right ones. An offset where HEAD does not name the old constant is a FAIL.
-The new spelling's PDB evidence and the RELOCATION_MATCH-before-and-after condition are checked by the gate and the README, not here."""
+The new spelling's PDB evidence and the RELOCATION_MATCH-before-and-after condition are checked by the gate and the README, not here.
+(B and A, 2026-12-22) `--eh --funclet HEX` (first arguments, with no other option): for an EH funclet row whose parent function moves into a unit
+(funclet_row.py says which rows). The leaf is the parent; leafeq_eh.py compares the leaf's section and every section tied to it."""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # coordinator/objeq_rename.py (shared kit tools)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # a kit's own tools/ copy
 from objeq_rename import coff, N
+if '--eh' in sys.argv[1:]:
+    import leafeq_eh; sys.exit(leafeq_eh.main(sys.argv[1:]))
 retail = None
 daddr = None
 while len(sys.argv) > 2 and sys.argv[1] in ('--retail-addr', '--data-addend'):
