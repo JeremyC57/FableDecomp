@@ -28,6 +28,27 @@
 //   its LightingChannel; CDefinitionManager is engine/CDefinitionManager.h through the define pattern, adding the
 //   protected GetPDefFromGlobalIndex overload the header lacks (as the landed GetSubDef<T> rows declare it).
 #include "fable_compiler.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CTHINGBASEDEF
+#define FABLE_RETAIL_CAPPEARANCEDEF_COMPLETE
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CAPPEARANCEDEF_SIZE_BODY
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CAppearanceDef.h"
+#include "engine/CDefinitionManager.h"
+class CTCAnimationBase;
 class CThing;
 class CTCBase { public:
     virtual void OnCreate();                                // slot 4 (+0x10); the other slots are not called here
@@ -35,44 +56,6 @@ class CTCBase { public:
     bool          ToBeRemoved;                              // +0x08
     bool          IsInGlobalUpdateTCs;                      // +0x09
 };
-class CTCAnimationBase;
-#include "fable_string.h"
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CSubDefClassBase.h"
-#include "engine/CDefPointer.h"
-#define CDefinitionManager CDefinitionManager_PDB
-#include "engine/CDefinitionManager.h"
-#undef CDefinitionManager
-class CDefinitionManager : public CDefinitionManager_PDB {
-    friend class CDefClassBase;
-protected:
-    CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (protected non-const overload; hidden result pointer)
-};
-class CAppearanceDef : public CSubDefClassBase {                    // RTTI .?AVCAppearanceDef@@ : CSubDefClassBase
-public:
-    static CCharString __fastcall StatGetTypeName() { return CCharString("CAppearanceDef", -1); }   // ?StatGetTypeName@CAppearanceDef@@SI?AVCCharString@@XZ (inline)
-    virtual void Transfer(CPersistContext&);                      // ?Transfer@CAppearanceDef@@UAEXAAVCPersistContext@@@Z
-    virtual void Copy(const CDefClassBase*);                      // ?Copy@CAppearanceDef@@UAEXPBVCDefClassBase@@@Z
-    virtual unsigned long GetSizeofClass();                       // ?GetSizeofClass@CAppearanceDef@@UAEKXZ
-    unsigned char _pad_0x25[0x58 - 0x25];
-    long          LightingChannel;                                // +0x58 ELightingChannel (PDB +0x5C)
-};
-#pragma auto_inline(off)
-// Same-TU stand-in for CDefClassBase::GetSubDef<CAppearanceDef> 0x0042B0A2 (the landed body, as the landed CatchMessage
-// 0x004BFD10 of this TU carries one): VC7.1 then knows the def pointer's address does not escape. Only the target row is graded.
-template <>
-bool CDefClassBase::GetSubDef<CAppearanceDef>(CDefPointer<const CAppearanceDef>* out) const
-{
-    const CSubDefInfo* info = GetPSubDefInfo(CAppearanceDef::StatGetTypeName());
-    if (info) {
-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-        out->SetDynamicCast(def);
-        return true;
-    }
-    return false;
-}
-#pragma auto_inline(on)
-class CThingBaseDef : public CDefClassBase { };
 enum ETCInterfaceType { };
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
@@ -81,8 +64,8 @@ class CThing { public:
     unsigned long  m_presentBits[9];                        // +0x20
     CInterfaceMap  m_interfaces;                            // +0x44
     unsigned char  _pad54[0x1c];
-    CThingBaseDef* PBaseDef;                                // +0x70 CDefPointer<CThingBaseDef const>::Object
-    CThingBaseDef* GetBaseDef() const { return PBaseDef; }
+    CDefPointer<const CThingBaseDef> PBaseDef;              // +0x70
+    const CDefPointer<const CThingBaseDef>& GetBaseDef() const { return PBaseDef; }
     template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
     {
         if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {

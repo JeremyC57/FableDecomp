@@ -1,5 +1,7 @@
 // CTCDoor::OnInitialActivate() -- set the door up when first activated: look up its def name, snap the animation to the end of the open or close animation (per CurrentOpen), switch the navigation blocker and fire the def's open/close event, update a building's damage state and keep proximity doors frame-updating
-// Leaf: OnInitialActivate
+// Leaf: ?OnInitialActivate@CTCDoor_Methods@@QAEXXZ
+// Link-first (strong-copy rows, 2026-12-22): GetSubDef<CAppearanceDef> 0x0042B0A2 is the shared template of engine/CDefinitionManager.h under its PDB
+//   name, body visible, where the row defined its own strong CThingBaseDef / CDefClassBase member; the def classes come from the shared headers.
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 //
 // Retail 0x007306C0, 559 bytes, plain `ret`.
@@ -15,6 +17,41 @@
 // CDoorDef TriggerType +0x28, open/close events +0x30/+0x34; CThing type byte +0x10, event sink +0x60, PBaseDef +0x70.
 // Name fix (agentNF5 2026-11-10): CDefStringTable::GetString 0x009D49B0 is ?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z (Ego_r.pdb / FableWin.pdb): const, takes the long table index (the CDefString's one word).
 #include "fable_compiler.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRING_FORCEINLINE_FORWARDER
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CTHINGBASEDEF
+#define FABLE_RETAIL_CAPPEARANCEDEF_COMPLETE
+#define FABLE_RETAIL_CANIMFILTER
+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+#define FABLE_RETAIL_CANIMATIONENTRY_ACCESSORS
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CAPPEARANCEDEF_SIZE_BODY
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CAnimationEntry.h"
+#include "engine/CAppearanceDef.h"
+#include "engine/CAnimFilterBase.h"
+// The home of ??_GCAnimFilterNoGroup, 0x00429A45, is a size-mode copy: this TU's pick-any copy is compiled the same way.
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+#include "engine/CAnimFilterNoGroup.h"
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+#include "engine/CDefinitionManager.h"
+#include "engine/CDefString.h"
 #include "engine/CTCDoor.h"
 
 struct CTCBaseInterface;
@@ -23,36 +60,11 @@ class CTCBase;
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-class CCharString { public:
-    void* PStringData;
-    CCharString(const CCharString& other);                     // 0x0099EC30
-    ~CCharString();                                            // 0x0099EAE0
-};
 namespace { extern const CCharString SDoorOpenAnim; }    // 0x013BAD34
 namespace { extern const CCharString SDoorCloseAnim; }   // 0x013BAD38
-class CDefString { public:
-    long Index;
-    CDefString() {}
-};
-class CDefStringTable { public:
-    CCharString GetString(long name) const;                    // 0x009D49B0
-};
-extern CDefStringTable GDefStringTable;   // 0x013CA828 ?GDefStringTable@@3VCDefStringTable@@A (ESTABLISHED; naming wave 21)                       // 0x013CA828
-class CAnimationEntry { public: long AnimIndex; };
-class CAnimFilterBase { public:                        // vtable 0x0122FFCC
-    virtual bool Accept(const CAnimationEntry* entry) const;
-    virtual CAnimFilterBase* Clone() const;
-    ~CAnimFilterBase() {}
-};
-struct CAnimFilterNoGroup : CAnimFilterBase {   // vtable 0x0122FFDC
-    virtual bool Accept(const CAnimationEntry* entry) const;    // 0x0041CD13
-    virtual CAnimFilterBase* Clone() const;                     // 0x00429A2F
-};
 // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
 //   0x005DC340 ?GetAnim@CAnimationSet@@QBEABVCAnimationEntry@@ABVCCharString@@JABVCAnimFilterBase@@@Z (was ?GetAnimation@CAnimationSet@@QBEPBVCAnimationEntry@@ABVCCharString@@JABVCAnimFilterBase@@@Z)
-class CAnimationSet { public:
- public: CAnimationEntry const& GetAnim(CCharString const&, long, CAnimFilterBase const&) const; };
 struct CBlendPair {
     float m_first;
     float m_second;
@@ -90,33 +102,6 @@ class CTCObstacle { public:                            // interface 9
     unsigned char _pad00[0x10];
     bool          Enabled;                      // +0x10
 };
-class CDefPointeeBase { public:
-    virtual void Destroy0();
-    virtual void Destroy();                     // slot 1
-    long RefCount;                              // +0x04
-};
-FABLE_FORCEINLINE bool DecRefToZero(long& c) { return --c == 0; }
-template <class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    CDefPointer(const CDefPointer& o) : Object(o.Object) { if (Object) ++Object->RefCount; }
-    operator T*() const { return Object; }
-    ~CDefPointer()
-    {
-        if (Object)
-            if (DecRefToZero(Object->RefCount))
-                Object->Destroy();
-    }
-    T* operator->() const { return Object; }
-};
-class CAnimatingObjectDef : public CDefPointeeBase { public:
-    unsigned char _pad08[0x34 - 0x08];
-    CAnimationSet Animation;                    // +0x34
-};
-class CThingBaseDef : public CDefPointeeBase { public:
-    bool GetSubDef(CDefPointer<CAnimatingObjectDef>* out) const;   // 0x0042B0A2
-};
-void* FindDef_CThingBaseDef_GetSubDef();         // stand-in callee of the stand-in body below
 struct CThingEventSink {                        // the thing's +0x60 object; slot 85 (+0x154) takes the def's event word
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
@@ -200,14 +185,14 @@ class CThing { public:
     unsigned char _pad54[0xc];
     CThingEventSink* PEventSink;                // +0x60
     unsigned char _pad64[0x70 - 0x64];
-    CDefPointer<CThingBaseDef> PBaseDef;        // +0x70
+    CDefPointer<const CThingBaseDef> PBaseDef;        // +0x70
     unsigned char _pad74[0xb0 - 0x74];
     float MaxHealthLike;                        // +0xb0 (descriptive)
     float HealthLike;                           // +0xb4 (descriptive)
     CDefString GetDefName() const;              // 0x004C7CC0
     CCharString GetDefNameString() const
     {
-        CCharString name = GDefStringTable.GetString((GetDefName()).Index);
+        CCharString name = GetDefName().GetString();
         return name;
     }
     FABLE_FORCEINLINE bool HasTC(long interfaceType) const
@@ -234,21 +219,9 @@ class CThing { public:
         }
         return false;
     }
-    CDefPointer<CThingBaseDef> GetPBaseDef() const { return PBaseDef; }
+    CDefPointer<const CThingBaseDef> GetPBaseDef() const { return PBaseDef; }
     void SetForceFrameUpdate(bool force);       // 0x004C7C60
 };
-// Stand-in body (the real 0x0042B0A2 is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x007F90B0 idiom).
-#pragma auto_inline(off)
-__declspec(noinline) bool CThingBaseDef::GetSubDef(CDefPointer<CAnimatingObjectDef>* out) const
-{
-    void* def = FindDef_CThingBaseDef_GetSubDef();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
-}
-#pragma auto_inline(on)
 class CDoorDef { public:
     unsigned char _pad00[0x28];
     long TriggerType;                           // +0x28 EDoorTriggerType
@@ -275,11 +248,11 @@ void CTCDoor_Methods::OnInitialActivate()
     CCharString defName = Parent()->GetDefNameString();
     CAnimateThing& animate = GetAnimationComplex()->GetAnimation();
     animate.ClearAllAnims();
-    CThingBaseDef* baseDef = Parent()->GetPBaseDef();
-    CDefPointer<CAnimatingObjectDef> def;
+    const CThingBaseDef* baseDef = Parent()->GetPBaseDef().operator->();
+    CDefPointer<const CAppearanceDef> def;
     baseDef->GetSubDef(&def);
-    const CAnimationEntry* entry = (&reinterpret_cast<const CAnimationSet*>(&(def->Animation))->GetAnim(CurrentOpen ? SDoorOpenAnim : SDoorCloseAnim, 0, CAnimFilterNoGroup()));
-    CAnimInit init(6, 0, entry->AnimIndex, 1, false, 0, 100);
+    const CAnimationEntry* entry = &def->Animation.GetAnim(CurrentOpen ? SDoorOpenAnim : SDoorCloseAnim, 0, CAnimFilterNoGroup());
+    CAnimInit init(6, 0, entry->BankIndex, 1, false, 0, 100);
     animate.Init(init);
     animate.CurrentPercentageComplete = 1.0f;
     animate.LastPercentageComplete = 1.0f;

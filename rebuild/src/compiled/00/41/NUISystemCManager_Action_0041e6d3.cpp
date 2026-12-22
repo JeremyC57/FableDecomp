@@ -20,6 +20,10 @@
 //   `jmp` COMDAT 0x00429C53; Ego_r.pdb ??1 is 5 bytes): FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA (engine/CCountedPointer.h).
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #pragma optimize("s", on)
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CAUGMENTATIONDEF_SIZE_BODY
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CAPPEARANCEDEF_SIZE_BODY
+#define FABLE_RETAIL_CAUGMENTATIONDEF
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_STLP_LIST
@@ -84,6 +88,10 @@
 #define FABLE_RETAIL_CCLICKABLE_SHARED_ACTION
 #include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
+#include "engine/CSubDefClassBase.h"
+#include "engine/CDefinitionManager.h"
+// Pragma (owner ruling 2026-12-08): the size-body blocks above end with optimize("", on); the row-head pragma again
+#pragma optimize("s", on)
 #include "engine/CTCBase.h"
 #include "engine/CTCHero.h"
 #include "engine/NInventory_CTCInventoryBase.h"
@@ -167,24 +175,11 @@ public:
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
 //   0x005F0DC5 ?AssignAbilityPC@CTCInventoryAbilities@@QAEXJKPAVCComponent@NUISystem@@@Z (was ?AssignAbilityPC@CTCInventoryAbilities@@QAEXW4EHeroAbility@@KPAVCComponent@NUISystem@@@Z)
 //   0x005DC340 ?GetAnim@CAnimationSet@@QBEABVCAnimationEntry@@ABVCCharString@@JABVCAnimFilterBase@@@Z (was ?GetAnimation@CAnimationSet@@QBEPBVCAnimationEntry@@ABVCCharString@@JABVCAnimFilterBase@@@Z)
-class CAnimationSet {
-public:
- public: CAnimationEntry const& GetAnim(CCharString const&, long, CAnimFilterBase const&) const; };
-class CAppearanceDef : public CDefClassBase {
-public:
-    unsigned char _pad_0x25[0x34 - sizeof(CDefClassBase)];
-    CAnimationSet Animation;                                         // +0x34
-};
 enum EWeaponClass { };
 class CWeaponDef : public CDefClassBase {
 public:
     unsigned char _pad_0x25[0x2c - sizeof(CDefClassBase)];
     EWeaponClass Class;                                              // +0x2c
-};
-class CAugmentationDef : public CDefClassBase {
-public:
-    unsigned char _pad_0x25[0x30 - sizeof(CDefClassBase)];
-    unsigned long InventoryGraphic;                                  // +0x30
 };
 
 namespace std {
@@ -224,29 +219,9 @@ template <> bool CDefClassBase::GetSubDef<CObjectAugmentationsDef>(CDefPointer<c
     }
     return false;
 }
-template <> bool CDefClassBase::GetSubDef<CAppearanceDef>(CDefPointer<const CAppearanceDef>* out) const
-{
-    const CSubDefInfo* info = GetPSubDefInfo(CCharString("CAppearanceDef"));
-    if (info) {
-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-        out->SetDynamicCast(def);
-        return true;
-    }
-    return false;
-}
 template <> bool CDefClassBase::GetSubDef<CWeaponDef>(CDefPointer<const CWeaponDef>* out) const
 {
     const CSubDefInfo* info = GetPSubDefInfo(CCharString("CWeaponDef"));
-    if (info) {
-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-        out->SetDynamicCast(def);
-        return true;
-    }
-    return false;
-}
-template <> bool CDefClassBase::GetSubDef<CAugmentationDef>(CDefPointer<const CAugmentationDef>* out) const
-{
-    const CSubDefInfo* info = GetPSubDefInfo(CCharString("CAugmentationDef"));
     if (info) {
         CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
         out->SetDynamicCast(def);

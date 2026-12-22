@@ -1,5 +1,7 @@
 // CTCDExperienceOrb::Construct(const C3DVector& position) -- place the orb's physics at the position (default facing), then give its graphic appearance the graphic of the thing's appearance def and flag the appearance for update
 // Leaf: ?Construct@CTCDExperienceOrb@@AAEXABVC3DVector@@@Z
+// Link-first (strong-copy rows, 2026-12-22): GetSubDef<CAppearanceDef> 0x0042B0A2 is the shared template of engine/CDefinitionManager.h under its PDB
+//   name, body visible, where the row defined its own strong CThingBaseDef / CDefClassBase member; the def classes come from the shared headers.
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Grade: RELOCATION_MATCH -- the real GetSubDef<CAppearanceDef> body (0x0042B0A2) in the TU lets the out pointer share the dead position slot; the physics TC is the call's object expression through an inline CThing::GetPhysicsTC() accessor (loaded into edi before the params temporary)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00779D20, 239 bytes (`ret 4`, 0x28-byte frame = the physics params object).
@@ -17,6 +19,25 @@
 // noinline): name temp -> virtual slot 14 index lookup -> definition manager GetDef -> ref-counted assignment to *out.
 // NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
 //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CTHINGBASEDEF
+#define FABLE_RETAIL_CAPPEARANCEDEF_COMPLETE
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CAPPEARANCEDEF_SIZE_BODY
+#include "fable_string.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CAppearanceDef.h"
+#include "engine/CDefinitionManager.h"
 #include "engine/C3DVector.h"
 class CRightHandedSet { public:
     C3DVector Up;
@@ -40,93 +61,20 @@ class CTCPhysicsBase { public:
     virtual void v00(); virtual void v01(); virtual void v02();
     virtual void ConstructFromParams(CTCParamsBase* params);   // slot 3 (+0x0c)
 };
-#pragma pack(push, 2)
-class CEngineGraphic { public:                                 // Ego_r.pdb: 14 bytes (2-byte packed)
-    unsigned long BankIndex;                            // +0x00
-    float         AnimStep;                             // +0x04
-    float         RenderSizeX;                          // +0x08
-    bool          AdditiveAlpha;                        // +0x0c
-    unsigned char Type;                                 // +0x0d
-};
-#pragma pack(pop)
 struct CTCGraphicAppearance {
     unsigned char  _pad00[0x44];
     CEngineGraphic Graphic;                             // +0x44
     unsigned char  _pad52[0x59 - 0x52];
     unsigned char  UpdateFlags;                         // +0x59
 };
-#pragma pack(push, 1)
-class CAppearanceDef { public:
-    virtual void v00();
-    virtual void Destroy();                             // slot 1 (+0x04)
-    long           m_refCount;                          // +0x04
-    unsigned char  _pad08[0x25 - 0x08];
-    CEngineGraphic Graphic;                             // +0x25
-};
-#pragma pack(pop)
-template <class T> class CDefPointer { public:
-    T* Object;
-};
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-};
-class CDefinitionManager { public:
-    CDefPointer<CAppearanceDef>* GetDef(CDefPointer<CAppearanceDef>* result, long globalIndex);   // 0x009ADA10
-};
-class CDefClassBase { public:
-    virtual void v00();
-    virtual void Destroy();                             // slot 1 (+0x04)
-    virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06();
-    virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13();
-    virtual long* GetSubDefIndex(const CCharString& className);   // slot 14 (+0x38)
-    long m_refCount;                                    // +0x04
-    unsigned char _pad08[0x1c - 0x08];
-    CDefinitionManager* PDefinitionManager;             // +0x1c
-    bool GetSubDef(CDefPointer<CAppearanceDef>* out);   // 0x0042B0A2
-};
-#pragma auto_inline(off)
-__declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<CAppearanceDef>* out)
-{
-    long* index = GetSubDefIndex(CCharString("CAppearanceDef"));
-    if (!index)
-        return false;
-    CAppearanceDef* def;
-    {
-        CDefPointer<CAppearanceDef> found;
-        def = PDefinitionManager->GetDef(&found, *index)->Object;
-        if (def)
-            ++def->m_refCount;
-        if (found.Object) {
-            if (--found.Object->m_refCount == 0)
-                found.Object->Destroy();
-            found.Object = 0;
-        }
-    }
-    if (out->Object != def) {
-        if (out->Object) {
-            if (--out->Object->m_refCount == 0)
-                out->Object->Destroy();
-            out->Object = 0;
-        }
-        out->Object = def;
-        if (def)
-            ++def->m_refCount;
-    }
-    if (def && --def->m_refCount == 0)
-        def->Destroy();
-    return true;
-}
-#pragma auto_inline(on)
 class CThing { public:
     unsigned char         _pad00[0x60];
     CTCPhysicsBase*       PhysicsTC;                    // +0x60
     CTCPhysicsBase* GetPhysicsTC() const { return PhysicsTC; }
     CTCGraphicAppearance* PTCGraphicAppearance;         // +0x64
     unsigned char         _pad68[0x70 - 0x68];
-    CDefPointer<CDefClassBase> PDef;                    // +0x70
+    CDefPointer<const CThingBaseDef> PBaseDef;             // +0x70
+    CDefPointer<const CThingBaseDef> GetPBaseDef() const { return PBaseDef; }
 };
 class CTCDExperienceOrb { public:
     virtual void v00();
@@ -141,19 +89,10 @@ void CTCDExperienceOrb::Construct(const C3DVector& position)
     ParentThing->GetPhysicsTC()->ConstructFromParams(&CTCParamsPhysicsBase(position));
     CThing* thing = ParentThing;
     CTCGraphicAppearance* appearance = thing->PTCGraphicAppearance;
-    CDefClassBase* thingDef = thing->PDef.Object;
-    CDefPointer<CAppearanceDef> def;
-    def.Object = 0;
-    if (thingDef)
-        ++thingDef->m_refCount;
-    thingDef->GetSubDef(&def);
-    if (thingDef && --thingDef->m_refCount == 0)
-        thingDef->Destroy();
-    CAppearanceDef* appearanceDef = def.Object;
+    CDefPointer<const CAppearanceDef> def;
+    thing->GetPBaseDef()->GetSubDef(&def);
     if (appearance) {
-        appearance->Graphic = appearanceDef->Graphic;
+        appearance->Graphic = def->Graphic;
         appearance->UpdateFlags |= 2;
     }
-    if (appearanceDef && --appearanceDef->m_refCount == 0)
-        appearanceDef->Destroy();
 }

@@ -39,7 +39,7 @@ protected:
     CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (protected non-const overload; hidden result pointer)
 };
 
-template <>
+template <> inline
 bool CDefClassBase::GetSubDef<CAugmentationDef>(CDefPointer<const CAugmentationDef>* out) const
 {
     const CSubDefInfo* info = GetPSubDefInfo(CAugmentationDef::StatGetTypeName());
@@ -49,4 +49,10 @@ bool CDefClassBase::GetSubDef<CAugmentationDef>(CDefPointer<const CAugmentationD
         return true;
     }
     return false;
+}
+
+// The retail copy is a pick-any COMDAT: an inline specialization, kept by an address-of in this file only.
+namespace {
+typedef bool (CDefClassBase::*GetSubDefCAugmentationDefPtr)(CDefPointer<const CAugmentationDef>*) const;
+GetSubDefCAugmentationDefPtr AddressOfGetSubDefCAugmentationDef() { return &CDefClassBase::GetSubDef<CAugmentationDef>; }
 }

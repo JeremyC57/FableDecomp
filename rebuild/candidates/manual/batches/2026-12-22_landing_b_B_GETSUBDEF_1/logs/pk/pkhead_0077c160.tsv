@@ -1,0 +1,6 @@
+# leaf ?GetMeshesUsed@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UBEXAAU?$CRetailVector@VCMeshInfo@NGraphicAppearance@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@@QAE@XZ
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCAppearanceDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	?push_back@?$CRetailVector@VCMeshInfo@NGraphicAppearance@@@@QAEXABVCMeshInfo@NGraphicAppearance@@@Z
+NEQ	NEQ	0042b0a2	a,b,c	pickany	51	162	y	y	??$GetSubDef@VCAppearanceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceDef@@@@@Z

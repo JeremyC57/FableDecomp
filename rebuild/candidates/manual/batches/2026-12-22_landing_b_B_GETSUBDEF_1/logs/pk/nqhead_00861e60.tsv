@@ -1,0 +1,5 @@
+0041cce4	??_GCAnimFilterBase@@UAEPAXI@Z
+00429a45	??_GCAnimFilterNoGroup@@UAEPAXI@Z
+0042b0a2	??$GetSubDef@VCAppearanceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceDef@@@@@Z
+005e1420	?_M_insert_overflow@?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@IAEXPAPBVCAnimationEntry@@ABQBV3@ABU__true_type@2@I_N@Z
+005e1eb0	?push_back@?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@QAEXABQBVCAnimationEntry@@@Z

@@ -9,7 +9,14 @@ public:
  virtual void Copy(const CDefClassBase * p0);
  virtual unsigned long GetSizeofClass();
  static CDefClassBase * FABLE_FASTCALL Alloc();
+#ifdef FABLE_RETAIL_CAUGMENTATIONDEF_STATGETTYPENAME
+ // Opt-in (rows 0x007677E0 / 0x00839100 / 0x00766050 / 0x007660C0, with FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CAUGMENTATIONDEF_SIZE_BODY): the inline body,
+ // as the FABLE_RETAIL_CAUGMENTATIONDEF arm below has it. The home GetSubDef<CAugmentationDef> 0x0042B248 expands it (class-name literal 'CAugmentationDef').
+ // Needs fable_string.h's retail CCharString (FABLE_RETAIL_CCHARSTRING). No layout change.
+ static CCharString FABLE_FASTCALL StatGetTypeName() { return CCharString("CAugmentationDef", -1); }
+#else
  static CCharString FABLE_FASTCALL StatGetTypeName();
+#endif
  unsigned long Name;
  EObjectAugmentationType Type;
  unsigned long InventoryGraphic;

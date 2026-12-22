@@ -1,0 +1,11 @@
+moves 8 expected 8
+
+MOVE	0042b0a2	split_fixable	->	agree_pdb	1	??$GetSubDef@VCAppearanceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceDef@@@@@Z
+MOVE	0042b248	split_fixable	->	agree_pdb	1	??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z
+MOVE	005dc340	split_fixable	->	agree_pdb	1	?GetAnim@CAnimationSet@@QBEABVCAnimationEntry@@ABVCCharString@@JABVCAnimFilterBase@@@Z
+MOVE	00766050	split_fixable	->	agree_pdb	1	?HasCombinationOfAugmentations@CTCObjectAugmentations@@QBE_NW4EObjectAugmentationType@@@Z
+MOVE	007660c0	split_fixable	->	agree_pdb	1	?HasAugmentationOfType@CTCObjectAugmentations@@QBE_NW4EObjectAugmentationType@@@Z
+MOVE	0077c160	agree_unverified	->	agree_pdb	1	?GetMeshesUsed@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z
+MOVE	00834cd0	rtti_conflict	->	agree_pdb	1	??_GCAnimFilterAnyGroup@@UAEPAXI@Z
+MOVE	008c5a50	split_fixable	->	agree_pdb	1	??$GetSubDef@VCScorpionKingBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCScorpionKingBattleDef@@@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

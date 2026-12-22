@@ -3,6 +3,7 @@
 // Leaf: ?OnAppearanceDraw@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UAE_NAAVCTCGraphicAppearance@2@ABVCGraphicAppearanceDrawInfo@2@@Z
 // Retail: 0x0077BEC0,658 bytes,whole secondary-base virtual.
 // Flags: /d2inlT104
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CAPPEARANCEDEF_SIZE_BODY   // GetSubDef<CAppearanceDef> pick-any copy = size-mode owner 0x0042B0A2 (scaffolding, not retail)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -54,21 +55,6 @@
 #include "engine/C3DPositionInterpolator.h"
 #include "engine/C3DOrientationInterpolator.h"
 #include "engine/CEnginePrimitiveStaticMesh.h"
-// Genuine GetSubDef<CAppearanceDef>0x0042B0A2 uses its original size-mode body.
-#ifdef _MSC_VER
-#pragma optimize("s", on)
-#pragma optimize("y", off)
-#endif
-template<> bool CDefClassBase::GetSubDef<CAppearanceDef>(CDefPointer<const CAppearanceDef>* out)const
-{
-    const CSubDefInfo* info=GetPSubDefInfo(CAppearanceDef::StatGetTypeName());
-    if(info) {
-        CDefPointer<const CDefClassBase> def=PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-        out->SetDynamicCast(def);
-        return true;
-    }
-    return false;
-}
 #ifdef _MSC_VER
 #pragma optimize("t", on)
 #pragma optimize("y", on)

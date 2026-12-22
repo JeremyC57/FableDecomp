@@ -1,0 +1,8 @@
+# leaf ?GetStaminaToAddThisFrame@CTCObjectAugmentations@@QBEJXZ  source_a=yes  
+NEQ	NEQ	0042b248	a	strong	29	162	y	y	??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NAAV?$CDefPointer@VCAugmentationDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+EQ	EQ	004fa9a0	c	pickany	58	58	n	n	?GFFloatToLongCeil@@YIJM@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCAugmentationDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@V?$CDefPointer@VCThingBaseDef@@@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@V?$CDefPointer@VCThingBaseDef@@@@@@QBEAAV?$CDefPointer@VCThingBaseDef@@@@K@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$ReleaseDef@VCAugmentationDef@@@@YAXPAVCAugmentationDef@@@Z

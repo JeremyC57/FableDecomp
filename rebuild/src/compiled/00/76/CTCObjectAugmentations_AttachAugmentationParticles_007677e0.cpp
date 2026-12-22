@@ -4,6 +4,8 @@
 // Leaf: ?AttachAugmentationParticles@CTCObjectAugmentations@@AAEXXZ
 // Flags: /d2inlT60
 #define FABLE_RETAIL_AUGMENTATION_PARTICLES
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CAUGMENTATIONDEF_SIZE_BODY   // GetSubDef<CAugmentationDef> pick-any copy = size-mode owner 0x0042B248 (scaffolding, not retail)
+#define FABLE_RETAIL_CAUGMENTATIONDEF_STATGETTYPENAME   // the inline class-name body the home expands
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_CCHARSTRING

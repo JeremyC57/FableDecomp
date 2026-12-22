@@ -1,0 +1,15 @@
+orphan check: 11 symbols to census (--symbols)
+orphan check: 20599 landed candidate objects
+orphan check: preprocessor cache 20589 hits, 10 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 20594 hits, 5 compiled ($S/orphan_cache)
+  ??$GetSubDef@VCAppearanceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceDef@@@@@Z: 42 landed objects define or reference it, 42 not cleared
+  ??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z: 10 landed objects define or reference it, 10 not cleared
+  ??_GCAnimFilterAnyGroup@@UAEPAXI@Z: 12 landed objects define or reference it, 12 not cleared
+  ??_GCAnimFilterBase@@UAEPAXI@Z: 133 landed objects define or reference it, 133 not cleared
+  ?GetMeshesUsed@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetWeaponTrailGraphicIndex@CThingGameObject@@QBEJXZ: 1 landed objects define or reference it, 1 not cleared
+  ?HasAugmentationOfType@CTCObjectAugmentations@@QBE_NW4EObjectAugmentationType@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ?HasCombinationOfAugmentations@CTCObjectAugmentations@@QBE_NW4EObjectAugmentationType@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?OnAppearanceDraw@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UAE_NAAVCTCGraphicAppearance@2@ABVCGraphicAppearanceDrawInfo@2@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?OnCreate@CTCAnimationComplex@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnCreate@CTCGraphicAppearance@NGraphicAppearance@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared

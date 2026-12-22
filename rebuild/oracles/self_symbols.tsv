@@ -10107,8 +10107,8 @@ address	symbol	status	leaf_given
 00765cc0	??0CObjectAugmentationSoundSet@@QAE@XZ	RELOCATION_MATCH	??0CObjectAugmentationSoundSet
 00765d20	@FableDestVal_00765d20@4	RELOCATION_MATCH	FableDestVal_00765d20
 00765d50	?GetFreeSlot@CTCObjectAugmentations@@QBEJXZ	MATCH	GetFreeSlot
-00766050	?HasCombinationOfAugmentations@CTCObjectAugmentations@@QBE_NJ@Z	RELOCATION_MATCH	HasCombinationOfAugmentations
-007660c0	?HasAugmentationOfType@CTCObjectAugmentations@@QBE_NJ@Z	RELOCATION_MATCH	HasAugmentationOfType
+00766050	?HasCombinationOfAugmentations@CTCObjectAugmentations@@QBE_NW4EObjectAugmentationType@@@Z	RELOCATION_MATCH	?HasCombinationOfAugmentations@CTCObjectAugmentations@@QBE_NW4EObjectAugmentationType@@@Z
+007660c0	?HasAugmentationOfType@CTCObjectAugmentations@@QBE_NW4EObjectAugmentationType@@@Z	RELOCATION_MATCH	?HasAugmentationOfType@CTCObjectAugmentations@@QBE_NW4EObjectAugmentationType@@@Z
 00766140	?GetDamageMultiplier@CTCObjectAugmentations@@QBEMXZ	RELOCATION_MATCH	GetDamageMultiplier
 00766260	?GetHealthToAddThisFrame@CTCObjectAugmentations@@QBEJXZ	RELOCATION_MATCH	GetHealthToAddThisFrame
 00766330	?GetStaminaToAddThisFrame@CTCObjectAugmentations@@QBEJXZ	RELOCATION_MATCH	GetStaminaToAddThisFrame
@@ -10327,7 +10327,7 @@ address	symbol	status	leaf_given
 0077bd00	?GetClassTypeName@CTCGraphicAppearanceStaticMesh@NGraphicAppearance@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCGraphicAppearanceStaticMesh@NGraphicAppearance@@UBE?AVCCharString@@XZ
 0077bd70	??0CEnginePrimitiveStaticMesh@@QAE@_KKABVC3DVector@@ABVCRightHandedSet@@M_NEVCRGBColour@@MW4EEngineInterpolationSet@@ABVCEnginePrimitiveThemeChannelDesc@@3@Z	MATCH	??0CEnginePrimitiveStaticMesh@
 0077be30	?OnAppearanceClear@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UAEXXZ	MATCH	?OnAppearanceClear@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UAEXXZ
-0077c160	?GetMeshesUsed@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UBEXAAU?$CRetailVector@VCMeshInfo@NGraphicAppearance@@@@@Z	RELOCATION_MATCH	GetMeshesUsed
+0077c160	?GetMeshesUsed@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z	RELOCATION_MATCH	?GetMeshesUsed@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z
 0077c210	??0CEngineMeshEffectDistanceFade@@QAE@MMMM@Z	RELOCATION_MATCH	??0CEngineMeshEffectDistanceFade@
 0077c260	?GetClassTypeName@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UBE?AVCCharString@@XZ
 0077c280	??_GCEngineMeshEffectDistanceFade@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEngineMeshEffectDistanceFade@@UAEPAXI@Z
@@ -12096,7 +12096,7 @@ address	symbol	status	leaf_given
 00834530	?CombatStressTestDebug@?A0xb996a8a5@@YIXAAVCThingAICreature@@ABVCThingSearchTools@@PAK@Z	RELOCATION_MATCH	?CombatStressTestDebug@?A0x
 00834760	?WorldUpdate@CThingAICreature@@UAE_NXZ	RELOCATION_MATCH	?WorldUpdate@CThingAICreature@@UAE_NXZ
 00834970	?DeleteData@?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@SIXPAX@Z
-00834cd0	??_GCAnimFilterBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+00834cd0	??_GCAnimFilterAnyGroup@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAnimFilterAnyGroup@@UAEPAXI@Z
 00834d30	?Reset@?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@QAEXPAVCRelationshipsInit@CThingAICreature@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@QAEXPAVCRelationshipsInit@CThingAICreature@@@Z
 00835010	?Decrement@CRetailTreeIterator@@QAEAAU1@XZ	MATCH	Decrement
 00835100	??0list_T_0x8_00835100@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x8_00835100@std@@
@@ -32911,3 +32911,10 @@ address	symbol	status	leaf_given
 00cd2ddc	?clear@?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@QAEXXZ
 00cd3211	??1?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@QAE@XZ
 00cd3625	??$__destroy_aux@PAUCScreenFilterSThingByPass@@@std@@YIXPAUCScreenFilterSThingByPass@@0ABU__false_type@0@@Z	RELOCATION_MATCH	??$__destroy_aux@PAUCScreenFilterSThingByPass@@@std@@YIXPAUCScreenFilterSThingByPass@@0ABU__false_type@0@@Z
+0042b0a2	??$GetSubDef@VCAppearanceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceDef@@@@@Z	RELOCATION_MATCH	??$GetSubDef@VCAppearanceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceDef@@@@@Z
+0042b248	??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z	RELOCATION_MATCH	??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z
+004bfc50	?OnCreate@CTCGraphicAppearance@NGraphicAppearance@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCGraphicAppearance@NGraphicAppearance@@UAEXXZ
+0070b4d0	?OnCreate@CTCAnimationComplex@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCAnimationComplex@@UAEXXZ
+0077bec0	?OnAppearanceDraw@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UAE_NAAVCTCGraphicAppearance@2@ABVCGraphicAppearanceDrawInfo@2@@Z	RELOCATION_MATCH	?OnAppearanceDraw@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UAE_NAAVCTCGraphicAppearance@2@ABVCGraphicAppearanceDrawInfo@2@@Z
+00839100	?GetWeaponTrailGraphicIndex@CThingGameObject@@QBEJXZ	RELOCATION_MATCH	?GetWeaponTrailGraphicIndex@CThingGameObject@@QBEJXZ
+0041cce4	??_GCAnimFilterBase@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAnimFilterBase@@UAEPAXI@Z

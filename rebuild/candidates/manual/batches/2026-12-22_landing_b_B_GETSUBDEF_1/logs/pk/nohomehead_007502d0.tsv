@@ -1,0 +1,17 @@
+??$GetTC@VCTCAnimationComplex@@@CThing@@QAEPAVCTCAnimationComplex@@J@Z
+??0?$CDefPointer@VCAppearanceDef@@@@QAE@XZ
+??0?$CDefPointer@VCThingBaseDef@@@@QAE@PAVCThingBaseDef@@@Z
+??0CAnimFilterBase@@QAE@XZ
+??0CAnimFilterNoGroup@@QAE@XZ
+??0CAnimFrameInfo@@QAE@XZ
+??1?$CDefPointer@VCAppearanceDef@@@@QAE@XZ
+??1?$CDefPointer@VCThingBaseDef@@@@QAE@XZ
+??1CAnimFilterBase@@QAE@XZ
+??1CAnimFilterNoGroup@@QAE@XZ
+??C?$CDefPointer@VCAppearanceDef@@@@QBEPAVCAppearanceDef@@XZ
+??C?$CDefPointer@VCThingBaseDef@@@@QBEPAVCThingBaseDef@@XZ
+?HasTC@CThing@@QBEKJ@Z
+?Init@COpenCloseHelper@@QAEXMM@Z
+?IsTransitioning@COpenCloseHelper@@QBE_NXZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

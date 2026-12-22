@@ -172,6 +172,14 @@ public:
     // ?GetDamageMultiplier@CTCObjectAugmentations@@QBEMXZ, out of line in retail at 0x00766140 (landed). Declaration only.
     float GetDamageMultiplier() const;                               // 0x00766140
 #endif
+#ifdef FABLE_RETAIL_CTCOBJECTAUGMENTATIONS_QUERIES
+    // Add-only opt-in (rows 0x00766050 / 0x00766260 / 0x00766330 / 0x00766400, binders of GetSubDef<CAugmentationDef> 0x0042B248): the const query members
+    // in the Ego_r.pdb / FableWin.pdb spellings. Declarations only.
+    bool HasCombinationOfAugmentations(EObjectAugmentationType types) const;   // 0x00766050
+    long GetHealthToAddThisFrame() const;                                      // 0x00766260
+    long GetStaminaToAddThisFrame() const;                                     // 0x00766330
+    float GetExperienceMultiplier() const;                                     // 0x00766400
+#endif
 #ifdef FABLE_RETAIL_CTCOBJECTAUGMENTATIONS_MEMBERS
     // Retail opt-in (agentNF10, rows 0x00768010 OnInitialActivate / 0x00768120 AttachAugmentationToSlot): the first Ego_r.pdb members
     // (struct_layouts_egor.tsv; PDef +0x0C, LoadedFromSaveGame +0x10, Augmentations +0x14 are at the same offsets in retail: the

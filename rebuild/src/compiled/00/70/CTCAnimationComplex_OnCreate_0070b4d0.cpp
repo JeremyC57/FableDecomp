@@ -14,6 +14,8 @@
 // ?GetSubDef@CThingBaseDef@@..V?$CDefPointer@VCAppearanceDef@@@@@Z), 0x0070EC30 ClearAllAnims (was ResetAnimations_0070ec30),
 // 0x005DC340 GetAnim (was GetAnimation returning a pointer), 0x0070C050 CAnimInit::Init (was Set); the row's own symbol is the PDB
 // public virtual UAEXXZ.
+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+#define FABLE_RETAIL_CANIMFILTERNOGROUP_DTOR_SIZE_BODY
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY

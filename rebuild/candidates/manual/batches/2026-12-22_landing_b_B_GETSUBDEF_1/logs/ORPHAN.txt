@@ -1,0 +1,15 @@
+orphan check: 10 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14573 live self addresses added)
+orphan check: 10 symbols lose their last address
+orphan check: 13265 landed candidate objects
+orphan check: preprocessor cache 13219 hits, 46 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 13265 hits, 0 compiled ($S/orphan_cache)
+  ??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NAAV?$CDefPointer@VCAugmentationDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAnimation@CAnimationSet@@QBEPBVCAnimationEntry@@ABVCCharString@@JABVCAnimFilterBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetMeshesUsed@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UBEXAAU?$CRetailVector@VCMeshInfo@NGraphicAppearance@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCAppearanceDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCScorpionKingBattleDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCAnimatingObjectDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCAppearanceDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCAugmentationDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HasAugmentationOfType@CTCObjectAugmentations@@QBE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HasCombinationOfAugmentations@CTCObjectAugmentations@@QBE_NJ@Z: 0 landed objects define or reference it, 0 not cleared

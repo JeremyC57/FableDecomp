@@ -1,0 +1,1 @@
+00839100.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CWeaponDef>(class CDefPointer<class CWeaponDef const> *)const " (??$GetSubDef@VCWeaponDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWeaponDef@@@@@Z) already defined in 0041e6d3.obj

@@ -1,0 +1,9 @@
+# leaf ?GetExperienceMultiplier@CTCObjectAugmentations@@QBEMXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?ReleaseReference@CDefClassBase@@QAEXXZ
+NEQ	NEQ	0042b248	a	strong	25	162	y	y	?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCAugmentationDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CRetailVector@UCThingBaseDefPointer@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCAugmentationDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??1?$CDefPointer@VCAugmentationDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@VCAugmentationDef@@@@QBEPAVCAugmentationDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@UCThingBaseDefPointer@@@@QBEPAUCThingBaseDefPointer@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CRetailVector@UCThingBaseDefPointer@@@@QBEAAUCThingBaseDefPointer@@K@Z

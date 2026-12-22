@@ -1,6 +1,8 @@
 // NGraphicAppearance::CTCGraphicAppearance::CatchMessage(const NTCMessages::CMessageOnSetThingOwner& message) -- unless the appearance def overrides its lighting channel, take the new owner's lighting channel (carried things included) and pass it to every live owned thing's appearance
 // Retry 10b (getsw sweep, FIXES B-15): the base def is read through an inline getter `GetBaseDef()`; the plain member read gives the parked register/scheduling difference.
 // Leaf: ?CatchMessage@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCMessageOnSetThingOwner@NTCMessages@@@Z
+// Link-first (strong-copy rows, 2026-12-22): GetSubDef<CAppearanceDef> 0x0042B0A2 is the shared template of engine/CDefinitionManager.h under its PDB
+//   name, body visible, where the row defined its own strong CThingBaseDef / CDefClassBase member; the def classes come from the shared headers.
 // Identity (agentFAM06): Ego_r.pdb / FableWin.pdb ?CatchMessage@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCMessageOnSetThingOwner@NTCMessages@@@Z;
 //   the only caller is NGraphicAppearance::CTCGraphicAppearance::HandleMessage 0x004C01E0 (bound to this spelling). Source unchanged
 //   but for the full leaf. Catalog CIVCountedPointer_Attach was a placeholder.
@@ -22,74 +24,33 @@
 // (`dec [ecx+4] ; jne`); the owner's channel is a reference local (ebp) shared by both calls; each owned thing is read with
 // ONE GetPItem; the parent's lookup goes through a const thing (const LowerBound).
 #include "fable_compiler.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CTHINGBASEDEF
+#define FABLE_RETAIL_CAPPEARANCEDEF_COMPLETE
+#define FABLE_RETAIL_CANIMFILTER
+#define FABLE_RETAIL_CANIMATIONENTRY_ACCESSORS
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CAPPEARANCEDEF_SIZE_BODY
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CAnimationEntry.h"
+#include "engine/CAppearanceDef.h"
+#include "engine/CAnimFilterNoGroup.h"
+#include "engine/CDefinitionManager.h"
 class CTCBase;
 namespace NGraphicAppearance { class CTCGraphicAppearance; }
 
-static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
-class CDefPointeeBase { public:
-    virtual void Destroy0();
-    virtual void Destroy();                                 // slot 1 (+0x04)
-    long RefCount;                                          // +0x04
-};
-template <class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    ~CDefPointer() { if (Object) { if (DecRefToZero(Object->RefCount)) Object->Destroy(); } }
-    T* operator->() const { return Object; }
-    CDefPointer& operator=(const CDefPointer& other)
-    {
-        if (Object != other.Object) {
-            if (Object) {
-                if (--Object->RefCount == 0)
-                    Object->Destroy();
-                Object = 0;
-            }
-            Object = other.Object;
-            if (Object)
-                ++Object->RefCount;
-        }
-        return *this;
-    }
-};
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length);             // 0x0099EBF0
-    ~CCharString();                                         // 0x0099EAE0
-};
-class CAppearanceDef : public CDefPointeeBase { public:
-    unsigned char _pad08[0x56 - 0x08];
-    bool OverrideLightingChannel;                           // +0x56
-};
-class CDefinitionManager { public:
-    CDefPointer<CAppearanceDef> GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (hidden result pointer)
-};
-class CThingBaseDef : public CDefPointeeBase { public:
-    virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual long* GetSubDefIndex(const CCharString& name) const;   // slot 14 (+0x38)
-    unsigned char _pad08[0x1c - 0x08];
-    CDefinitionManager* m_pManager;                         // +0x1c
-    bool GetSubDef(CDefPointer<CAppearanceDef>* out) const; // 0x0042B0A2
-};
-#pragma auto_inline(off)
-// Same-TU stand-in for CDefClassBase::GetSubDef<CAppearanceDef> 0x0042B0A2 (its landed body, written through the out
-// parameter): it tells VC7.1, as retail's link-time code generation knew, that the def pointer's address does not escape,
-// so the release keeps the def in ecx after the decrement instead of re-reading the frame word.
-bool CThingBaseDef::GetSubDef(CDefPointer<CAppearanceDef>* out) const
-{
-    long* pIndex;
-    {
-        CCharString name("CAppearanceDef", -1);
-        pIndex = GetSubDefIndex(name);
-    }
-    if (pIndex) {
-        CDefPointer<CAppearanceDef> result = m_pManager->GetPDefFromGlobalIndex(*pIndex);
-        *out = result;
-        return true;
-    }
-    return false;
-}
-#pragma auto_inline(on)
 
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
@@ -103,8 +64,8 @@ public:
     unsigned char _pad54[0x10];
     NGraphicAppearance::CTCGraphicAppearance* PGraphicAppearance;   // +0x64
     unsigned char _pad68[0x70 - 0x68];
-    CThingBaseDef* PBaseDef;                                // +0x70 CDefPointer<CThingBaseDef const>::Object
-    CThingBaseDef* GetBaseDef() const { return PBaseDef; }
+    CDefPointer<const CThingBaseDef> PBaseDef;                                // +0x70 CDefPointer<CThingBaseDef const>::Object
+    const CDefPointer<const CThingBaseDef>& GetBaseDef() const { return PBaseDef; }
     unsigned char _pad74[0x91 - 0x74];
     unsigned char Flags91;                                  // +0x91 bit 0 Dead
     template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
@@ -181,7 +142,7 @@ class CTCGraphicAppearance { public:
 
 void CTCGraphicAppearance::CatchMessage(const NTCMessages::CMessageOnSetThingOwner& message)
 {
-    CDefPointer<CAppearanceDef> def;
+    CDefPointer<const CAppearanceDef> def;
     if (!ParentThing->GetBaseDef()->GetSubDef(&def) || !def->OverrideLightingChannel) {
         CThing* owner = message.NewOwner;
         CTCGraphicAppearance* ownerAppearance;

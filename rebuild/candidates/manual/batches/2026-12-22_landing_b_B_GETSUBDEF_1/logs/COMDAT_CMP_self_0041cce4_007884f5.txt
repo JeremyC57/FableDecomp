@@ -1,0 +1,8 @@
+selection	2	2	same
+size	29	32	DIFF
+value	0	0	same
+bytes	c9d5167ff3b20e25a190814c74902c0bb555be54	1a6626c537e689e1572648b417aec2073d119139	DIFF
+relocs	2	2	DIFF
+  reloc	+a	type 6	??_7CAnimFilterBase@@6B@
+  reloc	+12	type 20	??3@YAXPAX@Z
+DIFFERENT

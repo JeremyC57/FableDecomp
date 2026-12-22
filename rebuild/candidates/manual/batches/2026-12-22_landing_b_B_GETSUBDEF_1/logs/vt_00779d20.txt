@@ -1,0 +1,7 @@
+00779d20.obj ??_7CTCParamsBase@@6B@ retail 0125c810 slots 1 OK notes 0
+  0 OK 0069eed0 ??_ECTCParamsBase@@UAEPAXI@Z ??_G bytes EQ (30)
+00779d20.obj ??_7CTCParamsPhysicsBase@@6B@ retail 0125c818 slots 2 BAD notes 0
+  0 OK 006a0730 ??_ECTCParamsPhysicsBase@@UAEPAXI@Z ??_G bytes EQ (30)
+  1 BAD retail slot 0133ee04 is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 006a07a0 is a manifest function start
+GATE2 BAD

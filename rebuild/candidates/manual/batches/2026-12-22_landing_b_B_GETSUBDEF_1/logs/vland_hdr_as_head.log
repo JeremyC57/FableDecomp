@@ -1,0 +1,168 @@
+addr       parity           behav  name
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CObjectAugmentationsDef (engine/CObjectAugmentationsDef.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CThingObjectDef (engine/CThingObjectDef.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CAnimFilterBase (engine/CAnimFilterBase.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CAnimFilterNoGroup (engine/CAnimFilterNoGroup.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CWeaponDef (engine/CWeaponDef.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCInventoryWeapons (engine/CTCInventoryWeapons.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCInventoryQuests (engine/CTCInventoryQuests.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCInventoryClothing (engine/CTCInventoryClothing.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCInventoryStats (engine/CTCInventoryStats.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CHeroAbilityDef (engine/CHeroAbilityDef.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCInventoryAbilities (engine/CTCInventoryAbilities.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCQuickAccessMenu (engine/CTCQuickAccessMenu.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCInventoryTrade (engine/CTCInventoryTrade.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCBoastUI (engine/CTCBoastUI.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCGamePlayer (engine/CTCGamePlayer.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCQuestCompletionUI (engine/CTCQuestCompletionUI.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCInGameMenu (engine/CTCInGameMenu.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CPlayerGuiDef (engine/CPlayerGuiDef.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCWeapon (engine/CTCWeapon.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCPhotojournalCapture (engine/CTCPhotojournalCapture.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CTCHeroOnlineScoreboard (engine/CTCHeroOnlineScoreboard.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0041e6d3   WARN SHARED_HEADER_AVAILABLE CFrontEndManager (engine/CFrontEndManager.h)
+0041e6d3   WARN RELOC_NAME: ?size@?$list@JV?$allocator@J@std@@@std@@QBEIXZ -> 0042b677 labelled 'CBasicString<char>::CalcStringLength'
+0041e6d3   WARN RELOC_NAME: ?size@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QBEIXZ -> 0042b636 labelled 'CBasicString<char>::CalcStringLength'
+0041e6d3   WARN RELOC_NAME: ??$find@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@PAVCComponent@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@0@U10@0ABQAVCComponent@NUISystem@@@Z -> 0042a291 labelled '_unattributed::CVector_0042a291'
+0041e6d3   WARN RELOC_NAME: ?erase@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@2@U32@@Z -> 00429b52 labelled 'LinkedList_RemoveNode'
+0041e6d3   WARN RELOC_NAME: ?DropQuest@CTCInventoryMap@@QAEXJ@Z -> 005fa900 labelled '_global::SetMember_dword0x1a4_005fa900'
+0041e6d3   WARN RELOC_NAME: ?find@?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@ABK@Z -> 0042b6dc labelled 'CRegion::SetMiniMapRegionExitTextOffsetX'
+0041e6d3   WARN RELOC_NAME: ??E?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAEAAU01@XZ -> 00429cfb labelled '_global::RbTreeIterator_PreIncrement_00429cfb'
+0041e6d3   WARN RELOC_NAME: ?FlashQuickAccessDPadIcon@CPlayerGui@@QAEXJ_N@Z -> 00437a30 labelled '_global::Forward_ToggleFlash_via0x1d8_00437a30'
+0041e6d3   WARN RELOC_NAME: ?SetDefaultValuesGameplay@CUserProfileManager@@QAEXXZ -> 00408360 labelled 'CPlayerGui::ForceClose'
+0041e6d3   WARN RELOC_NAME: ?ConstructStyleCardsScreen@CTCInventory@@QAEXJJJPAVCComponent@NUISystem@@@Z -> 0058a724 labelled 'CTCInventory::GetStyleCardsListUIComponent'
+0041e6d3   WARN RELOC_NAME: ?SetWeaponMappingToMenuEntry@CTCInventoryWeapons@@QAEXPAVCComponent@NUISystem@@J@Z -> 0042d405 labelled 'CTCInventoryClothing::SetClothingMappingToMenuEntry'
+0041e6d3   WARN RELOC_NAME: ?GFStringsAreEqual@@YI_NPBG0@Z -> 00401490 labelled 'CEngineMap::PeekWaterHasType'
+0041e6d3   WARN RELOC_NAME: ?GetNumberOfSellItems@CTCInventoryTrade@@QBEJPAVCComponent@NUISystem@@@Z -> 0042cd3e labelled 'FID_conflict:max_size'
+0041e6d3   WARN RELOC_NAME: ?GetNumberOfBuyItems@CTCInventoryTrade@@QBEJPAVCComponent@NUISystem@@@Z -> 0042cd61 labelled 'FID_conflict:max_size'
+0041e6d3   WARN RELOC_NAME: ??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@K@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@K@std@@@2@@std@@QAEAAU01@XZ -> 00429cea labelled '_global::RbTreeIterator_PreIncrement_00429cea'
+0041e6d3   RELOCATION_MATCH PASS   Action
+004bfc50   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+004bfc50   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+004bfc50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveThemeChannelDesc (engine/CEnginePrimitiveThemeChannelDesc.h)
+004bfc50   RELOCATION_MATCH PASS   OnCreate
+005cd767   WARN SHARED_HEADER_AVAILABLE CAnimInit (engine/CAnimInit.h)
+005cd767   WARN SHARED_HEADER_AVAILABLE CAnimateThing (engine/CAnimateThing.h)
+005cd767   WARN SHARED_HEADER_AVAILABLE CTCAnimationComplex (engine/CTCAnimationComplex.h)
+005cd767   WARN SHARED_HEADER_AVAILABLE CTCHeroAttachableAppearanceModifiers (engine/CTCHeroAttachableAppearanceModifiers.h)
+005cd767   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005cd767   WARN SHARED_HEADER_AVAILABLE CHeroDef (engine/CHeroDef.h)
+005cd767   WARN SHARED_HEADER_AVAILABLE CTCInventoryStats (engine/CTCInventoryStats.h)
+005cd767   RELOCATION_MATCH PASS   InitialiseMannequin
+00730dd0   WARN SHARED_HEADER_AVAILABLE CAnimInit (engine/CAnimInit.h)
+00730dd0   WARN SHARED_HEADER_AVAILABLE CAnimateThing (engine/CAnimateThing.h)
+00730dd0   WARN SHARED_HEADER_AVAILABLE CTCAnimationComplex (engine/CTCAnimationComplex.h)
+00730dd0   WARN SHARED_HEADER_AVAILABLE CTCSwitchableNavigation (engine/CTCSwitchableNavigation.h)
+00730dd0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00730dd0   WARN SHARED_HEADER_AVAILABLE CDoorDef (engine/CDoorDef.h)
+00730dd0   WARN RELOC_NAME: ?SDoorCloseAnim@?A0x80d48655@@3VCCharString@@B -> 013bad38 labelled 'g_DoorCloseAnimName'
+00730dd0   RELOCATION_MATCH PASS   Close
+007660c0   RELOCATION_MATCH PASS   HasAugmentationOfType
+00766330   RELOCATION_MATCH PASS   GetStaminaToAddThisFrame
+0077c160   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0077c160   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0077c160   RELOCATION_MATCH PASS   GetMeshesUsed
+
+WINS: 7
+  0041e6d3 RELOCATION_MATCH NUISystem::CManager::?Action@CManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  004bfc50 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearance::?OnCreate@CTCGraphicAppearance@NGraphicAppearance@@UAEXXZ
+  005cd767 RELOCATION_MATCH CTCInventoryStats::?InitialiseMannequin@CTCInventoryStats@@QAEXXZ
+  00730dd0 RELOCATION_MATCH CTCDoor::?Close@CTCDoor_Methods@@QAEXXZ
+  007660c0 RELOCATION_MATCH CTCObjectAugmentations::?HasAugmentationOfType@CTCObjectAugmentations@@QBE_NW4EObjectAugmentationType@@@Z
+  00766330 RELOCATION_MATCH CTCObjectAugmentations::?GetStaminaToAddThisFrame@CTCObjectAugmentations@@QBEJXZ
+  0077c160 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceStaticMeshFadeOutOnProximity::?GetMeshesUsed@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z
+addr       parity           behav  name
+0042b0a2   RELOCATION_MATCH PASS   GetSubDef<CAppearanceDef>
+004bfd10   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+004bfd10   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+004bfd10   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveThemeChannelDesc (engine/CEnginePrimitiveThemeChannelDesc.h)
+004bfd10   RELOCATION_MATCH PASS   CatchMessage
+007306c0   WARN SHARED_HEADER_AVAILABLE CAnimInit (engine/CAnimInit.h)
+007306c0   WARN SHARED_HEADER_AVAILABLE CAnimateThing (engine/CAnimateThing.h)
+007306c0   WARN SHARED_HEADER_AVAILABLE CTCAnimationComplex (engine/CTCAnimationComplex.h)
+007306c0   WARN SHARED_HEADER_AVAILABLE CTCSwitchableNavigation (engine/CTCSwitchableNavigation.h)
+007306c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007306c0   WARN SHARED_HEADER_AVAILABLE CDoorDef (engine/CDoorDef.h)
+007306c0   WARN RELOC_NAME: ?SDoorOpenAnim@?A0x31a2d85b@@3VCCharString@@B -> 013bad34 labelled 'g_DoorOpenAnimName'
+007306c0   WARN RELOC_NAME: ?SDoorCloseAnim@?A0x31a2d85b@@3VCCharString@@B -> 013bad38 labelled 'g_DoorCloseAnimName'
+007306c0   RELOCATION_MATCH PASS   OnInitialActivate
+007502d0   WARN SHARED_HEADER_AVAILABLE CAnimSet (engine/CAnimSet.h)
+007502d0   WARN SHARED_HEADER_AVAILABLE CAnimateThing (engine/CAnimateThing.h)
+007502d0   WARN SHARED_HEADER_AVAILABLE CTCAnimationComplex (engine/CTCAnimationComplex.h)
+007502d0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007502d0   WARN SHARED_HEADER_AVAILABLE C3DAnimationInfo (engine/C3DAnimationInfo.h)
+007502d0   WARN SHARED_HEADER_AVAILABLE CMeshDataBank (engine/CMeshDataBank.h)
+007502d0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+007502d0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007502d0   WARN SHARED_HEADER_AVAILABLE CTCContainer (engine/CTCContainer.h)
+007502d0   WARN SHARED_HEADER_AVAILABLE CTCContainerRewardHero (engine/CTCContainerRewardHero.h)
+007502d0   WARN SHARED_HEADER_AVAILABLE CTCChest (engine/CTCChest.h)
+007502d0   WARN RELOC_NAME: ?GetNonLoopingDuration@C3DAnimationInfo@@QBEMXZ -> 00a23ce0 labelled '_global::GetMember_float0x14_00a23ce0'
+007502d0   RELOCATION_MATCH PASS   InitClosed
+00766140   RELOCATION_MATCH PASS   GetDamageMultiplier
+00766400   RELOCATION_MATCH PASS   GetExperienceMultiplier
+00834cd0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 7
+  0042b0a2 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCAppearanceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceDef@@@@@Z
+  004bfd10 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearance::?CatchMessage@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCMessageOnSetThingOwner@NTCMessages@@@Z
+  007306c0 RELOCATION_MATCH CTCDoor::?OnInitialActivate@CTCDoor_Methods@@QAEXXZ
+  007502d0 RELOCATION_MATCH CTCChest::?InitClosed@CTCChest@@AAEXXZ
+  00766140 RELOCATION_MATCH CTCObjectAugmentations::?GetDamageMultiplier@CTCObjectAugmentations@@QBEMXZ
+  00766400 RELOCATION_MATCH CTCObjectAugmentations::?GetExperienceMultiplier@CTCObjectAugmentations@@QBEMXZ
+  00834cd0 RELOCATION_MATCH CAnimFilterAnyGroup::??_GCAnimFilterAnyGroup@@UAEPAXI@Z
+addr       parity           behav  name
+0042b248   WARN SHARED_HEADER_AVAILABLE CAugmentationDef (engine/CAugmentationDef.h)
+0042b248   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0042b248   RELOCATION_MATCH PASS   GetSubDef<CAugmentationDef>
+005b37f7   WARN SHARED_HEADER_AVAILABLE CAnimInit (engine/CAnimInit.h)
+005b37f7   WARN SHARED_HEADER_AVAILABLE CAnimSet (engine/CAnimSet.h)
+005b37f7   WARN SHARED_HEADER_AVAILABLE CAnimateThing (engine/CAnimateThing.h)
+005b37f7   WARN SHARED_HEADER_AVAILABLE CTCAnimationComplex (engine/CTCAnimationComplex.h)
+005b37f7   WARN SHARED_HEADER_AVAILABLE CTCHeroAttachableAppearanceModifiers (engine/CTCHeroAttachableAppearanceModifiers.h)
+005b37f7   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005b37f7   WARN SHARED_HEADER_AVAILABLE CInventoryDef (engine/CInventoryDef.h)
+005b37f7   WARN SHARED_HEADER_AVAILABLE CTCInventoryClothing (engine/CTCInventoryClothing.h)
+005b37f7   RELOCATION_MATCH PASS   InitialiseMannequin
+00730c00   WARN SHARED_HEADER_AVAILABLE CAnimInit (engine/CAnimInit.h)
+00730c00   WARN SHARED_HEADER_AVAILABLE CAnimateThing (engine/CAnimateThing.h)
+00730c00   WARN SHARED_HEADER_AVAILABLE CTCAnimationComplex (engine/CTCAnimationComplex.h)
+00730c00   WARN SHARED_HEADER_AVAILABLE CTCSwitchableNavigation (engine/CTCSwitchableNavigation.h)
+00730c00   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00730c00   WARN SHARED_HEADER_AVAILABLE CDoorDef (engine/CDoorDef.h)
+00730c00   WARN RELOC_NAME: ?SDoorOpenAnim@?A0x6171ba40@@3VCCharString@@B -> 013bad34 labelled 'g_DoorOpenAnimName'
+00730c00   RELOCATION_MATCH PASS   Open
+00766050   RELOCATION_MATCH PASS   HasCombinationOfAugmentations
+00766260   RELOCATION_MATCH PASS   GetHealthToAddThisFrame
+00779d20   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00779d20   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00779d20   WARN SHARED_HEADER_AVAILABLE CTCParamsPhysicsBase (engine/CTCParamsPhysicsBase.h)
+00779d20   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00779d20   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00779d20   WARN SHARED_HEADER_AVAILABLE CTCDExperienceOrb (engine/CTCDExperienceOrb.h)
+00779d20   RELOCATION_MATCH PASS   Construct
+00861e60   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00861e60   RELOCATION_MATCH PASS   GetRandomAnimationFromCreature
+
+WINS: 7
+  0042b248 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z
+  005b37f7 RELOCATION_MATCH CTCInventoryClothing::?InitialiseMannequin@CTCInventoryClothing@@AAEXXZ
+  00730c00 RELOCATION_MATCH CTCDoor::?Open@CTCDoor_Methods@@QAEX_N@Z
+  00766050 RELOCATION_MATCH CTCObjectAugmentations::?HasCombinationOfAugmentations@CTCObjectAugmentations@@QBE_NW4EObjectAugmentationType@@@Z
+  00766260 RELOCATION_MATCH CTCObjectAugmentations::?GetHealthToAddThisFrame@CTCObjectAugmentations@@QBEJXZ
+  00779d20 RELOCATION_MATCH CTCDExperienceOrb::?Construct@CTCDExperienceOrb@@AAEXABVC3DVector@@@Z
+  00861e60 RELOCATION_MATCH NCreatureMode::?GetRandomAnimationFromCreature@NCreatureMode@@YI?AV?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@ABVCCharString@@ABVCThingCreatureBase@@ABVCAnimFilterBase@@PAK@Z

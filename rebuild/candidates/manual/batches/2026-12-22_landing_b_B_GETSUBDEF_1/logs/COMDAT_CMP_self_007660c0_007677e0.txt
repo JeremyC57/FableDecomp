@@ -1,0 +1,7 @@
+selection	2	2	same
+size	116	116	same
+value	0	0	same
+bytes	b4b0433f821da85009564c7eb27666cb6ca34acd	b4b0433f821da85009564c7eb27666cb6ca34acd	same
+relocs	1	1	same
+  reloc	+30	type 20	??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z
+IDENTICAL

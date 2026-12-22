@@ -1,0 +1,26 @@
+# leaf ?Close@CTCDoor_Methods@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimFilterBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CBlendPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	??0CAnimInit@@QAE@JJJJ_NKJ@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?DecRefToZero@@YA_NAAJ@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?HasTC@CThing@@QBE_NJ@Z
+NEQ	NEQ	0042b0a2	a	strong	25	162	y	y	?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCAnimatingObjectDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Parent@CTCDoor_Methods@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Def@CTCDoor_Methods@@QBEPBVCDoorDef@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimFilterNoGroup@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAnimFilterBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@VCThingBaseDef@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1?$CDefPointer@VCThingBaseDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??B?$CDefPointer@VCThingBaseDef@@@@QBEPAVCThingBaseDef@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCAnimatingObjectDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1?$CDefPointer@VCAnimatingObjectDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@VCAnimatingObjectDef@@@@QBEPAVCAnimatingObjectDef@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?GetPBaseDef@CThing@@QBE?AV?$CDefPointer@VCThingBaseDef@@@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAnimFilterNoGroup@@QAE@XZ
+EQ	EQ	0040f020	a,b	pickany	60	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$GetTC@VCTCAnimationComplex@@@CThing@@QAEPAVCTCAnimationComplex@@J@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@VCTCSwitchableNavigation@@@CThing@@QAE_NPAPAVCTCSwitchableNavigation@@J@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@VCTCObstacle@@@CThing@@QAE_NPAPAVCTCObstacle@@J@Z
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	?GetAnimationComplex@CTCDoor_Methods@@QBEPAVCTCAnimationComplex@@XZ
