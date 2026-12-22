@@ -1,0 +1,23 @@
+address	name	evidence
+0046728d	std::vector<CBrainBehaviour>::resize	called by GFSerialiseVectorBinaryIn<CBrainBehaviour> 0x0046712B, which fixes the element; its callees erase and _M_fill_insert carry the same element
+0046b144	std::vector<CAtmosBankEntry>::resize	called by GFSerialiseVectorBinaryIn<CAtmosBankEntry> 0x0046B03A, which fixes the element; its callees erase and _M_fill_insert carry the same element
+0046bf98	std::vector<CReverbEnvironmentEntry>::resize	called by std::vector<CReverbEnvironmentEntry>::resize(n) 0x0046BF72, which fixes the element; its callees erase and _M_fill_insert carry the same element
+0046c430	std::vector<CObjectFamilyEntry>::resize	called by GFSerialiseVectorBinaryIn<CObjectFamilyEntry> 0x0046C31C, which fixes the element; its callees erase and _M_fill_insert carry the same element
+005811f1	std::vector<CHeroMarriageInfo>::resize	called by std::vector<CHeroMarriageInfo>::resize(n) 0x00581284, which fixes the element; its callees erase and _M_fill_insert carry the same element
+00f26490	std::vector<CArenaCreatureDef>::resize	called by std::vector<CArenaCreatureDef>::resize(n) 0x00F26250, which fixes the element; its callees erase and _M_fill_insert carry the same element
+00f28870	std::vector<CHeroSoulsWaveDef>::resize	called by std::vector<CHeroSoulsWaveDef>::resize(n) 0x00F28810, which fixes the element; its callees erase and _M_fill_insert carry the same element
+00656d20	std::vector<CIntelligentPointer<CThing>>::resize	called by the landed 0x0064DD4D, which fixes the element; its callees erase and _M_fill_insert carry the same element
+00440e00	std::vector<C2DVector>::erase	called by std::vector<C2DVector>::resize(n) 0x00AE7B10 and resize(n, x) 0x00475E92
+00639050	std::vector<NThingMap::CThingMapManager::CThingMapInfo>::erase	called by resize(n) 0x00639810 of the same vector
+0066e210	std::vector<CRegionMinimap::RegionMinimapCellData>::erase	called by resize(n) 0x0066E6D0 of the same vector
+00a49f20	std::vector<CComplexNumber>::erase	called by CSpeechFrame::ReadFromFile 0x00A49240 on a CArray<CComplexNumber>
+00569a40	std::vector<std::string>::_M_clear	called only by _M_insert_overflow 0x00569E30 of the same vector
+00a73ae0	CArray<CArray<C2DLineF> >::~CArray	FableWin.pdb; its only caller, CPhysicsMesh::~CPhysicsMesh 0x00A6D550, binds this address under this spelling
+00f25ce0	std::vector<CArenaCreatureDef>::~vector	FableWin.pdb; the landed 0x00F280A0, 0x00F281E0 and 0x00F28550 bind this address under this spelling
+00578bde	std::allocator<CTCInventoryExperience::ExperienceSpendInfo>::allocate	called by _M_insert_overflow 0x00579A4B of the vector of this element
+00592260	std::allocator<CTCInventory::CContextSensitiveItem>::allocate	called only by _M_insert_overflow 0x00593F39 of the vector of this element
+00448380	std::pair<EGameAction, CCountedPointer<const CInputTypeBase> >::operator=	FableWin.pdb; the landed 0x00448E90 binds this address under this spelling
+00b8e880	std::fill	its only caller, _M_fill_insert 0x00B8F4E0 of vector<CEngineOcclusionManager::COccluderFlareEntry>, binds this address under this spelling
+00454b4c	CThingBaseDef::~CThingBaseDef	FableWin.pdb; the landed 0x004594B1 and 0x0045C5F6 bind this address under this spelling
+00695d90	std::pair<const EActionRegisteredType, CCountedPointer<CCreatureActionBase> >::~pair	FableWin.pdb; its only caller 0x006F5C10 binds this address under this spelling
+006f5260	std::pair<EActionRegisteredType, CCountedPointer<CCreatureActionBase> >::~pair	FableWin.pdb; its only caller 0x006F5C10 binds this address under this spelling

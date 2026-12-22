@@ -3292,3 +3292,8 @@ B's own review: 19 of 19 rows recompiled and match, 495 references with 0 BAD an
 
 17 rows in seven units: nine callees that their callers copied as strong definitions become thin rows of the caller's file (Option S). Unit FADE cures a run-time fault: 0x007786F0 called its own 60-byte copy of GFGetValPositionInLimitsLooping, which answers false for a window that wraps past the upper limit; it now has retail's 0x00778610 (221 bytes). Gate `KIT_B_STRONG_31_GATES_PASS` at afdaa3eda4, 13 expected moves, none worse; no header edit, no class table. Owner link: 5 error lines at HEAD, none with the kit.
 B's own review: 17 of 17 rows recompiled and match, 110 references with 0 BAD and 0 BAD VALUE, no differing copy.
+
+## 2026-12-22, B: B_VECMEMBERS_1 handed over
+
+23 rows: 21 members of vector, allocator, pair and CArray and ~CThingBaseDef leave shared stand-in names, and 0x00475DFA stops emitting a wrong copy of 0x00440E00. Gate `KIT_B_VECMEMBERS_1_GATES_PASS` at 0ffa9756a4, 28 expected moves; one add-only opt-in in engine/CTCInventoryExperience.h; 21 homes change from strong to pick-any. One move goes sideways: 0x00448380 split_pdb_multi to split_fixable, its name is proven now and the landed 0x00448950 still calls it by a private name. Owner link: 12 error lines at HEAD, none with the kit.
+B's own review: 23 of 23 rows recompiled and match, 31 references with 0 BAD and 0 BAD VALUE; no differing copy gained, 0x00475DFA loses one. local_models prints three REVIEW lines: two are emission scaffolds, the third is the 8-byte CComplexNumber, which has no shared header and is local in the landed rows of its unit too. Six differing copies outside the kit are as at HEAD and uncalled (DIFFCOPY_OK.txt).

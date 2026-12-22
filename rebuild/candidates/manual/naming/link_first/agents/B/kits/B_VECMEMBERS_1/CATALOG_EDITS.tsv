@@ -1,0 +1,23 @@
+address	field	old	new
+0046728d	Module	CRetailVector_elem12	std::vector<CBrainBehaviour>
+0046b144	Module	CArray<std::pair<long	std::vector<CAtmosBankEntry>
+0046bf98	Module	CArray<std::pair<unsigned_long	std::vector<CReverbEnvironmentEntry>
+0046c430	Module	CArray<std::pair<long	std::vector<CObjectFamilyEntry>
+005811f1	Module	CRetailVector_elem24	std::vector<CHeroMarriageInfo>
+00f26490	Module	CRetailVector_elem56	std::vector<CArenaCreatureDef>
+00f28870	Module	CRetailVector_elem56	std::vector<CHeroSoulsWaveDef>
+00656d20	Module	CArray<std::pair<long	std::vector<CIntelligentPointer<CThing>>
+00440e00	Module	CRetailVector_pod8	std::vector<C2DVector>
+00639050	Module	CRetailVector_pod8	std::vector<NThingMap::CThingMapManager::CThingMapInfo>
+0066e210	Module	CRetailVector_pod8	std::vector<CRegionMinimap::RegionMinimapCellData>
+00a49f20	Module	CRetailVector_pod8	std::vector<CComplexNumber>
+00569a40	Module	CRetailVector_SBufferEntry12	std::vector<std::string>
+00a73ae0	Module	CRetailVector_SBufferEntry12	CArray<CArray<C2DLineF> >
+00f25ce0	Module	CRetailVector_poly0x38	std::vector<CArenaCreatureDef>
+00578bde	Module	CRetailAllocator_12	std::allocator<CTCInventoryExperience::ExperienceSpendInfo>
+00592260	Module	CRetailAllocator_12	std::allocator<CTCInventory::CContextSensitiveItem>
+00448380	Module	std::pair<long, CCountedPointer<CRegionConnectionNode> >	std::pair<EGameAction, CCountedPointer<const CInputTypeBase> >
+00b8e880	Module	_global	std
+00454b4c	Module	_global	CThingBaseDef
+00695d90	Module	_global	std::pair<const EActionRegisteredType, CCountedPointer<CCreatureActionBase> >
+006f5260	Module	_global	std::pair<EActionRegisteredType, CCountedPointer<CCreatureActionBase> >
