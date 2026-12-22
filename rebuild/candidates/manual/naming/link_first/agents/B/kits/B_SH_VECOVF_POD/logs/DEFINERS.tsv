@@ -1,0 +1,9 @@
+home	definer	in_kit	result	symbol
+00737190	00736590	landed	IDENTICAL	??$__uninitialized_copy@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@@std@@YIPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@00ABU__false_type@0@@Z
+00737190	00736640	kit	IDENTICAL	??$__uninitialized_copy@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@@std@@YIPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@00ABU__false_type@0@@Z
+00737190	00739bc0	kit	IDENTICAL	??$__uninitialized_copy@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@@std@@YIPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@00ABU__false_type@0@@Z
+00738c20	00736590	landed	IDENTICAL	??$__destroy_aux@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@0ABU__false_type@0@@Z
+00738c20	00736640	kit	IDENTICAL	??$__destroy_aux@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@0ABU__false_type@0@@Z
+00738c20	00739bc0	kit	IDENTICAL	??$__destroy_aux@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@0ABU__false_type@0@@Z
+008e6fb0	008e7040	kit	IDENTICAL	??$__find@PBW4EWeaponClass@@W41@@std@@YIPBW4EWeaponClass@@PBW41@0ABW41@ABUrandom_access_iterator_tag@0@@Z
+00a73840	00a6d670	landed	IDENTICAL	?Insert@?$CVectorMap@VCCharString@@VC3DMeshVolume@@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@@QAEXABVCCharString@@ABVC3DMeshVolume@@@Z

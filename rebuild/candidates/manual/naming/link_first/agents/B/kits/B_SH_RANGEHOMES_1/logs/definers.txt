@@ -1,0 +1,21 @@
+home, landed definer outside the kit, comdat_cmp, size of the home, size of the copy, relocations to the copy by section (own .debug$F left out)
+00429b02 006823d0 DIFFERENT home 32 copy 34 {}
+00429b02 00682810 DIFFERENT home 32 copy 34 {}
+00429b02 00683770 IDENTICAL home 32 copy 32 {'.text#70': 1}
+00429b02 00683b00 DIFFERENT home 32 copy 34 {}
+00429b02 00846100 DIFFERENT home 32 copy 34 {}
+00429b02 00846410 DIFFERENT home 32 copy 34 {}
+00429b02 00ac8170 DIFFERENT home 32 copy 34 {}
+00429b02 00bbda70 DIFFERENT home 32 copy 34 {}
+00450a3c 0046ed15 IDENTICAL home 28 copy 28 {'.text#13': 1, '.text#14': 1, '.text#15': 1}
+004b7ca0 004b0b90 IDENTICAL home 45 copy 45 {}
+004b7ca0 0071cd30 IDENTICAL home 45 copy 45 {}
+0065de8a 0076d7b0 DIFFERENT home 66 copy 87 {}
+006c3510 0088b0c0 IDENTICAL home 33 copy 33 {}
+006c3510 0088b610 IDENTICAL home 33 copy 33 {}
+006e2200 008e18d0 IDENTICAL home 34 copy 34 {}
+006e2200 00b0f210 IDENTICAL home 34 copy 34 {}
+006e2200 00b0fb40 IDENTICAL home 34 copy 34 {}
+006e2200 00b158a0 IDENTICAL home 34 copy 34 {}
+006e2200 00b17410 IDENTICAL home 34 copy 34 {}
+006e2200 00b1b380 IDENTICAL home 34 copy 34 {}

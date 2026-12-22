@@ -3137,3 +3137,13 @@ Class renames: kits that replace an invented class by its real one across its ro
   B's separate review on 3001c23164: 25 of 25 rows recompiled, all RELOCATION_MATCH. Against HEAD the rows lose their differing copies of 0x0042B0A2 and 0x0042B248 and gain none: eight rows now emit ??_GCAnimFilterBase, which HEAD's table still puts at 0x00834CD0;
   B compared those eight copies with retail at 0x0041CCE4 (29 bytes, relocated fields masked), all equal.
   Please look at: 0x00834CD0 was named ??_GCAnimFilterBase and is ??_GCAnimFilterAnyGroup (vftable 0x0127261C, both PDBs); 0x0041CCE4 is the real ??_GCAnimFilterBase. 127 landed copies outside the kit differ, as at HEAD, and read NEQ from now on because the home has its right name (logs/ANIMFILTER_EMITTERS.tsv).
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_SH_RANGEHOMES_1, 19 rows, 5 tracker moves, no header edit, no Option S. Full gate PASS at 9ac0cf0c45, kit_tests 19 rows, 0 not PASS.
+  B's separate review: 19 of 19 rows recompiled, all MATCH or RELOCATION_MATCH, no differing copy of a home in any of them; 0x0046ECE7 and 0x0046EC57 with their new flags.
+  With the homes A asked for: 0x00429B02, 0x004DBE73, 0x004DFC27, 0x00450A3C, and 0x0046ECE7 with exactly the EGameAction name NE3_SELF_1 binds (with 0x0046EC57 and 0x0046EBE4).
+  Please look at: CATALOG_EDITS.tsv gives 0x0046ECE7 and 0x0046EC57 /d2inlS20, the flag of the landed sibling 0x00466255; the hand-added move 0x004D799A split_unknown -> split_fixable; eight unreferenced differing copies outside the kit (DIFFCOPY_OK.txt), one of which, 0x0076D7B0's copy of 0x0065DE8A, stands before its home in link order, as at HEAD.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_SH_VECOVF_POD, 29 rows, 21 tracker moves, five header opt-ins (declarations only, off by default), no Option S. Full gate PASS at 9ac0cf0c45, kit_tests 29 rows, 0 not PASS.
+  B's separate review: 29 of 29 rows recompiled, all MATCH or RELOCATION_MATCH. No row gains a differing copy against HEAD; 0x008E7040, 0x00706880 and 0x00706950 lose one each and keep two each, as at HEAD.
+  Four homes go from strong to pick-any (0x00737190 0x00738C20 0x008E6FB0 0x00A73840); every landed definer was compared, all identical (logs/DEFINERS.tsv).
+  README, "Problem": "Nineteen rows" was written before 0x00674520 joined; read "about twenty".

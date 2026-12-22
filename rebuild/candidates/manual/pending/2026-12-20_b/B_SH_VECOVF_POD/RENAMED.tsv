@@ -1,0 +1,17 @@
+old_symbol	target
+?Run@T@@QAEXXZ	00437a30
+?Hook@T@@QAEXH@Z	005819a7
+?fn_00643fe4@@YIXPAUDF@@HHD@Z	00643fe4
+??$__copy_ptrs@PBUSRecord44@@PAU1@@std@@YIPAUSRecord44@@PBU1@0PAU1@ABU__false_type@0@@Z	00673760
+?Run@T@@QAEXXZ	00697b60
+?Run@T@@QAEXXZ	00733180
+?UninitCopy_00737190@@YIPAUSElement@@PBU1@0PAU1@UCRetailAllocator@@@Z	00737190
+?Destroy_00738c20@@YIXPAUCCountedPointer@@0J@Z	00738c20
+?_M_insert_overflow@?$vector@U?$CIVCountedPointer@VCIVCountedPointeeBase@@@FableIVVector_00739bc0@@@FableIVVector_00739bc0@@QAEXPAU?$CIVCountedPointer@VCIVCountedPointeeBase@@@2@ABU32@ABU__false_type@2@I_N@Z	00739bc0
+?_M_insert_overflow@?$vector@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@V?$allocator@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@2@@std@@QAEXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@2@ABU32@ABU__false_type@2@I_N@Z	00759190
+?Add@?$CVectorMap@W4EBodyLocation@@VCEntry@CWoundMorphs@@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@@QAEXABW4EBodyLocation@@ABVCEntry@CWoundMorphs@@@Z	00759570
+?_M_insert_overflow@?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAEXPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@ABU345@ABU__false_type@2@I_N@Z	00889010
+?Find_008e6fb0@@YIPAJPAJ0ABJUCIteratorTag@@@Z	008e6fb0
+?IsAbilityValid@CMeleeCombatAbilityDef@@QAE_NPAVCThingCreatureBase@@@Z	008e7040
+?push_back@?$vector@V?$pair@VCCharString@@USNamedChunk@@@std@@@std@@QAEXABV?$pair@VCCharString@@USNamedChunk@@@2@@Z	00a73530
+?AddStringKeyedChunk@C3DAnimFile@@QAEXABVCCharString@@ABUSNamedChunk@@@Z	00a73840

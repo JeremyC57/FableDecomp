@@ -1,0 +1,10 @@
+address	field	old	new	evidence
+00437a30	Module	_global	CPlayerGui	Ego_r.pdb / FableWin.pdb name (README)
+005819a7	Module	_global	CTCInventory	Ego_r.pdb / FableWin.pdb name (README)
+00697b60	Module	_global	CGameCameraManager	Ego_r.pdb / FableWin.pdb name (README)
+00733180	Module	_global	CTCCombat	Ego_r.pdb / FableWin.pdb name (README)
+00737190	Module	_global	std	an STLport helper (README)
+00738c20	Module	_global	std	an STLport helper (README)
+008e6fb0	Module	_global	std	an STLport helper (README)
+00759570	Module	CVectorMap_WoundMorphs	CVectorMap	the class is CVectorMap (README)
+00a73840	Module	C3DAnimFile	CVectorMap	the class is CVectorMap (README)
