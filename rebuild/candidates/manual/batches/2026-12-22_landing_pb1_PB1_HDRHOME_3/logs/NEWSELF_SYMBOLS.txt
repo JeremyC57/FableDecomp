@@ -1,0 +1,6 @@
+??0CEnginePrimitive2DSprite@@QAE@_KABVC2DBoxF@@W4EEngine2DLayer@@AAVCTexture@@W4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEKABVC2DVector@@6@Z
+??0CEnginePrimitive2DSprite@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@AAVCTexture@@W4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEK11@Z
+??0CFirePoint@NFire@@QAE@AAVCThing@@ABVCCharString@@JJJ@Z
+??0CGameEvent@@QAE@XZ
+??0CPlane@@QAE@XZ
+??1CCreatureAction_PlayIntoLoopOutOfAnimation@@UAE@XZ

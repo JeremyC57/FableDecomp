@@ -1,0 +1,42 @@
+addr       parity           behav  name
+0041bf60   WARN STANDIN_LEAF ??0CEnginePrimitive2DSprite@@QAE@_KABVC2DBoxF@@W4EEngine2DLayer@@AAVCTexture@@W4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEKABVC2DVector@@6@Z (catalog CEnginePrimitive2DSprite; names another function)
+0041bf60   MATCH            PASS   CEnginePrimitive2DSprite
+0043fa20   WARN SHARED_HEADER_AVAILABLE CDrawHealth (engine/NPlayerGui_CDrawHealth.h)
+0043fa20   WARN SHARED_HEADER_AVAILABLE CDrawStamina (engine/NPlayerGui_CDrawStamina.h)
+0043fa20   WARN SHARED_HEADER_AVAILABLE CDrawCombatMultiplier (engine/NPlayerGui_CDrawCombatMultiplier.h)
+0043fa20   WARN SHARED_HEADER_AVAILABLE CDrawSpiritsHealth (engine/NPlayerGui_CDrawSpiritsHealth.h)
+0043fa20   WARN SHARED_HEADER_AVAILABLE CDrawExperience (engine/NPlayerGui_CDrawExperience.h)
+0043fa20   WARN SHARED_HEADER_AVAILABLE CDrawReceivedItems (engine/NPlayerGui_CDrawReceivedItems.h)
+0043fa20   WARN SHARED_HEADER_AVAILABLE CDrawFishingGame (engine/NPlayerGui_CDrawFishingGame.h)
+0043fa20   WARN SHARED_HEADER_AVAILABLE CDrawPerceivers (engine/NPlayerGui_CDrawPerceivers.h)
+0043fa20   WARN SHARED_HEADER_AVAILABLE CDrawGuildSeal (engine/NPlayerGui_CDrawGuildSeal.h)
+0043fa20   WARN SHARED_HEADER_AVAILABLE CDrawQuickAccessIcons (engine/NPlayerGui_CDrawQuickAccessIcons.h)
+0043fa20   WARN SHARED_HEADER_AVAILABLE CDrawScriptScreenText (engine/NPlayerGui_CDrawScriptScreenText.h)
+0043fa20   WARN SHARED_HEADER_AVAILABLE CDrawTargetInfo (engine/NPlayerGui_CDrawTargetInfo.h)
+0043fa20   WARN SHARED_HEADER_AVAILABLE CDrawAbilityButtons (engine/NPlayerGui_CDrawAbilityButtons.h)
+0043fa20   WARN SHARED_HEADER_AVAILABLE CDrawLetterBoxBlackBars (engine/NPlayerGui_CDrawLetterBoxBlackBars.h)
+0043fa20   WARN SHARED_HEADER_AVAILABLE CDrawProjectileTargetingCentre (engine/NPlayerGui_CDrawProjectileTargetingCentre.h)
+0043fa20   WARN SHARED_HEADER_AVAILABLE CDrawMeleeActionButtonEffects (engine/NPlayerGui_CDrawMeleeActionButtonEffects.h)
+0043fa20   WARN SHARED_HEADER_AVAILABLE CDrawSpiritScores (engine/NPlayerGui_CDrawSpiritScores.h)
+0043fa20   WARN SHARED_HEADER_AVAILABLE CDraw2DText (engine/NPlayerGui_CDraw2DText.h)
+0043fa20   WARN STANDIN_LEAF ??0CEnginePrimitive2DSprite@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@AAVCTexture@@W4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEK11@Z (catalog CEnginePrimitive2DSprite; names another function)
+0043fa20   MATCH            PASS   CEnginePrimitive2DSprite
+0057a545   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0057a545   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PlayIntoLoopOutOfAnimation (engine/CCreatureAction_PlayIntoLoopOutOfAnimation.h)
+0057a545   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0057a545   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0057a545   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0057a545   WARN SHARED_HEADER_AVAILABLE CTCHeroOnlineScoreboard (engine/CTCHeroOnlineScoreboard.h)
+0057a545   WARN SHARED_HEADER_AVAILABLE CTCHeroOpinionDeedLog (engine/CTCHeroOpinionDeedLog.h)
+0057a545   WARN SHARED_HEADER_AVAILABLE CHeroStatsDef (engine/CHeroStatsDef.h)
+0057a545   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+0057a545   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0057a545   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0057a545   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0057a545   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+0057a545   RELOCATION_MATCH PASS   ~CCreatureAction_PlayIntoLoopOutOfAnimation
+
+WINS: 3
+  0041bf60 MATCH CEnginePrimitive2DSprite::??0CEnginePrimitive2DSprite@@QAE@_KABVC2DBoxF@@W4EEngine2DLayer@@AAVCTexture@@W4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEKABVC2DVector@@6@Z
+  0043fa20 MATCH CEnginePrimitive2DSprite::??0CEnginePrimitive2DSprite@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@AAVCTexture@@W4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEK11@Z
+  0057a545 RELOCATION_MATCH CCreatureAction_PlayIntoLoopOutOfAnimation::??1CCreatureAction_PlayIntoLoopOutOfAnimation@@UAE@XZ

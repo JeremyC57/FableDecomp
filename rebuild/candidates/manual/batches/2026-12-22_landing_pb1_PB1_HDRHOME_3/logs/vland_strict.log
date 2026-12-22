@@ -1,0 +1,16 @@
+addr       parity           behav  name
+004159a0   WARN STANDIN_LEAF ??0CGameEvent@@QAE@XZ (catalog InitFlags_Field4_26; names another function)
+004159a0   MATCH            PASS   InitFlags_Field4_26
+0063ec80   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+0063ec80   WARN SHARED_HEADER_AVAILABLE CPlane (engine/CPlane.h)
+0063ec80   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+0063ec80   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+0063ec80   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CPlane (engine/CPlane.h)
+0063ec80   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+0063ec80   MATCH            PASS   CPlane
+00781200   RELOCATION_MATCH PASS   CFirePoint
+
+WINS: 3
+  004159a0 MATCH _global::??0CGameEvent@@QAE@XZ
+  0063ec80 MATCH CPlane::??0CPlane@@QAE@XZ
+  00781200 RELOCATION_MATCH CFirePoint::??0CFirePoint@NFire@@QAE@AAVCThing@@ABVCCharString@@JJJ@Z

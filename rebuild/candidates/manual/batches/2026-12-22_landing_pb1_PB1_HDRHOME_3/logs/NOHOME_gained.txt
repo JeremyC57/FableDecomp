@@ -1,0 +1,8 @@
+0041bf60	??0C2DBoxF@@QAE@ABV0@@Z	listed: unbooked, unreached
+0041bf60	??0C2DVector@@QAE@ABV0@@Z	listed: unbooked, unreached
+0041bf60	??0CEnginePrimitive@@QAE@W4EEnginePrimitiveType@@_KW4EEngineInterpolationSet@@@Z	listed: unbooked, unreached
+0041bf60	??0CRGBColour@@QAE@EEEE@Z	listed: unbooked, unreached
+0043fa20	??0C2DVector@@QAE@ABV0@@Z	listed: unbooked, unreached
+0043fa20	??0CEnginePrimitive@@QAE@W4EEnginePrimitiveType@@_KW4EEngineInterpolationSet@@@Z	listed: unbooked, unreached
+0043fa20	??0CRGBColour@@QAE@EEEE@Z	listed: unbooked, unreached
+0063ec80	??0C3DVector@@QAE@XZ	listed: unbooked, unreached

@@ -1,0 +1,118 @@
+[step 0] 05:57:56 +0s
+[step 0b] 05:58:07 +11s
+[step 0e] 05:58:10 +14s
+header snapshot: 6 staged sources / tests (0 new); HDR_AS_HEAD 3 rows
+[step 1] 05:58:11 +15s
+include_gate: 6 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 12 file(s)
+placeholder_gate: 6 staged files, 0 new placeholder identifiers
+[step 1e] 05:58:13 +17s
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDraw2DText (engine/NPlayerGui_CDraw2DText.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawAbilityButtons (engine/NPlayerGui_CDrawAbilityButtons.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawCombatMultiplier (engine/NPlayerGui_CDrawCombatMultiplier.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawExperience (engine/NPlayerGui_CDrawExperience.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawFishingGame (engine/NPlayerGui_CDrawFishingGame.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawGuildSeal (engine/NPlayerGui_CDrawGuildSeal.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawHealth (engine/NPlayerGui_CDrawHealth.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawLetterBoxBlackBars (engine/NPlayerGui_CDrawLetterBoxBlackBars.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawMeleeActionButtonEffects (engine/NPlayerGui_CDrawMeleeActionButtonEffects.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawPerceivers (engine/NPlayerGui_CDrawPerceivers.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawProjectileTargetingCentre (engine/NPlayerGui_CDrawProjectileTargetingCentre.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawQuickAccessIcons (engine/NPlayerGui_CDrawQuickAccessIcons.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawReceivedItems (engine/NPlayerGui_CDrawReceivedItems.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawScriptScreenText (engine/NPlayerGui_CDrawScriptScreenText.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawSpiritScores (engine/NPlayerGui_CDrawSpiritScores.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawSpiritsHealth (engine/NPlayerGui_CDrawSpiritsHealth.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawStamina (engine/NPlayerGui_CDrawStamina.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawTargetInfo (engine/NPlayerGui_CDrawTargetInfo.h)
+owner cleanup exception: rebuild/src/compiled/00/57/unattributed_CAggregate0057a545_0057a545.cpp: SHARED_HEADER_AVAILABLE CCreatureAction_PlayIntoLoopOutOfAnimation (engine/CCreatureAction_PlayIntoLoopOutOfAnimation.h)
+owner cleanup exception: rebuild/src/compiled/00/57/unattributed_CAggregate0057a545_0057a545.cpp: SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+owner cleanup exception: rebuild/src/compiled/00/57/unattributed_CAggregate0057a545_0057a545.cpp: SHARED_HEADER_AVAILABLE CHeroStatsDef (engine/CHeroStatsDef.h)
+owner cleanup exception: rebuild/src/compiled/00/57/unattributed_CAggregate0057a545_0057a545.cpp: SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+owner cleanup exception: rebuild/src/compiled/00/57/unattributed_CAggregate0057a545_0057a545.cpp: SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+owner cleanup exception: rebuild/src/compiled/00/57/unattributed_CAggregate0057a545_0057a545.cpp: SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+owner cleanup exception: rebuild/src/compiled/00/57/unattributed_CAggregate0057a545_0057a545.cpp: SHARED_HEADER_AVAILABLE CTCHeroOnlineScoreboard (engine/CTCHeroOnlineScoreboard.h)
+owner cleanup exception: rebuild/src/compiled/00/57/unattributed_CAggregate0057a545_0057a545.cpp: SHARED_HEADER_AVAILABLE CTCHeroOpinionDeedLog (engine/CTCHeroOpinionDeedLog.h)
+owner cleanup exception: rebuild/src/compiled/00/57/unattributed_CAggregate0057a545_0057a545.cpp: SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+owner cleanup exception: rebuild/src/compiled/00/57/unattributed_CAggregate0057a545_0057a545.cpp: SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+owner cleanup exception: rebuild/src/compiled/00/57/unattributed_CAggregate0057a545_0057a545.cpp: SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+owner cleanup exception: rebuild/src/compiled/00/57/unattributed_CAggregate0057a545_0057a545.cpp: SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+owner cleanup exception: rebuild/src/compiled/00/63/CPlane_CPlane_0063ec80.cpp: SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+owner cleanup exception: rebuild/src/compiled/00/63/CPlane_CPlane_0063ec80.cpp: SHARED_HEADER_AVAILABLE CPlane (engine/CPlane.h)
+owner cleanup exception: rebuild/src/compiled/00/63/CPlane_CPlane_0063ec80.cpp: SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+header policy: 6 staged sources / tests, 0 gained warnings, 60 notes (HDR_GATE.txt)
+[step 1b] 05:58:14 +18s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 6
+[step 2] 05:58:14 +18s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 05:58:15 +19s
+table lines 0 to apply; 0 adds already in the table
+self_symbols lines added 0 replaced (in-place rows) 6
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 873, now 873; widened or new 0
+respelt selves 6; descriptive lines left on an old spelling 0
+[step 3d] 05:58:15 +19s
+orphan check: 6 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14820 live self addresses added)
+orphan check: 6 symbols lose their last address
+orphan check: 2711 landed candidate objects
+orphan check: preprocessor cache 2711 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 2711 hits, 0 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ??0CEnginePrimitive2DSprite@@QAE@_KPBVC2DBoxF@@KPAXKKMMEEEEKPBVC2DVector@@3@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEnginePrimitive2DSprite@@QAE@_KPBVC2DVector@@KPAXKKMMEEEEK11@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CFirePoint@@QAE@PAVCThing@@ABVCCharString@@JJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CAggregate_0057a545@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?InitFlags_Field4_26@T@@QAEPAU1@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?M@C0063ec80@@QAEPAU1@XZ: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 05:58:23 +27s
+# residual binders: 0
+[step 4] 05:58:27 +31s
+regrade 6 / 6 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 05:58:43 +47s
+[step 4w] 05:58:43 +47s
+datum witnesses: none
+[step 4p] 05:58:43 +47s
+einit proc anchors: none; einit thunks: none
+[step 5] 05:58:43 +47s
+004159a0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+0041bf60 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 1)
+0043fa20 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 1)
+0057a545 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+0063ec80 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 1)
+00781200 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+pk_all EQ 3 NOADDR 18 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 8 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 05:58:55 +59s
+vtgate2: 1 objects with a vftable, 1 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 05:58:56 +60s
+new-self definers (N4_TOOLS3): 21 landed objects outside the kit define 6 of the 6 new selves (orphan cache census)
+strong-definition pre-check: 6 row objects, 4 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 6 new selves (0 homes define no copy, 0 anonymous-namespace), 55 candidate objects read (25 landed compiled, 0 not compilable), 21 define the self: 21 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 05:59:27 +91s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 05:59:27 +91s
+[step 7d] 05:59:27 +91s
+leaf equality 004159a0: LEAFEQ PASS (11 bytes, 0 relocations, map 1 lines)
+leaf equality 0041bf60: LEAFEQ PASS (167 bytes, 0 relocations, map 1 lines)
+leaf equality 0043fa20: LEAFEQ PASS (167 bytes, 0 relocations, map 1 lines)
+leaf equality 0057a545: LEAFEQ PASS (33 bytes, 3 relocations, map 1 lines)
+leaf equality 0063ec80: LEAFEQ PASS (3 bytes, 0 relocations, map 1 lines)
+leaf equality 00781200: LEAFEQ PASS (89 bytes, 5 relocations, map 1 lines)
+[step 7b] 05:59:35 +99s
+owner link: 6 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 05:59:35 +99s
+moves 5 expected 5
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 05:59:47 +111s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 05:59:47 +111s
+[step end] 05:59:47 +111s
+steps (s): 0=11 0b=3 0e=1 1=2 1e=1 1b=0 2=1 3=0 3d=8 3b=4 4=16 4b=0 4w=0 4p=0 5=12 6=1 6b=31 7=0 7c=0 7d=8 7b=0 8=12 9=0 10=0 total=111
+KIT_PB1_HDRHOME_3_GATES_PASS

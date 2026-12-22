@@ -1,0 +1,11 @@
+orphan check: 6 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14820 live self addresses added)
+orphan check: 6 symbols lose their last address
+orphan check: 2711 landed candidate objects
+orphan check: preprocessor cache 2711 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 2711 hits, 0 compiled ($S/orphan_cache)
+  ??0CEnginePrimitive2DSprite@@QAE@_KPBVC2DBoxF@@KPAXKKMMEEEEKPBVC2DVector@@3@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEnginePrimitive2DSprite@@QAE@_KPBVC2DVector@@KPAXKKMMEEEEK11@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CFirePoint@@QAE@PAVCThing@@ABVCCharString@@JJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CAggregate_0057a545@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?InitFlags_Field4_26@T@@QAEPAU1@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?M@C0063ec80@@QAEPAU1@XZ: 0 landed objects define or reference it, 0 not cleared

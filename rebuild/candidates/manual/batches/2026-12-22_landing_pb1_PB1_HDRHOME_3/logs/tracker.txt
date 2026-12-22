@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	004159a0	split_fixable	->	agree_pdb	1	??0CGameEvent@@QAE@XZ
+MOVE	0043fa20	split_fixable	->	agree_pdb	1	??0CEnginePrimitive2DSprite@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@AAVCTexture@@W4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEK11@Z
+MOVE	0057a545	split_fixable	->	agree_pdb	1	??1CCreatureAction_PlayIntoLoopOutOfAnimation@@UAE@XZ
+MOVE	0063ec80	split_fixable	->	agree_pdb	1	??0CPlane@@QAE@XZ
+MOVE	00781200	split_fixable	->	agree_pdb	1	??0CFirePoint@NFire@@QAE@AAVCThing@@ABVCCharString@@JJJ@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
