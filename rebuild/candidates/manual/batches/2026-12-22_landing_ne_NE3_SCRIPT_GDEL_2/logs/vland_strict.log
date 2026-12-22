@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00d7c6d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e64d90   RELOCATION_MATCH PASS   CChickenSign
+
+WINS: 2
+  00d7c6d0 RELOCATION_MATCH CVtable_012d3488::??_GCQ_HeroSoulsThunderScript@NScript@@UAEPAXI@Z
+  00e64d90 RELOCATION_MATCH NScript::CV_ChickenKickingScript::CChickenSign::??0CChickenSign@CV_ChickenKickingScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+addr       parity           behav  name
+00d83400   RELOCATION_MATCH PASS   CQ_HeroSoulsMotherScript
+00e64f80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00d83400 RELOCATION_MATCH NScript::CQ_HeroSoulsMotherScript::??0CQ_HeroSoulsMotherScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e64f80 RELOCATION_MATCH CVtable_012e7648::??_GCChickenSign@CV_ChickenKickingScript@NScript@@UAEPAXI@Z
+addr       parity           behav  name
+00d84b20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  00d84b20 RELOCATION_MATCH CVtable_012d45f0::??_GCQ_HeroSoulsMotherScript@NScript@@UAEPAXI@Z

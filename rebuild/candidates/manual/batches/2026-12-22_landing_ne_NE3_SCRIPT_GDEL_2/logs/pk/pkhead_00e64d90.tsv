@@ -1,0 +1,8 @@
+# leaf ??0CChickenSign@CV_ChickenKickingScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z
+NOHOME_EQ	NOHOME_EQ	00cdebf0	nohome	pickany	30	30	n	y	??_GCEntityScriptBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCWideString@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAVCWideString@@V1@V?$allocator@VCWideString@@@std@@@std@@QAE@ABV?$allocator@VCWideString@@@1@PAVCWideString@@@Z
+EQ	EQ	00430004	b,c	pickany	15	15	n	n	??0?$_Vector_base@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@ABV?$allocator@VCWideString@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ
+NEQ	NEQ	00e64f80	b,c	pickany	30	40	n	y	??_GCChickenSign@CV_ChickenKickingScript@NScript@@UAEPAXI@Z

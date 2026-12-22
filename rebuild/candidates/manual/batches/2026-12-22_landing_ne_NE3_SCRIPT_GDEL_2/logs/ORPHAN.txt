@@ -1,0 +1,2 @@
+orphan check: 2 symbols leave the tables; 2 of them are still a landed row's live self (Leaf line, naming_status reader; 14471 live self addresses added)
+orphan check: 0 symbols lose their last address

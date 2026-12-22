@@ -12964,7 +12964,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetString@CParsedItem@@QBEABVCCharString@@XZ	009b9880	00998250
 ?CompileDefinition@CDefinitionManager@@IAEXAAVCStringParser@@ABVCCharString@@1@Z	009ae7c0	009af1e0
 ??_7CStringAndCageBase@NCameraModes@@6B@	0125c37c	0069de00
-?AutoTinyCompositeDestructor_00cbd510@@YIXPAX@Z	00cbd510	00d7c6d0
+?AutoTinyCompositeDestructor_00cbd510@@YIXPAX@Z	00cbd510	00e00660
 ?DestructMember_00a94c70@@YIXPAX@Z	00a94c70	00ac3960
 ?CPSCEmitterGeneric_Destruct@@YIXPAX@Z	0099a300	00b15b20
 ?DestructFirstMember_0075f2b0@@YIXPAX@Z	0075f2b0	00b15b20
@@ -47593,3 +47593,8 @@ __imp___onexit	01440170	00401296
 ??_GCResourceWorldVisitor@@UAEPAXI@Z	00c2ac50	00c2ac50
 ??1CReleaseEmitterVisitor@@UAE@XZ	00c2ac70	00c2ac70
 ??_GCReleaseEmitterVisitor@@UAEPAXI@Z	00c2ac80	00c2ac80
+??_GCQ_HeroSoulsThunderScript@NScript@@UAEPAXI@Z	00d7c6d0	00d7c6d0
+??_GCQ_HeroSoulsMotherScript@NScript@@UAEPAXI@Z	00d84b20	00d84b20
+??_GCChickenSign@CV_ChickenKickingScript@NScript@@UAEPAXI@Z	00e64f80	00e64f80
+??_GCMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@UAEPAXI@Z	00eb62b0	00eb62b0
+??_GCMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@UAEPAXI@Z	00eb62e0	00eb62e0

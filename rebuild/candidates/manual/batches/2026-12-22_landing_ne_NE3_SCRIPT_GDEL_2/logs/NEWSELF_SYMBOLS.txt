@@ -1,0 +1,5 @@
+??_GCChickenSign@CV_ChickenKickingScript@NScript@@UAEPAXI@Z
+??_GCMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@UAEPAXI@Z
+??_GCMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@UAEPAXI@Z
+??_GCQ_HeroSoulsMotherScript@NScript@@UAEPAXI@Z
+??_GCQ_HeroSoulsThunderScript@NScript@@UAEPAXI@Z

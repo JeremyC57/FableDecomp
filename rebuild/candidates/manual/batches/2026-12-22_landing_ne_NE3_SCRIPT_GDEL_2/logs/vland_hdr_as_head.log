@@ -1,0 +1,20 @@
+addr       parity           behav  name
+00d7acb0   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsThunderScript (engine/CQ_HeroSoulsThunderScript.h)
+00d7acb0   RELOCATION_MATCH PASS   CQ_HeroSoulsThunderScript
+00eb62e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00d7acb0 RELOCATION_MATCH NScript::CQ_HeroSoulsThunderScript::??0CQ_HeroSoulsThunderScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00eb62e0 RELOCATION_MATCH CVtable_012efee8::??_GCMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@UAEPAXI@Z
+addr       parity           behav  name
+00e64f80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d7c6d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00e64f80 RELOCATION_MATCH CVtable_012e7648::??_GCChickenSign@CV_ChickenKickingScript@NScript@@UAEPAXI@Z
+  00d7c6d0 RELOCATION_MATCH CVtable_012d3488::??_GCQ_HeroSoulsThunderScript@NScript@@UAEPAXI@Z
+addr       parity           behav  name
+00eb62b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  00eb62b0 RELOCATION_MATCH CVtable_012efa0c::??_GCMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@UAEPAXI@Z

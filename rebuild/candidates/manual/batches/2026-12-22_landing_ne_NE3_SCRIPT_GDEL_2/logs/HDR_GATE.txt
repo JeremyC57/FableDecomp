@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/d7/NScriptCQHeroSoulsThunderScript_CQHeroSoulsThunderScript_00d7acb0.cpp: 3 declarations added to the local model of CQ_HeroSoulsThunderScript, which has a shared header

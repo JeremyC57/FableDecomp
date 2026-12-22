@@ -1,24 +1,20 @@
-#pragma optimize("t", on)
-// Leaf: ?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
-// Naming wave 28 (family esb): the base destructor is ??1CEntityScriptBase@@UAE@XZ 0x00F35B40 (chunk 696: stores vtable 0x012C3224, the
-//   engine/CEntityScriptBase.h class; Ego_r.pdb + FableWin.pdb), called qualified. Was the free
-//   __fastcall ?AutoTinyCompositeDestructor_00f35b40@@YIXPAX@Z stand-in.
-class CCharString { public:
-    ~CCharString();   // 0x0099EAE0 (Ego_r.pdb ??1CCharString@@QAE@XZ)
-};
-#define CScriptGameResourceObjectScriptedThingBase CScriptGameResourceObjectScriptedThingBasePdb
-#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
-#undef CScriptGameResourceObjectScriptedThingBase
-class CScriptGameResourceObjectScriptedThingBase { public:   // ctor 0x007E72A0 (Ego_r.pdb; the member's own model)
-    virtual ~CScriptGameResourceObjectScriptedThingBase();   // 0x007E74D0
-};
-class CEntityScriptBase { public: virtual ~CEntityScriptBase(); };   // 0x00F35B40 (vtable 0x012C3224)
-void* __fastcall CThingSwitch_CompositeScalarDeletingDestructor(void* self, int, unsigned int flags)
+// NScript::CV_MurderTwistFinalScript::CMurderTwistSheriffGuard::`scalar deleting destructor'(unsigned int flags) -- the destructor, then free the object when bit 0 is set
+// Leaf: ??_GCMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00EB62E0.
+// Identity: slot 0 of the class table 0x012EFEE8 that the landed constructor 0x00EB2000 stores; the PDB name sets list the spelling.
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_CTOR
+#define FABLE_RETAIL_CV_MURDERTWISTFINALSCRIPT_SHERIFFS_EMIT_VFTABLE
+#include "fable_string.h"
+#include "engine/CV_MurderTwistFinalScript.h"
+
+namespace {
+// Fidelity: scaffolding, not retail -- makes the unit emit the vftable and with it the deleting destructor. File-local; never called.
+void* EmitScript(CGameScriptInterfaceBase& game, const CScriptThing& me)
 {
-    ((CCharString*)(static_cast<unsigned char*>(self) + 52))->~CCharString();
-    reinterpret_cast<CScriptGameResourceObjectScriptedThingBase*>(static_cast<unsigned char*>(self) + 28)->CScriptGameResourceObjectScriptedThingBase::~CScriptGameResourceObjectScriptedThingBase();
-    ((CEntityScriptBase*)(self))->CEntityScriptBase::~CEntityScriptBase();
-    if (flags & 1)
-        operator delete(self);
-    return self;
+    return new NScript::CV_MurderTwistFinalScript::CMurderTwistSheriffGuard(game, me, 0);
+}
 }

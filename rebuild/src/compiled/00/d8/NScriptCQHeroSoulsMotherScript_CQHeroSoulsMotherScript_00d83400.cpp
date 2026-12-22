@@ -15,7 +15,12 @@
 // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
 //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
 //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CCHARSTRING
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "stlport/fable_map.h"
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
 // Respell (agent BEH57, 2026-12-07, R56-3): the constructor's made-up self ??0CQ_HeroSoulsMotherScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z is the PDB
@@ -38,33 +43,11 @@ struct __declspec(novtable) CQuestScriptObject : CScriptBase {   // the argument
     void*                 Data;                    // +0x44 (first argument, the script data)
     CQuestScriptObject(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CScriptBase(), Game(&game), Data(data) { }
 };
-struct _Rb_tree_node_base {
-    char                _M_color;                  // +0x00
-    _Rb_tree_node_base* _M_parent;                 // +0x04
-    _Rb_tree_node_base* _M_left;                   // +0x08
-    _Rb_tree_node_base* _M_right;                  // +0x0c
-};
-template <unsigned int NodeSize> struct _Rb_tree_base {
-    _Rb_tree_node_base* _M_header;
-    _Rb_tree_base() : _M_header(0) { _M_header = (_Rb_tree_node_base*)malloc(NodeSize); }
-};
-template <unsigned int NodeSize> struct CRetailMap : _Rb_tree_base<NodeSize> {   // STLport map/_Rb_tree (12 bytes in retail)
-    unsigned long _M_node_count;
-    unsigned char _M_key_compare;
-    CRetailMap() : _M_node_count(0) { _M_empty_initialize(); }
-    void _M_empty_initialize()
-    {
-        this->_M_header->_M_color = 0;
-        this->_M_header->_M_parent = 0;
-        this->_M_header->_M_left = this->_M_header;
-        this->_M_header->_M_right = this->_M_header;
-    }
-};
 namespace NScript {
 class CQ_HeroSoulsMotherScript : public CQuestScriptObject {
 public:   // vtable 0x012D45F0
     bool             PlayedMotherCS;               // +0x48
-    CRetailMap<0x18> csargs;                       // +0x4c
+    std::map<CCharString, CCharString> csargs;     // +0x4c
     long             ScreamersAlive;               // +0x58
     float            BarToFill;                    // +0x5c
     long             BarID;                        // +0x60
@@ -72,6 +55,10 @@ public:   // vtable 0x012D45F0
     bool             GotSuperScreamer;             // +0x65
     CTimer           NewSuperScreamerTimer;        // +0x68
     CQ_HeroSoulsMotherScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+    virtual void RegisterMain();                   // slot 1 0x00D834E0
+    virtual void Main();                           // slot 2 0x00D835D0
+    virtual void Init();                           // slot 3 0x00D83470
+    virtual void OnPersist(CPersistContext&);      // slot 4 0x00D835A0
 };
 } // namespace NScript
 using NScript::CQ_HeroSoulsMotherScript;

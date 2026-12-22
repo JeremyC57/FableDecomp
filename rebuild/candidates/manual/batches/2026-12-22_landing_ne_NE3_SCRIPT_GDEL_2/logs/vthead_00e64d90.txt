@@ -1,0 +1,3 @@
+??_7CChickenSign@CV_ChickenKickingScript@NScript@@6B@ retail vftable not found
+??_7CEntityScriptBase@@6B@ retail vftable not found
+GATE2 BAD
