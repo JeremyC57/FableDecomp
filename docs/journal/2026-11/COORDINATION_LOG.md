@@ -3244,3 +3244,8 @@ The other 11 listed rows follow in B_DATAVALUES_2, 0x009A25D0 and 0x006D7E10 amo
 
 16 rows: the operator++ of eight map iterators leaves `CRetailTreeIterator::Increment`, together with the eight hinted insert_unique rows that call it (their row-local iterator had a differing copy). Gate `KIT_B_SH_TREEIT_2_GATES_PASS` at 09e9b4a512, 8 expected moves, none worse, no header edit, no debt.
 B's own review: 16 of 16 rows recompiled and match, 96 references with 0 BAD and 0 BAD VALUE, no row gains a differing copy. DIFFCOPY_OK.txt (added in the review) lists four unreferenced outside copies that differ at HEAD already.
+
+## 2026-12-22, B: B_DELDTOR_1 handed over
+
+Nine rows: four deleting destructors that carried a root class's name, ~CReactionMatch_Sphere with its constructor and caller, and a constructor of CCombatAbilityData. Gate `KIT_B_DELDTOR_1_GATES_PASS` at 108d28cdad, 8 expected moves, none worse; two add-only header opt-ins and one new shared header.
+B's own review: 9 of 9 rows recompiled and match, 284 references with 0 BAD and 0 BAD VALUE. 0x0067C2F0 and 0x0067C330 each gain one unreached 19-byte copy of the implicit copy constructor of COpinionSet, equal to the one 0x00678760 has at HEAD: two PK_DEBT lines, reasons in the README.

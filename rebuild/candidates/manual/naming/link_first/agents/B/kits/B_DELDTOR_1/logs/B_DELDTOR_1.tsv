@@ -1,0 +1,13 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00415d10	B6	self	self	hand_port	??_GCAEnvironmentInteraction@NParticleEngine@@UAEPAXI@Z	00415d10	
+00419300	B6	self	self	hand_port	??_GCParticleEnvironmentInteraction@@UAEPAXI@Z	00419300	
+0044c3ee	B6	self	self	hand_port	??0CCombatAbilityData@@QAE@W4ECombatAbilityInterfaceType@@@Z	0044c3ee	
+0067c330	B6	self	self	hand_port	??_GCReactionMatch_Sphere@@UAEPAXI@Z	0067c330	
+0067c350	B6	self	self	hand_port	??1CReactionMatch_Sphere@@UAE@XZ	0067c350	
+0067f570	B6	self	self	hand_port	??_GCPhysicalPrimitiveBase@NHitLocations@@UAEPAXI@Z	0067f570	
+0067c350	B6	binder	binder	hand_port	??1CReactionMatch_Sphere@@UAE@XZ	0067c330	
+0122ed10	B6	binder	binder	hand_port	??_7CAEnvironmentInteraction@NParticleEngine@@6B@	00415d10,00419300	
+01232484	B6	binder	binder	hand_port	??_7CCombatAbilityData@@6B@	0044c3ee	
+0125b6d0	B6	binder	binder	hand_port	??_7CReactionMatch@@6B@	0067c350	
+0125b97c	B6	binder	binder	hand_port	??_7CPhysicalPrimitiveBase@NHitLocations@@6B@	0067f570	
+00477428	B6	binder	binder	hand_port	??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z	0067c2f0	
