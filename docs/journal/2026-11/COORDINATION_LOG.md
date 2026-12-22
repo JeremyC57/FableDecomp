@@ -3232,3 +3232,10 @@ B's own review: 26 of 26 rows recompiled and match, 66 references with 0 BAD and
 12 rows. Ten landed rows held a copy of the STLport tree range erase that passed the next node to `erase(iterator)`, because the post-increment was not declared. Nine now only declare `erase(const key&)`; 0x005CACB9 takes the right iterator, and its copy equals the home 0x005CC292. 0x008AE380 and 0x00475026 take their own names.
 Gate `KIT_B_TREE_BOUNDS_2_GATES_PASS` at 70cad4153c, 3 expected moves, none worse, no header edit, no debt. The test of 0x0058148D is replaced: it had linked the row's copies.
 B's own review: 12 of 12 rows recompiled and match, 394 references with 0 BAD and 0 BAD VALUE, no differing copy gained; 0x005B4A95 and 0x005B4EBA lose three each, 0x005CACB9 loses one.
+
+## 2026-12-22, B: B_DATAVALUES_1 handed over
+
+27 rows of DATA_VALUES.tsv (26 listed, and 0x0080DC90, which carries a copy of 0x0080C140) get the floating point constant that Fable.exe holds. No name, flag or instruction changes; 25 tests follow retail's numbers.
+Gate `KIT_B_DATAVALUES_1_GATES_PASS` at 70cad4153c, no tracker move, no debt, no header edit.
+B's own review: 27 of 27 rows recompiled and match, 684 references with 0 BAD and 0 BAD VALUE, no differing copy gained.
+The other 11 listed rows follow in B_DATAVALUES_2, 0x009A25D0 and 0x006D7E10 among them.
