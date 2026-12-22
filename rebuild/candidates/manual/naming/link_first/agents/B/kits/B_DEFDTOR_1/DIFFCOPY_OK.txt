@@ -1,0 +1,10 @@
+Step 6b (gate log, logs/): 31 landed copies of the kit's names outside the kit were compiled and compared with their homes; 21 are identical. The other 10 are in their objects at HEAD already, under exactly these names, and each is identical to HEAD's own copy (step 6b); the kit changes none and adds none.
+- home 0x0045110C ?clear@?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Select1st@U?$pair@$$ (catalog position 527): 0x00678460 (53035), 0x00679560 (51166). Nothing in these objects refers to the copy.
+- home 0x00451981 ??1?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4 (catalog position 502): 0x00678460 (53035), 0x00679560 (51166). Nothing in these objects refers to the copy.
+- home 0x00455D28 ??_GCMaterialDef@@UAEPAXI@Z (catalog position 663): 0x00455CD1 (26725). Reached only from the class table, through the weak alias ??_E of the same name; no code calls the copy.
+- home 0x0045608D ??_GCHeroAbilityDef@@UAEPAXI@Z (catalog position 667): 0x0045604D (49983). Reached only from the class table, through the weak alias ??_E of the same name; no code calls the copy.
+- home 0x0045702E ??_GCOpinionSourceDef@@UAEPAXI@Z (catalog position 681): 0x00456FFE (47403). Reached only from the class table, through the weak alias ??_E of the same name; no code calls the copy.
+- home 0x0045709B ??_GCSpecialAbilitiesAssassinRushDef@@UAEPAXI@Z (catalog position 682): 0x00457073 (48598). Reached only from the class table, through the weak alias ??_E of the same name; no code calls the copy.
+- home 0x0045773E ??_GCSpecialAbilitiesEnflameDef@@UAEPAXI@Z (catalog position 759): 0x00457716 (48599). Reached only from the class table, through the weak alias ??_E of the same name; no code calls the copy.
+- home 0x0045A117 ??_GCUILocaleGraphicsDef@NUISystem@@UAEPAXI@Z (catalog position 2839): 0x0045A0EE (28838). Reached only from the class table, through the weak alias ??_E of the same name; no code calls the copy.
+Link order: every home comes before these copies in catalog order.

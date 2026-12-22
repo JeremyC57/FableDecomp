@@ -1,0 +1,1457 @@
+diff --git a/rebuild/include/engine/CTCCreatureOpinionOfHero.h b/rebuild/include/engine/CTCCreatureOpinionOfHero.h
+index 2319aae969..85362f85aa 100644
+--- a/rebuild/include/engine/CTCCreatureOpinionOfHero.h
++++ b/rebuild/include/engine/CTCCreatureOpinionOfHero.h
+@@ -84,6 +84,10 @@ public:
+ };
+ class COpinionSet {
+ public:
++#ifdef FABLE_RETAIL_COPINIONSET_COPY_DECL_ONLY
++    // Opt-in (row 0x0045702E): the implicit copy constructor, out of line in retail at 0x00477428. Declaration only; no layout change.
++    COpinionSet(const COpinionSet&);                                   // 0x00477428
++#endif
+ #ifdef FABLE_RETAIL_OPINION_SET_EXTERNAL_CTOR_PASS30
+     COpinionSet(); // 004538EB
+ #endif
+diff --git a/rebuild/include/engine/NUISystem_CUILocaleGraphicsDef.h b/rebuild/include/engine/NUISystem_CUILocaleGraphicsDef.h
+index d0b8475044..fa132bfea8 100644
+--- a/rebuild/include/engine/NUISystem_CUILocaleGraphicsDef.h
++++ b/rebuild/include/engine/NUISystem_CUILocaleGraphicsDef.h
+@@ -19,7 +19,12 @@ namespace NUISystem {
+ class CUILocaleGraphicsDef : public CParentDefClassBase {
+ public:
+     CUILocaleGraphicsDef();
++#ifndef FABLE_RETAIL_CUILOCALEGRAPHICSDEF_IMPLICIT_DTOR
+     virtual ~CUILocaleGraphicsDef();
++#endif
++    // Opt-in FABLE_RETAIL_CUILOCALEGRAPHICSDEF_IMPLICIT_DTOR (rows 0x0045A133 / 0x0045A117): the destructor is the implicit one (virtual through the
++    // base). Retail 0x0045A133 stores no vftable of this class before it frees HelpScreenGraphics; both PDBs flag it compiler-generated.
++    // Same form as engine/CKrakenDef.h; no layout change.
+     static CDefClassBase* FABLE_FASTCALL Alloc();
+     virtual void Transfer(CPersistContext&);                             // slot 18
+     virtual void Copy(const CDefClassBase*);                             // slot 19 0x00462FAC
+@@ -30,5 +35,5 @@ public:
+     unsigned long HelpRingPic;                                           // +0x54
+ };
+ }
+-FABLE_STATIC_ASSERT(sizeof(NUISystem::CUILocaleGraphicsDef) == 0x58);
++FABLE_STATIC_ASSERT_AT(33, sizeof(NUISystem::CUILocaleGraphicsDef) == 0x58);
+ #endif
+diff --git a/rebuild/src/compiled/00/45/CActiveFile_OnReadFinished_0045185f.cpp b/rebuild/src/compiled/00/45/CActiveFile_OnReadFinished_0045185f.cpp
+index 4a00ce2c2d..90d69c80f9 100644
+--- a/rebuild/src/compiled/00/45/CActiveFile_OnReadFinished_0045185f.cpp
++++ b/rebuild/src/compiled/00/45/CActiveFile_OnReadFinished_0045185f.cpp
+@@ -1,21 +1,11 @@
+-#pragma optimize("s",on)
+-// Leaf: ?dtor_0045185f@@YIXPAUCActiveFile@@@Z
+-// Name: dtor_0045185f is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (dtor) says what the body does. descriptive_names.tsv basis generated:link-only:template=_List_base::~_List_base; later evidence replaces it.
+-//   The body is an instance of _List_base<T>::~_List_base (masked bytes equal to its named rows); T not determinable.
+-//   Neighbour (not a witness, B batch 3 / Q2): 004518b7 agree_std _Rb_tree<unsigned long, struct std::pair<unsigned long const, long>.
+-struct CActiveFile {
+-    void* buf;
+-};
+-
+-extern void __fastcall CActiveFile_Notify(CActiveFile* self);
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-void __fastcall dtor_0045185f(CActiveFile* self)
+-{
+-    CActiveFile_Notify(self);
+-    void* p = self->buf;
+-    if (p)
+-        free(p);
+-}
+\ No newline at end of file
++// std::_Rb_tree<long, pair<long const, CBlendedParticleEffectSet>, _Select1st<..>, less<long>, allocator<..> >::~_Rb_tree() -- clear (out of line 0x00450FAC), then free the header node
++// Leaf: ??1?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0045185F, 23 bytes, thiscall; size TU
++// Identity: CMaterialDef::BlendedSwordHitEffects (+0x8C, call 0x00455D4D), map<long, CBlendedParticleEffectSet> in Ego_r.pdb. The 5-byte jump to this address behind the map constructor is ~map (ruling RC1), so the body is ~_Rb_tree.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE
++#include "stlport/fable_map.h"
++class CBlendedParticleEffectSet { public: long Particle1Index; float Particle1Value; long Particle2Index; float Particle2Value; };   // Ego_r.pdb (no engine header)
++namespace std {
++template _Rb_tree<long, pair<long const, CBlendedParticleEffectSet>, _Select1st<pair<long const, CBlendedParticleEffectSet> >, less<long>, allocator<pair<long const, CBlendedParticleEffectSet> > >::~_Rb_tree();
++} // namespace std
+diff --git a/rebuild/src/compiled/00/45/CActiveFile_OnReadFinished_00451981.cpp b/rebuild/src/compiled/00/45/CActiveFile_OnReadFinished_00451981.cpp
+index caf6b27d65..b1c3bf384a 100644
+--- a/rebuild/src/compiled/00/45/CActiveFile_OnReadFinished_00451981.cpp
++++ b/rebuild/src/compiled/00/45/CActiveFile_OnReadFinished_00451981.cpp
+@@ -1,15 +1,12 @@
+-#pragma optimize("s",on)
+-// Leaf: OnReadFinished
+-struct CActiveFile;
+-extern "C" void __fastcall CActiveFile_helper(CActiveFile* self);
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-struct CActiveFile { void* buf; };
+-
+-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
+-{
+-    CActiveFile_helper(self);
+-    void* p = self->buf;
+-    if (p)
+-        free(p);
+-}
+\ No newline at end of file
++// std::_Rb_tree<EOpinionReactionType, pair<EOpinionReactionType const, bool>, _Select1st<..>, less<EOpinionReactionType>, allocator<..> >::~_Rb_tree() -- clear (out of line 0x0045110C), then free the header node
++// Leaf: ??1?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00451981, 23 bytes, thiscall; size TU
++// Identity: COpinionSourceDef::ReactionFlag (+0x50, call 0x0045705E) and COpinionReactionMaskDef::ReactionEnabled (+0x3C, call 0x00456D05), both map<EOpinionReactionType, bool> in Ego_r.pdb. The 5-byte jump to this address behind the map constructor is ~map (ruling RC1), so the body is ~_Rb_tree.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_OPINION_FILTER_PASS27   // enum EOpinionReactionType
++#include "engine/EOpinionReactionType.h"
++#include "stlport/fable_map.h"
++namespace std {
++template _Rb_tree<EOpinionReactionType, pair<EOpinionReactionType const, bool>, _Select1st<pair<EOpinionReactionType const, bool> >, less<EOpinionReactionType>, allocator<pair<EOpinionReactionType const, bool> > >::~_Rb_tree();
++} // namespace std
+diff --git a/rebuild/src/compiled/00/45/CActiveFile_OnReadFinished_00451a44.cpp b/rebuild/src/compiled/00/45/CActiveFile_OnReadFinished_00451a44.cpp
+index 834891f13a..4b0f8f51f6 100644
+--- a/rebuild/src/compiled/00/45/CActiveFile_OnReadFinished_00451a44.cpp
++++ b/rebuild/src/compiled/00/45/CActiveFile_OnReadFinished_00451a44.cpp
+@@ -1,17 +1,11 @@
+-#pragma optimize("s",on)
+-// Leaf: ?dtor_00451a44@@YIXPAUCActiveFile@@@Z
+-// Name: dtor_00451a44 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (dtor) says what the body does. descriptive_names.tsv basis generated:link-only:template=_List_base::~_List_base; later evidence replaces it.
+-//   The body is an instance of _List_base<T>::~_List_base (masked bytes equal to its named rows); T not determinable.
+-//   Neighbour (not a witness, B batch 3 / Q2): 00451a85 agree_std _Rb_tree<enum EObjectAugmentationType, struct std::pair<enum EObjec.
+-struct CActiveFile { void* p; };
+-extern void __fastcall CActiveFile_Notify_004511f3(CActiveFile* self);
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-void __fastcall dtor_00451a44(CActiveFile* self)
+-{
+-    CActiveFile_Notify_004511f3(self);
+-    void* q = self->p;
+-    if (q)
+-        free(q);
+-}
+\ No newline at end of file
++// std::_Rb_tree<EOpinion, pair<EOpinion const, float>, _Select1st<..>, less<EOpinion>, allocator<..> >::~_Rb_tree() -- clear (out of line 0x004511F3), then free the header node
++// Leaf: ??1?$_Rb_tree@W4EOpinion@@U?$pair@$$CBW4EOpinion@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinion@@M@std@@@3@U?$less@W4EOpinion@@@3@V?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@3@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00451A44, 23 bytes, thiscall; size TU
++// Identity: COpinionSourceDef::ProducedOpinion (+0x3C, call 0x00457066), map<EOpinion, float> in Ego_r.pdb. The 5-byte jump to this address behind the map constructor is ~map (ruling RC1), so the body is ~_Rb_tree.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE
++#include "engine/EOpinion.h"
++#include "stlport/fable_map.h"
++namespace std {
++template _Rb_tree<EOpinion, pair<EOpinion const, float>, _Select1st<pair<EOpinion const, float> >, less<EOpinion>, allocator<pair<EOpinion const, float> > >::~_Rb_tree();
++} // namespace std
+diff --git a/rebuild/src/compiled/00/45/CCombatSequenceDef_CCombatSequenceDef_004588a5.cpp b/rebuild/src/compiled/00/45/CCombatSequenceDef_CCombatSequenceDef_004588a5.cpp
+index 73cfcf7860..afffaeb8ca 100644
+--- a/rebuild/src/compiled/00/45/CCombatSequenceDef_CCombatSequenceDef_004588a5.cpp
++++ b/rebuild/src/compiled/00/45/CCombatSequenceDef_CCombatSequenceDef_004588a5.cpp
+@@ -11,6 +11,7 @@
+ #define FABLE_RETAIL_CCOMBATSEQUENCEDEF
+ #include "engine/CCombatSequenceDef.h"
+ 
++#pragma optimize("s", on)    // the destructor copies emitted with the vftable are the size-optimised ones, as retail
+ CCombatSequenceDef::CCombatSequenceDef()
+ {
+ }
+diff --git a/rebuild/src/compiled/00/45/CCombatSequenceDef_scalardeletingdestructor_004588c6.cpp b/rebuild/src/compiled/00/45/CCombatSequenceDef_scalardeletingdestructor_004588c6.cpp
+index 67ab188f69..9fb9b92df9 100644
+--- a/rebuild/src/compiled/00/45/CCombatSequenceDef_scalardeletingdestructor_004588c6.cpp
++++ b/rebuild/src/compiled/00/45/CCombatSequenceDef_scalardeletingdestructor_004588c6.cpp
+@@ -1,26 +1,14 @@
+-#pragma optimize("s",on)
+-#include "rebuild_abi.h"
+-
+-// 0x004588c6  `vector_deleting_destructor' for CLandscapeBackgroundPatch
+-// Standard MSVC vector-deleting-destructor thunk:
+-//   push esi; mov esi,ecx; call <dtor>; test [esp+flags],1; if set -> operator delete(this); mov eax,esi; ret 4
+-// Modeled as a free __fastcall(thisptr) member; the trailing 'flags' arg lands at [esp+8]
+-// after the push esi (rel-masked call/global operands need not match exactly).
+-
+-class CLandscapeBackgroundPatch; // opaque
+-
+-// The scalar destructor called at 0x3 (relocation-masked target).
+-extern "C" void __fastcall CCombatSequenceDef_dtor(CLandscapeBackgroundPatch* thisptr);
+-
+-// operator delete (single-arg form) — masked call target.
+-
+-void* __fastcall CCombatSequenceDef_vector_deleting_dtor(
+-    CLandscapeBackgroundPatch* thisptr, int /*edx_unused*/, unsigned int flags)
++// CCombatSequenceDef::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor: ~CCombatSequenceDef 0x004588E2, then operator delete when bit 0 of the flags is set
++// Leaf: ??_GCCombatSequenceDef@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004588C6, 28 bytes, thiscall, `ret 4`
++// Identity: slot 0 of vtable 0x01234BBC (RTTI .?AVCCombatSequenceDef@@). Form of the landed 0x00456851.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCOMBATSEQUENCEDEF
++#include "engine/CCombatSequenceDef.h"
++#pragma optimize("s", on)   // size-optimised TU, as the landed row had it
++// Fidelity: scaffolding, not retail: makes VC7.1 emit this class's vftable and its scalar deleting destructor (the row's leaf).
++// The implicit copy constructor is used because the default constructor is a landed strong row.
++CCombatSequenceDef* EmitCCombatSequenceDefVftable(void* place, const CCombatSequenceDef* p)
+ {
+-    CCombatSequenceDef_dtor(thisptr);
+-    if (flags & 1)
+-    {
+-        operator delete(thisptr);
+-    }
+-    return thisptr;
+-}
+\ No newline at end of file
++    return new (place) CCombatSequenceDef(*p);
++}
+diff --git a/rebuild/src/compiled/00/45/CDegradableDef_scalardeletingdestructor_004545ee.cpp b/rebuild/src/compiled/00/45/CDegradableDef_scalardeletingdestructor_004545ee.cpp
+index cf6d905807..458ae9891e 100644
+--- a/rebuild/src/compiled/00/45/CDegradableDef_scalardeletingdestructor_004545ee.cpp
++++ b/rebuild/src/compiled/00/45/CDegradableDef_scalardeletingdestructor_004545ee.cpp
+@@ -1,10 +1,24 @@
+-#pragma optimize("s",on)
+-extern void __fastcall CDegradableDef_dtor(void* def);
+-
+-void* __fastcall CDegradableDef_scalar_deleting_destructor(void* def, int edx_dummy, unsigned int flags)
++// CDegradableDef::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor: ~CDegradableDef 0x0045460A, then operator delete when bit 0 of the flags is set
++// Leaf: ??_GCDegradableDef@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004545EE, 28 bytes, thiscall, `ret 4`
++// Identity: slot 0 of vtable 0x01232D1C (RTTI .?AVCDegradableDef@@). Form of the landed 0x00456851.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CDegradableDef.h"
++namespace {
++// Fidelity: scaffolding, not retail: the copy below also needs the vftable of the base CSubDefClassBase. Naming the base's copy here, before the size pragma,
++// gives its deleting destructor the speed setting of its home 0x0044F620. Never called.
++struct __declspec(novtable) SpeedModeBase : CSubDefClassBase {
++    SpeedModeBase(const SpeedModeBase& other);
++};
++SpeedModeBase::SpeedModeBase(const SpeedModeBase& other) : CSubDefClassBase(other)
+ {
+-    CDegradableDef_dtor(def);
+-    if (flags & 1)
+-        operator delete(def);
+-    return def;
+-}
+\ No newline at end of file
++}
++}
++#pragma optimize("s", on)   // size-optimised TU, as the landed row had it
++namespace {
++// Fidelity: scaffolding, not retail: makes VC7.1 emit this class's vftable and its scalar deleting destructor (the row's leaf). Never called.
++void EmitCDegradableDefDeletingDestructor(const CDegradableDef* p)
++{
++    delete new CDegradableDef(*p);   // implicit copy constructor: the default constructor is a landed strong row
++}
++}
+diff --git a/rebuild/src/compiled/00/45/CHeroAbilityDef_scalardeletingdestructor_0045608d.cpp b/rebuild/src/compiled/00/45/CHeroAbilityDef_scalardeletingdestructor_0045608d.cpp
+index 9f2bee9d2b..29430cbe49 100644
+--- a/rebuild/src/compiled/00/45/CHeroAbilityDef_scalardeletingdestructor_0045608d.cpp
++++ b/rebuild/src/compiled/00/45/CHeroAbilityDef_scalardeletingdestructor_0045608d.cpp
+@@ -1,15 +1,17 @@
+-#pragma optimize("s",on)
+-
+-class CHeroAbilityDef { public:
+-    int f0;
+-    void CHeroAbilityDef_dtor();
+-    void* scalar_deleting_destructor(unsigned int flags);
+-};
+-
+-void* CHeroAbilityDef::scalar_deleting_destructor(unsigned int flags)
++// CHeroAbilityDef::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor: ~CHeroAbilityDef 0x004560A9, then operator delete when bit 0 of the flags is set
++// Leaf: ??_GCHeroAbilityDef@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0045608D, 28 bytes, thiscall, `ret 4`
++// Identity: slot 0 of vtable 0x01233974 (RTTI .?AVCHeroAbilityDef@@). Form of the landed 0x00456851.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CHEROABILITYDEF_TRANSFER
++#define FABLE_RETAIL_CHEROABILITYDEF_DEF_OVERRIDES
++#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY   // the scaffold below copies the class; the vector copy constructors stay out of this object
++#include "engine/CHeroAbilityDef.h"
++#pragma optimize("s", on)   // size-optimised TU, as the landed row had it
++namespace {
++// Fidelity: scaffolding, not retail: makes VC7.1 emit this class's vftable and its scalar deleting destructor (the row's leaf). Never called.
++void EmitCHeroAbilityDefDeletingDestructor(const CHeroAbilityDef* p)
+ {
+-    this->CHeroAbilityDef_dtor();
+-    if (flags & 1)
+-        operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++    delete new CHeroAbilityDef(*p);   // implicit copy constructor: the default constructor is a landed strong row
++}
++}
+diff --git a/rebuild/src/compiled/00/45/CMaterialDef_scalardeletingdestructor_00455d28.cpp b/rebuild/src/compiled/00/45/CMaterialDef_scalardeletingdestructor_00455d28.cpp
+index c066334e0b..718341e797 100644
+--- a/rebuild/src/compiled/00/45/CMaterialDef_scalardeletingdestructor_00455d28.cpp
++++ b/rebuild/src/compiled/00/45/CMaterialDef_scalardeletingdestructor_00455d28.cpp
+@@ -1,12 +1,19 @@
+-#pragma optimize("s",on)
+-class CMaterialDef { public: int f0; };
+-extern void __fastcall CMaterialDef_dtor(CMaterialDef* def);
+-
+-void* __fastcall CMaterialDef_scalar_deleting_destructor(CMaterialDef* def, int edx_dummy, unsigned int flags)
++// CMaterialDef::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor: ~CMaterialDef 0x00455D44, then operator delete when bit 0 of the flags is set
++// Leaf: ??_GCMaterialDef@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00455D28, 28 bytes, thiscall, `ret 4`
++// Identity: slot 0 of vtable 0x012336DC (RTTI .?AVCMaterialDef@@). Form of the landed 0x00456851.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CMATERIALDEF_RTTI_DECLS
++#define FABLE_RETAIL_CMATERIALDEF_DEF_OVERRIDES
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_STLP_MAP_COPY_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY   // the scaffold below copies the class; the vector copy constructors stay out of this object
++#include "engine/CMaterialDef.h"
++#pragma optimize("s", on)   // size-optimised TU, as the landed row had it
++namespace {
++// Fidelity: scaffolding, not retail: makes VC7.1 emit this class's vftable and its scalar deleting destructor (the row's leaf). Never called.
++void EmitCMaterialDefDeletingDestructor(const CMaterialDef* p)
+ {
+-    (void)edx_dummy;
+-    CMaterialDef_dtor(def);
+-    if (flags & 1)
+-        operator delete(def);
+-    return def;
+-}
+\ No newline at end of file
++    delete new CMaterialDef(*p);   // implicit copy constructor: the default constructor is a landed strong row
++}
++}
+diff --git a/rebuild/src/compiled/00/45/CObjectFamilyDef_CObjectFamilyDef_0045851d.cpp b/rebuild/src/compiled/00/45/CObjectFamilyDef_CObjectFamilyDef_0045851d.cpp
+index 551b936393..c53fba260f 100644
+--- a/rebuild/src/compiled/00/45/CObjectFamilyDef_CObjectFamilyDef_0045851d.cpp
++++ b/rebuild/src/compiled/00/45/CObjectFamilyDef_CObjectFamilyDef_0045851d.cpp
+@@ -25,6 +25,7 @@ public:
+     std::vector<CObjectFamilyEntry> Objects;
+ };
+ 
++#pragma optimize("s", on)    // the destructor copies emitted with the vftable are the size-optimised ones, as retail
+ CObjectFamilyDef::CObjectFamilyDef()
+ {
+ }
+diff --git a/rebuild/src/compiled/00/45/CObjectFamilyDef_scalardeletingdestructor_0045853e.cpp b/rebuild/src/compiled/00/45/CObjectFamilyDef_scalardeletingdestructor_0045853e.cpp
+index beaf6c9048..30bfdce626 100644
+--- a/rebuild/src/compiled/00/45/CObjectFamilyDef_scalardeletingdestructor_0045853e.cpp
++++ b/rebuild/src/compiled/00/45/CObjectFamilyDef_scalardeletingdestructor_0045853e.cpp
+@@ -1,9 +1,20 @@
+-#pragma optimize("s", on)
+-extern void __fastcall CObjectFamilyDef_Destruct(void* def);
+-void* __fastcall CObjectFamilyDef_ScalarDeletingDestructor(void* def, int, unsigned int flags)
++// CObjectFamilyDef::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor: ~CObjectFamilyDef 0x0045855A, then operator delete when bit 0 of the flags is set
++// Leaf: ??_GCObjectFamilyDef@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0045853E, 28 bytes, thiscall, `ret 4`
++// Identity: slot 0 of vtable 0x01234A84 (RTTI .?AVCObjectFamilyDef@@). Form of the landed 0x00456851.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_REWARD_PICKUP_PASS27
++#define FABLE_RETAIL_COBJECTFAMILYDEF_HP28_DECLS
++#define FABLE_RETAIL_COBJECTFAMILYDEF_HP29_DECLS
++#define FABLE_RETAIL_COBJECTFAMILYDEF_DEF_OVERRIDES
++#include "engine/CParentDefClassBase.h"
++#include "stlport/fable_containers.h"
++#include "engine/CObjectFamilyDef.h"
++#pragma optimize("s", on)   // size-optimised TU, as the landed row had it
++namespace {
++// Fidelity: scaffolding, not retail: makes VC7.1 emit this class's vftable and its scalar deleting destructor (the row's leaf). Never called.
++void EmitCObjectFamilyDefDeletingDestructor(const CObjectFamilyDef* p)
+ {
+-    CObjectFamilyDef_Destruct(def);
+-    if (flags & 1)
+-        operator delete(def);
+-    return def;
+-}
+\ No newline at end of file
++    delete new CObjectFamilyDef(*p);   // implicit copy constructor: the default constructor is a landed strong row
++}
++}
+diff --git a/rebuild/src/compiled/00/45/COpinionReactionMaskDef_scalardeletingdestructor_00456cff.cpp b/rebuild/src/compiled/00/45/COpinionReactionMaskDef_scalardeletingdestructor_00456cff.cpp
+index c58d13750c..2cfc412e08 100644
+--- a/rebuild/src/compiled/00/45/COpinionReactionMaskDef_scalardeletingdestructor_00456cff.cpp
++++ b/rebuild/src/compiled/00/45/COpinionReactionMaskDef_scalardeletingdestructor_00456cff.cpp
+@@ -4,17 +4,20 @@
+ //   operator= 0x00431ED0).
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+-struct Member { int pad[16]; };
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_OPINION_FILTER_PASS27   // enum EOpinionReactionType
++#include "engine/EOpinionReactionType.h"
++#include "stlport/fable_map.h"
++typedef std::pair<const EOpinionReactionType, bool> CReactionPair;
++typedef std::_Rb_tree<EOpinionReactionType, CReactionPair, std::_Select1st<CReactionPair>, std::less<EOpinionReactionType>, std::allocator<CReactionPair> > CReactionTree;
+ class COpinionReactionMaskDef { public:
+     char pad[0x3c];
+-    Member m;
++    CReactionTree m;   // ReactionEnabled, map<EOpinionReactionType, bool> (Ego_r.pdb)
+ };
+ 
+-extern "C" void __fastcall Member_dtor(Member* def);
+-
+ void* __fastcall COpinionReactionMaskDef_scalar_deleting_destructor(COpinionReactionMaskDef* def, int, unsigned int flags)
+ {
+-    Member_dtor(&def->m);
++    def->m.~CReactionTree();
+     ((CParentDefClassBase*)(def))->CParentDefClassBase::~CParentDefClassBase();
+     if (flags & 1)
+         operator delete(def);
+diff --git a/rebuild/src/compiled/00/45/COpinionSourceDef_scalardeletingdestructor_0045702e.cpp b/rebuild/src/compiled/00/45/COpinionSourceDef_scalardeletingdestructor_0045702e.cpp
+index 48be95f0c2..3f7157a11f 100644
+--- a/rebuild/src/compiled/00/45/COpinionSourceDef_scalardeletingdestructor_0045702e.cpp
++++ b/rebuild/src/compiled/00/45/COpinionSourceDef_scalardeletingdestructor_0045702e.cpp
+@@ -1,13 +1,20 @@
+-#pragma optimize("s",on)
+-class COpinionSourceDef { public:
+-    void dtor();
+-    void* scalar_deleting_destructor(unsigned int flags);
+-};
+-
+-void* COpinionSourceDef::scalar_deleting_destructor(unsigned int flags)
++// COpinionSourceDef::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor: ~COpinionSourceDef 0x0045704A, then operator delete when bit 0 of the flags is set
++// Leaf: ??_GCOpinionSourceDef@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0045702E, 28 bytes, thiscall, `ret 4`
++// Identity: slot 0 of vtable 0x01233FF4 (RTTI .?AVCOpinionSourceDef@@). Form of the landed 0x00456851.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
++#define FABLE_RETAIL_COPINIONSET_COPY_DECL_ONLY   // the scaffold below copies the class; retail keeps this copy constructor at 0x00477428
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_STLP_MAP_COPY_OUTOFLINE
++#define FABLE_RETAIL_OPINION_REACTION_MASK_PASS29   // enum EOpinionReactionType
++#include "engine/COpinionSourceDef.h"
++#pragma optimize("s", on)   // size-optimised TU, as the landed row had it
++namespace {
++// Fidelity: scaffolding, not retail: makes VC7.1 emit this class's vftable and its scalar deleting destructor (the row's leaf). Never called.
++void EmitCOpinionSourceDefDeletingDestructor(const COpinionSourceDef* p)
+ {
+-    this->dtor();
+-    if (flags & 1)
+-        operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++    delete new COpinionSourceDef(*p);   // implicit copy constructor: the default constructor is a landed strong row
++}
++}
+diff --git a/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_00455d44.cpp b/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_00455d44.cpp
+index 0786168013..0b2013742f 100644
+--- a/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_00455d44.cpp
++++ b/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_00455d44.cpp
+@@ -1,39 +1,18 @@
+-#pragma optimize("s",on)
+-// Leaf: ?CPatchTesselationEdgeStrip_dtor@@YIXPAVCPatchTesselationEdgeStrip@@@Z
+-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+-//   operator= 0x00431ED0).
++// CMaterialDef::~CMaterialDef() -- the compiler-generated destructor: the map destructor 0x0045185F (+0x8C), then the five vectors are freed, then the base destructor
++// Leaf: ??1CMaterialDef@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00455D44, thiscall; size-optimised def TU
++// Identity: its only caller is the scalar deleting destructor 0x00455D28, slot 0 of vtable 0x012336DC (RTTI .?AVCMaterialDef@@); Ego_r.pdb and FableWin.pdb
++//   both hold ??1CMaterialDef@@UAE@XZ, flagged compiler-generated. Retail stores no vftable of the class.
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CParentDefClassBase.h"
+-struct CMember { void dtor(); };
+-extern void __fastcall CMember_dtor_0045185f(CMember* self);
+-
+-struct CBase { void dtor(); };
+-
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-class CPatchTesselationEdgeStrip { public:
+-    char pad0[0x50];
+-    void* p50;
+-    char pad54[0x8];
+-    void* p5c;
+-    char pad60[0x8];
+-    void* p68;
+-    char pad6c[0x8];
+-    void* p74;
+-    char pad78[0x8];
+-    void* p80;
+-    char pad84[0x8];
+-    CMember m8c;
+-};
++#define FABLE_RETAIL_CMATERIALDEF_RTTI_DECLS
++#define FABLE_RETAIL_CMATERIALDEF_DEF_OVERRIDES
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#include "engine/CMaterialDef.h"
++#pragma optimize("s",on)
++// (the pragma follows the includes: the header inline copies this TU emits keep the default optimisation)
+ 
+-void __fastcall CPatchTesselationEdgeStrip_dtor(CPatchTesselationEdgeStrip* self)
++// Emission harness (not a retail function): a qualified call makes VC7.1 emit the implicit destructor's COMDAT.
++void DestroyCMaterialDef(CMaterialDef* def)
+ {
+-    CMember_dtor_0045185f(&self->m8c);
+-    if (self->p80) free(self->p80);
+-    if (self->p74) free(self->p74);
+-    if (self->p68) free(self->p68);
+-    if (self->p5c) free(self->p5c);
+-    if (self->p50) free(self->p50);
+-    ((CParentDefClassBase*)((CBase*)self))->CParentDefClassBase::~CParentDefClassBase();
+-}
+\ No newline at end of file
++    def->CMaterialDef::~CMaterialDef();
++}
+diff --git a/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_004560a9.cpp b/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_004560a9.cpp
+index d3da791972..4265f5b0e4 100644
+--- a/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_004560a9.cpp
++++ b/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_004560a9.cpp
+@@ -1,29 +1,17 @@
+-#pragma optimize("s",on)
+-// Leaf: ?CPatchTesselationEdgeStrip_dtor@@YIXPAVCPatchTesselationEdgeStrip@@@Z
+-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+-//   operator= 0x00431ED0).
++// CHeroAbilityDef::~CHeroAbilityDef() -- the compiler-generated destructor: the three vectors (+0x80, +0x70, +0x60) are freed, then the base destructor
++// Leaf: ??1CHeroAbilityDef@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004560A9, thiscall; size-optimised def TU
++// Identity: its only caller is the scalar deleting destructor 0x0045608D, slot 0 of vtable 0x01233974 (RTTI .?AVCHeroAbilityDef@@); Ego_r.pdb and FableWin.pdb
++//   both hold ??1CHeroAbilityDef@@UAE@XZ, flagged compiler-generated. Retail stores no vftable of the class.
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CParentDefClassBase.h"
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-struct CPatchTesselationEdgeStripBase {
+-};
+-
+-
+-class CPatchTesselationEdgeStrip { public:
+-  char pad[0x60];
+-  void* p60;   /* +0x60 */
+-  char pad2[0x70 - 0x64];
+-  void* p70;   /* +0x70 */
+-  char pad3[0x80 - 0x74];
+-  void* p80;   /* +0x80 */
+-};
++#define FABLE_RETAIL_CHEROABILITYDEF_TRANSFER
++#define FABLE_RETAIL_CHEROABILITYDEF_DEF_OVERRIDES
++#include "engine/CHeroAbilityDef.h"
++#pragma optimize("s",on)
++// (the pragma follows the includes: the header inline copies this TU emits keep the default optimisation)
+ 
+-void __fastcall CPatchTesselationEdgeStrip_dtor(CPatchTesselationEdgeStrip* self)
++// Emission harness (not a retail function): a qualified call makes VC7.1 emit the implicit destructor's COMDAT.
++void DestroyCHeroAbilityDef(CHeroAbilityDef* def)
+ {
+-  if (self->p80) free(self->p80);
+-  if (self->p70) free(self->p70);
+-  if (self->p60) free(self->p60);
+-  ((CParentDefClassBase*)(self))->CParentDefClassBase::~CParentDefClassBase();
+-}
+\ No newline at end of file
++    def->CHeroAbilityDef::~CHeroAbilityDef();
++}
+diff --git a/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_00457ed6.cpp b/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_00457ed6.cpp
+index 805ab6092c..7ee9c78c2e 100644
+--- a/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_00457ed6.cpp
++++ b/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_00457ed6.cpp
+@@ -1,24 +1,15 @@
+-#pragma optimize("s",on)
+-// Leaf: ?CPatchTesselationEdgeStrip_dtor@@YIXPAVCPatchTesselationEdgeStrip@@@Z
+-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+-//   operator= 0x00431ED0).
++// CSpecialAbilitiesElectrocutedEffectDef::~CSpecialAbilitiesElectrocutedEffectDef() -- the compiler-generated destructor: HighlightColor (+0x54) and Color (+0x48) are freed, then the base destructor
++// Leaf: ??1CSpecialAbilitiesElectrocutedEffectDef@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00457ED6, thiscall; size-optimised def TU
++// Identity: its only caller is the scalar deleting destructor 0x00457EBA, slot 0 of vtable 0x01234744 (RTTI .?AVCSpecialAbilitiesElectrocutedEffectDef@@); Ego_r.pdb and FableWin.pdb
++//   both hold ??1CSpecialAbilitiesElectrocutedEffectDef@@UAE@XZ, flagged compiler-generated. Retail stores no vftable of the class.
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CParentDefClassBase.h"
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-class CPatchTesselationEdgeStrip { public:
+-    unsigned char _pad_0x0[0x48];
+-    void* p48;   // +0x48
+-    unsigned char _pad_0x4c[0x8];
+-    void* p54;   // +0x54
+-};
++#include "engine/CSpecialAbilitiesElectrocutedEffectDef.h"
++#pragma optimize("s",on)
++// (the pragma follows the includes: the header inline copies this TU emits keep the default optimisation)
+ 
+-void __fastcall CPatchTesselationEdgeStrip_dtor(CPatchTesselationEdgeStrip* self)
++// Emission harness (not a retail function): a qualified call makes VC7.1 emit the implicit destructor's COMDAT.
++void DestroyCSpecialAbilitiesElectrocutedEffectDef(CSpecialAbilitiesElectrocutedEffectDef* def)
+ {
+-    if (self->p54)
+-        free(self->p54);
+-    if (self->p48)
+-        free(self->p48);
+-    ((CParentDefClassBase*)(self))->CParentDefClassBase::~CParentDefClassBase();
+-}
+\ No newline at end of file
++    def->CSpecialAbilitiesElectrocutedEffectDef::~CSpecialAbilitiesElectrocutedEffectDef();
++}
+diff --git a/rebuild/src/compiled/00/45/CSpecialAbilitiesAssassinRushDef_scalardeletingdestructor_0045709b.cpp b/rebuild/src/compiled/00/45/CSpecialAbilitiesAssassinRushDef_scalardeletingdestructor_0045709b.cpp
+index bb35ac8f0e..2ea10638b5 100644
+--- a/rebuild/src/compiled/00/45/CSpecialAbilitiesAssassinRushDef_scalardeletingdestructor_0045709b.cpp
++++ b/rebuild/src/compiled/00/45/CSpecialAbilitiesAssassinRushDef_scalardeletingdestructor_0045709b.cpp
+@@ -1,13 +1,16 @@
+-#pragma optimize("s",on)
+-class CSpecialAbilitiesAssassinRushDef;
+-extern void __fastcall CLBP_dtor(CSpecialAbilitiesAssassinRushDef* def);
+-
+-void* __fastcall CSpecialAbilitiesAssassinRushDef_scalar_deleting_destructor(CSpecialAbilitiesAssassinRushDef* def, int edx_dummy, unsigned int flags)
++// CSpecialAbilitiesAssassinRushDef::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor: ~CSpecialAbilitiesAssassinRushDef 0x004570B7, then operator delete when bit 0 of the flags is set
++// Leaf: ??_GCSpecialAbilitiesAssassinRushDef@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0045709B, 28 bytes, thiscall, `ret 4`
++// Identity: slot 0 of vtable 0x0123405C (RTTI .?AVCSpecialAbilitiesAssassinRushDef@@). Form of the landed 0x00456851.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CSPECIALABILITIESASSASSINRUSHDEF_DEF_OVERRIDES
++#include "stlport/fable_containers.h"
++#include "engine/CSpecialAbilitiesAssassinRushDef.h"
++#pragma optimize("s", on)   // size-optimised TU, as the landed row had it
++namespace {
++// Fidelity: scaffolding, not retail: makes VC7.1 emit this class's vftable and its scalar deleting destructor (the row's leaf). Never called.
++void EmitCSpecialAbilitiesAssassinRushDefDeletingDestructor(const CSpecialAbilitiesAssassinRushDef* p)
+ {
+-    (void)edx_dummy;
+-    CLBP_dtor(def);
+-    if (flags & 1) {
+-        operator delete(def);
+-    }
+-    return def;
+-}
+\ No newline at end of file
++    delete new CSpecialAbilitiesAssassinRushDef(*p);   // implicit copy constructor: the default constructor is a landed strong row
++}
++}
+diff --git a/rebuild/src/compiled/00/45/CSpecialAbilitiesElectrocutedEffectDef_CSpecialAbilitiesElectrocutedEffectDef_00457e90.cpp b/rebuild/src/compiled/00/45/CSpecialAbilitiesElectrocutedEffectDef_CSpecialAbilitiesElectrocutedEffectDef_00457e90.cpp
+index 4729635b26..5fff2e8f64 100644
+--- a/rebuild/src/compiled/00/45/CSpecialAbilitiesElectrocutedEffectDef_CSpecialAbilitiesElectrocutedEffectDef_00457e90.cpp
++++ b/rebuild/src/compiled/00/45/CSpecialAbilitiesElectrocutedEffectDef_CSpecialAbilitiesElectrocutedEffectDef_00457e90.cpp
+@@ -5,28 +5,20 @@
+ // Callees: CParentDefClassBase::CParentDefClassBase 0x00430370 (Ego_r.pdb / FableWin.pdb ??0CParentDefClassBase@@QAE@XZ), the shared
+ //   engine/CParentDefClassBase.h retail model.
+ // Layout: Ego_r.pdb CSpecialAbilitiesElectrocutedEffectDef members, at the retail offsets (the retail CParentDefClassBase is 0x39 bytes and STLport containers
+-//   are smaller than the Ego_r Dinkumware ones). No engine header models CSpecialAbilitiesElectrocutedEffectDef, so it is declared here.
++//   are smaller than the Ego_r Dinkumware ones). The class is engine/CSpecialAbilitiesElectrocutedEffectDef.h.
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CParentDefClassBase.h"
+-#include "stlport/fable_containers.h"
+-class CPersistContext;
+-
+-class CSpecialAbilitiesElectrocutedEffectDef : public CParentDefClassBase {
+-public:
+-    static CDefClassBase* FABLE_FASTCALL Alloc();
+-    CSpecialAbilitiesElectrocutedEffectDef();                                   // 0x00457E90
+-    virtual void Transfer(CPersistContext&);
+-    virtual void Copy(const CDefClassBase*);
+-    virtual unsigned long GetSizeofClass();
+-    float FadeInTimeSecs;
+-    float FadeOutTimeStartSecs;
+-    float FadeOutTimeSecs;
+-    std::vector<long> Color;
+-    std::vector<long> HighlightColor;
+-    float HighlightWidth;
+-    float HeightSmall;
+-    float HeightMedium;
+-};
++#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY   // the scaffold below copies the class; the vector copy constructors stay out of this object
++#include "engine/CSpecialAbilitiesElectrocutedEffectDef.h"
++#pragma optimize("s", on)
++namespace {
++// Fidelity: scaffolding, not retail: VC7.1 emits the implicit destructor and the deleting destructor here, compiled for size as their homes
++// 0x00457ED6 and 0x00457EBA. The constructor alone would emit both at speed. Never called.
++void EmitCSpecialAbilitiesElectrocutedEffectDefDeletingDestructor(const CSpecialAbilitiesElectrocutedEffectDef* p)
++{
++    delete new CSpecialAbilitiesElectrocutedEffectDef(*p);   // implicit copy constructor: the default constructor is a landed strong row
++}
++}
++#pragma optimize("", on)   // the constructor is speed code (16-byte aligned)
+ 
+ CSpecialAbilitiesElectrocutedEffectDef::CSpecialAbilitiesElectrocutedEffectDef()
+ {
+diff --git a/rebuild/src/compiled/00/45/CSpecialAbilitiesElectrocutedEffectDef_scalardeletingdestructor_00457eba.cpp b/rebuild/src/compiled/00/45/CSpecialAbilitiesElectrocutedEffectDef_scalardeletingdestructor_00457eba.cpp
+index 3cad071580..4f44255c1c 100644
+--- a/rebuild/src/compiled/00/45/CSpecialAbilitiesElectrocutedEffectDef_scalardeletingdestructor_00457eba.cpp
++++ b/rebuild/src/compiled/00/45/CSpecialAbilitiesElectrocutedEffectDef_scalardeletingdestructor_00457eba.cpp
+@@ -1,12 +1,15 @@
+-#pragma optimize("s",on)
+-class CSpecialAbilitiesElectrocutedEffectDef { public: void* vftable; };
+-extern "C" void __fastcall CSpecialAbilitiesElectrocutedEffectDef_dtor(CSpecialAbilitiesElectrocutedEffectDef* def);
+-
+-void* __fastcall CSpecialAbilitiesElectrocutedEffectDef_scalar_deleting_destructor(CSpecialAbilitiesElectrocutedEffectDef* def, int edx, unsigned int flags)
++// CSpecialAbilitiesElectrocutedEffectDef::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor: ~CSpecialAbilitiesElectrocutedEffectDef 0x00457ED6, then operator delete when bit 0 of the flags is set
++// Leaf: ??_GCSpecialAbilitiesElectrocutedEffectDef@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00457EBA, 28 bytes, thiscall, `ret 4`
++// Identity: slot 0 of vtable 0x01234744 (RTTI .?AVCSpecialAbilitiesElectrocutedEffectDef@@). Form of the landed 0x00456851.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY   // the scaffold below copies the class; the vector copy constructors stay out of this object
++#include "engine/CSpecialAbilitiesElectrocutedEffectDef.h"
++#pragma optimize("s", on)   // size-optimised TU, as the landed row had it
++namespace {
++// Fidelity: scaffolding, not retail: makes VC7.1 emit this class's vftable and its scalar deleting destructor (the row's leaf). Never called.
++void EmitCSpecialAbilitiesElectrocutedEffectDefDeletingDestructor(const CSpecialAbilitiesElectrocutedEffectDef* p)
+ {
+-    (void)edx;
+-    CSpecialAbilitiesElectrocutedEffectDef_dtor(def);
+-    if (flags & 1)
+-        operator delete(def);
+-    return def;
+-}
+\ No newline at end of file
++    delete new CSpecialAbilitiesElectrocutedEffectDef(*p);   // implicit copy constructor: the default constructor is a landed strong row
++}
++}
+diff --git a/rebuild/src/compiled/00/45/CSpecialAbilitiesEnflameDef_scalardeletingdestructor_0045773e.cpp b/rebuild/src/compiled/00/45/CSpecialAbilitiesEnflameDef_scalardeletingdestructor_0045773e.cpp
+index 3820c67890..b4957d54c2 100644
+--- a/rebuild/src/compiled/00/45/CSpecialAbilitiesEnflameDef_scalardeletingdestructor_0045773e.cpp
++++ b/rebuild/src/compiled/00/45/CSpecialAbilitiesEnflameDef_scalardeletingdestructor_0045773e.cpp
+@@ -1,14 +1,17 @@
+-#pragma optimize("s",on)
+-class CSpecialAbilitiesEnflameDef { public:
+-    void* vftable;
+-    void Dtor();
+-    void* scalar_deleting_destructor(unsigned int flags);
+-};
+-
+-void* CSpecialAbilitiesEnflameDef::scalar_deleting_destructor(unsigned int flags)
++// CSpecialAbilitiesEnflameDef::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor: ~CSpecialAbilitiesEnflameDef 0x0045775A, then operator delete when bit 0 of the flags is set
++// Leaf: ??_GCSpecialAbilitiesEnflameDef@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0045773E, 28 bytes, thiscall, `ret 4`
++// Identity: slot 0 of vtable 0x01234334 (RTTI .?AVCSpecialAbilitiesEnflameDef@@). Form of the landed 0x00456851.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CSPECIALABILITIESENFLAMEDEF_TRANSFER
++#define FABLE_RETAIL_CSPECIALABILITIESENFLAMEDEF_COPY_DECLS
++#define FABLE_RETAIL_CSPECIALABILITIESENFLAMEDEF_DEF_OVERRIDES
++#include "engine/CSpecialAbilitiesEnflameDef.h"
++#pragma optimize("s", on)   // size-optimised TU, as the landed row had it
++namespace {
++// Fidelity: scaffolding, not retail: makes VC7.1 emit this class's vftable and its scalar deleting destructor (the row's leaf). Never called.
++void EmitCSpecialAbilitiesEnflameDefDeletingDestructor(const CSpecialAbilitiesEnflameDef* p)
+ {
+-    this->Dtor();
+-    if (flags & 1)
+-        operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++    delete new CSpecialAbilitiesEnflameDef(*p);   // implicit copy constructor: the default constructor is a landed strong row
++}
++}
+diff --git a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_0045110c.cpp b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_0045110c.cpp
+index f6e905d2d1..41ca4f0b9b 100644
+--- a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_0045110c.cpp
++++ b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_0045110c.cpp
+@@ -1,30 +1,14 @@
+-#pragma optimize("gs",on)
+-// Leaf: OnKill
+-struct Node {
+-    Node* self0;
+-    unsigned f4;
+-    Node* f8;
+-    Node* fc;
+-};
++// std::_Rb_tree<EOpinionReactionType, pair<EOpinionReactionType const, bool>, _Select1st<..>, less<EOpinionReactionType>, allocator<..> >::clear()
++// Leaf: ?clear@?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0045110C, 41 bytes, thiscall; size TU; callee _M_erase 0x004507FB of the same tree (landed under that name)
++// Identity: the landed callers 0x0045DD2C (_Rb_tree::operator=) and 0x0045DF5E (GFSerialiseMapBinaryIn<bool, EOpinionReactionType>) bind this
++//   address under exactly this name; the third caller is ~_Rb_tree 0x00451981 (COpinionSourceDef::ReactionFlag, map<EOpinionReactionType, bool>
++//   in Ego_r.pdb). Was the stand-in CTCCarryable_OnKill.
++// Model: the text of the landed 0x004511F3 (the same member of map<EOpinion, float>) with the other key and value type.
++#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
++#include "stlport/fable_map.h"
++#define FABLE_RETAIL_OPINION_FILTER_PASS27   // enum EOpinionReactionType
++#include "engine/EOpinionReactionType.h"
+ 
+-class CTCCarryable { public:
+-    Node* node;
+-    unsigned f4;
+-};
+-
+-extern void __stdcall ReleaseThing(unsigned arg);
+-
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->f4 != 0) {
+-        Node* n = self->node;
+-        ReleaseThing(n->f4);
+-        Node* p = self->node;
+-        p->f8 = p;
+-        Node* q = self->node;
+-        q->f4 = 0;
+-        Node* r = self->node;
+-        r->fc = r;
+-        self->f4 = 0;
+-    }
+-}
+\ No newline at end of file
++#pragma optimize("s", on)
++template void std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType const, bool>, std::_Select1st<std::pair<EOpinionReactionType const, bool> >, std::less<EOpinionReactionType>, std::allocator<std::pair<EOpinionReactionType const, bool> > >::clear();
+diff --git a/rebuild/src/compiled/00/45/CTCInventoryItem_OnDie_0045460a.cpp b/rebuild/src/compiled/00/45/CTCInventoryItem_OnDie_0045460a.cpp
+index 8e76a66e9e..39648d5f9a 100644
+--- a/rebuild/src/compiled/00/45/CTCInventoryItem_OnDie_0045460a.cpp
++++ b/rebuild/src/compiled/00/45/CTCInventoryItem_OnDie_0045460a.cpp
+@@ -1,23 +1,15 @@
++// CDegradableDef::~CDegradableDef() -- the compiler-generated destructor: Degradations (+0x30) is freed, the vftable store is the inline ~CDefPointeeBase of the base, then the base destructor
++// Leaf: ??1CDegradableDef@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0045460A, thiscall; size-optimised def TU
++// Identity: its only caller is the scalar deleting destructor 0x004545EE, slot 0 of vtable 0x01232D1C (RTTI .?AVCDegradableDef@@); Ego_r.pdb and FableWin.pdb
++//   both hold ??1CDegradableDef@@UAE@XZ, flagged compiler-generated. Retail stores no vftable of the class.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CDegradableDef.h"
+ #pragma optimize("s",on)
+-// Leaf: OnDie
+-class CResource {
+-public:
+-    virtual ~CResource();   // 0x009FC550
+-};
+-class CTCInventoryItem { public:
+-    unsigned char _pad_0x0[0x10];
+-    void* PInventory;
+-    unsigned char _pad_0x14[0xc];
+-    char DefaultItem;
+-    unsigned char _pad_0x21[0xf];
+-    void* ptr30;
+-};
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-extern const void* const CTCInventoryItem_vftable;
+-void __fastcall CTCInventoryItem_OnDie(CTCInventoryItem* self)
++// (the pragma follows the includes: the header inline copies this TU emits keep the default optimisation)
++
++// Emission harness (not a retail function): a qualified call makes VC7.1 emit the implicit destructor's COMDAT.
++void DestroyCDegradableDef(CDegradableDef* def)
+ {
+-    if (self->ptr30)
+-        free(self->ptr30);
+-    *(const void**)self = &CTCInventoryItem_vftable;
+-    ((CResource*)(self))->CResource::~CResource();
+-}
+\ No newline at end of file
++    def->CDegradableDef::~CDegradableDef();
++}
+diff --git a/rebuild/src/compiled/00/45/CTCInventoryItem_OnDie_0045704a.cpp b/rebuild/src/compiled/00/45/CTCInventoryItem_OnDie_0045704a.cpp
+index d4a5c3d6c7..bf5ef4bb91 100644
+--- a/rebuild/src/compiled/00/45/CTCInventoryItem_OnDie_0045704a.cpp
++++ b/rebuild/src/compiled/00/45/CTCInventoryItem_OnDie_0045704a.cpp
+@@ -1,31 +1,19 @@
+-#pragma optimize("s",on)
+-// Leaf: OnDie
+-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+-//   operator= 0x00431ED0).
++// COpinionSourceDef::~COpinionSourceDef() -- the compiler-generated destructor: OpinionProduced (+0x6C) is freed, then the map destructors 0x00451981 (+0x50) and 0x00451A44 (+0x3C), then the base destructor
++// Leaf: ??1COpinionSourceDef@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0045704A, thiscall; size-optimised def TU
++// Identity: its only caller is the scalar deleting destructor 0x0045702E, slot 0 of vtable 0x01233FF4 (RTTI .?AVCOpinionSourceDef@@); Ego_r.pdb and FableWin.pdb
++//   both hold ??1COpinionSourceDef@@UAE@XZ, flagged compiler-generated. Retail stores no vftable of the class.
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CParentDefClassBase.h"
+-struct SubA { char x; };
+-struct SubB { char x; };
+-#pragma pack(1)
+-class CTCInventoryItem { public:
+-    unsigned char _pad_0x0[0x3c];
+-    SubB sub3c;             // +0x3c
+-    unsigned char _pad_0x3d[0x13];
+-    SubA sub50;             // +0x50
+-    unsigned char _pad_0x51[0x1b];
+-    void* ptr6c;            // +0x6c
+-};
+-#pragma pack()
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-extern void __fastcall SubA_dtor(SubA* self);
+-extern void __fastcall SubB_dtor(SubB* self);
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_OPINION_REACTION_MASK_PASS29   // enum EOpinionReactionType
++#include "engine/COpinionSourceDef.h"
++#pragma optimize("s",on)
++// (the pragma follows the includes: the header inline copies this TU emits keep the default optimisation)
+ 
+-void __fastcall CTCInventoryItem_OnDie(CTCInventoryItem* self)
++// Emission harness (not a retail function): a qualified call makes VC7.1 emit the implicit destructor's COMDAT.
++void DestroyCOpinionSourceDef(COpinionSourceDef* def)
+ {
+-    if (self->ptr6c)
+-        free(self->ptr6c);
+-    SubA_dtor(&self->sub50);
+-    SubB_dtor(&self->sub3c);
+-    ((CParentDefClassBase*)(self))->CParentDefClassBase::~CParentDefClassBase();
+-}
+\ No newline at end of file
++    def->COpinionSourceDef::~COpinionSourceDef();
++}
+diff --git a/rebuild/src/compiled/00/45/CTCInventoryItem_OnDie_004570b7.cpp b/rebuild/src/compiled/00/45/CTCInventoryItem_OnDie_004570b7.cpp
+index d0dd745e6e..fc97c457be 100644
+--- a/rebuild/src/compiled/00/45/CTCInventoryItem_OnDie_004570b7.cpp
++++ b/rebuild/src/compiled/00/45/CTCInventoryItem_OnDie_004570b7.cpp
+@@ -1,24 +1,17 @@
+-#pragma optimize("s",on)
+-// Leaf: OnDie
+-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+-//   operator= 0x00431ED0).
++// CSpecialAbilitiesAssassinRushDef::~CSpecialAbilitiesAssassinRushDef() -- the compiler-generated destructor: DashDistance (+0x80) is freed, then the base destructor
++// Leaf: ??1CSpecialAbilitiesAssassinRushDef@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004570B7, thiscall; size-optimised def TU
++// Identity: its only caller is the scalar deleting destructor 0x0045709B, slot 0 of vtable 0x0123405C (RTTI .?AVCSpecialAbilitiesAssassinRushDef@@); Ego_r.pdb and FableWin.pdb
++//   both hold ??1CSpecialAbilitiesAssassinRushDef@@UAE@XZ, flagged compiler-generated. Retail stores no vftable of the class.
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CParentDefClassBase.h"
+-class CTCInventoryItem { public:
+-    unsigned char _pad_0x0[0x10];
+-    void* PInventory;
+-    unsigned char _pad_0x14[0xc];
+-    char DefaultItem;
+-    unsigned char _pad_0x21[0x5f];
+-    void* ptr80; // +0x80
+-};
+-
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
++#define FABLE_RETAIL_CSPECIALABILITIESASSASSINRUSHDEF_DEF_OVERRIDES
++#include "stlport/fable_containers.h"
++#include "engine/CSpecialAbilitiesAssassinRushDef.h"
++#pragma optimize("s",on)
++// (the pragma follows the includes: the header inline copies this TU emits keep the default optimisation)
+ 
+-void __fastcall CTCInventoryItem_OnDie(CTCInventoryItem* self)
++// Emission harness (not a retail function): a qualified call makes VC7.1 emit the implicit destructor's COMDAT.
++void DestroyCSpecialAbilitiesAssassinRushDef(CSpecialAbilitiesAssassinRushDef* def)
+ {
+-    if (self->ptr80)
+-        free(self->ptr80);
+-    ((CParentDefClassBase*)(self))->CParentDefClassBase::~CParentDefClassBase();
+-}
+\ No newline at end of file
++    def->CSpecialAbilitiesAssassinRushDef::~CSpecialAbilitiesAssassinRushDef();
++}
+diff --git a/rebuild/src/compiled/00/45/CTCInventoryItem_OnDie_0045775a.cpp b/rebuild/src/compiled/00/45/CTCInventoryItem_OnDie_0045775a.cpp
+index 9f08d9b245..8bb2f06f60 100644
+--- a/rebuild/src/compiled/00/45/CTCInventoryItem_OnDie_0045775a.cpp
++++ b/rebuild/src/compiled/00/45/CTCInventoryItem_OnDie_0045775a.cpp
+@@ -1,22 +1,18 @@
+-#pragma optimize("s",on)
+-// Leaf: OnDie
+-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+-//   operator= 0x00431ED0).
++// CSpecialAbilitiesEnflameDef::~CSpecialAbilitiesEnflameDef() -- the compiler-generated destructor: RadiusOfEffect (+0x98) is freed, then the base destructor
++// Leaf: ??1CSpecialAbilitiesEnflameDef@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0045775A, thiscall; size-optimised def TU
++// Identity: its only caller is the scalar deleting destructor 0x0045773E, slot 0 of vtable 0x01234334 (RTTI .?AVCSpecialAbilitiesEnflameDef@@); Ego_r.pdb and FableWin.pdb
++//   both hold ??1CSpecialAbilitiesEnflameDef@@UAE@XZ, flagged compiler-generated. Retail stores no vftable of the class.
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CParentDefClassBase.h"
+-class CTCInventoryItem { public:
+-    void* vptr;
+-    unsigned char _pad4[0x94];
+-    void* ptr98; // +0x98
+-};
+-
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
++#define FABLE_RETAIL_CSPECIALABILITIESENFLAMEDEF_TRANSFER
++#define FABLE_RETAIL_CSPECIALABILITIESENFLAMEDEF_COPY_DECLS
++#define FABLE_RETAIL_CSPECIALABILITIESENFLAMEDEF_DEF_OVERRIDES
++#include "engine/CSpecialAbilitiesEnflameDef.h"
++#pragma optimize("s",on)
++// (the pragma follows the includes: the header inline copies this TU emits keep the default optimisation)
+ 
+-void __fastcall CTCInventoryItem_OnDie(CTCInventoryItem* self)
++// Emission harness (not a retail function): a qualified call makes VC7.1 emit the implicit destructor's COMDAT.
++void DestroyCSpecialAbilitiesEnflameDef(CSpecialAbilitiesEnflameDef* def)
+ {
+-    void* p = self->ptr98;
+-    if (p != 0)
+-        free(p);
+-    ((CParentDefClassBase*)(self))->CParentDefClassBase::~CParentDefClassBase();
+-}
+\ No newline at end of file
++    def->CSpecialAbilitiesEnflameDef::~CSpecialAbilitiesEnflameDef();
++}
+diff --git a/rebuild/src/compiled/00/45/CTCInventoryItem_OnDie_0045a133.cpp b/rebuild/src/compiled/00/45/CTCInventoryItem_OnDie_0045a133.cpp
+index 69bd6d41e4..87066834c1 100644
+--- a/rebuild/src/compiled/00/45/CTCInventoryItem_OnDie_0045a133.cpp
++++ b/rebuild/src/compiled/00/45/CTCInventoryItem_OnDie_0045a133.cpp
+@@ -1,34 +1,17 @@
+-#pragma optimize("s",on)
+-// Leaf: OnDie
+-// Byte-exact reconstruction of CTCInventoryItem::OnDie @ 0x0045a133
+-
+-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+-//   operator= 0x00431ED0).
++// NUISystem::CUILocaleGraphicsDef::~CUILocaleGraphicsDef() -- the compiler-generated destructor: HelpScreenGraphics (+0x48) is freed, then the map destructor 0x0045180F (+0x3C), then the base destructor
++// Leaf: ??1CUILocaleGraphicsDef@NUISystem@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0045A133, thiscall; size-optimised def TU
++// Identity: its only caller is the scalar deleting destructor 0x0045A117, slot 0 of vtable 0x01235344 (RTTI .?AVCUILocaleGraphicsDef@NUISystem@@); Ego_r.pdb and FableWin.pdb
++//   both hold ??1CUILocaleGraphicsDef@NUISystem@@UAE@XZ, flagged compiler-generated. Retail stores no vftable of the class.
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CParentDefClassBase.h"
+-struct Sub3c;
+-struct Owner48;
+-
+-// callee at 0xbfea14: cdecl, takes a pointer, cleaned by caller (pop ecx)
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-// member call on subobject at +0x3c (0x45180f), __fastcall -> __fastcall
+-extern void __fastcall Sub3c_Notify(Sub3c* self);
+-
+-class CTCInventoryItem { public:
+-    char pad[0x3c];
+-    Sub3c* sub3c_marker; // subobject region begins at +0x3c
+-};
+-
+-// base OnDie tail-called at 0x430300
++#define FABLE_RETAIL_CUILOCALEGRAPHICSDEF_IMPLICIT_DTOR
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#include "engine/NUISystem_CUILocaleGraphicsDef.h"
++#pragma optimize("s",on)
++// (the pragma follows the includes: the header inline copies this TU emits keep the default optimisation)
+ 
+-void __fastcall CTCInventoryItem_OnDie(CTCInventoryItem* self)
++// Emission harness (not a retail function): a qualified call makes VC7.1 emit the implicit destructor's COMDAT.
++void DestroyCUILocaleGraphicsDef(NUISystem::CUILocaleGraphicsDef* def)
+ {
+-    Owner48* p = *(Owner48**)((char*)self + 0x48);
+-    if (p) {
+-        free(p);
+-    }
+-    Sub3c_Notify((Sub3c*)((char*)self + 0x3c));
+-    ((CParentDefClassBase*)(self))->CParentDefClassBase::~CParentDefClassBase();
+-}
+\ No newline at end of file
++    def->NUISystem::CUILocaleGraphicsDef::~CUILocaleGraphicsDef();
++}
+diff --git a/rebuild/src/compiled/00/45/NUISystemCUILocaleGraphicsDef_GetSizeofClass_0045a113.cpp b/rebuild/src/compiled/00/45/NUISystemCUILocaleGraphicsDef_GetSizeofClass_0045a113.cpp
+index 44c5e05ad2..42326fb6ae 100644
+--- a/rebuild/src/compiled/00/45/NUISystemCUILocaleGraphicsDef_GetSizeofClass_0045a113.cpp
++++ b/rebuild/src/compiled/00/45/NUISystemCUILocaleGraphicsDef_GetSizeofClass_0045a113.cpp
+@@ -1,4 +1,11 @@
+-#pragma optimize("s",on)
+-// Constant-return member: returns 88. __fastcall this=ecx.
+-struct CUILocaleGraphicsDef { int GetSizeofClass(); };
+-int CUILocaleGraphicsDef::GetSizeofClass() { return 88; }
+\ No newline at end of file
++// NUISystem::CUILocaleGraphicsDef::GetSizeofClass() -- returns sizeof(CUILocaleGraphicsDef), 0x58
++// Leaf: ?GetSizeofClass@CUILocaleGraphicsDef@NUISystem@@UAEKXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0045A113, 4 bytes, thiscall
++// Identity: slot 20 of vtable 0x01235344 (RTTI .?AVCUILocaleGraphicsDef@NUISystem@@); Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/NUISystem_CUILocaleGraphicsDef.h"
++#pragma optimize("s", on)
++unsigned long NUISystem::CUILocaleGraphicsDef::GetSizeofClass()
++{
++    return sizeof(CUILocaleGraphicsDef);
++}
+diff --git a/rebuild/src/compiled/00/45/NUISystemCUILocaleGraphicsDef_scalardeletingdestructor_0045a117.cpp b/rebuild/src/compiled/00/45/NUISystemCUILocaleGraphicsDef_scalardeletingdestructor_0045a117.cpp
+index 66fa6393e1..4d72679bcc 100644
+--- a/rebuild/src/compiled/00/45/NUISystemCUILocaleGraphicsDef_scalardeletingdestructor_0045a117.cpp
++++ b/rebuild/src/compiled/00/45/NUISystemCUILocaleGraphicsDef_scalardeletingdestructor_0045a117.cpp
+@@ -1,9 +1,18 @@
+-#pragma optimize("s", on)
+-extern void __fastcall CUILocaleGraphicsDef_Destruct(void* def);
+-void* __fastcall CUILocaleGraphicsDef_ScalarDeletingDestructor(void* def, int, unsigned int flags)
++// NUISystem::CUILocaleGraphicsDef::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor: ~CUILocaleGraphicsDef 0x0045A133, then operator delete when bit 0 of the flags is set
++// Leaf: ??_GCUILocaleGraphicsDef@NUISystem@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0045A117, 28 bytes, thiscall, `ret 4`
++// Identity: slot 0 of vtable 0x01235344 (RTTI .?AVCUILocaleGraphicsDef@NUISystem@@). Form of the landed 0x00456851.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CUILOCALEGRAPHICSDEF_IMPLICIT_DTOR
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_STLP_MAP_COPY_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY   // the scaffold below copies the class; the vector copy constructors stay out of this object
++#include "engine/NUISystem_CUILocaleGraphicsDef.h"
++#pragma optimize("s", on)   // size-optimised TU, as the landed row had it
++namespace {
++// Fidelity: scaffolding, not retail: makes VC7.1 emit this class's vftable and its scalar deleting destructor (the row's leaf). Never called.
++void EmitCUILocaleGraphicsDefDeletingDestructor(const NUISystem::CUILocaleGraphicsDef* p)
+ {
+-    CUILocaleGraphicsDef_Destruct(def);
+-    if (flags & 1)
+-        operator delete(def);
+-    return def;
+-}
+\ No newline at end of file
++    delete new NUISystem::CUILocaleGraphicsDef(*p);   // implicit copy constructor: the default constructor is a landed strong row
++}
++}
+diff --git a/rebuild/src/compiled/00/45/global_OnDie_0045855a.cpp b/rebuild/src/compiled/00/45/global_OnDie_0045855a.cpp
+index 2a1c957c2a..bf1f257111 100644
+--- a/rebuild/src/compiled/00/45/global_OnDie_0045855a.cpp
++++ b/rebuild/src/compiled/00/45/global_OnDie_0045855a.cpp
+@@ -1,34 +1,21 @@
+-#pragma optimize("s",on)
+-// Leaf: OnDie
+-#include "rebuild_abi.h"
+-
+-// CTCInventoryItem::OnDie @ 0x0045855a
+-// push esi; mov esi,ecx; mov eax,[esi+0x3c]; test eax,eax; je skip;
+-//   push eax; call <free>; pop ecx; skip: mov ecx,esi; pop esi; jmp <base::OnDie>
+-
+-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+-//   operator= 0x00431ED0).
++// CObjectFamilyDef::~CObjectFamilyDef() -- the compiler-generated destructor: Objects (+0x3C) is freed, then the base destructor
++// Leaf: ??1CObjectFamilyDef@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0045855A, thiscall; size-optimised def TU
++// Identity: its only caller is the scalar deleting destructor 0x0045853E, slot 0 of vtable 0x01234A84 (RTTI .?AVCObjectFamilyDef@@); Ego_r.pdb and FableWin.pdb
++//   both hold ??1CObjectFamilyDef@@UAE@XZ, flagged compiler-generated. Retail stores no vftable of the class.
+ #define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_REWARD_PICKUP_PASS27
++#define FABLE_RETAIL_COBJECTFAMILYDEF_HP28_DECLS
++#define FABLE_RETAIL_COBJECTFAMILYDEF_HP29_DECLS
++#define FABLE_RETAIL_COBJECTFAMILYDEF_DEF_OVERRIDES
+ #include "engine/CParentDefClassBase.h"
+-class CTCInventoryItem
+-{ public:
+-    char pad[0x3c];
+-    void* m_ptr;   // +0x3c
+-};
+-
+-// cdecl free-style callee (relocation-masked target)
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+-
+-// base-class OnDie tail-called with __fastcall (this in ecx) -> model as __fastcall(this)
++#include "stlport/fable_containers.h"
++#include "engine/CObjectFamilyDef.h"
++#pragma optimize("s",on)
++// (the pragma follows the includes: the header inline copies this TU emits keep the default optimisation)
+ 
+-void __fastcall CTCInventoryItem_OnDie(CTCInventoryItem* thisptr)
++// Emission harness (not a retail function): a qualified call makes VC7.1 emit the implicit destructor's COMDAT.
++void DestroyCObjectFamilyDef(CObjectFamilyDef* def)
+ {
+-    void* p = thisptr->m_ptr;
+-    if (p != 0)
+-    {
+-        free(p);
+-    }
+-    // tail call to base class OnDie with same this
+-    ((CParentDefClassBase*)(thisptr))->CParentDefClassBase::~CParentDefClassBase();
+-}
+\ No newline at end of file
++    def->CObjectFamilyDef::~CObjectFamilyDef();
++}
+diff --git a/rebuild/src/compiled/00/45/global_OnDie_004588e2.cpp b/rebuild/src/compiled/00/45/global_OnDie_004588e2.cpp
+index 3724ed2ffa..ca75ab8d9f 100644
+--- a/rebuild/src/compiled/00/45/global_OnDie_004588e2.cpp
++++ b/rebuild/src/compiled/00/45/global_OnDie_004588e2.cpp
+@@ -1,30 +1,16 @@
+-#pragma optimize("s",on)
+-// Leaf: OnDie
+-#include "rebuild_abi.h"
+-
+-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+-//   operator= 0x00431ED0).
++// CCombatSequenceDef::~CCombatSequenceDef() -- the compiler-generated destructor: ActionList (+0x54) is freed, then the base destructor
++// Leaf: ??1CCombatSequenceDef@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004588E2, thiscall; size-optimised def TU
++// Identity: its only caller is the scalar deleting destructor 0x004588C6, slot 0 of vtable 0x01234BBC (RTTI .?AVCCombatSequenceDef@@); Ego_r.pdb and FableWin.pdb
++//   both hold ??1CCombatSequenceDef@@UAE@XZ, flagged compiler-generated. Retail stores no vftable of the class.
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CParentDefClassBase.h"
+-class CTCInventoryItem
+-{ public:
+-    char pad0[0x54];
+-    void* field_54; // +0x54
+-};
+-
+-// __cdecl free-style cleanup on the +0x54 pointer (one stack arg, caller-cleaned via pop ecx)
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+-
+-// base-class OnDie, tail-called with this in ecx (__fastcall modeled as __fastcall)
++#define FABLE_RETAIL_CCOMBATSEQUENCEDEF
++#include "engine/CCombatSequenceDef.h"
++#pragma optimize("s",on)
++// (the pragma follows the includes: the header inline copies this TU emits keep the default optimisation)
+ 
+-// CTCInventoryItem::OnDie  (retail 0x004588e2)
+-void __fastcall CTCInventoryItem_OnDie(CTCInventoryItem* thisptr)
++// Emission harness (not a retail function): a qualified call makes VC7.1 emit the implicit destructor's COMDAT.
++void DestroyCCombatSequenceDef(CCombatSequenceDef* def)
+ {
+-    void* p = thisptr->field_54;
+-    if (p != 0)
+-    {
+-        free(p);
+-    }
+-    ((CParentDefClassBase*)(thisptr))->CParentDefClassBase::~CParentDefClassBase();
+-}
+\ No newline at end of file
++    def->CCombatSequenceDef::~CCombatSequenceDef();
++}
+diff --git a/rebuild/src/compiled/00/45/std_list_T_0045180f_dtor_0045180f.cpp b/rebuild/src/compiled/00/45/std_list_T_0045180f_dtor_0045180f.cpp
+index 5d88a8c72f..9e91c9a22f 100644
+--- a/rebuild/src/compiled/00/45/std_list_T_0045180f_dtor_0045180f.cpp
++++ b/rebuild/src/compiled/00/45/std_list_T_0045180f_dtor_0045180f.cpp
+@@ -1,19 +1,12 @@
+-// std::list<T_0045180f>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x00450F50) then free the sentinel node
+-// Leaf: ??1list_T_0045180f@std@@
+-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/45/CActiveFile_OnReadFinished_0045180f.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x00450F50) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder (size-optimised TU: pop ecx)
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0045180F, 23 bytes.
++// std::_Rb_tree<EWorldMapNameGraphic, pair<EWorldMapNameGraphic const, unsigned long>, _Select1st<..>, less<EWorldMapNameGraphic>, allocator<..> >::~_Rb_tree() -- clear (out of line 0x00450F50), then free the header node
++// Leaf: ??1?$_Rb_tree@W4EWorldMapNameGraphic@@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@U?$_Select1st@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@U?$less@W4EWorldMapNameGraphic@@@3@V?$allocator@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0045180F, 23 bytes, thiscall; size TU
++// Identity: NUISystem::CUILocaleGraphicsDef::WorldMapRegionName (+0x3C, call 0x0045A147), map<EWorldMapNameGraphic, unsigned long> in Ego_r.pdb. The 5-byte jump to this address behind the map constructor is ~map (ruling RC1), so the body is ~_Rb_tree.
+ #pragma optimize("s", on)
+-extern "C" void __cdecl free(void*);
++#define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/NUISystem_CUILocaleGraphicsDef.h"   // EWorldMapNameGraphic
++#include "stlport/fable_map.h"
+ namespace std {
+-struct list_T_0045180f {
+-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x00450F50 (_List_base::clear, out of line)
+-    ~list_T_0045180f();
+-};
+-}
+-std::list_T_0045180f::~list_T_0045180f()
+-{
+-    clear();
+-    if (_M_node)
+-        free(_M_node);
+-}
++template _Rb_tree<EWorldMapNameGraphic, pair<EWorldMapNameGraphic const, unsigned long>, _Select1st<pair<EWorldMapNameGraphic const, unsigned long> >, less<EWorldMapNameGraphic>, allocator<pair<EWorldMapNameGraphic const, unsigned long> > >::~_Rb_tree();
++} // namespace std
+diff --git a/rebuild/tests/00/45/CCombatSequenceDef_scalardeletingdestructor_004588c6_test.cpp b/rebuild/tests/00/45/CCombatSequenceDef_scalardeletingdestructor_004588c6_test.cpp
+index 53a213b250..1cd60032fa 100644
+--- a/rebuild/tests/00/45/CCombatSequenceDef_scalardeletingdestructor_004588c6_test.cpp
++++ b/rebuild/tests/00/45/CCombatSequenceDef_scalardeletingdestructor_004588c6_test.cpp
+@@ -1,22 +1,86 @@
+-#include "rebuild_abi.h"
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCOMBATSEQUENCEDEF
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#include "engine/CDefString.h"
++#include "engine/CParentDefClassBase.h"
++#include "engine/CCombatSequenceDef.h"
+ #include <cstdio>
+ 
+-class CLandscapeBackgroundPatch { public: int dummy; };
++// The row's object defines EmitCCombatSequenceDefVftable: it copy-constructs an object, whose vftable is the one the row emits, and slot 0 of
++// that vftable is the function under test. This file constructs and destroys no CCombatSequenceDef itself, so it emits no copy of its own.
++CCombatSequenceDef* EmitCCombatSequenceDefVftable(void* place, const CCombatSequenceDef* p);
+ 
+-extern "C" void __fastcall CCombatSequenceDef_dtor(CLandscapeBackgroundPatch* thisptr){ (void)thisptr; }
+-extern "C" void __cdecl LBP_operator_delete(void* p){ (void)p; }
++static int g_based = 0;
++static int g_deleted = 0;
++static void* g_base_this = 0;
++static void* g_deleted_ptr = 0;
++void operator delete(void* p) { g_deleted++; g_deleted_ptr = p; }
+ 
+-void* __fastcall CCombatSequenceDef_vector_deleting_dtor(
+-    CLandscapeBackgroundPatch* thisptr, int, unsigned int flags);
++// The other functions the vftable names. None is called.
++void CCombatSequenceDef::Transfer(CPersistContext&) { }
++void CCombatSequenceDef::Copy(const CDefClassBase*) { }
++unsigned long CCombatSequenceDef::GetSizeofClass() { return 0; }
++CDefClassBase::CDefClassBase(const CDefClassBase& other) : CDefPointeeBase(other) { }
++CParentDefClassBase::CParentDefClassBase(const CParentDefClassBase& other) : CDefClassBase(other) { }
++CParentDefClassBase::~CParentDefClassBase() { g_based++; g_base_this = this; }
++// The rest of the def base classes that the two vftables name: stubs, none is called.
++static CDefString* g_no_string = 0;
++void CIVCountedPointeeBase::Delete() const { }
++CResource::~CResource() { }
++bool CResource::UnloadResource() { return false; }
++unsigned long CResource::GetUnloadableMemory() const { return 0; }
++bool CResource::IsResourceLoaded() const { return true; }
++void CResource::OnResourceLoaded() { }
++bool CResource::CanAbortResourceLoad(long) const { return false; }
++void CResource::OnResourceLoadAborted() { }
++unsigned long CResource::GetDebugMemoryInUse() const { return 0; }
++void CResource::ResetDebugMemoryInUse() { }
++bool CDefClassBase::UnloadResource() { return false; }
++void CDefClassBase::PostTransfer() { }
++void CDefClassBase::Validate(const CValidateDefinitionInitBase&, const CCharString&) const { }
++CDefString CDefClassBase::GetInstantiationName() const { return *g_no_string; }
++void CDefClassBase::SetInstantiationName(CDefString) { }
++void CDefClassBase::AddSubDef(const CCharString&, long, long) { }
++void CDefClassBase::RemoveSubDef(const CCharString&) { }
++CDefClassBase::CSubDefInfo* CDefClassBase::GetPSubDefInfo(const CCharString&) { return 0; }
++const CDefClassBase::CSubDefInfo* CDefClassBase::GetPSubDefInfo(const CCharString&) const { return 0; }
++bool CDefClassBase::IsParentDef() const { return false; }
++void CDefClassBase::InternalSaveBinary(CDataOutputStream&) { }
++void CDefClassBase::InternalLoadBinary(CDataInputStream&) { }
++CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> >* CDefClassBase::GetPSubDefInfoMap() { return 0; }
++CDefString CParentDefClassBase::GetInstantiationName() const { return *g_no_string; }
++void CParentDefClassBase::SetInstantiationName(CDefString) { }
++void CParentDefClassBase::AddSubDef(const CCharString&, long, long) { }
++void CParentDefClassBase::RemoveSubDef(const CCharString&) { }
++CDefClassBase::CSubDefInfo* CParentDefClassBase::GetPSubDefInfo(const CCharString&) { return 0; }
++const CDefClassBase::CSubDefInfo* CParentDefClassBase::GetPSubDefInfo(const CCharString&) const { return 0; }
++bool CParentDefClassBase::IsParentDef() const { return false; }
++void CParentDefClassBase::InternalSaveBinary(CDataOutputStream&) { }
++void CParentDefClassBase::InternalLoadBinary(CDataInputStream&) { }
++CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> >* CParentDefClassBase::GetPSubDefInfoMap() { return 0; }
+ 
+ int main()
+ {
+-    CLandscapeBackgroundPatch obj;
+-    obj.dummy = 42;
+-    void* r = CCombatSequenceDef_vector_deleting_dtor(&obj, 0, 0u);
+-    if (r == (void*)&obj)
++    static int src[0x40], buf[0x40];
++    CCombatSequenceDef* a = EmitCCombatSequenceDefVftable(buf, (CCombatSequenceDef*)src);
++    typedef void* (__fastcall *ScalarDeletingDestructor)(void* self, int edx, unsigned int flags);
++    ScalarDeletingDestructor f = (*(ScalarDeletingDestructor**)a)[0];
++
++    // flags bit 0 clear: destroyed, not deleted, returns this
++    g_based = 0; g_deleted = 0;
++    void* r = f(a, 0, 0u);
++    int c1 = (r == (void*)a && g_based == 1 && g_base_this == (void*)a && g_deleted == 0);
++
++    // flags bit 0 set: destroyed, then deleted
++    a = EmitCCombatSequenceDefVftable(buf, (CCombatSequenceDef*)src);
++    g_based = 0; g_deleted = 0;
++    r = f(a, 0, 1u);
++    int c2 = (r == (void*)a && g_based == 1 && g_deleted == 1 && g_deleted_ptr == (void*)a);
++
++    if (c1 && c2)
+         printf("OK_004588c6\n");
+     else
+-        printf("FAIL_004588c6\n");
++        printf("FAIL_004588c6 c1=%d c2=%d\n", c1, c2);
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/45/global_OnDie_0045855a_test.cpp b/rebuild/tests/00/45/global_OnDie_0045855a_test.cpp
+index c055b0697e..4968dfea82 100644
+--- a/rebuild/tests/00/45/global_OnDie_0045855a_test.cpp
++++ b/rebuild/tests/00/45/global_OnDie_0045855a_test.cpp
+@@ -1,38 +1,49 @@
+ #include "rebuild_abi.h"
+ #include <cstdio>
+ 
+-class CTCInventoryItem
+-{ public:
+-    char pad[0x3c];
+-    void* m_ptr;
+-};
+-
+-extern void __fastcall CTCInventoryItem_OnDie(CTCInventoryItem* thisptr);
++// The row's object defines DestroyCObjectFamilyDef, whose only content is a qualified call of the destructor under test. The class itself is only named
++// here, so no copy of the destructor comes from this file.
++class CObjectFamilyDef;
++void DestroyCObjectFamilyDef(CObjectFamilyDef* def);
+ 
+ static int g_freed = 0;
+ static int g_based = 0;
++static void* g_freed_ptr = 0;
++static void* g_base_this = 0;
+ 
+ static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
+ extern "C" void __cdecl free(void* p)
+ {
+-    if (!g_free_hook) return; (void)p; g_freed = 1; }
++    if (!g_free_hook) return; g_freed++; g_freed_ptr = p; }
+ class CParentDefClassBase {
+ public:
+     virtual ~CParentDefClassBase();
+ };
+ CParentDefClassBase::~CParentDefClassBase()
+ {
+-    CTCInventoryItem* t = (CTCInventoryItem*)this; (void)t; (void)t; g_based = 1;
++    g_based++; g_base_this = this;
+ }
+ 
+ int main()
+ {
+     g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
+-    CTCInventoryItem a;
+-    for (int i = 0; i < (int)sizeof(a); ++i) ((char*)&a)[i] = 0;
+-    a.m_ptr = (void*)0x1234;
+-    CTCInventoryItem_OnDie(&a);
+-    if (g_freed == 1 && g_based == 1)
++    static int buf[0x40];
++    CObjectFamilyDef* a = (CObjectFamilyDef*)buf;
++    void** storage = (void**)((char*)a + 0x3c);                          // start pointer of the member vector
++
++    // the member vector holds storage: it is freed, then the base destructor runs on the same object
++    *storage = (void*)0x1234;
++    DestroyCObjectFamilyDef(a);
++    int c1 = (g_freed == 1 && g_freed_ptr == (void*)0x1234 && g_based == 1 && g_base_this == (void*)a);
++
++    // no storage: no free, the base destructor still runs
++    *storage = 0; g_freed = 0; g_based = 0;
++    DestroyCObjectFamilyDef(a);
++    int c2 = (g_freed == 0 && g_based == 1);
++
++    if (c1 && c2)
+         printf("OK_0045855a_FREED_BASED\n");
++    else
++        printf("FAIL_0045855a c1=%d c2=%d\n", c1, c2);
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/45/global_OnDie_004588e2_test.cpp b/rebuild/tests/00/45/global_OnDie_004588e2_test.cpp
+index 32dcd9207e..98d2aa0f5e 100644
+--- a/rebuild/tests/00/45/global_OnDie_004588e2_test.cpp
++++ b/rebuild/tests/00/45/global_OnDie_004588e2_test.cpp
+@@ -1,47 +1,44 @@
+ #include "rebuild_abi.h"
+ #include <cstdio>
+ 
+-class CTCInventoryItem
+-{ public:
+-    char pad0[0x54];
+-    void* field_54;
+-};
+-
+-void __fastcall CTCInventoryItem_OnDie(CTCInventoryItem* thisptr);
++// The row's object defines DestroyCCombatSequenceDef, whose only content is a qualified call of the destructor under test. The class itself is only named
++// here, so no copy of the destructor comes from this file.
++class CCombatSequenceDef;
++void DestroyCCombatSequenceDef(CCombatSequenceDef* def);
+ 
+ static int g_freed = 0;
+ static int g_based = 0;
++static void* g_freed_ptr = 0;
++static void* g_base_this = 0;
+ 
+ static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
+ extern "C" void __cdecl free(void* p)
+ {
+-    if (!g_free_hook) return; if (p) g_freed = 1; }
++    if (!g_free_hook) return; g_freed++; g_freed_ptr = p; }
+ class CParentDefClassBase {
+ public:
+     virtual ~CParentDefClassBase();
+ };
+ CParentDefClassBase::~CParentDefClassBase()
+ {
+-    CTCInventoryItem* thisptr = (CTCInventoryItem*)this; (void)thisptr; if (thisptr) g_based = 1;
++    g_based++; g_base_this = this;
+ }
+ 
+ int main()
+ {
+     g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
+-    CTCInventoryItem a;
+-    for (int i = 0; i < (int)sizeof(a); ++i) ((char*)&a)[i] = 0;
+-
+-    // case 1: field_54 non-null -> free called + base called
+-    int dummy = 42;
+-    a.field_54 = &dummy;
+-    g_freed = 0; g_based = 0;
+-    CTCInventoryItem_OnDie(&a);
+-    int c1 = (g_freed == 1 && g_based == 1);
+-
+-    // case 2: field_54 null -> free NOT called, base still called
+-    a.field_54 = 0;
+-    g_freed = 0; g_based = 0;
+-    CTCInventoryItem_OnDie(&a);
++    static int buf[0x40];
++    CCombatSequenceDef* a = (CCombatSequenceDef*)buf;
++    void** storage = (void**)((char*)a + 0x54);                          // start pointer of the member vector
++
++    // the member vector holds storage: it is freed, then the base destructor runs on the same object
++    *storage = (void*)0x1234;
++    DestroyCCombatSequenceDef(a);
++    int c1 = (g_freed == 1 && g_freed_ptr == (void*)0x1234 && g_based == 1 && g_base_this == (void*)a);
++
++    // no storage: no free, the base destructor still runs
++    *storage = 0; g_freed = 0; g_based = 0;
++    DestroyCCombatSequenceDef(a);
+     int c2 = (g_freed == 0 && g_based == 1);
+ 
+     if (c1 && c2)
+@@ -49,4 +46,4 @@ int main()
+     else
+         printf("FAIL_004588e2 c1=%d c2=%d\n", c1, c2);
+     return 0;
+-}
+\ No newline at end of file
++}

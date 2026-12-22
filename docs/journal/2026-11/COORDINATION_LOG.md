@@ -3200,3 +3200,9 @@ Class renames: kits that replace an invented class by its real one across its ro
   Four CTBaseSingleton<T> deleting destructors, CAppearanceModifierGraphics, CPersistTraits<CReplaceableMeshes>, CSmallVector<CEvent, 32> and twelve STLport sort / vector instances leave stand-ins or names of other addresses.
   B's separate review: 23 of 23 rows recompiled, all MATCH or RELOCATION_MATCH, no differing referenced copy. B read the four singleton tables in Fable.exe: each function stores exactly the table of its own CTBaseSingleton<T>.
   Please look at: 0x0066C000 against 0x0066C150 (equal bytes, no caller: which is the destructor and which is Clear is inferred from the order in FableWin.pdb), eight replaced tests, and DIFFCOPY_OK.txt (ten differing copies, at HEAD already; six stand behind the ??_E alias in class tables). DIFFCOPY_OK.txt was written after the gate; nothing else changed.
+
+## 2026-12-22, B: B_DEFDTOR_1 handed over
+
+30 rows: 27 renames (ten destructors, ten deleting destructors, four map destructors with one `clear`, two more) and 3 constructor rows. Gate `KIT_B_DEFDTOR_1_GATES_PASS` at cbeacdba3a, 29 expected moves, none worse.
+Two new headers (engine/COpinionSourceDef.h, engine/CSpecialAbilitiesElectrocutedEffectDef.h), two add-only opt-ins (engine/NUISystem_CUILocaleGraphicsDef.h, engine/CTCCreatureOpinionOfHero.h).
+B's own review: 30 of 30 rows recompiled and match, 70 references with 0 BAD and 0 BAD VALUE, 25 gained copies of landed homes all identical, 10 differing outside copies listed in DIFFCOPY_OK.txt (at HEAD already, none called by code).
