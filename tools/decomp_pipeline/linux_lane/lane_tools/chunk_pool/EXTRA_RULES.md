@@ -1596,6 +1596,7 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
 - Steps 7d's data-addend (R-B2-1) and alignment (R1c) accepts need the row's step-4 grade to equal HEAD's.
 - HEAD's grade was read only from rebuild/oracles/reloc_audit.tsv, last regenerated 2026-12-09. A row landed since then has no line there, so the guard stopped with "HEAD none" (0x00C436C0, 0x00C43E20).
 - Fallback: the census cache entry for HEAD's exact source file, `cache/<addr>.<sha1 of HEAD's file>.tsv`, first-line grade.
+- Changed 2026-12-22: the order is reversed. The census entry of HEAD's exact source is read first, `reloc_audit.tsv` second (function `headgrade`, used by R-B2-1 and R1c). An old audit line had measured another function of the object (0x004E74F8).
 - If HEAD has no file at that path, or the census has not read that exact source, the guard still stops.
 - The guard is unchanged otherwise: no fresh compile, no table lookup.
 
@@ -1824,3 +1825,8 @@ Check before building: raw-scan the image for about 10 of the game rows in pool 
   - Retail's only references to the two factories (0x00EE80A0 at 0x00CD998B, 0x00EE9450 at 0x00CD9AE7) are inside RegisterScripts 0x00CD52D0. So the original source file itself takes both addresses in one function, and the helper stands in for it.
 - Scope: this function and its eight companions (as for the arena group of MC2_CF_1). The rule against helpers that take a different function's address stands for every other row; a new case goes to the owner with this same evidence
   (`link_first/coordinator/pdb_module.py <pdb> <symbol regex>` prints the object that contributed each symbol).
+
+## 2026-12-22 coordinator: every kit runs the new-self scan before it is handed over
+- Step 6b (`kit/strongdef_check.py`) stops a kit whose new self a landed unit already defines strongly, or as a different copy that is used. The pre-check does not test this, so builders run the scan for the kit's new selves before they report the kit ready, and give the result line.
+- A size-optimised unit emits a shorter copy of the same constructor (`or [eax],-1` for `mov [eax],-1`). Such a copy is compiler output, not a wrong model. It is booked as `pick-any debt (copy)` under the existing conditions: unreferenced, and the home links first. A referenced one is still fixed at once.
+- Tree-destructor pairs without a positive witness stay held (rule of LF15), also when class and type are proven. Order alone was measured: in the 31 landed pairs with constructors on both sides, `~_Rb_tree` is always the lower address. The other landed pairs were partly placed by order and are not evidence.

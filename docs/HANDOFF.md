@@ -184,7 +184,7 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
 - **R522-7 (2026-12-06):** a respell inside a row-local model changes name / access / qualifiers only; making a member of a pad-modelled
   or non-polymorphic local class `virtual` adds a vptr and is a port onto the shared header (`landing_beh10_rsA` ruling 0).
 - **Held:** u3 0x00848730 +
-  0x0073FCE0 (+ Alloc 0x00742710) under RN-W2B-1; 0x00740340 (+ Alloc 0x00742850) under T3 nf455 b2h; 0x009D8690 MicroThreadReturn.
+  (0x0073FCE0 landed with BEH64 on 2026-12-08 and is free); 0x00740340 (+ Alloc 0x00742850) under T3 nf455 b2h; 0x009D8690 MicroThreadReturn.
   Open follow-up: by FableWin's inline flag the 70 landed out-of-line level-script Alloc rows and the ~595 nested entity-script ones belong in the in-class form. Debt: the 0x0097DCB0 row-local CIntelligentPointer<const CThing> keeps a made-up v00 virtual until it is ported onto engine/CIntelligentPointer.h.
 - **Landing recipe:** new rows: check the repo headers are unchanged since the agent's worktree base, copy overlays, regrade includers
   (four splits), dry grade strict, object check (llvm-nm vs PDB name sets) + ctor spelling = target row's defined symbol, vland --land,
