@@ -1,0 +1,6 @@
+00df3550 ??_7?$CActiveEntityScript@VCQ_SummoningTheShipScript@NScript@@@@6B@ retail table 012de350 (stored by the row at +135)
+00df3550 ??_7?$CActiveEntityScript@VCQ_SummoningTheShipScript@NScript@@@@6B@ retail table 012de350 (stored by the row at +234)
+??_7?$CActiveEntityScript@VCQ_SummoningTheShipScript@NScript@@@@6B@ retail 012de350 slots 7 OK notes 0
+  0 OK 00df36b0 ??_E?$CActiveEntityScript@VCQ_SummoningTheShipScript@NScript@@@@UAEPAXI@Z ??_G bytes EQ (48)
+??_7?$CEntityScriptBinding@VCQ_SummoningTheShipScript@NScript@@@@6B@ retail 012de194 slots 2 OK notes 0
+GATE2 OK

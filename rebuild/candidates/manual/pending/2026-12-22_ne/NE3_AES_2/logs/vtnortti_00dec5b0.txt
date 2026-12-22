@@ -1,0 +1,6 @@
+00dec5b0 ??_7?$CActiveEntityScript@VCQ_RansomVictimChiefsHouseScript@NScript@@@@6B@ retail table 012ddc04 (stored by the row at +135)
+00dec5b0 ??_7?$CActiveEntityScript@VCQ_RansomVictimChiefsHouseScript@NScript@@@@6B@ retail table 012ddc04 (stored by the row at +234)
+??_7?$CActiveEntityScript@VCQ_RansomVictimChiefsHouseScript@NScript@@@@6B@ retail 012ddc04 slots 7 OK notes 0
+  0 OK 00dec730 ??_E?$CActiveEntityScript@VCQ_RansomVictimChiefsHouseScript@NScript@@@@UAEPAXI@Z ??_G bytes EQ (48)
+??_7?$CEntityScriptBinding@VCQ_RansomVictimChiefsHouseScript@NScript@@@@6B@ retail 012ddbd8 slots 2 OK notes 0
+GATE2 OK

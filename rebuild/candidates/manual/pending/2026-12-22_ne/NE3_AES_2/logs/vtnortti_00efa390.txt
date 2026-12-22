@@ -1,0 +1,6 @@
+00efa390 ??_7?$CActiveEntityScript@VCguy_scriptScript@NScript@@@@6B@ retail table 012f69cc (stored by the constructor row 00efa210 of this kit)
+??_7?$CActiveEntityScript@VCguy_scriptScript@NScript@@@@6B@ retail 012f69cc slots 7 BAD notes 0
+  0 OK 00efa390 ??_E?$CActiveEntityScript@VCguy_scriptScript@NScript@@@@UAEPAXI@Z ??_G bytes EQ (48)
+  RETAIL_LONGER next dword 00efaf70 is a manifest function start
+??_7?$CEntityScriptBinding@VCguy_scriptScript@NScript@@@@6B@ retail 012f699c slots 2 OK notes 0
+GATE2 BAD

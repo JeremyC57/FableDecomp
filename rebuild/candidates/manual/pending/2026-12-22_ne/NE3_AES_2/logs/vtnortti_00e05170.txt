@@ -1,0 +1,6 @@
+00e05170 ??_7?$CActiveEntityScript@VCQ_TraderEscortScript@NScript@@@@6B@ retail table 012df7d4 (stored by the row at +135)
+00e05170 ??_7?$CActiveEntityScript@VCQ_TraderEscortScript@NScript@@@@6B@ retail table 012df7d4 (stored by the row at +234)
+??_7?$CActiveEntityScript@VCQ_TraderEscortScript@NScript@@@@6B@ retail 012df7d4 slots 7 OK notes 0
+  0 OK 00e05300 ??_E?$CActiveEntityScript@VCQ_TraderEscortScript@NScript@@@@UAEPAXI@Z ??_G bytes EQ (48)
+??_7?$CEntityScriptBinding@VCQ_TraderEscortScript@NScript@@@@6B@ retail 012df40c slots 2 OK notes 0
+GATE2 OK

@@ -1,0 +1,5 @@
+00ddf060 ??_7?$CActiveEntityScript@VCQ_PrisonWardenGameScript@NScript@@@@6B@ retail table 012dcd2c (stored by the constructor row 00ddeee0 of this kit)
+??_7?$CActiveEntityScript@VCQ_PrisonWardenGameScript@NScript@@@@6B@ retail 012dcd2c slots 7 OK notes 0
+  0 OK 00ddf060 ??_E?$CActiveEntityScript@VCQ_PrisonWardenGameScript@NScript@@@@UAEPAXI@Z ??_G bytes EQ (48)
+??_7?$CEntityScriptBinding@VCQ_PrisonWardenGameScript@NScript@@@@6B@ retail 012dcbc4 slots 2 OK notes 0
+GATE2 OK
