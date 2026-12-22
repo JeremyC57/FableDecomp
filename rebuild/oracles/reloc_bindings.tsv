@@ -12990,7 +12990,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??_G?$pair@$$CB_KVCGroupMemberData@@@std@@QAEPAXI@Z	004dbe39	004dfb8f
 ?AutoTinyFinishRead_004dbe73@@YIXPAX0PAD@Z	004dbe73	007890c7
 ?Consume_004dbe8e@@YIXPAX0PAD@Z	004dbe8e	004e1bfb
-?Cleanup_004dd728@SubObject@@QAEXXZ	004dd728	004e35d4
 ??$__destroy_aux@PAVCFlash@NCreatureHitNotification@@@std@@YIXPAVCFlash@NCreatureHitNotification@@0ABU__false_type@0@@Z	004e366b	004e76fd
 ??_G?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@QAEPAXI@Z	004e41a1	004e7772
 ?Consume_0053cc6a@@YIXPAX0PAD@Z	0053cc6a	0053cda0
@@ -40808,9 +40807,7 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?BeginFlush@CBaseInputPin@@UAGJXZ	00ca8e10	00ca5030
 ?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AU?$CountedPointer@VCBankFileAsyncData@@@@KKJ@Z	009d6100	009c8340
 ?BossBlockingPrisonPassage@CQ_SecretPassageScript@NScript@@QAEXXZ	00df0200	00deff60
-?BuildTreeArray_0042fe07@T@@QAEXPAX@Z	0042fe07	00430046
 ?BuildTreeArray_0043020a@T@@QAEXPAX@Z	0043020a	0043027a
-?BuildTreeArray_004e35d4@T@@QAEXPAX@Z	004e35d4	004e4108
 ?C3DAnimationManager_dtor@@YIXPAVC3DAnimationManager@@@Z	00aa4170	00aa4150
 ?C3DMeshFileEngineMaterialChunk_dtor@@YIXPAVC3DMeshFileEngineMaterialChunk@@@Z	00a9d270	00ac6290
 ?C3DMeshFileXLoader_dtor@@YIXPAVC3DMeshFileXLoader@@@Z	00a9a900	00aa7440
@@ -41919,7 +41916,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?clear@?$vector@W4ECategory@@@@QAEXXZ	00618170	00619890
 ?clear@CGlobalList@@QAEXXZ	004855a3	0047d78b
 ?clear@CNodeList@@QAEXXZ	004855a3	0047e07f
-?clear@list_T_004301f3@std@@QAEXXZ	00430046	004301f3
 ?clear@list_T_004302cd@std@@QAEXXZ	0043027a	004302cd
 ?clear@list_T_00440650@std@@QAEXXZ	0043fe40	00440650
 ?clear@list_T_004406a0@std@@QAEXXZ	0043f230	004406a0
@@ -47594,3 +47590,11 @@ __ehhandler$?PostFinish@CSequenceTrack@@QAEXPAX@Z	01214463	00c363e0
 ??_7CRegionVisitor@@6B@	012b7d50	00c464f0
 ??_GCRegionCopier@@UAEPAXI@Z	00c46500	00c46500
 ??_GCRegionVisitor@@UAEPAXI@Z	00c46520	00c46520
+??1?$_Rb_tree@KU?$pair@$$CBKK@std@@U?$_Select1st@U?$pair@$$CBKK@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAE@XZ	004301f3	004301f3
+?GetSizeofClass@CUIMiscThingsDef@NUISystem@@UAEKXZ	004308f0	004308f0
+??1CUIMiscThingsDef@NUISystem@@UAE@XZ	004317d0	004317d0
+?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@Z	004e35d4	004e35d4
+??_GCMorphingSprite@NUISystem@@UAEPAXI@Z	00555140	00555140
+??0CUIDef@NUISystem@@QAE@ABV01@@Z	006303c0	006303c0
+?InitialiseBones@C3DMesh2@@AAE_NABVC3DMeshFileSubMeshChunk@@@Z	00a8b990	00a8b990
+?RemoveBones@COptimisedMesh@QuadricOptimiserInternals@@UAEXABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@@Z	00aca0c0	00aca0c0

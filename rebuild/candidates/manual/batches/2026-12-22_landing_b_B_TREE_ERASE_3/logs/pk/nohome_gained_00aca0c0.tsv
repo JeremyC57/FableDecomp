@@ -1,0 +1,9 @@
+??$_Destroy@U?$pair@$$CBKK@std@@@std@@YAXPAU?$pair@$$CBKK@0@@Z
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBKK@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKK@std@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKK@std@@@std@@@std@@QAE@XZ
+??1?$allocator@U?$pair@$$CBKK@std@@@std@@QAE@XZ
+?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKK@std@@@std@@@std@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBKK@std@@@2@IPBX@Z
+?begin@?$vector@V?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@V?$allocator@V?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@XZ
+?begin@?$vector@VCOptimisedBone@QuadricOptimiserInternals@@V?$allocator@VCOptimisedBone@QuadricOptimiserInternals@@@std@@@std@@QAEPAVCOptimisedBone@QuadricOptimiserInternals@@XZ
+?begin@?$vector@VCOptimisedSubMesh@QuadricOptimiserInternals@@V?$allocator@VCOptimisedSubMesh@QuadricOptimiserInternals@@@std@@@std@@QAEPAVCOptimisedSubMesh@QuadricOptimiserInternals@@XZ
+?empty@?$_Rb_tree@KU?$pair@$$CBKK@std@@U?$_Select1st@U?$pair@$$CBKK@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QBE_NXZ

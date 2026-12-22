@@ -1,0 +1,6 @@
+rc=145 LNK2005/LNK1169 lines=5
+004317d0.obj : error LNK2005: "public: static class CDefClassBase * __fastcall NUISystem::CUIMiscThingsDef::Alloc(void)" (?Alloc@CUIMiscThingsDef@NUISystem@@SIPAVCDefClassBase@@XZ) already defined in 004304e0.obj
+004e4108.obj : error LNK2005: "public: void __thiscall T::OnKill(void)" (?OnKill@T@@QAEXXZ) already defined in 00430046.obj
+00555130.obj : error LNK2005: "public: virtual __thiscall NUISystem::CMorphingSprite::~CMorphingSprite(void)" (??1CMorphingSprite@NUISystem@@UAE@XZ) already defined in 00555120.obj
+00555140.obj : error LNK2005: "public: virtual __thiscall NUISystem::CMorphingSprite::~CMorphingSprite(void)" (??1CMorphingSprite@NUISystem@@UAE@XZ) already defined in 00555120.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_b_B_TREE_ERASE_3\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

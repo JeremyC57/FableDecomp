@@ -1,0 +1,9 @@
+selection	2	2	same
+size	53	53	same
+value	0	0	same
+bytes	e7779d51f59a603f8464f187e10c6a26e34d9206	e7779d51f59a603f8464f187e10c6a26e34d9206	same
+relocs	3	3	same
+  reloc	+13	type 20	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@Z
+  reloc	+1e	type 20	??1?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@QAE@XZ
+  reloc	+24	type 20	_free
+IDENTICAL

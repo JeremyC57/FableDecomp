@@ -25,6 +25,8 @@
 #define FABLE_RETAIL_CDATAOUTPUTSTREAM
 #define FABLE_RETAIL_CDATAOUTPUTSTREAM_WRITESTRING
 #define FABLE_RETAIL_CMEMORYDATAOUTPUTSTREAM
+#define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_SIZE_OWNER_PASS26    // _M_erase and clear copies as 0x0042FE07 / 0x00430046
+#define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_DTOR_SIZE_OWNER    // ~_Rb_tree copy as 0x004301F3
 #include "stlport/fable_map.h"
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"

@@ -1411,6 +1411,11 @@ inline void CUIAliasTree::clear()
         _M_node_count = 0;
     }
 }
+#ifdef FABLE_RETAIL_STLP_TREE_ULONG_ULONG_DTOR_SIZE_OWNER
+// Nested opt-in (kit B_TREE_ERASE_3): ~_Rb_tree under the same size state, so that its copies are the 23 bytes of the owner 004301F3 (it calls clear).
+template<>
+inline CUIAliasTree::~_Rb_tree() { clear(); }
+#endif
 }
 #pragma optimize("", on)
 #endif // FABLE_RETAIL_STLP_TREE_ULONG_ULONG_SIZE_OWNER_PASS26

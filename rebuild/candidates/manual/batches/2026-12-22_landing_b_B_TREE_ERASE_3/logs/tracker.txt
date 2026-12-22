@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	00430046	split_unknown	->	agree_descriptive	1	?clear@?$_Rb_tree@KU?$pair@$$CBKK@std@@U?$_Select1st@U?$pair@$$CBKK@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAEXXZ
+MOVE	004301f3	standin	->	agree_descriptive	1	??1?$_Rb_tree@KU?$pair@$$CBKK@std@@U?$_Select1st@U?$pair@$$CBKK@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAE@XZ
+MOVE	004308f0	agree_unverified	->	agree_pdb	1	?GetSizeofClass@CUIMiscThingsDef@NUISystem@@UAEKXZ
+MOVE	004dd728	split_fixable	->	agree_pdb	1	??1?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@QAE@XZ
+MOVE	004e35d4	split_unknown	->	agree_descriptive	1	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -69719,7 +69719,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0042fe07'
-        Module = 'std::_Rb_tree'
+        Module = 'std::_Rb_tree<unsigned long, std::pair<unsigned long const, unsigned long>, std::_Select1st<std::pair<unsigned long const, unsigned long> >, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> > >'
         Source = '00/42/stdRbtree_Merase_0042fe07.cpp'
         TestSource = '00/42/stdRbtree_Merase_0042fe07_test.cpp'
         PassPattern = 'PASS_0042fe07'
@@ -69761,7 +69761,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00430046'
-        Module = 'CTCCarryable'
+        Module = 'std::_Rb_tree<unsigned long, std::pair<unsigned long const, unsigned long>, std::_Select1st<std::pair<unsigned long const, unsigned long> >, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> > >'
         Source = '00/43/CTCCarryable_OnKill_00430046.cpp'
         TestSource = '00/43/CTCCarryable_OnKill_00430046_test.cpp'
         PassPattern = 'PASS_00430046'
@@ -69901,7 +69901,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004301f3'
-        Module = 'std'
+        Module = 'std::_Rb_tree<unsigned long, std::pair<unsigned long const, unsigned long>, std::_Select1st<std::pair<unsigned long const, unsigned long> >, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> > >'
         Source = '00/43/std_list_T_004301f3_dtor_004301f3.cpp'
         TestSource = '00/43/std_list_T_004301f3_dtor_004301f3_test.cpp'
         PassPattern = '004301f3_TEST PASS'
@@ -84532,7 +84532,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e4108'
-        Module = 'CTCCarryable'
+        Module = 'std::_Rb_tree<long, std::pair<long const, CEnginePrimitiveHandle>, std::_Select1st<std::pair<long const, CEnginePrimitiveHandle> >, std::less<long>, std::allocator<std::pair<long const, CEnginePrimitiveHandle> > >'
         Source = '00/4e/CTCCarryable_OnKill_004e4108.cpp'
         TestSource = '00/4e/CTCCarryable_OnKill_004e4108_test.cpp'
         PassPattern = 'PASS_004e4108'
@@ -91485,7 +91485,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e35d4'
-        Module = 'LTextTreeWalkThrough'
+        Module = 'std::_Rb_tree<long, std::pair<long const, CEnginePrimitiveHandle>, std::_Select1st<std::pair<long const, CEnginePrimitiveHandle> >, std::less<long>, std::allocator<std::pair<long const, CEnginePrimitiveHandle> > >'
         Source = '00/4e/LTextTreeWalkThrough_BuildTreeArray_004e35d4.cpp'
         TestSource = '00/4e/LTextTreeWalkThrough_BuildTreeArray_004e35d4_test.cpp'
         PassPattern = 'PASS_004e35d4'

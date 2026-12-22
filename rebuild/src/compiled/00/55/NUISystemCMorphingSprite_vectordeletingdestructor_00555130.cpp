@@ -12,6 +12,8 @@
 // Header: engine/NUISystem_CMorphingSprite.h (new, chunk 752).
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_SIZE_OWNER_PASS26    // _M_erase and clear copies as 0x0042FE07 / 0x00430046
+#define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_DTOR_SIZE_OWNER    // ~_Rb_tree copy as 0x004301F3
 #include "engine/NUISystem_CMorphingSprite.h"
 namespace NUISystem {
 CMorphingSprite::~CMorphingSprite()

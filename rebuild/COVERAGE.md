@@ -1,6 +1,6 @@
 # Full-decompilation coverage dashboard
 
-Generated: `2026-12-22T19:34:13+00:00`
+Generated: `2026-12-22T19:50:56+00:00`
 
 ## Landed reconstruction (live)
 
@@ -13,9 +13,9 @@ From `rebuild/oracles/auto-re-candidates.tsv` and `rebuild/build_candidates.ps1`
 | Retail function bytes reproduced, genuine C++ | 10,229,692 | 10,229,692 | 100.000% | Landed row lengths over landed + unlanded (unlanded sized to the next function start, capped at 64 KB) |
 | Retail `.text` bytes reproduced, genuine C++ | 10,229,692 | 14,858,408 | 68.848% | Against the whole `.text` section (includes padding and inline data) |
 | Landed rows using retail inline asm (grade `retail_asm`) | 358 | 58,956 | — | Counted as genuine: the original used asm (docs/pipeline/ASM_RULES.md); retail itself ran the asm (owner rule 2026-10-24) |
-| Landed rows that are toolchain/vendor library bytes (grade `toolchain_library`) | 497 | 58,956 | — | Counted as genuine: the bytes are a VC7.1 library member's (msvcrt.lib CRT object or linker import thunk) and the build links that library (owner rule 2026-10-30; `docs/pipeline/LIBRARY_SIGNATURES.md`) |
+| Landed rows that are toolchain/vendor library bytes (grade `toolchain_library`) | 498 | 58,956 | — | Counted as genuine: the bytes are a VC7.1 library member's (msvcrt.lib CRT object or linker import thunk) and the build links that library (owner rule 2026-10-30; `docs/pipeline/LIBRARY_SIGNATURES.md`) |
 | Landed rows that are VC7.1 compiles of vendor CRT source (`// Library:` line) | 8 | 58,956 | — | Genuine compiles whose bytes equal the library object retail linked (crtexew, atonexit, initsect, fp8, ehvecdtr); vendor code, not Fable logic |
-| — of which third-party vendor code compiled from unmodified source (`// Vendor-library:` stub) | 54 | 497 | — | zlib 1.2.1 / LZO 1.08 / libogg 1.1.1 / libvorbis 1.0.1 TUs rebuilt from the fetched vendor tree with the recorded flags (`tools/decomp_pipeline/libsig/vendor_libs.tsv`; owner direction 2026-11-08) |
+| — of which third-party vendor code compiled from unmodified source (`// Vendor-library:` stub) | 55 | 498 | — | zlib 1.2.1 / LZO 1.08 / libogg 1.1.1 / libvorbis 1.0.1 TUs rebuilt from the fetched vendor tree with the recorded flags (`tools/decomp_pipeline/libsig/vendor_libs.tsv`; owner direction 2026-11-08) |
 | Landed hand-written rows the vendor build also proves (`// Vendor-proof:` line) | 604 | 58,956 | — | Genuine C++ kept as written and labelled as library: the unmodified vendor TU compiles to the same bytes (owner 2026-11-08: keep, label as library) |
 | Landed rows that bake a retail string address (grade `baked_string`) | 0 | 58,956 | — | Byte-matching C++ that casts a retail address to a string pointer instead of spelling the literal (no relocation, text not reconstructed); excluded from the genuine figures above until the literal is spelled (owner 2026-11-25; `rebuild/candidates/manual/audits/2026-11-25_baked_string_addresses/`) |
 | Landed rows that bake a retail vftable / data address (grade `baked_address`) | 14 | 58,956 | — | Byte-matching C++ that types in a retail vftable, global or IAT address instead of the class / symbol (no relocation); excluded from the genuine figures above until ported (advisor decision, owner delegated, 2026-11-25; `rebuild/candidates/manual/audits/2026-11-25_baked_address/`) |

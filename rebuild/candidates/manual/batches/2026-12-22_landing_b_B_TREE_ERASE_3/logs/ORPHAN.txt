@@ -1,0 +1,13 @@
+orphan check: 8 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14403 live self addresses added)
+orphan check: 8 symbols lose their last address
+orphan check: 6207 landed candidate objects
+orphan check: preprocessor cache 3839 hits, 2368 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 6207 hits, 0 compiled ($S/orphan_cache)
+  ??1list_T_004301f3@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?BuildTreeArray@CTextTreeWalkThrough@@QAEXPAVTreeNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?BuildTreeArray@Tree@@QAEXPAUNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?BuildTreeArray_0042fe07@T@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?BuildTreeArray_004e35d4@T@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Cleanup_004dd728@SubObject@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetSizeofClass@CUIMiscThingsDef@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear@list_T_004301f3@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

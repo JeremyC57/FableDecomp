@@ -1,0 +1,33 @@
+addr       parity           behav  name
+0042fe07   RELOCATION_MATCH PASS   _M_erase
+004308f0   MATCH            PASS   GetSizeofClass
+00555120   WARN RELOC_NAME: ??_ECMorphingSprite@NUISystem@@UAEPAXI@Z -> 00555140 labelled 'NUISystem::CMorphingSprite::`scalar deleting destructor''
+00555120   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{4}'
+006303c0   RELOCATION_MATCH PASS   CUIDef
+
+WINS: 4
+  0042fe07 RELOCATION_MATCH std::_Rb_tree<unsigned long, std::pair<unsigned long const, unsigned long>, std::_Select1st<std::pair<unsigned long const, unsigned long> >, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> > >::?_M_erase@?$_Rb_tree@KU?$pair@$$CBKK@std@@U?$_Select1st@U?$pair@$$CBKK@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKK@std@@@2@@Z
+  004308f0 MATCH NUISystem::CUIMiscThingsDef::?GetSizeofClass@CUIMiscThingsDef@NUISystem@@UAEKXZ
+  00555120 RELOCATION_MATCH NUISystem::CMorphingSprite::??_ECMorphingSprite@NUISystem@@W3AEPAXI@Z
+  006303c0 RELOCATION_MATCH NUISystem::CUIDef::??0CUIDef@NUISystem@@QAE@ABV01@@Z
+addr       parity           behav  name
+004301f3   RELOCATION_MATCH PASS   ~_Rb_tree
+004317d0   RELOCATION_MATCH PASS   ~CUIMiscThingsDef
+00555130   WARN RELOC_NAME: ??_ECMorphingSprite@NUISystem@@UAEPAXI@Z -> 00555140 labelled 'NUISystem::CMorphingSprite::`scalar deleting destructor''
+00555130   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{24}'
+00a8b990   RELOCATION_MATCH PASS   InitialiseBones
+
+WINS: 4
+  004301f3 RELOCATION_MATCH std::_Rb_tree<unsigned long, std::pair<unsigned long const, unsigned long>, std::_Select1st<std::pair<unsigned long const, unsigned long> >, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> > >::??1?$_Rb_tree@KU?$pair@$$CBKK@std@@U?$_Select1st@U?$pair@$$CBKK@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAE@XZ
+  004317d0 RELOCATION_MATCH NUISystem::CUIMiscThingsDef::??1CUIMiscThingsDef@NUISystem@@UAE@XZ
+  00555130 RELOCATION_MATCH NUISystem::CMorphingSprite::??_ECMorphingSprite@NUISystem@@WBI@AEPAXI@Z
+  00a8b990 RELOCATION_MATCH C3DMesh2::?InitialiseBones@C3DMesh2@@AAE_NABVC3DMeshFileSubMeshChunk@@@Z
+addr       parity           behav  name
+004304e0   RELOCATION_MATCH PASS   CUIMiscThingsDef
+004e35d4   RELOCATION_MATCH PASS   _M_erase
+00555140   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  004304e0 RELOCATION_MATCH NUISystem::CUIMiscThingsDef::??0CUIMiscThingsDef@NUISystem@@QAE@XZ
+  004e35d4 RELOCATION_MATCH std::_Rb_tree<long, std::pair<long const, CEnginePrimitiveHandle>, std::_Select1st<std::pair<long const, CEnginePrimitiveHandle> >, std::less<long>, std::allocator<std::pair<long const, CEnginePrimitiveHandle> > >::?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@Z
+  00555140 RELOCATION_MATCH NUISystem::CMorphingSprite::??_GCMorphingSprite@NUISystem@@UAEPAXI@Z

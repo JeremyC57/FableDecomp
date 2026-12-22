@@ -1,0 +1,4 @@
+004317d0.obj : error LNK2005: "public: static class CDefClassBase * __fastcall NUISystem::CUIMiscThingsDef::Alloc(void)" (?Alloc@CUIMiscThingsDef@NUISystem@@SIPAVCDefClassBase@@XZ) already defined in 004304e0.obj
+004e4108.obj : error LNK2005: "public: void __thiscall T::OnKill(void)" (?OnKill@T@@QAEXXZ) already defined in 00430046.obj
+00555130.obj : error LNK2005: "public: virtual __thiscall NUISystem::CMorphingSprite::~CMorphingSprite(void)" (??1CMorphingSprite@NUISystem@@UAE@XZ) already defined in 00555120.obj
+00555140.obj : error LNK2005: "public: virtual __thiscall NUISystem::CMorphingSprite::~CMorphingSprite(void)" (??1CMorphingSprite@NUISystem@@UAE@XZ) already defined in 00555120.obj

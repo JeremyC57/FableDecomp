@@ -1,19 +1,10 @@
-// std::list<T_004301f3>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x00430046) then free the sentinel node
-// Leaf: ??1list_T_004301f3@std@@
-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/43/CActiveFile_OnReadFinished_004301f3.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x00430046) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder (size-optimised TU: pop ecx)
-// Retail: Fable.exe (TLC, VC7.1) @ 0x004301F3, 23 bytes.
+// std::_Rb_tree<unsigned long, pair<unsigned long const, unsigned long> >::~_Rb_tree() -- STLport 4.6: clear the tree and free the header node
+// Leaf: ??1?$_Rb_tree@KU?$pair@$$CBKK@std@@U?$_Select1st@U?$pair@$$CBKK@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004301F3, 23 bytes, compiled for size.
+// Identity (best evidence, one source): calls this tree's clear() 0x00430046 and frees the header.
+//   No PDB name set lists STLport instances. Was the stand-in ??1list_T_004301f3@std@@QAE@XZ.
+// The body is stlport/fable_map.h's; the explicit instantiation emits it as its own COMDAT.
+#include "stlport/fable_map.h"
+// The size pragma follows the includes, as in the landed siblings: a template member takes the state at the end of the file.
 #pragma optimize("s", on)
-extern "C" void __cdecl free(void*);
-namespace std {
-struct list_T_004301f3 {
-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
-    void clear();                                    // 0x00430046 (_List_base::clear, out of line)
-    ~list_T_004301f3();
-};
-}
-std::list_T_004301f3::~list_T_004301f3()
-{
-    clear();
-    if (_M_node)
-        free(_M_node);
-}
+template std::_Rb_tree<unsigned long, std::pair<unsigned long const, unsigned long>, std::_Select1st<std::pair<unsigned long const, unsigned long> >, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> > >::~_Rb_tree();

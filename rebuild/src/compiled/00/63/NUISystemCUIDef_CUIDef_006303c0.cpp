@@ -30,6 +30,8 @@
 #define FABLE_RETAIL_STLP_VECTOR_ASSIGN
 #define FABLE_PDCB_TYPED_MEMBERS
 #define FABLE_RETAIL_CPARENTDEFCLASSBASE
+#define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_SIZE_OWNER_PASS26    // _M_erase and clear copies as 0x0042FE07 / 0x00430046
+#define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_DTOR_SIZE_OWNER    // ~_Rb_tree copy as 0x004301F3
 #include "engine/CDefString.h"
 #include "engine/CVectorMap.h"
 #include "engine/NUISystem_CUIStateDef.h"

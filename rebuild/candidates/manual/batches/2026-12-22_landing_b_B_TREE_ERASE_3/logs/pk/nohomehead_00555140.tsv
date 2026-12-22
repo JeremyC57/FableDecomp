@@ -1,0 +1,17 @@
+??$_Destroy@U?$pair@$$CBKK@std@@@std@@YAXPAU?$pair@$$CBKK@0@@Z
+??0?$_List_iterator@PAVCEnginePrimitiveHandle@@U?$_Nonconst_traits@PAVCEnginePrimitiveHandle@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??1?$_List_base@PAVCEnginePrimitiveHandle@@V?$allocator@PAVCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ
+??1?$_Rb_tree_base@U?$pair@$$CBKK@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_List_node@PAVCEnginePrimitiveHandle@@@std@@U12@V?$allocator@U?$_List_node@PAVCEnginePrimitiveHandle@@@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBKK@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKK@std@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@PAVCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKK@std@@@std@@@std@@QAE@XZ
+??1?$list@PAVCEnginePrimitiveHandle@@V?$allocator@PAVCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ
+??1?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAE@XZ
+??D?$_List_iterator@PAVCEnginePrimitiveHandle@@U?$_Nonconst_traits@PAVCEnginePrimitiveHandle@@@std@@@std@@QBEAAPAVCEnginePrimitiveHandle@@XZ
+??E?$_List_iterator@PAVCEnginePrimitiveHandle@@U?$_Nonconst_traits@PAVCEnginePrimitiveHandle@@@std@@@std@@QAEAAU01@XZ
+?begin@?$list@PAVCEnginePrimitiveHandle@@V?$allocator@PAVCEnginePrimitiveHandle@@@std@@@std@@QAE?AU?$_List_iterator@PAVCEnginePrimitiveHandle@@U?$_Nonconst_traits@PAVCEnginePrimitiveHandle@@@std@@@2@XZ
+?clear@?$_List_base@PAVCEnginePrimitiveHandle@@V?$allocator@PAVCEnginePrimitiveHandle@@@std@@@std@@QAEXXZ
+?deallocate@?$allocator@U?$_List_node@PAVCEnginePrimitiveHandle@@@std@@@std@@QAEXPAU?$_List_node@PAVCEnginePrimitiveHandle@@@2@I@Z
+?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKK@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBKK@std@@@2@I@Z
+?end@?$list@PAVCEnginePrimitiveHandle@@V?$allocator@PAVCEnginePrimitiveHandle@@@std@@@std@@QAE?AU?$_List_iterator@PAVCEnginePrimitiveHandle@@U?$_Nonconst_traits@PAVCEnginePrimitiveHandle@@@std@@@2@XZ
