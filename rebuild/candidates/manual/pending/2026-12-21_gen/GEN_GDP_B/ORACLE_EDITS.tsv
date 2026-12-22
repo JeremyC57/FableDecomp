@@ -1,0 +1,22 @@
+address	field	old	new
+00c153f0	name	_global::SetMemberConst_00c153f0	PKCTRItemAdapter<CEvent>::~PKCTRItemAdapter
+00c15400	name	sub_00c15400	PKCTRItemAdapter<CEvent>::Visit
+00c15420	name	CVtable_012b2888::Slot17_ScalarDeletingDestructor	PKCTRItemAdapter<CEvent>::`scalar deleting destructor'
+00c154a0	name	_global::SetMemberConst_00c154a0	PKCTRItemAdapter<CEventScript>::~PKCTRItemAdapter
+00c154b0	name	sub_00c154b0	PKCTRItemAdapter<CEventScript>::Visit
+00c154d0	name	CVtable_012b2888::Slot19_ScalarDeletingDestructor	PKCTRItemAdapter<CEventScript>::`scalar deleting destructor'
+00c24990	name	_global::SetMemberConst_00c24990	PKCTRItemAdapter<CSoundEventEntry>::~PKCTRItemAdapter
+00c249a0	name	sub_00c249a0	PKCTRItemAdapter<CSoundEventEntry>::Visit
+00c249c0	name	CVtable_012b3b58::Slot19_ScalarDeletingDestructor	PKCTRItemAdapter<CSoundEventEntry>::`scalar deleting destructor'
+00c24b90	name	_global::SetMemberConst_00c24b90	PKCTRItemAdapter<CStreamBuffer>::~PKCTRItemAdapter
+00c24ba0	name	sub_00c24ba0	PKCTRItemAdapter<CStreamBuffer>::Visit
+00c24bc0	name	CVtable_012b3ba8::Slot19_ScalarDeletingDestructor	PKCTRItemAdapter<CStreamBuffer>::`scalar deleting destructor'
+00c2f9d0	name	_global::SetMemberConst_00c2f9d0	PKCTRItemAdapter<SSampleHeader>::~PKCTRItemAdapter
+00c2f9e0	name	sub_00c2f9e0	PKCTRItemAdapter<SSampleHeader>::Visit
+00c2fa00	name	CVtable_012b4a18::Slot17_ScalarDeletingDestructor	PKCTRItemAdapter<SSampleHeader>::`scalar deleting destructor'
+00c2fc20	name	_global::SetMemberConst_00c2fc20	PKCTRItemAdapter<SDriverRecord>::~PKCTRItemAdapter
+00c2fc30	name	sub_00c2fc30	PKCTRItemAdapter<SDriverRecord>::Visit
+00c2fc50	name	CVtable_012b4a18::Slot19_ScalarDeletingDestructor	PKCTRItemAdapter<SDriverRecord>::`scalar deleting destructor'
+00c47880	name	_global::SetMemberConst_00c47880	PKCTRItemAdapter<CAmbientTrigger>::~PKCTRItemAdapter
+00c47890	name	sub_00c47890	PKCTRItemAdapter<CAmbientTrigger>::Visit
+00c478b0	name	CVtable_012b7ea8::Slot17_ScalarDeletingDestructor	PKCTRItemAdapter<CAmbientTrigger>::`scalar deleting destructor'

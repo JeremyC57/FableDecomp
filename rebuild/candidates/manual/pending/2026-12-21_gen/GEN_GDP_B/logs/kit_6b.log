@@ -1,0 +1,83 @@
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 21 new selves (orphan cache census)
+strong-definition pre-check: 35 row objects, 28 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 21 new selves (0 homes define no copy, 0 anonymous-namespace), 714 candidate objects read (0 landed compiled, 0 not compilable), 42 define the self: 42 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+**Definer comparison (gate step 6b, both directions).** Run on the built objects with `strongdef_check.py` and `comdat_cmp.py`; log `logs/kit_6b.log`.
+- New selves: 21. Landed units that define one of them: 0 copies.
+- Functions of other landed rows that the kit's objects emit: 70:
+
+| row | function | selection here | home | selection of the home | code identical | origin |
+|---|---|---|---|---|---|---|
+| 0x00C153A0 | `??1?$PKCTRItemAdapter@UCEvent@@@@UAE@XZ` | pick-any | 0x00C153F0 | pick-any | yes | new |
+| 0x00C153A0 | `??_G?$PKCTRItemAdapter@UCEvent@@@@UAEPAXI@Z` | pick-any | 0x00C15420 | pick-any | yes | new |
+| 0x00C153A0 | `??_GCVtable_012b1c90@@UAEPAXI@Z` | pick-any | 0x00C0A100 | pick-any | yes | new |
+| 0x00C153F0 | `??_G?$PKCTRItemAdapter@UCEvent@@@@UAEPAXI@Z` | pick-any | 0x00C15420 | pick-any | yes | new |
+| 0x00C153F0 | `??_GCVtable_012b1c90@@UAEPAXI@Z` | pick-any | 0x00C0A100 | pick-any | yes | new |
+| 0x00C15420 | `??1?$PKCTRItemAdapter@UCEvent@@@@UAE@XZ` | pick-any | 0x00C153F0 | pick-any | yes | new |
+| 0x00C15420 | `??_GCVtable_012b1c90@@UAEPAXI@Z` | pick-any | 0x00C0A100 | pick-any | yes | new |
+| 0x00C15450 | `??1?$PKCTRItemAdapter@VCEventScript@@@@UAE@XZ` | pick-any | 0x00C154A0 | pick-any | yes | new |
+| 0x00C15450 | `??_G?$PKCTRItemAdapter@VCEventScript@@@@UAEPAXI@Z` | pick-any | 0x00C154D0 | pick-any | yes | new |
+| 0x00C15450 | `??_GCVtable_012b1c90@@UAEPAXI@Z` | pick-any | 0x00C0A100 | pick-any | yes | new |
+| 0x00C154A0 | `??_G?$PKCTRItemAdapter@VCEventScript@@@@UAEPAXI@Z` | pick-any | 0x00C154D0 | pick-any | yes | new |
+| 0x00C154A0 | `??_GCVtable_012b1c90@@UAEPAXI@Z` | pick-any | 0x00C0A100 | pick-any | yes | new |
+| 0x00C154D0 | `??1?$PKCTRItemAdapter@VCEventScript@@@@UAE@XZ` | pick-any | 0x00C154A0 | pick-any | yes | new |
+| 0x00C154D0 | `??_GCVtable_012b1c90@@UAEPAXI@Z` | pick-any | 0x00C0A100 | pick-any | yes | new |
+| 0x00C24940 | `??1?$PKCTRItemAdapter@UCSoundEventEntry@@@@UAE@XZ` | pick-any | 0x00C24990 | pick-any | yes | new |
+| 0x00C24940 | `??_G?$PKCTRItemAdapter@UCSoundEventEntry@@@@UAEPAXI@Z` | pick-any | 0x00C249C0 | pick-any | yes | new |
+| 0x00C24940 | `??_GCVtable_012b1c90@@UAEPAXI@Z` | pick-any | 0x00C0A100 | pick-any | yes | new |
+| 0x00C24990 | `??_G?$PKCTRItemAdapter@UCSoundEventEntry@@@@UAEPAXI@Z` | pick-any | 0x00C249C0 | pick-any | yes | new |
+| 0x00C24990 | `??_GCVtable_012b1c90@@UAEPAXI@Z` | pick-any | 0x00C0A100 | pick-any | yes | new |
+| 0x00C249C0 | `??1?$PKCTRItemAdapter@UCSoundEventEntry@@@@UAE@XZ` | pick-any | 0x00C24990 | pick-any | yes | new |
+| 0x00C249C0 | `??_GCVtable_012b1c90@@UAEPAXI@Z` | pick-any | 0x00C0A100 | pick-any | yes | new |
+| 0x00C24B40 | `??1?$PKCTRItemAdapter@UCStreamBuffer@@@@UAE@XZ` | pick-any | 0x00C24B90 | pick-any | yes | new |
+| 0x00C24B40 | `??_G?$PKCTRItemAdapter@UCStreamBuffer@@@@UAEPAXI@Z` | pick-any | 0x00C24BC0 | pick-any | yes | new |
+| 0x00C24B40 | `??_GCVtable_012b1c90@@UAEPAXI@Z` | pick-any | 0x00C0A100 | pick-any | yes | new |
+| 0x00C24B90 | `??_G?$PKCTRItemAdapter@UCStreamBuffer@@@@UAEPAXI@Z` | pick-any | 0x00C24BC0 | pick-any | yes | new |
+| 0x00C24B90 | `??_GCVtable_012b1c90@@UAEPAXI@Z` | pick-any | 0x00C0A100 | pick-any | yes | new |
+| 0x00C24BC0 | `??1?$PKCTRItemAdapter@UCStreamBuffer@@@@UAE@XZ` | pick-any | 0x00C24B90 | pick-any | yes | new |
+| 0x00C24BC0 | `??_GCVtable_012b1c90@@UAEPAXI@Z` | pick-any | 0x00C0A100 | pick-any | yes | new |
+| 0x00C2F980 | `??1?$PKCTRItemAdapter@USSampleHeader@@@@UAE@XZ` | pick-any | 0x00C2F9D0 | pick-any | yes | new |
+| 0x00C2F980 | `??_G?$PKCTRItemAdapter@USSampleHeader@@@@UAEPAXI@Z` | pick-any | 0x00C2FA00 | pick-any | yes | new |
+| 0x00C2F980 | `??_GCVtable_012b1c90@@UAEPAXI@Z` | pick-any | 0x00C0A100 | pick-any | yes | new |
+| 0x00C2F9D0 | `??_G?$PKCTRItemAdapter@USSampleHeader@@@@UAEPAXI@Z` | pick-any | 0x00C2FA00 | pick-any | yes | new |
+| 0x00C2F9D0 | `??_GCVtable_012b1c90@@UAEPAXI@Z` | pick-any | 0x00C0A100 | pick-any | yes | new |
+| 0x00C2FA00 | `??1?$PKCTRItemAdapter@USSampleHeader@@@@UAE@XZ` | pick-any | 0x00C2F9D0 | pick-any | yes | new |
+| 0x00C2FA00 | `??_GCVtable_012b1c90@@UAEPAXI@Z` | pick-any | 0x00C0A100 | pick-any | yes | new |
+| 0x00C2FBD0 | `??1?$PKCTRItemAdapter@USDriverRecord@@@@UAE@XZ` | pick-any | 0x00C2FC20 | pick-any | yes | new |
+| 0x00C2FBD0 | `??_G?$PKCTRItemAdapter@USDriverRecord@@@@UAEPAXI@Z` | pick-any | 0x00C2FC50 | pick-any | yes | new |
+| 0x00C2FBD0 | `??_GCVtable_012b1c90@@UAEPAXI@Z` | pick-any | 0x00C0A100 | pick-any | yes | new |
+| 0x00C2FC20 | `??_G?$PKCTRItemAdapter@USDriverRecord@@@@UAEPAXI@Z` | pick-any | 0x00C2FC50 | pick-any | yes | new |
+| 0x00C2FC20 | `??_GCVtable_012b1c90@@UAEPAXI@Z` | pick-any | 0x00C0A100 | pick-any | yes | new |
+| 0x00C2FC50 | `??1?$PKCTRItemAdapter@USDriverRecord@@@@UAE@XZ` | pick-any | 0x00C2FC20 | pick-any | yes | new |
+| 0x00C2FC50 | `??_GCVtable_012b1c90@@UAEPAXI@Z` | pick-any | 0x00C0A100 | pick-any | yes | new |
+| 0x00C47830 | `??1?$PKCTRItemAdapter@VCAmbientTrigger@@@@UAE@XZ` | pick-any | 0x00C47880 | pick-any | yes | new |
+| 0x00C47830 | `??_G?$PKCTRItemAdapter@VCAmbientTrigger@@@@UAEPAXI@Z` | pick-any | 0x00C478B0 | pick-any | yes | new |
+| 0x00C47830 | `??_GCVtable_012b1c90@@UAEPAXI@Z` | pick-any | 0x00C0A100 | pick-any | yes | new |
+| 0x00C47880 | `??_G?$PKCTRItemAdapter@VCAmbientTrigger@@@@UAEPAXI@Z` | pick-any | 0x00C478B0 | pick-any | yes | new |
+| 0x00C47880 | `??_GCVtable_012b1c90@@UAEPAXI@Z` | pick-any | 0x00C0A100 | pick-any | yes | new |
+| 0x00C478B0 | `??1?$PKCTRItemAdapter@VCAmbientTrigger@@@@UAE@XZ` | pick-any | 0x00C47880 | pick-any | yes | new |
+| 0x00C478B0 | `??_GCVtable_012b1c90@@UAEPAXI@Z` | pick-any | 0x00C0A100 | pick-any | yes | new |
+| 0x01211AD0 | `??1?$PKCTRItemAdapter@UCEvent@@@@UAE@XZ` | pick-any | 0x00C153F0 | pick-any | yes | new |
+| 0x01211AD0 | `??_G?$PKCTRItemAdapter@UCEvent@@@@UAEPAXI@Z` | pick-any | 0x00C15420 | pick-any | yes | new |
+| 0x01211AD0 | `??_GCVtable_012b1c90@@UAEPAXI@Z` | pick-any | 0x00C0A100 | pick-any | yes | new |
+| 0x01211AF0 | `??1?$PKCTRItemAdapter@VCEventScript@@@@UAE@XZ` | pick-any | 0x00C154A0 | pick-any | yes | new |
+| 0x01211AF0 | `??_G?$PKCTRItemAdapter@VCEventScript@@@@UAEPAXI@Z` | pick-any | 0x00C154D0 | pick-any | yes | new |
+| 0x01211AF0 | `??_GCVtable_012b1c90@@UAEPAXI@Z` | pick-any | 0x00C0A100 | pick-any | yes | new |
+| 0x01213050 | `??1?$PKCTRItemAdapter@UCSoundEventEntry@@@@UAE@XZ` | pick-any | 0x00C24990 | pick-any | yes | new |
+| 0x01213050 | `??_G?$PKCTRItemAdapter@UCSoundEventEntry@@@@UAEPAXI@Z` | pick-any | 0x00C249C0 | pick-any | yes | new |
+| 0x01213050 | `??_GCVtable_012b1c90@@UAEPAXI@Z` | pick-any | 0x00C0A100 | pick-any | yes | new |
+| 0x01213090 | `??1?$PKCTRItemAdapter@UCStreamBuffer@@@@UAE@XZ` | pick-any | 0x00C24B90 | pick-any | yes | new |
+| 0x01213090 | `??_G?$PKCTRItemAdapter@UCStreamBuffer@@@@UAEPAXI@Z` | pick-any | 0x00C24BC0 | pick-any | yes | new |
+| 0x01213090 | `??_GCVtable_012b1c90@@UAEPAXI@Z` | pick-any | 0x00C0A100 | pick-any | yes | new |
+| 0x01213D10 | `??1?$PKCTRItemAdapter@USSampleHeader@@@@UAE@XZ` | pick-any | 0x00C2F9D0 | pick-any | yes | new |
+| 0x01213D10 | `??_G?$PKCTRItemAdapter@USSampleHeader@@@@UAEPAXI@Z` | pick-any | 0x00C2FA00 | pick-any | yes | new |
+| 0x01213D10 | `??_GCVtable_012b1c90@@UAEPAXI@Z` | pick-any | 0x00C0A100 | pick-any | yes | new |
+| 0x01213D60 | `??1?$PKCTRItemAdapter@USDriverRecord@@@@UAE@XZ` | pick-any | 0x00C2FC20 | pick-any | yes | new |
+| 0x01213D60 | `??_G?$PKCTRItemAdapter@USDriverRecord@@@@UAEPAXI@Z` | pick-any | 0x00C2FC50 | pick-any | yes | new |
+| 0x01213D60 | `??_GCVtable_012b1c90@@UAEPAXI@Z` | pick-any | 0x00C0A100 | pick-any | yes | new |
+| 0x012156D0 | `??1?$PKCTRItemAdapter@VCAmbientTrigger@@@@UAE@XZ` | pick-any | 0x00C47880 | pick-any | yes | new |
+| 0x012156D0 | `??_G?$PKCTRItemAdapter@VCAmbientTrigger@@@@UAEPAXI@Z` | pick-any | 0x00C478B0 | pick-any | yes | new |
+| 0x012156D0 | `??_GCVtable_012b1c90@@UAEPAXI@Z` | pick-any | 0x00C0A100 | pick-any | yes | new |
+
+
+KIT_6B GEN_GDP_B new selves 21 copies 0 back 70 checker exit 0 bad 0
