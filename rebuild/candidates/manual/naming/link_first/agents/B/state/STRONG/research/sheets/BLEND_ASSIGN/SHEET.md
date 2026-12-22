@@ -12,7 +12,7 @@
 ## Settled: do not decide again
 - Ruling: 006cade0 waits until 00728830 and 00bef2b0 are re-ported in the same kit and 00beeda0 is compared (BUILD_NOTES). This sheet is that kit.
 - 006cb170 and 00bef350 have landed (B_STRONG_14).
-- HDR_BLENDDESC (kit B_SH_HDR_UITREE) plans 00bef2b0 and 00beeda0 as "copy constructor declared only"; UNINIT_2 plans 00728830 as "__uninitialized_copy declared only". The drafts here contain what both want: build this with or after them and let the drafts replace their three lines.
+- Decided (coordinator, 2026-12-22): the drafts here replace the edits of 00bef2b0 and 00beeda0 in HDR_BLENDDESC and of 00728830 in UNINIT_2; the three rows are out of those sheets. Build with or after HDR_BLENDDESC.
 - CTCHEROMORPH joins 00beeda0 with the SR7 recipe (its copy of 005ba48a): the draft here takes the same headers; use this one and compare 005ba48a too.
 
 ## Read or inferred

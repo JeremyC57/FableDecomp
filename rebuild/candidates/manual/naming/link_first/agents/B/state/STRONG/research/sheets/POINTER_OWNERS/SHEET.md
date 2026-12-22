@@ -10,7 +10,7 @@
 - 00778b30 (draft, NOT compiled: /opt/fable_lane/sr/sheets/POINTER_OWNERS/src/00778b30.cpp): SR10 recipe (matched) moved to the real class of engine/CTCFamilyMember.h; 0049c370 is called by its own name.
 
 ## Settled: do not decide again
-- BUILD_NOTES keeps 007f7810 out of THINGVEC because an own element type would give 00436ac0 a second name. That reason falls away: Ego_r says vector<CThing*>, so 00436ac0 is called by the name it has. Say so in the README.
+- Decided (coordinator, 2026-12-22): 007f7810 rejoins as CTCActivationReceptorBase::AddTrigger with vector<CThing*> (both PDBs and the member type). The older THINGVEC line of BUILD_NOTES no longer applies to this row.
 - The two rows call different overflows (00436ac0, 0049c370) under one made-up name; the pick-any body of 00778b30 is what the link takes for 007f7810.
 
 ## Read or inferred

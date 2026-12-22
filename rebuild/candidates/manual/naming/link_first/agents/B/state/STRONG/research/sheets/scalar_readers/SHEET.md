@@ -37,3 +37,21 @@ Binders to respell with L: 00463732 0046c3b9 006dba50 (name of 0040fe60 only). 0
 - 004fde80, 005079c0: need the second header kit (friend class CWorldMap in CPersistContext.h, CRegion::TransferGameState). They only bind 0040f8a0; no other kit here depends on them.
 
 STATUS: READY (kit U: 004312b4 0046461d 004648a1); READY TO TRY (D, F, L: the drafts marked TO TRY must be compiled); WAITS for the second header kit (004fde80, 005079c0)
+
+## Added 2026-12-22 by B4, after kit U (B_BINARYIN_1, gated and at A)
+
+**Kit U is done, with 7 rows:** 004312b4 0046461d 004648a1 (as planned) and 0045c95a 00520670 00521620 00632b90. Take U out of the plan. The last four are also L or optional rows here; only their UNSIGNED LONG reader is finished.
+Why they came in: with 0040f8a0 pick-any, gate step 6b looks at every landed definer of it. 0045c95a, 00520670 and 00521620 held strong copies and 00632b90 a differing one, so U could not land without them. Expect the same for F and L:
+list all definers first (the `defs` index in sr/loc), not only the binders.
+
+**For kit L, home 0040fe60:**
+- 0045c95a, 00520670, 00521620: do NOT copy recipes/ over the landed text. The recipes were written before U. Start from the text U lands and change only the `<long>` line.
+  - 0045c95a: `<long>` is a strong copy of 99 bytes between the size pragmas (retail 129). The `<unsigned long>` line above it shows the form that works: `template<> inline`, placed before the pragmas.
+  - 00520670, 00521620: `<long>` is strong and equal to the home (129). For `<unsigned long>` the word `inline` was enough: pick-any, leaf unchanged. Both lines stay inside `#pragma auto_inline(off)`; declared only, the leaf changes.
+- 00632b90 has no `<long>` reader; nothing is left to do there. FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION made its differing copy equal in one try. That supports the same opt-in for 006dcfa0, whose copy also differs at equal size. Not tried on 006dcfa0.
+- Seven landed definers outside this plan graded again at 5dcbdeff51: 0043151d 00524290 00524ec0 00762620 00b079b0 00b0d360 00b1a870. All pick-any, 129 bytes, equal to the home. They need no edit, but step 6b will read them.
+- Four more objects hold an inlined `<long>` reader of a row-local class, with pointer arguments, so under another symbol: 006782b0 007b5370 004671ca 00479369. No table line binds these symbols to 0040fe60. They do not block L.
+- Table lines that bind another spelling to 0040fe60 at 5dcbdeff51: 0046c3b9, 006dba50, 00463732, as the sheet says.
+- The home and every definer above must turn together: while 0040fe60 is strong, a pick-any copy beside it is what step 6b stops on; once it is pick-any, one strong or differing copy stops it.
+
+**0040f8a0, still open:** 004fde80 and 005079c0 call it with pointer arguments (see Waits).

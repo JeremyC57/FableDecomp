@@ -14,14 +14,14 @@ Nothing was compiled for this sheet. "Read" = seen in retail bytes, a source or 
 - 00819940 (home): explicit instantiation of the shared __unguarded_linear_insert (draft in src/, form of landed 0077E6A0); strong -> pick-any
 - 0081a8b0 (home): explicit instantiation of the shared __unguarded_insertion_sort_aux (draft in src/, form of landed 004DFD60); strong -> pick-any
 - 0081e150: this is CVectorMap<EHeroMorphType, CTextureMorphEntry>::Sort (its callee sorts only this element; landed twin 009B89B0): `template void CVectorMap<EHeroMorphType, CTextureMorphEntry>::Sort();` with FABLE_RETAIL_STLP_SORT_FASTCALL and FABLE_RETAIL_CVECTORMAP_SORT; new self
-- 0081b300: only the names: move SExpressionPair to std::pair<EHeroMorphType, CTextureMorphEntry>, SExpressionCompare to CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry> and SortExpressionPairs to a declared std::sort; the stream model stays. Then resize 0081D920 also binds its landed name
+- 0081b300 (certain): draft in src/, NOT compiled. Port to CTextureMorphs of engine/CTCHeroMorph.h (new declaration-only opt-in, tables.tsv); the stream model stays. Its calls then name std::sort 0081E030 and vector::resize 0081D920 rightly. If the port does not match, keep the row text and change only the names of the two calls, but do not drop the row: 0081D920 needs it
 - 0081b2a0: local CMorphPairVector20 / CKeyPairCompareLess go; member CVectorMap<EHeroMorphType, CTextureMorphEntry> from engine/CTCHeroMorph.h (define set of the drafts, plus FABLE_RETAIL_CVECTORMAP_INSERT and FABLE_RETAIL_STLP_SORT_FASTCALL): insert, then sort. Own name and 0081D620 (push_back) stay as they are. If it does not match, leave the row: the alias table covers the old spelling
 ## Settled, do not decide again
 - 0081D340 and 0081DB70 are right already: nothing.
 - The comparator is empty; /Gr algorithm templates are __fastcall.
 - Order inside the kit does not matter, the five edited homes together.
-- 0081B2A0 and 0081B300 may be dropped if they fail; the homes do not depend on them.
+- 0081B2A0 may be dropped if it fails. 0081B300 may not (coordinator, 2026-12-22): the made-up `resize` name it shares with 0086F680 must lose one of its two targets, 0081D920 and 00870040.
 ## Read or inferred, other groups
 - Read: retail calls and landed names. Inferred: that engine/CTCHeroMorph.h compiles with the define set taken from SR7's graded 00720CB0 (same header, other element).
 
-STATUS: READY TO TRY (compile the 5 home drafts and 0081E150; 0081B2A0 and 0081B300 are optional)
+STATUS: READY TO TRY (compile the 5 home drafts, 0081E150 and 0081B300; 0081B2A0 is optional)

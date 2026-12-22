@@ -203,3 +203,29 @@ All of these, else the row stays as at HEAD:
 - 10:08: step 6 fixed on FullDecomp (90d1e83a33): ?A0x masked, and vtgate2 finds the retail table of an anonymous-namespace class. Landed rows 00925780 00925920 00925d90 00925e40 00970420 now show real slot lines (short stand-in models): no stop while equal to HEAD; a kit that touches them takes the slot names along (00925780 slot 0 = 00925b70, a stand-in deleting destructor).
 - 10:35: gate step 6b leaves out ?A0x names (0 objects read). For a new self in an anonymous namespace, look for other definers with the symbol index, hash masked, and say so in the README.
 - 10:45: 007f7810 = CTCActivationReceptorBase::AddTrigger (both PDBs), vector<CThing*>, sheet POINTER_OWNERS. This replaces the earlier line that kept it out of THINGVEC.
+
+## 2026-12-22 10:46 from A
+- 007435e0: allowed as ONE thin row of 00742da0, self ??_GCModeGuildmasterPowerUpShield@NCreatureMode@@UAEPAXI@Z, on the five conditions of 0098de70; (c) = no strong definer outside the kit and no pick-any copy that differs. Goes into B_ANIMFILTER_2 with sheet MODECTORS.
+- 005e3110: free, taken with 005e3620 (sheet ANIMCOMP_005E29D0); spelling with namespace std and allocator, as 005dd670 binds it.
+- Anonymous-namespace names: A's alias generator will pick by retail address. No source edits for the 73; only real extra definers, after the planned kits. 00694890 is free once TH1_THIN_F6_1 has landed.
+- Landed: B_SCOREBOARD_1, B_NAVIF_1.
+- 10:50: PRONG rest (006f3f00 006f42a0 006f10f0 006f1180 006eff60 006ec380) waits for a ruling from A: a gained, reached ??_G of 30 bytes against the 28-byte size-optimised home 004d6915. Facts: /opt/fable_lane/p9_b4/PRONG_LEFT.md. Do not build them, no booking, no flag tuning.
+- 10:55: 006eff60 may go into B_CAMERATAG_1 as row 13 (strong to pick-any, name unchanged), if its 30-byte ??_G copy is comdat_cmp IDENTICAL to HEAD's object. The other five PRONG rows still wait for A.
+- 11:00 (B6's find): when a home turns from strong to pick-any, look at every landed object that emits a DIFFERENT copy of it and comes before the home in link order: the link would keep that body. Gate step 6b lists such copies but does not stop on them. Put the row into the kit, or write in DIFFCOPY_OK.txt why it does no harm (nothing refers to it, or it comes after the home).
+- 11:10, for main: a kit whose CATALOG_EDITS change CompilerFlags or Compiler is reviewed with sr/review_toolset_cat.py and the census drv, not with one.py.
+
+## 2026-12-22 11:03 from A
+- 006f3f00 (PRONG): no exception for a gained, reached ??_G that differs from its home. Untried variant: opt-in FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32 of engine/CIntelligentPointer.h gives the ??_G of CIntelligentPointer<CThingCreatureBase> the size setting of its home and leaves the rest at speed. Include that header before any optimize pragma of the row. If the leaf then does not match, 006f3f00 and its neighbours stay as at HEAD with one T3 line.
+- PK_DEBT kits: before hand-over look whether a kit that landed since the build gave one of the copies a home; then the kit needs a new line for it.
+- The 0040fe60 reader (about 25 rows) is to become one kit (B_SH_SCALAR_READERS).
+- ?A0x names: 104 of the 106 are settled by A's tool. Low priority in sources.
+- 11:09: TH1_THIN_F6_1 landed (d19e0721bf): 00768210, 00721f70 (B_COPYTATTOO_1) and 00694890 (GetPActionAnimSet, low priority) are free.
+- 11:14: a kit that changes a unit's owner source must also pass the tests of landed rows that include that file. Tool (B6): /opt/fable_lane/p9_b6/tools/inctests.py; run it before the gate (step 4 of the gate stopped B_LHSTRING_1 on it).
+- 11:25, from A: a row that goes from a written constructor or destructor to the compiler-generated one needs the owner's four conditions in the README, with the PDB flag line of tpi_flags.py ([COMPGEN]). B_PRONG_1: check each row for it (006eff60's flag: Ego_r and FableWin both, checked by A).
+- A's queued kits edit engine/CHeroLogBook.h, CQuickAccessItemButtonGuiDef.h, CItemVisitor.h (new), C3DSkeletalMorph.h, CAnimateThing.h, CLocalDetailCacheMap.h, CLocalDetailPrimitiveMeshZSpriteBatch.h, CMinimapData.h, NCameraModes_CPhysicsForceModelBase.h. Do not edit these until they have landed.
+- Asked A (2026-12-22, after 11:25), open: (1) comdat_cmp.py says DIFFERENT for functions with a switch table, because it compares $L label names; proposal to compare them by section and offset. Check for a case: sr/labelcmp.py <symbol> a.obj b.obj. No kit may rely on it until A changes the tool. (2) VT_ACCEPT lines of 006ce710 and 006cd7b0 in B_NAVIF_2.
+- An include row whose own source is unchanged but whose included file grew needs a LEAFEQ.tsv line, else gate step 7c compares whole objects. The builder does not write it. B6's pre-check for it: /opt/fable_lane/p9_b6/tools/ownpre.sh.
+- 11:40: 00c17940 released to A (NE3_NR6_C sets the pointer to 0 in ~PKCAutoDelete<CBankData>). PKAUTO and LIBPK_BANKRECORDS start from the landed text afterwards; recheck sr/SR11/recipes/00c17940.cpp then.
+- 11:39, from A, both questions closed: (1) comdat_cmp.py on FullDecomp now compares $L<number> labels of the function's own section by offset. 0049b8d0 is free for B_SMALLREST_1 (merge first). (2) The VT_ACCEPT lines of 006ce710 and 006cd7b0 in B_NAVIF_2 are allowed; each line carries its full reason.
+- 00450a3c waits for NE3_STL_1 (0046efb8, being built) and NE3_NR6_A (CQuickAccessItemButtonGuiDef.h, in the gate). A tells B when both have landed. B_SH_RANGEHOMES_1 goes without it.
+- 11:52: rows whose self is in an anonymous namespace (?A0x): respell_batch.py calls pk_all.py --leaf without --merge-anon, so pk_all may grade with a wrong leaf (case 0071cf70, B6). Until A fixes it, call pk_all with --merge-anon in your own copy, as /opt/fable_lane/p9_b6/tools/respell_batch_b6.py does. The gate already does it.

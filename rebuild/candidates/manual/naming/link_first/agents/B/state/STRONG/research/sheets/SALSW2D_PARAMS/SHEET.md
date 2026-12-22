@@ -10,7 +10,7 @@
 
 ## Settled: do not decide again
 - Ruling A on 00c5c130: owner 00c5ca60, helper stays `static float sal_levelToGain(int)`, no code change. The binding line `sal_levelToGain | 00c5c130 | 00c5ca60` stays.
-- The probe binds 00c54ae0 because it links the undefined name of a table line. In 00c5ca60 the name is a static defined in the object, so no linker looks for another. The probe needs a "static in the same object" rule, or the line will stay open after this kit.
+- 00c5c130: open in the probe, expected: same-object static. (The probe binds 00c54ae0 from the table line; in 00c5ca60 the name is a static defined in the object, so no linker looks for another.)
 - No PAR conflict: 00c54c10 (3D voice) binds 00c54ae0 and is not touched.
 
 ## Read or inferred

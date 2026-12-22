@@ -37,3 +37,11 @@
 - Read: sources, headers, both object indexes, bindings, PDB name sets. Inferred: every "likely equal", every mode mismatch without a byte count, the draft instantiations.
 
 STATUS: READY TO TRY (compile the 7 homes and the edited binders)
+
+## Left out of kit B_SH_PLACEMENT_2 (2026-12-22, B4)
+- 00401490 0042b144 0042b636 0042b677, and 00821a80 with 0042b144: 0041e6d3 calls all four homes and its object holds copies that differ (15 v 16, 105 v 98, 46 v 16, 46 v 16 bytes). Account A holds 0041e6d3. When it is free, these go together with it.
+- 00401400, and 0121a7ca 0121f86f 01228ed8 with it: the home draft src/00401400.cpp MATCHES, compiled for the first time. The size rows are the problem. Tried on 01228ed8: a last line `#pragma optimize("", on)` leaves the `??_I` copy at 42 bytes (retail 49), and the leaf reaches it.
+  So the setting at the end of the file does not decide this helper; the inferred line of GOTCHAS does not hold for `??_I`.
+- Added to the kit: 00cd3625 (00cd3c8b calls it; it is __destroy_aux<CScreenFilterSThingByPass*>). Claimed by B on 2026-12-22. Also added: 004509d9 (the `??_G` of pair<const long, CCharString>, which 00451b4b calls).
+- 004ff900 and its caller 00820f80 are out too (both claimed by B). Both match (sources: p9_b4/k10/src). 004ff900 may not model the two classes itself; it needs two new declaration-only opt-ins:
+  `void RegisterScriptedMapBrush(long, const CScriptedMapBrush&)` (public, both PDBs) in engine/CWorldMap.h (about 460 files include it) and `const CCharString& GetName() const` in engine/CScriptedMapBrush.h (25). 00820f80 needs none.
