@@ -1,0 +1,805 @@
+diff --git a/rebuild/src/compiled/00/5b/CRetailAllocator12_allocate_005b9ef3.cpp b/rebuild/src/compiled/00/5b/CRetailAllocator12_allocate_005b9ef3.cpp
+index 675a36ef8a..473dac3dbb 100644
+--- a/rebuild/src/compiled/00/5b/CRetailAllocator12_allocate_005b9ef3.cpp
++++ b/rebuild/src/compiled/00/5b/CRetailAllocator12_allocate_005b9ef3.cpp
+@@ -1,22 +1,11 @@
++// Leaf: ?allocate@?$allocator@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@std@@QAEPAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@2@IPBX@Z
++// Name fix (PB1, kit PB1_TINST_1): self respelt from ?allocate@CRetailAllocator_12@@QAEPAUelement@1@KPBX@Z to ?allocate@?$allocator@
++//   V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@std@@QAEPAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@
++//   @2@@2@IPBX@Z, the STLport 4.6.2 member spelling over the element type the caller fixes (no PDB set names it at this address;
++//   descriptive_names line), which the landed caller(s) already bind (wrong binding). The body is the shared STLport header's, emitted
++//   by an explicit instantiation (grade RELOCATION_MATCH at HEAD probe); the row-local model is retired.
++#include "stlport/fable_containers.h"
+ #pragma optimize("s",on)
+-// CRetailAllocator_12::allocate(count, hint) -- count ? malloc(count * 12) : 0
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005B9EF3, oracle length 28 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,[esp+4] ; test eax,eax ; je Z ; (eax *= 12) ; push eax ; call malloc ; pop ecx ; jmp R ; Z: xor eax,eax ; R: ret 8
+-// Retail std::allocator<T>::allocate for a 12-byte element type: returns null for a zero count,
+-// else one malloc'd block (malloc @ 0x00BFEA0E, landed-trusted) of count * 12 bytes. The hint
+-// argument and `this` are unused (`ret 8`). The element type is not recoverable from the body;
+-// the allocator is named by the element size. One of 10 bodies of this shape.
+-extern "C" void* __cdecl malloc(unsigned int size);
+ 
+-struct CRetailAllocator_12 {
+-    struct element { unsigned char bytes[12]; };
+-    element* allocate(unsigned long count, const void* hint);
+-};
+-
+-CRetailAllocator_12::element* CRetailAllocator_12::allocate(unsigned long count, const void* hint)
+-{
+-    return count ? (element*)malloc(count * sizeof(element)) : 0;
+-}
+\ No newline at end of file
++// Explicit instantiation of the shared-header template: emits the pick-any COMDAT retail 0x005B9EF3 is.
++template std::vector<std::pair<long, long>, std::allocator<std::pair<long, long> > >* std::allocator<std::vector<std::pair<long, long>, std::allocator<std::pair<long, long> > > >::allocate(unsigned int, void const*);
+diff --git a/rebuild/src/compiled/00/66/std_fillnunsignedlongunsignedintunsignedlong_0066ec31.cpp b/rebuild/src/compiled/00/66/std_fillnunsignedlongunsignedintunsignedlong_0066ec31.cpp
+index f7b60c18b0..0bd3635b72 100644
+--- a/rebuild/src/compiled/00/66/std_fillnunsignedlongunsignedintunsignedlong_0066ec31.cpp
++++ b/rebuild/src/compiled/00/66/std_fillnunsignedlongunsignedintunsignedlong_0066ec31.cpp
+@@ -1,18 +1,20 @@
+ // std::fill_n<unsigned long*, unsigned int, unsigned long>(unsigned long*, unsigned int, const unsigned long&) -- STLport fill_n: writes n copies of a dword, returns the end
+-// Leaf: fill_n
++// Leaf: ??$fill_n@PAPBVCBase@NHeroInformationScreens@@IPBV12@@std@@YIPAPBVCBase@NHeroInformationScreens@@PAPBV12@IABQBV12@@Z
++// Name fix (PB1, kit PB1_TINST_1): self respelt from ??$fill_n@PAKIK@std@@YIPAKPAKIABK@Z to
++//   ??$fill_n@PAPBVCBase@NHeroInformationScreens@@IPBV12@@std@@YIPAPBVCBase@NHeroInformationScreens@@PAPBV12@IABQBV12@@Z, the STLport
++//   4.6.2 member spelling over the element type the caller fixes (no PDB set names it at this address; descriptive_names line), which
++//   the landed caller(s) already bind (wrong binding). The body is the shared STLport header's, emitted by an explicit instantiation
++//   (grade MATCH at HEAD probe); the row-local model is retired.
+ // Retail: Fable.exe @ 0x0066EC31, 23 bytes, `ret 4` (__fastcall: first in ecx, n in edx, &val on the stack); caller(s) 0x0066EC58, 0x0066ECD8, 0x0066ED67 (and a jmp at 0x0066EC85).
+ // The catalog name std::_Fill_n comes from Ego_r.pdb's Dinkumware build (??$_Fill_n@PAKIK@std@@YIXPAKIABK@Z, returning void);
+ // retail is STLport, whose fill_n returns the advanced iterator: the loop runs on eax (`mov eax,ecx`) and only the
+ // returning form reproduces that. One copy per TU (no ICF across these four).
+ // Shape: size TU (val loaded once before the loop, no loop alignment padding).
++#define FABLE_RETAIL_STLP_FILL_N_FASTCALL
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/NHeroInformationScreens_CBase.h"
+ #pragma optimize("s", on)
+-namespace std {
+-template <class OutputIter, class Size, class T> inline
+-OutputIter __fastcall fill_n(OutputIter first, Size n, const T& val)
+-{
+-    for (; n > 0; --n, ++first)
+-        *first = val;
+-    return first;
+-}
+-template unsigned long* __fastcall fill_n<unsigned long*, unsigned int, unsigned long>(unsigned long*, unsigned int, const unsigned long&);
+-}
+\ No newline at end of file
++
++// Explicit instantiation of the shared-header template: emits the pick-any COMDAT retail 0x0066EC31 is.
++template NHeroInformationScreens::CBase const** __fastcall std::fill_n<NHeroInformationScreens::CBase const**, unsigned int, NHeroInformationScreens::CBase const*>(NHeroInformationScreens::CBase const**, unsigned int, NHeroInformationScreens::CBase const*const&);
+diff --git a/rebuild/src/compiled/00/68/CRetailVectorpod8_erase_00680d80.cpp b/rebuild/src/compiled/00/68/CRetailVectorpod8_erase_00680d80.cpp
+index 35c00de638..7efb53b2f8 100644
+--- a/rebuild/src/compiled/00/68/CRetailVectorpod8_erase_00680d80.cpp
++++ b/rebuild/src/compiled/00/68/CRetailVectorpod8_erase_00680d80.cpp
+@@ -1,3 +1,9 @@
++// Leaf: ?erase@?$vector@U?$pair@W4EReactionSpeechType@@J@std@@V?$allocator@U?$pair@W4EReactionSpeechType@@J@std@@@2@@std@@QAEPAU?$pair@W4EReactionSpeechType@@J@2@PAU32@0@Z
++// Name fix (PB1, kit PB1_TINST_1): self respelt from ?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z to ?erase@?$vector@U?$pair
++//   @W4EReactionSpeechType@@J@std@@V?$allocator@U?$pair@W4EReactionSpeechType@@J@std@@@2@@std@@QAEPAU?$pair@W4EReactionSpeechType@@J@2
++//   @PAU32@0@Z, the STLport 4.6.2 member spelling over the element type the caller fixes (no PDB set names it at this address;
++//   descriptive_names line), which the landed caller(s) already bind (wrong binding). The body is the shared STLport header's, emitted
++//   by an explicit instantiation (grade MATCH at HEAD probe); the row-local model is retired.
+ // CRetailVector_pod8::erase(_pod8*, _pod8*) -- move the tail down with the inlined SGI counted copy, set `last`, return the first iterator
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00680D80, oracle length 59 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+@@ -7,29 +13,9 @@
+ // Retail vector erase for 8-byte trivially-copyable elements: `last = copy(l, last, f)` with the
+ // SGI counted `__copy` inlined (the compiler folds the source pointer into an offset from the
+ // destination), then the first iterator is returned. One of 9 bodies of this shape.
+-struct SElement8 {
+-    unsigned char _body[0x8];
+-};
++#include "engine/EReactionSpeechType.h"
++#include "engine/CVectorMap.h"
++#include "stlport/fable_containers.h"
+ 
+-struct CRetailVector_pod8 {
+-    SElement8* first;
+-    SElement8* last;
+-    SElement8* end;
+-    static SElement8* Copy(SElement8* f, SElement8* l, SElement8* result)
+-    {
+-        for (long n = l - f; n > 0; --n) {
+-            *result = *f;
+-            ++f;
+-            ++result;
+-        }
+-        return result;
+-    }
+-    SElement8* erase(SElement8* f, SElement8* l);
+-};
+-
+-SElement8* CRetailVector_pod8::erase(SElement8* f, SElement8* l)
+-{
+-    SElement8* s = Copy(l, last, f);
+-    last = s;
+-    return f;
+-}
+\ No newline at end of file
++// Explicit instantiation of the shared-header template: emits the pick-any COMDAT retail 0x00680D80 is.
++template std::pair<EReactionSpeechType, long>* std::vector<std::pair<EReactionSpeechType, long>, std::allocator<std::pair<EReactionSpeechType, long> > >::erase(std::pair<EReactionSpeechType, long>*, std::pair<EReactionSpeechType, long>*);
+diff --git a/rebuild/src/compiled/00/69/CGuiControlTreePane_SortTreeRecursively_0069cdb0.cpp b/rebuild/src/compiled/00/69/CGuiControlTreePane_SortTreeRecursively_0069cdb0.cpp
+index a67764b480..6b034ba2f2 100644
+--- a/rebuild/src/compiled/00/69/CGuiControlTreePane_SortTreeRecursively_0069cdb0.cpp
++++ b/rebuild/src/compiled/00/69/CGuiControlTreePane_SortTreeRecursively_0069cdb0.cpp
+@@ -1,45 +1,13 @@
+-#include "rebuild_abi.h"
+-// Leaf: SortTreeRecursively
+-
+-// Target: 0x00436900  CGuiControlTreePane::SortTreeRecursively
+-// __fastcall (modeled as __fastcall this-only), void return.
+-//
+-// `this` [+0x0] holds a pointer to a circular list sentinel/head node.
+-// Each node: [+0x0] = next, [+0x4] = prev. The routine walks head->next
+-// deleting every node until it loops back to the head, resets the head to
+-// the empty (self-referential) state, then frees the head node itself.
+-// Callee 0x7c8114 is operator delete.
+-
+-class TreeNode
+-{ public:
+-    TreeNode* next;   // +0x0
+-    TreeNode* prev;   // +0x4
+-};
+-
+-struct TreeList
+-{
+-    TreeNode* head;   // +0x0
+-};
+-
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-void FABLE_FASTCALL SortTreeRecursively_00436900(TreeList* thisptr)
+-{
+-    TreeNode* head = thisptr->head;   // mov eax,[edi]
+-    TreeNode* cur = head->next;       // mov esi,[eax]
+-    while (cur != thisptr->head)      // cmp esi,eax / je ; loop: cmp esi,[edi] / jne
+-    {
+-        TreeNode* n = cur;            // mov eax,esi
+-        cur = cur->next;              // mov esi,[esi]
+-        free(n);    // push eax / call
+-    }
+-
+-    thisptr->head->next = thisptr->head;   // mov eax,[edi] / mov [eax],eax
+-    thisptr->head->prev = thisptr->head;   // mov eax,[edi] / mov [eax+4],eax
+-
+-    TreeNode* h = thisptr->head;      // mov edi,[edi]
+-    if (h != 0)                       // test edi,edi / je
+-    {
+-        free(h);    // push edi / call
+-    }
+-}
+\ No newline at end of file
++// Leaf: ??1?$_List_base@U?$pair@VC3DVector@@VCRGBColour@@@std@@V?$allocator@U?$pair@VC3DVector@@VCRGBColour@@@std@@@2@@std@@QAE@XZ
++// Name fix (PB1, kit PB1_TINST_1): self respelt from ?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z to
++//   ??1?$_List_base@U?$pair@VC3DVector@@VCRGBColour@@@std@@V?$allocator@U?$pair@VC3DVector@@VCRGBColour@@@std@@@2@@std@@QAE@XZ, the
++//   STLport 4.6.2 member spelling over the element type the caller fixes (no PDB set names it at this address; descriptive_names
++//   line), which the landed caller(s) already bind (wrong binding). The body is the shared STLport header's, emitted by an explicit
++//   instantiation (grade RELOCATION_MATCH at HEAD probe); the row-local model is retired.
++#include "engine/C3DVector.h"
++#include "fable_string.h"
++#include "engine/CRGBColour.h"
++#include "stlport/fable_containers.h"
++
++// Explicit instantiation of the shared-header template: emits the pick-any COMDAT retail 0x0069CDB0 is.
++template std::_List_base<std::pair<C3DVector, CRGBColour>, std::allocator<std::pair<C3DVector, CRGBColour> > >::~_List_base();
+diff --git a/rebuild/src/compiled/00/6e/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_006efe80.cpp b/rebuild/src/compiled/00/6e/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_006efe80.cpp
+index 05e18f7bb6..86b8936dba 100644
+--- a/rebuild/src/compiled/00/6e/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_006efe80.cpp
++++ b/rebuild/src/compiled/00/6e/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_006efe80.cpp
+@@ -1,11 +1,20 @@
++// Leaf: ??$__uninitialized_copy@PBV?$CCountedPointer@VCCombatSequenceBase@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCCombatSequenceBase@@@@PBV1@0PAV1@ABU__false_type@0@@Z
++// Name fix (PB1, kit PB1_TINST_1): self respelt from ?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z to ??$__uninitialized_copy@PBV?$CCount
++//   edPointer@VCCombatSequenceBase@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCCombatSequenceBase@@@@PBV1@0PAV1@ABU__false_type@0@@Z, the
++//   STLport 4.6.2 member spelling over the element type the caller fixes (no PDB set names it at this address; descriptive_names
++//   line), which the landed caller(s) already bind (wrong binding). The body is the shared STLport header's, emitted by an explicit
++//   instantiation (grade MATCH at HEAD probe); the row-local model is retired.
+ // _Uninit_copy<pair<u64-ish 8B stride, refcounted 2nd dword>>. __fastcall first=ecx,last=edx,
+ // dest+tag on stack (ret 8). base /O2 /Oy (no pragma). family len50 x31 (template 004477c0).
+-struct Elem { void* a; long* b; };
+-struct Tag {};
+-Elem* __fastcall Uninit_copy(Elem* first, Elem* last, Elem* dest, Tag t) {
+-    while (first != last) {
+-        if (dest) { dest->a=first->a; long* p=first->b; dest->b=p; if(p) ++*p; }
+-        ++first; ++dest;
+-    }
+-    return dest;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_EXPRESSION_FRAME
++#define FABLE_RETAIL_CDISKFILEWIN32
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CCountedPointer.h"
++#define FABLE_RETAIL_COMBAT_SEQUENCE_SELECTION_PASS27
++#include "engine/CCombatSequenceBase.h"
++#include "stlport/fable_containers.h"
++
++// Explicit instantiation of the shared-header template: emits the pick-any COMDAT retail 0x006EFE80 is.
++template CCountedPointer<CCombatSequenceBase>* __fastcall std::__uninitialized_copy<CCountedPointer<CCombatSequenceBase> const*, CCountedPointer<CCombatSequenceBase>*>(CCountedPointer<CCombatSequenceBase> const*, CCountedPointer<CCombatSequenceBase> const*, CCountedPointer<CCombatSequenceBase>*, std::__false_type const&);
+diff --git a/rebuild/src/compiled/00/76/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00765ad0.cpp b/rebuild/src/compiled/00/76/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00765ad0.cpp
+index 3b562ec0f6..e2f9aa1a2c 100644
+--- a/rebuild/src/compiled/00/76/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00765ad0.cpp
++++ b/rebuild/src/compiled/00/76/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00765ad0.cpp
+@@ -1,3 +1,9 @@
++// Leaf: ?_M_clear@?$vector@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@V?$allocator@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@2@@std@@IAEXXZ
++// Name fix (PB1, kit PB1_TINST_1): self respelt from ??1CRetailVector_SBufferEntry12@@QAE@XZ to ?_M_clear@?$vector@V?$vector@VC3DVec
++//   tor@@V?$allocator@VC3DVector@@@std@@@std@@V?$allocator@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@2@@std@@IAEXXZ,
++//   the STLport 4.6.2 member spelling over the element type the caller fixes (no PDB set names it at this address; descriptive_names
++//   line), which the landed caller(s) already bind (wrong binding). The body is the shared STLport header's, emitted by an explicit
++//   instantiation (grade RELOCATION_MATCH at HEAD probe); the row-local model is retired.
+ // CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12() -- destroy each 12-byte element (free its buffer when set), then free the element array
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00765AD0, oracle length 57 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+@@ -9,26 +15,8 @@
+ // null-checked), then the element array itself is freed. `last` is cached in a named local
+ // because the loop body calls. The manifest label (`Vector_DeleteAllElements_Impl`) is
+ // propagated; the classes are named by shape. One of 13 bodies.
+-extern "C" void __cdecl free(void* block);
++#include "engine/C3DVector.h"
++#include "stlport/fable_containers.h"
+ 
+-struct SBufferEntry12 {
+-    void* m_pBuffer;                       // +0
+-    unsigned char _rest[0x8];
+-    ~SBufferEntry12() { if (m_pBuffer) free(m_pBuffer); }
+-};
+-
+-struct CRetailVector_SBufferEntry12 {
+-    SBufferEntry12* first;
+-    SBufferEntry12* last;
+-    SBufferEntry12* end;
+-    ~CRetailVector_SBufferEntry12();
+-};
+-
+-CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12()
+-{
+-    SBufferEntry12* l = last;
+-    for (SBufferEntry12* p = first; p != l; ++p)
+-        p->~SBufferEntry12();
+-    if (first)
+-        free(first);
+-}
+\ No newline at end of file
++// Explicit instantiation of the shared-header template: emits the pick-any COMDAT retail 0x00765AD0 is.
++template void std::vector<std::vector<C3DVector, std::allocator<C3DVector> >, std::allocator<std::vector<C3DVector, std::allocator<C3DVector> > > >::_M_clear();
+diff --git a/rebuild/src/compiled/00/78/CRetailAllocator12_allocate_00788b96.cpp b/rebuild/src/compiled/00/78/CRetailAllocator12_allocate_00788b96.cpp
+index f862200340..3f6dddff29 100644
+--- a/rebuild/src/compiled/00/78/CRetailAllocator12_allocate_00788b96.cpp
++++ b/rebuild/src/compiled/00/78/CRetailAllocator12_allocate_00788b96.cpp
+@@ -1,22 +1,14 @@
++// Leaf: ?allocate@?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@std@@QAEPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@2@IPBX@Z
++// Name fix (PB1, kit PB1_TINST_1): self respelt from ?allocate@CRetailAllocator_12@@QAEPAUelement@1@KPBX@Z to ?allocate@?$allocator@
++//   U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@std@@QAEPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@2@IPBX@Z, the STLport
++//   4.6.2 member spelling over the element type the caller fixes (no PDB set names it at this address; descriptive_names line), which
++//   the landed caller(s) already bind (wrong binding). The body is the shared STLport header's, emitted by an explicit instantiation
++//   (grade RELOCATION_MATCH at HEAD probe); the row-local model is retired.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++#include "engine/CThing.h"
++#include "stlport/fable_containers.h"
+ #pragma optimize("s",on)
+-// CRetailAllocator_12::allocate(count, hint) -- count ? malloc(count * 12) : 0
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00788B96, oracle length 28 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,[esp+4] ; test eax,eax ; je Z ; (eax *= 12) ; push eax ; call malloc ; pop ecx ; jmp R ; Z: xor eax,eax ; R: ret 8
+-// Retail std::allocator<T>::allocate for a 12-byte element type: returns null for a zero count,
+-// else one malloc'd block (malloc @ 0x00BFEA0E, landed-trusted) of count * 12 bytes. The hint
+-// argument and `this` are unused (`ret 8`). The element type is not recoverable from the body;
+-// the allocator is named by the element size. One of 10 bodies of this shape.
+-extern "C" void* __cdecl malloc(unsigned int size);
+ 
+-struct CRetailAllocator_12 {
+-    struct element { unsigned char bytes[12]; };
+-    element* allocate(unsigned long count, const void* hint);
+-};
+-
+-CRetailAllocator_12::element* CRetailAllocator_12::allocate(unsigned long count, const void* hint)
+-{
+-    return count ? (element*)malloc(count * sizeof(element)) : 0;
+-}
+\ No newline at end of file
++// Explicit instantiation of the shared-header template: emits the pick-any COMDAT retail 0x00788B96 is.
++template std::pair<CIntelligentPointer<CThing>, long>* std::allocator<std::pair<CIntelligentPointer<CThing>, long> >::allocate(unsigned int, void const*);
+diff --git a/rebuild/src/compiled/00/78/std_fillnunsignedlongunsignedintunsignedlong_00788c87.cpp b/rebuild/src/compiled/00/78/std_fillnunsignedlongunsignedintunsignedlong_00788c87.cpp
+index 590ddabddf..1437a248e3 100644
+--- a/rebuild/src/compiled/00/78/std_fillnunsignedlongunsignedintunsignedlong_00788c87.cpp
++++ b/rebuild/src/compiled/00/78/std_fillnunsignedlongunsignedintunsignedlong_00788c87.cpp
+@@ -1,18 +1,22 @@
+ // std::fill_n<unsigned long*, unsigned int, unsigned long>(unsigned long*, unsigned int, const unsigned long&) -- STLport fill_n: writes n copies of a dword, returns the end
+-// Leaf: fill_n
++// Leaf: ??$fill_n@PAPAVCThingGameObject@@IPAV1@@std@@YIPAPAVCThingGameObject@@PAPAV1@IABQAV1@@Z
++// Name fix (PB1, kit PB1_TINST_1): self respelt from ??$fill_n@PAKIK@std@@YIPAKPAKIABK@Z to
++//   ??$fill_n@PAPAVCThingGameObject@@IPAV1@@std@@YIPAPAVCThingGameObject@@PAPAV1@IABQAV1@@Z, the STLport 4.6.2 member spelling over
++//   the element type the caller fixes (no PDB set names it at this address; descriptive_names line), which the landed caller(s)
++//   already bind (wrong binding). The body is the shared STLport header's, emitted by an explicit instantiation (grade MATCH at HEAD
++//   probe); the row-local model is retired.
+ // Retail: Fable.exe @ 0x00788C87, 23 bytes, `ret 4` (__fastcall: first in ecx, n in edx, &val on the stack); caller(s) 0x00789046.
+ // The catalog name std::_Fill_n comes from Ego_r.pdb's Dinkumware build (??$_Fill_n@PAKIK@std@@YIXPAKIABK@Z, returning void);
+ // retail is STLport, whose fill_n returns the advanced iterator: the loop runs on eax (`mov eax,ecx`) and only the
+ // returning form reproduces that. One copy per TU (no ICF across these four).
+ // Shape: size TU (val loaded once before the loop, no loop alignment padding).
++#define FABLE_RETAIL_STLP_FILL_N_FASTCALL
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#define FABLE_RETAIL_CTHINGGAMEOBJECT_HPORT_008389C0
++#include "engine/CThingGameObject.h"  // retyped onto the PDB layout; byte parity re-verified
++#include "engine/CThingGameObject.h"
+ #pragma optimize("s", on)
+-namespace std {
+-template <class OutputIter, class Size, class T> inline
+-OutputIter __fastcall fill_n(OutputIter first, Size n, const T& val)
+-{
+-    for (; n > 0; --n, ++first)
+-        *first = val;
+-    return first;
+-}
+-template unsigned long* __fastcall fill_n<unsigned long*, unsigned int, unsigned long>(unsigned long*, unsigned int, const unsigned long&);
+-}
+\ No newline at end of file
++
++// Explicit instantiation of the shared-header template: emits the pick-any COMDAT retail 0x00788C87 is.
++template CThingGameObject** __fastcall std::fill_n<CThingGameObject**, unsigned int, CThingGameObject*>(CThingGameObject**, unsigned int, CThingGameObject*const&);
+diff --git a/rebuild/src/compiled/00/7b/CRetailVectorpod8_erase_007b48e0.cpp b/rebuild/src/compiled/00/7b/CRetailVectorpod8_erase_007b48e0.cpp
+index ec80e8a9bc..50f7553fd9 100644
+--- a/rebuild/src/compiled/00/7b/CRetailVectorpod8_erase_007b48e0.cpp
++++ b/rebuild/src/compiled/00/7b/CRetailVectorpod8_erase_007b48e0.cpp
+@@ -1,3 +1,9 @@
++// Leaf: ?erase@?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAEPAVCCrimeWaitingForBribe@@PAV3@0@Z
++// Name fix (PB1, kit PB1_TINST_1): self respelt from ?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z to
++//   ?erase@?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAEPAVCCrimeWaitingForBribe@@PAV3@0@Z,
++//   the STLport 4.6.2 member spelling over the element type the caller fixes (no PDB set names it at this address; descriptive_names
++//   line), which the landed caller(s) already bind (wrong binding). The body is the shared STLport header's, emitted by an explicit
++//   instantiation (grade MATCH at HEAD probe); the row-local model is retired.
+ // CRetailVector_pod8::erase(_pod8*, _pod8*) -- move the tail down with the inlined SGI counted copy, set `last`, return the first iterator
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007B48E0, oracle length 59 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+@@ -7,29 +13,9 @@
+ // Retail vector erase for 8-byte trivially-copyable elements: `last = copy(l, last, f)` with the
+ // SGI counted `__copy` inlined (the compiler folds the source pointer into an offset from the
+ // destination), then the first iterator is returned. One of 12 bodies of this shape.
+-struct SElement8 {
+-    unsigned char _body[0x8];
+-};
++#include "engine/CCrimeWaitingForBribe.h"
++#include "engine/CPersistContext_TransferableVector.h"
++#include "stlport/fable_containers.h"
+ 
+-struct CRetailVector_pod8 {
+-    SElement8* first;
+-    SElement8* last;
+-    SElement8* end;
+-    static SElement8* Copy(SElement8* f, SElement8* l, SElement8* result)
+-    {
+-        for (long n = l - f; n > 0; --n) {
+-            *result = *f;
+-            ++f;
+-            ++result;
+-        }
+-        return result;
+-    }
+-    SElement8* erase(SElement8* f, SElement8* l);
+-};
+-
+-SElement8* CRetailVector_pod8::erase(SElement8* f, SElement8* l)
+-{
+-    SElement8* s = Copy(l, last, f);
+-    last = s;
+-    return f;
+-}
+\ No newline at end of file
++// Explicit instantiation of the shared-header template: emits the pick-any COMDAT retail 0x007B48E0 is.
++template CCrimeWaitingForBribe* std::vector<CCrimeWaitingForBribe, std::allocator<CCrimeWaitingForBribe> >::erase(CCrimeWaitingForBribe*, CCrimeWaitingForBribe*);
+diff --git a/rebuild/src/compiled/00/7d/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_007dc930.cpp b/rebuild/src/compiled/00/7d/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_007dc930.cpp
+index cc0f1a5a66..910e49b357 100644
+--- a/rebuild/src/compiled/00/7d/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_007dc930.cpp
++++ b/rebuild/src/compiled/00/7d/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_007dc930.cpp
+@@ -1,3 +1,9 @@
++// Leaf: ?_M_clear@?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@IAEXXZ
++// Name fix (PB1, kit PB1_TINST_1): self respelt from ??1CRetailVector_SBufferEntry12@@QAE@XZ to ?_M_clear@?$vector@V?$vector@PAVCCar
++//   d@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@IAEXXZ, the
++//   STLport 4.6.2 member spelling over the element type the caller fixes (no PDB set names it at this address; descriptive_names
++//   line), which the landed caller(s) already bind (wrong binding). The body is the shared STLport header's, emitted by an explicit
++//   instantiation (grade RELOCATION_MATCH at HEAD probe); the row-local model is retired.
+ // CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12() -- destroy each 12-byte element (free its buffer when set), then free the element array
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007DC930, oracle length 57 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+@@ -9,26 +15,22 @@
+ // null-checked), then the element array itself is freed. `last` is cached in a named local
+ // because the loop body calls. The manifest label (`Vector_DeleteAllElements_Impl`) is
+ // propagated; the classes are named by shape. One of 13 bodies.
+-extern "C" void __cdecl free(void* block);
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCTAVERNGAME
++#define FABLE_RETAIL_CTCTAVERNGAME_POSITIONMESH
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_CRIGHTHANDEDSET
++#define FABLE_RETAIL_CCARD_FRAMEUPDATE
++#include "stlport/fable_containers.h"
++#include "engine/C3DVector.h"
++#include "engine/CRightHandedSet.h"
++#include "engine/CCard.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/CTCTavernGame.h"
+ 
+-struct SBufferEntry12 {
+-    void* m_pBuffer;                       // +0
+-    unsigned char _rest[0x8];
+-    ~SBufferEntry12() { if (m_pBuffer) free(m_pBuffer); }
+-};
+-
+-struct CRetailVector_SBufferEntry12 {
+-    SBufferEntry12* first;
+-    SBufferEntry12* last;
+-    SBufferEntry12* end;
+-    ~CRetailVector_SBufferEntry12();
+-};
+-
+-CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12()
+-{
+-    SBufferEntry12* l = last;
+-    for (SBufferEntry12* p = first; p != l; ++p)
+-        p->~SBufferEntry12();
+-    if (first)
+-        free(first);
+-}
+\ No newline at end of file
++// Explicit instantiation of the shared-header template: emits the pick-any COMDAT retail 0x007DC930 is.
++template void std::vector<std::vector<CCard*, std::allocator<CCard*> >, std::allocator<std::vector<CCard*, std::allocator<CCard*> > > >::_M_clear();
+diff --git a/rebuild/src/compiled/00/9b/CRetailVectorpod8_erase_009b4b40.cpp b/rebuild/src/compiled/00/9b/CRetailVectorpod8_erase_009b4b40.cpp
+index 9102b9f83c..5aef8f5152 100644
+--- a/rebuild/src/compiled/00/9b/CRetailVectorpod8_erase_009b4b40.cpp
++++ b/rebuild/src/compiled/00/9b/CRetailVectorpod8_erase_009b4b40.cpp
+@@ -1,3 +1,9 @@
++// Leaf: ?erase@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEPAU?$pair@KK@2@PAU32@0@Z
++// Name fix (PB1, kit PB1_TINST_1): self respelt from ?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z to
++//   ?erase@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEPAU?$pair@KK@2@PAU32@0@Z, the STLport 4.6.2 member
++//   spelling over the element type the caller fixes (no PDB set names it at this address; descriptive_names line), which the landed
++//   caller(s) already bind (wrong binding). The body is the shared STLport header's, emitted by an explicit instantiation (grade MATCH
++//   at HEAD probe); the row-local model is retired.
+ // CRetailVector_pod8::erase(_pod8*, _pod8*) -- move the tail down with the inlined SGI counted copy, set `last`, return the first iterator
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009B4B40, oracle length 59 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+@@ -7,29 +13,7 @@
+ // Retail vector erase for 8-byte trivially-copyable elements: `last = copy(l, last, f)` with the
+ // SGI counted `__copy` inlined (the compiler folds the source pointer into an offset from the
+ // destination), then the first iterator is returned. One of 9 bodies of this shape.
+-struct SElement8 {
+-    unsigned char _body[0x8];
+-};
++#include "stlport/fable_containers.h"
+ 
+-struct CRetailVector_pod8 {
+-    SElement8* first;
+-    SElement8* last;
+-    SElement8* end;
+-    static SElement8* Copy(SElement8* f, SElement8* l, SElement8* result)
+-    {
+-        for (long n = l - f; n > 0; --n) {
+-            *result = *f;
+-            ++f;
+-            ++result;
+-        }
+-        return result;
+-    }
+-    SElement8* erase(SElement8* f, SElement8* l);
+-};
+-
+-SElement8* CRetailVector_pod8::erase(SElement8* f, SElement8* l)
+-{
+-    SElement8* s = Copy(l, last, f);
+-    last = s;
+-    return f;
+-}
+\ No newline at end of file
++// Explicit instantiation of the shared-header template: emits the pick-any COMDAT retail 0x009B4B40 is.
++template std::pair<unsigned long, unsigned long>* std::vector<std::pair<unsigned long, unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> > >::erase(std::pair<unsigned long, unsigned long>*, std::pair<unsigned long, unsigned long>*);
+diff --git a/rebuild/src/compiled/00/af/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00afe6b0.cpp b/rebuild/src/compiled/00/af/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00afe6b0.cpp
+index a7f0e6e8bc..00b49ec924 100644
+--- a/rebuild/src/compiled/00/af/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00afe6b0.cpp
++++ b/rebuild/src/compiled/00/af/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00afe6b0.cpp
+@@ -1,3 +1,9 @@
++// Leaf: ?_M_clear@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@IAEXXZ
++// Name fix (PB1, kit PB1_TINST_1): self respelt from ??1CRetailVector_SBufferEntry12@@QAE@XZ to
++//   ?_M_clear@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@IAEXXZ, the STLport 4.6.2 member spelling over the element
++//   type the caller fixes (no PDB set names it at this address; descriptive_names line), which the landed caller(s) already bind
++//   (wrong binding). The body is the shared STLport header's, emitted by an explicit instantiation (grade RELOCATION_MATCH at HEAD
++//   probe); the row-local model is retired.
+ // CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12() -- destroy each 12-byte element (free its buffer when set), then free the element array
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AFE6B0, oracle length 57 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+@@ -9,26 +15,8 @@
+ // null-checked), then the element array itself is freed. `last` is cached in a named local
+ // because the loop body calls. The manifest label (`Vector_DeleteAllElements_Impl`) is
+ // propagated; the classes are named by shape. One of 13 bodies.
+-extern "C" void __cdecl free(void* block);
++#include "engine/CArray.h"
++#include "stlport/fable_containers.h"
+ 
+-struct SBufferEntry12 {
+-    void* m_pBuffer;                       // +0
+-    unsigned char _rest[0x8];
+-    ~SBufferEntry12() { if (m_pBuffer) free(m_pBuffer); }
+-};
+-
+-struct CRetailVector_SBufferEntry12 {
+-    SBufferEntry12* first;
+-    SBufferEntry12* last;
+-    SBufferEntry12* end;
+-    ~CRetailVector_SBufferEntry12();
+-};
+-
+-CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12()
+-{
+-    SBufferEntry12* l = last;
+-    for (SBufferEntry12* p = first; p != l; ++p)
+-        p->~SBufferEntry12();
+-    if (first)
+-        free(first);
+-}
+\ No newline at end of file
++// Explicit instantiation of the shared-header template: emits the pick-any COMDAT retail 0x00AFE6B0 is.
++template void std::vector<CArray<long>, std::allocator<CArray<long> > >::_M_clear();
+diff --git a/rebuild/src/compiled/00/bc/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00bcda90.cpp b/rebuild/src/compiled/00/bc/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00bcda90.cpp
+index 12f5831c02..28299d4b67 100644
+--- a/rebuild/src/compiled/00/bc/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00bcda90.cpp
++++ b/rebuild/src/compiled/00/bc/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00bcda90.cpp
+@@ -1,3 +1,9 @@
++// Leaf: ?_M_clear@?$vector@V?$CArray@VC3DVector@@@@V?$allocator@V?$CArray@VC3DVector@@@@@std@@@std@@IAEXXZ
++// Name fix (PB1, kit PB1_TINST_1): self respelt from ??1CRetailVector_SBufferEntry12@@QAE@XZ to
++//   ?_M_clear@?$vector@V?$CArray@VC3DVector@@@@V?$allocator@V?$CArray@VC3DVector@@@@@std@@@std@@IAEXXZ, the STLport 4.6.2 member
++//   spelling over the element type the caller fixes (no PDB set names it at this address; descriptive_names line), which the landed
++//   caller(s) already bind (wrong binding). The body is the shared STLport header's, emitted by an explicit instantiation (grade
++//   RELOCATION_MATCH at HEAD probe); the row-local model is retired.
+ // CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12() -- destroy each 12-byte element (free its buffer when set), then free the element array
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BCDA90, oracle length 57 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+@@ -9,26 +15,9 @@
+ // null-checked), then the element array itself is freed. `last` is cached in a named local
+ // because the loop body calls. The manifest label (`Vector_DeleteAllElements_Impl`) is
+ // propagated; the classes are named by shape. One of 13 bodies.
+-extern "C" void __cdecl free(void* block);
++#include "engine/CArray.h"
++#include "engine/C3DVector.h"
++#include "stlport/fable_containers.h"
+ 
+-struct SBufferEntry12 {
+-    void* m_pBuffer;                       // +0
+-    unsigned char _rest[0x8];
+-    ~SBufferEntry12() { if (m_pBuffer) free(m_pBuffer); }
+-};
+-
+-struct CRetailVector_SBufferEntry12 {
+-    SBufferEntry12* first;
+-    SBufferEntry12* last;
+-    SBufferEntry12* end;
+-    ~CRetailVector_SBufferEntry12();
+-};
+-
+-CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12()
+-{
+-    SBufferEntry12* l = last;
+-    for (SBufferEntry12* p = first; p != l; ++p)
+-        p->~SBufferEntry12();
+-    if (first)
+-        free(first);
+-}
+\ No newline at end of file
++// Explicit instantiation of the shared-header template: emits the pick-any COMDAT retail 0x00BCDA90 is.
++template void std::vector<CArray<C3DVector>, std::allocator<CArray<C3DVector> > >::_M_clear();
+diff --git a/rebuild/src/compiled/00/f2/CRetailVectorpoly0x38_CRetailVectorpoly0x38_00f25ac0.cpp b/rebuild/src/compiled/00/f2/CRetailVectorpoly0x38_CRetailVectorpoly0x38_00f25ac0.cpp
+index 743c3561db..a5f1958e5d 100644
+--- a/rebuild/src/compiled/00/f2/CRetailVectorpoly0x38_CRetailVectorpoly0x38_00f25ac0.cpp
++++ b/rebuild/src/compiled/00/f2/CRetailVectorpoly0x38_CRetailVectorpoly0x38_00f25ac0.cpp
+@@ -1,3 +1,9 @@
++// Leaf: ?_M_clear@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@IAEXXZ
++// Name fix (PB1, kit PB1_TINST_1): self respelt from ??1CRetailVector_poly0x38@@QAE@XZ to
++//   ?_M_clear@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@IAEXXZ, the STLport 4.6.2 member spelling over the
++//   element type the caller fixes (no PDB set names it at this address; descriptive_names line), which the landed caller(s) already
++//   bind (wrong binding). The body is the shared STLport header's, emitted by an explicit instantiation (grade RELOCATION_MATCH at
++//   HEAD probe); the row-local model is retired.
+ // CRetailVector_poly0x38::~CRetailVector_poly0x38() -- destroys the polymorphic 0x38-byte elements through vtable slot 0, frees the buffer
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F25AC0, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+@@ -9,26 +15,11 @@
+ // storage is not freed) runs over [first, last), then the buffer is released with free
+ // @ 0x00BFEA14 (null-checked). The element type is only known by its size and virtual
+ // destructor. One of 19 bodies of this shape.
+-extern "C" void __cdecl free(void* block);
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#include "engine/CArenaRoundDef.h"
++#include "stlport/fable_containers.h"
+ 
+-struct CPolyElement {
+-    virtual ~CPolyElement();
+-    unsigned char _body[0x38 - 4];
+-};
+-
+-struct CRetailVector_poly0x38 {
+-    CPolyElement* first;
+-    CPolyElement* last;
+-    CPolyElement* end;
+-    ~CRetailVector_poly0x38();
+-};
+-
+-CRetailVector_poly0x38::~CRetailVector_poly0x38()
+-{
+-    CPolyElement* p = first;
+-    CPolyElement* stop = last;             // named local: retail keeps `last` in a register across the virtual calls
+-    for (; p != stop; ++p)
+-        p->~CPolyElement();
+-    if (first)
+-        free(first);
+-}
+\ No newline at end of file
++// Explicit instantiation of the shared-header template: emits the pick-any COMDAT retail 0x00F25AC0 is.
++template void std::vector<CArenaRoundDef, std::allocator<CArenaRoundDef> >::_M_clear();
+diff --git a/rebuild/src/compiled/00/f2/CRetailVectorpoly0x38_CRetailVectorpoly0x38_00f26d70.cpp b/rebuild/src/compiled/00/f2/CRetailVectorpoly0x38_CRetailVectorpoly0x38_00f26d70.cpp
+index 553d135411..3e9050582a 100644
+--- a/rebuild/src/compiled/00/f2/CRetailVectorpoly0x38_CRetailVectorpoly0x38_00f26d70.cpp
++++ b/rebuild/src/compiled/00/f2/CRetailVectorpoly0x38_CRetailVectorpoly0x38_00f26d70.cpp
+@@ -1,3 +1,9 @@
++// Leaf: ?_M_clear@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@IAEXXZ
++// Name fix (PB1, kit PB1_TINST_1): self respelt from ??1CRetailVector_poly0x38@@QAE@XZ to
++//   ?_M_clear@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@IAEXXZ, the STLport 4.6.2 member spelling
++//   over the element type the caller fixes (no PDB set names it at this address; descriptive_names line), which the landed caller(s)
++//   already bind (wrong binding). The body is the shared STLport header's, emitted by an explicit instantiation (grade
++//   RELOCATION_MATCH at HEAD probe); the row-local model is retired.
+ // CRetailVector_poly0x38::~CRetailVector_poly0x38() -- destroys the polymorphic 0x38-byte elements through vtable slot 0, frees the buffer
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F26D70, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+@@ -9,26 +15,14 @@
+ // storage is not freed) runs over [first, last), then the buffer is released with free
+ // @ 0x00BFEA14 (null-checked). The element type is only known by its size and virtual
+ // destructor. One of 19 bodies of this shape.
+-extern "C" void __cdecl free(void* block);
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CHEROSOULSROUNDDEF_IMPLICIT_DTOR
++#define FABLE_RETAIL_CHEROSOULSWAVEDEF_DEF_VIRTUALS
++#include "engine/CHeroSoulsWaveDef.h"
++#include "engine/CHeroSoulsRoundDef.h"
++#include "stlport/fable_containers.h"
+ 
+-struct CPolyElement {
+-    virtual ~CPolyElement();
+-    unsigned char _body[0x38 - 4];
+-};
+-
+-struct CRetailVector_poly0x38 {
+-    CPolyElement* first;
+-    CPolyElement* last;
+-    CPolyElement* end;
+-    ~CRetailVector_poly0x38();
+-};
+-
+-CRetailVector_poly0x38::~CRetailVector_poly0x38()
+-{
+-    CPolyElement* p = first;
+-    CPolyElement* stop = last;             // named local: retail keeps `last` in a register across the virtual calls
+-    for (; p != stop; ++p)
+-        p->~CPolyElement();
+-    if (first)
+-        free(first);
+-}
+\ No newline at end of file
++// Explicit instantiation of the shared-header template: emits the pick-any COMDAT retail 0x00F26D70 is.
++template void std::vector<CHeroSoulsRoundDef, std::allocator<CHeroSoulsRoundDef> >::_M_clear();
+diff --git a/rebuild/src/compiled/00/f2/global_EHepilog3_00f285c0.cpp b/rebuild/src/compiled/00/f2/global_EHepilog3_00f285c0.cpp
+index 60027d1060..e057eadd50 100644
+--- a/rebuild/src/compiled/00/f2/global_EHepilog3_00f285c0.cpp
++++ b/rebuild/src/compiled/00/f2/global_EHepilog3_00f285c0.cpp
+@@ -1,7 +1,15 @@
++// Leaf: ??0?$_STLP_alloc_proxy@PAVCArenaCreatureDef@@V1@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAE@ABV?$allocator@VCArenaCreatureDef@@@1@PAVCArenaCreatureDef@@@Z
++// Name fix (PB1, kit PB1_TINST_1): self respelt from ?Init@T@@QAEPAU1@HH@Z to ??0?$_STLP_alloc_proxy@PAVCArenaCreatureDef@@V1@V?$all
++//   ocator@VCArenaCreatureDef@@@std@@@std@@QAE@ABV?$allocator@VCArenaCreatureDef@@@1@PAVCArenaCreatureDef@@@Z, the STLport 4.6.2
++//   member spelling over the element type the caller fixes (no PDB set names it at this address; descriptive_names line), which the
++//   landed caller(s) already bind (wrong binding). The body is the shared STLport header's, emitted by an explicit instantiation
++//   (grade MATCH at HEAD probe); the row-local model is retired.
+ // Store the SECOND stack argument at this+0 and return `this`; the first is
+ // unused. __fastcall this=ecx (ret 8).
+-struct T {
+-    int field;
+-    T* Init(int unused, int value);
+-};
+-T* T::Init(int unused, int value) { this->field = value; return this; }
+\ No newline at end of file
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/CArenaCreatureDef.h"
++
++// Explicit instantiation of the shared-header template: emits the pick-any COMDAT retail 0x00F285C0 is.
++template std::_STLP_alloc_proxy<CArenaCreatureDef*, CArenaCreatureDef, std::allocator<CArenaCreatureDef> >::_STLP_alloc_proxy(std::allocator<CArenaCreatureDef> const&, CArenaCreatureDef*);
+diff --git a/rebuild/src/compiled/00/f2/global_EHepilog3_00f28e00.cpp b/rebuild/src/compiled/00/f2/global_EHepilog3_00f28e00.cpp
+index 60027d1060..34acf5e0f7 100644
+--- a/rebuild/src/compiled/00/f2/global_EHepilog3_00f28e00.cpp
++++ b/rebuild/src/compiled/00/f2/global_EHepilog3_00f28e00.cpp
+@@ -1,7 +1,15 @@
++// Leaf: ??0?$_STLP_alloc_proxy@PAVCHeroSoulsCreatureDef@@V1@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@QAE@ABV?$allocator@VCHeroSoulsCreatureDef@@@1@PAVCHeroSoulsCreatureDef@@@Z
++// Name fix (PB1, kit PB1_TINST_1): self respelt from ?Init@T@@QAEPAU1@HH@Z to ??0?$_STLP_alloc_proxy@PAVCHeroSoulsCreatureDef@@V1@V?
++//   $allocator@VCHeroSoulsCreatureDef@@@std@@@std@@QAE@ABV?$allocator@VCHeroSoulsCreatureDef@@@1@PAVCHeroSoulsCreatureDef@@@Z, the
++//   STLport 4.6.2 member spelling over the element type the caller fixes (no PDB set names it at this address; descriptive_names
++//   line), which the landed caller(s) already bind (wrong binding). The body is the shared STLport header's, emitted by an explicit
++//   instantiation (grade MATCH at HEAD probe); the row-local model is retired.
+ // Store the SECOND stack argument at this+0 and return `this`; the first is
+ // unused. __fastcall this=ecx (ret 8).
+-struct T {
+-    int field;
+-    T* Init(int unused, int value);
+-};
+-T* T::Init(int unused, int value) { this->field = value; return this; }
+\ No newline at end of file
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#include "engine/CHeroSoulsCreatureDef.h"
++#include "stlport/fable_containers.h"
++
++// Explicit instantiation of the shared-header template: emits the pick-any COMDAT retail 0x00F28E00 is.
++template std::_STLP_alloc_proxy<CHeroSoulsCreatureDef*, CHeroSoulsCreatureDef, std::allocator<CHeroSoulsCreatureDef> >::_STLP_alloc_proxy(std::allocator<CHeroSoulsCreatureDef> const&, CHeroSoulsCreatureDef*);
+diff --git a/rebuild/src/compiled/00/f3/global_EHepilog3_00f351e0.cpp b/rebuild/src/compiled/00/f3/global_EHepilog3_00f351e0.cpp
+index 60027d1060..bbbbd7781c 100644
+--- a/rebuild/src/compiled/00/f3/global_EHepilog3_00f351e0.cpp
++++ b/rebuild/src/compiled/00/f3/global_EHepilog3_00f351e0.cpp
+@@ -1,7 +1,15 @@
++// Leaf: ??0?$_STLP_alloc_proxy@PAVCArenaWaveDef@@V1@V?$allocator@VCArenaWaveDef@@@std@@@std@@QAE@ABV?$allocator@VCArenaWaveDef@@@1@PAVCArenaWaveDef@@@Z
++// Name fix (PB1, kit PB1_TINST_1): self respelt from ?Init@T@@QAEPAU1@HH@Z to ??0?$_STLP_alloc_proxy@PAVCArenaWaveDef@@V1@V?$allocat
++//   or@VCArenaWaveDef@@@std@@@std@@QAE@ABV?$allocator@VCArenaWaveDef@@@1@PAVCArenaWaveDef@@@Z, the STLport 4.6.2 member spelling over
++//   the element type the caller fixes (no PDB set names it at this address; descriptive_names line), which the landed caller(s)
++//   already bind (wrong binding). The body is the shared STLport header's, emitted by an explicit instantiation (grade MATCH at HEAD
++//   probe); the row-local model is retired.
+ // Store the SECOND stack argument at this+0 and return `this`; the first is
+ // unused. __fastcall this=ecx (ret 8).
+-struct T {
+-    int field;
+-    T* Init(int unused, int value);
+-};
+-T* T::Init(int unused, int value) { this->field = value; return this; }
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE
++#include "stlport/fable_containers.h"
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CArenaWaveDef.h"
++
++// Explicit instantiation of the shared-header template: emits the pick-any COMDAT retail 0x00F351E0 is.
++template std::_STLP_alloc_proxy<CArenaWaveDef*, CArenaWaveDef, std::allocator<CArenaWaveDef> >::_STLP_alloc_proxy(std::allocator<CArenaWaveDef> const&, CArenaWaveDef*);
+diff --git a/rebuild/src/compiled/00/f3/global_EHepilog3_00f359e0.cpp b/rebuild/src/compiled/00/f3/global_EHepilog3_00f359e0.cpp
+index 60027d1060..455428568d 100644
+--- a/rebuild/src/compiled/00/f3/global_EHepilog3_00f359e0.cpp
++++ b/rebuild/src/compiled/00/f3/global_EHepilog3_00f359e0.cpp
+@@ -1,7 +1,16 @@
++// Leaf: ??0?$_STLP_alloc_proxy@PAVCHeroSoulsWaveDef@@V1@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAE@ABV?$allocator@VCHeroSoulsWaveDef@@@1@PAVCHeroSoulsWaveDef@@@Z
++// Name fix (PB1, kit PB1_TINST_1): self respelt from ?Init@T@@QAEPAU1@HH@Z to ??0?$_STLP_alloc_proxy@PAVCHeroSoulsWaveDef@@V1@V?$all
++//   ocator@VCHeroSoulsWaveDef@@@std@@@std@@QAE@ABV?$allocator@VCHeroSoulsWaveDef@@@1@PAVCHeroSoulsWaveDef@@@Z, the STLport 4.6.2
++//   member spelling over the element type the caller fixes (no PDB set names it at this address; descriptive_names line), which the
++//   landed caller(s) already bind (wrong binding). The body is the shared STLport header's, emitted by an explicit instantiation
++//   (grade MATCH at HEAD probe); the row-local model is retired.
+ // Store the SECOND stack argument at this+0 and return `this`; the first is
+ // unused. __fastcall this=ecx (ret 8).
+-struct T {
+-    int field;
+-    T* Init(int unused, int value);
+-};
+-T* T::Init(int unused, int value) { this->field = value; return this; }
+\ No newline at end of file
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CHEROSOULSWAVEDEF_IMPLICIT_DTOR
++#define FABLE_RETAIL_CHEROSOULSWAVEDEF_DEF_VIRTUALS
++#include "engine/CHeroSoulsWaveDef.h"
++#include "stlport/fable_containers.h"
++
++// Explicit instantiation of the shared-header template: emits the pick-any COMDAT retail 0x00F359E0 is.
++template std::_STLP_alloc_proxy<CHeroSoulsWaveDef*, CHeroSoulsWaveDef, std::allocator<CHeroSoulsWaveDef> >::_STLP_alloc_proxy(std::allocator<CHeroSoulsWaveDef> const&, CHeroSoulsWaveDef*);
