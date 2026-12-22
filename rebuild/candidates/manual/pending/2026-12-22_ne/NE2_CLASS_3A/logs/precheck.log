@@ -1,0 +1,58 @@
+pre-check at b5854b9d4c
+[step 0] 02:36:19 +1s
+[step 0b] 02:36:44 +26s
+[step 0e] 02:36:44 +26s
+header snapshot: 74 staged sources / tests (0 new); HDR_AS_HEAD 5 rows
+[step 1] 02:36:46 +28s
+include_gate: 74 changed path(s), 35 includer line(s) (0 not carried, 0 flags_differ); 35 src/compiled include(s) checked in 148 file(s)
+placeholder_gate: 74 staged files, 0 new placeholder identifiers
+[step 1e] 02:37:13 +55s
+header policy: 74 staged sources / tests, 0 gained warnings, 4 notes (HDR_GATE.txt)
+[step 1b] 02:37:14 +56s
+catalog edits 4
+oracle edits 4
+rows: 0; owners: 74
+[step 2] 02:37:14 +56s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+relabel 4 rows
+manifest gaps added 0 of 0
+flags pre-existing (Flags line as at HEAD, catalog not edited)
+  30
+  ('012164e0', "source '' catalog '/EHsc'")
+  ('01216500', "source '' catalog '/EHsc'")
+  ('01216520', "source '' catalog '/EHsc'")
+  ('01216540', "source '' catalog '/EHsc'")
+  ('01216560', "source '' catalog '/EHsc'")
+  ('01216580', "source '' catalog '/EHsc'")
+  ('01216588', "source '' catalog '/EHsc'")
+  ('012165b0', "source '' catalog '/EHsc'")
+  ('012165b8', "source '' catalog '/EHsc'")
+  ('012165c3', "source '' catalog '/EHsc'")
+  ('012165ce', "source '' catalog '/EHsc'")
+  ('012165dc', "source '' catalog '/EHsc'")
+  ('012165ea', "source '' catalog '/EHsc'")
+  ('012165f8', "source '' catalog '/EHsc'")
+  ('01216606', "source '' catalog '/EHsc'")
+  ('0121661e', "source '' catalog '/EHsc'")
+  ('01216640', "source '' catalog '/EHsc'")
+  ('01216648', "source '' catalog '/EHsc'")
+  ('01216653', "source '' catalog '/EHsc'")
+  ('0121665e', "source '' catalog '/EHsc'")
+flags bad 0
+manifest bad []
+[step 3] 02:37:21 +63s
+table lines 21 to apply; 0 adds already in the table
+{'delete': 14, 'add': 7} misses 0
+multi-target before 39 after 39 new []
+self_symbols lines added 3 replaced (in-place rows) 2
+descriptive lines added/replaced 7 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 877, now 878; widened or new 0
+respelt selves 5; descriptive lines left on an old spelling 0
+[step 3b] 02:37:23 +65s
+# residual binders: 0
+[step 8] 02:37:49 +91s
+moves 8 expected 8
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 02:38:13 +115s
+KIT_NE2_CLASS_3A_PRECHECK_PASS

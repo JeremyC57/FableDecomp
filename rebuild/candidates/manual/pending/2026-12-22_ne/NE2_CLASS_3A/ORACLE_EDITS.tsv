@@ -1,0 +1,5 @@
+address	field	old	new
+00c74360	name	CreateSharedOps	CReverbDspProcessor::CreateProcessor
+00c74420	name	CVtable_012bf050::CVtable_012bf050	CReverbDspProcessor::CReverbDspProcessor
+00c74450	name	CVtable_012bf050::~CVtable_012bf050	CReverbDspProcessor::~CReverbDspProcessor
+00c74480	name	CVtable_012BF050::`scalar deleting destructor'	CReverbDspProcessor::`scalar deleting destructor'

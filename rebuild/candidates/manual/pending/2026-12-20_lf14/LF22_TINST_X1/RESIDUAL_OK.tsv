@@ -1,0 +1,5 @@
+symbol	reason
+??0CBaseIntelligentPointer@FableFill_006a3220@@QAE@XZ	respell_batch: the text census greps `CBaseIntelligentPointer::CBaseIntelligentPointer`, which also matches 600 other landed rows and 401 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A01B10
+?SetPItem@CBaseIntelligentPointer@FableFill_006a3220@@QAEXPAVCBaseObject@2@@Z	respell_batch: the text census greps `CBaseIntelligentPointer::SetPItem`, which also matches 582 other landed rows and 365 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A01B90
+?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	respell_batch: the text census greps `?::?`, which also matches 17 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0098BFF0
+?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	respell_batch: the text census greps `?::?`, which also matches 17 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00AA8F00

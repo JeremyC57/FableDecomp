@@ -1,0 +1,3 @@
+symbol	reason
+?s_pOps@CDspObject@@2PAVCDspOps@@A	respell_batch: the text census greps `CDspObject::s_pOps`, which also matches 0 other landed rows and 5 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0143CCDC
+?s_refCount@CDspObject@@2JA	respell_batch: the text census greps `CDspObject::s_refCount`, which also matches 0 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0143CCE0

@@ -24,7 +24,7 @@ preprocessed text changed; a warm cache turns the census into preprocessing.
 Each new entry drops the row's older entries beyond the newest ORPHAN_CACHE_KEEP (default 2), so the cache stays near one entry a row
 (about 5 KB each; 8,400 rows were 45 MB).
 Env: ORPHAN_JOBS (parallel work, default 3), ORPHAN_CACHE, ORPHAN_CACHE_KEEP."""
-import csv, hashlib, os, re, subprocess, sys
+import csv, hashlib, os, random, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 KD = os.path.dirname(os.path.abspath(__file__)); CO = os.path.dirname(KD); LT = os.path.dirname(CO)
 sys.path.insert(0, CO); sys.path.insert(0, os.path.join(LT, 'pk_all'))
@@ -135,18 +135,35 @@ def op_rx(sym):
     return (re.compile(sp + op + r'\s*\([^;{}]*\)\s*(?:const\s*)?(?:throw\s*\([^)]*\)\s*)?\{'),
             re.compile(sp + op + r'\s*\('))
 STUB = os.path.join(os.environ.get('S', ''), 'stubinc_equiv'); os.makedirs(STUB, exist_ok=True); INC = os.path.abspath('rebuild/include')
-PPT = {}
+PPT = {}; DEPS = {}
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import ppcache
+PC = ppcache.Cache()   # rows whose sources, headers and flags are unchanged are not preprocessed again (ppcache.py)
 def pptext(a):   # equiv_check.py's pp(): gcc cpp text of the source, whitespace collapsed, the tree path neutralised (memoised)
     if a in PPT: return PPT[a]
     f = 'rebuild/src/compiled/' + ent[a]['Source']
     args = ['cpp', '-P', '-nostdinc', '-undef', '-D_MSC_VER=1310', '-D_M_IX86=600', '-D_WIN32', '-x', 'c++', '-I', INC, '-I', STUB, '-idirafter', INC, f]
+    fd, dep = tempfile.mkstemp(suffix='.d'); os.close(fd); args += ['-MD', '-MF', dep]
     for _ in range(60):
         r = subprocess.run(args, capture_output=True, text=True, errors='replace'); m = re.search(r"fatal error: ([^:\n]+): No such file", r.stderr)
         if not m: break
         q = os.path.join(STUB, m.group(1).strip())
         if '..' in q: break
         os.makedirs(os.path.dirname(q), exist_ok=True); open(q, 'a').close()
+    cwd = os.path.abspath('.') + os.sep; ds = [x[len(cwd):] if x.startswith(cwd) else x for x in ppcache.parse_deps(open(dep, errors='replace').read())]; os.unlink(dep)
+    DEPS[a] = sorted(set(ds)) if r.returncode == 0 and ds else None   # a failed preprocessing is never remembered
     PPT[a] = ' '.join(r.stdout.split()).replace(os.path.abspath('.'), 'TREE'); return PPT[a]
+def fullkey(a):   # the cache key: the preprocessed text plus the catalog flags and the source path
+    f = 'rebuild/src/compiled/' + ent[a]['Source']
+    c = ent[a].get('Compiler', '')   # cc.py compiles a row with its catalog toolset (2026-12-19); '' keeps the earlier keys valid
+    return hashlib.sha1((pptext(a) + '\n##FLAGS##\n' + ent[a].get('CompilerFlags', '') + '\n' + f + ('\n##TOOLSET##' + c if c else '')).encode()).hexdigest()
+def ident(a): return ['cpp -P 1310 600 WIN32 v1', os.path.basename(STUB), ent[a]['Source'], ent[a].get('CompilerFlags', ''), ent[a].get('Compiler', '')]
+RX = {}   # row -> {pattern: found}, for this run
+def record(a): PC.save(a, dict(ident=ident(a), names=PC.fp, deps=[[d, PC.filesha(d)] for d in DEPS[a]], key=fullkey(a), rx=RX.get(a, {}))) if DEPS.get(a) else None
+def found(a, rx):   # rx found in the row's preprocessed text
+    r = PC.find(a, ident(a)) if a not in PPT else None
+    if r and rx.pattern in r['rx']: PC.hits += 1; PC.used.append((a, r)); return r['rx'][rx.pattern]
+    if r: RX.setdefault(a, {}).update(r['rx'])
+    v = bool(rx.search(pptext(a))); RX.setdefault(a, {})[rx.pattern] = v; PC.misses += 1; record(a); return v
 def raw(a):
     try: return open('rebuild/src/compiled/' + ent[a]['Source'], encoding='utf-8', errors='replace').read()
     except OSError: return ''
@@ -157,7 +174,7 @@ for s in gone:
     rx = op_rx(s)
     if rx and c:
         with ThreadPoolExecutor(int(os.environ.get('ORPHAN_JOBS', '3'))) as ex:
-            keep = [a for a, k in zip(sorted(c), ex.map(lambda a: bool(rx[1].search(raw(a)) or rx[0].search(pptext(a))), sorted(c))) if k]
+            keep = [a for a, k in zip(sorted(c), ex.map(lambda a: bool(rx[1].search(raw(a)) or found(a, rx[0])), sorted(c))) if k]
         narrow[s] = (len(c), len(keep)); c = set(keep)
     c |= {w for w in hwit.get(s, ()) if w in ent}
     for a in c - rows: cand.setdefault(a, set()).add(s)
@@ -196,10 +213,10 @@ def compile_row(a, o):
         r = subprocess.run(cmd, capture_output=True, text=True)
     return r.returncode == 0 and os.path.exists(o)
 CACHE = os.environ.get('ORPHAN_CACHE') or os.path.join(os.environ.get('S', ''), 'orphan_cache'); os.makedirs(CACHE, exist_ok=True); KEEP = int(os.environ.get('ORPHAN_CACHE_KEEP', '2'))
-def ppkey(a):   # the cache key: the preprocessed text plus the catalog flags and the source path
-    f = 'rebuild/src/compiled/' + ent[a]['Source']
-    c = ent[a].get('Compiler', '')   # cc.py compiles a row with its catalog toolset (2026-12-19); '' keeps the earlier keys valid
-    return hashlib.sha1((pptext(a) + '\n##FLAGS##\n' + ent[a].get('CompilerFlags', '') + '\n' + f + ('\n##TOOLSET##' + c if c else '')).encode()).hexdigest()
+def ppkey(a):   # fullkey(a), remembered while the row's inputs are unchanged
+    r = PC.find(a, ident(a)) if a not in PPT else None
+    if r: PC.hits += 1; PC.used.append((a, r)); return r['key']
+    k = fullkey(a); PC.misses += 1; record(a); return k
 stat = {'hit': 0, 'compiled': 0}
 def symbols(a):
     k = os.path.join(CACHE, f'{a}.{ppkey(a)}.tsv')
@@ -232,6 +249,12 @@ def one(a):
     if o and os.path.exists(o): os.remove(o)
     return res
 with ThreadPoolExecutor(int(os.environ.get('ORPHAN_JOBS', '3'))) as ex: allres = [x for r in ex.map(one, sorted(cand)) for x in r]
+smp = random.sample(PC.used, min(len(PC.used), int(os.environ.get('PPCACHE_VERIFY', '25'))))
+def wrong(x):   # a used record against a fresh preprocessing
+    a, r = x; pptext(a); return a if fullkey(a) != r['key'] or any(bool(re.search(p, PPT[a])) != v for p, v in r['rx'].items()) else None
+with ThreadPoolExecutor(int(os.environ.get('ORPHAN_JOBS', '3'))) as ex: wr = [a for a in ex.map(wrong, smp) if a]
+print(f'orphan check: preprocessor cache {PC.hits} hits, {PC.misses} preprocessed, {len(smp)} hits repeated in full, {len(wr)} differ')
+if wr: sys.exit('orphan check: STALE preprocessor cache for ' + ' '.join(wr) + f'; remove {PC.d} and report it')
 with open(os.path.join(out, 'ORPHANS.tsv'), 'w') as f:
     f.write('symbol\trow\tuse\tverdict\n'); [f.write('\t'.join(x) + '\n') for x in sorted(allres)]
 bad = [x for x in allres if not x[3].startswith('booked addr') and not x[3].startswith('booked emitter')]

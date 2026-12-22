@@ -1,0 +1,12 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00c74360	HAND	binding	binding	respell_existing_model	?CreateProcessor@CReverbDspProcessor@@AAE_NXZ	00c74420	
+00c74360	HAND	self	self	respell_existing_model	?CreateProcessor@CReverbDspProcessor@@AAE_NXZ	00c74360	
+00c74420	HAND	binding	binding	respell_existing_model	??0CReverbDspProcessor@@QAE@XZ	00c69660,00c69720,00c697a0,00c69880,00c698d0,00c6a280,00c6a650,00c75530,00c75980,00c77440	
+00c74420	HAND	self	self	respell_existing_model	??0CReverbDspProcessor@@QAE@XZ	00c74420	
+00c74450	HAND	binding	binding	respell_existing_model	??1CReverbDspProcessor@@UAE@XZ	00c69680,00c69740,00c697c0,00c698a0,00c69930,00c69990,00c6a2e0,00c6a340,00c6a780,00c775a0,012164e0,01216500,01216520,01216540,01216560,01216580,012167f0,01216810	
+00c74450	HAND	self	self	respell_existing_model	??1CReverbDspProcessor@@UAE@XZ	00c74450	
+00c74480	HAND	self	self	respell_existing_model	??_GCReverbDspProcessor@@UAEPAXI@Z	00c74480	
+00c763d0	HAND	binding	binding	respell_existing_model	??3CReverbFns@@SAXPAX@Z	00c74450,00c74480	
+012bf050	HAND	binding	binding	respell_existing_model	??_7CReverbDspProcessor@@6B@	00c74420,00c74450,00c74480	
+0143ccdc	HAND	binding	binding	respell_existing_model	?m_pDSP@CReverbDspProcessor@@1PAVCReverbFns@@A	00c6a8b0,00c74360,00c74420,00c74450,00c74480	
+0143cce0	HAND	binding	binding	respell_existing_model	?m_iDSP_ResourceCount@CReverbDspProcessor@@1HA	00c6a8b0,00c74360,00c74420,00c74450,00c74480	

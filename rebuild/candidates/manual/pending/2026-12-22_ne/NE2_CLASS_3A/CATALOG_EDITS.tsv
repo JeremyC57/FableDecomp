@@ -1,0 +1,5 @@
+address	field	old	new	evidence
+00c74360	Module	_global	CReverbDspProcessor	GameCODA 2.10 CODAApi.lib ReverbDspModule.obj: same instructions and references
+00c74420	Module	CVtable_012bf050	CReverbDspProcessor	GameCODA 2.10 CODAApi.lib ReverbDspModule.obj: same instructions and references
+00c74450	Module	CVtable_012bf050	CReverbDspProcessor	GameCODA 2.10 CODAApi.lib ReverbDspModule.obj: same instructions and references
+00c74480	Module	CVtable_012BF050	CReverbDspProcessor	GameCODA 2.10 CODAApi.lib ReverbDspModule.obj: same instructions and references
