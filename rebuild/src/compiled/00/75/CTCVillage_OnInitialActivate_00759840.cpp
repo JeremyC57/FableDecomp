@@ -1,29 +1,15 @@
-// Byte-exact reconstruction of CTCVillage::OnInitialActivate @ 0x004bbbe0
-// Leaf: OnInitialActivate
-
-struct CInner;
-
-// __fastcall/__fastcall member on the inner object:
-//   ecx = inner (self->m0), edx = self->m4, stack = byte value.
-extern void __fastcall InnerActivate_007597c0(CInner* self, void* p, unsigned char flag);
-
-class CTCVillage
-{ public:
-    CInner* m0;        // +0x00  -> ecx for the call
-    void*   ParentThing;        // +0x04  -> edx for the call
-    unsigned char ToBeRemoved;  // +0x08
-    unsigned char IsInGlobalUpdateTCs;  // +0x09
-    unsigned char ma;  // +0x0a
-    unsigned char mb;  // +0x0b
-    unsigned char mc;  // +0x0c  pushed byte arg
-    unsigned char md;  // +0x0d  guard flag
-};
-
-void __fastcall OnInitialActivate(CTCVillage* self)
-{
-    if (self->md)
-    {
-        InnerActivate_007597c0(self->m0, self->ParentThing, self->mc);
-        self->md = 0;
-    }
-}
+// public: void __thiscall CVectorMap<enum EBodyLocation, class CWoundMorphs::CEntry, class CKeyPairCompareLess<enum EBodyLocation, class CWoundMorphs::CEntry>>::Update(void)
+// Leaf: ?Update@?$CVectorMap@W4EBodyLocation@@VCEntry@CWoundMorphs@@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00759840; RELOCATION_MATCH.
+// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Update shape (if(Dirty) sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x007597C0, which fixes T; T from
+//   CWoundMorphs::GetPRandomWoundForLocation 0x00757870 / TransferBinaryIn 0x00757990 (P1, landed). introsort callee 0x00759660 landed with
+//   pair<EBodyLocation,CWoundMorphs::CEntry>; exact spelling is in a PDB name set.
+//   Was the stand-in spelling ?OnInitialActivate@@YIXPAVCTCVillage@@@Z.
+// Model: the compile context of the landed row 0x00757990 (its opt-in defines and the shared headers of the instance types) and one explicit instantiation of the member from engine/CVectorMap.h
+//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#include "stlport/fable_containers.h"
+#include "engine/CWoundMorphs.h"
+#include "engine/CVectorMap.h"
+template void CVectorMap<EBodyLocation, CWoundMorphs::CEntry, CKeyPairCompareLess<EBodyLocation, CWoundMorphs::CEntry> >::Update();

@@ -1,27 +1,24 @@
-// CVectorMap<T_12_009b8970>::Sort() -- sort the vector map's elements with its Compare and clear the Dirty flag
-// Leaf: ?Sort@CVectorMap_T_12_009b8970@
-// Renamed (fistp2, 2026-10-24) from CGuiVarTransferBool::TransferToGui @ 00/9b/CGuiVarTransferBool_TransferToGui_009b8970.cpp: body = `sort(begin (+0), end (+4), Compare (+0xC)) ; Dirty (+0xD) = false` on the retail sorted-vector-map layout (GOTCHAS: CVectorMap = 12-byte vector + empty Compare at +0xC + bool Dirty at +0xD); the callee is labelled `_global::Sort_SElement12_009b84c0` (element size 12); the CGuiVarTransferBool::TransferToGui label is propagated nonsense; element type not recoverable, method name descriptive
-// CVectorMap_T_12_009b8970::Sort @ 009b8970
-
-struct GuiTarget;
-
-// helper at 0x9b84c0: __fastcall on GuiTarget*, with an extra edx arg and a stack byte arg.
-// Model as __fastcall: ecx=self, edx=idx, stack=val.
-void __fastcall GuiTargetSet(GuiTarget* self, int idx, unsigned char val);
-
-struct CVectorMap_T_12_009b8970
-{
-    GuiTarget* target;   // +0
-    int        idx;      // +4
-    int        pad8;     // +8
-    unsigned char value; // +0xc
-    unsigned char flag;  // +0xd
-
-    void Sort();
-};
-
-void CVectorMap_T_12_009b8970::Sort()
-{
-    GuiTargetSet(this->target, this->idx, this->value);
-    this->flag = 0;
-}
+// public: void __thiscall CVectorMap<unsigned long, class CDefClassBase::CSubDefInfo, class CKeyPairCompareLess<unsigned long, class CDefClassBase::CSubDefInfo>>::Sort(void)
+// Leaf: ?Sort@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009B8970; RELOCATION_MATCH.
+// Name (PDB name set; NR1 name research, reviewed 2026-12-22): unconditional CVectorMap::Sort calling std::sort 0x009B84C0; T from CParentDefClassBase::RemoveSubDef 0x009B0170 (P2, landed) and AddSubDef 0x009B00D0 (P2); introsort
+//   callee 0x009B7DD0 landed with pair<ulong,CSubDefInfo>; in a PDB name set.
+//   Was the stand-in spelling ?Sort@CVectorMap_T_12_009b8970@@QAEXXZ.
+// Model: the compile context of the landed row 0x009B00D0 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
+//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+#define FABLE_RETAIL_CPARENTDEFCLASSBASE
+#define FABLE_PDCB_TYPED_MEMBERS
+#define FABLE_RETAIL_CDEFCLASSBASE_SUBDEFINFO_CTOR
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CVECTORMAP_INSERT
+#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
+#include "engine/CDefString.h"
+#include "engine/CVectorMap.h"
+#include "engine/CParentDefClassBase.h"
+#include "engine/CVectorMap.h"
+template void CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> >::Sort();

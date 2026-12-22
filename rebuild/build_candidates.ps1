@@ -44515,7 +44515,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004d2620'
-        Module = 'CVectorMap<T_8_004d2620>'
+        Module = 'CVectorMap<float, CCharString, CKeyPairCompareLess<float, CCharString> >'
         Source = '00/4d/CVectorMap_T_8_004d2620_Sort_004d2620.cpp'
         TestSource = '00/4d/CVectorMap_T_8_004d2620_Sort_004d2620_test.cpp'
         PassPattern = '004d2620_TEST PASS'
@@ -44851,7 +44851,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006bb1a0'
-        Module = '_global'
+        Module = 'CVectorMap<unsigned long, CCountedPointer<CFaction>, CKeyPairCompareLess<unsigned long, CCountedPointer<CFaction> >>'
         Source = '00/6b/CGuiVarTransferBool_TransferToGui_006bb1a0.cpp'
         TestSource = '00/6b/CGuiVarTransferBool_TransferToGui_006bb1a0_test.cpp'
         PassPattern = '006bb1a0_TEST PASS'
@@ -45131,7 +45131,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00759820'
-        Module = '_global'
+        Module = 'CVectorMap<EBodyLocation, CWoundMorphs::CEntry, CKeyPairCompareLess<EBodyLocation, CWoundMorphs::CEntry> >'
         Source = '00/75/CGuiVarTransferBool_TransferToGui_00759820.cpp'
         TestSource = '00/75/CGuiVarTransferBool_TransferToGui_00759820_test.cpp'
         PassPattern = '00759820_TEST PASS'
@@ -45657,7 +45657,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0088d1b0'
-        Module = 'CVectorMap<T_8_0088d1b0>'
+        Module = 'CVectorMap<long, CAIStateGroupBase *, CKeyPairCompareGreater<long, CAIStateGroupBase *> >'
         Source = '00/88/CVectorMap_T_8_0088d1b0_Sort_0088d1b0.cpp'
         TestSource = '00/88/CVectorMap_T_8_0088d1b0_Sort_0088d1b0_test.cpp'
         PassPattern = '0088d1b0_TEST PASS'
@@ -46231,7 +46231,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009b8970'
-        Module = 'CVectorMap<T_12_009b8970>'
+        Module = 'CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> >'
         Source = '00/9b/CVectorMap_T_12_009b8970_Sort_009b8970.cpp'
         TestSource = '00/9b/CVectorMap_T_12_009b8970_Sort_009b8970_test.cpp'
         PassPattern = '009b8970_TEST PASS'
@@ -46245,7 +46245,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009b91d0'
-        Module = 'CVectorMap<T_8_009b91d0>'
+        Module = 'CVectorMap<CCharString, unsigned long, CKeyPairCompareLess<CCharString, unsigned long> >'
         Source = '00/9b/CVectorMap_T_8_009b91d0_Sort_009b91d0.cpp'
         TestSource = '00/9b/CVectorMap_T_8_009b91d0_Sort_009b91d0_test.cpp'
         PassPattern = '009b91d0_TEST PASS'
@@ -46973,7 +46973,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00befc80'
-        Module = 'CVectorMap<T_00befc80>'
+        Module = 'CVectorMap<std::pair<long, long>, CEngineTextureDecal, CKeyPairCompareLess<std::pair<long, long>, CEngineTextureDecal> >'
         Source = '00/be/CVectorMap_T_00befc80_Sort_00befc80.cpp'
         TestSource = '00/be/CVectorMap_T_00befc80_Sort_00befc80_test.cpp'
         PassPattern = '00befc80_TEST PASS'
@@ -63534,14 +63534,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004d2690'
-        Module = '_global'
+        Module = 'CVectorMap<float, EConversationAttitude, CKeyPairCompareLess<float, EConversationAttitude> >'
         Source = '00/4d/CTCVillage_OnInitialActivate_004d2690.cpp'
         TestSource = '00/4d/CTCVillage_OnInitialActivate_004d2690_test.cpp'
         PassPattern = 'PARITY_OK'
     }
     [pscustomobject]@{
         Address = '004d26b0'
-        Module = '_global'
+        Module = 'CVectorMap<float, CCharString, CKeyPairCompareLess<float, CCharString> >'
         Source = '00/4d/CTCVillage_OnInitialActivate_004d26b0.cpp'
         TestSource = '00/4d/CTCVillage_OnInitialActivate_004d26b0_test.cpp'
         PassPattern = 'PARITY_OK'
@@ -63816,7 +63816,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006bb1c0'
-        Module = '_global'
+        Module = 'CVectorMap<unsigned long, CCountedPointer<CFaction>, CKeyPairCompareLess<unsigned long, CCountedPointer<CFaction> >>'
         Source = '00/6b/CTCVillage_OnInitialActivate_006bb1c0.cpp'
         TestSource = '00/6b/CTCVillage_OnInitialActivate_006bb1c0_test.cpp'
         PassPattern = 'PARITY_OK'
@@ -63984,7 +63984,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009b8a90'
-        Module = '_global'
+        Module = 'CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> >'
         Source = '00/9b/CTCVillage_OnInitialActivate_009b8a90.cpp'
         TestSource = '00/9b/CTCVillage_OnInitialActivate_009b8a90_test.cpp'
         PassPattern = 'PARITY_OK'
@@ -63998,7 +63998,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009b9300'
-        Module = '_global'
+        Module = 'CVectorMap<CCharString, unsigned long, CKeyPairCompareLess<CCharString, unsigned long> >'
         Source = '00/9b/CTCVillage_OnInitialActivate_009b9300.cpp'
         TestSource = '00/9b/CTCVillage_OnInitialActivate_009b9300_test.cpp'
         PassPattern = 'BEHAVIOR_OK_009b9300'
@@ -64117,7 +64117,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00bef9a0'
-        Module = '_global'
+        Module = 'CVectorMap<long, CCompositeSurfaceInfo, CKeyPairCompareLess<long, CCompositeSurfaceInfo> >'
         Source = '00/be/CTCVillage_OnInitialActivate_00bef9a0.cpp'
         TestSource = '00/be/CTCVillage_OnInitialActivate_00bef9a0_test.cpp'
         PassPattern = 'PARITY_OK'
@@ -64145,7 +64145,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a84b60'
-        Module = '_global'
+        Module = 'CVectorMap<unsigned __int64, CANavQuadTreeNode *, CKeyPairCompareLess<unsigned __int64, CANavQuadTreeNode *> >'
         Source = '00/a8/CTCVillage_OnInitialActivate_00a84b60.cpp'
         TestSource = '00/a8/CTCVillage_OnInitialActivate_00a84b60_test.cpp'
         PassPattern = 'BEHAVIOUR_OK_a84b60'
@@ -89677,7 +89677,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005e3d30'
-        Module = '_global'
+        Module = 'CVectorMap<EAnimComponent, CIVCountedPointer<CAnimComponentBase>, CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >>'
         Source = '00/5e/CTCVillage_OnInitialActivate_005e3d30.cpp'
         TestSource = '00/5e/CTCVillage_OnInitialActivate_005e3d30_test.cpp'
         PassPattern = 'PASS_005e3d30'
@@ -89691,14 +89691,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00681440'
-        Module = '_global'
+        Module = 'CVectorMap<EReactionSpeechType, long, CKeyPairCompareLess<EReactionSpeechType, long> >'
         Source = '00/68/CTCVillage_OnInitialActivate_00681440.cpp'
         TestSource = '00/68/CTCVillage_OnInitialActivate_00681440_test.cpp'
         PassPattern = 'PASS_00681440'
     }
     [pscustomobject]@{
         Address = '006a3fa0'
-        Module = '_global'
+        Module = 'CVectorMap<long, CIntelligentPointer<CThing>, CKeyPairCompareLess<long, CIntelligentPointer<CThing> >>'
         Source = '00/6a/CTCVillage_OnInitialActivate_006a3fa0.cpp'
         TestSource = '00/6a/CTCVillage_OnInitialActivate_006a3fa0_test.cpp'
         PassPattern = 'PASS_006a3fa0'
@@ -89712,7 +89712,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006fd440'
-        Module = '_global'
+        Module = 'CVectorMap<unsigned long, CSmallVector<NAnimationEvents::CEvent, 32>, CKeyPairCompareLess<unsigned long, CSmallVector<NAnimationEvents::CEvent, 32> >>'
         Source = '00/6f/CTCVillage_OnInitialActivate_006fd440.cpp'
         TestSource = '00/6f/CTCVillage_OnInitialActivate_006fd440_test.cpp'
         PassPattern = 'PASS_006fd440'
@@ -89733,7 +89733,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00759840'
-        Module = '_global'
+        Module = 'CVectorMap<EBodyLocation, CWoundMorphs::CEntry, CKeyPairCompareLess<EBodyLocation, CWoundMorphs::CEntry> >'
         Source = '00/75/CTCVillage_OnInitialActivate_00759840.cpp'
         TestSource = '00/75/CTCVillage_OnInitialActivate_00759840_test.cpp'
         PassPattern = 'PASS_00759840'
@@ -89768,7 +89768,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0088d1d0'
-        Module = '_global'
+        Module = 'CVectorMap<long, CAIStateGroupBase *, CKeyPairCompareGreater<long, CAIStateGroupBase *> >'
         Source = '00/88/CTCVillage_OnInitialActivate_0088d1d0.cpp'
         TestSource = '00/88/CTCVillage_OnInitialActivate_0088d1d0_test.cpp'
         PassPattern = 'PASS_0088d1d0'
@@ -89810,14 +89810,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a84b10'
-        Module = '_global'
+        Module = 'CVectorMap<unsigned __int64, bool, CKeyPairCompareLess<unsigned __int64, bool> >'
         Source = '00/a8/CTCVillage_OnInitialActivate_00a84b10.cpp'
         TestSource = '00/a8/CTCVillage_OnInitialActivate_00a84b10_test.cpp'
         PassPattern = 'PASS_00a84b10'
     }
     [pscustomobject]@{
         Address = '00a858f0'
-        Module = '_global'
+        Module = 'CVectorMap<unsigned __int64, std::list<C2DLineF, std::allocator<C2DLineF> >, CKeyPairCompareLess<unsigned __int64, std::list<C2DLineF, std::allocator<C2DLineF> >> >'
         Source = '00/a8/CTCVillage_OnInitialActivate_00a858f0.cpp'
         TestSource = '00/a8/CTCVillage_OnInitialActivate_00a858f0_test.cpp'
         PassPattern = 'PASS_00a858f0'
@@ -90856,7 +90856,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006fd3e0'
-        Module = '_global'
+        Module = 'CVectorMap<unsigned long, CSmallVector<NAnimationEvents::CEvent, 32>, CKeyPairCompareLess<unsigned long, CSmallVector<NAnimationEvents::CEvent, 32> >>'
         Source = '00/6f/CGuiVarTransferBool_TransferToGui_006fd3e0.cpp'
         TestSource = '00/6f/CGuiVarTransferBool_TransferToGui_006fd3e0_test.cpp'
         PassPattern = 'PASS_006fd3e0'
@@ -90884,21 +90884,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a84590'
-        Module = '_global'
+        Module = 'CVectorMap<unsigned __int64, bool, CKeyPairCompareLess<unsigned __int64, bool> >'
         Source = '00/a8/CGuiVarTransferBool_TransferToGui_00a84590.cpp'
         TestSource = '00/a8/CGuiVarTransferBool_TransferToGui_00a84590_test.cpp'
         PassPattern = 'PASS_00a84590'
     }
     [pscustomobject]@{
         Address = '00a845e0'
-        Module = '_global'
+        Module = 'CVectorMap<unsigned __int64, CANavQuadTreeNode *, CKeyPairCompareLess<unsigned __int64, CANavQuadTreeNode *> >'
         Source = '00/a8/CGuiVarTransferBool_TransferToGui_00a845e0.cpp'
         TestSource = '00/a8/CGuiVarTransferBool_TransferToGui_00a845e0_test.cpp'
         PassPattern = 'PASS_00a845e0'
     }
     [pscustomobject]@{
         Address = '00a857d0'
-        Module = '_global'
+        Module = 'CVectorMap<unsigned __int64, std::list<C2DLineF, std::allocator<C2DLineF> >, CKeyPairCompareLess<unsigned __int64, std::list<C2DLineF, std::allocator<C2DLineF> >> >'
         Source = '00/a8/CGuiVarTransferBool_TransferToGui_00a857d0.cpp'
         TestSource = '00/a8/CGuiVarTransferBool_TransferToGui_00a857d0_test.cpp'
         PassPattern = 'PASS_00a857d0'

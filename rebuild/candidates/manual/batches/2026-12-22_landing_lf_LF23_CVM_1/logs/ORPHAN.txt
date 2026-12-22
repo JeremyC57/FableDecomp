@@ -1,0 +1,41 @@
+orphan check: 36 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14809 live self addresses added)
+orphan check: 36 symbols lose their last address
+orphan check: 2581 landed candidate objects
+orphan check: preprocessor cache 2579 hits, 2 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 2579 hits, 2 compiled ($S/orphan_cache)
+  ?CGuiVarBool_Apply@@YIXPAUCGuiVarBoolTarget@@HE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGuiVarTransferBool_Sink_004d2570@@YIXPAXHE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGuiVarTransferBool_Sink_006fd380@@YIXPAXHE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGuiVarTransferBool_Sink_00a84160@@YIXPAXHE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGuiVarTransferBool_Sink_00a841f0@@YIXPAXHE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGuiVarTransferBool_Sink_00a853a0@@YIXPAXHE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Callee@@YIXPAUCObj@@PAXE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GuiSetBool_006bb140@@YIXPAUGuiTarget@@H_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GuiTargetSet@@YIXPAUGuiTarget@@HE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GuiVarBool_Apply@@YIXPAUCGuiVar@@PAUCGuiVarSrc@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Helper@@YIXPAUInner@@HE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Helper_7597C0@@YIXPAXHE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InnerActivate_005e3ad0@@YIXPAUCInner@@PAXE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InnerActivate_006813a0@@YIXPAUCInner@@PAXE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InnerActivate_006a3f20@@YIXPAUCInner@@PAXE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InnerActivate_006fd380@@YIXPAUCInner@@PAXE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InnerActivate_007597c0@@YIXPAUCInner@@PAXE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InnerActivate_0088d130@@YIXPAUCInner@@PAXE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InnerActivate_00a84160@@YIXPAUCInner@@PAXE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InnerActivate_00a853a0@@YIXPAUCInner@@PAXE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InnerActivate_00befc20@@YIXPAUCInner@@PAXE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InnerActivate_00cbd370@@YIXPAUCInner@@PAXE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Inner_Do@@YIXPAUCInner@@HE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Inner_Do@@YIXPAUInner@@HE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Sort@CVectorMap_T_00befc80@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Sort@CVectorMap_T_12_009b8970@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Sort@CVectorMap_T_8_004d2620@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Sort@CVectorMap_T_8_0088d1b0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Sort@CVectorMap_T_8_009b91d0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Sub_9b84c0@@YIXPAX0E@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Sub_Call@@YIXPAUSubObj@@HE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Sub_Handle@@YIXPAUSub@@HE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?helper_4d24f0@@YIXPAX0_N@Z: 0 landed objects define or reference it, 0 not cleared
+  @CGuiVarTransferBool_Setter@12: 0 landed objects define or reference it, 0 not cleared
+  @Callee_9b8ef0@12: 0 landed objects define or reference it, 0 not cleared
+  @Callee_Do@12: 0 landed objects define or reference it, 0 not cleared

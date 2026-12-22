@@ -1,29 +1,33 @@
-// Byte-exact reconstruction of CTCVillage::OnInitialActivate @ 0x004bbbe0
-// Leaf: OnInitialActivate
-
-struct CInner;
-
-// __fastcall/__fastcall member on the inner object:
-//   ecx = inner (self->m0), edx = self->m4, stack = byte value.
-extern void __fastcall InnerActivate_0088d130(CInner* self, void* p, unsigned char flag);
-
-class CTCVillage
-{ public:
-    CInner* m0;        // +0x00  -> ecx for the call
-    void*   ParentThing;        // +0x04  -> edx for the call
-    unsigned char ToBeRemoved;  // +0x08
-    unsigned char IsInGlobalUpdateTCs;  // +0x09
-    unsigned char ma;  // +0x0a
-    unsigned char mb;  // +0x0b
-    unsigned char mc;  // +0x0c  pushed byte arg
-    unsigned char md;  // +0x0d  guard flag
-};
-
-void __fastcall OnInitialActivate(CTCVillage* self)
-{
-    if (self->md)
-    {
-        InnerActivate_0088d130(self->m0, self->ParentThing, self->mc);
-        self->md = 0;
-    }
-}
+// public: void __thiscall CVectorMap<long, class CAIStateGroupBase *, class CKeyPairCompareGreater<long, class CAIStateGroupBase *>>::Update(void)
+// Leaf: ?Update@?$CVectorMap@JPAVCAIStateGroupBase@@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0088D1D0; RELOCATION_MATCH.
+// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Update shape (if(Dirty) sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x0088D130, which fixes T; T from
+//   CAIBrain::InitStateGroups 0x0088BF30 (P1). landed binding from 0x0088BF30 is sort<pair<long,CAIStateGroupBase*>*, CKeyPairCompareGreater>; exact spelling is in a PDB name
+//   set.
+//   Was the stand-in spelling ?OnInitialActivate@@YIXPAVCTCVillage@@@Z.
+// Model: the compile context of the landed row 0x0088BF30 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
+//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#define FABLE_RETAIL_CAIBRAIN_INITGROUPS_PASS26
+#define FABLE_RETAIL_CAIBRAIN_STATEGROUPINFO
+#define FABLE_RETAIL_CAIBRAIN_CREATURE_REFERENCE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQ
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
+#define FABLE_RETAIL_STLP_UNINIT_FILL_N_FORCEINLINE
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CVECTORMAP_INSERT
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
+#include "engine/CDefPointer.h"
+#include "engine/CBrainDef.h"
+#include "engine/CAIStateGroupInfo.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIBrain.h"
+#include "engine/CVectorMap.h"
+template void CVectorMap<long, CAIStateGroupBase *, CKeyPairCompareGreater<long, CAIStateGroupBase *> >::Update();

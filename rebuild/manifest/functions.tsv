@@ -5479,10 +5479,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004d24f0	Sort_SElement8_004d24f0	_global	unknown	undefined	0		0	yes	accepted									
 004d2570	sort<std::pair<float, CSubtitledMessage::CCameraTag> *, CKeyPairCompareLess<float, CSubtitledMessage::CCameraTag>>	std	unknown	undefined	0		0	yes	accepted									
 004d2600	CVectorMap_Sort_004d2600	_global	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CGuiVarTransferBool_TransferToGui_004d2600.cpp
-004d2620	Sort	CVectorMap<T_8_004d2620>	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CGuiVarTransferBool_TransferToGui_004d2620.cpp
+004d2620	Sort	CVectorMap<float, CCharString, CKeyPairCompareLess<float, CCharString> >	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CGuiVarTransferBool_TransferToGui_004d2620.cpp
 004d2640	TransferToGui	CGuiVarTransferBool	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CGuiVarTransferBool_TransferToGui_004d2640.cpp
-004d2690	CVectorMap_SortIfDirty_004d2690	_global	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CTCVillage_OnInitialActivate_004d2690.cpp
-004d26b0	CVectorMap_SortIfDirty_004d26b0	_global	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CTCVillage_OnInitialActivate_004d26b0.cpp
+004d2690	Update	CVectorMap<float, EConversationAttitude, CKeyPairCompareLess<float, EConversationAttitude> >	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CTCVillage_OnInitialActivate_004d2690.cpp
+004d26b0	Update	CVectorMap<float, CCharString, CKeyPairCompareLess<float, CCharString> >	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CTCVillage_OnInitialActivate_004d26b0.cpp
 004d26d0	OnInitialActivate	CTCVillage	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CTCVillage_OnInitialActivate_004d26d0.cpp
 004d26f0	_Destroy<CSubtitledMessage *>	std	__fastcall	void	2	CSubtitledMessage *,CSubtitledMessage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\Destroyrangestd_allocatorCSpeechFrame_004d26f0.cpp
 004d2720	_M_clear	std::vector<CSubtitledMessage, std::allocator<CSubtitledMessage>>	__thiscall	void	1	CCombatWheel *	1	yes	accepted									
@@ -12494,7 +12494,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005e3c60	resize	CAnimationPairVector	__thiscall	void	2	CTCCombat *,long	1	yes	accepted									
 005e3cb0	CVectorMap_Sort_005e3cb0	_global	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5e\CGuiVarTransferBool_TransferToGui_005e3cb0.cpp
 005e3cd0	Sort_SElement20_005e3cd0	_global	unknown	undefined	0		0	yes	accepted									
-005e3d30	CVectorMap_SortIfDirty_005e3d30	_global	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5e\CTCVillage_OnInitialActivate_005e3d30.cpp
+005e3d30	Update	CVectorMap<EAnimComponent, CIVCountedPointer<CAnimComponentBase>, CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >>	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5e\CTCVillage_OnInitialActivate_005e3d30.cpp
 005e3d50	CVectorMap_Sort_005e3d50	_global	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5e\CGuiVarTransferBool_TransferToGui_005e3d50.cpp
 005e3d70	CVectorMap_SortIfDirty_005e3d70	_global	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5e\CTCVillage_OnInitialActivate_005e3d70.cpp
 005e3de0	OnCreate	CTCQuestCompletionUI	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -15298,7 +15298,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00681340	resize	std::vector<std::pair<EReactionSpeechType, long>, std::allocator<std::pair<EReactionSpeechType, long>>>	__thiscall	void	2	vector<std::pair<CCharString,long>,std::allocator<std::pair<CCharString,long>_>_> *,uint	1	yes	accepted									
 006813a0	Sort_SElement8_006813a0	_global	unknown	undefined	0		0	yes	accepted									
 00681420	CVectorMap_Sort_00681420	_global	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\68\CGuiVarTransferBool_TransferToGui_00681420.cpp
-00681440	CVectorMap_SortIfDirty_00681440	_global	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\68\CTCVillage_OnInitialActivate_00681440.cpp
+00681440	Update	CVectorMap<EReactionSpeechType, long, CKeyPairCompareLess<EReactionSpeechType, long> >	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\68\CTCVillage_OnInitialActivate_00681440.cpp
 00681500	GetAttitudeType	COpinionReactionManager	__thiscall	EOpinionAttitudeType	3	COpinionReactionManager *,CThing *,CTCOpinionSource *	1	yes	accepted									
 006815c0	OnInitialActivate	CTCCreatureOpinionOfHero	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 006815d0	SetHeroOpinionEnemy	CTCCreatureOpinionOfHero	__thiscall	void	2	CTCCreatureOpinionOfHero *,bool	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\68\CTCCreatureOpinionOfHero_SetHeroOpinionEnemy_006815d0.cpp
@@ -16164,7 +16164,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006a3e00	__introsort_loop<std::pair<long, CIntelligentPointer<CThing>> *, std::pair<long, CIntelligentPointer<CThing>>, int, CKeyPairCompareLess<long, CIntelligentPointer<CThing>>>	std	unknown	undefined	0		0	yes	accepted									
 006a3f20	Sort_SElement12_006a3f20	_global	unknown	undefined	0		0	yes	accepted									
 006a3f80	CVectorMap_Sort_006a3f80	_global	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6a\CGuiVarTransferBool_TransferToGui_006a3f80.cpp
-006a3fa0	CVectorMap_SortIfDirty_006a3fa0	_global	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6a\CTCVillage_OnInitialActivate_006a3fa0.cpp
+006a3fa0	Update	CVectorMap<long, CIntelligentPointer<CThing>, CKeyPairCompareLess<long, CIntelligentPointer<CThing> >>	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6a\CTCVillage_OnInitialActivate_006a3fa0.cpp
 006a4010	Init	CInputProcessJumpingAndRolling	__thiscall	void	1	CInputProcessJumpingAndRolling *	1	yes	accepted									
 006a4040	ProcessJumping	CInputProcessJumpingAndRolling	__thiscall	void	3	CInputProcessJumpingAndRolling *,CInputEvent *,CProcessedInput *	1	yes	accepted									
 006a40b0	Update	CInputProcessJumpingAndRolling	__thiscall	void	2	CInputProcessJumpingAndRolling *,CProcessedInput &	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6a\CInputProcessJumpingAndRolling_Update_006a40b0.cpp
@@ -16692,8 +16692,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006bafb0	Insert	CVectorMap<unsigned long, CCountedPointer<CFaction>, CKeyPairCompareLess<unsigned long, CCountedPointer<CFaction>>>	unknown	undefined	0		0	yes	accepted									
 006bb040	__introsort_loop	std	unknown	undefined	0		0	yes	accepted									
 006bb140	Sort_SElement12_006bb140	_global	unknown	undefined	0		0	yes	accepted									
-006bb1a0	CVectorMap_Sort_006bb1a0	_global	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6b\CGuiVarTransferBool_TransferToGui_006bb1a0.cpp
-006bb1c0	CVectorMap_SortIfDirty_006bb1c0	_global	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6b\CTCVillage_OnInitialActivate_006bb1c0.cpp
+006bb1a0	Sort	CVectorMap<unsigned long, CCountedPointer<CFaction>, CKeyPairCompareLess<unsigned long, CCountedPointer<CFaction> >>	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6b\CGuiVarTransferBool_TransferToGui_006bb1a0.cpp
+006bb1c0	Update	CVectorMap<unsigned long, CCountedPointer<CFaction>, CKeyPairCompareLess<unsigned long, CCountedPointer<CFaction> >>	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6b\CTCVillage_OnInitialActivate_006bb1c0.cpp
 006bb1e0	IsDaySounds	CGameTimeManager	__thiscall	bool	1	CGameTimeManager *	1	yes	accepted									
 006bb210	IsNightTime	CGameTimeManager	__thiscall	bool	1	CGameTimeManager *	1	yes	accepted									
 006bb2c0	IsDay	CGameTimeManager	__thiscall	bool	1	CGameTimeManager *	1	yes	accepted									
@@ -18095,9 +18095,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006fd1e0	__introsort_loop	std	unknown	undefined	0		0	yes	accepted									
 006fd330	`scalar deleting destructor'	NAnimationEvents::CManager	unknown	undefined	0		0	yes	accepted									
 006fd380	Sort_SElement12_006fd380	_global	unknown	undefined	0		0	yes	accepted									
-006fd3e0	CVectorMap_Sort_006fd3e0	_global	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6f\CGuiVarTransferBool_TransferToGui_006fd3e0.cpp
+006fd3e0	Sort	CVectorMap<unsigned long, CSmallVector<NAnimationEvents::CEvent, 32>, CKeyPairCompareLess<unsigned long, CSmallVector<NAnimationEvents::CEvent, 32> >>	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6f\CGuiVarTransferBool_TransferToGui_006fd3e0.cpp
 006fd400	DeleteData	CCountedPointer<NAnimationEvents::CManager>	unknown	undefined	0		0			discovered	gapscan							
-006fd440	CVectorMap_SortIfDirty_006fd440	_global	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6f\CTCVillage_OnInitialActivate_006fd440.cpp
+006fd440	Update	CVectorMap<unsigned long, CSmallVector<NAnimationEvents::CEvent, 32>, CKeyPairCompareLess<unsigned long, CSmallVector<NAnimationEvents::CEvent, 32> >>	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6f\CTCVillage_OnInitialActivate_006fd440.cpp
 006fd460	Reset	CCountedPointer<NAnimationEvents::CManager>	__thiscall	void	2	CCountedPointer<CIPhysicsFacesSegmentBase_const_> *,CIPhysicsFacesSegmentBase *	1	yes	accepted									
 006fd4e0	PreparePrimitivesForRendering	CGameCameraBase	__thiscall	void	2	CGameCameraBase *,CEnginePrimitivePrepareInfo const &	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6f\CGameCameraBase_PreparePrimitivesForRendering_006fd4e0.cpp
 006fd4f0	GetRotationAngle	CGameCameraBase	unknown	undefined	0		0	yes	accepted									
@@ -20378,8 +20378,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00759660	__introsort_loop	std	unknown	undefined	0		0	yes	accepted									
 00759770	resize	std::vector<std::pair<EBodyLocation, CWoundMorphs::CEntry>, std::allocator<std::pair<EBodyLocation, CWoundMorphs::CEntry>>>	__thiscall	EWeaponClass *	4	vector<EWeaponClass,std::allocator<EWeaponClass>_> *,EWeaponClass *,EWeaponClass *,EWeaponClass *	1	yes	accepted									
 007597c0	SortMap	CWoundMorphs	unknown	undefined	0		0	yes	accepted									
-00759820	CVectorMap_Sort_00759820	_global	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\75\CGuiVarTransferBool_TransferToGui_00759820.cpp
-00759840	CVectorMap_SortIfDirty_00759840	_global	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\75\CTCVillage_OnInitialActivate_00759840.cpp
+00759820	Sort	CVectorMap<EBodyLocation, CWoundMorphs::CEntry, CKeyPairCompareLess<EBodyLocation, CWoundMorphs::CEntry> >	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\75\CGuiVarTransferBool_TransferToGui_00759820.cpp
+00759840	Update	CVectorMap<EBodyLocation, CWoundMorphs::CEntry, CKeyPairCompareLess<EBodyLocation, CWoundMorphs::CEntry> >	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\75\CTCVillage_OnInitialActivate_00759840.cpp
 00759870	GetPossibleCollidedWithArea	CTCPhysicsRigidBody	__thiscall	C2DBoxI	1	CTCPhysicsRigidBody *	1	yes	accepted									
 00759900	ConstructFromParams	CTCPhysicsRigidBody	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00759970	UpdateInterpolation	CTCPhysicsRigidBody	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -26590,8 +26590,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0088cfd0	__partial_sort	std	unknown	undefined	0		0	yes	accepted									
 0088d060	__introsort_loop	std	unknown	undefined	0		0	yes	accepted									
 0088d130	Sort_SElement8_0088d130	_global	unknown	undefined	0		0	yes	accepted									
-0088d1b0	Sort	CVectorMap<T_8_0088d1b0>	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\88\CGuiVarTransferBool_TransferToGui_0088d1b0.cpp
-0088d1d0	CVectorMap_SortIfDirty_0088d1d0	_global	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\88\CTCVillage_OnInitialActivate_0088d1d0.cpp
+0088d1b0	Sort	CVectorMap<long, CAIStateGroupBase *, CKeyPairCompareGreater<long, CAIStateGroupBase *> >	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\88\CGuiVarTransferBool_TransferToGui_0088d1b0.cpp
+0088d1d0	Update	CVectorMap<long, CAIStateGroupBase *, CKeyPairCompareGreater<long, CAIStateGroupBase *> >	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\88\CTCVillage_OnInitialActivate_0088d1d0.cpp
 0088de00	Error	CGameScriptInterface	__thiscall	void	5	CGameScriptInterface *,CCharString const &,CCharString const &,CCharString const &,ulong	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\88\CGameScriptInterface_Error_0088de00.cpp
 0088de10	GiveThingItemInHand	CGameScriptInterface	__thiscall	void	4	CGameScriptInterface *,CScriptThing const &,CCharString const &,bool	1	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\88\0x0088DE10_global_GiveThingItemInHand_CGameScriptInterface_UBEXABVCScriptThing_ABVCCharString__N_Z.cpp	PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\88\CGameScriptInterface_GiveThingItemInHand_0088de10.cpp
 0088de90	EntitySetAsAllowedToFollowHero	CGameScriptInterface	__thiscall	void	3	CGameScriptInterface *,CScriptThing *,bool	1	yes	accepted									
@@ -34109,10 +34109,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009b86b0	__partial_sort	std	unknown	undefined	0		0	yes	accepted									
 009b8770	__pop_heap	std	__fastcall	void	6	CTestQuest *,CTestQuest *,CTestQuest *,CTestQuest *,CTestQuestNameCompare,int *	1	yes	accepted									
 009b8820	__make_heap	std	unknown	undefined	0		0	yes	accepted									
-009b8970	Sort	CVectorMap<T_12_009b8970>	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9b\CGuiVarTransferBool_TransferToGui_009b8970.cpp
+009b8970	Sort	CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> >	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9b\CGuiVarTransferBool_TransferToGui_009b8970.cpp
 009b8990	Sort	CVectorMap<T_8_009b8990>	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9b\CGuiVarTransferBool_TransferToGui_009b8990.cpp
 009b89b0	Sort	CVectorMap<unsigned long,unsigned long>	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9b\CGuiVarTransferBool_TransferToGui_009b89b0.cpp
-009b8a90	CVectorMap_SortIfDirty_009b8a90	_global	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9b\CTCVillage_OnInitialActivate_009b8a90.cpp
+009b8a90	Update	CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> >	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9b\CTCVillage_OnInitialActivate_009b8a90.cpp
 009b8ab0	CVectorMap_SortIfDirty_009b8ab0	_global	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9b\CTCVillage_OnInitialActivate_009b8ab0.cpp
 009b8ad0	Update	CVectorMap<unsigned long,unsigned long>	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9b\CTCVillage_OnInitialActivate_009b8ad0.cpp
 009b8b50	__introsort_loop	std	unknown	undefined	0		0	yes	accepted									
@@ -34123,11 +34123,11 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009b8f70	__insertion_sort	std	unknown	undefined	0		0	yes	accepted									
 009b9030	__partial_sort	std	unknown	undefined	0		0	yes	accepted									
 009b9170	push_back	std::vector	unknown	undefined	0		0	yes	accepted									
-009b91d0	Sort	CVectorMap<T_8_009b91d0>	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9b\CGuiVarTransferBool_TransferToGui_009b91d0.cpp
+009b91d0	Sort	CVectorMap<CCharString, unsigned long, CKeyPairCompareLess<CCharString, unsigned long> >	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9b\CGuiVarTransferBool_TransferToGui_009b91d0.cpp
 009b91f0	FinalInsertionSort_SElement24_009b91f0	_global	__fastcall	void	3	pair<unsigned_long,CSoundPair> *,pair<unsigned_long,CSoundPair> *,CKeyPairCompareLess<unsigned_long,CSoundPair>	1	yes	accepted									
 009b9270	`scalar_deleting_destructor'	CDefinitionManager	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9b\CLandscapeBackgroundPatch_vectordeletingdestructor_009b9270.cpp
 009b9290	Insert	CVectorMap	unknown	undefined	0		0	yes	accepted									
-009b9300	CVectorMap_SortIfDirty_009b9300	_global	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9b\CTCVillage_OnInitialActivate_009b9300.cpp
+009b9300	Update	CVectorMap<CCharString, unsigned long, CKeyPairCompareLess<CCharString, unsigned long> >	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9b\CTCVillage_OnInitialActivate_009b9300.cpp
 009b9320	__introsort_loop	std	unknown	undefined	0		0	yes	accepted									
 009b9490	sort<ClassInfoPair24>	std	unknown	undefined	0		0	yes	accepted									
 009b94f0	Sort	CVectorMap<T_009b94f0>	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9b\CGuiVarTransferBool_TransferToGui_009b94f0.cpp
@@ -38344,16 +38344,16 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a843f0	__linear_insert<struct_std::pair<unsigned___int64,_class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>_*,_struct_std::pair<unsigned___int64,_class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>,_class_CKeyPairCompareLess<unsigned___int64,_class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>>	std	unknown	undefined	0		0	yes	accepted									
 00a84470	sort_heap	std	__fastcall	void	2	pair<long,unsigned_long> *,pair<long,unsigned_long> *	1	yes	accepted									
 00a84500	Insert	CVectorMap<long, CCountedPointer<CNavConnectorNode>, CKeyPairCompareLess<long, CCountedPointer<CNavConnectorNode>>>	unknown	undefined	0		0	yes	accepted									
-00a84590	CVectorMap_Sort_00a84590	_global	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a8\CGuiVarTransferBool_TransferToGui_00a84590.cpp
-00a845e0	CVectorMap_Sort_00a845e0	_global	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a8\CGuiVarTransferBool_TransferToGui_00a845e0.cpp
+00a84590	Sort	CVectorMap<unsigned __int64, bool, CKeyPairCompareLess<unsigned __int64, bool> >	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a8\CGuiVarTransferBool_TransferToGui_00a84590.cpp
+00a845e0	Sort	CVectorMap<unsigned __int64, CANavQuadTreeNode *, CKeyPairCompareLess<unsigned __int64, CANavQuadTreeNode *> >	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a8\CGuiVarTransferBool_TransferToGui_00a845e0.cpp
 00a84640	~list	std::list<T_00a84640>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a8\CActiveFile_OnReadFinished_00a84640.cpp
 00a84690	_M_fill_insert	std::vector<std::list<C2DLineF, std::allocator<C2DLineF>>, std::allocator<std::list<C2DLineF, std::allocator<C2DLineF>>>>	unknown	undefined	0		0	yes	accepted									
 00a847c0	__introsort_loop<std::pair<long, CCountedPointer<CNavConnectorNode>> *, std::pair<long, CCountedPointer<CNavConnectorNode>>, int, CKeyPairCompareLess<long, CCountedPointer<CNavConnectorNode>>>	std	unknown	undefined	0		0	yes	accepted									
 00a848c0	__insertion_sort<struct_std::pair<unsigned___int64,_class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>_*,_class_CKeyPairCompareLess<unsigned___int64,_class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>>	std	unknown	undefined	0		0	yes	accepted									
 00a84940	operator=	std::vector<std::pair<unsigned __int64, std::list<C2DLineF, std::allocator<C2DLineF>>>, std::allocator<std::pair<unsigned __int64, std::list<C2DLineF, std::allocator<C2DLineF>>>>>	unknown	undefined	0		0	yes	accepted									
 00a84a60	__partial_sort	std	unknown	undefined	0		0	yes	accepted									
-00a84b10	CVectorMap_SortIfDirty_00a84b10	_global	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a8\CTCVillage_OnInitialActivate_00a84b10.cpp
-00a84b60	CVectorMap_SortIfDirty_00a84b60	_global	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a8\CTCVillage_OnInitialActivate_00a84b60.cpp
+00a84b10	Update	CVectorMap<unsigned __int64, bool, CKeyPairCompareLess<unsigned __int64, bool> >	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a8\CTCVillage_OnInitialActivate_00a84b10.cpp
+00a84b60	Update	CVectorMap<unsigned __int64, CANavQuadTreeNode *, CKeyPairCompareLess<unsigned __int64, CANavQuadTreeNode *> >	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a8\CTCVillage_OnInitialActivate_00a84b60.cpp
 00a84b80	list	std::list<T_0xc_00a84b80>	unknown	undefined	0		0	yes	accepted									
 00a84be0	~list	std::list<T_00a84be0>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a8\CActiveFile_OnReadFinished_00a84be0.cpp
 00a84c20	_M_insert_overflow	std::vector<struct_std::pair<unsigned___int64,_class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>,_class_std::allocator<struct_std::pair<unsigned___int64,_class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>>>	unknown	undefined	0		0	yes	accepted									
@@ -38381,10 +38381,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a85700	operator=	CNavQuadTree::CNavigationLayer	__thiscall	undefined	2	pair<CCharString,NQuestManager::CRuntimeQuestPersistence::CPersistInfo> *,pair<class_CCharString,class_NQuestManager::CRuntimeQuestPersistence::CPersistInfo> *	0	yes	accepted									
 00a85740	__copy_backward<CNavQuadTree::CNavigationLayer*,CNavQuadTree::CNavigationLayer*,int>	std	__fastcall	pair<CCharString,NQuestManager::CRuntimeQuestPersistence::CPersistInfo> *	4	pair<class_CCharString,class_NQuestManager::CRuntimeQuestPersistence::CPersistInfo> *,pair<class_CCharString,class_NQuestManager::CRuntimeQuestPersistence::CPersistInfo> *,pair<class_CCharString,class_NQuestManager::CRuntimeQuestPersistence::CPersistInfo> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00a857b0	ScalarDeletingDtor_00a857b0	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a8\CLandscapeBackgroundPatch_vectordeletingdestructor_00a857b0.cpp
-00a857d0	CVectorMap_Sort_00a857d0	_global	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a8\CGuiVarTransferBool_TransferToGui_00a857d0.cpp
+00a857d0	Sort	CVectorMap<unsigned __int64, std::list<C2DLineF, std::allocator<C2DLineF> >, CKeyPairCompareLess<unsigned __int64, std::list<C2DLineF, std::allocator<C2DLineF> >> >	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a8\CGuiVarTransferBool_TransferToGui_00a857d0.cpp
 00a85810	fill	std	__fastcall	void	3	pair<CCharString,NQuestManager::CRuntimeQuestPersistence::CPersistInfo> *,pair<CCharString,NQuestManager::CRuntimeQuestPersistence::CPersistInfo> *,pair<class_CCharString,class_NQuestManager::CRuntimeQuestPersistence::CPersistInfo> *	1	yes	accepted									
 00a85870	__copy<CNavQuadTree::CNavigationLayer*,CNavQuadTree::CNavigationLayer*,int>	std	__fastcall	pair<CCharString,NQuestManager::CRuntimeQuestPersistence::CPersistInfo> *	4	pair<class_CCharString,class_NQuestManager::CRuntimeQuestPersistence::CPersistInfo> *,pair<class_CCharString,class_NQuestManager::CRuntimeQuestPersistence::CPersistInfo> *,pair<class_CCharString,class_NQuestManager::CRuntimeQuestPersistence::CPersistInfo> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
-00a858f0	CVectorMap_SortIfDirty_00a858f0	_global	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a8\CTCVillage_OnInitialActivate_00a858f0.cpp
+00a858f0	Update	CVectorMap<unsigned __int64, std::list<C2DLineF, std::allocator<C2DLineF> >, CKeyPairCompareLess<unsigned __int64, std::list<C2DLineF, std::allocator<C2DLineF> >> >	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a8\CTCVillage_OnInitialActivate_00a858f0.cpp
 00a85930	__destroy_aux	std	__fastcall	CNavigationPosition *	3	CNavigationPosition *,CNavigationPosition *,CNavigationPosition *	1	yes	accepted									
 00a85a60	reserve	std::vector<CNavQuadTree::CNavigationLayer, std::allocator<CNavQuadTree::CNavigationLayer>>	unknown	undefined	0		0	yes	accepted									
 00a85b90	_M_insert_overflow	std::vector<CNavQuadTree::CNavigationLayer, std::allocator<CNavQuadTree::CNavigationLayer>>	unknown	undefined	0		0	yes	accepted									
@@ -43285,12 +43285,12 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00bef810	CVectorMap_Sort_00bef810	_global	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\be\CGuiVarTransferBool_TransferToGui_00bef810.cpp
 00bef830	_M_insert_overflow	std::vector	unknown	undefined	0		0	yes	accepted									
 00bef920	__final_insertion_sort<std::pair<std::pair<long, long>, CEngineTextureDecal> *, CKeyPairCompareLess<std::pair<long, long>, CEngineTextureDecal>>	std	__fastcall	void	3	pair<unsigned_long,CSoundPair> *,pair<unsigned_long,CSoundPair> *,CKeyPairCompareLess<unsigned_long,CSoundPair>	1	yes	accepted									
-00bef9a0	CVectorMap_SortIfDirty_00bef9a0	_global	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\be\CTCVillage_OnInitialActivate_00bef9a0.cpp
+00bef9a0	Update	CVectorMap<long, CCompositeSurfaceInfo, CKeyPairCompareLess<long, CCompositeSurfaceInfo> >	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\be\CTCVillage_OnInitialActivate_00bef9a0.cpp
 00bef9c0	push_back	CEntryVector_00bef9c0	unknown	undefined	0		0	yes	accepted									
 00befa20	__introsort_loop	std	unknown	undefined	0		0	yes	accepted									
 00befbc0	AddEntry	CEntryTable_00befbc0	__thiscall	void	2	CGuiControlTreePane *,CGuiControlTreeNode *	1	yes	accepted									
 00befc20	sort<std::pair<std::pair<long, long>, CEngineTextureDecal> *, CKeyPairCompareLess<std::pair<long, long>, CEngineTextureDecal>>	std	unknown	undefined	0		0	yes	accepted									
-00befc80	Sort	CVectorMap<T_00befc80>	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\be\CGuiVarTransferBool_TransferToGui_00befc80.cpp
+00befc80	Sort	CVectorMap<std::pair<long, long>, CEngineTextureDecal, CKeyPairCompareLess<std::pair<long, long>, CEngineTextureDecal> >	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\be\CGuiVarTransferBool_TransferToGui_00befc80.cpp
 00befca0	OnInitialActivate	CTCVillage	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\be\CTCVillage_OnInitialActivate_00befca0.cpp
 00befd90	SetupOutlineSmoothStencilStates	CEnginePrimitiveRenderUtil	__thiscall	void	3	CEnginePrimitiveRenderUtil *,CEngineMeshEffectOutline *,float	1	yes	accepted									
 00bf01e0	SetupOutlineSmoothAlphaStencilMaskStates	CEnginePrimitiveRenderUtil	__thiscall	void	2	CEnginePrimitiveRenderUtil *,CEngineMeshEffectOutline *	1	yes	accepted									

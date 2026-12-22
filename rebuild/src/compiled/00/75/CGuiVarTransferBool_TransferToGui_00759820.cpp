@@ -1,21 +1,15 @@
-// CGuiVarTransferBool::TransferToGui @ 0x00759820
-// Leaf: TransferToGui
-class CGuiVarTransferBool { public:
-    void*         gui;    // +0x00 -> ecx
-    int           edxv;   // +0x04 -> edx
-    char          pad8;   // +0x08
-    char          pad9;   // +0x09
-    char          pada;   // +0x0a
-    char          padb;   // +0x0b
-    unsigned char value;  // +0x0c
-    unsigned char dirty;  // +0x0d
-};
-
-// helper @ 0x7597c0 : this in ecx, second reg arg in edx, one byte stack arg
-extern void __fastcall Helper_7597C0(void* self, int edx, unsigned char arg);
-
-void __fastcall TransferToGui(CGuiVarTransferBool* self)
-{
-    Helper_7597C0(self->gui, self->edxv, self->value);
-    self->dirty = 0;
-}
+// public: void __thiscall CVectorMap<enum EBodyLocation, class CWoundMorphs::CEntry, class CKeyPairCompareLess<enum EBodyLocation, class CWoundMorphs::CEntry>>::Sort(void)
+// Leaf: ?Sort@?$CVectorMap@W4EBodyLocation@@VCEntry@CWoundMorphs@@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00759820; RELOCATION_MATCH.
+// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Sort shape (sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x007597C0, which fixes T; T from
+//   CWoundMorphs::GetPRandomWoundForLocation 0x00757870 / TransferBinaryIn 0x00757990 (P1, landed). introsort callee 0x00759660 landed with
+//   pair<EBodyLocation,CWoundMorphs::CEntry>; exact spelling is in a PDB name set.
+//   Was the stand-in spelling ?TransferToGui@@YIXPAVCGuiVarTransferBool@@@Z.
+// Model: the compile context of the landed row 0x00757990 (its opt-in defines and the shared headers of the instance types) and one explicit instantiation of the member from engine/CVectorMap.h
+//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#include "stlport/fable_containers.h"
+#include "engine/CWoundMorphs.h"
+#include "engine/CVectorMap.h"
+template void CVectorMap<EBodyLocation, CWoundMorphs::CEntry, CKeyPairCompareLess<EBodyLocation, CWoundMorphs::CEntry> >::Sort();

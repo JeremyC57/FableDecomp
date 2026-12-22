@@ -1,29 +1,18 @@
-// Byte-exact reconstruction of CTCVillage::OnInitialActivate @ 0x004bbbe0
-// Leaf: OnInitialActivate
+// public: void __thiscall CVectorMap<unsigned long, class CSmallVector<class NAnimationEvents::CEvent, 32>, class CKeyPairCompareLess<unsigned long, class CSmallVector<class NAnimationEvents::CEvent, 32
+// Leaf: ?Update@?$CVectorMap@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006FD440; RELOCATION_MATCH.
+// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Update shape (if(Dirty) sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x006FD380, which fixes T; T from
+//   NAnimationEvents::CManager::AddEventToAnim 0x006FA3F0 (P1, landed). introsort callee 0x006FD1E0 landed with pair<ulong,CSmallVector<CEvent,32> >; exact spelling is in a
+//   PDB name set.
+//   Was the stand-in spelling ?OnInitialActivate@@YIXPAVCTCVillage@@@Z.
+// Model: the compile context of the landed row 0x006FD380 (its opt-in defines and the shared headers of the instance types) and one explicit instantiation of the member from engine/CVectorMap.h
+//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CVECTORMAP_SORT
 
-struct CInner;
-
-// __fastcall/__fastcall member on the inner object:
-//   ecx = inner (self->m0), edx = self->m4, stack = byte value.
-extern void __fastcall InnerActivate_006fd380(CInner* self, void* p, unsigned char flag);
-
-class CTCVillage
-{ public:
-    CInner* m0;        // +0x00  -> ecx for the call
-    void*   ParentThing;        // +0x04  -> edx for the call
-    unsigned char ToBeRemoved;  // +0x08
-    unsigned char IsInGlobalUpdateTCs;  // +0x09
-    unsigned char ma;  // +0x0a
-    unsigned char mb;  // +0x0b
-    unsigned char mc;  // +0x0c  pushed byte arg
-    unsigned char md;  // +0x0d  guard flag
-};
-
-void __fastcall OnInitialActivate(CTCVillage* self)
-{
-    if (self->md)
-    {
-        InnerActivate_006fd380(self->m0, self->ParentThing, self->mc);
-        self->md = 0;
-    }
-}
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/CSmallVector.h"
+#include "engine/NAnimationEvents_CEvent.h"
+#include "engine/CVectorMap.h"
+template void CVectorMap<unsigned long, CSmallVector<NAnimationEvents::CEvent, 32>, CKeyPairCompareLess<unsigned long, CSmallVector<NAnimationEvents::CEvent, 32> > >::Update();

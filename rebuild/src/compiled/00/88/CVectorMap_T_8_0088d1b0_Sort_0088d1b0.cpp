@@ -1,32 +1,32 @@
-// CVectorMap<T_8_0088d1b0>::Sort() -- sort the vector map's elements with its Compare and clear the Dirty flag
-// Leaf: ?Sort@CVectorMap_T_8_0088d1b0@
-// Renamed (fistp2, 2026-10-24) from CGuiVarTransferBool::TransferToGui @ 00/88/CGuiVarTransferBool_TransferToGui_0088d1b0.cpp: body = `sort(begin (+0), end (+4), Compare (+0xC)) ; Dirty (+0xD) = false` on the retail sorted-vector-map layout (GOTCHAS: CVectorMap = 12-byte vector + empty Compare at +0xC + bool Dirty at +0xD); the callee is labelled `_global::Sort_SElement8_0088d130` (element size 8); the CGuiVarTransferBool::TransferToGui label is propagated nonsense; element type not recoverable, method name descriptive
-// CVectorMap_T_8_0088d1b0::Sort  @ 0x0088d1b0
-// Retail disasm:
-//   push esi; mov esi,ecx
-//   mov edx,[esi+4]; mov ecx,[esi]
-//   xor eax,eax; mov al,[esi+0xc]; push eax
-//   call 0x88d130
-//   mov byte [esi+0xd],0
-//   pop esi; ret
-
-// The callee takes ecx=[esi], edx=[esi+4], and one stack arg (a bool).
-// Model it as a __fastcall(ecx, edx, stackarg).
-extern "C" void __fastcall CGuiVarTransferBool_Setter(void* pThis, void* edxVal, unsigned char value);
-
-struct CVectorMap_T_8_0088d1b0
-{
-    void*         field_0;   // +0x00  -> ecx for callee
-    void*         field_4;   // +0x04  -> edx for callee
-    int           field_8;   // +0x08  (padding/other)
-    unsigned char field_C;   // +0x0C  bool value read
-    unsigned char field_D;   // +0x0D  byte cleared to 0
-
-    void Sort();
-};
-
-void CVectorMap_T_8_0088d1b0::Sort()
-{
-    CGuiVarTransferBool_Setter(this->field_0, this->field_4, this->field_C);
-    this->field_D = 0;
-}
+// public: void __thiscall CVectorMap<long, class CAIStateGroupBase *, class CKeyPairCompareGreater<long, class CAIStateGroupBase *>>::Sort(void)
+// Leaf: ?Sort@?$CVectorMap@JPAVCAIStateGroupBase@@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0088D1B0; RELOCATION_MATCH.
+// Name (PDB name set; NR1 name research, reviewed 2026-12-22): unconditional CVectorMap::Sort calling std::sort 0x0088D130; T from CAIBrain::InitStateGroups 0x0088BF30 (P1); landed binding from 0x0088BF30 is
+//   sort<pair<long,CAIStateGroupBase*>*, CKeyPairCompareGreater>; in a PDB name set.
+//   Was the stand-in spelling ?Sort@CVectorMap_T_8_0088d1b0@@QAEXXZ.
+// Model: the compile context of the landed row 0x0088BF30 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
+//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#define FABLE_RETAIL_CAIBRAIN_INITGROUPS_PASS26
+#define FABLE_RETAIL_CAIBRAIN_STATEGROUPINFO
+#define FABLE_RETAIL_CAIBRAIN_CREATURE_REFERENCE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQ
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
+#define FABLE_RETAIL_STLP_UNINIT_FILL_N_FORCEINLINE
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CVECTORMAP_INSERT
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
+#include "engine/CDefPointer.h"
+#include "engine/CBrainDef.h"
+#include "engine/CAIStateGroupInfo.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIBrain.h"
+#include "engine/CVectorMap.h"
+template void CVectorMap<long, CAIStateGroupBase *, CKeyPairCompareGreater<long, CAIStateGroupBase *> >::Sort();

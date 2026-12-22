@@ -1,35 +1,41 @@
-// CVectorMap<T_00befc80>::Sort() -- sort the vector map's elements with its Compare and clear the Dirty flag
-// Leaf: ?Sort@CVectorMap_T_00befc80@
-// Renamed (fistp2, 2026-10-24) from CGuiVarTransferBool::TransferToGui @ 00/be/CGuiVarTransferBool_TransferToGui_00befc80.cpp: body = `sort(begin (+0), end (+4), Compare (+0xC)) ; Dirty (+0xD) = false` on the retail sorted-vector-map layout (GOTCHAS: CVectorMap = 12-byte vector + empty Compare at +0xC + bool Dirty at +0xD); the callee is labelled `None`; the CGuiVarTransferBool::TransferToGui label is propagated nonsense; element type not recoverable, method name descriptive
-// CVectorMap_T_00befc80::Sort  (retail 0x00befc80)
-// __fastcall void Sort(CVectorMap_T_00befc80* this)
-//
-// esi=this
-//   edx = [this+4]
-//   ecx = [this+0]        -> callee's 'this' (fastcall arg1)
-//   al  = (unsigned char)[this+0xc], pushed as stack arg
-//   call 0x00befc20  (fastcall: arg1=ecx=[this+0], arg2=edx=[this+4], stack byte)
-//   [this+0xd] = 0
-//   ret
-
-struct CGuiVarBoolTarget;
-
-// callee at 0x00befc20: fastcall member-style helper taking (self, edx-arg, byte)
-void __fastcall CGuiVarBool_Apply(CGuiVarBoolTarget* self, int arg2, unsigned char val);
-
-struct CVectorMap_T_00befc80
-{
-    CGuiVarBoolTarget* m_pTarget;  // +0x00
-    int                m_arg;      // +0x04
-    int                m_pad08;    // +0x08
-    unsigned char      m_value;    // +0x0c
-    unsigned char      m_dirty;    // +0x0d
-
-    void Sort();
-};
-
-void CVectorMap_T_00befc80::Sort()
-{
-    CGuiVarBool_Apply(this->m_pTarget, this->m_arg, this->m_value);
-    this->m_dirty = 0;
-}
+// public: void __thiscall CVectorMap<struct std::pair<long, long>, class CEngineTextureDecal, class CKeyPairCompareLess<struct std::pair<long, long>, class CEngineTextureDecal>>::Sort(void)
+// Leaf: ?Sort@?$CVectorMap@U?$pair@JJ@std@@VCEngineTextureDecal@@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BEFC80; RELOCATION_MATCH.
+// Name (PDB name set; NR1 name research, reviewed 2026-12-22): unconditional CVectorMap::Sort calling std::sort 0x00BEFC20; T from CEngineInternalPrimitiveMorphInfo::InitialiseTextureDecals 0x00BECDE0 (P1); callees 0x00BEFA20 /
+//   0x00BEF920 are mapped (STD) with pair<pair<long,long>,CEngineTextureDecal>; in a PDB name set.
+//   Was the stand-in spelling ?Sort@CVectorMap_T_00befc80@@QAEXXZ.
+// Model: the compile context of the landed row 0x00BECDE0 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
+//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_PASS22_STATIC_MESH_RENDER
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+#define FABLE_RETAIL_STLP_UNINIT_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_RETAIL_CVECTORMAP_INSERT
+#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
+#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
+#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
+#define FABLE_RETAIL_CENGINETEXTUREDECAL_INLINE_GENERATED_COPY_PASS26
+#define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COPY_FORCEINLINE_PASS26
+#define FABLE_RETAIL_STLP_BLEND_VECTOR_COPY_OWNERS_PASS26
+#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
+#define FABLE_RETAIL_STLP_DECAL_CLEAR_EXPANSION_PASS26
+#define FABLE_RETAIL_STLP_DECAL_PAIR_INLINE_PASS26
+#define FABLE_RETAIL_STLP_DECAL_CONSTRUCT_INLINE_PASS26
+#define FABLE_RETAIL_STLP_DECAL_PUSHBACK_INLINE_PASS26
+#define FABLE_RETAIL_CENGINETEXTUREDECAL_ORIGINAL_CTORS_PASS26
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMORPHINFO_DECALS_PASS26
+#include "fable_string.h"
+#include "engine/CEngineInternalPrimitiveMorphInfo.h"
+#include "engine/CEngineTextureDecal_STLHelpers.h"
+#include "engine/CVectorMap.h"
+template void CVectorMap<std::pair<long, long>, CEngineTextureDecal, CKeyPairCompareLess<std::pair<long, long>, CEngineTextureDecal> >::Sort();

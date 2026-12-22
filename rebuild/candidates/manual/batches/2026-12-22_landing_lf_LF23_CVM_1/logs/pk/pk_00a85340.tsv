@@ -1,0 +1,3 @@
+# leaf ?Update@?$CVectorMap@JV?$CCountedPointer@VCNavConnectorNode@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@@2@@std@@QAEPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@@2@@std@@QAEPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@2@XZ

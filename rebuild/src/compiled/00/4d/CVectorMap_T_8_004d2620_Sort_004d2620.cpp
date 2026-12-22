@@ -1,22 +1,52 @@
-// CVectorMap<T_8_004d2620>::Sort() -- sort the vector map's elements with its Compare and clear the Dirty flag
-// Leaf: ?Sort@CVectorMap_T_8_004d2620@
-// Renamed (fistp2, 2026-10-24) from CGuiVarTransferBool::TransferToGui @ 00/4d/CGuiVarTransferBool_TransferToGui_004d2620.cpp: body = `sort(begin (+0), end (+4), Compare (+0xC)) ; Dirty (+0xD) = false` on the retail sorted-vector-map layout (GOTCHAS: CVectorMap = 12-byte vector + empty Compare at +0xC + bool Dirty at +0xD); the callee is labelled `_global::Sort_SElement8_004d24f0` (element size 8); the CGuiVarTransferBool::TransferToGui label is propagated nonsense; element type not recoverable, method name descriptive
-// CVectorMap_T_8_004d2620::Sort @ 004d2620
-// helper @ 0x4d24f0: ecx=f0, edx=f4, stack=bool
-extern void __fastcall helper_4d24f0(void* ecx, void* edx, bool b);
-
-struct CVectorMap_T_8_004d2620 {
-    void* f0;          // +0x00
-    void* f4;          // +0x04
-    char  pad8[4];     // +0x08
-    bool  f0c;         // +0x0c
-    unsigned char f0d; // +0x0d
-
-    void Sort();
-};
-
-void CVectorMap_T_8_004d2620::Sort()
-{
-    helper_4d24f0(this->f0, this->f4, this->f0c);
-    this->f0d = 0;
-}
+// public: void __thiscall CVectorMap<float, class CCharString, class CKeyPairCompareLess<float, class CCharString>>::Sort(void)
+// Leaf: ?Sort@?$CVectorMap@MVCCharString@@V?$CKeyPairCompareLess@MVCCharString@@@@@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D2620; RELOCATION_MATCH.
+// Name (PDB name set; NR1 name research, reviewed 2026-12-22): unconditional CVectorMap::Sort calling std::sort 0x004D24F0; T from CSubtitledMessage ctor 0x004CE550; landed binding of 0x004D24F0 there is
+//   sort<pair<float,CCharString>*>; in a PDB name set.
+//   Was the stand-in spelling ?Sort@CVectorMap_T_8_004d2620@@QAEXXZ.
+// Model: the compile context of the landed row 0x004CE550 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
+//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#define FABLE_RETAIL_CSUBTITLEDMESSAGE_PASS29
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_INLINE
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
+#define FABLE_RETAIL_SUBTITLED_MESSAGE_PASS29
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_STRING_MEMTRACKING_PASS26
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCE_SETRESOURCESIZE
+#define FABLE_RETAIL_NGAMETEXT_GETPTEXTENTRY
+#define FABLE_RETAIL_NGAMETEXT_DATABANK_GROUPTEXT
+#define FABLE_RETAIL_NGAMETEXT_TEXTENTRY_READ_PASS26
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CDATAINPUTSTREAM_LOADGAME_PASS24
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAINPUTSTREAM_ORIGINAL_READ_SCOPE
+#define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_VECTOR_CHAIN_PASS22
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+#define FABLE_RETAIL_CCHARSTRING_STARTSWITH
+#define FABLE_RETAIL_CCHARSTRING_SUBSTRING
+#define FABLE_RETAIL_CSTRINGPARSER
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CASOUNDMANAGER_BANKLOOKUP
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#define FABLE_RETAIL_CVECTORMAP_INSERT
+#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
+#include "fable_string.h"
+#include "engine/NGameText_CDataBank.h"
+#include "engine/CStringParser.h"
+#include "engine/CGlobalDef.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CASoundManager.h"
+#include "engine/CVectorMap.h"
+#include "engine/CSubtitledMessage.h"
+#include "engine/CCRCSymbolMap.h"
+#include "engine/CVectorMap.h"
+template void CVectorMap<float, CCharString, CKeyPairCompareLess<float, CCharString> >::Sort();

@@ -1,0 +1,35 @@
+orphan check: 31 symbols to census (--symbols)
+orphan check: 26746 landed candidate objects
+orphan check: preprocessor cache 26745 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 26745 hits, 1 compiled ($S/orphan_cache)
+  ?Sort@?$CVectorMap@JPAVCAIStateGroupBase@@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Sort@?$CVectorMap@KV?$CCountedPointer@VCFaction@@@@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Sort@?$CVectorMap@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Sort@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Sort@?$CVectorMap@MVCCameraTag@CSubtitledMessage@@V?$CKeyPairCompareLess@MVCCameraTag@CSubtitledMessage@@@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Sort@?$CVectorMap@MVCCharString@@V?$CKeyPairCompareLess@MVCCharString@@@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Sort@?$CVectorMap@U?$pair@JJ@std@@VCEngineTextureDecal@@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Sort@?$CVectorMap@VCCharString@@KV?$CKeyPairCompareLess@VCCharString@@K@@@@QAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Sort@?$CVectorMap@W4EBodyLocation@@VCEntry@CWoundMorphs@@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Sort@?$CVectorMap@_KPAVCANavQuadTreeNode@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Sort@?$CVectorMap@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$CKeyPairCompareLess@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@@@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Sort@?$CVectorMap@_K_NV?$CKeyPairCompareLess@_K_N@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Update@?$CVectorMap@JPAVCAIStateGroupBase@@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Update@?$CVectorMap@JV?$CCountedPointer@VCNavConnectorNode@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Update@?$CVectorMap@JV?$CIntelligentPointer@VCThing@@@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Update@?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Update@?$CVectorMap@KV?$CCountedPointer@VCFaction@@@@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Update@?$CVectorMap@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Update@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Update@?$CVectorMap@MVCCameraTag@CSubtitledMessage@@V?$CKeyPairCompareLess@MVCCameraTag@CSubtitledMessage@@@@@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Update@?$CVectorMap@MVCCharString@@V?$CKeyPairCompareLess@MVCCharString@@@@@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Update@?$CVectorMap@MW4EConversationAttitude@@V?$CKeyPairCompareLess@MW4EConversationAttitude@@@@@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Update@?$CVectorMap@U?$pair@JJ@std@@VCEngineTextureDecal@@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Update@?$CVectorMap@VCCharString@@KV?$CKeyPairCompareLess@VCCharString@@K@@@@QAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Update@?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@QAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Update@?$CVectorMap@W4EBodyLocation@@VCEntry@CWoundMorphs@@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Update@?$CVectorMap@W4EReactionSpeechType@@JV?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Update@?$CVectorMap@_KPAVCANavQuadTreeNode@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Update@?$CVectorMap@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$CKeyPairCompareLess@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@@@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Update@?$CVectorMap@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Update@?$CVectorMap@_K_NV?$CKeyPairCompareLess@_K_N@@@@QAEXXZ: 2 landed objects define or reference it, 2 not cleared

@@ -1,29 +1,17 @@
-// Byte-exact reconstruction of CTCVillage::OnInitialActivate @ 0x004bbbe0
-// Leaf: OnInitialActivate
+// public: void __thiscall CVectorMap<enum EReactionSpeechType, long, class CKeyPairCompareLess<enum EReactionSpeechType, long>>::Update(void)
+// Leaf: ?Update@?$CVectorMap@W4EReactionSpeechType@@JV?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00681440; RELOCATION_MATCH.
+// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Update shape (if(Dirty) sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x006813A0, which fixes T; T from CSimVoice::Add
+//   0x00680A40 (landed). Ego_r types CSimVoice+8 Voices as CVectorMap<EReactionSpeechType,long>; callee introsort 0x00681270 is landed with that pair; the only such map in
+//   the CSimVoice object (FableWin 0x0200C3A0..0x0200D4A0 has the same members); exact spelling is in a PDB name set.
+//   Was the stand-in spelling ?OnInitialActivate@@YIXPAVCTCVillage@@@Z.
+// Model: the compile context of the landed row 0x006813A0 (its opt-in defines and the shared headers of the instance types) and one explicit instantiation of the member from engine/CVectorMap.h
+//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CVECTORMAP_SORT
 
-struct CInner;
-
-// __fastcall/__fastcall member on the inner object:
-//   ecx = inner (self->m0), edx = self->m4, stack = byte value.
-extern void __fastcall InnerActivate_006813a0(CInner* self, void* p, unsigned char flag);
-
-class CTCVillage
-{ public:
-    CInner* m0;        // +0x00  -> ecx for the call
-    void*   ParentThing;        // +0x04  -> edx for the call
-    unsigned char ToBeRemoved;  // +0x08
-    unsigned char IsInGlobalUpdateTCs;  // +0x09
-    unsigned char ma;  // +0x0a
-    unsigned char mb;  // +0x0b
-    unsigned char mc;  // +0x0c  pushed byte arg
-    unsigned char md;  // +0x0d  guard flag
-};
-
-void __fastcall OnInitialActivate(CTCVillage* self)
-{
-    if (self->md)
-    {
-        InnerActivate_006813a0(self->m0, self->ParentThing, self->mc);
-        self->md = 0;
-    }
-}
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/EReactionSpeechType.h"
+#include "engine/CVectorMap.h"
+template void CVectorMap<EReactionSpeechType, long, CKeyPairCompareLess<EReactionSpeechType, long> >::Update();

@@ -1,0 +1,25 @@
+rc=145 LNK2005/LNK1169 lines=24
+004d26b0.obj : error LNK2005: "void __fastcall OnInitialActivate(class CTCVillage *)" (?OnInitialActivate@@YIXPAVCTCVillage@@@Z) already defined in 004d2690.obj
+004d26d0.obj : error LNK2005: "void __fastcall OnInitialActivate(class CTCVillage *)" (?OnInitialActivate@@YIXPAVCTCVillage@@@Z) already defined in 004d2690.obj
+005e3d30.obj : error LNK2005: "void __fastcall OnInitialActivate(class CTCVillage *)" (?OnInitialActivate@@YIXPAVCTCVillage@@@Z) already defined in 004d2690.obj
+00681440.obj : error LNK2005: "void __fastcall OnInitialActivate(class CTCVillage *)" (?OnInitialActivate@@YIXPAVCTCVillage@@@Z) already defined in 004d2690.obj
+006a3fa0.obj : error LNK2005: "void __fastcall OnInitialActivate(class CTCVillage *)" (?OnInitialActivate@@YIXPAVCTCVillage@@@Z) already defined in 004d2690.obj
+006bb1c0.obj : error LNK2005: "void __fastcall OnInitialActivate(class CTCVillage *)" (?OnInitialActivate@@YIXPAVCTCVillage@@@Z) already defined in 004d2690.obj
+006fd3e0.obj : error LNK2005: "void __fastcall CGuiVarTransferBool_TransferToGui(class CGuiVarTransferBool *)" (?CGuiVarTransferBool_TransferToGui@@YIXPAVCGuiVarTransferBool@@@Z) already defined in 004d2640.obj
+006fd440.obj : error LNK2005: "void __fastcall OnInitialActivate(class CTCVillage *)" (?OnInitialActivate@@YIXPAVCTCVillage@@@Z) already defined in 004d2690.obj
+00759820.obj : error LNK2005: "void __fastcall TransferToGui(class CGuiVarTransferBool *)" (?TransferToGui@@YIXPAVCGuiVarTransferBool@@@Z) already defined in 006bb1a0.obj
+00759840.obj : error LNK2005: "void __fastcall OnInitialActivate(class CTCVillage *)" (?OnInitialActivate@@YIXPAVCTCVillage@@@Z) already defined in 004d2690.obj
+0088d1d0.obj : error LNK2005: "void __fastcall OnInitialActivate(class CTCVillage *)" (?OnInitialActivate@@YIXPAVCTCVillage@@@Z) already defined in 004d2690.obj
+009b8a90.obj : error LNK2005: "void __fastcall OnInitialActivate(class CTCVillage *)" (?OnInitialActivate@@YIXPAVCTCVillage@@@Z) already defined in 004d2690.obj
+009b9300.obj : error LNK2005: "void __fastcall OnInitialActivate(class CTCVillage *)" (?OnInitialActivate@@YIXPAVCTCVillage@@@Z) already defined in 004d2690.obj
+00a84590.obj : error LNK2005: "void __fastcall CGuiVarTransferBool_TransferToGui(class CGuiVarTransferBool *)" (?CGuiVarTransferBool_TransferToGui@@YIXPAVCGuiVarTransferBool@@@Z) already defined in 004d2640.obj
+00a845e0.obj : error LNK2005: "void __fastcall CGuiVarTransferBool_TransferToGui(class CGuiVarTransferBool *)" (?CGuiVarTransferBool_TransferToGui@@YIXPAVCGuiVarTransferBool@@@Z) already defined in 004d2640.obj
+00a84b10.obj : error LNK2005: "void __fastcall OnInitialActivate(class CTCVillage *)" (?OnInitialActivate@@YIXPAVCTCVillage@@@Z) already defined in 004d2690.obj
+00a84b60.obj : error LNK2005: "void __fastcall OnInitialActivate(class CTCVillage *)" (?OnInitialActivate@@YIXPAVCTCVillage@@@Z) already defined in 004d2690.obj
+00a85340.obj : error LNK2005: "void __fastcall OnInitialActivate(class CTCVillage *)" (?OnInitialActivate@@YIXPAVCTCVillage@@@Z) already defined in 004d2690.obj
+00a857d0.obj : error LNK2005: "void __fastcall CGuiVarTransferBool_TransferToGui(class CGuiVarTransferBool *)" (?CGuiVarTransferBool_TransferToGui@@YIXPAVCGuiVarTransferBool@@@Z) already defined in 004d2640.obj
+00a858f0.obj : error LNK2005: "void __fastcall OnInitialActivate(class CTCVillage *)" (?OnInitialActivate@@YIXPAVCTCVillage@@@Z) already defined in 004d2690.obj
+00bef9a0.obj : error LNK2005: "void __fastcall OnInitialActivate(class CTCVillage *)" (?OnInitialActivate@@YIXPAVCTCVillage@@@Z) already defined in 004d2690.obj
+00befca0.obj : error LNK2005: "void __fastcall OnInitialActivate(class CTCVillage *)" (?OnInitialActivate@@YIXPAVCTCVillage@@@Z) already defined in 004d2690.obj
+00cbded0.obj : error LNK2005: "void __fastcall OnInitialActivate(class CTCVillage *)" (?OnInitialActivate@@YIXPAVCTCVillage@@@Z) already defined in 004d2690.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_lf_LF23_CVM_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

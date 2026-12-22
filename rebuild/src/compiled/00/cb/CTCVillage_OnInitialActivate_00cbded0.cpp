@@ -1,28 +1,18 @@
-// Byte-exact reconstruction of CTCVillage::OnInitialActivate @ 0x004bbbe0
-
-struct CInner;
-
-// __fastcall/__fastcall member on the inner object:
-//   ecx = inner (self->m0), edx = self->m4, stack = byte value.
-extern void __fastcall InnerActivate_00cbd370(CInner* self, void* p, unsigned char flag);
-
-class CTCVillage
-{ public:
-    CInner* m0;        // +0x00  -> ecx for the call
-    void*   ParentThing;        // +0x04  -> edx for the call
-    unsigned char ToBeRemoved;  // +0x08
-    unsigned char IsInGlobalUpdateTCs;  // +0x09
-    unsigned char ma;  // +0x0a
-    unsigned char mb;  // +0x0b
-    unsigned char mc;  // +0x0c  pushed byte arg
-    unsigned char md;  // +0x0d  guard flag
-};
-
-void __fastcall OnInitialActivate(CTCVillage* self)
-{
-    if (self->md)
-    {
-        InnerActivate_00cbd370(self->m0, self->ParentThing, self->mc);
-        self->md = 0;
-    }
-}
+// public: void __thiscall CVectorMap<unsigned __int64, class NScript::CRuntimeScriptedEntityPersist::CPersistInfo, class CKeyPairCompareLess<unsigned __int64, class NScript::CRuntimeScriptedEntityPersis
+// Leaf: ?Update@?$CVectorMap@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CBDED0; RELOCATION_MATCH.
+// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Update shape (if(Dirty) sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x00CBD370, which fixes T; T from
+//   CRuntimeScriptedEntityPersist::SetEntityPersistScript 0x00CB82F0 (P1). its Sort twin 0x00CBD5B0 is mapped P1 with this type; callee introsort 0x00CBCA50 mapped STD; exact
+//   spelling is in a PDB name set.
+//   Was the stand-in spelling ?OnInitialActivate@@YIXPAVCTCVillage@@@Z.
+// Model: the compile context of the landed row 0x00CBCA50 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
+//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#include "engine/CRuntimeScriptedEntityPersist.h"
+#include "engine/CVectorMap.h"
+#ifdef _MSC_VER
+#pragma inline_recursion(on)
+#endif
+#include "engine/CVectorMap.h"
+template void CVectorMap<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo, CKeyPairCompareLess<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo> >::Update();

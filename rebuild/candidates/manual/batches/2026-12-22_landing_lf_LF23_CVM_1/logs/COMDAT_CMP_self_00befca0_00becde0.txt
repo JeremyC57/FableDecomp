@@ -1,0 +1,7 @@
+selection	2	2	same
+size	32	32	same
+value	0	0	same
+bytes	0bc4ab9d4f556d978f712bd6ce0cbae670d32f64	0bc4ab9d4f556d978f712bd6ce0cbae670d32f64	same
+relocs	1	1	same
+  reloc	+16	type 20	??$sort@PAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@std@@YIXPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@0@0V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@Z
+IDENTICAL

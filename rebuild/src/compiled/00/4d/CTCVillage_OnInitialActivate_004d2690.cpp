@@ -1,29 +1,53 @@
-// CTCVillage::OnInitialActivate @ 0x004d2690
-// Leaf: OnInitialActivate
-// __fastcall (self in ecx) modeled as __fastcall free fn with self in ecx.
-
-struct CInner;
-
-// Callee at 0x4d2470: __fastcall member taking (ecx=obj, edx=arg1, byte arg2)
-// Modeled as __fastcall: ecx=obj, edx=arg1, pushed byte.
-void __fastcall Inner_Do(CInner* obj, int arg1, unsigned char b);
-
-class CTCVillage { public:
-    CInner* obj;        // +0x00
-    int     ParentThing;     // +0x04
-    // +0x08 unknown
-    char    pad8;       // +0x08
-    char    pad9;       // +0x09
-    char    padA;       // +0x0a
-    char    padB;       // +0x0b
-    unsigned char byteC; // +0x0c
-    char    flagD;      // +0x0d
-};
-
-void __fastcall OnInitialActivate(CTCVillage* self)
-{
-    if (self->flagD) {
-        Inner_Do(self->obj, self->ParentThing, self->byteC);
-        self->flagD = 0;
-    }
-}
+// public: void __thiscall CVectorMap<float, enum EConversationAttitude, class CKeyPairCompareLess<float, enum EConversationAttitude>>::Update(void)
+// Leaf: ?Update@?$CVectorMap@MW4EConversationAttitude@@V?$CKeyPairCompareLess@MW4EConversationAttitude@@@@@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D2690; RELOCATION_MATCH.
+// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Update shape (if(Dirty) sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x004D2470, which fixes T; T from CSubtitledMessage
+//   ctor 0x004CE550 (map P2, landed). landed binding of 0x004D2470 there is sort<pair<float,EConversationAttitude>*>; FableWin holds this Sort/Update next to the
+//   CSubtitledMessage maps; exact spelling is in a PDB name set.
+//   Was the stand-in spelling ?OnInitialActivate@@YIXPAVCTCVillage@@@Z.
+// Model: the compile context of the landed row 0x004CE550 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
+//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#define FABLE_RETAIL_CSUBTITLEDMESSAGE_PASS29
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_INLINE
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
+#define FABLE_RETAIL_SUBTITLED_MESSAGE_PASS29
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_STRING_MEMTRACKING_PASS26
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCE_SETRESOURCESIZE
+#define FABLE_RETAIL_NGAMETEXT_GETPTEXTENTRY
+#define FABLE_RETAIL_NGAMETEXT_DATABANK_GROUPTEXT
+#define FABLE_RETAIL_NGAMETEXT_TEXTENTRY_READ_PASS26
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CDATAINPUTSTREAM_LOADGAME_PASS24
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAINPUTSTREAM_ORIGINAL_READ_SCOPE
+#define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_VECTOR_CHAIN_PASS22
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+#define FABLE_RETAIL_CCHARSTRING_STARTSWITH
+#define FABLE_RETAIL_CCHARSTRING_SUBSTRING
+#define FABLE_RETAIL_CSTRINGPARSER
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CASOUNDMANAGER_BANKLOOKUP
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#define FABLE_RETAIL_CVECTORMAP_INSERT
+#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
+#include "fable_string.h"
+#include "engine/NGameText_CDataBank.h"
+#include "engine/CStringParser.h"
+#include "engine/CGlobalDef.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CASoundManager.h"
+#include "engine/CVectorMap.h"
+#include "engine/CSubtitledMessage.h"
+#include "engine/CCRCSymbolMap.h"
+#include "engine/CVectorMap.h"
+template void CVectorMap<float, EConversationAttitude, CKeyPairCompareLess<float, EConversationAttitude> >::Update();
