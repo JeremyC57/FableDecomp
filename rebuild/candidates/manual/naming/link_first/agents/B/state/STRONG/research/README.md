@@ -14,3 +14,4 @@
 - SR5: 34 rows proven, 37 of 44 caller lines tried and matching; in the other seven the function matches but an extra copy differs.
 - SR6: 34 rows named (28 proven, 6 descriptive), 42 of 47 caller lines tried and matching; open: 008a89d0, 0092e950.
 - SR7: 30 rows: 27 named and proven, 3 open (004b96f0 name swap, 009d2a40 right as it is once 00567560 is respelt, 00c37bd0 no name found); 47 of 48 caller lines tried and matching.
+- SR9: 25 rows proven, all 56 caller lines tried and matching.

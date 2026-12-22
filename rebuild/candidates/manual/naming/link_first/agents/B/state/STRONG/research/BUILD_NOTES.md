@@ -43,3 +43,7 @@
 - SR7 ruling 2, 00567560 -> vector<char> fill constructor: outside the list, claim it with BYTEVECTOR_FILL.
 - SR7 ruling 3, FableTextureLayerRecord: do NOT ship it (an invented record that stands in for pair<long, CTextureLayer>); leave copies 00720270 / 00720310 declared only and regrade.
 - SR7 ruling 4, CTCHEROMORPH thin rows: Parents first applies (see above). Ruling 5, 00c37bd0: stays OPEN, no name found.
+- SR9: five strong homes (0040efb0, 0040fe60, 00452335, 007e3820, 0069ce80) to pick-any by explicit instantiation of a shared-header template: allowed, outside rule 3. Build scalar_readers first; 006c9e40 (deed) goes with it or after it.
+- SR9 camera unit (owner 0069ae80, five thin rows): Parents first applies.
+- SR9: 0071da70 (tattoo) uses SR1's opt-in for 0071d7c0: one builder takes both.
+- hidden_binders.py no longer counts a caller spelling that equals the proposal (bug found by SR9): 31 lines remain, was 125.

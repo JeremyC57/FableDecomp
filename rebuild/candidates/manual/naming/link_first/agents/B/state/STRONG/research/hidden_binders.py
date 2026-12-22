@@ -15,7 +15,7 @@ for i in range(1,13):
     for r in csv.DictReader(open(f'{S}/sr/SR{i}/ROUTE_ROWS.tsv'),delimiter='\t'):
         a=r['address']; lane[a]=i; known[a].add(r['caller'])
         for s in (r['caller_spelling'],): 
-            if s and s!='-': wrong[s].add(a)
+            if s and s!='-' and s!=prop.get(a): wrong[s].add(a)
 for l in open(S+'/p9_b7/bind.tsv'):
     s,t,rows=l.rstrip('\n').split('\t')
     if t in lane: known[t]|=set(rows.split(','))
