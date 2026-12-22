@@ -1,0 +1,35 @@
+SAME      .text 1 ??$_Destroy@PAG@std@@YAXPAG0@Z
+SAME      .text 1 ??$__destroy@PAGG@std@@YAXPAG00@Z
+SAME      .text 1 ??$__destroy_aux@PAG@std@@YAXPAG0ABU__true_type@0@@Z
+SAME      .text 13 ??0?$CArray@G@@QAE@XZ
+SAME      .text 11 ??0?$_STLP_alloc_proxy@PAGGV?$allocator@G@std@@@std@@QAE@ABV?$allocator@G@1@PAG@Z
+SAME      .text 15 ??0?$_Vector_base@GV?$allocator@G@std@@@std@@QAE@ABV?$allocator@G@1@@Z
+SAME      .text 5 ??0?$allocator@G@std@@QAE@ABV01@@Z
+SAME      .text 3 ??0?$allocator@G@std@@QAE@XZ
+SAME      .text 15 ??0?$vector@GV?$allocator@G@std@@@std@@QAE@ABV?$allocator@G@1@@Z
+SAME      .text 34 ??0C3DMeshFileXTriangleStripChunk@@QAE@XZ
+SAME      .text 3 ??0__true_type@std@@QAE@XZ
+SAME      .text 14 ??1?$CArray@G@@QAE@XZ
+SAME      .text 1 ??1?$_STLP_alloc_proxy@PAGGV?$allocator@G@std@@@std@@QAE@XZ
+SAME      .text 14 ??1?$_Vector_base@GV?$allocator@G@std@@@std@@QAE@XZ
+SAME      .text 1 ??1?$allocator@G@std@@QAE@XZ
+SAME      .text 14 ??1?$vector@GV?$allocator@G@std@@@std@@QAE@XZ
+DIFFERENT ??1C3DMeshFileXTriangleStripChunk@@UAE@XZ bytes 27 27 equal
+    rel (23, 20, '??1CBaseClass@@UAE@XZ') -> (23, 20, '??1CChunkedFileChunk@@UAE@XZ')
+ONLY_HEAD ??1CBaseClassNonCopyable@@UAE@XZ 5
+ONLY_HEAD ??1CChunkedFileChunk@@UAE@XZ 5
+SAME      .rdata 44 ??_7C3DMeshFileXTriangleStripChunk@@6B@
+SAME      .rdata 5 ??_C@_04MFPMBMKE@XTST?$AA@
+SAME      .text 30 ??_GC3DMeshFileXTriangleStripChunk@@UAEPAXI@Z
+SAME      .text 83 ?CreateNewInstance@C3DMeshFileXTriangleStripChunk@@UBEPAVCChunkedFileChunk@@XZ
+SAME      .text 7 ?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z
+SAME      .text 1 ?UnusedSlot01@CChunkedFileChunk@@UAEXXZ
+SAME      .text 1 ?UnusedSlot02@CChunkedFileChunk@@UAEXXZ
+SAME      .text 1 ?UnusedSlot03@CChunkedFileChunk@@UAEXXZ
+SAME      .text 1 ?UnusedSlot04@CChunkedFileChunk@@UAEXXZ
+SAME      .text 1 ?UnusedSlot05@CChunkedFileChunk@@UAEXXZ
+SAME      .text 1 ?UnusedSlot06@CChunkedFileChunk@@UAEXXZ
+SAME      .text 1 ?UnusedSlot07@CChunkedFileChunk@@UAEXXZ
+SAME      .text 1 ?UnusedSlot08@CChunkedFileChunk@@UAEXXZ
+SAME      .text 18 ?deallocate@?$allocator@G@std@@QAEXPAGI@Z
+defined HEAD 33 NEW 31 identical 30
