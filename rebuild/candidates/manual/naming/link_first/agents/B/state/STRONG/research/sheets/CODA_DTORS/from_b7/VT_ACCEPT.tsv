@@ -1,0 +1,3 @@
+address	verdict
+00c73ea0	vtgate2 finds no RTTI for the table (libpk was built without type descriptors: retail vftable not found); vtnortti (retail table 0x012BEFFC from reloc_bindings, logs/vtnortti_00c73ea0.txt) reads all six slots OK and the ??_G bytes EQ (31)
+00c88890	vtgate2 finds no RTTI for the table (libpk was built without type descriptors: retail vftable not found); vtnortti (retail table 0x012BEFFC from reloc_bindings, logs/vtnortti_00c88890.txt) reads all six slots OK and the ??_G bytes EQ (31)

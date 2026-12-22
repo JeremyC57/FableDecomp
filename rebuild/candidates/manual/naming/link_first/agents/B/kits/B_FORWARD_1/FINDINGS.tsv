@@ -1,0 +1,14 @@
+address	source	move	note
+00558b00	tracker	standin->agree_pdb	measured by the build tracker check (the PDB name; the catalog line leaves _gapscan); listed in EXPECTED_MOVES
+005bc7a6	tracker	split_unknown->split_fixable	measured by the build tracker check (0x005BCA05 binds its PDB name; its self names CCategory_Retail); listed in EXPECTED_MOVES
+00c2da10	tracker	split_unknown->agree_descriptive	measured by the build tracker check (its descriptive line (DESCRIPTIVE.tsv)); listed in EXPECTED_MOVES
+00c363e0	tracker	split_unknown->agree_descriptive	measured by the build tracker check (its descriptive line (DESCRIPTIVE.tsv)); listed in EXPECTED_MOVES
+00c36490	tracker	split_unknown->agree_descriptive	measured by the build tracker check (its descriptive line (DESCRIPTIVE.tsv)); listed in EXPECTED_MOVES
+00c3a9d0	tracker	split_unknown->agree_descriptive	measured by the build tracker check (its descriptive line (DESCRIPTIVE.tsv)); listed in EXPECTED_MOVES
+00c3aa30	tracker	split_unknown->agree_descriptive	measured by the build tracker check (its descriptive line (DESCRIPTIVE.tsv)); listed in EXPECTED_MOVES
+00c3aa40	tracker	split_unknown->agree_descriptive	measured by the build tracker check (its descriptive line (DESCRIPTIVE.tsv)); listed in EXPECTED_MOVES
+00c46dc0	tracker	split_unknown->agree_descriptive	measured by the build tracker check (0x00C466B0 bound it as _ForwardTarget); listed in EXPECTED_MOVES
+00c4aa30	tracker	split_unknown->agree_descriptive	measured by the build tracker check (0x00C3AA30 bound it as _ForwardTarget); listed in EXPECTED_MOVES
+00c4b270	tracker	split_unknown->agree_unverified	measured by the build tracker check (0x00C3A9D0 bound it as _ForwardTarget); listed in EXPECTED_MOVES
+0121445b	tracker	standin->agree_std	measured by the build tracker check (the funclet of 0x00C363E0 goes with its function); listed in EXPECTED_MOVES
+01214463	tracker	-->agree_unverified	measured by the build tracker check (the __ehhandler of 0x00C363E0, whose name follows its function; new table line); listed in EXPECTED_MOVES

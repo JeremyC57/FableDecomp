@@ -40,12 +40,13 @@ Sheets in sr/sheets/. Rows = edited rows. A kit agent takes his next line; if hi
 | B_DATAVALUES_2 | DATA_VALUES_2 (without the 14 text-only rows) + 009a25d0 (needs leafeq_per_offset.patch on FullDecomp) + 006d7e10 with FIND_POINTER_PAIR | ~25 | free, first | |
 | B_CALLTARGETS_1 | CALL_TARGETS_1 (without 005359a0; 0074b770 from alt/, no header edit) + EXPLOSION_2 + CARRAYUSHORT_COPY (2) + home 0074fae0 with 0074f900 | ~24 | free, second | |
 | B_CALLTARGETS_2 | THING_PEEKWORLD (8) + HOLYSITE + POINTER_OWNERS + QUESTBOAST_COPY (1) | ~20 | free, third | |
+| B_TREE_BOUNDS_2 | TREE_BOUNDS_3 (6) + ERASEKEY_SCAN (6): wrong code in linked copies, urgent | 12 | B6, after B_DELDTOR_1 | |
 | B_OWN_3 | OWNNAMES_PLAIN, GUILDSEAL_QUEUE, FILTER_SHOTFIRED, ROUGHAREA_BIND3, LIBPK_RETURNEVENT, REPEATEDMESH, VORBIS_PACKCOMMENT | ~27 | free | |
 | B_SOUNDPARAMS_1 | SOUNDPARAMS_GET (12 getters / setters; the 8 callers optional) | 12 | free | |
-| B_SALREVERB_1 | SALREVERB (10 rows, 1 header patch) + CODA_DTORS (2 left); + LIST etc. where room | 12 | B4 | |
+| B_SALREVERB_1 | SALREVERB (10 rows, header opt-ins claimed; 00c6ac50 in written form) | 10 | B4 | |
 | B_REVERB_1 | REVERB_DSPMODULE (with 00c77650 00c77590 00c77470; claimed) | 29 | free | |
 | B_DELDTOR_1 | OWNNAMES_DELDTOR_1 + the definers its homes need | ~26 | B6 | |
-| B_DELDTOR_2 | OWNNAMES_DELDTOR_2 + its definers + 005f9f14 005f9f37 005f4b30 005f64dd 0064db2b 00594be8 00594c10 | ~18 | B6 | |
+| B_DELDTOR_2 | OWNNAMES_DELDTOR_2 without 00a3e290 00a3f9c0 00a3f9e0 00a3ef00 (A, GEN5) + its definers + 005f9f14 005f9f37 005f4b30 005f64dd 0064db2b 00594be8 00594c10 | ~14 | B6 | |
 | B_STLHOMES_1 | STLHOMES_1, LIST_EHEROABILITY_CLEAR, LIPSYNC_DELETEDATA, PAIR_CCHARSTRING_DTOR, MEMBERDTOR, DESTROY_PAIR_1 | 24 | B7 (21 + blocks) | |
 | B_VECMEMBERS_1 | VEC_MEMBERS_27 (27 blocks; 00448380 and 00454b4c first) | 22 | B7 | |
 | B_IPTR_1 | IPTR_CTORS, MEMBERHOMES_1, SPOTADDITION_DTOR | 25 | free | |
@@ -66,6 +67,8 @@ Sheets in sr/sheets/. Rows = edited rows. A kit agent takes his next line; if hi
 - 17:05: B_DATAVALUES_2 stays open until A has sent the result of calltargets.py over every landed row. 00827e40 is ours now (extern). README shows the new test of 00c36150. respell_batch_witness.patch is on FullDecomp (edb058a67d).
 - 17:00 (22nd): CALL_TARGETS.tsv is settled (sheet CALL_TARGETS_1). 005359a0 goes with STLHOMES_1 (B7). A freed 0056cb40 0058301a 0074fae0: all in B_CALLTARGETS_1. 005794c3 calls its right target with B_TREE_ERASE_2 (own name later, TREE_BUILDING), 0076aae0 is in B_RESIZE_1. 00725b70 stays with A (NR5_C).
 - 0074b770: the sheet's header.patch changes a member type for everyone and is inferred: use the alt/ draft.
-- From A, a good step for one of our kits: a small shared header for CBlendedParticleEffectSet (local model in thirteen landed rows).
+- Sheet BLENDEDPARTICLE_HDR (15 rows, new header, all claimed): after the link-breaking kits.
 - 17:00 (22nd): leafeq_per_offset.patch is merged on FullDecomp; B_DATAVALUES_2 is the first real gate run with it: keep its step 7d output in the kit's logs/ (A asks). Sixth column of LEAFEQ.tsv = hex offset of the relocation, __real@ constants only.
-- 17:05 (22nd): left out of B_TREE_BOUNDS_1 and still open: 00475026 (gains a differing iterator copy), 008ae380 (four landed rows call a differing copy: they must come along).
+- 17:15 (22nd): 00475026 and 008ae380 (left out of B_TREE_BOUNDS_1) are settled in sheet TREE_BOUNDS_3 (6 rows, claimed): kit B_TREE_BOUNDS_2 = TREE_BOUNDS_3 + the rows of the ERASE_KEY-without-POSTINC scan (sheet ERASEKEY_SCAN, SR30).
+- 17:10 (22nd): 00c73ea0 00c88890 go back into B_OWN_2 as out-of-line user-declared destructors with their real class names on the shared libpk header, no home change (A, 17:07: all three source forms give the same 7 bytes). README says the bytes do not show whether retail declared them.
+- 17:30 (22nd): 00739760 left out of B_DELDTOR_1: gains an unreferenced ~set<EWeaponClass> that differs from home 00451b07; needs an opt-in in stlport/fable_map.h (reader: SR30, then B_TREE_BOUNDS_2 or a later kit).

@@ -1,0 +1,3 @@
+symbol	shape	source	note
+??_GIAudioStream@@UAEPAXI@Z	addr:00c73e70	kit:B_OWN_2	slot 0 of the vftable 0x012BEFFC, landed under the descriptive name ??_GCVtable_012beffc
+??1IAudioStream@@UAE@XZ	addr:00c73e60	kit:B_OWN_2	~IAudioStream, landed under another name; the copy is expanded in the ??_G above

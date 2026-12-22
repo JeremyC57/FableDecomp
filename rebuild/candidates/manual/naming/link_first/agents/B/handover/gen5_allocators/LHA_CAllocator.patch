@@ -1,0 +1,30 @@
+--- a/rebuild/include/engine/LHA_CAllocator.h	1970-01-01 00:00:00.000000000 +0000
++++ b/rebuild/include/engine/LHA_CAllocator.h	2026-12-22 16:22:13.201654508 +0000
+@@ -0,0 +1,27 @@
++#ifndef FABLE_ENGINE_LHA_CALLOCATOR_H
++#define FABLE_ENGINE_LHA_CALLOCATOR_H
++// Rows 0x00A3E290, 0x00A3F9C0, 0x00A3F9E0 (deleting destructors) and 0x00A3EF00 (CSoundManagerLH, which builds both derived classes).
++// RTTI .?AVCAllocator@LHA@@ vftable 0x0129D264 (slot 0 0x00A3E290, slots 1 and 2 __purecall); FableWin.pdb type record: size 4, virtual destructor written,
++//   Malloc(unsigned int) and Free(void*) in slots 1 and 2. The destructor is empty and inline: the derived deleting destructors store 0x0129D264 themselves.
++// RTTI .?AVCBBBSoundAllocator@@ (vftable 0x0129D294) and .?AVCBBBSoundPhysicalAllocator@@ (0x0129D2A4), both : LHA::CAllocator; no PDB names them.
++#include "rebuild_abi.h"
++namespace LHA {
++class CAllocator {
++public:
++    virtual ~CAllocator() { }
++    virtual void* Malloc(unsigned int size) = 0;                         // slot 1
++    virtual void Free(void* block) = 0;                                  // slot 2
++};
++}
++class CBBBSoundAllocator : public LHA::CAllocator {
++public:
++    virtual void* Malloc(unsigned int size);                             // 0x00A3F960
++    virtual void Free(void* block);                                      // 0x00A3F970
++};
++class CBBBSoundPhysicalAllocator : public LHA::CAllocator {
++public:
++    virtual void* Malloc(unsigned int size);                             // 0x00A3F990
++    virtual void Free(void* block);                                      // 0x00A3F9A0
++};
++FABLE_STATIC_ASSERT(sizeof(LHA::CAllocator) == 4);
++#endif // FABLE_ENGINE_LHA_CALLOCATOR_H

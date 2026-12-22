@@ -1,0 +1,13 @@
+address	field	old	new
+00558b00	name	sub_00558b00	std::list<EGameAction>::~list
+0058a724	name	CTCInventory::GetStyleCardsListUIComponent	CTCInventory::ConstructStyleCardsScreen
+005bca05	name	CTCInventoryBase::SetQuestPersistentFlagForItems	NInventory::CTCInventoryBase::SetQuestPersistentFlagForItems
+005bcf4c	name	NInventory::CTCInventoryBase::SetQuestPersistentFlagForItems	NInventory::CTCInventoryBase::SetQuestPersistFlagForAllItems
+00a155c0	name	std::list<std::pair<long,const CNavigatorBase*> >::remove_if<CIsNavigator>	CNavigatorQueueManager::RemoveNavigatorFromQueue
+00c2da10	name	CGameScriptThing::GetPThingUniqueID	CSegmentFile::GetPosition
+00c363e0	name	CUnprovenPKAgent_00c363e0::Post	CSequenceTrack::PostFinish
+00c36490	name	SteeringAgentList_Constructor	CSequenceTrack::Finish
+00c3a9d0	name	std::_Dest_val<std::allocator<NScript::CQ_BountyHuntScript::TeleportData>,NScript::CQ_BountyHuntScript::TeleportData>	CBufferedRangeReader::~CBufferedRangeReader
+00c3aa30	name	CLiOnHeAdSegmentReader::GetCount	CBufferedRangeReader::GetCount
+00c3aa40	name	CSegmentFile::GetPosition	CBufferedRangeReader::GetPosition
+00c466b0	name	_global::TailJmp_operator___00c466b0	operator==
