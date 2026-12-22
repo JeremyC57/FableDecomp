@@ -1,0 +1,11 @@
+old_symbol	target
+?CopyBackward_SSymbolInfo18_0052b640@@YIPAUSSymbolInfo18@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	0052b640
+??$__uninitialized_copy@PBUCEntityScriptInfo@NThingManager@@PAU12@@std@@YIPAUCEntityScriptInfo@NThingManager@@PBU12@0PAU12@ABU__false_type@0@@Z	0052bbe0
+??$__destroy_aux@PAUCEntityScriptInfo@NThingManager@@@std@@YIXPAUCEntityScriptInfo@NThingManager@@0ABU__false_type@0@@Z	0052bd70
+??4?$vector@UCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@X_0052bff0@@@std@X_0052bff0@@QAEAAU012@ABU012@@Z	0052bff0
+?InsertGrow@?$Vector_0052c150@UElement_0052c150@@@@QAEXPAUElement_0052c150@@ABU2@ABUTag_0052c150@@I_N@Z	0052c150
+?_M_fill_insert@CSymbolEntryVector@@QAEXPAUSSymbolEntry@@IABU2@@Z	0052c300
+??1CKeyedTablePair@@QAE@XZ	0052c4b0
+?DeallocateMemory@?$CArray@UCEntityScriptInfo@@@@QAEXXZ	0052c580
+?find@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@2@ABK@Z	009f0d90
+?sort_heap@@YIXPAUSDecalEntry@@0UCKeyPairCompareLess@@@Z	00bef350

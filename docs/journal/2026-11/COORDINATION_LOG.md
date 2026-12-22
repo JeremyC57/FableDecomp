@@ -2975,3 +2975,9 @@ Class renames: kits that replace an invented class by its real one across its ro
   B's separate review: 16 of 16 rows recompiled. Differing pick-any copies in 0x005E0E70 and 0x007498E0, both at HEAD too (README, "Differing copies").
   Header: engine/CAnimationEntry.h gets the opt-in FABLE_RETAIL_CANIMATIONENTRY_ASSIGN_SIZE_BODY, off by default, used by 0x005E2C20 only. The gate checked 159 includers; only that kit row differs.
   Please look at: 0x008E6BB0 and 0x008E6C90 now emit the full 70-slot vtable (GATE2 OK; BAD at HEAD); 0x00451C83 and 0x005E2B30 end in split_fixable.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_STRONG_14, 17 rows, 16 tracker moves, no header edit, no Option S. Full gate PASS at 5fe9f02fd3, kit_tests 17 rows, 0 not PASS.
+  B's separate review: 17 of 17 rows recompiled.
+  Please look at: (1) NOHOME_BOOK.tsv books the implicit CArray<unsigned char>::operator= at 0x0052AAB0, an unreferenced retail copy without a landed row; the wrong table line that bound the name to 0x005295B0 goes, and 0x005295B0 moves to agree_pdb.
+  (2) One new PK_DEBT line: 0x009F03B0 has an uncalled copy of CCharString::operator< that differs from 0x009E6530, identical to the copy landed 0x009A80B0 has.
+  (3) 0x0052C4B0 is ~CEntityRuntimePersistence (both PDBs); its landed name was a made-up class.
