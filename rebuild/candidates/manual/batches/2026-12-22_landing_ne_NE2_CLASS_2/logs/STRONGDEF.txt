@@ -1,0 +1,1 @@
+HEAD	006e97f0 (pickany) v 0x006E9360 (strong): ?GetCombatantInfo@CCombatManager@@QBEABUCCombatantInfo@@ABVCThingCreatureBase@@@Z

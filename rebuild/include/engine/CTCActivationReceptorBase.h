@@ -17,6 +17,15 @@
 #ifdef FABLE_RETAIL_ACTIVATION_RECEPTOR_FRAME_PASS32
 class CTCActivationReceptorBase : public CTCBase {
 public:
+#ifdef FABLE_RETAIL_CTCACTIVATIONRECEPTORBASE_CTOR_DTOR
+    // Retail opt-in (constructor row 0x007F7710, deleting destructor row 0x007F7A50): both out of line, as FableWin.pdb spells them. The retail destructor is
+    // compiler-generated (0x004DE60A defines it from the class without this opt-in); it is declared here so that its callers call it. No new slot. With the opt-ins
+    // _ONSERIALISE and _VSLOTS the class has all 31 retail slots of vftable 0x01271F7C.
+    CTCActivationReceptorBase(CThing& thing);                            // 0x007F7710
+    virtual ~CTCActivationReceptorBase();                                // 0x004DE60A
+    virtual ETCInterfaceType GetInterfaceType() const;                   // slot 21, 0x004DE643
+    virtual void OnKill();                                               // slot 14, 0x007F7850
+#endif
     virtual void FrameUpdate();
     virtual void Activate() = 0;
     virtual void Deactivate() = 0;
@@ -84,5 +93,29 @@ FABLE_STATIC_ASSERT_AT(55, offsetof(CTCActivationReceptorBase, LogicType) == 0x1
 FABLE_STATIC_ASSERT_AT(56, offsetof(CTCActivationReceptorBase, DeactivateAfterSetTime) == 0x20);
 FABLE_STATIC_ASSERT_AT(57, offsetof(CTCActivationReceptorBase, FramesAfterActivationToDeactivate) == 0x24);
 FABLE_STATIC_ASSERT_AT(58, offsetof(CTCActivationReceptorBase, FrameAtLastActivation) == 0x28);
+
+#ifdef FABLE_RETAIL_CTCACTIVATIONRECEPTOR_CHEST_DOOR
+// Retail opt-in (constructor rows 0x004E07E3, 0x004DE660 and the deleting destructors 0x004E080B, 0x004E08AB): the chest and door receptors with the constructors
+// and overrides of the Ego_r.pdb / FableWin.pdb name sets, implicit destructors (both PDBs flag them compgenx) and no members of their own. The relay and the
+// creature generator have headers of their own.
+#if !defined(FABLE_RETAIL_ACTIVATION_RECEPTOR_FRAME_PASS32) || !defined(FABLE_RETAIL_CTCACTIVATIONRECEPTORBASE_CTOR_DTOR) || \
+    !defined(FABLE_RETAIL_CTCACTIVATIONRECEPTORBASE_ONSERIALISE) || !defined(FABLE_RETAIL_CTCACTIVATIONRECEPTORBASE_VSLOTS)
+#error FABLE_RETAIL_CTCACTIVATIONRECEPTOR_CHEST_DOOR needs FABLE_RETAIL_ACTIVATION_RECEPTOR_FRAME_PASS32 and the base's _CTOR_DTOR, _ONSERIALISE and _VSLOTS
+#endif
+class CTCActivationReceptorChest : public CTCActivationReceptorBase {
+public:
+    CTCActivationReceptorChest(CThing& thing);                              // 0x004E07E3
+    virtual void Activate();
+    virtual void Deactivate();
+    virtual CCharString GetClassTypeName() const;
+};
+class CTCActivationReceptorDoor : public CTCActivationReceptorBase {
+public:
+    CTCActivationReceptorDoor(CThing& thing);                               // 0x004DE660
+    virtual void Activate();
+    virtual void Deactivate();
+    virtual CCharString GetClassTypeName() const;
+};
+#endif // FABLE_RETAIL_CTCACTIVATIONRECEPTOR_CHEST_DOOR
 
 #endif // FABLE_ENGINE_CTCACTIVATIONRECEPTORBASE_H

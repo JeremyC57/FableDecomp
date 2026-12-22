@@ -6,6 +6,9 @@
 // The PDB field list contains one data member. The donor offset 0x40 becomes 0x3c with the retail base.
 class CAttackPatternDef : public CParentDefClassBase {
 public:
+#ifdef FABLE_RETAIL_CATTACKPATTERNDEF_CTOR
+    CAttackPatternDef();                                   // 0x004584C7
+#endif
     virtual void Copy(const CDefClassBase*);
     virtual unsigned long GetSizeofClass();
     virtual void Transfer(CPersistContext&);

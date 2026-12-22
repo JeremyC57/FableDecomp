@@ -1,0 +1,49 @@
+addr       parity           behav  name
+00457b56   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004584c7   RELOCATION_MATCH PASS   CAttackPatternDef
+004de623   RELOCATION_MATCH PASS   CTCActivationReceptorCreatureGenerator
+004de68b   RELOCATION_MATCH PASS   CTCActivationReceptorRelay
+007f7a50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004584e8   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e08ab   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 7
+  00457b56 RELOCATION_MATCH CSpecialAbilitiesFireballSpellDef::??_GCSpecialAbilitiesFireballSpellDef@@UAEPAXI@Z
+  004584c7 RELOCATION_MATCH CAttackPatternDef::??0CAttackPatternDef@@QAE@XZ
+  004de623 RELOCATION_MATCH CTCActivationReceptorCreatureGenerator::??0CTCActivationReceptorCreatureGenerator@@QAE@AAVCThing@@@Z
+  004de68b RELOCATION_MATCH CTCActivationReceptorRelay::??0CTCActivationReceptorRelay@@QAE@AAVCThing@@@Z
+  007f7a50 RELOCATION_MATCH CTCActivationReceptorBase::??_GCTCActivationReceptorBase@@UAEPAXI@Z
+  004584e8 RELOCATION_MATCH CAttackPatternDef::??_GCAttackPatternDef@@UAEPAXI@Z
+  004e08ab RELOCATION_MATCH CTCActivationReceptorDoor::??_GCTCActivationReceptorDoor@@UAEPAXI@Z
+addr       parity           behav  name
+00457b72   RELOCATION_MATCH PASS   ~CSpecialAbilitiesFireballSpellDef
+00458504   RELOCATION_MATCH PASS   ~CAttackPatternDef
+004de643   MATCH            PASS   GetInterfaceType
+004e07e3   RELOCATION_MATCH PASS   CTCActivationReceptorChest
+007f81c0   RELOCATION_MATCH PASS   Activate
+004e080b   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e08e4   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 7
+  00457b72 RELOCATION_MATCH CSpecialAbilitiesFireballSpellDef::??1CSpecialAbilitiesFireballSpellDef@@UAE@XZ
+  00458504 RELOCATION_MATCH CAttackPatternDef::??1CAttackPatternDef@@UAE@XZ
+  004de643 MATCH CTCActivationReceptorBase::?GetInterfaceType@CTCActivationReceptorBase@@UBE?AW4ETCInterfaceType@@XZ
+  004e07e3 RELOCATION_MATCH CTCActivationReceptorChest::??0CTCActivationReceptorChest@@QAE@AAVCThing@@@Z
+  007f81c0 RELOCATION_MATCH CTCActivationReceptorRelay::?Activate@CTCActivationReceptorRelay@@UAEXXZ
+  004e080b RELOCATION_MATCH CTCActivationReceptorChest::??_GCTCActivationReceptorChest@@UAEPAXI@Z
+  004e08e4 RELOCATION_MATCH CTCActivationReceptorRelay::??_GCTCActivationReceptorRelay@@UAEPAXI@Z
+addr       parity           behav  name
+00457e77   RELOCATION_MATCH PASS   ~CSpecialAbilitiesBurntEffectDef
+004de60a   RELOCATION_MATCH PASS   ~CTCActivationReceptorBase
+004de660   RELOCATION_MATCH PASS   CTCActivationReceptorDoor
+007f7710   RELOCATION_MATCH PASS   CTCActivationReceptorBase
+007f81e0   RELOCATION_MATCH PASS   Deactivate
+004e0844   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 6
+  00457e77 RELOCATION_MATCH CSpecialAbilitiesBurntEffectDef::??1CSpecialAbilitiesBurntEffectDef@@UAE@XZ
+  004de60a RELOCATION_MATCH CTCActivationReceptorBase::??1CTCActivationReceptorBase@@UAE@XZ
+  004de660 RELOCATION_MATCH CTCActivationReceptorDoor::??0CTCActivationReceptorDoor@@QAE@AAVCThing@@@Z
+  007f7710 RELOCATION_MATCH CTCActivationReceptorBase::??0CTCActivationReceptorBase@@QAE@AAVCThing@@@Z
+  007f81e0 RELOCATION_MATCH CTCActivationReceptorRelay::?Deactivate@CTCActivationReceptorRelay@@UAEXXZ
+  004e0844 RELOCATION_MATCH CTCActivationReceptorCreatureGenerator::??_GCTCActivationReceptorCreatureGenerator@@UAEPAXI@Z

@@ -44473,7 +44473,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00458504'
-        Module = 'CTCInventoryItem'
+        Module = 'CAttackPatternDef'
         Source = '00/45/CTCInventoryItem_OnDie_00458504.cpp'
         TestSource = '00/45/CTCInventoryItem_OnDie_00458504_test.cpp'
         PassPattern = '00458504_TEST PASS'
@@ -96479,7 +96479,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004de65d'
-        Module = '_gapscan'
+        Module = 'CTCActivationReceptorCreatureGenerator'
         Source = '00/4d/gapscan_sub004de65d_004de65d.cpp'
         TestSource = '00/4d/gapscan_sub004de65d_004de65d_test.cpp'
         PassPattern = 'PASS_004de65d'
@@ -96493,7 +96493,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004de6b3'
-        Module = '_gapscan'
+        Module = 'CTCActivationReceptorRelay'
         Source = '00/4d/gapscan_sub004de6b3_004de6b3.cpp'
         TestSource = '00/4d/gapscan_sub004de6b3_004de6b3_test.cpp'
         PassPattern = 'PASS_004de6b3'
@@ -104088,7 +104088,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007f75b0'
-        Module = '_gapscan'
+        Module = 'CTCActivationReceptorCreatureGenerator'
         Source = '00/7f/gapscan_sub007f75b0_007f75b0.cpp'
         TestSource = '00/7f/gapscan_sub007f75b0_007f75b0_test.cpp'
         PassPattern = 'PASS_007f75b0'
@@ -120156,7 +120156,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004de643'
-        Module = 'CTCActivationReceptorCreatureGenerator'
+        Module = 'CTCActivationReceptorBase'
         Source = '00/4d/CTCActivationReceptorCreatureGenerator_GetInterfaceType_004de643.cpp'
         TestSource = '00/4d/CTCActivationReceptorCreatureGenerator_GetInterfaceType_004de643_test.cpp'
         PassPattern = '004de643_TEST PASS'
@@ -202532,7 +202532,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007f81e0'
-        Module = 'CTCInterface'
+        Module = 'CTCActivationReceptorRelay'
         Source = '00/7f/CTCInterface_EndCutFade_007f81e0.cpp'
         TestSource = '00/7f/CTCInterface_EndCutFade_007f81e0_test.cpp'
         PassPattern = '007f81e0_TEST PASS'

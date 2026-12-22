@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+00457e77.obj : error LNK2005: "void __fastcall CTCInventoryItem_OnDie(class CTCInventoryItem *)" (?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z) already defined in 00457b72.obj
+004de60a.obj : error LNK2005: "void __fastcall CTCInventoryItem_OnDie(class CTCInventoryItem *)" (?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z) already defined in 00457b72.obj
+004de6b3.obj : error LNK2005: "public: bool __thiscall T::Get(void)" (?Get@T@@QAE_NXZ) already defined in 004de65d.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_ne_NE2_CLASS_2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

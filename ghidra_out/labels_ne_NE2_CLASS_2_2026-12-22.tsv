@@ -1,0 +1,19 @@
+address	name	evidence
+00457b72	CSpecialAbilitiesFireballSpellDef::~CSpecialAbilitiesFireballSpellDef	the deleting destructor of the RTTI class calls it; Ego_r.pdb / FableWin.pdb name sets
+00457e77	CSpecialAbilitiesBurntEffectDef::~CSpecialAbilitiesBurntEffectDef	the deleting destructor of the RTTI class calls it; Ego_r.pdb / FableWin.pdb name sets
+00458504	CAttackPatternDef::~CAttackPatternDef	the deleting destructor of the RTTI class calls it; Ego_r.pdb / FableWin.pdb name sets
+004de60a	CTCActivationReceptorBase::~CTCActivationReceptorBase	the deleting destructor of the RTTI class calls it; Ego_r.pdb / FableWin.pdb name sets
+00457b56	CSpecialAbilitiesFireballSpellDef::`scalar deleting destructor'	slot 0 of the RTTI class's vftable; Ego_r.pdb / FableWin.pdb name sets
+00457e5b	CSpecialAbilitiesBurntEffectDef::`scalar deleting destructor'	slot 0 of the RTTI class's vftable; Ego_r.pdb / FableWin.pdb name sets
+004584e8	CAttackPatternDef::`scalar deleting destructor'	slot 0 of the RTTI class's vftable; Ego_r.pdb / FableWin.pdb name sets
+004e080b	CTCActivationReceptorChest::`scalar deleting destructor'	slot 0 of the RTTI class's vftable; Ego_r.pdb / FableWin.pdb name sets
+004e0844	CTCActivationReceptorCreatureGenerator::`scalar deleting destructor'	slot 0 of the RTTI class's vftable; Ego_r.pdb / FableWin.pdb name sets
+004e08ab	CTCActivationReceptorDoor::`scalar deleting destructor'	slot 0 of the RTTI class's vftable; Ego_r.pdb / FableWin.pdb name sets
+004e08e4	CTCActivationReceptorRelay::`scalar deleting destructor'	slot 0 of the RTTI class's vftable; Ego_r.pdb / FableWin.pdb name sets
+007f7a50	CTCActivationReceptorBase::`scalar deleting destructor'	slot 0 of the RTTI class's vftable; Ego_r.pdb / FableWin.pdb name sets
+004de643	CTCActivationReceptorBase::GetInterfaceType	slot 21 of the RTTI vftables of CTCActivationReceptorBase and its four subclasses; Ego_r.pdb / FableWin.pdb / Ego_d.pdb name it for the base only
+007f75b0	CTCActivationReceptorCreatureGenerator::Deactivate	slot 29 of the RTTI vftable 0x012413EC; Ego_r.pdb / FableWin.pdb name sets
+004de65d	CTCActivationReceptorCreatureGenerator::SetSelfTriggeringIfTriggerPresent	slot 30 of the RTTI vftable 0x012413EC; Ego_r.pdb / FableWin.pdb name sets
+007f81c0	CTCActivationReceptorRelay::Activate	slot 28 of the RTTI vftable 0x012414EC; Ego_r.pdb / FableWin.pdb name sets
+007f81e0	CTCActivationReceptorRelay::Deactivate	slot 29 of the RTTI vftable 0x012414EC; Ego_r.pdb / FableWin.pdb name sets
+004de6b3	CTCActivationReceptorRelay::SetSelfTriggeringIfTriggerPresent	slot 30 of the RTTI vftable 0x012414EC; Ego_r.pdb / FableWin.pdb name sets

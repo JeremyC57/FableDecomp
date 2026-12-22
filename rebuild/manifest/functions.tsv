@@ -2624,7 +2624,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00457ae4	~CSpecialAbilitiesTurncoatSpellDef	CSpecialAbilitiesTurncoatSpellDef	__thiscall	void	1	CPatchTesselationEdgeStrip *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\global_CPatchTesselationEdgeStrip_00457ae4.cpp
 00457b35	CSpecialAbilitiesFireballSpellDef	CSpecialAbilitiesFireballSpellDef	__thiscall	undefined	1	CAIStateGroup_WhisperPotionCombat *	0	yes	accepted									
 00457b52	GetSizeofClass	CSpecialAbilitiesFireballSpellDef	__thiscall	ulong	1	CSpecialAbilitiesFireballSpellDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CSpecialAbilitiesFireballSpellDef_GetSizeofClass_00457b52.cpp
-00457b56	`scalar_deleting_destructor'	CSpecialAbilitiesFireballSpellDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CLandscapeBackgroundPatch_vectordeletingdestructor_00457b56.cpp
+00457b56	`scalar deleting destructor'	CSpecialAbilitiesFireballSpellDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CLandscapeBackgroundPatch_vectordeletingdestructor_00457b56.cpp
 00457b72	~CSpecialAbilitiesFireballSpellDef	CSpecialAbilitiesFireballSpellDef	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CTCInventoryItem_OnDie_00457b72.cpp
 00457b8b	CSpecialAbilitiesLightningSpellDef	CSpecialAbilitiesLightningSpellDef	__thiscall	undefined	1	CSpecialAbilitiesLightningSpellDef *	0	yes	accepted									
 00457c7e	GetSizeofClass	CSpecialAbilitiesLightningSpellDef	__thiscall	ulong	1	CSpecialAbilitiesLightningSpellDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CSpecialAbilitiesLightningSpellDef_GetSizeofClass_00457c7e.cpp
@@ -2636,7 +2636,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00457e03	~CSpecialAbilitiesSummonSpellDef	CSpecialAbilitiesSummonSpellDef	__thiscall	void	1	CPatchTesselationEdgeStrip *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_00457e03.cpp
 00457e3a	CSpecialAbilitiesBurntEffectDef	CSpecialAbilitiesBurntEffectDef	__thiscall	undefined	1	CAIStateGroup_WhisperPotionCombat *	0	yes	accepted									
 00457e57	GetSizeofClass	CSpecialAbilitiesBurntEffectDef	__thiscall	ulong	1	CSpecialAbilitiesBurntEffectDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CSpecialAbilitiesBurntEffectDef_GetSizeofClass_00457e57.cpp
-00457e5b	`scalar_deleting_destructor'	CSpecialAbilitiesBurntEffectDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CLandscapeBackgroundPatch_vectordeletingdestructor_00457e5b.cpp
+00457e5b	`scalar deleting destructor'	CSpecialAbilitiesBurntEffectDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CLandscapeBackgroundPatch_vectordeletingdestructor_00457e5b.cpp
 00457e77	~CSpecialAbilitiesBurntEffectDef	CSpecialAbilitiesBurntEffectDef	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CTCInventoryItem_OnDie_00457e77.cpp
 00457e90	CSpecialAbilitiesElectrocutedEffectDef	CSpecialAbilitiesElectrocutedEffectDef	__thiscall	undefined	1	CAIStateGroup_HoverHornetQueen *	0	yes	accepted									
 00457eb6	GetSizeofClass	CSpecialAbilitiesElectrocutedEffectDef	__thiscall	ulong	1	CSpecialAbilitiesElectrocutedEffectDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CSpecialAbilitiesElectrocutedEffectDef_GetSizeofClass_00457eb6.cpp
@@ -2668,8 +2668,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00458476	~CSoundDef	CSoundDef	__thiscall	void	1	CPatchTesselationEdgeStrip *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\global_CPatchTesselationEdgeStrip_00458476.cpp
 004584c7	CAttackPatternDef	CAttackPatternDef	__thiscall	undefined	1	CAIStateGroup_WhisperPotionCombat *	0	yes	accepted									
 004584e4	GetSizeofClass	CAttackPatternDef	__thiscall	ulong	1	CAttackPatternDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CAttackPatternDef_GetSizeofClass_004584e4.cpp
-004584e8	`scalar_deleting_destructor'	CAttackPatternDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\global_vectordeletingdestructor_004584e8.cpp
-00458504	OnDie	CTCInventoryItem	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CTCInventoryItem_OnDie_00458504.cpp
+004584e8	`scalar deleting destructor'	CAttackPatternDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\global_vectordeletingdestructor_004584e8.cpp
+00458504	~CAttackPatternDef	CAttackPatternDef	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CTCInventoryItem_OnDie_00458504.cpp
 0045851d	CObjectFamilyDef	CObjectFamilyDef	__thiscall	undefined	1	CAIStateGroup_WhisperPotionCombat *	0	yes	accepted									
 0045853a	GetSizeofClass	CObjectFamilyDef	__thiscall	ulong	1	CObjectFamilyDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CObjectFamilyDef_GetSizeofClass_0045853a.cpp
 0045853e	`scalar_deleting_destructor'	CObjectFamilyDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CLandscapeBackgroundPatch_vectordeletingdestructor_0045853e.cpp
@@ -7080,17 +7080,17 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004de5a7	TransferBinaryIn	CPersistTraits<EGiftType>	__thiscall	CDefIndex	2	CPersistTraits<CDefIndex> *,CMemoryDataInputStream *	1	yes	accepted									
 004de60a	~CTCActivationReceptorBase	CTCActivationReceptorBase	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CTCInventoryItem_OnDie_004de60a.cpp
 004de623	CTCActivationReceptorCreatureGenerator	CTCActivationReceptorCreatureGenerator	__thiscall	undefined	2	CTCShotDefinitionNymphFun *,CThing *	0	yes	accepted									
-004de643	GetInterfaceType	CTCActivationReceptorCreatureGenerator	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+004de643	GetInterfaceType	CTCActivationReceptorBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 004de647	HasFrameUpdate	CTCActivationReceptorBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 004de64a	IsComponentSerialisable	CTCActivationReceptorBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 004de64d	GetClassTypeName	CTCActivationReceptorCreatureGenerator	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-004de65d	vfunc_30	CTCActivationReceptorCreatureGenerator	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+004de65d	SetSelfTriggeringIfTriggerPresent	CTCActivationReceptorCreatureGenerator	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 004de660	CTCActivationReceptorDoor	CTCActivationReceptorDoor	__thiscall	undefined	2	CEnginePrimitiveGroupManager *,CArray<CEngineScene*> *	0	yes	accepted									
 004de678	SetSelfTriggeringIfTriggerPresent	CTCActivationReceptorBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 004de67b	GetClassTypeName	CTCActivationReceptorDoor	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 004de68b	CTCActivationReceptorRelay	CTCActivationReceptorRelay	__thiscall	undefined	2	CEnginePrimitiveGroupManager *,CArray<CEngineScene*> *	0	yes	accepted									
 004de6a3	GetClassTypeName	CTCActivationReceptorRelay	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-004de6b3	vfunc_30	CTCActivationReceptorRelay	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+004de6b3	SetSelfTriggeringIfTriggerPresent	CTCActivationReceptorRelay	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 004de6b6	CTCCreatureItemLevitationBase	CTCCreatureItemLevitationBase	__thiscall	undefined	2	CTCShotDefinitionProjectile *,CThing *	0	yes	accepted									
 004de6e5	GetInterfaceType	CTCCreatureItemLevitationBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 004de6e9	HasFrameUpdate	CTCCreatureItemLevitationBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -7336,15 +7336,15 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004e07d6	IsDriverType	CTCDHeroSuit	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 004e07e3	CTCActivationReceptorChest	CTCActivationReceptorChest	__thiscall	undefined	2	CEnginePrimitiveGroupManager *,CArray<CEngineScene*> *	0	yes	accepted									
 004e07fb	GetClassTypeName	CTCActivationReceptorChest	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-004e080b	`scalar_deleting_destructor'	CTCActivationReceptorChest	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CLandscapeBackgroundPatch_vectordeletingdestructor_004e080b.cpp
+004e080b	`scalar deleting destructor'	CTCActivationReceptorChest	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CLandscapeBackgroundPatch_vectordeletingdestructor_004e080b.cpp
 004e0827	Alloc	CTCActivationReceptorCreatureGenerator	unknown	undefined	0		0	unmeasured	accepted									
-004e0844	`scalar_deleting_destructor'	CTCActivationReceptorCreatureGenerator	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CLandscapeBackgroundPatch_vectordeletingdestructor_004e0844.cpp
+004e0844	`scalar deleting destructor'	CTCActivationReceptorCreatureGenerator	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CLandscapeBackgroundPatch_vectordeletingdestructor_004e0844.cpp
 004e0860	CExperienceDef	CExperienceDef	__thiscall	undefined	1	CTattooDef *	0	yes	accepted									
 004e088a	GetSizeofClass	CExperienceDef	__thiscall	ulong	1	CExperienceDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CExperienceDef_GetSizeofClass_004e088a.cpp
 004e088e	Alloc	CTCActivationReceptorDoor	unknown	undefined	0		0	unmeasured	accepted									
-004e08ab	`scalar_deleting_destructor'	CTCActivationReceptorDoor	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CLandscapeBackgroundPatch_vectordeletingdestructor_004e08ab.cpp
+004e08ab	`scalar deleting destructor'	CTCActivationReceptorDoor	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CLandscapeBackgroundPatch_vectordeletingdestructor_004e08ab.cpp
 004e08c7	Alloc	CTCActivationReceptorRelay	unknown	undefined	0		0	unmeasured	accepted									
-004e08e4	`scalar_deleting_destructor'	CTCActivationReceptorRelay	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CLandscapeBackgroundPatch_vectordeletingdestructor_004e08e4.cpp
+004e08e4	`scalar deleting destructor'	CTCActivationReceptorRelay	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CLandscapeBackgroundPatch_vectordeletingdestructor_004e08e4.cpp
 004e0900	CHeroSuitDef	CHeroSuitDef	__thiscall	undefined	1	CAIStateGroupBase *	0	yes	accepted									
 004e091a	GetSizeofClass	CHeroSuitDef	__thiscall	ulong	1	CHeroSuitDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CHeroSuitDef_GetSizeofClass_004e091a.cpp
 004e091e	Copy	CHighlightItemDef	__thiscall	void	2	CHighlightItemDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CHighlightItemDef_Copy_004e091e.cpp
@@ -23575,7 +23575,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007f7040	GetPBestLeafThing	CThingSearchTools	__thiscall	bool	4	CThingSearchTools *,CFilter_Bind2<CThingFilter_In2DRange,_anon_CA0D66CB::CThingFilter_IsValidAttackTargetForCreature> *,CThingCompare_BestCreatureToAttack *,CThingAICreature * *	1	yes	accepted									
 007f70d0	GetPBestThingInRoughArea	CThingSearchTools	__thiscall	bool	5	CThingSearchTools *,C2DBoxI *,CFilter_Bind4<CThingFilter_IsAICreatureAwareOf,CThingFilter_IsUnconscious,CThingFilter_IsAnAlly,std::unary_negate<CThingFilter_HasBeenDiscovered>_> *,CThingCompare_Nearest *,CThingCreatureBase * *	1	yes	accepted									
 007f7340	GetPBestThingInRoughArea	CThingSearchTools	__thiscall	bool	5	CThingSearchTools *,C2DBoxI *,CFilter_Bind3<CThingFilter_IsAvailableForCreatureInteraction,CThingFilter_IsAICreatureAwareOf,std::unary_negate<CThingFilter_IsIncapacitated>_> *,CThingCompare_Nearest *,CThingAICreature * *	1	yes	accepted									
-007f75b0	vfunc_29	CTCActivationReceptorCreatureGenerator	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+007f75b0	Deactivate	CTCActivationReceptorCreatureGenerator	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007f75c0	Validate	CTCActivationReceptorCreatureGenerator	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007f7600	OnSerialise	CTCActivationReceptorCreatureGenerator	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007f7650	Activate	CTCActivationReceptorCreatureGenerator	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -23590,7 +23590,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007f7930	FUN_007f7930	_global	unknown	undefined	0		0			discovered	boundary							
 007f7940	remove_copy<SPointee**,SPointee**,SPointee*>	_global	unknown	undefined	0		0			discovered	boundary							
 007f7970	Find_007f7970	_global	unknown	undefined	0		0	yes	accepted									
-007f7a50	`scalar_deleting_destructor'	CTCActivationReceptorBase	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7f\CLandscapeBackgroundPatch_vectordeletingdestructor_007f7a50.cpp
+007f7a50	`scalar deleting destructor'	CTCActivationReceptorBase	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7f\CLandscapeBackgroundPatch_vectordeletingdestructor_007f7a50.cpp
 007f7b70	_For_each<CThing**,CInformTriggerOfReceptorDeath>	std	__fastcall	CInformTriggerOfReceptorDeath	3	CThing * *,CThing * *,CInformTriggerOfReceptorDeath	1	yes	accepted									
 007f7c10	__find_if	std	unknown	undefined	0		0	yes	accepted									
 007f7e70	operator()	std::unary_negate<CIsTriggerActivated>	unknown	undefined	0		0	yes	accepted									
@@ -23599,8 +23599,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007f8120	Activate	CTCActivationReceptorDoor	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007f8140	Deactivate	CTCActivationReceptorDoor	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007f8160	SetTriggerState	CTCActivationReceptorRelay	unknown	undefined	0		0	yes	accepted									
-007f81c0	vfunc_28	CTCActivationReceptorRelay	__thiscall	void	1	CGameScriptInterface *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7f\CGameScriptInterface_EndCutFade_007f81c0.cpp
-007f81e0	EndCutFade	CTCInterface	__thiscall	void	1	CGameScriptInterface *	1	yes	accepted									
+007f81c0	Activate	CTCActivationReceptorRelay	__thiscall	void	1	CGameScriptInterface *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7f\CGameScriptInterface_EndCutFade_007f81c0.cpp
+007f81e0	Deactivate	CTCActivationReceptorRelay	__thiscall	void	1	CGameScriptInterface *	1	yes	accepted									
 007f8220	GetRelativePosition	_global	unknown	undefined	0		0	yes	accepted									
 007f8300	FrameUpdate	CTCCreatureItemLevitationBase	__thiscall	void	1	CTCCreatureItemLevitationBase *	1	yes	accepted									
 007f8390	DropItems	CTCCreatureItemLevitationBase	__thiscall	void	1	CTCCreatureItemLevitationBase *	1	yes	accepted									

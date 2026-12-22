@@ -1,5 +1,29 @@
 #ifndef FABLE_ENGINE_CTCBURNTEFFECT_H
 #define FABLE_ENGINE_CTCBURNTEFFECT_H
+#ifdef FABLE_RETAIL_CSPECIALABILITIESBURNTEFFECTDEF_CLASS
+// Retail opt-in (rows 0x00457E77 the compiler-generated ??1CSpecialAbilitiesBurntEffectDef@@UAE@XZ and 0x00457E5B its deleting destructor): the def class the
+// burnt effect points at (PDef), Ego_r.pdb members at the retail offsets (the retail CParentDefClassBase is 0x39 bytes; STLport vector 12 bytes); RTTI
+// .?AVCSpecialAbilitiesBurntEffectDef@@ : CParentDefClassBase, vftable 0x012346DC. The destructor is implicit (both PDBs flag it compgenx). It lives here
+// because the class has no header of its own, as CSpecialAbilitiesCreatureTintDef lives in engine/CTCCreatureTintEffect.h.
+#ifndef FABLE_RETAIL_DEF_CLASS_BASE
+#error FABLE_RETAIL_CSPECIALABILITIESBURNTEFFECTDEF_CLASS needs FABLE_RETAIL_DEF_CLASS_BASE
+#endif
+#include "engine/CParentDefClassBase.h"
+#include "stlport/fable_containers.h"
+class CPersistContext;
+class CSpecialAbilitiesBurntEffectDef : public CParentDefClassBase {
+public:
+    static CDefClassBase* FABLE_FASTCALL Alloc();
+    CSpecialAbilitiesBurntEffectDef();                                    // 0x00457E3A
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
+    virtual unsigned long GetSizeofClass();
+    float FadeInTimeSecs;                                                 // +0x3c
+    float FadeOutTimeStartSecs;                                           // +0x40
+    float FadeOutTimeSecs;                                                // +0x44
+    std::vector<long> Color;                                              // +0x48
+};
+#endif
 #ifdef FABLE_RETAIL_CTC_BURNT_EFFECT_FLASH_PASS30
 #include "engine/CTCBase.h"
 #include "engine/CDefPointer.h"

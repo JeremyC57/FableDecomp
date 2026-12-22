@@ -1,0 +1,3 @@
+00457b72.obj ??_7CSpecialAbilitiesFireballSpellDef@@6B@ retail 012345a4 slots 25 OK notes 0
+  0 OK 00457b56 ??_ECSpecialAbilitiesFireballSpellDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

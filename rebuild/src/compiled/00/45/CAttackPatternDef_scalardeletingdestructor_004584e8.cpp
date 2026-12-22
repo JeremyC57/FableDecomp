@@ -1,26 +1,9 @@
-#pragma optimize("s",on)
-#include "rebuild_abi.h"
-
-// 0x004584e8  CLandscapeBackgroundPatch `vector_deleting_destructor'
-// Standard MSVC vector deleting destructor:
-//   push esi; mov esi,ecx; call <scalar dtor>; test [esp+8],1;
-//   if set: push esi; call operator delete; pop ecx;
-//   mov eax,esi; pop esi; ret 4
-//
-// __fastcall(this, unsigned flags) modeled as __fastcall(this, edx_dummy, flags).
-
-class CLandscapeBackgroundPatch;
-
-// scalar destructor called first (relocation-masked target)
-extern void FABLE_FASTCALL CAttackPatternDef_dtor(CLandscapeBackgroundPatch* thisptr);
-// operator delete (relocation-masked target)
-
-void* FABLE_FASTCALL CAttackPatternDef_vector_dtor(
-    CLandscapeBackgroundPatch* thisptr, int edxDummy, fable_u32 flags)
-{
-    (void)edxDummy;
-    CAttackPatternDef_dtor(thisptr);
-    if (flags & 1)
-        operator delete(thisptr);
-    return thisptr;
-}
+// CAttackPatternDef::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor: the destructor, then operator delete when bit 0 of the flags is
+//   set; returns this
+// Leaf: ??_GCAttackPatternDef@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004584E8, 28 bytes, thiscall, `ret 4`. Slot 0 of vtable 0x01234A1C, RTTI .?AVCAttackPatternDef@@.
+// Name: Ego_r.pdb / FableWin.pdb name sets. Was the free function CAttackPatternDef_vector_dtor on CLandscapeBackgroundPatch.
+// Callees: ??1CAttackPatternDef@@UAE@XZ 0x00458504, operator delete 0x00BFE9BC.
+// TU: VC7.1 emits it beside the vftable, in the unit of the constructor 0x004584C7, included below with no code of its own (Option S).
+#pragma optimize("s", on)   // size-optimised TU, as the landed row had it
+#include "../src/compiled/00/45/CAttackPatternDef_CAttackPatternDef_004584c7.cpp"
