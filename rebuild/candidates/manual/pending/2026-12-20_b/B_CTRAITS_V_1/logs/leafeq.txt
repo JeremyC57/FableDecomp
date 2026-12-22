@@ -1,0 +1,4 @@
+007748e0 EQUAL LEAFEQ PASS (596 bytes, 21 relocations, map 6 lines) | NEQ at HEAD 2, new 0
+00777f80 EQUAL LEAFEQ PASS (84 bytes, 1 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+0099b220 EQUAL LEAFEQ PASS (17 bytes, 0 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+LEAFEQ 3 rows, 0 not equal
