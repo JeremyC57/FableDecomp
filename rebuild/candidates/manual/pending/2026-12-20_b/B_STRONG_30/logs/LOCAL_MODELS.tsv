@@ -1,0 +1,19 @@
+address	new	dropped	kept from HEAD (engine header exists)	kept from HEAD (no engine header)
+005840a6	-	-	CTCCarrying, CTCInventory	CLongVector
+006463ff	-	CBaseIntelligentPointer, CIntelligentPointer, CThingPhysical	CMainGameComponent, CRGBColour, CThingManager, CWorld, CWorldMap	CQuestInfoElementBar
+0064a1ae	-	CBaseIntelligentPointer, CIntelligentPointer, CThing, CThingCreatureBase, CThingPlayerCreature, CVectorMap, bitset, pair	CPlayer, CTCPerceiveThing	CDrawPerceivers, CRetailThingPointerList, iterator, node
+00787e12	-	CBaseIntelligentPointer, CIntelligentPointer, CThing	CMainGameComponent, CPlayer, CTCBase, CTCLook, CTCTrapBase, CThingPlayerCreature, CTrapDef	CTCProjectileTrap, CTCProjectileTrapV
+007fd580	-	CIntelligentPointer	C2DBoxI, CFilter_Bind3, CTCBase, CTCDPhysicalObstruction, CTCDriverBase, CThingFilter_IsNotList, CThingFilter_IsWithinArea, CThingSearchTools	CKeepOutOffSmearedOutLine, CRetailVector, CThingFilter_IsAffectedByObstructions
+00807b70	-	CBaseIntelligentPointer, CIntelligentPointer, CTCEnemy, CThing	-	CTargetPoint, CTargetPointIsNotEnemyOfThing
+008c9fe0	-	CCharString, CDefClassBase, CDefPointer, CDefinitionManager, CSpecialEffectsDef	CCombatActionBase, CCreatureAction_NymphTeleportLimboBase, CIntelligentPointer, CTCDParticleEmitter, CThing	CBaseIntelligentPointer
+008d29c0	-	-	CQuestManager, CTBaseSingletonNoDefaultAlloc, CThing, CVectorMap	ActiveQuest, CEventHitBase, CScriptThingImp, CSpecialAbilityEvent, CThingNative, EventBase, EventList, EventNode, OriginatorEvent, PointerView, ScriptBaseNative, pair
+0096fcd0	-	CIntelligentPointerConstThing, CIntelligentPointerThing, CThing	CAIBrain, CAIStateGroupBase, CAIStateGroup_SummonerLightningAttack, CCombatActionBase, CCreatureActionBase, CCreatureAction_SummonerLightningOrbInto, CMainGameComponent, CSummonerDef, CTCCarrying, CTCStealth, CThingCreatureBase, CWorld	CCreatureAction_SummonerLightningOrbOutOfGroundSmash, CCreatureAction_SummonerSheatheWeapon
+0096ff10	-	CIntelligentPointerThing, CThing, CThingPhysicsBody	C2DVector, CAIBrain, CAIStateGroupBase, CAIStateGroup_SummonerCharge, CCombatActionBase, CCreatureActionBase, CMainGameComponent, CSoundPair, CSummonerDef, CTCStealth, CThingCreatureBase, CWorld	CCreatureAction_SummonerChargeInto, CCreatureAction_SummonerChargeOutOf, CCurrentAction
+009d0630	-	CRetailVector_dword, SScalarTag	-	CBlock, CFreeBlockCompare, CPackedBlockAllocator
+00a27030	-	CULongArray, __true_type	C3DAnimFileXLoader, C3DAnimationManager, C3DMeshFileXLoader, C3DQuadricBasedMeshOptimiser, CArray, CBankFile, CMeshBankStateBlock, CMeshDataBank, CResourceBank, CResourceList	C3DMeshStripifier, CCharString, CLipSyncMap, CRbNode, CRbNodeBase, CRbTreeBase, _STLP_alloc_proxy, scoped_ptr
+00abcaf0	-	C3DMeshFileUniqueVerticesChunk, CArray, CDataInputStream, __true_type	-	-
+00b2a010	-	CEngineComponentVector, __true_type	CEngine, CEngineComponent, CEnginePrimitiveRenderer	CCharString, CEnginePrimitiveRendererBody
+00b2ac80	-	CArray, CEngineLayerRenderer, _STLP_alloc_proxy, __true_type, allocator, vector	-	-
+00b91140	-	CHandleVector, SScalarTag	CEngineInternalPrimitiveOcclusionBase, CEngineOcclusionManager, CEnginePrimitiveManagerOcclusionBase, CEnginePrimitiveOcclusionInfo, CEnginePrimitiveOcclusionManager, CMatrix3x4	COccluderEntry
+00c28120	-	-	-	CHeader, PKCHandleBasedMemoryPool
+00c28870	-	-	-	CHeader, PKCHandleBasedMemoryPool, _Nonscalar_ptr_iterator_tag, _Ranit, _Scalar_ptr_iterator_tag, _Vector_val, allocator, basic_string, char_traits, const_iterator, exception, iterator, length_error, logic_error, random_access_iterator_tag, rebind, vector

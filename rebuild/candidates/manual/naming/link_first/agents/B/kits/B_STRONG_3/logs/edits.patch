@@ -1,0 +1,1691 @@
+diff --git a/rebuild/src/compiled/00/70/CAnimateThing_GetAllCombinationAnimsFromType_0070d0a0.cpp b/rebuild/src/compiled/00/70/CAnimateThing_GetAllCombinationAnimsFromType_0070d0a0.cpp
+index b0cb40c813..0a4df0a841 100644
+--- a/rebuild/src/compiled/00/70/CAnimateThing_GetAllCombinationAnimsFromType_0070d0a0.cpp
++++ b/rebuild/src/compiled/00/70/CAnimateThing_GetAllCombinationAnimsFromType_0070d0a0.cpp
+@@ -1,98 +1,13 @@
+-// CAnimateThing::GetAllCombinationAnimsFromType(long type, vector<CAnimSet*>& out) -- append the address of every combination anim set of the given type to a caller vector
+-// Leaf: GetAllCombinationAnimsFromType
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0070D0A0, length 94 bytes (+ int3 padding). __fastcall, `ret 8`.
+-//         Ego_r.pdb: `?GetAllCombinationAnimsFromType@CAnimateThing@@QAEXJAAV?$vector@PAVCAnimSet@@...@std@@@Z`.
+-// Callees: vector<CAnimSet*>::_M_insert_overflow(pos, x, __true_type, 1, true) @ 0x0066C3F0 (COMDAT-folded with the other
+-//          4-byte POD vectors; its manifest label "std::vector<uint>::_Ufill" is propagated).
+-// Identity: the manifest label "CActionState_AddAnimSetToList" is descriptive. Retail CAnimateThing starts with CurrentAnim
+-//   (CCompleteAnimation: MainAnimSet 0x54 bytes, TransitionAnimSets +0x54, CombinationAnims +0x58 -- 4-byte STLport
+-//   lists); a list node is {next, prev, CAnimSet}, the set's Type byte at +0x50 (node +0x58), the same layout the landed
+-//   GetCombinationAnimFromTypeAndIndex 0x0070C170 reads.
+-// Shape: a plain iterator loop over CombinationAnims (begin = head->next, end re-read from the member every pass) with the
+-//   STLport push_back inlined: `&*it` is an rvalue, so VC7.1 copies it into the dead `out` argument slot and the empty
+-//   __true_type temporary of the overflow call shares that slot; the room case is the placement store with its null
+-//   test and `add [esi+4],4`. The overflow callee is a same-TU stand-in body under auto_inline(off): with a declaration
+-//   only, VC7.1 homes the `&*it` temporary in the dead `type` slot ([esp+14h]) instead of sharing the `out` slot.
+-inline void* operator new(unsigned int, void* where) { return where; }
+-struct __true_type { __true_type() {} };
+-
+-class CAnimSet {
+-public:
+-    unsigned char _pad00[0x50];
+-    unsigned char Type;                                 // +0x50
+-    unsigned char Flags;                                // +0x51 Looping/Finished/Forwards/HadUpdate/OwnedByMainAnim
+-};
+-
+-struct SAnimSetNode {                                   // STLport _List_node<CAnimSet> (0x5C bytes)
+-    SAnimSetNode* _M_next;
+-    SAnimSetNode* _M_prev;
+-    CAnimSet _M_data;
+-};
+-struct SAnimSetIterator {                               // STLport _List_iterator
+-    SAnimSetNode* _M_node;
+-    SAnimSetIterator(SAnimSetNode* x) : _M_node(x) {}
+-    SAnimSetIterator(const SAnimSetIterator& x) : _M_node(x._M_node) {}
+-    CAnimSet& operator*() const { return _M_node->_M_data; }
+-    CAnimSet* operator->() const { return &_M_node->_M_data; }
+-    SAnimSetIterator& operator++() { _M_node = _M_node->_M_next; return *this; }
+-    bool operator!=(const SAnimSetIterator& x) const { return _M_node != x._M_node; }
+-};
+-struct CAnimSetList {                                   // list<CAnimSet> (retail 4 bytes)
+-    SAnimSetNode* _M_node;
+-    SAnimSetIterator begin() { return SAnimSetIterator(_M_node->_M_next); }
+-    SAnimSetIterator end() { return SAnimSetIterator(_M_node); }
+-};
+-
+-template <class _Tp> struct vector {                   // STLport vector (12 bytes)
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _Tp* _M_end_of_storage;
+-    void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __true_type&, unsigned int __fill_len, bool __atend);   // 0x0066C3F0
+-    void push_back(const _Tp& __x)
+-    {
+-        if (_M_finish != _M_end_of_storage) {
+-            new (_M_finish) _Tp(__x);
+-            ++_M_finish;
+-        }
+-        else
+-            _M_insert_overflow(_M_finish, __x, __true_type(), 1UL, true);
+-    }
+-};
+-
+-extern "C" void* __cdecl malloc(unsigned int size);
+-// Same-TU stand-in body (the real one, 0x0066C3F0, is a COMDAT of another TU): VC7.1 uses what it learns from it.
+-#pragma auto_inline(off)
+-template <class _Tp>
+-__declspec(noinline) void vector<_Tp>::_M_insert_overflow(_Tp* __position, const _Tp& __x, const __true_type&, unsigned int __fill_len, bool __atend)
++// CAnimateThing::GetAllCombinationAnimsFromType(long type, vector<CAnimSet*>& results) -- append the address of every combination anim set of the given type to a caller vector
++// Leaf: ?GetAllCombinationAnimsFromType@CAnimateThing@@QAEXJAAV?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@@Z
++#define FABLE_RETAIL_UPDATE_ACTION_ANIMATION_PASS29
++#define FABLE_RETAIL_CANIMSET_TYPE
++#define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_TYPED_DATA
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#include "engine/CAnimateThing.h"
++void CAnimateThing::GetAllCombinationAnimsFromType(long type, std::vector<CAnimSet*>& results)
+ {
+-    unsigned int __old_size = (unsigned int)(_M_finish - _M_start);
+-    unsigned int __len = __old_size + (__old_size < __fill_len ? __fill_len : __old_size);
+-    _Tp* __new_start = (_Tp*)malloc(__len * sizeof(_Tp));
+-    _Tp* __new_finish = __new_start;
+-    for (_Tp* __p = _M_start; __p != __position; ++__p, ++__new_finish)
+-        *__new_finish = *__p;
+-    for (; __fill_len > 0; --__fill_len, ++__new_finish)
+-        *__new_finish = __x;
+-    if (!__atend)
+-        for (_Tp* __q = __position; __q != _M_finish; ++__q, ++__new_finish)
+-            *__new_finish = *__q;
+-    _M_start = __new_start;
+-    _M_finish = __new_finish;
+-    _M_end_of_storage = __new_start + __len;
++    for (std::list<CAnimSet>::iterator it = CurrentAnim.CombinationAnims.begin(); it != CurrentAnim.CombinationAnims.end(); ++it)
++        if (it->GetType() == type)
++            results.push_back(&*it);
+ }
+-#pragma auto_inline(on)
+-
+-class CAnimateThing {
+-public:
+-    unsigned char MainAnimSet[0x54];                    // +0x00 CurrentAnim.MainAnimSet (retail CAnimSet)
+-    CAnimSetList TransitionAnimSets;                    // +0x54 CurrentAnim.TransitionAnimSets
+-    CAnimSetList CombinationAnims;                      // +0x58 CurrentAnim.CombinationAnims
+-    void GetAllCombinationAnimsFromType(long type, vector<CAnimSet*>& out);
+-};
+-
+-void CAnimateThing::GetAllCombinationAnimsFromType(long type, vector<CAnimSet*>& out)
+-{
+-    for (SAnimSetIterator it = CombinationAnims.begin(); it != CombinationAnims.end(); ++it)
+-        if (it->Type == type)
+-            out.push_back(&*it);
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/74/CTCBuyableHouse_MovedInNotification_00747450.cpp b/rebuild/src/compiled/00/74/CTCBuyableHouse_MovedInNotification_00747450.cpp
+index ece7263bc3..38760b6bc7 100644
+--- a/rebuild/src/compiled/00/74/CTCBuyableHouse_MovedInNotification_00747450.cpp
++++ b/rebuild/src/compiled/00/74/CTCBuyableHouse_MovedInNotification_00747450.cpp
+@@ -1,49 +1,8 @@
+-// CTCBuyableHouse::MovedInNotification(CThing* thing) -- catalog label; the body reports whether a thing is in the component's 16-byte entry list (+0x38/+0x3c)
+-// Leaf: ContainsThing
+-//
+-// Retail 0x00747450, 40 bytes (`ret 4`). Callee: the SGI-style find over 16-byte entries @ 0x00748690
+-// (`__fastcall`: first in ecx, last in edx, the key BY VALUE and the iterator-category tag by const
+-// reference on the stack; it compares GetPItem() of each entry's leading intelligent pointer with
+-// the key, unrolled x4). Called from CombatDialogueManager::IsSpeechAllowed (0x008AF5F0) on the
+-// thing's interface-54 component, so the "CTCBuyableHouse::MovedInNotification" label is propagated
+-// over an unrelated body; named here by what it does (CTCThingList_00747450).
+-// Shape: the call goes through an inline find front end that takes the key by CONST REFERENCE and
+-// builds the empty tag temporary (user constructor) as the last argument: the tag is homed in the
+-// key's own argument slot (`lea eax,[esp+8] ; push eax`) and only then is the key read through the
+-// reference (`mov eax,[esp+0Ch]`). Calling the out-of-line find directly with the key by value
+-// reads the key first and schedules last/first differently (40v40). `m_last` is re-read after
+-// the call; `return find(...) != m_last;` keeps the full-register bool (`xor ecx,ecx ; setne cl ;
+-// mov al,cl`).
+-
+-class CThing;
+-
+-struct SRandomAccessTag { SRandomAccessTag() {} };  // random_access_iterator_tag
+-
+-struct SThingEntry                                  // 16 bytes: CIntelligentPointer<CThing> + 8 bytes
+-{
+-    unsigned char m_pThing[0x8];                    // +0x00 CIntelligentPointer<CThing>
+-    unsigned char _pad_0x08[0x8];
+-};
+-
+-SThingEntry* __fastcall FindThingEntry(SThingEntry* first, SThingEntry* last,
+-                                       CThing* key, const SRandomAccessTag& tag);   // 0x00748690
+-
+-inline SThingEntry* FindThing(SThingEntry* first, SThingEntry* last, CThing* const& key)   // the inline find front end
+-{
+-    return FindThingEntry(first, last, key, SRandomAccessTag());
+-}
+-
+-struct CTCThingList_00747450
+-{
+-    unsigned char _pad_0x00[0x38];
+-    SThingEntry*  m_first;                          // +0x38 vector<SThingEntry> {first, last, end}
+-    SThingEntry*  m_last;                           // +0x3c
+-    SThingEntry*  m_end;                            // +0x40
+-
+-    bool ContainsThing(CThing* thing) const;
+-};
+-
+-bool CTCThingList_00747450::ContainsThing(CThing* thing) const
+-{
+-    return FindThing(m_first, m_last, thing) != m_last;
+-}
+\ No newline at end of file
++// CTCStealth::IsDangerThing(const CThing& thing) const -- true when the thing is in the component's danger list
++// Leaf: ?IsDangerThing@CTCStealth@@QBE_NABVCThing@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00747450, 40 bytes, `ret 4`. Callee: the const __find_if 0x00748690. Caller: CombatDialogueManager::IsSpeechAllowed 0x008AF5F0.
++// Name: Ego_r.pdb and FableWin.pdb ?IsDangerThing@CTCStealth@@QBE_NABVCThing@@@Z (tc_stealth.obj). Second proof of the class: the caller reaches this component through interface
++//   54 = TCI_STEALTH, and +0x38 / +0x3C is the DangerThings vector SetAsInDanger 0x00747B80 fills. The catalog label CTCBuyableHouse::MovedInNotification is wrong: that function takes a long and is 0x006BF860.
++// Shape: the found iterator is a named const_iterator; end() is read again after the call. Comparing the find result directly gives 37 bytes.
++// TU: one retail compiland (tc_stealth.obj in Ego_r.pdb and FableWin.pdb). The unit is the landed row 0x00747B80, included below with no code of its own here (Option S).
++#include "../src/compiled/00/74/CTCStealth_SetAsInDanger_00747b80.cpp"
+diff --git a/rebuild/src/compiled/00/74/CTCStealth_SetAsInDanger_00747b80.cpp b/rebuild/src/compiled/00/74/CTCStealth_SetAsInDanger_00747b80.cpp
+index 9b231c0a14..1f902fe780 100644
+--- a/rebuild/src/compiled/00/74/CTCStealth_SetAsInDanger_00747b80.cpp
++++ b/rebuild/src/compiled/00/74/CTCStealth_SetAsInDanger_00747b80.cpp
+@@ -3,7 +3,7 @@
+ // Name fix (NF96 part 2, q11460): Ego_r.pdb 0x0075A860 + FableWin.pdb 0x02592690 ?SetAsInDanger@CTCStealth@@QAEXABVCThing@@W4EDangerStatus@NStealth@@@Z
+ //   (engine/CTCStealth.h declares it; the landed 0x00956C00 binds it so). The old row declared (const CThing*, long) and defined
+ //   ?SetAsInDanger@CTCStealth@@QAEXPBVCThing@@J@Z; the reference and the enum are the same bytes. The enumerators are Ego_d.pdb's
+-//   (LF_ENUM NStealth::EDangerStatus, as engine/CTCStealth.h FABLE_RETAIL_NSTEALTH_EDANGERSTATUS); the class itself stays the row's local model.
++//   (LF_ENUM NStealth::EDangerStatus, engine/CTCStealth.h FABLE_RETAIL_NSTEALTH_EDANGERSTATUS). The class is engine/CTCStealth.h; HEAD had a local model.
+ // Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
+ //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00747B80, 238 bytes (`ret 8`).
+@@ -20,152 +20,71 @@
+ //        The SGI __find_if instantiation is defined in this TU (noinline, its real unrolled body): with its body visible VC7.1
+ //        homes the empty iterator-tag temporary in the still-live `status` argument slot as retail; an extern declaration
+ //        puts it in the `thing` slot instead.
+-class CThing;
+-class CBaseObject;
+-namespace NStealth {
+-enum EDangerStatus { DANGER_STATUS_NULL=0, DANGER_STATUS_INVESTIGATING=1, DANGER_STATUS_CHASING=2, DANGER_STATUS_COMBAT=3, DANGER_STATUS_RANGED_COMBAT=4 };
+-}
+-class CMainGameComponent {
+-protected:
+-    static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
+-public:
+-    static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
+-};
+-class CPlayer { public:
+-    bool IsMainPlayer() const;                          // 0x00487520
+-};
+-class CMusicManager { public:
+-    void EnableDangerMusic(bool enable);                // 0x006BDE50
+-};
+-class CEnvironment { public:
+-    void SetRainEnabled(bool enabled);                  // 0x006B32B0
+-};
+-class CWorld { public:
+-    unsigned char  _pad00[0x18];
+-    CEnvironment*  PEnvironment;                        // +0x18 scoped_ptr<CEnvironment>
+-    unsigned char  _pad1c[0x6c - 0x1c];
+-    CMusicManager* PMusicManager;                       // +0x6c CCountedPointer<CMusicManager> (object word)
+-};
++// Thin rows of this unit: the two __find_if instances 0x007485F0 (iterator) and 0x00748690 (const_iterator), and IsDangerThing 0x00747450. Ego_r.pdb and FableWin.pdb place
++//   SetAsInDanger and IsDangerThing in tc_stealth.obj; FableWin.pdb has both find_if instances there on one anonymous-namespace CFindDangerThing, which only one object can share.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_PLAYER
++#define FABLE_RETAIL_PLAYER_ISMAINPLAYER_OUTOFLINE
++#define FABLE_RETAIL_CINITBASECLASS
++#define FABLE_RETAIL_CGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CWORLD_ENVIRONMENT
++#define FABLE_RETAIL_CWORLD_QUESTCOMPLETIONUI
++#define FABLE_RETAIL_CSTEALTHDEF_SUBDEF
++#define FABLE_RETAIL_NSTEALTH_EDANGERSTATUS
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
++#define FABLE_RETAIL_STLP_FIND_IF_INPUT
++#define FABLE_RETAIL_STLP_FIND_IF_RANDOM_ACCESS
++#define FABLE_RETAIL_STLP_FIND_IF_RANDOM_ACCESS_BODY
++#include "fable_string.h"
+ #include "engine/CThing.h"
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;                                    // +0x04
+-    CBaseIntelligentPointer();                          // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                         // 0x00A01C10
+-    CBaseObject* GetPItem() const;                           // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                   // 0x00A01B90
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x01237F1C (const CThing)
+-    virtual void v00();
+-    CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-};
+-struct CDangerStatus {                                  // NStealth::CDangerStatus (PDB, 8 bytes)
+-    long DangerStatus;                                  // +0x00 EDangerStatus
+-    long Timer;                                         // +0x04
+-    CDangerStatus(long status) : DangerStatus(status), Timer(0) { }
+-};
+-struct CDangerThing {                                   // pair<CIntelligentPointer<const CThing>, NStealth::CDangerStatus>, 16 bytes
+-    CIntelligentPointer<const CThing> first;            // +0x00
+-    CDangerStatus second;                               // +0x08
+-    CDangerThing(const CThing* thing, CDangerStatus status) : first(thing), second(status) { }
++#include "engine/CTCStealth.h"
++#include "engine/CStealthDef.h"
++#include "engine/CPlayer.h"
++#include "engine/CMusicManager.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/CWorld.h"
++#include "stlport/fable_algorithm.h"
++// engine/CEnvironment.h does not declare SetRainEnabled.
++class CEnvironment { public:
++    void SetRainEnabled(bool enabled);                  // 0x006B32B0
+ };
+-struct CDangerThingIs {                                 // the find predicate: the entry's thing is the given one
++typedef std::pair<CIntelligentPointer<const CThing>, NStealth::CDangerStatus> CDangerEntry;   // an element of CTCStealth::DangerThings
++inline NStealth::CDangerStatus::CDangerStatus(NStealth::EDangerStatus status) : DangerStatus(status), Timer(0) { }
++namespace {
++class CFindDangerThing {                                // FableWin.pdb ??0CFindDangerThing@?A0xae0dd725@@QAE@ABVCThing@@@Z
++public:
+     const CThing* Thing;
+-    CDangerThingIs(const CThing* thing) : Thing(thing) { }
+-    bool operator()(const CDangerThing& entry) const;
++    CFindDangerThing(const CThing& thing) : Thing(&thing) { }
++    bool operator()(const CDangerEntry& entry) const { return entry.first.Get() == Thing; }
+ };
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };
+-struct CDangerThingVector {                             // STLport vector (12 bytes)
+-    CDangerThing* _M_start;
+-    CDangerThing* _M_finish;
+-    CDangerThing* _M_end_of_storage;
+-    CDangerThing* begin() { return _M_start; }
+-    CDangerThing* end() { return _M_finish; }
+-    void push_back(const CDangerThing& value);          // 0x00749620
+-};
+-inline bool CDangerThingIs::operator()(const CDangerThing& entry) const { return ((CThing*)entry.first.GetPItem()) == Thing; }
+-#pragma auto_inline(off)
+-__declspec(noinline) CDangerThing* __fastcall __find_if(CDangerThing* first, CDangerThing* last, CDangerThingIs pred,
+-                                                        const random_access_iterator_tag&)   // 0x007485F0
+-{
+-    long tripCount = (last - first) >> 2;
+-    for (; tripCount > 0; --tripCount) {
+-        if (pred(*first)) return first;
+-        ++first;
+-        if (pred(*first)) return first;
+-        ++first;
+-        if (pred(*first)) return first;
+-        ++first;
+-        if (pred(*first)) return first;
+-        ++first;
+-    }
+-    switch (last - first) {
+-    case 3:
+-        if (pred(*first)) return first;
+-        ++first;
+-    case 2:
+-        if (pred(*first)) return first;
+-        ++first;
+-    case 1:
+-        if (pred(*first)) return first;
+-    case 0:
+-    default:
+-        return last;
+-    }
+ }
+-#pragma auto_inline(on)
+-inline CDangerThing* find_if(CDangerThing* first, CDangerThing* last, CDangerThingIs pred)
+-{
+-    return __find_if(first, last, pred, random_access_iterator_tag());
+-}
+-class CStealthDef { public:
+-    unsigned char _pad[0x40];
+-    float DangerFeedbackHangtimeSeconds;                // +0x40
+-};
+-class CTCBase
+-{
+-protected:
+-    CWorld& GetWorld() const;   // 0x00686A70
+-};
+-
+-class CTCStealth : public CTCBase { public:
+-    void*         __vftable;                            // +0x00
+-    CThing*       ParentThing;                          // +0x04
+-    bool          ToBeRemoved;                          // +0x08
+-    bool          IsInGlobalUpdateTCs;                  // +0x09
+-    unsigned char _pad0a[2];
+-    bool          Viewable;                             // +0x0c
+-    bool          Smellable;                            // +0x0d
+-    bool          Hearable;                             // +0x0e
+-    bool          Sneaking;                             // +0x0f
+-    bool          SneakingToggleSet;                    // +0x10
+-    float         DistanceCanBeHeardFrom;               // +0x14
+-    float         MaxSneakingSpeed;                     // +0x18
+-    CStealthDef*  PDef;                                 // +0x1c CDefPointer<CStealthDef const>
+-    long          FrameStartedWalking;                  // +0x20
+-    long          FrameStartedSneakingAndMoving;        // +0x24
+-    long          SneakingAndMovingDeedHandle;          // +0x28
+-    long          ActionPermittedToSneakID;             // +0x2c
+-    long          RunningAwayFromCombatTimer;           // +0x30
+-    long          InDangerCoolOffTimer;                 // +0x34
+-    CDangerThingVector DangerThings;                    // +0x38
+-    void SetAsInDanger(const CThing& thing, NStealth::EDangerStatus status);
+-};
+ 
+ void CTCStealth::SetAsInDanger(const CThing& thing, NStealth::EDangerStatus status)
+ {
+-    CDangerThing* entry = find_if(DangerThings.begin(), DangerThings.end(), CDangerThingIs(&thing));
++    std::vector<CDangerEntry>::iterator entry = std::find_if(DangerThings.begin(), DangerThings.end(), CFindDangerThing(thing));
+     if (entry == DangerThings.end())
+-        DangerThings.push_back(CDangerThing(&thing, CDangerStatus(status)));
++        DangerThings.push_back(std::make_pair(&thing, NStealth::CDangerStatus(status)));
+     else {
+-        entry->second = CDangerStatus(status);
++        entry->second = NStealth::CDangerStatus(status);
+     }
+     if (ParentThing->GetPlayer().IsMainPlayer() && ParentThing->GetType() == 2 && InDangerCoolOffTimer < 0) {
+-        CWorld* world = (&GetWorld());
+-        world->PMusicManager->EnableDangerMusic(true);
+-        CWorld* world2 = (&GetWorld());
+-        world2->PEnvironment->SetRainEnabled(false);
++        GetWorld().GetMusicManager().EnableDangerMusic(true);
++        GetWorld().GetEnvironment().SetRainEnabled(false);
+     }
+-    InDangerCoolOffTimer = (long)(PDef ? PDef->DangerFeedbackHangtimeSeconds * CMainGameComponent::GetConstantFPS() : 1.0f);
+-}
+\ No newline at end of file
++    InDangerCoolOffTimer = (long)(PDef.Get() ? PDef->DangerFeedbackHangtimeSeconds * CMainGameComponent::GetConstantFPS() : 1.0f);
++}
++
++bool CTCStealth::IsDangerThing(const CThing& thing) const
++{
++    std::vector<CDangerEntry>::const_iterator it = std::find_if(DangerThings.begin(), DangerThings.end(), CFindDangerThing(thing));
++    return it != DangerThings.end();
++}
+diff --git a/rebuild/src/compiled/00/74/STL_findif_007485f0.cpp b/rebuild/src/compiled/00/74/STL_findif_007485f0.cpp
+index 5f7cd63184..e1c8fbae86 100644
+--- a/rebuild/src/compiled/00/74/STL_findif_007485f0.cpp
++++ b/rebuild/src/compiled/00/74/STL_findif_007485f0.cpp
+@@ -1,103 +1,7 @@
+-// std::__find_if(pair<CIntelligentPointer<const CThing>,NStealth::CDangerStatus>* first, pair<CIntelligentPointer<const CThing>,NStealth::CDangerStatus>* last, CFindDangerThing pred, const random_access_iterator_tag&) -- first danger-thing entry whose thing is the predicate's thing (four-way unrolled scan)
+-// Leaf: __find_if
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x007485F0, 159 bytes (+1 int3), `ret 8` (link-time __fastcall: first in ecx, last in
+-//   edx, the 4-byte predicate and the iterator-tag reference on the stack).
+-// Callee: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (the inlined predicate: entry.first's item == pred.Thing).
+-// Callers: CTCStealth::SetAsInDanger 0x00747B80 (non-const DangerThings scan before the push_back 0x00749620) and the
+-//   out-of-line find_if forwarder 0x007489C0.
+-// Label: the manifest's "CVector_Find_LinearProbe" is descriptive. Ego_r.pdb has the Dinkumware twin
+-//   `std::_Find_if<pair<CIntelligentPointer<const CThing>,NStealth::CDangerStatus>*, (anonymous)::CFindDangerThing>`;
+-//   this is the STLport random-access `__find_if` over the mutable pointer (its const-pointer twin is 0x00748690).
+-// Shape: STLport `trip_count = (last - first) >> 2` (`sar 6` over 16-byte entries), four unrolled `if (pred(*first))
+-//   return first; ++first;` per trip, then the `switch (last - first)` fall-through tail (cases 3/2/1) returning last; the
+-//   predicate's thing pointer is held in ebx. CFindDangerThing(const CThing&) stores &thing (Ego_r.pdb names the ctor).
+-class CThing;
+-
+-class CBaseObject;
+-class CBaseObjectPointer;
+-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+-public:
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-private:
+-    CBaseObjectPointer* PData;                           // +0x04
+-};
+-
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+-public:
+-    CIntelligentPointer(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); }
+-    T* Get() const { return (T*)GetPItem(); }
+-
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-};
+-
+-namespace NStealth {
+-enum EDangerStatus { DANGER_STATUS_NONE = 0 };
+-class CDangerStatus {                                    // Ego_r.pdb 8 bytes
+-public:
+-    EDangerStatus DangerStatus;                          // +0x00
+-    long          Timer;                                 // +0x04
+-};
+-}
+-
+-namespace std {
+-template <class A, class B> struct pair {
+-    A first;                                             // +0x00
+-    B second;                                            // +0x08
+-    pair(const pair& other) : first(other.first), second(other.second) {}
+-};
+-}
+-
+-typedef std::pair<CIntelligentPointer<const CThing>, NStealth::CDangerStatus> TDangerPair;   // 16 bytes
+-
+-namespace {
+-class CFindDangerThing {
+-public:
+-    const CThing* Thing;
+-    CFindDangerThing(const CThing& thing) : Thing(&thing) {}
+-    bool operator()(const TDangerPair& entry) const { return entry.first.Get() == Thing; }
+-};
+-}
+-
+-namespace std {
+-struct random_access_iterator_tag {};
+-
+-template <class RandomAccessIter, class Predicate>
+-RandomAccessIter __fastcall __find_if(RandomAccessIter first, RandomAccessIter last, Predicate pred,
+-                                      const random_access_iterator_tag&)
+-{
+-    int trip_count = (last - first) >> 2;
+-
+-    for (; trip_count > 0; --trip_count) {
+-        if (pred(*first)) return first;
+-        ++first;
+-
+-        if (pred(*first)) return first;
+-        ++first;
+-
+-        if (pred(*first)) return first;
+-        ++first;
+-
+-        if (pred(*first)) return first;
+-        ++first;
+-    }
+-
+-    switch (last - first) {
+-    case 3:
+-        if (pred(*first)) return first;
+-        ++first;
+-    case 2:
+-        if (pred(*first)) return first;
+-        ++first;
+-    case 1:
+-        if (pred(*first)) return first;
+-    case 0:
+-    default:
+-        return last;
+-    }
+-}
+-
+-template TDangerPair* __fastcall __find_if(TDangerPair*, TDangerPair*, CFindDangerThing, const random_access_iterator_tag&);
+-}
+\ No newline at end of file
++// std::__find_if(pair<CIntelligentPointer<const CThing>, NStealth::CDangerStatus>* first, last, CFindDangerThing pred, random_access_iterator_tag) -- first danger entry whose thing is the predicate's
++// Leaf: ??$__find_if@PAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@VCFindDangerThing@?A0xae0dd725@@@std@@YIPAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@0@PAU10@0VCFindDangerThing@?A0xae0dd725@@ABUrandom_access_iterator_tag@0@@Z
++// Name: FableWin.pdb has the predicate as `?A0xae0dd725`::CFindDangerThing; the hash follows the compile path, so each build writes its own.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007485F0, 159 bytes, `ret 8`. Caller: SetAsInDanger 0x00747B80.
++// Callee: CBaseIntelligentPointer::GetPItem 0x00A01B50 (the inlined predicate).
++// TU: one retail compiland (tc_stealth.obj in Ego_r.pdb and FableWin.pdb). The unit is the landed row 0x00747B80, included below with no code of its own here (Option S).
++#include "../src/compiled/00/74/CTCStealth_SetAsInDanger_00747b80.cpp"
+diff --git a/rebuild/src/compiled/00/74/STL_findif_00748690.cpp b/rebuild/src/compiled/00/74/STL_findif_00748690.cpp
+index 328d473248..405eea09bb 100644
+--- a/rebuild/src/compiled/00/74/STL_findif_00748690.cpp
++++ b/rebuild/src/compiled/00/74/STL_findif_00748690.cpp
+@@ -1,102 +1,7 @@
+-// std::__find_if(const pair<CIntelligentPointer<const CThing>,NStealth::CDangerStatus>* first, const pair<CIntelligentPointer<const CThing>,NStealth::CDangerStatus>* last, CFindDangerThing pred, const random_access_iterator_tag&) -- first danger-thing entry whose thing is the predicate's thing (const scan)
+-// Leaf: __find_if
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00748690, 159 bytes (+1 int3), `ret 8` (link-time __fastcall: first in ecx, last in
+-//   edx, the 4-byte predicate and the iterator-tag reference on the stack).
+-// Callee: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (the inlined predicate: entry.first's item == pred.Thing).
+-// Callers: CTCStealth::IsDangerThing(const CThing&) const 0x00747450 (Ego_r.pdb `QBE`: the const vector, so the const
+-//   pointer instance) and the out-of-line find_if forwarder 0x007489E0.
+-// Label: the manifest's "CVector_Find_LinearProbe" is descriptive. Ego_r.pdb lists both
+-//   `_Find_if<pair<..>*, CFindDangerThing>` and `_Find_if<const pair<..>*, CFindDangerThing>`; this is the const one, a
+-//   byte-identical twin of 0x007485F0.
+-// Shape: STLport random-access `__find_if`: `(last - first) >> 2` unrolled trips, then the `switch (last - first)`
+-//   fall-through tail; the predicate's thing pointer is held in ebx.
+-class CThing;
+-
+-class CBaseObject;
+-class CBaseObjectPointer;
+-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+-public:
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-private:
+-    CBaseObjectPointer* PData;                           // +0x04
+-};
+-
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+-public:
+-    CIntelligentPointer(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); }
+-    T* Get() const { return (T*)GetPItem(); }
+-
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-};
+-
+-namespace NStealth {
+-enum EDangerStatus { DANGER_STATUS_NONE = 0 };
+-class CDangerStatus {                                    // Ego_r.pdb 8 bytes
+-public:
+-    EDangerStatus DangerStatus;                          // +0x00
+-    long          Timer;                                 // +0x04
+-};
+-}
+-
+-namespace std {
+-template <class A, class B> struct pair {
+-    A first;                                             // +0x00
+-    B second;                                            // +0x08
+-    pair(const pair& other) : first(other.first), second(other.second) {}
+-};
+-}
+-
+-typedef std::pair<CIntelligentPointer<const CThing>, NStealth::CDangerStatus> TDangerPair;   // 16 bytes
+-
+-namespace {
+-class CFindDangerThing {
+-public:
+-    const CThing* Thing;
+-    CFindDangerThing(const CThing& thing) : Thing(&thing) {}
+-    bool operator()(const TDangerPair& entry) const { return entry.first.Get() == Thing; }
+-};
+-}
+-
+-namespace std {
+-struct random_access_iterator_tag {};
+-
+-template <class RandomAccessIter, class Predicate>
+-RandomAccessIter __fastcall __find_if(RandomAccessIter first, RandomAccessIter last, Predicate pred,
+-                                      const random_access_iterator_tag&)
+-{
+-    int trip_count = (last - first) >> 2;
+-
+-    for (; trip_count > 0; --trip_count) {
+-        if (pred(*first)) return first;
+-        ++first;
+-
+-        if (pred(*first)) return first;
+-        ++first;
+-
+-        if (pred(*first)) return first;
+-        ++first;
+-
+-        if (pred(*first)) return first;
+-        ++first;
+-    }
+-
+-    switch (last - first) {
+-    case 3:
+-        if (pred(*first)) return first;
+-        ++first;
+-    case 2:
+-        if (pred(*first)) return first;
+-        ++first;
+-    case 1:
+-        if (pred(*first)) return first;
+-    case 0:
+-    default:
+-        return last;
+-    }
+-}
+-
+-template const TDangerPair* __fastcall __find_if(const TDangerPair*, const TDangerPair*, CFindDangerThing, const random_access_iterator_tag&);
+-}
+\ No newline at end of file
++// std::__find_if(const pair<CIntelligentPointer<const CThing>, NStealth::CDangerStatus>* first, last, CFindDangerThing pred, random_access_iterator_tag) -- first danger entry whose thing is the predicate's (const scan)
++// Leaf: ??$__find_if@PBU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@VCFindDangerThing@?A0xae0dd725@@@std@@YIPBU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@0@PBU10@0VCFindDangerThing@?A0xae0dd725@@ABUrandom_access_iterator_tag@0@@Z
++// Name: FableWin.pdb has the predicate as `?A0xae0dd725`::CFindDangerThing; the hash follows the compile path, so each build writes its own.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00748690, 159 bytes, `ret 8`. Caller: IsDangerThing 0x00747450. The const twin of 0x007485F0.
++// Callee: CBaseIntelligentPointer::GetPItem 0x00A01B50 (the inlined predicate).
++// TU: one retail compiland (tc_stealth.obj in Ego_r.pdb and FableWin.pdb). The unit is the landed row 0x00747B80, included below with no code of its own here (Option S).
++#include "../src/compiled/00/74/CTCStealth_SetAsInDanger_00747b80.cpp"
+diff --git a/rebuild/src/compiled/00/8a/CGameScriptInterface_GetAllThingsInLevel_008a8af0.cpp b/rebuild/src/compiled/00/8a/CGameScriptInterface_GetAllThingsInLevel_008a8af0.cpp
+index a7f10c0fd0..626a4ea5c8 100644
+--- a/rebuild/src/compiled/00/8a/CGameScriptInterface_GetAllThingsInLevel_008a8af0.cpp
++++ b/rebuild/src/compiled/00/8a/CGameScriptInterface_GetAllThingsInLevel_008a8af0.cpp
+@@ -18,15 +18,35 @@
+ //   (frame 0x18) and the map-number store sits after the found-vector push as in retail. The parked source read the filter
+ //   by value from a named local (the store and the ThingSearchTools load traded places).
+ void __cdecl operator delete(void* p);                  // 0x00BFE9BC
+-inline void* operator new(unsigned int, void* where) { return where; }
+ extern "C" void __cdecl free(void* p);                  // 0x00BFEA14
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY_EGOD
++#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
++#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
++#define FABLE_RETAIL_CWORLDMAP
++#define FABLE_RETAIL_CWORLDMAP_MAPNUMBERFROMSCRIPTNAME
++#include "fable_compiler.h"
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ #include "engine/CCountedPointer.h"                    // CCountedPointer<T> retail model (PImp of CScriptThing)
+-#define CThingSearchTools CThingSearchToolsLayout
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CWORLD
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CThing.h"
+ #include "engine/CThingSearchTools.h"
+-#undef CThingSearchTools
++#include "engine/CThingFilter_InMap.h"
++#include "engine/CWorldMap.h"
++#include "engine/CWorld.h"                             // PThingSearchTools_ptr (scoped_ptr<CThingSearchTools>) +0x20
+ // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+-#define FABLE_RETAIL_NSCRIPT
+ #include "engine/CScriptThing.h"
+ // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+ inline CScriptThing::CScriptThing() {}
+@@ -34,7 +54,6 @@ inline CScriptThing::~CScriptThing() {}
+ inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
+ inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
+ namespace std {
+-struct __false_type { __false_type() {} };
+ // STLport 4.6 vector<CScriptThing> (12-byte elements): the members and the two out-of-line instantiations this row calls.
+ template <> class vector<CScriptThing, allocator<CScriptThing> > {
+ public:
+@@ -42,6 +61,7 @@ public:
+     CScriptThing* _M_finish;
+     CScriptThing* _M_end_of_storage;
+     unsigned int size() const { return _M_finish - _M_start; }
++    void reserve(unsigned int n);                       // 0x008ACD30
+     void push_back(const CScriptThing& x)
+     {
+         if (_M_finish != _M_end_of_storage) {
+@@ -55,76 +75,17 @@ protected:
+     void _M_insert_overflow(CScriptThing* position, const CScriptThing& x, const __false_type&,
+                             unsigned int fill_len, bool atend);   // 0x008AD5F0
+ };
+-// STLport 4.6 vector<CThing*> (malloc-backed storage, freed with free()).
+-template <> class vector<CThing*, allocator<CThing*> > {
+-public:
+-    CThing** _M_start;
+-    CThing** _M_finish;
+-    CThing** _M_end_of_storage;
+-    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+-    ~vector() { if (_M_start) free(_M_start); }
+-    bool empty() const { return _M_start == _M_finish; }
+-    unsigned int size() const { return _M_finish - _M_start; }
+-};
+ }
+-class CCharString { public:
+-    void* PStringData;
+-};
+-// CScriptThing::IsNull (slot 77, 0x004AB150): retail expands it on the local (devirtualised): null PImp, or the imp's IsNull.
+-// NF326 one-definition respell: the body in the shape of the self row 0x004AB150 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
++#include "engine/CGameScriptInterface.h"               // FABLE_RETAIL_NSCRIPT: World +0x04 and the GetAll* slots
+ inline bool CScriptThing::IsNull() const { const CScriptThing* imp = PImp.Data; return imp == 0 || imp->IsNull(); }
+-class CThing { public:
+-    unsigned char _pad00[0x91];
+-    unsigned char Dead : 1;                             // +0x91 bit 0 (Ego_r +0xA1)
+-    bool IsAlive() const { return Dead ? false : true; }   // Ego_r.pdb ?IsAlive@CThing@@QBE_NXZ (inline here)
+-    CScriptThing GetScriptThing() const;                // 0x004C7E50
+-};
+-// CWorldMap: local model (engine/CWorldMap.h flattens the vptr): primary-vtable slot 10 (+0x28) takes the map number.
+-class CWorldMap { public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+-    virtual void ForceLoad(long mapNumber);             // slot 10 (+0x28)
+-    long GetMapNumberFromScriptName(const CCharString& name) const;   // 0x004FB880
+-};
+-class CThingFilter_InMap { public:
+-    const CWorldMap* WorldMap;                          // +0x00
+-    long             MapNo;                             // +0x04
+-    CThingFilter_InMap(const CWorldMap& worldMap, long mapNo) : WorldMap(&worldMap), MapNo(mapNo) {}
+-};
+-class CThingSearchTools { public:
+-    template <class T, class TVector, class TFilter>
+-    void GetAllThings(const TFilter& filter, TVector& out) const;   // 0x008ADC30 for <CThing, vector<CThing*>, CThingFilter_InMap>
+-};
+-CThing** FindThings_GetAllThingsInMap(const CThingFilter_InMap* filter, CThing** capacity);
+-// Same-TU stand-in for the search template (as the landed siblings): passes the filter's address on and only writes the
+-// output vector's words.
+-#pragma auto_inline(off)
+-template <>
+-void CThingSearchTools::GetAllThings<CThing, std::vector<CThing*, std::allocator<CThing*> >, CThingFilter_InMap>(
+-    const CThingFilter_InMap& filter, std::vector<CThing*, std::allocator<CThing*> >& out) const
+-{
+-    CThing** p = FindThings_GetAllThingsInMap(&filter, out._M_end_of_storage);
+-    out._M_start = p;
+-    out._M_finish = p;
+-}
+-#pragma auto_inline(on)
+-// CWorld: local model (engine/CWorld.h flattens the vptr): slot 12 (+0x30) GetWorldMap, PThingSearchTools +0x20.
+-class CWorld { public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+-    virtual CWorldMap& GetWorldMap();                   // slot 12 (+0x30)
+-    unsigned char      _pad04[0x1c];
+-    CThingSearchTools* PThingSearchTools_ptr;           // +0x20 scoped_ptr<CThingSearchTools>::ptr
+-};
+-#include "engine/CGameScriptInterface.h"               // FABLE_RETAIL_NSCRIPT: World +0x04
+ 
+ long CGameScriptInterface::GetAllThingsInLevel(const CCharString& levelName, std::vector<CScriptThing, std::allocator<CScriptThing> >& things) const
+ {
+     long mapNumber = World->GetWorldMap().GetMapNumberFromScriptName(levelName);
+-    World->GetWorldMap().ForceLoad(mapNumber);
+-    std::vector<CThing*, std::allocator<CThing*> > found;
++    World->GetWorldMap().IsMapLoaded(mapNumber);
++    std::vector<CThing*> found;
+     World->PThingSearchTools_ptr->GetAllThings<CThing>(CThingFilter_InMap(World->GetWorldMap(), mapNumber), found);
+-    for (CThing** it = found._M_start; it != found._M_finish; ++it) {
++    for (std::vector<CThing*>::iterator it = found.begin(); it != found.end(); ++it) {
+         CThing* thing = *it;
+         if (thing->IsAlive()) {
+             CScriptThing scriptThing = thing->GetScriptThing();
+diff --git a/rebuild/src/compiled/00/8a/CGameScriptInterface_GetAllThingsWithDefNameByDistanceFrom_008a9c40.cpp b/rebuild/src/compiled/00/8a/CGameScriptInterface_GetAllThingsWithDefNameByDistanceFrom_008a9c40.cpp
+index 01752547e6..ba500a356c 100644
+--- a/rebuild/src/compiled/00/8a/CGameScriptInterface_GetAllThingsWithDefNameByDistanceFrom_008a9c40.cpp
++++ b/rebuild/src/compiled/00/8a/CGameScriptInterface_GetAllThingsWithDefNameByDistanceFrom_008a9c40.cpp
+@@ -20,12 +20,38 @@
+ // memberwise copy ctor (retail copies X, Y, Z load/store pairwise into the comparator argument). Probes: v/gd/*.
+ // Opt: /O2 (16-aligned entry).
+ void __cdecl operator delete(void* p);                  // 0x00BFE9BC
+-inline void* operator new(unsigned int, void* where) { return where; }
+ extern "C" void __cdecl free(void* p);                  // 0x00BFEA14
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY_EGOD
++#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
++#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#include "fable_compiler.h"
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ #include "engine/CCountedPointer.h"                    // CCountedPointer<T> retail model (PImp of CScriptThing)
+-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/CThingSearchTools.h"
++#include "engine/CThingFilter_HasDefGlobalIndex.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CThingCompare_NearestToPos.h"
++#include "engine/CWorld.h"                             // PThingSearchTools_ptr (scoped_ptr<CThingSearchTools>) +0x20
++// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+ #include "engine/CScriptThing.h"
+ // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+ inline CScriptThing::CScriptThing() {}
+@@ -33,7 +59,6 @@ inline CScriptThing::~CScriptThing() {}
+ inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
+ inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
+ namespace std {
+-struct __false_type { __false_type() {} };
+ // STLport 4.6 vector<CScriptThing> (12-byte elements): the members and the two out-of-line instantiations this row calls.
+ template <> class vector<CScriptThing, allocator<CScriptThing> > {
+ public:
+@@ -55,82 +80,18 @@ protected:
+     void _M_insert_overflow(CScriptThing* position, const CScriptThing& x, const __false_type&,
+                             unsigned int fill_len, bool atend);   // 0x008AD5F0
+ };
+-// STLport 4.6 vector<T*> (malloc-backed storage, freed with free()).
+-template <class T> class vector<T*, allocator<T*> > {
+-public:
+-    T** _M_start;
+-    T** _M_finish;
+-    T** _M_end_of_storage;
+-    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+-    ~vector() { if (_M_start) free(_M_start); }
+-    bool empty() const { return _M_start == _M_finish; }
+-    unsigned int size() const { return _M_finish - _M_start; }
+-    T* operator[](unsigned int n) const { return _M_start[n]; }
+-};
+-}
+-class CCharString { public:
+-    void* PStringData;
+-};
+-#include "engine/C3DVector.h"
+-class CThingFilter_HasDefGlobalIndex { public:
+-    unsigned long DefGlobalIndex;
+-    CThingFilter_HasDefGlobalIndex(unsigned long index) : DefGlobalIndex(index) {}
+-};
+-#include "engine/CThingCompare_NearestToPos.h"     // NF35: the comparator is CThingCompare_NearestToPos (the landed sort 0x007A4260 models it; FableWin
+-                                                  //   ??$?RVCThing@@@CThingCompare_NearestToPos@@QBE_NPAVCThing@@0@Z); was a local CThingCompare_Nearest stand-in
+-namespace std {
+-template <class It, class Cmp> void __fastcall sort(It first, It last, Cmp comp);   // 0x007A4260 for CThing** with CThingCompare_NearestToPos
+-}
+-class CThing { public:
+-    CScriptThing GetScriptThing() const;                // 0x004C7E50
+-};
+-#define CDefinitionManager CDefinitionManagerLayout
+-#include "engine/CDefinitionManager.h"
+-#undef CDefinitionManager
+-class CDefinitionManager
+-{
+-public:
+-    long GetDefGlobalIndexFromName(const CCharString&) const;   // 0x009AD410
+-};
+-
+-class CGameDefinitionManager : public CDefinitionManager { public:
+-
+-public:
+-    static CGameDefinitionManager& __fastcall Get();   // 0x0044C6B0
+-};
+-   // 0x0044C6B0
+-class CThingSearchTools { public:
+-    template <class T, class TVector, class TFilter>
+-    void GetAllThings(const TFilter& filter, TVector& out) const;   // 0x008ADBA0 for <CThing, vector<CThing*>, CThingFilter_HasDefGlobalIndex>
+-};
+-CThing** FindThings_GetAllThingsWithDefGlobalIndex(const CThingFilter_HasDefGlobalIndex* filter, CThing** capacity);
+-// Same-TU stand-in (see the sibling): passes the filter's address on (a by-value read lets VC drop or reschedule the
+-// filter store into the dead defName slot) and only writes the output vector's words.
+-#pragma auto_inline(off)
+-template <>
+-void CThingSearchTools::GetAllThings<CThing, std::vector<CThing*, std::allocator<CThing*> >, CThingFilter_HasDefGlobalIndex>(
+-    const CThingFilter_HasDefGlobalIndex& filter, std::vector<CThing*, std::allocator<CThing*> >& out) const
+-{
+-    CThing** p = FindThings_GetAllThingsWithDefGlobalIndex(&filter, out._M_end_of_storage);
+-    out._M_start = p;
+-    out._M_finish = p;
+ }
+-#pragma auto_inline(on)
+-#include "engine/CWorld.h"                             // PThingSearchTools_ptr (scoped_ptr<CThingSearchTools>) +0x20
+-#define CThingSearchTools CThingSearchToolsLayout
+-#include "engine/CThingSearchTools.h"
+-#undef CThingSearchTools
+ #include "engine/CGameScriptInterface.h"               // FABLE_RETAIL_NSCRIPT: World +0x04 and the GetAll* slots
+ 
+ long CGameScriptInterface::GetAllThingsWithDefNameByDistanceFrom(const CScriptThing& from, const CCharString& defName, std::vector<CScriptThing, std::allocator<CScriptThing> >& things) const
+ {
+-    std::vector<CThing*, std::allocator<CThing*> > found;
++    std::vector<CThing*> found;
+     World->PThingSearchTools_ptr->GetAllThings<CThing>(CThingFilter_HasDefGlobalIndex(CGameDefinitionManager::Get().GetDefGlobalIndexFromName(defName)), found);
+     if (found.empty())
+         return 0;
+     things.reserve(found.size());
+-    std::sort(found._M_start, found._M_finish, CThingCompare_NearestToPos(from.GetPos()));
+-    for (CThing** it = found._M_start; it != found._M_finish; ++it) {
++    std::sort(found.begin(), found.end(), CThingCompare_NearestToPos(from.GetPos()));
++    for (std::vector<CThing*>::iterator it = found.begin(); it != found.end(); ++it) {
+         CThing* thing = *it;
+         things.push_back(thing->GetScriptThing());
+     }
+diff --git a/rebuild/src/compiled/00/8a/CGameScriptInterface_GetAllThingsWithDefName_008a8890.cpp b/rebuild/src/compiled/00/8a/CGameScriptInterface_GetAllThingsWithDefName_008a8890.cpp
+index 8037699fcd..b4dc6a9c39 100644
+--- a/rebuild/src/compiled/00/8a/CGameScriptInterface_GetAllThingsWithDefName_008a8890.cpp
++++ b/rebuild/src/compiled/00/8a/CGameScriptInterface_GetAllThingsWithDefName_008a8890.cpp
+@@ -16,18 +16,36 @@
+ //   in the dead defName slot is stored before &found is formed (as retail); the parked stand-in read filter.DefIndex by
+ //   value and VC7.1 hoisted the `lea ecx,[esp+18h]` above the store.
+ void __cdecl operator delete(void* p);                  // 0x00BFE9BC
+-inline void* operator new(unsigned int, void* where) { return where; }
+ extern "C" void __cdecl free(void* p);                  // 0x00BFEA14
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY_EGOD
++#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
++#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#include "fable_compiler.h"
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ #include "engine/CCountedPointer.h"                    // CCountedPointer<T> retail model (PImp of CScriptThing)
+-#define CThingSearchTools CThingSearchToolsLayout
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CWORLD
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CThing.h"
+ #include "engine/CThingSearchTools.h"
+-#undef CThingSearchTools
+-#define CDefinitionManager CDefinitionManagerLayout
+-#include "engine/CDefinitionManager.h"
+-#undef CDefinitionManager
++#include "engine/CThingFilter_HasDefGlobalIndex.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CWorld.h"                             // PThingSearchTools_ptr (scoped_ptr<CThingSearchTools>) +0x20
+ // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+-#define FABLE_RETAIL_NSCRIPT
+ #include "engine/CScriptThing.h"
+ // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+ inline CScriptThing::CScriptThing() {}
+@@ -35,7 +53,6 @@ inline CScriptThing::~CScriptThing() {}
+ inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
+ inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
+ namespace std {
+-struct __false_type { __false_type() {} };
+ // STLport 4.6 vector<CScriptThing> (12-byte elements): the members and the two out-of-line instantiations this row calls.
+ template <> class vector<CScriptThing, allocator<CScriptThing> > {
+ public:
+@@ -57,67 +74,17 @@ protected:
+     void _M_insert_overflow(CScriptThing* position, const CScriptThing& x, const __false_type&,
+                             unsigned int fill_len, bool atend);   // 0x008AD5F0
+ };
+-// STLport 4.6 vector<CThing*> (malloc-backed storage, freed with free()).
+-template <> class vector<CThing*, allocator<CThing*> > {
+-public:
+-    CThing** _M_start;
+-    CThing** _M_finish;
+-    CThing** _M_end_of_storage;
+-    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+-    ~vector() { if (_M_start) free(_M_start); }
+-    bool empty() const { return _M_start == _M_finish; }
+-    unsigned int size() const { return _M_finish - _M_start; }
+-};
+-}
+-class CCharString { public:
+-    void* PStringData;
+-};
+-class CThingFilter_HasDefGlobalIndex { public:
+-    unsigned long DefGlobalIndex;
+-    CThingFilter_HasDefGlobalIndex(unsigned long index) : DefGlobalIndex(index) {}
+-};
+-class CThing { public:
+-    CScriptThing GetScriptThing() const;                // 0x004C7E50
+-};
+-class CDefinitionManager
+-{
+-public:
+-    long GetDefGlobalIndexFromName(const CCharString&) const;   // 0x009AD410
+-};
+-
+-class CGameDefinitionManager : public CDefinitionManager { public:
+-
+-public:
+-    static CGameDefinitionManager& __fastcall Get();   // 0x0044C6B0
+-};
+-class CThingSearchTools { public:
+-    template <class T, class TVector, class TFilter>
+-    void GetAllThings(const TFilter& filter, TVector& out) const;   // 0x008ADBA0 for <CThing, vector<CThing*>, CThingFilter_HasDefGlobalIndex>
+-};
+-CThing** FindThings_GetAllThingsWithDefGlobalIndex(const CThingFilter_HasDefGlobalIndex* filter, CThing** capacity);
+-// Same-TU stand-in for the search template (see the siblings): passes the filter's address on (a by-value read lets VC
+-// drop or reschedule the filter store into the dead defName slot) and only writes the output vector's words.
+-#pragma auto_inline(off)
+-template <>
+-void CThingSearchTools::GetAllThings<CThing, std::vector<CThing*, std::allocator<CThing*> >, CThingFilter_HasDefGlobalIndex>(
+-    const CThingFilter_HasDefGlobalIndex& filter, std::vector<CThing*, std::allocator<CThing*> >& out) const
+-{
+-    CThing** p = FindThings_GetAllThingsWithDefGlobalIndex(&filter, out._M_end_of_storage);
+-    out._M_start = p;
+-    out._M_finish = p;
+ }
+-#pragma auto_inline(on)
+-#include "engine/CWorld.h"                             // PThingSearchTools (scoped_ptr<CThingSearchTools>) +0x20
+-#include "engine/CGameScriptInterface.h"               // FABLE_RETAIL_NSCRIPT: World +0x04, slot 80 GetAllThingsWithDefName
++#include "engine/CGameScriptInterface.h"               // FABLE_RETAIL_NSCRIPT: World +0x04 and the GetAll* slots
+ 
+ long CGameScriptInterface::GetAllThingsWithDefName(const CCharString& defName, std::vector<CScriptThing, std::allocator<CScriptThing> >& things) const
+ {
+-    std::vector<CThing*, std::allocator<CThing*> > found;
++    std::vector<CThing*> found;
+     World->PThingSearchTools_ptr->GetAllThings<CThing>(CThingFilter_HasDefGlobalIndex(CGameDefinitionManager::Get().GetDefGlobalIndexFromName(defName)), found);
+     if (found.empty())
+         return 0;
+     things.reserve(found.size());
+-    for (CThing** it = found._M_start; it != found._M_finish; ++it) {
++    for (std::vector<CThing*>::iterator it = found.begin(); it != found.end(); ++it) {
+         CThing* thing = *it;
+         things.push_back(thing->GetScriptThing());
+     }
+diff --git a/rebuild/src/compiled/00/8a/CThingSearchTools_GetAllThings_008adba0.cpp b/rebuild/src/compiled/00/8a/CThingSearchTools_GetAllThings_008adba0.cpp
+index dd756346ba..ca36001ab7 100644
+--- a/rebuild/src/compiled/00/8a/CThingSearchTools_GetAllThings_008adba0.cpp
++++ b/rebuild/src/compiled/00/8a/CThingSearchTools_GetAllThings_008adba0.cpp
+@@ -1,181 +1,31 @@
+ // CThingSearchTools::GetAllThings(const TFilter& filter, TContainer& result) [TThing = CThing, TContainer = std::vector<CThing*>, TFilter = CThingFilter_HasDefGlobalIndex] -- append every scan-visible thing passing the filter to the result vector
+-// Leaf: ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@
+-// Naming (NF448, 2026-11-25): callee-only rebind of the list getter 0x0049C770 from the stand-in CThingSearchToolsMethods::PeekAllThings
+-// to its PDB spelling (Ego_r.pdb / FableWin.pdb) CThingSearchTools::PeekClassList() const (protected; this row's caller derives from
+-// CThingSearchTools), declared by the engine/CThingSearchTools.h add-only opt-in FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKCLASSLIST; the row
+-// keeps its CThingList view of the returned std::list<CClass*>. Leaf bytes and relocation offsets unchanged.
++// Leaf: ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasDefGlobalIndex@@@CThingSearchTools@@QBEXABVCThingFilter_HasDefGlobalIndex@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008ADBA0, 140 bytes (`ret 8`).
+ // Identity (proven): its one filter call is the bound ??RCThingFilter_HasDefGlobalIndex@@QBE_NABVCThing@@@Z 0x006A70B0; callers CGameScriptInterface::GetAllThingsWithDefName / ...ByDistanceFrom.
+-// Callees: PeekClassList() 0x0049C770, CThingFilter_HasDefGlobalIndex::operator() 0x006A70B0, vector<CThing*>::_M_insert_overflow 0x00436AC0 (landed F005 row).
+-// Shape (family K106, representative 0x0048D400): the landed GetAllThings 0x005198B0 verbatim with this filter (scan test, the
+-//   CThing type test folding to `xor dl,dl ; jne`, the out-of-line filter, the inline push_back). The method sits on the local
+-//   CThingSearchToolsMethods as in the landed rows (header debt: engine/CThingSearchTools.h declares no member functions).
+-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKCLASSLIST
++// Callees: PeekClassList() 0x0049C770, CThingFilter_HasDefGlobalIndex::operator() 0x006A70B0, vector<CThing*>::_M_insert_overflow 0x00436AC0.
++// Body: the shared engine/CThingSearchTools.h template (scan test, type-mask test, filter, push_back); the row's own CThing, list, vector and filter models are gone.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY_EGOD
++#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
++#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CThing.h"
+ #include "engine/CThingSearchTools.h"
+-#include <stdlib.h>
+-
+-inline void* operator new(unsigned int, void* where) { return where; }
+-namespace std { struct __true_type { __true_type() {} }; }
+-using std::__true_type;
+-
+-// ---- CThing (retail layout; Ego_r.pdb offsets in brackets) -------------------------------------
+-// Retail CThing sits 0x10 below the PDB from ThingTypeFlags on: UsingComponents +0x20 [PDB +0x20],
+-// ThingTypeFlags +0x6c [PDB +0x7c], the state bit byte +0x91 [PDB +0xa1] = Dead 0x01,
+-// IncludeInThingScans 0x04, Activated 0x08, InLimbo 0x20.
+-class CThing {                                        // PDB def type: class
+-public:
+-    enum { ThingTypeMask = 0 };                       // every thing matches the CThing type mask
+-    unsigned char _pad_0x00[0x20];
+-    unsigned char UsingComponents[0x24];              // +0x20 bitset<274> of present thing components
+-    unsigned char _pad_0x44[0x6c - 0x44];
+-    unsigned long ThingTypeFlags;                     // +0x6c THING_TYPE_* inheritance bits
+-    unsigned char _pad_0x70[0x91 - 0x70];
+-    unsigned char StateBits;                          // +0x91 Dead / IncludeInThingScans / Activated / InLimbo
+-
+-    // CThing::IsIncludedInThingScans (out of line at 0x0048BC40), inlined here.
+-    bool IsIncludedInThingScans() const
+-    {
+-        unsigned char f = StateBits;
+-        unsigned char nf = ~f;
+-        if ((f & 0x04) && (f & 0x08) && (nf & 0x01) && !(f & 0x20))
+-            return true;
+-        return false;
+-    }
+-};
+-
+-// The type test: the mask is copied into a local first, so the CThing (mask 0) test folds late and
+-// keeps retail's `xor dl,dl ; jne`, and a byte-sized mask compares through the low byte.
+-template <class T> inline bool IsThingOfType(const CThing* thing)
++#include "engine/CThingFilter_HasDefGlobalIndex.h"
++namespace {
++// Fidelity: scaffolding, not retail: takes the address of the shared GetAllThings<CThing, std::vector<CThing*>, CThingFilter_HasDefGlobalIndex> so this
++// object emits it out of line as a pick-any COMDAT (retail 0x008ADBA0 is that out-of-line copy). Internal to this TU; never called.
++void (CThingSearchTools::* ReferenceGetAllThingsCThingHasDefGlobalIndex())(const CThingFilter_HasDefGlobalIndex&, std::vector<CThing*>&) const
+ {
+-    unsigned long mask = T::ThingTypeMask;
+-    return (thing->ThingTypeFlags & mask) == mask;
++    return &CThingSearchTools::GetAllThings<CThing, std::vector<CThing*>, CThingFilter_HasDefGlobalIndex>;
+ }
+-
+-// The thing as the searched type, returned by value (a fresh temporary for push_back's const T&).
+-template <class T> inline T* ThingCast(CThing* thing) { return (T*)thing; }
+-
+-// The thing manager's lists: std::list<CThing*> (STLport: the node pointer at +0, node = next, prev, value).
+-struct CThingList {
+-    struct SNode { SNode* m_pNext; SNode* m_pPrev; CThing* m_value; };
+-    SNode* m_pHead;
+-    struct iterator {
+-        SNode* m_pNode;
+-        iterator(SNode* node) : m_pNode(node) {}
+-        CThing* operator*() const { return m_pNode->m_value; }
+-        iterator& operator++() { m_pNode = m_pNode->m_pNext; return *this; }
+-        bool operator!=(const iterator& o) const { return m_pNode != o.m_pNode; }
+-    };
+-    iterator begin() { return iterator(m_pHead->m_pNext); }
+-    iterator end() { return iterator(m_pHead); }
+-};
+-
+-// The result: STLport 4.6 std::vector<CThing*> (_Vector_base + _STLP_alloc_proxy); push_back's growth path is the
+-// protected POD `_M_insert_overflow`, defined in the class body in STLport and kept out of line by VC7.1 (0x00436AC0). Its
+-// verbatim body sits in this TU under auto_inline(off) + noinline, so VC7.1 sees that the __true_type tag is never read and
+-// homes the tag and the pushed value in the dead argument slot as retail does.
+-extern "C" void* __cdecl malloc(unsigned int size);                              // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);                                       // 0x00BFEA14
+-extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size); // 0x00BFEAE6
+-namespace std {
+-template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+-inline void* __copy_trivial(const void* __first, const void* __last, void* __result)
+-{
+-    return (__last == __first) ? __result
+-                               : ((char*)memmove(__result, __first, ((const char*)__last - (const char*)__first)))
+-                                     + ((const char*)__last - (const char*)__first);
+-}
+-template <class _OutputIter, class _Size, class _Tp>
+-inline _OutputIter fill_n(_OutputIter __first, _Size __n, const _Tp& __value)
+-{
+-    for (; __n > 0; --__n, ++__first)
+-        *__first = __value;
+-    return __first;
+-}
+-template <class _Tp> class allocator {
+-public:
+-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-template <class _Value, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
+-public:
+-    _Value _M_data;
+-};
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Tp* _M_start;                                          // +0x00
+-    _Tp* _M_finish;                                         // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;      // +0x08
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef _Tp* pointer;
+-    typedef unsigned int size_type;
+-    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+-    void push_back(const _Tp& __x)
+-    {
+-        if (this->_M_finish != this->_M_end_of_storage._M_data) {
+-            new (this->_M_finish) _Tp(__x);
+-            ++this->_M_finish;
+-        }
+-        else
+-            _M_insert_overflow(this->_M_finish, __x, __true_type(), 1UL, true);
+-    }
+-protected:
+-    void _M_clear()
+-    {
+-        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+-    }
+-    void _M_set(pointer __s, pointer __f, pointer __e)
+-    {
+-        this->_M_start = __s;
+-        this->_M_finish = __f;
+-        this->_M_end_of_storage._M_data = __e;
+-    }
+-    void _M_insert_overflow(pointer __position, const _Tp& __x, const __true_type&, size_type __fill_len,
+-                            bool __atend = false);   // 0x00436AC0 for vector<CThing*>
+-};
+-#pragma auto_inline(off)
+-template <class _Tp, class _Alloc> __declspec(noinline)
+-void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x, const __true_type&, size_type __fill_len,
+-                                             bool __atend)
+-{
+-    const size_type __old_size = size();
+-    const size_type __len = __old_size + (max)(__old_size, __fill_len);
+-
+-    pointer __new_start = this->_M_end_of_storage.allocate(__len);
+-    pointer __new_finish = (pointer)__copy_trivial(this->_M_start, __position, __new_start);
+-    // handle insertion
+-    __new_finish = fill_n(__new_finish, __fill_len, __x);
+-    if (!__atend)
+-        // copy remainder
+-        __new_finish = (pointer)__copy_trivial(__position, this->_M_finish, __new_finish);
+-    _M_clear();
+-    _M_set(__new_start, __new_finish, __new_start + __len);
+-}
+-#pragma auto_inline(on)
+-}
+-
+-class CThingFilter_HasDefGlobalIndex {                   // Ego_r.pdb 4 bytes
+-public:
+-    unsigned long DefGlobalIndex;                        // +0x00
+-    bool operator()(const CThing& thing) const;          // 0x006A70B0
+-};
+-
+-struct CThingSearchToolsMethods : CThingSearchTools {
+-    template <class TThing, class TContainer, class TFilter> void GetAllThings(const TFilter& filter, TContainer& result);
+-};
+-
+-// Every scan-visible thing of the whole thing list that is of type TThing and passes the filter.
+-template <class TThing, class TContainer, class TFilter>
+-void CThingSearchToolsMethods::GetAllThings(const TFilter& filter, TContainer& result)
+-{
+-    CThingList* things = const_cast<CThingList*>(reinterpret_cast<const CThingList*>(&PeekClassList()));
+-    for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
+-    {
+-        CThing* thing = *it;
+-        if (thing->IsIncludedInThingScans() && IsThingOfType<TThing>(thing) && filter(*(TThing*)thing))
+-            result.push_back(ThingCast<TThing>(thing));
+-    }
+ }
+-
+-template void CThingSearchToolsMethods::GetAllThings<CThing, std::vector<CThing*>, CThingFilter_HasDefGlobalIndex >(const CThingFilter_HasDefGlobalIndex&, std::vector<CThing*>&);
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/8a/CThingSearchTools_GetAllThings_008adc30.cpp b/rebuild/src/compiled/00/8a/CThingSearchTools_GetAllThings_008adc30.cpp
+index b3232abcad..802dac2460 100644
+--- a/rebuild/src/compiled/00/8a/CThingSearchTools_GetAllThings_008adc30.cpp
++++ b/rebuild/src/compiled/00/8a/CThingSearchTools_GetAllThings_008adc30.cpp
+@@ -1,183 +1,31 @@
+ // CThingSearchTools::GetAllThings(const TFilter& filter, TContainer& result) [TThing = CThing, TContainer = std::vector<CThing*>, TFilter = CThingFilter_InMap] -- append every scan-visible thing passing the filter to the result vector
+-// Leaf: ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@
+-// Naming (NF448, 2026-11-25): callee-only rebind of the list getter 0x0049C770 from the stand-in CThingSearchToolsMethods::PeekAllThings
+-// to its PDB spelling (Ego_r.pdb / FableWin.pdb) CThingSearchTools::PeekClassList() const (protected; this row's caller derives from
+-// CThingSearchTools), declared by the engine/CThingSearchTools.h add-only opt-in FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKCLASSLIST; the row
+-// keeps its CThingList view of the returned std::list<CClass*>. Leaf bytes and relocation offsets unchanged.
++// Leaf: ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_InMap@@@CThingSearchTools@@QBEXABVCThingFilter_InMap@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008ADC30, 140 bytes (`ret 8`).
+ // Identity (proven): its one filter call is the bound ??RCThingFilter_InMap@@QBE_NABVCThing@@@Z 0x006A7930; caller CGameScriptInterface::GetAllThingsInLevel 0x008A8AF0.
+-// Callees: PeekClassList() 0x0049C770, CThingFilter_InMap::operator() 0x006A7930, vector<CThing*>::_M_insert_overflow 0x00436AC0 (landed F005 row).
+-// Shape (family K106, representative 0x0048D400): the landed GetAllThings 0x005198B0 verbatim with this filter (scan test, the
+-//   CThing type test folding to `xor dl,dl ; jne`, the out-of-line filter, the inline push_back). The method sits on the local
+-//   CThingSearchToolsMethods as in the landed rows (header debt: engine/CThingSearchTools.h declares no member functions).
+-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKCLASSLIST
++// Callees: PeekClassList() 0x0049C770, CThingFilter_InMap::operator() 0x006A7930, vector<CThing*>::_M_insert_overflow 0x00436AC0.
++// Body: the shared engine/CThingSearchTools.h template (scan test, type-mask test, filter, push_back); the row's own CThing, list, vector and filter models are gone.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY_EGOD
++#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
++#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CThing.h"
+ #include "engine/CThingSearchTools.h"
+-#include <stdlib.h>
+-
+-inline void* operator new(unsigned int, void* where) { return where; }
+-namespace std { struct __true_type { __true_type() {} }; }
+-using std::__true_type;
+-
+-// ---- CThing (retail layout; Ego_r.pdb offsets in brackets) -------------------------------------
+-// Retail CThing sits 0x10 below the PDB from ThingTypeFlags on: UsingComponents +0x20 [PDB +0x20],
+-// ThingTypeFlags +0x6c [PDB +0x7c], the state bit byte +0x91 [PDB +0xa1] = Dead 0x01,
+-// IncludeInThingScans 0x04, Activated 0x08, InLimbo 0x20.
+-class CThing {                                        // PDB def type: class
+-public:
+-    enum { ThingTypeMask = 0 };                       // every thing matches the CThing type mask
+-    unsigned char _pad_0x00[0x20];
+-    unsigned char UsingComponents[0x24];              // +0x20 bitset<274> of present thing components
+-    unsigned char _pad_0x44[0x6c - 0x44];
+-    unsigned long ThingTypeFlags;                     // +0x6c THING_TYPE_* inheritance bits
+-    unsigned char _pad_0x70[0x91 - 0x70];
+-    unsigned char StateBits;                          // +0x91 Dead / IncludeInThingScans / Activated / InLimbo
+-
+-    // CThing::IsIncludedInThingScans (out of line at 0x0048BC40), inlined here.
+-    bool IsIncludedInThingScans() const
+-    {
+-        unsigned char f = StateBits;
+-        unsigned char nf = ~f;
+-        if ((f & 0x04) && (f & 0x08) && (nf & 0x01) && !(f & 0x20))
+-            return true;
+-        return false;
+-    }
+-};
+-
+-// The type test: the mask is copied into a local first, so the CThing (mask 0) test folds late and
+-// keeps retail's `xor dl,dl ; jne`, and a byte-sized mask compares through the low byte.
+-template <class T> inline bool IsThingOfType(const CThing* thing)
++#include "engine/CThingFilter_InMap.h"
++namespace {
++// Fidelity: scaffolding, not retail: takes the address of the shared GetAllThings<CThing, std::vector<CThing*>, CThingFilter_InMap> so this
++// object emits it out of line as a pick-any COMDAT (retail 0x008ADC30 is that out-of-line copy). Internal to this TU; never called.
++void (CThingSearchTools::* ReferenceGetAllThingsCThingInMap())(const CThingFilter_InMap&, std::vector<CThing*>&) const
+ {
+-    unsigned long mask = T::ThingTypeMask;
+-    return (thing->ThingTypeFlags & mask) == mask;
++    return &CThingSearchTools::GetAllThings<CThing, std::vector<CThing*>, CThingFilter_InMap>;
+ }
+-
+-// The thing as the searched type, returned by value (a fresh temporary for push_back's const T&).
+-template <class T> inline T* ThingCast(CThing* thing) { return (T*)thing; }
+-
+-// The thing manager's lists: std::list<CThing*> (STLport: the node pointer at +0, node = next, prev, value).
+-struct CThingList {
+-    struct SNode { SNode* m_pNext; SNode* m_pPrev; CThing* m_value; };
+-    SNode* m_pHead;
+-    struct iterator {
+-        SNode* m_pNode;
+-        iterator(SNode* node) : m_pNode(node) {}
+-        CThing* operator*() const { return m_pNode->m_value; }
+-        iterator& operator++() { m_pNode = m_pNode->m_pNext; return *this; }
+-        bool operator!=(const iterator& o) const { return m_pNode != o.m_pNode; }
+-    };
+-    iterator begin() { return iterator(m_pHead->m_pNext); }
+-    iterator end() { return iterator(m_pHead); }
+-};
+-
+-// The result: STLport 4.6 std::vector<CThing*> (_Vector_base + _STLP_alloc_proxy); push_back's growth path is the
+-// protected POD `_M_insert_overflow`, defined in the class body in STLport and kept out of line by VC7.1 (0x00436AC0). Its
+-// verbatim body sits in this TU under auto_inline(off) + noinline, so VC7.1 sees that the __true_type tag is never read and
+-// homes the tag and the pushed value in the dead argument slot as retail does.
+-extern "C" void* __cdecl malloc(unsigned int size);                              // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);                                       // 0x00BFEA14
+-extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size); // 0x00BFEAE6
+-namespace std {
+-template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+-inline void* __copy_trivial(const void* __first, const void* __last, void* __result)
+-{
+-    return (__last == __first) ? __result
+-                               : ((char*)memmove(__result, __first, ((const char*)__last - (const char*)__first)))
+-                                     + ((const char*)__last - (const char*)__first);
+-}
+-template <class _OutputIter, class _Size, class _Tp>
+-inline _OutputIter fill_n(_OutputIter __first, _Size __n, const _Tp& __value)
+-{
+-    for (; __n > 0; --__n, ++__first)
+-        *__first = __value;
+-    return __first;
+-}
+-template <class _Tp> class allocator {
+-public:
+-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-template <class _Value, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
+-public:
+-    _Value _M_data;
+-};
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Tp* _M_start;                                          // +0x00
+-    _Tp* _M_finish;                                         // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;      // +0x08
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef _Tp* pointer;
+-    typedef unsigned int size_type;
+-    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+-    void push_back(const _Tp& __x)
+-    {
+-        if (this->_M_finish != this->_M_end_of_storage._M_data) {
+-            new (this->_M_finish) _Tp(__x);
+-            ++this->_M_finish;
+-        }
+-        else
+-            _M_insert_overflow(this->_M_finish, __x, __true_type(), 1UL, true);
+-    }
+-protected:
+-    void _M_clear()
+-    {
+-        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+-    }
+-    void _M_set(pointer __s, pointer __f, pointer __e)
+-    {
+-        this->_M_start = __s;
+-        this->_M_finish = __f;
+-        this->_M_end_of_storage._M_data = __e;
+-    }
+-    void _M_insert_overflow(pointer __position, const _Tp& __x, const __true_type&, size_type __fill_len,
+-                            bool __atend = false);   // 0x00436AC0 for vector<CThing*>
+-};
+-#pragma auto_inline(off)
+-template <class _Tp, class _Alloc> __declspec(noinline)
+-void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x, const __true_type&, size_type __fill_len,
+-                                             bool __atend)
+-{
+-    const size_type __old_size = size();
+-    const size_type __len = __old_size + (max)(__old_size, __fill_len);
+-
+-    pointer __new_start = this->_M_end_of_storage.allocate(__len);
+-    pointer __new_finish = (pointer)__copy_trivial(this->_M_start, __position, __new_start);
+-    // handle insertion
+-    __new_finish = fill_n(__new_finish, __fill_len, __x);
+-    if (!__atend)
+-        // copy remainder
+-        __new_finish = (pointer)__copy_trivial(__position, this->_M_finish, __new_finish);
+-    _M_clear();
+-    _M_set(__new_start, __new_finish, __new_start + __len);
+-}
+-#pragma auto_inline(on)
+-}
+-
+-class CWorldMap;
+-class CThingFilter_InMap {                               // Ego_r.pdb 8 bytes
+-public:
+-    CWorldMap* WorldMap;                                 // +0x00
+-    long MapNo;                                          // +0x04
+-    bool operator()(const CThing& thing) const;          // 0x006A7930
+-};
+-
+-struct CThingSearchToolsMethods : CThingSearchTools {
+-    template <class TThing, class TContainer, class TFilter> void GetAllThings(const TFilter& filter, TContainer& result);
+-};
+-
+-// Every scan-visible thing of the whole thing list that is of type TThing and passes the filter.
+-template <class TThing, class TContainer, class TFilter>
+-void CThingSearchToolsMethods::GetAllThings(const TFilter& filter, TContainer& result)
+-{
+-    CThingList* things = const_cast<CThingList*>(reinterpret_cast<const CThingList*>(&PeekClassList()));
+-    for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
+-    {
+-        CThing* thing = *it;
+-        if (thing->IsIncludedInThingScans() && IsThingOfType<TThing>(thing) && filter(*(TThing*)thing))
+-            result.push_back(ThingCast<TThing>(thing));
+-    }
+ }
+-
+-template void CThingSearchToolsMethods::GetAllThings<CThing, std::vector<CThing*>, CThingFilter_InMap >(const CThingFilter_InMap&, std::vector<CThing*>&);
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/8a/CombatDialogueManager_IsSpeechAllowed_008af5f0.cpp b/rebuild/src/compiled/00/8a/CombatDialogueManager_IsSpeechAllowed_008af5f0.cpp
+index 7ec6f0cb74..7f4d60f542 100644
+--- a/rebuild/src/compiled/00/8a/CombatDialogueManager_IsSpeechAllowed_008af5f0.cpp
++++ b/rebuild/src/compiled/00/8a/CombatDialogueManager_IsSpeechAllowed_008af5f0.cpp
+@@ -1,186 +1,61 @@
+-// CombatDialogueManager::IsSpeechAllowed(const CThingCreatureBase& creature) const -- no while another talker is alive; otherwise only if the hero is alive, its interface-0x36 list holds the creature, and enough seconds have passed since the last speech and the last battle cry
+-// Leaf: IsSpeechAllowed
+-// Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
+-//   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
+-// Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
+-//   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
++// CombatDialogueManager::IsSpeechAllowed(const CThingCreatureBase& creature) const -- no while another talker is alive; otherwise only if the hero is alive, the creature is one of the things that put its stealth component in danger, and enough seconds have passed since the last speech and the last battle cry
++// Leaf: ?IsSpeechAllowed@CombatDialogueManager@@QBE_NABVCThingCreatureBase@@@Z
+ // Retail: Fable.exe @ 0x008AF5F0, 239 bytes, `__fastcall`, `ret 4` (Ego_r.pdb ?IsSpeechAllowed@CombatDialogueManager@@QBE_NABVCThingCreatureBase@@@Z;
+ // called by the landed PlayBattleCry 0x008AF850).
+ // Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50 (x2), CPlayerManager::GetMainPlayer 0x00449970 (g_pWorld+0x1C),
+ // CPlayer::GetPControlledCreature 0x00487DC0, the const CVectorMap::LowerBound(const long&) 0x004365B0 (inline GetInterface, type 0x36 =
+-// bit 22 of CThing+0x24), the type-0x36 component's list membership test 0x00747450 (std::find over +0x38..+0x3C != end;
+-// manifest label "CTCBuyableHouse::MovedInNotification" is propagated; component class named descriptively),
++// bit 22 of CThing+0x24, TCI_STEALTH: the inline CThing::PeekTC<const CTCStealth>), CTCStealth::IsDangerThing(const CThing&) const 0x00747450,
+ // CMainGameComponent::GetCurrentWorldFrame 0x004167C8 on CMainGameComponent::Get() 0x013B86A0; CMainGameComponent::GetConstantFPS() 0x01375550.
+ // Layout (retail): PDialogueDef +0x0C, PCurrentTalker +0x10, LastSpeechFrame +0x1C, LastBattleCryFrame +0x20;
+ // CCombatDialogueDef MinTimeBetweenSpeech +0x3C, MinDelayAfterBattleCry +0x44 (PDB +0x40/+0x48).
+ // Shape: `(float)CMainGameComponent::GetConstantFPS()` written at each use keeps one fild and two `fdiv` (a float local turns them into a
+ // reciprocal multiply); the two time tests as one `!(a < x) && !(b < y)` guard on `return true` give retail's `jnp fail`
+ // with the success path falling through (two `if (a < x) return false;` invert the first branch).
+-#include "fable_compiler.h"
+-struct TSpeechGroupInfo {                   // CombatDialogueManager::TSpeechGroupInfo, Ego_r.pdb 4 bytes
+-    long NextAllowedFrame;                  // +0x00
+-};
+-
+-struct SSpeechGroupNode {                   // STLport _Rb_tree_node<pair<const unsigned long, TSpeechGroupInfo> >
+-    bool              _M_color;             // +0x00
+-    SSpeechGroupNode* _M_parent;            // +0x04
+-    SSpeechGroupNode* _M_left;              // +0x08
+-    SSpeechGroupNode* _M_right;             // +0x0C
+-    unsigned long     first;                // +0x10 key
+-    TSpeechGroupInfo  second;               // +0x14
+-};
+-
+-struct CSpeechGroupMapIterator {            // STLport _Rb_tree_iterator (non-POD: returned through a hidden pointer)
+-    SSpeechGroupNode* _M_node;
+-    CSpeechGroupMapIterator() { }
+-    SSpeechGroupNode* operator->() const { return _M_node; }
+-};
+-
+-struct CSpeechGroupInfoMap {                // STLport map<unsigned long, TSpeechGroupInfo>, 12 bytes retail
+-    SSpeechGroupNode* _M_header;            // +0x00
+-    unsigned long     _M_node_count;        // +0x04
+-    unsigned char     _M_key_compare;       // +0x08 (empty less<unsigned long>)
+-    CSpeechGroupMapIterator find(const unsigned long& key) const;   // 0x008AEF20
+-};
+-
+-class CMainGameComponent {
+-protected:
+-    static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
+-public:
+-    static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
+-private:
+-protected:
+-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
+-public:
+-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
+-private: public:
+-    long GetCurrentWorldFrame() const;             // 0x004167C8 (Ego_r.pdb ?GetCurrentWorldFrame@CMainGameComponent@@QBEJXZ)
+-};
+-class CBaseObject;
+-class CTCBase;
+-// agentNF16: the stand-in CInterfaceMap struct is the explicit specialisation of CVectorMap<ETCInterfaceType, CTCBase*> (the landed
+-//   0x0074EE90 idiom); 0x004365B0 is its const LowerBound (both original PDBs, Codex pass 20 / queue land1011bu), the one
+-//   retail calls from the inline GetInterface here.
+-enum ETCInterfaceType { };
+-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }
+-template <class K, class V> class CKeyPairCompareLess;
+-template <class K, class V, class C> class CVectorMap;
+-template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
+-    typedef std::pair<ETCInterfaceType, CTCBase*> value_type;
+-    value_type* _M_start;                                   // +0x00 (the STLport vector)
+-    value_type* _M_finish;                                  // +0x04
+-    const value_type* LowerBound(const ETCInterfaceType& key) const;   // 0x004365B0
+-};
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-class CThingCreatureBase {                  // local model (engine/CThingCreatureBase.h is all padding here)
+-public:
+-    unsigned char  _pad00[0x20];
+-    unsigned long  m_presentBits[9];        // +0x20 one bit per ETCInterfaceType
+-    CInterfaceMap  m_interfaces;            // +0x44
+-    unsigned char  _pad4c[0x91 - 0x4c];
+-    unsigned char  Dead : 1;                // +0x91 bit 0
+-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType) const
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            long type = interfaceType;
+-            const CInterfaceMap* map = &m_interfaces;
+-            const CInterfaceMap::value_type* it = map->LowerBound(type);
+-            if (it == map->_M_finish || interfaceType < it->first)
+-                it = map->_M_finish;
+-            *ppOut = (T*)it->second;
+-            return true;
+-        }
+-        return false;
+-    }
+-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            ETCInterfaceType type = (ETCInterfaceType)interfaceType;
+-            const CInterfaceMap* map = &m_interfaces;
+-            const CInterfaceMap::value_type* it = map->LowerBound(type);
+-            if (it == map->_M_finish || interfaceType < it->first)
+-                it = map->_M_finish;
+-            *ppOut = (T*)it->second;
+-            return true;
+-        }
+-        return false;
+-    }
+-};
+-class CThingPlayerCreature : public CThingCreatureBase { };
+-
+-#pragma pack(push, 1)
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                   // +0x04
+-    CBaseObject* GetPItem() const;          // 0x00A01B50
+-};
+-#pragma pack(pop)
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+-    T* operator->() const { return (T*)GetPItem(); }
+-    T* Get() const { return (T*)GetPItem(); }
+-};
+-
+-enum EDialogueLayer { DIALOGUE_LAYER_0, DIALOGUE_LAYER_1 };
+-enum ESpeechPlaybackResult { SPEECH_PLAYBACK_STARTED, SPEECH_PLAYBACK_FAILED_FINAL, SPEECH_PLAYBACK_FAILED_RETRY };
+-class CTCTalk {
+-public:
+-    ESpeechPlaybackResult PlayAISpeech(unsigned long textGroup, bool queue, EDialogueLayer layer, bool b1, bool b2);   // 0x006E3B60
+-};
+-
+-class CCombatDialogueDef { public:                 // retail offsets (Ego_r.pdb minus 4)
+-    unsigned char _pad00[0x3c];
+-    float MinTimeBetweenSpeech;             // +0x3C
+-    float MinTimeBetweenSpeechRepeat;       // +0x40
+-    float MinDelayAfterBattleCry;           // +0x44
+-};
+-struct CDefPointerCombatDialogueDef {       // CDefPointer<const CCombatDialogueDef>
+-    const CCombatDialogueDef* Data;
+-    const CCombatDialogueDef* operator->() const { return Data; }
+-};
+-class CPlayer {
+-public:
+-    CThingPlayerCreature* GetPControlledCreature() const;   // 0x00487DC0
+-};
+-// CPlayerManager: the shared model engine/CPlayerManager.h (Ego_r.pdb CPlayerManager; the five accessors declared
+-//   there with their retail addresses: GetPlayer 0x004498C0 / 0x00449910, GetMainPlayer 0x00449970 / 0x00449960,
+-//   GetMainPlayerNumber 0x00449700).
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHING_IS_THING_ALIVE_PASS30
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGPLAYERCREATURE
++#define FABLE_RETAIL_PLAYER
++#define FABLE_RETAIL_CINITBASECLASS
++#define FABLE_RETAIL_CGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_PLAYERMANAGER
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_GETPLAYERMANAGER
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_WORLDFRAME
++#define FABLE_RETAIL_CTCSTEALTH_STATTYPE
++#define FABLE_RETAIL_COMBATDIALOGUEMANAGER
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/CThingPlayerCreature.h"
++#include "engine/CTCStealth.h"
++#include "engine/CPlayer.h"
+ #include "engine/CPlayerManager.h"
+-class CWorldPlayers {                           // CMainGameComponent::Get() viewed for its player manager (+0x1C)
+-public:
+-    unsigned char   _pad00[0x1c];
+-    CPlayerManager* PlayerManager;              // +0x1C
+-};
+-class CTCCombatSpeechTargets {                  // interface type 0x36 (bit 22 of CThing+0x24): a creature list at +0x38/+0x3C
+-public:
+-    bool ContainsCreature(const CThingCreatureBase& creature);   // 0x00747450 (std::find over the list != end)
+-};
+-
+-class CombatDialogueManager {
+-public:
+-    CSpeechGroupInfoMap                     SpeechGroupInfoMap;          // +0x00
+-    CDefPointerCombatDialogueDef            PDialogueDef;                // +0x0C
+-    CIntelligentPointer<CThingCreatureBase> PCurrentTalker;              // +0x10
+-    unsigned long                           CurrentTalkerTextGroupIndex; // +0x18
+-    long                                    LastSpeechFrame;             // +0x1C
+-    long                                    LastBattleCryFrame;          // +0x20
+-    bool IsSpeechAllowed(const CThingCreatureBase& creature) const;
+-};
++#include "engine/CMainGameComponent.h"
++#include "engine/CCombatDialogueDef.h"
++#include "engine/CombatDialogueManager.h"
+ 
+ bool CombatDialogueManager::IsSpeechAllowed(const CThingCreatureBase& creature) const
+ {
+-    if (PCurrentTalker.Get() && !PCurrentTalker->Dead)
++    if (PCurrentTalker.Get() && !PCurrentTalker->IsDead())
+         return false;
+-    CThingCreatureBase* hero = ((CWorldPlayers*)CMainGameComponent::Get())->PlayerManager->GetMainPlayer().GetPControlledCreature();
+-    if (hero == 0 || hero->Dead)
++    CThingPlayerCreature* hero = CMainGameComponent::Get()->GetPlayerManager().GetMainPlayer().GetPControlledCreature();
++    if (!IS_THING_ALIVE(hero))
+         return false;
+-    CTCCombatSpeechTargets* targets;
+-    if (!hero->GetInterface(&targets, 0x36))
++    const CTCStealth* stealth;
++    if (!hero->PeekTC(&stealth))
+         return false;
+-    if (!targets->ContainsCreature(creature))
++    if (!stealth->IsDangerThing(creature))
+         return false;
+     long frame = CMainGameComponent::Get()->GetCurrentWorldFrame();
+     if (!((frame - LastSpeechFrame) / (float)CMainGameComponent::GetConstantFPS() < PDialogueDef->MinTimeBetweenSpeech)
+         && !((frame - LastBattleCryFrame) / (float)CMainGameComponent::GetConstantFPS() < PDialogueDef->MinDelayAfterBattleCry))
+         return true;
+     return false;
+-}
+\ No newline at end of file
++}

@@ -1,0 +1,3 @@
+source	address	unit	reason
+B_STRONG_30	0x004118C0	pick-any debt (copy)	unreferenced pick-any NEQ copy ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z gained by row 0x0064A1AE (only its own .debug$F / associative sections refer to it), comdat_cmp IDENTICAL to landed 0x005840A6's copy; booked by respell_batch --pk-debt (coordinator ruling 2026-12-18); fix the emitting header text, then drop the debt
+B_STRONG_30	0x004118C0	pick-any debt (copy)	unreferenced pick-any NEQ copy ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z gained by row 0x00787E12 (only its own .debug$F / associative sections refer to it), comdat_cmp IDENTICAL to landed 0x005840A6's copy; booked by respell_batch --pk-debt (coordinator ruling 2026-12-18); fix the emitting header text, then drop the debt
