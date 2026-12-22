@@ -2707,3 +2707,4 @@ date	account	item	kind	status	note
 2026-12-22	B	004dce57,004df1cc,005359a0,00715a70,0074b770,0080eb40,00918150,009438f0,00a5dde0,00a5dee0,00a5e4d0,00a5e830,00a3bd00	naming	claimed	CALL_TARGETS rows (job from A) and one DirectShow row
 2026-12-22	B	rebuild/include/engine/CTCSkeletalMorph.h	naming	claimed	B_STLHOMES_1: add-only opt-in FABLE_RETAIL_CTCSKELETALMORPH_ELEMENT
 2026-12-22	B	rebuild/include/engine/CDrawMiniMap.h	naming	claimed	B_OWN_2: add-only opt-in, below all asserts
+2026-12-22	B	006bbfa0,007ca800,00a780b0,0080e2f0,00832260	naming	claimed	partners of CALL_TARGETS rows (job from A)
