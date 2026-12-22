@@ -1,0 +1,10 @@
+old_symbol	target
+?TransferIn@?$CPersistTraits@VCDefString@@@@QAEXPAVCPersistContext@@PAVCStringParser@@PAVCDefString@@@Z	007e3820
+?GetBetText@CTCBetting@@QAE?AVCWideString@@XZ	007e50c0
+?AddRecord@CRecordOwner_00aaf800@@QAEXABUSRecord_00aaf800@@@Z	00aaf800
+?M@C00c3b0b0@@QAEPAXXZ	00c3b0b0
+?EqualValue@CSampleIndexComparator@@UAEHPBX0@Z	00c3b4d0
+?LessValue@CSampleIndexComparator@@UAEHPBX0@Z	00c3b500
+?EqualKey@CSampleIndexComparator@@UAEHPBX0@Z	00c3b520
+?IsKeyLess@?$CUnprovenKeyedList_00c3b540@VCUnprovenItem_00c3b540@@K$1?GetKey@1@QBEABKXZ@@UBEHPBKPAVCUnprovenItem_00c3b540@@@Z	00c3b540
+?TransferIn@?$CPersistContext_TransferableVector@VCDefString@@@@UAEXAAVCPersistContext@@AAVCStringParser@@J@Z	00f33480

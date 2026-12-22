@@ -2991,3 +2991,7 @@ Class renames: kits that replace an invented class by its real one across its ro
   B's separate review: 20 of 20 rows recompiled. One differing copy, in 0x005953E2, is the booked one below.
   Please look at: step 6b counts 17 definers, 16 identical; the other is landed 0x0064F659's unreferenced copy of 0x00443290, there at HEAD (DIFFCOPY_OK.txt). One PK_DEBT line (0x005953E2, identical to landed 0x0041E3F6). Two NOHOME_BOOK lines, three DATUM_WITNESSES lines, three SELF_MULTI_OK lines (_$E2), four descriptive names for destructors that nothing calls.
   Two tool points for A, no hurry: (1) the pre-check skips step 4w, so a kit with datum witnesses always stops there at the tracker step, although the full gate passes; (2) kit/datum_witness.py compares names with the ?A0x hash, so a file-local object can have no witness for its second row (0x01223CE0 stays standin for that reason in B's next Option S kit).
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_SH_UNIT_00657BA0, 18 rows, 11 tracker moves, no header edit, Option S: 0x00C3B4D0, 0x00C3B500, 0x00C3B520 and 0x00C3B540 are thin rows of 0x00C3B0B0. Full gate PASS at 4589b61bb4, kit_tests 18 rows, 0 not PASS; step 6b counts 6 definers, 6 identical.
+  B's separate review: 18 of 18 rows recompiled, no differing copy.
+  Please look at: 0x007E3820 turns from strong to pick-any; 0x007E50C0 is CTCBetting::GetBet in both PDBs, so its one-source line goes; five libpk names are descriptive (libpk/CBankProcessor.h, in no PDB).

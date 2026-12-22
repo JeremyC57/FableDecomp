@@ -1,0 +1,7 @@
+address	field	old	new
+007e50c0	name	CTCBetting::GetBetText	CTCBetting::GetBet
+00c3b0b0	name	NCreatureMode::CModeBlock::GetAnimFilter	SSampleIndexNode::GetKey
+00c3b4d0	name	CSampleIndexComparator::EqualValue	CSampleIndexMap::IsEqual
+00c3b500	name	CSampleIndexComparator::LessValue	CSampleIndexMap::IsLess
+00c3b520	name	CSampleIndexComparator::EqualKey	CSampleIndexMap::IsKeyEqual
+00c3b540	name	CUnprovenKeyedList_00c3b540<CUnprovenItem_00c3b540, unsigned long, &CUnprovenItem_00c3b540::GetKey(void) const>::IsKeyLess	CSampleIndexMap::IsKeyLess

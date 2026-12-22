@@ -1,0 +1,4 @@
+address	source	move	note
+004bbf00	tracker	split_fixable->agree_pdb	measured by the build tracker check (every binder takes the anonymous-namespace name of the self); listed in EXPECTED_MOVES
+00c3b0b0	tracker	split_unknown->agree_descriptive	measured by the build tracker check (the self takes the name of libpk/CBankProcessor.h, which has a descriptive line); listed in EXPECTED_MOVES
+00c3b540	tracker	standin->agree_descriptive	measured by the build tracker check (the self takes the name of libpk/CBankProcessor.h, which has a descriptive line); listed in EXPECTED_MOVES
