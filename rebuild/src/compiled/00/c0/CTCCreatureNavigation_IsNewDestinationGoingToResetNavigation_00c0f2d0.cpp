@@ -1,3 +1,11 @@
+// Leaf: ?Find_00c0f2d0@T@@QAE_NPAX@Z
+// Name: Find_00c0f2d0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+//   <stem>_<address>; the stem (Find) says what the body does. descriptive_names.tsv basis generated:link-only:template=PKCTRList::Find; later evidence replaces it.
+//   The body is an instance of PKCTRList<T>::Find (masked bytes equal to its named rows); T not determinable.
+//   Neighbour (not a witness, B batch 3 / Q2): 00c0f260 agree_descriptive PKCTRList<struct CDriver>.
+//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
 // Forward to a virtual (vtable slot 7) on the sub-object at this+4, passing `this`
 // through as the first argument. __fastcall this=ecx, arg=stack (ret 4).
 struct T;
@@ -9,8 +17,8 @@ struct Sub {
 struct T {
     void* pad0;
     Sub* sub;
-    bool IsNewDestinationGoingToResetNavigation(void* arg);
+    bool Find_00c0f2d0(void* arg);
 };
-bool T::IsNewDestinationGoingToResetNavigation(void* arg) {
+bool T::Find_00c0f2d0(void* arg) {
     return this->sub->Check(this, arg);
 }

@@ -1,3 +1,10 @@
+// Leaf: ?MorphToArray_00c45120@T@@QAEXXZ
+// Name: MorphToArray_00c45120 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+//   <stem>_<address>; the stem (MorphToArray) says what the body does. descriptive_names.tsv basis generated:link-only:template=PKCTRList::MorphToArray; later evidence replaces it.
+//   The body is an instance of PKCTRList<T>::MorphToArray (masked bytes equal to its named rows); T not determinable.
+//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
 // Forward to vtable slot 2 of the sub-object pointer at this+0x4, passing
 // `this` as the argument. __fastcall this=ecx.
 #pragma pack(push,1)
@@ -10,7 +17,7 @@ struct Sub {
 struct T {
     char pad_0[0x4];
     Sub* sub;
-    void Run();
+    void MorphToArray_00c45120();
 };
 #pragma pack(pop)
-void T::Run() { this->sub->Do(this); }
+void T::MorphToArray_00c45120() { this->sub->Do(this); }

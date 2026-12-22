@@ -1,0 +1,433 @@
+addr       parity           behav  name
+00c09d00   WARN STANDIN_LEAF ?ForwardToMemberVirtual_00c09d00@T@@QAEXH@Z (catalog CVtable_012b1b78::vfunc_17; generic placeholder)
+00c09d00   MATCH            PASS   vfunc_17
+00c09e40   MATCH            PASS   sub_00c09e40
+00c09e50   MATCH            PASS   sub_00c09e50
+00c09ea0   WARN STANDIN_LEAF ?Add_00c09ea0@T@@QAEXH@Z (catalog CVtable_012b1c00::vfunc_9; generic placeholder)
+00c09ea0   MATCH            PASS   vfunc_9
+00c09ff0   WARN STANDIN_LEAF ?ForwardToMemberVirtual_00c09ff0@T@@QAEXH@Z (catalog CVtable_012b1c40::vfunc_17; generic placeholder)
+00c09ff0   MATCH            PASS   vfunc_17
+00c0f2b0   MATCH            PASS   sub_00c0f2b0
+00c0f2c0   MATCH            PASS   sub_00c0f2c0
+00c0f310   WARN STANDIN_LEAF ?Add_00c0f310@T@@QAEXH@Z (catalog CVtable_012b22c8::vfunc_9; generic placeholder)
+00c0f310   MATCH            PASS   vfunc_9
+00c0f3c0   MATCH            PASS   sub_00c0f3c0
+00c0f3d0   MATCH            PASS   sub_00c0f3d0
+00c0f420   WARN STANDIN_LEAF ?Add_00c0f420@T@@QAEXH@Z (catalog CVtable_012b2308::vfunc_9; generic placeholder)
+00c0f420   MATCH            PASS   vfunc_9
+00c0f640   WARN STANDIN_LEAF ?ForwardToMemberVirtual_00c0f640@T@@QAEXH@Z (catalog CVtable_012b2350::vfunc_17; generic placeholder)
+00c0f640   MATCH            PASS   vfunc_17
+00c0f840   WARN STANDIN_LEAF ?ForwardToMemberVirtual_00c0f840@T@@QAEXH@Z (catalog CVtable_012b23a0::vfunc_17; generic placeholder)
+00c0f840   MATCH            PASS   vfunc_17
+00c0fa40   WARN STANDIN_LEAF ?ForwardToMemberVirtual_00c0fa40@T@@QAEXH@Z (catalog CVtable_012b23f0::vfunc_17; generic placeholder)
+00c0fa40   MATCH            PASS   vfunc_17
+00c0fc70   WARN STANDIN_LEAF ?ForwardToMemberVirtual_00c0fc70@T@@QAEXH@Z (catalog CVtable_012b2440::vfunc_17; generic placeholder)
+00c0fc70   MATCH            PASS   vfunc_17
+00c147f0   MATCH            PASS   sub_00c147f0
+00c14800   MATCH            PASS   sub_00c14800
+00c14810   MATCH            PASS   sub_00c14810
+00c14c30   WARN RELOC_NAME: ?Run_00c088d0@Sub@@QAEXXZ -> 00c088d0 labelled '_unattributed::ReleaseDevice_00c088d0'
+00c14c30   RELOCATION_MATCH PASS   sub_00c14c30
+00c151a0   MATCH            PASS   sub_00c151a0
+00c151b0   MATCH            PASS   sub_00c151b0
+00c15200   WARN STANDIN_LEAF ?Add_00c15200@T@@QAEXH@Z (catalog CVtable_012b2848::vfunc_9; generic placeholder)
+00c15200   MATCH            PASS   vfunc_9
+00c155b0   WARN STANDIN_LEAF ?ForwardToMemberVirtual_00c155b0@T@@QAEXH@Z (catalog CVtable_012b28d8::vfunc_17; generic placeholder)
+00c155b0   MATCH            PASS   vfunc_17
+00c18a40   MATCH            PASS   sub_00c18a40
+00c18a50   MATCH            PASS   sub_00c18a50
+00c1afb0   MATCH            PASS   sub_00c1afb0
+00c1d930   MATCH            PASS   sub_00c1d930
+00c1d940   MATCH            PASS   sub_00c1d940
+00c1d9b0   MATCH            PASS   sub_00c1d9b0
+00c1e1e0   MATCH            PASS   sub_00c1e1e0
+00c1e1f0   MATCH            PASS   sub_00c1e1f0
+00c1e200   MATCH            PASS   sub_00c1e200
+00c1e220   MATCH            PASS   sub_00c1e220
+00c1ec60   RELOCATION_MATCH PASS   sub_00c1ec60
+00c1edc0   MATCH            PASS   sub_00c1edc0
+00c1edd0   MATCH            PASS   sub_00c1edd0
+00c1f690   MATCH            PASS   sub_00c1f690
+00c1f6a0   MATCH            PASS   sub_00c1f6a0
+00c1f6b0   MATCH            PASS   sub_00c1f6b0
+00c1f6c0   MATCH            PASS   sub_00c1f6c0
+00c1f770   MATCH            PASS   sub_00c1f770
+00c1f780   MATCH            PASS   sub_00c1f780
+00c1f790   MATCH            PASS   sub_00c1f790
+00c1f7a0   MATCH            PASS   sub_00c1f7a0
+00c1f830   MATCH            PASS   sub_00c1f830
+00c1f840   MATCH            PASS   sub_00c1f840
+00c1f850   MATCH            PASS   sub_00c1f850
+00c1f860   MATCH            PASS   sub_00c1f860
+00c1f8f0   MATCH            PASS   sub_00c1f8f0
+00c1f900   MATCH            PASS   sub_00c1f900
+00c1f910   MATCH            PASS   sub_00c1f910
+00c1f920   MATCH            PASS   sub_00c1f920
+00c1f9b0   MATCH            PASS   sub_00c1f9b0
+00c1f9c0   MATCH            PASS   sub_00c1f9c0
+00c1f9d0   MATCH            PASS   sub_00c1f9d0
+00c1f9e0   MATCH            PASS   sub_00c1f9e0
+00c1fa70   MATCH            PASS   sub_00c1fa70
+00c1fa80   MATCH            PASS   sub_00c1fa80
+00c1fa90   MATCH            PASS   sub_00c1fa90
+00c1faa0   MATCH            PASS   sub_00c1faa0
+00c1fb50   MATCH            PASS   sub_00c1fb50
+00c1fb60   MATCH            PASS   sub_00c1fb60
+00c1fb70   MATCH            PASS   sub_00c1fb70
+00c1fb80   MATCH            PASS   sub_00c1fb80
+00c1fc30   MATCH            PASS   sub_00c1fc30
+00c1fc40   MATCH            PASS   sub_00c1fc40
+00c1fc50   MATCH            PASS   sub_00c1fc50
+00c1fc60   MATCH            PASS   sub_00c1fc60
+00c1fd30   MATCH            PASS   sub_00c1fd30
+00c1fd40   MATCH            PASS   sub_00c1fd40
+00c1fdd0   MATCH            PASS   sub_00c1fdd0
+00c1fde0   MATCH            PASS   sub_00c1fde0
+00c1fe70   MATCH            PASS   sub_00c1fe70
+00c1fe80   MATCH            PASS   sub_00c1fe80
+00c202a0   MATCH            PASS   sub_00c202a0
+00c202b0   MATCH            PASS   sub_00c202b0
+00c23550   MATCH            PASS   sub_00c23550
+00c23560   MATCH            PASS   sub_00c23560
+00c235b0   WARN STANDIN_LEAF ?Add_00c235b0@T@@QAEXH@Z (catalog CVtable_012b3938::vfunc_9; generic placeholder)
+00c235b0   MATCH            PASS   vfunc_9
+00c23660   MATCH            PASS   sub_00c23660
+00c23670   MATCH            PASS   sub_00c23670
+00c236c0   WARN STANDIN_LEAF ?Add_00c236c0@T@@QAEXH@Z (catalog CVtable_012b3978::vfunc_9; generic placeholder)
+00c236c0   MATCH            PASS   vfunc_9
+00c23770   MATCH            PASS   sub_00c23770
+00c23780   MATCH            PASS   sub_00c23780
+00c237d0   WARN STANDIN_LEAF ?Add_00c237d0@T@@QAEXH@Z (catalog CVtable_012b39b8::vfunc_9; generic placeholder)
+00c237d0   MATCH            PASS   vfunc_9
+00c23880   MATCH            PASS   sub_00c23880
+00c23890   MATCH            PASS   sub_00c23890
+00c238e0   WARN STANDIN_LEAF ?Add_00c238e0@T@@QAEXH@Z (catalog CVtable_012b39f8::vfunc_9; generic placeholder)
+00c238e0   MATCH            PASS   vfunc_9
+00c245e0   WARN STANDIN_LEAF ?ForwardToMemberVirtual_00c245e0@T@@QAEXH@Z (catalog CVtable_012b3ac8::vfunc_17; generic placeholder)
+00c245e0   MATCH            PASS   vfunc_17
+00c24740   WARN STANDIN_LEAF ?ForwardToMemberVirtual_00c24740@T@@QAEXH@Z (catalog CVtable_012b3b10::vfunc_17; generic placeholder)
+00c24740   MATCH            PASS   vfunc_17
+00c248a0   WARN STANDIN_LEAF ?ForwardToMemberVirtual_00c248a0@T@@QAEXH@Z (catalog CVtable_012b3b58::vfunc_17; generic placeholder)
+00c248a0   MATCH            PASS   vfunc_17
+00c24aa0   WARN STANDIN_LEAF ?ForwardToMemberVirtual_00c24aa0@T@@QAEXH@Z (catalog CVtable_012b3ba8::vfunc_17; generic placeholder)
+00c24aa0   MATCH            PASS   vfunc_17
+00c24cf0   WARN STANDIN_LEAF ?ForwardToMemberVirtual_00c24cf0@T@@QAEXH@Z (catalog CVtable_012b3bf8::vfunc_17; generic placeholder)
+00c24cf0   MATCH            PASS   vfunc_17
+00c24e50   WARN STANDIN_LEAF ?ForwardToMemberVirtual_00c24e50@T@@QAEXH@Z (catalog CVtable_012b3c40::vfunc_17; generic placeholder)
+00c24e50   MATCH            PASS   vfunc_17
+00c24fb0   WARN STANDIN_LEAF ?ForwardToMemberVirtual_00c24fb0@T@@QAEXH@Z (catalog CVtable_012b3c88::vfunc_17; generic placeholder)
+00c24fb0   MATCH            PASS   vfunc_17
+00c25c60   WARN STANDIN_LEAF ?GetIntMember_00c25c60@T@@QAEHXZ (catalog CSampleRef::GetSample; generic placeholder)
+00c25c60   MATCH            PASS   GetSample
+00c26740   MATCH            PASS   sub_00c26740
+00c2a260   MATCH            PASS   sub_00c2a260
+00c2ad20   MATCH            PASS   sub_00c2ad20
+00c2ad30   MATCH            PASS   sub_00c2ad30
+00c2ad80   WARN STANDIN_LEAF ?Add_00c2ad80@T@@QAEXH@Z (catalog CVtable_012b4190::vfunc_9; generic placeholder)
+00c2ad80   MATCH            PASS   vfunc_9
+00c2ae30   MATCH            PASS   sub_00c2ae30
+00c2ae40   MATCH            PASS   sub_00c2ae40
+00c2ae90   WARN STANDIN_LEAF ?Add_00c2ae90@T@@QAEXH@Z (catalog CVtable_012b41d0::vfunc_9; generic placeholder)
+00c2ae90   MATCH            PASS   vfunc_9
+00c2af40   MATCH            PASS   sub_00c2af40
+00c2af50   MATCH            PASS   sub_00c2af50
+00c2afa0   WARN STANDIN_LEAF ?Add_00c2afa0@T@@QAEXH@Z (catalog CVtable_012b4210::vfunc_9; generic placeholder)
+00c2afa0   MATCH            PASS   vfunc_9
+00c2b2e0   WARN STANDIN_LEAF ?ForwardToMemberVirtual_00c2b2e0@T@@QAEXH@Z (catalog CVtable_012b4268::vfunc_17; generic placeholder)
+00c2b2e0   MATCH            PASS   vfunc_17
+00c2b440   WARN STANDIN_LEAF ?ForwardToMemberVirtual_00c2b440@T@@QAEXH@Z (catalog CVtable_012b42b0::vfunc_17; generic placeholder)
+00c2b440   MATCH            PASS   vfunc_17
+00c2b5a0   WARN STANDIN_LEAF ?ForwardToMemberVirtual_00c2b5a0@T@@QAEXH@Z (catalog CVtable_012b42f8::vfunc_17; generic placeholder)
+00c2b5a0   MATCH            PASS   vfunc_17
+00c2b730   WARN STANDIN_LEAF ?ForwardToMemberVirtual_00c2b730@T@@QAEXH@Z (catalog CVtable_012b4340::vfunc_17; generic placeholder)
+00c2b730   MATCH            PASS   vfunc_17
+00c2bfd0   MATCH            PASS   sub_00c2bfd0
+00c2bfe0   MATCH            PASS   sub_00c2bfe0
+00c2c030   WARN STANDIN_LEAF ?Add_00c2c030@T@@QAEXH@Z (catalog CVtable_012b44c8::vfunc_9; generic placeholder)
+00c2c030   MATCH            PASS   vfunc_9
+00c2c230   WARN STANDIN_LEAF ?ForwardToMemberVirtual_00c2c230@T@@QAEXH@Z (catalog CVtable_012b4510::vfunc_17; generic placeholder)
+00c2c230   MATCH            PASS   vfunc_17
+00c2c380   WARN STANDIN_LEAF ?ForwardToMemberVirtual_00c2c380@T@@QAEXH@Z (catalog CVtable_012b4558::vfunc_17; generic placeholder)
+00c2c380   MATCH            PASS   vfunc_17
+00c2c730   MATCH            PASS   sub_00c2c730
+00c2dcf0   MATCH            PASS   sub_00c2dcf0
+00c2dd00   MATCH            PASS   sub_00c2dd00
+00c2dd50   WARN STANDIN_LEAF ?Add_00c2dd50@T@@QAEXH@Z (catalog CVtable_012b4740::vfunc_9; generic placeholder)
+00c2dd50   MATCH            PASS   vfunc_9
+00c2df20   WARN STANDIN_LEAF ?ForwardToMemberVirtual_00c2df20@T@@QAEXH@Z (catalog CVtable_012b4788::vfunc_17; generic placeholder)
+00c2df20   MATCH            PASS   vfunc_17
+00c2ff50   WARN STANDIN_LEAF ?ForwardToMemberVirtual_00c2ff50@T@@QAEXH@Z (catalog CVtable_012b4a70::vfunc_17; generic placeholder)
+00c2ff50   MATCH            PASS   vfunc_17
+00c300a0   WARN STANDIN_LEAF ?ForwardToMemberVirtual_00c300a0@T@@QAEXH@Z (catalog CVtable_012b4ab8::vfunc_17; generic placeholder)
+00c300a0   MATCH            PASS   vfunc_17
+00c301f0   WARN STANDIN_LEAF ?ForwardToMemberVirtual_00c301f0@T@@QAEXH@Z (catalog CVtable_012b4b00::vfunc_17; generic placeholder)
+00c301f0   MATCH            PASS   vfunc_17
+00c30d10   WARN STANDIN_LEAF ?ForwardToMemberVirtual_00c30d10@T@@QAEXH@Z (catalog CVtable_012b4c78::vfunc_17; generic placeholder)
+00c30d10   MATCH            PASS   vfunc_17
+00c32130   MATCH            PASS   sub_00c32130
+00c32140   MATCH            PASS   sub_00c32140
+00c325e0   MATCH            PASS   sub_00c325e0
+00c32f30   WARN RELOC_NAME: ?Run_00c19f90@Sub@@QAEXXZ -> 00c19f90 labelled 'Getter_Field84'
+00c32f30   RELOCATION_MATCH PASS   sub_00c32f30
+00c34af0   MATCH            PASS   sub_00c34af0
+00c34b50   MATCH            PASS   sub_00c34b50
+00c34ca0   MATCH            PASS   sub_00c34ca0
+00c34e10   MATCH            PASS   sub_00c34e10
+00c35040   MATCH            PASS   sub_00c35040
+00c35180   MATCH            PASS   sub_00c35180
+00c36260   WARN RELOC_NAME: ?Run_00c36180@Sub@@QAEXXZ -> 00c36180 labelled 'CResourceWorld::AllocateFor'
+00c36260   RELOCATION_MATCH PASS   sub_00c36260
+00c367c0   MATCH            PASS   sub_00c367c0
+00c367d0   MATCH            PASS   sub_00c367d0
+00c36820   WARN STANDIN_LEAF ?Add_00c36820@T@@QAEXH@Z (catalog CVtable_012b50f0::vfunc_9; generic placeholder)
+00c36820   MATCH            PASS   vfunc_9
+00c369f0   WARN STANDIN_LEAF ?ForwardToMemberVirtual_00c369f0@T@@QAEXH@Z (catalog CVtable_012b5138::vfunc_17; generic placeholder)
+00c369f0   MATCH            PASS   vfunc_17
+00c379f0   WARN RELOC_NAME: ?Run_00c37990@Sub@@QAEXXZ -> 00c37990 labelled 'CEntryHost_00c37990::CreateEntry'
+00c379f0   RELOCATION_MATCH PASS   sub_00c379f0
+00c37f70   MATCH            PASS   sub_00c37f70
+00c37f80   MATCH            PASS   sub_00c37f80
+00c37fd0   WARN STANDIN_LEAF ?Add_00c37fd0@T@@QAEXH@Z (catalog CVtable_012b5298::vfunc_9; generic placeholder)
+00c37fd0   MATCH            PASS   vfunc_9
+00c381a0   WARN STANDIN_LEAF ?ForwardToMemberVirtual_00c381a0@T@@QAEXH@Z (catalog CVtable_012b52e0::vfunc_17; generic placeholder)
+00c381a0   MATCH            PASS   vfunc_17
+00c38320   MATCH            PASS   sub_00c38320
+00c38400   MATCH            PASS   sub_00c38400
+00c39f00   MATCH            PASS   sub_00c39f00
+00c3a100   MATCH            PASS   sub_00c3a100
+00c3a300   MATCH            PASS   sub_00c3a300
+00c3a510   MATCH            PASS   sub_00c3a510
+00c3a6f0   MATCH            PASS   sub_00c3a6f0
+00c3af20   WARN STANDIN_LEAF ?ForwardToMemberVirtual_00c3af20@T@@QAEXH@Z (catalog CVtable_012b5530::vfunc_17; generic placeholder)
+00c3af20   MATCH            PASS   vfunc_17
+00c3b4b0   WARN STANDIN_LEAF ?ForwardToMemberVirtual_00c3b4b0@T@@QAEXH@Z (catalog CVtable_012b5608::vfunc_17; generic placeholder)
+00c3b4b0   MATCH            PASS   vfunc_17
+00c3c5b0   MATCH            PASS   sub_00c3c5b0
+00c3e290   RELOCATION_MATCH PASS   sub_00c3e290
+00c45120   MATCH            PASS   sub_00c45120
+00c45130   MATCH            PASS   sub_00c45130
+00c45180   WARN STANDIN_LEAF ?Add_00c45180@T@@QAEXH@Z (catalog CVtable_012b7bc8::vfunc_9; generic placeholder)
+00c45180   MATCH            PASS   vfunc_9
+00c45360   WARN STANDIN_LEAF ?ForwardToMemberVirtual_00c45360@T@@QAEXH@Z (catalog CVtable_012b7c10::vfunc_17; generic placeholder)
+00c45360   MATCH            PASS   vfunc_17
+00c469f0   MATCH            PASS   sub_00c469f0
+00c46a00   MATCH            PASS   sub_00c46a00
+00c46a50   WARN STANDIN_LEAF ?Add_00c46a50@T@@QAEXH@Z (catalog CVtable_012b7d68::vfunc_9; generic placeholder)
+00c46a50   MATCH            PASS   vfunc_9
+00c46c20   WARN STANDIN_LEAF ?ForwardToMemberVirtual_00c46c20@T@@QAEXH@Z (catalog CVtable_012b7db0::vfunc_17; generic placeholder)
+00c46c20   MATCH            PASS   vfunc_17
+00c47a10   WARN STANDIN_LEAF ?ForwardToMemberVirtual_00c47a10@T@@QAEXH@Z (catalog CVtable_012b7ef8::vfunc_17; generic placeholder)
+00c47a10   MATCH            PASS   vfunc_17
+00c48de0   MATCH            PASS   sub_00c48de0
+00c49410   MATCH            PASS   sub_00c49410
+00c49b10   MATCH            PASS   sub_00c49b10
+00c4bc00   MATCH            PASS   sub_00c4bc00
+00c55800   MATCH            PASS   sub_00c55800
+00c55810   MATCH            PASS   sub_00c55810
+00c57400   MATCH            PASS   sub_00c57400
+00c59240   MATCH            PASS   sub_00c59240
+00c5d600   MATCH            PASS   sub_00c5d600
+00c5d780   MATCH            PASS   sub_00c5d780
+00c5ed80   MATCH            PASS   sub_00c5ed80
+00c5eea0   MATCH            PASS   sub_00c5eea0
+00c5eee0   MATCH            PASS   sub_00c5eee0
+00c6ac00   MATCH            PASS   sub_00c6ac00
+00c71740   MATCH            PASS   sub_00c71740
+00c73ed0   MATCH            PASS   sub_00c73ed0
+00c73ee0   MATCH            PASS   sub_00c73ee0
+00c73fb0   MATCH            PASS   sub_00c73fb0
+00c77590   MATCH            PASS   sub_00c77590
+00c888a0   MATCH            PASS   sub_00c888a0
+00c888d0   MATCH            PASS   sub_00c888d0
+00c888e0   MATCH            PASS   sub_00c888e0
+00c88a40   MATCH            PASS   sub_00c88a40
+
+WINS: 188
+  00c09d00 MATCH CVtable_012b1b78::?ForwardToMemberVirtual_00c09d00@T@@QAEXH@Z
+  00c09e40 MATCH _gapscan::?MorphToArray_00c09e40@T@@QAEXXZ
+  00c09e50 MATCH _gapscan::?MorphToTree_00c09e50@T@@QAEXXZ
+  00c09ea0 MATCH CVtable_012b1c00::?Add_00c09ea0@T@@QAEXH@Z
+  00c09ff0 MATCH CVtable_012b1c40::?ForwardToMemberVirtual_00c09ff0@T@@QAEXH@Z
+  00c0f2b0 MATCH _gapscan::?MorphToArray_00c0f2b0@T@@QAEXXZ
+  00c0f2c0 MATCH _gapscan::?MorphToTree_00c0f2c0@T@@QAEXXZ
+  00c0f310 MATCH CVtable_012b22c8::?Add_00c0f310@T@@QAEXH@Z
+  00c0f3c0 MATCH _gapscan::?MorphToArray_00c0f3c0@T@@QAEXXZ
+  00c0f3d0 MATCH _gapscan::?MorphToTree_00c0f3d0@T@@QAEXXZ
+  00c0f420 MATCH CVtable_012b2308::?Add_00c0f420@T@@QAEXH@Z
+  00c0f640 MATCH CVtable_012b2350::?ForwardToMemberVirtual_00c0f640@T@@QAEXH@Z
+  00c0f840 MATCH CVtable_012b23a0::?ForwardToMemberVirtual_00c0f840@T@@QAEXH@Z
+  00c0fa40 MATCH CVtable_012b23f0::?ForwardToMemberVirtual_00c0fa40@T@@QAEXH@Z
+  00c0fc70 MATCH CVtable_012b2440::?ForwardToMemberVirtual_00c0fc70@T@@QAEXH@Z
+  00c147f0 MATCH _gapscan::?GetMemberAddress_00c147f0@T@@QAEPAUSub@@XZ
+  00c14800 MATCH _gapscan::?GetMemberAddress_00c14800@T@@QAEPAUSub@@XZ
+  00c14810 MATCH _gapscan::?GetMemberAddress_00c14810@T@@QAEPAUSub@@XZ
+  00c14c30 RELOCATION_MATCH _gapscan::?ForwardToMember_00c14c30@T@@QAEXXZ
+  00c151a0 MATCH _gapscan::?MorphToArray_00c151a0@T@@QAEXXZ
+  00c151b0 MATCH _gapscan::?MorphToTree_00c151b0@T@@QAEXXZ
+  00c15200 MATCH CVtable_012b2848::?Add_00c15200@T@@QAEXH@Z
+  00c155b0 MATCH CVtable_012b28d8::?ForwardToMemberVirtual_00c155b0@T@@QAEXH@Z
+  00c18a40 MATCH _gapscan::?ReturnZero_00c18a40@T@@QAEHXZ
+  00c18a50 MATCH _gapscan::?GetIntMember_00c18a50@T@@QAEHXZ
+  00c1afb0 MATCH _gapscan::?GetIntMember_00c1afb0@T@@QAEHXZ
+  00c1d930 MATCH _gapscan::?GetIntMember_00c1d930@T@@QAEHXZ
+  00c1d940 MATCH _gapscan::?GetIntMember_00c1d940@T@@QAEHXZ
+  00c1d9b0 MATCH _gapscan::?GetIntMember_00c1d9b0@T@@QAEHXZ
+  00c1e1e0 MATCH _gapscan::?ReturnZero_00c1e1e0@T@@QAEHXZ
+  00c1e1f0 MATCH _gapscan::?GetIntMember_00c1e1f0@T@@QAEHXZ
+  00c1e200 MATCH _gapscan::?GetIntMember_00c1e200@T@@QAEHXZ
+  00c1e220 MATCH _gapscan::?GetIntMember_00c1e220@T@@QAEHXZ
+  00c1ec60 RELOCATION_MATCH _gapscan::?ReturnConstant_00c1ec60@T@@QAEHXZ
+  00c1edc0 MATCH _gapscan::?GetIntMember_00c1edc0@T@@QAEHXZ
+  00c1edd0 MATCH _gapscan::?GetIntMember_00c1edd0@T@@QAEHXZ
+  00c1f690 MATCH _gapscan::?GetMemberAddress_00c1f690@T@@QAEPAUSub@@XZ
+  00c1f6a0 MATCH _gapscan::?GetMemberAddress_00c1f6a0@T@@QAEPAUSub@@XZ
+  00c1f6b0 MATCH _gapscan::?GetMemberAddress_00c1f6b0@T@@QAEPAUSub@@XZ
+  00c1f6c0 MATCH _gapscan::?GetIntMember_00c1f6c0@T@@QAEHXZ
+  00c1f770 MATCH _gapscan::?GetMemberAddress_00c1f770@T@@QAEPAUSub@@XZ
+  00c1f780 MATCH _gapscan::?GetMemberAddress_00c1f780@T@@QAEPAUSub@@XZ
+  00c1f790 MATCH _gapscan::?GetMemberAddress_00c1f790@T@@QAEPAUSub@@XZ
+  00c1f7a0 MATCH _gapscan::?GetIntMember_00c1f7a0@T@@QAEHXZ
+  00c1f830 MATCH _gapscan::?GetMemberAddress_00c1f830@T@@QAEPAUSub@@XZ
+  00c1f840 MATCH _gapscan::?GetMemberAddress_00c1f840@T@@QAEPAUSub@@XZ
+  00c1f850 MATCH _gapscan::?GetMemberAddress_00c1f850@T@@QAEPAUSub@@XZ
+  00c1f860 MATCH _gapscan::?GetIntMember_00c1f860@T@@QAEHXZ
+  00c1f8f0 MATCH _gapscan::?GetMemberAddress_00c1f8f0@T@@QAEPAUSub@@XZ
+  00c1f900 MATCH _gapscan::?GetMemberAddress_00c1f900@T@@QAEPAUSub@@XZ
+  00c1f910 MATCH _gapscan::?GetMemberAddress_00c1f910@T@@QAEPAUSub@@XZ
+  00c1f920 MATCH _gapscan::?GetIntMember_00c1f920@T@@QAEHXZ
+  00c1f9b0 MATCH _gapscan::?GetMemberAddress_00c1f9b0@T@@QAEPAUSub@@XZ
+  00c1f9c0 MATCH _gapscan::?GetMemberAddress_00c1f9c0@T@@QAEPAUSub@@XZ
+  00c1f9d0 MATCH _gapscan::?GetMemberAddress_00c1f9d0@T@@QAEPAUSub@@XZ
+  00c1f9e0 MATCH _gapscan::?GetIntMember_00c1f9e0@T@@QAEHXZ
+  00c1fa70 MATCH _gapscan::?GetMemberAddress_00c1fa70@T@@QAEPAUSub@@XZ
+  00c1fa80 MATCH _gapscan::?GetMemberAddress_00c1fa80@T@@QAEPAUSub@@XZ
+  00c1fa90 MATCH _gapscan::?GetMemberAddress_00c1fa90@T@@QAEPAUSub@@XZ
+  00c1faa0 MATCH _gapscan::?GetIntMember_00c1faa0@T@@QAEHXZ
+  00c1fb50 MATCH _gapscan::?GetMemberAddress_00c1fb50@T@@QAEPAUSub@@XZ
+  00c1fb60 MATCH _gapscan::?GetMemberAddress_00c1fb60@T@@QAEPAUSub@@XZ
+  00c1fb70 MATCH _gapscan::?GetMemberAddress_00c1fb70@T@@QAEPAUSub@@XZ
+  00c1fb80 MATCH _gapscan::?GetIntMember_00c1fb80@T@@QAEHXZ
+  00c1fc30 MATCH _gapscan::?GetMemberAddress_00c1fc30@T@@QAEPAUSub@@XZ
+  00c1fc40 MATCH _gapscan::?GetMemberAddress_00c1fc40@T@@QAEPAUSub@@XZ
+  00c1fc50 MATCH _gapscan::?GetMemberAddress_00c1fc50@T@@QAEPAUSub@@XZ
+  00c1fc60 MATCH _gapscan::?GetIntMember_00c1fc60@T@@QAEHXZ
+  00c1fd30 MATCH _gapscan::?GetIntMember_00c1fd30@T@@QAEHXZ
+  00c1fd40 MATCH _gapscan::?GetMemberAddress_00c1fd40@T@@QAEPAUSub@@XZ
+  00c1fdd0 MATCH _gapscan::?GetIntMember_00c1fdd0@T@@QAEHXZ
+  00c1fde0 MATCH _gapscan::?GetMemberAddress_00c1fde0@T@@QAEPAUSub@@XZ
+  00c1fe70 MATCH _gapscan::?GetIntMember_00c1fe70@T@@QAEHXZ
+  00c1fe80 MATCH _gapscan::?GetMemberAddress_00c1fe80@T@@QAEPAUSub@@XZ
+  00c202a0 MATCH _gapscan::?GetIntMember_00c202a0@T@@QAEHXZ
+  00c202b0 MATCH _gapscan::?GetMemberAddress_00c202b0@T@@QAEPAUSub@@XZ
+  00c23550 MATCH _gapscan::?MorphToArray_00c23550@T@@QAEXXZ
+  00c23560 MATCH _gapscan::?MorphToTree_00c23560@T@@QAEXXZ
+  00c235b0 MATCH CVtable_012b3938::?Add_00c235b0@T@@QAEXH@Z
+  00c23660 MATCH _gapscan::?MorphToArray_00c23660@T@@QAEXXZ
+  00c23670 MATCH _gapscan::?MorphToTree_00c23670@T@@QAEXXZ
+  00c236c0 MATCH CVtable_012b3978::?Add_00c236c0@T@@QAEXH@Z
+  00c23770 MATCH _gapscan::?MorphToArray_00c23770@T@@QAEXXZ
+  00c23780 MATCH _gapscan::?MorphToTree_00c23780@T@@QAEXXZ
+  00c237d0 MATCH CVtable_012b39b8::?Add_00c237d0@T@@QAEXH@Z
+  00c23880 MATCH _gapscan::?MorphToArray_00c23880@T@@QAEXXZ
+  00c23890 MATCH _gapscan::?MorphToTree_00c23890@T@@QAEXXZ
+  00c238e0 MATCH CVtable_012b39f8::?Add_00c238e0@T@@QAEXH@Z
+  00c245e0 MATCH CVtable_012b3ac8::?ForwardToMemberVirtual_00c245e0@T@@QAEXH@Z
+  00c24740 MATCH CVtable_012b3b10::?ForwardToMemberVirtual_00c24740@T@@QAEXH@Z
+  00c248a0 MATCH CVtable_012b3b58::?ForwardToMemberVirtual_00c248a0@T@@QAEXH@Z
+  00c24aa0 MATCH CVtable_012b3ba8::?ForwardToMemberVirtual_00c24aa0@T@@QAEXH@Z
+  00c24cf0 MATCH CVtable_012b3bf8::?ForwardToMemberVirtual_00c24cf0@T@@QAEXH@Z
+  00c24e50 MATCH CVtable_012b3c40::?ForwardToMemberVirtual_00c24e50@T@@QAEXH@Z
+  00c24fb0 MATCH CVtable_012b3c88::?ForwardToMemberVirtual_00c24fb0@T@@QAEXH@Z
+  00c25c60 MATCH _global::?GetIntMember_00c25c60@T@@QAEHXZ
+  00c26740 MATCH _gapscan::?GetMemberAddress_00c26740@T@@QAEPAUSub@@XZ
+  00c2a260 MATCH _gapscan::?ReturnZero_00c2a260@T@@QAEHXZ
+  00c2ad20 MATCH _gapscan::?MorphToArray_00c2ad20@T@@QAEXXZ
+  00c2ad30 MATCH _gapscan::?MorphToTree_00c2ad30@T@@QAEXXZ
+  00c2ad80 MATCH CVtable_012b4190::?Add_00c2ad80@T@@QAEXH@Z
+  00c2ae30 MATCH _gapscan::?MorphToArray_00c2ae30@T@@QAEXXZ
+  00c2ae40 MATCH _gapscan::?MorphToTree_00c2ae40@T@@QAEXXZ
+  00c2ae90 MATCH CVtable_012b41d0::?Add_00c2ae90@T@@QAEXH@Z
+  00c2af40 MATCH _gapscan::?MorphToArray_00c2af40@T@@QAEXXZ
+  00c2af50 MATCH _gapscan::?MorphToTree_00c2af50@T@@QAEXXZ
+  00c2afa0 MATCH CVtable_012b4210::?Add_00c2afa0@T@@QAEXH@Z
+  00c2b2e0 MATCH CVtable_012b4268::?ForwardToMemberVirtual_00c2b2e0@T@@QAEXH@Z
+  00c2b440 MATCH CVtable_012b42b0::?ForwardToMemberVirtual_00c2b440@T@@QAEXH@Z
+  00c2b5a0 MATCH CVtable_012b42f8::?ForwardToMemberVirtual_00c2b5a0@T@@QAEXH@Z
+  00c2b730 MATCH CVtable_012b4340::?ForwardToMemberVirtual_00c2b730@T@@QAEXH@Z
+  00c2bfd0 MATCH _gapscan::?MorphToArray_00c2bfd0@T@@QAEXXZ
+  00c2bfe0 MATCH _gapscan::?MorphToTree_00c2bfe0@T@@QAEXXZ
+  00c2c030 MATCH CVtable_012b44c8::?Add_00c2c030@T@@QAEXH@Z
+  00c2c230 MATCH CVtable_012b4510::?ForwardToMemberVirtual_00c2c230@T@@QAEXH@Z
+  00c2c380 MATCH CVtable_012b4558::?ForwardToMemberVirtual_00c2c380@T@@QAEXH@Z
+  00c2c730 MATCH _gapscan::?GetMemberAddress_00c2c730@T@@QAEPAUSub@@XZ
+  00c2dcf0 MATCH _gapscan::?MorphToArray_00c2dcf0@T@@QAEXXZ
+  00c2dd00 MATCH _gapscan::?MorphToTree_00c2dd00@T@@QAEXXZ
+  00c2dd50 MATCH CVtable_012b4740::?Add_00c2dd50@T@@QAEXH@Z
+  00c2df20 MATCH CVtable_012b4788::?ForwardToMemberVirtual_00c2df20@T@@QAEXH@Z
+  00c2ff50 MATCH CVtable_012b4a70::?ForwardToMemberVirtual_00c2ff50@T@@QAEXH@Z
+  00c300a0 MATCH CVtable_012b4ab8::?ForwardToMemberVirtual_00c300a0@T@@QAEXH@Z
+  00c301f0 MATCH CVtable_012b4b00::?ForwardToMemberVirtual_00c301f0@T@@QAEXH@Z
+  00c30d10 MATCH CVtable_012b4c78::?ForwardToMemberVirtual_00c30d10@T@@QAEXH@Z
+  00c32130 MATCH _gapscan::?GetIntMember_00c32130@T@@QAEHXZ
+  00c32140 MATCH _gapscan::?ReturnZero_00c32140@T@@QAEHXZ
+  00c325e0 MATCH _gapscan::?GetIntMember_00c325e0@T@@QAEHXZ
+  00c32f30 RELOCATION_MATCH _gapscan::?ForwardToMember_00c32f30@T@@QAEXXZ
+  00c34af0 MATCH _gapscan::?ReturnConstant_00c34af0@T@@QAEHXZ
+  00c34b50 MATCH _gapscan::?GetIntMember_00c34b50@T@@QAEHXZ
+  00c34ca0 MATCH _gapscan::?ReturnConstant_00c34ca0@T@@QAEHXZ
+  00c34e10 MATCH _gapscan::?GetIntMember_00c34e10@T@@QAEHXZ
+  00c35040 MATCH _gapscan::?ReturnConstant_00c35040@T@@QAEHXZ
+  00c35180 MATCH _gapscan::?ReturnConstant_00c35180@T@@QAEHXZ
+  00c36260 RELOCATION_MATCH _gapscan::?ForwardToMember_00c36260@T@@QAEXXZ
+  00c367c0 MATCH _gapscan::?MorphToArray_00c367c0@T@@QAEXXZ
+  00c367d0 MATCH _gapscan::?MorphToTree_00c367d0@T@@QAEXXZ
+  00c36820 MATCH CVtable_012b50f0::?Add_00c36820@T@@QAEXH@Z
+  00c369f0 MATCH CVtable_012b5138::?ForwardToMemberVirtual_00c369f0@T@@QAEXH@Z
+  00c379f0 RELOCATION_MATCH _gapscan::?ForwardToMember_00c379f0@T@@QAEXXZ
+  00c37f70 MATCH _gapscan::?MorphToArray_00c37f70@T@@QAEXXZ
+  00c37f80 MATCH _gapscan::?MorphToTree_00c37f80@T@@QAEXXZ
+  00c37fd0 MATCH CVtable_012b5298::?Add_00c37fd0@T@@QAEXH@Z
+  00c381a0 MATCH CVtable_012b52e0::?ForwardToMemberVirtual_00c381a0@T@@QAEXH@Z
+  00c38320 MATCH _gapscan::?GetMemberAddress_00c38320@T@@QAEPAUSub@@XZ
+  00c38400 MATCH _gapscan::?GetMemberAddress_00c38400@T@@QAEPAUSub@@XZ
+  00c39f00 MATCH _gapscan::?GetIntMember_00c39f00@T@@QAEHXZ
+  00c3a100 MATCH _gapscan::?GetIntMember_00c3a100@T@@QAEHXZ
+  00c3a300 MATCH _gapscan::?GetIntMember_00c3a300@T@@QAEHXZ
+  00c3a510 MATCH _gapscan::?GetIntMember_00c3a510@T@@QAEHXZ
+  00c3a6f0 MATCH _gapscan::?GetIntMember_00c3a6f0@T@@QAEHXZ
+  00c3af20 MATCH CVtable_012b5530::?ForwardToMemberVirtual_00c3af20@T@@QAEXH@Z
+  00c3b4b0 MATCH CVtable_012b5608::?ForwardToMemberVirtual_00c3b4b0@T@@QAEXH@Z
+  00c3c5b0 MATCH _gapscan::?DoNothing_00c3c5b0@T@@QAEXXZ
+  00c3e290 RELOCATION_MATCH _gapscan::?ReturnConstant_00c3e290@T@@QAEHXZ
+  00c45120 MATCH _gapscan::?MorphToArray_00c45120@T@@QAEXXZ
+  00c45130 MATCH _gapscan::?MorphToTree_00c45130@T@@QAEXXZ
+  00c45180 MATCH CVtable_012b7bc8::?Add_00c45180@T@@QAEXH@Z
+  00c45360 MATCH CVtable_012b7c10::?ForwardToMemberVirtual_00c45360@T@@QAEXH@Z
+  00c469f0 MATCH _gapscan::?MorphToArray_00c469f0@T@@QAEXXZ
+  00c46a00 MATCH _gapscan::?MorphToTree_00c46a00@T@@QAEXXZ
+  00c46a50 MATCH CVtable_012b7d68::?Add_00c46a50@T@@QAEXH@Z
+  00c46c20 MATCH CVtable_012b7db0::?ForwardToMemberVirtual_00c46c20@T@@QAEXH@Z
+  00c47a10 MATCH CVtable_012b7ef8::?ForwardToMemberVirtual_00c47a10@T@@QAEXH@Z
+  00c48de0 MATCH _gapscan::?GetIntMember_00c48de0@T@@QAEHXZ
+  00c49410 MATCH _gapscan::?GetIntMember_00c49410@T@@QAEHXZ
+  00c49b10 MATCH _gapscan::?GetIntMember_00c49b10@T@@QAEHXZ
+  00c4bc00 MATCH _gapscan::?GetIntMember_00c4bc00@T@@QAEHXZ
+  00c55800 MATCH _gapscan::?DoNothing_00c55800@T@@QAEXXZ
+  00c55810 MATCH _gapscan::?DoNothing_00c55810@T@@QAEXXZ
+  00c57400 MATCH _gapscan::?ReturnConstant_00c57400@T@@QAEHXZ
+  00c59240 MATCH _gapscan::?DoNothing_00c59240@T@@QAEXXZ
+  00c5d600 MATCH _gapscan::?ForwardToVirtual_00c5d600@T@@QAEXXZ
+  00c5d780 MATCH _gapscan::?ReturnConstant_00c5d780@T@@QAEHXZ
+  00c5ed80 MATCH _gapscan::?ReturnConstant_00c5ed80@T@@QAEHXZ
+  00c5eea0 MATCH _gapscan::?GetMemberAddress_00c5eea0@T@@QAEPAUSub@@XZ
+  00c5eee0 MATCH _gapscan::?ReturnConstant_00c5eee0@T@@QAEHXZ
+  00c6ac00 MATCH _gapscan::?DoNothing_00c6ac00@T@@QAEXXZ
+  00c71740 MATCH _gapscan::?DoNothing_00c71740@T@@QAEXXZ
+  00c73ed0 MATCH _gapscan::?GetIntMember_00c73ed0@T@@QAEHXZ
+  00c73ee0 MATCH _gapscan::?GetIntMember_00c73ee0@T@@QAEHXZ
+  00c73fb0 MATCH _gapscan::?ReturnZero_00c73fb0@T@@QAEHXZ
+  00c77590 MATCH _gapscan::?DoNothing_00c77590@T@@QAEXXZ
+  00c888a0 MATCH _gapscan::?ReturnZero_00c888a0@T@@QAEHXZ
+  00c888d0 MATCH _gapscan::?GetIntMember_00c888d0@T@@QAEHXZ
+  00c888e0 MATCH _gapscan::?GetIntMember_00c888e0@T@@QAEHXZ
+  00c88a40 MATCH _gapscan::?GetIntMember_00c88a40@T@@QAEHXZ

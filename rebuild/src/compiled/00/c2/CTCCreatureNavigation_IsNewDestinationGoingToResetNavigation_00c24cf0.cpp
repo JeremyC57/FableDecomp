@@ -1,5 +1,10 @@
 // Forward to vtable slot 8 of the sub-object pointer at this+0x4, passing
-// Leaf: ?Run@T@@QAEXH@Z
+// Leaf: ?ForwardToMemberVirtual_00c24cf0@T@@QAEXH@Z
+// Name: ForwardToMemberVirtual_00c24cf0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+//   <stem>_<address>; the stem (ForwardToMemberVirtual) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
 // `this` and the stack argument. __fastcall this=ecx (ret 4).
 #pragma pack(push,1)
 struct T;
@@ -17,7 +22,7 @@ struct Sub {
 struct T {
     char pad_0[0x4];
     Sub* sub;
-    void Run(int a);
+    void ForwardToMemberVirtual_00c24cf0(int a);
 };
 #pragma pack(pop)
-void T::Run(int a) { this->sub->Do(this, a); }
+void T::ForwardToMemberVirtual_00c24cf0(int a) { this->sub->Do(this, a); }

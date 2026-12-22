@@ -1,0 +1,58 @@
+addr       parity           behav  name
+00c09e60   WARN GENERIC_STRUCT module=CTCCreatureNavigation (use engine/CTCCreatureNavigation.h)
+00c09e60   WARN GENERIC_STRUCT module=CTCCreatureNavigation (use engine/CTCCreatureNavigation.h)
+00c09e60   WARN STANDIN_LEAF ?Find_00c09e60@T@@QAE_NPAX@Z (catalog CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation; generic placeholder)
+00c09e60   MATCH            PASS   IsNewDestinationGoingToResetNavigation
+00c0f2d0   WARN GENERIC_STRUCT module=CTCCreatureNavigation (use engine/CTCCreatureNavigation.h)
+00c0f2d0   WARN GENERIC_STRUCT module=CTCCreatureNavigation (use engine/CTCCreatureNavigation.h)
+00c0f2d0   WARN STANDIN_LEAF ?Find_00c0f2d0@T@@QAE_NPAX@Z (catalog CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation; generic placeholder)
+00c0f2d0   MATCH            PASS   IsNewDestinationGoingToResetNavigation
+00c151c0   WARN GENERIC_STRUCT module=CTCCreatureNavigation (use engine/CTCCreatureNavigation.h)
+00c151c0   WARN GENERIC_STRUCT module=CTCCreatureNavigation (use engine/CTCCreatureNavigation.h)
+00c151c0   WARN STANDIN_LEAF ?Find_00c151c0@T@@QAE_NPAX@Z (catalog CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation; generic placeholder)
+00c151c0   MATCH            PASS   IsNewDestinationGoingToResetNavigation
+00c23570   WARN GENERIC_STRUCT module=CTCCreatureNavigation (use engine/CTCCreatureNavigation.h)
+00c23570   WARN GENERIC_STRUCT module=CTCCreatureNavigation (use engine/CTCCreatureNavigation.h)
+00c23570   WARN STANDIN_LEAF ?Find_00c23570@T@@QAE_NPAX@Z (catalog CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation; generic placeholder)
+00c23570   MATCH            PASS   IsNewDestinationGoingToResetNavigation
+00c23680   WARN GENERIC_STRUCT module=CTCCreatureNavigation (use engine/CTCCreatureNavigation.h)
+00c23680   WARN GENERIC_STRUCT module=CTCCreatureNavigation (use engine/CTCCreatureNavigation.h)
+00c23680   WARN STANDIN_LEAF ?Find_00c23680@T@@QAE_NPAX@Z (catalog CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation; generic placeholder)
+00c23680   MATCH            PASS   IsNewDestinationGoingToResetNavigation
+00c23790   WARN GENERIC_STRUCT module=CTCCreatureNavigation (use engine/CTCCreatureNavigation.h)
+00c23790   WARN GENERIC_STRUCT module=CTCCreatureNavigation (use engine/CTCCreatureNavigation.h)
+00c23790   WARN STANDIN_LEAF ?Find_00c23790@T@@QAE_NPAX@Z (catalog CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation; generic placeholder)
+00c23790   MATCH            PASS   IsNewDestinationGoingToResetNavigation
+00c2ad40   WARN GENERIC_STRUCT module=CTCCreatureNavigation (use engine/CTCCreatureNavigation.h)
+00c2ad40   WARN GENERIC_STRUCT module=CTCCreatureNavigation (use engine/CTCCreatureNavigation.h)
+00c2ad40   WARN STANDIN_LEAF ?Find_00c2ad40@T@@QAE_NPAX@Z (catalog CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation; generic placeholder)
+00c2ad40   MATCH            PASS   IsNewDestinationGoingToResetNavigation
+00c2ae50   WARN GENERIC_STRUCT module=CTCCreatureNavigation (use engine/CTCCreatureNavigation.h)
+00c2ae50   WARN GENERIC_STRUCT module=CTCCreatureNavigation (use engine/CTCCreatureNavigation.h)
+00c2ae50   WARN STANDIN_LEAF ?Find_00c2ae50@T@@QAE_NPAX@Z (catalog CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation; generic placeholder)
+00c2ae50   MATCH            PASS   IsNewDestinationGoingToResetNavigation
+00c2bff0   WARN GENERIC_STRUCT module=CTCCreatureNavigation (use engine/CTCCreatureNavigation.h)
+00c2bff0   WARN GENERIC_STRUCT module=CTCCreatureNavigation (use engine/CTCCreatureNavigation.h)
+00c2bff0   WARN STANDIN_LEAF ?Find_00c2bff0@T@@QAE_NPAX@Z (catalog CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation; generic placeholder)
+00c2bff0   MATCH            PASS   IsNewDestinationGoingToResetNavigation
+00c367e0   WARN GENERIC_STRUCT module=CTCCreatureNavigation (use engine/CTCCreatureNavigation.h)
+00c367e0   WARN GENERIC_STRUCT module=CTCCreatureNavigation (use engine/CTCCreatureNavigation.h)
+00c367e0   WARN STANDIN_LEAF ?Find_00c367e0@T@@QAE_NPAX@Z (catalog CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation; generic placeholder)
+00c367e0   MATCH            PASS   IsNewDestinationGoingToResetNavigation
+00c46a10   WARN GENERIC_STRUCT module=CTCCreatureNavigation (use engine/CTCCreatureNavigation.h)
+00c46a10   WARN GENERIC_STRUCT module=CTCCreatureNavigation (use engine/CTCCreatureNavigation.h)
+00c46a10   WARN STANDIN_LEAF ?Find_00c46a10@T@@QAE_NPAX@Z (catalog CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation; generic placeholder)
+00c46a10   MATCH            PASS   IsNewDestinationGoingToResetNavigation
+
+WINS: 11
+  00c09e60 MATCH CTCCreatureNavigation::?Find_00c09e60@T@@QAE_NPAX@Z
+  00c0f2d0 MATCH CTCCreatureNavigation::?Find_00c0f2d0@T@@QAE_NPAX@Z
+  00c151c0 MATCH CTCCreatureNavigation::?Find_00c151c0@T@@QAE_NPAX@Z
+  00c23570 MATCH CTCCreatureNavigation::?Find_00c23570@T@@QAE_NPAX@Z
+  00c23680 MATCH CTCCreatureNavigation::?Find_00c23680@T@@QAE_NPAX@Z
+  00c23790 MATCH CTCCreatureNavigation::?Find_00c23790@T@@QAE_NPAX@Z
+  00c2ad40 MATCH CTCCreatureNavigation::?Find_00c2ad40@T@@QAE_NPAX@Z
+  00c2ae50 MATCH CTCCreatureNavigation::?Find_00c2ae50@T@@QAE_NPAX@Z
+  00c2bff0 MATCH CTCCreatureNavigation::?Find_00c2bff0@T@@QAE_NPAX@Z
+  00c367e0 MATCH CTCCreatureNavigation::?Find_00c367e0@T@@QAE_NPAX@Z
+  00c46a10 MATCH CTCCreatureNavigation::?Find_00c46a10@T@@QAE_NPAX@Z
