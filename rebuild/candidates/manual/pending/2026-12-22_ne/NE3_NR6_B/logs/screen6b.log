@@ -1,0 +1,10 @@
+scan of NE3_NR6_B in wt_ne3 at ccf96d83de 15:58:26
+new-self definers (N4_TOOLS3): 21 landed objects outside the kit define 11 of the 31 new selves (orphan cache census)
+strong-definition pre-check: 42 row objects, 27 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 31 new selves (0 homes define no copy, 0 anonymous-namespace), 1293 candidate objects read (30 landed compiled, 0 not compilable), 34 define the self: 31 identical pick-any copies, 3 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+VT NE3_NR6_B objects 17 ok 14 same_as_HEAD 3 differ 0
+00455876 CHANGED_REACHED NOADDR ??_GCSkyDef@@UAEPAXI@Z tables (address, offset, slot 0): [('0123353c', 0, '00455899')] 
+00455c8a CHANGED_REACHED NOADDR ??_GCEngineLocalDetailGeneratorDef@@UAEPAXI@Z tables (address, offset, slot 0): [('01233674', 0, '00455cab')] 
+GATE5 NE3_NR6_B rows 42 leaf_bad 0 reached_new 0 reached_changed 2
+STRONGDEF NE3_NR6_B EXIT 0 16:00:08
