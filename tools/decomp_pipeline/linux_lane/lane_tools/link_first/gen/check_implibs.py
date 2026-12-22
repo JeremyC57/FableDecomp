@@ -155,7 +155,7 @@ def main():
                 why = (f"retail does not import {r.dll}!{r.export_name}" if slot is None else "every readable use contradicts it")
                 res.append((s, cls[s], "refused", why, where, n, blind[s], "retail holds " + (", ".join(desc(t) for t in uses) or "nothing readable")))
                 continue
-            if len(thunks.get(s, ())) > 1 and not s.startswith("__imp_"):
+            if len(thunks.get(s, ())) > 1 and not s.startswith("__imp_") and any(pe.thunk(t) != slot for t in thunks[s]):
                 res.append((s, cls[s], "refused", "landed thunk rows at %s all claim this name" % " and ".join("%08x" % t for t in sorted(thunks[s])),
                             where, n, blind[s], "its uses reach " + ", ".join("%08x" % t for t in sorted(uses))))
                 continue

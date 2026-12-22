@@ -33,7 +33,7 @@ def main():
     import coff_lib as C
     claims = L.library_claims(a.root)
     slf = L.read_self(a.self)
-    objs, covers = L.link_set(L.read_rows(a.rows), a.objdir)
+    objs, covers = L.link_set(L.read_rows(a.rows), a.objdir, L.read_self(a.self))
     stem = lambda x: re.split(r"[/\\]", x)[-1].rsplit(".", 1)[0].lower()
     mem = {}                                          # member name -> external names it defines
     libdirs = [os.environ["FABLE_VS2003_LIB"]]

@@ -141,14 +141,20 @@ def read_rows(path):
     return out
 
 
-def link_set(rows, objdir):
+def link_set(rows, objdir, slf=None):
     """(objects in the link, {object: rows its code holds}). As probe/analyze.py: a fat row replaces the parents it includes,
-    a thin row (never compiled) sits in the object of the row it includes, a library row has no object."""
+    a thin row (never compiled) sits in the object of the row it includes, a library row has no object.
+    slf (self.tsv): a parent whose function the fat row's object does not define keeps its own object."""
     objs = {f[:-4] for f in os.listdir(objdir) if f.endswith(".obj")}
     fat_of = {}
     for a, (k, inc) in rows.items():
         if k == "fat":
+            here = None
             for p in inc:
+                if slf and p in slf and a in objs and p in objs:
+                    here = here or {blank(s[0]) for s in Obj(open(f"{objdir}/{a}.obj", "rb").read()).syms.values() if s[1] > 0 and s[3] in (2, 3)}
+                    if blank(slf[p]) not in here:
+                        continue
                 fat_of.setdefault(p, a)
 
     def home(a, depth=0):
@@ -182,6 +188,11 @@ def own_name(row):
 def var_name(va):
     """The name a build copy gives to a file-local variable that gets the one storage at retail's address."""
     return "__lkvar_%08x" % va
+
+
+def vft_name(va):
+    """The name a build copy gives to retail's class table at va when the name in the objects means several tables."""
+    return "__lkvft_%08x" % va
 
 
 def own_row(name):

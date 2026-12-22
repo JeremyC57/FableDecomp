@@ -525,8 +525,8 @@ table	address	retail_slots	copies	closest_object	slots_there	verdict	first_wrong
 ??_7CTCInventoryMap@@6BCTCInventoryBase@NInventory@@@	01257a9c	86	1	00606f80	1	wrong length		written from the exe
 ??_7CTCInventoryQuests@@6BCBase@NHeroInformationScreens@@@	012585a0	4	2	0061a420	1	wrong length	slot 0: ?v00@CTCInventoryQuests@@UAEXXZ: name shifted, retail 0061a220	written from the exe
 ??_7CTCInventoryQuests@@6BCTCInventoryBase@NInventory@@@	012585b4	88	2	0061a420	1	wrong length		written from the exe
-??_7CUIStateDef@@6B@	0125871c	26	2	006250b0	1	wrong length	slot 0: ?v00@CUIStateDef@@UAEXXZ: name shifted, retail 00625160	object copy (wrong)
-??_7CUIStateDef@NUISystem@@6B@	0125871c	26	1	00625160	25	wrong length	slot 20: ?GetSizeofClass@CUIStateDef@NUISystem@@UAEKXZ: name shifted, retail 00625150	object copy (wrong)
+??_7CUIStateDef@@6B@	0125871c	26	2	006250b0	1	wrong length	slot 0: ?v00@CUIStateDef@@UAEXXZ: name shifted, retail 00625160	written from the exe
+??_7CUIStateDef@NUISystem@@6B@	0125871c	26	1	00625160	25	wrong length	slot 20: ?GetSizeofClass@CUIStateDef@NUISystem@@UAEKXZ: name shifted, retail 00625150	written from the exe
 ??_7CTCQuickAccessMenu@@6B@	01258b74	28	2	00625a20	1	wrong length		written from the exe
 ??_7CCreatureAction_PlayerInteractionGreet@@6B@	012592d4	70	2	0062dad0	1	wrong length	slot 0: ??_GCCreatureAction_PlayerInteractionGreet@@UAEPAXI@Z: name shifted, retail 0062db90	written from the exe
 ??_7CCreatureAction_PlayerInteractionInsult@@6B@	01259404	70	2	0062dbc0	1	wrong length	slot 0: ??_GCCreatureAction_PlayerInteractionInsult@@UAEPAXI@Z: name shifted, retail 0062dc70	written from the exe
@@ -891,7 +891,7 @@ table	address	retail_slots	copies	closest_object	slots_there	verdict	first_wrong
 ??_7CEventHitBySpecialAbility@NEntityEvents@@6B@	012723f0	6	1	00811830	1	wrong length	slot 0: ?v00@CEventHitBySpecialAbility@NEntityEvents@@UAEXXZ: name shifted, retail 00812320	written from the exe
 ??_7CIDrawMap@@6B@	01272494	10	4	00820cc0	3	wrong length		written from the exe
 ??_7CMap@@6BCIDrawMap@@@	0127252c	14	3	00820cc0	3	wrong length		written from the exe
-??_7CAnimFilterAnyGroup@@6B@	0127261c	3	11	008350d0	3	unclear	slot 2: ??_GCAnimFilterAnyGroup@@UAEPAXI@Z: name contradiction, retail 00834cd0	written from the exe
+??_7CAnimFilterAnyGroup@@6B@	0127261c	3	12	008350d0	3	unclear	slot 2: ??_GCAnimFilterAnyGroup@@UAEPAXI@Z: name contradiction, retail 00834cd0	written from the exe
 ??_7CAnimFilterSit@@6B@	0127261c	3	1	0090f830	1	wrong length	slot 0: ?v00@CAnimFilterSit@@UAEXXZ: name shifted, retail 00834cc0	written from the exe
 ??_7CThingAICreature@@6B@	0127293c	93	2	00831f80	1	wrong length	slot 0: ?v00@CThingAICreature@@UAEXXZ: name shifted, retail 008359c0	written from the exe
 ??_7CThingDeadCreature@@6B@	01272b04	71	2	00835b10	1	wrong length	slot 0: ??_GCThingDeadCreature@@UAEPAXI@Z: name shifted, retail 00836680	written from the exe
@@ -1015,7 +1015,6 @@ table	address	retail_slots	copies	closest_object	slots_there	verdict	first_wrong
 ??_7CIntelligentPointerDead@@6B@	0128b080	1	1	00936a60	2	wrong length	slot 0: ??_GCIntelligentPointerDead@@UAEPAXI@Z: name shifted, retail 008fea41	written from the exe
 ??_7CTaskPointer@@6B@	0128b088	1	1	0093e8c0	2	wrong length	slot 0: ?v00@CTaskPointer@@UAEXXZ: name shifted, retail 008fea5d	written from the exe
 ??_7CIntelligentPointerCrate@@6B@	0128b0b0	1	1	00944470	2	wrong length	slot 0: ??_GCIntelligentPointerCrate@@UAEPAXI@Z: name shifted, retail 008feae9	written from the exe
-??_7CAIStateGroup_MinionSleep@@6B@	0128b140	14	2	00901f0d	14	unclear	slot 12: ?Update@CAIStateGroup_MinionSleep@@UAEXXZ: not external in its object, retail 0092da20	object copy (wrong)
 ??_7CAIStateGroup_MinionFindPersonalSpace@@6B@	0128b17c	14	2	008fec45	2	wrong length	slot 1: ?Update@CAIStateGroup_MinionFindPersonalSpace@@UAEXXZ: wrong function 0092ea90, retail 008fcec0	written from the exe
 ??_7CAIStateGroup_MinionReactToCriminal@@6B@	0128b1f4	14	1	008fec9c	1	wrong length	slot 0: ??_GCAIStateGroup_MinionReactToCriminal@@UAEPAXI@Z: name shifted, retail 008fecd0	written from the exe
 ??_7CAIStateGroup_MinionGuardReactToCriminal@@6B@	0128b230	14	1	008fed07	1	wrong length	slot 0: ??_GCAIStateGroup_MinionGuardReactToCriminal@@UAEPAXI@Z: name shifted, retail 008fed2b	written from the exe

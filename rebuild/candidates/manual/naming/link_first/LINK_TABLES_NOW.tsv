@@ -1,0 +1,190 @@
+table	reason_before	result	stores
+??_7?$CIntelligentPointer@VCThing@@@@6B@	several addresses	each store goes to the table at its own address; nothing reaches the name itself	01237f1c=??_7CThingConstPointer@N0082c5e0@@6B@(2) 01238c6c=??_7CThingPointer@@6B@(1583)
+??_7?$CParticleUpdateParameters@II@X_006e11f0@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7?$CSpawnedFunc1@VCV_AssassinAttacksScript@NScript@@VCScriptThing@@@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7?$PKCQueue@PAVCCodaFrame@@@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7?$PKCQueue@USDecoderMessage@@@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7?$PKCQueue@USFileReply@@@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7?$PKCQueue@USFileRequest@@@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7?$PKCQueue@USReadRequest@@@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7?$PKCTRItemVisitor@VCUnprovenListItem_012b4190@@@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7?$PKCTRList@UCEvent@@@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7?$PKCTRList@UCSegment@@@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7C3DAnimation2@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7C3DAnimationUtil@@6B@	several addresses	each store goes to the table at its own address; nothing reaches the name itself	012b5ab0=??_7CCoda3DSource@@6B@(1) 012b5d40=??_7CSalMixerLimiterMMX@@6B@(1) 012b5de0=??_7CSalMixerLimiterSSE2@@6B@(1) 012b8e20=??_7CVtable_012b8e20@@6B@(1)
+??_7CAIStateGroup_MinionSleep@@6B@	no right copy; slot 12 at 0092da20: the row's name is not external	right in its object	
+??_7CActionBase@NTCScriptedControl@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7CActionParam_00c32ba0@@6B@	no retail address	no object of the link has it any more	
+??_7CAnimComponentCombatComboChain_Base@@6B@	no retail address	no object of the link has it any more	
+??_7CAnimComponentCombatRecoil_Base@@6B@	no retail address	no object of the link has it any more	
+??_7CAnimComponentDelayTime_Base@@6B@	no retail address	no object of the link has it any more	
+??_7CAnimComponentSetCreatureMode_Base@@6B@	no retail address	no object of the link has it any more	
+??_7CAnimComponentTransitionInTime_Base@@6B@	no retail address	no object of the link has it any more	
+??_7CBankFile@@6B@	several addresses	each store goes to the table at its own address; nothing reaches the name itself	0129b54c=__lkvft_0129b54c(2) 012b87f4=??_7CVtable_012b87f4@@6B@(1)
+??_7CBase@@6B@	several addresses	each store goes to the table at its own address; nothing reaches the name itself	01231710=??_7CBaseClassNative@@6B@(9) 012b3420=??_7CVtable_012b3570_Base@@6B@(9)
+??_7CBase@FableCopy_006e1f80@@6B@	no retail address	no object of the link has it any more	
+??_7CBaseIntelligentPointer@@6B@	several addresses	each store goes to the table at its own address; nothing reaches the name itself	0129c95c=__lkvft_0129c95c(5) 012b504c=__lkvft_012b504c(1)
+??_7CBase_0056e0e0@@6B@	no retail address	no object of the link has it any more	
+??_7CBase_00a02db0@@6B@	no retail address	no object of the link has it any more	
+??_7CBase_00c426e0@@6B@	no retail address	no object of the link has it any more	
+??_7CCardPositionsDef@@6B@	several addresses	each store goes to the table at its own address; nothing reaches the name itself	012439dc=??_7CCardPositionsDef@N004ebdf1@@6B@(2) 012b263c=??_7CCardPositionsDef_00c13a00@@6B@(2)
+??_7CCellVisitor@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7CClickVisitor_00c102b0@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b260c=??_7CVtable_012b260c@@6B@(1) 012b262c=__lkvft_012b262c(1)
+??_7CContainerRoot_00c364a0@@6B@	no retail address	no object of the link has it any more	
+??_7CContainerRoot_00c37c90@@6B@	no retail address	no object of the link has it any more	
+??_7CCreatureAction_SummonerFlameSlice@@6B@	several addresses	each store goes to the table at its own address; nothing reaches the name itself	01264214=__lkvft_01264214(4) 012b8fcc=??_7CLockedHandler_00c5d750@@6B@(2)
+??_7CCreaturePointer@@6B@	several addresses	each store goes to the table at its own address; nothing reaches the name itself	0123e7d8=??_7CThingIntelligentPointer@@6B@(4) 0125aaec=??_7?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@6B@(1)
+??_7CCustomDrivers@LHA@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7CDefBase_00c0edf0@@6B@	no retail address	no object of the link has it any more	
+??_7CDriver@LHA@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7CEngineBillboardGenerator@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7CEnginePrimitiveTypeInfoDerived_00ca4f40@@6BIPrimitiveType0@@@	no retail address	no object of the link has it any more	
+??_7CEnginePrimitiveTypeInfoDerived_00ca4f40@@6BIPrimitiveType1@@@	no retail address	no object of the link has it any more	
+??_7CEnginePrimitiveTypeInfoDerived_00ca4f40@@6BIPrimitiveType2@@@	no retail address	no object of the link has it any more	
+??_7CEnginePrimitiveTypeInfoDerived_00ca4f40@@6BIPrimitiveType3@@@	no retail address	no object of the link has it any more	
+??_7CEngineStateBlock@@6B@	no retail address	no object of the link has it any more	
+??_7CEngineSubPrimitiveRenderer@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7CEngineSurfaceCompositionManager@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7CEntityScriptBindingBase@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7CEntityScriptRoot@@6B@	no retail address	no object of the link has it any more	
+??_7CFailedAllocationHandler@@6B@	several addresses	each store goes to the table at its own address; nothing reaches the name itself	0129b874=__lkvft_0129b874(14) 012b37fc=??_7CListener_00c287e0@@6B@(2)
+??_7CFileVisitor@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b3804=??_7CVtable_012b3804@@6B@(3) 012b3840=__lkvft_012b3840(1) 012b3848=__lkvft_012b3848(2)
+??_7CFireEffectCreationSet@@6B@	several addresses	each store goes to the table at its own address; nothing reaches the name itself	012421d4=__lkvft_012421d4(1) 012b8fc8=??_7CVtable_012b8fc8@@6B@(1)
+??_7CFirstBase@@6B@	no retail address	no object of the link has it any more	
+??_7CFontBankStateBlock@@6B@	several addresses	each store goes to the table at its own address; nothing reaches the name itself	0129c82c=??_7CBankStateBlock@@6B@(1) 0129da5c=__lkvft_0129da5c(1)
+??_7CGameComponent_Concrete@@6BCBaseClassNonCopyable@@@	no retail address	no object of the link has it any more	
+??_7CGameComponent_Concrete@@6BCDeviceResetCallback@@@	no retail address	no object of the link has it any more	
+??_7CHolderBase_00c185b0@@6B@	no retail address	no object of the link has it any more	
+??_7CIEngineConstructorReference@?A0x3bba40ec@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7CIEngineConstructorReference@?A0xac2551c5@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7CIVCountedBase@@6B@	no retail address	no object of the link has it any more	
+??_7CIVCountedPointeeBase_Derived_005e35f0@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7CIVCountedPointeeBase_Derived_00b84070@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7CIVCountedPointeeBase_Derived_00bc7ab0@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7CInputProcessOwner@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7CIntelligentPointer@@6B@	several addresses	each store goes to the table at its own address; nothing reaches the name itself	01231c4c=??_7CIntelligentPointerPlayerCreature@@6B@(3) 01237f14=??_7?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@6B@(1) 01237f1c=??_7CThingConstPointer@N0082c5e0@@6B@(17) 01238c6c=??_7CThingPointer@@6B@(76) 0123e7d8=??_7CThingIntelligentPointer@@6B@(20) 0123e7e0=??_7CIntelligentPointerGossip@@6B@(8) 0125a858=??_7CIntelligentPointerThingObject@@6B@(7) 0125aaec=??_7?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@6B@(2) 0125c29c=??_7?$CIntelligentPointer@$$CBVCThingGameObject@@@@6B@(1) 01264bac=??_7?$CIntelligentPointer@$$CBVCThingAICreature@@@@6B@(1) 0126552c=??_7?$CIntelligentPointer@VCScriptGameResourceObjectScriptedThing@@@@6B@(3) 0127b4d8=??_7CIntelligentPointerGameObject@@6B@(1)
+??_7CIntelligentPointerConstCreature@@6B@	several addresses	each store goes to the table at its own address; nothing reaches the name itself	0125aaec=??_7?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@6B@(2) 01264bac=??_7?$CIntelligentPointer@$$CBVCThingAICreature@@@@6B@(1)
+??_7CIntelligentPointerConstThing@@6B@	several addresses	each store goes to the table at its own address; nothing reaches the name itself	01237f1c=??_7CThingConstPointer@N0082c5e0@@6B@(17) 0123e7d8=??_7CThingIntelligentPointer@@6B@(1)
+??_7CIntelligentPointerCreature@@6B@	several addresses	each store goes to the table at its own address; nothing reaches the name itself	01238c6c=??_7CThingPointer@@6B@(1) 0123e7d8=??_7CThingIntelligentPointer@@6B@(31) 0123e7e0=??_7CIntelligentPointerGossip@@6B@(3)
+??_7CIntelligentPointerTarget@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	01238c6c=??_7CThingPointer@@6B@(1) 0125c29c=??_7?$CIntelligentPointer@$$CBVCThingGameObject@@@@6B@(1)
+??_7CIntelligentPointerThing@@6B@	several addresses	each store goes to the table at its own address; nothing reaches the name itself	01231c4c=??_7CIntelligentPointerPlayerCreature@@6B@(3) 01237f1c=??_7CThingConstPointer@N0082c5e0@@6B@(3) 01238c6c=??_7CThingPointer@@6B@(46) 0123e7d8=??_7CThingIntelligentPointer@@6B@(5) 0123e7e0=??_7CIntelligentPointerGossip@@6B@(1) 01244344=??_7CIntelligentPointerBuilding@@6B@(6) 0125a858=??_7CIntelligentPointerThingObject@@6B@(1) 0128b098=??_7?$CIntelligentPointer@VCVillageTaskSecuritySweep@@@@6B@(2) 0128b0a0=??_7?$CIntelligentPointer@VCVillageTaskPickCrops@@@@6B@(2) 0128b0a8=??_7?$CIntelligentPointer@VCVillageTaskHorn@@@@6B@(2)
+??_7CKeyRedefiner@NUISystem@@6BCHoverable@1@@	several addresses	each store goes to the table at its own address; nothing reaches the name itself	0124ad90=??_7CKeyRedefiner@NUISystem@@6BCHoverable_00558b30@1@@(1)
+??_7CLockedRoot_00c5d5b0@@6B@	no retail address	no object of the link has it any more	
+??_7CMeshBase_00c16050@@6B@	no retail address	no object of the link has it any more	
+??_7CModeBaseRoot_00739ee0@@6B@	no retail address	no object of the link has it any more	
+??_7CMulti_004298f3@@6BCFirstBase@@@	no retail address	no landed row stores it, nothing reaches it	
+??_7CMulti_004298f3@@6BCSecondBase@@@	no retail address	no landed row stores it, nothing reaches it	
+??_7CMulti_0042990f@@6BCFirstBase@@@	no retail address	no landed row stores it, nothing reaches it	
+??_7CMulti_0042990f@@6BCSecondBase@@@	no retail address	no landed row stores it, nothing reaches it	
+??_7CMulti_0042992b@@6BCFirstBase@@@	no retail address	no landed row stores it, nothing reaches it	
+??_7CMulti_0042992b@@6BCSecondBase@@@	no retail address	no landed row stores it, nothing reaches it	
+??_7CMulti_009d8180@@6BCFirstBase@@@	no retail address	no landed row stores it, nothing reaches it	
+??_7CMulti_009d8180@@6BCSecondBase@@@	no retail address	no landed row stores it, nothing reaches it	
+??_7CMulti_00a555c0@@6BCFirstBase@@@	no retail address	no landed row stores it, nothing reaches it	
+??_7CMulti_00a555c0@@6BCSecondBase@@@	no retail address	no landed row stores it, nothing reaches it	
+??_7CMulti_00b38d10@@6BCFirstBase@@@	no retail address	no landed row stores it, nothing reaches it	
+??_7CMulti_00b38d10@@6BCSecondBase@@@	no retail address	no landed row stores it, nothing reaches it	
+??_7CMulti_00b4a4a0@@6BCFirstBase@@@	no retail address	no landed row stores it, nothing reaches it	
+??_7CMulti_00b4a4a0@@6BCSecondBase@@@	no retail address	no landed row stores it, nothing reaches it	
+??_7CMulti_00b866a0@@6BCFirstBase@@@	no retail address	no landed row stores it, nothing reaches it	
+??_7CMulti_00b866a0@@6BCSecondBase@@@	no retail address	no landed row stores it, nothing reaches it	
+??_7CMulti_00bdaf60@@6BCFirstBase@@@	no retail address	no landed row stores it, nothing reaches it	
+??_7CMulti_00bdaf60@@6BCSecondBase@@@	no retail address	no landed row stores it, nothing reaches it	
+??_7CNavigatorStateMessage@@6B@	several addresses	each store goes to the table at its own address; nothing reaches the name itself	012b4158=??_7CVtable_012b4158@@6B@(1) 012b4178=__lkvft_012b4178(2)
+??_7CObserverBase_0052e2f0@@6B@	no retail address	no object of the link has it any more	
+??_7CPKVisitor@@6B@	several addresses	each store goes to the table at its own address; nothing reaches the name itself	012b7bac=??_7CVtable_012b7bac@@6B@(2) 012b7e40=??_7CVtable_012b7e40@@6B@(2) 012b7e48=??_7CVtable_012b7e48@@6B@(4)
+??_7CParam_012b1b70@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b1aa8=??_7CVtable_012b1aa8@@6B@(1) 012b1b70=__lkvft_012b1b70(1)
+??_7CParam_012b1c88@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b1c88=__lkvft_012b1c88(1) 012b1c90=??_7CVtable_012b1c90@@6B@(1)
+??_7CParam_012b1d44@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b1c90=??_7CVtable_012b1c90@@6B@(1) 012b1d44=__lkvft_012b1d44(1)
+??_7CParam_012b2348@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b1c90=??_7CVtable_012b1c90@@6B@(1) 012b2348=__lkvft_012b2348(1)
+??_7CParam_012b2398@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b1c90=??_7CVtable_012b1c90@@6B@(1) 012b2398=__lkvft_012b2398(1)
+??_7CParam_012b23e8@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b1c90=??_7CVtable_012b1c90@@6B@(1) 012b23e8=__lkvft_012b23e8(1)
+??_7CParam_012b2438@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b1c90=??_7CVtable_012b1c90@@6B@(1) 012b2438=__lkvft_012b2438(1)
+??_7CParam_012b283c@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b2834=??_7CVtable_012b2834@@6B@(1) 012b283c=__lkvft_012b283c(1)
+??_7CParam_012b28c8@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b1c90=??_7CVtable_012b1c90@@6B@(1) 012b28c8=__lkvft_012b28c8(1)
+??_7CParam_012b28d0@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b1c90=??_7CVtable_012b1c90@@6B@(1) 012b28d0=__lkvft_012b28d0(1)
+??_7CParam_012b3aac@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b1c90=??_7CVtable_012b1c90@@6B@(1) 012b3aac=__lkvft_012b3aac(1)
+??_7CParam_012b3ab4@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b1c90=??_7CVtable_012b1c90@@6B@(1) 012b3ab4=__lkvft_012b3ab4(1)
+??_7CParam_012b3abc@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b1c90=??_7CVtable_012b1c90@@6B@(1) 012b3abc=__lkvft_012b3abc(1)
+??_7CParam_012b3ba0@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b1c90=??_7CVtable_012b1c90@@6B@(1) 012b3ba0=__lkvft_012b3ba0(1)
+??_7CParam_012b3bf0@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b1c90=??_7CVtable_012b1c90@@6B@(1) 012b3bf0=__lkvft_012b3bf0(1)
+??_7CParam_012b4168@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b4150=??_7CDamageVisitor_00c44dc0@@6B@(1) 012b4168=__lkvft_012b4168(1)
+??_7CParam_012b4170@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b4150=??_7CDamageVisitor_00c44dc0@@6B@(1) 012b4170=__lkvft_012b4170(1)
+??_7CParam_012b4250@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b1c90=??_7CVtable_012b1c90@@6B@(1) 012b4250=__lkvft_012b4250(1)
+??_7CParam_012b4258@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b1c90=??_7CVtable_012b1c90@@6B@(1) 012b4258=__lkvft_012b4258(1)
+??_7CParam_012b4260@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b1c90=??_7CVtable_012b1c90@@6B@(1) 012b4260=__lkvft_012b4260(1)
+??_7CParam_012b44b0@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b44a8=??_7CVtable_012b44a8@@6B@(1) 012b44b0=__lkvft_012b44b0(1)
+??_7CParam_012b4508@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b1c90=??_7CVtable_012b1c90@@6B@(1) 012b4508=__lkvft_012b4508(1)
+??_7CParam_012b4664@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b465c=??_7CVtable_012b465c@@6B@(1) 012b4664=__lkvft_012b4664(1)
+??_7CParam_012b4780@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b1c90=??_7CVtable_012b1c90@@6B@(1) 012b4780=__lkvft_012b4780(1)
+??_7CParam_012b4a58@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b1c90=??_7CVtable_012b1c90@@6B@(1) 012b4a58=__lkvft_012b4a58(1)
+??_7CParam_012b4a60@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b1c90=??_7CVtable_012b1c90@@6B@(1) 012b4a60=__lkvft_012b4a60(1)
+??_7CParam_012b4a68@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b1c90=??_7CVtable_012b1c90@@6B@(1) 012b4a68=__lkvft_012b4a68(1)
+??_7CParam_012b4c70@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b1c90=??_7CVtable_012b1c90@@6B@(1) 012b4c70=__lkvft_012b4c70(1)
+??_7CParam_012b50d4@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b50c4=??_7CVtable_012b50c4@@6B@(1) 012b50d4=__lkvft_012b50d4(1)
+??_7CParam_012b50dc@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b50c4=??_7CVtable_012b50c4@@6B@(1) 012b50dc=__lkvft_012b50dc(1)
+??_7CParam_012b5130@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b1c90=??_7CVtable_012b1c90@@6B@(1) 012b5130=__lkvft_012b5130(1)
+??_7CParam_012b51c8@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b4160=??_7CVtable_012b4160@@6B@(1) 012b51c8=__lkvft_012b51c8(1)
+??_7CParam_012b51d8@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b4160=??_7CVtable_012b4160@@6B@(1) 012b51d8=__lkvft_012b51d8(1)
+??_7CParam_012b52d8@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b1c90=??_7CVtable_012b1c90@@6B@(1) 012b52d8=__lkvft_012b52d8(1)
+??_7CParam_012b5528@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b1c90=??_7CVtable_012b1c90@@6B@(1) 012b5528=__lkvft_012b5528(1)
+??_7CParam_012b5600@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b1c90=??_7CVtable_012b1c90@@6B@(1) 012b5600=__lkvft_012b5600(1)
+??_7CParam_012b7c08@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b1c90=??_7CVtable_012b1c90@@6B@(1) 012b7c08=__lkvft_012b7c08(1)
+??_7CParam_012b7da8@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b1c90=??_7CVtable_012b1c90@@6B@(1) 012b7da8=__lkvft_012b7da8(1)
+??_7CParam_012b7ee8@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b1c90=??_7CVtable_012b1c90@@6B@(1) 012b7ee8=__lkvft_012b7ee8(1)
+??_7CParam_012b7ef0@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b1c90=??_7CVtable_012b1c90@@6B@(1) 012b7ef0=__lkvft_012b7ef0(1)
+??_7CPersistContext_TransferableSubComponentBase@@6B@	no retail address	no object of the link has it any more	
+??_7CPersistContext_TransferableVectorOfSubComponentsGenericType@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7CPixelShaderData@@6B@	several addresses	each store goes to the table at its own address; nothing reaches the name itself	0129d58c=__lkvft_0129d58c(4) 012b2dec=??_7CMorphableNode_00c185b0@@6B@(1)
+??_7CReactionMatch_MRPyramidRetail@@6B@	no retail address	no object of the link has it any more	
+??_7CReleaseVisitor_00c102b0@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b260c=??_7CVtable_012b260c@@6B@(1) 012b2634=__lkvft_012b2634(1)
+??_7CReleasingRoot_00cab120@@6B@	no retail address	no object of the link has it any more	
+??_7CRendererInputPin@@6B@	no retail address	no object of the link has it any more	
+??_7CRendererInputPin@@6BCUnknown@@@	no retail address	no object of the link has it any more	
+??_7CRendererInputPin@@6BIPin@@@	no retail address	no object of the link has it any more	
+??_7CRendererInputPin@@6BIQualityControl@@@	no retail address	no landed row stores it, nothing reaches it	
+??_7CRootA_00c0edf0@@6B@	no retail address	no object of the link has it any more	
+??_7CRootB_00c0edf0@@6B@	no retail address	no object of the link has it any more	
+??_7CRootC_00c0edf0@@6B@	no retail address	no object of the link has it any more	
+??_7CRootD_00c0edf0@@6B@	no retail address	no object of the link has it any more	
+??_7CRoot_00c44eb0@@6B@	no retail address	no object of the link has it any more	
+??_7CSB_Derived_00a22330@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7CSalOutput@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7CScriptDefinitionManager@@6B@	several addresses	each store goes to the table at its own address; nothing reaches the name itself	012b4f84=??_7CAIStateGroupBase_00c3c660@@6B@(1) 012b5a84=??_7CVtable_012b5a84@@6B@(1) 012c2648=__lkvft_012c2648(4)
+??_7CScriptVisitor_00c308a0@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b4c20=??_7CVtable_012b4c20@@6B@(1) 012b4c28=__lkvft_012b4c28(1)
+??_7CSecondBase@@6B@	no retail address	no object of the link has it any more	
+??_7CSliderVisitor_00c37bf0@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b527c=??_7CVtable_012b527c@@6B@(1) 012b5284=__lkvft_012b5284(1)
+??_7CSpawnedFuncPhase3@@6B@	several addresses	each store goes to the table at its own address; nothing reaches the name itself	012ca5e0=??_7CSpawnedFuncBounty@@6B@(2) 012e37bc=__lkvft_012e37bc(1)
+??_7CTBaseSingleton@@6B@	several addresses	each store goes to the table at its own address; nothing reaches the name itself	0123156c=??_7?$CTBaseSingleton@VCEngineManager@@@@6B@(1) 01238c50=??_7?$CTBaseSingleton@VCSkeletalMorphResourceManager@@@@6B@(1) 0129c44c=??_7?$CTBaseSingleton@VCConsole@@@@6B@(1) 0129c75c=??_7?$CTBaseSingleton@VCCodeSectionManager@@@@6B@(3)
+??_7CTCFishingSpot@@6B@	several addresses	each store goes to the table at its own address; nothing reaches the name itself	0126d51c=__lkvft_0126d51c(4) 012b5870=??_7SExpSpendUndo_00c3d7d0@@6B@(1)
+??_7CTCInventoryMap@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7CTCSpotLight@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7CTorrentVisitor_00c0ea70@@6B@	several addresses	each store goes to the table at its own address; the name itself is gone	012b2238=??_7CVtable_012b2238@@6B@(1) 012b2240=__lkvft_012b2240(1)
+??_7CUIStateDef@@6B@	no right copy; verified code refers into the table at 01258780	written from the exe	
+??_7CUIStateDef@NUISystem@@6B@	no right copy; verified code refers into the table at 01258780	written from the exe	
+??_7CUndoBase_00c3d7d0@@6B@	no retail address	no object of the link has it any more	
+??_7CUnknown@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7CUnprovenDef_00f25cb0@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7CUnprovenObject_00c3d8b0@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7CUnprovenObject_00c3d910@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7CUserProfileManager@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7CVertexFormat@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7CVertexStreamFormat@ExternalRetry_00a90fc0@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7CVertexStreamFormat@ExternalRetry_00a91390@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7CVillageTask@@6B@	no retail address	no object of the link has it any more	
+??_7CVtable_012b44b8@@6B@	several addresses	each store goes to the table at its own address; nothing reaches the name itself	012b44a8=??_7CVtable_012b44a8@@6B@(1) 012b44b8=__lkvft_012b44b8(2)
+??_7CVtable_012b44c0@@6B@	several addresses	each store goes to the table at its own address; nothing reaches the name itself	012b44a8=??_7CVtable_012b44a8@@6B@(1) 012b44c0=__lkvft_012b44c0(2)
+??_7CVtable_012b50e4@@6B@	several addresses	each store goes to the table at its own address; nothing reaches the name itself	012b50c4=??_7CVtable_012b50c4@@6B@(1) 012b50e4=__lkvft_012b50e4(2)
+??_7CVtable_012b51d0@@6B@	several addresses	each store goes to the table at its own address; nothing reaches the name itself	012b4160=??_7CVtable_012b4160@@6B@(1) 012b51d0=__lkvft_012b51d0(2)
+??_7CVtable_012b9584@@6B@	several addresses	each store goes to the table at its own address; nothing reaches the name itself	012b89c4=??_7CVtable_012b89c4@@6B@(1) 012b9584=__lkvft_012b9584(2)
+??_7CVtable_012bedccReference@?A0x72185a14@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7CVtable_012bede0Reference@?A0x494da968@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7CVtable_012c3224_Root@@6B@	no retail address	no object of the link has it any more	
+??_7Callback@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7CriteriaCallback@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7IUserCallback@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7PKCTRRedblackTreeBase_00c18b20@@6B@	no retail address	no object of the link has it any more	
+??_7ProbeFileInstallerSingleton@?A0x3172b75b@@6B@	no retail address	no landed row stores it, nothing reaches it	
+??_7T@@6B@	several addresses	each store goes to the table at its own address; nothing reaches the name itself	012354d0=??_7CIVCountedPointeeBase@@6B@(1) 01288230=??_7Mass@@6B@(1) 0129d264=??_7CAllocator@@6B@(1) 012b1a64=??_7CVtable_012b1a64@@6B@(1) 012b1aa0=??_7CVtable_012b1aa0@@6B@(1) 012b1aa8=??_7CVtable_012b1aa8@@6B@(1) 012b1ab0=??_7CVtable_012b7fd0_Base@@6B@(57) 012b1c90=??_7CVtable_012b1c90@@6B@(30) 012b221c=??_7CVtable_012b221c@@6B@(1) 012b2238=??_7CVtable_012b2238@@6B@(1) 012b260c=??_7CVtable_012b260c@@6B@(7) 012b27e0=??_7CVtable_012b27e0@@6B@(1) 012b2834=??_7CVtable_012b2834@@6B@(1) 012b2a40=??_7CVtable_012b2a40@@6B@(1) 012b2db0=??_7CVtable_012b2db0@@6B@(1) 012b2fb8=??_7PKCFileManager@@6B@(2) 012b3420=??_7CVtable_012b3570_Base@@6B@(1) 012b3444=??_7CVtable_012b3444@@6B@(2) 012b3804=??_7CVtable_012b3804@@6B@(2) 012b380c=??_7CVtable_012b380c@@6B@(1) 012b4150=??_7CDamageVisitor_00c44dc0@@6B@(3) 012b4158=??_7CVtable_012b4158@@6B@(1) 012b4160=??_7CVtable_012b4160@@6B@(5) 012b44a8=??_7CVtable_012b44a8@@6B@(3) 012b465c=??_7CVtable_012b465c@@6B@(3) 012b4964=??_7CVtable_012b4964@@6B@(1) 012b496c=??_7CVtable_012b496c@@6B@(1) 012b4974=??_7CVtable_012b4974@@6B@(1) 012b4c20=??_7CVtable_012b4c20@@6B@(1) 012b4e00=??_7CVtable_012b4e00@@6B@(1) 012b4f38=??_7CVtable_012b4f38@@6B@(2) 012b50c4=??_7CVtable_012b50c4@@6B@(3) 012b527c=??_7CVtable_012b527c@@6B@(1) 012b53a0=??_7CVtable_012b53a0@@6B@(1) 012b5868=??_7CTCFishingSpotBase_00c3cb30@@6B@(5) 012b7bac=??_7CVtable_012b7bac@@6B@(1) 012b7d50=??_7CVtable_012b7d50@@6B@(1) 012b7e40=??_7CVtable_012b7e40@@6B@(1) 012b7e48=??_7CVtable_012b7e48@@6B@(2) 012b80ac=??_7CVtable_012b80ac@@6B@(1) 012b89c4=??_7CVtable_012b89c4@@6B@(1) 012b93d4=??_7PKRASlaveObject@@6B@(1) 012beffc=??_7CVtable_012beffc@@6B@(3) 01301cd4=??_7CDynamicObjectHeapBase@@6B@(1)
+??_7bad_alloc@std@@6B@	no retail address	no object of the link has it any more	

@@ -16,7 +16,7 @@ def edit(b, rename=None, moves=None, private=(), away=None, nulls=(), public=Non
     private: external functions that become static, in the form cl gives a static function under /Gy: storage class 3 and, for a COMDAT,
     the selection `no duplicates`. An undefined or weak name whose last use has moved away is taken out: link.exe reports it even without a use.
     away: {(name, section, value) of a variable: name}: its definition, external or file-local, becomes a reference to that external name; the bytes
-    stay unused in the section (for a COMDAT use cut()). public: {(name, section, value) of a file-local variable: external name}. nulls: {(section number, offset)}: the address there becomes a zero word.
+    stay unused in the section (for a COMDAT use cut()). public: {(name, section, value) of a file-local variable or function: external name}. nulls: {(section number, offset)}: the address there becomes a zero word.
     Section numbers, contents and relocation offsets stay as they are."""
     rename, moves = rename or {}, moves or {}
     ob = L.Obj(b)
@@ -50,6 +50,8 @@ def edit(b, rename=None, moves=None, private=(), away=None, nulls=(), public=Non
     for old, to in rename.items():
         struct.pack_into("<8s", out, sp + 18 * here[old], spell(to))
         where[to] = here[old]
+    static = {k: next(i for i, (v, x, c, a) in raw.items() if (name[i], x, v) == k and c == 3) for k in public or {}}
+    where.update({public[k]: i for k, i in static.items()})
     added = 0
 
     def index(nm):
@@ -104,8 +106,8 @@ def edit(b, rename=None, moves=None, private=(), away=None, nulls=(), public=Non
         if len(i) != 1:
             raise ValueError(f"{nm} is not one variable of section {sec}")
         struct.pack_into("<8sIhHBB", out, sp + 18 * i[0], spell(to), 0, 0, struct.unpack_from("<H", b, sp + 18 * i[0] + 14)[0], 2, 0)
-    for (nm, sec, val), to in (public or {}).items():
-        i = next(i for i, (v, x, c, a) in raw.items() if name[i] == nm and x == sec and c == 3 and v == val and not a)
+    for (nm, sec, val), i in static.items():
+        to = public[(nm, sec, val)]
         struct.pack_into("<8s", out, sp + 18 * i, spell(to))
         struct.pack_into("<B", out, sp + 18 * i + 16, 2)
     for k in {k for k, _ in nulls}:
@@ -125,10 +127,11 @@ def edit(b, rename=None, moves=None, private=(), away=None, nulls=(), public=Non
     return bytes(out + new + st)
 
 
-def cut(b, names, word_before=(), alone=False):
+def cut(b, names, word_before=(), alone=False, sections=()):
     """names: external names to take out (leaders of COMDAT sections; sections associated with them, i.e. funclets, exception tables and
     frame data, go too). word_before: tables that get an empty word in front, where retail has the type locator. alone: for variables;
-    what is associated with their section (constructor, start-up pointer) stays and stands for itself. ValueError when a
+    what is associated with their section (constructor, start-up pointer) stays and stands for itself. sections: numbers of sections to
+    take out, whoever leads them. ValueError when a
     section that stays refers to something inside a section that goes."""
     ob = L.Obj(b)
     mach, n, stamp, sp, ns, opt, ch = struct.unpack_from("<HHIIIHH", b, 0)
@@ -142,7 +145,7 @@ def cut(b, names, word_before=(), alone=False):
     secname = lambda k: ob.secs[k - 1][0].rstrip(b"\0").decode("latin-1")
     issec = {i for i, (v, s, c, a) in raw.items() if s > 0 and c == 3 and v == 0 and a and name[i] == secname(s)}
     sel = {raw[i][1]: struct.unpack_from("<HB", sym, 18 * (i + 1) + 12) for i in issec}      # section -> (associated section, selection)
-    gone, pad = set(), {}
+    gone, pad = set(sections), {}
     for i, (v, s, c, a) in raw.items():
         if s > 0 and c == 2 and name[i] in names:
             if v or not ob.secs[s - 1][9] & COMDAT:

@@ -98,6 +98,19 @@ def tables(pe):
     return names, starts
 
 
+def descriptors(pe):
+    """addresses of the type descriptors (`type_info` objects that the compiler makes: table, 0, name). No variable reaches over one"""
+    out = collections.Counter()
+    for nm, lo, vs, rs, rp in pe.secs:
+        if nm in (".rdata", ".data"):
+            for m in re.finditer(rb"\.\?A[VUWTP][^\x00]{1,2000}?@@\x00", pe.b[rp:rp + rs]):
+                t = lo + m.start() - 8
+                if t % 4 == 0 and pe.u32(t + 4) == 0:
+                    out[t] = pe.u32(t)
+    head = collections.Counter(out.values()).most_common(1)
+    return {t for t, v in out.items() if v == head[0][0]} if head else set()
+
+
 def expand(name):
     """`??_7CSprite@NUISystem@@6BCActionParam@1@@` -> the same with the back-reference digit written out (`..CActionParam@NUISystem@@@`),
     the form tables() uses. Names with templates are left alone (their back-references need a full demangler)."""

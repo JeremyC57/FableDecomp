@@ -28,6 +28,9 @@ probe's analysis into its own folder (`coffanon/`); give that path.
 | `gen_data.py` (`pdbdata.py`) | one object with the global data nobody defines, in retail's layout and with its first values; aliases for the names that mean a variable or table somebody has |
 | `check_data.py` | that object and its aliases against retail, from the files on disk: addresses, first values, addresses or numbers, second copies |
 | `test_data.py` | the real linker on the data object with some hundred rows, and deliberate mistakes in both |
+| `gen_reach.py` (`reach.py`, `lk_unreached.cpp`) | what no landed row can reach: takes such code out where it uses a name that nobody supplies; the rest stays open with the path that reaches it |
+| `test_reach.py` | the real linker with `/OPT:REF` keeps exactly what `reach.py` reaches, before and after the cut; deliberate mistakes in the whole link: a reached function taken out, a use of the wrong row or table, a wrong slot, two tables exchanged, a row missing |
+| `open_report.py` | what became of each open name and table, and the list of what is still open with what to do |
 | `test_slots.py` | deliberate mistakes for the scripts of this step (changed byte, changed slot, second address, wrong alias) |
 | `rtti.py` | retail's virtual tables by class name, from the type information in the exe |
 | `vft_census.py` | counts, per table name, the object copies that equal retail's table (generates nothing) |
@@ -41,7 +44,7 @@ python3 $G/uses.py $LP/obj $LP/rows.tsv $LP/self.tsv "$FABLE_EXE" $OUT/names.txt
 python3 $G/gen_implibs.py --exe "$FABLE_EXE" --root $FABLE_ROOT --uses $OUT/uses.tsv --out $OUT/libs \
   --libdir $FABLE_VS2003_LIB --libdir $FABLE_VC71/lib --ordinals $W/wsock32.dll --ordinals $W/oleaut32.dll
 CHECK="--exe $FABLE_EXE --root $FABLE_ROOT --uses $OUT/uses.tsv --unresolved $LP/unresolved.tsv --coff $LP/coff.tsv --rows $LP/rows.tsv
-  --libs $OUT/libs/imports.rsp --lib $FABLE_VS2003_LIB/oldnames.lib"      # quote the exe path if it has spaces
+  --libs $OUT/libs/imports.rsp --lib $FABLE_VS2003_LIB/oldnames.lib --lib <uuid.lib of the VC 7.1 lane>"      # quote the exe path if it has spaces
 python3 $G/check_implibs.py $CHECK --out $OUT/check --link $FABLE_VC71/bin/link.exe
 python3 $G/gen_vendor_objs.py --exe "$FABLE_EXE" --root $FABLE_ROOT --names $OUT/check/names.tsv --out $OUT/vendor
 python3 $G/check_implibs.py $CHECK --lib $OUT/vendor/<each>.obj ... --out $OUT/check_v --link $FABLE_VC71/bin/link.exe
@@ -53,7 +56,7 @@ TEST_OTHER_DLL=$W/oleaut32.dll python3 $G/test_implibs.py $OUT/libs -- $CHECK --
 
 What a refusal means: the name has no evidence, or retail contradicts it. The libraries on disk hold more than retail imports, so the
 real linker resolves some refused names without a message (`__imp__GetLocalTime@4`); only `names.tsv` shows them. They are wrong rows,
-to be fixed in the row. `wrong_uses.tsv` lists calls that use a proven library name where retail calls something else, `wrong_slots.tsv`
+to be fixed in the row (the build copy uses the import that retail has at that address, by an alias). `wrong_uses.tsv` lists calls that use a proven library name where retail calls something else, `wrong_slots.tsv`
 vftables in objects that say `_purecall` where retail has a function, `data_twins.tsv` other names of the C runtime's variables.
 
 Slots, tables and one definition per name, after the steps above (`gen_dropped.py` needs `FABLE_THIRDPARTY` for the zlib and LZO proof;
@@ -95,15 +98,46 @@ exe that belongs to the last PDB (it has a relocation table):
 
 ```
 python3 $G/gen_vars.py $COMMON --objdir $LP/obj --cut $OUT/cut --pdb <Ego_r.pdb> --pdb <FableWin.pdb> --out $OUT/vars        # 4 MB of objects
-python3 $G/gen_data.py $COMMON --objdir $LP/obj --coff $LP/coff.tsv --uses $OUT/uses_all.tsv --alias $OUT/alias --vft $OUT/vft --cut $OUT/cut \
+REACH="$COMMON --objdir $LP/obj --libnames $OUT/check/names.tsv --dropped $OUT/dropped/dropped.tsv $LOOSE"
+python3 $G/gen_reach.py $REACH --objs $OUT/vars/objs.txt --alias $OUT/cut/alias.rsp --list --out $OUT/list        # changes nothing
+python3 $G/gen_data.py $COMMON --unreached $OUT/list/functions.tsv --objdir $LP/obj --coff $LP/coff.tsv --uses $OUT/uses_all.tsv --alias $OUT/alias --vft $OUT/vft --cut $OUT/cut \
   --vars $OUT/vars --open $OUT/link/open.tsv --libnames $OUT/check/names.tsv --dropped $OUT/dropped/dropped.txt $LOOSE $PDB --out $OUT/data
 DATA="--objdir $LP/obj --objs $OUT/data/objs.txt --alias $OUT/data/alias.rsp --libnames $OUT/check/names.tsv"
 python3 $G/check_data.py $COMMON $DATA $LOOSE $PDB --data $OUT/data/data.obj --vars $OUT/vars/vars.tsv --out $OUT/check_data
 python3 $G/test_vars.py --link $FABLE_VC71/bin/link.exe --work <work folder> --cut $OUT/cut --made $OUT/vars <the arguments of check_data.py>
 python3 $G/test_data.py --link $FABLE_VC71/bin/link.exe --work <work folder> <the arguments of check_data.py> \
   -- <the arguments of gen_data.py without --exe and --out>            # without them its last test, on an altered exe, does not run
-python3 $G/check_link.py $COMMON $DATA $LOOSE --dropped $OUT/dropped/dropped.tsv --out $OUT/link_data                     # the new open names
 ```
+
+Last, what nothing reaches (both steps about 40 s; 11 MB of objects). `cl` must be the VC 7.1 RTM one:
+
+```
+(cd $OUT/trap && cp $G/lk_unreached.cpp . && cl /nologo /c /O2 lk_unreached.cpp)
+python3 $G/gen_reach.py $REACH --objs $OUT/data/objs.txt --alias $OUT/data/alias.rsp --trap $OUT/trap/lk_unreached.obj --again $OUT/data/discounted.tsv --out $OUT/reach
+python3 $G/check_link.py $REACH --objs $OUT/reach/objs.txt --alias $OUT/data/alias.rsp --vft $OUT/vft/vft_names.tsv --reach $OUT/reach --out $OUT/link_reach
+python3 $G/test_reach.py --link $FABLE_VC71/bin/link.exe --work <work folder> --reach $OUT/reach --data $OUT/data --cut $OUT/cut -- $REACH --vft $OUT/vft/vft_names.tsv
+python3 $G/open_report.py --before <LINK_OPEN_NOW.tsv of before> --tables <LINK_TABLES_OPEN.tsv> --alias $OUT/alias --cut $OUT/cut --data $OUT/data \
+  --reach $OUT/reach --libnames $OUT/check/names.tsv --link $OUT/link_reach --out $OUT/report
+```
+
+The link takes `$OUT/reach/objs.txt`, `$OUT/data/alias.rsp` and the libraries given to check_implibs.py (uuid.lib is new: two GUIDs of the text services).
+
+What counts as reached. The start is every landed row's own function, the funclets of the thin rows, the start-up pointers, every table written from the
+exe (with all its slots, referred to or not), everything in data.obj (so every function whose address it holds) and the vendor objects. From
+there every relocation is followed, bound as the linker binds it. A table that an object brings itself counts only if something reached refers
+to it, as with `/OPT:REF`; a table that gen_cut.py took out is gone and reaches nothing. Sections that are no COMDAT stay in the image whether reached or not:
+gen_reach.py counts what would be open if they were a start too, and only trapped uses may be among it.
+A function outside that set comes from the scaffolding of a row (inline copies, helper classes). If it uses a name that nobody supplies, its
+section leaves the build copy, with the sections that need it. Where such a use sits in a section that cannot go, it leads to
+`__lk_unreached`, which shows a message and ends the process (`trapped.tsv`). Nothing is trapped without that proof.
+check_link.py `--reach` does not take gen_reach.py's word for it: a function that was cut although something still refers to it comes up as a new
+open name, each row's function must still be there, and the finished link is walked again for the trap.
+
+What stays open is real work: `LINK_STILL_OPEN.tsv` in `rebuild/candidates/manual/naming/link_first/` has the reason, the path from a landed row and what
+a person must do; `LINK_CLOSED.tsv` says how each of the others was closed and names the functions that nothing reaches; `LINK_TABLES_NOW.tsv` does the same for the tables.
+
+link.exe does not search the libraries for the default of a weak name, and gives no message then. So an alias to an import needs a use of its own:
+gen_data.py writes `/INCLUDE` for those, check_link.py counts any other.
 
 `names.tsv` of gen_data.py has the reason for every name that stays open; `gaps.tsv` the words between the names that are zero in the build although
 retail holds an address (or a number that looks like one) there. A row that indexes past the end of its variable would read them.
@@ -116,6 +150,10 @@ Where a retail table starts and ends: every table is stored into an object by `m
 (all 2,665 tables with type information, `rtti.stored`); so the next stored address bounds a table. `tables_norightcopy.tsv` is the list for
 repairing the rows (committed as `rebuild/candidates/manual/naming/link_first/LINK_TABLES.tsv`: names and addresses only;
 `LINK_TABLES_OPEN.tsv` beside it lists the 189 tables whose copy the build takes from an object without a comparison, with the rows that emit them).
+
+A table name that means several tables of retail (a class name used for two classes, a base inside several ones) is bound per store, to the table at
+the address retail stores there; if no settled table stands there it is written as `__lkvft_<address>` (build copy only). All 18,129 stores in
+verified code hold the address of the table they are bound to (at 60702875d4).
 
 Known differences from retail: no type locators (the word before a table is reserved, zero; the exe imports neither `__RTDynamicCast` nor
 `__RTtypeid`). `tables_open.tsv` lists the tables whose object copies stay although none is right, `shared.tsv` the names that several rows claim.
