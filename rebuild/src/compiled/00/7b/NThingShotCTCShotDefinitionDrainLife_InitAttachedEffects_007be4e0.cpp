@@ -47,10 +47,11 @@ public:
     void AttachToThing(CThing& thing, long attachType, const CCharString& helperName, long helperIndex, float offset);   // 0x006E0BE0
     void SetEmitterUpdateParameters(const NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>& parameters);   // 0x006E11A0
 };
-template <class T> inline bool __fastcall IS_THING_ALIVE(const T& thing)
-{
-    return &*thing && !thing->IsDead();
-}
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER   // the copy equals 0x0040DCE0
+#include "engine/ThingAlive.h"
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 class CThingShotDef { public:                          // retail offsets (PDB minus 4)
     unsigned char _pad00[0x48];
     long          AttachedContinuousEffect;             // +0x48 (PDB 0x4c)

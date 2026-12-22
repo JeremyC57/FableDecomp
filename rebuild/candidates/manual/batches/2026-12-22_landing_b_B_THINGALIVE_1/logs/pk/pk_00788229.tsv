@@ -1,0 +1,19 @@
+# leaf ?Trigger@CTCTrapBase@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?StatGetInterfaceType@CTCDPhysicalObstruction@@SI?AW4ETCInterfaceType@@XZ
+EQ	EQ	007890ea	a,b,c	pickany	39	39	y	y	??$GetTCDriver@VCTCDPhysicalObstruction@@@CThing@@QAE_NPAPAVCTCDPhysicalObstruction@@@Z
+EQ	EQ	0040dce0	a,b	pickany	21	21	y	y	??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@UCHitThing@@@@QAEPAUCHitThing@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$CRetailVector@UCHitThing@@@@QAEPAUCHitThing@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@QAEPAV?$CIntelligentPointer@VCThing@@@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@QAEPAV?$CIntelligentPointer@VCThing@@@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z
+EQ	EQ	004cc340	a,b	pickany	36	36	y	y	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z
+EQ	EQ	007512c0	a,b	pickany	25	25	y	y	??$GetTCDriver@VCTCDExplosion@@@CThing@@QAE_NPAPAVCTCDExplosion@@@Z

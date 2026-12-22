@@ -35,7 +35,8 @@
 #include "engine/CDefinitionManager.h"
 #include "engine/CDefClassBase_GetSubDef.h"
 extern const float DELTA_NOTIONAL_ZERO;
-template<class T> inline bool __fastcall IS_THING_ALIVE(const T& thing) { return thing && !thing->IsDead(); }
+#define FABLE_RETAIL_IS_THING_ALIVE
+#include "engine/ThingAlive.h"
 void CThingCreatureBase::ReactToGenericStrike(const CHitParameters& hit_params)
 {
     { const bool& coop=HasTC(TCI_COOP_SPIRIT); if(coop) return; }

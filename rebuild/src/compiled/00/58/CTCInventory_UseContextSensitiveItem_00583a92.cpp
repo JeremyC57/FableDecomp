@@ -43,6 +43,9 @@ public:
     CInterfaceMap m_interfaces;                             // +0x44
     unsigned char _pad4c[0x8c - 0x4c];
     unsigned short DefIndex;                                // +0x8C
+    unsigned char _pad8e[0x91 - 0x8e];
+    bool Dead : 1;                                          // +0x91 bit 0 (engine/CThing.h)
+    bool IsDead() const { return Dead; }                    // ?IsDead@CThing@@QBE_NXZ
     template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
     {
         if (present.test(interfaceType)) {
@@ -57,7 +60,6 @@ public:
         return false;
     }
 };
-template <class T> bool __fastcall IS_THING_ALIVE(const T& thing);   // 0x0040DCE0 IS_THING_ALIVE<CThing*> (landed spelling)
 
 class CTCCarrying { public:
 public:
@@ -70,7 +72,7 @@ public:
 //   side moves onto the shared engine/CContextSensitiveItemDef.h (FABLE_RETAIL_CCONTEXTSENSITIVEITEMDEF_CLASS: its in-class inline StatGetTypeName;
 //   the landed ItemType +0x28 / Slot +0x34 are Ego_r's Type / ExtraData1), CThingBaseDef.h and CDefinitionManager.h: the visible noinline
 //   GETSUBDEF_BODY and GETDEF_GLOBAL_BODY (REREAD SetDynamicCast) are the real bodies, and this TU's optimize("y", off) / ("s", on) gives both
-//   instances the homes' size-mode forms. The TU's other same-TU bodies (LowerBound, IS_THING_ALIVE) stay as landed.
+//   instances the homes' size-mode forms. The TU's own LowerBound body stays as landed; IS_THING_ALIVE is the shared engine/ThingAlive.h body.
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCHARSTRING
@@ -102,7 +104,6 @@ template <class T> struct CRetailVector {                   // STLport vector (1
 // Same-TU stand-ins (see 0x00801A50): with these bodies visible VC7.1 sees that the key, def-pointer and thing
 // addresses do not escape, and packs the frame as retail did (key in the carrying word, the item def and the held
 // thing in the dead argument slot).
-bool IsAlive(const CThing* thing);
 #pragma auto_inline(off)
 // inline + noinline: this TU's copy is pick-any (COMDAT selection 2), as the owners 0x0040F020 / 0x004365B0 and every other landed copy emit it (was a strong selection-1 copy).
 #pragma optimize("ty", on)   // the /O2 body of 0x0040F020 / 0x004365B0 (60 bytes), not this size-mode TU's
@@ -122,12 +123,11 @@ inline __declspec(noinline) const CInterfaceMap::value_type* CInterfaceMap::Lowe
     return it;
 }
 #pragma optimize("", on)
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER       // IS_THING_ALIVE<CThing*> 0x0040DCE0
+#include "engine/ThingAlive.h"
 #pragma optimize("y", off)
 #pragma optimize("s", on)
-template <class T> bool __fastcall IS_THING_ALIVE(const T& thing)
-{
-    return thing != 0 && IsAlive(thing);
-}
 #pragma auto_inline(on)
 
 class CTCBase

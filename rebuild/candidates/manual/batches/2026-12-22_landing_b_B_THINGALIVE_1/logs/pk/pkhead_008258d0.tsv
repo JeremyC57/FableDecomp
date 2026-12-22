@@ -1,0 +1,9 @@
+# leaf ?_M_insert_overflow@?$vector@PAVCThingPhysical@@V?$allocator@PAVCThingPhysical@@@std@@@std@@IAEXPAPAVCThingPhysical@@ABQAV3@ABU__true_type@2@I_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PAVCThingPhysical@@V?$allocator@PAVCThingPhysical@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@PAVCThingPhysical@@V?$allocator@PAVCThingPhysical@@@std@@@std@@IAEXPAPAVCThingPhysical@@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@PAVCThingPhysical@@@std@@QAEPAPAVCThingPhysical@@I@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAVCThingPhysical@@@std@@QAEXPAPAVCThingPhysical@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$fill_n@PAPAVCThingPhysical@@IPAV1@@std@@YAPAPAVCThingPhysical@@PAPAV1@IABQAV1@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@PAVCThingPhysical@@V?$allocator@PAVCThingPhysical@@@std@@@std@@IAEXXZ

@@ -500,10 +500,10 @@ class CWorld {
 public:
     void ResetToFrontEnd();                                          // 0x0049DCC0
 };
-template <class T> __declspec(noinline) bool __fastcall IS_THING_ALIVE(const T& thing)
-{
-    return thing != 0 && !thing->IsDead();
-}
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER   // the copy equals 0x0040DCE0
+#include "engine/ThingAlive.h"
+#pragma optimize("s", on)
 namespace NGameText { class CDataBank; }                             // engine/NGameText_CDataBank.h (pointer parameter only)
 // Ego_r.pdb 0x0054E5E0 + FableWin.pdb ?GFPlayFullScreenXBoxMovie@@YI_NABVCCharString@@KKKKPBVCDataBank@NGameText@@PAVCIEngine@@_NMP6I_NXZPAVCXMVPlayerBuffers@@PAVCWideString@@@Z
 bool __fastcall GFPlayFullScreenXBoxMovie(const CCharString&, unsigned long, unsigned long = 0, unsigned long = 0, unsigned long = 0,

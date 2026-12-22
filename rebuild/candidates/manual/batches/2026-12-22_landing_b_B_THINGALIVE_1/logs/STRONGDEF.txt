@@ -1,0 +1,20 @@
+OUTSIDE	37 pre-existing outside copies listed in OUTSIDE_COPIES.txt
+SAME	1170 identical pick-any copies listed in SAME_COPIES.txt
+HEAD	0041e6d3 (strong) v 0x0042AF9E (pickany): ??$GetSubDef@VCObjectAugmentationsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCObjectAugmentationsDef@@@@@
+HEAD	0041e6d3 (strong) v 0x0042B1A6 (strong): ??$GetSubDef@VCWeaponDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWeaponDef@@@@@Z
+HEAD	0041e6d3 (pickany) v 0x0041C850 (strong): ??0CPixelFormat@@QAE@JJJJ@Z
+HEAD	0041e6d3 (pickany) v 0x0053FD00 (strong): ??1CAction@NUISystem@@QAE@XZ
+HEAD	0041e6d3 (pickany) v 0x00428B10 (strong): ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+HEAD	005c36c2 (pickany) v 0x005CC10E (strong): ??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+HEAD	005c36c2 (pickany) v 0x0042B1A6 (strong): ??$GetSubDef@VCWeaponDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWeaponDef@@@@@Z
+HEAD	005c552c (pickany) v 0x0042B1A6 (strong): ??$GetSubDef@VCWeaponDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWeaponDef@@@@@Z
+HEAD	00667d30 (strong) v 0x00485815 (pickany): ??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z
+HEAD	00cbfb7d (pickany) v 0x00CD2AE2 (strong): ??0CScreenFilterSThingByPass@@QAE@ABU0@@Z
+HEAD	00cbfb7d (pickany) v 0x00905330 (strong): ??0CScriptGameResourceObjectScriptedThingBase@@QAE@ABV0@@Z
+HEAD	00cbfb7d (strong) v 0x00CBFACA (strong): ?CSExtractParameterList@@YIHAAVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@
+HEAD	00cbfb7d (strong) v 0x00CBF9DE (strong): ?CSFindThing@@YI?AVCScriptThing@@ABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThin
+HEAD	00cbfb7d (strong) v 0x00CBF050 (strong): ?CutsceneMacro_ReadLightScene@@YIXAAVCCharString@@0PAE11@Z
+HEAD	00cbfb7d (strong) v 0x00CBEB7E (strong): ?IsCutsceneSkipped@@YI_NXZ
+HEAD	00cbfb7d (strong) v 0x00CBEE0C (strong): ?IsFalse@@YI_NABVCCharString@@@Z
+HEAD	00cbfb7d (strong) v 0x00CBEE5E (strong): ?IsNull@@YI_NABVCCharString@@@Z
+HEAD	00cbfb7d (strong) v 0x00CBEDBA (strong): ?IsTrue@@YI_NABVCCharString@@@Z

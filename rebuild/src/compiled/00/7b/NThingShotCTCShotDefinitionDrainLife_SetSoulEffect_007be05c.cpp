@@ -32,10 +32,11 @@ public:
     void AttachToThing(CThing& thing, long attachType, const CCharString& helperName, long helperIndex, float offset);   // 0x006E0BE0
 };
 
-template <class T> inline bool __fastcall IS_THING_ALIVE(const T& thing)
-{
-    return &*thing && !thing->IsDead();
-}
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER   // the copy equals 0x0040DCE0
+#include "engine/ThingAlive.h"
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 
 namespace NThingShot {
 class CTCShotDefinitionDrainLife : public CTCBase {

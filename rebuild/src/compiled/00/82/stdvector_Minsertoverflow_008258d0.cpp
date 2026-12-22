@@ -1,7 +1,8 @@
-// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len, bool atend) -- (vector<CThingPhysical*>) STLport POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, write fill_len copies of x, memmove the tail unless atend, free the old block, adopt the new one
-// Leaf: ?_M_insert_overflow@?$vector@PAVCThingPhysical@@V?$allocator@PAVCThingPhysical@@@std@@@std@@IAEX
+// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len, bool atend) -- (vector<const CThingPhysical*>) STLport POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, write fill_len copies of x, memmove the tail unless atend, free the old block, adopt the new one
+// Leaf: ?_M_insert_overflow@?$vector@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@IAEXPAPBVCThingPhysical@@ABQBV3@ABU__true_type@2@I_N@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008258D0, 216 bytes (+ int3 padding), thiscall, `ret 14h` (five arguments).
-// Identity: element `CThingPhysical*`; evidence: the landed CThingSearchTools::GetAllThings caller (TContainer = std::vector<CThingPhysical*>); Ego_r holds vector<CThingPhysical*>.
+// Identity: element `const CThingPhysical*`; evidence: its landed caller CThingSearchTools::GetAllThings<const CThingPhysical, std::vector<const CThingPhysical*>, ..>
+//   0x008266E0 (its own name is in the PDBs). Was vector<CThingPhysical*>, which is the twin 0x007A91A0.
 //   Family F007 (32 byte-identical bodies; the same STLport source as family F005, split from it only by the int3 padding):
 //   the manifest label "Std_Vector_Insert_Range" is propagated and wrong (no range is inserted). STLport 4.6 `vector<_Tp>::_M_insert_overflow(pos, x,
 //   const __true_type&, fill_len, atend)` (the protected POD overload, defined in the class body) verbatim.
@@ -89,6 +90,6 @@ protected:
     }
 };
 
-template void vector<CThingPhysical* >::_M_insert_overflow(CThingPhysical**, CThingPhysical* const&, const __true_type&, unsigned int, bool);
+template void vector<const CThingPhysical* >::_M_insert_overflow(const CThingPhysical**, const CThingPhysical* const&, const __true_type&, unsigned int, bool);
 
 } // namespace std

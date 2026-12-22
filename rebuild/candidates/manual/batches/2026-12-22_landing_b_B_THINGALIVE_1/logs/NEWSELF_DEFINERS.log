@@ -1,0 +1,10 @@
+orphan check: 6 symbols to census (--symbols)
+orphan check: 31133 landed candidate objects
+orphan check: preprocessor cache 31132 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 31132 hits, 1 compiled ($S/orphan_cache)
+  ??$GetTCDriver@VCTCDExplosion@@@CThing@@QAE_NPAPAVCTCDExplosion@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??$GetTCDriver@VCTCDPhysicalObstruction@@@CThing@@QAE_NPAPAVCTCDPhysicalObstruction@@@Z: 5 landed objects define or reference it, 5 not cleared
+  ??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z: 176 landed objects define or reference it, 176 not cleared
+  ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z: 270 landed objects define or reference it, 270 not cleared
+  ?_M_insert_overflow@?$vector@PAVCThingPhysical@@V?$allocator@PAVCThingPhysical@@@std@@@std@@IAEXPAPAVCThingPhysical@@ABQAV3@ABU__true_type@2@I_N@Z: 3 landed objects define or reference it, 3 not cleared
+  ?_M_insert_overflow@?$vector@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@IAEXPAPBVCThingPhysical@@ABQBV3@ABU__true_type@2@I_N@Z: 2 landed objects define or reference it, 2 not cleared

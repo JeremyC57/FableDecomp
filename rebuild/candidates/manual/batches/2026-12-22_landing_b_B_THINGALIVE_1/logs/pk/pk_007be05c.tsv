@@ -1,0 +1,19 @@
+# leaf ?SetSoulEffect@CTCShotDefinitionDrainLife@NThingShot@@QAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?__stl_throw_out_of_range@std@@YAXPBD@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?StatGetInterfaceType@CTCDParticleEmitter@@SI?AW4ETCInterfaceType@@XZ
+EQ	EQ	0040dce0	a,b	pickany	21	21	y	y	??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NEQ	NEQ	004a9760	a,b,c	pickany	29	26	y	y	??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?SetPointer@?$CIntelligentPointer@VCThing@@@@AAEXPBVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+NEQ	NEQ	004a96f0	a,b,c	pickany	34	32	y	y	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+NOHOME_NEQ	NOHOME_NEQ	004a9710	nohome	pickany	31	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	y	?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+NEQ	NEQ	00410de0	b,c	pickany	34	63	n	y	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+NEQ	NEQ	004118c0	b	pickany	12	58	n	n	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+NEQ	NEQ	004acb50	a,b	pickany	39	27	y	y	??$GetTCDriver@VCTCDParticleEmitter@@@CThing@@QAE_NPAPAVCTCDParticleEmitter@@@Z

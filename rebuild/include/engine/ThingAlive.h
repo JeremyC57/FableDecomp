@@ -63,5 +63,84 @@ template<> FABLE_FORCEINLINE bool FABLE_FASTCALL IS_THING_ALIVE(const CIntellige
 }
 #endif
 
+#if defined(FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER) \
+    || defined(FABLE_RETAIL_IS_THING_ALIVE_CONSTTHING_SPEED_OWNER) \
+    || defined(FABLE_RETAIL_IS_THING_ALIVE_CREATUREBASE_SPEED_OWNER) \
+    || defined(FABLE_RETAIL_IS_THING_ALIVE_PLAYERCREATURE_SPEED_OWNER) \
+    || defined(FABLE_RETAIL_IS_THING_ALIVE_THINGPTR_SPEED_OWNER)
+// Fidelity: scaffolding, not retail (size-pragma rule 2026-11-20). For a size-optimised row that calls the landed speed-mode owners
+// THING 0x0040DCE0, CONSTTHING 0x00436380, CREATUREBASE 0x005C05C0, PLAYERCREATURE 0x0043DBD0 (21 bytes each) and
+// THINGPTR 0x004CC340 (36 bytes): VC7.1 takes the mode of a template instance at the end of the TU, so the template's own copy there has
+// the size form. Here the same body is an inline explicit specialization in the owner's mode: the copy is pick-any and equals the owner.
+// The argument's class must be complete (THINGPTR: engine/CIntelligentPointer.h with _DEREFERENCE, _GET_ORIGINAL_CHAIN, _COMPARE_NULL_INT).
+// Ends with optimize("", on): the row's own optimize pragma comes after this include.
+#ifdef _MSC_VER
+#pragma optimize("s", off)
+#pragma optimize("ty", on)
+#endif
+#ifdef FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER
+template<> inline
+#if defined(_MSC_VER)
+__declspec(noinline)
+#endif
+bool FABLE_FASTCALL IS_THING_ALIVE(CThing* const& thing) {
+    if(thing!=0) {
+        if(!thing->IsDead()) return true;
+    }
+    return false;
+}
+#endif
+#ifdef FABLE_RETAIL_IS_THING_ALIVE_CONSTTHING_SPEED_OWNER
+template<> inline
+#if defined(_MSC_VER)
+__declspec(noinline)
+#endif
+bool FABLE_FASTCALL IS_THING_ALIVE(const CThing* const& thing) {
+    if(thing!=0) {
+        if(!thing->IsDead()) return true;
+    }
+    return false;
+}
+#endif
+#ifdef FABLE_RETAIL_IS_THING_ALIVE_CREATUREBASE_SPEED_OWNER
+template<> inline
+#if defined(_MSC_VER)
+__declspec(noinline)
+#endif
+bool FABLE_FASTCALL IS_THING_ALIVE(CThingCreatureBase* const& thing) {
+    if(thing!=0) {
+        if(!thing->IsDead()) return true;
+    }
+    return false;
+}
+#endif
+#ifdef FABLE_RETAIL_IS_THING_ALIVE_PLAYERCREATURE_SPEED_OWNER
+template<> inline
+#if defined(_MSC_VER)
+__declspec(noinline)
+#endif
+bool FABLE_FASTCALL IS_THING_ALIVE(CThingPlayerCreature* const& thing) {
+    if(thing!=0) {
+        if(!thing->IsDead()) return true;
+    }
+    return false;
+}
+#endif
+#ifdef FABLE_RETAIL_IS_THING_ALIVE_THINGPTR_SPEED_OWNER
+template<> inline
+#if defined(_MSC_VER)
+__declspec(noinline)
+#endif
+bool FABLE_FASTCALL IS_THING_ALIVE(const CIntelligentPointer<CThing>& thing) {
+    if(thing!=0) {
+        if(!thing->IsDead()) return true;
+    }
+    return false;
+}
+#endif
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+#endif
 #endif
 #endif

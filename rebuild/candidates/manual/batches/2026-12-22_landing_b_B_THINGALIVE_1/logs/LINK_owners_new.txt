@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+005c36c2.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CWeaponDef>(class CDefPointer<class CWeaponDef const> *)const " (??$GetSubDef@VCWeaponDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWeaponDef@@@@@Z) already defined in 0041e6d3.obj
+005c552c.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CWeaponDef>(class CDefPointer<class CWeaponDef const> *)const " (??$GetSubDef@VCWeaponDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWeaponDef@@@@@Z) already defined in 0041e6d3.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_b_B_THINGALIVE_1\lnk_on\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

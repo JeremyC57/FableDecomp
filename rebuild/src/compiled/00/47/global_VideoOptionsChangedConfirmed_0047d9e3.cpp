@@ -10,13 +10,11 @@
 // absent menu calls through null) and homes the LowerBound key in the same frame word; the lookup is the
 // `(it == last || type < it->type) ? last : it` select. Size TU with a frame pointer, as the landed
 // sibling SavedConfirmed 0x0047DB73.
-// Leaf: VideoOptionsChangedConfirmed
+// Leaf: ?VideoOptionsChangedConfirmed@@YIXXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave (stand-in map): the local stand-in map class (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad21[0x44 - 0x21] removed. Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
-#pragma optimize("s", on)
-
 class CTCBase;
 #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
 #include "engine/CVectorMap.h"
@@ -24,13 +22,11 @@ class CTCBase;
 #include "engine/CThing.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-template <class T> bool __fastcall IS_THING_ALIVE(const T& thing);   // 0x0040DCE0 = IS_THING_ALIVE<CThing*> (FableWin ??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z; agentNF16)
-
-// Same-TU stand-ins (as the landed 0x005BE119): with these bodies visible VC7.1 sees that neither the thing's
-// address nor the lookup key escapes, keeps the thing in esi and lets the key share the thing's frame word.
-bool IsAlive(const CThing* thing);
-template <> bool __fastcall IS_THING_ALIVE<CThing*>(CThing* const& thing) { return thing != 0 && IsAlive(thing); }
-#pragma auto_inline(on)
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER     // IS_THING_ALIVE<CThing*> 0x0040DCE0: the owner's body is visible (neither the thing's
+                                                          // address nor the lookup key escapes: thing in esi, the key shares its frame word)
+#include "engine/ThingAlive.h"
+#pragma optimize("s", on)
 
 class CTCInGameMenu {
 public:
@@ -51,7 +47,7 @@ private: public:
 void __fastcall VideoOptionsChangedConfirmed()
 {
     CThing* thing = CMainGameComponent::Get()->m_pPlayerManager->GetMainPlayer().GetPPlayerCharacterThing();
-    if (IS_THING_ALIVE<CThing*>(thing)) {
+    if (IS_THING_ALIVE(thing)) {
         CTCInGameMenu* menu = 0;
         thing->GetTC(TCI_IN_GAME_MENU, &menu);
         menu->ConfirmedVideoOptionsChanged();

@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/58/CTCInventory_UseContextSensitiveItem_00583a92.cpp: 2 declarations added to the local model of CThing, which has a shared header
+NOTE	rebuild/src/compiled/00/8e/CMeleeCombatAbilityDef_IsAbilityValid_008e7040.cpp: 2 declarations added to the local model of CThing, which has a shared header

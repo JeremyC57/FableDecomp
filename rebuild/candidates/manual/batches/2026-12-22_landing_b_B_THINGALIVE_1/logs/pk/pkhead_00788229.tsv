@@ -1,0 +1,11 @@
+# leaf ?Trigger@CTCTrapBase@@IAEXXZ  source_a=yes  
+EQ	EQ	0040dce0	a,b	strong	21	21	y	y	??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z
+NEQ	NEQ	004cc340	a,b	strong	35	36	y	y	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z
+NEQ	NEQ	007512c0	a,b	strong	27	25	y	y	??$GetTCDriver@VCTCDExplosion@@@CThing@@QAE_NPAPAVCTCDExplosion@@@Z
+NEQ	NEQ	007890ea	a,b,c	strong	27	39	y	y	??$GetTCDriver@VCTCDPhysicalObstruction@@@CThing@@QAE_NPAPAVCTCDPhysicalObstruction@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@UCHitThing@@@@QAEPAUCHitThing@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$CRetailVector@UCHitThing@@@@QAEPAUCHitThing@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@QAEPAV?$CIntelligentPointer@VCThing@@@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@QAEPAV?$CIntelligentPointer@VCThing@@@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@QBEIXZ

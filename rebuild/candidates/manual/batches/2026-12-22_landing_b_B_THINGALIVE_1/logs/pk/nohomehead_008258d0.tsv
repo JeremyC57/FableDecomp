@@ -1,0 +1,8 @@
+??$fill_n@PAPAVCThingPhysical@@IPAV1@@std@@YAPAPAVCThingPhysical@@PAPAV1@IABQAV1@@Z
+??$max@I@std@@YAABIABI0@Z
+?_M_clear@?$vector@PAVCThingPhysical@@V?$allocator@PAVCThingPhysical@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@PAVCThingPhysical@@V?$allocator@PAVCThingPhysical@@@std@@@std@@IAEXPAPAVCThingPhysical@@00@Z
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?allocate@?$allocator@PAVCThingPhysical@@@std@@QAEPAPAVCThingPhysical@@I@Z
+?deallocate@?$allocator@PAVCThingPhysical@@@std@@QAEXPAPAVCThingPhysical@@I@Z
+?size@?$vector@PAVCThingPhysical@@V?$allocator@PAVCThingPhysical@@@std@@@std@@QBEIXZ

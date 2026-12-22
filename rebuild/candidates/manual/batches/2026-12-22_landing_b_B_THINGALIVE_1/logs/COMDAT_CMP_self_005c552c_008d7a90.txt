@@ -1,0 +1,8 @@
+selection	2	2	same
+size	36	40	DIFF
+value	0	0	same
+bytes	a938ccb41fa6d1f30823fd09248fee416daad75c	2906b77fe91b8b572a38ebf0f24b608d040c907f	DIFF
+relocs	2	2	same
+  reloc	+4	type 20	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+  reloc	+f	type 20	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+DIFFERENT

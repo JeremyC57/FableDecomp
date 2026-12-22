@@ -38,7 +38,9 @@
 #include "engine/NCreatureMode.h"
 #include "engine/CDefinitionManager.h"
 extern const float DELTA_NOTIONAL_ZERO;
-template<class T> __declspec(noinline) bool __fastcall IS_THING_ALIVE(const T& thing) { return thing && !thing->IsDead(); }
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER   // the copy equals 0x0040DCE0
+#include "engine/ThingAlive.h"
 namespace {
 void __fastcall CreateWeaponHitTargetEffect(const CThing*,const C3DVector&,const C3DVector&,bool,bool,bool);
 }

@@ -19,28 +19,32 @@
 //   pair<CIntelligentPointer<CThing>, long>), ImmuneThings +0x18, PObstruction +0x24, PTrapDef +0x54, Triggered +0x59;
 //   retail CTrapDef ExplosionDefIndex +0x50, PhysicalObstructionDefIndex +0x54 (PDB - 4, the 12-byte STLport map);
 //   CTCDExplosion PhysicsRadius +0x10 (PDB).
-// Shape: the def pointer is a local (edi, re-read for the obstruction index); same-TU noinline stand-ins for
-//   IS_THING_ALIVE and GetTCDriver let VC7.1 pack the things and drivers into one frame word (each driver comes through an
+// Shape: the def pointer is a local (edi, re-read for the obstruction index); the visible bodies of
+//   IS_THING_ALIVE (engine/ThingAlive.h) and GetTCDriver, kept out of line, let VC7.1 pack the things and drivers into one frame word (each driver comes through an
 //   out-parameter in the word of the thing it came from) and the radius and the obstruction driver into a second; the
 //   hit things are walked by iterator, the immune things by index against a size read once, addressed as
 //   `*(begin() + i)` (`lea ecx,[eax+ebx*8]`, i in ebx; an `operator[]` strength-reduces i*8 and spills i), then by
 //   iterator again for the obstruction; the radius is a named float local read before the position; the obstruction
 //   pointer is assigned straight from the thing (the implicit CIntelligentPointer<CThing> temporary's address is re-taken).
-#pragma optimize("y", off)
-#pragma optimize("s", on)
 #include "engine/C3DVector.h"
-class CThing;
-class CBaseObject;
-struct CBaseIntelligentPointer {
-    void*   PData;                                      // +0x04
-    virtual ~CBaseIntelligentPointer();                         // 0x00A01C10
-    CBaseObject* GetPItem() const;                           // 0x00A01B50
-};
-template <class T> class CIntelligentPointer;
-template <> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer { public:  // CIntelligentPointer<CThing>
-    CIntelligentPointer(CThing* thing);                 // 0x004A96F0
-    CIntelligentPointer& operator=(const CIntelligentPointer& other);   // 0x004A9760
-};
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_STLP_BITSET_TEST_DECL                    // std::bitset<274>::test 0x00410DE0 (called by 0x007890EA)
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE      // 0x004A96F0
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_OUTOFLINE    // 0x004A9760
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_CTHING_REGIONLOAD_TCS                    // ??$GetTCDriver@V<T>@@@CThing@@QAE_NPAPAV<T>@@@Z
+#define FABLE_RETAIL_CTHING_GETTCDRIVER_PHYSOBSTRUCTION_SIZE_OWNER   // CThing::GetTCDriver<CTCDPhysicalObstruction> 0x007890EA
+#define FABLE_RETAIL_CTCDPHYSICALOBSTRUCTION_CREATE
+#include "engine/CThing.h"
+#include "engine/CIntelligentPointer.h"
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER       // IS_THING_ALIVE<CThing*> 0x0040DCE0
+#define FABLE_RETAIL_IS_THING_ALIVE_THINGPTR_SPEED_OWNER    // IS_THING_ALIVE<CIntelligentPointer<CThing> > 0x004CC340
+#include "engine/ThingAlive.h"
+
 struct CHitThing {                                      // pair<CIntelligentPointer<CThing>, long>
     CIntelligentPointer<CThing> first;
     long                second;
@@ -60,59 +64,21 @@ public:
     static CThing* __fastcall Create(long defIndex, const C3DVector& position);   // 0x0080C460
     void SetThingAsImmune(CThing& thing);               // 0x0080CBF0
 };
-class CTCDPhysicalObstruction {
-public:
-    static CThing* __fastcall Create(const C3DVector& position, const C3DVector& target, float radius);   // 0x007FD4B0
-    void SetLifeTimeSeconds(float seconds);             // 0x007FD3D0
-    void SetThingToIgnoreObstruction(CThing* thing);    // 0x007898A3
-};
-class CThing {
-public:
-    unsigned char  _pad00[0x28];
-    unsigned long  m_usingBits;                         // +0x28 (driver interface bits)
-    unsigned char  _pad2c[0x5c - 0x2c];
-    void*          PTCDriver;                           // +0x5c
-    unsigned char  _pad60[0x91 - 0x60];
-    unsigned char  m_flags;                             // +0x91 bit 0: dead
-    const C3DVector& GetPos() const;               // 0x004C73D0
-    template <class T> bool GetTCDriver(T** out);       // Ego_r ??$GetTCDriver@V<T>@@@CThing@@QAE_NPAPAV<T>@@@Z: CTCDExplosion 0x007512C0, CTCDPhysicalObstruction 0x007890EA
-};
-#pragma auto_inline(off)
-// Same-TU stand-ins for the out-of-line helpers (bodies as landed): VC7.1 then knows the frame words' addresses do not
-// escape and packs the things, drivers and the radius into two words like retail.
-template <class T> bool __fastcall IS_THING_ALIVE(const T& thing);   // 0x0040DCE0 = IS_THING_ALIVE<CThing*> (FableWin ??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z; agentNF16)
-template <> __declspec(noinline) bool __fastcall IS_THING_ALIVE<CThing*>(CThing* const& thing)        // 0x0040DCE0
+// CThing::GetTCDriver<CTCDExplosion> 0x007512C0 (speed mode, as the landed owner): visible, so VC7.1 packs the things, drivers and the radius into
+// two frame words like retail; an inline specialization, so the copy is pick-any and equals the owner.
+#pragma optimize("s", off)
+#pragma optimize("ty", on)
+template <> inline __declspec(noinline) bool CThing::GetTCDriver<CTCDExplosion>(CTCDExplosion** out)
 {
-    const CThing* p = thing;
-    if (p != 0 && (p->m_flags & 1) == 0)
-        return true;
-    return false;
-}
-template <> __declspec(noinline) bool __fastcall IS_THING_ALIVE<CIntelligentPointer<CThing> >(const CIntelligentPointer<CThing>& pointer)   // 0x004CC340 (Ego_r/FableWin)
-{
-    if (((CThing*)pointer.GetPItem()) != 0) {
-        if ((((CThing*)pointer.GetPItem())->m_flags & 1) == 0)
-            return true;
-    }
-    return false;
-}
-template <> __declspec(noinline) bool CThing::GetTCDriver<CTCDExplosion>(CTCDExplosion** out)                // 0x007512C0
-{
-    if (m_usingBits & 2) {
+    if (UsingComponents._M_w[TCI_EXPLOSION >> 5] & std::bitset<274>::_S_maskbit(TCI_EXPLOSION)) {   // `test byte ptr [ecx+28h],2`
         *out = (CTCDExplosion*)PTCDriver;
         return true;
     }
     return false;
 }
-template <> __declspec(noinline) bool CThing::GetTCDriver<CTCDPhysicalObstruction>(CTCDPhysicalObstruction** out)      // 0x007890EA
-{
-    if (m_usingBits & 0x2000) {
-        *out = (CTCDPhysicalObstruction*)PTCDriver;
-        return true;
-    }
-    return false;
-}
-#pragma auto_inline(on)
+#pragma optimize("", on)
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 class CTrapDef { public:
     unsigned char _pad00[0x50];
     long          ExplosionDefIndex;                    // +0x50
@@ -145,7 +111,7 @@ void CTCTrapBase::Trigger()
     const CTrapDef* def = PTrapDef;
     if (def->ExplosionDefIndex >= 0) {
         CThing* explosion = CTCDExplosion::Create(def->ExplosionDefIndex, ParentThing->GetPos());
-        if (IS_THING_ALIVE<CThing*>(explosion)) {
+        if (IS_THING_ALIVE(explosion)) {
             CTCDExplosion* explosionDriver;
             explosion->GetTCDriver(&explosionDriver);
             for (CHitThing* it = HitThings.begin(); it != HitThings.end(); ++it)
@@ -159,14 +125,14 @@ void CTCTrapBase::Trigger()
                 float radius = explosionDriver->PhysicsRadius;
                 const C3DVector& position = ParentThing->GetPos();
                 CThing* obstruction = CTCDPhysicalObstruction::Create(position, position, radius);
-                if (IS_THING_ALIVE<CThing*>(obstruction)) {
+                if (IS_THING_ALIVE(obstruction)) {
                     PObstruction = obstruction;
                     CTCDPhysicalObstruction* obstructionDriver;
                     obstruction->GetTCDriver(&obstructionDriver);
                     obstructionDriver->SetLifeTimeSeconds(100.0f);
                     for (CIntelligentPointer<CThing>* it = ImmuneThings.begin(); it != ImmuneThings.end(); ++it) {
                         CThing* thing = ((CThing*)it->GetPItem());
-                        if (IS_THING_ALIVE<CThing*>(thing))
+                        if (IS_THING_ALIVE(thing))
                             obstructionDriver->SetThingToIgnoreObstruction(thing);
                     }
                 }

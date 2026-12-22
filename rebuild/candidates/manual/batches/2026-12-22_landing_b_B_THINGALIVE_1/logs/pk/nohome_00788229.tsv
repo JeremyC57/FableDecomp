@@ -1,0 +1,14 @@
+??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ
+?IsDead@CThing@@QBE_NXZ
+?StatGetInterfaceType@CTCDPhysicalObstruction@@SI?AW4ETCInterfaceType@@XZ
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+?begin@?$CRetailVector@UCHitThing@@@@QAEPAUCHitThing@@XZ
+?begin@?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@QAEPAV?$CIntelligentPointer@VCThing@@@@XZ
+?end@?$CRetailVector@UCHitThing@@@@QAEPAUCHitThing@@XZ
+?end@?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@QAEPAV?$CIntelligentPointer@VCThing@@@@XZ
+?size@?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@QBEIXZ
