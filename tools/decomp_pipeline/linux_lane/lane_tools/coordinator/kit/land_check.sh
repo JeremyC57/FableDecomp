@@ -24,6 +24,7 @@
 #   3a SELF_SYMBOLS_DROP.tsv (n12); 3c (tools02i) self_multi_check: one name, one address on self_symbols and descriptive_names; 3b residual-binder census
 #   4. regrade: recheck.py --with-includers ROWS.txt, LANDVERIFY_STRICT_HEADERS=1 + LANDVERIFY_STRICT_LEAF=1 (HDR_AS_HEAD.txt rows with
 #      plain headers): every row MATCH / RELOCATION_MATCH with test PASS, no swept flag or pragma; 4b header equivalence
+#   4c. (2026-12-22) call targets of each row's own function against retail and the homes of the names (kit/calltargets.py); CALLTARGET_OK.tsv
 #   5. pk_all --leaf on every row object: 0 NEQ, and each file's `# leaf` line names the row's own leaf
 #   6. vtgate2 on every row object that defines a ??_7: GATE2 OK, or (VT_ACCEPT.tsv rows) exactly the recorded verdict lines
 #   6b (tools02) strong-definition pre-check: a row object that defines another landed row's self, with one side strong, stops (LNK2005);
@@ -323,6 +324,11 @@ if [ -n "$hp" ]; then mkdir -p $L/rp; python3 $LT/recheck.py $L/rp --with-includ
 ok=$(cat $logs | grep -cE '^[0-9a-f]{8} +(MATCH|RELOCATION_MATCH) +PASS ')
 echo "regrade $ok / $n MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)"; [ "$ok" = "$n" ] || stop "regrade $ok/$n"
 cat $logs | grep -E '^[0-9a-f]{8} +(MATCH|RELOCATION_MATCH)[A-Z_]*\[' && stop "a row won on a swept flag or pragma"
+step 4c
+# 4c. (account B, 2026-12-22) call targets: every reference of a row's own function goes to the retail address its name stands for (home or table
+#     binding). RELOCATION_MATCH does not judge a name without a binding. CALLTARGET_OK.tsv (address symbol reason): a wrong target HEAD has too.
+python3 -I $LC/kit/calltargets.py $NR $L --exe "$FABLE_EXE" > $L/CALLTARGETS.txt 2>&1; rc=$?; grep '^BAD' $L/CALLTARGETS.txt | cut -c1-300 | head -20; tail -1 $L/CALLTARGETS.txt
+[ $rc = 0 ] || stop "a row's own function names another target than retail has"
 step 4b
 # 4b. header equivalence (lane_merge/equiv_check.py, exact text): every landed row whose source or test names a replaced header, or a
 #     header that includes it, preprocesses to the same text against HEAD's and the kit's include trees, except the kit's own rows
