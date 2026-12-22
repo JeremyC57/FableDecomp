@@ -1,0 +1,9 @@
+old_symbol	target
+?GetFollowingEntityList@CGameScriptInterface@@UBE_NABUCScriptThingRef@@AAUCScriptThingVector@@@Z	008a80f0
+??0CBasePin@@QAE@PBGPAUCBaseFilter@@PAUCCritSec@@PAJ0W4PIN_DIRECTION@@@Z	00cab370
+??0CDynamicOutputPin@@QAE@PBGPAUCBaseFilter@@PAUCCritSec@@PAJ0@Z	00cab770
+??0CBaseAllocator@@QAE@PAGPAUIUnknown@@PAJHH@Z	00cabae0
+??0CBasePin@@QAE@PBDPAUCBaseFilter@@PAUCCritSec@@PAJPBGW4PIN_DIRECTION@@@Z	00cac070
+??0CDynamicOutputPin@@QAE@PBDPAUCBaseFilter@@PAUCCritSec@@PAJPBG@Z	00cac300
+??0CBaseAllocator@@QAE@PADPAUIUnknown@@PAJHH@Z	00cac570
+??0CBaseFilter@@QAE@PBDPAUIUnknown@@PAUCCritSec@@ABUGUID@@@Z	00cac830

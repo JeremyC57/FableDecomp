@@ -1,0 +1,17 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00617780	B6	binder	binder	hand_port	??$GetAllLeafThings@VCThingMarker@@V?$list@PBVCThingMarker@@V?$allocator@PBVCThingMarker@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@AAV?$list@PBVCThingMarker@@V?$allocator@PBVCThingMarker@@@std@@@std@@@Z	005fd1d0	
+00618550	B6	binder	binder	hand_port	?_M_insert_overflow@?$vector@VC2DCoordI@@V?$allocator@VC2DCoordI@@@std@@@std@@IAEXPAVC2DCoordI@@ABV3@ABU__false_type@2@I_N@Z	005fd1d0	
+008a80f0	B6	self	self	hand_port	?GetFollowingEntityList@CGameScriptInterface@@UBE_NABVCScriptThing@@AAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z	008a80f0	
+008ab5d0	B6	binder	binder	hand_port	??$__find@PAVCScriptThing@@V1@@std@@YIPAVCScriptThing@@PAV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z	008a80f0	
+008adf90	B6	binder	binder	hand_port	?push_back@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXABVCScriptThing@@@Z	008a80f0	
+00cab370	B6	binder	binder	hand_port	??0CBasePin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z	00cab770	
+00cab770	B6	self	self	hand_port	??0CDynamicOutputPin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z	00cab770	
+00cabae0	B6	self	self	hand_port	??0CBaseAllocator@@QAE@PADPAUIUnknown@@PAJHH@Z	00cabae0	
+00cac070	B6	self	self	hand_port	??0CBasePin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z	00cac070	
+00cac570	B6	self	self	hand_port	??0CBaseAllocator@@QAE@PAGPAUIUnknown@@PAJHH@Z	00cac570	
+00cac830	B6	self	self	hand_port	??0CBaseFilter@@QAE@PBGPAUIUnknown@@PAVCCritSec@@ABU_GUID@@@Z	00cac830	
+00cacb80	B6	binder	binder	hand_port	??0CUnknown@@QAE@PBDPAUIUnknown@@@Z	00cabae0,00cab370	
+00cacc80	B6	binder	binder	hand_port	??0CUnknown@@QAE@PBGPAUIUnknown@@@Z	00cac070,00cac570,00cac830,00cac9d0,00caf230	
+00cab370	B6	self	self	hand_port	??0CBasePin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z	00cab370	
+00cac300	B6	self	self	hand_port	??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z	00cac300	
+00cac070	B6	binder	binder	hand_port	??0CBasePin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z	00cac300	

@@ -1,0 +1,8 @@
+01216f40 LEAFEQ PASS (29 bytes, 4 relocations, map 3 lines); FuncInfo section equal (44 bytes, 3 relocations, local labels aside)
+01216f48 LEAFEQ PASS (29 bytes, 4 relocations, map 3 lines); FuncInfo section equal (44 bytes, 3 relocations, local labels aside)
+01216fa0 LEAFEQ PASS (32 bytes, 4 relocations, map 3 lines); FuncInfo section equal (44 bytes, 3 relocations, local labels aside)
+01216fa8 LEAFEQ PASS (32 bytes, 4 relocations, map 3 lines); FuncInfo section equal (44 bytes, 3 relocations, local labels aside)
+01217080 LEAFEQ PASS (29 bytes, 4 relocations, map 3 lines); FuncInfo section equal (44 bytes, 3 relocations, local labels aside)
+01217088 LEAFEQ PASS (29 bytes, 4 relocations, map 3 lines); FuncInfo section equal (44 bytes, 3 relocations, local labels aside)
+012170c0 LEAFEQ PASS (32 bytes, 4 relocations, map 3 lines); FuncInfo section equal (44 bytes, 3 relocations, local labels aside)
+012170c8 LEAFEQ PASS (32 bytes, 4 relocations, map 3 lines); FuncInfo section equal (44 bytes, 3 relocations, local labels aside)

@@ -26,7 +26,7 @@ Kit kind: FZ2 template-instance rows (generator tinst3). Each row carries its ca
 
 **Reservation check.** `reserved.py --kit` (stock): RESERVED_OK.
 
-**Moves (7).** 00450ff9 split_unknown -> agree_descriptive (its last caller under an old name, 0x004518A0, is in this kit); 004518a0 split_unknown -> agree_descriptive; 004e7772 split_unknown -> agree_std; 00615360 split_unknown -> agree_descriptive; 00827e40 split_unknown -> agree_descriptive; 008501e0 split_unknown -> agree_descriptive; 00a214c0 split_unknown -> agree_descriptive.
+**Moves (9).** 004db795 and 004dba39 split_unknown -> agree_descriptive (their last caller under an old name is in this kit); 00450ff9 split_unknown -> agree_descriptive (its last caller under an old name, 0x004518A0, is in this kit); 004518a0 split_unknown -> agree_descriptive; 004e7772 split_unknown -> agree_std; 00615360 split_unknown -> agree_descriptive; 00827e40 split_unknown -> agree_descriptive; 008501e0 split_unknown -> agree_descriptive; 00a214c0 split_unknown -> agree_descriptive.
 
 **Left.** 0 lines (LEFT.tsv).
 
