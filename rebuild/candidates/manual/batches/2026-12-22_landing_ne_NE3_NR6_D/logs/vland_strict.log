@@ -1,0 +1,71 @@
+addr       parity           behav  name
+00647ab4   RELOCATION_MATCH PASS   Draw
+00c53ad0   RELOCATION_MATCH PASS   SetMemberConst_00c53ad0
+00c56490   RELOCATION_MATCH PASS   vfunc_2
+00c5d5b0   WARN STANDIN_LEAF ??_GCSalMutex@@UAEPAXI@Z (catalog CVtable_012b8fc8::`scalar deleting destructor'; names another function)
+00c5d5b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ca7a10   RELOCATION_MATCH PASS   TailJmp__CEngineLandscapePatch_00cb1890_00ca7a10
+01216230   RELOCATION_MATCH PASS   Unwind@01216230
+01216318   RELOCATION_MATCH PASS   Unwind@01216318
+012173ab   RELOCATION_MATCH PASS   Unwind@012173ab
+
+WINS: 8
+  00647ab4 RELOCATION_MATCH NPlayerGui::CDrawHealth::?Draw@CDrawHealth@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+  00c53ad0 RELOCATION_MATCH _global::??1CReverbConstants@@UAE@XZ
+  00c56490 RELOCATION_MATCH CVtable_012b8c18::?Release@CSalOpenAL@@UAEXXZ
+  00c5d5b0 RELOCATION_MATCH CVtable_012b8fc8::??_GCSalMutex@@UAEPAXI@Z
+  00ca7a10 RELOCATION_MATCH _global::??1?$CGenericList@VCBasePin@@@@QAE@XZ
+  01216230 RELOCATION_MATCH _global::?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ
+  01216318 RELOCATION_MATCH _global::??1CCreatureAction_SummonerFlameSlice@@QAE@XZ
+  012173ab RELOCATION_MATCH _global::??1CMsgThread@@QAE@XZ
+addr       parity           behav  name
+00c33110   RELOCATION_MATCH PASS   TailJmp_InformOfEvent_00c33110
+00c53ae0   WARN STANDIN_LEAF ??_GCReverbConstants@@UAEPAXI@Z (catalog CVtable_012b89c4::ScalarDeletingDestructor; names another function)
+00c53ae0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c56a40   WARN RELOC_NAME: ?ClearEntryPoints@CAudioContext@@QAEXXZ -> 00c55c80 labelled 'CScreenEffectOwner_00c55c80::Reset'
+00c56a40   WARN STANDIN_LEAF ?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z (catalog CAudioContext::Open; names another function)
+00c56a40   RELOCATION_MATCH PASS   Open
+00c6cac0   RELOCATION_MATCH PASS   ~CSalRenderPanDelay
+00cabe00   WARN RELOC_NAME: ??0CBaseList@@QAE@PAG@Z -> 00cb12e0 labelled 'SRecord_00cb12e0::SRecord_00cb12e0'
+00cabe00   WARN STANDIN_LEAF ??0CVsyncCallbackTimer_00cabe00@@QAE@PAUCSource_00cabe00@@PBU0@@Z (catalog CVsyncCallbackTimer::CVsyncCallbackTimer::CVsyncCallbackTimer; address-only name)
+00cabe00   RELOCATION_MATCH PASS   CVsyncCallbackTimer
+01216250   RELOCATION_MATCH PASS   Unwind@01216250
+01217020   RELOCATION_MATCH PASS   Unwind@01217020
+0122ae30   WARN RELOC_NAME: ?g_AutoTinyThunkObject_0143bdb0@@3UAutoTinyThunkTarget@@A -> 0143bdb0 labelled 'g_AudioContext'
+0122ae30   WARN RELOC_NAME: ??1CSalOpenAL@@UAE@XZ -> 00c56370 labelled 'CAudioContext::~CAudioContext'
+0122ae30   WARN STANDIN_LEAF ?GlobalMethodTailThunk_0122ae30@@YIXXZ (catalog _global::Static_CEngineWaterRenderer_Destructor_on_0143bdb0_0122ae30; address-only name)
+0122ae30   RELOCATION_MATCH PASS   Static_CEngineWaterRenderer_Destructor_on_0143bdb0_0122ae30
+
+WINS: 8
+  00c33110 RELOCATION_MATCH _global::??_VCCodaObjectBase@@SAXPAX@Z
+  00c53ae0 RELOCATION_MATCH CVtable_012b89c4::??_GCReverbConstants@@UAEPAXI@Z
+  00c56a40 RELOCATION_MATCH CAudioContext::?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+  00c6cac0 RELOCATION_MATCH CSalRenderPanDelay::??1CSalRenderPanDelay@@UAE@XZ
+  00cabe00 RELOCATION_MATCH CVsyncCallbackTimer::??0CVsyncCallbackTimer_00cabe00@@QAE@PAUCSource_00cabe00@@PBU0@@Z
+  01216250 RELOCATION_MATCH _global::??1CSalOpenAL@@UAE@XZ
+  01217020 RELOCATION_MATCH _global::??0CVsyncCallbackTimer_00cabe00@@QAE@PAUCSource_00cabe00@@PBU0@@Z
+  0122ae30 RELOCATION_MATCH _global::?GlobalMethodTailThunk_0122ae30@@YIXXZ
+addr       parity           behav  name
+00c445b0   MATCH            PASS   sub_00c445b0
+00c55f00   RELOCATION_MATCH PASS   Create_C3DAnimationUtil_00c55f00
+00c5d570   WARN STANDIN_LEAF ??1CSalMutex@@UAE@XZ (catalog CVtable_012b8fc8::CVtable_012b8fc8; names another function)
+00c5d570   RELOCATION_MATCH PASS   CVtable_012b8fc8
+00ca4870   RELOCATION_MATCH PASS   operator_new_00ca4870
+00cb0f10   WARN RELOC_NAME: ?Remove@CNodeList_00cb0f10@@QAEPAUCNode_00cb0f10@@PAPAU2@@Z -> 00cb1380 labelled 'CBaseList::GetNextI'
+00cb0f10   WARN RELOC_NAME: ?Clear@CNodeList_00cb0f10@@QAEXXZ -> 00cb1340 labelled 'CBaseList::RemoveAll'
+00cb0f10   WARN RELOC_NAME: ??1CNodeList_00cb0f10@@QAE@XZ -> 00cb1890 labelled 'CBaseList::~CBaseList'
+00cb0f10   WARN STANDIN_LEAF ??1CMsgThread@@QAE@XZ (catalog CFileInstaller::CFileInstaller::Destructor; names another function)
+00cb0f10   RELOCATION_MATCH PASS   Destructor
+01216258   RELOCATION_MATCH PASS   Unwind@01216258
+012173a0   RELOCATION_MATCH PASS   Unwind@012173a0
+00c6d350   RELOCATION_MATCH PASS   vfunc_0
+
+WINS: 8
+  00c445b0 MATCH _gapscan::?GetEffectiveGain@CCoda2DSource@@UBEMXZ
+  00c55f00 RELOCATION_MATCH _global::?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ
+  00c5d570 RELOCATION_MATCH CVtable_012b8fc8::??1CSalMutex@@UAE@XZ
+  00ca4870 RELOCATION_MATCH _global::??1CCritSec@@QAE@XZ
+  00cb0f10 RELOCATION_MATCH _unattributed::??1CMsgThread@@QAE@XZ
+  01216258 RELOCATION_MATCH _global::??1CSalOpenAL@@UAE@XZ
+  012173a0 RELOCATION_MATCH _global::??1CMsgThread@@QAE@XZ
+  00c6d350 RELOCATION_MATCH CVtable_012bed7c::??_GCSalRenderPanDelay@@UAEPAXI@Z

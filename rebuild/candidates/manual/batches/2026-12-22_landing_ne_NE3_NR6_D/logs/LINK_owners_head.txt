@@ -1,0 +1,11 @@
+rc=145 LNK2005/LNK1169 lines=10
+00c6d350.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c565d0.obj
+00ca7a10.obj : error LNK2005: _Forward already defined in 00c33110.obj
+01216230.obj : error LNK2005: "struct C3DAnimationUtil_00c55f00 * __cdecl Create_C3DAnimationUtil_00c55f00(void)" (?Create_C3DAnimationUtil_00c55f00@@YAPAUC3DAnimationUtil_00c55f00@@XZ) already defined in 00c55f00.obj
+01216250.obj : error LNK2005: "public: virtual __thiscall CAudioContext::~CAudioContext(void)" (??1CAudioContext@@UAE@XZ) already defined in 00c56370.obj
+01216258.obj : error LNK2005: "public: virtual __thiscall CAudioContext::~CAudioContext(void)" (??1CAudioContext@@UAE@XZ) already defined in 00c56370.obj
+01216318.obj : error LNK2005: "public: __thiscall CCreatureAction_SummonerFlameSlice::~CCreatureAction_SummonerFlameSlice(void)" (??1CCreatureAction_SummonerFlameSlice@@QAE@XZ) already defined in 00c5d790.obj
+01217020.obj : error LNK2005: "public: __thiscall CVsyncCallbackTimer_00cabe00::CVsyncCallbackTimer_00cabe00(struct CSource_00cabe00 *,struct CVsyncCallbackTimer_00cabe00 const *)" (??0CVsyncCallbackTimer_00cabe00@@QAE@PAUCSource_00cabe00@@PBU0@@Z) already defined in 00cabe00.obj
+012173a0.obj : error LNK2005: "public: __thiscall CMsgThread::~CMsgThread(void)" (??1CMsgThread@@QAE@XZ) already defined in 00cb0f10.obj
+012173ab.obj : error LNK2005: "public: __thiscall CMsgThread::~CMsgThread(void)" (??1CMsgThread@@QAE@XZ) already defined in 00cb0f10.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_ne_NE3_NR6_D\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

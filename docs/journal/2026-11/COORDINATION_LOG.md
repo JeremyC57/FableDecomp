@@ -3206,3 +3206,10 @@ Class renames: kits that replace an invented class by its real one across its ro
 30 rows: 27 renames (ten destructors, ten deleting destructors, four map destructors with one `clear`, two more) and 3 constructor rows. Gate `KIT_B_DEFDTOR_1_GATES_PASS` at cbeacdba3a, 29 expected moves, none worse.
 Two new headers (engine/COpinionSourceDef.h, engine/CSpecialAbilitiesElectrocutedEffectDef.h), two add-only opt-ins (engine/NUISystem_CUILocaleGraphicsDef.h, engine/CTCCreatureOpinionOfHero.h).
 B's own review: 30 of 30 rows recompiled and match, 70 references with 0 BAD and 0 BAD VALUE, 25 gained copies of landed homes all identical, 10 differing outside copies listed in DIFFCOPY_OK.txt (at HEAD already, none called by code).
+
+## 2026-12-22, B: B_SH_TREEIT_1 handed over
+
+21 rows: iterator steps, `insert_unique`, `_M_insert` and `_M_create_node` functions of five trees and one map operator[] leave their stand-in names. Gate `KIT_B_SH_TREEIT_1_GATES_PASS` at 0942e48c2c, 17 expected moves, none worse.
+Four add-only header opt-ins, off by default (CBulletTimeManager.h, CTCDivineWrath.h, CTCUnholyPower.h, NGraphicAppearance_CTCGraphicAppearance.h). PK_DEBT.tsv books two unreferenced copies in 0x007AE1D0 that differ at HEAD too.
+B's own review: 21 of 21 rows recompiled and match, 103 references with 0 BAD and 0 BAD VALUE, no differing copy gained; 0x007AE870 loses three.
+For about 15 seconds during step 5 a second build ran on the gate's worktree. It was stopped, and B4 checked that all 25 kit files still equalled FILES.tsv and nothing else had been written; the gate was not run again.

@@ -1,0 +1,22 @@
+004c29f0 EQUAL LEAFEQ PASS (79 bytes, 0 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+004c4a20 EQUAL LEAFEQ PASS (73 bytes, 1 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+004c4f70 EQUAL LEAFEQ PASS (201 bytes, 3 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+004c5040 EQUAL LEAFEQ PASS (180 bytes, 3 relocations, map 3 lines) | NEQ at HEAD 0, new 0
+004c5480 EQUAL LEAFEQ PASS (518 bytes, 12 relocations, map 2 lines) | NEQ at HEAD 2, new 0
+004c6e00 EQUAL LEAFEQ PASS (123 bytes, 1 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+0078e650 EQUAL LEAFEQ PASS (79 bytes, 0 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+007929a0 EQUAL LEAFEQ PASS (202 bytes, 5 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+00792a70 EQUAL LEAFEQ PASS (180 bytes, 3 relocations, map 3 lines) | NEQ at HEAD 0, new 0
+00792c40 EQUAL LEAFEQ PASS (518 bytes, 12 relocations, map 2 lines) | NEQ at HEAD 2, new 0
+00793bb0 EQUAL LEAFEQ PASS (79 bytes, 0 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+00797ca0 EQUAL LEAFEQ PASS (202 bytes, 5 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+00797d70 EQUAL LEAFEQ PASS (180 bytes, 3 relocations, map 3 lines) | NEQ at HEAD 0, new 0
+00797f40 EQUAL LEAFEQ PASS (518 bytes, 12 relocations, map 2 lines) | NEQ at HEAD 2, new 0
+007ac970 EQUAL LEAFEQ PASS (79 bytes, 0 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+007ae1d0 EQUAL LEAFEQ PASS (250 bytes, 8 relocations, map 1 lines) | NEQ at HEAD 2, new 2, DEBT CHANGED ??MCCharString@@QBE_NABV0@@Z ??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z
+007ae870 EQUAL LEAFEQ PASS (668 bytes, 20 relocations, map 2 lines) | NEQ at HEAD 5, new 2
+00b95570 EQUAL LEAFEQ PASS (62 bytes, 0 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+00b960c0 EQUAL LEAFEQ PASS (79 bytes, 0 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+00b96e40 EQUAL LEAFEQ PASS (180 bytes, 3 relocations, map 3 lines) | NEQ at HEAD 0, new 0
+00b97370 EQUAL LEAFEQ PASS (518 bytes, 12 relocations, map 2 lines) | NEQ at HEAD 2, new 0
+LEAFEQ 21 rows, 0 not equal

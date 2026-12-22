@@ -1,0 +1,5 @@
+# leaf ??1CMsgThread@@QAE@XZ  source_a=yes  EH funclet slice
+EQ	EQ	00ca4870	a	pickany	8	8	y	y	??1CCriticalSection_00cb0f10@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L356
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L357
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CMsgThread@@QAE@XZ

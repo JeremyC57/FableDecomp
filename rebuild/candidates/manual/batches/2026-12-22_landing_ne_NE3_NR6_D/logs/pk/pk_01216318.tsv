@@ -1,0 +1,8 @@
+# leaf ??1CCreatureAction_SummonerFlameSlice@@QAE@XZ  source_a=yes  EH funclet slice
+EQ	EQ	00c5d570	a,b,c	pickany	17	17	y	y	??1CSalMutex@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CActionBase_00c5d790@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?DoRelease@CCreatureAction_SummonerFlameSlice@@QAEXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1377
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1378
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CCreatureAction_SummonerFlameSlice@@QAE@XZ
+EQ	EQ	00c5d5b0	b,c	pickany	41	41	n	y	??_GCSalMutex@@UAEPAXI@Z

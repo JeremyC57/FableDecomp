@@ -1,0 +1,7 @@
+selection	2	2	same
+size	8	8	same
+value	0	0	same
+bytes	a6c66407dd14f3c456f00d7100c15d3a6234c4f6	a6c66407dd14f3c456f00d7100c15d3a6234c4f6	same
+relocs	1	1	same
+  reloc	+3	type 6	__imp__DeleteCriticalSection@4
+IDENTICAL

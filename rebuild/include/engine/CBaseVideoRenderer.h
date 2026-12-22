@@ -46,9 +46,15 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SE
 #endif
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* event);                              // IAT 0x0143FDE0
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* event);                            // IAT 0x0143FED4
+#ifdef FABLE_RETAIL_CCRITSEC_DTOR
+extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(CRITICAL_SECTION* section);  // IAT 0x0143FDE4
+#endif
 class CCritSec {                                 // wxutil.h
     CRITICAL_SECTION m_CritSec;
 public:
+#ifdef FABLE_RETAIL_CCRITSEC_DTOR
+    ~CCritSec() { DeleteCriticalSection(&m_CritSec); }   // wxutil.h; its out-of-line copy is 0x00CA4870
+#endif
     void Lock() { EnterCriticalSection(&m_CritSec); }
     void Unlock() { LeaveCriticalSection(&m_CritSec); }
 };

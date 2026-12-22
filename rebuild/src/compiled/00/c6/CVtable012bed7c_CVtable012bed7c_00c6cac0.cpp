@@ -7,11 +7,13 @@
 //   destructors 0x00C554E0 / 0x00C55570 and the deleting destructor 0x00C6D350 reach it. Was ??1CVtable_012bed7c@@UAE@XZ.
 // Shape: an empty user destructor of a derived polymorphic class stores its own vtable and tail-jumps to the out-of-line base destructor
 //   (0x00C6E630 ~CSalRender).
-// Flags: /Ob1 (R-NF444-1, the render TUs).
+// Flags: /Ob1
 #define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
 #define FABLE_RETAIL_CSALRENDER_MEMBERS
 #include "engine/CSalRenderPanDelay.h"   // CSalRenderPanDelay (vtable 0x012BED7C) : CSalRender (destructor 0x00C6E630)
 
+#pragma auto_inline(off)  // the deleting destructor 0x00C6D350 of this unit calls the destructor, as retail does
 CSalRenderPanDelay::~CSalRenderPanDelay()
 {
 }
+#pragma auto_inline(on)

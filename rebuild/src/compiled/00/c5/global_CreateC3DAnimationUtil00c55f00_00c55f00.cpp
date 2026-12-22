@@ -1,24 +1,24 @@
-// Create_C3DAnimationUtil_00c55f00() -- `new C3DAnimationUtil_00c55f00` (0x220 bytes through the class operator new @ 0x00C3C360, constructor @ 0x00C71710); EH-framed so a throwing constructor frees the block
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C55F00, oracle length 89 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push 0x220 ; call operator new ; add esp,4 ; mov [esp],eax ; test eax,eax ; mov dword ptr [esp+0Ch],0 ; je null ; mov ecx,eax ; call C3DAnimationUtil_00c55f00::C3DAnimationUtil_00c55f00 ; mov ecx,[esp+4] ; mov fs:[0],ecx ; add esp,10h ; ret ; null: mov ecx,[esp+4] ; xor eax,eax ; mov fs:[0],ecx ; add esp,10h ; ret
-// A factory: `new C3DAnimationUtil_00c55f00` with the class's own `operator new` (@ 0x00C3C360, cdecl, caller
-// cleans the size), the block null-checked, the out-of-line constructor @ 0x00C71710 run on it
-// and returned (null when the allocation failed). The block is kept in the frame because the
-// constructor may throw: EH state 0 covers it and the unwind funclet passes it to the class's
-// `operator delete`. Built under /EHsc (the funclet lands through the funclet pass). The
-// constructor's manifest label names the class when it is unique; sizeof is modelled by an opaque
-// body. One of 3 bodies of this shape.
-struct C3DAnimationUtil_00c55f00 {
+// CSalOpenAL::CreateReverb() -- `new` of the EAX reverb object (0x220 bytes through CodaMalloc, constructor 0x00C71710)
+// Leaf: ?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C55F00, 89 bytes; EH-framed so that a throwing constructor frees the block.
+// Name: descriptive, one source (GameCODA SDK 2.10 CODAApi.lib, SalOpenAL.obj ??_7CSalOpenAL@@6B@): slot 6 of the class table 0x012B8C18.
+// The object's class keeps the constructor's landed name CAudioContextEAX (0x00C71710).
+#define FABLE_RETAIL_CSALOPENAL_CREATE_VOICE
+#define FABLE_RETAIL_CSALOPENAL_VIRTUAL_SLOTS
+#include "engine/CSalOpenAL.h"
+
+extern "C" void* __cdecl CodaMalloc(unsigned int size);   // 0x00C3C360
+extern "C" void __cdecl CodaFree(void* p);                // 0x00C3C370
+class CAudioContextEAX {
     unsigned char _body[0x220];
-    static void* operator new(unsigned int size);   // 0x00C3C360
-    static void operator delete(void* block);
-    C3DAnimationUtil_00c55f00();                               // 0x00C71710
+public:
+    static void* __cdecl operator new(unsigned int size) { return CodaMalloc(size); }
+    static void __cdecl operator delete(void* p) { CodaFree(p); }
+    CAudioContextEAX();                                   // 0x00C71710
 };
 
-C3DAnimationUtil_00c55f00* Create_C3DAnimationUtil_00c55f00()
+CSalBaseReverb* CSalOpenAL::CreateReverb()
 {
-    return new C3DAnimationUtil_00c55f00;
+    return (CSalBaseReverb*)new CAudioContextEAX;
 }

@@ -1,15 +1,6 @@
-class CLandscapeBackgroundPatch { public:
-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
-    void* vftable;
-};
-
-void __fastcall CLandscapeBackgroundPatch_dtor_00c56370(CLandscapeBackgroundPatch* self);
-#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
-
-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
-{
-    CLandscapeBackgroundPatch_dtor_00c56370(self);
-    if (flags & 1)
-        CodaFree(self);
-    return self;
-}
+// CSalOpenAL::`scalar deleting destructor'(unsigned int) -- run the destructor, then operator delete when bit 0 of the flags is set
+// Leaf: ??_GCSalOpenAL@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C565D0.
+// Name: slot 0 of the class table 0x012B8C18; the class is that of the destructor 0x00C56370. Compiler-generated: the copy of that unit.
+// Flags: /EHsc
+#include "../src/compiled/00/c5/CAudioContext_CAudioContext_00c56370.cpp"

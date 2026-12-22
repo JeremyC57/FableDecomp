@@ -1,0 +1,10 @@
+# leaf ??_GCSalOpenAL@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00c3c830	b,c	pickany	7	7	n	n	??1CCodaObjectBase@@UAE@XZ
+EQ	EQ	00c3c840	c	pickany	31	31	n	y	??_GCCodaObjectBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CSalHw@@UAE@XZ
+EQ	EQ	00c56370	a,b,c	strong	175	175	y	y	??1CSalOpenAL@@UAE@XZ
+EQ	ADDR_CONFLICT(NEQ)	01216250	c	strong	175	8	y	y	??1CSalOpenAL@@UAE@XZ
+EQ	ADDR_CONFLICT(NEQ)	01216258	c	strong	175	14	y	y	??1CSalOpenAL@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L870
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L871
+EQ	EQ	01216266	a2	static	10	-	n	y	__ehhandler$??1CSalOpenAL@@UAE@XZ

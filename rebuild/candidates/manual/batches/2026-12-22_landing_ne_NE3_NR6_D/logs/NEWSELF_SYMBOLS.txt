@@ -1,0 +1,15 @@
+??0CSalMutex@@QAE@XZ
+??1?$CGenericList@VCBasePin@@@@QAE@XZ
+??1CCritSec@@QAE@XZ
+??1CReverbConstants@@UAE@XZ
+??1CSalMutex@@UAE@XZ
+??1CSalOpenAL@@UAE@XZ
+??_GCReverbConstants@@UAEPAXI@Z
+??_GCSalMutex@@UAEPAXI@Z
+??_GCSalOpenAL@@UAEPAXI@Z
+??_GCSalRenderPanDelay@@UAEPAXI@Z
+??_VCCodaObjectBase@@SAXPAX@Z
+?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ
+?GetEffectiveGain@CCoda2DSource@@UBEMXZ
+?Release@CSalOpenAL@@UAEXXZ

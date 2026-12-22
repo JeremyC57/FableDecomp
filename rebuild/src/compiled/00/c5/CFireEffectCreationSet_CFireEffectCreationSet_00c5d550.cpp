@@ -1,17 +1,11 @@
-// CFireEffectCreationSet::CFireEffectCreationSet() -- this class's vtable, then the critical section at +4 initialised
-// Leaf: ??0CFireEffectCreationSet@
+// CSalMutex::CSalMutex() -- store the class table, then initialise the critical section at +4
+// Leaf: ??0CSalMutex@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C5D550, length 32 bytes.
-// Callees: KERNEL32 InitializeCriticalSection (IAT 0x0143FEE4). Vtable 0x012B8FC8 (not in rtti-vtables.tsv; the chunk label names the class). Shape: the section
-// address pushed before the vtable store, `this` returned.
-extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* section);   // IAT 0x0143FEE4
-
-class CFireEffectCreationSet { public:                    // vtable 0x012B8FC8
-    virtual void v00();
-    unsigned char m_section[0x18];                 // +0x04: CRITICAL_SECTION
-    CFireEffectCreationSet();
-};
-
-CFireEffectCreationSet::CFireEffectCreationSet()
-{
-    InitializeCriticalSection(m_section);
+// Name: GameCODA SDK, SalMutex.obj: ??0CSalMutex@@QAE@XZ has the same two references. It stores the class table 0x012B8FC8, slot 0 of which is
+//   ??_GCSalMutex 0x00C5D5B0; HEAD's class CFireEffectCreationSet has another table (its label was propagated).
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
+#define FABLE_RETAIL_CSALOUTPUTKS_INLINE_MEMBERS     // the SDK class has it inline: retail emits the copy in several units
+#include "engine/CSalOutputKS.h"
+namespace {   // Fidelity: scaffolding, not retail: the array form takes the constructor's address, so that this object emits it; never called
+void MakeTwo() { CSalMutex mutexes[2]; }
 }
