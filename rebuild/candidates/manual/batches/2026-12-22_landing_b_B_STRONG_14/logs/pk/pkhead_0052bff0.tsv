@@ -1,0 +1,10 @@
+# leaf ??4?$vector@UCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@X_0052bff0@@@std@X_0052bff0@@QAEAAU012@ABU012@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??0CEntityScriptInfo@CEntityRuntimePersistence@NThingManager@X_0052bff0@@QAE@ABU0123@@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??4CEntityScriptInfo@CEntityRuntimePersistence@NThingManager@X_0052bff0@@QAEAAU0123@ABU0123@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@X_0052bff0@@QAE@XZ
+NEQ	NEQ	0052bb40	a	pickany	79	145	y	y	??$uninitialized_copy@U__false_type@X_0052bff0@@@X_0052bff0@@YIPAUCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@0@PAU1230@00ABU__false_type@0@@Z
+EQ	EQ	0052b5e0	a	pickany	91	91	y	y	??$copy@U__false_type@X_0052bff0@@@X_0052bff0@@YIPAUCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@0@PAU1230@00ABU__false_type@0@_N@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1CEntityScriptInfo@CEntityRuntimePersistence@NThingManager@X_0052bff0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??_GCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@X_0052bff0@@QAEPAXI@Z
+NEQ	NEQ	0052bd70	a,b	pickany	43	51	y	y	??$destroy@U__false_type@X_0052bff0@@@X_0052bff0@@YIXPAUCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@0@0ABU__false_type@0@@Z

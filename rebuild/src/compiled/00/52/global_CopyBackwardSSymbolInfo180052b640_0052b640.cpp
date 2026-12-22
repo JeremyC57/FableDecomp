@@ -1,34 +1,20 @@
-// _global::CopyBackward_SSymbolInfo18_0052b640(SSymbolInfo18* first, SSymbolInfo18* last, SSymbolInfo18* result, SRandomAccessIteratorTag, long*) -- SGI __copy_backward over 24-byte {CCharString, 12-byte vector, long, byte} records: counted backward copy, returns the moved-back result
-// Leaf: CopyBackward_SSymbolInfo18_0052b640
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0052B640, length 91 bytes (+ int3 padding), `ret 0Ch`.
-// Callees: CCharString::operator= @ 0x0099EFB0, the vector's operator= @ 0x005295B0 (catalog "std::vector_assign_buffer").
-// Shape: SGI-STL `__copy_backward(first, last, result, random_access_iterator_tag, Distance*)` -- `for (n = last - first;
-// n > 0; --n) *--result = *--last;`, the moved-back result returned (landed 0x00517430 family). /Gr TU (__fastcall: first
-// in ecx, last in edx, result + the two tags on the stack, `ret 0Ch`). The element's implicit operator= is inlined
-// memberwise: the CCharString, the vector at +4, then the word +0x10 and the byte +0x14 (scheduled after the `dec ebx`).
-// Label correction: the catalog's `_Copy_backward<CSymbolMap::CSymbolInfo*>` is propagated; member names are descriptive.
-class CCharString { public:
-    void* m_pData;                               // +0x00
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-};
-struct SVector_005295b0 {                       // 12 bytes
-    void* m_first;
-    void* m_last;
-    void* m_end;
-    SVector_005295b0& operator=(const SVector_005295b0& other);   // 0x005295B0
-};
-struct SSymbolInfo18 {                          // 24 bytes
-    CCharString m_name;                          // +0x00
-    SVector_005295b0 m_values;                   // +0x04
-    long m_type;                                 // +0x10
-    bool m_flag;                                 // +0x14
-};
-
-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
-
-SSymbolInfo18* __fastcall CopyBackward_SSymbolInfo18_0052b640(SSymbolInfo18* first, SSymbolInfo18* last, SSymbolInfo18* result, SRandomAccessIteratorTag category, long* distance)
-{
-    for (long n = last - first; n > 0; --n)
-        *--result = *--last;
-    return result;
-}
+// std::__copy_backward(CEntityScriptInfo* first, last, result, const random_access_iterator_tag&, int*) -- STLport backward copy of entity script persistence records (24 bytes)
+// Leaf: ??$__copy_backward@PAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@PAV123@H@std@@YIPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@PAV123@00ABUrandom_access_iterator_tag@0@PAH@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0052B640, length 91 bytes (+ int3 padding), `__fastcall`, `ret 0Ch`.
+// Callees: CCharString::operator= @ 0x0099EFB0, CArray<unsigned char>::operator= @ 0x005295B0 (the implicit operator= of the element is inline).
+// Caller: 0x0052C300 (_M_fill_insert).
+// Form: explicit instantiation of the shared template on the real element type.
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+#define FABLE_RETAIL_STLP_FILL_NOINLINE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+#define FABLE_RETAIL_CCHARSTRING
+#include "stlport/fable_containers.h"
+#include "engine/NThingManager_CEntityRuntimePersistence.h"
+typedef NThingManager::CEntityRuntimePersistence::CEntityScriptInfo TElement;
+template TElement* __fastcall std::__copy_backward<TElement*,TElement*,int>(TElement*, TElement*, TElement*, const std::random_access_iterator_tag&, int*);

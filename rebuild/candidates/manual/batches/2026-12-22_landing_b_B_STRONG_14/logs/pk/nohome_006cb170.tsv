@@ -1,0 +1,16 @@
+??$_Construct@VCCompositeBlendDesc@@V1@@std@@YAXPAVCCompositeBlendDesc@@ABV1@@Z
+??$_Destroy@PAVCCompositeBlendDesc@@@std@@YAXPAVCCompositeBlendDesc@@0@Z
+??$_Destroy@VCCompositeBlendDesc@@@std@@YAXPAVCCompositeBlendDesc@@@Z
+??$__destroy@PAVCCompositeBlendDesc@@V1@@std@@YAXPAVCCompositeBlendDesc@@00@Z
+??$__destroy_aux@PAVCCompositeBlendDesc@@@std@@YAXPAVCCompositeBlendDesc@@0ABU__false_type@0@@Z
+??0?$_STLP_alloc_proxy@PAVCCompositeBlendDesc@@V1@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV?$allocator@VCCompositeBlendDesc@@@1@PAVCCompositeBlendDesc@@@Z
+??0?$allocator@VCCompositeBlendDesc@@@std@@QAE@ABV01@@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCCompositeBlendDesc@@V1@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@XZ
+??1?$allocator@VCCompositeBlendDesc@@@std@@QAE@XZ
+??1?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@XZ
+?allocate@?$allocator@VCCompositeBlendDesc@@@std@@QAEPAVCCompositeBlendDesc@@IPBX@Z
+?deallocate@?$allocator@VCCompositeBlendDesc@@@std@@QAEXPAVCCompositeBlendDesc@@I@Z
+?get_allocator@?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QBE?AV?$allocator@VCCompositeBlendDesc@@@2@XZ
+?size@?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QBEIXZ

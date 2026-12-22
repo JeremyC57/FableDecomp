@@ -1,0 +1,13 @@
+??0?$_STLP_alloc_proxy@VCCompositeBlendDesc@@@@QAE@ABU?$allocator@VCCompositeBlendDesc@@@@PAVCCompositeBlendDesc@@@Z
+??0?$_Vector_base@VCCompositeBlendDesc@@@@QAE@IABU?$allocator@VCCompositeBlendDesc@@@@@Z
+??0?$allocator@VCCompositeBlendDesc@@@@QAE@XZ
+??0?$vector@VCCompositeBlendDesc@@@@QAE@ABU0@@Z
+??0CEngineTextureDecal@@QAE@ABV0@@Z
+??0SDecalEntry@@QAE@ABU0@@Z
+??0SLongPair@@QAE@ABU0@@Z
+??0__false_type@@QAE@XZ
+?__pop_heap_aux@@YAXPAUSDecalEntry@@00UCKeyPairCompareLess@@@Z
+?allocate@?$allocator@VCCompositeBlendDesc@@@@QAEPAVCCompositeBlendDesc@@I@Z
+?get_allocator@?$vector@VCCompositeBlendDesc@@@@QBE?AU?$allocator@VCCompositeBlendDesc@@@@XZ
+?pop_heap@@YAXPAUSDecalEntry@@0UCKeyPairCompareLess@@@Z
+?size@?$vector@VCCompositeBlendDesc@@@@QBEIXZ

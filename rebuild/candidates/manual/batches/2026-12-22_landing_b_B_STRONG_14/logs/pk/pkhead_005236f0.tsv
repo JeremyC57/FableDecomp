@@ -1,0 +1,8 @@
+# leaf ?Clear@CEntityRuntimePersistence@NThingManager@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SMoveTag_005236f0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SAllocatorTag_005236f0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	?Clear@CArray_EntityScriptInfo@NThingManager@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?_Root@CRetailDeadEntityMap@NThingManager@@QAEAAPAUSDeadEntityNode@2@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?_Lmost@CRetailDeadEntityMap@NThingManager@@QAEAAPAUSDeadEntityNode@2@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?_Rmost@CRetailDeadEntityMap@NThingManager@@QAEAAPAUSDeadEntityNode@2@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?clear@CRetailDeadEntityMap@NThingManager@@QAEXXZ

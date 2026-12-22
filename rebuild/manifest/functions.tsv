@@ -9081,7 +9081,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0052b4e0	_Construct	std	__fastcall	void	3	allocator<NThingManager::CEntityRuntimePersistence::CEntityScriptInfo> *,CEntityScriptInfo *,CEntityScriptInfo *	1	yes	accepted									
 0052b510	__uninitialized_fill_n	std	unknown	undefined	0		0	yes	accepted									
 0052b5e0	__copy<const CEntityScriptInfo*, CEntityScriptInfo*, int>	std	__fastcall	CRegister *	4	CRegister *,CRegister *,CRegister *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
-0052b640	CopyBackward_SSymbolInfo18_0052b640	_global	__fastcall	CSymbolInfo *	4	CSymbolInfo *,CSymbolInfo *,CSymbolInfo *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+0052b640	__copy_backward	std	__fastcall	CSymbolInfo *	4	CSymbolInfo *,CSymbolInfo *,CSymbolInfo *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 0052b6a0	_M_range_insert<std::_Rb_tree_iterator<CCharString,std::_Const_traits<CCharString> >>	std::vector<CCharString>	__thiscall	void	5	std::vector<CCharString> *,CCharString *,std::_Rb_tree_iterator<CCharString,std::_Const_traits<CCharString> >,std::_Rb_tree_iterator<CCharString,std::_Const_traits<CCharString> >,std::forward_iterator_tag const &	1	yes	accepted									
 0052b860	~CStringAndBuffer_0052b860	_unattributed	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted									
 0052b8b0	operator[]	std::map<unsigned __int64, pair<CCharString, CWideString> >	unknown	undefined	0		0	yes	accepted									
@@ -9094,10 +9094,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0052bea0	resize	std::vector<CThingTypeInfo>	__thiscall	void	2	vector<CVectorMap<unsigned_long,CRandomAppearanceMorph::CTextureMorph,CKeyPairCompareLess<unsigned_long,CRandomAppearanceMorph::CTextureMorph>_>,std::allocator<CVectorMap<unsigned_long,CRandomAppearanceMorph::CTextureMorph,CKeyPairCompareLess<unsigned_long,CRandomAppearanceMorph::CTextureMorph>_>_>_> *,uint	1	yes	accepted									
 0052bf50	resize	std::vector<CThingTypeInfo, std::allocator<CThingTypeInfo>>	__thiscall	void	3	CPersistContext_TransferableComponent<CIntelligentPointer<CThing>_> *,CPersistContext *,CStringParser *	1	yes	accepted									
 0052bff0	operator=	std::vector<NThingManager::CEntityRuntimePersistence::CEntityScriptInfo>	unknown	undefined	0		0	yes	accepted									
-0052c150	InsertGrow_0052c150	STL::Vector24_symbol24	unknown	undefined	0		0	yes	accepted									
-0052c300	_M_fill_insert	std::vector<SSymbolEntry>	unknown	undefined	0		0	yes	accepted									
-0052c4b0	~CKeyedTablePair	CKeyedTablePair	__thiscall	void	1	CEngineScreenEffectOutlineGlow *	1	yes	accepted									
-0052c580	DeallocateMemory	CArray<NThingManager::CEntityScriptInfo>	__thiscall	void	1	CArray<std::pair<unsigned_long,CDefClassBase::CSubDefInfo>_> *	1	yes	accepted									
+0052c150	_M_insert_overflow	std::vector<NThingManager::CEntityRuntimePersistence::CEntityScriptInfo>	unknown	undefined	0		0	yes	accepted									
+0052c300	_M_fill_insert	std::vector<NThingManager::CEntityRuntimePersistence::CEntityScriptInfo>	unknown	undefined	0		0	yes	accepted									
+0052c4b0	~CEntityRuntimePersistence	NThingManager::CEntityRuntimePersistence	__thiscall	void	1	CEngineScreenEffectOutlineGlow *	1	yes	accepted									
+0052c580	DeallocateMemory	CArray<NThingManager::CEntityRuntimePersistence::CEntityScriptInfo>	__thiscall	void	1	CArray<std::pair<unsigned_long,CDefClassBase::CSubDefInfo>_> *	1	yes	accepted									
 0052c610	`scalar deleting destructor'	CThingManager	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\52\CLandscapeBackgroundPatch_vectordeletingdestructor_0052c610.cpp
 0052c630	resize	std::vector<NThingManager::CEntityRuntimePersistence::CEntityScriptInfo, std::allocator<NThingManager::CEntityRuntimePersistence::CEntityScriptInfo>>	__thiscall	void	3	vector<CTCInventoryMap::CUIMiniMapMarker,std::allocator<CTCInventoryMap::CUIMiniMapMarker>_> *,uint,CUIMiniMapMarker	1	yes	accepted									
 0052c6a0	resize	std::vector<NThingManager::CEntityRuntimePersistence::CEntityScriptInfo, std::allocator<NThingManager::CEntityRuntimePersistence::CEntityScriptInfo>>	__thiscall	void	1	CThingDeadCreature *	1	yes	accepted									

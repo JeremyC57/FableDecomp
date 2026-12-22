@@ -1,0 +1,28 @@
+addr       parity           behav  name
+0052b510   RELOCATION_MATCH PASS   __uninitialized_fill_n
+0052bd70   RELOCATION_MATCH PASS   __destroy_aux<CEntityScriptInfo*>
+009f0d90   WARN SHARED_HEADER_AVAILABLE CCodeSectionManager (engine/CCodeSectionManager.h)
+009f0d90   MATCH            PASS   find
+
+WINS: 3
+  0052b510 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@IV123@@std@@YIPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@PAV123@IABV123@ABU__false_type@0@@Z
+  0052bd70 RELOCATION_MATCH std::??$__destroy_aux@PAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@@std@@YIXPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@0ABU__false_type@0@@Z
+  009f0d90 MATCH std::_Rb_tree<unsigned long,std::pair<const unsigned long, CCodeSectionManager::CSectionDesc >,std::_Select1st<std::pair<const unsigned long, CCodeSectionManager::CSectionDesc > >,std::less<unsigned long >,std::allocator<std::pair<const unsigned long, CCodeSectionManager::CSectionDesc > > >::??$find@K@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@1@ABK@Z
+addr       parity           behav  name
+0052bbe0   RELOCATION_MATCH PASS   __uninitialized_copy<const CEntityScriptInfo*, CEntityScriptInfo*>
+0052c580   RELOCATION_MATCH PASS   DeallocateMemory
+00bef350   RELOCATION_MATCH PASS   sort_heap
+
+WINS: 3
+  0052bbe0 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@PAV123@@std@@YIPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@PAV123@00ABU__false_type@0@@Z
+  0052c580 RELOCATION_MATCH CArray<NThingManager::CEntityRuntimePersistence::CEntityScriptInfo>::?DeallocateMemory@?$CArray@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@@@QAEXXZ
+  00bef350 RELOCATION_MATCH std::??$sort_heap@PAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@std@@YIXPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@0@0V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@Z
+addr       parity           behav  name
+0052bca0   RELOCATION_MATCH PASS   fill
+006cb170   RELOCATION_MATCH PASS   __uninitialized_fill_n
+0122a940   RELOCATION_MATCH PASS   $E2
+
+WINS: 3
+  0052bca0 RELOCATION_MATCH std::??$fill@PAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@V123@@std@@YIXPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@0ABV123@@Z
+  006cb170 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAVCEngineTextureMorph@@IV1@@std@@YIPAVCEngineTextureMorph@@PAV1@IABV1@ABU__false_type@0@@Z
+  0122a940 RELOCATION_MATCH _global::_$E2

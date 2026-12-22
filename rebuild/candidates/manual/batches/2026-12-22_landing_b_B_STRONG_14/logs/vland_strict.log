@@ -1,0 +1,28 @@
+addr       parity           behav  name
+005236f0   WARN RELOC_NAME: ?_M_erase@?$_Rb_tree@_KU?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@U?$_Select1st@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@Z -> 00527860 labelled '_unattributed::FreeTree_CTreeOwner_00527860'
+005236f0   RELOCATION_MATCH PASS   Clear
+0052c150   RELOCATION_MATCH PASS   _M_insert_overflow
+009f0240   RELOCATION_MATCH PASS   GetSectionDesc
+
+WINS: 3
+  005236f0 RELOCATION_MATCH NThingManager::CEntityRuntimePersistence::?Clear@CEntityRuntimePersistence@NThingManager@@QAEXXZ
+  0052c150 RELOCATION_MATCH std::vector<NThingManager::CEntityRuntimePersistence::CEntityScriptInfo>::?_M_insert_overflow@?$vector@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@V?$allocator@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@@std@@@std@@IAEXPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@ABV345@ABU__false_type@2@I_N@Z
+  009f0240 RELOCATION_MATCH CCodeSectionManager::?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z
+addr       parity           behav  name
+0052b640   RELOCATION_MATCH PASS   __copy_backward
+0052c300   RELOCATION_MATCH PASS   _M_fill_insert
+009f03b0   WARN RELOC_NAME: ?erase@?$map@KUCSectionDesc@CCodeSectionManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@4@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@2@@Z -> 009f0e80 labelled '_global::RBTree_RemoveNode'
+009f03b0   RELOCATION_MATCH PASS   DeregisterSection
+
+WINS: 3
+  0052b640 RELOCATION_MATCH std::??$__copy_backward@PAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@PAV123@H@std@@YIPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@PAV123@00ABUrandom_access_iterator_tag@0@PAH@Z
+  0052c300 RELOCATION_MATCH std::vector<NThingManager::CEntityRuntimePersistence::CEntityScriptInfo>::?_M_fill_insert@?$vector@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@V?$allocator@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@@std@@@std@@QAEXPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@IABV345@@Z
+  009f03b0 RELOCATION_MATCH CCodeSectionManager::?DeregisterSection@CCodeSectionManager@@QAEXVCCharString@@@Z
+addr       parity           behav  name
+0052bff0   RELOCATION_MATCH PASS   operator=
+0052c4b0   WARN RELOC_NAME: ?_M_erase@?$_Rb_tree@_KU?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@U?$_Select1st@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@Z -> 00527860 labelled '_unattributed::FreeTree_CTreeOwner_00527860'
+0052c4b0   RELOCATION_MATCH PASS   ~CEntityRuntimePersistence
+
+WINS: 2
+  0052bff0 RELOCATION_MATCH std::vector<NThingManager::CEntityRuntimePersistence::CEntityScriptInfo>::??4?$vector@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@V?$allocator@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@@std@@@std@@QAEAAV01@ABV01@@Z
+  0052c4b0 RELOCATION_MATCH NThingManager::CEntityRuntimePersistence::??1CEntityRuntimePersistence@NThingManager@@QAE@XZ

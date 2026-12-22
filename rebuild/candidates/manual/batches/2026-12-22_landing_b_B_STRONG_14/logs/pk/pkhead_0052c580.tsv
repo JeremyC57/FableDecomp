@@ -1,0 +1,6 @@
+# leaf ?DeallocateMemory@?$CArray@UCEntityScriptInfo@@@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SCopyTag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?capacity@?$CArray@UCEntityScriptInfo@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?erase@?$CArray@UCEntityScriptInfo@@@@QAEXPAUCEntityScriptInfo@@0@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??$Exchange@PAUCEntityScriptInfo@@@@YAPAUCEntityScriptInfo@@AAPAU0@PAU0@@Z

@@ -1,0 +1,9 @@
+selection	2	2	same
+size	145	145	same
+value	0	0	same
+bytes	1282c65e5c4250da3096e76bd86e0331b5e605b5	1282c65e5c4250da3096e76bd86e0331b5e605b5	same
+relocs	3	3	same
+  reloc	+20	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+3d	type 20	_malloc
+  reloc	+5f	type 20	_memmove
+IDENTICAL

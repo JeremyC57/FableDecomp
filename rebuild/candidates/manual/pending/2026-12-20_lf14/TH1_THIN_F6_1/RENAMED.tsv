@@ -19,3 +19,5 @@ old_symbol	target
 ?CopyBackward_CElement12_0075b8d0_00bcd850@@YIPAUCElement12_0075b8d0@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	00bcd850
 ?Copy_CElement12_0075b8d0_00bcd950@@YIPAUCElement12_0075b8d0@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	00bcd950
 ?InsertUnique_CRetailTree_00be0bf0@CRetailTree_00be0bf0@@QAE?AUSPairIB@@ABUSValue@@@Z	00be0bf0
+??$__uninitialized_copy@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@@std@@YIPAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@PBV12@0PAV12@ABU__false_type@0@@Z	00708b60
+??$__uninitialized_fill_n@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@@std@@YIPAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@PAV12@IABV12@ABU__false_type@0@@Z	00708ba0

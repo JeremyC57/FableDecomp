@@ -1,0 +1,9 @@
+??$_Construct@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@V123@@std@@YAXPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@ABV123@@Z
+??$_Destroy@PAE@std@@YAXPAE0@Z
+??$__destroy@PAEE@std@@YAXPAE00@Z
+??$__destroy_aux@PAE@std@@YAXPAE0ABU__true_type@0@@Z
+??0CEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@QAE@ABV012@@Z
+??1?$_STLP_alloc_proxy@PAEEV?$allocator@E@std@@@std@@QAE@XZ
+??1?$allocator@E@std@@QAE@XZ
+?allocate@?$allocator@E@std@@QAEPAEIPBX@Z
+?deallocate@?$allocator@E@std@@QAEXPAEI@Z

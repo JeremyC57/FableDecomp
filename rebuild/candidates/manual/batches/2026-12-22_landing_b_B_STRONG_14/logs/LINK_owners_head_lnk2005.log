@@ -1,0 +1,1 @@
+0122a940.obj : error LNK2005: "private: struct CCodeSectionManager::CSectionDesc & __thiscall CCodeSectionManager::GetSectionDesc(unsigned long)" (?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z) already defined in 009f0240.obj

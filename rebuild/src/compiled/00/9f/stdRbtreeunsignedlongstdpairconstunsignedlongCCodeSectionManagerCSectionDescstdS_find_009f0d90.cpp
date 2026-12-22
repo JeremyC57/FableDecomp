@@ -1,5 +1,5 @@
 // std::_Rb_tree::find(const key_type& k) -- map<unsigned long, CCodeSectionManager::CSectionDesc> lookup (STLport 4.6, iterator, the non-const overload): lower-bound walk from the root, end() unless the found node's key equals k
-// Leaf: ?find@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@2@ABK@Z
+// Leaf: ??$find@K@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@1@ABK@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009F0D90, 71 bytes, thiscall, `ret 8` (hidden iterator result + key reference); keys compare unsigned (`jb` / `jae`).
 // Identity (sweep2 1b, owner decision 1b): callers CCodeSectionManager::GetSectionDesc 0x9F0240 [QAE, non-const] (+ RemoveSection 0x9F03B0) (name-set constness in brackets); Ego_r.pdb CCodeSectionManager::SectionDesc is map<unsigned long,CSectionDesc> (CSectionDesc is a struct in the name sets)
 //   The catalog name CRetailTree_ulongkey::find was a generated stand-in shared by every byte-identical body of this shape; retail has no
@@ -70,14 +70,15 @@ public:
     static _Link_type& _S_right(_Base_ptr __x) { return (_Link_type&)(__x->_M_right); }
     static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(((_Link_type)__x)->_M_value_field); }
 
-    _Link_type _M_find(const key_type& __k) const;
-    iterator find(const key_type& __x) { return iterator(_M_find(__x)); }
-    const_iterator find(const key_type& __x) const { return const_iterator(_M_find(__x)); }
+    // STLport 4.6 _tree.h under _STLP_MEMBER_TEMPLATES: _M_find and find are member templates (owner decision D1, 2026-11-03).
+    template <class _KT> _Rb_tree_node<_Value>* _M_find(const _KT& __k) const;
+    template <class _KT> iterator find(const _KT& __x) { return iterator(_M_find(__x)); }
+    template <class _KT> const_iterator find(const _KT& __x) const { return const_iterator(_M_find(__x)); }
 };
 
 template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
-typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_Link_type
-_Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_find(const key_type& __k) const
+template <class _KT>
+_Rb_tree_node<_Value>* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_find(const _KT& __k) const
 {
     _Link_type __y = _M_header._M_data;                 // last node which is not less than k
     _Link_type __x = _M_root();                         // current node
@@ -92,5 +93,5 @@ _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_find(const key_type& _
 }
 
 typedef _Rb_tree<unsigned long, pair<const unsigned long, CCodeSectionManager::CSectionDesc >, _Select1st<pair<const unsigned long, CCodeSectionManager::CSectionDesc > >, less<unsigned long >, allocator<pair<const unsigned long, CCodeSectionManager::CSectionDesc > > > _Tree;
-template _Tree::iterator _Tree::find(const _Tree::key_type&);
+template _Tree::iterator _Tree::find<unsigned long>(const unsigned long&);
 }

@@ -1,0 +1,8 @@
+# leaf ??$__destroy_aux@PAUCEntityScriptInfo@NThingManager@@@std@@YIXPAUCEntityScriptInfo@NThingManager@@0ABU__false_type@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?deallocate@?$allocator@E@std@@QAEXPAEI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@EV?$allocator@E@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@EV?$allocator@E@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@E@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1CEntityScriptInfo@NThingManager@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	??_GCEntityScriptInfo@NThingManager@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$_Destroy@UCEntityScriptInfo@NThingManager@@@std@@YAXPAUCEntityScriptInfo@NThingManager@@@Z
