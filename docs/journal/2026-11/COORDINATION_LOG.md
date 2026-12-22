@@ -3312,3 +3312,7 @@ B's own review: 28 of 28 rows recompiled and match, 282 references with 0 BAD an
 ## 2026-12-22, B: tool patch for EH funclet rows whose parent a kit respells
 
 `agents/B/tools/funclet_head_object/` (patch, README, tests). B_REVERB_1 cannot be built without it: respell_batch.py compared the funclet 0x012167D0 with an object made from the already edited parent source. objeq_rename.py, which land_check step 7c also runs, now reads `.sxdata` by the symbols it names. No gate has run with the patch yet.
+
+## 2026-12-22, B: owner answer on five compiler-generated reverb functions
+
+Asked whether 0x00C69870 (destructor), 0x00C69880, 0x00C698D0, 0x00C6A280 and 0x00C75530 (default constructors) may land in compiler-generated form with the type records of the GameCODA debug library as proof, the owner answered: "Allow all five". The answer covers these five rows. The other conditions of the 2026-12-19 rule (retail bytes, match, clean gate steps) stay. B_REVERB_3A uses it; A adds it to EXTRA_RULES.
