@@ -1,0 +1,12 @@
+address	field	old	new	evidence
+00558b00	Module	_gapscan	std	an STLport template instance (README)
+005bca05	Module	CTCInventoryBase	NInventory::CTCInventoryBase	the class stands in the namespace (README)
+005bcf4c	Module	CTCInventoryBase	NInventory::CTCInventoryBase	the class stands in the namespace (README)
+009c3510	Module	CActiveFile	CFileInstaller::CActiveFile	the class is nested (README)
+00a155c0	Module	list<std::pair<long	CNavigatorQueueManager	the class of the PDB name (README)
+00c2da10	Module	CGameScriptThing	CSegmentFile	libpk shared header (README)
+00c363e0	Module	CUnprovenPKAgent_00c363e0	CSequenceTrack	libpk shared header (README)
+00c36490	Module	_global	CSequenceTrack	libpk shared header (README)
+00c3a9d0	Module	_Dest_val<std::allocator<NScript::CQ_BountyHuntScript::TeleportData>,NScript::CQ_BountyHuntScript	CBufferedRangeReader	libpk shared header (README)
+00c3aa30	Module	CLiOnHeAdSegmentReader	CBufferedRangeReader	libpk shared header (README)
+00c3aa40	Module	CSegmentFile	CBufferedRangeReader	libpk shared header (README)

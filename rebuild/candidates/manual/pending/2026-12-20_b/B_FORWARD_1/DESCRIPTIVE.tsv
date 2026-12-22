@@ -1,0 +1,8 @@
+action	address	symbol	basis	note
+add	00c2da10	?GetPosition@CSegmentFile@@QAEKXZ	style	libpk has no PDB; the name that its landed callers 0x00C16F00 and 0x00C30F60 use
+add	00c363e0	?PostFinish@CSequenceTrack@@QAEXPAX@Z	style	libpk has no PDB; the tail callee of CSequenceTrack::Finish, its only caller, with the same this and argument
+add	00c36490	?Finish@CSequenceTrack@@QAEXK@Z	style	libpk has no PDB; the name that its landed caller 0x00C36EA0 uses
+add	00c3a9d0	??1CBufferedRangeReader@@QAE@XZ	style	libpk has no PDB; the destructor of the class in libpk/CSegmentFile.h
+add	00c3aa30	?GetCount@CBufferedRangeReader@@QBEKXZ	style	libpk has no PDB; the member of the class in libpk/CSegmentFile.h
+replace	00c3aa40	?GetPosition@CBufferedRangeReader@@QBEKXZ	style	libpk has no PDB; reads ReadOffset and RangeStart of the range reader; tail callee of 0x00C2DA10 was:?GetPosition@CSegmentFile@@QBEKXZ
+add	00c466b0	??8@YI_NABUSRegionLookupKey@@0@Z	style	libpk has no PDB; the key class of landed 0x00C466C0 operator<
