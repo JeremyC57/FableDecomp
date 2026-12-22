@@ -443,7 +443,7 @@ def build(a):
             okr, why = DC.rest_equal(ho, no, decl[o])
             if not okr: revert('decl: object differs beyond the deleted copies: ' + why); continue
             lm = sh(['python3', os.path.join(KT, 'lmap.py'), ho, no]).stdout; lf = O + '/%s.leafmap' % o; open(lf, 'w').write('old\tnew\n' + lm)
-            r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), ho, no, hl, hl, lf])
+            r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), '--retail-addr', o, ho, no, hl, hl, lf])
             if r2.returncode != 0: revert('decl rule (a): leafeq fails: ' + (r2.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
             for x in sorted(decl[o]):   # rules (b) and (c) against the home's HEAD object
                 hm = decl_home[(o, x)]; hob = hobs[x]
@@ -483,7 +483,7 @@ def build(a):
             okr, why = DC.rest_equal(ho, no, gone, changed=chg)
             if not okr: revert('hthin: object differs beyond the copy: ' + why); continue
             lm = sh(['python3', os.path.join(KT, 'lmap.py'), ho, no]).stdout; lf = O + '/%s.leafmap' % o; open(lf, 'w').write('old\tnew\n' + lm)
-            r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), ho, no, hl, hl, lf])
+            r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), '--retail-addr', o, ho, no, hl, hl, lf])
             if r2.returncode != 0: revert('hthin: copy row leafeq fails: ' + (r2.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
             for r in hcopy[o]:   # the parent's pick-any copy against the home's HEAD copy
                 if r['parent'].lower() != o or (r.get('new_leaf') or '').strip(): continue
@@ -555,7 +555,7 @@ def build(a):
                 hcal.append((old, new, t))
             if bad: revert(bad); continue
             lm = sh(['python3', os.path.join(KT, 'lmap.py'), ho, no]).stdout; lf = O + '/%s.leafmap' % o; open(lf, 'w').write('old\tnew\n' + ''.join('%s\t%s\n' % (x_, p_) for x_, p_, _ in hcal) + lm)
-            r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), ho, no, hl, nl, lf])
+            r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), '--retail-addr', o, ho, no, hl, nl, lf])
             if r2.returncode != 0: revert('hthin: thin home leafeq fails: ' + (r2.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
             if DC.strength(no, nl) != 'pickany': revert('hthin: the thin home object defines %s as %s, not pick-any' % (nl[:60], DC.strength(no, nl))); continue
             hs_, hy_ = DC.read(ho); ndef = {DC.N(x['name']) for x in DC.read(no)[1].values() if x['sec'] > 0 and x['cls'] == 2}
@@ -604,7 +604,7 @@ def build(a):
             if o == hm:   # the home: its own leaf unchanged, the object equal except the ??_G COMDAT(s), each IDENTICAL to the grow row's HEAD copy
                 hl = P_.get(o + '#self') or ''
                 if not hl: revert('gthin: no census self (leaf) for the home'); continue
-                r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), ho, no, hl, hl, lf])
+                r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), '--retail-addr', o, ho, no, hl, hl, lf])
                 if r2.returncode != 0: revert('gthin: home leafeq fails: ' + (r2.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
                 okr, why = DC.rest_equal(ho, no, (), changed=list(gl.values()))
                 if not okr: revert('gthin: home object differs beyond its ??_G: ' + why); continue
@@ -624,7 +624,7 @@ def build(a):
             tt_ = open(sp, encoding='utf-8', errors='replace').read()
             if [l for l in tt_.splitlines() if l.strip() and not l.startswith('//')] != ['#include "../src/compiled/%s"' % ent[hm]['Source']]:
                 revert('gthin: the row source is not the thin form (comments plus the one include of the home)'); continue
-            r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), ho, no, gl[o], gl[o], lf])
+            r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), '--retail-addr', o, ho, no, gl[o], gl[o], lf])
             if r2.returncode != 0: revert('gthin: thin row ??_G leafeq fails: ' + (r2.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
             hn, nn, hh = neq_of(ho, o, gl[o]), neq_of(no, o, gl[o]), neq_of(head_obj(hm, 'ghome') or ho, o, gl[o])
             if hn is None or nn is None or hh is None: revert('gthin: pk_all failed on the thin row'); continue
@@ -666,7 +666,7 @@ def build(a):
             selfm, calls = leafeq_plan(mp, P_.get(o + '#self') or '')
             if selfm is not None:   # (N1_TOOLS5, N1_K6P; cap lifted 2026-12-18) any number of callee pairs: gate step 7d reads every LEAFEQ line
                 lf = O + '/%s.leafmap' % o; open(lf, 'w').write('old\tnew\n' + ''.join('%s\t%s\n' % c for c in calls) + lm)
-                r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), ho, no, selfm[0], selfm[1], lf])
+                r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), '--retail-addr', o, ho, no, selfm[0], selfm[1], lf])
                 if r2.returncode == 0: proof = 'leafeq'
                 else: revert('objeq_rename and leafeq fail: ' + (r.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
             else: revert('objeq_rename fails: ' + (r.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
