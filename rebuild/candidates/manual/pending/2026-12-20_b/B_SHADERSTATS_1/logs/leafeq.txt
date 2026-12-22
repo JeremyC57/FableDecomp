@@ -1,0 +1,7 @@
+0098dd10 EQUAL LEAFEQ PASS (126 bytes, 8 relocations, map 2 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ??1CShaderStats@?A0xd8a4c2c0@@UAE@XZ ??_GCShaderStats@?A0xd8a4c2c0@@UAEPAXI@Z
+0098dd90 EQUAL LEAFEQ PASS (145 bytes, 7 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+0098de70 EQUAL LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+01223cc0 EQUAL LEAFEQ PASS (29 bytes, 5 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+01223ce0 EQUAL LEAFEQ PASS (22 bytes, 4 relocations, map 3 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ??_GCShaderStats@?A0x452a902f@@UAEPAXI@Z
+0122a4b0 EQUAL LEAFEQ PASS (10 bytes, 2 relocations, map 3 lines) | NEQ at HEAD 0, new 0
+LEAFEQ 6 rows, 0 not equal

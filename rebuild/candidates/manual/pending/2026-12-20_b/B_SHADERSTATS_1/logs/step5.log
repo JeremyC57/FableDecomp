@@ -1,0 +1,5 @@
+0098dd10 no-home (reached) booked EQ: ??1CShaderStats@?A0xb1781b89@@UAE@XZ
+0098dd90 no-home (unreached) booked EQ: ??_GCShaderStats@?A0x829755ee@@UAEPAXI@Z
+01223ce0 no-home (reached) booked EQ: ??_GCShaderStats@?A0xd0bd2142@@UAEPAXI@Z
+0122a4b0 no-home (unreached) booked EQ: ??_GCShaderStats@?A0x2802f612@@UAEPAXI@Z
+step5 pre-check: 6 owners, 0 stopping, 81 unreached no-home copies only listed ($S/p9_b4/k_ss/step5/nohome_gained.txt)

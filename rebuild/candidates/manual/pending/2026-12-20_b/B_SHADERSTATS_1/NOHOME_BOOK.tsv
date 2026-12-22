@@ -1,0 +1,3 @@
+symbol	shape	source	note
+??_GCShaderStats@?A0xb1781b89@@UAEPAXI@Z	addr:0098de70	kit:B_SHADERSTATS_1	anonymous-namespace name: the ?A0x hash is each compiled file's own, so the copy in another file of the unit has no self line
+??1CShaderStats@?A0xb1781b89@@UAE@XZ	addr:0098dd90	kit:B_SHADERSTATS_1	anonymous-namespace name: the ?A0x hash is each compiled file's own, so the copy in another file of the unit has no self line
