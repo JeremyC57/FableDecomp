@@ -28,6 +28,11 @@ class CDataBankGroupEntry { public: unsigned char m_body[8]; };
 
 struct random_access_iterator_tag { random_access_iterator_tag() { } };
 struct _Allocator_tag { _Allocator_tag() { } };
+namespace std {
+struct __false_type { __false_type() { } };
+template <class _ForwardIterator>
+void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // 0x009CAC00 for CDataBankGroupEntry*
+}
 
 template<class T> inline T* _Move_scalar(T* first, T* last, T* dest)
 {
@@ -43,7 +48,8 @@ NGameText::CDataBankTextEntry* __fastcall __copy(const NGameText::CDataBankTextE
 NGameText::CDataBankGroupEntry* __fastcall __copy(const NGameText::CDataBankGroupEntry* first, const NGameText::CDataBankGroupEntry* last,
     NGameText::CDataBankGroupEntry* result, const random_access_iterator_tag&, int*);                                 // 0x009CA6C0
 void __fastcall _Destroy(NGameText::CDataBankTextEntry* first, NGameText::CDataBankTextEntry* last, const _Allocator_tag& allocator);   // 0x009CABC0
-void __fastcall _Destroy(NGameText::CDataBankGroupEntry* first, NGameText::CDataBankGroupEntry* last, const _Allocator_tag& allocator); // 0x009CAC00
+inline void _Destroy_range(NGameText::CDataBankTextEntry* first, NGameText::CDataBankTextEntry* last) { _Destroy(first, last, _Allocator_tag()); }
+inline void _Destroy_range(NGameText::CDataBankGroupEntry* first, NGameText::CDataBankGroupEntry* last) { std::__destroy_aux(first, last, std::__false_type()); }
 
 template<class T> class CArray { public:                       // retail CArray: 12 bytes
     T* First;
@@ -52,7 +58,7 @@ template<class T> class CArray { public:                       // retail CArray:
     T* erase(T* first, T* last)
     {
         T* kept = __copy(last, Last, first, random_access_iterator_tag(), (int*)0);
-        _Destroy(kept, Last, _Allocator_tag());
+        _Destroy_range(kept, Last);
         Last = kept;
         return first;
     }

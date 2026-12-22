@@ -1,0 +1,13 @@
+selection	2	2	same
+size	299	299	same
+value	0	0	same
+bytes	46ee5363bc770ae10a651c7f1cb50950cc7c44eb	46ee5363bc770ae10a651c7f1cb50950cc7c44eb	same
+relocs	7	7	same
+  reloc	+44	type 20	_malloc
+  reloc	+6c	type 20	??$__uninitialized_copy@PAVCGenericVar@@PAV1@@std@@YIPAVCGenericVar@@PAV1@00ABU__false_type@0@@Z
+  reloc	+81	type 6	??_7CGenericVar@@6B@
+  reloc	+93	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+c3	type 20	??$__uninitialized_fill_n@PAVCGenericVar@@IV1@@std@@YIPAVCGenericVar@@PAV1@IABV1@ABU__false_type@0@@Z
+  reloc	+dd	type 20	??$__uninitialized_copy@PAVCGenericVar@@PAV1@@std@@YIPAVCGenericVar@@PAV1@00ABU__false_type@0@@Z
+  reloc	+107	type 20	_free
+IDENTICAL

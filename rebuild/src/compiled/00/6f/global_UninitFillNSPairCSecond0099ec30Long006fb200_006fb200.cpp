@@ -1,31 +1,10 @@
-// _Uninit_fill_n<SPairCSecond_0099ec30Long*> -- placement-copy `count` copies of a {CSecond_0099ec30, long} pair (8-byte elements, CSecond_0099ec30 copy ctor @ 0x0099EC30)
+// std::__uninitialized_fill_n for std::pair<CCharString, float> -- STLport 4.6: copy-construct n copies of x into raw storage at first and return the end
+// Leaf: ??$__uninitialized_fill_n@PAU?$pair@VCCharString@@M@std@@IU12@@std@@YIPAU?$pair@VCCharString@@M@0@PAU10@IABU10@ABU__false_type@0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006FB200, oracle length 48 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  test edx,edx ; push esi ; mov esi,ecx ; jbe E ; push ebx ; mov ebx,[value] ; push edi ; mov edi,edx ; L: test esi,esi ; je S ; push ebx ; mov ecx,esi ; call CSecond_0099ec30::CSecond_0099ec30 ; mov eax,[ebx+4] ; mov [esi+4],eax ; S: add esi,0x8 ; dec edi ; jne L ; pop edi ; pop ebx ; E: mov eax,esi ; pop esi ; ret 8
-// Retail std::vector helper (Dinkumware `_Uninit_fill_n`, __fastcall: first in ecx, count in edx,
-// value reference and the by-value allocator on the stack) for a pair whose second member is a 4-byte scalar
-// and whose first member CSecond_0099ec30 has the out-of-line copy constructor @ 0x0099EC30: the pair's
-// implicit copy constructor is inlined into the placement new (hence the null test), the
-// advanced destination is returned. One of 12 bodies.
-#include <new>
-
-struct CSecond_0099ec30 {
-    unsigned char _body[0x4];
-    CSecond_0099ec30(const CSecond_0099ec30& other);           // 0x0099EC30
-};
-
-struct SPairCSecond_0099ec30Long {
-    CSecond_0099ec30 first;
-    long second;
-};
-
-struct CRetailAllocator { };
-
-SPairCSecond_0099ec30Long* __fastcall UninitFillN_SPairCSecond_0099ec30Long_006fb200(SPairCSecond_0099ec30Long* first, unsigned long count, const SPairCSecond_0099ec30Long& value, CRetailAllocator allocator)
-{
-    for (; 0 < count; --count, ++first)
-        new (first) SPairCSecond_0099ec30Long(value);
-    return first;
-}
+// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+template std::pair<CCharString, float>* __fastcall std::__uninitialized_fill_n(std::pair<CCharString, float>*, unsigned int, const std::pair<CCharString, float>&, const std::__false_type&);

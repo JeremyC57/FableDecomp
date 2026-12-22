@@ -1,0 +1,7 @@
+??$_Move_scalar@PAVCDataBankEntry@NGameText@@@@YAPAPAVCDataBankEntry@NGameText@@PAPAV01@00@Z
+??0_Allocator_tag@@QAE@XZ
+??0random_access_iterator_tag@@QAE@XZ
+?clear@?$CArray@VCDataBankGroupEntry@NGameText@@@@QAEXXZ
+?clear@?$CArray@VCDataBankTextEntry@NGameText@@@@QAEXXZ
+?erase@?$CArray@VCDataBankGroupEntry@NGameText@@@@QAEPAVCDataBankGroupEntry@NGameText@@PAV23@0@Z
+?erase@?$CArray@VCDataBankTextEntry@NGameText@@@@QAEPAVCDataBankTextEntry@NGameText@@PAV23@0@Z

@@ -1,0 +1,6 @@
+??$_Construct@U?$pair@VCCharString@@M@std@@U12@@std@@YAXPAU?$pair@VCCharString@@M@0@ABU10@@Z
+??0?$pair@VCCharString@@M@std@@QAE@ABU01@@Z
+??0?$pair@VCCharString@@M@std@@QAE@ABVCCharString@@ABM@Z
+??0__false_type@std@@QAE@XZ
+??1?$pair@VCCharString@@M@std@@QAE@XZ
+?push_back@?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@QAEXABU?$pair@VCCharString@@M@2@@Z

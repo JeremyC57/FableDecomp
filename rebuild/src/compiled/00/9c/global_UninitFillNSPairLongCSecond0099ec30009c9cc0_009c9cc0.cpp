@@ -1,31 +1,21 @@
-// _Uninit_fill_n<SPairLongCSecond_0099ec30*> -- placement-copy `count` copies of a {long, CSecond_0099ec30} pair (8-byte elements, CSecond_0099ec30 copy ctor @ 0x0099EC30)
+// std::__uninitialized_fill_n for NGameText::CTextTag -- STLport 4.6: copy-construct n copies of x into raw storage at first and return the end
+// Leaf: ??$__uninitialized_fill_n@PAVCTextTag@NGameText@@IV12@@std@@YIPAVCTextTag@NGameText@@PAV12@IABV12@ABU__false_type@0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009C9CC0, oracle length 50 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  test edx,edx ; push esi ; mov esi,ecx ; jbe E ; push ebx ; mov ebx,[value] ; push edi ; mov edi,edx ; L: test esi,esi ; je S ; mov eax,[ebx] ; lea ecx,[ebx+4] ; push ecx ; lea ecx,[esi+4] ; mov [esi],eax ; call CSecond_0099ec30::CSecond_0099ec30 ; S: add esi,0x8 ; dec edi ; jne L ; pop edi ; pop ebx ; E: mov eax,esi ; pop esi ; ret 8
-// Retail std::vector helper (Dinkumware `_Uninit_fill_n`, __fastcall: first in ecx, count in edx,
-// value reference and the by-value allocator on the stack) for a pair whose first member is a 4-byte scalar
-// and whose second member CSecond_0099ec30 has the out-of-line copy constructor @ 0x0099EC30: the pair's
-// implicit copy constructor is inlined into the placement new (hence the null test), the
-// advanced destination is returned. One of 13 bodies.
-#include <new>
-
-struct CSecond_0099ec30 {
-    unsigned char _body[0x4];
-    CSecond_0099ec30(const CSecond_0099ec30& other);           // 0x0099EC30
-};
-
-struct SPairLongCSecond_0099ec30 {
-    long first;
-    CSecond_0099ec30 second;
-};
-
-struct CRetailAllocator { };
-
-SPairLongCSecond_0099ec30* __fastcall UninitFillN_SPairLongCSecond_0099ec30_009c9cc0(SPairLongCSecond_0099ec30* first, unsigned long count, const SPairLongCSecond_0099ec30& value, CRetailAllocator allocator)
-{
-    for (; 0 < count; --count, ++first)
-        new (first) SPairLongCSecond_0099ec30(value);
-    return first;
-}
+// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_STRING_MEMTRACKING_PASS26
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCE_SETRESOURCESIZE
+#define FABLE_RETAIL_NGAMETEXT_GETPTEXTENTRY
+#define FABLE_RETAIL_NGAMETEXT_DATABANK_GROUPTEXT
+#define FABLE_RETAIL_NGAMETEXT_TEXTENTRY_READ_PASS26
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_VECTOR_CHAIN_PASS22
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#include "fable_string.h"
+#include "engine/NGameText_CDataBank.h"
+#include "stlport/fable_containers.h"
+template NGameText::CTextTag* __fastcall std::__uninitialized_fill_n(NGameText::CTextTag*, unsigned int, const NGameText::CTextTag&, const std::__false_type&);

@@ -1,0 +1,6 @@
+# leaf ?push_back@?$vector@VCDataBankGroupEntry@NGameText@@V?$allocator@VCDataBankGroupEntry@NGameText@@@std@@@std@@QAEXABVCDataBankGroupEntry@NGameText@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CIVCountedPointer@VCGroupEntry@NGameText@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0CDataBankGroupEntry@NGameText@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??$_Construct@VCDataBankGroupEntry@NGameText@@V12@@std@@YAXPAVCDataBankGroupEntry@NGameText@@ABV12@@Z

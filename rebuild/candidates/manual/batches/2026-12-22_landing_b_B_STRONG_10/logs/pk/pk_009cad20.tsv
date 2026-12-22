@@ -1,0 +1,19 @@
+# leaf ?_M_insert_overflow@?$vector@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@IAEXPAVCTextTag@NGameText@@ABV34@ABU__false_type@2@I_N@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@IAEXPAVCTextTag@NGameText@@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VCTextTag@NGameText@@@std@@QAEPAVCTextTag@NGameText@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCTextTag@NGameText@@@std@@QAEXPAVCTextTag@NGameText@@I@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??$max@I@std@@YIABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0CTextTag@NGameText@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CTextTag@NGameText@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Construct@VCTextTag@NGameText@@V12@@std@@YIXPAVCTextTag@NGameText@@ABV12@@Z
+EQ	EQ	009c9cc0	a,b,c	pickany	50	50	y	y	??$__uninitialized_fill_n@PAVCTextTag@NGameText@@IV12@@std@@YIPAVCTextTag@NGameText@@PAV12@IABV12@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??_GCTextTag@NGameText@@QAEPAXI@Z
+EQ	EQ	009ca190	a,b	pickany	54	54	y	y	??$__uninitialized_copy@PAVCTextTag@NGameText@@PAV12@@std@@YIPAVCTextTag@NGameText@@PAV12@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??$_Destroy@VCTextTag@NGameText@@@std@@YIXPAVCTextTag@NGameText@@@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??$__destroy_aux@PAVCTextTag@NGameText@@@std@@YIXPAVCTextTag@NGameText@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??$__destroy@PAVCTextTag@NGameText@@V12@@std@@YIXPAVCTextTag@NGameText@@00@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@PAVCTextTag@NGameText@@@std@@YIXPAVCTextTag@NGameText@@0@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?_M_clear@?$vector@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@IAEXXZ
