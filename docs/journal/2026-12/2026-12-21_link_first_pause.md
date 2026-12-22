@@ -143,3 +143,13 @@ Disk was about 5 GB free; keep at least 4 GB.
 - **Landed since the restart:** LF22_LIST_1 (7), GEN_SO_P1 (53), GEN_B04 (180). Queue: LF21_VECOVF_1, GEN_V02, GEN_V01, PB1_TINST_2, GEN_SO_2, LF22_RBTREE_1, LF22_PUSHHEAP_1.
 - **Refused:** GEN_B05 as built. 18 of its 24 names are in FableWin.pdb (class-table slots); ship.sh now checks this (`slot_name_check.py`).
 - After the queue drains: census refresh 42, clear landed rows from `$S/p7_inflight/*.txt`, plan editor kits of about 60 rows.
+
+## 2026-12-22 00:15: state of the running work (replaces the lane and queue lists above)
+- **Process.** Builders end with `LAND_PRE=1 land_check.sh` (PRECHECK_PASS). `ship.sh` accepts that; the landing runs the full gate. `landq4.sh` puts a refused kit in `$S/landq.aside` and goes on.
+- **Builders** (briefs in `link_first/agents/prompts/`): LF23 and TH1 (template and thin-home rows), GEN5 (generated names, hand kits), NE2 (`2026-12-22_NE_name_editors.md`: lists NR2, then NR4), NE3 (NR3, then NR5).
+  Claims: GEN1.txt GEN5, LF1.txt LF23, PB1.txt TH1, LF2.txt NE2, CX1.txt NE3, B_STRONG.txt account B. NR1 went to LF23 and GEN5, NR6 is reviewed and has no editor yet.
+- **Queue:** GEN_SO_2, LF22_RBTREE_1, LF22_PUSHHEAP_1, GEN_V01. Set aside: PB1_TINST_2 (a landed caller still uses 00478743's old name; TH1 rebuilds it).
+- **Worktrees:** wt_census, wt_gen1 (NE2) and wt_ne3 (NE3) are sparse: rebuild/candidates/manual/pending and /batches are not checked out there.
+- **Repair booked:** 30 landed generated names sit on real PDB methods in class tables without RTTI (GEN5, GEN_VSLOT_2). slot_name_check.py now stops new ones.
+- **After the queue drains:** census refresh 42 (`$S/census/final.sh`), clear landed rows from the claim files, tell LF23 that RBTREE_1 and PUSHHEAP_1 landed.
+- **Open owner questions:** Q1 tier D (14 rows), Q2 (about 14 rows with invented game classes), Q6 class-rename pilot (up to about 97 rows), Q8 TU-flag restore, and a class name for libpk's 00c1ed80, 00c31e80 and 00c493e0.
