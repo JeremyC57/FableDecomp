@@ -1,0 +1,16 @@
+home copy_in verdict symbol
+006f3f00 006ec380 IDENTICAL ?_M_insert_overflow@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@IAEXPAVCProng@CDefendingCombatantInfo@@ABV34@ABU__false_type@2@I_N@Z
+006f3f00 006f42a0 IDENTICAL ?_M_insert_overflow@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@IAEXPAVCProng@CDefendingCombatantInfo@@ABV34@ABU__false_type@2@I_N@Z
+006f42a0 006ec380 IDENTICAL ?push_back@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAEXABVCProng@CDefendingCombatantInfo@@@Z
+006f10f0 006ec380 IDENTICAL ??$__uninitialized_copy@PAVCProng@CDefendingCombatantInfo@@PAV12@@std@@YIPAVCProng@CDefendingCombatantInfo@@PAV12@00ABU__false_type@0@@Z
+006f10f0 006f3f00 IDENTICAL ??$__uninitialized_copy@PAVCProng@CDefendingCombatantInfo@@PAV12@@std@@YIPAVCProng@CDefendingCombatantInfo@@PAV12@00ABU__false_type@0@@Z
+006f10f0 006f42a0 IDENTICAL ??$__uninitialized_copy@PAVCProng@CDefendingCombatantInfo@@PAV12@@std@@YIPAVCProng@CDefendingCombatantInfo@@PAV12@00ABU__false_type@0@@Z
+006f1180 006ec380 IDENTICAL ??$__uninitialized_fill_n@PAVCProng@CDefendingCombatantInfo@@IV12@@std@@YIPAVCProng@CDefendingCombatantInfo@@PAV12@IABV12@ABU__false_type@0@@Z
+006f1180 006f3f00 IDENTICAL ??$__uninitialized_fill_n@PAVCProng@CDefendingCombatantInfo@@IV12@@std@@YIPAVCProng@CDefendingCombatantInfo@@PAV12@IABV12@ABU__false_type@0@@Z
+006f1180 006f42a0 IDENTICAL ??$__uninitialized_fill_n@PAVCProng@CDefendingCombatantInfo@@IV12@@std@@YIPAVCProng@CDefendingCombatantInfo@@PAV12@IABV12@ABU__false_type@0@@Z
+006eff60 006ec380 IDENTICAL ??0CProng@CDefendingCombatantInfo@@QAE@ABV01@@Z
+006eff60 006f10f0 IDENTICAL ??0CProng@CDefendingCombatantInfo@@QAE@ABV01@@Z
+006eff60 006f1180 IDENTICAL ??0CProng@CDefendingCombatantInfo@@QAE@ABV01@@Z
+006eff60 006f3f00 IDENTICAL ??0CProng@CDefendingCombatantInfo@@QAE@ABV01@@Z
+006eff60 006f42a0 IDENTICAL ??0CProng@CDefendingCombatantInfo@@QAE@ABV01@@Z
+COPIES 14, 0 not IDENTICAL
