@@ -1,0 +1,4 @@
+file	remove	add	note
+rebuild/oracles/reloc_bindings.tsv	?_M_insert_overflow@?$vector@U?$pair@JJ@@@@QAEXPAU?$pair@JJ@@ABU2@ABU__true_type@@K_N@Z <TAB> 00680e60 <TAB> 00680a40	-	last binder respelt
+rebuild/oracles/self_symbols.tsv	00680a40 ?Add@CSimVoice@@QAEXJAAU?$vector@J@@@Z	00680a40 ?Add@CSimVoice@@QAEXW4EReactionSpeechType@@AAV?$vector@JV?$allocator@J@std@@@std@@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00680a40 CSimVoice / CSimVoice::Add	00680a40 module / name of the new self	

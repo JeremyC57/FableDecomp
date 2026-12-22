@@ -1,0 +1,8 @@
+home	landed_definer	spelling	what_is_known
+007f9330	007f8c20	??$GetSubDef@VCAnimatingObjectDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAnimatingObjectDef@@@@@Z	HEAD object of 007f8c20 v home at HEAD: pickany called IDENTICAL
+007f9330	007f90b0 (recipe object)	??$GetSubDef@VCAnimatingObjectDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAnimatingObjectDef@@@@@Z	NEW pickany copy; home is pickany (HEAD object); comdat_cmp v HEAD home: IDENTICAL; bytes equal retail (182)
+0048550c	007f90b0 (recipe object)	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	NEW pickany copy; home is pickany (HEAD object); comdat_cmp v HEAD home: IDENTICAL; bytes equal retail (24)
+0041cce4	007f90b0 (recipe object)	??_GCAnimFilterBase@@UAEPAXI@Z	NEW pickany copy; home is pick-any (source: compiler-made deleting destructor); home not compiled yet; BYTES DIFFER from retail (31 bytes)
+00834cd0	007f90b0 (recipe object)	??_GCAnimFilterBase@@UAEPAXI@Z	NEW pickany copy; home is pickany (HEAD object); comdat_cmp v HEAD home: IDENTICAL; bytes equal retail (31)
+00429a45	007f90b0 (recipe object)	??_GCAnimFilterNoGroup@@UAEPAXI@Z	NEW pickany copy; home is pickany (HEAD object); comdat_cmp v HEAD home: IDENTICAL; bytes equal retail (29)
+00485033	007f90b0 (recipe object)	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	NEW pickany copy; home is pickany (HEAD object); comdat_cmp v HEAD home: IDENTICAL; bytes equal retail (24)

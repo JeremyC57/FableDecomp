@@ -1,0 +1,3 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	006b6710 | ??$__uninitialized_copy@PAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@@std@@YIPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@00ABU__false_type@@@Z | RELOCATION_MATCH | ??$__uninitialized_copy@	006b6710 | ??$__uninitialized_copy@PBVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@@std@@YIPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PBV12@0PAV12@ABU__false_type@0@@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	006b6710 std / __uninitialized_copy	module / function = the new name read by llvm-undname	label

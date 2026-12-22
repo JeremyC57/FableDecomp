@@ -1,0 +1,7 @@
+file	line_to_remove	line_to_add
+rebuild/oracles/self_symbols.tsv	004858b7\t?GetDef_004858b7@CDefinitionManager@@QAE_NABVCCharString@@JAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z\tRELOCATION_MATCH\tGetDef_004858b7	004858b7\t??$GetDef@VCPlayerGuiDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCPlayerGuiDef@@@@@Z\tRELOCATION_MATCH\t??$GetDef@VCPlayerGuiDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCPlayerGuiDef@@@@@Z
+rebuild/build_candidates.ps1	004858b7: Name = '-', Module = 'CDefinitionManager'	004858b7: Name = CDefinitionManager::GetDef<CPlayerGuiDef>   (ORACLE_EDITS.tsv field name; now -)
+rebuild/manifest/functions.tsv	004858b7\tGetDef_004858b7\tCDefinitionManager	004858b7: Name = CDefinitionManager::GetDef<CPlayerGuiDef>   (ORACLE_EDITS.tsv field name; now -)
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	004858b7\tCDefinitionManager::GetDef_004858b7	(keep: the landed B kits leave the label files alone, their LABELS.tsv are empty)
+rebuild/oracles/reloc_bindings.tsv	?GetDef@CGameDefinitionManager@@QAE_NABVCCharString@@JAAV?$CDefPointer@VCPlayerGuiDef@@@@@Z\t004858b7\t0047d5a3	(remove: no landed row uses this spelling after the kit)
+rebuild/oracles/reloc_bindings.tsv	(none)	??$GetDef@VCPlayerGuiDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCPlayerGuiDef@@@@@Z\t004858b7\t0047d5a3   (add only if the build asks; it equals the self of 004858b7)

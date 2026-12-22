@@ -1,0 +1,10 @@
+home	landed_definer	spelling	what_is_known
+0079bd80	0079acc0	??$GetDef@VCBrainDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCBrainDef@@@@@Z	HEAD object of 0079acc0 v home at HEAD: strong called STRONG COPY body DIFFERENT (size 116 v 108) ; this row is edited in the kit, compare its new object
+0079bd80	008338d0	??$GetDef@VCBrainDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCBrainDef@@@@@Z	HEAD object of 008338d0 v home at HEAD: pickany called IDENTICAL
+0079bd80	008bc1a0	??$GetDef@VCBrainDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCBrainDef@@@@@Z	HEAD object of 008bc1a0 v home at HEAD: pickany called IDENTICAL
+00403a10	0079acc0 (recipe object)	?GetAsCharArray@CCharString@@QBEPBDXZ	NEW pickany copy; home is pickany (HEAD object); comdat_cmp v HEAD home: IDENTICAL; bytes equal retail (15)
+00403a00	0079acc0 (recipe object)	?GetLength@CCharString@@QBEJXZ	NEW pickany copy; home is pickany (HEAD object); comdat_cmp v HEAD home: IDENTICAL; bytes equal retail (11)
+0079bd80	00833a70 (recipe object)	??$GetDef@VCBrainDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCBrainDef@@@@@Z	NEW pickany copy; home is pickany (HEAD object); comdat_cmp v HEAD home: IDENTICAL; bytes equal retail (108)
+00833a10	00833a70 (recipe object)	?SuspendAI@CThingAICreature@@QAEX_NPAX@Z	NEW pickany copy; home is STRONG (source: out-of-line definition); home not compiled yet; bytes equal retail (91)
+004d6915	0079acc0 (recipe object)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	differs from retail at HEAD and still differs in the recipe object (not reached by this kit, not made worse): list it in the README
+004d6931	0079acc0 (recipe object)	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	differs from retail at HEAD and still differs in the recipe object (not reached by this kit, not made worse): list it in the README

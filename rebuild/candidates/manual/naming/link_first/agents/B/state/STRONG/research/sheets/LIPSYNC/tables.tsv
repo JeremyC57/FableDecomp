@@ -1,0 +1,5 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	00a43f80 | ?Destroy_StringRecordVector_00a43f80@@YIXPAUSStringRecordVector_00a43f80@@0ABU__false_type@@@Z | RELOCATION_MATCH | Destroy_StringRecordVector_00a43f80	00a43f80 | ??$__destroy_aux@PAVCLipSyncFrameData@@@std@@YIXPAVCLipSyncFrameData@@0ABU__false_type@0@@Z | RELOCATION_MATCH | ??$__destroy_aux@PAVCLipSyncFrameData@@@std@@YIXPAVCLipSyncFrameData@@0ABU__false_type@0@@Z	the builder writes it from SELF.tsv
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00a43f80 _global / _global::Destroy_StringRecordVector_00a43f80	00a43f80 std::__destroy_aux<CLipSyncFrameData*>	function name column only; file path stays
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	(leave, history) 00a43f80 _global::Destroy_StringRecordVector_00a43f80	new labels file of the kit: 00a43f80 std::__destroy_aux<CLipSyncFrameData*>	label
+rebuild/oracles/reloc_bindings.tsv	?__destroy_aux@std@@YIXPAVCLipSyncFrameData@@0ABU__false_type@1@@Z | 00a43f80	-	last binder respelt in this kit

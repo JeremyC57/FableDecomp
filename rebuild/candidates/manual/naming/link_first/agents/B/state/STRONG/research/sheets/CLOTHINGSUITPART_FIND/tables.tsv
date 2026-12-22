@@ -1,0 +1,5 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	005ba7f9 | ?_Umove_EWeaponClass@@YIPAUEWeaponClass@@PAUAllocT@@HPAU1@@Z | RELOCATION_MATCH | _Umove<EWeaponClass*>	005ba7f9 | ??$find@PAW4EClothingSuitPart@@W41@@std@@YIPAW4EClothingSuitPart@@PAW41@0ABW41@@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	005ba7f9 std::vector<EWeaponClass,std::allocator<EWeaponClass>_> / _Umove<EWeaponClass*>	005ba7f9 std / find<EClothingSuitPart*,EClothingSuitPart>	label
+rebuild/oracles/reloc_bindings.tsv	?FindLong@@YIPAJPAJ0ABJ@Z | 005ba7f9 | 005b43a2	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	-	??$find@PAW4EClothingSuitPart@@W41@@std@@YIPAW4EClothingSuitPart@@PAW41@0ABW41@@Z | 005ba7f9 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound

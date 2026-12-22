@@ -1,0 +1,13 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	0042ac25 ??1list_T_0042ac25@std@@QAE@XZ	0042ac25 ??1?$_List_base@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAE@XZ	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0042ac25 std / std::list<NUISystem::CObserver *, std::allocator<NUISystem::CObserver *>>::~list	0042ac25 module / name of the new self	
+ghidra_out/labels_chatgpt_pass10_2026-11-01.tsv	0042ac25 std::list<NUISystem::CObserver *, std::allocator<NUISystem::CObserver *>>::~list (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_collisions_fistp_2026-10-24.tsv	0042ac25 std::list<T_0042ac25>::~list (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_hand333_336_corrections_2026-10-24.tsv	0042ac25 std::list::~list (history: do not edit)	new labels line in the kit	
+rebuild/oracles/descriptive_names.tsv	0042a1e3 | ?clear_0042a1e3@List@@QAEXXZ | generated:link-only:self-only:template=_List_base::clear | generated link-only name, self-only collision rename (owner 2026-12-21 "Allow, link-fix only"), insufficient naming evi	respell or drop	oracle line
+rebuild/oracles/reloc_bindings.tsv	??1?$list@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAE@XZ <TAB> 0042ac25 <TAB> 0055cb10	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?Release_0042ac25@Part@@QAEXXZ	still bound by 0042bec0
+rebuild/oracles/reloc_bindings.tsv	?_M_insert_dispatch@list@std@@QAEXU_List_iterator@2@U_List_const_iterator@2@1ABU__false_type@2@@Z <TAB> 0055ce90 <TAB> 0055cbe0	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	-	??1?$_List_base@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAE@XZ <TAB> 0042ac25 <TAB> (one respelt row as witness)	new line
+rebuild/oracles/reloc_bindings.tsv	?clear@list_T_0042ac25@std@@QAEXXZ <TAB> 0042a1e3 <TAB> 0042ac25	?clear@?$_List_base@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAEXXZ <TAB> 0042a1e3 <TAB> 0042ac25	only binder respelt
+rebuild/oracles/descriptive_names.tsv	0042a1e3 ?clear_0042a1e3@List@@QAEXXZ (generated link-only line)	-	a real name is now bound; regenerate or drop as the tool does

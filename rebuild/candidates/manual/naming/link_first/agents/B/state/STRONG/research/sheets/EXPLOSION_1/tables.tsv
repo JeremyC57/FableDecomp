@@ -1,0 +1,3 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_bindings.tsv	?GetEmitterSpacing@CExplosionDef@@QBEMM@Z | 0080c190 | 0080d0b0	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	-	?GetExplosionEffectInterpolate@?A0x6d5bfad3@@YIMABVCExplosionDef@@M@Z | 0080c190 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound

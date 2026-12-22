@@ -1,0 +1,5 @@
+home	definer	spelling	result
+0075d940	0075daa0	?GetOwnerBuilding@CTCCameraPointBuilding@@QAE_NPAPBVCThing@@@Z	edited here; recipe copy: strong, IDENTICAL, home object strong (p9_b6/screen/obj/0075d940.obj)
+004118c0	0075d940	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	recipe copy pickany of another home: home object not on disk src says pick-any form | old | unreferenced
+0075daa0	0075d940	?IsLeafCriteriaMet@CTCCameraPointBuilding@@UAE_NXZ	recipe copy strong of another home: IDENTICAL home strong (p9_b7/k_w2/obj/0075daa0.obj) | NEW | unreferenced
+004118c0	0075daa0	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	recipe copy pickany of another home: home object not on disk src says pick-any form | NEW | unreferenced

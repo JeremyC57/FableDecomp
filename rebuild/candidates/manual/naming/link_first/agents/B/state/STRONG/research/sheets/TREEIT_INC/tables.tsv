@@ -1,0 +1,48 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	004c1c70 ?Increment@CRetailTreeIterator@@QAEAAU1@XZ	004c1c70 ??E?$_Rb_tree_iterator@U?$pair@QAXVCRGBColour@@@std@@U?$_Nonconst_traits@U?$pair@QAXVCRGBColour@@@std@@@2@@std@@QAEAAU01@XZ	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004c1c70 CRetailTreeIterator / CRetailTreeIterator::Increment	004c1c70 module / name of the new self	
+ghidra_out/labels_forge_autoname2.tsv	004c1c70 RBTree_FindNextNode (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_forge_autoname2_revert.tsv	004c1c70 FUN_004c1c70 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	004c1c70 CRetailTreeIterator::Increment (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	004c63b0 ?Increment@CRetailTreeIterator@@QAEAAU1@XZ	004c63b0 ??E?$_Rb_tree_iterator@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@U?$_Nonconst_traits@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@@2@@std@@QAEAAU01@XZ	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004c63b0 CRetailTreeIterator / CRetailTreeIterator::Increment	004c63b0 module / name of the new self	
+ghidra_out/labels_forge_autoname2.tsv	004c63b0 RBTree_FindNextNode (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_forge_autoname2_revert.tsv	004c63b0 FUN_004c63b0 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	004c63b0 CRetailTreeIterator::Increment (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	00553040 ?Increment@CRetailTreeIterator@@QAEAAU1@XZ	00553040 ??E?$_Rb_tree_iterator@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@2@@std@@QAEAAU01@XZ	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00553040 CRetailTreeIterator / CRetailTreeIterator::Increment	00553040 module / name of the new self	
+ghidra_out/labels_forge_autoname2.tsv	00553040 BinaryTree_FindSuccessor (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_forge_autoname2_revert.tsv	00553040 FUN_00553040 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00553040 CRetailTreeIterator::Increment (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	00565680 ?Increment@CRetailTreeIterator@@QAEAAU1@XZ	00565680 ??E?$_Rb_tree_iterator@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@2@@std@@QAEAAU01@XZ	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00565680 CRetailTreeIterator / CRetailTreeIterator::Increment	00565680 module / name of the new self	
+ghidra_out/labels_forge_autoname2.tsv	00565680 BinaryTree_FindSuccessor (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_forge_autoname2_revert.tsv	00565680 FUN_00565680 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00565680 CRetailTreeIterator::Increment (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	005e8980 ?Increment@CRetailTreeIterator@@QAEAAU1@XZ	005e8980 ??E?$_Rb_tree_iterator@U?$pair@$$CBJK@std@@U?$_Nonconst_traits@U?$pair@$$CBJK@std@@@2@@std@@QAEAAU01@XZ	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	005e8980 CRetailTreeIterator / CRetailTreeIterator::Increment	005e8980 module / name of the new self	
+ghidra_out/labels_forge_autoname2.tsv	005e8980 RBTree_IteratorSuccessor (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_forge_autoname2_revert.tsv	005e8980 FUN_005e8980 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	005e8980 CRetailTreeIterator::Increment (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	00612a40 ?Increment@CRetailTreeIterator@@QAEAAU1@XZ	00612a40 ??E?$_Rb_tree_iterator@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@PAVCComponent@NUISystem@@@std@@@2@@std@@QAEAAU01@XZ	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00612a40 CRetailTreeIterator / CRetailTreeIterator::Increment	00612a40 module / name of the new self	
+ghidra_out/labels_forge_autoname2.tsv	00612a40 RBTree_GetPredecessor (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_forge_autoname2_revert.tsv	00612a40 FUN_00612a40 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00612a40 CRetailTreeIterator::Increment (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	00612b80 ?Increment@CRetailTreeIterator@@QAEAAU1@XZ	00612b80 ??E?$_Rb_tree_iterator@U?$pair@$$CBJU?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJU?$pair@JJ@std@@@std@@@2@@std@@QAEAAU01@XZ	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00612b80 CRetailTreeIterator / CRetailTreeIterator::Increment	00612b80 module / name of the new self	
+ghidra_out/labels_forge_autoname2.tsv	00612b80 RBTree_GetPredecessor_Variant (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_forge_autoname2_revert.tsv	00612b80 FUN_00612b80 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00612b80 CRetailTreeIterator::Increment (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	007e8ea0 ?Increment@CRetailTreeIterator@@QAEAAU1@XZ	007e8ea0 ??E?$_Rb_tree_iterator@U?$pair@QAVCThing@@M@std@@U?$_Nonconst_traits@U?$pair@QAVCThing@@M@std@@@2@@std@@QAEAAU01@XZ	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	007e8ea0 CRetailTreeIterator / CRetailTreeIterator::Increment	007e8ea0 module / name of the new self	
+ghidra_out/labels_forge_autoname2.tsv	007e8ea0 RBTree_FindMax (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_forge_autoname2_revert.tsv	007e8ea0 FUN_007e8ea0 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	007e8ea0 CRetailTreeIterator::Increment (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	004c6e00 ??ACBulletTimeInfoMap@@QAEAAUCBulletTimeInfo@CBulletTimeManagerTypes@@ABQAX@Z	004c6e00 ??A?$map@PAXVCBulletTimeInfo@CBulletTimeManager@@U?$less@PAX@std@@V?$allocator@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@@4@@std@@QAEAAVCBulletTimeInfo@CBulletTimeManager@@ABQAX@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004c6e00 std::map<void*, CBulletTimeManager::CBulletTimeInfo> / std::map<void*, CBulletTimeManager::CBulletTimeInfo>::operator[]	004c6e00 module / name of the new self	
+ghidra_out/labels_forge_autoname3.tsv	004c6e00 SplineDataList::FindOrInsert (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_forge_autoname3_revert.tsv	004c6e00 FUN_004c6e00 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	004c6e00 std::map<void*, CBulletTimeManager::CBulletTimeInfo>::operator[] (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	?insert_unique@CBulletTimeInfoMap@@QAE?AUSBulletTimeIterator@@U2@ABUSBulletTimeValue@@@Z <TAB> 004c6bc0 <TAB> 004c6e00	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	-	?insert_unique@?$_Rb_tree@PAXU?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@U?$_Select1st@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@U?$_Nonconst_traits@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@@2@@2@U32@ABU?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@2@@Z <TAB> 004c6bc0 <TAB> (one respelt row as witness)	new line

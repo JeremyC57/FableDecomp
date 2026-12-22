@@ -1,0 +1,4 @@
+file	remove	add
+rebuild/oracles/reloc_bindings.tsv	?Activate@CLightningBeam@@QAEXXZ 007a1380 007a16f0	none (names now equal the homes; check that each home has a self line)
+rebuild/oracles/reloc_bindings.tsv	?SetAsPickUpNewLockTarget@CTCTargetingPlayer@@QAEXXZ 008023a0 007a16f0	none (names now equal the homes; check that each home has a self line)
+rebuild/oracles/reloc_bindings.tsv	?GetTargets@CTCWillLightning@@QAE_NPAU?$CRetailList@V?$CCountedPointer@UCLightningBeam@@@@@@JPAVCThing@@PAUCThingPtrList@@MMM_N@Z 007a0d90 007a16f0	none (names now equal the homes; check that each home has a self line)

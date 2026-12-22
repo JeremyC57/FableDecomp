@@ -1,0 +1,12 @@
+file	line_to_remove	line_to_add
+rebuild/oracles/self_symbols.tsv	0095d310\t?CanUseRangedCombat@CAIStateGroup_RangedCombatUsePreferredFirePoint@@QAE_NXZ\tRELOCATION_MATCH\tCanUseRangedCombat	0095d310\t?CanUseRangedCombat@CAIStateGroup_RangedCombatUsePreferredFirePoint@@IAE_NXZ\tRELOCATION_MATCH\t?CanUseRangedCombat@CAIStateGroup_RangedCombatUsePreferredFirePoint@@IAE_NXZ
+rebuild/build_candidates.ps1	0095d310: Name = '-', Module = 'CAIStateGroup_RangedCombatUsePreferredFirePoint'	0095d310: Name = CAIStateGroup_RangedCombatUsePreferredFirePoint::CanUseRangedCombat   (ORACLE_EDITS.tsv field name; now -)
+rebuild/manifest/functions.tsv	0095d310\tCanUseRangedCombat\tCAIStateGroup_RangedCombatUsePreferredFirePoint	0095d310: Name = CAIStateGroup_RangedCombatUsePreferredFirePoint::CanUseRangedCombat   (ORACLE_EDITS.tsv field name; now -)
+rebuild/oracles/reloc_bindings.tsv	?CanUseRangedCombat@CAIStateGroup_RangedCombatUsePreferredFirePoint@@QAE_NXZ\t0095d310\t0095d590	(remove: no landed row uses this spelling after the kit)
+rebuild/oracles/reloc_bindings.tsv	?GetFirePointList@CAIStateGroup_RangedCombatUsePreferredFirePoint@@QAEXAAUCThingVector@@@Z\t0095d4c0\t0095d590	(remove: no landed row uses this spelling after the kit)
+rebuild/oracles/reloc_bindings.tsv	?SortFirePoints@@YIXPAPAVCThing@@0UCCompareDistanceTo@@@Z\t0095e010\t0095d590	(remove: no landed row uses this spelling after the kit)
+rebuild/oracles/reloc_bindings.tsv	??_7CIntelligentPointerThing@@6B@\t0128b0a8\t00940820	(KEEP: still used by 006dff30 006e5790 007004b0 00740450 00741db0 00784b30 0078e700 00792430 00793c00 00797890 007c25a0 007ddf90 ...)
+rebuild/oracles/reloc_bindings.tsv	??_7CIntelligentPointerCreature@@6B@\t01238c6c\t0096f770	(KEEP: still used by 0078e700 0078e820 00792430 00793c00 00797890 008c7fd0 008d8120 008d81f0 008e78c0 0091c3d0 00929820 0092e950 ...)
+rebuild/oracles/reloc_bindings.tsv	(none)	?CanUseRangedCombat@CAIStateGroup_RangedCombatUsePreferredFirePoint@@IAE_NXZ\t0095d310\t0095d590   (add only if the build asks; it equals the self of 0095d310)
+rebuild/oracles/reloc_bindings.tsv	(none)	?GetFirePointList@CAIStateGroup_RangedCombatUsePreferredFirePoint@@IAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z\t0095d4c0\t0095d590   (add only if the build asks; it equals the self of 0095d4c0)
+rebuild/oracles/reloc_bindings.tsv	(none)	??$sort@PAPAVCThing@@VCThingCompare_Nearest@@@std@@YIXPAPAVCThing@@0VCThingCompare_Nearest@@@Z\t0095e010\t0095d590   (add only if the build asks; it equals the self of 0095e010)

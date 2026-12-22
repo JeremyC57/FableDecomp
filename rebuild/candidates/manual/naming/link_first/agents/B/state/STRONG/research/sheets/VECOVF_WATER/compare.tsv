@@ -1,0 +1,2 @@
+home	definer	spelling	source_shows	action
+00bf5db0	00bf44a0	?_M_insert_overflow@?$CRetailVector@PAVCWaterPatchMesh@@@@QAEXPAPAVCWaterPatchMesh@@ABQAV2@ABU__true_type@@I_N@Z	line 40 #pragma auto_inline(off); line 59 #pragma auto_inline(on); line 87 #pragma auto_inline(off); line 99 #pragma auto_inline(on) | own bodies of: __true_type,CWaterPatchMesh,CRetailVector,C3DBoundingBox,SBoxedWaterPatch,CBoxedWaterPatchVector,CEngineWaterRenderer,CEngineLandscapePatch	removed or respelt by this kit

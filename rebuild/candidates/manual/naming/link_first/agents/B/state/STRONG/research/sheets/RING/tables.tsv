@@ -1,0 +1,6 @@
+file	line_to_remove	line_to_add
+rebuild/oracles/self_symbols.tsv	006e8520\t?GetRing@CCombatWheel@@QBEPBUCCombatRing@@J@Z\tMATCH\tGetRing	006e8520\t?GetRing@CCombatWheel@CDefendingCombatantInfo@@QBEPBVCCombatRing@2@J@Z\tMATCH\t?GetRing@CCombatWheel@CDefendingCombatantInfo@@QBEPBVCCombatRing@2@J@Z
+rebuild/build_candidates.ps1	006e8520: Name = '-', Module = 'CCombatWheel'	006e8520: Name = CDefendingCombatantInfo::CCombatWheel::GetRing   (ORACLE_EDITS.tsv field name; now -)
+rebuild/manifest/functions.tsv	006e8520\tGetRing\tCCombatWheel	006e8520: Name = CDefendingCombatantInfo::CCombatWheel::GetRing   (ORACLE_EDITS.tsv field name; now -)
+rebuild/oracles/reloc_bindings.tsv	?GetRing@CCombatWheel@@QBEPBUCCombatRing@@J@Z\t006e8520\t006e93c0	(remove: no landed row uses this spelling after the kit)
+rebuild/oracles/reloc_bindings.tsv	?find@CRetailRbMap_UID_CombatantInfo@@QBEPAUnode@1@AB_K@Z\t006f0250\t006e93c0	(remove: no landed row uses this spelling after the kit)

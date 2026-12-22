@@ -1,0 +1,7 @@
+home	landed definer	spelling	what the source or object shows
+00adac30	00ad94f0	??E?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@QAEAAU01@XZ	IDENTICAL, not called (B6 screen); row-local STLport text
+00adac30	00adba40	?_M_increment@_Rb_tree_iterator@RecutTree_00adba40@@QAEXXZ	row is EDITED in this kit: compare its NEW object with the new home
+00adae60	00adb740	??F?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@QAEAAU01@XZ	IDENTICAL called [B6 screen]
+00adae60	00adba40	?_M_decrement@_Rb_tree_iterator@RecutTree_00adba40@@QAEXXZ	row is EDITED in this kit: compare its NEW object with the new home
+00adb740	00adba40	?insert_unique@_Rb_tree@RecutTree_00adba40@@QAE?AU?$pair@U_Rb_tree_iterator@RecutTree_00adba40@@_N@std@2@ABU?$pair@IUCGroupInfo@CVertexGroupBlockOptimiser@RecutTree_00adba40@@@42@@Z	row is EDITED in this kit: compare its NEW object with the new home
+00adba40	00adbff0	?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$less@K@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@U32@ABU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@2@@Z	NOT COMPARED: compare before the build

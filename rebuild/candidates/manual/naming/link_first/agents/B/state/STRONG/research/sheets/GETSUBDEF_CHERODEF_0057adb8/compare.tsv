@@ -1,0 +1,5 @@
+home	landed_definer	spelling	what_is_known
+00580034	0057adb8 (recipe object)	??$GetSubDef@VCHeroDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroDef@@@@@Z	NEW pickany copy; home is pickany (HEAD object); comdat_cmp v HEAD home: IDENTICAL; bytes equal retail (162)
+0057f875	0057adb8 (recipe object)	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCHeroDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	NEW pickany copy; home is pick-any (source: explicit instantiation); home not compiled yet; bytes equal retail (47)
+0048550c	0057adb8 (recipe object)	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	NEW pickany copy; home is pickany (HEAD object); comdat_cmp v HEAD home: IDENTICAL; bytes equal retail (24)
+00485033	0057adb8 (recipe object)	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	NEW pickany copy; home is pickany (HEAD object); comdat_cmp v HEAD home: IDENTICAL; bytes equal retail (24)

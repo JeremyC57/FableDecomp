@@ -1,0 +1,10 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00caeea0 | ??1?$CGenericList@VCDeferredCommand@@@@QAE@XZ | status as built | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00caeea0 _global / TailJmp__CEngineLandscapePatch_00cb1890_00caeea0	00caeea0 CGenericList<CDeferredCommand> / ~CGenericList<CDeferredCommand>	label
+rebuild/oracles/self_symbols.tsv	00ca7a20 | ??1CTCGraphicAppearanceAnimatedMesh_00ca7a20@@QAE@XZ | RELOCATION_MATCH | ??1CTCGraphicAppearanceAnimatedMesh_00ca7a20@	00ca7a20 | ??1CEnumPins@@UAE@XZ | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00ca7a20 _unattributed / ~CTCGraphicAppearanceAnimatedMesh_00ca7a20	00ca7a20 CEnumPins / ~CEnumPins	label
+rebuild/oracles/self_symbols.tsv	01216c00 | ??1CTCGraphicAppearanceAnimatedMesh_00ca7a20@@QAE@XZ | RELOCATION_MATCH | Unwind@01216c00	01216c00 | ??1CEnumPins@@UAE@XZ | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/oracles/reloc_bindings.tsv	_ForwardTarget_00cb1890 | 00cb1890 | 00ca7a10	(stays)	still used by 00ca7a10
+rebuild/oracles/reloc_bindings.tsv	??1CNodeList_00cb0f10@@QAE@XZ | 00cb1890 | 00cb0f10	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	??1CMember_00ca7a20@@QAE@XZ | 00cb1890 | 00ca7a20	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	(check) Remove / Clear of CNodeList_00cb0f10 -> 00cb1380 / 00cb1340	the CBaseList spellings	the member names change their class; use the bindings of the landed 00caf580 where it has them

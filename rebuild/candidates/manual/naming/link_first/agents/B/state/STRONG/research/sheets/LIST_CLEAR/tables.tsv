@@ -1,0 +1,9 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	004ad650 | ??_GCOwner_004ad650@@QAEPAXI@Z | RELOCATION_MATCH | ??_GCOwner_004ad650	004ad650 | ??_GCMessageEventManager@@QAEPAXI@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004ad650 COwner_004ad650 / `scalar deleting destructor'	004ad650 CMessageEventManager / `scalar deleting destructor'	label
+rebuild/oracles/reloc_bindings.tsv	?clear@CGlobalList@@QAEXXZ | 004855a3 | 0047d78b	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?clear@CNodeList@@QAEXXZ | 004855a3 | 0047e07f	(stays)	still used by 00625ed0
+rebuild/oracles/reloc_bindings.tsv	?clear@CMessageList@@QAEXXZ | 004a9cf0 | 004a0220	(stays)	still used by 008a9ae0
+rebuild/oracles/reloc_bindings.tsv	?clear@CPolymorphicList_004ad650@@QAEXXZ | 004a9cf0 | 004ad650	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?g_frontEndNodeList@@3UCNodeList@@A and ?g_UIList@@3UCGlobalList@@A -> 013b8a98	keep ?GPreviousSelected@CList@NUISystem@@1V?$list@... -> 013b8a98 (there already)	the two stand-in lines have no user left
+rebuild/oracles/data_vas.tsv	0x013B8A98 ?g_frontEndNodeList@@3UCNodeList@@A (witness 0047e07f)	the GPreviousSelected name	the generator or the lander does it

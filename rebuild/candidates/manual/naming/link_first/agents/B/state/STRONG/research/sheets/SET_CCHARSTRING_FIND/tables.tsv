@@ -1,0 +1,2 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_bindings.tsv	?find@?$set@VCCharString@@@std@X_004fe630@@QBEPAUNode@3@ABVCCharString@@@Z | 004b9370 | 004fe630	-	goes when its binder is respelt; the build writes the new pair

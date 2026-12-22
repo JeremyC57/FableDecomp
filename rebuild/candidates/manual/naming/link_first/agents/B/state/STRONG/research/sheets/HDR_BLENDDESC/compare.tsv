@@ -1,0 +1,28 @@
+home	landed definer	spelling	what the source or object shows
+005bb346	006ca8c0	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	HDR speed; measured DIFFERENT (87 v 55 bytes)
+005bb346	006cb390	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	HDR speed; measured DIFFERENT (87 v 55 bytes)
+005bb346	006cb470	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	HDR speed; measured DIFFERENT (87 v 55 bytes)
+005bb346	0070aea0	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	HDR speed; not measured
+005bb346	00b2f5e0	??0?$vector@VCCompositeBlendDesc@@@std@@QAE@ABV01@@Z	OWN speed; not measured
+005bb346	00becde0	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	HDR speed; measured equal (55 bytes)
+005bb346	00bee280	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	OWN speed; not measured
+005bb346	00beea00	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	HDR speed; measured DIFFERENT (106 v 55 bytes)
+005bb346	00beeda0	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	HDR speed; measured DIFFERENT (92 v 55 bytes)
+005bb346	00bef2b0	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	OWN speed; measured DIFFERENT (87 v 55 bytes)
+005bb346	00bef830	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	OWN speed; measured DIFFERENT (87 v 55 bytes)
+005bb346	005b9641	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	HDR size: some headers included below the size pragma (CEnginePrimitiveEnums.h CThing.h CDefString.h NUISystem_CUIMiscThingsDef.h CInventoryDef.h CGameDefinitionManager.h CDef); measured equal (55 bytes)
+005bb346	005bc1b0	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	THIN defined in included row 005b9641; measured equal (55 bytes)
+005bb346	006cb0d0	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	OWN speed; measured DIFFERENT (87 v 55 bytes)
+005bb346	00707b10	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	OWN speed; not measured
+005bb346	0070aa50	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	OWN speed; measured DIFFERENT (87 v 55 bytes)
+005bb346	0070b1c0	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	HDR speed; not measured
+005bb346	0077b700	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	OWN speed; measured DIFFERENT (87 v 55 bytes)
+005bb346	00bee660	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	OWN speed; measured DIFFERENT (87 v 55 bytes)
+005bb346	00bee710	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	OWN speed; not measured
+005bb346	00bee840	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	OWN speed; measured DIFFERENT (87 v 55 bytes)
+005bb346	00beee40	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	OWN speed; measured DIFFERENT (87 v 55 bytes)
+005bb346	00bef580	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	HDR speed; not measured
+005bb346	00bef640	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	OWN speed; measured DIFFERENT (87 v 55 bytes)
+005bb346	00bef700	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	OWN speed; measured DIFFERENT (87 v 55 bytes)
+005bb346	00befa20	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	OWN speed; measured DIFFERENT (87 v 55 bytes)
+00bee420	00beea00	??$__push_heap@PAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@HU12@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@std@@YIXPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@0@HHU10@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@Z	HDR speed; measured DIFFERENT (185 v 179 bytes)

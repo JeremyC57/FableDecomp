@@ -1,0 +1,41 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	0043e1c0 | ?ReleaseData@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAEXXZ	0043e1c0 | ??1?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@XZ	no self line now
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0043e1c0 | CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement> / CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>::ReleaseData	0043e1c0 | ??1?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@XZ	module / name; check the label against the new self
+ghidra_out/labels_landed_names_2026-10-24.tsv	0043e1c0 | _global::CCountedPointer_Release_0043e1c0	-	label; respell or drop
+ghidra_out/labels_landing_2026-11-11bz.tsv	0043e1c0 | ?ReleaseData@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAEXXZ	-	label; respell or drop
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0043e1c0 | _global::CCountedPointer_Release_0043e1c0	-	label; respell or drop
+rebuild/oracles/reloc_audit.tsv	0043e1c0 | 0043e1c0 | RELOCATION_MATCH | - | 1	-	oracle line; respell or drop
+rebuild/oracles/reloc_alias_fixes.tsv	0043e1c0 | 0043e1c0 | Free1 | operator delete | APPLIED	-	oracle line; respell or drop
+rebuild/oracles/reloc_audit.tsv	0048bc40 | 0048bc40 | MATCH | - | 0	-	oracle line; respell or drop
+rebuild/oracles/self_symbols.tsv	0042dae0 | ??0CDefClassInit@@QAE@ABVCCharString@@P6APAVCDefClassBase@@XZ@Z	0042dae0 | ??0CDefClassInit@@QAE@ABVCCharString@@P6IPAVCDefClassBase@@XZ@Z	no self line now
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0042dae0 | CDefClassInit / CDefClassInit::CDefClassInit	0042dae0 | ??0CDefClassInit@@QAE@ABVCCharString@@P6IPAVCDefClassBase@@XZ@Z	module / name; check the label against the new self
+ghidra_out/labels_landing_2026-11-08ac.tsv	0042dae0 | ??0CDefClassInit@@QAE@ABVCCharString@@P6IPAVCDefClassBase@@XZ@Z	-	label; respell or drop
+ghidra_out/labels_leaf_sync_2026-10-31.tsv	0042dae0 | CDefClassInit::CDefClassInit	-	label; respell or drop
+rebuild/oracles/reloc_audit.tsv	0042dae0 | 0042dae0 | ASM_BAKE | - | 0	-	oracle line; respell or drop
+rebuild/oracles/self_symbols.tsv	005157f0 | ??0_Rb_tree_T_node0x14_005157f0@std@@QAE@XZ	005157f0 | ??0?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	005157f0 | std::_Rb_tree<T_node0x14_005157f0> / std::_Rb_tree<T_node0x14_005157f0>::_Rb_tree	005157f0 | ??0?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ	module / name; check the label against the new self
+ghidra_out/labels_collisions_fistp2_2026-10-24.tsv	005157f0 | std::_Rb_tree<T_node0x14_005157f0>::_Rb_tree	-	label; respell or drop
+ghidra_out/labels_forge_autoname2.tsv	005157f0 | DoublyLinkedList_Initialize	-	label; respell or drop
+ghidra_out/labels_forge_autoname2_revert.tsv	005157f0 | FUN_005157f0	-	label; respell or drop
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	005157f0 | std::_Rb_tree<T_node0x14_005157f0>::_Rb_tree	-	label; respell or drop
+rebuild/oracles/reloc_audit.tsv	005157f0 | 005157f0 | RELOCATION_MATCH | - | 1	-	oracle line; respell or drop
+rebuild/oracles/reloc_bindings.tsv	005157f0 | ??0CLongSet@@QAE@XZ	005157f0 | ??0?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ	goes when its last binder is respelt; line names row 0065b400
+rebuild/oracles/self_symbols.tsv	0053c7ef | ?erase@?$vector@E@std@@QAEPAEPAE@Z	0053c7ef | ?erase@?$vector@_NV?$allocator@_N@std@@@std@@QAEPA_NPA_N@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0053c7ef | std::vector<unsigned char> / std::vector<unsigned char>::erase	0053c7ef | ?erase@?$vector@_NV?$allocator@_N@std@@@std@@QAEPA_NPA_N@Z	module / name; check the label against the new self
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0053c7ef | std::vector<unsigned char>::erase	-	label; respell or drop
+rebuild/oracles/reloc_audit.tsv	0053c7ef | 0053c7ef | RELOCATION_MATCH | RELOC_NAME: ?__copy_trivial@@YIPAXPBX0PAX@Z -> 00405ba0 labelled 'Std_Move_Backward' | 1	-	oracle line; respell or drop
+rebuild/oracles/descriptive_names.tsv	-	0053c7ef | ?erase@?$vector@_NV?$allocator@_N@std@@@std@@QAEPA_NPA_N@Z | one-source:caller-binding	name is in no PDB name set: STLport form as the callers spell it (check that no line exists)
+rebuild/oracles/self_symbols.tsv	00614a10 | ?_M_find@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@U?$allocator@J@2@@std@@QBEPAU?$_Rb_tree_node@J@2@ABJ@Z	00614a10 | ??$_M_find@J@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@ABEPAU?$_Rb_tree_node@J@1@ABJ@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00614a10 | std::_Rb_tree<long, long, _Identity<long>, less<long>, allocator<long> > / std::_Rb_tree<long, long, _Identity<long>, less<long>, allocator<long> >::_M_find	00614a10 | ??$_M_find@J@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@ABEPAU?$_Rb_tree_node@J@1@ABJ@Z	module / name; check the label against the new self
+ghidra_out/labels_forge_autoname2.tsv	00614a10 | RBTree_FindByKey	-	label; respell or drop
+ghidra_out/labels_forge_autoname2_revert.tsv	00614a10 | FUN_00614a10	-	label; respell or drop
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00614a10 | std::_Rb_tree<long, long, _Identity<long>, less<long>, allocator<long> >::_M_find	-	label; respell or drop
+rebuild/oracles/reloc_bindings.tsv	00614a10 | ?_M_find@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@U?$allocator@J@2@@std@@QBEPAU?$_Rb_tree_node@J@2@ABJ@Z	00614a10 | ??$_M_find@J@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@ABEPAU?$_Rb_tree_node@J@1@ABJ@Z	goes when its last binder is respelt; line names row 0065914b
+rebuild/oracles/descriptive_names.tsv	-	00614a10 | ??$_M_find@J@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@ABEPAU?$_Rb_tree_node@J@1@ABJ@Z | one-source:caller-binding	name is in no PDB name set: STLport form as the callers spell it (check that no line exists)
+rebuild/oracles/self_symbols.tsv	00615520 | ?DoublyLinkedList_InitializeHead@@YIPAPAXPAPAXPAX1@Z	00615520 | ??0?$_List_base@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@ABV?$allocator@PBVCThing@@@1@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00615520 | _global / _global::DoublyLinkedList_InitializeHead	00615520 | ??0?$_List_base@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@ABV?$allocator@PBVCThing@@@1@@Z	module / name; check the label against the new self
+ghidra_out/labels_chunk911_corrections_2026-10-22.tsv	00615520 | CThingList::CThingList	-	label; respell or drop
+ghidra_out/labels_forge_autoname2.tsv	00615520 | DoublyLinkedList_InitializeHead	-	label; respell or drop
+ghidra_out/labels_forge_autoname2_revert.tsv	00615520 | FUN_00615520	-	label; respell or drop
+rebuild/oracles/reloc_audit.tsv	00615520 | 00615520 | RELOCATION_MATCH | - | 1	-	oracle line; respell or drop
+rebuild/oracles/descriptive_names.tsv	-	00615520 | ??0?$_List_base@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@ABV?$allocator@PBVCThing@@@1@@Z | one-source:caller-binding	name is in no PDB name set: STLport form as the callers spell it (check that no line exists)

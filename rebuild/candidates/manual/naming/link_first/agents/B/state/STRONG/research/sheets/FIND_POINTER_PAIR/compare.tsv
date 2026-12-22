@@ -1,0 +1,7 @@
+home	landed definer	spelling	what the source or object shows
+006bcc10	006bbfa0	??$__find@PBJJ@std@@YIPBJPBJ0ABJABUrandom_access_iterator_tag@0@@Z	not edited; own noinline body in the row, speed mode (home: speed mode); compare the objects with the home before the gate
+006bcc10	007ca800	??$__find@PBJJ@std@@YIPBJPBJ0ABJABUrandom_access_iterator_tag@0@@Z	not edited; own noinline body in the row, speed mode (home: speed mode); compare the objects with the home before the gate
+006bcc10	004feec0	?Find@@YIPAJPAJ0ABJABUCIteratorTag@@@Z	not edited; body from a shared header or an own inline body, speed mode (home: speed mode); compare the objects with the home before the gate
+006bcc10	006d7e10	?Find@@YIPAJPAJ0ABJABUCIteratorTag@@@Z	edited here; own noinline body in the row, speed mode (home: speed mode); compare the objects with the home before the gate
+00a7d050	00a780b0	??$__find@PAPBVCANavQuadTreeNode@@PAVCNavNavigableLeafNode@@@std@@YIPAPBVCANavQuadTreeNode@@PAPBV1@0ABQAVCNavNavigableLeafNode@@ABUrandom_access_iterator_tag@0@@Z	not edited; body from a shared header or an own inline body, speed mode (home: speed mode); compare the objects with the home before the gate
+00a7d050	00a76a80	?find@@YIPAPBVCANavQuadTreeNode@@PAPBV1@0ABQBV1@ABUrandom_access_iterator_tag@@@Z	edited here; body from a shared header or an own inline body, speed mode (home: speed mode); compare the objects with the home before the gate

@@ -1,0 +1,13 @@
+home	landed definer	spelling	what the source shows / action
+00436900	00435530	??1?$_List_base@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAE@XZ	copy at HEAD: speed at end of file, shared header
+00436900	00437020	??1?$_List_base@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAE@XZ	copy at HEAD: speed at end of file, shared header
+00436900	004feb70	??1?$_List_base@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAE@XZ	copy at HEAD: speed at end of file, shared header
+00436900	00507650	??1?$_List_base@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAE@XZ	copy at HEAD: speed at end of file, shared header
+00436900	00507c30	??1?$_List_base@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAE@XZ	copy at HEAD: speed at end of file, shared header
+00436900	0044b970 0048ca60 004cc220 00558aa0 0055c300 00615360 006153c0 00615420 0069cdb0 00729900 007e6dc0 00827e40 008501e0 00a21250 00a214c0 00a376a0 00af6710 00af6770	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	information: other rows that define the OLD name (it stays theirs)
+00615420	006001e0	??1?$_List_base@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@QAE@XZ	copy at HEAD: speed at end of file, shared header
+00615420	00600b60	??1?$_List_base@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@QAE@XZ	copy at HEAD: speed at end of file, shared header
+00615420	00603000	??1?$_List_base@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@QAE@XZ	copy at HEAD: speed at end of file, shared header; MEASURED from the object on disk: EQUAL to retail (copy 62 bytes, retail 62), referenced by its own object
+00a376a0	00a373b0	??1?$_List_base@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QAE@XZ	copy at HEAD: speed at end of file, shared header
+00a376a0	00a37d50	??1?$_List_base@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QAE@XZ	copy at HEAD: speed at end of file, shared header
+00a376a0	00a37d80	??1?$_List_base@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QAE@XZ	copy at HEAD: speed at end of file, shared header

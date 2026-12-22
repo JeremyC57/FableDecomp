@@ -1,0 +1,13 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	0098de70 | ?CShaderStats_scalar_deleting_destructor@@YIPAXPAUCShaderStats@@HI@Z | RELOCATION_MATCH | `scalar_deleting_destructor'	0098de70 | ??_GCShaderStats@?A0x9e483253@@UAEPAXI@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0098de70 ?A0x2365ad56::CShaderStats / `scalar_deleting_destructor'	0098de70 CShaderStats / `scalar_deleting_destructor	label
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	0122a4b0 | _$E2 | status as built | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0122a4b0 _global / AtexitDtor_CShaderStats_at_013bc444_0122a4b0	0122a4b0 as the other atexit rows (kit P4B_EP3), object ShaderStats	label
+rebuild/oracles/reloc_bindings.tsv	?CShaderStats_dtor@@YIXPAUCShaderStats@@@Z | 0098dd90 | 0098de70	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	??0CStatic_0098dd10@@QAE@XZ | 0098dd10 | 01223ce0	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?Invoke_0098dd90@AutoTinyThunkTarget@@QAEXXZ | 0098dd90 | 0122a4b0	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	-	??0CShaderStats@?A0x9e483253@@QAE@XZ | 0098dd10 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/reloc_bindings.tsv	-	??1CShaderStats@?A0x9e483253@@UAE@XZ | 0098dd90 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/reloc_bindings.tsv	every line whose third column is 0098dd10 and whose symbol starts with ?NoneStr@CShaderStats@ (letter B)	the same line with the letter A of the compiled object	NoneStr is not const
+rebuild/oracles/reloc_bindings.tsv	?g_CStatic_0098dd10_013bc444@@3UCStatic_0098dd10@@A | 013bc444 | 01223ce0	?ShaderStats@?A0x9e483253@@3VCShaderStats@1@A | 013bc444 | 0098dd10	object name from both PDBs
+rebuild/oracles/reloc_bindings.tsv	?g_AutoTinyThunkObject_013bc444@@3UAutoTinyThunkTarget@@A | 013bc444 | 0122a4b0	-	stand-in goes

@@ -1,0 +1,11 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	004aa610 ?__copy@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@00ABUrandom_access_iterator_tag@@PAH@Z	004aa610 ??$__copy@PAV?$CIntelligentPointer@VCThing@@@@PAV1@H@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004aa610 std / std::__copy	004aa610 module / name of the new self	
+ghidra_out/labels_forge_autoname2.tsv	004aa610 CBaseIntelligentPointer_CopyRange (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_forge_autoname2_revert.tsv	004aa610 FUN_004aa610 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	004aa610 std::__copy (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	?__copy@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@00ABUrandom_access_iterator_tag@@PAH@Z <TAB> 004aa610 <TAB> 0061a2c0	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?erase@CParticleVector@@QAEPAUCParticlePointer@@PAU2@0@Z	still bound by 007f8b60
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?Method@CircleMarkerStorage@@QAEXII@Z	still bound by 0095ab30
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?Erase@IntelligentThingVector@@QAEPAV?$CIntelligentPointer@VCThing@@@@PAV2@0@Z	still bound by 008e6940
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?erase_004ac0f0@CArrayPair@@QAEXPAUPair@@0@Z	still bound by 00656d20

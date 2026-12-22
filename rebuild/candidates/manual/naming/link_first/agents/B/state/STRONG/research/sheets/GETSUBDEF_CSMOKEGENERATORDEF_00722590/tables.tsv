@@ -1,0 +1,8 @@
+file	remove	add	note
+rebuild/oracles/reloc_bindings.tsv	?GetSubDef@CDefClassBase@@QAE_NPAUCSmokeDefPtr@@@Z <TAB> 00722d30 <TAB> 00722590	-	goes when its last binder is respelt
+rebuild/oracles/reloc_bindings.tsv	?push_back@CGenerationPosVector@@QAEXABUCGenerationPos@@@Z <TAB> 00723270 <TAB> 00722590	-	goes when its last binder is respelt
+rebuild/include/engine/CTCSmokeGenerator.h:4	// to one shared header for 0x00722590 as well. Needs FABLE_RETAIL_CTCBASE, FABLE_RETAIL_CTHING and FABLE_RETAIL_CINTELLIGENTPOINTER.	keep	information
+rebuild/include/engine/CTCSmokeGenerator.h:22	void CreatePositions();                                              // 0x00722590	keep	information
+rebuild/include/engine/_quarantine/CSmokeGeneratorDef.h:12	// Add-only opt-in (rows 0x00722740 / 0x00722590): the class over its retail base (RTTI .?AVCSmokeGeneratorDef@@ : CSubDefClassBase), inline StatGetTypeName.	keep	information
+rebuild/include/engine/CTCSmokeGenerator.h:3	// CTCSmokeGenerator : CTCBase (Ego_r.pdb / FableWin.pdb members and function names; retail vtable 0x01265D74), the model of the landed row 0x00722740 moved	keep	information
+rebuild/include/engine/CTCSmokeGenerator.h:20	virtual void FrameUpdate();                                          // 0x00722740	keep	information

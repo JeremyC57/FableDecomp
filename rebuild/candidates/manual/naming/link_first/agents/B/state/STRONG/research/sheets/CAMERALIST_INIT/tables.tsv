@@ -1,0 +1,8 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	0069d2b0 <TAB> ?Destroy_0069d2b0@@YIXPAUCCountedPointer@@0J@Z <TAB> MATCH <TAB> Destroy_0069d2b0	0069d2b0 <TAB> ??$__destroy_aux@PAV?$CDefPointer@$$CBVCCameraModeDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCCameraModeDef@@@@0ABU__false_type@0@@Z <TAB> MATCH <TAB> ??$__destroy_aux@PAV?$CDefPointer@$$CBVCCameraModeDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCCameraModeDef@@@@0ABU__false_type@0@@Z	self
+rebuild/build_candidates.ps1	Address 0069d2b0: Module = '_global'	module of the new self	check only: earlier kits left CATALOG_EDITS empty unless the gate asked
+rebuild/oracles/reloc_bindings.tsv	??$GetDef@$$CBVCCameraModeDef@@@CGameDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z <TAB> 0056d0c0 <TAB> 0069a1a0	-	goes when its last binder is respelt
+rebuild/oracles/reloc_bindings.tsv	??$GetDef@$$CBVCCameraModeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z <TAB> 0056d0c0 <TAB> 0069a010	-	goes when its last binder is respelt
+rebuild/oracles/reloc_bindings.tsv	?GetDef@CGameDefinitionManager@@QAE_NJPAUCCameraDefPointer@@@Z <TAB> 0056d0c0 <TAB> 00698e40	-	KEEP in this kit: 00698e40 still uses it
+rebuild/oracles/reloc_bindings.tsv	??$__copy@PBV?$CDefPointer@$$CBVCCameraModeDef@@@@PAV1@H@std@@YIPAV?$CDefPointer@$$CBVCCameraModeDef@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z <TAB> 0069cb80 <TAB> 0069a1a0	-	goes when its last binder is respelt
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	label lines of 0069d2b0 0056d0c0	none	leave: landed B_STRONG kits edit no label file (LABELS.tsv empty); the build says if one is needed

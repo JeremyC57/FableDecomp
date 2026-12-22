@@ -1,0 +1,12 @@
+file	remove	add
+rebuild/oracles/self_symbols.tsv	007572d0<TAB>?GetWoundStrength@CWound@@QBEMXZ<TAB>RELOCATION_MATCH<TAB>GetWoundStrength	007572d0<TAB>?GetWoundStrength@CWound@CTCWound@@IBEMXZ<TAB>(status and leaf as fix.py writes them)
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	007572d0 CTCWound::CWound / GetWoundStrength	keep: the label already says the new name
+rebuild/oracles/self_symbols.tsv	00757340<TAB>?GetScarStrength@CWound@@QBEMXZ<TAB>RELOCATION_MATCH<TAB>GetScarStrength	00757340<TAB>?GetScarStrength@CWound@CTCWound@@IBEMXZ<TAB>(status and leaf as fix.py writes them)
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00757340 CTCWound::CWound / GetScarStrength	keep: the label already says the new name
+rebuild/oracles/self_symbols.tsv	00757440<TAB>?UpdateDecal@CWound@CTCWound@@QAEXAAVCTCTextureDecal@@AAJJJM@Z<TAB>RELOCATION_MATCH<TAB>UpdateDecal	00757440<TAB>?UpdateDecal@CWound@CTCWound@@IAEXAAVCTCTextureDecal@@AAJJJM@Z<TAB>(status and leaf as fix.py writes them)
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00757440 CWound / UpdateDecal	00757440 CTCWound::CWound / UpdateDecal
+rebuild/oracles/reloc_bindings.tsv	?GetWoundStrength@CWound@CTCWound@@QBEMXZ<TAB>007572d0<TAB>00757570	-
+rebuild/oracles/reloc_bindings.tsv	?GetScarStrength@CWound@CTCWound@@QBEMXZ<TAB>00757340<TAB>00757570	-
+rebuild/oracles/reloc_bindings.tsv	?UpdateDecal@CWound@CTCWound@@QAEXAAVCTCTextureDecal@@AAJJJM@Z<TAB>00757440<TAB>00757570	-
+rebuild/oracles/reloc_bindings.tsv	?Update@CWound@@QAEXPAVCTCTextureDecal@@@Z<TAB>00757570<TAB>00757760	-
+rebuild/oracles/reloc_bindings.tsv	?Kill@CWound@@QAEXPAVCTCTextureDecal@@@Z<TAB>007573c0<TAB>00757760	-

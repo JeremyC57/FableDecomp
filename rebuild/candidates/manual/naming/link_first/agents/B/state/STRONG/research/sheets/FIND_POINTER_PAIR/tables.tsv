@@ -1,0 +1,6 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	006bcc10 | ?Find_006bcc10@@YIPAJPAJ0ABJUCIteratorTag@@@Z | MATCH | Find_006bcc10	006bcc10 | ??$__find@PBJJ@std@@YIPBJPBJ0ABJABUrandom_access_iterator_tag@0@@Z | MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	006bcc10 _global / Find_006bcc10	006bcc10 std / __find<const long*,long>	label
+rebuild/oracles/self_symbols.tsv	00a7d050 | ?Find_00a7d050@@YIPAJPAJ0ABJUCIteratorTag@@@Z | MATCH | Find_00a7d050	00a7d050 | ??$__find@PAPBVCANavQuadTreeNode@@PAVCNavNavigableLeafNode@@@std@@YIPAPBVCANavQuadTreeNode@@PAPBV1@0ABQAVCNavNavigableLeafNode@@ABUrandom_access_iterator_tag@0@@Z | MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00a7d050 _global / Find_00a7d050	00a7d050 std / __find<const CANavQuadTreeNode**,CNavNavigableLeafNode*>	label
+rebuild/oracles/reloc_bindings.tsv	?find@@YIPAPBVCANavQuadTreeNode@@PAPBV1@0ABQBV1@ABUrandom_access_iterator_tag@@@Z | 00a7d050 | 00a76a80	-	last binder respelt in this kit

@@ -1,0 +1,14 @@
+home	landed definer	spelling	what the source or object shows
+008cd0d0	008cc8e0	??$GetSubDef@UCLungeDef@@@CDefClassBase@@QAE_NAAV?$CDefPointer@UCLungeDef@@@@@Z	local stand-in body calling the undefined FindSubDef_CDefClassBase_GetSubDef (read); own spelling, so no clash until it is ported
+008cd0d0	00905550	??$GetSubDef@VCBalverineBattleDef@@@CDefClassBase@@QAE_NAAV?$CDefPointer@VCBalverineBattleDef@@@@@Z	local stand-in body calling the undefined FindSubDef_CDefClassBase_GetSubDef (read); own spelling, so no clash until it is ported
+008cd0d0	008ccd70	?GetSubDef@CDefClassBase@@QAE_NAAV?$CDefPointer@VCBalverineBattleDef@@@@@Z	recipe object against the home object (comdat_cmp, read): IDENTICAL [EDITED in this kit: compare the new object]
+00485033	008ccd70	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x00485033; NEW in this row
+0048550c	008ccd70	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x0048550c; NEW in this row
+00487050	008ccd70	??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x00487050; already emitted at HEAD
+008cd050	008ccd70	?Release@?$CDefPointer@$$CBVCBalverineBattleDef@@@@QAEXXZ	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x008cd050; NEW in this row
+008cd0b0	008ccd70	??1?$CDefPointer@$$CBVCBalverineBattleDef@@@@QAE@XZ	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x008cd0b0; NEW in this row
+0040f020	008ccd70	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x0040f020; already emitted at HEAD
+004cc340	008ccd70	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x004cc340; NEW in this row
+008cd0d0	008ccd70	??$GetSubDef@VCBalverineBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBalverineBattleDef@@@@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x008cd0d0; NEW in this row
+00410de0	008ccd70	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x00410de0; NEW in this row
+004118c0	008ccd70	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x004118c0; NEW in this row

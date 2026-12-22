@@ -1,0 +1,17 @@
+file	remove	add
+rebuild/oracles/self_symbols.tsv	004b74e0<TAB>?Find_004b74e0@@YIPAJPAJ0ABJUCIteratorTag@@@Z<TAB>MATCH<TAB>Find_004b74e0	004b74e0<TAB>??$__find@PBQBVCRegion@@PBV1@@std@@YIPBQBVCRegion@@PBQBV1@0ABQBV1@ABUrandom_access_iterator_tag@0@@Z<TAB>(status and leaf as fix.py writes them)
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004b74e0 _global / Find_004b74e0	004b74e0 std / __find<CRegion const *const *, CRegion const *>
+ghidra_out/labels_forge_autoname2.tsv	004b74e0 Array_LinearSearch (old file: leave it, history)	new labels file of the kit: 004b74e0 std::__find<CRegion const *const *, CRegion const *>
+ghidra_out/labels_forge_autoname2_revert.tsv	004b74e0 FUN_004b74e0 (old file: leave it, history)	new labels file of the kit: 004b74e0 std::__find<CRegion const *const *, CRegion const *>
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	004b74e0 _global::Find_004b74e0 (old file: leave it, history)	new labels file of the kit: 004b74e0 std::__find<CRegion const *const *, CRegion const *>
+rebuild/oracles/self_symbols.tsv	004b7550<TAB>?Find_004b7550@@YIPAJPAJ0ABJUCIteratorTag@@@Z<TAB>MATCH<TAB>Find_004b7550	004b7550<TAB>??$__find@PAPBVCRegion@@PBV1@@std@@YIPAPBVCRegion@@PAPBV1@0ABQBV1@ABUrandom_access_iterator_tag@0@@Z<TAB>(status and leaf as fix.py writes them)
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004b7550 _global / Find_004b7550	004b7550 std / __find<CRegion const **, CRegion const *>
+ghidra_out/labels_forge_autoname3.tsv	004b7550 Array_LinearSearch_Unrolled (old file: leave it, history)	new labels file of the kit: 004b7550 std::__find<CRegion const **, CRegion const *>
+ghidra_out/labels_forge_autoname3_revert.tsv	004b7550 FUN_004b7550 (old file: leave it, history)	new labels file of the kit: 004b7550 std::__find<CRegion const **, CRegion const *>
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	004b7550 _global::Find_004b7550 (old file: leave it, history)	new labels file of the kit: 004b7550 std::__find<CRegion const **, CRegion const *>
+rebuild/oracles/self_symbols.tsv	004afdd0<TAB>?ContainsMember@CGroupList_004afdd0@@QAE_NUSMemberEntry_004afdd0@@@Z<TAB>RELOCATION_MATCH<TAB>IsActiveQuestInRegion	004afdd0<TAB>?IsActiveQuestInRegion@CQuestManager@@QBE_NABVCRegion@@@Z<TAB>(status and leaf as fix.py writes them)
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004afdd0 CQuestManager / IsActiveQuestInRegion	keep: the label already says the new name
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	004afdd0 CGroupList_004afdd0::ContainsMember (old file: leave it, history)	new labels file of the kit: 004afdd0 CQuestManager::IsActiveQuestInRegion
+rebuild/oracles/reloc_bindings.tsv	?Find_004b74e0@@YIPAUSMemberEntry_004afdd0@@PAU1@0ABU1@ABUrandom_access_iterator_tag_004afdd0@@@Z<TAB>004b74e0<TAB>004afdd0	-
+rebuild/oracles/reloc_bindings.tsv	?FindRegion@@YIPAPBVCRegion@@PAPBV1@0ABQBV1@ABUrandom_access_iterator_tag@@@Z<TAB>004b7550<TAB>004b3860	-
+rebuild/oracles/reloc_bindings.tsv	?_M_insert_overflow@CRegionVector@@QAEXPAPBVCRegion@@ABQBV2@ABU__true_type@@I_N@Z<TAB>004ba640<TAB>004b3860	-

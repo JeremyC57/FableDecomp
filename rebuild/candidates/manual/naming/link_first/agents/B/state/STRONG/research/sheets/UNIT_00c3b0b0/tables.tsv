@@ -1,0 +1,35 @@
+file	line_to_remove	line_to_add
+rebuild/oracles/self_symbols.tsv	00c3b0b0\t?M@C00c3b0b0@@QAEPAXXZ\tMATCH\tGetAnimFilter	00c3b0b0\t?GetKey@SSampleIndexNode@@QBEABKXZ\tMATCH\t?GetKey@SSampleIndexNode@@QBEABKXZ
+rebuild/build_candidates.ps1	00c3b0b0: Name = '-', Module = 'GetAnimFilter'	00c3b0b0: Name = SSampleIndexNode::GetKey   (ORACLE_EDITS.tsv field name; now -)
+rebuild/manifest/functions.tsv	00c3b0b0\tGetAnimFilter\tNCreatureMode::CModeBlock	00c3b0b0: Name = SSampleIndexNode::GetKey   (ORACLE_EDITS.tsv field name; now -)
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00c3b0b0\tNCreatureMode::CModeBlock::GetAnimFilter	(keep: the landed B kits leave the label files alone, their LABELS.tsv are empty)
+rebuild/oracles/self_symbols.tsv	00c3b4d0\t?EqualValue@CSampleIndexComparator@@UAEHPBX0@Z\tRELOCATION_MATCH\t?EqualValue@CSampleIndexComparator@@UAEHPBX0@Z	00c3b4d0\t?IsEqual@CSampleIndexMap@@UBEHPBX0@Z\tRELOCATION_MATCH\t?IsEqual@CSampleIndexMap@@UBEHPBX0@Z
+rebuild/build_candidates.ps1	00c3b4d0: Name = '-', Module = 'CUnprovenComparisonAdapter_00C3B4D0'	00c3b4d0: Name = CSampleIndexMap::IsEqual   (ORACLE_EDITS.tsv field name; now -)
+rebuild/manifest/functions.tsv	00c3b4d0\tEqualValue\tCSampleIndexComparator	00c3b4d0: Name = CSampleIndexMap::IsEqual   (ORACLE_EDITS.tsv field name; now -)
+ghidra_out/labels_codex_plan5_CX_D8_PKCTRComparators_1_2026-12-17.tsv	00c3b4d0\tCSampleIndexComparator::EqualValue	(keep: the landed B kits leave the label files alone, their LABELS.tsv are empty)
+ghidra_out/labels_leaf_sync_2026-10-31.tsv	00c3b4d0\tCUnprovenComparisonAdapter_00C3B4D0::EqualValue	(keep: the landed B kits leave the label files alone, their LABELS.tsv are empty)
+ghidra_out/labels_plan5_x9_2026-12-17.tsv	00c3b4d0\tCSampleIndexComparator::EqualValue	(keep: the landed B kits leave the label files alone, their LABELS.tsv are empty)
+rebuild/oracles/descriptive_names.tsv	00c3b4d0\t?EqualValue@CSampleIndexComparator@@UAEHPBX0@Z\tstring:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"\tno PDB / RTTI name found; insufficient naming evidence	00c3b4d0\t?IsEqual@CSampleIndexMap@@UBEHPBX0@Z\tone-source:libpk/CBankProcessor.h\tlibpk descriptive name (vendor rule); no PDB / RTTI name found
+rebuild/oracles/self_symbols.tsv	00c3b500\t?LessValue@CSampleIndexComparator@@UAEHPBX0@Z\tRELOCATION_MATCH\t?LessValue@CSampleIndexComparator@@UAEHPBX0@Z	00c3b500\t?IsLess@CSampleIndexMap@@UBEHPBX0@Z\tRELOCATION_MATCH\t?IsLess@CSampleIndexMap@@UBEHPBX0@Z
+rebuild/build_candidates.ps1	00c3b500: Name = '-', Module = 'CUnprovenComparisonAdapter_00C3B4D0'	00c3b500: Name = CSampleIndexMap::IsLess   (ORACLE_EDITS.tsv field name; now -)
+rebuild/manifest/functions.tsv	00c3b500\tLessValue\tCSampleIndexComparator	00c3b500: Name = CSampleIndexMap::IsLess   (ORACLE_EDITS.tsv field name; now -)
+ghidra_out/labels_codex_plan5_CX_D8_PKCTRComparators_1_2026-12-17.tsv	00c3b500\tCSampleIndexComparator::LessValue	(keep: the landed B kits leave the label files alone, their LABELS.tsv are empty)
+ghidra_out/labels_leaf_sync_2026-10-31.tsv	00c3b500\tCUnprovenComparisonAdapter_00C3B4D0::LessValue	(keep: the landed B kits leave the label files alone, their LABELS.tsv are empty)
+ghidra_out/labels_plan5_x9_2026-12-17.tsv	00c3b500\tCSampleIndexComparator::LessValue	(keep: the landed B kits leave the label files alone, their LABELS.tsv are empty)
+rebuild/oracles/descriptive_names.tsv	00c3b500\t?LessValue@CSampleIndexComparator@@UAEHPBX0@Z\tstring:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"\tno PDB / RTTI name found; insufficient naming evidence	00c3b500\t?IsLess@CSampleIndexMap@@UBEHPBX0@Z\tone-source:libpk/CBankProcessor.h\tlibpk descriptive name (vendor rule); no PDB / RTTI name found
+rebuild/oracles/self_symbols.tsv	00c3b520\t?EqualKey@CSampleIndexComparator@@UAEHPBX0@Z\tRELOCATION_MATCH\t?EqualKey@CSampleIndexComparator@@UAEHPBX0@Z	00c3b520\t?IsKeyEqual@CSampleIndexMap@@UBEHPBX0@Z\tRELOCATION_MATCH\t?IsKeyEqual@CSampleIndexMap@@UBEHPBX0@Z
+rebuild/build_candidates.ps1	00c3b520: Name = '-', Module = 'CUnprovenComparisonAdapter_00C3B4D0'	00c3b520: Name = CSampleIndexMap::IsKeyEqual   (ORACLE_EDITS.tsv field name; now -)
+rebuild/manifest/functions.tsv	00c3b520\tEqualKey\tCSampleIndexComparator	00c3b520: Name = CSampleIndexMap::IsKeyEqual   (ORACLE_EDITS.tsv field name; now -)
+ghidra_out/labels_codex_plan5_CX_D8_PKCTRComparators_1_2026-12-17.tsv	00c3b520\tCSampleIndexComparator::EqualKey	(keep: the landed B kits leave the label files alone, their LABELS.tsv are empty)
+ghidra_out/labels_leaf_sync_2026-10-31.tsv	00c3b520\tCUnprovenComparisonAdapter_00C3B4D0::EqualKey	(keep: the landed B kits leave the label files alone, their LABELS.tsv are empty)
+ghidra_out/labels_plan5_x9_2026-12-17.tsv	00c3b520\tCSampleIndexComparator::EqualKey	(keep: the landed B kits leave the label files alone, their LABELS.tsv are empty)
+rebuild/oracles/descriptive_names.tsv	00c3b520\t?EqualKey@CSampleIndexComparator@@UAEHPBX0@Z\tstring:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"\tno PDB / RTTI name found; insufficient naming evidence	00c3b520\t?IsKeyEqual@CSampleIndexMap@@UBEHPBX0@Z\tone-source:libpk/CBankProcessor.h\tlibpk descriptive name (vendor rule); no PDB / RTTI name found
+rebuild/oracles/self_symbols.tsv	(no line for this address)	00c3b540\t?IsKeyLess@CSampleIndexMap@@UBEHPBX0@Z\tRELOCATION_MATCH\t?IsKeyLess@CSampleIndexMap@@UBEHPBX0@Z
+rebuild/build_candidates.ps1	00c3b540: Name = '-', Module = 'CUnprovenKeyedList_00c3b540'	00c3b540: Name = CSampleIndexMap::IsKeyLess   (ORACLE_EDITS.tsv field name; now -)
+rebuild/manifest/functions.tsv	00c3b540\tIsKeyLess\tCUnprovenKeyedList_00c3b540<CUnprovenItem_00c3b540, unsigned long, &CUnprovenItem_00c3b540::GetKey(void) const>	00c3b540: Name = CSampleIndexMap::IsKeyLess   (ORACLE_EDITS.tsv field name; now -)
+ghidra_out/labels_leaf_sync_2026-10-31.tsv	00c3b540\tCUnprovenKeyedList_00c3b540<CUnprovenItem_00c3b540, unsigned long, &CUnprovenItem_00c3b540::GetKey(void) const>::IsKeyLess	(keep: the landed B kits leave the label files alone, their LABELS.tsv are empty)
+rebuild/oracles/descriptive_names.tsv	(none)	00c3b0b0\t?GetKey@SSampleIndexNode@@QBEABKXZ\tone-source:libpk/CBankProcessor.h\tlibpk descriptive name (vendor rule); no PDB / RTTI name found
+rebuild/oracles/descriptive_names.tsv	(none)	00c3b540\t?IsKeyLess@CSampleIndexMap@@UBEHPBX0@Z\tone-source:libpk/CBankProcessor.h\tlibpk descriptive name (vendor rule); no PDB / RTTI name found
+rebuild/oracles/reloc_bindings.tsv	?KeyAtOffset4@CUnprovenComparisonRecord_00C3B0B0@@QAEABKXZ\t00c3b0b0\t00c3b4d0	(remove: no landed row uses this spelling after the kit)
+rebuild/oracles/reloc_bindings.tsv	(none)	?GetKey@SSampleIndexNode@@QBEABKXZ\t00c3b0b0\t00c3b4d0   (add only if the build asks; it equals the self of 00c3b0b0)
+rebuild/oracles/reloc_bindings.tsv	?GetKey@CUnprovenItem_00c3b540@@QBEABKXZ\t00c3b0b0\t00c3b540	(remove: no landed row uses this spelling after the kit)

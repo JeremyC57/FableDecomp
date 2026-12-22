@@ -1,0 +1,5 @@
+home	landed definer	spelling	what the source shows / action
+005e31f0	005e38c0	?_M_insert_overflow@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@IAEXPAU?$pair@KVCAnimationEntry@@@2@ABU32@ABU__false_type@2@I_N@Z	copy at HEAD: speed at end of file, own local template vector
+0075bb00	00b22670	?_M_fill_insert@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEXPAVC3DVector@@IABV3@@Z	copy at HEAD: speed at end of file, size pragma below the includes, shared header; MEASURED from the object on disk: EQUAL to retail (copy 311 bytes, retail 311), referenced by its own object
+0075bb00	00a91640 00b13530 00b21e90 00b22100	?_M_fill_insert@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXPAVC3DVector@@IABV3@@Z	information: other rows that define the OLD name (it stays theirs)
+00ad4d10	00ac8ae0	?_M_insert_overflow@?$vector@VCOptimisedEdge@QuadricOptimiserInternals@@V?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@@std@@IAEXPAVCOptimisedEdge@QuadricOptimiserInternals@@ABV34@ABU__false_type@2@I_N@Z	copy at HEAD: speed at end of file, shared header

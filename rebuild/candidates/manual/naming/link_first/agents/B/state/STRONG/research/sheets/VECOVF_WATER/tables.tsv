@@ -1,0 +1,12 @@
+file	remove	add	note
+rebuild/oracles/reloc_bindings.tsv	?_M_insert_overflow@?$CRetailVector@PAVCWaterPatchMesh@@@@QAEXPAPAVCWaterPatchMesh@@ABQAV2@ABU__true_type@@I_N@Z <TAB> 00bf5db0 <TAB> 00bf44a0	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	?InsertGrow_00bf5db0@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z <TAB> 00bf5db0 <TAB> 00bf5ea0	-	last binder respelt
+rebuild/oracles/self_symbols.tsv	00bf5ea0 ?PushBack_dword_00bf5ea0@CRetailVector_dword@@QAEXABJ@Z	00bf5ea0 ?push_back@?$vector@PAVCWaterPatchMesh@@V?$allocator@PAVCWaterPatchMesh@@@std@@@std@@QAEXABQAVCWaterPatchMesh@@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00bf5ea0 CArray / CArray::push_back_00bf5ea0	00bf5ea0 module / name of the new self	
+ghidra_out/labels_chunk199_corrections_2026-10-19.tsv	00bf5ea0 CArray::push_back_00bf5ea0 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_forge_autoname4.tsv	00bf5ea0 Std_Vector_PushSingleElement (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_landed_names_2026-10-24.tsv	00bf5ea0 CArray::push_back_00bf5ea0 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00bf5ea0 CArray::push_back_00bf5ea0 (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	?push_back@?$CRetailVector@PAVCWaterPatchMesh@@@@QAEXABQAVCWaterPatchMesh@@@Z <TAB> 00bf5ea0 <TAB> 00bf44a0	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	-	?_M_insert_overflow@?$vector@PAVCWaterPatchMesh@@V?$allocator@PAVCWaterPatchMesh@@@std@@@std@@IAEXPAPAVCWaterPatchMesh@@ABQAV3@ABU__true_type@2@I_N@Z <TAB> 00bf5db0 <TAB> (one respelt row as witness)	new line
+rebuild/oracles/reloc_bindings.tsv	-	?push_back@?$vector@PAVCWaterPatchMesh@@V?$allocator@PAVCWaterPatchMesh@@@std@@@std@@QAEXABQAVCWaterPatchMesh@@@Z <TAB> 00bf5ea0 <TAB> (one respelt row as witness)	new line

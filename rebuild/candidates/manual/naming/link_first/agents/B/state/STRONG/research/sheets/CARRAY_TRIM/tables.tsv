@@ -1,0 +1,19 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	-	009b4430 ??$_M_range_insert@PAPAVCInstantiatedDefInfo@CDefinitionManager@@@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QAEXPAPAVCInstantiatedDefInfo@CDefinitionManager@@00ABUforward_iterator_tag@1@@Z	no self line now
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	009b4430 std::vector<CInstantiatedDefInfo*> / std::vector<CInstantiatedDefInfo *, std::allocator<CInstantiatedDefInfo *>>::_M_range_insert<CInstantiatedDefInfo *const *>	009b4430 module / name of the new self	
+ghidra_out/labels_familypass6_2026-10-27.tsv	009b4430 std::vector<CInstantiatedDefInfo*>::_M_range_insert<CInstantiatedDefInfo* const*> (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_forge_autoname4.tsv	009b4430 Vector_InsertRange_4byte (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_leaf_sync_2026-10-31.tsv	009b4430 std::vector<CInstantiatedDefInfo *, std::allocator<CInstantiatedDefInfo *>>::_M_range_insert<CInstantiatedDefInfo *const *> (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	?_M_range_insert@?$vector@PAVCInstantiatedDefInfo@@V?$allocator@PAVCInstantiatedDefInfo@@@std@@@std@@QAEXPAPAVCInstantiatedDefInfo@@PBQAV3@1ABUforward_iterator_tag@2@@Z <TAB> 009b4430 <TAB> 009b6eb0	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	?DeallocateMemory@?$CArray@PAVCInstantiatedDefInfo@@@@QAEXXZ <TAB> 009b4b80 <TAB> 009b6eb0	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	?reserve@?$vector@PAVCInstantiatedDefInfo@@V?$allocator@PAVCInstantiatedDefInfo@@@std@@@std@@QAEXI@Z <TAB> 009b4f30 <TAB> 009b6eb0	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	??$_M_range_insert@PBU?$pair@KJ@std@@@?$vector@U?$pair@KJ@std@@V?$allocator@U?$pair@KJ@std@@@2@@std@@QAEXPAU?$pair@KJ@1@PBU21@1ABUforward_iterator_tag@1@@Z <TAB> 00a39610 <TAB> 00a39a00	-	last binder respelt
+rebuild/oracles/self_symbols.tsv	009b6eb0 ?DeallocateUnusedMemory@?$CArray@PAVCInstantiatedDefInfo@@@@QAEXXZ	009b6eb0 ?DeallocateUnusedMemory@?$CArray@PAVCInstantiatedDefInfo@CDefinitionManager@@@@QAEXXZ	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	009b6eb0 CArray<CInstantiatedDefInfo*> / CArray<CInstantiatedDefInfo*>::DeallocateUnusedMemory	009b6eb0 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	009b6eb0 CArray<CInstantiatedDefInfo*>::DeallocateUnusedMemory (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	?DeallocateUnusedMemory@?$CArray@PAUCInstantiatedDefInfo@@@@QAEXXZ <TAB> 009b6eb0 <TAB> 009ae5f0	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	-	??$_M_range_insert@PAPAVCInstantiatedDefInfo@CDefinitionManager@@@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QAEXPAPAVCInstantiatedDefInfo@CDefinitionManager@@00ABUforward_iterator_tag@1@@Z <TAB> 009b4430 <TAB> (one respelt row as witness)	new line
+rebuild/oracles/reloc_bindings.tsv	-	?DeallocateMemory@?$CArray@PAVCInstantiatedDefInfo@CDefinitionManager@@@@QAEXXZ <TAB> 009b4b80 <TAB> (one respelt row as witness)	new line
+rebuild/oracles/reloc_bindings.tsv	-	?reserve@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QAEXI@Z <TAB> 009b4f30 <TAB> (one respelt row as witness)	new line
+rebuild/oracles/reloc_bindings.tsv	-	??$_M_range_insert@PAU?$pair@KJ@std@@@?$vector@U?$pair@KJ@std@@V?$allocator@U?$pair@KJ@std@@@2@@std@@QAEXPAU?$pair@KJ@1@00ABUforward_iterator_tag@1@@Z <TAB> 00a39610 <TAB> (one respelt row as witness)	new line
+rebuild/oracles/reloc_bindings.tsv	-	?DeallocateUnusedMemory@?$CArray@PAVCInstantiatedDefInfo@CDefinitionManager@@@@QAEXXZ <TAB> 009b6eb0 <TAB> (one respelt row as witness)	new line

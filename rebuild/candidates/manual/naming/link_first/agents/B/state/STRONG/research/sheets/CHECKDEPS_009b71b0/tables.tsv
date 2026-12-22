@@ -1,0 +1,9 @@
+file	remove	add
+rebuild/oracles/self_symbols.tsv	(no line now)	only if the kit tool asks for one: the Leaf line carries the full name
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	009b71b0 std::vector<std::pair<CCharString, unsigned long>, std::allocator<std::pair<CCharString, unsigned long>>> / _M_insert_overflow	keep: the label already says the new name
+ghidra_out/labels_forge_autoname.tsv	009b71b0 vector_insert (old file: leave it, history)	new labels file of the kit: 009b71b0 std::vector<std::pair<CCharString, unsigned long>, std::allocator<std::pair<CCharString, unsigned long>>>::_M_insert_overflow
+ghidra_out/labels_forge_autoname_revert.tsv	009b71b0 FUN_009b71b0 (old file: leave it, history)	new labels file of the kit: 009b71b0 std::vector<std::pair<CCharString, unsigned long>, std::allocator<std::pair<CCharString, unsigned long>>>::_M_insert_overflow
+rebuild/oracles/reloc_bindings.tsv	(stays) ?ScanFirstFile@@YI_NABVCWideString@@AAUCFileScanState@@AAV1@@Z<TAB>00999c50<TAB>009aef60	still bound by 009aef60 009af480
+rebuild/oracles/reloc_bindings.tsv	(stays) ?ScanNextFile@@YI_NABVCWideString@@AAUCFileScanState@@AAV1@@Z<TAB>00999cb0<TAB>009aef60	still bound by 009aef60 009af480
+rebuild/oracles/reloc_bindings.tsv	?InsertGrow@CFileChecksumMap@@QAEXPAUCFileChecksum@@ABU2@ABUSScalarTag@@K_N@Z<TAB>009b71b0<TAB>009b05f0	-
+rebuild/oracles/reloc_bindings.tsv	?SortFileChecksums@@YIXPAUCFileChecksum@@0UCKeyPairCompareLess@@@Z<TAB>009b8ef0<TAB>009b05f0	-

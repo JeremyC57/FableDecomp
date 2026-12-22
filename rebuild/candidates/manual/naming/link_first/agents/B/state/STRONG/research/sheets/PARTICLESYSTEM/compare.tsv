@@ -1,0 +1,4 @@
+home	landed definer	spelling	what the source or object shows
+00af5430	00af5770	?ClearDecal@CParticleSystem@NParticleEngine@@QAEXAAUiterator@?$list@PAVCDecal@NParticleEngine@@@2@@Z	row is EDITED in this kit: compare its NEW object with the new home
+00af7c10	00af5770	??1CDecal@NParticleEngine@@QAE@XZ	row-local model at HEAD; becomes a thin row of the unit, whose copy has the 63 retail bytes (read from the trial object); row is EDITED in this kit: compare its NEW object with the new home
+00af72d0 0041c500 00485d1a 00440d70	00af5430 unit	__copy<CArray<long>*>, ??_GCEnginePrimitiveHandle, vector<long>::clear, vector<CEnginePrimitiveHandle>::erase	four differing pick-any copies in the trial of the unit text (one referenced: 00af72d0, 74 bytes). They come from ClearDecal, which is HEAD's text of 00af5430: check that HEAD's object has the same four, then they are debt

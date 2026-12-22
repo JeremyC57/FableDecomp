@@ -1,0 +1,13 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	005edea3 <TAB> ?GetAbilityMaximumLevel@CTCInventoryAbilities_Retail@@QAEJJ@Z <TAB> RELOCATION_MATCH <TAB> GetAbilityMaximumLevel	005edea3 <TAB> ?GetAbilityMaximumLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z <TAB> RELOCATION_MATCH <TAB> ?GetAbilityMaximumLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z	self
+rebuild/build_candidates.ps1	Address 005edea3: Module = 'CTCInventoryAbilities'	module of the new self	check only: earlier kits left CATALOG_EDITS empty unless the gate asked
+rebuild/oracles/self_symbols.tsv	005f3eca <TAB> ?ForceAllAbilitiesToLevel@CTCInventoryAbilities_Retail@@QAEXJ@Z <TAB> RELOCATION_MATCH <TAB> ForceAllAbilitiesToLevel	005f3eca <TAB> ?ForceAllAbilitiesToLevel@CTCInventoryAbilities@@QAEXJ@Z <TAB> RELOCATION_MATCH <TAB> ?ForceAllAbilitiesToLevel@CTCInventoryAbilities@@QAEXJ@Z	self
+rebuild/build_candidates.ps1	Address 005f3eca: Module = 'CTCInventoryAbilities'	module of the new self	check only: earlier kits left CATALOG_EDITS empty unless the gate asked
+rebuild/oracles/self_symbols.tsv	005f3f14 <TAB> ?ForceAllAbilitiesToNextLevel@CTCInventoryAbilities_Retail@@QAEXXZ <TAB> RELOCATION_MATCH <TAB> ForceAllAbilitiesToNextLevel	005f3f14 <TAB> ?ForceAllAbilitiesToNextLevel@CTCInventoryAbilities@@QAEXXZ <TAB> RELOCATION_MATCH <TAB> ?ForceAllAbilitiesToNextLevel@CTCInventoryAbilities@@QAEXXZ	self
+rebuild/build_candidates.ps1	Address 005f3f14: Module = 'CTCInventoryAbilities'	module of the new self	check only: earlier kits left CATALOG_EDITS empty unless the gate asked
+rebuild/oracles/reloc_bindings.tsv	?ForceAbilityLevelTo@CTCInventoryAbilities_Retail@@QAEXJJ@Z <TAB> 005eef84 <TAB> 005f3eca	-	goes when its last binder is respelt
+rebuild/include/engine/CTCInventoryAbilities.h:3	// (gen_port probe rows 0x005EDEA3).	comment names the address: keep	information
+rebuild/include/engine/CTCInventoryAbilities.h:243	// 0x005EE6BF (QAE). The row calls GetAbilityLevel at 0x005EDE93 and GetAbilityMaximumLevel at 0x005EDEA3 (reloc_bindings).	comment names the address: keep	information
+rebuild/include/engine/CTCInventoryAbilities.h:217	// ?UpgradeAbility@CTCInventoryAbilities@@QAEXW4EHeroAbility@@@Z (public), out of line at 0x005EEEE6 (the landed 0x005747A3 binding).	keep	information
+rebuild/include/engine/CTCInventoryAbilities.h:219	void UpgradeAbility(EHeroAbility ability);                          // 0x005EEEE6	keep	information
+rebuild/include/engine/CTCInventoryAbilities.h:224	void ForceAbilityLevelTo(EHeroAbility ability, long level);         // 0x005EEF84	keep	information

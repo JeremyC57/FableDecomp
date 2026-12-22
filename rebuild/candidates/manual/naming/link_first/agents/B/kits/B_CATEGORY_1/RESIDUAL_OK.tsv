@@ -1,0 +1,4 @@
+symbol	reason
+??0CCategory@@QAE@ABU0@@Z	respell_batch: the text census greps `CCategory::CCategory`, which also matches 3 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x005C2086
+??0CCategory@@QAE@ABU0@@Z	respell_batch: the text census greps `CCategory::CCategory`, which also matches 3 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x005C2086
+?_M_insert_overflow@CCategoryVector@@QAEXPAUCCategory@@ABU2@ABU__false_type@@K_N@Z	respell_batch: the text census greps `CCategoryVector::_M_insert_overflow`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x005C2C65

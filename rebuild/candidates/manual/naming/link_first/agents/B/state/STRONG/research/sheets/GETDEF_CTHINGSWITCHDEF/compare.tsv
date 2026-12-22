@@ -1,0 +1,8 @@
+home	landed_definer	spelling	what_is_known
+0083cfa0	0083c1e0	??$GetDef@VCThingSwitchDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingSwitchDef@@@@@Z	HEAD object of 0083c1e0 v home at HEAD: pickany called IDENTICAL ; this row is edited in the kit, compare its new object
+004a93c0	0083cc10 (recipe object)	??8?$CBasicString@D@@QBE_NABV0@@Z	NEW pickany copy; home is pick-any (source: explicit instantiation); home not compiled yet; bytes equal retail (34)
+004118c0	0083cc10 (recipe object)	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	NEW pickany copy; home is pick-any (source: header body + address helper); home not compiled yet; bytes equal retail (58)
+0083c1e0	0083cc10 (recipe object)	?PeekDefinition@CThingSwitch@@IBE?AV?$CDefPointer@$$CBVCThingSwitchDef@@@@XZ	NEW pickany copy; home is strong (HEAD object); comdat_cmp v HEAD home: IDENTICAL BODY; bytes equal retail (76)
+0083ce90	0083cc10 (recipe object)	?Release@?$CDefPointer@$$CBVCThingSwitchDef@@@@QAEXXZ	NEW pickany copy; home is pick-any (source: explicit instantiation); home not compiled yet; bytes equal retail (27)
+00410de0	0083cc10 (recipe object)	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	NEW pickany copy; home is pickany (HEAD object); comdat_cmp v HEAD home: IDENTICAL; bytes equal retail (63)
+0083ce90	0083cfa0 (recipe object)	?Release@?$CDefPointer@$$CBVCThingSwitchDef@@@@QAEXXZ	NEW pickany copy; home is pick-any (source: explicit instantiation); home not compiled yet; bytes equal retail (27)

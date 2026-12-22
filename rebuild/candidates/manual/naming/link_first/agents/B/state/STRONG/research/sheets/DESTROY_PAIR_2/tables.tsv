@@ -1,0 +1,21 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	009b8070 ?__destroy_aux@std@@YIXPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@1@0ABU__false_type@1@@Z	009b8070 ??$__destroy_aux@PAU?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@@std@@YIXPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@0@0ABU__false_type@0@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	009b8070 std / std::__destroy_range<CDefClassInfo>	009b8070 module / name of the new self	
+ghidra_out/labels_chunk243_corrections_2026-10-21.tsv	009b8070 std::__destroy_range<CDefClassInfo> (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_landed_names_2026-10-24.tsv	009b8070 std::__destroy_range<CDefClassInfo> (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	009b8070 std::__destroy_range<CDefClassInfo> (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	?DestroyRange_CDefClassInfo@@YIXPAUCDefClassInfo@@0ABU__false_type@@@Z <TAB> 009b8070 <TAB> 009b02e0	-	last binder respelt
+rebuild/oracles/self_symbols.tsv	00a37af0 ?__destroy_aux@std@@YIXPAUSListRecord@@0ABU__false_type@1@@Z	00a37af0 ??$__destroy_aux@PAVCClassTypeInfo@@@std@@YIXPAVCClassTypeInfo@@0ABU__false_type@0@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00a37af0 std / std::__destroy_aux	00a37af0 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00a37af0 std::__destroy_aux (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	?_Destroy_range@@YIXPAVCClassTypeInfo@@0ABUSScalarTag@@@Z <TAB> 00a37af0 <TAB> 00a37360	-	last binder respelt
+rebuild/oracles/self_symbols.tsv	00a70ee0 ??$_Destroy_range@USMeshVolumePair@@@std@@YIXPAUSMeshVolumePair@@0ABU?$allocator@USMeshVolumePair@@@0@@Z	00a70ee0 ??$__destroy_aux@PAU?$pair@VCCharString@@VC3DMeshVolume@@@std@@@std@@YIXPAU?$pair@VCCharString@@VC3DMeshVolume@@@0@0ABU__false_type@0@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00a70ee0 std / std::_Destroy_range	00a70ee0 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00a70ee0 std::_Destroy_range (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_naming_wave1_2026-10-28.tsv	00a70ee0 std::__destroy_aux<std::pair<CCharString,C3DMeshVolume> *> (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	00cdc000 ?DestroyAux_SStringListRecord1C_00cdc000@@YIXPAUSStringListRecord1C@@0ABUSFalseType@@@Z	00cdc000 ??$__destroy_aux@PAUTeleportData@CQ_AmbushTradersScript@NScript@@@std@@YIXPAUTeleportData@CQ_AmbushTradersScript@NScript@@0ABU__false_type@0@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00cdc000 _global / _global::DestroyAux_SStringListRecord1C_00cdc000	00cdc000 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00cdc000 _global::DestroyAux_SStringListRecord1C_00cdc000 (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ??1CDefinitionManager@@UAE@XZ	still bound by 00433d19 009b9270 00cd3ec0 00cd4330
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ??1CClassFactory@@MAE@XZ	still bound by 00523440 00a175a0 00a373b0
+rebuild/oracles/reloc_bindings.tsv	-	??1CClassFactory@@UAE@XZ <TAB> 00a37360 <TAB> (one respelt row as witness)	new line

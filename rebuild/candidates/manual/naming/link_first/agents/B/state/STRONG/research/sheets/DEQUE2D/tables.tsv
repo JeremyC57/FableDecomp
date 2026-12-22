@@ -1,0 +1,18 @@
+file	remove	add	note
+rebuild/oracles/reloc_bindings.tsv	??$__uninitialized_copy@USElement8@@@std@@YI?AU?$_Deque_iterator@USElement8@@@0@U10@00ABU__false_type@0@@Z <TAB> 00a0e3d0 <TAB> 00a0e680	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	??$__copy@VC2DVector@@@std@@YI?AU?$_Deque_iterator@VC2DVector@@@0@U10@00ABUrandom_access_iterator_tag@0@PAH@Z <TAB> 00a0e460 <TAB> 00a0e790	-	last binder respelt
+rebuild/oracles/self_symbols.tsv	00a0eb40 ??$copy@VC2DVector@@@std@@YI?AU?$_Deque_iterator@VC2DVector@@@0@U10@00@Z	00a0eb40 ??$copy@U?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@U12@@std@@YI?AU?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@0@U10@00@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00a0eb40 std / std::copy	00a0eb40 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00a0eb40 std::copy (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_retry10p_corrections_2026-10-21.tsv	00a0eb40 std::copy (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	00a0e680 ??$uninitialized_copy@USElement8@@@std@@YI?AU?$_Deque_iterator@USElement8@@@0@U10@00@Z	00a0e680 ??$uninitialized_copy@U?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@U12@@std@@YI?AU?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@0@U10@00@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00a0e680 std / std::uninitialized_copy	00a0e680 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00a0e680 std::uninitialized_copy (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_retry10p_corrections_2026-10-21.tsv	00a0e680 std::uninitialized_copy (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	00a0e790 ??$__copy_aux@VC2DVector@@@std@@YI?AU?$_Deque_iterator@VC2DVector@@@0@U10@00ABU__false_type@0@@Z	00a0e790 ??$__copy_aux@U?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@U12@@std@@YI?AU?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@0@U10@00ABU__false_type@0@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00a0e790 std / std::__copy_aux	00a0e790 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00a0e790 std::__copy_aux (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_retry10p_corrections_2026-10-21.tsv	00a0e790 std::__copy_aux (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	??$__copy_aux@VC2DVector@@@std@@YI?AU?$_Deque_iterator@VC2DVector@@@0@U10@00ABU__false_type@0@@Z <TAB> 00a0e790 <TAB> 00a0eb40	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	-	??$__copy@U?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@U12@H@std@@YI?AU?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@0@U10@00ABUrandom_access_iterator_tag@0@PAH@Z <TAB> 00a0e460 <TAB> (one respelt row as witness)	new line
+rebuild/oracles/reloc_bindings.tsv	-	??$__copy_aux@U?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@U12@@std@@YI?AU?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@0@U10@00ABU__false_type@0@@Z <TAB> 00a0e790 <TAB> (one respelt row as witness)	new line

@@ -1,0 +1,24 @@
+home	landed definer	spelling	what the source or object shows
+0078b230	007bd2d1	??$GetDef@VCThingShotDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingShotDef@@@@@Z	object at HEAD compared with the home (screen, comdat_cmp): pickany, called by its own code, DIFFERENT (size 101 v 108) [EDITED in this kit: compare the new object]
+0078b230	007bd527	??$GetDef@VCThingShotDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingShotDef@@@@@Z	object at HEAD compared with the home (screen, comdat_cmp): pickany, called by its own code, IDENTICAL
+0078b230	007c0ad0	??$GetDef@VCThingShotDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingShotDef@@@@@Z	object at HEAD compared with the home (screen, comdat_cmp): pickany, called by its own code, IDENTICAL
+0078b230	007c0e80	??$GetDef@VCThingShotDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingShotDef@@@@@Z	object at HEAD compared with the home (screen, comdat_cmp): pickany, called by its own code, DIFFERENT (size 110 v 108) [EDITED in this kit: compare the new object]
+0078b230	0087f3a0	??$GetDef@VCThingShotDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingShotDef@@@@@Z	object at HEAD compared with the home (screen, comdat_cmp): pickany, called by its own code, IDENTICAL
+0078b230	008c64f0	??$GetDef@VCThingShotDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingShotDef@@@@@Z	object at HEAD compared with the home (screen, comdat_cmp): pickany, called by its own code, IDENTICAL
+0078b230	008c6860	??$GetDef@VCThingShotDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingShotDef@@@@@Z	object at HEAD compared with the home (screen, comdat_cmp): pickany, called by its own code, IDENTICAL
+0078b230	008f3310	??$GetDef@VCThingShotDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingShotDef@@@@@Z	object at HEAD compared with the home (screen, comdat_cmp): pickany, called by its own code, IDENTICAL
+0078b230	008f3630	??$GetDef@VCThingShotDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingShotDef@@@@@Z	object at HEAD compared with the home (screen, comdat_cmp): pickany, called by its own code, IDENTICAL
+0078b230	008c0900	?GetDef@CDefinitionManager@@QAE_NJPAPAVCThingShotDef@@@Z	recipe object against the home object (comdat_cmp, read): IDENTICAL [EDITED in this kit: compare the new object]
+0078b230	008f3100	?GetDef@CDefinitionManager@@QAE_NJPAPAVCThingShotDef@@@Z	recipe object against the home object (comdat_cmp, read): IDENTICAL [EDITED in this kit: compare the new object]
+00485033	008c0900	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x00485033; NEW in this row
+0048550c	008c0900	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x0048550c; NEW in this row
+00415d70	008c0900	?GetString@CDefString@@QBE?AVCCharString@@XZ	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x00415d70; NEW in this row
+004a9760	008c0900	??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x004a9760; NEW in this row
+004a96f0	008c0900	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x004a96f0; NEW in this row
+0042b1a6	008c0900	??$GetSubDef@VCWeaponDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWeaponDef@@@@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x0042b1a6; already emitted at HEAD
+00485033	008f3100	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x00485033; NEW in this row
+0048550c	008f3100	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x0048550c; NEW in this row
+00415d70	008f3100	?GetString@CDefString@@QBE?AVCCharString@@XZ	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x00415d70; NEW in this row
+004a9760	008f3100	??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x004a9760; NEW in this row
+004a96f0	008f3100	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x004a96f0; NEW in this row
+0042b1a6	008f3100	??$GetSubDef@VCWeaponDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWeaponDef@@@@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x0042b1a6; already emitted at HEAD

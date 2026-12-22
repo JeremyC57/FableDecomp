@@ -1,0 +1,11 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	00453483 | ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z | RELOCATION_MATCH | OnReadFinished	00453483 | ??1?$vector@VCOpinionDeedReactionDef@@V?$allocator@VCOpinionDeedReactionDef@@@std@@@std@@QAE@XZ | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00453483 _global / StdList_Dtor_00453483	00453483 std::vector<COpinionDeedReactionDef, std::allocator<COpinionDeedReactionDef> > / vector	label
+ghidra_out/labels_landed_names_2026-10-24.tsv	00453483 _global::StdList_Dtor_00453483 (old labels file: leave it)	new labels file of the kit	history
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00453483 _global::StdList_Dtor_00453483 (old labels file: leave it)	new labels file of the kit	history
+rebuild/oracles/self_symbols.tsv	00472038 | ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z | RELOCATION_MATCH | OnReadFinished	00472038 | ??1?$_Vector_base@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00472038 _global / FreeMember0_00472038	00472038 std::_Vector_base<EOpinionAttitudeType, std::allocator<EOpinionAttitudeType> > / _Vector_base	label
+ghidra_out/labels_landed_names_2026-10-24.tsv	00472038 _global::FreeMember0_00472038 (old labels file: leave it)	new labels file of the kit	history
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00472038 _global::FreeMember0_00472038 (old labels file: leave it)	new labels file of the kit	history
+rebuild/oracles/descriptive_names.tsv	-	00453483 | ??1?$vector@VCOpinionDeedReactionDef@@V?$allocator@VCOpinionDeedReactionDef@@@std@@@std@@QAE@XZ | style | STLport 4.6 library member; element type from the Ego_r.pdb member of the calling class; no PDB name set holds STLport names	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00472038 | ??1?$_Vector_base@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ | style | STLport 4.6 library member; element type from the Ego_r.pdb member of the calling class; no PDB name set holds STLport names	descriptive name

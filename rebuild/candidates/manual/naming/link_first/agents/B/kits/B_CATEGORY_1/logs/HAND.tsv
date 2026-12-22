@@ -1,0 +1,3 @@
+owner	old	new	target
+005c2086	??0CItemVector@@QAE@ABU0@@Z	??0?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@ABV01@@Z	005c140e
+005c2c65	?_M_clear@CCategoryVector@@QAEXXZ	?_M_clear@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@IAEXXZ	005c2c42

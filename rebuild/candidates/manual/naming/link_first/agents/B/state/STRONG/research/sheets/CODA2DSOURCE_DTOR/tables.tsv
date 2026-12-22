@@ -1,0 +1,5 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00c3d8b0 | ??_ECCoda2DSource@@UAEPAXI@Z | status as built | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c3d8b0 CUnprovenObject_00c3d8b0 / `vector deleting destructor'	00c3d8b0 CCoda2DSource / `vector_deleting_destructor	label
+rebuild/oracles/reloc_bindings.tsv	??1CUnprovenObject_00c3d8b0@@UAE@XZ | 00c3d0d0 | 00c3d8b0	-	last binder respelt in this kit
+rebuild/oracles/descriptive_names.tsv	-	00c3d8b0 | ??_ECCoda2DSource@@UAEPAXI@Z | one-source:gamecoda-sdk | GameCODA SDK 2.10 CODAApi.lib symbol; slot 0 of vftable 0x012B7B88; no PDB name	descriptive name

@@ -1,0 +1,2 @@
+home	definer	spelling	result_static	source_shows	action
+00582027	0058509f	?GetQuickAccessNextFreeSlot@CTCInventory@@QAEJJ@Z	not compared (no object at hand)	no shared header (own local body); line 1 #pragma optimize("y", off); line 2 #pragma optimize("s", on); default flags	replaced by the kit

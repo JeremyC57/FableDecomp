@@ -1,0 +1,5 @@
+home	definer	spelling	source_shows	action
+00a11210	00a12ee0	??$__uninitialized_copy@PAVCPlane@@PAV1@@std@@YIPAVCPlane@@PAV1@00ABU__false_type@0@@Z	no optimize pragma (speed)	measured at HEAD: SAME (56 v 56 bytes); comdat_cmp against the home before the build
+00a11210	00a13650	??$__uninitialized_copy@PAVCPlane@@PAV1@@std@@YIPAVCPlane@@PAV1@00ABU__false_type@0@@Z	line 29 #pragma auto_inline(off); line 38 #pragma auto_inline(on) | own bodies of: __false_type,allocator,_STLP_alloc_proxy	measured at HEAD: DIFFERENT (62 v 56 bytes); edited in this kit: compare the NEW object with the new home object (no copy left = declaration only)
+00a11210	00a13720	??$__uninitialized_copy@PAVCPlane@@PAV1@@std@@YIPAVCPlane@@PAV1@00ABU__false_type@0@@Z	line 30 #pragma auto_inline(off); line 39 #pragma auto_inline(on) | own bodies of: CPlane,__false_type,allocator,_STLP_alloc_proxy,_Vector_base	comdat_cmp against the home before the build
+00a11210	00aab570	??$__uninitialized_copy@PAVCPlane@@PAV1@@std@@YIPAVCPlane@@PAV1@00ABU__false_type@0@@Z	flags /O2 /Oy /W3 /Gr | no optimize pragma (speed) | own bodies of: CPlane,__false_type,allocator	comdat_cmp against the home before the build

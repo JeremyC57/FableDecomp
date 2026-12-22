@@ -1,0 +1,3 @@
+home	definer	spelling	source_shows	action
+00a72dd0	00a6d670	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@VC3DMeshVolume@@@std@@V?$allocator@U?$pair@VCCharString@@VC3DMeshVolume@@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@VC3DMeshVolume@@@2@ABU32@ABU__false_type@2@I_N@Z	flags /O2 /Oy /W3 /Gr | line 48 #pragma auto_inline(off); line 58 #pragma auto_inline(on)	comdat_cmp against the home before the build
+00a72dd0	00a73530	?_M_insert_overflow@?$vector@V?$pair@VCCharString@@USNamedChunk@@@std@@@std@@QAEXPAV?$pair@VCCharString@@USNamedChunk@@@2@ABV32@ABU__false_type@2@I_N@Z	no optimize pragma (speed) | own bodies of: CCharString,SNamedChunk,__false_type,pair,vector	removed or respelt by this kit

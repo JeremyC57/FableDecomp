@@ -1,0 +1,20 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	00825440 | ?SetSizeZAt@CHeightMap@@QAEXPBUSCellIndex_00825440@@M@Z | RELOCATION_MATCH | SetSizeZAt	00825440 | ?SetSizeZAt@CHeightMap@@AAEXABVC2DCoordI@@M@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00825440 CHeightMap / SetSizeZAt	module / function = the new name read by llvm-undname	label
+rebuild/oracles/self_symbols.tsv	008f60c0 | ?AlterHeightBy@CHeightMap@@QAEXHHM@Z | RELOCATION_MATCH | AlterHeightBy	008f60c0 | ?AlterHeightBy@CHeightMap@@AAEXJJM@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	008f60c0 CHeightMap / AlterHeightBy	module / function = the new name read by llvm-undname	label
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00a02170 | ?EndCritical@CHandleBasedMemoryPool@@AAEXXZ | status as built | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00a02170 CHandleBasedMemoryPool / EndCritical	00a02170 CHandleBasedMemoryPool / EndCritical	label
+rebuild/oracles/self_symbols.tsv	00a02140 | ?BeginCritical@CHandleBasedMemoryPool@@QAE_N_N@Z | RELOCATION_MATCH | BeginCritical	00a02140 | ?BeginCritical@CHandleBasedMemoryPool@@AAE_N_N@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00a02140 CHandleBasedMemoryPool / BeginCritical	module / function = the new name read by llvm-undname	label
+rebuild/oracles/self_symbols.tsv	00a028b0 | ?InternalSetResource@CHandleBasedMemoryPool_Methods@@QAEXJPAX@Z | MATCH | InternalSetResource	00a028b0 | ?InternalSetResource@CHandleBasedMemoryPool@@IAEXJPAX@Z | MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00a028b0 CHandleBasedMemoryPool / InternalSetResource	00a028b0 CHandleBasedMemoryPool / InternalSetResource	label
+rebuild/oracles/reloc_bindings.tsv	?SetSizeZAt@CHeightMap@@QAEXABVC2DCoordI@@M@Z | 00825440 | 008f60c0	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?EndCritical@CHandleBasedMemoryPool@@QAEXXZ | 00a02170 | 00a62e40	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?BeginCritical@CHandleBasedMemoryPool@@QAE_N_N@Z | 00a02140 | 00a62e40	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?InternalSetResource@CHandleBasedMemoryPool@@QAEXJPAX@Z | 00a028b0 | 00a62e40	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?AllocStringData@CWideString@@QAEPAVCWideStringData@@PBGJ@Z | 0099b3c0 | 0099b9a0	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	-	?SetSizeZAt@CHeightMap@@AAEXABVC2DCoordI@@M@Z | 00825440 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/reloc_bindings.tsv	-	?EndCritical@CHandleBasedMemoryPool@@AAEXXZ | 00a02170 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/reloc_bindings.tsv	-	?BeginCritical@CHandleBasedMemoryPool@@AAE_N_N@Z | 00a02140 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/reloc_bindings.tsv	-	?InternalSetResource@CHandleBasedMemoryPool@@IAEXJPAX@Z | 00a028b0 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound

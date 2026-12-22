@@ -1,0 +1,27 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	004d18e0 | ?PushBack_SPair28_004d18e0@CRetailVector_SPair28@@QAEXABUSPair28@@@Z	004d18e0 | ?push_back@?$CArray@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@@QAEXABU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004d18e0 | std::vector / std::vector::push_back	004d18e0 | ?push_back@?$CArray@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@@QAEXABU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@Z	module / name; check the label against the new self
+ghidra_out/labels_chunk323_corrections_2026-10-23.tsv	004d18e0 | std::vector::push_back	-	label; respell or drop
+ghidra_out/labels_landed_names_2026-10-24.tsv	004d18e0 | std::vector::push_back	-	label; respell or drop
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	004d18e0 | std::vector::push_back	-	label; respell or drop
+rebuild/oracles/reloc_audit.tsv	004d18e0 | 004d18e0 | RELOCATION_MATCH | RELOC_NAME: ?InsertGrow@CRetailVector_SPair28@@QAEXPAUSPair28@@ABU2@ABUSScalarTag@@K_N@Z -> 004d1360 labelled 'CSubtitledMessage::ReserveAndInsertCameraTags' | 1	-	oracle line; respell or drop
+rebuild/oracles/reloc_bindings.tsv	004d18e0 | ?push_back@?$vector@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@V?$allocator@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@2@@std@@QAEXABU?$pair@MVCCameraTag@CSubtitledMessage@@@2@@Z	004d18e0 | ?push_back@?$CArray@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@@QAEXABU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@Z	goes when its last binder is respelt; line names row 004cdc40
+rebuild/oracles/self_symbols.tsv	00ae83d0 | ?push_back@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAEXABVC3DGroup2@@@Z	00ae83d0 | ?push_back@?$CArray@VC3DGroup2@@@@QAEXABVC3DGroup2@@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00ae83d0 | std::vector<C3DGroup2> / CArray<C3DGroup2>::push_back	00ae83d0 | ?push_back@?$CArray@VC3DGroup2@@@@QAEXABVC3DGroup2@@@Z	module / name; check the label against the new self
+ghidra_out/labels_callee_canon_2026-10-24.tsv	00ae83d0 | CArray<C3DGroup2>::push_back	-	label; respell or drop
+ghidra_out/labels_chunk248_corrections_2026-10-21.tsv	00ae83d0 | CArray<C3DGroup2>::push_back	-	label; respell or drop
+ghidra_out/labels_forge_autoname.tsv	00ae83d0 | Vector_PushBackExpand	-	label; respell or drop
+ghidra_out/labels_forge_autoname_revert.tsv	00ae83d0 | FUN_00ae83d0	-	label; respell or drop
+ghidra_out/labels_landing_2026-11-10aw.tsv	00ae83d0 | ?push_back@?$CArray@VC3DGroup2@@@@QAEXABVC3DGroup2@@@Z	-	label; respell or drop
+ghidra_out/labels_landing_2026-11-10ay.tsv	00ae83d0 | ?push_back@?$CArray@VC3DGroup2@@@@QAEXABVC3DGroup2@@@Z	-	label; respell or drop
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00ae83d0 | CArray<C3DGroup2>::push_back	-	label; respell or drop
+ghidra_out/labels_naming_wave11_2026-10-30.tsv	00ae83d0 | CArray<C3DGroup2>::push_back	-	label; respell or drop
+rebuild/oracles/self_symbols.tsv	00411b90 | ??4?$vector@USCameraTagEntry@@@std@@QAEAAV01@ABV01@@Z	00411b90 | ??4?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@QAEAAV01@ABV01@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00411b90 | std::vector / std::vector::operator=	00411b90 | ??4?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@QAEAAV01@ABV01@@Z	module / name; check the label against the new self
+ghidra_out/labels_forge_autoname.tsv	00411b90 | std_vector_assign	-	label; respell or drop
+ghidra_out/labels_forge_autoname_revert.tsv	00411b90 | FUN_00411b90	-	label; respell or drop
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00411b90 | std::vector::operator=	-	label; respell or drop
+rebuild/oracles/self_symbols.tsv	0040e350 | ?Copy_CActionInputControl@@YIPAVCActionInputControl@@PBV1@0PAV1@ABUrandom_access_iterator_tag@@PAH@Z	0040e350 | ??$__copy@PAVCDateAndTime@@PAV1@H@std@@YIPAVCDateAndTime@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0040e350 | _global / _global::Copy_CActionInputControl	0040e350 | ??$__copy@PAVCDateAndTime@@PAV1@H@std@@YIPAVCDateAndTime@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	module / name; check the label against the new self
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0040e350 | _global::Copy_CActionInputControl	-	label; respell or drop
+rebuild/oracles/descriptive_names.tsv	-	0040e350 | ??$__copy@PAVCDateAndTime@@PAV1@H@std@@YIPAVCDateAndTime@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z | one-source:caller-binding	name is in no PDB name set: STLport form as the callers spell it (check that no line exists)

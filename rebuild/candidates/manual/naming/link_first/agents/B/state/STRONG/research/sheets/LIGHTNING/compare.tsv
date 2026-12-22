@@ -1,0 +1,6 @@
+home	definer	spelling	result
+007a0d90	007a0d90	?GetTargets@CTCWillLightning@@AAE_NAAV?$list@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@V?$allocator@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@@std@@@std@@JPAVCThing@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@3@MMM_N@Z	EQUAL to retail (1517 bytes)
+007a16f0	007a0d90	?InitialiseBeams@CTCWillLightning@@AAEXXZ	EQUAL to retail (375 bytes)
+00434740	007a0d90	??0C2DBoxI@@QAE@ABVC2DCoordI@@J@Z	differs, not referenced; the landed 007a0d90 object has the same copy
+007a0770	007a0d90	??1CLightningBeam@CTCWillLightning@@QAE@XZ	differs; the landed 007a0d90 object has the same copy
+007a3ca0	007a0d90	GetAllThingsInRoughArea<CThingCreatureBase, vector<CThing*>, CFilter_Bind4<...> >	differs; the landed 007a0d90 object has the same copy

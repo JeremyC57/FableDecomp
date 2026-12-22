@@ -1,0 +1,9 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	008f4aa0 | ?GetSingleActionAnimSet@@YIPAVCAnimSet@@PAVCThingCreatureBase@@J@Z | RELOCATION_MATCH | GetSingleActionAnimSet	008f4aa0 | ?GetPActionAnimSet@?A0x24560b5b@@YIPAVCAnimSet@@AAVCThingCreatureBase@@J@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	008f4aa0 _global / GetSingleActionAnimSet	008f4aa0 anonymous-namespace / GetPActionAnimSet	label
+rebuild/oracles/reloc_bindings.tsv	?GetActionAnimSetList@@YIXPAUCAnimSetVector@@PAVCThingCreatureBase@@J@Z | 00693140 | 00693250	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?GetActionAnimSetList_008f4990@@YIXPAUCAnimSetVector@@PAVCThingCreatureBase@@J@Z | 008f4990 | 008f4aa0	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?GetSingleActionAnimSet@@YIPAVCAnimSet@@PAVCThing@@J@Z | 008f4aa0 | 008f4b00	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	-	?GetActionAnimSetList@?A0xc58d75af@@YIXAAV?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@AAVCThingCreatureBase@@J@Z | 00693140 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/reloc_bindings.tsv	-	?GetActionAnimSetList@?A0x24560b5b@@YIXAAV?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@AAVCThingCreatureBase@@J@Z | 008f4990 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/reloc_bindings.tsv	-	?GetPActionAnimSet@?A0x24560b5b@@YIPAVCAnimSet@@AAVCThingCreatureBase@@J@Z | 008f4aa0 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound

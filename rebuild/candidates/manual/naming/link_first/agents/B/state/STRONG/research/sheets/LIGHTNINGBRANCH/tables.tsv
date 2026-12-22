@@ -1,0 +1,12 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	-	004dfc27 ??$__destroy_aux@PAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@YIXPAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@0ABU__false_type@0@@Z	no self line now
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004dfc27 _global / _global::ForEachElem0x8__Dest_val_std__allocator__004dfc27	004dfc27 module / name of the new self	
+ghidra_out/labels_landed_names_2026-10-24.tsv	004dfc27 _global::ForEachElem0x8__Dest_val_std__allocator__004dfc27 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	004dfc27 _global::ForEachElem0x8__Dest_val_std__allocator__004dfc27 (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	?AutoTinyFinishRead_004dfc27@@YIXPAX0PAD@Z <TAB> 004dfc27 <TAB> 004e40a0	-	last binder respelt
+rebuild/oracles/self_symbols.tsv	004e40a0 ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	004e40a0 ??1?$vector@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@V?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@@std@@QAE@XZ	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004e40a0 _global / _global::StdList_Dtor_004e40a0	004e40a0 module / name of the new self	
+ghidra_out/labels_landed_names_2026-10-24.tsv	004e40a0 _global::StdList_Dtor_004e40a0 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	004e40a0 _global::StdList_Dtor_004e40a0 (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	??1CLightningBranchVector@@QAE@XZ <TAB> 004e40a0 <TAB> 004e769f	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	-	??1?$vector@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@V?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@@std@@QAE@XZ <TAB> 004e40a0 <TAB> (one respelt row as witness)	new line

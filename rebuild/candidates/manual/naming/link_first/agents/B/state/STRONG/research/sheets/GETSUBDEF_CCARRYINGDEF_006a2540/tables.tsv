@@ -1,0 +1,7 @@
+file	remove	add	note
+rebuild/oracles/reloc_bindings.tsv	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCCarryingDef@@@@@Z <TAB> 006a2fa0 <TAB> 006a2540	-	goes when its last binder is respelt
+rebuild/oracles/reloc_bindings.tsv	?_M_insert_overflow@CCarrySlotVector@@QAEXPAUCCarrySlot@@ABU2@ABU__false_type@@K_N@Z <TAB> 006a3a70 <TAB> 006a2540	-	goes when its last binder is respelt
+rebuild/oracles/reloc_bindings.tsv	?SortCarrySlots@@YIXPAUCCarrySlot@@0UCKeyPairCompareLess@@@Z <TAB> 006a3f20 <TAB> 006a2540	-	goes when its last binder is respelt
+rebuild/include/engine/CCarryingDef.h:16	// Add-only opt-in (row 0x006A2540 CTCCarrying::OnCreate): the inline class-name accessor CDefClassBase::GetSubDef<CCarryingDef> 0x006A2FA0 builds its	keep	information
+rebuild/include/engine/CTCCarrying.h:17	// Add-only opt-in (row 0x006A2540): Ego_r.pdb / FableWin.pdb ?OnCreate@CTCCarrying@@UAEXXZ, the CTCBase slot-4 override. Declaration only.	keep	information
+rebuild/include/engine/CTCCarrying.h:18	virtual void OnCreate();                                             // 0x006A2540	keep	information

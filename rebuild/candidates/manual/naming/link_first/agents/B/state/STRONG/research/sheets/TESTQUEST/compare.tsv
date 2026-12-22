@@ -1,0 +1,52 @@
+home	landed definer	spelling	what the source or object shows
+00624a30	0061a9d0	??4?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@QAEAAV01@ABV01@@Z	recipe object against the home object (comdat_cmp, read): IDENTICAL [EDITED in this kit: compare the new object]
+00624a30	0061aa80	??4?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@QAEAAV01@ABV01@@Z	recipe object against the home object (comdat_cmp, read): IDENTICAL [EDITED in this kit: compare the new object]
+00624a30	0061ad60	??4?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@QAEAAV01@ABV01@@Z	recipe object against the home object (comdat_cmp, read): IDENTICAL [EDITED in this kit: compare the new object]
+00624a30	0061a8a0	??4CTestQuestVector@@QAEAAU0@ABU0@@Z	local CTestQuestVector stand-in, own spelling; B4 ports the row in the same kit, then comdat_cmp
+00405c10	0061a9d0	??2@YAPAXIPAX@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x00405c10; already emitted at HEAD
+004a89d0	0061a9d0	??0CTestQuest@@QAE@ABV0@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x004a89d0; NEW in this row
+004a8f50	0061a9d0	??4CTestQuest@@QAEAAV0@ABV0@@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x004a8f50; NEW in this row
+004aa060	0061a9d0	??$__uninitialized_copy@PAVCTestQuest@@PAV1@@std@@YIPAVCTestQuest@@PAV1@00ABU__false_type@0@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x004aa060; NEW in this row
+006237c0	0061a9d0	??$__copy@PBVCTestQuest@@PAV1@H@std@@YIPAVCTestQuest@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x006237c0; NEW in this row
+004abd90	0061a9d0	??$__destroy_aux@PAVCTestQuest@@@std@@YIXPAVCTestQuest@@0ABU__false_type@0@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x004abd90; already emitted at HEAD
+00624a30	0061a9d0	??4?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@QAEAAV01@ABV01@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x00624a30; already emitted at HEAD
+00405c10	0061aa80	??2@YAPAXIPAX@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x00405c10; already emitted at HEAD
+004a89d0	0061aa80	??0CTestQuest@@QAE@ABV0@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x004a89d0; NEW in this row
+004a8f50	0061aa80	??4CTestQuest@@QAEAAV0@ABV0@@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x004a8f50; NEW in this row
+004aa060	0061aa80	??$__uninitialized_copy@PAVCTestQuest@@PAV1@@std@@YIPAVCTestQuest@@PAV1@00ABU__false_type@0@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x004aa060; NEW in this row
+006237c0	0061aa80	??$__copy@PBVCTestQuest@@PAV1@H@std@@YIPAVCTestQuest@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x006237c0; NEW in this row
+004abd90	0061aa80	??$__destroy_aux@PAVCTestQuest@@@std@@YIXPAVCTestQuest@@0ABU__false_type@0@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x004abd90; already emitted at HEAD
+00624a30	0061aa80	??4?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@QAEAAV01@ABV01@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x00624a30; already emitted at HEAD
+00405c10	0061ab30	??2@YAPAXIPAX@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x00405c10; NEW in this row
+004132f0	0061ab30	?DeleteData@?$CCountedPointer@VCConsole@@@@SIXPAX@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x004132f0; NEW in this row
+004a89d0	0061ab30	??0CTestQuest@@QAE@ABV0@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x004a89d0; NEW in this row
+004a8f50	0061ab30	??4CTestQuest@@QAEAAV0@ABV0@@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x004a8f50; NEW in this row
+00413520	0061ab30	?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x00413520; NEW in this row
+004aa060	0061ab30	??$__uninitialized_copy@PAVCTestQuest@@PAV1@@std@@YIPAVCTestQuest@@PAV1@00ABU__false_type@0@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x004aa060; NEW in this row
+006237c0	0061ab30	??$__copy@PBVCTestQuest@@PAV1@H@std@@YIPAVCTestQuest@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x006237c0; NEW in this row
+00414c90	0061ab30	?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x00414c90; NEW in this row
+004abd90	0061ab30	??$__destroy_aux@PAVCTestQuest@@@std@@YIXPAVCTestQuest@@0ABU__false_type@0@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x004abd90; NEW in this row
+00624a30	0061ab30	??4?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@QAEAAV01@ABV01@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x00624a30; NEW in this row
+00405c10	0061ac60	??2@YAPAXIPAX@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x00405c10; NEW in this row
+004132f0	0061ac60	?DeleteData@?$CCountedPointer@VCConsole@@@@SIXPAX@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x004132f0; NEW in this row
+004a89d0	0061ac60	??0CTestQuest@@QAE@ABV0@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x004a89d0; NEW in this row
+004a8f50	0061ac60	??4CTestQuest@@QAEAAV0@ABV0@@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x004a8f50; NEW in this row
+00413520	0061ac60	?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x00413520; NEW in this row
+004aa060	0061ac60	??$__uninitialized_copy@PAVCTestQuest@@PAV1@@std@@YIPAVCTestQuest@@PAV1@00ABU__false_type@0@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x004aa060; NEW in this row
+006237c0	0061ac60	??$__copy@PBVCTestQuest@@PAV1@H@std@@YIPAVCTestQuest@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x006237c0; NEW in this row
+00414c90	0061ac60	?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x00414c90; NEW in this row
+004abd90	0061ac60	??$__destroy_aux@PAVCTestQuest@@@std@@YIXPAVCTestQuest@@0ABU__false_type@0@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x004abd90; NEW in this row
+00624a30	0061ac60	??4?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@QAEAAV01@ABV01@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x00624a30; NEW in this row
+00405c10	0061ad60	??2@YAPAXIPAX@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x00405c10; already emitted at HEAD
+00415d70	0061ad60	?GetString@CDefString@@QBE?AVCCharString@@XZ	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x00415d70; already emitted at HEAD
+00484ff9	0061ad60	?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ	copy in the recipe object (pickany, not reached): bytes and targets DIFFERENT from retail 0x00484ff9; already emitted at HEAD
+004a89d0	0061ad60	??0CTestQuest@@QAE@ABV0@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x004a89d0; already emitted at HEAD
+004a8f50	0061ad60	??4CTestQuest@@QAEAAV0@ABV0@@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x004a8f50; already emitted at HEAD
+00403a00	0061ad60	?GetLength@CCharString@@QBEJXZ	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x00403a00; already emitted at HEAD
+00415dd0	0061ad60	??BCDefString@@QBE?AVCCharString@@XZ	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x00415dd0; already emitted at HEAD
+0048548b	0061ad60	??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ	copy in the recipe object (pickany, not reached): bytes and targets DIFFERENT from retail 0x0048548b; already emitted at HEAD
+004aa060	0061ad60	??$__uninitialized_copy@PAVCTestQuest@@PAV1@@std@@YIPAVCTestQuest@@PAV1@00ABU__false_type@0@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x004aa060; NEW in this row
+00513b00	0061ad60	??$__uninitialized_fill_n@PAVCRGBColour@@IV1@@std@@YIPAVCRGBColour@@PAV1@IABV1@ABU__false_type@0@@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x00513b00; NEW in this row
+006237c0	0061ad60	??$__copy@PBVCTestQuest@@PAV1@H@std@@YIPAVCTestQuest@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x006237c0; already emitted at HEAD
+004abd90	0061ad60	??$__destroy_aux@PAVCTestQuest@@@std@@YIXPAVCTestQuest@@0ABU__false_type@0@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x004abd90; already emitted at HEAD
+00624a30	0061ad60	??4?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@QAEAAV01@ABV01@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x00624a30; already emitted at HEAD

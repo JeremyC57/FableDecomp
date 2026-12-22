@@ -1,0 +1,28 @@
+home	landed_definer	spelling	what_is_known
+008c78f0	008c64f0	??$GetSubDef@VCTrollBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrollBattleDef@@@@@Z	HEAD object of 008c64f0 v home at HEAD: pickany called IDENTICAL
+008c78f0	008c6ce0	??$GetSubDef@VCTrollBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrollBattleDef@@@@@Z	HEAD object of 008c6ce0 v home at HEAD: strong called STRONG COPY body IDENTICAL ; this row is edited in the kit, compare its new object
+008c78f0	008c7280	??$GetSubDef@VCTrollBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrollBattleDef@@@@@Z	HEAD object of 008c7280 v home at HEAD: pickany called IDENTICAL
+008c78f0	0094dd90	??$GetSubDef@VCTrollBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrollBattleDef@@@@@Z	HEAD object of 0094dd90 v home at HEAD: pickany called IDENTICAL
+008c78f0	0094e7b0	??$GetSubDef@VCTrollBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrollBattleDef@@@@@Z	HEAD object of 0094e7b0 v home at HEAD: pickany called IDENTICAL
+008c79b0	0094d780	??$GetSubDef@VCAreaOfEffectAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAreaOfEffectAttackDef@@@@@Z	HEAD object of 0094d780 v home at HEAD: pickany called IDENTICAL
+008c79b0	008c6b20 (recipe object)	??$GetSubDef@VCAreaOfEffectAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAreaOfEffectAttackDef@@@@@Z	NEW pickany copy; home is pickany (HEAD object); comdat_cmp v HEAD home: IDENTICAL; bytes equal retail (182)
+008c7810	008c6b20 (recipe object)	??1?$CDefPointer@$$CBVCAreaOfEffectAttackDef@@@@QAE@XZ	NEW pickany copy; home is pick-any (source: explicit instantiation); home not compiled yet; bytes equal retail (27)
+0048550c	008c6b20 (recipe object)	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	NEW pickany copy; home is pickany (HEAD object); comdat_cmp v HEAD home: IDENTICAL; bytes equal retail (24)
+004118c0	008c6b20 (recipe object)	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	NEW pickany copy; home is pick-any (source: header body + address helper); home not compiled yet; bytes equal retail (58)
+008c77a0	008c6b20 (recipe object)	?Release@?$CDefPointer@$$CBVCAreaOfEffectAttackDef@@@@QAEXXZ	NEW pickany copy; home is pick-any (source: explicit instantiation); home not compiled yet; bytes equal retail (27)
+00485033	008c6b20 (recipe object)	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	NEW pickany copy; home is pickany (HEAD object); comdat_cmp v HEAD home: IDENTICAL; bytes equal retail (24)
+00410de0	008c6b20 (recipe object)	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	NEW pickany copy; home is pickany (HEAD object); comdat_cmp v HEAD home: IDENTICAL; bytes equal retail (63)
+008c7780	008c6ce0 (recipe object)	?Release@?$CDefPointer@$$CBVCTrollBattleDef@@@@QAEXXZ	NEW pickany copy; home is pick-any (source: explicit instantiation); home not compiled yet; bytes equal retail (27)
+00485033	008c6ce0 (recipe object)	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	NEW pickany copy; home is pickany (HEAD object); comdat_cmp v HEAD home: IDENTICAL; bytes equal retail (24)
+00410de0	008c6ce0 (recipe object)	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	NEW pickany copy; home is pickany (HEAD object); comdat_cmp v HEAD home: IDENTICAL; bytes equal retail (63)
+008c78f0	008c74f0 (recipe object)	??$GetSubDef@VCTrollBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrollBattleDef@@@@@Z	NEW pickany copy; home is pickany (HEAD object); comdat_cmp v HEAD home: IDENTICAL; bytes equal retail (182)
+008c7bb0	008c74f0 (recipe object)	??0CCreatureAction_RockTrollShakeAndExplode@@QAE@AAVCThingCreatureBase@@@Z	NEW pickany copy; home is STRONG (source: out-of-line definition); home not compiled yet; bytes equal retail (53)
+008c77f0	008c74f0 (recipe object)	??1?$CDefPointer@$$CBVCTrollBattleDef@@@@QAE@XZ	NEW pickany copy; home is pick-any (source: explicit instantiation); home not compiled yet; bytes equal retail (27)
+004118c0	008c74f0 (recipe object)	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	NEW pickany copy; home is pick-any (source: header body + address helper); home not compiled yet; bytes equal retail (58)
+008c7780	008c74f0 (recipe object)	?Release@?$CDefPointer@$$CBVCTrollBattleDef@@@@QAEXXZ	NEW pickany copy; home is pick-any (source: explicit instantiation); home not compiled yet; bytes equal retail (27)
+00410de0	008c74f0 (recipe object)	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	NEW pickany copy; home is pickany (HEAD object); comdat_cmp v HEAD home: IDENTICAL; bytes equal retail (63)
+008c78f0	0094d680 (recipe object)	??$GetSubDef@VCTrollBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrollBattleDef@@@@@Z	NEW pickany copy; home is pickany (HEAD object); comdat_cmp v HEAD home: IDENTICAL; bytes equal retail (182)
+008c77f0	0094d680 (recipe object)	??1?$CDefPointer@$$CBVCTrollBattleDef@@@@QAE@XZ	NEW pickany copy; home is pick-any (source: explicit instantiation); home not compiled yet; bytes equal retail (27)
+0048550c	0094d680 (recipe object)	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	NEW pickany copy; home is pickany (HEAD object); comdat_cmp v HEAD home: IDENTICAL; bytes equal retail (24)
+008c7780	0094d680 (recipe object)	?Release@?$CDefPointer@$$CBVCTrollBattleDef@@@@QAEXXZ	NEW pickany copy; home is pick-any (source: explicit instantiation); home not compiled yet; bytes equal retail (27)
+00485033	0094d680 (recipe object)	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	NEW pickany copy; home is pickany (HEAD object); comdat_cmp v HEAD home: IDENTICAL; bytes equal retail (24)

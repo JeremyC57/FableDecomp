@@ -1,0 +1,23 @@
+file	remove	add	note
+rebuild/oracles/reloc_bindings.tsv	?_M_insert_overflow@?$vector@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@@std@@QAEXPAU?$pair@KVCEntry@CSkeletalMorphs@@@2@ABU32@ABU__true_type@2@I_N@Z <TAB> 0081ca90 <TAB> 0081b220	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	?_M_insert_overflow@?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@std@@QAEXPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@2@ABU32@ABU__false_type@2@I_N@Z <TAB> 0086cb30 <TAB> 0086bc10	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	?_M_insert_overflow@?$vector@U?$pair@JVCLongMapValue8@@@std@@@std@@QAEXPAU?$pair@JVCLongMapValue8@@@2@ABU32@ABU__false_type@2@I_N@Z <TAB> 0086fc00 <TAB> 0086f600	-	last binder respelt
+rebuild/oracles/self_symbols.tsv	00720f40 ?_M_insert_overflow@?$vector@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@V?$allocator@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@@2@@std@@QAEXPAU?$pair@VCEntry@CSkeletalMorphs@@M@2@ABU32@ABU__false_type@2@I_N@Z	00720f40 ?_M_insert_overflow@?$vector@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@V?$allocator@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@@2@@std@@IAEXPAU?$pair@VCEntry@CSkeletalMorphs@@M@2@ABU32@ABU__false_type@2@I_N@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00720f40 std::vector / std::vector::_M_insert_overflow	00720f40 module / name of the new self	
+ghidra_out/labels_forge_autoname4.tsv	00720f40 Vector_InsertAndReplaceMulti_12byte (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00720f40 std::vector::_M_insert_overflow (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?_M_insert_overflow@?$vector@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@@std@@IAEXPAU?$pair@VCEntry@CSkeletalMorphs@@M@2@ABU32@ABU__false_type@@I_N@Z	still bound by 0071cf70
+rebuild/oracles/self_symbols.tsv	0081b220 ?Insert@?$CVectorMap@KVCEntry@CSkeletalMorphs@@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@@QAEXKABVCEntry@CSkeletalMorphs@@@Z	0081b220 ?Add@CSkeletalMorphs@@QAEXKABVCEntry@1@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0081b220 CVectorMap<unsigned long,CSkeletalMorphs::CEntry,CKeyPairCompareLess<unsigned long,CSkeletalMorphs::CEntry> > / CVectorMap<unsigned long,CSkeletalMorphs::CEntry,CKeyPairCompareLess<unsigned long,CSkeletalMorphs::CEntry> >::Insert	0081b220 module / name of the new self	
+ghidra_out/labels_forge_autoname_t5.tsv	0081b220 std_vector_push_back_SoundPair (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0081b220 CVectorMap<unsigned long,CSkeletalMorphs::CEntry,CKeyPairCompareLess<unsigned long,CSkeletalMorphs::CEntry> >::Insert (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	0086f600 ?Add@?$CVectorMap@JVCLongMapValue8@@V?$CKeyPairCompareLess@JVCLongMapValue8@@@@@@QAEXABVCLongMapValue8@@@Z	0086f600 ?Add@CExpressionSet@@QAEXABVCEntry@1@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0086f600 CVectorMap / CVectorMap::Add	0086f600 module / name of the new self	
+ghidra_out/labels_forge_autoname_t5_low_candidates.tsv	0086f600 Vector_PushBack_with_heap_maintain (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_forge_autoname_t6.tsv	0086f600 PriorityQueue_PushSift_0086f600 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_forge_autoname_t6_all.tsv	0086f600 PriorityQueue_PushSift_0086f600 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0086f600 CVectorMap::Add (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	?AddTextureMorph@CRandomAppearanceMorph@@QAEXAAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@@@KABVCTextureMorph@1@@Z <TAB> 0086bc10 <TAB> 0086bcc0	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	-	?_M_insert_overflow@?$vector@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@V?$allocator@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@@2@@std@@IAEXPAU?$pair@VCEntry@CSkeletalMorphs@@M@2@ABU32@ABU__false_type@2@I_N@Z <TAB> 00720f40 <TAB> (one respelt row as witness)	new line
+rebuild/include/engine/CExpressionSet.h	-	#ifdef FABLE_RETAIL_CEXPRESSIONSET_ADD: public `void Add(const CEntry&);   // 0x0086F600`	guarded, add-only
+rebuild/include/engine/CTCHeroMorph.h	-	#ifdef FABLE_RETAIL_CSKELETALMORPHS_ADD: public `void Add(unsigned long type,const CEntry& entry);   // 0x0081B220` in CSkeletalMorphs	guarded, add-only; not needed if 0081B220 keeps a local class

@@ -1,0 +1,8 @@
+file	remove	add	note
+rebuild/oracles/reloc_bindings.tsv	??$__uninitialized_fill_n@UElement@N00ad7e80@@@N00ad7e80@@YIPAUElement@0@PAU10@IABU10@ABU__false_type@0@@Z <TAB> 00ad62e0 <TAB> 00ad7e80	-	last binder respelt
+rebuild/oracles/self_symbols.tsv	00ad6ae0 ?UninitCopy_FlagSetPair_00ad6ae0@@YIPAUSFlagSetPair_00ad6ae0@@PBU1@0PAU1@ABU__false_type@@@Z	00ad6ae0 ??$__uninitialized_copy@PAVCUniqueVertex@QuadricOptimiserInternals@@PAV12@@std@@YIPAVCUniqueVertex@QuadricOptimiserInternals@@PAV12@00ABU__false_type@0@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00ad6ae0 _global / _global::UninitCopy_FlagSetPair_00ad6ae0	00ad6ae0 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00ad6ae0 _global::UninitCopy_FlagSetPair_00ad6ae0 (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	??$__uninitialized_copy@UElement@N00ad7e80@@@N00ad7e80@@YIPAUElement@0@PAU10@00ABU__false_type@0@@Z <TAB> 00ad6ae0 <TAB> 00ad7e80	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?_M_fill_insert@?$vector@VCUniqueVertex@QuadricOptimiserInternals@@V?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@@std@@QAEXPAVCUniqueVertex@QuadricOptimiserInternals@@IABV34@@Z	still bound by 00acdb80 00ad8090
+rebuild/oracles/reloc_bindings.tsv	-	?_M_fill_insert@?$vector@UElement@N00ad7e80@@@N00ad7e80@@QAEXPAUElement@2@IABU32@@Z <TAB> 00ad7e80 <TAB> (one respelt row as witness)	new line

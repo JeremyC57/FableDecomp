@@ -1,0 +1,11 @@
+home	landed definer	spelling	what the source shows / action
+00429b02	006823d0	?erase@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@@Z	copy at HEAD: speed at end of file, shared header
+00429b02	00682810	?erase@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@@Z	copy at HEAD: speed at end of file, shared header; MEASURED from the object on disk: DIFFERENT (copy 34 bytes, retail 32), referenced by its own object
+00429b02	00683770	?erase@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@@Z	copy at HEAD: speed at end of file, shared header
+00429b02	00683b00	?erase@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@@Z	copy at HEAD: speed at end of file, shared header
+00429b02	00846100	?erase@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@@Z	copy at HEAD: speed at end of file, shared header
+00429b02	00846410	?erase@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@@Z	copy at HEAD: speed at end of file, shared header
+00429b02	00ac8170	?erase@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@@Z	copy at HEAD: speed at end of file, own local template list _List_iterator
+00429b02	00bbda70	?erase@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@@Z	copy at HEAD: speed at end of file, own local template list _List_iterator
+004b7ca0	004b0b90	?erase@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@2@U32@@Z	copy at HEAD: speed at end of file, own local template list _List_iterator
+004b7ca0	0071cd30	?erase@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@2@U32@@Z	copy at HEAD: speed at end of file, own local template list _List_iterator

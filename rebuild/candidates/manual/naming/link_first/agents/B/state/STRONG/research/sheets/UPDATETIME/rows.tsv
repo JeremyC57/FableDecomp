@@ -1,0 +1,4 @@
+address	role	source file	present self	new self	symbols to replace (old -> new)	recipe	header opt-ins	note
+007888b4	caller/binder EDIT	rebuild/src/compiled/00/78/CTCTrapBase_FrameUpdate_007888b4.cpp	?FrameUpdate@CTCTrapBase@@UAEXXZ	same	00787c62: ?GetUpdateTimeForThing@@YIMPAVCThing@@PAVCWorld@@@Z -> ?GetUpdateTimeForThing@?A0xbacf6676@@YIMABVCThing@@ABVCWorld@@@Z	/opt/fable_lane/sr/sheets/UPDATETIME/src/007888b4.cpp	-	CL:2026-12-22/B/claimed
+00787c62	home	rebuild/src/compiled/00/78/global_GetUpdateTimeForThing_00787c62.cpp	?GetUpdateTimeForThing@?A0xbacf6676@@YIMABVCThing@@ABVCWorld@@@Z	same	-	-	-	no edit: self is right at HEAD
+00788555	binder	rebuild/src/compiled/00/78/CTCMeleeTrap_UpdateAnimation_00788555.cpp	?UpdateAnimation@CTCMeleeTrap@@AAEXXZ	same	-	-	-	binds 00787c62 under the right name: nothing

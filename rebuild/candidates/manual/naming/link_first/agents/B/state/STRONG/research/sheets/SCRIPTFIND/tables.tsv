@@ -1,0 +1,5 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_bindings.tsv	?__find@@YIPAVCScriptThing@@PAV1@0ABV1@ABUrandom_access_iterator_tag@@@Z | 008ab5d0	-	last binder respelt in this kit
+rebuild/oracles/self_symbols.tsv	(no line now)	008a80f0 | ?GetFollowingEntityList@CGameScriptInterface@@UBE_NABVCScriptThing@@AAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z | <grade> | ?GetFollowingEntityList@CGameScriptInterface@@UBE_NABVCScriptThing@@AAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z	no self line at HEAD: only if the builder asks
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	008a80f0 CGameScriptInterface / CGameScriptInterface::GetFollowingEntityList	008a80f0 CGameScriptInterface::GetFollowingEntityList	function name column only; file path stays
+ghidra_out/labels_rtti_port.tsv	(leave, history) 008a80f0 ?GetFollowingEntityList@CGameScriptInterface@@UBE_NABVCScriptThing@@AAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z	new labels file of the kit: 008a80f0 CGameScriptInterface::GetFollowingEntityList	label

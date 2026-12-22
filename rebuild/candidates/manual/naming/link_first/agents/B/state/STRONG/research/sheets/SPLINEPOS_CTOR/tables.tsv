@@ -1,0 +1,5 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	00b21a00 | ??0CSplinePosParamData@@QAE@PAVCCardinalSpline@@@Z | RELOCATION_MATCH | ??0CSplinePosParamData	00b21a00 | ??0CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAE@ABVCCardinalSpline@@@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00b21a00 NParticleEngine::CPSCSplineBase::CSplinePosParamData / CSplinePosParamData	module / function = the new name read by llvm-undname	label
+rebuild/oracles/reloc_bindings.tsv	??0CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAE@PAVCCardinalSpline@@@Z | 00b21a00 | 00b22310	(stays)	still used by 00b22b40
+rebuild/oracles/reloc_bindings.tsv	-	??0CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAE@ABVCCardinalSpline@@@Z | 00b21a00 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound

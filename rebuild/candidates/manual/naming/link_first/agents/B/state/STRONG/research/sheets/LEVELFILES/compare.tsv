@@ -1,0 +1,9 @@
+home	landed definer	spelling	what the source or object shows
+00518b80	006c2d40	?_Destroy@std@@YIXPAVCLevelFiles@CObject@CLevelLoader@@0@Z	row is EDITED in this kit: compare its NEW object with the new home
+0050f980	00500540	??1CLevelFiles@CObject@CLevelLoader@@QAE@XZ	engine/CLevelLoader.h with the same FABLE_RETAIL_CLEVELFILES_IMPLICIT, speed mode: same source as the draft home; NOT COMPARED: compare
+0050f980	006c2d40	??1CLevelFiles@CObject@CLevelLoader@@QAE@XZ	row is EDITED in this kit: compare its NEW object with the new home
+006c2aa0	006c2d40	??$uninitialized_copy@U__false_type@std@@@std@@YIPAVCLevelFiles@CObject@CLevelLoader@@PAV123@00ABU__false_type@0@@Z	row is EDITED in this kit: compare its NEW object with the new home
+006c2aa0	00513500	?__uninitialized_copy@@YIPAUCLevelFiles@@PAU1@00ABU__false_type@@@Z	00513500 is a byte twin in another object file with the same global name; its caller 0051a430 binds the non-const form <CLevelFiles*, CLevelFiles*>. Not this home, nothing to do
+006c2b10	006c2d40	??$copy@U__false_type@std@@@std@@YIPAVCLevelFiles@CObject@CLevelLoader@@PAV123@00ABU__false_type@0@H@Z	row is EDITED in this kit: compare its NEW object with the new home
+0050f980	00518b80 + 006c2d40	??1CLevelFiles@CObject@CLevelLoader@@QAE@XZ	newly emitted; the copy in the trial object of 006c2d40 has the retail bytes
+006c2940	006c2d40 + 006c2b10	??4CLevelFiles@CObject@CLevelLoader@@QAEAAV012@ABV012@@Z	compiler-generated assignment; 006c2940 emits it pick-any already; compare

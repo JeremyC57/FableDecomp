@@ -1,0 +1,11 @@
+file	remove	add
+rebuild/oracles/self_symbols.tsv	006153c0 ?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	006153c0 ??1?$_List_base@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAE@XZ
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	006153c0 _global / _global::StdList_Clear_006153c0	006153c0 std::_List_base<CThingMarker*>::~_List_base
+ghidra_out/labels_landed_names_2026-10-24.tsv	006153c0 _global::StdList_Clear_006153c0 (old file: history)	new labels file of the kit: 006153c0 std::_List_base<CThingMarker*>::~_List_base
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	006153c0 _global::StdList_Clear_006153c0 (old file: history)	new labels file of the kit: 006153c0 std::_List_base<CThingMarker*>::~_List_base
+rebuild/oracles/reloc_bindings.tsv	006153c0 ??1?$list@PAVCThing@@@@QAE@XZ	??1?$_List_base@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAE@XZ
+rebuild/oracles/self_symbols.tsv	00936910 ??1?$list@PAVCThingDeadCreature@@V?$allocator@PAVCThingDeadCreature@@@std@@@std@@QAE@XZ	00936910 ??1?$_List_base@PAVCThingDeadCreature@@V?$allocator@PAVCThingDeadCreature@@@std@@@std@@QAE@XZ
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00936910 std::list<CThingDeadCreature*,std::allocator<CThingDeadCreature*>> / std::list<CThingDeadCreature*,std::allocator<CThingDeadCreature*>>::~list	00936910 std::_List_base<CThingDeadCreature*>::~_List_base
+ghidra_out/labels_landed_names_2026-10-24.tsv	00936910 _global::StdList_Clear_00936910 (old file: history)	new labels file of the kit: 00936910 std::_List_base<CThingDeadCreature*>::~_List_base
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00936910 _global::StdList_Clear_00936910 (old file: history)	new labels file of the kit: 00936910 std::_List_base<CThingDeadCreature*>::~_List_base
+rebuild/oracles/reloc_bindings.tsv	00936910 ??1?$list@PAVCThingDeadCreature@@V?$allocator@PAVCThingDeadCreature@@@std@@@std@@QAE@XZ	??1?$_List_base@PAVCThingDeadCreature@@V?$allocator@PAVCThingDeadCreature@@@std@@@std@@QAE@XZ

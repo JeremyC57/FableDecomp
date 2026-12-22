@@ -1,0 +1,12 @@
+file	remove	add	note
+rebuild/oracles/reloc_bindings.tsv	?GetScorpionBattle@CDefLookup@@QBE_NPAU?$DefPointer@VCScorpionKingBattleDef@@@@@Z <TAB> 008c5a50 <TAB> 008c4680	-	goes when its last binder is respelt
+rebuild/oracles/reloc_bindings.tsv	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCScorpionKingBattleDef@@@@@Z <TAB> 008c5a50 <TAB> 008d9e30	-	goes when its last binder is respelt
+rebuild/oracles/reloc_bindings.tsv	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCAICreatureWillPowerIndicatorDef@@@@@Z <TAB> 008c5a50 <TAB> 008c44b0	-	goes when its last binder is respelt
+rebuild/oracles/reloc_bindings.tsv	?GetDummyObject@CTCGraphicAppearance@@QAE_NABVCCharString@@JKPAVC3DVector@@PAVCRightHandedSet@@M@Z <TAB> 004c08c0 <TAB> 008f3100	-	goes when its last binder is respelt -- KEEP while 0080f5e0 008db620 009432c0 008f3100 008e9460 008f5060 008f5220 008f5490 0093e8c0 still binds it
+rebuild/oracles/reloc_bindings.tsv	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QAE_NAAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z <TAB> 00669580 <TAB> 008d9e30	-	goes when its last binder is respelt -- KEEP while 007fb6a0 007fb870 007fbb00 008c0fb0 008ca310 008da0f0 008db620 007fbe50 008c4b80 008d9870 008ec260 008ec320 still binds it
+rebuild/include/engine/CScorpionKingBattleDef.h:8	// GetSubDef<CScorpionKingBattleDef> 0x008C5A50 (Ego_r ??$GetSubDef@VCScorpionKingBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCScorpionKingBattleDef@@@@@Z).	keep	information
+rebuild/include/engine/CScorpionKingBattleDef.h:10	// literal the landed GetSubDef<CScorpionKingBattleDef> 0x008C5A50 passes to GetPSubDefInfo; with it a row can use the shared GetSubDef	keep	information
+rebuild/include/engine/CCreatureAction_ScorpionChargeInto.h:18	// Nested opt-in (row 0x008C44B0): Ego_r.pdb + FableWin.pdb ?Initialise@CCreatureAction_ScorpionChargeInto@@UAEXXZ. It overrides the slot	keep	information
+rebuild/include/engine/CCreatureAction_ScorpionChargeInto.h:59	virtual void Initialise();                                            // slot 12 0x008C44B0 ?Initialise@CCreatureAction_ScorpionChargeInto@@UAEXXZ	keep	information
+rebuild/include/engine/CTCHitOnCollision.h:15	// Opt-in (row 0x008C4680 CCreatureAction_ScorpionCharge::Initialise): FableWin.pdb ?SetPushSidewaysOnHit@CTCHitOnCollision@@QAEX_N@Z (0x02A238E0) and	keep	information
+rebuild/include/engine/CCreatureAction_ScorpionCharge.h:26	virtual void Initialise();                                            // slot 12 0x008C4680 ?Initialise@CCreatureAction_ScorpionCharge@@UAEXXZ	keep	information

@@ -1,0 +1,6 @@
+home	landed definer	spelling	what the source or object shows
+00aafe50	00aaf850	?InsertGrow@CMatrixArray@@QAEXPAVCMatrix3x4@@ABV2@ABUSScalarTag@@K_N@Z	row is EDITED in this kit: compare its NEW object with the new home
+00aafd90	00aaf850	?reserve@?$vector@VCMatrix3x4@@...@@QAEXI@Z	trial object read with llvm-objdump: one reference names ??$_M_allocate_and_copy@PBVCMatrix3x4@@@...@@QAE..., the home names ...@@IAE...: the added opt-in is meant to remove this; compare again
+00aafca0	00aaf850	??$_M_allocate_and_copy@PBVCMatrix3x4@@@...	the trial object holds this copy under the QAE name, so nobody has compared it yet: compare under the IAE name
+00aafe50	00aaf850	?_M_insert_overflow@?$vector@VCMatrix3x4@@...@@IAEXPAVCMatrix3x4@@ABV3@ABU__false_type@2@I_N@Z	shared header body, noinline opt-in; compared in the hand-off: no difference listed
+00aafd90 00aafca0 00aafe50	00aaf800	the same three names	compare all three; 00aaf800 declares the overflow only

@@ -1,0 +1,11 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	00566ea0 | ??9std@@YA_NABVbasic_string@0@PBD@Z | MATCH | ??9std	00566ea0 | ??$?9DV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z | MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00566ea0 std / operator!=	module / function = the new name read by llvm-undname	label
+rebuild/oracles/self_symbols.tsv	005672d0 | ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXPBD0ABUforward_iterator_tag@1@@Z | RELOCATION_MATCH | ??$_M_range_initialize@PBD@?$basic_string@D	005672d0 | ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXPBD0ABUforward_iterator_tag@1@@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	005672d0 std::basic_string<char> / _M_range_initialize<const char*>	module / function = the new name read by llvm-undname	label
+rebuild/oracles/reloc_bindings.tsv	??9@YA_NABULHString@@PBD@Z | 00566ea0 | 00561980	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?Initialise@LHString@@QAEXPBD0ABUCStringAllocator@@@Z | 005672d0 | 00561450	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	??1LHStringVector@@QAE@XZ | 00569940 | 00561450	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?ReplaceDoubleApostrophes@@YI?AULHString@@ABU1@@Z | 0055ecb0 | 005615c0	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?_M_range_initialize@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXPBD0ABUforward_iterator_tag@2@@Z | 005672d0 | 0055ecb0	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	-	?ReplaceDoubleApostrophes@?A0x95e0b40a@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z | 0055ecb0 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound

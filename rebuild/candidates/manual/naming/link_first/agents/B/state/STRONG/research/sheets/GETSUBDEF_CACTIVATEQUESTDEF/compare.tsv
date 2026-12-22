@@ -1,0 +1,3 @@
+home	definer	spelling	result
+007b5680	007ef600	?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@VCActivateQuestDef@@@@@Z	edited here; recipe copy: pickany, IDENTICAL, home object pickany (p9_b6/screen/obj/007b5680.obj)
+007b5680	007b57c0	??$GetSubDef@VCActivateQuestDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCActivateQuestDef@@@@@Z	not edited; landed copy pickany, called: IDENTICAL (objects on disk)

@@ -1,0 +1,9 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	007d9ef0 | ?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z | RELOCATION_MATCH | OnDie	007d9ef0 | ??1CTCTavernGameSpotTheAddition@@UAE@XZ | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	007d9ef0 CTCTavernGameSpotTheAddition / ~CTCTavernGameSpotTheAddition	007d9ef0 CTCTavernGameSpotTheAddition / CTCTavernGameSpotTheAddition	label
+ghidra_out/labels_chunk660_2026-10-27.tsv	007d9ef0 CTCTavernGameSpotTheAddition::~CTCTavernGameSpotTheAddition (old labels file: leave it)	new labels file of the kit	history
+ghidra_out/labels_landed_names_2026-10-24.tsv	007d9ef0 CTCTavernGameSpotTheAddition::~CTCTavernGameSpotTheAddition (old labels file: leave it)	new labels file of the kit	history
+rebuild/oracles/self_symbols.tsv	007d9ed0 | ?CTCTavernGameSpotTheAddition_scalar_deleting_destructor@@YIPAXPAUCTCTavernGameSpotTheAddition@@HI@Z | RELOCATION_MATCH | `scalar_deleting_destructor'	007d9ed0 | ??_GCTCTavernGameSpotTheAddition@@UAEPAXI@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	007d9ed0 CTCTavernGameSpotTheAddition / `scalar_deleting_destructor'	007d9ed0 CTCTavernGameSpotTheAddition / `scalar_deleting_destructor	label
+rebuild/oracles/reloc_bindings.tsv	?CTCTavernGameSpotTheAddition_dtor@@YIXPAUCTCTavernGameSpotTheAddition@@@Z | 007d9ef0 | 007d9ed0	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	-	??1CTCTavernGameSpotTheAddition@@UAE@XZ | 007d9ef0 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound

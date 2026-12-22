@@ -1,0 +1,2 @@
+home	definer	spelling	source_shows	action
+0047c800	0047ccd0	??$__destroy_aux@PAVCQuestDesc@CHeroLogBook@@@std@@YIXPAVCQuestDesc@CHeroLogBook@@0ABU__false_type@0@@Z	no optimize pragma (speed) | own bodies of: CCharString,__false_type,vector,CHeroLogBook,CQuestDesc	edited in this kit: compare the NEW object with the new home object (no copy left = declaration only)

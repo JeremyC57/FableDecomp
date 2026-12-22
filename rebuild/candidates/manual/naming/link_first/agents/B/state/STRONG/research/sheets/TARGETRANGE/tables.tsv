@@ -1,0 +1,4 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_bindings.tsv	?GetTargetingRangeForTargetType@@YIMKABVCTargetingDef@@ABVCThing@@PBV2@@Z | 008028d0 | 00802d10	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	-	?GetTargetingRangeForTargetType@?A0xcb98fbf2@@YIMKABVCTargetingDef@@ABVCThing@@PBV3@@Z | 008028d0 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/include/engine/NPlayerTargeting.h (line 10, inside FABLE_RETAIL_TARGET_RANGE_COMPONENT_MAP_PASS30)	float FABLE_FASTCALL GetTargetingRangeForTargetType(unsigned long, const CTargetingDef&, const CThing&, const CThing*);	namespace { float FABLE_FASTCALL GetTargetingRangeForTargetType(unsigned long, const CTargetingDef&, const CThing&, const CThing*); }   // 0x008028D0, file-local in both PDBs	shared header, one line; replace also its comment "The existing 008028D0 linker name is retained by the 00802D10 binder port."

@@ -1,0 +1,13 @@
+file	remove	add	note
+rebuild/oracles/reloc_bindings.tsv	??$__uninitialized_copy@UElement@N00ad54f0@@@N00ad54f0@@YIPAUElement@0@PAU10@00ABU__false_type@0@@Z <TAB> 00ad1990 <TAB> 00ad54f0	-	last binder respelt
+rebuild/oracles/self_symbols.tsv	00ad1a00 ?UninitFillN_CElement72_00ad0100_00ad1a00@@YIPAUCElement72_00ad0100@@PAU1@KABU1@@Z	00ad1a00 ??$uninitialized_fill_n@PAVCOptimisedFace@QuadricOptimiserInternals@@IV12@@std@@YIPAVCOptimisedFace@QuadricOptimiserInternals@@PAV12@IABV12@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00ad1a00 _global / _global::UninitFillN_CElement72_00ad0100_00ad1a00	00ad1a00 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00ad1a00 _global::UninitFillN_CElement72_00ad0100_00ad1a00 (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	??$__uninitialized_fill_n@UElement@N00ad54f0@@@N00ad54f0@@YIPAUElement@0@PAU10@IABU10@@Z <TAB> 00ad1a00 <TAB> 00ad54f0	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	??$fill@UElement@N00ad54f0@@@N00ad54f0@@YIXPAUElement@0@0ABU10@@Z <TAB> 00ad04a0 <TAB> 00ad54f0	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	??$__copy_backward@UElement@N00ad54f0@@@N00ad54f0@@YIPAUElement@0@PAU10@00ABUrandom_access_iterator_tag@0@@Z <TAB> 00ad19c0 <TAB> 00ad54f0	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?_M_fill_insert@?$vector@VCOptimisedFace@QuadricOptimiserInternals@@V?$allocator@VCOptimisedFace@QuadricOptimiserInternals@@@std@@@std@@QAEXPAVCOptimisedFace@QuadricOptimiserInternals@@IABV34@@Z	still bound by 00acdb80 00ad6860
+rebuild/oracles/reloc_bindings.tsv	-	??$uninitialized_fill_n@PAVCOptimisedFace@QuadricOptimiserInternals@@IV12@@std@@YIPAVCOptimisedFace@QuadricOptimiserInternals@@PAV12@IABV12@@Z <TAB> 00ad1a00 <TAB> (one respelt row as witness)	new line
+rebuild/oracles/reloc_bindings.tsv	-	??$fill@PAVCOptimisedFace@QuadricOptimiserInternals@@V12@@std@@YIXPAVCOptimisedFace@QuadricOptimiserInternals@@0ABV12@@Z <TAB> 00ad04a0 <TAB> (one respelt row as witness)	new line
+rebuild/oracles/reloc_bindings.tsv	-	??$__copy_backward_ptrs@PAVCOptimisedFace@QuadricOptimiserInternals@@PAV12@@std@@YIPAVCOptimisedFace@QuadricOptimiserInternals@@PAV12@00ABU__false_type@0@@Z <TAB> 00ad19c0 <TAB> (one respelt row as witness)	new line
+rebuild/oracles/reloc_bindings.tsv	-	?_M_fill_insert@?$vector@UElement@N00ad54f0@@@N00ad54f0@@QAEXPAUElement@2@IABU32@@Z <TAB> 00ad54f0 <TAB> (one respelt row as witness)	new line

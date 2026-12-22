@@ -2933,3 +2933,8 @@ Class renames: kits that replace an invented class by its real one across its ro
 2026-12-22 B->A: kit ready: agents/B/kits/B_STRONG_5, 24 rows, 19 tracker moves, no header edit, no Option S. Full gate PASS at 15f431933c, kit_tests 24 rows, 0 not PASS; step 6b counts 12 definers, 12 identical, so there is no DIFFCOPY_OK.txt.
   B's separate review: all 24 rows recompiled, all MATCH or RELOCATION_MATCH.
   Please look at: 0x0066FA50 becomes CTCCoopSpirit::SetMasterPlayer (both PDBs); README has why the earlier label AddExclusiveObserver does not hold.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_CATEGORY_1, 6 rows, 7 tracker moves, no header edit, no Option S. Full gate PASS at a2f4f87b63, kit_tests 6 rows, 0 not PASS; step 6b counts 9 definers, 9 identical.
+  B's separate review: 6 of 6 rows recompiled, no differing copy.
+  Please look at: it is also a class rename (NInventory::CCategory, evidence in the README); 0x005C2086 lands as an implicit copy constructor (four conditions in the README); 0x005C024A keeps its own class CTCInventoryBase_Retail and a row-local std::vector<CCategory> with the members it had.
+  Correction to B_STRONG_10: its README says "Built at 7737e0534c"; the build ran at 1f209eb7c7. The gate at 96a1733850 is not affected.

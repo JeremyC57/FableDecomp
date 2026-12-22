@@ -1,0 +1,11 @@
+file	remove	add	note
+rebuild/oracles/reloc_bindings.tsv	?LowerBound@?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@QBEPBU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@ABW4EAnimComponent@@@Z <TAB> 005dfa50 <TAB> 00867fe0	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	?LowerBound@?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@QBEPBU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@ABW4EAnimComponent@@@Z <TAB> 005dfa50 <TAB> 005e0300	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	??$GetComponent@VCAnimComponentCombatComboChain@@@CAnimationEntry@@QBEXPAPAVCAnimComponentCombatComboChain@@@Z <TAB> 00738980 <TAB> 00738f90	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	?GetSpeedVariation@CAnimationEntry@@QAE?AUCSpeedVariationHandle@@XZ <TAB> 0085ad30 <TAB> 008571c0	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	??$GetComponent@VCAnimComponentFollowingOnAnimFilter@@@CAnimationEntry@@QBEXPAPBVCAnimComponentFollowingOnAnimFilter@@@Z <TAB> 00867f60 <TAB> 008664f0	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	?IsAppropriateEntryExisting@CAnimationSet@@QBE_NABVCIsCombatAnimAppropriateFollowingCombo@@@Z <TAB> 00738f90 <TAB> 00733950	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?HasAppropriateFollowingCombo@CTCCombat_Methods@@QAE_NPAVCDefClassBase@@@Z	still bound by 00734570
+rebuild/oracles/reloc_bindings.tsv	-	??$GetComponent@VCAnimComponentStrikeSpeedMultiplier@@@CAnimationEntry@@QAEXPAPAVCAnimComponentStrikeSpeedMultiplier@@@Z <TAB> 0085ad30 <TAB> (one respelt row as witness)	new line
+rebuild/oracles/reloc_bindings.tsv	-	??$IsAppropriateEntryExisting@VCIsCombatAnimAppropriateFollowingCombo@@@CAnimationSet@@QBE_NABVCIsCombatAnimAppropriateFollowingCombo@@@Z <TAB> 00738f90 <TAB> (one respelt row as witness)	new line
+rebuild/oracles/reloc_bindings.tsv	-	?HasAppropriateFollowingCombo@CTCCombat@@QAE_NPBVCAnimationEntry@@@Z <TAB> 00733950 <TAB> (one respelt row as witness)	new line

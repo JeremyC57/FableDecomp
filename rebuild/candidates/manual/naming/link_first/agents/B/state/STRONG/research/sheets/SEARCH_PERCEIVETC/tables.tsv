@@ -1,0 +1,2 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_bindings.tsv	??$GetAllTCsInRoughArea@VCTCPerceiveThing@@V?$CFilter_Bind2@VCThingFilter_IsPerceivingThing@@VCThingFilter_IsNot@@@@U?$CRetailVector@PAVCTCPerceiveThing@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_IsPerceivingThing@@VCThingFilter_Is	-	goes when its binder is respelt; the build writes the new pair

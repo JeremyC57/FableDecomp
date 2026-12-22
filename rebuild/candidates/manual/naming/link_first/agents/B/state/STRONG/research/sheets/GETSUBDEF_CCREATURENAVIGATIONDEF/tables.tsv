@@ -1,0 +1,8 @@
+file	line_to_remove	line_to_add
+rebuild/oracles/self_symbols.tsv	006cd890\t??0CGroundNavigatorExternalInterface@@QAE@PAVCThingCreatureBase@@@Z\tRELOCATION_MATCH\t??0CGroundNavigatorExternalInterface	006cd890\t??0CGroundNavigatorExternalInterface@@QAE@AAVCThingCreatureBase@@@Z\tRELOCATION_MATCH\t??0CGroundNavigatorExternalInterface@@QAE@AAVCThingCreatureBase@@@Z
+rebuild/build_candidates.ps1	006cd890: Name = '-', Module = 'CGroundNavigatorExternalInterface'	006cd890: Name = CGroundNavigatorExternalInterface::CGroundNavigatorExternalInterface   (ORACLE_EDITS.tsv field name; now -)
+rebuild/manifest/functions.tsv	006cd890\tCGroundNavigatorExternalInterface\tCGroundNavigatorExternalInterface	006cd890: Name = CGroundNavigatorExternalInterface::CGroundNavigatorExternalInterface   (ORACLE_EDITS.tsv field name; now -)
+rebuild/oracles/reloc_bindings.tsv	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCCreatureNavigationDef@@@@@Z\t006cd2f0\t006cd890	(remove: no landed row uses this spelling after the kit)
+rebuild/oracles/reloc_bindings.tsv	?g_registeredObstacles@@3UCObstaclesList@@A\t013d2834\t006cd890	(KEEP: still used by 006cdd50)
+rebuild/oracles/reloc_bindings.tsv	?GetSubDef@CDefClassBase@@QBE_NPAUCDefPointerNavigation@@@Z\t006cd2f0\t009195d0	(remove: no landed row uses this spelling after the kit)
+rebuild/oracles/reloc_bindings.tsv	?GetSubDef@CDefClassBase@@QAE_NPAUCDefPointerNav@@@Z\t006cd2f0\t0092c070	(remove: no landed row uses this spelling after the kit)

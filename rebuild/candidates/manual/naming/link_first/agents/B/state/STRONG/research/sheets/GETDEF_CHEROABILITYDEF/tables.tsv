@@ -1,0 +1,11 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	005f89f2 <TAB> ?GetDef_005f89f2@CDefinitionManager@@QAE_NABVCCharString@@JAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z <TAB> RELOCATION_MATCH <TAB> GetDef<CHeroAbilityDef>	005f89f2 <TAB> ??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z <TAB> RELOCATION_MATCH <TAB> ??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z	self
+rebuild/build_candidates.ps1	Address 005f89f2: Module = 'CDefinitionManager'	module of the new self	check only: earlier kits left CATALOG_EDITS empty unless the gate asked
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	label lines of 005f89f2	none	leave: landed B_STRONG kits edit no label file (LABELS.tsv empty); the build says if one is needed
+rebuild/include/engine/CDefinitionManager.h:925	// scaffolding, not retail. Home row 0x005F89F2 (101 B, optimize("y", off) / optimize("s", on)); a /O2 TU that keeps the template body	comment names the address: keep	information
+rebuild/include/engine/NEntityEvents_CEventPerformedSpecialAbility.h:5	// out of line at 0x008111F0 (`push <ability> ; mov ecx,<new 16 bytes> ; call`). CEventBase comes from the shared event header.	keep	information
+rebuild/include/engine/NEntityEvents_CEventPerformedSpecialAbility.h:11	CEventPerformedSpecialAbility(EHeroAbility ability);                 // 0x008111F0	keep	information
+rebuild/include/engine/NEntityEvents_CEventHitBase.h:89	// Opt-in (row 0x00811830): Ego_r.pdb / FableWin.pdb ??0CEventHitBase@NEntityEvents@@QAE@ABVCHitParameters@@@Z, out of line in retail.	keep	information
+rebuild/include/engine/CTCInventoryAbilities.h:193	// Retail opt-in (agentNF8, rows 0x005F3E3E / 0x005EEDE2 / 0x005EE207): Ego_r.pdb + FableWin.pdb	keep	information
+rebuild/include/engine/CTCInventoryAbilities.h:194	// ?InitialiseExpressions@CTCInventoryAbilities@@QAEXXZ 0x005F3E3E, ?InitialiseAbilities@CTCInventoryAbilities@@QAEXXZ 0x005EEDE2 and	keep	information
+rebuild/include/engine/CTCInventoryAbilities.h:198	void InitialiseAbilities();                                                                                  // 0x005EEDE2	keep	information

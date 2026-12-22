@@ -1,0 +1,57 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	00c1b9c0 | ?GetLevel@CChickenSign@@QAEMXZ | RELOCATION_MATCH | GetLevel	00c1b9c0 | ?GetGain@CSoundPlayParameters@@QBEMXZ | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c1b9c0 CSoundPlayParameters / GetVolume	00c1b9c0 CSoundPlayParameters / GetGain	label
+rebuild/oracles/self_symbols.tsv	00c1b9e0 | ?GetFloatTLX@CGraphicFrameData@@QAEMXZ | RELOCATION_MATCH | GetPitch	00c1b9e0 | ?GetPitch@CSoundPlayParameters@@QBEMXZ | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c1b9e0 CSoundPlayParameters / GetPitch	00c1b9e0 CSoundPlayParameters / GetPitch	label
+rebuild/oracles/self_symbols.tsv	00c1ba00 | ?GetU1@CGenericVertex@@QAEMXZ | RELOCATION_MATCH | GetPan	00c1ba00 | ?GetPitchVar@CSoundPlayParameters@@QBEMXZ | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c1ba00 CSoundPlayParameters / GetPan	00c1ba00 CSoundPlayParameters / GetPitchVar	label
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00c1ba60 | ?GetMinDist@CSoundPlayParameters@@QBEMXZ | status as built | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c1ba60 CSoundPlayParameters / GetLoopStart	00c1ba60 CSoundPlayParameters / GetMinDist	label
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00c1ba70 | ?GetMaxDist@CSoundPlayParameters@@QBEMXZ | status as built | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c1ba70 CSoundPlayParameters / GetLoopEnd	00c1ba70 CSoundPlayParameters / GetMaxDist	label
+rebuild/oracles/self_symbols.tsv	00c1ba80 | ?M@C00c1ba80@@QAEHXZ | MATCH | GetPriority	00c1ba80 | ?GetPriority@CSoundPlayParameters@@QBEIXZ | MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c1ba80 CSoundPlayParameters / GetPriority	00c1ba80 CSoundPlayParameters / GetPriority	label
+rebuild/oracles/self_symbols.tsv	00c1ba90 | ?M@C00c1ba90@@QAEHXZ | MATCH | GetDelay	00c1ba90 | ?GetLoopCount@CSoundPlayParameters@@QBEHXZ | MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c1ba90 CSoundPlayParameters / GetDelay	00c1ba90 CSoundPlayParameters / GetLoopCount	label
+rebuild/oracles/self_symbols.tsv	00c1bac0 | ?M@C00c1bac0@@QAEHXZ | MATCH | GetCategory	00c1bac0 | ?GetGroup@CSoundPlayParameters@@QBEIXZ | MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c1bac0 CSoundPlayParameters / GetCategory	00c1bac0 CSoundPlayParameters / GetGroup	label
+rebuild/oracles/self_symbols.tsv	00c1bad0 | ?CanCollideWithThingsOneWay@CTCPhysicsStandard@@QAEJXZ | MATCH | GetLooped	00c1bad0 | ?GetInterruptable@CSoundPlayParameters@@QBE_NXZ | MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c1bad0 CSoundPlayParameters / GetLooped	00c1bad0 CSoundPlayParameters / GetInterruptable	label
+rebuild/oracles/self_symbols.tsv	00c1bb00 | ?GetFloatTLX@CGraphicFrameData@@QAEMXZ | RELOCATION_MATCH | GetFrequencyScale	00c1bb00 | ?GetProbability@CSoundPlayParameters@@QBEMXZ | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c1bb00 CSoundPlayParameters / GetFrequencyScale	00c1bb00 CSoundPlayParameters / GetProbability	label
+rebuild/oracles/self_symbols.tsv	00c1bb80 | ?TreeInsert_A@@YIXPAUSelf@@HPAX@Z | RELOCATION_MATCH | allocator<CCharString>,0>_>_>_>	00c1bb80 | ?SetMinDist@CSoundPlayParameters@@QAEXM@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c1bb80 std::vector<CCharString,std::allocator<CCharString>_> / _Insert<std::_Tree_const_iterator<std::_Tree_val<std::_Tset_traits<CCharString,std::less<CCharString>,std::allocator<CCharString>,0>_>_>_>	00c1bb80 CSoundPlayParameters / SetMinDist	label
+rebuild/oracles/descriptive_names.tsv	00c1bb80 | ?SetMinDist@CSoundPlayParameters@@QAEXM@Z | style | 00C16310 passes LHA::CResourceOptions::MinDist into this setter. The public LHA record has that exact type and position. The packed CSoundPlayParameters method name is descriptive. (Codex pass 33 DESCRIPTIVE.tsv); no PDB / RTTI name found; insufficient naming evidence	- (the new name is proven)	remove the stale line
+rebuild/oracles/self_symbols.tsv	00c1bba0 | ?TreeInsert_B@Node@@QAEXPAX@Z | RELOCATION_MATCH | allocator<CCharString>,0>_>_>_>	00c1bba0 | ?SetMaxDist@CSoundPlayParameters@@QAEXM@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c1bba0 std::vector<CCharString,std::allocator<CCharString>_> / _Insert<std::_Tree_const_iterator<std::_Tree_val<std::_Tset_traits<CCharString,std::less<CCharString>,std::allocator<CCharString>,0>_>_>_>	00c1bba0 CSoundPlayParameters / SetMaxDist	label
+rebuild/oracles/descriptive_names.tsv	00c1bba0 | ?SetMaxDist@CSoundPlayParameters@@QAEXM@Z | style | 00C16310 passes LHA::CResourceOptions::MaxDist into this setter. The public LHA record has that exact type and position. The packed CSoundPlayParameters method name is descriptive. (Codex pass 33 DESCRIPTIVE.tsv); no PDB / RTTI name found; insufficient naming evidence	- (the new name is proven)	remove the stale line
+rebuild/oracles/self_symbols.tsv	00c61ca0 | ?ResolveMovementBandType@CInitialiser@@QAEXPAUSParticle@@@Z | RELOCATION_MATCH | ResolveMovementBandType	00c61ca0 | ?Reschedule@CAmbientEvent@@QAEXPAVCAmbientEmitter@@@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c61ca0 CThingPlayerCreature / ResolveMovementBandType	00c61ca0 CAmbientEvent / Reschedule	label
+rebuild/oracles/self_symbols.tsv	00c62400 | ?ResolveMovementBandType@CInitialiser@@QAEXPAUSParticle@@@Z | RELOCATION_MATCH | ResolveMovementBandType	00c62400 | ?Schedule@CAmbientTrigger@@QAEXPAVCAmbientSource@@@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c62400 CThingPlayerCreature / ResolveMovementBandType	00c62400 CAmbientTrigger / Schedule	label
+rebuild/oracles/reloc_bindings.tsv	?GetVolume@CSoundPlayParameters@@QBEMXZ | 00c1b9c0 | 00c12940	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?GetPan@CSoundPlayParameters@@QBEMXZ | 00c1ba00 | 00c12940	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?GetLoopStart@CSoundPlayParameters@@QBEMXZ | 00c1ba60 | 00c12940	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?GetLoopEnd@CSoundPlayParameters@@QBEMXZ | 00c1ba70 | 00c12940	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?GetPriority@CSoundPlayParameters@@QBEJXZ | 00c1ba80 | 00c12940	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?GetDelay@CSoundPlayParameters@@QBEJXZ | 00c1ba90 | 00c12940	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?GetCategory@CSoundPlayParameters@@QBEJXZ | 00c1bac0 | 00c12940	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?GetLooped@CSoundPlayParameters@@QBE_NXZ | 00c1bad0 | 00c12940	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?GetFrequencyScale@CSoundPlayParameters@@QBEMXZ | 00c1bb00 | 00c12940	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?GetTime@CFrameData@@QBEMXZ | 00c1bb00 | 00c61ca0	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?GetIndex@CBlendKey@@QAEJXZ | 00c1ba90 | 00c1e7d0	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?GetDamage@CDamageRecord_00c199a0@@QAEMXZ | 00c1ba70 | 00c199a0	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?GetMinimum@CUnprovenPackedParameterRange@@QBEMXZ | 00c1ba60 | 00c62530	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?GetMaximum@CUnprovenPackedParameterRange@@QBEMXZ | 00c1ba70 | 00c62530	-	last binder respelt in this kit
+rebuild/oracles/descriptive_names.tsv	-	00c1b9c0 | ?GetGain@CSoundPlayParameters@@QBEMXZ | style | libpk packed play-parameter record: reads the field that the landed setter writes (00C16310 passes the LHA::CResourceOptions field of that name)	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c1b9e0 | ?GetPitch@CSoundPlayParameters@@QBEMXZ | style | libpk packed play-parameter record: reads the field that the landed setter writes (00C16310 passes the LHA::CResourceOptions field of that name)	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c1ba00 | ?GetPitchVar@CSoundPlayParameters@@QBEMXZ | style | libpk packed play-parameter record: reads the field that the landed setter writes (00C16310 passes the LHA::CResourceOptions field of that name)	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c1ba60 | ?GetMinDist@CSoundPlayParameters@@QBEMXZ | style | libpk packed play-parameter record: reads the field that the landed setter writes (00C16310 passes the LHA::CResourceOptions field of that name)	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c1ba70 | ?GetMaxDist@CSoundPlayParameters@@QBEMXZ | style | libpk packed play-parameter record: reads the field that the landed setter writes (00C16310 passes the LHA::CResourceOptions field of that name)	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c1ba80 | ?GetPriority@CSoundPlayParameters@@QBEIXZ | style | libpk packed play-parameter record: reads the field that the landed setter writes (00C16310 passes the LHA::CResourceOptions field of that name)	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c1ba90 | ?GetLoopCount@CSoundPlayParameters@@QBEHXZ | style | libpk packed play-parameter record: reads the field that the landed setter writes (00C16310 passes the LHA::CResourceOptions field of that name)	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c1bac0 | ?GetGroup@CSoundPlayParameters@@QBEIXZ | style | libpk packed play-parameter record: reads the field that the landed setter writes (00C16310 passes the LHA::CResourceOptions field of that name)	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c1bad0 | ?GetInterruptable@CSoundPlayParameters@@QBE_NXZ | style | libpk packed play-parameter record: reads the field that the landed setter writes (00C16310 passes the LHA::CResourceOptions field of that name)	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c1bb00 | ?GetProbability@CSoundPlayParameters@@QBEMXZ | style | libpk packed play-parameter record: reads the field that the landed setter writes (00C16310 passes the LHA::CResourceOptions field of that name)	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c61ca0 | ?Reschedule@CAmbientEvent@@QAEXPAVCAmbientEmitter@@@Z | one-source:caller-binding | the two landed callers bind it; slot 9 of the CAmbientEventList adds this	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c62400 | ?Schedule@CAmbientTrigger@@QAEXPAVCAmbientSource@@@Z | one-source:caller-binding | the two landed callers bind it; slot 9 of the CAmbientTriggerList adds this	descriptive name

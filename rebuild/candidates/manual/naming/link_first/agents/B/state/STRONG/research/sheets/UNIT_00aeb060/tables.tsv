@@ -1,0 +1,4 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_bindings.tsv	??0CEmitterPointer@@QAE@PAVCParticleEmitter@NParticleEngine@@@Z | 00ae9450	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	(keep) ??1CEmitterPointer@@QAE@XZ | 00ae94a0	(keep)	still used by 00ae89e0
+rebuild/oracles/reloc_bindings.tsv	?Insert@CParticleEmitterList@@QAE_NAAUCEmitterPointer@@@Z | 00aeb060	-	last binder respelt in this kit

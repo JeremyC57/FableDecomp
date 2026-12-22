@@ -1,0 +1,19 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	0047c800 ?DestroyAux_SNamedListRecord18_0047c800@@YIXPAUSNamedListRecord18@@0ABUSFalseType@@@Z	0047c800 ??$__destroy_aux@PAVCQuestDesc@CHeroLogBook@@@std@@YIXPAVCQuestDesc@CHeroLogBook@@0ABU__false_type@0@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0047c800 _global / _global::DestroyAux_SNamedListRecord18_0047c800	0047c800 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0047c800 _global::DestroyAux_SNamedListRecord18_0047c800 (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	?DestroyRange@@YIXPAUSKeyedDefString@@0ABUSScalarTag@@@Z <TAB> 0047c800 <TAB> 0048d7c0	-	last binder respelt
+rebuild/oracles/self_symbols.tsv	0047c600 ?Copy_impl_CSkeletalMorph_0047c600@@YIPAUCSkeletalMorph@@PAU1@000U_Nonscalar_ptr_iterator_tag@@@Z	0047c600 ??$__copy@PAVCQuestDesc@CHeroLogBook@@PAV12@H@std@@YIPAVCQuestDesc@CHeroLogBook@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0047c600 _global / std::_Copy_impl<CTCSkeletalMorph::CSkeletalMorph*,CTCSkeletalMorph::CSkeletalMorph*>	0047c600 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0047c600 std::_Copy_impl<CTCSkeletalMorph::CSkeletalMorph*,CTCSkeletalMorph::CSkeletalMorph*> (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	0048d7c0 ??1CKeyedDefStringTable@@QAE@XZ	0048d7c0 ??1CHeroLogBook@@QAE@XZ	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0048d7c0 CKeyedDefStringTable / CKeyedDefStringTable::~CKeyedDefStringTable	0048d7c0 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0048d7c0 CKeyedDefStringTable::~CKeyedDefStringTable (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	?CLandscapeBackgroundPatch_dtor_0048d7c0@@YIXPAVCLandscapeBackgroundPatch@@@Z <TAB> 0048d7c0 <TAB> 0048d870	-	last binder respelt
+rebuild/oracles/self_symbols.tsv	0047ccd0 ?_M_insert_overflow@?$vector@VCQuestDesc@CHeroLogBook@@@std@@QAEXPAVCQuestDesc@CHeroLogBook@@ABV34@ABU__false_type@2@I_N@Z	0047ccd0 ?_M_insert_overflow@?$vector@VCQuestDesc@CHeroLogBook@@V?$allocator@VCQuestDesc@CHeroLogBook@@@std@@@std@@IAEXPAVCQuestDesc@CHeroLogBook@@ABV34@ABU__false_type@2@I_N@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0047ccd0 std::vector / std::vector::_M_insert_overflow	0047ccd0 module / name of the new self	
+ghidra_out/labels_forge_autoname3.tsv	0047ccd0 Std_Vector_Insert_Range (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_forge_autoname3_revert.tsv	0047ccd0 FUN_0047ccd0 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0047ccd0 std::vector::_M_insert_overflow (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	?_M_insert_overflow@?$vector@VCQuestDesc@CHeroLogBook@@@std@@QAEXPAVCQuestDesc@CHeroLogBook@@ABV34@ABU__false_type@2@I_N@Z <TAB> 0047ccd0 <TAB> 0047cde0	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	-	?_M_insert_overflow@?$vector@VCQuestDesc@CHeroLogBook@@V?$allocator@VCQuestDesc@CHeroLogBook@@@std@@@std@@IAEXPAVCQuestDesc@CHeroLogBook@@ABV34@ABU__false_type@2@I_N@Z <TAB> 0047ccd0 <TAB> (one respelt row as witness)	new line

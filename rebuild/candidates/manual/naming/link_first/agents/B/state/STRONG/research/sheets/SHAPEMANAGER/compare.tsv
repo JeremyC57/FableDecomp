@@ -1,0 +1,15 @@
+home	definer	spelling	result
+007624e0	00762e10	?CreateShape@CTCShapeManager@@QAE?AUCShapePointer@@JABUCPointVector@@@Z	edited here; recipe copy: strong, IDENTICAL, home object strong (p9_b6/screen/obj/007624e0.obj)
+00761200	00762e10	?UpdateDisplacePoints@CShape@NShape@@QAE_NABVC3DVector@@@Z	edited here; recipe copy: strong, IDENTICAL, home object strong (sr/SR10/try/u_00761200_00761200/00761200.obj)
+00761f40	00762620	??0CTrack@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z	not edited; landed copy STRONG: IDENTICAL to the landed home (objects compared); existing collision at HEAD, see SHEET.md
+0075b560	007624e0	??$__copy@PBVC3DVector@@PAV1@H@std@@YIPAVC3DVector@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	recipe copy pickany of another home: home object not on disk src says pick-any form | NEW | used
+00765080	007624e0	??_GCClosedShapeBase@NShape@@UAEPAXI@Z	recipe copy pickany of another home: home object not on disk src says plain body (strong?) | NEW | unreferenced
+00764fc0	007624e0	??_GCShape@NShape@@UAEPAXI@Z	recipe copy pickany of another home: home object not on disk src says plain body (strong?) | NEW | unreferenced
+00763a10	007624e0	?DeleteData@?$CCountedPointer@VCShape@NShape@@@@SIXPAX@Z	recipe copy pickany of another home: home object not on disk src says pick-any form | NEW | used
+00762e10	007624e0	?EditUpdateDisplacement@CTCShapeManager@@QAEXABVC3DVector@@@Z	recipe copy strong of another home: DIFFERENT(same bytes, other callee names) home strong (p9_b6/screen/obj/00762e10.obj) | NEW | unreferenced
+007642c0	007624e0	?Reset@?$CCountedPointer@VCShape@NShape@@@@QAEXPAVCShape@NShape@@@Z	recipe copy pickany of another home: home object not on disk src says pick-any form | old | used
+0075b560	00762e10	??$__copy@PBVC3DVector@@PAV1@H@std@@YIPAVC3DVector@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	recipe copy pickany of another home: home object not on disk src says pick-any form | NEW | used
+00765080	00762e10	??_GCClosedShapeBase@NShape@@UAEPAXI@Z	recipe copy pickany of another home: home object not on disk src says plain body (strong?) | NEW | unreferenced
+00764fc0	00762e10	??_GCShape@NShape@@UAEPAXI@Z	recipe copy pickany of another home: home object not on disk src says plain body (strong?) | NEW | unreferenced
+00763a10	00762e10	?DeleteData@?$CCountedPointer@VCShape@NShape@@@@SIXPAX@Z	recipe copy pickany of another home: home object not on disk src says pick-any form | NEW | used
+007642c0	00762e10	?Reset@?$CCountedPointer@VCShape@NShape@@@@QAEXPAVCShape@NShape@@@Z	recipe copy pickany of another home: home object not on disk src says pick-any form | NEW | used

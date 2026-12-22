@@ -1,0 +1,28 @@
+# HDR_RANGE
+(SR13, reading only: nothing compiled by me. "measured" = objects already on disk against retail, relocations masked. Drafts are NOT compiled.)
+## Names
+- 00807980 (speed, 122 bytes): `NPlayerTargeting::CTargetPoint * __fastcall std::__uninitialized_copy<NPlayerTargeting::CTargetPoint const *, NPlayerTargeting::CTargetPoint *>(NPlayerTargeting::CTargetPoint const *, NPlayerTargeting::CTargetPoint const *, NPl...`. Sources: STLport form, callers only (no PDB); 3 landed binders. std::__uninitialized_copy<const CTargetPoint*, CTargetPoint*>: header form at fable_containers.h 616 is declared only under its own switch
+- 00806e10 (speed, 135 bytes): `NPlayerTargeting::CTargetPoint * __fastcall std::__copy<NPlayerTargeting::CTargetPoint *, NPlayerTargeting::CTargetPoint *, int>(NPlayerTargeting::CTargetPoint *, NPlayerTargeting::CTargetPoint *, NPlayerTargeting::CTargetPoint...`. Sources: STLport form, callers only (no PDB); 2 landed binders. std::__copy<CTargetPoint*>: no switch exists; the erase of 00804020 emits it
+- 0052bd10 (speed, 91 bytes): `NThingManager::CEntityRuntimePersistence::CEntityScriptInfo * __fastcall std::__copy<NThingManager::CEntityRuntimePersistence::CEntityScriptInfo *, NThingManager::CEntityRuntimePersistence::CEntityScriptInfo *, int>(NThingManag...`. Sources: STLport form, callers only (no PDB); 2 landed binders. std::__copy<CEntityScriptInfo*>: no declaration-only switch for __copy exists; 005248b0 emits it from vector::erase
+- 006fbc50 (speed, 105 bytes): `std::pair<unsigned long, CSmallVector<NAnimationEvents::CEvent, 32>> * __fastcall std::__copy<std::pair<unsigned long, CSmallVector<NAnimationEvents::CEvent, 32>> *, std::pair<unsigned long, CSmallVector<NAnimationEvents::CEven...`. Sources: STLport form, callers only (no PDB); 3 landed binders. std::__copy over pair<ulong, CSmallVector<CEvent,32>>: no declaration-only switch for __copy exists
+- 007ce1f0 (speed, 201 bytes): `std::back_insert_iterator<std::vector<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing>>>> __fastcall std::__copy<CThing **, std::back_insert_iterator<std::vector<CIntelligentPointer<CThing>, std::allocato...`. Sources: STLport form, callers only (no PDB); 2 landed binders. Self right. std::__copy into a back_insert_iterator: self already right; 007cdfe0 and 007ceb00 emit a differing copy, 007ce1f0 has a landed equal one to copy the opt-ins from
+- 00675850 (speed, 84 bytes): `void __fastcall std::__destroy_aux<CArray<CRandomAppearanceMorph::CBodyPartMesh> *>(CArray<CRandomAppearanceMorph::CBodyPartMesh> *, CArray<CRandomAppearanceMorph::CBodyPartMesh> *, std::__false_type const &)`. Sources: STLport form, callers only (no PDB); 5 landed binders. 
+- 00709350 (speed, 50 bytes): `void __fastcall std::__destroy_aux<CTCHeroAttachableAppearanceModifiers::CModifierGraphic *>(CTCHeroAttachableAppearanceModifiers::CModifierGraphic *, CTCHeroAttachableAppearanceModifiers::CModifierGraphic *, std::__false_type ...`. Sources: STLport form, callers only (no PDB); 1 landed binders. Self right. 
+- 00722130 (speed, 85 bytes): `void __fastcall std::__destroy_aux<CTCAppearanceMorphBase::CMeshMorphSet::CMeshMorphSetParts *>(CTCAppearanceMorphBase::CMeshMorphSet::CMeshMorphSetParts *, CTCAppearanceMorphBase::CMeshMorphSet::CMeshMorphSetParts *, std::__fa...`. Sources: STLport form, callers only (no PDB); 4 landed binders. 
+## Note
+- __copy has no declaration-only switch in fable_containers.h. For the __copy homes: compare the binder's copy first (same speed mode, same body: likely equal). Only if it differs add one, `FABLE_RETAIL_STLP_COPY_FASTCALL_DECL`, beside line 270 in the form of FABLE_RETAIL_STLP_COPY_PTRS_FALSE_FASTCALL_DECL (line 329). That is a header change: tell main before.
+- 00804020 settles two names (00807980 and 00806e10): first.
+## Rows: 26 at most to edit (19 certain, 7 only if the compare differs, 0 mode mismatch)
+- certain: 005236f0 0052bd10 0052c580 00675850 00675980 006fbc50 006fc620 006fc950 00706e00 00709840 00722130 00728d10 007cdfe0 007ceb00 007cf110 00806e10 00807980 00808520 008085c0
+- compare first, likely no edit: 005248b0 00675b10 006fa4e0 007070d0 00722270 007222b0 00804020
+- switches used: FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL (stlport/fable_containers.h). Define before the first include of that header.
+- have a claim line, ask first: 005236f0 0052c580 007222b0 00728d10
+- also named in a kit or older sheet: 006fa4e0 (ANIMPAIR VECOVF_MEMBERS), 006fbc50 (ANIMPAIR), 006fc620 (ANIMPAIR), 006fc950 (ANIMPAIR), 007cdfe0 (CARRY CONVERSATION PUSHBACK_IPTR), 007ceb00 (CARRY CONVERSATION PUSHBACK_IPTR), 007cf110 (CARRY), 00804020 (CAMFOCAL TARGETPOINT), 008085c0 (TARGETPOINT)
+## Settled: do not decide again
+- Order: homes first, then compare the binders with the NEW home object, then edit.
+- A declaration-only switch is allowed only under R4b: retail calls the home there (read: every binder row binds the address), the leaf stays byte and relocation identical, and only the named COMDAT and helpers it alone referenced leave. If another instance leaves (rows.tsv names them), its retail target must be a landed row too; else make the declaration for this type only.
+- An explicit instantiation of a shared-header template is pick-any and outside rule 3; the copies of all landed definers in compare.tsv must still be equal or gone in the same kit (6b). No trailing optimize("s", on).
+## Read or inferred
+- Read: sources, headers, both object indexes, bindings, PDB name sets. Inferred: every "likely equal", every mode mismatch without a byte count, the draft instantiations.
+
+STATUS: READY TO TRY (compile the 6 homes and the edited binders)

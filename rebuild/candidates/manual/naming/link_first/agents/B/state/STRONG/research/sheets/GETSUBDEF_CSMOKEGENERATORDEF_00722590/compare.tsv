@@ -1,0 +1,3 @@
+home	definer	spelling	result_static	source_shows	action
+00722d30	00722740	??$GetSubDef@VCSmokeGeneratorDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSmokeGeneratorDef@@@@@Z	HEAD: nodup IDENTICAL, called in it | recipe object: pickany IDENTICAL	includes fable_string.h, C3DVector.h, CThing.h, CTCBase.h, CSubDefClassBase.h, CDefPointer.h, CDefinitionManager.h, CThingBaseDef.h ...; no optimize pragma; default flags	replaced by the kit
+00722d30	00722590	?GetSubDef@CDefClassBase@@QAE_NPAUCSmokeDefPtr@@@Z	HEAD: not compared (no object at hand) | recipe object: pickany IDENTICAL	includes fable_compiler.h, C3DVector.h, CVectorMap.h; no optimize pragma; default flags	replaced by the kit

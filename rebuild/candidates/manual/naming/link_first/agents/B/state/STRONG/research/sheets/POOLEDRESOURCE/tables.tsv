@@ -1,0 +1,4 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_bindings.tsv	?Detach@CListener_00c123b0@@QAEXPAUCSoundEventManager@@@Z | 00c26580 | 00c123b0	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?Reset@CItem_00c12140@@QAEXPAUCSoundEventManager@@@Z | 00c26580 | 00c12140	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	(check) FindNext 00c21f50 bound as ?FindNext@CSoundEventSet@@QAEPAUCItem_00c12140@@PAUCTarget_00c12140@@@Z, and GetFirstListener is virtual (no symbol)	the same with PAVCPooledResource@@	the return type is in the symbol

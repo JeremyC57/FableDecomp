@@ -1,0 +1,8 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	00853ba0 <TAB> ?Update@CScriptModuleUseLamp@NCameraModes@@QAEXXZ <TAB> RELOCATION_MATCH <TAB> Update	00853ba0 <TAB> ?Update@CScriptModuleUseLamp@NCameraModes@@UAEXXZ <TAB> RELOCATION_MATCH <TAB> ?Update@CScriptModuleUseLamp@NCameraModes@@UAEXXZ	self
+rebuild/build_candidates.ps1	Address 00853ba0: Module = 'NCameraModes::CScriptModuleUseLamp'	module of the new self	check only: earlier kits left CATALOG_EDITS empty unless the gate asked
+rebuild/oracles/reloc_bindings.tsv	?GetCameraFocalPos@CTCGraphicAppearance@NCameraModes@@QBE?AUC3DVector@2@M@Z <TAB> 004c12d0 <TAB> 00853ba0	-	goes when its last binder is respelt
+ghidra_out/labels_forge_autoname_t5.tsv ghidra_out/labels_manifest_sync_2026-11-03.tsv	label lines of 00853ba0	none	leave: landed B_STRONG kits edit no label file (LABELS.tsv empty); the build says if one is needed
+rebuild/include/engine/NGraphicAppearance_CTCGraphicAppearance.h:103	// line at 0x004C12D0 (landed), alone -- without the STATIC_FOCAL / UPDATE_LIST chain that also declares it. Declaration only.	keep	information
+rebuild/include/engine/NGraphicAppearance_CTCGraphicAppearance.h:105	C3DVector GetCameraFocalPos(float) const;                            // 0x004C12D0	keep	information
+rebuild/include/engine/NGraphicAppearance_CTCGraphicAppearance.h:109	// called by that row's donor), absent from Ego_r.pdb: inline in release, the call GetCameraFocalPos(1.0f) 0x004C12D0 (the body of the	keep	information

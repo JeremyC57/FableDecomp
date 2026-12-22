@@ -1,0 +1,5 @@
+file	remove	add
+rebuild/oracles/reloc_bindings.tsv	(stays) ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z<TAB>00669580<TAB>008ddd70	still bound by 00845350 008455c0 008b74d0 008b8d30 008c0ea0 008c1f70 008c4170 008c8180 008c8380 008c8550 008c87a0 008c9fe0 008dacb0 008ddd70 008e7a00
+rebuild/oracles/reloc_bindings.tsv	?GetWorld@CCombatActionBase@@QBEPAVCWorld@@XZ<TAB>00692950<TAB>008cb940	-
+rebuild/oracles/reloc_bindings.tsv	(stays) ?CreateThing@@YIPAVCThing@@JABVC3DVector@@@Z<TAB>0080c460<TAB>008cb500	still bound by 008cb500
+rebuild/oracles/reloc_bindings.tsv	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSummonerDef@@@@@Z<TAB>008cbff0<TAB>008cb940	-

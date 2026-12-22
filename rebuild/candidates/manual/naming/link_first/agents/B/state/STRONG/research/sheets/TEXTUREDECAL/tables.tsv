@@ -1,0 +1,9 @@
+file	remove	add	note
+rebuild/oracles/reloc_bindings.tsv	??$__uninitialized_copy@PAVCEngineTextureDecal@@PAV1@@std@@YIPAVCEngineTextureDecal@@PAV1@00ABU__false_type@@@Z <TAB> 0070aa50 <TAB> 0070b240	-	last binder respelt
+rebuild/oracles/self_symbols.tsv	0070b240 ?_M_insert_overflow@?$vector@VCEngineTextureDecal@@@@QAEXPAVCEngineTextureDecal@@ABV2@ABU__false_type@@I_N@Z	0070b240 ?_M_insert_overflow@?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@IAEXPAVCEngineTextureDecal@@ABV3@ABU__false_type@2@I_N@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0070b240 std::vector<CEngineTextureDecal> / std::vector<CEngineTextureDecal>::_M_insert_overflow	0070b240 module / name of the new self	
+ghidra_out/labels_forge_autoname2.tsv	0070b240 Vector_Reallocate_RandomAppearance (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_forge_autoname2_revert.tsv	0070b240 FUN_0070b240 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0070b240 std::vector<CEngineTextureDecal>::_M_insert_overflow (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	?_M_insert_overflow@?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@QAEXPAVCEngineTextureDecal@@ABV3@ABU__false_type@2@I_N@Z <TAB> 0070b240 <TAB> 0070b350	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	-	??$__uninitialized_copy@PAVCEngineTextureDecal@@PAV1@@std@@YIPAVCEngineTextureDecal@@PAV1@00ABU__false_type@0@@Z <TAB> 0070aa50 <TAB> (one respelt row as witness)	new line

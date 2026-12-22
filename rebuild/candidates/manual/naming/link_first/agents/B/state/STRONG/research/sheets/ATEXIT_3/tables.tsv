@@ -1,0 +1,37 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	012288d0 ?Release_013b7d4c@@YAXXZ	012288d0 _$E2	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	012288d0 _global / _global::Release_013b7d4c	012288d0 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	012288d0 _global::Release_013b7d4c (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	01229e40 ?ClearGlobalList_01229e40@@YIXXZ	01229e40 _$E2	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	01229e40 _global / CEnginePrimitiveManagerStaticMeshesBase::RenderMeshPrimitiveBlocks	01229e40 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	01229e40 CEnginePrimitiveManagerStaticMeshesBase::RenderMeshPrimitiveBlocks (history: do not edit)	new labels line in the kit	
+rebuild/oracles/descriptive_names.tsv	01229e40 | ?ClearGlobalList_01229e40@@YIXXZ | generated:link-only | generated link-only stand-in, insufficient naming evidence (no PDB set, symbol map, RTTI, string or SDK name; RP1 R9). Stem ClearGlobalList: generated:l	respell or drop	oracle line
+rebuild/oracles/reloc_bindings.tsv	?ClearGlobalList_01229e40@@YIXXZ <TAB> 01229e40 <TAB> 01229e40	-	last binder respelt
+rebuild/oracles/self_symbols.tsv	01229e60 ?ClearGlobalList_01229e60@@YIXXZ	01229e60 _$E2	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	01229e60 _global / CEnginePrimitiveManagerStaticMeshesBase::RenderMeshPrimitiveBlocks	01229e60 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	01229e60 CEnginePrimitiveManagerStaticMeshesBase::RenderMeshPrimitiveBlocks (history: do not edit)	new labels line in the kit	
+rebuild/oracles/descriptive_names.tsv	01229e60 | ?ClearGlobalList_01229e60@@YIXXZ | generated:link-only | generated link-only stand-in, insufficient naming evidence (no PDB set, symbol map, RTTI, string or SDK name; RP1 R9). Stem ClearGlobalList: generated:l	respell or drop	oracle line
+rebuild/oracles/reloc_bindings.tsv	?ClearGlobalList_01229e60@@YIXXZ <TAB> 01229e60 <TAB> 01229e60	-	last binder respelt
+rebuild/oracles/self_symbols.tsv	01229ef0 ?ClearGlobalList_01229ef0@@YIXXZ	01229ef0 _$E2	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	01229ef0 _global / CEnginePrimitiveManagerStaticMeshesBase::RenderMeshPrimitiveBlocks	01229ef0 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	01229ef0 CEnginePrimitiveManagerStaticMeshesBase::RenderMeshPrimitiveBlocks (history: do not edit)	new labels line in the kit	
+rebuild/oracles/descriptive_names.tsv	01229ef0 | ?ClearGlobalList_01229ef0@@YIXXZ | generated:link-only | generated link-only stand-in, insufficient naming evidence (no PDB set, symbol map, RTTI, string or SDK name; RP1 R9). Stem ClearGlobalList: generated:l	respell or drop	oracle line
+rebuild/oracles/reloc_bindings.tsv	?ClearGlobalList_01229ef0@@YIXXZ <TAB> 01229ef0 <TAB> 01229ef0	-	last binder respelt
+rebuild/oracles/self_symbols.tsv	0122aa80 ?DisplayProgress@@YIXXZ	0122aa80 _$E2	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0122aa80 _global / _global::FreeGlobal_0x13d2828_0122aa80	0122aa80 module / name of the new self	
+ghidra_out/labels_landed_names_2026-10-24.tsv	0122aa80 _global::FreeGlobal_0x13d2828_0122aa80 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0122aa80 _global::FreeGlobal_0x13d2828_0122aa80 (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?g_pointer_013b7d4c@@3UCCountedPointerStatic@@A	still bound by 00406df0
+rebuild/oracles/reloc_bindings.tsv	?g_list_013baef8@@3UCRetailList_node0x10@@A <TAB> 013baef8 <TAB> 0121f3f0	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	?g_List_013baef8@@3UCRetailList_004b8050@@A <TAB> 013baef8 <TAB> 01229e40	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?g_ScriptedHookThings@@3UCThingList@@A	still bound by 007e92d0
+rebuild/oracles/reloc_bindings.tsv	?g_list_013baefc@@3UCRetailList_node0x10@@A <TAB> 013baefc <TAB> 0121f410	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	?g_List_013baefc@@3UCRetailList_004b8050@@A <TAB> 013baefc <TAB> 01229e60	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?g_AvoidRegionThings@@3UCThingList@@A	still bound by 007e92d0
+rebuild/oracles/reloc_bindings.tsv	?g_list_013baf14@@3UCRetailList_node0x10@@A <TAB> 013baf14 <TAB> 0121f490	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	?g_List_013baf14@@3UCRetailList_004b8050@@A <TAB> 013baf14 <TAB> 01229ef0	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	?AllSummonedCreatures@CTCAISummon@@2V?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@A <TAB> 013baf14 <TAB> 007fdeb0	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	?g_AutoTinyOptionalObject_013d2828@@3PAXA <TAB> 013d2828 <TAB> 0122aa80	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?GetAllSummonedCreatures@CTCAISummon@@SIAAV?$list@V?$CIntelligentPointer@VCThing@@@@@std@@XZ	still bound by 0080f240
+rebuild/oracles/reloc_bindings.tsv	-	?GetAllSummonedCreatures@CTCAISummon@@SIAAV?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@XZ <TAB> 007fdeb0 <TAB> (one respelt row as witness)	new line
+kit OPTION_S.tsv / SELF_MULTI_OK.tsv / DATUM_WITNESSES.tsv	-	thin -> parent 012288d0 01219eb0, 01229e40 0121f3f0, 01229e60 0121f410, 01229ef0 0121f490, 0122aa80 01224310; one witness line per thin row, datum names: 013b7d4c ?PClass@CUserProfileManager@@0V?$CCountedPointer@VCUserProfileManager@@@@A ; 013baef8 ?ExitMarkers@CTCAvoidRegionExit@@0V?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@A ; 013baefc ?EntranceMarkers@CTCAvoidRegionExit@@0V?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@A ; 013baf14 ?AllSummonedCreatures@CTCAISummon@@0V?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@A ; 013d2828 ?ProcessStack@CSuspendableProcessMicrothread@@0V?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@A	

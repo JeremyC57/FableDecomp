@@ -1,0 +1,22 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_audit.tsv	005c04bf | 005c04bf | RELOCATION_MATCH | - | 1	005c04bf | keep	oracle line
+rebuild/oracles/reloc_alias_fixes.tsv	005c04bf | 005c04bf | Free1 | operator delete | APPLIED	005c04bf | keep	oracle line
+rebuild/oracles/reloc_bindings.tsv	005c04bf | ?ReleaseData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXXZ	005c04bf | ??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	goes when its last binder is respelt; line names row 005c1946
+rebuild/oracles/self_symbols.tsv	0098ba10 | ?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	0098ba10 | ?DeleteData@?$CCountedPointer@VCShaderResource@@@@SIXPAX@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0098ba10 | CCountedPointer<CShaderResource> / CCountedPointer<CShaderResource>::DeleteData	0098ba10 | ?DeleteData@?$CCountedPointer@VCShaderResource@@@@SIXPAX@Z	module / name; check the label against the new self
+ghidra_out/labels_landed_names_2026-10-24.tsv	0098ba10 | _global::DeleteViaVtable0_0098ba10	-	label; respell or drop
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0098ba10 | _global::DeleteViaVtable0_0098ba10	-	label; respell or drop
+rebuild/oracles/reloc_audit.tsv	0098ba10 | 0098ba10 | MATCH | - | 0	-	oracle line; respell or drop
+rebuild/oracles/self_symbols.tsv	00443540 | ?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z	00443540 | ?DeleteData@?$CCountedPointer@VCDrawCombatMultiplier@NPlayerGui@@@@SIXPAX@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00443540 | _global / _global::Catch@0047e8cc	00443540 | ?DeleteData@?$CCountedPointer@VCDrawCombatMultiplier@NPlayerGui@@@@SIXPAX@Z	module / name; check the label against the new self
+rebuild/oracles/reloc_audit.tsv	00443540 | 00443540 | RELOCATION_MATCH | - | 2	-	oracle line; respell or drop
+rebuild/oracles/self_symbols.tsv	004da6f7 | _Forward	004da6f7 | ??1?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAE@XZ	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004da6f7 | CCountedPointer<CTCLightningNode::CLightningBranch> / CCountedPointer<CTCLightningNode::CLightningBranch>::~CCountedPointer	004da6f7 | ??1?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAE@XZ	module / name; check the label against the new self
+ghidra_out/labels_landed_names_2026-10-24.tsv	004da6f7 | _global::TailJmp__Dest_val_std__allocator_CCountedPointer_004da6f7	-	label; respell or drop
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	004da6f7 | _global::TailJmp__Dest_val_std__allocator_CCountedPointer_004da6f7	-	label; respell or drop
+rebuild/oracles/descriptive_names.tsv	004da6f7 | 00472033 | _ForwardCall_00472033 | generated:link-only:self-only | generated link-only name, self-only collision rename (owner 2026-12-21 "Allow, link-fix only"), insufficient naming evidence (no PDB set, symbol map, RTT	-	oracle line; respell or drop
+rebuild/oracles/descriptive_names.tsv	004da6f7 | 00c16890 | _ForwardCall_00c16890 | generated:link-only:self-only | generated link-only name, self-only collision rename (owner 2026-12-21 "Allow, link-fix only"), insufficient naming evidence (no PDB set, symbol map, RTT	-	oracle line; respell or drop
+rebuild/oracles/descriptive_names.tsv	004da6f7 | 00c168a0 | _ForwardCall_00c168a0 | generated:link-only:self-only | generated link-only name, self-only collision rename (owner 2026-12-21 "Allow, link-fix only"), insufficient naming evidence (no PDB set, symbol map, RTT	-	oracle line; respell or drop
+rebuild/oracles/descriptive_names.tsv	004da6f7 | 00c27540 | _ForwardCall_00c27540 | generated:link-only:self-only | generated link-only name, self-only collision rename (owner 2026-12-21 "Allow, link-fix only"), insufficient naming evidence (no PDB set, symbol map, RTT	-	oracle line; respell or drop
+rebuild/oracles/descriptive_names.tsv	004da6f7 | 00c763c0 | _ForwardCall_00c763c0 | generated:link-only:self-only | generated link-only name, self-only collision rename (owner 2026-12-21 "Allow, link-fix only"), insufficient naming evidence (no PDB set, symbol map, RTT	-	oracle line; respell or drop
+rebuild/oracles/reloc_audit.tsv	004da6f7 | 004da6f7 | RELOCATION_MATCH | RELOC_CONFLICT: _ForwardTarget -> 004d799a here, 0099a360 in landed 00412f60 | RELOC_NAME: _ForwardTarget -> 004d799a labelled 'std::_Dest_val<std::allocator<CCountedPointer<QuadricOptimiser	-	oracle line; respell or drop

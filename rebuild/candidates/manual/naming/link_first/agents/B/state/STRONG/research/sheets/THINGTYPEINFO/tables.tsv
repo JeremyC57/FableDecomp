@@ -1,0 +1,23 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	00526e40 ??$__uninitialized_fill_n@PAUCEntry@CSharerParserOutputToDebugContextMapper@@IU12@@std@@YIPAUCEntry@CSharerParserOutputToDebugContextMapper@@PAU12@IABU12@ABU__false_type@0@@Z	00526e40 ??$__uninitialized_fill_n@PAVCThingTypeInfo@@IV1@@std@@YIPAVCThingTypeInfo@@PAV1@IABV1@ABU__false_type@0@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00526e40 std / std::__uninitialized_fill_n	00526e40 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00526e40 std::__uninitialized_fill_n (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	??$__uninitialized_fill_n@UElement@N0052b9d0@@@N0052b9d0@@YIPAUElement@0@PAU10@IABU10@ABU__false_type@0@@Z <TAB> 00526e40 <TAB> 0052b9d0	-	last binder respelt
+rebuild/oracles/self_symbols.tsv	-	00527bb0 ??$__uninitialized_copy@PAVCThingTypeInfo@@PAV1@@std@@YIPAVCThingTypeInfo@@PAV1@00ABU__false_type@0@@Z	no self line now
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00527bb0 std / std::__uninitialized_copy	00527bb0 module / name of the new self	
+rebuild/oracles/reloc_bindings.tsv	??$__uninitialized_copy@UElement@N0052b9d0@@@N0052b9d0@@YIPAUElement@0@PAU10@00ABU__false_type@0@@Z <TAB> 00527bb0 <TAB> 0052b9d0	-	last binder respelt
+rebuild/oracles/self_symbols.tsv	00526fe0 ?CopyBackward_SNamedPair0C_00526fe0@@YIPAUSNamedPair0C@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	00526fe0 ??$__copy_backward@PAVCThingTypeInfo@@PAV1@H@std@@YIPAVCThingTypeInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00526fe0 _global / _global::CopyBackward_SNamedPair0C_00526fe0	00526fe0 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00526fe0 _global::CopyBackward_SNamedPair0C_00526fe0 (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	??$__copy_backward@UElement@N0052b9d0@@@N0052b9d0@@YIPAUElement@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z <TAB> 00526fe0 <TAB> 0052b9d0	-	last binder respelt
+rebuild/oracles/self_symbols.tsv	00527c10 ??$fill@PAUCEntry@CSharerParserOutputToDebugContextMapper@@U12@@std@@YIXPAUCEntry@CSharerParserOutputToDebugContextMapper@@0ABU12@@Z	00527c10 ??$fill@PAVCThingTypeInfo@@V1@@std@@YIXPAVCThingTypeInfo@@0ABV1@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00527c10 std / std::fill	00527c10 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00527c10 std::fill (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	??$fill@UElement@N0052b9d0@@@N0052b9d0@@YIXPAUElement@0@0ABU10@@Z <TAB> 00527c10 <TAB> 0052b9d0	-	last binder respelt
+rebuild/oracles/self_symbols.tsv	0052b9d0 ?_M_fill_insert@?$vector@UElement@N0052b9d0@@@N0052b9d0@@QAEXPAUElement@2@IABU32@@Z	0052b9d0 ?_M_fill_insert@?$vector@VCThingTypeInfo@@V?$allocator@VCThingTypeInfo@@@std@@@std@@QAEXPAVCThingTypeInfo@@IABV3@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0052b9d0 std / std::std::vector_InsertN_ComplexElements_Dup	0052b9d0 module / name of the new self	
+ghidra_out/labels_forge_autoname3.tsv	0052b9d0 std::vector_InsertN_ComplexElements_Dup (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_forge_autoname3_revert.tsv	0052b9d0 FUN_0052b9d0 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0052b9d0 std::std::vector_InsertN_ComplexElements_Dup (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	-	??$__copy_backward@PAVCThingTypeInfo@@PAV1@H@std@@YIPAVCThingTypeInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z <TAB> 00526fe0 <TAB> (one respelt row as witness)	new line
+rebuild/oracles/reloc_bindings.tsv	-	??$fill@PAVCThingTypeInfo@@V1@@std@@YIXPAVCThingTypeInfo@@0ABV1@@Z <TAB> 00527c10 <TAB> (one respelt row as witness)	new line

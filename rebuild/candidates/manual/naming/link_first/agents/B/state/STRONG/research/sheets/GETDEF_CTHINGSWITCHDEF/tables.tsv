@@ -1,0 +1,8 @@
+file	line_to_remove	line_to_add
+rebuild/oracles/self_symbols.tsv	0083cfa0\t?GetDef_0083cfa0@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z\tRELOCATION_MATCH\tGetDef_0083cfa0	0083cfa0\t??$GetDef@VCThingSwitchDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingSwitchDef@@@@@Z\tRELOCATION_MATCH\t??$GetDef@VCThingSwitchDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingSwitchDef@@@@@Z
+rebuild/build_candidates.ps1	0083cfa0: Name = '-', Module = 'CDefinitionManager'	0083cfa0: Name = CDefinitionManager::GetDef<CThingSwitchDef>   (ORACLE_EDITS.tsv field name; now -)
+rebuild/manifest/functions.tsv	0083cfa0\tGetDef_0083cfa0\tCDefinitionManager	0083cfa0: Name = CDefinitionManager::GetDef<CThingSwitchDef>   (ORACLE_EDITS.tsv field name; now -)
+ghidra_out/labels_chunk255_corrections_2026-10-21.tsv	0083cfa0\tGetDef<CThingSwitchDef>	(keep: the landed B kits leave the label files alone, their LABELS.tsv are empty)
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0083cfa0\tCDefinitionManager::GetDef_0083cfa0	(keep: the landed B kits leave the label files alone, their LABELS.tsv are empty)
+rebuild/oracles/reloc_bindings.tsv	?Compare@@YIJPBD0@Z\t00411570\t008330d0	(KEEP: still used by 00431606 004316cf 004636cf 004af610 004b9250 0076e2f0 008330d0 0089ad90 009e5290 009e6a70 00d91320 00dcdf60 ...)
+rebuild/oracles/reloc_bindings.tsv	?GetDef@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCThingSwitchDef@@@@@Z\t0083cfa0\t0083cc10	(remove: no landed row uses this spelling after the kit)

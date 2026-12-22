@@ -1,0 +1,4 @@
+file	remove	add	note
+rebuild/oracles/reloc_bindings.tsv	?GetQuickAccessNextFreeSlot@CTCInventory@@QAEJJ@Z <TAB> 00582027 <TAB> 0058509f	-	goes when its last binder is respelt
+rebuild/include/engine/CTCInventory.h:435	// Opt-in (row 0x006AC430): Ego_r.pdb / FableWin.pdb ?GetQuickAccessNextFreeSlot@CTCInventory@@QBEJJ@Z, out of line at 0x00582027.	keep	information
+rebuild/include/engine/CTCInventory.h:436	long GetQuickAccessNextFreeSlot(long thingIndex) const;                                     // 0x00582027	keep	information

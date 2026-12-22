@@ -1,0 +1,3 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_audit.tsv	0041c830 | 0041c830 | MATCH | - | 0	-	oracle line; respell or drop
+rebuild/oracles/descriptive_names.tsv	-	0041c830 | ??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z | one-source:caller-binding	name is in no PDB name set: STLport form as the callers spell it (check that no line exists)

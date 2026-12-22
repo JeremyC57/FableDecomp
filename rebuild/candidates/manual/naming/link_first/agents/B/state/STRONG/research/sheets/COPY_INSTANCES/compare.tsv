@@ -1,0 +1,6 @@
+home	landed definer	spelling	what the source or object shows
+00af0d00	00aeefe0	?__copy@@YIPAUCParticleSystemPtr@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	edited here; own noinline body in the row, speed mode (home: speed mode); compare the objects with the home before the gate
+008001f0	008008b0	??$__copy@PAU?$pair@VC2DVector@@E@std@@PAU12@H@std@@YIPAU?$pair@VC2DVector@@E@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	not edited; body from a shared header or an own inline body, speed mode (home: speed mode); compare the objects with the home before the gate
+008001f0	00a1d5d0	?_Move@@YIPAUSRoutePoint@@PAU1@00ABU_Nonscalar_ptr_iterator_tag@@_N@Z	not edited; own noinline body in the row, speed mode (home: speed mode); compare the objects with the home before the gate
+0086d5a0	0086e4b0	?CopyBackward@@YIPAUElement_0086e4b0@@PAU1@00ABUTag_0086e4b0@@PAH@Z	not edited; own noinline body in the row, speed mode (home: speed mode); compare the objects with the home before the gate
+00800c60	008008b0	?erase@?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@QAEPAU?$pair@VC2DVector@@E@2@PAU32@0@Z	not edited; body from a shared header or an own inline body, speed mode (home: speed mode); compare the objects with the home before the gate
