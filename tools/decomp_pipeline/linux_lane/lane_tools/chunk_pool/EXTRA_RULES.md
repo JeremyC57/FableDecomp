@@ -1771,3 +1771,12 @@ Check before building: raw-scan the image for about 10 of the game rows in pool 
 - Account B builds on its own machine and keeps its own full gate.
 - Extended 2026-12-22 to class tables without RTTI (script and definition classes): NR6 found landed generated names on PDB methods there. slot_name_check now reports these too (SLOT_NORTTI); 28 landed rows
   plus 00cdcc00 and 0085a680 are booked for repair (GEN5, GEN_VSLOT_2). A class name we made up ourselves is not name evidence: a row in such a table may keep a generated name.
+
+## 2026-12-22 owner decision: class-rename trial (AUTO1 question Q6)
+- Owner, asked "Should I start a small trial that renames invented classes to their real names?": "Start the class trial".
+- Covered: an invented (or wrongly propagated) class name is replaced by the real one, everywhere it is used, when evidence gives the real name (a PDB symbol or type record; the shipped SDK, which stays descriptive).
+- Not covered: giving a stand-in class such as `T` a created name. That is the larger part of AUTO1's 97 rows (29 rows whose self is `??1T@@` and kin), and it needs its own decision.
+- A rename is 1:1: same layout, same bases, same bodies. Every touched row's object must equal its landed object apart from the renamed symbols, and must still match retail. Where the real name already has a model, use that one model and delete the invented twin.
+- An invented name that several unrelated classes share is not renamed as a whole: only the uses that belong to the class whose evidence is cited.
+- Trial (NE2, kits NE2_CLASS_1 to 3): `CVtable_012b1a54` -> `LHA::CET` (type record in Ego_r and FableWin); `CReverbPreDelay` -> `CFloatPitch` and `CDspGain` -> `CFloatFilter` (SDK 2.10);
+  and four destructors landed as `CTCInventoryItem::OnDie`: 00457b72, 00457e77, 00458504, 004de60a. Research found about 45 classes of this kind (NR NAME_FIXES). Whether to rename them all is decided after the trial.
