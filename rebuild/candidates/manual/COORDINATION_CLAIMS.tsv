@@ -2678,3 +2678,4 @@ date	account	item	kind	status	note
 2026-12-22	B	00787f29,008d19a0,008d1fd0,008d2bb0,008d2d90,008d2f80	naming	claimed	TREE_BOUNDS_2
 2026-12-22	B	00c46c40,00c46c60,00c46c80,00c46ca0	naming	released	to A for GEN_LIST_6
 2026-12-22	B	004c3760,00a2adc0,004bfe20,00a26c60	naming	claimed	released by A 15:01, find of two maps
+2026-12-22	B	0041c150,0041c700,006405b0,00c5d550,00c5d5b0,004512b6,00451a9c,004db8b3,004dbafc,004dd1f2,004dd405,00c71710,0055a360	naming	claimed	OWNNAMES_PLAIN, MAPCTOR_3, CODA_DTORS, SHORT_HOMES_29
