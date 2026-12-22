@@ -1,0 +1,13 @@
+# leaf ?Update@CAIStateGroup_MinionWander@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CCreatureNavigationDef@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CDefPointerNav@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CNavDefHolder@@QAE@PAVCCreatureNavigationDef@@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1CNavDefHolder@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?HasTC@CThing@@QBEEJ@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?GetWanderCentrePoint@CTCAIScratchpad@@QBE?AVC3DVector@@XZ
+NEQ	NEQ	006cd2f0	a	strong	32	182	y	y	?GetSubDef@CDefClassBase@@QAE_NPAUCDefPointerNav@@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+EQ	EQ	0040f020	a,b	pickany	60	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	84	-	n	n	??$GetInterface@VCTCAIScratchpad@@@CThing@@QAE_NPAPAVCTCAIScratchpad@@J@Z

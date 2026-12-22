@@ -153474,7 +153474,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00adac30'
-        Module = 'CRetailTreeIterator'
+        Module = 'std::_Rb_tree_iterator<std::pair<const unsigned long, CVertexGroupBlockOptimiser::CGroupInfo> >'
         Source = '00/ad/CRetailTreeIterator_Increment_00adac30.cpp'
         TestSource = '00/ad/CRetailTreeIterator_Increment_00adac30_test.cpp'
         PassPattern = '00adac30_TEST PASS'
@@ -276829,7 +276829,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00adba40'
-        Module = 'std'
+        Module = 'std::_Rb_tree<unsigned long, std::pair<const unsigned long, CVertexGroupBlockOptimiser::CGroupInfo> >'
         Source = '00/ad/STL_insertunique_00adba40.cpp'
         TestSource = '00/ad/STL_insertunique_00adba40_test.cpp'
         PassPattern = '00adba40_TEST PASS'

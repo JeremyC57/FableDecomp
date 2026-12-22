@@ -1,0 +1,17 @@
+moves 14 expected 14
+
+MOVE	004c12d0	split_fixable	->	agree_pdb	1	?GetCameraFocalPos@CTCGraphicAppearance@NGraphicAppearance@@QBE?AVC3DVector@@M@Z
+MOVE	006a2fa0	split_fixable	->	agree_pdb	1	??$GetSubDef@VCCarryingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryingDef@@@@@Z
+MOVE	006a3a70	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@V?$allocator@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@@2@@std@@IAEXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@2@ABU32@ABU__false_type@2@I_N@Z
+MOVE	00722d30	split_fixable	->	agree_pdb	1	??$GetSubDef@VCSmokeGeneratorDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSmokeGeneratorDef@@@@@Z
+MOVE	00723270	split_unknown	->	agree_std	1	?push_back@?$vector@VCGenerationPos@CTCSmokeGenerator@@V?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@@std@@QAEXABVCGenerationPos@CTCSmokeGenerator@@@Z
+MOVE	00787c62	split_fixable	->	agree_pdb	1	?GetUpdateTimeForThing@?A0xbacf6676@@YIMABVCThing@@ABVCWorld@@@Z
+MOVE	0080c190	split_fixable	->	agree_pdb	1	?GetExplosionEffectInterpolate@?A0x6d5bfad3@@YIMABVCExplosionDef@@M@Z
+MOVE	00853ba0	agree_unverified	->	agree_pdb	1	?Update@CScriptModuleUseLamp@NCameraModes@@UAEXXZ
+MOVE	008c9a40	split_fixable	->	agree_pdb	1	?AttachEffectToStaff@?A0x6299766f@@YIPAVCThing@@AAVCThingCreatureBase@@ABVCCharString@@@Z
+MOVE	00adac30	split_unknown	->	agree_std	1	??E?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@QAEAAU01@XZ
+MOVE	00adae60	split_unknown	->	agree_std	1	??F?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@QAEAAU01@XZ
+MOVE	00adb740	split_unknown	->	agree_std	1	?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Select1st@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@2@@Z
+MOVE	00ae9450	split_fixable	->	agree_pdb	1	??0?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAE@PAVCParticleEmitter@NParticleEngine@@@Z
+MOVE	00aeb060	split_fixable	->	agree_pdb	1	?Insert@CParticleEmitterList@NParticleEngine@@QAE_NAAV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

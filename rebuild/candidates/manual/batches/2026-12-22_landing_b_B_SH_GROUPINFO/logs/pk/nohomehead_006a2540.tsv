@@ -1,0 +1,17 @@
+??0?$CDefHolder@VCCarryingDef@@@@QAE@PAVCCarryingDef@@@Z
+??0?$CDefPointer@VCCarryingDef@@@@QAE@XZ
+??0CCarrySlot@@QAE@ABJABV?$CIntelligentPointer@VCThing@@@@@Z
+??0CCarrySlot@@QAE@ABU0@@Z
+??0__false_type@@QAE@XZ
+??1?$CDefHolder@VCCarryingDef@@@@QAE@XZ
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1CCarrySlot@@QAE@XZ
+??ACLongVector@@QBEABJK@Z
+??C?$CDefHolder@VCCarryingDef@@@@QBEPAVCCarryingDef@@XZ
+??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+?Add@CCarrySlotMap@@QAEXABJABV?$CIntelligentPointer@VCThing@@@@@Z
+?SetPItem@?$CIntelligentPointer@VCThing@@@@QAEXPAVCThing@@@Z
+?SortIfDirty@CCarrySlotMap@@QAEXXZ
+?begin_@CLongVector@@QBEPBJXZ
+?push_back@CCarrySlotVector@@QAEXABUCCarrySlot@@@Z
+?size@CLongVector@@QBEKXZ

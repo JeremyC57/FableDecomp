@@ -15,6 +15,8 @@
 //   unused const local each iteration; the def is a CDefPointer for the rest of the if-block (released after the assignment), filled
 //   through CThing::PeekBaseDef(); the smoke thing goes straight into a CIntelligentPointer<CThing> temporary that is assigned
 //   (CINTELLIGENTPOINTER_ASSIGN: GetPItem then SetPItem), so VC7.1 homes the new thing in the dead def word.
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -29,6 +31,7 @@
 #define FABLE_RETAIL_CWORLD
 #define FABLE_RETAIL_CAIGAMECAMERABASE
 #define FABLE_RETAIL_CTCDPARTICLEEMITTER_FULL
+#define FABLE_RETAIL_CSMOKEGENERATORDEF_SUBDEF
 #include "fable_string.h"
 #include "engine/C3DVector.h"
 #include "engine/CThing.h"
@@ -42,45 +45,8 @@
 #include "engine/CAIGameCameraBase.h"
 #include "engine/CTCDParticleEmitter.h"
 
-class CSmokeGeneratorDef : public CSubDefClassBase {                    // RTTI .?AVCSmokeGeneratorDef@@ : CSubDefClassBase
-public:
-    static CCharString __fastcall StatGetTypeName() { return CCharString("CSmokeGeneratorDef", -1); }
-    virtual void Transfer(CPersistContext&);
-    virtual void Copy(const CDefClassBase*);
-    virtual unsigned long GetSizeofClass();
-    float GenerationDistance;                                            // +0x28
-    long  ParticleEmitter;                                               // +0x2c
-};
-// The landed same-TU instantiation 0x00722D30 (its real body), out of line in retail.
-#pragma auto_inline(off)
-template <>
-bool CDefClassBase::GetSubDef<CSmokeGeneratorDef>(CDefPointer<const CSmokeGeneratorDef>* out) const
-{
-    const CSubDefInfo* info = GetPSubDefInfo(CSmokeGeneratorDef::StatGetTypeName());
-    if (info) {
-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-        out->SetDynamicCast(def);
-        return true;
-    }
-    return false;
-}
-#pragma auto_inline(on)
-
-class CTCSmokeGenerator : public CTCBase {
-public:
-    class CGenerationPos {                                               // 0x14 bytes
-    public:
-        C3DVector Pos;                                                   // +0x00
-        CIntelligentPointer<CThing> PSmoke;                              // +0x0c
-    };
-    virtual void FrameUpdate();
-protected:
-    void CreatePositions();                                              // 0x00722590
-public:
-    float GenerationDistance;                                            // +0x0c
-    std::vector<CGenerationPos> GenerationPositions;                     // +0x10
-    bool PositionsCreated;                                               // +0x1c
-};
+#include "engine/_quarantine/CSmokeGeneratorDef.h"
+#include "engine/CTCSmokeGenerator.h"
 
 void CTCSmokeGenerator::FrameUpdate()
 {

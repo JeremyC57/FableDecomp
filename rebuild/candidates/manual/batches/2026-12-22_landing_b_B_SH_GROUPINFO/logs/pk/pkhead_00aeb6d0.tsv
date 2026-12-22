@@ -1,0 +1,9 @@
+# leaf ?CreateEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@JABVC3DVector@@_NABVCRightHandedSet@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?Is2D@CParticleEmitter@NParticleEngine@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCEmitterPointer@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+NEQ	NEQ	00ae9450	a	strong	27	78	y	y	??0CEmitterPointer@@QAE@PAVCParticleEmitter@NParticleEngine@@@Z
+NEQ	NEQ	00ae94a0	a,b	strong	16	53	y	y	??1CEmitterPointer@@QAE@XZ
+NEQ	NEQ	00aeb060	a	strong	23	301	y	y	?Insert@CParticleEmitterList@@QAE_NAAUCEmitterPointer@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1C3DPositionInterpolator@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1C3DOrientationInterpolator@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@QBEPAVCParticleEmitterDatabase@NParticleEngine@@XZ

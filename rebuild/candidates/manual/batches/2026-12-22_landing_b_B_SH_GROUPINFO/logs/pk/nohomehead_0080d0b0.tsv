@@ -1,0 +1,14 @@
+??0C3DVector@@QAE@MMM@Z
+??0SEmitter@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABJ@Z
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1SEmitter@@QAE@XZ
+??D@YA?AVC3DVector@@ABV0@M@Z
+??G@YA?AVC3DVector@@ABV0@0@Z
+??H@YA?AVC3DVector@@ABV0@0@Z
+??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+?IsDead@CThing@@QBE_NXZ
+?Magnitude@C3DVector@@QBEMXZ
+?MagnitudeSquared@C3DVector@@QBEMXZ
+?SetPointer@?$CIntelligentPointer@VCThing@@@@AAEXPBVCThing@@@Z
+?sqrt@@YAMM@Z
+_sqrtf

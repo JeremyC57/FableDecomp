@@ -1,3 +1,4 @@
+// Leaf: ?PerformAction@CCreatureAction_HobbeSpellcasterFire@@UAEXXZ
 // CCreatureAction_HobbeSpellcasterFire::PerformAction() -- fires the projectile through the base PerformAction, then attaches the "FIRE_EFFECT" to the creature's staff
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008C9C80, length 64 bytes. Vtable slot 3 (PerformAction).
 // Callees: CCreatureAction_GenericFireProjectileWeapon::PerformAction @ 0x008BF280 (direct base call), CCharString::CCharString
@@ -15,7 +16,7 @@ class CCharString { public:                        // one pointer; the default l
     ~CCharString();                         // 0x0099EAE0
 };
 
-CThing* __fastcall AttachEffectToStaff(CThingCreatureBase* creature, const CCharString& effectName);   // 0x008C9A40
+namespace { CThing* __fastcall AttachEffectToStaff(CThingCreatureBase& creature, const CCharString& effectName); }   // 0x008C9A40 (file-local in Ego_r.pdb)
 
 class CBaseObject;
 class CBaseObjectPointer;
@@ -48,5 +49,5 @@ class CCreatureAction_HobbeSpellcasterFire : public CCreatureAction_GenericFireP
 void CCreatureAction_HobbeSpellcasterFire::PerformAction()
 {
     CCreatureAction_GenericFireProjectileWeapon::PerformAction();
-    AttachEffectToStaff(PCreature.GetPItem(), "FIRE_EFFECT");
+    AttachEffectToStaff(*PCreature.GetPItem(), "FIRE_EFFECT");
 }

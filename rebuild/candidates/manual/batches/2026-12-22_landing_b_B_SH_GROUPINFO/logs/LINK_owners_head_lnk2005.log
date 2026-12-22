@@ -1,0 +1,4 @@
+00aeb6d0.obj : error LNK2005: "public: __thiscall CEmitterPointer::CEmitterPointer(class NParticleEngine::CParticleEmitter *)" (??0CEmitterPointer@@QAE@PAVCParticleEmitter@NParticleEngine@@@Z) already defined in 00aeb600.obj
+00aeb6d0.obj : error LNK2005: "public: __thiscall CEmitterPointer::~CEmitterPointer(void)" (??1CEmitterPointer@@QAE@XZ) already defined in 00aeb600.obj
+00aeb6d0.obj : error LNK2005: "public: bool __thiscall CParticleEmitterList::Insert(struct CEmitterPointer &)" (?Insert@CParticleEmitterList@@QAE_NAAUCEmitterPointer@@@Z) already defined in 00aeb600.obj
+00aeb790.obj : error LNK2005: "public: bool __thiscall NParticleEngine::CParticleEmitterList::Insert(class CCountedPointer<class NParticleEngine::CParticleEmitter> &)" (?Insert@CParticleEmitterList@NParticleEngine@@QAE_NAAV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@Z) already defined in 00aeb060.obj

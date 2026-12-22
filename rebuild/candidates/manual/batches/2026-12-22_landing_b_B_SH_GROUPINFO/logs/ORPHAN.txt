@@ -1,0 +1,24 @@
+orphan check: 19 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14640 live self addresses added)
+orphan check: 19 symbols lose their last address
+orphan check: 19351 landed candidate objects
+orphan check: preprocessor cache 19327 hits, 24 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 19327 hits, 24 compiled ($S/orphan_cache)
+  ??0CEmitterPointer@@QAE@PAVCParticleEmitter@NParticleEngine@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AttachEffectToStaff@@YIPAVCThing@@PAVCThingCreatureBase@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetCameraFocalPos@CTCGraphicAppearance@NCameraModes@@QBE?AUC3DVector@2@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetEmitterSpacing@CExplosionDef@@QBEMM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPItem@CBaseIntelligentPointer@NCameraModes@@QAEPAUCThing@2@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetSubDef@CDefClassBase@@QAE_NPAUCDefPointerNav@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSubDef@CDefClassBase@@QAE_NPAUCSmokeDefPtr@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCCarryingDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSubDef@CDefClassBase@@QBE_NPAUCDefPointerNavigation@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetUpdateTimeForThing@@YIMPAVCThing@@PAVCWorld@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Insert@CParticleEmitterList@@QAE_NAAUCEmitterPointer@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SortCarrySlots@@YIXPAUCCarrySlot@@0UCKeyPairCompareLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CScriptModuleUseLamp@NCameraModes@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_decrement@_Rb_tree_iterator@RecutTree_00adba40@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_increment@_Rb_tree_iterator@RecutTree_00adba40@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert@_Rb_tree@RecutTree_00adba40@@AAE?AU_Rb_tree_iterator@2@PAU_Rb_tree_node@2@0ABU?$pair@IUCGroupInfo@CVertexGroupBlockOptimiser@RecutTree_00adba40@@@std@2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@CCarrySlotVector@@QAEXPAUCCarrySlot@@ABU2@ABU__false_type@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?insert_unique@_Rb_tree@RecutTree_00adba40@@QAE?AU?$pair@U_Rb_tree_iterator@RecutTree_00adba40@@_N@std@2@ABU?$pair@IUCGroupInfo@CVertexGroupBlockOptimiser@RecutTree_00adba40@@@42@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@CGenerationPosVector@@QAEXABUCGenerationPos@@@Z: 0 landed objects define or reference it, 0 not cleared

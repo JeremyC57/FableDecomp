@@ -1,0 +1,10 @@
+??$GetInterface@VCTCAIScratchpad@@@CThing@@QAE_NPAPAVCTCAIScratchpad@@J@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0CDefPointerNav@@QAE@XZ
+??0CNavDefHolder@@QAE@PAVCCreatureNavigationDef@@@Z
+??1CNavDefHolder@@QAE@XZ
+?GetWanderCentrePoint@CTCAIScratchpad@@QBE?AVC3DVector@@XZ
+?HasTC@CThing@@QBEEJ@Z
+?Release@CCreatureNavigationDef@@QAEXXZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
