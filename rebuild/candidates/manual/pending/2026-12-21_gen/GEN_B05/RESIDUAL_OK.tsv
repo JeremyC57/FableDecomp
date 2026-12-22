@@ -1,0 +1,4 @@
+symbol	reason
+?Init@T@@QAEPAU1@H@Z	respell_batch: the text census greps `T::Init`, which also matches 14 other landed rows and 12 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x008EBE80
+?Set@T@@QAEXD@Z	respell_batch: the text census greps `T::Set`, which also matches 18 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x009FD130
+?Hook@T@@QAEXH@Z	respell_batch: the text census greps `T::Hook`, which also matches 251 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A8DEE0
