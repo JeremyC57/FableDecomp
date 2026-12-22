@@ -1,0 +1,9 @@
+address	leaf
+0080fad0	?FrameUpdate@CTCNymph@@UAEXXZ
+008b8d30	?Initialise@CCreatureAction_ScreamerDie@@UAEXXZ
+008c0ea0	?Initialise@CCreatureAction_JackDeathInto@@UAEXXZ
+008c0fb0	?PerformAction@CCreatureAction_JackFloatUp@@UAEXXZ
+008c4170	?Initialise@CCreatureAction_ScorpionKingDeath@@UAEXXZ
+008c87a0	?Initialise@CCreatureAction_BanditKingStuckGetHit@@UAEXXZ
+008ddad0	?CreateLightningBeams@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ
+008ec320	?Initialise@CCreatureAction_UndeadReturnToEarth@@UAEXXZ
