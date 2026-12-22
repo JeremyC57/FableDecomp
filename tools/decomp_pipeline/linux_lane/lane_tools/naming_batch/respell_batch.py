@@ -196,17 +196,20 @@ def _flagstrip(x):   # (PLAN4 tools) the gate's own flag reading: land_check dro
 
 def normalize_comments(o, sp, kv, lns, P_):
     txt = open(sp, newline='').read(); orig = txt
+    # an EH funclet row's `// EH ... funclet @` line must stay the first line (the tracker's RP-1 rule matches the file's start): there the
+    # new lines go behind the leading comment block, for any other row on top as before
+    top = lambda s: (re.match(r'(?://[^\n]*\n)+', s) or re.match('', s)).end() if re.match(r'// EH (?:unwind )?funclet @ 0x[0-9A-Fa-f]+\b', s) else 0
     selfm = [ln for ln in lns if ln.get('self') == 'y']
     want = selfm[0]['P'] if selfm else (P_.get(o + '#self') or '')
     m = re.search(r'^// Leaf:[ \t]*(\S*)[^\n]*$', txt, re.M)
     if want.startswith('?'):
-        if not m: txt = '// Leaf: %s\n' % want + txt
+        if not m: i = top(txt); txt = txt[:i] + '// Leaf: %s\n' % want + txt[i:]
         elif m.group(1) != want and (not m.group(1).startswith('?') or want.startswith(m.group(1)) or (selfm and m.group(1) == selfm[0].get('X'))):
             txt = txt[:m.start(1)] + want + txt[m.end(1):]   # a plain or cut-short Leaf, or (tools02c, S1_SW1) the full old self of a self respell
     cf = kv.get('CompilerFlags', ''); f = re.search(r'^// Flags:[ \t]*(.*?)[ \t]*$', txt, re.M)   # (N1_TOOLS2) one line: an empty `// Flags:` must not read the next comment line
     if _flagstrip(f.group(1) if f else '') != _flagstrip(cf):
         if f: return 'the source // Flags: line differs from the catalog CompilerFlags (%s v %s): hand' % (f.group(1), cf)
-        m = re.search(r'^// Leaf:[^\n]*\n', txt, re.M); i = m.end() if m else 0
+        m = re.search(r'^// Leaf:[^\n]*\n', txt, re.M); i = m.end() if m else top(txt)
         txt = txt[:i] + '// Flags: %s\n' % cf + txt[i:]
     if txt != orig: open(sp, 'w', newline='').write(txt)
     return ''
