@@ -1,0 +1,20 @@
+scan of NE3_NR6_D in wt_ne3 at 0942e48c2c 17:10:01
+new-self definers (N4_TOOLS3): 18 landed objects outside the kit define 8 of the 15 new selves (orphan cache census)
+strong-definition pre-check: 28 row objects, 20 self hits compiled, 0 clashes, 2 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 18 new selves (0 homes define no copy, 0 anonymous-namespace), 497 candidate objects read (30 landed compiled, 0 not compilable), 39 define the self: 39 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+00c53ad0 DIFFERS GATE2 BAD
+00c53ae0 DIFFERS GATE2 BAD
+00c56370 DIFFERS GATE2 BAD
+00c565d0 DIFFERS GATE2 BAD
+00c5d550 DIFFERS GATE2 BAD
+00c5d570 DIFFERS GATE2 BAD
+00c5d5b0 DIFFERS GATE2 BAD
+00c5d790 DIFFERS GATE2 BAD
+00c6d350 DIFFERS GATE2 BAD
+01216250 DIFFERS GATE2 BAD
+01216258 DIFFERS GATE2 BAD
+01216318 DIFFERS GATE2 BAD
+VT NE3_NR6_D objects 15 ok 0 same_as_HEAD 3 differ 12
+GATE5 NE3_NR6_D rows 28 leaf_bad 0 reached_new 0 reached_changed 0
+STRONGDEF NE3_NR6_D EXIT 0 17:11:58

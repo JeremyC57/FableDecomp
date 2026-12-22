@@ -1,0 +1,7 @@
+00c565d0 ??_7CSalOpenAL@@6B@ retail table 012b8c18 (given by hand: see the ACCEPT line)
+00c565d0.n.obj ??_7CCodaObjectBase@@6B@ retail 012b5868 slots 1 BAD notes 0
+  0 OK 00c3c840 ??_ECCodaObjectBase@@UAEPAXI@Z ??_G bytes EQ (31)
+  RETAIL_LONGER next dword 00c3cb00 is a manifest function start
+00c565d0.n.obj ??_7CSalOpenAL@@6B@ retail 012b8c18 slots 12 OK notes 0
+  0 OK 00c565d0 ??_ECSalOpenAL@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 BAD

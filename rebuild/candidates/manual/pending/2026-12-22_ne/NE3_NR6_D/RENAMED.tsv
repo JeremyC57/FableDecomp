@@ -1,0 +1,16 @@
+old_symbol	target
+_Forward	00c33110
+?Get@T@@QAEMXZ	00c445b0
+??1T@@QAE@XZ	00c53ad0
+??_GCVtable_012b89c4@@UAEPAXI@Z	00c53ae0
+?Create_C3DAnimationUtil_00c55f00@@YAPAUC3DAnimationUtil_00c55f00@@XZ	00c55f00
+??1CAudioContext@@UAE@XZ	00c56370
+?DestVal_110@@YIXPAUT@@PAX@Z	00c56490
+?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	00c565d0
+?Open@CAudioContext@@UAEJKPBUSAudioDeviceDesc@@@Z	00c56a40
+??0CFireEffectCreationSet@@QAE@XZ	00c5d550
+??1CCriticalSectionOwner_012B8FC8@@QAE@XZ	00c5d570
+??_GCVtable_012b8fc8@@UAEPAXI@Z	00c5d5b0
+?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	00c6d350
+?operator_new_00ca4870@@YIXPAX@Z	00ca4870
+_Forward	00ca7a10

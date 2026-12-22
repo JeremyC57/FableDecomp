@@ -1,0 +1,6 @@
+symbol	address	reason
+??1CSalOpenAL@@UAE@XZ	00c56370	the function itself; the other addresses are its EH unwind funclet rows
+??1CSalOpenAL@@UAE@XZ	01216250	EH unwind funclet row that only includes the source of 0x00C56370: its self is the name of the function it is graded in, as at HEAD, where both rows carry ??1CAudioContext@@UAE@XZ; it makes no binding at its own address
+??1CSalOpenAL@@UAE@XZ	01216258	EH unwind funclet row that only includes the source of 0x00C56370: its self is the name of the function it is graded in, as at HEAD, where both rows carry ??1CAudioContext@@UAE@XZ; it makes no binding at its own address
+?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ	00c55f00	the function itself; the other addresses are its EH unwind funclet rows
+?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ	01216230	EH unwind funclet row that only includes the source of 0x00C55F00: its self is the name of the function it is graded in, as at HEAD, where both rows carry ?Create_C3DAnimationUtil_00c55f00@@YAPAUC3DAnimationUtil_00c55f00@@XZ; it makes no binding at its own address

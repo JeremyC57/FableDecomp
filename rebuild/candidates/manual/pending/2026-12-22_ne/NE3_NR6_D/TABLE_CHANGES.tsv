@@ -1,0 +1,37 @@
+action	symbol	target	witness	note
+delete	??0C3DAnimationUtil_00c55f00@@QAE@XZ	00c71710	00c55f00	respell_batch NE3_NR6_D: every binder of this spelling is respelt (00c55f00)
+delete	??0CVsyncCallbackTimerInfo_00cabe00@@QAE@J@Z	00cb12e0	00cabe00	respell_batch NE3_NR6_D: every binder of this spelling is respelt (00cabe00)
+delete	??2C3DAnimationUtil_00c55f00@@SAPAXI@Z	00c3c360	00c55f00	respell_batch NE3_NR6_D: every binder of this spelling is respelt (00c55f00)
+delete	??_7CAudioContext@@6B@	012b8c18	00c56370	respell_batch NE3_NR6_D: every binder of this spelling is respelt (00c56370)
+delete	??_7CCriticalSectionOwner_012B8FC8@@6B@	012b8fc8	00c5d570	respell_batch NE3_NR6_D: every binder of this spelling is respelt (00c5d570)
+delete	??_7CSectionHolder_00c5d790@@6B@	012b8fc8	00c5d790	respell_batch NE3_NR6_D: every binder of this spelling is respelt (00c5d790)
+delete	??_7CVtable_012b89c4@@6B@	012b89c4	00c53ae0	respell_batch NE3_NR6_D: every binder of this spelling is respelt (00c53ae0)
+delete	??_7CVtable_012b8fc8@@6B@	012b8fc8	00c5d5b0	respell_batch NE3_NR6_D: every binder of this spelling is respelt (00c5d5b0)
+delete	??_7T@@6B@	012b89c4	00c53ad0	respell_batch NE3_NR6_D: every binder of this spelling is respelt (00c53ad0)
+delete	?CLandscapeBackgroundPatch_dtor_00c56370@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c56370	00c565d0	respell_batch NE3_NR6_D: every binder of this spelling is respelt (00c565d0)
+delete	?CLandscapeBackgroundPatch_dtor_00c6cac0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c6cac0	00c6d350	respell_batch NE3_NR6_D: every binder of this spelling is respelt (00c6d350)
+delete	?CopyFrom@CVsyncCallbackTimerInfo_00cabe00@@QAEXPBU1@@Z	00cb1540	00cabe00	respell_batch NE3_NR6_D: every binder of this spelling is respelt (00cabe00)
+delete	?Invoke_00c56370@AutoTinyThunkTarget@@QAEXXZ	00c56370	0122ae30	respell_batch NE3_NR6_D: every binder of this spelling is respelt (0122ae30)
+delete	?Sub_Cleanup@@YIXPAUSub@@@Z	00c715d0	00c56490	respell_batch NE3_NR6_D: every binder of this spelling is respelt (00c56490)
+delete	?T_Base@@YIXPAUT@@@Z	00c56420	00c56490	respell_batch NE3_NR6_D: every binder of this spelling is respelt (00c56490)
+rewitness	_ForwardTarget_00cb1890	00cb1890	00caeea0	respell_batch NE3_NR6_D: the witness is respelt; 2 binders remain
+add	??_VCCodaObjectBase@@SAXPAX@Z	00c33110	00c33110	respell_batch NE3_NR6_D: the PDB spelling, bound by 00c33110
+add	?GetEffectiveGain@CCoda2DSource@@UBEMXZ	00c445b0	00c445b0	respell_batch NE3_NR6_D: the PDB spelling, bound by 00c445b0
+add	??1CReverbConstants@@UAE@XZ	00c53ad0	00c53ad0	respell_batch NE3_NR6_D: the PDB spelling, bound by 00c53ad0
+add	??_GCReverbConstants@@UAEPAXI@Z	00c53ae0	00c53ae0	respell_batch NE3_NR6_D: the PDB spelling, bound by 00c53ae0
+add	?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ	00c55f00	00c55f00	respell_batch NE3_NR6_D: the PDB spelling, bound by 00c55f00
+add	??0CAudioContextEAX@@QAE@XZ	00c71710	00c55f00	respell_batch NE3_NR6_D: the PDB spelling, bound by 00c55f00
+add	??1CSalOpenAL@@UAE@XZ	00c56370	00c56370	respell_batch NE3_NR6_D: the PDB spelling, bound by 00c56370
+add	??_7CSalOpenAL@@6B@	012b8c18	00c56370	respell_batch NE3_NR6_D: the PDB spelling, bound by 00c56370
+add	?Release@CSalOpenAL@@UAEXXZ	00c56490	00c56490	respell_batch NE3_NR6_D: the PDB spelling, bound by 00c56490
+add	?CloseAndCleanup@CAudioMixer@@QAEXXZ	00c715d0	00c56490	respell_batch NE3_NR6_D: the PDB spelling, bound by 00c56490
+add	??_GCSalOpenAL@@UAEPAXI@Z	00c565d0	00c565d0	respell_batch NE3_NR6_D: the PDB spelling, bound by 00c565d0
+add	?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	00c56a40	00c56a40	respell_batch NE3_NR6_D: the PDB spelling, bound by 00c56a40
+add	??0CSalMutex@@QAE@XZ	00c5d550	00c5d550	respell_batch NE3_NR6_D: the PDB spelling, bound by 00c5d550
+add	??1CSalMutex@@UAE@XZ	00c5d570	00c5d570	respell_batch NE3_NR6_D: the PDB spelling, bound by 00c5d570
+add	??_GCSalMutex@@UAEPAXI@Z	00c5d5b0	00c5d5b0	respell_batch NE3_NR6_D: the PDB spelling, bound by 00c5d5b0
+add	??_GCSalRenderPanDelay@@UAEPAXI@Z	00c6d350	00c6d350	respell_batch NE3_NR6_D: the PDB spelling, bound by 00c6d350
+add	??1CCritSec@@QAE@XZ	00ca4870	00ca4870	respell_batch NE3_NR6_D: the PDB spelling, bound by 00ca4870
+add	??1?$CGenericList@VCBasePin@@@@QAE@XZ	00ca7a10	00ca7a10	respell_batch NE3_NR6_D: the PDB spelling, bound by 00ca7a10
+add	?AddTail@CBaseList@@QAEHPAV1@@Z	00cb1540	00cabe00	respell_batch NE3_NR6_D: the PDB spelling, bound by 00cabe00
+delete	??1CReverbConstants@@UAE@XZ	00c4d1d1	01216140	0x00C4D1D1 lies inside another function; the clean-up code 0x01216140 jumps to 0x00C53AD0 (E9 at +3, displacement FFA3D988), the row that takes the name in this kit
