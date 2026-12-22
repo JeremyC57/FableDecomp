@@ -1,0 +1,7 @@
+selection	2	2	same
+size	7	7	same
+value	0	0	same
+bytes	7f321250dfc359f36f32cf8899e95117ef0d20c6	7f321250dfc359f36f32cf8899e95117ef0d20c6	same
+relocs	1	1	same
+  reloc	+2	type 6	??_7CCodaObjectBase@@6B@
+IDENTICAL

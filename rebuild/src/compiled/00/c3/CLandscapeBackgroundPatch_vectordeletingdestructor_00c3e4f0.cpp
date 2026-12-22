@@ -1,15 +1,13 @@
-class CLandscapeBackgroundPatch { public:
-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
-    void* vftable;
-};
+// CSalOutputConfigDs::`scalar deleting destructor'(unsigned int) -- run the destructor, then CodaFree when bit 0 of the flags is set
+// Leaf: ??_GCSalOutputConfigDs@@UAEPAXI@Z
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3E4F0.
+// Identity: slot 0 of the vtable 0x012B5BB0. Compiler-generated; calls the destructor 0x00C3E510. GameCODA 2.10 SDK CODAApi.lib defines the symbol.
+#define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
+#define FABLE_RETAIL_CSALOUTPUTCONFIG_DS
+#include "engine/CSalOutputConfig.h"
 
-void __fastcall CLandscapeBackgroundPatch_dtor_00c3e510(CLandscapeBackgroundPatch* self);
-#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
-
-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
-{
-    CLandscapeBackgroundPatch_dtor_00c3e510(self);
-    if (flags & 1)
-        CodaFree(self);
-    return self;
+namespace {   // Fidelity: scaffolding, not retail: the constructor makes this object emit the class tables and with them the deleting destructor; never called
+CSalOutputConfigDs* MakeOne() { return new CSalOutputConfigDs; }
 }

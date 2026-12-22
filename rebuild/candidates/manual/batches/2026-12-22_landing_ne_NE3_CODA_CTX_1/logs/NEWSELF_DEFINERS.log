@@ -1,0 +1,22 @@
+orphan check: 18 symbols to census (--symbols)
+orphan check: 104 landed candidate objects
+orphan check: preprocessor cache 16 hits, 88 preprocessed, 16 hits repeated in full, 0 differ
+orphan check: symbol cache 104 hits, 0 compiled ($S/orphan_cache)
+  ??0CCodaContext@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CCodaEAX@@QAE@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CCodaContext@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CCodaEAX@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSalOutputConfig@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSalOutputConfigDs@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCodaContext@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCodaEAX@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSalOutputConfig@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSalOutputConfigDs@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CodaReleaseBuffer@@YAXPAVCSalBuffer@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Create@CSalOutputConfigDs@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateEAX@CCodaContext@@QAEPAVCCodaEAX@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?HasEAXHardwareSupport@CSalPlatform@@QBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release@CCodaContext@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release@CCodaEAX@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release@CSalOutputConfigDs@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CSalOutputConfigDs@@UAE_NXZ: 0 landed objects define or reference it, 0 not cleared

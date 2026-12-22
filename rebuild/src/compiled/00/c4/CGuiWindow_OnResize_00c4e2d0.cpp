@@ -1,19 +1,15 @@
-// CGuiWindow::OnResize @ 0x00c4e2d0 (VC7.1 __fastcall reconstruction)
+// CCodaEAX::Release() -- delete the EAX listener
+// Leaf: ?Release@CCodaEAX@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4E2D0.
+// Identity: called by CCodaContext::Release 0x00C3D160 and by the failure path of CCodaContext::CreateEAX 0x00C3DF10 before the object is deleted. The class has ?Release@CCodaEAX@@ in the GameCODA 2.10 SDK (virtual there; no slot of the retail vtable 0x012B87F4 holds this function).
+#define FABLE_RETAIL_CCODAEAX_LIFETIME
+#include "engine/CCodaEAX.h"
+#include "engine/CEAXListener.h"
 
-struct IThing {
-    virtual void slot0(int a) = 0;
-};
-
-class CGuiWindow { public:
-    char pad[0xe4];
-    IThing* thing;   // +0xe4
-};
-
-void __fastcall OnResize(CGuiWindow* self)
+void CCodaEAX::Release()
 {
-    IThing* t = self->thing;
-    if (t != 0) {
-        t->slot0(1);
-        self->thing = 0;
+    if (m_pEAXListener) {
+        delete m_pEAXListener;
+        m_pEAXListener = 0;
     }
 }

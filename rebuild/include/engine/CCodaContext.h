@@ -34,7 +34,7 @@ class CCodaObjectList : public CCodaObjectBase { public: // SDK 2.10 CodeView, 2
 #ifdef FABLE_RETAIL_CCODACONTEXT_PROCESS
     CCodaObject* GetObjects()const{return m_pObjects;}
 #endif
-#if defined(FABLE_RETAIL_CCODA3DSOURCE_COMMIT) && !defined(FABLE_RETAIL_CCODACONTEXT_PROCESS)
+#if (defined(FABLE_RETAIL_CCODA3DSOURCE_COMMIT) || defined(FABLE_RETAIL_CCODA_BUFFERS)) && !defined(FABLE_RETAIL_CCODACONTEXT_PROCESS)
     // Retail opt-in (hand3c, row 0x00C41FB0): SDK 2.10 CodeView ?GetObjects@CCodaObjectList@@QBEPAVCCodaObject@@XZ (Dbg COMDAT:
     // return m_pObjects); the same body as the PROCESS branch above.
     CCodaObject* GetObjects()const{return m_pObjects;}
@@ -95,6 +95,19 @@ class CCodaObject : public CCodaObjectBase { };
 class CCodaContext : public CCodaObjectBase { public:
 #else
 class CCodaContext : public CCodaObject { public:
+#endif
+#ifdef FABLE_RETAIL_CCODACONTEXT_LIFETIME
+    // Retail opt-in (rows 0x00C3D7D0, 0x00C3CB30, 0x00C3D160; default off): SDK 2.10 ??0 / ??1CCodaContext@@ and ?Release@CCodaContext@@UAEXXZ.
+    // Retail's vtable 0x012B5870 has two slots, ??_G 0x00C3CBB0 and Release 0x00C3D160; the SDK's IsXxx queries between them are absent.
+    CCodaContext();
+    virtual ~CCodaContext();
+    virtual void Release();
+#endif
+#ifdef FABLE_RETAIL_CCODACONTEXT_ENVIRONMENTS
+    // Retail opt-in (rows 0x00C3DF10, 0x00C3DDE0, 0x00C3D6A0; default off): SDK 2.10 members, matched by their calls.
+    CCodaEAX* CreateEAX();
+    CCodaEnvironment* CreateEnvironment();
+    void ReleaseEnvironment(CCodaEnvironment* pEnvironment);
 #endif
 
 #ifdef FABLE_RETAIL_CODA_OUTPUT_CONFIG
@@ -177,6 +190,12 @@ private:
 #endif
 // // SDK release size 0xa8; no tail member used here.
 };
+#ifdef FABLE_RETAIL_CCODA_BUFFERS
+// Retail opt-in (rows 0x00C3CDE0, 0x00C3D160; default off): SDK 2.10 Buffer globals, the list at 0x0143BC00 and the function at 0x00C3CDE0.
+class CSalBuffer;
+extern CCodaObjectList CODA_Buffers;
+void __cdecl CodaReleaseBuffer(CSalBuffer* pBuffer);
+#endif
 #if defined(FABLE_RETAIL_CCODACONTEXT_CREATE3D) || (defined(FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE) || defined(FABLE_RETAIL_PASS22_CCODA3D_CREATE))
 // Retail opt-in (Codex pass20): SDK SetError reads the process-wide latch, then calls this context's callback.
 extern int CODA_Error;

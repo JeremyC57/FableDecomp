@@ -1,0 +1,6 @@
+00c3cb30.obj ??_7CTCFishingSpot@@6B@ retail 0126d51c slots 1 BAD notes 0
+  0 BAD 007b06c0 ?v00@CTCFishingSpotBase_00c3cb30@@UAEXXZ want ??_ECTCFishingSpot@@UAEPAXI@Z;??_GCTCFishingSpot;??_GCTCFishingSpot@@UAEPAXI@Z
+  RETAIL_LONGER next dword 007b0330 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 23, 1 emitted (our table is short)
+??_7CTCFishingSpotBase_00c3cb30@@6B@ retail vftable not found
+GATE2 BAD

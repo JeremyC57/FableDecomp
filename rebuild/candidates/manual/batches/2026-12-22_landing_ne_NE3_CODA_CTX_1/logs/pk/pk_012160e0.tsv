@@ -1,0 +1,6 @@
+# leaf ??1CCodaEAX@@UAE@XZ  source_a=yes  EH funclet slice
+EQ	EQ	00c3c830	a,b,c	pickany	7	7	y	y	??1CCodaObjectBase@@UAE@XZ
+EQ	EQ	00c3c840	c	pickany	31	31	n	y	??_GCCodaObjectBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1196
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CCodaEAX@@UAE@XZ
+EQ	EQ	00c4f200	b,c	pickany	30	30	n	y	??_GCCodaEAX@@UAEPAXI@Z

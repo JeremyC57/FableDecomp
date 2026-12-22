@@ -1,0 +1,14 @@
+00c3e3e0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 00c3cbb0.obj
+00c3e510.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c3e3c0.obj
+01214f00.obj : error LNK2005: "public: __thiscall CTCFishingSpot::~CTCFishingSpot(void)" (??1CTCFishingSpot@@QAE@XZ) already defined in 00c3cb30.obj
+01214f08.obj : error LNK2005: "public: __thiscall CTCFishingSpot::~CTCFishingSpot(void)" (??1CTCFishingSpot@@QAE@XZ) already defined in 00c3cb30.obj
+01214f13.obj : error LNK2005: "public: __thiscall CTCFishingSpot::~CTCFishingSpot(void)" (??1CTCFishingSpot@@QAE@XZ) already defined in 00c3cb30.obj
+01214f1e.obj : error LNK2005: "public: __thiscall CTCFishingSpot::~CTCFishingSpot(void)" (??1CTCFishingSpot@@QAE@XZ) already defined in 00c3cb30.obj
+01214f29.obj : error LNK2005: "public: __thiscall CTCFishingSpot::~CTCFishingSpot(void)" (??1CTCFishingSpot@@QAE@XZ) already defined in 00c3cb30.obj
+01214fa0.obj : error LNK2005: "public: __thiscall SExpSpendUndo_00c3d7d0::SExpSpendUndo_00c3d7d0(void)" (??0SExpSpendUndo_00c3d7d0@@QAE@XZ) already defined in 00c3d7d0.obj
+01214fa8.obj : error LNK2005: "public: __thiscall SExpSpendUndo_00c3d7d0::SExpSpendUndo_00c3d7d0(void)" (??0SExpSpendUndo_00c3d7d0@@QAE@XZ) already defined in 00c3d7d0.obj
+01214fb3.obj : error LNK2005: "public: __thiscall SExpSpendUndo_00c3d7d0::SExpSpendUndo_00c3d7d0(void)" (??0SExpSpendUndo_00c3d7d0@@QAE@XZ) already defined in 00c3d7d0.obj
+01214fbe.obj : error LNK2005: "public: __thiscall SExpSpendUndo_00c3d7d0::SExpSpendUndo_00c3d7d0(void)" (??0SExpSpendUndo_00c3d7d0@@QAE@XZ) already defined in 00c3d7d0.obj
+01215060.obj : error LNK2005: "public: struct CIndexBuffer_00c3df10 * __thiscall CTCHeroStats_00c3df10::CreateIndexBuffer(void)" (?CreateIndexBuffer@CTCHeroStats_00c3df10@@QAEPAUCIndexBuffer_00c3df10@@XZ) already defined in 00c3df10.obj
+01215310.obj : error LNK2005: "public: virtual bool __thiscall CAudioObject::Open(unsigned long)" (?Open@CAudioObject@@UAE_NK@Z) already defined in 00c42dd0.obj
+012160e0.obj : error LNK2005: "public: __thiscall CBankFile::~CBankFile(void)" (??1CBankFile@@QAE@XZ) already defined in 00c4f220.obj

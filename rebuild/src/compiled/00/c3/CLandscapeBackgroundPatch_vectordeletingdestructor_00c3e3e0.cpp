@@ -1,10 +1,13 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-// Leaf: ?VecDel@T@@QAEPAXI@Z
-struct T { void Dtor_00c3e3c0(); void* VecDel(unsigned flags); };
-void __cdecl operator delete(void* p);
-#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
-void* T::VecDel(unsigned flags) {
-    this->Dtor_00c3e3c0();
-    if (flags & 1) CodaFree(this);
-    return this;
+// CSalOutputConfig::`scalar deleting destructor'(unsigned int) -- run the destructor, then CodaFree when bit 0 of the flags is set
+// Leaf: ??_GCSalOutputConfig@@UAEPAXI@Z
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3E3E0.
+// Identity: slot 0 of the vtable 0x012B5BA0; compiler-generated; calls the destructor 0x00C3E3C0.
+#define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
+#define FABLE_RETAIL_CSALOUTPUTCONFIG_DS
+#include "engine/CSalOutputConfig.h"
+
+namespace {   // Fidelity: scaffolding, not retail: the constructor makes this object emit the class tables and with them the deleting destructor; never called
+CSalOutputConfigDs* MakeOne() { return new CSalOutputConfigDs; }
 }

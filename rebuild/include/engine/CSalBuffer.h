@@ -42,6 +42,13 @@ protected:
     unsigned int m_ffStatus;
 };
 class CSalBuffer : public CSalBufferBase {
+#ifdef FABLE_RETAIL_CSALBUFFER_LIFETIME
+// Retail opt-in (row 0x00C3CDE0; default off): the vtable slots 0 and 1 of the buffer, SDK 2.10 ??_G and ?Release@CSalBuffer@@UAEXXZ.
+public:
+    virtual ~CSalBuffer();
+    virtual void Release();
+private:
+#endif
 #ifdef FABLE_RETAIL_CSALBUFFER_OPENALVOICE_FRIEND
     // Inferred: the native voice reads the private m_OALBuffer directly (CSalOpenALVoice::GetBufferID 0x00C724F0:
     // mov ecx,[eax+30h] on the buffer reference, no accessor call); friendship keeps the proven member access.

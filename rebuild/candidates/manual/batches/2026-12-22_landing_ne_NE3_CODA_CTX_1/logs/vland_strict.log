@@ -1,0 +1,91 @@
+addr       parity           behav  name
+00c36090   WARN RELOC_NAME: ?CodaReleaseBuffer@@YAXPAVCSalBuffer@@@Z -> 00c3cde0 labelled '_global::RecycleGlobalNode_00c3cde0'
+00c36090   RELOCATION_MATCH PASS   StdcallForward_00c3cde0
+00c3d160   WARN RELOC_NAME: ?IsCreated@CCodaObjectList@@QBE_NXZ -> 00c3c980 labelled 'CTCTavernGame::IsBetting'
+00c3d160   WARN RELOC_NAME: ?CodaReleaseBuffer@@YAXPAVCSalBuffer@@@Z -> 00c3cde0 labelled '_global::RecycleGlobalNode_00c3cde0'
+00c3d160   WARN RELOC_NAME: ?Release@CCodaEAX@@QAEXXZ -> 00c4e2d0 labelled 'CGuiWindow::OnResize'
+00c3d160   WARN STANDIN_LEAF ?Release@CCodaContext@@UAEXXZ (catalog CVtable_012B5870::Cleanup; names another function)
+00c3d160   RELOCATION_MATCH PASS   Cleanup
+00c3e3c0   RELOCATION_MATCH PASS   SetMemberConst_00c3e3c0
+00c4e2a0   WARN STANDIN_LEAF ??0CCodaEAX@@QAE@_N@Z (catalog CVtable_012b87f4::CVtable_012b87f4; names another function)
+00c4e2a0   RELOCATION_MATCH PASS   CVtable_012b87f4
+00c53310   WARN STANDIN_LEAF ?Release@CSalOutputConfigDs@@UAEXXZ (catalog CDirectSoundDevice_00c53310::Uninitialise; names another function)
+00c53310   RELOCATION_MATCH PASS   Uninitialise
+01214f08   RELOCATION_MATCH PASS   Unwind@01214f08
+01214f29   RELOCATION_MATCH PASS   Unwind@01214f29
+01214fb3   RELOCATION_MATCH PASS   Unwind@01214fb3
+01215310   RELOCATION_MATCH PASS   Unwind@01215310
+01224ba0   WARN RELOC_NAME: ??0CCodaContext@@QAE@XZ -> 00c3d7d0 labelled 'CVtable_012b5870::CVtable_012b5870'
+01224ba0   RELOCATION_MATCH PASS   g_CStatic_00c3d7d0_0143bb58
+
+WINS: 10
+  00c36090 RELOCATION_MATCH _global::?StdcallForward_00c3cde0@@YGXPAX@Z
+  00c3d160 RELOCATION_MATCH CVtable_012B5870::?Release@CCodaContext@@UAEXXZ
+  00c3e3c0 RELOCATION_MATCH _global::??1CSalOutputConfig@@UAE@XZ
+  00c4e2a0 RELOCATION_MATCH CVtable_012b87f4::??0CCodaEAX@@QAE@_N@Z
+  00c53310 RELOCATION_MATCH CDirectSoundDevice_00c53310::?Release@CSalOutputConfigDs@@UAEXXZ
+  01214f08 RELOCATION_MATCH _global::??1CCodaContext@@UAE@XZ
+  01214f29 RELOCATION_MATCH _global::??1CCodaContext@@UAE@XZ
+  01214fb3 RELOCATION_MATCH _global::??0CCodaContext@@QAE@XZ
+  01215310 RELOCATION_MATCH _global::?Open@CAudioObject@@UAE_NK@Z
+  01224ba0 RELOCATION_MATCH _static_init::_$E1
+addr       parity           behav  name
+00c3cbb0   WARN RELOC_NAME: ??1CCodaContext@@UAE@XZ -> 00c3cb30 labelled 'CVtable_012b5868::~CVtable_012b5868'
+00c3cbb0   RELOCATION_MATCH PASS   vfunc_0
+00c3d7d0   WARN STANDIN_LEAF ??0CCodaContext@@QAE@XZ (catalog CVtable_012b5870::CVtable_012b5870; names another function)
+00c3d7d0   RELOCATION_MATCH PASS   CVtable_012b5870
+00c3e3e0   WARN RELOC_NAME: ??1CSalOutputConfig@@UAE@XZ -> 00c3e3c0 labelled '_global::SetMemberConst_00c3e3c0'
+00c3e3e0   RELOCATION_MATCH PASS   vfunc_0
+00c4e2d0   WARN STANDIN_LEAF ?Release@CCodaEAX@@QAEXXZ (catalog CGuiWindow::OnResize; names another function)
+00c4e2d0   MATCH            PASS   OnResize
+00c53340   WARN STANDIN_LEAF ?Update@CSalOutputConfigDs@@UAE_NXZ (catalog CDirectSoundDevice::DetectSpeakerConfig; names another function)
+00c53340   RELOCATION_MATCH PASS   DetectSpeakerConfig
+01214f13   RELOCATION_MATCH PASS   Unwind@01214f13
+01214fa0   RELOCATION_MATCH PASS   Unwind@01214fa0
+01214fbe   RELOCATION_MATCH PASS   Unwind@01214fbe
+012160e0   RELOCATION_MATCH PASS   Unwind@012160e0
+0122ae10   WARN STANDIN_LEAF ?GlobalMethodTailThunk_0122ae10@@YIXXZ (catalog _global::AtexitDtor_CSlot_00c3cb30_at_0143bc00_0122ae10; address-only name)
+0122ae10   RELOCATION_MATCH PASS   AtexitDtor_CSlot_00c3cb30_at_0143bc00_0122ae10
+
+WINS: 10
+  00c3cbb0 RELOCATION_MATCH CVtable_012b5870::??_GCCodaContext@@UAEPAXI@Z
+  00c3d7d0 RELOCATION_MATCH CVtable_012b5870::??0CCodaContext@@QAE@XZ
+  00c3e3e0 RELOCATION_MATCH CVtable_012b5ba0::??_GCSalOutputConfig@@UAEPAXI@Z
+  00c4e2d0 MATCH CGuiWindow::?Release@CCodaEAX@@QAEXXZ
+  00c53340 RELOCATION_MATCH CDirectSoundDevice::?Update@CSalOutputConfigDs@@UAE_NXZ
+  01214f13 RELOCATION_MATCH _global::??1CCodaContext@@UAE@XZ
+  01214fa0 RELOCATION_MATCH _global::??0CCodaContext@@QAE@XZ
+  01214fbe RELOCATION_MATCH _global::??0CCodaContext@@QAE@XZ
+  012160e0 RELOCATION_MATCH _global::??1CCodaEAX@@UAE@XZ
+  0122ae10 RELOCATION_MATCH _global::?GlobalMethodTailThunk_0122ae10@@YIXXZ
+addr       parity           behav  name
+00c3cde0   RELOCATION_MATCH PASS   RecycleGlobalNode_00c3cde0
+00c3df10   WARN RELOC_NAME: ?HasEAXHardwareSupport@CSalPlatform@@QBE_NXZ -> 00c3eba0 labelled 'C3DMeshInfo::HasPhysicsMesh'
+00c3df10   WARN RELOC_NAME: ??0CCodaEAX@@QAE@_N@Z -> 00c4e2a0 labelled 'CVtable_012b87f4::CVtable_012b87f4'
+00c3df10   WARN RELOC_NAME: ?Release@CCodaEAX@@QAEXXZ -> 00c4e2d0 labelled 'CGuiWindow::OnResize'
+00c3df10   WARN STANDIN_LEAF ?CreateEAX@CCodaContext@@QAEPAVCCodaEAX@@XZ (catalog CTCHeroStats::CTCHeroStats::CreateSoundBankResizeAction; names another function)
+00c3df10   RELOCATION_MATCH PASS   CreateSoundBankResizeAction
+00c3e510   RELOCATION_MATCH PASS   SetMemberConst_00c3e510
+00c53260   WARN STANDIN_LEAF ?Create@CSalOutputConfigDs@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z (catalog CDirectSoundDevice::Initialise; names another function)
+00c53260   RELOCATION_MATCH PASS   Initialise
+01214f00   RELOCATION_MATCH PASS   Unwind@01214f00
+01214f1e   RELOCATION_MATCH PASS   Unwind@01214f1e
+01214fa8   RELOCATION_MATCH PASS   Unwind@01214fa8
+01215060   RELOCATION_MATCH PASS   Unwind@01215060
+01224b80   WARN RELOC_NAME: _$E2 -> 0122ae10 labelled '_global::AtexitDtor_CSlot_00c3cb30_at_0143bc00_0122ae10'
+01224b80   RELOCATION_MATCH PASS   g_CStatic_00c3c8a0_0143bc00
+0122ae20   WARN RELOC_NAME: ??1CCodaContext@@UAE@XZ -> 00c3cb30 labelled 'CVtable_012b5868::~CVtable_012b5868'
+0122ae20   WARN STANDIN_LEAF ?GlobalMethodTailThunk_0122ae20@@YIXXZ (catalog _global::AtexitDtor_CTCFishingSpot_at_0143bb58_0122ae20; address-only name)
+0122ae20   RELOCATION_MATCH PASS   AtexitDtor_CTCFishingSpot_at_0143bb58_0122ae20
+
+WINS: 10
+  00c3cde0 RELOCATION_MATCH _global::?CodaReleaseBuffer@@YAXPAVCSalBuffer@@@Z
+  00c3df10 RELOCATION_MATCH _unattributed::?CreateEAX@CCodaContext@@QAEPAVCCodaEAX@@XZ
+  00c3e510 RELOCATION_MATCH _global::??1CSalOutputConfigDs@@UAE@XZ
+  00c53260 RELOCATION_MATCH CDirectSoundDevice::?Create@CSalOutputConfigDs@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z
+  01214f00 RELOCATION_MATCH _global::??1CCodaContext@@UAE@XZ
+  01214f1e RELOCATION_MATCH _global::??1CCodaContext@@UAE@XZ
+  01214fa8 RELOCATION_MATCH _global::??0CCodaContext@@QAE@XZ
+  01215060 RELOCATION_MATCH _global::?CreateEAX@CCodaContext@@QAEPAVCCodaEAX@@XZ
+  01224b80 RELOCATION_MATCH _static_init::_$E1
+  0122ae20 RELOCATION_MATCH _global::?GlobalMethodTailThunk_0122ae20@@YIXXZ

@@ -1,0 +1,2 @@
+stand-in 00c42dd0 -> 00c61610 ??0CEAXBuffer@@QAE@PAVCEAXListener@@KKJPAJ@Z | home self ??0CEAXBuffer@@QAE@PAVCEAXListener@@JJW4EAXVERSION@@PAPAU_CHANGES@@@Z
+CALLTARGETS NE3_CODA_CTX_1: 99 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 16 funclet rows left out

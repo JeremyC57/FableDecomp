@@ -1,0 +1,45 @@
+orphan check: 40 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14425 live self addresses added)
+orphan check: 40 symbols lose their last address
+orphan check: 14742 landed candidate objects
+orphan check: preprocessor cache 14710 hits, 32 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 14714 hits, 28 compiled ($S/orphan_cache)
+  ??0CIndexBuffer_00c3df10@@QAE@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CStatic_00c3c8a0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CStatic_00c3d7d0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CVtable_012b87f4@@QAE@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0SExpSpendUndo_00c3d7d0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CBankFile@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CTCFishingSpot@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??2CIndexBuffer_00c3df10@@SAPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CBankFileBase_00c4f220@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CTCFishingSpotBase_00c3cb30@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b87f4@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7SExpSpendUndo_00c3d7d0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CBankFile_dtor_00c4f220@@YIXPAVCBankFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c3e510@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Cleanup@CTCFishingSpot@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Cleanup@CVtable_012B5870@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clear@CSlot_00c3cb30@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Close@COwnedDevice@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateIndexBuffer@CTCHeroStats_00c3df10@@QAEPAUCIndexBuffer_00c3df10@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c3cb30@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c3e3c0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?HasEntries@CSlot_00c3cb30@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?HasPhysicsMesh@@YI_NPAUS@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HasPhysicsMesh@CMesh_00c3df10@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CDirectSoundDevice@@UAE_NPBUGUID@@PAX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Invoke_00c3caa0@AutoTinyThunkTarget@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Invoke_00c3cb30@AutoTinyThunkTarget@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnResize@@YIXPAVCGuiWindow@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushFree@CNodePool_00c3cde0@@QAEXPAUCPooledNode_00c3cde0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RecycleGlobalNode_00c3cde0@@YAXPAUCPooledNode_00c3cde0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Release@CIndexBuffer_00c3df10@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveActive@CNodePool_00c3cde0@@QAEXPAUCPooledNode_00c3cde0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Resize@CIndexBuffer_00c3df10@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Uninitialise@CDirectSoundDevice_00c53310@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyThunkObject_0143bc00@@3UAutoTinyThunkTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_CStatic_00c3c8a0_0143bc00@@3UCStatic_00c3c8a0@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_CStatic_00c3d7d0_0143bb58@@3UCStatic_00c3d7d0@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_nodePool_0143bc00@@3UCNodePool_00c3cde0@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_slot_0143bc00@@3UCSlot_00c3cb30@@A: 0 landed objects define or reference it, 0 not cleared
+  _Callback_00C3CDE0: 0 landed objects define or reference it, 0 not cleared

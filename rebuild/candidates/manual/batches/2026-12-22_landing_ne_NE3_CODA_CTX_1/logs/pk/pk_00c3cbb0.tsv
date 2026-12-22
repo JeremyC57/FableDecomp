@@ -1,0 +1,15 @@
+# leaf ??_GCCodaContext@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00c3c830	b,c	pickany	7	7	n	n	??1CCodaObjectBase@@UAE@XZ
+EQ	EQ	00c3c840	c	pickany	31	31	n	y	??_GCCodaObjectBase@@UAEPAXI@Z
+EQ	EQ	00c3cb30	a,b,c	strong	122	122	y	y	??1CCodaContext@@UAE@XZ
+EQ	ADDR_CONFLICT(NEQ)	01214f00	c	strong	122	8	y	y	??1CCodaContext@@UAE@XZ
+EQ	ADDR_CONFLICT(NEQ)	01214f08	c	strong	122	11	y	y	??1CCodaContext@@UAE@XZ
+EQ	ADDR_CONFLICT(NEQ)	01214f13	c	strong	122	11	y	y	??1CCodaContext@@UAE@XZ
+EQ	ADDR_CONFLICT(NEQ)	01214f1e	c	strong	122	11	y	y	??1CCodaContext@@UAE@XZ
+EQ	ADDR_CONFLICT(NEQ)	01214f29	c	strong	122	11	y	y	??1CCodaContext@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L450
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L451
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L452
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L453
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L454
+EQ	EQ	01214f34	a2	static	10	-	n	y	__ehhandler$??1CCodaContext@@UAE@XZ

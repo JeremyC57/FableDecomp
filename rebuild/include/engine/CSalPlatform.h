@@ -91,6 +91,10 @@ private:
  CCodaObjectList m_Sw3DVoices;
  unsigned int m_ffUpdate;
 };
+#ifdef FABLE_RETAIL_CSALPLATFORM_REVERB_EAX
+class CSalReverb;
+extern int CODA_Error;
+#endif
 class CSalMixer;class CSalSw2DVoice;class CSalSw3DVoice;class CSalBaseReverb;class CSalOutput;class CSalOutputConfig;class CSalHw;struct _CBUFFERDESC;
 // Layout: original complete SDK472-byte platform; native timerStart400 exactly.
 class CSalPlatform:public CSalContext {
@@ -120,6 +124,11 @@ public:
  int SetOutputConfig(COUTPUTCONFIG config, int speakerSeparation);
 #endif
  bool ReadyToProcess();
+#ifdef FABLE_RETAIL_CSALPLATFORM_REVERB_EAX
+ // Retail opt-in (rows 0x00C3E730, 0x00C3EBA0; default off): SDK 2.10 ?ReleaseReverb@ and ?HasEAXHardwareSupport@CSalPlatform@@.
+ void ReleaseReverb(CSalReverb* pReverb);
+ bool HasEAXHardwareSupport() const;
+#endif
  void ProcessXtc();
  int ProcessOutput();
  CREFTIME GetReferenceTime(){_LARGE_INTEGER time;QueryPerformanceCounter(&time);return time.QuadPart-timerStart.QuadPart;}

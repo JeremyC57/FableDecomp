@@ -22,8 +22,24 @@ public:
  virtual void Release()=0;
  virtual bool Update()=0;
  COUTPUTCONFIG Get()const{return m_outputConfig;}
+#ifndef FABLE_RETAIL_CSALOUTPUTCONFIG_DS   // retail's vtables 0x012B5BA0 / 0x012B5BB0 have four slots: Set came with a later SDK
  virtual bool Set(){return false;}
+#endif
 protected:
  COUTPUTCONFIG m_outputConfig;
 };
+#ifdef FABLE_RETAIL_CSALOUTPUTCONFIG_DS
+// Retail opt-in (rows 0x00C3E3C0 .. 0x00C3E510, 0x00C53260, 0x00C53310, 0x00C53340; default off): the DirectSound form, SDK 2.10 CSalOutputConfigDs
+// (SalOutputConfigDs.obj), 12 bytes, vtable 0x012B5BB0: ??_G, Create, Release, Update.
+struct IDirectSound;
+class CSalOutputConfigDs:public CSalOutputConfig {
+public:
+ CSalOutputConfigDs():m_pDs(0){}
+ virtual bool Create(const _GUID*,HWND__*,bool);
+ virtual void Release();
+ virtual bool Update();
+private:
+ IDirectSound* m_pDs;                              // +0x08
+};
+#endif
 #endif

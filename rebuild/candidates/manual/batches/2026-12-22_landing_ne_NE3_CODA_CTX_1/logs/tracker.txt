@@ -1,0 +1,36 @@
+moves 33 expected 33
+
+MOVE	00c3c8a0	split_unknown	->	agree_descriptive	1	??0CCodaObjectList@@QAE@XZ
+MOVE	00c3c930	split_unknown	->	agree_descriptive	1	?Release@CCodaObjectList@@QAEXXZ
+MOVE	00c3c980	split_unknown	->	agree_descriptive	1	?IsCreated@CCodaObjectList@@QBE_NXZ
+MOVE	00c3cb30	split_unknown	->	agree_descriptive	1	??1CCodaContext@@UAE@XZ
+MOVE	00c3cbb0	standin	->	agree_descriptive	1	??_GCCodaContext@@UAEPAXI@Z
+MOVE	00c3cde0	split_unknown	->	agree_descriptive	1	?CodaReleaseBuffer@@YAXPAVCSalBuffer@@@Z
+MOVE	00c3d160	split_unknown	->	agree_descriptive	1	?Release@CCodaContext@@UAEXXZ
+MOVE	00c3d7d0	split_unknown	->	agree_descriptive	1	??0CCodaContext@@QAE@XZ
+MOVE	00c3df10	standin	->	agree_descriptive	1	?CreateEAX@CCodaContext@@QAEPAVCCodaEAX@@XZ
+MOVE	00c3e3c0	split_unknown	->	agree_descriptive	1	??1CSalOutputConfig@@UAE@XZ
+MOVE	00c3e3e0	standin	->	agree_descriptive	1	??_GCSalOutputConfig@@UAEPAXI@Z
+MOVE	00c3e4f0	standin	->	agree_descriptive	1	??_GCSalOutputConfigDs@@UAEPAXI@Z
+MOVE	00c3e510	split_unknown	->	agree_descriptive	1	??1CSalOutputConfigDs@@UAE@XZ
+MOVE	00c3eba0	split_unknown	->	agree_descriptive	1	?HasEAXHardwareSupport@CSalPlatform@@QBE_NXZ
+MOVE	00c4e2a0	split_unknown	->	agree_descriptive	1	??0CCodaEAX@@QAE@_N@Z
+MOVE	00c4e2d0	split_unknown	->	agree_descriptive	1	?Release@CCodaEAX@@QAEXXZ
+MOVE	00c4f200	agree_unverified	->	agree_descriptive	1	??_GCCodaEAX@@UAEPAXI@Z
+MOVE	00c4f220	split_unknown	->	agree_descriptive	1	??1CCodaEAX@@UAE@XZ
+MOVE	00c52840	split_unknown	->	agree_descriptive	1	?Create@CCodaEAX@@QAEHXZ
+MOVE	00c53310	standin	->	agree_descriptive	1	?Release@CSalOutputConfigDs@@UAEXXZ
+MOVE	01214f00	agree_unverified	->	agree_std	1	??1CCodaContext@@UAE@XZ
+MOVE	01214f08	agree_unverified	->	agree_std	1	??1CCodaContext@@UAE@XZ
+MOVE	01214f13	agree_unverified	->	agree_std	1	??1CCodaContext@@UAE@XZ
+MOVE	01214f1e	agree_unverified	->	agree_std	1	??1CCodaContext@@UAE@XZ
+MOVE	01214f29	agree_unverified	->	agree_std	1	??1CCodaContext@@UAE@XZ
+MOVE	01214fa0	standin	->	agree_std	1	??0CCodaContext@@QAE@XZ
+MOVE	01214fa8	standin	->	agree_std	1	??0CCodaContext@@QAE@XZ
+MOVE	01214fb3	standin	->	agree_std	1	??0CCodaContext@@QAE@XZ
+MOVE	01214fbe	standin	->	agree_std	1	??0CCodaContext@@QAE@XZ
+MOVE	01215060	standin	->	agree_std	1	?CreateEAX@CCodaContext@@QAEPAVCCodaEAX@@XZ
+MOVE	012160e0	agree_unverified	->	agree_std	1	??1CCodaEAX@@UAE@XZ
+MOVE	012b5870	standin	->	agree_descriptive	1	
+MOVE	012b87f4	split_fixable	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

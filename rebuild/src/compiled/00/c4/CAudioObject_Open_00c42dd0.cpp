@@ -10,9 +10,9 @@
 //   +0x10, m_gain +0x18, m_volume +0x1C, m_pVoice +0x50, m_pCurrentBuffer +0x78, m_pfnQueueCallback +0xD4,
 //   m_stateCallback +0xDC / data +0xE0, m_status +0xF0). The catalog label CTCHeroStats_InitializeShadowRenderer is
 //   propagated and wrong.
-// Callees (landed spellings): the audio system g_audioSystem 0x0143BB58 (`class CAudioSystem`, as C2DAudioObject::Open)
+// Callees (landed spellings): the static context CODA 0x0143BB58 (`class CCodaContext`)
 //   running GetPair80 0x00C3D2D0 (`CVtable_012B5870::GetPair80`, the default state callback pair) and 0x00C3DF10
-//   (`CTCHeroStats_00c3df10::CreateIndexBuffer`, which builds the 0xF0-byte EAX manager into the system's +0x18 =
+//   (`CCodaContext::CreateEAX`, which builds the 0xF0-byte EAX manager into the system's +0x18 =
 //   g_pEAXManager 0x0143BB70 and returns it) -- both landed under placeholder class names, hence the casts;
 //   CCodaObjectBase::operator new 0x00C3C360 (the 0x228-byte property block and the 0x3C0-byte CEAXBuffer); the CEAXBuffer
 //   constructor 0x00C61610 (vtable 0x012B9344: context +0x14, a +0x370, b +0x378, c +0x10, result out-pointer).
@@ -25,13 +25,11 @@
 extern "C" void* __cdecl memset(void* dst, int value, unsigned int size);
 #pragma intrinsic(memset)
 
-extern "C" void* __cdecl CodaMalloc(unsigned int size);   // 0x00C3C360 (GameCODA Memory.obj)
-extern "C" void __cdecl CodaFree(void* p);                // 0x00C3C370
-class CCodaObjectBase {                                   // vtable 0x012B5868: the library's root class
-public:
-    static void* __cdecl operator new(unsigned int size) { return CodaMalloc(size); }   // 0x00C3C360
-    static void __cdecl operator delete(void* p) { CodaFree(p); }           // 0x00C3C370
-};
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#define FABLE_RETAIL_CCODACONTEXT_LIFETIME
+#define FABLE_RETAIL_CCODAOBJECTLIST_CDTOR
+#define FABLE_RETAIL_CCODACONTEXT_ENVIRONMENTS
+#include "engine/CCodaContext.h"
 class CEAXListener;
 class CEAXBuffer : public CCodaObjectBase {               // vtable 0x012B9344, 0x3C0 bytes
 public:
@@ -47,14 +45,9 @@ public:
 };
 extern CEAXManager* g_pEAXManager;                  // 0x0143BB70
 
-class CAudioSystem { };                             // the static audio system object (ctor 0x00C3D7D0, vtable 0x012B5870)
-extern CAudioSystem g_audioSystem;                  // 0x0143BB58
+extern CCodaContext CODA;                           // 0x0143BB58, the static context (constructor 0x00C3D7D0, vtable 0x012B5870)
 struct CVtable_012B5870 {
     void GetPair80(long* first, long* second) const;   // 0x00C3D2D0
-};
-struct CIndexBuffer_00c3df10;
-struct CTCHeroStats_00c3df10 {
-    CIndexBuffer_00c3df10* CreateIndexBuffer();     // 0x00C3DF10
 };
 
 struct SEaxSourceProps {                            // 0x228 bytes, zeroed after allocation
@@ -109,7 +102,7 @@ bool CAudioObject::Open(unsigned long caps)
     m_pCurrentBuffer = 0;
     m_pfnQueueCallback = 0;
     m_queueCallbackData = 0;
-    ((const CVtable_012B5870*)&g_audioSystem)->GetPair80((long*)&m_stateCallback, (long*)&m_stateCallbackData);
+    ((const CVtable_012B5870*)&CODA)->GetPair80((long*)&m_stateCallback, (long*)&m_stateCallbackData);
     m_e4 = 0;
     m_ec = 0;
     m_pVoice = 0;
@@ -123,7 +116,7 @@ bool CAudioObject::Open(unsigned long caps)
     m_status = 0;
     if (requested & 0x2000) {
         m_flags = 0x120000;
-        if (g_pEAXManager == 0 && ((CTCHeroStats_00c3df10*)&g_audioSystem)->CreateIndexBuffer() == 0)
+        if (g_pEAXManager == 0 && CODA.CreateEAX() == 0)
             return false;
         m_pEaxProps = (SEaxSourceProps*)CodaMalloc(sizeof(SEaxSourceProps));
         if (m_pEaxProps == 0)

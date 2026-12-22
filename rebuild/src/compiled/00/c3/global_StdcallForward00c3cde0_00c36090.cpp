@@ -1,3 +1,4 @@
+// Leaf: ?StdcallForward_00c3cde0@@YGXPAX@Z
 // __stdcall forwarder to the __cdecl routine @ 0x00C3CDE0
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C36090, oracle length 14 bytes.
 // Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
@@ -9,9 +10,10 @@
 // A one-argument __stdcall thunk around a __cdecl routine: the argument is re-pushed, the callee's
 // stack slot is popped (`pop ecx`) and the thunk cleans its own argument (`ret 4`). Such thunks are
 // what the engine hands to C libraries (zlib/lua allocator hooks, CRT callbacks).
-extern "C" void __cdecl Callback_00C3CDE0(void* block);
+class CSalBuffer;
+void __cdecl CodaReleaseBuffer(CSalBuffer* pBuffer);   // 0x00C3CDE0
 
 void __stdcall StdcallForward_00c3cde0(void* block)
 {
-    Callback_00C3CDE0(block);
+    CodaReleaseBuffer((CSalBuffer*)block);
 }

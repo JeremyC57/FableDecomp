@@ -40,7 +40,14 @@ class CCodaEAX:public CCodaObjectBase {
     friend class CSalBaseVoice;
 #endif
 public:
-#ifdef FABLE_RETAIL_CCODAEAX_SOURCE_BINDERS
+#ifdef FABLE_RETAIL_CCODAEAX_LIFETIME
+    // Retail opt-in (rows 0x00C4E2A0, 0x00C4E2D0, 0x00C4F200, 0x00C4F220; default off): SDK 2.10 ??0CCodaEAX@@QAE@_N@Z and ?Release@CCodaEAX@@. Retail's vtable
+    // 0x012B87F4 has the destructor slot only, so Release is no virtual function here (the SDK declares it virtual).
+    CCodaEAX(bool bHardwareEAX);
+    virtual ~CCodaEAX();
+    void Release();
+#endif
+#if defined(FABLE_RETAIL_CCODAEAX_SOURCE_BINDERS) || defined(FABLE_RETAIL_CCODAEAX_LIFETIME)
     int Create();
 #endif
  enum EAX_MODE { EAX_SW, EAX_HW };

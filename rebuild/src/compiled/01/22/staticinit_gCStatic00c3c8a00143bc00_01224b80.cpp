@@ -1,18 +1,11 @@
-// dynamic initializer for CStatic_00c3c8a0 g_CStatic_00c3c8a0_0143bc00 @ 0x0143BC00 -- default-constructs it out of line, then registers its destructor with atexit
+// dynamic initialiser of CODA_Buffers @ 0x0143BC00 -- constructs the list, then registers its destructor with atexit
+// Leaf: _$E1
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x01224B80, oracle length 22 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov ecx, 0x143bc00 ; call 0xc3c8a0 ; push 0x122ae10 ; call 0x4012bc ; pop ecx ; ret 
-// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_00c3c8a0
-// living at 0x0143BC00: it default-constructs it out of line and registers the
-// destructor thunk @ 0x0122AE10 (`mov ecx,offset object ; jmp CStatic_00c3c8a0::~CStatic_00c3c8a0`, already landed)
-// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
-// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
-// real identifier is not recoverable. One of 36 bodies of this shape.
-struct CStatic_00c3c8a0 {
-    CStatic_00c3c8a0();                 // 0x00C3C8A0
-    ~CStatic_00c3c8a0();                // 0x00C3CAA0, reached through the atexit thunk
-};
+// Identity: compiler-generated for the static object; GameCODA 2.10 SDK CODAApi.lib defines the symbol ?CODA_Buffers@@3VCCodaObjectList@@A. The destructor thunk is 0x0122AE10.
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#define FABLE_RETAIL_CCODACONTEXT_LIFETIME
+#define FABLE_RETAIL_CCODAOBJECTLIST_CDTOR
+#define FABLE_RETAIL_CCODA_BUFFERS
+#include "engine/CCodaContext.h"
 
-CStatic_00c3c8a0 g_CStatic_00c3c8a0_0143bc00;
+CCodaObjectList CODA_Buffers;

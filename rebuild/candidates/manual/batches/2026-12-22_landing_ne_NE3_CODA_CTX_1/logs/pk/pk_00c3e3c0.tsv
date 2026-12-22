@@ -1,0 +1,4 @@
+# leaf ??1CSalOutputConfig@@UAE@XZ  source_a=yes  
+EQ	EQ	00c3c830	b,c	pickany	7	7	n	n	??1CCodaObjectBase@@UAE@XZ
+EQ	EQ	00c3c840	c	pickany	31	31	n	y	??_GCCodaObjectBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	11	-	n	n	?Destroy@?A0xe3301bb1@@YAXPAVCSalOutputConfig@@@Z

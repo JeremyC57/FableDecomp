@@ -7,4 +7,6 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x01215310, oracle length 11 bytes.
 // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
 //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
+// Leaf: ?Open@CAudioObject@@UAE_NK@Z
+// Flags: /O2 /Oy /W3 /EHsc
 #include "../src/compiled/00/c4/CAudioObject_Open_00c42dd0.cpp"

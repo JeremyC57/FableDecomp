@@ -5,4 +5,6 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x01214FBE, oracle length 11 bytes.
 // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x1e) and the parent's
 //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+// Leaf: ??0CCodaContext@@QAE@XZ
+// Flags: /O2 /Oy /W3 /EHsc
 #include "../src/compiled/00/c3/SExpSpendUndo_SExpSpendUndo00c3d7d0ctor_00c3d7d0.cpp"

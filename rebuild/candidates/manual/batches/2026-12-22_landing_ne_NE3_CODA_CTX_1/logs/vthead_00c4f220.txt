@@ -1,0 +1,6 @@
+00c4f220.obj ??_7CBankFile@@6B@ retail 0129b54c slots 1 BAD notes 0
+  0 BAD 009d47a0 ?v00@CBankFileBase_00c4f220@@UAEXXZ want ??_ECBankFile@@UAEPAXI@Z;??_GCBankFile@@UAEPAXI@Z
+  RETAIL_LONGER next dword 009d06f0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 5, 1 emitted (our table is short)
+??_7CBankFileBase_00c4f220@@6B@ retail vftable not found
+GATE2 BAD

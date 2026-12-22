@@ -1,0 +1,4 @@
+# leaf ?Release@CCodaContext@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetObjects@CCodaObjectList@@QBEPAVCCodaObject@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetNext@CCodaObject@@QBEPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?IsRemote@CSalBufferBase@@QBE_NXZ

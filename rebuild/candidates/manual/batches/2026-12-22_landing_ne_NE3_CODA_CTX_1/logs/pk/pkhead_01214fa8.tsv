@@ -1,0 +1,7 @@
+# leaf ??0SExpSpendUndo_00c3d7d0@@QAE@XZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CUndoBase_00c3d7d0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L462
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L463
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L464
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L465
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0SExpSpendUndo_00c3d7d0@@QAE@XZ

@@ -1,10 +1,6 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-// Leaf: ?VecDel@T@@QAEPAXI@Z
-struct T { void Dtor_00c3cb30(); void* VecDel(unsigned flags); };
-void __cdecl operator delete(void* p);
-#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
-void* T::VecDel(unsigned flags) {
-    this->Dtor_00c3cb30();
-    if (flags & 1) CodaFree(this);
-    return this;
-}
+// CCodaContext::`scalar deleting destructor'(unsigned int) -- run the destructor, then CodaFree when bit 0 of the flags is set
+// Leaf: ??_GCCodaContext@@UAEPAXI@Z
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3CBB0.
+// Identity: slot 0 of the vtable 0x012B5870; compiler-generated in the unit of the destructor 0x00C3CB30.
+#include "../src/compiled/00/c3/CTCFishingSpot_CTCFishingSpotdtor_00c3cb30.cpp"

@@ -1,0 +1,7 @@
+# leaf ??_GCCodaEAX@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00c3c830	b,c	pickany	7	7	n	n	??1CCodaObjectBase@@UAE@XZ
+EQ	EQ	00c3c840	c	pickany	31	31	n	y	??_GCCodaObjectBase@@UAEPAXI@Z
+EQ	EQ	00c4f220	a,b,c	strong	91	91	y	y	??1CCodaEAX@@UAE@XZ
+EQ	ADDR_CONFLICT(NEQ)	012160e0	c	strong	91	8	y	y	??1CCodaEAX@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1196
+EQ	EQ	012160e8	a2	static	10	-	n	y	__ehhandler$??1CCodaEAX@@UAE@XZ
