@@ -1,0 +1,55 @@
+addr       parity           behav  name
+0045110c   RELOCATION_MATCH PASS   clear
+00451a44   RELOCATION_MATCH PASS   ~_Rb_tree
+00455d44   RELOCATION_MATCH PASS   ~CMaterialDef
+00456cff   WARN SHARED_HEADER_AVAILABLE COpinionReactionMaskDef (engine/COpinionReactionMaskDef.h)
+00456cff   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004570b7   RELOCATION_MATCH PASS   ~CSpecialAbilitiesAssassinRushDef
+00457e90   RELOCATION_MATCH PASS   CSpecialAbilitiesElectrocutedEffectDef
+0045851d   WARN SHARED_HEADER_AVAILABLE CObjectFamilyDef (engine/CObjectFamilyDef.h)
+0045851d   RELOCATION_MATCH PASS   CObjectFamilyDef
+0045a133   RELOCATION_MATCH PASS   ~CUILocaleGraphicsDef
+
+WINS: 8
+  0045110c RELOCATION_MATCH std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType const, bool>, std::_Select1st<std::pair<EOpinionReactionType const, bool> >, std::less<EOpinionReactionType>, std::allocator<std::pair<EOpinionReactionType const, bool> > >::?clear@?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAEXXZ
+  00451a44 RELOCATION_MATCH std::_Rb_tree<EOpinion, std::pair<EOpinion const, float>, std::_Select1st<std::pair<EOpinion const, float> >, std::less<EOpinion>, std::allocator<std::pair<EOpinion const, float> > >::??1?$_Rb_tree@W4EOpinion@@U?$pair@$$CBW4EOpinion@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinion@@M@std@@@3@U?$less@W4EOpinion@@@3@V?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@3@@std@@QAE@XZ
+  00455d44 RELOCATION_MATCH CMaterialDef::??1CMaterialDef@@UAE@XZ
+  00456cff RELOCATION_MATCH COpinionReactionMaskDef::?COpinionReactionMaskDef_scalar_deleting_destructor@@YIPAXPAVCOpinionReactionMaskDef@@HI@Z
+  004570b7 RELOCATION_MATCH CSpecialAbilitiesAssassinRushDef::??1CSpecialAbilitiesAssassinRushDef@@UAE@XZ
+  00457e90 RELOCATION_MATCH CSpecialAbilitiesElectrocutedEffectDef::??0CSpecialAbilitiesElectrocutedEffectDef@@QAE@XZ
+  0045851d RELOCATION_MATCH CObjectFamilyDef::??0CObjectFamilyDef@@QAE@XZ
+  0045a133 RELOCATION_MATCH NUISystem::CUILocaleGraphicsDef::??1CUILocaleGraphicsDef@NUISystem@@UAE@XZ
+addr       parity           behav  name
+0045185f   RELOCATION_MATCH PASS   ~_Rb_tree
+0045460a   RELOCATION_MATCH PASS   ~CDegradableDef
+0045608d   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0045702e   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0045773e   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00457eba   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0045855a   RELOCATION_MATCH PASS   ~CObjectFamilyDef
+
+WINS: 7
+  0045185f RELOCATION_MATCH std::_Rb_tree<long, std::pair<long const, CBlendedParticleEffectSet>, std::_Select1st<std::pair<long const, CBlendedParticleEffectSet> >, std::less<long>, std::allocator<std::pair<long const, CBlendedParticleEffectSet> > >::??1?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@QAE@XZ
+  0045460a RELOCATION_MATCH CDegradableDef::??1CDegradableDef@@UAE@XZ
+  0045608d RELOCATION_MATCH CHeroAbilityDef::??_GCHeroAbilityDef@@UAEPAXI@Z
+  0045702e RELOCATION_MATCH COpinionSourceDef::??_GCOpinionSourceDef@@UAEPAXI@Z
+  0045773e RELOCATION_MATCH CSpecialAbilitiesEnflameDef::??_GCSpecialAbilitiesEnflameDef@@UAEPAXI@Z
+  00457eba RELOCATION_MATCH CSpecialAbilitiesElectrocutedEffectDef::??_GCSpecialAbilitiesElectrocutedEffectDef@@UAEPAXI@Z
+  0045855a RELOCATION_MATCH CObjectFamilyDef::??1CObjectFamilyDef@@UAE@XZ
+addr       parity           behav  name
+00451981   RELOCATION_MATCH PASS   ~_Rb_tree
+00455d28   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004560a9   RELOCATION_MATCH PASS   ~CHeroAbilityDef
+0045704a   RELOCATION_MATCH PASS   ~COpinionSourceDef
+0045775a   RELOCATION_MATCH PASS   ~CSpecialAbilitiesEnflameDef
+00457ed6   RELOCATION_MATCH PASS   ~CSpecialAbilitiesElectrocutedEffectDef
+004588e2   RELOCATION_MATCH PASS   ~CCombatSequenceDef
+
+WINS: 7
+  00451981 RELOCATION_MATCH std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType const, bool>, std::_Select1st<std::pair<EOpinionReactionType const, bool> >, std::less<EOpinionReactionType>, std::allocator<std::pair<EOpinionReactionType const, bool> > >::??1?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAE@XZ
+  00455d28 RELOCATION_MATCH CMaterialDef::??_GCMaterialDef@@UAEPAXI@Z
+  004560a9 RELOCATION_MATCH CHeroAbilityDef::??1CHeroAbilityDef@@UAE@XZ
+  0045704a RELOCATION_MATCH COpinionSourceDef::??1COpinionSourceDef@@UAE@XZ
+  0045775a RELOCATION_MATCH CSpecialAbilitiesEnflameDef::??1CSpecialAbilitiesEnflameDef@@UAE@XZ
+  00457ed6 RELOCATION_MATCH CSpecialAbilitiesElectrocutedEffectDef::??1CSpecialAbilitiesElectrocutedEffectDef@@UAE@XZ
+  004588e2 RELOCATION_MATCH CCombatSequenceDef::??1CCombatSequenceDef@@UAE@XZ

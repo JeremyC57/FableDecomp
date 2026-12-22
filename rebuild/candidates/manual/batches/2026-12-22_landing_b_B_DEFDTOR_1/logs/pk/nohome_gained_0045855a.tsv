@@ -1,0 +1,10 @@
+??$_Destroy@PAVCObjectFamilyEntry@@@std@@YAXPAVCObjectFamilyEntry@@0@Z
+??$_Destroy@VCObjectFamilyEntry@@@std@@YAXPAVCObjectFamilyEntry@@@Z
+??$__destroy@PAVCObjectFamilyEntry@@V1@@std@@YAXPAVCObjectFamilyEntry@@00@Z
+??$__destroy_aux@PAVCObjectFamilyEntry@@@std@@YAXPAVCObjectFamilyEntry@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCObjectFamilyEntry@@V1@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCObjectFamilyEntry@@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@QAE@XZ
+??1?$allocator@VCObjectFamilyEntry@@@std@@QAE@XZ
+??1?$vector@VCObjectFamilyEntry@@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@VCObjectFamilyEntry@@@std@@QAEXPAVCObjectFamilyEntry@@I@Z

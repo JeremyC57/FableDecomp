@@ -1,0 +1,13 @@
+selection	2	2	same
+size	95	95	same
+value	0	0	same
+bytes	7f1b6f80530df084f84f0fa5dc962ad4350668d7	7f1b6f80530df084f84f0fa5dc962ad4350668d7	same
+relocs	7	7	same
+  reloc	+a	type 20	??1?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@QAE@XZ
+  reloc	+1a	type 20	_free
+  reloc	+28	type 20	_free
+  reloc	+36	type 20	_free
+  reloc	+44	type 20	_free
+  reloc	+52	type 20	_free
+  reloc	+5b	type 20	??1CParentDefClassBase@@UAE@XZ
+IDENTICAL

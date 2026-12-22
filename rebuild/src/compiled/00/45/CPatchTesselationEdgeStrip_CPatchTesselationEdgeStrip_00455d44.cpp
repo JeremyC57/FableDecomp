@@ -1,39 +1,18 @@
-#pragma optimize("s",on)
-// Leaf: ?CPatchTesselationEdgeStrip_dtor@@YIXPAVCPatchTesselationEdgeStrip@@@Z
-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
-//   operator= 0x00431ED0).
+// CMaterialDef::~CMaterialDef() -- the compiler-generated destructor: the map destructor 0x0045185F (+0x8C), then the five vectors are freed, then the base destructor
+// Leaf: ??1CMaterialDef@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00455D44, thiscall; size-optimised def TU
+// Identity: its only caller is the scalar deleting destructor 0x00455D28, slot 0 of vtable 0x012336DC (RTTI .?AVCMaterialDef@@); Ego_r.pdb and FableWin.pdb
+//   both hold ??1CMaterialDef@@UAE@XZ, flagged compiler-generated. Retail stores no vftable of the class.
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CParentDefClassBase.h"
-struct CMember { void dtor(); };
-extern void __fastcall CMember_dtor_0045185f(CMember* self);
+#define FABLE_RETAIL_CMATERIALDEF_RTTI_DECLS
+#define FABLE_RETAIL_CMATERIALDEF_DEF_OVERRIDES
+#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+#include "engine/CMaterialDef.h"
+#pragma optimize("s",on)
+// (the pragma follows the includes: the header inline copies this TU emits keep the default optimisation)
 
-struct CBase { void dtor(); };
-
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-
-class CPatchTesselationEdgeStrip { public:
-    char pad0[0x50];
-    void* p50;
-    char pad54[0x8];
-    void* p5c;
-    char pad60[0x8];
-    void* p68;
-    char pad6c[0x8];
-    void* p74;
-    char pad78[0x8];
-    void* p80;
-    char pad84[0x8];
-    CMember m8c;
-};
-
-void __fastcall CPatchTesselationEdgeStrip_dtor(CPatchTesselationEdgeStrip* self)
+// Emission harness (not a retail function): a qualified call makes VC7.1 emit the implicit destructor's COMDAT.
+void DestroyCMaterialDef(CMaterialDef* def)
 {
-    CMember_dtor_0045185f(&self->m8c);
-    if (self->p80) free(self->p80);
-    if (self->p74) free(self->p74);
-    if (self->p68) free(self->p68);
-    if (self->p5c) free(self->p5c);
-    if (self->p50) free(self->p50);
-    ((CParentDefClassBase*)((CBase*)self))->CParentDefClassBase::~CParentDefClassBase();
+    def->CMaterialDef::~CMaterialDef();
 }

@@ -1,0 +1,3 @@
+0045702e.obj ??_7COpinionSourceDef@@6B@ retail 01233ff4 slots 25 OK notes 0
+  0 OK 0045702e ??_ECOpinionSourceDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

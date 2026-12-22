@@ -3499,7 +3499,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0045185f'
-        Module = '_global'
+        Module = 'std::_Rb_tree<long, std::pair<long const, CBlendedParticleEffectSet>, std::_Select1st<std::pair<long const, CBlendedParticleEffectSet> >, std::less<long>, std::allocator<std::pair<long const, CBlendedParticleEffectSet> > >'
         Source = '00/45/CActiveFile_OnReadFinished_0045185f.cpp'
         TestSource = '00/45/CActiveFile_OnReadFinished_0045185f_test.cpp'
         PassPattern = 'CActiveFile_0045185f_TEST PASS'
@@ -3513,7 +3513,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00451981'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType const, bool>, std::_Select1st<std::pair<EOpinionReactionType const, bool> >, std::less<EOpinionReactionType>, std::allocator<std::pair<EOpinionReactionType const, bool> > >'
         Source = '00/45/CActiveFile_OnReadFinished_00451981.cpp'
         TestSource = '00/45/CActiveFile_OnReadFinished_00451981_test.cpp'
         PassPattern = 'CActiveFile_00451981_TEST PASS'
@@ -3691,7 +3691,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0045110c'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType const, bool>, std::_Select1st<std::pair<EOpinionReactionType const, bool> >, std::less<EOpinionReactionType>, std::allocator<std::pair<EOpinionReactionType const, bool> > >'
         Source = '00/45/CTCCarryable_OnKill_0045110c.cpp'
         TestSource = '00/45/CTCCarryable_OnKill_0045110c_test.cpp'
         PassPattern = 'CTCCarryable_0045110c_TEST PASS'
@@ -3866,7 +3866,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00451a44'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EOpinion, std::pair<EOpinion const, float>, std::_Select1st<std::pair<EOpinion const, float> >, std::less<EOpinion>, std::allocator<std::pair<EOpinion const, float> > >'
         Source = '00/45/CActiveFile_OnReadFinished_00451a44.cpp'
         TestSource = '00/45/CActiveFile_OnReadFinished_00451a44_test.cpp'
         PassPattern = 'CActiveFile_00451a44_TEST PASS'
@@ -84306,7 +84306,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0045180f'
-        Module = 'std'
+        Module = 'std::_Rb_tree<EWorldMapNameGraphic, std::pair<EWorldMapNameGraphic const, unsigned long>, std::_Select1st<std::pair<EWorldMapNameGraphic const, unsigned long> >, std::less<EWorldMapNameGraphic>, std::allocator<std::pair<EWorldMapNameGraphic const, unsigned long> > >'
         Source = '00/45/std_list_T_0045180f_dtor_0045180f.cpp'
         TestSource = '00/45/std_list_T_0045180f_dtor_0045180f_test.cpp'
         PassPattern = '0045180f_TEST PASS'

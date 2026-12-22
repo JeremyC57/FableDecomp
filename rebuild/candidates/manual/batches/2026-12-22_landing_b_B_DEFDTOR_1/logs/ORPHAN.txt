@@ -1,0 +1,40 @@
+orphan check: 35 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14478 live self addresses added)
+orphan check: 35 symbols lose their last address
+orphan check: 30 landed candidate objects
+orphan check: preprocessor cache 21 hits, 9 preprocessed, 21 hits repeated in full, 0 differ
+orphan check: symbol cache 30 hits, 0 compiled ($S/orphan_cache)
+  ??1list_T_0045180f@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveFile_Notify@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveFile_Notify_004511f3@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatSequenceDef_vector_deleting_dtor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CDegradableDef_dtor@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CDegradableDef_scalar_deleting_destructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CHeroAbilityDef_dtor@CHeroAbilityDef@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CLBP_dtor@@YIXPAVCSpecialAbilitiesAssassinRushDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CMaterialDef_dtor@@YIXPAVCMaterialDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CMaterialDef_scalar_deleting_destructor@@YIPAXPAVCMaterialDef@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CMember_dtor_0045185f@@YIXPAUCMember@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CObjectFamilyDef_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CObjectFamilyDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSpecialAbilitiesAssassinRushDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesAssassinRushDef@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSpecialAbilitiesElectrocutedEffectDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesElectrocutedEffectDef@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCInventoryItem_vftable@@3QBXB: 0 landed objects define or reference it, 0 not cleared
+  ?CUILocaleGraphicsDef_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CUILocaleGraphicsDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CSpecialAbilitiesEnflameDef@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetSizeofClass@CUILocaleGraphicsDef@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseThing@@YGXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Sub3c_Notify@@YIXPAUSub3c@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SubA_dtor@@YIXPAUSubA@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SubB_dtor@@YIXPAUSubB@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear@list_T_0045180f@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?dtor@COpinionSourceDef@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?dtor_0045185f@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?dtor_00451a44@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?scalar_deleting_destructor@CHeroAbilityDef@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?scalar_deleting_destructor@COpinionSourceDef@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?scalar_deleting_destructor@CSpecialAbilitiesEnflameDef@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  @CActiveFile_helper@4: 0 landed objects define or reference it, 0 not cleared
+  @CCombatSequenceDef_dtor@4: 0 landed objects define or reference it, 0 not cleared
+  @CSpecialAbilitiesElectrocutedEffectDef_dtor@4: 0 landed objects define or reference it, 0 not cleared
+  @Member_dtor@4: 0 landed objects define or reference it, 0 not cleared

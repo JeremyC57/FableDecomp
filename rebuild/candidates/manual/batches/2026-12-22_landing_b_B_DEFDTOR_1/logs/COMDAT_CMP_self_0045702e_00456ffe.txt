@@ -1,0 +1,8 @@
+selection	2	2	same
+size	28	30	DIFF
+value	0	0	same
+bytes	2954d45139fdbd42e7c91fd7e0e076019d06a856	6cfd6ed8ca1781a2ec278bd19e31575b7b8d2012	DIFF
+relocs	2	2	DIFF
+  reloc	+4	type 20	??1COpinionSourceDef@@UAE@XZ
+  reloc	+11	type 20	??3@YAXPAX@Z
+DIFFERENT

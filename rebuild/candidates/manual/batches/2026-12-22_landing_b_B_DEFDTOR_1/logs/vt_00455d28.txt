@@ -1,0 +1,3 @@
+00455d28.obj ??_7CMaterialDef@@6B@ retail 012336dc slots 25 OK notes 0
+  0 OK 00455d28 ??_ECMaterialDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

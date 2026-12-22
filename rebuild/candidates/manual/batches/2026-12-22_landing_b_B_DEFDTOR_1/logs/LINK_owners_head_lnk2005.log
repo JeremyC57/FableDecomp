@@ -1,0 +1,8 @@
+004560a9.obj : error LNK2005: "void __fastcall CPatchTesselationEdgeStrip_dtor(class CPatchTesselationEdgeStrip *)" (?CPatchTesselationEdgeStrip_dtor@@YIXPAVCPatchTesselationEdgeStrip@@@Z) already defined in 00455d44.obj
+0045704a.obj : error LNK2005: "void __fastcall CTCInventoryItem_OnDie(class CTCInventoryItem *)" (?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z) already defined in 0045460a.obj
+004570b7.obj : error LNK2005: "void __fastcall CTCInventoryItem_OnDie(class CTCInventoryItem *)" (?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z) already defined in 0045460a.obj
+0045775a.obj : error LNK2005: "void __fastcall CTCInventoryItem_OnDie(class CTCInventoryItem *)" (?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z) already defined in 0045460a.obj
+00457ed6.obj : error LNK2005: "void __fastcall CPatchTesselationEdgeStrip_dtor(class CPatchTesselationEdgeStrip *)" (?CPatchTesselationEdgeStrip_dtor@@YIXPAVCPatchTesselationEdgeStrip@@@Z) already defined in 00455d44.obj
+0045855a.obj : error LNK2005: "void __fastcall CTCInventoryItem_OnDie(class CTCInventoryItem *)" (?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z) already defined in 0045460a.obj
+004588e2.obj : error LNK2005: "void __fastcall CTCInventoryItem_OnDie(class CTCInventoryItem *)" (?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z) already defined in 0045460a.obj
+0045a133.obj : error LNK2005: "void __fastcall CTCInventoryItem_OnDie(class CTCInventoryItem *)" (?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z) already defined in 0045460a.obj

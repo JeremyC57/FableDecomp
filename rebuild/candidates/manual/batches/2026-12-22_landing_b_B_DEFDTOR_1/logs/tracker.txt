@@ -1,0 +1,32 @@
+moves 29 expected 29
+
+MOVE	00450f50	split_unknown	->	agree_descriptive	1	?clear@?$_Rb_tree@W4EWorldMapNameGraphic@@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@U?$_Select1st@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@U?$less@W4EWorldMapNameGraphic@@@3@V?$allocator@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@@std@@QAEXXZ
+MOVE	00450fac	split_unknown	->	agree_descriptive	1	?clear@?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@QAEXXZ
+MOVE	0045110c	split_unknown	->	agree_descriptive	1	?clear@?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAEXXZ
+MOVE	004511f3	split_unknown	->	agree_descriptive	1	?clear@?$_Rb_tree@W4EOpinion@@U?$pair@$$CBW4EOpinion@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinion@@M@std@@@3@U?$less@W4EOpinion@@@3@V?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@3@@std@@QAEXXZ
+MOVE	0045180f	split_unknown	->	agree_descriptive	1	??1?$_Rb_tree@W4EWorldMapNameGraphic@@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@U?$_Select1st@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@U?$less@W4EWorldMapNameGraphic@@@3@V?$allocator@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@@std@@QAE@XZ
+MOVE	0045185f	split_unknown	->	agree_descriptive	1	??1?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@QAE@XZ
+MOVE	00451981	split_unknown	->	agree_descriptive	1	??1?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAE@XZ
+MOVE	00451a44	split_unknown	->	agree_descriptive	1	??1?$_Rb_tree@W4EOpinion@@U?$pair@$$CBW4EOpinion@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinion@@M@std@@@3@U?$less@W4EOpinion@@@3@V?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@3@@std@@QAE@XZ
+MOVE	004545ee	rtti_identified	->	agree_pdb	1	??_GCDegradableDef@@UAEPAXI@Z
+MOVE	0045460a	split_unknown	->	agree_pdb	1	??1CDegradableDef@@UAE@XZ
+MOVE	00455d28	rtti_identified	->	agree_pdb	1	??_GCMaterialDef@@UAEPAXI@Z
+MOVE	00455d44	split_unknown	->	agree_pdb	1	??1CMaterialDef@@UAE@XZ
+MOVE	0045608d	rtti_identified	->	agree_pdb	1	??_GCHeroAbilityDef@@UAEPAXI@Z
+MOVE	004560a9	split_unknown	->	agree_pdb	1	??1CHeroAbilityDef@@UAE@XZ
+MOVE	0045702e	rtti_identified	->	agree_pdb	1	??_GCOpinionSourceDef@@UAEPAXI@Z
+MOVE	0045704a	split_unknown	->	agree_pdb	1	??1COpinionSourceDef@@UAE@XZ
+MOVE	0045709b	rtti_identified	->	agree_pdb	1	??_GCSpecialAbilitiesAssassinRushDef@@UAEPAXI@Z
+MOVE	004570b7	split_unknown	->	agree_pdb	1	??1CSpecialAbilitiesAssassinRushDef@@UAE@XZ
+MOVE	0045773e	rtti_identified	->	agree_pdb	1	??_GCSpecialAbilitiesEnflameDef@@UAEPAXI@Z
+MOVE	0045775a	split_unknown	->	agree_pdb	1	??1CSpecialAbilitiesEnflameDef@@UAE@XZ
+MOVE	00457eba	rtti_identified	->	agree_pdb	1	??_GCSpecialAbilitiesElectrocutedEffectDef@@UAEPAXI@Z
+MOVE	00457ed6	split_unknown	->	agree_pdb	1	??1CSpecialAbilitiesElectrocutedEffectDef@@UAE@XZ
+MOVE	0045853e	rtti_identified	->	agree_pdb	1	??_GCObjectFamilyDef@@UAEPAXI@Z
+MOVE	0045855a	split_unknown	->	agree_pdb	1	??1CObjectFamilyDef@@UAE@XZ
+MOVE	004588c6	rtti_identified	->	agree_pdb	1	??_GCCombatSequenceDef@@UAEPAXI@Z
+MOVE	004588e2	split_unknown	->	agree_pdb	1	??1CCombatSequenceDef@@UAE@XZ
+MOVE	0045a113	agree_unverified	->	agree_pdb	1	?GetSizeofClass@CUILocaleGraphicsDef@NUISystem@@UAEKXZ
+MOVE	0045a117	agree_unverified	->	agree_pdb	1	??_GCUILocaleGraphicsDef@NUISystem@@UAEPAXI@Z
+MOVE	0045a133	split_unknown	->	agree_pdb	1	??1CUILocaleGraphicsDef@NUISystem@@UAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

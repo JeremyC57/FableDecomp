@@ -1,23 +1,15 @@
+// CDegradableDef::~CDegradableDef() -- the compiler-generated destructor: Degradations (+0x30) is freed, the vftable store is the inline ~CDefPointeeBase of the base, then the base destructor
+// Leaf: ??1CDegradableDef@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0045460A, thiscall; size-optimised def TU
+// Identity: its only caller is the scalar deleting destructor 0x004545EE, slot 0 of vtable 0x01232D1C (RTTI .?AVCDegradableDef@@); Ego_r.pdb and FableWin.pdb
+//   both hold ??1CDegradableDef@@UAE@XZ, flagged compiler-generated. Retail stores no vftable of the class.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CDegradableDef.h"
 #pragma optimize("s",on)
-// Leaf: OnDie
-class CResource {
-public:
-    virtual ~CResource();   // 0x009FC550
-};
-class CTCInventoryItem { public:
-    unsigned char _pad_0x0[0x10];
-    void* PInventory;
-    unsigned char _pad_0x14[0xc];
-    char DefaultItem;
-    unsigned char _pad_0x21[0xf];
-    void* ptr30;
-};
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-extern const void* const CTCInventoryItem_vftable;
-void __fastcall CTCInventoryItem_OnDie(CTCInventoryItem* self)
+// (the pragma follows the includes: the header inline copies this TU emits keep the default optimisation)
+
+// Emission harness (not a retail function): a qualified call makes VC7.1 emit the implicit destructor's COMDAT.
+void DestroyCDegradableDef(CDegradableDef* def)
 {
-    if (self->ptr30)
-        free(self->ptr30);
-    *(const void**)self = &CTCInventoryItem_vftable;
-    ((CResource*)(self))->CResource::~CResource();
+    def->CDegradableDef::~CDegradableDef();
 }

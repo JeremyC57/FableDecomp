@@ -1,34 +1,17 @@
-#pragma optimize("s",on)
-// Leaf: OnDie
-// Byte-exact reconstruction of CTCInventoryItem::OnDie @ 0x0045a133
-
-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
-//   operator= 0x00431ED0).
+// NUISystem::CUILocaleGraphicsDef::~CUILocaleGraphicsDef() -- the compiler-generated destructor: HelpScreenGraphics (+0x48) is freed, then the map destructor 0x0045180F (+0x3C), then the base destructor
+// Leaf: ??1CUILocaleGraphicsDef@NUISystem@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0045A133, thiscall; size-optimised def TU
+// Identity: its only caller is the scalar deleting destructor 0x0045A117, slot 0 of vtable 0x01235344 (RTTI .?AVCUILocaleGraphicsDef@NUISystem@@); Ego_r.pdb and FableWin.pdb
+//   both hold ??1CUILocaleGraphicsDef@NUISystem@@UAE@XZ, flagged compiler-generated. Retail stores no vftable of the class.
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CParentDefClassBase.h"
-struct Sub3c;
-struct Owner48;
+#define FABLE_RETAIL_CUILOCALEGRAPHICSDEF_IMPLICIT_DTOR
+#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+#include "engine/NUISystem_CUILocaleGraphicsDef.h"
+#pragma optimize("s",on)
+// (the pragma follows the includes: the header inline copies this TU emits keep the default optimisation)
 
-// callee at 0xbfea14: cdecl, takes a pointer, cleaned by caller (pop ecx)
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-
-// member call on subobject at +0x3c (0x45180f), __fastcall -> __fastcall
-extern void __fastcall Sub3c_Notify(Sub3c* self);
-
-class CTCInventoryItem { public:
-    char pad[0x3c];
-    Sub3c* sub3c_marker; // subobject region begins at +0x3c
-};
-
-// base OnDie tail-called at 0x430300
-
-void __fastcall CTCInventoryItem_OnDie(CTCInventoryItem* self)
+// Emission harness (not a retail function): a qualified call makes VC7.1 emit the implicit destructor's COMDAT.
+void DestroyCUILocaleGraphicsDef(NUISystem::CUILocaleGraphicsDef* def)
 {
-    Owner48* p = *(Owner48**)((char*)self + 0x48);
-    if (p) {
-        free(p);
-    }
-    Sub3c_Notify((Sub3c*)((char*)self + 0x3c));
-    ((CParentDefClassBase*)(self))->CParentDefClassBase::~CParentDefClassBase();
+    def->NUISystem::CUILocaleGraphicsDef::~CUILocaleGraphicsDef();
 }

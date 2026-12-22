@@ -1,0 +1,17 @@
+??$_Destroy@PAM@std@@YAXPAM0@Z
+??$__destroy@PAMM@std@@YAXPAM00@Z
+??$__destroy_aux@PAM@std@@YAXPAM0ABU__true_type@0@@Z
+??$__uninitialized_copy@M@std@@YAPAMPBM0PAMABU__true_type@0@@Z
+??0?$_STLP_alloc_proxy@PAMMV?$allocator@M@std@@@std@@QAE@ABV?$allocator@M@1@PAM@Z
+??0?$allocator@M@std@@QAE@ABV01@@Z
+??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z
+??0CSpecialAbilitiesAssassinRushDef@@QAE@ABV0@@Z
+??0__true_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAMMV?$allocator@M@std@@@std@@QAE@XZ
+??1?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@XZ
+??1?$allocator@M@std@@QAE@XZ
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?allocate@?$allocator@M@std@@QAEPAMIPBX@Z
+?deallocate@?$allocator@M@std@@QAEXPAMI@Z
+?get_allocator@?$vector@MV?$allocator@M@std@@@std@@QBE?AV?$allocator@M@2@XZ
+?size@?$vector@MV?$allocator@M@std@@@std@@QBEIXZ

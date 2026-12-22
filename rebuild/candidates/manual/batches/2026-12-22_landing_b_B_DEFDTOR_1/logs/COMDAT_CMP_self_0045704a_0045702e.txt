@@ -1,0 +1,10 @@
+selection	2	2	same
+size	41	41	same
+value	0	0	same
+bytes	fe330c1818366093e130c51b7d3fdd887e7094ed	fe330c1818366093e130c51b7d3fdd887e7094ed	same
+relocs	4	4	same
+  reloc	+c	type 20	_free
+  reloc	+15	type 20	??1?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAE@XZ
+  reloc	+1d	type 20	??1?$_Rb_tree@W4EOpinion@@U?$pair@$$CBW4EOpinion@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinion@@M@std@@@3@U?$less@W4EOpinion@@@3@V?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@3@@std@@QAE@XZ
+  reloc	+25	type 20	??1CParentDefClassBase@@UAE@XZ
+IDENTICAL

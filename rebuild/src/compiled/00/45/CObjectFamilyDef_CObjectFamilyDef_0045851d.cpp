@@ -25,6 +25,7 @@ public:
     std::vector<CObjectFamilyEntry> Objects;
 };
 
+#pragma optimize("s", on)    // the destructor copies emitted with the vftable are the size-optimised ones, as retail
 CObjectFamilyDef::CObjectFamilyDef()
 {
 }

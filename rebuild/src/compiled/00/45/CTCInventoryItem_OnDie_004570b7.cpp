@@ -1,24 +1,17 @@
-#pragma optimize("s",on)
-// Leaf: OnDie
-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
-//   operator= 0x00431ED0).
+// CSpecialAbilitiesAssassinRushDef::~CSpecialAbilitiesAssassinRushDef() -- the compiler-generated destructor: DashDistance (+0x80) is freed, then the base destructor
+// Leaf: ??1CSpecialAbilitiesAssassinRushDef@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004570B7, thiscall; size-optimised def TU
+// Identity: its only caller is the scalar deleting destructor 0x0045709B, slot 0 of vtable 0x0123405C (RTTI .?AVCSpecialAbilitiesAssassinRushDef@@); Ego_r.pdb and FableWin.pdb
+//   both hold ??1CSpecialAbilitiesAssassinRushDef@@UAE@XZ, flagged compiler-generated. Retail stores no vftable of the class.
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CParentDefClassBase.h"
-class CTCInventoryItem { public:
-    unsigned char _pad_0x0[0x10];
-    void* PInventory;
-    unsigned char _pad_0x14[0xc];
-    char DefaultItem;
-    unsigned char _pad_0x21[0x5f];
-    void* ptr80; // +0x80
-};
+#define FABLE_RETAIL_CSPECIALABILITIESASSASSINRUSHDEF_DEF_OVERRIDES
+#include "stlport/fable_containers.h"
+#include "engine/CSpecialAbilitiesAssassinRushDef.h"
+#pragma optimize("s",on)
+// (the pragma follows the includes: the header inline copies this TU emits keep the default optimisation)
 
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-
-void __fastcall CTCInventoryItem_OnDie(CTCInventoryItem* self)
+// Emission harness (not a retail function): a qualified call makes VC7.1 emit the implicit destructor's COMDAT.
+void DestroyCSpecialAbilitiesAssassinRushDef(CSpecialAbilitiesAssassinRushDef* def)
 {
-    if (self->ptr80)
-        free(self->ptr80);
-    ((CParentDefClassBase*)(self))->CParentDefClassBase::~CParentDefClassBase();
+    def->CSpecialAbilitiesAssassinRushDef::~CSpecialAbilitiesAssassinRushDef();
 }

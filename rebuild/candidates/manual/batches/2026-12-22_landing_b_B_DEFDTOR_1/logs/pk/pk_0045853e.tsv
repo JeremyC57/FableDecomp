@@ -1,0 +1,24 @@
+# leaf ??_GCObjectFamilyDef@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCObjectFamilyEntry@@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCObjectFamilyEntry@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCObjectFamilyEntry@@V1@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@VCObjectFamilyEntry@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?allocate@?$allocator@VCObjectFamilyEntry@@@std@@QAEPAVCObjectFamilyEntry@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@VCObjectFamilyEntry@@@std@@QAEXPAVCObjectFamilyEntry@@I@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??$_Construct@VCObjectFamilyEntry@@V1@@std@@YAXPAVCObjectFamilyEntry@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCObjectFamilyEntry@@@std@@YAXPAVCObjectFamilyEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?get_allocator@?$vector@VCObjectFamilyEntry@@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@QBE?AV?$allocator@VCObjectFamilyEntry@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCObjectFamilyEntry@@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAVCObjectFamilyEntry@@V1@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@QAE@ABV?$allocator@VCObjectFamilyEntry@@@1@PAVCObjectFamilyEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	??$__uninitialized_copy@PBVCObjectFamilyEntry@@PAV1@@std@@YAPAVCObjectFamilyEntry@@PBV1@0PAV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCObjectFamilyEntry@@@std@@YAXPAVCObjectFamilyEntry@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??0?$_Vector_base@VCObjectFamilyEntry@@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@QAE@IABV?$allocator@VCObjectFamilyEntry@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCObjectFamilyEntry@@V1@@std@@YAXPAVCObjectFamilyEntry@@00@Z
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	??0?$vector@VCObjectFamilyEntry@@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCObjectFamilyEntry@@@std@@YAXPAVCObjectFamilyEntry@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@VCObjectFamilyEntry@@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??0CObjectFamilyDef@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	strong	40	-	n	n	?EmitCObjectFamilyDefDeletingDestructor@?A0x01fb0141@@YAXPBVCObjectFamilyDef@@@Z
+EQ	EQ	0045855a	a,b,c	pickany	25	25	y	y	??1CObjectFamilyDef@@UAE@XZ

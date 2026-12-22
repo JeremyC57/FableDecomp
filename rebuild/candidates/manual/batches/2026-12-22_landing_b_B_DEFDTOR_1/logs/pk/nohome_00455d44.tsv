@@ -1,0 +1,9 @@
+??$_Destroy@PAJ@std@@YAXPAJ0@Z
+??$__destroy@PAJJ@std@@YAXPAJ00@Z
+??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z
+??0__true_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ
+??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ
+??1?$allocator@J@std@@QAE@XZ
+??1?$map@JVCBlendedParticleEffectSet@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@3@@std@@QAE@XZ
+?deallocate@?$allocator@J@std@@QAEXPAJI@Z

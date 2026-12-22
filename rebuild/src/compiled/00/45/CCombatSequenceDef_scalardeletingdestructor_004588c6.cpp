@@ -1,26 +1,14 @@
-#pragma optimize("s",on)
-#include "rebuild_abi.h"
-
-// 0x004588c6  `vector_deleting_destructor' for CLandscapeBackgroundPatch
-// Standard MSVC vector-deleting-destructor thunk:
-//   push esi; mov esi,ecx; call <dtor>; test [esp+flags],1; if set -> operator delete(this); mov eax,esi; ret 4
-// Modeled as a free __fastcall(thisptr) member; the trailing 'flags' arg lands at [esp+8]
-// after the push esi (rel-masked call/global operands need not match exactly).
-
-class CLandscapeBackgroundPatch; // opaque
-
-// The scalar destructor called at 0x3 (relocation-masked target).
-extern "C" void __fastcall CCombatSequenceDef_dtor(CLandscapeBackgroundPatch* thisptr);
-
-// operator delete (single-arg form) — masked call target.
-
-void* __fastcall CCombatSequenceDef_vector_deleting_dtor(
-    CLandscapeBackgroundPatch* thisptr, int /*edx_unused*/, unsigned int flags)
+// CCombatSequenceDef::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor: ~CCombatSequenceDef 0x004588E2, then operator delete when bit 0 of the flags is set
+// Leaf: ??_GCCombatSequenceDef@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004588C6, 28 bytes, thiscall, `ret 4`
+// Identity: slot 0 of vtable 0x01234BBC (RTTI .?AVCCombatSequenceDef@@). Form of the landed 0x00456851.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCOMBATSEQUENCEDEF
+#include "engine/CCombatSequenceDef.h"
+#pragma optimize("s", on)   // size-optimised TU, as the landed row had it
+// Fidelity: scaffolding, not retail: makes VC7.1 emit this class's vftable and its scalar deleting destructor (the row's leaf).
+// The implicit copy constructor is used because the default constructor is a landed strong row.
+CCombatSequenceDef* EmitCCombatSequenceDefVftable(void* place, const CCombatSequenceDef* p)
 {
-    CCombatSequenceDef_dtor(thisptr);
-    if (flags & 1)
-    {
-        operator delete(thisptr);
-    }
-    return thisptr;
+    return new (place) CCombatSequenceDef(*p);
 }

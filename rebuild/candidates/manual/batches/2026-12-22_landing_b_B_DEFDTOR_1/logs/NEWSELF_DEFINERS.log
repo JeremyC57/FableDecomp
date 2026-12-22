@@ -1,0 +1,32 @@
+orphan check: 28 symbols to census (--symbols)
+orphan check: 29414 landed candidate objects
+orphan check: preprocessor cache 29334 hits, 80 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 29401 hits, 13 compiled ($S/orphan_cache)
+  ??0CObjectFamilyDef@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??0CSpecialAbilitiesElectrocutedEffectDef@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$_Rb_tree@W4EOpinion@@U?$pair@$$CBW4EOpinion@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinion@@M@std@@@3@U?$less@W4EOpinion@@@3@V?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@3@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAE@XZ: 4 landed objects define or reference it, 4 not cleared
+  ??1?$_Rb_tree@W4EWorldMapNameGraphic@@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@U?$_Select1st@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@U?$less@W4EWorldMapNameGraphic@@@3@V?$allocator@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CCombatSequenceDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CDegradableDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CHeroAbilityDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CMaterialDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CObjectFamilyDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1COpinionSourceDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSpecialAbilitiesAssassinRushDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSpecialAbilitiesElectrocutedEffectDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSpecialAbilitiesEnflameDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CUILocaleGraphicsDef@NUISystem@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCombatSequenceDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCDegradableDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCHeroAbilityDef@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCMaterialDef@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCObjectFamilyDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCOpinionSourceDef@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCSpecialAbilitiesAssassinRushDef@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCSpecialAbilitiesElectrocutedEffectDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSpecialAbilitiesEnflameDef@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCUILocaleGraphicsDef@NUISystem@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetSizeofClass@CUILocaleGraphicsDef@NUISystem@@UAEKXZ: 1 landed objects define or reference it, 1 not cleared
+  ?clear@?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAEXXZ: 6 landed objects define or reference it, 6 not cleared

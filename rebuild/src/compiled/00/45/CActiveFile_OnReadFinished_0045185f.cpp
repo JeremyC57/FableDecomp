@@ -1,21 +1,11 @@
-#pragma optimize("s",on)
-// Leaf: ?dtor_0045185f@@YIXPAUCActiveFile@@@Z
-// Name: dtor_0045185f is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (dtor) says what the body does. descriptive_names.tsv basis generated:link-only:template=_List_base::~_List_base; later evidence replaces it.
-//   The body is an instance of _List_base<T>::~_List_base (masked bytes equal to its named rows); T not determinable.
-//   Neighbour (not a witness, B batch 3 / Q2): 004518b7 agree_std _Rb_tree<unsigned long, struct std::pair<unsigned long const, long>.
-struct CActiveFile {
-    void* buf;
-};
-
-extern void __fastcall CActiveFile_Notify(CActiveFile* self);
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-
-void __fastcall dtor_0045185f(CActiveFile* self)
-{
-    CActiveFile_Notify(self);
-    void* p = self->buf;
-    if (p)
-        free(p);
-}
+// std::_Rb_tree<long, pair<long const, CBlendedParticleEffectSet>, _Select1st<..>, less<long>, allocator<..> >::~_Rb_tree() -- clear (out of line 0x00450FAC), then free the header node
+// Leaf: ??1?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0045185F, 23 bytes, thiscall; size TU
+// Identity: CMaterialDef::BlendedSwordHitEffects (+0x8C, call 0x00455D4D), map<long, CBlendedParticleEffectSet> in Ego_r.pdb. The 5-byte jump to this address behind the map constructor is ~map (ruling RC1), so the body is ~_Rb_tree.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE
+#include "stlport/fable_map.h"
+class CBlendedParticleEffectSet { public: long Particle1Index; float Particle1Value; long Particle2Index; float Particle2Value; };   // Ego_r.pdb (no engine header)
+namespace std {
+template _Rb_tree<long, pair<long const, CBlendedParticleEffectSet>, _Select1st<pair<long const, CBlendedParticleEffectSet> >, less<long>, allocator<pair<long const, CBlendedParticleEffectSet> > >::~_Rb_tree();
+} // namespace std

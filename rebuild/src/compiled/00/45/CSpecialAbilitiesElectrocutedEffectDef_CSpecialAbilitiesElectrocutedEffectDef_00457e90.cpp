@@ -5,28 +5,20 @@
 // Callees: CParentDefClassBase::CParentDefClassBase 0x00430370 (Ego_r.pdb / FableWin.pdb ??0CParentDefClassBase@@QAE@XZ), the shared
 //   engine/CParentDefClassBase.h retail model.
 // Layout: Ego_r.pdb CSpecialAbilitiesElectrocutedEffectDef members, at the retail offsets (the retail CParentDefClassBase is 0x39 bytes and STLport containers
-//   are smaller than the Ego_r Dinkumware ones). No engine header models CSpecialAbilitiesElectrocutedEffectDef, so it is declared here.
+//   are smaller than the Ego_r Dinkumware ones). The class is engine/CSpecialAbilitiesElectrocutedEffectDef.h.
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CParentDefClassBase.h"
-#include "stlport/fable_containers.h"
-class CPersistContext;
-
-class CSpecialAbilitiesElectrocutedEffectDef : public CParentDefClassBase {
-public:
-    static CDefClassBase* FABLE_FASTCALL Alloc();
-    CSpecialAbilitiesElectrocutedEffectDef();                                   // 0x00457E90
-    virtual void Transfer(CPersistContext&);
-    virtual void Copy(const CDefClassBase*);
-    virtual unsigned long GetSizeofClass();
-    float FadeInTimeSecs;
-    float FadeOutTimeStartSecs;
-    float FadeOutTimeSecs;
-    std::vector<long> Color;
-    std::vector<long> HighlightColor;
-    float HighlightWidth;
-    float HeightSmall;
-    float HeightMedium;
-};
+#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY   // the scaffold below copies the class; the vector copy constructors stay out of this object
+#include "engine/CSpecialAbilitiesElectrocutedEffectDef.h"
+#pragma optimize("s", on)
+namespace {
+// Fidelity: scaffolding, not retail: VC7.1 emits the implicit destructor and the deleting destructor here, compiled for size as their homes
+// 0x00457ED6 and 0x00457EBA. The constructor alone would emit both at speed. Never called.
+void EmitCSpecialAbilitiesElectrocutedEffectDefDeletingDestructor(const CSpecialAbilitiesElectrocutedEffectDef* p)
+{
+    delete new CSpecialAbilitiesElectrocutedEffectDef(*p);   // implicit copy constructor: the default constructor is a landed strong row
+}
+}
+#pragma optimize("", on)   // the constructor is speed code (16-byte aligned)
 
 CSpecialAbilitiesElectrocutedEffectDef::CSpecialAbilitiesElectrocutedEffectDef()
 {

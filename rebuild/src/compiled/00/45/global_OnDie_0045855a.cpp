@@ -1,34 +1,21 @@
-#pragma optimize("s",on)
-// Leaf: OnDie
-#include "rebuild_abi.h"
-
-// CTCInventoryItem::OnDie @ 0x0045855a
-// push esi; mov esi,ecx; mov eax,[esi+0x3c]; test eax,eax; je skip;
-//   push eax; call <free>; pop ecx; skip: mov ecx,esi; pop esi; jmp <base::OnDie>
-
-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
-//   operator= 0x00431ED0).
+// CObjectFamilyDef::~CObjectFamilyDef() -- the compiler-generated destructor: Objects (+0x3C) is freed, then the base destructor
+// Leaf: ??1CObjectFamilyDef@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0045855A, thiscall; size-optimised def TU
+// Identity: its only caller is the scalar deleting destructor 0x0045853E, slot 0 of vtable 0x01234A84 (RTTI .?AVCObjectFamilyDef@@); Ego_r.pdb and FableWin.pdb
+//   both hold ??1CObjectFamilyDef@@UAE@XZ, flagged compiler-generated. Retail stores no vftable of the class.
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_REWARD_PICKUP_PASS27
+#define FABLE_RETAIL_COBJECTFAMILYDEF_HP28_DECLS
+#define FABLE_RETAIL_COBJECTFAMILYDEF_HP29_DECLS
+#define FABLE_RETAIL_COBJECTFAMILYDEF_DEF_OVERRIDES
 #include "engine/CParentDefClassBase.h"
-class CTCInventoryItem
-{ public:
-    char pad[0x3c];
-    void* m_ptr;   // +0x3c
-};
+#include "stlport/fable_containers.h"
+#include "engine/CObjectFamilyDef.h"
+#pragma optimize("s",on)
+// (the pragma follows the includes: the header inline copies this TU emits keep the default optimisation)
 
-// cdecl free-style callee (relocation-masked target)
-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
-
-// base-class OnDie tail-called with __fastcall (this in ecx) -> model as __fastcall(this)
-
-void __fastcall CTCInventoryItem_OnDie(CTCInventoryItem* thisptr)
+// Emission harness (not a retail function): a qualified call makes VC7.1 emit the implicit destructor's COMDAT.
+void DestroyCObjectFamilyDef(CObjectFamilyDef* def)
 {
-    void* p = thisptr->m_ptr;
-    if (p != 0)
-    {
-        free(p);
-    }
-    // tail call to base class OnDie with same this
-    ((CParentDefClassBase*)(thisptr))->CParentDefClassBase::~CParentDefClassBase();
+    def->CObjectFamilyDef::~CObjectFamilyDef();
 }

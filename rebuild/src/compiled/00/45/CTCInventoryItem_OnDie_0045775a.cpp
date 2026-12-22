@@ -1,22 +1,18 @@
-#pragma optimize("s",on)
-// Leaf: OnDie
-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
-//   operator= 0x00431ED0).
+// CSpecialAbilitiesEnflameDef::~CSpecialAbilitiesEnflameDef() -- the compiler-generated destructor: RadiusOfEffect (+0x98) is freed, then the base destructor
+// Leaf: ??1CSpecialAbilitiesEnflameDef@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0045775A, thiscall; size-optimised def TU
+// Identity: its only caller is the scalar deleting destructor 0x0045773E, slot 0 of vtable 0x01234334 (RTTI .?AVCSpecialAbilitiesEnflameDef@@); Ego_r.pdb and FableWin.pdb
+//   both hold ??1CSpecialAbilitiesEnflameDef@@UAE@XZ, flagged compiler-generated. Retail stores no vftable of the class.
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CParentDefClassBase.h"
-class CTCInventoryItem { public:
-    void* vptr;
-    unsigned char _pad4[0x94];
-    void* ptr98; // +0x98
-};
+#define FABLE_RETAIL_CSPECIALABILITIESENFLAMEDEF_TRANSFER
+#define FABLE_RETAIL_CSPECIALABILITIESENFLAMEDEF_COPY_DECLS
+#define FABLE_RETAIL_CSPECIALABILITIESENFLAMEDEF_DEF_OVERRIDES
+#include "engine/CSpecialAbilitiesEnflameDef.h"
+#pragma optimize("s",on)
+// (the pragma follows the includes: the header inline copies this TU emits keep the default optimisation)
 
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-
-void __fastcall CTCInventoryItem_OnDie(CTCInventoryItem* self)
+// Emission harness (not a retail function): a qualified call makes VC7.1 emit the implicit destructor's COMDAT.
+void DestroyCSpecialAbilitiesEnflameDef(CSpecialAbilitiesEnflameDef* def)
 {
-    void* p = self->ptr98;
-    if (p != 0)
-        free(p);
-    ((CParentDefClassBase*)(self))->CParentDefClassBase::~CParentDefClassBase();
+    def->CSpecialAbilitiesEnflameDef::~CSpecialAbilitiesEnflameDef();
 }

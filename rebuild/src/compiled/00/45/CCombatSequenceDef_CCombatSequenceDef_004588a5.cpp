@@ -11,6 +11,7 @@
 #define FABLE_RETAIL_CCOMBATSEQUENCEDEF
 #include "engine/CCombatSequenceDef.h"
 
+#pragma optimize("s", on)    // the destructor copies emitted with the vftable are the size-optimised ones, as retail
 CCombatSequenceDef::CCombatSequenceDef()
 {
 }

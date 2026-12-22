@@ -84,6 +84,10 @@ public:
 };
 class COpinionSet {
 public:
+#ifdef FABLE_RETAIL_COPINIONSET_COPY_DECL_ONLY
+    // Opt-in (row 0x0045702E): the implicit copy constructor, out of line in retail at 0x00477428. Declaration only; no layout change.
+    COpinionSet(const COpinionSet&);                                   // 0x00477428
+#endif
 #ifdef FABLE_RETAIL_OPINION_SET_EXTERNAL_CTOR_PASS30
     COpinionSet(); // 004538EB
 #endif
