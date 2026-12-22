@@ -93,9 +93,17 @@ public:
         if (PrimIDList.size() > group && PrimIDList[group].size() > index) { id = PrimIDList[group][index]; return id >= 0; }
         return false;
     }
+#ifdef FABLE_RETAIL_CDECAL_CLEARPARENTHANDLE_ERASE
+    // Nested opt-in (kit NE3_BODY_1, row 0x00AF7170, the out-of-line copy): clear() written as the erase it is, so that the row emits no speed-form copy
+    // of vector<long>::clear, whose retail home 0x00485D1A is the size form. Same bytes as the body below.
+    FABLE_FORCEINLINE void ClearParentHandle(long group) {
+        if (ParentHandleList.size() > group) { ParentHandleList[group].Clear(); CArray<long>& ids = PrimIDList[group]; ids.erase(ids.begin(), ids.end()); }
+    }
+#else
     FABLE_FORCEINLINE void ClearParentHandle(long group) {
         if (ParentHandleList.size() > group) { ParentHandleList[group].Clear(); PrimIDList[group].clear(); }
     }
+#endif
     void ClearAll() { ParentHandleList.clear(); PrimIDList.clear(); }
 #endif
 #ifdef FABLE_RETAIL_CDECAL_PREPARE

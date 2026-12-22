@@ -5212,8 +5212,6 @@ _rand	00bfeb16	00d2c530
 ??_7CFeatDef@@6B@	012fb778	00f2d270
 ?mv@Alloc@@QAEPAUEWeaponClass@@PAU2@PAI@Z	004658df	00f334c0
 ??_7CVtable_012fb778@@6B@	012fb778	00f344c0
-??0CDefRecord64@@QAE@XZ	00f344c0	00f349b0
-?resize@CDefRecordVector@@QAEXKABUCDefRecord64@@@Z	00f34580	00f349b0
 ??_7CDynamicObjectHeapBase@@6B@	01301cd4	00f36c60
 ?g_pHeapList_0143e964@@3PAUCDynamicObjectHeapBase@@A	0143e964	00f36c60
 ?AllocResourceEntry@CGPUScratchBufferTextureManager@@AAEJJ@Z	00f372b0	00f37390
@@ -7095,8 +7093,6 @@ _s_BlockCornerOffsets	01385818	0063aee0
 ?Transfer@CPKSubRecordC@@QAE_NAAUPKSerialiseCParser@@@Z	00c2fc70	00c2ee80
 ?TransferVersion@PKSerialiseCParser@@QAE_NK@Z	00c31d40	00c2ee80
 ?__copy_aux@std@@YI?AU?$back_insert_iterator@U?$vector@K@std@@@1@U?$_Rb_tree_iterator@K@1@0U21@ABU__false_type@1@@Z	0066124b	00661287
-?_M_fill_insert@COpinionDeedRecordVector@@QAEXPAUCOpinionDeedRecord@@KABU2@@Z	006c8610	006c9de0
-?erase@COpinionDeedRecordVector@@QAEPAUCOpinionDeedRecord@@PAU2@0@Z	006c7fe0	006c9de0
 ?__unguarded_linear_insert@std@@YIXPAUSKeyedRecord2C@1@U21@UCKeyCompareLess@1@@Z	00758390	00758e00
 ?copy_backward@std@@YIPAUSKeyedRecord2C@1@PAU21@00@Z	00758c50	00758e00
 ?__unguarded_linear_insert@std@@YIXPAUSKeyedRecord28@1@U21@UCKeyCompareLess@1@@Z	008199f0	0081be30
@@ -12336,8 +12332,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetPFishingRodDef@CTCFishing@@QBEPBVCFishingRodDef@@XZ	007b0880	007b0ba0
 ?Create@CThingObject@@SIPAV1@JABVC3DVector@@JPBVCRightHandedSet@@KABVCCharString@@@Z	00703210	007b2ab0
 ?_M_initialize_map@?$CRetailDeque@VCCrimeWaitingForBribe@@@@QAEXI@Z	007b4420	007b2db0
-?_M_fill_insert@CCrimeWaitingForBribeVector@@QAEXPAVCCrimeWaitingForBribe@@KABV2@@Z	007b4e00	007b5310
-?erase@CCrimeWaitingForBribeVector@@QAEPAVCCrimeWaitingForBribe@@PAV2@0@Z	007b48e0	007b5310
 ?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThingMarker@@@@ABV3@ABU__false_type@2@I_N@Z	007b6ef0	007b7140
 ?GetFreeNamedActionPoint@CTCNamedUserActionPoints@@QAE_NAAVCThing@@AAVC3DVector@@AAVCRightHandedSet@@VCCharString@@AAJJ_N@Z	007ff190	007ba000
 ?GetJug@CTCTavernBar@@QAE?AV?$CIntelligentPointer@VCThingObject@@@@J@Z	007b9f60	007ba000
@@ -47598,3 +47592,10 @@ _ForwardCall_00616870	00616870	00616870
 ??$__find_if@PBU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@VCFindDangerThing@?A0xae0dd725@@@std@@YIPBU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@0@PBU10@0VCFindDangerThing@?A0xae0dd725@@ABUrandom_access_iterator_tag@0@@Z	00748690	00747450
 ?push_back@?$vector@U?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@@2@@std@@QAEXABU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@2@@Z	00749620	00747b80
 ??$__find_if@PAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@VCFindDangerThing@?A0xae0dd725@@@std@@YIPAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@0@PAU10@0VCFindDangerThing@?A0xae0dd725@@ABUrandom_access_iterator_tag@0@@Z	007485f0	00747b80
+?Resize@?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@EAEXJ@Z	006c9de0	006c9de0
+?_M_fill_insert@?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAEXPAVCCrimeWaitingForBribe@@IABV3@@Z	007b4e00	007b5310
+?Resize@?$CPersistContext_TransferableVector@VCCrimeWaitingForBribe@@@@EAEXJ@Z	007b5310	007b5310
+??1CVertexStreamFormat@@UAE@XZ	00a5e650	00a5e650
+?ClearParentHandle@CParticle@NParticleEngine@@QAEXJ@Z	00af70d0	00af70d0
+?ClearParentHandle@CDecal@NParticleEngine@@QAEXJ@Z	00af7170	00af7170
+?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCFeatDef@@@@EAEXJ@Z	00f349b0	00f349b0

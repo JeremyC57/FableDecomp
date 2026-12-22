@@ -1,0 +1,10 @@
+selection	2	2	same
+size	53	45	DIFF
+value	0	0	same
+bytes	183bacbc63687e85e3f952fea678a33a51c71d66	d28075437d824a374f44cd278f5baa7d61c7adbe	DIFF
+relocs	4	3	DIFF
+  reloc	+c	type 20	??0CFeatDef@@QAE@XZ
+  reloc	+19	type 20	?resize@?$vector@VCFeatDef@@V?$allocator@VCFeatDef@@@std@@@std@@QAEXIABVCFeatDef@@@Z
+  reloc	+25	type 6	??_7CDefPointeeBase@@6B@
+  reloc	+2a	type 20	??1CResource@@UAE@XZ
+DIFFERENT

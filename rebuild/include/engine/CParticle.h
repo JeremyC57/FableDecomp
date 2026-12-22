@@ -178,9 +178,17 @@ public:
         return false;
     }
 #endif
+#ifdef FABLE_RETAIL_CPARTICLE_CLEARPARENTHANDLE_ERASE
+    // Nested opt-in (kit NE3_BODY_1, row 0x00AF70D0, the out-of-line copy): clear() written as the erase it is, so that the row emits no speed-form copy
+    // of vector<long>::clear, whose retail home 0x00485D1A is the size form. Same bytes as the body below.
+    FABLE_FORCEINLINE void ClearParentHandle(long group) {
+        if (ParentHandleList.size() > group) { ParentHandleList[group].Clear(); CArray<long>& ids = PrimIDList[group]; ids.erase(ids.begin(), ids.end()); }
+    }
+#else
     FABLE_FORCEINLINE void ClearParentHandle(long group) {
         if (ParentHandleList.size() > group) { ParentHandleList[group].Clear(); PrimIDList[group].clear(); }
     }
+#endif
     void ClearAll() { ParentHandleList.clear(); PrimIDList.clear(); }
 #endif
 private:

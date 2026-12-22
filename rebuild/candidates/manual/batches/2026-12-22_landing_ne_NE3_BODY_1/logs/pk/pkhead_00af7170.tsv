@@ -1,0 +1,12 @@
+# leaf ?ClearChildPrimitive@CEngineInternalPrimitive2DViewport@@QAEXK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CEnginePersistentPrimitiveBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCIVCountedPointer@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?IsUnique@CIVCountedPointer@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??4CIVCountedPointer@@QAEAAV0@H@Z
+EQ	EQ	0041be70	b,c	pickany	57	57	n	n	?Clear@CEnginePrimitiveHandle@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?CopyTrivial@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	?erase@CPODVector@@QAEPAEPAE0@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?clear@CPODVector@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CHandleVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACHandleVector@@QAEAAVCEnginePrimitiveHandle@@K@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??ACVectorArray@@QAEAAUCPODVector@@K@Z

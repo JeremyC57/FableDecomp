@@ -1,0 +1,9 @@
+selection	2	2	same
+size	33	33	same
+value	0	0	same
+bytes	2fbe8e8ce6c05ced6d40e65d1f04e7a63a2584f4	2fbe8e8ce6c05ced6d40e65d1f04e7a63a2584f4	same
+relocs	3	3	same
+  reloc	+5	type 6	??_7CVertexStreamFormat@@6B@
+  reloc	+12	type 20	_free
+  reloc	+1d	type 20	??1CBaseClass@@UAE@XZ
+IDENTICAL

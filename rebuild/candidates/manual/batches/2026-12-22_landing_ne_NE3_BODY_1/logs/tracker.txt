@@ -1,0 +1,17 @@
+moves 14 expected 14
+
+MOVE	006b5aa0	split_unknown	->	agree_std	1	?erase@?$vector@U?$pair@JM@std@@V?$allocator@U?$pair@JM@std@@@2@@std@@QAEPAU?$pair@JM@2@PAU32@0@Z
+MOVE	006c7fe0	split_unknown	->	agree_descriptive	1	?erase@?$vector@U?$pair@JPAVCOpinionDeed@@@std@@V?$allocator@U?$pair@JPAVCOpinionDeed@@@std@@@2@@std@@QAEPAU?$pair@JPAVCOpinionDeed@@@2@PAU32@0@Z
+MOVE	006c8610	split_unknown	->	agree_std	1	?_M_fill_insert@?$vector@U?$pair@JPAVCOpinionDeed@@@std@@V?$allocator@U?$pair@JPAVCOpinionDeed@@@std@@@2@@std@@QAEXPAU?$pair@JPAVCOpinionDeed@@@2@IABU32@@Z
+MOVE	006c9de0	standin	->	agree_pdb	1	?Resize@?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@EAEXJ@Z
+MOVE	007b48e0	split_unknown	->	agree_descriptive	1	?erase@?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAEPAVCCrimeWaitingForBribe@@PAV3@0@Z
+MOVE	007b5310	standin	->	agree_pdb	1	?Resize@?$CPersistContext_TransferableVector@VCCrimeWaitingForBribe@@@@EAEXJ@Z
+MOVE	00a39550	split_unknown	->	agree_std	1	?erase@?$vector@U?$pair@KJ@std@@V?$allocator@U?$pair@KJ@std@@@2@@std@@QAEPAU?$pair@KJ@2@PAU32@0@Z
+MOVE	00a5e650	standin	->	agree_pdb	1	??1CVertexStreamFormat@@UAE@XZ
+MOVE	00ab3fb0	split_unknown	->	agree_std	1	?erase@?$vector@U_D3DVERTEXELEMENT9@@V?$allocator@U_D3DVERTEXELEMENT9@@@std@@@std@@QAEPAU_D3DVERTEXELEMENT9@@PAU3@0@Z
+MOVE	00ae6430	split_unknown	->	agree_std	1	?erase@?$vector@VC3DQuad2@@V?$allocator@VC3DQuad2@@@std@@@std@@QAEPAVC3DQuad2@@PAV3@0@Z
+MOVE	00af70d0	standin	->	agree_pdb	1	?ClearParentHandle@CParticle@NParticleEngine@@QAEXJ@Z
+MOVE	00af7170	standin	->	agree_pdb	1	?ClearParentHandle@CDecal@NParticleEngine@@QAEXJ@Z
+MOVE	00f34580	split_unknown	->	agree_std	1	?resize@?$vector@VCFeatDef@@V?$allocator@VCFeatDef@@@std@@@std@@QAEXIABVCFeatDef@@@Z
+MOVE	00f349b0	standin	->	agree_pdb	1	?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCFeatDef@@@@EAEXJ@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

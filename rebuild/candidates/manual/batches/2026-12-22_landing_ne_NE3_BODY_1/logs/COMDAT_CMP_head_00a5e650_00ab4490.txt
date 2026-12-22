@@ -1,0 +1,8 @@
+selection	2	2	same
+size	11	11	same
+value	0	0	same
+bytes	fda4704fce0cf34f8c3553a301f3079b690be697	fda4704fce0cf34f8c3553a301f3079b690be697	same
+relocs	2	2	same
+  reloc	+2	type 6	??_7CVertexStreamFormat@@6B@
+  reloc	+7	type 20	??1CBaseClass@@UAE@XZ
+IDENTICAL

@@ -1,0 +1,9 @@
+selection	2	2	same
+size	45	45	same
+value	0	0	same
+bytes	d28075437d824a374f44cd278f5baa7d61c7adbe	d28075437d824a374f44cd278f5baa7d61c7adbe	same
+relocs	3	3	same
+  reloc	+c	type 20	??0CFeatDef@@QAE@XZ
+  reloc	+19	type 20	?resize@?$vector@VCFeatDef@@V?$allocator@VCFeatDef@@@std@@@std@@QAEXIABVCFeatDef@@@Z
+  reloc	+22	type 20	??1CFeatDef@@UAE@XZ
+IDENTICAL

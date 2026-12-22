@@ -1,0 +1,11 @@
+# leaf ?erase@?$vector@U_D3DVERTEXELEMENT9@@V?$allocator@U_D3DVERTEXELEMENT9@@@std@@@std@@QAEPAU_D3DVERTEXELEMENT9@@PAU3@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??$__copy@PAU_D3DVERTEXELEMENT9@@PAU1@H@std@@YIPAU_D3DVERTEXELEMENT9@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@U_D3DVERTEXELEMENT9@@@std@@YAXPAU_D3DVERTEXELEMENT9@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$__copy_ptrs@PAU_D3DVERTEXELEMENT9@@PAU1@@std@@YAPAU_D3DVERTEXELEMENT9@@PAU1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAU_D3DVERTEXELEMENT9@@@std@@YAXPAU_D3DVERTEXELEMENT9@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAU_D3DVERTEXELEMENT9@@U1@@std@@YAXPAU_D3DVERTEXELEMENT9@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAU_D3DVERTEXELEMENT9@@@std@@YAXPAU_D3DVERTEXELEMENT9@@0@Z

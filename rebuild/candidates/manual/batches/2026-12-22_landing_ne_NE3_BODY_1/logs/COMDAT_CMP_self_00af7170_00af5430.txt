@@ -1,0 +1,7 @@
+selection	2	2	same
+size	138	138	same
+value	0	0	same
+bytes	98a61105b7327755446d9256321759c6da294a5d	98a61105b7327755446d9256321759c6da294a5d	same
+relocs	1	1	same
+  reloc	+78	type 20	_memmove
+IDENTICAL

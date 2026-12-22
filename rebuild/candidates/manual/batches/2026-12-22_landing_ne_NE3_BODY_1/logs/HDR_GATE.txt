@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/a5/CTCInventoryItem_OnDie_00a5e650.cpp: new local class CImplicitDestructorEmission (no shared header)

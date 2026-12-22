@@ -1,15 +1,9 @@
+// Behaviour of CVertexStreamFormat::~CVertexStreamFormat 0x00A5E650: the vector block is freed when there is one, then ~CBaseClass runs.
 #include <stdio.h>
 
 
-class CTCInventoryItem
-{ public:
-    void* m_field0;
-    void* m_thing;
-    void OnDie();
-};
-// Naming (NF449, ruling q2): the row now calls the PDB destructor CBaseClass::~CBaseClass (0x0099A2E0) where it called the stand-in
-//   CTCInventoryItem::BaseOnDie; the stub is respelt with the row (callee only), same effect.
-class CBaseClass { public: virtual ~CBaseClass(); };
+#define FABLE_RETAIL_CVERTEXSTREAMFORMAT_DTOR_DECL   // only declared: the row's object defines it (the compiler-generated body)
+#include "engine/CVertexStreamFormat.h"
 
 static int g_freed = 0;
 static void* g_freedPtr = 0;
@@ -24,22 +18,17 @@ CBaseClass::~CBaseClass() { g_baseCalled++; }
 int main()
 {
     g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
-    // Case 1: m_thing non-null -> free + base
+    // Case 1: vector block non-null -> free + base
     int dummy = 123;
-    CTCInventoryItem a;
-    a.m_field0 = 0;
-    a.m_thing = &dummy;
-    a.OnDie();
+    void* a[4] = { 0, &dummy, &dummy, &dummy };   // raw storage: no constructor, so no vtable is needed
+    ((CVertexStreamFormat*)a)->CVertexStreamFormat::~CVertexStreamFormat();
     if (g_freed != 1 || g_freedPtr != &dummy || g_baseCalled != 1) {
         printf("FAIL case1\n"); return 1;
     }
 
-    // Case 2: m_thing null -> no free, base still called
-    CTCInventoryItem b;
-    b.m_field0 = 0;
-    b.m_thing = 0;
-    a.m_thing = 0; // avoid confusion
-    b.OnDie();
+    // Case 2: vector block null -> no free, base still called
+    void* b[4] = { 0, 0, 0, 0 };
+    ((CVertexStreamFormat*)b)->CVertexStreamFormat::~CVertexStreamFormat();
     if (g_freed != 1 || g_baseCalled != 2) {
         printf("FAIL case2\n"); return 1;
     }
