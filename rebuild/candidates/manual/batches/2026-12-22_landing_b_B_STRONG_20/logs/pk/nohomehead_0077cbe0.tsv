@@ -1,0 +1,14 @@
+??0C3DVector@@QAE@ABV0@@Z
+??0CHighlightItemDefPointer@@QAE@ABUCDefPointerBase@@@Z
+??0CHighlightItemDefPointer@@QAE@XZ
+??0CIntelligentPointer@@QAE@XZ
+??1CDefPointerBase@@QAE@XZ
+??1CHighlightItemDefPointer@@QAE@XZ
+??1CIntelligentPointer@@UAE@XZ
+??4CHighlightItemDefPointer@@QAEAAU0@ABU0@@Z
+??CCHighlightItemDefPointer@@QBEPAVCHighlightItemDef@@XZ
+??_GCIntelligentPointer@@UAEPAXI@Z
+?DecRef@CRefCounted@@QAEXXZ
+?GetRefCount@CRefCounted@@QBEJXZ
+?Release@CDefBase@@QAEXXZ
+?ReleaseTemporary@CDefBase@@QAEXXZ

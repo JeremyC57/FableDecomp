@@ -1,0 +1,10 @@
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??0?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QAE@W4ENullDef@@@Z
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+?Release@?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QAEXXZ
+??0?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QAE@ABV0@@Z
+??1?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QAE@XZ

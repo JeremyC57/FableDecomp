@@ -1,0 +1,10 @@
+??0CDefPointer@@QAE@ABUCDefPointerBase@@@Z
+??0CDefPointer@@QAE@XZ
+??1CDefPointer@@QAE@XZ
+??1CDefPointerBase@@QAE@XZ
+??4CDefPointer@@QAEAAU0@ABU0@@Z
+?DecRef@CRefCounted@@QAEXXZ
+?GetRefCount@CRefCounted@@QBEJXZ
+?Length@C2DVector@@QBEMXZ
+?Release@CDefBase@@QAEXXZ
+?ReleaseTemporary@CDefBase@@QAEXXZ

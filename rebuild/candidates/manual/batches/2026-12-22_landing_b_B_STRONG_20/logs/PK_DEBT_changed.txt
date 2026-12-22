@@ -1,0 +1,10 @@
+0041d21b no-home debt copy changed: ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+0041d98a no-home debt copy changed: ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+0041d98a no-home debt copy changed: ??1?$CDefPointer@VCUIIconsDef@NUISystem@@@@QAE@XZ
+0042aeda no-home debt copy changed: ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+0042b374 no-home debt copy changed: ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+00512e60 no-home debt copy changed: ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+00530ec0 no-home debt copy changed: ??0?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QAE@ABV0@@Z
+00530ec0 no-home debt copy changed: ??1?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QAE@XZ
+008abf80 no-home debt copy changed: ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+008abff0 no-home debt copy changed: ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ

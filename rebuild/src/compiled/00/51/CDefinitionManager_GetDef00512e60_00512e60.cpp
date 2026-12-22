@@ -1,4 +1,5 @@
 // CDefinitionManager::GetDef<T>(long, CDefPointer&) -- GetPDefFromGlobalIndex @ 0x009AD9E0 returns the def pointer through the hidden pointer homed in the dead key slot; on a hit the out pointer is reassigned (old def released, new one addref'd) and the temporary released; true, else false
+// Leaf: ??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00512E60, oracle length 108 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -15,68 +16,17 @@
 // pointer is materialised once for both (`add eax,4`), the stored value is forwarded to the
 // test and the def is kept in ecx for the virtual call. The manifest
 // label names one instantiation; the def type is opaque. One of 46 bodies of this shape.
-struct CRefCounted {                       // second base: the count sits at +4 behind the vptr
-    long m_count;
-    void DecRef() { --m_count; }
-    long GetRefCount() const { return m_count; }
-};
+// B_STRONG_20 (2026-12-22): renamed from the placeholder GetDef_00512e60 to CDefinitionManager::GetDef<CSoundThemeDef> and compiled from the shared template (engine/CDefinitionManager.h), instantiated here.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CDefinitionManager.h"
+class CSoundThemeDef;
 
-struct CDefVirtual {
-    virtual void v00();
-    virtual void Destroy();                // slot 1
-};
-
-struct CDefBase : CDefVirtual, CRefCounted {
-    void Release()                         // inlined into CDefPointer::operator=
-    {
-        if (--m_count == 0)
-            Destroy();
-    }
-    void ReleaseTemporary()                // inlined into ~CDefPointer
-    {
-        DecRef();
-        if (GetRefCount() == 0)
-            Destroy();
-    }
-};
-
-class CDefClassBase;
-template <class T> class CDefPointer { public:
-    CDefBase* m_p;
-    CDefPointer() { }
-    ~CDefPointer()
-    {
-        if (m_p)
-            m_p->ReleaseTemporary();
-    }
-    CDefPointer& operator=(const CDefPointer& other)   // inlined by the speed TU
-    {
-        if (m_p != other.m_p) {
-            if (m_p) {
-                m_p->Release();
-                m_p = 0;
-            }
-            m_p = other.m_p;
-            if (m_p)
-                ++m_p->m_count;
-        }
-        return *this;
-    }
-};
-
-class CDefinitionManager { public:
-    CDefPointer<const CDefClassBase> GetPDefFromGlobalIndex(long index) const;   // 0x009AD9E0 (hidden result pointer)
-    bool GetDef_00512e60(long index, CDefPointer<const CDefClassBase>& out);
-};
-
-bool CDefinitionManager::GetDef_00512e60(long index, CDefPointer<const CDefClassBase>& out)
-{
-    if (index <= 0)
-        return false;
-    CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
-    if (def.m_p) {
-        out = def;
-        return true;
-    }
-    return false;
-}
+template bool CDefinitionManager::GetDef<CSoundThemeDef>(long, CDefPointer<const CSoundThemeDef>*) const;

@@ -1,4 +1,7 @@
 // Leaf: ?OnInitialActivate@CTCTavernTable@@UAEXXZ
+// B_STRONG_20 (2026-12-22): the row's own copy of the callee is replaced by the shared header's template body, so the object emits the pick-any copy its home row emits.
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_SUBSTRING
 #define FABLE_RETAIL_CWIDESTRING
@@ -36,6 +39,7 @@
 #include "engine/ETCInterfaceType.h"
 #include "engine/C3DVector.h"
 #include "engine/CRightHandedSet.h"
+#include "engine/CSubDefClassBase.h"
 #include "engine/CDefinitionManager.h"
 #include "engine/CGameDefinitionManager.h"
 #include "engine/CThing.h"
@@ -58,19 +62,6 @@ extern template void vector<CIntelligentPointer<CThingObject> >::resize(size_typ
 
 long __fastcall GFCharStringToInt(const CCharString& text);              // 0x0099E7F0 ?GFCharStringToInt@@YIJABVCCharString@@@Z
 
-// GetSubDef<CTavernTableDef> 0x007B9700 (landed, same body): defined in this TU as in retail's, so VC7.1 sees that it does not
-// capture the def slot.
-template <>
-bool CDefClassBase::GetSubDef<CTavernTableDef>(CDefPointer<const CTavernTableDef>* out) const
-{
-    const CSubDefInfo* info = GetPSubDefInfo(CTavernTableDef::StatGetTypeName());
-    if (info) {
-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-        out->SetDynamicCast(def);
-        return true;
-    }
-    return false;
-}
 
 void CTCTavernTable::OnInitialActivate()
 {

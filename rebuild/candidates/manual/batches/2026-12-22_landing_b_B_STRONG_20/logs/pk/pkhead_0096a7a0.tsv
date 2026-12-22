@@ -1,0 +1,14 @@
+# leaf ?IsRunnableLeaf@CAIStateGroup_WhisperRetreat@@MAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CThingFilter_HasScriptName@@QAE@ABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?DecRefToZero@@YA_NAAJ@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CThingFilter_HasScriptName@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@UCWhisperRetreatDef@@@@QAE@XZ
+NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPItem@?$CIntelligentPointer@VCThing@@@@QAEXPAVCThing@@@Z
+NEQ	NEQ	00956590	a	pickany	29	182	y	y	??$GetSubDef@UCWhisperRetreatDef@@@CDefClassBase@@QAE_NAAV?$CDefPointer@UCWhisperRetreatDef@@@@@Z
+NEQ	NEQ	0056d050	a,b,c	pickany	34	99	y	y	??$GetPFirstThing@VCThingFilter_HasScriptName@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@PAPAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?GetRetreatDef@CThingCreature@@QAEPAUCWhisperRetreatDef@@XZ
+EQ	EQ	004a96f0	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+NOHOME_EQ	NOHOME_EQ	004a9710	nohome	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+EQ	EQ	004a9760	b,c	pickany	26	26	n	n	??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z

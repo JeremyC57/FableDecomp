@@ -1,0 +1,9 @@
+??$?0$$CBVCUIMiscThingsDef@NUISystem@@@?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@QAE@ABV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z
+??0?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@QAE@XZ
+??1?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@QAE@XZ
+?AddReference@CIVCountedPointeeBase@@QAEXXZ
+?DecRef@CIVCountedPointeeBase@@QAEXXZ
+?GetRefCount@CIVCountedPointeeBase@@QBEJXZ
+?RemoveReference@CIVCountedPointeeBase@@QAEXXZ

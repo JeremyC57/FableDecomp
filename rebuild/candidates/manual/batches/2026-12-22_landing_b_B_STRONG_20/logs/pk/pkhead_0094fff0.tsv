@@ -1,0 +1,12 @@
+# leaf ?ChooseHoverOrStrafeState@CAIStateGroup_JackDragon@@AAE?AW4EDragonState@1@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CRefCounted@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CRefCounted@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?ReleaseTemporary@CDefBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??1CDefPointerBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0CDefPointer@@QAE@ABUCDefPointerBase@@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1CDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??4CDefPointer@@QAEAAU0@ABU0@@Z
+EQ	EQ	008e3300	a	strong	182	182	y	y	?GetSubDef@CDefClassBase@@QAE_NAAUCDefPointer@@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?Length@C2DVector@@QBEMXZ

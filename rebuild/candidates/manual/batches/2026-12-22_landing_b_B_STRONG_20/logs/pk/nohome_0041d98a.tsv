@@ -1,0 +1,13 @@
+??$?0$$CBVCUIIconsDef@NUISystem@@@?$CDefPointer@VCUIIconsDef@NUISystem@@@@QAE@ABV?$CDefPointer@$$CBVCUIIconsDef@NUISystem@@@@@Z
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCUIIconsDef@NUISystem@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??0?$CDefPointer@$$CBVCUIIconsDef@NUISystem@@@@QAE@W4ENullDef@@@Z
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCUIIconsDef@NUISystem@@@@QAE@XZ
+??1?$CDefPointer@VCUIIconsDef@NUISystem@@@@QAE@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?InternalGetObject@?$CDefPointer@$$CBVCUIIconsDef@NUISystem@@@@QBEPAVCDefPointeeBase@@XZ
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+?Release@?$CDefPointer@$$CBVCUIIconsDef@NUISystem@@@@QAEXXZ
+?Release@?$CDefPointer@VCUIIconsDef@NUISystem@@@@QAEXXZ

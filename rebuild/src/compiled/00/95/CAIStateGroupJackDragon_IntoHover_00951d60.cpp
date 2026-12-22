@@ -18,6 +18,9 @@
 // component in source order (retail stores X, then Y, then Z); C3DVector::operator+ evaluates its ctor arguments Z first.
 // Layout: Ego_r.pdb CAIStateGroup_JackDragon (packed, 0x140) and CJackDragonDef via the overlay opt-ins
 // FABLE_RETAIL_CAISTATEGROUP_JACKDRAGON / FABLE_RETAIL_CJACKDRAGONDEF (hdr/README.md).
+// B_STRONG_20 (2026-12-22): the row's own copy of the callee is replaced by the shared header's template body, so the object emits the pick-any copy its home row emits.
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -69,17 +72,8 @@
 
 // Same-TU body of the retail GetSubDef<CJackDragonDef> instance (0x008E3300, the landed body): with it VC7.1 knows the def
 // pointer's frame word is not captured by the call.
-template <>
-__declspec(noinline) bool CDefClassBase::GetSubDef<CJackDragonDef>(CDefPointer<const CJackDragonDef>* out) const
-{
-    const CSubDefInfo* info = GetPSubDefInfo(CJackDragonDef::StatGetTypeName());
-    if (info) {
-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-        out->SetDynamicCast(def);
-        return true;
-    }
-    return false;
-}
+#include "engine/CJackDragonDef.h"
+#include "engine/CDefinitionManager.h"
 
 // No shared header: RTTI .?AVCCreatureAction_DragonHoverInto@@ : CCombatActionBase (retail sizeof 0x114, `push 114h`), Ego_r.pdb
 // ??0CCreatureAction_DragonHoverInto@@QAE@AAVCThingCreatureBase@@@Z (retail 0x009534D0).

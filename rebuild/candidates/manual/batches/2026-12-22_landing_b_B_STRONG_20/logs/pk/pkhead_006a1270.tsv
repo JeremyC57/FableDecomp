@@ -1,0 +1,9 @@
+# leaf ?IsPrimarySlotFree@CTCCarrying@@QBE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CCarrySlotMap@@QBEPBUSCarrySlotEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CCarrySlotMap@@QBEPBUSCarrySlotEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@CCarrySlotMap@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??ACCarrySlotMap@@QBEABUSCarrySlotEntry@@I@Z
+NEQ	NEQ	006a3060	a	strong	18	108	y	y	?GetDef@CDefinitionManager@@QAEXJPAV?$CDefPointer@VCCarrySlotDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCCarrySlotDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??1?$CDefPointer@VCCarrySlotDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@VCCarrySlotDef@@@@QBEPAVCCarrySlotDef@@XZ

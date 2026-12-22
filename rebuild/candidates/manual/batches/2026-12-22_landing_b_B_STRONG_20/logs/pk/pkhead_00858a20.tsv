@@ -1,0 +1,12 @@
+# leaf ?SetupCombatInterrupts@CCombatActionBase@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CAnimEventVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CAnimEvent@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefBase@@QAEXXZ
+NEQ	NEQ	00696130	a	strong	29	182	y	y	?GetSubDef@CDefClassBase@@QAE_NAAV?$CDefPointer@VCCreatureStatsDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCCreatureStatsDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@VCCreatureStatsDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@VCCreatureStatsDef@@@@QBEPAVCCreatureStatsDef@@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCAnimEvent@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?Destroy@CAnimEventVector@@SAXPAUCAnimEvent@@0@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??1CAnimEventVector@@QAE@XZ

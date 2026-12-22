@@ -1,0 +1,17 @@
+addr       parity           behav  name
+0041d21b   RELOCATION_MATCH PASS   CreateComponent
+00951d60   RELOCATION_MATCH PASS   IntoHover
+
+WINS: 2
+  0041d21b RELOCATION_MATCH NUISystem::CManager::?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@J@Z
+  00951d60 RELOCATION_MATCH CAIStateGroup_JackDragon::?IntoHover@CAIStateGroup_JackDragon@@AAEXXZ
+addr       parity           behav  name
+004cd2b0   RELOCATION_MATCH PASS   CPairVectorWithFlag
+
+WINS: 1
+  004cd2b0 RELOCATION_MATCH CPairVectorWithFlag::??0CPairVectorWithFlag@@QAE@ABU0@@Z
+addr       parity           behav  name
+007b90f0   RELOCATION_MATCH PASS   OnInitialActivate
+
+WINS: 1
+  007b90f0 RELOCATION_MATCH CTCTavernTable::?OnInitialActivate@CTCTavernTable@@UAEXXZ

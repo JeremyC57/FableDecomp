@@ -2,6 +2,7 @@
 // Leaf: ?GetMiscThingsDef@CManager@NUISystem@@UAE?AV?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@XZ
 // Retail0041d8e7 length163. String ctor99EBF0/dtor99EAE0; class-array index9AD390; global44C6B0.
 // Refcount base native destructor slot0/Delete const slot1; template erases pointee to this base.
+// B_STRONG_20 (2026-12-22): the unused row-local body of GetDef<NUISystem::CUIIconsDef> (home 0x0042B374) is gone. The GetDef<NUISystem::CUIMiscThingsDef> body (home 0x0042B312) stays, as in 0x005C770C, 0x005EE3B3, 0x005FB630 and 0x005FB7E0.
 #pragma optimize("s", on)
 #pragma optimize("y", off)
 #define CManager CManagerDonor
@@ -44,11 +45,6 @@ class CDefinitionManager { public:
 class CGameDefinitionManager : public CDefinitionManager { public: static CGameDefinitionManager& __fastcall Get(); };   // 0x0044C6B0 ?Get@CGameDefinitionManager@@SIAAV1@XZ
 #pragma auto_inline(off)
 template<> bool CDefinitionManager::GetDef<NUISystem::CUIMiscThingsDef>(long index,CDefPointer<const NUISystem::CUIMiscThingsDef>* out) const{
- if(index>0){ CDefPointer<const CDefClassBase> value=GetPDefFromGlobalIndex(index); if(value.PObject){
-  if(out->PObject!=value.PObject){if(out->PObject){out->PObject->RemoveReference();out->PObject=0;}out->PObject=value.PObject;if(out->PObject)out->PObject->AddReference();}return true;
- }}return false;
-}
-template<> bool CDefinitionManager::GetDef<NUISystem::CUIIconsDef>(long index,CDefPointer<const NUISystem::CUIIconsDef>* out) const{
  if(index>0){ CDefPointer<const CDefClassBase> value=GetPDefFromGlobalIndex(index); if(value.PObject){
   if(out->PObject!=value.PObject){if(out->PObject){out->PObject->RemoveReference();out->PObject=0;}out->PObject=value.PObject;if(out->PObject)out->PObject->AddReference();}return true;
  }}return false;

@@ -1,3 +1,4 @@
+// Leaf: ?GetMeleeHitParameters@CThingGameObject@@QBEXPAVCHitLocation@NHitLocations@@AAVCThing@@PAV4@ABVC3DVector@@3AAVCHitParameters@@@Z
 // CThingGameObject::GetMeleeHitParameters(CHitLocation*, CThing& hitter, CThing* weapon, const C3DVector& position,
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // const C3DVector& direction, CHitParameters& params) const -- fills a melee hit: the hitter/weapon/location, a localised
@@ -6,55 +7,32 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00838BC0, `ret 0x18`.
 // Layout (retail; Ego_r.pdb in brackets): CThing interface bitset +0x20, map +0x44, ThingTypeFlags +0x6c [+0x7c],
 //   PBaseDef +0x70 [+0x80], Dead +0x91 bit 0; creature current action +0x100; CHitParameters Position +0x2, Direction +0xe.
+// B_STRONG_20 (2026-12-22): the row-local stand-ins the notes above mention are replaced by the shared headers; 0x00696130 is called under the home row's own name.
 #include "fable_compiler.h"
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CCREATUREDEF_TRANSFER                // engine/CCreatureStatsDef.h's retail variant (on CSubDefClassBase)
+#define FABLE_RETAIL_CCREATURESTATSDEF_TYPENAME_INLINE
+#include "fable_string.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CCreatureStatsDef.h"
+#include "engine/CDefinitionManager.h"
 #include "engine/EDamageAttribute.h"                // NF70 (round 7, q10800): the attribute parameter is the PDB enum, as engine/CHitParameters.h declares it
 #include "engine/C3DVector.h"
 class CTCBase;
 // agentNF15: the stand-in CInterfaceMap struct is the explicit specialisation of CVectorMap<ETCInterfaceType, CTCBase*> (the landed
 //   0x0074EE90 idiom); 0x0040F020 is its LowerBound (NF14 / established spelling).
-enum ETCInterfaceType { };
-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }
-template <class K, class V> class CKeyPairCompareLess;
-template <class K, class V, class C> class CVectorMap;
-template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
-    typedef std::pair<ETCInterfaceType, CTCBase*> value_type;
-    value_type* _M_start;                                   // +0x00 (the STLport vector)
-    value_type* _M_finish;                                  // +0x04
-    const value_type* LowerBound(const ETCInterfaceType& key) const;   // 0x004365B0
-    value_type* LowerBound(const ETCInterfaceType& key);    // 0x0040F020
-};
+#include "engine/ETCInterfaceType.h"
+#include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-#pragma auto_inline(off)
-// inline + noinline: this TU's copy is pick-any (COMDAT selection 2), as the owners 0x0040F020 / 0x004365B0 and every other landed copy emit it (was a strong selection-1 copy).
-inline __declspec(noinline) const CInterfaceMap::value_type* CInterfaceMap::LowerBound(const ETCInterfaceType& key) const
-{
-    const value_type* it = _M_start;
-    long count = _M_finish - _M_start;
-    while (count > 0) {
-        long half = count / 2;
-        if (it[half].first < key) {
-            it += half + 1;
-            count -= half + 1;
-        } else
-            count = half;
-    }
-    return it;
-}
-inline __declspec(noinline) CInterfaceMap::value_type* CInterfaceMap::LowerBound(const ETCInterfaceType& key)
-{
-    value_type* it = _M_start;
-    long count = _M_finish - _M_start;
-    while (count > 0) {
-        long half = count / 2;
-        if (it[half].first < key) {
-            it += half + 1;
-            count -= half + 1;
-        } else
-            count = half;
-    }
-    return it;
-}
-#pragma auto_inline(on)
 struct CCountedBase {
     virtual void v00();
     virtual void DeleteThis();                       // slot 1
@@ -73,16 +51,6 @@ template<class T> class CCountedPointer { public:
     {
         if (Object)
             Object->Release();
-    }
-    T* operator->() const { return Object; }
-};
-template<class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    ~CDefPointer()
-    {
-        if (Object && --Object->RefCount == 0)
-            Object->DeleteThis();
     }
     T* operator->() const { return Object; }
 };
@@ -120,13 +88,6 @@ class CTCWeapon { public:                                   // interface 0x48 (d
     bool IsMeleeWeapon() const;                          // 0x005DAA00; NF296: PDB name, was HasDamage
     float GetDamage() const;                         // 0x005DAAA0
  public: EDamageAttribute GetDamageType() const; };
-struct CDamageMultiplierDef : CCountedBase {
-    unsigned char _pad08[0x44 - 0x08];
-    float DamageMultiplier;                          // +0x44
-};
-class CThingBaseDef { public:
-    bool GetDamageMultiplierDef(CDefPointer<CDamageMultiplierDef>* out) const;   // 0x00696130
-};
 class CCreatureActionBase { public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
     virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
@@ -156,7 +117,7 @@ class CThing { public:
     unsigned char _pad00[0x20];
     unsigned long m_presentBits[9];                  // +0x20
     CInterfaceMap m_interfaces;                      // +0x44
-    unsigned char _pad4c[0x6c - 0x4c];
+    unsigned char _pad54[0x6c - 0x54];
     unsigned long ThingTypeFlags;                    // +0x6c
     const CThingBaseDef* PBaseDef;                   // +0x70
     unsigned char _pad74[0x91 - 0x74];
@@ -170,8 +131,8 @@ class CThing { public:
             ETCInterfaceType type = (ETCInterfaceType)wanted;
             CInterfaceMap* map = &m_interfaces;
             CInterfaceMap::value_type* it = map->LowerBound(type);
-            if (it == map->_M_finish || wanted < it->first)
-                it = map->_M_finish;
+            if (it == map->end() || wanted < it->first)
+                it = map->end();
             *out = (T*)it->second;
             return true;
         }
@@ -183,8 +144,8 @@ class CThing { public:
             ETCInterfaceType type = (ETCInterfaceType)wanted;
             const CInterfaceMap* map = &m_interfaces;
             const CInterfaceMap::value_type* it = map->LowerBound(type);
-            if (it == map->_M_finish || wanted < it->first)
-                it = map->_M_finish;
+            if (it == map->end() || wanted < it->first)
+                it = map->end();
             *out = (const T*)it->second;
             return true;
         }
@@ -225,17 +186,6 @@ class CThingGameObject : public CThing { public:
 };
 // R&D I-3 sweep: a same-TU auto_inline(off) GetDamageMultiplierDef (fills only *out) lets the 0x87/0x68 interface keys and the
 // damage-multiplier def share the params argument slot, as in retail.
-CDamageMultiplierDef* FindDamageMultiplierDef(const CThingBaseDef* def);
-#pragma auto_inline(off)
-bool CThingBaseDef::GetDamageMultiplierDef(CDefPointer<CDamageMultiplierDef>* out) const
-{
-    out->Object = FindDamageMultiplierDef(this);
-    return out->Object != 0;
-}
-#pragma auto_inline(on)
-// Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
-//   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
-//   0x0078C150 ?PlayHitEffectAtPos@CTCBerserk@@QBEXABVC3DVector@@@Z (was ?GetHitPosition@CTCCharge@@QBEXPAVC3DVector@@@Z)
 class CTCBerserk { public: void PlayHitEffectAtPos(C3DVector const&) const; };
 void CThingGameObject::GetMeleeHitParameters(NHitLocations::CHitLocation* location, CThing& hitter, CThing* weapon,
                                              const C3DVector& position, const C3DVector& direction,
@@ -283,9 +233,9 @@ void CThingGameObject::GetMeleeHitParameters(NHitLocations::CHitLocation* locati
         multiplier *= low + (def->High - low) * t;
     }
     const CThingBaseDef* baseDef = hitter.PBaseDef;
-    CDefPointer<CDamageMultiplierDef> damageDef;
-    if (baseDef->GetDamageMultiplierDef(&damageDef))
-        multiplier *= damageDef->DamageMultiplier;
+    CDefPointer<const CCreatureStatsDef> damageDef;
+    if (baseDef->GetSubDef(&damageDef))
+        multiplier *= damageDef->StrengthDamageMultiplier;
     const CTCCharge* charge;
     if (hitter.GetConstInterface(&charge, 0x84)) {
         multiplier = charge->GetDamageMultiplier() * multiplier;

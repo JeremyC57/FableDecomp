@@ -1,5 +1,5 @@
+// Leaf: ??$__linear_insert@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@U12@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@0U10@VCContextSensitivePriorityCompare@@@Z
 // std::__linear_insert<CPriorityDefPair*, CPriorityDefPair, CContextSensitivePriorityCompare>(first, last, val, comp) -- insertion-sort step: a new front element shifts the whole sorted run, otherwise an unguarded insert
-// Leaf: __linear_insert
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00594946, 95 bytes, `ret 0Ch` (`/Gr` `__fastcall`: first in ecx, last in edx; the
 // 8-byte by-value val and the 4-byte comparator slot on the stack).
 // Element: std::pair<long, CDefPointer<const CContextSensitiveItemDef> > (8 bytes) with out-of-line copy ctor
@@ -13,8 +13,8 @@
 // val, comp);` -- the `random_access_iterator_tag` temporary homed in the high byte of the empty comparator's slot
 // (`lea eax,[ebp+13h]`), the null distance pointer pushed as `0`.
 // Shape: first in edi, last in esi. Frame-pointer size TU: `optimize("y", off)` + `optimize("s", on)`.
+// B_STRONG_20 (2026-12-22): the row-local stand-ins the notes above mention are replaced by the shared headers; 0x005930C4 is called under the home row's own name.
 #include "fable_compiler.h"
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #include <stddef.h>
 
@@ -47,16 +47,14 @@ struct random_access_iterator_tag { random_access_iterator_tag() { } };
 
 // Same-TU stand-in for the out-of-line `__copy_backward` (its STLport body): with it visible VC7.1 homes the empty
 // tag in the comparator slot's high byte, as retail (declared only, the tag gets a frame word of its own).
-#pragma auto_inline(off)
-CPriorityDefPair* __fastcall __copy_backward(CPriorityDefPair* __first, CPriorityDefPair* __last,
-                                             CPriorityDefPair* __result, const random_access_iterator_tag&,
-                                             ptrdiff_t*)                                     // 0x005930C4
+template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>   // 0x005930C4: STLport 4.6 _algobase.h, visible and called
+__declspec(noinline) _BidirectionalIter __fastcall __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last,
+                                                                   _BidirectionalIter __result, const random_access_iterator_tag&, _Distance*)
 {
-    for (ptrdiff_t __n = __last - __first; __n > 0; --__n)
+    for (_Distance __n = __last - __first; __n > 0; --__n)
         *--__result = *--__last;
     return __result;
 }
-#pragma auto_inline(on)
 void __fastcall __unguarded_linear_insert(CPriorityDefPair* __last, CPriorityDefPair __val,
                                           CContextSensitivePriorityCompare __comp);           // 0x00593924
 

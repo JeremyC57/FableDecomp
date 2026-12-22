@@ -1,0 +1,5 @@
+# leaf ?DoStopRunning@CTCHighlightItem@@IAEXXZ  source_a=yes  
+NEQ	NEQ	0077d080	a	strong	25	182	y	y	?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@$$CBVCHighlightItemDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointerMember@UCThingDef@@@@QBEPAUCThingDef@@XZ
+NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCHighlightItemDef@@@@QAE@XZ

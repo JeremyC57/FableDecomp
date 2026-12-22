@@ -1,0 +1,8 @@
+??0?$CDefPointer@UCThingCreatureDefNative@@@@QAE@XZ
+??0?$CDefPointer@UCThingObjectDefNative@@@@QAE@XZ
+??1?$CDefPointer@UCDefPointeeNative@@@@QAE@XZ
+??1?$CDefPointer@UCThingCreatureDefNative@@@@QAE@XZ
+??1?$CDefPointer@UCThingObjectDefNative@@@@QAE@XZ
+?ReleaseDef@@YAXPAUCDefPointeeNative@@@Z
+?Reset@?$CDefPointer@UCThingCreatureDefNative@@@@QAEXPAUCThingCreatureDefNative@@@Z
+?Reset@?$CDefPointer@UCThingObjectDefNative@@@@QAEXPAUCThingObjectDefNative@@@Z

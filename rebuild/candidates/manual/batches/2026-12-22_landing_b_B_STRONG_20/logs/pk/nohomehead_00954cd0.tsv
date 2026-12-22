@@ -1,0 +1,15 @@
+??$GetInterface@UCTCEnemyTracker@@@CThing@@QBEXPAPAUCTCEnemyTracker@@J@Z
+??$GetInterface@VCTCBoss@@@CThing@@QAEXPAPAVCTCBoss@@J@Z
+??0?$CDefPointer@VCWhisperBattleDef@@@@QAE@XZ
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+?Brain@CUseShieldView@@QBEPAVCAIBrain@@XZ
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?GetCreature@CUseShieldView@@QBEPAVCThing@@XZ
+?PTarget@CUseShieldView@@QAEAAV?$CIntelligentPointer@VCThing@@@@XZ
+?Release@CDefPointee@@QAEXXZ
+?SetPItem@?$CIntelligentPointer@VCThing@@@@QAEXPAVCThing@@@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

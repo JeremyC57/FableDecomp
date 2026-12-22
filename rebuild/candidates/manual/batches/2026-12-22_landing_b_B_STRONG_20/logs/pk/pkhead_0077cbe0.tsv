@@ -1,0 +1,16 @@
+# leaf ?DoStartRunning@CTCHighlightItem@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CRefCounted@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CRefCounted@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?ReleaseTemporary@CDefBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??1CDefPointerBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CHighlightItemDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0CHighlightItemDefPointer@@QAE@ABUCDefPointerBase@@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1CHighlightItemDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCHighlightItemDefPointer@@QBEPAVCHighlightItemDef@@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??4CHighlightItemDefPointer@@QAEAAU0@ABU0@@Z
+EQ	EQ	0077d080	a	strong	182	182	y	y	?GetSubDef@CDefClassBase@@QAE_NAAUCHighlightItemDefPointer@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CIntelligentPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointer@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCIntelligentPointer@@UAEPAXI@Z

@@ -1,0 +1,6 @@
+??1CInterfaceVector@@QAE@XZ
+??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ
+?GetPCurrentThingManager@CThing@@SIPAVCThingManager@@XZ
+?begin@CInterfaceVector@@QBEPAUCInterfaceEntry@@XZ
+?end@CInterfaceVector@@QBEPAUCInterfaceEntry@@XZ

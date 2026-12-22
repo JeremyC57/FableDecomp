@@ -1,0 +1,12 @@
+??$GetConstInterface@UCTCCharge@@@CThing@@QBE_NPAPBUCTCCharge@@J@Z
+??$GetConstInterface@VCTCHeroExperience@@@CThing@@QBE_NPAPBVCTCHeroExperience@@J@Z
+??$GetConstInterface@VCTCWeapon@@@CThing@@QBE_NPAPBVCTCWeapon@@J@Z
+??$GetInterface@VCTCMultiStrike@@@CThing@@QAE_NPAPAVCTCMultiStrike@@J@Z
+??0?$CCountedPointer@VCExperienceDef@@@@QAE@ABV0@@Z
+??0?$CDefPointer@UCDamageMultiplierDef@@@@QAE@XZ
+??1?$CCountedPointer@VCExperienceDef@@@@QAE@XZ
+??1?$CDefPointer@UCDamageMultiplierDef@@@@QAE@XZ
+??C?$CCountedPointer@VCExperienceDef@@@@QBEPAVCExperienceDef@@XZ
+??C?$CDefPointer@UCDamageMultiplierDef@@@@QBEPAUCDamageMultiplierDef@@XZ
+?HasTC@CThing@@QBE_NJ@Z
+?Release@CCountedBase@@QAEXXZ

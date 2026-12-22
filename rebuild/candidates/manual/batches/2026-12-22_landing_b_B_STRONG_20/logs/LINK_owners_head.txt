@@ -1,0 +1,8 @@
+rc=145 LNK2005/LNK1169 lines=7
+004c9690.obj : error LNK2005: "public: __thiscall CComponentVector::CComponentVector(struct CComponentVector const &)" (??0CComponentVector@@QAE@ABU0@@Z) already defined in 004c9560.obj
+00530ec0.obj : error LNK2005: "public: bool __thiscall CDefinitionManager::GetDef<class NUISystem::CUIDef>(long,class CDefPointer<class NUISystem::CUIDef const> *)const " (??$GetDef@VCUIDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIDef@NUISystem@@@@@Z) already defined in 0041d21b.obj
+0077cca0.obj : error LNK2005: "public: bool __thiscall CThingDef::GetSubDef(class CDefPointer<class CHighlightItemDef const> *)const " (?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@$$CBVCHighlightItemDef@@@@@Z) already defined in 0077cb60.obj
+0077cd50.obj : error LNK2005: "public: bool __thiscall CThingDef::GetSubDef(class CDefPointer<class CHighlightItemDef const> *)const " (?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@$$CBVCHighlightItemDef@@@@@Z) already defined in 0077cb60.obj
+00950a30.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef(struct CDefPointer &)" (?GetSubDef@CDefClassBase@@QAE_NAAUCDefPointer@@@Z) already defined in 0094fff0.obj
+00951d60.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CJackDragonDef>(class CDefPointer<class CJackDragonDef const> *)const " (??$GetSubDef@VCJackDragonDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCJackDragonDef@@@@@Z) already defined in 009500e0.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_b_B_STRONG_20\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

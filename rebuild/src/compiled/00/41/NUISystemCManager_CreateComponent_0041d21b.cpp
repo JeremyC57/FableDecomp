@@ -7,6 +7,7 @@
 //   CCharString 0x00415DD0 (declared only, FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION: under /Os the plain inline forwarder is
 //   expanded around GetString 0x00415D70; the def name binds a const reference, binding swap 2026-11-19).
 // Shape: Codex body unchanged; the visible noinline GetDef body stops VC7.1 reloading and null-testing the definition pointer.
+// B_STRONG_20 (2026-12-22): the row's own copy of the callee is replaced by the shared header's template body, so the object emits the pick-any copy its home row emits.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CCLASS
@@ -15,6 +16,8 @@
 #define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 #define FABLE_RETAIL_CGAMECOMPONENT
 #define FABLE_RETAIL_CMAINGAMECOMPONENT
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_DISPLAYENGINE
@@ -94,12 +97,6 @@
 #include "engine/NUISystem_CIconText.h"
 #include "engine/NUISystem_CDynamicList.h"
 #include "engine/NUISystem_CEditBox.h"
-#pragma auto_inline(off)
-template<> __declspec(noinline) bool CDefinitionManager::GetDef<NUISystem::CUIDef>(long index,CDefPointer<const NUISystem::CUIDef>* out)const {
-    if(index>0){CDefPointer<const CDefClassBase> value=GetPDefFromGlobalIndex(index);if(!value.IsNull()){out->SetDynamicCast(value);return true;}}
-    return false;
-}
-#pragma auto_inline(on)
 
 NUISystem::CComponent* NUISystem::CManager::CreateComponent(long definition)
 {

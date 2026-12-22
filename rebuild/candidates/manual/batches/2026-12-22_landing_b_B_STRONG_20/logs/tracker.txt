@@ -1,0 +1,17 @@
+moves 14 expected 14
+
+MOVE	0042aeda	split_fixable	->	agree_pdb	1	??$GetDef@VCUIDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIDef@NUISystem@@@@@Z
+MOVE	0042b374	split_unknown	->	agree_pdb	1	??$GetDef@VCUIIconsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIIconsDef@NUISystem@@@@@Z
+MOVE	004cc290	split_fixable	->	agree_pdb	1	??0?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAE@ABV01@@Z
+MOVE	00512e60	split_unknown	->	agree_pdb	1	??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z
+MOVE	00696130	split_fixable	->	agree_pdb	1	??$GetSubDef@VCCreatureStatsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureStatsDef@@@@@Z
+MOVE	006a3060	split_fixable	->	agree_pdb	1	??$GetDef@VCCarrySlotDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCarrySlotDef@@@@@Z
+MOVE	006d3dc0	split_fixable	->	agree_pdb	1	??$GetSubDef@VCWifeDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWifeDef@@@@@Z
+MOVE	0077d080	split_fixable	->	agree_pdb	1	??$GetSubDef@VCHighlightItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHighlightItemDef@@@@@Z
+MOVE	007b9700	split_fixable	->	agree_pdb	1	??$GetSubDef@VCTavernTableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernTableDef@@@@@Z
+MOVE	008abf80	split_unknown	->	agree_pdb	1	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z
+MOVE	008abff0	split_unknown	->	agree_pdb	1	??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z
+MOVE	008c33e0	split_fixable	->	agree_pdb	1	??$GetSubDef@VCJackOfBladesBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCJackOfBladesBattleDef@@@@@Z
+MOVE	008e3300	split_fixable	->	agree_pdb	1	??$GetSubDef@VCJackDragonDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCJackDragonDef@@@@@Z
+MOVE	00956590	split_fixable	->	agree_pdb	1	??$GetSubDef@VCWhisperBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWhisperBattleDef@@@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

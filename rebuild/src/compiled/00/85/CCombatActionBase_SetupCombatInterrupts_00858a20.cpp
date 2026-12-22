@@ -1,3 +1,4 @@
+// Leaf: ?SetupCombatInterrupts@CCombatActionBase@@IAEXXZ
 // CCombatActionBase::SetupCombatInterrupts() -- read the strike-interrupt, reset-combo, movement-interrupt and strike-speed-variation events of the action's animation into the interrupt times/frame and their Has* flags
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
@@ -27,6 +28,23 @@
 //   0x013BAC88 STRIKE_ACTION_FINISHED (global, const; initializer 0x0121E8C0), was g_combtActionFinishedEventName.
 //   0x013BAC74 STRIKE_EVENT_RESET_COMBO (global, const; initializer 0x0121E820), was g_strikeEventResetComboEventName.
 //   0x013BACE0 COMBAT_ACTION_EVENT_ALLOW_MOVEMENT_INTERRUPT (global, const; initializer 0x0121EB80), was g_allowMovementInterruptEventName.
+// B_STRONG_20 (2026-12-22): the row-local stand-ins the notes above mention are replaced by the shared headers; 0x00696130 is called under the home row's own name.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CCREATUREDEF_TRANSFER                // engine/CCreatureStatsDef.h's retail variant (on CSubDefClassBase)
+#define FABLE_RETAIL_CCREATURESTATSDEF_TYPENAME_INLINE
+#include "fable_string.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CCreatureStatsDef.h"
+#include "engine/CDefinitionManager.h"
 extern "C" void __cdecl free(void* block);            // 0x00BFEA14
 class CMainGameComponent {
 protected:
@@ -35,11 +53,6 @@ public:
     static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
 };
 
-class CCharString { public:
-    void* m_pData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                    // 0x0099EAE0
-};
 extern const CCharString STRIKE_ACTION_FINISHED;         // 0x013BAC88 ("COMBT_ACTION_FINISHED")
 extern const CCharString STRIKE_EVENT_RESET_COMBO;        // 0x013BAC74 ("STRIKE_EVENT_RESET_COMBO")
 extern const CCharString COMBAT_ACTION_EVENT_ALLOW_MOVEMENT_INTERRUPT;       // 0x013BACE0 ("ALLOW_MOVEMENT_INTERRUPT")
@@ -75,39 +88,9 @@ class CManager { public:
 }
 NAnimationEvents::CManager* __fastcall GetAnimManager();   // 0x006F90B0
 
-struct CDefBase {
-    virtual void v00();
-    virtual void Destroy();                            // slot 1
-    long RefCount;                                     // +0x04
-    void Release() { if (--RefCount == 0) Destroy(); }
-};
-class CCreatureStatsDef : public CDefBase { public:
-    unsigned char _pad08[0x3c - 0x08];
-    float Speed;                                       // +0x3c
-};
-template <class T> class CDefPointer { public:
-    T* m_p;
-    CDefPointer() : m_p(0) { }
-    ~CDefPointer() { if (m_p) m_p->Release(); }
-    T* operator->() const { return m_p; }
-};
-class CDefClassBase { public:
-    bool GetSubDef(CDefPointer<CCreatureStatsDef>& out);   // 0x00696130
-};
-void* FindSubDef_CCreatureStatsDef(CDefClassBase* def);
-#pragma auto_inline(off)
-__declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<CCreatureStatsDef>& out)
-{
-    void* found = FindSubDef_CCreatureStatsDef(this);
-    if (!found)
-        return false;
-    out.m_p = (CCreatureStatsDef*)found;
-    return true;
-}
-#pragma auto_inline(on)
 class CThing { public:
     unsigned char  _pad0[0x70];
-    CDefClassBase* PDef;                               // +0x70
+    const CThingBaseDef* PDef;                               // +0x70
 };
 class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
@@ -151,9 +134,9 @@ void CCombatActionBase::SetupCombatInterrupts()
         float eventTime = manager->GetEventTimeInSeconds(animID, STRIKE_ACTION_FINISHED);
         float totalTime = (TotalTime - GetAnimDelayTime()) / framesPerSecond;
         float speed = 1.0f;
-        CDefPointer<CCreatureStatsDef> stats;
-        CDefClassBase* creatureDef = ((CThing*)PCreature.GetPItem())->PDef;
-        if (creatureDef->GetSubDef(stats))
+        CDefPointer<const CCreatureStatsDef> stats;
+        const CThingBaseDef* creatureDef = ((CThing*)PCreature.GetPItem())->PDef;
+        if (creatureDef->GetSubDef(&stats))
             speed = stats->Speed;
         StrikeEventInterruptTime = eventTime + (totalTime - eventTime) * (1.0f - speed) * 0.5f;
     }

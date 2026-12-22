@@ -15,210 +15,28 @@
 //   the loop); the def object stays in edi across the insert and the release only with a same-TU noinline GetDef body;
 //   the class-name string is a block-scoped named local (built before the classIndex push, destroyed before the test).
 // Label correction: catalogued "CollectSoundThemeSwitchDefs"; the PDB name set holds GetSoundThemesUsedInCurrentRegion.
-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
-extern "C" void __cdecl free(void* block);             // 0x00BFEA14
-
-namespace std {
-template <class _Tp> class allocator {
-public:
-    allocator() { }
-    _Tp* allocate(unsigned int __n) { return (_Tp*)malloc(__n * sizeof(_Tp)); }
-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
-};
-template <class _Value, class _Tp, class _MaybeReboundAlloc>
-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
-public:
-    _Value _M_data;
-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
-};
-template <class _Tp> inline void _Destroy(_Tp*) { }
-template <class _T1, class _T2> struct pair {
-    _T1 first;
-    _T2 second;
-    pair() : first(_T1()), second(_T2()) { }
-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
-};
-template <class _Tp> struct less { };
-template <class _Tp> struct _Identity { };
-
-struct _Rb_tree_node_base {
-    typedef _Rb_tree_node_base* _Base_ptr;
-    bool      _M_color;                               // +0x00
-    _Base_ptr _M_parent;                              // +0x04
-    _Base_ptr _M_left;                                // +0x08
-    _Base_ptr _M_right;                               // +0x0C
-};
-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
-    _Value _M_value_field;                            // +0x10
-};
-template <class _Dummy> class _Rb_global {
-public:
-    typedef _Rb_tree_node_base* _Base_ptr;
-    static _Base_ptr __cdecl _M_increment(_Base_ptr);
-};
-template <class _Dummy>
-_Rb_tree_node_base* __cdecl _Rb_global<_Dummy>::_M_increment(_Rb_tree_node_base* _M_node)
-{
-    if (_M_node->_M_right != 0) {
-        _M_node = _M_node->_M_right;
-        while (_M_node->_M_left != 0)
-            _M_node = _M_node->_M_left;
-    } else {
-        _Base_ptr __y = _M_node->_M_parent;
-        while (_M_node == __y->_M_right) {
-            _M_node = __y;
-            __y = __y->_M_parent;
-        }
-        if (_M_node->_M_right != __y)
-            _M_node = __y;
-    }
-    return _M_node;
-}
-typedef _Rb_global<bool> _Rb_global_inst;
-
-struct _Rb_tree_base_iterator {
-    typedef _Rb_tree_node_base* _Base_ptr;
-    _Base_ptr _M_node;
-    bool operator==(const _Rb_tree_base_iterator& __y) const { return _M_node == __y._M_node; }
-    bool operator!=(const _Rb_tree_base_iterator& __y) const { return _M_node != __y._M_node; }
-};
-template <class _Tp> struct _Nonconst_traits { };   // STLport 4.6 iterator traits tag (naming wave 17: c675 insert_unique result type)
-template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
-    typedef _Rb_tree_iterator<_Value, _Traits> _Self;
-    _Rb_tree_iterator() { _M_node = 0; }
-    _Rb_tree_iterator(_Rb_tree_node_base* __x) { _M_node = __x; }
-    _Rb_tree_iterator(const _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> >& __it) { _M_node = __it._M_node; }
-    const _Value& operator*() const { return ((_Rb_tree_node<_Value>*)_M_node)->_M_value_field; }
-    _Self& operator++() { _M_node = _Rb_global_inst::_M_increment(_M_node); return *this; }
-};
-
-template <class _Tp, class _Alloc> class _Rb_tree_base {
-public:
-    typedef _Rb_tree_node<_Tp> _Node;
-    _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;
-    _Rb_tree_base(const allocator<_Node>& __a) : _M_header(__a, (_Node*)0) { _M_header._M_data = _M_header.allocate(1); }
-    ~_Rb_tree_base() { _M_header.deallocate(_M_header._M_data, 1); }
-};
-
-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc = allocator<_Value> >
-class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
-public:
-    typedef _Rb_tree_node_base* _Base_ptr;
-    typedef _Rb_tree_node<_Value> _Node;
-    typedef _Node* _Link_type;
-    typedef _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> > iterator;
-    unsigned int _M_node_count;
-    _Compare _M_key_compare;
-
-    _Rb_tree() : _Rb_tree_base<_Value, _Alloc>(allocator<_Node>()), _M_node_count(0) { _M_empty_initialize(); }
-    ~_Rb_tree() { clear(); }
-    private:
-    void _M_empty_initialize()
-    {
-        this->_M_header._M_data->_M_color = false;
-        _M_root() = 0;
-        _M_leftmost() = this->_M_header._M_data;
-        _M_rightmost() = this->_M_header._M_data;
-    }
-    public:
-    protected:
-    _Base_ptr& _M_root() const { return this->_M_header._M_data->_M_parent; }
-    public:
-    protected:
-    _Base_ptr& _M_leftmost() const { return this->_M_header._M_data->_M_left; }
-    public:
-    protected:
-    _Base_ptr& _M_rightmost() const { return this->_M_header._M_data->_M_right; }
-    public:
-    iterator begin() { return iterator(_M_leftmost()); }
-    iterator end() { return iterator(this->_M_header._M_data); }
-
-private:
-    void _M_erase(_Link_type __x);
-public:
-    pair<iterator, bool> insert_unique(const _Value& __v);   // 0x00514B50 (char) / 0x00514C10 (unsigned long)
-    void clear()
-    {
-        if (_M_node_count != 0) {
-            _M_erase((_Link_type)_M_root());
-            _M_leftmost() = this->_M_header._M_data;
-            _M_root() = 0;
-            _M_rightmost() = this->_M_header._M_data;
-            _M_node_count = 0;
-        }
-    }
-};
-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
-void _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_erase(_Link_type __x)
-{
-    while (__x != 0) {
-        _M_erase((_Link_type)__x->_M_right);
-        _Link_type __y = (_Link_type)__x->_M_left;
-        _Destroy(&__x->_M_value_field);
-        this->_M_header.deallocate(__x, 1);
-        __x = __y;
-    }
-}
-
-template <class _Key, class _Compare = less<_Key>, class _Alloc = allocator<_Key> >
-class set {
-public:
-    typedef _Rb_tree<_Key, _Key, _Identity<_Key>, _Compare, _Alloc> _Rep_type;
-    typedef typename _Rep_type::iterator iterator;
-    _Rep_type _M_t;
-    iterator begin() { return _M_t.begin(); }
-    iterator end() { return _M_t.end(); }
-    pair<iterator, bool> insert(const _Key& __x)
-    {
-        pair<typename _Rep_type::iterator, bool> __p = _M_t.insert_unique(__x);
-        return pair<iterator, bool>(__p.first, __p.second);
-    }
-};
-}
-
-class CCharString {
-public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-};
-class CSoundThemeDef {
-public:
-    virtual void v00();
-    virtual void Destroy();                             // slot 1
-    long          RefCount;                             // +0x04
-    unsigned char _pad08[0x40 - 0x08];
-    long          SwitchID;                             // +0x40
-};
-template <class T> class CDefPointer {
-public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    ~CDefPointer() { if (Object) { if (--Object->RefCount == 0) Object->Destroy(); } }
-    T* operator->() const { return Object; }
-};
-class CDefinitionManager {
-public:
-    long GetGlobalIndexFromClassIndex(const CCharString& className, long classIndex) const;   // 0x009AD390
-    template <class T> bool GetDef(long index, CDefPointer<T>& def) const;                   // 0x00512E60
-};
-class CGameDefinitionManager : public CDefinitionManager {
-public:
-    static CGameDefinitionManager& __fastcall Get();   // 0x0044C6B0
-};
-void* FindDef_GetDef_00512e60(long index);             // stand-in callee
-#pragma auto_inline(off)
-// Same-TU stand-in for CDefinitionManager::GetDef<CSoundThemeDef> 0x00512E60: with a visible body VC7.1 treats the def
-// pointer as uncaptured and keeps its object in edi across the insert and the release.
-template <> __declspec(noinline) bool CDefinitionManager::GetDef<CSoundThemeDef>(long index, CDefPointer<CSoundThemeDef>& def) const
-{
-    void* found = FindDef_GetDef_00512e60(index);
-    if (!found)
-        return false;
-    def.Object = (CSoundThemeDef*)found;
-    return true;
-}
-#pragma auto_inline(on)
+// B_STRONG_20 (2026-12-22): the row-local stand-ins the notes above mention are replaced by the shared headers; 0x00512E60 is called under the home row's own name.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_SET
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
+#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
+#define FABLE_RETAIL_CSOUNDTHEMEDEF_PASS22
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#include "fable_compiler.h"
+#include "fable_string.h"
+#include "stlport/fable_map.h"
+#include "engine/CSoundThemeDef.h"
+#include "engine/CDefPointer.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CGameDefinitionManager.h"
 
 class C2DCoordI { public: long X, Y; C2DCoordI(long x, long y) : X(x), Y(y) { } };
 class CGameMapCell {                                   // 7 bytes
@@ -285,15 +103,15 @@ void CWorldMap::GetSoundThemesUsedInCurrentRegion(std::set<unsigned long>& theme
                 soundThemes.insert(gameMap->PeekCell(C2DCoordI(x, y))->SoundTheme);
     }
     for (std::set<char>::iterator it = soundThemes.begin(); it != soundThemes.end(); ++it) {
-        CDefPointer<CSoundThemeDef> def;
+        CDefPointer<const CSoundThemeDef> def;
         long index;
         {
             CCharString className("SOUND_THEME");
             index = CGameDefinitionManager::Get().GetGlobalIndexFromClassIndex(className, *it);
         }
         if (index > 0) {
-            if (CGameDefinitionManager::Get().GetDef(index, def))
-                themes.insert(def->SwitchID);
+            if (CGameDefinitionManager::Get().GetDef(index, &def))
+                themes.insert(def->AtmosIndex);
         }
     }
 }

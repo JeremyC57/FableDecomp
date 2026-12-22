@@ -1,0 +1,8 @@
+??0?$CDefPointer@UCWhisperRetreatDef@@@@QAE@XZ
+??0CThingFilter_HasScriptName@@QAE@ABVCCharString@@@Z
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1CThingFilter_HasScriptName@@QAE@XZ
+??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+?DecRefToZero@@YA_NAAJ@Z
+?GetRetreatDef@CThingCreature@@QAEPAUCWhisperRetreatDef@@XZ
+?SetPItem@?$CIntelligentPointer@VCThing@@@@QAEXPAVCThing@@@Z

@@ -1,0 +1,6 @@
+00467686	?resize@?$vector@_NV?$allocator@_N@std@@@std@@QAEXIAB_N@Z
+004676bb	?erase@?$vector@_NV?$allocator@_N@std@@@std@@QAEPA_NPA_N0@Z
+00485033	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ
+0048550c	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+0065d7ba	??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z
+0065e133	??0?$CIntelligentPointer@VCThingObject@@@@QAE@PAVCThingObject@@@Z

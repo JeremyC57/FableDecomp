@@ -13,15 +13,24 @@
 // Shape: GetSubDef and GetPFirstThing are same-TU noinline stand-in bodies that write only their out slot, so neither the
 //          def slot nor `arenaCentre` is address-exposed: the frame packs to 0x10 (the HasScriptName filter temporary reuses
 //          the def slot, the intelligent-pointer temporary the name's) and the zeros are stored as immediates.
+// B_STRONG_20 (2026-12-22): the row-local stand-ins the notes above mention are replaced by the shared headers; 0x00956590 is called under the home row's own name.
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGBASEDEF
+#define FABLE_RETAIL_CBASEOBJECT
 #include "fable_compiler.h"
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CWhisperBattleDef.h"
 class CThing;
-class CCharString {
-public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    CCharString(const CCharString& other);             // 0x0099EC30
-    ~CCharString();                                    // 0x0099EAE0
-};
 class CThingFilter_HasScriptName {
 public:
     CCharString ScriptName;
@@ -45,43 +54,9 @@ template<class F, class T> __declspec(noinline) bool CThingSearchTools::GetPFirs
 class CWorld { public:
     static long __fastcall GetFrame();                 // 0x0049D870
 };
-struct CDefVirtual {
-    virtual ~CDefVirtual();                            // slot 0
-    virtual void Destroy();                            // slot 1
-};
-struct CWhisperRetreatDef : CDefVirtual {
-    long          RefCount;                            // +0x04
-    unsigned char _pad08[0x3c - 0x08];
-    long          HitsBeforeRetreat;                   // +0x3c
-};
-FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
-template <class T> class CDefPointer { public:
-    T* m_p;
-    CDefPointer() : m_p(0) { }
-};
-class CDefClassBase { public:
-    template <class T> bool GetSubDef(CDefPointer<T>& out);   // 0x00956590
-};
-void* Find_CDefClassBase_GetSubDef(const void* owner);   // stand-in callee of the stand-in body below
-#pragma auto_inline(off)
-template <class T> __declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<T>& out)
-{
-    void* def = Find_CDefClassBase_GetSubDef(this);
-    if (!def)
-        return false;
-    out.m_p = (T*)def;
-    return true;
-}
-#pragma auto_inline(on)
 struct CThingCreature {
     unsigned char  _pad[0x70];
     CDefClassBase* m_pDef;                             // +0x70
-    CWhisperRetreatDef* GetRetreatDef()                // counted reference handed over to the caller
-    {
-        CDefPointer<CWhisperRetreatDef> def;
-        m_pDef->GetSubDef(def);
-        return def.m_p;
-    }
 };
 class CAIBrain { public:
     unsigned char   _pad[0x18];
@@ -139,20 +114,17 @@ bool CAIStateGroup_WhisperRetreat::IsRunnableLeaf()
     if (FindHitEvent()) {
         FrameOfLastHit = GetWorld().GetFrame();
         ++NumHits;
-        CWhisperRetreatDef* retreat = PBrain->PCreature->GetRetreatDef();
-        if (NumHits >= retreat->HitsBeforeRetreat) {
+        CDefPointer<const CWhisperBattleDef> def;
+        PBrain->PCreature->m_pDef->GetSubDef(&def);
+        if (NumHits >= def->NumGetHitsBeforeSommersault) {
             NumHits = 0;
             {
                 CCharString name("WhisperArenaCentre");
                 PeekThingSearchTools().GetPFirstThing(CThingFilter_HasScriptName(name), &arenaCentre);
             }
             PArenaCentre = arenaCentre;
-            if (DecRefToZero(retreat->RefCount))
-                retreat->Destroy();
             return true;
         }
-        if (DecRefToZero(retreat->RefCount))
-            retreat->Destroy();
     }
     return false;
 }

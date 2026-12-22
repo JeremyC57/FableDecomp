@@ -9,6 +9,12 @@
 // @ 0x008E3300, C3DVector::RotateXY @ 0x00A14040, CThing::GetPos @ 0x004C73D0; physics TC virtual slots 30/31/38/63/66.
 // Layout: Ego_r.pdb CAIStateGroup_JackDragon (packed, 0x140); CTCBoss::EnablePhaseChanges +0x21; CTCTargeted::Targetable +0x10;
 // CJackDragonDef::DragonGroundHeightOffsetBodge +0x50.
+// B_STRONG_20 (2026-12-22): the row's own copy of the callee is replaced by the shared header's template body, so the object emits the pick-any copy its home row emits.
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CJACKDRAGONDEF
 #define FABLE_RETAIL_CCHARSTRING
 #include "fable_string.h"
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -18,33 +24,10 @@
 #include "engine/CDefPointer.h"
 #include "engine/C3DVector.h"
 
-class CJackDragonDef : public CSubDefClassBase {                    // RTTI .?AVCJackDragonDef@@ : CSubDefClassBase
-public:
-    static CCharString __fastcall StatGetTypeName() { return CCharString("CJackDragonDef", -1); }
-    virtual void Transfer(CPersistContext&);
-    virtual void Copy(const CDefClassBase*);
-    virtual unsigned long GetSizeofClass();
-    unsigned char _pad[0x50 - sizeof(CSubDefClassBase)];
-    float DragonGroundHeightOffsetBodge;                            // +0x50
-};
-class CDefinitionManager {
-    friend class CDefClassBase;
-protected:
-    CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index);   // 0x009ADA10
-};
 // Same-TU body of the retail GetSubDef<CJackDragonDef> instance (0x008E3300, the landed body): with it VC7.1 knows the def
 // pointer's frame word is not captured by the call.
-template <>
-__declspec(noinline) bool CDefClassBase::GetSubDef<CJackDragonDef>(CDefPointer<const CJackDragonDef>* out) const
-{
-    const CSubDefInfo* info = GetPSubDefInfo(CJackDragonDef::StatGetTypeName());
-    if (info) {
-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-        out->SetDynamicCast(def);
-        return true;
-    }
-    return false;
-}
+#include "engine/CJackDragonDef.h"
+#include "engine/CDefinitionManager.h"
 
 class CTCPhysicsBase {
 public:

@@ -20,7 +20,9 @@
 //   stand-in copy ctor keeps its address from escaping, so begin/end stay in ebx/ebp across the virtual calls; the end is
 //   a named local and each component a named pointer) and frees it; the pause mode is SetCutscenePauseBehaviour(2)'s
 //   two bit stores written out.
-extern "C" void __cdecl free(void* block);       // 0x00BFEA14
+// B_STRONG_20 (2026-12-22): the row-local stand-ins the notes above mention are replaced by the shared headers; 0x004CC290 is called under the home row's own name.
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_COPY_OUTOFLINE
 class CThingBaseDef { public:
     unsigned char _pad00[0x42];
     unsigned char IsLoadableGlobal : 1;          // +0x42 bit 0
@@ -47,29 +49,9 @@ class CTCBase { public:
     void* ParentThing;                           // +0x04
     bool ToBeRemoved;                            // +0x08
 };
-struct SComponentPair { long first; CTCBase* second; };
-struct CKeyPairCompareLess { };
-struct CComponentVector {                        // CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess>: vector + compare + sorted
-    SComponentPair*     _M_start;
-    SComponentPair*     _M_finish;
-    SComponentPair*     _M_end_of_storage;
-    CKeyPairCompareLess m_compare;
-    bool                m_sorted;
-    CComponentVector(const CComponentVector& other);   // 0x004CC290
-    ~CComponentVector() { if (_M_start) free(_M_start); }
-};
-SComponentPair* CopyComponents_CComponentVector_0(const CComponentVector& other, SComponentPair** last);   // stand-in callee
-// Stand-in body (the real copy constructor is out of line in retail): it fills the three words only inline, so VC7.1
-// knows the local vector's address does not escape the call (the landed 0x00848730 idiom).
-#pragma auto_inline(off)
-__declspec(noinline) CComponentVector::CComponentVector(const CComponentVector& other)
-{
-    SComponentPair* last;
-    _M_start = CopyComponents_CComponentVector_0(other, &last);
-    _M_finish = last;
-    _M_end_of_storage = last;
-}
-#pragma auto_inline(on)
+#include "engine/ETCInterfaceType.h"
+#include "engine/CVectorMap.h"
+typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;   // both PDBs: CThing::Components
 class CTCDriverBase { public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
     virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
@@ -86,7 +68,7 @@ public:
 private: public:
     virtual void v00();
     unsigned char  _pad04[0x44 - 0x04];
-    CComponentVector Components;                 // +0x44 CVectorMap (0x10 with padding)
+    CInterfaceMap Components;                 // +0x44 CVectorMap (0x10 with padding)
     unsigned char  _pad54[0x5c - 0x54];
     CTCDriverBase* PTCDriver;                    // +0x5c
     unsigned char  _pad60[0x70 - 0x60];
@@ -143,9 +125,9 @@ bool CThing::OnCreate()
     CThing::GetPCurrentThingManager()->IsSerialisingGameState();
     if (PTCDriver)
         PTCDriver->OnThingCreated();
-    CComponentVector components(Components);
-    SComponentPair* end = components._M_finish;
-    for (SComponentPair* it = components._M_start; it != end; ++it) {
+    CInterfaceMap components(Components);
+    CInterfaceMap::value_type* end = components.end();
+    for (CInterfaceMap::value_type* it = components.begin(); it != end; ++it) {
         CTCBase* component = it->second;
         if (!component->ToBeRemoved)
             component->OnCreate();

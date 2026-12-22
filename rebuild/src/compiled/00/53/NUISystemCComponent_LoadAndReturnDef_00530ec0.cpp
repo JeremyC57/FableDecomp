@@ -14,41 +14,27 @@
 //   returned by value: the copy's add-ref and the local's release fold into `inc edx ; mov eax,edx ; dec eax` on the same
 //   object. GetDef is a same-TU noinline stand-in body (retail's LTCG saw it keep no reference to the slot), so the
 //   def stays in ecx.
-struct CDefBase {
-    virtual void v00();
-    virtual void Destroy() const;                // slot 1
-    mutable long RefCount;                       // +0x04
-};
-template <class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) {}
-    CDefPointer(const CDefPointer& other) : Object(other.Object) { if (Object) ++Object->RefCount; }
-    ~CDefPointer() { if (Object) { if (--Object->RefCount == 0) Object->Destroy(); } }
-};
-class CDefinitionManager { public:
-    template <class T> bool GetDef(long globalIndex, CDefPointer<const T>* out) const;   // 0x0042AEDA (Ego_r / FableWin ??$GetDef@VCUIDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIDef@NUISystem@@@@@Z)
-};
-void* Lookup_CDefinitionManager_GetDef(const void* manager, long index);   // stand-in callee
-#pragma auto_inline(off)
-template <class T> __declspec(noinline) bool CDefinitionManager::GetDef(long globalIndex, CDefPointer<const T>* out) const
-{
-    void* found = Lookup_CDefinitionManager_GetDef(this, globalIndex);
-    if (!found)
-        return false;
-    out->Object = (const T*)found;
-    return true;
-}
-#pragma auto_inline(on)
-class CGameDefinitionManager : public CDefinitionManager { public:
-    static CGameDefinitionManager& __fastcall Get();   // 0x0044C6B0
-};
+// B_STRONG_20 (2026-12-22): the row's own copy of the callee is replaced by the shared header's template body, so the object emits the pick-any copy its home row emits.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#include "fable_string.h"
+#include "engine/CDefPointer.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CGameDefinitionManager.h"
 namespace NUISystem { class CManager { public:
     unsigned char _pad[0x64];
     CDefinitionManager* m_pDefinitionManager;    // +0x64
     static CManager* __fastcall GetInstance();   // 0x0041E5F2
 }; }
 namespace NUISystem {
-class CUIDef : public CDefBase { public:};
+class CUIDef;
 class CComponent { public:
     virtual CDefPointer<const CUIDef> LoadAndReturnDef() const;
     unsigned char _pad004[0x130 - 0x04];
@@ -65,3 +51,5 @@ CDefPointer<const CUIDef> CComponent::LoadAndReturnDef() const
     return def;
 }
 }
+#pragma optimize("y", off)
+#pragma optimize("s", on)   // the CDefinitionManager::GetDef copy is instantiated here: size mode, as its home 0x0042AEDA

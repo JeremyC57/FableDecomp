@@ -1,0 +1,11 @@
+orphan check: 7 symbols to census (--symbols)
+orphan check: 13277 landed candidate objects
+orphan check: preprocessor cache 13277 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 13277 hits, 0 compiled ($S/orphan_cache)
+  ??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetDef@VCUIDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIDef@NUISystem@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetDef@VCUIIconsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIIconsDef@NUISystem@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetSubDef@VCJackDragonDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCJackDragonDef@@@@@Z: 6 landed objects define or reference it, 6 not cleared
+  ??$GetSubDef@VCTavernTableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernTableDef@@@@@Z: 1 landed objects define or reference it, 1 not cleared

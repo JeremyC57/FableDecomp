@@ -1,0 +1,7 @@
+# leaf ?FrameUpdate@CTCHighlightItem@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	static	11	-	n	n	?DecRefToZero@@YA_NAAJ@Z
+NEQ	NEQ	0077d080	a	strong	25	182	y	y	?GetSubDefRaw@CThingDef@@QBE_NPAV?$CDefPointer@$$CBVCHighlightItemDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CDefPointer@$$CBVCHighlightItemDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointerMember@UCThingDef@@@@QBEPAUCThingDef@@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@$$CBVCHighlightItemDef@@@@@Z

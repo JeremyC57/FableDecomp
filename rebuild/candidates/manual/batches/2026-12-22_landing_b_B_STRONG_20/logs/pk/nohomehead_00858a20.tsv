@@ -1,0 +1,10 @@
+??0?$CDefPointer@VCCreatureStatsDef@@@@QAE@XZ
+??0CAnimEventVector@@QAE@XZ
+??1?$CDefPointer@VCCreatureStatsDef@@@@QAE@XZ
+??1CAnimEvent@@QAE@XZ
+??1CAnimEventVector@@QAE@XZ
+??C?$CDefPointer@VCCreatureStatsDef@@@@QBEPAVCCreatureStatsDef@@XZ
+??_GCAnimEvent@@QAEPAXI@Z
+?Destroy@CAnimEventVector@@SAXPAUCAnimEvent@@0@Z
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?Release@CDefBase@@QAEXXZ

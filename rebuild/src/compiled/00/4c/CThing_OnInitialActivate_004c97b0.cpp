@@ -16,7 +16,9 @@
 //        instantiation in retail's TU, so VC7.1 sees that the local does not escape: begin stays in ebp across the virtual
 //        calls (reused for the free) and end in ebx. The same-TU stand-in below sets the members itself to reproduce that.
 // Layout: retail CThing = Ego_r.pdb - 0x10: Components +0x44 (12-byte STLport vector of {type, CTCBase*}), flag byte +0x94.
-extern "C" void __cdecl free(void* p);           // 0x00BFEA14
+// B_STRONG_20 (2026-12-22): the row-local stand-ins the notes above mention are replaced by the shared headers; 0x004CC290 is called under the home row's own name.
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_COPY_OUTOFLINE
 class CThing;
 class CTCBase {
 public:
@@ -38,29 +40,9 @@ class CQuestManager { public:
 class CThingManager { public:
     void AddToRenderList(CThing& thing);         // 0x0051DF80
 };
-struct CInterfaceEntry { long type; CTCBase* component; };
-struct CInterfaceVector {                        // CVectorMap: STLport vector<pair<ETCInterfaceType, CTCBase*> > + comparator
-    CInterfaceEntry* _M_start;
-    CInterfaceEntry* _M_finish;
-    CInterfaceEntry* _M_end_of_storage;
-    unsigned long Compare;                       // +0x0c CKeyPairCompareLess (padded)
-    CInterfaceVector(const CInterfaceVector& other);   // 0x004CC290
-    ~CInterfaceVector() { if (_M_start) free(_M_start); }
-    CInterfaceEntry* begin() const { return _M_start; }
-    CInterfaceEntry* end() const { return _M_finish; }
-};
-CInterfaceEntry* CopyEntries_004cc290(const CInterfaceEntry* first, const CInterfaceEntry* last);   // allocate + copy
-// Stand-in for the vector copy ctor @ 0x004CC290 (a template instantiation in retail's TU): it sets the members itself,
-// so the local copy's address does not escape.
-#pragma auto_inline(off)
-__declspec(noinline) CInterfaceVector::CInterfaceVector(const CInterfaceVector& other)
-{
-    _M_start = CopyEntries_004cc290(other._M_start, other._M_finish);
-    _M_finish = _M_start + (other._M_finish - other._M_start);
-    _M_end_of_storage = _M_finish;
-    Compare = other.Compare;
-}
-#pragma auto_inline(on)
+#include "engine/ETCInterfaceType.h"
+#include "engine/CVectorMap.h"
+typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;   // both PDBs: CThing::Components
 class CThing {
 private:
     static CThingManager* PCurrentThingManager;      // 0x013B8A1C ?PCurrentThingManager@CThing@@0PAVCThingManager@@A (private static)
@@ -76,7 +58,7 @@ public:
     virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26();
     virtual bool DrawIsDrawable() const;         // slot 27 (+0x6c)
     unsigned char _pad04[0x44 - 0x04];
-    CInterfaceVector Components;                 // +0x44
+    CInterfaceMap Components;                 // +0x44
     unsigned char _pad54[0x94 - 0x54];
     unsigned char InitialisationStage : 3;       // +0x94
 };
@@ -84,9 +66,9 @@ void CThing::OnInitialActivate()
 {
     CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().OnActivateEntity(*this);
     InitialisationStage++;
-    CInterfaceVector components(Components);
-    for (CInterfaceEntry* it = components.begin(); it != components.end(); ++it) {
-        CTCBase* component = it->component;
+    CInterfaceMap components(Components);
+    for (CInterfaceMap::value_type* it = components.begin(); it != components.end(); ++it) {
+        CTCBase* component = it->second;
         if (!component->ToBeRemoved)
             component->OnInitialActivate();
     }

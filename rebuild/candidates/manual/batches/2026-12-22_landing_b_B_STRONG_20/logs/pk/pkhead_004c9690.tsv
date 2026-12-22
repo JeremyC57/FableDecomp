@@ -1,0 +1,10 @@
+# leaf ?InitialActivate@CThing@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0CDefPointer@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1CDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCDefPointer@@QBEPAVCThingBaseDef@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	??BCDefPointer@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CComponentVector@@QAE@XZ
+NEQ	NEQ	004cc290	a	strong	39	118	y	y	??0CComponentVector@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetPCurrentThingManager@CThing@@SIPAVCThingManager@@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?GetPBaseDef@CThing@@QBE?AUCDefPointer@@XZ

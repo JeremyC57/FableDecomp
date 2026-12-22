@@ -1,0 +1,140 @@
+addr       parity           behav  name
+0041d8e7   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+0041d8e7   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0041d8e7   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0041d8e7   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+0041d8e7   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0041d8e7   RELOCATION_MATCH PASS   GetMiscThingsDef
+0042b374   RELOCATION_MATCH PASS   CUIIconsDef>
+004c97b0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+004c97b0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+004c97b0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004c97b0   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+004c97b0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+004c97b0   RELOCATION_MATCH PASS   OnInitialActivate
+00530ec0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00530ec0   RELOCATION_MATCH PASS   LoadAndReturnDef
+006cf480   RELOCATION_MATCH PASS   InitWifeAtEndOfMarriageFrescoEndFadeIn
+0077cca0   RELOCATION_MATCH PASS   DoStopRunning
+00838bc0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00838bc0   WARN SHARED_HEADER_AVAILABLE CExperienceDef (engine/CExperienceDef.h)
+00838bc0   WARN SHARED_HEADER_AVAILABLE CTCHeroExperience (engine/CTCHeroExperience.h)
+00838bc0   WARN SHARED_HEADER_AVAILABLE CTCMultiStrike (engine/CTCMultiStrike.h)
+00838bc0   WARN SHARED_HEADER_AVAILABLE CTCWeapon (engine/CTCWeapon.h)
+00838bc0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00838bc0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00838bc0   WARN SHARED_HEADER_AVAILABLE CHitParameters (engine/CHitParameters.h)
+00838bc0   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+00838bc0   WARN SHARED_HEADER_AVAILABLE CTCBerserk (engine/CTCBerserk.h)
+00838bc0   WARN RELOC_NAME: ?GetPerHitDamageMultiplier@CTCMultiStrike@@QBEMXZ -> 007cca80 labelled 'CTCDivineWrath::GetDamageMultiplier'
+00838bc0   WARN RELOC_NAME: ?GetDamageMultiplier@CTCCharge@@QBEMXZ -> 0078be50 labelled '_global::GetMember_float0x28_0078be50'
+00838bc0   WARN RELOC_NAME: ?IsDecapitating@CTCCharge@@QBE_NXZ -> 0078bfc0 labelled 'CTCBerserk::ShouldAttackDecapitate'
+00838bc0   WARN RELOC_NAME: ?GetBaseMeleeDamage@CThing@@QAEMXZ -> 00662190 labelled 'CTCPhysicsBase::GetAirResistance'
+00838bc0   RELOCATION_MATCH PASS   GetMeleeHitParameters
+008abf80   RELOCATION_MATCH PASS   GetDef<CThingObjectDef>
+0094fff0   RELOCATION_MATCH PASS   ChooseHoverOrStrafeState
+00954cd0   RELOCATION_MATCH PASS   IsRunnable
+
+WINS: 10
+  0041d8e7 RELOCATION_MATCH NUISystem::CManager::?GetMiscThingsDef@CManager@NUISystem@@UAE?AV?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@XZ
+  0042b374 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCUIIconsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIIconsDef@NUISystem@@@@@Z
+  004c97b0 RELOCATION_MATCH CThing::?OnInitialActivate@CThing@@UAEXXZ
+  00530ec0 RELOCATION_MATCH NUISystem::CComponent::?LoadAndReturnDef@CComponent@NUISystem@@UBE?AV?$CDefPointer@$$CBVCUIDef@NUISystem@@@@XZ
+  006cf480 RELOCATION_MATCH CTCWife::?InitWifeAtEndOfMarriageFrescoEndFadeIn@CTCWife@@QAEXXZ
+  0077cca0 RELOCATION_MATCH CTCHighlightItem::?DoStopRunning@CTCHighlightItem@@IAEXXZ
+  00838bc0 RELOCATION_MATCH CThingGameObject::?GetMeleeHitParameters@CThingGameObject@@QBEXPAVCHitLocation@NHitLocations@@AAVCThing@@PAV4@ABVC3DVector@@3AAVCHitParameters@@@Z
+  008abf80 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z
+  0094fff0 RELOCATION_MATCH CAIStateGroup_JackDragon::?ChooseHoverOrStrafeState@CAIStateGroup_JackDragon@@AAE?AW4EDragonState@1@XZ
+  00954cd0 RELOCATION_MATCH CAIStateGroup_MazeTutorialBattleUseShield::?IsRunnable@CAIStateGroup_MazeTutorialBattleUseShield@@UAE_NXZ
+addr       parity           behav  name
+0041d98a   RELOCATION_MATCH PASS   GetIconsDef
+004c9560   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+004c9560   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+004c9560   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+004c9560   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+004c9560   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+004c9560   WARN SHARED_HEADER_AVAILABLE CTCDriverBase (engine/CTCDriverBase.h)
+004c9560   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+004c9560   WARN SHARED_HEADER_AVAILABLE CClass (engine/CClass.h)
+004c9560   RELOCATION_MATCH PASS   OnCreate
+004fe7f0   WARN SHARED_HEADER_AVAILABLE C2DCoordI (engine/C2DCoordI.h)
+004fe7f0   WARN SHARED_HEADER_AVAILABLE CGameMap (engine/CGameMap.h)
+004fe7f0   WARN SHARED_HEADER_AVAILABLE CMap (engine/CMap.h)
+004fe7f0   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+004fe7f0   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+004fe7f0   WARN RELOC_NAME: ?_M_erase@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@AAEXPAU?$_Rb_tree_node@D@2@@Z -> 00510da0 labelled '_unattributed::FreeTree_CTreeOwner_00510da0'
+004fe7f0   RELOCATION_MATCH PASS   GetSoundThemesUsedInCurrentRegion
+00594946   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00594946   RELOCATION_MATCH PASS   __linear_insert<CPriorityDefPair*, CPriorityDefPair, CContextSensitivePriorityCompare>
+0077cb60   RELOCATION_MATCH PASS   OnInitialActivate
+0077cd50   RELOCATION_MATCH PASS   FrameUpdate
+00858a20   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00858a20   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00858a20   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00858a20   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+00858a20   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00858a20   WARN RELOC_NAME: ?GetAnimManager@@YIPAVCManager@NAnimationEvents@@XZ -> 006f90b0 labelled 'NAnimationEvents::GetGameEventManager'
+00858a20   RELOCATION_MATCH PASS   SetupCombatInterrupts
+008abff0   RELOCATION_MATCH PASS   GetDef<CThingCreatureDef>
+009500e0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+009500e0   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+009500e0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+009500e0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+009500e0   WARN SHARED_HEADER_AVAILABLE CTCBoss (engine/CTCBoss.h)
+009500e0   WARN SHARED_HEADER_AVAILABLE CTCTargeted (engine/CTCTargeted.h)
+009500e0   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasScriptName (engine/CThingFilter_HasScriptName.h)
+009500e0   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+009500e0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+009500e0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+009500e0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+009500e0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_JackDragon (engine/CAIStateGroup_JackDragon.h)
+009500e0   RELOCATION_MATCH PASS   OnActivate
+0096a7a0   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasScriptName (engine/CThingFilter_HasScriptName.h)
+0096a7a0   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+0096a7a0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0096a7a0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0096a7a0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0096a7a0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0096a7a0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_WhisperRetreat (engine/CAIStateGroup_WhisperRetreat.h)
+0096a7a0   RELOCATION_MATCH PASS   IsRunnableLeaf
+
+WINS: 10
+  0041d98a RELOCATION_MATCH NUISystem::CManager::?GetIconsDef@CManager@NUISystem@@UAE?AV?$CDefPointer@VCUIIconsDef@NUISystem@@@@XZ
+  004c9560 RELOCATION_MATCH CThing::?OnCreate@CThing@@UAE_NXZ
+  004fe7f0 RELOCATION_MATCH CWorldMap::?GetSoundThemesUsedInCurrentRegion@CWorldMap@@QBEXAAV?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@Z
+  00594946 RELOCATION_MATCH std::??$__linear_insert@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@U12@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@0U10@VCContextSensitivePriorityCompare@@@Z
+  0077cb60 RELOCATION_MATCH CTCHighlightItem::?OnInitialActivate@CTCHighlightItem@@UAEXXZ
+  0077cd50 RELOCATION_MATCH CTCHighlightItem::?FrameUpdate@CTCHighlightItem@@UAEXXZ
+  00858a20 RELOCATION_MATCH CCombatActionBase::?SetupCombatInterrupts@CCombatActionBase@@IAEXXZ
+  008abff0 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z
+  009500e0 RELOCATION_MATCH CAIStateGroup_JackDragon::?OnActivate@CAIStateGroup_JackDragon@@UAEXXZ
+  0096a7a0 RELOCATION_MATCH CAIStateGroup_WhisperRetreat::?IsRunnableLeaf@CAIStateGroup_WhisperRetreat@@MAE_NXZ
+addr       parity           behav  name
+0042aeda   RELOCATION_MATCH PASS   CUIDef>
+004c9690   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+004c9690   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+004c9690   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+004c9690   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+004c9690   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+004c9690   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+004c9690   RELOCATION_MATCH PASS   InitialActivate
+00512e60   RELOCATION_MATCH PASS   GetDef<CSoundThemeDef>
+006a1270   RELOCATION_MATCH PASS   IsPrimarySlotFree
+0077cbe0   RELOCATION_MATCH PASS   DoStartRunning
+007b8680   RELOCATION_MATCH PASS   GetTankardName
+00894aa0   RELOCATION_MATCH PASS   BeginLoadingMesh
+008d99b0   RELOCATION_MATCH PASS   FrameUpdate
+00950a30   RELOCATION_MATCH PASS   ChooseIntoGroundState
+00972340   RELOCATION_MATCH PASS   HasHitsCausedRush
+
+WINS: 10
+  0042aeda RELOCATION_MATCH CDefinitionManager::??$GetDef@VCUIDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIDef@NUISystem@@@@@Z
+  004c9690 RELOCATION_MATCH CThing::?InitialActivate@CThing@@UAEXXZ
+  00512e60 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z
+  006a1270 RELOCATION_MATCH CTCCarrying::?IsPrimarySlotFree@CTCCarrying@@QBE_NXZ
+  0077cbe0 RELOCATION_MATCH CTCHighlightItem::?DoStartRunning@CTCHighlightItem@@IAEXXZ
+  007b8680 RELOCATION_MATCH CTCTavernTable::?GetTankardName@CTCTavernTable@@QAE?AVCCharString@@XZ
+  00894aa0 RELOCATION_MATCH CGameScriptInterface::?BeginLoadingMesh@CGameScriptInterface@@UBEXABVCCharString@@@Z
+  008d99b0 RELOCATION_MATCH CModeJackOfBladesDeath::?FrameUpdate@CModeJackOfBladesDeath@NCreatureMode@@UAEXXZ
+  00950a30 RELOCATION_MATCH CAIStateGroup_JackDragon::?ChooseIntoGroundState@CAIStateGroup_JackDragon@@AAE?AW4EDragonState@1@XZ
+  00972340 RELOCATION_MATCH CAIStateGroup_JackOfBladesStage1::?HasHitsCausedRush@CAIStateGroup_JackOfBladesStage1@@IAE_NXZ

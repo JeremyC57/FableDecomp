@@ -1,0 +1,7 @@
+# leaf ?GetTankardName@CTCTavernTable@@QAE?AVCCharString@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CDefReference@@QAE@PAVCTavernTableDef@@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??1CDefReference@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCDefReference@@QBEPAVCTavernTableDef@@XZ
+NEQ	NEQ	007b9700	a	strong	25	182	y	y	?GetSubDef_007b9700@CDefClassBase@@QAE_NPAUCDefPointer@@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?TakeTableDef@CTCTavernTable@@QAEPAVCTavernTableDef@@XZ

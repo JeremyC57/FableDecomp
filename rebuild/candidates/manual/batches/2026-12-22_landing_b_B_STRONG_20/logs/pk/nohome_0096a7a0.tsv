@@ -1,0 +1,17 @@
+??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCWhisperBattleDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??0?$CDefPointer@$$CBVCWhisperBattleDef@@@@QAE@W4ENullDef@@@Z
+??0CThingFilter_HasScriptName@@QAE@ABVCCharString@@@Z
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1CThingFilter_HasScriptName@@QAE@XZ
+??C?$CDefPointer@$$CBVCWhisperBattleDef@@@@QBEPBVCWhisperBattleDef@@XZ
+??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Assign@?$CDefPointer@$$CBVCWhisperBattleDef@@@@AAEXPAVCDefPointeeBase@@@Z
+?Get@?$CDefPointer@$$CBVCWhisperBattleDef@@@@QBEPBVCWhisperBattleDef@@XZ
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+?SetPItem@?$CIntelligentPointer@VCThing@@@@QAEXPAVCThing@@@Z
+?StatGetTypeName@CWhisperBattleDef@@SI?AVCCharString@@XZ

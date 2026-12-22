@@ -1,0 +1,11 @@
+# leaf ?GetIconsDef@CManager@NUISystem@@UAE?AV?$CDefPointer@VCUIIconsDef@NUISystem@@@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddReference@CIVCountedPointeeBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?DecRef@CIVCountedPointeeBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetRefCount@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0?$CDefPointer@VCUIIconsDef@NUISystem@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??0?$CDefPointer@VCUIIconsDef@NUISystem@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?RemoveReference@CIVCountedPointeeBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@VCUIIconsDef@NUISystem@@@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	98	-	n	n	?GetDef@CDefinitionManager@@QAE_NJPAV?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@@Z
+EQ	EQ	0042b374	a	strong	98	98	y	y	?GetDef@CDefinitionManager@@QAE_NJPAV?$CDefPointer@VCUIIconsDef@NUISystem@@@@@Z

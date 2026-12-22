@@ -1,0 +1,5 @@
+# leaf ?OnCreate@CThing@@UAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CComponentVector@@QAE@XZ
+NEQ	NEQ	004cc290	a	strong	39	118	y	y	??0CComponentVector@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetPCurrentThingManager@CThing@@SIPAVCThingManager@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?GetDefinitionManager@CThing@@QBEPAVCDefinitionManager@@XZ

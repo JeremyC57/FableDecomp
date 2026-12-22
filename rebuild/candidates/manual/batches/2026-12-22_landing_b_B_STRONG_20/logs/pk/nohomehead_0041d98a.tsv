@@ -1,0 +1,8 @@
+??0?$CDefPointer@VCUIIconsDef@NUISystem@@@@QAE@ABV0@@Z
+??0?$CDefPointer@VCUIIconsDef@NUISystem@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+??1?$CDefPointer@VCUIIconsDef@NUISystem@@@@QAE@XZ
+?AddReference@CIVCountedPointeeBase@@QAEXXZ
+?DecRef@CIVCountedPointeeBase@@QAEXXZ
+?GetRefCount@CIVCountedPointeeBase@@QBEJXZ
+?RemoveReference@CIVCountedPointeeBase@@QAEXXZ

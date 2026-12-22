@@ -1,4 +1,5 @@
 // CTCWife::InitWifeAtEndOfMarriageFrescoEndFadeIn() -- once the wedding fresco has faded in, the wife's def sub-def (CWifeDef) is fetched from her thing's def and a positive Dowry is paid into the living hero's CTCHeroStats
+// Leaf: ?InitWifeAtEndOfMarriageFrescoEndFadeIn@CTCWife@@QAEXXZ
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006CF480, 163 bytes (+13 int3). __fastcall, `ret`.
 // Callees: CDefClassBase::GetSubDef<CWifeDef>(CDefPointer<const CWifeDef>*) 0x006D3DC0 (manifest label names the
@@ -13,95 +14,54 @@
 //        ternary (the component lands straight in ecx) into the shared key word; AddMoney gets the re-read Dowry and true.
 //        The early return on a null owner def skips the release because the sub-def is known null.
 // Layout: CTCWife ParentThing +0x04; CThing PDef +0x70; CWifeDef Dowry +0x28 (PDB 40).
-#include "fable_compiler.h"
-class CDefPointeeBase { public:
-    virtual void v00();
-    virtual void Destroy();                     // slot 1
-    long m_refCount;                            // +0x04
-};
-template <class T> class CDefPointer { public:
-    T* Object;
-};
-class CWifeDef : public CDefPointeeBase { public:
-    unsigned char _pad08[0x28 - 0x08];
-    long Dowry;                                 // +0x28
-};
-class CDefClassBase : public CDefPointeeBase { public:
-    bool GetSubDef(CWifeDef** out); // 0x006D3DC0
-};
-void* Find_CDefClassBase_GetSubDef(const void* owner);   // stand-in callee of the stand-in body below
-#pragma auto_inline(off)
-__declspec(noinline) bool CDefClassBase::GetSubDef(CWifeDef** out)
-{
-    void* def = Find_CDefClassBase_GetSubDef(this);
-    if (!def)
-        return false;
-    *out = (CWifeDef*)def;
-    return true;
-}
-#pragma auto_inline(on)
-class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CThing {
-public:
-    unsigned char _pad00[0x20];
-    unsigned long m_presentBits[9];             // +0x20
-    CInterfaceMap m_interfaces;                 // +0x44
-    unsigned char _pad54[0x1c];
-    CDefPointer<CDefClassBase> PDef;            // +0x70
-    unsigned char _pad74[0x91 - 0x74];
-    unsigned char Flags91;                      // +0x91 bit 0 Dead
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::value_type* it = map->LowerBound(type);
-            *ppOut = (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
-            return true;
-        }
-        return false;
-    }
-};
-class CThingPlayerCreature : public CThing { };
-class CPlayer { public:
-    CThingPlayerCreature* GetPControlledCreature() const;               // 0x00487DC0
-};
-// CPlayerManager: the shared model engine/CPlayerManager.h (Ego_r.pdb CPlayerManager; the five accessors declared
-//   there with their retail addresses: GetPlayer 0x004498C0 / 0x00449910, GetMainPlayer 0x00449970 / 0x00449960,
-//   GetMainPlayerNumber 0x00449700).
+// B_STRONG_20 (2026-12-22): the row-local stand-ins the notes above mention are replaced by the shared headers; 0x006D3DC0 is called under the home row's own name.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CTHING_HASBASEDEF
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CPLAYERMANAGER
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_CTCWIFE
+#define FABLE_RETAIL_CTCHEROSTATS
+#define FABLE_RETAIL_CTCHEROSTATS_BRIBE
+#define FABLE_RETAIL_CTCHEROSTATS_ADDMONEY
+#define FABLE_RETAIL_STLP_VECTOR
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CWifeDef.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CTCWife.h"
 #include "engine/CPlayerManager.h"
-class CTCHeroStats { public:
-    void AddMoney(long amount, bool showMessage);   // 0x0057B327
-};
-class CTCBase
-{
-public:
-    virtual void v00();
-protected:
-    CPlayerManager& GetPlayerManager();   // 0x00686D40
-};
+#include "engine/CPlayer.h"
+#include "engine/CThingPlayerCreature.h"
+#include "engine/CTCHeroStats.h"
 
-class CTCWife : public CTCBase { public:
-    CThing* ParentThing;                         // +0x04
-    void InitWifeAtEndOfMarriageFrescoEndFadeIn();
-};
 void CTCWife::InitWifeAtEndOfMarriageFrescoEndFadeIn()
 {
-    CDefClassBase* thingDef = ParentThing->PDef.Object;
-    CWifeDef* def = 0;
-    if (thingDef) {
-        if (thingDef->GetSubDef(&def) && def->Dowry > 0) {
-            CThing* hero = GetPlayerManager().GetMainPlayer().GetPControlledCreature();
-            if (hero && !(hero->Flags91 & 1)) {
+    CDefPointer<const CWifeDef> def;
+    if (ParentThing->HasBaseDef()) {
+        if (ParentThing->PeekBaseDef().GetSubDef(&def) && def->Dowry > 0) {
+            CThingPlayerCreature* hero = GetPlayerManager().GetMainPlayer().GetPControlledCreature();
+            if (hero && !hero->IsDead()) {
                 CTCHeroStats* stats;
-                if (hero->GetInterface(&stats, 4))
+                if (hero->GetTC(&stats))
                     stats->AddMoney(def->Dowry, true);
             }
         }
-        if (def && --def->m_refCount == 0)
-            def->Destroy();
     }
 }

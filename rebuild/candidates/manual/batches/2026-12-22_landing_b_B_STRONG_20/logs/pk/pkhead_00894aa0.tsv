@@ -1,0 +1,11 @@
+# leaf ?BeginLoadingMesh@CGameScriptInterface@@UBEXABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?ReleaseDef@@YAXPAUCDefPointeeNative@@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@UCDefPointeeNative@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@UCThingObjectDefNative@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@UCThingObjectDefNative@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	?Reset@?$CDefPointer@UCThingObjectDefNative@@@@QAEXPAUCThingObjectDefNative@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@UCThingCreatureDefNative@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@UCThingCreatureDefNative@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	?Reset@?$CDefPointer@UCThingCreatureDefNative@@@@QAEXPAUCThingCreatureDefNative@@@Z
+NEQ	NEQ	008abf80	a	strong	112	104	y	y	?GetObjectDef@CDefinitionManagerMethods@@QAE_NABVCCharString@@AAV?$CDefPointer@UCThingObjectDefNative@@@@@Z
+NEQ	NEQ	008abff0	a	strong	112	104	y	y	?GetCreatureDef@CDefinitionManagerMethods@@QAE_NABVCCharString@@AAV?$CDefPointer@UCThingCreatureDefNative@@@@@Z

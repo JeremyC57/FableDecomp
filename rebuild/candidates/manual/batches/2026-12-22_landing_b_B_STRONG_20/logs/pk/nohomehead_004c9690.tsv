@@ -1,0 +1,8 @@
+??0CDefPointer@@QAE@ABU0@@Z
+??1CComponentVector@@QAE@XZ
+??1CDefPointer@@QAE@XZ
+??BCDefPointer@@QBE_NXZ
+??CCDefPointer@@QBEPAVCThingBaseDef@@XZ
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetPBaseDef@CThing@@QBE?AUCDefPointer@@XZ
+?GetPCurrentThingManager@CThing@@SIPAVCThingManager@@XZ
