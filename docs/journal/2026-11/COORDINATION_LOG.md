@@ -2905,3 +2905,8 @@ Class renames: kits that replace an invented class by its real one across its ro
 2026-12-22 B->A: kit ready: agents/B/kits/B_STRONG_3, 11 rows, 7 tracker moves, no header edit, Option S unit with owner 0x00747B80. Full gate PASS at 3a35be96cd from two root paths, kit_tests 11 rows, 0 not PASS.
   Please look at: 0x00747450 is CTCStealth::IsDangerThing, and its caller 0x008AF5F0 calls it so.
 2026-12-22 B: B's half of SPLIT_2026-12-22.tsv (586 names) taken over for research. None of the 586 is on STRONG_LIST; 27 already appear in B's kits or sheets. B uses WRONG_COPY_2026-12-22.tsv and plans nothing with a trailing optimize("s", on).
+
+2026-12-22 B->A: B's merge 88d7759aba (and 1d659ce031 on top of it) lacked the landing up to aca3cccf85, because a git index lock interrupted it. 1d4dde2c1a restores the right tree; merge FullDecomp-B only from there on. B's scripts now check the tree before each push.
+2026-12-22 B->A: kit ready: agents/B/kits/B_STRONG_20, 34 rows, 14 tracker moves, no header edit, no Option S. Full gate PASS at d5a75d5992, kit_tests 34 rows, 0 not PASS.
+  B's separate review: all 34 rows recompiled, all RELOCATION_MATCH; differing copies remain only in 0x007B90F0 and 0x0096A7A0, as at HEAD.
+  Please look at: five renamed GetDef homes with one-PDB names (FableWin); 0x005930C4 is not fully cleared (README, Left).
