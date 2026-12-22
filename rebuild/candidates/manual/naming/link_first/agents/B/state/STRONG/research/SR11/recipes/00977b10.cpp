@@ -1,0 +1,82 @@
+// Leaf: ?FindAndStoreBodyguards@CAIStateGroup_Guildmaster@@IAEXXZ
+#define FABLE_RETAIL_C2DBOXI_RADIUS_INITIALIZERS
+#define FABLE_RETAIL_CTCBOSS_SETHELPER
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK
+#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK_PROTECTED
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_CLIPAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_THISEND
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_CELL_BYTEOFFSET
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_TYPEDLOCAL
+#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
+#define FABLE_RETAIL_CTCMAPWHO
+#define FABLE_RETAIL_CTCMAPWHO_SEARCHID
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CAISTATEGROUP_GUILDMASTER
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CTCBase.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIBrain.h"
+#include "engine/CWorld.h"
+#include "engine/ThingAlive.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CGameDefinitionManager.h"
+class CTCMapwho;   // the default CTCMapwho.h path needs it before NThingMap::CMapwhoNode
+#include "engine/CTCMapwho.h"
+#include "engine/NThingMap_CThingMap.h"
+#include "engine/CThingSearchTools.h"
+#include "engine/CThingFilter_HasDefGlobalIndex.h"
+#include "engine/C2DBoxI.h"
+#include "engine/CTCBoss.h"
+#include "engine/CAIStateGroup_Guildmaster.h"
+
+void CAIStateGroup_Guildmaster::FindAndStoreBodyguards()
+{
+    std::vector<CThingAICreature*> guards;
+    long guard_def_index = CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_GUILDMASTER_BODYGUARD");
+    PeekThingSearchTools().GetAllThingsInRoughArea<CThingAICreature>(C2DBoxI(GetCreature().GetPos().ToC2DCoordI(), 55),
+        CThingFilter_HasDefGlobalIndex(guard_def_index), guards);
+    CTCBoss* ptc_boss;
+    GetCreature().GetTC(&ptc_boss);
+    for (unsigned long i = 0; i < guards.size(); ++i) {
+        if (IS_THING_ALIVE(guards[i]))
+            ptc_boss->SetHelperCreature(*guards[i]);
+    }
+}

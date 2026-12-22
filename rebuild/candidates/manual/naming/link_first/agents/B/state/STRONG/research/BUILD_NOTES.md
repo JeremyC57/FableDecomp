@@ -1,0 +1,55 @@
+# Notes for the builders (main)
+- SR1 ROUTES.tsv / README.md still list three rulings as pending: all three are settled, see SHARED.md. Do not run SR1/tools/mkprop.py (it would undo PROVEN on 00593800 / 0059382b).
+- 0057a3a2 (marriage group): the copy in 00580928 equals retail, but comdat_cmp against the home was NOT run. The kit must show IDENTICAL before the home becomes pick-any (rule 3).
+- SR12: 007a16f0 and 004fe630 are not solved: not for a kit. TARGETSORT keeps one differing copy (007f9660) that landed 008098b0 already emits: say so in the README.
+- On hold for A's answer: strong copy constructors 00592d97, 009f69b0, 00f28ba0 (SR2).
+- SR3 R1: 0061a8a0 strong to pick-any: allowed (rule 3 form (b): guarded header body + address helper; copies must be comdat_cmp IDENTICAL).
+- SR3 R2: 006eff60 implicit CProng copy constructor: same open question as SR2's three; on hold for A.
+- SR3 R3: 005c2086 ??0CCategory@@ -> ??0CCategory@NInventory@@: a constructor class rename; asked A (class-rename trial). On hold.
+- SR3 R4: CreateActiveEntityScript stays PROTECTED (every landed CEntityScriptBinding<T> override is MAE). Do not make it public. For caller 00cb8960 use a guarded add-only `friend` opt-in instead: access and mangling stay as they are. Untried: regrade.
+- SR3 0052c300 group: re-port 0052bca0 in the same kit (its table line binds ??4?$CArray@E@@ to 005295b0, whose self is vector<unsigned char>::operator=).
+- SR3 / SR4 / SR1 header patches use different path prefixes: apply by header, not blindly; main merges them.
+- cl.exe can hang under wine on a hit `#error`: run a preprocessor pass (/EP) on a new source first.
+- SR8 ruling 1, 007363a0 (Option S unit, owner 007355f0): acceptable. Its two differing copies are the ones the landed owner already emits. List both in the README. First kits of the Option S form get a review by main.
+- SR8 ruling 2, nine GetDef<T> homes: allowed. Explicit instantiation of a shared-header template stays outside rule 3 (EXTRA_RULES line 1187; landed precedents 006a3060, 0079bd80).
+- SR8 nine new headers: classes are in the PDB name sets. CTCSmokeGenerator.h and the three without a size assert need the size / member check against struct_layouts before they ship.
+- Before each kit run hidden_binders.py and grep HIDDEN.tsv for the kit's homes: rows that use a wrong spelling outside their graded function are not in bind.tsv (004ae8a0 was found this way).
+- SR11, 0056be00: acceptable. Its three differing copies (004855a3, 00485aa7, 00485d25) are the ones landed 00621720 already emits (compiled and compared by main). Say so in the README.
+- SR11, libpk names 00c17740 `PKCAutoDelete<CBankData>::GetChecked` and 00c32160 `PKCTRArray::FindValueIndex`: accepted as DESCRIPTIVE; both classes are already landed spellings. Each needs its descriptive_names.tsv line.
+- SR11, GetEvent 008d48f0 / 008d49b0 (unit with 008d1130): on hold. EXTRA_RULES line 1327 makes these rows wait for their own proposal; asked A.
+- SR11, recipes/homes/ (8 pick-any homes): graded by main, all RELOCATION_MATCH with no NEQ copy.
+- SR11 listed pending unlanded kits that hold its callers (00502170: P2_BF_1, CX1_PDBSELF_2; 0056be00: P4A_R11B2, LF6_CPCALL_2; 00c322e0 / 00c32470 / 00c32cd0: CX_D8_PKCTROperations_1; 008d1130: P4A_E3A). Ask A which still count before claiming.
+- Header patches use absolute paths ($S/sr/SRn/x/...): apply with `patch -p6` (SR11) or by header; `git apply --check` fails on the path only.
+- RIGHT_COPIES.tsv (right_copies.py, 1 s): landed objects that define a copy of a home under its RIGHT name; bind.tsv and HIDDEN.tsv do not show them. Most are ordinary pick-any copies. Before a kit changes a home's body, strength or name,
+  list its rows there and show with comdat_cmp that they equal the new home; a strong copy in another row is a duplicate definition and joins the kit. SR11 found two unequal ones: 0095b820 (of 008e3eb0, recipe ready), 0096c2e0 (of 0056d050, untried).
+- SR11 final: 006e94d0 is NOT closed (it holds a strong GetRing); kit RING needs claims 006e93c0, 006e89b0, 006f2c00, 006f2de0. Its headers.patch applies with -p1.
+- OPTION S UNITS, ALL LANES: owner rule "Parents first" (EXTRA_RULES ~1100): a home becomes a thin row only after a declaration kit has cleared the parent's own strong duplicate copies, and that kit has LANDED. For each unit first grade the owner row alone and list its strong
+  duplicates; none = say so in the README and go on. The first three Option S kits get a look by A before queueing.
+- SR10 ruling 1, unit owners: LHSTRING 00563480, PARTICLESYSTEM 00af5430, SHAPEMANAGER 007624e0, CAMERATOOLS 00877840: fine as proposed, under Parents first. LHSTRING is not compiled as a unit yet: compile it before planning a kit.
+- SR10 ruling 2, ~CDecal 00af7c10 pick-any header body: allowed as rule 3 form (b), if every copy is comdat_cmp IDENTICAL.
+- SR10 ruling 3, opt-ins named after another row: reuse them as they are, no alias (one opt-in, one meaning).
+- SR10 ruling 4, 0042bef2: keep ?find@?$map@VCCharString@@J... (its binding line and binder 0041e6d3 already use it; one address, one name). D1 stands for tree finds. 0042bef2 is outside the list: claim it.
+- SR10: 006e93c0 is solved by SR11/recipes/006e93c0.cpp (kit RING). 0092c5a0, 0090ca60, 005bf77d stay open. push_back rows that still use row-local models of a class with a header must move to the header first. 00af5770 / 00af58d0: same case as SR5 ruling 1.
+- SR5 ruling 1, 0063e950 and 00af56e0: acceptable. Main compiled landed 0063fd40 and 00af5090: they already emit exactly those copies. Say so in the README.
+- SR5 ruling 2, 009f03b0: try one declaration-only CCharString operator< opt-in first. If that does not match, the two unreferenced copies (0042aab3, 009e6530) are acceptable: landed 00490be0 emits both. Its landed object does not, so the README must list them as new.
+- SR5 ruling 3, strong homes 00ac0e50, 00ac0ee0, 00af5090 to pick-any: allowed (rule 3), copies must be comdat_cmp IDENTICAL.
+- 00af5090 / 00af5430 / 00af7c10 (SR5 PARTICLE, SR10 PARTICLESYSTEM) are the same source file family: one builder takes both.
+- Coordination with A is through docs/journal/2026-11/COORDINATION_LOG.md ONLY (A's request, 2026-12-22). Main sends no messages to A's session, kit-ready notices included.
+- SR6, libpk/PKCAutoDelete.h exists twice (SR6 and SR11 wrote different ones). Use SR11's (accessors defined after the class, no noinline attribute), add GetChecked / Release users of SR6 to it and regrade 00c2f070, 00c2f190, 00c2f2b0 on it. One builder takes all libpk kits. CThingFilter_HasFreeActionPoint.h is the same file in both: land once.
+- char_traits (settled 2026-12-22, replaces SR6's note): retail's spelling is `class` (V). STLport 4.6.2 stlport/stl/char_traits.h lines 207/213/248 declare `class char_traits`; the PDBs' `struct` (U) is Dinkumware's. stlport/fable_string.h stays as it is. SR6's proposals for 0055ecb0 and 0083ebd0 must be built with V?$char_traits, not U. Only the imported msvcp names (`__imp_...`) are U. Hold 0083ee10 and the 0083ebd0 group until A agrees to the small U -> V kit.
+- SR6, a register kept across a call means the callee was an ordinary function of the same TU: try an Option S unit, not a pick-any home. SR6 / SR10 both touch 0055ecb0, 005615c0: one builder.
+- SR6 open: 008a89d0, 0092e950. TRIED_DIFF: 00599d5c, 005dd440, 005e3c60 (one differing copy each).
+- SR7 ruling 1, 004b96f0 <-> 004b8940 swap: the bodies are the same code (main checked: both call 004b8050 and 00bfea14), so only callers and neighbours decide. HOLD; asked in the log. Caller 00944730 waits.
+- SR7 ruling 2, 00567560 -> vector<char> fill constructor: outside the list, claim it with BYTEVECTOR_FILL.
+- SR7 ruling 3, FableTextureLayerRecord: do NOT ship it (an invented record that stands in for pair<long, CTextureLayer>); leave copies 00720270 / 00720310 declared only and regrade.
+- SR7 ruling 4, CTCHEROMORPH thin rows: Parents first applies (see above). Ruling 5, 00c37bd0: stays OPEN, no name found.
+- SR9: five strong homes (0040efb0, 0040fe60, 00452335, 007e3820, 0069ce80) to pick-any by explicit instantiation of a shared-header template: allowed, outside rule 3. Build scalar_readers first; 006c9e40 (deed) goes with it or after it.
+- SR9 camera unit (owner 0069ae80, five thin rows): Parents first applies.
+- SR9: 0071da70 (tattoo) uses SR1's opt-in for 0071d7c0: one builder takes both.
+- hidden_binders.py no longer counts a caller spelling that equals the proposal (bug found by SR9): 31 lines remain, was 125.
+- 2026-12-22 OWNER: implicit copy constructors are allowed under the four conditions of the implicit-destructor decision (EXTRA_RULES, "Extended to copy constructors"). 00592d97, 009f69b0, 00f28ba0 and 006eff60 are released: compiler-generated in both PDBs (checked by A and by main). Cite the conditions per row.
+- Messages to A are allowed again (owner, 2026-12-22), "kit ready" notices included. Only main sends them. Lasting questions also go in COORDINATION_LOG.md.
+- MERGED HEADERS: $S/sr/merge/x/rebuild/include holds all twelve lanes' header changes together (merge_headers.sh). Build kits from it, not from a lane's own patch. One opt-in per device: use FABLE_RETAIL_CDEFPOINTER_CCREATUREDEF_SIZE_BODY (not _HANDLE_SIZE_BODY),
+  FABLE_RETAIL_CDEFPOINTER_CEXPRESSIONDEF_SIZE_BODY (not _RELEASE_SIZE_BODY), FABLE_RETAIL_CANIMFILTERNOGROUP_DTOR_SIZE_BODY (not _SIZE_DTOR). MERGED_CHECK.tsv says which recipes were regraded on it and how.
+- Gate step 6b lesson (B_STRONG_1): a caller moved to the shared headers can start emitting a pick-any copy of a destructor whose home row is strong. Before a gate, check each new pick-any symbol of the edited rows against self_symbols homes that are strong.
+- New pre-check steps (A, 2026-12-22): kit_tests.py KIT -> logs/kit_tests.log, last line `0 not PASS`; step 3b residual binders.

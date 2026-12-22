@@ -1,0 +1,14 @@
+// Leaf: ?GetSupportedTypes@CEnginePrimitiveManagerLines@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+#define FABLE_RETAIL_CENGINEPRIMITIVETYPELIST_ADD
+#include "stlport/fable_containers.h"
+#include "engine/CEnginePrimitiveTypeList.h"
+
+// No engine header has this class yet: a kit needs one first (this trial only shows that the body shape matches).
+class CEnginePrimitiveManagerLines { public: virtual void GetSupportedTypes(CEnginePrimitiveTypeList& types) const; };
+
+void CEnginePrimitiveManagerLines::GetSupportedTypes(CEnginePrimitiveTypeList& types) const
+{
+    types.Add(ENGINE_PRIMITIVE_LINE);
+}

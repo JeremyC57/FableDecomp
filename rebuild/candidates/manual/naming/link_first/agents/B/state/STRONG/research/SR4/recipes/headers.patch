@@ -1,0 +1,214 @@
+--- a/rebuild/include/engine/CAnimationEntry.h	2026-12-21 23:51:26.079614579 +0000
++++ b/rebuild/include/engine/CAnimationEntry.h	2026-12-22 00:39:07.947784697 +0000
+@@ -70,12 +70,31 @@
+     // 0x005DBFD0). Declaration only.
+     void GetRotationInAnimation(float& rotation) const;       // 0x005DBFD0
+ #endif
++#ifdef FABLE_RETAIL_CANIMATIONENTRY_DTOR_DECL
++    // Opt-in (rows 0x00454404 / 0x005E2B30): Ego_r.pdb 0x00454F4A + FableWin.pdb 0x019F5FC4 ??1CAnimationEntry@@QAE@XZ, called out of line at
++    // 0x00451C89 (retail 0x00450BBA, 26 bytes: the Components pointer's release). Declaration only: no layout change.
++    ~CAnimationEntry();                                        // 0x00450BBA
++#endif
+     long                                   BankIndex;     // +0x00
+     CDefString                             AnimName;      // +0x04
+     CDefString                             GroupName;     // +0x08
+     CIVCountedPointer<CAnimComponentMap>   Components;    // +0x0c
+ };
+ FABLE_STATIC_ASSERT_AT(58, sizeof(CAnimationEntry) == 0x10);
++#ifdef FABLE_RETAIL_STLP_DESTROY_AUX_PAIR_ULONG_CANIMATIONENTRY_SIZE_BODY
++// Opt-in (row 0x005E2B30 vector<pair<unsigned long, CAnimationEntry> >::reserve). Fidelity: scaffolding, not retail; the per-type form of
++// FABLE_RETAIL_STLP_DESTROY_AUX_PAIR_LONG_CCHARSTRING_SIZE_BODY (stlport/fable_containers.h). Retail kept the 37-byte range destroy
++// 0x00454404 of a size-optimised TU. The reserve needs the body visible (the tag temporary sits in a dead argument slot); this explicit
++// specialization compiles the same STLport body under optimize("s"), so the row's pick-any copy equals its home. Include
++// stlport/fable_containers.h first, with FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL; no row-head optimize pragma before this include.
++#pragma optimize("s", on)
++namespace std {
++template<> inline __declspec(noinline) void __fastcall __destroy_aux<pair<unsigned long,CAnimationEntry>*>(pair<unsigned long,CAnimationEntry>* first,pair<unsigned long,CAnimationEntry>* last,const __false_type&) {
++    for(;first!=last;++first) first->~pair<unsigned long,CAnimationEntry>();   // _Destroy(&*first)
++}
++}
++#pragma optimize("", on)
++#endif
+ #if defined(FABLE_RETAIL_CANIMATIONENTRY_GETCOMPONENT) && defined(FABLE_RETAIL_CANIMATIONENTRY_GETCOMPONENT_BODY)
+ // p25E opt-in (row 0x00859EF0 CCombatActionBase::OnAnimationLoaded): the GetComponent<T> template body, visible in the TU as Lionhead's
+ // header template was (retail calls the instances out of line: 0x00669CB0 <CAnimComponentCombatHandedness>, 0x00738A00
+--- a/rebuild/include/engine/CFillListIfPlayerStart.h	1970-01-01 00:00:00.000000000 +0000
++++ b/rebuild/include/engine/CFillListIfPlayerStart.h	2026-12-22 00:19:30.822301303 +0000
+@@ -0,0 +1,18 @@
++#ifndef FABLE_ENGINE_CFILLLISTIFPLAYERSTART_H
++#define FABLE_ENGINE_CFILLLISTIFPLAYERSTART_H
++// Rows 0x0048D5C0 / 0x0048D0D0. Ego_r.pdb CFillListIfPlayerStart, 4 bytes: vector<CThingHolySite*>& Sites +0x0. FableWin.pdb 0x01ACFCF0
++// ??0CFillListIfPlayerStart@@QAE@AAV?$vector@PAVCThingHolySite@@...@Z and 0x01AD9160 ??RCFillListIfPlayerStart@@QAEXPAVCClass@@@Z,
++// both expanded in retail (the for_each over the thing manager's list<CClass*>). Needs FABLE_RETAIL_CTHINGHOLYSITE_ISPLAYERSTART.
++#include "stlport/fable_containers.h"
++#include "engine/CThingHolySite.h"
++class CFillListIfPlayerStart {
++    std::vector<CThingHolySite*>& Sites;
++public:
++    CFillListIfPlayerStart(std::vector<CThingHolySite*>& sites) : Sites(sites) { }
++    void operator()(CClass* thing) {
++        CThingHolySite* site = static_cast<CThingHolySite*>(thing);
++        if (site->IsPlayerStart())
++            Sites.push_back(site);
++    }
++};
++#endif
+--- a/rebuild/include/engine/CLipSyncFrameData.h	2026-12-21 23:51:26.127614582 +0000
++++ b/rebuild/include/engine/CLipSyncFrameData.h	2026-12-22 00:37:26.547362199 +0000
+@@ -41,5 +41,15 @@
+  CArray<CLipSyncPhoneme> Phonemes;
+ };
+ FABLE_STATIC_ASSERT_AT(20, sizeof(CLipSyncFrameData)==12);
++#if defined(FABLE_RETAIL_STLP_DESTROY_AUX_CLIPSYNCFRAMEDATA_NOINLINE) && defined(_MSC_VER)
++// Opt-in (row 0x00A440F0, home 0x00A43F80): the range destroy of CLipSyncFrameData kept out of line and visible, while the nested
++// vector<CLipSyncPhoneme> destroy still expands. FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL would keep both out of line. The body is
++// the STLport one, token for token. Needs FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL before stlport/fable_containers.h.
++namespace std {
++template<> inline __declspec(noinline) void __fastcall __destroy_aux<CLipSyncFrameData*>(CLipSyncFrameData* first,CLipSyncFrameData* last,const __false_type&) {
++    for(;first!=last;++first) _Destroy(&*first);
++}
++}
++#endif
+ #endif
+ #endif
+--- a/rebuild/include/engine/CMeleeCombatAbilityDef.h	2026-12-21 23:51:26.131614582 +0000
++++ b/rebuild/include/engine/CMeleeCombatAbilityDef.h	2026-12-22 00:25:52.680169089 +0000
+@@ -26,6 +26,11 @@
+     CHeroAbilityStatPackage StatsNeeded;
+     long ComboMultiplierLowerBound;
+     long ComboMultiplierUpperBound;
++#ifdef FABLE_RETAIL_CMELEECOMBATABILITYDEF_ISABILITYVALID
++    // Opt-in (row 0x00736590): Ego_r.pdb 0x0090EB90 + FableWin.pdb 0x02ADDD00 ?IsAbilityValid@CMeleeCombatAbilityDef@@QBE_NABVCThing@@@Z, out of line in
++    // retail (0x008E7040). Declaration only: no layout change.
++    bool IsAbilityValid(const class CThing& thing) const;
++#endif
+ #ifdef FABLE_RETAIL_CMELEECOMBATABILITYDEF_ALLOC
+ // Opt-in (agent DEF, 2026-12-06, row 0x004625E2 CMeleeCombatAbilityDef::Alloc): the static allocator ?Alloc@CMeleeCombatAbilityDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+ // Declaration only (elaborated `class`: needs no include); no layout change.
+--- a/rebuild/include/engine/CScriptConversation.h	2026-12-21 23:51:26.151614583 +0000
++++ b/rebuild/include/engine/CScriptConversation.h	2026-12-22 00:14:31.115562565 +0000
+@@ -59,6 +59,12 @@
+ #ifdef FABLE_RETAIL_SCRIPT_CONVERSATION_UPDATE_PASS31
+ class CScriptConversation::CConversationLine {
+ public:
++#ifdef FABLE_RETAIL_CSCRIPTCONVERSATION_LINE_CTOR
++    // Opt-in (row 0x006E58A0 CScriptConversation::AddLineToConversation): Ego_r.pdb ??0CConversationLine@CScriptConversation@@QAE@JJABVCCharString@@_N@Z
++    // (Ego_r 0x0070EAA0), inline in retail (0x006E5900: the two indices, the string copy 0x0099EC30, the flag byte). No layout change.
++    CConversationLine(long person_speaking, long person_spoken_to, const CCharString& line_to_say, bool show_subtitle)
++        : PersonSpeaking(person_speaking), PersonSpokenTo(person_spoken_to), LineToSay(line_to_say), ShowSubtitle(show_subtitle) { }
++#endif
+     long PersonSpeaking;
+     long PersonSpokenTo;
+     CCharString LineToSay;
+--- a/rebuild/include/engine/CScriptThing.h	2026-12-21 23:51:26.151614583 +0000
++++ b/rebuild/include/engine/CScriptThing.h	2026-12-22 00:18:18.858907027 +0000
+@@ -137,7 +137,13 @@
+ #ifndef FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_ASSIGNMENT
+     CScriptThing& operator=(const CScriptThing&);                        // 0x008AB980
+ #endif
++#ifdef FABLE_RETAIL_CSCRIPTTHING_INLINE_EQUAL
++    // Opt-in (rows 0x008AB5D0 / 0x008A80F0): retail std::__find<CScriptThing*, CScriptThing> expands operator== (0x008AAE20) in place:
++    // the virtual slot 78 call on the imp objects.
++    bool operator==(const CScriptThing& other) const { return PImp->IsEqualTo(*other.PImp); }
++#else
+     bool operator==(const CScriptThing&) const;                          // 0x008AAE20
++#endif
+     bool operator!=(const CScriptThing&) const;                          // 0x008AAE40
+     void SetImplementation(CCountedPointer<CScriptThing>);               // Ego_r.pdb / FableWin.pdb
+ #ifdef FABLE_RETAIL_CSCRIPTTHING_ORIGINAL_ACCESS
+--- a/rebuild/include/engine/CTCCreatureOpinionOfHero.h	2026-12-21 23:51:26.163614584 +0000
++++ b/rebuild/include/engine/CTCCreatureOpinionOfHero.h	2026-12-22 00:32:33.845489170 +0000
+@@ -135,6 +135,11 @@
+ #endif
+ 
+ class CTCCreatureOpinionOfHero : public CTCBase {
++#ifdef FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SETHEROOPINIONENEMY
++    // Opt-in (row 0x0076D1B0): Ego_r.pdb 0x0058F640 + FableWin.pdb 0x01F44290 ?SetHeroOpinionEnemy@CTCCreatureOpinionOfHero@@QAEX_N@Z, out of
++    // line in retail (0x006815D0). Declaration only: no layout change.
++public: void SetHeroOpinionEnemy(bool enemy);
++#endif
+ #ifdef FABLE_RETAIL_AI_CREATURE_ONHIT_PASS29
+ public: bool OnHit(bool);
+ #endif
+--- a/rebuild/include/engine/CTCEnemy.h	2026-12-21 23:51:26.163614584 +0000
++++ b/rebuild/include/engine/CTCEnemy.h	2026-12-22 00:14:51.908192015 +0000
+@@ -31,6 +31,10 @@
+     static bool FABLE_FASTCALL AreThingsEnemies(const CThing& thing1, const CThing& thing2);   // 0x0076D2F0
+ #endif
+     void SetFaction(const CCharString& faction);
++#ifdef FABLE_RETAIL_CTCENEMY_ADDENEMYTHING
++    // Opt-in (row 0x0076D1B0): FableWin.pdb ?AddEnemyThing@CTCEnemy@@QAEXPBVCThing@@@Z (the landed self row). Declaration only.
++    void AddEnemyThing(const CThing* enemy);                                  // 0x0076D1B0
++#endif
+ #ifdef FABLE_RETAIL_CTCENEMY_ADDALLYTHING
+     // Opt-in (NF124, q6326): Ego_r.pdb 0x0077B360 + FableWin.pdb 0x02606170 ?AddAllyThing@CTCEnemy@@QAEXABVCThing@@@Z = retail 0x0076D270
+     // (landed self row; CTCSummonSpell::CreateMinion 0x0079ACC0 binds it).
+--- a/rebuild/include/engine/CThingHolySite.h	2026-12-21 23:51:26.179614585 +0000
++++ b/rebuild/include/engine/CThingHolySite.h	2026-12-22 00:19:30.837063466 +0000
+@@ -21,6 +21,10 @@
+     unsigned char PlayerStart; // +d4, original sole trailing member; native totald8
+     unsigned char _pad_0xd5[3];
+ public: static CClass* __fastcall Alloc();
++#ifdef FABLE_RETAIL_CTHINGHOLYSITE_ISPLAYERSTART
++    // Opt-in (row 0x0048D5C0): FableWin.pdb 0x01AD91B0 ?IsPlayerStart@CThingHolySite@@QBE_NXZ, expanded in retail (`mov cl,[eax+0D4h] ; test cl,cl`).
++    bool IsPlayerStart() const { return PlayerStart != 0; }
++#endif
+ #ifdef FABLE_RETAIL_CTHINGHOLYSITE_DEFINITION
+     // Retail opt-in (agentNF9, rows 0x0083BAB0 / 0x0083BB40 / 0x0083BBA0). Spellings: Ego_r.pdb / FableWin.pdb `@CThingHolySite@@`;
+     // CThingHolySite vtable 0x012452DC slot 3 SerialiseGameState 0x0083BB40, slot 4 ConstructFromLevelScript 0x0083BBA0 (the catalog's
+--- a/rebuild/include/engine/CVertexGroupBlockOptimiser.h	2026-12-21 23:51:26.183614585 +0000
++++ b/rebuild/include/engine/CVertexGroupBlockOptimiser.h	2026-12-22 00:17:33.567349554 +0000
+@@ -19,7 +19,12 @@
+     // B1 opt-in (kit B_TREEITER_1, row 0x00ADAE60, the map iterator's operator--): the nested CGroupInfo that Ego_r.pdb / FableWin.pdb name in
+     // map<unsigned long, CVertexGroupBlockOptimiser::CGroupInfo> (class key V, pdb_class_keys.tsv). Declaration only; no layout change.
+ public:
++#ifdef FABLE_RETAIL_CVERTEXGROUPBLOCKOPTIMISER_CGROUPINFO_BODY
++    // Nested opt-in (row 0x00ADBA40): Ego_r.pdb members and 8-byte size; FableWin 0x034FE040 ??0CGroupInfo@CVertexGroupBlockOptimiser@@QAE@XZ.
++    class CGroupInfo { public: CGroupInfo() : Count(0), BlockIndex(-1) { } unsigned long Count; long BlockIndex; };
++#else
+     class CGroupInfo;
++#endif
+ private:
+ #endif
+     CVertexGroupBlockList InputList;
+--- a/rebuild/include/stlport/fable_algorithm.h	2026-12-21 23:51:26.221987887 +0000
++++ b/rebuild/include/stlport/fable_algorithm.h	2026-12-22 00:14:51.909600573 +0000
+@@ -372,7 +372,13 @@
+ // `ret 0Ch`); the row calls find at one site and __find directly where find is expanded. Needs the list iterator's category typedef
+ // (FABLE_RETAIL_STLP_FIND_IF_INPUT in stlport/fable_containers.h).
+ template <class _InputIter, class _Tp>
++#if defined(FABLE_RETAIL_STLP_FIND_INPUT_NOINLINE) && defined(_MSC_VER)
++// Nested opt-in (row 0x0076D1B0 CTCEnemy::AddEnemyThing): the same body, visible but called out of line (0x0076D5D0, `ret 0Ch`), as the
++// random-access FABLE_RETAIL_STLP_FIND_NOINLINE_BODY above: c2 then homes the empty tag on the live `enemy` slot.
++__declspec(noinline) _InputIter __fastcall __find(_InputIter __first, _InputIter __last, const _Tp& __val, const input_iterator_tag&) {
++#else
+ inline _InputIter FABLE_FASTCALL __find(_InputIter __first, _InputIter __last, const _Tp& __val, const input_iterator_tag&) {
++#endif
+     while (__first != __last && !(*__first == __val))
+         ++__first;
+     return __first;
+--- a/rebuild/include/stlport/fable_containers.h	2026-12-21 23:51:26.221987887 +0000
++++ b/rebuild/include/stlport/fable_containers.h	2026-12-22 00:45:22.510773318 +0000
+@@ -3375,6 +3375,22 @@
+         __insertion_sort(__first,__last,__comp);
+ }
+ #endif
++#if defined(FABLE_RETAIL_STLP_VECTOR_BASE_FLOAT_SIZE_BODY) && !defined(FABLE_RETAIL_PALETTE_VECTOR_BASE_SIZE_PASS30)
++// Opt-in (row 0x00889CB0). Fidelity: scaffolding, not retail. The float half of FABLE_RETAIL_PALETTE_VECTOR_BASE_SIZE_PASS30 alone: retail kept
++// the /Os _Vector_base<float> 0x00450E3A but the /O2 _Vector_base<long> 0x0050FA40. No row-head optimize pragma before this header.
++#ifdef _MSC_VER
++#pragma optimize("s",on)
++#endif
++template<> inline _Vector_base<float,allocator<float> >::_Vector_base(size_t n,const allocator<float>& a)
++        : _M_start(0), _M_finish(0), _M_end_of_storage(a,0) {
++        _M_start=_M_end_of_storage.allocate(n);
++        _M_finish=_M_start;
++        _M_end_of_storage._M_data=_M_start+n;
++    }
++#ifdef _MSC_VER
++#pragma optimize("",on)
++#endif
++#endif
+ #ifdef FABLE_RETAIL_GET_OPINIONS_PASS30
+ // The original float storage and fill constructors use the size-optimised native owners.
+ #ifdef _MSC_VER

@@ -1,0 +1,395 @@
+--- a/rebuild/include/engine/CAIStateGroupBase.h
++++ b/rebuild/include/engine/CAIStateGroupBase.h
+@@ -72,6 +72,10 @@
+ #ifdef FABLE_RETAIL_CAISTATEGROUPBASE_WAITMESSAGE
+     template<class Filter> EAIActionReturn AIAction_WaitForMessageCallback(EAIActionRepeat,const Filter&,const CMessageEvent**);
+ #endif
++#ifdef FABLE_RETAIL_CAISTATEGROUPBASE_WAITFORMESSAGE
++    // Opt-in (SR10, row 0x0097D360): Ego_r.pdb 0x00848110 / FableWin.pdb 0x02893350, protected, out of line in retail. Declaration only.
++    EAIActionReturn AIAction_WaitForMessage(EMessageEventType type, const CThingCreatureBase* originator, long timeout);   // 0x0097D360
++#endif
+ 
+ #ifdef FABLE_RETAIL_APPRENTICE_PRACTICE_PASS29
+ protected: void CreateItem(const CCharString&, const CCharString&);
+--- a/rebuild/include/engine/CAIStateGroup_MinionReactToNoise.h
++++ b/rebuild/include/engine/CAIStateGroup_MinionReactToNoise.h
+@@ -14,6 +14,9 @@
+ // Members: the flat model's lines below, same offsets (asserts). Slot order checked against retail by an emitted-vftable probe (NF330 NOTES).
+ // Needs (defined by the including row, above its first #include): FABLE_RETAIL_CAISTATEGROUPBASE, FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS.
+ #include "engine/CAIStateGroupBase.h"
++#ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONREACTTONOISE_NOISEPOSITION
++#include "engine/C3DVector.h"
++#endif
+ class CAIBrain;
+ class CCharString;
+ class CThingAICreature;
+@@ -35,9 +38,13 @@
+     virtual bool IsRunnable();                                            // slot 11 0x0091CDC0 ?IsRunnable@CAIStateGroup_MinionReactToNoise@@UAE_NXZ
+     virtual void Update();                                                // slot 12 0x0091CCC0 ?Update@CAIStateGroup_MinionReactToNoise@@UAEXXZ
+ public:
++#ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONREACTTONOISE_NOISEPOSITION
++    C3DVector     NoisePosition;                             // +0x14 (SR10, row 0x0091CDC0: the member as Ego_r.pdb types it; same offsets)
++#else
+     float         NoisePosition_X;                           // +0x14 C3DVector::X
+     float         NoisePosition_Y;                           // +0x18 C3DVector::Y
+     float         NoisePosition_Z;                           // +0x1c C3DVector::Z
++#endif
+     bool          InvestigatingNoise;                        // +0x20
+     bool          FoundNoiseMaker;                           // +0x21
+     unsigned char _pad_0x22[0x2];                            // +0x22
+@@ -45,9 +52,11 @@
+ };
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionReactToNoise) == 0x28);
++#ifndef FABLE_RETAIL_CAISTATEGROUP_MINIONREACTTONOISE_NOISEPOSITION
+ FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionReactToNoise, NoisePosition_X) == 0x14);
+ FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionReactToNoise, NoisePosition_Y) == 0x18);
+ FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionReactToNoise, NoisePosition_Z) == 0x1c);
++#endif
+ FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionReactToNoise, InvestigatingNoise) == 0x20);
+ FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionReactToNoise, FoundNoiseMaker) == 0x21);
+ FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionReactToNoise, _pad_0x22) == 0x22);
+--- a/rebuild/include/engine/CAnimFilterNoGroup.h
++++ b/rebuild/include/engine/CAnimFilterNoGroup.h
+@@ -15,6 +15,12 @@
+ // this vtable), slot 2 0x00429A45 scalar deleting destructor. FableWin.pdb ??0CAnimFilterNoGroup@@QAE@XZ / ??1CAnimFilterNoGroup@@UAE@XZ
+ // are inline: a temporary filter is `mov [tmp],0122FFDCh` ... `mov [tmp],0122FFCCh` (0x005B3EC3 / 0x005B3ED3). Same 4 bytes.
+ #include "engine/CAnimFilterBase.h"
++#if defined(FABLE_RETAIL_CANIMFILTERNOGROUP_SIZE_DTOR) && defined(_MSC_VER)
++// Opt-in (SR10, rows 0x007306C0 / 0x00730C00 / 0x00730DD0 / 0x007502D0). Fidelity: scaffolding, not retail: it is for link determinism.
++// A /O2 TU that builds the temporary filter emits its own speed-mode pick-any scalar deleting destructor, while retail's linker kept the
++// size-mode copy 0x00429A45. Class text unchanged. Ends with optimize("", on): only for a TU without an optimize pragma above this include.
++#pragma optimize("s", on)
++#endif
+ class CAnimFilterNoGroup : public CAnimFilterBase {
+ public:
+     CAnimFilterNoGroup() { }
+@@ -22,6 +28,9 @@
+     virtual CAnimFilterBase* Clone() const;                            // slot 1 0x00429A2F
+     virtual ~CAnimFilterNoGroup() { }                                  // slot 2 0x00429A45
+ };
++#if defined(FABLE_RETAIL_CANIMFILTERNOGROUP_SIZE_DTOR) && defined(_MSC_VER)
++#pragma optimize("", on)
++#endif
+ FABLE_STATIC_ASSERT(sizeof(CAnimFilterNoGroup) == 0x4);
+ #else
+ 
+--- a/rebuild/include/engine/CDefPointer.h
++++ b/rebuild/include/engine/CDefPointer.h
+@@ -226,6 +226,37 @@
+     }
+ };
+ #endif
++#ifdef FABLE_RETAIL_CDEFPOINTER_CCREATUREDEF_HANDLE_SIZE_BODY
++// Opt-in (SR10, row 0x00666850 CThingCreatureBase::GetPhonemeAnim), the _CDEFCLASSBASE_RELEASE_SIZE_BODY device for CDefPointer<const
++// CCreatureDef>. Fidelity: scaffolding, not retail: a /O2 TU expands these members and emits speed-mode pick-any copies, while retail's
++// linker kept the size-mode homes 0x00485015, 0x004854AF and 0x00485657. The default bodies (SetDynamicCast: the _REREAD body, as its
++// home row sets). Not for a TU with an optimize pragma above this include.
++class CCreatureDef; class CDefClassBase;
++#ifdef _MSC_VER
++#pragma optimize("s",on)
++#endif
++template<> FABLE_DEFPTR_INLINE void CDefPointer<const CCreatureDef>::Release()
++{
++    if (Object) {
++        CDefPointeeBase* object = Object;
++        if (--object->IVRefCount == 0)
++            object->Delete();
++        Object = 0;
++    }
++}
++template<> FABLE_DEFPTR_INLINE CDefPointer<const CCreatureDef>::~CDefPointer() { Release(); }
++template<> template<> FABLE_DEFPTR_INLINE void CDefPointer<const CCreatureDef>::SetDynamicCast(const CDefPointer<const CDefClassBase>& other)
++    {
++        if (Object != other.InternalGetObject()) {
++            Release();
++            Object = other.InternalGetObject();
++            if (Object) Object->AddRef();
++        }
++    }
++#ifdef _MSC_VER
++#pragma optimize("",on)
++#endif
++#endif
+ #ifdef FABLE_RETAIL_TARGETED_WALK_HEROCOMBAT_HANDLE
+ // The original size-optimized hero-combat handle bodies survive in several landed owners.
+ class CHeroCombatDef;
+--- a/rebuild/include/engine/CIntelligentPointer.h
++++ b/rebuild/include/engine/CIntelligentPointer.h
+@@ -221,6 +221,11 @@
+ // in that TU right after Update's std::sort; retail evaluates the raw item first, then GetPItem, cmp (0x00931A53..0x00931A64).
+ template<class T> inline bool FABLE_FASTCALL operator!=(const CIntelligentPointer<T>& pointer,const CBaseObject* item){return pointer.GetPItem()!=item;}
+ #endif
++#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_ITEM_EQ
++// Retail opt-in (SR10, row 0x006E5790 CScriptConversation::AddPersonToConversation): the equality twin of _COMPARE_ITEM_NE, used by
++// the STLport __find<CIntelligentPointer<CThing>*,CThing*> body 0x006E66E0 (GetPItem, then the raw compare).
++template<class T> inline bool FABLE_FASTCALL operator==(const CIntelligentPointer<T>& pointer,const CBaseObject* item){return pointer.GetPItem()==item;}
++#endif
+ #ifdef FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE
+ // Retail opt-in (chunk 867, row 0x0064BFBA): the free comparison of a raw item with an intelligent pointer, FableWin.pdb
+ // ??$?9VCThing@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThing@@@@@Z, out of line at 0x005CBDD2 (`mov ecx,<thing> ;
+--- a/rebuild/include/engine/CMessageEventFilter_CanBeHeard.h
++++ b/rebuild/include/engine/CMessageEventFilter_CanBeHeard.h
+@@ -9,6 +9,11 @@
+ class CMessageEvent;
+ class CMessageEventFilter_CanBeHeard {
+ public:
++#ifdef FABLE_RETAIL_CMESSAGEEVENTFILTER_CANBEHEARD_CTOR
++    // Opt-in (SR10, row 0x0090EE20 FindCallHomeEvent): the one-argument constructor over the single member, built in place in retail
++    // (0x0090EE50 `mov [esp+8],edx`, the brain's creature). Body only, no layout change.
++    CMessageEventFilter_CanBeHeard(CThingAICreature& creature) : Creature(&creature) {}
++#endif
+     bool operator()(const CMessageEvent& event) const;                   // 0x006AF270
+ private:
+     CThingAICreature* Creature;                                          // +0x00
+--- a/rebuild/include/engine/CMessageEventFilters.h
++++ b/rebuild/include/engine/CMessageEventFilters.h
+@@ -57,10 +57,16 @@
+ // Both original PDB complete types: unary_function base, private UID word pair.
+ class CMessageEventFilter_IsTargettedAtThing:public std::unary_function<CMessageEvent,bool> {
+ public:
++#ifdef FABLE_RETAIL_CMESSAGEEVENTFILTERS_TARGETTED_CTOR_DECL
++ // Opt-in (SR10, row 0x009226B0): the constructor declared only, for a TU that calls the strong home
++ // ??0CMessageEventFilter_IsTargettedAtThing@@QAE@ABVCThing@@@Z 0x006AF290 without emitting a pick-any copy of it.
++ CMessageEventFilter_IsTargettedAtThing(const CThing& thing);                                       // 0x006AF290
++#else
+ #ifdef _MSC_VER
+  __declspec(noinline)
+ #endif
+  CMessageEventFilter_IsTargettedAtThing(const CThing& thing):UID(thing.GetUniqueID()){}
++#endif
+ #ifdef FABLE_RETAIL_APPRENTICE_PRACTICE_PASS29
+  bool operator()(const CMessageEvent& event)const;
+ #else
+@@ -83,6 +89,11 @@
+  // Opt-in (B3, row 0x00947E20): the constructor declared only, for a TU that calls the strong home
+  // ??0CMessageEventFilter_IsOriginatedByThing@@QAE@ABVCThing@@@Z 0x006AF2B0 without emitting a pick-any copy of it.
+  CMessageEventFilter_IsOriginatedByThing(const CThing& thing);                                       // 0x006AF2B0
++#elif defined(FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINATED_CTOR_INLINE)
++ // Opt-in (SR10, row 0x009415B0 CAIStateGroup_KidPlayHopscotch::Cleanup): the same constructor (Ego_r.pdb 0x006C99A0
++ // ??0CMessageEventFilter_IsOriginatedByThing@@QAE@ABVCThing@@@Z) without the noinline marker, for a TU whose retail bytes expand it in
++ // place (0x0094163A `mov ecx,[eax+18h]` .. 0x00941650). Same body, no layout change.
++ CMessageEventFilter_IsOriginatedByThing(const CThing& thing):UID(thing.GetUniqueID()){}
+ #else
+ #ifdef _MSC_VER
+  __declspec(noinline)
+--- a/rebuild/include/engine/CParticleSystem.h
++++ b/rebuild/include/engine/CParticleSystem.h
+@@ -179,6 +179,13 @@
+ #ifdef FABLE_RETAIL_CPARTICLESYSTEM_CLEARDECAL
+  // Opt-in (row 0x00AF5430): Ego_r.pdb + FableWin.pdb ?ClearDecal@CParticleSystem@NParticleEngine@@QAEXAAV?$_List_iterator@..CDecal..@std@@@Z.
+  void ClearDecal(std::list<CDecal*>::iterator&);
++#ifdef FABLE_RETAIL_CPARTICLESYSTEM_DECAL_OWNERS
++ // Nested opt-in (SR10, rows 0x00AF5690 / 0x00AF5770 / 0x00AF58D0): Ego_r.pdb + FableWin.pdb DeleteDecal, DeleteAllDecals and
++ // ClearAllDecals(CEnginePrimitiveHandle&), out of line in retail. Declarations only (the iterator in retail's STLport spelling).
++ std::list<CDecal*>::iterator DeleteDecal(std::list<CDecal*>::iterator&);                          // 0x00AF5690
++ void DeleteAllDecals();                                                                           // 0x00AF5770
++ void ClearAllDecals(CEnginePrimitiveHandle&);                                                     // 0x00AF58D0
++#endif
+ #endif
+ #ifdef FABLE_RETAIL_CPARTICLESYSTEM_GETDECALLIST
+  // Opt-in (wfD6, row 0x00B1F200): FableWin.pdb ?GetDecalList@CParticleSystem@NParticleEngine@@QAEAAV?$list@PAVCDecal@NParticleEngine@@..@std@@XZ
+--- a/rebuild/include/engine/CQuestManager.h
++++ b/rebuild/include/engine/CQuestManager.h
+@@ -229,10 +229,19 @@
+         // e01 opt-in (row 0x004B01B0 IsRegionValidInRegionLockingMode, on the full record): the REGIONLOCK block's inline ContainsRegion /
+         // ContainsAnyRegions / GetRegions (same bodies; expanded in that row: std::__find 0x004B74E0, the by-value copy malloc / memmove /
+         // free). Ego_d quest_manager.obj lists ContainsAnyRegions and GetRegions right after the row. Not with _CONTAINSREGION.
++#ifdef FABLE_RETAIL_CQUESTMANAGER_CONTAINSREGION_BOOL_ARMS
++        // Opt-in (SR10, row 0x004AFDD0): the body as its home 0x004AFD80 has it, so that this TU's pick-any copy equals the home's.
++        bool ContainsRegion(const CRegion& region) const { return std::find(Regions.begin(), Regions.end(), &region) != Regions.end() ? true : false; }
++#else
+         bool ContainsRegion(const CRegion& region) const { return std::find(Regions.begin(), Regions.end(), &region) != Regions.end(); }
++#endif
+         bool ContainsAnyRegions() const { return !Regions.empty(); }
+         const std::vector<const CRegion*> GetRegions() const { return Regions; }
+ #endif
++#ifdef FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST_ADDPREGION
++        // Opt-in (SR10, row 0x004B3860): Ego_r.pdb 0x004B6920 / FableWin.pdb 0x01C5FDE0. Declaration only.
++        void AddPRegion(const CRegion* region);              // 0x004B3860
++#endif
+ #ifdef FABLE_RETAIL_CQUESTMANAGER_POSTBOAST
+         // Retail opt-in (Codex pass20): both PDBs and native004b29d4 use QuestName+0x30.
+         const CCharString& GetName()const{return QuestName;}
+@@ -283,6 +292,10 @@
+     // FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST (the REGIONLOCK block declares the same member on its partial nested record). Declaration only.
+     CActiveQuest* GetActiveQuestFromScriptName(const CCharString& name) const;    // 0x004AF5B0
+ #endif
++#ifdef FABLE_RETAIL_CQUESTMANAGER_ISACTIVEQUESTINREGION
++    // Opt-in (SR10, row 0x004AFDD0): Ego_r.pdb 0x004B4D50 ?IsActiveQuestInRegion@CQuestManager@@QBE_NABVCRegion@@@Z (FableWin.pdb too). Declaration only.
++    bool IsActiveQuestInRegion(const CRegion& region) const;             // 0x004AFDD0
++#endif
+ #ifdef FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST_REGIONLOCK
+     // e01: Ego_r.pdb / FableWin.pdb ?IsRegionValidInRegionLockingMode@CQuestManager@@QBE_NABVCRegion@@@Z (retail 0x004B01B0). Declaration only.
+     bool IsRegionValidInRegionLockingMode(const CRegion& region) const;
+--- a/rebuild/include/engine/CTCCreatureGroup.h
++++ b/rebuild/include/engine/CTCCreatureGroup.h
+@@ -10,7 +10,13 @@
+ class CThingMarker;class CThingVillage;class CThingAICreature;class CGroupMemberData;class C3DVector;class CTCCreatureGroupBoastingCrowd;
+ class CTCCreatureGroup:public CTCBase {
+ public:
++#ifdef FABLE_RETAIL_CTCCREATUREGROUP_STATGETINTERFACETYPE_INLINE
++ // Opt-in (B3 / SR10, row 0x00934920 CAIStateGroup_MinionKidGroupTag::IsRunnable): the constant accessor with its body (retail folds the id
++ // into the component lookups). No layout change.
++ static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType(){return TCI_CREATURE_GROUP;}
++#else
+  static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType();
++#endif
+  virtual ETCInterfaceType GetInterfaceType()const;
+  static CTCBase* FABLE_FASTCALL Alloc(CThing&);
+  static CCharString FABLE_FASTCALL StatGetClassTypeName();
+--- a/rebuild/include/engine/CTCCreatureGroupTag.h
++++ b/rebuild/include/engine/CTCCreatureGroupTag.h
+@@ -6,7 +6,11 @@
+ // FableWin original type and donor02b68970 calls confirm the const GetTagger member.
+ class CTCCreatureGroupTag:public CTCCreatureGroup {
+ public:
++#ifdef FABLE_RETAIL_CTCCREATUREGROUP_STATGETINTERFACETYPE_INLINE
++ static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType(){return TCI_CREATURE_GROUP_TAG;}
++#else
+  static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType();
++#endif
+  virtual ETCInterfaceType GetInterfaceType()const;
+  static CTCBase* FABLE_FASTCALL Alloc(CThing&);
+  static CCharString FABLE_FASTCALL StatGetClassTypeName();
+--- a/rebuild/include/engine/CTCEntityEvents.h
++++ b/rebuild/include/engine/CTCEntityEvents.h
+@@ -18,6 +18,9 @@
+ #ifdef FABLE_RETAIL_CTCENTITYEVENTS_REMOVEEVENTS
+ namespace NEntityEvents{template<class F> class CConvFilterToCP;}
+ #endif
++#ifdef FABLE_RETAIL_CTCENTITYEVENTS_HASEVENTOFTYPE
++#include "engine/NEntityEvents_EEventType.h"
++#endif
+ class CTCEntityEvents:public CTCBase {
+ public:
+ #ifdef FABLE_RETAIL_CTCENTITYEVENTS_CTOR_PASS23
+@@ -26,6 +29,11 @@
+ #endif
+  static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType(){return TCI_ENTITY_EVENTS;}
+  template<class E,class F> bool GetEvent(E**,const F&)const;
++#ifdef FABLE_RETAIL_CTCENTITYEVENTS_HASEVENTOFTYPE
++ // Nested opt-in (SR10, row 0x0092C5A0 CAIStateGroup_MinionSleep::IsStillValid): Ego_r.pdb 0x00807420 + FableWin.pdb 0x025A8290
++ // ?HasEventOfType@CTCEntityEvents@@QBE_NW4EEventType@NEntityEvents@@@Z (retail 0x00811340, out of line). Declaration only.
++ bool HasEventOfType(NEntityEvents::EEventType type) const;         // 0x00811340
++#endif
+ #ifdef FABLE_RETAIL_CTCENTITYEVENTS_ADDEVENT
+  // Nested opt-in (agentNF12, 2026-11-11, row 0x0083DDC0 CThingPhysicalSwitch::TriggerMe): Ego_r.pdb / FableWin.pdb
+  // ?AddEvent@CTCEntityEvents@@QAEXPAVCEventBase@NEntityEvents@@@Z (retail 0x008113C0, out of line). Declaration only.
+--- a/rebuild/include/engine/CTCFadeOutAndIn.h
++++ b/rebuild/include/engine/CTCFadeOutAndIn.h
+@@ -17,6 +17,10 @@
+ class CTCFadeOutAndIn : public CTCBase {
+ public:
+     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_FADE_OUT_AND_IN; }
++#ifdef FABLE_RETAIL_CTCFADEOUTANDIN_CTOR
++    // Opt-in (SR10, row 0x006C3C30): the constructor, out of line in retail. Declaration only: no layout change.
++    CTCFadeOutAndIn(CThing& thing);                                      // 0x006C3C30
++#endif
+     void FadeOut(float time, bool);                                      // 0x006C3B70
+     void FadeIn(float time, bool);                                       // 0x006C3BD0
+     void AddThingToFade(CThing&);                                        // 0x006C3DF0
+--- a/rebuild/include/engine/CTCHeroOnlineScoreboard.h
++++ b/rebuild/include/engine/CTCHeroOnlineScoreboard.h
+@@ -100,11 +100,18 @@
+         CWideString Description;
+         CCharString HomePageURL;
+         int         NumMembers;
++#ifdef FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CLAN_CTORS
++        // Opt-in (rows 0x005615C0 / 0x00561DC0): the inline default constructors; retail stores -1 into the ids before the fields are filled.
++        CClanInfo() : ClanID(-1), NumMembers(-1) { }
++#endif
+     };
+     class CClanMember { public:                                     // CTCHeroOnlineScoreboard::CClanMember (Ego_r.pdb, 0x0C)
+         CWideString Name;                                           // +0x00
+         long        MemberID;                                       // +0x04
+         CWideString Description;                                    // +0x08
++#ifdef FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CLAN_CTORS
++        CClanMember() : MemberID(-1) { }
++#endif
+         bool operator==(const CWideString& name) { return Name == name; }
+     };
+ #ifdef FABLE_RETAIL_CTCHEROONLINESCOREBOARD_ORIGINAL_ALIASES_PASS22
+@@ -145,6 +152,16 @@
+     ENetworkSuccess UpdateTransaction();
+     int GetDecryptedDocument(std::vector<std::string>&,const CCharString&);
+     ENetworkSuccess DownloadScoreboardForSelectedClan();
++#ifdef FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CLAN_REQUESTS
++    // Opt-in (SR10, rows 0x00561450 / 0x005615C0 / 0x00561980 / 0x00561DC0 / 0x005621B0): Ego_r.pdb + FableWin.pdb private members (AAE), out
++    // of line in retail. Declarations only.
++    CCharString CreateStringFromMyScores();                          // 0x0055F480
++    ENetworkSuccess UploadPlayerScores();                            // 0x00561450
++    ENetworkSuccess DownloadListOfMyClans();                         // 0x005615C0
++    ENetworkSuccess DownloadMyClansLogos();                          // 0x00561980
++    ENetworkSuccess DownloadMemberListForSelectedClan();             // 0x00561DC0
++    ENetworkSuccess DownloadLogosForThisClansMembers();              // 0x005621B0
++#endif
+ #ifdef FABLE_RETAIL_CTCHEROONLINESCOREBOARD_LOGON_PASS28
+     // Pass 28 0x00560D00. Both original PDBs and the GlobalUpdate call identify this private method.
+     ENetworkSuccess LogOnToRegistrationServer(CCharString& errorText);
+--- a/rebuild/include/engine/CTCPerceiveThing.h
++++ b/rebuild/include/engine/CTCPerceiveThing.h
+@@ -49,7 +49,12 @@
+ #else
+  bool IsThingSmelt() const;
+ #endif
++#ifdef FABLE_RETAIL_CTCPERCEIVETHING_ISTHINGHEARD_INLINE
++ // Opt-in (SR10, row 0x0091CDC0): expanded in retail (`mov al,[ebx+32h]`). Body only, no layout change.
++ bool IsThingHeard() const { return Heard; }
++#else
+  bool IsThingHeard() const;
++#endif
+ #ifdef FABLE_RETAIL_SEEK_ENEMY_UPDATE_PASS29
+  bool IsThingPerceived() const { return IsThingLineOfSight() || IsThingSmelt(); }
+ #else
+--- a/rebuild/include/engine/NShape_CClosedShapeBase.h
++++ b/rebuild/include/engine/NShape_CClosedShapeBase.h
+@@ -63,6 +63,10 @@
+  bool UpdateDeletePoint();                                             // 0x00762010
+  bool UpdateSplit();                                                   // 0x007622C0
+  bool UpdateDisplacePoints(const C3DVector& delta);                    // 0x00761200
++#ifdef FABLE_RETAIL_NSHAPE_CSHAPE_GETPOINTS
++ // Nested opt-in (SR10, row 0x00762E10 EditUpdateDisplacement): the by-value point list accessor, inline in retail (vector copy 0x006F0810).
++ std::vector<C3DVector> GetPoints()const{return Points;}
++#endif
+ #endif
+  CTCShapeManager& Owner;
+  std::vector<C3DVector> Points;
+--- a/rebuild/include/stlport/fable_map.h
++++ b/rebuild/include/stlport/fable_map.h
+@@ -1488,6 +1488,19 @@
+ }
+ #pragma optimize("", on)
+ #endif
++#ifdef FABLE_RETAIL_STLP_MAP_CCHARSTRING_LONG_CONSTFIND_SIZE_BODY
++// Opt-in (SR10, row 0x0098A9A0 CShaderRenderManager::CreatePixelShader), the _MAP_FIND_ULONG_LONG_SIZE_BODY device for the const
++// map<CCharString,long>::find. Fidelity: scaffolding, not retail: it is for link determinism. That /O2 TU expands the call and emits a
++// speed-mode pick-any copy, while retail's linker kept the 21-byte size-mode copy 0x0042BEF2. Needs fable_string.h first, no use of
++// this find before this point and no row-head optimize pragma above this include.
++#pragma optimize("s", on)
++namespace std {
++template<> inline map<CCharString,long,less<CCharString>,allocator<pair<const CCharString,long> > >::const_iterator
++map<CCharString,long,less<CCharString>,allocator<pair<const CCharString,long> > >::find(const CCharString& key) const
++{ return _M_t.find(key); }
++}
++#pragma optimize("", on)
++#endif
+ #ifdef FABLE_RETAIL_STLP_MAP_FIND_ULONG_LONG_SIZE_BODY
+ // NF189 opt-in (2026-11-20, q4386; row 0x005D66BA CTCInventoryStats::SetCreatureAsKilled). Fidelity: scaffolding, not retail.
+ // That /O2 TU expands map<unsigned long,long>::find (retail calls the tree's _M_find 0x005D83B3 straight from the row) and emits the
+--- a/rebuild/include/stlport/fable_string.h
++++ b/rebuild/include/stlport/fable_string.h
+@@ -473,6 +473,13 @@
+ #ifdef FABLE_RETAIL_STLP_STRING_NE_CSTR_OUTOFLINE
+ // B13A opt-in (row 0x008411D0): retail calls operator!=(const string&, const char*) out of line (0x00566EA0, cdecl). Declaration only.
+ template<class C,class T,class A> bool __cdecl operator!=(const basic_string<C,T,A>& s,const C* c);
++#elif defined(FABLE_RETAIL_STLP_STRING_NE_CSTR_NOINLINE)
++// Opt-in (rows 0x005615C0 / 0x00561DC0): the body below, visible but kept out of line (0x00566EA0), so c2 knows the string is not changed.
++template<class C,class T,class A>
++#ifdef _MSC_VER
++__declspec(noinline)
++#endif
++bool FABLE_SCOREBOARD_STLP_CALL operator!=(const basic_string<C,T,A>& s,const C* c) { return !(s==c); }
+ #else
+ template<class C,class T,class A> inline bool FABLE_SCOREBOARD_STLP_CALL operator!=(const basic_string<C,T,A>& s,const C* c) { return !(s==c); }
+ #endif

@@ -1,0 +1,11 @@
+address	leaf
+00a0b790	?GetSampleInfo@CSoundBankLH@@QAEEJJPAJ000@Z
+00a0b850	?GetSampleValue@CSoundBankLH@@QAEEJPAJ@Z
+00a0b900	?GetSampleLength@CSoundBankLH@@UAEMJ@Z
+00a0ba40	?IsSoundEventValid@CSoundBankLH@@UAEEABVCCharString@@@Z
+00aabd50	?PlaySoundEvent@CSoundEmitterLH@@UAEKAAVCASoundBank@@ABVCCharString@@_NABVCSoundInit@@2@Z
+00aabf60	?PlaySample@CSoundEmitterLH@@UAEKAAVCASoundBank@@J_NABVCSoundInit@@1@Z
+00c08720	??0CET@LHA@@QAE@PAVCBank@1@PBD@Z
+00c08750	??0CET@LHA@@QAE@PAVCBank@1@W4ETypes@01@I@Z
+00c08780	??1CET@LHA@@UAE@XZ
+00c08790	??_GCET@LHA@@UAEPAXI@Z

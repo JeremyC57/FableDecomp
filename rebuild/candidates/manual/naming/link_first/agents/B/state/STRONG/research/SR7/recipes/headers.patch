@@ -1,0 +1,690 @@
+diff -ruN --no-dereference $S/wt_coord/rebuild/include/engine/CAbilityTrackDef.h x/rebuild/include/engine/CAbilityTrackDef.h
+--- $S/wt_coord/rebuild/include/engine/CAbilityTrackDef.h	2026-12-21 23:51:26.079614579 +0000
++++ x/rebuild/include/engine/CAbilityTrackDef.h	2026-12-22 01:00:16.168595719 +0000
+@@ -5,6 +5,14 @@
+ #include "stlport/fable_containers.h"
+ // Layout: Ego_r ExperienceStat64/Abilities68/MaxedOutDescription84 -> native60/64/76.
+ // Native stat access multiplies index by80; RTTI123649c proves CParentDefClassBase.
++#ifdef FABLE_RETAIL_CABILITYTRACKDEF_LEVEL_VECTOR_DECLS
++// Opt-in (row 0x0047857D vector<CAbilityTrackDef>::operator=): the Abilities vector's members that the implicit copies of this class call out of
++// line: operator= 0x004788CA and _Vector_base(n, alloc) 0x004787BE. Declarations only.
++namespace std {
++template<> vector<CAbilityTrackLevelDef>& vector<CAbilityTrackLevelDef>::operator=(const vector<CAbilityTrackLevelDef>&);
++template<> _Vector_base<CAbilityTrackLevelDef, allocator<CAbilityTrackLevelDef> >::_Vector_base(size_t, const allocator<CAbilityTrackLevelDef>&);
++}
++#endif
+ class CPersistContext;
+ class CAbilityTrackDef : public CParentDefClassBase {
+ public:
+diff -ruN --no-dereference $S/wt_coord/rebuild/include/engine/CCombatManager.h x/rebuild/include/engine/CCombatManager.h
+--- $S/wt_coord/rebuild/include/engine/CCombatManager.h	2026-12-21 23:51:26.091614580 +0000
++++ x/rebuild/include/engine/CCombatManager.h	2026-12-22 00:14:42.720248378 +0000
+@@ -115,6 +115,22 @@
+  void ResetDefenderAttackPattern(CCombatantInfo& info, CDefPointer<const CAttackPatternDef> pattern);   // 0x006E8C30
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CCOMBATMANAGER_REGISTERATTACKEDCOMBATANT
++ // Opt-in (row 0x006ED270): Ego_r.pdb (0x00716C40) + FableWin.pdb (0x02413F00) private
++ // ?RegisterAttackedCombatant@CCombatManager@@AAEXAAVCThingCreatureBase@@0@Z. Declaration only: no layout change.
++private:
++ void RegisterAttackedCombatant(CThingCreatureBase& attacker, CThingCreatureBase& attacked);    // 0x006ED270
++public:
++#endif
++#ifdef FABLE_RETAIL_CCOMBATMANAGER_FILLCOMBATSEQUENCELIST
++ // Opt-in (row 0x006EC4F0): Ego_r.pdb (0x00715AE0) + FableWin.pdb (0x0241AFE0) private const
++ // ?FillCombatSequenceList@CCombatManager@@ABEXAAVCThingCreatureBase@@0AAV?$vector@V?$CCountedPointer@VCCombatSequenceBase@@@@..@std@@@Z.
++ // Declaration only: no layout change.
++private:
++ void FillCombatSequenceList(CThingCreatureBase& attacker, CThingCreatureBase& defender,
++                             std::vector<CCountedPointer<CCombatSequenceBase> >& sequences) const;   // 0x006EC4F0
++public:
++#endif
+ #ifdef FABLE_RETAIL_CCOMBATMANAGER_GETCOMBATANTINFO_INLINE
+  // Per-TU opt-in (chunk 1020, row 0x006E94D0): the public const ?GetCombatantInfo@CCombatManager@@QBEABUCCombatantInfo@@ABVCThingCreatureBase@@@Z
+  // (out of line at 0x006E9360) with its body visible: the UniqueID copied into a key temporary and looked up in Combatants (the tree's
+diff -ruN --no-dereference $S/wt_coord/rebuild/include/engine/CCombatantInfo.h x/rebuild/include/engine/CCombatantInfo.h
+--- $S/wt_coord/rebuild/include/engine/CCombatantInfo.h	2026-12-21 23:51:26.091614580 +0000
++++ x/rebuild/include/engine/CCombatantInfo.h	2026-12-22 00:16:10.430562847 +0000
+@@ -3,6 +3,13 @@
+ // Original PDB type and retail layout evidence: Codex pass 11 row 0x007355F0 NAMING_EVIDENCE.md.
+ #include "engine/CAttackingCombatantInfo.h"
+ #include "engine/CDefendingCombatantInfo.h"
+-struct CCombatantInfo {CThingCreatureBase* Parent;CAttackingCombatantInfo AttackerInfo;CDefendingCombatantInfo DefenderInfo;};
++struct CCombatantInfo {CThingCreatureBase* Parent;CAttackingCombatantInfo AttackerInfo;CDefendingCombatantInfo DefenderInfo;
++#ifdef FABLE_RETAIL_CCOMBATANTINFO_COPIES_OUTOFLINE
++ // Opt-in (row 0x006ED270): the implicit default and copy constructors, called out of line in retail (0x006F4A00 / 0x006F4990, both landed),
++ // declared so that the caller binds those homes instead of emitting its own copy. Declarations only: no layout change.
++ CCombatantInfo();                                          // 0x006F4A00
++ CCombatantInfo(const CCombatantInfo& other);               // 0x006F4990
++#endif
++};
+ FABLE_STATIC_ASSERT(sizeof(CCombatantInfo)==0x70);
+ #endif
+diff -ruN --no-dereference $S/wt_coord/rebuild/include/engine/CCompositeBlendDesc.h x/rebuild/include/engine/CCompositeBlendDesc.h
+--- $S/wt_coord/rebuild/include/engine/CCompositeBlendDesc.h	2026-12-21 23:51:26.091614580 +0000
++++ x/rebuild/include/engine/CCompositeBlendDesc.h	2026-12-22 00:41:01.846120539 +0000
+@@ -27,6 +27,11 @@
+ // native 005BA48A owner's size/frame settings. A row-head optimization follows the include.
+ #pragma optimize("s", on)
+ #pragma optimize("y", off)
++#ifdef FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_NOINLINE
++// Opt-in (rows 0x0070A490 0x0071FF00 0x00720610 0x00720CB0 0x00721A50): with _COPY_OWNER_PASS26, the same visible body kept as a call.
++// Retail calls 0x005BA48A from these /O2 functions while using what the body leaves alone (registers, the argument's memory).
++__declspec(noinline)
++#endif
+ inline CCompositeBlendDesc::CCompositeBlendDesc(const CCompositeBlendDesc& other)
+     : TextureIndex(other.TextureIndex), BlendType(other.BlendType),
+       DiffuseColour(other.DiffuseColour), SpecularColour(other.SpecularColour)
+diff -ruN --no-dereference $S/wt_coord/rebuild/include/engine/CDateAndTime.h x/rebuild/include/engine/CDateAndTime.h
+--- $S/wt_coord/rebuild/include/engine/CDateAndTime.h	2026-12-21 23:51:26.107614581 +0000
++++ x/rebuild/include/engine/CDateAndTime.h	2026-12-22 00:49:34.708478070 +0000
+@@ -48,6 +48,9 @@
+ public: bool IsValid() const; // original PDB declaration; native 0x009E9C60
+ #endif
+ public: CDateAndTime();
++#ifdef FABLE_RETAIL_CDATEANDTIME_EQUALS
++bool operator==(const CDateAndTime& other) const;   // 0x009E9AD0 (row 0x0071D3B0; declaration only)
++#endif
+ #ifdef FABLE_RETAIL_WAD_ADD_FILE_PASS24
+ bool operator!=(const CDateAndTime& other) const;
+ #endif
+diff -ruN --no-dereference $S/wt_coord/rebuild/include/engine/CDefPointer.h x/rebuild/include/engine/CDefPointer.h
+--- $S/wt_coord/rebuild/include/engine/CDefPointer.h	2026-12-21 23:51:26.107614581 +0000
++++ x/rebuild/include/engine/CDefPointer.h	2026-12-22 00:28:43.571874423 +0000
+@@ -279,6 +279,28 @@
+ #pragma optimize("", on)
+ #endif
+ #endif
++#ifdef FABLE_RETAIL_CDEFPOINTER_CEXPRESSIONDEF_RELEASE_SIZE_BODY
++// Opt-in (row 0x008954A0): the CDEFCLASSBASE_RELEASE_SIZE_BODY device above for T = const CExpressionDef. Fidelity: scaffolding, not
++// retail. The homes 0x004D69EC / 0x004D99BF are size-mode copies; a /O2 TU that releases a CDefPointer<const CExpressionDef> would emit its
++// own 27-byte speed copies. Same bodies, same conditions (no optimize pragma before this include, default in-place Release).
++class CExpressionDef;
++#ifdef _MSC_VER
++#pragma optimize("s", on)
++#endif
++template<> FABLE_DEFPTR_INLINE void CDefPointer<const CExpressionDef>::Release()
++{
++    if (Object) {
++        CDefPointeeBase* object = Object;
++        if (--object->IVRefCount == 0)
++            object->Delete();
++        Object = 0;
++    }
++}
++template<> FABLE_DEFPTR_INLINE CDefPointer<const CExpressionDef>::~CDefPointer() { Release(); }
++#ifdef _MSC_VER
++#pragma optimize("", on)
++#endif
++#endif
+ FABLE_STATIC_ASSERT_AT(180, sizeof(CDefPointer<CDefPointeeBase>) == 0x4);
+ 
+ #endif // FABLE_RETAIL_DEF_CLASS_BASE
+diff -ruN --no-dereference $S/wt_coord/rebuild/include/engine/CDefendingCombatantInfo.h x/rebuild/include/engine/CDefendingCombatantInfo.h
+--- $S/wt_coord/rebuild/include/engine/CDefendingCombatantInfo.h	2026-12-21 23:51:26.107614581 +0000
++++ x/rebuild/include/engine/CDefendingCombatantInfo.h	2026-12-22 00:16:10.430835978 +0000
+@@ -91,6 +91,10 @@
+   void Update();                                                                 // 0x006E8560
+ #endif
+   std::vector<CCombatRing> CombatRings;};
++#ifdef FABLE_RETAIL_CCOMBATANTINFO_COPIES_OUTOFLINE
++ // Opt-in (row 0x006ED270, see engine/CCombatantInfo.h): the implicit destructor, out of line in retail at 0x006F48A0 (landed).
++ ~CDefendingCombatantInfo();                                // 0x006F48A0
++#endif
+  std::map<unsigned __int64,CThingCreatureBase*> Attackers;CCombatWheel CombatWheel;
+  C3DVector LastVictimWheelUpdatePos;long LastWheelUpdateWorldFrame;CIntelligentPointer<CThing> PLastAttacker;
+  CDefPointer<const CAttackPatternDef> PAttackPattern;long AttackPatternIndex;long FrameForNextInstruction;
+diff -ruN --no-dereference $S/wt_coord/rebuild/include/engine/CDefinitionManager.h x/rebuild/include/engine/CDefinitionManager.h
+--- $S/wt_coord/rebuild/include/engine/CDefinitionManager.h	2026-12-21 23:51:26.107614581 +0000
++++ x/rebuild/include/engine/CDefinitionManager.h	2026-12-22 00:11:42.430601538 +0000
+@@ -893,6 +893,67 @@
+ #pragma optimize("", on)
+ #endif
+ 
++#ifdef FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_INDEX_CHEROABILITYDEF_SIZE_BODY
++// Nested opt-in: the by-class-index twin of the NF349 global-index size bodies above, same device and same conditions. Fidelity:
++// scaffolding, not retail. Home row 0x005F89F2 (101 B, optimize("y", off) / optimize("s", on)); a /O2 TU that keeps the template body
++// visible emits a 113 B speed copy of ??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z.
++// The body is the PASS22_GETDEF_INDEX_BODY template with T = CHeroAbilityDef. Valid only in a TU with no optimize pragma above this include.
++#ifndef FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#error the GetDef<T> size-body opt-ins need FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD (the retail re-reading SetDynamicCast)
++#endif
++class CHeroAbilityDef;
++#if defined(_MSC_VER)
++#pragma optimize("y", off)
++#pragma optimize("s", on)
++template<> __declspec(noinline) inline
++#else
++template<> inline
++#endif
++bool CDefinitionManager::GetDef<CHeroAbilityDef>(const CCharString& type_name, long index, CDefPointer<const CHeroAbilityDef>* out) const
++{
++    if (index <= 0)
++        return false;
++    CDefPointer<const CDefClassBase> def = GetPDefFromClassIndex(type_name, index);
++    if (!def.IsNull()) {
++        out->SetDynamicCast(def);
++        return true;
++    }
++    return false;
++}
++#if defined(_MSC_VER)
++#pragma optimize("", on)
++#endif
++#endif
++#ifdef FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_CEXPRESSIONDEF_SIZE_BODY
++// Nested opt-in: the by-instantiation-name twin of the NF349 global-index size bodies above, same device and same conditions. Fidelity:
++// scaffolding, not retail. Home row 0x00593666 (optimize("y", off) / optimize("s", on)); a /O2 TU that keeps the template body visible emits
++// a 104 B speed copy of ??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z.
++// The body is the GETDEF_NAME_BODY + GETDEF_NAME_ORIGINAL_PASS26 template with T = CExpressionDef. Valid only in a TU with no optimize
++// pragma above this include. Needs CDefClassBase complete (engine/CDefClassBase.h).
++#ifndef FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#error the GetDef<T> size-body opt-ins need FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD (the retail re-reading SetDynamicCast)
++#endif
++class CExpressionDef;
++#if defined(_MSC_VER)
++#pragma optimize("y", off)
++#pragma optimize("s", on)
++template<> __declspec(noinline) inline
++#else
++template<> inline
++#endif
++bool CDefinitionManager::GetDef<CExpressionDef>(const CCharString& name, CDefPointer<const CExpressionDef>* out) const
++{
++    CDefPointer<const CDefClassBase> def = GetPDefFromInstantiationName(name);
++    if (def.Get()) {
++        out->SetDynamicCast(def);
++        return true;
++    }
++    return false;
++}
++#if defined(_MSC_VER)
++#pragma optimize("", on)
++#endif
++#endif
+ #if defined(FABLE_RETAIL_CDEFINITIONMANAGER_GETPDEFCLASSINFO_INLINE) && defined(FABLE_RETAIL_CDEFINITIONMANAGER_LOADBINARY_PASS29)
+ // Opt-in (plan 3 kit o04, advisor r23 finding r23-1): ?GetPDefClassInfo@CDefinitionManager@@IAEPAVCDefClassInfo@1@K@Z (Ego_r 0x00B05540,
+ // FableWin 0x03061D20) is an inline in retail: 0x009AD580 GetPDefClassInfo(const CCharString&) and 0x009AFB90 LoadBinaryDefinitions
+diff -ruN --no-dereference $S/wt_coord/rebuild/include/engine/CEngineTextureMorph.h x/rebuild/include/engine/CEngineTextureMorph.h
+--- $S/wt_coord/rebuild/include/engine/CEngineTextureMorph.h	2026-12-21 23:51:26.115614581 +0000
++++ x/rebuild/include/engine/CEngineTextureMorph.h	2026-12-22 00:52:06.344554159 +0000
+@@ -145,6 +145,9 @@
+ #ifdef FABLE_RETAIL_HERO_MODIFIER_DRAW_PASS29
+ public:
+ #endif                       // +0x00
++#ifdef FABLE_RETAIL_CENGINETEXTUREMORPHSET_CLEARALL
++    void ClearAll();                                   // 0x006CA8B0 (row 0x0071DE80; Ego_r.pdb and FableWin.pdb)
++#endif
+ #ifdef FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
+     void AddTextureMorph(long original_texture,const CCompositeBlendDesc& blend);
+ #endif
+diff -ruN --no-dereference $S/wt_coord/rebuild/include/engine/CGameCameraManager.h x/rebuild/include/engine/CGameCameraManager.h
+--- $S/wt_coord/rebuild/include/engine/CGameCameraManager.h	2026-12-21 23:51:26.119614581 +0000
++++ x/rebuild/include/engine/CGameCameraManager.h	2026-12-22 00:12:18.421545118 +0000
+@@ -204,6 +204,14 @@
+     void SwitchIntoScriptedControl();
+     void UpdateCleanupFlags();                                                                // 0x00697C60
+ #endif
++#ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_PUSHZTARGETMODE
++    // Opt-in (row 0x00698E40): Ego_r.pdb / FableWin.pdb ?PushZTargetMode@CGameCameraManager@@QAEXXZ and the private
++    // ?PreparePendingMode@CGameCameraManager@@AAEXV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z (0x00698840). Declarations only: no layout change.
++public:
++    void PushZTargetMode();                                                                   // 0x00698E40
++private:
++    void PreparePendingMode(CDefPointer<const CCameraModeDef> def);                           // 0x00698840
++#endif
+ #ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_UPDATETRANSITIONS
+     // Opt-in (b1208 run 14, row 0x0069A2A0): Ego_r.pdb 0x006C1560 / FableWin.pdb 0x021FE250 ?UpdateTransitions@CGameCameraManager@@AAEXXZ
+     // (private, retail 0x0069A2A0), Ego_r.pdb 0x006BDFA0 / FableWin.pdb 0x021F6350 ?IsCameraAutoControl@CGameCameraManager@@QBE_NXZ
+diff -ruN --no-dereference $S/wt_coord/rebuild/include/engine/CTCHeroMorph.h x/rebuild/include/engine/CTCHeroMorph.h
+--- $S/wt_coord/rebuild/include/engine/CTCHeroMorph.h	2026-12-21 23:51:26.163614584 +0000
++++ x/rebuild/include/engine/CTCHeroMorph.h	2026-12-22 00:55:26.335688467 +0000
+@@ -3,7 +3,185 @@
+ // Overlay header (chunk 1009b): there is no promoted engine/CTCHeroMorph.h (the generated flattened layout sits in
+ // engine/_quarantine/ with a reconciliation conflict). This file only carries a retail opt-in; without it the class is
+ // forward-declared.
+-#if defined(FABLE_RETAIL_CTCHEROMORPH) || defined(FABLE_RETAIL_CTCHEROMORPH_TATTOOTHINGS) || defined(FABLE_RETAIL_CTCHEROMORPH_TATTOONAMES)
++#ifdef FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++// Retail opt-in (rows 0x0071C7C0 0x0071C9F0 0x0071D3B0 0x0071DBD0 0x0071DE80 and the sort helpers of CTextureLayerMap): the whole component with
++// its real base, members and access. Layout Ego_r.pdb CTCHeroMorph / CHeroMorphDef / CTextureMorphEntry / CParticleMorphs::CEntry (retail
++// offsets: vectors 12 bytes, lists 4). CTextureLayer's own members are not in the PDB; its shape is retail 0x00721A50 (a long, then
++// CCompositeBlendDesc through its copy constructor 0x005BA48A). Method names and access: Ego_r.pdb and FableWin.pdb, both.
++// Needs FABLE_RETAIL_ CTCBASE, CTCAPPEARANCEMORPHBASE, DEF_CLASS_BASE, CSUBDEF_CLASS_BASE and the complete CThing.
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/EHeroMorphType.h"
++#include "engine/CCompositeBlendDesc.h"
++#include "engine/CVectorMap.h"
++#include "engine/CDefPointer.h"
++#include "engine/CSubDefClassBase.h"
++#include "engine/CDefString.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CDateAndTime.h"
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "engine/CTCAppearanceMorphBase.h"
++class CThingBaseDef;
++class CTexture;
++class CTextureMorphEntry {
++public:
++    EHeroMorphType MorphType;                           // +0x00
++    long TextureLayer;                                  // +0x04
++    long ReplacingTextureIndex;                         // +0x08
++    long BankIndex;                                     // +0x0c
++    ECompositeBlendType Blend;                          // +0x10
++};
++class CTextureMorphs {
++public:
++    bool GetAllMorphsOfType(EHeroMorphType type, std::vector<CTextureMorphEntry>& entries) const;   // 0x0081B0B0 family
++private:
++    CVectorMap<EHeroMorphType, CTextureMorphEntry, CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry> > Morphs;
++};
++class CSkeletalMorphs {
++public:
++    class CEntry {
++    public:
++        CDefString MorphName;                           // +0x00
++        short Priority;                                 // +0x04
++        bool SupressesLowerMorphs;                      // +0x06 (PDB spelling)
++    };
++    bool GetAllMorphsOfType(unsigned long type, std::vector<CEntry>& entries) const;                // 0x0081AE50
++private:
++    CVectorMap<unsigned long, CEntry, CKeyPairCompareLess<unsigned long, CEntry> > Morphs;
++};
++enum EMeshLocationPoint { MESH_LOCATION_NONE, MESH_LOCATION_POS, MESH_LOCATION_DUMMY, MESH_LOCATION_HELPER };
++class CParticleMorphs {
++public:
++    class CEntry {
++    public:
++        EHeroMorphType MorphType;                       // +0x00
++        bool Blending;                                  // +0x04
++        EMeshLocationPoint Location;                    // +0x08
++        CDefString LocationName;                        // +0x0c
++        long LocationIndex;                             // +0x10
++        long ParticleIndex;                             // +0x14
++        long SecondParticleIndex;                       // +0x18
++        float StartAtMorphStrength;                     // +0x1c
++        float EndAtMorphStrength;                       // +0x20
++    };
++    bool GetAllMorphsOfType(EHeroMorphType type, std::vector<CEntry>& entries) const;               // 0x0081B160
++private:
++    CVectorMap<EHeroMorphType, CEntry, CKeyPairCompareLess<EHeroMorphType, CEntry> > Morphs;
++};
++class CHeroMorphDef : public CSubDefClassBase {
++public:
++    static CCharString FABLE_FASTCALL StatGetTypeName() { return CCharString("CHeroMorphDef", -1); }
++    virtual void Copy(const CDefClassBase*);
++    virtual unsigned long GetSizeofClass();
++    virtual void Transfer(CPersistContext&);
++    CTextureMorphs TextureMorphs;                       // +0x28
++    CSkeletalMorphs SkeletalMorphs;                     // +0x38
++    CParticleMorphs ParticleMorphs;                     // +0x48
++    CParticleMorphs IdleParticleMorphs;                 // +0x58
++};
++FABLE_STATIC_ASSERT(sizeof(CTextureMorphEntry) == 0x14);
++FABLE_STATIC_ASSERT(sizeof(CParticleMorphs::CEntry) == 0x24);
++FABLE_STATIC_ASSERT(sizeof(CHeroMorphDef) == 0x68);
++class CTCHeroMorph : public CTCAppearanceMorphBase {
++public:
++    class CTextureLayer {
++    public:
++        long TextureIndex;                              // +0x00 (name descriptive: passed CTextureMorphEntry::ReplacingTextureIndex)
++        CCompositeBlendDesc CompositeDesc;              // +0x04 (name descriptive)
++        CTextureLayer(long texture_index, const CCompositeBlendDesc& composite_desc)
++            : TextureIndex(texture_index), CompositeDesc(composite_desc) { }
++    };
++    typedef CVectorMap<long, CTextureLayer, CKeyPairCompareLess<long, CTextureLayer> > CTextureLayerMap;
++    static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_APPEARANCE_MORPH; }
++    float GetMorphStrength(EHeroMorphType morph_type) const;                                        // 0x0071BA60
++    void KillIdleParticles();                                                                       // 0x0071C1F0
++    void KillParticles();                                                                           // 0x0071C260
++private:
++    void CreateAlphaChannel(CTexture& texture, CTexture& alpha) const;                              // 0x0071BCD0
++    void AddParticles(EHeroMorphType type, float strength);                                         // 0x0071C7C0
++    void UpdateIdleParticles();                                                                     // 0x0071C9F0
++    void UpdateTattoos(CTextureLayerMap& layers) const;                                             // 0x0071D3B0
++    void AddCompositeTexture(EHeroMorphType type, float strength, CTextureLayerMap& layers) const;  // 0x0071DBD0
++    void UpdateTextureMorphs();                                                                     // 0x0071DE80
++    CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet> PMeshMorphSet;                           // +0x0c
++    std::list<CIntelligentPointer<CThing> > ParticleEmitters;                                       // +0x14
++    std::list<CIntelligentPointer<CThing> > IdleParticleEmitters;                                   // +0x18
++    std::vector<CDefPointer<const CThingBaseDef> > Tattoos;                                         // +0x1c
++    mutable std::map<CCharString, std::pair<long, CDateAndTime> > CustomToBankIndex;                // +0x28
++    long FrameTattoosChanged;                                                                       // +0x34
++    long FrameHeroBecameIdle;                                                                       // +0x38
++    bool IdleParticlesAdded;                                                                        // +0x3c
++    bool Changed;                                                                                   // +0x3d
++    float Strength, Berserk, Will, Skill, Age, Morality, Fatness, Tan;                              // +0x40
++    bool Teenager;                                                                                  // +0x60
++};
++FABLE_STATIC_ASSERT(sizeof(CTCHeroMorph::CTextureLayer) == 0x14);
++FABLE_STATIC_ASSERT(sizeof(CTCHeroMorph) == 0x64);
++#ifdef FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYER_UNINIT_BODIES
++// Nested opt-in (rows 0x00721060 0x00721A50 0x0071D3B0 0x0071DBD0): STLport's __uninitialized_copy (0x00720270) and __uninitialized_fill_n
++// (0x00720310) of the texture-layer pair, visible and out of line. Retail expands CCompositeBlendDesc's copy inside these two only and calls
++// 0x005BA48A everywhere else. Fidelity: scaffolding, not retail: the element is copied through a same-layout record whose compiler-generated
++// copy is always expanded; both helpers then have the retail bytes (151 and 144).
++namespace std {
++struct FableTextureLayerRecord { long Key, TextureIndex; unsigned long BlendTexture; long BlendType; CRGBColour Diffuse, Specular; };
++FABLE_STATIC_ASSERT(sizeof(FableTextureLayerRecord) == sizeof(pair<long, CTCHeroMorph::CTextureLayer>));
++FABLE_FORCEINLINE void FableConstructTextureLayer(pair<long, CTCHeroMorph::CTextureLayer>* at, const pair<long, CTCHeroMorph::CTextureLayer>& x)
++{
++    ::new(at) FableTextureLayerRecord(reinterpret_cast<const FableTextureLayerRecord&>(x));
++}
++template<> __declspec(noinline) inline pair<long, CTCHeroMorph::CTextureLayer>* FABLE_FASTCALL __uninitialized_copy(
++    pair<long, CTCHeroMorph::CTextureLayer>* first, pair<long, CTCHeroMorph::CTextureLayer>* last,
++    pair<long, CTCHeroMorph::CTextureLayer>* result, const __false_type&)
++{
++    pair<long, CTCHeroMorph::CTextureLayer>* cur = result;
++    for (; first != last; ++first, ++cur)
++        FableConstructTextureLayer(cur, *first);
++    return cur;
++}
++template<> __declspec(noinline) inline pair<long, CTCHeroMorph::CTextureLayer>* FABLE_FASTCALL __uninitialized_fill_n(
++    pair<long, CTCHeroMorph::CTextureLayer>* first, unsigned n, const pair<long, CTCHeroMorph::CTextureLayer>& x, const __false_type&)
++{
++    pair<long, CTCHeroMorph::CTextureLayer>* cur = first;
++    for (; n > 0; --n, ++cur)
++        FableConstructTextureLayer(cur, x);
++    return cur;
++}
++}
++#endif
++#ifdef FABLE_RETAIL_CTCHEROMORPH_SKELETAL_UNINIT_INLINE
++// Nested opt-in (rows 0x0071CF70 / 0x0071DE80): with FABLE_STLP_OUTOFLINE_UNINIT_COPY / _FILL_N (the texture-layer vector's form), the same two
++// STLport helpers for the skeletal-morph pair stay inline: retail's _M_insert_overflow 0x00720F40 of that vector expands them.
++namespace std {
++template<> inline pair<CSkeletalMorphs::CEntry, float>* FABLE_FASTCALL __uninitialized_copy(
++    pair<CSkeletalMorphs::CEntry, float>* first, pair<CSkeletalMorphs::CEntry, float>* last,
++    pair<CSkeletalMorphs::CEntry, float>* result, const __false_type&)
++{
++    pair<CSkeletalMorphs::CEntry, float>* cur = result;
++    for (; first != last; ++first, ++cur)
++        _Construct(&*cur, *first);
++    return cur;
++}
++template<> inline pair<CSkeletalMorphs::CEntry, float>* FABLE_FASTCALL __uninitialized_fill_n(
++    pair<CSkeletalMorphs::CEntry, float>* first, unsigned n, const pair<CSkeletalMorphs::CEntry, float>& x, const __false_type&)
++{
++    pair<CSkeletalMorphs::CEntry, float>* cur = first;
++    for (; n > 0; --n, ++cur)
++        _Construct(&*cur, x);
++    return cur;
++}
++}
++#endif
++#ifdef FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYER_SORT_DECL
++// Nested opt-in (row 0x0071DE80): that TU calls the layer map's sort (0x00721FE0) and expands the skeletal one. Declaration only.
++// Needs FABLE_RETAIL_STLP_SORT_FASTCALL.
++namespace std {
++template<> void FABLE_FASTCALL sort(pair<long, CTCHeroMorph::CTextureLayer>*, pair<long, CTCHeroMorph::CTextureLayer>*,
++                                    CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer>);
++}
++#endif
++#elif defined(FABLE_RETAIL_CTCHEROMORPH) || defined(FABLE_RETAIL_CTCHEROMORPH_TATTOOTHINGS) || defined(FABLE_RETAIL_CTCHEROMORPH_TATTOONAMES)
+ // Retail opt-in (chunk 1009b, row 0x0059FC17 CTCInventoryTrade::AlreadyHaveSpecial): the hero's morph component as the trade
+ // screen reaches it. RTTI .?AVCTCHeroMorph@@ : CTCAppearanceMorphBase : CTCBase (ghidra_out/rtti_bases.tsv); no
+ // CTCAppearanceMorphBase header exists, so the class derives CTCBase directly (both single-inheritance at offset 0). The GetTC key
+diff -ruN --no-dereference $S/wt_coord/rebuild/include/engine/CTCInGameMenu.h x/rebuild/include/engine/CTCInGameMenu.h
+--- $S/wt_coord/rebuild/include/engine/CTCInGameMenu.h	2026-12-21 23:51:26.167614584 +0000
++++ x/rebuild/include/engine/CTCInGameMenu.h	2026-12-22 00:11:04.662340026 +0000
+@@ -105,6 +105,10 @@
+ #endif
+ private:
+     void AddRegionAndTimeInfo(const CWideString&);                   // 0x0047F58B
++#ifdef FABLE_RETAIL_CTCINGAMEMENU_PEEKGUIDEF
++    // Opt-in (row 0x0047D5A3): Ego_r.pdb / FableWin.pdb ?PeekGuiDef@CTCInGameMenu@@ABEABVCPlayerGuiDef@@XZ (private). Declaration only.
++    const class CPlayerGuiDef& PeekGuiDef() const;                   // 0x0047D5A3
++#endif
+     bool          InGameMenuOpen;                                    // +0x0c
+ #ifdef FABLE_RETAIL_CTCINGAMEMENU_SAVELOAD
+ #if defined(FABLE_RETAIL_CTCINGAMEMENU_OPENMENU) || defined(FABLE_RETAIL_CTCINGAMEMENU_SAVEGAME)
+diff -ruN --no-dereference $S/wt_coord/rebuild/include/engine/CTCTextureDecal.h x/rebuild/include/engine/CTCTextureDecal.h
+--- $S/wt_coord/rebuild/include/engine/CTCTextureDecal.h	1970-01-01 00:00:00.000000000 +0000
++++ x/rebuild/include/engine/CTCTextureDecal.h	2026-12-22 00:50:37.675915664 +0000
+@@ -0,0 +1,31 @@
++#ifndef FABLE_ENGINE_CTCTEXTUREDECAL_H
++#define FABLE_ENGINE_CTCTEXTUREDECAL_H
++#ifdef FABLE_RETAIL_CTCTEXTUREDECAL
++// New shared header (row 0x0070A490): Ego_r.pdb layout (retail list 4 bytes, vector 12), names and access from Ego_r.pdb and FableWin.pdb.
++// CEntry's members are not in the PDB; its constructor is FableWin.pdb ??0CEntry@CTCTextureDecal@@QAE@JJAAVCCompositeBlendDesc@@@Z.
++// Needs FABLE_RETAIL_CTCBASE, _STLP_LIST and _STLP_VECTOR.
++#include "engine/CTCBase.h"
++#include "engine/CCompositeBlendDesc.h"
++#include "stlport/fable_containers.h"
++class CEngineTextureDecal;
++class CTCTextureDecal : public CTCBase {
++public:
++    class CEntry {
++    public:
++        long AllocEntryID;                             // +0x00
++        long OriginalTextureIndex;                     // +0x04
++        CCompositeBlendDesc Blend;                     // +0x08
++        CEntry(long alloc_entry_id, long original_texture_index, CCompositeBlendDesc& blend)
++            : AllocEntryID(alloc_entry_id), OriginalTextureIndex(original_texture_index), Blend(blend) { }
++    };
++    long AddDecal(long original_texture_index, CCompositeBlendDesc& blend);   // 0x0070A490
++    void ChangeDecal(long alloc_entry_id, CCompositeBlendDesc& blend);
++    void DeleteDecal(long alloc_entry_id);
++private:
++    std::list<CEntry> Decals;                          // +0x0c
++    std::vector<CEngineTextureDecal> EngineDecals;     // +0x10
++    long CurrentAllocEntryID;                          // +0x1c
++    bool Dirty;                                        // +0x20
++};
++#endif
++#endif // FABLE_ENGINE_CTCTEXTUREDECAL_H
+diff -ruN --no-dereference $S/wt_coord/rebuild/include/engine/CTexture.h x/rebuild/include/engine/CTexture.h
+--- $S/wt_coord/rebuild/include/engine/CTexture.h	2026-12-21 23:51:26.175614585 +0000
++++ x/rebuild/include/engine/CTexture.h	2026-12-22 00:49:34.707573450 +0000
+@@ -49,6 +49,14 @@
+ #endif
+     CTexture() : PD3DTexture(0), ByteLength(0), AllocationSource(0) { }
+     bool Initialise(const C2DExtentsI&,long,const CPixelFormat&,unsigned long,ESurfacePool,bool,bool);
++#ifdef FABLE_RETAIL_CTEXTURE_LOADFROMBITMAPFILE
++    // Opt-in (row 0x0071D3B0): Ego_r.pdb and FableWin.pdb ?LoadFromBitmapFile@CTexture@@QAE_NABVCWideString@@PBVC2DExtentsI@@PBVCPixelFormat@@
++    // JKW4ESurfacePool@@KKPAVCReturnedTextureLoadInfo@1@_N@Z, out of line at 0x009FA340. Declaration only.
++    class CReturnedTextureLoadInfo;
++    bool LoadFromBitmapFile(const class CWideString& filename, const C2DExtentsI* size, const CPixelFormat* format, long levels,
++                            unsigned long usage, ESurfacePool pool, unsigned long filter, unsigned long mip_filter,
++                            CReturnedTextureLoadInfo* info, bool);       // 0x009FA340
++#endif
+ #ifdef FABLE_RETAIL_CTEXTURE_LOCK
+     // Retail opt-in (chunk 1023, row 0x00B67270 CEngineLandscapeRenderer::BuildBlendingTables): Ego_r.pdb / FableWin.pdb
+     // ?Lock@CTexture@@QAE?AVCSurfaceLockedRect@@KK@Z (0x009FA450: hidden result, `push 0 ; push 0`) and ?Unlock@CTexture@@QAEXK@Z
+diff -ruN --no-dereference $S/wt_coord/rebuild/include/engine/CTextureManager.h x/rebuild/include/engine/CTextureManager.h
+--- $S/wt_coord/rebuild/include/engine/CTextureManager.h	2026-12-21 23:51:26.175614585 +0000
++++ x/rebuild/include/engine/CTextureManager.h	2026-12-22 01:04:32.366402674 +0000
+@@ -40,6 +40,10 @@
+ class CPreallocTexturePool {
+ public:
+     CManagedTextureData* Allocate();                                     // 0x00A69830
++#ifdef FABLE_RETAIL_CTEXTUREMANAGER_POOL_INITIALISE
++    // Opt-in (row 0x00A6AAA0 CTextureManager::Initialise): both PDBs' initialiser (0x00A6A540). Declaration only.
++    void Initialise(unsigned long pool_index, unsigned long max_size, unsigned long count);
++#endif
+     unsigned char _pad_0x00[0x3c];                                       // +0x00 (unnamed in the PDB extract)
+     unsigned long Count;                                                 // +0x3c
+     unsigned long MaxSize;                                               // +0x40
+diff -ruN --no-dereference $S/wt_coord/rebuild/include/engine/NEntityEvents_CEventExpressionPerformedTo.h x/rebuild/include/engine/NEntityEvents_CEventExpressionPerformedTo.h
+--- $S/wt_coord/rebuild/include/engine/NEntityEvents_CEventExpressionPerformedTo.h	2026-12-21 23:51:26.195614586 +0000
++++ x/rebuild/include/engine/NEntityEvents_CEventExpressionPerformedTo.h	2026-12-22 00:28:43.572299887 +0000
+@@ -76,5 +76,20 @@
+     long ExtraData1;                                                     // +0x18
+     long ExtraData2;                                                     // +0x1c
+ };
++#ifdef FABLE_RETAIL_CEVENTEXPRESSIONPERFORMEDTO_CTOR_BODY
++// Opt-in (row 0x008954A0): the constructor body (retail 0x0084B010) visible but called out of line. Seeing that it does not keep the
++// address of the def pointer, VC7.1 releases the caller's CDefPointer in place (`dec dword ptr [ecx+4]`, 0x0089558F); a declaration
++// alone gives 286 v 274 bytes. Needs CThingCreatureBase complete and FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS. The home must be the same
++// pick-any body in the same kit.
++#ifdef _MSC_VER
++__declspec(noinline)
++#endif
++inline CEventExpressionPerformedTo::CEventExpressionPerformedTo(CThingCreatureBase* performed_by, long duration_in_frames,
++    const CDefPointer<const CExpressionDef>& expression_def, long extra_data1, long extra_data2)
++    : PerformedBy(performed_by), PExpressionDef(expression_def), DurationInFrames(duration_in_frames), ExtraData1(extra_data1),
++      ExtraData2(extra_data2)
++{
++}
++#endif
+ } // namespace NEntityEvents
+ #endif
+diff -ruN --no-dereference $S/wt_coord/rebuild/include/engine/NEntityEvents_CEventHitBase.h x/rebuild/include/engine/NEntityEvents_CEventHitBase.h
+--- $S/wt_coord/rebuild/include/engine/NEntityEvents_CEventHitBase.h	2026-12-21 23:51:26.195614586 +0000
++++ x/rebuild/include/engine/NEntityEvents_CEventHitBase.h	2026-12-22 00:22:18.535973630 +0000
+@@ -85,6 +85,10 @@
+ class CEventHitBase : public CEventBase {
+ public:
+     virtual ~CEventHitBase();                            // slot 0
++#ifdef FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBASE_CTOR
++    // Opt-in (row 0x00811830): Ego_r.pdb / FableWin.pdb ??0CEventHitBase@NEntityEvents@@QAE@ABVCHitParameters@@@Z, out of line in retail.
++    CEventHitBase(const CHitParameters& hit_params);     // 0x00811760
++#endif
+     CThing* GetPHitBy() const;                           // 0x00810FC0 PHitParams->PThingHitting
+     CThing* GetPWeaponUsed() const;                      // 0x00810FD0 PHitParams->PWeapon
+ #ifdef FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBASE_HITFLAGS
+diff -ruN --no-dereference $S/wt_coord/rebuild/include/fable_resource_directories.h x/rebuild/include/fable_resource_directories.h
+--- $S/wt_coord/rebuild/include/fable_resource_directories.h	2026-12-21 23:51:26.215614587 +0000
++++ x/rebuild/include/fable_resource_directories.h	2026-12-22 00:49:54.731029284 +0000
+@@ -33,6 +33,11 @@
+     // Opt-in (chunk 2052, row 0x004A21F0): Ego_r.pdb ?GetLevelDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ, out of line at 0x0041A060.
+     CWideString FABLE_FASTCALL GetLevelDir();                            // 0x0041A060
+ #endif
++#ifdef FABLE_RETAIL_NRESOURCEDIRECTORYNAMES_TATTOODIRS
++    // Opt-in (row 0x0071D3B0): Ego_r.pdb ?GetTattooUserDir@ / ?GetTattooDataDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ, out of line.
++    CWideString FABLE_FASTCALL GetTattooUserDir();                       // 0x0041A650
++    CWideString FABLE_FASTCALL GetTattooDataDir();                       // 0x0041A6A0
++#endif
+ #ifdef FABLE_RETAIL_NRESOURCEDIRECTORYNAMES_BONECONFIGDIR
+     // NF62 opt-in (2026-11-17, row 0x006C3620 CSkeletalMorphResourceManager::GetMorphTarget): Ego_r.pdb
+     // ?GetBoneConfigDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ, out of line at 0x0041A290 (landed; L"Data\\Bones\\").
+diff -ruN --no-dereference $S/wt_coord/rebuild/include/stlport/fable_algorithm.h x/rebuild/include/stlport/fable_algorithm.h
+--- $S/wt_coord/rebuild/include/stlport/fable_algorithm.h	2026-12-21 23:51:26.221987887 +0000
++++ x/rebuild/include/stlport/fable_algorithm.h	2026-12-22 01:04:54.159586542 +0000
+@@ -181,6 +181,18 @@
+     return __find(first,last,value,random_access_iterator_tag());
+ }
+ #endif
++#ifdef FABLE_RETAIL_STLP_FIND_INPUT_NOINLINE_FORWARDER
++// Opt-in (home 0x00655CDC and its caller 0x0064639C CDrawPerceivers::RemovePerceivingThing): STLport 4.6 _algobase.h find for a list iterator,
++// a `__fastcall` COMDAT visible to the caller and called out of line; it forwards to __find(input_iterator_tag) 0x0065575F,
++// whose body is visible too (its unread tag is then homed in a dead argument slot). The tag object has the list iterator's category.
++template<class It,class T> __declspec(noinline) It FABLE_FASTCALL __find(It first,It last,const T& value,const input_iterator_tag&) {
++    while(first!=last&&!(*first==value)) ++first;
++    return first;
++}
++template<class It,class T> __declspec(noinline) It FABLE_FASTCALL find(It first,It last,const T& value) {
++    return __find(first,last,value,bidirectional_iterator_tag());
++}
++#endif
+ #ifdef FABLE_RETAIL_STLP_FIND_NOINLINE_BODY_FORWARDER
+ // Retail opt-in (wf15, row 0x005F6BD6 CTCInventoryAbilities::SetAbilityAsAvailable): STLport 4.6 _algobase.h find / _algobase.c
+ // __find with BOTH bodies visible in the TU but called out of line (not to be combined with FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH,
+diff -ruN --no-dereference $S/wt_coord/rebuild/include/stlport/fable_containers.h x/rebuild/include/stlport/fable_containers.h
+--- $S/wt_coord/rebuild/include/stlport/fable_containers.h	2026-12-21 23:51:26.221987887 +0000
++++ x/rebuild/include/stlport/fable_containers.h	2026-12-22 01:02:53.860276849 +0000
+@@ -273,8 +273,13 @@
+ // (0x0074CA20, landed) from all three inline vector::erase bodies instead of expanding it; the body stays visible, kept out of line.
+ template<class I,class O,class D> __declspec(noinline) O __fastcall __copy(I first,I last,O result,const random_access_iterator_tag&,D*) {
+ #else
++#if defined(FABLE_RETAIL_STLP_COPY_SIZE_FORCEINLINE)
++// Opt-in (rows 0x0046ED15 / 0x0047832D / 0x0047857D / 0x004788CA, def vectors' operator= in a /Os TU): the same STLport body expanded in place there.
++template<class I,class O,class D> FABLE_FORCEINLINE O __copy(I first,I last,O result,const random_access_iterator_tag&,D*) {
++#else
+ template<class I,class O,class D> inline O __fastcall __copy(I first,I last,O result,const random_access_iterator_tag&,D*) {
+ #endif
++#endif
+     for(D n=last-first;n>0;--n) { *result=*first;++first;++result; } return result;
+ }
+ #ifdef FABLE_RETAIL_STLP_COPY_TRIVIAL_OUTOFLINE
+@@ -315,6 +320,11 @@
+ #endif
+ #if defined(FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST) || defined(FABLE_RETAIL_STLP_PASS22_FLARE_ABI)
+ template<class Input,class Output> inline Output FABLE_FASTCALL __copy_ptrs(Input first,Input last,Output result,const __false_type&) {
++#elif defined(FABLE_RETAIL_STLP_COPY_PTRS_FALSE_FASTCALL_DECL)
++// Opt-in (row 0x0046ED15 vector<CQuickAccessItemButtonGuiDef>::operator=): called out of line as __fastcall (0x0046EFB8). Declaration only.
++template<class Input,class Output> Output FABLE_FASTCALL __copy_ptrs(Input first,Input last,Output result,const __false_type&);
++#elif defined(FABLE_RETAIL_STLP_COPY_SIZE_FORCEINLINE)
++template<class Input,class Output> FABLE_FORCEINLINE Output __copy_ptrs(Input first,Input last,Output result,const __false_type&) {
+ #elif defined(FABLE_RETAIL_STLP_COPY_PTRS_FALSE_NOINLINE) && defined(_MSC_VER)
+ // NF68 opt-in (row 0x009F6890 vector<CInputEvent>::operator=): the same STLport body, kept out of line as a __fastcall COMDAT
+ // (0x009F63B0: first in ecx, last in edx, result + tag on the stack, `ret 8`), as that retail TU calls it.
+@@ -323,6 +333,7 @@
+ #else
+ template<class Input,class Output> inline Output __copy_ptrs(Input first,Input last,Output result,const __false_type&) {
+ #endif
++#ifndef FABLE_RETAIL_STLP_COPY_PTRS_FALSE_FASTCALL_DECL
+ #ifdef FABLE_RETAIL_ANIMATION_BUILDER_LONG_DISTANCE_PASS30
+     // The settled 00AB1480 random-access copy uses a signed long distance in the 00AB1F30 caller.
+     return __copy(first,last,result,random_access_iterator_tag(),(long*)0);
+@@ -330,6 +341,7 @@
+     return __copy(first,last,result,random_access_iterator_tag(),(ptrdiff_t*)0);
+ #endif
+ }
++#endif
+ #if defined(FABLE_RETAIL_STLP_COPY_PTRS_FALSE_NOINLINE) && !(defined(FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST) || defined(FABLE_RETAIL_STLP_PASS22_FLARE_ABI)) && defined(_MSC_VER)
+ #pragma auto_inline(on)
+ #endif
+@@ -539,6 +551,10 @@
+     typedef typename __type_traits<T>::has_trivial_destructor Trivial;
+     __destroy_aux(first,last,Trivial());
+ }
++#ifdef FABLE_RETAIL_STLP_DESTROY_RANGE_FASTCALL_DECL
++// Opt-in (row 0x004788CA vector<CAbilityTrackLevelDef>::operator=): the range _Destroy called out of line as __fastcall (0x00478751). Declaration only.
++template<class I> void FABLE_FASTCALL _Destroy(I first,I last);
++#else
+ #if defined(FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE_FASTCALL) && defined(_MSC_VER)
+ // NF416 opt-in: see __destroy above (retail copy 0x005C1996).
+ template<class I> FABLE_FORCEINLINE void __fastcall _Destroy(I first,I last) {
+@@ -564,6 +580,7 @@
+ #endif
+     __destroy(first,last,(typename iterator_traits<I>::value_type*)0);
+ }
++#endif
+ #if defined(FABLE_RETAIL_STLP_DESTROY_RANGE_NOINLINE) && !(defined(FABLE_RETAIL_AUGMENTATION_PARTICLES) || defined(FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE)) && !(defined(FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST) || defined(FABLE_RETAIL_STLP_PASS22_FLARE_ABI)) && defined(_MSC_VER)
+ #pragma auto_inline(on)
+ #endif
+@@ -2798,6 +2815,9 @@
+ }
+ #endif
+ template<class _RandomAccessIter,class _Compare>
++#if defined(FABLE_RETAIL_STLP_SORT_FASTCALL_FORCE) && defined(_MSC_VER)
++__forceinline   // opt-in (row 0x0071DE80): that TU expands sort(first, last, comp) over the skeletal morphs in place
++#endif
+ void __fastcall sort(_RandomAccessIter __first,_RandomAccessIter __last,_Compare __comp) {
+     if(__first!=__last) {
+         __introsort_loop(__first,__last,(typename iterator_traits<_RandomAccessIter>::value_type*)0,__lg(__last-__first)*2,__comp);
+@@ -3173,8 +3193,31 @@
+ // Per-TU opt-in (chunk 892, row 0x00BEEDA0, the decal map's vector<pair<pair<long,long>,CEngineTextureDecal> > heap sort): STLport
+ // 4.6 _heap.c __pop_heap, out of line in retail and __fastcall (the /Gr algorithm TU: first/last in ecx/edx, `ret 28h`), and
+ // __adjust_heap declared only (out of line at 0x00BEEA00).
++#ifdef FABLE_RETAIL_STLP_ADJUST_HEAP_BODY
++// Opt-in (row 0x0071FF00, the hero texture-layer map's sort): the STLport 4.6 _heap.c comparator __adjust_heap body, for the row that owns
++// the out-of-line instantiation; __push_heap stays a call (0x0071F710).
++template<class _RandomAccessIterator,class _Distance,class _Tp,class _Compare>
++void FABLE_STLP_FASTCALL __push_heap(_RandomAccessIterator first,_Distance holeIndex,_Distance topIndex,_Tp val,_Compare comp);
++template<class _RandomAccessIterator,class _Distance,class _Tp,class _Compare>
++void FABLE_STLP_FASTCALL __adjust_heap(_RandomAccessIterator first,_Distance holeIndex,_Distance len,_Tp val,_Compare comp) {
++    _Distance topIndex=holeIndex;
++    _Distance secondChild=2*holeIndex+2;
++    while(secondChild<len) {
++        if(comp(*(first+secondChild),*(first+(secondChild-1)))) secondChild--;
++        *(first+holeIndex)=*(first+secondChild);
++        holeIndex=secondChild;
++        secondChild=2*(secondChild+1);
++    }
++    if(secondChild==len) {
++        *(first+holeIndex)=*(first+(secondChild-1));
++        holeIndex=secondChild-1;
++    }
++    __push_heap(first,holeIndex,topIndex,val,comp);
++}
++#else
+ template<class _RandomAccessIterator,class _Distance,class _Tp,class _Compare>
+ void FABLE_STLP_FASTCALL __adjust_heap(_RandomAccessIterator first,_Distance holeIndex,_Distance len,_Tp val,_Compare comp);
++#endif
+ template<class _RandomAccessIterator,class _Tp,class _Compare,class _Distance>
+ void FABLE_STLP_FASTCALL __pop_heap(_RandomAccessIterator first,_RandomAccessIterator last,_RandomAccessIterator result,
+                                     _Tp val,_Compare comp,_Distance*) {

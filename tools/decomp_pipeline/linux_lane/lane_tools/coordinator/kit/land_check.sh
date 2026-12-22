@@ -41,8 +41,8 @@
 #  10. (tools02) size guard: any file of OUT that land_followon copies into the batch (*.log, *.txt, pk/*.tsv) over 400 KB stops the run
 # Kit file formats are the n12 fork's (its header comment, kept below). Env: S (scratch lane root), BATCH (default <day>_landing_adv_<kit>).
 # Run from a clean checkout.
-# LAND_PRE=1 (owner 2026-12-21, "once per kit"): the builder's pre-check. It runs steps 0 to 3 and step 8 (files, policy, tables, tracker against
-#   EXPECTED_MOVES), skips the compile and link steps 0b and 3d to 7b, and ends with KIT_<kit>_PRECHECK_PASS, never GATES_PASS. The full gate then
+# LAND_PRE=1 (owner 2026-12-21, "once per kit"): the builder's pre-check. It runs steps 0 to 3, 3b and 8 (files, policy, tables, residual binders, tracker
+#   against EXPECTED_MOVES), skips the compile and link steps 0b, 3d and 4 to 7b, and ends with KIT_<kit>_PRECHECK_PASS, never GATES_PASS. The full gate then
 #   runs once, at landing (land_followon.sh), which accepts only GATES_PASS.
 # --- the n12 fork's notes ---
 # Naming kits n01+ (2026-12-15): this script is r10's plus t04's step 7c (rename equality), RENAME.tsv column 3 = owner address;
@@ -269,7 +269,7 @@ for r in csv.DictReader(open(sys.argv[1], encoding='utf-8'), delimiter='\t', quo
 open(p, 'w', encoding='utf-8', newline='').write((t if t.endswith('\n') else t + '\n') + ''.join(l + '\n' for l in add)); print('no-home bookings added', len(add), '(already present', same, ')')
 PY
 fi
-if [ "${LAND_PRE:-0}" != 1 ]; then   # 3d to 7b: the compile and link gates (not in a builder's pre-check)
+if [ "${LAND_PRE:-0}" != 1 ]; then   # 3d: compiles the units that name a removed symbol (not in a builder's pre-check)
 step 3d
 # 3d. (N1_TOOLS3) orphaned spellings (kit/orphan_check.py): every symbol whose last address the kit removes (an old self, a reloc_bindings
 #     delete / replace) is censused over the landed rows whose translation units name it; an object outside the kit that still defines or
@@ -279,6 +279,7 @@ git show HEAD:rebuild/oracles/reloc_bindings.tsv > $L/reloc_bindings_head.tsv ||
 python3 $LC/kit/orphan_check.py $NR $L $L/self_symbols_head.tsv $L/reloc_bindings_head.tsv $(cat $L/rows.txt 2>/dev/null) $owners > $L/ORPHAN.txt 2>&1; orc=$?; cat $L/ORPHAN.txt
 ostop=""; [ $orc = 0 ] || { grep -P '\t(ORPHAN|COMPILE_FAIL|booked, shape DIFFERENT)$' $L/ORPHANS.tsv | head -40; ostop="orphaned spellings: $(grep -cP '\t(ORPHAN|COMPILE_FAIL|booked, shape DIFFERENT)$' $L/ORPHANS.tsv) landed objects outside the kit still define or reference a symbol whose address the kit removes ($L/ORPHANS.tsv); "; echo "step 3d: ${ostop}the stop is taken after step 5"; }
 rm -rf $L/orphan
+fi   # LAND_PRE (3d)
 step 3b
 # 3b. residual-binder census (lane env, tree with the kit applied): each symbol a TABLE_CHANGES.tsv replace / delete line takes off
 #     an address must be spelt by no landed source or test outside FILES.tsv (text scan of its `Class::member` / bare name) and keep
@@ -304,6 +305,7 @@ for old, tgt in todo:
 print('# residual binders:', bad); sys.exit(1 if bad else 0)
 PY
 tail -1 $L/CENSUS.tsv; fi
+if [ "${LAND_PRE:-0}" != 1 ]; then   # 4 to 7b: the compile and link gates
 step 4
 # 4. regrade
 hp=$(cat $NR/HDR_AS_HEAD.txt 2>/dev/null); st=$(grep -v -x -F -f <(grep . $NR/HDR_AS_HEAD.txt 2>/dev/null || echo NONE) $L/rows.txt | tr '\n' ' ')

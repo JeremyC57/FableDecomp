@@ -1,0 +1,39 @@
+0051c8e0 vs home 00519050: shared 5 differ 0
+006b6f10 vs home 006b67a0: shared 25 differ 0
+0076b4f0 vs home 0076a2a0: shared 5 differ 0
+004ae4d0 vs home 004ad9e0: shared 5 differ 0
+00827470 vs home 00825ae0: shared 5 differ 0
+00820e20 vs home 00825ae0: shared 5 differ 0
+
+??1CWorld@@UAE@XZ, 004a6ab0's object vs 004ae8a0's object (comdat_cmp.py, last line):
+  004a6ab0 at HEAD / 004ae8a0 at HEAD: IDENTICAL
+  004a6ab0 in the kit / 004ae8a0 at HEAD: DIFFERENT
+  004a6ab0 in the kit / 004ae8a0 in the kit: IDENTICAL
+
+??1CIDrawEnvironmentTextureSet@@QAE@XZ: every landed row that already emits it v the new pick-any home 006b5b00 (comdat_cmp.py):
+  006b5d80 IDENTICAL
+  006b5fb0 IDENTICAL
+  006b6610 IDENTICAL
+  006b67a0 IDENTICAL
+  006b6990 IDENTICAL
+  006b6ff0 IDENTICAL
+  008864a0 IDENTICAL
+  008884d0 IDENTICAL
+  008886e0 IDENTICAL
+  00888a60 IDENTICAL
+  008894a0 IDENTICAL
+  00889700 IDENTICAL
+  00889880 IDENTICAL
+  00889f00 IDENTICAL
+  0088a070 IDENTICAL
+  0088a350 IDENTICAL
+  0088a410 IDENTICAL
+  0088a440 IDENTICAL
+  0088a490 IDENTICAL
+  0088a5b0 IDENTICAL
+  0088a5e0 IDENTICAL
+  0088a700 IDENTICAL
+  0088a860 IDENTICAL
+  0088a9c0 IDENTICAL
+  0088aa30 IDENTICAL
+006b6f10 vs new home 006b5b00: shared 21 differ 0

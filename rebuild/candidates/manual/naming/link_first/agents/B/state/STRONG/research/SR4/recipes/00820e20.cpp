@@ -1,0 +1,38 @@
+// 00820e20 NManager00820e20::CMap::Destroy (retail ~CMap body; catalog CParticleMorphs_Destructor is wrong)
+// Flags: /O2 /Oy /W3
+// Leaf: ?Destroy@CMap@NManager00820e20@@QAEXXZ
+#include "fable_compiler.h"
+#include <stdlib.h>
+#include <new>
+void __cdecl operator delete[](void*);
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+#include "engine/CIDrawMap.h"
+#include "stlport/fable_containers.h"
+#include "engine/CCountedPointer.h"
+class CContainmentVolume;
+// Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+//   0x004FE5B0 ?DeregisterScriptedMapBrush@CWorldMap@@QAEXABVCScriptedMapBrush@@@Z (was ?Remove@Target@NManager00820e20@@QAEXPAUObject@2@@Z)
+class CScriptedMapBrush;
+class CWorldMap { public: void DeregisterScriptedMapBrush(CScriptedMapBrush const&); };
+namespace NManager00820e20 {
+// Layout: retail CMap/CIDrawMap header4, secondary base+4, cached volumes+8, list+0c, strings+10, context+20,storage+1a6c, ownedobjects+1a78/+1a7c.
+// CMap.h is quarantined; CIDrawMap active header used as authoritative primary base ABI view.
+extern int CMap_vftable_CIDrawMap_0127252c[],CMap_vftable_CBaseClassNonCopyable_01272524[],CIDrawMap_vftable_01272494[],CBaseClassNonCopyable_vftable[];
+struct Object{virtual ~Object();};struct Node{Node*next,*prev;};
+FABLE_FORCEINLINE Object*Value(Node*n){return(Object*)((char*)n+8);}
+#pragma pack(push,1)
+struct CCharStringData{char*text;unsigned length,capacity;bool useFastExtend;int refs;};
+#pragma pack(pop)
+extern int StringInstances;
+struct CCharString{CCharStringData*data;CCharString():data(0){++StringInstances;}__declspec(noinline)~CCharString(){if(data&&--data->refs<=0){if(data->text){::operator delete[](data->text);data->text=0;}data->length=0;data->capacity&=0x80000000u;delete data;}data=0;--StringInstances;}};struct Strings{int id;CCharString value;};
+struct Target{void Remove(Object*);};
+struct Context{virtual void v0()=0;virtual void v1()=0;virtual void v2()=0;virtual void v3()=0;virtual void v4()=0;virtual void v5()=0;virtual void v6()=0;virtual void v7()=0;virtual void v8()=0;virtual void v9()=0;virtual void v10()=0;virtual void v11()=0;virtual Target*Get()=0;};
+struct CBaseClassNonCopyable{void*table;__declspec(noinline)void Destroy(){table=CBaseClassNonCopyable_vftable;}};
+struct Control{unsigned refs;void(__fastcall*destroy)(void*);void*object;};
+
+typedef std::pair<long,CCountedPointer<CContainmentVolume> > CachedEntry;
+struct vector{CachedEntry*first,*last,*end;};
+struct CMap:CIDrawMap{CBaseClassNonCopyable sub;vector*heap;Node*list;Strings*first,*last,*end;int gap;Context*context;char pad[0x1a6c-36];void*storage;char pad2[8];Object*a,*b;void Destroy();FABLE_FORCEINLINE void Clear(){Node*p=list->next;while(p!=list){Node*old=p;p=p->next;Value(old)->~Object();free(old);}list->next=list;list->prev=list;}};
+void CMap::Destroy(){__vftable=CMap_vftable_CIDrawMap_0127252c;sub.table=CMap_vftable_CBaseClassNonCopyable_01272524;Target*t=context->Get();for(Node*p=list->next;p!=list;p=p->next)reinterpret_cast<CWorldMap*>(t)->DeregisterScriptedMapBrush(*reinterpret_cast<CScriptedMapBrush const*>(Value(p)));Clear();if(b)delete b;if(a)delete a;if(storage)free(storage);Strings*finish=last;for(Strings*s=first;s!=finish;++s)s->~Strings();if(first)free(first);Clear();if(list)free(list);vector*p=heap;if(p){std::__destroy_aux(p->first,p->last,std::__false_type());if(p->first)free(p->first);delete p;}sub.Destroy();__vftable=CIDrawMap_vftable_01272494;}
+}

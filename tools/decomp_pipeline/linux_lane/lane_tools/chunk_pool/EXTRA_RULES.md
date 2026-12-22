@@ -1161,6 +1161,16 @@ Measured for the 11 (2026-12-19): both PDBs flag ~CCameraManagerDef, ~CSoundDef 
 its own vftable. Scope: destructors only. Other home changes (an in-class body moved to a header, a home made thin) stay rule 3, and
 the ~233 held vftable-slot ??_G rows keep their own hold.
 
+**Extended to copy constructors (owner, 2026-12-22).** Asked whether copy constructors may land in compiler-generated form under the same
+conditions, the owner answered: "if retail did it that way, then we can allow copy constructors to land in compiler generated form". So the
+four conditions above hold for a copy constructor too, per row: (1) the PDB type record lists the constructor `(const T&)` as
+compiler-generated; (2) the retail bytes are a memberwise copy, and a vftable store is allowed only as the compiler's own (a polymorphic
+class's implicit copy constructor stores its vptr, so the store alone does not disqualify it, unlike a destructor); (3) and (4) as above.
+A user-declared copy constructor never qualifies, and copy assignment is not covered. Read the flag with
+`link_first/coordinator/tpi_flags.py '<class regex>' <pdb>`. Measured 2026-12-22, compiler-generated in Ego_r.pdb and FableWin.pdb:
+0x00592D97 CFadeInFadeOutBase (its default constructor and destructor are user-declared), 0x009F69B0 CInputEventPackage, 0x00F28BA0
+CHeroSoulsWaveDef, 0x006EFF60 CDefendingCombatantInfo::CProng.
+
 ## 2026-12-19 night owner decision: rule 3 home changes approved at scale (pilot closed at 19 homes)
 **Status (2026-12-20, CONFIRMED for two shapes):** verification at ee6c74d765 (lane_tools/link_first/coordinator/resume2/r3v_evidence/): 17 rule 3 homes, 51 copies all comdat_cmp IDENTICAL, 0 LNK2005 on home symbols in a link without /FORCE:MULTIPLE, helpers removed by /OPT:REF. CONFIRMED at scale: (a) inline + address-of scaffolding helper in the row (10 homes) and (b) the body in a guarded header opt-in + helper (4 homes). The in-class / registration-unit form with no helper (homes 1 and 19) and the Option S thin form (home 4) are allowed too, but each producer's first three kits of those forms go to main for a look before queueing. The shape list in point 1 below was written before this check and named the forms loosely; this paragraph replaces it. ship.sh stops a home-change kit unless step 6b reads every new-self definer as an identical pick-any copy and the README lists the homes. gthin stays on its five-home mini-pilot. Earlier text: **Status: PENDING coordinator verification** (owner, after this was written: "Just be sure before you apply the rule"). No home-change kit outside the granted pilot slots gates until main sends "RULE 3 CONFIRMED". Before confirming, main must:
 (i) land the 9 granted pilot homes (2, 7, 12-18) as ordinary kits and check each one's shape;
@@ -1769,6 +1779,9 @@ Check before building: raw-scan the image for about 10 of the game rows in pool 
 - Coordinator: reviews the kit, then `ship.sh`, which marks it ONE_GATE. The landing runs the full gate, and land_followon also stops when step 6b finds a definer of a new self that is not identical, unless the coordinator put DIFFCOPY_OK.txt in the kit.
 - `landq4.sh` sets a refused kit aside ($S/landq.aside, reason included) and goes on. Two refusals in a row, a failed commit or an incomplete restore still stop the queue.
 - Account B builds on its own machine and keeps its own full gate.
+- The pre-check does not run the behaviour tests, so the builder runs `link_first/coordinator/kit_tests.py KIT` first (every row's test, compiled and linked as the gate does) and keeps the output
+  as `<kit>/logs/kit_tests.log`; its last line must say `0 not PASS`. (2026-12-22, NE2: a kit passed its pre-check while a test still defined a callee with its old parameters.)
+- Since 2026-12-22 the pre-check also runs step 3b (residual binders); that step had refused PB1_TINST_2 at landing.
 - Extended 2026-12-22 to class tables without RTTI (script and definition classes): NR6 found landed generated names on PDB methods there. slot_name_check now reports these too (SLOT_NORTTI); 28 landed rows
   plus 00cdcc00 and 0085a680 are booked for repair (GEN5, GEN_VSLOT_2). A class name we made up ourselves is not name evidence: a row in such a table may keep a generated name.
 
@@ -1777,6 +1790,18 @@ Check before building: raw-scan the image for about 10 of the game rows in pool 
 - Covered: an invented (or wrongly propagated) class name is replaced by the real one, everywhere it is used, when evidence gives the real name (a PDB symbol or type record; the shipped SDK, which stays descriptive).
 - Not covered: giving a stand-in class such as `T` a created name. That is the larger part of AUTO1's 97 rows (29 rows whose self is `??1T@@` and kin), and it needs its own decision.
 - A rename is 1:1: same layout, same bases, same bodies. Every touched row's object must equal its landed object apart from the renamed symbols, and must still match retail. Where the real name already has a model, use that one model and delete the invented twin.
+- Coordinator ruling (2026-12-22, NE2_CLASS_1), for a class that gains its real virtual functions with its real name: the whole object cannot stay equal, because the stand-in had a dummy vftable. Such a row
+  passes when (a) its own function equals the landed one apart from the renamed symbols and still matches retail; (b) every function the new object adds or changes is EQ in pk_all (retail's own bytes at a known
+  address; NEQ or NEQ_AMBIG stops the kit, and so does a NOADDR copy that the row's function or vftable reaches; unreached NOADDR pick-any copies, such as inlined STLport helpers, are only listed); (c) every slot of an added or longer vftable goes to the function in retail's slot, and the table has retail's length; (d) the README lists per row
+  what was added, changed or removed. All other rows keep the whole-object rule. Report both counts: whole object equal, and own function equal only.
+  NE2_CLASS_1: 6 whole objects equal; 4 rows gain or lose parts (??_GCET is EQ at 0x00C08790, ??1CET EQ at 0x00C08780, the one slot of 0x012B1A54 is 0x00C08790).
 - An invented name that several unrelated classes share is not renamed as a whole: only the uses that belong to the class whose evidence is cited.
 - Trial (NE2, kits NE2_CLASS_1 to 3): `CVtable_012b1a54` -> `LHA::CET` (type record in Ego_r and FableWin); `CReverbPreDelay` -> `CFloatPitch` and `CDspGain` -> `CFloatFilter` (SDK 2.10);
   and four destructors landed as `CTCInventoryItem::OnDie`: 00457b72, 00457e77, 00458504, 004de60a. Research found about 45 classes of this kind (NR NAME_FIXES). Whether to rename them all is decided after the trial.
+
+## 2026-12-22 owner decision: factory-address helper for 0x00EE91E0 and its companion rows (kit B_SPEECH_1)
+- Owner, asked whether the kit may land with its helper (`TrophyFactoryAddress`, which takes the address of another class's factory): "land with helper if that is the correct decision". The coordinator checked and found it correct:
+  - FableWin.pdb and Ego_r.pdb (section contributions of the DBI stream) put CV_TrophyDealerScript, CGlobal_DebugCycleThroughSpeechScript and `CScriptInfoManager::RegisterScripts` in one object, `register_scripts.obj`.
+  - Retail's only references to the two factories (0x00EE80A0 at 0x00CD998B, 0x00EE9450 at 0x00CD9AE7) are inside RegisterScripts 0x00CD52D0. So the original source file itself takes both addresses in one function, and the helper stands in for it.
+- Scope: this function and its eight companions (as for the arena group of MC2_CF_1). The rule against helpers that take a different function's address stands for every other row; a new case goes to the owner with this same evidence
+  (`link_first/coordinator/pdb_module.py <pdb> <symbol regex>` prints the object that contributed each symbol).

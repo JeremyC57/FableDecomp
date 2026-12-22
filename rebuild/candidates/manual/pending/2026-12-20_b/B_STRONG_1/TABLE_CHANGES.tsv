@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+delete	??$_Destroy@U__false_type@NManager00820e20@@@NManager00820e20@@YIXPAUCachedEntry@0@0ABU__false_type@0@@Z	00825ae0	00820e20	respell_batch B_STRONG_1: every binder of this spelling is respelt (00820e20)
+delete	?DestroyFactionRange@@YIXPAUCFactionPair@@0AAUCAllocator@@@Z	004ad9e0	004a6ab0	respell_batch B_STRONG_1: every binder of this spelling is respelt (004a6ab0,004ae8a0)
+delete	?__destroy_aux@std@@YIXPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@1@0ABU__false_type@1@@Z	00825ae0	00827470	respell_batch B_STRONG_1: every binder of this spelling is respelt (00827470)
+delete	?__destroy_aux@std@@YIXPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@1@0ABU__false_type@1@@Z	00519050	0051c8e0	respell_batch B_STRONG_1: every binder of this spelling is respelt (0051c8e0)
+delete	?__destroy_aux@std@@YIXPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@1@0ABU__false_type@1@@Z	004ad9e0	004ae4d0	respell_batch B_STRONG_1: every binder of this spelling is respelt (004ae4d0)
+delete	?__destroy_aux@std@@YIXPAUAttackParticleAndEndPoints@@0ABU__false_type@1@@Z	0076a2a0	0076b4f0	respell_batch B_STRONG_1: every binder of this spelling is respelt (0076b4f0)
+delete	?__destroy_aux@std@@YIXPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@0ABU__false_type@1@@Z	006b67a0	006b6f10	respell_batch B_STRONG_1: every binder of this spelling is respelt (006b6f10)

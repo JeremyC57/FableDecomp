@@ -1,0 +1,6 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004ad9e0	B5	binder	binder	hand_port	??$__destroy_aux@PAU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@@std@@YIXPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@0@0ABU__false_type@0@@Z	004ae4d0,004a6ab0,004ae8a0	
+00519050	B5	binder	binder	hand_port	??$__destroy_aux@PAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@0@0ABU__false_type@0@@Z	0051c8e0	
+00825ae0	B5	binder	binder	hand_port	??$__destroy_aux@PAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@0@0ABU__false_type@0@@Z	00827470,00820e20	
+006b67a0	B5	binder	binder	hand_port	??$__destroy_aux@PAVCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@YIXPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@0ABU__false_type@0@@Z	006b6f10	
+0076a2a0	B5	binder	binder	hand_port	??$__destroy_aux@PAUAttackParticleAndEndPoints@@@std@@YIXPAUAttackParticleAndEndPoints@@0ABU__false_type@0@@Z	0076b4f0	
