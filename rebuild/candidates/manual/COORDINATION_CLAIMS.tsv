@@ -2836,3 +2836,16 @@ date	account	item	kind	status	note
 2026-12-22	B	rebuild/include/engine/CSalSwReverb.h	naming	claimed	B_REVERB_3A: released by A; member CFloatReverbEngine at +0x2f8
 2026-12-22	B	00c54090,00c54110,00c54780,00c547a0,00c54100,00c540e0,00c54190,00c546e0,00c540f0	naming	claimed	B_REVERB_3A: class CSalSwReverb, released by A
 2026-12-22	B	00a3bd00,00ca48a0,00ca6170,00ca6180,00ca6190,00caa720,00caa730,00caa740,00caa770	naming	claimed	B_DSHOW_2: rows its tables and copies need
+2026-12-22	B	rebuild/include/engine/CReverbDspEngine.h	naming	claimed	B_REVERB_3: add-only opt-ins, off by default
+2026-12-22	B	rebuild/include/engine/CFloatReverbDspEngine.h	naming	claimed	B_REVERB_3: add-only opt-ins, off by default
+2026-12-22	B	rebuild/include/engine/CFloatReverbEngine.h	naming	claimed	B_REVERB_3: add-only opt-ins, off by default
+2026-12-22	B	rebuild/include/engine/CFloatReverbParameterTranslator.h	naming	claimed	B_REVERB_3: add-only opt-ins, off by default
+2026-12-22	B	rebuild/include/engine/CFloatFilter.h	naming	claimed	B_REVERB_3: add-only opt-ins, off by default
+2026-12-22	B	rebuild/include/engine/CFloatEcho.h	naming	claimed	B_REVERB_3: add-only opt-ins, off by default
+2026-12-22	B	rebuild/include/engine/CFloatPitch.h	naming	claimed	B_REVERB_3: add-only opt-ins, off by default
+2026-12-22	B	rebuild/include/engine/CFloatReflection.h	naming	claimed	B_REVERB_3: add-only opt-ins, off by default
+2026-12-22	B	rebuild/include/engine/CFloatShortReverbModule.h	naming	claimed	B_REVERB_3: add-only opt-ins, off by default
+2026-12-22	B	rebuild/include/engine/CFloatShortReverb.h	naming	claimed	B_REVERB_3: add-only opt-ins, off by default
+2026-12-22	B	rebuild/include/engine/CFloatLongReverbModule.h	naming	claimed	B_REVERB_3: add-only opt-ins, off by default
+2026-12-22	B	rebuild/include/engine/CFloatLongReverb.h	naming	claimed	B_REVERB_3: add-only opt-ins, off by default
+2026-12-22	B	rebuild/include/engine/CFloatReverbConstants.h	naming	claimed	B_REVERB_3: add-only opt-ins, off by default
