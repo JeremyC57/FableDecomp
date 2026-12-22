@@ -1,0 +1,1 @@
+004ae8a0.obj : error LNK2005: "public: virtual __thiscall CWorld::~CWorld(void)" (??1CWorld@@UAE@XZ) already defined in 004a6ab0.obj

@@ -1,0 +1,12 @@
+# leaf ?Destroy@CMap@NManager00820e20@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Value@NManager00820e20@@YAPAUObject@1@PAUNode@1@@Z
+NEQ	NEQ	0099eae0	a,b	pickany	87	12	y	y	??1CCharString@NManager00820e20@@QAE@XZ
+EQ	EQ	0099a300	a,b	pickany	7	7	y	y	?Destroy@CBaseClassNonCopyable@NManager00820e20@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@NManager00820e20@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1Counted@NManager00820e20@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	61	-	n	n	?Clear@CMap@NManager00820e20@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1Strings@NManager00820e20@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??1CachedEntry@NManager00820e20@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??_GStrings@NManager00820e20@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	74	-	n	n	??_GCachedEntry@NManager00820e20@@QAEPAXI@Z
+EQ	EQ	00825ae0	a	pickany	77	77	y	y	??$_Destroy@U__false_type@NManager00820e20@@@NManager00820e20@@YIXPAUCachedEntry@0@0ABU__false_type@0@@Z

@@ -5,6 +5,7 @@
 // HeroInformationScreens::CBase label is disproved by the two CWorld RTTI
 // stores and constructor evidence. Import the shared PDB donor under an alias;
 // this local class uses the evidenced smaller retail container layout.
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL   // std::__destroy_aux declared (0x004AD9E0)
 #define CWorld CWorldPdb
 #include "engine/CWorld.h"
 #undef CWorld
@@ -200,8 +201,8 @@ class CNavigatorManager : public CBaseClass { public: virtual ~CNavigatorManager
 class CCombatManager : public CBaseClass { public: virtual ~CCombatManager(); };
 class CThingManager : public CBaseClass { public: virtual ~CThingManager(); };
 class CFaction;
-struct CCountedData { CFaction* Data; CCPPointerInfo* Info; };
-struct CFactionPair { unsigned long Key; CCountedData Value; };
+#include "stlport/fable_containers.h"
+typedef std::pair<unsigned long, CCountedPointer<CFaction> > CFactionPair;
 struct CFactionVectorMap {
     CFactionPair* Start; CFactionPair* Finish; CFactionPair* Limit;
     unsigned char Compare; unsigned char Dirty; unsigned char _pad0e[2];
@@ -227,7 +228,6 @@ class CSystemManager { public: unsigned char _pad00[0x74]; CCountedPointer<CMesh
 CSystemManager* __fastcall GFGetSystemManager(); // 0x009A4EC0
 class C3DAnimationManager { public: virtual ~C3DAnimationManager(); };
 
-void __fastcall DestroyFactionRange(CFactionPair*,CFactionPair*,CAllocator&);
 // Name fix (agentNF54): PScriptConversationManager is boost::scoped_ptr<CScriptConversationManager> (Ego_r.pdb member type) on the shared
 //   boost/scoped_ptr.h, whose inline destructor calls boost::checked_delete<CScriptConversationManager> 0x004AE810 out of line as __fastcall
 //   (opt-in FABLE_RETAIL_SCOPED_PTR_CHECKED_DELETE_FASTCALL): ??$checked_delete@VCScriptConversationManager@@@boost@@YIXPAVCScriptConversationManager@@@Z
@@ -248,8 +248,7 @@ template<> struct CScopedPtr<CFactionManager> {
     ~CScopedPtr() {
         if (Ptr) {
             CFactionManager* object=Ptr;
-            CAllocator allocator;
-            DestroyFactionRange(object->Factions.Start,object->Factions.Finish,allocator);
+            std::__destroy_aux(object->Factions.Start,object->Factions.Finish,std::__false_type());
             if (object->Factions.Start) {
                 free(object->Factions.Start);
             }

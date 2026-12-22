@@ -1,0 +1,5 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 147 landed candidate objects
+orphan check: preprocessor cache 147 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 147 hits, 0 compiled ($S/orphan_cache)
+  ??1CIDrawEnvironmentTextureSet@@QAE@XZ: 28 landed objects define or reference it, 28 not cleared

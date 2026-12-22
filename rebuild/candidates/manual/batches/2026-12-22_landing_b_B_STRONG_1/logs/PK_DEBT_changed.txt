@@ -1,0 +1,3 @@
+0076b4f0 no-home debt copy changed: ??$_Destroy@UAttackParticleAndEndPoints@@@std@@YAXPAUAttackParticleAndEndPoints@@@Z
+0076b4f0 no-home debt copy changed: ??_GAttackParticleAndEndPoints@@QAEPAXI@Z
+0076b4f0 no-home debt copy changed: ?deallocate@?$allocator@UAttackParticleAndEndPoints@@@std@@QAEXPAUAttackParticleAndEndPoints@@I@Z

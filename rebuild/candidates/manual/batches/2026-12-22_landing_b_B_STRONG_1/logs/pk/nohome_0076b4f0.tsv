@@ -1,0 +1,13 @@
+??$_Destroy@PAUAttackParticleAndEndPoints@@@std@@YAXPAUAttackParticleAndEndPoints@@0@Z
+??$_Destroy@UAttackParticleAndEndPoints@@@std@@YAXPAUAttackParticleAndEndPoints@@@Z
+??$__destroy@PAUAttackParticleAndEndPoints@@U1@@std@@YAXPAUAttackParticleAndEndPoints@@00@Z
+??0__false_type@std@@QAE@XZ
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1?$_STLP_alloc_proxy@PAUAttackParticleAndEndPoints@@U1@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAE@XZ
+??1?$allocator@UAttackParticleAndEndPoints@@@std@@QAE@XZ
+??1?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAE@XZ
+??1AttackParticleAndEndPoints@@QAE@XZ
+??1BasicParticleAndEndPoints@@QAE@XZ
+??_GAttackParticleAndEndPoints@@QAEPAXI@Z
+?deallocate@?$allocator@UAttackParticleAndEndPoints@@@std@@QAEXPAUAttackParticleAndEndPoints@@I@Z

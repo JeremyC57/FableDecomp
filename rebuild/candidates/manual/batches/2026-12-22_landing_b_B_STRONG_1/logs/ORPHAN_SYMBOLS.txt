@@ -1,0 +1,7 @@
+??$_Destroy@U__false_type@NManager00820e20@@@NManager00820e20@@YIXPAUCachedEntry@0@0ABU__false_type@0@@Z	00825ae0
+?DestroyFactionRange@@YIXPAUCFactionPair@@0AAUCAllocator@@@Z	004ad9e0
+?__destroy_aux@std@@YIXPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@1@0ABU__false_type@1@@Z	00825ae0
+?__destroy_aux@std@@YIXPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@1@0ABU__false_type@1@@Z	00519050
+?__destroy_aux@std@@YIXPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@1@0ABU__false_type@1@@Z	004ad9e0
+?__destroy_aux@std@@YIXPAUAttackParticleAndEndPoints@@0ABU__false_type@1@@Z	0076a2a0
+?__destroy_aux@std@@YIXPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@0ABU__false_type@1@@Z	006b67a0
