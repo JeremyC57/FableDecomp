@@ -1,6 +1,6 @@
 # B_TREEITER_2: 27 members of 13 map and set trees get their STLport names
 
-Account B link-first kit (B4; sheet TREEITER_1, checked at 5af3fec296). Built with `respell_batch.py prep / build` (hand row edits; `logs/B_TREEITER_2.tsv`, `logs/HAND.tsv`, `logs/edits.patch`).
+Account B link-first kit (B4; sheet TREEITER_1, checked at 5af3fec296). Built with `respell_batch.py prep / build` (hand row edits; `logs/B_TREEITER_1.tsv`, `logs/HAND.tsv`, `logs/edits.patch`).
 Built at efaff72e859. Gated at e5db3a9704. Built and gated under the name B_TREEITER_1, which the logs still show; renamed because a landed kit of 2026-12-20 has that name.
 
 **Problem.** Eleven iterator steps are landed as `CRetailTreeIterator::Increment` or `::Decrement`. Their callers name them by STLport's name or by private stand-ins, so a link leaves the calls open.
