@@ -1,0 +1,5 @@
+0042b636 NEQ gained: 0041c7a0	?_M_incr@_List_iterator_base@std@@QAEXXZ
+0042b636 NEQ gained: 0041c7c0	??9_List_iterator_base@std@@QBE_NABU01@@Z
+0042b677 NEQ gained: 0041c7a0	?_M_incr@_List_iterator_base@std@@QAEXXZ
+0042b677 NEQ gained: 0041c7c0	??9_List_iterator_base@std@@QBE_NABU01@@Z
+step5 pre-check: 24 owners, 4 stopping, 91 unreached no-home copies only listed ($S/p9_b4/k_vc/step5/nohome_gained.txt)

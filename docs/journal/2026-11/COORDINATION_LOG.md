@@ -3335,3 +3335,8 @@ B's own review: 22 of 22 function rows recompiled and match, 32 references with 
 ## 2026-12-22, B: kit B_ERASEKEY_GUARD handed over (7 rows, one header)
 
 stlport/fable_map.h refuses FABLE_RETAIL_STLP_TREE_ERASE_KEY without its post-increment, which gave a pick-any erase(first, last) that erased the wrong node while the row still matched. Seven rows without any copy of that member say so with the new opt-in FABLE_RETAIL_STLP_TREE_ERASE_KEY_UNUSED. All objects are unchanged, no name or home changes, no moves. The README has a line for GOTCHAS (a guard that works although cl hangs on `#error` under Wine). Reviewed by the main session: 7/7 match, 27 references, 0 wrong; at the present HEAD only these seven rows and two of their tests lack the post-increment.
+
+## 2026-12-22, B: kit B_VECCLEAR_1 handed over (24 rows, 23 moves), and the complete leafeq --eh patch
+
+Nine functions landed as CActiveFile::OnReadFinished are std::vector<T>::_M_clear, three made-up Vector<T>::Assign are operator=, two List::Count are std::list size (75 calls of NUISystem::CManager::Action). Reviewed by the main session: 23 of 23 sources match (0x00478706 is an owner with a self line only), 4,470 references, 0 wrong. The two list-size rows gain two unused iterator copies that differ (as in the landed 0x0042B707, PK_DEBT.tsv); 0x0064DD9A and 0x004EE23F lose one differing copy each; the others are as at HEAD. DIFFCOPY_REF.tsv names the two pairs A agreed to. 11 homes go from strong to pick-any.
+`agents/B/tools/funclet_eh/` now holds the complete patch: the wider rule for the parent, LEAFEQ_SITE.tsv with all points agreed with A, 80 tests, and the list of the 339 funclet rows that went through the plain leafeq.
