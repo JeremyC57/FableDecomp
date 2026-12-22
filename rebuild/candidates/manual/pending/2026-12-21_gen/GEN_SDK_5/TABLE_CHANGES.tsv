@@ -1,0 +1,52 @@
+action	symbol	target	witness	note
+delete	??0CAudioContext@@QAE@XZ	00c55cd0	01224bc0	respell_batch GEN_SDK_5: every binder of this spelling is respelt (01224bc0)
+delete	??0CUnprovenMixerVolumeControl_00c71420@@QAE@XZ	00c71420	00c55cd0	respell_batch GEN_SDK_5: every binder of this spelling is respelt (00c55cd0,00c71420)
+delete	??1CMixerHandle@@QAE@XZ	00c716c0	00c56370	respell_batch GEN_SDK_5: every binder of this spelling is respelt (00c56370,01216258)
+delete	??_7CParticleTypePair_00c55cd0@@6B@	012b8c18	00c55cd0	respell_batch GEN_SDK_5: every binder of this spelling is respelt (00c55cd0)
+rewitness	??_7T@@6B@	012b5868	00c6ac20	respell_batch GEN_SDK_5: the witness is respelt; 2 binders remain
+delete	?ClearEntryPoints@CAudioContext@@QAEXXZ	00c55c80	00c565f0	respell_batch GEN_SDK_5: every binder of this spelling is respelt (00c565f0,00c56a40)
+delete	?CloseAndCleanup@CAudioMixer@@QAEXXZ	00c715d0	00c56490	respell_batch GEN_SDK_5: every binder of this spelling is respelt (00c56490,00c715d0)
+delete	?CloseDevice@CAudioContext@@QAEXXZ	00c56290	00c56420	respell_batch GEN_SDK_5: every binder of this spelling is respelt (00c56290,00c56370,00c56420,00c565f0,00c56a40)
+delete	?CreateContext@CAudioContext@@QAE_NXZ	00c55b00	00c565f0	respell_batch GEN_SDK_5: every binder of this spelling is respelt (00c55b00,00c565f0,00c56a40)
+delete	?DestroyContext@CAudioContext@@QAEXXZ	00c559c0	00c56420	respell_batch GEN_SDK_5: every binder of this spelling is respelt (00c559c0,00c56420,00c565f0,00c56a40)
+delete	?DoNothing_00c55800@T@@QAEXXZ	00c55800	00c55800	respell_batch GEN_SDK_5: every binder of this spelling is respelt (00c55800)
+delete	?DoNothing_00c55810@T@@QAEXXZ	00c55810	00c55810	respell_batch GEN_SDK_5: every binder of this spelling is respelt (00c55810)
+delete	?Dtor_00c557f0@T@@QAEXXZ	00c557f0	00c55820	respell_batch GEN_SDK_5: every binder of this spelling is respelt (00c55820)
+delete	?EnumerateAndOpenDevice@CAudioMixer@@QAE_NPBD@Z	00c71430	00c56a40	respell_batch GEN_SDK_5: every binder of this spelling is respelt (00c56a40,00c71430)
+delete	?GetPreferredDeviceName@CAudioContext@@QAE_NPAD@Z	00c55da0	00c565f0	respell_batch GEN_SDK_5: every binder of this spelling is respelt (00c55da0,00c565f0,00c56a40)
+delete	?GetProcAddress@CAudioContext@@QAEPAXPBD@Z	00c4d740	00c55980	respell_batch GEN_SDK_5: every binder of this spelling is respelt (00c4d9b0,00c55980,00c561f0,00c562f0,00c568f0)
+delete	?Init@CParticleTypePair_00c55cd0@@QAEXJ@Z	00c55b70	00c55cd0	respell_batch GEN_SDK_5: every binder of this spelling is respelt (00c55cd0)
+delete	?InitialiseListener@CAudioContext@@QAEXXZ	00c568f0	00c56a40	respell_batch GEN_SDK_5: every binder of this spelling is respelt (00c568f0,00c56a40)
+delete	?IsExtensionPresent@CAudioContext@@QAE_NPBD@Z	00c561f0	00c562f0	respell_batch GEN_SDK_5: every binder of this spelling is respelt (00c561f0,00c562f0)
+delete	?LoadEntryPoints@CAudioContext@@QAE_NXZ	00c55980	00c565f0	respell_batch GEN_SDK_5: every binder of this spelling is respelt (00c55980,00c565f0,00c56a40)
+delete	?OpenDevice@CAudioContext@@QAE_NPBD@Z	00c55aa0	00c565f0	respell_batch GEN_SDK_5: every binder of this spelling is respelt (00c55aa0,00c565f0,00c56a40)
+delete	?Release@CAudioContext@@QAEXXZ	00c56420	00c4d9b0	respell_batch GEN_SDK_5: every binder of this spelling is respelt (00c4d9b0,00c56420,00c56490)
+delete	?Reset@CAudioContext@@QAEX_N@Z	00c55b70	00c56290	respell_batch GEN_SDK_5: every binder of this spelling is respelt (00c55b70,00c56290,00c56420)
+delete	?Reset@CScreenEffectPriorityStack@@QAEXJ@Z	00c55b70	00c55c80	respell_batch GEN_SDK_5: every binder of this spelling is respelt (00c55c80)
+delete	?SetVolume@CAudioMixer@@QAEXM@Z	00c71640	00c56a40	respell_batch GEN_SDK_5: every binder of this spelling is respelt (00c56a40,00c71640)
+delete	?SupportsEAX3@CAudioContext@@QAE_NXZ	00c562f0	00c565f0	respell_batch GEN_SDK_5: every binder of this spelling is respelt (00c562f0,00c565f0,00c56a40)
+delete	?g_AutoTinyThunkObject_0143bdb0@@3UAutoTinyThunkTarget@@A	0143bdb0	0122ae30	respell_batch GEN_SDK_5: every binder of this spelling is respelt (0122ae30)
+delete	_ForwardTarget_00c715d0	00c715d0	00c716c0	respell_batch GEN_SDK_5: every binder of this spelling is respelt (00c716c0)
+add	?UnloadDLL@CSalOpenAL@@QAEXXZ	00c56420	00c4d9b0	respell_batch GEN_SDK_5: the PDB spelling, bound by 00c4d9b0
+add	??1CSalHw@@UAE@XZ	00c557f0	00c557f0	respell_batch GEN_SDK_5: the PDB spelling, bound by 00c557f0
+add	?ProcessStart@CSalHw@@UAEXXZ	00c55800	00c55800	respell_batch GEN_SDK_5: the PDB spelling, bound by 00c55800
+add	?ProcessEnd@CSalHw@@UAEXXZ	00c55810	00c55810	respell_batch GEN_SDK_5: the PDB spelling, bound by 00c55810
+add	??_GCSalHw@@UAEPAXI@Z	00c55820	00c55820	respell_batch GEN_SDK_5: the PDB spelling, bound by 00c55820
+add	?CheckDLL@CSalOpenAL@@AAE_NXZ	00c55980	00c55980	respell_batch GEN_SDK_5: the PDB spelling, bound by 00c55980
+add	?DestroyContext@CSalOpenAL@@AAEXXZ	00c559c0	00c559c0	respell_batch GEN_SDK_5: the PDB spelling, bound by 00c559c0
+add	?OpenDevice@CSalOpenAL@@AAE_NPBD@Z	00c55aa0	00c55aa0	respell_batch GEN_SDK_5: the PDB spelling, bound by 00c55aa0
+add	?CreateAndMakeContext@CSalOpenAL@@AAE_NXZ	00c55b00	00c55b00	respell_batch GEN_SDK_5: the PDB spelling, bound by 00c55b00
+add	?ClearALFunctionPointers@CSalOpenAL@@AAEX_N@Z	00c55b70	00c55b70	respell_batch GEN_SDK_5: the PDB spelling, bound by 00c55b70
+add	?ClearFunctionPointers@CSalOpenAL@@AAEXXZ	00c55c80	00c55c80	respell_batch GEN_SDK_5: the PDB spelling, bound by 00c55c80
+add	??0CSalOpenAL@@QAE@XZ	00c55cd0	00c55cd0	respell_batch GEN_SDK_5: the PDB spelling, bound by 00c55cd0
+add	??0CSalSysMixerCtrl@@QAE@XZ	00c71420	00c55cd0	respell_batch GEN_SDK_5: the PDB spelling, bound by 00c55cd0
+add	?FindDefaultAudioDevice@CSalOpenAL@@AAE_NPAD@Z	00c55da0	00c55da0	respell_batch GEN_SDK_5: the PDB spelling, bound by 00c55da0
+add	?IsExtensionPresent@CSalOpenAL@@QAE_NPBD@Z	00c561f0	00c561f0	respell_batch GEN_SDK_5: the PDB spelling, bound by 00c561f0
+add	?CloseDevice@CSalOpenAL@@AAEXXZ	00c56290	00c56290	respell_batch GEN_SDK_5: the PDB spelling, bound by 00c56290
+add	?IsCreativeHW@CSalOpenAL@@AAE_NXZ	00c562f0	00c562f0	respell_batch GEN_SDK_5: the PDB spelling, bound by 00c562f0
+add	??1CSalSysMixerCtrl@@QAE@XZ	00c716c0	00c56370	respell_batch GEN_SDK_5: the PDB spelling, bound by 00c56370
+add	?Release@CSalSysMixerCtrl@@QAEXXZ	00c715d0	00c56490	respell_batch GEN_SDK_5: the PDB spelling, bound by 00c56490
+add	?LoadDLL@CSalOpenAL@@QAE_N_N@Z	00c565f0	00c565f0	respell_batch GEN_SDK_5: the PDB spelling, bound by 00c565f0
+add	?InitializeParameters@CSalOpenAL@@AAEXXZ	00c568f0	00c568f0	respell_batch GEN_SDK_5: the PDB spelling, bound by 00c568f0
+add	?Create@CSalSysMixerCtrl@@QAE_NPBD@Z	00c71430	00c56a40	respell_batch GEN_SDK_5: the PDB spelling, bound by 00c56a40
+add	?SetWaveOutVolume@CSalSysMixerCtrl@@QAEXM@Z	00c71640	00c56a40	respell_batch GEN_SDK_5: the PDB spelling, bound by 00c56a40

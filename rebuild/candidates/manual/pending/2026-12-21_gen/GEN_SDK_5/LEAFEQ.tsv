@@ -1,0 +1,65 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c4d790	?Suspend@CSalOpenAL@@AAEXXZ	?Suspend@CSalOpenAL@@AAEXXZ
+00c4d7d0	?Resume@CSalOpenAL@@AAEXXZ	?Resume@CSalOpenAL@@AAEXXZ
+00c4d8c0	?DeleteBuffers@CSalOpenAL@@QAEXIPAI@Z	?DeleteBuffers@CSalOpenAL@@QAEXIPAI@Z
+00c4d9b0	?Destroy@CAudioBuffer@@QAEXXZ	?Destroy@CAudioBuffer@@QAEXXZ	?Release@CAudioContext@@QAEXXZ	?UnloadDLL@CSalOpenAL@@QAEXXZ
+00c4d9b0	?Destroy@CAudioBuffer@@QAEXXZ	?Destroy@CAudioBuffer@@QAEXXZ	?g_AudioContext@@3UCAudioContext@@A	?g_OpenAL@@3VCSalOpenAL@@A
+00c4d9b0	?Destroy@CAudioBuffer@@QAEXXZ	?Destroy@CAudioBuffer@@QAEXXZ	?GetProcAddress@CAudioContext@@QAEPAXPBD@Z	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+00c557f0	??1T@@QAE@XZ	??1CSalHw@@UAE@XZ	??_7T@@6B@	??_7CCodaObjectBase@@6B@
+00c55820	?VecDel@T@@QAEPAXI@Z	??_GCSalHw@@UAEPAXI@Z	?Dtor_00c557f0@T@@QAEXXZ	??1CSalHw@@UAE@XZ
+00c558a0	?EAXSet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z	?EAXSet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z
+00c559c0	?DestroyContext@CAudioContext@@QAEXXZ	?DestroyContext@CSalOpenAL@@AAEXXZ
+00c55a10	?IsALCExtensionPresent@CSalOpenAL@@AAE_NPBD@Z	?IsALCExtensionPresent@CSalOpenAL@@AAE_NPBD@Z
+00c55a60	?GetALCString@CSalOpenAL@@AAEPAEH@Z	?GetALCString@CSalOpenAL@@AAEPAEH@Z
+00c55b70	?Reset@CAudioContext@@QAEX_N@Z	?ClearALFunctionPointers@CSalOpenAL@@AAEX_N@Z
+00c55c80	?Reset@CScreenEffectOwner_00c55c80@@QAEXXZ	?ClearFunctionPointers@CSalOpenAL@@AAEXXZ	?Reset@CScreenEffectPriorityStack@@QAEXJ@Z	?ClearALFunctionPointers@CSalOpenAL@@AAEX_N@Z
+00c55cd0	??0CParticleTypePair_00c55cd0@@QAE@XZ	??0CSalOpenAL@@QAE@XZ	?Init@CParticleTypePair_00c55cd0@@QAEXJ@Z	?ClearALFunctionPointers@CSalOpenAL@@AAEX_N@Z
+00c55cd0	??0CParticleTypePair_00c55cd0@@QAE@XZ	??0CSalOpenAL@@QAE@XZ	??0CUnprovenMixerVolumeControl_00c71420@@QAE@XZ	??0CSalSysMixerCtrl@@QAE@XZ
+00c55cd0	??0CParticleTypePair_00c55cd0@@QAE@XZ	??0CSalOpenAL@@QAE@XZ	??_7CParticleTypePair_00c55cd0@@6B@	??_7CSalOpenAL@@6B@
+00c55cd0	??0CParticleTypePair_00c55cd0@@QAE@XZ	??0CSalOpenAL@@QAE@XZ	__ehhandler$??0CParticleTypePair_00c55cd0@@QAE@XZ	__ehhandler$??0CSalOpenAL@@QAE@XZ
+00c55da0	?GetPreferredDeviceName@CAudioContext@@QAE_NPAD@Z	?FindDefaultAudioDevice@CSalOpenAL@@AAE_NPAD@Z
+00c560f0	?Listener3f@CSalOpenAL@@QAEXHMMM@Z	?Listener3f@CSalOpenAL@@QAEXHMMM@Z
+00c56150	?DistanceModel@CSalOpenAL@@QAEXH@Z	?DistanceModel@CSalOpenAL@@QAEXH@Z
+00c561a0	?GetString@CSalOpenAL@@QAEPAEH@Z	?GetString@CSalOpenAL@@QAEPAEH@Z
+00c561f0	?IsExtensionPresent@CAudioContext@@QAE_NPBD@Z	?IsExtensionPresent@CSalOpenAL@@QAE_NPBD@Z	?GetProcAddress@CAudioContext@@QAEPAXPBD@Z	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+00c56250	?EAXSetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z	?EAXSetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z
+00c562f0	?SupportsEAX3@CAudioContext@@QAE_NXZ	?IsCreativeHW@CSalOpenAL@@AAE_NXZ	?IsExtensionPresent@CAudioContext@@QAE_NPBD@Z	?IsExtensionPresent@CSalOpenAL@@QAE_NPBD@Z
+00c562f0	?SupportsEAX3@CAudioContext@@QAE_NXZ	?IsCreativeHW@CSalOpenAL@@AAE_NXZ	?GetProcAddress@CAudioContext@@QAEPAXPBD@Z	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+00c56370	??1CSalOpenAL@@UAE@XZ	??1CSalOpenAL@@UAE@XZ	?CloseDevice@CAudioContext@@QAEXXZ	?CloseDevice@CSalOpenAL@@AAEXXZ
+00c56370	??1CSalOpenAL@@UAE@XZ	??1CSalOpenAL@@UAE@XZ	??1CMixerHandle@@QAE@XZ	??1CSalSysMixerCtrl@@QAE@XZ
+00c56420	?Release@CAudioContext@@QAEXXZ	?UnloadDLL@CSalOpenAL@@QAEXXZ	?DestroyContext@CAudioContext@@QAEXXZ	?DestroyContext@CSalOpenAL@@AAEXXZ
+00c56420	?Release@CAudioContext@@QAEXXZ	?UnloadDLL@CSalOpenAL@@QAEXXZ	?Reset@CAudioContext@@QAEX_N@Z	?ClearALFunctionPointers@CSalOpenAL@@AAEX_N@Z
+00c56420	?Release@CAudioContext@@QAEXXZ	?UnloadDLL@CSalOpenAL@@QAEXXZ	?CloseDevice@CAudioContext@@QAEXXZ	?CloseDevice@CSalOpenAL@@AAEXXZ
+00c56590	?EAX3SetGlobal@CSalOpenAL@@QAEHIPAXI@Z	?EAX3SetGlobal@CSalOpenAL@@QAEHIPAXI@Z
+00c565d0	??_GCSalOpenAL@@UAEPAXI@Z	??_GCSalOpenAL@@UAEPAXI@Z
+00c565f0	?Initialise@CAudioContext@@QAE_N_N@Z	?LoadDLL@CSalOpenAL@@QAE_N_N@Z	?LoadEntryPoints@CAudioContext@@QAE_NXZ	?CheckDLL@CSalOpenAL@@AAE_NXZ
+00c565f0	?Initialise@CAudioContext@@QAE_N_N@Z	?LoadDLL@CSalOpenAL@@QAE_N_N@Z	?DestroyContext@CAudioContext@@QAEXXZ	?DestroyContext@CSalOpenAL@@AAEXXZ
+00c565f0	?Initialise@CAudioContext@@QAE_N_N@Z	?LoadDLL@CSalOpenAL@@QAE_N_N@Z	?OpenDevice@CAudioContext@@QAE_NPBD@Z	?OpenDevice@CSalOpenAL@@AAE_NPBD@Z
+00c565f0	?Initialise@CAudioContext@@QAE_N_N@Z	?LoadDLL@CSalOpenAL@@QAE_N_N@Z	?CreateContext@CAudioContext@@QAE_NXZ	?CreateAndMakeContext@CSalOpenAL@@AAE_NXZ
+00c565f0	?Initialise@CAudioContext@@QAE_N_N@Z	?LoadDLL@CSalOpenAL@@QAE_N_N@Z	?ClearEntryPoints@CAudioContext@@QAEXXZ	?ClearFunctionPointers@CSalOpenAL@@AAEXXZ
+00c565f0	?Initialise@CAudioContext@@QAE_N_N@Z	?LoadDLL@CSalOpenAL@@QAE_N_N@Z	?GetPreferredDeviceName@CAudioContext@@QAE_NPAD@Z	?FindDefaultAudioDevice@CSalOpenAL@@AAE_NPAD@Z
+00c565f0	?Initialise@CAudioContext@@QAE_N_N@Z	?LoadDLL@CSalOpenAL@@QAE_N_N@Z	?CloseDevice@CAudioContext@@QAEXXZ	?CloseDevice@CSalOpenAL@@AAEXXZ
+00c565f0	?Initialise@CAudioContext@@QAE_N_N@Z	?LoadDLL@CSalOpenAL@@QAE_N_N@Z	?SupportsEAX3@CAudioContext@@QAE_NXZ	?IsCreativeHW@CSalOpenAL@@AAE_NXZ
+00c568f0	?InitialiseListener@CAudioContext@@QAEXXZ	?InitializeParameters@CSalOpenAL@@AAEXXZ	?GetProcAddress@CAudioContext@@QAEPAXPBD@Z	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+00c56a40	?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?LoadEntryPoints@CAudioContext@@QAE_NXZ	?CheckDLL@CSalOpenAL@@AAE_NXZ
+00c56a40	?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?DestroyContext@CAudioContext@@QAEXXZ	?DestroyContext@CSalOpenAL@@AAEXXZ
+00c56a40	?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?OpenDevice@CAudioContext@@QAE_NPBD@Z	?OpenDevice@CSalOpenAL@@AAE_NPBD@Z
+00c56a40	?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?CreateContext@CAudioContext@@QAE_NXZ	?CreateAndMakeContext@CSalOpenAL@@AAE_NXZ
+00c56a40	?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?ClearEntryPoints@CAudioContext@@QAEXXZ	?ClearFunctionPointers@CSalOpenAL@@AAEXXZ
+00c56a40	?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?GetPreferredDeviceName@CAudioContext@@QAE_NPAD@Z	?FindDefaultAudioDevice@CSalOpenAL@@AAE_NPAD@Z
+00c56a40	?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?CloseDevice@CAudioContext@@QAEXXZ	?CloseDevice@CSalOpenAL@@AAEXXZ
+00c56a40	?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?SupportsEAX3@CAudioContext@@QAE_NXZ	?IsCreativeHW@CSalOpenAL@@AAE_NXZ
+00c56a40	?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?InitialiseListener@CAudioContext@@QAEXXZ	?InitializeParameters@CSalOpenAL@@AAEXXZ
+00c56a40	?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?EnumerateAndOpenDevice@CAudioMixer@@QAE_NPBD@Z	?Create@CSalSysMixerCtrl@@QAE_NPBD@Z
+00c56a40	?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?SetVolume@CAudioMixer@@QAEXM@Z	?SetWaveOutVolume@CSalSysMixerCtrl@@QAEXM@Z
+00c56a40	?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?g_AudioContext@@3UCAudioContext@@A	?g_OpenAL@@3VCSalOpenAL@@A
+01216210	??0CParticleTypePair_00c55cd0@@QAE@XZ	??0CSalOpenAL@@QAE@XZ	__ehhandler$??0CParticleTypePair_00c55cd0@@QAE@XZ	__ehhandler$??0CSalOpenAL@@QAE@XZ
+01216210	??0CParticleTypePair_00c55cd0@@QAE@XZ	??0CSalOpenAL@@QAE@XZ	??_7CParticleTypePair_00c55cd0@@6B@	??_7CSalOpenAL@@6B@
+01216210	??0CParticleTypePair_00c55cd0@@QAE@XZ	??0CSalOpenAL@@QAE@XZ	??0CUnprovenMixerVolumeControl_00c71420@@QAE@XZ	??0CSalSysMixerCtrl@@QAE@XZ
+01216210	??0CParticleTypePair_00c55cd0@@QAE@XZ	??0CSalOpenAL@@QAE@XZ	?Init@CParticleTypePair_00c55cd0@@QAEXJ@Z	?ClearALFunctionPointers@CSalOpenAL@@AAEX_N@Z
+01216250	??1CSalOpenAL@@UAE@XZ	??1CSalOpenAL@@UAE@XZ	?CloseDevice@CAudioContext@@QAEXXZ	?CloseDevice@CSalOpenAL@@AAEXXZ
+01216250	??1CSalOpenAL@@UAE@XZ	??1CSalOpenAL@@UAE@XZ	??1CMixerHandle@@QAE@XZ	??1CSalSysMixerCtrl@@QAE@XZ
+01216258	??1CSalOpenAL@@UAE@XZ	??1CSalOpenAL@@UAE@XZ	?CloseDevice@CAudioContext@@QAEXXZ	?CloseDevice@CSalOpenAL@@AAEXXZ
+01216258	??1CSalOpenAL@@UAE@XZ	??1CSalOpenAL@@UAE@XZ	??1CMixerHandle@@QAE@XZ	??1CSalSysMixerCtrl@@QAE@XZ
+01224bc0	_$E1	_$E1	??0CAudioContext@@QAE@XZ	??0CSalOpenAL@@QAE@XZ
+01224bc0	_$E1	_$E1	?g_AudioContext@@3UCAudioContext@@A	?g_OpenAL@@3VCSalOpenAL@@A

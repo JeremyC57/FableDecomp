@@ -1,0 +1,7 @@
+address	verdict
+00c557f0	GATE2 BAD (no RTTI for CSalHw: every slot read from the retail table the kit binds and equal (logs/vtnortti_00c557f0.txt); logs/vt_00c557f0.expected)
+00c55820	GATE2 BAD (no RTTI for CSalHw: every slot read from the retail table the kit binds and equal (logs/vtnortti_00c55820.txt); logs/vt_00c55820.expected)
+00c55b70	GATE2 BAD (no RTTI for CSalHw: every slot read from the retail table the kit binds and equal (logs/vtnortti_00c55b70.txt); logs/vt_00c55b70.expected)
+00c55c80	GATE2 BAD (no RTTI for CSalHw: every slot read from the retail table the kit binds and equal (logs/vtnortti_00c55c80.txt); logs/vt_00c55c80.expected)
+00c55cd0	GATE2 BAD (no RTTI for CSalHw: every slot read from the retail table the kit binds and equal (logs/vtnortti_00c55cd0.txt); logs/vt_00c55cd0.expected)
+01216210	GATE2 BAD (no RTTI for CSalHw: every slot read from the retail table the kit binds and equal (logs/vtnortti_01216210.txt); logs/vt_01216210.expected)

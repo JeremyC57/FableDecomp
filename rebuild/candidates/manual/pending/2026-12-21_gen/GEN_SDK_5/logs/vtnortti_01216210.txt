@@ -1,0 +1,11 @@
+??_7CCodaObjectBase@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b5868
+01216210.obj ??_7CCodaObjectBase@@6B@ retail 012b5868 slots 1 OK notes 0
+  0 OK 00c3c840 ??_ECCodaObjectBase@@UAEPAXI@Z ??_G bytes EQ (31)
+  END next table 012b586c starts here: its address is stored by the instruction at 00c3c8a4
+??_7CSalHw@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b8b50
+01216210.obj ??_7CSalHw@@6B@ retail 012b8b50 slots 12 OK notes 0
+  0 OK 00c55820 ??_ECSalHw@@UAEPAXI@Z ??_G bytes EQ (30)
+??_7CSalOpenAL@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b8c18
+01216210.obj ??_7CSalOpenAL@@6B@ retail 012b8c18 slots 12 OK notes 0
+  0 OK 00c565d0 ??_ECSalOpenAL@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

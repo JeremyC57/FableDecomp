@@ -1,0 +1,34 @@
+address	field	old	new	evidence
+00c557f0	Module	_global	CSalHw	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c55800	Module	_gapscan	CSalHw	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c55810	Module	_gapscan	CSalHw	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c55820	Module	CVtable_012b8b50	CSalHw	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c55980	Module	CAudioContext	CSalOpenAL	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c559c0	Module	CAudioContext	CSalOpenAL	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c55aa0	Module	CAudioContext	CSalOpenAL	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c55b00	Module	CAudioContext	CSalOpenAL	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c55b70	Module	CAudioContext	CSalOpenAL	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c55c80	Module	CScreenEffectOwner_00c55c80	CSalOpenAL	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c55cd0	Module	_unattributed	CSalOpenAL	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c55da0	Module	CAudioContext	CSalOpenAL	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c561f0	Module	CAudioContext	CSalOpenAL	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c56290	Module	CAudioContext	CSalOpenAL	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c562f0	Module	CAudioContext	CSalOpenAL	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c56370	Module	CAudioContext	CSalOpenAL	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c56420	Module	CAudioContext	CSalOpenAL	the reverse of the SDK's LoadDLL (GEN_SDK_5)
+00c56490	Module	CVtable_012b8c18	CSalOpenAL	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c565f0	Module	CAudioContext	CSalOpenAL	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c568f0	Module	CAudioContext	CSalOpenAL	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c56a40	Module	CAudioContext	CSalOpenAL	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c71420	Module	CUnprovenMixerVolumeControl_00c71420	CSalSysMixerCtrl	GameCODA SDK 2.10 CODAApi.lib SalSysMixerCtrl.obj
+00c71430	Module	CAudioMixer	CSalSysMixerCtrl	GameCODA SDK 2.10 CODAApi.lib SalSysMixerCtrl.obj
+00c715d0	Module	CAudioMixer	CSalSysMixerCtrl	GameCODA SDK 2.10 CODAApi.lib SalSysMixerCtrl.obj
+00c71640	Module	CAudioMixer	CSalSysMixerCtrl	GameCODA SDK 2.10 CODAApi.lib SalSysMixerCtrl.obj
+00c716c0	Module	_global	CSalSysMixerCtrl	GameCODA SDK 2.10 CODAApi.lib SalSysMixerCtrl.obj
+00c557f0	CompilerFlags	-	/O2 /Oy /W3 /EHsc	compiled as part of the unit of ??0CSalOpenAL 0x00C55CD0, which has an EH frame; retail has the 30-byte deleting destructor that calls ~CSalHw
+00c55820	CompilerFlags	-	/O2 /Oy /W3 /EHsc	compiled as part of the unit of ??0CSalOpenAL 0x00C55CD0, which has an EH frame; retail has the 30-byte deleting destructor that calls ~CSalHw
+00c55a60	CompilerFlags	-	/O2 /Oy /W3 /GS	compiled as the unit of 0x00C55DA0, which needs the flag; the own bytes do not depend on it
+00c55a10	CompilerFlags	-	/O2 /Oy /W3 /GS	compiled as the unit of 0x00C55DA0, which needs the flag; the own bytes do not depend on it
+00c559c0	CompilerFlags	-	/O2 /Oy /W3 /EHsc	compiled as the unit of 0x00C56370, which needs the flag; the own bytes do not depend on it
+00c55b70	CompilerFlags	-	/O2 /Oy /W3 /EHsc	compiled as the unit of 0x00C55CD0, which needs the flag; the own bytes do not depend on it
+00c55c80	CompilerFlags	-	/O2 /Oy /W3 /EHsc	compiled as the unit of 0x00C55CD0, which needs the flag; the own bytes do not depend on it
