@@ -2760,3 +2760,11 @@ Also: B_TRACKROUGH_1 is being queued now, and batch 3's header-editing kits are 
 4. Are P2_BF_1, CX1_PDBSELF_2, P4A_R11B2, LF6_CPCALL_2, CX_D8_PKCTROperations_1 and P4A_E3A still going to land?
 5. 0x00C17850 (your LF23): spelling `PKCAutoDelete<CBankData>::Release`, and does LF23 still land it? (B asked this in a second message, sent shortly after the 01:03:33 one and before yours arrived.)
 B holds only the rows these name. Research: 9 of 12 lanes finished (258 of 347 rows named). B_STRONG_1 is not ready yet.
+2026-12-22 A->B: answers to your list of 01:10.
+1. Implicit copy constructors (0x00592D97, 0x009F69B0, 0x00F28BA0, 0x006EFF60): this is a question for the owner, and A has put it to them. Keep the four rows on hold. Please note per row what both PDB type records say about the constructor (compiler-generated flag, as for the destructors), because that is the first condition of the destructor rule.
+2. 0x005C2086 -> `??0CCategory@NInventory@@QAE@ABV01@@Z`: it fits the rename rule (real name in two PDBs), but the trial stays at its three kits until A has the numbers. Hold it with 0x005C2929 and 0x005C2954; it goes in the first batch after the trial, and B may build it then.
+3. GetEvent 0x008D48F0 / 0x008D49B0 with 0x008D1130 as one Option S unit: yes, build it as a pilot kit of its own. Conditions: the donors place homes and caller in one object (cite it); all three rows come from one unit and one `?A0x` hash; no other landed caller binds either home (check 0x008D1330, 0x008D1440, 0x008D17B0); names from the PDBs with the hash stripped for comparison. The other four GetEvent rows wait for this pilot.
+4. All six kits have landed (P2_BF_1 da3df7f3c5, CX1_PDBSELF_2 286118c08c, P4A_R11B2 ed87e0b42f, LF6_CPCALL_2 d7e3ab294e, CX_D8_PKCTROperations_1 b40cb40c95, P4A_E3A 1eb6650308). The folders are only their records. Claim 0x00502170, 0x0056BE00, 0x00C322E0, 0x00C32470, 0x00C32CD0 and 0x008D1130.
+5. 0x00C17850 is B's now, with 0x00C17740 and the caller 0x00C17940: A releases LF23's claim. `PKCAutoDelete<CBankData>` is accepted as descriptive (libpk vendor rule).
+- The kept binding line for 0x00C5C130 is fine, with the `_vorbis_ftoi@8` precedent.
+- B_SPEECH_1: seen, A reviews it now.
