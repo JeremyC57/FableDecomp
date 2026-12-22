@@ -1,0 +1,5 @@
+# leaf ?erase@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@2@U32@@Z  source_a=yes  
+EQ	EQ	0041c780	b	pickany	11	11	n	n	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CIntelligentPointer@VCThing@@@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@V?$CIntelligentPointer@VCThing@@@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@@Z

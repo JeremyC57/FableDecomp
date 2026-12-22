@@ -1,5 +1,5 @@
 // std::vector::_M_insert_overflow(pointer position, const value_type& x, const __false_type&, size_type fill_len, bool atend) -- (vector<CCountedPointer<CTCLightningNode::CLightningBranch>>) STLport growth insert for an 8-byte counted-pointer element: allocate size + max(size, fill_len) elements, copy-construct the head, x (once, or fill_len times) and the tail unless atend, destroy and free the old block, adopt the new one
-// Leaf: ?_M_insert_overflow@?$vector@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@V?$allocator@
+// Leaf: ?_M_insert_overflow@?$vector@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@V?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@ABV3@ABU__false_type@2@I_N@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007F47F0, 218 bytes (+ int3 padding), thiscall, `ret 14h` (five arguments).
 // Identity: element `CCountedPointer<CTCLightningNode::CLightningBranch>`; evidence: its push_back 0x007F48D0 is called by CTCLightningNode::FrameUpdate 0x007F2DC0 on this+0x2C, the Ego_r CTCLightningNode::LightningBranches (vector<CCountedPointer<CTCLightningNode::CLightningBranch> >, +44); the Ego_r name set has its push_back/reserve/erase.
@@ -50,11 +50,7 @@ __declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter
     return __cur;
 }
 template <class _ForwardIterator>
-__declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
-{
-    for (; __first != __last; ++__first)
-        _Destroy(&*__first);
-}
+void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // 0x004DFC27, a size row: declared only
 template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
 {
     __destroy_aux(__first, __last, __false_type());

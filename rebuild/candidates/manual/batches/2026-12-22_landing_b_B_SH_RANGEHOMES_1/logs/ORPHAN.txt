@@ -1,0 +1,22 @@
+orphan check: 17 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14532 live self addresses added)
+orphan check: 17 symbols lose their last address
+orphan check: 28947 landed candidate objects
+orphan check: preprocessor cache 12057 hits, 16890 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 28947 hits, 0 compiled ($S/orphan_cache)
+  ??$_Destroy@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CRetailTree_0046ec57@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AnimPair_Destroy@@YIXPAUAnimPair@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Buynode@CRetailTree_0046ece7@@QAEPAUnode@1@AAY03$$CBE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Clear@CRetailTree_0046ec57@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CRetailTree_0046ec57@@QAEPAUnode@1@PAU21@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CRetailTree_0046ece7@@QAEPAUnode@1@PAU21@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LinkedList_Unlink_and_Free@@YGXPAPAULinkedListNodeOverlay@@PAU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Destroy_StringRecord14@@YIXPAUSStringRecord14@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?destroy_pair_unsigned_long_CAnimationEntry@@YIXPAUpair_unsigned_long_CAnimationEntry@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$list@V?$CIntelligentPointer@VCThing@@@@@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@@@U2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@@2@U32@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$list@V?$CIntelligentPointer@VCThingBuilding@@@@V?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@@2@U32@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$list@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingMarker@@@@@2@U32@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$list@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingObject@@@@@2@U32@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$list@V?$CIntelligentPointer@VCThingTrackNode@@@@V?$allocator@V?$CIntelligentPointer@VCThingTrackNode@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingTrackNode@@@@@2@U32@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?vec_Destroy@@YIXPAUElem@@0H@Z: 0 landed objects define or reference it, 0 not cleared

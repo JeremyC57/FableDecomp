@@ -1,0 +1,4 @@
+# leaf ??$__destroy_aux@PAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@YIXPAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@0ABU__false_type@0@@Z  source_a=yes  
+EQ	EQ	004da6f7	b	pickany	5	5	n	n	??1?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_G?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@YAXPAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@Z

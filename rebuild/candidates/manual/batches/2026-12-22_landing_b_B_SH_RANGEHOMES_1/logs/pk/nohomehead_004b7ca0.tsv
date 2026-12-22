@@ -1,0 +1,3 @@
+??$_Destroy@V?$CIntelligentPointer@VCThing@@@@@@YAXPAV?$CIntelligentPointer@VCThing@@@@@Z
+??0?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@@@QAE@PAU?$_List_node@V?$CIntelligentPointer@VCThing@@@@@@@Z
+?deallocate@?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThing@@@@@@@@QAEXPAU?$_List_node@V?$CIntelligentPointer@VCThing@@@@@@I@Z

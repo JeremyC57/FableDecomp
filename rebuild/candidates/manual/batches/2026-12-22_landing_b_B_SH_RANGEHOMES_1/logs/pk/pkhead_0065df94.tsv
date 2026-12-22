@@ -1,0 +1,8 @@
+# leaf ?remove@?$list@V?$CIntelligentPointer@VCThingTrackNode@@@@V?$allocator@V?$CIntelligentPointer@VCThingTrackNode@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThingTrackNode@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$_List_iterator@V?$CIntelligentPointer@VCThingTrackNode@@@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_iterator@V?$CIntelligentPointer@VCThingTrackNode@@@@@std@@QBEAAV?$CIntelligentPointer@VCThingTrackNode@@@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$_List_iterator@V?$CIntelligentPointer@VCThingTrackNode@@@@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??9?$_List_iterator@V?$CIntelligentPointer@VCThingTrackNode@@@@@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0?$_List_iterator@V?$CIntelligentPointer@VCThingTrackNode@@@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?begin@?$list@V?$CIntelligentPointer@VCThingTrackNode@@@@V?$allocator@V?$CIntelligentPointer@VCThingTrackNode@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingTrackNode@@@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?end@?$list@V?$CIntelligentPointer@VCThingTrackNode@@@@V?$allocator@V?$CIntelligentPointer@VCThingTrackNode@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingTrackNode@@@@@2@XZ

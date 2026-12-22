@@ -1,55 +1,38 @@
+// Behaviour test for 0x004DFC27 std::__destroy_aux<CCountedPointer<CTCLightningNode::CLightningBranch>*>: every 8-byte counted pointer of [first, last) is destroyed once, in order.
+// A model of the function: the element's destructor (retail calls ReleaseData 0x004D799A) is the counting stub below.
 #include <cstdio>
 
-struct pair_unsigned_long_CAnimationEntry {
-    unsigned long first;
-    void* second;
-};
-
-struct MyAlloc {
-    char dummy;
-};
-
 static int g_destroyed = 0;
-static unsigned long g_lastKey = 0xffffffff;
+static void* g_order[8];
 
-// element destructor stub (retail 0x4d799a): records each visited element
-void __fastcall destroy_pair_unsigned_long_CAnimationEntry(
-    pair_unsigned_long_CAnimationEntry* self)
-{
-    g_destroyed++;
-    g_lastKey = self->first;
-    self->second = 0;
-}
+struct SBranchPointer {                                                // CCountedPointer: Data +0x00, Info +0x04
+    void* Data;
+    void* Info;
+    ~SBranchPointer() { g_order[g_destroyed++ & 7] = this; }
+};
 
-void __fastcall Destroy_range_pair_unsigned_long_CAnimationEntry(
-    pair_unsigned_long_CAnimationEntry* first,
-    pair_unsigned_long_CAnimationEntry* last,
-    MyAlloc* al)
+static void DestroyRange(SBranchPointer* first, SBranchPointer* last)
 {
     for (; first != last; ++first)
-        destroy_pair_unsigned_long_CAnimationEntry(first);
-    (void)al;
+        first->~SBranchPointer();
 }
 
 int main()
 {
-    pair_unsigned_long_CAnimationEntry arr[5];
-    for (int i = 0; i < 5; ++i) { arr[i].first = (unsigned long)(i * 10); arr[i].second = (void*)1; }
-    MyAlloc a;
+    static unsigned long storage[5][2];                                // five 8-byte elements
+    SBranchPointer* branches = (SBranchPointer*)storage;
+    bool ok = sizeof(SBranchPointer) == 8;
 
-    // full range
-    g_destroyed = 0; g_lastKey = 0xffffffff;
-    Destroy_range_pair_unsigned_long_CAnimationEntry(&arr[0], &arr[5], &a);
-    bool ok1 = (g_destroyed == 5) && (g_lastKey == 40) && (arr[2].second == 0);
+    DestroyRange(branches, branches + 5);
+    ok = ok && g_destroyed == 5;
+    for (int i = 0; i < 5; ++i)
+        ok = ok && g_order[i] == &branches[i];
 
-    // empty range (first == last): no calls
-    g_destroyed = 0;
-    Destroy_range_pair_unsigned_long_CAnimationEntry(&arr[2], &arr[2], &a);
-    bool ok2 = (g_destroyed == 0);
+    g_destroyed = 0;                                                   // an empty range destroys nothing
+    DestroyRange(branches + 2, branches + 2);
+    ok = ok && g_destroyed == 0;
 
-    if (ok1 && ok2)
-        printf("DESTROY_RANGE_OK destroyed=5 empty=0\n");
-    else
-        printf("FAIL d=%d k=%lu\n", g_destroyed, g_lastKey);
-    return (ok1 && ok2) ? 0 : 1;
+    if (ok) std::printf("DESTROY_RANGE_OK destroyed=5 empty=0\n");
+    else std::printf("FAIL d=%d\n", g_destroyed);
+    return ok ? 0 : 1;
 }

@@ -1,41 +1,40 @@
+// Behaviour test for 0x00594697 std::__destroy_aux<pair<long, CDefPointer<const CContextSensitiveItemDef> >*>: the pointer of every 8-byte element of [first, last) is released once, in order.
+// A model of the function: SDefHandle stands for the counted def pointer at +4 of the element.
 #include <stdio.h>
 
-struct AnimPair {
-    unsigned long key;
-    unsigned long val;
+static int g_calls = 0;
+static void* g_released[8];
+
+struct SDefHandle {
+    void* def;
+    ~SDefHandle() { g_released[g_calls++ & 7] = this; }
 };
-struct AnimAlloc { char dummy; };
+struct SElement {
+    long index;
+    SDefHandle handle;
+};
 
-void __fastcall AnimPair_Destroy(AnimPair* self);
-void __fastcall Destroy_range(AnimPair* first, AnimPair* last, AnimAlloc* al);
-
-static int g_count = 0;
-static AnimPair* g_seen[16];
-
-void __fastcall AnimPair_Destroy(AnimPair* self)
+static void DestroyRange(SElement* first, SElement* last)
 {
-    if (g_count < 16) g_seen[g_count] = self;
-    ++g_count;
+    for (; first != last; ++first)
+        first->~SElement();
 }
 
 int main()
 {
-    AnimPair arr[5];
-    for (int i = 0; i < 5; ++i) { arr[i].key = (unsigned long)i; arr[i].val = 0; }
-    AnimAlloc al;
+    static long storage[8];                                            // four elements, the last one outside the range
+    SElement* elements = (SElement*)storage;
+    if (sizeof(SElement) != 8) { printf("FAIL size\n"); return 1; }
 
-    Destroy_range(arr, arr + 5, &al);
+    DestroyRange(elements, elements + 3);
+    if (g_calls != 3) { printf("FAIL count=%d\n", g_calls); return 1; }
+    for (int i = 0; i < 3; ++i)
+        if (g_released[i] != &elements[i].handle) { printf("FAIL element %d\n", i); return 1; }
 
-    int ok = (g_count == 5);
-    for (int i = 0; i < 5 && ok; ++i)
-        if (g_seen[i] != &arr[i]) ok = 0;
+    g_calls = 0;                                                       // an empty range releases nothing
+    DestroyRange(elements, elements);
+    if (g_calls != 0) { printf("FAIL empty=%d\n", g_calls); return 1; }
 
-    // empty range: no calls
-    g_count = 0;
-    Destroy_range(arr, arr, &al);
-    if (g_count != 0) ok = 0;
-
-    if (ok) printf("DESTROY_RANGE_OK\n");
-    else    printf("DESTROY_RANGE_FAIL count=%d\n", g_count);
-    return ok ? 0 : 1;
+    printf("DESTROY_RANGE_OK\n");
+    return 0;
 }

@@ -1,0 +1,8 @@
+# leaf ?remove@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@@std@@QBEAAV?$CIntelligentPointer@VCThing@@@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??9?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?begin@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?end@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@@2@XZ

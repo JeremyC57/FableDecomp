@@ -1,5 +1,5 @@
 // std::_Destroy(std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >* first, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >* last) -- STLport range destroy: run each element's destructor
-// Leaf: ??$_Destroy@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@
+// Leaf: ??$_Destroy@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@0@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006E2200, 34 bytes, `__fastcall` (/Gr: first in ecx, last in edx), `ret`.
 // Identity (probable): its only caller is the landed vector<pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> > >::operator= 0x006E22F0 (the K104 0x006E2230 element).
 // Callees: the element destructor's one call -- ~CBaseClass 0x0099A2E0 on the desc at +4.
@@ -26,10 +26,15 @@ inline void __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, con
     for ( ; __first != __last; ++__first)
         _Destroy(&*__first);
 }
-template <class _Tp> inline void __fastcall _Destroy(_Tp* __first, _Tp* __last)
+template <class _ForwardIter, class _Tp> inline void __destroy(_ForwardIter __first, _ForwardIter __last, _Tp*)
 {
     typedef typename __type_traits<_Tp>::has_trivial_destructor _Trivial_destructor;
     __destroy_aux(__first, __last, _Trivial_destructor());
 }
+template <class _Tp> inline _Tp* __value_type(_Tp* const&) { return (_Tp*)0; }
+template <class _ForwardIter> inline void __fastcall _Destroy(_ForwardIter __first, _ForwardIter __last)
+{
+    __destroy(__first, __last, __value_type(__first));
 }
-template void __fastcall std::_Destroy<std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> > >(std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*);
+}
+template void __fastcall std::_Destroy<std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> > *>(std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*);

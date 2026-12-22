@@ -169142,7 +169142,7 @@ $catalog = @(
         Module = 'CRetailTree_0046ece7'
         Source = '00/46/CRetailTree0046ece7_Copy_0046ec57.cpp'
         TestSource = '00/46/CRetailTree0046ece7_Copy_0046ec57_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Oa'
+        CompilerFlags = '/O2 /Oy /W3 /Oa /d2inlS20'
         PassPattern = '0046ec57_TEST PASS'
     }
     [pscustomobject]@{
@@ -288370,6 +288370,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<CCharString, pair<const CCharString, long>, _Select1st, less<CCharString> >'
         Source = '00/46/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mcreatenode_0046ece7.cpp'
         TestSource = '00/46/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mcreatenode_0046ece7_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '0046ece7_TEST PASS'
     }
     [pscustomobject]@{

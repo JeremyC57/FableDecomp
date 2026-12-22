@@ -1,0 +1,7 @@
+selection	2	2	same
+size	34	34	same
+value	0	0	same
+bytes	c9644cca70d3b870800d3d7f170e4f03abc620e1	c9644cca70d3b870800d3d7f170e4f03abc620e1	same
+relocs	1	1	same
+  reloc	+14	type 20	??1CBaseClass@@UAE@XZ
+IDENTICAL

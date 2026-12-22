@@ -1,41 +1,37 @@
+// Behaviour test for 0x004DBE73 std::__destroy_aux<pair<CIntelligentPointer<CThing>, long>*>: the pointer of every 12-byte element of [first, last) is destroyed once, in order.
+// Links with the row's object: the template is declared only, and the destructor that the row calls (0x00A01C10) is the counting stub below.
 #include <stdio.h>
 
-struct CAnimEntryPair;
-struct AllocDummy {};
-
 static int g_calls = 0;
-static char* g_last = 0;
+static void* g_destroyed[8];
 
 class CBaseIntelligentPointer {
 public:
     virtual ~CBaseIntelligentPointer();
 };
-CBaseIntelligentPointer::~CBaseIntelligentPointer()
-{
-    CAnimEntryPair* self = (CAnimEntryPair*)this; (void)self;
-    ++g_calls;
-    g_last = (char*)self;
-}
+CBaseIntelligentPointer::~CBaseIntelligentPointer() { g_destroyed[g_calls++ & 7] = this; }
 
-void __fastcall _Destroy_range_pair(CAnimEntryPair* first, CAnimEntryPair* last, AllocDummy* al);
+class CThing;
+template <class T> class CIntelligentPointer;
+namespace std {
+struct __false_type { };
+template <class _T1, class _T2> struct pair;
+template <class _ForwardIterator> void __fastcall __destroy_aux(_ForwardIterator first, _ForwardIterator last, const __false_type&);
+}
+typedef std::pair<CIntelligentPointer<CThing>, long> CThingAndLong;
 
 int main()
 {
-    char buf[64];
-    AllocDummy al;
-    // 3 elements of stride 0xc => 36 bytes
-    CAnimEntryPair* first = (CAnimEntryPair*)&buf[0];
-    CAnimEntryPair* last  = (CAnimEntryPair*)&buf[36];
+    static char buf[36];                                               // three elements of 12 bytes
+    std::__false_type tag;
 
-    g_calls = 0;
-    _Destroy_range_pair(first, last, &al);
+    std::__destroy_aux<CThingAndLong*>((CThingAndLong*)buf, (CThingAndLong*)(buf + 36), tag);
     if (g_calls != 3) { printf("FAIL count=%d\n", g_calls); return 1; }
-    // last processed element should be at buf+24
-    if (g_last != &buf[24]) { printf("FAIL last\n"); return 1; }
+    for (int i = 0; i < 3; ++i)
+        if (g_destroyed[i] != buf + 12 * i) { printf("FAIL element %d\n", i); return 1; }
 
-    // empty range => no calls
-    g_calls = 0;
-    _Destroy_range_pair(first, first, &al);
+    g_calls = 0;                                                       // an empty range destroys nothing
+    std::__destroy_aux<CThingAndLong*>((CThingAndLong*)buf, (CThingAndLong*)buf, tag);
     if (g_calls != 0) { printf("FAIL empty=%d\n", g_calls); return 1; }
 
     printf("DESTROY_RANGE_OK\n");

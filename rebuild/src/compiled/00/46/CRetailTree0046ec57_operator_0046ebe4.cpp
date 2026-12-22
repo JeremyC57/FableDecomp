@@ -1,54 +1,15 @@
-// CRetailTree_0046ec57::operator=(const CRetailTree_0046ec57&) -- Clear @ 0x00453630, Copy @ 0x0046EC57 of the source root under the head, leftmost/rightmost walks, size copied; self-assignment guarded
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0046EBE4, oracle length 115 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebx ; mov ebx,[esp+8] ; push esi ; mov esi,ecx ; cmp esi,ebx ; je R ; call Clear ; and dword ptr [esi+4],0 ; mov eax,[ebx] ; mov eax,[eax+4] ; test eax,eax ; jne C ; mov eax,[esi] ; and dword ptr [eax+4],0 ; mov eax,[esi] ; mov [eax+8],eax ; mov eax,[esi] ; mov [eax+0Ch],eax ; jmp R ; C: push edi ; mov edi,[esi] ; push edi ; push eax ; mov ecx,esi ; call Copy ; mov [edi+4],eax ; mov ecx,[esi] ; mov eax,[ecx+4] ; pop edi ; jmp T1 ; L1: mov eax,edx ; T1: mov edx,[eax+8] ; test edx,edx ; jne L1 ; mov [ecx+8],eax ; mov ecx,[esi] ; mov eax,[ecx+4] ; jmp T2 ; L2: mov eax,edx ; T2: mov edx,[eax+0Ch] ; test edx,edx ; jne L2 ; mov [ecx+0Ch],eax ; mov eax,[ebx+4] ; mov [esi+4],eax ; R: mov eax,esi ; pop esi ; pop ebx ; ret 4
-// VC6-era Dinkumware `_Tree::operator=`: unless self-assigned, erase everything (Clear @
-// 0x00453630), zero the count, and either reset the head to an empty tree (null root, head
-// linked to itself; the head pointer is re-read from `this` for each store) or clone the source's
-// root under the head (Copy @ 0x0046EC57), re-derive the leftmost/rightmost links by walking
-// the new root, and copy the count. Size TU (`and dword ptr [..],0`). The manifest label
-// (`CTCCarryable::operator=`) is propagated. One of 34 bodies of this shape.
+// std::_Rb_tree<CCharString, pair<CCharString const, EGameAction>, ...>::operator=(const _Rb_tree&) -- STLport 4.6 _tree.c: unless self-assigned, clear, copy the source tree under the header, reset the leftmost and rightmost links and the count
+// Leaf: ??4?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@@std@@QAEAAV01@ABV01@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0046EBE4, 115 bytes, size TU, thiscall `ret 4`.
+// Identity: the tree of CPlayerGuiDef::GameActionValues, map<CCharString, EGameAction> at +0x940 (Ego_r.pdb); CPlayerGuiDef's assignment 0x0046CE2D calls the tree's operator= 0x0046EBE4 on it.
+// Callees: clear 0x00453630, _M_copy 0x0046EC57.
+// Form: explicit instantiation of the shared stlport/fable_map.h template, as the landed 0x00466152 of the map<long, CCharString> tree.
 #pragma optimize("s", on)
-struct CRetailTree_0046ec57 {
-    struct node {
-        unsigned char color;               // +0
-        unsigned char _pad[3];
-        node* parent;                      // +4
-        node* left;                        // +8
-        node* right;                       // +0xC
-    };
-    node* head;                            // +0
-    unsigned long size;                    // +4
-    void Clear();                          // 0x00453630: erase(begin(), end())
-    node* Copy(node* src, node* parent);   // 0x0046EC57
-    CRetailTree_0046ec57& operator=(const CRetailTree_0046ec57& other);
-};
-
-CRetailTree_0046ec57& CRetailTree_0046ec57::operator=(const CRetailTree_0046ec57& other)
-{
-    if (this != &other) {
-        Clear();
-        size = 0;
-        if (other.head->parent == 0) {
-            head->parent = 0;
-            head->left = head;
-            head->right = head;
-        }
-        else {
-            node* h = head;                // named: retail keeps the head in edi across the Copy call
-            h->parent = Copy(other.head->parent, h);
-            node* n = head->parent;
-            while (n->left)
-                n = n->left;
-            head->left = n;
-            n = head->parent;
-            while (n->right)
-                n = n->right;
-            head->right = n;
-            size = other.size;
-        }
-    }
-    return *this;
+#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
+#include "stlport/fable_map.h"
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "engine/EGameAction.h"
+namespace std {
+template _Rb_tree<CCharString, pair<CCharString const, EGameAction>, _Select1st<pair<CCharString const, EGameAction> >, less<CCharString>, allocator<pair<CCharString const, EGameAction> > >& _Rb_tree<CCharString, pair<CCharString const, EGameAction>, _Select1st<pair<CCharString const, EGameAction> >, less<CCharString>, allocator<pair<CCharString const, EGameAction> > >::operator=(const _Rb_tree<CCharString, pair<CCharString const, EGameAction>, _Select1st<pair<CCharString const, EGameAction> >, less<CCharString>, allocator<pair<CCharString const, EGameAction> > >&);
 }

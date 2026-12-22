@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	0046ebe4	split_unknown	->	agree_std	1	??4?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@@std@@QAEAAV01@ABV01@@Z
+MOVE	0046ec57	split_unknown	->	agree_std	1	?_M_copy@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@@std@@AAEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@2@PAU32@0@Z
+MOVE	0046ece7	split_unknown	->	agree_std	1	?_M_create_node@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@2@ABU?$pair@$$CBVCCharString@@W4EGameAction@@@2@@Z
+MOVE	004d799a	split_unknown	->	split_fixable	4	??1?$CCountedPointer@VCUnprovenPointee_004d799a@@@@QAE@XZ
+MOVE	006c3510	split_unknown	->	agree_std	1	??$_Destroy@PAVC3DSkeletalBoneMorph@@@std@@YIXPAVC3DSkeletalBoneMorph@@0@Z
+MOVE	006e2200	split_unknown	->	agree_std	1	??$_Destroy@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@0@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -38,7 +38,6 @@
 // Overlays (today's headers + NEW opt-ins): engine/CContextSensitiveItemDef.h FABLE_RETAIL_CCONTEXTSENSITIVEITEMDEF_CLASS (the typed
 //   sub-def: CSubDefClassBase base, EContextSensitiveType, IsValidOverride, StatGetTypeName); engine/CTCInventory.h
 //   FABLE_RETAIL_CTCINVENTORY_CONTEXTSENSITIVEITEM (the nested CContextSensitiveItem record, the EContextSensitiveOpinionExpression enum).
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
@@ -79,7 +78,6 @@
 #include "engine/CFadeInFadeOutBase.h"
 #include "engine/CTCInventory.h"
 #include "engine/CWorld.h"
-#pragma optimize("y", off)   // the TU's size pragmas again: the NF349 GetDef<CThingBaseDef> block above ends with optimize("", on)
 #pragma optimize("s", on)
 
 class CContextSensitivePriorityCompare : public std::binary_function<std::pair<long, CDefPointer<const CContextSensitiveItemDef> >,

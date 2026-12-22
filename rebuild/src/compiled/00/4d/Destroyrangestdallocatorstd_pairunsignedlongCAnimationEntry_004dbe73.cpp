@@ -1,24 +1,15 @@
-#pragma optimize("s",on)
-// Leaf: ?_Destroy_range_pair@@YIXPAUCAnimEntryPair@@0PAUAllocDummy@@@Z
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-// _Destroy_range<std::allocator<std::pair<unsigned_long,CAnimationEntry>>>
-// retail 004dbe73, __fastcall(first, last, allocator&)
-// loop over [first,last) stride 0xc calling element dtor via thiscall.
-
-class CBaseObject;
-class CBaseObjectPointer;
+// std::__destroy_aux<pair<CIntelligentPointer<CThing>, long>*>(first, last, const __false_type&) -- STLport 4.6 range destructor: destroy the pointer of each 12-byte element
+// Leaf: ??$__destroy_aux@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@std@@YIXPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@0ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004DBE73, `__fastcall`, `ret 4`; size TU
+// Identity: called by 0x007890C7, the _M_clear of vector<pair<CIntelligentPointer<CThing>, long> >, which only that vector's _M_insert_overflow 0x007893AE calls.
+// Callees: ~CBaseIntelligentPointer 0x00A01C10 on the first member of each element.
+// Form: explicit instantiation of the shared stlport/fable_containers.h template, as the landed 0x004DBE58.
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
+#include "engine/CThing.h"
 #include "engine/CIntelligentPointer.h"
-struct CAnimEntryPair { unsigned long k; unsigned long a; unsigned long b; }; // 12 bytes
+#include "stlport/fable_containers.h"
+typedef std::pair<CIntelligentPointer<CThing>, long> CThingAndLong;
 
-struct AllocDummy {};
-
-void __fastcall _Destroy_range_pair(CAnimEntryPair* first, CAnimEntryPair* last, AllocDummy* al)
-{
-    (void)al;
-    while (first != last)
-    {
-        ((CBaseIntelligentPointer*)(first))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
-        ++first;
-    }
-}
+template void __fastcall std::__destroy_aux<CThingAndLong*>(CThingAndLong*, CThingAndLong*, const std::__false_type&);

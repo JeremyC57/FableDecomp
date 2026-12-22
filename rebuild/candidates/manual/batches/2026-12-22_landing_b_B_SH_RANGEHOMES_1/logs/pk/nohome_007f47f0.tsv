@@ -1,0 +1,10 @@
+??$_Construct@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@V1@@std@@YAXPAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@ABV1@@Z
+??$_Destroy@PAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@YAXPAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@0@Z
+??$max@I@std@@YAABIABI0@Z
+??0?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+?_M_clear@?$vector@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@V?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@V?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@00@Z
+?allocate@?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@QAEPAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@I@Z
+?deallocate@?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@QAEXPAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@I@Z
+?size@?$vector@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@V?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@@std@@QBEIXZ

@@ -1,0 +1,8 @@
+addr       parity           behav  name
+007f47f0   WARN SHARED_HEADER_AVAILABLE CTCLightningNode (engine/CTCLightningNode.h)
+007f47f0   WARN RELOC_NAME: ??$__uninitialized_copy@PAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@PAV1@00ABU__false_type@0@@Z -> 007f37e0 labelled 'std::_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>_>,std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>'
+007f47f0   WARN RELOC_NAME: ??$__destroy_aux@PAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@YIXPAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@0ABU__false_type@0@@Z -> 004dfc27 labelled '_global::ForEachElem0x8__Dest_val_std__allocator__004dfc27'
+007f47f0   RELOCATION_MATCH PASS   _M_insert_overflow
+
+WINS: 1
+  007f47f0 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@V?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@ABV3@ABU__false_type@2@I_N@Z

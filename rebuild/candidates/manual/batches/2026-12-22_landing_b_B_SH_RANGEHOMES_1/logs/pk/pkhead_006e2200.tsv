@@ -1,0 +1,6 @@
+# leaf ??$_Destroy@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CParticleUpdateParamDesc@KK@NParticleEngine@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??_G?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$_Destroy@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@std@@YAXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy_aux@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@std@@YAXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@0ABU__false_type@0@@Z

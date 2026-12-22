@@ -1,21 +1,15 @@
-#pragma optimize("s",on)
-// Leaf: ?Destroy_range@@YIXPAUAnimPair@@0PAUAnimAlloc@@@Z
-// _Destroy_range<allocator<pair<unsigned long, CAnimationEntry> > >
-// Retail 0x00594697. STL destroy-range loop over 8-byte elements.
+// std::__destroy_aux<pair<long, CDefPointer<const CContextSensitiveItemDef> >*>(first, last, const __false_type&) -- STLport 4.6 range destructor: destroy each 8-byte element
+// Leaf: ??$__destroy_aux@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@0ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00594697, `__fastcall`, `ret 4`; size TU
+// Identity: calls ~pair 0x005930F3 of exactly this pair; its callers 0x00594BE8 and 0x00594C10 are the destructor and _M_clear of the pair's vector.
+// Form: explicit instantiation of the shared stlport/fable_containers.h template, as the landed 0x004DBE58.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/CDefPointer.h"
+class CContextSensitiveItemDef;
+typedef std::pair<long, CDefPointer<const CContextSensitiveItemDef> > CLongAndItemDef;
 
-struct AnimPair {
-    unsigned long key;
-    unsigned long val;   // CAnimationEntry modeled as a 4-byte trivially-destructible field (stride = 8)
-};
-
-struct AnimAlloc { char dummy; };
-
-// Element destroy helper (thiscall in ecx): retail call target 0x5930f3.
-void __fastcall AnimPair_Destroy(AnimPair* self);
-
-void __fastcall Destroy_range(AnimPair* first, AnimPair* last, AnimAlloc* al)
-{
-    (void)al;
-    for (; first != last; ++first)
-        AnimPair_Destroy(first);
-}
+template void __fastcall std::__destroy_aux<CLongAndItemDef*>(CLongAndItemDef*, CLongAndItemDef*, const std::__false_type&);

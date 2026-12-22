@@ -2371,7 +2371,12 @@ public:
     // hidden pointer).
     FABLE_STLP_NOINLINE
 #endif
-#ifdef FABLE_RETAIL_STLP_VSYNC_LIST
+#ifdef FABLE_RETAIL_STLP_LIST_ERASE_DECL
+    // Per-TU opt-in (rows 0x0065DDDB / 0x0065DE48 / 0x0065DE8A / 0x0065DF0F / 0x0065DF94 / 0x0065E09E list<CIntelligentPointer<T> >::remove):
+    // STLport 4.6 _list.h erase(iterator), declared only: retail calls each instance out of line (0x0065E073 for CThingMarker, 43 bytes),
+    // and this body in those size-mode TUs would emit a copy of another size (45 bytes).
+    iterator erase(iterator __position);
+#elif defined(FABLE_RETAIL_STLP_VSYNC_LIST)
     iterator erase(iterator __position) {
         _List_node_base* __next_node=__position._M_node->_M_next;
         _List_node_base* __prev_node=__position._M_node->_M_prev;

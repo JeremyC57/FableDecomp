@@ -1,34 +1,37 @@
+// Behaviour test for 0x00450A3C std::__destroy_aux<CQuickAccessItemButtonGuiDef*>: every 80-byte def of [first, last) is destroyed once through its virtual destructor, in order.
+// A model of the function: the def is a polymorphic class of the same size.
 #include <cstdio>
 #include <new>
 
 static int g_calls = 0;
-static char* g_last_this = 0;
+static void* g_destroyed[8];
 
-struct Elem { virtual void vf0(int); };
+struct SButtonDef {
+    unsigned char rest[0x4c];
+    virtual ~SButtonDef() { g_destroyed[g_calls++ & 7] = this; }
+};
 
-void Elem::vf0(int a) { g_calls++; g_last_this = (char*)this; (void)a; }
-
-void __fastcall vec_Destroy(Elem* first, Elem* last, int unused) {
-    (void)unused;
-    while (first != last) {
-        first->vf0(0);
-        first = (Elem*)((char*)first + 0x50);
-    }
+static void DestroyRange(SButtonDef* first, SButtonDef* last)
+{
+    for (; first != last; ++first)
+        first->~SButtonDef();
 }
 
-int main() {
-    char buf[0x50 * 3];
-    for (int i = 0; i < 3; i++) {
-        // placement of vptr: construct Elem in each slot
-        new (buf + i * 0x50) Elem();
-    }
-    Elem* first = (Elem*)buf;
-    Elem* last = (Elem*)(buf + 0x50 * 3);
-    vec_Destroy(first, last, 0);
-    if (g_calls == 3 && g_last_this == buf + 0x50 * 2) {
-        std::printf("vecdestroy_00450a3c_TEST PASS\n");
-        return 0;
-    }
-    std::printf("FAIL calls=%d\n", g_calls);
-    return 1;
+int main()
+{
+    static double storage[3 * 0x50 / sizeof(double)];
+    SButtonDef* defs = (SButtonDef*)storage;
+    if (sizeof(SButtonDef) != 0x50) return 1;
+    for (int i = 0; i < 3; ++i)
+        new (&defs[i]) SButtonDef;
+
+    DestroyRange(defs, defs);                                          // an empty range destroys nothing
+    if (g_calls != 0) return 1;
+    DestroyRange(defs, defs + 3);
+    if (g_calls != 3) return 1;
+    for (int j = 0; j < 3; ++j)
+        if (g_destroyed[j] != &defs[j]) return 1;
+
+    puts("vecdestroy_00450a3c_TEST PASS");
+    return 0;
 }

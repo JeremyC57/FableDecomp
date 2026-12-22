@@ -1,0 +1,17 @@
+??$_Destroy@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@0@Z	006e2200
+??4CRetailTree_0046ec57@@QAEAAU0@ABU0@@Z	0046ebe4
+?AnimPair_Destroy@@YIXPAUAnimPair@@@Z	005930f3
+?Buynode@CRetailTree_0046ece7@@QAEPAUnode@1@AAY03$$CBE@Z	0046ece7
+?Clear@CRetailTree_0046ec57@@QAEXXZ	00453630
+?Copy@CRetailTree_0046ec57@@QAEPAUnode@1@PAU21@0@Z	0046ec57
+?Copy@CRetailTree_0046ece7@@QAEPAUnode@1@PAU21@0@Z	0046ec57
+?LinkedList_Unlink_and_Free@@YGXPAPAULinkedListNodeOverlay@@PAU1@@Z	00429b02
+?_Destroy_StringRecord14@@YIXPAUSStringRecord14@@0@Z	006c3510
+?destroy_pair_unsigned_long_CAnimationEntry@@YIXPAUpair_unsigned_long_CAnimationEntry@@@Z	004d799a
+?erase@?$list@V?$CIntelligentPointer@VCThing@@@@@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@@@U2@@Z	004b7ca0
+?erase@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@@2@U32@@Z	0065de1d
+?erase@?$list@V?$CIntelligentPointer@VCThingBuilding@@@@V?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@@2@U32@@Z	0065ddb0
+?erase@?$list@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingMarker@@@@@2@U32@@Z	0065e073
+?erase@?$list@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingObject@@@@@2@U32@@Z	0065dee4
+?erase@?$list@V?$CIntelligentPointer@VCThingTrackNode@@@@V?$allocator@V?$CIntelligentPointer@VCThingTrackNode@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingTrackNode@@@@@2@U32@@Z	0065df69
+?vec_Destroy@@YIXPAUElem@@0H@Z	00450a3c

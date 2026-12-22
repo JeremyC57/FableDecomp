@@ -1,0 +1,7 @@
+# leaf ??$_Destroy@PAVC3DSkeletalBoneMorph@@@std@@YIXPAVC3DSkeletalBoneMorph@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1C3DSkeletalBoneMorph@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GC3DSkeletalBoneMorph@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@VC3DSkeletalBoneMorph@@@std@@YAXPAVC3DSkeletalBoneMorph@@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$__destroy_aux@PAVC3DSkeletalBoneMorph@@@std@@YAXPAVC3DSkeletalBoneMorph@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$__destroy@PAVC3DSkeletalBoneMorph@@V1@@std@@YAXPAVC3DSkeletalBoneMorph@@00@Z
