@@ -1,0 +1,49 @@
+FABLE_ROOT=$S/wt_lf3 GATED_AT=11851dc076
+/dev/vda        252G   63G  6.8G  91% /
+[step 0] 04:47:04 +3s
+[step 0b] 04:47:20 +19s
+[step 0e] 04:47:20 +19s
+header snapshot: 16 staged sources / tests (0 new); HDR_AS_HEAD 2 rows
+[step 1] 04:47:21 +20s
+include_gate: 16 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 32 file(s)
+placeholder_gate: 16 staged files, 0 new placeholder identifiers
+[step 1e] 04:47:27 +26s
+owner cleanup exception: rebuild/src/compiled/00/45/CActiveFile_OnReadFinished_004518a0.cpp: SHARED_HEADER_AVAILABLE CCombatTypeDef (engine/CCombatTypeDef.h)
+owner cleanup exception: rebuild/src/compiled/00/71/CRetailListCountedPointer_clear_00719280.cpp: SHARED_HEADER_AVAILABLE CTCScriptedControl (engine/CTCScriptedControl.h)
+owner cleanup exception: rebuild/src/compiled/00/85/CGuiControlTreePane_SortTreeRecursively_008501e0.cpp: SHARED_HEADER_AVAILABLE CPhysicsCollisionPointsObject (engine/CPhysicsCollisionPointsObject.h)
+owner cleanup exception: rebuild/src/compiled/00/a2/CGuiControlTreePane_SortTreeRecursively_00a214c0.cpp: SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+owner cleanup exception: rebuild/src/compiled/00/a2/CGuiControlTreePane_SortTreeRecursively_00a214c0.cpp: SHARED_HEADER_AVAILABLE CANavQuadTreeNode (engine/CANavQuadTreeNode.h)
+owner cleanup exception: rebuild/src/compiled/00/a2/CGuiControlTreePane_SortTreeRecursively_00a214c0.cpp: SHARED_HEADER_AVAILABLE CClass (engine/CClass.h)
+owner cleanup exception: rebuild/src/compiled/00/a2/CGuiControlTreePane_SortTreeRecursively_00a214c0.cpp: SHARED_HEADER_AVAILABLE CNavBlockedQuadTreeNode (engine/CNavBlockedQuadTreeNode.h)
+owner cleanup exception: rebuild/src/compiled/00/a2/CGuiControlTreePane_SortTreeRecursively_00a214c0.cpp: SHARED_HEADER_AVAILABLE CNavWayPoint (engine/CNavWayPoint.h)
+owner cleanup exception: rebuild/src/compiled/00/a2/CGuiControlTreePane_SortTreeRecursively_00a214c0.cpp: SHARED_HEADER_AVAILABLE CNavigatorAStar (engine/CNavigatorAStar.h)
+owner cleanup exception: rebuild/src/compiled/00/a2/CGuiControlTreePane_SortTreeRecursively_00a214c0.cpp: SHARED_HEADER_AVAILABLE CNavigatorBase (engine/CNavigatorBase.h)
+owner cleanup exception: rebuild/src/compiled/00/a2/CGuiControlTreePane_SortTreeRecursively_00a214c0.cpp: SHARED_HEADER_AVAILABLE CNavigatorManager (engine/CNavigatorManager.h)
+owner cleanup exception: rebuild/src/compiled/00/a2/CGuiControlTreePane_SortTreeRecursively_00a214c0.cpp: SHARED_HEADER_AVAILABLE CNavigatorQueueManager (engine/CNavigatorQueueManager.h)
+owner cleanup exception: rebuild/src/compiled/00/a2/CGuiControlTreePane_SortTreeRecursively_00a214c0.cpp: SHARED_HEADER_AVAILABLE CPriorityQueue (engine/CPriorityQueue.h)
+header policy: 16 staged sources / tests, 0 gained warnings, 51 notes (HDR_GATE.txt)
+[step 1b] 04:47:27 +26s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 16
+[step 2] 04:47:28 +27s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 04:47:30 +29s
+table lines 18 to apply; 0 adds already in the table
+{'delete': 10, 'add': 8} misses 0
+multi-target before 39 after 39 new []
+self_symbols lines added 0 replaced (in-place rows) 16
+descriptive lines added/replaced 16 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 876, now 876; widened or new 0
+respelt selves 16; descriptive lines left on an old spelling 0
+[step 3b] 04:47:31 +30s
+# residual binders: 0
+[step 8] 04:48:04 +63s
+moves 6 expected 6
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 04:48:22 +81s
+KIT_LF23_ALIAS_4_PRECHECK_PASS
