@@ -1,0 +1,85 @@
+action	symbol	target	witness	note
+delete	??0CTable_00c239b0@@QAE@J@Z	00c239b0	00c222d0	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c222d0)
+delete	??0CTable_00c23c10@@QAE@J@Z	00c23c10	00c222d0	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c222d0)
+delete	??0CTable_00c23e00@@QAE@J@Z	00c23e00	00c222d0	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c222d0)
+delete	??0CTable_00c24050@@QAE@J@Z	00c24050	00c222d0	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c222d0)
+delete	??0CView_00c252d0@@QAE@PAUCTable_00c23c10@@@Z	00c252d0	00c222d0	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c222d0)
+delete	??0CView_00c25370@@QAE@PAUCTable_00c23c10@@@Z	00c25370	00c222d0	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c222d0)
+delete	??0CView_00c25410@@QAE@PAUCTable_00c23c10@@@Z	00c25410	00c222d0	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c222d0)
+delete	??0CView_00c25460@@QAE@PAUCTable_00c23c10@@@Z	00c25460	00c222d0	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c222d0)
+delete	??0CView_00c254b0@@QAE@PAUCTable_00c23c10@@@Z	00c254b0	00c222d0	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c222d0)
+delete	??0SEntry_00c23e00@@QAE@XZ	00c27af0	00c23e00	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c23e00)
+delete	??0SEntry_00c24050@@QAE@XZ	00c29f50	00c24050	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c24050)
+delete	??1CVtable_012b3a94@@QAE@XZ	00c23ba0	00c22520	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c22520,00c23ba0,01212cb4)
+delete	??1CVtable_012b3a9c@@QAE@XZ	00c23fe0	00c22520	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c22520,00c23fe0,01212d5e)
+delete	??1CVtable_012b3aa4@@QAE@XZ	00c24240	00c22520	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c22520,00c24240,01212dc0)
+delete	??1SEntry_00c23e00@@QAE@XZ	00c271d0	00c23e00	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c23e00,00c23fe0)
+delete	??1SEntry_00c24050@@QAE@XZ	00c29eb0	00c24050	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c24050,00c24240)
+delete	??_7CEventSubscription_00c239b0@@6B@	012b3a94	00c239b0	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c239b0)
+delete	??_7CEventSubscription_00c23e00@@6B@	012b3a9c	00c23e00	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c23e00)
+delete	??_7CEventSubscription_00c24050@@6B@	012b3aa4	00c24050	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c24050)
+delete	??_7CVtable_012b3a94@@6B@	012b3a94	00c23ba0	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c23ba0)
+delete	??_7CVtable_012b3a9c@@6B@	012b3a9c	00c23fe0	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c23fe0)
+delete	??_7CVtable_012b3aa4@@6B@	012b3aa4	00c24240	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c24240)
+delete	?Add@CRegistry_00c27a60@@QAEXPAUCInventoryItem_00c27a60@@@Z	00c22040	00c27a60	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c27a60)
+delete	?Add@SubObj1F8@@QAEXAAJ@Z	00c22a20	00c22040	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c22040)
+delete	?AddGroup@CSteeringGroupList@@QAEXPAUCSteeringGroup@@@Z	00c222b0	00c29ee0	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c29ee0)
+delete	?AddMember@CSoundGroup_00c29ec0@@QAEXPAUCSoundInstance_00c131c0@@@Z	00c29ec0	00c131c0	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c131c0)
+delete	?Allocate@CSoundGroupPool_00c21f20@@QAEPAVCSoundGroup_00c29ec0@@XZ	00c21f20	00c131c0	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c131c0,00c21f20)
+delete	?Bind@SNavigationRequest_00c13310@@QAEXPAX@Z	00c27c10	00c13310	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c13310)
+delete	?Detach@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@@Z	00c27a60	00c20b50	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c20b50)
+delete	?ForwardToMemberVirtual_00c21ea0@C@@QAEXXZ	00c21ea0	00c21ea0	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c21ea0)
+delete	?Get@?$PKCFrallocStatic@UCPlaybackSlot@@@@QAEPAUCPlaybackSlot@@K@Z	00c13700	00c11f50	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c11f50,00c13700,00c1c460)
+delete	?Get@CPlaybackPool_00c127c0@@QAEPAUCPlaybackSlot_00c127c0@@K@Z	00c13700	00c127c0	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c127c0)
+delete	?GetStatus@CPlaybackSlot_00c127c0@@QAE?AVCString@@XZ	00c27760	00c127c0	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c127c0)
+delete	?Init@CSoundGroup_00c29ec0@@QAEXPAVCSoundSystem_00c131c0@@JPAUCSoundInstance_00c131c0@@@Z	00c29f70	00c131c0	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c131c0)
+delete	?InitEntry@CEventSubscription_00c239b0@@QAEXPAUCSoundEvent@@@Z	00c22840	00c239b0	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c239b0)
+delete	?InitEntry@CEventSubscription_00c23e00@@QAEXPAUSEntry_00c23e00@@@Z	00c22a40	00c23e00	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c23e00)
+delete	?InitEntry@CEventSubscription_00c24050@@QAEXPAUSEntry_00c24050@@@Z	00c22b40	00c24050	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c24050)
+delete	?Insert@LearnedSet@@QAEXPAJ@Z	00c22b20	00c222b0	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c222b0)
+delete	?Load@CNavigationHost_00c13310@@QAEJPAXPAUSNavigationRequest_00c13310@@@Z	00c131c0	00c13310	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c13310)
+delete	?ReleaseAndClearArgument_00c22820@@YIJPAVCTexture@@HPAX@Z	00c22820	00c22820	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c22820)
+delete	?ReleaseAndClearArgument_00c22a20@@YIJPAVCTexture@@HPAX@Z	00c22a20	00c22a20	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c22a20)
+delete	?ReleaseAndClearArgument_00c22b20@@YIJPAVCTexture@@HPAX@Z	00c22b20	00c22b20	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c22b20)
+delete	?Remove@CRegistry_00c27a60@@QAEXPAUCInventoryItem_00c27a60@@@Z	00c21ea0	00c27a60	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c27a60)
+delete	?ResolveEntry@CTCHeroExperience_00c133d0@@QAEJPAUCEntry_00c133d0@@PAX@Z	00c13310	00c133d0	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c133d0)
+delete	?StartSound@CSoundSystem_00c131c0@@QAEPAUCSoundInstance_00c131c0@@PAX0PAUCSoundRequest_00c131c0@@J@Z	00c12cd0	00c131c0	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c131c0)
+delete	?Update@CPlaybackSlot@@QAEXXZ	00c276b0	00c11f50	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c11f50)
+rewitness	?g_pfnLogSink@@3P6IXPBD@ZA	0143bb2c	00c25a50	respell_batch NE3_EVENT_SET_1: the witness is respelt; 3 binders remain
+delete	?remove_00c22820@TList@@QAEXABQAVCTCBase@@@Z	00c22820	00c21f30	respell_batch NE3_EVENT_SET_1: every binder of this spelling is respelt (00c21f30)
+add	?Get@?$PKCFrallocStatic@UCCodaPlayback@@@@QAEPAUCCodaPlayback@@K@Z	00c13700	00c11f50	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c11f50
+add	?Update@CCodaPlayback@@QAEXXZ	00c276b0	00c11f50	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c11f50
+add	?GetStatus@CCodaPlayback@@QAE?AVCString@@XZ	00c27760	00c127c0	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c127c0
+add	?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@PBUCPKVoiceParams@@@Z	00c131c0	00c131c0	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c131c0
+add	?AllocateGroup@CSoundEventSet@@QAEPAVCSoundEventGroup@@XZ	00c21f20	00c131c0	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c131c0
+add	?Initialise@CSoundEventGroup@@QAEXPAUCSoundEventManager@@JPAUCSoundEvent@@@Z	00c29f70	00c131c0	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c131c0
+add	?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@ABVCEventPlayOptions@LHA@@@Z	00c13310	00c13310	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c13310
+add	?Detach@CCodaPlayback@@QAEXPAUCSoundEventManager@@@Z	00c27a60	00c20b50	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c20b50
+add	?RemovePlayback@CSoundEventSet@@QAEXPAUCCodaPlayback@@@Z	00c21ea0	00c21ea0	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c21ea0
+add	?Free@?$PKCFrallocStatic@VCSoundEvent@@@@QAEXAAPAVCSoundEvent@@@Z	00c22820	00c21f30	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c21f30
+add	?ReturnPlayback@CSoundEventSet@@QAEXPAUCCodaPlayback@@@Z	00c22040	00c22040	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c22040
+add	?Free@?$PKCFrallocStatic@UCCodaPlayback@@@@QAEXAAPAUCCodaPlayback@@@Z	00c22a20	00c22040	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c22040
+add	?ReturnGroup@CSoundEventSet@@QAEXPAVCSoundEventGroup@@@Z	00c222b0	00c222b0	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c222b0
+add	?Free@?$PKCFrallocStatic@VCSoundEventGroup@@@@QAEXAAPAVCSoundEventGroup@@@Z	00c22b20	00c222b0	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c222b0
+add	??0?$PKCFrallocStatic@VCSoundEvent@@@@QAE@K@Z	00c239b0	00c222d0	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c222d0
+add	??0?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@K@Z	00c23c10	00c222d0	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c222d0
+add	??0?$PKCFrallocStatic@UCCodaPlayback@@@@QAE@K@Z	00c23e00	00c222d0	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c222d0
+add	??0?$PKCFrallocStatic@VCSoundEventGroup@@@@QAE@K@Z	00c24050	00c222d0	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c222d0
+add	??0CVtable_012b3f10@@QAE@PAX@Z	00c252d0	00c222d0	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c222d0
+add	??0CVtable_012b3f58@@QAE@PAX@Z	00c25370	00c222d0	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c222d0
+add	??0CVtable_012b3ac8@@QAE@PAX@Z	00c25410	00c222d0	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c222d0
+add	??0CVtable_012b3b10@@QAE@PAX@Z	00c25460	00c222d0	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c222d0
+add	??0CVtable_012b3b58@@QAE@PAX@Z	00c254b0	00c222d0	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c222d0
+add	??1?$PKCFrallocStatic@VCSoundEvent@@@@QAE@XZ	00c23ba0	00c22520	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c22520
+add	??1?$PKCFrallocStatic@UCCodaPlayback@@@@QAE@XZ	00c23fe0	00c22520	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c22520
+add	??1?$PKCFrallocStatic@VCSoundEventGroup@@@@QAE@XZ	00c24240	00c22520	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c22520
+add	?Return@?$PKCFrallocStatic@UCCodaPlayback@@@@UAEXPAUCCodaPlayback@@@Z	00c22a40	00c22a40	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c22a40
+add	?Return@?$PKCFrallocStatic@VCSoundEventGroup@@@@UAEXPAVCSoundEventGroup@@@Z	00c22b40	00c22b40	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c22b40
+add	?Return@?$PKCFrallocStatic@VCSoundEvent@@@@UAEXPAVCSoundEvent@@@Z	00c22840	00c239b0	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c239b0
+add	??_7?$PKCFrallocStatic@VCSoundEvent@@@@6B@	012b3a94	00c239b0	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c239b0
+add	??1CCodaPlayback@@QAE@XZ	00c271d0	00c23e00	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c23e00
+add	??0CCodaPlayback@@QAE@XZ	00c27af0	00c23e00	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c23e00
+add	??_7?$PKCFrallocStatic@UCCodaPlayback@@@@6B@	012b3a9c	00c23e00	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c23e00
+add	??1CSoundEventGroup@@QAE@XZ	00c29eb0	00c24050	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c24050
+add	??0CSoundEventGroup@@QAE@XZ	00c29f50	00c24050	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c24050
+add	??_7?$PKCFrallocStatic@VCSoundEventGroup@@@@6B@	012b3aa4	00c24050	respell_batch NE3_EVENT_SET_1: the PDB spelling, bound by 00c24050

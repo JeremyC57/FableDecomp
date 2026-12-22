@@ -1,0 +1,23 @@
+scan of NE3_EVENT_SET_1 in wt_ne3 at b1d06e1b83 22:04:13
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 22 new selves (orphan cache census)
+strong-definition pre-check: 142 row objects, 26 self hits compiled, 0 clashes, 2 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 40 new selves (0 homes define no copy, 0 anonymous-namespace), 5580 candidate objects read (0 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+00c239b0 DIFFERS GATE2 BAD
+00c23ba0 DIFFERS GATE2 BAD
+00c23e00 DIFFERS GATE2 BAD
+00c23fe0 DIFFERS GATE2 BAD
+00c24050 DIFFERS GATE2 BAD
+00c24240 DIFFERS GATE2 BAD
+01212ee0 DIFFERS GATE2 BAD
+01212eeb DIFFERS GATE2 BAD
+01212ef3 DIFFERS GATE2 BAD
+01212f30 DIFFERS GATE2 BAD
+01212f3b DIFFERS GATE2 BAD
+01212f43 DIFFERS GATE2 BAD
+01212f60 DIFFERS GATE2 BAD
+01212f6b DIFFERS GATE2 BAD
+01212f73 DIFFERS GATE2 BAD
+VT NE3_EVENT_SET_1 objects 81 ok 1 same_as_HEAD 65 differ 15
+GATE5 NE3_EVENT_SET_1 rows 142 leaf_bad 0 reached_new 0 reached_changed 0
+STRONGDEF NE3_EVENT_SET_1 EXIT 0 22:12:27
