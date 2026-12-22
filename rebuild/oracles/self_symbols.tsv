@@ -17619,7 +17619,7 @@ address	symbol	status	leaf_given
 009ccc00	?ClearEntries@CBankFileClearEntriesView@@QAEXXZ	RELOCATION_MATCH	ClearEntries
 009cccd0	?InternalWriteEntryData@CBankFile@@QAEXKKPBXK@Z	RELOCATION_MATCH	?InternalWriteEntryData@CBankFile@@QAEXKKPBXK@Z
 009ccdf0	?FindIndexByFilename@CBankFile@@QAEKABVCCharString@@J@Z	RELOCATION_MATCH	FindIndexByFilename
-009cd330	?WriteEntryData@CBankFile_Retail@@QAEXKAAVCDataInputStream@@KK@Z	RELOCATION_MATCH	WriteEntryData
+009cd330	?WriteData@CBankFile@@AAEXKAAVCDataInputStream@@KK@Z	RELOCATION_MATCH	?WriteData@CBankFile@@AAEXKAAVCDataInputStream@@KK@Z
 009cd3c0	?DeleteEntry@CBankFile@@AAEXK@Z	RELOCATION_MATCH	?DeleteEntry@CBankFile@@AAEXK@Z
 009cd480	??0CBankFile@@QAE@XZ	RELOCATION_MATCH	??0CBankFile
 009cd850	?CloseEntries@CBankFile@@AAEXXZ	RELOCATION_MATCH	?CloseEntries@CBankFile@@AAEXXZ
@@ -32868,3 +32868,15 @@ address	symbol	status	leaf_given
 00c109f0	??_Glength_error@std@@UAEPAXI@Z	RELOCATION_MATCH	??_Glength_error@std@@UAEPAXI@Z
 00c10a10	??1length_error@std@@UAE@XZ	RELOCATION_MATCH	??1length_error@std@@UAE@XZ
 00c109a0	?what@logic_error@std@@UBEPBDXZ	MATCH	?what@logic_error@std@@UBEPBDXZ
+00433227	??$GFSerialiseVectorBinaryOut@VCCharString@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	RELOCATION_MATCH	??$GFSerialiseVectorBinaryOut@VCCharString@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+00595a06	?SetMainMenuDefName@CFrontEndManager@NUISystem@@IAEXABVCCharString@@@Z	RELOCATION_MATCH	?SetMainMenuDefName@CFrontEndManager@NUISystem@@IAEXABVCCharString@@@Z
+006c3e80	?UpdateFadingThings@CTCFadeOutAndIn@@AAEXXZ	RELOCATION_MATCH	?UpdateFadingThings@CTCFadeOutAndIn@@AAEXXZ
+00700400	?Match@CReactionMatch_Sphere@@UAEMABVCOpinionSet@@@Z	RELOCATION_MATCH	?Match@CReactionMatch_Sphere@@UAEMABVCOpinionSet@@@Z
+0075c280	?TransformVector@CTCCameraPointDefinitionBase@@IBE?AVC3DVector@@ABV2@PBVCRightHandedSet@@@Z	RELOCATION_MATCH	?TransformVector@CTCCameraPointDefinitionBase@@IBE?AVC3DVector@@ABV2@PBVCRightHandedSet@@@Z
+0075c420	?TransformPosition@CTCCameraPointDefinitionBase@@IBE?AVC3DVector@@ABV2@PBV2@PBVCRightHandedSet@@@Z	RELOCATION_MATCH	?TransformPosition@CTCCameraPointDefinitionBase@@IBE?AVC3DVector@@ABV2@PBV2@PBVCRightHandedSet@@@Z
+00a0b320	?SetPerspectiveTransform@CRenderManagerCore@@QAEXMMMM@Z	RELOCATION_MATCH	?SetPerspectiveTransform@CRenderManagerCore@@QAEXMMMM@Z
+00a62f30	?MoveResource@CMovableResourceMemoryPool@@MAEXPAXJ00K@Z	RELOCATION_MATCH	?MoveResource@CMovableResourceMemoryPool@@MAEXPAXJ00K@Z
+00a75da0	?CalculateChildrenNeighbours@CNavQuadTreeNode@@MAEXXZ	RELOCATION_MATCH	?CalculateChildrenNeighbours@CNavQuadTreeNode@@MAEXXZ
+00a75fc0	?MakeRegion@CNavQuadTreeNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	RELOCATION_MATCH	?MakeRegion@CNavQuadTreeNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
+00a76010	?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavQuadTreeNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	RELOCATION_MATCH	?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavQuadTreeNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
+00a77d60	?SaveToFile@CNavQuadTreeNode@@MBEXAAVCAFile@@ABV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_NABVC2DVector@@@Z	RELOCATION_MATCH	?SaveToFile@CNavQuadTreeNode@@MBEXAAVCAFile@@ABV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_NABVC2DVector@@@Z

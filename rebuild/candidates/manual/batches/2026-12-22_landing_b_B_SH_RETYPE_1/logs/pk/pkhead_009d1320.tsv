@@ -1,0 +1,16 @@
+# leaf ?UpdateEntry@CBankFile_Retail@@QAEXKAAVCDataInputStream@@K0K_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CDataInputStream@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	96	-	n	n	??0CByteVector@@QAE@KD@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CByteVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetCount@CByteVector@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?GetData@CByteVector@@QAEPADXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?GetData@CByteVector@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	91	-	n	n	?SetInfo@CBankFileEntryUpdateData@@QAEXABUCByteVector@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?IsPacked@CPackedUIntArray@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?Align@CBankFile_Retail@@QBEKK@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@K@@QAEAAKI@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@UCRuntimeData@@@@QBEABUCRuntimeData@@I@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@PAVCBankFileEntryUpdateData@@@@QAEAAPAVCBankFileEntryUpdateData@@I@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	?GetEntryDataOffset@CBankFile_Retail@@QBEKK@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?GetEntryDataType@CBankFile_Retail@@QBEKK@Z

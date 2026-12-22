@@ -1,0 +1,113 @@
+[step 0] 12:26:55 +0s
+[step 0b] 12:27:06 +11s
+[step 0e] 12:27:12 +17s
+header snapshot: 15 staged sources / tests (0 new); HDR_AS_HEAD 14 rows
+[step 1] 12:27:13 +18s
+include_gate: 15 changed path(s), 1 includer line(s) (0 not carried, 0 flags_differ); 1 src/compiled include(s) checked in 32 file(s)
+placeholder_gate: 17 staged files, 0 new placeholder identifiers
+[step 1e] 12:27:16 +21s
+header policy: 15 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 12:27:17 +22s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 15
+[step 2] 12:27:17 +22s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 12:27:18 +23s
+table lines 12 to apply; 0 adds already in the table
+{'delete': 9, 'add': 3} misses 0
+multi-target before 37 after 37 new []
+self_symbols lines added 12 replaced (in-place rows) 3
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 837, now 837; widened or new 0
+respelt selves 13; descriptive lines left on an old spelling 0
+[step 3d] 12:27:19 +24s
+orphan check: 9 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14596 live self addresses added)
+orphan check: 9 symbols lose their last address
+orphan check: 36321 landed candidate objects
+orphan check: preprocessor cache 35633 hits, 688 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 36301 hits, 20 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ??$find_if@PAV?$CIntelligentPointer@VCThing@@@@VCIsThingDead@@@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@0VCIsThingDead@@ABUrandom_access_iterator_tag@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CopyTo@CDataInputStream@@QAEXAAVCFileDataOutputStream@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SaveToFile@CANavQuadTreeNode@@UBEXAAVCAFile@@ABV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@U?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_NABVC2DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteEntryData@CBankFile_Retail@@QAEXKAAVCDataInputStream@@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteZeros@CBankFile_Retail@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@V?$allocator@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@2@@std@@QAEXPAV?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@2@IABV32@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$vector@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@V?$allocator@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@2@@std@@QAEPAV?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@2@PAV32@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?find@?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@U?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@QBE?AUconst_iterator@12@ABQBVCANavQuadTreeNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 12:27:53 +58s
+# residual binders: 0
+[step 4] 12:28:00 +65s
+regrade 16 / 16 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 12:28:16 +81s
+header includers to check 991 via 22 headers
+header equivalence: 991 includers, 3 differ (kit rows only: yes)
+[step 4w] 12:28:52 +117s
+datum witnesses: none
+[step 4p] 12:28:52 +117s
+einit proc anchors: none; einit thunks: none
+[step 5] 12:28:52 +117s
+00433227 pk debt (EXTRA_RULES 2026-11-24): ??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEAAVCCharString@@I@Z @ 00429a79 object-identical to landed 00433273's copy
+00433227 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+00595a06 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+006c3e80 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00700400 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 2)
+0075c280 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+0075c420 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00770d60 pk debt (EXTRA_RULES 2026-11-24): ?clear@?$_List_base@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAEXXZ @ 004da1a4 object-identical to landed 00770990's copy
+00770d60 no-home pick-any copies gained 16: booked and graded EQ 0, listed (unbooked, unreached) 16, stopping 0 (static / strong copies with no address, not graded: 0)
+009cd330 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+009d1320 no-home pick-any copies gained 27: booked and graded EQ 0, listed (unbooked, unreached) 27, stopping 0 (static / strong copies with no address, not graded: 0)
+00a0b320 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00a62f30 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00a75da0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00a75fc0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00a76010 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00a77d60 no-home pick-any copies gained 12: booked and graded EQ 0, listed (unbooked, unreached) 12, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 13 NOADDR 101 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 5; PK_DEBT copies object-identical to the landed emitter's: 2)
+no-home pick-any copies gained: 0 stopping, 68 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 12:29:14 +139s
+vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 12:29:15 +140s
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 13 new selves (orphan cache census)
+strong-definition pre-check: 15 row objects, 14 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 13 new selves (0 homes define no copy, 0 anonymous-namespace), 197 candidate objects read (17 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 12:29:39 +164s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 12:29:39 +164s
+rename equality 00595a06: OBJEQ_RENAME PASS (1 map lines, 2 sections, 6 symbols)
+rename equality 00a62f30: OBJEQ_RENAME PASS (1 map lines, 2 sections, 2 symbols)
+rename equality 00a75da0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00a75fc0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00a76010: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+[step 7d] 12:29:42 +167s
+leaf equality 00433227: LEAFEQ PASS (76 bytes, 4 relocations, map 1 lines)
+leaf equality 006c3e80: LEAFEQ PASS (184 bytes, 8 relocations, map 2 lines)
+leaf equality 00700400: LEAFEQ PASS (161 bytes, 3 relocations, map 1 lines)
+leaf equality 0075c280: LEAFEQ PASS (410 bytes, 10 relocations, map 1 lines)
+leaf equality 0075c420: LEAFEQ PASS (205 bytes, 1 relocations, map 1 lines)
+leaf equality 00770d60: LEAFEQ PASS (112 bytes, 5 relocations, map 4 lines)
+leaf equality 009cd330: LEAFEQ PASS (144 bytes, 4 relocations, map 3 lines)
+leaf equality 009d1320: LEAFEQ PASS (726 bytes, 18 relocations, map 2 lines)
+leaf equality 00a0b320: LEAFEQ PASS (186 bytes, 0 relocations, map 1 lines)
+leaf equality 00a77d60: LEAFEQ PASS (284 bytes, 5 relocations, map 3 lines)
+[step 7b] 12:29:46 +171s
+owner link: 15 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 12:29:47 +172s
+moves 6 expected 6
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+T3_PORT_QUEUE lines added 3
+[step 9] 12:29:58 +183s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 12:29:58 +183s
+[step end] 12:29:58 +183s
+steps (s): 0=11 0b=6 0e=1 1=3 1e=1 1b=0 2=1 3=1 3d=34 3b=7 4=16 4b=36 4w=0 4p=0 5=22 6=1 6b=24 7=0 7c=3 7d=4 7b=1 8=11 9=0 10=0 total=183
+KIT_B_SH_RETYPE_1_GATES_PASS

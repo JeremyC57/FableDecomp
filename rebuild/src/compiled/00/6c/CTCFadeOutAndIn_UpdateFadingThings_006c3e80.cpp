@@ -53,13 +53,13 @@ template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
 template <class _Tp> void __fastcall _Construct(_Tp* __p, const _Tp& __val);                  // 0x004AA030
 
 template <class _InputIter, class _Predicate>
-_InputIter __fastcall find_if(_InputIter __first, _InputIter __last, _Predicate __pred,
+_InputIter __fastcall __find_if(_InputIter __first, _InputIter __last, _Predicate __pred,
                               const random_access_iterator_tag&);                               // 0x006C4270
 
 template <class _InputIter, class _Predicate>
 inline _InputIter find_if(_InputIter __first, _InputIter __last, _Predicate __pred)
 {
-    return find_if(__first, __last, __pred, random_access_iterator_tag());
+    return __find_if(__first, __last, __pred, random_access_iterator_tag());
 }
 
 template <class _InputIter, class _OutputIter, class _Predicate>
@@ -163,7 +163,7 @@ public:
     long FramesLeftForFade;                             // +0x14
     std::vector<CIntelligentPointer<CThing> > FadingThings;   // +0x18
     private: void AddCarriedThingsOfThingToFadeList(const CThing& thing); public:   // 0x006C3CA0
-    void UpdateFadingThings();
+    private: void UpdateFadingThings(); public:
 };
 
 void CTCFadeOutAndIn::UpdateFadingThings()

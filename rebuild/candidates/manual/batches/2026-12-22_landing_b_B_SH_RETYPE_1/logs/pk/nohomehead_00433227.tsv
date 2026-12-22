@@ -1,0 +1,5 @@
+??0?$CPersistTraits@VCCharString@@@@QAE@XZ
+??1?$CPersistTraits@VCCharString@@@@QAE@XZ
+??A?$vector@VCCharString@@@std@@QAEAAVCCharString@@I@Z
+?TransferBinaryOut@?$CPersistTraits@VCCharString@@@@QAEXAAVCDataOutputStream@@ABVCCharString@@@Z
+?size@?$vector@VCCharString@@@std@@QBEIXZ

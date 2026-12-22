@@ -84,6 +84,12 @@ protected:
  void GotoProfileMenu();                                                                                 // 0x00597B20
  void DoPressStart();                                                                                    // 0x00599D5C
 #endif
+#ifdef FABLE_RETAIL_CFRONTENDMANAGER_SETMAINMENUDEFNAME
+ // Opt-in (row 0x00595A06): Ego_r.pdb 0x00601C5E / FableWin.pdb ?SetMainMenuDefName@CFrontEndManager@NUISystem@@IAEXABVCCharString@@@Z
+ // (protected). Declaration only.
+protected:
+ void SetMainMenuDefName(const CCharString&);                                                            // 0x00595A06
+#endif
 protected:
  CWideString MediaPlayerErrorString;
  std::list<CActionParam*> UIActionParams;

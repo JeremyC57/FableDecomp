@@ -500,6 +500,13 @@ public:
     unsigned long Align(unsigned long n) const { return (n + Alignment - 1) / Alignment * Alignment; }
 #endif
 #endif
+#ifdef FABLE_RETAIL_CBANKFILE_WRITEDATA
+    // Opt-in (rows 0x009CD330 / 0x009D1320): Ego_r.pdb 0x00B1B120 / FableWin.pdb 0x02F991C0
+    // ?WriteData@CBankFile@@AAEXKAAVCDataInputStream@@KK@Z (private). Declaration only.
+private:
+    void WriteData(unsigned long position, class CDataInputStream& source, unsigned long size, unsigned long padding);   // 0x009CD330
+public:
+#endif
 };
 #pragma pack(pop)
 

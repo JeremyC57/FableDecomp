@@ -1,0 +1,3 @@
+# leaf ?Match@CReactionMatch_Sphere@@QAEMABVCOpinionSet@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	75	-	n	n	?GetSqDistance@COpinionSet@@QBEMABV1@@Z
+NOADDR	NOADDR	-	-	static	30	-	n	n	?Clamp@@YAABMABM00@Z

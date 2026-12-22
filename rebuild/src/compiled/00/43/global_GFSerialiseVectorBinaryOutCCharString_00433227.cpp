@@ -8,43 +8,22 @@
 // stream.WriteNullTerminatedString(v[i]) (0x00995AE0), with a `long` index against the saved count.
 // Layout: STLport vector (12 bytes), CCharString one pointer.
 // Shape: size TU with frame pointers (`push ebp / mov ebp,esp`, `leave`, unaligned entry; the stream spilled to [ebp-4]).
+// Model: the shared headers; shared template body FABLE_RETAIL_GFSERIALISEVECTORBINARYOUT; the CCharString writer specialised here with the PDB const reference.
+// Pick-any: ??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEAAVCCharString@@I@Z (home 0x00429A79) is emitted here but not referenced; the copy is the one the landed 0x00433273 emits (PK_DEBT).
 #pragma optimize("s", on)
 #pragma optimize("y", off)
-class CCharStringData;
-class CCharString {
-public:
-    CCharStringData* PStringData;
-    CCharString();                                       // 0x0099E4B0
-    ~CCharString();                                      // 0x0099EAE0
-};
-class CDataOutputStream {
-public:
-    void WriteNullTerminatedString(const CCharString& s);   // 0x00995AE0
-public:
-    void WriteSLONG(long);   // 0x00993EB0
-};
-namespace std {
-template <class T> class vector {
-public:
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    unsigned int size() const { return unsigned int(_M_finish - _M_start); }
-    T& operator[](unsigned int n) { return _M_start[n]; }
-};
-}
-template <class T> class CPersistTraits;
-template <> class CPersistTraits<CCharString> {
-public:
-    CCharString DefaultValue;
-    void TransferBinaryOut(CDataOutputStream& stream, const CCharString& value) { stream.WriteNullTerminatedString(value); }
-};
-template <class T> void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, std::vector<T>& v)
-{
-    CPersistTraits<T> traits;
-    const long count = v.size();
-    stream.WriteSLONG(count);
-    for (long i = 0; i < count; ++i)
-        traits.TransferBinaryOut(stream, v[i]);
-}
-template void __fastcall GFSerialiseVectorBinaryOut<CCharString>(CDataOutputStream&, std::vector<CCharString>&);
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CPERSISTTRAITS_EMPTY_DTOR
+#define FABLE_RETAIL_CPERSISTTRAITS_BINARYOUT_CONSTREF
+#define FABLE_RETAIL_GFSERIALISEVECTORBINARYOUT
+#include "fable_string.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistContext.h"
+#include "engine/CPersistTraits.h"
+
+template<> inline void CPersistTraits<CCharString>::TransferBinaryOut(CDataOutputStream& stream, const CCharString& value) { stream.WriteNullTerminatedString(value); }
+
+template void FABLE_FASTCALL GFSerialiseVectorBinaryOut<CCharString>(CDataOutputStream&, std::vector<CCharString, std::allocator<CCharString> >&);

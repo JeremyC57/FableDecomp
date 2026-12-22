@@ -1,0 +1,6 @@
+# leaf ?TransformVector@CTCCameraPointDefinitionBase@@QBE?AVC3DVector@@ABV2@PBVCRightHandedSet@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	_acosf
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?acos@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+EQ	EQ	0049cf80	b,c	pickany	43	43	n	n	??0CRightHandedSet@@QAE@ABV0@@Z

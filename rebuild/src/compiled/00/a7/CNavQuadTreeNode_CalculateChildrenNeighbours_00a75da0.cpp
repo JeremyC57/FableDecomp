@@ -2,43 +2,27 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A75DA0, length 96 bytes.
 // Leaf: ?CalculateChildrenNeighbours@CNavQuadTreeNode@@MAEXXZ
 // Shape: `this` in esi, each child and its vtable reloaded per call, `ret`.
-class CNavRegion;
-struct CNavNodeList;
-class CANavQuadTreeNode { public:
-    virtual void v000();
-    virtual void v001();
-    virtual void v002();
-    virtual void v003();
-    virtual void v004();
-    virtual void v005();
-    virtual void v006();
-    virtual void v007();
-    virtual void v008();
-    virtual void v009();
-    virtual void v010();
-    virtual void v011();
-    virtual bool MakeRegion(const CNavRegion* region, CNavNodeList& list);   // slot 12 (+0x30)
-    virtual bool AddNavigableNodeNeighbouringSwitchableNodeToRegion(const CNavRegion* region, CNavNodeList& list);   // slot 13 (+0x34)
-    virtual void v014();
-    virtual void v015();
-    virtual void v016();
-    virtual void SetNeighbour(long side, CANavQuadTreeNode* neighbour);   // slot 17 (+0x44)
-    virtual void CalculateChildrenNeighbours();   // slot 18 (+0x48)
-};
-class CNavQuadTreeNode : public CANavQuadTreeNode { public:
-    unsigned char      _pad04[0xc];
-    CANavQuadTreeNode* m_pChildren[4];             // +0x10
-    virtual void CalculateChildrenNeighbours();
-};
+// Model: the shared headers; children 0..3 are TLNode, TRNode, BLNode, BRNode; slot 17 is SetUpNeighbours.
+#define FABLE_RETAIL_NAVQUADTREE_BUILD_PASS30
+#define FABLE_RETAIL_CNAVQUADTREENODE
+#define FABLE_RETAIL_CANAVQUADTREENODE
+#define FABLE_RETAIL_CANAVQUADTREENODE_LOADSLOTS
+#define FABLE_RETAIL_CANAVQUADTREENODE_GENERATOR_CTOR
+#define FABLE_RETAIL_CANAVQUADTREENODE_ORIGINAL_ACCESS
+#define FABLE_RETAIL_CANAVQUADTREENODE_FRIENDNODE
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_C2DBOXF
+#define FABLE_RETAIL_STLP_VECTOR
+#include "engine/CNavQuadTreeNode.h"
 
 void CNavQuadTreeNode::CalculateChildrenNeighbours()
 {
-    m_pChildren[0]->CalculateChildrenNeighbours();
-    m_pChildren[1]->CalculateChildrenNeighbours();
-    m_pChildren[2]->CalculateChildrenNeighbours();
-    m_pChildren[3]->CalculateChildrenNeighbours();
-    m_pChildren[0]->SetNeighbour(2, m_pChildren[1]);
-    m_pChildren[1]->SetNeighbour(0, m_pChildren[3]);
-    m_pChildren[3]->SetNeighbour(3, m_pChildren[2]);
-    m_pChildren[2]->SetNeighbour(1, m_pChildren[0]);
+    TLNode->CalculateChildrenNeighbours();
+    TRNode->CalculateChildrenNeighbours();
+    BLNode->CalculateChildrenNeighbours();
+    BRNode->CalculateChildrenNeighbours();
+    TLNode->SetUpNeighbours((ENavQuadTreeNeighbours)2, TRNode);
+    TRNode->SetUpNeighbours((ENavQuadTreeNeighbours)0, BRNode);
+    BRNode->SetUpNeighbours((ENavQuadTreeNeighbours)3, BLNode);
+    BLNode->SetUpNeighbours((ENavQuadTreeNeighbours)1, TLNode);
 }

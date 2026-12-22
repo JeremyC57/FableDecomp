@@ -1,0 +1,9 @@
+??$find_if@PAV?$CIntelligentPointer@VCThing@@@@VCIsThingDead@@@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@0VCIsThingDead@@ABUrandom_access_iterator_tag@0@@Z	006c4270
+??1?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@QAE@XZ	004db5bb
+?CopyTo@CDataInputStream@@QAEXAAVCFileDataOutputStream@@K@Z	009964e0
+?SaveToFile@CANavQuadTreeNode@@UBEXAAVCAFile@@ABV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@U?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_NABVC2DVector@@@Z	00a778d0
+?WriteEntryData@CBankFile_Retail@@QAEXKAAVCDataInputStream@@KK@Z	009cd330
+?WriteZeros@CBankFile_Retail@@QAEXK@Z	009ccb20
+?_M_fill_insert@?$vector@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@V?$allocator@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@2@@std@@QAEXPAV?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@2@IABV32@@Z	00770990
+?erase@?$vector@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@V?$allocator@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@2@@std@@QAEPAV?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@2@PAV32@0@Z	00770790
+?find@?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@U?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@QBE?AUconst_iterator@12@ABQBVCANavQuadTreeNode@@@Z	00a7f830

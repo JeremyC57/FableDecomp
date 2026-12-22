@@ -1,0 +1,17 @@
+orphan check: 13 symbols to census (--symbols)
+orphan check: 19713 landed candidate objects
+orphan check: preprocessor cache 19713 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 19713 hits, 0 compiled ($S/orphan_cache)
+  ??$GFSerialiseVectorBinaryOut@VCCharString@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavQuadTreeNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?CalculateChildrenNeighbours@CNavQuadTreeNode@@MAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?MakeRegion@CNavQuadTreeNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?Match@CReactionMatch_Sphere@@UAEMABVCOpinionSet@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?MoveResource@CMovableResourceMemoryPool@@MAEXPAXJ00K@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SaveToFile@CNavQuadTreeNode@@MBEXAAVCAFile@@ABV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_NABVC2DVector@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?SetMainMenuDefName@CFrontEndManager@NUISystem@@IAEXABVCCharString@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?SetPerspectiveTransform@CRenderManagerCore@@QAEXMMMM@Z: 1 landed objects define or reference it, 1 not cleared
+  ?TransformPosition@CTCCameraPointDefinitionBase@@IBE?AVC3DVector@@ABV2@PBV2@PBVCRightHandedSet@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?TransformVector@CTCCameraPointDefinitionBase@@IBE?AVC3DVector@@ABV2@PBVCRightHandedSet@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?UpdateFadingThings@CTCFadeOutAndIn@@AAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?WriteData@CBankFile@@AAEXKAAVCDataInputStream@@KK@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,2 @@
+00433227 pk debt (EXTRA_RULES 2026-11-24): ??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEAAVCCharString@@I@Z @ 00429a79 object-identical to landed 00433273's copy
+00770d60 pk debt (EXTRA_RULES 2026-11-24): ?clear@?$_List_base@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAEXXZ @ 004da1a4 object-identical to landed 00770990's copy

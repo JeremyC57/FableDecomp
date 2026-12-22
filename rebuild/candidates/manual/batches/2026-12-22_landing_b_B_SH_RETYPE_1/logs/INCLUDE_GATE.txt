@@ -1,0 +1,2 @@
+includer	0075c420	rebuild/src/compiled/00/75/CTCCameraPointDefinitionBase_TransformPosition_0075c420.cpp	../src/compiled/00/75/CTCCameraPointDefinitionBase_TransformVector_0075c280.cpp	rebuild/src/compiled/00/75/CTCCameraPointDefinitionBase_TransformVector_0075c280.cpp	carried
+include_gate: 15 changed path(s), 1 includer line(s) (0 not carried, 0 flags_differ); 1 src/compiled include(s) checked in 32 file(s)

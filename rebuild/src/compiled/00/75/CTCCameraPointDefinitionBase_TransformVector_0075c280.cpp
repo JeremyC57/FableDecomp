@@ -11,48 +11,32 @@
 //   "dead default load"; the copy from the argument is a full 6-dword copy); the first flat vector is a copy of the set's
 //   forward with Z cleared, the second the (x, y, 0) constructor; the dot product is written Z + X + Y (VC7.1 emits it as
 //   Y, X, add, Z, add); the sign test is the Z of from x to.
+// Model: the shared headers; owner of the two-row unit: this file also holds TransformPosition 0x0075C420 (Option S).
 extern "C" double __cdecl acos(double);
 #pragma intrinsic(acos)
 
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_TRANSFORM
 #include "engine/C3DVector.h"
-class CRightHandedSet { public:
-    C3DVector Up;                                            // +0x00
-    C3DVector Forward;                                       // +0x0c
-};
+#include "engine/CRightHandedSet.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCCameraPointGeneralCase.h"
 
-#pragma pack(push, 1)
-class CTCCameraPointDefinitionBase {
-public:
-    void*           __vftable;                               // +0x00
-    unsigned char   _pad04[0x0c - 0x04];
-    bool            CutInto;                                 // +0x0c
-    bool            CutOutOf;                                // +0x0d
-    bool            TestAngleBeforeActivation;               // +0x0e
-    unsigned char   _pad0f;
-    float           FOV;                                     // +0x10
-    bool            SelfTerminate;                           // +0x14
-    bool            HeroIsSubject;                           // +0x15
-    C3DVector       CoordBase;                               // +0x16
-    CRightHandedSet CoordAxis;                               // +0x22
-    bool            UsingRelativeCoords;                     // +0x3a
-    bool            UsingRelativeOrientation;                // +0x3b
-    bool            Activated;                               // +0x3c
-    C3DVector TransformVector(const C3DVector& v, const CRightHandedSet* axes) const;
-};
-#pragma pack(pop)
-
+// The header keeps CoordBase (+0x16) and CoordAxis (+0x22) as bytes, because they are unaligned: read here through their PDB types.
 C3DVector CTCCameraPointDefinitionBase::TransformVector(const C3DVector& v, const CRightHandedSet* axes) const
 {
     if (!UsingRelativeOrientation)
         return v;
     C3DVector result = v;
-    CRightHandedSet set = CoordAxis;
+    CRightHandedSet set = *reinterpret_cast<const CRightHandedSet*>(CoordAxis);
     if (axes)
         set = *axes;
-    C3DVector from = set.Forward;
+    C3DVector from = set.GetForward();
     from.Z = 0.0f;
     from.AccurateNormalise();
-    C3DVector to(CoordAxis.Forward.X, CoordAxis.Forward.Y, 0.0f);
+    C3DVector to(reinterpret_cast<const CRightHandedSet*>(CoordAxis)->GetForward().X,
+                 reinterpret_cast<const CRightHandedSet*>(CoordAxis)->GetForward().Y, 0.0f);
     to.AccurateNormalise();
     float dot = from.Z * to.Z + from.X * to.X + from.Y * to.Y;
     if (dot < -1.0f)
@@ -65,4 +49,17 @@ C3DVector CTCCameraPointDefinitionBase::TransformVector(const C3DVector& v, cons
         sign = -1.0f;
     result.Rotate(C3DVector(0.0f, 0.0f, 1.0f), sign * angle);
     return result;
+}
+
+// 0x0075C420 (thin row: rebuild/src/compiled/00/75/CTCCameraPointDefinitionBase_TransformPosition_0075c420.cpp)
+C3DVector CTCCameraPointDefinitionBase::TransformPosition(const C3DVector& position, const C3DVector* origin, const CRightHandedSet* axes) const
+{
+    if (!UsingRelativeCoords)
+        return position;
+    C3DVector offset(0.0f, 0.0f, 0.0f);
+    if (origin)
+        offset = *origin;
+    C3DVector local = position - *reinterpret_cast<const C3DVector*>(CoordBase);
+    local = TransformVector(local, axes);
+    return local + offset;
 }

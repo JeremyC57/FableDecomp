@@ -3308,8 +3308,6 @@ __imp__GetSystemTime@4	0143fe18	009cc0b0
 ?LowerBound@CFilenameMap@@QAEPAUCFilenameNode@@ABVCCharString@@@Z	0042ad34	009ccdf0
 ?ToLower@CCharStringLowerView@@QBE?AVCCharString@@XZ	0099ed10	009ccdf0
 ?UpperBound@CFilenameMap@@QAEPAUCFilenameNode@@ABVCCharString@@@Z	009d2b50	009ccdf0
-?CopyTo@CDataInputStream@@QAEXAAVCFileDataOutputStream@@K@Z	009964e0	009cd330
-?WriteZeros@CBankFile_Retail@@QAEXK@Z	009ccb20	009cd330
 ?Clear@CFilenameVector@@QAEXXZ	009d2110	009cd3c0
 __imp__DeleteFileW@4	0143fe34	009cea70
 ?UpdateBlockOrder@CBankFile_Retail@@QAEXXZ	009d0630	009d0ef0
@@ -5595,7 +5593,6 @@ __imp__realloc	01440054	00c90fc0
 ??_7CNavNavigableLeafNode@@6B@	0129dda4	00a76a80
 ?find@@YIPAPBVCANavQuadTreeNode@@PAPBV1@0ABQBV1@ABUrandom_access_iterator_tag@@@Z	00a7d050	00a76a80
 ?resize@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAEXJABQBVCANavQuadTreeNode@@@Z	00a7db10	00a76a80
-?find@?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@U?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@QBE?AUconst_iterator@12@ABQBVCANavQuadTreeNode@@@Z	00a7f830	00a77d60
 ??_7CPSCRenderSprite@NParticleEngine@@6B@	0129f67c	00afbbd0
 ??_7CPSCRenderMesh@NParticleEngine@@6B@	0129f96c	00b017f0
 ?Reset@?$CCountedPointer@VCWADBank@@@@QAEXPAVCWADBank@@@Z	0050f2b0	004fdab0
@@ -7603,7 +7600,6 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ??$__copy_backward@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@PAU12@H@std@@YIPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	006beaa0	006bf020
 ?_M_insert_overflow@?$vector@V?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@V?$allocator@V?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@2@@std@@IAEXPAV?$pair@JVCRegisteredMusicEntry@CMusicManager@@@2@ABV32@ABU__false_type@2@I_N@Z	006bf1a0	006bf410
 ?OnAdd@CObject@CLevelLoader@@QAEXABV2@@Z	006c20b0	006c2120
-??$find_if@PAV?$CIntelligentPointer@VCThing@@@@VCIsThingDead@@@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@0VCIsThingDead@@ABUrandom_access_iterator_tag@0@@Z	006c4270	006c3e80
 ??$remove_copy_if@PAV?$CIntelligentPointer@VCThing@@@@PAV1@VCIsThingDead@@@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@00VCIsThingDead@@@Z	006c4210	006c3e80
 ??0?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV01@@Z	0062ed40	006c3e80
 ?AddCarriedThingsOfThingToFadeList@CTCFadeOutAndIn@@AAEXABVCThing@@@Z	006c3ca0	006c3e80
@@ -12459,7 +12455,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?DeallocateMemory@?$CArray@VCCharString@@@@QAEXXZ	009d3fb0	009cd850
 ?Reset@?$CCountedPointer@VCDiskFileWin32@@@@QAEXPAVCDiskFileWin32@@@Z	009d1ee0	009d1090
 ?GetChecksum@CChecksumCacheFile@@QAEKABVCWideString@@@Z	00a60fb0	009d1320
-?WriteEntryData@CBankFile_Retail@@QAEXKAAVCDataInputStream@@KK@Z	009cd330	009d1320
 ??ACStringOffsetMap@@QAEAAJABVCCharString@@@Z	00519230	009d4f10
 ??ACStringMap@@QAEAAJABVCCharString@@@Z	00519230	009d4f90
 ?find@CStringMap@@QAEPAUSStringNode@@ABVCCharString@@@Z	0042b467	009d4f90
@@ -12573,7 +12568,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?FindPosition@@YIPAVC3DVector@@PAV1@0ABV1@ABUSRandomAccessTag@@@Z	00a7eb00	00a77540
 ?SaveToFile@CANavQuadTreeNode@@MBEXAAVCAFile@@ABV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_NABVC2DVector@@@Z	00a778d0	00a77a10
 ?SaveToFile@CNavNavigableLeafNode@@MBEXAAVCAFile@@ABV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_NABVC2DVector@@@Z	00a77a10	00a77c30
-?SaveToFile@CANavQuadTreeNode@@UBEXAAVCAFile@@ABV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@U?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_NABVC2DVector@@@Z	00a778d0	00a77d60
 ??0?$vector@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@V?$allocator@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@@2@@std@@QAE@ABV01@@Z	00a83a30	00a85010
 ??0?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@QAE@ABV01@@Z	00a83170	00a85010
 ??4?$vector@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@V?$allocator@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@@2@@std@@QAEAAV01@ABV01@@Z	00a84940	00a85700
@@ -40628,7 +40622,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??0value_type_0065e65f@CRetailList_node0x10@@QAE@ABU01@@Z	0065e65f	0065fe17
 ??0value_type_00cd237a@CRetailList_node0x18@@QAE@ABU01@@Z	00cd237a	00cd2c3a
 ??1?$_Vector_base@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@QAE@XZ	004df554	004df54f
-??1?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@QAE@XZ	004db5bb	00770d60
 ??1?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@QAE@XZ	004ad4a0	004b3a20
 ??1?$vector@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@V?$allocator@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@@2@@std@@QAE@XZ	00baa1d0	00baa2b0
 ??1?$vector@U?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@@2@@std@@QAE@XZ	00aeca80	00aecbf0
@@ -42519,7 +42512,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?_M_erase@?$_Rb_tree@W4FRONTEND_SCREEN@@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4FRONTEND_SCREEN@@@3@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@Z	0059ad64	0059af2a
 ?_M_erase@CCharStringSet@@QAEXPAU_Rb_tree_node_base@@@Z	004aba70	00709b10
 ?_M_fill_insert@?$vector@IV?$allocator@I@std@@@std@@QAEXPAIIABI@Z	00441020	00442770
-?_M_fill_insert@?$vector@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@V?$allocator@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@2@@std@@QAEXPAV?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@2@IABV32@@Z	00770990	00770d60
 ?_M_fill_insert@?$vector@VC3DIndexedBoneWeight@@V?$allocator@VC3DIndexedBoneWeight@@@std@@@std@@QAEXPAVC3DIndexedBoneWeight@@IABV3@@Z	00a97180	00a90ae0
 ?_M_fill_insert@?$vector@VC3DVectorWord@C3DAnimationSequenceData@@V?$allocator@VC3DVectorWord@C3DAnimationSequenceData@@@std@@@std@@QAEXPAVC3DVectorWord@C3DAnimationSequenceData@@IABV34@@Z	00a552b0	00a4efc0
 ?_M_fill_insert@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QAEXPAVCAbilityButtonGuiDef@@IABV3@@Z	004766c2	0047662a
@@ -42727,7 +42719,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?erase@?$vector@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@V?$allocator@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@2@@std@@QAEPAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@2@PAU32@@Z	005e1e60	005deb40
 ?erase@?$vector@UCUIMiniMapMarker@@@@QAEPAUCUIMiniMapMarker@@PAU2@0@Z	00616d50	00619710
 ?erase@?$vector@UCUIRegionInfo@@@@QAEPAUCUIRegionInfo@@PAU2@0@Z	00616da0	006197d0
-?erase@?$vector@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@V?$allocator@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@2@@std@@QAEPAV?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@2@PAV32@0@Z	00770790	00770d60
 ?erase@?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@QAEPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@2@PAV32@0@Z	0053cd69	0053c332
 ?erase@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QAEPAVCAbilityButtonGuiDef@@PAV3@0@Z	00476672	0047662a
 ?erase@?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@QAEPAVCAbilityTrackDef@@PAV3@0@Z	0047a452	0047a407
@@ -47531,3 +47522,6 @@ _CODA_3DSourceSetConeAngles@12	00c34180	00c34180
 ??0logic_error@std@@QAE@ABV01@@Z	00c13a00	00c13a00
 ??0length_error@std@@QAE@ABV01@@Z	00c13d20	00c13d20
 ?what@logic_error@std@@UBEPBDXZ	00c109a0	00c109b0
+??$__find_if@PAV?$CIntelligentPointer@VCThing@@@@VCIsThingDead@@@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@0VCIsThingDead@@ABUrandom_access_iterator_tag@0@@Z	006c4270	006c3e80
+?Match@CReactionMatch_Sphere@@UAEMABVCOpinionSet@@@Z	00700400	00700400
+?WriteData@CBankFile@@AAEXKAAVCDataInputStream@@KK@Z	009cd330	009cd330

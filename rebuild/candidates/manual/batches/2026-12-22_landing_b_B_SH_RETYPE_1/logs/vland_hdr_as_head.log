@@ -1,0 +1,44 @@
+addr       parity           behav  name
+00433227   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryOut<CCharString>
+00700400   RELOCATION_MATCH PASS   Match
+009cd330   WARN STANDIN_LEAF ?WriteData@CBankFile@@AAEXKAAVCDataInputStream@@KK@Z (catalog CBankFile::WriteEntryData; names another function)
+009cd330   RELOCATION_MATCH PASS   WriteEntryData
+00a62f30   RELOCATION_MATCH PASS   MoveResource
+00a76010   MATCH            PASS   AddNavigableNodeNeighbouringSwitchableNodeToRegion
+
+WINS: 5
+  00433227 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryOut@VCCharString@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+  00700400 RELOCATION_MATCH CReactionMatch_Sphere::?Match@CReactionMatch_Sphere@@UAEMABVCOpinionSet@@@Z
+  009cd330 RELOCATION_MATCH CBankFile::?WriteData@CBankFile@@AAEXKAAVCDataInputStream@@KK@Z
+  00a62f30 RELOCATION_MATCH CMovableResourceMemoryPool::?MoveResource@CMovableResourceMemoryPool@@MAEXPAXJ00K@Z
+  00a76010 MATCH CNavQuadTreeNode::?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavQuadTreeNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
+addr       parity           behav  name
+00595a06   RELOCATION_MATCH PASS   SetMainMenuDefName
+0075c280   RELOCATION_MATCH PASS   TransformVector
+009d1320   WARN RELOC_NAME: ?WriteData@CBankFile@@AAEXKAAVCDataInputStream@@KK@Z -> 009cd330 labelled 'CBankFile::WriteEntryData'
+009d1320   RELOCATION_MATCH PASS   UpdateEntry
+00a75da0   MATCH            PASS   CalculateChildrenNeighbours
+00a77d60   RELOCATION_MATCH PASS   SaveToFile
+
+WINS: 5
+  00595a06 RELOCATION_MATCH NUISystem::CFrontEndManager::?SetMainMenuDefName@CFrontEndManager@NUISystem@@IAEXABVCCharString@@@Z
+  0075c280 RELOCATION_MATCH CTCCameraPointDefinitionBase::?TransformVector@CTCCameraPointDefinitionBase@@IBE?AVC3DVector@@ABV2@PBVCRightHandedSet@@@Z
+  009d1320 RELOCATION_MATCH CBankFile::?UpdateEntry@CBankFile@@QAEXKAAVCDataInputStream@@K0K_N@Z
+  00a75da0 MATCH CNavQuadTreeNode::?CalculateChildrenNeighbours@CNavQuadTreeNode@@MAEXXZ
+  00a77d60 RELOCATION_MATCH CNavQuadTreeNode::?SaveToFile@CNavQuadTreeNode@@MBEXAAVCAFile@@ABV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_NABVC2DVector@@@Z
+addr       parity           behav  name
+006c3e80   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+006c3e80   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+006c3e80   WARN SHARED_HEADER_AVAILABLE CTCFadeOutAndIn (engine/CTCFadeOutAndIn.h)
+006c3e80   RELOCATION_MATCH PASS   UpdateFadingThings
+00770d60   RELOCATION_MATCH PASS   resize
+00a0b320   MATCH            PASS   SetPerspectiveTransform
+00a75fc0   MATCH            PASS   MakeRegion
+0075c420   RELOCATION_MATCH PASS   TransformPosition
+
+WINS: 5
+  006c3e80 RELOCATION_MATCH CTCFadeOutAndIn::?UpdateFadingThings@CTCFadeOutAndIn@@AAEXXZ
+  00770d60 RELOCATION_MATCH std::vector<list<CWeaponTrailEntry> >::?resize@?$vector@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@V?$allocator@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@@2@@std@@QAEXI@Z
+  00a0b320 MATCH CRenderManagerCore::?SetPerspectiveTransform@CRenderManagerCore@@QAEXMMMM@Z
+  00a75fc0 MATCH CNavQuadTreeNode::?MakeRegion@CNavQuadTreeNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
+  0075c420 RELOCATION_MATCH CTCCameraPointDefinitionBase::?TransformPosition@CTCCameraPointDefinitionBase@@IBE?AVC3DVector@@ABV2@PBV2@PBVCRightHandedSet@@@Z

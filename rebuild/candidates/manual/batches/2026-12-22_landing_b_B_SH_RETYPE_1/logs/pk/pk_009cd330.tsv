@@ -1,0 +1,4 @@
+# leaf ?WriteData@CBankFile@@AAEXKAAVCDataInputStream@@KK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCDiskFileWin32@@@@QBEPAVCDiskFileWin32@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCDiskFileWin32@@@@QBEAAVCDiskFileWin32@@XZ
+NOADDR	NOADDR	-	-	pickany	70	-	n	n	?MakeWritable@CBankFile@@AAEXXZ

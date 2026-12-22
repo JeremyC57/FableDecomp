@@ -1,0 +1,14 @@
+orphan check: 9 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14596 live self addresses added)
+orphan check: 9 symbols lose their last address
+orphan check: 36321 landed candidate objects
+orphan check: preprocessor cache 35633 hits, 688 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 36301 hits, 20 compiled ($S/orphan_cache)
+  ??$find_if@PAV?$CIntelligentPointer@VCThing@@@@VCIsThingDead@@@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@0VCIsThingDead@@ABUrandom_access_iterator_tag@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CopyTo@CDataInputStream@@QAEXAAVCFileDataOutputStream@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SaveToFile@CANavQuadTreeNode@@UBEXAAVCAFile@@ABV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@U?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_NABVC2DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteEntryData@CBankFile_Retail@@QAEXKAAVCDataInputStream@@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteZeros@CBankFile_Retail@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@V?$allocator@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@2@@std@@QAEXPAV?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@2@IABV32@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$vector@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@V?$allocator@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@2@@std@@QAEPAV?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@2@PAV32@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?find@?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@U?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@QBE?AUconst_iterator@12@ABQBVCANavQuadTreeNode@@@Z: 0 landed objects define or reference it, 0 not cleared

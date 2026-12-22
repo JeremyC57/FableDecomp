@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0075c420   RELOCATION_MATCH PASS   TransformPosition
+
+WINS: 1
+  0075c420 RELOCATION_MATCH CTCCameraPointDefinitionBase::?TransformPosition@CTCCameraPointDefinitionBase@@IBE?AVC3DVector@@ABV2@PBV2@PBVCRightHandedSet@@@Z
