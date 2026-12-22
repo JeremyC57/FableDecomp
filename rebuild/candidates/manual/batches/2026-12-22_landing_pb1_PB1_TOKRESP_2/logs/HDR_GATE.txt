@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/b9/CSkeletalMorphResourceManager_UnloadBoneConfigs_00b93df0.cpp: gains SHARED_HEADER_AVAILABLE CEngineScene (engine/CEngineScene.h): owner cleanup exception (LOCAL_MODEL_CLEANUP.tsv)
+NOTE	rebuild/src/compiled/00/bd/CLandscapeBackgroundLoadTask_ReleaseFileBlockLoad_00bdc000.cpp: gains SHARED_HEADER_AVAILABLE CEngineLandscapeMap (engine/CEngineLandscapeMap.h): owner cleanup exception (LOCAL_MODEL_CLEANUP.tsv)
