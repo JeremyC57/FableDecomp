@@ -1,0 +1,8 @@
+selection	2	2	same
+size	28	49	DIFF
+value	0	0	same
+bytes	2954d45139fdbd42e7c91fd7e0e076019d06a856	c74cd9348f1fe314e9df4fdbf90698f56a75e7b4	DIFF
+relocs	2	1	DIFF
+  reloc	+4	type 20	??1?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAE@XZ
+  reloc	+11	type 20	??3@YAXPAX@Z
+DIFFERENT

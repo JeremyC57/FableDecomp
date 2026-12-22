@@ -1,0 +1,32 @@
+orphan check: 27 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14817 live self addresses added)
+orphan check: 27 symbols lose their last address
+orphan check: 1 landed candidate objects
+orphan check: preprocessor cache 1 hits, 0 preprocessed, 1 hits repeated in full, 0 differ
+orphan check: symbol cache 1 hits, 0 compiled ($S/orphan_cache)
+  ?AutoTinyScalarDestructor_00414ea0@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AutoTinyScalarDestructor_004db5bb@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AutoTinyScalarDestructor_005f8736@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_0042ab1c@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_004c4160@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_004d1db0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_0050f980@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00675b10@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_007f2360@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_008631a0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00a780b0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00ab34c0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00ad7260@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00aecb80@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_004ac800@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_004b9b90@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_004db5bb@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_005127a0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_006568bb@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_006b6af0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_006ba6d0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_008410d0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00863790@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_009c6020@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_009c6de0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_009f7330@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00ad4a70@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

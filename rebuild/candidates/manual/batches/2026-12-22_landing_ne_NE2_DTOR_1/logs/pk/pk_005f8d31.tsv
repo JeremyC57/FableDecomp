@@ -1,0 +1,5 @@
+# leaf ??_G?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?Release@?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAE@XZ
+EQ	EQ	005f8736	a,b	pickany	26	26	y	y	??1?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?EmitDeletingDestructor@?A0x714eba33@@YAXPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@Z

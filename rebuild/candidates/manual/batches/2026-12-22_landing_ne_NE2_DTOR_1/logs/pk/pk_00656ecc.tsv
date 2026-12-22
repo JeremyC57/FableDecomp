@@ -1,0 +1,4 @@
+# leaf ??_GCQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@QAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@QAE@XZ
+EQ	EQ	006568bb	a,b,c	pickany	20	20	y	y	??1CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?EmitCQuestInfoElementTickDeletingDestructor@?A0xca48b881@@YAXPAVCQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@@Z

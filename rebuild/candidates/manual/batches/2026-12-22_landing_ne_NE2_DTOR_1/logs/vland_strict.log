@@ -1,0 +1,33 @@
+addr       parity           behav  name
+004ba740   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004dfd8a   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00565530   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005c18ef   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005f8d31   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00656ecc   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00668850   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006b6e70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006ba760   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0076fde0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009c1810   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009c65c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009c6ee0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a81030   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ad5c30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 15
+  004ba740 RELOCATION_MATCH CQuestManager::CActiveQuest::??_GCActiveQuest@CQuestManager@@QAEPAXI@Z
+  004dfd8a RELOCATION_MATCH NCreatureHitNotification::CFlash::??_GCFlash@NCreatureHitNotification@@QAEPAXI@Z
+  00565530 RELOCATION_MATCH LHNetworkLib::LHHttp2::??_GLHHttp2@LHNetworkLib@@QAEPAXI@Z
+  005c18ef RELOCATION_MATCH std::vector<CCharString>::??_G?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAXI@Z
+  005f8d31 RELOCATION_MATCH std::pair<long, CDefPointer<CHeroAbilityDef const>>::??_G?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAEPAXI@Z
+  00656ecc RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::CQuestInfoElementTick::??_GCQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@QAEPAXI@Z
+  00668850 RELOCATION_MATCH CThingBodyReorienter::??_GCThingBodyReorienter@@QAEPAXI@Z
+  006b6e70 RELOCATION_MATCH NEnvironmentInternal::CEnvironmentThemePriorityStack::??_GCEnvironmentThemePriorityStack@NEnvironmentInternal@@QAEPAXI@Z
+  006ba760 RELOCATION_MATCH CFaction::??_GCFaction@@QAEPAXI@Z
+  0076fde0 RELOCATION_MATCH std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>::??_G?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAEPAXI@Z
+  009c1810 RELOCATION_MATCH CVsyncCallbackTimer::??_GCVsyncCallbackTimer@@QAEPAXI@Z
+  009c65c0 RELOCATION_MATCH CFileInstaller::CBufferChunk::??_GCBufferChunk@CFileInstaller@@QAEPAXI@Z
+  009c6ee0 RELOCATION_MATCH CFileInstaller::CActiveFile::??_GCActiveFile@CFileInstaller@@QAEPAXI@Z
+  00a81030 RELOCATION_MATCH std::list<C2DLineF>::??_G?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEPAXI@Z
+  00ad5c30 RELOCATION_MATCH QuadricOptimiserInternals::CUniqueVertex::??_GCUniqueVertex@QuadricOptimiserInternals@@QAEPAXI@Z

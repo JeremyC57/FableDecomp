@@ -18486,7 +18486,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005f8d31'
-        Module = '_global'
+        Module = 'std::pair<long, CDefPointer<CHeroAbilityDef const>>'
         Source = '00/5f/CLandscapeBackgroundPatch_vectordeletingdestructor_005f8d31.cpp'
         TestSource = '00/5f/CLandscapeBackgroundPatch_vectordeletingdestructor_005f8d31_test.cpp'
         PassPattern = 'AUTO_TINY_005f8d31_TEST PASS'
@@ -20693,7 +20693,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dfd8a'
-        Module = '_global'
+        Module = 'NCreatureHitNotification::CFlash'
         Source = '00/4d/CLandscapeBackgroundPatch_vectordeletingdestructor_004dfd8a.cpp'
         TestSource = '00/4d/CLandscapeBackgroundPatch_vectordeletingdestructor_004dfd8a_test.cpp'
         PassPattern = 'AUTO_TINY_004dfd8a_TEST PASS'
@@ -50097,7 +50097,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004c4870'
-        Module = '_global'
+        Module = 'NGraphicAppearance::CPrimitive'
         Source = '00/4c/CLandscapeBackgroundPatch_vectordeletingdestructor_004c4870.cpp'
         TestSource = '00/4c/CLandscapeBackgroundPatch_vectordeletingdestructor_004c4870_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_004c4870_TEST PASS'
@@ -50118,7 +50118,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004d1fc0'
-        Module = '_global'
+        Module = 'CSubtitledMessage'
         Source = '00/4d/CLandscapeBackgroundPatch_vectordeletingdestructor_004d1fc0.cpp'
         TestSource = '00/4d/CLandscapeBackgroundPatch_vectordeletingdestructor_004d1fc0_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_004d1fc0_TEST PASS'
@@ -50132,7 +50132,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00512030'
-        Module = 'CLevelFiles'
+        Module = 'CLevelLoader::CObject::CLevelFiles'
         Source = '00/51/CLandscapeBackgroundPatch_vectordeletingdestructor_00512030.cpp'
         TestSource = '00/51/CLandscapeBackgroundPatch_vectordeletingdestructor_00512030_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00512030_TEST PASS'
@@ -50160,7 +50160,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0053e860'
-        Module = '_global'
+        Module = 'std::list<NUISystem::CActionParam *>'
         Source = '00/53/CLandscapeBackgroundPatch_vectordeletingdestructor_0053e860.cpp'
         TestSource = '00/53/CLandscapeBackgroundPatch_vectordeletingdestructor_0053e860_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_0053e860_TEST PASS'
@@ -50314,7 +50314,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006685f0'
-        Module = '_global'
+        Module = 'CCreatureInteraction'
         Source = '00/66/CLandscapeBackgroundPatch_vectordeletingdestructor_006685f0.cpp'
         TestSource = '00/66/CLandscapeBackgroundPatch_vectordeletingdestructor_006685f0_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_006685f0_TEST PASS'
@@ -50363,7 +50363,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00675bc0'
-        Module = '_global'
+        Module = 'CRandomAppearanceMorph'
         Source = '00/67/CLandscapeBackgroundPatch_vectordeletingdestructor_00675bc0.cpp'
         TestSource = '00/67/CLandscapeBackgroundPatch_vectordeletingdestructor_00675bc0_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00675bc0_TEST PASS'
@@ -51553,7 +51553,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007f3dc0'
-        Module = 'CLightningBranch'
+        Module = 'CTCLightningNode::CLightningBranch'
         Source = '00/7f/CLandscapeBackgroundPatch_vectordeletingdestructor_007f3dc0.cpp'
         TestSource = '00/7f/CLandscapeBackgroundPatch_vectordeletingdestructor_007f3dc0_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_007f3dc0_TEST PASS'
@@ -54033,7 +54033,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a82360'
-        Module = '_global'
+        Module = 'CNavConnectorNode'
         Source = '00/a8/CLandscapeBackgroundPatch_vectordeletingdestructor_00a82360.cpp'
         TestSource = '00/a8/CLandscapeBackgroundPatch_vectordeletingdestructor_00a82360_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00a82360_TEST PASS'
@@ -54222,7 +54222,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ab3620'
-        Module = '_global'
+        Module = 'C3DAnimationBuilder::CBoneInfo'
         Source = '00/ab/CLandscapeBackgroundPatch_vectordeletingdestructor_00ab3620.cpp'
         TestSource = '00/ab/CLandscapeBackgroundPatch_vectordeletingdestructor_00ab3620_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00ab3620_TEST PASS'
@@ -54278,7 +54278,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ad79e0'
-        Module = '_global'
+        Module = 'QuadricOptimiserInternals::COptimisedSubMesh'
         Source = '00/ad/CLandscapeBackgroundPatch_vectordeletingdestructor_00ad79e0.cpp'
         TestSource = '00/ad/CLandscapeBackgroundPatch_vectordeletingdestructor_00ad79e0_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00ad79e0_TEST PASS'
@@ -54313,7 +54313,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00aecc10'
-        Module = '_global'
+        Module = 'NParticleEngine::CParticleEmitterDatabase'
         Source = '00/ae/CLandscapeBackgroundPatch_vectordeletingdestructor_00aecc10.cpp'
         TestSource = '00/ae/CLandscapeBackgroundPatch_vectordeletingdestructor_00aecc10_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00aecc10_TEST PASS'
@@ -79359,7 +79359,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004ba740'
-        Module = 'CActiveQuest'
+        Module = 'CQuestManager::CActiveQuest'
         Source = '00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004ba740.cpp'
         TestSource = '00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004ba740_test.cpp'
         PassPattern = 'PASS_004ba740'
@@ -79535,7 +79535,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00565530'
-        Module = '_global'
+        Module = 'LHNetworkLib::LHHttp2'
         Source = '00/56/CLandscapeBackgroundPatch_vectordeletingdestructor_00565530.cpp'
         TestSource = '00/56/CLandscapeBackgroundPatch_vectordeletingdestructor_00565530_test.cpp'
         PassPattern = 'PASS_00565530'
@@ -79605,7 +79605,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00668850'
-        Module = '_global'
+        Module = 'CThingBodyReorienter'
         Source = '00/66/CLandscapeBackgroundPatch_vectordeletingdestructor_00668850.cpp'
         TestSource = '00/66/CLandscapeBackgroundPatch_vectordeletingdestructor_00668850_test.cpp'
         PassPattern = 'PASS_00668850'
@@ -79724,14 +79724,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006b6e70'
-        Module = '_global'
+        Module = 'NEnvironmentInternal::CEnvironmentThemePriorityStack'
         Source = '00/6b/CLandscapeBackgroundPatch_vectordeletingdestructor_006b6e70.cpp'
         TestSource = '00/6b/CLandscapeBackgroundPatch_vectordeletingdestructor_006b6e70_test.cpp'
         PassPattern = 'PASS_006b6e70'
     }
     [pscustomobject]@{
         Address = '006ba760'
-        Module = '_global'
+        Module = 'CFaction'
         Source = '00/6b/CLandscapeBackgroundPatch_vectordeletingdestructor_006ba760.cpp'
         TestSource = '00/6b/CLandscapeBackgroundPatch_vectordeletingdestructor_006ba760_test.cpp'
         PassPattern = 'PASS_006ba760'
@@ -79990,7 +79990,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0076fde0'
-        Module = '_global'
+        Module = 'std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>'
         Source = '00/76/CLandscapeBackgroundPatch_vectordeletingdestructor_0076fde0.cpp'
         TestSource = '00/76/CLandscapeBackgroundPatch_vectordeletingdestructor_0076fde0_test.cpp'
         PassPattern = 'PASS_0076fde0'
@@ -80879,7 +80879,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009c1810'
-        Module = 'CPairedNodeLists'
+        Module = 'CVsyncCallbackTimer'
         Source = '00/9c/CLandscapeBackgroundPatch_vectordeletingdestructor_009c1810.cpp'
         TestSource = '00/9c/CLandscapeBackgroundPatch_vectordeletingdestructor_009c1810_test.cpp'
         PassPattern = 'PASS_009c1810'
@@ -80900,14 +80900,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009c65c0'
-        Module = 'CBufferChunk'
+        Module = 'CFileInstaller::CBufferChunk'
         Source = '00/9c/CLandscapeBackgroundPatch_vectordeletingdestructor_009c65c0.cpp'
         TestSource = '00/9c/CLandscapeBackgroundPatch_vectordeletingdestructor_009c65c0_test.cpp'
         PassPattern = 'PASS_009c65c0'
     }
     [pscustomobject]@{
         Address = '009c6ee0'
-        Module = '_global'
+        Module = 'CFileInstaller::CActiveFile'
         Source = '00/9c/CLandscapeBackgroundPatch_vectordeletingdestructor_009c6ee0.cpp'
         TestSource = '00/9c/CLandscapeBackgroundPatch_vectordeletingdestructor_009c6ee0_test.cpp'
         PassPattern = 'PASS_009c6ee0'
@@ -81139,7 +81139,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a81030'
-        Module = '_global'
+        Module = 'std::list<C2DLineF>'
         Source = '00/a8/CLandscapeBackgroundPatch_vectordeletingdestructor_00a81030.cpp'
         TestSource = '00/a8/CLandscapeBackgroundPatch_vectordeletingdestructor_00a81030_test.cpp'
         PassPattern = 'PASS_00a81030'
@@ -81293,7 +81293,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ad5c30'
-        Module = 'CTwoLongSets'
+        Module = 'QuadricOptimiserInternals::CUniqueVertex'
         Source = '00/ad/CLandscapeBackgroundPatch_vectordeletingdestructor_00ad5c30.cpp'
         TestSource = '00/ad/CLandscapeBackgroundPatch_vectordeletingdestructor_00ad5c30_test.cpp'
         PassPattern = 'PASS_00ad5c30'
@@ -87084,7 +87084,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00656ecc'
-        Module = '_global'
+        Module = 'NPlayerGui::CDrawQuestInfo::CQuestInfoElementTick'
         Source = '00/65/CLandscapeBackgroundPatch_vectordeletingdestructor_00656ecc.cpp'
         TestSource = '00/65/CLandscapeBackgroundPatch_vectordeletingdestructor_00656ecc_test.cpp'
         PassPattern = 'PASS_00656ecc'

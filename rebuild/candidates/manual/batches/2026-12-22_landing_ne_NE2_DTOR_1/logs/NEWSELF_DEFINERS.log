@@ -1,0 +1,31 @@
+orphan check: 27 symbols to census (--symbols)
+orphan check: 43374 landed candidate objects
+orphan check: preprocessor cache 43355 hits, 19 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 43355 hits, 19 compiled ($S/orphan_cache)
+  ??_G?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_G?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEPAXI@Z: 14 landed objects define or reference it, 14 not cleared
+  ??_G?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_G?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_G?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAXI@Z: 4 landed objects define or reference it, 4 not cleared
+  ??_GCActiveFile@CFileInstaller@@QAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCActiveQuest@CQuestManager@@QAEPAXI@Z: 4 landed objects define or reference it, 4 not cleared
+  ??_GCBoneInfo@C3DAnimationBuilder@@QAEPAXI@Z: 7 landed objects define or reference it, 7 not cleared
+  ??_GCBufferChunk@CFileInstaller@@QAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCCreatureInteraction@@QAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCEnvironmentThemePriorityStack@NEnvironmentInternal@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCFaction@@QAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCFlash@NCreatureHitNotification@@QAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCLevelFiles@CObject@CLevelLoader@@QAEPAXI@Z: 9 landed objects define or reference it, 9 not cleared
+  ??_GCLightningBranch@CTCLightningNode@@QAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCNavConnectorNode@@QAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_GCOpinionReactionManager@@QAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCOptimisedSubMesh@QuadricOptimiserInternals@@QAEPAXI@Z: 5 landed objects define or reference it, 5 not cleared
+  ??_GCParticleEmitterDatabase@NParticleEngine@@QAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCPrimitive@NGraphicAppearance@@QAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@QAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCRandomAppearanceMorph@@QAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCSubtitledMessage@@QAEPAXI@Z: 12 landed objects define or reference it, 12 not cleared
+  ??_GCThingBodyReorienter@@QAEPAXI@Z: 5 landed objects define or reference it, 5 not cleared
+  ??_GCUniqueVertex@QuadricOptimiserInternals@@QAEPAXI@Z: 4 landed objects define or reference it, 4 not cleared
+  ??_GCVsyncCallbackTimer@@QAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_GLHHttp2@LHNetworkLib@@QAEPAXI@Z: 12 landed objects define or reference it, 12 not cleared

@@ -1,0 +1,27 @@
+addr       parity           behav  name
+004aca70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004c4870   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d1fc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00512030   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0053e860   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006685f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00675bc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+007f3dc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a82360   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ab3620   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ad79e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00aecc10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 12
+  004aca70 RELOCATION_MATCH COpinionReactionManager::??_GCOpinionReactionManager@@QAEPAXI@Z
+  004c4870 RELOCATION_MATCH NGraphicAppearance::CPrimitive::??_GCPrimitive@NGraphicAppearance@@QAEPAXI@Z
+  004d1fc0 RELOCATION_MATCH CSubtitledMessage::??_GCSubtitledMessage@@QAEPAXI@Z
+  00512030 RELOCATION_MATCH CLevelLoader::CObject::CLevelFiles::??_GCLevelFiles@CObject@CLevelLoader@@QAEPAXI@Z
+  0053e860 RELOCATION_MATCH std::list<NUISystem::CActionParam *>::??_G?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEPAXI@Z
+  006685f0 RELOCATION_MATCH CCreatureInteraction::??_GCCreatureInteraction@@QAEPAXI@Z
+  00675bc0 RELOCATION_MATCH CRandomAppearanceMorph::??_GCRandomAppearanceMorph@@QAEPAXI@Z
+  007f3dc0 RELOCATION_MATCH CTCLightningNode::CLightningBranch::??_GCLightningBranch@CTCLightningNode@@QAEPAXI@Z
+  00a82360 RELOCATION_MATCH CNavConnectorNode::??_GCNavConnectorNode@@QAEPAXI@Z
+  00ab3620 RELOCATION_MATCH C3DAnimationBuilder::CBoneInfo::??_GCBoneInfo@C3DAnimationBuilder@@QAEPAXI@Z
+  00ad79e0 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedSubMesh::??_GCOptimisedSubMesh@QuadricOptimiserInternals@@QAEPAXI@Z
+  00aecc10 RELOCATION_MATCH NParticleEngine::CParticleEmitterDatabase::??_GCParticleEmitterDatabase@NParticleEngine@@QAEPAXI@Z

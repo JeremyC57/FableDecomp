@@ -1,0 +1,4 @@
+# leaf ??_GCEnvironmentThemePriorityStack@NEnvironmentInternal@@QAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CArray@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEnvironmentThemePriorityStack@NEnvironmentInternal@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?EmitCEnvironmentThemePriorityStackDeletingDestructor@?A0x33577673@@YAXPAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@@Z

@@ -1,0 +1,8 @@
+004dfd8a	??1CFlash@NCreatureHitNotification@@QAE@XZ	listed: unbooked, unreached
+0053e860	??1?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+005f8d31	??1?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAE@XZ	listed: unbooked, unreached
+005f8d31	?Release@?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAEXXZ	listed: unbooked, unreached
+00656ecc	??1CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@QAE@XZ	listed: unbooked, unreached
+006b6e70	??1?$CArray@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@@QAE@XZ	listed: unbooked, unreached
+006b6e70	??1CEnvironmentThemePriorityStack@NEnvironmentInternal@@QAE@XZ	listed: unbooked, unreached
+00a81030	??1?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
