@@ -1,0 +1,16 @@
+address	module	name	manifest_name_now	manifest_module_now
+0046fece	CAppearanceModifierGraphics	CAppearanceModifierGraphics	CIndexBuffer	CIndexBuffer
+004ea2ae	CPersistTraits<NGraphicAppearance::CReplaceableMeshes>	CPersistTraits	CIndexBuffer	CIndexBuffer
+0066c000	CSmallVector<NAnimationEvents::CEvent, 32>	~CSmallVector	~CPackedUIntArray	CPackedUIntArray
+0066c150	CSmallVector<NAnimationEvents::CEvent, 32>	Clear	~CPackedUIntArray	CPackedUIntArray
+00592dfb	std::pair<long, CDefPointer<const CContextSensitiveItemDef> >	pair	pair	std::pair<long,CDefPointer<const CHeroAbilityDef> >
+00593800	std	__uninitialized_copy	UninitCopy_CElement8_00592dfb_00593800	_global
+0059382b	std	__uninitialized_fill_n	UninitFillN_CElement8_00592dfb_0059382b	_global
+00594d36	std::vector<std::pair<long, CDefPointer<const CContextSensitiveItemDef> > >	_M_insert_overflow	_M_insert_overflow	std::vector<CPriorityDefPair>
+00594e15	std::vector<std::pair<long, CDefPointer<const CContextSensitiveItemDef> > >	push_back	PushBack_CElement8_00592dfb_00594e15	_global
+0059474e	std	__pop_heap_aux	__pop_heap_aux	_global
+00594c33	std	__final_insertion_sort	make_heap<CThing**,CThingCompare_BestForTargeting2>	std
+005fa03b	std	__final_insertion_sort	make_heap<CThing**,CThingCompare_BestForTargeting2>	std
+005fa07f	std	__final_insertion_sort	make_heap<CThing**,CThingCompare_BestForTargeting2>	std
+004cbed0	std	__adjust_heap	_Adjust_heap	_global
+004cb640	std	__push_heap	_Push_heap	_global
