@@ -24,7 +24,7 @@
 #   3a SELF_SYMBOLS_DROP.tsv (n12); 3c (tools02i) self_multi_check: one name, one address on self_symbols and descriptive_names; 3b residual-binder census
 #   4. regrade: recheck.py --with-includers ROWS.txt, LANDVERIFY_STRICT_HEADERS=1 + LANDVERIFY_STRICT_LEAF=1 (HDR_AS_HEAD.txt rows with
 #      plain headers): every row MATCH / RELOCATION_MATCH with test PASS, no swept flag or pragma; 4b header equivalence
-#   4c. (2026-12-22) call targets of each row's own function against retail and the homes of the names (kit/calltargets.py); CALLTARGET_OK.tsv
+#   4c. (2026-12-22) call targets of each row's own function against retail and the homes of the names and the value of each __real@ constant (kit/calltargets.py); CALLTARGET_OK.tsv
 #   5. pk_all --leaf on every row object: 0 NEQ, and each file's `# leaf` line names the row's own leaf
 #   6. vtgate2 on every row object that defines a ??_7: GATE2 OK, or (VT_ACCEPT.tsv rows) exactly the recorded verdict lines
 #   6b (tools02) strong-definition pre-check: a row object that defines another landed row's self, with one side strong, stops (LNK2005);
