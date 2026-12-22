@@ -1,0 +1,22 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+005bc450	B7	self	self	hand_port	?IsSameItemTypeAsDefIndex@CItem@NInventory@@QBE_NJ@Z	005bc450	
+005bc99c	B7	self	self	hand_port	?GetSelectedItem@CCategory@NInventory@@QBEJXZ	005bc99c	
+005bca87	B7	self	self	hand_port	?IsItemSelected@CTCInventoryBase@NInventory@@IBE_NJ@Z	005bca87	
+005bc99c	B7	binder	binder	hand_port	?GetSelectedItem@CCategory@NInventory@@QBEJXZ	005bca87	
+005bdec1	B7	self	self	hand_port	?SelectItemOfType@CCategory@NInventory@@QAEXJ@Z	005bdec1	
+005bc450	B7	binder	binder	hand_port	?IsSameItemTypeAsDefIndex@CItem@NInventory@@QBE_NJ@Z	005bdec1	
+005bc479	B7	binder	binder	hand_port	?SetSelectedItemIndex@CCategory@NInventory@@QAEXJ@Z	005bdec1	
+005bc99c	B7	binder	binder	hand_port	?GetSelectedItem@CCategory@NInventory@@QBEJXZ	005beaf5	
+00778610	B7	binder	binder	hand_port	?GFGetValPositionInLimitsLooping@@YI_NMMMMMAAM@Z	007786f0	
+00a07900	B7	self	self	hand_port	?Init@CRenderStateManager@@QAEXPAUIDirect3DDevice9@@@Z	00a07900	
+013cb508	B7	binder	binder	hand_port	?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A	00a07900	
+00a04630	B7	binder	binder	hand_port	?SetupRenderStates@CRenderStateManager@@AAEXXZ	00a07900	
+00a059e0	B7	binder	binder	hand_port	?SetDefaultRenderStates@CRenderStateManager@@QAEXXZ	00a07900	
+00a07900	B7	binder	binder	hand_port	?Init@CRenderStateManager@@QAEXPAUIDirect3DDevice9@@@Z	00a0a940	
+00c265e0	B7	self	self	hand_port	?EventStop@CPooledResource@@UAEXPAUCSoundEventManager@@@Z	00c265e0	
+00c265a0	B7	binder	binder	hand_port	?IsActive@CPooledResource@@QAEJXZ	00c265e0	
+00c26580	B7	binder	binder	hand_port	?Deactivate@CPooledResource@@QAEXPAUCSoundEventManager@@@Z	00c265e0	
+00c26630	B7	self	self	hand_port	?EventRelease@CPooledResource@@UAEXPAUCSoundEventManager@@@Z	00c26630	
+00c265a0	B7	binder	binder	hand_port	?IsActive@CPooledResource@@QAEJXZ	00c26630	
+00c26580	B7	binder	binder	hand_port	?Deactivate@CPooledResource@@QAEXPAUCSoundEventManager@@@Z	00c26630	
+00c5c980	B7	self	self	hand_port	?SpeakerIdToChannel@CSalSw2DVoice@@CA?AW4ChanId@@W4CSPEAKERID@@@Z	00c5c980	

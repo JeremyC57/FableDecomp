@@ -1,0 +1,32 @@
+HEAD home object v the owner's kit object (comdat_cmp; --sym-b = the new spelling)
+00778610 007786f0 IDENTICAL ?GFGetValPositionInLimitsLooping@@YI_NMMMMMAAM@Z
+005bc99c 005bca87 IDENTICAL ?GetSelectedItem@CCategory@NInventory@@QBEJXZ
+005beaf5 005bfd5e DIFFERENT ?GetAllSelectedItems@CTCInventoryBase@NInventory@@IBEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z
+    selection	1	1	same
+    size	98	98	same
+    value	0	0	same
+    bytes	6536f0ba4582b2b4b614cfda827215ad03a892d5	6536f0ba4582b2b4b614cfda827215ad03a892d5	same
+    relocs	3	3	DIFF
+      reloc	+14	type 20	?erase@?$vector@JV?$allocator@J@std@@@std@@QAEPAJPAJ0@Z
+      reloc	+34	type 20	?GetHighlightedItem@CCategory@NInventory@@QBEJXZ
+      reloc	+42	type 20	?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z
+005bc450 005c150b IDENTICAL ?IsSameItemTypeAsDefIndex@CItem@NInventory@@QBE_NJ@Z
+00a059e0 00a07900 IDENTICAL ?SetDefaultRenderStates@CRenderStateManager@@QAEXXZ
+00c265a0 00c265b0 IDENTICAL ?IsActive@CPooledResource@@QAEJXZ
+00c265e0 00c265b0 DIFFERENT ?EventStop@CPooledResource@@UAEXPAUCSoundEventManager@@@Z
+    selection	1	1	same
+    size	17	17	same
+    value	0	0	same
+    bytes	70043c0eafc40200af01ba31ce57835e0418699c	70043c0eafc40200af01ba31ce57835e0418699c	same
+    relocs	2	2	DIFF
+      reloc	+1	type 20	?IsStateOne@CMember@NUnprovenLibraryState@@QAEHXZ
+      reloc	+a	type 20	?Complete@CMember@NUnprovenLibraryState@@QAEXPAVCContext@2@@Z
+00c26630 00c265b0 DIFFERENT ?EventRelease@CPooledResource@@UAEXPAUCSoundEventManager@@@Z
+    selection	1	1	same
+    size	17	17	same
+    value	0	0	same
+    bytes	70043c0eafc40200af01ba31ce57835e0418699c	70043c0eafc40200af01ba31ce57835e0418699c	same
+    relocs	2	2	DIFF
+      reloc	+1	type 20	?IsStateOne@CMember@NUnprovenLibraryState@@QAEHXZ
+      reloc	+a	type 20	?Complete@CMember@NUnprovenLibraryState@@QAEXPAVCContext@2@@Z
+00c5c980 00c5ca60 IDENTICAL ?SpeakerIdToChannel@CSalSw2DVoice@@CA?AW4ChanId@@W4CSPEAKERID@@@Z

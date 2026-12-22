@@ -1,0 +1,49 @@
+Strong functions of each owner object (selection 1), at HEAD and in the kit, with the landed row of that spelling
+== 007786f0 HEAD
+   strong ?GFGetValPositionInLimitsLooping@@YI_NMMMMMPAM@Z -> row - 
+   strong ?FrameUpdate@CTCTimeAppearanceFade@@UAEXXZ -> row 007786f0 (self)
+== 007786f0 KIT
+   strong ?GFGetValPositionInLimitsLooping@@YI_NMMMMMAAM@Z -> row 00778610 (unit)
+   strong ?FrameUpdate@CTCTimeAppearanceFade@@UAEXXZ -> row 007786f0 (self)
+== 005bca87 HEAD
+   strong ?GetSelectedItem@CCategory@@QAEJXZ -> row - 
+   strong ?IsItemSelected@CTCInventoryBase_Retail@@QAE_NJ@Z -> row 005bca87 (self)
+== 005bca87 KIT
+   strong ?GetSelectedItem@CCategory@NInventory@@QBEJXZ -> row 005bc99c (unit)
+   strong ?IsItemSelected@CTCInventoryBase@NInventory@@IBE_NJ@Z -> row 005bca87 (self)
+== 005bfd5e HEAD
+   strong ?GetAllSelectedItems@CTCInventoryBase@NInventory@@IBEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z -> row 005beaf5 (unit)
+   strong ?OnSerialise@CTCInventoryBase@NInventory@@MAEXAAVCPersistContext@@_N@Z -> row 005bfd5e (self)
+== 005bfd5e KIT
+   strong ?GetAllSelectedItems@CTCInventoryBase@NInventory@@IBEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z -> row 005beaf5 (unit)
+   strong ?OnSerialise@CTCInventoryBase@NInventory@@MAEXAAVCPersistContext@@_N@Z -> row 005bfd5e (self)
+== 005c150b HEAD
+   strong ?IsSameItemTypeAsDefIndex@CItem@NInventory@@QBE_NJ@Z -> row - 
+   strong ??RCIsSameItemType@@QBE_NABVCItem@NInventory@@@Z -> row 005c150b (self)
+== 005c150b KIT
+   strong ?IsSameItemTypeAsDefIndex@CItem@NInventory@@QBE_NJ@Z -> row 005bc450 (unit)
+   strong ??RCIsSameItemType@@QBE_NABVCItem@NInventory@@@Z -> row 005c150b (self)
+== 00a07900 HEAD
+   strong ?SetDefaultRenderStates@CRenderStateManager_Methods@@QAEXXZ -> row - 
+   strong ?Init@CRenderStateManager_Methods@@QAEXPAUIDirect3DDevice9@@@Z -> row 00a07900 (self)
+== 00a07900 KIT
+   strong ?SetDefaultRenderStates@CRenderStateManager@@QAEXXZ -> row 00a059e0 (unit)
+   strong ?Init@CRenderStateManager@@QAEXPAUIDirect3DDevice9@@@Z -> row 00a07900 (self)
+== 00c265b0 HEAD
+   strong ?IsActive@CPooledResource@@QAEJXZ -> row 00c265a0 (unit)
+   strong ?Release@CPooledResource@@QAEXPAUCSoundEventManager@@@Z -> row 00c265b0 (self)
+== 00c265b0 KIT
+   strong ?IsActive@CPooledResource@@QAEJXZ -> row 00c265a0 (unit)
+   strong ?Release@CPooledResource@@QAEXPAUCSoundEventManager@@@Z -> row 00c265b0 (self)
+   strong ?EventStop@CPooledResource@@UAEXPAUCSoundEventManager@@@Z -> row 00c265e0 (unit)
+   strong ?EventRelease@CPooledResource@@UAEXPAUCSoundEventManager@@@Z -> row 00c26630 (unit)
+== 00c5ca60 HEAD
+   strong static ?sal_alog@@YAMM@Z -> row - 
+   strong static ?sal_levelToGain@@YAMH@Z -> row 00c54ae0 
+   strong ?SpeakerIdToChannel@CSalSw2DVoice@@CA?AW4ChanId@@W4CSPEAKERID@@@Z -> row - 
+   strong ?CalcParams@CSalSw2DVoice@@QAEXPBVCCoda2DSource@@I@Z -> row 00c5ca60 (self)
+== 00c5ca60 KIT
+   strong static ?sal_alog@@YAMM@Z -> row - 
+   strong static ?sal_levelToGain@@YAMH@Z -> row 00c54ae0 
+   strong ?SpeakerIdToChannel@CSalSw2DVoice@@CA?AW4ChanId@@W4CSPEAKERID@@@Z -> row 00c5c980 (unit)
+   strong ?CalcParams@CSalSw2DVoice@@QAEXPBVCCoda2DSource@@I@Z -> row 00c5ca60 (self)

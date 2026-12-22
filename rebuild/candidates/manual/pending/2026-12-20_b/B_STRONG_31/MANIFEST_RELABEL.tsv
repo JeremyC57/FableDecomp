@@ -1,0 +1,8 @@
+address	module	name	manifest_name_now	manifest_module_now
+005bc450	NInventory::CItem	IsSameItemTypeAsDefIndex	IsSameItemTypeAsDefIndex	CItem
+005bc99c	NInventory::CCategory	GetSelectedItem	GetHighlightedItem	NInventory::CCategory
+005bca87	NInventory::CTCInventoryBase	IsItemSelected	IsItemSelected	CTCInventoryBase
+005bdec1	NInventory::CCategory	SelectItemOfType	SelectItemOfType	CCategory
+00c265e0	CPooledResource	EventStop	OnEventOne	NUnprovenLibraryState::CMember
+00c26630	CPooledResource	EventRelease	OnEventFour	NUnprovenLibraryState::CMember
+00c5c980	CSalSw2DVoice	SpeakerIdToChannel	SpeakerToChannelIndex	_global

@@ -1,0 +1,2 @@
+compared 25 IDENTICAL 24 other 1 (defined functions without a landed home: 183 )
+   ?sal_levelToGain@@YAMH@Z 00c54ae0 00c5c980 linkage external static DIFF; DIFFERENT
