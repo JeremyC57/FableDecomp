@@ -1,0 +1,12 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: 3216 landed candidate objects
+orphan check: preprocessor cache 3210 hits, 6 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 3210 hits, 6 compiled ($S/orphan_cache)
+  ??0CBaseAllocator@@QAE@PADPAUIUnknown@@PAJHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CBaseAllocator@@QAE@PAGPAUIUnknown@@PAJHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CBaseFilter@@QAE@PBGPAUIUnknown@@PAVCCritSec@@ABU_GUID@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CBasePin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CBasePin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CDynamicOutputPin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetFollowingEntityList@CGameScriptInterface@@UBE_NABVCScriptThing@@AAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared

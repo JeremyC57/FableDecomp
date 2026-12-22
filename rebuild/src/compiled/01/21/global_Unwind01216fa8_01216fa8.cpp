@@ -7,4 +7,5 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x01216FA8, oracle length 14 bytes.
 // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x8) and the parent's
 //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
+// Leaf: ??0CDynamicOutputPin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
 #include "../src/compiled/00/ca/CDynamicOutputPin_CDynamicOutputPin_00cab770.cpp"

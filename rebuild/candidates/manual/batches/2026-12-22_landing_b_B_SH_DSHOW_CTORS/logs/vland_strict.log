@@ -1,0 +1,33 @@
+addr       parity           behav  name
+00cac830   WARN VENDOR_PROOF_MISMATCH tree dxsdk/dxsdk-sum2004 of strmbase-dxsdk-sum2004 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00cac830   RELOCATION_MATCH PASS   CBaseFilter
+01216f48   RELOCATION_MATCH PASS   Unwind@01216f48
+01217080   RELOCATION_MATCH PASS   Unwind@01217080
+012170c8   RELOCATION_MATCH PASS   Unwind@012170c8
+
+WINS: 4
+  00cac830 RELOCATION_MATCH CBaseFilter::??0CBaseFilter@@QAE@PBGPAUIUnknown@@PAVCCritSec@@ABU_GUID@@@Z
+  01216f48 RELOCATION_MATCH _global::??0CBasePin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z
+  01217080 RELOCATION_MATCH _global::??0CBasePin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z
+  012170c8 RELOCATION_MATCH _global::??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
+addr       parity           behav  name
+00cac9d0   WARN VENDOR_PROOF_MISMATCH tree dxsdk/dxsdk-sum2004 of strmbase-dxsdk-sum2004 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00cac9d0   RELOCATION_MATCH PASS   CreateInstance
+01216fa0   RELOCATION_MATCH PASS   Unwind@01216fa0
+01217088   RELOCATION_MATCH PASS   Unwind@01217088
+01217140   RELOCATION_MATCH PASS   Unwind@01217140
+
+WINS: 4
+  00cac9d0 RELOCATION_MATCH CMemAllocator::?CreateInstance@CMemAllocator@@SGPAVCUnknown@@PAUIUnknown@@PAJ@Z
+  01216fa0 RELOCATION_MATCH _global::??0CDynamicOutputPin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
+  01217088 RELOCATION_MATCH _global::??0CBasePin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z
+  01217140 RELOCATION_MATCH _global::Unwind@01217140
+addr       parity           behav  name
+01216f40   RELOCATION_MATCH PASS   Unwind@01216f40
+01216fa8   RELOCATION_MATCH PASS   Unwind@01216fa8
+012170c0   RELOCATION_MATCH PASS   Unwind@012170c0
+
+WINS: 3
+  01216f40 RELOCATION_MATCH _global::??0CBasePin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z
+  01216fa8 RELOCATION_MATCH _global::??0CDynamicOutputPin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
+  012170c0 RELOCATION_MATCH _global::??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z

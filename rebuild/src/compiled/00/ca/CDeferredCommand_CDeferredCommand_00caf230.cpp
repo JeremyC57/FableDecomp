@@ -7,6 +7,7 @@
 //   with LIBID_QuartzTypeLib; calls CDispParams ctor 0xCAE9B0 and CUnknown ctor 0xCACC80; COARefTime via __ftol2;
 //   pQ->Insert through CCmdQueue vtable slot 2. Catalog label COM_InitializeDispatchContainer is wrong.
 // /EHsc: retail carries the EH frame for the m_DispParams/m_Dispatch members (without it: DIFFER 461v501).
+// B_SH_DSHOW_CTORS (2026-12-22): the CUnknown constructor it calls is the wide overload, CUnknown(LPCWSTR, IUnknown*) 0x00CACC80. Bytes unchanged.
 typedef long HRESULT;
 typedef unsigned long ULONG;
 typedef unsigned long DWORD;
@@ -48,8 +49,8 @@ class __declspec(novtable) CUnknown : public INonDelegatingUnknown, public CBase
 protected:
     LONG m_cRef;                                  // +0x08
 public:
-    CUnknown(const WCHAR* pName, IUnknown* pUnk);
-    CUnknown(const char* pName, IUnknown* pUnk);   // 0x00CACC80
+    CUnknown(const WCHAR* pName, IUnknown* pUnk);  // 0x00CACC80
+    CUnknown(const char* pName, IUnknown* pUnk);   // 0x00CACB80
     virtual ~CUnknown() {}                        // slot 3
     IUnknown* GetOwner() const { return m_pUnknown; }
     HRESULT __stdcall NonDelegatingQueryInterface(const IID& riid, void** ppv);
@@ -420,7 +421,7 @@ CDeferredCommand::CDeferredCommand(
     short*      puArgErr,
     BOOL        bStream
     ) :
-        CUnknown((const char*)0, pUnk),             // NAME("DeferredCommand") is NULL in a release build
+        CUnknown((const WCHAR*)0, pUnk),            // NAME("DeferredCommand") is NULL in a release build
         m_pQueue(pQ),
         m_pUnk(pUnkExecutor),
         m_iid(iid),

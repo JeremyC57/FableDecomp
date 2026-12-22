@@ -1,0 +1,14 @@
+moves 11 expected 11
+
+MOVE	00617780	split_fixable	->	agree_pdb	1	??$GetAllLeafThings@VCThingMarker@@V?$list@PBVCThingMarker@@V?$allocator@PBVCThingMarker@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@AAV?$list@PBVCThingMarker@@V?$allocator@PBVCThingMarker@@@std@@@std@@@Z
+MOVE	008ab5d0	split_unknown	->	agree_std	1	??$__find@PAVCScriptThing@@V1@@std@@YIPAVCScriptThing@@PAV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z
+MOVE	008adf90	split_fixable	->	agree_pdb	1	?push_back@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXABVCScriptThing@@@Z
+MOVE	00cab370	agree_unverified	->	agree_std	1	??0CBasePin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z
+MOVE	00cabae0	agree_unverified	->	agree_std	1	??0CBaseAllocator@@QAE@PADPAUIUnknown@@PAJHH@Z
+MOVE	00cac570	agree_unverified	->	agree_std	1	??0CBaseAllocator@@QAE@PAGPAUIUnknown@@PAJHH@Z
+MOVE	00cac830	split_unknown	->	agree_std	1	??0CBaseFilter@@QAE@PBGPAUIUnknown@@PAVCCritSec@@ABU_GUID@@@Z
+MOVE	00cacb80	split_unknown	->	agree_std	1	??0CUnknown@@QAE@PBDPAUIUnknown@@@Z
+MOVE	00cacc80	split_unknown	->	agree_std	1	??0CUnknown@@QAE@PBGPAUIUnknown@@@Z
+MOVE	01216f40	agree_unverified	->	agree_std	1	??0CBasePin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z
+MOVE	01216f48	agree_unverified	->	agree_std	1	??0CBasePin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

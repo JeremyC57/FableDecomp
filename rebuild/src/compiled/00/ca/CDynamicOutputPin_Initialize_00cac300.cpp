@@ -1,10 +1,12 @@
 // CDynamicOutputPin constructor, not CEngineScreenEffectRenderer::Initialize.
-// Leaf: ??0CDynamicOutputPin@@QAE@PBDPAUCBaseFilter@@PAUCCritSec@@PAJPBG@Z
-// Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/amfilter.cpp) ??0CDynamicOutputPin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z -- 241 bytes verified against Fable.exe 0x00CAC300
+// Leaf: ??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
+// Flags: /O2 /Oy /W3 /GX
+// Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/amfilter.cpp) ??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z -- 241 bytes verified against Fable.exe 0x00CAC300
 // Native DirectShow ABI projection from Microsoft's amfilter.h/combase.h/wxutil.h.
 // Public reference copies and URL listing retained in scratch/probe/directshow_*.
 // Full SDK headers are absent from the repository; genuine interfaces below preserve
 // all 26 primary, 18 IPin, 5 IQualityControl and 4 IPinFlowControl slots.
+// B_SH_DSHOW_CTORS (2026-12-22): the object-name parameter is WCHAR*: this overload calls the WCHAR overload of CBasePin 0x00CAC070. Bytes unchanged.
 #include <stddef.h>
 typedef long HRESULT;typedef unsigned long ULONG;typedef unsigned long DWORD;typedef int BOOL;typedef void* HANDLE;typedef __int64 REFERENCE_TIME;
 struct GUID {unsigned long Data1;unsigned short Data2,Data3;unsigned char Data4[8];};
@@ -12,8 +14,8 @@ struct __declspec(novtable) IUnknown {virtual HRESULT __stdcall QueryInterface(c
 struct __declspec(novtable) INonDelegatingUnknown {virtual HRESULT __stdcall NonDelegatingQueryInterface(const GUID&,void**)=0;virtual ULONG __stdcall NonDelegatingAddRef()=0;virtual ULONG __stdcall NonDelegatingRelease()=0;};
 class CBaseObject { public:CBaseObject(const char*);~CBaseObject();private:CBaseObject(const CBaseObject&);void operator=(const CBaseObject&);}; // release build: debug object-name/cookie fields absent
 struct __declspec(novtable) CUnknown:INonDelegatingUnknown,CBaseObject {IUnknown* const m_pUnknown;volatile long m_cRef;CUnknown(const char*,IUnknown*);virtual ~CUnknown(){};HRESULT __stdcall NonDelegatingQueryInterface(const GUID&,void**);ULONG __stdcall NonDelegatingAddRef();ULONG __stdcall NonDelegatingRelease();};
-struct CBaseFilter;struct IBaseFilter;struct IMemAllocator;struct IMemInputPin;struct IMediaSample;struct IEnumMediaTypes;struct IGraphConfig;
-enum PIN_DIRECTION {PINDIR_INPUT,PINDIR_OUTPUT};
+class CBaseFilter;struct IBaseFilter;struct IMemAllocator;struct IMemInputPin;struct IMediaSample;struct IEnumMediaTypes;struct IGraphConfig;
+typedef enum _PinDirection {PINDIR_INPUT,PINDIR_OUTPUT} PIN_DIRECTION;
 struct AM_MEDIA_TYPE {GUID majortype,subtype;BOOL bFixedSizeSamples,bTemporalCompression;ULONG lSampleSize;GUID formattype;IUnknown* pUnk;ULONG cbFormat;unsigned char* pbFormat;};
 struct CMediaType:AM_MEDIA_TYPE {CMediaType();~CMediaType();};
 struct PIN_INFO;struct ALLOCATOR_PROPERTIES;
@@ -32,12 +34,12 @@ extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(CRITIC
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) HANDLE __stdcall CreateEventW(void*,BOOL,BOOL,const wchar_t*);
 HRESULT AmGetLastErrorToHResult(); //CB0BC0 actual __cdecl
-struct CCritSec {CRITICAL_SECTION m_CritSec;CCritSec(){InitializeCriticalSection(&m_CritSec);}~CCritSec(){DeleteCriticalSection(&m_CritSec);}};
+class CCritSec { public:CRITICAL_SECTION m_CritSec;CCritSec(){InitializeCriticalSection(&m_CritSec);}~CCritSec(){DeleteCriticalSection(&m_CritSec);}};
 #define UNKNOWN_METHODS HRESULT __stdcall QueryInterface(const GUID&,void**);ULONG __stdcall AddRef();ULONG __stdcall Release();
 struct __declspec(novtable) CBasePin:CUnknown,IPin,IQualityControl {
  wchar_t* m_pName;IPin* m_Connected;PIN_DIRECTION m_dir;CCritSec* m_pLock;bool m_bRunTimeError,m_bCanReconnectWhenActive,m_bTryMyTypesFirst;
  CBaseFilter* m_pFilter;IQualityControl* m_pQSink;long m_TypeVersion;CMediaType m_mt;REFERENCE_TIME m_tStart,m_tStop;double m_dRate;
- CBasePin(const char*,CBaseFilter*,CCritSec*,HRESULT*,const wchar_t*,PIN_DIRECTION); //CAC070
+ CBasePin(wchar_t*,CBaseFilter*,CCritSec*,HRESULT*,const wchar_t*,PIN_DIRECTION); //CAC070
  virtual ~CBasePin();UNKNOWN_METHODS
  HRESULT __stdcall NonDelegatingQueryInterface(const GUID&,void**);ULONG __stdcall NonDelegatingRelease();ULONG __stdcall NonDelegatingAddRef();
  HRESULT __stdcall Connect(IPin*,const AM_MEDIA_TYPE*);HRESULT __stdcall ReceiveConnection(IPin*,const AM_MEDIA_TYPE*);HRESULT __stdcall Disconnect();HRESULT __stdcall ConnectedTo(IPin**);HRESULT __stdcall ConnectionMediaType(AM_MEDIA_TYPE*);
@@ -49,13 +51,13 @@ struct __declspec(novtable) CBasePin:CUnknown,IPin,IQualityControl {
 };
 struct __declspec(novtable) CBaseOutputPin:CBasePin {
  IMemAllocator* m_pAllocator;IMemInputPin* m_pInputPin;
- CBaseOutputPin(const char* name,CBaseFilter* filter,CCritSec* lock,HRESULT* hr,const wchar_t* pin):CBasePin(name,filter,lock,hr,pin,PINDIR_OUTPUT),m_pAllocator(0),m_pInputPin(0){}
+ CBaseOutputPin(wchar_t* name,CBaseFilter* filter,CCritSec* lock,HRESULT* hr,const wchar_t* pin):CBasePin(name,filter,lock,hr,pin,PINDIR_OUTPUT),m_pAllocator(0),m_pInputPin(0){}
  HRESULT CompleteConnect(IPin*);virtual HRESULT DecideAllocator(IMemInputPin*,IMemAllocator**);virtual HRESULT DecideBufferSize(IMemAllocator*,ALLOCATOR_PROPERTIES*)=0;
  virtual HRESULT GetDeliveryBuffer(IMediaSample**,REFERENCE_TIME*,REFERENCE_TIME*,DWORD);virtual HRESULT Deliver(IMediaSample*);virtual HRESULT InitAllocator(IMemAllocator**);
  HRESULT CheckConnect(IPin*);HRESULT BreakConnect();HRESULT Active();HRESULT Inactive();HRESULT __stdcall EndOfStream();virtual HRESULT DeliverEndOfStream();HRESULT __stdcall BeginFlush();HRESULT __stdcall EndFlush();virtual HRESULT DeliverBeginFlush();virtual HRESULT DeliverEndFlush();virtual HRESULT DeliverNewSegment(REFERENCE_TIME,REFERENCE_TIME,double);
 };
 struct CDynamicOutputPin:CBaseOutputPin,IPinFlowControl {
- CDynamicOutputPin(const char*,CBaseFilter*,CCritSec*,HRESULT*,const wchar_t*);~CDynamicOutputPin();UNKNOWN_METHODS
+ CDynamicOutputPin(wchar_t*,CBaseFilter*,CCritSec*,HRESULT*,const wchar_t*);~CDynamicOutputPin();UNKNOWN_METHODS
  HRESULT __stdcall NonDelegatingQueryInterface(const GUID&,void**);HRESULT __stdcall Disconnect();HRESULT __stdcall Block(DWORD,HANDLE);
  HRESULT DeliverBeginFlush();HRESULT DeliverEndFlush();HRESULT Inactive();HRESULT Active();HRESULT CompleteConnect(IPin*);
  virtual HRESULT StartUsingOutputPin();virtual void StopUsingOutputPin();virtual bool StreamingThreadUsingOutputPin();
@@ -66,6 +68,6 @@ struct CDynamicOutputPin:CBaseOutputPin,IPinFlowControl {
 #ifdef _MSC_VER
 typedef char Base98[sizeof(CBasePin)==0x98?1:-1];typedef char OutputA0[sizeof(CBaseOutputPin)==0xa0?1:-1];typedef char LockA4[offsetof(CDynamicOutputPin,m_BlockStateLock)==0xa4?1:-1];typedef char EventBC[offsetof(CDynamicOutputPin,m_hUnblockOutputPinEvent)==0xbc?1:-1];typedef char DynamicE0[sizeof(CDynamicOutputPin)==0xe0?1:-1];
 #endif
-CDynamicOutputPin::CDynamicOutputPin(const char* name,CBaseFilter* filter,CCritSec* lock,HRESULT* phr,const wchar_t* pin)
+CDynamicOutputPin::CDynamicOutputPin(wchar_t* name,CBaseFilter* filter,CCritSec* lock,HRESULT* phr,const wchar_t* pin)
  :CBaseOutputPin(name,filter,lock,phr,pin),m_hStopEvent(0),m_pGraphConfig(0),m_bPinUsesReadOnlyAllocator(0),m_BlockState(NOT_BLOCKED),m_hUnblockOutputPinEvent(0),m_hNotifyCallerPinBlockedEvent(0),m_dwBlockCallerThreadID(0),m_dwNumOutstandingOutputPinUsers(0)
 {HRESULT hr=Initialize();if(hr<0){*phr=hr;return;}}

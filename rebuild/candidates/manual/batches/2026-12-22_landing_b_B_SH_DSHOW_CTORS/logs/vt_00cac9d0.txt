@@ -1,0 +1,3 @@
+??_7CMemAllocator@@6BCUnknown@@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+??_7CMemAllocator@@6BIMemAllocatorCallbackTemp@@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+GATE2 BAD

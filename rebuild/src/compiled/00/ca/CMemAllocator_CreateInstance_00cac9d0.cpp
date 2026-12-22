@@ -3,9 +3,10 @@
 // Name fix (agentNF24, land1011de): the stand-ins CMemAllocatorNative / CBaseAllocatorNative / CUnknownAllocator respelled with the strmbase
 //   class names (vendor amfilter.cpp / combase.h): the static CMemAllocator::CreateInstance (was a free CreateInstance returning
 //   CMemAllocatorNative*), vtables 0x012BF83C / 0x012BF810 ??_7CMemAllocator@@6BCUnknown@@@ / ??_7CMemAllocator@@6BIMemAllocatorCallbackTemp@@@
-//   (agentFAM08, as the renamed ~CMemAllocator 0x00CAA410 binds them) and ??0CUnknown@@QAE@PBDPAUIUnknown@@@Z 0x00CACC80 (as 0x00CAC830 binds it).
+//   (agentFAM08, as the renamed ~CMemAllocator 0x00CAA410 binds them) and ??0CUnknown@@QAE@PBGPAUIUnknown@@@Z 0x00CACC80 (as 0x00CAC830 binds it).
 // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/amfilter.cpp) ?CreateInstance@CMemAllocator@@SGPAVCUnknown@@PAUIUnknown@@PAJ@Z -- 212 bytes verified against Fable.exe 0x00CAC9D0
 // Flags: /EHsc
+// B_SH_DSHOW_CTORS (2026-12-22): the CUnknown constructor it calls is the wide overload, CUnknown(LPCWSTR, IUnknown*) 0x00CACC80. Bytes unchanged.
 #include "fable_compiler.h"
 #ifdef _MSC_VER
 #else
@@ -27,7 +28,7 @@ struct __declspec(novtable) INonDelegatingUnknown {
 };
 class __declspec(novtable) CUnknown:public INonDelegatingUnknown { public:
  IUnknown* m_pUnknown;volatile long m_cRef;
- CUnknown(const char*,IUnknown*); //00cacc80 (??0CUnknown@@QAE@PBDPAUIUnknown@@@Z, as the landed 0x00CAC830 binds it)
+ CUnknown(const unsigned short*,IUnknown*); //00cacc80 (??0CUnknown@@QAE@PBGPAUIUnknown@@@Z, NAME("CMemAllocator") is a NULL LPCTSTR)
  virtual ~CUnknown();
 };
 struct __declspec(novtable) IMemAllocatorCallbackTemp {

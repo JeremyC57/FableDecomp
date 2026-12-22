@@ -8,7 +8,7 @@ Outputs of the full-link probes that the link-first queue (`../LINK_BREAKING_OPE
 | | 2026-12-19 | 2026-12-22 |
 |---|---|---|
 | unique unresolved names (before the alias table) | 16,957 | 16,008 |
-| of them spelled differently at caller and definition | 8,529 | 7,797 |
+| of them spelled differently at caller and definition | 8,529 | 7,771 |
 | functions with no code | 5 | 0 |
 | data with no definition (.data / .rdata) | 1,348 / 270 | 1,337 / 268 |
 | one strong name, several addresses | 384 | 198 |

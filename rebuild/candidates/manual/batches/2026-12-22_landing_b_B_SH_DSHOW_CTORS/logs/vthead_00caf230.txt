@@ -1,0 +1,3 @@
+??_7CDeferredCommand@@6BCUnknown@@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+??_7CDeferredCommand@@6BIDeferredCommand@@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+GATE2 BAD

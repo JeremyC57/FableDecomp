@@ -1,0 +1,10 @@
+??0CThingVector@@QAE@XZ
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+??1CThingVector@@QAE@XZ
+?GetInterface@CThing@@QAEPAUCTCBase_Retail@@J@Z
+?HasInterface@CThing@@QBEKJ@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?begin@CScriptThingVector@@QAEPAVCScriptThing@@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@CScriptThingVector@@QAEPAVCScriptThing@@XZ
+?find@@YAPAVCScriptThing@@PAV1@0ABV1@@Z
