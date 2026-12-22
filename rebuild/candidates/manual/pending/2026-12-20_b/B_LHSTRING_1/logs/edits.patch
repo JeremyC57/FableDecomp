@@ -1,0 +1,1962 @@
+diff --git a/rebuild/src/compiled/00/41/stdvectorchar_Mfillinsert_004110d0.cpp b/rebuild/src/compiled/00/41/stdvectorchar_Mfillinsert_004110d0.cpp
+index 845704c4a7..ee15948be7 100644
+--- a/rebuild/src/compiled/00/41/stdvectorchar_Mfillinsert_004110d0.cpp
++++ b/rebuild/src/compiled/00/41/stdvectorchar_Mfillinsert_004110d0.cpp
+@@ -7,7 +7,7 @@
+ #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+ #include "stlport/fable_containers.h"
+ namespace std {
+-template<> void vector<char>::_M_fill_insert(iterator pos, size_type n, const char& value) {
++template<> inline void vector<char>::_M_fill_insert(iterator pos, size_type n, const char& value) {
+     if (n) {
+         if (size_type(this->_M_end_of_storage._M_data - this->_M_finish) >= n) {
+             char copy = value;
+@@ -28,4 +28,8 @@ template<> void vector<char>::_M_fill_insert(iterator pos, size_type n, const ch
+         } else { _M_insert_overflow(pos,value,__true_type(),n,false); }
+     }
+ }
+-}
+\ No newline at end of file
++}
++// The nf86 / nf88 address helper: it makes the compiler emit the pick-any instance; not part of the retail function.
++namespace {
++void (std::vector<char>::*FillInsertAddress())(std::vector<char>::iterator, std::vector<char>::size_type, const char&) { return &std::vector<char>::_M_fill_insert; }
++}
+diff --git a/rebuild/src/compiled/00/55/CTCHeroOnlineScoreboard_ResetAndOpenHTTPAndPrepareRequest_0055f710.cpp b/rebuild/src/compiled/00/55/CTCHeroOnlineScoreboard_ResetAndOpenHTTPAndPrepareRequest_0055f710.cpp
+index 52fef2b1f1..e450743c0f 100644
+--- a/rebuild/src/compiled/00/55/CTCHeroOnlineScoreboard_ResetAndOpenHTTPAndPrepareRequest_0055f710.cpp
++++ b/rebuild/src/compiled/00/55/CTCHeroOnlineScoreboard_ResetAndOpenHTTPAndPrepareRequest_0055f710.cpp
+@@ -1,7 +1,7 @@
+ // CTCHeroOnlineScoreboard::ResetAndOpenHTTPAndPrepareRequest(const std::string& body_text, const CCharString& enc_key, bool login_packet) -- recreate the scoreboard HTTP connection (proxy, server; failure 1001 if the server cannot be set), add the user-name and (login packets) login headers, encrypt the body into a body+32 byte buffer and prepare it as a POST to the scoreboard page, then wait for the send (TaskState 102) and return success 1000
+ // Inline-budget: FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE (shared header contract) -- retail calls the vector<char>::resize COMDAT 0x004122D0 (0x0055FA5E) instead of expanding it; without it DIFFER(1122v1122), 7 hunks.
+ // Leaf: ?ResetAndOpenHTTPAndPrepareRequest@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVCCharString@@_N@Z
+-// Flags: none
++// Flags: /Gr
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0055F710, 1,122 bytes, thiscall `ret 0Ch`, no EH frame (the cleanups are inline).
+ // Identity: Ego_r.pdb ?ResetAndOpenHTTPAndPrepareRequest@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@ABV?$basic_string@...@std@@ABVCCharString@@_N@Z
+ //   (private), declared in the shared engine/CTCHeroOnlineScoreboard.h under FABLE_RETAIL_CTCHEROONLINESCOREBOARD_NETWORK. Parameter and
+@@ -16,58 +16,5 @@
+ //   LHHttpHeaders::AddHeader(name,value) 0x0083FC00 / Reset 0x0083FBC0, vector<char>::resize 0x004122D0, CryptoMatic 0x0055E2C0
+ //   (EncryptBuffer 0x0055E4F0 expanded), basic_string::_M_range_initialize<const char*> 0x005672D0 / <char*> 0x00567D00.
+ //   Globals ConsoleVarScoreboardServerIPAddress 0x013B8AF0 / ConsoleVarServerScoresAgent 0x013B8AF4 (CCharString; Ego_r + FableWin + Anniv360 names, as the landed dynamic initializers 0x0121A750 / 0x0121A770).
+-// Callers: the five landed same-TU callers declare it with a local LHString stand-in (`const LHString&`, `bool flag`): NAME_FIXES.tsv.
+-#include "fable_compiler.h"
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_PASS22_CCHARSTRING_GETASCHARARRAY_ORIGINAL_IFELSE
+-#define FABLE_RETAIL_CWIDESTRING
+-#define FABLE_RETAIL_CTCBASE
+-#define FABLE_RETAIL_STLP_VECTOR
+-#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+-#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
+-#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_NETWORK
+-#define FABLE_RETAIL_CUSERPROFILEMANAGER_SCOREBOARD
+-#define FABLE_RETAIL_SCOPED_PTR
+-#define FABLE_RETAIL_SCOPED_PTR_RESET
+-#define FABLE_RETAIL_LHHTTP2
+-#define FABLE_RETAIL_LHHTTP2_SCOREBOARD
+-#include "engine/CTCHeroOnlineScoreboard.h"
+-
+-extern CCharString ConsoleVarScoreboardServerIPAddress;                  // 0x013B8AF0
+-extern CCharString ConsoleVarServerScoresAgent;                    // 0x013B8AF4
+-
+-namespace {
+-int __fastcall CryptoMatic(const char* source, char* destination, int length, const char* key, char decrypt);   // 0x0055E2C0
+-int __fastcall EncryptBuffer(const char* source, char* destination, int length, const char* key)   // 0x0055E4F0
+-{
+-    return CryptoMatic(source, destination, length, key, 0);
+-}
+-}
+-
+-CTCHeroOnlineScoreboard::ENetworkSuccess CTCHeroOnlineScoreboard::ResetAndOpenHTTPAndPrepareRequest(const std::string& body_text, const CCharString& enc_key, bool login_packet)
+-{
+-    PHttp.reset(new LHNetworkLib::LHHttp2);
+-    PHttp->SetProxySettings(CUserProfileManager::Get().GetScoreboardProxyIp().ToCharString().GetAsCharArray(),
+-                            (unsigned short)CUserProfileManager::Get().GetScoreboardProxyPort());
+-    if (PHttp->SetConnectionDetails(ConsoleVarScoreboardServerIPAddress.GetAsCharArray(), (unsigned short)CUserProfileManager::Get().GetScoreboardServerPort()) != LHNetworkLib::LH_OK)
+-    {
+-        return ENS_FAILURE;
+-    }
+-
+-    LHNetworkLib::LHHttpHeaders hdr;
+-    hdr.AddHeader("X-LH-Username", GetSignedInUserName().GetAsCharArray());
+-    if (login_packet)
+-    {
+-        hdr.AddHeader("X-LH-Login", "Login");
+-    }
+-
+-    std::vector<char> encrypted_body_text;
+-    unsigned int encrypted_buffer_size = body_text.size() + 32;
+-    encrypted_body_text.resize(encrypted_buffer_size);
+-    int encrypted_data_size = EncryptBuffer(body_text.c_str(), &encrypted_body_text[0], body_text.size(), enc_key.GetAsCharArray());
+-    std::string encrypted_string(&encrypted_body_text[0], &encrypted_body_text[0] + encrypted_buffer_size);
+-    PHttp->PrepareRequest(LHNetworkLib::POST, ConsoleVarServerScoresAgent.GetAsCharArray(), &hdr, encrypted_string, encrypted_data_size);
+-
+-    TaskState = 102;
+-    return ENS_SUCCESS;
+-}
+\ No newline at end of file
++// B_LHSTRING_1 (2026-12-22): Ego_r.pdb and FableWin.pdb have this function in the object of LogOnToRegistrationServer (0x00560D00). Its body is in that file; the row is that file. Bytes unchanged.
++#include "../src/compiled/00/56/CTCHeroOnlineScoreboard_LogOnToRegistrationServer_00560d00.cpp"
+diff --git a/rebuild/src/compiled/00/55/global_ReplaceDoubleApostrophes_0055ecb0.cpp b/rebuild/src/compiled/00/55/global_ReplaceDoubleApostrophes_0055ecb0.cpp
+index 3a46d0649f..9eefa1942a 100644
+--- a/rebuild/src/compiled/00/55/global_ReplaceDoubleApostrophes_0055ecb0.cpp
++++ b/rebuild/src/compiled/00/55/global_ReplaceDoubleApostrophes_0055ecb0.cpp
+@@ -1,5 +1,6 @@
+ // _global::ReplaceDoubleApostrophes(const basic_string&) -- returns a copy of the string with every "''" collapsed to "'"
+ // Leaf: ?ReplaceDoubleApostrophes@
++// Flags: /Gr
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0055ECB0, 353 bytes (0x161 + int3 padding), __fastcall: ecx = the hidden
+ //   basic_string result, edx = the input string; returns the result pointer.
+ // Identity: Ego_r.pdb ?ReplaceDoubleApostrophes@?A0xf010c0d0@@YI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z
+@@ -13,96 +14,5 @@
+ //   from text.c_str() (STLport's inline const char* constructor: three zeroed pointers, the strlen intrinsic, then the
+ //   out-of-line range initialiser with the forward_iterator_tag temporary). The loop cuts the text at each match,
+ //   appends the head and the replacement, and restarts strstr past the match (strlen of the search re-run each time).
+-#include <string.h>
+-#pragma intrinsic(strlen)
+-
+-extern "C" char* __cdecl strstr(const char* text, const char* pattern);   // 0x00BFEB3A
+-
+-class CCharStringData { public: char* m_pString; };
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;
+-    CCharString();                                                         // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);                       // 0x0099EBF0
+-    ~CCharString();                                                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);                      // 0x0099EFB0
+-    const CCharString& operator+=(const CCharString& other);                     // 0x0099F0A0
+-    const char* c_str() const { return PStringData == 0 ? "" : PStringData->m_pString; }
+-};
+-
+-namespace std {
+-
+-struct input_iterator_tag { };
+-struct forward_iterator_tag : public input_iterator_tag { };
+-
+-template <class _CharT> class char_traits {
+-public:
+-    static unsigned int length(const char* __s) { return strlen(__s); }
+-};
+-
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-    allocator(const allocator&) { }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-};
+-
+-template <class _Tp, class _Alloc> class _String_base {
+-public:
+-    typedef _Alloc allocator_type;
+-    _Tp* _M_start;                                                         // +0x00
+-    _Tp* _M_finish;                                                        // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;                // +0x08
+-    _String_base(const allocator_type& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, (_Tp*)0) { }
+-};
+-
+-template <class _CharT, class _Traits = char_traits<_CharT>, class _Alloc = allocator<_CharT> >
+-class basic_string : protected _String_base<_CharT, _Alloc> {
+-public:
+-    typedef _Traits traits_type;
+-    typedef typename _String_base<_CharT, _Alloc>::allocator_type allocator_type;
+-    basic_string(const _CharT* __s, const allocator_type& __a = allocator_type())
+-        : _String_base<_CharT, _Alloc>(__a)
+-    {
+-        _M_range_initialize(__s, __s + traits_type::length(__s), forward_iterator_tag());
+-    }
+-    const _CharT* c_str() const { return this->_M_start; }
+-    void _M_range_initialize(const _CharT* __f, const _CharT* __l, const forward_iterator_tag&);   // 0x005672D0
+-};
+-
+-}
+-
+-namespace {
+-std::basic_string<char> __fastcall ReplaceDoubleApostrophes(const std::basic_string<char>& in)
+-{
+-    CCharString text(in.c_str());
+-    {
+-        CCharString replacement("'");
+-        CCharString search("''");
+-        CCharString result;
+-        char* head = (char*)text.c_str();
+-        const char* pattern = search.c_str();
+-        char* found = strstr(head, pattern);
+-        while (found) {
+-            *found = 0;
+-            found += strlen(pattern);
+-            result += CCharString(head);
+-            result += replacement;
+-            head = found;
+-            found = strstr(found, pattern);
+-        }
+-        result += CCharString(head);
+-        text = result;
+-    }
+-    return std::basic_string<char>(text.c_str());
+-}
+-}
+-
+-std::basic_string<char> (__fastcall *g_keepReplaceDoubleApostrophes)(const std::basic_string<char>&) =
+-    &ReplaceDoubleApostrophes;   // keeps the internal-linkage body emitted; not part of the retail function
+\ No newline at end of file
++// B_LHSTRING_1 (2026-12-22): Ego_r.pdb and FableWin.pdb have this function in the object of LogOnToRegistrationServer (0x00560D00). Its body is in that file; the row is that file. Bytes unchanged.
++#include "../src/compiled/00/56/CTCHeroOnlineScoreboard_LogOnToRegistrationServer_00560d00.cpp"
+diff --git a/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_Close_00562e70.cpp b/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_Close_00562e70.cpp
+index 494aa9b39b..0be6a741ea 100644
+--- a/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_Close_00562e70.cpp
++++ b/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_Close_00562e70.cpp
+@@ -1,7 +1,6 @@
+-// CTCHeroOnlineScoreboard::ResetScoreboard() -- drops the HTTP connection (PHttp.reset(): the old LHHttp2 destroyed and freed), clears the downloaded scoreboard data, then zeroes ScoreboardState and the scoreboard/connecting component pointers
++// CTCHeroOnlineScoreboard::Close() -- drops the HTTP connection (PHttp.reset(): the old LHHttp2 destroyed and freed), clears the downloaded scoreboard data, then zeroes ScoreboardState and the scoreboard/connecting component pointers
+ // Leaf: ?Close@CTCHeroOnlineScoreboard@@QAEXXZ
+-// Naming wave 31 (family hos): ClearScoreboard 0x00562E10 is private in both PDBs (?ClearScoreboard@CTCHeroOnlineScoreboard@@AAEXXZ, the chunk 702 own
+-//   row; was the public QAE spelling); the bare Leaf "ResetScoreboard" is the emitted symbol ?ResetScoreboard@CTCHeroOnlineScoreboard@@QAEXXZ (descriptive name; PROBABLE Close, chunk 702: one source)
++// Flags: /Gr
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00562E70, length 56 bytes (`ret`).
+ // Callees: LHNetworkLib::LHHttp2::~LHHttp2() @ 0x008410D0 (manifest label
+ //          "CNetworkConnection_Cleanup"), operator delete @ 0x00BFE9BC,
+@@ -9,40 +8,11 @@
+ // Identity: the manifest label "CParticleEffect::~CParticleEffect" is propagated; this is a plain
+ // member (no vtable store, `ret`), called on the scoreboard component fetched from a thing's
+ // component map (0x00584B39, 0x00587900), right after ClearScoreboard 0x00562E10 in the
+-// CTCHeroOnlineScoreboard block. The name is descriptive.
++// CTCHeroOnlineScoreboard block.
+ // Layout: PDB CTCHeroOnlineScoreboard with the retail 12-byte maps/vectors and 4-byte lists (the
+ // fields used by ClearScoreboard and 0x00563410 pin it): PHttp (scoped_ptr<LHHttp2>) +0x0c,
+ // ScoreboardState +0x50, TaskState +0x54, PScoreboardScreen +0x58, PClanMenuEntry +0x5c,
+ // PConnectingMessage +0x60, PConnectingMessage1 +0x64 (PDB +0x70.. -- 0x20 lower).
+-// Shape: the inline scoped_ptr reset (`old = px; px = 0; delete old;` with the zero in ebx), the
+-// non-virtual LHHttp2 destructor out of line plus operator delete, the ClearScoreboard call, then the
+-// four zero stores in source order through the callee-saved zero register.
+-// NF70 (round 7, land1117fu q10739): Ego_r.pdb 0x005DA530 / FableWin.pdb 0x022E9040 ?Close@CTCHeroOnlineScoreboard@@QAEXXZ (Ego_r donor order
+-//   ClearScoreboard 0x005DA4E0 -> Close 0x005DA530 = retail 0x00562E10 -> 0x00562E70); was the descriptive ResetScoreboard over a local
+-//   CTCHeroOnlineScoreboard / CHttpScopedPtr model. Now on engine/CTCHeroOnlineScoreboard.h (the 0x00563480 define block; FABLE_RETAIL_
+-//   CTCHEROONLINESCOREBOARD_CLOSE, and the overlay opt-in _CLEARSCOREBOARD for the private ClearScoreboard 0x00562E10).
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CWIDESTRING
+-#define FABLE_RETAIL_CTCBASE
+-#define FABLE_RETAIL_STLP_VECTOR
+-#define FABLE_RETAIL_STLP_LIST
+-#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
+-#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_NETWORK
+-#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CLOSE
+-#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CLEARSCOREBOARD
+-#define FABLE_RETAIL_CUSERPROFILEMANAGER_SCOREBOARD
+-#define FABLE_RETAIL_SCOPED_PTR
+-#define FABLE_RETAIL_SCOPED_PTR_RESET
+-#define FABLE_RETAIL_LHHTTP2
+-#include "fable_compiler.h"
+-#include "engine/CTCHeroOnlineScoreboard.h"
+-
+-void CTCHeroOnlineScoreboard::Close()
+-{
+-    PHttp.reset();
+-    ClearScoreboard();
+-    ScoreboardState = 0;
+-    PConnectingMessage = 0;
+-    PConnectingMessage1 = 0;
+-    PScoreboardScreen = 0;
+-}
++// Name: Ego_r.pdb 0x005DA530 / FableWin.pdb 0x022E9040 ?Close@CTCHeroOnlineScoreboard@@QAEXXZ; Ego_r order ClearScoreboard -> Close = retail 0x00562E10 -> 0x00562E70.
++// B_LHSTRING_1 (2026-12-22): Ego_r.pdb and FableWin.pdb have this function in the object of LogOnToRegistrationServer (0x00560D00). Its body is in that file; the row is that file. Bytes unchanged.
++#include "../src/compiled/00/56/CTCHeroOnlineScoreboard_LogOnToRegistrationServer_00560d00.cpp"
+diff --git a/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_DownloadListOfMyClans_005615c0.cpp b/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_DownloadListOfMyClans_005615c0.cpp
+index c14bdf4d00..776eb5d5b3 100644
+--- a/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_DownloadListOfMyClans_005615c0.cpp
++++ b/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_DownloadListOfMyClans_005615c0.cpp
+@@ -1,5 +1,6 @@
+ // CTCHeroOnlineScoreboard::DownloadListOfMyClans() -- when idle, sends DOWNLOAD_CLAN_LIST for the signed-in user and session; then steps the transaction and, on success, decrypts the reply (busy unless it starts "SID:OK") and appends one CClanInfo per (name, id, description) line triple to MyClans before dropping the connection
+ // Leaf: ?DownloadListOfMyClans@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ
++// Flags: /Gr
+ // Retail: Fable.exe @ 0x005615C0, 960 bytes, `ret`. Ego_r.pdb `?DownloadListOfMyClans@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ`.
+ // Callees: CTBaseSingleton<CUserProfileManager>::Get 0x0040D2A0, CWideString(const CWideString&) 0x0099B720 / () 0x0099AED0 /
+ // ~ 0x0099B510 / operator= 0x0099B7D0, ConvertToCharString 0x0099B2C0, CCharString(const char*, long) 0x0099EBF0 / ()
+@@ -11,203 +12,5 @@
+ // list<CClanInfo>::insert 0x00567790, LHHttp2::~LHHttp2 0x008410D0, operator delete 0x00BFE9BC.
+ // Layout: as the landed UploadPlayerScores 0x00561450 (PHttp +0x0c, TaskState +0x54), SessionID +0x34, MyClans +0x38.
+ // CClanInfo (Ego_r.pdb, 0x14): Name, ClanID, Description, HomePageURL, NumMembers.
+-// Shape: the request is built by a force-inlined BuildRequest(GetSignedInUserName()) whose body is
+-// GetHeader() + CCharString(command) + user + "\r\n" + SessionID + "\r\n" (the inline by-value header getter is hoisted
+-// with the user name before the pushes and destroyed before the command temporary); the reply lines are consumed with
+-// `lines[i++]` three times per clan, the id through an implicit const char* -> CCharString conversion.
+-// Same-TU noinline stand-ins (GetDecryptedDocument, ~vector<std::string>, ReplaceDoubleApostrophes, operator!=) keep the
+-// reply vector and the two per-clan strings from escaping, so _M_start walks in esi and the two c_str pointers stay in
+-// ebx/ebp for the frees; the list iterator has a user copy ctor (built in its argument slot).
+-#include "fable_compiler.h"
+-extern "C" void __cdecl free(void* block);
+-extern "C" unsigned int __cdecl strlen(const char* text);
+-extern "C" int __cdecl strcmp(const char* a, const char* b);
+-#pragma intrinsic(strlen)
+-
+-class CWideString;
+-class CCharStringData { public: char* m_pString; };
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-    CCharString();                                   // 0x0099E4B0
+-    CCharString(const char* text, long length = -1); // 0x0099EBF0
+-    ~CCharString();                                  // 0x0099EAE0
+-    CWideString ToWideString() const;                // 0x0099E480
+-    const char* c_str() const { return PStringData == 0 ? "" : PStringData->m_pString; }
+-};
+-CCharString __fastcall operator+(const CCharString& left, const char* right);          // 0x0099F600
+-CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570
+-long __fastcall GFCharStringToInt(const CCharString& text);                            // 0x0099E7F0
+-class CWideString {
+-public:
+-    CCharString ToCharString() const;   // 0x0099B2C0 (Ego_r.pdb ?ToCharString@CWideString@@QBE?AVCCharString@@XZ)
+-private: public:
+-    void* PStringData;
+-    CWideString();                                   // 0x0099AED0
+-    CWideString(const CWideString& other);           // 0x0099B720
+-    ~CWideString();                                  // 0x0099B510
+-    const CWideString& operator=(const CWideString& other);   // 0x0099B7D0
+-};
+-class CUserProfileManager { public:
+-    unsigned char _pad[0x110];
+-    CWideString   SignedInUserName;                  // +0x110
+-    CWideString   SignedInPassword;                  // +0x114
+-public:
+-    static CUserProfileManager& __fastcall Get();   // 0x0040D2A0
+-};
+-
+-struct CStringAllocator { CStringAllocator() { } };
+-struct LHString {                                    // PDB std::basic_string<char> (12 bytes, malloc-backed)
+-    char* m_pStart;
+-    char* m_pFinish;
+-    char* m_pEndOfStorage;
+-    LHString(const char* text, const CStringAllocator& a = CStringAllocator())
+-        : m_pStart(0), m_pFinish(0), m_pEndOfStorage(0)
+-    {
+-        Initialise(text, text + strlen(text), a);
+-    }
+-    LHString(char* start, char* finish, char* end) : m_pStart(start), m_pFinish(finish), m_pEndOfStorage(end) { }
+-    ~LHString() { if (m_pStart) free(m_pStart); }
+-    const char* c_str() const { return m_pStart; }
+-    void Initialise(const char* first, const char* last, const CStringAllocator& a);   // 0x005672D0
+-};
+-bool operator!=(const LHString& left, const char* right);    // 0x00566EA0
+-LHString __fastcall ReplaceDoubleApostrophes(const LHString& text);   // 0x0055ECB0
+-
+-struct LHStringVector {                              // vector<std::string>
+-    LHString* m_pStart;
+-    LHString* m_pFinish;
+-    LHString* m_pEndOfStorage;
+-    LHStringVector() : m_pStart(0), m_pFinish(0), m_pEndOfStorage(0) { }
+-    ~LHStringVector();                               // 0x00569940
+-    LHString& operator[](int i) { return m_pStart[i]; }
+-};
+-
+-namespace LHNetworkLib {
+-class LHHttp2 { public:
+-    ~LHHttp2();                                      // 0x008410D0
+-};
+-}
+-struct CHttpScopedPtr {
+-    LHNetworkLib::LHHttp2* px;
+-    void reset(LHNetworkLib::LHHttp2* p = 0)
+-    {
+-        LHNetworkLib::LHHttp2* old = px;
+-        px = p;
+-        delete old;
+-    }
+-};
+-
+-struct CClanInfo {                                   // CTCHeroOnlineScoreboard::CClanInfo (0x14)
+-    CWideString Name;
+-    long        ClanID;
+-    CWideString Description;
+-    CCharString HomePageURL;
+-    long        NumMembers;
+-    CClanInfo() : ClanID(-1), NumMembers(-1) { }
+-};
+-struct SClanNode;
+-struct CClanList {                                   // std::list<CClanInfo> (retail: one node pointer)
+-    struct iterator {
+-        SClanNode* _M_node;
+-        iterator() { }
+-        iterator(SClanNode* node) : _M_node(node) { }
+-        iterator(const iterator& other) : _M_node(other._M_node) { }
+-    };
+-    SClanNode* _M_node;
+-    iterator end() { return iterator(_M_node); }
+-    iterator insert(iterator position, const CClanInfo& x);   // 0x00567790
+-    void push_back(const CClanInfo& x) { insert(end(), x); }
+-};
+-
+-class CTCHeroOnlineScoreboard {
+-public:
+-    enum ENetworkSuccess { NETWORK_SUCCESS = 1000, NETWORK_BUSY = 1001, NETWORK_FAILED = 1002 };
+-    void*          __vftable;                        // +0x00
+-    void*          Thing;                            // +0x04
+-    long           m_8;                              // +0x08
+-    CHttpScopedPtr PHttp;                            // +0x0c
+-    unsigned char  _pad10[0x34 - 0x10];
+-    CCharString    SessionID;                        // +0x34
+-    CClanList      MyClans;                          // +0x38
+-    unsigned char  _pad3c[0x54 - 0x3c];
+-    long           TaskState;                        // +0x54
+-    ENetworkSuccess ResetAndOpenHTTPAndPrepareRequest(const LHString& request, const CCharString& key, bool flag);   // 0x0055F710
+-    ENetworkSuccess UpdateTransaction();             // 0x0055FB80
+-    int GetDecryptedDocument(LHStringVector& lines, const CCharString& key);   // 0x00560BB0
+-    CCharString GetSignedInUserName() { CWideString name = CUserProfileManager::Get().SignedInUserName; return ((CWideString*)&name)->ToCharString(); }
+-    FABLE_FORCEINLINE bool OpenRequest(const CCharString& request)
+-    {
+-        LHString text(request.c_str());
+-        CCharString key("THIS-ISMY-VALI-DCDK-EYOH-YESI-TISM", -1);
+-        return ResetAndOpenHTTPAndPrepareRequest(text, key, false) == NETWORK_BUSY;
+-    }
+-    static CCharString GetHeader() { return CCharString("Fable1.5\r\nVersion 1\r\n", -1); }
+-    FABLE_FORCEINLINE CCharString BuildRequest(const CCharString& user)
+-    {
+-        return GetHeader() + CCharString("DOWNLOAD_CLAN_LIST\r\n", -1) + user + "\r\n" + SessionID + "\r\n";
+-    }
+-    private:
+-    ENetworkSuccess DownloadListOfMyClans();
+-    public:
+-};
+-
+-#pragma auto_inline(off)
+-// Same-TU stand-ins for the out-of-line callees that receive the reply vector's address (it never escapes).
+-__declspec(noinline) int CTCHeroOnlineScoreboard::GetDecryptedDocument(LHStringVector& lines, const CCharString& key)
+-{
+-    if (key.PStringData == 0)
+-        lines.m_pFinish = lines.m_pStart;
+-    return (int)(lines.m_pFinish - lines.m_pStart);
+-}
+-__declspec(noinline) LHStringVector::~LHStringVector()
+-{
+-    for (LHString* p = m_pStart; p != m_pFinish; ++p)
+-        p->~LHString();
+-    if (m_pStart)
+-        free(m_pStart);
+-}
+-__declspec(noinline) LHString __fastcall ReplaceDoubleApostrophes(const LHString& text)
+-{
+-    return LHString(text.m_pStart, text.m_pFinish, text.m_pEndOfStorage);
+-}
+-__declspec(noinline) bool operator!=(const LHString& left, const char* right)
+-{
+-    return strcmp(left.c_str(), right) != 0;
+-}
+-#pragma auto_inline(on)
+-
+-CTCHeroOnlineScoreboard::ENetworkSuccess CTCHeroOnlineScoreboard::DownloadListOfMyClans()
+-{
+-    if (TaskState == 100 || TaskState == 101) {
+-        CCharString request = BuildRequest(GetSignedInUserName());
+-        bool busy = OpenRequest(request);
+-        if (busy)
+-            return NETWORK_BUSY;
+-    }
+-    ENetworkSuccess result = UpdateTransaction();
+-    if (result == NETWORK_SUCCESS) {
+-        LHStringVector lines;
+-        int count;
+-        {
+-            CCharString key("THIS-ISMY-VALI-DCDK-EYOH-YESI-TISM", -1);
+-            count = GetDecryptedDocument(lines, key);
+-        }
+-        if (count > 0) {
+-            if (lines[0] != "SID:OK")
+-                return NETWORK_BUSY;
+-            for (int i = 1; i < count; ) {
+-                LHString name = ReplaceDoubleApostrophes(lines[i++]);
+-                long id = GFCharStringToInt(lines[i++].c_str());
+-                LHString description = ReplaceDoubleApostrophes(lines[i++]);
+-                CClanInfo info;
+-                info.Name = CCharString(name.c_str(), -1).ToWideString();
+-                info.ClanID = id;
+-                if (description != "NO_DESCRIPTION")
+-                    info.Description = CCharString(description.c_str(), -1).ToWideString();
+-                MyClans.push_back(info);
+-            }
+-        }
+-        PHttp.reset();
+-    }
+-    return result;
+-}
+\ No newline at end of file
++// B_LHSTRING_1 (2026-12-22): Ego_r.pdb and FableWin.pdb have this function in the object of LogOnToRegistrationServer (0x00560D00). Its body is in that file; the row is that file. Bytes unchanged.
++#include "../src/compiled/00/56/CTCHeroOnlineScoreboard_LogOnToRegistrationServer_00560d00.cpp"
+diff --git a/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_DownloadLogosForThisClansMembers_005621b0.cpp b/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_DownloadLogosForThisClansMembers_005621b0.cpp
+index 32ddad0947..ce496a5255 100644
+--- a/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_DownloadLogosForThisClansMembers_005621b0.cpp
++++ b/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_DownloadLogosForThisClansMembers_005621b0.cpp
+@@ -1,5 +1,6 @@
+ // CTCHeroOnlineScoreboard::DownloadLogosForThisClansMembers() -- when idle, sends DOWNLOAD_MEMBER_LOGOS (user, session and the cached member logo list); then steps the transaction and, on success, decrypts the reply (busy unless it starts "SID:OK") and writes each (clan id, logo id, size, data) quadruple to SaveDir\MemberData\<id>\logo.<id>.jpg before dropping the connection
+ // Leaf: ?DownloadLogosForThisClansMembers@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ
++// Flags: /Gr
+ // Retail: Fable.exe @ 0x005621B0, 1088 bytes, `ret`. Ego_r.pdb `?DownloadLogosForThisClansMembers@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ`.
+ // Byte-twin of DownloadMyClansLogos 0x00561980 except the cached-logo getter (GetCachedMemberLogosAsString 0x0055EA80) and the
+ // command literal; same source shape.
+@@ -8,211 +9,5 @@
+ // (cdecl varargs), CWideString::operator+= 0x0099B8D0 / 0x0099B940, CDiskFileWin32(path, access, flags) 0x0099AD80, Write
+ // 0x0099AA90 and the inline ~CDiskFileWin32 (vtable 0x0122D06C, Close 0x0099A920, ~CBaseClassNonCopyable 0x0099A300).
+ // Layout: as the landed UploadPlayerScores 0x00561450 (PHttp +0x0c, SessionID +0x34, TaskState +0x54).
+-// Shape: the reply numbers go through the IMPLICIT const char* -> CCharString conversion (an explicit CCharString(..., -1)
+-// temporary passes the ctor result in ecx and reverses the request chain's temp slots); the data line is read with lines[i]
+-// and i is bumped after Write; the int -> wide text helper returns a named local (copied, no NRVO).
+-#include "fable_compiler.h"
+-typedef unsigned short wchar16;
+-extern "C" void __cdecl free(void* block);
+-extern "C" unsigned int __cdecl strlen(const char* text);
+-extern "C" int __cdecl strcmp(const char* a, const char* b);
+-#pragma intrinsic(strlen)
+-
+-class CWideString;
+-class CCharStringData { public: char* m_pString; };
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-    CCharString();                                   // 0x0099E4B0
+-    CCharString(const char* text, long length = -1); // 0x0099EBF0
+-    ~CCharString();                                  // 0x0099EAE0
+-    CWideString ToWideString() const;                // 0x0099E480
+-    const char* c_str() const { return PStringData == 0 ? "" : PStringData->m_pString; }
+-};
+-CCharString __fastcall operator+(const CCharString& left, const char* right);          // 0x0099F600
+-CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570
+-long __fastcall GFCharStringToInt(const CCharString& text);                            // 0x0099E7F0
+-class CWideString {
+-public:
+-    CCharString ToCharString() const;   // 0x0099B2C0 (Ego_r.pdb ?ToCharString@CWideString@@QBE?AVCCharString@@XZ)
+-private: public:
+-    void* PStringData;
+-    CWideString();                                   // 0x0099AED0
+-    CWideString(const CWideString& other);           // 0x0099B720
+-    ~CWideString();                                  // 0x0099B510
+-    const CWideString& operator+=(const CWideString& other);   // 0x0099B8D0
+-    const CWideString& operator+=(const wchar16* text);        // 0x0099B940
+-    void __cdecl Sprintf(const wchar16* format, ...);       // 0x0099BA70
+-};
+-class CUserProfileManager { public:
+-    unsigned char _pad[0x110];
+-    CWideString   SignedInUserName;                  // +0x110
+-    CWideString   SignedInPassword;                  // +0x114
+-public:
+-    static CUserProfileManager& __fastcall Get();   // 0x0040D2A0
+-};
+-CWideString __fastcall operator+(const CWideString& left, const wchar16* right);   // 0x0099BF30
+-CWideString __fastcall GetSaveDir();                 // 0x0041A5B0
+-
+-struct CStringAllocator { CStringAllocator() { } };
+-struct LHString {                                    // PDB std::basic_string<char> (12 bytes, malloc-backed)
+-    char* m_pStart;
+-    char* m_pFinish;
+-    char* m_pEndOfStorage;
+-    LHString(const char* text, const CStringAllocator& a = CStringAllocator())
+-        : m_pStart(0), m_pFinish(0), m_pEndOfStorage(0)
+-    {
+-        Initialise(text, text + strlen(text), a);
+-    }
+-    LHString(char* start, char* finish, char* end) : m_pStart(start), m_pFinish(finish), m_pEndOfStorage(end) { }
+-    ~LHString() { if (m_pStart) free(m_pStart); }
+-    const char* c_str() const { return m_pStart; }
+-    void Initialise(const char* first, const char* last, const CStringAllocator& a);   // 0x005672D0
+-};
+-bool operator!=(const LHString& left, const char* right);    // 0x00566EA0
+-
+-struct LHStringVector {                              // vector<std::string>
+-    LHString* m_pStart;
+-    LHString* m_pFinish;
+-    LHString* m_pEndOfStorage;
+-    LHStringVector() : m_pStart(0), m_pFinish(0), m_pEndOfStorage(0) { }
+-    ~LHStringVector();                               // 0x00569940
+-    LHString& operator[](int i) { return m_pStart[i]; }
+-};
+-
+-namespace LHNetworkLib {
+-class LHHttp2 { public:
+-    ~LHHttp2();                                      // 0x008410D0
+-};
+-}
+-struct CHttpScopedPtr {
+-    LHNetworkLib::LHHttp2* px;
+-    void reset(LHNetworkLib::LHHttp2* p = 0)
+-    {
+-        LHNetworkLib::LHHttp2* old = px;
+-        px = p;
+-        delete old;
+-    }
+-};
+-
+-
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();                                       // 0x0099A300
+-};
+-enum FileAccessType { FILE_ACCESS_READ = 1, FILE_ACCESS_WRITE = 4 };
+-class CASuspendableProcess;
+-class CDiskFileWin32 : public CBaseClassNonCopyable { public:                     // vtable 0x0122D06C, 0x1c bytes
+-    virtual void Open(const CWideString& pathname, FileAccessType access, unsigned long flags);   // slot 1
+-    virtual void Close();                           // 0x0099A920 (slot 2)
+-    long        AccessType;                         // +0x04
+-    long        Position;                           // +0x08
+-    long        Length;                             // +0x0c
+-    void*       WinFileHandle;                      // +0x10
+-    bool        Opened;                             // +0x14
+-    CWideString Pathname;                           // +0x18
+-    CDiskFileWin32(const CWideString& pathname, FileAccessType access, unsigned long flags);   // 0x0099AD80
+-    ~CDiskFileWin32() { Close(); }
+-public:
+-    virtual void Write(const void*, long, CASuspendableProcess*);   // 0x0099AA90
+-};
+-static inline CWideString IntToWideString(long value)
+-{
+-    CWideString text;
+-    text.Sprintf(L"%d", value);
+-    return text;
+-}
+-
+-class CTCHeroOnlineScoreboard {
+-public:
+-    enum ENetworkSuccess { NETWORK_SUCCESS = 1000, NETWORK_BUSY = 1001, NETWORK_FAILED = 1002 };
+-    void*          __vftable;                        // +0x00
+-    void*          Thing;                            // +0x04
+-    long           m_8;                              // +0x08
+-    CHttpScopedPtr PHttp;                            // +0x0c
+-    unsigned char  _pad10[0x34 - 0x10];
+-    CCharString    SessionID;                        // +0x34
+-    unsigned char  _pad38[0x54 - 0x38];
+-    long           TaskState;                        // +0x54
+-    ENetworkSuccess ResetAndOpenHTTPAndPrepareRequest(const LHString& request, const CCharString& key, bool flag);   // 0x0055F710
+-    ENetworkSuccess UpdateTransaction();             // 0x0055FB80
+-    int GetDecryptedDocument(LHStringVector& lines, const CCharString& key);   // 0x00560BB0
+-    private:
+-    CCharString GetCachedMemberLogosAsString();
+-    public:
+-      // 0x0055EA80
+-    CCharString GetSignedInUserName() { CWideString name = CUserProfileManager::Get().SignedInUserName; return ((CWideString*)&name)->ToCharString(); }
+-    FABLE_FORCEINLINE bool OpenRequest(const CCharString& request)
+-    {
+-        LHString text(request.c_str());
+-        CCharString key("THIS-ISMY-VALI-DCDK-EYOH-YESI-TISM", -1);
+-        return ResetAndOpenHTTPAndPrepareRequest(text, key, false) == NETWORK_BUSY;
+-    }
+-    static CCharString GetHeader() { return CCharString("Fable1.5\r\nVersion 1\r\n", -1); }
+-    private:
+-    ENetworkSuccess DownloadLogosForThisClansMembers();
+-    public:
+-};
+-
+-#pragma auto_inline(off)
+-__declspec(noinline) int CTCHeroOnlineScoreboard::GetDecryptedDocument(LHStringVector& lines, const CCharString& key)
+-{
+-    if (key.PStringData == 0)
+-        lines.m_pFinish = lines.m_pStart;
+-    return (int)(lines.m_pFinish - lines.m_pStart);
+-}
+-__declspec(noinline) LHStringVector::~LHStringVector()
+-{
+-    for (LHString* p = m_pStart; p != m_pFinish; ++p)
+-        p->~LHString();
+-    if (m_pStart)
+-        free(m_pStart);
+-}
+-__declspec(noinline) bool operator!=(const LHString& left, const char* right)
+-{
+-    return strcmp(left.c_str(), right) != 0;
+-}
+-__declspec(noinline) void LHString::Initialise(const char* first, const char* last, const CStringAllocator&)
+-{
+-    m_pStart = (char*)first;
+-    m_pFinish = (char*)last;
+-    m_pEndOfStorage = (char*)last;
+-}
+-#pragma auto_inline(on)
+-
+-CTCHeroOnlineScoreboard::ENetworkSuccess CTCHeroOnlineScoreboard::DownloadLogosForThisClansMembers()
+-{
+-    if (TaskState == 100 || TaskState == 101) {
+-        CCharString request = GetHeader() + CCharString("DOWNLOAD_MEMBER_LOGOS\r\n", -1) + GetSignedInUserName() + "\r\n" + SessionID + "\r\n" + GetCachedMemberLogosAsString();
+-        bool busy = OpenRequest(request);
+-        if (busy)
+-            return NETWORK_BUSY;
+-    }
+-    ENetworkSuccess result = UpdateTransaction();
+-    if (result == NETWORK_SUCCESS) {
+-        LHStringVector lines;
+-        int count;
+-        {
+-            CCharString key("THIS-ISMY-VALI-DCDK-EYOH-YESI-TISM", -1);
+-            count = GetDecryptedDocument(lines, key);
+-        }
+-        if (count > 0) {
+-            if (lines[0] != "SID:OK")
+-                return NETWORK_BUSY;
+-            for (int i = 1; i < count; ) {
+-                long clanId = GFCharStringToInt(lines[i++].c_str());
+-                long logoId = GFCharStringToInt(lines[i++].c_str());
+-                long size = GFCharStringToInt(lines[i++].c_str());
+-                CWideString path = GetSaveDir() + L"MemberData\\";
+-                path += IntToWideString(clanId);
+-                path += L"\\logo.";
+-                path += IntToWideString(logoId);
+-                path += L".jpg";
+-                CDiskFileWin32 file(path, FILE_ACCESS_WRITE, 2);
+-                file.Write(lines[i].c_str(), size, 0);
+-                i++;
+-            }
+-        }
+-        PHttp.reset();
+-    }
+-    return result;
+-}
+\ No newline at end of file
++// B_LHSTRING_1 (2026-12-22): Ego_r.pdb and FableWin.pdb have this function in the object of LogOnToRegistrationServer (0x00560D00). Its body is in that file; the row is that file. Bytes unchanged.
++#include "../src/compiled/00/56/CTCHeroOnlineScoreboard_LogOnToRegistrationServer_00560d00.cpp"
+diff --git a/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_DownloadMemberListForSelectedClan_00561dc0.cpp b/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_DownloadMemberListForSelectedClan_00561dc0.cpp
+index 762e01c61a..91af829d33 100644
+--- a/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_DownloadMemberListForSelectedClan_00561dc0.cpp
++++ b/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_DownloadMemberListForSelectedClan_00561dc0.cpp
+@@ -124,7 +124,9 @@ public:
+     unsigned char  _pad44[0x54 - 0x44];
+     long           TaskState;                        // +0x54
+     ENetworkSuccess ResetAndOpenHTTPAndPrepareRequest(const LHString& request, const CCharString& key, bool flag);   // 0x0055F710
++    private:
+     ENetworkSuccess UpdateTransaction();             // 0x0055FB80
++    public:
+     int GetDecryptedDocument(LHStringVector& lines, const CCharString& key);   // 0x00560BB0
+     CCharString GetSignedInUserName() { CWideString name = CUserProfileManager::Get().SignedInUserName; return ((CWideString*)&name)->ToCharString(); }
+     FABLE_FORCEINLINE bool OpenRequest(const CCharString& request)
+@@ -204,4 +206,4 @@ CTCHeroOnlineScoreboard::ENetworkSuccess CTCHeroOnlineScoreboard::DownloadMember
+         PHttp.reset();
+     }
+     return result;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_DownloadMyClansLogos_00561980.cpp b/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_DownloadMyClansLogos_00561980.cpp
+index f41d07bd52..ed922ab723 100644
+--- a/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_DownloadMyClansLogos_00561980.cpp
++++ b/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_DownloadMyClansLogos_00561980.cpp
+@@ -1,5 +1,6 @@
+ // CTCHeroOnlineScoreboard::DownloadMyClansLogos() -- when idle, sends DOWNLOAD_CLAN_LOGOS (user, session and the cached logo list); then steps the transaction and, on success, decrypts the reply (busy unless it starts "SID:OK") and writes each (clan id, logo id, size, data) quadruple to SaveDir\ClanData\<clan>\logo.<logo>.jpg before dropping the connection
+ // Leaf: ?DownloadMyClansLogos@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ
++// Flags: /Gr
+ // Retail: Fable.exe @ 0x00561980, 1088 bytes, `ret`. Ego_r.pdb `?DownloadMyClansLogos@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ`.
+ // Label: the catalog name DownloadLogosForThisClansMembers is propagated from the byte-twin 0x005621B0 (which calls
+ // GetCachedMemberLogosAsString and sends DOWNLOAD_MEMBER_LOGOS); this row calls GetCachedClanLogosAsString 0x0055E850 and
+@@ -9,211 +10,5 @@
+ // (cdecl varargs), CWideString::operator+= 0x0099B8D0 / 0x0099B940, CDiskFileWin32(path, access, flags) 0x0099AD80, Write
+ // 0x0099AA90 and the inline ~CDiskFileWin32 (vtable 0x0122D06C, Close 0x0099A920, ~CBaseClassNonCopyable 0x0099A300).
+ // Layout: as the landed UploadPlayerScores 0x00561450 (PHttp +0x0c, SessionID +0x34, TaskState +0x54).
+-// Shape: the reply numbers go through the IMPLICIT const char* -> CCharString conversion (an explicit CCharString(..., -1)
+-// temporary passes the ctor result in ecx and reverses the request chain's temp slots); the data line is read with lines[i]
+-// and i is bumped after Write; the int -> wide text helper returns a named local (copied, no NRVO).
+-#include "fable_compiler.h"
+-typedef unsigned short wchar16;
+-extern "C" void __cdecl free(void* block);
+-extern "C" unsigned int __cdecl strlen(const char* text);
+-extern "C" int __cdecl strcmp(const char* a, const char* b);
+-#pragma intrinsic(strlen)
+-
+-class CWideString;
+-class CCharStringData { public: char* m_pString; };
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-    CCharString();                                   // 0x0099E4B0
+-    CCharString(const char* text, long length = -1); // 0x0099EBF0
+-    ~CCharString();                                  // 0x0099EAE0
+-    CWideString ToWideString() const;                // 0x0099E480
+-    const char* c_str() const { return PStringData == 0 ? "" : PStringData->m_pString; }
+-};
+-CCharString __fastcall operator+(const CCharString& left, const char* right);          // 0x0099F600
+-CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570
+-long __fastcall GFCharStringToInt(const CCharString& text);                            // 0x0099E7F0
+-class CWideString {
+-public:
+-    CCharString ToCharString() const;   // 0x0099B2C0 (Ego_r.pdb ?ToCharString@CWideString@@QBE?AVCCharString@@XZ)
+-private: public:
+-    void* PStringData;
+-    CWideString();                                   // 0x0099AED0
+-    CWideString(const CWideString& other);           // 0x0099B720
+-    ~CWideString();                                  // 0x0099B510
+-    const CWideString& operator+=(const CWideString& other);   // 0x0099B8D0
+-    const CWideString& operator+=(const wchar16* text);        // 0x0099B940
+-    void __cdecl Sprintf(const wchar16* format, ...);       // 0x0099BA70
+-};
+-class CUserProfileManager { public:
+-    unsigned char _pad[0x110];
+-    CWideString   SignedInUserName;                  // +0x110
+-    CWideString   SignedInPassword;                  // +0x114
+-public:
+-    static CUserProfileManager& __fastcall Get();   // 0x0040D2A0
+-};
+-CWideString __fastcall operator+(const CWideString& left, const wchar16* right);   // 0x0099BF30
+-CWideString __fastcall GetSaveDir();                 // 0x0041A5B0
+-
+-struct CStringAllocator { CStringAllocator() { } };
+-struct LHString {                                    // PDB std::basic_string<char> (12 bytes, malloc-backed)
+-    char* m_pStart;
+-    char* m_pFinish;
+-    char* m_pEndOfStorage;
+-    LHString(const char* text, const CStringAllocator& a = CStringAllocator())
+-        : m_pStart(0), m_pFinish(0), m_pEndOfStorage(0)
+-    {
+-        Initialise(text, text + strlen(text), a);
+-    }
+-    LHString(char* start, char* finish, char* end) : m_pStart(start), m_pFinish(finish), m_pEndOfStorage(end) { }
+-    ~LHString() { if (m_pStart) free(m_pStart); }
+-    const char* c_str() const { return m_pStart; }
+-    void Initialise(const char* first, const char* last, const CStringAllocator& a);   // 0x005672D0
+-};
+-bool operator!=(const LHString& left, const char* right);    // 0x00566EA0
+-
+-struct LHStringVector {                              // vector<std::string>
+-    LHString* m_pStart;
+-    LHString* m_pFinish;
+-    LHString* m_pEndOfStorage;
+-    LHStringVector() : m_pStart(0), m_pFinish(0), m_pEndOfStorage(0) { }
+-    ~LHStringVector();                               // 0x00569940
+-    LHString& operator[](int i) { return m_pStart[i]; }
+-};
+-
+-namespace LHNetworkLib {
+-class LHHttp2 { public:
+-    ~LHHttp2();                                      // 0x008410D0
+-};
+-}
+-struct CHttpScopedPtr {
+-    LHNetworkLib::LHHttp2* px;
+-    void reset(LHNetworkLib::LHHttp2* p = 0)
+-    {
+-        LHNetworkLib::LHHttp2* old = px;
+-        px = p;
+-        delete old;
+-    }
+-};
+-
+-
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();                                       // 0x0099A300
+-};
+-enum FileAccessType { FILE_ACCESS_READ = 1, FILE_ACCESS_WRITE = 4 };
+-class CASuspendableProcess;
+-class CDiskFileWin32 : public CBaseClassNonCopyable { public:                     // vtable 0x0122D06C, 0x1c bytes
+-    virtual void Open(const CWideString& pathname, FileAccessType access, unsigned long flags);   // slot 1
+-    virtual void Close();                           // 0x0099A920 (slot 2)
+-    long        AccessType;                         // +0x04
+-    long        Position;                           // +0x08
+-    long        Length;                             // +0x0c
+-    void*       WinFileHandle;                      // +0x10
+-    bool        Opened;                             // +0x14
+-    CWideString Pathname;                           // +0x18
+-    CDiskFileWin32(const CWideString& pathname, FileAccessType access, unsigned long flags);   // 0x0099AD80
+-    ~CDiskFileWin32() { Close(); }
+-public:
+-    virtual void Write(const void*, long, CASuspendableProcess*);   // 0x0099AA90
+-};
+-static inline CWideString IntToWideString(long value)
+-{
+-    CWideString text;
+-    text.Sprintf(L"%d", value);
+-    return text;
+-}
+-
+-class CTCHeroOnlineScoreboard {
+-public:
+-    enum ENetworkSuccess { NETWORK_SUCCESS = 1000, NETWORK_BUSY = 1001, NETWORK_FAILED = 1002 };
+-    void*          __vftable;                        // +0x00
+-    void*          Thing;                            // +0x04
+-    long           m_8;                              // +0x08
+-    CHttpScopedPtr PHttp;                            // +0x0c
+-    unsigned char  _pad10[0x34 - 0x10];
+-    CCharString    SessionID;                        // +0x34
+-    unsigned char  _pad38[0x54 - 0x38];
+-    long           TaskState;                        // +0x54
+-    ENetworkSuccess ResetAndOpenHTTPAndPrepareRequest(const LHString& request, const CCharString& key, bool flag);   // 0x0055F710
+-    ENetworkSuccess UpdateTransaction();             // 0x0055FB80
+-    int GetDecryptedDocument(LHStringVector& lines, const CCharString& key);   // 0x00560BB0
+-    private:
+-    CCharString GetCachedClanLogosAsString();
+-    public:
+-        // 0x0055E850
+-    CCharString GetSignedInUserName() { CWideString name = CUserProfileManager::Get().SignedInUserName; return ((CWideString*)&name)->ToCharString(); }
+-    FABLE_FORCEINLINE bool OpenRequest(const CCharString& request)
+-    {
+-        LHString text(request.c_str());
+-        CCharString key("THIS-ISMY-VALI-DCDK-EYOH-YESI-TISM", -1);
+-        return ResetAndOpenHTTPAndPrepareRequest(text, key, false) == NETWORK_BUSY;
+-    }
+-    static CCharString GetHeader() { return CCharString("Fable1.5\r\nVersion 1\r\n", -1); }
+-    private:
+-    ENetworkSuccess DownloadMyClansLogos();
+-    public:
+-};
+-
+-#pragma auto_inline(off)
+-__declspec(noinline) int CTCHeroOnlineScoreboard::GetDecryptedDocument(LHStringVector& lines, const CCharString& key)
+-{
+-    if (key.PStringData == 0)
+-        lines.m_pFinish = lines.m_pStart;
+-    return (int)(lines.m_pFinish - lines.m_pStart);
+-}
+-__declspec(noinline) LHStringVector::~LHStringVector()
+-{
+-    for (LHString* p = m_pStart; p != m_pFinish; ++p)
+-        p->~LHString();
+-    if (m_pStart)
+-        free(m_pStart);
+-}
+-__declspec(noinline) bool operator!=(const LHString& left, const char* right)
+-{
+-    return strcmp(left.c_str(), right) != 0;
+-}
+-__declspec(noinline) void LHString::Initialise(const char* first, const char* last, const CStringAllocator&)
+-{
+-    m_pStart = (char*)first;
+-    m_pFinish = (char*)last;
+-    m_pEndOfStorage = (char*)last;
+-}
+-#pragma auto_inline(on)
+-
+-CTCHeroOnlineScoreboard::ENetworkSuccess CTCHeroOnlineScoreboard::DownloadMyClansLogos()
+-{
+-    if (TaskState == 100 || TaskState == 101) {
+-        CCharString request = GetHeader() + CCharString("DOWNLOAD_CLAN_LOGOS\r\n", -1) + GetSignedInUserName() + "\r\n" + SessionID + "\r\n" + GetCachedClanLogosAsString();
+-        bool busy = OpenRequest(request);
+-        if (busy)
+-            return NETWORK_BUSY;
+-    }
+-    ENetworkSuccess result = UpdateTransaction();
+-    if (result == NETWORK_SUCCESS) {
+-        LHStringVector lines;
+-        int count;
+-        {
+-            CCharString key("THIS-ISMY-VALI-DCDK-EYOH-YESI-TISM", -1);
+-            count = GetDecryptedDocument(lines, key);
+-        }
+-        if (count > 0) {
+-            if (lines[0] != "SID:OK")
+-                return NETWORK_BUSY;
+-            for (int i = 1; i < count; ) {
+-                long clanId = GFCharStringToInt(lines[i++].c_str());
+-                long logoId = GFCharStringToInt(lines[i++].c_str());
+-                long size = GFCharStringToInt(lines[i++].c_str());
+-                CWideString path = GetSaveDir() + L"ClanData\\";
+-                path += IntToWideString(clanId);
+-                path += L"\\logo.";
+-                path += IntToWideString(logoId);
+-                path += L".jpg";
+-                CDiskFileWin32 file(path, FILE_ACCESS_WRITE, 2);
+-                file.Write(lines[i].c_str(), size, 0);
+-                i++;
+-            }
+-        }
+-        PHttp.reset();
+-    }
+-    return result;
+-}
+\ No newline at end of file
++// B_LHSTRING_1 (2026-12-22): Ego_r.pdb and FableWin.pdb have this function in the object of LogOnToRegistrationServer (0x00560D00). Its body is in that file; the row is that file. Bytes unchanged.
++#include "../src/compiled/00/56/CTCHeroOnlineScoreboard_LogOnToRegistrationServer_00560d00.cpp"
+diff --git a/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_DownloadScoreboardForSelectedClan_00563480.cpp b/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_DownloadScoreboardForSelectedClan_00563480.cpp
+index ef169b997c..3172e44f2e 100644
+--- a/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_DownloadScoreboardForSelectedClan_00563480.cpp
++++ b/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_DownloadScoreboardForSelectedClan_00563480.cpp
+@@ -1,209 +1,6 @@
+-// CTCHeroOnlineScoreboard::DownloadScoreboardForSelectedClan -- download per-activity clan records.
+-// Grade: MASKED_MATCH_PENDING_AUDIT(1178/1178); all364 instructions match.
+-// Original ENetworkSuccess values: success1000, failure1001, pending1002. Original private leaf, class/member names and enum fields.
+-// Full byte/ABI/helper-debt evidence and independent behavior fixture are retained alongside this source.
++// CTCHeroOnlineScoreboard::DownloadScoreboardForSelectedClan() -- when idle, sends DOWNLOAD_SCOREBOARD for the signed-in user, session and selected clan; then steps the transaction and, on success, decrypts the reply and fills the downloaded scoreboard, one list of (score, player) per activity
+ // Flags: /Gr
+ // Leaf: ?DownloadScoreboardForSelectedClan@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ
+-#include "fable_compiler.h"
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_PASS22_CCHARSTRING_GETASCHARARRAY_ORIGINAL_IFELSE
+-#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+-#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
+-#define FABLE_RETAIL_CWIDESTRING
+-#define FABLE_RETAIL_CTCBASE
+-#define FABLE_RETAIL_STLP_VECTOR_SWAP
+-#define FABLE_RETAIL_STLP_STRING_SCOREBOARD
+-#define FABLE_RETAIL_STLP_STRING_FIND
+-#define FABLE_RETAIL_PASS22_SCOREBOARD_ORIGINAL_SEARCH
+-#define FABLE_RETAIL_PASS22_SCOREBOARD_ORIGINAL_EXPLODE
+-#define FABLE_RETAIL_STLP_VECTOR_C
+-#define FABLE_RETAIL_STLP_FILL_CHAR
+-#define FABLE_RETAIL_PASS22_SCOREBOARD_COPY_BACKWARD_ORIGINAL
+-#define FABLE_RETAIL_PASS22_SCOREBOARD_ORIGINAL_OVERFLOW_SCOPE
+-#define FABLE_RETAIL_STLP_VECTOR
+-#define FABLE_RETAIL_STLP_LIST
+-#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
+-#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_ORIGINAL_ALIASES_PASS22
+-#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_NETWORK
+-#define FABLE_RETAIL_CUSERPROFILEMANAGER_SCOREBOARD
+-#define FABLE_RETAIL_SCOPED_PTR
+-#define FABLE_RETAIL_SCOPED_PTR_RESET
+-#define FABLE_RETAIL_LHHTTP2
+-#define FABLE_RETAIL_LHHTTP2_SCOREBOARD
+-#define FABLE_RETAIL_LHHTTP2_DOCUMENT
+-#include "engine/CTCHeroOnlineScoreboard.h"
+-#include "stlport/fable_string_bodies.h"
+-
+-void* __cdecl operator new[](unsigned int);
+-void __cdecl operator delete[](void*) throw();
+-
+-long FABLE_FASTCALL GFCharStringToInt(const CCharString&);
+-float FABLE_FASTCALL GFCharStringToFloat(const CCharString&);
+-// Inline-budget: native00563480 calls only the score-pair append. Keep this
+-// actual STLport body visible without suppressing the string appends in Explode.
+-#pragma auto_inline(off)
+-namespace std {
+-template<> void vector<pair<float,CWideString> >::push_back(const pair<float,CWideString>& x)
+-{
+-    if(this->_M_finish != this->_M_end_of_storage._M_data) {
+-        _Construct(this->_M_finish,x);
+-        ++this->_M_finish;
+-    }
+-    else
+-        _M_insert_overflow(this->_M_finish,x,_IsPODType(),1UL,true);
+-}
+-}
+-#pragma auto_inline(on)
+-
+-namespace std {
+-// STLport4.6.2 _algo.h original declaration; native score-pair instance005671C0.
+-template<class I,class J> inline void iter_swap(I a,J b) { swap(*a,*b); }
+-template<class R> inline void FABLE_FASTCALL __reverse(R first,R last,const random_access_iterator_tag&) {
+-    for(;first<last;++first) iter_swap(first,--last);
+-}
+-template<class R> inline void reverse(R first,R last) { __reverse(first,last,random_access_iterator_tag()); }
+-}
+-
+-namespace {
+-// Complete original anonymous helpers, recovered from both typed PDB records and donor/native instructions.
+-void FABLE_FASTCALL EncipherMorsel(unsigned long* v,unsigned long* w,unsigned long* k)
+-{
+-    unsigned long v0=v[0],v1=v[1],sum=0,delta=0x9e3779b9;
+-    for(unsigned long i=0;i<32;++i) {
+-        v0+=(((v1<<4)^(v1>>5))+v1)^(sum+k[sum&3]);
+-        sum+=delta;
+-        v1+=(((v0<<4)^(v0>>5))+v0)^(sum+k[(sum>>11)&3]);
+-    }
+-    w[0]=v0;w[1]=v1;
+-}
+-void FABLE_FASTCALL DecipherMorsel(unsigned long* v,unsigned long* w,unsigned long* k)
+-{
+-    unsigned long v0=v[0],v1=v[1],sum=0xc6ef3720,delta=0x9e3779b9;
+-    for(unsigned long i=0;i<32;++i) {
+-        v1-=(((v0<<4)^(v0>>5))+v0)^(sum+k[(sum>>11)&3]);
+-        sum-=delta;
+-        v0-=(((v1<<4)^(v1>>5))+v1)^(sum+k[sum&3]);
+-    }
+-    w[0]=v0;w[1]=v1;
+-}
+-int FABLE_FASTCALL CryptoMatic(const char* data,char* enc,int dlen,const char* key,char mode)
+-{
+-    unsigned long keylength=strlen(key);
+-    char* keycopy=new char[keylength+1];
+-    unsigned long cryptuse[4]={0xaa9c,0xccc3,0xffcf,0xbbbb};
+-    long t=4;
+-    int retsize=0;
+-    memset(keycopy,0,keylength+1);
+-    for(int c=0;c<keylength;++c)
+-        keycopy[c]=(char)(key[keylength-c]*(c+1));
+-    cryptuse[2]=keycopy[1];
+-    cryptuse[3]=keycopy[0];
+-    cryptuse[1]=keycopy[2];
+-    cryptuse[0]=keycopy[3];
+-    char* oldenc=enc;
+-    if(mode==0) {
+-        memcpy(enc,&dlen,4);enc+=4;
+-    } else {
+-        memcpy(&retsize,data,4);
+-        if(retsize>dlen+10) {
+-            int mod=dlen%8;
+-            dlen-=mod;
+-            retsize=dlen;
+-        }
+-        data+=4;dlen-=4;
+-    }
+-    for(;dlen>=8;dlen-=8) {
+-        if(mode==0)EncipherMorsel((unsigned long*)data,(unsigned long*)enc,cryptuse);
+-        else DecipherMorsel((unsigned long*)data,(unsigned long*)enc,cryptuse);
+-        data+=8;enc+=8;
+-        if(t>=keylength)t=0;
+-        cryptuse[0]+=keycopy[t++];
+-        if(t>=keylength)t=0;
+-        cryptuse[1]-=keycopy[t++];
+-        if(t>=keylength)t=0;
+-        cryptuse[2]+=keycopy[t++];
+-        if(t>=keylength)t=0;
+-        cryptuse[3]-=keycopy[t++];
+-    }
+-    if(dlen>0) {
+-        unsigned long indata[2]={0,0};
+-        memcpy(indata,data,dlen);
+-        if(mode==0)EncipherMorsel(indata,(unsigned long*)enc,cryptuse);
+-        else DecipherMorsel(indata,(unsigned long*)enc,cryptuse);
+-        enc+=8;
+-    }
+-    if(mode==0)retsize=enc-oldenc;
+-    delete[] keycopy;
+-    return retsize;
+-}
+-
+-int FABLE_FASTCALL Explode(std::string& input,const std::string& token,std::vector<std::string>& ret)
+-{
+-    unsigned int startpos=0;
+-    unsigned int findpos=0;
+-    do {
+-        findpos=input.find(token,startpos);
+-        if(findpos!=std::string::npos) {
+-            std::string newstr=input.substr(startpos,findpos-startpos);
+-            ret.push_back(newstr);
+-            startpos=findpos+token.length();
+-        }
+-    } while(findpos!=std::string::npos);
+-    return ret.size();
+-}
+-}
+-
+-int CTCHeroOnlineScoreboard::GetDecryptedDocument(std::vector<std::string>& r_decrypted_lines,const CCharString& key)
+-{
+-    unsigned long docsize=PHttp->GetDocumentSize();
+-    if(docsize!=0) {
+-        std::vector<char> encrypted_doc(docsize+1,0);
+-        PHttp->GetDocument(&encrypted_doc[0]);
+-        std::vector<char> decrypted_doc;
+-        decrypted_doc.resize(docsize+1);
+-        int decrypted_size=CryptoMatic(&encrypted_doc[0],&decrypted_doc[0],docsize,key.GetAsCharArray(),1);
+-        std::string doc_str(decrypted_doc.begin(),decrypted_doc.end());
+-        int count=Explode(doc_str,std::string("\r\n"),r_decrypted_lines);
+-        return count;
+-    }
+-    return -1;
+-}
+-
+-CTCHeroOnlineScoreboard::ENetworkSuccess CTCHeroOnlineScoreboard::DownloadScoreboardForSelectedClan()
+-{
+-    ENetworkSuccess result;
+-    if (TaskState == 100 || TaskState == 101) {
+-        CCharString req = GetGameIdent() + CCharString("DOWNLOAD_SCOREBOARD\r\n") + GetSignedInUserName() + "\r\n" + SessionID + "\r\n" + SelectedClan.ToCharString() + "\r\n";
+-        if(ResetAndOpenHTTPAndPrepareRequest(req.GetAsCharArray(),GetCDKey(),false)==ENS_FAILURE)
+-            return ENS_FAILURE;
+-    }
+-    result = UpdateTransaction();
+-    if (result == ENS_SUCCESS) {
+-        std::vector<std::string> lines;
+-        int count = GetDecryptedDocument(lines, GetCDKey());
+-        if (count > 0) {
+-            if (lines[0] != "SID:OK")
+-                return ENS_FAILURE;
+-            TOnlineTopScoresInSingleEvent event_results[OSA_NUM_ACTIVITIES];
+-            for (int i = 1; i < count; ) {
+-                EOnlineScoreboardActivity activity_enum = static_cast<EOnlineScoreboardActivity>(GFCharStringToInt(lines[i++].c_str()));
+-                TActivityScore score = GFCharStringToFloat(lines[i++].c_str());
+-                std::string scoring_player = lines[i++];
+-                std::string empty_line = lines[i++];
+-                TOnlineSingleScore single_score;
+-                single_score.first = score;
+-                single_score.second = CCharString(scoring_player.c_str()).ToWideString();
+-                event_results[activity_enum].push_back(single_score);
+-            }
+-            for (int act = 0; act < OSA_NUM_ACTIVITIES; ++act) {
+-                if (!event_results[act].empty() && ActivityInfo[act].LowerIsBetter)
+-                    std::reverse(event_results[act].begin(),event_results[act].end());
+-                TOnlineTopScoresInSingleEvent& top_scores_in_this_activity=event_results[act];
+-                EOnlineScoreboardActivity act_enum=static_cast<EOnlineScoreboardActivity>(act);
+-                DownloadedClanScoreboard[act_enum] = top_scores_in_this_activity;
+-            }
+-        }
+-        PHttp.reset();
+-    }
+-    return result;
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00563480, 1178 bytes. ENetworkSuccess: success 1000, failure 1001, pending 1002.
++// B_LHSTRING_1 (2026-12-22): Ego_r.pdb and FableWin.pdb have this function in the object of LogOnToRegistrationServer (0x00560D00). Its body is in that file; the row is that file. Bytes unchanged.
++#include "../src/compiled/00/56/CTCHeroOnlineScoreboard_LogOnToRegistrationServer_00560d00.cpp"
+diff --git a/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_LogOnToRegistrationServer_00560d00.cpp b/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_LogOnToRegistrationServer_00560d00.cpp
+index 448d01fba4..05a8db89fd 100644
+--- a/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_LogOnToRegistrationServer_00560d00.cpp
++++ b/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_LogOnToRegistrationServer_00560d00.cpp
+@@ -1,6 +1,8 @@
+ // 00560d00 CTCHeroOnlineScoreboard::LogOnToRegistrationServer
+ // Leaf: ?LogOnToRegistrationServer@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@AAVCCharString@@@Z
+ // Flags: /Gr
++// B_LHSTRING_1 (2026-12-22): the file also holds ReplaceDoubleApostrophes (0x0055ECB0), UploadPlayerScores (0x00561450), DownloadListOfMyClans (0x005615C0), DownloadMyClansLogos (0x00561980), DownloadLogosForThisClansMembers (0x005621B0),
++// DownloadScoreboardForSelectedClan (0x00563480), ResetAndOpenHTTPAndPrepareRequest (0x0055F710) and Close (0x00562E70), functions of the same object in Ego_r.pdb and FableWin.pdb; their rows include it.
+ // FableWin and Ego_r name the private member. FableWin's original local scopes put the transaction result after both response branches.
+ #define FABLE_RETAIL_STLP_STRING_RANGE_ERASE_PASS28
+ #define FABLE_RETAIL_CTCBASE
+@@ -29,14 +31,35 @@
+ #define FABLE_RETAIL_LHHTTP2_GETHEADER
+ #define FABLE_RETAIL_LHHTTP2_RECEIVEDOCUMENT
+ #define FABLE_RETAIL_PASS22_CCHARSTRING_GETASCHARARRAY_ORIGINAL_IFELSE
++#define FABLE_RETAIL_CAFILE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
++#define FABLE_RETAIL_CDISKFILEWIN32
++#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CACHEDLOGOS
++#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CLAN_CTORS
++#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CLAN_REQUESTS
++#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_ORIGINAL_ALIASES_PASS22
++#define FABLE_RETAIL_NRESOURCEDIRECTORYNAMES_SCOREBOARDIMAGECACHEDIR
++#define FABLE_RETAIL_PASS22_SCOREBOARD_COPY_BACKWARD_ORIGINAL
++#define FABLE_RETAIL_PASS22_SCOREBOARD_ORIGINAL_OVERFLOW_SCOPE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_STRING_NE_CSTR_NOINLINE
++#define FABLE_RETAIL_STLP_STRING_SCOREBOARD
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_SWAP
++#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CLOSE
++#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CLEARSCOREBOARD
+ #include "fable_compiler.h"
+ #include "engine/CTCHeroOnlineScoreboard.h"
+ #include "stlport/fable_string_bodies.h"
+ #include "engine/LHHttpHeaderStatus.h"
++#include "engine/CDiskFileWin32.h"
++#include "engine/GFIntToWideString.h"
++#include "fable_resource_directories.h"
+ 
+ CCharString FABLE_FASTCALL operator+(const CCharString&, const char*);
+ CCharString FABLE_FASTCALL operator+(const CCharString&, const CCharString&);
+ long FABLE_FASTCALL GFCharStringToInt(const CCharString&);
++float FABLE_FASTCALL GFCharStringToFloat(const CCharString&);
+ 
+ inline CCharString::operator const char*() const { return GetAsCharArray(); }
+ 
+@@ -309,4 +332,256 @@ CTCHeroOnlineScoreboard::ENetworkSuccess CTCHeroOnlineScoreboard::LogOnToRegistr
+         error_message_tag = "TEXT_GUI_SCOREBOARD_ERROR_GENERAL_NETWORK";
+     }
+     return result;
+-}
+\ No newline at end of file
++}
++
++namespace std {
++// STLport4.6.2 _algo.h original declaration; native score-pair instance005671C0.
++template<class I,class J> inline void iter_swap(I a,J b) { swap(*a,*b); }
++template<class R> inline void FABLE_FASTCALL __reverse(R first,R last,const random_access_iterator_tag&) {
++    for(;first<last;++first) iter_swap(first,--last);
++}
++template<class R> inline void reverse(R first,R last) { __reverse(first,last,random_access_iterator_tag()); }
++}
++#pragma auto_inline(off)
++namespace std {
++template<> void vector<pair<float,CWideString> >::push_back(const pair<float,CWideString>& x)
++{
++    if(this->_M_finish != this->_M_end_of_storage._M_data) {
++        _Construct(this->_M_finish,x);
++        ++this->_M_finish;
++    }
++    else
++        _M_insert_overflow(this->_M_finish,x,_IsPODType(),1UL,true);
++}
++}
++#pragma auto_inline(on)
++
++namespace {
++// 0x0055ECB0: every "''" collapsed to "'"
++std::basic_string<char> __fastcall ReplaceDoubleApostrophes(const std::basic_string<char>& in)
++{
++    CCharString text(in.c_str());
++    {
++        CCharString replacement("'");
++        CCharString search("''");
++        CCharString result;
++        char* head = (char*)text.GetAsCharArray();
++        const char* pattern = search.GetAsCharArray();
++        char* found = strstr(head, pattern);
++        while (found) {
++            *found = 0;
++            found += strlen(pattern);
++            result += CCharString(head);
++            result += replacement;
++            head = found;
++            found = strstr(found, pattern);
++        }
++        result += CCharString(head);
++        text = result;
++    }
++    return std::basic_string<char>(text.GetAsCharArray());
++}
++}
++
++// 0x00561450
++CTCHeroOnlineScoreboard::ENetworkSuccess CTCHeroOnlineScoreboard::UploadPlayerScores()
++{
++    if (TaskState == 100 || TaskState == 101) {
++        if (ResetAndOpenHTTPAndPrepareRequest(CreateStringFromMyScores().GetAsCharArray(), GetCDKey(), false) == ENS_FAILURE)
++            return ENS_FAILURE;
++    }
++    ENetworkSuccess result = UpdateTransaction();
++    if (result == ENS_SUCCESS) {
++        std::vector<std::string> lines;
++        int count = GetDecryptedDocument(lines, GetCDKey());
++        if (count > 0) {
++            if (lines[0] != "SID:OK")
++                return ENS_FAILURE;
++        }
++        PHttp.reset();
++    }
++    return result;
++}
++
++// 0x005615C0
++CTCHeroOnlineScoreboard::ENetworkSuccess CTCHeroOnlineScoreboard::DownloadListOfMyClans()
++{
++    if (TaskState == 100 || TaskState == 101) {
++        CCharString req = GetGameIdent() + CCharString("DOWNLOAD_CLAN_LIST\r\n") + GetSignedInUserName() + "\r\n" + SessionID + "\r\n";
++        if (ResetAndOpenHTTPAndPrepareRequest(req.GetAsCharArray(), GetCDKey(), false) == ENS_FAILURE)
++            return ENS_FAILURE;
++    }
++    ENetworkSuccess result = UpdateTransaction();
++    if (result == ENS_SUCCESS) {
++        std::vector<std::string> lines;
++        int count = GetDecryptedDocument(lines, GetCDKey());
++        if (count > 0) {
++            if (lines[0] != "SID:OK")
++                return ENS_FAILURE;
++            for (int i = 1; i < count; ) {
++                std::string name = ReplaceDoubleApostrophes(lines[i++]);
++                long id = GFCharStringToInt(lines[i++].c_str());
++                std::string description = ReplaceDoubleApostrophes(lines[i++]);
++                CClanInfo info;
++                info.Name = CCharString(name.c_str()).ToWideString();
++                info.ClanID = id;
++                if (description != "NO_DESCRIPTION")
++                    info.Description = CCharString(description.c_str()).ToWideString();
++                MyClans.push_back(info);
++            }
++        }
++        PHttp.reset();
++    }
++    return result;
++}
++
++// 0x00561980
++CTCHeroOnlineScoreboard::ENetworkSuccess CTCHeroOnlineScoreboard::DownloadMyClansLogos()
++{
++    if (TaskState == 100 || TaskState == 101) {
++        CCharString req = GetGameIdent() + CCharString("DOWNLOAD_CLAN_LOGOS\r\n") + GetSignedInUserName() + "\r\n" + SessionID + "\r\n" + GetCachedClanLogosAsString();
++        if (ResetAndOpenHTTPAndPrepareRequest(req.GetAsCharArray(), GetCDKey(), false) == ENS_FAILURE)
++            return ENS_FAILURE;
++    }
++    ENetworkSuccess result = UpdateTransaction();
++    if (result == ENS_SUCCESS) {
++        std::vector<std::string> lines;
++        int count = GetDecryptedDocument(lines, GetCDKey());
++        if (count > 0) {
++            if (lines[0] != "SID:OK")
++                return ENS_FAILURE;
++            for (int i = 1; i < count; ) {
++                long owner_id = GFCharStringToInt(lines[i++].c_str());
++                long logo_id = GFCharStringToInt(lines[i++].c_str());
++                long size = GFCharStringToInt(lines[i++].c_str());
++                CWideString path = NResourceDirectoryNames::GetScoreboardImageCacheDir() + L"ClanData\\";
++                path += GFIntToWideString(owner_id);
++                path += L"\\logo.";
++                path += GFIntToWideString(logo_id);
++                path += L".jpg";
++                CDiskFileWin32 file(path, FILE_ACCESS_CREATE, 2);
++                file.Write(lines[i].c_str(), size, 0);
++                i++;
++            }
++        }
++        PHttp.reset();
++    }
++    return result;
++}
++
++// 0x005621B0
++CTCHeroOnlineScoreboard::ENetworkSuccess CTCHeroOnlineScoreboard::DownloadLogosForThisClansMembers()
++{
++    if (TaskState == 100 || TaskState == 101) {
++        CCharString req = GetGameIdent() + CCharString("DOWNLOAD_MEMBER_LOGOS\r\n") + GetSignedInUserName() + "\r\n" + SessionID + "\r\n" + GetCachedMemberLogosAsString();
++        if (ResetAndOpenHTTPAndPrepareRequest(req.GetAsCharArray(), GetCDKey(), false) == ENS_FAILURE)
++            return ENS_FAILURE;
++    }
++    ENetworkSuccess result = UpdateTransaction();
++    if (result == ENS_SUCCESS) {
++        std::vector<std::string> lines;
++        int count = GetDecryptedDocument(lines, GetCDKey());
++        if (count > 0) {
++            if (lines[0] != "SID:OK")
++                return ENS_FAILURE;
++            for (int i = 1; i < count; ) {
++                long owner_id = GFCharStringToInt(lines[i++].c_str());
++                long logo_id = GFCharStringToInt(lines[i++].c_str());
++                long size = GFCharStringToInt(lines[i++].c_str());
++                CWideString path = NResourceDirectoryNames::GetScoreboardImageCacheDir() + L"MemberData\\";
++                path += GFIntToWideString(owner_id);
++                path += L"\\logo.";
++                path += GFIntToWideString(logo_id);
++                path += L".jpg";
++                CDiskFileWin32 file(path, FILE_ACCESS_CREATE, 2);
++                file.Write(lines[i].c_str(), size, 0);
++                i++;
++            }
++        }
++        PHttp.reset();
++    }
++    return result;
++}
++
++// 0x00563480
++CTCHeroOnlineScoreboard::ENetworkSuccess CTCHeroOnlineScoreboard::DownloadScoreboardForSelectedClan()
++{
++    ENetworkSuccess result;
++    if (TaskState == 100 || TaskState == 101) {
++        CCharString req = GetGameIdent() + CCharString("DOWNLOAD_SCOREBOARD\r\n") + GetSignedInUserName() + "\r\n" + SessionID + "\r\n" + SelectedClan.ToCharString() + "\r\n";
++        if(ResetAndOpenHTTPAndPrepareRequest(req.GetAsCharArray(),GetCDKey(),false)==ENS_FAILURE)
++            return ENS_FAILURE;
++    }
++    result = UpdateTransaction();
++    if (result == ENS_SUCCESS) {
++        std::vector<std::string> lines;
++        int count = GetDecryptedDocument(lines, GetCDKey());
++        if (count > 0) {
++            if (lines[0] != "SID:OK")
++                return ENS_FAILURE;
++            TOnlineTopScoresInSingleEvent event_results[OSA_NUM_ACTIVITIES];
++            for (int i = 1; i < count; ) {
++                EOnlineScoreboardActivity activity_enum = static_cast<EOnlineScoreboardActivity>(GFCharStringToInt(lines[i++].c_str()));
++                TActivityScore score = GFCharStringToFloat(lines[i++].c_str());
++                std::string scoring_player = lines[i++];
++                std::string empty_line = lines[i++];
++                TOnlineSingleScore single_score;
++                single_score.first = score;
++                single_score.second = CCharString(scoring_player.c_str()).ToWideString();
++                event_results[activity_enum].push_back(single_score);
++            }
++            for (int act = 0; act < OSA_NUM_ACTIVITIES; ++act) {
++                if (!event_results[act].empty() && ActivityInfo[act].LowerIsBetter)
++                    std::reverse(event_results[act].begin(),event_results[act].end());
++                TOnlineTopScoresInSingleEvent& top_scores_in_this_activity=event_results[act];
++                EOnlineScoreboardActivity act_enum=static_cast<EOnlineScoreboardActivity>(act);
++                DownloadedClanScoreboard[act_enum] = top_scores_in_this_activity;
++            }
++        }
++        PHttp.reset();
++    }
++    return result;
++}
++
++extern CCharString ConsoleVarScoreboardServerIPAddress;                  // 0x013B8AF0
++extern CCharString ConsoleVarServerScoresAgent;                    // 0x013B8AF4
++
++// 0x0055F710
++CTCHeroOnlineScoreboard::ENetworkSuccess CTCHeroOnlineScoreboard::ResetAndOpenHTTPAndPrepareRequest(const std::string& body_text, const CCharString& enc_key, bool login_packet)
++{
++    PHttp.reset(new LHNetworkLib::LHHttp2);
++    PHttp->SetProxySettings(CUserProfileManager::Get().GetScoreboardProxyIp().ToCharString().GetAsCharArray(),
++                            (unsigned short)CUserProfileManager::Get().GetScoreboardProxyPort());
++    if (PHttp->SetConnectionDetails(ConsoleVarScoreboardServerIPAddress.GetAsCharArray(), (unsigned short)CUserProfileManager::Get().GetScoreboardServerPort()) != LHNetworkLib::LH_OK)
++    {
++        return ENS_FAILURE;
++    }
++
++    LHNetworkLib::LHHttpHeaders hdr;
++    hdr.AddHeader("X-LH-Username", GetSignedInUserName().GetAsCharArray());
++    if (login_packet)
++    {
++        hdr.AddHeader("X-LH-Login", "Login");
++    }
++
++    std::vector<char> encrypted_body_text;
++    unsigned int encrypted_buffer_size = body_text.size() + 32;
++    encrypted_body_text.resize(encrypted_buffer_size);
++    int encrypted_data_size = EncryptBuffer(body_text.c_str(), &encrypted_body_text[0], body_text.size(), enc_key.GetAsCharArray());
++    std::string encrypted_string(&encrypted_body_text[0], &encrypted_body_text[0] + encrypted_buffer_size);
++    PHttp->PrepareRequest(LHNetworkLib::POST, ConsoleVarServerScoresAgent.GetAsCharArray(), &hdr, encrypted_string, encrypted_data_size);
++
++    TaskState = 102;
++    return ENS_SUCCESS;
++}
++
++// 0x00562E70
++void CTCHeroOnlineScoreboard::Close()
++{
++    PHttp.reset();
++    ClearScoreboard();
++    ScoreboardState = 0;
++    PConnectingMessage = 0;
++    PConnectingMessage1 = 0;
++    PScoreboardScreen = 0;
++}
+diff --git a/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_UploadPlayerScores_00561450.cpp b/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_UploadPlayerScores_00561450.cpp
+index 9d9feffe7e..a4243c6402 100644
+--- a/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_UploadPlayerScores_00561450.cpp
++++ b/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_UploadPlayerScores_00561450.cpp
+@@ -1,5 +1,6 @@
+ // CTCHeroOnlineScoreboard::UploadPlayerScores() -- when idle or beginning, opens the HTTP request carrying this hero's score string (busy if that is still pending); then steps the transaction and, on success, checks the decrypted reply starts with "SID:OK" (else drops the connection)
+ // Leaf: ?UploadPlayerScores@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ
++// Flags: /Gr
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00561450, 363 bytes (`ret`). Ego_r.pdb
+ // `?UploadPlayerScores@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ`.
+ // Callees: CreateStringFromMyScores @ 0x0055F480 (name from the PDB method list; the by-value CCharString getter),
+@@ -9,109 +10,5 @@
+ // operator!=(const std::string&, const char*) @ 0x00566EA0 (the landed std::operator!= row), ~vector<std::string> @ 0x00569940, LHHttp2::~LHHttp2 @
+ // 0x008410D0, operator delete @ 0x00BFE9BC; the string's inline dtor frees through the CRT free thunk @ 0x00BFEA14.
+ // Layout: PHttp (scoped_ptr<LHHttp2>) +0x0c, TaskState +0x54, as in the landed UpdateTransaction 0x0055FB80.
+-// Shape: the request is opened through a force-inlined helper taking the score string by const reference (descriptive name,
+-// not a PDB method): the by-value CreateStringFromMyScores result is read through the returned pointer (`mov eax,[eax]`)
+-// and outlives the helper's locals, so the destructors run key, request string, score string before `if (busy) return
+-// busy` (flag in bl, zero in ebp). Each key is a named local (built before the argument pushes; the reply key in its own
+-// block so it dies before `count > 0`). The allocator has a user ctor (an empty aggregate default arg stores a byte);
+-// "" is the `data == 0 ? "" : data->str` form (constant loaded before the branch); strlen is the /Oi intrinsic.
+-#include "fable_compiler.h"
+-extern "C" void __cdecl free(void* block);
+-extern "C" unsigned int __cdecl strlen(const char* text);
+-#pragma intrinsic(strlen)
+-
+-class CCharStringData { public: char* m_pString; };
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-    CCharString(const char* text, long length);      // 0x0099EBF0
+-    ~CCharString();                                  // 0x0099EAE0
+-    const char* c_str() const { return PStringData == 0 ? "" : PStringData->m_pString; }
+-};
+-
+-struct CStringAllocator { CStringAllocator() { } };
+-struct LHString {                                    // PDB std::basic_string<char> (12 bytes, malloc-backed)
+-    char* m_pStart;
+-    char* m_pFinish;
+-    char* m_pEndOfStorage;
+-    LHString(const char* text, const CStringAllocator& a = CStringAllocator())
+-        : m_pStart(0), m_pFinish(0), m_pEndOfStorage(0)
+-    {
+-        Initialise(text, text + strlen(text), a);
+-    }
+-    ~LHString() { if (m_pStart) free(m_pStart); }
+-    void Initialise(const char* first, const char* last, const CStringAllocator& a);   // 0x005672D0
+-};
+-bool operator!=(const LHString& left, const char* right);    // 0x00566EA0
+-
+-struct LHStringVector {                              // vector<std::string>
+-    LHString* m_pStart;
+-    LHString* m_pFinish;
+-    LHString* m_pEndOfStorage;
+-    LHStringVector() : m_pStart(0), m_pFinish(0), m_pEndOfStorage(0) { }
+-    ~LHStringVector();                               // 0x00569940
+-    LHString& operator[](int i) { return m_pStart[i]; }
+-};
+-
+-namespace LHNetworkLib {
+-class LHHttp2 { public:
+-    ~LHHttp2();                                      // 0x008410D0
+-};
+-}
+-
+-struct CHttpScopedPtr {
+-    LHNetworkLib::LHHttp2* px;
+-    void reset(LHNetworkLib::LHHttp2* p = 0)
+-    {
+-        LHNetworkLib::LHHttp2* old = px;
+-        px = p;
+-        delete old;
+-    }
+-};
+-
+-class CTCHeroOnlineScoreboard { public:
+-    enum ENetworkSuccess { NETWORK_SUCCESS = 1000, NETWORK_BUSY = 1001, NETWORK_FAILED = 1002 };
+-    void*          __vftable;                        // +0x00
+-    void*          ParentThing;                      // +0x04
+-    long           m_8;                              // +0x08
+-    CHttpScopedPtr PHttp;                            // +0x0c
+-    unsigned char  _pad10[0x54 - 0x10];
+-    long           TaskState;                        // +0x54
+-    private:
+-    CCharString CreateStringFromMyScores();
+-    public:
+-          // 0x0055F480
+-    ENetworkSuccess ResetAndOpenHTTPAndPrepareRequest(const LHString& request, const CCharString& key, bool flag);   // 0x0055F710
+-    ENetworkSuccess UpdateTransaction();             // 0x0055FB80
+-    int GetDecryptedDocument(LHStringVector& lines, const CCharString& key);   // 0x00560BB0
+-    private:
+-    ENetworkSuccess UploadPlayerScores();
+-    public:
+-    FABLE_FORCEINLINE bool OpenUploadRequest(const CCharString& scores)
+-    {
+-        LHString request(scores.c_str());
+-        CCharString key("THIS-ISMY-VALI-DCDK-EYOH-YESI-TISM", -1);
+-        return ResetAndOpenHTTPAndPrepareRequest(request, key, false) == NETWORK_BUSY;
+-    }
+-};
+-
+-CTCHeroOnlineScoreboard::ENetworkSuccess CTCHeroOnlineScoreboard::UploadPlayerScores()
+-{
+-    if (TaskState == 100 || TaskState == 101) {
+-        bool busy = OpenUploadRequest(CreateStringFromMyScores());
+-        if (busy)
+-            return NETWORK_BUSY;
+-    }
+-    ENetworkSuccess result = UpdateTransaction();
+-    if (result == NETWORK_SUCCESS) {
+-        LHStringVector lines;
+-        int count;
+-        {
+-            CCharString key("THIS-ISMY-VALI-DCDK-EYOH-YESI-TISM", -1);
+-            count = GetDecryptedDocument(lines, key);
+-        }
+-        if (count > 0 && lines[0] != "SID:OK")
+-            return NETWORK_BUSY;
+-        PHttp.reset();
+-    }
+-    return result;
+-}
+\ No newline at end of file
++// B_LHSTRING_1 (2026-12-22): Ego_r.pdb and FableWin.pdb have this function in the object of LogOnToRegistrationServer (0x00560D00). Its body is in that file; the row is that file. Bytes unchanged.
++#include "../src/compiled/00/56/CTCHeroOnlineScoreboard_LogOnToRegistrationServer_00560d00.cpp"
+diff --git a/rebuild/src/compiled/00/56/LHNetworkLibLHHttpHeaders_LHHttpHeaders_00569c30.cpp b/rebuild/src/compiled/00/56/LHNetworkLibLHHttpHeaders_LHHttpHeaders_00569c30.cpp
+index 9e98018b2e..5155f29b05 100644
+--- a/rebuild/src/compiled/00/56/LHNetworkLibLHHttpHeaders_LHHttpHeaders_00569c30.cpp
++++ b/rebuild/src/compiled/00/56/LHNetworkLibLHHttpHeaders_LHHttpHeaders_00569c30.cpp
+@@ -1,6 +1,7 @@
+ // LHNetworkLib::LHHttpHeaders::~LHHttpHeaders() -- Reset(), then the members in reverse order: HeaderString's block freed, then the
+ //   out-of-line ~vector<string> of HdrDocumentHeader by tail call
+ // Leaf: ??1LHHttpHeaders@LHNetworkLib@@QAE@XZ
++// Flags: /Gr
+ // Naming wave 30 (family lhn): Ego_r.pdb (0x005E03E0) / FableWin.pdb (0x022DE110) ??1LHHttpHeaders@LHNetworkLib@@QAE@XZ; was the descriptive
+ //   CBlockVectorOwner_00569c30 (??1CBlockVectorOwner_00569c30@@QAE@XZ over CBlockVector / CRawBuffer stand-ins).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00569C30, 32 bytes.
+@@ -9,79 +10,5 @@
+ // Layout: retail LHHttpHeaders (Ego_r.pdb names, 12-byte STLport containers): HdrDocumentHeader +0, HeaderString +0xc (as 0x0083FBC0).
+ // Shape: no vtable store = a non-polymorphic class; the user destructor body is the one Reset() call, then the members are destroyed in
+ //   reverse declaration order (the string dtor inline, the vector's out of line).
+-extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
+-
+-namespace std {
+-
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-
+-template <class _CharT> class char_traits { };
+-
+-template <class _Tp, class _Alloc> class _String_base {             // STLport 4.6: 12 bytes
+-public:
+-    ~_String_base() { _M_deallocate_block(); }
+-    void _M_deallocate_block() { _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start); }
+-protected:
+-    _Tp* _M_start;                                          // +0x00
+-    _Tp* _M_finish;                                         // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage; // +0x08
+-};
+-
+-template <class _CharT, class _Traits = char_traits<_CharT>, class _Alloc = allocator<_CharT> >
+-class basic_string : protected _String_base<_CharT, _Alloc> {
+-public:
+-    ~basic_string() { }
+-};
+-
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+-{
+-    for (; __first != __last; ++__first)
+-        _Destroy(&*__first);
+-}
+-
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    ~_Vector_base() {
+-        if (_M_start != 0)
+-            _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+-    }
+-protected:
+-    _Tp* _M_start;                                          // +0x00
+-    _Tp* _M_finish;                                         // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage; // +0x08
+-};
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : protected _Vector_base<_Tp, _Alloc> {
+-public:
+-    ~vector();                                              // 0x00569940 for basic_string<char> (out of line)
+-};
+-
+-}   // namespace std
+-
+-namespace LHNetworkLib {
+-
+-class LHHttpHeaders {
+-public:
+-    std::vector<std::basic_string<char> > HdrDocumentHeader;   // +0x00
+-    std::basic_string<char> HeaderString;                     // +0x0c
+-    void Reset();                                             // 0x0083FBC0
+-    ~LHHttpHeaders();
+-};
+-
+-LHHttpHeaders::~LHHttpHeaders()
+-{
+-    Reset();
+-}
+-
+-}   // namespace LHNetworkLib
+\ No newline at end of file
++// B_LHSTRING_1 (2026-12-22): the destructor is inline in the shared engine/LHHttp2.h; the scoreboard unit, whose ResetAndOpenHTTPAndPrepareRequest (0x0055F710) destroys an LHHttpHeaders, emits its pick-any copy. The row is that file. Bytes unchanged.
++#include "../src/compiled/00/56/CTCHeroOnlineScoreboard_LogOnToRegistrationServer_00560d00.cpp"
+diff --git a/rebuild/src/compiled/00/56/std_operator_00566ea0.cpp b/rebuild/src/compiled/00/56/std_operator_00566ea0.cpp
+index 5dd86c9e35..16e13831ff 100644
+--- a/rebuild/src/compiled/00/56/std_operator_00566ea0.cpp
++++ b/rebuild/src/compiled/00/56/std_operator_00566ea0.cpp
+@@ -1,43 +1,15 @@
+ // std::operator!=(const basic_string& s, const char* text) -- STLport string-vs-C-string inequality: lengths first, then the characters
+-// Leaf: ??9std
++// Leaf: ??$?9DV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00566EA0, 79 bytes, `__cdecl` (`ret`, 10 callers in the scoreboard /
+-//   HTTP code: 0x0056156C.., 0x0083FA1C, 0x008412BA). Label correction: the catalog row "String_Compare" is
+-//   descriptive and the landed caller 0x005615C0 declares this address as operator==, but the body returns
+-//   FALSE when the sizes and bytes agree (`mov eax,1 ; test al,al ; sete cl`): it is STLport's
+-//   `operator!=(const basic_string&, const _CharT*)` = `!(s == text)` with operator== inlined.
++//   HTTP code: 0x0056156C.., 0x0083FA1C, 0x008412BA). It returns FALSE when the sizes and bytes agree
++//   (`mov eax,1 ; test al,al ; sete cl`): STLport's `operator!=(const basic_string&, const _CharT*)` = `!(s == text)`
++//   with operator== inlined.
+ // Callees: none (strlen and memcmp are the /Oi intrinsics: the `inc eax ; test cl,cl` scan and `repe cmpsb`).
+ // Shape: STLport 4.x verbatim: `size_t n = _Traits::length(s2); return s.size() == n &&
+ //   _Traits::compare(s.data(), s2, n) == 0;` inlined under `!`, which leaves the materialised 1/0 then the
+ //   `sete` inversion in both tails.
+-extern "C" unsigned int __cdecl strlen(const char* text);
+-extern "C" int __cdecl memcmp(const void* a, const void* b, unsigned int size);
+-#pragma intrinsic(strlen, memcmp)
++// B_LHSTRING_1 (2026-12-22): the explicit instance of the shared header's body, under the name every caller binds. Bytes unchanged.
++#include "fable_compiler.h"
++#include "stlport/fable_string.h"
+ 
+-namespace std {
+-
+-struct char_traits_char {
+-    static unsigned int length(const char* __s) { return strlen(__s); }
+-    static int compare(const char* __s1, const char* __s2, unsigned int __n) { return memcmp(__s1, __s2, __n); }
+-};
+-
+-class basic_string {
+-public:
+-    char* _M_start;
+-    char* _M_finish;
+-    char* _M_end_of_storage;
+-    unsigned int size() const { return _M_finish - _M_start; }
+-    const char* data() const { return _M_start; }
+-};
+-
+-inline bool operator==(const basic_string& __s, const char* __s2)
+-{
+-    unsigned int __n = char_traits_char::length(__s2);
+-    return __s.size() == __n && char_traits_char::compare(__s.data(), __s2, __n) == 0;
+-}
+-
+-bool operator!=(const basic_string& __s, const char* __s2)
+-{
+-    return !(__s == __s2);
+-}
+-
+-}
+\ No newline at end of file
++template bool std::operator!=(const std::basic_string<char>& s, const char* c);
+diff --git a/rebuild/src/compiled/00/56/stdlistCClanInfo_insert_00567790.cpp b/rebuild/src/compiled/00/56/stdlistCClanInfo_insert_00567790.cpp
+index e6703b496e..7472ac17b4 100644
+--- a/rebuild/src/compiled/00/56/stdlistCClanInfo_insert_00567790.cpp
++++ b/rebuild/src/compiled/00/56/stdlistCClanInfo_insert_00567790.cpp
+@@ -1,5 +1,5 @@
+ // std::list<CClanInfo>::insert(iterator pos, const CClanInfo& x) -- STLport list insert: malloc a 0x1C-byte node, copy-construct the clan record (CTCHeroOnlineScoreboard::CClanInfo) into it, link it in front of pos and return an iterator to it
+-// Leaf: ?insert@
++// Leaf: ?insert@?$list@VCClanInfo@CTCHeroOnlineScoreboard@@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00567790, 99 bytes, thiscall `ret 0Ch` with `this` unused (hidden iterator
+ //   result, the by-value iterator, the element reference). Callers: CTCHeroOnlineScoreboard::DownloadListOfMyClans
+ //   0x005615C0 (landed; it names this address list<CClanInfo>::insert, push_back on MyClans) and 0x00567F71. The
+@@ -11,80 +11,14 @@
+ // Shape: the landed STLport insert (0x005355C0): `_Node* tmp = _M_create_node(x)` (placement new, null test on
+ //   &tmp->_M_data), link before pos, `return iterator(tmp)` through the hidden pointer (iterator has user ctors).
+ //   The record's memberwise copy is inline in source member order.
+-extern "C" void* __cdecl malloc(unsigned int size);                              // 0x00BFEA0E
+-
+-inline void* operator new(unsigned int, void* p) { return p; }
+-
+-class CWideStringData;
+-class CWideString { public:
+-    CWideStringData* PStringData;
+-    CWideString(const CWideString& other);              // 0x0099B720
+-};
+-
+-class CCharStringData;
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-    CCharString(const CCharString& other);              // 0x0099EC30
+-};
+-
+-class CTCHeroOnlineScoreboard {
+-public:
+-    class CClanInfo { public:                                  // 0x14
+-        CWideString Name;                               // +0x00
+-        long        ClanID;                             // +0x04
+-        CWideString Description;                        // +0x08
+-        CCharString HomePageURL;                        // +0x0C
+-        int         NumMembers;                         // +0x10
+-    };
+-};
+-
+-namespace std {
+-
+-struct _List_node_base {
+-    _List_node_base* _M_next;
+-    _List_node_base* _M_prev;
+-};
+-
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;
+-};
+-
+-template <class _Tp> struct _List_iterator {
+-    _List_node_base* _M_node;
+-    _List_iterator(_List_node_base* __x) : _M_node(__x) { }
+-    _List_iterator(const _List_iterator& __x) : _M_node(__x._M_node) { }
+-};
+-
+-template <class _Tp> class list {
+-public:
+-    typedef _List_node<_Tp>     _Node;
+-    typedef _List_iterator<_Tp> iterator;
+-
+-    _List_node_base* _M_node;                           // the sentinel (retail list = one pointer)
+-
+-    _Node* _M_create_node(const _Tp& __x)
+-    {
+-        _Node* __p = (_Node*)malloc(sizeof(_Node));
+-        new (&__p->_M_data) _Tp(__x);
+-        return __p;
+-    }
+-
+-    iterator insert(iterator __position, const _Tp& __x);
+-};
+-
+-template <class _Tp>
+-typename list<_Tp>::iterator list<_Tp>::insert(iterator __position, const _Tp& __x)
+-{
+-    _Node* __tmp = _M_create_node(__x);
+-    _List_node_base* __n = __position._M_node;
+-    _List_node_base* __p = __n->_M_prev;
+-    __tmp->_M_next = __n;
+-    __tmp->_M_prev = __p;
+-    __p->_M_next = __tmp;
+-    __n->_M_prev = __tmp;
+-    return iterator(__tmp);
+-}
+-
+-template class list<CTCHeroOnlineScoreboard::CClanInfo>;
+-
+-}
+\ No newline at end of file
++// B_LHSTRING_1 (2026-12-22): the explicit instance of the shared header's body, under the name DownloadListOfMyClans (0x005615C0) binds. Bytes unchanged.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
++#include "fable_compiler.h"
++#include "engine/CTCHeroOnlineScoreboard.h"
++
++template std::list<CTCHeroOnlineScoreboard::CClanInfo>::iterator std::list<CTCHeroOnlineScoreboard::CClanInfo>::insert(std::list<CTCHeroOnlineScoreboard::CClanInfo>::iterator position, const CTCHeroOnlineScoreboard::CClanInfo& x);
+diff --git a/rebuild/tests/00/56/CTCHeroOnlineScoreboard_GetDecryptedDocument_00560bb0_test.cpp b/rebuild/tests/00/56/CTCHeroOnlineScoreboard_GetDecryptedDocument_00560bb0_test.cpp
+index c51612e327..1c77961cce 100644
+--- a/rebuild/tests/00/56/CTCHeroOnlineScoreboard_GetDecryptedDocument_00560bb0_test.cpp
++++ b/rebuild/tests/00/56/CTCHeroOnlineScoreboard_GetDecryptedDocument_00560bb0_test.cpp
+@@ -33,6 +33,49 @@ extern "C" void __fastcall StubStringDtor(void*) { }
+ #pragma comment(linker, "/alternatename:??H@YI?AVCCharString@@ABV0@PBD@Z=_StubNotReached")
+ #pragma comment(linker, "/alternatename:??H@YI?AVCCharString@@ABV0@0@Z=_StubNotReached")
+ #pragma comment(linker, "/alternatename:?GetAsLowerCase@CCharString@@QBE?AV1@XZ=_StubNotReached")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@XZ=_StubNotReached")
++#pragma comment(linker, "/alternatename:??0CDiskFileWin32@@QAE@ABVCWideString@@W4FileAccessType@@K@Z=_StubNotReached")
++#pragma comment(linker, "/alternatename:??0CWideString@@QAE@XZ=_StubNotReached")
++#pragma comment(linker, "/alternatename:??0LHHttp2@LHNetworkLib@@QAE@XZ=_StubNotReached")
++#pragma comment(linker, "/alternatename:??1CAFile@@UAE@XZ=_StubNotReached")
++#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@ABV0@@Z=_StubNotReached")
++#pragma comment(linker, "/alternatename:??4CWideString@@QAEABV0@ABV0@@Z=_StubNotReached")
++#pragma comment(linker, "/alternatename:??A?$map@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@U?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@4@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@@std@@QAEAAV?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@1@ABW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@Z=_StubNotReached")
++#pragma comment(linker, "/alternatename:??H@YI?AVCWideString@@ABV0@PBG@Z=_StubNotReached")
++#pragma comment(linker, "/alternatename:??YCCharString@@QAEABV0@ABV0@@Z=_StubNotReached")
++#pragma comment(linker, "/alternatename:??YCWideString@@QAEABV0@ABV0@@Z=_StubNotReached")
++#pragma comment(linker, "/alternatename:??YCWideString@@QAEABV0@PBG@Z=_StubNotReached")
++#pragma comment(linker, "/alternatename:??_ECDiskFileWin32@@UAEPAXI@Z=_StubNotReached")
++#pragma comment(linker, "/alternatename:??_GCDiskFileWin32@@UAEPAXI@Z=_StubNotReached")
++#pragma comment(linker, "/alternatename:?AddHeader@LHHttpHeaders@LHNetworkLib@@QAEXABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z=_StubNotReached")
++#pragma comment(linker, "/alternatename:?ClearScoreboard@CTCHeroOnlineScoreboard@@AAEXXZ=_StubNotReached")
++#pragma comment(linker, "/alternatename:?Clone@CDiskFileWin32@@UBEPAVCAFile@@XZ=_StubNotReached")
++#pragma comment(linker, "/alternatename:?Close@CDiskFileWin32@@UAEXXZ=_StubNotReached")
++#pragma comment(linker, "/alternatename:?ConsoleVarScoreboardServerIPAddress@@3VCCharString@@A=_StubNotReached")
++#pragma comment(linker, "/alternatename:?ConsoleVarServerScoresAgent@@3VCCharString@@A=_StubNotReached")
++#pragma comment(linker, "/alternatename:?CreateStringFromMyScores@CTCHeroOnlineScoreboard@@AAE?AVCCharString@@XZ=_StubNotReached")
++#pragma comment(linker, "/alternatename:?GFCharStringToFloat@@YIMABVCCharString@@@Z=_StubNotReached")
++#pragma comment(linker, "/alternatename:?GetAlignment@CAFile@@UBEJXZ=_StubNotReached")
++#pragma comment(linker, "/alternatename:?GetCachedClanLogosAsString@CTCHeroOnlineScoreboard@@AAE?AVCCharString@@XZ=_StubNotReached")
++#pragma comment(linker, "/alternatename:?GetCachedMemberLogosAsString@CTCHeroOnlineScoreboard@@AAE?AVCCharString@@XZ=_StubNotReached")
++#pragma comment(linker, "/alternatename:?GetFileInformation@CDiskFileWin32@@UAE?AVCFileInformation@@XZ=_StubNotReached")
++#pragma comment(linker, "/alternatename:?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ=_StubNotReached")
++#pragma comment(linker, "/alternatename:?GetPosition@CDiskFileWin32@@UBEJXZ=_StubNotReached")
++#pragma comment(linker, "/alternatename:?GetScoreboardImageCacheDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ=_StubNotReached")
++#pragma comment(linker, "/alternatename:?IsIOFinished@CAFile@@UBE_NXZ=_StubNotReached")
++#pragma comment(linker, "/alternatename:?IsOpen@CDiskFileWin32@@UBE_NXZ=_StubNotReached")
++#pragma comment(linker, "/alternatename:?MovePosition@CDiskFileWin32@@UAEXJ@Z=_StubNotReached")
++#pragma comment(linker, "/alternatename:?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z=_StubNotReached")
++#pragma comment(linker, "/alternatename:?PrepareRequest@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@W4HTTP_REQUEST_TYPE@2@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLHHttpHeaders@2@1K@Z=_StubNotReached")
++#pragma comment(linker, "/alternatename:?Read@CDiskFileWin32@@UAEXPAXJPAVCASuspendableProcess@@@Z=_StubNotReached")
++#pragma comment(linker, "/alternatename:?Reset@LHHttpHeaders@LHNetworkLib@@QAEXXZ=_StubNotReached")
++#pragma comment(linker, "/alternatename:?SetConnectionDetails@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z=_StubNotReached")
++#pragma comment(linker, "/alternatename:?SetLength@CDiskFileWin32@@UAEXJ@Z=_StubNotReached")
++#pragma comment(linker, "/alternatename:?SetPosition@CDiskFileWin32@@UAEXJ@Z=_StubNotReached")
++#pragma comment(linker, "/alternatename:?SetProxySettings@LHHttp2@LHNetworkLib@@QAEXABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z=_StubNotReached")
++#pragma comment(linker, "/alternatename:?Sprintf@CWideString@@QAAXPBGZZ=_StubNotReached")
++#pragma comment(linker, "/alternatename:?ToWideString@CCharString@@QBE?AVCWideString@@XZ=_StubNotReached")
++#pragma comment(linker, "/alternatename:?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z=_StubNotReached")
+ #include <stdio.h>
+ #include <string.h>
+ #include <stdlib.h>
+diff --git a/rebuild/tests/00/56/CTCHeroOnlineScoreboard_UploadPlayerScores_00561450_test.cpp b/rebuild/tests/00/56/CTCHeroOnlineScoreboard_UploadPlayerScores_00561450_test.cpp
+index f949c4f86c..8cefd22387 100644
+--- a/rebuild/tests/00/56/CTCHeroOnlineScoreboard_UploadPlayerScores_00561450_test.cpp
++++ b/rebuild/tests/00/56/CTCHeroOnlineScoreboard_UploadPlayerScores_00561450_test.cpp
+@@ -2,7 +2,7 @@
+ #include <cstring>
+ // behaviour test: UploadPlayerScores -- in task state 100/101 it opens the request with the score string and returns busy
+ // (1001) if the open reports busy; otherwise it steps the transaction: success (1000) with a decrypted reply whose first
+-// line is "SID:OK" returns busy (1001) and keeps the connection; any other success drops the connection and returns 1000;
++// line is not "SID:OK" returns 1001 and keeps the connection; any other success drops the connection and returns 1000;
+ // non-success results pass through
+ struct Dummy {
+     int TaskState; int OpenResult; int TransactionResult; int LineCount; const char* FirstLine;
+@@ -16,7 +16,7 @@ struct Dummy {
+         }
+         int result = TransactionResult;
+         if (result == 1000) {
+-            if (LineCount > 0 && std::strcmp(FirstLine, "SID:OK") == 0) return 1001;
++            if (LineCount > 0 && std::strcmp(FirstLine, "SID:OK") != 0) return 1001;
+             HttpOpen = false;
+         }
+         return result;
+@@ -27,9 +27,9 @@ int main()
+     Dummy d; std::memset(&d, 0, sizeof d);
+     d.TaskState = 100; d.OpenResult = 1001; d.HttpOpen = true; d.TransactionResult = 1000;
+     bool ok = d.UploadPlayerScores() == 1001 && std::strcmp(d.Sent, "scores") == 0 && d.HttpOpen;
+-    d.OpenResult = 1000; d.LineCount = 1; d.FirstLine = "SID:OK";
++    d.OpenResult = 1000; d.LineCount = 1; d.FirstLine = "SID:BAD";
+     ok = ok && d.UploadPlayerScores() == 1001 && d.HttpOpen;
+-    d.FirstLine = "SID:BAD";
++    d.FirstLine = "SID:OK";
+     ok = ok && d.UploadPlayerScores() == 1000 && !d.HttpOpen;
+     d.HttpOpen = true; d.TaskState = 104; d.Sent[0] = 0; d.TransactionResult = 1002;
+     ok = ok && d.UploadPlayerScores() == 1002 && d.HttpOpen && d.Sent[0] == 0;
+@@ -38,4 +38,4 @@ int main()
+     if (!ok) { std::printf("00561450_TEST FAIL\n"); return 1; }
+     std::printf("00561450_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
