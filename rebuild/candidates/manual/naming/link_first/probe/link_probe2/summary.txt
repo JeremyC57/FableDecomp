@@ -50,5 +50,6 @@ ok_identical_pickany_copy	26050
 target_not_a_row	16060
 unresolved_or_unmapped	45556
 unique (symbol, target) pairs: copy_differs 483, wrong_nonrow_copy_pickany 1364, wrong_nonrow_copy_strong 433, wrong_other_row_self 25, wrong_shared_spelling 42
+anonymous-namespace aliases: anon:home object of 160, anon:self of 46, anon:only candidate, no address 21, anon:definer that binds 122
 
-## alias table: 7921 lines written to coffonly/alias.rsp; not aliasable: multi_target 23, self_not_defined 48, self_static 9, no_self_symbol 1, anon_ambiguous 106, anon_no_candidate 163
+## alias table: 8065 lines written to coffanon/alias.rsp; not aliasable: multi_target 23, self_not_defined 48, self_static 9, no_self_symbol 1, anon_ambiguous 2, anon_no_candidate 121, anon_candidate_elsewhere 2

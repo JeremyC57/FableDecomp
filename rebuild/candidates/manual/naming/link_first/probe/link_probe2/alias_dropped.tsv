@@ -80,272 +80,128 @@ self_static	_bark_noise_hybridmp@24	00c931d0	_bark_noise_hybridmp@24
 self_static	_local_book_besterror@8	00ca02b0	_local_book_besterror@8
 self_static	_mdct_butterfly_32	00c9c000	_mdct_butterfly_32
 self_static	_mdct_butterfly_first	00c9c1e0	_mdct_butterfly_first
-anon_ambiguous	??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x1143c696@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x1143c696@@@Z		??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x24bc4841@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x24bc4841@@@Z ??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0
-anon_ambiguous	??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x250bcb4a@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x250bcb4a@@@Z		??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x24bc4841@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x24bc4841@@@Z ??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0
-anon_ambiguous	??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x30b6f4d1@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x30b6f4d1@@@Z		??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x24bc4841@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x24bc4841@@@Z ??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0
-anon_ambiguous	??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x584b240b@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x584b240b@@@Z		??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x24bc4841@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x24bc4841@@@Z ??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0
-anon_ambiguous	??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x774b0415@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x774b0415@@@Z		??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x24bc4841@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x24bc4841@@@Z ??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0
-anon_ambiguous	??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xfa74d407@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xfa74d407@@@Z		??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x24bc4841@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x24bc4841@@@Z ??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0
-anon_no_candidate	??$__adjust_heap@PAPBVCThing@@HPBV1@VCCompare_FurthestFromInitPos2D@?A0xa4522af6@@@std@@YIXPAPBVCThing@@HHPBV1@VCCompare_FurthestFromInitPos2D@?A0xa4522af6@@@Z		
-anon_no_candidate	??$__adjust_heap@PAPBVCThing@@HPBV1@VCCompare_FurthestFromInitPos2D@?A0xed7d4761@@@std@@YIXPAPBVCThing@@HHPBV1@VCCompare_FurthestFromInitPos2D@?A0xed7d4761@@@Z		
-anon_no_candidate	??$__adjust_heap@PAU?$pair@VC3DVector@@J@std@@HU12@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x0cfaf0d9@@@std@@YIXPAU?$pair@VC3DVector@@J@0@HHU10@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x0cfaf0d9@@@Z		
-anon_no_candidate	??$__adjust_heap@PAV?$CIntelligentPointer@VCThing@@@@HV1@UCDoNotUseBinaryPredicate@?A0x8ae8c52b@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@HHV1@UCDoNotUseBinaryPredicate@?A0x8ae8c52b@@@Z		
-anon_no_candidate	??$__adjust_heap@PAV?$CIntelligentPointer@VCThing@@@@HV1@UCDoNotUseBinaryPredicate@?A0xe49bc591@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@HHV1@UCDoNotUseBinaryPredicate@?A0xe49bc591@@@Z		
-anon_no_candidate	??$__adjust_heap@PAV?$CIntelligentPointer@VCThing@@@@HV1@UCDoNotUseBinaryPredicate@?A0xffcd0c32@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@HHV1@UCDoNotUseBinaryPredicate@?A0xffcd0c32@@@Z		
-anon_ambiguous	??$__final_insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xa71ec851@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xa71ec851@@@Z		??$__final_insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xb37c369a@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xb37c369a@@@Z ??$__final_insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0
-anon_ambiguous	??$__final_insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xe4e40e7c@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xe4e40e7c@@@Z		??$__final_insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xb37c369a@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xb37c369a@@@Z ??$__final_insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0
-anon_ambiguous	??$__insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xb37c369a@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xb37c369a@@@Z		??$__insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xbe1e7c38@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xbe1e7c38@@@Z ??$__insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xf2e9e616@@@
-anon_ambiguous	??$__insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xf73111af@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xf73111af@@@Z		??$__insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xbe1e7c38@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xbe1e7c38@@@Z ??$__insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xf2e9e616@@@
-anon_no_candidate	??$__insertion_sort@PAU?$pair@VC3DVector@@J@std@@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x69a41583@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0UCCompareTargetedPositionsForFirstPersonTargeting@?A0x69a41583@@@Z		
-anon_ambiguous	??$__introsort_loop@PAPAVCThing@@PAV1@HVCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xa71ec851@@@std@@YIXPAPAVCThing@@00HVCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xa71ec851@@@Z		??$__introsort_loop@PAPAVCThing@@PAV1@HVCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xb4fcfa2b@@@std@@YIXPAPAVCThing@@00HVCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xb4fcfa2b@@@Z ??$__introsort_loop@PAPAVCThing@@PAV1@HVCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?
-anon_ambiguous	??$__introsort_loop@PAPAVCThing@@PAV1@HVCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xe4e40e7c@@@std@@YIXPAPAVCThing@@00HVCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xe4e40e7c@@@Z		??$__introsort_loop@PAPAVCThing@@PAV1@HVCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xb4fcfa2b@@@std@@YIXPAPAVCThing@@00HVCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xb4fcfa2b@@@Z ??$__introsort_loop@PAPAVCThing@@PAV1@HVCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?
-anon_ambiguous	??$__linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xbe1e7c38@@@std@@YIXPAPAVCThing@@0PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xbe1e7c38@@@Z		??$__linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x2fb622ab@@@std@@YIXPAPAVCThing@@0PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x2fb622ab@@@Z ??$__linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A
-anon_ambiguous	??$__linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xf2e9e616@@@std@@YIXPAPAVCThing@@0PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xf2e9e616@@@Z		??$__linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x2fb622ab@@@std@@YIXPAPAVCThing@@0PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x2fb622ab@@@Z ??$__linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A
-anon_ambiguous	??$__make_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x250bcb4a@@PAV1@H@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x250bcb4a@@0PAH@Z		??$__make_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x30b6f4d1@@PAV1@H@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x30b6f4d1@@0PAH@Z ??$__make_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x774b0415@@P
-anon_ambiguous	??$__make_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x584b240b@@PAV1@H@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x584b240b@@0PAH@Z		??$__make_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x30b6f4d1@@PAV1@H@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x30b6f4d1@@0PAH@Z ??$__make_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x774b0415@@P
-anon_no_candidate	??$__make_heap@PAUTHitLocationIntersectionElement@?A0xb5cde2e4@@UTHitLocationIntersectionElementPred@2@U12@H@std@@YIXPAUTHitLocationIntersectionElement@?A0xb5cde2e4@@0UTHitLocationIntersectionElementPred@2@0PAH@Z		
-anon_ambiguous	??$__median@PAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xb4fcfa2b@@@std@@YIABQAVCThing@@ABQAV1@00VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xb4fcfa2b@@@Z		??$__median@PAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x0fcdf88c@@@std@@YIABQAVCThing@@ABQAV1@00VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x0fcdf88c@@@Z ??$__median@PAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xc7d03180@@@std@@YIABQAVC
-anon_ambiguous	??$__median@PAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xd849d149@@@std@@YIABQAVCThing@@ABQAV1@00VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xd849d149@@@Z		??$__median@PAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x0fcdf88c@@@std@@YIABQAVCThing@@ABQAV1@00VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x0fcdf88c@@@Z ??$__median@PAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xc7d03180@@@std@@YIABQAVC
-anon_no_candidate	??$__median@PBVCThing@@VCCompare_FurthestFromInitPos2D@?A0xdbf2919e@@@std@@YIABQBVCThing@@ABQBV1@00VCCompare_FurthestFromInitPos2D@?A0xdbf2919e@@@Z		
-anon_no_candidate	??$__median@U?$pair@VC3DVector@@J@std@@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x21da0b37@@@std@@YIABU?$pair@VC3DVector@@J@0@ABU10@00UCCompareTargetedPositionsForFirstPersonTargeting@?A0x21da0b37@@@Z		
-anon_no_candidate	??$__median@V?$CIntelligentPointer@VCThing@@@@UCDoNotUseBinaryPredicate@?A0x1f49eb93@@@std@@YIABV?$CIntelligentPointer@VCThing@@@@ABV1@00UCDoNotUseBinaryPredicate@?A0x1f49eb93@@@Z		
-anon_ambiguous	??$__partial_sort@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xb4fcfa2b@@@std@@YIXPAPAVCThing@@000VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xb4fcfa2b@@@Z		??$__partial_sort@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x250bcb4a@@@std@@YIXPAPAVCThing@@000VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x250bcb4a@@@Z ??$__partial_sort@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x584
-anon_ambiguous	??$__partial_sort@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xd849d149@@@std@@YIXPAPAVCThing@@000VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xd849d149@@@Z		??$__partial_sort@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x250bcb4a@@@std@@YIXPAPAVCThing@@000VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x250bcb4a@@@Z ??$__partial_sort@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x584
-anon_no_candidate	??$__partial_sort@PAPBVCThing@@PBV1@VCCompare_FurthestFromInitPos2D@?A0xdbf2919e@@@std@@YIXPAPBVCThing@@000VCCompare_FurthestFromInitPos2D@?A0xdbf2919e@@@Z		
-anon_no_candidate	??$__pop_heap@PAU?$pair@VC3DVector@@J@std@@U12@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x3479d0cd@@H@std@@YIXPAU?$pair@VC3DVector@@J@0@00U10@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x3479d0cd@@PAH@Z		
-anon_ambiguous	??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x24bc4841@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x24bc4841@@@Z		??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xd68cc8da@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xd68cc8da@@@Z ??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xe9b
-anon_ambiguous	??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x2e38cacb@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x2e38cacb@@@Z		??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xd68cc8da@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xd68cc8da@@@Z ??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xe9b
-anon_no_candidate	??$__push_heap@PAUTHitLocationIntersectionElement@?A0x1d8882b5@@HU12@UTHitLocationIntersectionElementPred@2@@std@@YIXPAUTHitLocationIntersectionElement@?A0x1d8882b5@@HHU12@UTHitLocationIntersectionElementPred@2@@Z		
-anon_no_candidate	??$__unguarded_insertion_sort@PAU?$pair@VC3DVector@@J@std@@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x69a41583@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0UCCompareTargetedPositionsForFirstPersonTargeting@?A0x69a41583@@@Z		
-anon_ambiguous	??$__unguarded_insertion_sort_aux@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xb37c369a@@@std@@YIXPAPAVCThing@@00VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xb37c369a@@@Z		??$__unguarded_insertion_sort_aux@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x14fd35b6@@@std@@YIXPAPAVCThing@@00VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x14fd35b6@@@Z ??$__unguarded_insertion_sort_aux@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAnd
-anon_ambiguous	??$__unguarded_insertion_sort_aux@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xf73111af@@@std@@YIXPAPAVCThing@@00VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xf73111af@@@Z		??$__unguarded_insertion_sort_aux@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x14fd35b6@@@std@@YIXPAPAVCThing@@00VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x14fd35b6@@@Z ??$__unguarded_insertion_sort_aux@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAnd
-anon_ambiguous	??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x2fb622ab@@@std@@YIXPAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x2fb622ab@@@Z		??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x14fd35b6@@@std@@YIXPAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x14fd35b6@@@Z ??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearest
-anon_ambiguous	??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x70b3285c@@@std@@YIXPAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x70b3285c@@@Z		??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x14fd35b6@@@std@@YIXPAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x14fd35b6@@@Z ??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearest
-anon_no_candidate	??$__unguarded_linear_insert@PAU?$pair@VC3DVector@@J@std@@U12@UCCompareTargetedPositionsForFirstPersonTargeting@?A0xcc63c9c6@@@std@@YIXPAU?$pair@VC3DVector@@J@0@U10@UCCompareTargetedPositionsForFirstPersonTargeting@?A0xcc63c9c6@@@Z		
-anon_no_candidate	??$__unguarded_linear_insert@PAU?$pair@VC3DVector@@J@std@@U12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x8b78c92a@@@std@@YIXPAU?$pair@VC3DVector@@J@0@U10@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x8b78c92a@@@Z		
-anon_no_candidate	??$__unguarded_linear_insert@PAV?$CIntelligentPointer@VCThing@@@@V1@UCDoNotUseBinaryPredicate@?A0x147aea12@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@V1@UCDoNotUseBinaryPredicate@?A0x147aea12@@@Z		
-anon_ambiguous	??$__unguarded_partition@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xb4fcfa2b@@@std@@YIPAPAVCThing@@PAPAV1@0PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xb4fcfa2b@@@Z		??$__unguarded_partition@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x06c0c69c@@@std@@YIPAPAVCThing@@PAPAV1@0PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x06c0c69c@@@Z ??$__unguarded_partition@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestT
-anon_ambiguous	??$__unguarded_partition@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xd849d149@@@std@@YIPAPAVCThing@@PAPAV1@0PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xd849d149@@@Z		??$__unguarded_partition@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x06c0c69c@@@std@@YIPAPAVCThing@@PAPAV1@0PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x06c0c69c@@@Z ??$__unguarded_partition@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestT
-anon_no_candidate	??$__unguarded_partition@PAU?$pair@VC3DVector@@J@std@@U12@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x21da0b37@@@std@@YIPAU?$pair@VC3DVector@@J@0@PAU10@0U10@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x21da0b37@@@Z		
-anon_no_candidate	??$for_each@U?$_List_iterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@VCGetActiveStrikeEventThatIsFirstToFinish@?A0xd7f12508@@@std@@YI?AVCGetActiveStrikeEventThatIsFirstToFinish@?A0xd7f12508@@U?$_List_iterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@0@0V12@@Z		
-anon_no_candidate	??$for_each@U?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@std@@@std@@VCMultiplyAnimSetAlphaBy@?A0xede58fce@@@std@@YI?AVCMultiplyAnimSetAlphaBy@?A0xede58fce@@U?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@std@@@0@0V12@@Z		
-anon_no_candidate	??$remove_copy_if@PAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@PAU12@VCDeadDangerThing@?A0x698979ff@@@std@@YIPAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@0@PAU10@00VCDeadDangerThing@?A0x698979ff@@@Z		
-anon_ambiguous	??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x90a9df2d@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x90a9df2d@@@Z		??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xa71ec851@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xa71ec851@@@Z ??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xe4e40e7c@@@std@@YIXPAPAVCThing@@0VC
-anon_ambiguous	??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x90b73b4c@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x90b73b4c@@@Z		??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xa71ec851@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xa71ec851@@@Z ??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xe4e40e7c@@@std@@YIXPAPAVCThing@@0VC
-anon_no_candidate	??$sort@PAPBVCThing@@VCCompare_FurthestFromInitPos2D@?A0x698979ff@@@std@@YIXPAPBVCThing@@0VCCompare_FurthestFromInitPos2D@?A0x698979ff@@@Z		
-anon_ambiguous	??$sort_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x250bcb4a@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x250bcb4a@@@Z		??$sort_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x1143c696@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x1143c696@@@Z ??$sort_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xfa74d407@@@std@@YIXPAPAVC
-anon_ambiguous	??$sort_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x584b240b@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x584b240b@@@Z		??$sort_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x1143c696@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x1143c696@@@Z ??$sort_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xfa74d407@@@std@@YIXPAPAVC
-anon_no_candidate	??$sort_heap@PAU?$pair@VC3DVector@@J@std@@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x3479d0cd@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0UCCompareTargetedPositionsForFirstPersonTargeting@?A0x3479d0cd@@@Z		
-anon_no_candidate	??$sort_heap@PAUTHitLocationIntersectionElement@?A0xb5cde2e4@@UTHitLocationIntersectionElementPred@2@@std@@YIXPAUTHitLocationIntersectionElement@?A0xb5cde2e4@@0UTHitLocationIntersectionElementPred@2@@Z		
-anon_no_candidate	??0CCreatureAction_KrakenHighAttackOutOf@?A0xad05ba16@@QAE@AAVCThingCreatureBase@@@Z		
-anon_no_candidate	??0CCreatureAction_KrakenLowAttackLoop@?A0x5cdda4ed@@QAE@AAVCThingCreatureBase@@AAVCThing@@J_N@Z		
-anon_no_candidate	??0CCreatureAction_KrakenLowAttackOutOf@?A0x5cdda4ed@@QAE@AAVCThingCreatureBase@@@Z		
-anon_no_candidate	??0CCreatureAction_KrakenRoarOutOf@?A0x01390ac8@@QAE@AAVCThingCreatureBase@@@Z		
-anon_no_candidate	??0CGetBestTurningAnim@?A0xe2013bfd@@QAE@ABVC3DVector@@0@Z		
-anon_no_candidate	??0CThingFilter_IsValidTargetForPlayerCreature@?A0x93a6f5ff@@QAE@ABVCThingPlayerCreature@@PBVCThing@@@Z		
 anon_ambiguous	??1CCreatureAction_KrakenRoarLoop@?A0x6cf8e605@@UAE@XZ		??1CCreatureAction_KrakenRoarLoop@?A0x01390ac8@@UAE@XZ ??1CCreatureAction_KrakenRoarLoop@?A0x60ee6b08@@UAE@XZ
 anon_no_candidate	??1CCreatureAction_SummonerChargeSuccess@?A0x3b2dc4a7@@UAE@XZ		
-anon_no_candidate	??RCCompare_FurthestFromInitPos2D@?A0xae4d9130@@QBE_NPBVCThing@@0@Z		
-anon_no_candidate	??RCCompare_FurthestFromInitPos2D@?A0xdcedbd04@@QBE_NPBVCThing@@0@Z		
 anon_no_candidate	??RCGetBestTargetInDirection@?A0x93a6f5ff@@QAEXABVCTargetPoint@NPlayerTargeting@@@Z		
 anon_ambiguous	??RCIsFirstElementEqualTo@?A0xdec9850b@@QBE_NABU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@Z		??RCIsFirstElementEqualTo@?A0x1b6ebb85@@QBE_NABU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@Z ??RCIsFirstElementEqualTo@?A0x6822200d@@QBE_NABU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@Z ??RCIsFirstElementEqualTo@?A0xbf396bc1@@QBE_NABU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@Z
-anon_no_candidate	??RCIsSeatWithSpaceOwnedBy@?A0x5dcc5be5@@QBE_NABV?$CIntelligentPointer@VCThing@@@@@Z		
-anon_ambiguous	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x0fcdf88c@@QBE_NPBVCThing@@0@Z		??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x06c0c69c@@QBE_NPBVCThing@@0@Z ??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x0c444416@@QBE_NPBVCThing@@0@Z ??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x1143c696@@QBE_NPBVCThing@@0@Z ??RCThingCompare_InDirectio
-anon_ambiguous	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x14fd35b6@@QBE_NPBVCThing@@0@Z		??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x06c0c69c@@QBE_NPBVCThing@@0@Z ??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x0c444416@@QBE_NPBVCThing@@0@Z ??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x1143c696@@QBE_NPBVCThing@@0@Z ??RCThingCompare_InDirectio
-anon_ambiguous	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x41a0ff7f@@QBE_NPBVCThing@@0@Z		??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x06c0c69c@@QBE_NPBVCThing@@0@Z ??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x0c444416@@QBE_NPBVCThing@@0@Z ??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x1143c696@@QBE_NPBVCThing@@0@Z ??RCThingCompare_InDirectio
-anon_ambiguous	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x609af4d8@@QBE_NPBVCThing@@0@Z		??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x06c0c69c@@QBE_NPBVCThing@@0@Z ??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x0c444416@@QBE_NPBVCThing@@0@Z ??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x1143c696@@QBE_NPBVCThing@@0@Z ??RCThingCompare_InDirectio
-anon_ambiguous	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xb1240d92@@QBE_NPBVCThing@@0@Z		??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x06c0c69c@@QBE_NPBVCThing@@0@Z ??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x0c444416@@QBE_NPBVCThing@@0@Z ??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x1143c696@@QBE_NPBVCThing@@0@Z ??RCThingCompare_InDirectio
-anon_ambiguous	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xc7d03180@@QBE_NPBVCThing@@0@Z		??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x06c0c69c@@QBE_NPBVCThing@@0@Z ??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x0c444416@@QBE_NPBVCThing@@0@Z ??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x1143c696@@QBE_NPBVCThing@@0@Z ??RCThingCompare_InDirectio
-anon_ambiguous	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xe9bf2fb5@@QBE_NPBVCThing@@0@Z		??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x06c0c69c@@QBE_NPBVCThing@@0@Z ??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x0c444416@@QBE_NPBVCThing@@0@Z ??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x1143c696@@QBE_NPBVCThing@@0@Z ??RCThingCompare_InDirectio
-anon_no_candidate	??RCThingFilter_IsElectrocutable@?A0xbd0d173d@@QBE_NABVCThing@@@Z		
 anon_no_candidate	??RCThingFilter_IsInTargetingRangeAndFOV@?A0x93a6f5ff@@QBE_NABVCThing@@@Z		
-anon_no_candidate	??RCThingFilter_IsInTargetingRangeAndFOV@?A0xdc0601e4@@QBE_NABVCThing@@@Z		
 anon_no_candidate	??RCThingFilter_IsValidCombatSpline@?A0x1a7519f3@@QBE_NABVCThing@@@Z		
-anon_no_candidate	??RCThingFilter_ShotFiredByThing@?A0x537f0e9f@@QBE_NABVCThing@@@Z		
 anon_no_candidate	??RCThingFilter_ShotFiredByThing@?A0xd2e44119@@QBE_NABVCThing@@@Z		
-anon_no_candidate	??RCThingFilter_ViableProjectileAimingTarget@?A0x537f0e9f@@QBE_NABVCThing@@@Z		
 anon_no_candidate	??RCThingFilter_ViableProjectileAimingTarget@?A0xd2e44119@@QBE_NABVCThing@@@Z		
-anon_no_candidate	??RCThingFindHeightZBelowAt@?A0xaffb8c37@@QBE_NABVCThing@@@Z		
-anon_no_candidate	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0x07bb6373@@3VC3DVector@@A		
-anon_no_candidate	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0x24ee7e75@@3VC3DVector@@A		
-anon_no_candidate	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0x36fcfd7c@@3VC3DVector@@A		
-anon_no_candidate	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0xb93640f6@@3VC3DVector@@A		
-anon_no_candidate	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0xcd4cbc0e@@3VC3DVector@@A		
-anon_no_candidate	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0xea1d3c39@@3VC3DVector@@A		
-anon_no_candidate	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0xf50277f8@@3VC3DVector@@A		
-anon_no_candidate	?AUGMENTATIONS_LEFT_DESCRIPTION_STRING_M@?A0x57c35ef6@@3VCCharString@@B		
-anon_no_candidate	?AUGMENTATIONS_LEFT_DESCRIPTION_STRING_M@?A0x91b8f407@@3VCCharString@@B		
-anon_no_candidate	?AUGMENTATIONS_LEFT_DESCRIPTION_STRING_M@?A0xcd136219@@3VCCharString@@B		
-anon_no_candidate	?AUGMENTATIONS_LEFT_DESCRIPTION_STRING_R@?A0x57c35ef6@@3VCCharString@@B		
-anon_no_candidate	?AUGMENTATIONS_LEFT_DESCRIPTION_STRING_R@?A0x91b8f407@@3VCCharString@@B		
-anon_no_candidate	?AUGMENTATIONS_LEFT_DESCRIPTION_STRING_R@?A0xcd136219@@3VCCharString@@B		
-anon_no_candidate	?AUGMENTATIONS_MENU_ENTRY_NAME@?A0x54230d40@@3VCCharString@@B		
-anon_no_candidate	?AUGMENTATIONS_MENU_ENTRY_NAME@?A0x91b8f407@@3VCCharString@@B		
-anon_no_candidate	?AUGMENTATIONS_MENU_ENTRY_NAME@?A0xcd136219@@3VCCharString@@B		
-anon_no_candidate	?AUG_DESCRIPTION_STRING@?A0x91b8f407@@3VCCharString@@B		
-anon_no_candidate	?AUG_DESCRIPTION_STRING@?A0xcd136219@@3VCCharString@@B		
-anon_no_candidate	?AttitudeSymbols@?A0xc8229faa@@3VCCRCSymbolMap@@A		
-anon_no_candidate	?BACKWARDS_FORTY_FIVE_DEGREES_ORIENTATION@?A0xdce6437a@@3VCRightHandedSet@@B		
-anon_no_candidate	?BACKWARDS_LEFT_FORTY_FIVE_DEGREES_ORIENTATION@?A0xdce6437a@@3VCRightHandedSet@@B		
-anon_no_candidate	?BACKWARDS_ORIENTATION@?A0xdce6437a@@3VCRightHandedSet@@B		
-anon_no_candidate	?BACKWARDS_RIGHT_FORTY_FIVE_DEGREES_ORIENTATION@?A0xdce6437a@@3VCRightHandedSet@@B		
-anon_no_candidate	?BOASTING_DRUM_DEF_NAME@?A0x56615b91@@3VCCharString@@B		
-anon_no_candidate	?BOASTING_POSITION_NAME_PREFIX@?A0x56615b91@@3VCCharString@@B		
-anon_ambiguous	?BUY_SUBTITLE@?A0x8316c8fb@@3VCCharString@@A		?BUY_SUBTITLE@?A0x51e020ea@@3VCCharString@@A ?BUY_SUBTITLE@?A0xc4b976af@@3VCCharString@@A
-anon_ambiguous	?BUY_SUBTITLE@?A0xc36d4763@@3VCCharString@@A		?BUY_SUBTITLE@?A0x51e020ea@@3VCCharString@@A ?BUY_SUBTITLE@?A0xc4b976af@@3VCCharString@@A
-anon_ambiguous	?CATEGORY_CHILD_SELL_LIST_STRING@?A0x3577a618@@3VCCharString@@A		?CATEGORY_CHILD_SELL_LIST_STRING@?A0x51e020ea@@3VCCharString@@A ?CATEGORY_CHILD_SELL_LIST_STRING@?A0x846b6b37@@3VCCharString@@A
-anon_ambiguous	?CATEGORY_CHILD_SELL_LIST_STRING@?A0x8316c8fb@@3VCCharString@@A		?CATEGORY_CHILD_SELL_LIST_STRING@?A0x51e020ea@@3VCCharString@@A ?CATEGORY_CHILD_SELL_LIST_STRING@?A0x846b6b37@@3VCCharString@@A
-anon_ambiguous	?CATEGORY_CHILD_SELL_LIST_STRING@?A0x9c9c0858@@3VCCharString@@A		?CATEGORY_CHILD_SELL_LIST_STRING@?A0x51e020ea@@3VCCharString@@A ?CATEGORY_CHILD_SELL_LIST_STRING@?A0x846b6b37@@3VCCharString@@A
-anon_ambiguous	?CLOSED_STRING_NAME@?A0x08e955bf@@3VCCharString@@A		?CLOSED_STRING_NAME@?A0x28069e01@@3VCCharString@@A ?CLOSED_STRING_NAME@?A0xfca671ac@@3VCCharString@@A
-anon_ambiguous	?CLOSED_STRING_NAME@?A0x9bd24e4f@@3VCCharString@@A		?CLOSED_STRING_NAME@?A0x28069e01@@3VCCharString@@A ?CLOSED_STRING_NAME@?A0xfca671ac@@3VCCharString@@A
-anon_ambiguous	?CLOTHES_SUBTITLE@?A0x3577a618@@3VCCharString@@A		?CLOTHES_SUBTITLE@?A0x1f2de834@@3VCCharString@@A ?CLOTHES_SUBTITLE@?A0x51e020ea@@3VCCharString@@A ?CLOTHES_SUBTITLE@?A0x816ace5d@@3VCCharString@@A
-anon_ambiguous	?CLOTHES_SUBTITLE@?A0x6187d460@@3VCCharString@@A		?CLOTHES_SUBTITLE@?A0x1f2de834@@3VCCharString@@A ?CLOTHES_SUBTITLE@?A0x51e020ea@@3VCCharString@@A ?CLOTHES_SUBTITLE@?A0x816ace5d@@3VCCharString@@A
-anon_ambiguous	?CLOTHES_SUBTITLE@?A0x8316c8fb@@3VCCharString@@A		?CLOTHES_SUBTITLE@?A0x1f2de834@@3VCCharString@@A ?CLOTHES_SUBTITLE@?A0x51e020ea@@3VCCharString@@A ?CLOTHES_SUBTITLE@?A0x816ace5d@@3VCCharString@@A
-anon_ambiguous	?CLOTHES_SUBTITLE@?A0x9c9c0858@@3VCCharString@@A		?CLOTHES_SUBTITLE@?A0x1f2de834@@3VCCharString@@A ?CLOTHES_SUBTITLE@?A0x51e020ea@@3VCCharString@@A ?CLOTHES_SUBTITLE@?A0x816ace5d@@3VCCharString@@A
-anon_ambiguous	?CLOTHES_SUBTITLE@?A0xab0d2902@@3VCCharString@@A		?CLOTHES_SUBTITLE@?A0x1f2de834@@3VCCharString@@A ?CLOTHES_SUBTITLE@?A0x51e020ea@@3VCCharString@@A ?CLOTHES_SUBTITLE@?A0x816ace5d@@3VCCharString@@A
-anon_ambiguous	?CLOTHES_SUBTITLE@?A0xb844278f@@3VCCharString@@A		?CLOTHES_SUBTITLE@?A0x1f2de834@@3VCCharString@@A ?CLOTHES_SUBTITLE@?A0x51e020ea@@3VCCharString@@A ?CLOTHES_SUBTITLE@?A0x816ace5d@@3VCCharString@@A
-anon_ambiguous	?CLOTHES_SUBTITLE@?A0xc36d4763@@3VCCharString@@A		?CLOTHES_SUBTITLE@?A0x1f2de834@@3VCCharString@@A ?CLOTHES_SUBTITLE@?A0x51e020ea@@3VCCharString@@A ?CLOTHES_SUBTITLE@?A0x816ace5d@@3VCCharString@@A
-anon_ambiguous	?CLOTHES_SUBTITLE@?A0xfd7c52f8@@3VCCharString@@A		?CLOTHES_SUBTITLE@?A0x1f2de834@@3VCCharString@@A ?CLOTHES_SUBTITLE@?A0x51e020ea@@3VCCharString@@A ?CLOTHES_SUBTITLE@?A0x816ace5d@@3VCCharString@@A
-anon_no_candidate	?CreateWeaponHitTargetEffect@?A0xec6a0cf8@@YIXPBVCThing@@ABVC3DVector@@1_N22@Z		
-anon_no_candidate	?CrimeText@?A0x4fadf577@@3QBVCCharString@@B		
-anon_ambiguous	?CryptoMatic@?A0x4dbb27ce@@YIHPBDPADH0D@Z		?CryptoMatic@?A0x30c80fbf@@YIHPBDPADH0D@Z ?CryptoMatic@?A0x42edfea6@@YIHPBDPADH0D@Z ?CryptoMatic@?A0x624eb9ee@@YIHPBDPADH0D@Z ?CryptoMatic@?A0x6f8c8edb@@YIHPBDPADH0D@Z
-anon_ambiguous	?CryptoMatic@?A0x749160b0@@YIHPBDPADH0D@Z		?CryptoMatic@?A0x30c80fbf@@YIHPBDPADH0D@Z ?CryptoMatic@?A0x42edfea6@@YIHPBDPADH0D@Z ?CryptoMatic@?A0x624eb9ee@@YIHPBDPADH0D@Z ?CryptoMatic@?A0x6f8c8edb@@YIHPBDPADH0D@Z
-anon_ambiguous	?CryptoMatic@?A0xd9ec01ee@@YIHPBDPADH0D@Z		?CryptoMatic@?A0x30c80fbf@@YIHPBDPADH0D@Z ?CryptoMatic@?A0x42edfea6@@YIHPBDPADH0D@Z ?CryptoMatic@?A0x624eb9ee@@YIHPBDPADH0D@Z ?CryptoMatic@?A0x6f8c8edb@@YIHPBDPADH0D@Z
-anon_no_candidate	?DEFAULT_ORIENTATION@?A0xad736592@@3VCRightHandedSet@@B		
-anon_no_candidate	?DEFAULT_ORIENTATION@?A0xdce6437a@@3VCRightHandedSet@@B		
-anon_no_candidate	?DEFAULT_UNARMED_COMBAT_IDLE_COUNT@?A0x26558f9a@@3JB		
-anon_no_candidate	?DEFAULT_UNARMED_COMBAT_IDLE_COUNT@?A0xdd489878@@3JB		
-anon_no_candidate	?DISTANCE_AWAY_TO_ALLOW_ONSURFACE_UPDATE_FOR_NAVIGATORS@?A0x14f51853@@3MA		
-anon_no_candidate	?DRESSING_SIGN_POST_DEF_NAME@?A0x0ab713b9@@3VCCharString@@B		
-anon_no_candidate	?DRESSING_SIGN_POST_DEF_NAME@?A0x6134f43e@@3VCCharString@@B		
-anon_no_candidate	?FORTY_FIVE_DEGREES_ORIENTATION@?A0xdce6437a@@3VCRightHandedSet@@B		
-anon_ambiguous	?GET_UP_FROM_FLOOR_ANIM_NAME@?A0x4bd9be01@@3VCCharString@@A		?GET_UP_FROM_FLOOR_ANIM_NAME@?A0x0ccb9d49@@3VCCharString@@A ?GET_UP_FROM_FLOOR_ANIM_NAME@?A0x1118f43a@@3VCCharString@@A ?GET_UP_FROM_FLOOR_ANIM_NAME@?A0x780f9b0d@@3VCCharString@@A ?GET_UP_FROM_FLOOR_ANIM_NAME@?A0xb9c0b457@@3VCCharString@@A
-anon_ambiguous	?GET_UP_FROM_FLOOR_ANIM_NAME@?A0x4cd9777d@@3VCCharString@@A		?GET_UP_FROM_FLOOR_ANIM_NAME@?A0x0ccb9d49@@3VCCharString@@A ?GET_UP_FROM_FLOOR_ANIM_NAME@?A0x1118f43a@@3VCCharString@@A ?GET_UP_FROM_FLOOR_ANIM_NAME@?A0x780f9b0d@@3VCCharString@@A ?GET_UP_FROM_FLOOR_ANIM_NAME@?A0xb9c0b457@@3VCCharString@@A
-anon_ambiguous	?GFontPixelLookupTable@?A0x97dd1f34@@3V?$CArray@E@@A		?GFontPixelLookupTable@?A0x0fee2ad8@@3V?$CArray@E@@A ?GFontPixelLookupTable@?A0x6c3e1fe2@@3V?$CArray@E@@A
-anon_ambiguous	?GFontPixelLookupTable@?A0xcfe0522b@@3V?$CArray@E@@A		?GFontPixelLookupTable@?A0x0fee2ad8@@3V?$CArray@E@@A ?GFontPixelLookupTable@?A0x6c3e1fe2@@3V?$CArray@E@@A
-anon_no_candidate	?GFontTextureBytesPerPixel@?A0x97dd1f34@@3JA		
-anon_no_candidate	?GFontTextureBytesPerPixel@?A0xcfe0522b@@3JA		
-anon_ambiguous	?GFontTextureCache@?A0x97dd1f34@@3VCTexture@@A		?GFontTextureCache@?A0x0fee2ad8@@3VCTexture@@A ?GFontTextureCache@?A0x2e1fe75c@@3VCTexture@@A ?GFontTextureCache@?A0x6c3e1fe2@@3VCTexture@@A
-anon_ambiguous	?GFontTextureCache@?A0xcfe0522b@@3VCTexture@@A		?GFontTextureCache@?A0x0fee2ad8@@3VCTexture@@A ?GFontTextureCache@?A0x2e1fe75c@@3VCTexture@@A ?GFontTextureCache@?A0x6c3e1fe2@@3VCTexture@@A
-anon_ambiguous	?GFontTextureCache@?A0xf7c51d07@@3VCTexture@@A		?GFontTextureCache@?A0x0fee2ad8@@3VCTexture@@A ?GFontTextureCache@?A0x2e1fe75c@@3VCTexture@@A ?GFontTextureCache@?A0x6c3e1fe2@@3VCTexture@@A
-anon_no_candidate	?GFontTextureCacheUpdateFlag@?A0x68bfdec7@@3_NA		
-anon_no_candidate	?GFontTextureCacheUpdateFlag@?A0x97dd1f34@@3_NA		
-anon_no_candidate	?GFontTextureCacheUpdateMask@?A0x68bfdec7@@3PAEA		
-anon_no_candidate	?GFontTextureCacheUpdateMask@?A0x97dd1f34@@3PAEA		
-anon_no_candidate	?GetArmourResponseDamageAttributeDamageMultiplier@?A0x5b7e9d8b@@YI_NW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@MAAM@Z		
-anon_no_candidate	?GetArmourThresholdValueFromArmourWeights@?A0x5b7e9d8b@@YIMW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@M@Z		
-anon_ambiguous	?GetDamageMultiplierFromThingAtBuildUpTime@?A0x7d84b492@@YIMABVCThing@@V?$CDefPointer@$$CBVCHeroCombatDef@@@@M@Z		?GetDamageMultiplierFromThingAtBuildUpTime@?A0x048ca06b@@YIMABVCThing@@V?$CDefPointer@$$CBVCHeroCombatDef@@@@M@Z ?GetDamageMultiplierFromThingAtBuildUpTime@?A0x34b53d64@@YIMABVCThing@@V?$CDefPointer@$$CBVCHeroCombatDef@@@@M@Z
-anon_ambiguous	?GetPActionAnimSet@?A0x27dac12a@@YIPAVCAnimSet@@AAVCThingCreatureBase@@J@Z		?GetPActionAnimSet@?A0xd4058b2b@@YIPAVCAnimSet@@AAVCThingCreatureBase@@J@Z ?GetPActionAnimSet@?A0xe604905e@@YIPAVCAnimSet@@AAVCThingCreatureBase@@J@Z
-anon_ambiguous	?GetProjectileTrailElementFromPoint@?A0xf5c82e41@@YI?AU?$pair@VC3DVector@@V1@@std@@ABVC3DVector@@@Z		?GetProjectileTrailElementFromPoint@?A0x349e74ad@@YI?AU?$pair@VC3DVector@@V1@@std@@ABVC3DVector@@@Z ?GetProjectileTrailElementFromPoint@?A0x5dd4277c@@YI?AU?$pair@VC3DVector@@V1@@std@@ABVC3DVector@@@Z
-anon_ambiguous	?ITEMS_SUBTITLE@?A0x3577a618@@3VCCharString@@A		?ITEMS_SUBTITLE@?A0x2c304cbd@@3VCCharString@@A ?ITEMS_SUBTITLE@?A0x51e020ea@@3VCCharString@@A ?ITEMS_SUBTITLE@?A0x816ace5d@@3VCCharString@@A
-anon_ambiguous	?ITEMS_SUBTITLE@?A0x6187d460@@3VCCharString@@A		?ITEMS_SUBTITLE@?A0x2c304cbd@@3VCCharString@@A ?ITEMS_SUBTITLE@?A0x51e020ea@@3VCCharString@@A ?ITEMS_SUBTITLE@?A0x816ace5d@@3VCCharString@@A
-anon_ambiguous	?ITEMS_SUBTITLE@?A0x8316c8fb@@3VCCharString@@A		?ITEMS_SUBTITLE@?A0x2c304cbd@@3VCCharString@@A ?ITEMS_SUBTITLE@?A0x51e020ea@@3VCCharString@@A ?ITEMS_SUBTITLE@?A0x816ace5d@@3VCCharString@@A
-anon_ambiguous	?ITEMS_SUBTITLE@?A0x9c9c0858@@3VCCharString@@A		?ITEMS_SUBTITLE@?A0x2c304cbd@@3VCCharString@@A ?ITEMS_SUBTITLE@?A0x51e020ea@@3VCCharString@@A ?ITEMS_SUBTITLE@?A0x816ace5d@@3VCCharString@@A
-anon_ambiguous	?ITEMS_SUBTITLE@?A0xab0d2902@@3VCCharString@@A		?ITEMS_SUBTITLE@?A0x2c304cbd@@3VCCharString@@A ?ITEMS_SUBTITLE@?A0x51e020ea@@3VCCharString@@A ?ITEMS_SUBTITLE@?A0x816ace5d@@3VCCharString@@A
-anon_ambiguous	?ITEMS_SUBTITLE@?A0xb844278f@@3VCCharString@@A		?ITEMS_SUBTITLE@?A0x2c304cbd@@3VCCharString@@A ?ITEMS_SUBTITLE@?A0x51e020ea@@3VCCharString@@A ?ITEMS_SUBTITLE@?A0x816ace5d@@3VCCharString@@A
-anon_ambiguous	?ITEMS_SUBTITLE@?A0xc36d4763@@3VCCharString@@A		?ITEMS_SUBTITLE@?A0x2c304cbd@@3VCCharString@@A ?ITEMS_SUBTITLE@?A0x51e020ea@@3VCCharString@@A ?ITEMS_SUBTITLE@?A0x816ace5d@@3VCCharString@@A
-anon_ambiguous	?ITEMS_SUBTITLE@?A0xfd7c52f8@@3VCCharString@@A		?ITEMS_SUBTITLE@?A0x2c304cbd@@3VCCharString@@A ?ITEMS_SUBTITLE@?A0x51e020ea@@3VCCharString@@A ?ITEMS_SUBTITLE@?A0x816ace5d@@3VCCharString@@A
-anon_ambiguous	?IsAnimationStateBaseValid@?A0x3de99593@@YI_NABVCMeshDataBank@@ABVC3DAnimationStateBase@@@Z		?IsAnimationStateBaseValid@?A0x248163a1@@YI_NABVCMeshDataBank@@ABVC3DAnimationStateBase@@@Z ?IsAnimationStateBaseValid@?A0x5eeec4c3@@YI_NABVCMeshDataBank@@ABVC3DAnimationStateBase@@@Z
-anon_no_candidate	?JACK_FADE_UP_TIME@?A0x3167e140@@3JA		
-anon_no_candidate	?JACK_FADE_UP_TIME@?A0xa0d13cb6@@3JA		
-anon_no_candidate	?JACK_FLASH_DURATION@?A0x3167e140@@3JA		
-anon_no_candidate	?JACK_FLASH_DURATION@?A0xa0d13cb6@@3JA		
-anon_no_candidate	?JACK_POWERUP_DURATION@?A0x3167e140@@3JA		
-anon_ambiguous	?JACK_TOTAL_DURATION@?A0x3167e140@@3JA		?JACK_TOTAL_DURATION@?A0x28ef1859@@3JA ?JACK_TOTAL_DURATION@?A0x9ea2b43d@@3JA
-anon_no_candidate	?LEFT_FORTY_FIVE_DEGREES_ORIENTATION@?A0xdce6437a@@3VCRightHandedSet@@B		
-anon_ambiguous	?LINE_STRING_NAME@?A0x9bd24e4f@@3VCCharString@@A		?LINE_STRING_NAME@?A0x28069e01@@3VCCharString@@A ?LINE_STRING_NAME@?A0x9f764496@@3VCCharString@@A
-anon_no_candidate	?MAIN_OWNED_SIGN_POST_DEF_NAME@?A0x0ab713b9@@3VCCharString@@B		
-anon_no_candidate	?MAIN_OWNED_SIGN_POST_DEF_NAME@?A0xa493cab0@@3VCCharString@@B		
-anon_no_candidate	?MAIN_RENT_SIGN_POST_DEF_NAME@?A0x0ab713b9@@3VCCharString@@B		
-anon_no_candidate	?MAIN_RENT_SIGN_POST_DEF_NAME@?A0xa493cab0@@3VCCharString@@B		
-anon_no_candidate	?MAIN_SIGN_POST_DEF_NAME@?A0x0ab713b9@@3VCCharString@@B		
-anon_no_candidate	?MAIN_SIGN_POST_DEF_NAME@?A0xa493cab0@@3VCCharString@@B		
-anon_no_candidate	?MAX_PROJECTILE_TRAIL_SIZE@?A0xf5c82e41@@3JA		
-anon_no_candidate	?MIN_SPEECH_FRAMES@?A0xe08f3a3d@@3JB		
-anon_no_candidate	?MIN_TIME_TO_LEAVE_BETWEEN_SITTINGS@?A0x4bd9be01@@3JB		
-anon_no_candidate	?MISSING_DUMMY_OBJECT_BODGE_VECTOR@?A0x20720c7e@@3VC3DVector@@A		
-anon_no_candidate	?NEWLINE@?A0x0ec42b53@@3VCWideString@@B		
-anon_no_candidate	?NEWLINE@?A0x1f5a1589@@3VCWideString@@B		
-anon_no_candidate	?NEWLINE@?A0x40e1135f@@3VCWideString@@B		
-anon_no_candidate	?NEWLINE@?A0x5c397a03@@3VCWideString@@B		
-anon_no_candidate	?NEWLINE@?A0x935d5100@@3VCWideString@@B		
-anon_no_candidate	?NO_TRAIL_ELEMENTS_PER_WORLD_UPDATE@?A0xa0eedd87@@3JA		
-anon_no_candidate	?NO_TRAIL_ELEMENTS_PER_WORLD_UPDATE@?A0xf5c82e41@@3JA		
-anon_no_candidate	?NoneStr@CShaderStats@?A0x1d2559c3@@2VCCharString@@B		
-anon_no_candidate	?RANGE_TIME_TO_LEAVE_BETWEEN_SITTINGS@?A0x4bd9be01@@3JB		
-anon_ambiguous	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xaff491fa@@3VCCharString@@A		?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x00ed3019@@3VCCharString@@A ?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x0237cffe@@3VCCharString@@A ?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x03f15850@@3VCCharString@@A ?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x0fe5af0c@@3VCCharString@@A ?REACTION_MA
-anon_no_candidate	?RIGHT_FORTY_FIVE_DEGREES_ORIENTATION@?A0xdce6437a@@3VCRightHandedSet@@B		
-anon_no_candidate	?SDoorCloseAnim@?A0x5fb7af1c@@3VCCharString@@B		
-anon_no_candidate	?SDoorCloseAnim@?A0x8d136529@@3VCCharString@@B		
-anon_no_candidate	?SDoorOpenAnim@?A0x504ca194@@3VCCharString@@B		
-anon_no_candidate	?SDoorOpenAnim@?A0x5fb7af1c@@3VCCharString@@B		
-anon_no_candidate	?SDoorOpenAnim@?A0x8ea3b2d8@@3VCCharString@@B		
-anon_ambiguous	?SELL_SUBTITLE@?A0x3577a618@@3VCCharString@@A		?SELL_SUBTITLE@?A0x51e020ea@@3VCCharString@@A ?SELL_SUBTITLE@?A0x624e26d3@@3VCCharString@@A
-anon_ambiguous	?SELL_SUBTITLE@?A0x8316c8fb@@3VCCharString@@A		?SELL_SUBTITLE@?A0x51e020ea@@3VCCharString@@A ?SELL_SUBTITLE@?A0x624e26d3@@3VCCharString@@A
-anon_ambiguous	?SELL_SUBTITLE@?A0xab0d2902@@3VCCharString@@A		?SELL_SUBTITLE@?A0x51e020ea@@3VCCharString@@A ?SELL_SUBTITLE@?A0x624e26d3@@3VCCharString@@A
-anon_ambiguous	?SIT_ON_FLOOR_ANIM_NAME@?A0x9079ef76@@3VCCharString@@A		?SIT_ON_FLOOR_ANIM_NAME@?A0x72c8c100@@3VCCharString@@A ?SIT_ON_FLOOR_ANIM_NAME@?A0x780f9b0d@@3VCCharString@@A ?SIT_ON_FLOOR_ANIM_NAME@?A0xba86312d@@3VCCharString@@A ?SIT_ON_FLOOR_ANIM_NAME@?A0xc4a0b17a@@3VCCharString@@A ?SIT_ON_FLOOR_ANIM_NAME@?A0xda10816d@@3VCCharString@@A
-anon_ambiguous	?SIT_ON_FLOOR_ANIM_NAME@?A0xe8104695@@3VCCharString@@A		?SIT_ON_FLOOR_ANIM_NAME@?A0x72c8c100@@3VCCharString@@A ?SIT_ON_FLOOR_ANIM_NAME@?A0x780f9b0d@@3VCCharString@@A ?SIT_ON_FLOOR_ANIM_NAME@?A0xba86312d@@3VCCharString@@A ?SIT_ON_FLOOR_ANIM_NAME@?A0xc4a0b17a@@3VCCharString@@A ?SIT_ON_FLOOR_ANIM_NAME@?A0xda10816d@@3VCCharString@@A
-anon_no_candidate	?TIME_TO_LEAVE_BETWEEN_SPEAKING@?A0x3d2abf54@@3JB		
-anon_no_candidate	?TIME_TO_LEAVE_SHOUT_MESSAGE@?A0xb5db9a0a@@3JB		
-anon_no_candidate	?TIME_TO_LEAVE_SHOUT_MESSAGE@?A0xc80c9a13@@3JB		
-anon_ambiguous	?TITLE_NAME@?A0x18b435ad@@3VCCharString@@A		?TITLE_NAME@?A0x049a24f6@@3VCCharString@@A ?TITLE_NAME@?A0x109b1a34@@3VCCharString@@A ?TITLE_NAME@?A0x4299060e@@3VCCharString@@A ?TITLE_NAME@?A0x4831cc20@@3VCCharString@@A ?TITLE_NAME@?A0xc6422100@@3VCCharString@@A
-anon_ambiguous	?TITLE_NAME@?A0x365cca0e@@3VCCharString@@A		?TITLE_NAME@?A0x049a24f6@@3VCCharString@@A ?TITLE_NAME@?A0x109b1a34@@3VCCharString@@A ?TITLE_NAME@?A0x4299060e@@3VCCharString@@A ?TITLE_NAME@?A0x4831cc20@@3VCCharString@@A ?TITLE_NAME@?A0xc6422100@@3VCCharString@@A
-anon_ambiguous	?TITLE_NAME@?A0x77049b5c@@3VCCharString@@A		?TITLE_NAME@?A0x049a24f6@@3VCCharString@@A ?TITLE_NAME@?A0x109b1a34@@3VCCharString@@A ?TITLE_NAME@?A0x4299060e@@3VCCharString@@A ?TITLE_NAME@?A0x4831cc20@@3VCCharString@@A ?TITLE_NAME@?A0xc6422100@@3VCCharString@@A
-anon_ambiguous	?TITLE_NAME@?A0xe9f2adbd@@3VCCharString@@A		?TITLE_NAME@?A0x049a24f6@@3VCCharString@@A ?TITLE_NAME@?A0x109b1a34@@3VCCharString@@A ?TITLE_NAME@?A0x4299060e@@3VCCharString@@A ?TITLE_NAME@?A0x4831cc20@@3VCCharString@@A ?TITLE_NAME@?A0xc6422100@@3VCCharString@@A
-anon_ambiguous	?TITLE_NAME@?A0xf595fb18@@3VCCharString@@A		?TITLE_NAME@?A0x049a24f6@@3VCCharString@@A ?TITLE_NAME@?A0x109b1a34@@3VCCharString@@A ?TITLE_NAME@?A0x4299060e@@3VCCharString@@A ?TITLE_NAME@?A0x4831cc20@@3VCCharString@@A ?TITLE_NAME@?A0xc6422100@@3VCCharString@@A
-anon_no_candidate	?TOTAL_FRAMES_TO_RUN@?A0x1f2a1aca@@3JB		
-anon_no_candidate	?TOTAL_FRAMES_TO_RUN@?A0xeb653ed9@@3JB		
-anon_no_candidate	?TRAIL_EXISTENCE_TIME_SECONDS@?A0xf5c82e41@@3MA		
-anon_no_candidate	?UPSIDE_DOWN_FORTY_FIVE_DEGREES_ORIENTATION@?A0xdce6437a@@3VCRightHandedSet@@B		
-anon_no_candidate	?UPSIDE_DOWN_LEFT_FORTY_FIVE_DEGREES_ORIENTATION@?A0xdce6437a@@3VCRightHandedSet@@B		
-anon_no_candidate	?UPSIDE_DOWN_ORIENTATION@?A0xdce6437a@@3VCRightHandedSet@@B		
-anon_no_candidate	?UPSIDE_DOWN_RIGHT_FORTY_FIVE_DEGREES_ORIENTATION@?A0xdce6437a@@3VCRightHandedSet@@B		
-anon_ambiguous	?WANTED_SUBTITLE@?A0x8316c8fb@@3VCCharString@@A		?WANTED_SUBTITLE@?A0x51e020ea@@3VCCharString@@A ?WANTED_SUBTITLE@?A0x62bccc3d@@3VCCharString@@A
-anon_ambiguous	?WEAPONS_SUBTITLE@?A0x3577a618@@3VCCharString@@A		?WEAPONS_SUBTITLE@?A0x51e020ea@@3VCCharString@@A ?WEAPONS_SUBTITLE@?A0x79e44bc8@@3VCCharString@@A ?WEAPONS_SUBTITLE@?A0x816ace5d@@3VCCharString@@A
-anon_ambiguous	?WEAPONS_SUBTITLE@?A0x6187d460@@3VCCharString@@A		?WEAPONS_SUBTITLE@?A0x51e020ea@@3VCCharString@@A ?WEAPONS_SUBTITLE@?A0x79e44bc8@@3VCCharString@@A ?WEAPONS_SUBTITLE@?A0x816ace5d@@3VCCharString@@A
-anon_ambiguous	?WEAPONS_SUBTITLE@?A0x8316c8fb@@3VCCharString@@A		?WEAPONS_SUBTITLE@?A0x51e020ea@@3VCCharString@@A ?WEAPONS_SUBTITLE@?A0x79e44bc8@@3VCCharString@@A ?WEAPONS_SUBTITLE@?A0x816ace5d@@3VCCharString@@A
-anon_ambiguous	?WEAPONS_SUBTITLE@?A0x9c9c0858@@3VCCharString@@A		?WEAPONS_SUBTITLE@?A0x51e020ea@@3VCCharString@@A ?WEAPONS_SUBTITLE@?A0x79e44bc8@@3VCCharString@@A ?WEAPONS_SUBTITLE@?A0x816ace5d@@3VCCharString@@A
-anon_ambiguous	?WEAPONS_SUBTITLE@?A0xab0d2902@@3VCCharString@@A		?WEAPONS_SUBTITLE@?A0x51e020ea@@3VCCharString@@A ?WEAPONS_SUBTITLE@?A0x79e44bc8@@3VCCharString@@A ?WEAPONS_SUBTITLE@?A0x816ace5d@@3VCCharString@@A
-anon_ambiguous	?WEAPONS_SUBTITLE@?A0xb844278f@@3VCCharString@@A		?WEAPONS_SUBTITLE@?A0x51e020ea@@3VCCharString@@A ?WEAPONS_SUBTITLE@?A0x79e44bc8@@3VCCharString@@A ?WEAPONS_SUBTITLE@?A0x816ace5d@@3VCCharString@@A
-anon_ambiguous	?WEAPONS_SUBTITLE@?A0xc36d4763@@3VCCharString@@A		?WEAPONS_SUBTITLE@?A0x51e020ea@@3VCCharString@@A ?WEAPONS_SUBTITLE@?A0x79e44bc8@@3VCCharString@@A ?WEAPONS_SUBTITLE@?A0x816ace5d@@3VCCharString@@A
-anon_ambiguous	?WEAPONS_SUBTITLE@?A0xfd7c52f8@@3VCCharString@@A		?WEAPONS_SUBTITLE@?A0x51e020ea@@3VCCharString@@A ?WEAPONS_SUBTITLE@?A0x79e44bc8@@3VCCharString@@A ?WEAPONS_SUBTITLE@?A0x816ace5d@@3VCCharString@@A
-anon_no_candidate	?WEAPON_DESCRIPTION_STRING@?A0x54230d40@@3VCCharString@@B		
+anon_no_candidate	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0x07bb6373@@3VC3DVector@@A	013d27d0	
+anon_no_candidate	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0x24ee7e75@@3VC3DVector@@A	013d27d0	
+anon_no_candidate	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0x36fcfd7c@@3VC3DVector@@A	013d27d0	
+anon_no_candidate	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0xb93640f6@@3VC3DVector@@A	01397130	
+anon_no_candidate	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0xcd4cbc0e@@3VC3DVector@@A	01397130	
+anon_no_candidate	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0xea1d3c39@@3VC3DVector@@A	01397130	
+anon_no_candidate	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0xf50277f8@@3VC3DVector@@A	013d27d0	
+anon_no_candidate	?AUGMENTATIONS_LEFT_DESCRIPTION_STRING_M@?A0x57c35ef6@@3VCCharString@@B	013b8bb8	
+anon_no_candidate	?AUGMENTATIONS_LEFT_DESCRIPTION_STRING_M@?A0x91b8f407@@3VCCharString@@B	013b8bb8	
+anon_no_candidate	?AUGMENTATIONS_LEFT_DESCRIPTION_STRING_M@?A0xcd136219@@3VCCharString@@B	013b8bb8	
+anon_no_candidate	?AUGMENTATIONS_LEFT_DESCRIPTION_STRING_R@?A0x57c35ef6@@3VCCharString@@B	013b8bbc	
+anon_no_candidate	?AUGMENTATIONS_LEFT_DESCRIPTION_STRING_R@?A0x91b8f407@@3VCCharString@@B	013b8bbc	
+anon_no_candidate	?AUGMENTATIONS_LEFT_DESCRIPTION_STRING_R@?A0xcd136219@@3VCCharString@@B	013b8bbc	
+anon_no_candidate	?AUGMENTATIONS_MENU_ENTRY_NAME@?A0x54230d40@@3VCCharString@@B	013b8bc0	
+anon_no_candidate	?AUGMENTATIONS_MENU_ENTRY_NAME@?A0x91b8f407@@3VCCharString@@B	013b8bc0	
+anon_no_candidate	?AUGMENTATIONS_MENU_ENTRY_NAME@?A0xcd136219@@3VCCharString@@B	013b8bc0	
+anon_no_candidate	?AUG_DESCRIPTION_STRING@?A0x91b8f407@@3VCCharString@@B	013b8bb0	
+anon_no_candidate	?AUG_DESCRIPTION_STRING@?A0xcd136219@@3VCCharString@@B	013b8bb0	
+anon_no_candidate	?AttitudeSymbols@?A0xc8229faa@@3VCCRCSymbolMap@@A	013b8a54	
+anon_no_candidate	?BACKWARDS_FORTY_FIVE_DEGREES_ORIENTATION@?A0xdce6437a@@3VCRightHandedSet@@B	013b8bfc	
+anon_no_candidate	?BACKWARDS_LEFT_FORTY_FIVE_DEGREES_ORIENTATION@?A0xdce6437a@@3VCRightHandedSet@@B	0137d034	
+anon_no_candidate	?BACKWARDS_ORIENTATION@?A0xdce6437a@@3VCRightHandedSet@@B	0137d004	
+anon_no_candidate	?BACKWARDS_RIGHT_FORTY_FIVE_DEGREES_ORIENTATION@?A0xdce6437a@@3VCRightHandedSet@@B	0137d01c	
+anon_no_candidate	?BOASTING_DRUM_DEF_NAME@?A0x56615b91@@3VCCharString@@B	013baf28	
+anon_no_candidate	?BOASTING_POSITION_NAME_PREFIX@?A0x56615b91@@3VCCharString@@B	013baf24	
+anon_no_candidate	?CrimeText@?A0x4fadf577@@3QBVCCharString@@B	013b8b10	
+anon_no_candidate	?DEFAULT_ORIENTATION@?A0xad736592@@3VCRightHandedSet@@B	0137cf74	
+anon_no_candidate	?DEFAULT_ORIENTATION@?A0xdce6437a@@3VCRightHandedSet@@B	0137cf74	
+anon_no_candidate	?DEFAULT_UNARMED_COMBAT_IDLE_COUNT@?A0x26558f9a@@3JB	013bad40	
+anon_no_candidate	?DEFAULT_UNARMED_COMBAT_IDLE_COUNT@?A0xdd489878@@3JB	013bad40	
+anon_no_candidate	?DISTANCE_AWAY_TO_ALLOW_ONSURFACE_UPDATE_FOR_NAVIGATORS@?A0x14f51853@@3MA	01381194	
+anon_no_candidate	?DRESSING_SIGN_POST_DEF_NAME@?A0x0ab713b9@@3VCCharString@@B	013baafc	
+anon_no_candidate	?DRESSING_SIGN_POST_DEF_NAME@?A0x6134f43e@@3VCCharString@@B	013baafc	
+anon_no_candidate	?FORTY_FIVE_DEGREES_ORIENTATION@?A0xdce6437a@@3VCRightHandedSet@@B	013b8bcc	
+anon_candidate_elsewhere	?GFontPixelLookupTable@?A0x97dd1f34@@3V?$CArray@E@@A	013c5a88	?GFontPixelLookupTable@?A0x0fee2ad8@@3V?$CArray@E@@A ?GFontPixelLookupTable@?A0x6c3e1fe2@@3V?$CArray@E@@A
+anon_candidate_elsewhere	?GFontPixelLookupTable@?A0xcfe0522b@@3V?$CArray@E@@A	013c5a88	?GFontPixelLookupTable@?A0x0fee2ad8@@3V?$CArray@E@@A ?GFontPixelLookupTable@?A0x6c3e1fe2@@3V?$CArray@E@@A
+anon_no_candidate	?GFontTextureBytesPerPixel@?A0x97dd1f34@@3JA	0138e070	
+anon_no_candidate	?GFontTextureBytesPerPixel@?A0xcfe0522b@@3JA	0138e070	
+anon_no_candidate	?GFontTextureCacheUpdateFlag@?A0x68bfdec7@@3_NA	013c5a70	
+anon_no_candidate	?GFontTextureCacheUpdateFlag@?A0x97dd1f34@@3_NA	013c5a70	
+anon_no_candidate	?GFontTextureCacheUpdateMask@?A0x68bfdec7@@3PAEA	013bd808	
+anon_no_candidate	?GFontTextureCacheUpdateMask@?A0x97dd1f34@@3PAEA	013bd808	
+anon_no_candidate	?JACK_FADE_UP_TIME@?A0x3167e140@@3JA	01388a84	
+anon_no_candidate	?JACK_FADE_UP_TIME@?A0xa0d13cb6@@3JA	01388a84	
+anon_no_candidate	?JACK_FLASH_DURATION@?A0x3167e140@@3JA	01388a7c	
+anon_no_candidate	?JACK_FLASH_DURATION@?A0xa0d13cb6@@3JA	01388a7c	
+anon_no_candidate	?JACK_POWERUP_DURATION@?A0x3167e140@@3JA	01388a80	
+anon_no_candidate	?LEFT_FORTY_FIVE_DEGREES_ORIENTATION@?A0xdce6437a@@3VCRightHandedSet@@B	0137cfa4	
+anon_no_candidate	?MAIN_OWNED_SIGN_POST_DEF_NAME@?A0x0ab713b9@@3VCCharString@@B	013bab00	
+anon_no_candidate	?MAIN_OWNED_SIGN_POST_DEF_NAME@?A0xa493cab0@@3VCCharString@@B	013bab00	
+anon_no_candidate	?MAIN_RENT_SIGN_POST_DEF_NAME@?A0x0ab713b9@@3VCCharString@@B	013bab04	
+anon_no_candidate	?MAIN_RENT_SIGN_POST_DEF_NAME@?A0xa493cab0@@3VCCharString@@B	013bab04	
+anon_no_candidate	?MAIN_SIGN_POST_DEF_NAME@?A0x0ab713b9@@3VCCharString@@B	013baaf8	
+anon_no_candidate	?MAIN_SIGN_POST_DEF_NAME@?A0xa493cab0@@3VCCharString@@B	013baaf8	
+anon_no_candidate	?MAX_PROJECTILE_TRAIL_SIZE@?A0xf5c82e41@@3JA	013828a4	
+anon_no_candidate	?MIN_SPEECH_FRAMES@?A0xe08f3a3d@@3JB	013bab90	
+anon_no_candidate	?MIN_TIME_TO_LEAVE_BETWEEN_SITTINGS@?A0x4bd9be01@@3JB	013bb70c	
+anon_no_candidate	?MISSING_DUMMY_OBJECT_BODGE_VECTOR@?A0x20720c7e@@3VC3DVector@@A	01384374	
+anon_no_candidate	?NEWLINE@?A0x0ec42b53@@3VCWideString@@B	013b8ba8	
+anon_no_candidate	?NEWLINE@?A0x1f5a1589@@3VCWideString@@B	013b8ba8	
+anon_no_candidate	?NEWLINE@?A0x40e1135f@@3VCWideString@@B	013b8ba8	
+anon_no_candidate	?NEWLINE@?A0x5c397a03@@3VCWideString@@B	013b8ba8	
+anon_no_candidate	?NEWLINE@?A0x935d5100@@3VCWideString@@B	013b8ba8	
+anon_no_candidate	?NO_TRAIL_ELEMENTS_PER_WORLD_UPDATE@?A0xa0eedd87@@3JA	013828a0	
+anon_no_candidate	?NO_TRAIL_ELEMENTS_PER_WORLD_UPDATE@?A0xf5c82e41@@3JA	013828a0	
+anon_no_candidate	?NoneStr@CShaderStats@?A0x1d2559c3@@2VCCharString@@B	013bc440	
+anon_no_candidate	?RANGE_TIME_TO_LEAVE_BETWEEN_SITTINGS@?A0x4bd9be01@@3JB	013bb710	
+anon_no_candidate	?RIGHT_FORTY_FIVE_DEGREES_ORIENTATION@?A0xdce6437a@@3VCRightHandedSet@@B	0137cf8c	
+anon_no_candidate	?SDoorCloseAnim@?A0x5fb7af1c@@3VCCharString@@B	013bad38	
+anon_no_candidate	?SDoorCloseAnim@?A0x8d136529@@3VCCharString@@B	013bad38	
+anon_no_candidate	?SDoorOpenAnim@?A0x504ca194@@3VCCharString@@B	013bad34	
+anon_no_candidate	?SDoorOpenAnim@?A0x5fb7af1c@@3VCCharString@@B	013bad34	
+anon_no_candidate	?SDoorOpenAnim@?A0x8ea3b2d8@@3VCCharString@@B	013bad34	
+anon_no_candidate	?TIME_TO_LEAVE_BETWEEN_SPEAKING@?A0x3d2abf54@@3JB	013bb730	
+anon_no_candidate	?TIME_TO_LEAVE_SHOUT_MESSAGE@?A0xb5db9a0a@@3JB	013bb714	
+anon_no_candidate	?TIME_TO_LEAVE_SHOUT_MESSAGE@?A0xc80c9a13@@3JB	013bc3a4	
+anon_no_candidate	?TOTAL_FRAMES_TO_RUN@?A0x1f2a1aca@@3JB	013bb738	
+anon_no_candidate	?TOTAL_FRAMES_TO_RUN@?A0xeb653ed9@@3JB	013bb738	
+anon_no_candidate	?TRAIL_EXISTENCE_TIME_SECONDS@?A0xf5c82e41@@3MA	0138289c	
+anon_no_candidate	?UPSIDE_DOWN_FORTY_FIVE_DEGREES_ORIENTATION@?A0xdce6437a@@3VCRightHandedSet@@B	013b8be4	
+anon_no_candidate	?UPSIDE_DOWN_LEFT_FORTY_FIVE_DEGREES_ORIENTATION@?A0xdce6437a@@3VCRightHandedSet@@B	0137cfec	
+anon_no_candidate	?UPSIDE_DOWN_ORIENTATION@?A0xdce6437a@@3VCRightHandedSet@@B	0137cfbc	
+anon_no_candidate	?UPSIDE_DOWN_RIGHT_FORTY_FIVE_DEGREES_ORIENTATION@?A0xdce6437a@@3VCRightHandedSet@@B	0137cfd4	
+anon_no_candidate	?WEAPON_DESCRIPTION_STRING@?A0x54230d40@@3VCCharString@@B	013b8bac	
 anon_no_candidate	?gTolerance_0129ba3c@?A0xa4a59cd6@@3MB		
-anon_ambiguous	?g_StreamingFontCacheBufferData2@?A0x33f22f88@@3U?$StreamingFontCacheBufferData_static@$0EA@$0EA@@1@A		?g_StreamingFontCacheBufferData2@?A0x0fee2ad8@@3U?$StreamingFontCacheBufferData_static@$0EA@$0EA@@1@A ?g_StreamingFontCacheBufferData2@?A0x6c3e1fe2@@3U?$StreamingFontCacheBufferData_static@$0EA@$0EA@@1@A
-anon_ambiguous	?g_StreamingFontCacheBufferData2@?A0x68bfdec7@@3U?$StreamingFontCacheBufferData_static@$0EA@$0EA@@1@A		?g_StreamingFontCacheBufferData2@?A0x0fee2ad8@@3U?$StreamingFontCacheBufferData_static@$0EA@$0EA@@1@A ?g_StreamingFontCacheBufferData2@?A0x6c3e1fe2@@3U?$StreamingFontCacheBufferData_static@$0EA@$0EA@@1@A
-anon_ambiguous	?g_StreamingFontCacheBufferData2@?A0x69d7c68f@@3U?$StreamingFontCacheBufferData_static@$0EA@$0EA@@1@A		?g_StreamingFontCacheBufferData2@?A0x0fee2ad8@@3U?$StreamingFontCacheBufferData_static@$0EA@$0EA@@1@A ?g_StreamingFontCacheBufferData2@?A0x6c3e1fe2@@3U?$StreamingFontCacheBufferData_static@$0EA@$0EA@@1@A
-anon_ambiguous	?g_StreamingFontCacheBufferData@?A0x33f22f88@@3U?$StreamingFontCacheBufferData_static@$0CA@$0CA@@1@A		?g_StreamingFontCacheBufferData@?A0x0fee2ad8@@3U?$StreamingFontCacheBufferData_static@$0CA@$0CA@@1@A ?g_StreamingFontCacheBufferData@?A0x6c3e1fe2@@3U?$StreamingFontCacheBufferData_static@$0CA@$0CA@@1@A
-anon_ambiguous	?g_StreamingFontCacheBufferData@?A0x68bfdec7@@3U?$StreamingFontCacheBufferData_static@$0CA@$0CA@@1@A		?g_StreamingFontCacheBufferData@?A0x0fee2ad8@@3U?$StreamingFontCacheBufferData_static@$0CA@$0CA@@1@A ?g_StreamingFontCacheBufferData@?A0x6c3e1fe2@@3U?$StreamingFontCacheBufferData_static@$0CA@$0CA@@1@A
-anon_ambiguous	?g_StreamingFontCacheBufferData@?A0x69d7c68f@@3U?$StreamingFontCacheBufferData_static@$0CA@$0CA@@1@A		?g_StreamingFontCacheBufferData@?A0x0fee2ad8@@3U?$StreamingFontCacheBufferData_static@$0CA@$0CA@@1@A ?g_StreamingFontCacheBufferData@?A0x6c3e1fe2@@3U?$StreamingFontCacheBufferData_static@$0CA@$0CA@@1@A
-anon_no_candidate	?glyphLookup@?A0x69d7c68f@@3PAY07UCStreamingGlyphLookup@@A		
-anon_no_candidate	?glyphTextureCacheGlyphAdjustment@?A0x191c059d@@3PAVCStreamingGlyphAdjustment@@A		
-anon_no_candidate	?glyphTextureCacheGlyphAdjustment@?A0xa4952ae8@@3PAVCStreamingGlyphAdjustment@@A		
-anon_no_candidate	?glyphTextureCacheGlyphAdjustment@?A0xcfe0522b@@3PAVCStreamingGlyphAdjustment@@A		
-anon_no_candidate	?glyphTextureCacheGlyphAdjustment@?A0xf7c51d07@@3PAVCStreamingGlyphAdjustment@@A		
-anon_no_candidate	?glyphTextureCacheGlyphData@?A0x191c059d@@3PAXA		
-anon_no_candidate	?glyphTextureCacheGlyphData@?A0x69d7c68f@@3PAXA		
-anon_no_candidate	?glyphTextureCacheGlyphData@?A0xcfe0522b@@3PAXA		
-anon_no_candidate	?glyphTextureCacheGlyphDataCache@?A0x191c059d@@3PAVCStreamingGlyphData@@A		
-anon_no_candidate	?glyphTextureCacheGlyphDataCache@?A0x69d7c68f@@3PAVCStreamingGlyphData@@A		
-anon_no_candidate	?glyphTextureCacheGlyphDataCache@?A0xcfe0522b@@3PAVCStreamingGlyphData@@A		
-anon_no_candidate	?glyphTextureCacheGlyphDataCacheChunk@?A0x69d7c68f@@3KA		
-anon_no_candidate	?glyphTextureCacheGlyphDataCacheChunk@?A0xcfe0522b@@3KA		
-anon_no_candidate	?glyphTextureCacheGlyphDataIndices@?A0x191c059d@@3PAKA		
-anon_no_candidate	?glyphTextureCacheGlyphDataIndices@?A0x69d7c68f@@3PAKA		
-anon_no_candidate	?glyphTextureCacheGlyphDataIndices@?A0xcfe0522b@@3PAKA		
-anon_no_candidate	?glyphTextureCacheGlyphDataNumIndices@?A0xcfe0522b@@3KA		
-anon_no_candidate	?glyphTextureCacheGlyphDataSize@?A0xcfe0522b@@3KA		
-anon_no_candidate	?numTextureCacheGlyphDatasPerChunk@?A0x69d7c68f@@3KA		
-anon_no_candidate	?numTextureCacheGlyphDatasPerChunk@?A0xcfe0522b@@3KA		
-anon_no_candidate	?streamingFontBankList@?A0x33f22f88@@3PAPAVCStreamingFontBank@@A		
-anon_no_candidate	?streamingFontBankList@?A0xc4aaa7d1@@3PAPAVCStreamingFontBank@@A		
-anon_no_candidate	?textureCacheMem@?A0x191c059d@@3PAEA		
-anon_no_candidate	?textureCacheMem@?A0x68bfdec7@@3PAEA		
-anon_no_candidate	?textureCacheMem@?A0x97dd1f34@@3PAEA		
-anon_no_candidate	?textureCacheMem@?A0xcfe0522b@@3PAEA		
-anon_no_candidate	?textureCacheMemOffset@?A0x68bfdec7@@3KA		
-anon_no_candidate	?textureCacheMemOffset@?A0xcfe0522b@@3KA		
-anon_no_candidate	?textureCacheNumGlyphAdjustments@?A0xcfe0522b@@3KA		
-anon_no_candidate	?textureCacheNumGlyphs@?A0xcfe0522b@@3KA		
-anon_no_candidate	?textureCacheSize@?A0xcfe0522b@@3KA		
+anon_no_candidate	?glyphLookup@?A0x69d7c68f@@3PAY07UCStreamingGlyphLookup@@A	013bda70	
+anon_no_candidate	?glyphTextureCacheGlyphAdjustment@?A0x191c059d@@3PAVCStreamingGlyphAdjustment@@A	013bda40	
+anon_no_candidate	?glyphTextureCacheGlyphAdjustment@?A0xa4952ae8@@3PAVCStreamingGlyphAdjustment@@A	013bda40	
+anon_no_candidate	?glyphTextureCacheGlyphAdjustment@?A0xcfe0522b@@3PAVCStreamingGlyphAdjustment@@A	013bda40	
+anon_no_candidate	?glyphTextureCacheGlyphAdjustment@?A0xf7c51d07@@3PAVCStreamingGlyphAdjustment@@A	013bda40	
+anon_no_candidate	?glyphTextureCacheGlyphData@?A0x191c059d@@3PAXA	013bda38	
+anon_no_candidate	?glyphTextureCacheGlyphData@?A0x69d7c68f@@3PAXA	013bda38	
+anon_no_candidate	?glyphTextureCacheGlyphData@?A0xcfe0522b@@3PAXA	013bda38	
+anon_no_candidate	?glyphTextureCacheGlyphDataCache@?A0x191c059d@@3PAVCStreamingGlyphData@@A	013bda3c	
+anon_no_candidate	?glyphTextureCacheGlyphDataCache@?A0x69d7c68f@@3PAVCStreamingGlyphData@@A	013bda3c	
+anon_no_candidate	?glyphTextureCacheGlyphDataCache@?A0xcfe0522b@@3PAVCStreamingGlyphData@@A	013bda3c	
+anon_no_candidate	?glyphTextureCacheGlyphDataCacheChunk@?A0x69d7c68f@@3KA	0138e06c	
+anon_no_candidate	?glyphTextureCacheGlyphDataCacheChunk@?A0xcfe0522b@@3KA	0138e06c	
+anon_no_candidate	?glyphTextureCacheGlyphDataIndices@?A0x191c059d@@3PAKA	013bda34	
+anon_no_candidate	?glyphTextureCacheGlyphDataIndices@?A0x69d7c68f@@3PAKA	013bda34	
+anon_no_candidate	?glyphTextureCacheGlyphDataIndices@?A0xcfe0522b@@3PAKA	013bda34	
+anon_no_candidate	?glyphTextureCacheGlyphDataNumIndices@?A0xcfe0522b@@3KA	013bda30	
+anon_no_candidate	?glyphTextureCacheGlyphDataSize@?A0xcfe0522b@@3KA	013bda2c	
+anon_no_candidate	?numTextureCacheGlyphDatasPerChunk@?A0x69d7c68f@@3KA	0138e068	
+anon_no_candidate	?numTextureCacheGlyphDatasPerChunk@?A0xcfe0522b@@3KA	0138e068	
+anon_no_candidate	?streamingFontBankList@?A0x33f22f88@@3PAPAVCStreamingFontBank@@A	013bda50	
+anon_no_candidate	?streamingFontBankList@?A0xc4aaa7d1@@3PAPAVCStreamingFontBank@@A	013bda50	
+anon_no_candidate	?textureCacheMem@?A0x191c059d@@3PAEA	013bda24	
+anon_no_candidate	?textureCacheMem@?A0x68bfdec7@@3PAEA	013bda24	
+anon_no_candidate	?textureCacheMem@?A0x97dd1f34@@3PAEA	013bda24	
+anon_no_candidate	?textureCacheMem@?A0xcfe0522b@@3PAEA	013bda24	
+anon_no_candidate	?textureCacheMemOffset@?A0x68bfdec7@@3KA	013bda4c	
+anon_no_candidate	?textureCacheMemOffset@?A0xcfe0522b@@3KA	013bda4c	
+anon_no_candidate	?textureCacheNumGlyphAdjustments@?A0xcfe0522b@@3KA	013bda48	
+anon_no_candidate	?textureCacheNumGlyphs@?A0xcfe0522b@@3KA	013bda44	
+anon_no_candidate	?textureCacheSize@?A0xcfe0522b@@3KA	013bda28	
 anon_no_candidate	?v00@CCreatureAction_KrakenHighAttackLoop@?A0xdd02ab79@@UAEXXZ		
