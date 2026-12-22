@@ -554,10 +554,11 @@ if [ -s $NR/RENAME.tsv ] && [ -n "$owners" ]; then mkdir -p $L/own_new; plan $L/
     [ -f $L/own_new/$a.obj ] || python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$src $L/own_new/$a.obj $fl > $L/own_new/$a.log 2>&1 || stop "new owner $a does not compile"
     # (tools02) the kit's `$L` lines are dropped and the compiler-local label map is regenerated from the two objects (same section and
     # value, storage class 3): numbers pinned when the kit was built go stale when an included header lands first (n10)
-    awk -F'\t' -v a=$a '(NR==1 || $3=="" || $3""==a"") && $1 !~ /^\$L/' $NR/RENAME.tsv > $L/own_new/RENAME_$a.tsv
-    python3 $KT/lmap.py $L/own_head/$a.obj $L/own_new/$a.obj $L/own_new/RENAME_$a.tsv | awk -F'\t' -v a=$a '{print $1"\t"$2"\t"a"\tcompiler-local label (regenerated at landing)"}' > $L/own_new/LMAP_$a.tsv || stop "lmap $a"
-    cat $L/own_new/LMAP_$a.tsv >> $L/own_new/RENAME_$a.tsv; nl=$(grep -c . $L/own_new/LMAP_$a.tsv); kl=$(awk -F'\t' -v a=$a '($3=="" || $3""==a"") && $1 ~ /^\$L/' $NR/RENAME.tsv | grep -c .)
-    [ "$nl$kl" = 00 ] || echo "  $a: \$L label lines: kit $kl, regenerated $nl"
+    awk -F'\t' -v a=$a '(NR==1 || $3=="" || $3""==a"") && $1 !~ /^\$[LT]/' $NR/RENAME.tsv > $L/own_new/RENAME_$a.tsv
+    # (2026-12-22, NE2_STREAMER_1) the same for `$T` labels (EH tables): --tables
+    python3 $KT/lmap.py --tables $L/own_head/$a.obj $L/own_new/$a.obj $L/own_new/RENAME_$a.tsv | awk -F'\t' -v a=$a '{print $1"\t"$2"\t"a"\tcompiler-local label (regenerated at landing)"}' > $L/own_new/LMAP_$a.tsv || stop "lmap $a"
+    cat $L/own_new/LMAP_$a.tsv >> $L/own_new/RENAME_$a.tsv; nl=$(grep -c . $L/own_new/LMAP_$a.tsv); kl=$(awk -F'\t' -v a=$a '($3=="" || $3""==a"") && $1 ~ /^\$[LT]/' $NR/RENAME.tsv | grep -c .)
+    [ "$nl$kl" = 00 ] || echo "  $a: \$L / \$T label lines: kit $kl, regenerated $nl"
     python3 $OBJEQ $L/own_head/$a.obj $L/own_new/$a.obj $L/own_new/RENAME_$a.tsv > $L/OBJEQ_$a.txt 2>&1 || { cat $L/OBJEQ_$a.txt; stop "objeq_rename $a"; }
     echo "rename equality $a: $(tail -1 $L/OBJEQ_$a.txt)"; done < $L/own_new/plan.tsv; rm -rf $L/own_new; fi
 step 7d
