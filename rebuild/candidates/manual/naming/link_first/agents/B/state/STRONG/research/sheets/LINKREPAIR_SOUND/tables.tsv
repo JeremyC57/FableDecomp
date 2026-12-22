@@ -1,0 +1,29 @@
+file	remove	add	note
+rebuild/oracles/reloc_bindings.tsv	?g_anchor_01443000@@3UCAnchor_01443000@@A 01443000 00c33770	_filter44 01443000 00c33770	
+rebuild/oracles/reloc_bindings.tsv	?g_record_0143bc18@@3UCStaticRecord_0143bc18@@A 0143bc18 00c33770	_g_pFilterLib 0143bc1c 00c33770	0143bc18 keeps its line _g_HRTFMode (witness 00c3f9d0)
+rebuild/oracles/reloc_bindings.tsv	-	_g_pFilterLibHeadphones 0143bc20 00c33770	
+rebuild/oracles/reloc_bindings.tsv	?g_DirectionFilterTable_012b5e10@@3QBGB 012b5e10 00c3ff90	_filterIndexTable 012b5e10 00c3ff90	
+rebuild/oracles/reloc_bindings.tsv	?g_frequencyTable@@3PAY0BP@EA 012b9610 00c6bdc0	_itdTable 012b9610 00c6bdc0	
+rebuild/oracles/reloc_bindings.tsv	?g_directionGainsA@@3QAY0FA@$$CBMA 012b9d78 00c6be60	_macroFXNearGain 012b9d78 00c6be60	
+rebuild/oracles/reloc_bindings.tsv	?g_directionGainsB@@3QAY0FA@$$CBMA 012bc578 00c6be60	_macroFXFarGain 012bc578 00c6be60	
+rebuild/oracles/reloc_bindings.tsv	?LookupAzimuthElevation@@YAJMM@Z 00c3ff90 00c400d0	_filter3dGetIndex 00c3ff90 00c400d0	
+rebuild/oracles/reloc_bindings.tsv	?LookupDirectionFilterPair@@YAXJMMPAPBUSDirectionFilter@@0@Z 00c400d0 00c6d150	_filter3dGetFilterPair 00c400d0 00c6d150	
+rebuild/oracles/reloc_bindings.tsv	?GetFrequencyTableEntry@@YAKMM@Z 00c6bdc0 00c6be60	?macroFXGetITD@@YAIMM@Z 00c6bdc0 00c6be60	
+rebuild/oracles/reloc_bindings.tsv	NOT ?InitTimerGlobals@@YAXXZ 00c33770 00c1c1a0	-	stays until GEN_SDK_3 respells 00c1c1a0
+rebuild/oracles/self_symbols.tsv	00c33770 ?InitTimerGlobals@@YAXXZ	00c33770 _CODA_HRTFFull@0	
+rebuild/oracles/self_symbols.tsv	00c6bdc0 ?GetFrequencyTableEntry@@YAKMM@Z	00c6bdc0 ?macroFXGetITD@@YAIMM@Z	
+rebuild/oracles/self_symbols.tsv	- (no line today)	00c3ff90 _filter3dGetIndex ; 00c400d0 _filter3dGetFilterPair	only if the gate asks; the Leaf comments hold them
+rebuild/oracles/descriptive_names.tsv	00c33770 ?InitTimerGlobals@@YAXXZ style	00c33770 _CODA_HRTFFull@0 one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, ApiHrtfFullHQ.obj; four functions there have this body (_CODA_HRTFFull@0, _CODA_HRTFFullHighQuality@0, _CODA_HRTFHorizontal@0, _CODA_HRTFHorizontalHighQuality@0); the first is taken because the stored mode is HRTF_FULL; no PDB name
+rebuild/oracles/descriptive_names.tsv	00c3ff90 ?LookupAzimuthElevation@@YAJMM@Z style	00c3ff90 _filter3dGetIndex one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, Filter3d.obj, file static there; equal size 318; reads the same table at the same place; no PDB name
+rebuild/oracles/descriptive_names.tsv	00c400d0 ?LookupDirectionFilterPair@@YAXJMMPAPBUSDirectionFilter@@0@Z style	00c400d0 _filter3dGetFilterPair one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, Filter3d.obj; equal size 256 and shape, records of 116 bytes there and 52 in retail; no PDB name
+rebuild/oracles/descriptive_names.tsv	00c6bdc0 ?GetFrequencyTableEntry@@YAKMM@Z style	00c6bdc0 ?macroFXGetITD@@YAIMM@Z one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, SalMacroFx.obj, file static there; equal size 146; its table is byte-identical; no PDB name
+rebuild/oracles/descriptive_names.tsv	012b9610 ?g_frequencyTable@@3PAY0BP@EA style	012b9610 _itdTable one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, SalMacroFx.obj, file static const unsigned char[61][31]; 1,891 equal bytes; no PDB name
+rebuild/oracles/descriptive_names.tsv	-	012b5e10 _filterIndexTable one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, Filter3d.obj, file static const unsigned short[3751]; 7,502 equal bytes; no PDB name
+rebuild/oracles/descriptive_names.tsv	-	012b9d78 _macroFXNearGain one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, SalMacroFx.obj, file static const float[32][80]; equal bytes; no PDB name
+rebuild/oracles/descriptive_names.tsv	-	012bc578 _macroFXFarGain one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, SalMacroFx.obj, file static const float[32][80]; equal bytes; no PDB name
+rebuild/oracles/descriptive_names.tsv	-	0143bc1c _g_pFilterLib one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, Filter3d.obj, global const FirFilter*; no PDB name
+rebuild/oracles/descriptive_names.tsv	-	0143bc20 _g_pFilterLibHeadphones one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, Filter3d.obj, global const FirFilter*; no PDB name
+rebuild/oracles/descriptive_names.tsv	-	01443000 _filter44 one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, ApiHrtfFullHQ.obj, file static const FirFilter[2222] in _PDATA; same number of records, 57 coefficients there and 25 in retail (another cut of the table); no PDB name
+rebuild/oracles/data_vas.tsv	lines 012B5E10 012B9610 012B9D78 012BC578 0143BC18	the new spellings; 0143BC1C 0143BC20	generated: only if the landing does not write it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	old names of 00c33770 00c3ff90 00c400d0 00c6bdc0	the new names	file names of the sources may stay; only if the gate asks
+naming/link_first/LINK_ROWS_TO_REPAIR.tsv (A)	01443000: [2221]	[2222]	see SHEET.md
