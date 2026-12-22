@@ -1,0 +1,37 @@
+FABLE_ROOT=$S/wt_lf3 GATED_AT=1f209eb7c7
+/dev/vda        252G   63G  6.5G  91% /
+[step 0] 04:27:26 +2s
+[step 0b] 04:27:48 +24s
+[step 0e] 04:27:48 +24s
+header snapshot: 31 staged sources / tests (0 new); HDR_AS_HEAD 19 rows
+[step 1] 04:27:49 +25s
+include_gate: 31 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 62 file(s)
+placeholder_gate: 31 staged files, 0 new placeholder identifiers
+[step 1e] 04:27:58 +34s
+header policy: 31 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 04:27:59 +35s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 31
+[step 2] 04:28:00 +36s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+relabel 26 rows
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 04:28:06 +42s
+table lines 65 to apply; 0 adds already in the table
+{'delete': 31, 'add': 34} misses 0
+multi-target before 39 after 39 new []
+self_symbols lines added 0 replaced (in-place rows) 31
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 877, now 877; widened or new 0
+respelt selves 31; descriptive lines left on an old spelling 0
+[step 3b] 04:28:07 +43s
+# residual binders: 0
+[step 8] 04:29:13 +109s
+moves 36 expected 36
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 04:29:33 +129s
+KIT_LF23_CVM_1_PRECHECK_PASS

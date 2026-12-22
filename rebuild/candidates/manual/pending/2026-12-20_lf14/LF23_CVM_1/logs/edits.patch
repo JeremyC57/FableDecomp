@@ -1,0 +1,2033 @@
+diff --git a/rebuild/src/compiled/00/4d/CGuiVarTransferBool_TransferToGui_004d2640.cpp b/rebuild/src/compiled/00/4d/CGuiVarTransferBool_TransferToGui_004d2640.cpp
+index 28b2e76568..5694c4b909 100644
+--- a/rebuild/src/compiled/00/4d/CGuiVarTransferBool_TransferToGui_004d2640.cpp
++++ b/rebuild/src/compiled/00/4d/CGuiVarTransferBool_TransferToGui_004d2640.cpp
+@@ -1,18 +1,53 @@
+-#include "rebuild_abi.h"
+-
+-class CGuiVarTransferBool { public:
+-    void*        field_0;   // +0x00 -> ecx for callee
+-    int          field_4;   // +0x04 -> edx for callee
+-    char         pad_8[4];  // +0x08
+-    unsigned char value;    // +0x0c -> pushed byte arg
+-    unsigned char flag;     // +0x0d -> cleared to 0
+-};
+-
+-// Callee: ecx = this->field_0, edx = this->field_4, one stack byte arg.
+-extern void __fastcall CGuiVarTransferBool_Sink_004d2570(void* ecx, int edx, unsigned char val);
+-
+-void __fastcall CGuiVarTransferBool_TransferToGui(CGuiVarTransferBool* thisptr)
+-{
+-    CGuiVarTransferBool_Sink_004d2570(thisptr->field_0, thisptr->field_4, (unsigned char)thisptr->value);
+-    thisptr->flag = 0;
+-}
+\ No newline at end of file
++// public: void __thiscall CVectorMap<float, class CSubtitledMessage::CCameraTag, class CKeyPairCompareLess<float, class CSubtitledMessage::CCameraTag>>::Sort(void)
++// Leaf: ?Sort@?$CVectorMap@MVCCameraTag@CSubtitledMessage@@V?$CKeyPairCompareLess@MVCCameraTag@CSubtitledMessage@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D2640; RELOCATION_MATCH.
++// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Sort shape (sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x004D2570, which fixes T; T from CSubtitledMessage ctor
++//   0x004CE550. landed binding of 0x004D2570 there is sort<pair<float,CCameraTag>*>; its callees 0x004D2330 / 0x004D1AE0 carry the same pair; exact spelling is in a PDB name
++//   set.
++//   Was the stand-in spelling ?CGuiVarTransferBool_TransferToGui@@YIXPAVCGuiVarTransferBool@@@Z.
++// Model: the compile context of the landed row 0x004CE550 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
++//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_CSUBTITLEDMESSAGE_PASS29
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_INLINE
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
++#define FABLE_RETAIL_SUBTITLED_MESSAGE_PASS29
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_STRING_MEMTRACKING_PASS26
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCE_SETRESOURCESIZE
++#define FABLE_RETAIL_NGAMETEXT_GETPTEXTENTRY
++#define FABLE_RETAIL_NGAMETEXT_DATABANK_GROUPTEXT
++#define FABLE_RETAIL_NGAMETEXT_TEXTENTRY_READ_PASS26
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CDATAINPUTSTREAM_LOADGAME_PASS24
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAINPUTSTREAM_ORIGINAL_READ_SCOPE
++#define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_VECTOR_CHAIN_PASS22
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
++#define FABLE_RETAIL_CCHARSTRING_STARTSWITH
++#define FABLE_RETAIL_CCHARSTRING_SUBSTRING
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CASOUNDMANAGER_BANKLOOKUP
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_CVECTORMAP_INSERT
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#include "fable_string.h"
++#include "engine/NGameText_CDataBank.h"
++#include "engine/CStringParser.h"
++#include "engine/CGlobalDef.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CASoundManager.h"
++#include "engine/CVectorMap.h"
++#include "engine/CSubtitledMessage.h"
++#include "engine/CCRCSymbolMap.h"
++#include "engine/CVectorMap.h"
++template void CVectorMap<float, CSubtitledMessage::CCameraTag, CKeyPairCompareLess<float, CSubtitledMessage::CCameraTag> >::Sort();
+diff --git a/rebuild/src/compiled/00/4d/CTCVillage_OnInitialActivate_004d2690.cpp b/rebuild/src/compiled/00/4d/CTCVillage_OnInitialActivate_004d2690.cpp
+index 3e32182df0..e8357cc7bd 100644
+--- a/rebuild/src/compiled/00/4d/CTCVillage_OnInitialActivate_004d2690.cpp
++++ b/rebuild/src/compiled/00/4d/CTCVillage_OnInitialActivate_004d2690.cpp
+@@ -1,29 +1,53 @@
+-// CTCVillage::OnInitialActivate @ 0x004d2690
+-// Leaf: OnInitialActivate
+-// __fastcall (self in ecx) modeled as __fastcall free fn with self in ecx.
+-
+-struct CInner;
+-
+-// Callee at 0x4d2470: __fastcall member taking (ecx=obj, edx=arg1, byte arg2)
+-// Modeled as __fastcall: ecx=obj, edx=arg1, pushed byte.
+-void __fastcall Inner_Do(CInner* obj, int arg1, unsigned char b);
+-
+-class CTCVillage { public:
+-    CInner* obj;        // +0x00
+-    int     ParentThing;     // +0x04
+-    // +0x08 unknown
+-    char    pad8;       // +0x08
+-    char    pad9;       // +0x09
+-    char    padA;       // +0x0a
+-    char    padB;       // +0x0b
+-    unsigned char byteC; // +0x0c
+-    char    flagD;      // +0x0d
+-};
+-
+-void __fastcall OnInitialActivate(CTCVillage* self)
+-{
+-    if (self->flagD) {
+-        Inner_Do(self->obj, self->ParentThing, self->byteC);
+-        self->flagD = 0;
+-    }
+-}
+\ No newline at end of file
++// public: void __thiscall CVectorMap<float, enum EConversationAttitude, class CKeyPairCompareLess<float, enum EConversationAttitude>>::Update(void)
++// Leaf: ?Update@?$CVectorMap@MW4EConversationAttitude@@V?$CKeyPairCompareLess@MW4EConversationAttitude@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D2690; RELOCATION_MATCH.
++// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Update shape (if(Dirty) sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x004D2470, which fixes T; T from CSubtitledMessage
++//   ctor 0x004CE550 (map P2, landed). landed binding of 0x004D2470 there is sort<pair<float,EConversationAttitude>*>; FableWin holds this Sort/Update next to the
++//   CSubtitledMessage maps; exact spelling is in a PDB name set.
++//   Was the stand-in spelling ?OnInitialActivate@@YIXPAVCTCVillage@@@Z.
++// Model: the compile context of the landed row 0x004CE550 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
++//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_CSUBTITLEDMESSAGE_PASS29
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_INLINE
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
++#define FABLE_RETAIL_SUBTITLED_MESSAGE_PASS29
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_STRING_MEMTRACKING_PASS26
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCE_SETRESOURCESIZE
++#define FABLE_RETAIL_NGAMETEXT_GETPTEXTENTRY
++#define FABLE_RETAIL_NGAMETEXT_DATABANK_GROUPTEXT
++#define FABLE_RETAIL_NGAMETEXT_TEXTENTRY_READ_PASS26
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CDATAINPUTSTREAM_LOADGAME_PASS24
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAINPUTSTREAM_ORIGINAL_READ_SCOPE
++#define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_VECTOR_CHAIN_PASS22
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
++#define FABLE_RETAIL_CCHARSTRING_STARTSWITH
++#define FABLE_RETAIL_CCHARSTRING_SUBSTRING
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CASOUNDMANAGER_BANKLOOKUP
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_CVECTORMAP_INSERT
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#include "fable_string.h"
++#include "engine/NGameText_CDataBank.h"
++#include "engine/CStringParser.h"
++#include "engine/CGlobalDef.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CASoundManager.h"
++#include "engine/CVectorMap.h"
++#include "engine/CSubtitledMessage.h"
++#include "engine/CCRCSymbolMap.h"
++#include "engine/CVectorMap.h"
++template void CVectorMap<float, EConversationAttitude, CKeyPairCompareLess<float, EConversationAttitude> >::Update();
+diff --git a/rebuild/src/compiled/00/4d/CTCVillage_OnInitialActivate_004d26b0.cpp b/rebuild/src/compiled/00/4d/CTCVillage_OnInitialActivate_004d26b0.cpp
+index f2a618a5d4..77be550956 100644
+--- a/rebuild/src/compiled/00/4d/CTCVillage_OnInitialActivate_004d26b0.cpp
++++ b/rebuild/src/compiled/00/4d/CTCVillage_OnInitialActivate_004d26b0.cpp
+@@ -1,24 +1,52 @@
+-// CTCVillage::OnInitialActivate  0x004d26b0
+-// Leaf: OnInitialActivate
+-
+-struct SubObj;
+-
+-// callee at 0x4d24f0: __fastcall (ecx=this, edx=arg1, stack: arg2 byte)
+-void __fastcall Sub_Call(SubObj* self, int a1, unsigned char a2);
+-
+-class CTCVillage { public:
+-    SubObj* sub;       // +0x00 -> ecx
+-    int     ParentThing;    // +0x04 -> edx
+-    // +0x08 ...
+-    char    pad8[4];   // +0x08..0x0b
+-    unsigned char b_c; // +0x0c pushed arg
+-    unsigned char b_d; // +0x0d flag
+-};
+-
+-void __fastcall OnInitialActivate(CTCVillage* self)
+-{
+-    if (self->b_d) {
+-        Sub_Call(self->sub, self->ParentThing, self->b_c);
+-        self->b_d = 0;
+-    }
+-}
+\ No newline at end of file
++// public: void __thiscall CVectorMap<float, class CCharString, class CKeyPairCompareLess<float, class CCharString>>::Update(void)
++// Leaf: ?Update@?$CVectorMap@MVCCharString@@V?$CKeyPairCompareLess@MVCCharString@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D26B0; RELOCATION_MATCH.
++// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Update shape (if(Dirty) sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x004D24F0, which fixes T; T from CSubtitledMessage
++//   ctor 0x004CE550. landed binding of 0x004D24F0 there is sort<pair<float,CCharString>*>; exact spelling is in a PDB name set.
++//   Was the stand-in spelling ?OnInitialActivate@@YIXPAVCTCVillage@@@Z.
++// Model: the compile context of the landed row 0x004CE550 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
++//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_CSUBTITLEDMESSAGE_PASS29
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_INLINE
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
++#define FABLE_RETAIL_SUBTITLED_MESSAGE_PASS29
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_STRING_MEMTRACKING_PASS26
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCE_SETRESOURCESIZE
++#define FABLE_RETAIL_NGAMETEXT_GETPTEXTENTRY
++#define FABLE_RETAIL_NGAMETEXT_DATABANK_GROUPTEXT
++#define FABLE_RETAIL_NGAMETEXT_TEXTENTRY_READ_PASS26
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CDATAINPUTSTREAM_LOADGAME_PASS24
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAINPUTSTREAM_ORIGINAL_READ_SCOPE
++#define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_VECTOR_CHAIN_PASS22
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
++#define FABLE_RETAIL_CCHARSTRING_STARTSWITH
++#define FABLE_RETAIL_CCHARSTRING_SUBSTRING
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CASOUNDMANAGER_BANKLOOKUP
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_CVECTORMAP_INSERT
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#include "fable_string.h"
++#include "engine/NGameText_CDataBank.h"
++#include "engine/CStringParser.h"
++#include "engine/CGlobalDef.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CASoundManager.h"
++#include "engine/CVectorMap.h"
++#include "engine/CSubtitledMessage.h"
++#include "engine/CCRCSymbolMap.h"
++#include "engine/CVectorMap.h"
++template void CVectorMap<float, CCharString, CKeyPairCompareLess<float, CCharString> >::Update();
+diff --git a/rebuild/src/compiled/00/4d/CTCVillage_OnInitialActivate_004d26d0.cpp b/rebuild/src/compiled/00/4d/CTCVillage_OnInitialActivate_004d26d0.cpp
+index 2c6cf46922..73eb450018 100644
+--- a/rebuild/src/compiled/00/4d/CTCVillage_OnInitialActivate_004d26d0.cpp
++++ b/rebuild/src/compiled/00/4d/CTCVillage_OnInitialActivate_004d26d0.cpp
+@@ -1,27 +1,53 @@
+-// Byte-exact reconstruction of CTCVillage::OnInitialActivate @ 0x004d26d0
+-
+-struct Callee;
+-
+-// 0x4d2570: __fastcall(this=ecx, arg2=edx, stack byte)
+-extern "C" void __fastcall Callee_Do(Callee* self, void* arg2, unsigned char flag);
+-
+-class CTCVillage { public:
+-    Callee* m_pCallee;      // +0x00  -> ecx for the call
+-    void*   m_arg;          // +0x04  -> edx for the call
+-    // +0x08 gap
+-    unsigned char pad08;    // +0x08
+-    unsigned char pad09;    // +0x09
+-    unsigned char pad0a;    // +0x0a
+-    unsigned char pad0b;    // +0x0b
+-    unsigned char m_byteC;  // +0x0c  -> pushed byte
+-    unsigned char m_flagD;  // +0x0d  -> gate + cleared
+-};
+-
+-void __fastcall OnInitialActivate(CTCVillage* self)
+-{
+-    if (self->m_flagD != 0)
+-    {
+-        Callee_Do(self->m_pCallee, self->m_arg, self->m_byteC);
+-        self->m_flagD = 0;
+-    }
+-}
+\ No newline at end of file
++// public: void __thiscall CVectorMap<float, class CSubtitledMessage::CCameraTag, class CKeyPairCompareLess<float, class CSubtitledMessage::CCameraTag>>::Update(void)
++// Leaf: ?Update@?$CVectorMap@MVCCameraTag@CSubtitledMessage@@V?$CKeyPairCompareLess@MVCCameraTag@CSubtitledMessage@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D26D0; RELOCATION_MATCH.
++// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Update shape (if(Dirty) sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x004D2570, which fixes T; T from CSubtitledMessage
++//   ctor 0x004CE550. landed binding of 0x004D2570 there is sort<pair<float,CCameraTag>*>; its callees 0x004D2330 / 0x004D1AE0 carry the same pair; exact spelling is in a PDB
++//   name set.
++//   Was the stand-in spelling ?OnInitialActivate@@YIXPAVCTCVillage@@@Z.
++// Model: the compile context of the landed row 0x004CE550 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
++//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_CSUBTITLEDMESSAGE_PASS29
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_INLINE
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
++#define FABLE_RETAIL_SUBTITLED_MESSAGE_PASS29
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_STRING_MEMTRACKING_PASS26
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCE_SETRESOURCESIZE
++#define FABLE_RETAIL_NGAMETEXT_GETPTEXTENTRY
++#define FABLE_RETAIL_NGAMETEXT_DATABANK_GROUPTEXT
++#define FABLE_RETAIL_NGAMETEXT_TEXTENTRY_READ_PASS26
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CDATAINPUTSTREAM_LOADGAME_PASS24
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAINPUTSTREAM_ORIGINAL_READ_SCOPE
++#define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_VECTOR_CHAIN_PASS22
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
++#define FABLE_RETAIL_CCHARSTRING_STARTSWITH
++#define FABLE_RETAIL_CCHARSTRING_SUBSTRING
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CASOUNDMANAGER_BANKLOOKUP
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_CVECTORMAP_INSERT
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#include "fable_string.h"
++#include "engine/NGameText_CDataBank.h"
++#include "engine/CStringParser.h"
++#include "engine/CGlobalDef.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CASoundManager.h"
++#include "engine/CVectorMap.h"
++#include "engine/CSubtitledMessage.h"
++#include "engine/CCRCSymbolMap.h"
++#include "engine/CVectorMap.h"
++template void CVectorMap<float, CSubtitledMessage::CCameraTag, CKeyPairCompareLess<float, CSubtitledMessage::CCameraTag> >::Update();
+diff --git a/rebuild/src/compiled/00/4d/CVectorMap_T_8_004d2620_Sort_004d2620.cpp b/rebuild/src/compiled/00/4d/CVectorMap_T_8_004d2620_Sort_004d2620.cpp
+index 8c7b1b41b5..87331bf603 100644
+--- a/rebuild/src/compiled/00/4d/CVectorMap_T_8_004d2620_Sort_004d2620.cpp
++++ b/rebuild/src/compiled/00/4d/CVectorMap_T_8_004d2620_Sort_004d2620.cpp
+@@ -1,22 +1,52 @@
+-// CVectorMap<T_8_004d2620>::Sort() -- sort the vector map's elements with its Compare and clear the Dirty flag
+-// Leaf: ?Sort@CVectorMap_T_8_004d2620@
+-// Renamed (fistp2, 2026-10-24) from CGuiVarTransferBool::TransferToGui @ 00/4d/CGuiVarTransferBool_TransferToGui_004d2620.cpp: body = `sort(begin (+0), end (+4), Compare (+0xC)) ; Dirty (+0xD) = false` on the retail sorted-vector-map layout (GOTCHAS: CVectorMap = 12-byte vector + empty Compare at +0xC + bool Dirty at +0xD); the callee is labelled `_global::Sort_SElement8_004d24f0` (element size 8); the CGuiVarTransferBool::TransferToGui label is propagated nonsense; element type not recoverable, method name descriptive
+-// CVectorMap_T_8_004d2620::Sort @ 004d2620
+-// helper @ 0x4d24f0: ecx=f0, edx=f4, stack=bool
+-extern void __fastcall helper_4d24f0(void* ecx, void* edx, bool b);
+-
+-struct CVectorMap_T_8_004d2620 {
+-    void* f0;          // +0x00
+-    void* f4;          // +0x04
+-    char  pad8[4];     // +0x08
+-    bool  f0c;         // +0x0c
+-    unsigned char f0d; // +0x0d
+-
+-    void Sort();
+-};
+-
+-void CVectorMap_T_8_004d2620::Sort()
+-{
+-    helper_4d24f0(this->f0, this->f4, this->f0c);
+-    this->f0d = 0;
+-}
+\ No newline at end of file
++// public: void __thiscall CVectorMap<float, class CCharString, class CKeyPairCompareLess<float, class CCharString>>::Sort(void)
++// Leaf: ?Sort@?$CVectorMap@MVCCharString@@V?$CKeyPairCompareLess@MVCCharString@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D2620; RELOCATION_MATCH.
++// Name (PDB name set; NR1 name research, reviewed 2026-12-22): unconditional CVectorMap::Sort calling std::sort 0x004D24F0; T from CSubtitledMessage ctor 0x004CE550; landed binding of 0x004D24F0 there is
++//   sort<pair<float,CCharString>*>; in a PDB name set.
++//   Was the stand-in spelling ?Sort@CVectorMap_T_8_004d2620@@QAEXXZ.
++// Model: the compile context of the landed row 0x004CE550 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
++//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_CSUBTITLEDMESSAGE_PASS29
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_INLINE
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
++#define FABLE_RETAIL_SUBTITLED_MESSAGE_PASS29
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_STRING_MEMTRACKING_PASS26
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCE_SETRESOURCESIZE
++#define FABLE_RETAIL_NGAMETEXT_GETPTEXTENTRY
++#define FABLE_RETAIL_NGAMETEXT_DATABANK_GROUPTEXT
++#define FABLE_RETAIL_NGAMETEXT_TEXTENTRY_READ_PASS26
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CDATAINPUTSTREAM_LOADGAME_PASS24
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAINPUTSTREAM_ORIGINAL_READ_SCOPE
++#define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_VECTOR_CHAIN_PASS22
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
++#define FABLE_RETAIL_CCHARSTRING_STARTSWITH
++#define FABLE_RETAIL_CCHARSTRING_SUBSTRING
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CASOUNDMANAGER_BANKLOOKUP
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_CVECTORMAP_INSERT
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#include "fable_string.h"
++#include "engine/NGameText_CDataBank.h"
++#include "engine/CStringParser.h"
++#include "engine/CGlobalDef.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CASoundManager.h"
++#include "engine/CVectorMap.h"
++#include "engine/CSubtitledMessage.h"
++#include "engine/CCRCSymbolMap.h"
++#include "engine/CVectorMap.h"
++template void CVectorMap<float, CCharString, CKeyPairCompareLess<float, CCharString> >::Sort();
+diff --git a/rebuild/src/compiled/00/5e/CTCVillage_OnInitialActivate_005e3d30.cpp b/rebuild/src/compiled/00/5e/CTCVillage_OnInitialActivate_005e3d30.cpp
+index 97bc045c40..5d61ca7e6b 100644
+--- a/rebuild/src/compiled/00/5e/CTCVillage_OnInitialActivate_005e3d30.cpp
++++ b/rebuild/src/compiled/00/5e/CTCVillage_OnInitialActivate_005e3d30.cpp
+@@ -1,29 +1,36 @@
+-// Byte-exact reconstruction of CTCVillage::OnInitialActivate @ 0x004bbbe0
+-// Leaf: OnInitialActivate
+-
+-struct CInner;
+-
+-// __fastcall/__fastcall member on the inner object:
+-//   ecx = inner (self->m0), edx = self->m4, stack = byte value.
+-extern void __fastcall InnerActivate_005e3ad0(CInner* self, void* p, unsigned char flag);
+-
+-class CTCVillage
+-{ public:
+-    CInner* m0;        // +0x00  -> ecx for the call
+-    void*   ParentThing;        // +0x04  -> edx for the call
+-    unsigned char ToBeRemoved;  // +0x08
+-    unsigned char IsInGlobalUpdateTCs;  // +0x09
+-    unsigned char ma;  // +0x0a
+-    unsigned char mb;  // +0x0b
+-    unsigned char mc;  // +0x0c  pushed byte arg
+-    unsigned char md;  // +0x0d  guard flag
+-};
+-
+-void __fastcall OnInitialActivate(CTCVillage* self)
+-{
+-    if (self->md)
+-    {
+-        InnerActivate_005e3ad0(self->m0, self->ParentThing, self->mc);
+-        self->md = 0;
+-    }
+-}
+\ No newline at end of file
++// public: void __thiscall CVectorMap<enum EAnimComponent, class CIVCountedPointer<class CAnimComponentBase>, class CKeyPairCompareLess<enum EAnimComponent, class CIVCountedPointer<class CAnimComponentBa
++// Leaf: ?Update@?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005E3D30; RELOCATION_MATCH.
++// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Update shape (if(Dirty) sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x005E3AD0, which fixes T; T from
++//   CAnimationEntry::AddComponent 0x005DEB40 (map P2, landed) and StatRegisterClass 0x005DD670 (P1). landed binding from 0x005DD670 is
++//   sort<pair<EAnimComponent,CIVCountedPointer<CAnimComponentBase> >*>; exact spelling is in a PDB name set.
++//   Was the stand-in spelling ?OnInitialActivate@@YIXPAVCTCVillage@@@Z.
++// Model: the compile context of the landed row 0x005DEB40 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
++//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_CANIMATIONENTRY_ADD_COMPONENT
++#define FABLE_RETAIL_CANIMATIONENTRY_GETCOMPONENT
++#define FABLE_RETAIL_CANIMATIONENTRY_GETCOMPONENT_BODY
++#define FABLE_RETAIL_ANIMCOMPONENT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_FROM_RAW
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_GET
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_INNER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
++#define FABLE_RETAIL_CVECTORMAP_INSERT
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#include "engine/CAnimationEntry.h"
++#include "engine/CVectorMap.h"
++template void CVectorMap<EAnimComponent, CIVCountedPointer<CAnimComponentBase>, CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > >::Update();
+diff --git a/rebuild/src/compiled/00/68/CTCVillage_OnInitialActivate_00681440.cpp b/rebuild/src/compiled/00/68/CTCVillage_OnInitialActivate_00681440.cpp
+index 60a2a7f258..6ab43c4f36 100644
+--- a/rebuild/src/compiled/00/68/CTCVillage_OnInitialActivate_00681440.cpp
++++ b/rebuild/src/compiled/00/68/CTCVillage_OnInitialActivate_00681440.cpp
+@@ -1,29 +1,17 @@
+-// Byte-exact reconstruction of CTCVillage::OnInitialActivate @ 0x004bbbe0
+-// Leaf: OnInitialActivate
++// public: void __thiscall CVectorMap<enum EReactionSpeechType, long, class CKeyPairCompareLess<enum EReactionSpeechType, long>>::Update(void)
++// Leaf: ?Update@?$CVectorMap@W4EReactionSpeechType@@JV?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00681440; RELOCATION_MATCH.
++// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Update shape (if(Dirty) sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x006813A0, which fixes T; T from CSimVoice::Add
++//   0x00680A40 (landed). Ego_r types CSimVoice+8 Voices as CVectorMap<EReactionSpeechType,long>; callee introsort 0x00681270 is landed with that pair; the only such map in
++//   the CSimVoice object (FableWin 0x0200C3A0..0x0200D4A0 has the same members); exact spelling is in a PDB name set.
++//   Was the stand-in spelling ?OnInitialActivate@@YIXPAVCTCVillage@@@Z.
++// Model: the compile context of the landed row 0x006813A0 (its opt-in defines and the shared headers of the instance types) and one explicit instantiation of the member from engine/CVectorMap.h
++//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_SORT
+ 
+-struct CInner;
+-
+-// __fastcall/__fastcall member on the inner object:
+-//   ecx = inner (self->m0), edx = self->m4, stack = byte value.
+-extern void __fastcall InnerActivate_006813a0(CInner* self, void* p, unsigned char flag);
+-
+-class CTCVillage
+-{ public:
+-    CInner* m0;        // +0x00  -> ecx for the call
+-    void*   ParentThing;        // +0x04  -> edx for the call
+-    unsigned char ToBeRemoved;  // +0x08
+-    unsigned char IsInGlobalUpdateTCs;  // +0x09
+-    unsigned char ma;  // +0x0a
+-    unsigned char mb;  // +0x0b
+-    unsigned char mc;  // +0x0c  pushed byte arg
+-    unsigned char md;  // +0x0d  guard flag
+-};
+-
+-void __fastcall OnInitialActivate(CTCVillage* self)
+-{
+-    if (self->md)
+-    {
+-        InnerActivate_006813a0(self->m0, self->ParentThing, self->mc);
+-        self->md = 0;
+-    }
+-}
+\ No newline at end of file
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/EReactionSpeechType.h"
++#include "engine/CVectorMap.h"
++template void CVectorMap<EReactionSpeechType, long, CKeyPairCompareLess<EReactionSpeechType, long> >::Update();
+diff --git a/rebuild/src/compiled/00/6a/CTCVillage_OnInitialActivate_006a3fa0.cpp b/rebuild/src/compiled/00/6a/CTCVillage_OnInitialActivate_006a3fa0.cpp
+index b01891c287..cab3266a21 100644
+--- a/rebuild/src/compiled/00/6a/CTCVillage_OnInitialActivate_006a3fa0.cpp
++++ b/rebuild/src/compiled/00/6a/CTCVillage_OnInitialActivate_006a3fa0.cpp
+@@ -1,29 +1,54 @@
+-// Byte-exact reconstruction of CTCVillage::OnInitialActivate @ 0x004bbbe0
+-// Leaf: OnInitialActivate
+-
+-struct CInner;
+-
+-// __fastcall/__fastcall member on the inner object:
+-//   ecx = inner (self->m0), edx = self->m4, stack = byte value.
+-extern void __fastcall InnerActivate_006a3f20(CInner* self, void* p, unsigned char flag);
+-
+-class CTCVillage
+-{ public:
+-    CInner* m0;        // +0x00  -> ecx for the call
+-    void*   ParentThing;        // +0x04  -> edx for the call
+-    unsigned char ToBeRemoved;  // +0x08
+-    unsigned char IsInGlobalUpdateTCs;  // +0x09
+-    unsigned char ma;  // +0x0a
+-    unsigned char mb;  // +0x0b
+-    unsigned char mc;  // +0x0c  pushed byte arg
+-    unsigned char md;  // +0x0d  guard flag
+-};
+-
+-void __fastcall OnInitialActivate(CTCVillage* self)
+-{
+-    if (self->md)
+-    {
+-        InnerActivate_006a3f20(self->m0, self->ParentThing, self->mc);
+-        self->md = 0;
+-    }
+-}
+\ No newline at end of file
++// public: void __thiscall CVectorMap<long, class CIntelligentPointer<class CThing>, class CKeyPairCompareLess<long, class CIntelligentPointer<class CThing>>>::Update(void)
++// Leaf: ?Update@?$CVectorMap@JV?$CIntelligentPointer@VCThing@@@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006A3FA0; RELOCATION_MATCH.
++// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Update shape (if(Dirty) sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x006A3F20, which fixes T; T from
++//   CTCCarrying::OnCreate 0x006A2540 (P2) and CTCBoastingPodium::OnInitialActivate 0x00814260 (P2). landed binding from 0x00814260 is
++//   sort<pair<long,CIntelligentPointer<CThing> >*>; introsort callee 0x006A3E00 has the same pair; exact spelling is in a PDB name set.
++//   Was the stand-in spelling ?OnInitialActivate@@YIXPAVCTCVillage@@@Z.
++// Model: the compile context of the landed row 0x00814260 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
++//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_STARTSWITH
++#define FABLE_RETAIL_CCHARSTRING_SUBSTRING
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQ
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGOBJECT_CREATE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE
++#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_INSERT
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_DUMMYOBJECT
++#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_DUMMYOBJECTNAMES
++#define FABLE_RETAIL_CTCBOASTINGPOSITION_SETBOASTINGPODIUM
++#define FABLE_RETAIL_C3DVECTOR
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/C3DVector.h"
++#include "engine/CRightHandedSet.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CVectorMap.h"
++#include "engine/CThing.h"
++#include "engine/CTCBase.h"
++#include "engine/CThingObject.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CStringParser.h"
++#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
++#include "engine/CTCBoastingPosition.h"
++#include "engine/CVectorMap.h"
++template void CVectorMap<long, CIntelligentPointer<CThing>, CKeyPairCompareLess<long, CIntelligentPointer<CThing> > >::Update();
+diff --git a/rebuild/src/compiled/00/6b/CGuiVarTransferBool_TransferToGui_006bb1a0.cpp b/rebuild/src/compiled/00/6b/CGuiVarTransferBool_TransferToGui_006bb1a0.cpp
+index 0409bf6836..d81a376c5e 100644
+--- a/rebuild/src/compiled/00/6b/CGuiVarTransferBool_TransferToGui_006bb1a0.cpp
++++ b/rebuild/src/compiled/00/6b/CGuiVarTransferBool_TransferToGui_006bb1a0.cpp
+@@ -1,21 +1,56 @@
+-// CGuiVarTransferBool::TransferToGui @ 006bb1a0
+-// Leaf: TransferToGui
+-
+-struct GuiTarget;
+-
+-// helper @ 0x6bb140 : __fastcall(GuiTarget* ecx, int edx, bool val)
+-extern void __fastcall GuiSetBool_006bb140(GuiTarget* self, int edx, bool val);
+-
+-class CGuiVarTransferBool { public:
+-    GuiTarget* target;   // +0x0  -> helper ecx
+-    int        arg2;     // +0x4  -> helper edx
+-    int        pad8;     // +0x8
+-    bool       value;    // +0xc  bool arg pushed
+-    char       flag;     // +0xd  cleared to 0
+-};
+-
+-void __fastcall TransferToGui(CGuiVarTransferBool* self)
+-{
+-    GuiSetBool_006bb140(self->target, self->arg2, self->value);
+-    self->flag = 0;
+-}
+\ No newline at end of file
++// public: void __thiscall CVectorMap<unsigned long, class CCountedPointer<class CFaction>, class CKeyPairCompareLess<unsigned long, class CCountedPointer<class CFaction>>>::Sort(void)
++// Leaf: ?Sort@?$CVectorMap@KV?$CCountedPointer@VCFaction@@@@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006BB1A0; RELOCATION_MATCH.
++// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Sort shape (sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x006BB140, which fixes T; T from CFactionManager ctor
++//   0x006B97E0 (P1). Ego_r types CFactionManager+0 Factions with this map; introsort callee 0x006BB040 landed with the same pair; exact spelling is in a PDB name set.
++//   Was the stand-in spelling ?TransferToGui@@YIXPAVCGuiVarTransferBool@@@Z.
++// Model: the compile context of the landed row 0x006B97E0 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
++//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_ASSERT_DEAD_ARM
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER_NOINSTANTIATED
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_INLINE
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CWORLD_PEEKDEFINITIONMANAGER
++#define FABLE_RETAIL_CFACTIONMANAGER_CTOR
++#define FABLE_RETAIL_CFACTION_SETRELATIONS_INLINE
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
++#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
++#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
++#define FABLE_RETAIL_STLP_DISTANCE_INPUT_NOINLINE
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CFACTION_CTOR_NAME
++#define FABLE_RETAIL_CDEFSTRING_GETCRC
++#define FABLE_RETAIL_CDEFSTRINGTABLE_GETSTRINGCRC
++#define FABLE_RETAIL_CVECTORMAP_INSERT
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CCHARSTRING_GETASCHARARRAY_NULLRETURN
++#define FABLE_RETAIL_CCRC_ORIGINAL_TYPED_LOOP_PASS27
++#define FABLE_RETAIL_CRC32TAB_PASS29
++#include "fable_assert.h"
++#include "fable_string.h"
++#include "engine/CDefClassBase.h"
++#include "engine/CDefPointer.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CDefString.h"
++#include "engine/CFactionDef.h"
++#include "engine/CFaction.h"
++#include "engine/CFactionManager.h"
++#include "engine/CWorld.h"
++#include "engine/CVectorMap.h"
++template void CVectorMap<unsigned long, CCountedPointer<CFaction>, CKeyPairCompareLess<unsigned long, CCountedPointer<CFaction> > >::Sort();
+diff --git a/rebuild/src/compiled/00/6b/CTCVillage_OnInitialActivate_006bb1c0.cpp b/rebuild/src/compiled/00/6b/CTCVillage_OnInitialActivate_006bb1c0.cpp
+index 2ee7ee3800..12bb09faf9 100644
+--- a/rebuild/src/compiled/00/6b/CTCVillage_OnInitialActivate_006bb1c0.cpp
++++ b/rebuild/src/compiled/00/6b/CTCVillage_OnInitialActivate_006bb1c0.cpp
+@@ -1,24 +1,56 @@
+-struct Inner;
+-// Leaf: OnInitialActivate
+-
+-// callee at 0x6bb140: receives ecx=self, edx=arg2, stack=byte arg
+-void __fastcall Inner_Do(Inner* self, int edx, unsigned char v);
+-
+-class CTCVillage { public:
+-    Inner* p0;      // +0x00  -> ecx of callee
+-    int    ParentThing;      // +0x04  -> edx of callee
+-    char   pad8;    // +0x08
+-    char   pad9;    // +0x09
+-    char   pada;    // +0x0a
+-    char   padb;    // +0x0b
+-    unsigned char bytec; // +0x0c
+-    char   flagd;   // +0x0d
+-};
+-
+-void __fastcall OnInitialActivate(CTCVillage* self)
+-{
+-    if (self->flagd) {
+-        Inner_Do(self->p0, self->ParentThing, self->bytec);
+-        self->flagd = 0;
+-    }
+-}
+\ No newline at end of file
++// public: void __thiscall CVectorMap<unsigned long, class CCountedPointer<class CFaction>, class CKeyPairCompareLess<unsigned long, class CCountedPointer<class CFaction>>>::Update(void)
++// Leaf: ?Update@?$CVectorMap@KV?$CCountedPointer@VCFaction@@@@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006BB1C0; RELOCATION_MATCH.
++// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Update shape (if(Dirty) sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x006BB140, which fixes T; T from CFactionManager
++//   ctor 0x006B97E0 (P1). Ego_r types CFactionManager+0 Factions with this map; introsort callee 0x006BB040 landed with the same pair; exact spelling is in a PDB name set.
++//   Was the stand-in spelling ?OnInitialActivate@@YIXPAVCTCVillage@@@Z.
++// Model: the compile context of the landed row 0x006B97E0 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
++//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_ASSERT_DEAD_ARM
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER_NOINSTANTIATED
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_INLINE
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CWORLD_PEEKDEFINITIONMANAGER
++#define FABLE_RETAIL_CFACTIONMANAGER_CTOR
++#define FABLE_RETAIL_CFACTION_SETRELATIONS_INLINE
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
++#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
++#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
++#define FABLE_RETAIL_STLP_DISTANCE_INPUT_NOINLINE
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CFACTION_CTOR_NAME
++#define FABLE_RETAIL_CDEFSTRING_GETCRC
++#define FABLE_RETAIL_CDEFSTRINGTABLE_GETSTRINGCRC
++#define FABLE_RETAIL_CVECTORMAP_INSERT
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CCHARSTRING_GETASCHARARRAY_NULLRETURN
++#define FABLE_RETAIL_CCRC_ORIGINAL_TYPED_LOOP_PASS27
++#define FABLE_RETAIL_CRC32TAB_PASS29
++#include "fable_assert.h"
++#include "fable_string.h"
++#include "engine/CDefClassBase.h"
++#include "engine/CDefPointer.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CDefString.h"
++#include "engine/CFactionDef.h"
++#include "engine/CFaction.h"
++#include "engine/CFactionManager.h"
++#include "engine/CWorld.h"
++#include "engine/CVectorMap.h"
++template void CVectorMap<unsigned long, CCountedPointer<CFaction>, CKeyPairCompareLess<unsigned long, CCountedPointer<CFaction> > >::Update();
+diff --git a/rebuild/src/compiled/00/6f/CGuiVarTransferBool_TransferToGui_006fd3e0.cpp b/rebuild/src/compiled/00/6f/CGuiVarTransferBool_TransferToGui_006fd3e0.cpp
+index a8620b0dfa..e6aa7a90ee 100644
+--- a/rebuild/src/compiled/00/6f/CGuiVarTransferBool_TransferToGui_006fd3e0.cpp
++++ b/rebuild/src/compiled/00/6f/CGuiVarTransferBool_TransferToGui_006fd3e0.cpp
+@@ -1,19 +1,18 @@
+-#include "rebuild_abi.h"
+-// Leaf: TransferToGui
++// public: void __thiscall CVectorMap<unsigned long, class CSmallVector<class NAnimationEvents::CEvent, 32>, class CKeyPairCompareLess<unsigned long, class CSmallVector<class NAnimationEvents::CEvent, 32
++// Leaf: ?Sort@?$CVectorMap@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006FD3E0; RELOCATION_MATCH.
++// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Sort shape (sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x006FD380, which fixes T; T from
++//   NAnimationEvents::CManager::AddEventToAnim 0x006FA3F0 (P1, landed). introsort callee 0x006FD1E0 landed with pair<ulong,CSmallVector<CEvent,32> >; exact spelling is in a
++//   PDB name set.
++//   Was the stand-in spelling ?CGuiVarTransferBool_TransferToGui@@YIXPAVCGuiVarTransferBool@@@Z.
++// Model: the compile context of the landed row 0x006FD380 (its opt-in defines and the shared headers of the instance types) and one explicit instantiation of the member from engine/CVectorMap.h
++//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_SORT
+ 
+-class CGuiVarTransferBool { public:
+-    void*        field_0;   // +0x00 -> ecx for callee
+-    int          field_4;   // +0x04 -> edx for callee
+-    char         pad_8[4];  // +0x08
+-    unsigned char value;    // +0x0c -> pushed byte arg
+-    unsigned char flag;     // +0x0d -> cleared to 0
+-};
+-
+-// Callee: ecx = this->field_0, edx = this->field_4, one stack byte arg.
+-extern void __fastcall CGuiVarTransferBool_Sink_006fd380(void* ecx, int edx, unsigned char val);
+-
+-void __fastcall CGuiVarTransferBool_TransferToGui(CGuiVarTransferBool* thisptr)
+-{
+-    CGuiVarTransferBool_Sink_006fd380(thisptr->field_0, thisptr->field_4, (unsigned char)thisptr->value);
+-    thisptr->flag = 0;
+-}
+\ No newline at end of file
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CSmallVector.h"
++#include "engine/NAnimationEvents_CEvent.h"
++#include "engine/CVectorMap.h"
++template void CVectorMap<unsigned long, CSmallVector<NAnimationEvents::CEvent, 32>, CKeyPairCompareLess<unsigned long, CSmallVector<NAnimationEvents::CEvent, 32> > >::Sort();
+diff --git a/rebuild/src/compiled/00/6f/CTCVillage_OnInitialActivate_006fd440.cpp b/rebuild/src/compiled/00/6f/CTCVillage_OnInitialActivate_006fd440.cpp
+index b5ce7c3ec5..5dd230ea14 100644
+--- a/rebuild/src/compiled/00/6f/CTCVillage_OnInitialActivate_006fd440.cpp
++++ b/rebuild/src/compiled/00/6f/CTCVillage_OnInitialActivate_006fd440.cpp
+@@ -1,29 +1,18 @@
+-// Byte-exact reconstruction of CTCVillage::OnInitialActivate @ 0x004bbbe0
+-// Leaf: OnInitialActivate
++// public: void __thiscall CVectorMap<unsigned long, class CSmallVector<class NAnimationEvents::CEvent, 32>, class CKeyPairCompareLess<unsigned long, class CSmallVector<class NAnimationEvents::CEvent, 32
++// Leaf: ?Update@?$CVectorMap@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006FD440; RELOCATION_MATCH.
++// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Update shape (if(Dirty) sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x006FD380, which fixes T; T from
++//   NAnimationEvents::CManager::AddEventToAnim 0x006FA3F0 (P1, landed). introsort callee 0x006FD1E0 landed with pair<ulong,CSmallVector<CEvent,32> >; exact spelling is in a
++//   PDB name set.
++//   Was the stand-in spelling ?OnInitialActivate@@YIXPAVCTCVillage@@@Z.
++// Model: the compile context of the landed row 0x006FD380 (its opt-in defines and the shared headers of the instance types) and one explicit instantiation of the member from engine/CVectorMap.h
++//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_SORT
+ 
+-struct CInner;
+-
+-// __fastcall/__fastcall member on the inner object:
+-//   ecx = inner (self->m0), edx = self->m4, stack = byte value.
+-extern void __fastcall InnerActivate_006fd380(CInner* self, void* p, unsigned char flag);
+-
+-class CTCVillage
+-{ public:
+-    CInner* m0;        // +0x00  -> ecx for the call
+-    void*   ParentThing;        // +0x04  -> edx for the call
+-    unsigned char ToBeRemoved;  // +0x08
+-    unsigned char IsInGlobalUpdateTCs;  // +0x09
+-    unsigned char ma;  // +0x0a
+-    unsigned char mb;  // +0x0b
+-    unsigned char mc;  // +0x0c  pushed byte arg
+-    unsigned char md;  // +0x0d  guard flag
+-};
+-
+-void __fastcall OnInitialActivate(CTCVillage* self)
+-{
+-    if (self->md)
+-    {
+-        InnerActivate_006fd380(self->m0, self->ParentThing, self->mc);
+-        self->md = 0;
+-    }
+-}
+\ No newline at end of file
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CSmallVector.h"
++#include "engine/NAnimationEvents_CEvent.h"
++#include "engine/CVectorMap.h"
++template void CVectorMap<unsigned long, CSmallVector<NAnimationEvents::CEvent, 32>, CKeyPairCompareLess<unsigned long, CSmallVector<NAnimationEvents::CEvent, 32> > >::Update();
+diff --git a/rebuild/src/compiled/00/75/CGuiVarTransferBool_TransferToGui_00759820.cpp b/rebuild/src/compiled/00/75/CGuiVarTransferBool_TransferToGui_00759820.cpp
+index c568d09a9a..3a78f78ab9 100644
+--- a/rebuild/src/compiled/00/75/CGuiVarTransferBool_TransferToGui_00759820.cpp
++++ b/rebuild/src/compiled/00/75/CGuiVarTransferBool_TransferToGui_00759820.cpp
+@@ -1,21 +1,15 @@
+-// CGuiVarTransferBool::TransferToGui @ 0x00759820
+-// Leaf: TransferToGui
+-class CGuiVarTransferBool { public:
+-    void*         gui;    // +0x00 -> ecx
+-    int           edxv;   // +0x04 -> edx
+-    char          pad8;   // +0x08
+-    char          pad9;   // +0x09
+-    char          pada;   // +0x0a
+-    char          padb;   // +0x0b
+-    unsigned char value;  // +0x0c
+-    unsigned char dirty;  // +0x0d
+-};
+-
+-// helper @ 0x7597c0 : this in ecx, second reg arg in edx, one byte stack arg
+-extern void __fastcall Helper_7597C0(void* self, int edx, unsigned char arg);
+-
+-void __fastcall TransferToGui(CGuiVarTransferBool* self)
+-{
+-    Helper_7597C0(self->gui, self->edxv, self->value);
+-    self->dirty = 0;
+-}
+\ No newline at end of file
++// public: void __thiscall CVectorMap<enum EBodyLocation, class CWoundMorphs::CEntry, class CKeyPairCompareLess<enum EBodyLocation, class CWoundMorphs::CEntry>>::Sort(void)
++// Leaf: ?Sort@?$CVectorMap@W4EBodyLocation@@VCEntry@CWoundMorphs@@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00759820; RELOCATION_MATCH.
++// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Sort shape (sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x007597C0, which fixes T; T from
++//   CWoundMorphs::GetPRandomWoundForLocation 0x00757870 / TransferBinaryIn 0x00757990 (P1, landed). introsort callee 0x00759660 landed with
++//   pair<EBodyLocation,CWoundMorphs::CEntry>; exact spelling is in a PDB name set.
++//   Was the stand-in spelling ?TransferToGui@@YIXPAVCGuiVarTransferBool@@@Z.
++// Model: the compile context of the landed row 0x00757990 (its opt-in defines and the shared headers of the instance types) and one explicit instantiation of the member from engine/CVectorMap.h
++//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#include "stlport/fable_containers.h"
++#include "engine/CWoundMorphs.h"
++#include "engine/CVectorMap.h"
++template void CVectorMap<EBodyLocation, CWoundMorphs::CEntry, CKeyPairCompareLess<EBodyLocation, CWoundMorphs::CEntry> >::Sort();
+diff --git a/rebuild/src/compiled/00/75/CTCVillage_OnInitialActivate_00759840.cpp b/rebuild/src/compiled/00/75/CTCVillage_OnInitialActivate_00759840.cpp
+index 93b2f36cd4..eea4029a43 100644
+--- a/rebuild/src/compiled/00/75/CTCVillage_OnInitialActivate_00759840.cpp
++++ b/rebuild/src/compiled/00/75/CTCVillage_OnInitialActivate_00759840.cpp
+@@ -1,29 +1,15 @@
+-// Byte-exact reconstruction of CTCVillage::OnInitialActivate @ 0x004bbbe0
+-// Leaf: OnInitialActivate
+-
+-struct CInner;
+-
+-// __fastcall/__fastcall member on the inner object:
+-//   ecx = inner (self->m0), edx = self->m4, stack = byte value.
+-extern void __fastcall InnerActivate_007597c0(CInner* self, void* p, unsigned char flag);
+-
+-class CTCVillage
+-{ public:
+-    CInner* m0;        // +0x00  -> ecx for the call
+-    void*   ParentThing;        // +0x04  -> edx for the call
+-    unsigned char ToBeRemoved;  // +0x08
+-    unsigned char IsInGlobalUpdateTCs;  // +0x09
+-    unsigned char ma;  // +0x0a
+-    unsigned char mb;  // +0x0b
+-    unsigned char mc;  // +0x0c  pushed byte arg
+-    unsigned char md;  // +0x0d  guard flag
+-};
+-
+-void __fastcall OnInitialActivate(CTCVillage* self)
+-{
+-    if (self->md)
+-    {
+-        InnerActivate_007597c0(self->m0, self->ParentThing, self->mc);
+-        self->md = 0;
+-    }
+-}
+\ No newline at end of file
++// public: void __thiscall CVectorMap<enum EBodyLocation, class CWoundMorphs::CEntry, class CKeyPairCompareLess<enum EBodyLocation, class CWoundMorphs::CEntry>>::Update(void)
++// Leaf: ?Update@?$CVectorMap@W4EBodyLocation@@VCEntry@CWoundMorphs@@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00759840; RELOCATION_MATCH.
++// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Update shape (if(Dirty) sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x007597C0, which fixes T; T from
++//   CWoundMorphs::GetPRandomWoundForLocation 0x00757870 / TransferBinaryIn 0x00757990 (P1, landed). introsort callee 0x00759660 landed with
++//   pair<EBodyLocation,CWoundMorphs::CEntry>; exact spelling is in a PDB name set.
++//   Was the stand-in spelling ?OnInitialActivate@@YIXPAVCTCVillage@@@Z.
++// Model: the compile context of the landed row 0x00757990 (its opt-in defines and the shared headers of the instance types) and one explicit instantiation of the member from engine/CVectorMap.h
++//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#include "stlport/fable_containers.h"
++#include "engine/CWoundMorphs.h"
++#include "engine/CVectorMap.h"
++template void CVectorMap<EBodyLocation, CWoundMorphs::CEntry, CKeyPairCompareLess<EBodyLocation, CWoundMorphs::CEntry> >::Update();
+diff --git a/rebuild/src/compiled/00/88/CTCVillage_OnInitialActivate_0088d1d0.cpp b/rebuild/src/compiled/00/88/CTCVillage_OnInitialActivate_0088d1d0.cpp
+index 073dd2de05..0a41d1c10f 100644
+--- a/rebuild/src/compiled/00/88/CTCVillage_OnInitialActivate_0088d1d0.cpp
++++ b/rebuild/src/compiled/00/88/CTCVillage_OnInitialActivate_0088d1d0.cpp
+@@ -1,29 +1,33 @@
+-// Byte-exact reconstruction of CTCVillage::OnInitialActivate @ 0x004bbbe0
+-// Leaf: OnInitialActivate
+-
+-struct CInner;
+-
+-// __fastcall/__fastcall member on the inner object:
+-//   ecx = inner (self->m0), edx = self->m4, stack = byte value.
+-extern void __fastcall InnerActivate_0088d130(CInner* self, void* p, unsigned char flag);
+-
+-class CTCVillage
+-{ public:
+-    CInner* m0;        // +0x00  -> ecx for the call
+-    void*   ParentThing;        // +0x04  -> edx for the call
+-    unsigned char ToBeRemoved;  // +0x08
+-    unsigned char IsInGlobalUpdateTCs;  // +0x09
+-    unsigned char ma;  // +0x0a
+-    unsigned char mb;  // +0x0b
+-    unsigned char mc;  // +0x0c  pushed byte arg
+-    unsigned char md;  // +0x0d  guard flag
+-};
+-
+-void __fastcall OnInitialActivate(CTCVillage* self)
+-{
+-    if (self->md)
+-    {
+-        InnerActivate_0088d130(self->m0, self->ParentThing, self->mc);
+-        self->md = 0;
+-    }
+-}
+\ No newline at end of file
++// public: void __thiscall CVectorMap<long, class CAIStateGroupBase *, class CKeyPairCompareGreater<long, class CAIStateGroupBase *>>::Update(void)
++// Leaf: ?Update@?$CVectorMap@JPAVCAIStateGroupBase@@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0088D1D0; RELOCATION_MATCH.
++// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Update shape (if(Dirty) sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x0088D130, which fixes T; T from
++//   CAIBrain::InitStateGroups 0x0088BF30 (P1). landed binding from 0x0088BF30 is sort<pair<long,CAIStateGroupBase*>*, CKeyPairCompareGreater>; exact spelling is in a PDB name
++//   set.
++//   Was the stand-in spelling ?OnInitialActivate@@YIXPAVCTCVillage@@@Z.
++// Model: the compile context of the landed row 0x0088BF30 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
++//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_CAIBRAIN_INITGROUPS_PASS26
++#define FABLE_RETAIL_CAIBRAIN_STATEGROUPINFO
++#define FABLE_RETAIL_CAIBRAIN_CREATURE_REFERENCE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQ
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
++#define FABLE_RETAIL_STLP_UNINIT_FILL_N_FORCEINLINE
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CVECTORMAP_INSERT
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#include "engine/CDefPointer.h"
++#include "engine/CBrainDef.h"
++#include "engine/CAIStateGroupInfo.h"
++#include "engine/CAIStateGroupBase.h"
++#include "engine/CAIBrain.h"
++#include "engine/CVectorMap.h"
++template void CVectorMap<long, CAIStateGroupBase *, CKeyPairCompareGreater<long, CAIStateGroupBase *> >::Update();
+diff --git a/rebuild/src/compiled/00/88/CVectorMap_T_8_0088d1b0_Sort_0088d1b0.cpp b/rebuild/src/compiled/00/88/CVectorMap_T_8_0088d1b0_Sort_0088d1b0.cpp
+index 4d4e320795..50919b3e92 100644
+--- a/rebuild/src/compiled/00/88/CVectorMap_T_8_0088d1b0_Sort_0088d1b0.cpp
++++ b/rebuild/src/compiled/00/88/CVectorMap_T_8_0088d1b0_Sort_0088d1b0.cpp
+@@ -1,32 +1,32 @@
+-// CVectorMap<T_8_0088d1b0>::Sort() -- sort the vector map's elements with its Compare and clear the Dirty flag
+-// Leaf: ?Sort@CVectorMap_T_8_0088d1b0@
+-// Renamed (fistp2, 2026-10-24) from CGuiVarTransferBool::TransferToGui @ 00/88/CGuiVarTransferBool_TransferToGui_0088d1b0.cpp: body = `sort(begin (+0), end (+4), Compare (+0xC)) ; Dirty (+0xD) = false` on the retail sorted-vector-map layout (GOTCHAS: CVectorMap = 12-byte vector + empty Compare at +0xC + bool Dirty at +0xD); the callee is labelled `_global::Sort_SElement8_0088d130` (element size 8); the CGuiVarTransferBool::TransferToGui label is propagated nonsense; element type not recoverable, method name descriptive
+-// CVectorMap_T_8_0088d1b0::Sort  @ 0x0088d1b0
+-// Retail disasm:
+-//   push esi; mov esi,ecx
+-//   mov edx,[esi+4]; mov ecx,[esi]
+-//   xor eax,eax; mov al,[esi+0xc]; push eax
+-//   call 0x88d130
+-//   mov byte [esi+0xd],0
+-//   pop esi; ret
+-
+-// The callee takes ecx=[esi], edx=[esi+4], and one stack arg (a bool).
+-// Model it as a __fastcall(ecx, edx, stackarg).
+-extern "C" void __fastcall CGuiVarTransferBool_Setter(void* pThis, void* edxVal, unsigned char value);
+-
+-struct CVectorMap_T_8_0088d1b0
+-{
+-    void*         field_0;   // +0x00  -> ecx for callee
+-    void*         field_4;   // +0x04  -> edx for callee
+-    int           field_8;   // +0x08  (padding/other)
+-    unsigned char field_C;   // +0x0C  bool value read
+-    unsigned char field_D;   // +0x0D  byte cleared to 0
+-
+-    void Sort();
+-};
+-
+-void CVectorMap_T_8_0088d1b0::Sort()
+-{
+-    CGuiVarTransferBool_Setter(this->field_0, this->field_4, this->field_C);
+-    this->field_D = 0;
+-}
+\ No newline at end of file
++// public: void __thiscall CVectorMap<long, class CAIStateGroupBase *, class CKeyPairCompareGreater<long, class CAIStateGroupBase *>>::Sort(void)
++// Leaf: ?Sort@?$CVectorMap@JPAVCAIStateGroupBase@@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0088D1B0; RELOCATION_MATCH.
++// Name (PDB name set; NR1 name research, reviewed 2026-12-22): unconditional CVectorMap::Sort calling std::sort 0x0088D130; T from CAIBrain::InitStateGroups 0x0088BF30 (P1); landed binding from 0x0088BF30 is
++//   sort<pair<long,CAIStateGroupBase*>*, CKeyPairCompareGreater>; in a PDB name set.
++//   Was the stand-in spelling ?Sort@CVectorMap_T_8_0088d1b0@@QAEXXZ.
++// Model: the compile context of the landed row 0x0088BF30 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
++//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_CAIBRAIN_INITGROUPS_PASS26
++#define FABLE_RETAIL_CAIBRAIN_STATEGROUPINFO
++#define FABLE_RETAIL_CAIBRAIN_CREATURE_REFERENCE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQ
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
++#define FABLE_RETAIL_STLP_UNINIT_FILL_N_FORCEINLINE
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CVECTORMAP_INSERT
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#include "engine/CDefPointer.h"
++#include "engine/CBrainDef.h"
++#include "engine/CAIStateGroupInfo.h"
++#include "engine/CAIStateGroupBase.h"
++#include "engine/CAIBrain.h"
++#include "engine/CVectorMap.h"
++template void CVectorMap<long, CAIStateGroupBase *, CKeyPairCompareGreater<long, CAIStateGroupBase *> >::Sort();
+diff --git a/rebuild/src/compiled/00/9b/CTCVillage_OnInitialActivate_009b8a90.cpp b/rebuild/src/compiled/00/9b/CTCVillage_OnInitialActivate_009b8a90.cpp
+index a6ac16c084..217bcc43dd 100644
+--- a/rebuild/src/compiled/00/9b/CTCVillage_OnInitialActivate_009b8a90.cpp
++++ b/rebuild/src/compiled/00/9b/CTCVillage_OnInitialActivate_009b8a90.cpp
+@@ -1,18 +1,25 @@
+-void __fastcall Sub_9b84c0(void* ecx, void* edx, unsigned char arg);
+-// Leaf: OnInitialActivate
+-
+-class CTCVillage { public:
+-    void*         field_0;   // +0x00  -> ecx
+-    void*         ParentThing;   // +0x04  -> edx
+-    char          pad8[4];   // +0x08
+-    unsigned char field_C;   // +0x0c
+-    unsigned char field_D;   // +0x0d
+-};
+-
+-void __fastcall OnInitialActivate(CTCVillage* self)
+-{
+-    if (self->field_D) {
+-        Sub_9b84c0(self->field_0, self->ParentThing, self->field_C);
+-        self->field_D = 0;
+-    }
+-}
+\ No newline at end of file
++// public: void __thiscall CVectorMap<unsigned long, class CDefClassBase::CSubDefInfo, class CKeyPairCompareLess<unsigned long, class CDefClassBase::CSubDefInfo>>::Update(void)
++// Leaf: ?Update@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009B8A90; RELOCATION_MATCH.
++// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Update shape (if(Dirty) sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x009B84C0, which fixes T; T from
++//   CParentDefClassBase::RemoveSubDef 0x009B0170 (P2, landed) and AddSubDef 0x009B00D0 (P2). introsort callee 0x009B7DD0 landed with pair<ulong,CSubDefInfo>; exact spelling
++//   is in a PDB name set.
++//   Was the stand-in spelling ?OnInitialActivate@@YIXPAVCTCVillage@@@Z.
++// Model: the compile context of the landed row 0x009B00D0 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
++//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CPARENTDEFCLASSBASE
++#define FABLE_PDCB_TYPED_MEMBERS
++#define FABLE_RETAIL_CDEFCLASSBASE_SUBDEFINFO_CTOR
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_INSERT
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#include "engine/CDefString.h"
++#include "engine/CVectorMap.h"
++#include "engine/CParentDefClassBase.h"
++#include "engine/CVectorMap.h"
++template void CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> >::Update();
+diff --git a/rebuild/src/compiled/00/9b/CTCVillage_OnInitialActivate_009b9300.cpp b/rebuild/src/compiled/00/9b/CTCVillage_OnInitialActivate_009b9300.cpp
+index c7e00b46fc..1fb30b3e5a 100644
+--- a/rebuild/src/compiled/00/9b/CTCVillage_OnInitialActivate_009b9300.cpp
++++ b/rebuild/src/compiled/00/9b/CTCVillage_OnInitialActivate_009b9300.cpp
+@@ -1,20 +1,37 @@
+-// Byte-exact reconstruction of CTCVillage::OnInitialActivate @ 0x009b9300
+-// Leaf: OnInitialActivate
+-
+-class CTCVillage { public:
+-    void* field0;   // +0x00
+-    void* ParentThing;   // +0x04
+-    char  pad8[4];  // +0x08
+-    unsigned char activateArg;   // +0x0c
+-    unsigned char pendingFlag;   // +0x0d
+-};
+-
+-extern "C" void __fastcall Callee_9b8ef0(void* self, void* edxarg, unsigned char arg);
+-
+-void __fastcall OnInitialActivate(CTCVillage* self)
+-{
+-    if (self->pendingFlag) {
+-        Callee_9b8ef0(self->field0, self->ParentThing, self->activateArg);
+-        self->pendingFlag = 0;
+-    }
+-}
+\ No newline at end of file
++// public: void __thiscall CVectorMap<class CCharString, unsigned long, class CKeyPairCompareLess<class CCharString, unsigned long>>::Update(void)
++// Leaf: ?Update@?$CVectorMap@VCCharString@@KV?$CKeyPairCompareLess@VCCharString@@K@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009B9300; RELOCATION_MATCH.
++// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Update shape (if(Dirty) sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x009B8EF0, which fixes T; T from
++//   CDefinitionManager::CheckDependencies 0x009B05F0 (P1, landed) and CParticleProgram::ReadFromFile 0x00AE3C30 (P1). landed binding from 0x00AE3C30 is
++//   sort<pair<CCharString,ulong>*>; exact spelling is in a PDB name set.
++//   Was the stand-in spelling ?OnInitialActivate@@YIXPAVCTCVillage@@@Z.
++// Model: the compile context of the landed row 0x00AE3C30 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
++//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
++#define FABLE_RETAIL_CPARTICLEPROGRAM_READ_PASS24
++#define FABLE_RETAIL_CPARTICLEPROGRAM_TEXCOORDACCESS
++#define FABLE_RETAIL_CPARTICLEPROGRAM_PASS22_CLEARGROUPS
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAINPUTSTREAM_ORIGINAL_READ_SCOPE
++#define FABLE_RETAIL_CDATAINPUTSTREAM_COPYTO
++#define FABLE_RETAIL_CMEMORYDATAOUTPUTSTREAM_RESERVE
++#define FABLE_RETAIL_CPARTICLEPROGRAM
++#define FABLE_RETAIL_CPARTICLEPROGRAM_RENDERACCESS
++#define FABLE_RETAIL_C3DCLOTHRENDERVERTEX_DEFAULT_CTOR_PASS24
++#define FABLE_RETAIL_CPARTICLESIMULATION
++#define FABLE_RETAIL_CPARTICLESIMULATION_READFROMFILE
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CARRAY_GETBYTESIZE
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CDataInputStream.h"
++#include "engine/CParticleProgram.h"
++#include "engine/CVectorMap.h"
++template void CVectorMap<CCharString, unsigned long, CKeyPairCompareLess<CCharString, unsigned long> >::Update();
+diff --git a/rebuild/src/compiled/00/9b/CVectorMap_T_12_009b8970_Sort_009b8970.cpp b/rebuild/src/compiled/00/9b/CVectorMap_T_12_009b8970_Sort_009b8970.cpp
+index 88a835d184..a8b22166e8 100644
+--- a/rebuild/src/compiled/00/9b/CVectorMap_T_12_009b8970_Sort_009b8970.cpp
++++ b/rebuild/src/compiled/00/9b/CVectorMap_T_12_009b8970_Sort_009b8970.cpp
+@@ -1,27 +1,24 @@
+-// CVectorMap<T_12_009b8970>::Sort() -- sort the vector map's elements with its Compare and clear the Dirty flag
+-// Leaf: ?Sort@CVectorMap_T_12_009b8970@
+-// Renamed (fistp2, 2026-10-24) from CGuiVarTransferBool::TransferToGui @ 00/9b/CGuiVarTransferBool_TransferToGui_009b8970.cpp: body = `sort(begin (+0), end (+4), Compare (+0xC)) ; Dirty (+0xD) = false` on the retail sorted-vector-map layout (GOTCHAS: CVectorMap = 12-byte vector + empty Compare at +0xC + bool Dirty at +0xD); the callee is labelled `_global::Sort_SElement12_009b84c0` (element size 12); the CGuiVarTransferBool::TransferToGui label is propagated nonsense; element type not recoverable, method name descriptive
+-// CVectorMap_T_12_009b8970::Sort @ 009b8970
+-
+-struct GuiTarget;
+-
+-// helper at 0x9b84c0: __fastcall on GuiTarget*, with an extra edx arg and a stack byte arg.
+-// Model as __fastcall: ecx=self, edx=idx, stack=val.
+-void __fastcall GuiTargetSet(GuiTarget* self, int idx, unsigned char val);
+-
+-struct CVectorMap_T_12_009b8970
+-{
+-    GuiTarget* target;   // +0
+-    int        idx;      // +4
+-    int        pad8;     // +8
+-    unsigned char value; // +0xc
+-    unsigned char flag;  // +0xd
+-
+-    void Sort();
+-};
+-
+-void CVectorMap_T_12_009b8970::Sort()
+-{
+-    GuiTargetSet(this->target, this->idx, this->value);
+-    this->flag = 0;
+-}
+\ No newline at end of file
++// public: void __thiscall CVectorMap<unsigned long, class CDefClassBase::CSubDefInfo, class CKeyPairCompareLess<unsigned long, class CDefClassBase::CSubDefInfo>>::Sort(void)
++// Leaf: ?Sort@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009B8970; RELOCATION_MATCH.
++// Name (PDB name set; NR1 name research, reviewed 2026-12-22): unconditional CVectorMap::Sort calling std::sort 0x009B84C0; T from CParentDefClassBase::RemoveSubDef 0x009B0170 (P2, landed) and AddSubDef 0x009B00D0 (P2); introsort
++//   callee 0x009B7DD0 landed with pair<ulong,CSubDefInfo>; in a PDB name set.
++//   Was the stand-in spelling ?Sort@CVectorMap_T_12_009b8970@@QAEXXZ.
++// Model: the compile context of the landed row 0x009B00D0 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
++//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CPARENTDEFCLASSBASE
++#define FABLE_PDCB_TYPED_MEMBERS
++#define FABLE_RETAIL_CDEFCLASSBASE_SUBDEFINFO_CTOR
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_INSERT
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#include "engine/CDefString.h"
++#include "engine/CVectorMap.h"
++#include "engine/CParentDefClassBase.h"
++#include "engine/CVectorMap.h"
++template void CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> >::Sort();
+diff --git a/rebuild/src/compiled/00/9b/CVectorMap_T_8_009b91d0_Sort_009b91d0.cpp b/rebuild/src/compiled/00/9b/CVectorMap_T_8_009b91d0_Sort_009b91d0.cpp
+index b4abc194c7..c55d9ea830 100644
+--- a/rebuild/src/compiled/00/9b/CVectorMap_T_8_009b91d0_Sort_009b91d0.cpp
++++ b/rebuild/src/compiled/00/9b/CVectorMap_T_8_009b91d0_Sort_009b91d0.cpp
+@@ -1,43 +1,36 @@
+-// CVectorMap<T_8_009b91d0>::Sort() -- sort the vector map's elements with its Compare and clear the Dirty flag
+-// Leaf: ?Sort@CVectorMap_T_8_009b91d0@
+-// Renamed (fistp2, 2026-10-24) from CGuiVarTransferBool::TransferToGui @ 00/9b/CGuiVarTransferBool_TransferToGui_009b91d0.cpp: body = `sort(begin (+0), end (+4), Compare (+0xC)) ; Dirty (+0xD) = false` on the retail sorted-vector-map layout (GOTCHAS: CVectorMap = 12-byte vector + empty Compare at +0xC + bool Dirty at +0xD); the callee is labelled `_global::Sort_SElement8_009b8ef0` (element size 8); the CGuiVarTransferBool::TransferToGui label is propagated nonsense; element type not recoverable, method name descriptive
+-// CVectorMap_T_8_009b91d0::Sort  @ 0x009b91d0
+-// __fastcall void Sort(CVectorMap_T_8_009b91d0* this)
+-//
+-// Disasm:
+-//   push esi
+-//   mov esi, ecx            ; esi = this
+-//   mov edx, [esi+4]        ; edx = this->m_source
+-//   mov ecx, [esi]          ; ecx = this->m_target
+-//   xor eax, eax
+-//   mov al, [esi+0xc]       ; (int)(unsigned char) this->m_value
+-//   push eax
+-//   call 0x9b8ef0           ; __fastcall Apply(target, source, value)
+-//   mov byte [esi+0xd], 0   ; this->m_dirty = 0
+-//   pop esi
+-//   ret
+-
+-struct CGuiVar;      // target object type (opaque)
+-struct CGuiVarSrc;   // source object type (opaque)
+-
+-// Callee at 0x9b8ef0: ecx=target, edx=source, stack: bool value.
+-// Callee-cleanup (no add esp after) => __fastcall.
+-// A 'bool' value argument widens via 'xor eax,eax; mov al,...' (not movzx).
+-void __fastcall GuiVarBool_Apply(CGuiVar* target, CGuiVarSrc* source, bool value);
+-
+-struct CVectorMap_T_8_009b91d0
+-{
+-    CGuiVar*    m_target;   // +0x00  -> ecx
+-    CGuiVarSrc* m_source;   // +0x04  -> edx
+-    int         m_pad8;     // +0x08
+-    bool        m_value;    // +0x0c  pushed value
+-    bool        m_dirty;    // +0x0d  cleared to false
+-
+-    void Sort();
+-};
+-
+-void CVectorMap_T_8_009b91d0::Sort()
+-{
+-    GuiVarBool_Apply(this->m_target, this->m_source, this->m_value);
+-    this->m_dirty = false;
+-}
+\ No newline at end of file
++// public: void __thiscall CVectorMap<class CCharString, unsigned long, class CKeyPairCompareLess<class CCharString, unsigned long>>::Sort(void)
++// Leaf: ?Sort@?$CVectorMap@VCCharString@@KV?$CKeyPairCompareLess@VCCharString@@K@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009B91D0; RELOCATION_MATCH.
++// Name (PDB name set; NR1 name research, reviewed 2026-12-22): unconditional CVectorMap::Sort calling std::sort 0x009B8EF0; T from CDefinitionManager::CheckDependencies 0x009B05F0 (P1, landed) and CParticleProgram::ReadFromFile
++//   0x00AE3C30 (P1); landed binding from 0x00AE3C30 is sort<pair<CCharString,ulong>*>; in a PDB name set.
++//   Was the stand-in spelling ?Sort@CVectorMap_T_8_009b91d0@@QAEXXZ.
++// Model: the compile context of the landed row 0x00AE3C30 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
++//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
++#define FABLE_RETAIL_CPARTICLEPROGRAM_READ_PASS24
++#define FABLE_RETAIL_CPARTICLEPROGRAM_TEXCOORDACCESS
++#define FABLE_RETAIL_CPARTICLEPROGRAM_PASS22_CLEARGROUPS
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAINPUTSTREAM_ORIGINAL_READ_SCOPE
++#define FABLE_RETAIL_CDATAINPUTSTREAM_COPYTO
++#define FABLE_RETAIL_CMEMORYDATAOUTPUTSTREAM_RESERVE
++#define FABLE_RETAIL_CPARTICLEPROGRAM
++#define FABLE_RETAIL_CPARTICLEPROGRAM_RENDERACCESS
++#define FABLE_RETAIL_C3DCLOTHRENDERVERTEX_DEFAULT_CTOR_PASS24
++#define FABLE_RETAIL_CPARTICLESIMULATION
++#define FABLE_RETAIL_CPARTICLESIMULATION_READFROMFILE
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CARRAY_GETBYTESIZE
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CDataInputStream.h"
++#include "engine/CParticleProgram.h"
++#include "engine/CVectorMap.h"
++template void CVectorMap<CCharString, unsigned long, CKeyPairCompareLess<CCharString, unsigned long> >::Sort();
+diff --git a/rebuild/src/compiled/00/a8/CGuiVarTransferBool_TransferToGui_00a84590.cpp b/rebuild/src/compiled/00/a8/CGuiVarTransferBool_TransferToGui_00a84590.cpp
+index f8fcb11345..acaa710aed 100644
+--- a/rebuild/src/compiled/00/a8/CGuiVarTransferBool_TransferToGui_00a84590.cpp
++++ b/rebuild/src/compiled/00/a8/CGuiVarTransferBool_TransferToGui_00a84590.cpp
+@@ -1,19 +1,15 @@
+-#include "rebuild_abi.h"
+-// Leaf: TransferToGui
+-
+-class CGuiVarTransferBool { public:
+-    void*        field_0;   // +0x00 -> ecx for callee
+-    int          field_4;   // +0x04 -> edx for callee
+-    char         pad_8[4];  // +0x08
+-    unsigned char value;    // +0x0c -> pushed byte arg
+-    unsigned char flag;     // +0x0d -> cleared to 0
+-};
+-
+-// Callee: ecx = this->field_0, edx = this->field_4, one stack byte arg.
+-extern void __fastcall CGuiVarTransferBool_Sink_00a84160(void* ecx, int edx, unsigned char val);
+-
+-void __fastcall CGuiVarTransferBool_TransferToGui(CGuiVarTransferBool* thisptr)
+-{
+-    CGuiVarTransferBool_Sink_00a84160(thisptr->field_0, thisptr->field_4, (unsigned char)thisptr->value);
+-    thisptr->flag = 0;
+-}
+\ No newline at end of file
++// public: void __thiscall CVectorMap<unsigned __int64, bool, class CKeyPairCompareLess<unsigned __int64, bool>>::Sort(void)
++// Leaf: ?Sort@?$CVectorMap@_K_NV?$CKeyPairCompareLess@_K_N@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A84590; RELOCATION_MATCH.
++// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Sort shape (sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x00A84160, which fixes T; T from CNavSwitchableLeafNode ctors
++//   0x00A79930 / 0x00A79A30 (P1). landed binding from 0x00A79A30 is sort<pair<unsigned __int64,bool>*>; exact spelling is in a PDB name set.
++//   Was the stand-in spelling ?CGuiVarTransferBool_TransferToGui@@YIXPAVCGuiVarTransferBool@@@Z.
++// Model: the compile context of the landed row 0x00A84160 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
++//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#include "stlport/fable_containers.h"
++#include "engine/CVectorMap.h"
++#include "engine/CVectorMap.h"
++template void CVectorMap<unsigned __int64, bool, CKeyPairCompareLess<unsigned __int64, bool> >::Sort();
+diff --git a/rebuild/src/compiled/00/a8/CGuiVarTransferBool_TransferToGui_00a845e0.cpp b/rebuild/src/compiled/00/a8/CGuiVarTransferBool_TransferToGui_00a845e0.cpp
+index 21941e6103..97135f828c 100644
+--- a/rebuild/src/compiled/00/a8/CGuiVarTransferBool_TransferToGui_00a845e0.cpp
++++ b/rebuild/src/compiled/00/a8/CGuiVarTransferBool_TransferToGui_00a845e0.cpp
+@@ -1,19 +1,42 @@
+-#include "rebuild_abi.h"
+-// Leaf: TransferToGui
+-
+-class CGuiVarTransferBool { public:
+-    void*        field_0;   // +0x00 -> ecx for callee
+-    int          field_4;   // +0x04 -> edx for callee
+-    char         pad_8[4];  // +0x08
+-    unsigned char value;    // +0x0c -> pushed byte arg
+-    unsigned char flag;     // +0x0d -> cleared to 0
+-};
+-
+-// Callee: ecx = this->field_0, edx = this->field_4, one stack byte arg.
+-extern void __fastcall CGuiVarTransferBool_Sink_00a841f0(void* ecx, int edx, unsigned char val);
+-
+-void __fastcall CGuiVarTransferBool_TransferToGui(CGuiVarTransferBool* thisptr)
+-{
+-    CGuiVarTransferBool_Sink_00a841f0(thisptr->field_0, thisptr->field_4, (unsigned char)thisptr->value);
+-    thisptr->flag = 0;
+-}
+\ No newline at end of file
++// public: void __thiscall CVectorMap<unsigned __int64, class CANavQuadTreeNode *, class CKeyPairCompareLess<unsigned __int64, class CANavQuadTreeNode *>>::Sort(void)
++// Leaf: ?Sort@?$CVectorMap@_KPAVCANavQuadTreeNode@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A845E0; RELOCATION_MATCH.
++// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Sort shape (sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x00A841F0, which fixes T; T from CNavQuadTree::LoadFromFile
++//   0x00A7AF60 (P1). landed binding from 0x00A7AF60 is sort<pair<unsigned __int64,CANavQuadTreeNode*>*>; exact spelling is in a PDB name set.
++//   Was the stand-in spelling ?CGuiVarTransferBool_TransferToGui@@YIXPAVCGuiVarTransferBool@@@Z.
++// Model: the compile context of the landed row 0x00A7AF60 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
++//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
++#define FABLE_RETAIL_NAV_REGION_PACK_ID_PASS32
++#define FABLE_RETAIL_ASSERT_DEAD_ARM
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_C2DBOXI
++#define FABLE_RETAIL_C2DCOORDI_TOFLOAT
++#define FABLE_RETAIL_CANAVQUADTREENODE
++#define FABLE_RETAIL_CANAVQUADTREENODE_LOADSLOTS
++#define FABLE_RETAIL_CNAVQUADTREE
++#define FABLE_RETAIL_CNAVBLOCKEDQUADTREENODE
++#define FABLE_RETAIL_CNAVQUADTREENODE
++#define FABLE_RETAIL_CNAVNAVIGABLELEAFNODE
++#define FABLE_RETAIL_CNAVSWITCHABLELEAFNODE
++#define FABLE_RETAIL_CNAVIGATIONPOSITION_CTORS
++#define FABLE_RETAIL_SUSPENDABLE_PROCESS
++#define FABLE_RETAIL_CAFILE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
++#include "engine/CCachedFile.h"
++#include "engine/CNavQuadTree.h"
++#include "engine/CNavBlockedQuadTreeNode.h"
++#include "engine/CNavQuadTreeNode.h"
++#include "engine/CNavSwitchableLeafNode.h"
++#include "engine/CASuspendableProcess.h"
++#include "engine/C2DBoxI.h"
++#include "engine/GFGetTime.h"
++#include "engine/CVectorMap.h"
++template void CVectorMap<unsigned __int64, CANavQuadTreeNode *, CKeyPairCompareLess<unsigned __int64, CANavQuadTreeNode *> >::Sort();
+diff --git a/rebuild/src/compiled/00/a8/CGuiVarTransferBool_TransferToGui_00a857d0.cpp b/rebuild/src/compiled/00/a8/CGuiVarTransferBool_TransferToGui_00a857d0.cpp
+index 9fab67c520..bb64a14b72 100644
+--- a/rebuild/src/compiled/00/a8/CGuiVarTransferBool_TransferToGui_00a857d0.cpp
++++ b/rebuild/src/compiled/00/a8/CGuiVarTransferBool_TransferToGui_00a857d0.cpp
+@@ -1,19 +1,20 @@
++// public: void __thiscall CVectorMap<unsigned __int64, class std::list<class C2DLineF, class std::allocator<class C2DLineF>>, class CKeyPairCompareLess<unsigned __int64, class std::list<class C2DLineF, 
++// Leaf: ?Sort@?$CVectorMap@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$CKeyPairCompareLess@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A857D0; RELOCATION_MATCH.
++// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Sort shape (sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x00A853A0, which fixes T; T from CNavQuadTree::Initialise
++//   0x00A7A8D0 (P1, landed). 0x00A853A0 itself is landed as sort<pair<unsigned __int64,list<C2DLineF> >*>; exact spelling is in a PDB name set.
++//   Was the stand-in spelling ?CGuiVarTransferBool_TransferToGui@@YIXPAVCGuiVarTransferBool@@@Z.
++// Model: the compile context of the landed row 0x00A853A0 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
++//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
+ #include "rebuild_abi.h"
+-// Leaf: TransferToGui
+-
+-class CGuiVarTransferBool { public:
+-    void*        field_0;   // +0x00 -> ecx for callee
+-    int          field_4;   // +0x04 -> edx for callee
+-    char         pad_8[4];  // +0x08
+-    unsigned char value;    // +0x0c -> pushed byte arg
+-    unsigned char flag;     // +0x0d -> cleared to 0
+-};
+-
+-// Callee: ecx = this->field_0, edx = this->field_4, one stack byte arg.
+-extern void __fastcall CGuiVarTransferBool_Sink_00a853a0(void* ecx, int edx, unsigned char val);
+-
+-void __fastcall CGuiVarTransferBool_TransferToGui(CGuiVarTransferBool* thisptr)
+-{
+-    CGuiVarTransferBool_Sink_00a853a0(thisptr->field_0, thisptr->field_4, (unsigned char)thisptr->value);
+-    thisptr->flag = 0;
+-}
+\ No newline at end of file
++#include "stlport/fable_containers.h"
++#include "engine/C2DLineF.h"
++#include "engine/CVectorMap.h"
++#include "engine/CVectorMap.h"
++template void CVectorMap<unsigned __int64, std::list<C2DLineF, std::allocator<C2DLineF> >, CKeyPairCompareLess<unsigned __int64, std::list<C2DLineF, std::allocator<C2DLineF> > > >::Sort();
+diff --git a/rebuild/src/compiled/00/a8/CTCVillage_OnInitialActivate_00a84b10.cpp b/rebuild/src/compiled/00/a8/CTCVillage_OnInitialActivate_00a84b10.cpp
+index 630f130286..871e2cc569 100644
+--- a/rebuild/src/compiled/00/a8/CTCVillage_OnInitialActivate_00a84b10.cpp
++++ b/rebuild/src/compiled/00/a8/CTCVillage_OnInitialActivate_00a84b10.cpp
+@@ -1,29 +1,15 @@
+-// Byte-exact reconstruction of CTCVillage::OnInitialActivate @ 0x004bbbe0
+-// Leaf: OnInitialActivate
+-
+-struct CInner;
+-
+-// __fastcall/__fastcall member on the inner object:
+-//   ecx = inner (self->m0), edx = self->m4, stack = byte value.
+-extern void __fastcall InnerActivate_00a84160(CInner* self, void* p, unsigned char flag);
+-
+-class CTCVillage
+-{ public:
+-    CInner* m0;        // +0x00  -> ecx for the call
+-    void*   ParentThing;        // +0x04  -> edx for the call
+-    unsigned char ToBeRemoved;  // +0x08
+-    unsigned char IsInGlobalUpdateTCs;  // +0x09
+-    unsigned char ma;  // +0x0a
+-    unsigned char mb;  // +0x0b
+-    unsigned char mc;  // +0x0c  pushed byte arg
+-    unsigned char md;  // +0x0d  guard flag
+-};
+-
+-void __fastcall OnInitialActivate(CTCVillage* self)
+-{
+-    if (self->md)
+-    {
+-        InnerActivate_00a84160(self->m0, self->ParentThing, self->mc);
+-        self->md = 0;
+-    }
+-}
+\ No newline at end of file
++// public: void __thiscall CVectorMap<unsigned __int64, bool, class CKeyPairCompareLess<unsigned __int64, bool>>::Update(void)
++// Leaf: ?Update@?$CVectorMap@_K_NV?$CKeyPairCompareLess@_K_N@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A84B10; RELOCATION_MATCH.
++// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Update shape (if(Dirty) sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x00A84160, which fixes T; T from
++//   CNavSwitchableLeafNode ctors 0x00A79930 / 0x00A79A30 (P1). landed binding from 0x00A79A30 is sort<pair<unsigned __int64,bool>*>; exact spelling is in a PDB name set.
++//   Was the stand-in spelling ?OnInitialActivate@@YIXPAVCTCVillage@@@Z.
++// Model: the compile context of the landed row 0x00A84160 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
++//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#include "stlport/fable_containers.h"
++#include "engine/CVectorMap.h"
++#include "engine/CVectorMap.h"
++template void CVectorMap<unsigned __int64, bool, CKeyPairCompareLess<unsigned __int64, bool> >::Update();
+diff --git a/rebuild/src/compiled/00/a8/CTCVillage_OnInitialActivate_00a84b60.cpp b/rebuild/src/compiled/00/a8/CTCVillage_OnInitialActivate_00a84b60.cpp
+index 6003933f39..fb72c6fefd 100644
+--- a/rebuild/src/compiled/00/a8/CTCVillage_OnInitialActivate_00a84b60.cpp
++++ b/rebuild/src/compiled/00/a8/CTCVillage_OnInitialActivate_00a84b60.cpp
+@@ -1,26 +1,42 @@
+-// Byte-exact reconstruction of CTCVillage::OnInitialActivate @ 0x00a84b60
+-// Leaf: OnInitialActivate
+-// __fastcall(void) -> modeled as __fastcall free fn with self in ecx.
+-
+-struct Inner;
+-
+-class CTCVillage { public:
+-    Inner *field0;   // +0x00
+-    int    ParentThing;   // +0x04
+-    char   pad8[4];  // +0x08
+-    char   fieldC;   // +0x0C
+-    char   fieldD;   // +0x0D  (bool guard flag)
+-};
+-
+-// The direct call target: a __fastcall helper taking (Inner* self, int arg).
+-// Modeled __fastcall: ecx=self, edx=(loaded from [esi+4]), stack arg = fieldC.
+-// unsigned char param makes VC7.1 emit the retail xor eax,eax; mov al,[esi+0xc] widen.
+-extern void __fastcall Helper(Inner *self, int edxVal, unsigned char arg);
+-
+-void __fastcall OnInitialActivate(CTCVillage *self)
+-{
+-    if (self->fieldD) {
+-        Helper(self->field0, self->ParentThing, (unsigned char)self->fieldC);
+-        self->fieldD = 0;
+-    }
+-}
+\ No newline at end of file
++// public: void __thiscall CVectorMap<unsigned __int64, class CANavQuadTreeNode *, class CKeyPairCompareLess<unsigned __int64, class CANavQuadTreeNode *>>::Update(void)
++// Leaf: ?Update@?$CVectorMap@_KPAVCANavQuadTreeNode@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A84B60; RELOCATION_MATCH.
++// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Update shape (if(Dirty) sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x00A841F0, which fixes T; T from
++//   CNavQuadTree::LoadFromFile 0x00A7AF60 (P1). landed binding from 0x00A7AF60 is sort<pair<unsigned __int64,CANavQuadTreeNode*>*>; exact spelling is in a PDB name set.
++//   Was the stand-in spelling ?OnInitialActivate@@YIXPAVCTCVillage@@@Z.
++// Model: the compile context of the landed row 0x00A7AF60 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
++//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
++#define FABLE_RETAIL_NAV_REGION_PACK_ID_PASS32
++#define FABLE_RETAIL_ASSERT_DEAD_ARM
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_C2DBOXI
++#define FABLE_RETAIL_C2DCOORDI_TOFLOAT
++#define FABLE_RETAIL_CANAVQUADTREENODE
++#define FABLE_RETAIL_CANAVQUADTREENODE_LOADSLOTS
++#define FABLE_RETAIL_CNAVQUADTREE
++#define FABLE_RETAIL_CNAVBLOCKEDQUADTREENODE
++#define FABLE_RETAIL_CNAVQUADTREENODE
++#define FABLE_RETAIL_CNAVNAVIGABLELEAFNODE
++#define FABLE_RETAIL_CNAVSWITCHABLELEAFNODE
++#define FABLE_RETAIL_CNAVIGATIONPOSITION_CTORS
++#define FABLE_RETAIL_SUSPENDABLE_PROCESS
++#define FABLE_RETAIL_CAFILE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
++#include "engine/CCachedFile.h"
++#include "engine/CNavQuadTree.h"
++#include "engine/CNavBlockedQuadTreeNode.h"
++#include "engine/CNavQuadTreeNode.h"
++#include "engine/CNavSwitchableLeafNode.h"
++#include "engine/CASuspendableProcess.h"
++#include "engine/C2DBoxI.h"
++#include "engine/GFGetTime.h"
++#include "engine/CVectorMap.h"
++template void CVectorMap<unsigned __int64, CANavQuadTreeNode *, CKeyPairCompareLess<unsigned __int64, CANavQuadTreeNode *> >::Update();
+diff --git a/rebuild/src/compiled/00/a8/CTCVillage_OnInitialActivate_00a85340.cpp b/rebuild/src/compiled/00/a8/CTCVillage_OnInitialActivate_00a85340.cpp
+index f28ee64d07..52c970a98f 100644
+--- a/rebuild/src/compiled/00/a8/CTCVillage_OnInitialActivate_00a85340.cpp
++++ b/rebuild/src/compiled/00/a8/CTCVillage_OnInitialActivate_00a85340.cpp
+@@ -1,21 +1,27 @@
+-struct Sub;
+-
+-// callee at 0xa84cf0: this in ecx, edx arg, one stack arg
+-extern void __fastcall Sub_Handle(Sub* thisp, int edxArg, unsigned char stackArg);
+-
+-class CTCVillage { public:
+-    Sub*          f0;   // +0x00
+-    int           ParentThing;   // +0x04
+-    // ... padding to 0x0c
+-    char          pad8[4];
+-    unsigned char f0c;  // +0x0c
+-    unsigned char f0d;  // +0x0d
+-};
+-
+-void __fastcall OnInitialActivate(CTCVillage* self)
+-{
+-    if (self->f0d) {
+-        Sub_Handle(self->f0, self->ParentThing, self->f0c);
+-        self->f0d = 0;
+-    }
+-}
+\ No newline at end of file
++// public: void __thiscall CVectorMap<long, class CCountedPointer<class CNavConnectorNode>, class CKeyPairCompareLess<long, class CCountedPointer<class CNavConnectorNode>>>::Update(void)
++// Leaf: ?Update@?$CVectorMap@JV?$CCountedPointer@VCNavConnectorNode@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A85340; RELOCATION_MATCH.
++// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Update shape (if(Dirty) sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x00A84CF0, which fixes T; T from
++//   CNavQuadTree::LinkToNeighbouringMaps 0x00A7A650 (P1, landed). callees 0x00A847C0 (map STD) and 0x00A84380 carry pair<long,CCountedPointer<CNavConnectorNode> >; exact
++//   spelling is in a PDB name set.
++//   Was the stand-in spelling ?OnInitialActivate@@YIXPAVCTCVillage@@@Z.
++// Model: the compile context of the landed row 0x00A7A650 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
++//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_C2DBOXF_EXTENTS
++#define FABLE_RETAIL_CANAVQUADTREENODE
++#define FABLE_RETAIL_CNAVQUADTREE
++#define FABLE_RETAIL_CNAVQUADTREE_CONNECTMAPEDGES
++#define FABLE_RETAIL_NAV_ACTIVATE_MAP_PASS30
++#define FABLE_RETAIL_CVECTORMAP_INSERT
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#include "stlport/fable_containers.h"
++#include "engine/C2DVector.h"
++#include "engine/C2DExtentsF.h"
++#include "engine/C2DBoxF.h"
++#include "engine/CNavQuadTree.h"
++#include "engine/CNavConnectorNode.h"
++#include "engine/CVectorMap.h"
++template void CVectorMap<long, CCountedPointer<CNavConnectorNode>, CKeyPairCompareLess<long, CCountedPointer<CNavConnectorNode> > >::Update();
+diff --git a/rebuild/src/compiled/00/a8/CTCVillage_OnInitialActivate_00a858f0.cpp b/rebuild/src/compiled/00/a8/CTCVillage_OnInitialActivate_00a858f0.cpp
+index dec9a93fef..5aef5ba0ae 100644
+--- a/rebuild/src/compiled/00/a8/CTCVillage_OnInitialActivate_00a858f0.cpp
++++ b/rebuild/src/compiled/00/a8/CTCVillage_OnInitialActivate_00a858f0.cpp
+@@ -1,29 +1,20 @@
+-// Byte-exact reconstruction of CTCVillage::OnInitialActivate @ 0x004bbbe0
+-// Leaf: OnInitialActivate
+-
+-struct CInner;
+-
+-// __fastcall/__fastcall member on the inner object:
+-//   ecx = inner (self->m0), edx = self->m4, stack = byte value.
+-extern void __fastcall InnerActivate_00a853a0(CInner* self, void* p, unsigned char flag);
+-
+-class CTCVillage
+-{ public:
+-    CInner* m0;        // +0x00  -> ecx for the call
+-    void*   ParentThing;        // +0x04  -> edx for the call
+-    unsigned char ToBeRemoved;  // +0x08
+-    unsigned char IsInGlobalUpdateTCs;  // +0x09
+-    unsigned char ma;  // +0x0a
+-    unsigned char mb;  // +0x0b
+-    unsigned char mc;  // +0x0c  pushed byte arg
+-    unsigned char md;  // +0x0d  guard flag
+-};
+-
+-void __fastcall OnInitialActivate(CTCVillage* self)
+-{
+-    if (self->md)
+-    {
+-        InnerActivate_00a853a0(self->m0, self->ParentThing, self->mc);
+-        self->md = 0;
+-    }
+-}
+\ No newline at end of file
++// public: void __thiscall CVectorMap<unsigned __int64, class std::list<class C2DLineF, class std::allocator<class C2DLineF>>, class CKeyPairCompareLess<unsigned __int64, class std::list<class C2DLineF, 
++// Leaf: ?Update@?$CVectorMap@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$CKeyPairCompareLess@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A858F0; RELOCATION_MATCH.
++// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Update shape (if(Dirty) sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x00A853A0, which fixes T; T from
++//   CNavQuadTree::Initialise 0x00A7A8D0 (P1, landed). 0x00A853A0 itself is landed as sort<pair<unsigned __int64,list<C2DLineF> >*>; exact spelling is in a PDB name set.
++//   Was the stand-in spelling ?OnInitialActivate@@YIXPAVCTCVillage@@@Z.
++// Model: the compile context of the landed row 0x00A853A0 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
++//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/C2DLineF.h"
++#include "engine/CVectorMap.h"
++#include "engine/CVectorMap.h"
++template void CVectorMap<unsigned __int64, std::list<C2DLineF, std::allocator<C2DLineF> >, CKeyPairCompareLess<unsigned __int64, std::list<C2DLineF, std::allocator<C2DLineF> > > >::Update();
+diff --git a/rebuild/src/compiled/00/be/CTCVillage_OnInitialActivate_00bef9a0.cpp b/rebuild/src/compiled/00/be/CTCVillage_OnInitialActivate_00bef9a0.cpp
+index 3f80e7bca3..31278eb165 100644
+--- a/rebuild/src/compiled/00/be/CTCVillage_OnInitialActivate_00bef9a0.cpp
++++ b/rebuild/src/compiled/00/be/CTCVillage_OnInitialActivate_00bef9a0.cpp
+@@ -1,23 +1,39 @@
+-// CTCVillage::OnInitialActivate  0x00bef9a0
+-// Leaf: OnInitialActivate
+-struct CObj;
+-
+-// callee at 0xbef5c0: __fastcall (ecx=obj, edx=edxarg, stack=byteval)
+-extern void __fastcall Callee(CObj* obj, void* edxarg, unsigned char v);
+-
+-class CTCVillage { public:
+-    CObj*  f0;       // +0x00 -> ecx
+-    void*  ParentThing;       // +0x04 -> edx
+-    // +0x08
+-    int    pad8;
+-    unsigned char fC; // +0x0c
+-    unsigned char fD; // +0x0d
+-};
+-
+-void __fastcall OnInitialActivate(CTCVillage* self)
+-{
+-    if (self->fD) {
+-        Callee(self->f0, self->ParentThing, self->fC);
+-        self->fD = 0;
+-    }
+-}
+\ No newline at end of file
++// public: void __thiscall CVectorMap<long, class CCompositeSurfaceInfo, class CKeyPairCompareLess<long, class CCompositeSurfaceInfo>>::Update(void)
++// Leaf: ?Update@?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BEF9A0; RELOCATION_MATCH.
++// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Update shape (if(Dirty) sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x00BEF5C0, which fixes T; T from
++//   CEngineInternalPrimitiveMorphInfo::InitialiseCompositeSurfaces 0x00BECBA0 (P1, landed). landed binding from 0x00BECBA0 is sort<pair<long,CCompositeSurfaceInfo>*>; exact
++//   spelling is in a PDB name set.
++//   Was the stand-in spelling ?OnInitialActivate@@YIXPAVCTCVillage@@@Z.
++// Model: the compile context of the landed row 0x00BECBA0 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
++//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER
++#define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER_MEMBERS
++#define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER_ADDSURFACE
++#define FABLE_RETAIL_CCOMPOSITESURFACEINFO_SETCURRENTMORPH
++#define FABLE_RETAIL_CCOMPOSITESURFACECACHE_SETCURRENTMORPH
++#define FABLE_RETAIL_PASS22_STATIC_MESH_RENDER
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_SWAP
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE_CONST_SOURCE_PASS33
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_CVECTORMAP_INSERT
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#define FABLE_RETAIL_CVECTORMAP_SWAP
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMORPHINFO_COMPOSITE_SURFACES
++#include "engine/CEngineSurfaceCompositionManager.h"
++#include "engine/CEngineTextureMorph.h"
++#include "engine/CCompositeSurfaceInfo.h"
++#include "engine/CVectorMap.h"
++#include "engine/CEngineInternalPrimitiveMorphInfo.h"
++#include "engine/CVectorMap.h"
++template void CVectorMap<long, CCompositeSurfaceInfo, CKeyPairCompareLess<long, CCompositeSurfaceInfo> >::Update();
+diff --git a/rebuild/src/compiled/00/be/CTCVillage_OnInitialActivate_00befca0.cpp b/rebuild/src/compiled/00/be/CTCVillage_OnInitialActivate_00befca0.cpp
+index 2db7a6b96d..f37bf99d07 100644
+--- a/rebuild/src/compiled/00/be/CTCVillage_OnInitialActivate_00befca0.cpp
++++ b/rebuild/src/compiled/00/be/CTCVillage_OnInitialActivate_00befca0.cpp
+@@ -1,28 +1,42 @@
+-// Byte-exact reconstruction of CTCVillage::OnInitialActivate @ 0x004bbbe0
+-
+-struct CInner;
+-
+-// __fastcall/__fastcall member on the inner object:
+-//   ecx = inner (self->m0), edx = self->m4, stack = byte value.
+-extern void __fastcall InnerActivate_00befc20(CInner* self, void* p, unsigned char flag);
+-
+-class CTCVillage
+-{ public:
+-    CInner* m0;        // +0x00  -> ecx for the call
+-    void*   ParentThing;        // +0x04  -> edx for the call
+-    unsigned char ToBeRemoved;  // +0x08
+-    unsigned char IsInGlobalUpdateTCs;  // +0x09
+-    unsigned char ma;  // +0x0a
+-    unsigned char mb;  // +0x0b
+-    unsigned char mc;  // +0x0c  pushed byte arg
+-    unsigned char md;  // +0x0d  guard flag
+-};
+-
+-void __fastcall OnInitialActivate(CTCVillage* self)
+-{
+-    if (self->md)
+-    {
+-        InnerActivate_00befc20(self->m0, self->ParentThing, self->mc);
+-        self->md = 0;
+-    }
+-}
+\ No newline at end of file
++// public: void __thiscall CVectorMap<struct std::pair<long, long>, class CEngineTextureDecal, class CKeyPairCompareLess<struct std::pair<long, long>, class CEngineTextureDecal>>::Update(void)
++// Leaf: ?Update@?$CVectorMap@U?$pair@JJ@std@@VCEngineTextureDecal@@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BEFCA0; RELOCATION_MATCH.
++// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Update shape (if(Dirty) sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x00BEFC20, which fixes T; T from
++//   CEngineInternalPrimitiveMorphInfo::InitialiseTextureDecals 0x00BECDE0 (P1). callees 0x00BEFA20 / 0x00BEF920 are mapped (STD) with
++//   pair<pair<long,long>,CEngineTextureDecal>; exact spelling is in a PDB name set.
++//   Was the stand-in spelling ?OnInitialActivate@@YIXPAVCTCVillage@@@Z.
++// Model: the compile context of the landed row 0x00BECDE0 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
++//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_PASS22_STATIC_MESH_RENDER
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_STLP_UNINIT_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#define FABLE_RETAIL_CVECTORMAP_INSERT
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#define FABLE_RETAIL_CENGINETEXTUREDECAL_INLINE_GENERATED_COPY_PASS26
++#define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COPY_FORCEINLINE_PASS26
++#define FABLE_RETAIL_STLP_BLEND_VECTOR_COPY_OWNERS_PASS26
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
++#define FABLE_RETAIL_STLP_DECAL_CLEAR_EXPANSION_PASS26
++#define FABLE_RETAIL_STLP_DECAL_PAIR_INLINE_PASS26
++#define FABLE_RETAIL_STLP_DECAL_CONSTRUCT_INLINE_PASS26
++#define FABLE_RETAIL_STLP_DECAL_PUSHBACK_INLINE_PASS26
++#define FABLE_RETAIL_CENGINETEXTUREDECAL_ORIGINAL_CTORS_PASS26
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMORPHINFO_DECALS_PASS26
++#include "fable_string.h"
++#include "engine/CEngineInternalPrimitiveMorphInfo.h"
++#include "engine/CEngineTextureDecal_STLHelpers.h"
++#include "engine/CVectorMap.h"
++template void CVectorMap<std::pair<long, long>, CEngineTextureDecal, CKeyPairCompareLess<std::pair<long, long>, CEngineTextureDecal> >::Update();
+diff --git a/rebuild/src/compiled/00/be/CVectorMap_T_00befc80_Sort_00befc80.cpp b/rebuild/src/compiled/00/be/CVectorMap_T_00befc80_Sort_00befc80.cpp
+index 1ba073e39e..8187b74f4d 100644
+--- a/rebuild/src/compiled/00/be/CVectorMap_T_00befc80_Sort_00befc80.cpp
++++ b/rebuild/src/compiled/00/be/CVectorMap_T_00befc80_Sort_00befc80.cpp
+@@ -1,35 +1,41 @@
+-// CVectorMap<T_00befc80>::Sort() -- sort the vector map's elements with its Compare and clear the Dirty flag
+-// Leaf: ?Sort@CVectorMap_T_00befc80@
+-// Renamed (fistp2, 2026-10-24) from CGuiVarTransferBool::TransferToGui @ 00/be/CGuiVarTransferBool_TransferToGui_00befc80.cpp: body = `sort(begin (+0), end (+4), Compare (+0xC)) ; Dirty (+0xD) = false` on the retail sorted-vector-map layout (GOTCHAS: CVectorMap = 12-byte vector + empty Compare at +0xC + bool Dirty at +0xD); the callee is labelled `None`; the CGuiVarTransferBool::TransferToGui label is propagated nonsense; element type not recoverable, method name descriptive
+-// CVectorMap_T_00befc80::Sort  (retail 0x00befc80)
+-// __fastcall void Sort(CVectorMap_T_00befc80* this)
+-//
+-// esi=this
+-//   edx = [this+4]
+-//   ecx = [this+0]        -> callee's 'this' (fastcall arg1)
+-//   al  = (unsigned char)[this+0xc], pushed as stack arg
+-//   call 0x00befc20  (fastcall: arg1=ecx=[this+0], arg2=edx=[this+4], stack byte)
+-//   [this+0xd] = 0
+-//   ret
+-
+-struct CGuiVarBoolTarget;
+-
+-// callee at 0x00befc20: fastcall member-style helper taking (self, edx-arg, byte)
+-void __fastcall CGuiVarBool_Apply(CGuiVarBoolTarget* self, int arg2, unsigned char val);
+-
+-struct CVectorMap_T_00befc80
+-{
+-    CGuiVarBoolTarget* m_pTarget;  // +0x00
+-    int                m_arg;      // +0x04
+-    int                m_pad08;    // +0x08
+-    unsigned char      m_value;    // +0x0c
+-    unsigned char      m_dirty;    // +0x0d
+-
+-    void Sort();
+-};
+-
+-void CVectorMap_T_00befc80::Sort()
+-{
+-    CGuiVarBool_Apply(this->m_pTarget, this->m_arg, this->m_value);
+-    this->m_dirty = 0;
+-}
+\ No newline at end of file
++// public: void __thiscall CVectorMap<struct std::pair<long, long>, class CEngineTextureDecal, class CKeyPairCompareLess<struct std::pair<long, long>, class CEngineTextureDecal>>::Sort(void)
++// Leaf: ?Sort@?$CVectorMap@U?$pair@JJ@std@@VCEngineTextureDecal@@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BEFC80; RELOCATION_MATCH.
++// Name (PDB name set; NR1 name research, reviewed 2026-12-22): unconditional CVectorMap::Sort calling std::sort 0x00BEFC20; T from CEngineInternalPrimitiveMorphInfo::InitialiseTextureDecals 0x00BECDE0 (P1); callees 0x00BEFA20 /
++//   0x00BEF920 are mapped (STD) with pair<pair<long,long>,CEngineTextureDecal>; in a PDB name set.
++//   Was the stand-in spelling ?Sort@CVectorMap_T_00befc80@@QAEXXZ.
++// Model: the compile context of the landed row 0x00BECDE0 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
++//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_PASS22_STATIC_MESH_RENDER
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_STLP_UNINIT_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#define FABLE_RETAIL_CVECTORMAP_INSERT
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#define FABLE_RETAIL_CENGINETEXTUREDECAL_INLINE_GENERATED_COPY_PASS26
++#define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COPY_FORCEINLINE_PASS26
++#define FABLE_RETAIL_STLP_BLEND_VECTOR_COPY_OWNERS_PASS26
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
++#define FABLE_RETAIL_STLP_DECAL_CLEAR_EXPANSION_PASS26
++#define FABLE_RETAIL_STLP_DECAL_PAIR_INLINE_PASS26
++#define FABLE_RETAIL_STLP_DECAL_CONSTRUCT_INLINE_PASS26
++#define FABLE_RETAIL_STLP_DECAL_PUSHBACK_INLINE_PASS26
++#define FABLE_RETAIL_CENGINETEXTUREDECAL_ORIGINAL_CTORS_PASS26
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMORPHINFO_DECALS_PASS26
++#include "fable_string.h"
++#include "engine/CEngineInternalPrimitiveMorphInfo.h"
++#include "engine/CEngineTextureDecal_STLHelpers.h"
++#include "engine/CVectorMap.h"
++template void CVectorMap<std::pair<long, long>, CEngineTextureDecal, CKeyPairCompareLess<std::pair<long, long>, CEngineTextureDecal> >::Sort();
+diff --git a/rebuild/src/compiled/00/cb/CTCVillage_OnInitialActivate_00cbded0.cpp b/rebuild/src/compiled/00/cb/CTCVillage_OnInitialActivate_00cbded0.cpp
+index 1e5acf0fab..525f49ba58 100644
+--- a/rebuild/src/compiled/00/cb/CTCVillage_OnInitialActivate_00cbded0.cpp
++++ b/rebuild/src/compiled/00/cb/CTCVillage_OnInitialActivate_00cbded0.cpp
+@@ -1,28 +1,18 @@
+-// Byte-exact reconstruction of CTCVillage::OnInitialActivate @ 0x004bbbe0
+-
+-struct CInner;
+-
+-// __fastcall/__fastcall member on the inner object:
+-//   ecx = inner (self->m0), edx = self->m4, stack = byte value.
+-extern void __fastcall InnerActivate_00cbd370(CInner* self, void* p, unsigned char flag);
+-
+-class CTCVillage
+-{ public:
+-    CInner* m0;        // +0x00  -> ecx for the call
+-    void*   ParentThing;        // +0x04  -> edx for the call
+-    unsigned char ToBeRemoved;  // +0x08
+-    unsigned char IsInGlobalUpdateTCs;  // +0x09
+-    unsigned char ma;  // +0x0a
+-    unsigned char mb;  // +0x0b
+-    unsigned char mc;  // +0x0c  pushed byte arg
+-    unsigned char md;  // +0x0d  guard flag
+-};
+-
+-void __fastcall OnInitialActivate(CTCVillage* self)
+-{
+-    if (self->md)
+-    {
+-        InnerActivate_00cbd370(self->m0, self->ParentThing, self->mc);
+-        self->md = 0;
+-    }
+-}
+\ No newline at end of file
++// public: void __thiscall CVectorMap<unsigned __int64, class NScript::CRuntimeScriptedEntityPersist::CPersistInfo, class CKeyPairCompareLess<unsigned __int64, class NScript::CRuntimeScriptedEntityPersis
++// Leaf: ?Update@?$CVectorMap@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CBDED0; RELOCATION_MATCH.
++// Name (PDB name set; NR1 name research, reviewed 2026-12-22): body is the CVectorMap Update shape (if(Dirty) sort of first..last, then Dirty=0 at +0xD); it calls std::sort instance 0x00CBD370, which fixes T; T from
++//   CRuntimeScriptedEntityPersist::SetEntityPersistScript 0x00CB82F0 (P1). its Sort twin 0x00CBD5B0 is mapped P1 with this type; callee introsort 0x00CBCA50 mapped STD; exact
++//   spelling is in a PDB name set.
++//   Was the stand-in spelling ?OnInitialActivate@@YIXPAVCTCVillage@@@Z.
++// Model: the compile context of the landed row 0x00CBCA50 (its preprocessor lines) and one explicit instantiation of the member from engine/CVectorMap.h
++//   (LF23 cvmgen2; generated at aef4a587e3). No header is changed.
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#include "engine/CRuntimeScriptedEntityPersist.h"
++#include "engine/CVectorMap.h"
++#ifdef _MSC_VER
++#pragma inline_recursion(on)
++#endif
++#include "engine/CVectorMap.h"
++template void CVectorMap<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo, CKeyPairCompareLess<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo> >::Update();
