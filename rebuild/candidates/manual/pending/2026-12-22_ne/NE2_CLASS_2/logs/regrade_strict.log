@@ -1,0 +1,35 @@
+regrade at 526e23e4fb with the kit staged and its CATALOG_EDITS / ORACLE_EDITS applied: LANDVERIFY_STRICT_LEAF=1; LANDVERIFY_STRICT_HEADERS=1 except for HDR_AS_HEAD.txt rows
+regrade 33 / 33, rows 27, strict headers + strict leaf
+00457e3a   RELOCATION_MATCH PASS   CSpecialAbilitiesBurntEffectDef
+00457e5b   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004584e8   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004611a1   RELOCATION_MATCH PASS   Copy
+004de65d   MATCH            PASS   SetSelfTriggeringIfTriggerPresent
+004de6b3   MATCH            PASS   SetSelfTriggeringIfTriggerPresent
+004e080b   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e0844   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e08ab   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e08e4   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006e97f0   RELOCATION_MATCH PASS   IsDefenderDueForAttack
+007f75b0   RELOCATION_MATCH PASS   Deactivate
+00457e77   RELOCATION_MATCH PASS   ~CSpecialAbilitiesBurntEffectDef
+00457b56   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00457b72   RELOCATION_MATCH PASS   ~CSpecialAbilitiesFireballSpellDef
+00457e77   RELOCATION_MATCH PASS   ~CSpecialAbilitiesBurntEffectDef
+004584c7   RELOCATION_MATCH PASS   CAttackPatternDef
+00458504   RELOCATION_MATCH PASS   ~CAttackPatternDef
+004de60a   RELOCATION_MATCH PASS   ~CTCActivationReceptorBase
+004de623   RELOCATION_MATCH PASS   CTCActivationReceptorCreatureGenerator
+004de643   MATCH            PASS   GetInterfaceType
+004de660   RELOCATION_MATCH PASS   CTCActivationReceptorDoor
+004de68b   RELOCATION_MATCH PASS   CTCActivationReceptorRelay
+004e07e3   RELOCATION_MATCH PASS   CTCActivationReceptorChest
+007f7710   RELOCATION_MATCH PASS   CTCActivationReceptorBase
+007f7a50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+007f81c0   RELOCATION_MATCH PASS   Activate
+007f81e0   RELOCATION_MATCH PASS   Deactivate
+004584e8   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e080b   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e0844   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e08ab   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e08e4   RELOCATION_MATCH PASS   `scalar deleting destructor'

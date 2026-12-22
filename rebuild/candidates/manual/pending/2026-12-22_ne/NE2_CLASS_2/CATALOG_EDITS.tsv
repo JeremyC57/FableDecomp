@@ -1,2 +1,7 @@
 address	field	old	new	evidence
 00458504	Module	CTCInventoryItem	CAttackPatternDef	the deleting destructor of the RTTI class calls it; Ego_r.pdb / FableWin.pdb name sets
+004de643	Module	CTCActivationReceptorCreatureGenerator	CTCActivationReceptorBase	slot 21 of the RTTI vftables of CTCActivationReceptorBase and its four subclasses; Ego_r.pdb / FableWin.pdb / Ego_d.pdb name it for the base only
+007f75b0	Module	_gapscan	CTCActivationReceptorCreatureGenerator	slot 29 of the RTTI vftable 0x012413EC; Ego_r.pdb / FableWin.pdb name sets
+004de65d	Module	_gapscan	CTCActivationReceptorCreatureGenerator	slot 30 of the RTTI vftable 0x012413EC; Ego_r.pdb / FableWin.pdb name sets
+007f81e0	Module	CTCInterface	CTCActivationReceptorRelay	slot 29 of the RTTI vftable 0x012414EC; Ego_r.pdb / FableWin.pdb name sets
+004de6b3	Module	_gapscan	CTCActivationReceptorRelay	slot 30 of the RTTI vftable 0x012414EC; Ego_r.pdb / FableWin.pdb name sets

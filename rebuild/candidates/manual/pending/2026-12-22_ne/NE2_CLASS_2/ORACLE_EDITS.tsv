@@ -8,3 +8,9 @@ address	field	old	new
 004e08ab	name	CTCActivationReceptorDoor::`scalar_deleting_destructor'	CTCActivationReceptorDoor::`scalar deleting destructor'
 004e08e4	name	CTCActivationReceptorRelay::`scalar_deleting_destructor'	CTCActivationReceptorRelay::`scalar deleting destructor'
 007f7a50	name	CTCActivationReceptorBase::`scalar_deleting_destructor'	CTCActivationReceptorBase::`scalar deleting destructor'
+004de643	name	CTCActivationReceptorCreatureGenerator::GetInterfaceType	CTCActivationReceptorBase::GetInterfaceType
+007f75b0	name	CTCActivationReceptorCreatureGenerator::vfunc_29	CTCActivationReceptorCreatureGenerator::Deactivate
+004de65d	name	CTCActivationReceptorCreatureGenerator::vfunc_30	CTCActivationReceptorCreatureGenerator::SetSelfTriggeringIfTriggerPresent
+007f81c0	name	CTCActivationReceptorRelay::vfunc_28	CTCActivationReceptorRelay::Activate
+007f81e0	name	CTCInterface::EndCutFade	CTCActivationReceptorRelay::Deactivate
+004de6b3	name	CTCActivationReceptorRelay::vfunc_30	CTCActivationReceptorRelay::SetSelfTriggeringIfTriggerPresent

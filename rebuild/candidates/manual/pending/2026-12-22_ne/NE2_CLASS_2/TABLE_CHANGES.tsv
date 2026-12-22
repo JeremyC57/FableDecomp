@@ -7,6 +7,7 @@ delete	?CTCActivationReceptorRelay_Destruct@@YIXPAX@Z	004de60a	004e08e4	respell_
 delete	?Dtor@CSpecialAbilitiesBurntEffectDef@@QAEXXZ	00457e77	00457e5b	respell_batch NE2_CLASS_2: every binder of this spelling is respelt (00457e5b)
 delete	?Dtor@CTCActivationReceptorBase@@QAEXXZ	004de60a	007f7a50	respell_batch NE2_CLASS_2: every binder of this spelling is respelt (007f7a50)
 delete	?dtor@CSpecialAbilitiesFireballSpellDef@@QAEXXZ	00457b72	00457b56	respell_batch NE2_CLASS_2: every binder of this spelling is respelt (00457b56)
+delete	_ForwardTarget_007f7700	007f7700	007f75b0	respell_batch NE2_CLASS_2: every binder of this spelling is respelt (007f75b0)
 add	??_GCSpecialAbilitiesFireballSpellDef@@UAEPAXI@Z	00457b56	00457b56	respell_batch NE2_CLASS_2: the PDB spelling, bound by 00457b56
 add	??1CSpecialAbilitiesFireballSpellDef@@UAE@XZ	00457b72	00457b56	respell_batch NE2_CLASS_2: the PDB spelling, bound by 00457b56
 add	??_GCSpecialAbilitiesBurntEffectDef@@UAEPAXI@Z	00457e5b	00457e5b	respell_batch NE2_CLASS_2: the PDB spelling, bound by 00457e5b
@@ -14,8 +15,14 @@ add	??1CSpecialAbilitiesBurntEffectDef@@UAE@XZ	00457e77	00457e5b	respell_batch N
 add	??_GCAttackPatternDef@@UAEPAXI@Z	004584e8	004584e8	respell_batch NE2_CLASS_2: the PDB spelling, bound by 004584e8
 add	??1CAttackPatternDef@@UAE@XZ	00458504	004584e8	respell_batch NE2_CLASS_2: the PDB spelling, bound by 004584e8
 add	??1CTCActivationReceptorBase@@UAE@XZ	004de60a	004de60a	respell_batch NE2_CLASS_2: the PDB spelling, bound by 004de60a
+add	?GetInterfaceType@CTCActivationReceptorBase@@UBE?AW4ETCInterfaceType@@XZ	004de643	004de643	respell_batch NE2_CLASS_2: the PDB spelling, bound by 004de643
+add	?SetSelfTriggeringIfTriggerPresent@CTCActivationReceptorCreatureGenerator@@UAE_NXZ	004de65d	004de65d	respell_batch NE2_CLASS_2: the PDB spelling, bound by 004de65d
+add	?SetSelfTriggeringIfTriggerPresent@CTCActivationReceptorRelay@@UAE_NXZ	004de6b3	004de6b3	respell_batch NE2_CLASS_2: the PDB spelling, bound by 004de6b3
 add	??_GCTCActivationReceptorChest@@UAEPAXI@Z	004e080b	004e080b	respell_batch NE2_CLASS_2: the PDB spelling, bound by 004e080b
 add	??_GCTCActivationReceptorCreatureGenerator@@UAEPAXI@Z	004e0844	004e0844	respell_batch NE2_CLASS_2: the PDB spelling, bound by 004e0844
 add	??_GCTCActivationReceptorDoor@@UAEPAXI@Z	004e08ab	004e08ab	respell_batch NE2_CLASS_2: the PDB spelling, bound by 004e08ab
 add	??_GCTCActivationReceptorRelay@@UAEPAXI@Z	004e08e4	004e08e4	respell_batch NE2_CLASS_2: the PDB spelling, bound by 004e08e4
+add	?Deactivate@CTCActivationReceptorCreatureGenerator@@UAEXXZ	007f75b0	007f75b0	respell_batch NE2_CLASS_2: the PDB spelling, bound by 007f75b0
 add	??_GCTCActivationReceptorBase@@UAEPAXI@Z	007f7a50	007f7a50	respell_batch NE2_CLASS_2: the PDB spelling, bound by 007f7a50
+add	?Activate@CTCActivationReceptorRelay@@UAEXXZ	007f81c0	007f81c0	respell_batch NE2_CLASS_2: the PDB spelling, bound by 007f81c0
+add	?Deactivate@CTCActivationReceptorRelay@@UAEXXZ	007f81e0	007f81e0	respell_batch NE2_CLASS_2: the PDB spelling, bound by 007f81e0

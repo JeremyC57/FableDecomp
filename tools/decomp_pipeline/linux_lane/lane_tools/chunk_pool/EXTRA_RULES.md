@@ -1881,3 +1881,7 @@ The pre-check (`LAND_PRE=1`) skips gate steps 3d to 7b. On 2026-12-22 five kits 
 - **Strict leaf (step 4).** Grade every owner row once with `LANDVERIFY_STRICT_LEAF=1`: the `// Leaf:` line must be the symbol the object holds, character by character.
 - **A reached copy without a home (step 5).** A pick-any copy the row's leaf calls, or that sits in a class table it stores, needs a landed home of that name or a booking in
   `nohome_copies.tsv`. If retail's address of the copy is a landed row under a stand-in name, that row is renamed in the same kit.
+- **A class table without RTTI needs its record (2026-12-22, NE2_HANDLER_1 was refused for it).** libpk, libcoda and the sound engine carry no RTTI, so vtgate2 says "retail vftable not found" for their
+  classes. That passes only while the verdict is HEAD's, line for line. A kit that renames such a class changes the line, and the gate stops at step 6. Before the hand-over run
+  `link_first/coordinator/nortti.sh KIT write` (or `vtscan.sh KIT OBJDIR` for a quick look at HEAD's name tables): it reads every slot against the retail table and writes VT_ACCEPT.tsv and logs/vt_<address>.expected.
+  A record is only for tables whose slots were read and agree; a slot that disagrees is fixed, never recorded.

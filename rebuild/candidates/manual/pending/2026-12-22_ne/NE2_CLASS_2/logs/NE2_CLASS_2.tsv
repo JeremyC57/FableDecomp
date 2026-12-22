@@ -10,8 +10,15 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00458504	HAND	self	self	respell_existing_model	??1CAttackPatternDef@@UAE@XZ	00458504	
 004de60a	HAND	binding	binding	respell_existing_model	??1CTCActivationReceptorBase@@UAE@XZ	004e080b,004e0844,004e08ab,004e08e4,007f7a50	
 004de60a	HAND	self	self	respell_existing_model	??1CTCActivationReceptorBase@@UAE@XZ	004de60a	
+004de643	HAND	self	self	respell_existing_model	?GetInterfaceType@CTCActivationReceptorBase@@UBE?AW4ETCInterfaceType@@XZ	004de643	
+004de65d	HAND	self	self	respell_existing_model	?SetSelfTriggeringIfTriggerPresent@CTCActivationReceptorCreatureGenerator@@UAE_NXZ	004de65d	
+004de6b3	HAND	self	self	respell_existing_model	?SetSelfTriggeringIfTriggerPresent@CTCActivationReceptorRelay@@UAE_NXZ	004de6b3	
 004e080b	HAND	self	self	respell_existing_model	??_GCTCActivationReceptorChest@@UAEPAXI@Z	004e080b	
 004e0844	HAND	self	self	respell_existing_model	??_GCTCActivationReceptorCreatureGenerator@@UAEPAXI@Z	004e0844	
 004e08ab	HAND	self	self	respell_existing_model	??_GCTCActivationReceptorDoor@@UAEPAXI@Z	004e08ab	
 004e08e4	HAND	self	self	respell_existing_model	??_GCTCActivationReceptorRelay@@UAEPAXI@Z	004e08e4	
+007f75b0	HAND	self	self	respell_existing_model	?Deactivate@CTCActivationReceptorCreatureGenerator@@UAEXXZ	007f75b0	
+007f7700	HAND	binding	binding	respell_existing_model	?Deactivate@CTCActivationReceptorBase@@UAEXXZ	007f75b0	
 007f7a50	HAND	self	self	respell_existing_model	??_GCTCActivationReceptorBase@@UAEPAXI@Z	007f7a50	
+007f81c0	HAND	self	self	respell_existing_model	?Activate@CTCActivationReceptorRelay@@UAEXXZ	007f81c0	
+007f81e0	HAND	self	self	respell_existing_model	?Deactivate@CTCActivationReceptorRelay@@UAEXXZ	007f81e0	
