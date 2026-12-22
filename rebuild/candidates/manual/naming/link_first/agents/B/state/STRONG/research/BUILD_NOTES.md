@@ -95,3 +95,8 @@
 - THINGVEC: 006aee40 0080eb40 0080ebe0 008e60d0 take the CThing* name. 007f7810 and 00799fb0 stay out: retail calls 00436ac0 itself there, so an own element type would give one address a second name.
 - PARTICLE: 0041be50 -> pick-any only if all 78 other landed definers are IDENTICAL. blurred: 006250b0 is re-ported in the same kit, or 0046ee98 stays strong and the unit waits.
 - Ready to build: ENTSCRIPTINFO (8 rows), SECTIONFIND (4 rows, 6b pre-check first), MORPHS (B6). THINGSEARCH 00726be0 can go alone.
+
+## 2026-12-22 05:57 rulings
+- SCOREBOARD: 0055fb80 0055e040 0055e180 0055e2c0 0055f090 0055f140 00560920 00560bb0 become thin rows of the unedited 00560d00, after B_VECFILL_1, unless a PDB places one of them in another object. LHSTRING then uses 00560d00 as owner instead of 00563480, on the same condition.
+- Homes without a self_symbols line (008c7bb0, 00833a10) are not seen by the screen or by gate step 6b: a kit whose recipes emit such a home's name takes the home in and gives it its line.
+- A kit row whose alignment goes 16 -> 1 builds with the shared builder since 1eba439abf.
