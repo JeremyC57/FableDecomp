@@ -161,28 +161,124 @@ if sys.argv[1:2]==['--selftest']:
     chk('A4.1 00447ab0 (a manifest start) is RETAIL_LONGER',table_end(0x00447ab0)[0],False)
     chk('A4.1 RTTI manifest code slots of 012318c8 end at 8 (slots 8 / 12 are the string)',rtti_slots(0x012318c8),8)
     print('SELFTEST', 'PASS' if ok else 'FAIL'); sys.exit(0 if ok else 1)
+# Tables the type information does not give (owner, 2026-12-22): a class without a type descriptor (libpk, libcoda, script classes) and the
+# `??_7X@@6B<Base>@@@` tables of a class with several bases. The retail address is the symbol's binding, and every slot is compared as above. Proof asked of the address:
+#   * exactly one target in reloc_bindings.tsv, and that ADDRESS is bound to a class table at HEAD already: an address only the kit knows is BAD. A binding the kit adds or moves is printed (BINDING_BY_KIT);
+#   * an instruction of .text stores the address in an object (table_stores): a table starts exactly there;
+#   * a type descriptor in front of the table (its locator) must name the class, and for `6B<Base>` the base that stands at the locator's offset; a table without a locator is BAD when other tables of the class have one;
+#   * no other table starts inside the emitted slots; the table ends where the next stored table starts, else as above (table_end).
+# A deleting destructor's slot is compared by NAME here when the slot has one (the 28 to 36 masked bytes of `??_G` are the same in every class, so they prove no class); `??_E` is the alias of `??_G`.
+def table_stores(x):
+    """the instructions `mov dword ptr [reg + d], imm32` (C7 /0) that store x; every one of the 2,665 table starts the type information gives is stored that way, no word behind their slot 0 is (GEN5)"""
+    b=struct.pack('<I',x); i=_T.find(b); r=[]
+    while i>=0:
+        for k in (2,3,4,6,7):   # C7 modrm [sib] [disp8 | disp32] imm32
+            if i-k<0 or _T[i-k]!=0xc7: continue
+            m=_T[i-k+1]; md,rm=m>>6,m&7
+            if not m&0x38 and md!=3 and k==2+(rm==4)+{0:4 if rm==5 else 0,1:1,2:4}[md]: r.append(TXT[0]+i-k); break
+        i=_T.find(b,i+1)
+    return r
+_T=rd(TXT[0],[rs for nm,v,sz,rs,rp in SEC if nm==b'.text'][0])
+def bindings7(lines):
+    d={}
+    for l in lines:
+        q=l.rstrip('\n').split('\t')
+        if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+    return d
+_b7=None
+def b7():
+    """(this tree's ??_7 bindings, HEAD's); HEAD's from VTG_HEAD_BINDINGS (the gate's copy) or git, and no HEAD table is an error, not an empty list"""
+    global _b7
+    if _b7 is None:
+        f=os.environ.get('VTG_HEAD_BINDINGS')
+        if f: h=open(f,errors='replace').read().split('\n')
+        else:
+            import subprocess
+            h=subprocess.run(['git','-C',W,'show','HEAD:rebuild/oracles/reloc_bindings.tsv'],check=True,capture_output=True).stdout.decode(errors='replace').split('\n')
+        now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+        _b7=(now,head)
+    return _b7
+def u32(va,n=1):
+    b=rd(va,4*n); return struct.unpack('<%dI'%n,b) if b and len(b)==4*n else None
+def tdname(td):
+    b=rd(td+8,512) if td else None
+    return b.split(b'\0')[0].decode('latin1')[4:] if b and b[:3]==b'.?A' else None
+def locator(rv):
+    """(class, offset, [bases at that offset], has a virtual base) of the complete object locator in front of the table at rv, or None"""
+    p=u32(rv-4); c=u32(p[0],5) if p else None
+    if not c or c[0]!=0 or not tdname(c[3]): return None
+    h=u32(c[4],4); at=[]; virt=False
+    for p in (u32(h[3],h[2]) or ()) if h and h[2]<1000 else ():
+        d=u32(p,5)
+        if d:
+            virt|=d[3]!=0xffffffff
+            if d[3]==0xffffffff and d[2]==c[1]: at.append(tdname(d[0]))
+    return tdname(c[3]),c[1],at,virt
+def has_locator(mang):
+    """some table of the class has a locator. The descriptor alone proves nothing: a library class compiled without type information (CBaseRenderer) has one when a game class derives from it"""
+    for td in (b'.?AV'+mang.encode()+b'\0',b'.?AU'+mang.encode()+b'\0'):
+        p=E.find(td)
+        while p>=0:
+            q=E.find(struct.pack('<I',f2va(p)-8))
+            while q>=0:
+                if q>=12 and E[q-12:q-8]==b'\0\0\0\0' and struct.unpack_from('<I',E,q-8)[0]<0x10000:
+                    c=f2va(q-12); h=u32(struct.unpack_from('<I',E,q+4)[0],4)
+                    if c and h and h[0]==0 and 0<h[2]<1000 and E.find(struct.pack('<I',c))>=0: return True
+                q=E.find(struct.pack('<I',f2va(p)-8),q+1)
+            p=E.find(td,p+1)
+    return False
+def bound_table(vs,mang):
+    """(retail address or None, lines, faults) of a table the type information does not give"""
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+    if len(t)!=1: return None,[],['retail vftable not found: no type descriptor gives it and %s'%('no landed binding' if not t else 'its bindings differ: '+','.join('%08x'%x for x in sorted(t)))]
+    rv=min(t); bad=[]; names=sorted(k for k,x in head.items() if rv in x)
+    if head.get(AN(vs),set())!=t: L.append('  BINDING_BY_KIT %08x: HEAD binds %s; HEAD\'s names of this address: %s'%(rv,'this name to '+','.join('%08x'%x for x in sorted(head[AN(vs)])) if AN(vs) in head else 'no such name',', '.join(names)[:300] or 'none'))
+    if not names: bad.append('BAD the address %08x is no landed class table: only the kit binds it'%rv)
+    st=table_stores(rv)
+    if st: L.append('  BOUND %08x from the landed bindings; stored by the instruction at %s'%(rv,', '.join('%08x'%x for x in st[:3])))
+    else: bad.append('BAD no instruction stores %08x: no table starts there'%rv)
+    c=locator(rv)
+    if c:
+        if AN(c[0])!=AN(mang): bad.append('BAD the type descriptor in front of %08x names %s'%(rv,c[0]))
+        b=vs[vs.rindex('@@6B')+4:-1]; m=b.endswith('@@') and '@@' not in b[:-2] and not re.search(r'(^|@)[0-9]@',b)
+        if vs.endswith('@@6B@'): pass
+        elif not m or c[3]: L.append('  NOTE base part of the name not checked (%s)'%('virtual bases' if c[3] else 'compressed name'))
+        elif b not in c[2]: bad.append('BAD no base %s at offset %d, there: %s'%(b,c[1],', '.join(map(str,c[2]))[:200]))
+        else: L.append('  BASE %s at offset %d by the type descriptor'%(b,c[1]))
+    elif has_locator(mang): bad.append('BAD other tables of the class have a type descriptor in front, the one at %08x has none'%rv)
+    return rv,L,bad
 bad=0
 for o in sys.argv[1:]:
+    seen={}
     secs,syms=RI.coff_read(o)
     byname={v['name']:v for v in syms.values() if v['sec']>0}
     for vs,v in sorted(byname.items()):
         if not vs.startswith('??_7'): continue
-        if not vs.endswith('@@6B@'): print(f'{vs} BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand'); bad+=1; continue
+        if '@@6B' not in vs: print(f'{vs} BAD unhandled vftable form: check by hand'); bad+=1; continue
         sec=secs[v['sec']-1]; base=v['value']; nslot=(len(sec['data'])-base)//4
-        mang=vs[4:-3]; C=mang[:-2] if mang.endswith('@@') else mang
-        rv=retail_vft(mang)
+        si_form=vs.endswith('@@6B@'); mang=vs[4:-3] if si_form else vs[4:vs.rindex('@@6B')+2]
+        rv=retail_vft(mang) if si_form else []; byb=not rv; lines=[]; nb=0; nn=0
+        if byb:
+            r1,lines,flt=bound_table(vs,mang)
+            if r1 is not None and r1 in seen: flt.append('BAD %08x is the table of %s in this object already'%(r1,seen[r1]))
+            if r1 is None: print(f'{vs} {flt[0]}'); bad+=1; continue
+            nb+=len(flt); lines+=['  '+x for x in flt]; rv=[r1]
         if len(rv)!=1: print(f'{vs} retail vftable {"not found" if not rv else "ambiguous "+",".join("%08x"%x for x in rv)}'); bad+=1; continue
-        rv=rv[0]; ret=struct.unpack('<%dI'%nslot,rd(rv,4*nslot)); lines=[]; nb=0; nn=0
+        rv=rv[0]; seen.setdefault(rv,vs); ret=struct.unpack('<%dI'%nslot,rd(rv,4*nslot))
+        inner=[k for k in range(1,nslot) if byb and table_stores(rv+4*k)]
+        if inner: nb+=1; lines.append('  BAD another table starts at slot %d (%08x): ours is longer than retail'%(inner[0],rv+4*inner[0]))
         for k in range(nslot):
             si=sec['relocs'].get(base+4*k); s=syms[si]['name'] if si is not None else None
             a='%08x'%ret[k]; ok=False; why=''
             if not is_code(ret[k]): nb+=1; lines.append(f'  {k} BAD retail slot {a} is not a code address in .text (our vftable longer than retail?)'); continue
             if s and (s.startswith('??_G') or s.startswith('??_E')):
-                g=byname.get(s.replace('??_E','??_G',1))
-                if g:
+                g=byname.get(s.replace('??_E','??_G',1)); exp=bound.get(a,set())|leaves(a)
+                if byb and (exp or not g):
+                    ok=isin(s,exp) or isin(s.replace('??_E','??_G',1),exp) or isin(s.replace('??_G','??_E',1),exp); why='??_G by name' if ok else 'want '+(';'.join(sorted(exp))[:200] or '(slot without a name)')
+                elif g:
                     gs=secs[g['sec']-1]; d=gs['data'][g['value']:]; r=rd(ret[k],len(d)); m=set()
                     for ro in gs['relocs']: m.update(range(ro,ro+4))
-                    eqb=all(i in m or d[i]==r[i] for i in range(len(d))); ok=eqb or s[4:6]=='?$'   # NOTE only for template helpers (CIntelligentPointer<T> ...)
+                    eqb=all(i in m or d[i]==r[i] for i in range(len(d))); ok=eqb or (s[4:6]=='?$' and not byb)   # NOTE only for template helpers (CIntelligentPointer<T> ...)
                     why='??_G bytes EQ (%d)'%len(d) if eqb else 'NOTE ??_G bytes NEQ vs the retail slot (%d; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all\'s to judge)'%len(d); nn+=not eqb
                 else:
                     exp=bound.get(a,set())|leaves(a); ok=isin(s,exp); why='external ??_G '+('bound' if ok else 'unbound')
@@ -195,7 +291,8 @@ for o in sys.argv[1:]:
             nb+=not ok
             if not ok or 'NOTE' in why or '??_G' in why: lines.append(f'  {k} {"OK" if ok else "BAD"} {a} {s} {why}')
         nx=struct.unpack('<I',rd(rv+4*nslot,4))[0]
-        ends,why=table_end(nx)
+        ends,why=table_end(nx); nt=table_stores(rv+4*nslot) if byb else []
+        if nt: ends,why=True,'END next table %08x starts here, stored by the instruction at %08x'%(rv+4*nslot,nt[0])
         if not ends: nb+=1; lines.append('  '+why)
         elif why: lines.append('  '+why)
         rs=rtti_slots(rv)
