@@ -1,6 +1,6 @@
 // Grade: RELOCATION_MATCH (header ctor landed 2026-10-31; was PENDING HEADER) (retry wave 2 sec2): the retail GetSubDef<CEntitySoundDef> body (landed 0x0065F604) defined in the TU as a noinline explicit specialization lets VC7.1 keep the escaped handle's pointee in ecx for the closing `dec [ecx+4]; jne` release (was 239v230). Graded RELOCATION_MATCH with engine/CDefPointer.h's text inlined plus `CDefPointer(ENullDef) : Object(0) { }` (FableWin ??0?$CDefPointer@$$CBVCEntitySoundDef@@@@QAE@W4ENullDef@@@Z; probe 00698a30.verify.cpp); this file compiles once the header declares that ctor.
+// Leaf: ?PlayCameraSoundThroughObservedThing@?A0xc2881aef@@YIXPBVCThing@@ABVCCameraManagerDef@@ABVCCharString@@@Z
 // PlayCameraSoundThroughObservedThing(const CThing* thing, const CCameraManagerDef& def, const CCharString& sound) -- play a camera sound on the observed thing's sound player: the camera def's entity-sound sub-def maps the name to a sample pair (played as a sample) or else to a criteria string (played as criteria)
-// Leaf: ?PlayCameraSoundThroughObservedThing@?A0x
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // (Leaf is a prefix: the anonymous-namespace hash varies with the file path; it excludes the Call... wrapper.)
 //
@@ -25,108 +25,42 @@
 //   block.  The interface map is reached through the non-const LowerBound copy although the thing is const (modelled
 //   with a const_cast in the inline GetTC).
 // Name: Ego_r.pdb `?PlayCameraSoundThroughObservedThing@?A0xa59f4854@@YIXPBVCThing@@ABVCCameraManagerDef@@ABVCCharString@@@Z`.
-#include "fable_compiler.h"
-#include "fable_string.h"
+// B_SOUNDDEF_1 (2026-12-22): the row's own copy of 0x0065F604 is replaced by the shared header's body, so the object emits the pick-any copy its home row emits.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CSubDefClassBase.h"
-#include "engine/CDefPointer.h"                             // CDefPointer(ENullDef) landed in the header 2026-10-31
-class CDefString {
-public:
-    long Index;
-    operator CCharString() const;                           // 0x00415DD0 ??BCDefString@@QBE?AVCCharString@@XZ (Ego_r / FableWin; binding swapped 2026-11-19: GetString is 0x00415D70)
-};
-class CSoundPair {
-public:
-    long FirstSound;
-    long LastSound;
-};
-
-class CSoundInit {                                          // 0x20 bytes
-public:
-    unsigned char Data[0x20];
-    CSoundInit();                                           // 0x0041C930
-};
-
-class CSoundMap {
-public:
-    unsigned char Maps[0x28];                               // SoundMap +0, CriteriaMap +0x10 (two 0x10 CVectorMaps) + tail
-    const CSoundPair* GetPSoundPair(const CCharString& name) const;        // 0x0065FBA4
-    const CDefString* GetPCriteriaString(const CCharString& name) const;  // 0x0069D090
-};
-
-class CEntitySoundDef : public CSubDefClassBase {                    // RTTI .?AVCEntitySoundDef@@ : CSubDefClassBase
-public:
-    static CCharString __fastcall StatGetTypeName() { return CCharString("CEntitySoundDef", -1); }   // inline
-    virtual void Transfer(CPersistContext&);                      // ?Transfer@CEntitySoundDef@@UAEXAAVCPersistContext@@@Z
-    virtual void Copy(const CDefClassBase*);                      // ?Copy@CEntitySoundDef@@UAEXPBVCDefClassBase@@@Z
-    virtual unsigned long GetSizeofClass();                       // ?GetSizeofClass@CEntitySoundDef@@UAEKXZ
-    unsigned char _pad25[0x28 - 0x25];
-    CSoundMap     SoundMap;                                       // +0x28
-};
-
-class CDefinitionManager {
-    friend class CDefClassBase;
-protected:
-    CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (protected non-const overload; hidden result pointer)
-};
-
-// The retail GetSubDef<CEntitySoundDef> body (landed 0x0065F604), visible in this TU and called out of line: VC7.1 then
-// knows the escaped soundDef handle is only written through `out`, and keeps the pointee in ecx for the closing release.
-template <>
-__declspec(noinline) bool CDefClassBase::GetSubDef<CEntitySoundDef>(CDefPointer<const CEntitySoundDef>* out) const
-{
-    const CSubDefInfo* info = GetPSubDefInfo(CEntitySoundDef::StatGetTypeName());
-    if (info) {
-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-        out->SetDynamicCast(def);
-        return true;
-    }
-    return false;
-}
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CENTITYSOUNDDEF_PASS22_SOUNDMAP
+#define FABLE_RETAIL_CSOUNDMAP
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CENTITYSOUNDDEF_SIZE_BODY
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTCSOUNDPLAYER
+#define FABLE_RETAIL_CTCSOUNDPLAYER_PLAYATTACHEDSAMPLE
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CEntitySoundDef.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CTCSoundPlayer.h"
+#include "engine/CSoundInit.h"
 
 class CCameraManagerDef : public CDefClassBase { };
 
-class CTCSoundPlayer {
-public:
-    unsigned long PlayAttachedSample(const CSoundPair& sound, const CSoundInit& init, bool flag, bool loop,
-                                     bool attached);        // 0x0066B280
-    unsigned long PlayAttachedCriteria(const CCharString& criteria, bool a, bool b, bool c, long d);   // 0x0066BD00
-};
-
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-class CTCBase;
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CThing {
-public:
-    unsigned char  _pad00[0x20];
-    unsigned long  m_presentBits[9];                        // +0x20 interface-present bitset
-    CInterfaceMap  m_interfaces;                            // +0x44
-    FABLE_FORCEINLINE bool HasTC(long type) const
-    {
-        if (m_presentBits[type >> 5] & (1UL << (type & 31)))
-            return true;
-        return false;
-    }
-    FABLE_FORCEINLINE void* GetTC(long type) const
-    {
-        long key = type;
-        CInterfaceMap* map = const_cast<CInterfaceMap*>(&m_interfaces);
-        CInterfaceMap::value_type* it = map->LowerBound((const ETCInterfaceType&)key);
-        CInterfaceMap::value_type* end = map->end();
-        return (it == end || type < it->first ? end : it)->second;
-    }
-};
-
 namespace {
-void __fastcall PlayCameraSoundThroughObservedThing(const CThing* thing, const CCameraManagerDef& def,
-                                                    const CCharString& sound)
+void __fastcall PlayCameraSoundThroughObservedThing(const CThing* thing, const CCameraManagerDef& def, const CCharString& sound)
 {
-    CDefPointer<const CEntitySoundDef> soundDef(NULL_DEF);
-    if (thing && def.GetSubDef<CEntitySoundDef>(&soundDef) && thing->HasTC(0x10)) {
-        CTCSoundPlayer* player = (CTCSoundPlayer*)thing->GetTC(0x10);
-        const CSoundMap& map = soundDef->SoundMap;
+    CDefPointer<const CEntitySoundDef> sound_def;
+    CTCSoundPlayer* player;
+    if (thing && def.GetSubDef(&sound_def) && const_cast<CThing*>(thing)->GetTC(&player)) {
+        const CSoundMap& map = sound_def->SoundMap;
         const CSoundPair* pair = map.GetPSoundPair(sound);
         if (pair)
             player->PlayAttachedSample(*pair, CSoundInit(), true, false, false);
@@ -139,8 +73,7 @@ void __fastcall PlayCameraSoundThroughObservedThing(const CThing* thing, const C
 }
 }
 
-void __fastcall CallPlayCameraSoundThroughObservedThing(const CThing* thing, const CCameraManagerDef& def,
-                                                        const CCharString& sound)
+void __fastcall CallPlayCameraSoundThroughObservedThing(const CThing* thing, const CCameraManagerDef& def, const CCharString& sound)
 {
     PlayCameraSoundThroughObservedThing(thing, def, sound);
 }

@@ -21,172 +21,60 @@
 //   zero store lands between the HasTC(0x10) test and its branch, its storage the dead name-reference argument slot;
 //   the release is skipped on the path that never called GetSubDef); the sound player and the listener's event
 //   component through the direct-return non-const GetTC; the bool args to PlayAttachedSample are pushed before the CSoundInit temporary is constructed.
-#include "fable_compiler.h"
-class CCharString {
-public:
-    void* PStringData;                                      // +0x00
-    CCharString(const char* text, long length = -1);       // 0x0099EBF0
-    CCharString(const CCharString& other);                  // 0x0099EC30
-    ~CCharString();                                         // 0x0099EAE0
-};
-
-static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
-
-template <class T> class CDefPointer {
-public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    ~CDefPointer() { if (Object) { if (DecRefToZero(Object->RefCount)) Object->Destroy(); } }
-    T* operator->() const { return Object; }
-    CDefPointer& operator=(const CDefPointer& other)
-    {
-        if (Object != other.Object) {
-            if (Object) {
-                if (--Object->RefCount == 0)
-                    Object->Destroy();
-                Object = 0;
-            }
-            Object = other.Object;
-            if (Object)
-                ++Object->RefCount;
-        }
-        return *this;
-    }
-};
-
-class CSoundPair;
-class CSoundMap {                                           // CVectorMap<ulong, CSoundPair> + criteria map
-public:
-    unsigned char _pad0[0x28];
-    const CSoundPair* GetPSoundPair(const CCharString& name) const;   // 0x0065FBA4
-};
-
-class CEntitySoundDef {
-public:
-    virtual void v00();
-    virtual void Destroy() const;                           // slot 1
-    mutable long  RefCount;                                 // +0x04
-    unsigned char _pad08[0x28 - 0x08];
-    CSoundMap     SoundMap;                                 // +0x28
-};
-
-class CDefinitionManager {
-public:
-    CDefPointer<const CEntitySoundDef> GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (hidden result pointer)
-};
-
-class CDefClassBase {
-public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10();
-    virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2c(); virtual void v30(); virtual void v34();
-    virtual const long* GetSubDefIndex(const CCharString& name) const;   // slot 14 (+0x38)
-    unsigned char _pad04[0x1c - 4];
-    CDefinitionManager* m_pManager;                         // +0x1c
-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;
-};
-
-// Same-TU stand-in for GetSubDef<CEntitySoundDef> 0x0065F604 (the GetSubDef<T> body of the landed AddWound 0x00757B30).
-#pragma auto_inline(off)
-template <> bool CDefClassBase::GetSubDef<CEntitySoundDef>(CDefPointer<const CEntitySoundDef>* out) const
-{
-    const long* index;
-    {
-        CCharString name("CEntitySoundDef");
-        index = GetSubDefIndex(name);
-    }
-    if (index) {
-        CDefPointer<const CEntitySoundDef> result = m_pManager->GetPDefFromGlobalIndex(*index);
-        *out = result;
-        return true;
-    }
-    return false;
-}
-#pragma auto_inline(on)
-class CThingBaseDef : public CDefClassBase { };
-
-class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CThing {
-public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];                         // +0x20 UsingComponents bitset
-    CInterfaceMap m_interfaces;                             // +0x44 Components
-    unsigned char _pad54[0x1c];
-    CDefPointer<const CThingBaseDef> PBaseDef;              // +0x70
-
-    FABLE_FORCEINLINE bool HasTC(long type) const
-    {
-        if (m_presentBits[type >> 5] & (1UL << (type & 31)))
-            return true;
-        return false;
-    }
-    FABLE_FORCEINLINE CTCBase* GetTC(long type)
-    {
-        ETCInterfaceType key = (ETCInterfaceType)(type);
-        CInterfaceMap* map = &m_interfaces;
-        CInterfaceMap::value_type* it = map->LowerBound(key);
-        CInterfaceMap::value_type* end = map->end();
-        return (it == end || type < it->first ? end : it)->second;
-    }
-};
-class CThingCreatureBase : public CThing { };
-class CThingAICreature : public CThingCreatureBase { };
-
-class CSoundInit {                                          // 32 bytes
-public:
-    float         Volume;                                   // +0x00
-    float         Pitch;                                    // +0x04
-    float         Pan;                                      // +0x08
-    long          NoPlays;                                  // +0x0C
-    long          PlaybackType;                             // +0x10
-    unsigned long GainFaderBits;                            // +0x14
-    unsigned long PitchFaderBits;                           // +0x18
-    long          OverrideID;                               // +0x1C
-    CSoundInit();                                           // 0x0041C930
-};
-
-class CTCSoundPlayer {                                      // interface type 0x10
-public:
-    unsigned long PlayAttachedSample(const CSoundPair& pair, const CSoundInit& init, bool a, bool b, bool c);   // 0x0066B280
-};
-
-// The event (kit LF10_EVTBASE_1): the shared class model on the canonical NEntityEvents::CEventBase with its inline empty destructor (was a
-//   local model with out-of-line virtual destructors, whose ??_G copy called ~CEventHeroHasBeenSpokenToByVillagers where retail's home
-//   0x00864E00 inlines it); EEventType from the shared enum header (both PDBs: EVENT_HERO_HAS_BEEN_SPOKEN_TO_BY_VILLAGERS = 18 = 0x12).
+// B_SOUNDDEF_1 (2026-12-22): the row's own copy of 0x0065F604 is replaced by the shared header's body, so the object emits the pick-any copy its home row emits.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CENTITYSOUNDDEF_PASS22_SOUNDMAP
+#define FABLE_RETAIL_CSOUNDMAP
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CENTITYSOUNDDEF_SIZE_BODY
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTCSOUNDPLAYER
+#define FABLE_RETAIL_CTCSOUNDPLAYER_PLAYATTACHEDSAMPLE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTCENTITYEVENTS
+#define FABLE_RETAIL_CTCENTITYEVENTS_ADDEVENT
+#define FABLE_RETAIL_CTCENTITYEVENTS_HASEVENTOFTYPE
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CEntitySoundDef.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CTCSoundPlayer.h"
+#include "engine/CSoundInit.h"
+#include "engine/CThingAICreature.h"
 #include "engine/NEntityEvents_EEventType.h"
+#include "engine/CTCEntityEvents.h"
 #include "engine/NEntityEvents_CEventHeroHasBeenSpokenToByVillagers.h"
 
-class CTCEntityEvents {                                     // interface type 0x42
-public:
-    bool HasEventOfType(NEntityEvents::EEventType type) const;    // 0x00811340
-    void AddEvent(NEntityEvents::CEventBase* event);         // 0x008113C0
-};
-
 namespace NCreatureAI {
-
-void __fastcall Talk(CThingAICreature& creature, CThingCreatureBase& listener, const CCharString& sound_name, bool,
-                     bool tell_listener)
+void __fastcall Talk(CThingAICreature& creature, CThingCreatureBase& listener, const CCharString& sound_name, bool, bool tell_listener)
 {
     CCharString name(sound_name);
     CDefPointer<const CEntitySoundDef> sound_def;
-    if (creature.HasTC(0x10)) {
-        CTCSoundPlayer* sound_player = (CTCSoundPlayer*)creature.GetTC(0x10);
-        if (creature.PBaseDef->GetSubDef(&sound_def) && listener.HasTC(0x42)) {
-            CTCEntityEvents* events = (CTCEntityEvents*)listener.GetTC(0x42);
-            if (!tell_listener || !events->HasEventOfType(NEntityEvents::EVENT_HERO_HAS_BEEN_SPOKEN_TO_BY_VILLAGERS)) {
-                const CSoundPair* pair = sound_def->SoundMap.GetPSoundPair(name);
-                if (pair) {
-                    sound_player->PlayAttachedSample(*pair, CSoundInit(), true, false, false);
-                    if (tell_listener)
-                        events->AddEvent(new NEntityEvents::CEventHeroHasBeenSpokenToByVillagers);
-                }
+    CTCSoundPlayer* sound_player;
+    CTCEntityEvents* events;
+    if (creature.GetTC(&sound_player) && creature.PeekBaseDef().GetSubDef(&sound_def) && listener.GetTC(&events)) {
+        if (!tell_listener || !events->HasEventOfType(NEntityEvents::EVENT_HERO_HAS_BEEN_SPOKEN_TO_BY_VILLAGERS)) {
+            const CSoundPair* pair = sound_def->SoundMap.GetPSoundPair(name);
+            if (pair) {
+                sound_player->PlayAttachedSample(*pair, CSoundInit(), true, false, false);
+                if (tell_listener)
+                    events->AddEvent(new NEntityEvents::CEventHeroHasBeenSpokenToByVillagers);
             }
         }
     }
 }
-
 }

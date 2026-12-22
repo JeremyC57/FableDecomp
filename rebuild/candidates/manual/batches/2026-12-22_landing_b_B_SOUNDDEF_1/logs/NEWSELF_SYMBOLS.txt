@@ -1,0 +1,2 @@
+??$GetSubDef@VCEntitySoundDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCEntitySoundDef@@@@@Z
+?UpdateCreatureAwarenessOfMe@CTCShotDefinitionBase@NThingShot@@MAEXXZ

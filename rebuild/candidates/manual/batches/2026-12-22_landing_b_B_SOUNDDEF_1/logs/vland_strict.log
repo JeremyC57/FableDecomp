@@ -1,0 +1,17 @@
+addr       parity           behav  name
+0066bc10   RELOCATION_MATCH PASS   GetPotentialCriteriaStrings
+0066bdf0   RELOCATION_MATCH PASS   PlayUnattachedCriteria
+
+WINS: 2
+  0066bc10 RELOCATION_MATCH CTCSoundPlayer::?GetPotentialCriteriaStrings@CTCSoundPlayer@@AAEXABVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+  0066bdf0 RELOCATION_MATCH CTCSoundPlayer::?PlayUnattachedCriteria@CTCSoundPlayer@@QAEKABVCCharString@@ABVC3DVector@@_N2@Z
+addr       parity           behav  name
+00779ef0   RELOCATION_MATCH PASS   OnInitialActivate
+
+WINS: 1
+  00779ef0 RELOCATION_MATCH CTCDExperienceOrb::?OnInitialActivate@CTCDExperienceOrb@@UAEXXZ
+addr       parity           behav  name
+0066bd00   RELOCATION_MATCH PASS   PlayAttachedCriteria
+
+WINS: 1
+  0066bd00 RELOCATION_MATCH CTCSoundPlayer::?PlayAttachedCriteria@CTCSoundPlayer@@QAEKABVCCharString@@_N11J@Z

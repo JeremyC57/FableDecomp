@@ -1,0 +1,10 @@
+# leaf ?UpdateCreatureAwarenessOfMe@CTCShotDefinitionBase@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0C2DBoxI@@QAE@JJJJ@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CSoundDefPtr@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1CSoundDefPtr@@QAE@XZ
+NEQ	NEQ	0065f604	a	strong	27	162	y	y	?GetSubDef@CDefClassBase@@QAE_NPAUCSoundDefPtr@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CThingVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CThingVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CThingFilter_All@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetOwnerDefClass@CTCShotDefinitionBase@@QBEPAVCDefClassBase@@XZ
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@UCTCAI@@@CThing@@QAE_NJPAPAUCTCAI@@@Z

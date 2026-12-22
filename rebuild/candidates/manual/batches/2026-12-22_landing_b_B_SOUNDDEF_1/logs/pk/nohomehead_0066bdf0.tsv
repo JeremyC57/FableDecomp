@@ -1,0 +1,8 @@
+??$_Destroy@VCCharString@@@std@@YAXPAVCCharString@@0@Z
+??$_Destroy@VCCharString@@@std@@YAXPAVCCharString@@@Z
+??0?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+?begin@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@XZ
+?deallocate@?$allocator@VCCharString@@@std@@QAEXPAVCCharString@@I@Z
+?end@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@XZ

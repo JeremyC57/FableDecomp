@@ -1,0 +1,9 @@
+??0?$CDefPointer@$$CBVCEntitySoundDef@@@@QAE@XZ
+??0CSoundDefHolder@@QAE@PBVCEntitySoundDef@@@Z
+??1CSoundDefHolder@@QAE@XZ
+??CCBaseDefPointer@@QBEPBVCDefClassBase@@XZ
+?GetParentThing@CTCDoor_Methods@@QBEPAVCThing@@XZ
+?GetTC@CThing@@QAEPAVCTCBase@@J@Z
+?HasTC@CThing@@QBE_NJ@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

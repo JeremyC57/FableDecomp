@@ -1,0 +1,3 @@
+0066bd00 no-home debt copy changed: ?deallocate@?$allocator@VCCharString@@@std@@QAEXPAVCCharString@@I@Z
+0066bdf0 no-home debt copy changed: ?deallocate@?$allocator@VCCharString@@@std@@QAEXPAVCCharString@@I@Z
+008643a0 no-home debt copy changed: ??1?$CDefPointer@$$CBVCEntitySoundDef@@@@QAE@XZ

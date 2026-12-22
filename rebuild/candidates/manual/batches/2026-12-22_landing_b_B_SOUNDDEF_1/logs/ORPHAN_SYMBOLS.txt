@@ -1,0 +1,9 @@
+?GetAllThingsInRoughArea@CThingSearchTools@@QBE_NABVC2DBoxI@@ABUCThingFilter_All@@AAUCThingVector@@@Z	007197c0
+?GetAllThingsInRoughArea@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_IsNot@@AAUCThingVector@@@Z	00725f10
+?GetPotentialCriteriaStrings@CTCSoundPlayer@@QAEXABVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	0066bc10
+?GetSubDef@CDefClassBase@@QAE_NPAUCSoundDefPtr@@@Z	0065f604
+?GetSubDef@CThingCreatureDef@@QAE_NPAV?$CDefPointer@UCCreatureSoundSubDef@@@@@Z	0065f604
+?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@UCSoundPlayerDef@@@@@Z	0065f604
+?PlaySound@CTCAI@@QAEXABEABVCSoundInit@@JJ@Z	0066ace0
+?RemoveDependentThing@CTCDependentThings@@QAEXPAVCThing@@@Z	0071a940
+?UpdateCreatureAwarenessOfMe@CTCShotDefinitionBase@@QAEXXZ	007c04a0

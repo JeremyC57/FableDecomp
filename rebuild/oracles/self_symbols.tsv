@@ -10950,7 +10950,7 @@ address	symbol	status	leaf_given
 007befb0	?GetInitialVelocity@CTCShotDefinitionBase@NThingShot@@IBEMXZ	RELOCATION_MATCH	?GetInitialVelocity@CTCShotDefinitionBase@NThingShot@@IBEMXZ
 007bf3d0	?HasPassedTarget@CTCShotDefinitionBase@@QBE_NXZ	RELOCATION_MATCH	HasPassedTarget
 007bf460	??0CTCShotDefinitionBase@NThingShot@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CTCShotDefinitionBase
-007c04a0	?UpdateCreatureAwarenessOfMe@CTCShotDefinitionBase@@QAEXXZ	RELOCATION_MATCH	UpdateCreatureAwarenessOfMe
+007c04a0	?UpdateCreatureAwarenessOfMe@CTCShotDefinitionBase@NThingShot@@MAEXXZ	RELOCATION_MATCH	?UpdateCreatureAwarenessOfMe@CTCShotDefinitionBase@NThingShot@@MAEXXZ
 007c21a0	?Update@CTCShotDefinitionBase@@QAEXXZ	RELOCATION_MATCH	?Update@CTCShotDefinitionBase
 007c2480	?UpdateEffects@CTCShotDefinitionBase@@QAEXXZ	RELOCATION_MATCH	UpdateEffects
 007c25a0	?InitAttachedEffects@CTCShotDefinitionBase@@QAEXXZ	RELOCATION_MATCH	InitAttachedEffects

@@ -6270,7 +6270,6 @@ __imp__ReadFile@20	0143fed0	0099a960
 ?SetStrength@CTCHeroMorph@@QAEXM@Z	0071be20	006d83b0
 ??$GetDef@VCSpecialAbilitiesFireballSpellDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesFireballSpellDef@@@@@Z	005f8a57	007c87f0
 ?OnActionUse@CTCTavernBar@@QAEXJ@Z	007ba4f0	007ba8c0
-?GetSubDef@CDefClassBase@@QAE_NPAUCSoundDefPtr@@@Z	0065f604	007c04a0
 ?TreeFind@CCache@@QAE?AUiterator@1@ABK@Z	00b83520	00b83750
 ??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAVCThingCreatureBase@@JABUCDefPointerExpressionDef@@JJ@Z	0084b010	008954a0
 ?Update@CParticleSystem@NParticleEngine@@QAEXPAUCParticleUpdateParameters@@@Z	00af59a0	00aee9f0
@@ -11880,7 +11879,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSoundPair@@@Z	00857f30	0066a690
 ??0CCombatAction_GenericResponseToExplosion@@QAE@ABV0@@Z	0066a7e0	0066a7b0
 ??_7?$CIntelligentPointer@VCThingSoundEmitter@@@@6B@	0125b1b8	0066aef0
-?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@UCSoundPlayerDef@@@@@Z	0065f604	0066b040
 ?GetSubDef_0065f604@CDefClassBase@@QAE_NAAU?$CDefOut@VCEntitySoundDef@@@@@Z	0065f604	0066b1d0
 ?Build@RegionVec@@QAEXPAVCRegion@@@Z	00514160	0066cc40
 ?resize@?$CRetailVector@VCRGBColour@@@@QAEXKABVCRGBColour@@@Z	00468fa5	0066dbb0
@@ -12231,7 +12229,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetJug@CTCTavernBar@@QAE?AV?$CIntelligentPointer@VCThingObject@@@@J@Z	007b9f60	007ba000
 ?ClearOpinionSource@COpinionReactionManager@@QAEXAAVCThing@@_N@Z	007008c0	007baf00
 ?PostDeed@CTCHeroOpinionDeedLog@@QAEJW4EOpinionDeedType@@ABVC3DVector@@PBVCThing@@PAVCThingAICreature@@W4EOpinionPostDeedType@@_N5PBVCFaction@@5J@Z	006c6990	007bb070
-?PlaySound@CTCAI@@QAEXABEABVCSoundInit@@JJ@Z	0066ace0	007c04a0
 ?GetAVisibleTelevisionScreenArea@CDisplayManager@@QBE?AVC2DBoxF@@XZ	009becb0	007ca670
 ?g_ItemUp@@3VC3DVector@@A	01383a5c	007ca670
 ?PrepareToShowItems@CTCHeroReceiveItems@@QAEXABVC3DVector@@@Z	007ca670	007ca9e0
@@ -17154,8 +17151,6 @@ _IID_IDirectInput8W	012acbf4	00a60050
 ?Uninitialise@CGame@@QAEXXZ	00412f60	00401b80
 ?GetString@CDefString@@QBE?AVCCharString@@XZ	00415d70	00e02e50
 ??$GetAllThings@VCThing@@UCThingList@N_004ab4f0@@V?$CFilter_Bind2@VCThingFilter_None@@VCThingFilter_HasTC@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind2@VCThingFilter_None@@VCThingFilter_HasTC@@@@AAUCThingList@N_004ab4f0@@@Z	004acf90	006c5e90
-?GetAllThingsInRoughArea@CThingSearchTools@@QBE_NABVC2DBoxI@@ABUCThingFilter_All@@AAUCThingVector@@@Z	007197c0	007c04a0
-?GetAllThingsInRoughArea@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_IsNot@@AAUCThingVector@@@Z	00725f10	007c04a0
 ?TWO_PI@@3NB	0124f2b8	00853830
 ?GetDataFromEventString@?A0xaf422eae@@YI_NABVCCharString@@JAAV2@@Z	00870c90	00870d70
 ??0CDiceController@@QAE@PAVPKCDeferredBank@@@Z	00c2bd90	00c14e40
@@ -27401,9 +27396,8 @@ __imp__GetUserDefaultLCID@0	0143fe58	00a0d980
 ?size@ButtonVector@@QBEJXZ	0043cac0	00658020
 ?GetRunningNumHits@CTCHeroExperience@@QBEJXZ	006d63a0	006d7f20
 ?PlayCombatMultiplierSound@@YIXPAVCThing@@ABUCComboMultiplierSounds@@J@Z	006d7640	006d7f20
-?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCEntitySoundDef@@@@@Z	0065f604	006e0be0
+?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCEntitySoundDef@@@@@Z	0065f604	008c1f70
 ?IsAffectedByBulletTime@CThing@@QBE_NXZ	004c9920	006e0be0
-?RemoveDependentThing@CTCDependentThings@@QAEXPAVCThing@@@Z	0071a940	006e0be0
 ?Init@CombatDialogueManager@@QAEXXZ	008af2b0	006e8300
 ?GFGet2DBoxDistance@@YIMABVC2DVector@@0@Z	009e1ad0	00713ee0
 ?GetMaxSneakingSpeed@CThingCreatureBase@@QBEMABVC3DVector@@@Z	00664cb0	00713ee0
@@ -30315,7 +30309,6 @@ _MAX_NODE_SIZE	01230894	00a770b0
 ?InitLayerInfo@NThingMap@@YIXXZ	006379d0	00638540
 ?resize@CGameMapCellVector@NThingMap@@QAEXI@Z	00639810	00638540
 ?PlaySoundEvent@CThingSoundEmitter@@QAEKAAVCASoundBank@@ABVCCharString@@_NAAVCSoundInit@@2@Z	00836840	0066a920
-?GetPotentialCriteriaStrings@CTCSoundPlayer@@QAEXABVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	0066bc10	0066bdf0
 ?_M_insert_overflow@?$vector@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@V?$allocator@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@@2@@std@@IAEXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@2@ABU32@ABU__false_type@2@I_N@Z	006a3a70	006a3cd0
 ?Save@CThing@@UAEXAAVCCharString@@@Z	004c9120	006a4ba0
 ?GetAllCarriedThings@CTCCarrying@@QBEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	006a2220	006c3ca0
@@ -32027,7 +32020,6 @@ __imp__VirtualAlloc@16	0143fd44	009f2870
 ?SaveGameStateInternal@CWorld@@IAE_NABVCWideString@@_N@Z	0049f4c0	004a05c0
 ?g_SavingHeroState@@3_NA	013b89d1	004a05c0
 ?g_SavingQuestScreenState@@3_NA	013b89d0	004a05c0
-?GetSubDef@CThingCreatureDef@@QAE_NPAV?$CDefPointer@UCCreatureSoundSubDef@@@@@Z	0065f604	00665f90
 ?SetVoiceName@CTCSoundPlayer@@QAEXABVCCharString@@@Z	0066a9d0	00665f90
 ?g_CreatureContinuousSoundVoice@@3JA	013ba874	00665f90
 ??0CCRCSymbolMap@@QAE@XZ	00a38500	00a01950
@@ -47566,3 +47558,5 @@ _CODA_3DSourceSetConeAngles@12	00c34180	00c34180
 ?OnPostParentRelocation@CLandscapeBackgroundSubNodeBase@@UAEXPAVCLandscapeBackgroundTreeNode@@@Z	00be8d80	00be8d80
 ??_GCLandscapeBackgroundSubNodeBase@@UAEPAXI@Z	00be8d90	00be8d90
 ??_GCEngineLandscapeFreeableResource@@UAEPAXI@Z	00bf8c60	00bf8c60
+?SetParticleAsAttached@CTCParticleAttachmentTracker@@QAEXAAVCThing@@@Z	0071a940	006e0be0
+?UpdateCreatureAwarenessOfMe@CTCShotDefinitionBase@NThingShot@@MAEXXZ	007c04a0	007c04a0

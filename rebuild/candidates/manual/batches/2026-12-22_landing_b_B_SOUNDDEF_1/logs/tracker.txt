@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	0066ace0	split_fixable	->	agree_pdb	1	?PlayUnattachedSample@CTCSoundPlayer@@QAEKJABVCSoundInit@@_N1@Z
+MOVE	0066bc10	split_fixable	->	agree_pdb	1	?GetPotentialCriteriaStrings@CTCSoundPlayer@@AAEXABVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+MOVE	007197c0	split_fixable	->	agree_pdb	1	??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_None@@AAV?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@@Z
+MOVE	0071a940	split_fixable	->	agree_pdb	1	?SetParticleAsAttached@CTCParticleAttachmentTracker@@QAEXAAVCThing@@@Z
+MOVE	007c04a0	agree_unverified	->	agree_pdb	1	?UpdateCreatureAwarenessOfMe@CTCShotDefinitionBase@NThingShot@@MAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,22 @@
+# leaf ?PlayAttachedCriteria@CTCSoundPlayer@@QAEKABVCCharString@@_N11J@Z  source_a=yes  
+NEQ	NEQ	0066bc10	a,b	strong	41	232	y	y	?GetPotentialCriteriaStrings@CTCSoundPlayer@@AAEXABVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?deallocate@?$allocator@VCCharString@@@std@@QAEXPAVCCharString@@I@Z
+EQ_AMBIG	EQ	004133a0	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	NEQ	004509f8	c	pickany	30	28	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	EQ	004b75e0	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	EQ	004b77e0	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	EQ	006f8fa0	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	EQ	0073d7a0	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	EQ	0077e0a0	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	EQ	009a9940	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	EQ	00a3f730	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	EQ	00a6e570	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	NEQ	00cd22a4	c	pickany	30	28	n	n	??_GCCharString@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@VCCharString@@@std@@YAXPAVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$_Destroy@VCCharString@@@std@@YAXPAVCCharString@@0@Z
+EQ	EQ	00414ea0	a,b	pickany	49	49	y	y	??1?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ

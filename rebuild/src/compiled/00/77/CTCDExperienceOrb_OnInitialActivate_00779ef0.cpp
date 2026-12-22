@@ -4,6 +4,7 @@
 // Leaf: ?OnInitialActivate@CTCDExperienceOrb@@UAEXXZ
 // Retail: 0x00779EF0,567 bytes,thiscall.
 // Flags: none
+// B_SOUNDDEF_1 (2026-12-22): the row's own copy of 0x0065F604 is replaced by the shared header's body, so the object emits the pick-any copy its home row emits.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -11,6 +12,8 @@
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CENTITYSOUNDDEF_SIZE_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CEXPERIENCEDEF_PASS22
 #define FABLE_RETAIL_CTCDEXPERIENCEORB_PASS22_INITIALACTIVATE
@@ -52,24 +55,6 @@
 #include "engine/GFFloatToLongCeil.h"
 // This existing sound-definition COMDAT comes from the size-mode sound TU (native0x0065F604,162 bytes).
 // The orb-specific instance0x0077AC20 uses the speed-mode template body already visible above.
-#ifdef _MSC_VER
-#pragma optimize("s", on)
-#pragma optimize("y", off)
-#endif
-template<> bool CDefClassBase::GetSubDef<CEntitySoundDef>(CDefPointer<const CEntitySoundDef>* out) const
-{
-    const CSubDefInfo* info = GetPSubDefInfo(CEntitySoundDef::StatGetTypeName());
-    if (info) {
-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-        out->SetDynamicCast(def);
-        return true;
-    }
-    return false;
-}
-#ifdef _MSC_VER
-#pragma optimize("t", on)
-#pragma optimize("y", on)
-#endif
 void CTCDExperienceOrb::OnInitialActivate()
 {
     CTCBase::OnInitialActivate();

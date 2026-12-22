@@ -1,0 +1,35 @@
+addr       parity           behav  name
+0065f604   WARN SHARED_HEADER_AVAILABLE CEntitySoundDef (engine/CEntitySoundDef.h)
+0065f604   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0065f604   RELOCATION_MATCH PASS   GetSubDef<CEntitySoundDef>
+0066bd00   RELOCATION_MATCH PASS   PlayAttachedCriteria
+006e0be0   RELOCATION_MATCH PASS   AttachToThing
+007c04a0   WARN RELOC_NAME: ??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_None@@AAV?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@@Z -> 007197c0 labelled 'CThingSearchTools::GetAllThingsInRoughArea<CThingCreatureBase, std::vector<CThingCreatureBase*>, CThingFilter_None>'
+007c04a0   RELOCATION_MATCH PASS   UpdateCreatureAwarenessOfMe
+
+WINS: 4
+  0065f604 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCEntitySoundDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCEntitySoundDef@@@@@Z
+  0066bd00 RELOCATION_MATCH CTCSoundPlayer::?PlayAttachedCriteria@CTCSoundPlayer@@QAEKABVCCharString@@_N11J@Z
+  006e0be0 RELOCATION_MATCH CTCDParticleEmitter::?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z
+  007c04a0 RELOCATION_MATCH CTCShotDefinitionBase::?UpdateCreatureAwarenessOfMe@CTCShotDefinitionBase@NThingShot@@MAEXXZ
+addr       parity           behav  name
+00665f90   RELOCATION_MATCH PASS   PlayCreatureContinuousSounds
+0066bdf0   RELOCATION_MATCH PASS   PlayUnattachedCriteria
+00730a00   RELOCATION_MATCH PASS   PlaySoundW
+008643a0   RELOCATION_MATCH PASS   Talk
+
+WINS: 4
+  00665f90 RELOCATION_MATCH CThingCreatureBase::?PlayCreatureContinuousSounds@CThingCreatureBase@@IAEXXZ
+  0066bdf0 RELOCATION_MATCH CTCSoundPlayer::?PlayUnattachedCriteria@CTCSoundPlayer@@QAEKABVCCharString@@ABVC3DVector@@_N2@Z
+  00730a00 RELOCATION_MATCH CTCDoor::?PlaySoundW@CTCDoor_Methods@@QAEXABVCCharString@@@Z
+  008643a0 RELOCATION_MATCH NCreatureAI::?Talk@NCreatureAI@@YIXAAVCThingAICreature@@AAVCThingCreatureBase@@ABVCCharString@@_N3@Z
+addr       parity           behav  name
+0066b040   RELOCATION_MATCH PASS   OnInitialActivate
+00698a30   WARN SHARED_HEADER_AVAILABLE CCameraManagerDef (engine/CCameraManagerDef.h)
+00698a30   RELOCATION_MATCH PASS   PlayCameraSoundThroughObservedThing
+0077a180   RELOCATION_MATCH PASS   OnCollected
+
+WINS: 3
+  0066b040 RELOCATION_MATCH CTCSoundPlayer::?OnInitialActivate@CTCSoundPlayer@@UAEXXZ
+  00698a30 RELOCATION_MATCH _global::?PlayCameraSoundThroughObservedThing@?A0xc2881aef@@YIXPBVCThing@@ABVCCameraManagerDef@@ABVCCharString@@@Z
+  0077a180 RELOCATION_MATCH CTCDExperienceOrb::?OnCollected@CTCDExperienceOrb@@QAEXAAVCThing@@@Z

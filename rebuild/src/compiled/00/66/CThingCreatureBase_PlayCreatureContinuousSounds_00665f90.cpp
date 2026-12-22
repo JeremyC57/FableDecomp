@@ -17,91 +17,50 @@
 //   GetSubDef result and the component test are one `&&`; the channel name is a named local built from the counter read
 //   before the counter is stored back, inside its own block after the component lookup (so the lookup key, a local of
 //   the inlined GetTC, shares the voice local's frame word, not the int-string temporary's).
-#include "fable_compiler.h"
-class CCharStringData;
-class CCharString { public:
-    CCharStringData* PData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                    // 0x0099EAE0
-};
-CCharString __fastcall GFIntToCharString(long value);                              // 0x0099F830
-CCharString __fastcall operator+(const char* left, const CCharString& right);      // 0x0099F690
-extern long g_CreatureContinuousSoundVoice;                                        // 0x013BA874
+// B_SOUNDDEF_1 (2026-12-22): the row-local stand-ins the notes above mention are replaced by the shared headers; 0x0065F604 is called under the home row's own name.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CENTITYSOUNDDEF_PASS22_SOUNDMAP
+#define FABLE_RETAIL_CSOUNDMAP
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CENTITYSOUNDDEF_SIZE_BODY
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTCSOUNDPLAYER
+#define FABLE_RETAIL_CTCSOUNDPLAYER_VOICENAME
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CREATURE_ONCREATE_PASS27
+#define FABLE_RETAIL_CTHINGCREATUREDEF
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CEntitySoundDef.h"
+#include "engine/CThingCreatureDef.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CTCSoundPlayer.h"
+#include "engine/CThingCreatureBase.h"
 
-class CDefPointeeBase { public:                // counted def object: vptr, reference count at +4
-    virtual void v00();
-    virtual void Destroy();             // slot 1
-    long m_refCount;                    // +0x04
-    void Release()
-    {
-        if (--m_refCount == 0)
-            Destroy();
-    }
-};
-template<class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    ~CDefPointer()
-    {
-        if (Object)
-            Object->Release();
-    }
-};
-struct CCreatureSoundSubDef : CDefPointeeBase { };          // the sub-def queried by 0x0065F604 (type unproven)
-class CThingCreatureDef { public:
-    bool GetSubDef(CDefPointer<CCreatureSoundSubDef>* out);   // 0x0065F604
-};
-void* Find_CThingCreatureDef_GetSubDef(const void* owner);   // stand-in callee
-#pragma auto_inline(off)
-__declspec(noinline) bool CThingCreatureDef::GetSubDef(CDefPointer<CCreatureSoundSubDef>* out)
-{
-    void* def = Find_CThingCreatureDef_GetSubDef(this);
-    if (!def)
-        return false;
-    out->Object = (CCreatureSoundSubDef*)def;
-    return true;
-}
-#pragma auto_inline(on)
-class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CTCSoundPlayer { public:             // interface type 0x10
-    unsigned long PlayAttachedCriteria(CCharString const&a0, bool a1, bool a2, bool a3, long a4);   // 0x0066BD00 (Ego_r.pdb ?PlayAttachedCriteria@CTCSoundPlayer@@QAEKABVCCharString@@_N11J@Z)
-    void SetVoiceName(const CCharString& name);                             // 0x0066A9D0 (Ego_r + FableWin ?SetVoiceName@CTCSoundPlayer@@QAEXABVCCharString@@@Z)
-};
-class CThingCreatureBase { public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];         // +0x20 std::bitset of interface types
-    CInterfaceMap m_interfaces;             // +0x44
-    unsigned char _pad54[0x8c];
-    CThingCreatureDef* PDef;                // +0xe0 CDefPointer<CThingCreatureDef const>::Object
-    FABLE_FORCEINLINE unsigned long HasTC(long interfaceType) const
-    {
-        return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31));
-    }
-    FABLE_FORCEINLINE CTCBase* GetTC(long interfaceType)
-    {
-        ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-        CInterfaceMap* map = &m_interfaces;
-        CInterfaceMap::value_type* it = map->LowerBound(type);
-        return (it == map->end() || interfaceType < it->first ? map->end() : it)->second;
-    }
-protected:
-    void PlayCreatureContinuousSounds();  // NF236: Ego_r + FableWin spelling IAE (protected)
-public:
-};
+extern long g_CreatureContinuousSoundVoice;                              // 0x013BA874
+CCharString __fastcall GFIntToCharString(long value);
 
 void CThingCreatureBase::PlayCreatureContinuousSounds()
 {
-    CDefPointer<CCreatureSoundSubDef> def;
-    if (PDef->GetSubDef(&def) && HasTC(0x10)) {
-        CTCSoundPlayer* sound = (CTCSoundPlayer*)GetTC(0x10);
-        {
-            CCharString voice = "VOICE" + GFIntToCharString(g_CreatureContinuousSoundVoice + 1);
-            g_CreatureContinuousSoundVoice = (g_CreatureContinuousSoundVoice + 1) % 8;
-            sound->SetVoiceName(voice);
-            sound->PlayAttachedCriteria("SE_CREATURE_CONTINUOUS", 0, 0, 0, -1);
-        }
+    CDefPointer<const CEntitySoundDef> def;
+    CTCSoundPlayer* sound;
+    if (PDef->GetSubDef(&def) && GetTC(&sound)) {
+        CCharString voice = "VOICE" + GFIntToCharString(g_CreatureContinuousSoundVoice + 1);
+        g_CreatureContinuousSoundVoice = (g_CreatureContinuousSoundVoice + 1) % 8;
+        sound->SetVoiceName(voice);
+        sound->PlayAttachedCriteria("SE_CREATURE_CONTINUOUS", false, false, false, -1);
     }
 }

@@ -1,0 +1,6 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 13149 landed candidate objects
+orphan check: preprocessor cache 13149 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 13149 hits, 0 compiled ($S/orphan_cache)
+  ??$GetSubDef@VCEntitySoundDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCEntitySoundDef@@@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ?UpdateCreatureAwarenessOfMe@CTCShotDefinitionBase@NThingShot@@MAEXXZ: 0 landed objects define or reference it, 0 not cleared

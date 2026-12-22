@@ -1,0 +1,14 @@
+orphan check: 9 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14717 live self addresses added)
+orphan check: 9 symbols lose their last address
+orphan check: 13333 landed candidate objects
+orphan check: preprocessor cache 13311 hits, 22 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 13311 hits, 22 compiled ($S/orphan_cache)
+  ?GetAllThingsInRoughArea@CThingSearchTools@@QBE_NABVC2DBoxI@@ABUCThingFilter_All@@AAUCThingVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAllThingsInRoughArea@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_IsNot@@AAUCThingVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPotentialCriteriaStrings@CTCSoundPlayer@@QAEXABVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSubDef@CDefClassBase@@QAE_NPAUCSoundDefPtr@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSubDef@CThingCreatureDef@@QAE_NPAV?$CDefPointer@UCCreatureSoundSubDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@UCSoundPlayerDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PlaySound@CTCAI@@QAEXABEABVCSoundInit@@JJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveDependentThing@CTCDependentThings@@QAEXPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateCreatureAwarenessOfMe@CTCShotDefinitionBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

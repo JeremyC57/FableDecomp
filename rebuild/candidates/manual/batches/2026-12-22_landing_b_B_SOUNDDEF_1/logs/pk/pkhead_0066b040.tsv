@@ -1,0 +1,7 @@
+# leaf ?OnInitialActivate@CTCSoundPlayer@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	static	11	-	n	n	?DecRefToZero@@YA_NAAJ@Z
+NEQ	NEQ	0065f604	a	strong	25	162	y	y	?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@UCSoundPlayerDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@UCThingDef@@@@QBEPAUCThingDef@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@UCSoundPlayerDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1?$CDefPointer@UCSoundPlayerDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@UCSoundPlayerDef@@@@QBEPAUCSoundPlayerDef@@XZ
