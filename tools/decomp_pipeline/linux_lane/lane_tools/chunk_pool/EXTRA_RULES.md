@@ -1790,6 +1790,11 @@ Check before building: raw-scan the image for about 10 of the game rows in pool 
 - Covered: an invented (or wrongly propagated) class name is replaced by the real one, everywhere it is used, when evidence gives the real name (a PDB symbol or type record; the shipped SDK, which stays descriptive).
 - Not covered: giving a stand-in class such as `T` a created name. That is the larger part of AUTO1's 97 rows (29 rows whose self is `??1T@@` and kin), and it needs its own decision.
 - A rename is 1:1: same layout, same bases, same bodies. Every touched row's object must equal its landed object apart from the renamed symbols, and must still match retail. Where the real name already has a model, use that one model and delete the invented twin.
+- Coordinator ruling (2026-12-22, NE2_CLASS_1), for a class that gains its real virtual functions with its real name: the whole object cannot stay equal, because the stand-in had a dummy vftable. Such a row
+  passes when (a) its own function equals the landed one apart from the renamed symbols and still matches retail; (b) every function the new object adds or changes is EQ in pk_all (retail's own bytes at a known
+  address; NEQ, NEQ_AMBIG or an unbooked NOADDR stops the kit); (c) every slot of an added or longer vftable goes to the function in retail's slot, and the table has retail's length; (d) the README lists per row
+  what was added, changed or removed. All other rows keep the whole-object rule. Report both counts: whole object equal, and own function equal only.
+  NE2_CLASS_1: 6 whole objects equal; 4 rows gain or lose parts (??_GCET is EQ at 0x00C08790, ??1CET EQ at 0x00C08780, the one slot of 0x012B1A54 is 0x00C08790).
 - An invented name that several unrelated classes share is not renamed as a whole: only the uses that belong to the class whose evidence is cited.
 - Trial (NE2, kits NE2_CLASS_1 to 3): `CVtable_012b1a54` -> `LHA::CET` (type record in Ego_r and FableWin); `CReverbPreDelay` -> `CFloatPitch` and `CDspGain` -> `CFloatFilter` (SDK 2.10);
   and four destructors landed as `CTCInventoryItem::OnDie`: 00457b72, 00457e77, 00458504, 004de60a. Research found about 45 classes of this kind (NR NAME_FIXES). Whether to rename them all is decided after the trial.
