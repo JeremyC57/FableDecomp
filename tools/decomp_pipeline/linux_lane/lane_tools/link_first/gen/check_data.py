@@ -6,19 +6,22 @@ Checks the data object of gen_data.py against retail. It reads data.obj, objs.tx
 generator, and plays the link (check_link.py) to see which definition every name gets.
   address   every readable use of a name that ends in data.obj: retail's address minus the name's place is one number per section; the use
             (with its offset) stays inside the section and, where retail's value is not 0, off the words that are zero in the build only
+            (an address that the code only compares with may be one of those)
+  imports   an alias that leads to an import: its uses hold the address of that import's slot in retail
   object    a use that ends at a variable of another object: the variable has one retail address (a contradiction is an error if an alias of
             gen_data.py leads there) and retail's first value
   tables    an alias that leads to a virtual table: the table's own address (its direct uses, the list beside vft.obj, the type information) is
             the one retail holds at the uses of the alias
   double    a name of data.obj that another object defines, or that lies on a variable which another object defines; a file-local variable
-            that an object keeps although data.obj has a name at that place of retail (gen_vars.py)
+            that an object keeps although data.obj has a name at that place of retail (gen_vars.py). A number in the read-only section is
+            no error: the check of the bytes shows that it has retail's value, and nothing writes to it
   startup   a start-up pointer (.CRT$XC*) that does not lead to a function of retail's start-up table in the object of that row, a function of the
             table with two pointers, or one that has none although an object holds its row
   bytes     data.obj equals retail outside its relocations and the words set to zero; a relocation ends at retail's address
   words     a word whose retail value lies inside the image and that belongs to a name (from its start to its size by the PDB or the type in
             the name, at least to the last offset the code uses): it must be a relocation, or a number with retail's value, and the
             evidence for that is worked out again (decide() of gen_data.py)
-  gaps      such a word that belongs to no name and to no string must be zero
+  gaps      such a word that belongs to no name and to no string must be zero; a relocation to bytes without a name must find no such word up to the next name or used address
 Prints one line per check and the first errors; writes errors.tsv and notes.tsv (variables of other objects with several retail addresses or another
 first value, which no alias of gen_data.py leads to: object that supplies it, name, what, retail addresses, uses as object@address). Exit 1 on an error."""
 import argparse
@@ -54,7 +57,7 @@ def uses(p):
                     t = U.target(G["pe"], d, ra, rt, va + ra - off)
                     if t is not None and G["pe"].region(t) not in (None, ".text"):
                         x = ob.weak.get(si, s[0])
-                        out.add((x, G["weak"].get(o, {}).get(x, ""), struct.unpack_from("<i", d, ra)[0], t, va + ra - off, o))
+                        out.add((x, G["weak"].get(o, {}).get(x, ""), struct.unpack_from("<i", d, ra)[0], t, va + ra - off, o, va))
     return sorted(out)
 
 
@@ -99,6 +102,8 @@ def collect(a):
     G["homeof"] = {r: o for o, rs in G["covers"].items() for r in rs}
     G["claims"] = {"%08x" % t: c["symbol"] for t, c in L.library_claims(a.root).items()}
     G["libs"] = {q[0] for q in (l.split("\t") for l in open(a.libnames, encoding="utf-8").read().splitlines()[1:]) if q[2] == "resolved"}
+    G["slots"] = {q[0]: int(q[-1].split(" slot ")[1][:8], 16) for q in (l.split("\t") for l in open(a.libnames, encoding="utf-8").read().splitlines()[1:])
+                  if q[2] == "resolved" and " slot " in q[-1]}
     G["vendor"] = {s[0] for p in a.loose for s in L.Obj(open(p, "rb").read()).syms.values() if s[1] > 0 and s[3] == 2}
     G["weak"], defs, inner = {}, collections.defaultdict(list), []
     with ctx.Pool(a.jobs) as p:
@@ -131,7 +136,7 @@ def judge(state, data, alias):
         errs.append((kind,) + tuple(str(y) for y in x))
     ob = L.Obj(open(data, "rb").read())
     G["al"] = dict(l.strip()[15:].split("=", 1) for l in open(alias, encoding="utf-8") if l.startswith("/ALTERNATENAME:"))
-    led = set(G["al"].values())
+    led, led_from = set(G["al"].values()), set(G["al"])
     for x, y in inner:
         G["al"].setdefault(x, y)
     mine = {s[0]: (s[1], s[2]) for s in ob.syms.values() if s[1] > 0 and s[3] == 2}
@@ -140,16 +145,20 @@ def judge(state, data, alias):
             err("double", nm, "also defined in " + " ".join(defs[nm][:5]))
     G["first"] = {**{x: v[0] for x, v in defs.items()}, **{x: "data" for x in mine if x not in defs}}
     R, tables, through = [], collections.defaultdict(set), collections.defaultdict(set)
-    for x, w, add, t, u, o in uses_:
+    for x, w, add, t, u, o, start in uses_:
         by, y = C.bind(x, {x: w} if w else None)
-        R.append((by or "", y, add, t, u, o))
-        if y.startswith("??_7") and x == y:
+        R.append((by or "", y, add, t, u, o, start))
+        if y.startswith("__imp_") and x in led_from:
+            n["uses of an import behind an alias"] += 1
+            if G["slots"].get(y) != t:
+                err("imports", x, "%08x" % u, f"retail holds {t:08x}, not the slot of {y}")
+        if y.startswith(("??_7", "__lkvft_")) and x == y:
             tables[y].add(t)
         elif x != y:
             through[y].add(t)
     # one distance per section: the most frequent one is taken, the others are errors
     votes = collections.defaultdict(collections.Counter)
-    for by, x, add, t, u, o in R:
+    for by, x, add, t, u, o, _ in R:
         if by == "data":
             votes[mine[x][0]][t - mine[x][1]] += 1
     base = {k: votes[k].most_common(1)[0][0] if votes[k] else None for k in range(1, len(ob.secs) + 1)}
@@ -159,8 +168,8 @@ def judge(state, data, alias):
     body = {k: ob.data(k) if ob.secs[k - 1][9] & 0x40 else b"" for k in base}
     rels = {k: {ra: si for ra, si, rt in ob.relocs(k)} for k in base}
     word = lambda k, w: struct.unpack_from("<I", body[k], w)[0]
-    most, read, at = collections.defaultdict(int), collections.defaultdict(set), collections.defaultdict(set)
-    for by, x, add, t, u, o in R:
+    end_, most, read, at = collections.defaultdict(list), collections.defaultdict(int), collections.defaultdict(set), collections.defaultdict(set)
+    for by, x, add, t, u, o, start in R:
         if by != "data":
             at[(by, x)].add(t)
             continue
@@ -174,12 +183,16 @@ def judge(state, data, alias):
         elif not 0 <= v + add < size[k]:
             err("address", x, "%08x" % u, "offset %x leaves the section" % add)
         elif body[k] and word(k, w) == 0 and w not in rels[k] and pe.u32(base[k] + w):
-            err("address", x, "%08x" % u, "offset %x is zero in the build, not in retail" % add)
+            if D.compares(pe, start, u):
+                n["comparisons with an address that is no value of the name"] += 1
+            else:
+                err("address", x, "%08x" % u, "offset %x is zero in the build, not in retail" % add)
         if 0 <= add < 0x20000:
             most[x] = max(most[x], add)
+            end_[x].append((add, start, u))
     n["names without a readable use"] = len(set(mine) - set(read))
     for x, ts in through.items():
-        if x in led and x.startswith("??_7"):
+        if x in led and x.startswith(("??_7", "__lkvft_")):
             own_ = tables[x] or G["written"].get(x) or {G["rtti"].get(U.rtti.expand(x))} - {None}
             n["tables behind an alias"] += 1
             if not own_:
@@ -207,7 +220,7 @@ def judge(state, data, alias):
         bad = "another first value than retail" if differ and (len(ts) == 1 or D.CONSTANT.match(x)) else "several retail addresses" if len(ts) > 1 and not D.CONSTANT.match(x) else ""
         if bad:
             n["object variables with " + bad] += 1
-            who = sorted({"%s@%08x" % (z, u) for by, y, add, t, u, z in R if (by, y) == (o, x) and t in ts})
+            who = sorted({"%s@%08x" % (z, u) for by, y, add, t, u, z, _ in R if (by, y) == (o, x) and t in ts})
             notes.append((o, x, bad, " ".join("%08x" % y for y in sorted(ts)), " ".join(who)))
             if x in led and (not D.CONSTANT.match(x) or ts & through[x]):
                 err("object", x, o, bad + " " + " ".join("%08x" % y for y in sorted(ts)))
@@ -215,6 +228,9 @@ def judge(state, data, alias):
     for x, (k, v) in mine.items():
         i = bisect.bisect_right(own, (base[k] + v, 1 << 40, "")) - 1
         if i >= 0 and own[i][0] <= base[k] + v < own[i][1]:
+            if not ob.secs[k - 1][9] & 0x80000000 and D.named_type(x)[0] == "number" and body[k]:
+                n["read-only numbers that an object holds under another name"] += 1
+                continue
             err("double", x, "%08x lies on %s of an object" % (base[k] + v, own[i][2]))
     table, lead = V.startup(pe), collections.Counter(t for _, _, t in G["pointers"])
     n["start-up pointers"] = len(G["pointers"])
@@ -236,6 +252,8 @@ def judge(state, data, alias):
         if body[k] and not facts.size(x):
             raw[x] = D.vertex_table(pe, x, base[k] + v, end) or D.plain_bytes(pe, facts.bytes_class(x, read[x]), base[k] + v, end - base[k] - v)
         known[x] = facts.size(x) or raw.get(x) or (z if ty == "number" else 0) or (min(cls) if cls else 0) or same[(k, v)] or (4 if form[x] == "pointer" else 0)
+        if body[k] and most[x] >= known[x]:              # behind the end: only what the code does not just compare with
+            most[x] = next((add for add, start, u in sorted(end_[x], reverse=True) if add < known[x] or not D.compares(pe, start, u)), 0)
         for w in range(v & ~3, v + max(known[x], most[x] + 1), 4) if body[k] else ():
             member[(k, w)].append(x)
     n["file-local variables that objects keep"] = len({x[:2] + (x[3],) for x in G["local"]})
@@ -252,7 +270,8 @@ def judge(state, data, alias):
         if any(raw.get(x) for x in ns):                  # a vertex table, or a class of plain bytes
             return {False}
         return {D.decide(x, w - mine[x][1], facts, form[x], w - mine[x][1] < max(known[x], most[x] + 1), pe.read(base[k] + w, 4))[0] for x in ns} - {None}
-    strings = set()
+    strings, TOP = set(), max(s[1] + max(s[2], s[3]) for s in pe.secs)
+    seen_at = sorted({x[3] for x in uses_} | {base[k] + v for k, v in mine.values()})
     for k in base:
         for ra, si in rels[k].items():
             s, add, v = ob.syms[si], word(k, ra), pe.u32(base[k] + ra)
@@ -264,6 +283,13 @@ def judge(state, data, alias):
                     while body[s[1]] and j < size[s[1]] and body[s[1]][j]:
                         j += 1 if body[s[1]][add + 1:add + 2] != b"\0" else 2
                     strings.update((s[1], w) for w in range(add & ~3, j + 2, 4))
+                    i = bisect.bisect_right(seen_at, t)
+                    if j == add or not all(32 <= c < 127 or c in (0, 9, 10, 13) for c in body[s[1]][add:j]):        # bytes without a name
+                        n["relocations to bytes without a name"] += 1
+                        for w in range(t & ~3, min(seen_at[i] if i < len(seen_at) else t + 4, base[s[1]] + size[s[1]]), 4):
+                            if w - base[s[1]] not in rels[s[1]] and pe.base <= (pe.u32(w) or 0) < TOP:
+                                err("words", "%08x" % (base[k] + ra), f"leads to bytes with an address at {w:08x}")
+                                break
             else:
                 by, x = C.bind(s[0])
                 y = (v - add) & 0xFFFFFFFF
@@ -317,7 +343,7 @@ def main():
     for f, x in (("errors.tsv", errs), ("notes.tsv", notes)):
         open(f"{a.out}/{f}", "w", encoding="utf-8").writelines("\t".join(y) + "\n" for y in x)
     c = collections.Counter(x[0] for x in errs)
-    print("errors: " + ", ".join(f"{k} {c[k]}" for k in ("address", "object", "tables", "double", "startup", "bytes", "words", "gaps")))
+    print("errors: " + ", ".join(f"{k} {c[k]}" for k in ("address", "imports", "object", "tables", "double", "startup", "bytes", "words", "gaps")))
     for x in errs[:8]:
         print("  ", *x)
     print("CHECK " + ("FAILED" if errs else "OK"))

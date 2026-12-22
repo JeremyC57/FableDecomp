@@ -97,7 +97,7 @@ def main():
     U.setup(opt["--objdir"], opt["--rows"], opt["--self"], opt["--exe"], None)
     G, pe = U.G, U.G["pe"]
     rowsof = {q[0]: q[1].split() for q in tsv("shared.tsv")}
-    G.update(shared={n: set(v) for n, v in rowsof.items()}, to={r: L.own_name(r) for v in rowsof.values() for r in v}, code=set(rowsof), vaddr={})
+    G.update(shared={n: set(v) for n, v in rowsof.items()}, to={r: L.own_name(r) for v in rowsof.values() for r in v}, code=set(rowsof), vaddr={}, split=set(), home=set(rowsof), alias={})
     homeof = {r: o for o, rs in G["covers"].items() for r in rs}
     # the made case: an object with two uses of one name that has only two rows
     o, nm = next(k for k, v in sorted(by.items()) if len(rowsof[k[1]]) == 2 and sum(map(len, v.values())) > 1 and "/obj/" in path[k[0]] and k[0] not in map(homeof.get, rowsof[k[1]]))

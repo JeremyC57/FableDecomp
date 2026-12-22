@@ -1,0 +1,25 @@
+action	symbol	target	witness	note
+delete	??0CAction_00c08c50@@QAE@PAUCList_00c08c50@@PAXJ@Z	00c16050	00c08c50	respell_batch NE3_UNITS_1: every binder of this spelling is respelt (00c08c50)
+delete	??0CDamageVisitor_00c44dc0@@QAE@M@Z	00c44d80	00c44dc0	respell_batch NE3_UNITS_1: every binder of this spelling is respelt (00c44dc0)
+delete	??0CObject_00c0e770@@QAE@PAUCFactory_00c0e770@@PAX11@Z	00c1e050	00c0e770	respell_batch NE3_UNITS_1: every binder of this spelling is respelt (00c0e770)
+delete	??0CRequest_00c09110@@QAE@PAX@Z	00c08d20	00c09110	respell_batch NE3_UNITS_1: every binder of this spelling is respelt (00c09110)
+delete	??0CTCDiceGame_00c08b80@@QAE@PAUCDiceHost_00c08b80@@PAPAXPAX@Z	00c14e40	00c08b80	respell_batch NE3_UNITS_1: every binder of this spelling is respelt (00c08b80)
+delete	??_7CVtable_012b1aa0@@6B@	012b1aa0	00c09860	respell_batch NE3_UNITS_1: every binder of this spelling is respelt (00c09860)
+delete	?Bind@CQuery_00c12d50@@QAEXPAX@Z	00c27c10	00c12d50	respell_batch NE3_UNITS_1: every binder of this spelling is respelt (00c12d50)
+delete	?Get@CScale_00c44dc0@@QAEMXZ	00c45940	00c44dc0	respell_batch NE3_UNITS_1: every binder of this spelling is respelt (00c44dc0)
+delete	?GetDamage@CFireballSpell_00c44dc0@@QAEMXZ	00c44ab0	00c44dc0	respell_batch NE3_UNITS_1: every binder of this spelling is respelt (00c44dc0)
+delete	?Rebuild@CTCInventoryExperience_00c09270@@QAEXXZ	00c091f0	00c09270	respell_batch NE3_UNITS_1: every binder of this spelling is respelt (00c09270)
+delete	?Resolve@CCombatGeometry_00c12d50@@QAEPAUCHit_00c12d50@@PAX0PAUCQuery_00c12d50@@J@Z	00c12cd0	00c12d50	respell_batch NE3_UNITS_1: every binder of this spelling is respelt (00c12d50)
+add	?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z	00c08b80	00c08b80	respell_batch NE3_UNITS_1: the PDB spelling, bound by 00c08b80
+add	??0PKCDeferredBank@@QAE@PAUCSoundSystem@@ABVCInitialiseAtmosOptions@LHA@@H@Z	00c14e40	00c08b80	respell_batch NE3_UNITS_1: the PDB spelling, bound by 00c08b80
+add	?EnableMusicSystem@CSoundSystem@@UAEXABVCInitialiseMusicOptions@LHA@@@Z	00c08c50	00c08c50	respell_batch NE3_UNITS_1: the PDB spelling, bound by 00c08c50
+add	??0CSoundPlayer@@QAE@PAUCSoundSystem@@ABVCInitialiseMusicOptions@LHA@@J@Z	00c16050	00c08c50	respell_batch NE3_UNITS_1: the PDB spelling, bound by 00c08c50
+add	??0CVtable_012b1b40@@QAE@PAX@Z	00c08d20	00c09110	respell_batch NE3_UNITS_1: the PDB spelling, bound by 00c09110
+add	?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z	00c09110	00c09110	respell_batch NE3_UNITS_1: the PDB spelling, bound by 00c09110
+add	?Update@CSoundSystem@@QAEXXZ	00c091f0	00c09270	respell_batch NE3_UNITS_1: the PDB spelling, bound by 00c09270
+add	?Process@CSoundSystem@@UAEXXZ	00c09270	00c09270	respell_batch NE3_UNITS_1: the PDB spelling, bound by 00c09270
+add	??_GCRequest_00c09110@@UAEPAXI@Z	00c09860	00c09860	respell_batch NE3_UNITS_1: the PDB spelling, bound by 00c09860
+add	??0CMemorySample@@QAE@PAVCScriptHost@@PAXIABUCAudioFormat@@@Z	00c1e050	00c0e770	respell_batch NE3_UNITS_1: the PDB spelling, bound by 00c0e770
+add	?PlayEvent@CSoundEventManager@@UAEHPAVCDriver@LHA@@MABVCEventPlayOptions@3@@Z	00c12d50	00c12d50	respell_batch NE3_UNITS_1: the PDB spelling, bound by 00c12d50
+add	?GetAdjustedVolume@CAmbientEmitter@@QAEMXZ	00c44ab0	00c44dc0	respell_batch NE3_UNITS_1: the PDB spelling, bound by 00c44dc0
+add	??0CAmbientVolumeVisitor@@QAE@M@Z	00c44d80	00c44dc0	respell_batch NE3_UNITS_1: the PDB spelling, bound by 00c44dc0

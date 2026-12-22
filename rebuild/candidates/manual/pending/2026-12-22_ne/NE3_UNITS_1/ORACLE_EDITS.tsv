@@ -1,0 +1,2 @@
+address	field	old	new
+00a0aa70	name	_global::Nop_ret8_00a0aa70	CRenderManagerCore::WaitWhileResourceIsBusy

@@ -126,6 +126,9 @@ def one(o):
         bysec[sec] += [(off,) + x for x in v]
     out, none = [], collections.Counter()
     lead = {s[1]: s[0] for s in ob.syms.values() if s[1] > 0 and s[3] == 2 and s[2] == 0}
+    for s in ob.syms.values():                           # else its private function
+        if s[1] > 0 and s[3] == 3 and s[2] == 0 and s[4]:
+            lead.setdefault(s[1], s[0])
     sp = struct.unpack_from("<I", ob.b, 8)[0]
     assoc = {}                                           # a section that goes with another one (selection 5) -> that section
     for i, s in ob.syms.items():
@@ -168,8 +171,8 @@ def one(o):
 
 def setup(objdir, rowsp, selfp, exe, names):
     rows = L.read_rows(rowsp)
-    objs, covers = L.link_set(rows, objdir)
     slf = L.read_self(selfp)
+    objs, covers = L.link_set(rows, objdir, slf)
     addrs = collections.defaultdict(set)
     for a, s in slf.items():
         addrs[L.blank(s)].add(a)

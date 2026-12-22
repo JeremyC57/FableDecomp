@@ -53,7 +53,7 @@ def main():
     pe = L.PE(a.exe)
     cls = dict(l.split("\t")[1::-1] for l in open(a.unresolved, encoding="utf-8").read().splitlines()[1:])
     rows = L.read_rows(a.rows)
-    objs, covers = L.link_set(rows, a.objdir)
+    objs, covers = L.link_set(rows, a.objdir, L.read_self(a.self))
     dropped = set(open(a.dropped).read().split()) if a.dropped else set()
     home = {r: o for o, rs in covers.items() for r in rs}
     slf = L.read_self(a.self)

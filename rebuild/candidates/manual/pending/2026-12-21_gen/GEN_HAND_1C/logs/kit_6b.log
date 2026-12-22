@@ -1,0 +1,40 @@
+new-self definers (N4_TOOLS3): 2 landed objects outside the kit define 3 of the 20 new selves (orphan cache census)
+strong-definition pre-check: 23 row objects, 15 self hits compiled, 0 clashes, 2 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 20 new selves (0 homes define no copy, 0 anonymous-namespace), 450 candidate objects read (10 landed compiled, 0 not compilable), 12 define the self: 11 identical pick-any copies, 0 T3 pick-any debt, 1 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+**Definer comparison (gate step 6b, both directions).** Run on the built objects with `strongdef_check.py` and `comdat_cmp.py`; log `logs/kit_6b.log`.
+- New selves: 20. Landed units that define one of them: 3 copies:
+
+| row | new self | selection here | landed definer | selection there | code identical | used there |
+|---|---|---|---|---|---|---|
+| 0x00A95A10 | `??$__uninitialized_copy@PAVC3DVertex2@@PAV1@@std@@YIPAVC3DVertex2@@PAV1@00ABU__false_type@0@@Z` | pick-any | 0x00A97040 | pick-any | yes | yes |
+| 0x00A94950 | `??$__uninitialized_fill_n@PAVC3DVertex2@@IV1@@std@@YIPAVC3DVertex2@@PAV1@IABV1@ABU__false_type@0@@Z` | pick-any | 0x00A97040 | pick-any | yes | yes |
+| 0x00A96B30 | `?_M_insert_overflow@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@IAEXPAVC3DVertex2@@ABV3@ABU__false_type@2@I_N@Z` | pick-any | 0x00A91640 | pick-any | NO | yes |
+
+- Functions of other landed rows that the kit's objects emit: 19:
+
+| row | function | selection here | home | selection of the home | code identical | origin |
+|---|---|---|---|---|---|---|
+| 0x00729410 | `??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z` | strong | 0x00485815 | pick-any | NO | HEAD had it |
+| 0x00729410 | `??1?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ` | pick-any | 0x004854AF | pick-any | NO | HEAD had it |
+| 0x007294A0 | `??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z` | strong | 0x00485815 | pick-any | NO | HEAD had it |
+| 0x007294A0 | `??1?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ` | pick-any | 0x004854AF | pick-any | NO | HEAD had it |
+| 0x0086F3E0 | `??$__unguarded_linear_insert@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@U12@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@std@@YIXPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@U10@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@Z` | pick-any | 0x0086F090 | pick-any | yes | new |
+| 0x0086F600 | `??2@YAPAXIPAX@Z` | pick-any | 0x00405C10 | pick-any | yes | HEAD had it |
+| 0x0086F600 | `?Sort@?$CVectorMap@W4EExpressionType@@VCEntry@CExpressionSet@@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@@QAEXXZ` | pick-any | 0x00870230 | pick-any | yes | new |
+| 0x0086F680 | `?Sort@?$CVectorMap@W4EExpressionType@@VCEntry@CExpressionSet@@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@@QAEXXZ` | pick-any | 0x00870230 | pick-any | yes | new |
+| 0x0086F680 | `?Update@?$CVectorMap@W4EExpressionType@@VCEntry@CExpressionSet@@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@@QAEXXZ` | pick-any | 0x00870250 | pick-any | yes | new |
+| 0x0086FA00 | `??$__copy_backward@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@PAU12@H@std@@YIPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z` | pick-any | 0x0086EFF0 | pick-any | yes | new |
+| 0x0086FAC0 | `??$__copy_backward@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@PAU12@H@std@@YIPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z` | pick-any | 0x0086EFF0 | pick-any | yes | new |
+| 0x0086FAC0 | `??$__linear_insert@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@U12@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@std@@YIXPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@0U10@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@Z` | pick-any | 0x0086FA00 | pick-any | yes | new |
+| 0x00870250 | `?Sort@?$CVectorMap@W4EExpressionType@@VCEntry@CExpressionSet@@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@@QAEXXZ` | pick-any | 0x00870230 | pick-any | yes | new |
+| 0x00A94950 | `??2@YAPAXIPAX@Z` | pick-any | 0x00405C10 | pick-any | yes | HEAD had it |
+| 0x00A95A10 | `??2@YAPAXIPAX@Z` | pick-any | 0x00405C10 | pick-any | yes | HEAD had it |
+| 0x00A96B30 | `??$__uninitialized_copy@PAVC3DVertex2@@PAV1@@std@@YIPAVC3DVertex2@@PAV1@00ABU__false_type@0@@Z` | pick-any | 0x00A95A10 | pick-any | yes | new |
+| 0x00A96B30 | `??$__uninitialized_fill_n@PAVC3DVertex2@@IV1@@std@@YIPAVC3DVertex2@@PAV1@IABV1@ABU__false_type@0@@Z` | pick-any | 0x00A94950 | pick-any | yes | new |
+| 0x00A96B30 | `??2@YAPAXIPAX@Z` | pick-any | 0x00405C10 | pick-any | yes | HEAD had it |
+| 0x00ABED70 | `??2@YAPAXIPAX@Z` | pick-any | 0x00405C10 | pick-any | yes | HEAD had it |
+
+
+DIFFCOPY_REF reviewed, identical to HEAD's copy: home 0x00A96B30 row 0x00A91640 ?_M_insert_overflow@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@IAEXPAVC3DVertex2@@ABV3@ABU__false_type@2@I_N@Z
+KIT_6B GEN_HAND_1C new selves 20 copies 3 back 19 listed copies 1 of 1 checker exit 0 bad 0

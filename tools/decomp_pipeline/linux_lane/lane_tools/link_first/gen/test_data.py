@@ -41,7 +41,7 @@ def linked(a, state, data, tag):
     mine = {s[0]: s[1] for s in ob.syms.values() if s[1] > 0 and s[3] == 2}
     path = {os.path.basename(p)[:-4]: p for p in open(a.objs).read().split()}
     by = collections.defaultdict(set)
-    for x, w, add, t, u, o in R:
+    for x, w, add, t, u, o, _ in R:
         by[x].add(o)
     pick, aliases = set(), {x: y for x, y in given.items() if x in by and x not in defs and y in defs and not y.startswith("??_7")}
     for x, y in aliases.items():
@@ -75,7 +75,7 @@ def linked(a, state, data, tag):
     names = {}
     for x, v in at.items():
         names.setdefault((v[1], L.blank(x)), v[0])
-    for x, w, add, t, u, o in R:
+    for x, w, add, t, u, o, _ in R:
         i = bisect.bisect_right(starts, (u, "~")) - 1
         if o not in pick or i < 0 or home[starts[i][1]] != o or u - starts[i][0] > 0x4000:
             continue
@@ -123,7 +123,7 @@ def main():
     parts, names = load(a.data)
     place = {n: (k, v) for n, k, v in names}
     used = collections.defaultdict(list)
-    for x, w, add, t, u, o in state[2]:
+    for x, w, add, t, u, o, _ in state[2]:
         used[x].append(t)
     base = {place[x][0]: t[0] - place[x][1] for x, t in used.items() if x in place}
     f = a.work + "/data.obj"
@@ -198,13 +198,22 @@ def main():
     z = next(y2 for x2, y2 in al.items() if y2.startswith("??_7") and x2 in used and x2 not in defs and "@@3" in x2 and used[x2][0] != used[x][0])
     open(g, "w", encoding="utf-8").write("".join(f"/ALTERNATENAME:{m}={z if m == x else v}\n" for m, v in al.items()))
     wrong(f"an alias to another virtual table ({x[:40]})", "tables", alias=g)
+    x, y = next((x, y) for x, y in al.items() if y.startswith("__imp_") and x in used)
+    z = next(n for n in sorted(G["slots"]) if n.startswith("__imp_") and G["slots"][n] != G["slots"][y])
+    open(g, "w", encoding="utf-8").write("".join(f"/ALTERNATENAME:{m}={z if m == x else v}\n" for m, v in al.items()))
+    wrong(f"an alias to another import ({x[:40]})", "imports", alias=g)
+    # an address behind the end of a variable: fine in a comparison, not in a use that could read it
+    ends = [(x, add, u, start) for x, w, add, t, u, o, start in state[2] if x in place and facts.size(x) and add >= facts.size(x)]
+    x, add, u, start = next(e for e in ends if K.D.compares(pe, e[3], e[2]))
+    y = next((v[4], v[6]) for v in state[2] if v[0] in place and v[2] == 0 and not K.D.compares(pe, v[6], v[4]))
+    say(all(K.D.compares(pe, e[3], e[2]) or pe.region(used[e[0]][0]) != ".rdata" for e in ends) and not K.D.compares(pe, y[1], y[0]), f"an address that is only compared with ({x[:40]}+{add:x} at {u:08x}), and one that is used ({y[0]:08x})")
     for y in (f, g):
         os.remove(y)
     # vertex tables, classes of plain bytes, constants named after their value
     D, good = K.D, pe.b
     vt = next(n for n in place if n.endswith("@@3QBU_D3DVERTEXELEMENT9@@B") and D.vertex_table(pe, n, used[n][0], used[n][0] + 0x400))
-    px = next(n for n in place if facts.bytes_class(n, {o for x, w, add, t, u, o in state[2] if x == n}) and set(pe.read(used[n][0], 36)) == {0, 1})
-    who = {o for x, w, add, t, u, o in state[2] if x == px}
+    px = next(n for n in place if facts.bytes_class(n, {o for x, w, add, t, u, o, _ in state[2] if x == n}) and set(pe.read(used[n][0], 36)) == {0, 1})
+    who = {o for x, w, add, t, u, o, _ in state[2] if x == px}
     size = facts.bytes_class(px, who)
     co = next(x for x, y in al.items() if D.CONSTANT.match(y) and x in used and x not in defs and len({t for z in used if z == y for t in used[z]}) > 1)
     vend, at = D.vertex_table(pe, vt, used[vt][0], used[vt][0] + 0x400), used[px][0]

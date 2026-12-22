@@ -1,0 +1,34 @@
+pre-check at f99e559e74
+[step 0] 20:48:07 +2s
+[step 0b] 20:48:18 +13s
+[step 0e] 20:48:19 +14s
+header snapshot: 23 staged sources / tests (0 new); HDR_AS_HEAD 9 rows
+[step 1] 20:48:20 +15s
+include_gate: 23 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 47 file(s)
+placeholder_gate: 24 staged files, 0 new placeholder identifiers
+[step 1e] 20:48:30 +25s
+header policy: 23 staged sources / tests, 0 gained warnings, 2 notes (HDR_GATE.txt)
+[step 1b] 20:48:31 +26s
+oracle edits 18
+rows: 0; owners: 23
+[step 2] 20:48:31 +26s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 20:48:33 +28s
+table lines 36 to apply; 0 adds already in the table
+{'delete': 21, 'add': 15} misses 0
+multi-target before 33 after 33 new []
+self_symbols lines added 1 replaced (in-place rows) 19
+descriptive lines added/replaced 12 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 798, now 798; widened or new 0
+respelt selves 20; descriptive lines left on an old spelling 0
+[step 3b] 20:48:34 +29s
+# residual binders: 0
+[step 8] 20:49:03 +58s
+moves 25 expected 25
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 20:49:24 +79s
+KIT_GEN_HAND_1C_PRECHECK_PASS

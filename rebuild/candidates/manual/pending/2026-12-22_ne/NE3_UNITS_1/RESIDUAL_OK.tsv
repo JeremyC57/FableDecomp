@@ -1,0 +1,3 @@
+symbol	reason
+?DispatchScaledDamage@CFireballSpell_00c44dc0@@QAEXXZ	respell_batch: the text census greps `CFireballSpell_00c44dc0::DispatchScaledDamage`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C44DC0
+?DispatchScaledDamage@CFireballSpell_00c44dc0@@QAEXXZ	respell_batch: the text census greps `CFireballSpell_00c44dc0::DispatchScaledDamage`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x01215345

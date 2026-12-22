@@ -67,7 +67,7 @@ name	copies	why	open
 ??$GetTC@VCTCAnimationComplex@@@CThing@@QAE_NPAPAVCTCAnimationComplex@@@Z	17	copies differ	
 ??$GetTC@VCTCAnimationComplex@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCAnimationComplex@@@Z	30	copies differ	
 ??$GetTC@VCTCAppearanceMorphBase@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCAppearanceMorphBase@@@Z	4	copies differ	
-??$GetTC@VCTCBed@@@CThing@@QAE_NPAPAVCTCBed@@@Z	2	copies differ	
+??$GetTC@VCTCBed@@@CThing@@QAE_NPAPAVCTCBed@@@Z	3	copies differ	
 ??$GetTC@VCTCBoastUI@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCBoastUI@@@Z	4	copies differ	
 ??$GetTC@VCTCBoss@@@CThing@@QAE_NPAPAVCTCBoss@@@Z	25	copies differ	
 ??$GetTC@VCTCBoss@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCBoss@@@Z	52	copies differ	
@@ -83,7 +83,7 @@ name	copies	why	open
 ??$GetTC@VCTCCreatureModeManager@@@CThing@@QAEPAVCTCCreatureModeManager@@J@Z	9	copies differ	
 ??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCCreatureModeManager@@@Z	171	copies differ	
 ??$GetTC@VCTCCreatureModeManager@@@CThing@@QBEPAVCTCCreatureModeManager@@J@Z	3	copies differ	
-??$GetTC@VCTCCreatureNavigation@@@CThing@@QAE_NPAPAVCTCCreatureNavigation@@@Z	25	copies differ	
+??$GetTC@VCTCCreatureNavigation@@@CThing@@QAE_NPAPAVCTCCreatureNavigation@@@Z	26	copies differ	
 ??$GetTC@VCTCCreatureNavigation@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCCreatureNavigation@@@Z	27	copies differ	
 ??$GetTC@VCTCDParticleEmitter@@@CThing@@QAEPAVCTCDParticleEmitter@@J@Z	8	copies differ	
 ??$GetTC@VCTCDiscovery@@@CThing@@QAE_NPAPAVCTCDiscovery@@@Z	2	copies differ	
@@ -1341,8 +1341,8 @@ name	copies	why	open
 ??0C3DBoundingSphere@@QAE@XZ	40	copies differ	
 ??0C3DMeshFileXTriangleStripChunk@@QAE@XZ	3	copies differ	
 ??0C3DMeshFileXVertexDataChunk@@QAE@XZ	3	copies differ	
-??0C3DVector@@QAE@ABV0@@Z	1461	copies differ	
-??0C3DVector@@QAE@MMM@Z	1478	copies differ	
+??0C3DVector@@QAE@ABV0@@Z	1462	copies differ	
+??0C3DVector@@QAE@MMM@Z	1479	copies differ	
 ??0C3DVector@@QAE@XZ	869	copies differ	
 ??0CActionBase@NTCScriptedControl@@QAE@XZ	2	copies differ	
 ??0CActionInputControl@@QAE@XZ	11	copies differ	
@@ -1366,7 +1366,7 @@ name	copies	why	open
 ??0CCache@@QAE@XZ	6	copies differ	
 ??0CCardDef@@QAE@ABV0@@Z	4	copies differ	
 ??0CCardinalSpline@@QAE@XZ	12	copies differ	
-??0CChunkedFileChunk@@QAE@XZ	3	copies differ	yes
+??0CChunkedFileChunk@@QAE@XZ	3	copies differ	
 ??0CCombatAction@@QAE@ABV0@@Z	6	copies differ	
 ??0CComboMultiplierData@@QAE@ABV0@@Z	5	copies differ	
 ??0CCountedPointer@@QAE@ABU0@@Z	10	copies differ	
@@ -1447,7 +1447,7 @@ name	copies	why	open
 ??0CShoveHaPennyRegionDef@@QAE@ABV0@@Z	5	copies differ	
 ??0CSkeletalMorph@@QAE@ABU0@@Z	3	copies differ	
 ??0CSoundFormatBase@@QAE@XZ	3	copies differ	
-??0CSoundPair@@QAE@XZ	432	copies differ	
+??0CSoundPair@@QAE@XZ	433	copies differ	
 ??0CStreamInfo@CVertexShaderInput@@QAE@ABV01@@Z	5	copies differ	
 ??0CTCHitOnCollision@@AAE@AAVCThing@@@Z	2	copies differ	
 ??0CTexture@@QAE@XZ	36	copies differ	
@@ -1596,8 +1596,8 @@ name	copies	why	open
 ??1?$CIVCountedPointer@$$CBVCGroupEntry@NGameText@@@@QAE@XZ	15	copies differ	
 ??1?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@QAE@XZ	10	copies differ	
 ??1?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QAE@XZ	57	copies differ	
-??1?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@XZ	22	copies differ	yes
-??1?$CIVCountedPointer@VCEmitterData@CParticleEmitterInfo@NParticleEngine@@@@QAE@XZ	2	copies differ	yes
+??1?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@XZ	22	copies differ	
+??1?$CIVCountedPointer@VCEmitterData@CParticleEmitterInfo@NParticleEngine@@@@QAE@XZ	2	copies differ	
 ??1?$CIVCountedPointer@VCEngineMeshEffect@@@@QAE@XZ	23	copies differ	
 ??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ	94	copies differ	
 ??1?$CIVCountedPointer@VCIVCountedPointeeBase@@@@QAE@XZ	3	copies differ	
@@ -1608,7 +1608,7 @@ name	copies	why	open
 ??1?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@QAE@XZ	5	copies differ	
 ??1?$CPredicate_And@VCIsThingConscious@NScript@@V12@@NScript@@UAE@XZ	4	copies differ	
 ??1?$CPredicate_And@VCIsThingConscious@NScript@@VCIsThingAlive@2@@NScript@@UAE@XZ	3	copies differ	
-??1?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAE@XZ	19	copies differ	yes
+??1?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAE@XZ	19	copies differ	
 ??1?$CVectorMap@JVCSkeletalMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@@QAE@XZ	3	copies differ	
 ??1?$CVectorMap@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@2@@@QAE@XZ	18	copies differ	
 ??1?$CVectorMap@KVC3DVector@@V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@@QAE@XZ	18	copies differ	
@@ -1662,11 +1662,11 @@ name	copies	why	open
 ??1?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@QAE@XZ	27	copies differ	
 ??1?$set@W4EEvent@NUISystem@@U?$less@W4EEvent@NUISystem@@@std@@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAE@XZ	2	copies differ	
 ??1?$vector@DV?$allocator@D@std@@@std@@QAE@XZ	46	copies differ	
-??1?$vector@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@V?$allocator@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@2@@std@@QAE@XZ	16	copies differ	yes
+??1?$vector@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@V?$allocator@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@2@@std@@QAE@XZ	16	copies differ	
 ??1?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@QAE@XZ	5	copies differ	
 ??1?$vector@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@V?$allocator@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@2@@std@@QAE@XZ	2	copies differ	
 ??1?$vector@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@V?$allocator@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@2@@std@@QAE@XZ	3	copies differ	
-??1?$vector@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@V?$allocator@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@@2@@std@@QAE@XZ	11	copies differ	yes
+??1?$vector@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@V?$allocator@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@@2@@std@@QAE@XZ	11	copies differ	
 ??1?$vector@U?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@V?$allocator@U?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@@2@@std@@QAE@XZ	2	copies differ	
 ??1?$vector@UPerEffectInfo@CTCDivineWrath@@V?$allocator@UPerEffectInfo@CTCDivineWrath@@@std@@@std@@QAE@XZ	2	copies differ	
 ??1?$vector@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$allocator@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@std@@QAE@XZ	2	copies differ	
@@ -1687,7 +1687,7 @@ name	copies	why	open
 ??1C3DAnimationStateBase@@UAE@XZ	8	copies differ	
 ??1C3DGroup2@@QAE@XZ	15	copies differ	
 ??1C3DMeshFileXTriangleStripChunk@@UAE@XZ	3	copies differ	
-??1C3DOrientationInterpolator@@UAE@XZ	29	copies differ	yes
+??1C3DOrientationInterpolator@@UAE@XZ	29	copies differ	
 ??1CAIStateGroup_HoverAttack@@UAE@XZ	4	copies differ	
 ??1CAIStateGroup_MoveGoodsBase@@UAE@XZ	2	copies differ	
 ??1CAnimFilterOfGroup@@QAE@XZ	60	copies differ	
@@ -1707,11 +1707,11 @@ name	copies	why	open
 ??1CCountedPointer@@QAE@XZ	61	copies differ	
 ??1CCreatureAction_PickUpThingAtTable@@UAE@XZ	6	copies differ	
 ??1CCreatureAction_PutDownThingAtTable@@UAE@XZ	9	copies differ	
-??1CCreatureAction_UnsheatheWeapons@@UAE@XZ	7	copies differ	
+??1CCreatureAction_UnsheatheWeapons@@UAE@XZ	8	copies differ	
 ??1CDataBankTextEntry@NGameText@@QAE@XZ	4	copies differ	
 ??1CDataInputStream@@UAE@XZ	57	copies differ	
 ??1CDataOutputStream@@UAE@XZ	5	copies differ	
-??1CDefClassBase@@UAE@XZ	244	copies differ	yes
+??1CDefClassBase@@UAE@XZ	244	copies differ	
 ??1CDefClassPointer@@QAE@XZ	2	copies differ	
 ??1CDefClassReference@@QAE@XZ	10	copies differ	
 ??1CDefPointer@@QAE@XZ	45	copies differ	
@@ -1721,11 +1721,11 @@ name	copies	why	open
 ??1CDrawBase@NPlayerGui@@QAE@XZ	74	copies differ	
 ??1CEngineInternalPrimitive2DAnimatedMesh@@QAE@XZ	2	copies differ	
 ??1CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ	6	copies differ	
-??1CEngineInternalPrimitiveBase@@UAE@XZ	10	copies differ	yes
+??1CEngineInternalPrimitiveBase@@UAE@XZ	10	copies differ	
 ??1CEnginePersistentPrimitiveBase@@UAE@XZ	7	copies differ	
 ??1CEnginePrimitiveStaticMesh@@QAE@XZ	11	copies differ	
 ??1CEngineTextureDecal@@QAE@XZ	28	copies differ	
-??1CEngineTextureMorphSet@@QAE@XZ	16	copies differ	yes
+??1CEngineTextureMorphSet@@QAE@XZ	16	copies differ	
 ??1CEngineVSConstantLayoutLights@@QAE@XZ	2	copies differ	
 ??1CEntityScriptBase@@QAE@XZ	11	copies differ	
 ??1CEnvironmentThemePriorityStack@NEnvironmentInternal@@QAE@XZ	2	copies differ	
@@ -1759,7 +1759,7 @@ name	copies	why	open
 ??1CScriptGameResourceObjectBase@@UAE@XZ	437	copies differ	
 ??1CStreamInfo@CVertexShaderInput@@QAE@XZ	4	copies differ	
 ??1CStreamInfoArray@@QAE@XZ	7	copies differ	
-??1CSubDefClassBase@@UAE@XZ	154	copies differ	yes
+??1CSubDefClassBase@@UAE@XZ	154	copies differ	
 ??1CSurface@@UAE@XZ	44	copies differ	
 ??1CTCContainerRewardHero@@UAE@XZ	2	copies differ	
 ??1CThing@@UAE@XZ	4	calls one whose copies differ	
@@ -1773,7 +1773,7 @@ name	copies	why	open
 ??1SMeshVolumePair@@QAE@XZ	2	copies differ	
 ??1SNamedEntry@@QAE@XZ	2	copies differ	
 ??1SSymbolEntry@@QAE@XZ	2	copies differ	
-??1ScriptMethods@@UAE@XZ	6	copies differ	yes
+??1ScriptMethods@@UAE@XZ	6	copies differ	
 ??4?$CArray@M@@QAEAAV0@ABV0@@Z	7	copies differ	
 ??4?$CArray@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAEAAV0@ABV0@@Z	11	copies differ	
 ??4?$CArray@VCDefString@@@@QAEAAV0@ABV0@@Z	2	copies differ	
@@ -1788,7 +1788,7 @@ name	copies	why	open
 ??4?$CDefPointer@$$CBVCInventoryItemDef@@@@QAEAAV0@ABV0@@Z	2	copies differ	
 ??4?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAEAAV0@ABV0@@Z	8	copies differ	
 ??4?$CDefPointer@$$CBVCThingBaseDef@@@@QAEAAV0@ABV0@@Z	8	copies differ	
-??4?$CIVCountedPointer@VCAnimComponentMap@@@@QAEAAV0@ABV0@@Z	13	copies differ	yes
+??4?$CIVCountedPointer@VCAnimComponentMap@@@@QAEAAV0@ABV0@@Z	13	copies differ	
 ??4?$CIVCountedPointer@VCEmitterData@CParticleEmitterInfo@NParticleEngine@@@@QAEAAV0@ABV0@@Z	3	copies differ	
 ??4?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEAAV0@ABV0@@Z	10	copies differ	
 ??4?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEAAV0@PAVCEnginePersistentPrimitiveBase@@@Z	5	copies differ	
@@ -2084,21 +2084,17 @@ name	copies	why	open
 ??_GC3DGroup2@@QAEPAXI@Z	10	copies differ	
 ??_GCAction@NUISystem@@QAEPAXI@Z	50	copies differ	
 ??_GCAllocateVisitor@@UAEPAXI@Z	2	copies differ	
-??_GCAnimFilterAnyGroup@@UAEPAXI@Z	11	copies differ	
+??_GCAnimFilterAnyGroup@@UAEPAXI@Z	12	copies differ	
 ??_GCAnimSet@@QAEPAXI@Z	7	copies differ	
 ??_GCBase@@UAEPAXI@Z	19	copies differ	
 ??_GCBase@NHeroInformationScreens@@UAEPAXI@Z	4	copies differ	
 ??_GCBaseVideoRenderer@@UAEPAXI@Z	2	copies differ	
 ??_GCCategory@NInventory@@QAEPAXI@Z	3	copies differ	
 ??_GCChunkedFileChunk_Retail@@UAEPAXI@Z	5	copies differ	
-??_GCChunkedFileSuperChunk_Retail@@UAEPAXI@Z	2	copies differ	
 ??_GCCombatAbilityMeleeAttackData@@UAEPAXI@Z	5	copies differ	
 ??_GCCombatAction@@QAEPAXI@Z	7	copies differ	
 ??_GCCombatRing@CDefendingCombatantInfo@@QAEPAXI@Z	4	copies differ	
 ??_GCCountedPointer@@QAEPAXI@Z	9	copies differ	
-??_GCCreatureAction_ProjectileCrouch@@UAEPAXI@Z	3	copies differ	
-??_GCCreatureAction_PutDownJug@@UAEPAXI@Z	2	copies differ	
-??_GCCreatureAction_TentacleStrikeLoop@@UAEPAXI@Z	2	copies differ	
 ??_GCDataBankTextEntry@NGameText@@QAEPAXI@Z	4	copies differ	
 ??_GCDelayedAnimation@CAnimateThing@@QAEPAXI@Z	3	copies differ	
 ??_GCEmbeddedHighlight@CSubtitleRenderer@@QAEPAXI@Z	4	copies differ	
@@ -2117,6 +2113,7 @@ name	copies	why	open
 ??_GCModeSitFloor@NCreatureMode@@UAEPAXI@Z	2	copies differ	
 ??_GCModeSleepBed@NCreatureMode@@UAEPAXI@Z	2	copies differ	
 ??_GCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@QAEPAXI@Z	3	copies differ	
+??_GCPKVisitor@@UAEPAXI@Z	4	copies differ	
 ??_GCPSCRenderMesh@NParticleEngine@@UAEPAXI@Z	2	copies differ	
 ??_GCPSCRenderSprite@NParticleEngine@@UAEPAXI@Z	2	copies differ	
 ??_GCParticleEmitterInfo@NParticleEngine@@QAEPAXI@Z	2	copies differ	
@@ -2129,27 +2126,14 @@ name	copies	why	open
 ??_GCSteeringAgent@@QAEPAXI@Z	2	copies differ	
 ??_GCStreamInfo@CVertexShaderInput@@QAEPAXI@Z	3	copies differ	
 ??_GCSwitchableBlockage@CNavigationAreaUpdate@@QAEPAXI@Z	11	copies differ	
-??_GCTCAIScratchpad@@UAEPAXI@Z	2	copies differ	
 ??_GCTCAISummon@@UAEPAXI@Z	2	copies differ	
-??_GCTCBattleCharge@@UAEPAXI@Z	2	copies differ	
-??_GCTCCameraCollision@@UAEPAXI@Z	2	copies differ	
-??_GCTCCombat@@UAEPAXI@Z	2	copies differ	
-??_GCTCCreatureModeManager@@UAEPAXI@Z	2	copies differ	
 ??_GCTCCreatureNavigation@@UAEPAXI@Z	2	copies differ	
 ??_GCTCCreatureTintEffect@@UAEPAXI@Z	2	copies differ	
-??_GCTCHeroAttachableAppearanceModifiers@@UAEPAXI@Z	2	copies differ	
 ??_GCTCHeroCentreDoorMarker@@UAEPAXI@Z	2	copies differ	
-??_GCTCHeroMorph@@UAEPAXI@Z	2	copies differ	
-??_GCTCHeroPodium@@UAEPAXI@Z	2	copies differ	
 ??_GCTCMultiArrow@@UAEPAXI@Z	2	copies differ	
-??_GCTCObstacle@@UAEPAXI@Z	2	copies differ	
-??_GCTCParticleAttacher@@UAEPAXI@Z	2	copies differ	
 ??_GCTCSwitchableNavigation@@UAEPAXI@Z	2	copies differ	
 ??_GCTCVillage@@UAEPAXI@Z	2	copies differ	
-??_GCTCVillageMember@@UAEPAXI@Z	2	copies differ	
 ??_GCTCWaterWader@@UAEPAXI@Z	2	copies differ	
-??_GCTCWife@@UAEPAXI@Z	2	copies differ	
-??_GCTCWound@@UAEPAXI@Z	2	copies differ	
 ??_GCTargetPoint@NPlayerTargeting@@QAEPAXI@Z	5	copies differ	
 ??_GCTestQuest@@QAEPAXI@Z	9	copies differ	
 ??_GCTextureRenderer@@UAEPAXI@Z	3	copies differ	
@@ -2222,12 +2206,12 @@ name	copies	why	open
 ?FinalInsertionSort@@YAXPAUSElement4@@0USCompare@@@Z	3	copies differ	
 ?FinalInsertionSort@@YAXPAUSElement8@@0USCompare@@@Z	11	copies differ	
 ?Find@?$CVectorMap@JW4EHeroAbility@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@@QAEPAU?$pair@JW4EHeroAbility@@@std@@ABJ@Z	4	copies differ	
-?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	336	copies differ	
+?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	337	copies differ	
 ?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAUCTCBase_Retail@@J@Z	48	copies differ	
 ?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAVCTCBase@@J@Z	8	copies differ	
 ?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPAUCTCBase_Retail@@J@Z	15	copies differ	
 ?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPAVCTCBase@@J@Z	15	copies differ	
-?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	151	copies differ	
+?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	152	copies differ	
 ?Find@@YIPAJPAJ0ABJABUCIteratorTag@@@Z	3	copies differ	
 ?FindDef_s7r_0@@YAPAXXZ	6	copies differ	
 ?FindEntry@CThing@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@J@Z	10	copies differ	
@@ -2288,7 +2272,7 @@ name	copies	why	open
 ?GetPHeroCombatDef@CTCHeroExperience@@QBE?AV?$CDefPointer@$$CBVCHeroCombatDef@@@@XZ	4	copies differ	
 ?GetPString@CCharString@@QBEPBDXZ	50	copies differ	
 ?GetPhysics@@YAPAVCTCPhysicsBase@@PAVCThing@@@Z	2	copies differ	
-?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ	337	copies differ	
+?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ	338	copies differ	
 ?GetPixelShader2DDiffuse@CEnginePrimitiveRenderUtil@@SIABVCPixelShader@@W4EEnginePrimitiveBlendMode@@@Z	5	copies differ	
 ?GetPixelShader2DDiffuseOnly@CEnginePrimitiveRenderUtil@@SIABVCPixelShader@@W4EEnginePrimitiveBlendMode@@@Z	3	copies differ	
 ?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ	89	copies differ	
@@ -2342,7 +2326,7 @@ name	copies	why	open
 ?IsAlive@@YA_NPBVCThing@@@Z	8	copies differ	
 ?IsAlive@CThing@@QBE_NXZ	85	copies differ	
 ?IsAllocated@?$CTBaseSingleton@VCFileInstaller@@@@SI_NXZ	4	copies differ	
-?IsDead@CThing@@QBE_NXZ	1402	copies differ	
+?IsDead@CThing@@QBE_NXZ	1403	copies differ	
 ?IsDead@CThingCreatureBase@@QBE_NXZ	3	copies differ	
 ?IsEmpty@CCharString@@QBE_NXZ	18	copies differ	
 ?IsFlagSet@CSubtitleRenderer@@QBE_NW4ESubtitleFlag@@@Z	7	copies differ	
@@ -2560,7 +2544,7 @@ name	copies	why	open
 ?SetPlayHitResponse@CHitParameters@@QAEX_N@Z	5	copies differ	
 ?SetPlayer@CGameEvent@@QAEXJ@Z	17	copies differ	
 ?SetPointer@?$CIntelligentPointer@$$CBVCThing@@@@AAEXPBVCThing@@@Z	137	copies differ	
-?SetPointer@?$CIntelligentPointer@VCThing@@@@AAEXPBVCThing@@@Z	288	copies differ	
+?SetPointer@?$CIntelligentPointer@VCThing@@@@AAEXPBVCThing@@@Z	289	copies differ	
 ?SetPointer@?$CIntelligentPointer@VCThingAICreature@@@@AAEXPAVCThingAICreature@@@Z	4	copies differ	
 ?SetPointer@?$CIntelligentPointer@VCThingAICreature@@@@AAEXPBVCThingAICreature@@@Z	31	copies differ	
 ?SetPointer@?$CIntelligentPointer@VCThingBuilding@@@@AAEXPBVCThingBuilding@@@Z	13	copies differ	
@@ -2592,8 +2576,8 @@ name	copies	why	open
 ?StatGetInterfaceType@CTCCarryable@@SI?AW4ETCInterfaceType@@XZ	14	copies differ	
 ?StatGetInterfaceType@CTCCarrying@@SI?AW4ETCInterfaceType@@XZ	75	copies differ	
 ?StatGetInterfaceType@CTCCombat@@SI?AW4ETCInterfaceType@@XZ	25	copies differ	
-?StatGetInterfaceType@CTCCreatureModeManager@@SI?AW4ETCInterfaceType@@XZ	87	copies differ	
-?StatGetInterfaceType@CTCCreatureNavigation@@SI?AW4ETCInterfaceType@@XZ	39	copies differ	
+?StatGetInterfaceType@CTCCreatureModeManager@@SI?AW4ETCInterfaceType@@XZ	88	copies differ	
+?StatGetInterfaceType@CTCCreatureNavigation@@SI?AW4ETCInterfaceType@@XZ	40	copies differ	
 ?StatGetInterfaceType@CTCCreatureOpinionOfHero@@SI?AW4ETCInterfaceType@@XZ	19	copies differ	
 ?StatGetInterfaceType@CTCDParticleEmitter@@SI?AW4ETCInterfaceType@@XZ	56	copies differ	
 ?StatGetInterfaceType@CTCDRegionExit@@SI?AW4ETCInterfaceType@@XZ	6	copies differ	
@@ -2638,7 +2622,7 @@ name	copies	why	open
 ?TouchFrame@CGraphicInfoFrame@@QBEXK@Z	34	copies differ	
 ?TouchTexture@CManagedTexture@@QAEXXZ	41	copies differ	
 ?TransferBinaryIn@?$CPersistTraits@J@@QAEXPAVCMemoryDataInputStream@@PAJ@Z	4	copies differ	
-?TransferBinaryIn@?$CPersistTraits@J@@QBEXAAUCMemoryDataInputStreamReader@@PAJ@Z	3	copies differ	yes
+?TransferBinaryIn@?$CPersistTraits@J@@QBEXAAUCMemoryDataInputStreamReader@@PAJ@Z	3	copies differ	
 ?TransferBinaryIn@?$CPersistTraits@M@@QAEXPAVCMemoryDataInputStream@@PAM@Z	2	copies differ	
 ?TransferBinaryIn@?$CPersistTraits@VC2DVector@@@@QAEXAAVCMemoryDataInputStream@@AAVC2DVector@@@Z	2	copies differ	
 ?TransferBinaryIn@?$CPersistTraits@VCCharString@@@@QAEXAAVCMemoryDataInputStream@@AAVCCharString@@@Z	10	copies differ	
@@ -2661,7 +2645,7 @@ name	copies	why	open
 ?TransferBinaryOut@?$CPersistTraits@_N@@QAEXAAVCDataOutputStream@@_N@Z	3	copies differ	
 ?TransferBinaryOut@?$CPersistTraits@_N@@QBEXAAVCDataOutputStream@@AB_N@Z	4	copies differ	
 ?TransferBinaryOut@CDefString@@QBEXAAVCDataOutputStream@@@Z	10	copies differ	
-?TransferBinaryOut@CExpressionSet@@QBEXAAVCDataOutputStream@@@Z	4	copies differ	yes
+?TransferBinaryOut@CExpressionSet@@QBEXAAVCDataOutputStream@@@Z	4	copies differ	
 ?TransferIn@?$CPersistTraits@J@@QAEXAAVCPersistContext@@AAVCStringParser@@AAJ@Z	8	copies differ	
 ?TransferIn@CPersistTraitsSLONG@@SIJAAVCPersistContext@@AAVCStringParser@@@Z	14	copies differ	
 ?TransferOut@?$CPersistTraits@_N@@QAEXAAVCPersistContext@@AAVCCharString@@AB_N@Z	2	copies differ	
@@ -2702,7 +2686,7 @@ name	copies	why	open
 ?_M_create_node@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@IAEPAU?$_List_node@V?$CIntelligentPointer@VCThing@@@@@2@ABV?$CIntelligentPointer@VCThing@@@@@Z	22	copies differ	
 ?_M_create_node@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@IAEPAU?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@2@ABV?$CIntelligentPointer@VCThingAICreature@@@@@Z	6	copies differ	
 ?_M_create_node@?$list@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@IAEPAU?$_List_node@VCVertexGroupBlock@@@2@ABVCVertexGroupBlock@@@Z	4	copies differ	
-?_M_decrement@_Rb_tree_base_iterator@std@@QAEXXZ	22	copies differ	yes
+?_M_decrement@_Rb_tree_base_iterator@std@@QAEXXZ	22	copies differ	
 ?_M_empty_initialize@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXXZ	16	copies differ	
 ?_M_empty_initialize@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@AAEXXZ	8	copies differ	
 ?_M_empty_initialize@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@AAEXXZ	8	copies differ	
@@ -2715,7 +2699,7 @@ name	copies	why	open
 ?_M_empty_initialize@?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@AAEXXZ	2	copies differ	
 ?_M_empty_initialize@?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U?$less@W4EWeaponClass@@@3@V?$allocator@W4EWeaponClass@@@3@@std@@AAEXXZ	2	copies differ	
 ?_M_erase@?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAXM@std@@@2@@Z	5	copies differ	
-?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	1911	copies differ	
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	1912	copies differ	
 ?_M_increment@_Rb_tree_base_iterator@std@@QAEXXZ	79	copies differ	
 ?_M_insert_overflow@?$vector@PAVCThing@@@std@@QAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z	3	copies differ	
 ?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@IAEXPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@ABV3@ABU__false_type@2@I_N@Z	2	calls one whose copies differ	
@@ -2762,19 +2746,19 @@ name	copies	why	open
 ?_S_left@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@SAAAPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@K@std@@@2@PAU_Rb_tree_node_base@2@@Z	3	copies differ	
 ?_S_left@?$_Rb_tree@VCDateAndTime@@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@U?$less@VCDateAndTime@@@3@@std@@SAAAPAU_Rb_tree_node_base@2@PAU32@@Z	3	copies differ	
 ?_S_left@?$_Rb_tree@W4ETargetingType@@U?$pair@$$CBW4ETargetingType@@M@std@@U?$_Select1st@U?$pair@$$CBW4ETargetingType@@M@std@@@3@U?$less@W4ETargetingType@@@3@V?$allocator@U?$pair@$$CBW4ETargetingType@@M@std@@@3@@std@@KAAAPAU?$_Rb_tree_node@U?$pair@$$CBW4ETargetingType@@M@std@@@2@PAU32@@Z	4	copies differ	
-?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z	1882	copies differ	
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z	1883	copies differ	
 ?_S_maskbit@?$_Base_bitset@$08@std@@SIKI@Z	37	copies differ	
 ?_S_right@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@SAAAPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@2@PAU_Rb_tree_node_base@2@@Z	2	copies differ	
 ?_S_right@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@SAAAPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@K@std@@@2@PAU_Rb_tree_node_base@2@@Z	4	copies differ	
 ?_S_right@?$_Rb_tree@VCDateAndTime@@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@U?$less@VCDateAndTime@@@3@@std@@SAAAPAU_Rb_tree_node_base@2@PAU32@@Z	3	copies differ	
 ?_S_right@?$_Rb_tree@W4ETargetingType@@U?$pair@$$CBW4ETargetingType@@M@std@@U?$_Select1st@U?$pair@$$CBW4ETargetingType@@M@std@@@3@U?$less@W4ETargetingType@@@3@V?$allocator@U?$pair@$$CBW4ETargetingType@@M@std@@@3@@std@@KAAAPAU?$_Rb_tree_node@U?$pair@$$CBW4ETargetingType@@M@std@@@2@PAU32@@Z	4	copies differ	
-?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z	1880	copies differ	
-?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z	1881	copies differ	
-?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	1920	copies differ	
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z	1881	copies differ	
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z	1882	copies differ	
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	1921	copies differ	
 ?__copy_trivial@std@@YAPAXPBX0PAX@Z	843	copies differ	
 ?__copy_trivial_backward@std@@YAPAXPBX0PAX@Z	51	copies differ	
 ?__deque_buf_size@std@@YAII@Z	10	copies differ	
-?__stl_throw_out_of_range@std@@YAXPBD@Z	1905	copies differ	
+?__stl_throw_out_of_range@std@@YAXPBD@Z	1906	copies differ	
 ?allocate@?$_STLP_alloc_proxy@PAPAVCComponent@NUISystem@@PAV12@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@I@Z	4	copies differ	
 ?allocate@?$_STLP_alloc_proxy@PAU?$_List_node@J@std@@U12@V?$allocator@U?$_List_node@J@std@@@2@@std@@QAEPAU?$_List_node@J@2@I@Z	6	copies differ	
 ?allocate@?$_STLP_alloc_proxy@PAU?$_List_node@PAVCActionParam@NUISystem@@@std@@U12@V?$allocator@U?$_List_node@PAVCActionParam@NUISystem@@@std@@@2@@std@@QAEPAU?$_List_node@PAVCActionParam@NUISystem@@@2@I@Z	7	copies differ	
@@ -3483,5 +3467,5 @@ name	copies	why	open
 __tr_tally	15	copies differ	
 _ceilf	2	copies differ	
 _fabsf	167	copies differ	
-_mdct_butterflies	2	copies differ	yes
+_mdct_butterflies	2	copies differ	
 _sqrtf	440	copies differ	
