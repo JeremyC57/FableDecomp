@@ -291,6 +291,12 @@ public:
     // lookup); out of line at 0x005D9430. Needs FABLE_RETAIL_CTCINVENTORYITEM_CARDDEFS. Declaration only; no layout change.
     CDefPointer<const CHairCardDef> GetHairCardDef() const;                                // 0x005D9430
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYITEM_INSTANCE_TATTOOCARDDEF
+    // Nested opt-in (row 0x005D93B0): Ego_r.pdb / FableWin.pdb ?GetTattooCardDef@CTCInventoryItem@@QBE?AV?$CDefPointer@$$CBVCTattooDef@@@@XZ,
+    // the instance twin of the static lookup above, as GetHairCardDef() const. Needs FABLE_RETAIL_CTCINVENTORYITEM_CARDDEFS. Declaration only;
+    // no layout change.
+    CDefPointer<const CTattooDef> GetTattooCardDef() const;                                // 0x005D93B0
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYITEM_PDEF
     // Nested opt-in (agentFAM06, row 0x004DC600 ~CTCInventoryItem): Ego_r.pdb's member type, CDefPointer<const CInventoryItemDef>
     // PDef (+0x0C), whose release the compiler-generated ??1CTCInventoryItem@@UAE@XZ expands before `jmp ~CTCBase`. Needs

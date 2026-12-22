@@ -1,0 +1,15 @@
+005b1efc no-home debt copy changed: ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCTattooDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+005b1efc no-home debt copy changed: ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+005b1efc no-home debt copy changed: ?Assign@?$CDefPointer@$$CBVCTattooDef@@@@AAEXPAVCDefPointeeBase@@@Z
+005b1efc no-home debt copy changed: ?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+005b1efc no-home debt copy changed: ?Release@?$CDefPointer@$$CBVCTattooDef@@@@QAEXXZ
+005d93b0 no-home debt copy changed: ??1?$CDefPointer@$$CBVCTattooDef@@@@QAE@XZ
+0071c2d0 no-home debt copy changed: ??1?$CDefPointer@$$CBVCTattooDef@@@@QAE@XZ
+0071c2d0 no-home debt copy changed: ??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+0071c360 no-home debt copy changed: ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+0071c360 no-home debt copy changed: ??1?$CDefPointer@$$CBVCTattooDef@@@@QAE@XZ
+0071d7c0 no-home debt copy changed: ??1?$CDefPointer@$$CBVCTattooDef@@@@QAE@XZ
+0071d7c0 no-home debt copy changed: ??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+0071d940 no-home debt copy changed: ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCTattooDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+0071da70 no-home debt copy changed: ??1?$CDefPointer@$$CBVCTattooDef@@@@QAE@XZ
+0071da70 no-home debt copy changed: ??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ

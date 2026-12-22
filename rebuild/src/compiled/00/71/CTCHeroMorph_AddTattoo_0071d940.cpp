@@ -15,105 +15,72 @@
 // RemovesAllTattoos +0x3C, CoversBodyAreaFlags +0x40, SpecificCoversBodyAreaFlags +0x48.
 // Shape: two tattoos clash when their CoversBodyAreaFlags overlap, unless the overlap is exactly 8 and both carry
 // disjoint, non-zero specific flags; each worn def is copied into a counted local (add-ref) before its own GetSubDef.
-#include "fable_string.h"
+// B_SH_TATTOO (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; the vector members and 0x005B1EFC are called by their own names.
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_NOINLINE
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
+#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
+#define FABLE_RETAIL_STLP_DESTROY_FASTCALL
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#define FABLE_RETAIL_STLP_PASS22_FLARE_ABI
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_COPY
+#define FABLE_RETAIL_STLP_COPY_NOINLINE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_NOINLINE
+#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CSubDefClassBase.h"
-#include "engine/CDefPointer.h"                             // CDefPointer(ENullDef) landed in the header 2026-10-31
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CTATTOODEF
+#define FABLE_RETAIL_CTATTOODEF_TYPENAME
+#define FABLE_RETAIL_CTATTOODEF_MEMBERS
+#define FABLE_RETAIL_STLP_SET
+#define FABLE_RETAIL_CTCHEROMORPH
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+#define FABLE_RETAIL_HERO_MORPH_SERIALISE_PASS29
+#define FABLE_RETAIL_CTCHEROMORPH_TATTOO_CHANGE_MEMBERS
+#define FABLE_RETAIL_CTCHEROMORPH_ADDTATTOO
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CTATTOODEF_SIZE_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#include "fable_compiler.h"
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CTattooDef.h"
+#include "engine/CGameDefinitionManager.h"
+#include "stlport/fable_map.h"
+#include "engine/CThing.h"
+#include "engine/CWorld.h"
+#include "engine/CTCHeroMorph.h"
+#include "engine/CTCHeroMorph_SerialiseOwners.h"
 
-class CTattooDef : public CSubDefClassBase {                // RTTI .?AVCTattooDef@@ : CSubDefClassBase
-public:
-    static CCharString __fastcall StatGetTypeName() { return CCharString("CTattooDef", -1); }   // inline
-    virtual void Transfer(CPersistContext&);
-    virtual void Copy(const CDefClassBase*);
-    virtual unsigned long GetSizeofClass();
-    unsigned char _pad25[0x3c - 0x25];
-    bool RemovesAllTattoos;                                 // +0x3c
-    bool Permanent;                                         // +0x3d
-    long CoversBodyAreaFlags;                               // +0x40
-    float VisibilityMultiplier;                             // +0x44
-    long SpecificCoversBodyAreaFlags;                       // +0x48
-};
-class CThingBaseDef : public CDefClassBase { };
-
-class CDefinitionManager {
-    friend class CDefClassBase;
-protected:
-    CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (protected non-const overload; hidden result pointer)
-};
-
-// The retail GetSubDef<CTattooDef> body (landed 0x005B1EFC), noinline: only AddTattoo is graded.
-template <>
-__declspec(noinline) bool CDefClassBase::GetSubDef<CTattooDef>(CDefPointer<const CTattooDef>* out) const
-{
-    const CSubDefInfo* info = GetPSubDefInfo(CTattooDef::StatGetTypeName());
-    if (info) {
-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-        out->SetDynamicCast(def);
-        return true;
-    }
-    return false;
-}
-
-namespace std {
-struct random_access_iterator_tag { random_access_iterator_tag() { } };
-struct __false_type { __false_type() { } };
-template <class _RandomAccessIter, class _OutputIter, class _Distance>
-_OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
-                              const random_access_iterator_tag&, _Distance*);       // 0x0071FA60
-template <class _ForwardIterator>
-void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // 0x005B26E9
-}
-typedef CDefPointer<const CThingBaseDef> CThingDefPointer;
-struct CThingDefVector {                                    // STLport vector<CDefPointer<const CThingBaseDef> > (12 bytes)
-    CThingDefPointer* _M_start;
-    CThingDefPointer* _M_finish;
-    CThingDefPointer* _M_end_of_storage;
-    CThingDefPointer* begin() { return _M_start; }
-    CThingDefPointer* end() { return _M_finish; }
-    CThingDefPointer* erase(CThingDefPointer* pos);                 // 0x00720810
-    void push_back(const CThingDefPointer& value);                  // 0x005B3325
-    CThingDefPointer* erase(CThingDefPointer* first, CThingDefPointer* last)
-    {
-        CThingDefPointer* i = std::__copy(last, _M_finish, first, std::random_access_iterator_tag(), (int*)0);
-        std::__destroy_aux(i, _M_finish, std::__false_type());
-        _M_finish = i;
-        return first;
-    }
-    void clear() { erase(begin(), end()); }
-};
-class CWorld {
-public:
-    static long __fastcall GetFrame();                      // 0x0049D870 ?GetFrame@CWorld@@SIJXZ (returns the global @ 0x013B89BC)
-};
-class CTCBase {
-public:
-    virtual void v00();
-protected:
-    const CWorld& PeekWorld() const;                        // 0x00686A80 (Ego_r.pdb CTCBase, protected)
-};
-class CTCHeroMorph : public CTCBase {
-public:
-    unsigned char _pad04[0x1c - 0x04];
-    CThingDefVector Tattoos;                                // +0x1c
-    unsigned char _pad28[0x34 - 0x28];
-    long FrameTattoosChanged;                               // +0x34
-    long FrameHeroBecameIdle;                               // +0x38
-    bool IdleParticlesAdded;                                // +0x3c
-    bool Changed;                                           // +0x3d
-    void AddTattoo(CThingDefPointer& def);
-};
-
-void CTCHeroMorph::AddTattoo(CThingDefPointer& def)
+void CTCHeroMorph::AddTattoo(CDefPointer<const CThingBaseDef>& def)
 {
     CDefPointer<const CTattooDef> tattoo(NULL_DEF);
     if (def->GetSubDef(&tattoo)) {
         if (tattoo->RemovesAllTattoos) {
             Tattoos.clear();
         } else {
-            CThingDefVector& tattoos = Tattoos;
-            for (CThingDefPointer* it = tattoos.begin(); it != tattoos.end(); ) {
+            std::vector<CDefPointer<const CThingBaseDef> >& tattoos = Tattoos;
+            for (std::vector<CDefPointer<const CThingBaseDef> >::iterator it = tattoos.begin(); it != tattoos.end(); ) {
                 CDefPointer<const CTattooDef> worn(NULL_DEF);
-                CThingDefPointer wornDef = *it;
+                CDefPointer<const CThingBaseDef> wornDef = *it;
                 long overlap;
                 if (wornDef->GetSubDef(&worn) &&
                     (overlap = worn->CoversBodyAreaFlags & tattoo->CoversBodyAreaFlags) != 0 &&

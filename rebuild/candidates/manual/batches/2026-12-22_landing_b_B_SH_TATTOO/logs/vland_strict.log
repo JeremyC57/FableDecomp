@@ -1,0 +1,16 @@
+addr       parity           behav  name
+005ad305   WARN RELOC_NAME: ??0?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ -> 005157f0 labelled 'std::_Rb_tree<T_node0x14_005157f0>::_Rb_tree'
+005ad305   RELOCATION_MATCH PASS   ApplyTattooCard
+
+WINS: 1
+  005ad305 RELOCATION_MATCH CTCInventoryTrade::?ApplyTattooCard@CTCInventoryTrade@@QAEXJ@Z
+addr       parity           behav  name
+005b149f   MATCH            PASS   __uninitialized_fill_n
+
+WINS: 1
+  005b149f MATCH std::??$__uninitialized_fill_n@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@IV1@@std@@YIPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@IABV1@ABU__false_type@0@@Z
+addr       parity           behav  name
+00720310   MATCH            PASS   __uninitialized_fill_n
+
+WINS: 1
+  00720310 MATCH std::??$__uninitialized_fill_n@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@IU12@@std@@YIPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@PAU10@IABU10@ABU__false_type@0@@Z

@@ -14,135 +14,59 @@
 // pointer is declared before the element copy, so the copy is released first.
 // Layout: retail CTCHeroMorph (two 4-byte lists): Tattoos +0x1c, FrameTattoosChanged +0x34, Changed +0x3d (PDB +0x2c/+0x4c/+0x55);
 // CTattooDef RemovesAllTattoos +0x3c, CoversBodyAreaFlags +0x40, SpecificCoversBodyAreaFlags +0x48 (Ego_r.pdb); CThing PDef +0x70.
+// B_SH_TATTOO (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; the vector members and 0x005B1EFC are called by their own names.
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
+#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
+#define FABLE_RETAIL_STLP_DESTROY_FASTCALL
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#define FABLE_RETAIL_STLP_PASS22_FLARE_ABI
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_COPY
+#define FABLE_RETAIL_STLP_COPY_NOINLINE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_NOINLINE
+#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CTATTOODEF
+#define FABLE_RETAIL_CTATTOODEF_TYPENAME
+#define FABLE_RETAIL_CTATTOODEF_MEMBERS
+#define FABLE_RETAIL_STLP_SET
+#define FABLE_RETAIL_CTCHEROMORPH
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+#define FABLE_RETAIL_HERO_MORPH_SERIALISE_PASS29
+#define FABLE_RETAIL_CTCHEROMORPH_TATTOO_CHANGE_MEMBERS
+#define FABLE_RETAIL_SCRIPT_HERO_TATTOO_PASS33
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CTATTOODEF_SIZE_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
 #include "fable_compiler.h"
-#include <new>
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CTattooDef.h"
+#include "engine/CGameDefinitionManager.h"
+#include "stlport/fable_map.h"
+#include "engine/CThing.h"
+#include "engine/CWorld.h"
+#include "engine/CTCHeroMorph.h"
+#include "engine/CTCHeroMorph_SerialiseOwners.h"
 
-struct random_access_iterator_tag { random_access_iterator_tag() { } };
-struct __true_type { __true_type() { } };
-
-class CDefPointeeBase { public:
-    virtual void v00();
-    virtual void Destroy() const;                       // slot 1
-    mutable long m_refCount;                                    // +0x04
-};
-template <class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    CDefPointer(const CDefPointer& o) : Object(o.Object) { if (Object) ++Object->m_refCount; }
-    ~CDefPointer() { if (Object && --Object->m_refCount == 0) Object->Destroy(); }
-    T* operator->() const { return Object; }
-};
-class CTattooDef : public CDefPointeeBase { public:
-    unsigned char _pad08[0x3c - 0x08];
-    bool  RemovesAllTattoos;                            // +0x3c
-    bool  Permanent;                                    // +0x3d
-    unsigned char _pad3e[2];
-    long  CoversBodyAreaFlags;                          // +0x40
-    float VisibilityMultiplier;                         // +0x44
-    long  SpecificCoversBodyAreaFlags;                  // +0x48
-};
-class CDefClassBase : public CDefPointeeBase { public:
-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x005B1EFC GetSubDef<CTattooDef> (Ego_r.pdb member template)
-};
-class CThingBaseDef : public CDefClassBase { public:
-};
-typedef CDefPointer<const CThingBaseDef> CThingDefPointer;
-
-void* FindSubDef(const CDefClassBase* def);
-void ReleaseDef(void* def);
-#pragma auto_inline(off)
-// Same-TU stand-in for GetSubDef (retail's body is out of line): it reads the old out pointer and stores the new one like
-// CDefPointer::operator=, so VC7.1 knows the out pointer's address does not escape the call.
-template <> bool CDefClassBase::GetSubDef<CTattooDef>(CDefPointer<const CTattooDef>* out) const
-{
-    void* def = FindSubDef(this);
-    if (!def)
-        return false;
-    void* old = *(void**)out;
-    if (old != def) {
-        if (old)
-            ReleaseDef(old);
-        *(void**)out = def;
-    }
-    return true;
-}
-#pragma auto_inline(on)
-
-CThingDefPointer* __fastcall __copy(CThingDefPointer* first, CThingDefPointer* last, CThingDefPointer* result,
-                                    const random_access_iterator_tag& tag, long* distance);   // 0x0071FA60
-void __fastcall _Destroy(CThingDefPointer* first, CThingDefPointer* last, const __true_type& tag);   // 0x005B26E9
-
-struct CThingDefVector {                                // STLport vector<CDefPointer<const CThingBaseDef> > (12 bytes)
-    CThingDefPointer* _M_start;
-    CThingDefPointer* _M_finish;
-    CThingDefPointer* _M_end_of_storage;
-    CThingDefPointer* begin() const { return _M_start; }
-    CThingDefPointer* end() const { return _M_finish; }
-    CThingDefPointer* erase(CThingDefPointer* pos);     // 0x00720810
-    CThingDefPointer* erase(CThingDefPointer* first, CThingDefPointer* last)
-    {
-        CThingDefPointer* i = __copy(last, _M_finish, first, random_access_iterator_tag(), (long*)0);
-        _Destroy(i, _M_finish, __true_type());
-        _M_finish = i;
-        return first;
-    }
-    FABLE_FORCEINLINE void clear() { erase(begin(), end()); }
-    void _M_insert_overflow(CThingDefPointer* pos, const CThingDefPointer& x, const __true_type& tag,
-                            unsigned long fillLength, bool atEnd);   // 0x005B3275
-    FABLE_FORCEINLINE void push_back(const CThingDefPointer& x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            if (_M_finish)
-                new (_M_finish) CThingDefPointer(x);
-            ++_M_finish;
-        } else
-            _M_insert_overflow(_M_finish, x, __true_type(), 1UL, true);
-    }
-};
-
-void* GrowVectorStorage(void* vector, unsigned long count);
-#pragma auto_inline(off)
-// Same-TU body of the growth template (instantiated in retail's TU): reads the value only through its const reference and
-// never touches the empty tag.
-void CThingDefVector::_M_insert_overflow(CThingDefPointer* pos, const CThingDefPointer& x, const __true_type& tag,
-                                         unsigned long fillLength, bool atEnd)
-{
-    CThingDefPointer* p = (CThingDefPointer*)GrowVectorStorage(this, fillLength);
-    if (p)
-        *(void**)p = *(void* const*)&x;
-}
-#pragma auto_inline(on)
-
-class CThing {
-public:
-    unsigned char _pad00[0x70];
-    CThingDefPointer PDef;                              // +0x70
-};
-class CWorld { public:
-    static long __fastcall GetFrame();             // 0x0049D870
-};
-class CTCBase {
-public:
-    virtual ~CTCBase();
-    CThing* ParentThing;                                // +0x04
-    bool    ToBeRemoved;                                // +0x08
-    bool    IsInGlobalUpdateTCs;                        // +0x09
-protected:
-    const CWorld& PeekWorld() const;   // 0x00686A80
-};
-class CTCHeroMorph : public CTCBase {
-public:
-    void* PMeshMorphSet[2];                             // +0x0c CCountedPointer<CMeshMorphSet>
-    void* ParticleEmitters;                             // +0x14 (retail 4-byte list)
-    void* IdleParticleEmitters;                         // +0x18
-    CThingDefVector Tattoos;                            // +0x1c
-    unsigned char CustomToBankIndex[0xc];               // +0x28 map<CCharString, pair<long,CDateAndTime> >
-    long  FrameTattoosChanged;                          // +0x34
-    long  FrameHeroBecameIdle;                          // +0x38
-    bool  IdleParticlesAdded;                           // +0x3c
-    bool  Changed;                                      // +0x3d
-    void AddTattoo(const CThing& tattooThing);
-};
+inline const CThingBaseDef& CThing::PeekBaseDef() const { return *PBaseDef; }
 
 static inline bool TattoosOverlap(const CTattooDef* a, const CTattooDef* b)
 {
@@ -155,22 +79,22 @@ static inline bool TattoosOverlap(const CTattooDef* a, const CTattooDef* b)
     return true;
 }
 
-void CTCHeroMorph::AddTattoo(const CThing& tattooThing)
+void CTCHeroMorph::AddTattoo(const CThing& tattoo_thing)
 {
     CDefPointer<const CTattooDef> tattoo;
-    if (tattooThing.PDef->GetSubDef(&tattoo)) {
+    if (tattoo_thing.PeekBaseDef().GetSubDef(&tattoo)) {
         if (tattoo->RemovesAllTattoos) {
             Tattoos.clear();
         } else {
-            for (CThingDefPointer* it = Tattoos.begin(); it != Tattoos.end(); ) {
+            for (std::vector<CDefPointer<const CThingBaseDef> >::iterator it = Tattoos.begin(); it != Tattoos.end();) {
                 CDefPointer<const CTattooDef> other;
-                CThingDefPointer def = *it;
-                if (def->GetSubDef(&other) && TattoosOverlap(other.Object, tattoo.Object))
+                CDefPointer<const CThingBaseDef> def = *it;
+                if (def->GetSubDef(&other) && TattoosOverlap(&*other, &*tattoo))
                     it = Tattoos.erase(it);
                 else
                     ++it;
             }
-            Tattoos.push_back(CThingDefPointer(tattooThing.PDef));
+            Tattoos.push_back(tattoo_thing.GetPBaseDef());
         }
         Changed = true;
         FrameTattoosChanged = PeekWorld().GetFrame();

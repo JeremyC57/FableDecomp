@@ -199493,7 +199493,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00720810'
-        Module = 'CRetailVector_DefPointer'
+        Module = 'std::vector<CDefPointer<const CThingBaseDef> >'
         Source = '00/72/CRetailVectorDefPointer_erase_00720810.cpp'
         TestSource = '00/72/CRetailVectorDefPointer_erase_00720810_test.cpp'
         PassPattern = '00720810_TEST PASS'
@@ -287341,7 +287341,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005b149f'
-        Module = '_global'
+        Module = 'std'
         Source = '00/5b/global_UninitFillNIVCountedPointer005b149f_005b149f.cpp'
         TestSource = '00/5b/global_UninitFillNIVCountedPointer005b149f_005b149f_test.cpp'
         PassPattern = '005b149f_TEST PASS'

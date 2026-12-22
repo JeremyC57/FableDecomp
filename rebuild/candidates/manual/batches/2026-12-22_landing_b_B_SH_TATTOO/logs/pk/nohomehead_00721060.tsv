@@ -1,0 +1,11 @@
+??$_Construct@U?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@U12@@std@@YAXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@ABU10@@Z
+??$_Destroy@U?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@@std@@YAXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@0@Z
+??$max@I@std@@YAABIABI0@Z
+??0?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@QAE@ABU01@@Z
+??0CTextureLayer@CTCHeroMorph@@QAE@ABV01@@Z
+??0__false_type@std@@QAE@XZ
+?_M_clear@?$vector@U?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@V?$allocator@U?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@@2@@std@@IAEXXZ
+?_M_set@?$vector@U?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@V?$allocator@U?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@@2@@std@@IAEXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@2@00@Z
+?allocate@?$allocator@U?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@@std@@QAEPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@2@I@Z
+?deallocate@?$allocator@U?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@@std@@QAEXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@2@I@Z
+?size@?$vector@U?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@V?$allocator@U?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@@2@@std@@QBEIXZ

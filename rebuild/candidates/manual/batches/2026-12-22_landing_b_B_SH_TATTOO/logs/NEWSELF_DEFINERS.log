@@ -1,0 +1,14 @@
+orphan check: 10 symbols to census (--symbols)
+orphan check: 32545 landed candidate objects
+orphan check: preprocessor cache 32545 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 32545 hits, 0 compiled ($S/orphan_cache)
+  ??$GetSubDef@VCTattooDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTattooDef@@@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??$__uninitialized_copy@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@PAU12@@std@@YIPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@PAU10@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@IU12@@std@@YIPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@PAU10@IABU10@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@IV1@@std@@YIPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@IABV1@ABU__false_type@0@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??4?$back_insert_iterator@V?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@@std@@QAEAAV01@ABV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetTattooThings@CTCHeroMorph@@QBEXAAV?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_clear@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@IAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@IAEXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@ABV3@ABU__false_type@2@I_N@Z: 2 landed objects define or reference it, 2 not cleared
+  ?clear@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?erase@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAEPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV3@@Z: 0 landed objects define or reference it, 0 not cleared

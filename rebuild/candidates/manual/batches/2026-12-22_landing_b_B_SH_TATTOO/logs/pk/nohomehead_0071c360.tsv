@@ -1,0 +1,13 @@
+??0?$CDefPointer@$$CBVCTattooDef@@@@QAE@XZ
+??0?$CDefPointer@VCDefClassBase@@@@QAE@ABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCTattooDef@@@@QAE@XZ
+??B?$CDefPointer@VCDefClassBase@@@@QBE_NXZ
+??C?$CDefPointer@$$CBVCTattooDef@@@@QBEPBVCTattooDef@@XZ
+??C?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefClassBase@@XZ
+??_GCDiskFileWin32@@UAEPAXI@Z
+?AddRef@CDefBase@@QAEXXZ
+?DecRef@CRefCounted@@QAEXXZ
+?GetRefCount@CRefCounted@@QBEJXZ
+?Release@CDefBase@@QAEXXZ
+?ReleaseTemporary@CDefBase@@QAEXXZ

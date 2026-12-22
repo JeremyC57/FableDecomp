@@ -1,0 +1,11 @@
+selection	2	2	same
+size	176	176	same
+value	0	0	same
+bytes	514fc8ef4d6ea057e34fe3c8e9b0d3797a025e87	514fc8ef4d6ea057e34fe3c8e9b0d3797a025e87	same
+relocs	5	5	same
+  reloc	+2c	type 20	_malloc
+  reloc	+47	type 20	??$__uninitialized_copy@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@@std@@YIPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@00ABU__false_type@0@@Z
+  reloc	+76	type 20	??$__uninitialized_fill_n@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@IV1@@std@@YIPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@IABV1@ABU__false_type@0@@Z
+  reloc	+8e	type 20	??$__uninitialized_copy@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@@std@@YIPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@00ABU__false_type@0@@Z
+  reloc	+97	type 20	?_M_clear@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@IAEXXZ
+IDENTICAL

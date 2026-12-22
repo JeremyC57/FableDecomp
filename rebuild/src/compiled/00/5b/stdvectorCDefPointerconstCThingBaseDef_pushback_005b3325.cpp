@@ -1,5 +1,5 @@
 // std::vector<CDefPointer<const CThingBaseDef> >::push_back(const CDefPointer<const CThingBaseDef>& x) -- STLport push_back of a counted def pointer: copy-construct it in place at _M_finish (add-ref the def) when there is room, else grow through _M_insert_overflow
-// Leaf: ?push_back@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@
+// Leaf: ?push_back@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAEXABV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
 // Retail: Fable.exe @ 0x005B3325, 56 bytes, `ret 4` (thiscall). Callers: CTCInventoryTrade::ApplyTattooCard 0x005AD39D and
 // CTCHeroMorph::AddTattoo(long) 0x0071DA3A / 0x0071DB84 (landed 0x0071DA70 names this push_back on its Tattoos vector).
 // Identity (correction of the earlier CDefPointer<const CTattooDef> attribution): CTCHeroMorph::Tattoos is
@@ -16,50 +16,17 @@
 // edx,edx`), the inline CDefPointer copy constructor stores the object before its own null test and add-refs the def's count
 // at +4 (`inc dword ptr [eax+4]`); the empty __false_type temporary is homed in the dead high byte of x's slot ([ebp+0Bh]).
 // STLport's inline _Construct must be `__forceinline` in this size TU (plain `inline` is called out of line: 55 v 56).
-#include "fable_compiler.h"
+// B_SH_TATTOO (2026-12-22): compiled from the shared STLport header as an explicit instantiation (name and bytes unchanged); the row-local models the notes above mention are gone.
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+#define FABLE_RETAIL_STLP_VECTOR_CLEAR_DECL
 #pragma optimize("s", on)
-#include <stddef.h>
-class CThingBaseDef;                                 // the element's pointee (only named here; a class in Ego_r.pdb)
-inline void* operator new(size_t, void* p) { return p; }
-class CDefPointeeBase { public:
-    virtual void v00();
-    virtual void Destroy() const;                         // slot 1
-    mutable long m_refCount;                              // +0x04
-};
-template <class T> class CDefPointer { public:                 // CDefPointer<const T>: the pointee seen through its counted base
-    CDefPointeeBase* Object;                            //   (the engine headers' `CDefPointeeBase* PDef_Object` convention)
-    CDefPointer(const CDefPointer& o) : Object(o.Object) { if (Object) ++Object->m_refCount; }
-};
-namespace std {
-struct __false_type { __false_type() {} };
-template <class T> class allocator {
-public:
-    allocator() {}
-};
-template <class Value, class Tp, class MaybeReboundAlloc>
-class _STLP_alloc_proxy : public MaybeReboundAlloc {
-public:
-    Value _M_data;
-};
-template <class T1, class T2> FABLE_FORCEINLINE void _Construct(T1* p, const T2& value) { new (p) T1(value); }
-template <class T, class Alloc = allocator<T> >
-class vector {
-public:
-    typedef T* iterator;
-    typedef size_t size_type;
-    T* _M_start;                                          // +0x00
-    T* _M_finish;                                         // +0x04
-    _STLP_alloc_proxy<T*, T, Alloc> _M_end_of_storage;    // +0x08
-    void _M_insert_overflow(iterator pos, const T& x, const __false_type&, size_type fill_len, bool atend);   // 0x005B3275
-    void push_back(const T& x)
-    {
-        if (_M_finish != _M_end_of_storage._M_data) {
-            _Construct(_M_finish, x);
-            ++_M_finish;
-        }
-        else
-            _M_insert_overflow(_M_finish, x, __false_type(), 1UL, true);
-    }
-};
-}
+#include "fable_compiler.h"
+#include "stlport/fable_containers.h"
+#include "engine/CDefPointer.h"
+class CThingBaseDef;
 template void std::vector<CDefPointer<const CThingBaseDef> >::push_back(const CDefPointer<const CThingBaseDef>&);

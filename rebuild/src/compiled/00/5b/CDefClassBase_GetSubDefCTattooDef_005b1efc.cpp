@@ -19,35 +19,28 @@
 //   CDefClassBase> assigns it into *out (release old, store, addref); the local's destructor releases (`dec [esi+4] ; jne`).
 // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
 //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
-#pragma optimize("s", on)
-
-#include "fable_string.h"
+// B_SH_TATTOO (2026-12-22): the row-local models are replaced by the shared headers; the body is the size-mode GetSubDef<CTattooDef> of engine/CDefinitionManager.h, kept by taking its address (strong becomes pick-any, bytes unchanged).
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CTATTOODEF_SIZE_BODY
+#define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CSubDefClassBase.h"
-#include "engine/CDefPointer.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CTATTOODEF
+#define FABLE_RETAIL_CTATTOODEF_TYPENAME
+#include "fable_string.h"
+#include "engine/CTattooDef.h"
+#include "engine/CDefinitionManager.h"
 
-class CTattooDef : public CSubDefClassBase {                    // RTTI .?AVCTattooDef@@ : CSubDefClassBase
-public:
-    static CCharString __fastcall StatGetTypeName() { return CCharString("CTattooDef", -1); }   // ?StatGetTypeName@CTattooDef@@SI?AVCCharString@@XZ (inline)
-    virtual void Transfer(CPersistContext&);                      // ?Transfer@CTattooDef@@UAEXAAVCPersistContext@@@Z
-    virtual void Copy(const CDefClassBase*);                      // ?Copy@CTattooDef@@UAEXPBVCDefClassBase@@@Z
-    virtual unsigned long GetSizeofClass();                       // ?GetSizeofClass@CTattooDef@@UAEKXZ
-};
-
-class CDefinitionManager {
-    friend class CDefClassBase;
-protected:
-    CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (protected non-const overload; hidden result pointer)
-};
-
-template <>
-bool CDefClassBase::GetSubDef<CTattooDef>(CDefPointer<const CTattooDef>* out) const
+// Taking the member's address keeps this pick-any copy; the shared header holds the body.
+namespace {
+bool (CDefClassBase::* ReferenceGetSubDefCTattooDef())(CDefPointer<const CTattooDef>*) const
 {
-    const CSubDefInfo* info = GetPSubDefInfo(CTattooDef::StatGetTypeName());
-    if (info) {
-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-        out->SetDynamicCast(def);
-        return true;
-    }
-    return false;
+    return &CDefClassBase::GetSubDef<CTattooDef>;
+}
 }

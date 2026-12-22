@@ -1,0 +1,5 @@
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCTattooDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+?Assign@?$CDefPointer@$$CBVCTattooDef@@@@AAEXPAVCDefPointeeBase@@@Z
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+?Release@?$CDefPointer@$$CBVCTattooDef@@@@QAEXXZ

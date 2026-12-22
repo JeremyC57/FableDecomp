@@ -1,0 +1,11 @@
+# leaf ?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@QAEXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@ABV3@ABU__false_type@2@I_N@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@QAEXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@00@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?allocate@?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@QAEPAV?$CDefPointer@$$CBVCThingBaseDef@@@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??$_Copy_Construct@V?$CDefPointer@$$CBVCThingBaseDef@@@@V1@@std@@YAXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@ABV1@@Z
+EQ	EQ	005b1479	a	strong	38	38	y	y	?__uninitialized_copy@std@@YIPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PBV2@0PAV2@ABU__false_type@1@@Z
+EQ	EQ	005b149f	a	strong	36	36	y	y	?__uninitialized_fill_n@std@@YIPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV2@IABV2@ABU__false_type@1@@Z

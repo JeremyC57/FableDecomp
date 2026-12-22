@@ -21,13 +21,14 @@ typedef CDefPointer<const CThingBaseDef> P;
 template <> CDefPointer<const CThingBaseDef>::~CDefPointer() { if (Object) --Object->m_refCount; }
 namespace std {
 struct __false_type { __false_type() { } };
-template <class _Tp> struct allocator { };
+template <class _Tp> class allocator { };
 template <class _Value, class _Tp, class _MaybeReboundAlloc>
 struct _STLP_alloc_proxy : public _MaybeReboundAlloc { _Value _M_data; };
-template <class _Tp> class vector {
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
 public:
     _Tp* _M_start; _Tp* _M_finish;
     _STLP_alloc_proxy<_Tp*, _Tp, allocator<_Tp> > _M_end_of_storage;
+protected:                                                 // as in STLport 4.6
     void _M_clear();
     void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, size_t __fill_len, bool __atend = false);
 };
@@ -39,18 +40,21 @@ template <> void vector<P>::_M_clear()
     free(_M_start);
 }
 }
+struct CTestVector : std::vector<P> {
+    void Overflow(P* position, const P& x, const std::__false_type& tag, size_t fill_len, bool atend) { _M_insert_overflow(position, x, tag, fill_len, atend); }
+};
 int main()
 {
     CDefPointeeBase a, b, c; a.m_refCount = b.m_refCount = 0; c.m_refCount = 1;
-    std::vector<P> v;
+    CTestVector v;
     v._M_start = (P*)malloc(2 * sizeof(P)); v._M_finish = v._M_start + 2; v._M_end_of_storage._M_data = v._M_start + 2;
     v._M_start[0].Object = &a; v._M_start[1].Object = &b; a.m_refCount = b.m_refCount = 1;
     P x; x.Object = &c;
     std::__false_type tag;
-    v._M_insert_overflow(v._M_finish, x, tag, 1, true);                    // push_back growth
+    v.Overflow(v._M_finish, x, tag, 1, true);                    // push_back growth
     bool ok = std::g_clears == 1 && v._M_finish - v._M_start == 3 && v._M_end_of_storage._M_data - v._M_start == 4
         && v._M_start[0].Object == &a && v._M_start[2].Object == &c && a.m_refCount == 1 && c.m_refCount == 2;
-    v._M_insert_overflow(v._M_start + 1, x, tag, 3, false);                // middle insert of 3
+    v.Overflow(v._M_start + 1, x, tag, 3, false);                // middle insert of 3
     ok = ok && std::g_clears == 2 && v._M_finish - v._M_start == 6 && v._M_end_of_storage._M_data - v._M_start == 6
         && v._M_start[0].Object == &a && v._M_start[1].Object == &c && v._M_start[3].Object == &c
         && v._M_start[4].Object == &b && v._M_start[5].Object == &c && a.m_refCount == 1 && b.m_refCount == 1 && c.m_refCount == 5;

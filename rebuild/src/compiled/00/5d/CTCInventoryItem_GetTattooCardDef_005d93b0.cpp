@@ -12,61 +12,40 @@
 // Shape: a CDefPointer copy of the thing's def (the copy constructor's null test is shared with `if (def)`),
 // a null out-pointer local filled by GetSubDef, `return out` (the result copy's addref and the local's
 // release fold into `inc edx ; mov eax,edx ; dec eax`), else `return CDefPointer()`; the def copy is released last.
-struct CDefBase {
-    virtual void v00();
-    virtual void Destroy();                // slot 1
-    long m_count;                          // +4
-    void Release()
-    {
-        if (--m_count == 0)
-            Destroy();
-    }
-};
-
-class CTattooDef;
-template <class T> class CDefPointer { public:        // CDefPointer<const CTattooDef>; the def is reached through CDefBase
-    CDefBase* m_p;
-    CDefPointer() : m_p(0) { }
-    CDefPointer(CDefBase* p) : m_p(p) { if (m_p) ++m_p->m_count; }
-    CDefPointer(const CDefPointer& other) : m_p(other.m_p) { if (m_p) ++m_p->m_count; }
-    ~CDefPointer()
-    {
-        if (m_p)
-            m_p->Release();
-    }
-    operator bool() const { return m_p != 0; }
-};
-
-class CDefClassBase : public CDefBase { public:
-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x005B1EFC GetSubDef<CTattooDef> (Ego_r.pdb member template)
-};
-
-class CThing { public:
-    unsigned char  _pad00[0x70];
-    CDefClassBase* m_pDef;                 // +0x70 (retail; CDefPointer<CThingDef>)
-};
-
-class CTCInventoryItem { public:
-    void*   __vftable;                     // +0x00
-    CThing* m_pThing;                      // +0x04
-    CDefPointer<const CTattooDef> GetTattooCardDef() const;
-};
-
-#pragma auto_inline(off)
-template <> bool CDefClassBase::GetSubDef<CTattooDef>(CDefPointer<const CTattooDef>* out) const   // same-TU stand-in for 0x005B1EFC: fills only the out-pointer
-{
-    out->m_p = const_cast<CDefClassBase*>(this);
-    return true;
-}
-#pragma auto_inline(on)
+// B_SH_TATTOO (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; 0x005B1EFC is called with its real body.
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CTATTOODEF_SIZE_BODY
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGBASEDEF
+#define FABLE_RETAIL_CTATTOODEF
+#define FABLE_RETAIL_CTATTOODEF_TYPENAME
+#define FABLE_RETAIL_CTCINVENTORYITEM
+#define FABLE_RETAIL_CTCINVENTORYITEM_CARDDEFS
+#define FABLE_RETAIL_CTCINVENTORYITEM_INSTANCE_TATTOOCARDDEF
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CTattooDef.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CTCInventoryItem.h"
 
 CDefPointer<const CTattooDef> CTCInventoryItem::GetTattooCardDef() const
 {
-    CDefPointer<const CTattooDef> def(m_pThing->m_pDef);
-    if (def) {
-        CDefPointer<const CTattooDef> out;
-        if (((CDefClassBase*)def.m_p)->GetSubDef(&out))
-            return out;
+    CDefPointer<const CThingBaseDef> def(ParentThing->GetPBaseDef());
+    if (!def.IsNull()) {
+        CDefPointer<const CTattooDef> card_def;
+        if (def->GetSubDef(&card_def))
+            return card_def;
     }
     return CDefPointer<const CTattooDef>();
 }

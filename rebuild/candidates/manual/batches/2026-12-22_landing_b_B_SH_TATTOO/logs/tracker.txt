@@ -1,0 +1,15 @@
+moves 12 expected 12
+
+MOVE	005b1479	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@@std@@YIPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@00ABU__false_type@0@@Z
+MOVE	005b149f	split_unknown	->	agree_std	1	??$__uninitialized_fill_n@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@IV1@@std@@YIPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@IABV1@ABU__false_type@0@@Z
+MOVE	005b3325	split_fixable	->	agree_pdb	1	?push_back@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAEXABV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
+MOVE	0071de20	split_fixable	->	agree_pdb	1	?GetTattooThings@CTCHeroMorph@@QBEXAAV?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@@Z
+MOVE	0071fa60	split_unknown	->	agree_std	1	??$__copy@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@H@std@@YIPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	00720270	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@PAU12@@std@@YIPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@PAU10@00ABU__false_type@0@@Z
+MOVE	00720310	split_unknown	->	agree_std	1	??$__uninitialized_fill_n@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@IU12@@std@@YIPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@PAU10@IABU10@ABU__false_type@0@@Z
+MOVE	00720810	split_unknown	->	agree_std	1	?erase@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAEPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV3@@Z
+MOVE	00721240	split_fixable	->	agree_pdb	1	?reserve@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAEXI@Z
+MOVE	00721600	split_unknown	->	agree_pdb	1	?clear@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAEXXZ
+MOVE	00721d30	agree_descriptive	->	agree_pdb	1	??4?$back_insert_iterator@V?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@@std@@QAEAAV01@ABV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
+MOVE	008e7040	split_unknown	->	split_fixable	2	?IsAbilityValid@CMeleeCombatAbilityDef@@QAE_NPAVCThingCreatureBase@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

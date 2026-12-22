@@ -25,8 +25,9 @@ public:
     typedef size_t size_type;
     T* _M_start; T* _M_finish;
     _STLP_alloc_proxy<T*, T, Alloc> _M_end_of_storage;
-    void _M_insert_overflow(iterator pos, const T& x, const __false_type&, size_type fill_len, bool atend);
     void push_back(const T& x);
+protected:                                                 // as in STLport 4.6
+    void _M_insert_overflow(iterator pos, const T& x, const __false_type&, size_type fill_len, bool atend);
 };
 static int g_over; static const void* g_pos; static const void* g_x; static size_t g_fill; static bool g_atend;
 template <> void vector<P>::_M_insert_overflow(iterator pos, const P& x, const __false_type&, size_type fill_len, bool atend)

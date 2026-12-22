@@ -1,0 +1,5 @@
+0042af3c	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
+005b1efc	??$GetSubDef@VCTattooDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTattooDef@@@@@Z
+005b3325	?push_back@CThingDefVector@@QAEXABV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
+00720810	?erase@CThingDefVector@@QAEPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV2@@Z
+00721600	?clear@CThingDefVector@@QAEXXZ

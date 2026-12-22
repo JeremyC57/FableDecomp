@@ -1,0 +1,7 @@
+selection	2	2	same
+size	68	68	same
+value	0	0	same
+bytes	2633d1d1ee63a09e0fdc06dc2c943a73e98b87b7	2633d1d1ee63a09e0fdc06dc2c943a73e98b87b7	same
+relocs	1	1	same
+  reloc	+3a	type 20	?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@IAEXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@ABV3@ABU__false_type@2@I_N@Z
+IDENTICAL

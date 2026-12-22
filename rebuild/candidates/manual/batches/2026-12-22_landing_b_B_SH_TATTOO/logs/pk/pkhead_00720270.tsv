@@ -1,0 +1,5 @@
+# leaf ?__uninitialized_copy@std@@YIPAUSColouredRecord18@FableCopy_00720270@@PBU23@0PAU23@ABU__false_type@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Set@CRGBColour@FableCopy_00720270@@QAEXEEEE@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??0CRGBColour@FableCopy_00720270@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	107	-	n	n	??0SColouredRecord18@FableCopy_00720270@@QAE@ABU01@@Z

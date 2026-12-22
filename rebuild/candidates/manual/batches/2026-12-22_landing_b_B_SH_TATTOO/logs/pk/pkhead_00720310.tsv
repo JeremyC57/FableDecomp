@@ -1,0 +1,5 @@
+# leaf ?__uninitialized_fill_n@std@@YIPAUSElem@@PAU2@KABU2@ABU__false_type@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Set@SColour@@QAEXEEEE@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??0SColour@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	107	-	n	n	??0SElem@@QAE@ABU0@@Z

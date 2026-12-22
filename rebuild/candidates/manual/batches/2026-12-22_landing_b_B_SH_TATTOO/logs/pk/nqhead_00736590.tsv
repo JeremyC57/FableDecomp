@@ -1,0 +1,3 @@
+00737cf0	?Move@@YIPAUCDefPointer@@PAU1@00ABUSMoveTag@@_N@Z
+00738c20	?DestroyRange@@YIXPAUCDefPointer@@0ABUSAllocatorTag@@@Z
+00739bc0	?_M_insert_overflow@CDefPointerVector@@QAEXPAUCDefPointer@@ABU2@ABU__false_type@@K_N@Z

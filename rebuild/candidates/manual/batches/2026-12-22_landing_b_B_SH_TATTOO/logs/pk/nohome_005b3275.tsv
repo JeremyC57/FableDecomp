@@ -1,0 +1,8 @@
+??$_Construct@V?$CDefPointer@$$CBVCThingBaseDef@@@@V1@@std@@YAXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@ABV1@@Z
+??$max@I@std@@YAABIABI0@Z
+??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?_M_set@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@IAEXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@00@Z
+?allocate@?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@QAEPAV?$CDefPointer@$$CBVCThingBaseDef@@@@IPBX@Z
+?size@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QBEIXZ

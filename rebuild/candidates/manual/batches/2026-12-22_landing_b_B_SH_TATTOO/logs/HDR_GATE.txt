@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/5b/stdvectorCDefPointerconstCThingBaseDef_Mclear_005b31ec_test.cpp: new local class CTestVector (no shared header)
+NOTE	rebuild/tests/00/5b/stdvectorCDefPointerconstCThingBaseDef_Minsertoverflow_005b3275_test.cpp: new local class CTestVector (no shared header)

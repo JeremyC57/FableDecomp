@@ -1,0 +1,2 @@
+OUTSIDE	0x005B149F new self (pickany) v 0x007688B0 (pickany): ??$__uninitialized_fill_n@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@IV1@@std@@YIPAV?$CDefPointer@$$CBVCThingBaseD [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x007688B0's own copy at HEAD: pre-existing, listed; unreferenced]
+OUTSIDE	0x005B149F new self (pickany) v 0x0076B950 (pickany): ??$__uninitialized_fill_n@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@IV1@@std@@YIPAV?$CDefPointer@$$CBVCThingBaseD [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x0076B950's own copy at HEAD: pre-existing, listed; unreferenced]

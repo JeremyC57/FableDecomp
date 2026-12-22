@@ -1,0 +1,7 @@
+selection	2	2	same
+size	71	71	same
+value	0	0	same
+bytes	3bc882d89ee8c1c3f8d3493267ac68164f284f63	3bc882d89ee8c1c3f8d3493267ac68164f284f63	same
+relocs	1	1	same
+  reloc	+1b	type 20	??$__copy@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@H@std@@YIPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+IDENTICAL

@@ -1,0 +1,9 @@
+??0CDefPointer@@QAE@ABU0@@Z
+??0SAllocatorTag@@QAE@XZ
+??0SMoveTag@@QAE@XZ
+??0__false_type@@QAE@XZ
+??1CDefPointer@@QAE@XZ
+??CCDefPointer@@QBEPAVCMeleeCombatAbilityDef@@XZ
+?clear@CDefPointerVector@@QAEXXZ
+?erase@CDefPointerVector@@QAEXPAUCDefPointer@@0@Z
+?push_back@CDefPointerVector@@QAEXABUCDefPointer@@@Z

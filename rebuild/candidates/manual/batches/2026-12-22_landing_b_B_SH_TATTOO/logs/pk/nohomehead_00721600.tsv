@@ -1,0 +1,7 @@
+??0__false_type@@QAE@XZ
+??0random_access_iterator_tag@@QAE@XZ
+?_Destroy@@YAXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@0@Z
+?__copy_ptrs@@YAPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PBV1@0PAV1@ABU__false_type@@@Z
+?begin@CDefPointerVector@@QAEPAV?$CDefPointer@$$CBVCThingBaseDef@@@@XZ
+?end@CDefPointerVector@@QAEPAV?$CDefPointer@$$CBVCThingBaseDef@@@@XZ
+?erase@CDefPointerVector@@QAEPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV2@0@Z

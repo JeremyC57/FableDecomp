@@ -12,78 +12,66 @@
 // Layout: PDB CTCObjectAugmentations: PDef +0x0C (CDefPointer<const CObjectAugmentationsDef>, one word),
 //   LoadedFromSaveGame +0x10, Augmentations +0x14 (STLport vector, 12 bytes in retail).
 //   CObjectAugmentationsDef: NumberOfSlots +0x28, MaximumNumberOfSlots +0x2C.
-namespace std {
-struct __false_type { __false_type() { } };
-}
-
-class CDefPointeeBase { public:
-    virtual void v00();
-    virtual void Destroy() const;
-    mutable unsigned long m_count;                // +0x04
-};
-
-class CThingBaseDef : public CDefPointeeBase {
-};
-
-class CObjectAugmentationsDef : public CDefPointeeBase {
-public:
-    unsigned char _pad08[0x28 - 0x08];
-    long NumberOfSlots;                           // +0x28
-    long MaximumNumberOfSlots;                    // +0x2C
-};
-
-template <class T> class CDefPointer {
-public:
-    T* Object;                                    // +0x00
-    CDefPointer() : Object(0) { }
-    CDefPointer(const CDefPointer& other) : Object(other.Object)
-    {
-        if (Object)
-            ++Object->m_count;
-    }
-    T* operator->() const { return Object; }
-};
-
-template <class T> inline void* operator new(unsigned int, T* place) { return place; }
-
-namespace std {
-template <class _Tp> class vector {
-public:
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _Tp* _M_end_of_storage;
-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
-    void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&,
-                            unsigned int __fill_len, bool __atend = false);   // 0x005B3275
-    void push_back(const _Tp& __x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            new (_M_finish) _Tp(__x);
-            ++_M_finish;
-        } else
-            _M_insert_overflow(_M_finish, __x, __false_type(), 1UL, true);
-    }
-};
-}
-
-class CTCBase { public:
-    virtual void v00();
-    void* ParentThing;                            // +0x04
-    unsigned char _base08[4];
-};
-
-class CTCObjectAugmentations : public CTCBase {
-public:
-    CDefPointer<const CObjectAugmentationsDef> PDef;                 // +0x0C
-    bool LoadedFromSaveGame;                                         // +0x10
-    std::vector<CDefPointer<const CThingBaseDef> > Augmentations;  // +0x14
-    long GetNumberOfSlots() const { return (long)Augmentations.size(); }
-    long GetMaximumNumberOfSlots() const { return PDef->MaximumNumberOfSlots; }
-    void AddNewSlot();
-};
+// B_SH_TATTOO (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; 0x005B3275 is called by its own name.
+#define FABLE_RETAIL_CTCOBJECTAUGMENTATIONS_MEMBERS
+#define FABLE_RETAIL_CTCOBJECTAUGMENTATIONS_SLOTS
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
+#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
+#define FABLE_RETAIL_STLP_DESTROY_FASTCALL
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#define FABLE_RETAIL_STLP_PASS22_FLARE_ABI
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_COPY
+#define FABLE_RETAIL_STLP_COPY_NOINLINE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_NOINLINE
+#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CTATTOODEF
+#define FABLE_RETAIL_CTATTOODEF_TYPENAME
+#define FABLE_RETAIL_CTATTOODEF_MEMBERS
+#define FABLE_RETAIL_STLP_SET
+#define FABLE_RETAIL_CTCHEROMORPH
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+#define FABLE_RETAIL_HERO_MORPH_SERIALISE_PASS29
+#define FABLE_RETAIL_CTCHEROMORPH_TATTOO_CHANGE_MEMBERS
+#define FABLE_RETAIL_CTCHEROMORPH_ADDTATTOO
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CTATTOODEF_SIZE_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#include "fable_compiler.h"
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CTattooDef.h"
+#include "engine/CGameDefinitionManager.h"
+#include "stlport/fable_map.h"
+#include "engine/CThing.h"
+#include "engine/CWorld.h"
+#include "engine/CTCHeroMorph.h"
+#include "engine/CTCHeroMorph_SerialiseOwners.h"
+#include "engine/CObjectAugmentationsDef.h"
+#include "engine/CTCObjectAugmentations.h"
 
 void CTCObjectAugmentations::AddNewSlot()
 {
-    if (GetNumberOfSlots() < GetMaximumNumberOfSlots())
+    if ((long)Augmentations.size() < PDef->MaximumNumberOfSlots)   // GetNumberOfSlots() < GetMaximumNumberOfSlots(), expanded in retail
         Augmentations.push_back(CDefPointer<const CThingBaseDef>());
 }

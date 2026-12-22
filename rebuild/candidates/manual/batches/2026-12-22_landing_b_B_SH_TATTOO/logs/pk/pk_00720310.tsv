@@ -1,0 +1,3 @@
+# leaf ??$__uninitialized_fill_n@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@IU12@@std@@YIPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@PAU10@IABU10@ABU__false_type@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Initialise@CRGBColour@@QAEXEEEE@Z
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceUninitializedFillN@?A0x852c9cf8@@YAP6IPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@PAU23@IABU23@ABU__false_type@3@@ZXZ

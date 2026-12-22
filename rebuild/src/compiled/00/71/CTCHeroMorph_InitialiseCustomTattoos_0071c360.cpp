@@ -1,5 +1,5 @@
 // CTCHeroMorph::InitialiseCustomTattoos() -- copy the five custom tattoo cards' tattoo files (face, chest, back, arms, legs) into the profile's save directory, then copy the custom tattoo tutorial text there when it is missing and the disk has room
-// Leaf: ?InitialiseCustomTattoos@CTCHeroMorph
+// Leaf: ?InitialiseCustomTattoos@CTCHeroMorph@@IBEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0071C360, 1068 bytes, `ret`.
 // Callees: CTCBase::GetDefinitionManager 0x006869D0, CDefinitionManager::GetPDefFromInstantiationName 0x009ADA40 (hidden result),
 //   CDefClassBase::GetSubDef<CTattooDef> 0x005B1EFC (manifest label is a propagated instantiation name), CTattooDef::
@@ -7,21 +7,42 @@
 //   PathExists 0x00999230, IsRoomForFile 0x00999AB0, CDiskFileWin32 0x0099AD80 (landed CopyCustomTattooToUserDir model),
 //   CopyFileW 0x00998E70.
 // Data: L"Custom Tattoo Tutorial.txt" 0x01265BC0.
-#include <stddef.h>
-class CWideStringData;
-class CWideString { public:
-    CWideStringData* PStringData;
-    ~CWideString();                                         // 0x0099B510
-};
-CWideString __fastcall operator+(const CWideString& a, const wchar_t* b);            // 0x0099BF30
-namespace NResourceDirectoryNames {
-CWideString __fastcall GetTattooUserDir();                  // 0x0041A650 (My Documents + L"My Games\\Fable\\" + L"Tattoos\\")
-CWideString __fastcall GetTattooDataDir();                  // 0x0041A6A0 (L"Data\\Tattoos\\")
-}
-class CBaseClassNonCopyable {
-protected:
-    virtual ~CBaseClassNonCopyable();                                               // 0x0099A300
-};
+// B_SH_TATTOO (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; 0x005B1EFC is called with its real body. The CAFile and CDiskFileWin32 models stay.
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CTATTOODEF_SIZE_BODY
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CTATTOODEF
+#define FABLE_RETAIL_CTATTOODEF_TYPENAME
+#define FABLE_RETAIL_CTATTOODEF_MEMBERS
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_SET
+#define FABLE_RETAIL_CTCHEROMORPH
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+#define FABLE_RETAIL_HERO_MORPH_SERIALISE_PASS29
+#define FABLE_RETAIL_CTATTOODEF_COPYCUSTOMTATTOO
+#define FABLE_RETAIL_HERO_ACTIVATE_PASS33
+#define FABLE_RETAIL_NRESOURCEDIRECTORYNAMES_TATTOODIRS
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#include "fable_string.h"
+#include "fable_resource_directories.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CTattooDef.h"
+#include "engine/CGameDefinitionManager.h"
+#include "stlport/fable_map.h"
+#include "engine/CTCHeroMorph.h"
+
 class CAFile : public CBaseClassNonCopyable {
 public:
     static bool __fastcall PathExists(const CWideString&);                 // 0x00999230
@@ -42,126 +63,35 @@ class CDiskFileWin32 : public CAFile { public:                             // vt
     ~CDiskFileWin32() { Close(); }
 };
 
-class CCharStringData;
-class CCharString { public:
-    CCharStringData* PStringData;
-    CCharString(const char* s, long len = -1);              // 0x0099EBF0
-    ~CCharString();                                         // 0x0099EAE0
-};
-
-struct CDefVirtual {
-    virtual void v00();
-    virtual void Destroy();                                 // slot 1
-};
-struct CRefCounted {
-    long m_count;
-    void DecRef() { --m_count; }
-    long GetRefCount() const { return m_count; }
-};
-struct CDefBase : CDefVirtual, CRefCounted {
-    void AddRef() { ++m_count; }
-    void Release()
-    {
-        if (--m_count == 0)
-            Destroy();
-    }
-    void ReleaseTemporary()
-    {
-        DecRef();
-        if (GetRefCount() == 0)
-            Destroy();
-    }
-};
-template<class T> class CDefPointer;
-class CDefClassBase;
-template<> class CDefPointer<const CDefClassBase> { public:   // the manager's by-value lookup result (released and cleared)
-    CDefBase* m_p;
-    ~CDefPointer()
-    {
-        if (m_p) {
-            m_p->ReleaseTemporary();
-            m_p = 0;
-        }
-    }
-};
-class CTattooDef;
-template<class T> class CDefPointer { public:
-    CDefBase* m_p;
-    CDefPointer() : m_p(0) { }
-    CDefPointer(const CDefPointer<const CDefClassBase>& o) : m_p(o.m_p) { if (m_p) m_p->AddRef(); }
-    ~CDefPointer() { if (m_p) m_p->Release(); }
-    T* operator->() const { return static_cast<T*>(m_p); }
-    operator bool() const { return m_p != 0; }
-};
-class CDefClassBase : public CDefBase { public:
-    template<class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x005B1EFC GetSubDef<CTattooDef> (pushes "CTattooDef")
-};
-class CTattooDef : public CDefClassBase { public:
-    bool CopyCustomTattooToUserDir() const;                 // 0x0071B840
-};
-void* FindSubDef(const CDefClassBase* def);
-void ReleaseDef(void* def);
-#pragma auto_inline(off)
-// Same-TU stand-in for GetSubDef (retail's body is out of line; landed AddTattoo 0x0071DA70 model): it reads the old out pointer and
-// stores the new one like CDefPointer::operator=, so VC7.1 knows the out pointer's address does not escape the call.
-template<> __declspec(noinline) bool CDefClassBase::GetSubDef<CTattooDef>(CDefPointer<const CTattooDef>* out) const
-{
-    void* def = FindSubDef(this);
-    if (!def)
-        return false;
-    void* old = *(void**)out;
-    if (old != def) {
-        if (old)
-            ReleaseDef(old);
-        *(void**)out = def;
-    }
-    return true;
-}
-#pragma auto_inline(on)
-class CDefinitionManager { public:
-    CDefPointer<const CDefClassBase> GetPDefFromInstantiationName(const CCharString& name) const;   // 0x009ADA40 (Ego_r QBE)
-};
-class CGameDefinitionManager : public CDefinitionManager { public: };   // RTTI CGameDefinitionManager : CDefinitionManager
-class CThing;
-class CTCBase { public:                                     // the component base (members this row reads)
-    virtual ~CTCBase();
-    CThing* ParentThing;                                    // +0x04
-protected:
-    const CGameDefinitionManager& GetDefinitionManager() const;   // 0x006869D0 (Ego_r.pdb / FableWin.pdb IBE)
-};
-class CTCHeroMorph : public CTCBase {
-protected:
-    void InitialiseCustomTattoos() const;                   // Ego_r.pdb ?InitialiseCustomTattoos@CTCHeroMorph@@IBEXXZ
-};
 
 void CTCHeroMorph::InitialiseCustomTattoos() const
 {
-    CDefPointer<CDefClassBase> face = GetDefinitionManager().GetPDefFromInstantiationName("OBJECT_TATTOO_CARD_FACE_CUSTOM_01");
-    if (face) {
+    CDefPointer<const CThingBaseDef> face = GetDefinitionManager().GetPDefFromInstantiationName("OBJECT_TATTOO_CARD_FACE_CUSTOM_01");
+    if (!face.IsNull()) {
         CDefPointer<const CTattooDef> tattoo;
         face->GetSubDef(&tattoo);
         tattoo->CopyCustomTattooToUserDir();
     }
-    CDefPointer<CDefClassBase> chest = GetDefinitionManager().GetPDefFromInstantiationName("OBJECT_TATTOO_CARD_CHEST_CUSTOM_01");
-    if (chest) {
+    CDefPointer<const CThingBaseDef> chest = GetDefinitionManager().GetPDefFromInstantiationName("OBJECT_TATTOO_CARD_CHEST_CUSTOM_01");
+    if (!chest.IsNull()) {
         CDefPointer<const CTattooDef> tattoo;
         chest->GetSubDef(&tattoo);
         tattoo->CopyCustomTattooToUserDir();
     }
-    CDefPointer<CDefClassBase> back = GetDefinitionManager().GetPDefFromInstantiationName("OBJECT_TATTOO_CARD_BACK_CUSTOM_01");
-    if (back) {
+    CDefPointer<const CThingBaseDef> back = GetDefinitionManager().GetPDefFromInstantiationName("OBJECT_TATTOO_CARD_BACK_CUSTOM_01");
+    if (!back.IsNull()) {
         CDefPointer<const CTattooDef> tattoo;
         back->GetSubDef(&tattoo);
         tattoo->CopyCustomTattooToUserDir();
     }
-    CDefPointer<CDefClassBase> arms = GetDefinitionManager().GetPDefFromInstantiationName("OBJECT_TATTOO_CARD_ARMS_CUSTOM_01");
-    if (arms) {
+    CDefPointer<const CThingBaseDef> arms = GetDefinitionManager().GetPDefFromInstantiationName("OBJECT_TATTOO_CARD_ARMS_CUSTOM_01");
+    if (!arms.IsNull()) {
         CDefPointer<const CTattooDef> tattoo;
         arms->GetSubDef(&tattoo);
         tattoo->CopyCustomTattooToUserDir();
     }
-    CDefPointer<CDefClassBase> legs = GetDefinitionManager().GetPDefFromInstantiationName("OBJECT_TATTOO_CARD_LEGS_CUSTOM_01");
-    if (legs) {
+    CDefPointer<const CThingBaseDef> legs = GetDefinitionManager().GetPDefFromInstantiationName("OBJECT_TATTOO_CARD_LEGS_CUSTOM_01");
+    if (!legs.IsNull()) {
         CDefPointer<const CTattooDef> tattoo;
         legs->GetSubDef(&tattoo);
         tattoo->CopyCustomTattooToUserDir();

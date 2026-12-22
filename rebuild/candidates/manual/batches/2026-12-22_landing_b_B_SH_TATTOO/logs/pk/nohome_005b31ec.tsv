@@ -1,0 +1,4 @@
+??$_Destroy@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@YAXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@0@Z
+??$__destroy@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@V1@@std@@YAXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@00@Z
+??0__false_type@std@@QAE@XZ
+?deallocate@?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@QAEXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@I@Z

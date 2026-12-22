@@ -46,6 +46,11 @@ public:
     float         Goodstrength;                                          // +0x5c
     bool IsConflicting(const CTattooDef& other) const;                   // 0x0059B679
 #endif
+#ifdef FABLE_RETAIL_CTATTOODEF_COPYCUSTOMTATTOO
+    // Nested opt-in (row 0x0071C360 CTCHeroMorph::InitialiseCustomTattoos): ?CopyCustomTattooToUserDir@CTattooDef@@QBE_NXZ (the landed row
+    // 0x0071B840). Declaration only; no layout change.
+    bool CopyCustomTattooToUserDir() const;                              // 0x0071B840
+#endif
 #ifdef FABLE_RETAIL_CTATTOODEF_TYPEBALANCED
     // Nested opt-in (chunk 2036, row 0x005841F9 CTCInventory::GetItemDescription): Ego_r.pdb
     // ?GetTypeBalancedAttractiveness / Scariness / Goodstrength@CTattooDef@@QBEMABV?$vector@VCAppearanceModifierScalingDef@@..@Z,

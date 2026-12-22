@@ -18,7 +18,18 @@
 //   each tattoo def handle in a callee-saved (ebx) for its Permanent test and release (`mov ebx,[ebp-4]` once, `dec [ebx+4]`) and the zero
 //   constant out of ebx -- the "three-way allocation cycle" the local-model draft was parked on. The second loop is the same
 //   `count < tattoos_backup.size()` index loop; VC7.1 makes it the count-down pointer walk retail has.
+// B_SH_TATTOO (2026-12-22): the copies this file shows of the Tattoos vector helpers take the bodies of their size-mode homes (engine/CTCHeroMorph_SerialiseOwners.h).
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
+#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
+#define FABLE_RETAIL_STLP_DESTROY_FASTCALL
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#define FABLE_RETAIL_STLP_PASS22_FLARE_ABI
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
+#define FABLE_RETAIL_STLP_VECTOR
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
@@ -98,6 +109,12 @@
 #include "engine/CTCAppearanceMorphBase.h"
 #include "engine/CDisplayEngine.h"
 #include "stlport/fable_map.h"
+// The copies this file shows of the Tattoos vector helpers take the bodies of their size-mode homes.
+#pragma optimize("", on)
+#define FABLE_RETAIL_HERO_MORPH_SERIALISE_PASS29
+#include "engine/CTCHeroMorph_SerialiseOwners.h"
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 
 void CTCInventoryTrade::ApplyTattooCard(long tattoo_card_def_index)
 {

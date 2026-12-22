@@ -1,0 +1,14 @@
+# leaf ?UpdateUsableMeleeCombatAbilities@CTCCombat@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0CDefPointer@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1CDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCDefPointer@@QBEPAVCMeleeCombatAbilityDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SMoveTag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SAllocatorTag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NEQ	NEQ	00737cf0	a	strong	89	82	y	y	?Move@@YIPAUCDefPointer@@PAU1@00ABUSMoveTag@@_N@Z
+NEQ	NEQ	00738c20	a	strong	57	50	y	y	?DestroyRange@@YIXPAUCDefPointer@@0ABUSAllocatorTag@@@Z
+NEQ	NEQ	00739bc0	a	strong	236	245	y	y	?_M_insert_overflow@CDefPointerVector@@QAEXPAUCDefPointer@@ABU2@ABU__false_type@@K_N@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?erase@CDefPointerVector@@QAEXPAUCDefPointer@@0@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?clear@CDefPointerVector@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	?push_back@CDefPointerVector@@QAEXABUCDefPointer@@@Z
