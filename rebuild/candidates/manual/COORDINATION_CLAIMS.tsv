@@ -2754,3 +2754,5 @@ date	account	item	kind	status	note
 2026-12-22	B	rebuild/include/engine/CEnginePrimitiveHandle.h	naming	claimed	B_PRIMHANDLE_2: add-only opt-in FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_SETDATA_FORCEINLINE
 2026-12-22	B	00c1b9e0,00c1bb00,00c1bb80,00c1bba0,00c1bc90,00c1ba20	naming	released	to A (NE3): one kit does CSoundPlayParameters; sheet agents/B/state/STRONG/research/sheets/SOUNDPARAMS_GET
 2026-12-22	B	00cdff50,00d732a0,00e54990,00e57aa0	naming	claimed	B_SCRIPT_SLOTS_1: slot rows of the script class tables
+2026-12-22	B	rebuild/include/engine/CV_BookCollectingScript.h	naming	claimed	B_SCRIPT_SLOTS_1: add-only opt-in FABLE_RETAIL_CV_BOOKCOLLECTINGSCRIPT_OVERRIDES
+2026-12-22	B	rebuild/include/engine/CV_ArcheryCompetitionScript.h	naming	claimed	B_SCRIPT_SLOTS_1: add-only opt-in FABLE_RETAIL_CV_ARCHERYCOMPETITIONSCRIPT_REGISTERMAIN
