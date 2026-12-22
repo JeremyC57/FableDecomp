@@ -1,0 +1,3 @@
+symbol	reason
+?__uninitialized_copy@std@@YIPAU?$pair@JUSRecord14@FableCopy_0076f780@@@FableCopy_0076f780@@PBU23@0PAU23@ABU__false_type@@@Z	the old self of 0x0076F780; the text census greps `std::__uninitialized_copy` and hits 0x006FB1C0, a thin row without a census entry. In the symbol index of all landed objects only 0x0076F780, a row of this kit, has this spelling
+?__uninitialized_fill_n@std@@YIPAUSElem@@PAU2@KABU2@ABU__false_type@@@Z	the old self of 0x0076F7D0 and 0x009F6C90; the text census greps `std::__uninitialized_fill_n` and hits 0x006FB200, a thin row without a census entry. In the symbol index of all landed objects no object refers to this spelling; eight other rows define their own function under it, at their own addresses
