@@ -2849,3 +2849,4 @@ date	account	item	kind	status	note
 2026-12-22	B	rebuild/include/engine/CFloatLongReverbModule.h	naming	claimed	B_REVERB_3: add-only opt-ins, off by default
 2026-12-22	B	rebuild/include/engine/CFloatLongReverb.h	naming	claimed	B_REVERB_3: add-only opt-ins, off by default
 2026-12-22	B	rebuild/include/engine/CFloatReverbConstants.h	naming	claimed	B_REVERB_3: add-only opt-ins, off by default
+2026-12-22	B	00c69840	naming	claimed	B_REVERB_3: new row, constructor of CFloatReverbConstants
