@@ -1,0 +1,11 @@
+address	head_leaf	new_leaf	map_old	map_new
+00594be8	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	??1?$vector@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@2@@std@@QAE@XZ	?Consume_00594697@@YIXPAX0PAD@Z	??$__destroy_aux@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@0ABU__false_type@0@@Z
+00594c10	?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	?_M_clear@?$vector@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@2@@std@@IAEXXZ	?AutoTinyFinishRead_00594697@@YIXPAX0PAD@Z	??$__destroy_aux@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@0ABU__false_type@0@@Z
+00a5ee70	??_GCBankStateBlock@@UAEPAXI@Z	??_GCStreamingFontBankStateBlock@@UAEPAXI@Z
+00a5f290	??0CStreamingFontDataBank@@QAE@XZ	??0CStreamingFontDataBank@@QAE@XZ
+00a63320	??_GCBankStateBlock@@UAEPAXI@Z	??_GCFontBankStateBlock@@UAEPAXI@Z
+00a63630	??0CFontDataBank@@QAE@XZ	??0CFontDataBank@@QAE@XZ
+00bdfd80	??1CLocalDetailPrimitiveMesh@@UAE@XZ	??1CLocalDetailPrimitiveMesh@@UAE@XZ
+00dac4f0	?Init@CNOVI_Theresa@CQ_NewOakValeIntroScript@NScript@@EAEXXZ	?Init@CNOVI_Theresa@CQ_NewOakValeIntroScript@NScript@@EAEXXZ	??_7CBase@@6B@	??_7CBaseClass@@6B@
+00dac650	?Init@CNOVI_Guard@CQ_NewOakValeIntroScript@NScript@@EAEXXZ	?Init@CNOVI_Guard@CQ_NewOakValeIntroScript@NScript@@EAEXXZ	??_7CBase@@6B@	??_7CBaseClass@@6B@
+00db2a70	?Init@CNOVI_AffairWife@CQ_NewOakValeIntroScript@NScript@@EAEXXZ	?Init@CNOVI_AffairWife@CQ_NewOakValeIntroScript@NScript@@EAEXXZ	??_7CBase@@6B@	??_7CBaseClass@@6B@

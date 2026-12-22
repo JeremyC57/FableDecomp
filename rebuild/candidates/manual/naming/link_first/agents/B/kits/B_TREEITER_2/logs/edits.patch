@@ -1,0 +1,2141 @@
+diff --git a/rebuild/src/compiled/00/56/CRetailTreeIterator_Decrement_005662b0.cpp b/rebuild/src/compiled/00/56/CRetailTreeIterator_Decrement_005662b0.cpp
+index 094b529c0d1..01606281da2 100644
+--- a/rebuild/src/compiled/00/56/CRetailTreeIterator_Decrement_005662b0.cpp
++++ b/rebuild/src/compiled/00/56/CRetailTreeIterator_Decrement_005662b0.cpp
+@@ -1,39 +1,15 @@
+-// CRetailTreeIterator::Decrement() -- red-black tree iterator operator--: predecessor node
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005662B0, oracle length 79 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,ecx ; push edi ; mov edi,[eax] ; cmp byte ptr [edi],0 ; jne L ; mov ecx,[edi+4] ; cmp [ecx+4],edi ; jne L ; mov edi,[edi+0Ch] ; mov [eax],edi ; pop edi ; ret ; L: push esi ; mov esi,[edi+8] ; test esi,esi ; je P ; (descend right from the left child) ; mov [eax],esi ; pop esi ; pop edi ; ret ; P: (climb while node is its parent's left) ; pop esi ; mov [eax],edx ; pop edi ; ret
+-// Dinkumware-shaped `_Dec` on the retail node {flag, parent, left, right, value}: the head node
+-// (flag 0 and parent->parent == node) steps to its right child (the maximum); a node with a left
+-// child goes to the rightmost node of that subtree; otherwise it climbs while it is its parent's
+-// left child. Returns `*this`. Every instantiation emits a byte-identical copy; this file is the
+-// copy at this address. One of 72 bodies of this shape.
+-struct CRetailTreeIterator {
+-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* current;
+-    CRetailTreeIterator& Decrement();
+-};
+-
+-CRetailTreeIterator& CRetailTreeIterator::Decrement()
+-{
+-    node* p = current;
+-    if (p->flag == 0 && p->parent->parent == p)
+-        p = p->right;
+-    else if (p->left) {
+-        node* q = p->left;
+-        while (q->right)
+-            q = q->right;
+-        p = q;
+-    }
+-    else {
+-        node* q = p->parent;
+-        while (p == q->left) {
+-            p = q;
+-            q = q->parent;
+-        }
+-        p = q;
+-    }
+-    current = p;
+-    return *this;
+-}
+\ No newline at end of file
++// std map<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::vector<std::pair<float, CWideString> >> tree -- STLport 4.6 _tree.h iterator pre-decrement (_Rb_global::_M_decrement expanded)
++// Leaf: ??F?$_Rb_tree_iterator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@2@@std@@QAEAAU01@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005662B0, 79 bytes.
++// Identity: callers 0056a370 (binds this name) and insert_unique 0056a170
++// Model: the shared stlport/fable_map.h and the element type's shared header; the explicit instantiation emits the member as its own COMDAT.
++#include "fable_compiler.h"
++#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
++#include "engine/CTCHeroOnlineScoreboard.h"
++template std::_Rb_tree_iterator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString> > >, std::_Nonconst_traits<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString> > > > >& std::_Rb_tree_iterator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString> > >, std::_Nonconst_traits<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString> > > > >::operator--();
+diff --git a/rebuild/src/compiled/00/56/CRetailTreeIterator_Increment_00565d50.cpp b/rebuild/src/compiled/00/56/CRetailTreeIterator_Increment_00565d50.cpp
+index 2aa09e0b6d8..43b8e370fbf 100644
+--- a/rebuild/src/compiled/00/56/CRetailTreeIterator_Increment_00565d50.cpp
++++ b/rebuild/src/compiled/00/56/CRetailTreeIterator_Increment_00565d50.cpp
+@@ -1,35 +1,15 @@
+-// CRetailTreeIterator::Increment() -- red-black tree iterator operator++: successor node
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00565D50, oracle length 62 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,ecx ; mov edx,[eax] ; mov ecx,[edx+0Ch] ; test ecx,ecx ; je P ; (descend left from the right child) ; mov [eax],ecx ; ret ; P: push esi ; mov esi,[edx+4] ; (climb while node is its parent's right) ; cmp [edx+0Ch],esi ; je K ; mov [eax],esi ; pop esi ; ret ; K: mov [eax],edx ; pop esi ; ret
+-// Dinkumware-shaped `_Inc` on the retail node {flag, parent, left, right, value}: a node with a
+-// right child goes to the leftmost node of that subtree; otherwise it climbs while it is its
+-// parent's right child and steps to that parent unless it already is the node's right child (the
+-// end() case). Returns `*this`. Byte-identical per instantiation; this is the copy at this
+-// address. One of 14 bodies of this shape.
+-struct CRetailTreeIterator {
+-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* current;
+-    CRetailTreeIterator& Increment();
+-};
+-
+-CRetailTreeIterator& CRetailTreeIterator::Increment()
+-{
+-    node* p = current;
+-    if (p->right) {                       // descend: leftmost node of the right subtree (one variable, no helper)
+-        p = p->right;
+-        while (p->left)
+-            p = p->left;
+-    }
+-    else {
+-        node* q;
+-        while (p == (q = p->parent)->right)
+-            p = q;
+-        if (p->right != q)
+-            p = q;
+-    }
+-    current = p;
+-    return *this;
+-}
+\ No newline at end of file
++// std map<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::vector<std::pair<float, CWideString> >> tree -- STLport 4.6 _tree.h iterator pre-increment (_Rb_global::_M_increment expanded)
++// Leaf: ??E?$_Rb_tree_iterator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@2@@std@@QAEAAU01@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00565D50, 62 bytes.
++// Identity: only caller hinted insert_unique 0056a370 (landed, binds this name); Ego_r layout CTCHeroOnlineScoreboard.DownloadedClanScoreboard
++// Model: the shared stlport/fable_map.h and the element type's shared header; the explicit instantiation emits the member as its own COMDAT.
++#include "fable_compiler.h"
++#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
++#include "engine/CTCHeroOnlineScoreboard.h"
++template std::_Rb_tree_iterator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString> > >, std::_Nonconst_traits<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString> > > > >& std::_Rb_tree_iterator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString> > >, std::_Nonconst_traits<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString> > > > >::operator++();
+diff --git a/rebuild/src/compiled/00/56/stdRbtree_Minsert_0056a0a0.cpp b/rebuild/src/compiled/00/56/stdRbtree_Minsert_0056a0a0.cpp
+index 47433307597..8f285ab4c6a 100644
+--- a/rebuild/src/compiled/00/56/stdRbtree_Minsert_0056a0a0.cpp
++++ b/rebuild/src/compiled/00/56/stdRbtree_Minsert_0056a0a0.cpp
+@@ -1,5 +1,5 @@
+ // std::_Rb_tree::_M_insert(_Rb_tree_node_base* x, _Rb_tree_node_base* y, const value_type& v, _Rb_tree_node_base* w) -- (map<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, vector<pair<float, CWideString> > >) STLport 4.6 node insert: create a node for v, link it left or right of y, fix root / leftmost / rightmost, rebalance, count, return the iterator
+-// Leaf: ?_M_insert@?$_Rb_tree@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Select1st@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@U?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@4@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@2@0@Z
++// Leaf: ?_M_insert@?$_Rb_tree@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Select1st@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@U?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@4@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@2@0@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0056A0A0, 202 bytes (+ int3 padding to 208), thiscall `ret 14h` (the hidden
+ //   iterator result pointer first, then x, y, &v, w).
+ // Identity (proven): map<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, vector<pair<float, CWideString> > >; evidence: Ego_r.pdb CTCHeroOnlineScoreboard::DownloadedClanScoreboard (+0x60) is map<EOnlineScoreboardActivity, vector<pair<float, CWideString> > >; this body mallocs 0x20-byte nodes (enum key +0x10, the 12-byte vector +0x14), compares keys as signed dwords and copies the value through 0x00566CD0, the landed vector<pair<float, CWideString> >::vector(const vector&) (its own callee is __uninitialized_copy<pair<float, CWideString>*>); FableWin.pdb names map<EOnlineScoreboardActivity, vector<pair<float, CWideString> > > and its vector copy constructor; callers 0x0056A170 / 0x0056A370 are the map's insert_unique overloads.
+@@ -110,6 +110,7 @@ public:
+     }
+     static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(((_Link_type)__x)->_M_value_field); }
+ 
++private:
+     iterator _M_insert(_Base_ptr __x, _Base_ptr __y, const value_type& __v, _Base_ptr __w = 0);
+ };
+ template <class _Tp, class _Alloc = allocator<_Tp> > class vector {   // 12 bytes in retail
+diff --git a/rebuild/src/compiled/00/56/stdRbtree_insertunique_0056a370.cpp b/rebuild/src/compiled/00/56/stdRbtree_insertunique_0056a370.cpp
+index 573cd35525c..a4993c93697 100644
+--- a/rebuild/src/compiled/00/56/stdRbtree_insertunique_0056a370.cpp
++++ b/rebuild/src/compiled/00/56/stdRbtree_insertunique_0056a370.cpp
+@@ -8,272 +8,19 @@
+ //   `_Rb_tree::insert_unique(iterator, const value_type&)` with a signed (long / enum) 4-byte key at node +0x10.
+ // Callees (this instantiation): insert_unique(v) 0x0056A170 (pair result through a hidden pointer), _M_insert 0x0056A0A0,
+ //   iterator operator++ 0x00565D50 / operator-- 0x005662B0 (out of line, thiscall on the iterator).
+-// Model: family pass 2's G069 (the landed /O2 twin 0x00AD5030 retyped to a signed key): STLport 4.6 _Rb_tree /
+-//   _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> >; operator++ / operator-- carry same-TU `__declspec(noinline)`
+-//   bodies standing in for the out-of-line retail copies; _S_key reads `.first` directly (the _Select1st temporary makes
+-//   VC7.1 load the node key first).
+-extern "C" void* __cdecl malloc(unsigned int size);    // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+-inline void* operator new(unsigned int, void* p) { return p; }
+-class CTCHeroOnlineScoreboard {
+-public:
+-    enum EOnlineScoreboardActivity { ONLINE_SCOREBOARD_ACTIVITY_0 };
+-};
+-class CWideString { public: void* PStringData; };
+-
+-namespace std {
+-
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector {   // STLport 4.6 vector: 12 bytes
+-public:
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _Tp* _M_end_of_storage;
+-};
+-
+-
+-template <class _Tp, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
+-public:
+-    _Tp _M_data;
+-};
+-
+-template <class _T1, class _T2> struct pair {
+-    typedef _T1 first_type;
+-    typedef _T2 second_type;
+-    _T1 first;
+-    _T2 second;
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+-    template <class _U1, class _U2> pair(const pair<_U1, _U2>& __p) : first(__p.first), second(__p.second) { }
+-    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
+-};
+-
+-template <class _T1, class _T2>
+-inline bool __fastcall operator<(const pair<_T1, _T2>& __x, const pair<_T1, _T2>& __y)
+-{
+-    return __x.first < __y.first || (!(__y.first < __x.first) && __x.second < __y.second);
+-}
+-
+-template <class _Tp> struct less {
+-    bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
+-};
+-template <class _Tp> struct _Identity {
+-    const _Tp& operator()(const _Tp& __x) const { return __x; }
+-};
+-template <class _Pair> struct _Select1st {
+-    const typename _Pair::first_type& operator()(const _Pair& __x) const { return __x.first; }
+-};
+-
+-struct _Rb_tree_node_base {
+-    typedef bool _Color_type;
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    _Color_type _M_color;                               // +0x00
+-    _Base_ptr   _M_parent;                              // +0x04
+-    _Base_ptr   _M_left;                                // +0x08
+-    _Base_ptr   _M_right;                               // +0x0C
+-};
+-
+-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    _Value _M_value_field;                              // +0x10
+-};
+-
+-template <class _Dummy> class _Rb_global {
+-public:
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    static void __cdecl _Rebalance(_Base_ptr __x, _Base_ptr& __root);                         // 0x0042971D
+-    static _Base_ptr __cdecl _Rebalance_for_erase(_Base_ptr __z, _Base_ptr& __root,
+-                                                  _Base_ptr& __leftmost, _Base_ptr& __rightmost);   // 0x0042A34E
+-};
+-typedef _Rb_global<bool> _Rb_global_inst;
+-
+-struct _Rb_tree_base_iterator {
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    _Base_ptr _M_node;
+-    void _M_increment()
+-    {
+-        if (_M_node->_M_right != 0) {
+-            _M_node = _M_node->_M_right;
+-            while (_M_node->_M_left != 0)
+-                _M_node = _M_node->_M_left;
+-        }
+-        else {
+-            _Base_ptr __y = _M_node->_M_parent;
+-            while (_M_node == __y->_M_right) {
+-                _M_node = __y;
+-                __y = __y->_M_parent;
+-            }
+-            if (_M_node->_M_right != __y)
+-                _M_node = __y;
+-        }
+-    }
+-};
+-
+-template <class _Tp> struct _Nonconst_traits { typedef _Tp value_type; typedef _Tp& reference; typedef _Tp* pointer; };
+-template <class _Tp> struct _Const_traits { typedef _Tp value_type; typedef const _Tp& reference; typedef const _Tp* pointer; };
+-
+-template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
+-    typedef _Rb_tree_iterator<_Value, _Traits> _Self;
+-    typedef _Rb_tree_node<_Value>* _Link_type;
+-    _Rb_tree_iterator() { }
+-    _Rb_tree_iterator(_Link_type __x) { _M_node = __x; }
+-    _Rb_tree_iterator(const _Self& __it) { _M_node = __it._M_node; }
+-    typename _Traits::reference operator*() const { return _Link_type(_M_node)->_M_value_field; }
+-    __declspec(noinline) _Self& operator++() { _M_increment(); return *this; }   // out of line in retail (per instantiation)
+-    __declspec(noinline) _Self& operator--()           // out of line in retail (per instantiation)
+-    {
+-        if (_M_node->_M_color == false && _M_node->_M_parent->_M_parent == _M_node)
+-            _M_node = _M_node->_M_right;
+-        else if (_M_node->_M_left != 0) {
+-            _Base_ptr __y = _M_node->_M_left;
+-            while (__y->_M_right != 0)
+-                __y = __y->_M_right;
+-            _M_node = __y;
+-        }
+-        else {
+-            _Base_ptr __y = _M_node->_M_parent;
+-            while (_M_node == __y->_M_left) {
+-                _M_node = __y;
+-                __y = __y->_M_parent;
+-            }
+-            _M_node = __y;
+-        }
+-        return *this;
+-    }
+-    bool operator==(const _Self& __y) const { return _M_node == __y._M_node; }
+-    bool operator!=(const _Self& __y) const { return _M_node != __y._M_node; }
+-};
+-
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-class _Rb_tree {
+-public:
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    typedef _Rb_tree_node<_Value> _Node;
+-    typedef _Node* _Link_type;
+-    typedef _Key key_type;
+-    typedef _Value value_type;
+-    typedef _Rb_tree_iterator<value_type, _Nonconst_traits<value_type> > iterator;
+-    typedef _Rb_tree_iterator<value_type, _Const_traits<value_type> > const_iterator;
+-
+-    _STLP_alloc_proxy<_Link_type, allocator<_Node> > _M_header;   // +0x00
+-    unsigned int _M_node_count;                                    // +0x04
+-    _Compare     _M_key_compare;                                   // +0x08
+-
+-    _Link_type _M_allocate_node() { return (_Link_type)malloc(sizeof(_Node)); }
+-    void _M_deallocate_node(_Link_type __p) { if (__p != 0) free(__p); }
+-    _Link_type _M_create_node(const value_type& __x)
+-    {
+-        _Link_type __tmp = _M_allocate_node();
+-        new (&__tmp->_M_value_field) value_type(__x);
+-        return __tmp;
+-    }
+-    _Link_type _M_clone_node(_Link_type __x)
+-    {
+-        _Link_type __tmp = _M_create_node(__x->_M_value_field);
+-        __tmp->_M_color = __x->_M_color;
+-        __tmp->_M_left = 0;
+-        __tmp->_M_right = 0;
+-        return __tmp;
+-    }
+-    _Link_type& _M_root() const { return (_Link_type&)_M_header._M_data->_M_parent; }
+-    _Link_type& _M_leftmost() const { return (_Link_type&)_M_header._M_data->_M_left; }
+-    _Link_type& _M_rightmost() const { return (_Link_type&)_M_header._M_data->_M_right; }
+-    static _Link_type& _S_left(_Base_ptr __x) { return (_Link_type&)(__x->_M_left); }
+-    static _Link_type& _S_right(_Base_ptr __x) { return (_Link_type&)(__x->_M_right); }
+-    // map key access spelled directly: STLport's `_KeyOfValue()(_S_value(x))` temporary makes VC7.1 load the node key
+-    // before v.first (2 bytes longer); the map's _Select1st reads the same `.first`.
+-    static const _Key& _S_key(_Base_ptr __x) { return ((_Link_type)__x)->_M_value_field.first; }
+-
+-    iterator begin() { return iterator(_M_leftmost()); }
+-    iterator end() { return iterator(_M_header._M_data); }
+-
+-    iterator _M_insert(_Base_ptr __x, _Base_ptr __y, const value_type& __v, _Base_ptr __w = 0);
+-    _Link_type _M_copy(_Link_type __x, _Link_type __p);
+-    pair<iterator, bool> insert_unique(const value_type& __x);
+-    iterator insert_unique(iterator __position, const value_type& __x);
+-    unsigned int size() const { return _M_node_count; }
+-    _Base_ptr _M_lower_bound(const key_type& __k) const;
+-    void erase(iterator __position)
+-    {
+-        _Link_type __y = (_Link_type)_Rb_global_inst::_Rebalance_for_erase(__position._M_node,
+-            _M_header._M_data->_M_parent, _M_header._M_data->_M_left, _M_header._M_data->_M_right);
+-        __y->_M_value_field.~value_type();
+-        _M_deallocate_node(__y);
+-        --_M_node_count;
+-    }
+-};
+-
+-}   // namespace std
+-
+-namespace std {
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::iterator
+-_Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::insert_unique(iterator __position, const value_type& __v)
+-{
+-    if (__position._M_node == _M_header._M_data->_M_left) {   // begin()
+-        if (size() <= 0)
+-            return insert_unique(__v).first;
+-        if (_M_key_compare(_KeyOfValue()(__v), _S_key(__position._M_node)))
+-            return _M_insert(__position._M_node, __position._M_node, __v);
+-        else {
+-            bool __comp_pos_v = _M_key_compare(_S_key(__position._M_node), _KeyOfValue()(__v));
+-            if (__comp_pos_v == false)
+-                return __position;
+-            iterator __after = __position;
+-            ++__after;
+-            if (__after._M_node == _M_header._M_data)
+-                return _M_insert(0, __position._M_node, __v, __position._M_node);
+-            if (_M_key_compare(_KeyOfValue()(__v), _S_key(__after._M_node))) {
+-                if (_S_right(__position._M_node) == 0)
+-                    return _M_insert(0, __position._M_node, __v, __position._M_node);
+-                else
+-                    return _M_insert(__after._M_node, __after._M_node, __v);
+-            }
+-            else
+-                return insert_unique(__v).first;
+-        }
+-    }
+-    else if (__position._M_node == _M_header._M_data) {   // end()
+-        if (_M_key_compare(_S_key(_M_rightmost()), _KeyOfValue()(__v)))
+-            return _M_insert(0, _M_rightmost(), __v, __position._M_node);
+-        else
+-            return insert_unique(__v).first;
+-    }
+-    else {
+-        iterator __before = __position;
+-        --__before;
+-        bool __comp_v_pos = _M_key_compare(_KeyOfValue()(__v), _S_key(__position._M_node));
+-        if (__comp_v_pos && _M_key_compare(_S_key(__before._M_node), _KeyOfValue()(__v))) {
+-            if (_S_right(__before._M_node) == 0)
+-                return _M_insert(0, __before._M_node, __v, __before._M_node);
+-            else
+-                return _M_insert(__position._M_node, __position._M_node, __v);
+-        }
+-        else {
+-            iterator __after = __position;
+-            ++__after;
+-            bool __comp_pos_v = !__comp_v_pos;
+-            if (!__comp_v_pos)
+-                __comp_pos_v = _M_key_compare(_S_key(__position._M_node), _KeyOfValue()(__v));
+-            if ((!__comp_v_pos) && __comp_pos_v &&
+-                (__after._M_node == _M_header._M_data || _M_key_compare(_KeyOfValue()(__v), _S_key(__after._M_node)))) {
+-                if (_S_right(__position._M_node) == 0)
+-                    return _M_insert(0, __position._M_node, __v, __position._M_node);
+-                else
+-                    return _M_insert(__after._M_node, __after._M_node, __v);
+-            }
+-            else {
+-                if (__comp_v_pos == __comp_pos_v)
+-                    return __position;
+-                else
+-                    return insert_unique(__v).first;
+-            }
+-        }
+-    }
+-}
+-}   // namespace std
+-
+-typedef std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString> > > TValue;
+-typedef std::_Rb_tree<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, TValue, std::_Select1st<TValue>, std::less<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity >, std::allocator<TValue> > TTree;
+-template TTree::iterator TTree::insert_unique(TTree::iterator, const TValue&);
+\ No newline at end of file
++// Model: explicit instantiation of the shared stlport/fable_map.h on engine/CTCHeroOnlineScoreboard.h (form of the landed twins); the steps are
++//   out of line, 0x00565D50 / 0x005662B0, and equal to retail in this object.
++#include "fable_compiler.h"
++#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY
++#define FABLE_RETAIL_STLP_TREE_DEC_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_INC_OUTOFLINE
++#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
++#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
++#include "engine/CTCHeroOnlineScoreboard.h"
++template std::_Rb_tree_iterator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString> > >, std::_Nonconst_traits<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString> > > > > std::_Rb_tree<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString> > >, std::_Select1st<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString> > > >, std::less<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>, std::allocator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString> > > > >::insert_unique(std::_Rb_tree_iterator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString> > >, std::_Nonconst_traits<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString> > > > >, const std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString> > >&);
+diff --git a/rebuild/src/compiled/00/56/stdmaplongvectorpairlongCWideString_operator_0056a680.cpp b/rebuild/src/compiled/00/56/stdmaplongvectorpairlongCWideString_operator_0056a680.cpp
+index 8dc4915032d..507d587fd27 100644
+--- a/rebuild/src/compiled/00/56/stdmaplongvectorpairlongCWideString_operator_0056a680.cpp
++++ b/rebuild/src/compiled/00/56/stdmaplongvectorpairlongCWideString_operator_0056a680.cpp
+@@ -1,187 +1,22 @@
+-// std::map<long, vector<pair<long, CWideString> > >::operator[](const long& k) -- STLport map index: lower_bound, insert an empty entry vector when the key is absent, return the mapped vector
+-// Leaf: ??A?$map
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0056A680, 188 bytes, thiscall `ret 4`. The scoreboard map whose tree erase is
+-//   0x00569A80 (this chunk) and whose destructors are the landed 0x0056A320 / 0x0056A5C0. The catalog label
+-//   "Scoreboard_LookupOrCreateEntry" is descriptive.
+-// Callees: vector<pair<long, CWideString> >::vector(const vector&) @ 0x00566CD0 (the value_type's second member),
+-//   _Rb_tree::insert_unique(iterator, const value_type&) @ 0x0056A370 (iterator through the hidden pointer),
+-//   CWideString::~CWideString() @ 0x0099B510 and free @ 0x00BFEA14 (the value_type temporary's vector).
+-// Layout: STLport map {header node*, node count, comparator}; node colour +0, parent +4, left +8, right +0xC,
+-//   key +0x10, vector +0x14 (start/finish/end); 8-byte elements {long, CWideString}.
+-// Shape: the landed STLport operator[] (0x0047CB50): inline lower_bound (signed `jl`), `if (i == end() ||
+-//   key_comp()(k, i->first)) i = insert(i, value_type(k, _Tp())); return i->second;` -- the iterator by value
+-//   through its user copy ctor (`push ecx ; mov eax,esp`), the result homed in the dead `k` slot, the
+-//   duplicated return tail. The temporaries die in reverse order: the pair's vector inline (8-byte stride,
+-//   ~CWideString on elem+4, then free), then `_Tp()`, whose null members VC7.1 propagates (`xor edx,edx` held
+-//   from the lower_bound walk to the three stores; no destroy loop and no free). That propagation, and the
+-//   start/finish/result kept in edi/ebx/ebp across the destroy calls, need the copy ctor and insert_unique in
+-//   THIS TU and out of line, as retail's are (0x00566CD0, 0x0056A370 sit beside it): the temporaries'
+-//   addresses then do not escape. Use `__declspec(noinline)` here: `#pragma auto_inline(off)` (the 0x0047CB50
+-//   lever) also un-inlined the pair ctor in this TU (200 v 188). Both are stand-in bodies (rows elsewhere).
+-#include <stdlib.h>
+-#include <new>
+-
+-class CWideStringData;
+-class CWideString {
+-public:
+-    CWideStringData* PStringData;
+-    ~CWideString();                                         // 0x0099B510
+-};
+-
+-namespace std {
+-
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-
+-template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+-{
+-    for (; __first != __last; ++__first)
+-        _Destroy(&*__first);
+-}
+-
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-};
+-
+-template <class _Value, class _Tp> class _STLP_alloc_proxy : public allocator<_Tp> {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const allocator<_Tp>& __a, _Value __p) : allocator<_Tp>(__a), _M_data(__p) { }
+-};
+-
+-template <class _Tp> class _Vector_base {
+-public:
+-    _Tp* _M_start;                                          // +0x00
+-    _Tp* _M_finish;                                         // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Tp> _M_end_of_storage;         // +0x08
+-    _Vector_base(const allocator<_Tp>& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
+-    ~_Vector_base()
+-    {
+-        if (_M_start != 0)
+-            free(_M_start);
+-    }
+-};
+-
+-template <class _Tp> class vector : public _Vector_base<_Tp> {
+-public:
+-    explicit vector(const allocator<_Tp>& __a = allocator<_Tp>()) : _Vector_base<_Tp>(__a) { }
+-    __declspec(noinline) vector(const vector& __x);         // 0x00566CD0
+-    ~vector() { _Destroy(this->_M_start, this->_M_finish); }
+-};
+-
+-template <class _InputIter, class _ForwardIter>
+-_ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result);
+-
+-// Stand-in for 0x00566CD0, defined in this TU and kept out of line: its argument does not escape.
+-template <class _Tp> vector<_Tp>::vector(const vector& __x) : _Vector_base<_Tp>(allocator<_Tp>())
+-{
+-    unsigned int __n = (unsigned int)(__x._M_finish - __x._M_start);
+-    this->_M_start = (_Tp*)malloc(__n * sizeof(_Tp));
+-    this->_M_finish = __uninitialized_copy((const _Tp*)__x._M_start, (const _Tp*)__x._M_finish, this->_M_start);
+-    this->_M_end_of_storage._M_data = this->_M_start + __n;
+-}
+-
+-template <class _T1, class _T2> struct pair {
+-    _T1 first;                                              // +0x00
+-    _T2 second;                                             // +0x04
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+-    pair(const pair& __p) : first(__p.first), second(__p.second) { }
+-};
+-
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-
+-struct _Rb_tree_node_base {
+-    bool                _M_color;                           // +0x00
+-    _Rb_tree_node_base* _M_parent;                          // +0x04
+-    _Rb_tree_node_base* _M_left;                            // +0x08
+-    _Rb_tree_node_base* _M_right;                           // +0x0c
+-};
+-
+-template <class _Dummy> struct _Rb_global {
+-    static void __cdecl _Rebalance(_Rb_tree_node_base* __x, _Rb_tree_node_base*& __root);   // 0x0042971D
+-};
+-
+-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    _Value _M_value_field;                                  // +0x10
+-};
+-
+-template <class _Value> struct _Rb_tree_iterator {
+-    _Rb_tree_node_base* _M_node;
+-    _Rb_tree_iterator(_Rb_tree_node_base* __x) : _M_node(__x) { }
+-    _Rb_tree_iterator(const _Rb_tree_iterator& __it) : _M_node(__it._M_node) { }
+-    _Value& operator*() const { return ((_Rb_tree_node<_Value>*)_M_node)->_M_value_field; }
+-    bool operator==(const _Rb_tree_iterator& __y) const { return _M_node == __y._M_node; }
+-};
+-
+-template <class _Tp> struct less {
+-    bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
+-};
+-
+-template <class _Key, class _Value, class _Compare> class _Rb_tree {
+-public:
+-    typedef _Rb_tree_node<_Value>* _Link_type;
+-    typedef _Rb_tree_iterator<_Value> iterator;
+-
+-    _STLP_alloc_proxy<_Link_type, _Rb_tree_node<_Value> > _M_header;   // +0x00
+-    unsigned int _M_node_count;                                         // +0x04
+-    _Compare _M_key_compare;                                            // +0x08
+-
+-    static const _Key& _S_key(_Rb_tree_node_base* __x) { return ((_Link_type)__x)->_M_value_field.first; }
+-    _Link_type _M_root() const { return (_Link_type)this->_M_header._M_data->_M_parent; }
+-    iterator end() { return iterator(this->_M_header._M_data); }
+-    _Link_type _M_lower_bound(const _Key& __k) const
+-    {
+-        _Link_type __y = this->_M_header._M_data;           // last node not less than __k
+-        _Link_type __x = _M_root();
+-        while (__x != 0)
+-            if (!_M_key_compare(_S_key(__x), __k))
+-                __y = __x, __x = (_Link_type)__x->_M_left;
+-            else
+-                __x = (_Link_type)__x->_M_right;
+-        return __y;
+-    }
+-    iterator lower_bound(const _Key& __k) { return iterator(_M_lower_bound(__k)); }
+-    __declspec(noinline) iterator insert_unique(iterator __position, const _Value& __v);   // 0x0056A370
+-};
+-
+-// Stand-in for 0x0056A370 (the hinted insert; its own row lies outside this chunk): same TU and out of line,
+-// so the value reference does not escape.
+-template <class _Key, class _Value, class _Compare>
+-typename _Rb_tree<_Key, _Value, _Compare>::iterator
+-_Rb_tree<_Key, _Value, _Compare>::insert_unique(iterator __position, const _Value& __v)
+-{
+-    _Link_type __z = (_Link_type)malloc(sizeof(_Rb_tree_node<_Value>));
+-    _Construct(&__z->_M_value_field, __v);
+-    __position._M_node->_M_left = __z;
+-    __z->_M_parent = __position._M_node;
+-    __z->_M_left = 0;
+-    __z->_M_right = 0;
+-    _Rb_global<bool>::_Rebalance(__z, this->_M_header._M_data->_M_parent);
+-    ++this->_M_node_count;
+-    return iterator(__z);
+-}
+-
+-template <class _Key, class _Tp, class _Compare = less<_Key> > class map {
+-public:
+-    typedef pair<const _Key, _Tp> value_type;
+-    typedef _Rb_tree<_Key, value_type, _Compare> _Rep_type;
+-    typedef typename _Rep_type::iterator iterator;
+-
+-    _Rep_type _M_t;
+-
+-    iterator lower_bound(const _Key& __x) { return _M_t.lower_bound(__x); }
+-    iterator end() { return _M_t.end(); }
+-    _Compare key_comp() const { return _M_t._M_key_compare; }
+-    iterator insert(iterator __position, const value_type& __x) { return _M_t.insert_unique(__position, __x); }
+-    _Tp& operator[](const _Key& __k)
+-    {
+-        iterator __i = lower_bound(__k);
+-        if (__i == end() || key_comp()(__k, (*__i).first))
+-            __i = insert(__i, value_type(__k, _Tp()));
+-        return (*__i).second;
+-    }
+-};
+-
+-template vector<pair<long, CWideString> >::vector(const vector<pair<long, CWideString> >&);
+-template class map<long, vector<pair<long, CWideString> > >;
+-}
+\ No newline at end of file
++// std map<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::vector<std::pair<float, CWideString> >> tree -- STLport 4.6 _map.h operator[]
++// Leaf: ??A?$map@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@U?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@4@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@@std@@QAEAAV?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@1@ABW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0056A680.
++// Identity: callers 0x00563480 and 0x00563920 (landed, bind this name)
++// Model: the shared stlport/fable_map.h and the element type's shared header; the explicit instantiation emits the member as its own COMDAT.
++#include "fable_compiler.h"
++#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
++#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY
++#define FABLE_RETAIL_STLP_TREE_DEC_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_INC_OUTOFLINE
++#define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
++#define FABLE_RETAIL_STLP_VECTOR_COPY_OUTOFLINE
++#define FABLE_RETAIL_STLP_UNINIT_FALSE_FASTCALL_DECL
++#include "engine/CTCHeroOnlineScoreboard.h"
++template std::vector<std::pair<float, CWideString> >& std::map<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::vector<std::pair<float, CWideString> > >::operator[](CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const&);
+diff --git a/rebuild/src/compiled/00/56/unattributed_InsertUniqueCRetailTree0056a170_0056a170.cpp b/rebuild/src/compiled/00/56/unattributed_InsertUniqueCRetailTree0056a170_0056a170.cpp
+index cd79b9baf6f..2517840a7da 100644
+--- a/rebuild/src/compiled/00/56/unattributed_InsertUniqueCRetailTree0056a170_0056a170.cpp
++++ b/rebuild/src/compiled/00/56/unattributed_InsertUniqueCRetailTree0056a170_0056a170.cpp
+@@ -1,70 +1,15 @@
+-// CRetailTree_0056a170::InsertUnique(const SValue&) -- STLport insert_unique over long keys: descend from the root, step back through the out-of-line decrement @ 0x005662B0 unless at begin, insert through the hidden-pointer _M_insert @ 0x0056A0A0; returns {iterator, inserted} through the hidden pointer
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0056A170, oracle length 180 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; mov ebx,[value] ; push ebp ; mov ebp,ecx ; mov ecx,[ebp] ; push esi ; mov esi,[ecx+4] ; test esi,esi ; push edi ; mov edi,ecx ; mov al,1 ; je J ; L: (compare key with [node+10h]) ; mov edi,esi ; (left or right) ; test esi,esi ; jne L ; J: test al,al ; (j = y) ; je C ; cmp edi,[head+8] ; jne D ; (insert x,y,v,0 ; result {it,true}) ; ret 8 ; D: lea ecx,[j] ; call iterator::operator-- ; C: (compare [j+10h] with key) ; jae F ; (insert ; result {it,true}) ; ret 8 ; F: (result {j,false}) ; ret 8
+-// STLport `_Rb_tree::insert_unique(const value_type&)`: `y` starts at the header, `x` at the root
+-// (+4 of the header), and the descent keeps `comp = key < node key` choosing left (+8) or right
+-// (+0xC); if the last comparison went left and `y` is not the leftmost node (+8 of the header),
+-// the iterator steps back through the out-of-line decrement @ 0x005662B0; a key that is not
+-// already present is inserted through _M_insert @ 0x0056A0A0 (x, y, value, null; the inserted
+-// iterator is written through an explicit result pointer -- the address of `j`, whose slot is
+-// the dead value-argument slot -- and returned) and the {iterator, bool} pair is written
+-// through the function's own hidden pointer. The node layout is STLport's (colour, parent, left, right,
+-// value at +0x10). Labels are propagated; names are descriptive. One of 25 bodies.
+-struct SNode {
+-    long m_color;                          // +0
+-    SNode* m_parent;                       // +4
+-    SNode* m_left;                         // +8
+-    SNode* m_right;                        // +0xC
+-    long m_key;                      // +0x10
+-};
+-
+-struct SValue {
+-    long m_key;
+-};
+-
+-namespace N_005662b0 { struct SIterator {
+-    SNode* m_node;
+-    SIterator(SNode* node) : m_node(node) { }
+-    SIterator(const SIterator& other) : m_node(other.m_node) { }
+-    SIterator& operator--();               // 0x005662B0
+-    bool operator==(const SIterator& other) const { return m_node == other.m_node; }
+-}; } using N_005662b0::SIterator;
+-
+-struct SPairIB {
+-    SIterator first;
+-    bool second;
+-    SPairIB(const SIterator& it, bool inserted) : first(it), second(inserted) { }
+-};
+-
+-
+-struct CRetailTree_0056a170 {
+-    SNode* m_header;                       // +0
+-    unsigned long m_size;                  // +4
+-    SIterator* Insert(SIterator* result, SNode* x, SNode* y, const SValue& value, SNode* w);   // 0x0056A0A0
+-    SIterator begin() { return SIterator(m_header->m_left); }
+-    SPairIB InsertUnique_CRetailTree_0056a170(const SValue& value);
+-};
+-
+-SPairIB CRetailTree_0056a170::InsertUnique_CRetailTree_0056a170(const SValue& value)
+-{
+-        SNode* y = m_header;
+-    SNode* x = m_header->m_parent;
+-    bool less = true;
+-    while (x != 0) {
+-        y = x;
+-        less = value.m_key < x->m_key;
+-        x = less ? x->m_left : x->m_right;
+-    }
+-    SIterator j(y);
+-    if (less) {
+-        if (j == begin())
+-            return SPairIB(*Insert(&j, y, y, value, 0), true);   // the new minimum: inserted to the left of y
+-        --j;
+-    }
+-    if (j.m_node->m_key < value.m_key)
+-        return SPairIB(*Insert(&j, x, y, value, 0), true);
+-    return SPairIB(j, false);
+-}
+\ No newline at end of file
++// std map<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::vector<std::pair<float, CWideString> >> tree -- STLport 4.6 _tree.c insert_unique(const value_type&)
++// Leaf: ?insert_unique@?$_Rb_tree@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Select1st@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@U?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@4@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0056A170.
++// Identity: calls the iterator operator-- 0x005662B0; type as in the row of that iterator
++// Model: the shared stlport/fable_map.h and the element type's shared header; the explicit instantiation emits the member as its own COMDAT.
++#include "fable_compiler.h"
++#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
++#include "engine/CTCHeroOnlineScoreboard.h"
++template std::pair<std::_Rb_tree_iterator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString> > >, std::_Nonconst_traits<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString> > > > >, bool> std::_Rb_tree<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString> > >, std::_Select1st<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString> > > >, std::less<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity >, std::allocator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString> > > > >::insert_unique(const std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString> > >&);
+diff --git a/rebuild/src/compiled/00/68/CRetailTreeIterator_Increment_006856c0.cpp b/rebuild/src/compiled/00/68/CRetailTreeIterator_Increment_006856c0.cpp
+index 66edaa01909..a316850bbfb 100644
+--- a/rebuild/src/compiled/00/68/CRetailTreeIterator_Increment_006856c0.cpp
++++ b/rebuild/src/compiled/00/68/CRetailTreeIterator_Increment_006856c0.cpp
+@@ -1,35 +1,10 @@
+-// CRetailTreeIterator::Increment() -- red-black tree iterator operator++: successor node
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006856C0, oracle length 62 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,ecx ; mov edx,[eax] ; mov ecx,[edx+0Ch] ; test ecx,ecx ; je P ; (descend left from the right child) ; mov [eax],ecx ; ret ; P: push esi ; mov esi,[edx+4] ; (climb while node is its parent's right) ; cmp [edx+0Ch],esi ; je K ; mov [eax],esi ; pop esi ; ret ; K: mov [eax],edx ; pop esi ; ret
+-// Dinkumware-shaped `_Inc` on the retail node {flag, parent, left, right, value}: a node with a
+-// right child goes to the leftmost node of that subtree; otherwise it climbs while it is its
+-// parent's right child and steps to that parent unless it already is the node's right child (the
+-// end() case). Returns `*this`. Byte-identical per instantiation; this is the copy at this
+-// address. One of 14 bodies of this shape.
+-struct CRetailTreeIterator {
+-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* current;
+-    CRetailTreeIterator& Increment();
+-};
+-
+-CRetailTreeIterator& CRetailTreeIterator::Increment()
+-{
+-    node* p = current;
+-    if (p->right) {                       // descend: leftmost node of the right subtree (one variable, no helper)
+-        p = p->right;
+-        while (p->left)
+-            p = p->left;
+-    }
+-    else {
+-        node* q;
+-        while (p == (q = p->parent)->right)
+-            p = q;
+-        if (p->right != q)
+-            p = q;
+-    }
+-    current = p;
+-    return *this;
+-}
+\ No newline at end of file
++// std map<EOpinionDeedType, bool> tree -- STLport 4.6 _tree.h iterator pre-increment (_Rb_global::_M_increment expanded)
++// Leaf: ??E?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@U?$_Const_traits@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@2@@std@@QAEAAU01@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006856C0, 62 bytes.
++// Identity: only caller SetOpinionDeedMask 006821e0; Ego_r layout COpinionDeedMaskDef.DeedEnabled = map<EOpinionDeedType,bool>, read through CDefPointer<const COpinionDeedMaskDef> (FableWin.pdb): const_iterator
++// Model: the shared stlport/fable_map.h and the element type's shared header; the explicit instantiation emits the member as its own COMDAT.
++#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++#include "engine/EOpinionDeedType.h"
++template std::_Rb_tree_iterator<std::pair<EOpinionDeedType const, bool >, std::_Const_traits<std::pair<EOpinionDeedType const, bool > > >& std::_Rb_tree_iterator<std::pair<EOpinionDeedType const, bool >, std::_Const_traits<std::pair<EOpinionDeedType const, bool > > >::operator++();
+diff --git a/rebuild/src/compiled/00/6c/CRetailTreeIterator_Decrement_006c3090.cpp b/rebuild/src/compiled/00/6c/CRetailTreeIterator_Decrement_006c3090.cpp
+index b305ece19c6..eee48d01fb6 100644
+--- a/rebuild/src/compiled/00/6c/CRetailTreeIterator_Decrement_006c3090.cpp
++++ b/rebuild/src/compiled/00/6c/CRetailTreeIterator_Decrement_006c3090.cpp
+@@ -1,39 +1,15 @@
+-// CRetailTreeIterator::Decrement() -- red-black tree iterator operator--: predecessor node
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006C3090, oracle length 79 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,ecx ; push edi ; mov edi,[eax] ; cmp byte ptr [edi],0 ; jne L ; mov ecx,[edi+4] ; cmp [ecx+4],edi ; jne L ; mov edi,[edi+0Ch] ; mov [eax],edi ; pop edi ; ret ; L: push esi ; mov esi,[edi+8] ; test esi,esi ; je P ; (descend right from the left child) ; mov [eax],esi ; pop esi ; pop edi ; ret ; P: (climb while node is its parent's left) ; pop esi ; mov [eax],edx ; pop edi ; ret
+-// Dinkumware-shaped `_Dec` on the retail node {flag, parent, left, right, value}: the head node
+-// (flag 0 and parent->parent == node) steps to its right child (the maximum); a node with a left
+-// child goes to the rightmost node of that subtree; otherwise it climbs while it is its parent's
+-// left child. Returns `*this`. Every instantiation emits a byte-identical copy; this file is the
+-// copy at this address. One of 72 bodies of this shape.
+-struct CRetailTreeIterator {
+-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* current;
+-    CRetailTreeIterator& Decrement();
+-};
+-
+-CRetailTreeIterator& CRetailTreeIterator::Decrement()
+-{
+-    node* p = current;
+-    if (p->flag == 0 && p->parent->parent == p)
+-        p = p->right;
+-    else if (p->left) {
+-        node* q = p->left;
+-        while (q->right)
+-            q = q->right;
+-        p = q;
+-    }
+-    else {
+-        node* q = p->parent;
+-        while (p == q->left) {
+-            p = q;
+-            q = q->parent;
+-        }
+-        p = q;
+-    }
+-    current = p;
+-    return *this;
+-}
+\ No newline at end of file
++// std map<CCharString, CCountedPointer<C3DSkeletalMorphTarget>> tree -- STLport 4.6 _tree.h iterator pre-decrement (_Rb_global::_M_decrement expanded)
++// Leaf: ??F?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@2@@std@@QAEAAU01@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006C3090, 79 bytes.
++// Identity: only caller insert_unique 006c3410 (landed, binds this name); Ego_r layout CSkeletalMorphResourceManager.CachedMorphs
++// Model: the shared stlport/fable_map.h and the element type's shared header; the explicit instantiation emits the member as its own COMDAT.
++#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
++#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
++#include "fable_string.h"
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_map.h"
++class C3DSkeletalMorphTarget;
++template std::_Rb_tree_iterator<std::pair<CCharString const, CCountedPointer<C3DSkeletalMorphTarget> >, std::_Nonconst_traits<std::pair<CCharString const, CCountedPointer<C3DSkeletalMorphTarget> > > >& std::_Rb_tree_iterator<std::pair<CCharString const, CCountedPointer<C3DSkeletalMorphTarget> >, std::_Nonconst_traits<std::pair<CCharString const, CCountedPointer<C3DSkeletalMorphTarget> > > >::operator--();
+diff --git a/rebuild/src/compiled/00/6d/CRetailTreeIterator_Decrement_006da140.cpp b/rebuild/src/compiled/00/6d/CRetailTreeIterator_Decrement_006da140.cpp
+index 0b20f5fbc26..c4c63c1b1d9 100644
+--- a/rebuild/src/compiled/00/6d/CRetailTreeIterator_Decrement_006da140.cpp
++++ b/rebuild/src/compiled/00/6d/CRetailTreeIterator_Decrement_006da140.cpp
+@@ -1,39 +1,13 @@
+-// CRetailTreeIterator::Decrement() -- red-black tree iterator operator--: predecessor node
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006DA140, oracle length 79 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,ecx ; push edi ; mov edi,[eax] ; cmp byte ptr [edi],0 ; jne L ; mov ecx,[edi+4] ; cmp [ecx+4],edi ; jne L ; mov edi,[edi+0Ch] ; mov [eax],edi ; pop edi ; ret ; L: push esi ; mov esi,[edi+8] ; test esi,esi ; je P ; (descend right from the left child) ; mov [eax],esi ; pop esi ; pop edi ; ret ; P: (climb while node is its parent's left) ; pop esi ; mov [eax],edx ; pop edi ; ret
+-// Dinkumware-shaped `_Dec` on the retail node {flag, parent, left, right, value}: the head node
+-// (flag 0 and parent->parent == node) steps to its right child (the maximum); a node with a left
+-// child goes to the rightmost node of that subtree; otherwise it climbs while it is its parent's
+-// left child. Returns `*this`. Every instantiation emits a byte-identical copy; this file is the
+-// copy at this address. One of 72 bodies of this shape.
+-struct CRetailTreeIterator {
+-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* current;
+-    CRetailTreeIterator& Decrement();
+-};
+-
+-CRetailTreeIterator& CRetailTreeIterator::Decrement()
+-{
+-    node* p = current;
+-    if (p->flag == 0 && p->parent->parent == p)
+-        p = p->right;
+-    else if (p->left) {
+-        node* q = p->left;
+-        while (q->right)
+-            q = q->right;
+-        p = q;
+-    }
+-    else {
+-        node* q = p->parent;
+-        while (p == q->left) {
+-            p = q;
+-            q = q->parent;
+-        }
+-        p = q;
+-    }
+-    current = p;
+-    return *this;
+-}
+\ No newline at end of file
++// std map<long, CDefString> tree -- STLport 4.6 _tree.h iterator pre-decrement (_Rb_global::_M_decrement expanded)
++// Leaf: ??F?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@QAEAAU01@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006DA140, 79 bytes.
++// Identity: callers GetSoundCriteriaStringFromMap 006d75c0 (Ego_r: parameter `const map<long,CDefString>&`), GetOnHitSoundIntensity 006d86d0 (const member, CHeroExperienceDef.SoundIntensityThresholds) and the unlanded reverse_iterator operator* 006da190: const_iterator
++// Model: the shared stlport/fable_map.h and the element type's shared header; the explicit instantiation emits the member as its own COMDAT.
++#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "engine/CDefString.h"
++#include "stlport/fable_map.h"
++template std::_Rb_tree_iterator<std::pair<long const, CDefString >, std::_Const_traits<std::pair<long const, CDefString > > >& std::_Rb_tree_iterator<std::pair<long const, CDefString >, std::_Const_traits<std::pair<long const, CDefString > > >::operator--();
+diff --git a/rebuild/src/compiled/00/6e/CRetailTreeIterator_Decrement_006e6650.cpp b/rebuild/src/compiled/00/6e/CRetailTreeIterator_Decrement_006e6650.cpp
+index 476029a20d4..f3876e2d105 100644
+--- a/rebuild/src/compiled/00/6e/CRetailTreeIterator_Decrement_006e6650.cpp
++++ b/rebuild/src/compiled/00/6e/CRetailTreeIterator_Decrement_006e6650.cpp
+@@ -1,39 +1,10 @@
+-// CRetailTreeIterator::Decrement() -- red-black tree iterator operator--: predecessor node
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006E6650, oracle length 79 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,ecx ; push edi ; mov edi,[eax] ; cmp byte ptr [edi],0 ; jne L ; mov ecx,[edi+4] ; cmp [ecx+4],edi ; jne L ; mov edi,[edi+0Ch] ; mov [eax],edi ; pop edi ; ret ; L: push esi ; mov esi,[edi+8] ; test esi,esi ; je P ; (descend right from the left child) ; mov [eax],esi ; pop esi ; pop edi ; ret ; P: (climb while node is its parent's left) ; pop esi ; mov [eax],edx ; pop edi ; ret
+-// Dinkumware-shaped `_Dec` on the retail node {flag, parent, left, right, value}: the head node
+-// (flag 0 and parent->parent == node) steps to its right child (the maximum); a node with a left
+-// child goes to the rightmost node of that subtree; otherwise it climbs while it is its parent's
+-// left child. Returns `*this`. Every instantiation emits a byte-identical copy; this file is the
+-// copy at this address. One of 72 bodies of this shape.
+-struct CRetailTreeIterator {
+-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* current;
+-    CRetailTreeIterator& Decrement();
+-};
+-
+-CRetailTreeIterator& CRetailTreeIterator::Decrement()
+-{
+-    node* p = current;
+-    if (p->flag == 0 && p->parent->parent == p)
+-        p = p->right;
+-    else if (p->left) {
+-        node* q = p->left;
+-        while (q->right)
+-            q = q->right;
+-        p = q;
+-    }
+-    else {
+-        node* q = p->parent;
+-        while (p == q->left) {
+-            p = q;
+-            q = q->parent;
+-        }
+-        p = q;
+-    }
+-    current = p;
+-    return *this;
+-}
+\ No newline at end of file
++// std map<long, CScriptConversation> tree -- STLport 4.6 _tree.h iterator pre-decrement (_Rb_global::_M_decrement expanded)
++// Leaf: ??F?$_Rb_tree_iterator@U?$pair@$$CBJVCScriptConversation@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@QAEAAU01@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006E6650, 79 bytes.
++// Identity: only caller insert_unique 006e6f70; Ego_r layout CScriptConversationManager.Conversations = map<long,CScriptConversation>
++// Model: the shared stlport/fable_map.h and the element type's shared header; the explicit instantiation emits the member as its own COMDAT.
++#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++#include "engine/CScriptConversation.h"
++template std::_Rb_tree_iterator<std::pair<long const, CScriptConversation >, std::_Nonconst_traits<std::pair<long const, CScriptConversation > > >& std::_Rb_tree_iterator<std::pair<long const, CScriptConversation >, std::_Nonconst_traits<std::pair<long const, CScriptConversation > > >::operator--();
+diff --git a/rebuild/src/compiled/00/6e/stdRbtree_Minsert_006e6ea0.cpp b/rebuild/src/compiled/00/6e/stdRbtree_Minsert_006e6ea0.cpp
+index c13b384d120..a59ba14d12c 100644
+--- a/rebuild/src/compiled/00/6e/stdRbtree_Minsert_006e6ea0.cpp
++++ b/rebuild/src/compiled/00/6e/stdRbtree_Minsert_006e6ea0.cpp
+@@ -1,5 +1,5 @@
+ // std::_Rb_tree::_M_insert(_Rb_tree_node_base* x, _Rb_tree_node_base* y, const value_type& v, _Rb_tree_node_base* w) -- (map<long, CScriptConversation>) STLport 4.6 node insert: create a node for v, link it left or right of y, fix root / leftmost / rightmost, rebalance, count, return the iterator
+-// Leaf: ?_M_insert@?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@U?$pair@$$CBJVCScriptConversation@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCScriptConversation@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBJVCScriptConversation@@@2@0@Z
++// Leaf: ?_M_insert@?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@U?$pair@$$CBJVCScriptConversation@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCScriptConversation@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBJVCScriptConversation@@@2@0@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006E6EA0, 202 bytes (+ int3 padding to 208), thiscall `ret 14h` (the hidden
+ //   iterator result pointer first, then x, y, &v, w).
+ // Identity (proven): map<long, CScriptConversation>; evidence: Ego_r.pdb CScriptConversationManager::Conversations is map<long, CScriptConversation>; this body mallocs 0x40-byte nodes (long key, the 0x2C-byte value) and copies the value through 0x006E6B60, the landed CScriptConversation::CScriptConversation(const CScriptConversation&) (leaf ??0CScriptConversation@@QAE@ABV0@@Z).
+@@ -107,6 +107,7 @@ public:
+     }
+     static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(((_Link_type)__x)->_M_value_field); }
+ 
++private:
+     iterator _M_insert(_Base_ptr __x, _Base_ptr __y, const value_type& __v, _Base_ptr __w = 0);
+ };
+ 
+diff --git a/rebuild/src/compiled/00/6e/unattributed_InsertUniqueCRetailTree006e6f70_006e6f70.cpp b/rebuild/src/compiled/00/6e/unattributed_InsertUniqueCRetailTree006e6f70_006e6f70.cpp
+index 5804388b4ee..97c4c634de1 100644
+--- a/rebuild/src/compiled/00/6e/unattributed_InsertUniqueCRetailTree006e6f70_006e6f70.cpp
++++ b/rebuild/src/compiled/00/6e/unattributed_InsertUniqueCRetailTree006e6f70_006e6f70.cpp
+@@ -1,70 +1,10 @@
+-// CRetailTree_006e6f70::InsertUnique(const SValue&) -- STLport insert_unique over long keys: descend from the root, step back through the out-of-line decrement @ 0x006E6650 unless at begin, insert through the hidden-pointer _M_insert @ 0x006E6EA0; returns {iterator, inserted} through the hidden pointer
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006E6F70, oracle length 180 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; mov ebx,[value] ; push ebp ; mov ebp,ecx ; mov ecx,[ebp] ; push esi ; mov esi,[ecx+4] ; test esi,esi ; push edi ; mov edi,ecx ; mov al,1 ; je J ; L: (compare key with [node+10h]) ; mov edi,esi ; (left or right) ; test esi,esi ; jne L ; J: test al,al ; (j = y) ; je C ; cmp edi,[head+8] ; jne D ; (insert x,y,v,0 ; result {it,true}) ; ret 8 ; D: lea ecx,[j] ; call iterator::operator-- ; C: (compare [j+10h] with key) ; jae F ; (insert ; result {it,true}) ; ret 8 ; F: (result {j,false}) ; ret 8
+-// STLport `_Rb_tree::insert_unique(const value_type&)`: `y` starts at the header, `x` at the root
+-// (+4 of the header), and the descent keeps `comp = key < node key` choosing left (+8) or right
+-// (+0xC); if the last comparison went left and `y` is not the leftmost node (+8 of the header),
+-// the iterator steps back through the out-of-line decrement @ 0x006E6650; a key that is not
+-// already present is inserted through _M_insert @ 0x006E6EA0 (x, y, value, null; the inserted
+-// iterator is written through an explicit result pointer -- the address of `j`, whose slot is
+-// the dead value-argument slot -- and returned) and the {iterator, bool} pair is written
+-// through the function's own hidden pointer. The node layout is STLport's (colour, parent, left, right,
+-// value at +0x10). Labels are propagated; names are descriptive. One of 25 bodies.
+-struct SNode {
+-    long m_color;                          // +0
+-    SNode* m_parent;                       // +4
+-    SNode* m_left;                         // +8
+-    SNode* m_right;                        // +0xC
+-    long m_key;                      // +0x10
+-};
+-
+-struct SValue {
+-    long m_key;
+-};
+-
+-namespace N_006e6650 { struct SIterator {
+-    SNode* m_node;
+-    SIterator(SNode* node) : m_node(node) { }
+-    SIterator(const SIterator& other) : m_node(other.m_node) { }
+-    SIterator& operator--();               // 0x006E6650
+-    bool operator==(const SIterator& other) const { return m_node == other.m_node; }
+-}; } using N_006e6650::SIterator;
+-
+-struct SPairIB {
+-    SIterator first;
+-    bool second;
+-    SPairIB(const SIterator& it, bool inserted) : first(it), second(inserted) { }
+-};
+-
+-
+-struct CRetailTree_006e6f70 {
+-    SNode* m_header;                       // +0
+-    unsigned long m_size;                  // +4
+-    SIterator* Insert(SIterator* result, SNode* x, SNode* y, const SValue& value, SNode* w);   // 0x006E6EA0
+-    SIterator begin() { return SIterator(m_header->m_left); }
+-    SPairIB InsertUnique_CRetailTree_006e6f70(const SValue& value);
+-};
+-
+-SPairIB CRetailTree_006e6f70::InsertUnique_CRetailTree_006e6f70(const SValue& value)
+-{
+-        SNode* y = m_header;
+-    SNode* x = m_header->m_parent;
+-    bool less = true;
+-    while (x != 0) {
+-        y = x;
+-        less = value.m_key < x->m_key;
+-        x = less ? x->m_left : x->m_right;
+-    }
+-    SIterator j(y);
+-    if (less) {
+-        if (j == begin())
+-            return SPairIB(*Insert(&j, y, y, value, 0), true);   // the new minimum: inserted to the left of y
+-        --j;
+-    }
+-    if (j.m_node->m_key < value.m_key)
+-        return SPairIB(*Insert(&j, x, y, value, 0), true);
+-    return SPairIB(j, false);
+-}
+\ No newline at end of file
++// std map<long, CScriptConversation> tree -- STLport 4.6 _tree.c insert_unique(const value_type&)
++// Leaf: ?insert_unique@?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@U?$pair@$$CBJVCScriptConversation@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBJVCScriptConversation@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBJVCScriptConversation@@@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006E6F70.
++// Identity: calls the iterator operator-- 0x006E6650; type as in the row of that iterator
++// Model: the shared stlport/fable_map.h and the element type's shared header; the explicit instantiation emits the member as its own COMDAT.
++#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++#include "engine/CScriptConversation.h"
++template std::pair<std::_Rb_tree_iterator<std::pair<long const, CScriptConversation >, std::_Nonconst_traits<std::pair<long const, CScriptConversation > > >, bool> std::_Rb_tree<long, std::pair<long const, CScriptConversation >, std::_Select1st<std::pair<long const, CScriptConversation > >, std::less<long >, std::allocator<std::pair<long const, CScriptConversation > > >::insert_unique(const std::pair<long const, CScriptConversation >&);
+diff --git a/rebuild/src/compiled/00/6f/CRetailTreeIterator_Decrement_006f00f0.cpp b/rebuild/src/compiled/00/6f/CRetailTreeIterator_Decrement_006f00f0.cpp
+index cbb4efd21c7..da85583fd69 100644
+--- a/rebuild/src/compiled/00/6f/CRetailTreeIterator_Decrement_006f00f0.cpp
++++ b/rebuild/src/compiled/00/6f/CRetailTreeIterator_Decrement_006f00f0.cpp
+@@ -1,39 +1,15 @@
+-// CRetailTreeIterator::Decrement() -- red-black tree iterator operator--: predecessor node
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006F00F0, oracle length 79 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,ecx ; push edi ; mov edi,[eax] ; cmp byte ptr [edi],0 ; jne L ; mov ecx,[edi+4] ; cmp [ecx+4],edi ; jne L ; mov edi,[edi+0Ch] ; mov [eax],edi ; pop edi ; ret ; L: push esi ; mov esi,[edi+8] ; test esi,esi ; je P ; (descend right from the left child) ; mov [eax],esi ; pop esi ; pop edi ; ret ; P: (climb while node is its parent's left) ; pop esi ; mov [eax],edx ; pop edi ; ret
+-// Dinkumware-shaped `_Dec` on the retail node {flag, parent, left, right, value}: the head node
+-// (flag 0 and parent->parent == node) steps to its right child (the maximum); a node with a left
+-// child goes to the rightmost node of that subtree; otherwise it climbs while it is its parent's
+-// left child. Returns `*this`. Every instantiation emits a byte-identical copy; this file is the
+-// copy at this address. One of 72 bodies of this shape.
+-struct CRetailTreeIterator {
+-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* current;
+-    CRetailTreeIterator& Decrement();
+-};
+-
+-CRetailTreeIterator& CRetailTreeIterator::Decrement()
+-{
+-    node* p = current;
+-    if (p->flag == 0 && p->parent->parent == p)
+-        p = p->right;
+-    else if (p->left) {
+-        node* q = p->left;
+-        while (q->right)
+-            q = q->right;
+-        p = q;
+-    }
+-    else {
+-        node* q = p->parent;
+-        while (p == q->left) {
+-            p = q;
+-            q = q->parent;
+-        }
+-        p = q;
+-    }
+-    current = p;
+-    return *this;
+-}
+\ No newline at end of file
++// std map<CCharString, CCombatSequenceBase* (__fastcall*)(CThingCreatureBase&, CThingCreatureBase&)> tree -- STLport 4.6 _tree.h iterator pre-decrement (_Rb_global::_M_decrement expanded)
++// Leaf: ??F?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@@2@@std@@QAEAAU01@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006F00F0, 79 bytes.
++// Identity: only caller insert_unique 006f2940 (landed, binds this name); Ego_r layout CCombatManager.RegisteredCombatSequences
++// Model: the shared stlport/fable_map.h and the element type's shared header; the explicit instantiation emits the member as its own COMDAT.
++#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
++#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++class CCombatSequenceBase;
++class CThingCreatureBase;
++template std::_Rb_tree_iterator<std::pair<CCharString const, CCombatSequenceBase* (__fastcall*)(CThingCreatureBase&, CThingCreatureBase&) >, std::_Nonconst_traits<std::pair<CCharString const, CCombatSequenceBase* (__fastcall*)(CThingCreatureBase&, CThingCreatureBase&) > > >& std::_Rb_tree_iterator<std::pair<CCharString const, CCombatSequenceBase* (__fastcall*)(CThingCreatureBase&, CThingCreatureBase&) >, std::_Nonconst_traits<std::pair<CCharString const, CCombatSequenceBase* (__fastcall*)(CThingCreatureBase&, CThingCreatureBase&) > > >::operator--();
+diff --git a/rebuild/src/compiled/00/83/CRetailTreeIterator_Decrement_00835010.cpp b/rebuild/src/compiled/00/83/CRetailTreeIterator_Decrement_00835010.cpp
+index 5eadcc3d5d6..2155ba799d3 100644
+--- a/rebuild/src/compiled/00/83/CRetailTreeIterator_Decrement_00835010.cpp
++++ b/rebuild/src/compiled/00/83/CRetailTreeIterator_Decrement_00835010.cpp
+@@ -1,39 +1,9 @@
+-// CRetailTreeIterator::Decrement() -- red-black tree iterator operator--: predecessor node
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00835010, oracle length 79 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,ecx ; push edi ; mov edi,[eax] ; cmp byte ptr [edi],0 ; jne L ; mov ecx,[edi+4] ; cmp [ecx+4],edi ; jne L ; mov edi,[edi+0Ch] ; mov [eax],edi ; pop edi ; ret ; L: push esi ; mov esi,[edi+8] ; test esi,esi ; je P ; (descend right from the left child) ; mov [eax],esi ; pop esi ; pop edi ; ret ; P: (climb while node is its parent's left) ; pop esi ; mov [eax],edx ; pop edi ; ret
+-// Dinkumware-shaped `_Dec` on the retail node {flag, parent, left, right, value}: the head node
+-// (flag 0 and parent->parent == node) steps to its right child (the maximum); a node with a left
+-// child goes to the rightmost node of that subtree; otherwise it climbs while it is its parent's
+-// left child. Returns `*this`. Every instantiation emits a byte-identical copy; this file is the
+-// copy at this address. One of 37 bodies of this shape.
+-struct CRetailTreeIterator {
+-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* current;
+-    CRetailTreeIterator& Decrement();
+-};
+-
+-CRetailTreeIterator& CRetailTreeIterator::Decrement()
+-{
+-    node* p = current;
+-    if (p->flag == 0 && p->parent->parent == p)
+-        p = p->right;
+-    else if (p->left) {
+-        node* q = p->left;
+-        while (q->right)
+-            q = q->right;
+-        p = q;
+-    }
+-    else {
+-        node* q = p->parent;
+-        while (p == q->left) {
+-            p = q;
+-            q = q->parent;
+-        }
+-        p = q;
+-    }
+-    current = p;
+-    return *this;
+-}
+\ No newline at end of file
++// std set<void*> tree -- STLport 4.6 _tree.h iterator pre-decrement (_Rb_global::_M_decrement expanded)
++// Leaf: ??F?$_Rb_tree_iterator@PAXU?$_Nonconst_traits@PAX@std@@@std@@QAEAAU01@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00835010, 79 bytes.
++// Identity: only caller insert_unique 00835560; Ego_r layout CThingAICreature.Suspenders = set<void*>
++// Model: the shared stlport/fable_map.h and the element type's shared header; the explicit instantiation emits the member as its own COMDAT.
++#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++template std::_Rb_tree_iterator<void*, std::_Nonconst_traits<void*> >& std::_Rb_tree_iterator<void*, std::_Nonconst_traits<void*> >::operator--();
+diff --git a/rebuild/src/compiled/00/83/stdRbtree_Minsert_00835270.cpp b/rebuild/src/compiled/00/83/stdRbtree_Minsert_00835270.cpp
+index 55aae89a993..963525c457c 100644
+--- a/rebuild/src/compiled/00/83/stdRbtree_Minsert_00835270.cpp
++++ b/rebuild/src/compiled/00/83/stdRbtree_Minsert_00835270.cpp
+@@ -1,5 +1,5 @@
+ // std::_Rb_tree::_M_insert(_Rb_tree_node_base* x, _Rb_tree_node_base* y, const value_type& v, _Rb_tree_node_base* w) -- (set<void*>) STLport 4.6 node insert: create a node for v, link it left or right of y, fix root / leftmost / rightmost, rebalance, count, return the iterator
+-// Leaf: ?_M_insert@?$_Rb_tree@PAXPAXU?$_Identity@PAX@std@@U?$less@PAX@2@V?$allocator@PAX@2@@std@@QAE?AU?$_Rb_tree_iterator@PAXU?$_Nonconst_traits@PAX@std@@@2@PAU_Rb_tree_node_base@2@0ABQAX0@Z
++// Leaf: ?_M_insert@?$_Rb_tree@PAXPAXU?$_Identity@PAX@std@@U?$less@PAX@2@V?$allocator@PAX@2@@std@@AAE?AU?$_Rb_tree_iterator@PAXU?$_Nonconst_traits@PAX@std@@@2@PAU_Rb_tree_node_base@2@0ABQAX0@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00835270, 179 bytes (+ int3 padding to 192), thiscall `ret 14h` (the hidden
+ //   iterator result pointer first, then x, y, &v, w).
+ // Identity (proven): set<void*>; evidence: its callers are the set's insert_unique 0x00835560, called by 0x00833A10, a (bool, void*) thiscall that inserts into or erases from the set at this+0x1CC and then sets bit 1 of the byte at +0x1C8 to `size() != 0` -- Ego_r.pdb's CThingAICreature: the bitfield byte at +0x1F8 (bit 1 AISuspended) followed by Suspenders, set<void*> (CThingManager::SetSuspendAllAI 0x0051F980 calls it per creature)
+@@ -91,6 +91,7 @@ public:
+     }
+     static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(((_Link_type)__x)->_M_value_field); }
+ 
++private:
+     iterator _M_insert(_Base_ptr __x, _Base_ptr __y, const value_type& __v, _Base_ptr __w = 0);
+ };
+ 
+diff --git a/rebuild/src/compiled/00/83/unattributed_InsertUniqueCRetailTree00835560_00835560.cpp b/rebuild/src/compiled/00/83/unattributed_InsertUniqueCRetailTree00835560_00835560.cpp
+index 13794c028bd..a1091a9f579 100644
+--- a/rebuild/src/compiled/00/83/unattributed_InsertUniqueCRetailTree00835560_00835560.cpp
++++ b/rebuild/src/compiled/00/83/unattributed_InsertUniqueCRetailTree00835560_00835560.cpp
+@@ -1,70 +1,9 @@
+-// CRetailTree_00835560::InsertUnique(const SValue&) -- STLport insert_unique over unsigned long keys: descend from the root, step back through the out-of-line decrement @ 0x00835010 unless at begin, insert through the hidden-pointer _M_insert @ 0x00835270; returns {iterator, inserted} through the hidden pointer
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00835560, oracle length 180 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; mov ebx,[value] ; push ebp ; mov ebp,ecx ; mov ecx,[ebp] ; push esi ; mov esi,[ecx+4] ; test esi,esi ; push edi ; mov edi,ecx ; mov al,1 ; je J ; L: (compare key with [node+10h]) ; mov edi,esi ; (left or right) ; test esi,esi ; jne L ; J: test al,al ; (j = y) ; je C ; cmp edi,[head+8] ; jne D ; (insert x,y,v,0 ; result {it,true}) ; ret 8 ; D: lea ecx,[j] ; call iterator::operator-- ; C: (compare [j+10h] with key) ; jae F ; (insert ; result {it,true}) ; ret 8 ; F: (result {j,false}) ; ret 8
+-// STLport `_Rb_tree::insert_unique(const value_type&)`: `y` starts at the header, `x` at the root
+-// (+4 of the header), and the descent keeps `comp = key < node key` choosing left (+8) or right
+-// (+0xC); if the last comparison went left and `y` is not the leftmost node (+8 of the header),
+-// the iterator steps back through the out-of-line decrement @ 0x00835010; a key that is not
+-// already present is inserted through _M_insert @ 0x00835270 (x, y, value, null; the inserted
+-// iterator is written through an explicit result pointer -- the address of `j`, whose slot is
+-// the dead value-argument slot -- and returned) and the {iterator, bool} pair is written
+-// through the function's own hidden pointer. The node layout is STLport's (colour, parent, left, right,
+-// value at +0x10). Labels are propagated; names are descriptive. One of 18 bodies.
+-struct SNode {
+-    long m_color;                          // +0
+-    SNode* m_parent;                       // +4
+-    SNode* m_left;                         // +8
+-    SNode* m_right;                        // +0xC
+-    unsigned long m_key;             // +0x10
+-};
+-
+-struct SValue {
+-    unsigned long m_key;
+-};
+-
+-namespace N_00835010 { struct SIterator {
+-    SNode* m_node;
+-    SIterator(SNode* node) : m_node(node) { }
+-    SIterator(const SIterator& other) : m_node(other.m_node) { }
+-    SIterator& operator--();               // 0x00835010
+-    bool operator==(const SIterator& other) const { return m_node == other.m_node; }
+-}; } using N_00835010::SIterator;
+-
+-struct SPairIB {
+-    SIterator first;
+-    bool second;
+-    SPairIB(const SIterator& it, bool inserted) : first(it), second(inserted) { }
+-};
+-
+-
+-struct CRetailTree_00835560 {
+-    SNode* m_header;                       // +0
+-    unsigned long m_size;                  // +4
+-    SIterator* Insert(SIterator* result, SNode* x, SNode* y, const SValue& value, SNode* w);   // 0x00835270
+-    SIterator begin() { return SIterator(m_header->m_left); }
+-    SPairIB InsertUnique_CRetailTree_00835560(const SValue& value);
+-};
+-
+-SPairIB CRetailTree_00835560::InsertUnique_CRetailTree_00835560(const SValue& value)
+-{
+-        SNode* y = m_header;
+-    SNode* x = m_header->m_parent;
+-    bool less = true;
+-    while (x != 0) {
+-        y = x;
+-        less = value.m_key < x->m_key;
+-        x = less ? x->m_left : x->m_right;
+-    }
+-    SIterator j(y);
+-    if (less) {
+-        if (j == begin())
+-            return SPairIB(*Insert(&j, y, y, value, 0), true);   // the new minimum: inserted to the left of y
+-        --j;
+-    }
+-    if (j.m_node->m_key < value.m_key)
+-        return SPairIB(*Insert(&j, x, y, value, 0), true);
+-    return SPairIB(j, false);
+-}
+\ No newline at end of file
++// std set<void*> tree -- STLport 4.6 _tree.c insert_unique(const value_type&)
++// Leaf: ?insert_unique@?$_Rb_tree@PAXPAXU?$_Identity@PAX@std@@U?$less@PAX@2@V?$allocator@PAX@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@PAXU?$_Nonconst_traits@PAX@std@@@std@@_N@2@ABQAX@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00835560.
++// Identity: calls the iterator operator-- 0x00835010; type as in the row of that iterator
++// Model: the shared stlport/fable_map.h and the element type's shared header; the explicit instantiation emits the member as its own COMDAT.
++#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++template std::pair<std::_Rb_tree_iterator<void*, std::_Nonconst_traits<void*> >, bool> std::_Rb_tree<void*, void*, std::_Identity<void*>, std::less<void*>, std::allocator<void*> >::insert_unique(void* const&);
+diff --git a/rebuild/src/compiled/00/a2/CRetailTreeIterator_Decrement_00a20fe0.cpp b/rebuild/src/compiled/00/a2/CRetailTreeIterator_Decrement_00a20fe0.cpp
+index 9c1c53360cf..e7bcb96c25c 100644
+--- a/rebuild/src/compiled/00/a2/CRetailTreeIterator_Decrement_00a20fe0.cpp
++++ b/rebuild/src/compiled/00/a2/CRetailTreeIterator_Decrement_00a20fe0.cpp
+@@ -1,39 +1,22 @@
+-// CRetailTreeIterator::Decrement() -- red-black tree iterator operator--: predecessor node
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A20FE0, oracle length 79 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,ecx ; push edi ; mov edi,[eax] ; cmp byte ptr [edi],0 ; jne L ; mov ecx,[edi+4] ; cmp [ecx+4],edi ; jne L ; mov edi,[edi+0Ch] ; mov [eax],edi ; pop edi ; ret ; L: push esi ; mov esi,[edi+8] ; test esi,esi ; je P ; (descend right from the left child) ; mov [eax],esi ; pop esi ; pop edi ; ret ; P: (climb while node is its parent's left) ; pop esi ; mov [eax],edx ; pop edi ; ret
+-// Dinkumware-shaped `_Dec` on the retail node {flag, parent, left, right, value}: the head node
+-// (flag 0 and parent->parent == node) steps to its right child (the maximum); a node with a left
+-// child goes to the rightmost node of that subtree; otherwise it climbs while it is its parent's
+-// left child. Returns `*this`. Every instantiation emits a byte-identical copy; this file is the
+-// copy at this address. One of 72 bodies of this shape.
+-struct CRetailTreeIterator {
+-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* current;
+-    CRetailTreeIterator& Decrement();
+-};
+-
+-CRetailTreeIterator& CRetailTreeIterator::Decrement()
+-{
+-    node* p = current;
+-    if (p->flag == 0 && p->parent->parent == p)
+-        p = p->right;
+-    else if (p->left) {
+-        node* q = p->left;
+-        while (q->right)
+-            q = q->right;
+-        p = q;
+-    }
+-    else {
+-        node* q = p->parent;
+-        while (p == q->left) {
+-            p = q;
+-            q = q->parent;
+-        }
+-        p = q;
+-    }
+-    current = p;
+-    return *this;
+-}
+\ No newline at end of file
++// std map<long, CNavigatorAStar::CAStarState> tree -- STLport 4.6 _tree.h iterator pre-decrement (_Rb_global::_M_decrement expanded)
++// Leaf: ??F?$_Rb_tree_iterator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@QAEAAU01@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A20FE0, 79 bytes.
++// Identity: only caller insert_unique 00a221b0; Ego_r layout CNavigatorAStar.States = map<long,CAStarState>
++// Model: the shared stlport/fable_map.h and the element type's shared header; the explicit instantiation emits the member as its own COMDAT.
++#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_NAV_NODETYPE_ORIGINAL_POLYMORPHISM_PASS23
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_REMOVE_IF_OUTOFLINE
++#define FABLE_RETAIL_STLP_DECAL_HEAP
++#define FABLE_RETAIL_CNAVIGATORBASE
++#define FABLE_RETAIL_CNAVIGATORBASE_ORIGINAL_ACCESS
++#define FABLE_RETAIL_CNAVBLOCKEDQUADTREENODE
++#define FABLE_RETAIL_CANAVQUADTREENODE_ORIGINAL_ACCESS
++#define FABLE_RETAIL_CNAVIGATORMANAGER
++#define FABLE_RETAIL_CNAVIGATORMANAGER_QUEUE_PASS23
++#define FABLE_RETAIL_CPRIORITYQUEUE_API_PASS23
++#define FABLE_RETAIL_CNAVIGATORASTAR_SEARCH_PASS23
++#include "engine/CNavigatorAStar.h"
++template std::_Rb_tree_iterator<std::pair<long const, CNavigatorAStar::CAStarState >, std::_Nonconst_traits<std::pair<long const, CNavigatorAStar::CAStarState > > >& std::_Rb_tree_iterator<std::pair<long const, CNavigatorAStar::CAStarState >, std::_Nonconst_traits<std::pair<long const, CNavigatorAStar::CAStarState > > >::operator--();
+diff --git a/rebuild/src/compiled/00/a2/RbtreelongpairconstlongCAStarState_Minsert_00a21d90.cpp b/rebuild/src/compiled/00/a2/RbtreelongpairconstlongCAStarState_Minsert_00a21d90.cpp
+index 1ea6463d85c..67b019c6ced 100644
+--- a/rebuild/src/compiled/00/a2/RbtreelongpairconstlongCAStarState_Minsert_00a21d90.cpp
++++ b/rebuild/src/compiled/00/a2/RbtreelongpairconstlongCAStarState_Minsert_00a21d90.cpp
+@@ -1,5 +1,5 @@
+ // _Rb_tree<long, pair<const long, CAStarState>>::_M_insert(x, y, v, w) -- link a new A* state node under parent y (left or right by the hint and key order), then rebalance
+-// Leaf: ?_M_insert@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@2@0@Z
++// Leaf: ?_M_insert@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@2@0@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A21D90, 180 bytes, `ret 14h`. Callers 0x00A22203 / 0x00A2223B (the tree's
+ //   insert_unique paths). The catalog label "RBTree_InsertNodeAStar" is descriptive.
+ // Identity: the tree under CNavigatorAStar's state map (map<long, CAStarState>, node 0x28; see _M_erase 0x00A21640).
+@@ -65,7 +65,8 @@ typedef _Rb_global<bool> _Rb_global_inst;
+ struct _Rb_tree_base_iterator {
+     _Rb_tree_node_base* _M_node;
+ };
+-template <class _Value> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
++template <class T> struct _Nonconst_traits;            // defined in stlport/fable_containers.h; only the name is needed here
++template <class _Value, class Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
+     _Rb_tree_iterator(_Rb_tree_node_base* __x) { _M_node = __x; }
+     _Rb_tree_iterator(const _Rb_tree_iterator& __it) { _M_node = __it._M_node; }
+ };
+@@ -73,7 +74,7 @@ template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Al
+ class _Rb_tree {
+ public:
+     typedef _Rb_tree_node<_Value>* _Link_type;
+-    typedef _Rb_tree_iterator<_Value> iterator;
++    typedef _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> > iterator;
+     typedef _Value value_type;
+     _STLP_alloc_proxy<_Link_type, allocator<_Rb_tree_node<_Value> > > _M_header;
+     unsigned int _M_node_count;
+diff --git a/rebuild/src/compiled/00/a2/stdRbtreeCCharStringstdpairconstCCharStringCArrayCMeshDataBankCLipSyncEntry_Minsert_00a2dc90.cpp b/rebuild/src/compiled/00/a2/stdRbtreeCCharStringstdpairconstCCharStringCArrayCMeshDataBankCLipSyncEntry_Minsert_00a2dc90.cpp
+index e57799648f2..06c70b7f51f 100644
+--- a/rebuild/src/compiled/00/a2/stdRbtreeCCharStringstdpairconstCCharStringCArrayCMeshDataBankCLipSyncEntry_Minsert_00a2dc90.cpp
++++ b/rebuild/src/compiled/00/a2/stdRbtreeCCharStringstdpairconstCCharStringCArrayCMeshDataBankCLipSyncEntry_Minsert_00a2dc90.cpp
+@@ -1,5 +1,5 @@
+ // std::_Rb_tree<CCharString, std::pair<const CCharString, CArray<CMeshDataBank::CLipSyncEntry>>, ...>::_M_insert(_Rb_tree_node_base* x, _Rb_tree_node_base* y, const value_type& v, _Rb_tree_node_base* w) -- link a new node for v under y (left or right by key order) and rebalance; returns the new node's iterator
+-// Leaf: ?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@2@0@Z
++// Leaf: ?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@2@0@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00a2dc90, 250 bytes, thiscall, iterator result through the hidden pointer, `ret 14h`.
+ // Identity (proven): its callers are the tree's insert_unique 0x00A2DD90 (landed) and the hinted insert_unique 0x00A2DEF0 (family L056) of CMeshDataBank::LipSyncAnimations (Ego_r.pdb map<CCharString, CArray<CMeshDataBank::CLipSyncEntry> >).
+ // Callees: malloc 0x00BFEA0E, CCharString::CCharString(const CCharString&) 0x0099EC30, std::vector<CMeshDataBank::CLipSyncEntry>::vector(const vector&) 0x00A2B970 (bound; CArray's implicit copy),
+@@ -76,7 +76,8 @@ template <class Dummy> struct _Rb_global {
+     static void __cdecl _Rebalance(_Rb_tree_node_base* x, _Rb_tree_node_base*& root);   // 0x0042971D
+ };
+ typedef _Rb_global<bool> _Rb_global_inst;
+-template <class V> struct _Rb_tree_iterator {
++template <class T> struct _Nonconst_traits;            // defined in stlport/fable_containers.h; only the name is needed here
++template <class V, class Traits> struct _Rb_tree_iterator {
+     _Rb_tree_node_base* _M_node;
+     _Rb_tree_iterator(_Rb_tree_node_base* x) : _M_node(x) {}
+ };
+@@ -85,7 +86,7 @@ template <class K, class V, class KoV, class C, class A> class _Rb_tree {
+ public:
+     typedef _Rb_tree_node_base* _Base_ptr;
+     typedef _Rb_tree_node<V>*   _Link_type;
+-    typedef _Rb_tree_iterator<V> iterator;
++    typedef _Rb_tree_iterator<V, _Nonconst_traits<V> > iterator;
+     _Base_ptr    _M_header;                              // +0x00
+     unsigned int _M_node_count;                          // +0x04
+     C            _M_key_compare;
+diff --git a/rebuild/src/compiled/00/a2/stdRbtree_insertunique_00a2dd90.cpp b/rebuild/src/compiled/00/a2/stdRbtree_insertunique_00a2dd90.cpp
+index ff431ceb9f4..599223759ee 100644
+--- a/rebuild/src/compiled/00/a2/stdRbtree_insertunique_00a2dd90.cpp
++++ b/rebuild/src/compiled/00/a2/stdRbtree_insertunique_00a2dd90.cpp
+@@ -1,153 +1,41 @@
+-// std::_Rb_tree::insert_unique(const value_type& v) -- (map<CCharString, vector<CMeshDataBank::CLipSyncEntry> >) STLport unique insert over CCharString keys: walk from the root to the insertion parent, step the candidate back once when the last turn was left (unless it is the leftmost), insert unless the candidate's key equals v's; pair<iterator, bool> through the hidden pointer
+-// Leaf: ?insert_unique@?$_Rb_tree@
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A2DD90, 256 bytes, thiscall, `ret 8` (hidden pair<iterator, bool>
+-//   result pointer and &v).
+-// Identity: map<CCharString, vector<CMeshDataBank::CLipSyncEntry> > -- proven; evidence: its caller is the hinted insert_unique 0x00A2DEF0 of the landed map<CCharString, vector<CMeshDataBank::CLipSyncEntry> >::operator[] 0x00A2E290 (CMeshDataBank::InitialiseEntry), and its _M_insert 0x00A2DC90 allocates 0x20-byte nodes and copies the value with the vector<CLipSyncEntry> copy constructor 0x00A2B970.
+-// Label: the manifest's "std_set_insert_CCharString" is propagated across byte-identical bodies; this is STLport 4.6
+-//   `_Rb_tree::insert_unique(const value_type&)`.
+-// Callees: CBasicString<char>::operator< @ 0x00429950 (same-TU noinline body, behind the inline CCharString::operator<:
+-//   equal data pointers -> false, null this -> true, null other -> false), this tree's _M_insert(x, y, v, w) @ 0x00A2DC90
+-//   and its iterator's operator--() @ 0x00A2A550 (own COMDATs, declared only).
+-// Shape: STLport 4.6 _tree.c verbatim; the begin() branch inserts with `_M_insert(y, y, v)`, the other with
+-//   `_M_insert(x, y, v)`; pair and iterator have user constructors (hidden-pointer return, iterator copied in place).
+-#include "fable_compiler.h"
+-template <class T> class CBasicString {
+-public:
+-    T* m_pData;
+-    FABLE_FORCEINLINE long Compare(const CBasicString& other) const
+-    {
+-        const T* b = other.m_pData;
+-        const T* a = m_pData;
+-        for (;;) {
+-            if (*a == 0 && *b == 0)
+-                return 0;
+-            if (*a < *b)
+-                return -1;
+-            if (*a > *b)
+-                return 1;
+-            ++a;
+-            ++b;
+-        }
+-    }
+-    bool operator<(const CBasicString& other) const;
+-};
+-#pragma auto_inline(off)
+-template <class T> __declspec(noinline) bool CBasicString<T>::operator<(const CBasicString& other) const    // 0x00429950
+-{
+-    return Compare(other) < 0;
+-}
+-#pragma auto_inline(on)
+-
+-class CCharStringData { public:
+-    CBasicString<char> Data;
+-};
+-
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;
+-    bool operator<(const CCharString& other) const
+-    {
+-        if (other.PStringData == PStringData)
+-            return false;
+-        if (PStringData == 0)
+-            return true;
+-        if (other.PStringData == 0)
+-            return false;
+-        return PStringData->Data < other.PStringData->Data;
+-    }
+-};
+-class CMeshDataBank { public: class CLipSyncEntry { public: CCharString PhonemeName; unsigned long AnimationIndex; }; };
+-namespace std {
+-template <class _Tp> class allocator { };
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-template <class _T1, class _T2> struct pair {
+-    typedef _T1 first_type;
+-    typedef _T2 second_type;
+-    _T1 first;
+-    _T2 second;
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector { public: _Tp* _M_start; _Tp* _M_finish; _Tp* _M_end_of_storage; };
+-template <class _Tp> struct less {
+-    bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
+-};
+-template <class _Tp> struct _Identity {
+-    const _Tp& operator()(const _Tp& __x) const { return __x; }
+-};
+-template <class _Pair> struct _Select1st {
+-    const typename _Pair::first_type& operator()(const _Pair& __x) const { return __x.first; }
+-};
+-template <class _Tp> struct _Nonconst_traits { };
+-
+-struct _Rb_tree_node_base {
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    bool      _M_color;
+-    _Base_ptr _M_parent;
+-    _Base_ptr _M_left;
+-    _Base_ptr _M_right;
+-};
+-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    _Value _M_value_field;
+-};
+-struct _Rb_tree_base_iterator {
+-    _Rb_tree_node_base* _M_node;
+-    bool operator==(const _Rb_tree_base_iterator& __y) const { return _M_node == __y._M_node; }
+-};
+-template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
+-    typedef _Rb_tree_iterator<_Value, _Traits> _Self;
+-    _Rb_tree_iterator(_Rb_tree_node<_Value>* __x) { _M_node = __x; }
+-    _Rb_tree_iterator(const _Self& __it) { _M_node = __it._M_node; }
+-    _Self& operator--();                               // 0x00A2A550 (own COMDAT)
+-};
+-template <class _Tp, class _Alloc> class _Rb_tree_base {
+-public:
+-    _STLP_alloc_proxy<_Rb_tree_node<_Tp>*, _Rb_tree_node<_Tp>, allocator<_Rb_tree_node<_Tp> > > _M_header;
+-};
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc = allocator<_Value> >
+-class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
+-public:
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    typedef _Rb_tree_node<_Value>* _Link_type;
+-    typedef _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> > iterator;
+-    unsigned int _M_node_count;
+-    _Compare _M_key_compare;
+-    static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(((_Link_type)__x)->_M_value_field); }
+-    static _Link_type _S_left(_Link_type __x) { return (_Link_type)__x->_M_left; }
+-    static _Link_type _S_right(_Link_type __x) { return (_Link_type)__x->_M_right; }
+-    _Link_type _M_root() const { return (_Link_type)this->_M_header._M_data->_M_parent; }
+-    iterator begin() { return iterator((_Link_type)this->_M_header._M_data->_M_left); }
+-private:
+-    iterator _M_insert(_Base_ptr __x, _Base_ptr __y, const _Value& __v, _Base_ptr __w = 0);   // 0x00A2DC90
+-public:
+-    pair<iterator, bool> insert_unique(const _Value& __v);
+-};
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-pair<typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::iterator, bool>
+-_Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::insert_unique(const _Value& __v)
+-{
+-    _Link_type __y = this->_M_header._M_data;
+-    _Link_type __x = _M_root();
+-    bool __comp = true;
+-    while (__x != 0) {
+-        __y = __x;
+-        __comp = _M_key_compare(_KeyOfValue()(__v), _S_key(__x));
+-        __x = __comp ? _S_left(__x) : _S_right(__x);
+-    }
+-    iterator __j = iterator(__y);
+-    if (__comp)
+-        if (__j == begin())
+-            return pair<iterator, bool>(_M_insert(__y, __y, __v), true);
+-        else
+-            --__j;
+-    if (_M_key_compare(_S_key(__j._M_node), _KeyOfValue()(__v)))
+-        return pair<iterator, bool>(_M_insert(__x, __y, __v), true);
+-    return pair<iterator, bool>(__j, false);
+-}
+-typedef pair<const CCharString, vector<CMeshDataBank::CLipSyncEntry> > _TreeValue;
+-template pair<_Rb_tree<CCharString, _TreeValue, _Select1st<_TreeValue>, less<CCharString> >::iterator, bool>
+-    _Rb_tree<CCharString, _TreeValue, _Select1st<_TreeValue>, less<CCharString> >::insert_unique(const _TreeValue&);
+-}
+\ No newline at end of file
++// std map<CCharString, CArray<CMeshDataBank::CLipSyncEntry>> tree -- STLport 4.6 _tree.c insert_unique(const value_type&)
++// Leaf: ?insert_unique@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A2DD90.
++// Identity: calls the iterator operator-- 0x00A2A550; type as in the row of that iterator
++// Model: the shared stlport/fable_map.h and the element type's shared header; the explicit instantiation emits the member as its own COMDAT.
++#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CRESOURCE_RESOURCELIST
++#define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
++#define FABLE_RETAIL_CMESHDATABANK
++#define FABLE_RETAIL_CMESHDATABANK_BASES
++#define FABLE_RETAIL_CMESHDATABANK_CTOR
++#define FABLE_RETAIL_CMESHDATABANKENTRY
++#define FABLE_RETAIL_CMESHDATABANK_INITIALISEENTRY_PASS27
++#define FABLE_RETAIL_C3DANIMATIONINFO
++#define FABLE_RETAIL_C3DMESHINFO_BOUNDINGBOX
++#define FABLE_RETAIL_LOCAL_DETAIL_MESH_CTOR_PASS29
++#define FABLE_RETAIL_C3DMESHINFO_RESET
++#define FABLE_RETAIL_C3DMESHINFO_RTTI_DECLS
++#define FABLE_RETAIL_MESH_BOOTSTRAP_BOUNDS_PASS28
++#define FABLE_RETAIL_C3DMESHINFO_DETAILLEVEL
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_ISNULL
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_COUNT
++#define FABLE_RETAIL_CMESHDATABANK_NOTIFY_ENTRY
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_C3DMESHINFO_DESTRUCTOR
++#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
++#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
++#include "fable_string.h"
++#include "engine/CMeshDataBank.h"
++#include "stlport/fable_map.h"
++#include "stlport/fable_containers.h"
++template std::pair<std::_Rb_tree_iterator<std::pair<CCharString const, CArray<CMeshDataBank::CLipSyncEntry> >, std::_Nonconst_traits<std::pair<CCharString const, CArray<CMeshDataBank::CLipSyncEntry> > > >, bool> std::_Rb_tree<CCharString, std::pair<CCharString const, CArray<CMeshDataBank::CLipSyncEntry> >, std::_Select1st<std::pair<CCharString const, CArray<CMeshDataBank::CLipSyncEntry> > >, std::less<CCharString >, std::allocator<std::pair<CCharString const, CArray<CMeshDataBank::CLipSyncEntry> > > >::insert_unique(const std::pair<CCharString const, CArray<CMeshDataBank::CLipSyncEntry> >&);
+diff --git a/rebuild/src/compiled/00/a2/unattributed_InsertUniqueCRetailTree00a221b0_00a221b0.cpp b/rebuild/src/compiled/00/a2/unattributed_InsertUniqueCRetailTree00a221b0_00a221b0.cpp
+index 7d67de215bd..4eb0c331130 100644
+--- a/rebuild/src/compiled/00/a2/unattributed_InsertUniqueCRetailTree00a221b0_00a221b0.cpp
++++ b/rebuild/src/compiled/00/a2/unattributed_InsertUniqueCRetailTree00a221b0_00a221b0.cpp
+@@ -1,70 +1,22 @@
+-// CRetailTree_00a221b0::InsertUnique(const SValue&) -- STLport insert_unique over long keys: descend from the root, step back through the out-of-line decrement @ 0x00A20FE0 unless at begin, insert through the hidden-pointer _M_insert @ 0x00A21D90; returns {iterator, inserted} through the hidden pointer
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A221B0, oracle length 180 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; mov ebx,[value] ; push ebp ; mov ebp,ecx ; mov ecx,[ebp] ; push esi ; mov esi,[ecx+4] ; test esi,esi ; push edi ; mov edi,ecx ; mov al,1 ; je J ; L: (compare key with [node+10h]) ; mov edi,esi ; (left or right) ; test esi,esi ; jne L ; J: test al,al ; (j = y) ; je C ; cmp edi,[head+8] ; jne D ; (insert x,y,v,0 ; result {it,true}) ; ret 8 ; D: lea ecx,[j] ; call iterator::operator-- ; C: (compare [j+10h] with key) ; jae F ; (insert ; result {it,true}) ; ret 8 ; F: (result {j,false}) ; ret 8
+-// STLport `_Rb_tree::insert_unique(const value_type&)`: `y` starts at the header, `x` at the root
+-// (+4 of the header), and the descent keeps `comp = key < node key` choosing left (+8) or right
+-// (+0xC); if the last comparison went left and `y` is not the leftmost node (+8 of the header),
+-// the iterator steps back through the out-of-line decrement @ 0x00A20FE0; a key that is not
+-// already present is inserted through _M_insert @ 0x00A21D90 (x, y, value, null; the inserted
+-// iterator is written through an explicit result pointer -- the address of `j`, whose slot is
+-// the dead value-argument slot -- and returned) and the {iterator, bool} pair is written
+-// through the function's own hidden pointer. The node layout is STLport's (colour, parent, left, right,
+-// value at +0x10). Labels are propagated; names are descriptive. One of 16 bodies.
+-struct SNode {
+-    long m_color;                          // +0
+-    SNode* m_parent;                       // +4
+-    SNode* m_left;                         // +8
+-    SNode* m_right;                        // +0xC
+-    long m_key;                      // +0x10
+-};
+-
+-struct SValue {
+-    long m_key;
+-};
+-
+-namespace N_00a20fe0 { struct SIterator {
+-    SNode* m_node;
+-    SIterator(SNode* node) : m_node(node) { }
+-    SIterator(const SIterator& other) : m_node(other.m_node) { }
+-    SIterator& operator--();               // 0x00A20FE0
+-    bool operator==(const SIterator& other) const { return m_node == other.m_node; }
+-}; } using N_00a20fe0::SIterator;
+-
+-struct SPairIB {
+-    SIterator first;
+-    bool second;
+-    SPairIB(const SIterator& it, bool inserted) : first(it), second(inserted) { }
+-};
+-
+-
+-struct CRetailTree_00a221b0 {
+-    SNode* m_header;                       // +0
+-    unsigned long m_size;                  // +4
+-    SIterator* Insert(SIterator* result, SNode* x, SNode* y, const SValue& value, SNode* w);   // 0x00A21D90
+-    SIterator begin() { return SIterator(m_header->m_left); }
+-    SPairIB InsertUnique_CRetailTree_00a221b0(const SValue& value);
+-};
+-
+-SPairIB CRetailTree_00a221b0::InsertUnique_CRetailTree_00a221b0(const SValue& value)
+-{
+-        SNode* y = m_header;
+-    SNode* x = m_header->m_parent;
+-    bool less = true;
+-    while (x != 0) {
+-        y = x;
+-        less = value.m_key < x->m_key;
+-        x = less ? x->m_left : x->m_right;
+-    }
+-    SIterator j(y);
+-    if (less) {
+-        if (j == begin())
+-            return SPairIB(*Insert(&j, y, y, value, 0), true);   // the new minimum: inserted to the left of y
+-        --j;
+-    }
+-    if (j.m_node->m_key < value.m_key)
+-        return SPairIB(*Insert(&j, x, y, value, 0), true);
+-    return SPairIB(j, false);
+-}
+\ No newline at end of file
++// std map<long, CNavigatorAStar::CAStarState> tree -- STLport 4.6 _tree.c insert_unique(const value_type&)
++// Leaf: ?insert_unique@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A221B0.
++// Identity: calls the iterator operator-- 0x00A20FE0; type as in the row of that iterator
++// Model: the shared stlport/fable_map.h and the element type's shared header; the explicit instantiation emits the member as its own COMDAT.
++#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_NAV_NODETYPE_ORIGINAL_POLYMORPHISM_PASS23
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_REMOVE_IF_OUTOFLINE
++#define FABLE_RETAIL_STLP_DECAL_HEAP
++#define FABLE_RETAIL_CNAVIGATORBASE
++#define FABLE_RETAIL_CNAVIGATORBASE_ORIGINAL_ACCESS
++#define FABLE_RETAIL_CNAVBLOCKEDQUADTREENODE
++#define FABLE_RETAIL_CANAVQUADTREENODE_ORIGINAL_ACCESS
++#define FABLE_RETAIL_CNAVIGATORMANAGER
++#define FABLE_RETAIL_CNAVIGATORMANAGER_QUEUE_PASS23
++#define FABLE_RETAIL_CPRIORITYQUEUE_API_PASS23
++#define FABLE_RETAIL_CNAVIGATORASTAR_SEARCH_PASS23
++#include "engine/CNavigatorAStar.h"
++template std::pair<std::_Rb_tree_iterator<std::pair<long const, CNavigatorAStar::CAStarState >, std::_Nonconst_traits<std::pair<long const, CNavigatorAStar::CAStarState > > >, bool> std::_Rb_tree<long, std::pair<long const, CNavigatorAStar::CAStarState >, std::_Select1st<std::pair<long const, CNavigatorAStar::CAStarState > >, std::less<long >, std::allocator<std::pair<long const, CNavigatorAStar::CAStarState > > >::insert_unique(const std::pair<long const, CNavigatorAStar::CAStarState >&);
+diff --git a/rebuild/src/compiled/00/a7/CRetailTreeIterator_Decrement_00a7e730.cpp b/rebuild/src/compiled/00/a7/CRetailTreeIterator_Decrement_00a7e730.cpp
+index b3d07e56d1b..4cfab0af2f4 100644
+--- a/rebuild/src/compiled/00/a7/CRetailTreeIterator_Decrement_00a7e730.cpp
++++ b/rebuild/src/compiled/00/a7/CRetailTreeIterator_Decrement_00a7e730.cpp
+@@ -1,39 +1,11 @@
+-// CRetailTreeIterator::Decrement() -- red-black tree iterator operator--: predecessor node
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A7E730, oracle length 79 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,ecx ; push edi ; mov edi,[eax] ; cmp byte ptr [edi],0 ; jne L ; mov ecx,[edi+4] ; cmp [ecx+4],edi ; jne L ; mov edi,[edi+0Ch] ; mov [eax],edi ; pop edi ; ret ; L: push esi ; mov esi,[edi+8] ; test esi,esi ; je P ; (descend right from the left child) ; mov [eax],esi ; pop esi ; pop edi ; ret ; P: (climb while node is its parent's left) ; pop esi ; mov [eax],edx ; pop edi ; ret
+-// Dinkumware-shaped `_Dec` on the retail node {flag, parent, left, right, value}: the head node
+-// (flag 0 and parent->parent == node) steps to its right child (the maximum); a node with a left
+-// child goes to the rightmost node of that subtree; otherwise it climbs while it is its parent's
+-// left child. Returns `*this`. Every instantiation emits a byte-identical copy; this file is the
+-// copy at this address. One of 72 bodies of this shape.
+-struct CRetailTreeIterator {
+-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* current;
+-    CRetailTreeIterator& Decrement();
+-};
+-
+-CRetailTreeIterator& CRetailTreeIterator::Decrement()
+-{
+-    node* p = current;
+-    if (p->flag == 0 && p->parent->parent == p)
+-        p = p->right;
+-    else if (p->left) {
+-        node* q = p->left;
+-        while (q->right)
+-            q = q->right;
+-        p = q;
+-    }
+-    else {
+-        node* q = p->parent;
+-        while (p == q->left) {
+-            p = q;
+-            q = q->parent;
+-        }
+-        p = q;
+-    }
+-    current = p;
+-    return *this;
+-}
+\ No newline at end of file
++// std map<const CANavQuadTreeNode*, long> tree -- STLport 4.6 _tree.h iterator pre-decrement (_Rb_global::_M_decrement expanded)
++// Leaf: ??F?$_Rb_tree_iterator@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Nonconst_traits@U?$pair@QBVCANavQuadTreeNode@@J@std@@@2@@std@@QAEAAU01@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A7E730, 79 bytes.
++// Identity: only caller 00a819b0 (landed, binds this name); parameter type of AddToIndexTable (FableWin.pdb)
++// Model: the shared stlport/fable_map.h and the element type's shared header; the explicit instantiation emits the member as its own COMDAT.
++#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CNAVQUADTREENODE
++#include "engine/CNavQuadTreeNode.h"
++#include "stlport/fable_map.h"
++template std::_Rb_tree_iterator<std::pair<const CANavQuadTreeNode* const, long >, std::_Nonconst_traits<std::pair<const CANavQuadTreeNode* const, long > > >& std::_Rb_tree_iterator<std::pair<const CANavQuadTreeNode* const, long >, std::_Nonconst_traits<std::pair<const CANavQuadTreeNode* const, long > > >::operator--();
+diff --git a/rebuild/src/compiled/00/ad/unattributed_InsertUniqueCRetailTree00ad4480_00ad4480.cpp b/rebuild/src/compiled/00/ad/unattributed_InsertUniqueCRetailTree00ad4480_00ad4480.cpp
+index 79647f5ce1a..ae3dcea426e 100644
+--- a/rebuild/src/compiled/00/ad/unattributed_InsertUniqueCRetailTree00ad4480_00ad4480.cpp
++++ b/rebuild/src/compiled/00/ad/unattributed_InsertUniqueCRetailTree00ad4480_00ad4480.cpp
+@@ -1,70 +1,24 @@
+-// CRetailTree_00ad4480::InsertUnique(const SValue&) -- STLport insert_unique over unsigned long keys: descend from the root, step back through the out-of-line decrement @ 0x00AD1800 unless at begin, insert through the hidden-pointer _M_insert @ 0x00AD42C0; returns {iterator, inserted} through the hidden pointer
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AD4480, oracle length 180 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; mov ebx,[value] ; push ebp ; mov ebp,ecx ; mov ecx,[ebp] ; push esi ; mov esi,[ecx+4] ; test esi,esi ; push edi ; mov edi,ecx ; mov al,1 ; je J ; L: (compare key with [node+10h]) ; mov edi,esi ; (left or right) ; test esi,esi ; jne L ; J: test al,al ; (j = y) ; je C ; cmp edi,[head+8] ; jne D ; (insert x,y,v,0 ; result {it,true}) ; ret 8 ; D: lea ecx,[j] ; call iterator::operator-- ; C: (compare [j+10h] with key) ; jae F ; (insert ; result {it,true}) ; ret 8 ; F: (result {j,false}) ; ret 8
+-// STLport `_Rb_tree::insert_unique(const value_type&)`: `y` starts at the header, `x` at the root
+-// (+4 of the header), and the descent keeps `comp = key < node key` choosing left (+8) or right
+-// (+0xC); if the last comparison went left and `y` is not the leftmost node (+8 of the header),
+-// the iterator steps back through the out-of-line decrement @ 0x00AD1800; a key that is not
+-// already present is inserted through _M_insert @ 0x00AD42C0 (x, y, value, null; the inserted
+-// iterator is written through an explicit result pointer -- the address of `j`, whose slot is
+-// the dead value-argument slot -- and returned) and the {iterator, bool} pair is written
+-// through the function's own hidden pointer. The node layout is STLport's (colour, parent, left, right,
+-// value at +0x10). Labels are propagated; names are descriptive. One of 18 bodies.
+-struct SNode {
+-    long m_color;                          // +0
+-    SNode* m_parent;                       // +4
+-    SNode* m_left;                         // +8
+-    SNode* m_right;                        // +0xC
+-    unsigned long m_key;             // +0x10
+-};
+-
+-struct SValue {
+-    unsigned long m_key;
+-};
+-
+-namespace N_00ad1800 { struct SIterator {
+-    SNode* m_node;
+-    SIterator(SNode* node) : m_node(node) { }
+-    SIterator(const SIterator& other) : m_node(other.m_node) { }
+-    SIterator& operator--();               // 0x00AD1800
+-    bool operator==(const SIterator& other) const { return m_node == other.m_node; }
+-}; } using N_00ad1800::SIterator;
+-
+-struct SPairIB {
+-    SIterator first;
+-    bool second;
+-    SPairIB(const SIterator& it, bool inserted) : first(it), second(inserted) { }
+-};
+-
+-
+-struct CRetailTree_00ad4480 {
+-    SNode* m_header;                       // +0
+-    unsigned long m_size;                  // +4
+-    SIterator* Insert(SIterator* result, SNode* x, SNode* y, const SValue& value, SNode* w);   // 0x00AD42C0
+-    SIterator begin() { return SIterator(m_header->m_left); }
+-    SPairIB InsertUnique_CRetailTree_00ad4480(const SValue& value);
+-};
+-
+-SPairIB CRetailTree_00ad4480::InsertUnique_CRetailTree_00ad4480(const SValue& value)
+-{
+-        SNode* y = m_header;
+-    SNode* x = m_header->m_parent;
+-    bool less = true;
+-    while (x != 0) {
+-        y = x;
+-        less = value.m_key < x->m_key;
+-        x = less ? x->m_left : x->m_right;
+-    }
+-    SIterator j(y);
+-    if (less) {
+-        if (j == begin())
+-            return SPairIB(*Insert(&j, y, y, value, 0), true);   // the new minimum: inserted to the left of y
+-        --j;
+-    }
+-    if (j.m_node->m_key < value.m_key)
+-        return SPairIB(*Insert(&j, x, y, value, 0), true);
+-    return SPairIB(j, false);
+-}
+\ No newline at end of file
++// std map<unsigned long, QuadricOptimiserInternals::CContractionReference> tree -- STLport 4.6 _tree.c insert_unique(const value_type&)
++// Leaf: ?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AD4480.
++// Identity: calls the iterator operator-- 0x00AD1800; type as in the row of that iterator
++// Model: the shared stlport/fable_map.h and the element type's shared header; the explicit instantiation emits the member as its own COMDAT.
++#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_STLP_SET
++#define FABLE_RETAIL_STLP_TREE_ERASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_QUADRIC_CUNIQUEVERTEX
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDVERTEX_GROUPS
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDFACE
++#define FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION
++#define FABLE_RETAIL_QUADRIC_PERFORMSUBCONTRACTION
++#include <new>
++#include "stlport/fable_map.h"
++#include "engine/CArray.h"
++#include "engine/CCountedPointer.h"
++#include "engine/C3DVector.h"
++#include "engine/QuadricOptimiserTypes.h"
++template std::pair<std::_Rb_tree_iterator<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference >, std::_Nonconst_traits<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference > > >, bool> std::_Rb_tree<unsigned long, std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference >, std::_Select1st<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference > >, std::less<unsigned long >, std::allocator<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference > > >::insert_unique(const std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference >&);
+diff --git a/rebuild/src/compiled/00/b2/STLRbtree_Minsert_00b2f060.cpp b/rebuild/src/compiled/00/b2/STLRbtree_Minsert_00b2f060.cpp
+index 9393a298d3c..ca0ef6ffc24 100644
+--- a/rebuild/src/compiled/00/b2/STLRbtree_Minsert_00b2f060.cpp
++++ b/rebuild/src/compiled/00/b2/STLRbtree_Minsert_00b2f060.cpp
+@@ -1,5 +1,5 @@
+ // std::_Rb_tree::_M_insert(_Rb_tree_node_base* x, _Rb_tree_node_base* y, const pair<const pair<long,long>, CEngineTextureMorph>& v, _Rb_tree_node_base* w) -- STLport node insert of the surface-composition manager's map<pair<long,long>, CEngineTextureMorph>: create the node, link it left or right of y (keeping leftmost/rightmost), rebalance and count
+-// Leaf: ?_M_insert@
++// Leaf: ?_M_insert@?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@U?$_Nonconst_traits@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@0@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B2F060, length 206 bytes, `ret 14h` (hidden iterator result + four arguments).
+ // Callers: insert_unique @ 0x00B2F130 (two sites) and the hinted insert @ 0x00B2F240 (six sites).
+ // Identity: same tree as _M_find 0x00B2E630 / _M_lower_bound 0x00B2E830 / insert_unique 0x00B2F130 (Ego_r.pdb:
+@@ -69,7 +69,8 @@ template <class Dummy> struct _Rb_global {
+     static void __cdecl _Rebalance(_Rb_tree_node_base* x, _Rb_tree_node_base*& root);   // 0x0042971D
+ };
+ 
+-template <class Value> struct _Rb_tree_iterator {
++template <class T> struct _Nonconst_traits;            // defined in stlport/fable_containers.h; only the name is needed here
++template <class Value, class Traits> struct _Rb_tree_iterator {
+     _Rb_tree_node_base* _M_node;
+     _Rb_tree_iterator(_Rb_tree_node_base* x) : _M_node(x) { }
+ };
+@@ -77,7 +78,7 @@ template <class Value> struct _Rb_tree_iterator {
+ template <class Key, class Value, class KeyOfValue, class Compare, class Alloc> class _Rb_tree {
+ public:
+     typedef _Rb_tree_node<Value> _Node;
+-    typedef _Rb_tree_iterator<Value> iterator;
++    typedef _Rb_tree_iterator<Value, _Nonconst_traits<Value> > iterator;
+     _Rb_tree_node_base* _M_header;               // +0x00
+     size_t _M_node_count;                        // +0x04
+     Compare _M_key_compare;                      // +0x08
+diff --git a/rebuild/src/compiled/00/b2/STLRbtree_insertunique_00b2f130.cpp b/rebuild/src/compiled/00/b2/STLRbtree_insertunique_00b2f130.cpp
+index 59d8febc988..f0f163349f6 100644
+--- a/rebuild/src/compiled/00/b2/STLRbtree_insertunique_00b2f130.cpp
++++ b/rebuild/src/compiled/00/b2/STLRbtree_insertunique_00b2f130.cpp
+@@ -1,145 +1,11 @@
+-// std::_Rb_tree::insert_unique(const pair<const pair<long,long>, CEngineTextureMorph>& v) -- STLport unique insert of the surface-composition manager's map<pair<long,long>, CEngineTextureMorph>: walk down to the insertion parent, step back once when the walk ended going left, and insert only when no equal key exists
+-// Leaf: ?insert_unique@
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B2F130, length 175 bytes, `ret 8` (hidden pair<iterator,bool> result, &v).
+-// Callers: two sites in the map's insert paths @ 0x00B2F388 / 0x00B2F4AB (inside 0x00B2F240, catalogued RBTree_InsertOrFind).
+-// Identity: same tree as _M_find 0x00B2E630 / _M_lower_bound 0x00B2E830 (Ego_r.pdb map<pair<long,long>,
+-//   CEngineTextureMorph>; the 0x2C-byte node of _M_insert 0x00B2F060 = links + key + 0x14-byte retail CEngineTextureMorph).
+-// Callees: _Rb_tree_base_iterator::_M_decrement() @ 0x00B2E5E0 (thiscall on &j, this TU's out-of-line copy; catalogued
+-//   RBTree_FindNext), _Rb_tree::_M_insert(x, y, v, w = 0) @ 0x00B2F060 (iterator through the hidden pointer).
+-// Shape: STLport 4.x insert_unique: `comp = key(v) < key(x)` with pair's operator< folded into `jg`/`jl`/`jl` and comp
+-//   held in al; `iterator j(y)` lives in v's dead argument slot (v itself is kept in ebp), and both _M_insert calls write
+-//   their iterator result into that same slot (`lea ecx,[esp+18h]` / `[esp+28h]`); the begin() test passes y twice.
+-//   That slot sharing only reproduces with _M_insert spelled as an explicit iterator out-pointer (`*_M_insert(&j, ...)`,
+-//   the same thiscall hidden-result ABI); the by-value `pair(_M_insert(y, y, v), true)` form gives the temporary its own
+-//   `push ecx` frame slot (177v175).
+-// Label: the catalog's descriptive `RBTree_FindInsertPosition` -- this is the STLport insert_unique.
+-namespace std {
+-
+-template <class T1, class T2> struct pair {
+-    typedef T1 first_type;
+-    typedef T2 second_type;
+-    T1 first;
+-    T2 second;
+-    pair(const T1& a, const T2& b) : first(a), second(b) { }
+-    pair(const pair& p) : first(p.first), second(p.second) { }
+-};
+-
+-template <class T1, class T2>
+-inline bool operator<(const pair<T1, T2>& x, const pair<T1, T2>& y)
+-{
+-    return x.first < y.first || (!(y.first < x.first) && x.second < y.second);
+-}
+-
+-template <class T> struct less {
+-    bool operator()(const T& x, const T& y) const { return x < y; }
+-};
+-
+-template <class T> class allocator { };
+-
+-template <class Pair> struct _Select1st {
+-    const typename Pair::first_type& operator()(const Pair& x) const { return x.first; }
+-};
+-
+-struct _Rb_tree_node_base {
+-    typedef bool _Color_type;
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    _Color_type _M_color;                         // +0x00
+-    _Base_ptr   _M_parent;                        // +0x04
+-    _Base_ptr   _M_left;                          // +0x08
+-    _Base_ptr   _M_right;                         // +0x0C
+-};
+-
+-template <class Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    Value _M_value_field;                         // +0x10
+-};
+-
+-struct _Rb_tree_base_iterator {
+-    _Rb_tree_node_base* _M_node;
+-    void _M_decrement();                          // 0x00B2E5E0 (out of line in this TU)
+-};
+-
+-template <class Value> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
+-    _Rb_tree_iterator() { }
+-    _Rb_tree_iterator(_Rb_tree_node_base* x) { _M_node = x; }
+-    _Rb_tree_iterator(const _Rb_tree_iterator& it) { _M_node = it._M_node; }
+-    _Rb_tree_iterator& operator--() { _M_decrement(); return *this; }
+-    bool operator==(const _Rb_tree_iterator& y) const { return _M_node == y._M_node; }
+-};
+-
+-template <class V, class A> struct _STLP_alloc_proxy : public A {
+-    V _M_data;
+-};
+-
+-template <class Key, class Value, class KeyOfValue, class Compare, class Alloc>
+-class _Rb_tree {
+-public:
+-    typedef _Rb_tree_node<Value> _Node;
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    typedef _Node* _Link_type;
+-    typedef Value value_type;
+-    typedef _Rb_tree_iterator<Value> iterator;
+-
+-    _STLP_alloc_proxy<_Node*, allocator<_Node> > _M_header;     // +0x00
+-    unsigned int _M_node_count;                                 // +0x04
+-    Compare _M_key_compare;                                     // +0x08
+-
+-    _Link_type& _M_root() const { return (_Link_type&)_M_header._M_data->_M_parent; }
+-    _Link_type& _M_leftmost() const { return (_Link_type&)_M_header._M_data->_M_left; }
+-    static _Link_type& _S_left(_Base_ptr x) { return (_Link_type&)(x->_M_left); }
+-    static _Link_type& _S_right(_Base_ptr x) { return (_Link_type&)(x->_M_right); }
+-    static const Key& _S_key(_Base_ptr x) { return KeyOfValue()(((_Link_type)x)->_M_value_field); }
+-
+-    iterator begin() { return iterator(_M_leftmost()); }
+-
+-    // _M_insert returns its iterator through the hidden pointer; spelled as the explicit out-pointer (same ABI) so the
+-    // result lands in j's slot as in retail (GOTCHAS wave 17).
+-private:
+-    iterator* _M_insert(iterator* result, _Base_ptr x, _Base_ptr y, const value_type& v, _Base_ptr w);   // 0x00B2F060
+-public:
+-    pair<iterator, bool> insert_unique(const value_type& v);
+-};
+-
+-template <class Key, class Value, class KeyOfValue, class Compare, class Alloc>
+-pair<typename _Rb_tree<Key, Value, KeyOfValue, Compare, Alloc>::iterator, bool>
+-_Rb_tree<Key, Value, KeyOfValue, Compare, Alloc>::insert_unique(const value_type& v)
+-{
+-    _Link_type y = this->_M_header._M_data;
+-    _Link_type x = _M_root();
+-    bool comp = true;
+-    while (x != 0) {
+-        y = x;
+-        comp = _M_key_compare(KeyOfValue()(v), _S_key(x));
+-        x = comp ? _S_left(x) : _S_right(x);
+-    }
+-    iterator j = iterator(y);
+-    if (comp)
+-        if (j == begin())
+-            return pair<iterator, bool>(*_M_insert(&j, y, y, v, 0), true);
+-        else
+-            --j;
+-    if (_M_key_compare(_S_key(j._M_node), KeyOfValue()(v)))
+-        return pair<iterator, bool>(*_M_insert(&j, x, y, v, 0), true);
+-    return pair<iterator, bool>(j, false);
+-}
+-
+-}   // namespace std
+-
+-class CCompositeBlendDesc;
+-struct CCompositeBlendDescVector {               // retail STLport vector<CCompositeBlendDesc>, 12 bytes
+-    CCompositeBlendDesc* _M_start;
+-    CCompositeBlendDesc* _M_finish;
+-    CCompositeBlendDesc* _M_end_of_storage;
+-};
+-class CEngineTextureMorph {
+-public:
+-    long                      OriginalTextureIndex;   // +0x00
+-    long                      MorphID;                // +0x04
+-    CCompositeBlendDescVector Blends;                 // +0x08
+-};
+-
+-typedef std::pair<long, long> CMorphKey;
+-typedef std::pair<const CMorphKey, CEngineTextureMorph> CMorphValue;
+-typedef std::_Rb_tree<CMorphKey, CMorphValue, std::_Select1st<CMorphValue>, std::less<CMorphKey>,
+-    std::allocator<CMorphValue> > CMorphTree;
+-
+-template std::pair<CMorphTree::iterator, bool> CMorphTree::insert_unique(const CMorphValue& v);
+\ No newline at end of file
++// std map<std::pair<long, long>, CEngineTextureMorph> tree -- STLport 4.6 _tree.c insert_unique(const value_type&)
++// Leaf: ?insert_unique@?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@U?$_Nonconst_traits@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B2F130.
++// Identity: calls the iterator operator-- 0x00B2E5E0; type as in the row of that iterator
++// Model: the shared stlport/fable_map.h and the element type's shared header; the explicit instantiation emits the member as its own COMDAT.
++#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
++#define FABLE_RETAIL_STLP_DECAL_HEAP   // pair operator<
++#define FABLE_RETAIL_STLP_MAP
++#include "engine/CEngineTextureMorph.h"
++#include "stlport/fable_map.h"
++template std::pair<std::_Rb_tree_iterator<std::pair<std::pair<long, long> const, CEngineTextureMorph >, std::_Nonconst_traits<std::pair<std::pair<long, long> const, CEngineTextureMorph > > >, bool> std::_Rb_tree<std::pair<long, long>, std::pair<std::pair<long, long> const, CEngineTextureMorph >, std::_Select1st<std::pair<std::pair<long, long> const, CEngineTextureMorph > >, std::less<std::pair<long, long> >, std::allocator<std::pair<std::pair<long, long> const, CEngineTextureMorph > > >::insert_unique(const std::pair<std::pair<long, long> const, CEngineTextureMorph >&);
+diff --git a/rebuild/src/compiled/00/be/CRetailTreeIterator_Decrement_00be0310.cpp b/rebuild/src/compiled/00/be/CRetailTreeIterator_Decrement_00be0310.cpp
+index 46956230fb0..0e1f5f3f89f 100644
+--- a/rebuild/src/compiled/00/be/CRetailTreeIterator_Decrement_00be0310.cpp
++++ b/rebuild/src/compiled/00/be/CRetailTreeIterator_Decrement_00be0310.cpp
+@@ -1,39 +1,11 @@
+-// CRetailTreeIterator::Decrement() -- red-black tree iterator operator--: predecessor node
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BE0310, oracle length 79 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,ecx ; push edi ; mov edi,[eax] ; cmp byte ptr [edi],0 ; jne L ; mov ecx,[edi+4] ; cmp [ecx+4],edi ; jne L ; mov edi,[edi+0Ch] ; mov [eax],edi ; pop edi ; ret ; L: push esi ; mov esi,[edi+8] ; test esi,esi ; je P ; (descend right from the left child) ; mov [eax],esi ; pop esi ; pop edi ; ret ; P: (climb while node is its parent's left) ; pop esi ; mov [eax],edx ; pop edi ; ret
+-// Dinkumware-shaped `_Dec` on the retail node {flag, parent, left, right, value}: the head node
+-// (flag 0 and parent->parent == node) steps to its right child (the maximum); a node with a left
+-// child goes to the rightmost node of that subtree; otherwise it climbs while it is its parent's
+-// left child. Returns `*this`. Every instantiation emits a byte-identical copy; this file is the
+-// copy at this address. One of 72 bodies of this shape.
+-struct CRetailTreeIterator {
+-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* current;
+-    CRetailTreeIterator& Decrement();
+-};
+-
+-CRetailTreeIterator& CRetailTreeIterator::Decrement()
+-{
+-    node* p = current;
+-    if (p->flag == 0 && p->parent->parent == p)
+-        p = p->right;
+-    else if (p->left) {
+-        node* q = p->left;
+-        while (q->right)
+-            q = q->right;
+-        p = q;
+-    }
+-    else {
+-        node* q = p->parent;
+-        while (p == q->left) {
+-            p = q;
+-            q = q->parent;
+-        }
+-        p = q;
+-    }
+-    current = p;
+-    return *this;
+-}
+\ No newline at end of file
++// std map<long, CEngineStaticMapFileBlockManager::CFileBlock> tree -- STLport 4.6 _tree.h iterator pre-decrement (_Rb_global::_M_decrement expanded)
++// Leaf: ??F?$_Rb_tree_iterator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@QAEAAU01@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BE0310, 79 bytes.
++// Identity: only caller 00be0bf0 (landed, binds this name); Ego_r layout CEngineStaticMapFileBlockManager.Blocks
++// Model: the shared stlport/fable_map.h and the element type's shared header; the explicit instantiation emits the member as its own COMDAT.
++#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_ADDREQUEST
++#include "stlport/fable_map.h"
++#include "engine/CEngineStaticMapFileBlockManager.h"
++template std::_Rb_tree_iterator<std::pair<long const, CEngineStaticMapFileBlockManager::CFileBlock >, std::_Nonconst_traits<std::pair<long const, CEngineStaticMapFileBlockManager::CFileBlock > > >& std::_Rb_tree_iterator<std::pair<long const, CEngineStaticMapFileBlockManager::CFileBlock >, std::_Nonconst_traits<std::pair<long const, CEngineStaticMapFileBlockManager::CFileBlock > > >::operator--();
+diff --git a/rebuild/src/compiled/00/be/STLRbtree_Minsert_00be0b20.cpp b/rebuild/src/compiled/00/be/STLRbtree_Minsert_00be0b20.cpp
+index fa90305f5b1..38c6dc2de11 100644
+--- a/rebuild/src/compiled/00/be/STLRbtree_Minsert_00be0b20.cpp
++++ b/rebuild/src/compiled/00/be/STLRbtree_Minsert_00be0b20.cpp
+@@ -1,5 +1,5 @@
+ // std::_Rb_tree::_M_insert(_Rb_tree_node_base* x, _Rb_tree_node_base* y, const value_type& v, _Rb_tree_node_base* w) -- (the static map tree of pair<const long, CEngineStaticMapFileBlockManager::CFileBlock>) link a new file-block node under parent y (left when y is the header, or w is null and x is set or the key is smaller; else right), fix the header's root/leftmost/rightmost, rebalance and count it; returns the iterator through the hidden pointer
+-// Leaf: ?_M_insert@?$_Rb_tree@
++// Leaf: ?_M_insert@?$_Rb_tree@JU?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Select1st@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@2@0@Z
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCPPointerInfo members DeleteFunction->DeleteFunc are the header CCPPointerInfo's (same offsets).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BE0B20, 194 bytes (+ int3 padding), `__fastcall`, hidden iterator result + 4
+ // arguments (`ret 14h`). The manifest label "predicate_tree_insert_node" is descriptive. Callers: the landed insert_unique
+@@ -69,7 +69,8 @@ struct _Rb_tree_base_iterator {
+         }
+     }
+ };
+-template <class V> struct _Rb_tree_iterator : _Rb_tree_base_iterator {
++template <class T> struct _Nonconst_traits;            // defined in stlport/fable_containers.h; only the name is needed here
++template <class V, class Traits> struct _Rb_tree_iterator : _Rb_tree_base_iterator {
+     _Rb_tree_iterator(_Rb_tree_node_base* x) { _M_node = x; }
+     _Rb_tree_iterator(const _Rb_tree_iterator& it) { _M_node = it._M_node; }
+     _Rb_tree_iterator& operator++() { _M_increment(); return *this; }
+@@ -83,7 +84,7 @@ template <class T1, class T2> inline void _Copy_Construct(T1* p, const T2& value
+ template <class K, class V, class KoV, class C, class A> class _Rb_tree {
+ public:
+     typedef _Rb_tree_node<V>*     _Link_type;
+-    typedef _Rb_tree_iterator<V>  iterator;
++    typedef _Rb_tree_iterator<V, _Nonconst_traits<V> >  iterator;
+     _Rb_tree_node_base* _M_header;                         // +0 (the alloc proxy's data)
+     unsigned int        _M_node_count;                     // +4
+     C                   _M_key_compare;                    // +8

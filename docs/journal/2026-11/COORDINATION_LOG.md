@@ -3263,3 +3263,14 @@ B's own review: 16 of 16 rows recompiled and match, 12 references with 0 BAD and
 
 15 rows: five members of two map trees, GetSizeofClass of CUIMiscThingsDef, and nine landed rows that emit copies of the tree members. Gate `KIT_B_TREE_ERASE_3_GATES_PASS` at aa4f1aade2, 5 expected moves, none worse; one add-only opt-in in stlport/fable_map.h.
 B's own review: 15 of 15 rows recompiled and match, 300 references with 0 BAD and 0 BAD VALUE. Seven rows still hold differing copies, all of them at HEAD already; each loses two or three. After the gate only a doubled sentence was taken out of the README.
+
+## 2026-12-22, B: B_TREEITER_2 handed over
+
+27 rows of 13 map and set trees: eleven iterator steps that had a stand-in name, the insert functions of the same trees and one operator[]. Gate passed at e5db3a9704 under the kit's first name B_TREEITER_1 (a landed kit of 2026-12-20 has that name, so this one was renamed; only the README and the reason text in TABLE_CHANGES.tsv changed). 26 expected moves, none worse; no shared header, no flag, no class table. 16 homes change from strong to pick-any, all named in the README.
+B's own review: 27 of 27 rows recompiled and match, 71 references with 0 BAD and 0 BAD VALUE. 0x00A2DD90, 0x00A2DC90 and 0x00B2F060 keep the differing copies they have at HEAD, none gained.
+
+## 2026-12-22, B: B_DELDTOR_2 handed over
+
+14 rows: deleting destructors, GetDefault, Set and constructors of CFontBankStateBlock and CStreamingFontBankStateBlock, ~vector and _M_clear of a CDefPointer pair vector, and four rows whose class tables were wrong (0x00DAC4F0, 0x00DAC650, 0x00DB2A70, 0x00BDFD80). Gate `KIT_B_DELDTOR_2_GATES_PASS` at 7c3657aa9a, 9 expected moves, none worse; four add-only opt-ins in two headers; one NOHOME_BOOK line (??_GCMovableResource at 0x009D5110).
+B's own review: 14 of 14 rows recompiled and match, 35 references with 0 BAD and 0 BAD VALUE.
+0x00A63630 keeps the one differing copy it has at HEAD, none gained.

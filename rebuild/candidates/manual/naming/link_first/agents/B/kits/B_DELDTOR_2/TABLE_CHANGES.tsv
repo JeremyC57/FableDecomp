@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+delete	?AutoTinyFinishRead_00594697@@YIXPAX0PAD@Z	00594697	00594c10	respell_batch B_DELDTOR_2: every binder of this spelling is respelt (00594c10)
+delete	?Consume_00594697@@YIXPAX0PAD@Z	00594697	00594be8	respell_batch B_DELDTOR_2: every binder of this spelling is respelt (00594be8)
+add	?GetDefault@CStreamingFontBankStateBlock@@UAEXAAVCBankStateBlock@@@Z	00a5ee20	00a5ee20	respell_batch B_DELDTOR_2: the PDB spelling, bound by 00a5ee20
+add	?Set@CStreamingFontBankStateBlock@@MAEXPBVCBankStateBlock@@@Z	00a5ee40	00a5ee40	respell_batch B_DELDTOR_2: the PDB spelling, bound by 00a5ee40
+add	??_GCStreamingFontBankStateBlock@@UAEPAXI@Z	00a5ee70	00a5ee70	respell_batch B_DELDTOR_2: the PDB spelling, bound by 00a5ee70
+add	?GetDefault@CFontBankStateBlock@@UAEXAAVCBankStateBlock@@@Z	00a632d0	00a632d0	respell_batch B_DELDTOR_2: the PDB spelling, bound by 00a632d0
+add	?Set@CFontBankStateBlock@@MAEXPBVCBankStateBlock@@@Z	00a632f0	00a632f0	respell_batch B_DELDTOR_2: the PDB spelling, bound by 00a632f0
+add	??_GCFontBankStateBlock@@UAEPAXI@Z	00a63320	00a63320	respell_batch B_DELDTOR_2: the PDB spelling, bound by 00a63320
