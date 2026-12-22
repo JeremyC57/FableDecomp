@@ -1,0 +1,10 @@
+addr       parity           behav  name
+005bac05   WARN RELOC_NAME: ?_M_erase@?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@2@@Z -> 005ba7cc labelled 'LTextBinTree<LTextGroup*>::LTextTreeWalkThrough::BuildTreeArray'
+005bac05   RELOCATION_MATCH PASS   RbTree_Clear_005bac05
+006da040   MATCH            PASS   operator++
+006da0b0   MATCH            PASS   operator++
+
+WINS: 3
+  005bac05 RELOCATION_MATCH _global::?clear@?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@QAEXXZ
+  006da040 MATCH std::_Rb_tree_iterator<CUnprovenValue_006da040,CUnprovenTraits_006da040<CUnprovenValue_006da040> >::??E?$_Rb_tree_iterator@U?$pair@$$CBW4EDamageAttribute@@M@std@@U?$_Const_traits@U?$pair@$$CBW4EDamageAttribute@@M@std@@@2@@std@@QAEAAU01@XZ
+  006da0b0 MATCH std::_Rb_tree_iterator<CUnprovenValue_006da0b0,CUnprovenTraits_006da0b0<CUnprovenValue_006da0b0> >::??E?$_Rb_tree_iterator@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@U?$_Const_traits@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@@2@@std@@QAEAAU01@XZ

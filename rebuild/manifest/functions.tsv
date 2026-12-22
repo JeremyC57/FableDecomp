@@ -20085,7 +20085,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0074cee0	__find<class_CIntelligentPointer<class_CThingCreatureBase>_*,_class_CIntelligentPointer<class_CThingCreatureBase>>	std	unknown	undefined	0		0	yes	accepted									
 0074cfe0	__copy<CIntelligentPointer<CThingCreatureBase> *, CIntelligentPointer<CThingCreatureBase> *, int>	std	unknown	undefined	0		0	yes	accepted									
 0074d0d0	SetGenerator	CTCGeneratedCreature	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
-0074d120	at	CRetailVector_dword_0074d120	__thiscall	CCombatRing *	2	CCombatWheel *,long	1	yes	accepted									
+0074d120	at	std::vector<CDefIndex, std::allocator<CDefIndex> >	__thiscall	CCombatRing *	2	CCombatWheel *,long	1	yes	accepted									
 0074d160	GetSubDef<CCreatureGeneratorDef>	CDefClassBase	__thiscall	bool	2	CDefClassBase *,CDefPointer<CAICreatureWillPowerIndicatorDef_const_> *	1	yes	accepted									
 0074d220	GetDef<CCreatureGenerationFamilyDef>	CDefinitionManager	__thiscall	bool	3	CDefinitionManager *,long,CDefPointer<CThingPhysicalSwitchDef_const_> *	1	yes	accepted									
 0074d3e0	erase	std::vector	unknown	undefined	0		0	yes	accepted									
@@ -49266,7 +49266,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00cdb7c0	Destroy_00cdb7c0	_global	__thiscall	void	3	vector<CIntelligentPointer<NParticleEngine::CParticleEmitter>,std::allocator<CIntelligentPointer<NParticleEngine::CParticleEmitter>_>_> *,CIntelligentPointer<NParticleEngine::CParticleEmitter> *,CIntelligentPointer<NParticleEngine::CParticleEmitter> *	1	yes	accepted									
 00cdb7f0	Destroy_00cdb7f0	_global	__thiscall	void	3	vector<CIntelligentPointer<NParticleEngine::CParticleEmitter>,std::allocator<CIntelligentPointer<NParticleEngine::CParticleEmitter>_>_> *,CIntelligentPointer<NParticleEngine::CParticleEmitter> *,CIntelligentPointer<NParticleEngine::CParticleEmitter> *	1	yes	accepted									
 00cdb820	_Destroy	std	__thiscall	void	3	vector<CIntelligentPointer<NParticleEngine::CParticleEmitter>,std::allocator<CIntelligentPointer<NParticleEngine::CParticleEmitter>_>_> *,CIntelligentPointer<NParticleEngine::CParticleEmitter> *,CIntelligentPointer<NParticleEngine::CParticleEmitter> *	1	yes	accepted									
-00cdb960	~vector	std::vector<CUnprovenElement_00cdb960, std::allocator<CUnprovenElement_00cdb960>>	__thiscall	void	1	vector<CConversation,std::allocator<CConversation>_> *	1	yes	accepted									
+00cdb960	~vector	std::vector<CHeroSoulsRoundDef, std::allocator<CHeroSoulsRoundDef> >	__thiscall	void	1	vector<CConversation,std::allocator<CConversation>_> *	1	yes	accepted									
 00cdb9e0	CQ_SunnyvaleMasterData	NScript::CQ_SunnyvaleMasterData	__thiscall	undefined	1	CIcicleData *	0	yes	accepted									
 00cdba10	Init	NScript::CQ_SunnyvaleMasterData	__thiscall	void	1	CQ_SunnyvaleMasterData *	1	yes	accepted									
 00cdbc50	~TeleportData	NScript::CQ_AmbushTradersScript::TeleportData	unknown	undefined	0		0	yes	accepted									

@@ -194995,7 +194995,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0074d120'
-        Module = 'CRetailVector_dword_0074d120'
+        Module = 'std::vector<CDefIndex, std::allocator<CDefIndex> >'
         Source = '00/74/CRetailVectordword0074d120_at_0074d120.cpp'
         TestSource = '00/74/CRetailVectordword0074d120_at_0074d120_test.cpp'
         PassPattern = '0074d120_TEST PASS'
@@ -346816,7 +346816,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cdb960'
-        Module = 'std::vector<CUnprovenElement_00cdb960>'
+        Module = 'std::vector<CHeroSoulsRoundDef, std::allocator<CHeroSoulsRoundDef> >'
         Source = '00/cd/stdvectorCUnprovenElement00cdb960_vector_00cdb960.cpp'
         TestSource = '00/cd/stdvectorCUnprovenElement00cdb960_vector_00cdb960_test.cpp'
         PassPattern = '00cdb960_TEST PASS'
