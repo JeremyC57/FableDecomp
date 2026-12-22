@@ -1,0 +1,7 @@
+old_symbol	target
+?RemoveThing@CPlayerGuiThingList_0064639c@@QAEXPAVCThingCreatureBase@@@Z	0064639c
+??0CVector_00655cdc@@QAE@USIterator@@0@Z	00655cdc
+?TransferBinaryIn@?$CPersistTraits@VCCrimeWaitingForBribe@@@@QAEXPAVCMemoryDataInputStream@@PAVCCrimeWaitingForBribe@@@Z	007b42d0
+??$GFSerialiseVectorBinaryIn@VCCrimeWaitingForBribe@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCCrimeWaitingForBribe@@@std@@@Z	007b5370
+??$TransferVector@VCCrimeWaitingForBribe@@@CPersistContext@@QAEXPBDAAU?$vector@VCCrimeWaitingForBribe@@@@@Z	007b5470
+?UninitCopy_CScriptThing_008ac140@@YIPAVCScriptThing@@PBV1@0PAV1@ABU__false_type@@@Z	008ac140
