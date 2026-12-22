@@ -2588,3 +2588,4 @@ date	account	item	kind	status	note
 2026-12-22	B	0071fcf0,00beeda0	naming	claimed	SR7:CTCHEROMORPH: landed rows with a differing copy of home 0x005BA48A (builder B6)
 2026-12-22	B	00cde280,006ea770,006e9360,006f0250,006e93c0,00839100,0042b248	naming	claimed	open groups MFIND, GETDEF_CREGIONSCRIPTDEF, GETSUBDEF_CAUGMENTATIONDEF (research SR14; builders B6 / B7)
 2026-12-22	B	00942920,006153c0	naming	claimed	B_STRONG_33: homes with wrong self names, bound by the kit's rows (builder B7)
+2026-12-22	B	007677e0	naming	claimed	B_GETSUBDEF_1: differing copy of home 0x0042B248; handed over by A on 2026-12-22 05:17 UTC (builder B7)
