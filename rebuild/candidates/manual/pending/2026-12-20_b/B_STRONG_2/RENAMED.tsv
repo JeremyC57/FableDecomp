@@ -1,0 +1,13 @@
+old_symbol	target
+?ConstructHorizontalLine@Table@RetailUI@@QAEXUPointer@2@0ABVC2DVector@@KJ@Z	005518e0
+?ConstructVerticalLine@Table@RetailUI@@QAEXUPointer@2@0ABVC2DVector@@KJ@Z	00551bc0
+??$GetAllLeafThings@VCThingMarker@@U?$CResultList@PBVCThingMarker@@@@VCThingFilter_HasTC@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_HasTC@@AAU?$CResultList@PBVCThingMarker@@@@@Z	00617970
+?GetPFaction@CFactionManager@@QAEPAVCFaction@@ABVCCharString@@@Z	006b93d0
+?GetMeshesUsed@CTCHeroAttachableAppearanceModifiers@@UBEXAAUCMeshInfoVector@@@Z	00706c90
+?GetDaysTillRestock@CTCShop@@QAEJJ@Z	00772790
+?find@?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@std@@U?$_Select1st@U?$pair@$$CBJVCShopItem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCShopItem@@@std@@U?$_Const_traits@U?$pair@$$CBJVCShopItem@@@std@@@2@@2@ABJ@Z	00777170
+?MsgOnLevelUnloaded@CGameScriptInterface@@UBE_NAAU?$list@VCCharString@@@@@Z	0089ac80
+?CalculateRouteFromTo@CNavigatorAStar@@UAEXABVC3DVector@@0AAUCRoutePointVector@@@Z	00a1d5d0
+?SaveToFile@CANavQuadTreeNode@@QAEXPAVCDataOutputStream@@AAUCNodeIndexMap@@EABVC2DVector@@@Z	00a778d0
+?find@CRetailTree_ulongkey@@QAE?AUiterator@1@ABK@Z	00a7f830
+?_M_insert_overflow@?$vector@PAVCEngineInternalPrimitiveBase@@V?$allocator@PAVCEngineInternalPrimitiveBase@@@std@@@std@@IAEXPAPAVCEngineInternalPrimitiveBase@@ABQAV3@ABU__true_type@2@I_N@Z	00bac720
