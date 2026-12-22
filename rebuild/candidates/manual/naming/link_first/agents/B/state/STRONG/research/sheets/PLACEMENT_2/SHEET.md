@@ -45,3 +45,7 @@ STATUS: READY TO TRY (compile the 7 homes and the edited binders)
 - Added to the kit: 00cd3625 (00cd3c8b calls it; it is __destroy_aux<CScreenFilterSThingByPass*>). Claimed by B on 2026-12-22. Also added: 004509d9 (the `??_G` of pair<const long, CCharString>, which 00451b4b calls).
 - 004ff900 and its caller 00820f80 are out too (both claimed by B). Both match (sources: p9_b4/k10/src). 004ff900 may not model the two classes itself; it needs two new declaration-only opt-ins:
   `void RegisterScriptedMapBrush(long, const CScriptedMapBrush&)` (public, both PDBs) in engine/CWorldMap.h (about 460 files include it) and `const CCharString& GetName() const` in engine/CScriptedMapBrush.h (25). 00820f80 needs none.
+- 00519230 (home) is out, 00cbfb7d stays in. Step 6b does not let a home take a new name while a landed row, in the kit or not, calls a differing copy of it, and 00cbfb7d calls its own 100-byte copy (retail 118).
+  FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY removes the copy but changes the leaf (74760 v 74778 bytes). Next try: a speed-mode body for map::operator[] as a new opt-in in stlport/fable_map.h (many rows include it).
+  The home's source with the full name is p9_b4/k10/src/00519230.cpp and matches. Its callers 009d4f10 and 009d4f90 take the full name in this kit.
+- 00666850: use the shared headers, but keep HEAD's strong stand-in of GetSubDef<CCreatureDef>; the shared pick-any body clashes with about ten landed strong copies (6b).
