@@ -2551,3 +2551,6 @@ date	account	item	kind	status	note
 2026-12-22	B	00772720,007727e0,007223d0,006b93a0,009b7ca0,009b83b0	naming	claimed	kit B_STRONG_2: outside rows that bind a spelling its homes give up, or sit in the same group
 2026-12-22	B	0070d0a0,00748690	naming	claimed	kit B_STRONG_3: 0x0070D0A0 binds 0x0066C3F0 under a made-up name; 0x00748690 is the const twin of 0x007485F0
 2026-12-22	B	00c109a0,00c13840,00c138f0,01211880,01211889,012118a0,012118a9	naming	claimed	kit B_LOGICERROR_1: emitters of local logic_error models, moved to the genuine VS 2003 <stdexcept>
+2026-12-22	B	0052b300,00594e15,00828710,007677e0	naming	released	kept by A (COORDINATION_LOG, "the strong-copy plan and B_STRONG_HDR_1"); B does not edit them
+2026-12-22	B	0084b010,00721a50	naming	claimed	strong-copy kits; released to B by A
+2026-12-22	B	009efa50	naming	claimed	strong-copy kits (SR2 genericvar); no longer on A's list
