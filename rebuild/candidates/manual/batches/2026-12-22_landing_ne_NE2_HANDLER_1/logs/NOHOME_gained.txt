@@ -1,0 +1,7 @@
+00c21d80	??0PKCFailedAllocationHandler@@QAE@XZ	listed: unbooked, unreached
+00c21dc0	??0PKCFailedAllocationHandler@@QAE@XZ	listed: unbooked, unreached
+00c22060	??0PKCFailedAllocationHandler@@QAE@XZ	listed: unbooked, unreached
+00c22100	?SetFailureHandler@PKCHandleBasedMemoryPool@@QAEXPAVPKCFailedAllocationHandler@@@Z	listed: unbooked, unreached
+00c22790	??0PKCFailedAllocationHandler@@QAE@XZ	listed: unbooked, unreached
+00c22e30	??0PKCFailedAllocationHandler@@QAE@XZ	listed: unbooked, unreached
+01212b26	?SetFailureHandler@PKCHandleBasedMemoryPool@@QAEXPAVPKCFailedAllocationHandler@@@Z	listed: unbooked, unreached

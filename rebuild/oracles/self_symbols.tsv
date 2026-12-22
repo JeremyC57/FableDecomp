@@ -22545,7 +22545,7 @@ address	symbol	status	leaf_given
 00c20ce0	?SetPriority@CSoundEvent@@QAEXPAUCSoundEventManager@@J@Z	RELOCATION_MATCH	?SetPriority@CSoundEvent@@
 00c20ef0	?IsWaiting@CSoundEvent@@QAEJXZ	RELOCATION_MATCH	IsWaiting
 00c21750	?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z	RELOCATION_MATCH	?AssignPhysicalPlayer@CSoundEvent@@
-00c21dc0	??_GCVtable_012b37fc@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+00c21dc0	??_GPKCFailedAllocationHandler@@UAEPAXI@Z	RELOCATION_MATCH	??_GPKCFailedAllocationHandler@@UAEPAXI@Z
 00c21e20	?FindInChildThenSelf@CLookupOwner_00c21e20@@QAEPAUCObject@@J@Z	MATCH	FindInChildThenSelf
 00c21e90	?ForwardToMemberVirtual_00c21e90@C@@QAEXXZ	MATCH	?ForwardToMemberVirtual_00c21e90@C@@QAEXXZ
 00c21ea0	?ForwardToMemberVirtual_00c21ea0@C@@QAEXXZ	MATCH	?ForwardToMemberVirtual_00c21ea0@C@@QAEXXZ
@@ -22554,8 +22554,8 @@ address	symbol	status	leaf_given
 00c21fa0	?WriteToFile_00c21fa0@CChunkedFileRawDataChunk_00c21fa0@@QAEJPAX@Z	RELOCATION_MATCH	WriteToFile_00c21fa0
 00c21ff0	?WriteToFile_00c21ff0@CChunkedFileRawDataChunk_00c21ff0@@QAEJPAX@Z	RELOCATION_MATCH	WriteToFile_00c21ff0
 00c22040	?AddLearnedExpression@CTCInventoryAbilities@@QAEXJ@Z	RELOCATION_MATCH	AddLearnedExpression
-00c22060	??0CVtable_012b3850@@QAE@PAX0@Z	RELOCATION_MATCH	??0CVtable_012b3850
-00c22080	?OnAllocationFailed@CPanelFailedAllocationHandler@@UAEJJ@Z	RELOCATION_MATCH	?OnAllocationFailed@CPanelFailedAllocationHandler@@
+00c22060	??0CPanelFailedAllocationHandler@@QAE@PAUCSoundEventManager@@J@Z	RELOCATION_MATCH	??0CPanelFailedAllocationHandler@@QAE@PAUCSoundEventManager@@J@Z
+00c22080	?HandleFailedAllocation@CPanelFailedAllocationHandler@@UAEHJ@Z	RELOCATION_MATCH	?HandleFailedAllocation@CPanelFailedAllocationHandler@@UAEHJ@Z
 00c22240	??0CVtable_012b3858@@QAE@PAX@Z	RELOCATION_MATCH	??0CVtable_012b3858@
 00c222b0	?AddLearnedExpression@CTCInventoryAbilities@@QAEXJ@Z	RELOCATION_MATCH	AddLearnedExpression
 00c22820	?ReleaseAndClearArgument_00c22820@@YIJPAVCTexture@@HPAX@Z	MATCH	?ReleaseAndClearArgument_00c22820@@YIJPAVCTexture@@HPAX@Z
@@ -30012,7 +30012,7 @@ address	symbol	status	leaf_given
 00c1e0d0	?IsCompressed@CMemorySample@@UAEJXZ	MATCH	?IsCompressed@CMemorySample@@UAEJXZ
 00c1e0e0	?GetStreamPosition@CSample@@UAEJXZ	MATCH	?GetStreamPosition@CSample@@UAEJXZ
 00c1ea50	?ReadIntoBuffer@CSample@@UAEJPAUCSoundEventManager@@PAUCStreamBuffer@@@Z	MATCH	?ReadIntoBuffer@CSample@@UAEJPAUCSoundEventManager@@PAUCStreamBuffer@@@Z
-00c21d90	?HandleFailure@PKCFailedAllocationHandler@@UAEHJ@Z	MATCH	?HandleFailure@PKCFailedAllocationHandler@@UAEHJ@Z
+00c21d90	?HandleFailedAllocation@PKCFailedAllocationHandler@@UAEHJ@Z	MATCH	?HandleFailedAllocation@PKCFailedAllocationHandler@@UAEHJ@Z
 00c21ee0	?FindWaitingForData@CSoundEventSet@@QAEPAVCSoundEvent@@PAUCSample@@@Z	MATCH	?FindWaitingForData@CSoundEventSet@@QAEPAVCSoundEvent@@PAUCSample@@@Z
 00c22f40	?MorphToArray@?$PKCTRList@VCUnprovenListItem_012b3a38@@@@UAEXXZ	MATCH	?MorphToArray@?$PKCTRList@VCUnprovenListItem_012b3a38@@@@UAEXXZ
 00c22f50	?MorphToTree@?$PKCTRList@VCUnprovenListItem_012b3a38@@@@UAEXXZ	MATCH	?MorphToTree@?$PKCTRList@VCUnprovenListItem_012b3a38@@@@UAEXXZ
@@ -32624,3 +32624,6 @@ address	symbol	status	leaf_given
 00527d80	??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KPAVCThing@@@std@@U?$_Select1st@U?$pair@$$CB_KPAVCThing@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KPAVCThing@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KPAVCThing@@@std@@@1@AB_K@Z	RELOCATION_MATCH	??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KPAVCThing@@@std@@U?$_Select1st@U?$pair@$$CB_KPAVCThing@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KPAVCThing@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KPAVCThing@@@std@@@1@AB_K@Z
 00593ade	?insert@?$list@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@VCCharString@@V1@@std@@U?$_Nonconst_traits@U?$pair@VCCharString@@V1@@std@@@2@@2@U32@ABU?$pair@VCCharString@@V1@@2@@Z	RELOCATION_MATCH	?insert@?$list@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@VCCharString@@V1@@std@@U?$_Nonconst_traits@U?$pair@VCCharString@@V1@@std@@@2@@2@U32@ABU?$pair@VCCharString@@V1@@2@@Z
 008201d0	?SetGroundSizeZAt@CMap@@IAEXABVC2DCoordI@@M@Z	RELOCATION_MATCH	?SetGroundSizeZAt@CMap@@IAEXABVC2DCoordI@@M@Z
+00c21d80	??1PKCFailedAllocationHandler@@UAE@XZ	RELOCATION_MATCH	??1PKCFailedAllocationHandler@@UAE@XZ
+00c22790	??1CPanelFailedAllocationHandler@@UAE@XZ	RELOCATION_MATCH	??1CPanelFailedAllocationHandler@@UAE@XZ
+00c22e30	??_GCPanelFailedAllocationHandler@@UAEPAXI@Z	RELOCATION_MATCH	??_GCPanelFailedAllocationHandler@@UAEPAXI@Z

@@ -4471,10 +4471,8 @@ _Flush_00c336a0	00c336a0	00c1c110
 ??_7CPointerBase_00c1fe00@@6B@	012b3570	00c1fe00
 ??_7CNamedItem@@6B@	012b3600	00c20230
 ??_7CHashedItem@@6B@	012b3474	00c20230
-??_7CVtable_012b37fc@@6B@	012b37fc	00c21dc0
 ??_7CFileVisitor@@6B@	012b3840	00c21f50
 ?Add@SubObj1F8@@QAEXAAJ@Z	00c22a20	00c22040
-??_7CVtable_012b3850@@6B@	012b3850	00c22060
 ??_7CVtable_012b3858@@6B@	012b3858	00c22240
 ?Insert@LearnedSet@@QAEXPAJ@Z	00c22b20	00c222b0
 ??_7CVtable_012b3804@@6B@	012b3804	00c22e00
@@ -8742,7 +8740,6 @@ __imp_??0exception@@QAE@XZ	0143fff8	00c13840
 ?SetAt@CString@@QAEXHD@Z	00c0c970	00c2e960
 ?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	00c2e8d0	00c2ea30
 ?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	00c2e960	00c2ea70
-??0CSoundEventFailedAllocationHandler@@QAE@PAUCSoundEventManager@@J@Z	00c22060	00c22100
 ?Allocate@PKCHandleBasedMemoryPool@@QAEJPAJJ@Z	00c28c20	00c22100
 ?SetFadeInTime@CFader@@QAEXM@Z	00c25e20	00c26010
 ?SetFadeOutTime@CFader@@QAEXM@Z	00c25e50	00c26010
@@ -41955,7 +41952,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CLandscapeBackgroundPatch_dtor_00c1fea0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c1fea0	00c1feb0
 ?CLandscapeBackgroundPatch_dtor_00c1fef0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c1fef0	00c1fed0
 ?CLandscapeBackgroundPatch_dtor_00c202f0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c202f0	00c202d0
-?CLandscapeBackgroundPatch_dtor_00c22790@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c22790	00c22e30
 ?CLandscapeBackgroundPatch_dtor_00c227c0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c227c0	00c23990
 ?CLandscapeBackgroundPatch_dtor_00c22ef0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c22ef0	00c234d0
 ?CLandscapeBackgroundPatch_dtor_00c23120@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c23120	00c234f0
@@ -43530,7 +43526,6 @@ _sub	004292c0	005925ca
 ??_7T@@6B@	012b2fb8	00c19f60
 ??_7T@@6B@	012b3420	00c1ed80
 ??_7T@@6B@	012b3444	00c1edb0
-??_7T@@6B@	012b37fc	00c21d80
 ??_7T@@6B@	012b3804	00c22df0
 ??_7T@@6B@	012b380c	00c22e50
 ??_7T@@6B@	012b4150	00c2ab40
@@ -47567,3 +47562,12 @@ _CODA_3DSourceSetConeAngles@12	00c34180	00c34180
 ?InsertFreeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z	00a01da0	00a01da0
 ?ResizeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@J@Z	00a02410	00a02410
 ?Initialise@CHandleBasedMemoryPool@@QAEXK_NK@Z	00a02570	00a02570
+??_7PKCFailedAllocationHandler@@6B@	012b37fc	00c21d80
+??1PKCFailedAllocationHandler@@UAE@XZ	00c21d80	00c21d80
+?HandleFailedAllocation@PKCFailedAllocationHandler@@UAEHJ@Z	00c21d90	00c21d90
+??_GPKCFailedAllocationHandler@@UAEPAXI@Z	00c21dc0	00c21dc0
+??0CPanelFailedAllocationHandler@@QAE@PAUCSoundEventManager@@J@Z	00c22060	00c22060
+??_7CPanelFailedAllocationHandler@@6B@	012b3850	00c22060
+?HandleFailedAllocation@CPanelFailedAllocationHandler@@UAEHJ@Z	00c22080	00c22080
+??1CPanelFailedAllocationHandler@@UAE@XZ	00c22790	00c22790
+??_GCPanelFailedAllocationHandler@@UAEPAXI@Z	00c22e30	00c22e30

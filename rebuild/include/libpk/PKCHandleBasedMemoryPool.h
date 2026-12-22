@@ -82,8 +82,19 @@ public:
 class PKCFailedAllocationHandler {
 public:
     virtual ~PKCFailedAllocationHandler() {}
-    virtual int HandleFailure(long size);
+    virtual int HandleFailedAllocation(long size);     // slot 1; descriptive: the PDB name of this slot in the engine twin (CFailedAllocationHandler of CHandleBasedMemoryPool)
 };
+#ifdef FABLE_RETAIL_LIBPK_PANEL_FAILURE_HANDLER
+// Retail opt-in: the failure handler that CSoundEventSet::AllocateHandle (0x00C22100) puts on the stack around a pool allocation; vftable 0x012B3850.
+// Descriptive class name. The destructor is the compiler's own (0x00C22790, called by the deleting destructor 0x00C22E30 in slot 0).
+struct CSoundEventManager;
+struct CPanelFailedAllocationHandler : public PKCFailedAllocationHandler {
+    CPanelFailedAllocationHandler(CSoundEventManager* manager, long key);   // 0x00C22060
+    virtual int HandleFailedAllocation(long size);                         // slot 1, 0x00C22080
+    CSoundEventManager* m_pManager;                                         // +0x04
+    long                m_key;                                              // +0x08
+};
+#endif
 #endif
 class PKCHandleBasedMemoryPool {
 public:
@@ -142,6 +153,16 @@ public:
     PKCFailedAllocationHandler DefaultFailureHandler;
     PKCFailedAllocationHandler* FailureHandler;
     void ReleaseBuffer();
+#ifdef FABLE_RETAIL_LIBPK_PANEL_FAILURE_HANDLER
+    long Allocate(long* handle, long size);                                 // 0x00C28C20
+    void SetFailureHandler(PKCFailedAllocationHandler* handler)             // inline; both PDBs: ?SetFailureHandler@CHandleBasedMemoryPool@@ of the engine twin
+    {
+        if (handler)
+            FailureHandler = handler;
+        else
+            FailureHandler = &DefaultFailureHandler;
+    }
+#endif
 #else
     void*                 m_defaultHandler;     // +0x34 embedded default handler (one vptr)
     void*                 FailureHandler;       // +0x38

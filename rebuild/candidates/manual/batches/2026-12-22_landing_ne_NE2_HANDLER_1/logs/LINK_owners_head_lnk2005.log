@@ -1,0 +1,2 @@
+00c22790.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c21d80.obj
+01212b26.obj : error LNK2005: "public: long __thiscall CSoundEventSet::AllocateHandle(struct CSoundEventManager *,long,long)" (?AllocateHandle@CSoundEventSet@@QAEJPAUCSoundEventManager@@JJ@Z) already defined in 00c22100.obj

@@ -1,0 +1,32 @@
+addr       parity           behav  name
+00a02220   WARN SHARED_HEADER_AVAILABLE CHandleBasedMemoryPool (engine/CHandleBasedMemoryPool.h)
+00a02220   WARN RELOC_NAME: ?GetNoAllocations@CMemoryAllocator@@QAEKXZ -> 009f1f10 labelled 'CMemoryAllocator::GetAllocationCount'
+00a02220   RELOCATION_MATCH PASS   BeginShutdown
+00c22100   WARN SHARED_HEADER_AVAILABLE CSoundEventSet (libpk/CSoundEventSet.h)
+00c22100   RELOCATION_MATCH PASS   AllocateHandle
+01212b26   RELOCATION_MATCH PASS   Unwind@01212b26
+
+WINS: 3
+  00a02220 RELOCATION_MATCH CHandleBasedMemoryPool::?BeginShutdown@CHandleBasedMemoryPool@@QAE_NM@Z
+  00c22100 RELOCATION_MATCH CSoundEventSet::?AllocateHandle@CSoundEventSet@@QAEJPAUCSoundEventManager@@JJ@Z
+  01212b26 RELOCATION_MATCH _global::Unwind@01212b26
+addr       parity           behav  name
+00a03180   WARN SHARED_HEADER_AVAILABLE CHandleBasedMemoryPool (engine/CHandleBasedMemoryPool.h)
+00a03180   RELOCATION_MATCH PASS   Allocate
+00c22e30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00a03180 RELOCATION_MATCH CHandleBasedMemoryPool::?Allocate@CHandleBasedMemoryPool@@QAE_NPAJKK@Z
+  00c22e30 RELOCATION_MATCH CPanelFailedAllocationHandler::??_GCPanelFailedAllocationHandler@@UAEPAXI@Z
+addr       parity           behav  name
+00c22080   WARN SHARED_HEADER_AVAILABLE CStreamBuffer (libpk/CStreamBuffer.h)
+00c22080   WARN RELOC_NAME: ?Covers@CStreamBuffer@@QAE_NJ@Z -> 00c26280 labelled 'CWorld::DrawGetEnvironment'
+00c22080   WARN RELOC_NAME: ?DetachBuffer@CPanel@@QAEXPAUCStreamBuffer@@@Z -> 00c12270 labelled '_global::CTCHero_OnEntityCreatedByScript'
+00c22080   RELOCATION_MATCH PASS   HandleFailedAllocation
+00c28c20   WARN SHARED_HEADER_AVAILABLE CFailedAllocationHandler (engine/CFailedAllocationHandler.h)
+00c28c20   WARN SHARED_HEADER_AVAILABLE PKCHandleBasedMemoryPool (libpk/PKCHandleBasedMemoryPool.h)
+00c28c20   RELOCATION_MATCH PASS   Allocate
+
+WINS: 2
+  00c22080 RELOCATION_MATCH CPanelFailedAllocationHandler::?HandleFailedAllocation@CPanelFailedAllocationHandler@@UAEHJ@Z
+  00c28c20 RELOCATION_MATCH PKCHandleBasedMemoryPool::?Allocate@PKCHandleBasedMemoryPool@@QAEHPAJJ@Z

@@ -1,0 +1,7 @@
+# leaf ?BeginShutdown@CHandleBasedMemoryPool@@QAE_NM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_GCMemoryAllocator@@IAEPAXI@Z
+EQ	EQ	00a02140	b,c	pickany	48	48	n	n	?BeginCritical@CHandleBasedMemoryPool@@QAE_N_N@Z
+EQ	EQ	00a02170	b	pickany	21	21	n	n	?EndCritical@CHandleBasedMemoryPool@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?ClearFreeLists@CHandleBasedMemoryPool@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?Destroy@CMemoryAllocator@@KIXXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?Deallocate@CMemoryAllocator@@SIXPAX@Z

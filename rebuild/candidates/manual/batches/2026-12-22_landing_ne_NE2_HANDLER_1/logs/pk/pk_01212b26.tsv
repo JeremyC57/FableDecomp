@@ -1,0 +1,8 @@
+# leaf ?AllocateHandle@CSoundEventSet@@QAEJPAUCSoundEventManager@@JJ@Z  source_a=yes  
+EQ	EQ	00c21d80	b,c	pickany	7	7	n	n	??1PKCFailedAllocationHandler@@UAE@XZ
+EQ	EQ	00c21dc0	b,c	pickany	31	31	n	n	??_GPKCFailedAllocationHandler@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?SetFailureHandler@PKCHandleBasedMemoryPool@@QAEXPAVPKCFailedAllocationHandler@@@Z
+NOREAD	ADDR_CONFLICT(EQ)	00c22790	b,c	pickany	7	7	n	n	??1CPanelFailedAllocationHandler@@UAE@XZ
+NOREAD	NOREAD	9cc22790	a	pickany	7	-	n	n	??1CPanelFailedAllocationHandler@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L603
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?AllocateHandle@CSoundEventSet@@QAEJPAUCSoundEventManager@@JJ@Z

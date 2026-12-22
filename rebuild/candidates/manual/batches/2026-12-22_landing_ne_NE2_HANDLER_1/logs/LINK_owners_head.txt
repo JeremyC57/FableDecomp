@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+00c22790.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c21d80.obj
+01212b26.obj : error LNK2005: "public: long __thiscall CSoundEventSet::AllocateHandle(struct CSoundEventManager *,long,long)" (?AllocateHandle@CSoundEventSet@@QAEJPAUCSoundEventManager@@JJ@Z) already defined in 00c22100.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_ne_NE2_HANDLER_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

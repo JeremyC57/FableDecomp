@@ -13,7 +13,7 @@ static void GFFreeFromGlobalAllocator(void* block)
         if (g_bDestroyWhenEmpty && g_pGlobalAllocator->count == 0) { ++g_destroyed; g_pGlobalAllocator = 0; }
     }
 }
-class CFailedAllocationHandler { public: long freePerCall; bool HandleFailure(unsigned long); class CHandleBasedMemoryPool* pool; };
+class CFailedAllocationHandler { public: long freePerCall; bool HandleFailedAllocation(unsigned long); class CHandleBasedMemoryPool* pool; };
 class CHandleBasedMemoryPool { public:
     void* Buffer; void* UnalignedBuffer; long AllocatedSize; bool MultiThreaded, ShutdownFlag;
     CFailedAllocationHandler* FailureHandler; void* FreeLists[256];
@@ -25,7 +25,7 @@ class CHandleBasedMemoryPool { public:
         BeginCritical(false);
         double startTime = GFGetTime();
         for (;;) {
-            while (AllocatedSize > 0) { if (!FailureHandler) break; if (!FailureHandler->HandleFailure(AllocatedSize)) break; }
+            while (AllocatedSize > 0) { if (!FailureHandler) break; if (!FailureHandler->HandleFailedAllocation(AllocatedSize)) break; }
             if (AllocatedSize == 0) break;
             EndCritical(); Sleep(10); BeginCritical(false);
             if (!(GFGetTime() <= startTime + timeout)) { EndCritical(); return false; }
@@ -37,7 +37,7 @@ class CHandleBasedMemoryPool { public:
         return true;
     }
 };
-bool CFailedAllocationHandler::HandleFailure(unsigned long) { if (freePerCall <= 0) return false; pool->AllocatedSize -= freePerCall; if (pool->AllocatedSize < 0) pool->AllocatedSize = 0; return true; }
+bool CFailedAllocationHandler::HandleFailedAllocation(unsigned long) { if (freePerCall <= 0) return false; pool->AllocatedSize -= freePerCall; if (pool->AllocatedSize < 0) pool->AllocatedSize = 0; return true; }
 static char g_buf[16];
 static void reset(CHandleBasedMemoryPool& p, CFailedAllocationHandler& h, long alloc, long freePer)
 {

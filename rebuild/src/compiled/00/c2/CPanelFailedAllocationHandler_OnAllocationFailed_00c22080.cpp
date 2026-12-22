@@ -1,5 +1,5 @@
-// CPanelFailedAllocationHandler::OnAllocationFailed(long size) -- the panel's pool ran out of memory: evict one stream buffer (the first idle one, else the first busy one unless it still covers the handler's key), detach it from the panel, release it and delete it; returns 1 when a buffer was evicted, else 0
-// Leaf: ?OnAllocationFailed@CPanelFailedAllocationHandler@@
+// CPanelFailedAllocationHandler::HandleFailedAllocation(long size) -- the panel's pool ran out of memory: evict one stream buffer (the first idle one, else the first busy one unless it still covers the handler's key), detach it from the panel, release it and delete it; returns 1 when a buffer was evicted, else 0
+// Leaf: ?HandleFailedAllocation@CPanelFailedAllocationHandler@@UAEHJ@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C22080, 120 bytes (`ret 4`, the size argument is unused). Descriptive names
 //   (no PDB covers this middleware library): the manifest's "CTCHero_Respawn" is propagated. The function is slot 1
 //   of vtable 0x012B3850 (slot 0 the deleting destructor 0x00C22E30), whose two-argument constructor 0x00C22060
@@ -34,7 +34,7 @@ struct CStreamBufferQueue {                     // polymorphic queue member of t
     virtual CStreamBuffer* GetFirst();          // slot 11 (+0x2C)
 };
 
-struct CPanel {
+struct CPanel {                                 // the event manager under this row's older name (its callees are bound with CPanel*)
     unsigned char      _pad000[0x2b4];
     CStreamBufferQueue m_idleBuffers;           // +0x2B4
     unsigned char      _pad2b8[0x2e4 - 0x2b8];
@@ -42,24 +42,21 @@ struct CPanel {
     void DetachBuffer(CStreamBuffer* buffer);   // 0x00C12270
 };
 
-struct CPanelFailedAllocationHandler {          // vtable 0x012B3850
-    virtual void v00();                         // slot 0: deleting destructor 0x00C22E30
-    virtual long OnAllocationFailed(long size); // slot 1
-    CPanel* m_pPanel;                           // +0x04
-    long    m_key;                              // +0x08
-};
+#define FABLE_RETAIL_HANDLE_POOL_LIFETIME_PASS33
+#define FABLE_RETAIL_LIBPK_PANEL_FAILURE_HANDLER
+#include "libpk/PKCHandleBasedMemoryPool.h"
 
-long CPanelFailedAllocationHandler::OnAllocationFailed(long)
+int CPanelFailedAllocationHandler::HandleFailedAllocation(long)
 {
-    CStreamBuffer* buffer = m_pPanel->m_idleBuffers.GetFirst();
+    CStreamBuffer* buffer = ((CPanel*)m_pManager)->m_idleBuffers.GetFirst();
     if (!buffer) {
-        buffer = m_pPanel->m_busyBuffers.GetFirst();
+        buffer = ((CPanel*)m_pManager)->m_busyBuffers.GetFirst();
         if (buffer && buffer->Covers(m_key))
             buffer = 0;
     }
     if (buffer) {
-        m_pPanel->DetachBuffer(buffer);
-        buffer->Release(m_pPanel);
+        ((CPanel*)m_pManager)->DetachBuffer(buffer);
+        buffer->Release(((CPanel*)m_pManager));
         delete buffer;
         return 1;
     }

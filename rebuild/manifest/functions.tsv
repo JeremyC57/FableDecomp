@@ -44787,9 +44787,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c21ba0	CSoundEvent	CSoundEvent	__thiscall	undefined	1	CScriptModuleBase *	0	yes	accepted									
 00c21c20	Initialise	CSoundEvent	unknown	undefined	0		0	yes	accepted									
 00c21d50	GetIndexSlot	CSoundEvent	unknown	undefined	0		0			discovered	gapscan							
-00c21d80	SetMemberConst_00c21d80	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c21d80.cpp
-00c21d90	HandleFailure	PKCFailedAllocationHandler	unknown	undefined	0		0			discovered	gapscan							
-00c21dc0	ScalarDeletingDestructor	CVtable_012b37fc	unknown	undefined	0		0			discovered	gapscan							
+00c21d80	~PKCFailedAllocationHandler	PKCFailedAllocationHandler	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c21d80.cpp
+00c21d90	HandleFailedAllocation	PKCFailedAllocationHandler	unknown	undefined	0		0			discovered	gapscan							
+00c21dc0	`scalar deleting destructor'	PKCFailedAllocationHandler	unknown	undefined	0		0			discovered	gapscan							
 00c21df0	TakeFreeEvent	CSoundEventSet	__thiscall	bool	1	CIsThingAlive *	1	yes	accepted									
 00c21e20	FindInChildThenSelf	CLookupOwner_00c21e20	__thiscall	void	1	CTCInventoryBase *	1	yes	accepted									
 00c21e50	GetFreeSlot	CSoundEventSet	__thiscall	bool	1	CIsThingAlive *	1	yes	accepted									
@@ -44805,15 +44805,15 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c21fa0	WriteToFile_00c21fa0	_unattributed	__thiscall	void	3	CChunkedFileRawDataChunk *,CDataOutputStream *,CChunkedFileSaver *	1	yes	accepted									
 00c21ff0	WriteToFile_00c21ff0	_unattributed	__thiscall	void	3	CChunkedFileRawDataChunk *,CDataOutputStream *,CChunkedFileSaver *	1	yes	accepted									
 00c22040	AddLearnedExpression	CTCInventoryAbilities	__thiscall	void	2	CTCInventoryAbilities *,long	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCInventoryAbilities_AddLearnedExpression_00c22040.cpp
-00c22060	CVtable_012b3850	CVtable_012b3850	__thiscall	undefined	3	CSBAgents *,vector<CSteeringAgent_const*,std::allocator<CSteeringAgent_const*>_> *,CSteeringAgent *	0	yes	accepted									
-00c22080	OnAllocationFailed	CPanelFailedAllocationHandler	unknown	undefined	0		0	yes	accepted									
+00c22060	CPanelFailedAllocationHandler	CPanelFailedAllocationHandler	__thiscall	undefined	3	CSBAgents *,vector<CSteeringAgent_const*,std::allocator<CSteeringAgent_const*>_> *,CSteeringAgent *	0	yes	accepted									
+00c22080	HandleFailedAllocation	CPanelFailedAllocationHandler	unknown	undefined	0		0	yes	accepted									
 00c22100	AllocateHandle	CSoundEventSet	unknown	undefined	0		0	yes	accepted									
 00c22240	CVtable_012b3858	CVtable_012b3858	__thiscall	undefined	3	CSBAgents *,vector<CSteeringAgent_const*,std::allocator<CSteeringAgent_const*>_> *,CSteeringAgent *	0	yes	accepted									
 00c22260	ApplyFilter	CUnprovenCollectionOwner_00C22260	unknown	undefined	0		0	yes	accepted									
 00c222b0	AddLearnedExpression	CTCInventoryAbilities	__thiscall	void	2	CTCInventoryAbilities *,long	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCInventoryAbilities_AddLearnedExpression_00c222b0.cpp
 00c222d0	CSoundEventSet	CSoundEventSet	unknown	undefined	0		0	yes	accepted									
 00c22520	~CEngineVSConstantBlockSet	CEngineVSConstantBlockSet	__thiscall	undefined	1	CEngineVSConstantLayoutLights *	0	yes	accepted									
-00c22790	SetMemberConst_00c22790	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c22790.cpp
+00c22790	~CPanelFailedAllocationHandler	CPanelFailedAllocationHandler	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c22790.cpp
 00c227b0	SetMemberConst_00c227b0	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c227b0.cpp
 00c227c0	SetMemberConst_00c227c0	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c227c0.cpp
 00c227d0	SetMemberConst_00c227d0	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c227d0.cpp
@@ -44832,7 +44832,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c22df0	SetMemberConst_00c22df0	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c22df0.cpp
 00c22e00	ScalarDeletingDestructor	CVtable_012b3804	unknown	undefined	0		0			discovered	gapscan							
 00c22e20	SetMemberConst_00c22e20	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c22e20.cpp
-00c22e30	`scalar deleting destructor'	CVtable_012b3850	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c22e30.cpp
+00c22e30	`scalar deleting destructor'	CPanelFailedAllocationHandler	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c22e30.cpp
 00c22e50	SetMemberConst_00c22e50	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c22e50.cpp
 00c22e60	ScalarDeletingDestructor	CVtable_012b380c	unknown	undefined	0		0			discovered	gapscan							
 00c22e80	SetMemberConst_00c22e80	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c22e80.cpp

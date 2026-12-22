@@ -1,0 +1,6 @@
+SAME	0x00C21D80 new self (pickany) v 0x00C22100 (pickany): ??1PKCFailedAllocationHandler@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00C21D80 new self (pickany) v 0x01212B26 (pickany): ??1PKCFailedAllocationHandler@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00C21DC0 new self (pickany) v 0x00C22100 (pickany): ??_GPKCFailedAllocationHandler@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C21DC0 new self (pickany) v 0x01212B26 (pickany): ??_GPKCFailedAllocationHandler@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C22790 new self (pickany) v 0x00C22100 (pickany): ??1CPanelFailedAllocationHandler@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00C22790 new self (pickany) v 0x01212B26 (pickany): ??1CPanelFailedAllocationHandler@@UAE@XZ [comdat_cmp IDENTICAL]

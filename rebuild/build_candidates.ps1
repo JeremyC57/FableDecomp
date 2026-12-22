@@ -55232,9 +55232,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c22e30'
-        Module = 'CVtable_012b3850'
+        Module = 'CPanelFailedAllocationHandler'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c22e30.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c22e30_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c22e30_TEST PASS'
     }
     [pscustomobject]@{
@@ -121598,16 +121599,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c21d80'
-        Module = '_global'
+        Module = 'PKCFailedAllocationHandler'
         Source = '00/c2/CBase_CBase_00c21d80.cpp'
         TestSource = '00/c2/CBase_CBase_00c21d80_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c21d80'
     }
     [pscustomobject]@{
         Address = '00c22790'
-        Module = '_global'
+        Module = 'CPanelFailedAllocationHandler'
         Source = '00/c2/CBase_CBase_00c22790.cpp'
         TestSource = '00/c2/CBase_CBase_00c22790_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c22790'
     }
     [pscustomobject]@{
@@ -140165,9 +140168,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c21dc0'
-        Module = 'CVtable_012b37fc'
+        Module = 'PKCFailedAllocationHandler'
         Source = '00/c2/CVtable012b37fc_ScalarDeletingDestructor_00c21dc0.cpp'
         TestSource = '00/c2/CVtable012b37fc_ScalarDeletingDestructor_00c21dc0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c21dc0_TEST PASS'
     }
     [pscustomobject]@{
@@ -209721,9 +209725,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c22060'
-        Module = 'CVtable_012b3850'
+        Module = 'CPanelFailedAllocationHandler'
         Source = '00/c2/CVtable012b3850_CVtable012b3850_00c22060.cpp'
         TestSource = '00/c2/CVtable012b3850_CVtable012b3850_00c22060_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c22060_TEST PASS'
     }
     [pscustomobject]@{

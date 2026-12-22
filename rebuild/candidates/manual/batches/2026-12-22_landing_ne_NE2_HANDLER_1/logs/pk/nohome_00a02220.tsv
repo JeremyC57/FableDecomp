@@ -1,0 +1,4 @@
+??_GCMemoryAllocator@@IAEPAXI@Z
+?ClearFreeLists@CHandleBasedMemoryPool@@QAEXXZ
+?Deallocate@CMemoryAllocator@@SIXPAX@Z
+?Destroy@CMemoryAllocator@@KIXXZ

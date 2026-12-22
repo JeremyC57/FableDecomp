@@ -1,0 +1,3 @@
+00c22100.obj ??_7CFailedAllocationHandler@@6B@ retail 0129b874 slots 2 OK notes 0
+  0 OK 009d5140 ??_ECFailedAllocationHandler@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

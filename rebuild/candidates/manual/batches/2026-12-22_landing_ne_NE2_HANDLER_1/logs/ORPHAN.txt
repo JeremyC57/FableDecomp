@@ -1,0 +1,13 @@
+orphan check: 8 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14730 live self addresses added)
+orphan check: 8 symbols lose their last address
+orphan check: 1 landed candidate objects
+orphan check: preprocessor cache 1 hits, 0 preprocessed, 1 hits repeated in full, 0 differ
+orphan check: symbol cache 1 hits, 0 compiled ($S/orphan_cache)
+  ??0CSoundEventFailedAllocationHandler@@QAE@PAUCSoundEventManager@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CVtable_012b3850@@QAE@PAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b37fc@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b3850@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_GCVtable_012b37fc@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c22790@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HandleFailure@PKCFailedAllocationHandler@@UAEHJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnAllocationFailed@CPanelFailedAllocationHandler@@UAEJJ@Z: 0 landed objects define or reference it, 0 not cleared
