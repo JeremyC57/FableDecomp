@@ -3239,3 +3239,8 @@ B's own review: 12 of 12 rows recompiled and match, 394 references with 0 BAD an
 Gate `KIT_B_DATAVALUES_1_GATES_PASS` at 70cad4153c, no tracker move, no debt, no header edit.
 B's own review: 27 of 27 rows recompiled and match, 684 references with 0 BAD and 0 BAD VALUE, no differing copy gained.
 The other 11 listed rows follow in B_DATAVALUES_2, 0x009A25D0 and 0x006D7E10 among them.
+
+## 2026-12-22, B: B_SH_TREEIT_2 handed over
+
+16 rows: the operator++ of eight map iterators leaves `CRetailTreeIterator::Increment`, together with the eight hinted insert_unique rows that call it (their row-local iterator had a differing copy). Gate `KIT_B_SH_TREEIT_2_GATES_PASS` at 09e9b4a512, 8 expected moves, none worse, no header edit, no debt.
+B's own review: 16 of 16 rows recompiled and match, 96 references with 0 BAD and 0 BAD VALUE, no row gains a differing copy. DIFFCOPY_OK.txt (added in the review) lists four unreferenced outside copies that differ at HEAD already.

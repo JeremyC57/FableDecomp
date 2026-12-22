@@ -1,0 +1,6 @@
+Step 6b (gate log, logs/): 27 landed copies of the kit's names outside the homes were compiled and compared; 23 are identical. The other 4 are in their objects at HEAD already, under exactly these names, and each is HEAD's own copy (their include closure holds no kit file); the kit changes none and adds none.
+- home 0x004C1C70 ??E?$_Rb_tree_iterator@U?$pair@QAXVCRGBColour@@@std@@U?$_Nonconst_traits@U?$pair@QAXVCRGBColour@@@std@@@2@@std (catalog position 21843): 0x004C4430 (51375). Nothing in this object refers to the copy.
+- home 0x004C63B0 ??E?$_Rb_tree_iterator@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@U?$_Nonconst_traits@U?$pair@QAXVC (catalog position 21845): 0x004C6B60 (51376). Nothing in this object refers to the copy.
+- home 0x00612B80 ??E?$_Rb_tree_iterator@U?$pair@$$CBJU?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJU?$pair@JJ@std@@@st (catalog position 21852): 0x00618DE0 (51392). Nothing in this object refers to the copy.
+- home 0x007E8EA0 ??E?$_Rb_tree_iterator@U?$pair@QAVCThing@@M@std@@U?$_Nonconst_traits@U?$pair@QAVCThing@@M@std@@@2@@std@@QAEAAU (catalog position 21864): 0x007E9D80 (51416). Nothing in this object refers to the copy.
+Link order: every home comes before these copies in catalog order.
