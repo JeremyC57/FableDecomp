@@ -1,0 +1,2 @@
+Reviewed 2026-12-22 (coordinator): the two copies that differ from their homes 0x004B8940 and 0x004B96F0 are in landed 0x005FD410, at HEAD already. Neither is referenced in its object
+(the kit README, "Copies"), and both homes come before 0x005FD410 in catalog order, so the link keeps the homes' bodies.
