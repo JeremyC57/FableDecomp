@@ -1,15 +1,13 @@
-class CLandscapeBackgroundPatch { public:
-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
-    void* vftable;
-};
-
-void __fastcall CLandscapeBackgroundPatch_dtor_00c153f0(CLandscapeBackgroundPatch* self);
-void operator delete(void*);
-
-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
-{
-    CLandscapeBackgroundPatch_dtor_00c153f0(self);
-    if (flags & 1)
-        operator delete(self);
-    return self;
+// Leaf: ?ScalarDeletingDestructor_00c15420@T@@QAEPAXI@Z
+// Name: ScalarDeletingDestructor_00c15420 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+//   Deleting destructor held only by the RTTI-less vftable at 0x012B28C8 (slot 1); no landed row names that table's class; class not determinable.
+//   The class token T is a stand-in; the landed CLandscapeBackgroundPatch was a label propagated across this body shape.
+struct T { void Dtor_00c153f0(); void* ScalarDeletingDestructor_00c15420(unsigned flags); };
+void __cdecl operator delete(void* p);
+void* T::ScalarDeletingDestructor_00c15420(unsigned flags) {
+    this->Dtor_00c153f0();
+    if (flags & 1) ::operator delete(this);
+    return this;
 }

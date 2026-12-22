@@ -1,0 +1,35 @@
+addr       parity           behav  name
+00c2cd50   WARN RELOC_NAME: ?Dtor_00c2cd40@T@@QAEXXZ -> 00c2cd40 labelled '_global::SetMemberConst_00c2cd40'
+00c2cd50   WARN STANDIN_LEAF ?ScalarDeletingDestructor_00c2cd50@T@@QAEPAXI@Z (catalog CVtable_012b4664::`scalar deleting destructor'; generic placeholder)
+00c2cd50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c2fea0   WARN RELOC_NAME: ?Dtor_00c2fe70@T@@QAEXXZ -> 00c2fe70 labelled '_global::SetMemberConst_00c2fe70'
+00c2fea0   WARN STANDIN_LEAF ?ScalarDeletingDestructor_00c2fea0@T@@QAEPAXI@Z (catalog CVtable_012b4a18::Slot21_ScalarDeletingDestructor; generic placeholder)
+00c2fea0   RELOCATION_MATCH PASS   Slot21_ScalarDeletingDestructor
+00c30c60   WARN RELOC_NAME: ?Dtor_00c30c30@T@@QAEXXZ -> 00c30c30 labelled '_global::SetMemberConst_00c30c30'
+00c30c60   WARN STANDIN_LEAF ?ScalarDeletingDestructor_00c30c60@T@@QAEPAXI@Z (catalog CVtable_012b4c30::Slot17_ScalarDeletingDestructor; generic placeholder)
+00c30c60   RELOCATION_MATCH PASS   Slot17_ScalarDeletingDestructor
+00c34b00   WARN RELOC_NAME: ?Dtor_00c349c0@T@@QAEXXZ -> 00c349c0 labelled 'CVtable_012b4fbc::~CVtable_012b4fbc'
+00c34b00   WARN STANDIN_LEAF ?ScalarDeletingDestructor_00c34b00@T@@QAEPAXI@Z (catalog CVtable_012b4fbc::`scalar deleting destructor'; generic placeholder)
+00c34b00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c3ae70   WARN RELOC_NAME: ?Dtor_00c3ae40@T@@QAEXXZ -> 00c3ae40 labelled '_global::SetMemberConst_00c3ae40'
+00c3ae70   WARN STANDIN_LEAF ?ScalarDeletingDestructor_00c3ae70@T@@QAEPAXI@Z (catalog CVtable_012b54e8::Slot17_ScalarDeletingDestructor; generic placeholder)
+00c3ae70   RELOCATION_MATCH PASS   Slot17_ScalarDeletingDestructor
+00c3b400   WARN RELOC_NAME: ?Dtor_00c3b3d0@T@@QAEXXZ -> 00c3b3d0 labelled '_global::SetMemberConst_00c3b3d0'
+00c3b400   WARN STANDIN_LEAF ?ScalarDeletingDestructor_00c3b400@T@@QAEPAXI@Z (catalog CVtable_012b55c0::Slot17_ScalarDeletingDestructor; generic placeholder)
+00c3b400   RELOCATION_MATCH PASS   Slot17_ScalarDeletingDestructor
+00c47960   WARN RELOC_NAME: ?Dtor_00c47930@T@@QAEXXZ -> 00c47930 labelled '_global::SetMemberConst_00c47930'
+00c47960   WARN STANDIN_LEAF ?ScalarDeletingDestructor_00c47960@T@@QAEPAXI@Z (catalog CVtable_012b7ea8::Slot19_ScalarDeletingDestructor; generic placeholder)
+00c47960   RELOCATION_MATCH PASS   Slot19_ScalarDeletingDestructor
+00c57440   WARN RELOC_NAME: ?Dtor_00c57410@T@@QAEXXZ -> 00c57410 labelled 'CVtable_012b8e20::~CVtable_012b8e20'
+00c57440   WARN STANDIN_LEAF ?ScalarDeletingDestructor_00c57440@T@@QAEPAXI@Z (catalog CVtable_012b8e20::vfunc_0; generic placeholder)
+00c57440   RELOCATION_MATCH PASS   vfunc_0
+
+WINS: 8
+  00c2cd50 RELOCATION_MATCH CVtable_012b4664::?ScalarDeletingDestructor_00c2cd50@T@@QAEPAXI@Z
+  00c2fea0 RELOCATION_MATCH CVtable_012b4a18::?ScalarDeletingDestructor_00c2fea0@T@@QAEPAXI@Z
+  00c30c60 RELOCATION_MATCH CVtable_012b4c30::?ScalarDeletingDestructor_00c30c60@T@@QAEPAXI@Z
+  00c34b00 RELOCATION_MATCH CVtable_012b4fbc::?ScalarDeletingDestructor_00c34b00@T@@QAEPAXI@Z
+  00c3ae70 RELOCATION_MATCH CVtable_012b54e8::?ScalarDeletingDestructor_00c3ae70@T@@QAEPAXI@Z
+  00c3b400 RELOCATION_MATCH CVtable_012b55c0::?ScalarDeletingDestructor_00c3b400@T@@QAEPAXI@Z
+  00c47960 RELOCATION_MATCH CVtable_012b7ea8::?ScalarDeletingDestructor_00c47960@T@@QAEPAXI@Z
+  00c57440 RELOCATION_MATCH CVtable_012b8e20::?ScalarDeletingDestructor_00c57440@T@@QAEPAXI@Z

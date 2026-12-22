@@ -2,13 +2,13 @@
 
 extern int __cdecl RegionHelper_4292c0(int a);
 
-class CRegion
+class T
 { public:
     int f0;
-    CRegion* SetMiniMapRegionExitTextOffsetX();
+    T* TreeIteratorIncrement_0059ab5f();
 };
 
-CRegion* CRegion::SetMiniMapRegionExitTextOffsetX()
+T* T::TreeIteratorIncrement_0059ab5f()
 {
     this->f0 = RegionHelper_4292c0(this->f0);
     return this;
@@ -19,9 +19,9 @@ int __cdecl RegionHelper_4292c0(int a) { return a * 2 + 1; }
 
 int main()
 {
-    CRegion r;
+    T r;
     r.f0 = 21;
-    CRegion* ret = r.SetMiniMapRegionExitTextOffsetX();
+    T* ret = r.TreeIteratorIncrement_0059ab5f();
     if (ret == &r && r.f0 == 43)
         printf("OFFSETX_OK\n");
     else
