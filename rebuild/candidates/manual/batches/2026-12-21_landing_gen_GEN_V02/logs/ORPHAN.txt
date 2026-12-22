@@ -1,0 +1,11 @@
+orphan check: 7 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15086 live self addresses added)
+orphan check: 7 symbols lose their last address
+orphan check: 26495 landed candidate objects
+orphan check: symbol cache 26491 hits, 4 compiled ($S/orphan_cache)
+  ?AtLeast@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Do@T@@QAEXPAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindLargestFreeArea@PKCHandleBasedMemoryPool@@QAEPAUSFreeArea_00c28050@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsNewDestinationGoingToResetNavigation@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsSet@T@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?RotateLeft@PKCTRRedblackTree_00c18a80@@QAEXPAUPKCTRRedblackNode_00c18a80@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RotateRight@PKCTRRedblackTree_00c18ad0@@QAEXPAUPKCTRRedblackNode_00c18ad0@@@Z: 0 landed objects define or reference it, 0 not cleared

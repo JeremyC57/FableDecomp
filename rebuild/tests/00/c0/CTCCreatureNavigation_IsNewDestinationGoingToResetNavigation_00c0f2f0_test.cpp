@@ -32,7 +32,7 @@ bool Helper::slot6(CTCCreatureNavigation* outerThis, C3DVector* vec)
     return g_ret;
 }
 
-bool __fastcall IsNewDestinationGoingToResetNavigation(CTCCreatureNavigation* self, int, C3DVector* dest)
+bool __fastcall Remove_00c0f2f0(CTCCreatureNavigation* self, int, C3DVector* dest)
 {
     return self->helper->slot6(self, dest);
 }
@@ -49,10 +49,10 @@ int main()
     g_expectedVec = &v;
 
     g_ret = true;
-    bool r1 = IsNewDestinationGoingToResetNavigation(&nav, 0, &v);
+    bool r1 = Remove_00c0f2f0(&nav, 0, &v);
 
     g_ret = false;
-    bool r2 = IsNewDestinationGoingToResetNavigation(&nav, 0, &v);
+    bool r2 = Remove_00c0f2f0(&nav, 0, &v);
 
     if (r1 == true && r2 == false && g_calls == 2) {
         std::printf("OK_00c0f2f0\n");

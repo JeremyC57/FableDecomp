@@ -21,7 +21,7 @@ class CTCCreatureNavigation { public:
     Sub*  ParentThing;
 };
 
-bool __fastcall IsNewDestinationGoingToResetNavigation(CTCCreatureNavigation* self, int /*edx*/, C3DVector* pos)
+bool __fastcall Remove_00c2af80(CTCCreatureNavigation* self, int /*edx*/, C3DVector* pos)
 {
     return self->ParentThing->Check(self, pos);
 }
@@ -33,13 +33,13 @@ int main()
     C3DVector v = {1.f, 2.f, 3.f};
 
     g_ret = true;
-    bool r1 = IsNewDestinationGoingToResetNavigation(&nav, 0, &v);
+    bool r1 = Remove_00c2af80(&nav, 0, &v);
     if (!r1) { printf("FAIL r1\n"); return 1; }
     if (g_this != &nav) { printf("FAIL this\n"); return 1; }
     if (g_p != &v) { printf("FAIL p\n"); return 1; }
 
     g_ret = false;
-    bool r2 = IsNewDestinationGoingToResetNavigation(&nav, 0, &v);
+    bool r2 = Remove_00c2af80(&nav, 0, &v);
     if (r2) { printf("FAIL r2\n"); return 1; }
 
     printf("OK_00c2af80\n");
