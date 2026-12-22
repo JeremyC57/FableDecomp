@@ -1,0 +1,27 @@
+address	module	name	manifest_name_now	manifest_module_now
+0043e390	CMinimapData	`scalar deleting destructor'	ScalarDeletingDtor_of_CSurface_derived_0043e390	_global
+0048d7c0	CHeroLogBook	~CHeroLogBook	~CKeyedDefStringTable	CKeyedDefStringTable
+0048d870	CHeroLogBook	`scalar deleting destructor'	`scalar deleting destructor'	CKeyedDefStringTable
+004d6902	std::pair<CCharString, CTCBase::CRegisteredTCInfo>	~pair<CCharString, CTCBase::CRegisteredTCInfo>	Dtor_CCharStringBase_004d6902	_global
+004d796e	std::pair<CCharString, CTCBase::CRegisteredTCInfo>	`scalar deleting destructor'	ScalarDeletingDtor_004d796e	_global
+00642a60	CMinimapData	~CMinimapData	~CResourceHolder_00642a60	CResourceHolder_00642a60
+006b5d50	CIDrawEnvironmentParams::CThemeChannel	`scalar deleting destructor'	ScalarDeletingDtor_006b5d50	_global
+0070bb60	CAnimateThing	`scalar deleting destructor'	ScalarDeletingDtor_0070bb60	_global
+007a40b0	CTCWillLightning::CLightningBeam	`scalar deleting destructor'	ScalarDeletingDtor_007a40b0	_global
+008413d0	LHNetworkLib::LSocket	`scalar deleting destructor'	`scalar deleting destructor'	LSocket
+00841f60	LHNetworkLib::LAddress	operator=	operator=	LAddress
+008503f0	NCameraModes::CPhysicsForceModelBase	`scalar deleting destructor'	ScalarDeletingDtor_008503f0	_global
+008f8870	LHNetworkLib::LSocket	SetNonBlocking	SetNonBlocking	LSocket
+008f8910	LHNetworkLib::LSocket	Bind	Bind	LSocket
+008f8cc0	LHNetworkLib::LSocket	Listen	Listen	LSocket
+008f96e0	LHNetworkLib::LSocket	GetClientInformation	GetClientInformation	LSocket
+008f9780	LHNetworkLib::LSocket	~LSocket	~LSocket	LSocket
+008f9820	LHNetworkLib::LSocket	Open	Open	LSocket
+0090b080	LHNetworkLib::LSocketServer	RequestListener	RequestListener	LSocketServer
+0090bb50	LHNetworkLib::LSocketServer	`scalar deleting destructor'	ScalarDeletingDtor_0090bb50	_global
+009a6bb0	CProfileManager	`scalar deleting destructor'	ScalarDeletingDtor_009a6bb0	_global
+00a46d90	C3DSkeletalMorphParameter::CShared	~CShared	ClearPrimitiveHandles	CMiniMapDisplay
+00a46fa0	C3DSkeletalMorphParameter::CShared	`scalar deleting destructor'	ScalarDeletingDtor_00a46fa0	_global
+00aecb60	NParticleEngine::CPSCManager	`scalar deleting destructor'	ScalarDeletingDtor_00aecb60	_global
+00b59d10	CLocalDetailCacheMap	`scalar deleting destructor'	ScalarDeletingDtor_00b59d10	_global
+00bfbd20	CLocalDetailPrimitiveMeshZSpriteBatch::CObject	`scalar deleting destructor'	ScalarDeletingDtor_00bfbd20	_global

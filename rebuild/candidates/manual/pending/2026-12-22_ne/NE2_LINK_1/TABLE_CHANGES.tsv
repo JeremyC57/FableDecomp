@@ -1,0 +1,52 @@
+action	symbol	target	witness	note
+delete	??0LSocket@@QAE@XZ	008f8a80	0090b080	respell_batch NE2_LINK_1: every binder of this spelling is respelt (0090b080)
+delete	??1LSocket@@QAE@XZ	008f9780	0090b080	respell_batch NE2_LINK_1: every binder of this spelling is respelt (008f9780,0090b080)
+delete	??4LAddress@@QAEAAU0@ABU0@@Z	00841f60	0090b080	respell_batch NE2_LINK_1: every binder of this spelling is respelt (00841f60,008f9820,0090b080)
+delete	?Bind@LSocket@@QAE_NAAULAddress@@@Z	008f8910	0090b080	respell_batch NE2_LINK_1: every binder of this spelling is respelt (008f8910,0090b080)
+delete	?CLandscapeBackgroundPatch_dtor_0048d7c0@@YIXPAVCLandscapeBackgroundPatch@@@Z	0048d7c0	0048d870	respell_batch NE2_LINK_1: every binder of this spelling is respelt (0048d870)
+delete	?CLandscapeBackgroundPatch_dtor_0070ba90@@YIXPAVCLandscapeBackgroundPatch@@@Z	0070ba90	0070bb60	respell_batch NE2_LINK_1: every binder of this spelling is respelt (0070bb60)
+delete	?CLandscapeBackgroundPatch_dtor_00850360@@YIXPAVCLandscapeBackgroundPatch@@@Z	00850360	008503f0	respell_batch NE2_LINK_1: every binder of this spelling is respelt (008503f0)
+delete	?CLandscapeBackgroundPatch_dtor_008f9780@@YIXPAVCLandscapeBackgroundPatch@@@Z	008f9780	008413d0	respell_batch NE2_LINK_1: every binder of this spelling is respelt (008413d0)
+delete	?CLandscapeBackgroundPatch_dtor_00aeca80@@YIXPAVCLandscapeBackgroundPatch@@@Z	00aeca80	00aecb60	respell_batch NE2_LINK_1: every binder of this spelling is respelt (00aecb60)
+delete	?ClearData@LSocket@@QAEXXZ	008fa120	008f8c70	respell_batch NE2_LINK_1: every binder of this spelling is respelt (008f8c70)
+delete	?Close@LSocket@@QAE_NXZ	008f8c70	008f9780	respell_batch NE2_LINK_1: every binder of this spelling is respelt (008f8c70,008f9780)
+delete	?CloseSocket@LSocketServer@@QAEXPAVLSocket@@@Z	0090aa10	008f8c70	respell_batch NE2_LINK_1: every binder of this spelling is respelt (008f8c70)
+delete	?CreateSocket@LSocket@@SIIABULAddress@@J@Z	008f87a0	008f8910	respell_batch NE2_LINK_1: every binder of this spelling is respelt (008f8910)
+delete	?DestroyRange@@YIXPAUSKeyedDefString@@0ABUSScalarTag@@@Z	0047c800	0048d7c0	respell_batch NE2_LINK_1: every binder of this spelling is respelt (0048d7c0)
+delete	?Dtor_004d6902@T@@QAEXXZ	004d6902	004d796e	respell_batch NE2_LINK_1: every binder of this spelling is respelt (004d796e)
+delete	?Dtor_00642a60@T@@QAEXXZ	00642a60	0043e390	respell_batch NE2_LINK_1: every binder of this spelling is respelt (0043e390)
+delete	?Dtor_006b5b80@T@@QAEXXZ	006b5b80	006b5d50	respell_batch NE2_LINK_1: every binder of this spelling is respelt (006b5d50)
+delete	?Dtor_007a0770@T@@QAEXXZ	007a0770	007a40b0	respell_batch NE2_LINK_1: every binder of this spelling is respelt (007a40b0)
+delete	?Dtor_0090aa40@T@@QAEXXZ	0090aa40	0090bb50	respell_batch NE2_LINK_1: every binder of this spelling is respelt (0090bb50)
+delete	?Dtor_009f9020@T@@QAEXXZ	009f9020	009a6bb0	respell_batch NE2_LINK_1: every binder of this spelling is respelt (009a6bb0)
+delete	?Dtor_00a46d90@T@@QAEXXZ	00a46d90	00a46fa0	respell_batch NE2_LINK_1: every binder of this spelling is respelt (00a46fa0)
+delete	?Dtor_00bded60@T@@QAEXXZ	00bded60	00b59d10	respell_batch NE2_LINK_1: every binder of this spelling is respelt (00b59d10)
+delete	?Dtor_00bfbbf0@T@@QAEXXZ	00bfbbf0	00bfbd20	respell_batch NE2_LINK_1: every binder of this spelling is respelt (00bfbd20)
+delete	?Erase@CRbTree_0048d7c0@@QAEXPAUSRbNodeBase@@@Z	0047c6a0	0048d7c0	respell_batch NE2_LINK_1: every binder of this spelling is respelt (0048d7c0)
+delete	?Listen@LSocket@@QAE_NAAULAddress@@@Z	008f8cc0	0090b080	respell_batch NE2_LINK_1: every binder of this spelling is respelt (008f8cc0,0090b080)
+delete	?ResolveHost@LSocket@@SI_NAAULAddress@@AAK@Z	008f86f0	008f8cc0	respell_batch NE2_LINK_1: every binder of this spelling is respelt (008f8cc0,008f9820)
+delete	?SetNonBlocking@LSocket@@QAE_N_N@Z	008f8870	0090b080	respell_batch NE2_LINK_1: every binder of this spelling is respelt (008f8870,008f9820,0090b080)
+delete	?g_Sockets@@3UCSocketList@@A	013bb000	008f9780	respell_batch NE2_LINK_1: every binder of this spelling is respelt (008f9780)
+delete	@Mapwho_PreDie_00850360@4	00850360	00850510	respell_batch NE2_LINK_1: every binder of this spelling is respelt (00850510)
+add	??_GCMinimapData@@QAEPAXI@Z	0043e390	0043e390	respell_batch NE2_LINK_1: the PDB spelling, bound by 0043e390
+add	??_GCHeroLogBook@@QAEPAXI@Z	0048d870	0048d870	respell_batch NE2_LINK_1: the PDB spelling, bound by 0048d870
+add	??_G?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@QAEPAXI@Z	004d796e	004d796e	respell_batch NE2_LINK_1: the PDB spelling, bound by 004d796e
+add	??_GCThemeChannel@CIDrawEnvironmentParams@@QAEPAXI@Z	006b5d50	006b5d50	respell_batch NE2_LINK_1: the PDB spelling, bound by 006b5d50
+add	??_GCAnimateThing@@QAEPAXI@Z	0070bb60	0070bb60	respell_batch NE2_LINK_1: the PDB spelling, bound by 0070bb60
+add	??_GCLightningBeam@CTCWillLightning@@QAEPAXI@Z	007a40b0	007a40b0	respell_batch NE2_LINK_1: the PDB spelling, bound by 007a40b0
+add	??_GLSocket@LHNetworkLib@@QAEPAXI@Z	008413d0	008413d0	respell_batch NE2_LINK_1: the PDB spelling, bound by 008413d0
+add	??_GCPhysicsForceModelBase@NCameraModes@@QAEPAXI@Z	008503f0	008503f0	respell_batch NE2_LINK_1: the PDB spelling, bound by 008503f0
+add	??$checked_delete@VCPhysicsForceModelBase@NCameraModes@@@boost@@YIXPAVCPhysicsForceModelBase@NCameraModes@@@Z	00850510	00850510	respell_batch NE2_LINK_1: the PDB spelling, bound by 00850510
+add	?Bind@LSocket@LHNetworkLib@@QAE_NAAULAddress@2@@Z	008f8910	008f8910	respell_batch NE2_LINK_1: the PDB spelling, bound by 008f8910
+add	?CloseSocket@LSocketServer@LHNetworkLib@@QAEXPAVLSocket@2@@Z	0090aa10	008f8c70	respell_batch NE2_LINK_1: the PDB spelling, bound by 008f8c70
+add	?Listen@LSocket@LHNetworkLib@@QAE_NAAULAddress@2@@Z	008f8cc0	008f8cc0	respell_batch NE2_LINK_1: the PDB spelling, bound by 008f8cc0
+add	?GetClientInformation@LSocket@LHNetworkLib@@QAE_NAAULAddress@2@@Z	008f96e0	008f96e0	respell_batch NE2_LINK_1: the PDB spelling, bound by 008f96e0
+add	?Open@LSocket@LHNetworkLib@@QAE_NAAULAddress@2@0W4LSOCKET_PROTOCOL@2@@Z	008f9820	008f9820	respell_batch NE2_LINK_1: the PDB spelling, bound by 008f9820
+add	?RequestListener@LSocketServer@LHNetworkLib@@QAE_NAAULAddress@2@@Z	0090b080	0090b080	respell_batch NE2_LINK_1: the PDB spelling, bound by 0090b080
+add	??1LSocketServer@LHNetworkLib@@QAE@XZ	0090aa40	0090bb50	respell_batch NE2_LINK_1: the PDB spelling, bound by 0090bb50
+add	??_GLSocketServer@LHNetworkLib@@QAEPAXI@Z	0090bb50	0090bb50	respell_batch NE2_LINK_1: the PDB spelling, bound by 0090bb50
+add	??_GCProfileManager@@QAEPAXI@Z	009a6bb0	009a6bb0	respell_batch NE2_LINK_1: the PDB spelling, bound by 009a6bb0
+add	??_GCShared@C3DSkeletalMorphParameter@@QAEPAXI@Z	00a46fa0	00a46fa0	respell_batch NE2_LINK_1: the PDB spelling, bound by 00a46fa0
+add	??_GCPSCManager@NParticleEngine@@QAEPAXI@Z	00aecb60	00aecb60	respell_batch NE2_LINK_1: the PDB spelling, bound by 00aecb60
+add	??_GCLocalDetailCacheMap@@QAEPAXI@Z	00b59d10	00b59d10	respell_batch NE2_LINK_1: the PDB spelling, bound by 00b59d10
+add	??_GCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@QAEPAXI@Z	00bfbd20	00bfbd20	respell_batch NE2_LINK_1: the PDB spelling, bound by 00bfbd20
