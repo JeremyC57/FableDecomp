@@ -1,17 +1,15 @@
-// Leaf: ?ForwardToMember_00c36260@T@@QAEXXZ
-// Name: ForwardToMember_00c36260 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ForwardToMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Forwarder to a member of the sub-object pointer at this+0x4. VC7.1 tail-calls
-// a void member->void member forward, so retail is `mov ecx,[ecx+d]; jmp rel32`.
-#pragma pack(push,1)
-struct Sub { void Run_00c36180(); };
-struct T {
-    char pad[0x4];
-    Sub* sub;
-    void ForwardToMember_00c36260();
+// CAllocateVisitor::Visit(void* owner) -- allocate the visited owner's resources in the world that sent the visitor
+// Leaf: ?Visit@CAllocateVisitor@@UAEXPAX@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C36260, 8 bytes: `mov ecx,[ecx+4] ; jmp 0x00C36180`.
+// Identity: slot 0 of the two-slot vtable 0x012B50CC (slot 1 its scalar deleting destructor 0x00C366A0); the landed constructor 0x00C36270 stores that table and
+//   CResourceWorld::AllocateForAll 0x00C362F0 sends the visitor over the owner set. Callee: CResourceWorld::AllocateFor 0x00C36180 with the visited owner.
+//   libpk has no PDB or RTTI; the class name is descriptive. Was the stand-in T::ForwardToMember_00c36260.
+#include "libpk/CAllocateVisitor.h"
+struct CResourceWorld {
+    void AllocateFor(void* owner);         // 0x00C36180
 };
-#pragma pack(pop)
-void T::ForwardToMember_00c36260() { this->sub->Run_00c36180(); }
+
+void CAllocateVisitor::Visit(void* owner)
+{
+    m_pWorld->AllocateFor(owner);
+}

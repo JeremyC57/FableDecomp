@@ -1,41 +1,18 @@
-// CActivator_00c091a0::OnActivate() -- EH-framed: a vtable-only CParam_012b1b70 temporary handed to virtual slot 10 of the member object at +0x4
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C091A0, oracle length 65 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; mov dword ptr [esp],offset CParam_012b1b70::`vftable' ; mov eax,[ecx+0x4] ; add ecx,0x4 ; lea edx,[esp] ; push edx ; mov dword ptr [esp+10h],0 ; call [eax+0x28] ; mov ecx,[esp+4] ; mov fs:[0],ecx ; add esp,10h ; ret
-// Built with C++ exceptions enabled (/EHsc). A 4-byte parameter object holding only its vtable
-// (0x012B1B70; inline constructor, empty inline destructor that gives the frame EH state 0) is
-// passed by address to virtual slot 10 of the polymorphic member embedded at +0x4. The
-// manifest label is propagated; class names are placeholders. One of 10 bodies.
-struct CParam_012b1b70 {
-    virtual void v00();
-    CParam_012b1b70() { }
-    ~CParam_012b1b70() { }
-};
+// CSoundSystem::PurgeUnreferencedOwners() -- EH-framed: a vtable-only visitor is sent over the script hosts at +0x4; it purges the unreferenced owners of each
+// Leaf: ?PurgeUnreferencedOwners@CSoundSystem@@QAEXXZ
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C091A0, 65 bytes.
+// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; mov dword ptr [esp],offset CPurgeOwnersVisitor::`vftable' ; mov eax,[ecx+0x4] ; add ecx,0x4 ; lea edx,[esp] ; push edx ; mov dword ptr [esp+10h],0 ; call [eax+0x28] ; mov ecx,[esp+4] ; mov fs:[0],ecx ; add esp,10h ; ret
+// Identity: the only caller is CSoundSystem::Update 0x00C091F0, on its own object; the list at +0x4 of the sound system holds the script hosts, and slot 0 of the visitor
+//   0x012B1B70 calls CScriptHost::PurgeUnreferencedOwners 0x00C0EC90. libpk has no PDB or RTTI; the name is descriptive (was the stand-in CActivator_00c091a0::OnActivate).
+// Shape: inline constructor (vtable only), empty inline destructor that gives the frame EH state 0; the list is an embedded member (virtual slot 10 = ForEach).
+#define FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33
+#define FABLE_RETAIL_CSOUNDSYSTEM_PURGE_OWNERS
+#include "libpk/CSoundSystem.h"
+#include "libpk/CSoundSystemVisitors.h"
 
-struct CReceiver {
-    virtual void v00();
-    virtual void slot01();
-    virtual void slot02();
-    virtual void slot03();
-    virtual void slot04();
-    virtual void slot05();
-    virtual void slot06();
-    virtual void slot07();
-    virtual void slot08();
-    virtual void slot09();
-    virtual void Receive(CParam_012b1b70* parameter);   // slot 10
-};
-
-struct CActivator_00c091a0 {
-    unsigned char _pad[0x4];
-    CReceiver m_receiver;                  // +0x4 (embedded, not a pointer)
-    void OnActivate();
-};
-
-void CActivator_00c091a0::OnActivate()
+void CSoundSystem::PurgeUnreferencedOwners()
 {
-    CParam_012b1b70 parameter;
-    m_receiver.Receive(&parameter);
+    CPurgeOwnersVisitor visitor;
+    Tree.ForEach(&visitor);
 }

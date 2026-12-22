@@ -1,15 +1,15 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-// Leaf: ?ScalarDeletingDestructor_00c09b20@T@@QAEPAXI@Z
-// Name: ScalarDeletingDestructor_00c09b20 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   Deleting destructor held only by the RTTI-less vftable at 0x012B1B70 (slot 1); the table's landed class name CParam_012b1b70 is itself descriptive, so it is not name evidence; class not determinable.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-struct T { void Dtor_00c09b10(); void* ScalarDeletingDestructor_00c09b20(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* T::ScalarDeletingDestructor_00c09b20(unsigned flags) {
-    this->Dtor_00c09b10();
-    if (flags & 1) ::operator delete(this);
-    return this;
+// CPurgeOwnersVisitor::`scalar deleting destructor'(unsigned int) -- calls the implicit destructor 0x00C09B10, then operator delete when bit 0 of the flags is set; returns this
+// Leaf: ??_GCPurgeOwnersVisitor@@UAEPAXI@Z
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C09B20, 30 bytes, thiscall `ret 4`.
+// Identity: slot 1 of the vtable 0x012B1B70, whose slot 0 0x00C088C0 is CPurgeOwnersVisitor::Visit. libpk has no PDB or RTTI; the class name is descriptive.
+// Shape: /EHsc -- without it VC7.1 expands the destructor here (31 bytes).
+#include "libpk/CSoundSystemVisitors.h"
+
+namespace {
+// Fidelity: scaffolding, not retail: makes VC7.1 emit the class's vtable and this row's leaf. File-local; never called.
+void* MakeOne(const CPurgeOwnersVisitor& other)
+{
+    return new CPurgeOwnersVisitor(other);
+}
 }

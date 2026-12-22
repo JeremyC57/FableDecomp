@@ -1,24 +1,19 @@
-// CLifetimeRef_00c26060::~CLifetimeRef_00c26060() -- drops the referenced object's 16-bit lifetime counter (@ 0x00C1EA40) and nulls the reference
-// Vendor naming V2 (plan phase 1, one address, one name): 0x00C1EA40 ?Release@CSoundSample@@QAEXXZ (was ?DecrementLifetimer@CLifetimedObject@@QAEXXZ)
+// CStreamBuffer::ReleaseSample() -- drop the use count of the attached sample (@ 0x00C1EA40) and forget the sample
+// Leaf: ?ReleaseSample@CStreamBuffer@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C26060, length 18 bytes.
-// Callees: CSoundSample::DecrementLifetimer @ 0x00C1EA40 (`dec word ptr [this+0x1e]`).
-// The manifest label (C3DAnimationUtil::C3DAnimationUtil) and the callee's label
-// (CParticle::IncrementLifetimer) are propagated names: the callee decrements a word at +0x1e
-// of the object held at +0, and this body then clears the holder -- a destructor / release of a
-// one-pointer reference holder, named by what it does.
-struct CSoundSample {
-    unsigned char _pad[0x1e];
-    unsigned short m_lifetime;             // +0x1e
-    void Release();             // 0x00C1EA40
-};
+// Identity: the only caller is slot 0 of the visitor 0x012B3858 (0x00C21F00), sent over the loading buffers of the event set; the sample is the word at +0 of the
+//   buffer, which CStreamBuffer::Attach 0x00C262E0 stores and CStreamBuffer::Release 0x00C26390 releases the same way. It is a plain call there, not a destructor.
+//   libpk has no PDB or RTTI; the member name is descriptive (was the stand-in CLifetimeRef_00c26060).
+#define FABLE_RETAIL_EVENT_RESUME_QUEUE_PASS33
+#define FABLE_RETAIL_EVENT_BUFFER_QUEUE_PASS33
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
+#define FABLE_RETAIL_LIBPK_STREAM_BUFFER_RELEASE_SAMPLE
+#include "libpk/CCustomDriver.h"
+#include "libpk/CStreamBuffer.h"
 
-struct CLifetimeRef_00c26060 {
-    CSoundSample* m_pObject;           // +0
-    ~CLifetimeRef_00c26060();
-};
-
-CLifetimeRef_00c26060::~CLifetimeRef_00c26060()
+void CStreamBuffer::ReleaseSample()
 {
-    m_pObject->Release();
-    m_pObject = 0;
+    m_pSample->Release();
+    m_pSample = 0;
 }

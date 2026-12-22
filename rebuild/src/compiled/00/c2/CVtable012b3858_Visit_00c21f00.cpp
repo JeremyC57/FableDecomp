@@ -1,30 +1,21 @@
-// CVtable_012b3858::Visit(CLifetimeRef_00c26060* ref) -- release a lifetime reference whose object's key word (+4) equals this visitor's key (+4)
-// Leaf: ?Visit@CVtable_012b3858@@UAEXPAUCLifetimeRef_00c26060@@@Z
+// CReleaseBankBuffersVisitor::Visit(CStreamBuffer* buffer) -- a buffer that holds a sample of the visitor's bank lets the sample go
+// Leaf: ?Visit@CReleaseBankBuffersVisitor@@UAEXPAUCStreamBuffer@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C21F00, 28 bytes, thiscall, `ret 4`.
-// Identity (descriptive): slot 0 of the two-slot non-RTTI visitor vtable 0x012B3858 (slot 1 its scalar deleting
-//   destructor 0x00C242F0); libpk has no PDB or RTTI, so the functor is named by its vtable.
-// Callees: CLifetimeRef_00c26060::~CLifetimeRef_00c26060 @ 0x00C26060 (landed: drops the object's lifetime counter
-//   and nulls the holder), called explicitly on the reference.
-// Shape: a null test of the held object, the key compare, then the explicit destructor call with ecx = the reference
-//   (`mov ecx,edx`).
-struct CLifetimedObject {
-    void* _00;
-    long  m_key;                                // +0x04
-};
+// Identity: slot 0 of the two-slot vtable 0x012B3858 (slot 1 its scalar deleting destructor 0x00C242F0), sent over the loading buffers by
+//   CSoundEventSet::ReleaseBankBuffers 0x00C22260. libpk has no PDB or RTTI; the class name is descriptive.
+// Shape: a null test of the buffer's sample (+0), the compare of the sample's bank (+4), then the call with ecx = the buffer (`mov ecx,edx`).
+//   CScriptHost (the sample's +4) and CStreamSoundBank (the pooled resource's +0x20) are two landed descriptive models of the same bank object.
+#define FABLE_RETAIL_EVENT_RESUME_QUEUE_PASS33
+#define FABLE_RETAIL_EVENT_BUFFER_QUEUE_PASS33
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
+#define FABLE_RETAIL_LIBPK_STREAM_BUFFER_RELEASE_SAMPLE
+#include "libpk/CCustomDriver.h"
+#include "libpk/CStreamBuffer.h"
+#include "libpk/CSoundEventSetVisitors.h"
 
-struct CLifetimeRef_00c26060 {
-    CLifetimedObject* m_pObject;                // +0x00
-    ~CLifetimeRef_00c26060();                   // 0x00C26060
-};
-
-class CVtable_012b3858 {                        // vtable 0x012B3858: { Visit, scalar deleting destructor }
-public:
-    virtual void Visit(CLifetimeRef_00c26060* ref);
-    long m_key;                                 // +0x04
-};
-
-void CVtable_012b3858::Visit(CLifetimeRef_00c26060* ref)
+void CReleaseBankBuffersVisitor::Visit(CStreamBuffer* buffer)
 {
-    if (ref->m_pObject && ref->m_pObject->m_key == m_key)
-        ref->~CLifetimeRef_00c26060();
+    if (buffer->m_pSample && buffer->m_pSample->m_pHost == (CScriptHost*)m_pBank)
+        buffer->ReleaseSample();
 }

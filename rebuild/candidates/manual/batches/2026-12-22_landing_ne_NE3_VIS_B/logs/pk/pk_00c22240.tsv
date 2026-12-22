@@ -1,0 +1,10 @@
+# leaf ??0CReleaseBankBuffersVisitor@@QAE@PAVCStreamSoundBank@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CVtable_012b380c@@UAE@XZ
+EQ	EQ	00c22e60	c	pickany	31	31	n	y	??_GCVtable_012b380c@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CVtable_012b380c@@QAE@XZ
+EQ	EQ	00c22e50	a2,b,c	pickany	7	7	n	y	??1CReleaseBankBuffersVisitor@@UAE@XZ
+EQ	EQ	00c242f0	b,c	pickany	30	30	n	y	??_GCReleaseBankBuffersVisitor@@UAEPAXI@Z
+EQ_AMBIG	EQ	00c22260	b,c	strong	80	80	n	n	?ReleaseBankBuffers@CSoundEventSet@@QAEXPAVCStreamSoundBank@@@Z
+EQ_AMBIG	NEQ	01212b38	c	strong	80	8	n	n	?ReleaseBankBuffers@CSoundEventSet@@QAEXPAVCStreamSoundBank@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L909
+EQ	EQ	01212b40	a2	static	10	-	n	n	__ehhandler$?ReleaseBankBuffers@CSoundEventSet@@QAEXPAVCStreamSoundBank@@@Z

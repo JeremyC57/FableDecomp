@@ -1,0 +1,5 @@
+# leaf ?EntitySetAsOpinionSource@CGameScriptInterface@@QAEXJ@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CScriptVisitor_00c308a0@@QAE@XZ
+EQ	EQ	00c30a40	a	pickany	7	7	y	y	??1CScriptVisitor_00c308a0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L339
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?EntitySetAsOpinionSource@CGameScriptInterface@@QAEXJ@Z

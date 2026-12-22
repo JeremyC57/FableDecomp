@@ -1,0 +1,134 @@
+addr       parity           behav  name
+00c088c0   WARN STANDIN_LEAF ?Visit@CPurgeOwnersVisitor@@UAEXPAVCScriptHost@@@Z (catalog CParam_012b1b70::Visit; names another function)
+00c088c0   RELOCATION_MATCH PASS   Visit
+00c09b10   RELOCATION_MATCH PASS   SetMemberConst_00c09b10
+00c21f00   WARN RELOC_NAME: ?ReleaseSample@CStreamBuffer@@QAEXXZ -> 00c26060 labelled 'CLifetimeRef_00c26060::~CLifetimeRef_00c26060'
+00c21f00   WARN STANDIN_LEAF ?Visit@CReleaseBankBuffersVisitor@@UAEXPAUCStreamBuffer@@@Z (catalog CVtable_012b3858::Visit; names another function)
+00c21f00   RELOCATION_MATCH PASS   Visit
+00c21ff0   RELOCATION_MATCH PASS   WriteToFile_00c21ff0
+00c22d90   WARN STANDIN_LEAF ?Visit@CFindResourceByBankVisitor@@UAEXPAVCPooledResource@@@Z (catalog CVtable_012b3840::Visit; names another function)
+00c22d90   MATCH            PASS   Visit
+00c22e20   RELOCATION_MATCH PASS   SetMemberConst_00c22e20
+00c242d0   WARN RELOC_NAME: ??1CFindResourceByEmitterVisitor@@UAE@XZ -> 00c22e20 labelled '_global::SetMemberConst_00c22e20'
+00c242d0   WARN STANDIN_LEAF ??_GCFindResourceByEmitterVisitor@@UAEPAXI@Z (catalog CVtable_012b3848::`scalar deleting destructor'; names another function)
+00c242d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c26400   MATCH            PASS   ~CStreamBuffer
+00c30a40   RELOCATION_MATCH PASS   SetMemberConst_00c30a40
+00c36690   RELOCATION_MATCH PASS   SetMemberConst_00c36690
+00c46400   RELOCATION_MATCH PASS   CRegionSnapshot
+00c46520   WARN STANDIN_LEAF ??_GCRegionVisitor@@UAEPAXI@Z (catalog CVtable_012b7d50::ScalarDeletingDestructor; names another function)
+00c46520   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+01210b48   RELOCATION_MATCH PASS   Unwind@01210b48
+01212af0   RELOCATION_MATCH PASS   Unwind@01212af0
+01212b38   RELOCATION_MATCH PASS   Unwind@01212b38
+01214425   RELOCATION_MATCH PASS   Unwind@01214425
+
+WINS: 16
+  00c088c0 RELOCATION_MATCH CParam_012b1b70::?Visit@CPurgeOwnersVisitor@@UAEXPAVCScriptHost@@@Z
+  00c09b10 RELOCATION_MATCH _global::??1CPurgeOwnersVisitor@@UAE@XZ
+  00c21f00 RELOCATION_MATCH CVtable_012b3858::?Visit@CReleaseBankBuffersVisitor@@UAEXPAUCStreamBuffer@@@Z
+  00c21ff0 RELOCATION_MATCH _unattributed::?FindWithField10@CSoundEventSet@@QAEPAVCPooledResource@@PAX@Z
+  00c22d90 MATCH CVtable_012b3840::?Visit@CFindResourceByBankVisitor@@UAEXPAVCPooledResource@@@Z
+  00c22e20 RELOCATION_MATCH _global::??1CFindResourceByEmitterVisitor@@UAE@XZ
+  00c242d0 RELOCATION_MATCH CVtable_012b3848::??_GCFindResourceByEmitterVisitor@@UAEPAXI@Z
+  00c26400 MATCH _global::??1CStreamBuffer@@QAE@XZ
+  00c30a40 RELOCATION_MATCH _global::??1CLoadMessageVisitor@@UAE@XZ
+  00c36690 RELOCATION_MATCH _global::??1CAllocateVisitor@@UAE@XZ
+  00c46400 RELOCATION_MATCH CRegionSnapshot::??0CRegionSnapshot@@QAE@ABVCRegionMap@@@Z
+  00c46520 RELOCATION_MATCH CVtable_012b7d50::??_GCRegionVisitor@@UAEPAXI@Z
+  01210b48 RELOCATION_MATCH _global::?Update@CSoundSystem@@QAEXXZ
+  01212af0 RELOCATION_MATCH _global::?FindWithBank@CSoundEventSet@@QAEPAVCPooledResource@@PAVCStreamSoundBank@@@Z
+  01212b38 RELOCATION_MATCH _global::?ReleaseBankBuffers@CSoundEventSet@@QAEXPAVCStreamSoundBank@@@Z
+  01214425 RELOCATION_MATCH _global::?AllocateForAll@CResourceWorld@@QAEXXZ
+addr       parity           behav  name
+00c08940   WARN RELOC_NAME: ?Handle@COptionalHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z -> 00c14ad0 labelled 'CEntryOwner_00c14ad0::ReleaseTarget'
+00c08940   WARN RELOC_NAME: ?ReleaseBank@CSoundEventManager@@QAEXPAVCStreamSoundBank@@@Z -> 00c12140 labelled 'CSoundEventManager::ReleaseTarget'
+00c08940   WARN STANDIN_LEAF ?Process@CEventQueue_00c08940@@QAEXPAUCEvent_00c08940@@@Z (catalog _global::CTCHero_OnBlockParrySuccess; address-only name)
+00c08940   RELOCATION_MATCH PASS   CTCHero_OnBlockParrySuccess
+00c09b20   WARN RELOC_NAME: ??1CPurgeOwnersVisitor@@UAE@XZ -> 00c09b10 labelled '_global::SetMemberConst_00c09b10'
+00c09b20   WARN STANDIN_LEAF ??_GCPurgeOwnersVisitor@@UAEPAXI@Z (catalog CVtable_012b1b70::`scalar deleting destructor'; names another function)
+00c09b20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c21f50   RELOCATION_MATCH PASS   WriteToFile_00c21f50
+00c22240   WARN STANDIN_LEAF ??0CReleaseBankBuffersVisitor@@QAE@PAVCStreamSoundBank@@@Z (catalog CVtable_012b3858::CVtable_012b3858; names another function)
+00c22240   RELOCATION_MATCH PASS   CVtable_012b3858
+00c22dd0   WARN STANDIN_LEAF ?Visit@CFindResourceByEmitterVisitor@@UAEXPAVCPooledResource@@@Z (catalog CVtable_012b3848::Visit; names another function)
+00c22dd0   MATCH            PASS   Visit
+00c22e50   RELOCATION_MATCH PASS   SetMemberConst_00c22e50
+00c242f0   WARN RELOC_NAME: ??1CReleaseBankBuffersVisitor@@UAE@XZ -> 00c22e50 labelled '_global::SetMemberConst_00c22e50'
+00c242f0   WARN STANDIN_LEAF ??_GCReleaseBankBuffersVisitor@@UAEPAXI@Z (catalog CVtable_012b3858::`scalar deleting destructor'; names another function)
+00c242f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c26de0   WARN RELOC_NAME: ?ResumeWaitingEvents@CSoundEventManager@@QAEXPAUCSample@@@Z -> 00c11950 labelled '_global::CEditControlCentre_UpdateAllThemeElements'
+00c26de0   WARN STANDIN_LEAF ?Process@CStreamCompletionHandler@@UAEXPAUCStreamBuffer@@@Z (catalog _global::UIControl_EquipItem; names another function)
+00c26de0   RELOCATION_MATCH PASS   UIControl_EquipItem
+00c30a50   WARN RELOC_NAME: ??1CLoadMessageVisitor@@UAE@XZ -> 00c30a40 labelled '_global::SetMemberConst_00c30a40'
+00c30a50   WARN STANDIN_LEAF ??_GCLoadMessageVisitor@@UAEPAXI@Z (catalog CVtable_012b4c28::`scalar deleting destructor'; names another function)
+00c30a50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c366a0   WARN RELOC_NAME: ??1CAllocateVisitor@@UAE@XZ -> 00c36690 labelled '_global::SetMemberConst_00c36690'
+00c366a0   WARN STANDIN_LEAF ??_GCAllocateVisitor@@UAEPAXI@Z (catalog CVtable_012b50cc::`scalar deleting destructor'; names another function)
+00c366a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c464f0   RELOCATION_MATCH PASS   SetMemberConst_00c464f0
+01210a12   RELOCATION_MATCH PASS   Unwind@01210a12
+012115de   RELOCATION_MATCH PASS   Unwind@012115de
+01212b02   RELOCATION_MATCH PASS   Unwind@01212b02
+01213320   RELOCATION_MATCH PASS   Unwind@01213320
+01215540   RELOCATION_MATCH PASS   Unwind@01215540
+
+WINS: 16
+  00c08940 RELOCATION_MATCH _unattributed::?Process@CEventQueue_00c08940@@QAEXPAUCEvent_00c08940@@@Z
+  00c09b20 RELOCATION_MATCH CVtable_012b1b70::??_GCPurgeOwnersVisitor@@UAEPAXI@Z
+  00c21f50 RELOCATION_MATCH _unattributed::?FindWithBank@CSoundEventSet@@QAEPAVCPooledResource@@PAVCStreamSoundBank@@@Z
+  00c22240 RELOCATION_MATCH CVtable_012b3858::??0CReleaseBankBuffersVisitor@@QAE@PAVCStreamSoundBank@@@Z
+  00c22dd0 MATCH CVtable_012b3848::?Visit@CFindResourceByEmitterVisitor@@UAEXPAVCPooledResource@@@Z
+  00c22e50 RELOCATION_MATCH _global::??1CReleaseBankBuffersVisitor@@UAE@XZ
+  00c242f0 RELOCATION_MATCH CVtable_012b3858::??_GCReleaseBankBuffersVisitor@@UAEPAXI@Z
+  00c26de0 RELOCATION_MATCH _unattributed::?Process@CStreamCompletionHandler@@UAEXPAUCStreamBuffer@@@Z
+  00c30a50 RELOCATION_MATCH CVtable_012b4c28::??_GCLoadMessageVisitor@@UAEPAXI@Z
+  00c366a0 RELOCATION_MATCH CVtable_012b50cc::??_GCAllocateVisitor@@UAEPAXI@Z
+  00c464f0 RELOCATION_MATCH _global::??1CRegionCopier@@UAE@XZ
+  01210a12 RELOCATION_MATCH _global::?Process@CEventQueue_00c08940@@QAEXPAUCEvent_00c08940@@@Z
+  012115de RELOCATION_MATCH _global::?ResumeWaitingEvents@CSoundEventManager@@QAEXPAUCSample@@@Z
+  01212b02 RELOCATION_MATCH _global::?FindWithField24@CSoundEventSet@@QAEPAVCPooledResource@@PAX@Z
+  01213320 RELOCATION_MATCH _global::?Process@CStreamCompletionHandler@@UAEXPAUCStreamBuffer@@@Z
+  01215540 RELOCATION_MATCH _global::??0CRegionSnapshot@@QAE@ABVCRegionMap@@@Z
+addr       parity           behav  name
+00c091a0   RELOCATION_MATCH PASS   OnActivate_00c091a0
+00c11950   WARN STANDIN_LEAF ?ResumeWaitingEvents@CSoundEventManager@@QAEXPAUCSample@@@Z (catalog _global::CEditControlCentre_UpdateAllThemeElements; names another function)
+00c11950   RELOCATION_MATCH PASS   CEditControlCentre_UpdateAllThemeElements
+00c21fa0   RELOCATION_MATCH PASS   WriteToFile_00c21fa0
+00c22260   WARN RELOC_NAME: ??0CReleaseBankBuffersVisitor@@QAE@PAVCStreamSoundBank@@@Z -> 00c22240 labelled 'CVtable_012b3858::CVtable_012b3858'
+00c22260   WARN STANDIN_LEAF ?ReleaseBankBuffers@CSoundEventSet@@QAEXPAVCStreamSoundBank@@@Z (catalog CUnprovenCollectionOwner_00C22260::ApplyFilter; names another function)
+00c22260   RELOCATION_MATCH PASS   ApplyFilter
+00c22df0   RELOCATION_MATCH PASS   SetMemberConst_00c22df0
+00c242b0   WARN RELOC_NAME: ??1CFindResourceByBankVisitor@@UAE@XZ -> 00c22df0 labelled '_global::SetMemberConst_00c22df0'
+00c242b0   WARN STANDIN_LEAF ??_GCFindResourceByBankVisitor@@UAEPAXI@Z (catalog CVtable_012b3840::`scalar deleting destructor'; names another function)
+00c242b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c26060   WARN STANDIN_LEAF ?ReleaseSample@CStreamBuffer@@QAEXXZ (catalog CLifetimeRef_00c26060::~CLifetimeRef_00c26060; names another function)
+00c26060   RELOCATION_MATCH PASS   ~CLifetimeRef_00c26060
+00c307d0   MATCH            PASS   sub_00c307d0
+00c36260   RELOCATION_MATCH PASS   sub_00c36260
+00c46360   WARN STANDIN_LEAF ?Visit@CRegionCopier@@UAEXABUSRegionEntry@@@Z (catalog CEntryArray_012b7d50::Add; names another function)
+00c46360   MATCH            PASS   Add
+00c46500   WARN RELOC_NAME: ??1CRegionCopier@@UAE@XZ -> 00c464f0 labelled '_global::SetMemberConst_00c464f0'
+00c46500   WARN STANDIN_LEAF ??_GCRegionCopier@@UAEPAXI@Z (catalog CVtable_012b7d58::`scalar deleting destructor'; names another function)
+00c46500   RELOCATION_MATCH PASS   `scalar deleting destructor'
+01210b36   RELOCATION_MATCH PASS   Unwind@01210b36
+012116a1   RELOCATION_MATCH PASS   Unwind@012116a1
+01212b14   RELOCATION_MATCH PASS   Unwind@01212b14
+01213f90   RELOCATION_MATCH PASS   Unwind@01213f90
+
+WINS: 15
+  00c091a0 RELOCATION_MATCH _unattributed::?PurgeUnreferencedOwners@CSoundSystem@@QAEXXZ
+  00c11950 RELOCATION_MATCH _unattributed::?ResumeWaitingEvents@CSoundEventManager@@QAEXPAUCSample@@@Z
+  00c21fa0 RELOCATION_MATCH _unattributed::?FindWithField24@CSoundEventSet@@QAEPAVCPooledResource@@PAX@Z
+  00c22260 RELOCATION_MATCH CUnprovenCollectionOwner_00C22260::?ReleaseBankBuffers@CSoundEventSet@@QAEXPAVCStreamSoundBank@@@Z
+  00c22df0 RELOCATION_MATCH _global::??1CFindResourceByBankVisitor@@UAE@XZ
+  00c242b0 RELOCATION_MATCH CVtable_012b3840::??_GCFindResourceByBankVisitor@@UAEPAXI@Z
+  00c26060 RELOCATION_MATCH CLifetimeRef_00c26060::?ReleaseSample@CStreamBuffer@@QAEXXZ
+  00c307d0 MATCH _gapscan::?Visit@CLoadMessageVisitor@@UAEXPAUCLoadMessage@@@Z
+  00c36260 RELOCATION_MATCH _gapscan::?Visit@CAllocateVisitor@@UAEXPAX@Z
+  00c46360 MATCH CEntryArray_012b7d50::?Visit@CRegionCopier@@UAEXABUSRegionEntry@@@Z
+  00c46500 RELOCATION_MATCH CVtable_012b7d58::??_GCRegionCopier@@UAEPAXI@Z
+  01210b36 RELOCATION_MATCH _global::?PurgeUnreferencedOwners@CSoundSystem@@QAEXXZ
+  012116a1 RELOCATION_MATCH _global::?ReleaseBank@CSoundEventManager@@QAEXPAVCStreamSoundBank@@@Z
+  01212b14 RELOCATION_MATCH _global::?FindWithField10@CSoundEventSet@@QAEPAVCPooledResource@@PAX@Z
+  01213f90 RELOCATION_MATCH _global::?SetSourceName@CLoadLog@@QAEXPBD@Z

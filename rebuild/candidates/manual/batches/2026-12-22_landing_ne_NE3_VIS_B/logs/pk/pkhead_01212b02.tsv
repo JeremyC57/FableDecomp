@@ -1,0 +1,5 @@
+# leaf ?WriteToFile_00c21fa0@CChunkedFileRawDataChunk_00c21fa0@@QAEJPAX@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CFileVisitor@@QAE@PAX@Z
+EQ	EQ	00c22e20	a	pickany	7	7	y	y	??1CFileVisitor@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L338
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?WriteToFile_00c21fa0@CChunkedFileRawDataChunk_00c21fa0@@QAEJPAX@Z

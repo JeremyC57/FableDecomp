@@ -15,31 +15,7 @@
 //   a re-read count.
 void* __cdecl operator new[](unsigned int size);   // 0x00BFEB22 (without it VC7.1 calls scalar new 0x00BFEA1A)
 
-struct C2DVectorI {
-    long X;                                 // +0x00
-    long Y;                                 // +0x04
-    C2DVectorI() : X(0), Y(0) { }
-};
-
-struct SRegionEntry {
-    long       m_visited;                   // +0x00
-    C2DVectorI m_cell;                      // +0x04
-};
-
-class CRegionVisitor {                      // vtable 0x012B7D50
-public:
-    virtual void Visit(const SRegionEntry& entry) = 0;  // slot 0
-    virtual ~CRegionVisitor() { }                       // slot 1
-};
-
-class CRegionCopier : public CRegionVisitor {           // vtable 0x012B7D58
-public:
-    SRegionEntry* m_pDest;                  // +0x04
-    long          m_index;                  // +0x08
-    long          m_count;                  // +0x0c
-    CRegionCopier(SRegionEntry* dest, long count) : m_pDest(dest), m_index(0), m_count(count) { }
-    virtual void Visit(const SRegionEntry& entry);      // 0x00C46360
-};
+#include "libpk/CRegionVisitors.h"
 
 class CRegionMap {
 public:

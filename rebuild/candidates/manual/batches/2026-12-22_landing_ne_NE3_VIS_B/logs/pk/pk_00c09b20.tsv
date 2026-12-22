@@ -1,0 +1,7 @@
+# leaf ??_GCPurgeOwnersVisitor@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CVtable_012b1aa8@@UAE@XZ
+EQ	EQ	00c09b40	c	pickany	31	31	n	y	??_GCVtable_012b1aa8@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CVtable_012b1aa8@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CPurgeOwnersVisitor@@QAE@ABU0@@Z
+EQ	EQ	00c09b10	a,b,c	pickany	7	7	y	y	??1CPurgeOwnersVisitor@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	30	-	n	n	?MakeOne@?A0x8abc244c@@YAPAXABUCPurgeOwnersVisitor@@@Z

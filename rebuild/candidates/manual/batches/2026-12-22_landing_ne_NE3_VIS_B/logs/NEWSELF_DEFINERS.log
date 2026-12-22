@@ -1,0 +1,39 @@
+orphan check: 35 symbols to census (--symbols)
+orphan check: 304 landed candidate objects
+orphan check: preprocessor cache 301 hits, 3 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 304 hits, 0 compiled ($S/orphan_cache)
+  ??0CReleaseBankBuffersVisitor@@QAE@PAVCStreamSoundBank@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CAllocateVisitor@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CFindResourceByBankVisitor@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CFindResourceByEmitterVisitor@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CLoadMessageVisitor@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CPurgeOwnersVisitor@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRegionCopier@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CReleaseBankBuffersVisitor@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CStreamBuffer@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??_GCAllocateVisitor@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCFindResourceByBankVisitor@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCFindResourceByEmitterVisitor@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCLoadMessageVisitor@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCPurgeOwnersVisitor@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCRegionCopier@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCRegionVisitor@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCReleaseBankBuffersVisitor@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCStreamBuffer@@QAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ?FindWithBank@CSoundEventSet@@QAEPAVCPooledResource@@PAVCStreamSoundBank@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindWithField10@CSoundEventSet@@QAEPAVCPooledResource@@PAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?FindWithField24@CSoundEventSet@@QAEPAVCPooledResource@@PAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Process@CStreamCompletionHandler@@UAEXPAUCStreamBuffer@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PurgeUnreferencedOwners@CSoundSystem@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseBank@CSoundEventManager@@QAEXPAVCStreamSoundBank@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseBankBuffers@CSoundEventSet@@QAEXPAVCStreamSoundBank@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseSample@CStreamBuffer@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ResumeWaitingEvents@CSoundEventManager@@QAEXPAUCSample@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetSourceName@CLoadLog@@QAEXPBD@Z: 6 landed objects define or reference it, 6 not cleared
+  ?Visit@CAllocateVisitor@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@CFindResourceByBankVisitor@@UAEXPAVCPooledResource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@CFindResourceByEmitterVisitor@@UAEXPAVCPooledResource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@CLoadMessageVisitor@@UAEXPAUCLoadMessage@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@CPurgeOwnersVisitor@@UAEXPAVCScriptHost@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@CRegionCopier@@UAEXABUSRegionEntry@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@CReleaseBankBuffersVisitor@@UAEXPAUCStreamBuffer@@@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,38 @@
+addr       parity           behav  name
+00c091f0   WARN SHARED_HEADER_AVAILABLE CAudioParamBlock (libpk/CAudioParamBlock.h)
+00c091f0   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c091f0   WARN SHARED_HEADER_AVAILABLE CSoundSystem (libpk/CSoundSystem.h)
+00c091f0   WARN RELOC_NAME: ?PurgeUnreferencedOwners@CSoundSystem@@QAEXXZ -> 00c091a0 labelled '_unattributed::OnActivate_00c091a0'
+00c091f0   WARN RELOC_NAME: ?Advance@CThird_00c091f0@@QAEXXZ -> 00c14dd0 labelled '_global::CActionSummonerLightningAttackTarget_OnMapLoadComplete'
+00c091f0   RELOCATION_MATCH PASS   Update
+00c308a0   WARN STANDIN_LEAF ?SetSourceName@CLoadLog@@QAEXPBD@Z (catalog CVtable_012b4c28::CVtable_012b4c28; names another function)
+00c308a0   RELOCATION_MATCH PASS   CVtable_012b4c28
+01210b48   RELOCATION_MATCH PASS   Unwind@01210b48
+01214425   RELOCATION_MATCH PASS   Unwind@01214425
+
+WINS: 4
+  00c091f0 RELOCATION_MATCH CSoundSystem::?Update@CSoundSystem@@QAEXXZ
+  00c308a0 RELOCATION_MATCH CVtable_012b4c28::?SetSourceName@CLoadLog@@QAEXPBD@Z
+  01210b48 RELOCATION_MATCH _global::?Update@CSoundSystem@@QAEXXZ
+  01214425 RELOCATION_MATCH _global::?AllocateForAll@CResourceWorld@@QAEXXZ
+addr       parity           behav  name
+00c12140   WARN RELOC_NAME: ?ReleaseBankBuffers@CSoundEventSet@@QAEXPAVCStreamSoundBank@@@Z -> 00c22260 labelled 'CUnprovenCollectionOwner_00C22260::ApplyFilter'
+00c12140   WARN RELOC_NAME: ?FindWithBank@CSoundEventSet@@QAEPAVCPooledResource@@PAVCStreamSoundBank@@@Z -> 00c21f50 labelled '_unattributed::WriteToFile_00c21f50'
+00c12140   WARN STANDIN_LEAF ?ReleaseBank@CSoundEventManager@@QAEXPAVCStreamSoundBank@@@Z (catalog CSoundEventManager::ReleaseTarget; names another function)
+00c12140   RELOCATION_MATCH PASS   ReleaseTarget
+00c36270   RELOCATION_MATCH PASS   CAllocateVisitor
+012116a1   RELOCATION_MATCH PASS   Unwind@012116a1
+
+WINS: 3
+  00c12140 RELOCATION_MATCH CSoundEventManager::?ReleaseBank@CSoundEventManager@@QAEXPAVCStreamSoundBank@@@Z
+  00c36270 RELOCATION_MATCH CAllocateVisitor::??0CAllocateVisitor@@QAE@PAUCResourceWorld@@@Z
+  012116a1 RELOCATION_MATCH _global::?ReleaseBank@CSoundEventManager@@QAEXPAVCStreamSoundBank@@@Z
+addr       parity           behav  name
+00c135e0   RELOCATION_MATCH PASS   ScalarDeletingDtor_00c135e0
+00c362f0   RELOCATION_MATCH PASS   AllocateForAll
+01213f90   RELOCATION_MATCH PASS   Unwind@01213f90
+
+WINS: 3
+  00c135e0 RELOCATION_MATCH _global::??_GCStreamBuffer@@QAEPAXI@Z
+  00c362f0 RELOCATION_MATCH CResourceWorld::?AllocateForAll@CResourceWorld@@QAEXXZ
+  01213f90 RELOCATION_MATCH _global::?SetSourceName@CLoadLog@@QAEXPBD@Z

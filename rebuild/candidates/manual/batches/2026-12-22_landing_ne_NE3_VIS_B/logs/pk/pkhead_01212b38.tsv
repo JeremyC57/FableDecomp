@@ -1,0 +1,9 @@
+# leaf ?ApplyFilter@CUnprovenCollectionOwner_00C22260@@QAEXPAX@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CUnprovenVisitAdapterBase_012B380C@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	y	??_GCUnprovenVisitAdapterBase_012B380C@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CUnprovenVisitAdapterBase_012B380C@@QAE@XZ
+EQ	EQ	00c22e50	a	pickany	7	7	y	y	??1CVtable_012b3858@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	18	-	y	y	??0CVtable_012b3858@@QAE@PAX@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCVtable_012b3858@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L421
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?ApplyFilter@CUnprovenCollectionOwner_00C22260@@QAEXPAX@Z

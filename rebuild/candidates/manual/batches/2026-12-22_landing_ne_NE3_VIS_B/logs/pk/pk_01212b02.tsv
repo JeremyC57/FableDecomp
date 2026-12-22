@@ -1,0 +1,9 @@
+# leaf ?FindWithField24@CSoundEventSet@@QAEPAVCPooledResource@@PAX@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CVtable_012b3804@@UAE@XZ
+EQ	EQ	00c22e00	c	pickany	31	31	n	y	??_GCVtable_012b3804@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CVtable_012b3804@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CFindResourceByEmitterVisitor@@QAE@I@Z
+EQ	EQ	00c22e20	a,a2,b,c	pickany	7	7	y	y	??1CFindResourceByEmitterVisitor@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L794
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?FindWithField24@CSoundEventSet@@QAEPAVCPooledResource@@PAX@Z
+EQ	EQ	00c242d0	b,c	pickany	30	30	n	y	??_GCFindResourceByEmitterVisitor@@UAEPAXI@Z

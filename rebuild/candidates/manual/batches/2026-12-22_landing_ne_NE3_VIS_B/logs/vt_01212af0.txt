@@ -1,0 +1,10 @@
+01212af0.obj ??_7CFindResourceByBankVisitor@@6B@ retail 012b3840 slots 2 OK notes 0
+  BINDING_BY_KIT 012b3840: HEAD binds no such name; HEAD's names of this address: ??_7CFileVisitor@@6B@
+  BOUND 012b3840 from the landed bindings; stored by the instruction at 00c21f6e, 00c22d76
+  1 OK 00c242b0 ??_ECFindResourceByBankVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b3848 starts here, stored by the instruction at 00c21fbe
+01212af0.obj ??_7CVtable_012b3804@@6B@ retail 012b3804 slots 2 OK notes 0
+  BOUND 012b3804 from the landed bindings; stored by the instruction at 00c21de2, 00c22800, 00c22df0
+  1 OK 00c22e00 ??_ECVtable_012b3804@@UAEPAXI@Z ??_G by name
+  END next table 012b380c starts here, stored by the instruction at 00c227a2
+GATE2 OK

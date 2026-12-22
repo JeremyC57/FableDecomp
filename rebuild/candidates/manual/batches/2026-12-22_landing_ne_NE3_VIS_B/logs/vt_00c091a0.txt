@@ -1,0 +1,10 @@
+00c091a0.obj ??_7CPurgeOwnersVisitor@@6B@ retail 012b1b70 slots 2 OK notes 0
+  BINDING_BY_KIT 012b1b70: HEAD binds no such name; HEAD's names of this address: ??_7CParam_012b1b70@@6B@
+  BOUND 012b1b70 from the landed bindings; stored by the instruction at 00c091b6, 00c09b02
+  1 OK 00c09b20 ??_ECPurgeOwnersVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b1b78 starts here, stored by the instruction at 00c09b8d
+00c091a0.obj ??_7CVtable_012b1aa8@@6B@ retail 012b1aa8 slots 2 OK notes 0
+  BOUND 012b1aa8 from the landed bindings; stored by the instruction at 00c097e2, 00c09ab0, 00c09b10
+  1 OK 00c09b40 ??_ECVtable_012b1aa8@@UAEPAXI@Z ??_G by name
+  END next table 012b1ab0 starts here, stored by the instruction at 00c09485
+GATE2 OK

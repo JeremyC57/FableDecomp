@@ -1,0 +1,4 @@
+# leaf ?ReleaseTarget@CSoundEventManager@@QAEXPAUCTarget_00c12140@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCEntry_00c12140@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L468
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?ReleaseTarget@CSoundEventManager@@QAEXPAUCTarget_00c12140@@@Z

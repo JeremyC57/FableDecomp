@@ -1,0 +1,5 @@
+# leaf ??0CAllocateVisitor@@QAE@PAUCResourceWorld@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1IItemVisitor@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	y	??_GIItemVisitor@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0IItemVisitor@@QAE@XZ
+NEQ	NEQ	00c366a0	b,c	pickany	31	30	n	y	??_GCAllocateVisitor@@UAEPAXI@Z

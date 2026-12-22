@@ -1,0 +1,9 @@
+# leaf ?ReleaseBankBuffers@CSoundEventSet@@QAEXPAVCStreamSoundBank@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CVtable_012b380c@@UAE@XZ
+EQ	EQ	00c22e60	c	pickany	31	31	n	y	??_GCVtable_012b380c@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CVtable_012b380c@@QAE@XZ
+EQ	EQ	00c22e50	a,a2,b,c	pickany	7	7	y	y	??1CReleaseBankBuffersVisitor@@UAE@XZ
+EQ	EQ	00c22240	b,c	strong	18	18	y	y	??0CReleaseBankBuffersVisitor@@QAE@PAVCStreamSoundBank@@@Z
+EQ	EQ	00c242f0	b,c	pickany	30	30	n	y	??_GCReleaseBankBuffersVisitor@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L909
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?ReleaseBankBuffers@CSoundEventSet@@QAEXPAVCStreamSoundBank@@@Z

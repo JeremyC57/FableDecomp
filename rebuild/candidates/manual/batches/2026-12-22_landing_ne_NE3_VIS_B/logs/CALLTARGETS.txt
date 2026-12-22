@@ -1,0 +1,5 @@
+stand-in 00c08940 -> 00c14ad0 ?Handle@COptionalHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z | home self ?ReleaseTarget@CEntryOwner_00c14ad0@@QAEXPAX@Z
+stand-in 00c091f0 -> 00c14dd0 ?Advance@CThird_00c091f0@@QAEXXZ | home self ?Advance@CActionSummonerLightning_00c14dd0@@QAEXXZ
+stand-in 00c12140 -> 00c13620 ?Get@?$PKCFrallocStatic@VCSoundEvent@@@@QAEPAVCSoundEvent@@K@Z | home self ?Get@?$PKCFrallocStatic@UCSoundEvent@@@@QAEPAUCSoundEvent@@K@Z
+stand-in 00c12140 -> 00c20840 ?IsActive@CSoundEvent@@QAEJXZ | home self ?IsActive@CSoundEvent@@QBEJXZ
+CALLTARGETS NE3_VIS_B: 135 references, 0 BAD, 0 BAD VALUE, 4 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 13 funclet rows left out

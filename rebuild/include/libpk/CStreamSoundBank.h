@@ -35,7 +35,15 @@ public:
  unsigned char Unrecovered00[4];
 #endif
  CStreamBlockReader* m_pStream;
+#ifdef FABLE_RETAIL_CSTREAMSOUNDBANK_SAMPLE_ARRAY
+ // Retail opt-in (NE3, 2026-12-22): the bank's sample pointer array (0x00C0ECE0 / 0x00C0EDF0 build it at +0x2C), walked by CSoundEventManager::ReleaseBank 0x00C12140.
+ unsigned char Unrecovered08[0x24];
+ struct CSample** Samples;                                            // +0x2c
+ long SampleCapacity;                                                 // +0x30
+ unsigned long SampleCount;                                           // +0x34
+#else
  unsigned char Unrecovered08[0x30];
+#endif
  CStreamBankLookup m_samples;
  long m_padding;
  CStreamBankLookup m_drivers;

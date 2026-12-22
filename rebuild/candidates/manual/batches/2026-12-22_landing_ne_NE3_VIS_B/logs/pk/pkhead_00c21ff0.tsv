@@ -1,0 +1,5 @@
+# leaf ?WriteToFile_00c21ff0@CChunkedFileRawDataChunk_00c21ff0@@QAEJPAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CFileVisitor@@QAE@PAX@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CFileVisitor@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L337
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?WriteToFile_00c21ff0@CChunkedFileRawDataChunk_00c21ff0@@QAEJPAX@Z

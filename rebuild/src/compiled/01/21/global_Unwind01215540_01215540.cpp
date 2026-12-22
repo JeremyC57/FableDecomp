@@ -7,4 +7,6 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x01215540, oracle length 8 bytes.
 // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
 //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
+// Leaf: ??0CRegionSnapshot@@QAE@ABVCRegionMap@@@Z
+// Flags: /O2 /Oy /W3 /EHsc
 #include "../src/compiled/00/c4/CRegionSnapshot_CRegionSnapshot_00c46400.cpp"

@@ -348,6 +348,11 @@ struct CSoundEventSet:public PKCTRList<CPooledResource> {
  CPooledResource* FindWithField24(void*);                            // 0x00C21FA0
  CPooledResource* FindWithField10(void*);                            // 0x00C21FF0
 #endif
+#ifdef FABLE_RETAIL_CSOUNDEVENTSET_BANK_VISITORS
+ // Retail opt-in (NE3, 2026-12-22): what CSoundEventManager::ReleaseBank 0x00C12140 calls when a bank goes away. Descriptive names; declarations only.
+ CPooledResource* FindWithBank(class CStreamSoundBank*);             // 0x00C21F50
+ void ReleaseBankBuffers(class CStreamSoundBank*);                   // 0x00C22260
+#endif
 #ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_EVENT_POSITION_PASS23
  // C21E20 searches child list+d8 then this via each genuine key slot17.
  CSoundEvent* FindInChildThenSelf(long);

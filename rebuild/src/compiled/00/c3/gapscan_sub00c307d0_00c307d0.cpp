@@ -1,9 +1,10 @@
-// Leaf: ?DoNothing_00c307d0@T@@QAEXH@Z
-// Name: DoNothing_00c307d0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (DoNothing) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Empty member hook. __fastcall this=ecx.
-struct T { void DoNothing_00c307d0(int a0); };
-void T::DoNothing_00c307d0(int a0) {}
+// CLoadMessageVisitor::Visit(CLoadMessage* message) -- empty: retail keeps nothing of what it did with the message
+// Leaf: ?Visit@CLoadMessageVisitor@@UAEXPAUCLoadMessage@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C307D0, 3 bytes: `ret 4`.
+// Identity: slot 0 of the two-slot vtable 0x012B4C28 (slot 1 its scalar deleting destructor 0x00C30A50); CLoadLog::SetSourceName 0x00C308A0 sends the visitor over the
+//   log's messages. libpk has no PDB or RTTI; the class name is descriptive. Was the stand-in T::DoNothing_00c307d0.
+#include "libpk/CLoadLogVisitor.h"
+
+void CLoadMessageVisitor::Visit(CLoadMessage*)
+{
+}

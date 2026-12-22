@@ -1,0 +1,9 @@
+00c22260.obj ??_7CReleaseBankBuffersVisitor@@6B@ retail 012b3858 slots 2 OK notes 0
+  BINDING_BY_KIT 012b3858: HEAD binds no such name; HEAD's names of this address: ??_7CVtable_012b3858@@6B@
+  BOUND 012b3858 from the landed bindings; stored by the instruction at 00c22246
+  1 OK 00c242f0 ??_ECReleaseBankBuffersVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b3860 starts here, stored by the instruction at 00c22471
+00c22260.obj ??_7CVtable_012b380c@@6B@ retail 012b380c slots 2 OK notes 0
+  BOUND 012b380c from the landed bindings; stored by the instruction at 00c227a2, 00c22810, 00c22e50
+  1 OK 00c22e60 ??_ECVtable_012b380c@@UAEPAXI@Z ??_G by name
+GATE2 OK

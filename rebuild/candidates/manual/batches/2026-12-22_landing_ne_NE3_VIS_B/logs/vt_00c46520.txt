@@ -1,0 +1,10 @@
+00c46520.obj ??_7CRegionCopier@@6B@ retail 012b7d58 slots 2 OK notes 0
+  BOUND 012b7d58 from the landed bindings; stored by the instruction at 00c46475, 00c464da
+  1 OK 00c46500 ??_ECRegionCopier@@UAEPAXI@Z ??_G by name
+  END next table 012b7d60 starts here, stored by the instruction at 00c465a2
+00c46520.obj ??_7CRegionVisitor@@6B@ retail 012b7d50 slots 2 OK notes 0
+  BINDING_BY_KIT 012b7d50: HEAD binds no such name; HEAD's names of this address: ??_7CVtable_012b7d50@@6B@, ??_7T@@6B@
+  BOUND 012b7d50 from the landed bindings; stored by the instruction at 00c46352, 00c464b0, 00c464f0
+  1 OK 00c46520 ??_ECRegionVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b7d58 starts here, stored by the instruction at 00c46475
+GATE2 OK

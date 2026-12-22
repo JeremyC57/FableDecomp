@@ -1,0 +1,1 @@
+00c36270.obj : error LNK2005: "public: __thiscall CAllocateVisitor::CAllocateVisitor(struct CResourceWorld *)" (??0CAllocateVisitor@@QAE@PAUCResourceWorld@@@Z) already defined in 00c362f0.obj

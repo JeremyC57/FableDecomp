@@ -116,6 +116,9 @@ struct CSoundSystem : LHA::CSystem {
     void ProcessAll();
     void ReleaseDevice();
     void Update();
+#ifdef FABLE_RETAIL_CSOUNDSYSTEM_PURGE_OWNERS
+    void PurgeUnreferencedOwners();                                  // 0x00C091A0 (NE3, 2026-12-22; descriptive, declaration only)
+#endif
     CVtable_012b1c98 Tree;
     CAudioParamBlock* Params;
     CSoundEventManager* EventManager;
@@ -129,8 +132,8 @@ struct CSoundSystem : LHA::CSystem {
     LHA::CDebugSystem* DebugSystem;
     unsigned int Capacity;
 };
-FABLE_STATIC_ASSERT(sizeof(CSoundSystem)==0x84);
-FABLE_STATIC_ASSERT(offsetof(CSoundSystem,CustomDrivers)==0x6c);
-FABLE_STATIC_ASSERT(offsetof(CSoundSystem,Locks)==0x3c);
-FABLE_STATIC_ASSERT(sizeof(CSoundEventManager)==0x890);
+FABLE_STATIC_ASSERT_AT(132, sizeof(CSoundSystem)==0x84);
+FABLE_STATIC_ASSERT_AT(133, offsetof(CSoundSystem,CustomDrivers)==0x6c);
+FABLE_STATIC_ASSERT_AT(134, offsetof(CSoundSystem,Locks)==0x3c);
+FABLE_STATIC_ASSERT_AT(135, sizeof(CSoundEventManager)==0x890);
 #endif

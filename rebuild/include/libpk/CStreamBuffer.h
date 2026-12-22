@@ -55,6 +55,9 @@ struct CStreamBuffer {
 #endif
 #endif
     void* GetPoolData(CSoundEventManager* manager);
+#ifdef FABLE_RETAIL_LIBPK_STREAM_BUFFER_RELEASE_SAMPLE
+    void ReleaseSample();                        // 0x00C26060 (NE3, 2026-12-22; descriptive, declaration only)
+#endif
 #ifdef FABLE_RETAIL_LIBPK_STREAM_BUFFER_GETDATA
     long GetData(CSoundEventManager* manager);   // 0x00C26240 (descriptive; the spelling the landed caller 0x00C271F0 binds)
 #endif

@@ -1,0 +1,7 @@
+# leaf ??_GCAllocateVisitor@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CVtable_012b465c@@UAE@XZ
+EQ	EQ	00c2cd70	c	pickany	31	31	n	y	??_GCVtable_012b465c@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CVtable_012b465c@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CAllocateVisitor@@QAE@ABU0@@Z
+EQ	EQ	00c36690	a,b,c	pickany	7	7	y	y	??1CAllocateVisitor@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	30	-	n	n	?MakeOne@?A0xa8da72b1@@YAPAXABUCAllocateVisitor@@@Z

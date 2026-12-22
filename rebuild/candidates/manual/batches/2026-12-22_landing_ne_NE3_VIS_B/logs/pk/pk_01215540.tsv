@@ -1,0 +1,12 @@
+# leaf ??0CRegionSnapshot@@QAE@ABVCRegionMap@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0C2DVectorI@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CRegionVisitor@@UAE@XZ
+EQ	EQ	00c46520	b,c	pickany	31	31	n	y	??_GCRegionVisitor@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CRegionVisitor@@QAE@XZ
+EQ	EQ	00c464f0	a,a2,b,c	pickany	7	7	y	y	??1CRegionCopier@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0SRegionEntry@@QAE@XZ
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CRegionCopier@@QAE@PAUSRegionEntry@@J@Z
+EQ	EQ	00c46500	b,c	pickany	30	30	n	y	??_GCRegionCopier@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L454
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CRegionSnapshot@@QAE@ABVCRegionMap@@@Z

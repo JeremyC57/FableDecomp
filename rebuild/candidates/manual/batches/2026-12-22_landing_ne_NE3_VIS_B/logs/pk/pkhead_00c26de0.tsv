@@ -1,0 +1,4 @@
+# leaf ?EquipItem@CItemManager_00c26de0@@QAEXPAUCItem_00c26de0@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCItem_00c26de0@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L379
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?EquipItem@CItemManager_00c26de0@@QAEXPAUCItem_00c26de0@@@Z

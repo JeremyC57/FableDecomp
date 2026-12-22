@@ -1,19 +1,8 @@
-// CVtable_012b3858::CVtable_012b3858(void*) -- root polymorphic class: vtable, first argument kept at +0x4
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C22240, oracle length 18 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov eax,ecx ; mov ecx,[esp+4] ; mov dword ptr [eax],offset CVtable_012b3858::`vftable' ; mov [eax+0x4],ecx ; ret 4
-// One-argument constructor of a root polymorphic class (no base constructor call): installs the
-// vtable (0x0X12B3858, rtti-vtables.tsv), stores the first argument at +0x4.
-// Argument types are not recoverable; `void*` models them. One of 19 bodies.
-struct CVtable_012b3858 {
-    virtual void v00();
-    void* m_first;                         // +0x4
-    CVtable_012b3858(void* first);
-};
-
-CVtable_012b3858::CVtable_012b3858(void* first)
-    : m_first(first)
-{
-}
+// CReleaseBankBuffersVisitor::CReleaseBankBuffersVisitor(CStreamSoundBank* bank) -- store the bank whose buffers are to be released
+// Leaf: ??0CReleaseBankBuffersVisitor@@QAE@PAVCStreamSoundBank@@@Z
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C22240, 18 bytes, thiscall `ret 4`.
+// Retail bytes:  mov eax,ecx ; mov ecx,[esp+4] ; mov dword ptr [eax],offset CReleaseBankBuffersVisitor::`vftable' ; mov [eax+0x4],ecx ; ret 4
+// Identity: stores the vtable 0x012B3858; the only caller is CSoundEventSet::ReleaseBankBuffers 0x00C22260. libpk has no PDB or RTTI; the class name is descriptive.
+// The constructor comes from the unit of its caller, which needs the body for its register use; no code of its own.
+#include "../src/compiled/00/c2/CUnprovenCollectionOwner00C22260_ApplyFilter_00c22260.cpp"

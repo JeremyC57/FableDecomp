@@ -1,0 +1,5 @@
+# leaf ?EntitySetAsOpinionSource@CGameScriptInterface@@QAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CScriptVisitor_00c308a0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CScriptVisitor_00c308a0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L338
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?EntitySetAsOpinionSource@CGameScriptInterface@@QAEXJ@Z

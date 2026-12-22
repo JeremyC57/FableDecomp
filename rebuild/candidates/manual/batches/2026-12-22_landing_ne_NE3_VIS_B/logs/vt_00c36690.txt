@@ -1,0 +1,9 @@
+00c36690.obj ??_7CAllocateVisitor@@6B@ retail 012b50cc slots 2 OK notes 0
+  BOUND 012b50cc from the landed bindings; stored by the instruction at 00c36276
+  1 OK 00c366a0 ??_ECAllocateVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b50d4 starts here, stored by the instruction at 00c36356
+00c36690.obj ??_7CVtable_012b465c@@6B@ retail 012b465c slots 2 OK notes 0
+  BOUND 012b465c from the landed bindings; stored by the instruction at 00c2cd02, 00c2cd20, 00c2cd40
+  1 OK 00c2cd70 ??_ECVtable_012b465c@@UAEPAXI@Z ??_G by name
+  END next table 012b4664 starts here, stored by the instruction at 00c2cb96
+GATE2 OK

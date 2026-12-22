@@ -28,14 +28,14 @@ struct CSoundSystem {
     CSoundEventManager* m_pEventManager;   // +0x38
     unsigned char _pad2[0x28];
     CThird_00c091f0* m_pThird;             // +0x64
-    void OnActivate();                     // 0x00C091A0
+    void PurgeUnreferencedOwners();        // 0x00C091A0
     void Update();
 };
 
 void CSoundSystem::Update()
 {
     PKCProtectionInstance lock(&g_lock_0143bb14);
-    OnActivate();
+    PurgeUnreferencedOwners();
     m_pParams->Update();
     m_pEventManager->Update();
     if (m_pThird)

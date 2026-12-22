@@ -1,0 +1,10 @@
+00c308a0.obj ??_7CLoadMessageVisitor@@6B@ retail 012b4c28 slots 2 OK notes 0
+  BINDING_BY_KIT 012b4c28: HEAD binds no such name; HEAD's names of this address: ??_7CScriptVisitor_00c308a0@@6B@
+  BOUND 012b4c28 from the landed bindings; stored by the instruction at 00c308c2, 00c30a32
+  1 OK 00c30a50 ??_ECLoadMessageVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b4c30 starts here, stored by the instruction at 00c30ac6
+00c308a0.obj ??_7CVtable_012b4c20@@6B@ retail 012b4c20 slots 2 OK notes 0
+  BOUND 012b4c20 from the landed bindings; stored by the instruction at 00c309d2, 00c309f0, 00c30a40
+  1 OK 00c30a70 ??_ECVtable_012b4c20@@UAEPAXI@Z ??_G by name
+  END next table 012b4c28 starts here, stored by the instruction at 00c308c2
+GATE2 OK

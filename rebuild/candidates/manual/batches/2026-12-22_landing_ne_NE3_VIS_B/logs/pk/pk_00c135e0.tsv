@@ -1,0 +1,5 @@
+# leaf ??_GCStreamBuffer@@QAEPAXI@Z  source_a=yes  
+EQ_AMBIG	EQ	00c12140	b,c	strong	291	291	n	n	?ReleaseBank@CSoundEventManager@@QAEXPAVCStreamSoundBank@@@Z
+EQ_AMBIG	NEQ	012116a1	c	strong	291	8	n	n	?ReleaseBank@CSoundEventManager@@QAEXPAVCStreamSoundBank@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2300
+EQ	EQ	012116a9	a2	static	10	-	n	n	__ehhandler$?ReleaseBank@CSoundEventManager@@QAEXPAVCStreamSoundBank@@@Z

@@ -1,48 +1,34 @@
-// CItemManager_00c26de0::EquipItem(CItem*) -- EH-framed: under a scoped lock over the global @ 0x0143BB14, the item is equipped with the owner at +4 and its slot byte at +0x16 (@ 0x00C26090); when it has a node at +0 the node's word at +0x1c records whether the result was not negative and the owner's theme elements are updated for that node (@ 0x00C11950); a negative result detaches the item from the owner (@ 0x00C26390) and deletes it (destructor @ 0x00C26400, then the global operator delete)
-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C26DE0, oracle length 169 bytes. Built under /EHsc.
-// Retail bytes:  ... mov esi,[item] ; movsx eax,byte ptr [esi+16h] ; mov ecx,[edi+4] ; push eax ; push ecx ; mov ecx,esi ; mov dword ptr [esp+24h],0 ; call CItem::Equip ; mov ebx,eax ; mov eax,[esi] ; test eax,eax ; je skip ; xor edx,edx ; test ebx,ebx ; setge dl ; push eax ; mov [eax+1Ch],dx ; mov ecx,[edi+4] ; call COwner::UpdateAllThemeElements ; skip: test ebx,ebx ; jge done ; mov eax,[edi+4] ; push eax ; mov ecx,esi ; call CItem::Detach ; mov ecx,esi ; call ~CItem ; push esi ; call operator delete ; add esp,4 ; done: ...
-// The signed byte slot is sign-extended for the long parameter; the `>= 0` flag is widened to the
-// 16-bit word. The manifest label is propagated; the class is named by address.
+// CStreamCompletionHandler::Process(CStreamBuffer* buffer) -- a streamed read has ended: under the module lock (0x0143BB14) the buffer finishes loading; its sample takes the result as state and the events that wait for it resume; after a failure the buffer is released and deleted
+// Leaf: ?Process@CStreamCompletionHandler@@UAEXPAUCStreamBuffer@@@Z
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C26DE0, oracle length 169 bytes, thiscall `ret 4`, EH-framed.
+// Retail bytes:  ... mov esi,[item] ; movsx eax,byte ptr [esi+16h] ; mov ecx,[edi+4] ; push eax ; push ecx ; mov ecx,esi ; mov dword ptr [esp+24h],0 ; call FinishLoading ; mov ebx,eax ; mov eax,[esi] ; ...
+// Identity: slot 0 of the class table 0x012B402C, which the owner of the stream worker (0x00C26E90) stores; libpk/CStreamBuffer.h declares the class with this slot.
+//   Callees: CStreamBuffer::FinishLoading 0x00C26090, CStreamBuffer::Release 0x00C26390, ~CStreamBuffer 0x00C26400, CSoundEventManager::ResumeWaitingEvents 0x00C11950.
+//   libpk has no PDB or RTTI; the names are descriptive (was the stand-in CItemManager_00c26de0::EquipItem).
+// Shape: the signed byte (+0x16, LoadSuccess) is sign-extended for the long parameter; `result >= 0` is widened to the 16-bit state word of the sample (+0x1C).
+#define FABLE_RETAIL_EVENT_RESUME_QUEUE_PASS33
+#define FABLE_RETAIL_EVENT_BUFFER_QUEUE_PASS33
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
 #include "libpk/PKCProtectionInstance.h"
+#include "libpk/CSoundEventManager.h"
+#include "libpk/CCustomDriver.h"
+#include "libpk/CStreamBuffer.h"
 extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
 
-
-struct CNode_00c26de0 {
-    unsigned char _pad[0x1c];
-    short m_equipped;                      // +0x1c
-};
-
-struct COwner_00c26de0 {
-    void UpdateAllThemeElements(CNode_00c26de0* node);   // 0x00C11950
-};
-
-struct CItem_00c26de0 {
-    CNode_00c26de0* m_pNode;               // +0
-    unsigned char _pad[0x12];
-    signed char m_slot;                    // +0x16
-    long Equip(COwner_00c26de0* owner, long slot);   // 0x00C26090
-    void Detach(COwner_00c26de0* owner);   // 0x00C26390
-    ~CItem_00c26de0();                     // 0x00C26400
-};
-
-struct CItemManager_00c26de0 {
-    unsigned char _pad[4];
-    COwner_00c26de0* m_pOwner;             // +4
-    void EquipItem(CItem_00c26de0* item);
-};
-
-void CItemManager_00c26de0::EquipItem(CItem_00c26de0* item)
+void CStreamCompletionHandler::Process(CStreamBuffer* buffer)
 {
     PKCProtectionInstance lock(&g_lock_0143bb14);
-    long result = item->Equip(m_pOwner, item->m_slot);
-    CNode_00c26de0* node = item->m_pNode;
-    if (node) {
-        node->m_equipped = result >= 0;
-        m_pOwner->UpdateAllThemeElements(node);
+    long result = buffer->FinishLoading(Owner, buffer->LoadSuccess);
+    CSample* sample = buffer->m_pSample;
+    if (sample) {
+        sample->m_state = result >= 0;
+        Owner->ResumeWaitingEvents(sample);
     }
     if (result < 0) {
-        item->Detach(m_pOwner);
-        delete item;
+        buffer->Release(Owner);
+        delete buffer;
     }
 }

@@ -1,0 +1,7 @@
+# leaf ??_GCFindResourceByBankVisitor@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CVtable_012b3804@@UAE@XZ
+EQ	EQ	00c22e00	c	pickany	31	31	n	y	??_GCVtable_012b3804@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CVtable_012b3804@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??0CFindResourceByBankVisitor@@QAE@ABU0@@Z
+EQ	EQ	00c22df0	a,b,c	pickany	7	7	y	y	??1CFindResourceByBankVisitor@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	30	-	n	n	?MakeOne@?A0xd59f38af@@YAPAXABUCFindResourceByBankVisitor@@@Z

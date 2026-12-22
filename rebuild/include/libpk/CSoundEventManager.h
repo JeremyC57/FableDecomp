@@ -336,6 +336,9 @@ struct CSoundEventManager {
  // descriptive name in the header's spelling. Declaration only.
  void StopEventsWithField18(void*);                                   // 0x00C120A0
 #endif
+#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_RELEASE_BANK
+ void ReleaseBank(CStreamSoundBank*);                                 // 0x00C12140 (NE3, 2026-12-22; descriptive, declaration only)
+#endif
 #ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_UPDATEPLAYBACKS
  // NF63 (round 7, row 0x00C11F50): the playback-slot walk (called by 0x00C1C110) and the pending-item pass it ends with (catalog
  // CSoundEventManager::AssignPendingItems 0x00C10CD0; also called by the landed 0x00C11330 / 0x00C12880). Descriptive names (libpk has

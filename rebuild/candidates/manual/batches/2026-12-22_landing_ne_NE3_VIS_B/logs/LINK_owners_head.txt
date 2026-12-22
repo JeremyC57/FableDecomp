@@ -1,0 +1,26 @@
+rc=145 LNK2005/LNK1169 lines=25
+00c22260.obj : error LNK2005: "public: __thiscall CVtable_012b3858::CVtable_012b3858(void *)" (??0CVtable_012b3858@@QAE@PAX@Z) already defined in 00c22240.obj
+00c22df0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c09b10.obj
+00c22e20.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c09b10.obj
+00c22e50.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c09b10.obj
+00c30a40.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c09b10.obj
+00c362f0.obj : error LNK2005: "public: __thiscall CAllocateVisitor::CAllocateVisitor(struct CResourceWorld *)" (??0CAllocateVisitor@@QAE@PAUCResourceWorld@@@Z) already defined in 00c36270.obj
+00c36690.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c09b10.obj
+00c464f0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c09b10.obj
+00c46500.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 00c366a0.obj
+01210a12.obj : error LNK2005: "public: void __thiscall CEventQueue_00c08940::Process(struct CEvent_00c08940 *)" (?Process@CEventQueue_00c08940@@QAEXPAUCEvent_00c08940@@@Z) already defined in 00c08940.obj
+01210b36.obj : error LNK2005: "public: void __thiscall CActivator_00c091a0::OnActivate(void)" (?OnActivate@CActivator_00c091a0@@QAEXXZ) already defined in 00c091a0.obj
+01210b48.obj : error LNK2005: "public: void __thiscall CSoundSystem::Update(void)" (?Update@CSoundSystem@@QAEXXZ) already defined in 00c091f0.obj
+012115de.obj : error LNK2005: "public: void __thiscall CEditControlCentre_00c11950::UpdateAllThemeElements(void *)" (?UpdateAllThemeElements@CEditControlCentre_00c11950@@QAEXPAX@Z) already defined in 00c11950.obj
+012116a1.obj : error LNK2005: "public: void __thiscall CSoundEventManager::ReleaseTarget(struct CTarget_00c12140 *)" (?ReleaseTarget@CSoundEventManager@@QAEXPAUCTarget_00c12140@@@Z) already defined in 00c12140.obj
+01212af0.obj : error LNK2005: "public: long __thiscall CChunkedFileRawDataChunk_00c21f50::WriteToFile_00c21f50(void *)" (?WriteToFile_00c21f50@CChunkedFileRawDataChunk_00c21f50@@QAEJPAX@Z) already defined in 00c21f50.obj
+01212b02.obj : error LNK2005: "public: long __thiscall CChunkedFileRawDataChunk_00c21fa0::WriteToFile_00c21fa0(void *)" (?WriteToFile_00c21fa0@CChunkedFileRawDataChunk_00c21fa0@@QAEJPAX@Z) already defined in 00c21fa0.obj
+01212b14.obj : error LNK2005: "public: long __thiscall CChunkedFileRawDataChunk_00c21ff0::WriteToFile_00c21ff0(void *)" (?WriteToFile_00c21ff0@CChunkedFileRawDataChunk_00c21ff0@@QAEJPAX@Z) already defined in 00c21ff0.obj
+01212b38.obj : error LNK2005: "public: __thiscall CVtable_012b3858::CVtable_012b3858(void *)" (??0CVtable_012b3858@@QAE@PAX@Z) already defined in 00c22240.obj
+01212b38.obj : error LNK2005: "public: void __thiscall CUnprovenCollectionOwner_00C22260::ApplyFilter(void *)" (?ApplyFilter@CUnprovenCollectionOwner_00C22260@@QAEXPAX@Z) already defined in 00c22260.obj
+01213320.obj : error LNK2005: "public: void __thiscall CItemManager_00c26de0::EquipItem(struct CItem_00c26de0 *)" (?EquipItem@CItemManager_00c26de0@@QAEXPAUCItem_00c26de0@@@Z) already defined in 00c26de0.obj
+01213f90.obj : error LNK2005: "public: void __thiscall CGameScriptInterface::EntitySetAsOpinionSource(long)" (?EntitySetAsOpinionSource@CGameScriptInterface@@QAEXJ@Z) already defined in 00c308a0.obj
+01214425.obj : error LNK2005: "public: __thiscall CAllocateVisitor::CAllocateVisitor(struct CResourceWorld *)" (??0CAllocateVisitor@@QAE@PAUCResourceWorld@@@Z) already defined in 00c36270.obj
+01214425.obj : error LNK2005: "public: void __thiscall CResourceWorld::AllocateForAll(void)" (?AllocateForAll@CResourceWorld@@QAEXXZ) already defined in 00c362f0.obj
+01215540.obj : error LNK2005: "public: __thiscall CRegionSnapshot::CRegionSnapshot(class CRegionMap const &)" (??0CRegionSnapshot@@QAE@ABVCRegionMap@@@Z) already defined in 00c46400.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_ne_NE3_VIS_B\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

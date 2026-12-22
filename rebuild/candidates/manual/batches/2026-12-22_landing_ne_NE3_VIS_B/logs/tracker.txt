@@ -1,0 +1,60 @@
+moves 57 expected 57
+
+MOVE	00c088c0	standin	->	agree_descriptive	1	?Visit@CPurgeOwnersVisitor@@UAEXPAVCScriptHost@@@Z
+MOVE	00c091a0	split_unknown	->	agree_descriptive	1	?PurgeUnreferencedOwners@CSoundSystem@@QAEXXZ
+MOVE	00c09b10	split_unknown	->	agree_descriptive	1	??1CPurgeOwnersVisitor@@UAE@XZ
+MOVE	00c09b20	generated_linkonly	->	agree_descriptive	1	??_GCPurgeOwnersVisitor@@UAEPAXI@Z
+MOVE	00c11950	split_unknown	->	agree_descriptive	1	?ResumeWaitingEvents@CSoundEventManager@@QAEXPAUCSample@@@Z
+MOVE	00c12140	split_unknown	->	agree_descriptive	1	?ReleaseBank@CSoundEventManager@@QAEXPAVCStreamSoundBank@@@Z
+MOVE	00c135e0	standin	->	agree_descriptive	1	??_GCStreamBuffer@@QAEPAXI@Z
+MOVE	00c21ee0	split_unknown	->	agree_descriptive	1	?FindWaitingForData@CSoundEventSet@@QAEPAVCSoundEvent@@PAUCSample@@@Z
+MOVE	00c21f00	standin	->	agree_descriptive	1	?Visit@CReleaseBankBuffersVisitor@@UAEXPAUCStreamBuffer@@@Z
+MOVE	00c21f50	split_unknown	->	agree_descriptive	1	?FindWithBank@CSoundEventSet@@QAEPAVCPooledResource@@PAVCStreamSoundBank@@@Z
+MOVE	00c21fa0	split_unknown	->	agree_descriptive	1	?FindWithField24@CSoundEventSet@@QAEPAVCPooledResource@@PAX@Z
+MOVE	00c21ff0	split_unknown	->	agree_descriptive	1	?FindWithField10@CSoundEventSet@@QAEPAVCPooledResource@@PAX@Z
+MOVE	00c22240	standin	->	agree_descriptive	1	??0CReleaseBankBuffersVisitor@@QAE@PAVCStreamSoundBank@@@Z
+MOVE	00c22260	split_unknown	->	agree_descriptive	1	?ReleaseBankBuffers@CSoundEventSet@@QAEXPAVCStreamSoundBank@@@Z
+MOVE	00c22d90	standin	->	agree_descriptive	1	?Visit@CFindResourceByBankVisitor@@UAEXPAVCPooledResource@@@Z
+MOVE	00c22dd0	standin	->	agree_descriptive	1	?Visit@CFindResourceByEmitterVisitor@@UAEXPAVCPooledResource@@@Z
+MOVE	00c22df0	split_unknown	->	agree_descriptive	1	??1CFindResourceByBankVisitor@@UAE@XZ
+MOVE	00c22e20	split_unknown	->	agree_descriptive	1	??1CFindResourceByEmitterVisitor@@UAE@XZ
+MOVE	00c22e50	split_unknown	->	agree_descriptive	1	??1CReleaseBankBuffersVisitor@@UAE@XZ
+MOVE	00c242b0	generated_linkonly	->	agree_descriptive	1	??_GCFindResourceByBankVisitor@@UAEPAXI@Z
+MOVE	00c242d0	generated_linkonly	->	agree_descriptive	1	??_GCFindResourceByEmitterVisitor@@UAEPAXI@Z
+MOVE	00c242f0	generated_linkonly	->	agree_descriptive	1	??_GCReleaseBankBuffersVisitor@@UAEPAXI@Z
+MOVE	00c26060	standin	->	agree_descriptive	1	?ReleaseSample@CStreamBuffer@@QAEXXZ
+MOVE	00c26400	split_unknown	->	agree_descriptive	1	??1CStreamBuffer@@QAE@XZ
+MOVE	00c26de0	standin	->	agree_descriptive	1	?Process@CStreamCompletionHandler@@UAEXPAUCStreamBuffer@@@Z
+MOVE	00c307d0	generated_linkonly	->	agree_descriptive	1	?Visit@CLoadMessageVisitor@@UAEXPAUCLoadMessage@@@Z
+MOVE	00c308a0	split_unknown	->	agree_descriptive	1	?SetSourceName@CLoadLog@@QAEXPBD@Z
+MOVE	00c30a40	split_unknown	->	agree_descriptive	1	??1CLoadMessageVisitor@@UAE@XZ
+MOVE	00c30a50	generated_linkonly	->	agree_descriptive	1	??_GCLoadMessageVisitor@@UAEPAXI@Z
+MOVE	00c36180	split_unknown	->	agree_unverified	1	?AllocateFor@CResourceWorld@@QAEXPAX@Z
+MOVE	00c36260	generated_linkonly	->	agree_descriptive	1	?Visit@CAllocateVisitor@@UAEXPAX@Z
+MOVE	00c36690	split_unknown	->	agree_descriptive	1	??1CAllocateVisitor@@UAE@XZ
+MOVE	00c366a0	standin	->	agree_descriptive	1	??_GCAllocateVisitor@@UAEPAXI@Z
+MOVE	00c46360	standin	->	agree_descriptive	1	?Visit@CRegionCopier@@UAEXABUSRegionEntry@@@Z
+MOVE	00c464f0	split_unknown	->	agree_descriptive	1	??1CRegionCopier@@UAE@XZ
+MOVE	00c46500	standin	->	agree_descriptive	1	??_GCRegionCopier@@UAEPAXI@Z
+MOVE	00c46520	standin	->	agree_descriptive	1	??_GCRegionVisitor@@UAEPAXI@Z
+MOVE	01210b36	standin	->	agree_std	1	?PurgeUnreferencedOwners@CSoundSystem@@QAEXXZ
+MOVE	012115de	standin	->	agree_std	1	?ResumeWaitingEvents@CSoundEventManager@@QAEXPAUCSample@@@Z
+MOVE	012116a1	standin	->	agree_std	1	?ReleaseBank@CSoundEventManager@@QAEXPAVCStreamSoundBank@@@Z
+MOVE	01212af0	standin	->	agree_std	1	?FindWithBank@CSoundEventSet@@QAEPAVCPooledResource@@PAVCStreamSoundBank@@@Z
+MOVE	01212b02	standin	->	agree_std	1	?FindWithField24@CSoundEventSet@@QAEPAVCPooledResource@@PAX@Z
+MOVE	01212b14	standin	->	agree_std	1	?FindWithField10@CSoundEventSet@@QAEPAVCPooledResource@@PAX@Z
+MOVE	01212b38	standin	->	agree_std	1	?ReleaseBankBuffers@CSoundEventSet@@QAEXPAVCStreamSoundBank@@@Z
+MOVE	01213320	standin	->	agree_std	1	?Process@CStreamCompletionHandler@@UAEXPAUCStreamBuffer@@@Z
+MOVE	01213f90	agree_unverified	->	agree_std	1	?SetSourceName@CLoadLog@@QAEXPBD@Z
+MOVE	012b1aa8	split_unknown	->	standin	1	
+MOVE	012b1b70	standin	->	agree_descriptive	1	
+MOVE	012b3804	split_unknown	->	standin	1	
+MOVE	012b380c	split_unknown	->	standin	1	
+MOVE	012b3840	standin	->	agree_descriptive	1	
+MOVE	012b3848	standin	->	agree_descriptive	1	
+MOVE	012b3858	standin	->	agree_descriptive	1	
+MOVE	012b4c20	split_unknown	->	standin	1	
+MOVE	012b4c28	standin	->	agree_descriptive	1	
+MOVE	012b7d50	split_unknown	->	agree_descriptive	1	
+MOVE	012b7d58	agree_unverified	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0
