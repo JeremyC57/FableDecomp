@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/71/CTCHeroMorph_UpdateTextureMorphs_0071de80.cpp: new local class CIsSkeletalMorphLowerPriorityThan (no shared header)

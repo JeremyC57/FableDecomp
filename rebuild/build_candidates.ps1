@@ -256275,7 +256275,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00720cb0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/72/global_linearinsert_00720cb0.cpp'
         TestSource = '00/72/global_linearinsert_00720cb0_test.cpp'
         PassPattern = '00720cb0_TEST PASS'
@@ -282870,7 +282870,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0071ff00'
-        Module = '_global'
+        Module = 'std'
         Source = '00/71/global_adjustheap_0071ff00.cpp'
         TestSource = '00/71/global_adjustheap_0071ff00_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
@@ -294248,7 +294248,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00721960'
-        Module = '_global'
+        Module = 'std'
         Source = '00/72/global_partialsort_00721960.cpp'
         TestSource = '00/72/global_partialsort_00721960_test.cpp'
         PassPattern = '00721960_TEST PASS'

@@ -1,5 +1,5 @@
 // std::__unguarded_insertion_sort_aux(pair<long, CTCHeroMorph::CTextureLayer>* first, pair<long, CTCHeroMorph::CTextureLayer>* last, pair<long, CTCHeroMorph::CTextureLayer>*, CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer> comp) -- unguarded insertion sort of the hero's texture-layer map entries: each element, copied by value, goes through the unguarded linear insert
-// Leaf: ??$__unguarded_insertion_sort_aux@
+// Leaf: ??$__unguarded_insertion_sort_aux@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@U12@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@00V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0071FCF0, 156 bytes, __fastcall (first ecx, last edx; the null value-type pointer and
 //   the comparator on the stack, `ret 8`).
 // Callers: one, the landed __final_insertion_sort 0x007218E0 (`first + 16 .. last` arm), itself called from the presort
@@ -15,46 +15,31 @@
 // Shape: STLport 4.6 `for (__i = __first; __i != __last; ++__i) __unguarded_linear_insert(__i, _Tp(*__i), __comp);` -- the
 //   by-value element is copy-constructed in its outgoing argument slot; the comparator's operator() stays
 //   declaration-only.
-class CRGBColour {                              // 4 bytes, D3DCOLOR byte order; user copy constructor
-public:
-    unsigned char B, G, R, A;
-    void Set(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
-    CRGBColour(const CRGBColour& other) { Set(other.R, other.G, other.B, other.A); }
-};
-
-enum ECompositeBlendType { COMPOSITE_BLEND_NONE };
-
-class CCompositeBlendDesc {                     // Ego_r.pdb, 16 bytes
-public:
-    unsigned long       TextureIndex;           // +0x0
-    ECompositeBlendType BlendType;              // +0x4
-    CRGBColour          DiffuseColour;          // +0x8
-    CRGBColour          SpecularColour;         // +0xC
-};
-
-class CTCHeroMorph {
-public:
-    class CTextureLayer {                       // Ego_r.pdb, 20 bytes
-    public:
-        long                TextureID;          // +0x0
-        CCompositeBlendDesc Blend;              // +0x4
-    };
-};
-
-namespace std {
-template <class _T1, class _T2> struct pair {
-    _T1 first;
-    _T2 second;
-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
-    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
-};
-}
-
-template <class K, class V> class CKeyPairCompareLess {
-public:
-    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const;
-};
-
+// B_SH_MORPHS (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; 0x005BA48A is the shared CCompositeBlendDesc copy constructor, equal to its home.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
+#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
+#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
+#include "engine/CThing.h"
+#include "engine/CTCHeroMorph.h"
 typedef std::pair<long, CTCHeroMorph::CTextureLayer> CTextureLayerEntry;           // 24 bytes
 typedef CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer> CTextureLayerLess;
 

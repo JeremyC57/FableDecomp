@@ -1,0 +1,44 @@
+orphan check: 39 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14580 live self addresses added)
+orphan check: 39 symbols lose their last address
+orphan check: 31134 landed candidate objects
+orphan check: preprocessor cache 31131 hits, 3 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 31131 hits, 3 compiled ($S/orphan_cache)
+  ??0SRecordTail@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??ACBankMap@@QAEAAUCBankEntry@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add@?$CVectorMap@JVCTextureLayer@CTCHeroMorph@@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@@QAEXABJABVCTextureLayer@CTCHeroMorph@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddCompositeTexture@CTCHeroMorph@@QAEXJMPAUCCompositeTextureList@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddCompositeTexture@CTCHeroMorph@@QBEXW4EHeroMorphType@@MAAUCTextureLayerMap@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddMorph@?A0x@@YIXABVCSkeletalMorphs@@W4EHeroMorphType@@MAAV?$vector@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddMorph@@YIXPBUCHeroMorphTextureMorphs@@JMPAU?$vector@UCTextureMorph@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddMorph@CTCTextureMorphs@@QAEXJABVCCharString@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddParticles@CTCHeroMorph@@QAEXJM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AdjustMorphsOfLowerPriority@?A0x@@YIXJAAV?$vector@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@@std@@JM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AdjustMorphsOfLowerPriority@@YIXIPAU?$vector@UCTextureMorph@@@@JM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Clear@CTextureMapSet@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetAllMorphsOfType@CParticleMorphs@@QBE_NJAAU?$vector@UCParticleMorphEntry@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAllMorphsOfType@CSkeletalMorphs@@QBE_NKAAV?$vector@VCEntry@CSkeletalMorphs@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAllMorphsOfType@CTextureMorphs@@QBE_NW4EHeroMorphType@@PAUCTextureMorphEntryVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@$$CBVCHeroMorphDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@$$CBVCHeroMorphDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertionSort@@YIXPAUCTextureMorph@@0UCTextureMorphLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IntroSortLoop@@YIXPAUCTextureMorph@@00JUCTextureMorphLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LoadFromBitmapFile@CTexture@@QAE_NABVCWideString@@PBVC2DExtentsI@@PBVCPixelFormat@@KKJKKPAUCTextureFileInfo@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MakeCompositeHeap@@YIXPAUCCompositeTextureEntry@@0UCCompositeTextureLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveMorphs@CTCTextureMorphs@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UnguardedInsertionSort@@YIXPAUCTextureMorph@@00UCTextureMorphLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateTattoos@CTCHeroMorph@@QAEXAAUCTextureLayerMap@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateTattoos@CTCHeroMorph@@QAEXPAUCCompositeTextureList@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@@std@@IAEXPAU?$pair@VCEntry@CSkeletalMorphs@@M@2@ABU32@ABU__false_type@@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@V?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@V?$allocator@V?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@@2@@std@@IAEXPAV?$pair@JVCTextureLayer@CTCHeroMorph@@@2@ABV32@ABV__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@CTextureLayerMap@@QAEXPAUCTextureLayerPair@@ABU2@ABU__false_type@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__adjust_heap@@YIXPAU?$pair@JUCTextureLayer@@@@HHU1@V?$CKeyPairCompareLess@JUCTextureLayer@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__adjust_heap@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@HHU12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__make_heap@@YIXPAU?$pair@JUCTextureLayer@@@@0V?$CKeyPairCompareLess@JUCTextureLayer@@@@0PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__make_heap@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@@0V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@0PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__partial_sort@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@@000V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__pop_heap@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@@00U1@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__pop_heap@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@00U12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__push_heap@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@HHU12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?find@CBankMap@@QAEPAUCBankNode@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@CIntelligentPointerList@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?sort_heap@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@@0V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,5 @@
+includer	0071dbd0	rebuild/src/compiled/00/71/CTCHeroMorph_AddCompositeTexture_0071dbd0.cpp	../src/compiled/00/71/CTCHeroMorph_UpdateTextureMorphs_0071de80.cpp	rebuild/src/compiled/00/71/CTCHeroMorph_UpdateTextureMorphs_0071de80.cpp	carried
+includer	0071d3b0	rebuild/src/compiled/00/71/CTCHeroMorph_UpdateTattoos_0071d3b0.cpp	../src/compiled/00/71/CTCHeroMorph_UpdateTextureMorphs_0071de80.cpp	rebuild/src/compiled/00/71/CTCHeroMorph_UpdateTextureMorphs_0071de80.cpp	carried
+includer	0071cf70	rebuild/src/compiled/00/71/anonymousnamespace_AddMorph_0071cf70.cpp	../src/compiled/00/71/CTCHeroMorph_UpdateTextureMorphs_0071de80.cpp	rebuild/src/compiled/00/71/CTCHeroMorph_UpdateTextureMorphs_0071de80.cpp	carried
+includer	0071c120	rebuild/src/compiled/00/71/anonymousnamespace_AdjustMorphsOfLowerPriority_0071c120.cpp	../src/compiled/00/71/CTCHeroMorph_UpdateTextureMorphs_0071de80.cpp	rebuild/src/compiled/00/71/CTCHeroMorph_UpdateTextureMorphs_0071de80.cpp	carried
+include_gate: 21 changed path(s), 4 includer line(s) (0 not carried, 0 flags_differ); 4 src/compiled include(s) checked in 42 file(s)

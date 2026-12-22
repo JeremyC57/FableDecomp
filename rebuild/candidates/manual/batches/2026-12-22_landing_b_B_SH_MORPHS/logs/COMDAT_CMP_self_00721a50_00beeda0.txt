@@ -1,0 +1,6 @@
+selection	2	2	same
+size	91	67	DIFF
+value	0	0	same
+bytes	644c29d0b013f169b99c97de84b66d99682f0960	aa6b9ba8329bd1b3c705058b02b7de179427843c	DIFF
+relocs	0	0	same
+DIFFERENT

@@ -1,6 +1,6 @@
 // _global::__adjust_heap(pair<EHeroMorphType,CTextureMorphEntry>*, int, int, pair<EHeroMorphType,CTextureMorphEntry>, CKeyPairCompareLess<EHeroMorphType,CTextureMorphEntry>) -- SGI heap sift-down of the hero texture-morph table by morph type, then __push_heap @ 0x0071F710
-// Flags: /Gr
-// Leaf: __adjust_heap
+// Leaf: ??$__adjust_heap@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@HU12@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@HHU10@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z
+// Flags: /O2 /Oy /W3 /Gr
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0071FF00, 199 bytes.  Called by the landed SGI
 // __pop_heap 0x00720610, whose element model this source reuses.
 // Callees: CCompositeBlendDesc copy ctor @ 0x005BA48A, __push_heap @ 0x0071F710 (same instantiation).
@@ -12,66 +12,34 @@
 // (two words inline, the blend description through its out-of-line copy ctor).
 // Shape: SGI `__adjust_heap` (`secondChild = 2 * (secondChild + 1)`; the bottom case uses
 // `secondChild - 1`); the compare is the signed key `jge`.
-#include "fable_compiler.h"
-enum EHeroMorphType { HERO_MORPH_NONE = 0 };
-enum ECompositeBlendType { COMPOSITE_BLEND_NONE = 0 };
-class CRGBColour { public:                                // D3DCOLOR byte order
-    unsigned char B, G, R, A;
-    FABLE_FORCEINLINE void Set(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
-    FABLE_FORCEINLINE CRGBColour(const CRGBColour& other) { Set(other.R, other.G, other.B, other.A); }
-};
-class CCompositeBlendDesc { public:
-    unsigned long       TextureIndex;              // +0x00
-    ECompositeBlendType BlendType;                 // +0x04
-    CRGBColour          DiffuseColour;             // +0x08
-    CRGBColour          SpecularColour;            // +0x0c
-    CCompositeBlendDesc(const CCompositeBlendDesc& other);   // 0x005BA48A
-};
-#pragma auto_inline(off)
-// Same-TU body of the copy constructor (as in the landed 0x00720610): VC7.1 then sees that it only
-// reads `other` and writes `this`, so the argument-area build keeps retail's load order (value.first
-// and TextureLayer both loaded before `sub esp,18h`).  Without it TextureLayer is loaded late.
-__declspec(noinline) CCompositeBlendDesc::CCompositeBlendDesc(const CCompositeBlendDesc& other)
-    : TextureIndex(other.TextureIndex)
-    , BlendType(other.BlendType)
-    , DiffuseColour(other.DiffuseColour)
-    , SpecularColour(other.SpecularColour)
-{
-}
-#pragma auto_inline(on)
-
-class CTextureMorphEntry { public:
-    long                TextureLayer;              // +0x00
-    CCompositeBlendDesc Blend;                     // +0x04
-};
-namespace std {
-template <class T1, class T2> struct pair {
-    T1 first;
-    T2 second;
-};
-}
-template <class K, class V> class CKeyPairCompareLess { public:
-    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
-};
-typedef std::pair<EHeroMorphType, CTextureMorphEntry> CMorphPair;
-typedef CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry> CMorphLess;
-
-void __fastcall __push_heap(CMorphPair* first, int holeIndex, int topIndex, CMorphPair value, CMorphLess comp);   // 0x0071F710
-
-void __fastcall __adjust_heap(CMorphPair* first, int holeIndex, int len, CMorphPair value, CMorphLess comp)
-{
-    int topIndex = holeIndex;
-    int secondChild = 2 * holeIndex + 2;
-    while (secondChild < len) {
-        if (comp(*(first + secondChild), *(first + (secondChild - 1))))
-            secondChild--;
-        *(first + holeIndex) = *(first + secondChild);
-        holeIndex = secondChild;
-        secondChild = 2 * (secondChild + 1);
-    }
-    if (secondChild == len) {
-        *(first + holeIndex) = *(first + (secondChild - 1));
-        holeIndex = secondChild - 1;
-    }
-    __push_heap(first, holeIndex, topIndex, value, comp);
-}
+// B_SH_MORPHS (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; renamed to its std:: instance; 0x005BA48A is the shared CCompositeBlendDesc copy constructor, equal to its home.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
+#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
+#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_NOINLINE
+#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
+#define FABLE_RETAIL_STLP_HEAP
+#define FABLE_RETAIL_STLP_ADJUST_HEAP_BODY
+#include "engine/CThing.h"
+#include "engine/CTCHeroMorph.h"
+typedef std::pair<long, CTCHeroMorph::CTextureLayer> TLayer;
+typedef CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer> TLess;
+template void __fastcall std::__adjust_heap<TLayer*, int, TLayer, TLess>(TLayer*, int, int, TLayer, TLess);

@@ -1,0 +1,56 @@
+addr       parity           behav  name
+005ba48a   MATCH            PASS   CCompositeBlendDesc
+006cacb0   MATCH            PASS   __uninitialized_fill_n<CCompositeBlendDesc *, unsigned int, CCompositeBlendDesc>
+0071c7c0   RELOCATION_MATCH PASS   AddParticles
+0071d3b0   RELOCATION_MATCH PASS   UpdateTattoos
+0071fcf0   RELOCATION_MATCH PASS   __unguarded_insertion_sort_aux
+00720710   RELOCATION_MATCH PASS   __make_heap
+00721e20   WARN SHARED_HEADER_AVAILABLE CTCHeroMorph (engine/CTCHeroMorph.h)
+00721e20   RELOCATION_MATCH PASS   __introsort_loop
+
+WINS: 7
+  005ba48a MATCH CCompositeBlendDesc::??0CCompositeBlendDesc@@QAE@ABV0@@Z
+  006cacb0 MATCH std::??$__uninitialized_fill_n@PAVCCompositeBlendDesc@@IV1@@std@@YIPAVCCompositeBlendDesc@@PAV1@IABV1@ABU__false_type@0@@Z
+  0071c7c0 RELOCATION_MATCH CTCHeroMorph::?AddParticles@CTCHeroMorph@@AAEXW4EHeroMorphType@@M@Z
+  0071d3b0 RELOCATION_MATCH CTCHeroMorph::?UpdateTattoos@CTCHeroMorph@@ABEXAAV?$CVectorMap@JVCTextureLayer@CTCHeroMorph@@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@@@Z
+  0071fcf0 RELOCATION_MATCH std::??$__unguarded_insertion_sort_aux@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@U12@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@00V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z
+  00720710 RELOCATION_MATCH std::??$__make_heap@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@U12@H@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@0V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@0PAH@Z
+  00721e20 RELOCATION_MATCH std::??$__introsort_loop@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@U12@HV?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@00HV?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z
+addr       parity           behav  name
+006caba0   MATCH            PASS   CCompositeBlendDesc
+0070a490   RELOCATION_MATCH PASS   AddDecal
+0071c9f0   RELOCATION_MATCH PASS   UpdateIdleParticles
+0071dbd0   RELOCATION_MATCH PASS   AddCompositeTexture
+0071ff00   RELOCATION_MATCH PASS   __adjust_heap
+00721960   WARN RELOC_NAME: ??$sort_heap@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@0V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z -> 007214a0 labelled '_Sort_heap<std::pair<long,CTCHeroMorph::CTextureLayer>*,CKeyPairCompareLess<long,CTCHeroMorph::_Sort_heap<std::pair<long,CTCHeroMorph::CTextureLayer>*,CKeyPairCompareLess<long,CTCHeroMorph::CTextureLayer>_>'
+00721960   RELOCATION_MATCH PASS   __partial_sort
+009fa340   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+009fa340   WARN SHARED_HEADER_AVAILABLE CTexture (engine/CTexture.h)
+009fa340   WARN RELOC_ALIAS: _D3DXCreateTextureFromFileExW@56 -> 00bfefd4 is the import thunk 'D3DX9_25.DLL::D3DXCreateTextureFromFileExW'
+009fa340   RELOCATION_MATCH PASS   LoadFromBitmapFile
+
+WINS: 7
+  006caba0 MATCH CCompositeBlendDesc::??0CCompositeBlendDesc@@QAE@W4ECompositeBlendType@@KABVCRGBColour@@1@Z
+  0070a490 RELOCATION_MATCH CTCTextureDecal::?AddDecal@CTCTextureDecal@@QAEJJAAVCCompositeBlendDesc@@@Z
+  0071c9f0 RELOCATION_MATCH CTCHeroMorph::?UpdateIdleParticles@CTCHeroMorph@@AAEXXZ
+  0071dbd0 RELOCATION_MATCH CTCHeroMorph::?AddCompositeTexture@CTCHeroMorph@@ABEXW4EHeroMorphType@@MAAV?$CVectorMap@JVCTextureLayer@CTCHeroMorph@@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@@@Z
+  0071ff00 RELOCATION_MATCH std::??$__adjust_heap@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@HU12@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@HHU10@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z
+  00721960 RELOCATION_MATCH std::??$__partial_sort@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@U12@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@000V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z
+  009fa340 RELOCATION_MATCH CTexture::?LoadFromBitmapFile@CTexture@@QAE_NABVCWideString@@PBVC2DExtentsI@@PBVCPixelFormat@@JKW4ESurfacePool@@KKPAVCReturnedTextureLoadInfo@1@_N@Z
+addr       parity           behav  name
+006cac20   MATCH            PASS   __uninitialized_copy<CCompositeBlendDesc*,CCompositeBlendDesc*>
+0071c120   MATCH            PASS   AdjustMorphsOfLowerPriority
+0071cf70   RELOCATION_MATCH PASS   AddMorph
+0071de80   WARN RELOC_NAME: ?ClearAll@CEngineTextureMorphSet@@QAEXXZ -> 006ca8b0 labelled 'SetStaticCast_NUISystem::CComponent_'
+0071de80   WARN RELOC_NAME: ?ClearSkeletalMorphs@CTCSkeletalMorph@@QAEXJ@Z -> 00786580 labelled 'CSkeletalMorph::ClearByTag'
+0071de80   RELOCATION_MATCH PASS   UpdateTextureMorphs
+00720610   RELOCATION_MATCH PASS   __pop_heap
+00721a50   RELOCATION_MATCH PASS   Insert
+
+WINS: 6
+  006cac20 MATCH std::??$__uninitialized_copy@PAVCCompositeBlendDesc@@PAV1@@std@@YIPAVCCompositeBlendDesc@@PAV1@00ABU__false_type@0@@Z
+  0071c120 MATCH `anonymous namespace::?AdjustMorphsOfLowerPriority@?A0x2a675dd1@@YIXJAAV?$vector@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@V?$allocator@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@@2@@std@@JM@Z
+  0071cf70 RELOCATION_MATCH `anonymous namespace::?AddMorph@?A0x3760d57d@@YIXABVCSkeletalMorphs@@W4EHeroMorphType@@MAAV?$vector@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@V?$allocator@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@@2@@std@@@Z
+  0071de80 RELOCATION_MATCH CTCHeroMorph::?UpdateTextureMorphs@CTCHeroMorph@@AAEXXZ
+  00720610 RELOCATION_MATCH std::??$__pop_heap@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@U12@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@H@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@00U10@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@PAH@Z
+  00721a50 RELOCATION_MATCH CVectorMap::?Insert@?$CVectorMap@JVCTextureLayer@CTCHeroMorph@@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@@QAEXABJABVCTextureLayer@CTCHeroMorph@@@Z

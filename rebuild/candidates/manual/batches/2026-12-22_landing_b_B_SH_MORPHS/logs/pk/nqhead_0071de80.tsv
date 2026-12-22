@@ -1,0 +1,6 @@
+0071c120	?AdjustMorphsOfLowerPriority@@YIXIPAU?$vector@UCTextureMorph@@@@JM@Z
+0071cf70	?AddMorph@@YIXPBUCHeroMorphTextureMorphs@@JMPAU?$vector@UCTextureMorph@@@@@Z
+0071d3b0	?UpdateTattoos@CTCHeroMorph@@QAEXPAUCCompositeTextureList@@@Z
+0071dbd0	?AddCompositeTexture@CTCHeroMorph@@QAEXJMPAUCCompositeTextureList@@@Z
+0071ef40	??1?$CDefPointer@$$CBVCHeroMorphDef@@@@QAE@XZ
+0071f930	?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@$$CBVCHeroMorphDef@@@@@Z

@@ -1,7 +1,7 @@
 // std::__uninitialized_copy<CCompositeBlendDesc*, CCompositeBlendDesc*>(first, last, result, const __false_type&) --
+// Leaf: ??$__uninitialized_copy@PAVCCompositeBlendDesc@@PAV1@@std@@YIPAVCCompositeBlendDesc@@PAV1@00ABU__false_type@0@@Z
 // STLport: copy-construct [first, last) into raw storage at result (implicit CCompositeBlendDesc copy, colours through
 // CRGBColour::Set), return the end
-// Leaf: ??$__uninitialized_copy@PAVCCompositeBlendDesc@@PAV1@@std@@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006CAC20, length 139 bytes, `ret 8`.
 // Identity (FINDINGS chunk 387; the landed leaf named a const first argument in a private namespace): the callers pass
 //   mutable pointers -- vector<CCompositeBlendDesc>::_M_insert_overflow 0x006CAF10 (0x006CAF59 `(_M_start, position)`,
@@ -16,39 +16,11 @@
 // Shape: STLport 4.x `__uninitialized_copy(first, last, result, const __false_type&)` from a /Gr TU (`__fastcall`: first
 //   in ecx, last in edx, result and the empty tag reference on the stack, `ret 8`): `for (; first != last; ++first,
 //   ++cur) _Construct(&*cur, *first);` -- the placement new null-tests the destination.
-inline void* operator new(unsigned int, void* where) { return where; }
-
-class CRGBColour {                                      // D3DCOLOR byte order (Ego_r.pdb CRGBColour union: B, G, R, A)
-public:
-    unsigned char B, G, R, A;
-    void Set(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
-    CRGBColour(const CRGBColour& other) { Set(other.R, other.G, other.B, other.A); }
-};
-
-enum ECompositeBlendType { COMPOSITE_BLEND_TYPE_0 };
-
-class CCompositeBlendDesc {                             // Ego_r.pdb, 16 bytes
-public:
-    unsigned long       TextureIndex;                   // +0x00
-    ECompositeBlendType BlendType;                      // +0x04
-    CRGBColour          DiffuseColour;                  // +0x08
-    CRGBColour          SpecularColour;                 // +0x0C
-};
-
-namespace std {
-struct __false_type { __false_type() { } };
-
-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __value) { new ((void*)__p) _T1(__value); }
-
-template <class _InputIter, class _ForwardIter>
-_ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
-{
-    _ForwardIter __cur = __result;
-    for (; __first != __last; ++__first, ++__cur)
-        _Construct(&*__cur, *__first);
-    return __cur;
-}
-
-template CCompositeBlendDesc* __fastcall __uninitialized_copy(CCompositeBlendDesc*, CCompositeBlendDesc*,
-    CCompositeBlendDesc*, const __false_type&);
-}
+// B_SH_MORPHS (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; 0x005BA48A is the shared CCompositeBlendDesc copy constructor, equal to its home.
+#define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+#define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COPY_FORCEINLINE_PASS26
+#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#include "engine/CCompositeBlendDesc.h"
+#include "stlport/fable_containers.h"
+template CCompositeBlendDesc* __fastcall std::__uninitialized_copy(CCompositeBlendDesc*, CCompositeBlendDesc*, CCompositeBlendDesc*, const std::__false_type&);

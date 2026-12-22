@@ -1,0 +1,4 @@
+# leaf ??0CCompositeBlendDesc@@QAE@ABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Initialise@CRGBColour@@QAEXEEEE@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??0CRGBColour@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	strong	21	-	n	n	?EmitCompositeBlendDescCopy@?A0x0f10d903@@YAXPBVCCompositeBlendDesc@@@Z

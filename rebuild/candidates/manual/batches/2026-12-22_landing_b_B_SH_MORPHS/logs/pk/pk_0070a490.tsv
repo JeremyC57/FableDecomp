@@ -1,0 +1,14 @@
+# leaf ?AddDecal@CTCTextureDecal@@QAEJJAAVCCompositeBlendDesc@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+EQ	EQ	0041c780	b	pickany	11	11	n	n	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Initialise@CRGBColour@@QAEXEEEE@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??0CRGBColour@@QAE@ABV0@@Z
+EQ	EQ	005ba48a	a,b,c	pickany	91	91	y	y	??0CCompositeBlendDesc@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0CEntry@CTCTextureDecal@@QAE@JJAAVCCompositeBlendDesc@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@VCEntry@CTCTextureDecal@@U?$_Nonconst_traits@VCEntry@CTCTextureDecal@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0CEntry@CTCTextureDecal@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@U?$_List_node@VCEntry@CTCTextureDecal@@@std@@@std@@QAEPAU?$_List_node@VCEntry@CTCTextureDecal@@@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@VCEntry@CTCTextureDecal@@V?$allocator@VCEntry@CTCTextureDecal@@@std@@@std@@QAE?AU?$_List_iterator@VCEntry@CTCTextureDecal@@U?$_Nonconst_traits@VCEntry@CTCTextureDecal@@@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?_M_create_node@?$list@VCEntry@CTCTextureDecal@@V?$allocator@VCEntry@CTCTextureDecal@@@std@@@std@@IAEPAU?$_List_node@VCEntry@CTCTextureDecal@@@2@ABVCEntry@CTCTextureDecal@@@Z
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	?insert@?$list@VCEntry@CTCTextureDecal@@V?$allocator@VCEntry@CTCTextureDecal@@@std@@@std@@QAE?AU?$_List_iterator@VCEntry@CTCTextureDecal@@U?$_Nonconst_traits@VCEntry@CTCTextureDecal@@@std@@@2@U32@ABVCEntry@CTCTextureDecal@@@Z
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?push_back@?$list@VCEntry@CTCTextureDecal@@V?$allocator@VCEntry@CTCTextureDecal@@@std@@@std@@QAEXABVCEntry@CTCTextureDecal@@@Z

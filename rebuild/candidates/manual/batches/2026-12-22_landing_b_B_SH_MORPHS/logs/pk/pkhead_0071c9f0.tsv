@@ -1,0 +1,11 @@
+# leaf ?UpdateIdleParticles@CTCHeroMorph@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_fabsf
+EQ	EQ	00415a10	c	pickany	7	7	n	n	?fabs@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?erase@CIntelligentPointerList@@QAEPAU_Node@1@PAU21@@Z
+NEQ	NEQ	0071f930	a	strong	11	182	y	y	?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@$$CBVCHeroMorphDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCHeroMorphDef@@@@QAE@XZ
+NEQ	NEQ	0071ef40	c	pickany	24	27	n	n	??1?$CDefPointer@$$CBVCHeroMorphDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCHeroMorphDef@@@@QBEPBVCHeroMorphDef@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@UCParticleMorphEntry@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@UCParticleMorphEntry@@@@QAE@XZ

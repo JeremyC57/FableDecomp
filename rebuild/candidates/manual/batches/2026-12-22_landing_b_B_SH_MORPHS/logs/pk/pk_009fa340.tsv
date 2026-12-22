@@ -1,0 +1,6 @@
+# leaf ?LoadFromBitmapFile@CTexture@@QAE_NABVCWideString@@PBVC2DExtentsI@@PBVCPixelFormat@@JKW4ESurfacePool@@KKPAVCReturnedTextureLoadInfo@1@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DExtentsI@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetAsD3DPixelFormat@CPixelFormat@@QBE?AW4_D3DFORMAT@@XZ
+EQ_AMBIG	EQ	009f9f70	b	pickany	34	34	n	n	?Uninitialise@CTexture@@QAEXXZ
+EQ_AMBIG	NEQ	00caa6e0	c	pickany	34	13	n	n	?Uninitialise@CTexture@@QAEXXZ
+EQ_AMBIG	NEQ	00cacd60	c	pickany	34	13	n	n	?Uninitialise@CTexture@@QAEXXZ

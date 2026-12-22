@@ -1,0 +1,4 @@
+# leaf ?AdjustMorphsOfLowerPriority@?A0x528046e9@@YIXJAAV?$vector@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@@std@@JM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@@std@@QAEPAU?$pair@VCEntry@CSkeletalMorphs@@M@2@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@@std@@QAEAAU?$pair@VCEntry@CSkeletalMorphs@@M@1@I@Z
+NOADDR	NOADDR	-	-	strong	5	-	n	n	?AdjustMorphsOfLowerPriority_Use@@YIXJAAV?$vector@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@@std@@JM@Z

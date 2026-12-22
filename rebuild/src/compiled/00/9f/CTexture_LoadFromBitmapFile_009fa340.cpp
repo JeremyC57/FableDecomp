@@ -1,5 +1,5 @@
-// CTexture::LoadFromBitmapFile(const CWideString& filename, const C2DExtentsI* size, const CPixelFormat* format, unsigned long mipLevels, unsigned long usage, long pool, unsigned long filter, unsigned long mipFilter, CTextureFileInfo* info, long) -- release the old texture and load the file through D3DXCreateTextureFromFileExW (default size/format unless given), report the loaded size, mip count and format, and recompute the byte length
-// Leaf: ?LoadFromBitmapFile@CTexture
+// CTexture::LoadFromBitmapFile(const CWideString& filename, const C2DExtentsI* size, const CPixelFormat* format, long mipLevels, unsigned long usage, ESurfacePool pool, unsigned long filter, unsigned long mipFilter, CReturnedTextureLoadInfo* info, bool) -- release the old texture and load the file through D3DXCreateTextureFromFileExW (default size/format unless given), report the loaded size, mip count and format, and recompute the byte length
+// Leaf: ?LoadFromBitmapFile@CTexture@@QAE_NABVCWideString@@PBVC2DExtentsI@@PBVCPixelFormat@@JKW4ESurfacePool@@KKPAVCReturnedTextureLoadInfo@1@_N@Z
 // Naming wave 25: CPixelFormat::Initialise 0x009E3830 is ?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z (Ego_r.pdb; no constructor:
 //   the body returns nothing), the format a _D3DFORMAT; a CPixelFormat built from a format is the inline constructor calling it.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009FA340, 256 bytes (+16 int3), `ret 28h` (ten arguments, the last unused).
@@ -19,6 +19,7 @@
 // NF93 (q11296): the local N_0099af00::CWideString stand-in replaced by fable_string.h (??BCWideString@@QBEPBGXZ 0x0099AF00, ~CWideString
 //   0x0099B510) and the free ConvertPathToFullPath by the Ego_r.pdb / FableWin.pdb static ?ConvertPathToFullPath@CAFile@@SI?AVCWideString@@ABV2@@Z
 //   (engine/CAFile.h FABLE_RETAIL_CAFILE; hidden result in ecx, path in edx).
+// B_SH_MORPHS (2026-12-22): the row uses engine/CTexture.h; the parameters have the types of both PDBs (levels long, pool ESurfacePool, info CTexture::CReturnedTextureLoadInfo, last one bool), as 0x0071D3B0 calls it. Bytes unchanged.
 #define FABLE_RETAIL_CAFILE
 #include "engine/CAFile.h"                  // fable_string.h CWideString; CAFile::ConvertPathToFullPath 0x00999110
 struct IDirect3DDevice9;
@@ -49,42 +50,21 @@ extern "C" long __stdcall D3DXCreateTextureFromFileExW(IDirect3DDevice9* device,
     unsigned long width, unsigned long height, unsigned long mipLevels, unsigned long usage, long format, long pool,
     unsigned long filter, unsigned long mipFilter, unsigned long colorKey, D3DXIMAGE_INFO* srcInfo, void* palette,
     IDirect3DTexture9** texture);           // 0x00BFEFD4
-class C2DExtentsI { public:
-    long X, Y;
-    C2DExtentsI() {}
-    C2DExtentsI(long x, long y) : X(x), Y(y) {}
-};
-class CPixelFormat { public:
-    long FormatIndex;
-    void Initialise(_D3DFORMAT d3dFormat);                         // 0x009E3830
-};
-struct CTextureFileInfo {
+#define FABLE_RETAIL_CPIXELFORMAT
+#define FABLE_RETAIL_CPIXELFORMAT_SIGNED
+#define FABLE_RETAIL_CTEXTURE
+#define FABLE_RETAIL_CTEXTURE_CREATE_BYTE_LENGTH_PASS32
+#define FABLE_RETAIL_CTEXTURE_LOADFROMBITMAPFILE
+#include "engine/CTexture.h"
+class CTexture::CReturnedTextureLoadInfo { public:
     C2DExtentsI  Size;                      // +0x00
     long         MipLevels;                 // +0x08
     CPixelFormat Format;                    // +0x0c
 };
-class CTexture {
-public:
-    IDirect3DTexture9* PD3DTexture;                // +0x00
-    unsigned long      ByteLength : 28;            // +0x04
-    unsigned long      AllocationSource : 4;       // +0x04
-    void Uninitialise()                            // 0x009F9F70 (inlined here)
-    {
-        if (PD3DTexture) {
-            PD3DTexture->Release();
-            PD3DTexture = 0;
-            AllocationSource = 0;
-        }
-    }
-    void CalcByteLength();                         // 0x009F9EE0
-    bool LoadFromBitmapFile(const CWideString& filename, const C2DExtentsI* size, const CPixelFormat* format,
-                            unsigned long mipLevels, unsigned long usage, long pool, unsigned long filter,
-                            unsigned long mipFilter, CTextureFileInfo* info, long);
-};
 
 bool CTexture::LoadFromBitmapFile(const CWideString& filename, const C2DExtentsI* size, const CPixelFormat* format,
-                                  unsigned long mipLevels, unsigned long usage, long pool, unsigned long filter,
-                                  unsigned long mipFilter, CTextureFileInfo* info, long)
+                                  long mipLevels, unsigned long usage, ESurfacePool pool, unsigned long filter,
+                                  unsigned long mipFilter, CReturnedTextureLoadInfo* info, bool)
 {
     CWideString path = CAFile::ConvertPathToFullPath(filename);
     Uninitialise();
@@ -96,7 +76,7 @@ bool CTexture::LoadFromBitmapFile(const CWideString& filename, const C2DExtentsI
         height = size->Y;
     }
     if (format)
-        d3dFormat = GD3DFormats[format->FormatIndex].D3DFormat;
+        d3dFormat = format->GetAsD3DPixelFormat();
     IDirect3DDevice9* device = GFGetSystemManager()->m_pRender->m_pDevice;
     D3DXIMAGE_INFO imageInfo;
     long result = D3DXCreateTextureFromFileExW(device, path, width, height,

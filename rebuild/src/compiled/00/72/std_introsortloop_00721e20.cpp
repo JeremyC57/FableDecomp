@@ -1,5 +1,6 @@
+// DRAFT (SR17, not compiled): the landed row with its local CRGBColour / CCompositeBlendDesc replaced by the shared header, so that its copy of 0x005BA48A takes the home's size settings.
 // std::__introsort_loop(pair<long,CTCHeroMorph::CTextureLayer>* first, pair<long,CTCHeroMorph::CTextureLayer>* last, pair<long,CTCHeroMorph::CTextureLayer>*, int depth_limit, CKeyPairCompareLess<long,CTCHeroMorph::CTextureLayer> comp) -- STLport introsort recursion over the hero-morph texture-layer map by key
-// Leaf: ??$__introsort_loop@
+// Leaf: ??$__introsort_loop@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@U12@HV?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@00HV?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00721E20, 335 bytes, __fastcall (first ecx, last edx), `ret 0Ch`.
 // Label correction: catalog "MorphData_TimSort" -> STLport 4.x __introsort_loop over the CTCHeroMorph TU's
 //   CVectorMap<long, CTCHeroMorph::CTextureLayer> vector (the landed __unguarded_partition 0x00720C00 names this
@@ -10,23 +11,11 @@
 // Callees: __unguarded_partition 0x00720C00 (pivot by value), __partial_sort 0x00721960, itself.
 // Shape: as the 0x006FD1E0 loop: `while (last - first > 16)`, the depth-limit partial_sort fallback, `--depth_limit` in
 //   its own slot, __median inlined over the signed keys, the pivot copy-constructed in the argument area, `last = cut`.
-class CRGBColour {                              // D3DCOLOR byte order
-public:
-    unsigned char B, G, R, A;
-    void Set(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
-    CRGBColour(const CRGBColour& other) { Set(other.R, other.G, other.B, other.A); }
-};
-enum ECompositeBlendType { COMPOSITE_BLEND_NONE = 0 };
-class CCompositeBlendDesc {                     // Ego_r.pdb, 16 bytes
-public:
-    unsigned long       TextureIndex;           // +0x00
-    ECompositeBlendType BlendType;              // +0x04
-    CRGBColour          DiffuseColour;          // +0x08
-    CRGBColour          SpecularColour;         // +0x0c
-    CCompositeBlendDesc(const CCompositeBlendDesc& other)
-        : TextureIndex(other.TextureIndex), BlendType(other.BlendType),
-          DiffuseColour(other.DiffuseColour), SpecularColour(other.SpecularColour) {}
-};
+// B_SH_MORPHS (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; 0x005BA48A is the shared CCompositeBlendDesc copy constructor, equal to its home.
+#define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+#define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COPY_FORCEINLINE_PASS26
+#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
+#include "engine/CCompositeBlendDesc.h"
 class CTCHeroMorph {
 public:
     class CTextureLayer {                       // Ego_r.pdb, 20 bytes

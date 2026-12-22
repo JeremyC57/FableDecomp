@@ -1,0 +1,6 @@
+# leaf ?__make_heap@@YIXPAU?$pair@JUCTextureLayer@@@@0V?$CKeyPairCompareLess@JUCTextureLayer@@@@0PAH@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Set@CRGBColour@@QAEXEEEE@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??0CRGBColour@@QAE@ABV0@@Z
+NEQ	NEQ	005ba48a	b,c	pickany	95	91	n	n	??0CCompositeBlendDesc@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0CTextureLayer@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0?$pair@JUCTextureLayer@@@@QAE@ABU0@@Z

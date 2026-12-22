@@ -1,0 +1,6 @@
+# leaf ??$__pop_heap@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@U12@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@H@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@00U10@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@PAH@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Initialise@CRGBColour@@QAEXEEEE@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??0CRGBColour@@QAE@ABV0@@Z
+EQ	EQ	005ba48a	a,b,c	pickany	91	91	y	y	??0CCompositeBlendDesc@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0CTextureLayer@CTCHeroMorph@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@QAE@ABU01@@Z

@@ -1,0 +1,7 @@
+??0?$_List_iterator@VCEntry@CTCTextureDecal@@U?$_Nonconst_traits@VCEntry@CTCTextureDecal@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0CEntry@CTCTextureDecal@@QAE@JJAAVCCompositeBlendDesc@@@Z
+??0CRGBColour@@QAE@ABV0@@Z
+?Initialise@CRGBColour@@QAEXEEEE@Z
+?allocate@?$allocator@U?$_List_node@VCEntry@CTCTextureDecal@@@std@@@std@@QAEPAU?$_List_node@VCEntry@CTCTextureDecal@@@2@IPBX@Z
+?end@?$list@VCEntry@CTCTextureDecal@@V?$allocator@VCEntry@CTCTextureDecal@@@std@@@std@@QAE?AU?$_List_iterator@VCEntry@CTCTextureDecal@@U?$_Nonconst_traits@VCEntry@CTCTextureDecal@@@std@@@2@XZ
+?insert@?$list@VCEntry@CTCTextureDecal@@V?$allocator@VCEntry@CTCTextureDecal@@@std@@@std@@QAE?AU?$_List_iterator@VCEntry@CTCTextureDecal@@U?$_Nonconst_traits@VCEntry@CTCTextureDecal@@@std@@@2@U32@ABVCEntry@CTCTextureDecal@@@Z

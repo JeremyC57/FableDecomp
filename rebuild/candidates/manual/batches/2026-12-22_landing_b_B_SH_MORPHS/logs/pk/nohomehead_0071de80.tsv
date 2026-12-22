@@ -1,0 +1,14 @@
+??0?$CDefPointer@$$CBVCHeroMorphDef@@@@QAE@XZ
+??0?$vector@UCCompositeTextureEntry@@@@QAE@XZ
+??0?$vector@UCTextureMorph@@@@QAE@XZ
+??0CCompositeTextureList@@QAE@XZ
+??1?$vector@UCCompositeTextureEntry@@@@QAE@XZ
+??1?$vector@UCTextureMorph@@@@QAE@XZ
+??1CCompositeTextureList@@QAE@XZ
+??C?$CDefPointer@$$CBVCHeroMorphDef@@@@QBEPBVCHeroMorphDef@@XZ
+?GetTC@CThing@@QBEPAVCTCBase@@J@Z
+?HasTC@CThing@@QBEKJ@Z
+?Lg@@YAJJ@Z
+?LowerBound@CThing@@SAPBUCTCEntry@@PBU2@0J@Z
+?SortTextureMorphs@@YAXPAUCTextureMorph@@0UCTextureMorphLess@@@Z
+?size@?$vector@UCTextureMorph@@@@QBEIXZ

@@ -1,278 +1,213 @@
-// Leaf: ?UpdateTextureMorphs@CTCHeroMorph@@AAEXXZ
 // CTCHeroMorph::UpdateTextureMorphs() -- rebuilds the hero's texture morphs and composite textures from the current morph strengths, sorts them by priority and pushes them to the hero's texture-morph component
+// Leaf: ?UpdateTextureMorphs@CTCHeroMorph@@AAEXXZ
 // Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
-#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_HPORT_006CA950
-#define FABLE_RETAIL_CARRAY_PUSHBACK
+// B_SH_MORPHS (2026-12-22): the file now holds the five functions of this translation unit (0x0071C120 0x0071CF70 0x0071D3B0 0x0071DBD0 0x0071DE80) on the shared headers; the other four are thin rows of it. The row-local models the notes above mention are gone.
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
 #define FABLE_STLP_OUTOFLINE_UNINIT_COPY
 #define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYER_UNINIT_BODIES
+#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
+#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRING_FORCEINLINE_GETSTRING
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
 #define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
 #define FABLE_RETAIL_CENGINETEXTUREMORPHSET
-#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDENGINEMORPH
-#include "engine/CEngineTextureMorph.h"
-#include "fable_compiler.h"
-#include <stdlib.h>
-class CCharString {
-public:
-    void* Data;
-    ~CCharString();                                     // 0x0099EAE0
-};
-class CDefStringTable {
-public:
-    CCharString GetString(long index) const;            // 0x009D49B0
-};
-extern CDefStringTable GDefStringTable;   // 0x013CA828 ?GDefStringTable@@3VCDefStringTable@@A (ESTABLISHED; naming wave 21)                // 0x013CA828
-class CDefClassBase {
-public:
-    virtual void v00();
-    virtual void Destroy() const;
-    mutable long RefCount;
-};
-template<class T> class CDefPointer {
-public:
-    T* Object;
-    FABLE_FORCEINLINE CDefPointer() : Object(0) {}
-    FABLE_FORCEINLINE ~CDefPointer()
-    {
-        if (Object && --Object->RefCount == 0)
-            Object->Destroy();
-    }
-    T* operator->() const { return Object; }
-};
-template<class T> struct vector {
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    FABLE_FORCEINLINE vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
-    FABLE_FORCEINLINE ~vector()
-    {
-        if (_M_start)
-            free(_M_start);
-    }
-    unsigned size() const { return _M_finish - _M_start; }
-};
-struct CTextureMorph {
-    long NameIndex;                                     // +0x00
-    short Morph;                                        // +0x04
-    bool OverridesLower;                                // +0x06
-    float Strength;                                     // +0x08
-};
-struct CTextureMorphLess {};
-struct CCompositeTextureEntry {
-    float Priority;
-    long Key;                                           // +0x04
-    unsigned char Data[0x10];                           // +0x08
-};
-struct CCompositeTextureLess {};
-struct CCompositeTextureList {
-    vector<CCompositeTextureEntry> Entries;
-    CCompositeTextureLess Compare;
-    bool NeedsHeap;
-    FABLE_FORCEINLINE CCompositeTextureList() : NeedsHeap(false) {}
-};
-void __fastcall MakeCompositeHeap(CCompositeTextureEntry* first, CCompositeTextureEntry* last, CCompositeTextureLess comp);   // 0x00721FE0
-void __fastcall IntroSortLoop(CTextureMorph* first, CTextureMorph* last, CTextureMorph* type, long depth, CTextureMorphLess comp);   // 0x00721C10
-void __fastcall InsertionSort(CTextureMorph* first, CTextureMorph* last, CTextureMorphLess comp);   // 0x007212D0
-void __fastcall UnguardedInsertionSort(CTextureMorph* first, CTextureMorph* last, CTextureMorph* type, CTextureMorphLess comp);   // 0x0071F570
-FABLE_FORCEINLINE long Lg(long n)
-{
-    long k;
-    for (k = 0; n != 1; n >>= 1)
-        ++k;
-    return k;
-}
-FABLE_FORCEINLINE void SortTextureMorphs(CTextureMorph* first, CTextureMorph* last, CTextureMorphLess comp)
-{
-    if (first != last) {
-        IntroSortLoop(first, last, 0, Lg(last - first) * 2, comp);
-        if (last - first > 16) {
-            InsertionSort(first, first + 16, comp);
-            UnguardedInsertionSort(first + 16, last, 0, comp);
-        } else {
-            InsertionSort(first, last, comp);
-        }
-    }
-}
-struct CHeroMorphTextureMorphs {};
-void __fastcall AddMorph(const CHeroMorphTextureMorphs* morphs, long type, float strength, vector<CTextureMorph>* out);   // 0x0071CF70
-void __fastcall AdjustMorphsOfLowerPriority(unsigned index, vector<CTextureMorph>* morphs, long morph, float amount);   // 0x0071C120
-// Same-TU stand-ins (retail's link-time codegen saw that the vector pointer does not escape).
-#pragma auto_inline(off)
-void __fastcall AddMorph(const CHeroMorphTextureMorphs* morphs, long type, float strength, vector<CTextureMorph>* out)
-{
-    out->_M_finish = out->_M_start + type;
-    out->_M_start->Strength = strength;
-}
-void __fastcall AdjustMorphsOfLowerPriority(unsigned index, vector<CTextureMorph>* morphs, long morph, float amount)
-{
-    morphs->_M_start[index].Strength = amount;
-}
-#pragma auto_inline(on)
-class CHeroMorphDef : public CDefClassBase {
-public:
-    unsigned char _pad08[0x38 - 0x08];
-    CHeroMorphTextureMorphs TextureMorphs;              // +0x38
-};
-class CThingDef : public CDefClassBase {
-public:
-    bool GetSubDef(CDefPointer<const CHeroMorphDef>* out) const;   // 0x0071F930
-};
-#pragma auto_inline(off)
-bool CThingDef::GetSubDef(CDefPointer<const CHeroMorphDef>* out) const
-{
-    out->Object = (const CHeroMorphDef*)this;
-    return true;
-}
-#pragma auto_inline(on)
-class CTCBase;
-struct CTCEntry {
-    long Type;
-    CTCBase* TC;
-};
-class CThing {
-public:
-    unsigned char _pad00[0x20];
-    unsigned long PresentBits[9];                       // +0x20
-    vector<CTCEntry> TCs;                               // +0x44
-    unsigned char _pad50[0x70 - 0x50];
-    const CThingDef* PDef;                              // +0x70
-    FABLE_FORCEINLINE unsigned long HasTC(long type) const { return PresentBits[type >> 5] & (1UL << (type & 31)); }
-    static FABLE_FORCEINLINE const CTCEntry* LowerBound(const CTCEntry* first, const CTCEntry* last, long type)
-    {
-        long len = last - first;
-        while (len > 0) {
-            long half = len / 2;
-            if (first[half].Type < type) {
-                first += half + 1;
-                len = len - half - 1;
-            } else {
-                len = half;
-            }
-        }
-        return first;
-    }
-    FABLE_FORCEINLINE CTCBase* GetTC(long type) const
-    {
-        const CTCEntry* last = TCs._M_finish;
-        const CTCEntry* first = LowerBound(TCs._M_start, last, type);
-        if (first == last || type < first->Type)
-            first = last;
-        return first->TC;
-    }
-    FABLE_FORCEINLINE CTCBase* GetTCOld(long type) const
-    {
-        const CTCEntry* first = TCs._M_start;
-        const CTCEntry* last = TCs._M_finish;
-        long len = last - first;
-        while (len > 0) {
-            long half = len / 2;
-            if (first[half].Type < type) {
-                first += half + 1;
-                len = len - half - 1;
-            } else {
-                len = half;
-            }
-        }
-        if (first == last || type < first->Type)
-            first = last;
-        return first->TC;
-    }
-};
-class CTCBase {
-public:
-    virtual void v00();
-    CThing* Thing;                                      // +0x04
-    unsigned char _pad08[4];
-};
-class CTCTextureMorphs : public CTCBase {
-public:
-    void RemoveMorphs(long owner);                      // 0x00786580
-    void AddMorph(long owner, const CCharString& name, float strength);   // 0x00786670
-};
-class CTextureMapSet {
-public:
-    void Clear();                                       // 0x006CA8B0
-    void Set(long key, const unsigned char* data);      // 0x006CA950
-};
-struct CHeroMorphTarget {
-    unsigned char _pad00[0x0c];
-    CTextureMapSet Maps;                                // +0x0C
-};
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
+#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
+#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_NOINLINE
+#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CTHING_HASBASEDEF
+#define FABLE_RETAIL_CTATTOODEF
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CTATTOODEF_SIZE_BODY
+#define FABLE_RETAIL_CTATTOODEF_MEMBERS
+#define FABLE_RETAIL_CTATTOODEF_TYPENAME
+#define FABLE_RETAIL_CTEXTURE
+#define FABLE_RETAIL_CPIXELFORMAT
+#define FABLE_RETAIL_CTEXTURE_LOADFROMBITMAPFILE
+#define FABLE_RETAIL_CDATEANDTIME_CTOR
+#define FABLE_RETAIL_CDATEANDTIME_EQUALS
+#define FABLE_RETAIL_CAFILE_MODIFIEDTIME
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CUSERPROFILEMANAGER_PROFILENAME_MEMBER
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_DISPLAYENGINE
+#define FABLE_RETAIL_CDISPLAYENGINE_GET3DENGINE
+#define FABLE_RETAIL_CIENGINE
+#define FABLE_RETAIL_NRESOURCEDIRECTORYNAMES_TATTOODIRS
+#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
+#define FABLE_RETAIL_STLP_TREE_MFIND_DECL
+#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_ORIGINAL_CTOR_PASS26
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_CLEARALL
+#define FABLE_RETAIL_CTCHEROMORPH_SKELETAL_UNINIT_INLINE
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CTCSKELETALMORPH_RANDOM_PASS26
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
+#define FABLE_RETAIL_STLP_SORT_FASTCALL_FORCE
+#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYER_SORT_DECL
+#define FABLE_RETAIL_CTHING_GETTC_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
+#define FABLE_RETAIL_CVECTORMAP_INLINE_LOWERBOUND
+#define FABLE_RETAIL_CVECTORMAP_SORT_INLINE
+#define FABLE_RETAIL_CVECTORMAP_INSERT
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CTCHeroMorph.h"
+#include "engine/CTattooDef.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CTexture.h"
+#include "engine/CPixelFormat.h"
+#include "engine/CAFile.h"
+#include "engine/CUserProfileManager.h"
+#include "engine/CIEngine.h"
+#include "engine/CDisplayEngine.h"
+#include "engine/CMainGameComponent.h"
+#include "fable_resource_directories.h"
+#include "engine/CTCSkeletalMorph.h"
 extern const float DELTA_NOTIONAL_ZERO;   // 0x0129BA3C
-enum EHeroMorphType { };
-class CTCHeroMorph : public CTCBase {
-public:
-    CHeroMorphTarget* Target;                           // +0x0C
-    float GetMorphStrength(EHeroMorphType type) const;  // 0x0071BA60 (Ego_r.pdb)
-    void KillParticles();                               // 0x0071C260
-    void AddParticles(long type, float value);          // 0x0071C7C0
-    void AddCompositeTexture(long type, float strength, CCompositeTextureList* list);   // 0x0071DBD0
-    void UpdateTattoos(CCompositeTextureList* list);    // 0x0071D3B0
-    private:
-    void UpdateTextureMorphs();
-    public:
-};
+CWideString __fastcall GetValidProfileName(const CWideString& name);   // 0x00406350
 
-extern "C" int StandInSink(int, int);
-#pragma auto_inline(off)
-void CTCHeroMorph::AddCompositeTexture(long, float, CCompositeTextureList* list)
+typedef std::pair<CSkeletalMorphs::CEntry, float> TSkeletalMorph;
+class CIsSkeletalMorphLowerPriorityThan {
+public:
+    bool operator()(const TSkeletalMorph& a, const TSkeletalMorph& b) const;
+};
+namespace {
+void __fastcall AddMorph(const CSkeletalMorphs& morphs, EHeroMorphType type, float strength, std::vector<TSkeletalMorph>& out)
 {
-    if (list->Entries._M_finish == list->Entries._M_end_of_storage)
-        list->Entries._M_start = (CCompositeTextureEntry*)StandInSink((int)this, 8);
-    ++list->Entries._M_finish;
-    list->NeedsHeap = true;
+    std::vector<CSkeletalMorphs::CEntry> entries;
+    if (morphs.GetAllMorphsOfType(type, entries))
+        for (std::vector<CSkeletalMorphs::CEntry>::iterator it = entries.begin(); it != entries.end(); ++it)
+            out.push_back(TSkeletalMorph(*it, strength));
 }
-#pragma auto_inline(on)
-#pragma auto_inline(off)
-void CTCHeroMorph::UpdateTattoos(CCompositeTextureList* list)
+void __fastcall AdjustMorphsOfLowerPriority(long count, std::vector<TSkeletalMorph>& morphs, long priority, float multiplier)
 {
-    if (list->Entries._M_finish == list->Entries._M_end_of_storage)
-        list->Entries._M_start = (CCompositeTextureEntry*)StandInSink((int)this, 9);
-    ++list->Entries._M_finish;
+    for (long i = 0; i < count; ++i)
+        if (morphs[i].first.Priority < priority)
+            morphs[i].second *= multiplier;
 }
-#pragma auto_inline(on)
+}
+
+void CTCHeroMorph::AddCompositeTexture(EHeroMorphType type, float strength, CTextureLayerMap& layers) const
+{
+    if (strength > 1e-4f) {
+        CDefPointer<const CHeroMorphDef> def;
+        if (ParentThing->PeekBaseDef().GetSubDef(&def)) {
+            std::vector<CTextureMorphEntry> entries;
+            if (def->TextureMorphs.GetAllMorphsOfType(type, entries) && !entries.empty()) {
+                CRGBColour diffuse(0xff, 0xff, 0xff, (unsigned char)(strength * 255.0f));
+                CRGBColour specular(0, 0, 0, 0);
+                for (std::vector<CTextureMorphEntry>::iterator it = entries.begin(); it != entries.end(); ++it)
+                    layers.Insert(it->TextureLayer,
+                                  CTextureLayer(it->ReplacingTextureIndex, CCompositeBlendDesc(it->Blend, it->BankIndex, diffuse, specular)));
+            }
+        }
+    }
+}
+
+void CTCHeroMorph::UpdateTattoos(CTextureLayerMap& layers) const
+{
+    for (std::vector<CDefPointer<const CThingBaseDef> >::const_iterator it = Tattoos.begin(); it != Tattoos.end(); ++it) {
+        CDefPointer<const CThingBaseDef> item = *it;
+        CDefPointer<const CTattooDef> tattoo(NULL_DEF);
+        item->GetSubDef(&tattoo);
+        if (tattoo->ReplacingTextureIndex != 0 && tattoo->BankIndex != 0) {
+            long textureID = tattoo->BankIndex;
+            if (tattoo->BankIndex == -1) {
+                if (tattoo->IsInvalidCustomTattoo())
+                    goto next;
+                CUserProfileManager* profiles = &CUserProfileManager::Get();
+                CWideString path = NResourceDirectoryNames::GetTattooUserDir() + GetValidProfileName(profiles->ProfileName) + L"\\"
+                    + tattoo->CustomFileName.ToWideString();
+                std::map<CCharString, std::pair<long, CDateAndTime> >::iterator found = CustomToBankIndex.find(tattoo->CustomFileName);
+                if (found != CustomToBankIndex.end() && found->second.second == CAFile::GetFileModifiedTime(path)) {
+                    textureID = found->second.first;
+                } else {
+                    CTexture texture;
+                    CPixelFormat format(D3DFMT_A8R8G8B8);
+                    if (!texture.LoadFromBitmapFile(path, 0, &format, 1, 0, SURFACE_POOL_SYSTEM_MEM, 1, 1, 0, false))
+                        continue;
+                    CTexture alpha;
+                    if (!alpha.LoadFromBitmapFile(NResourceDirectoryNames::GetTattooDataDir() + tattoo->CustomFileNameBase.ToWideString(),
+                                                  0, &format, 1, 0, SURFACE_POOL_SYSTEM_MEM, 1, 1, 0, false))
+                        continue;
+                    CreateAlphaChannel(texture, alpha);
+                    textureID = CMainGameComponent::Get()->GetDisplayEngine().Get3DEngine().AddCustomMorphTexture(texture, tattoo->CustomFileName);
+                    CustomToBankIndex[tattoo->CustomFileName] = std::pair<long, CDateAndTime>(textureID, CAFile::GetFileModifiedTime(path));
+                }
+            }
+            layers.Insert(tattoo->TextureLayer,
+                          CTextureLayer(tattoo->ReplacingTextureIndex,
+                                        CCompositeBlendDesc((ECompositeBlendType)tattoo->Blend, textureID, CRGBColour(0xff, 0xff, 0xff, 0xff),
+                                                            CRGBColour(0, 0, 0, 0))));
+        }
+    next:
+        ;
+    }
+}
+
 void CTCHeroMorph::UpdateTextureMorphs()
 {
-    CTextureMapSet& maps = Target->Maps;
-    vector<CTextureMorph> morphs;
-    maps.Clear();
+    CEngineTextureMorphSet& maps = PMeshMorphSet->OriginalMeshTextureMorphs;
+    std::vector<TSkeletalMorph> morphs;
+    maps.ClearAll();
     CDefPointer<const CHeroMorphDef> def;
-    Thing->PDef->GetSubDef(&def);
+    ParentThing->PeekBaseDef().GetSubDef(&def);
     KillParticles();
-    CCompositeTextureList composites;
-    for (long type = 0; type < 0x13; ++type) {
+    CTextureLayerMap layers;
+    for (long type = 0; type < NO_HERO_MORPHS; ++type) {
         float strength = GetMorphStrength((EHeroMorphType)type);
         if (strength > DELTA_NOTIONAL_ZERO) {
-            AddCompositeTexture(type, strength, &composites);
-            AddMorph(&def->TextureMorphs, type, strength, &morphs);
-            AddParticles(type, strength);
+            AddCompositeTexture((EHeroMorphType)type, strength, layers);
+            AddMorph(def->SkeletalMorphs, (EHeroMorphType)type, strength, morphs);
+            AddParticles((EHeroMorphType)type, strength);
         }
     }
-    UpdateTattoos(&composites);
-    CCompositeTextureEntry* last = composites.Entries._M_finish;
-    if (composites.NeedsHeap)
-        MakeCompositeHeap(composites.Entries._M_start, last, composites.Compare);
-    unsigned count = last - composites.Entries._M_start;
-    CCompositeTextureEntry* entry = composites.Entries._M_start;
-    for (unsigned i = 0; i < count; ++i, ++entry)
-        reinterpret_cast<CEngineTextureMorphSet*>(&(maps))->CEngineTextureMorphSet::AddTextureMorph(entry->Key, *reinterpret_cast<CCompositeBlendDesc const*>(entry->Data));
-    CThing* thing = Thing;
-    if (thing->HasTC(0x78)) {
-        CTCTextureMorphs* textureMorphs = (CTCTextureMorphs*)thing->GetTC(0x78);
-        textureMorphs->RemoveMorphs('HERO');
-        CTextureMorphLess less;
-        SortTextureMorphs(morphs._M_start, morphs._M_finish, less);
+    UpdateTattoos(layers);
+    layers.Update();
+    unsigned count = layers.size();
+    CTextureLayerMap::iterator layer = layers.begin();
+    for (unsigned i = 0; i < count; ++i, ++layer)
+        maps.AddTextureMorph(layer->second.TextureIndex, layer->second.CompositeDesc);
+    CThing& thing = *ParentThing;
+    if (thing.HasTC(TCI_SKELETAL_MORPH)) {
+        CTCSkeletalMorph* skeletal = static_cast<CTCSkeletalMorph*>(&thing.GetTC(TCI_SKELETAL_MORPH));
+        skeletal->ClearSkeletalMorphs('HERO');
+        CIsSkeletalMorphLowerPriorityThan lower_priority;
+        std::sort(morphs.begin(), morphs.end(), lower_priority);
         unsigned j = 1;
         unsigned n = morphs.size();
         for (; j < n; ++j) {
-            CTextureMorph& m = morphs._M_start[j];
-            if (m.OverridesLower)
-                AdjustMorphsOfLowerPriority(j, &morphs, m.Morph, 1.0f - m.Strength);
+            TSkeletalMorph& morph = morphs[j];
+            if (morph.first.SupressesLowerMorphs)
+                AdjustMorphsOfLowerPriority(j, morphs, morph.first.Priority, 1.0f - morph.second);
         }
         for (unsigned k = 0; k < n; ++k) {
-            CTextureMorph& m = morphs._M_start[k];
-            float strength = m.Strength;
-            CCharString name = GDefStringTable.GetString(m.NameIndex);
-            textureMorphs->AddMorph('HERO', name, strength);
+            TSkeletalMorph& morph = morphs[k];
+            float strength = morph.second;
+            CCharString name = morph.first.MorphName.GetString();
+            skeletal->AddSkeletalMorph('HERO', name, strength);
         }
     }
 }

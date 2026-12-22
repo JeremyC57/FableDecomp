@@ -1,0 +1,25 @@
+moves 22 expected 22
+
+MOVE	005ba48a	split_fixable	->	agree_pdb	1	??0CCompositeBlendDesc@@QAE@ABV0@@Z
+MOVE	006ca8b0	split_unknown	->	split_fixable	2	?CallWithPair_006cb2d0@CPair_Retail@@QAEPAXXZ
+MOVE	0071c120	split_unknown	->	agree_pdb	1	?AdjustMorphsOfLowerPriority@?A0x2a675dd1@@YIXJAAV?$vector@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@V?$allocator@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@@2@@std@@JM@Z
+MOVE	0071c7c0	agree_unverified	->	agree_pdb	1	?AddParticles@CTCHeroMorph@@AAEXW4EHeroMorphType@@M@Z
+MOVE	0071cf70	split_unknown	->	agree_pdb	1	?AddMorph@?A0x3760d57d@@YIXABVCSkeletalMorphs@@W4EHeroMorphType@@MAAV?$vector@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@V?$allocator@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@@2@@std@@@Z
+MOVE	0071d3b0	split_unknown	->	agree_pdb	1	?UpdateTattoos@CTCHeroMorph@@ABEXAAV?$CVectorMap@JVCTextureLayer@CTCHeroMorph@@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@@@Z
+MOVE	0071dbd0	split_unknown	->	agree_pdb	1	?AddCompositeTexture@CTCHeroMorph@@ABEXW4EHeroMorphType@@MAAV?$CVectorMap@JVCTextureLayer@CTCHeroMorph@@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@@@Z
+MOVE	0071edd0	standin	->	split_unknown	2	?CopyBackward_SElement24_0071edd0@@YIPAUSElement24@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z
+MOVE	0071f930	split_fixable	->	agree_pdb	1	??$GetSubDef@VCHeroMorphDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroMorphDef@@@@@Z
+MOVE	00720610	split_unknown	->	agree_std	1	??$__pop_heap@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@U12@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@H@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@00U10@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@PAH@Z
+MOVE	00720710	split_unknown	->	agree_std	1	??$__make_heap@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@U12@H@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@0V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@0PAH@Z
+MOVE	007214a0	split_unknown	->	split_fixable	2	??$sort_heap@UElement@N007214a0@@UCKeyPairCompareLess@2@@N007214a0@@YIXPAUElement@0@0UCKeyPairCompareLess@0@@Z
+MOVE	00721640	split_fixable	->	agree_pdb	1	??A?$map@VCCharString@@U?$pair@JVCDateAndTime@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@@std@@QAEAAU?$pair@JVCDateAndTime@@@1@ABVCCharString@@@Z
+MOVE	00721960	split_unknown	->	agree_std	1	??$__partial_sort@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@U12@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@000V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z
+MOVE	00721a50	agree_descriptive	->	agree_pdb	1	?Insert@?$CVectorMap@JVCTextureLayer@CTCHeroMorph@@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@@QAEXABJABVCTextureLayer@CTCHeroMorph@@@Z
+MOVE	00721c10	split_unknown	->	agree_std	1	??$__introsort_loop@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@U12@HVCIsSkeletalMorphLowerPriorityThan@@@std@@YIXPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@00HVCIsSkeletalMorphLowerPriorityThan@@@Z
+MOVE	00786670	split_fixable	->	agree_pdb	1	?AddSkeletalMorph@CTCSkeletalMorph@@QAEXJABVCCharString@@M@Z
+MOVE	0081ae50	split_unknown	->	split_fixable	2	?GetAllMorphsOfType@CSkeletalMorphs@@QAE_NKPAUCEntryVector@@@Z
+MOVE	0081b0a0	split_fixable	->	agree_pdb	1	?GetAllMorphsOfType@CTextureMorphs@@QBE_NW4EHeroMorphType@@AAV?$vector@VCTextureMorphEntry@@V?$allocator@VCTextureMorphEntry@@@std@@@std@@@Z
+MOVE	0081b160	split_unknown	->	split_fixable	2	?GetAllMorphsOfType@CParticleMorphs@@QAE_NJAAUCParticleMorphsEntryVector@@@Z
+MOVE	009f9ee0	split_unknown	->	split_fixable	3	?CalcByteLength@CTexturePreallocatedView@@QAEXXZ
+MOVE	009fa340	agree_unverified	->	agree_pdb	1	?LoadFromBitmapFile@CTexture@@QAE_NABVCWideString@@PBVC2DExtentsI@@PBVCPixelFormat@@JKW4ESurfacePool@@KKPAVCReturnedTextureLoadInfo@1@_N@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

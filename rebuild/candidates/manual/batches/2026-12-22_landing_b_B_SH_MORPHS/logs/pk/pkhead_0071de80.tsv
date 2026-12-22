@@ -1,0 +1,21 @@
+# leaf ?UpdateTextureMorphs@CTCHeroMorph@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?Lg@@YAJJ@Z
+NOADDR	NOADDR	-	-	pickany	127	-	n	n	?SortTextureMorphs@@YAXPAUCTextureMorph@@0UCTextureMorphLess@@@Z
+NEQ	NEQ	0071cf70	a	strong	25	174	y	y	?AddMorph@@YIXPBUCHeroMorphTextureMorphs@@JMPAU?$vector@UCTextureMorph@@@@@Z
+NEQ	NEQ	0071c120	a	strong	16	195	y	y	?AdjustMorphsOfLowerPriority@@YIXIPAU?$vector@UCTextureMorph@@@@JM@Z
+NEQ	NEQ	0071f930	a	strong	11	182	y	y	?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@$$CBVCHeroMorphDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?HasTC@CThing@@QBEKJ@Z
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	?LowerBound@CThing@@SAPBUCTCEntry@@PBU2@0J@Z
+NOADDR	NOADDR	-	-	pickany	81	-	n	n	?GetTC@CThing@@QBEPAVCTCBase@@J@Z
+NEQ	NEQ	0071dbd0	a	strong	38	382	y	y	?AddCompositeTexture@CTCHeroMorph@@QAEXJMPAUCCompositeTextureList@@@Z
+NEQ	NEQ	0071d3b0	a	strong	34	1027	y	y	?UpdateTattoos@CTCHeroMorph@@QAEXPAUCCompositeTextureList@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@UCCompositeTextureEntry@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@UCCompositeTextureEntry@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@UCTextureMorph@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@UCTextureMorph@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$vector@UCTextureMorph@@@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCHeroMorphDef@@@@QAE@XZ
+NEQ	NEQ	0071ef40	c	pickany	24	27	n	n	??1?$CDefPointer@$$CBVCHeroMorphDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCHeroMorphDef@@@@QBEPBVCHeroMorphDef@@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CCompositeTextureList@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CCompositeTextureList@@QAE@XZ

@@ -1,0 +1,7 @@
+# leaf ?__linear_insert@@YIXPAUSKeyedRecord@@0U1@USKeyLess@@@Z  source_a=yes  
+NEQ	NEQ	005ba48a	a	strong	67	91	y	y	??0SRecordTail@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0SRecordInfo@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??RSKeyLess@@QBE_NABUSKeyedRecord@@0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SRandomAccessIteratorTag@@QAE@XZ
+NOADDR	NOADDR	-	-	static	20	-	n	n	?copy_backward@@YAPAUSKeyedRecord@@PAU1@00@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0SKeyedRecord@@QAE@ABU0@@Z
