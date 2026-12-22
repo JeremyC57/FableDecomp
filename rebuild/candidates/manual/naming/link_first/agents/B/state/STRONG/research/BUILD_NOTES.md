@@ -100,3 +100,18 @@
 - SCOREBOARD: 0055fb80 0055e040 0055e180 0055e2c0 0055f090 0055f140 00560920 00560bb0 become thin rows of the unedited 00560d00, after B_VECFILL_1, unless a PDB places one of them in another object. LHSTRING then uses 00560d00 as owner instead of 00563480, on the same condition.
 - Homes without a self_symbols line (008c7bb0, 00833a10) are not seen by the screen or by gate step 6b: a kit whose recipes emit such a home's name takes the home in and gives it its line.
 - A kit row whose alignment goes 16 -> 1 builds with the shared builder since 1eba439abf.
+
+## 2026-12-22 06:05 rulings on SR13's, SR16's and SR17's sheets
+- 00401400 (`??_I`, compiler helper) stays on HOLD until A says how such helpers are booked. 00c9ec20 (file-local ilog): no edit.
+- 00451b07: take the destructor its callers' compiled objects reference (a `set` local or member gives ~set, a tree gives ~_Rb_tree); FableWin's ~set alone is not evidence about STLport. Same rule as sheet LISTDTOR.
+- 005c04bf keeps ~CCountedPointer, its 3 ReleaseData binders are respelt. 00af0710 keeps its self; the second name goes to the alias table.
+- HDR_RANGE: a new header opt-in for __copy only after main's OK, with the compare result.
+- PUSHBACK_IPTR: no empty `class CBaseObject { };` for now (asked A). The FableTextureLayerRecord scaffolding does not ship.
+- 005b1efc (GetSubDef<CTattooDef>) strong -> pick-any is made once, in the tattoo kit; CTCHEROMORPH follows.
+
+## 2026-12-22 06:12 rulings on SR14's sheets
+- List destructors: the body that clears the list and frees the head node is ~_List_base; the 5-byte jump is ~list (read from the 76 landed ones). 00936910 and 006153c0 follow this rule (sheet LISTDTOR); six more landed rows that break it are in LISTDTOR/others.tsv.
+- ROUGHAREA_0063FD40: 0063e950 stays as it is. Copies that differ and are referenced are no debt lines, and a link-order entry is A's matter.
+- LHNETWORKLIB part 2 waits: A is asked whether four referenced differing copies may be booked when today's rows hold strong duplicates.
+- OPEN_00C37BD0: a descriptive name is allowed (owner, 2026-11-25), listed in descriptive_names.tsv with its basis.
+- LIGHTNING (007a0d90 007a16f0 008023a0) goes to B7 after B_STRONG_35.

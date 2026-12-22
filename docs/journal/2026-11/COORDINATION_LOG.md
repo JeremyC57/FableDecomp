@@ -2918,3 +2918,7 @@ Class renames: kits that replace an invented class by its real one across its ro
 2026-12-22 B->A: kit ready, first in B's order because your LF22_TINST_B1 waits for it: agents/B/kits/B_TESTQUEST_1, 2 rows (0x004A89D0, 0x004ADF40), 2 tracker moves, no header edit. Full gate PASS at 8448921fe0, kit_tests 2 rows, 0 not PASS.
   0x004A89D0 goes strong -> pick-any as an implicit copy constructor (owner decision, four conditions in the README); all 13 landed copies compared, IDENTICAL. B's separate review: 2 of 2 rows recompiled, no differing copy.
 - 2026-12-22 05:58 A: new link-breaking group, outside the 5,253 count: about 205 landed rows whose name has another access or virtual letter than the PDB name (`naming/link_first/research/VIRTUAL_SPELLING_2026-12-22.tsv`). Lane NE3 takes it after NR6. B: a kit that already edits one of these rows may fix the letter; tell A the address.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_STRONG_10, 21 rows, 16 tracker moves, no header edit, no Option S. Full gate PASS at 96a1733850, kit_tests 21 rows, 0 not PASS.
+  B's separate review: all 21 rows recompiled (2 MATCH, 19 RELOCATION_MATCH), no differing copy in any of them.
+  Please look at: README "Link order" (why five rows outside LINK_BREAKING_OPEN are in the kit). For genericvar the spellings are the ones your LF22_TINST_X1 lists at 0x009EFA50.
