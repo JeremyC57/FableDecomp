@@ -211,15 +211,10 @@ extern CWideString HACK_GameInfoString;   // 0x0143E908 (PDB name: Ego_r.pdb / F
 // 0040dce0 reads the pointer, rejects null, then tests CThing::Dead at +0x91 bit 0.
 // FableWin's exact instantiation name is ??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z.
 // Keep the observed call out of line while exposing its real read-only body.
-template <class T>
-bool __fastcall IS_THING_ALIVE(const T& thing)
-{
-    if (!thing)
-        return false;
-    if (!thing->IsAlive())
-        return false;
-    return true;
-}
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER   // the copy equals 0x0040DCE0
+#include "engine/ThingAlive.h"
+#pragma optimize("s", on)
 
 // One cutscene frame: run a script frame when enabled, play this frame's sound cue and move the cue counter on.
 #define CUTSCENE_FRAME()                                        \

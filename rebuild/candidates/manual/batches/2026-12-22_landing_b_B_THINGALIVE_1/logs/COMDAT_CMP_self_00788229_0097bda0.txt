@@ -1,0 +1,7 @@
+selection	2	2	same
+size	39	27	DIFF
+value	0	0	same
+bytes	3651dfafb76bd77abb120d531cbfc016d5cd13a9	e6801e95febb461208179b80b7122ce500b169d1	DIFF
+relocs	1	0	DIFF
+  reloc	+c	type 20	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+DIFFERENT

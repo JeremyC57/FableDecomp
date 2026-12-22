@@ -1,5 +1,5 @@
 // PutSheatheObjectInCarrySlot(CThing& owner, CThing& weapon, float& offset) -- file-static helper of the CTCInventoryWeapons TU: put the sheathe object of an active weapon into its passive carry slot on the owner (the weapon itself when its def's SheatheObject is negative, a new CThingObject of that def when positive); the sheathe takes the running stack offset, which then grows by its carryable def's OffsetAmountForThingsOnTopOfMe, and is scaled by PassiveCarrySlotScale; whatever already sits in the slot goes back to the inventory (or is killed)
-// Leaf: ?PutSheatheObjectInCarrySlot@
+// Leaf: ?PutSheatheObjectInCarrySlot@?A0x1e41ab66@@YIXAAVCThing@@0AAM@Z
 // Flags: none
 // Retail: Fable.exe (TLC, VC7.1) @ 0x005C36C2, 645 bytes, `ret 4` (__fastcall: ecx owner, edx weapon, the float& on the stack).
 // Name: Ego_r.pdb ?PutSheatheObjectInCarrySlot@?A0x0a34196c@@YIXAAVCThing@@0AAM@Z (anonymous namespace of the CTCInventoryWeapons TU,
@@ -22,6 +22,10 @@
 #include "engine/CIntelligentPointer.h"
 #include "engine/CArray.h"
 #include "engine/CTCInventoryItem.h"
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER       // IS_THING_ALIVE<CThing*> 0x0040DCE0
+#include "engine/ThingAlive.h"
+#pragma optimize("s", on)
 
 class CCarryableDef : public CDefClassBase { public:            // Ego_r.pdb layout (no engine header)
     unsigned char _pad_carryable[0x28 - sizeof(CDefClassBase)];
@@ -76,17 +80,8 @@ class CTCCarrying : public CTCBase { public:                    // no engine hea
     CThing* GetCarriedThing(long slot) const;                     // 0x006A1120
     void RemoveThing(CThing& thing);                              // 0x006A19B0
 };
-// The TU's own out-of-line template bodies (COMDATs retail calls: IS_THING_ALIVE<CThing*> 0x0040DCE0,
-// IS_THING_ALIVE<CIntelligentPointer<CThing> > 0x004CC340, GetSubDef<CWeaponDef> 0x0042B1A6).
+// The TU's own out-of-line template body (COMDAT retail calls: GetSubDef<CWeaponDef> 0x0042B1A6).
 #pragma auto_inline(off)
-template <class T> __declspec(noinline) bool __fastcall IS_THING_ALIVE(const T& thing)
-{
-    return thing && !thing->IsDead();
-}
-template <> __declspec(noinline) bool __fastcall IS_THING_ALIVE<CIntelligentPointer<CThing> >(const CIntelligentPointer<CThing>& thing)
-{
-    return thing.Get() && !thing->IsDead();
-}
 class CDefinitionManager { friend class CDefClassBase;
 protected:
     CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index);   // 0x009ADA10

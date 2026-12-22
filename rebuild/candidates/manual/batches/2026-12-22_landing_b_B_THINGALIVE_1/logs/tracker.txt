@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	007a91a0	split_unknown	->	agree_descriptive	1	?_M_insert_overflow@?$vector@PAVCThingPhysical@@V?$allocator@PAVCThingPhysical@@@std@@@std@@IAEXPAPAVCThingPhysical@@ABQAV3@ABU__true_type@2@I_N@Z
+MOVE	008258d0	split_unknown	->	agree_descriptive	1	?_M_insert_overflow@?$vector@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@IAEXPAPBVCThingPhysical@@ABQBV3@ABU__true_type@2@I_N@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

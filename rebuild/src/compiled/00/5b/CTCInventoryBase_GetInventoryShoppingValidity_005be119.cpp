@@ -1,5 +1,5 @@
 // CTCInventoryBase::GetInventoryShoppingValidity() -- the shop is valid while the shopkeeper lives; when it does, its shop's keeper creature (if alive) finishes any action it may, and with the hero alive the keeper is turned to face the hero
-// Leaf: GetInventoryShoppingValidity
+// Leaf: ?GetInventoryShoppingValidity@CTCInventoryBase@@QAE_NXZ
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave (stand-in map): the local stand-in map class (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad21[0x44 - 0x21] removed. Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
@@ -13,7 +13,7 @@
 //   @ 0x00487DC0, CThing::GetPos @ 0x004C73D0, _CIfmod @ 0x00BFEB28, the type-2 component's virtual slot 66
 //   (+0x108, set the facing angle).
 // Data: 1/(2*pi) @ 0x01237F08, 0.0f @ 0x0122DEDC, 1.0f @ 0x0122DED8.
-// Shape: same-TU `auto_inline(off)` stand-ins for the three IS_THING_ALIVE instantiations and LowerBound let VC7.1 pack
+// Shape: the visible out-of-line bodies of the three IS_THING_ALIVE instantiations (engine/ThingAlive.h) and LowerBound let VC7.1 pack
 //   the frame as retail (creature in esi, the hero in the creature's word); the difference vector is a `const C2DVector&`
 //   bound to a temporary (keeps retail's `fld st(1)` copies around fpatan); the type-2 lookup ignores its bool (an absent interface reads the uninitialised out word, which shares the key
 //   slot); the facing angle is atan2(dx, dy) / 2pi wrapped into [0, 1) as the landed 0x00751970.
@@ -42,13 +42,16 @@ public:
     void FinishCurrentAction();                             // 0x00662650
 };
 class CThingPlayerCreature : public CThing { };
-template <class T> bool __fastcall IS_THING_ALIVE(const T& thing);   // <CThing*> 0x0040DCE0, <CThingCreatureBase*> 0x005C05C0, <CThingPlayerCreature*> 0x0043DBD0
 
 // Same-TU stand-ins: with these bodies visible VC7.1 sees that the pointer addresses and the lookup key do not
 // escape, and packs the frame as retail did.
-bool IsAlive(const CThing* thing);
-template <class T> bool __fastcall IS_THING_ALIVE(const T& thing) { return thing != 0 && IsAlive(thing); }
 #pragma auto_inline(on)
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER            // 0x0040DCE0
+#define FABLE_RETAIL_IS_THING_ALIVE_CREATUREBASE_SPEED_OWNER     // 0x005C05C0
+#define FABLE_RETAIL_IS_THING_ALIVE_PLAYERCREATURE_SPEED_OWNER   // 0x0043DBD0
+#include "engine/ThingAlive.h"
+#pragma optimize("s", on)
 
 struct CBaseIntelligentPointer {
     void* __vftable;

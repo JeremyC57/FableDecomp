@@ -16,7 +16,7 @@
 //   landed 0x0057770A body: slot 89, `bool undo` -- give back the undoable purchases, then close).
 // Shape: the component pointer is an uninitialised out local; VC7.1 homes it, the hero and the interface key in
 //   ONE frame word ([ebp-4]): the miss path calls through whatever that word holds (the hero), as retail does.
-//   The hero stays in esi across IS_THING_ALIVE only with that template's body in the TU (noinline stand-in).
+//   The hero stays in esi across IS_THING_ALIVE only with that template's body in the TU (engine/ThingAlive.h).
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 
@@ -49,10 +49,11 @@ private: public:
 
 // 0x0040DCE0 (COMDAT-folded IS_THING_ALIVE<T*> instantiations): the header template, visible here and out of line
 // as in retail, so VC7.1 knows the hero is only read through the reference.
-template<class T> __declspec(noinline) bool __fastcall IS_THING_ALIVE(const T& thing)
-{
-    return thing != 0 && thing->IsDead() == 0;
-}
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER   // the copy equals 0x0040DCE0
+#include "engine/ThingAlive.h"
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 
 class CTCInventoryExperience { public:                      // interface type 0x16
     virtual void v000();

@@ -1,7 +1,9 @@
-// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len, bool atend) -- (vector<CUnprovenElement_007a91a0*>) STLport POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, write fill_len copies of x, memmove the tail unless atend, free the old block, adopt the new one
-// Leaf: ?_M_insert_overflow@?$vector@PAVCUnprovenElement_007a91a0@@V?$allocator@PAVCUnprovenElement_007a91a0@@@std@@@std@@IAEX
+// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len, bool atend) -- (vector<CThingPhysical*>) STLport POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, write fill_len copies of x, memmove the tail unless atend, free the old block, adopt the new one
+// Leaf: ?_M_insert_overflow@?$vector@PAVCThingPhysical@@V?$allocator@PAVCThingPhysical@@@std@@@std@@IAEXPAPAVCThingPhysical@@ABQAV3@ABU__true_type@2@I_N@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007A91A0, 216 bytes (+ int3 padding), thiscall, `ret 14h` (five arguments).
-// Identity: element `CUnprovenElement_007a91a0*` -- DESCRIPTIVE element type: `CUnprovenElement_007a91a0*` is a placeholder for an unidentified 4-byte pointer element; evidence: callers are CTCBattleCharge::CreateHitEffect and its two rough-area queries (labels propagated); the element is not named.
+// Identity: element `CThingPhysical*`; evidence: its three landed callers (CTCBattleCharge::CreateHitEffect 0x007A7D20, CThingSearchTools::GetAllThingsInRoughArea
+//   0x007A9300 / 0x007A9580) fill a std::vector<CThingPhysical*>: that container is in their own names, which Ego_r.pdb and FableWin.pdb have.
+//   Was the placeholder element CUnprovenElement_007a91a0.
 //   Family F005 (40 byte-identical bodies, each its own COMDAT next to the TU that first instantiated it): the manifest
 //   label "Vector_InsertN" is propagated and behavioural. STLport 4.6 `vector<_Tp>::_M_insert_overflow(pos, x,
 //   const __true_type&, fill_len, atend)` (the protected POD overload, defined in the class body) verbatim.
@@ -14,7 +16,7 @@ extern "C" void* __cdecl malloc(unsigned int size);                             
 extern "C" void __cdecl free(void* block);                                       // 0x00BFEA14
 extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size); // 0x00BFEAE6
 
-class CUnprovenElement_007a91a0;
+class CThingPhysical;
 
 namespace std {
 
@@ -89,6 +91,6 @@ protected:
     }
 };
 
-template void vector<CUnprovenElement_007a91a0* >::_M_insert_overflow(CUnprovenElement_007a91a0**, CUnprovenElement_007a91a0* const&, const __true_type&, unsigned int, bool);
+template void vector<CThingPhysical* >::_M_insert_overflow(CThingPhysical**, CThingPhysical* const&, const __true_type&, unsigned int, bool);
 
 } // namespace std

@@ -10,6 +10,9 @@
 #define FABLE_RETAIL_CTCINVENTORYITEM
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
 #define FABLE_RETAIL_CVECTORMAP_FORCEINLINE_FIND
 #include "engine/CTCBase.h"
 #include "engine/CThing.h"
@@ -18,6 +21,11 @@
 #include "engine/CIntelligentPointer.h"
 #include "engine/CArray.h"
 #include "engine/CTCInventoryItem.h"
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER       // IS_THING_ALIVE<CThing*> 0x0040DCE0
+#define FABLE_RETAIL_IS_THING_ALIVE_THINGPTR_SPEED_OWNER    // IS_THING_ALIVE<CIntelligentPointer<CThing> > 0x004CC340
+#include "engine/ThingAlive.h"
+#pragma optimize("s", on)
 
 class CWeaponDef : public CDefClassBase { public:
     unsigned char _pad_weapon[0x38 - sizeof(CDefClassBase)];
@@ -45,17 +53,8 @@ class CTCCarrying : public CTCBase { public:                    // no engine hea
     CThing* GetCarriedThing(long slot) const;                     // 0x006A1120
     void RemoveThing(CThing& thing);                              // 0x006A19B0
 };
-// The TU's own out-of-line template bodies (COMDATs retail calls: IS_THING_ALIVE<CThing*> 0x0040DCE0,
-// IS_THING_ALIVE<CIntelligentPointer<CThing> > 0x004CC340, GetSubDef<CWeaponDef> 0x0042B1A6).
+// The TU's own out-of-line template body (COMDAT retail calls: GetSubDef<CWeaponDef> 0x0042B1A6).
 #pragma auto_inline(off)
-template <class T> __declspec(noinline) bool __fastcall IS_THING_ALIVE(const T& thing)
-{
-    return thing && !thing->IsDead();
-}
-template <> __declspec(noinline) bool __fastcall IS_THING_ALIVE<CIntelligentPointer<CThing> >(const CIntelligentPointer<CThing>& thing)
-{
-    return thing.Get() && !thing->IsDead();
-}
 class CDefinitionManager { friend class CDefClassBase;
 protected:
     CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index);   // 0x009ADA10

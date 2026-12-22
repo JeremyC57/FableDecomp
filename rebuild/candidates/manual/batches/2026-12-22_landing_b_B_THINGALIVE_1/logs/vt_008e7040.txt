@@ -1,0 +1,11 @@
+008e7040.obj ??_7CAnimFilterBase@@6B@ retail 0122ffcc slots 2 BAD notes 1
+  0 BAD 00bfea08 ??_ECAnimFilterBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD 00bfea08 ?v01@CAnimFilterBase@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 0041cce4 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 2, 2 emitted (our table is short)
+008e7040.obj ??_7CAnimFilterNoGroup@@6B@ retail 0122ffdc slots 2 BAD notes 1
+  0 BAD 0041cd13 ??_ECAnimFilterNoGroup@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD 00429a2f ?v01@CAnimFilterNoGroup@@UAEXXZ want ?Clone@CAnimFilterNoGroup@@UBEPAVCAnimFilterBase@@XZ;Clone@CAnimFilterNoGroup
+  RETAIL_LONGER next dword 00429a45 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 2, 2 emitted (our table is short)
+GATE2 BAD

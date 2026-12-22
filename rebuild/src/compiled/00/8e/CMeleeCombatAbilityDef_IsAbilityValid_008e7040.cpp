@@ -38,6 +38,9 @@ class CThing { public:
     CThingComponentMap Components;                            // +0x44
     unsigned char _pad54[0x6c - 0x54];
     unsigned long Flags6c;                               // +0x6c
+    unsigned char _pad70[0x91 - 0x70];
+    bool Dead : 1;                                       // +0x91 bit 0 (engine/CThing.h)
+    bool IsDead() const { return Dead; }                 // ?IsDead@CThing@@QBE_NXZ
     template<class T> FABLE_FORCEINLINE bool GetInterface(T** out, long type) const
     {
         // The original retained helpers index the component words with a signed shift.
@@ -53,17 +56,11 @@ class CThing { public:
         return false;
     }
 };
-bool IsThingAliveImpl(const CThing* thing);
-#pragma auto_inline(off)
-// Same-TU read-only stand-ins for out-of-line retail callees that receive a local's address (IS_THING_ALIVE<CThing*>
-// 0x0040DCE0 and std::__find<const EWeaponClass*, EWeaponClass> 0x008E6FB0): the address does not escape, so
-// VC7.1 can reuse the dead argument slot as retail does.
-template <class T> bool __fastcall IS_THING_ALIVE(const T& thing);   // 0x0040DCE0 = IS_THING_ALIVE<CThing*> (FableWin ??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z; agentNF16)
-template <> bool __fastcall IS_THING_ALIVE<CThing*>(CThing* const& thing)
-{
-    return thing != 0 && IsThingAliveImpl(thing);
-}
-#pragma auto_inline(on)
+// The shared body, out of line (0x0040DCE0): the local's address does not escape, so VC7.1 reuses the dead argument slot as retail does
+// (std::__find<const EWeaponClass*, EWeaponClass> 0x008E6FB0 likewise).
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_NOINLINE
+#include "engine/ThingAlive.h"
 // Binding swap (owner, 2026-11-19; hand1 advisor fable3): the shared fable_string.h / engine/CDefString.h (default header: inline
 //   forwarder ??B -> inline GetString) replace the local CCharString model and the made-up N_00415dd0 overload pair. In this TU the
 //   explicit GetString is called out of line (0x00415D70) and AnimExists's implicit conversion argument calls ??B (0x00415DD0).
@@ -164,7 +161,7 @@ bool CMeleeCombatAbilityDef::IsAbilityValid(const CThing& thing) const
         }
         CThing* weapon = carrying->GetThingInPrimarySlot();
         EWeaponClass weaponClass = WC_UNARMED;
-        if (IS_THING_ALIVE<CThing*>(weapon)) {
+        if (IS_THING_ALIVE(weapon)) {
             CTCWeapon* tc;
             if (weapon->GetInterface(&tc, 0x48))
                 weaponClass = tc->GetWeaponClass();

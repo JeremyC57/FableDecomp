@@ -1,0 +1,8 @@
+selection	2	2	same
+size	40	40	same
+value	0	0	same
+bytes	2906b77fe91b8b572a38ebf0f24b608d040c907f	2906b77fe91b8b572a38ebf0f24b608d040c907f	same
+relocs	2	2	same
+  reloc	+4	type 20	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+  reloc	+f	type 20	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+IDENTICAL
