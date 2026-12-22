@@ -1,0 +1,21 @@
+action	symbol	target	witness	note
+delete	?AutoTinyFreeListAllocation_004da40e@@YGXPAX@Z	004da40e	004dbb91	respell_batch B_TREE_ERASE_1: every binder of this spelling is respelt (004dbb91)
+delete	?AutoTinyFreeListAllocation_00579dce@@YGXPAX@Z	00579dce	00579ecc	respell_batch B_TREE_ERASE_1: every binder of this spelling is respelt (00579ecc)
+delete	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	004508a9	004508a9	respell_batch B_TREE_ERASE_1: every binder of this spelling is respelt (004508a9)
+delete	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	004da1cb	004da1cb	respell_batch B_TREE_ERASE_1: every binder of this spelling is respelt (004da1cb)
+delete	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	004da1f8	004da1f8	respell_batch B_TREE_ERASE_1: every binder of this spelling is respelt (004da1f8)
+delete	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	004da2d9	004da2d9	respell_batch B_TREE_ERASE_1: every binder of this spelling is respelt (004da2d9)
+delete	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	004da333	004da333	respell_batch B_TREE_ERASE_1: every binder of this spelling is respelt (004da333)
+delete	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	004da38d	004da38d	respell_batch B_TREE_ERASE_1: every binder of this spelling is respelt (004da38d)
+delete	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	004da3ba	004da3ba	respell_batch B_TREE_ERASE_1: every binder of this spelling is respelt (004da3ba)
+delete	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	004da40e	004da40e	respell_batch B_TREE_ERASE_1: every binder of this spelling is respelt (004da40e)
+delete	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	004da495	004da495	respell_batch B_TREE_ERASE_1: every binder of this spelling is respelt (004da495)
+delete	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	005ba7cc	005ba7cc	respell_batch B_TREE_ERASE_1: every binder of this spelling is respelt (005ba7cc)
+delete	?Destroy_005799fd@CInner@@QAEXH@Z	005799fd	00579dce	respell_batch B_TREE_ERASE_1: every binder of this spelling is respelt (00579dce)
+delete	?DestructMember_004dd4db@@YIXPAX@Z	004dd4db	004e2b68	respell_batch B_TREE_ERASE_1: every binder of this spelling is respelt (004e2b68)
+delete	?clear@list_T_004dd4db@std@@QAEXXZ	004dbb91	004dd4db	respell_batch B_TREE_ERASE_1: every binder of this spelling is respelt (004dd4db)
+delete	?clear@list_T_00579fc1@std@@QAEXXZ	00579ecc	00579fc1	respell_batch B_TREE_ERASE_1: every binder of this spelling is respelt (00579fc1)
+add	?_M_erase@?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAXM@std@@@2@@Z	004da40e	004da40e	respell_batch B_TREE_ERASE_1: the PDB spelling, bound by 004da40e
+add	??1?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAE@XZ	004dd4db	004dd4db	respell_batch B_TREE_ERASE_1: the PDB spelling, bound by 004dd4db
+add	?_M_erase@?$_Rb_tree@W4EHeroAbility@@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@3@U?$less@W4EHeroAbility@@@3@V?$allocator@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@2@@Z	00579dce	00579dce	respell_batch B_TREE_ERASE_1: the PDB spelling, bound by 00579dce
+add	?FinishAction@CCreatureAction_HeroLoadRangedWeapon@@UAEXXZ	0078b640	0078b640	respell_batch B_TREE_ERASE_1: the PDB spelling, bound by 0078b640

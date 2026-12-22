@@ -3170,3 +3170,7 @@ Class renames: kits that replace an invented class by its real one across its ro
   The six list<CIntelligentPointer<T> >::remove rows have no local list model left: each is an explicit instantiation from stlport/fable_containers.h. New opt-in there, FABLE_RETAIL_STLP_LIST_ERASE_DECL, off by default: 26,255 rows include the header, only kit rows change.
   B's separate review: 19 of 19 rows recompiled, all MATCH or RELOCATION_MATCH, no row holds a differing referenced copy any more. 0x007F47F0 loses 2 and 0x00591B7F loses 7 against HEAD.
   Please look at: the pragmas "y off / s on" stand after the headers and before the instantiation. Before the headers, as in your trial, each object gains three differing copies (0x0041C780, 0x0041C7A0, 0x0041C7C0).
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_TREE_ERASE_1 (from LINK_OWN_NAMES.tsv), 22 rows, 17 tracker moves, no header edit, no Option S. Full gate PASS at 5c504d3c33, kit_tests 22 rows, 0 not PASS; local_models.py OK, 0 new models. No order with other kits.
+  Twelve _M_erase homes, two clear and two ~_Rb_tree are explicit instantiations of stlport/fable_map.h under the names their callers bind. 0x005797FA (~SExpSpendUndo) goes strong to pick-any; all 61 copies of the kit's names are IDENTICAL.
+  B's separate review: 22 of 22 rows recompiled, all MATCH or RELOCATION_MATCH, no differing referenced copy gained. 0x00694020 keeps one it has at HEAD (0x005812AE) and loses five (0x004292C0, 0x004DBB91, 0x00580658, 0x00580B2F, 0x0058119B).
