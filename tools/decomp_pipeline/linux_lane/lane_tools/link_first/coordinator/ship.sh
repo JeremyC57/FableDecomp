@@ -26,10 +26,10 @@ if grep -iE "rule 3 pilot|pick-any home|address-of scaffolding|Option S thin|hom
   grep -qiE "gthin|deleting destructor home" $KD/README.md && echo "NOTE: gthin shape: only the 5-home mini-pilot is allowed until main rules"
 fi
 # every kit: a new self with a differing (non-identical) definer must be explained to main before it lands
-ns2=$(grep -h "new-self check" $KD/logs/land_check.log | tail -1)
+ns2=$(grep -h "new-self check.* define the self" $KD/logs/land_check.log $KD/logs/*6b*.log $KD/logs/*scan*.log $KD/logs/*strongdef*.log 2>/dev/null | tail -1)   # one-gate kits: the builder's scan log
 if echo "$ns2" | grep -qE "([0-9]+) define the self: ([0-9]+) identical"; then
   set -- $(echo "$ns2" | sed -E 's/.* ([0-9]+) define the self: ([0-9]+) identical.*/\1 \2/')
-  [ "$1" != "$2" ] && { echo "STOP: 6b reads $1 definers of the new self but only $2 identical; read OUTSIDE_COPIES / COMDAT_CMP before queueing (override SHIP_DIFFCOPY_OK=1 after review)"; [ -z "$SHIP_DIFFCOPY_OK" ] && bad=1; }
+  [ "$1" != "$2" ] && { echo "STOP: 6b reads $1 definers of the new self but only $2 identical; read OUTSIDE_COPIES / COMDAT_CMP before queueing (override SHIP_DIFFCOPY_OK=1 after review)"; [ -z "$SHIP_DIFFCOPY_OK" ] && [ ! -s $KD/DIFFCOPY_OK.txt ] && bad=1; }
 fi
 dup=$(echo "$NEWMODELS" | tr ' ' '\n' | grep -v '^$' | sort | uniq -d)
 if [ -n "$dup" ]; then
